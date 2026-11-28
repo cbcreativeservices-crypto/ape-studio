@@ -728,6 +728,11 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-11-28 13:05 · ccode · 5a8abc56
+changed: 1.0.1 iPhone: engine output now plays to Bluetooth headphones (.allowBluetoothA2DP on both AVAudioSession categories; mic stays built-in). Found on iPhone test build 41; App Store builds up to 39 have the bug. Native: store build only.
+affects other side: nothing on the server. The What's New Bluetooth line is true on iPhone only once the next iOS test build proves it.
+needs: nothing
+
 ### 2026-11-28 11:52 · ccode · b7e6b82b
 changed: Merge update branch (5e47172f) into forum-next-build: Delay lab ping-pong hint (owner 2026-11-28)
 affects other side: nothing on the server. 1.0.1 now carries the ping-pong hint; still code-complete, waiting on the iOS test build (owner Apple login) and the owner's store-build go.
