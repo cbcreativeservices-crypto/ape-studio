@@ -14,4 +14,8 @@ describe('1.0.1 EAS iOS image pin', () => {
   it('production iOS builds use the sdk-57 image, never latest', () => {
     assert.equal(eas.build.production.ios.image, 'sdk-57');
   });
+  it('the preview (test) build matches: sdk-57 image, installable Android APK', () => {
+    assert.equal(eas.build.preview.ios.image, 'sdk-57');
+    assert.equal(eas.build.preview.android.buildType, 'apk');
+  });
 });
