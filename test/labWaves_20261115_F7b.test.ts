@@ -409,8 +409,13 @@ describe('SH-11 · every WHERE TO START in these labs opens on a step that needs
 // ══ Checker fixes (CHECK_F7b_REPORT.md, 2026-11-15) ═════════════════════════
 describe('checker fixes · words that stay true at the new defaults', () => {
   it('Delay PING-PONG steps raise FDBK first (one repeat at the FDBK 0% default cannot alternate)', () => {
-    assert.match((DG.explore as unknown as { tryThis: string[] }).tryThis[2], /^Set FDBK to 50%, open COLOR and turn PING-PONG on/);
-    assert.match(lesson('delay', 'reverb'), /\{ do: "Set FDBK to 50%, then open COLOR and turn PING-PONG on\."/);
+    // Owner 2026-11-28 (test build 24, Bluetooth): at TIME 500 ms on CLICK 120 the
+    // L echo of one click lands with the R echo of the one before, so the bounce
+    // sounds mono. 250 ms (half the click spacing), FDBK 75% and 100% WET make
+    // every echo at one moment land on one side — approved word for word.
+    assert.match((DG.explore as unknown as { tryThis: string[] }).tryThis[2], /^Slide TIME to 250 ms, FDBK to 75% and MIX to 100% WET, then turn PING-PONG on in COLOR: .*in headphones the echoes bounce left, right, left\./);
+    assert.match(lesson('delay', 'reverb'), /\{ do: "Slide TIME to 250 ms, set FDBK to 75% and MIX to 100% WET, then open COLOR and turn PING-PONG on\."/);
+    assert.match(lesson('delay', 'reverb'), /100% WET takes out the centered dry click, and at 250 ms every echo that lands at the same moment is on the same side, so the bounce is easy to hear\./);
   });
   it('the Phaser in-notes wrong-answer hint sets STATIC before the count', () => {
     assert.match(PHASER, /wrongHint: 'Set the sweep to STATIC, then tap through STAGES and count the dips in the curve\.'/);

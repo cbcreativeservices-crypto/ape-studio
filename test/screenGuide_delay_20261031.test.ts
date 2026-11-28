@@ -265,7 +265,8 @@ describe('4. the TRY THIS numbers are what the screen draws', () => {
     assert.match(ANIM, /if \(n % 2 === 1\) odd \+= a;\s*else even \+= a;/);
     assert.match(ANIM, /const lc = top \+ \(bot - top\) \/ 4;\s*const rc = bot - \(bot - top\) \/ 4;/);
     assert.match(ANIM, /text="L"[\s\S]*?text="R"/);
-    assert.match(DELAY_SCREEN_GUIDES.explore.tryThis[2], /an L lane over an R lane, odd repeats left, even right\. In LAB NOTES, DESIGNED RESPONSE labels one click’s repeats L, R, L/);
+    // Owner 2026-11-28 (Version A): 250 ms / 75% / 100% WET so the bounce is heard.
+    assert.equal(DELAY_SCREEN_GUIDES.explore.tryThis[2], 'Slide TIME to 250 ms, FDBK to 75% and MIX to 100% WET, then turn PING-PONG on in COLOR: OUT splits into an L lane over an R lane, and in headphones the echoes bounce left, right, left.');
     // the letters are drawn by the DESIGNED RESPONSE stems (LAB NOTES), not the glass
     assert.match(VIZ, /pingpong \? \(\s*<SvgText key=\{`s\$\{i\}`\}[\s\S]*?\{t\.side\}/);
     // why the order is read on the stems: at CLICK 120 (500 ms) and TIME 250 ms,
