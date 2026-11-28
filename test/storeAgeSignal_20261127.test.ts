@@ -577,7 +577,7 @@ describe('native: module files, APIs and the entitlement', () => {
     assert.match(swift, /@unknown default:/);
     assert.doesNotMatch(swift, /ageRangeDeclaration|activeParentalControls/, 'only the bounds are read');
     const pod = read(`${MOD}/ios/ApeAgeSignal.podspec`);
-    assert.match(pod, /s\.weak_frameworks = 'DeclaredAgeRange'/);
+    assert.match(pod, /s\.weak_frameworks = \[[^\]]*'DeclaredAgeRange'[^\]]*\]/);
     assert.match(pod, /s\.platforms\s+= \{ :ios => '15\.1' \}/);
   });
 
@@ -590,7 +590,12 @@ describe('native: module files, APIs and the entitlement', () => {
     assert.ok(i('requestAgeSignalsAccess(') < i('checkAgeSignals('));
     assert.match(kt, /if \(status == AgeSignalsStatus\.SHARED\)/);
     assert.match(kt, /\(e as\? AgeSignalsException\)\?\.errorCode/);
-    assert.doesNotMatch(kt, /significantChange|userStatus/, 'only the bounds and the source are read');
+    assert.doesNotMatch(kt, /userStatus/, 'the removed 0.0.3 field is never used');
+    // The age read returns the bounds and the source only; the significant-
+    // change fields are read only for significantChangeState (2026-11-28).
+    assert.match(kt, /AsyncFunction\("requestAgeSignal"\) \{ promise: Promise ->\s*start\(promise, false\)/);
+    assert.ok(i('if (withChange) {') > 0, 'change fields only behind withChange');
+    assert.ok(i('significantChangeStatus()') > i('if (withChange) {'), 'change fields only behind withChange');
   });
 
   it('the entitlement plugin adds com.apple.developer.declared-age-range = true, and is registered', () => {

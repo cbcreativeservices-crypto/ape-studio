@@ -19,6 +19,7 @@
       "autoIncrement": true,
       "channel": "production",
       "ios": {
+        "image": "sdk-57",
         "buildArtifactPaths": ["ios/build/**/*.dSYM.zip", "ios/build/**/*.dSYM"]
       }
     }

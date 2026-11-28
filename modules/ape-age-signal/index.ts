@@ -25,6 +25,14 @@ type AgeSignalNative = {
   moduleVersion(): number;
   /** Resolves (never rejects) with the platform's raw answer. */
   requestAgeSignal(): Promise<Record<string, unknown>>;
+  /* ── Significant change (moduleVersion 2, owner go 2026-11-28) ── */
+  /** iOS: requiredRegulatoryFeatures + parents' answers heard this session.
+   *  Android: the age flow + significantChangeStatus / approval date. */
+  significantChangeState?(): Promise<Record<string, unknown>>;
+  /** iOS 26.2+: PermissionKit's sheet to send a parent the request. */
+  askSignificantChange?(description: string): Promise<Record<string, unknown>>;
+  /** iOS 26.4+: the system acknowledgement sheet (adult notice). */
+  acknowledgeSignificantChange?(description: string): Promise<Record<string, unknown>>;
 };
 
 const native = requireOptionalNativeModule<AgeSignalNative>('ApeAgeSignal');
@@ -41,4 +49,23 @@ export function moduleVersion(): number {
 export async function requestAgeSignal(): Promise<Record<string, unknown> | null> {
   if (!native) return null;
   return native.requestAgeSignal();
+}
+
+/* ── Significant change (owner go 2026-11-28) ─────────────────────────────
+ * Each resolves (never rejects) with a raw answer, or null when this binary
+ * has no such function. src/features/age/significantChangeMap.ts maps them. */
+
+export async function significantChangeState(): Promise<Record<string, unknown> | null> {
+  if (!native || typeof native.significantChangeState !== 'function') return null;
+  return native.significantChangeState();
+}
+
+export async function askSignificantChange(description: string): Promise<Record<string, unknown> | null> {
+  if (!native || typeof native.askSignificantChange !== 'function') return null;
+  return native.askSignificantChange(description);
+}
+
+export async function acknowledgeSignificantChange(description: string): Promise<Record<string, unknown> | null> {
+  if (!native || typeof native.acknowledgeSignificantChange !== 'function') return null;
+  return native.acknowledgeSignificantChange(description);
 }

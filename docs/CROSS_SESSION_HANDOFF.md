@@ -728,6 +728,12 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-11-28 09:43 · ccode · 771584fb
+changed: 1.0.1: startup update wait (owner 2026-11-27 "5 seconds") — app.json updates: checkAutomatically ON_LOAD, fallbackToCacheTimeout 5000, useEmbeddedUpdate true [MD:D86]
+affects other side: <FILL — what A (backend) must re-read or adjust, or "nothing">
+needs: <FILL — what you need from A, or "nothing">
+
+
 ### 2026-11-28 09:27 · ccode · a7ccaf2c
 changed: docs: 1.0.1 build-day checks — Declared Age Range capability enabled (Comp A, owner confirmed 2026-11-28 09:26); verify the new provisioning profile carries the entitlement; Xcode 26.2+ still open [MD:E7]
 affects other side: Comp A: blocker 1 cleared (Declared Age Range on the App ID). Still open: confirm the EAS image has Xcode 26.2+.
