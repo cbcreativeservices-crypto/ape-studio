@@ -728,6 +728,11 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-11-28 10:40 · ccode · OTA 18 PUBLISHED (owner: "Publish update 18")
+changed: production OTA from dc5699bf (update branch). Android group 2cde327d-fb1e-4737-8297-9bed0988d462 (update 01a22364, runtime a903813a, build 23); iOS group e0aa6870-6e94-495b-858f-1539ed9a7d17 (update 01a22368, runtime 91355451, build 39). Contents: calculator audit round 2 K01–K12 + owner follow-ups (40ed7a8b), F1/F2 (dc5699bf), instructor school data statement (08c2da47). Gate green 25,156 on this code; eol-sync 0; fingerprints MATCH both builds; sourcemaps uploaded per platform. Pixel PROVEN: launch 1 downloaded 01a22364, launch 2 "CheckCompleteUnavailable". iPhone/iPad check is the owner's. Undo = republish OTA 17 (Android b72a3fc0 / iOS ae267bdc).
+affects other side: Comp A: calculator R2 + F1/F2 and the school statement are live for builds 23/39. Per the owner, no further production OTA during the 1.0.1 review.
+needs: nothing [MD:D52].
+
 ### 2026-11-28 09:43 · ccode · a36fc6a3
 changed: docs: must-do D90 — spring 2027 build list (real MIDI keyboard, network-device discovery, Xcode 27/scene support, effects drift fix); 1.0.1 gets the significant-change tool + sdk-57 image (owner 2026-11-28) [MD:D90]
 affects other side: <FILL — what A (backend) must re-read or adjust, or "nothing">
