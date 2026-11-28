@@ -104,7 +104,7 @@ export function clickTempoReadout(bpm: number): string {
  *  that the picture keeps step, and (Gate) why the range stops early. */
 export function clickTempoBlurb(range: ClickTempoRange, why?: string): string {
   return (
-    `Close this tray with ✕ and drag the fader to set its tempo, ${range.min} to ${range.max} BPM. ` +
+    `Drag the fader to set its tempo, ${range.min} to ${range.max} BPM. ` +
     'Slowing the tempo also slows how fast the picture moves, so the picture keeps step with what you hear.' +
     (why ? ` ${why}` : '')
   );

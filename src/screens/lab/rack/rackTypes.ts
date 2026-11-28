@@ -202,6 +202,12 @@ export type DockParam =
          *  glass reacts; the lane binds when the tray is closed instead of on
          *  each pick. Default = pick-and-go straight to the slider. */
         sticky?: boolean;
+        /** ADDITIVE (owner 2026-11-28, click tempo): a STICKY chooser that
+         *  also binds the lane on every pick, while the tray stays open. The
+         *  learner sees the slider for what they just chose (CLICK → its
+         *  TEMPO) without having to know that ✕ hands the lane over. A pick
+         *  that leaves this key a non-fader simply falls back (effBoundId). */
+        bindOnPick?: boolean;
         /** In-tray reset (reset-in-container rule) — e.g. "FLATTEN ALL BANDS"
          *  when each option carries its own value. */
         onReset?: { label: string; onPress: () => void };

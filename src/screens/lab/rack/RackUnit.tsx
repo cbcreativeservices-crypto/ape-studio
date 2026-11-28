@@ -304,6 +304,10 @@ export function RackUnit({
             if (!openParam.chooser?.sticky) {
               setOpenTrayId(null);
               setBoundId(openParam.id); // hand straight back to the slider
+            } else if (openParam.chooser?.bindOnPick) {
+              // Sticky + bindOnPick (owner 2026-11-28): the tray stays open for
+              // A/B, and the lane already shows this key's slider.
+              setBoundId(openParam.id);
             }
           },
           helpKey: openParam.helpKey,
