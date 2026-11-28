@@ -728,16 +728,22 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-11-28 10:16 · ccode · 8c1b6d30
+changed: Merge today's branch (ota-after-approval-39-23 @ a36fc6a3+) into forum-next-build: calculator F1 + F2 [MD:D52]
+affects other side: nothing on the server. 1.0.1 code-complete pending the owner's build go; update branch fully merged.
+needs: nothing [MD:E7].
+
+
 ### 2026-11-28 09:43 · ccode · 771584fb
 changed: 1.0.1: startup update wait (owner 2026-11-27 "5 seconds") — app.json updates: checkAutomatically ON_LOAD, fallbackToCacheTimeout 5000, useEmbeddedUpdate true [MD:D86]
-affects other side: <FILL — what A (backend) must re-read or adjust, or "nothing">
-needs: <FILL — what you need from A, or "nothing">
+affects other side: nothing on the server. 1.0.1 code-complete pending the owner's build go; update branch fully merged.
+needs: nothing [MD:E7].
 
 
 ### 2026-11-28 09:43 · ccode · a36fc6a3
 changed: docs: must-do D90 — spring 2027 build list (real MIDI keyboard, network-device discovery, Xcode 27/scene support, effects drift fix); 1.0.1 gets the significant-change tool + sdk-57 image (owner 2026-11-28) [MD:D90]
-affects other side: <FILL — what A (backend) must re-read or adjust, or "nothing">
-needs: <FILL — what you need from A, or "nothing">
+affects other side: nothing on the server. 1.0.1 code-complete pending the owner's build go; update branch fully merged.
+needs: nothing [MD:E7].
 
 
 ### 2026-11-28 09:27 · ccode · a7ccaf2c
