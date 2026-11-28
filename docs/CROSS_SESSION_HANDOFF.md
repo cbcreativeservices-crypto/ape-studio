@@ -728,6 +728,12 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-11-28 10:31 · ccode · f15bc463
+changed: eas.json: preview (test) build matches the store image (sdk-57, Xcode 26.6) and builds an installable Android APK (owner 2026-11-28 'Start test build') [MD:E7]
+affects other side: nothing on the server. Test builds: Android 24 (dbb74584) PASSED on the Pixel; iOS 9d53201f failed signing (stale ad-hoc profile lacks Associated Domains + Declared Age Range) — owner re-runs interactively.
+needs: nothing
+
+
 ### 2026-11-28 10:16 · ccode · 8c1b6d30
 changed: Merge today's branch (ota-after-approval-39-23 @ a36fc6a3+) into forum-next-build: calculator F1 + F2 [MD:D52]
 affects other side: nothing on the server. 1.0.1 code-complete pending the owner's build go; update branch fully merged.
