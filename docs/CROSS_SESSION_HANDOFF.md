@@ -728,6 +728,12 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-11-28 11:52 · ccode · b7e6b82b
+changed: Merge update branch (5e47172f) into forum-next-build: Delay lab ping-pong hint (owner 2026-11-28)
+affects other side: nothing on the server. 1.0.1 now carries the ping-pong hint; still code-complete, waiting on the iOS test build (owner Apple login) and the owner's store-build go.
+needs: nothing
+
+
 ### 2026-11-28 11:44 · ccode · 78174e30
 changed: Delay lab ping-pong hint: TIME 250 ms, FDBK 75%, MIX 100% WET so the bounce is heard (owner 2026-11-28). Test build 24 (Android, preview) PASSED on the Pixel: no AD_ID, Play age check answers, Signal Chain LOW CUT→GATE, Bluetooth picture in time (owner). iOS test build 9d53201f failed signing (stale ad-hoc profile); owner re-runs it with Apple login.
 affects other side: nothing (app text only; unpublished)

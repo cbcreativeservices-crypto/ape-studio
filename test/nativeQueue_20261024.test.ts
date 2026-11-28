@@ -176,7 +176,8 @@ test('iPad: front/top omni data source preferred; never throws; no-op off iPad',
   const at = start.indexOf('preferIPadOmniMic(session)');
   assert.ok(at > start.indexOf('try session.setActive(true, options: [])'));
   assert.ok(at < start.indexOf('let engine = AVAudioEngine()'));
-  assert.match(start, /try session\.setCategory\(\.playAndRecord, mode: \.measurement, options: \[\.defaultToSpeaker\]\)/);
+  // + .allowBluetoothA2DP (owner 2026-11-28): output-only, the mic stays built-in.
+  assert.match(start, /try session\.setCategory\(\.playAndRecord, mode: \.measurement, options: \[\.defaultToSpeaker, \.allowBluetoothA2DP\]\)/);
 });
 
 test('#9 (verify only): the silence check reads a per-chunk PEAK, not a decaying level', () => {

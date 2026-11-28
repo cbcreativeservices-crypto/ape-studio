@@ -399,7 +399,11 @@ public class ApeDspModule: Module {
     // playback-capable session (still playAndRecord so a later capture start
     // does not fight the category).
     if !running {
-      try session.setCategory(.playAndRecord, mode: .default, options: [.defaultToSpeaker])
+      // .allowBluetoothA2DP (owner 2026-11-28, iPhone test build 41): without it
+      // iOS never routes .playAndRecord output to Bluetooth headphones — the
+      // engine played on the speaker with a headset connected. A2DP is OUTPUT
+      // only: the mic stays the built-in one (never the headset's HFP mic).
+      try session.setCategory(.playAndRecord, mode: .default, options: [.defaultToSpeaker, .allowBluetoothA2DP])
       try session.setActive(true, options: [])
     }
     // While capture runs, ONE core serves both directions: keep the rate the
@@ -520,7 +524,9 @@ public class ApeDspModule: Module {
     let session = AVAudioSession.sharedInstance()
 
     // Category + MEASUREMENT mode (functional spec §1.2 — non-negotiable).
-    try session.setCategory(.playAndRecord, mode: .measurement, options: [.defaultToSpeaker])
+    // .allowBluetoothA2DP: Bluetooth headphones play the output (owner
+    // 2026-11-28); input stays the built-in mic, so measurements are unchanged.
+    try session.setCategory(.playAndRecord, mode: .measurement, options: [.defaultToSpeaker, .allowBluetoothA2DP])
     // Request, then READ BACK — the hardware decides (tech spec §2.1).
     try? session.setPreferredSampleRate(48_000)
     try? session.setPreferredIOBufferDuration(0.01)
