@@ -734,6 +734,12 @@ affects other side: <FILL — what A (backend) must re-read or adjust, or "nothi
 needs: <FILL — what you need from A, or "nothing">
 
 
+### 2026-11-28 09:43 · ccode · a36fc6a3
+changed: docs: must-do D90 — spring 2027 build list (real MIDI keyboard, network-device discovery, Xcode 27/scene support, effects drift fix); 1.0.1 gets the significant-change tool + sdk-57 image (owner 2026-11-28) [MD:D90]
+affects other side: <FILL — what A (backend) must re-read or adjust, or "nothing">
+needs: <FILL — what you need from A, or "nothing">
+
+
 ### 2026-11-28 09:27 · ccode · a7ccaf2c
 changed: docs: 1.0.1 build-day checks — Declared Age Range capability enabled (Comp A, owner confirmed 2026-11-28 09:26); verify the new provisioning profile carries the entitlement; Xcode 26.2+ still open [MD:E7]
 affects other side: Comp A: blocker 1 cleared (Declared Age Range on the App ID). Still open: confirm the EAS image has Xcode 26.2+.
