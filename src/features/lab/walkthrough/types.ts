@@ -26,6 +26,8 @@
  *     the drawing's own proportions (Walk.glass);
  *   a.b.c         — a free-form named spot on a page with no Rack Unit (a
  *     scene page: 'ge.08.scenario'), wrapped in <WalkAnchor id="…"> (adapt.ts);
+ *   box:<name>    — a part of a spot tip's control, as shares of it
+ *     (spotTip.ts SpotTip.boxes: one half of a two-part switch);
  *   guideMe       — the big ▶ GUIDE ME STEP BY STEP button (GuideMeKey.tsx);
  *   info          — the header ⓘ (ScreenGuideKey).
  */
@@ -44,6 +46,7 @@ export type AnchorId =
   | `chip:${string}`
   | `well:${string}`
   | `glass:${string}`
+  | `box:${string}`
   | `${string}.${string}`;
 
 /** A value the page reports in real units (ms, a 0–1 ratio, Hz, on/off, a source name). */

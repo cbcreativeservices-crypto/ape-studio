@@ -876,7 +876,7 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
  * Low-Light holds it at full brightness, a steady bright outline. It takes no
  * touch and moves nothing.
  */
-function TapPulse({ rect, lowLight }: { rect: Rect; lowLight: boolean }) {
+export function TapPulse({ rect, lowLight }: { rect: Rect; lowLight: boolean }) {
   const pulse = usePulseStyle(true);
   return (
     <Animated.View

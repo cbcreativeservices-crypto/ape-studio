@@ -163,3 +163,23 @@ export function takeWalkHandoff(walkId: string, session: string | undefined): nu
   handoff = null;
   return h.at;
 }
+
+// ── ANCHOR TAPS ──────────────────────────────────────────────────────────────
+// A tap inside a WalkAnchor (a spot tip moves on when the student taps the very
+// control it is about, owner 2026-11-29). Only a short, still touch counts: a
+// scroll that starts on the control is not a tap. Nothing listens unless a tip
+// is up.
+type AnchorTapListener = (id: string) => void;
+const anchorTaps = new Set<AnchorTapListener>();
+export function noteAnchorTap(id: string): void {
+  for (const l of [...anchorTaps]) l(id);
+}
+export function onAnchorTap(l: AnchorTapListener): () => void {
+  anchorTaps.add(l);
+  return () => {
+    anchorTaps.delete(l);
+  };
+}
+export function anchorTapListening(): boolean {
+  return anchorTaps.size > 0;
+}
