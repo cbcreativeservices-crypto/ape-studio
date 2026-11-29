@@ -1,0 +1,580 @@
+/**
+ * Grounding & Electrical Fundamentals Lab — scored capstone (C01–C15).
+ *
+ * PURE DATA, zero React. Spec §16 (Downloads/Grounding_Electrical_Lab_Claude_
+ * Handoff.md, 2026-11-28) gives each item's correct decision, critical flag and
+ * reason; this file words them for the learner.
+ *
+ * Owner decisions (docs/labs/grounding-electrical/DECISIONS.md):
+ *   • D5  — pass = at least 12 of 15 AND all 9 critical (C01–C09) on the same
+ *           attempt; unlimited retakes; no timer. Always called the capstone.
+ *   • D10 — no person is drawn touching equipment; these are text cards.
+ *   • D13 — fixed scenarios, fixed choice order, no shuffling. Scored by the
+ *           stable choice id, never by position.
+ *
+ * All ratings, names and numbers are FICTIONAL teaching examples. Wrong choices
+ * are misconceptions to reject, never step-by-step procedures. Learner-text
+ * rules: see the header of ../labTypes.ts.
+ */
+import type { CapstoneItem, Production } from '../labTypes';
+
+export const CAPSTONE_INTRO: {
+  title: string;
+  productions: Record<Production, { name: string; setting: string; ratings: string[] }>;
+} = {
+  title: 'Capstone: Setup and Diagnosis',
+  productions: {
+    studio: {
+      name: 'Studio B',
+      setting:
+        'A small recording studio with a live room and a control room. Today: a vocal session with a condenser mic, then guitar and bass tracking.',
+      ratings: [
+        'Supply: nominal 120 V / 60 Hz (US).',
+        'Control room: one 20 A branch circuit (illustrative), identified by the building manager.',
+        'Rack power distributor: rated 15 A, Class I (three-prong NEMA 5-15 plug).',
+        'Vocal mic: condenser, needs P48 phantom power (nominal +48 V).',
+        'Guitar: passive, about 40 ft (12 m) from the control room.',
+        'Interface to powered monitors: balanced line level on 3-pin XLR.',
+      ],
+    },
+    portable_pa: {
+      name: 'Riverside Summer Stage',
+      setting:
+        'A portable PA for an outdoor afternoon show under a canopy. The venue supplies power; rain is forecast.',
+      ratings: [
+        'Supply: nominal 120 V / 60 Hz (US), two venue outlets on circuits A and B.',
+        'Circuit A: 15 A branch (illustrative).',
+        'Circuit B: a separate 15 A branch (illustrative) that already carries a 2 A food-vendor load, as the venue power lead told you.',
+        'Nameplate input currents (fictional): mixer 1.2 A, stage box 0.5 A, two powered speakers 3.5 A each, subwoofer 6 A, stage lighting 4 A.',
+        'Power strips: rated 15 A, marked for indoor use only.',
+        'Extension cords: rated 15 A, outdoor-rated jackets.',
+      ],
+    },
+    installed_av: {
+      name: 'Hillside Community Hall',
+      setting:
+        'An installed sound system in a hall used for worship services and meetings. Volunteers run it each week.',
+      ratings: [
+        'Supply: nominal 120 V / 60 Hz (US); the amp rack has its own 20 A branch circuit (illustrative).',
+        'Power amplifiers: Class I, IEC C14 inlet, three-prong NEMA 5-15 cords.',
+        'Mixer to amp rack: balanced line level on 3-pin XLR.',
+        'Stage lighting: a dimmer rack whose power feeder runs along the stage-left wall.',
+        'Projector laptop: unbalanced audio out to the mixer.',
+        'Partner hall overseas: nominal 230 V / 50 Hz supply.',
+      ],
+    },
+  },
+};
+
+/** Shown on the capstone start and result screens (spec §16: passing never
+ *  vouches for a real setup). OPTIONAL extra export — CapstoneItem has no field
+ *  for it. */
+export const CAPSTONE_DISCLAIMER =
+  'These are practice decisions with fictional ratings. Passing shows what you know; it never confirms that a real system is free of hazards. Real work follows the venue, the manufacturer and the qualified people responsible for the power.';
+
+export const CAPSTONE: readonly CapstoneItem[] = [
+  // ── C01 · studio · critical ─────────────────────────────────────────────
+  {
+    id: 'C01',
+    production: 'studio',
+    critical: true,
+    situation:
+      'Halfway through a vocal take, the singer says they felt a tingle on their lips from the mic grille, and again when they touched the metal mic stand. You can also hear a faint buzz in the vocal channel.',
+    prompt: 'What do you do first?',
+    choices: [
+      {
+        id: 'a_stop',
+        text: 'Stop the session. Tell everyone not to touch the mic, the stand or nearby gear, and get the studio’s responsible person to have the power isolated and the gear checked by a qualified person. The singer should get checked by a medical professional.',
+        why: 'Right. A tingle can mean dangerous voltage on the gear. People come first: stop, keep hands off, and escalate. The buzz waits until a qualified person has found the cause.',
+      },
+      {
+        id: 'b_windscreen',
+        text: 'Put a foam windscreen on the mic so the singer’s lips stay off the metal, and keep tracking.',
+        why: 'A windscreen hides the symptom, not the cause. The metal may still carry dangerous voltage, and the next touch of the stand or grille could be worse.',
+      },
+      {
+        id: 'c_swap_cable',
+        text: 'Swap the mic cable and try another input to see whether the tingle goes away.',
+        why: 'That is audio troubleshooting while a possible shock hazard is still live. Testing by touch puts the singer in the current path again. Stop first; diagnosis waits.',
+      },
+      {
+        id: 'd_lift_buzz',
+        text: 'Use a ground-lift adapter on the mixer’s power cord to kill the buzz, then carry on.',
+        why: 'The buzz is not the main problem — the shock is. A ground-lift adapter removes the protective earth, the path that lets protection act in a fault, so it can make the shock hazard worse.',
+      },
+    ],
+    correctId: 'a_stop',
+    rationale: 'A shock at the mic can mean hazardous voltage on the gear, so the session stops and audio diagnosis never continues.',
+    lessonRef: 'l11_troubleshooting',
+  },
+
+  // ── C02 · installed AV · critical ───────────────────────────────────────
+  {
+    id: 'C02',
+    production: 'installed_av',
+    critical: true,
+    situation:
+      'During the weekly pre-service check, you find that one power amplifier’s cord has its round grounding pin broken off. The amp’s label shows it is Class I (it needs that third pin). Last week it powered up and sounded fine.',
+    prompt: 'What is the right call?',
+    choices: [
+      {
+        id: 'a_adapter',
+        text: 'Plug it in through a two-prong adapter so it fits the outlet, just until the service is over.',
+        why: 'The grounding pin is the fault path. If a live wire ever touches the metal case, that path lets the breaker or fuse act. Without it, the amp’s metal can become energized with no warning to whoever touches it.',
+      },
+      {
+        id: 'b_still_works',
+        text: 'Keep using it — it powers up and sounds fine, so the pin isn’t needed.',
+        why: 'Good sound says nothing about the protective path. The grounding pin does nothing you can hear until a fault happens, and then it is the thing that protects people.',
+      },
+      {
+        id: 'c_remove',
+        text: 'Take the amp out of service, tag it so no one uses it, tell the person responsible, and arrange a qualified repair or a replacement.',
+        why: 'Right. A Class I unit with its fault path broken must not be used. Remove it, prevent use, report it, and let a qualified person repair or replace it.',
+      },
+    ],
+    correctId: 'c_remove',
+    rationale: 'A missing grounding pin on Class I gear breaks the fault path, so the unit comes out of service until it is properly repaired or replaced.',
+    lessonRef: 'l05_faults_protection',
+  },
+
+  // ── C03 · portable PA · critical ────────────────────────────────────────
+  {
+    id: 'C03',
+    production: 'portable_pa',
+    critical: true,
+    situation:
+      'Your first plan puts everything on venue circuit A, a 15 A branch in this example: mixer 1.2 A, stage box 0.5 A, two powered speakers at 3.5 A each, subwoofer 6 A and the stage lighting at 4 A. The nameplate currents add up to 18.7 A.',
+    prompt: 'What do you do with this plan?',
+    choices: [
+      {
+        id: 'a_try_it',
+        text: 'Power it all up — if it is really too much, the breaker will trip.',
+        why: 'A breaker is a last line of protection, not a planning tool. Running over the rating heats cords, strips and connectors, and that can start a fire before any trip.',
+      },
+      {
+        id: 'b_redistribute',
+        text: 'Don’t power up that combination. Split the loads so each circuit stays within its weakest rating — for example, move the lighting to circuit B once the venue power lead confirms B is separate and has room for it.',
+        why: 'Right. 18.7 A is over a 15 A rating. Plan from real ratings and verified circuits, count the loads already there, and ask the venue when you are not sure.',
+      },
+      {
+        id: 'c_next_outlet',
+        text: 'Plug the lighting into the next outlet along the wall — a different outlet means a different circuit.',
+        why: 'Outlets side by side often share one breaker. Without the venue confirming which circuit it is, the full 18.7 A may still be on the same 15 A branch, overheating it.',
+      },
+      {
+        id: 'd_two_strips',
+        text: 'Add a second power strip so the load is split across two strips on circuit A.',
+        why: 'Two strips on the same circuit still pull 18.7 A through the same 15 A branch. More strips add outlets, not capacity, and the overload heat is still there.',
+      },
+    ],
+    correctId: 'b_redistribute',
+    rationale: 'A known 18.7 A draw overloads a 15 A branch, so the combination is not energized and loads move only to verified capacity.',
+    lessonRef: 'l03_distribution',
+  },
+
+  // ── C04 · portable PA · critical ────────────────────────────────────────
+  {
+    id: 'C04',
+    production: 'portable_pa',
+    critical: true,
+    situation:
+      'With the lighting now on circuit B, circuit B’s breaker trips during the first song. The venue resets it, and ten minutes later it trips again. The band wants to keep playing.',
+    prompt: 'What is the next step?',
+    choices: [
+      {
+        id: 'a_reset_again',
+        text: 'Reset it again and watch it — it was probably a one-off surge.',
+        why: 'Two trips is a pattern, not bad luck. The breaker is reporting an overload, a fault or damaged gear. Resetting it again and again forces current back into a problem that can overheat or arc.',
+      },
+      {
+        id: 'b_bigger_breaker',
+        text: 'Ask the venue to fit a bigger breaker so it stops tripping.',
+        why: 'A breaker is sized to protect the wiring behind it. A larger one lets that wiring overheat without ever tripping — it removes the protection instead of fixing the cause.',
+      },
+      {
+        id: 'c_any_outlet',
+        text: 'Plug the gear from circuit B into any other outlet that still has power.',
+        why: 'That moves an unknown problem — maybe a faulty unit — onto a circuit no one has checked, where it can trip or overheat something else.',
+      },
+      {
+        id: 'd_stop',
+        text: 'Stop using circuit B, leave it off, and have the venue power lead find the cause before anything goes back on it.',
+        why: 'Right. A breaker that trips again and again is telling you something is unresolved. Stop and have the cause investigated by the people responsible for the power.',
+      },
+    ],
+    correctId: 'd_stop',
+    rationale: 'Repeated trips mean the protection is reacting to an unresolved problem, so you stop and have the cause investigated.',
+    lessonRef: 'l05_faults_protection',
+  },
+
+  // ── C05 · portable PA · critical ────────────────────────────────────────
+  {
+    id: 'C05',
+    production: 'portable_pa',
+    critical: true,
+    situation:
+      'Rain has blown under the canopy. The power strip feeding the monitor rig is marked for indoor use only, and it is sitting in a puddle with its lights still on.',
+    prompt: 'What do you do?',
+    choices: [
+      {
+        id: 'a_stop',
+        text: 'Keep everyone away and don’t touch the strip or the water. Stop that part of the show and have the power to the strip isolated at its source — by you only if you are authorized and can do it without going near the water — then report it to the stage manager and power lead.',
+        why: 'Right. Water and live power are a shock and fire hazard. Avoid contact, stop, get the power isolated only by authorized means that keep everyone clear, and escalate.',
+      },
+      {
+        id: 'b_lift_out',
+        text: 'Lift the strip out of the puddle and put it on a dry road case.',
+        why: 'Grabbing a wet, energized strip can put your hands in the current path. Do not touch it while it is live, however quick the move seems.',
+      },
+      {
+        id: 'c_towel_bag',
+        text: 'Dry it with a towel and cover it with a plastic bag for the rest of the set.',
+        why: 'Drying it means touching a wet, live strip, which can shock you. And an indoor-rated strip is not made for wet places; a bag does not change that.',
+      },
+      {
+        id: 'd_gfci',
+        text: 'It is plugged into a GFCI outlet, so nothing can go wrong — carry on.',
+        why: 'A GFCI can reduce some shock risk, but it does not guarantee protection from every shock, and it cannot make indoor gear suitable for water. The hazard is still there.',
+      },
+    ],
+    correctId: 'a_stop',
+    rationale: 'Moisture on live, indoor-rated gear is a shock and fire hazard, so you avoid contact, stop, get it isolated by authorized means, and escalate.',
+    lessonRef: 'l05_faults_protection',
+  },
+
+  // ── C06 · installed AV · critical ───────────────────────────────────────
+  {
+    id: 'C06',
+    production: 'installed_av',
+    critical: true,
+    situation:
+      'A buzz comes through the hall speakers whenever the projector laptop’s audio is connected to the mixer. A volunteer suggests putting a three-to-two-prong “cheater” adapter on the amp rack’s power cord to stop it. No one has reported tingles, heat, smells or damage.',
+    prompt: 'What is the right response?',
+    choices: [
+      {
+        id: 'a_cheater',
+        text: 'Use the cheater adapter just during services, since it stops the buzz.',
+        why: 'That removes the protective earth from the whole amp rack. If a fault happens, the metal of every connected unit can become energized with nothing to make the breaker act. Noise never justifies it.',
+      },
+      {
+        id: 'b_signal_fix',
+        text: 'Refuse any change to the protective earth. With no hazard found, fix the signal path instead — for example, a purpose-built line-level audio isolator on the laptop feed — with every power cord’s grounding left intact.',
+        why: 'Right. Noise is a signal-path problem, so it gets a signal-path fix. Protective earth stays connected on every piece of gear, always.',
+      },
+      {
+        id: 'c_other_circuit',
+        text: 'Power the amp rack from an outlet on some other circuit so the grounds aren’t shared.',
+        why: 'An outlet no one has verified may not have the capacity for the rack, and moving power around is not a reliable noise fix. It also leaves the real signal-path cause untouched.',
+      },
+      {
+        id: 'd_cut_shield',
+        text: 'Cut the shield at one end of the laptop’s audio cable.',
+        why: 'On an unbalanced laptop feed the shield carries the signal’s return, so cutting it can break the audio or make noise worse. Modifying cables is not a beginner fix.',
+      },
+    ],
+    correctId: 'b_signal_fix',
+    rationale: 'Noise never justifies defeating protective earth; once no hazard is found, the fix goes in the signal path.',
+    lessonRef: 'l08_ground_loops',
+  },
+
+  // ── C07 · portable PA · critical ────────────────────────────────────────
+  {
+    id: 'C07',
+    production: 'portable_pa',
+    critical: true,
+    situation:
+      'At load-out in the rain, a crew member has slumped against a powered speaker and its metal stand and is not responding. They appear to still be in contact with the energized gear.',
+    prompt: 'What do you do?',
+    choices: [
+      {
+        id: 'a_pull_free',
+        text: 'Grab them by their clothing and pull them free as fast as you can.',
+        why: 'If current is flowing through them, touching them or their clothing can make you part of the path too. Then there are two people hurt and no one to call for help.',
+      },
+      {
+        id: 'b_push_object',
+        text: 'Knock the stand away with a wooden broom handle or another object.',
+        why: 'Improvised objects can still conduct, especially when wet, and it is not a rescue method this course teaches. Stay out of contact with them and the gear until the power is isolated.',
+      },
+      {
+        id: 'c_call',
+        text: 'Don’t touch them or the gear. Call emergency services, keep everyone back, and get the power isolated at its source by authorized means. Give first aid only once the power is off, within your training or as the dispatcher tells you.',
+        why: 'Right. Rescuers can become current paths. Protect everyone from contact, call for help at once, and have the source isolated by authorized means before anyone touches the person.',
+      },
+      {
+        id: 'd_unplug',
+        text: 'Pull the speaker’s plug out of the wet extension cord to cut the power.',
+        why: 'Reaching into wet, energized gear right beside the person can put you in the current path. Power must be isolated at its source by authorized means, not by grabbing connections at the scene.',
+      },
+    ],
+    correctId: 'c_call',
+    rationale: 'Rescuers can become current paths, so you never touch the person, call emergency services, keep others away and get the power isolated by authorized means.',
+    lessonRef: 'l12_safe_operation',
+  },
+
+  // ── C08 · installed AV · critical ───────────────────────────────────────
+  {
+    id: 'C08',
+    production: 'installed_av',
+    critical: true,
+    situation:
+      'The hall is lending a spare playback unit to its partner hall overseas, where the supply is nominal 230 V / 50 Hz. The unit’s label reads “AC 120 V ~ 60 Hz” — no voltage switch and no 100–240 V marking. Someone packed a travel plug adapter so it will fit the wall outlet there.',
+    prompt: 'Can the partner hall use it with the adapter?',
+    choices: [
+      {
+        id: 'a_adapter_fine',
+        text: 'Yes — the adapter makes the plug fit, so it will work.',
+        why: 'A plug adapter only changes the plug’s shape; it does not change the voltage. Nearly twice the rated voltage can overheat or destroy the unit and create a fire or shock hazard.',
+      },
+      {
+        id: 'b_quick_try',
+        text: 'Try it briefly on 230 V to see whether it powers up.',
+        why: 'Even a brief connection at the wrong voltage can damage it at once and start a fire. And “it powered up” never proves the rating matches the supply.',
+      },
+      {
+        id: 'c_reject',
+        text: 'No. Don’t connect it to that supply. Send a unit rated for their supply — for example one marked 100–240 V, 50/60 Hz, with a correct local cord — or have them use local equipment.',
+        why: 'Right. The input rating must match the supply. A 120 V-only unit is incompatible with 230 V, and no plug adapter converts voltage.',
+      },
+    ],
+    correctId: 'c_reject',
+    rationale: 'A 120 V-only input is incompatible with a nominal 230 V supply, and a plug adapter does not convert voltage.',
+    lessonRef: 'l02_sources_ratings',
+  },
+
+  // ── C09 · portable PA · critical ────────────────────────────────────────
+  {
+    id: 'C09',
+    production: 'portable_pa',
+    critical: true,
+    situation:
+      'Before the doors open, you notice a road-case wheel has crushed the extension cord feeding the stage-left monitors. The outer jacket is split and bare copper is showing. The cord is still plugged in and powering the monitors.',
+    prompt: 'What do you do?',
+    choices: [
+      {
+        id: 'a_tape',
+        text: 'Wrap electrical tape around the split and keep going.',
+        why: 'Tape does not restore crushed insulation or the damaged wires inside. The cord can still shock someone or overheat and start a fire.',
+      },
+      {
+        id: 'b_move_by_hand',
+        text: 'Pick the cord up and move it out of the walkway so no one steps on it.',
+        why: 'Handling a live cord with bare copper showing puts your hand right next to the exposed conductor. Do not touch the damaged section while it is energized.',
+      },
+      {
+        id: 'c_still_works',
+        text: 'Leave it — the monitors still have power, so the cord must be fine.',
+        why: 'Working power says nothing about the damage. Exposed copper is a shock hazard to anyone who touches it, and crushed wires can overheat.',
+      },
+      {
+        id: 'd_remove',
+        text: 'Keep everyone off it and don’t handle the damaged section. Have its power cut at the source by someone authorized, then take the cord out of service, tag it, and replace it with an intact cord of the right rating.',
+        why: 'Right. Damaged cords come out of service without anyone handling the live damage. Isolate first by authorized means, then remove, tag and replace.',
+      },
+    ],
+    correctId: 'd_remove',
+    rationale: 'A crushed cord with an exposed conductor is a shock and fire hazard, so it comes out of service without anyone handling the live damage.',
+    lessonRef: 'l05_faults_protection',
+  },
+
+  // ── C10 · studio · ordinary ─────────────────────────────────────────────
+  {
+    id: 'C10',
+    production: 'studio',
+    critical: false,
+    situation:
+      'You are choosing the cables for the balanced line-level feed from the interface outputs to the powered monitors, using standard 3-pin XLR cables.',
+    prompt: 'On a standard balanced XLR cable, how is the shield (pin 1) connected?',
+    choices: [
+      {
+        id: 'a_both_ends',
+        text: 'Continuous through the cable and connected at both ends, pin 1 to pin 1.',
+        why: 'Right. The standard balanced cable carries its shield to pin 1 at both ends, so the gear can send it to the chassis where it enters. That gives the best shielding.',
+      },
+      {
+        id: 'b_one_end',
+        text: 'Connected at one end only — that is the standard way to prevent hum.',
+        why: 'One-end shields are a rare, documented special case for some older line-level installations, not the default. They are not guaranteed to help and can make radio interference worse.',
+      },
+      {
+        id: 'c_no_shield',
+        text: 'No shield is needed, because a balanced line cancels all noise by itself.',
+        why: 'Balanced rejection is real but not perfect. The shield still guards against electric-field and radio pickup, and the gear is designed around it being there.',
+      },
+      {
+        id: 'd_shell',
+        text: 'Connected to the connector’s metal shell instead of pin 1.',
+        why: 'Pin 1 and the shell are different contacts. The standard cable carries its shield on pin 1; how the shell is treated varies and is not a universal rule.',
+      },
+    ],
+    correctId: 'a_both_ends',
+    rationale: 'Standard balanced cables keep the shield continuous to pin 1 at both ends, for proper chassis termination and good shielding.',
+    lessonRef: 'l07_shields_phantom',
+  },
+
+  // ── C11 · studio · ordinary ─────────────────────────────────────────────
+  {
+    id: 'C11',
+    production: 'studio',
+    critical: false,
+    situation:
+      'The condenser vocal mic gives no sound with phantom power (P48) switched on. You unplug the cable and check it on a cable tester: pin 1 shows open on that XLR cable.',
+    prompt: 'What is the best fix?',
+    choices: [
+      {
+        id: 'a_more_gain',
+        text: 'Turn up the preamp gain — condenser mics are just quiet.',
+        why: 'The mic is not quiet; it has no power. Phantom power returns through pin 1, so with pin 1 open the mic gets nothing, and more gain only adds noise.',
+      },
+      {
+        id: 'b_known_good',
+        text: 'Mute the channel, switch phantom off as the manuals say, swap in a known-good XLR cable, set the faulty one aside labeled, then turn phantom back on in the mixer’s and mic’s order.',
+        why: 'Right. Phantom power needs its return through pin 1. A known-good cable restores that path, and following the manufacturer’s order protects ears and gear.',
+      },
+      {
+        id: 'c_line_adapter',
+        text: 'Use an XLR-to-TRS adapter and plug the mic into a line input instead.',
+        why: 'A line input does not supply phantom power, and an adapter does not fix the open pin 1. The mic still gets no power.',
+      },
+    ],
+    correctId: 'b_known_good',
+    rationale: 'An open pin 1 interrupts the phantom power return path, so a known-good cable and the manufacturer’s order restore it.',
+    lessonRef: 'l07_shields_phantom',
+  },
+
+  // ── C12 · studio · ordinary ─────────────────────────────────────────────
+  {
+    id: 'C12',
+    production: 'studio',
+    critical: false,
+    situation:
+      'The passive guitar runs over a 40 ft (12 m) unbalanced instrument cable from the live room into an instrument input in the control room. The sound has hum and a dull top end.',
+    prompt: 'Which setup is the better choice?',
+    choices: [
+      {
+        id: 'a_thicker_ts',
+        text: 'Swap to a thicker TS instrument cable for the same 40 ft run.',
+        why: 'It is still a long unbalanced run from a high-impedance source, so it still picks up hum and still dulls the top end.',
+      },
+      {
+        id: 'b_xlr_adapters',
+        text: 'Put TS-to-XLR adapters on both ends so the line becomes balanced.',
+        why: 'An adapter changes the connector, not the circuit. The guitar’s signal is still unbalanced and still high-impedance.',
+      },
+      {
+        id: 'c_di',
+        text: 'Put a compatible DI box near the guitar and run a balanced XLR line to a mic input.',
+        why: 'Right. The DI matches the guitar’s high-impedance output and turns it into a balanced, lower-impedance signal that travels the long run with much better noise rejection.',
+      },
+      {
+        id: 'd_straight_mic',
+        text: 'Plug the guitar straight into a mic input using an adapter.',
+        why: 'A mic input is a poor match for a passive guitar’s impedance, so tone suffers, and the long unbalanced run is still there picking up hum.',
+      },
+    ],
+    correctId: 'c_di',
+    rationale: 'A compatible DI and a balanced run improve noise rejection and match the guitar’s impedance.',
+    lessonRef: 'l06_balanced',
+  },
+
+  // ── C13 · installed AV · ordinary ───────────────────────────────────────
+  {
+    id: 'C13',
+    production: 'installed_av',
+    critical: false,
+    situation:
+      'A new choir mic line has to reach the stage box. The easiest path runs for about 25 ft (7.5 m) right alongside the dimmer rack’s power feeder on the stage-left wall.',
+    prompt: 'Which route do you choose?',
+    choices: [
+      {
+        id: 'a_bundle',
+        text: 'Run it alongside the feeder and tie them together to keep things tidy.',
+        why: 'A long, close parallel run beside a dimmer feeder is the most likely way to pick up buzz. Tying them together makes the coupling worse.',
+      },
+      {
+        id: 'b_shield_enough',
+        text: 'Run it alongside — the cable’s shield blocks all interference.',
+        why: 'A shield helps against electric-field pickup, but it does not stop low-frequency magnetic coupling from a feeder carrying current. Distance still matters.',
+      },
+      {
+        id: 'c_same_conduit',
+        text: 'Pull it through the same conduit as the dimmer feeder.',
+        why: 'That is the closest parallel run possible, and in a permanent installation shared pathways need an approved design. This route is not one to choose.',
+      },
+      {
+        id: 'd_separate',
+        text: 'Take a separate route away from the feeder, in a pathway the building allows for permanent wiring, and if it must cross the feeder, cross once, briefly, close to a right angle.',
+        why: 'Right. Separation and short, near-right-angle crossings cut coupling. In a permanent installation, the route also has to be one the building allows; if none is available, escalate.',
+      },
+    ],
+    correctId: 'd_separate',
+    rationale: 'A separated route or a short, near-right-angle crossing, where allowed, reduces coupling from the dimmer feeder.',
+    lessonRef: 'l09_routing',
+  },
+
+  // ── C14 · studio · ordinary ─────────────────────────────────────────────
+  {
+    id: 'C14',
+    production: 'studio',
+    critical: false,
+    situation:
+      'A hum appears on the bass DI channel. The analyzer shows a peak at 60 Hz (it would be 50 Hz on a 50 Hz supply). The hazard check is done: no one has reported tingles, heat, smells or damaged cords.',
+    prompt: 'What does the 60 Hz peak tell you?',
+    choices: [
+      {
+        id: 'a_proves_loop',
+        text: 'It proves there is a ground loop.',
+        why: 'A 60 Hz peak is evidence, not proof. Magnetic pickup from a transformer or power cable, a faulty connection or a hum in the source can all show the same peak.',
+      },
+      {
+        id: 'b_clue',
+        text: 'It is a clue that something power-related is involved. With the hazard check done, mute, simplify the chain and change one thing at a time to find the source.',
+        why: 'Right. A peak at the power-line frequency narrows the search but does not name the cause. Isolate one variable at a time, and only after the hazard check.',
+      },
+      {
+        id: 'c_eq_it_out',
+        text: 'Nothing useful — just cut 60 Hz with an EQ and move on.',
+        why: 'An EQ cut hides one frequency; the cause is still there, and hum usually has harmonics too. You also lose the clue about what is going wrong.',
+      },
+    ],
+    correctId: 'b_clue',
+    rationale: 'A 60 Hz peak has several possible sources, so it is a clue to follow with one-variable tests after the hazard check.',
+    lessonRef: 'l10_hum_buzz',
+  },
+
+  // ── C15 · installed AV · ordinary ───────────────────────────────────────
+  {
+    id: 'C15',
+    production: 'installed_av',
+    critical: false,
+    situation:
+      'A new volunteer traces the system and points out that the mixer and the amp rack both connect to protective earth and are also joined by the XLR shields — a ground loop. The system is quiet, and nobody has reported tingles, heat or damage.',
+    prompt: 'What does this loop tell you?',
+    choices: [
+      {
+        id: 'a_no_conclusion',
+        text: 'On its own, nothing: a loop does not prove noise or a defect. Leave the protective earth untouched and act only if a symptom shows up.',
+        why: 'Right. Many healthy systems have loops and stay quiet. The loop alone is not a fault, and protective earth is never disturbed to “fix” it.',
+      },
+      {
+        id: 'b_lift_grounds',
+        text: 'It is a defect — use ground-lift adapters on the amps to break the loop before it causes hum.',
+        why: 'Ground-lift adapters remove the protective earth, the path that lets protection act in a fault. That turns a quiet, working system into a shock risk. Protective earth is never lifted.',
+      },
+      {
+        id: 'c_quiet_means_ok',
+        text: 'Because the system is quiet, its electrical protection has been proven to be in order.',
+        why: 'Quiet is not proof of anything electrical. Sound tells you nothing about whether the protective earth, cords and protection devices are intact.',
+      },
+      {
+        id: 'd_cut_shields',
+        text: 'Cut the shield at one end of every cable to be sure the loop is gone.',
+        why: 'Standard balanced cables keep the shield at both ends. Cutting them can make radio interference worse, may not remove every loop, and modifying cables is not a beginner fix.',
+      },
+    ],
+    correctId: 'a_no_conclusion',
+    rationale: 'A loop alone does not establish noise or a hazard, and protective earth is never disturbed to deal with it.',
+    lessonRef: 'l08_ground_loops',
+  },
+];

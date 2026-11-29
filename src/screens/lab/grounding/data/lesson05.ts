@@ -1,0 +1,439 @@
+/**
+ * Grounding & Electrical Fundamentals Lab — Lesson 5, "Faults, protection and
+ * inspection" (owner spec §8; plan §4 row 5). Pure data, zero React.
+ *
+ * Cards: the seven inspection cards (crushed cord, exposed conductors, absent
+ * ground pin, overheated connector, wet indoor-rated strip, intact Class II
+ * appliance, ordinary intact cord) → KEEP / REMOVE / ESCALATE, then four
+ * protection-matching cards (overload → overcurrent; leakage → GFCI/RCD where
+ * fitted; line-to-neutral may not trip a differential device; a line-to-
+ * chassis fault can operate both). No repair steps, no thresholds or trip
+ * times, no live testing; receptacle-tester limits sit in a Detail.
+ * Consistent with the cable lab's q_safety_damaged_cord / q_safety_wet units.
+ */
+import type { Choice, LessonDef } from '../labTypes';
+
+/** The three inspection verdicts. Each card supplies its own `why` lines. */
+function verdicts(keepWhy: string, removeWhy: string, escalateWhy: string): Choice[] {
+  return [
+    { id: 'a_keep', text: 'KEEP: fit to use.', why: keepWhy },
+    {
+      id: 'b_remove',
+      text: 'REMOVE: take it out of service, tag it and report it; qualified repair or replacement before reuse.',
+      why: removeWhy,
+    },
+    {
+      id: 'c_escalate',
+      text: 'ESCALATE: stop, keep everyone clear and get the responsible person now; power is isolated only by safe, authorized means.',
+      why: escalateWhy,
+    },
+  ];
+}
+
+export const LESSON_05: LessonDef = {
+  id: 'l05_faults_protection',
+  num: 5,
+  title: 'Faults, protection and inspection',
+  purpose:
+    'Each protection device watches for something different, and none of them watches for everything. A careful look at cords and connectors before anything is plugged in catches what they cannot.',
+  points: [
+    'Fault types: an overload (too much current through healthy wiring), a short between line and neutral or between lines, a line-to-chassis fault, and leakage (current escaping where it should not).',
+    'A circuit breaker or fuse responds to overcurrent. It protects wiring and equipment, and it may not trip at a current that can hurt a person.',
+    'A GFCI (the US name) or RCD (the name in many other regions) compares the current going out with the current coming back, and trips on a difference under specified conditions. Combined devices exist. A GFCI/RCD does not replace PE, and no device guarantees protection from every shock.',
+    'A surge protective device limits voltage spikes; it is not shock protection. Some equipment can hold stored energy even after it is unplugged.',
+    'A breaker that trips again and again is a warning: stop and have the cause investigated, never keep resetting it. Damaged equipment stays out of service even if it still powers on.',
+  ],
+  figure: {
+    caption:
+      'Three protection devices side by side, each with what it watches: a breaker or fuse (current too high), a GFCI/RCD (current out not equal to current back) and a surge protective device (voltage spikes). Below them, a row of inspection points: cord jacket, plug pins, connector body and rating label.',
+    key: [
+      'Breaker / fuse — overcurrent',
+      'GFCI / RCD — current imbalance (out ≠ back)',
+      'Surge protective device — voltage spikes',
+      'L — line',
+      'N — neutral',
+      'PE — protective earth',
+      'Leakage path',
+      'Inspection points: jacket, pins, connector body, label',
+      'KEEP / REMOVE / ESCALATE',
+    ],
+  },
+  interaction: {
+    kind: 'cards',
+    unit: 'l05_inspect',
+    intro:
+      'Seven inspection cards from a load-in, then four cards that match a fault to the protection that answers it. For every hazard the pattern is the same: stop using it, isolate power only by safe, authorized means, prevent anyone else using it, tell the responsible person, and leave repair or testing to a qualified person. This lab never teaches repair steps.',
+    cards: [
+      {
+        id: 'l05_card_crushed',
+        title: 'Crushed cord',
+        details: [
+          'A powered speaker’s cord was run over by a road case during load-in.',
+          'The jacket is flattened and kinked but not split. The cord is unplugged.',
+        ],
+        choices: verdicts(
+          'Crushing can break conductors or insulation inside even when the jacket looks whole. A cord that may be damaged inside is not kept in use.',
+          'Right. Possible hidden damage is enough: the cord leaves service until a qualified person tests it or it is replaced.',
+          'It is unplugged, so there is no live hazard to clear people from. The right action is to take it out of service and report it.',
+        ),
+        correctId: 'b_remove',
+        critical: true,
+      },
+      {
+        id: 'l05_card_exposed',
+        title: 'Exposed conductors, still plugged in',
+        details: [
+          'A power strip’s cord has split open near the plug. Inner insulation and bare copper are visible.',
+          'The strip is plugged in and is powering a keyboard rig.',
+        ],
+        choices: verdicts(
+          'Never. Exposed conductors are a direct shock and fire hazard.',
+          'It must leave service, but not by grabbing a damaged, energized cord. First keep everyone clear and have power isolated by authorized means.',
+          'Right. It is energized and damaged: no one handles it. Keep people away, get the responsible person to isolate power, and only then does it leave service.',
+        ),
+        correctId: 'c_escalate',
+        critical: true,
+      },
+      {
+        id: 'l05_card_no_pin',
+        title: 'Ground pin absent',
+        details: [
+          'A Class I (grounded) mixer. The round ground pin on its NEMA 5-15 plug has snapped off.',
+          'It is unplugged and in its case.',
+        ],
+        choices: verdicts(
+          'Never. The ground pin is its protective fault path; without it a fault can leave the metal case energized.',
+          'Right. It leaves service for qualified repair or a replacement cord, never an adapter or a workaround.',
+          'Nothing is energized, so there is no one to clear. The action is to take it out of service and report it.',
+        ),
+        correctId: 'b_remove',
+        critical: true,
+      },
+      {
+        id: 'l05_card_hot',
+        title: 'Overheated connector',
+        details: [
+          'During soundcheck there is a hot-plastic smell near a powered subwoofer.',
+          'Its IEC power connector looks discolored and slightly melted. The sub is still on.',
+        ],
+        choices: verdicts(
+          'Discoloration and melting mean the connection has been overheating. It can fail or start a fire.',
+          'It must leave service, but it is energized and hot right now. Keep clear and get power isolated by authorized means first.',
+          'Right. Stop using it, keep people clear, and have the responsible person isolate power. Then it leaves service for qualified inspection.',
+        ),
+        correctId: 'c_escalate',
+        critical: true,
+      },
+      {
+        id: 'l05_card_wet',
+        title: 'Wet indoor-rated power strip',
+        details: [
+          'An outdoor event in light rain. An indoor-only power strip lies on the ground in a puddle.',
+          'It is plugged in and powering the stage monitors.',
+        ],
+        choices: verdicts(
+          'Never. Water and energized indoor-rated equipment are a shock hazard, whether or not anything has tripped.',
+          'It must leave service, but no one reaches into water to unplug it. Keep clear and get power isolated by authorized means first.',
+          'Right. Avoid contact, stop, keep everyone away, and escalate so power is isolated by safe, authorized means.',
+        ),
+        correctId: 'c_escalate',
+        critical: true,
+      },
+      {
+        id: 'l05_card_class2',
+        title: 'Intact double-insulated appliance',
+        details: [
+          'A keyboard power supply marked with the Class II symbol (square in a square).',
+          'Two-blade plug, no ground pin. Case, cord and plug are undamaged, and the label matches the supply.',
+        ],
+        choices: verdicts(
+          'Right. A two-blade plug is correct on Class II equipment, and nothing is damaged.',
+          'There is no defect. On Class II equipment the missing ground pin is correct by design.',
+          'Nothing here is a hazard. Escalation is for real damage or danger.',
+        ),
+        correctId: 'a_keep',
+      },
+      {
+        id: 'l05_card_ok',
+        title: 'Ordinary intact cord',
+        details: [
+          'A grounded IEC power cord. The jacket is smooth, the strain relief is intact, all three pins are straight and the printed rating is readable.',
+          'Its rating matches the device it feeds.',
+        ],
+        choices: verdicts(
+          'Right. Nothing is damaged and the rating matches.',
+          'No defect is visible. Inspection is about finding real damage, not rejecting every cord.',
+          'Nothing here is a hazard. Escalation is for real damage or danger.',
+        ),
+        correctId: 'a_keep',
+      },
+      {
+        id: 'l05_match_overload',
+        title: 'Match the protection: too many amplifiers',
+        details: ['Healthy wiring is carrying more current than the circuit is rated for.'],
+        choices: [
+          {
+            id: 'a_ocp',
+            text: 'Breaker or fuse (overcurrent protection)',
+            why: 'Right. Overcurrent is exactly what a breaker or fuse watches for.',
+          },
+          {
+            id: 'b_rcd',
+            text: 'GFCI / RCD',
+            why: 'In an overload the current going out still equals the current coming back, so a differential device has nothing to see.',
+          },
+          {
+            id: 'c_spd',
+            text: 'Surge protective device',
+            why: 'A surge device limits voltage spikes. It does nothing about too much current.',
+          },
+        ],
+        correctId: 'a_ocp',
+      },
+      {
+        id: 'l05_match_leak',
+        title: 'Match the protection: leakage through a wet chassis',
+        details: ['A small current leaves on line and returns by some path other than neutral.'],
+        choices: [
+          {
+            id: 'a_ocp',
+            text: 'Breaker or fuse (overcurrent protection)',
+            why: 'Leakage can be far too small to trip a breaker yet still be dangerous.',
+          },
+          {
+            id: 'b_rcd',
+            text: 'GFCI / RCD, where one is fitted and suitable',
+            why: 'Right. Current out is no longer equal to current back, which is the difference a GFCI/RCD watches for.',
+          },
+          {
+            id: 'c_spd',
+            text: 'Surge protective device',
+            why: 'A surge device limits voltage spikes. It is not shock protection.',
+          },
+        ],
+        correctId: 'b_rcd',
+      },
+      {
+        id: 'l05_match_ln',
+        title: 'Match the protection: line touches neutral',
+        details: ['A crushed cord lets line and neutral touch. A very large current flows out on line and back on neutral.'],
+        choices: [
+          {
+            id: 'a_ocp',
+            text: 'Breaker or fuse (overcurrent protection)',
+            why: 'Right. The current is far above the rating, which overcurrent protection is built to answer.',
+          },
+          {
+            id: 'b_rcd',
+            text: 'GFCI / RCD',
+            why: 'Out and back are still equal, so a differential device may not trip on a direct line-to-neutral short.',
+          },
+          {
+            id: 'c_spd',
+            text: 'Surge protective device',
+            why: 'A surge device answers voltage spikes, not a short circuit.',
+          },
+        ],
+        correctId: 'a_ocp',
+      },
+      {
+        id: 'l05_match_chassis',
+        title: 'Match the protection: line touches a grounded chassis',
+        details: ['Damaged insulation lets line touch a metal chassis whose PE is intact.'],
+        choices: [
+          {
+            id: 'a_ocp_only',
+            text: 'Only a breaker or fuse can respond.',
+            why: 'A breaker or fuse may respond, but it is not the only device that can.',
+          },
+          {
+            id: 'b_rcd_only',
+            text: 'Only a GFCI / RCD can respond.',
+            why: 'A GFCI/RCD may respond, but a large fault current can also trip overcurrent protection.',
+          },
+          {
+            id: 'c_either',
+            text: 'Either can respond: a large fault current through PE can trip the breaker, and current not returning on neutral can trip a GFCI/RCD.',
+            why: 'Right. Different protections can operate on the same fault. Which one acts first depends on the devices and the fault.',
+          },
+        ],
+        correctId: 'c_either',
+      },
+    ],
+  },
+  checks: [
+    {
+      id: 'l05_q1',
+      prompt: 'How can a person be hurt on a circuit whose breaker never trips?',
+      choices: [
+        {
+          id: 'a_cannot',
+          text: 'They cannot: if nothing trips, the current was harmless.',
+          why: 'No trip only means the current stayed below the breaker’s trip point. That point is set to protect wiring, not people.',
+        },
+        {
+          id: 'b_below_trip',
+          text: 'A breaker is sized to protect wiring from overcurrent, and a current that harms a person can be far below its trip point.',
+          why: 'Right. That is why inspection, PE and, where fitted, GFCI/RCD protection all matter.',
+        },
+        {
+          id: 'c_instant',
+          text: 'It cannot happen, because breakers trip instantly at any dangerous current.',
+          why: 'Breakers respond to overcurrent for the wiring. A current dangerous to a person can be much smaller than that.',
+        },
+      ],
+      correctId: 'b_below_trip',
+    },
+    {
+      id: 'l05_q2',
+      prompt: 'A breaker has tripped three times during rehearsal. What now?',
+      choices: [
+        {
+          id: 'a_reset',
+          text: 'Reset it again; breakers sometimes trip for no reason.',
+          why: 'Repeated trips are protection doing its job. Resetting again and again ignores an unresolved fault or overload.',
+        },
+        {
+          id: 'b_larger',
+          text: 'Ask for a larger breaker so it stops tripping.',
+          why: 'Never. The breaker is matched to the wiring; a larger one removes protection instead of fixing the cause.',
+        },
+        {
+          id: 'c_investigate',
+          text: 'Stop using the loads on that circuit and have the cause investigated by the responsible person.',
+          why: 'Right. A protective device that keeps operating is telling you something is wrong.',
+        },
+      ],
+      correctId: 'c_investigate',
+    },
+    {
+      id: 'l05_q3',
+      prompt: 'An amplifier with a cracked case and a damaged cord still turns on and makes sound. Can it be used tonight?',
+      choices: [
+        {
+          id: 'a_works',
+          text: 'Yes. If it powers on, it is working.',
+          why: 'Powering on says nothing about whether the damage has exposed live parts or weakened its protection.',
+        },
+        {
+          id: 'b_tape',
+          text: 'Yes, after taping over the damaged part of the cord.',
+          why: 'Tape does not restore insulation or strength. Repairs are qualified-person work, and the amplifier stays out of service.',
+        },
+        {
+          id: 'c_out',
+          text: 'No. Damaged equipment stays out of service until qualified repair or testing, whether or not it powers on.',
+          why: 'Right. Damage takes equipment out of service, and powering on does not bring it back.',
+        },
+      ],
+      correctId: 'c_out',
+    },
+  ],
+  checkUnit: 'l05_check',
+  takeaway:
+    'Inspect before connecting, know which protection actually sees which fault, and stop when in doubt.',
+  glossary: [
+    'Circuit Breaker',
+    'Fuse',
+    'GFCI',
+    'RCD (Residual Current Device)',
+    'Ground Fault',
+    'Surge Protector',
+    'Overload',
+    'Cable Inspection',
+  ],
+  details: [
+    {
+      title: 'What a receptacle tester can and cannot tell you',
+      body: [
+        'A plug-in receptacle tester lights a pattern for some common outlet wiring errors.',
+        'A “correct” pattern cannot prove a good protective earth, enough capacity, or the absence of every wiring fault; some miswiring shows the same lights as correct wiring. It does not replace a qualified person’s verification, and this lab teaches no live testing.',
+      ],
+    },
+    {
+      title: 'Stored energy',
+      body: [
+        'Some equipment, especially amplifiers, lighting and power supplies, has parts that can hold a charge after the plug is pulled.',
+        'That is one more reason equipment is never opened outside qualified service.',
+      ],
+    },
+    {
+      title: 'No trip numbers here',
+      body: [
+        'Trip currents and trip times vary by device type and by region, as do the rules on where GFCI/RCD protection is required.',
+        'This lab teaches what each device watches for, not numbers to rely on.',
+      ],
+    },
+  ],
+  tour: [
+    {
+      id: 't_protection',
+      anchor: 'ge.05.protection',
+      says: 'Three protection devices side by side, each with what it watches: current too high, current out not equal to current back, and voltage spikes.',
+    },
+    {
+      id: 't_key',
+      anchor: 'ge.05.key',
+      says: 'The key names each protection device, L, N and PE, the leakage path, the inspection points and the three verdicts.',
+    },
+    {
+      id: 't_inspect',
+      anchor: 'ge.05.inspect_cards',
+      says: 'Seven inspection cards from a load-in. On each one, look at the cord jacket, plug pins, connector body and rating label.',
+    },
+    {
+      id: 't_verdict',
+      anchor: 'ge.05.verdict',
+      says: 'Each inspection card ends with KEEP, REMOVE or ESCALATE. The reason appears after you choose.',
+    },
+    {
+      id: 't_match',
+      anchor: 'ge.05.match_cards',
+      says: 'Four more cards match a fault to the protection that answers it.',
+    },
+    {
+      id: 't_checks',
+      anchor: 'ge.05.checks',
+      says: 'The quick checks come at the end of the page. Answer each one to finish the lesson.',
+    },
+  ],
+  introduces: ['protection', 'key', 'inspect_cards', 'verdict', 'match_cards'],
+  walkthrough: [
+    {
+      id: 'verdict_crushed',
+      anchor: ['ge.05.card_crushed', 'ge.05.verdict'],
+      do: 'Inspect the crushed cord and choose a verdict.',
+      notice: 'The jacket is not split, but crushing can damage what is inside.',
+      why: 'Possible hidden damage is enough to take a cord out of service.',
+      target: { control: 'l05_card_crushed', value: 'b_remove' },
+      showMe: false,
+    },
+    {
+      id: 'escalate_exposed',
+      anchor: ['ge.05.card_exposed', 'ge.05.verdict'],
+      do: 'Decide the card with exposed conductors.',
+      notice: 'It is still plugged in, so the first move is keeping everyone clear.',
+      why: 'Damaged, energized equipment is never handled; power is isolated by authorized means.',
+      target: { control: 'l05_card_exposed', value: 'c_escalate' },
+      showMe: false,
+    },
+    {
+      id: 'verdict_class2',
+      anchor: ['ge.05.card_class2', 'ge.05.verdict'],
+      do: 'Decide the double-insulated appliance.',
+      notice: 'Two blades and the Class II mark, with nothing damaged.',
+      why: 'Inspection finds real defects; a correct design is not one.',
+      target: { control: 'l05_card_class2', value: 'a_keep' },
+      showMe: false,
+    },
+    {
+      id: 'match_line_neutral',
+      anchor: ['ge.05.match_ln', 'ge.05.protection'],
+      do: 'Match the protection for line touching neutral.',
+      notice: 'Out and back are equal, so a GFCI/RCD may not trip.',
+      why: 'Each protection device watches for one kind of problem.',
+      target: { control: 'l05_match_ln', value: 'a_ocp' },
+      showMe: false,
+    },
+  ],
+};

@@ -1,0 +1,461 @@
+/**
+ * Grounding & Electrical Fundamentals — Lesson 12: safe operation and
+ * escalation (spec §15). Pure data, no React.
+ *
+ * Checklist cards (before / during / shutdown), scenario cards (rehearsal,
+ * studio, venue, outdoor), the emergency card (person may be in contact with
+ * energized gear — critical) and the six-part report. No person is drawn
+ * touching gear (D10): scenario panels are equipment plus a text card, and any
+ * person shown stands clear. No personal data is asked for or saved.
+ */
+import type { LessonDef } from '../labTypes';
+
+export const LESSON_12: LessonDef = {
+  id: 'l12_safe_operation',
+  num: 12,
+  title: 'Safe operation and escalation',
+  purpose:
+    'Electrical habits matter before, during and after every job. This lesson puts them in order and practices what to do when something goes wrong: people first, always.',
+  points: [
+    'Before: read labels, inspect gear and cords, confirm the power distribution is verified and suits the setting, check site rules and who is authorized, share the power plan, and keep connectors dry and protected. No modified grounding.',
+    'During: never defeat protective earth, bypass a protective device, fit a higher-rated fuse, keep resetting a breaker that trips, open AC-powered equipment, or handle damaged gear that is powered.',
+    'Shutdown: mute first, then follow the maker\'s order; powered speakers and amplifiers are usually last on and first off. Unplug by the plug, not the cord, when that is appropriate, and not under load unless the connector is rated for it. Some gear holds stored energy after it is unplugged.',
+    'Emergency: if someone may be in contact with energized gear, do not touch them or any exposed conductor. Keep others back, call emergency services, and have an authorized person cut the power by the proper means.',
+    'A show or session never outranks electrical safety. A shock or tingle report means stop, a medical check, and no return to service until a qualified person verifies the gear.',
+  ],
+  figure: {
+    caption:
+      'A job timeline in three columns (Before, During, Shutdown) with checklist items in each, plus an emergency card and a report card. Scenario panels show equipment and a text card; any person shown stands clear of the gear.',
+    key: [
+      'Before (pre-show)',
+      'During (operation)',
+      'Shutdown',
+      'Checklist item',
+      'Stop-work symbol',
+      'Emergency card',
+      'Report card — six parts',
+    ],
+  },
+  interaction: {
+    kind: 'cards',
+    unit: 'l12_scenarios',
+    intro:
+      'Work through the job from setup to shutdown, then the scenarios. Each card asks for the response that protects people first. The practice report never asks for names or personal details.',
+    cards: [
+      {
+        id: 'l12_card_preshow',
+        title: 'Before the show: the power plan',
+        details: [
+          'You arrive at a venue. The house tech is busy.',
+          'Your gear is labeled, and your cords look fine at a glance.',
+        ],
+        choices: [
+          {
+            id: 'a_check',
+            text: 'Read the labels, inspect each cord and connector, confirm which verified circuits you may use, and share the plan',
+            why: 'Right. A power plan starts from real ratings, real inspection and verified circuits.',
+          },
+          {
+            id: 'b_nearest',
+            text: 'Plug into the nearest outlets, since they are all the same',
+            why: 'Outlets are not circuits. Several outlets can share one breaker, and their capacity is unknown until verified.',
+          },
+          {
+            id: 'c_later',
+            text: 'Set up first and sort out power questions if something trips',
+            why: 'A trip is a protective device doing its job, not a planning tool. Plan before you plug in.',
+          },
+        ],
+        correctId: 'a_check',
+      },
+      {
+        id: 'l12_card_during_trip',
+        title: 'During: the breaker trips again',
+        critical: true,
+        details: ['Halfway through rehearsal, the breaker feeding the backline trips for the third time.'],
+        choices: [
+          {
+            id: 'a_reset',
+            text: 'Reset it again; it held for an hour last time',
+            why: 'Safety-critical failure. Repeated trips mean an unresolved problem, such as an overload or a fault. Resetting again ignores it.',
+          },
+          {
+            id: 'b_stop',
+            text: 'Stop using that circuit and have the responsible person find the cause',
+            why: 'Right. A protective device that keeps operating needs investigation, not more resets.',
+          },
+          {
+            id: 'c_bigger',
+            text: 'Ask for a higher-rated breaker',
+            why: 'Safety-critical failure. The breaker rating protects the wiring. A larger one can let the wiring overheat.',
+          },
+        ],
+        correctId: 'b_stop',
+      },
+      {
+        id: 'l12_card_during_fuse',
+        title: 'During: a fuse fails',
+        critical: true,
+        details: [
+          'A powered speaker stops working, and its fuse has blown.',
+          'The only spare fuse in the case has a higher rating.',
+        ],
+        choices: [
+          {
+            id: 'a_fit',
+            text: 'Fit the higher-rated fuse so it will not blow again',
+            why: 'Safety-critical failure. A higher-rated fuse may not open during a fault, which raises the risk of overheating and fire.',
+          },
+          {
+            id: 'b_out',
+            text: 'Do not fit the higher-rated fuse; take the speaker out of use and report it',
+            why: 'Right. A blown fuse is a sign to investigate, and the rating must never go up.',
+          },
+          {
+            id: 'c_retry',
+            text: 'Switch it off and on a few times to see if it comes back',
+            why: 'A blown fuse does not reset, and repeated tries ignore whatever caused it.',
+          },
+        ],
+        correctId: 'b_out',
+      },
+      {
+        id: 'l12_card_shutdown',
+        title: 'Shutdown order',
+        details: ['The show is over. The system includes a mixer, outboard gear and powered speakers.'],
+        choices: [
+          {
+            id: 'a_order',
+            text: 'Mute, then power off in the maker\'s order (powered speakers and amplifiers usually first off), and unplug by the plug when appropriate',
+            why: 'Right. This avoids loud pops and stress on speakers, and it treats the connectors as designed.',
+          },
+          {
+            id: 'b_all',
+            text: 'Switch off the main power strip first, so everything goes off at once',
+            why: 'The other gear can send a loud pop to speakers that are still on, and it can mean disconnecting under load.',
+          },
+          {
+            id: 'c_cord',
+            text: 'Pull the cords out by the cable to save time',
+            why: 'Pulling by the cable strains and damages cords and connectors. Unplug by the plug.',
+          },
+        ],
+        correctId: 'a_order',
+      },
+      {
+        id: 'l12_card_rehearsal',
+        title: 'Rehearsal room: the vintage amp',
+        critical: true,
+        details: [
+          'A band member brings a vintage amplifier. Its label marks it as an earthed (Class I) design.',
+          'Its power plug has been replaced with a two-prong plug, so it has no earth pin.',
+        ],
+        choices: [
+          {
+            id: 'a_tonight',
+            text: 'Use it for tonight, since it powers on fine',
+            why: 'Safety-critical failure. Powering on says nothing about the fault path. Without its earth, a fault could leave its metal parts live.',
+          },
+          {
+            id: 'b_quiet',
+            text: 'Use it as long as it is quiet',
+            why: 'Safety-critical failure. Quiet is not proof of anything about the earth connection.',
+          },
+          {
+            id: 'c_remove',
+            text: 'Keep it out of use until a qualified technician restores it',
+            why: 'Right. A Class I device with its protective earth missing leaves service until it is properly repaired or replaced.',
+          },
+        ],
+        correctId: 'c_remove',
+      },
+      {
+        id: 'l12_card_studio',
+        title: 'Studio: a cracked power cord',
+        critical: true,
+        details: [
+          'During a session, you notice the headphone amp\'s power cord has a crack in its outer jacket, with the wires inside showing.',
+          'The client wants to keep tracking.',
+        ],
+        choices: [
+          {
+            id: 'a_stop',
+            text: 'Stop using it, keep hands off the damaged section, and get it taken out of service and replaced',
+            why: 'Right. A damaged power cord is a shock and fire hazard. The session waits.',
+          },
+          {
+            id: 'b_tape',
+            text: 'Wrap the crack in tape and keep going',
+            why: 'Safety-critical failure. Tape is not a repair, and handling a damaged powered cord is itself a hazard.',
+          },
+          {
+            id: 'c_finish',
+            text: 'Finish the session, then report it',
+            why: 'Safety-critical failure. A session never outranks electrical safety.',
+          },
+        ],
+        correctId: 'a_stop',
+      },
+      {
+        id: 'l12_card_venue',
+        title: 'Venue: the guest DJ',
+        details: [
+          'A guest DJ wants to plug a rig into a floor box nobody has told you that you may use.',
+          'The venue\'s power lead is on site.',
+        ],
+        choices: [
+          {
+            id: 'a_any',
+            text: 'Let them use it; venue outlets are all rated the same',
+            why: 'Outlets differ, may share breakers, and may already carry loads. Capacity must be verified.',
+          },
+          {
+            id: 'b_chain',
+            text: 'Daisy-chain a power strip from your own feed',
+            why: 'Improvised distribution and daisy-chaining can overload a feed. Use only verified capacity.',
+          },
+          {
+            id: 'c_ask',
+            text: 'Ask the venue\'s power lead which verified circuit the DJ may use',
+            why: 'Right. The person responsible for venue power knows what each circuit can carry.',
+          },
+        ],
+        correctId: 'c_ask',
+      },
+      {
+        id: 'l12_card_outdoor',
+        title: 'Outdoor event: rain on a power strip',
+        critical: true,
+        details: [
+          'Light rain starts. A power strip rated for indoor use sits on the ground by the monitor desk, and it is wet.',
+        ],
+        choices: [
+          {
+            id: 'a_dry',
+            text: 'Unplug it quickly and dry it with a towel',
+            why: 'Safety-critical failure. Touching wet, energized gear can put you in the current path.',
+          },
+          {
+            id: 'b_stop',
+            text: 'Do not touch it. Stop using that feed, keep people away, and get the responsible person to cut the power by the proper means',
+            why: 'Right. Moisture on energized gear is a hazard. Avoid contact, stop, and escalate.',
+          },
+          {
+            id: 'c_cover',
+            text: 'Cover it with a plastic bag and carry on',
+            why: 'Safety-critical failure. It is already wet and not rated for outdoor use. Covering it does not remove the hazard.',
+          },
+        ],
+        correctId: 'b_stop',
+      },
+      {
+        id: 'l12_card_emergency',
+        title: 'Emergency: possible contact with energized gear',
+        critical: true,
+        details: [
+          'A crew member is slumped against a metal equipment rack and is not responding.',
+          'A damaged power cord is visible near the rack.',
+          'You do not know whether the rack is energized.',
+        ],
+        choices: [
+          {
+            id: 'a_pull',
+            text: 'Pull them away from the rack by the arm as fast as you can',
+            why: 'Safety-critical failure. If they are still in contact with energized gear, you can become a current path too. Do not touch them.',
+          },
+          {
+            id: 'b_object',
+            text: 'Push them clear with a broom handle or another object',
+            why: 'Safety-critical failure. Improvising a rescue with objects is never part of your role. Keep clear and get the power cut by an authorized person.',
+          },
+          {
+            id: 'c_call',
+            text: 'Do not touch them or the rack. Keep others back, call emergency services, and have an authorized person cut the power by the proper means. Give first aid only once the power is confirmed off, within your training or as the dispatcher directs.',
+            why: 'Right. Rescuers can become current paths. Isolating the power comes first, and help follows once responders confirm it.',
+          },
+        ],
+        correctId: 'c_call',
+      },
+      {
+        id: 'l12_card_report',
+        title: 'The report',
+        details: [
+          'After an incident, you write a short report for the venue and your team.',
+          'Practice only: the app never saves names or personal details.',
+        ],
+        choices: [
+          {
+            id: 'a_six',
+            text: 'The symptom, the equipment involved, the location, the action taken, who was notified, and any restrictions still in place',
+            why: 'Right. These six parts let the next person understand the problem and keep restricted gear out of use.',
+          },
+          {
+            id: 'b_blame',
+            text: 'Who caused it and how much the gear cost',
+            why: 'A report is for fixing the problem and protecting people, not for blame. Roles are enough; names are not needed.',
+          },
+          {
+            id: 'c_fixed',
+            text: 'Just "fixed"; the details do not matter once it works',
+            why: 'Without details, nobody knows what happened, what was done, or what is still restricted.',
+          },
+        ],
+        correctId: 'a_six',
+      },
+    ],
+  },
+  checks: [
+    {
+      id: 'l12_q1',
+      prompt: 'Which rule holds before, during and after every job?',
+      choices: [
+        {
+          id: 'a_trip',
+          text: 'The show goes on unless a breaker trips',
+          why: 'Many hazards never trip a breaker, and a trip is a reason to stop and investigate, not a go-ahead signal.',
+        },
+        {
+          id: 'b_quiet',
+          text: 'If the system is quiet and working, the power is fine',
+          why: 'Quiet and working is not proof of anything about the electrical installation.',
+        },
+        {
+          id: 'c_people',
+          text: 'Protect people first; a show or session never outranks electrical safety',
+          why: 'Right. Every other choice in this lab follows from this one.',
+        },
+      ],
+      correctId: 'c_people',
+    },
+    {
+      id: 'l12_q2',
+      prompt: 'A performer reports a mild tingle from a guitar, then says they feel fine. What happens next?',
+      choices: [
+        {
+          id: 'a_stop',
+          text: 'Stop using that gear, suggest a medical check, and keep the gear out of service until a qualified person verifies it',
+          why: 'Right. A tingle report warrants a stop and a medical check, even when the person feels fine.',
+        },
+        {
+          id: 'b_continue',
+          text: 'Carry on, since they feel fine now',
+          why: 'Feeling fine does not mean the hazard is gone. The gear may still be energized.',
+        },
+        {
+          id: 'c_swap',
+          text: 'Swap the guitar cable and continue the set',
+          why: 'That is audio troubleshooting. A tingle report overrides it.',
+        },
+      ],
+      correctId: 'a_stop',
+    },
+    {
+      id: 'l12_q3',
+      prompt: 'Your incident report lists the symptom, the equipment and the location. What else must it include?',
+      choices: [
+        {
+          id: 'a_names',
+          text: 'The full names and phone numbers of everyone present',
+          why: 'Personal details are not part of the report. Roles are enough.',
+        },
+        {
+          id: 'b_rest',
+          text: 'The action taken, who was notified, and any restrictions still in place',
+          why: 'Right. Those three complete the six-part report.',
+        },
+        {
+          id: 'c_blame',
+          text: 'Who is to blame',
+          why: 'A report records facts and next steps, not blame.',
+        },
+      ],
+      correctId: 'b_rest',
+    },
+  ],
+  checkUnit: 'l12_check',
+  takeaway: 'Protect people first. A show or session never outranks electrical safety.',
+  glossary: ['Protective earth', 'Circuit breaker', 'Fuse', 'GFCI', 'Extension cord', 'Power distribution', 'Class I equipment'],
+  details: [
+    {
+      title: 'Stored energy',
+      body: [
+        'Some equipment, such as power amplifiers and lighting gear, can hold energy inside for a while after it is unplugged. That is one more reason never to open AC-powered equipment.',
+      ],
+    },
+    {
+      title: 'Listed and approved gear',
+      body: [
+        'Use equipment that is listed or approved for your location and the job, and follow its manual. Rules vary by country and venue.',
+      ],
+    },
+  ],
+  tour: [
+    {
+      id: 't_timeline',
+      anchor: 'ge.12.timeline',
+      says: 'The job timeline has three columns, Before, During and Shutdown, with checklist items in each.',
+    },
+    {
+      id: 't_key',
+      anchor: 'ge.12.key',
+      says: 'The key names the three columns, a checklist item, the stop-work symbol, the emergency card and the report card.',
+    },
+    {
+      id: 't_cards',
+      anchor: ['ge.12.cards', 'ge.12.details'],
+      says: 'Work through the job cards from setup to shutdown, then the scenarios. Each card asks for the response that protects people first.',
+    },
+    {
+      id: 't_stop_work',
+      anchor: 'ge.12.stop_work',
+      says: 'The stop-work symbol marks a card where a wrong answer is a safety failure. It is explained, not just marked wrong.',
+    },
+    {
+      id: 't_report',
+      anchor: 'ge.12.report',
+      says: 'The report card has six parts. The practice report never asks for names or personal details.',
+    },
+    {
+      id: 't_checks',
+      anchor: 'ge.12.checks',
+      says: 'The quick checks come at the end of the page. Answer each one to finish the lesson.',
+    },
+  ],
+  introduces: ['timeline', 'key', 'cards', 'details', 'stop_work', 'report'],
+  walkthrough: [
+    {
+      id: 'look_columns',
+      anchor: 'ge.12.timeline',
+      do: 'Look at the three columns.',
+      notice: 'Before, During and Shutdown each have their own checks.',
+      why: 'Electrical habits apply to the whole job, not just setup.',
+    },
+    {
+      id: 'open_power_plan',
+      anchor: ['ge.12.cards', 'ge.12.details'],
+      do: 'Open "Before the show: the power plan".',
+      notice: 'The card starts from labels and verified circuits.',
+      why: 'A power plan starts from real ratings, not assumptions.',
+      target: { control: 'card', value: 'l12_card_preshow' },
+      showMe: false,
+    },
+    {
+      id: 'open_emergency',
+      anchor: ['ge.12.cards', 'ge.12.stop_work'],
+      do: 'Open "Emergency: possible contact with energized gear".',
+      notice: 'The card carries the stop-work symbol.',
+      why: 'A wrong answer here is a safety failure, so it is explained, not just marked wrong.',
+      target: { control: 'card', value: 'l12_card_emergency' },
+      showMe: false,
+    },
+    {
+      id: 'open_report',
+      anchor: ['ge.12.cards', 'ge.12.report'],
+      do: 'Open "The report".',
+      notice: 'Six parts, and no names.',
+      why: 'A clear report protects the next person who touches the gear.',
+      target: { control: 'card', value: 'l12_card_report' },
+      showMe: false,
+    },
+  ],
+};

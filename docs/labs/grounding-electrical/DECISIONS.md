@@ -30,6 +30,15 @@ Phase 1 = this log + the read-only server check (Comp A brief:
 `C:\Users\profe\Downloads\2026-11-29_FOR_COMP_A_GROUNDING_LAB_SERVER_CHECK.zip`). Phase 2 (lesson text) starts after the
 server check returns and on the owner's go.
 
+## 2026-11-29 — Owner: "Start Phase 2."
+
+Lesson text, checks and the capstone written as data (`src/screens/lab/grounding/labTypes.ts`, `units.ts`,
+`data/lesson01.ts`…`lesson12.ts`, `data/capstone.ts`, `data/index.ts`; content version 1), pinned by
+`test/groundingElectricalContent_20261129.test.ts`. Review copy for the owner and the electrical reviewer:
+`C:\Users\profe\Downloads\2026-11-29_GROUNDING_ELECTRICAL_LAB_LESSON_TEXT_FOR_REVIEW.md` (+ .html).
+Not yet wired into the app (no route, no catalog row, no LAB_UNITS entry). Glossary names PAUSED until the
+Comp A check returns.
+
 ## Server check results
 
 _Pending Comp A's return._
