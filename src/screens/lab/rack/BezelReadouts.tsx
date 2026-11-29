@@ -10,7 +10,7 @@
  * long-press, which most beginners never try). New component → fonts at the
  * MIN_FONT 12 floor.
  */
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Platform, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { colors, fonts } from '../../../theme/tokens';
 import { fitValue } from '../../../theme/legibility';
@@ -18,6 +18,9 @@ import { Modal } from '../../../components/DimModal';
 import type { BezelItem } from './rackTypes';
 import { bezelKeyFit, dockValueFitSize } from './dockFit';
 import { useSoundOff } from './silentPath';
+// Guided walkthrough (2026-11-29): each cell registers as `bezel:<name>` (its
+// key in lower case, letters and digits only) — register-only, leaf module.
+import { useGuideRegion } from '../../../features/lab/screenGuide/guideRegions';
 import { markUnitsChipSeen, useUnitsChipOwed } from './bezelFirstSight';
 import { UNITS_CHIP_LABEL, UNITS_LINES, UNITS_TITLE, bezelCellSaid, bezelShown, bezelTapHelp, showsHzOrDb } from './bezelRules';
 
@@ -142,6 +145,9 @@ function Cell({ it, first, onHelp, silent = false, caption }: { it: BezelItem; f
   // thing this cell promises never happens. `fontScale` is live from the
   // window; at the default 1 nothing changes.
   const { fontScale } = useWindowDimensions();
+  const cellRef = useRef<View>(null);
+  const cellName = it.k.toLowerCase().replace(/[^a-z0-9]+/g, '');
+  useGuideRegion(cellName ? `bezel:${cellName}` : null, cellRef);
   const [cellW, setCellW] = useState(0);
   const avail = cellW > 0 ? cellW - CELL_PAD : Infinity;
   const fits = (s: string) => s.length * V_CH * (fontScale || 1) <= avail;
@@ -186,6 +192,8 @@ function Cell({ it, first, onHelp, silent = false, caption }: { it: BezelItem; f
   const tapHelp = bezelTapHelp(it, onHelp);
   return (
     <Pressable
+      ref={cellRef}
+      collapsable={false}
       style={[styles.cell, { flex: it.flex ?? 1 }, first && styles.cellFirst, it.onPress && styles.cellTappable, it.frame ? [styles.cellFramed, { borderColor: it.frame, borderLeftColor: it.frame }] : null]}
       onPress={it.onPress ?? tapHelp}
       onLongPress={it.helpKey ? () => onHelp?.(it.helpKey) : undefined}

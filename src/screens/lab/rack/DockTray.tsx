@@ -24,6 +24,9 @@ import { hapticsEnabled } from '../../../features/settings/store';
 import type { DockParam } from './rackTypes';
 import { trayReleaseIsTap } from './trayTap';
 import { TRAY_HELP_SLOP, TRAY_STICKY_NOTE, TRAY_STICKY_NOTE_SHORT, TRAY_TITLE_FS, trayTitleFit } from './dockFit';
+// Guided walkthrough (2026-11-29): the open card registers as 'tray' so a walk
+// can light it with the key it explains (register-only, leaf module).
+import { useGuideRegion } from '../../../features/lab/screenGuide/guideRegions';
 
 /** In-tray option chip — LabChip's semantics (selected state, 📷 photoHint,
  *  long-press lesson) in the tools' PopupOpt skin. Own component (not LabChip)
@@ -122,6 +125,8 @@ export function DockTray({
   passThrough?: boolean;
 }) {
   const open = param != null;
+  const cardRef = useRef<View>(null);
+  useGuideRegion('tray', cardRef);
   // Latest onClose by ref: the host passes a fresh closure every render, and
   // re-registering on each one kept moving this listener to the top of the
   // BACK stack (over an open CONTENTS list registered after it).
@@ -215,6 +220,8 @@ export function DockTray({
         />
       )}
       <View
+        ref={cardRef}
+        collapsable={false}
         style={[
           styles.card,
           passThrough && styles.cardLift,

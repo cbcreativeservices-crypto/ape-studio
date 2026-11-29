@@ -16,7 +16,7 @@
  * The shell itself produces no sound; each lab's Explore panel owns its audio
  * lifecycle (the compact header PLAY is supplied BY the lab via headerAction).
  */
-import { useContext, useEffect, useRef, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { labProbe } from '../../features/lab/labProbe';
 import { Animated, Easing, LayoutAnimation, Platform, Pressable, ScrollView, StyleSheet, Text, View, type GestureResponderEvent } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -48,6 +48,14 @@ import { reportTrainingComplete } from '../../features/lab/trainingSignal';
 import { markLabUnit, registerLabUnits, useLabClearedUnits } from '../../features/lab/labCompletion';
 import { GuestStartReminder } from '../../features/lab/GuestStartReminder';
 import { isLabTermIntroOwed, useLabTermIntroOwed } from '../../features/intro/screenIntros';
+// Guided walkthrough (owner plan 2026-11-29, wave 0): a lab that passes `walk`
+// gets it on its EXPLORE tab — the walk host, the big GUIDE ME button at the
+// top of the well, and the named spots it lights (the ▶, the tab row).
+import { GuideMeButton } from '../../features/lab/walkthrough/GuideMeKey';
+import { WalkthroughHost } from '../../features/lab/walkthrough/WalkthroughHost';
+import { useLabNotesOpenSignal } from '../../features/lab/walkthrough/walkFocus';
+import type { WalkBinding } from '../../features/lab/walkthrough/types';
+import { useGuideRegion } from '../../features/lab/screenGuide/guideRegions';
 
 /** How long after the last touch the arrival Sound Safety ask waits (SN7). */
 export const ARRIVAL_TOUCH_QUIET_MS = 400;
@@ -194,6 +202,9 @@ export function HeaderPlayButton({
   // No ring at all = the touch never reached the button.
   const ring = useRef(new Animated.Value(0)).current;
   const [ringLive, setRingLive] = useState(true);
+  // The walkthrough's 'play' spot (register-only; nothing runs unless a walk asks).
+  const playRef = useRef<View>(null);
+  useGuideRegion('play', playRef);
   // BACKUP PRESS (owner 2026-09-29, iPhone: the ring bursts but ▶ never
   // changes and no probe line appears — the touch reaches this button yet the
   // Pressable's onPress never fires; something takes the responder). The
@@ -268,6 +279,8 @@ export function HeaderPlayButton({
         ]}
       />
       <Pressable
+        ref={playRef}
+        collapsable={false}
         style={({ pressed }) => [
           styles.headerPlay,
           playing && styles.headerPlayOn,
@@ -310,6 +323,11 @@ export function HeaderTextButton({ label, onPress, disabled, accessibilityLabel 
   );
 }
 
+/** A request to open the section with this title (guided walkthrough
+ *  2026-11-29): `signal` changes each time a walk asks. Only that section
+ *  answers, never one nested inside it. */
+const SectionOpenRequest = createContext<{ title: string; signal: number } | null>(null);
+
 /** Collapsible content section (owner 2026-07-29: every section collapsible).
  *  Standard section titles across labs: DESCRIPTION · READOUTS · DISPLAY ·
  *  CONTROLS · ACTIONS — but any title works. */
@@ -330,6 +348,13 @@ export function CollapsibleSection({
   onHelp?: () => void;
 }) {
   const [open, setOpen] = useState(startOpen);
+  // ADDITIVE (guided walkthrough 2026-11-29): a walk's NOTICE points inside
+  // this section, so it is asked to open (SectionOpenRequest, by title).
+  const openReq = useContext(SectionOpenRequest);
+  const openSignal = openReq && openReq.title === title ? openReq.signal : 0;
+  useEffect(() => {
+    if (openSignal > 0) setOpen(true);
+  }, [openSignal]);
   return (
     <View style={styles.section}>
       {/* Expand and help are two SEPARATE buttons side by side, not one inside
@@ -448,9 +473,14 @@ export function LabShell({
   guide,
   guideTitle,
   accuracy = true,
+  walk,
   children,
 }: {
   labId: LabId;
+  /** GUIDED WALKTHROUGH (ADDITIVE, owner plan 2026-11-29): the EXPLORE page's
+   *  walk and the page's live values / setters (FxLabScreen). Rack labs only;
+   *  absent = exactly as before. */
+  walk?: WalkBinding;
   /** Drawn under the CHECK — the lab's "what's left" link, so CHECK never
    *  ends on a dead card (every lab ends with a what's-left screen). */
   checkEnd?: ReactNode;
@@ -533,6 +563,13 @@ export function LabShell({
     setMode('check');
   };
   const shownGuide = typeof guide === 'function' ? guide(mode) : mode === 'explore' ? guide : undefined;
+  // The walkthrough's card never covers the header or the tabs (their foot is
+  // its top limit), and it can ask LAB NOTES to open.
+  const tabRowRef = useRef<View>(null);
+  useGuideRegion('tabs', tabRowRef);
+  const notesOpenSignal = useLabNotesOpenSignal();
+  const notesOpenRequest = useMemo(() => ({ title: 'LAB NOTES', signal: notesOpenSignal }), [notesOpenSignal]);
+  const walkOn = !!walk && !!rack && mode === 'explore';
   /**
    * Already passed on an earlier visit?
    *
@@ -732,7 +769,7 @@ export function LabShell({
       {guide ? <ScreenGuideHintAnchor off={!shownGuide}>{header}</ScreenGuideHintAnchor> : header}
 
       {/* Mode tabs directly under the header (owner 2026-07-29 order). */}
-      <View style={styles.tabRow} accessibilityRole="tablist">
+      <View ref={tabRowRef} collapsable={false} style={styles.tabRow} accessibilityRole="tablist">
         {modes.map((m) => {
           const selected = mode === m.key;
           const c = MODE_COLORS[m.key];
@@ -836,8 +873,12 @@ export function LabShell({
                   {/* The first-move instruction stays OUTSIDE the disclosure
                       (house rule, design pass 2026-08-31): an instruction
                       inside a collapsed section is an instruction unread. */}
+                  {/* H2: the large, spelled-out way into the walk, first in
+                      the well (the header ⓘ is the other way in). */}
+                  {walk ? <GuideMeButton walkId={walk.walk.id} /> : null}
                   {typeof rack.wellTop === 'function' ? rack.wellTop(api) : rack.wellTop}
                   <Text style={styles.caption}>{exploreCaption}</Text>
+                  <SectionOpenRequest.Provider value={walk ? notesOpenRequest : null}>
                   <CollapsibleSection title="LAB NOTES" keepMounted>
                     <Text style={styles.intro}>{intro}</Text>
                     {typeof children === 'function' ? children(api) : children}
@@ -854,6 +895,7 @@ export function LabShell({
                         disclosure, so the open well gains nothing. */}
                     {hasCheck ? <TryCheckLine onPress={openCheck} /> : null}
                   </CollapsibleSection>
+                  </SectionOpenRequest.Provider>
                 </View>
               )}
             </RackUnit>
@@ -900,6 +942,8 @@ export function LabShell({
       ) : null}
 
       <GuidedLessonSheet visible={lessonOpen} lesson={lesson} onClose={() => setLessonOpen(false)} />
+      {/* The guided walkthrough, EXPLORE only (H8: none on LEARN / CHECK). */}
+      {walkOn && walk ? <WalkthroughHost binding={walk} /> : null}
       </ScreenGuideHost>
     </View>
   );

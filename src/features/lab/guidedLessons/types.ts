@@ -14,6 +14,11 @@
  * house style — they are not locked engine values).
  */
 
+/** ADDITIVE (guided walkthrough, owner 2026-11-29): a step may also carry
+ *  its walkthrough wiring (id, anchor, noticeAnchor, done) inline, so the
+ *  words and the wiring stay in one place. The LEARN tab ignores them. */
+import type { StepWiring } from '../walkthrough/types';
+
 /** Stable lab identifiers — the 16 audio labs (v4 MASTER §7) + capstone +
  *  the expansion labs (owner request 2026-07-26). */
 export type LabId =
@@ -79,7 +84,7 @@ export type GuidedStep = {
    *  NOTICE can only be heard (nothing on screen shows it), so the sheet draws
    *  S3's NEEDS SOUND tag beside it. A marker, never a lock. */
   needsSound?: true;
-};
+} & StepWiring;
 
 /** The renderable content the GuidedLessonSheet actually uses — shared by lab
  *  lessons AND the measurement tools' control help (which are not LabIds). A

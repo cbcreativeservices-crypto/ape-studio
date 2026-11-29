@@ -42,7 +42,7 @@ import { ToolsHubScreen } from '../screens/tools/ToolsHubScreen';
 import { ToolDemoPreview } from '../screens/tools/ToolDemoPreview';
 import { CalcWorkspaceScreen } from '../screens/lab/calc/CalcWorkspaceScreen';
 import { EqModuleScreen } from '../screens/lab/eq/EqModuleScreen';
-import { CompressionLabScreen, GateLabScreen, LimiterLabScreen, StereoLabScreen } from '../screens/lab/fxLabConfigs';
+import { CompressionLabScreen, DelayLabScreen, GateLabScreen, LimiterLabScreen, StereoLabScreen } from '../screens/lab/fxLabConfigs';
 // Beginner waves (F7a, 2026-11-15): the Smart Processors hub and the EQ Lab menu at 390.
 import { SmartProcessorsLabScreen } from '../screens/lab/deesser/SmartProcessorsLabScreen';
 import { EqLabHomeScreen } from '../screens/lab/eq/EqLabHomeScreen';
@@ -234,6 +234,8 @@ const LAB_PREVIEW_SCREENS: Record<string, ComponentType> = {
   CompressionLab: CompressionLabScreen as ComponentType,
   GateLab: GateLabScreen as ComponentType,
   StereoLab: StereoLabScreen as ComponentType,
+  // Guided walkthrough pilot (2026-11-29): `#labpreview/DelayLab`.
+  DelayLab: DelayLabScreen as ComponentType,
   LimiterLab: LimiterLabScreen as ComponentType,
   SmartProcessorsLab: SmartProcessorsLabScreen as ComponentType,
   EqLabHome: EqLabHomeScreen as ComponentType,

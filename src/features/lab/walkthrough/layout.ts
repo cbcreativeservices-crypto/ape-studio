@@ -1,0 +1,143 @@
+/**
+ * Where the walkthrough draws (plan 4.3, owner dimming ruling 2026-11-29:
+ * "the WHOLE screen dims except what is in focus").
+ *
+ * Pure, no React: the host hands in the MEASURED rectangles (relative to its
+ * own root) and gets back the dim panes around the bright cut-outs and where
+ * the card goes. The tests import it directly.
+ */
+import type { GlassBox } from './types';
+
+export type Rect = { x: number; y: number; w: number; h: number };
+
+/** Room left around a bright spot, and between the card and what it avoids. */
+export const SPOT_PAD = 4;
+export const CARD_GAP = 8;
+/** Below this the card scrolls inside a slot rather than shrink further. */
+export const CARD_MIN_H = 160;
+
+export function padRect(r: Rect, p = SPOT_PAD): Rect {
+  return { x: r.x - p, y: r.y - p, w: r.w + 2 * p, h: r.h + 2 * p };
+}
+
+/** Clip to the root; null when nothing is left. */
+export function clipRect(r: Rect, W: number, H: number): Rect | null {
+  const x0 = Math.max(0, r.x);
+  const y0 = Math.max(0, r.y);
+  const x1 = Math.min(W, r.x + r.w);
+  const y1 = Math.min(H, r.y + r.h);
+  return x1 - x0 >= 1 && y1 - y0 >= 1 ? { x: x0, y: y0, w: x1 - x0, h: y1 - y0 } : null;
+}
+
+/** A box inside the display drawing → a rectangle, from the measured glass. */
+export function glassRect(glass: Rect, box: GlassBox): Rect {
+  return { x: glass.x + box.x * glass.w, y: glass.y + box.y * glass.h, w: box.w * glass.w, h: box.h * glass.h };
+}
+
+/**
+ * The dim as rectangles that cover the root EXCEPT the holes: the root is cut
+ * into horizontal bands at every hole edge; in each band the gaps between the
+ * holes crossing it are dim. Overlapping holes merge. None of these panes
+ * takes a touch (the host draws them pointerEvents="none").
+ */
+export function dimPanes(holes: readonly Rect[], W: number, H: number): Rect[] {
+  const hs = holes.map((h) => clipRect(h, W, H)).filter((h): h is Rect => h != null);
+  if (!hs.length) return W > 0 && H > 0 ? [{ x: 0, y: 0, w: W, h: H }] : [];
+  const ys = [...new Set([0, H, ...hs.flatMap((h) => [h.y, h.y + h.h])])].sort((a, b) => a - b);
+  const out: Rect[] = [];
+  for (let i = 0; i < ys.length - 1; i++) {
+    const y0 = ys[i];
+    const y1 = ys[i + 1];
+    if (y1 - y0 < 0.5) continue;
+    const xs = hs
+      .filter((h) => h.y < y1 - 0.25 && h.y + h.h > y0 + 0.25)
+      .map((h) => [h.x, h.x + h.w] as const)
+      .sort((a, b) => a[0] - b[0]);
+    let cx = 0;
+    for (const [a, b] of xs) {
+      if (a > cx) out.push({ x: cx, y: y0, w: a - cx, h: y1 - y0 });
+      cx = Math.max(cx, b);
+    }
+    if (cx < W) out.push({ x: cx, y: y0, w: W - cx, h: y1 - y0 });
+  }
+  return out;
+}
+
+export type CardSlot = { top?: number; bottom?: number; maxHeight: number };
+
+/**
+ * Where the card sits: in the tallest free band between the tab row and the
+ * bottom inset that no bright spot crosses (the card never covers what it
+ * points at). It hugs the edge of that band nearest the first bright spot, so
+ * it reads as "next to" it. When no band is tall enough, it first gives up
+ * only the SOFT spots (a part of the display or the reading area to watch),
+ * never a HARD one (the control the student must touch); as a last resort it
+ * takes the tallest band there is and scrolls inside.
+ *
+ * `cardH` = the card's measured height (0 before the first layout: the
+ * tallest band is used).
+ */
+export function placeCard(i: {
+  W: number;
+  H: number;
+  topLimit: number;
+  bottomLimit: number;
+  hard: readonly Rect[];
+  soft: readonly Rect[];
+  /** The spot the card talks about first (its edge is the one hugged). */
+  primary?: Rect | null;
+  cardH: number;
+}): CardSlot {
+  const lo = Math.max(0, i.topLimit + CARD_GAP);
+  const hi = Math.min(i.H, i.bottomLimit - CARD_GAP);
+  const bands = (spots: readonly Rect[]) => {
+    const iv = spots
+      .map((r) => [r.y - CARD_GAP, r.y + r.h + CARD_GAP] as const)
+      .filter(([a, b]) => b > lo && a < hi)
+      .sort((a, b) => a[0] - b[0]);
+    const free: [number, number][] = [];
+    let y = lo;
+    for (const [a, b] of iv) {
+      if (a > y) free.push([y, a]);
+      y = Math.max(y, b);
+    }
+    if (y < hi) free.push([y, hi]);
+    return free.filter(([a, b]) => b - a >= 1);
+  };
+  const need = Math.max(CARD_MIN_H, i.cardH);
+  const pick = (free: [number, number][], fit: number) => {
+    const ok = free.filter(([a, b]) => b - a >= fit);
+    if (!ok.length) return null;
+    const p = i.primary;
+    if (!p) return ok.sort((x, y) => y[1] - y[0] - (x[1] - x[0]))[0];
+    // The band closest to the primary spot.
+    const dist = ([a, b]: [number, number]) => (b <= p.y ? p.y - b : a >= p.y + p.h ? a - (p.y + p.h) : 0);
+    return ok.sort((x, y) => dist(x) - dist(y) || y[1] - y[0] - (x[1] - x[0]))[0];
+  };
+  const place = (band: [number, number]): CardSlot => {
+    const [a, b] = band;
+    const maxHeight = Math.round(b - a);
+    const p = i.primary;
+    // Hug the edge next to the primary spot: under it → top of the band;
+    // above it → bottom of the band.
+    if (p && b <= p.y + 0.5) return { bottom: Math.round(i.H - b), maxHeight };
+    return { top: Math.round(a), maxHeight };
+  };
+  const all = [...i.hard, ...i.soft];
+  // 1. Room for the whole card beside every spot.
+  const b1 = pick(bands(all), need);
+  if (b1) return place(b1);
+  // 2. Beside every spot, scrolling inside: what to watch stays in view (the
+  //    card keeps its DO line and buttons outside its scroll).
+  const tallest = (free: [number, number][]) => free.sort((x, y) => y[1] - y[0] - (x[1] - x[0]))[0];
+  const b2 = tallest(bands(all).filter(([a, b]) => b - a >= CARD_MIN_H));
+  if (b2) return place(b2);
+  // 3. Only then over a SOFT spot, never a control.
+  const b3 = pick(bands(i.hard), need) ?? pick(bands(i.hard), CARD_MIN_H) ?? tallest(bands(i.hard)) ?? [lo, hi];
+  return place(b3);
+}
+
+/** True when two rectangles overlap (the card-covers-control test). */
+export function overlaps(a: Rect, b: Rect): boolean {
+  return a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+}

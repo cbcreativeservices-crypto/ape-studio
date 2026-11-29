@@ -1,4 +1,4 @@
-export { ScreenGuideHost, ScreenGuideKey, ScreenGuidePopup, ScreenGuideHintAnchor, useScreenGuideHintVisible, SCREEN_GUIDE_HINT_SETTLE_MS, SCREEN_INTRO_SETTLE_MS } from './ScreenGuide';
+export { ScreenGuideHost, ScreenGuideKey, ScreenGuidePopup, ScreenGuideHintAnchor, useScreenGuideHintVisible, useScreenGuideTakeover, SCREEN_GUIDE_HINT_SETTLE_MS, SCREEN_INTRO_SETTLE_MS, type ScreenGuideTakeoverHandlers } from './ScreenGuide';
 export { markScreenGuideHintSeen, useScreenGuideHintSeen, SCREEN_GUIDE_HINT_KEY } from './screenGuideHintStore';
 export { markScreenIntroSeen, useScreenIntroSeen, useScreenIntroCardBusy, SCREEN_INTRO_CARD_KEY } from './screenIntroCardStore';
 export { useGuideRegion, measureGuideRegion, type GuideRegionKey, type GuideRect } from './guideRegions';

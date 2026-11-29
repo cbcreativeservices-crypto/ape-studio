@@ -19,6 +19,11 @@ import { DOCK_KEY_PAD, LABEL_FIT_MARGIN_PX, dockKeyNeed, dockLabelFit, dockStrip
 import * as Haptics from 'expo-haptics';
 import { colors, fonts } from '../../../theme/tokens';
 import { hapticsEnabled } from '../../../features/settings/store';
+// Guided walkthrough (2026-11-29): each key registers itself as `key:<name>`
+// (register-only, nothing runs unless a walk asks) and tells the walk it was
+// used (H9's idle clock). Both leaf modules.
+import { useGuideRegion } from '../../../features/lab/screenGuide/guideRegions';
+import { noteWalkUse } from '../../../features/lab/walkthrough/walkFocus';
 
 /** What DockStrip hands each key: its width when the keys are not equal, and
  *  where to report the least width its words need. `padX` (ADDITIVE,
@@ -71,6 +76,8 @@ export function DockButton({
   plain,
   fit,
   valueSpan,
+  anchorId,
+  walkDim,
 }: {
   label: string;
   /** Current value (mono amber). Key-variant buttons pass ''. */
@@ -108,7 +115,17 @@ export function DockButton({
    *  asks for room for THAT, not for today's value, so it does not widen
    *  under a drag ("SPEED 40%" → "SPEED 100%" moved every key sideways). */
   valueSpan?: string;
+  /** ADDITIVE (guided walkthrough, 2026-11-29): the walkthrough's name for
+   *  this key — it registers as `key:<anchorId>` so a walk can light it.
+   *  Omitted = not registered. */
+  anchorId?: string;
+  /** ADDITIVE (guided walkthrough): a walk card is up and this key is not the
+   *  one it explains. A LOOK only, separate from `dim` (locked): the key
+   *  still works exactly as before (owner ruling "dimmed, not hidden"). */
+  walkDim?: boolean;
 }) {
+  const keyRef = useRef<View>(null);
+  useGuideRegion(anchorId ? `key:${anchorId}` : null, keyRef);
   const isKey = variant === 'key';
   // Toggles and actions share the flat KEY skin; only a toggle carries an LED.
   // A toggle already acknowledges itself by flipping that LED, so the flash is
@@ -130,6 +147,7 @@ export function DockButton({
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const handlePress = useCallback(() => {
     if (hapticsEnabled()) void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
+    noteWalkUse();
     if (isAction) {
       setFired(true);
       if (timer.current) clearTimeout(timer.current);
@@ -281,7 +299,7 @@ export function DockButton({
 
   if (plain) {
     return (
-      <View style={[styles.btn, styles.plain, sized]} accessible accessibilityRole="text" accessibilityLabel={a11y} onLayout={onBtnLayout}>
+      <View ref={keyRef} collapsable={false} style={[styles.btn, styles.plain, sized, walkDim && styles.walkDim]} accessible accessibilityRole="text" accessibilityLabel={a11y} onLayout={onBtnLayout}>
         {face}
       </View>
     );
@@ -307,7 +325,11 @@ export function DockButton({
         pressed && styles.btnPressed,
         fired && styles.btnFired,
         dim && { opacity: 0.45 },
+        // The walkthrough's look: never `dim`, never locked; it still fires.
+        walkDim && !dim && styles.walkDim,
       ]}
+      ref={keyRef}
+      collapsable={false}
       onPress={handlePress}
       onLongPress={onLongPress}
       delayLongPress={350}
@@ -381,6 +403,9 @@ const styles = StyleSheet.create({
   // Selected = bound/open — the PopupOpt selected treatment, so labs and tools
   // light up identically.
   btnSel: { borderColor: 'rgba(255,198,77,.7)', backgroundColor: '#1c1608' },
+  /** Not the key a walk card explains (guided walkthrough): a softer look
+   *  than LOCKED's 0.45, so the face stays readable under the walk's dim. */
+  walkDim: { opacity: 0.7 },
   /** Held down — a small, immediate lift so the key never feels dead. */
   btnPressed: { backgroundColor: '#23232a', borderColor: '#3a3a44' },
   /** An action just ran — a brief amber acknowledgement. */

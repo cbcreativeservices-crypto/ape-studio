@@ -74,6 +74,12 @@ import { StageAspectReport, StageInFullScreen, useStageTextScale } from './rack/
 import { ModelNote } from './rack/ModelNote';
 import type { FxAnimModel } from './fxAnim';
 import { useStopOnAudioMute } from '../../features/audio/useStopOnAudioMute';
+// Guided walkthrough (owner plan 2026-11-29, wave 0 = Delay): the page
+// reports its values in real units and hands the walk its setters ("Show me").
+import { WalkAnchor } from '../../features/lab/walkthrough/WalkAnchor';
+import { useWalkState, walkName } from '../../features/lab/walkthrough/useWalkState';
+import type { WalkBinding, WalkSetters } from '../../features/lab/walkthrough/types';
+import { fxWalkFor } from './fxWalks';
 import { useStopWhenSilenced } from '../../features/audio/useStopWhenSilenced';
 import { useStopOnClose } from '../../features/audio/useStopOnBlur';
 import {
@@ -397,6 +403,13 @@ export type FxLabConfig = {
    *  tempo; the Gate). `why` is the plain line the tray says. */
   clickTempoMax?: { bpm: number; why: string };
 };
+
+/** A control's walkthrough name: its dock label in lower case, letters and
+ *  digits only (TIME → time, PING-PONG → pingpong). fxWalks.ts names keys,
+ *  readouts and done rules with it; a test checks every name is real. */
+export function fxWalkName(p: Pick<FxParamSpec, 'short' | 'label'>): string {
+  return walkName(p.short ?? p.label);
+}
 
 /** The currently selected choice's chip label (bezel/valueLabel source). */
 function choiceLabel(p: FxParamSpec, v: number): string {
@@ -861,6 +874,7 @@ export function FxLabScreen({ config }: { config: FxLabConfig }) {
       dockParams.push({
         kind: 'group',
         id: g.id,
+        anchor: walkName(g.id),
         label: g.label,
         valueLabel: g.valueLabel(values),
         helpKey: g.lessonKey,
@@ -874,7 +888,7 @@ export function FxLabScreen({ config }: { config: FxLabConfig }) {
               // chips still answer a tap, so the value is ready when it counts.
               const why = ignored(pid);
               return (
-                <View key={pid} style={{ gap: 8 }}>
+                <WalkAnchor key={pid} id={`chip:${fxWalkName(gp)}`} style={{ gap: 8 }}>
                   <Text style={styles.sectionHead}>
                     {gp.label}
                     {why ? <Text style={styles.sectionHint}> · {why}</Text> : gp.hint ? <Text style={styles.sectionHint}> · {gp.hint}</Text> : null}
@@ -890,7 +904,7 @@ export function FxLabScreen({ config }: { config: FxLabConfig }) {
                       />
                     ))}
                   </View>
-                </View>
+                </WalkAnchor>
               );
             })}
           </View>
@@ -901,6 +915,7 @@ export function FxLabScreen({ config }: { config: FxLabConfig }) {
       dockParams.push({
         kind: 'fader',
         id: String(p.paramId),
+        anchor: fxWalkName(p),
         label: p.short ?? p.label,
         value: faderPos(s, values[p.paramId]),
         onChange: (pos) => setParam(p.paramId, faderVal(s, pos)),
@@ -916,6 +931,7 @@ export function FxLabScreen({ config }: { config: FxLabConfig }) {
       dockParams.push({
         kind: 'options',
         id: String(p.paramId),
+        anchor: fxWalkName(p),
         label: p.short ?? p.label,
         locked: ignored(p.paramId) ?? quiet(p.paramId)?.why,
         lockedValue: quiet(p.paramId)?.value,
@@ -1006,6 +1022,46 @@ export function FxLabScreen({ config }: { config: FxLabConfig }) {
   /** What a tempo-naming caption needs: the live source and the live CLICK tempo. */
   const captionCtx = { source: sources[sourceIdx], clickBpm: labClickBpm };
 
+  // ── GUIDED WALKTHROUGH (owner plan 2026-11-29; wave 0 = Delay only) ──────
+  // The values the walk's done rules read, in REAL units (ms, 0–1, Hz), by
+  // the controls' walk names (fxWalkName), plus ▶ and the source; the setters
+  // "Show me" moves them with (H10) — the lab's own setParam / pickSource. ▶
+  // has no setter: the student plays it themselves.
+  const walkDef = fxWalkFor(config.labId);
+  const walkRaw: Record<string, number | string | boolean> = { playing: running, source: sourceKeyForGen(sources[sourceIdx].gen) };
+  for (const p of config.params) walkRaw[fxWalkName(p)] = values[p.paramId];
+  const walkState = useWalkState(walkRaw);
+  const setParamRef = useRef(setParam);
+  setParamRef.current = setParam;
+  const pickSourceRef = useRef(pickSource);
+  pickSourceRef.current = pickSource;
+  const walkSetters = useMemo<WalkSetters>(() => {
+    const out: Record<string, WalkSetters[string]> = {};
+    for (const p of config.params) {
+      out[fxWalkName(p)] = { set: (v) => typeof v === 'number' && setParamRef.current(p.paramId, v), slider: !!p.fader };
+    }
+    out.source = {
+      set: (v) => {
+        const i = sources.findIndex((s) => sourceKeyForGen(s.gen) === v);
+        if (i >= 0) pickSourceRef.current(i);
+      },
+    };
+    return out;
+  }, [config.params, sources]);
+  const walkBlocked = useMemo(
+    () =>
+      fxReady
+        ? undefined
+        : {
+            playing:
+              Platform.OS === 'web'
+                ? 'On the web the effect audio can’t play, so ▶ is grayed here. The display still moves.'
+                : 'The effect audio can’t play on this device, so ▶ is grayed here. The display still moves.',
+          },
+    [fxReady],
+  );
+  const walk: WalkBinding | undefined = walkDef ? { walk: walkDef, state: walkState, setters: walkSetters, blocked: walkBlocked } : undefined;
+
   return (
     <LabShell
       labId={config.labId}
@@ -1015,6 +1071,7 @@ export function FxLabScreen({ config }: { config: FxLabConfig }) {
       exploreCaption={captionExtra ? `${sourceCaption} ${captionExtra}` : sourceCaption}
       guide={config.guide}
       accuracy={config.accuracy ?? true}
+      walk={walk}
       // The what's-left screen under the CHECK (every lab ends on one; D41):
       // Stereo Imaging for now; the other effect labs are a separate change.
       // FINISH · SEE WHAT'S LEFT after the check, in EVERY effect lab (phase 2,
@@ -1126,7 +1183,7 @@ export function FxLabScreen({ config }: { config: FxLabConfig }) {
           model holds the stage and the curve reads here; pre-Skia clients
           already have it pinned above, so only the caption repeats. */}
       {animOnStage ? (
-        <View style={{ gap: 6 }}>
+        <WalkAnchor id="well:designedResponse" style={{ gap: 6 }}>
           {/* ANIM_BADGE already labels the animated stage pinned above; this
               section is the STATIC designed-response curve, so it carries only
               its own heroBadge (device pass 2026-09-14b: the animated badge was
@@ -1136,8 +1193,12 @@ export function FxLabScreen({ config }: { config: FxLabConfig }) {
             config.curveNote ? <ModelNote text={config.curveNote} style={styles.curveNote} /> : <Text style={styles.badge}>{heroBadgeText}</Text>
           ) : null}
           {config.Hero(values, sources[sourceIdx])}
-          {showCaption ? <Text style={styles.caption}>{config.heroCaption!(values, captionCtx)}</Text> : null}
-        </View>
+          {showCaption ? (
+            <WalkAnchor id="well:responseCaption">
+              <Text style={styles.caption}>{config.heroCaption!(values, captionCtx)}</Text>
+            </WalkAnchor>
+          ) : null}
+        </WalkAnchor>
       ) : showCaption ? (
         <View style={{ gap: 6 }}>
           <Text style={styles.sectionHead}>WHAT YOU’RE SEEING</Text>

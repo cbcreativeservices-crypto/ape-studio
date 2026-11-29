@@ -21,16 +21,42 @@
 import { useEffect, type RefObject } from 'react';
 import type { View } from 'react-native';
 
-export type GuideRegionKey = 'display' | 'readouts' | 'dock';
+/**
+ * The three fixed regions, and (ADDITIVE, guided walkthrough 2026-11-29, plan
+ * 4.2) an open set of named spots the walkthrough lights up: the lane, the
+ * header ▶ ('play'), the tab row ('tabs'), the reading well ('well'), one dock
+ * key ('key:<name>'), one readout cell ('bezel:<name>'), the chips of one
+ * control in an open tray ('chip:<name>') and named parts of the reading area
+ * ('well:<name>', WalkAnchor) or a free-form dotted name on a scene page
+ * ('ge.08.scenario', WalkAnchor). Same register-only refs: nothing is measured
+ * unless a guide or a walk asks.
+ */
+export type GuideRegionKey =
+  | 'display'
+  | 'readouts'
+  | 'dock'
+  | 'lane'
+  | 'tray'
+  | 'play'
+  | 'tabs'
+  | 'well'
+  | 'glassWindow'
+  | `key:${string}`
+  | `bezel:${string}`
+  | `chip:${string}`
+  | `well:${string}`
+  | `${string}.${string}`;
 export type GuideRect = { x: number; y: number; w: number; h: number };
 
 type Entry = { id: number; ref: RefObject<View | null> };
 const stacks = new Map<GuideRegionKey, Entry[]>();
 let seq = 0;
 
-/** Register a view as a guide region for as long as the caller is mounted. */
-export function useGuideRegion(key: GuideRegionKey, ref: RefObject<View | null>): void {
+/** Register a view as a guide region for as long as the caller is mounted.
+ *  A null key registers nothing (a shared view that has no name here). */
+export function useGuideRegion(key: GuideRegionKey | null, ref: RefObject<View | null>): void {
   useEffect(() => {
+    if (!key) return undefined;
     const id = ++seq;
     const list = stacks.get(key) ?? [];
     stacks.set(key, [...list, { id, ref }]);
@@ -65,4 +91,30 @@ export function measureGuideRegion(key: GuideRegionKey): Promise<GuideRect | nul
 /** For tests: how many views are registered under a key. */
 export function guideRegionCount(key: GuideRegionKey): number {
   return (stacks.get(key) ?? []).length;
+}
+
+// ───────────────────────────────────── the reading well's scroll (2026-11-29) ──
+/**
+ * The walkthrough brings a NOTICE inside the reading well into view (plan
+ * 4.2: "the engine scrolls the reading area to it"). The Rack Unit registers
+ * how to scroll its well by a distance; newest registration wins, as above.
+ */
+type Scroller = { id: number; by: (dy: number) => void };
+let scrollers: Scroller[] = [];
+export function useWellScroller(by: (dy: number) => void): void {
+  useEffect(() => {
+    const id = ++seq;
+    scrollers = [...scrollers, { id, by }];
+    return () => {
+      scrollers = scrollers.filter((x) => x.id !== id);
+    };
+  }, [by]);
+}
+/** Scroll the newest registered well by `dy` (positive = further down the
+ *  content). False when no well is registered. */
+export function scrollWellBy(dy: number): boolean {
+  const top = scrollers[scrollers.length - 1];
+  if (!top) return false;
+  top.by(dy);
+  return true;
 }

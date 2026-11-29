@@ -432,9 +432,14 @@ function IntroCardController({
   inModal,
   onPresent,
   carry = false,
+  seenOverride,
 }: {
-  offer: IntroOffer;
+  offer: Pick<IntroOffer, 'id'>;
   hold: boolean;
+  /** ADDITIVE (guided walkthrough, owner 2026-11-29, H3): the page's walk has
+   *  the first-visit slot, so ITS store says whether anything is owed
+   *  (ScreenGuideTakeover.seen). Omitted = the intro card's own seen list. */
+  seenOverride?: 'loading' | 'unreadable' | boolean;
   /** The host is inside a native Modal (LabCheckEnd's end layer): that Modal
    *  is the open DimModal, so it does not count as "another popup". */
   inModal: boolean;
@@ -447,7 +452,7 @@ function IntroCardController({
 }) {
   const bypass = devBypass('alwaysShowIntros');
   const stored = useScreenIntroSeen(offer.id);
-  const seen = bypass ? false : stored;
+  const seen = seenOverride !== undefined ? seenOverride : bypass ? false : stored;
   const focused = useIsFocused();
   const suppressed = useOverlaysSuppressed();
   const termOwed = useLabTermOnlyOwed();
@@ -500,13 +505,50 @@ function claimIntro(id: string | undefined): void {
 
 // ─────────────────────────────────────────────── the in-screen overlay host ──
 
+/**
+ * TAKEOVER (ADDITIVE, guided walkthrough, owner 2026-11-29, decisions H2 +
+ * H3). A page with a walk hands it the first-visit slot: the host's usual
+ * gates (focus, Low-Light / kill switch, the lab term popup and its CARRY,
+ * any open DimModal, the screen's `hold`, work under way) decide WHEN, the
+ * walk's own store decides WHETHER (`seen`), and `present` starts the walk —
+ * whose first card is today's intro card, carrying the lab's term — instead
+ * of the intro card (one popup per visit). The header ⓘ then opens the walk's
+ * Guide me popup (`onKey`); its EXPLAIN THIS SCREEN calls `explain`, the
+ * stepped guide exactly as before. No takeover = exactly as before.
+ */
+export type ScreenGuideTakeoverHandlers = {
+  present: (term: CarriedLabTerm | null) => void;
+  onKey: (explain: () => void) => void;
+};
+type Takeover = { id: string; seen: 'loading' | 'unreadable' | boolean; handlers: MutableRefObject<ScreenGuideTakeoverHandlers> };
+
 type HostApi = {
   open: (title: string, guide: ScreenGuide) => void;
   /** A ScreenGuideKey whose guide has an intro offers it; the newest wins. */
   offerIntro: (offer: IntroOffer) => void;
   withdrawIntro: (owner: number) => void;
+  setTakeover: (t: Takeover | null) => void;
 };
 const HostContext = createContext<HostApi | null>(null);
+
+/** Give this host's first-visit slot and its ⓘ key to a walk while mounted
+ *  (see Takeover). `id` names the slot when the page's guide has no intro;
+ *  `seen` = nothing is owed (true), something is (false), or the walk's store
+ *  is still loading / unreadable. Returns false outside a host. */
+export function useScreenGuideTakeover(
+  id: string,
+  seen: 'loading' | 'unreadable' | boolean,
+  handlers: MutableRefObject<ScreenGuideTakeoverHandlers>,
+  on: boolean = true,
+): boolean {
+  const host = useContext(HostContext);
+  useLayoutEffect(() => {
+    if (!host || !on) return undefined;
+    host.setTakeover({ id, seen, handlers });
+    return () => host.setTakeover(null);
+  }, [host, id, seen, handlers, on]);
+  return host != null;
+}
 
 /**
  * Renders `children`, then — while a guide is open — the overlay as the next
@@ -597,6 +639,14 @@ export function ScreenGuideHost({
         claimIntro(o.id);
         handle(o.id);
       }
+      // TAKEOVER (2026-11-29, H2): a page with a walk opens its Guide me
+      // popup; EXPLAIN THIS SCREEN there opens this same stepped guide.
+      const t = takeoverRef.current;
+      if (t) {
+        void markScreenGuideHintSeen();
+        t.handlers.current.onKey(() => setShown({ title, guide, mode: 'guide' }));
+        return;
+      }
       // Using the guide in any way retires the ⓘ hint (quick win 5).
       void markScreenGuideHintSeen();
       setShown({ title, guide, mode: 'guide' });
@@ -609,7 +659,11 @@ export function ScreenGuideHost({
   const withdrawIntro = useCallback((owner: number) => {
     setOffers((list) => (list.some((x) => x.owner === owner) ? list.filter((x) => x.owner !== owner) : list));
   }, []);
-  const api = useMemo(() => ({ open, offerIntro, withdrawIntro }), [open, offerIntro, withdrawIntro]);
+  // The page's walk, while it holds the first-visit slot (useScreenGuideTakeover).
+  const [takeover, setTakeover] = useState<Takeover | null>(null);
+  const takeoverRef = useRef<Takeover | null>(null);
+  takeoverRef.current = takeover;
+  const api = useMemo(() => ({ open, offerIntro, withdrawIntro, setTakeover }), [open, offerIntro, withdrawIntro]);
   // Close on a REAL content swap only. A bare `[resetKey]` effect also fires
   // when React re-runs effects with nothing changed (Fast Refresh in the web
   // preview, StrictMode), which closed a just-presented intro card unread.
@@ -677,8 +731,16 @@ export function ScreenGuideHost({
           hold={hold || shown != null}
           inModal={backRef != null}
           carry={backRef == null}
+          seenOverride={takeover?.seen}
           onPresent={(term) => {
             handle(offer.id);
+            if (takeover) {
+              // The walk takes the slot (H3): its first card IS this intro,
+              // so the intro counts as shown.
+              claimIntro(offer.id);
+              takeover.handlers.current.present(term);
+              return;
+            }
             if (introPresentMode(poppedRef.current, term != null) === 'inline') {
               // A later step: the same words, inline. Shown = read (the dev
               // bypass writes nothing); the full card is under ⓘ › ‹ INTRO.
@@ -688,6 +750,20 @@ export function ScreenGuideHost({
             }
             poppedRef.current = true;
             setShown({ title: offer.title, guide: offer.guide, mode: 'intro', claim: offer.id, term: term ?? undefined });
+          }}
+        />
+      ) : takeover && !offer && !handled.has(takeover.id) ? (
+        // A walk on a page whose guide has no intro: the same gates.
+        <IntroCardController
+          key={takeover.id}
+          offer={{ id: takeover.id }}
+          hold={hold || shown != null}
+          inModal={backRef != null}
+          carry={backRef == null}
+          seenOverride={takeover.seen}
+          onPresent={(term) => {
+            handle(takeover.id);
+            takeover.handlers.current.present(term);
           }}
         />
       ) : null}

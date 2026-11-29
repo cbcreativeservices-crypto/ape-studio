@@ -45,6 +45,12 @@ import { LabNextButton, useLabNavContext } from '../kit/LabNavBar';
 // visible, so it MEASURES these three views when it shows a step. Register-only
 // refs — no layout change, nothing runs unless a guide asks.
 import { useGuideRegion } from '../../../features/lab/screenGuide/guideRegions';
+import { useWellScroller } from '../../../features/lab/screenGuide/guideRegions';
+// Guided walkthrough (2026-11-29, plan 4.2-4.4): the lane, the well and each
+// key register as named spots; the rack tells the walk which key the lane is
+// bound to and whether FULL SCREEN is open; a walk card dims the keys it is
+// not explaining (a look only, never `locked`). Leaf module, React only.
+import { noteWalkUse, reportRackFull, reportRackLane, reportRackTray, useWalkFocus, walkDims } from '../../../features/lab/walkthrough/walkFocus';
 // …and the first-visit intro card never rises over a tray or a drag already
 // under way (held frame item 2, 2026-11-13): leaf context, nothing else.
 import { useScreenGuideWork } from '../../../features/lab/screenGuide/introHold';
@@ -210,9 +216,23 @@ export function RackUnit({
   const dockRef = useRef<View>(null);
   const rootRef = useRef<View>(null);
   const stageRef = useRef<View>(null);
+  const laneRef = useRef<View>(null);
+  const wellWrapRef = useRef<View>(null);
+  /** The window onto the glass (folded or not): what of the display shows. */
+  const glassWindowRef = useRef<View>(null);
+  useGuideRegion('glassWindow', glassWindowRef);
   useGuideRegion('display', glassRef);
   useGuideRegion('readouts', bezelRef);
   useGuideRegion('dock', dockRef);
+  useGuideRegion('lane', laneRef);
+  useGuideRegion('well', wellWrapRef);
+  // The walkthrough scrolls a NOTICE in the well into view (plan 4.2).
+  const wellYRef = useRef(0);
+  const scrollWellBy = useCallback((dy: number) => {
+    wellRef.current?.scrollTo({ y: Math.max(0, wellYRef.current + dy), animated: true });
+  }, []);
+  useWellScroller(scrollWellBy);
+  const walkFocus = useWalkFocus();
   // SHOWN AGAIN, MEASURED AGAIN (phase 3): a rack that mounted hidden (a
   // first visit opens on LEARN) measured 0, and the web does not always send
   // a new layout when `display` comes back, so the glass never drew. When the
@@ -278,11 +298,25 @@ export function RackUnit({
       ? initialParam
       : (faders[0]?.id ?? '');
   const bound = faders.find((f) => f.id === effBoundId) ?? null;
+  // The walkthrough's `lane:<name>` spot: which key the lane drives now.
+  const boundAnchor = bound ? (bound.anchor ?? bound.id) : null;
+  useEffect(() => {
+    if (!active) return undefined;
+    reportRackLane(boundAnchor);
+    return () => reportRackLane(null);
+  }, [active, boundAnchor]);
   useEffect(() => {
     if (!bound && laneActive) setLaneActive(false); // fader vanished mid-drag
   }, [bound, laneActive]);
 
   const openParam = params.find((p) => p.id === openTrayId) ?? null;
+  // The walkthrough lights the open tray of a key it is explaining.
+  const openAnchor = openParam ? (openParam.anchor ?? openParam.id) : null;
+  useEffect(() => {
+    if (!active) return undefined;
+    reportRackTray(openAnchor);
+    return () => reportRackTray(null);
+  }, [active, openAnchor]);
 
   // A fader with a `chooser` presents as an options tray. Choosing closes it
   // and BINDS the lane, so one key does chooser-then-slider (owner 2026-08-30).
@@ -371,6 +405,12 @@ export function RackUnit({
   // FULL SCREEN state lives up here (it used to sit below the glass sizing)
   // because the tablet glass needs `fixedStage` — see TABLET_STAGE_SHARE.
   const [full, setFull] = useState(false);
+  // FULL SCREEN is its own window: a walk pauses while it is open (plan 4.2).
+  useEffect(() => {
+    if (!active) return undefined;
+    reportRackFull(full);
+    return () => reportRackFull(false);
+  }, [active, full]);
   const [fixedStage, setFixedStage] = useState(false);
   // Vertical budget (review 2026-08-23): the stage may never starve the dock.
   // Target = the declared size, auto-dropped one step on short viewports, then
@@ -537,7 +577,7 @@ export function RackUnit({
           stretched to 1004 pt on an iPad. Never binds on a phone. */}
       <View style={styles.dockInner}>
       {bound && !(trayParam?.kind === 'group' && trayParam.hideLane) ? (
-        <View style={styles.laneRow}>
+        <View ref={laneRef} collapsable={false} style={styles.laneRow}>
           {/* − / + at the lane's ends (row 8, laneStep.ts): a lane without
               the lab's own nudges gets one-step keys; hold = that end. */}
           {bound.nudges?.length ? null : <LaneStepKey dir={-1} param={bound} />}
@@ -549,7 +589,10 @@ export function RackUnit({
               onChange={bound.onChange}
               onCommit={bound.onCommit}
               format={bound.onCommit ? bound.format : undefined}
-              onDragActive={setLaneActive}
+              onDragActive={(on) => {
+                setLaneActive(on);
+                if (on) noteWalkUse();
+              }}
               tint={bound.tint}
               level={bound.level}
               home={bound.home}
@@ -598,6 +641,8 @@ export function RackUnit({
                   <DockButton
                     key={p.id}
                     fit={fit}
+                    anchorId={p.anchor ?? p.id}
+                    walkDim={walkDims(walkFocus, p.anchor ?? p.id)}
                     label={p.label}
                     // `lockedValue`: a key that is only "not yet" reads its own words, not LOCKED (SN-1, 2026-11-15).
                     value={p.lockedValue ?? 'LOCKED'}
@@ -623,6 +668,8 @@ export function RackUnit({
                 <DockButton
                   key={p.id}
                   fit={fit}
+                  anchorId={p.anchor ?? p.id}
+                  walkDim={walkDims(walkFocus, p.anchor ?? p.id)}
                   label={p.label}
                   value={(p.formatShort ?? p.format)(p.value)}
                   // A chooser-fader's key shows the value the drag changes: it
@@ -655,6 +702,8 @@ export function RackUnit({
                   <DockButton
                     key={p.id}
                     fit={fit}
+                    anchorId={p.anchor ?? p.id}
+                    walkDim={walkDims(walkFocus, p.anchor ?? p.id)}
                     label={p.label}
                     value={p.lockedValue ?? 'LOCKED'}
                     glyph="▸"
@@ -675,6 +724,8 @@ export function RackUnit({
                   <DockButton
                     key={p.id}
                     fit={fit}
+                    anchorId={p.anchor ?? p.id}
+                    walkDim={walkDims(walkFocus, p.anchor ?? p.id)}
                     plain
                     label={p.label}
                     value={p.valueLabel}
@@ -687,6 +738,8 @@ export function RackUnit({
                 <DockButton
                   key={p.id}
                   fit={fit}
+                  anchorId={p.anchor ?? p.id}
+                  walkDim={walkDims(walkFocus, p.anchor ?? p.id)}
                   label={p.label}
                   value={p.valueLabel}
                   glyph="▸"
@@ -708,6 +761,8 @@ export function RackUnit({
                   <DockButton
                     key={p.id}
                     fit={fit}
+                    anchorId={p.anchor ?? p.id}
+                    walkDim={walkDims(walkFocus, p.anchor ?? p.id)}
                     label={p.label}
                     value={p.lockedValue ?? 'LOCKED'}
                     dim
@@ -726,6 +781,8 @@ export function RackUnit({
                 <DockButton
                   key={p.id}
                   fit={fit}
+                  anchorId={p.anchor ?? p.id}
+                  walkDim={walkDims(walkFocus, p.anchor ?? p.id)}
                   label={p.label}
                   value=""
                   variant="key"
@@ -744,6 +801,8 @@ export function RackUnit({
                 <DockButton
                   key={p.id}
                   fit={fit}
+                  anchorId={p.anchor ?? p.id}
+                  walkDim={walkDims(walkFocus, p.anchor ?? p.id)}
                   label={p.label}
                   value=""
                   variant="key"
@@ -829,6 +888,8 @@ export function RackUnit({
         // The fold's clip (row 9): the glass keeps its height inside; the
         // window onto it shrinks around its middle. A touch here opens it.
         <View
+          ref={glassWindowRef}
+          collapsable={false}
           style={[styles.peekClip, folded && { height: peekHeight(glassH) }]}
           onTouchStart={peek ? () => setPeek(false) : undefined}
           {...mouseToo(peek ? () => setPeek(false) : undefined)}
@@ -933,6 +994,8 @@ export function RackUnit({
       {/* …and while a tray is open the well grows too, so the dock sits at
           the bottom and the tray card fills the well above it (below). */}
       <View
+        ref={wellWrapRef}
+        collapsable={false}
         style={[styles.wellWrap, (stageCollapsed || trayParam != null) && styles.wellWrapGrow, peek && styles.wellWrapGrow]}
         // A tap on the well closes an open tray (row 8); the tap still lands
         // on what it was meant for. A scroll is handled by the ScrollView.
@@ -987,6 +1050,7 @@ export function RackUnit({
             onScroll={(e) => {
               const { contentOffset, contentSize, layoutMeasurement } = e.nativeEvent;
               const y = contentOffset.y;
+              wellYRef.current = y;
               if (peek) {
                 if (y <= 4) setPeek(false);
                 return;

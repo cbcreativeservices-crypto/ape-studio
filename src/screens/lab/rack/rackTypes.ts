@@ -160,6 +160,9 @@ export type DockParam =
   | {
       kind: 'fader';
       id: string;
+      /** ADDITIVE (guided walkthrough 2026-11-29): the name the walkthrough
+       *  lights this key by (`key:<anchor>`). Default: `id`. */
+      anchor?: string;
       /** Dock-button label — keep SHORT (Oswald 12, one line). */
       label: string;
       /** 0..1 lane position; the lab owns its own value mapping/taper. */
@@ -246,6 +249,9 @@ export type DockParam =
        *  (dockFit isLabelOnly). */
       kind: 'options';
       id: string;
+      /** ADDITIVE (guided walkthrough 2026-11-29): the name the walkthrough
+       *  lights this key by (`key:<anchor>`). Default: `id`. */
+      anchor?: string;
       label: string;
       /** Current value shown on the button (mono amber). */
       valueLabel: string;
@@ -278,6 +284,9 @@ export type DockParam =
   | {
       kind: 'group';
       id: string;
+      /** ADDITIVE (guided walkthrough 2026-11-29): the name the walkthrough
+       *  lights this key by (`key:<anchor>`). Default: `id`. */
+      anchor?: string;
       label: string;
       valueLabel: string;
       /** The value in full for the accessibility label when `valueLabel` is a
@@ -298,6 +307,9 @@ export type DockParam =
   | {
       kind: 'toggle';
       id: string;
+      /** ADDITIVE (guided walkthrough 2026-11-29): the name the walkthrough
+       *  lights this key by (`key:<anchor>`). Default: `id`. */
+      anchor?: string;
       label: string;
       value: boolean;
       onToggle: () => void;
@@ -326,6 +338,9 @@ export type DockParam =
   | {
       kind: 'action';
       id: string;
+      /** ADDITIVE (guided walkthrough 2026-11-29): the name the walkthrough
+       *  lights this key by (`key:<anchor>`). Default: `id`. */
+      anchor?: string;
       label: string;
       onPress: () => void;
       /** Border tint for the key — e.g. green for a replay/reset. */

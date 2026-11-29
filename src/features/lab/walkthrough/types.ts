@@ -1,0 +1,170 @@
+/**
+ * Guided walkthrough — the data model (owner plan 2026-11-29, sections 3–4 and
+ * the ten decisions of section 13; wave 0 = the engine + the Delay pilot).
+ *
+ * A lab PAGE declares a WALK: a short Tour (name the parts), then Try (the
+ * lab's own GUIDED STEPS from content.ts, each pointing at its real control
+ * and moving on when the student really does it), then Free play.
+ *
+ * Pure data, no React, no React Native: the node tests import it directly,
+ * and a "done" rule is data (never code inside content) so a test can check
+ * every rule against the screen's real controls and ranges.
+ */
+
+/**
+ * A named spot on the screen the walkthrough can light up.
+ *   display · readouts · dock · lane · tray · play · tabs — the Rack Unit /
+ *     LabShell parts (screenGuide/guideRegions.ts);
+ *   key:<name>    — one dock key (DockButton registers it);
+ *   lane:<name>   — the shared fader lane WHILE it is bound to <name>; when it
+ *     is bound to something else, the <name> key lights instead (tap it to put
+ *     it on the fader);
+ *   bezel:<name>  — one readout cell on the bezel strip;
+ *   chip:<name>   — the chips of one control inside an open group tray;
+ *   well:<name>   — a named part of the reading area (WalkAnchor);
+ *   glass:<name>  — a box INSIDE the display drawing, declared by the walk in
+ *     the drawing's own proportions (Walk.glass);
+ *   a.b.c         — a free-form named spot on a page with no Rack Unit (a
+ *     scene page: 'ge.08.scenario'), wrapped in <WalkAnchor id="…"> (adapt.ts).
+ */
+export type AnchorId =
+  | 'display'
+  | 'readouts'
+  | 'dock'
+  | 'lane'
+  | 'tray'
+  | 'play'
+  | `key:${string}`
+  | `lane:${string}`
+  | `bezel:${string}`
+  | `chip:${string}`
+  | `well:${string}`
+  | `glass:${string}`
+  | `${string}.${string}`;
+
+/** A value the page reports in real units (ms, a 0–1 ratio, Hz, on/off, a source name). */
+export type WalkValue = number | string | boolean;
+
+/** What the page reports to the walkthrough after every change: its controls
+ *  by name in real units, plus `playing`, `source`, `tray` (the open tray's
+ *  key name) and `event:<name>` counters. */
+export type WalkState = Readonly<Record<string, WalkValue | undefined>>;
+
+/**
+ * When the DO part of a step counts as done. Missing = a NEXT step.
+ *   { param, near }        within ±tolPct % of `near` (default 4 %, owner H4)
+ *                          or ±tol in the param's own units;
+ *   { param, eq }          exactly (choice keys, toggles: H4 "counted controls
+ *                          must be exact");
+ *   { param, min / max }   at least / at most (a slider pushed to its end);
+ *   { param, lt }          strictly under ("With FDBK under 75%");
+ *   { all: [...] }         every rule true at once;
+ *   { seq: [...] }         one after the other, while the rules beside it in
+ *                          an `all` hold (Delay step 4: FDBK 25 %, then 75 %);
+ *   { state: 'playing' }   a reported flag is true; with `eq`, equals it
+ *                          ({ state: 'source', eq: 'click' });
+ *   { tray: 'color' }      that key's tray is open;
+ *   { event: 'answered' }  the page counted that event since the step began.
+ * `show` (range / lt rules): the value "Show me" sets (H10); without it a
+ * range rule cannot be shown, only done.
+ */
+export type DoneRule =
+  | { param: string; near: number; tolPct?: number; tol?: number }
+  | { param: string; eq: WalkValue }
+  | { param: string; min: number; max?: number; show?: number }
+  | { param: string; max: number; min?: undefined; show?: number }
+  | { param: string; lt: number; show?: number }
+  | { all: DoneRule[] }
+  | { seq: DoneRule[] }
+  | { state: string; eq?: WalkValue }
+  | { tray: string }
+  | { event: string };
+
+/** The walkthrough fields a guided step may carry (guidedLessons/types.ts
+ *  GuidedStep). All optional and additive: the LEARN tab ignores them. */
+export type StepWiring = {
+  /** A stable name for the step (e.g. `delay.slapback`): saved progress and
+   *  the jump list use it, never the number. */
+  id?: string;
+  /** What lights up for the DO part: the control(s) AND the exact part of the
+   *  display to watch while moving them (owner dimming ruling 2026-11-29). */
+  anchor?: AnchorId | AnchorId[];
+  /** What lights up for the NOTICE part, when it is somewhere else. */
+  noticeAnchor?: AnchorId | AnchorId[];
+  /** When the DO part counts as done; missing = NEXT. */
+  done?: DoneRule;
+};
+
+/** One Tour card: the element it explains, a heading and one line (≤ 120
+ *  characters). `introduces` = the controls / readouts this card names (H7). */
+export type TourCard = {
+  id: string;
+  anchor: AnchorId | AnchorId[];
+  title: string;
+  line: string;
+  introduces?: AnchorId[];
+};
+
+/** A box inside the display drawing, as shares (0–1) of the glass's width and
+ *  height (plan 4.3): the engine turns it into a screen rectangle from the
+ *  measured glass, so it stays right on every phone, tablet and fold. */
+export type GlassBox = { x: number; y: number; w: number; h: number };
+
+/** One Try step as the engine sees it: the lab's own words plus its wiring. */
+export type WalkStep = StepWiring & {
+  id: string;
+  do: string;
+  notice: string;
+  why: string;
+  needsSound?: true;
+};
+
+/** A page's walk. */
+export type Walk = {
+  /** Store key part (`delay.explore`). */
+  id: string;
+  /** Raise to re-run it for students who finished (a big change, owner's
+   *  call). Rewording a step does NOT re-run it. */
+  version: number;
+  /** The page's title, as the header names it (the Guide me popup). */
+  title: string;
+  /** Tour card 1's words: today's first-visit intro card (owner H3). */
+  intro?: { learning: string; start: string };
+  tour: TourCard[];
+  steps: WalkStep[];
+  /** The Free play card's line. */
+  freePlay: string;
+  /** Boxes inside the display drawing (`glass:<name>` anchors). */
+  glass?: Record<string, GlassBox>;
+  /** Everything new on this page that must get its own callout (H7): every
+   *  dock key, every readout and the display. A test checks each one is
+   *  named by a Tour card or a step on this page. */
+  introduces: AnchorId[];
+};
+
+/** How a page tells the walkthrough to MOVE a control (owner H10, "Show me"):
+ *  the page's own setter, in real units. `slider` = a continuous control the
+ *  engine may glide (when motion is allowed). Never for ▶, a quiz answer or a
+ *  safety pick: those have no setter, so they get no "Show me". */
+export type WalkSetter = { set: (v: WalkValue) => void; slider?: boolean };
+export type WalkSetters = Readonly<Record<string, WalkSetter>>;
+
+/** What the page hands LabShell for its walk. `blocked`: a control that
+ *  cannot be used right now, with the plain reason (▶ on the web): the card
+ *  says it in words and shows NEXT, so the student is never stuck. */
+export type WalkBinding = {
+  walk: Walk;
+  state: WalkState;
+  setters: WalkSetters;
+  blocked?: Readonly<Record<string, string>>;
+};
+
+/** Size budgets (plan 4.9), pinned by a test. */
+export const WALK_BUDGET = { do: 160, notice: 200, why: 240, tourLine: 120 } as const;
+
+/** H9 / H10: after this long with no action on a DO step, "Skip this step ›"
+ *  (and "Show me", where the rule can be set) appear. */
+export const WALK_IDLE_MS = 20_000;
+
+/** H4: "about ±4 %" for a slider target. */
+export const WALK_NEAR_PCT = 4;

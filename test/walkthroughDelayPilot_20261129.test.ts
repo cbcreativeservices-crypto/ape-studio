@@ -1,0 +1,379 @@
+/**
+ * Guided walkthrough — WAVE 0 ratchets: the Delay pilot's content and the
+ * house rules the engine must keep (owner plan 2026-11-29, section 9; H2, H3,
+ * H7, H8, H9, H10; the dimming ruling).
+ *
+ *   1. content: every step has a unique id; every anchor names a real dock
+ *      key / readout / spot of the Delay EXPLORE page (checked against the
+ *      fxLabConfigs.tsx delayConfig source); every done target can be
+ *      reached (inside the fader's range, or one of the key's choices);
+ *      NEEDS SOUND steps wait on NEXT; every DO step has a done rule;
+ *   2. budgets: DO ≤ 160, NOTICE ≤ 200, WHY ≤ 240 across ALL labs' steps,
+ *      Tour line ≤ 120; no "N of total"; glass boxes inside 0–1;
+ *   3. H7: every control, readout and the display on the page is introduced
+ *      by a Tour card or a step that names it;
+ *   4. H10: every rule "Show me" can do has a setter the page really hands
+ *      over; ▶ never has one;
+ *   5. the house rules in the source: the store is createLocalStore (no
+ *      AsyncStorage in walkthrough/); the dim never takes a touch; no native
+ *      Modal; no InteractionManager; no raw Alert; the pulse rides
+ *      useDecorativeMotion; dim is not lock; the auto-start goes through the
+ *      Screen Guide host's gates (Low-Light / kill switch); one popup per
+ *      visit (the intro card does not also show); EXPLORE only;
+ *   6. the shared-shell wording ratchet (D41): the header ⓘ now opens the
+ *      Guide me popup on a page with a walk.
+ */
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { registerHooks } from 'node:module';
+import { join } from 'node:path';
+import { describe, it } from 'node:test';
+import { fileURLToPath } from 'node:url';
+
+registerHooks({
+  resolve(specifier, context, nextResolve) {
+    if (specifier.startsWith('.') && !/\.[cm]?[jt]sx?$/.test(specifier)) {
+      const candidate = new URL(specifier + '.ts', context.parentURL);
+      if (existsSync(fileURLToPath(candidate))) return { url: candidate.href, shortCircuit: true };
+    }
+    return nextResolve(specifier, context);
+  },
+});
+
+const ROOT = process.cwd();
+const read = (p: string) => readFileSync(join(ROOT, p), 'utf8').replace(/\r\n/g, '\n');
+/** Source with comments stripped — a name in a comment proves nothing. */
+const code = (p: string) => read(p).replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '').replace(/\{\/\*[\s\S]*?\*\/\}/g, '');
+
+const { DELAY_WALK, fxWalkFor } = await import('../src/screens/lab/fxWalks.ts');
+const { LAB_LESSONS } = await import('../src/features/lab/guidedLessons/content.ts');
+const E = await import('../src/features/lab/walkthrough/evaluate.ts');
+const F = await import('../src/features/lab/walkthrough/flow.ts');
+const T = await import('../src/features/lab/walkthrough/types.ts');
+
+type Walk = typeof DELAY_WALK;
+type Rule = NonNullable<Walk['steps'][number]['done']>;
+const lower = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '');
+const asList = <X,>(a: X | X[] | undefined): X[] => (a == null ? [] : Array.isArray(a) ? a : [a]);
+
+const CONFIGS = code('src/screens/lab/fxLabConfigs.tsx');
+const DELAY = CONFIGS.slice(CONFIGS.indexOf('const delayConfig: FxLabConfig = {'), CONFIGS.indexOf('export const DelayLabScreen'));
+
+/** The Delay page's controls by walk name (FxLabScreen fxWalkName: short ?? label). */
+const PARAMS = [...DELAY.matchAll(/label: '([^']+)'(?:, short: '([^']+)')?, paramId: P\.(\w+)/g)].map((m) => ({ name: lower(m[2] ?? m[1]), id: m[3] }));
+const GROUPS = [...DELAY.matchAll(/id: '([a-z]+)', label: '[A-Z]+', paramIds: \[([^\]]+)\]/g)].map((m) => ({ id: m[1], members: m[2] }));
+const BEZEL = [...DELAY.matchAll(/\{ k: '([A-Z]+)', paramId: P\.\w+/g)].map((m) => lower(m[1]));
+/** What each control can reach, read from the source and pinned here. */
+const REACH: Record<string, { min: number; max: number } | number[]> = {
+  time: { min: 80, max: 500 },
+  fdbk: [0, 0.25, 0.5, 0.75],
+  mix: [0.25, 0.5, 1.0],
+  pingpong: [0, 1],
+  repeatdamping: [2000, 6000, 20000],
+};
+
+describe('0. the page, read from the source', () => {
+  it('the Delay controls by name, their dock keys, its readouts', () => {
+    assert.deepEqual(PARAMS.map((p) => p.name), ['time', 'fdbk', 'mix', 'pingpong', 'repeatdamping']);
+    assert.deepEqual(GROUPS.map((g) => g.id), ['color']);
+    assert.deepEqual(BEZEL, ['time', 'fdbk', 'mix']);
+    // The reach table matches the source.
+    assert.match(DELAY, /fader: \{ min: 80, max: 500, log: true/);
+    assert.match(DELAY, /choices: \[0, 0\.25, 0\.5, 0\.75\]\.map/);
+    assert.match(DELAY, /\{ label: '25%', value: 0\.25 \},\s*\{ label: '50%', value: 0\.5 \},\s*\{ label: '100% WET', value: 1\.0/);
+    assert.match(DELAY, /\{ label: 'OFF', value: 0 \},\s*\{ label: 'ON \(L↔︎R\)', value: 1 \}/);
+    assert.match(DELAY, /\{ label: 'DARK 2k', value: 2000 \},\s*\{ label: 'TAPE 6k', value: 6000 \},\s*\{ label: 'OFF 20k', value: 20000 \}/);
+    assert.match(DELAY, /sources: \[srcClick\(DELAY_BPM\)/);
+  });
+  it('the walk is the Delay lab’s, and only the Delay lab’s (wave 0)', () => {
+    assert.equal(fxWalkFor('delay'), DELAY_WALK);
+    for (const id of ['eq', 'reverb', 'chorus', 'flanger', 'phaser', 'compression', 'gate', 'limiter', 'distortion', 'phase', 'stereo']) {
+      assert.equal(fxWalkFor(id), undefined, `${id}: wave 1, not yet`);
+    }
+  });
+});
+
+/** Every anchor a Delay walk may use. */
+function validAnchors(walk: Walk): Set<string> {
+  const s = new Set<string>(['display', 'readouts', 'dock', 'lane', 'tray', 'play']);
+  for (const p of PARAMS) {
+    const grouped = GROUPS.some((g) => g.members.includes(`P.${p.id}`));
+    if (grouped) s.add(`chip:${p.name}`);
+    else {
+      s.add(`key:${p.name}`);
+      s.add(`lane:${p.name}`);
+    }
+  }
+  for (const g of GROUPS) s.add(`key:${g.id}`);
+  s.add('key:src');
+  s.add('lane:src');
+  for (const b of BEZEL) s.add(`bezel:${b}`);
+  for (const g of Object.keys(walk.glass ?? {})) s.add(`glass:${g}`);
+  // The reading-area spots FxLabScreen names with WalkAnchor.
+  const screen = code('src/screens/lab/FxLabScreen.tsx');
+  for (const m of screen.matchAll(/<WalkAnchor id="(well:[A-Za-z]+)"/g)) s.add(m[1]);
+  return s;
+}
+
+describe('1. content (the Delay pilot)', () => {
+  const walk = DELAY_WALK;
+  const valid = validAnchors(walk);
+  it('the Try steps are content.ts’s Delay steps, word for word, each with a unique id', () => {
+    const src = LAB_LESSONS.delay.steps ?? [];
+    assert.equal(walk.steps.length, 6);
+    walk.steps.forEach((s: Walk['steps'][number], i: number) => {
+      assert.equal(s.do, src[i].do);
+      assert.equal(s.notice, src[i].notice);
+      assert.equal(s.why, src[i].why);
+      assert.equal(s.id, src[i].id, 'the id is written in content.ts');
+    });
+    const ids = walk.steps.map((s: { id: string }) => s.id);
+    assert.equal(new Set(ids).size, ids.length);
+    for (const id of ids) assert.match(id, /^delay\.[a-z]+$/);
+  });
+  it('every anchor names a real key, readout or spot on this page', () => {
+    for (const s of walk.steps) {
+      for (const a of [...asList(s.anchor), ...asList(s.noticeAnchor)]) assert.ok(valid.has(a), `${s.id}: ${a}`);
+    }
+    for (const c of walk.tour) for (const a of [...asList(c.anchor), ...(c.introduces ?? [])]) assert.ok(valid.has(a), `${c.id}: ${a}`);
+    for (const a of walk.introduces) assert.ok(valid.has(a), a);
+  });
+  it('every DO step has a done rule; every target can really be reached', () => {
+    for (const s of walk.steps) {
+      assert.ok(s.done, `${s.id}: a DO with no done rule`);
+      for (const r of E.ruleLeaves(s.done as Rule)) {
+        if ('state' in r) {
+          assert.ok(['playing', 'source'].includes(r.state), `${s.id}: ${r.state}`);
+          if (r.state === 'source') assert.equal(r.eq, 'click');
+          continue;
+        }
+        assert.ok('param' in r, `${s.id}: unknown rule`);
+        const reach = REACH[r.param];
+        assert.ok(reach, `${s.id}: ${r.param} is not a control on this page`);
+        const vals = [
+          'eq' in r ? r.eq : undefined,
+          'near' in r ? r.near : undefined,
+          'min' in r ? r.min : undefined,
+          'show' in r ? r.show : undefined,
+        ].filter((v): v is number => typeof v === 'number');
+        for (const v of vals) {
+          if (Array.isArray(reach)) {
+            if ('eq' in r || ('show' in r && r.show === v)) assert.ok(reach.includes(v), `${s.id}: ${r.param} ${v} is not a choice`);
+          } else assert.ok(v >= reach.min && v <= reach.max, `${s.id}: ${r.param} ${v} outside ${reach.min}–${reach.max}`);
+        }
+        if ('near' in r) {
+          assert.ok(Array.isArray(reach) === false, `${s.id}: "near" is for a slider; a choice key must be exact (H4)`);
+        }
+        if ('lt' in r && Array.isArray(reach)) assert.ok(reach.some((v) => v < r.lt), `${s.id}: nothing under ${r.lt}`);
+      }
+    }
+  });
+  it('step 3 "to the top": the NOTICE stays true (TIME ≥ 498 → the caption rounds to 120 BPM)', () => {
+    const leaf = E.ruleLeaves(walk.steps[2].done as Rule).find((r: Rule) => 'param' in r && r.param === 'time') as { min: number };
+    assert.equal(Math.round(60000 / leaf.min), 120);
+  });
+  it('NEEDS SOUND steps wait on NEXT; the others roll on by themselves (H1)', () => {
+    walk.steps.forEach((s: Walk['steps'][number], i: number) => {
+      const st: Record<string, number | string | boolean> = { time: 250, fdbk: 0, mix: 0.5, pingpong: 0, repeatdamping: 6000, playing: false, source: 'click' };
+      const r = F.createWalkRunner(walk, st, F.walkItems(walk).findIndex((it: { kind: string; step?: { id: string } }) => it.kind === 'step' && it.step?.id === s.id));
+      r.next();
+      assert.equal(r.view().kind === 'listen', !!s.needsSound, s.id);
+    });
+    assert.equal(walk.steps.filter((s: { needsSound?: true }) => s.needsSound).length, 1);
+  });
+});
+
+describe('2. budgets and wording', () => {
+  it('DO ≤ 160, NOTICE ≤ 200, WHY ≤ 240 — every lab’s steps; Tour line ≤ 120', () => {
+    for (const [lab, l] of Object.entries(LAB_LESSONS) as [string, { steps?: { do: string; notice: string; why: string }[] }][]) {
+      for (const s of l.steps ?? []) {
+        assert.ok(s.do.length <= T.WALK_BUDGET.do, `${lab} DO ${s.do.length}`);
+        assert.ok(s.notice.length <= T.WALK_BUDGET.notice, `${lab} NOTICE ${s.notice.length}`);
+        assert.ok(s.why.length <= T.WALK_BUDGET.why, `${lab} WHY ${s.why.length}`);
+      }
+    }
+    for (const c of DELAY_WALK.tour) assert.ok(c.line.length <= T.WALK_BUDGET.tourLine, `${c.id} ${c.line.length}`);
+    assert.ok(DELAY_WALK.freePlay.length <= T.WALK_BUDGET.tourLine);
+  });
+  it('no "N of total" anywhere the walk writes', () => {
+    const host = read('src/features/lab/walkthrough/WalkthroughHost.tsx');
+    const menu = read('src/features/lab/walkthrough/GuideMeKey.tsx');
+    for (const src of [host, menu, ...DELAY_WALK.tour.map((c: { line: string }) => c.line)]) {
+      assert.doesNotMatch(src, /\$\{[^}]+\}\s*(of|\/)\s*\$\{/);
+      assert.doesNotMatch(src, /\b\d+\s+of\s+\d+\b/);
+    }
+  });
+  it('glass boxes sit inside the display (0–1)', () => {
+    for (const [k, b] of Object.entries(DELAY_WALK.glass ?? {}) as [string, { x: number; y: number; w: number; h: number }][]) {
+      assert.ok(b.x >= 0 && b.y >= 0 && b.w > 0 && b.h > 0 && b.x + b.w <= 1.0001 && b.y + b.h <= 1.0001, k);
+    }
+  });
+  it('the idle wait is 20 s (H9) and "close enough" is ±4 % (H4)', () => {
+    assert.equal(T.WALK_IDLE_MS, 20_000);
+    assert.equal(T.WALK_NEAR_PCT, 4);
+  });
+});
+
+describe('3. H7 — everything on the page is introduced', () => {
+  const walk = DELAY_WALK;
+  /** The on-screen word for an anchor, which the card's words must contain. */
+  const word = (a: string) => {
+    if (a === 'display') return /display/i;
+    if (a === 'play') return /▶/;
+    const name = a.slice(a.indexOf(':') + 1);
+    const label = { time: 'TIME', fdbk: 'FDBK', mix: 'MIX', color: 'COLOR', src: 'SOURCE', pingpong: 'PING-PONG', repeatdamping: 'REPEAT DAMPING' }[name];
+    return new RegExp((label ?? name).replace(/[-]/g, '\\-'));
+  };
+  it('every dock key, every readout and the display is on the page’s introduces list', () => {
+    const need = ['display', 'play', ...BEZEL.map((b) => `bezel:${b}`), 'key:src', ...GROUPS.map((g) => `key:${g.id}`)];
+    for (const p of PARAMS) if (!GROUPS.some((g) => g.members.includes(`P.${p.id}`))) need.push(`key:${p.name}`);
+    for (const n of need) assert.ok(walk.introduces.includes(n as never), `${n} is not introduced`);
+  });
+  it('each introduced item gets its own callout: a Tour card or a step that NAMES it', () => {
+    for (const a of walk.introduces) {
+      const byTour = walk.tour.some((c) => (c.introduces ?? []).includes(a) && word(a).test(c.line));
+      const byStep = walk.steps.some((s) => asList(s.anchor).includes(a) && word(a).test(s.do));
+      assert.ok(byTour || byStep, `${a}: no card names it`);
+    }
+  });
+});
+
+describe('4. H10 — Show me', () => {
+  const screen = code('src/screens/lab/FxLabScreen.tsx');
+  it('the page hands over a setter for every control and the source, and none for ▶', () => {
+    assert.match(screen, /for \(const p of config\.params\) \{\s*out\[fxWalkName\(p\)\] = \{ set: \(v\) => typeof v === 'number' && setParamRef\.current\(p\.paramId, v\), slider: !!p\.fader \};/);
+    assert.match(screen, /out\.source = \{/);
+    assert.doesNotMatch(screen, /out\.playing\s*=/);
+  });
+  it('every rule Show me can do has a setter; step 1 (▶) never shows it', () => {
+    const setters = Object.fromEntries([...PARAMS.map((p) => p.name), 'source'].map((n) => [n, { set: () => {} }]));
+    const showable = DELAY_WALK.steps.filter((s) => s.done && E.ruleShowable(s.done, setters)).map((s) => s.id);
+    assert.deepEqual(showable, ['delay.slapback', 'delay.quarter', 'delay.feedback', 'delay.pingpong', 'delay.damping']);
+    for (const id of showable) {
+      const s = DELAY_WALK.steps.find((x) => x.id === id)!;
+      for (const p of E.ruleParams(s.done as Rule)) assert.ok(setters[p], `${id}: ${p} has no setter`);
+    }
+  });
+  it('Show me goes through the page’s own setter and never touches credit', () => {
+    const host = code('src/features/lab/walkthrough/WalkthroughHost.tsx');
+    assert.match(host, /const setter = setters\[mv\.param\];/);
+    assert.doesNotMatch(host, /markLabUnit|registerLabUnits|reportTrainingComplete|labCompletion/);
+  });
+});
+
+describe('5. house rules in the source', () => {
+  const DIR = 'src/features/lab/walkthrough';
+  const files = readdirSync(join(ROOT, DIR)).map((f) => `${DIR}/${f}`);
+  const all = files.map((f) => ({ f, s: code(f) }));
+  const host = code(`${DIR}/WalkthroughHost.tsx`);
+  const menu = code(`${DIR}/GuideMeKey.tsx`);
+  it('the store is createLocalStore under ape:intro:*; nothing in walkthrough/ touches AsyncStorage', () => {
+    const store = code(`${DIR}/walkthroughStore.ts`);
+    assert.match(store, /const store = createLocalStore<Saved>\(\{\s*key: WALKTHROUGH_STORE_KEY,/);
+    assert.match(store, /export const WALKTHROUGH_STORE_KEY = 'ape:intro:walkthroughs';/);
+    assert.match(store, /onScreenIntrosReset\(\(\) => store\.reset\(\)\)/);
+    for (const { f, s } of all) assert.doesNotMatch(s, /AsyncStorage/, f);
+    assert.match(code('src/features/account/clearLocalAccountData.ts'), /k\.startsWith\('ape:intro:'\)/, 'the intro family survives both wipes');
+  });
+  it('a failed read auto-starts nothing: UNREADABLE is never "owed"', () => {
+    assert.match(host, /entry === 'loading' \? 'loading' : entry === 'unreadable' \? 'unreadable' : bypass \? false : autoAt == null/);
+  });
+  it('the dim never takes a touch; only the card does; no native Modal; no Modal-on-Modal', () => {
+    assert.match(host, /<View key=\{i\} pointerEvents="none" style=\{\[styles\.pane,/);
+    assert.match(host, /pointerEvents="none"\s*style=\{\[styles\.spot,/);
+    assert.match(host, /<View ref=\{rootRef\} collapsable=\{false\} style=\{styles\.overlay\} pointerEvents="box-none"/);
+    for (const s of [host, menu]) {
+      assert.doesNotMatch(s, /\bModal\b/);
+      assert.doesNotMatch(s, /DimModal/);
+    }
+  });
+  it('no InteractionManager, no raw Alert, deferred work through runSoon', () => {
+    for (const { f, s } of all) {
+      assert.doesNotMatch(s, /InteractionManager/, f);
+      assert.doesNotMatch(s, /\bAlert\b/, f);
+    }
+    assert.match(host, /runSoon\(\(\) => void measure\(\)\)/);
+  });
+  it('the pulse rides useDecorativeMotion; Low-Light draws outlines, not more black', () => {
+    assert.match(host, /const motion = useDecorativeMotion\(\);/);
+    assert.match(host, /if \(!motion \|\| !shown\) \{\s*pulse\.setValue\(1\);/);
+    assert.match(host, /const panes = L && dimmed && !lowLight \? dimPanes\(holes, L\.W, L\.H\) : \[\];/);
+  });
+  it('dim is not lock: walkDim is a look only, the key still fires; the walkthrough never sets `locked`', () => {
+    const btn = code('src/screens/lab/rack/DockButton.tsx');
+    assert.match(btn, /walkDim && !dim && styles\.walkDim,/);
+    assert.match(btn, /onPress=\{handlePress\}/);
+    assert.doesNotMatch(btn, /disabled=\{[^}]*walkDim/);
+    const rack = code('src/screens/lab/rack/RackUnit.tsx');
+    assert.equal((rack.match(/walkDim=\{walkDims\(walkFocus, p\.anchor \?\? p\.id\)\}/g) ?? []).length, 8, 'every dock key, never in place of `dim`');
+    for (const { f, s } of all) assert.doesNotMatch(s, /\blocked\s*:/, f);
+  });
+  it('auto-start goes through the Screen Guide host’s gates (Low-Light / kill switch, focus, popups, hold, work under way)', () => {
+    const sg = code('src/features/lab/screenGuide/ScreenGuide.tsx');
+    assert.match(sg, /const seen = seenOverride !== undefined \? seenOverride : bypass \? false : stored;/);
+    assert.match(sg, /const clear = seen === false && focused && !suppressed && !labTermFirst && !hold && \(inModal \|\| !modalUp\);/);
+    assert.match(sg, /seenOverride=\{takeover\?\.seen\}/);
+    assert.match(host, /useScreenGuideTakeover\(`walk:\$\{walk\.id\}`, seen, handlers\);/);
+  });
+  it('one popup per visit (H3): with a walk the intro card does not also show; the walk carries the lab term', () => {
+    const sg = code('src/features/lab/screenGuide/ScreenGuide.tsx');
+    assert.match(sg, /if \(takeover\) \{\s*claimIntro\(offer\.id\);\s*takeover\.handlers\.current\.present\(term\);\s*return;\s*\}/);
+    assert.match(host, /setLabTermCarrier\(carrierId, term \? 'ready' : 'none'\)/);
+    assert.match(host, /setIntroCardOwed\(signalId, running\);/);
+  });
+  it('the header ⓘ opens Guide me (H2), whose EXPLAIN THIS SCREEN is today’s stepped guide', () => {
+    const sg = code('src/features/lab/screenGuide/ScreenGuide.tsx');
+    assert.match(sg, /if \(t\) \{\s*void markScreenGuideHintSeen\(\);\s*t\.handlers\.current\.onKey\(\(\) => setShown\(\{ title, guide, mode: 'guide' \}\)\);/);
+    assert.match(menu, /fromStart: '▶ GUIDE ME FROM THE START'/);
+    assert.match(menu, /explain: 'ⓘ EXPLAIN THIS SCREEN'/);
+    assert.match(menu, /button: '▶ GUIDE ME STEP BY STEP'/);
+  });
+  it('EXPLORE only (H8), mounted inside the Screen Guide host; the big button sits first in the well', () => {
+    const shell = code('src/screens/lab/LabShell.tsx');
+    assert.match(shell, /const walkOn = !!walk && !!rack && mode === 'explore';/);
+    assert.match(shell, /\{walkOn && walk \? <WalkthroughHost binding=\{walk\} \/> : null\}\s*<\/ScreenGuideHost>/);
+    assert.match(shell, /\{walk \? <GuideMeButton walkId=\{walk\.walk\.id\} \/> : null\}/);
+  });
+  it('never blocks leaving: BACK closes the walk first, the header stays live (the dim takes no touch)', () => {
+    assert.match(host, /useBackWhileFocused\(running && !menu, \(\) => \{\s*end\('skipped'\);\s*return true;/);
+    assert.match(menu, /useBackWhileFocused\(true, \(\) => \{\s*onClose\(\);\s*return true;/);
+  });
+});
+
+describe('6. shared-shell wording (D41)', () => {
+  it('the header ⓘ on a walk page opens Guide me, so no guide on such a page says the ⓘ "explains" directly', () => {
+    const delay = read('src/screens/lab/delayScreenGuides.ts');
+    assert.doesNotMatch(delay, /Tap ⓘ (at the top|in the header|beside)/);
+  });
+  it('the guides that name the header ⓘ are listed (shrink-only): wave 1+ revisits each when its walk lands', () => {
+    const found: string[] = [];
+    const walk = (dir: string) => {
+      for (const e of readdirSync(join(ROOT, dir), { withFileTypes: true })) {
+        const p = `${dir}/${e.name}`;
+        if (e.isDirectory()) walk(p);
+        else if (/ScreenGuides\.ts$/.test(e.name) && /Tap ⓘ/.test(read(p))) found.push(p);
+      }
+    };
+    walk('src/screens/lab');
+    const LISTED = [
+      'src/screens/lab/cableinstall/cableInstallScreenGuides.ts',
+      'src/screens/lab/calc/calcScreenGuides.ts',
+      'src/screens/lab/eartraining/earTrainingScreenGuides.ts',
+      'src/screens/lab/eq/eqScreenGuides.ts',
+      'src/screens/lab/meter/meterScreenGuides.ts',
+      'src/screens/lab/micspeaker/micSpeakerScreenGuides.ts',
+      'src/screens/lab/patchbay/patchbayScreenGuides.ts',
+      'src/screens/lab/roomdesign/roomdesignScreenGuides.ts',
+      'src/screens/lab/speech/speechScreenGuides.ts',
+      'src/screens/lab/tube/tubeScreenGuides.ts',
+      'src/screens/lab/tuning/tuningScreenGuides.ts',
+      'src/screens/lab/wave/waveScreenGuides.ts',
+    ];
+    for (const f of found) assert.ok(LISTED.includes(f), `${f} names the ⓘ: check its wording against Guide me, then list it`);
+  });
+  it('the old intro-card line still reads as before where no walk takes the slot', () => {
+    const t = read('src/features/lab/screenGuide/types.ts');
+    assert.match(t, /export const SCREEN_INTRO_GUIDE_NOTE = 'Tap ⓘ at the top of the screen to have it explained step by step\.';/);
+    assert.doesNotMatch(code('src/features/lab/walkthrough/WalkthroughHost.tsx'), /SCREEN_INTRO_GUIDE_NOTE/, 'Tour card 1 does not carry it: the ⓘ now opens Guide me');
+  });
+});

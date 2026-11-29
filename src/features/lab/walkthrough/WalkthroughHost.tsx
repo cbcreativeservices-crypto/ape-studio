@@ -1,0 +1,953 @@
+/**
+ * WalkthroughHost — the guided walkthrough on a lab page (owner plan
+ * 2026-11-29; wave 0 = the Delay lab's EXPLORE page).
+ *
+ * Mounted by LabShell INSIDE the ScreenGuideHost, on the EXPLORE tab only (H8:
+ * none on LEARN / CHECK). It draws in the screen's own tree, never a native
+ * Modal (the Screen Guide's reasons: the spots it lights are measured with
+ * measureInWindow in the same window; the Low-Light wash reaches it; no
+ * Modal-on-Modal).
+ *
+ *   WHEN (H3, plan 4.7): it takes the page's first-visit slot from the
+ *     ScreenGuideHost (useScreenGuideTakeover), so it obeys every gate the
+ *     intro card obeys — focus, Low-Light / kill switch, the lab term popup
+ *     (whose words it CARRIES on its first card), an open popup, the page's
+ *     hold, work already under way — and today's intro card does not also
+ *     show. Its own store (walkthroughStore) says whether it is owed: once per
+ *     device, resumed once (H5); a failed read auto-starts nothing.
+ *   DIM (owner ruling 2026-11-29): the WHOLE screen dims except what is in
+ *     focus — on a Tour card the element explained; on a Try step the control
+ *     AND the exact part of the display to watch; on a NOTICE what to notice.
+ *     The dim never takes a touch (pointerEvents="none"): every control still
+ *     works, and the header, HOME and BACK stay live. Dock keys also get the
+ *     `walkDim` look (never `locked`). Low-Light: outlines, no extra black.
+ *   CARD (H1, H9, H10): the rolling card; SKIP and ✕ everywhere; NEXT only on
+ *     Tour cards, NEEDS SOUND notices and a DO that cannot be done now; after
+ *     WALK_IDLE_MS idle, "Skip this step ›" and (where the page can set it)
+ *     "Show me", which moves the control through the page's own setter.
+ *   GUIDE ME (H2): the header ⓘ opens GuideMeMenu (from the start, jump to any
+ *     step, EXPLAIN THIS SCREEN); the big button on the page does the first.
+ */
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from 'react';
+import { AccessibilityInfo, Animated, Easing, Platform, Pressable, ScrollView, StyleSheet, Text, View, findNodeHandle } from 'react-native';
+import { useIsFocused } from '@react-navigation/native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { colors, fonts } from '../../../theme/tokens';
+import { devBypass } from '../../../config/devMode';
+import { useBackWhileFocused } from '../../../lib/useBackWhileFocused';
+import { runSoon } from '../../../lib/afterInteractions';
+import { useDecorativeMotion } from '../../settings/decorativeMotion';
+import { useLowLight } from '../../settings/lowLight';
+import {
+  finishCarriedLabTerm,
+  labTermSignalId,
+  setIntroCardOwed,
+  setLabTermCarrier,
+  setScreenWork,
+  type CarriedLabTerm,
+} from '../../intro/screenIntros';
+import { screenIntroBusyId, setScreenIntroCardBusy } from '../screenGuide/screenIntroCardStore';
+import { measureGuideRegion, measureView, scrollWellBy, type GuideRegionKey } from '../screenGuide/guideRegions';
+import { useScreenGuideTakeover, type ScreenGuideTakeoverHandlers } from '../screenGuide/ScreenGuide';
+import { SCREEN_INTRO_TEXT } from '../screenGuide/types';
+import { ruleLeaves, ruleShowable, showMePlan } from './evaluate';
+import { createWalkRunner, walkItems, type WalkRunner, type WalkView } from './flow';
+import { CARD_GAP, clipRect, dimPanes, glassRect, padRect, placeCard, type CardSlot, type Rect } from './layout';
+import { GuideMeMenu } from './GuideMeKey';
+import { onWalkStartRequest, onWalkUse, requestLabNotesOpen, setWalkFocus, useRackFull, useRackLane, useRackTray } from './walkFocus';
+import { autoStartFrom, markWalkAt, markWalkEnded, useWalkEntry } from './walkthroughStore';
+import { WALK_IDLE_MS, type AnchorId, type DoneRule, type WalkBinding, type WalkStep } from './types';
+
+/** About 62 % black (plan 4.3: 60–65 %): the bright spots lead, the rest stays readable. */
+const DIM = 'rgba(0,0,0,0.62)';
+/** How often the lit spots are measured again while a card is up: they move
+ *  when the well scrolls, a tray opens, the display folds, the phone turns. */
+const REMEASURE_MS = 350;
+/**
+ * The rolling card (H1) folds the step just done's NOTICE away once the
+ * student starts on the next DO: a key or the lane used at least
+ * NOTICE_KEEP_USE_MS after the flip, or any change NOTICE_KEEP_CHANGE_MS
+ * after it (a drag that finished the step keeps sending values for a moment).
+ * Until then it stays, so it is read.
+ */
+const NOTICE_KEEP_USE_MS = 900;
+const NOTICE_KEEP_CHANGE_MS = 3000;
+/** A part of the reading well taller than this share of it goes to its top. */
+const WELL_TALL_SHARE = 0.45;
+/** "Show me": the pause between two moves, and a glide's length. */
+const SHOW_GAP_MS = 750;
+const SHOW_GLIDE_MS = 480;
+const SHOW_GLIDE_STEPS = 8;
+
+/** The card's words that are the engine's own (not the lab's steps). */
+export const WALK_TEXT = {
+  skip: 'SKIP',
+  next: 'NEXT ›',
+  back: '‹ BACK',
+  done: 'DONE',
+  skipStep: 'Skip this step ›',
+  showMe: 'Show me',
+  notice: 'NOTICE',
+  why: 'WHY',
+  needsSound: 'NEEDS SOUND',
+  freePlay: 'FREE PLAY',
+  displayHidden: 'The display is hidden: tap ▾ SHOW DISPLAY under the readouts to see it.',
+  /** `lane:<name>` while the lane drives something else. */
+  laneHint: (label: string) => `Tap ${label} first to put it on the slider.`,
+  nextHint: 'Tap NEXT › to go on.',
+  /** More of the NOTICE / WHY below the fold of a small card. */
+  more: '▾ MORE',
+} as const;
+
+/** The step label: its number, never "N of total" (owner rule). `done`:
+ *  'done' = really done; 'passed' = moved on with NEXT (its NOTICE still
+ *  shows, without a ✓ the student did not earn). */
+export function walkStepLabel(n: number, done: false | 'done' | 'passed' = false): string {
+  if (done === 'done') return `✓ STEP ${n} DONE`;
+  if (done === 'passed') return `STEP ${n} · ${WALK_TEXT.notice}`;
+  return `STEP ${n}`;
+}
+
+type Resolved = { key: string; region: GuideRegionKey; box?: { x: number; y: number; w: number; h: number }; hard: boolean; keyName?: string };
+
+/** An anchor → the region to measure (plan 4.2). `lane:<name>` is the lane
+ *  while it drives <name>, else the <name> key (tap it first). */
+export function resolveAnchor(a: AnchorId, lane: string | null, glass: Record<string, Resolved['box']> | undefined): Resolved | null {
+  if (a === 'display' || a === 'readouts') return { key: a, region: a, hard: false };
+  if (a === 'dock' || a === 'lane' || a === 'tray' || a === 'play') return { key: a, region: a, hard: true };
+  const i = a.indexOf(':');
+  // A free-form dotted spot on a scene page (WalkAnchor id="ge.08.scenario").
+  if (i < 0) return a.includes('.') ? { key: a, region: a as GuideRegionKey, hard: false } : null;
+  const kind = a.slice(0, i);
+  const name = a.slice(i + 1);
+  if (kind === 'key') return { key: a, region: `key:${name}`, hard: true, keyName: name };
+  if (kind === 'lane') return lane === name ? { key: a, region: 'lane', hard: true } : { key: a, region: `key:${name}`, hard: true, keyName: name };
+  if (kind === 'chip') return { key: a, region: `chip:${name}`, hard: true };
+  if (kind === 'bezel') return { key: a, region: `bezel:${name}`, hard: false };
+  if (kind === 'well') return { key: a, region: `well:${name}`, hard: false };
+  if (kind === 'glass') {
+    const box = glass?.[name];
+    return box ? { key: a, region: 'display', box, hard: false } : null;
+  }
+  return null;
+}
+
+const list = (a: AnchorId | AnchorId[] | undefined): AnchorId[] => (a == null ? [] : Array.isArray(a) ? a : [a]);
+
+/** What a view lights (plan 4.3 + H1): a Tour card its element; a DO its
+ *  control + what to watch, with the step just done's NOTICE spot rolled in;
+ *  a NEEDS SOUND notice its NOTICE spot; the intro nothing; Free play is not
+ *  dimmed at all. */
+export function viewAnchors(v: WalkView): AnchorId[] {
+  if (v.kind === 'intro' || v.kind === 'free') return [];
+  if (v.kind === 'tour') return list(v.card.anchor);
+  if (v.kind === 'listen') return list(v.step.noticeAnchor ?? v.step.anchor);
+  const notice = v.notice ? list(v.notice.step.noticeAnchor ?? v.notice.step.anchor) : [];
+  return [...new Set([...notice, ...list(v.step.anchor)])];
+}
+
+type Lit = { rect: Rect; hard: boolean; key: string };
+type Layout = { W: number; H: number; tabsBottom: number; lit: Lit[]; displayMissing: boolean };
+
+function sameLayout(a: Layout | null, b: Layout): boolean {
+  if (!a) return false;
+  if (a.W !== b.W || a.H !== b.H || a.tabsBottom !== b.tabsBottom || a.displayMissing !== b.displayMissing || a.lit.length !== b.lit.length) return false;
+  return a.lit.every((l, i) => {
+    const m = b.lit[i];
+    return l.key === m.key && Math.abs(l.rect.x - m.rect.x) < 1 && Math.abs(l.rect.y - m.rect.y) < 1 && Math.abs(l.rect.w - m.rect.w) < 1 && Math.abs(l.rect.h - m.rect.h) < 1;
+  });
+}
+
+/** The rule's params the page says cannot be used now (▶ on the web). */
+function blockedReason(rule: DoneRule | undefined, blocked: WalkBinding['blocked']): string | null {
+  if (!rule || !blocked) return null;
+  for (const r of ruleLeaves(rule)) {
+    const name = 'param' in r ? r.param : 'state' in r ? r.state : null;
+    if (name && blocked[name]) return blocked[name];
+  }
+  return null;
+}
+
+export function WalkthroughHost({ binding }: { binding: WalkBinding }) {
+  const { walk, state, setters, blocked } = binding;
+  const bypass = devBypass('alwaysShowIntros');
+  const entry = useWalkEntry(walk.id);
+  const autoAt = entry === 'loading' || entry === 'unreadable' ? null : autoStartFrom(entry, walk.version);
+  const seen: 'loading' | 'unreadable' | boolean =
+    entry === 'loading' ? 'loading' : entry === 'unreadable' ? 'unreadable' : bypass ? false : autoAt == null;
+
+  const stateRef = useRef(state);
+  stateRef.current = state;
+  const runnerRef = useRef<WalkRunner | null>(null);
+  const [tick, setTick] = useState(0);
+  const bump = useCallback(() => setTick((t) => t + 1), []);
+  const [running, setRunning] = useState(false);
+  const [term, setTermState] = useState<CarriedLabTerm | null>(null);
+  const termRef = useRef<CarriedLabTerm | null>(null);
+  const setTerm = useCallback((t: CarriedLabTerm | null) => {
+    termRef.current = t;
+    setTermState(t);
+  }, []);
+  const [menu, setMenu] = useState<{ explain: () => void } | null>(null);
+  /** The one resume this showing is (H5), for the store. */
+  const resumedRef = useRef(false);
+
+  const end = useCallback(
+    (how: 'done' | 'skipped' | 'left') => {
+      if (!runnerRef.current) return;
+      runnerRef.current = null;
+      setRunning(false);
+      const t = termRef.current;
+      if (t) finishCarriedLabTerm(t.key);
+      setTerm(null);
+      if (how !== 'left' && !bypass) void markWalkEnded(walk.id, walk.version, how);
+    },
+    [bypass, walk.id, walk.version, setTerm],
+  );
+  const endRef = useRef(end);
+  endRef.current = end;
+
+  const start = useCallback(
+    (at: number, carried: CarriedLabTerm | null, resumed: boolean) => {
+      runnerRef.current = createWalkRunner(walk, stateRef.current, at);
+      resumedRef.current = resumed;
+      setTerm(carried);
+      setMenu(null);
+      setRunning(true);
+      bump();
+    },
+    [walk, bump, setTerm],
+  );
+
+  // The first-visit slot and the ⓘ key (H2, H3).
+  const handlers = useRef<ScreenGuideTakeoverHandlers>({ present: () => {}, onKey: () => {} });
+  handlers.current = {
+    present: (carried) => {
+      const at = bypass ? 0 : (autoAt ?? 0);
+      const isResume = !bypass && entry !== 'loading' && entry !== 'unreadable' && entry?.s === 'partial' && entry.v >= walk.version;
+      start(at, carried, isResume);
+    },
+    onKey: (explain) => setMenu({ explain }),
+  };
+  useScreenGuideTakeover(`walk:${walk.id}`, seen, handlers);
+
+  // The big GUIDE ME STEP BY STEP button on the page.
+  useEffect(() => onWalkStartRequest(walk.id, () => start(0, null, false)), [walk.id, start]);
+
+  const runner = runnerRef.current;
+  const view = running && runner ? runner.view() : null;
+  const at = view?.at ?? -1;
+
+  // The store: what really showed (never under the dev bypass).
+  useEffect(() => {
+    if (!running || at < 0 || bypass) return;
+    const items = runnerRef.current?.items;
+    if (items && items[at]?.kind === 'free') void markWalkEnded(walk.id, walk.version, 'done');
+    else void markWalkAt(walk.id, walk.version, at, resumedRef.current);
+  }, [running, at, bypass, walk.id, walk.version]);
+
+  // The carried term rides only on the first card; leaving it reads it.
+  const viewKind = view?.kind;
+  useEffect(() => {
+    if (term && viewKind && viewKind !== 'intro') {
+      finishCarriedLabTerm(term.key);
+      setTerm(null);
+    }
+  }, [term, viewKind, setTerm]);
+  const [carrierId] = useState(labTermSignalId);
+  useLayoutEffect(() => {
+    setLabTermCarrier(carrierId, term ? 'ready' : 'none');
+    return () => setLabTermCarrier(carrierId, 'none');
+  }, [carrierId, term]);
+
+  // While up: every other first-open popup waits (setIntroCardOwed), the ⓘ
+  // hint waits, and the arrival Sound Safety ask / term popup never open over
+  // it (setScreenWork). A ▶ the student taps still asks (a deliberate act).
+  const [busyId] = useState(screenIntroBusyId);
+  const [signalId] = useState(labTermSignalId);
+  useLayoutEffect(() => {
+    setIntroCardOwed(signalId, running);
+    setScreenIntroCardBusy(busyId, running);
+    setScreenWork(signalId, running);
+    return () => {
+      setIntroCardOwed(signalId, false);
+      setScreenIntroCardBusy(busyId, false);
+      setScreenWork(signalId, false);
+    };
+  }, [running, busyId, signalId]);
+
+  // Leaving the page mid-walk: progress stays where it was (resume once).
+  useEffect(() => () => endRef.current('left'), []);
+
+  // ── the page reported a change: check the step (after every change) ──
+  const [idle, setIdle] = useState(false);
+  const lastActRef = useRef(Date.now());
+  const flipAtRef = useRef(0);
+  const poke = useCallback(() => {
+    lastActRef.current = Date.now();
+    setIdle(false);
+  }, []);
+  useEffect(
+    () =>
+      onWalkUse(() => {
+        poke();
+        if (Date.now() - flipAtRef.current >= NOTICE_KEEP_USE_MS && runnerRef.current?.dropNotice()) bump();
+      }),
+    [poke, bump],
+  );
+  const [doneFlash, setDoneFlash] = useState(0);
+  useEffect(() => {
+    const r = runnerRef.current;
+    if (!r) return;
+    poke();
+    if (r.setState(state)) {
+      flipAtRef.current = Date.now();
+      setDoneFlash((n) => n + 1);
+      bump();
+    } else if (Date.now() - flipAtRef.current >= NOTICE_KEEP_CHANGE_MS && r.dropNotice()) {
+      bump();
+    }
+  }, [state, poke, bump]);
+
+  // H9: idle on a DO step → "Skip this step ›" (+ "Show me").
+  useEffect(() => {
+    setIdle(false);
+    lastActRef.current = Date.now();
+  }, [at, view?.kind]);
+  const isDo = view?.kind === 'do';
+  useEffect(() => {
+    if (!isDo || idle) return undefined;
+    const t = setInterval(() => {
+      if (Date.now() - lastActRef.current >= WALK_IDLE_MS) setIdle(true);
+    }, 1000);
+    return () => clearInterval(t);
+  }, [isDo, idle, at]);
+
+  // Screen reader on: every DO also shows NEXT (plan 4.8). The web answers
+  // "on" always, so it is not asked there.
+  const [reader, setReader] = useState(false);
+  useEffect(() => {
+    if (Platform.OS === 'web') return undefined;
+    let live = true;
+    AccessibilityInfo.isScreenReaderEnabled()
+      .then((on) => {
+        if (live) setReader(on);
+      })
+      .catch(() => {});
+    const sub = AccessibilityInfo.addEventListener('screenReaderChanged', (on: boolean) => setReader(on));
+    return () => {
+      live = false;
+      sub?.remove?.();
+    };
+  }, []);
+
+  // "Done. Notice: …" for the screen reader (plan 4.8).
+  useEffect(() => {
+    if (!doneFlash || Platform.OS === 'web') return;
+    const v = runnerRef.current?.view();
+    const n = v && (v.kind === 'do' || v.kind === 'free') ? v.notice : v && v.kind === 'listen' ? { step: v.step } : undefined;
+    if (n) AccessibilityInfo.announceForAccessibility(`Done. Notice: ${n.step.notice}`);
+  }, [doneFlash]);
+
+  // ── where things are ──
+  const focused = useIsFocused();
+  const full = useRackFull();
+  const lane = useRackLane();
+  const trayOpen = useRackTray();
+  const shown = running && focused && !full && !menu;
+  const anchors = useMemo(() => (view ? viewAnchors(view) : []), [view]);
+  const resolved = useMemo(() => {
+    const out = anchors.map((a) => resolveAnchor(a, lane, walk.glass)).filter((r): r is Resolved => r != null);
+    // The open tray of a key this card explains is lit with it (its chips
+    // are what the student taps next).
+    if (trayOpen && out.some((r) => r.keyName === trayOpen)) out.push({ key: 'tray', region: 'tray', hard: true });
+    return out;
+  }, [anchors, lane, walk.glass, trayOpen]);
+  // The dock keys this card explains keep their normal look.
+  useEffect(() => {
+    if (!shown || !view) {
+      setWalkFocus(false);
+      return;
+    }
+    if (view.kind === 'free' || anchors.includes('dock')) {
+      setWalkFocus(false);
+      return;
+    }
+    setWalkFocus(true, resolved.filter((r) => r.keyName).map((r) => r.keyName as string));
+  }, [shown, view, anchors, resolved]);
+  useEffect(() => () => setWalkFocus(false), []);
+
+  const rootRef = useRef<View>(null);
+  const [layout, setLayout] = useState<Layout | null>(null);
+  const layoutRef = useRef<Layout | null>(null);
+  const alive = useRef(true);
+  useEffect(
+    () => () => {
+      alive.current = false;
+    },
+    [],
+  );
+  /** Once per card: open LAB NOTES / scroll the well to a NOTICE inside it. */
+  const fixedFor = useRef<string>('');
+  const measure = useCallback(async () => {
+    const root = await measureView(rootRef);
+    if (!alive.current || !root) return;
+    const rel = (r: Rect | null) => (r ? { x: r.x - root.x, y: r.y - root.y, w: r.w, h: r.h } : null);
+    const [tabs, well, glassWin] = await Promise.all([measureGuideRegion('tabs'), measureGuideRegion('well'), measureGuideRegion('glassWindow')]);
+    const wellR = rel(well);
+    const glassWinR = rel(glassWin);
+    const lit: Lit[] = [];
+    let displayMissing = false;
+    let wellMissing = false;
+    let wellOff = 0;
+    for (const r of resolved) {
+      const m = rel(await measureGuideRegion(r.region));
+      if (!m) {
+        if (r.region === 'display') displayMissing = true;
+        if (r.region.startsWith('well:')) wellMissing = true;
+        continue;
+      }
+      let rect: Rect | null = r.box ? glassRect(m, r.box) : m;
+      // A folded display shows only its middle: light only what shows.
+      if (r.region === 'display' && glassWinR && rect) {
+        const y0 = Math.max(rect.y, glassWinR.y);
+        const y1 = Math.min(rect.y + rect.h, glassWinR.y + glassWinR.h);
+        rect = y1 - y0 >= 4 ? { x: rect.x, y: y0, w: rect.w, h: y1 - y0 } : null;
+        if (!rect) continue;
+      }
+      if (r.region.startsWith('well:') && wellR) {
+        // A part of the reading area shows only inside the well's window.
+        // Not all in view → scrolled in (once per card): a short part to the
+        // FOOT of the well, so the card has the room above it; a tall one
+        // (the DESIGNED RESPONSE graph) to the TOP, with the card above or
+        // below it, wherever there is more room.
+        const fully = m.y >= wellR.y - 2 && m.y + m.h <= wellR.y + wellR.h + 2;
+        if (!wellOff && !fully) {
+          const tall = m.h > wellR.h * WELL_TALL_SHARE;
+          wellOff = tall ? m.y - wellR.y - 8 : Math.min(m.y - wellR.y - 8, m.y + m.h - (wellR.y + wellR.h) + 8);
+        }
+        rect = clipRect({ x: m.x, y: Math.max(m.y, wellR.y), w: m.w, h: Math.min(m.y + m.h, wellR.y + wellR.h) - Math.max(m.y, wellR.y) }, root.w, root.h);
+        if (!rect) continue;
+      }
+      lit.push({ rect: padRect(rect), hard: r.hard, key: r.key });
+    }
+    if (!alive.current) return;
+    const cardKey = `${tick}:${anchors.join('|')}`;
+    if (fixedFor.current !== cardKey) {
+      if (wellMissing) {
+        fixedFor.current = cardKey;
+        requestLabNotesOpen();
+      } else if (wellOff) {
+        fixedFor.current = cardKey;
+        scrollWellBy(wellOff);
+      }
+    }
+    const tabsR = rel(tabs);
+    const next: Layout = { W: root.w, H: root.h, tabsBottom: tabsR ? tabsR.y + tabsR.h : 0, lit, displayMissing };
+    if (!sameLayout(layoutRef.current, next)) {
+      layoutRef.current = next;
+      setLayout(next);
+    }
+  }, [resolved, anchors, tick]);
+  useEffect(() => {
+    if (!shown) return undefined;
+    const soon = runSoon(() => void measure());
+    const t = setInterval(() => void measure(), REMEASURE_MS);
+    return () => {
+      soon.cancel();
+      clearInterval(t);
+    };
+  }, [shown, measure]);
+
+  // Android BACK closes the walkthrough first (then BACK leaves, as ever).
+  useBackWhileFocused(running && !menu, () => {
+    end('skipped');
+    return true;
+  });
+
+  // ── Show me (H10) ──
+  const showTimers = useRef<ReturnType<typeof setTimeout>[]>([]);
+  const clearShow = () => {
+    for (const t of showTimers.current) clearTimeout(t);
+    showTimers.current = [];
+  };
+  useEffect(() => clearShow, [at]);
+  const motion = useDecorativeMotion();
+  const showMe = useCallback(
+    (step: WalkStep) => {
+      if (!step.done) return;
+      clearShow();
+      const plan = showMePlan(step.done, stateRef.current);
+      let t0 = 0;
+      for (const mv of plan) {
+        const setter = setters[mv.param];
+        if (!setter) continue;
+        const from = stateRef.current[mv.param];
+        if (setter.slider && motion && typeof mv.value === 'number' && typeof from === 'number') {
+          for (let k = 1; k <= SHOW_GLIDE_STEPS; k++) {
+            const v = k === SHOW_GLIDE_STEPS ? mv.value : from + ((mv.value - from) * k) / SHOW_GLIDE_STEPS;
+            showTimers.current.push(setTimeout(() => setter.set(v), t0 + (SHOW_GLIDE_MS * k) / SHOW_GLIDE_STEPS));
+          }
+          t0 += SHOW_GLIDE_MS + SHOW_GAP_MS;
+        } else {
+          showTimers.current.push(setTimeout(() => setter.set(mv.value), t0));
+          t0 += SHOW_GAP_MS;
+        }
+      }
+    },
+    [setters, motion],
+  );
+  useEffect(() => clearShow, []);
+
+  // ── the outline's gentle pulse, only when decorative motion is allowed ──
+  const pulse = useRef(new Animated.Value(1)).current;
+  useEffect(() => {
+    if (!motion || !shown) {
+      pulse.setValue(1);
+      return undefined;
+    }
+    const loop = Animated.loop(
+      Animated.sequence([
+        Animated.timing(pulse, { toValue: 0.45, duration: 900, easing: Easing.inOut(Easing.quad), useNativeDriver: true }),
+        Animated.timing(pulse, { toValue: 1, duration: 900, easing: Easing.inOut(Easing.quad), useNativeDriver: true }),
+      ]),
+    );
+    loop.start();
+    return () => loop.stop();
+  }, [motion, shown, pulse]);
+
+  // Screen-reader focus moves to each new card (plan 4.8).
+  const cardRef = useRef<View>(null);
+  useEffect(() => {
+    if (!shown || Platform.OS === 'web') return;
+    const t = setTimeout(() => {
+      const h = cardRef.current ? findNodeHandle(cardRef.current) : null;
+      if (h) AccessibilityInfo.setAccessibilityFocus(h);
+    }, 120);
+    return () => clearTimeout(t);
+  }, [shown, at, view?.kind]);
+
+  const lowLight = useLowLight();
+  const insets = useSafeAreaInsets();
+  const [cardH, setCardH] = useState(0);
+
+  const runnerNow = runnerRef.current;
+  const menuNode = menu ? (
+    <GuideMeMenu
+      title={walk.title}
+      items={runnerNow?.items ?? walkItems(walk)}
+      onClose={() => setMenu(null)}
+      onStart={() => start(0, null, false)}
+      onJump={(i) => start(i, null, false)}
+      onExplain={() => {
+        const ex = menu.explain;
+        setMenu(null);
+        // The stepped guide explains the whole screen: the walk steps aside
+        // (its progress stays; GUIDE ME picks it up).
+        end('left');
+        ex();
+      }}
+    />
+  ) : null;
+
+  if (!shown || !view) return menuNode;
+
+  const L = layout;
+  const holes = L ? L.lit.map((l) => l.rect) : [];
+  const dimmed = view.kind !== 'free';
+  const panes = L && dimmed && !lowLight ? dimPanes(holes, L.W, L.H) : [];
+  const slot: CardSlot | null = L
+    ? view.kind === 'intro' || view.kind === 'free' || !L.lit.length
+      ? placeCard({ W: L.W, H: L.H, topLimit: L.tabsBottom, bottomLimit: L.H - insets.bottom, hard: [], soft: [], cardH })
+      : placeCard({
+          W: L.W,
+          H: L.H,
+          topLimit: L.tabsBottom,
+          bottomLimit: L.H - insets.bottom,
+          hard: L.lit.filter((l) => l.hard).map((l) => l.rect),
+          soft: L.lit.filter((l) => !l.hard).map((l) => l.rect),
+          primary: L.lit[0]?.rect ?? null,
+          cardH,
+        })
+    : null;
+
+  const step = view.kind === 'do' || view.kind === 'listen' ? view.step : null;
+  const stepBlocked = view.kind === 'do' ? blockedReason(view.step.done, blocked) : null;
+  const laneHint =
+    view.kind === 'do'
+      ? list(view.step.anchor)
+          .filter((a) => a.startsWith('lane:'))
+          .map((a) => a.slice(5))
+          .find((n) => n !== lane)
+      : undefined;
+  const needsDisplay = anchors.some((a) => a === 'display' || a.startsWith('glass:'));
+  const canShow = view.kind === 'do' && step?.done != null && ruleShowable(step.done, setters);
+
+  const next = () => {
+    runnerRef.current?.next();
+    bump();
+  };
+  const skip = () => end('skipped');
+
+  const body = (
+    <WalkCard
+      cardRef={cardRef}
+      view={view}
+      title={walk.title}
+      intro={walk.intro}
+      term={term}
+      freePlay={walk.freePlay}
+      hints={[
+        needsDisplay && L?.displayMissing ? WALK_TEXT.displayHidden : null,
+        laneHint ? WALK_TEXT.laneHint(laneHint.toUpperCase()) : null,
+        stepBlocked ? `${stepBlocked} ${WALK_TEXT.nextHint}` : null,
+      ]}
+      showNext={view.kind === 'do' ? stepBlocked != null || reader || !view.step.done : true}
+      idle={idle && view.kind === 'do'}
+      canShow={canShow}
+      onShow={() => step && showMe(step)}
+      onSkipStep={() => {
+        runnerRef.current?.skipStep();
+        bump();
+      }}
+      onNext={next}
+      onBack={() => {
+        runnerRef.current?.back();
+        bump();
+      }}
+      onSkip={skip}
+      onDone={() => end('done')}
+      maxHeight={slot?.maxHeight}
+      onHeight={setCardH}
+    />
+  );
+
+  return (
+    <>
+      <View ref={rootRef} collapsable={false} style={styles.overlay} pointerEvents="box-none" onLayout={() => void measure()}>
+        {panes.map((p, i) => (
+          <View key={i} pointerEvents="none" style={[styles.pane, { left: p.x, top: p.y, width: p.w, height: p.h }]} />
+        ))}
+        {dimmed && L
+          ? L.lit.map((l) => (
+              <Animated.View
+                key={l.key}
+                pointerEvents="none"
+                style={[styles.spot, lowLight && styles.spotLow, { left: l.rect.x, top: l.rect.y, width: l.rect.w, height: l.rect.h, opacity: pulse }]}
+              />
+            ))
+          : null}
+        {slot ? (
+          <View
+            pointerEvents="box-none"
+            style={[styles.cardSlot, slot.top != null ? { top: slot.top } : null, slot.bottom != null ? { bottom: slot.bottom } : null]}
+          >
+            {body}
+          </View>
+        ) : null}
+      </View>
+      {menuNode}
+    </>
+  );
+}
+
+// ───────────────────────────────────────────────────────────────── the card ──
+
+function WalkCard({
+  cardRef,
+  view,
+  title,
+  intro,
+  term,
+  freePlay,
+  hints,
+  showNext,
+  idle,
+  canShow,
+  onShow,
+  onSkipStep,
+  onNext,
+  onBack,
+  onSkip,
+  onDone,
+  maxHeight,
+  onHeight,
+}: {
+  cardRef: RefObject<View | null>;
+  view: WalkView;
+  title: string;
+  intro?: { learning: string; start: string };
+  term: CarriedLabTerm | null;
+  freePlay: string;
+  hints: (string | null)[];
+  showNext: boolean;
+  idle: boolean;
+  canShow: boolean;
+  onShow: () => void;
+  onSkipStep: () => void;
+  onNext: () => void;
+  onBack: () => void;
+  onSkip: () => void;
+  onDone: () => void;
+  maxHeight?: number;
+  onHeight: (h: number) => void;
+}) {
+  const head =
+    view.kind === 'intro'
+      ? title
+      : view.kind === 'tour'
+        ? view.card.title
+        : view.kind === 'free'
+          ? view.notice
+            ? walkStepLabel(view.notice.n, view.notice.done ? 'done' : 'passed')
+            : WALK_TEXT.freePlay
+          : view.kind === 'listen'
+            ? walkStepLabel(view.n, view.done ? 'done' : 'passed')
+            : view.notice
+              ? walkStepLabel(view.notice.n, view.notice.done ? 'done' : 'passed')
+              : walkStepLabel(view.n);
+  const noticeOf = view.kind === 'listen' ? { step: view.step } : (view.kind === 'do' || view.kind === 'free') && view.notice ? view.notice : null;
+  const shownHints = hints.filter((h): h is string => !!h);
+  // The NATURAL height = the card as laid out, less its scroll's window, plus
+  // everything the scroll holds: placeCard needs the unscrolled size.
+  const [layH, setLayH] = useState(0);
+  const [viewH, setViewH] = useState(0);
+  const [contentH, setContentH] = useState(0);
+  const hasScroll = view.kind === 'intro' || view.kind === 'tour' || noticeOf != null;
+  const natural = layH > 0 ? Math.round(hasScroll ? layH - viewH + contentH : layH) : 0;
+  useEffect(() => {
+    if (natural > 0) onHeight(natural);
+  }, [natural, onHeight]);
+  /**
+   * CRAMPED (a small phone, a tray open): the rolling card has less room than
+   * its words. The NOTICE + WHY keep the room and the next step's DO folds to
+   * two lines (its control is still lit, H1); tap the line, or start on it, and
+   * it opens again. Latched per card, so the card never flickers between the
+   * two shapes.
+   */
+  const rolling = view.kind === 'do' && view.notice != null;
+  const cardKey = `${view.at}:${view.kind}:${rolling ? 'r' : ''}`;
+  const [cramped, setCramped] = useState<string | null>(null);
+  const [doOpen, setDoOpen] = useState(false);
+  useEffect(() => {
+    setDoOpen(false);
+  }, [cardKey]);
+  useEffect(() => {
+    if (rolling && maxHeight != null && natural > maxHeight + 4 && cramped !== cardKey) setCramped(cardKey);
+  }, [rolling, maxHeight, natural, cramped, cardKey]);
+  const foldDo = rolling && cramped === cardKey && !doOpen;
+  const nav = view.kind === 'tour' || view.kind === 'free' || view.kind === 'intro' || showNext;
+  // More words than room: the scroll bar shows for a moment (phones hide it).
+  const scrollRef = useRef<ScrollView>(null);
+  const overflows = contentH > viewH + 2 && viewH > 0;
+  const [scrollY, setScrollY] = useState(0);
+  useEffect(() => {
+    setScrollY(0);
+  }, [view.at, view.kind]);
+  useEffect(() => {
+    if (overflows) scrollRef.current?.flashScrollIndicators?.();
+  }, [overflows, view.at, view.kind]);
+  /** Words still below the fold: a small "▾ MORE" says so. */
+  const moreBelow = hasScroll && overflows && scrollY + viewH < contentH - 4;
+  return (
+    <View
+      ref={cardRef}
+      collapsable={false}
+      style={[styles.card, maxHeight ? { maxHeight } : null]}
+      onLayout={(e) => setLayH(e.nativeEvent.layout.height)}
+      accessibilityLabel={head}
+    >
+      <View style={styles.cardHead}>
+        <Text style={styles.headText} accessibilityRole="header" numberOfLines={2}>
+          {head}
+        </Text>
+        {view.kind === 'listen' ? <Text style={styles.soundTag}>{WALK_TEXT.needsSound}</Text> : null}
+        {/* SKIP on every card (ends the guide, everything bright) and ✕, the
+            same: up here, so the card stays short on a small phone. */}
+        {view.kind === 'free' ? null : (
+          <Pressable onPress={onSkip} hitSlop={8} style={styles.skipBtn} accessibilityRole="button" accessibilityLabel="Skip the guide">
+            <Text style={styles.skipText}>{WALK_TEXT.skip}</Text>
+          </Pressable>
+        )}
+        <Pressable onPress={onSkip} hitSlop={10} style={styles.closeX} accessibilityRole="button" accessibilityLabel="Close the guide">
+          <Text style={styles.closeXText}>✕</Text>
+        </Pressable>
+      </View>
+      {hasScroll ? (
+      <ScrollView
+        ref={scrollRef}
+        style={styles.bodyScroll}
+        contentContainerStyle={styles.body}
+        showsVerticalScrollIndicator
+        onLayout={(e) => setViewH(e.nativeEvent.layout.height)}
+        onContentSizeChange={(_w, h) => setContentH(h)}
+        onScroll={(e) => setScrollY(e.nativeEvent.contentOffset.y)}
+        scrollEventThrottle={64}
+      >
+        {view.kind === 'intro' ? (
+          <>
+            {term ? (
+              <View style={styles.part}>
+                <Text style={styles.termTitle} accessibilityRole="header">
+                  {term.title}
+                </Text>
+                <View style={styles.termRule} />
+                <Text style={styles.termBody}>{term.plainEnglish}</Text>
+              </View>
+            ) : null}
+            {intro ? (
+              <>
+                <View style={styles.part}>
+                  <Text style={styles.label}>{SCREEN_INTRO_TEXT.learning}</Text>
+                  <Text style={styles.lead}>{intro.learning}</Text>
+                </View>
+                <View style={styles.part}>
+                  <Text style={styles.label}>{SCREEN_INTRO_TEXT.start}</Text>
+                  <Text style={styles.text}>{intro.start}</Text>
+                </View>
+              </>
+            ) : null}
+          </>
+        ) : null}
+        {view.kind === 'tour' ? <Text style={styles.lead}>{view.card.line}</Text> : null}
+        {noticeOf ? (
+          <View style={styles.part}>
+            <Text style={styles.label}>{WALK_TEXT.notice}</Text>
+            <Text style={styles.text}>{noticeOf.step.notice}</Text>
+            <Text style={[styles.label, styles.labelGap]}>{WALK_TEXT.why}</Text>
+            <Text style={styles.textSub}>{noticeOf.step.why}</Text>
+          </View>
+        ) : null}
+      </ScrollView>
+      ) : null}
+      {moreBelow ? (
+        <Text style={styles.more} accessibilityElementsHidden importantForAccessibility="no">
+          {WALK_TEXT.more}
+        </Text>
+      ) : null}
+      {/* The DO line stays OUTSIDE the scroll: always in view. */}
+        {view.kind === 'do' && foldDo ? (
+          <Pressable
+            onPress={() => setDoOpen(true)}
+            style={[styles.part, styles.nextDo]}
+            accessibilityRole="button"
+            accessibilityLabel={`${walkStepLabel(view.n)}: ${view.step.do}`}
+          >
+            <Text style={styles.doText} numberOfLines={2}>
+              <Text style={styles.label}>{walkStepLabel(view.n)} ›  </Text>
+              {view.step.do}
+            </Text>
+          </Pressable>
+        ) : view.kind === 'do' ? (
+          <View style={[styles.part, view.notice ? styles.nextDo : null]}>
+            {view.notice ? <Text style={styles.label}>{walkStepLabel(view.n)}</Text> : null}
+            <Text style={styles.doText}>{view.step.do}</Text>
+          </View>
+        ) : null}
+        {view.kind === 'free' ? (
+          <View style={[styles.part, view.notice ? styles.nextDo : null]}>
+            {view.notice ? <Text style={styles.label}>{WALK_TEXT.freePlay}</Text> : null}
+            <Text style={styles.doText}>{freePlay}</Text>
+          </View>
+        ) : null}
+        {shownHints.map((h) => (
+          <Text key={h} style={styles.hint} accessibilityLiveRegion="polite">
+            {h}
+          </Text>
+        ))}
+      {idle ? (
+        <View style={styles.idleRow}>
+          <Pressable onPress={onSkipStep} hitSlop={6} style={styles.linkBtn} accessibilityRole="button" accessibilityLabel="Skip this step">
+            <Text style={styles.linkText}>{WALK_TEXT.skipStep}</Text>
+          </Pressable>
+          {canShow ? (
+            <Pressable onPress={onShow} hitSlop={6} style={[styles.navBtn, styles.primary, styles.showBtn]} accessibilityRole="button" accessibilityLabel="Show me: set it for me">
+              <Text style={[styles.navText, styles.primaryText]}>{WALK_TEXT.showMe}</Text>
+            </Pressable>
+          ) : null}
+        </View>
+      ) : null}
+      {nav ? (
+        <View style={styles.navRow}>
+          {view.kind === 'tour' ? (
+            <Pressable onPress={onBack} style={styles.navBtn} accessibilityRole="button" accessibilityLabel="Back">
+              <Text style={styles.navText}>{WALK_TEXT.back}</Text>
+            </Pressable>
+          ) : null}
+          {view.kind === 'free' ? (
+            <Pressable onPress={onDone} style={[styles.navBtn, styles.primary]} accessibilityRole="button" accessibilityLabel="Done">
+              <Text style={[styles.navText, styles.primaryText]}>{WALK_TEXT.done}</Text>
+            </Pressable>
+          ) : (
+            <Pressable onPress={onNext} style={[styles.navBtn, styles.primary]} accessibilityRole="button" accessibilityLabel="Next">
+              <Text style={[styles.navText, styles.primaryText]}>{WALK_TEXT.next}</Text>
+            </Pressable>
+          )}
+        </View>
+      ) : null}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  // Below the Screen Guide's own overlay (zIndex 100), above the rack's trays.
+  overlay: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, zIndex: 90, elevation: 90 },
+  pane: { position: 'absolute', backgroundColor: DIM },
+  spot: { position: 'absolute', borderWidth: 1.5, borderColor: 'rgba(255,198,77,.9)', borderRadius: 10 },
+  spotLow: { borderWidth: 2 },
+  cardSlot: { position: 'absolute', left: CARD_GAP, right: CARD_GAP, alignItems: 'center' },
+  card: {
+    width: '100%',
+    maxWidth: 480,
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor: 'rgba(255,198,77,.6)',
+    backgroundColor: '#101014',
+    paddingHorizontal: 13,
+    paddingTop: 9,
+    paddingBottom: 9,
+    gap: 7,
+    overflow: 'hidden',
+  },
+  cardHead: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  headText: { flex: 1, fontFamily: fonts.oswaldSemiBold, fontSize: 12.5, letterSpacing: 1.1, color: colors.amber },
+  soundTag: {
+    fontFamily: fonts.oswaldSemiBold,
+    fontSize: 10.5,
+    letterSpacing: 1,
+    color: colors.textSub,
+    borderWidth: 1,
+    borderColor: '#3a3a44',
+    borderRadius: 5,
+    paddingHorizontal: 5,
+    paddingVertical: 1,
+  },
+  skipBtn: { minHeight: 30, paddingHorizontal: 9, borderRadius: 8, borderWidth: 1, borderColor: '#2a2a31', alignItems: 'center', justifyContent: 'center' },
+  skipText: { fontFamily: fonts.oswaldSemiBold, fontSize: 11.5, letterSpacing: 1.1, color: colors.textSecondary },
+  closeX: { width: 30, height: 30, borderRadius: 15, borderWidth: 1, borderColor: '#2a2a31', alignItems: 'center', justifyContent: 'center' },
+  closeXText: { fontFamily: fonts.barlowSemiBold, fontSize: 14, color: colors.textSecondary },
+  bodyScroll: { flexGrow: 0, flexShrink: 1 },
+  body: { gap: 6 },
+  part: { gap: 2 },
+  more: { alignSelf: 'flex-end', marginTop: -4, fontFamily: fonts.oswaldSemiBold, fontSize: 10.5, letterSpacing: 1, color: colors.amber },
+  nextDo: { borderTopWidth: 1, borderTopColor: '#2a2a31', paddingTop: 7 },
+  label: { fontFamily: fonts.oswaldSemiBold, fontSize: 11, letterSpacing: 1.2, color: colors.amber },
+  labelGap: { marginTop: 4 },
+  lead: { fontFamily: fonts.barlowMedium, fontSize: 14, lineHeight: 19, color: colors.textPrimary },
+  text: { fontFamily: fonts.barlowRegular, fontSize: 13.5, lineHeight: 18, color: colors.textPrimary },
+  textSub: { fontFamily: fonts.barlowRegular, fontSize: 13, lineHeight: 17, color: colors.textSecondary },
+  doText: { fontFamily: fonts.barlowSemiBold, fontSize: 14, lineHeight: 19, color: colors.textPrimary },
+  hint: { fontFamily: fonts.barlowMedium, fontSize: 12.5, lineHeight: 17, color: colors.amber },
+  termTitle: { fontFamily: fonts.oswaldMedium, fontSize: 19, lineHeight: 24, color: colors.textPrimary },
+  termRule: { width: 36, height: 2, backgroundColor: colors.amber, borderRadius: 1, marginVertical: 2 },
+  termBody: { fontFamily: fonts.barlowMedium, fontSize: 14, lineHeight: 19, color: colors.textSecondary },
+  idleRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  linkBtn: { flex: 1, minHeight: 34, justifyContent: 'center' },
+  linkText: { fontFamily: fonts.barlowSemiBold, fontSize: 13, color: colors.textSecondary },
+  showBtn: { flex: 0, minWidth: 104, paddingHorizontal: 16 },
+  navRow: { flexDirection: 'row', gap: 8 },
+  navBtn: { flex: 1, minHeight: 36, borderRadius: 8, borderWidth: 1, borderColor: '#2a2a31', alignItems: 'center', justifyContent: 'center' },
+  primary: { borderColor: 'rgba(255,198,77,.5)', backgroundColor: 'rgba(255,198,77,.12)' },
+  navText: { fontFamily: fonts.oswaldSemiBold, fontSize: 12, letterSpacing: 1.1, color: colors.textSecondary },
+  primaryText: { color: colors.amber },
+});
