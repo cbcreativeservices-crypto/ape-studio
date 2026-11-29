@@ -144,6 +144,10 @@ export type Walk = {
   /** The on-screen names of the page's controls by walk name (`src` →
    *  'SOURCE'), for the card's own hints ("Tap TIME first…"). */
   labels?: Record<string, string>;
+  /** Which control a page value belongs to, where it is not the value's own
+   *  name (`pingpong` → `color`, the group key that holds it; `playing` →
+   *  `play`). Touch lights (touch.ts) use it for a change made in a tray. */
+  paramControls?: Record<string, string>;
   /** Everything new on this page that must get its own callout (H7): every
    *  dock key, every readout and the display. A test checks each one is
    *  named by a Tour card or a step on this page. */

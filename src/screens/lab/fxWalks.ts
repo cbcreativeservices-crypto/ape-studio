@@ -66,6 +66,7 @@ export const DELAY_WALK: Walk = {
     out: { x: 0.43, y: 0.1, w: 0.57, h: 0.8 },
     in: { x: 0, y: 0.1, w: 0.4, h: 0.8 },
   },
+  paramControls: { pingpong: 'color', repeatdamping: 'color', source: 'src', playing: 'play' },
   labels: { time: 'TIME', fdbk: 'FDBK', mix: 'MIX', color: 'COLOR', src: 'SOURCE', pingpong: 'PING-PONG', repeatdamping: 'REPEAT DAMPING' },
   introduces: ['display', 'bezel:time', 'bezel:fdbk', 'bezel:mix', 'lane:time', 'key:time', 'key:fdbk', 'key:mix', 'key:color', 'key:src', 'play'],
 };

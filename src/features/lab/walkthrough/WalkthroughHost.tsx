@@ -50,11 +50,12 @@ import { screenIntroBusyId, setScreenIntroCardBusy } from '../screenGuide/screen
 import { measureGuideRegion, measureView, type GuideRegionKey } from '../screenGuide/guideRegions';
 import { useScreenGuideTakeover, type ScreenGuideTakeoverHandlers } from '../screenGuide/ScreenGuide';
 import { SCREEN_INTRO_TEXT, SCREEN_INTRO_WALK_NOTE } from '../screenGuide/types';
-import { leafHolds, ruleLeaves, ruleShowable, showMePlan } from './evaluate';
+import { leafHolds, ruleLeaves, ruleParams, ruleShowable, showMePlan } from './evaluate';
+import { paramControl, touchSpots, TOUCH_HOLD_MS } from './touch';
 import { createWalkRunner, walkItems, type WalkRunner, type WalkView } from './flow';
 import { CARD_GAP, CARD_MIN_H, clipRect, dimPanes, glassRect, overlaps, padRect, placeCard, type CardSlot, type Rect } from './layout';
 import { GuideMeMenu } from './GuideMeKey';
-import { onWalkStartRequest, onWalkUse, setWalkFocus, setWalkHandoff, setWalkUp, takeWalkHandoff, useRackFull, useRackLane, useRackTray } from './walkFocus';
+import { onWalkStartRequest, onWalkUse, setWalkFocus, setWalkHandoff, setWalkUp, takeWalkHandoff, useRackDrag, useRackFull, useRackLane, useRackTray } from './walkFocus';
 import { autoStartFrom, markWalkAt, markWalkEnded, useWalkEntry } from './walkthroughStore';
 import { WALK_IDLE_MS, type AnchorId, type DoneRule, type WalkBinding, type WalkStep } from './types';
 
@@ -110,7 +111,7 @@ export function walkStepLabel(n: number, done: false | 'done' | 'passed' = false
   return `STEP ${n}`;
 }
 
-type Resolved = { key: string; region: GuideRegionKey; box?: { x: number; y: number; w: number; h: number }; hard: boolean; keyName?: string };
+type Resolved = { key: string; region: GuideRegionKey; box?: { x: number; y: number; w: number; h: number }; hard: boolean; keyName?: string; touch?: boolean };
 
 /** An anchor → the region to measure (plan 4.2). `lane:<name>` is the lane
  *  while it drives <name>, else the <name> key (tap it first). */
@@ -148,7 +149,7 @@ export function viewAnchors(v: WalkView): AnchorId[] {
   return [...new Set([...notice, ...list(v.step.anchor)])];
 }
 
-type Lit = { rect: Rect; hard: boolean; key: string };
+type Lit = { rect: Rect; hard: boolean; key: string; touch?: boolean };
 type Layout = { W: number; H: number; tabsBottom: number; lit: Lit[]; displayMissing: boolean; coveredBy: string | null; avoid: Rect | null };
 
 function sameLayout(a: Layout | null, b: Layout): boolean {
@@ -157,7 +158,7 @@ function sameLayout(a: Layout | null, b: Layout): boolean {
   if (JSON.stringify(a.avoid) !== JSON.stringify(b.avoid)) return false;
   return a.lit.every((l, i) => {
     const m = b.lit[i];
-    return l.key === m.key && Math.abs(l.rect.x - m.rect.x) < 1 && Math.abs(l.rect.y - m.rect.y) < 1 && Math.abs(l.rect.w - m.rect.w) < 1 && Math.abs(l.rect.h - m.rect.h) < 1;
+    return l.key === m.key && !!l.touch === !!m.touch && Math.abs(l.rect.x - m.rect.x) < 1 && Math.abs(l.rect.y - m.rect.y) < 1 && Math.abs(l.rect.w - m.rect.w) < 1 && Math.abs(l.rect.h - m.rect.h) < 1;
   });
 }
 
@@ -303,16 +304,67 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
     lastActRef.current = Date.now();
     setIdle(false);
   }, []);
+  // TOUCH LIGHTS (owner 2026-11-29, touch.ts): whatever control the student
+  // touches lights up with its readout and display part, at once, while the
+  // finger is down and TOUCH_HOLD_MS after the last change.
+  const [touched, setTouched] = useState<readonly AnchorId[]>([]);
+  const touchTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const dragging = useRackDrag();
+  const draggingRef = useRef(dragging);
+  draggingRef.current = dragging;
+  const scheduleTouchOff = useCallback(() => {
+    if (touchTimer.current) clearTimeout(touchTimer.current);
+    touchTimer.current = setTimeout(function off() {
+      if (draggingRef.current) {
+        touchTimer.current = setTimeout(off, TOUCH_HOLD_MS);
+        return;
+      }
+      touchTimer.current = null;
+      setTouched([]);
+    }, TOUCH_HOLD_MS);
+  }, []);
+  const lightTouch = useCallback(
+    (names: readonly string[]) => {
+      const spots = new Set<AnchorId>();
+      for (const n of names) for (const a of touchSpots(walk, n)) spots.add(a);
+      if (!spots.size) return;
+      setTouched((prev) => {
+        const all = new Set<AnchorId>([...prev, ...spots]);
+        return all.size === prev.length ? prev : [...all];
+      });
+      scheduleTouchOff();
+    },
+    [walk, scheduleTouchOff],
+  );
+  useEffect(() => {
+    if (!dragging && touched.length) scheduleTouchOff();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [dragging]);
+  useEffect(
+    () => () => {
+      if (touchTimer.current) clearTimeout(touchTimer.current);
+    },
+    [],
+  );
   useEffect(
     () =>
-      onWalkUse(() => {
+      onWalkUse((name) => {
         poke();
+        if (name) lightTouch([name]);
         if (Date.now() - flipAtRef.current >= NOTICE_KEEP_USE_MS && runnerRef.current?.dropNotice()) bump();
       }),
-    [poke, bump],
+    [poke, bump, lightTouch],
   );
+  const prevStateRef = useRef(state);
   const [doneFlash, setDoneFlash] = useState(0);
   useEffect(() => {
+    // A value changed (a tray pick, a toggle, a drag, Show me): light its control.
+    const before = prevStateRef.current;
+    prevStateRef.current = state;
+    if (before !== state && runnerRef.current) {
+      const changed = Object.keys({ ...before, ...state }).filter((k) => !Object.is(before[k], state[k]));
+      if (changed.length) lightTouch(changed.map((k) => paramControl(walk, k)));
+    }
     const r = runnerRef.current;
     if (!r) return;
     poke();
@@ -323,7 +375,7 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
     } else if (Date.now() - flipAtRef.current >= NOTICE_KEEP_CHANGE_MS && r.dropNotice()) {
       bump();
     }
-  }, [state, poke, bump]);
+  }, [state, poke, bump, lightTouch, walk]);
 
   // H9: idle on a DO step → "Skip this step ›" (+ "Show me").
   useEffect(() => {
@@ -372,13 +424,30 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
   const trayOpen = useRackTray();
   const shown = running && focused && !full && !menu;
   const anchors = useMemo(() => (view ? viewAnchors(view) : []), [view]);
+  // A value a step needs kept (its hint is showing): its control and readout
+  // are lit with the card, so the student can put it back.
+  const keepNames =
+    view?.kind === 'do'
+      ? (view.step.keep ?? [])
+          .filter((k) => !ruleLeaves(k.rule).every((r) => leafHolds(r, state)))
+          .flatMap((k) => ruleParams(k.rule).map((p) => paramControl(walk, p)))
+      : [];
+  const keepKey = keepNames.join('|');
   const resolved = useMemo(() => {
-    const out = anchors.map((a) => resolveAnchor(a, lane, walk.glass)).filter((r): r is Resolved => r != null);
+    const keep = keepKey ? keepKey.split('|').flatMap((n) => touchSpots(walk, n)) : [];
+    const own = [...new Set([...anchors, ...keep])];
+    const out = own.map((a) => resolveAnchor(a, lane, walk.glass)).filter((r): r is Resolved => r != null);
+    // Touch lights: lit, never part of the card's placement.
+    for (const a of touched) {
+      if (own.includes(a)) continue;
+      const r = resolveAnchor(a, lane, walk.glass);
+      if (r) out.push({ ...r, touch: true });
+    }
     // The open tray of a key this card explains is lit with it (its chips
     // are what the student taps next).
     if (trayOpen && out.some((r) => r.keyName === trayOpen)) out.push({ key: 'tray', region: 'tray', hard: true });
     return out;
-  }, [anchors, lane, walk.glass, trayOpen]);
+  }, [anchors, lane, walk, trayOpen, touched, keepKey]);
   // The dock keys this card explains keep their normal look.
   useEffect(() => {
     if (!shown || !view) {
@@ -434,10 +503,10 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
         if (r.region === 'display') displayMissing = true;
         // The lane gone while another key's tray is open (a tray that takes
         // the lane's room): the card says to close that tray.
-        if (r.region === 'lane' && trayOpen && r.keyName !== trayOpen) coveredBy = trayOpen;
+        if (r.region === 'lane' && !r.touch && trayOpen && r.keyName !== trayOpen) coveredBy = trayOpen;
         continue;
       }
-      if (r.hard && trayR && r.region !== 'tray' && !r.region.startsWith('chip:') && trayOpen && overlaps(m, trayR) && !resolved.some((x) => x.keyName === trayOpen)) {
+      if (r.hard && !r.touch && trayR && r.region !== 'tray' && !r.region.startsWith('chip:') && trayOpen && overlaps(m, trayR) && !resolved.some((x) => x.keyName === trayOpen)) {
         coveredBy = trayOpen;
       }
       let rect: Rect | null = r.box ? glassRect(m, r.box) : m;
@@ -454,7 +523,7 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
         rect = clipRect({ x: m.x, y: Math.max(m.y, wellR.y), w: m.w, h: Math.min(m.y + m.h, wellR.y + wellR.h) - Math.max(m.y, wellR.y) }, root.w, root.h);
         if (!rect) continue;
       }
-      lit.push({ rect: padRect(rect), hard: r.hard, key: r.key });
+      lit.push({ rect: padRect(rect), hard: r.hard, key: r.key, ...(r.touch ? { touch: true } : null) });
     }
     if (!alive.current) return;
     const tabsR = rel(tabs);
@@ -609,8 +678,10 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
   const holes = L ? L.lit.map((l) => l.rect) : [];
   const dimmed = view.kind !== 'free';
   const panes = L && dimmed && !lowLight ? dimPanes(holes, L.W, L.H) : [];
+  // TOUCH LIGHTS never move the card: it is placed from the card's own spots.
+  const placeLit = L ? L.lit.filter((l) => !l.touch) : [];
   const slot: CardSlot | null = L
-    ? view.kind === 'intro' || view.kind === 'free' || !L.lit.length
+    ? view.kind === 'intro' || view.kind === 'free' || !placeLit.length
       ? placeCard({ W: L.W, H: L.H, topLimit: L.tabsBottom, bottomLimit: L.H - insets.bottom, hard: L.avoid ? [L.avoid] : [], soft: [], cardH })
       : placeCard({
           W: L.W,
@@ -621,11 +692,11 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
           // it counts as a control here — while an open tray is the one thing
           // the card may sit on (it folds away the moment the student acts).
           hard: rolling
-            ? L.lit.filter((l) => noticeKeys.has(l.key) || (l.hard && l.key !== 'tray')).map((l) => l.rect)
-            : [...L.lit.filter((l) => l.hard).map((l) => l.rect), ...(L.avoid ? [L.avoid] : [])],
+            ? placeLit.filter((l) => noticeKeys.has(l.key) || (l.hard && l.key !== 'tray')).map((l) => l.rect)
+            : [...placeLit.filter((l) => l.hard).map((l) => l.rect), ...(L.avoid ? [L.avoid] : [])],
           soft: rolling
-            ? [...L.lit.filter((l) => !noticeKeys.has(l.key) && !(l.hard && l.key !== 'tray')).map((l) => l.rect), ...(L.avoid ? [L.avoid] : [])]
-            : L.lit.filter((l) => !l.hard).map((l) => l.rect),
+            ? [...placeLit.filter((l) => !noticeKeys.has(l.key) && !(l.hard && l.key !== 'tray')).map((l) => l.rect), ...(L.avoid ? [L.avoid] : [])]
+            : placeLit.filter((l) => !l.hard).map((l) => l.rect),
           primary: L.lit[0]?.rect ?? null,
           cardH,
           compactOk,

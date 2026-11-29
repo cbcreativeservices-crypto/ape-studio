@@ -90,17 +90,29 @@ export function useRackFull(): boolean {
 }
 
 // ── USE ──────────────────────────────────────────────────────────────────────
-const useListeners = new Set<Listener>();
-/** A dock key or the lane was used (only matters while a walk is up). */
-export function noteWalkUse(): void {
-  if (!focus.get().active) return;
-  for (const l of Array.from(useListeners)) l();
+type UseListener = (name?: string) => void;
+const useListeners = new Set<UseListener>();
+/** A dock key or the lane was used (only matters while a walk is up). `name`
+ *  = what was touched: a key's anchor ('fdbk') or the lane ('lane:time'). */
+export function noteWalkUse(name?: string): void {
+  if (!focus.get().active && !up.get()) return;
+  for (const l of Array.from(useListeners)) l(name);
 }
-export function onWalkUse(l: Listener): () => void {
+export function onWalkUse(l: UseListener): () => void {
   useListeners.add(l);
   return () => {
     useListeners.delete(l);
   };
+}
+
+// ── DRAG ─────────────────────────────────────────────────────────────────────
+// A finger is on the shared lane: the touched control stays lit meanwhile.
+const drag = signal(false);
+export function reportRackDrag(on: boolean): void {
+  drag.set(on);
+}
+export function useRackDrag(): boolean {
+  return useSyncExternalStore(drag.subscribe, drag.get, drag.get);
 }
 
 // ── UP ───────────────────────────────────────────────────────────────────────

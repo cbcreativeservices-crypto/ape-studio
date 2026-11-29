@@ -49,7 +49,7 @@ import { useGuideRegion } from '../../../features/lab/screenGuide/guideRegions';
 // key register as named spots; the rack tells the walk which key the lane is
 // bound to and whether FULL SCREEN is open; a walk card dims the keys it is
 // not explaining (a look only, never `locked`). Leaf module, React only.
-import { noteWalkUse, reportRackFull, reportRackLane, reportRackTray, useWalkFocus, useWalkUp, walkDims } from '../../../features/lab/walkthrough/walkFocus';
+import { noteWalkUse, reportRackDrag, reportRackFull, reportRackLane, reportRackTray, useWalkFocus, useWalkUp, walkDims } from '../../../features/lab/walkthrough/walkFocus';
 // …and the first-visit intro card never rises over a tray or a drag already
 // under way (held frame item 2, 2026-11-13): leaf context, nothing else.
 import { useScreenGuideWork } from '../../../features/lab/screenGuide/introHold';
@@ -597,7 +597,8 @@ export function RackUnit({
               format={bound.onCommit ? bound.format : undefined}
               onDragActive={(on) => {
                 setLaneActive(on);
-                if (on) noteWalkUse();
+                reportRackDrag(on);
+                if (on) noteWalkUse(`lane:${boundAnchor ?? ''}`);
               }}
               tint={bound.tint}
               level={bound.level}
@@ -1161,6 +1162,7 @@ function LaneStepKey({ dir, param }: { dir: -1 | 1; param: Extract<DockParam, { 
     const from = param.value;
     const tries = laneStepTries(from, dir, param.format, param.steps);
     if (hapticsEnabled()) Haptics.selectionAsync().catch(() => {});
+    noteWalkUse(`lane:${param.anchor ?? param.id}`);
     const attempt = (i: number) => {
       set(tries[i]);
       if (i + 1 >= tries.length) return;

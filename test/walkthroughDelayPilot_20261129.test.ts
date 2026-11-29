@@ -517,3 +517,46 @@ describe('6. shared-shell wording (D41)', () => {
     assert.doesNotMatch(code('src/features/lab/walkthrough/WalkthroughHost.tsx'), /SCREEN_INTRO_GUIDE_NOTE/, 'Tour card 1 does not carry it: the ⓘ now opens Guide me');
   });
 });
+
+describe('12. touch lights (owner 2026-11-29: "I was moving TIME, but did not see any display change and the display was dimmed")', async () => {
+  const TO = await import('../src/features/lab/walkthrough/touch.ts');
+  const walk = DELAY_WALK;
+  const CONTROLS = ['lane:time', 'key:time', 'key:fdbk', 'key:mix', 'key:color', 'key:src', 'play'];
+  it('every dock control (and ▶) has watch spots registered: its readout and / or the part of the display it changes', () => {
+    for (const c of CONTROLS) {
+      const w = TO.watchSpots(walk, c);
+      assert.ok(w.some((a: string) => /^(glass:|bezel:)/.test(a)), `${c}: no watch spot`);
+    }
+  });
+  it('a touch on a dimmed control lights it with its watch spots, whatever card is up (pure resolver)', () => {
+    const readouts = walk.tour.find((c) => c.id === 'readouts')!;
+    const own = asList(readouts.anchor);
+    assert.ok(!own.includes('glass:out' as never), 'THE READOUTS card alone leaves the display dimmed');
+    const lit = new Set([...own, ...TO.touchSpots(walk, 'lane:time')]);
+    for (const a of ['lane:time', 'key:time', 'bezel:time', 'glass:out']) assert.ok(lit.has(a as never), a);
+    assert.deepEqual(TO.touchSpots(walk, 'fdbk').sort(), ['bezel:fdbk', 'glass:out', 'key:fdbk']);
+  });
+  it('a change made in a tray lights the key that holds it (PING-PONG → COLOR → ▸ OUT); ▶ → its own spots', () => {
+    assert.equal(TO.paramControl(walk, 'pingpong'), 'color');
+    assert.equal(TO.paramControl(walk, 'repeatdamping'), 'color');
+    assert.equal(TO.paramControl(walk, 'time'), 'time');
+    assert.ok(TO.touchSpots(walk, TO.paramControl(walk, 'pingpong')).includes('glass:out'));
+    assert.ok(TO.touchSpots(walk, TO.paramControl(walk, 'playing')).includes('play'));
+    assert.equal(TO.TOUCH_HOLD_MS, 2000);
+  });
+  it('wired: every key, the lane, its − / + and every value change report the touch; the card is placed without them (never moves)', () => {
+    assert.match(code('src/screens/lab/rack/DockButton.tsx'), /noteWalkUse\(anchorId\);/);
+    const rack = code('src/screens/lab/rack/RackUnit.tsx');
+    assert.match(rack, /reportRackDrag\(on\);\s*if \(on\) noteWalkUse\(`lane:\$\{boundAnchor \?\? ''\}`\);/);
+    assert.match(rack, /noteWalkUse\(`lane:\$\{param\.anchor \?\? param\.id\}`\);/);
+    const host = code('src/features/lab/walkthrough/WalkthroughHost.tsx');
+    assert.match(host, /if \(name\) lightTouch\(\[name\]\);/);
+    assert.match(host, /if \(changed\.length\) lightTouch\(changed\.map\(\(k\) => paramControl\(walk, k\)\)\);/);
+    assert.match(host, /const placeLit = L \? L\.lit\.filter\(\(l\) => !l\.touch\) : \[\];/);
+    assert.doesNotMatch(host.slice(host.indexOf('const placeLit')), /L\.lit\.filter\(\(l\) => l\.hard\)/, 'placement never reads touch spots');
+  });
+  it('a value a step needs kept lights its control while its hint shows (step 4: TIME slider + readout)', () => {
+    const host = code('src/features/lab/walkthrough/WalkthroughHost.tsx');
+    assert.match(host, /const keep = keepKey \? keepKey\.split\('\|'\)\.flatMap\(\(n\) => touchSpots\(walk, n\)\) : \[\];/);
+  });
+});

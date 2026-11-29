@@ -147,7 +147,7 @@ export function DockButton({
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const handlePress = useCallback(() => {
     if (hapticsEnabled()) void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
-    noteWalkUse();
+    noteWalkUse(anchorId);
     if (isAction) {
       setFired(true);
       if (timer.current) clearTimeout(timer.current);
