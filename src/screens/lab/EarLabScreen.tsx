@@ -59,6 +59,8 @@ import { useRequiredLabMarks, type RequiredMarks } from '../../features/lab/requ
 // The walkthrough engine's anchor (a plain registering View; owned by the
 // walkthrough session, imported only).
 import { WalkAnchor } from '../../features/lab/walkthrough/WalkAnchor';
+import { SpotTipHost } from '../../features/lab/walkthrough/SpotTipHost';
+import { LAB_MENU_SWITCH_TIP } from '../../features/lab/walkthrough/spotTip';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'EarLab'>;
 
@@ -397,6 +399,8 @@ export function EarLabScreen({ navigation, route }: Props) {
             three-button bar the last card (Speech) ended under the bar. */}
         <View style={{ height: insets.bottom }} />
       </ScrollView>
+      {/* The switch's walkthrough tip (owner 2026-11-29): last child, over the whole screen. */}
+      {section ? <SpotTipHost tip={LAB_MENU_SWITCH_TIP} /> : null}
     </View>
   );
 }
