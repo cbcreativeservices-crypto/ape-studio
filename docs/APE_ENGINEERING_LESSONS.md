@@ -1036,3 +1036,13 @@ process is running.
 - **"Ship all on" answered a question about switches, not the publish word.** A button answer is the answer to the question on the button; the BUILD RULE still needs the owner's own words to publish.
 - **The browser pane drops its tabs often.** Before a batch, list the tabs; make new ones when the old ids are gone; reload a blank tab while it is in front. A reload during a full gate can take a minute.
 
+## 2026-11-28: 1.0.1 test builds, iPhone Bluetooth, store builds and submission, Privacy 3.5
+
+- **`.playAndRecord` never reaches Bluetooth headphones without `.allowBluetoothA2DP`.** Every iPhone build up to 39 kept the lab engine on the speaker. Test lab audio on headphones on BOTH platforms before any store build.
+- **A new iOS capability (Declared Age Range) needs new provisioning profiles.** A non-interactive build fails signing; run one interactive `eas build` in the owner's terminal tab so the owner signs in to Apple and EAS makes the profile. The same goes for the ad-hoc (preview) profile.
+- **`eas submit` for iOS needs `ascAppId` when non-interactive.** Put it in eas.json (6813607582) before the next build.
+- **No Google service-account key on EAS means Android goes up by hand.** Save the AAB to Downloads, dated.
+- **A test APK will not install over the Play copy** (different signing key). Uninstall the Play copy first, with the owner's OK.
+- **"It sounds mono" can be the settings, not the code.** Ping-pong at 500 ms on a 120 BPM click puts both sides on the beat. Check the numbers before touching the engine.
+- **A text change can trip a pin elsewhere.** Hint wording was pinned in two tests and a native option in a third; the full gate found all three.
+- **EAS build logs are brotli-compressed.** Read them with node `zlib.brotliDecompressSync`.

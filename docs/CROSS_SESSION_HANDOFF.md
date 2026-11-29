@@ -728,6 +728,12 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-11-28 14:50 · ccode · eef97872
+changed: Effects labs: picking CLICK hands the fader to its TEMPO at once (owner 2026-11-28)
+affects other side: nothing (app only; unpublished — goes out after the 1.0.1 review)
+needs: nothing
+
+
 ### 2026-11-28 11:44 · ccode · 78174e30
 changed: Delay lab ping-pong hint: TIME 250 ms, FDBK 75%, MIX 100% WET so the bounce is heard (owner 2026-11-28). Test build 24 (Android, preview) PASSED on the Pixel: no AD_ID, Play age check answers, Signal Chain LOW CUT→GATE, Bluetooth picture in time (owner). iOS test build 9d53201f failed signing (stale ad-hoc profile); owner re-runs it with Apple login.
 affects other side: nothing (app text only; unpublished)
@@ -741,8 +747,8 @@ needs: nothing [MD:D52].
 
 ### 2026-11-28 09:43 · ccode · a36fc6a3
 changed: docs: must-do D90 — spring 2027 build list (real MIDI keyboard, network-device discovery, Xcode 27/scene support, effects drift fix); 1.0.1 gets the significant-change tool + sdk-57 image (owner 2026-11-28) [MD:D90]
-affects other side: <FILL — what A (backend) must re-read or adjust, or "nothing">
-needs: <FILL — what you need from A, or "nothing">
+affects other side: Comp A: Privacy Policy 3.5 is LIVE (effective November 28, 2026); store listings and App Privacy can quote 3.5.
+needs: nothing
 
 
 ### 2026-11-28 08:50 · ccode · be278fba
