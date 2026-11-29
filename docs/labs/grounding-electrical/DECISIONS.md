@@ -1,0 +1,35 @@
+# Grounding & Electrical Fundamentals Lab — Owner decision log
+
+Spec: `C:\Users\profe\Downloads\Grounding_Electrical_Lab_Claude_Handoff.md` (2026-11-28).
+Plan: `C:\Users\profe\Downloads\2026-11-29_GROUNDING_ELECTRICAL_LAB_PLAN.md` (Phase 0, 2026-11-29).
+Must-do row: D89 (split 2026-11-29 into three labs; this is the first).
+
+## 2026-11-29 — Owner: "Accept all your HOLD suggestions as written."
+
+| # | Decision | Ruling |
+|---|---|---|
+| D1 | Placement | New 4th Audio Fundamentals category "Electrical", after Signal. The Pro Audio Safety lab joins it later. |
+| D2 | Access | Free for everyone (D74: first lab of each Fundamentals category is free). Guests may practise; saved progress and credit need an account (D57). |
+| D3 | Activation | Server `labs` row (`af_grounding_electrical`, area `audio_fundamentals`) added the same day as the production OTA, after BOTH 1.0.1 store approvals. Preview channel only before that (MIKING_PUBLIC-style switch). |
+| D4 | Existing learners | Audio Fundamentals credit holders keep it (server promote-only, migration 2026092203). Learners without it need this lab too. No notice beyond the list (optional one-time Dashboard line). |
+| D5 | Capstone pass mark | At least 12 of 15 AND all 9 critical correct on the same attempt; unlimited retakes; no timer; no wait. Never called a "quiz". |
+| D6 | Standards names | No standard/authority names (AES48, AES54, NEC, OSHA) in learner text. Connector family names (NEMA 5-15, IEC C13/C14) allowed. Sources stay in SOURCES.md. |
+| D7 | Regions | US first (120 V / 60 Hz, American English) with the 230 V / 50 Hz example beside it; 50/60 Hz key in Lesson 10. |
+| D8 | Breaker calculator | Separate small fix to `safeLoad` (src/screens/lab/calc/workspaces/powerElec.ts): the 80% figure becomes a "continuous-load limit (US 80% figure)" with an exceptions/local-rules caveat, never "safe". The lab links to it only after that fix. |
+| D9 | Electrical reviewer | A qualified electrical reviewer approves safety statements, drawings and emergency text before release. **OPEN: owner to name the reviewer.** |
+| D10 | People in scenes | No person drawn touching equipment; no new hands (hands parked 2026-11-26). Text card + equipment; any person stands clear, existing figures only. |
+| D11 | Sounds | Made in the app (fixed seed, 48 kHz); no recordings, no bucket upload. |
+| D12 | Name and key | Title "Grounding & Electrical Fundamentals"; key `af_grounding_electrical` (permanent); deep link `labs/grounding-electrical`. |
+| D13 | Capstone variety | Fixed scenarios in v1, no shuffling. |
+| D14 | Later safety corrections | Earned credit stays; new attempts use the corrected item; logged in CORRECTIONS_LOG.md. |
+| D15 | Tile picture | Plain glass tile until the owner supplies an image. |
+
+## 2026-11-29 — Owner: "Yes, start Phase 1."
+
+Phase 1 = this log + the read-only server check (Comp A brief:
+`C:\Users\profe\Downloads\2026-11-29_FOR_COMP_A_GROUNDING_LAB_SERVER_CHECK.zip`). Phase 2 (lesson text) starts after the
+server check returns and on the owner's go.
+
+## Server check results
+
+_Pending Comp A's return._

@@ -728,6 +728,12 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-11-28 18:48 · ccode · 517b00bb
+changed: docs: 1.0.1 submitted times (iOS 5:23 PM PT, Play ~6:19 PM PT, release same day); store listings in the stores (approved 2026-11-27 text, 42 career families) (Comp A 2026-11-28)
+affects other side: Comp A: your 2026-11-28 evening note (1)–(7) is recorded: must-do "1.0.1 submitted" row, E10–E12, D85; STORE_LISTING_SOURCE_OF_TRUTH §4–§6 marked in the stores (approved 2026-11-27 text, 42 career families).
+needs: nothing
+
+
 ### 2026-11-28 14:50 · ccode · eef97872
 changed: Effects labs: picking CLICK hands the fader to its TEMPO at once (owner 2026-11-28)
 affects other side: nothing (app only; unpublished — goes out after the 1.0.1 review)
