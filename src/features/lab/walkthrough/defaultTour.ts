@@ -28,9 +28,11 @@ export const DEFAULT_TOUR: readonly TourCard[] = [
 ];
 
 /** One control's own Tour card: `control` is the key / lane / ▶ it
- *  introduces; `watch` the readout and the part of the display that change. */
-export function controlCard(id: string, control: AnchorId, title: string, line: string, watch: AnchorId[]): TourCard {
-  return { id, anchor: [control, ...watch], title, line, introduces: [control] };
+ *  introduces; `watch` the readout and the part of the display that change;
+ *  `tap` what its line tells the student to tap or slide (tapTargets.ts),
+ *  written out by the lab, never guessed from the words. */
+export function controlCard(id: string, control: AnchorId, title: string, line: string, watch: AnchorId[], tap?: AnchorId[]): TourCard {
+  return { id, anchor: [control, ...watch], title, line, introduces: [control], ...(tap ? { tapTargets: tap } : null) };
 }
 
 /** The shared Tour with a lab's own lines and `introduces` lists. */

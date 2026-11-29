@@ -29,7 +29,8 @@
  *     step, EXPLAIN THIS SCREEN); the big button on the page does the first.
  */
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from 'react';
-import { AccessibilityInfo, Animated, Easing, Platform, Pressable, ScrollView, StyleSheet, Text, View, findNodeHandle } from 'react-native';
+import { AccessibilityInfo, Platform, Pressable, ScrollView, StyleSheet, Text, View, findNodeHandle } from 'react-native';
+import Animated from 'react-native-reanimated';
 import { useIsFocused } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { colors, fonts } from '../../../theme/tokens';
@@ -52,6 +53,8 @@ import { useScreenGuideTakeover, type ScreenGuideTakeoverHandlers } from '../scr
 import { SCREEN_INTRO_TEXT, SCREEN_INTRO_WALK_NOTE } from '../screenGuide/types';
 import { leafHolds, ruleLeaves, ruleParams, ruleShowable, showMePlan } from './evaluate';
 import { paramControl, touchSpots, TOUCH_HOLD_MS } from './touch';
+import { pulseTargets, tapTargetDone, usedName, viewTapTargets, type TapContext } from './tapTargets';
+import { ATTENTION_PULSE_MS, usePulseStyle } from '../attentionPulse';
 import { createWalkRunner, walkItems, type WalkRunner, type WalkView } from './flow';
 import { CARD_GAP, CARD_MIN_H, clipRect, dimPanes, glassRect, overlaps, padRect, placeCard, type CardSlot, type Rect } from './layout';
 import { GuideMeMenu } from './GuideMeKey';
@@ -77,6 +80,8 @@ const NOTICE_KEEP_CHANGE_MS = 3000;
 const SHOW_GAP_MS = 750;
 const SHOW_GLIDE_MS = 480;
 const SHOW_GLIDE_STEPS = 8;
+/** The tap pulse's ring sits just outside the lit spot's outline. */
+const TAP_PAD = 7;
 
 /** The card's words that are the engine's own (not the lab's steps). */
 export const WALK_TEXT = {
@@ -117,7 +122,7 @@ type Resolved = { key: string; region: GuideRegionKey; box?: { x: number; y: num
  *  while it drives <name>, else the <name> key (tap it first). */
 export function resolveAnchor(a: AnchorId, lane: string | null, glass: Record<string, Resolved['box']> | undefined): Resolved | null {
   if (a === 'display' || a === 'readouts') return { key: a, region: a, hard: false };
-  if (a === 'dock' || a === 'lane' || a === 'tray' || a === 'play') return { key: a, region: a, hard: true };
+  if (a === 'dock' || a === 'lane' || a === 'tray' || a === 'play' || a === 'guideMe' || a === 'info') return { key: a, region: a, hard: true };
   const i = a.indexOf(':');
   // A free-form dotted spot on a scene page (WalkAnchor id="ge.08.scenario").
   if (i < 0) return a.includes('.') ? { key: a, region: a as GuideRegionKey, hard: false } : null;
@@ -150,16 +155,44 @@ export function viewAnchors(v: WalkView): AnchorId[] {
 }
 
 type Lit = { rect: Rect; hard: boolean; key: string; touch?: boolean };
-type Layout = { W: number; H: number; tabsBottom: number; lit: Lit[]; displayMissing: boolean; coveredBy: string | null; avoid: Rect | null };
+/** `taps`: where each of the card's tap targets is on screen right now. */
+type Layout = { W: number; H: number; tabsBottom: number; lit: Lit[]; taps: Lit[]; displayMissing: boolean; coveredBy: string | null; avoid: Rect | null };
+
+function sameLits(a: Lit[], b: Lit[]): boolean {
+  if (a.length !== b.length) return false;
+  return a.every((l, i) => {
+    const m = b[i];
+    return l.key === m.key && !!l.touch === !!m.touch && Math.abs(l.rect.x - m.rect.x) < 1 && Math.abs(l.rect.y - m.rect.y) < 1 && Math.abs(l.rect.w - m.rect.w) < 1 && Math.abs(l.rect.h - m.rect.h) < 1;
+  });
+}
 
 function sameLayout(a: Layout | null, b: Layout): boolean {
   if (!a) return false;
-  if (a.W !== b.W || a.H !== b.H || a.tabsBottom !== b.tabsBottom || a.displayMissing !== b.displayMissing || a.coveredBy !== b.coveredBy || a.lit.length !== b.lit.length) return false;
+  if (a.W !== b.W || a.H !== b.H || a.tabsBottom !== b.tabsBottom || a.displayMissing !== b.displayMissing || a.coveredBy !== b.coveredBy) return false;
   if (JSON.stringify(a.avoid) !== JSON.stringify(b.avoid)) return false;
-  return a.lit.every((l, i) => {
-    const m = b.lit[i];
-    return l.key === m.key && !!l.touch === !!m.touch && Math.abs(l.rect.x - m.rect.x) < 1 && Math.abs(l.rect.y - m.rect.y) < 1 && Math.abs(l.rect.w - m.rect.w) < 1 && Math.abs(l.rect.h - m.rect.h) < 1;
-  });
+  return sameLits(a.lit, b.lit) && sameLits(a.taps, b.taps);
+}
+
+/** Where a card's tap targets are now: each one on screen (clipped to the
+ *  root; a spot in the reading well only where the well shows it). */
+async function measureTaps(targets: readonly AnchorId[], lane: string | null, glass: Record<string, Resolved['box']> | undefined, root: Rect, wellR: Rect | null): Promise<Lit[]> {
+  const out: Lit[] = [];
+  for (const a of targets) {
+    const r = resolveAnchor(a, lane, glass);
+    if (!r) continue;
+    const w = await measureGuideRegion(r.region);
+    if (!w) continue;
+    let m: Rect | null = { x: w.x - root.x, y: w.y - root.y, w: w.w, h: w.h };
+    if (r.box) m = glassRect(m, r.box);
+    if ((r.region === 'guideMe' || r.region.startsWith('well:')) && wellR) {
+      const y0 = Math.max(m.y, wellR.y);
+      const y1 = Math.min(m.y + m.h, wellR.y + wellR.h);
+      m = y1 - y0 >= 4 ? { x: m.x, y: y0, w: m.w, h: y1 - y0 } : null;
+    }
+    const c = m ? clipRect(m, root.w, root.h) : null;
+    if (c) out.push({ rect: padRect(c, TAP_PAD), hard: true, key: a });
+  }
+  return out;
 }
 
 /** The rule's params the page says cannot be used now (▶ on the web). */
@@ -346,14 +379,26 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
     },
     [],
   );
+  // The controls used since this card came up: a tap target nothing in the
+  // step's rule speaks about stops pulsing once used (tapTargets.ts).
+  const [used, setUsed] = useState<ReadonlySet<string>>(() => new Set());
+  const noteUsed = useCallback((names: readonly string[]) => {
+    setUsed((prev) => {
+      const add = names.map(usedName).filter((n) => !prev.has(n));
+      return add.length ? new Set([...prev, ...add]) : prev;
+    });
+  }, []);
   useEffect(
     () =>
       onWalkUse((name) => {
         poke();
-        if (name) lightTouch([name]);
+        if (name) {
+          lightTouch([name]);
+          noteUsed([name]);
+        }
         if (Date.now() - flipAtRef.current >= NOTICE_KEEP_USE_MS && runnerRef.current?.dropNotice()) bump();
       }),
-    [poke, bump, lightTouch],
+    [poke, bump, lightTouch, noteUsed],
   );
   const prevStateRef = useRef(state);
   const [doneFlash, setDoneFlash] = useState(0);
@@ -363,7 +408,11 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
     prevStateRef.current = state;
     if (before !== state && runnerRef.current) {
       const changed = Object.keys({ ...before, ...state }).filter((k) => !Object.is(before[k], state[k]));
-      if (changed.length) lightTouch(changed.map((k) => paramControl(walk, k)));
+      if (changed.length) {
+        const names = changed.map((k) => paramControl(walk, k));
+        lightTouch(names);
+        noteUsed(names);
+      }
     }
     const r = runnerRef.current;
     if (!r) return;
@@ -375,12 +424,13 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
     } else if (Date.now() - flipAtRef.current >= NOTICE_KEEP_CHANGE_MS && r.dropNotice()) {
       bump();
     }
-  }, [state, poke, bump, lightTouch, walk]);
+  }, [state, poke, bump, lightTouch, noteUsed, walk]);
 
   // H9: idle on a DO step → "Skip this step ›" (+ "Show me").
   useEffect(() => {
     setIdle(false);
     lastActRef.current = Date.now();
+    setUsed(new Set());
   }, [at, view?.kind]);
   const isDo = view?.kind === 'do';
   useEffect(() => {
@@ -424,6 +474,10 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
   const trayOpen = useRackTray();
   const shown = running && focused && !full && !menu;
   const anchors = useMemo(() => (view ? viewAnchors(view) : []), [view]);
+  // What this card's words tell the student to tap, in order (tapTargets.ts).
+  const tapKey = view ? viewTapTargets(walk, view).join('|') : '';
+  const tapList = useMemo(() => (tapKey ? (tapKey.split('|') as AnchorId[]) : []), [tapKey]);
+  const [turn, setTurn] = useState(0);
   // A value a step needs kept (its hint is showing): its control and readout
   // are lit with the card, so the student can put it back.
   const keepNames =
@@ -525,6 +579,7 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
       }
       lit.push({ rect: padRect(rect), hard: r.hard, key: r.key, ...(r.touch ? { touch: true } : null) });
     }
+    const taps = tapList.length ? await measureTaps(tapList, lane, walk.glass, root, wellR) : [];
     if (!alive.current) return;
     const tabsR = rel(tabs);
     // A tray the student opened is in use: the card never sits on it, lit or not.
@@ -532,12 +587,12 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
     const toggleR = displayMissing ? rel(toggleM) : null;
     const tp = toggleR ? padRect(toggleR) : trayR && !lit.some((l) => l.key === 'tray') ? padRect(trayR) : null;
     const avoid = tp ? { x: Math.round(tp.x), y: Math.round(tp.y), w: Math.round(tp.w), h: Math.round(tp.h) } : null;
-    const next: Layout = { W: root.w, H: root.h, tabsBottom: tabsR ? tabsR.y + tabsR.h : 0, lit, displayMissing, coveredBy, avoid };
+    const next: Layout = { W: root.w, H: root.h, tabsBottom: tabsR ? tabsR.y + tabsR.h : 0, lit, taps, displayMissing, coveredBy, avoid };
     if (!sameLayout(layoutRef.current, next)) {
       layoutRef.current = next;
       setLayout(next);
     }
-  }, [resolved, trayOpen]);
+  }, [resolved, trayOpen, tapList, lane, walk.glass]);
   useEffect(() => {
     if (!shown) return undefined;
     const soon = runSoon(() => void measure());
@@ -588,22 +643,19 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
   );
   useEffect(() => clearShow, []);
 
-  // ── the outline's gentle pulse, only when decorative motion is allowed ──
-  const pulse = useRef(new Animated.Value(1)).current;
+  // ── TAP TARGETS (owner 2026-11-29, tapTargets.ts) ──
+  // The lit spots hold a steady outline; the ONE control the card's words say
+  // to tap next pulses with the house attention pulse (TapPulse below), which
+  // rides useDecorativeMotion: reduced motion or Low-Light = a steady bright
+  // outline. The turn counter only runs on a card the student reads, where
+  // the targets not yet used take turns.
+  const turnsOn = motion && shown && !!view && tapList.length > 1 && !(view.kind === 'do' && view.step.done);
   useEffect(() => {
-    if (!motion || !shown) {
-      pulse.setValue(1);
-      return undefined;
-    }
-    const loop = Animated.loop(
-      Animated.sequence([
-        Animated.timing(pulse, { toValue: 0.45, duration: 900, easing: Easing.inOut(Easing.quad), useNativeDriver: true }),
-        Animated.timing(pulse, { toValue: 1, duration: 900, easing: Easing.inOut(Easing.quad), useNativeDriver: true }),
-      ]),
-    );
-    loop.start();
-    return () => loop.stop();
-  }, [motion, shown, pulse]);
+    setTurn(0);
+    if (!turnsOn) return undefined;
+    const t = setInterval(() => setTurn((n) => n + 1), ATTENTION_PULSE_MS);
+    return () => clearInterval(t);
+  }, [turnsOn, at]);
 
   // Screen-reader focus moves to each new card (plan 4.8).
   const cardRef = useRef<View>(null);
@@ -644,12 +696,17 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
   const L = layout;
   const step = view.kind === 'do' || view.kind === 'listen' ? view.step : null;
   const stepBlocked = view.kind === 'do' ? blockedReason(view.step.done, blocked) : null;
+  // "Tap TIME first…" only while the step still needs TIME moved: never
+  // beside a pulse on another key once TIME already reads right.
+  const laneSet = (n: string) =>
+    view.kind === 'do' &&
+    tapTargetDone(`lane:${n}`, { walk, rule: view.step.done, keep: (view.step.keep ?? []).map((k) => k.rule), state, used: new Set(), tray: null });
   const laneHint =
     view.kind === 'do'
       ? list(view.step.anchor)
           .filter((a) => a.startsWith('lane:'))
           .map((a) => a.slice(5))
-          .find((n) => n !== lane)
+          .find((n) => n !== lane && !laneSet(n))
       : undefined;
   const label = (n: string) => walk.labels?.[n] ?? n.toUpperCase();
   // Values this step needs to stay put (its DO says they are already there).
@@ -675,9 +732,7 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
         ? list(view.step.noticeAnchor ?? view.step.anchor)
         : [],
   );
-  const holes = L ? L.lit.map((l) => l.rect) : [];
   const dimmed = view.kind !== 'free';
-  const panes = L && dimmed && !lowLight ? dimPanes(holes, L.W, L.H) : [];
   // TOUCH LIGHTS never move the card: it is placed from the card's own spots.
   const placeLit = L ? L.lit.filter((l) => !l.touch) : [];
   const slot: CardSlot | null = L
@@ -702,6 +757,36 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
           compactOk,
         })
     : null;
+
+  // TAP TARGETS: what pulses now (tapTargets.ts). Never under the card, never
+  // part of its placement (the pulse moves nothing); lit through the dim.
+  const cardBox: Rect | null =
+    L && slot && cardH > 0 ? { x: 0, y: slot.top != null ? slot.top : L.H - (slot.bottom ?? 0) - cardH, w: L.W, h: cardH } : null;
+  const tapCtx: TapContext = {
+    walk,
+    rule: view.kind === 'do' ? view.step.done : undefined,
+    keep: view.kind === 'do' ? (view.step.keep ?? []).map((k) => k.rule) : undefined,
+    state,
+    used,
+    tray: trayOpen,
+    blocked,
+  };
+  const tapNow = L
+    ? pulseTargets(
+        tapList,
+        tapCtx,
+        (a) => {
+          const t = L.taps.find((x) => x.key === a);
+          return !!t && !(cardBox && overlaps(t.rect, cardBox));
+        },
+        turn,
+        !motion,
+      )
+        .map((a) => L.taps.find((x) => x.key === a))
+        .filter((t): t is Lit => t != null)
+    : [];
+  const holes = L ? [...L.lit.map((l) => l.rect), ...tapNow.map((t) => t.rect)] : [];
+  const panes = L && dimmed && !lowLight ? dimPanes(holes, L.W, L.H) : [];
 
   const next = () => {
     runnerRef.current?.next();
@@ -747,13 +832,16 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
         ))}
         {dimmed && L
           ? L.lit.map((l) => (
-              <Animated.View
+              <View
                 key={l.key}
                 pointerEvents="none"
-                style={[styles.spot, lowLight && styles.spotLow, { left: l.rect.x, top: l.rect.y, width: l.rect.w, height: l.rect.h, opacity: pulse }]}
+                style={[styles.spot, lowLight && styles.spotLow, { left: l.rect.x, top: l.rect.y, width: l.rect.w, height: l.rect.h }]}
               />
             ))
           : null}
+        {tapNow.map((t) => (
+          <TapPulse key={t.key} rect={t.rect} lowLight={lowLight} />
+        ))}
         {slot ? (
           <View
             pointerEvents="box-none"
@@ -765,6 +853,26 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
       </View>
       {menuNode}
     </>
+  );
+}
+
+// ───────────────────────────────────────────────────────── the tap pulse ──
+
+/**
+ * The ring round the control to tap next (owner 2026-11-29, tapTargets.ts):
+ * the HOUSE attention pulse (attentionPulse.tsx usePulseStyle — Reanimated,
+ * brighter / dimmer over ATTENTION_PULSE_MS, the same breath as every slider
+ * thumb). It rides useDecorativeMotion inside usePulseStyle: reduced motion or
+ * Low-Light holds it at full brightness, a steady bright outline. It takes no
+ * touch and moves nothing.
+ */
+function TapPulse({ rect, lowLight }: { rect: Rect; lowLight: boolean }) {
+  const pulse = usePulseStyle(true);
+  return (
+    <Animated.View
+      pointerEvents="none"
+      style={[styles.tap, lowLight && styles.tapLow, { left: rect.x, top: rect.y, width: rect.w, height: rect.h }, pulse]}
+    />
   );
 }
 
@@ -861,20 +969,80 @@ export function WalkOpener({ binding, session, onGoExplore }: { binding: WalkBin
   const rootRef = useRef<View>(null);
   const [top, setTop] = useState<number | null>(null);
   const [rootH, setRootH] = useState(0);
+  const [rootW, setRootW] = useState(0);
   // Layout only (not a press): where the card sits under the tab row.
   const placeOpener = useCallback(() => {
     void Promise.all([measureView(rootRef), measureGuideRegion('tabs')]).then(([root, tabs]) => {
       if (!root) return;
       setRootH(root.h);
+      setRootW(root.w);
       setTop(tabs ? tabs.y + tabs.h - root.y + CARD_GAP : insets.top + CARD_GAP);
     });
   }, [insets.top]);
+  // TAP TARGETS (tapTargets.ts): the card's GUIDE ME line names the header ⓘ
+  // (and the big button, which lives on EXPLORE): the ones on screen pulse
+  // with the house pulse, taking turns; motion off = steady outlines together.
+  const motion = useDecorativeMotion();
+  const lowLight = useLowLight();
+  const introTaps = walk.introTapTargets ?? [];
+  const tapKey = introTaps.join('|');
+  const [taps, setTaps] = useState<Lit[]>([]);
+  const [turn, setTurn] = useState(0);
+  useEffect(() => {
+    if (!shown || !tapKey) return undefined;
+    const targets = tapKey.split('|') as AnchorId[];
+    const look = () =>
+      void measureView(rootRef).then(async (root) => {
+        if (!root) return;
+        const t = await measureTaps(targets, null, undefined, root, null);
+        setTaps((prev) => (sameLits(prev, t) ? prev : t));
+      });
+    const soon = runSoon(look);
+    const iv = setInterval(look, REMEASURE_MS);
+    return () => {
+      soon.cancel();
+      clearInterval(iv);
+    };
+  }, [shown, tapKey]);
+  const turnsOn = motion && !!shown && taps.length > 1;
+  useEffect(() => {
+    setTurn(0);
+    if (!turnsOn) return undefined;
+    const t = setInterval(() => setTurn((n) => n + 1), ATTENTION_PULSE_MS);
+    return () => clearInterval(t);
+  }, [turnsOn]);
+  const [openerH, setOpenerH] = useState(0);
   const cardRef = useRef<View>(null);
   if (!shown) return null;
+  const openerBox: Rect | null = top != null && openerH > 0 ? { x: 0, y: top, w: rootW, h: openerH } : null;
+  const tapNow = pulseTargets(
+    introTaps,
+    { walk, state: binding.state, used: new Set(), tray: null },
+    (a) => {
+      const t = taps.find((x) => x.key === a);
+      return !!t && !(openerBox && overlaps(t.rect, openerBox));
+    },
+    turn,
+    !motion,
+  )
+    .map((a) => taps.find((x) => x.key === a))
+    .filter((t): t is Lit => t != null);
   return (
     <View ref={rootRef} collapsable={false} style={styles.overlay} pointerEvents="box-none" onLayout={placeOpener}>
-      {/* The whole page dims; the dim takes no touch (tabs, header live). */}
-      <View pointerEvents="none" style={[styles.pane, StyleSheet.absoluteFill]} />
+      {/* The whole page dims, but for a tap target the card names; the dim
+          takes no touch (tabs, header live). */}
+      {tapNow.length && rootW > 0 && rootH > 0 ? (
+        dimPanes(
+          tapNow.map((t) => t.rect),
+          rootW,
+          rootH,
+        ).map((p, i) => <View key={i} pointerEvents="none" style={[styles.pane, { left: p.x, top: p.y, width: p.w, height: p.h }]} />)
+      ) : (
+        <View pointerEvents="none" style={[styles.pane, StyleSheet.absoluteFill]} />
+      )}
+      {tapNow.map((t) => (
+        <TapPulse key={t.key} rect={t.rect} lowLight={lowLight} />
+      ))}
       {top != null ? (
         <View pointerEvents="box-none" style={[styles.cardSlot, { top }]}>
           <WalkCard
@@ -895,7 +1063,7 @@ export function WalkOpener({ binding, session, onGoExplore }: { binding: WalkBin
             onSkip={skip}
             onDone={() => {}}
             maxHeight={rootH > 0 ? Math.max(CARD_MIN_H, rootH - top - insets.bottom - CARD_GAP) : undefined}
-            onHeight={() => {}}
+            onHeight={setOpenerH}
             primaryLabel={WALK_TEXT.startOnExplore}
           />
         </View>
@@ -1177,6 +1345,9 @@ const styles = StyleSheet.create({
   pane: { position: 'absolute', backgroundColor: DIM },
   spot: { position: 'absolute', borderWidth: 1.5, borderColor: 'rgba(255,198,77,.9)', borderRadius: 10 },
   spotLow: { borderWidth: 2 },
+  tap: { position: 'absolute', borderWidth: 3, borderColor: colors.amber, borderRadius: 12, backgroundColor: 'rgba(255,198,77,.14)' },
+  // Low-Light: the outline only (no tint over the control), still bright.
+  tapLow: { backgroundColor: 'transparent' },
   cardSlot: { position: 'absolute', left: CARD_GAP, right: CARD_GAP, alignItems: 'center' },
   card: {
     width: '100%',

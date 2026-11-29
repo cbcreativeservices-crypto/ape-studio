@@ -12,10 +12,12 @@
  *   GuideMeButton — the large, spelled-out button on the page itself, so it
  *                   is easy to find: "▶ GUIDE ME STEP BY STEP".
  */
+import { useRef } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { colors, fonts } from '../../../theme/tokens';
 import { useBackWhileFocused } from '../../../lib/useBackWhileFocused';
 import { SCREEN_GUIDE_KEY_LABEL } from '../screenGuide/types';
+import { useGuideRegion } from '../screenGuide/guideRegions';
 import { walkItemLabel, type WalkItem } from './flow';
 import { requestWalkStart } from './walkFocus';
 
@@ -94,8 +96,12 @@ export function GuideMeMenu({
 /** The large button at the top of the page (H2). It only asks the page's
  *  walk host to start; with no host it does nothing. */
 export function GuideMeButton({ walkId }: { walkId: string }) {
+  // A tap target (tapTargets.ts): the intro card's GUIDE ME line names it.
+  const ref = useRef<View>(null);
+  useGuideRegion('guideMe', ref);
   return (
     <Pressable
+      ref={ref}
       onPress={() => requestWalkStart(walkId)}
       style={({ pressed }) => [styles.big, pressed && styles.bigPressed]}
       accessibilityRole="button"

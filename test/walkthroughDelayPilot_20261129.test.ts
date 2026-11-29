@@ -436,7 +436,10 @@ describe('5. house rules in the source', () => {
   });
   it('the pulse rides useDecorativeMotion; Low-Light draws outlines, not more black', () => {
     assert.match(host, /const motion = useDecorativeMotion\(\);/);
-    assert.match(host, /if \(!motion \|\| !shown\) \{\s*pulse\.setValue\(1\);/);
+    // ONE pulse: the house attention pulse on the tap target (section 13);
+    // the lit spots hold a steady outline.
+    assert.match(host, /const pulse = usePulseStyle\(true\);/);
+    assert.doesNotMatch(host, /Animated\.loop\(|withRepeat\(|new Animated\.Value/);
     assert.match(host, /const panes = L && dimmed && !lowLight \? dimPanes\(holes, L\.W, L\.H\) : \[\];/);
   });
   it('dim is not lock: walkDim is a look only, the key still fires; the walkthrough never sets `locked`', () => {
@@ -550,13 +553,166 @@ describe('12. touch lights (owner 2026-11-29: "I was moving TIME, but did not se
     assert.match(rack, /reportRackDrag\(on\);\s*if \(on\) noteWalkUse\(`lane:\$\{boundAnchor \?\? ''\}`\);/);
     assert.match(rack, /noteWalkUse\(`lane:\$\{param\.anchor \?\? param\.id\}`\);/);
     const host = code('src/features/lab/walkthrough/WalkthroughHost.tsx');
-    assert.match(host, /if \(name\) lightTouch\(\[name\]\);/);
-    assert.match(host, /if \(changed\.length\) lightTouch\(changed\.map\(\(k\) => paramControl\(walk, k\)\)\);/);
+    assert.match(host, /if \(name\) \{\s*lightTouch\(\[name\]\);/);
+    assert.match(host, /const names = changed\.map\(\(k\) => paramControl\(walk, k\)\);\s*lightTouch\(names\);/);
     assert.match(host, /const placeLit = L \? L\.lit\.filter\(\(l\) => !l\.touch\) : \[\];/);
     assert.doesNotMatch(host.slice(host.indexOf('const placeLit')), /L\.lit\.filter\(\(l\) => l\.hard\)/, 'placement never reads touch spots');
   });
   it('a value a step needs kept lights its control while its hint shows (step 4: TIME slider + readout)', () => {
     const host = code('src/features/lab/walkthrough/WalkthroughHost.tsx');
     assert.match(host, /const keep = keepKey \? keepKey\.split\('\|'\)\.flatMap\(\(n\) => touchSpots\(walk, n\)\) : \[\];/);
+  });
+});
+
+describe('13. tap targets pulse (owner 2026-11-29: "at every stage where it says tap the button make that button pulse")', async () => {
+  const TT = await import('../src/features/lab/walkthrough/tapTargets.ts');
+  const AD = await import('../src/features/lab/walkthrough/adapt.ts');
+  const ST = await import('../src/features/lab/screenGuide/types.ts');
+  const walk = DELAY_WALK;
+  const step = (id: string) => walk.steps.find((s) => s.id === id)!;
+  /** Every anchor a tap target may name: the page's anchors, the choices of
+   *  each options tray (DockTray registers `chip:<anchor>`), the big GUIDE ME
+   *  button and the header ⓘ — each checked against its registration. */
+  function tapAnchors(): Set<string> {
+    const s = validAnchors(walk);
+    const tray = code('src/screens/lab/rack/DockTray.tsx');
+    assert.match(tray, /useGuideRegion\(passThrough && param\?\.kind === 'options' \? `chip:\$\{param\.anchor \?\? param\.id\}` : null, choicesRef\);/);
+    assert.match(tray, /<View ref=\{choicesRef\} collapsable=\{false\} style=\{styles\.grid\}>/);
+    assert.match(code('src/screens/lab/rack/RackUnit.tsx'), /kind: 'options',\s*id: openParam\.id,\s*anchor: openParam\.anchor,/);
+    for (const p of PARAMS) if (!GROUPS.some((g) => g.members.includes(`P.${p.id}`))) s.add(`chip:${p.name}`);
+    s.add('chip:src');
+    assert.match(code('src/features/lab/walkthrough/GuideMeKey.tsx'), /useGuideRegion\('guideMe', ref\);[\s\S]*<Pressable\s*ref=\{ref\}/);
+    s.add('guideMe');
+    assert.match(code('src/features/lab/screenGuide/ScreenGuide.tsx'), /useGuideRegion\('info', keyRef\);[\s\S]*<Pressable\s*ref=\{keyRef\}\s*style=\{styles\.chip\}/);
+    s.add('info');
+    return s;
+  }
+  /** Every text the student reads on a card, with its tap targets. */
+  const texts = (): { id: string; text: string; taps: string[] }[] => [
+    { id: 'intro', text: `${walk.intro!.learning} ${walk.intro!.start} ${ST.SCREEN_INTRO_WALK_NOTE}`, taps: walk.introTapTargets ?? [] },
+    ...walk.tour.map((c) => ({ id: `tour.${c.id}`, text: c.line, taps: c.tapTargets ?? [] })),
+    ...walk.steps.map((s) => ({ id: s.id, text: s.do, taps: s.tapTargets ?? [] })),
+    { id: 'free', text: walk.freePlay, taps: [] },
+  ];
+
+  it('RATCHET: every card or step whose words say tap / press / open / pick / switch / slide declares a tap target', () => {
+    for (const t of texts()) if (TT.TAP_WORDS.test(t.text)) assert.ok(t.taps.length > 0, `${t.id}: "${t.text}" has no tapTargets`);
+    // The words themselves: "Long-press one for its lesson" is an aside, not a step.
+    assert.ok(TT.TAP_WORDS.test('Tap TIME') && TT.TAP_WORDS.test('then open COLOR') && TT.TAP_WORDS.test('switch REPEAT DAMPING') && TT.TAP_WORDS.test('slide TIME'));
+    assert.ok(!TT.TAP_WORDS.test('Long-press one for its lesson.'));
+  });
+  it('RATCHET: every tap target is a real registered anchor', () => {
+    const ok = tapAnchors();
+    for (const t of texts()) for (const a of t.taps) assert.ok(ok.has(a), `${t.id}: ${a} is not a registered anchor`);
+  });
+  it('filled for every Delay card and step that names a control, in the order the words name them', () => {
+    assert.deepEqual(walk.introTapTargets, ['guideMe', 'info']);
+    for (const c of walk.tour.filter((c) => c.id !== 'display' && c.id !== 'readouts')) assert.deepEqual(c.tapTargets, (c.introduces ?? []).slice(0, 1), c.id);
+    assert.deepEqual(step('delay.play').tapTargets, ['key:src', 'chip:src', 'play']);
+    assert.deepEqual(step('delay.slapback').tapTargets, ['key:fdbk', 'chip:fdbk', 'lane:time']);
+    assert.deepEqual(step('delay.quarter').tapTargets, ['key:fdbk', 'chip:fdbk', 'lane:time']);
+    assert.deepEqual(step('delay.feedback').tapTargets, ['lane:time', 'key:mix', 'chip:mix', 'key:fdbk', 'chip:fdbk']);
+    assert.deepEqual(step('delay.pingpong').tapTargets, ['lane:time', 'key:fdbk', 'chip:fdbk', 'key:mix', 'chip:mix', 'key:color', 'chip:pingpong']);
+    assert.deepEqual(step('delay.damping').tapTargets, ['key:color', 'chip:repeatdamping']);
+  });
+
+  const BASE = { playing: false, source: 'click', time: 500, fdbk: 0.25, mix: 0.5, pingpong: 0, repeatdamping: 20000 };
+  const ctxFor = (id: string, st: Record<string, unknown>, tray: string | null = null, blocked?: Record<string, string>) => {
+    const s = step(id);
+    return { walk, rule: s.done, keep: (s.keep ?? []).map((k) => k.rule), state: { ...BASE, ...st }, used: new Set<string>(), tray, blocked };
+  };
+  const all = () => true;
+  const now = (id: string, st: Record<string, unknown>, tray: string | null = null, blocked?: Record<string, string>) =>
+    TT.pulseTargets(step(id).tapTargets!, ctxFor(id, st, tray, blocked), all);
+
+  it('a DO step: one at a time, in order; each stops when done, the next starts; one already set is skipped', () => {
+    // Step 1: SOURCE, then its tray's choices, then ▶.
+    assert.deepEqual(now('delay.play', { source: 'sine' }), ['key:src']);
+    assert.deepEqual(now('delay.play', { source: 'sine' }, 'src'), ['chip:src'], 'its tray open: the pick inside it');
+    assert.deepEqual(now('delay.play', { source: 'click' }), ['play']);
+    assert.deepEqual(now('delay.play', { source: 'click' }, null, { playing: 'grayed' }), [], '▶ grayed: nothing pulses, the card says why');
+    // Step 5, end to end: TIME → FDBK → its 75% → MIX → 100% WET → COLOR → PING-PONG.
+    const id = 'delay.pingpong';
+    assert.deepEqual(now(id, {}), ['lane:time']);
+    assert.deepEqual(now(id, { time: 250 }), ['key:fdbk']);
+    assert.deepEqual(now(id, { time: 250 }, 'fdbk'), ['chip:fdbk']);
+    assert.deepEqual(now(id, { time: 250, fdbk: 0.75 }), ['key:mix']);
+    assert.deepEqual(now(id, { time: 250, fdbk: 0.75 }, 'mix'), ['chip:mix']);
+    assert.deepEqual(now(id, { time: 250, fdbk: 0.75, mix: 1 }), ['key:color'], '"open COLOR": the COLOR key');
+    assert.deepEqual(now(id, { time: 250, fdbk: 0.75, mix: 1 }, 'color'), ['chip:pingpong'], '…then the PING-PONG choice inside the open tray');
+    assert.deepEqual(now(id, { time: 250, fdbk: 0.75, mix: 1, pingpong: 1 }, 'color'), [], 'done ones stop');
+    // Step 6: COLOR, then REPEAT DAMPING.
+    assert.deepEqual(now('delay.damping', {}), ['key:color']);
+    assert.deepEqual(now('delay.damping', {}, 'color'), ['chip:repeatdamping']);
+  });
+  it('a value the step needs kept pulses first while it is off (step 4: TIME back to the top, as its hint says)', () => {
+    assert.deepEqual(now('delay.feedback', {}), ['key:fdbk'], 'TIME and MIX already right: straight to FDBK');
+    assert.deepEqual(now('delay.feedback', { time: 300 }), ['lane:time']);
+    assert.deepEqual(now('delay.feedback', { mix: 1 }), ['key:mix']);
+    assert.deepEqual(now('delay.feedback', {}, 'fdbk'), ['chip:fdbk'], 'FDBK 25% then 75%: the choices pulse until both are done');
+  });
+  it('not on screen (a shut tray, the card over it): passed over, never hunted for — the walk opens and scrolls nothing', () => {
+    const c = ctxFor('delay.pingpong', { time: 250 }, 'fdbk');
+    assert.deepEqual(TT.pulseTargets(step('delay.pingpong').tapTargets!, c, (a: string) => a !== 'chip:fdbk'), ['key:mix']);
+    assert.deepEqual(TT.pulseTargets(step('delay.pingpong').tapTargets!, c, () => false), []);
+  });
+  it('a card the student reads: a target stops once used; the rest take turns (motion) or hold together (motion off)', () => {
+    const card = walk.tour.find((c) => c.id === 'time')!;
+    const read = (used: string[]) => ({ walk, state: BASE, used: new Set(used), tray: null });
+    assert.deepEqual(TT.pulseTargets(card.tapTargets!, read([]), all), ['key:time']);
+    assert.deepEqual(TT.pulseTargets(card.tapTargets!, read([TT.usedName('time')]), all), []);
+    assert.equal(TT.usedName('lane:time'), 'time');
+    // The intro's GUIDE ME line: the big button, then the ⓘ, wherever they are.
+    const intro = walk.introTapTargets!;
+    assert.deepEqual(TT.pulseTargets(intro, read([]), all, 0), ['guideMe']);
+    assert.deepEqual(TT.pulseTargets(intro, read([]), all, 1), ['info']);
+    assert.deepEqual(TT.pulseTargets(intro, read([]), all, 2), ['guideMe']);
+    assert.deepEqual(TT.pulseTargets(intro, read([]), all, 0, true), ['guideMe', 'info'], 'reduced motion / Low-Light: steady outlines, nothing alternates');
+    assert.deepEqual(TT.pulseTargets(intro, read([]), (a: string) => a === 'info', 0), ['info'], 'on LEARN the big button is not there: the ⓘ alone');
+  });
+  it('RATCHET: no pulse without useDecorativeMotion — the ring is the house attention pulse, and nothing in walkthrough/ loops on its own', () => {
+    const ap = code('src/features/lab/attentionPulse.tsx');
+    assert.match(ap, /const allowed = useDecorativeMotion\(\);/);
+    assert.match(ap, /if \(!run \|\| !allowed\) \{\s*t\.value = 1;/, 'motion off: held bright and still');
+    const host = code('src/features/lab/walkthrough/WalkthroughHost.tsx');
+    assert.match(host, /import \{ ATTENTION_PULSE_MS, usePulseStyle \} from '\.\.\/attentionPulse';/);
+    assert.match(host, /function TapPulse\(\{ rect, lowLight \}: \{ rect: Rect; lowLight: boolean \}\) \{\s*const pulse = usePulseStyle\(true\);\s*return \(\s*<Animated\.View\s*pointerEvents="none"/);
+    assert.match(host, /import Animated from 'react-native-reanimated';/);
+    for (const f of readdirSync(join(ROOT, 'src/features/lab/walkthrough'))) {
+      const s = code(`src/features/lab/walkthrough/${f}`);
+      assert.doesNotMatch(s, /Animated\.loop\(|withRepeat\(|Animated\.timing\(|withTiming\(/, `${f}: a pulse of its own`);
+    }
+    // Turns only alternate with motion on; off, every open target holds steady.
+    assert.match(host, /const turnsOn = motion && shown/);
+    assert.match(host, /turn,\s*!motion,\s*\)/);
+  });
+  it('the pulse moves nothing: it is placed after the card, never part of its placement, and is lit through the dim', () => {
+    const host = code('src/features/lab/walkthrough/WalkthroughHost.tsx');
+    const placed = host.indexOf('const slot: CardSlot | null = L');
+    const taps = host.indexOf('const tapNow = L');
+    assert.ok(placed > 0 && taps > placed, 'the card is placed before the pulse is chosen');
+    assert.doesNotMatch(host.slice(placed, taps), /taps|tapNow/);
+    assert.match(host, /const holes = L \? \[\.\.\.L\.lit\.map\(\(l\) => l\.rect\), \.\.\.tapNow\.map\(\(t\) => t\.rect\)\] : \[\];/);
+    assert.match(host, /return !!t && !\(cardBox && overlaps\(t\.rect, cardBox\)\);/, 'never under the card');
+  });
+  it('the words agree with the pulse: "Tap TIME first…" only while TIME still needs moving', () => {
+    const host = code('src/features/lab/walkthrough/WalkthroughHost.tsx');
+    assert.match(host, /tapTargetDone\(`lane:\$\{n\}`, \{ walk, rule: view\.step\.done,/);
+    assert.match(host, /\.find\(\(n\) => n !== lane && !laneSet\(n\)\)/);
+    // Step 5 with TIME already at 250 ms: TIME is done, so no hint and no pulse on it.
+    assert.equal(TT.tapTargetDone('lane:time', ctxFor('delay.pingpong', { time: 250 })), true);
+    assert.equal(TT.tapTargetDone('lane:time', ctxFor('delay.pingpong', { time: 400 })), false);
+  });
+  it('the Grounding & Electrical scene-page format carries tapTargets too (adapt.ts)', () => {
+    const [s1, s2] = AD.fromScenePage(
+      [
+        { anchor: 'ge.08.scenario', do: 'Tap the outlet tester, then pick the reading.', notice: 'n', why: 'w', tapTargets: ['ge.08.tester', 'ge.08.reading'] },
+        { anchor: 'ge.08.scenario', do: 'Read the card.', notice: 'n', why: 'w' },
+      ],
+      'ge.08',
+    );
+    assert.deepEqual(s1.tapTargets, ['ge.08.tester', 'ge.08.reading']);
+    assert.equal(s2.tapTargets, undefined);
+    assert.equal(TT.tapName('ge.08.tester'), 'ge.08.tester');
   });
 });

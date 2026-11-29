@@ -129,6 +129,10 @@ export function DockTray({
   // Only the OPEN INLINE tray registers (`passThrough` = the inline rack's;
   // the full-screen copy may stay mounted unseen, and a walk pauses there).
   useGuideRegion(open && passThrough ? 'tray' : null, cardRef);
+  // An options tray's choices are a walkthrough spot of their own
+  // (`chip:<anchor>`, 2026-11-29 tap targets): "pick 50%" pulses them.
+  const choicesRef = useRef<View>(null);
+  useGuideRegion(passThrough && param?.kind === 'options' ? `chip:${param.anchor ?? param.id}` : null, choicesRef);
   // Latest onClose by ref: the host passes a fresh closure every render, and
   // re-registering on each one kept moving this listener to the top of the
   // BACK stack (over an open CONTENTS list registered after it).
@@ -331,7 +335,7 @@ export function DockTray({
               so the order cannot flip-flop. */}
           {overflows ? null : blurbNode}
           {param.kind === 'options' ? (
-            <View style={styles.grid}>
+            <View ref={choicesRef} collapsable={false} style={styles.grid}>
               {param.options.map((o) => (
                 <TrayChip
                   key={o.id}

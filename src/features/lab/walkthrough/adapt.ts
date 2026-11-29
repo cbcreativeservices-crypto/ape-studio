@@ -11,7 +11,10 @@
  *     'config' | 'case' | …        eq: value } (the page reports it by name);
  *   control 'listen'             → a NEEDS SOUND step: NEXT, never a rule (you
  *                                  cannot "do" listening);
- *   no target                    → a NEXT step.
+ *   no target                    → a NEXT step;
+ *   tapTargets ['ge.NN.<id>', …] → carried as they are (tapTargets.ts): the
+ *                                  spots the DO tells the student to tap, in
+ *                                  its words' order; each pulses in turn.
  * None of these has a setter unless the page hands one over, so "Show me"
  * (H10) only ever moves what the page allows — never a safety pick.
  */
@@ -24,6 +27,10 @@ export type ScenePageStep = {
   why: string;
   target?: { control: string; value: string };
   needsSound?: true;
+  /** What the DO tells the student to tap / pick / open, in its words' order
+   *  (WalkAnchor ids on the page). Required wherever the DO says tap, press,
+   *  open, pick, switch or slide. */
+  tapTargets?: string[];
 };
 
 /** A page-reported value read by name (no slider): carried as a state rule. */
@@ -49,6 +56,7 @@ export function fromScenePage(steps: readonly ScenePageStep[], idPrefix: string)
       anchor: s.anchor as AnchorId,
       ...(done ? { done } : null),
       ...(listen ? { needsSound: true as const } : null),
+      ...(s.tapTargets?.length ? { tapTargets: s.tapTargets as AnchorId[] } : null),
     };
   });
 }

@@ -325,6 +325,7 @@ export function RackUnit({
       ? {
           kind: 'options',
           id: openParam.id,
+          anchor: openParam.anchor,
           label: openParam.chooser.title ?? openParam.label,
           valueLabel: '',
           options: openParam.chooser.options,

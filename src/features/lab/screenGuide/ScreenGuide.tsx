@@ -104,7 +104,7 @@ import {
   useScreenIntroCardBusy,
   useScreenIntroSeen,
 } from './screenIntroCardStore';
-import { measureGuideRegion, measureView } from './guideRegions';
+import { measureGuideRegion, measureView, useGuideRegion } from './guideRegions';
 import { IntroWorkContext, introPresentMode, introWorkAction } from './introHold';
 import { onScreen, placeGuideStep, placeIntroCard, unionRect, type GuideLayout } from './placement';
 import {
@@ -1192,10 +1192,16 @@ function LiveScreenGuideKey({ title, guide, introId }: { title: string; guide: S
   // The presented card's id, claimed when the popup closes.
   const pendingClaim = useRef<string | undefined>(undefined);
   const fallbackOffer = !host && intro && id && fallbackHandled !== id ? { owner, id, title, guide, intro } : null;
+  // A walkthrough tap target (2026-11-29): the intro card's GUIDE ME line names
+  // this ⓘ, so a walk can light it and pulse it. Register-only: measured only
+  // when a walk asks.
+  const keyRef = useRef<View>(null);
+  useGuideRegion('info', keyRef);
 
   return (
     <>
       <Pressable
+        ref={keyRef}
         style={styles.chip}
         onPress={() => {
           // Using the key is what the hint asks for: retire it.

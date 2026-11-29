@@ -32,6 +32,10 @@ function stepsOf(labId: LabId): WalkStep[] {
  * of that same box. `glass:in` = IN ▸, from the left edge to just before the
  * stage (x 0 → 0.40).
  *
+ * TAP TARGETS (owner 2026-11-29, tapTargets.ts): every card and step that
+ * says tap / press / open / pick / switch / slide lists what it names, in its
+ * words' order; the steps' lists live with their words in content.ts.
+ *
  * TOUR (owner 2026-11-29): the display, the readouts, then ONE card per
  * control in dock order — the TIME slider (with − / +), TIME, FDBK, MIX,
  * COLOR, SOURCE — and the header ▶. Each lights its control, its readout and
@@ -42,6 +46,9 @@ export const DELAY_WALK: Walk = {
   version: 1,
   title: 'DELAY LAB',
   intro: DELAY_SCREEN_GUIDES.explore.intro,
+  // The intro card's GUIDE ME line: "tap ▶ GUIDE ME STEP BY STEP on EXPLORE,
+  // or ⓘ at the top" — the big button, then the header ⓘ, take turns.
+  introTapTargets: ['guideMe', 'info'],
   tour: tourWith({
     display: {
       line: 'The display: your click enters at IN ▸, passes the green DELAY stage and leaves at ▸ OUT with its echoes.',
@@ -52,13 +59,13 @@ export const DELAY_WALK: Walk = {
       introduces: ['bezel:time', 'bezel:fdbk', 'bezel:mix'],
     },
   }).concat([
-    controlCard('lane', 'lane:time', 'THE TIME SLIDER', 'Slide it to set TIME, from 80 to 500 ms; − and + nudge it. Watch the gap from each click to its echo on ▸ OUT.', ['bezel:time', 'glass:out']),
-    controlCard('time', 'key:time', 'TIME', 'Tap TIME to put it on the slider. Its readout shows the delay time; ▸ OUT shows it as the gap to each echo.', ['bezel:time', 'glass:out']),
-    controlCard('fdbk', 'key:fdbk', 'FDBK (FEEDBACK)', 'Tap FDBK for 0 to 75%. It feeds each echo back in: more FDBK, more repeats after each click on ▸ OUT.', ['bezel:fdbk', 'glass:out']),
-    controlCard('mix', 'key:mix', 'MIX', 'Tap MIX for 25%, 50% or 100% WET: how loud the echoes are against your click. Watch the echoes on ▸ OUT.', ['bezel:mix', 'glass:out']),
-    controlCard('color', 'key:color', 'COLOR', 'Tap COLOR for PING-PONG, which splits ▸ OUT into L and R lanes, and REPEAT DAMPING, which darkens repeats.', ['glass:out']),
-    controlCard('src', 'key:src', 'SOURCE', 'Tap SOURCE to pick the sound going in: CLICK, PINK NOISE or SINE. Watch it enter on IN ▸.', ['glass:in']),
-    controlCard('play', 'play', '▶ PLAY', '▶ at the top plays your source through the delay; ■ stops it. The display moves either way, sound on or off.', ['glass:in', 'glass:out']),
+    controlCard('lane', 'lane:time', 'THE TIME SLIDER', 'Slide it to set TIME, from 80 to 500 ms; − and + nudge it. Watch the gap from each click to its echo on ▸ OUT.', ['bezel:time', 'glass:out'], ['lane:time']),
+    controlCard('time', 'key:time', 'TIME', 'Tap TIME to put it on the slider. Its readout shows the delay time; ▸ OUT shows it as the gap to each echo.', ['bezel:time', 'glass:out'], ['key:time']),
+    controlCard('fdbk', 'key:fdbk', 'FDBK (FEEDBACK)', 'Tap FDBK for 0 to 75%. It feeds each echo back in: more FDBK, more repeats after each click on ▸ OUT.', ['bezel:fdbk', 'glass:out'], ['key:fdbk']),
+    controlCard('mix', 'key:mix', 'MIX', 'Tap MIX for 25%, 50% or 100% WET: how loud the echoes are against your click. Watch the echoes on ▸ OUT.', ['bezel:mix', 'glass:out'], ['key:mix']),
+    controlCard('color', 'key:color', 'COLOR', 'Tap COLOR for PING-PONG, which splits ▸ OUT into L and R lanes, and REPEAT DAMPING, which darkens repeats.', ['glass:out'], ['key:color']),
+    controlCard('src', 'key:src', 'SOURCE', 'Tap SOURCE to pick the sound going in: CLICK, PINK NOISE or SINE. Watch it enter on IN ▸.', ['glass:in'], ['key:src']),
+    controlCard('play', 'play', '▶ PLAY', '▶ at the top plays your source through the delay; ■ stops it. The display moves either way, sound on or off.', ['glass:in', 'glass:out'], ['play']),
   ]),
   steps: stepsOf('delay'),
   freePlay: 'You’ve tried every control. Play freely.',

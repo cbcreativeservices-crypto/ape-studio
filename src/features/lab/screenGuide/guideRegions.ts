@@ -42,6 +42,9 @@ export type GuideRegionKey =
   | 'well'
   | 'glassWindow'
   | 'stageToggle'
+  // Tap targets (2026-11-29): the big GUIDE ME button and the header ⓘ.
+  | 'guideMe'
+  | 'info'
   | `key:${string}`
   | `bezel:${string}`
   | `chip:${string}`

@@ -25,7 +25,9 @@
  *   glass:<name>  — a box INSIDE the display drawing, declared by the walk in
  *     the drawing's own proportions (Walk.glass);
  *   a.b.c         — a free-form named spot on a page with no Rack Unit (a
- *     scene page: 'ge.08.scenario'), wrapped in <WalkAnchor id="…"> (adapt.ts).
+ *     scene page: 'ge.08.scenario'), wrapped in <WalkAnchor id="…"> (adapt.ts);
+ *   guideMe       — the big ▶ GUIDE ME STEP BY STEP button (GuideMeKey.tsx);
+ *   info          — the header ⓘ (ScreenGuideKey).
  */
 export type AnchorId =
   | 'display'
@@ -34,6 +36,8 @@ export type AnchorId =
   | 'lane'
   | 'tray'
   | 'play'
+  | 'guideMe'
+  | 'info'
   | `key:${string}`
   | `lane:${string}`
   | `bezel:${string}`
@@ -98,6 +102,11 @@ export type StepWiring = {
    *  The step's DO says they are already there; while one is not, the card
    *  shows its `hint` and the step does not count. Its readout is lit. */
   keep?: { rule: DoneRule; hint: string }[];
+  /** TAP TARGETS (owner 2026-11-29, tapTargets.ts): the controls the DO tells
+   *  the student to tap / press / open / pick / switch / slide, in the order
+   *  its words name them. Each pulses in turn until it is done. Required (a
+   *  ratchet) wherever the DO uses one of those words. */
+  tapTargets?: AnchorId[];
 };
 
 /** One Tour card: the element it explains, a heading and one line (≤ 120
@@ -108,6 +117,8 @@ export type TourCard = {
   title: string;
   line: string;
   introduces?: AnchorId[];
+  /** The controls its line tells the student to tap / slide (tapTargets.ts). */
+  tapTargets?: AnchorId[];
 };
 
 /** A box inside the display drawing, as shares (0–1) of the glass's width and
@@ -135,6 +146,9 @@ export type Walk = {
   title: string;
   /** Tour card 1's words: today's first-visit intro card (owner H3). */
   intro?: { learning: string; start: string };
+  /** What the intro card's words tell the student to tap: its GUIDE ME line
+   *  names the big button and the header ⓘ (tapTargets.ts). */
+  introTapTargets?: AnchorId[];
   tour: TourCard[];
   steps: WalkStep[];
   /** The Free play card's line. */
