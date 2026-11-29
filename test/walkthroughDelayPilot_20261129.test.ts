@@ -686,12 +686,16 @@ describe('13. tap targets pulse (owner 2026-11-29: "at every stage where it says
     assert.match(host, /const turnsOn = motion && shown/);
     assert.match(host, /turn,\s*!motion,\s*\)/);
   });
-  it('the pulse moves nothing: it is placed after the card, never part of its placement, and is lit through the dim', () => {
+  it('the pulse moves nothing: it is chosen after the card is placed, never part of its placement, and is lit through the dim', () => {
     const host = code('src/features/lab/walkthrough/WalkthroughHost.tsx');
-    const placed = host.indexOf('const slot: CardSlot | null = L');
+    const kept = host.indexOf('const keepOut = L');
+    const placed = host.indexOf('const slot: CardSlot | null =');
     const taps = host.indexOf('const tapNow = L');
-    assert.ok(placed > 0 && taps > placed, 'the card is placed before the pulse is chosen');
-    assert.doesNotMatch(host.slice(placed, taps), /taps|tapNow/);
+    assert.ok(kept > 0 && placed > kept && taps > placed, 'the card is placed before the pulse is chosen');
+    // Placement keeps off EVERY tap target on screen (a static set: section 14),
+    // never off the one pulsing now — so the turns never move the card.
+    assert.doesNotMatch(host.slice(kept, taps), /tapNow|turn\b/);
+    assert.match(host.slice(kept, placed), /taps: L\.taps\.map\(\(t\) => t\.rect\),/);
     assert.match(host, /const holes = L \? \[\.\.\.L\.lit\.map\(\(l\) => l\.rect\), \.\.\.tapNow\.map\(\(t\) => t\.rect\)\] : \[\];/);
     assert.match(host, /return !!t && !\(cardBox && overlaps\(t\.rect, cardBox\)\);/, 'never under the card');
   });
@@ -714,5 +718,148 @@ describe('13. tap targets pulse (owner 2026-11-29: "at every stage where it says
     assert.deepEqual(s1.tapTargets, ['ge.08.tester', 'ge.08.reading']);
     assert.equal(s2.tapTargets, undefined);
     assert.equal(TT.tapName('ge.08.tester'), 'ge.08.tester');
+  });
+});
+
+describe('14. the card never covers what it points at (owner 2026-11-29: "time button options hidden behind the time callout")', async () => {
+  const LY = await import('../src/features/lab/walkthrough/layout.ts');
+  const SP = await import('../src/features/lab/walkthrough/spots.ts');
+  const TT = await import('../src/features/lab/walkthrough/tapTargets.ts');
+  const TO = await import('../src/features/lab/walkthrough/touch.ts');
+  type R4 = [number, number, number, number];
+  type Rect = { x: number; y: number; w: number; h: number };
+  const R = ([x, y, w, h]: R4): Rect => ({ x, y, w, h });
+  /**
+   * The Delay EXPLORE page as measured in the preview (2026-11-29, my own tab,
+   * measureGuideRegion on each registered spot, LEARN/EXPLORE header at the
+   * top; the TIME slider bound). At 812 the stage is the same and the well is
+   * 145 pt taller, so the lane, dock and keys sit 145 pt lower (checked
+   * against the 812 screenshots 31–45). `trayFdbk`: the FDBK tray open.
+   */
+  const at = (dy: number): Record<string, R4> => ({
+    tabs: [0, 59, 375, 41],
+    display: [10, 110, 355, 160],
+    readouts: [10, 270, 355, 44],
+    well: [0, 391, 375, 151 + dy],
+    stageToggle: [10, 357, 355, 34],
+    play: [323, 12, 38, 38],
+    info: [274, 17, 31, 27],
+    guideMe: [12, 455, 351, 59],
+    lane: [8, 550 + dy, 359, 48],
+    dock: [0, 542 + dy, 375, 125],
+    'key:time': [8, 605 + dy, 67, 53],
+    'key:fdbk': [81, 605 + dy, 67, 53],
+    'key:mix': [154, 605 + dy, 67, 53],
+    'key:color': [227, 605 + dy, 67, 53],
+    'key:src': [300, 605 + dy, 67, 53],
+    'bezel:time': [11, 270, 106, 43],
+    'bezel:fdbk': [117, 270, 107, 43],
+    'bezel:mix': [223, 270, 107, 43],
+    'well:designedResponse': [25, 772, 325, 293],
+    'well:responseCaption': [25, 980, 325, 85],
+  });
+  const SIZES: { name: string; W: number; H: number; geo: Record<string, R4>; tray?: { key: string; tray: R4; chips: Record<string, R4> } }[] = [
+    { name: '375x667', W: 375, H: 667, geo: at(0) },
+    { name: '375x812', W: 375, H: 812, geo: at(145) },
+    { name: '375x667, FDBK tray open', W: 375, H: 667, geo: at(0), tray: { key: 'fdbk', tray: [8, 440, 359, 96], chips: { 'chip:fdbk': [19, 481, 337, 44] } } },
+  ];
+  const walk = DELAY_WALK;
+  const steps = walk.steps;
+  /** Every card the walk shows, with a card height as tall as it draws on a phone. */
+  const views: { id: string; view: Parameters<typeof SP.viewAnchors>[0]; cardH: number }[] = [
+    { id: 'intro', view: { kind: 'intro', at: 0 }, cardH: 330 },
+    ...walk.tour.map((card, i) => ({ id: `tour.${card.id}`, view: { kind: 'tour' as const, at: i + 1, card, first: i === 0 }, cardH: 150 })),
+    ...steps.map((step, i) => ({ id: step.id, view: { kind: 'do' as const, at: 20 + i, step, n: i + 1 }, cardH: 130 })),
+    ...steps.slice(1).map((step, i) => ({ id: `${step.id} (NOTICE of ${steps[i].id} rolled in)`, view: { kind: 'do' as const, at: 40 + i, step, n: i + 2, notice: { step: steps[i], n: i + 1, done: true } }, cardH: 260 })),
+  ];
+
+  function place(size: (typeof SIZES)[number], v: (typeof views)[number]) {
+    const geo: Record<string, Rect | undefined> = Object.fromEntries(Object.entries(size.geo).map(([k, r]) => [k, R(r)]));
+    if (size.tray) {
+      geo.tray = R(size.tray.tray);
+      for (const [k, r] of Object.entries(size.tray.chips)) geo[k] = R(r);
+    }
+    const trayOpen = size.tray?.key ?? null;
+    const lane = 'time';
+    const rectOf = (r: { region: string; box?: Rect }): Rect | null => {
+      const m = geo[r.region];
+      if (!m) return null;
+      const g = r.box ? LY.glassRect(m, r.box) : m;
+      if (r.region.startsWith('well:') || r.region === 'guideMe') return LY.clipRect({ x: g.x, y: Math.max(g.y, geo.well!.y), w: g.w, h: Math.min(g.y + g.h, geo.well!.y + geo.well!.h) - Math.max(g.y, geo.well!.y) }, size.W, size.H);
+      return g;
+    };
+    const anchors = SP.viewAnchors(v.view);
+    const resolved = anchors.map((a) => SP.resolveAnchor(a, lane, walk.glass)).filter((r): r is NonNullable<typeof r> => r != null);
+    if (trayOpen && resolved.some((r) => r.keyName === trayOpen)) resolved.push({ key: 'tray', region: 'tray', hard: true });
+    const lit = resolved.flatMap((r) => {
+      const m = rectOf(r);
+      return m ? [{ rect: LY.padRect(m), hard: r.hard, key: r.key }] : [];
+    });
+    const tapList = TT.viewTapTargets(walk, v.view);
+    const taps = tapList.flatMap((a) => {
+      const r = SP.resolveAnchor(a, lane, walk.glass);
+      const m = r ? rectOf(r) : null;
+      return m ? [{ key: a, rect: LY.padRect(m, LY.TAP_PAD) }] : [];
+    });
+    const names = new Set<string>([...resolved.filter((r) => r.keyName).map((r) => r.keyName!), ...tapList.map((a) => TO.controlName(a)).filter((n): n is string => n != null)]);
+    const own = new Set(resolved.map((r) => r.key));
+    const watch = [...new Set([...names].flatMap((n) => TO.watchSpots(walk, n)))]
+      .filter((a) => !own.has(a))
+      .flatMap((a) => {
+        const r = SP.resolveAnchor(a, lane, walk.glass);
+        const m = r ? rectOf(r) : null;
+        return m ? [LY.padRect(m, LY.TAP_PAD)] : [];
+      });
+    const blocks = [geo.dock!, geo.lane!].map((r) => LY.padRect(r));
+    const readOnly = v.view.kind === 'intro' || !lit.length;
+    const rolling = v.view.kind === 'do' && v.view.notice != null;
+    const noticeKeys = new Set<string>(rolling && v.view.kind === 'do' && v.view.notice ? asList(v.view.notice.step.noticeAnchor ?? v.view.notice.step.anchor) : []);
+    const avoid = trayOpen && !lit.some((l) => l.key === 'tray') ? LY.padRect(geo.tray!) : null;
+    const k = LY.cardKeepOut({ lit: readOnly ? [] : lit, taps: taps.map((t) => t.rect), blocks, watch: readOnly ? [] : watch, avoid, rolling, noticeKeys });
+    const slot = LY.placeCard({ W: size.W, H: size.H, topLimit: geo.tabs!.y + geo.tabs!.h, bottomLimit: size.H, hard: k.hard, soft: k.soft, may: k.may, primary: readOnly ? null : (lit[0]?.rect ?? null), cardH: v.cardH });
+    const h = Math.min(v.cardH, slot.maxHeight);
+    const card: Rect = { x: 0, y: slot.top != null ? slot.top : size.H - (slot.bottom ?? 0) - h, w: size.W, h };
+    return { card, slot, lit, taps, blocks };
+  }
+
+  it('the TIME card at 375x812 (the owner’s finding) sits clear of the slider lane, − / + included', () => {
+    const v = views.find((x) => x.id === 'tour.time')!;
+    const { card, blocks } = place(SIZES[1], v);
+    for (const b of blocks) assert.ok(!LY.overlaps(card, b), `card ${JSON.stringify(card)} over ${JSON.stringify(b)}`);
+    assert.ok(card.y + card.h <= SIZES[1].geo.lane[1], 'it sits above the lane');
+  });
+  for (const size of SIZES) {
+    it(`RATCHET ${size.name}: every card and step clears the lane + dock block, every tap target and every focus spot`, () => {
+      const bad: string[] = [];
+      for (const v of views) {
+        const { card, slot, lit, taps, blocks } = place(size, v);
+        if (slot.maxHeight < 100) bad.push(`${v.id}: only ${slot.maxHeight} pt of room`);
+        for (const b of blocks) if (LY.overlaps(card, b)) bad.push(`${v.id}: over the lane / dock`);
+        for (const t of taps) if (LY.overlaps(card, t.rect)) bad.push(`${v.id}: over tap target ${t.key}`);
+        for (const l of lit) if (!l.key.startsWith('well:') && LY.overlaps(card, l.rect)) bad.push(`${v.id}: over focus spot ${l.key}`);
+      }
+      assert.deepEqual(bad, []);
+    });
+  }
+  it('the keep-out tiers: controls, tap targets, the dock and the lane are HARD; a display part is SOFT; the reading area is given up first', () => {
+    const k = LY.cardKeepOut({
+      lit: [
+        { rect: R([0, 0, 10, 10]), hard: true, key: 'key:time' },
+        { rect: R([0, 20, 10, 10]), hard: false, key: 'glass:out' },
+        { rect: R([0, 40, 10, 10]), hard: false, key: 'well:designedResponse' },
+      ],
+      taps: [R([0, 60, 10, 10])],
+      blocks: [R([0, 80, 10, 10])],
+      watch: [R([0, 100, 10, 10])],
+      avoid: null,
+      rolling: false,
+      noticeKeys: new Set(),
+    });
+    assert.deepEqual(k.hard.map((r) => r.y), [0, 80, 60]);
+    assert.deepEqual(k.soft.map((r) => r.y), [20, 100]);
+    assert.deepEqual(k.may.map((r) => r.y), [40]);
+    const host = code('src/features/lab/walkthrough/WalkthroughHost.tsx');
+    assert.match(host, /const blocks = \[rel\(dockM\), rel\(laneM\)\]/, 'the host measures the dock and the lane every time');
+    assert.match(host, /hard: keepOut\.hard,\s*soft: keepOut\.soft,\s*may: keepOut\.may,/);
   });
 });

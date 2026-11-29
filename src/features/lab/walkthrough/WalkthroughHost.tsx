@@ -52,11 +52,12 @@ import { measureGuideRegion, measureView, type GuideRegionKey } from '../screenG
 import { useScreenGuideTakeover, type ScreenGuideTakeoverHandlers } from '../screenGuide/ScreenGuide';
 import { SCREEN_INTRO_TEXT, SCREEN_INTRO_WALK_NOTE } from '../screenGuide/types';
 import { leafHolds, ruleLeaves, ruleParams, ruleShowable, showMePlan } from './evaluate';
-import { paramControl, touchSpots, TOUCH_HOLD_MS } from './touch';
+import { controlName, paramControl, touchSpots, watchSpots, TOUCH_HOLD_MS } from './touch';
 import { pulseTargets, tapTargetDone, usedName, viewTapTargets, type TapContext } from './tapTargets';
+import { list, resolveAnchor, viewAnchors, type Resolved } from './spots';
 import { ATTENTION_PULSE_MS, usePulseStyle } from '../attentionPulse';
 import { createWalkRunner, walkItems, type WalkRunner, type WalkView } from './flow';
-import { CARD_GAP, CARD_MIN_H, clipRect, dimPanes, glassRect, overlaps, padRect, placeCard, type CardSlot, type Rect } from './layout';
+import { CARD_GAP, CARD_MIN_H, cardKeepOut, clipRect, dimPanes, glassRect, overlaps, padRect, placeCard, TAP_PAD, type CardSlot, type Rect } from './layout';
 import { GuideMeMenu } from './GuideMeKey';
 import { onWalkStartRequest, onWalkUse, setWalkFocus, setWalkHandoff, setWalkUp, takeWalkHandoff, useRackDrag, useRackFull, useRackLane, useRackTray } from './walkFocus';
 import { autoStartFrom, markWalkAt, markWalkEnded, useWalkEntry } from './walkthroughStore';
@@ -80,8 +81,6 @@ const NOTICE_KEEP_CHANGE_MS = 3000;
 const SHOW_GAP_MS = 750;
 const SHOW_GLIDE_MS = 480;
 const SHOW_GLIDE_STEPS = 8;
-/** The tap pulse's ring sits just outside the lit spot's outline. */
-const TAP_PAD = 7;
 
 /** The card's words that are the engine's own (not the lab's steps). */
 export const WALK_TEXT = {
@@ -116,47 +115,30 @@ export function walkStepLabel(n: number, done: false | 'done' | 'passed' = false
   return `STEP ${n}`;
 }
 
-type Resolved = { key: string; region: GuideRegionKey; box?: { x: number; y: number; w: number; h: number }; hard: boolean; keyName?: string; touch?: boolean };
+// resolveAnchor / viewAnchors live in spots.ts (pure: the placement ratchet
+// imports them); re-exported here for the screens that already import them.
+export { resolveAnchor, viewAnchors };
 
-/** An anchor → the region to measure (plan 4.2). `lane:<name>` is the lane
- *  while it drives <name>, else the <name> key (tap it first). */
-export function resolveAnchor(a: AnchorId, lane: string | null, glass: Record<string, Resolved['box']> | undefined): Resolved | null {
-  if (a === 'display' || a === 'readouts') return { key: a, region: a, hard: false };
-  if (a === 'dock' || a === 'lane' || a === 'tray' || a === 'play' || a === 'guideMe' || a === 'info') return { key: a, region: a, hard: true };
-  const i = a.indexOf(':');
-  // A free-form dotted spot on a scene page (WalkAnchor id="ge.08.scenario").
-  if (i < 0) return a.includes('.') ? { key: a, region: a as GuideRegionKey, hard: false } : null;
-  const kind = a.slice(0, i);
-  const name = a.slice(i + 1);
-  if (kind === 'key') return { key: a, region: `key:${name}`, hard: true, keyName: name };
-  if (kind === 'lane') return lane === name ? { key: a, region: 'lane', hard: true } : { key: a, region: `key:${name}`, hard: true, keyName: name };
-  if (kind === 'chip') return { key: a, region: `chip:${name}`, hard: true };
-  if (kind === 'bezel') return { key: a, region: `bezel:${name}`, hard: false };
-  if (kind === 'well') return { key: a, region: `well:${name}`, hard: false };
-  if (kind === 'glass') {
-    const box = glass?.[name];
-    return box ? { key: a, region: 'display', box, hard: false } : null;
-  }
-  return null;
-}
-
-const list = (a: AnchorId | AnchorId[] | undefined): AnchorId[] => (a == null ? [] : Array.isArray(a) ? a : [a]);
-
-/** What a view lights (plan 4.3 + H1): a Tour card its element; a DO its
- *  control + what to watch, with the step just done's NOTICE spot rolled in;
- *  a NEEDS SOUND notice its NOTICE spot; the intro nothing; Free play is not
- *  dimmed at all. */
-export function viewAnchors(v: WalkView): AnchorId[] {
-  if (v.kind === 'intro' || v.kind === 'free') return [];
-  if (v.kind === 'tour') return list(v.card.anchor);
-  if (v.kind === 'listen') return list(v.step.noticeAnchor ?? v.step.anchor);
-  const notice = v.notice ? list(v.notice.step.noticeAnchor ?? v.notice.step.anchor) : [];
-  return [...new Set([...notice, ...list(v.step.anchor)])];
-}
 
 type Lit = { rect: Rect; hard: boolean; key: string; touch?: boolean };
 /** `taps`: where each of the card's tap targets is on screen right now. */
-type Layout = { W: number; H: number; tabsBottom: number; lit: Lit[]; taps: Lit[]; displayMissing: boolean; coveredBy: string | null; avoid: Rect | null };
+type Layout = {
+  W: number;
+  H: number;
+  tabsBottom: number;
+  lit: Lit[];
+  taps: Lit[];
+  /** The dock and the slider lane: the card never sits on them. */
+  blocks: Rect[];
+  /** The readout / display parts of the controls this card names. */
+  watch: Rect[];
+  displayMissing: boolean;
+  coveredBy: string | null;
+  avoid: Rect | null;
+};
+
+const sameRects = (a: readonly Rect[], b: readonly Rect[]) =>
+  a.length === b.length && a.every((r, i) => Math.abs(r.x - b[i].x) < 1 && Math.abs(r.y - b[i].y) < 1 && Math.abs(r.w - b[i].w) < 1 && Math.abs(r.h - b[i].h) < 1);
 
 function sameLits(a: Lit[], b: Lit[]): boolean {
   if (a.length !== b.length) return false;
@@ -170,7 +152,7 @@ function sameLayout(a: Layout | null, b: Layout): boolean {
   if (!a) return false;
   if (a.W !== b.W || a.H !== b.H || a.tabsBottom !== b.tabsBottom || a.displayMissing !== b.displayMissing || a.coveredBy !== b.coveredBy) return false;
   if (JSON.stringify(a.avoid) !== JSON.stringify(b.avoid)) return false;
-  return sameLits(a.lit, b.lit) && sameLits(a.taps, b.taps);
+  return sameLits(a.lit, b.lit) && sameLits(a.taps, b.taps) && sameRects(a.blocks, b.blocks) && sameRects(a.watch, b.watch);
 }
 
 /** Where a card's tap targets are now: each one on screen (clipped to the
@@ -502,6 +484,17 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
     if (trayOpen && out.some((r) => r.keyName === trayOpen)) out.push({ key: 'tray', region: 'tray', hard: true });
     return out;
   }, [anchors, lane, walk, trayOpen, touched, keepKey]);
+  // What lights when the controls this card names are touched (touch.ts): the
+  // card keeps off those readout / display parts too (KEEP-OUT, below).
+  const watchKey = useMemo(() => {
+    const names = new Set<string>([
+      ...resolved.filter((r) => r.keyName && !r.touch).map((r) => r.keyName as string),
+      ...tapList.map((a) => controlName(a)).filter((n): n is string => n != null),
+    ]);
+    const own = new Set<string>(resolved.filter((r) => !r.touch).map((r) => r.key));
+    return [...new Set([...names].flatMap((n) => watchSpots(walk, n)))].filter((a) => !own.has(a)).join('|');
+  }, [resolved, tapList, walk]);
+  const watchList = useMemo(() => (watchKey ? (watchKey.split('|') as AnchorId[]) : []), [watchKey]);
   // The dock keys this card explains keep their normal look.
   useEffect(() => {
     if (!shown || !view) {
@@ -537,12 +530,14 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
     const root = await measureView(rootRef);
     if (!alive.current || !root) return;
     const rel = (r: Rect | null) => (r ? { x: r.x - root.x, y: r.y - root.y, w: r.w, h: r.h } : null);
-    const [tabs, well, glassWin, trayM, toggleM] = await Promise.all([
+    const [tabs, well, glassWin, trayM, toggleM, dockM, laneM] = await Promise.all([
       measureGuideRegion('tabs'),
       measureGuideRegion('well'),
       measureGuideRegion('glassWindow'),
       trayOpen ? measureGuideRegion('tray') : Promise.resolve(null),
       measureGuideRegion('stageToggle'),
+      measureGuideRegion('dock'),
+      measureGuideRegion('lane'),
     ]);
     const wellR = rel(well);
     const glassWinR = rel(glassWin);
@@ -580,19 +575,23 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
       lit.push({ rect: padRect(rect), hard: r.hard, key: r.key, ...(r.touch ? { touch: true } : null) });
     }
     const taps = tapList.length ? await measureTaps(tapList, lane, walk.glass, root, wellR) : [];
+    // The keys' control surface: the dock and the slider lane (− / + included).
+    const blocks = [rel(dockM), rel(laneM)].filter((r): r is Rect => r != null).map((r) => padRect(r));
+    const watch = watchList.length ? (await measureTaps(watchList, lane, walk.glass, root, wellR)).map((t) => t.rect) : [];
     if (!alive.current) return;
     const tabsR = rel(tabs);
-    // A tray the student opened is in use: the card never sits on it, lit or not.
-    // …nor on ▾ SHOW DISPLAY while the card's hint asks for it.
+    // ▾ SHOW DISPLAY while the card's hint asks for it: never covered.
     const toggleR = displayMissing ? rel(toggleM) : null;
-    const tp = toggleR ? padRect(toggleR) : trayR && !lit.some((l) => l.key === 'tray') ? padRect(trayR) : null;
+    if (toggleR) blocks.push(padRect(toggleR));
+    // Another key's open tray: given up before any part of the display (MAY).
+    const tp = trayR && !lit.some((l) => l.key === 'tray') ? padRect(trayR) : null;
     const avoid = tp ? { x: Math.round(tp.x), y: Math.round(tp.y), w: Math.round(tp.w), h: Math.round(tp.h) } : null;
-    const next: Layout = { W: root.w, H: root.h, tabsBottom: tabsR ? tabsR.y + tabsR.h : 0, lit, taps, displayMissing, coveredBy, avoid };
+    const next: Layout = { W: root.w, H: root.h, tabsBottom: tabsR ? tabsR.y + tabsR.h : 0, lit, taps, blocks, watch, displayMissing, coveredBy, avoid };
     if (!sameLayout(layoutRef.current, next)) {
       layoutRef.current = next;
       setLayout(next);
     }
-  }, [resolved, trayOpen, tapList, lane, walk.glass]);
+  }, [resolved, trayOpen, tapList, watchList, lane, walk.glass]);
   useEffect(() => {
     if (!shown) return undefined;
     const soon = runSoon(() => void measure());
@@ -735,28 +734,39 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
   const dimmed = view.kind !== 'free';
   // TOUCH LIGHTS never move the card: it is placed from the card's own spots.
   const placeLit = L ? L.lit.filter((l) => !l.touch) : [];
-  const slot: CardSlot | null = L
-    ? view.kind === 'intro' || view.kind === 'free' || !placeLit.length
-      ? placeCard({ W: L.W, H: L.H, topLimit: L.tabsBottom, bottomLimit: L.H - insets.bottom, hard: L.avoid ? [L.avoid] : [], soft: [], cardH })
-      : placeCard({
+  // KEEP-OUT (owner 2026-11-29: "time button options hidden behind the time
+  // callout"; layout.ts cardKeepOut): the card never sits on its controls, its
+  // tap targets, the dock or the slider lane (a key's control surface), or its
+  // own open tray; it shrinks and scrolls inside, then gives up the reading
+  // area, before it covers a part of the display it names. The intro and Free
+  // play cards keep off the dock, the lane and their tap targets too.
+  const readOnly = view.kind === 'intro' || view.kind === 'free' || !placeLit.length;
+  const keepOut = L
+    ? cardKeepOut({
+        lit: readOnly ? [] : placeLit,
+        taps: L.taps.map((t) => t.rect),
+        blocks: L.blocks,
+        watch: readOnly ? [] : L.watch,
+        avoid: L.avoid,
+        rolling,
+        noticeKeys,
+      })
+    : null;
+  const slot: CardSlot | null =
+    L && keepOut
+      ? placeCard({
           W: L.W,
           H: L.H,
           topLimit: L.tabsBottom,
           bottomLimit: L.H - insets.bottom,
-          // ROLLING (a NOTICE showing): what to notice must never be covered —
-          // it counts as a control here — while an open tray is the one thing
-          // the card may sit on (it folds away the moment the student acts).
-          hard: rolling
-            ? placeLit.filter((l) => noticeKeys.has(l.key) || (l.hard && l.key !== 'tray')).map((l) => l.rect)
-            : [...placeLit.filter((l) => l.hard).map((l) => l.rect), ...(L.avoid ? [L.avoid] : [])],
-          soft: rolling
-            ? [...placeLit.filter((l) => !noticeKeys.has(l.key) && !(l.hard && l.key !== 'tray')).map((l) => l.rect), ...(L.avoid ? [L.avoid] : [])]
-            : placeLit.filter((l) => !l.hard).map((l) => l.rect),
-          primary: L.lit[0]?.rect ?? null,
+          hard: keepOut.hard,
+          soft: keepOut.soft,
+          may: keepOut.may,
+          primary: readOnly ? null : (placeLit[0]?.rect ?? null),
           cardH,
           compactOk,
         })
-    : null;
+      : null;
 
   // TAP TARGETS: what pulses now (tapTargets.ts). Never under the card, never
   // part of its placement (the pulse moves nothing); lit through the dim.

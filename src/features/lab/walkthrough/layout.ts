@@ -12,6 +12,8 @@ export type Rect = { x: number; y: number; w: number; h: number };
 
 /** Room left around a bright spot, and between the card and what it avoids. */
 export const SPOT_PAD = 4;
+/** The tap pulse's ring sits just outside the lit spot's outline. */
+export const TAP_PAD = 7;
 export const CARD_GAP = 8;
 /** Below this the card scrolls inside a slot rather than shrink further. */
 export const CARD_MIN_H = 160;
@@ -71,14 +73,24 @@ export type CardSlot = { top?: number; bottom?: number; maxHeight: number; compa
  *  about stay in view, rather than sitting on them. */
 export const CARD_COMPACT_H = 60;
 
+/** The least a card shrinks to (its head and buttons, its words scrolling
+ *  inside) before it gives up a part of the display it names: a small phone
+ *  with the card's own tray open (owner 2026-11-29: never over the lane, the
+ *  dock or the key's own tray). */
+export const CARD_SHRINK_H = 96;
+
 /**
  * Where the card sits: in the tallest free band between the tab row and the
  * bottom inset that no bright spot crosses (the card never covers what it
  * points at). It hugs the edge of that band nearest the first bright spot, so
- * it reads as "next to" it. When no band is tall enough, it first gives up
- * only the SOFT spots (a part of the display or the reading area to watch),
- * never a HARD one (the control the student must touch); as a last resort it
- * takes the tallest band there is and scrolls inside.
+ * it reads as "next to" it. Three tiers of keep-out (owner 2026-11-29: "time
+ * button options hidden behind the time callout", cardKeepOut below):
+ *   HARD — never covered: the controls, the tap targets, the dock and the
+ *          slider lane (a key's control surface), the card's own open tray;
+ *   SOFT — the display and readout parts to watch: given up only when no band
+ *          beside them holds even a scrolling card;
+ *   MAY  — the reading area (LAB NOTES parts): given up before the SOFT ones.
+ * The card shrinks and scrolls inside before it gives anything up.
  *
  * `cardH` = the card's measured height (0 before the first layout: the
  * tallest band is used).
@@ -90,6 +102,8 @@ export function placeCard(i: {
   bottomLimit: number;
   hard: readonly Rect[];
   soft: readonly Rect[];
+  /** The reading area: covered before a SOFT spot is (MAY tier). */
+  may?: readonly Rect[];
   /** The spot the card talks about first (its edge is the one hugged). */
   primary?: Rect | null;
   cardH: number;
@@ -131,23 +145,67 @@ export function placeCard(i: {
     if (p && b <= p.y + 0.5) return { bottom: Math.round(i.H - b), maxHeight };
     return { top: Math.round(a), maxHeight };
   };
-  const all = [...i.hard, ...i.soft];
-  // 1. Room for the whole card beside every spot.
-  const b1 = pick(bands(all), need);
-  if (b1) return place(b1);
-  // 2. Beside every spot, scrolling inside: what to watch stays in view (the
-  //    card keeps its DO line and buttons outside its scroll).
+  const keep = [...i.hard, ...i.soft];
+  const all = [...keep, ...(i.may ?? [])];
   const tallest = (free: [number, number][]) => free.sort((x, y) => y[1] - y[0] - (x[1] - x[0]))[0];
-  const b2 = tallest(bands(all).filter(([a, b]) => b - a >= CARD_MIN_H));
-  if (b2) return place(b2);
-  // 2b. A DO card shrinks to one line before it covers what to watch.
-  if (i.compactOk) {
-    const bc = pick(bands(all), CARD_COMPACT_H);
-    if (bc) return { ...place(bc), compact: true };
+  for (const spots of i.may?.length ? [all, keep] : [all]) {
+    // 1. Room for the whole card beside every spot.
+    const b1 = pick(bands(spots), need);
+    if (b1) return place(b1);
+    // 2. Beside every spot, scrolling inside: what to watch stays in view (the
+    //    card keeps its DO line and buttons outside its scroll).
+    const b2 = tallest(bands(spots).filter(([a, b]) => b - a >= CARD_MIN_H));
+    if (b2) return place(b2);
+    // 2b. A DO card shrinks to one line before it covers what to watch.
+    if (i.compactOk) {
+      const bc = pick(bands(spots), CARD_COMPACT_H);
+      if (bc) return { ...place(bc), compact: true };
+    }
+  }
+  // 2c. Shrunk below its usual least height, scrolling inside, before it
+  //     covers what to watch.
+  for (const spots of i.may?.length ? [all, keep] : [all]) {
+    const bs = tallest(bands(spots).filter(([a, b]) => b - a >= CARD_SHRINK_H));
+    if (bs) return place(bs);
   }
   // 3. Only then over a SOFT spot, never a control.
   const b3 = pick(bands(i.hard), need) ?? pick(bands(i.hard), CARD_MIN_H) ?? tallest(bands(i.hard)) ?? [lo, hi];
   return place(b3);
+}
+
+/** A lit spot as placement sees it. */
+export type PlaceSpot = { rect: Rect; hard: boolean; key: string };
+
+/**
+ * The three keep-out tiers for one card (placeCard). Pure: the host and the
+ * placement ratchet build them the same way.
+ *   lit      — the card's own spots (never the touch lights: they never move it);
+ *   taps     — every tap target on screen (tapTargets.ts);
+ *   blocks   — the dock and the slider lane: the keys' control surface. The
+ *              card never sits on them, whatever it is about;
+ *   watch    — the readout / display parts of the controls the card names
+ *              (what lights when they are touched, touch.ts);
+ *   avoid    — another key's open tray, or ▾ SHOW DISPLAY while asked for:
+ *              given up first, with the reading area (MAY): it is not this
+ *              card's control, and a card's hint says when to close it;
+ *   rolling  — a NOTICE shows: its spots count as controls (never covered).
+ */
+export function cardKeepOut(i: {
+  lit: readonly PlaceSpot[];
+  taps: readonly Rect[];
+  blocks: readonly Rect[];
+  watch: readonly Rect[];
+  avoid: Rect | null;
+  rolling: boolean;
+  noticeKeys: ReadonlySet<string>;
+}): { hard: Rect[]; soft: Rect[]; may: Rect[] } {
+  const reading = (l: PlaceSpot) => l.key.startsWith('well:');
+  const hardLit = (l: PlaceSpot) => l.hard || (i.rolling && i.noticeKeys.has(l.key) && !reading(l));
+  return {
+    hard: [...i.lit.filter(hardLit).map((l) => l.rect), ...i.blocks, ...i.taps],
+    soft: [...i.lit.filter((l) => !hardLit(l) && !reading(l)).map((l) => l.rect), ...i.watch],
+    may: [...i.lit.filter(reading).map((l) => l.rect), ...(i.avoid ? [i.avoid] : [])],
+  };
 }
 
 /** True when two rectangles overlap (the card-covers-control test). */
