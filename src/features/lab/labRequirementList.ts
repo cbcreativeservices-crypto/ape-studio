@@ -20,9 +20,11 @@
  * the failure would be silent: a learner told they were finished when they were
  * not.
  */
-import { LAB_CATEGORIES, type LabCategory, type LabLeaf } from '../../screens/lab/labCatalog';
+import type { LabLeaf } from '../../screens/lab/labCatalog';
 import { isLabDone, labProgress } from './labCompletion';
-import { describeLabKey } from '../../data/labKeyCatalog';
+// The leaf lookups live in requiredLabsCore (2026-11-29) so the lab menus'
+// REQUIRED marks and this sheet resolve every requirement the same way.
+import { fundamentalsLeaves, leafForRequirement } from './requiredLabsCore';
 import { isTrainingKey, trainingLabByRoute } from './trainingLabKeys';
 
 export type LabRequirementRow = {
@@ -60,23 +62,6 @@ export type LabRequirementRow = {
   tracked: boolean;
 };
 
-/** Every leaf a category holds, whatever shape it is. A HUB category has no
- *  leaves of its own — it opens a lab that owns its own drill-down. */
-function leavesOf(cat: LabCategory): LabLeaf[] {
-  const own = cat.kind === 'list' ? [...(cat.labs ?? []), ...(cat.families ?? []).flatMap((f) => f.labs)] : [];
-  return [...own, ...(cat.extraLabs ?? [])];
-}
-
-/** Every leaf in the Audio Fundamentals section that carries a lab key. */
-function fundamentalsLeaves(): LabLeaf[] {
-  const out: LabLeaf[] = [];
-  for (const cat of LAB_CATEGORIES) {
-    if (cat.section !== 'fundamentals') continue;
-    for (const leaf of leavesOf(cat)) if (leaf.key) out.push(leaf);
-  }
-  return out;
-}
-
 function rowFor(leaf: LabLeaf, why?: string): LabRequirementRow {
   // A training lab by route is tracked through its tr_ key.
   const training = !leaf.key && leaf.route ? trainingLabByRoute(leaf.route as string) : undefined;
@@ -102,47 +87,6 @@ function rowFor(leaf: LabLeaf, why?: string): LabRequirementRow {
 /** The universal prerequisite set — every Audio Fundamentals lab. */
 export function fundamentalsRequirements(): LabRequirementRow[] {
   return fundamentalsLeaves().map((l) => rowFor(l));
-}
-
-/**
- * Find a lab leaf by its key OR its route.
- *
- * ⛔ THE ROUTE FALLBACK IS NOT A CONVENIENCE — IT IS THE ONLY WAY MEMBER LABS
- * RESOLVE. Exactly 15 leaves in the whole catalog carry a `key`, and all 15 are
- * the `af_*` fundamentals. Every training lab is identified by its route, which
- * is what `labRequirements.ts` uses. Matching on `key` alone silently returned
- * nothing for every member requirement, and because unresolved keys are dropped
- * by design the failure showed as an empty list rather than an error.
- */
-function leafByKey(key: string): LabLeaf | null {
-  for (const cat of LAB_CATEGORIES) {
-    for (const leaf of leavesOf(cat)) if (leaf.key === key || leaf.route === key) return leaf;
-  }
-  return null;
-}
-
-/**
- * Resolve a requirement's SERVER KEY (tr_ / mk_ / mxb_ / mxa_ / ear_, see
- * src/data/labKeyCatalog.ts) to the catalog leaf that opens it, plus the row
- * name. A whole lab keeps its catalog name; a lesson / page / module is named
- * for itself ("Miking: Kick Drum") but opens its lab's tile — a Miking lesson
- * the family tile whose `params.lab` is the lesson's lab. Anything else falls
- * back to `leafByKey` (an `af_*` key or a route).
- */
-function leafForRequirement(key: string): { leaf: LabLeaf; name: string } | null {
-  const info = describeLabKey(key);
-  if (!info) {
-    const leaf = leafByKey(key);
-    return leaf ? { leaf, name: leaf.name } : null;
-  }
-  for (const cat of LAB_CATEGORIES) {
-    for (const leaf of leavesOf(cat)) {
-      if (leaf.route !== info.route) continue;
-      if (info.params && (leaf.params as { lab?: string } | undefined)?.lab !== info.params.lab) continue;
-      return { leaf, name: info.area === 'training' ? leaf.name : info.name };
-    }
-  }
-  return null;
 }
 
 /**

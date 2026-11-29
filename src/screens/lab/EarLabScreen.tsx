@@ -51,6 +51,11 @@ import { trainingKeyFor } from '../../features/lab/trainingLabKeys';
 // Downloads/2026-11-29_LAB_LEARNING_PATH_PROPOSAL.md, all HOLDs accepted).
 import { learningPathLeaves, leafPathId, mikingFamilyOf, PATH_LINE, upNextIndex, VIEW_ANNOUNCEMENT } from './learningPath';
 import { labMenuViewUnreadable, setLabMenuView, useLabMenuView, type LabMenuView } from '../../features/lab/labMenuView';
+// REQUIRED / REQUIRED LESSONS marks for the learner's enrollments (owner
+// 2026-11-29: "Yes, start the build"; spec
+// Downloads/2026-11-29_REQUIRED_LABS_HIGHLIGHT_PROPOSAL.md, all 5 HOLDs
+// accepted). Read-only; the rules live in requiredLabsCore.
+import { useRequiredLabMarks, type RequiredMarks } from '../../features/lab/requiredLabs';
 // The walkthrough engine's anchor (a plain registering View; owned by the
 // walkthrough session, imported only).
 import { WalkAnchor } from '../../features/lab/walkthrough/WalkAnchor';
@@ -82,6 +87,37 @@ const FUNDAMENTALS_INTRO_MEMBER = FUNDAMENTALS_START_LINE;
 const TRAINING_INTRO_MEMBER =
   'Your members-only workbench: interactive demonstrations, visualizations, ' +
   'controls and guided experiments across every audio discipline.';
+/**
+ * The required-labs lines under the intro (2026-11-29, spec sections 2–3).
+ * The Fundamentals line says why every unfinished Fundamentals tile shows
+ * REQUIRED (HOLD 1). The unknown line is the only thing shown when the
+ * enrollments could not be checked: a failed read is never "nothing
+ * required", so no wording here ever says that.
+ */
+export const REQUIRED_FUNDAMENTALS_LINE = 'Every Audio Fundamentals lab is required for your credentials.';
+export const REQUIRED_UNKNOWN_LINE = "Couldn't check which labs your enrollments require.";
+/** What a tile's mark reads: a whole lab, or some lessons of a many-lesson
+ *  tile (HOLD 3). LeafTile's `required` prop, in both views: a marker only,
+ *  never a lock, never an order. A PLANNED tile never carries one. */
+type RequiredMark = 'whole' | 'lessons' | null;
+const REQUIRED_PILL: Readonly<Record<'whole' | 'lessons', string>> = { whole: 'REQUIRED', lessons: 'REQUIRED LESSONS' };
+const REQUIRED_SAID: Readonly<Record<'whole' | 'lessons', string>> = {
+  whole: 'Required for your enrollment. ',
+  lessons: 'Required lessons for your enrollment. ',
+};
+/** The REQUIRED / REQUIRED LESSONS pill. Blue, the Labs color (HOLD 2), in
+ *  UP NEXT's outlined shape, so it reads apart from green START HERE / FREE /
+ *  ✓ DONE and amber UP NEXT. */
+function requiredPill(req: RequiredMark): ReactNode {
+  return req ? <Text style={styles.requiredPill}>{REQUIRED_PILL[req]}</Text> : null;
+}
+/** The mark a tile carries (by its leafPathId, the path view's tile id). Pure. */
+export function requiredMarkFor(marks: RequiredMarks, leaf: Pick<LabLeaf, 'name' | 'route' | 'params'>): RequiredMark {
+  if (marks.kind !== 'set') return null;
+  const id = leafPathId(leaf);
+  if (!marks.required.has(id)) return null;
+  return marks.lessons.has(id) ? 'lessons' : 'whole';
+}
 const TRAINING_INTRO_FREE =
   'Preview everything the Advanced Training Labs include with Academy membership. ' +
   'Browse the full catalog below — unlock any lab to launch it.';
@@ -131,6 +167,23 @@ export function EarLabScreen({ navigation, route }: Props) {
   const pathLeaves = useMemo(() => (section ? learningPathLeaves(section) : []), [section]);
   const pathKeys = useMemo(() => pathLeaves.map(tileDoneKey).filter(Boolean), [pathLeaves]);
   const pathDone = useLabKeysDone(pathKeys);
+  // REQUIRED marks (2026-11-29): the same answer in both views and both menus.
+  // 'unknown' (still loading, unreadable, or an enrollment without its slug)
+  // marks nothing; only a real set marks tiles.
+  const reqMarks = useRequiredLabMarks();
+  const requiredOf = (leaf: LabLeaf) => requiredMarkFor(reqMarks, leaf);
+  // The one line under the intro: the Fundamentals reason for an enrolled
+  // learner, or the quiet unknown line when the check could not be made
+  // (unreadable, or a certificate / program still missing its slug). Nothing
+  // while the enrollments are still loading, and nothing when none is enrolled.
+  const requiredLine =
+    reqMarks.kind === 'set'
+      ? section === 'fundamentals'
+        ? REQUIRED_FUNDAMENTALS_LINE
+        : null
+      : reqMarks.kind === 'unknown' && reqMarks.reason !== 'loading'
+        ? REQUIRED_UNKNOWN_LINE
+        : null;
 
   // navigate is over-strict about the (route, params?) tuple across a union of
   // routes; go loose (the app-wide escape hatch) since routes/params come from
@@ -264,6 +317,7 @@ export function EarLabScreen({ navigation, route }: Props) {
         {/* Prose keeps the reading measure inside the wide menu (tablet only). */}
         <Text style={[styles.intro, wide && readingText]}>{intro}</Text>
         {gate === 'unconfirmed' ? <Text style={[styles.intro, wide && readingText]}>{MEMBERSHIP_NOT_CONFIRMED}</Text> : null}
+        {requiredLine ? <Text style={[styles.requiredLine, wide && readingText]}>{requiredLine}</Text> : null}
 
         {section && view === 'path' ? (
           <PathTiles
@@ -277,6 +331,7 @@ export function EarLabScreen({ navigation, route }: Props) {
             locked={(leaf) => leafLocked(leaf, section) && leaf.status !== 'development'}
             free={(leaf) => freeIncluded(leaf, section)}
             onOpen={(leaf) => openLeaf(leaf, section)}
+            required={requiredOf}
           />
         ) : shownSections.map((sec) => {
           const secLocked = sectionLocked(sec.key);
@@ -328,6 +383,7 @@ export function EarLabScreen({ navigation, route }: Props) {
                           locked={leafLocked(leaf, sec.key) && leaf.status !== 'development'}
                           free={freeIncluded(leaf, sec.key)}
                           onPress={() => openLeaf(leaf, sec.key)}
+                          required={requiredOf(leaf)}
                         />
                       ))
                     )}
@@ -378,6 +434,7 @@ function LeafTile({
   free,
   onPress,
   path,
+  required,
 }: {
   leaf: LabLeaf;
   style: StyleProp<ViewStyle>;
@@ -386,9 +443,12 @@ function LeafTile({
   onPress: () => void;
   /** LEARNING PATH view only: step, UP NEXT, MIKING eyebrow (2026-11-29). */
   path?: PathMarks;
+  required?: RequiredMark;
 }) {
   const dev = leaf.status === 'development';
   const done = useLabDone(tileDoneKey(leaf)) && !dev;
+  const req = dev ? null : (required ?? null);
+  const reqPill = requiredPill(req);
   // NARROW PHONES (checker C1, FAIL 2: at 320 wide 9 names and 41 blurbs were
   // cut). The tile is narrower there, so it takes the lines it needs: a name
   // up to three, a blurb as tileTextLines says. Nothing changes at 390.
@@ -396,19 +456,22 @@ function LeafTile({
   const lines = tileTextLines(winW);
   return (
     <GlassTile
-      style={style}
+      style={req ? [style, styles.tileRequired] : style}
       glassStyle={styles.tileFace}
       backgroundImage={labTileArt(leaf.name)}
       onPress={onPress}
-      accessibilityLabel={`${path ? `Step ${path.step}. ` : ''}${leaf.startHere ? 'Start here. ' : ''}${path?.upNext ? 'Up next. ' : ''}${path?.miking ? 'Miking, ' : ''}${leaf.name}${done ? ', done' : ''}. ${leaf.blurb}${leaf.countLine ? ` ${leaf.countLine}.` : ''}${locked ? ' Academy members only — opens the preview.' : ''}${free ? ' Included free.' : ''}`}
+      accessibilityLabel={`${path ? `Step ${path.step}. ` : ''}${leaf.startHere ? 'Start here. ' : ''}${path?.upNext ? 'Up next. ' : ''}${req ? REQUIRED_SAID[req] : ''}${path?.miking ? 'Miking, ' : ''}${leaf.name}${done ? ', done' : ''}. ${leaf.blurb}${leaf.countLine ? ` ${leaf.countLine}.` : ''}${locked ? ' Academy members only — opens the preview.' : ''}${free ? ' Included free.' : ''}`}
     >
       {path ? (
-        <PathTopLine step={path.step} upNext={path.upNext} done={done && !locked}>
+        <PathTopLine step={path.step} upNext={path.upNext} done={done && !locked} after={reqPill}>
           {leaf.startHere ? <Text style={styles.startHere}>START HERE</Text> : null}
         </PathTopLine>
       ) : (
         <>{leaf.startHere ? <Text style={styles.startHere}>START HERE</Text> : null}</>
       )}
+      {/* The category view has no top line: REQUIRED sits at the tile's top,
+          under START HERE where both apply. */}
+      {path ? null : reqPill}
       {/* The Miking family tiles lose their "Miking Techniques" heading in
           the path, so each says what it is (HOLD 6). */}
       {path?.miking ? <Text style={styles.mikingEyebrow}>MIKING</Text> : null}
@@ -439,7 +502,7 @@ function LeafTile({
  * total"; START HERE as before; UP NEXT as a small outlined pill. Markers
  * only: never a lock, never an order.
  */
-function PathTopLine({ step, upNext, done, children }: { step: number; upNext: boolean; done: boolean; children?: ReactNode }) {
+function PathTopLine({ step, upNext, done, children, after }: { step: number; upNext: boolean; done: boolean; children?: ReactNode; after?: ReactNode }) {
   return (
     <View style={styles.pathTopLine}>
       <View style={[styles.stepBadge, done && styles.stepBadgeDone]}>
@@ -448,6 +511,8 @@ function PathTopLine({ step, upNext, done, children }: { step: number; upNext: b
       {/* START HERE, exactly as the category view draws it */}
       {children}
       {upNext ? <Text style={styles.upNext}>UP NEXT</Text> : null}
+      {/* REQUIRED / REQUIRED LESSONS (2026-11-29), beside the others */}
+      {after}
     </View>
   );
 }
@@ -469,6 +534,7 @@ function PathTiles({
   locked,
   free,
   onOpen,
+  required,
 }: {
   section: LabSection;
   leaves: readonly LabLeaf[];
@@ -480,6 +546,8 @@ function PathTiles({
   locked: (leaf: LabLeaf) => boolean;
   free: (leaf: LabLeaf) => boolean;
   onOpen: (leaf: LabLeaf) => void;
+  /** The REQUIRED mark for a tile (the category view's own rule, passed in). */
+  required: (leaf: LabLeaf) => RequiredMark;
 }) {
   // UP NEXT (HOLD 4): the first tile that can show ✓ (a credit key), is not
   // done, and is OPEN to this user: the member gate says 'open', or it is a
@@ -509,6 +577,7 @@ function PathTiles({
             free={free(leaf)}
             onPress={() => onOpen(leaf)}
             path={{ step: i + 1, upNext: i === up, miking: mikingFamilyOf(leaf) !== '' }}
+            required={required(leaf)}
           />
         ))}
       </GlassPanel>
@@ -808,6 +877,41 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     paddingHorizontal: 6,
     paddingVertical: 1,
+  },
+  /** REQUIRED / REQUIRED LESSONS (2026-11-29, HOLD 2): UP NEXT's shape, in
+   *  the Labs blue. */
+  requiredPill: {
+    alignSelf: 'flex-start',
+    fontFamily: fonts.oswaldSemiBold,
+    fontSize: 10.5,
+    letterSpacing: 1.2,
+    color: colors.blue,
+    borderWidth: 1,
+    borderColor: colors.blue,
+    borderRadius: 4,
+    overflow: 'hidden',
+    paddingHorizontal: 6,
+    paddingVertical: 1,
+  },
+  /** The thin blue frame on a required tile: the GlassTile recess's own rim,
+   *  recoloured on every side (its lit rim sets per-side colors). */
+  tileRequired: {
+    borderWidth: 1.5,
+    borderColor: colors.blue,
+    borderTopColor: colors.blue,
+    borderLeftColor: colors.blue,
+    borderRightColor: colors.blue,
+    borderBottomColor: colors.blue,
+  },
+  /** The required-labs line under the intro: the path line, with a blue rule. */
+  requiredLine: {
+    fontFamily: fonts.barlowRegular,
+    fontSize: 13,
+    lineHeight: 18,
+    color: colors.textSub,
+    borderLeftWidth: 2,
+    borderLeftColor: colors.blue,
+    paddingLeft: 8,
   },
   /** MIKING over a Miking family tile's name (path view only). */
   mikingEyebrow: { fontFamily: fonts.oswaldSemiBold, fontSize: 10.5, letterSpacing: 1.4, color: colors.amberLabel },
