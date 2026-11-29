@@ -347,16 +347,8 @@ export const LESSON_02: LessonDef = {
   checkUnit: 'l02_check',
   takeaway:
     'Read the whole label on both ends — voltage, frequency, AC or DC, polarity, current and connector. When any item does not match, the answer is the right supply or cord, never an adapter.',
-  glossary: [
-    'Edison Plug',
-    'NEMA Connector',
-    'IEC Connector',
-    'Barrel Connector',
-    'Equipment Grounding Conductor',
-    'Neutral Conductor',
-    'Double Insulation',
-    'Polarity',
-  ],
+  // Exact live glossary names only (Comp A check 2026-11-29 + cable lab list 2026-08-15).
+  glossary: ['Edison Plug', 'NEMA Connector', 'IEC Connector', 'Barrel Connector', 'Equipment Grounding Conductor', 'Neutral Conductor'],
   details: [
     {
       title: 'Connectors that may or may not break a load',

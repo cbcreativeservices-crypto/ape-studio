@@ -157,16 +157,8 @@ export const LESSON_04: LessonDef = {
   checkUnit: 'l04_check',
   takeaway:
     'Never remove or repurpose protective grounding to solve noise. PE is there to carry fault current back to the source, and noise has signal-side fixes.',
-  glossary: [
-    'Equipment Grounding Conductor',
-    'Safety ground',
-    'Neutral Conductor',
-    'Ground Fault',
-    'Bonding',
-    'Chassis Ground',
-    'Class I Equipment',
-    'Double Insulation',
-  ],
+  // Exact live glossary names only (Comp A check 2026-11-29 + cable lab list 2026-08-15).
+  glossary: ['Equipment Grounding Conductor', 'Safety ground', 'Neutral Conductor', 'Ground Fault', 'Bonding', 'Chassis Ground'],
   details: [
     {
       title: 'Why the soil is not the return path',

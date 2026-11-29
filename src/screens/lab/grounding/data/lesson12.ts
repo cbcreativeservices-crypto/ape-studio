@@ -374,7 +374,8 @@ export const LESSON_12: LessonDef = {
   ],
   checkUnit: 'l12_check',
   takeaway: 'Protect people first. A show or session never outranks electrical safety.',
-  glossary: ['Protective earth', 'Circuit breaker', 'Fuse', 'GFCI', 'Extension cord', 'Power distribution', 'Class I equipment'],
+  // Exact live glossary names only (Comp A check 2026-11-29 + cable lab list 2026-08-15).
+  glossary: ['Equipment Grounding Conductor', 'Circuit Breaker', 'Fuse', 'GFCI'],
   details: [
     {
       title: 'Stored energy',

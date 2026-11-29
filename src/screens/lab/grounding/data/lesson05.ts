@@ -332,16 +332,8 @@ export const LESSON_05: LessonDef = {
   checkUnit: 'l05_check',
   takeaway:
     'Inspect before connecting, know which protection actually sees which fault, and stop when in doubt.',
-  glossary: [
-    'Circuit Breaker',
-    'Fuse',
-    'GFCI',
-    'RCD (Residual Current Device)',
-    'Ground Fault',
-    'Surge Protector',
-    'Overload',
-    'Cable Inspection',
-  ],
+  // Exact live glossary names only (Comp A check 2026-11-29 + cable lab list 2026-08-15).
+  glossary: ['Circuit Breaker', 'Fuse', 'GFCI', 'RCD', 'Ground Fault', 'Surge Protector', 'Cable Inspection'],
   details: [
     {
       title: 'What a receptacle tester can and cannot tell you',

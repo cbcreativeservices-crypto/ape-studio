@@ -164,7 +164,8 @@ export const LESSON_08: LessonDef = {
   checkUnit: 'l08_check',
   takeaway:
     'Treat a ground loop as a clue, not a verdict. Check for hazards first, then fix noise in the signal path, never in the protective earth.',
-  glossary: ['Ground loop', 'Protective earth', 'Isolation transformer', 'Balanced', 'Common-mode rejection', 'Hum', 'RF interference', 'DI box'],
+  // Exact live glossary names only (Comp A check 2026-11-29 + cable lab list 2026-08-15).
+  glossary: ['Ground loop', 'Equipment Grounding Conductor', 'Balanced line', 'Common-mode rejection', 'Hum', 'RF interference', 'Direct box'],
   details: [
     {
       title: 'Why the outlet does not decide it',

@@ -39,6 +39,24 @@ Lesson text, checks and the capstone written as data (`src/screens/lab/grounding
 Not yet wired into the app (no route, no catalog row, no LAB_UNITS entry). Glossary names PAUSED until the
 Comp A check returns.
 
-## Server check results
+## 2026-11-29 — Owner: "Start Phase 3."
 
-_Pending Comp A's return._
+Pure engines in `src/screens/lab/grounding/engine/` (idealResistiveLoad, evaluateDistribution,
+evaluateFaultScenario, differentialSignal, evaluateRouting, evaluateCapstone + num helpers), pinned by
+`test/groundingElectricalEngines_20261129.test.ts` (57 tests: every spec number, refusals, capstone §16 cases,
+state-id mapping against the lesson data). Ohm's law / power calls the Calculator Lab's `ohmspower` function;
+the continuous-load check is local (no shared calculator does noncontinuous + 1.25 × continuous).
+**For the audio-expert review:** the routing-risk weights in `evaluateRouting.ts` are a coarse teaching model
+written for this lab, not a value from the spec.
+
+## Server check results (Comp A, 2026-11-29 — read-only; full return in `SERVER_CHECK_RESULTS_2026_11_29.md`)
+
+- `mark_lab_complete` RAISES `lab_not_found` when no ACTIVE `labs` row has the key (an inactive row counts as missing), so a completion stays unsent and is retried — the plan's "switch" works as assumed.
+- `refresh_audio_fundamentals_credit` counts only active `audio_fundamentals` labs and is promote-only (a `complete` row keeps `complete` and its date); it never touches `credential_awards`.
+- Trigger `trg_labs_recompute_af` (after INSERT / DELETE / UPDATE of `area`, `is_active`) recomputes EVERY learner with any lab progress.
+- `lab_requirements_enforced()` is a constant `true` — not a usable switch.
+- `labs.is_active` defaults to TRUE. 12 active Fundamentals labs; highest `sort_order` 110; `af_grounding_electrical` absent. Suggested `sort_order` 120 (after Gain Staging; matches the new category after Signal).
+- Glossary: lesson link lists rewritten to exact live names only (Comp A's 57 + the cable lab's verified list); names not in the glossary are no longer linked (e.g. Isolation transformer, Twisted pair, Dimmer, Harmonics, Class I Equipment, Double Insulation, Extension cord, Volt-Ampere).
+
+### PAUSED — activation detail for the owner (arises from the trigger above; refines D3)
+Adding the ACTIVE row raises the Fundamentals requirement to 13 labs for every learner at once. A learner whose app version cannot get the lab (an older build whose fingerprint never receives the update) would then need a lab they cannot open, and their Final Exam stays closed. Suggestion: insert the row with `is_active = false` when the update ships, and switch it on only once every supported app version can open the lab (checked by fingerprint). Owner to rule before Phase 9.

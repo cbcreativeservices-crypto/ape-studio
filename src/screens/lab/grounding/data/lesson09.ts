@@ -301,7 +301,8 @@ export const LESSON_09: LessonDef = {
   checkUnit: 'l09_check',
   takeaway:
     'Route for electrical integrity as well as physical safety: keep distance from power, keep parallel runs short, cross near a right angle, and escalate when there is no allowed route.',
-  glossary: ['Electromagnetic interference', 'RF interference', 'Shield', 'Twisted pair', 'Balanced', 'Dimmer', 'DI box', 'Impedance'],
+  // Exact live glossary names only (Comp A check 2026-11-29 + cable lab list 2026-08-15).
+  glossary: ['Electromagnetic Interference', 'RF interference', 'shield', 'Balanced line', 'Direct box', 'Impedance'],
   details: [
     {
       title: 'Three kinds of coupling',

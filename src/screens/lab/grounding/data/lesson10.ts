@@ -176,7 +176,8 @@ export const LESSON_10: LessonDef = {
   checkUnit: 'l10_check',
   takeaway:
     'Name the noise by what you hear, see and read, then treat it as evidence to test, not a verdict.',
-  glossary: ['Hum', 'Buzz', 'Hiss', 'Harmonics', 'Spectrum analyzer', 'Ripple', 'RF interference', 'Noise floor'],
+  // Exact live glossary names only (Comp A check 2026-11-29 + cable lab list 2026-08-15).
+  glossary: ['Hum', 'Buzz', 'Hiss', 'Ripple', 'RF interference', 'Noise Floor'],
   details: [
     {
       title: 'Why 120 Hz (100 Hz)?',

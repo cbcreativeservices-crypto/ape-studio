@@ -159,7 +159,8 @@ export const LESSON_07: LessonDef = {
   checkUnit: 'l07_check',
   takeaway:
     'Shield on pin 1 at both ends is the standard. Exceptions are labeled and limited. Isolation happens in the signal path, and protective earth stays connected on every device.',
-  glossary: ['Shield', 'XLR', 'Pin 1', 'Phantom power', 'Isolation transformer', 'DI box', 'Chassis ground', 'Protective earth'],
+  // Exact live glossary names only (Comp A check 2026-11-29 + cable lab list 2026-08-15).
+  glossary: ['shield', 'XLR Connector', 'Pin 1 Problem', 'Phantom Power', 'Direct box', 'Chassis Ground', 'Equipment Grounding Conductor'],
   details: [
     {
       title: 'The "pin 1 problem"',

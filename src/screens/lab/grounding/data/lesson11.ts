@@ -256,7 +256,8 @@ export const LESSON_11: LessonDef = {
   ],
   checkUnit: 'l11_check',
   takeaway: 'Hazard check first, every time. Then evidence, one change at a time, and a written record.',
-  glossary: ['Ground loop', 'Phantom power', 'Signal chain', 'Cable tester', 'Gain staging', 'Dimmer', 'Protective earth', 'Isolation transformer'],
+  // Exact live glossary names only (Comp A check 2026-11-29 + cable lab list 2026-08-15).
+  glossary: ['Ground loop', 'Phantom Power', 'Cable Tester', 'Equipment Grounding Conductor'],
   details: [
     {
       title: 'What a cable tester can and cannot tell you',

@@ -188,16 +188,8 @@ export const LESSON_03: LessonDef = {
   checkUnit: 'l03_check',
   takeaway:
     'Plan power from real nameplate currents and verified distribution — circuit, cord and strip — never from free sockets or assumptions.',
-  glossary: [
-    'Circuit Breaker',
-    'Branch Circuit',
-    'Ampere',
-    'Power Factor',
-    'Volt-Ampere (VA)',
-    'Inrush Current',
-    'Voltage Drop',
-    'Power Distribution',
-  ],
+  // Exact live glossary names only (Comp A check 2026-11-29 + cable lab list 2026-08-15).
+  glossary: ['Circuit Breaker', 'Branch circuit', 'Power Factor', 'Inrush Current', 'Voltage Drop'],
   details: [
     {
       title: 'Watts, volt-amperes and power factor',

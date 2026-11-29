@@ -191,16 +191,8 @@ export const LESSON_01: LessonDef = {
   checkUnit: 'l01_check',
   takeaway:
     'Electricity follows every conductive path available to it, including a person, and it can injure people. Signal and power do different jobs and are never treated as the same thing.',
-  glossary: [
-    'Voltage',
-    'Current',
-    'Resistance',
-    'Impedance',
-    "Ohm's Law",
-    'Alternating Current (AC)',
-    'Direct Current (DC)',
-    'Short Circuit',
-  ],
+  // Exact live glossary names only (Comp A check 2026-11-29 + cable lab list 2026-08-15).
+  glossary: ['Voltage', 'Current', 'Resistance', 'Impedance', "Ohm's Law", 'Short circuit', 'Alternating current', 'Direct current'],
   details: [
     {
       title: 'Impedance, briefly',

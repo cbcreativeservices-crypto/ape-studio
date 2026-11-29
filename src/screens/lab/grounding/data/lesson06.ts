@@ -208,16 +208,8 @@ export const LESSON_06: LessonDef = {
   checkUnit: 'l06_check',
   takeaway:
     'Balance comes from matched impedances, not from the plug. Choose each cable for its job and for the gear at both ends, and keep signal and speaker power apart.',
-  glossary: [
-    'Balanced Connection',
-    'Unbalanced Connection',
-    'Common-Mode Rejection',
-    'XLR Connector',
-    'TRS Connector (Tip-Ring-Sleeve)',
-    'DI Box',
-    'Speaker cable',
-    'Impedance',
-  ],
+  // Exact live glossary names only (Comp A check 2026-11-29 + cable lab list 2026-08-15).
+  glossary: ['Balanced Connection', 'Unbalanced Connection', 'Common-mode rejection', 'XLR Connector', 'TRS Connector (Tip-Ring-Sleeve)', 'Direct box', 'Speaker cable', 'Impedance'],
   details: [
     {
       title: 'Why “balanced” is about impedance',
