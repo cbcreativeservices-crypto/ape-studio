@@ -12,8 +12,8 @@
  * accessibility label both read from it, so it never has to be changed twice.
  * Fully data-driven from labCatalog.
  */
-import { useRef, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions, type StyleProp, type ViewStyle } from 'react-native';
+import { useMemo, useRef, useState, type ReactNode } from 'react';
+import { AccessibilityInfo, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions, type StyleProp, type ViewStyle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { colors, fonts } from '../../theme/tokens';
@@ -45,8 +45,15 @@ import { safeGoBack } from '../../lib/safeGoBack';
 // The ✓ on a finished lab's tile (lab fix round 1, 2026-11-14): READ-ONLY
 // from the existing lab-credit store, the same "done" the old category
 // screen's rows showed (LabCategoryScreen useLabDone). Nothing is written.
-import { useLabDone } from '../../features/lab/labCompletion';
+import { useLabDone, useLabKeysDone } from '../../features/lab/labCompletion';
 import { trainingKeyFor } from '../../features/lab/trainingLabKeys';
+// LEARNING PATH view (owner 2026-11-29: "yes start the build"; spec
+// Downloads/2026-11-29_LAB_LEARNING_PATH_PROPOSAL.md, all HOLDs accepted).
+import { learningPathLeaves, leafPathId, mikingFamilyOf, PATH_LINE, upNextIndex, VIEW_ANNOUNCEMENT } from './learningPath';
+import { labMenuViewUnreadable, setLabMenuView, useLabMenuView, type LabMenuView } from '../../features/lab/labMenuView';
+// The walkthrough engine's anchor (a plain registering View; owned by the
+// walkthrough session, imported only).
+import { WalkAnchor } from '../../features/lab/walkthrough/WalkAnchor';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'EarLab'>;
 
@@ -105,6 +112,25 @@ export function EarLabScreen({ navigation, route }: Props) {
   const wide = useWideOnTablet();
   const { width: winW } = useWindowDimensions();
   const tabletTile = winW >= 1100 ? styles.tileQuarter : styles.tileThird;
+
+  // BY CATEGORY / LEARNING PATH (2026-11-29). One saved choice for both menus
+  // (HOLD 3), BY CATEGORY by default (HOLD 1). A tap is held for this visit in
+  // `visitView`; it is saved only when the stored value could be READ — an
+  // unreadable value is never written over (createLocalStore). Single-section
+  // menus only: the combined list keeps its categories.
+  const savedView = useLabMenuView();
+  const [visitView, setVisitView] = useState<LabMenuView | null>(null);
+  const view: LabMenuView = section ? (visitView ?? savedView) : 'category';
+  const changeView = (next: LabMenuView) => {
+    if (next === view) return;
+    setVisitView(next);
+    if (!labMenuViewUnreadable()) void setLabMenuView(next);
+    AccessibilityInfo.announceForAccessibility(VIEW_ANNOUNCEMENT[next]);
+  };
+  // The path's tiles: the SAME leaves the category view draws, in path order.
+  const pathLeaves = useMemo(() => (section ? learningPathLeaves(section) : []), [section]);
+  const pathKeys = useMemo(() => pathLeaves.map(tileDoneKey).filter(Boolean), [pathLeaves]);
+  const pathDone = useLabKeysDone(pathKeys);
 
   // navigate is over-strict about the (route, params?) tuple across a union of
   // routes; go loose (the app-wide escape hatch) since routes/params come from
@@ -232,11 +258,27 @@ export function EarLabScreen({ navigation, route }: Props) {
       </View>
 
       <ScrollView contentContainerStyle={[styles.scroll, cardColumn, wide]}>
+        {/* The two-part switch (2026-11-29): under the title row, above the
+            intro. Never a pulldown; no animation. */}
+        {section ? <LabMenuViewSwitch view={view} onChange={changeView} /> : null}
         {/* Prose keeps the reading measure inside the wide menu (tablet only). */}
         <Text style={[styles.intro, wide && readingText]}>{intro}</Text>
         {gate === 'unconfirmed' ? <Text style={[styles.intro, wide && readingText]}>{MEMBERSHIP_NOT_CONFIRMED}</Text> : null}
 
-        {shownSections.map((sec) => {
+        {section && view === 'path' ? (
+          <PathTiles
+            section={section}
+            leaves={pathLeaves}
+            done={pathDone}
+            gateOpen={gate === 'open'}
+            wide={!!wide}
+            tileStyle={tablet ? tabletTile : styles.tileHalf}
+            panelStyle={[styles.tileGrid, !tablet && styles.tilePanelPhone]}
+            locked={(leaf) => leafLocked(leaf, section) && leaf.status !== 'development'}
+            free={(leaf) => freeIncluded(leaf, section)}
+            onOpen={(leaf) => openLeaf(leaf, section)}
+          />
+        ) : shownSections.map((sec) => {
           const secLocked = sectionLocked(sec.key);
           return (
             <View key={sec.key} style={styles.section}>
@@ -327,18 +369,23 @@ export function tileDoneKey(leaf: Pick<LabLeaf, 'key' | 'route'>): string {
  *     three lines (34 of 65 at 390 wide); the full blurb is still read aloud;
  *   • a quiet ✓ DONE once the lab's credit is done (read-only).
  */
+type PathMarks = { step: number; upNext: boolean; miking: boolean };
+
 function LeafTile({
   leaf,
   style,
   locked,
   free,
   onPress,
+  path,
 }: {
   leaf: LabLeaf;
   style: StyleProp<ViewStyle>;
   locked: boolean;
   free: boolean;
   onPress: () => void;
+  /** LEARNING PATH view only: step, UP NEXT, MIKING eyebrow (2026-11-29). */
+  path?: PathMarks;
 }) {
   const dev = leaf.status === 'development';
   const done = useLabDone(tileDoneKey(leaf)) && !dev;
@@ -353,9 +400,18 @@ function LeafTile({
       glassStyle={styles.tileFace}
       backgroundImage={labTileArt(leaf.name)}
       onPress={onPress}
-      accessibilityLabel={`${leaf.startHere ? 'Start here. ' : ''}${leaf.name}${done ? ', done' : ''}. ${leaf.blurb}${leaf.countLine ? ` ${leaf.countLine}.` : ''}${locked ? ' Academy members only — opens the preview.' : ''}${free ? ' Included free.' : ''}`}
+      accessibilityLabel={`${path ? `Step ${path.step}. ` : ''}${leaf.startHere ? 'Start here. ' : ''}${path?.upNext ? 'Up next. ' : ''}${path?.miking ? 'Miking, ' : ''}${leaf.name}${done ? ', done' : ''}. ${leaf.blurb}${leaf.countLine ? ` ${leaf.countLine}.` : ''}${locked ? ' Academy members only — opens the preview.' : ''}${free ? ' Included free.' : ''}`}
     >
-      {leaf.startHere ? <Text style={styles.startHere}>START HERE</Text> : null}
+      {path ? (
+        <PathTopLine step={path.step} upNext={path.upNext} done={done && !locked}>
+          {leaf.startHere ? <Text style={styles.startHere}>START HERE</Text> : null}
+        </PathTopLine>
+      ) : (
+        <>{leaf.startHere ? <Text style={styles.startHere}>START HERE</Text> : null}</>
+      )}
+      {/* The Miking family tiles lose their "Miking Techniques" heading in
+          the path, so each says what it is (HOLD 6). */}
+      {path?.miking ? <Text style={styles.mikingEyebrow}>MIKING</Text> : null}
       <Text style={styles.tileName} numberOfLines={lines.name}>{leaf.name}</Text>
       <Text style={styles.tileSub} numberOfLines={lines.blurb}>{leaf.tileBlurb ?? leaf.blurb}</Text>
       {/* A count (the Miking family tiles' "17 Miking Lab
@@ -374,6 +430,128 @@ function LeafTile({
         <Text style={styles.freeTag}>FREE</Text>
       ) : null}
     </GlassTile>
+  );
+}
+
+/**
+ * A path tile's top line (2026-11-29): its step number, amber (green on dark
+ * once the lab shows ✓ DONE), never under 9 pt (fitValue) and never "N of
+ * total"; START HERE as before; UP NEXT as a small outlined pill. Markers
+ * only: never a lock, never an order.
+ */
+function PathTopLine({ step, upNext, done, children }: { step: number; upNext: boolean; done: boolean; children?: ReactNode }) {
+  return (
+    <View style={styles.pathTopLine}>
+      <View style={[styles.stepBadge, done && styles.stepBadgeDone]}>
+        <Text style={[styles.stepNum, done && styles.stepNumDone]} {...fitValue(13)}>{step}</Text>
+      </View>
+      {/* START HERE, exactly as the category view draws it */}
+      {children}
+      {upNext ? <Text style={styles.upNext}>UP NEXT</Text> : null}
+    </View>
+  );
+}
+
+/**
+ * LEARNING PATH view (2026-11-29): no category headings, one line under the
+ * intro, then the SAME glass tiles in the same grid, in path order. Locks,
+ * FREE, ✓ DONE, START HERE and every open go through the category view's own
+ * rules (passed in), so the two views can never disagree.
+ */
+function PathTiles({
+  section,
+  leaves,
+  done,
+  gateOpen,
+  wide,
+  tileStyle,
+  panelStyle,
+  locked,
+  free,
+  onOpen,
+}: {
+  section: LabSection;
+  leaves: readonly LabLeaf[];
+  done: ReadonlySet<string>;
+  gateOpen: boolean;
+  wide: boolean;
+  tileStyle: StyleProp<ViewStyle>;
+  panelStyle: StyleProp<ViewStyle>;
+  locked: (leaf: LabLeaf) => boolean;
+  free: (leaf: LabLeaf) => boolean;
+  onOpen: (leaf: LabLeaf) => void;
+}) {
+  // UP NEXT (HOLD 4): the first tile that can show ✓ (a credit key), is not
+  // done, and is OPEN to this user: the member gate says 'open', or it is a
+  // free Fundamentals lab. Never decided from `resolved` alone.
+  const up = upNextIndex(
+    section,
+    leaves.map((leaf) => {
+      const key = tileDoneKey(leaf);
+      const dev = leaf.status === 'development';
+      return {
+        trackable: key !== '' && !dev,
+        done: key !== '' && !dev && done.has(key),
+        open: !dev && (gateOpen || (section === 'fundamentals' && !leaf.member)),
+      };
+    }),
+  );
+  return (
+    <>
+      <Text style={[styles.pathLine, wide && readingText]}>{PATH_LINE[section]}</Text>
+      <GlassPanel style={panelStyle}>
+        {leaves.map((leaf, i) => (
+          <LeafTile
+            key={`path:${leafPathId(leaf)}`}
+            leaf={leaf}
+            style={tileStyle}
+            locked={locked(leaf)}
+            free={free(leaf)}
+            onPress={() => onOpen(leaf)}
+            path={{ step: i + 1, upNext: i === up, miking: mikingFamilyOf(leaf) !== '' }}
+          />
+        ))}
+      </GlassPanel>
+    </>
+  );
+}
+
+/** The two-part switch's halves, in order (never a pulldown). */
+const VIEW_CHOICES: readonly { view: LabMenuView; label: string; said: string }[] = [
+  { view: 'category', label: 'BY CATEGORY', said: 'By category' },
+  { view: 'path', label: 'LEARNING PATH', said: 'Learning path' },
+];
+
+/**
+ * BY CATEGORY / LEARNING PATH (2026-11-29). Selected half filled amber with
+ * dark text, the other outlined amber; each half a button with a selected
+ * state, at least 44 pt tall; no animation. The guided walkthrough lights it
+ * through the WalkAnchor 'labmenu.viewSwitch' (its walk definition and
+ * callout belong to the walkthrough engine, not here); the testID / nativeID
+ * stay for tests and tools.
+ */
+function LabMenuViewSwitch({ view, onChange }: { view: LabMenuView; onChange: (v: LabMenuView) => void }) {
+  return (
+    <WalkAnchor id="labmenu.viewSwitch">
+      <View testID="lab-menu-view-switch" nativeID="lab-menu-view-switch" style={styles.viewSwitch}>
+        {VIEW_CHOICES.map((c) => {
+          const on = c.view === view;
+          return (
+            <Pressable
+              key={c.view}
+              testID={`lab-menu-view-${c.view}`}
+              onPress={() => onChange(c.view)}
+              accessibilityRole="button"
+              accessibilityLabel={c.said}
+              accessibilityState={{ selected: on }}
+              style={({ pressed }) => [styles.viewHalf, on && styles.viewHalfOn, pressed && !on && styles.viewHalfPressed]}
+            >
+              <Text style={[styles.viewText, on && styles.viewTextOn]}>{c.label}</Text>
+            </Pressable>
+          );
+        })}
+      </View>
+    </WalkAnchor>
   );
 }
 
@@ -573,7 +751,10 @@ const styles = StyleSheet.create({
     fontSize: 10.5,
     letterSpacing: 1.2,
     color: '#0c0c0c',
-    backgroundColor: colors.amber,
+    // GREEN (owner 2026-11-29: "color 'start here' green so it is more
+    // noticeable"): the app's green token; dark text on it ≈ 11:1 contrast,
+    // and Low-Light's wash dims it like every other static color.
+    backgroundColor: colors.green,
     borderRadius: 4,
     overflow: 'hidden',
     paddingHorizontal: 6,
@@ -581,6 +762,55 @@ const styles = StyleSheet.create({
   },
   /** ✓ DONE (2026-11-14): quiet, no counts. */
   doneTag: { fontFamily: fonts.oswaldSemiBold, fontSize: 10.5, letterSpacing: 1.2, color: colors.green },
+
+  // BY CATEGORY / LEARNING PATH (2026-11-29; mockup
+  // Downloads/2026-11-29_LAB_LEARNING_PATH_MOCKUP.html).
+  viewSwitch: { flexDirection: 'row', borderWidth: 1.5, borderColor: colors.amber, borderRadius: 10, overflow: 'hidden' },
+  viewHalf: { flex: 1, minHeight: 44, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 8, paddingVertical: 6 },
+  viewHalfOn: { backgroundColor: colors.amber },
+  viewHalfPressed: { backgroundColor: '#1f1a0e' },
+  viewText: { fontFamily: fonts.oswaldSemiBold, fontSize: 13, letterSpacing: 1.2, color: colors.amber, textAlign: 'center' },
+  viewTextOn: { color: '#0c0c0c' },
+  /** The one line under the intro in path view. */
+  pathLine: {
+    fontFamily: fonts.barlowRegular,
+    fontSize: 13,
+    lineHeight: 18,
+    color: colors.textSub,
+    borderLeftWidth: 2,
+    borderLeftColor: colors.amberLabel,
+    paddingLeft: 8,
+  },
+  pathTopLine: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 6 },
+  /** The step number: amber, green on dark once done. */
+  stepBadge: {
+    minWidth: 22,
+    minHeight: 22,
+    borderRadius: 11,
+    paddingHorizontal: 6,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: colors.amber,
+  },
+  stepBadgeDone: { backgroundColor: '#163a20' },
+  stepNum: { fontFamily: fonts.oswaldSemiBold, fontSize: 13, color: '#0c0c0c' },
+  stepNumDone: { color: colors.green },
+  /** UP NEXT: START HERE's shape, outlined instead of filled. */
+  upNext: {
+    alignSelf: 'flex-start',
+    fontFamily: fonts.oswaldSemiBold,
+    fontSize: 10.5,
+    letterSpacing: 1.2,
+    color: colors.amber,
+    borderWidth: 1,
+    borderColor: colors.amber,
+    borderRadius: 4,
+    overflow: 'hidden',
+    paddingHorizontal: 6,
+    paddingVertical: 1,
+  },
+  /** MIKING over a Miking family tile's name (path view only). */
+  mikingEyebrow: { fontFamily: fonts.oswaldSemiBold, fontSize: 10.5, letterSpacing: 1.4, color: colors.amberLabel },
 
   // Subject header (its labs are the tappable rows beneath).
   catLabel: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingTop: 2 },
