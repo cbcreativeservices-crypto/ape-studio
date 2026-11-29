@@ -49,6 +49,8 @@ This is the owner's call, not a silent edit, because it changes what appears und
 
 ## 4. Apple App Store — APPROVED 2026-11-27, owner
 
+> 🟢 **IN THE STORES 2026-11-28 (Comp A):** this approved text (42 career families) is the text in App Store Connect: description, keywords and the subtitle `Trusted Glossary & Calculators`, submitted with iOS 1.0.1 (44) at 5:23 PM PT.
+
 Approved copy (theme "accuracy and trust"), relayed by Comp A 2026-11-27 17:22 PT. **Use it word for word; do not rewrite.** The owner enters it in App Store Connect himself.
 
 | Field | Limit | Approved | Length |
@@ -62,6 +64,8 @@ Approved copy (theme "accuracy and trust"), relayed by Comp A 2026-11-27 17:22 P
 
 ## 5. Google Play — APPROVED 2026-11-27, owner
 
+> 🟢 **IN THE STORES 2026-11-28 (Comp A):** this approved text (42 career families) is the Play listing; the full description is in review with Android 1.0.1 (25), sent ~6:19 PM PT.
+
 | Field | Limit | Approved | Length |
 |---|---|---|---|
 | Title | 30 | `Pro Audio Training Academy` (unchanged) | 26 |
@@ -69,6 +73,8 @@ Approved copy (theme "accuracy and trust"), relayed by Comp A 2026-11-27 17:22 P
 | Full description | 4000 | see §6 | 3,996 |
 
 ## 6. Long description — APPROVED 2026-11-27, owner
+
+> 🟢 **IN THE STORES 2026-11-28 (Comp A):** both stores carry this approved body with "Explore 42 career families" (Apple submitted; Play in review).
 
 The body is the same on both stores; each keeps its own SUBSCRIPTIONS section from the live listing. Source files: `Downloads/2026-11-27_COMP_A_TO_CCODE_STORE_LISTING/APPLE_DESCRIPTION_APPROVED.txt` (3,969) and `PLAY_DESCRIPTION_APPROVED.txt` (3,996).
 
