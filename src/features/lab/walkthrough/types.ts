@@ -93,6 +93,11 @@ export type StepWiring = {
   noticeAnchor?: AnchorId | AnchorId[];
   /** When the DO part counts as done; missing = NEXT. */
   done?: DoneRule;
+  /** Values the step needs to STAY where an earlier step left them (owner
+   *  2026-11-29, step 4: never ask to "keep" a value the student cannot see).
+   *  The step's DO says they are already there; while one is not, the card
+   *  shows its `hint` and the step does not count. Its readout is lit. */
+  keep?: { rule: DoneRule; hint: string }[];
 };
 
 /** One Tour card: the element it explains, a heading and one line (≤ 120
@@ -136,6 +141,9 @@ export type Walk = {
   freePlay: string;
   /** Boxes inside the display drawing (`glass:<name>` anchors). */
   glass?: Record<string, GlassBox>;
+  /** The on-screen names of the page's controls by walk name (`src` →
+   *  'SOURCE'), for the card's own hints ("Tap TIME first…"). */
+  labels?: Record<string, string>;
   /** Everything new on this page that must get its own callout (H7): every
    *  dock key, every readout and the display. A test checks each one is
    *  named by a Tour card or a step on this page. */

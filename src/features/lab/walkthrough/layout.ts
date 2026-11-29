@@ -63,7 +63,13 @@ export function dimPanes(holes: readonly Rect[], W: number, H: number): Rect[] {
   return out;
 }
 
-export type CardSlot = { top?: number; bottom?: number; maxHeight: number };
+export type CardSlot = { top?: number; bottom?: number; maxHeight: number; compact?: true };
+
+/** The one-line DO card (owner 2026-11-29, step 4 on a small phone with a
+ *  tray open): when no band holds the whole card beside every lit spot, a DO
+ *  card shrinks to its DO line and ✕ so the readouts and the display it talks
+ *  about stay in view, rather than sitting on them. */
+export const CARD_COMPACT_H = 60;
 
 /**
  * Where the card sits: in the tallest free band between the tab row and the
@@ -87,6 +93,8 @@ export function placeCard(i: {
   /** The spot the card talks about first (its edge is the one hugged). */
   primary?: Rect | null;
   cardH: number;
+  /** This card may shrink to its one-line form (a DO card with nothing else to say). */
+  compactOk?: boolean;
 }): CardSlot {
   const lo = Math.max(0, i.topLimit + CARD_GAP);
   const hi = Math.min(i.H, i.bottomLimit - CARD_GAP);
@@ -132,6 +140,11 @@ export function placeCard(i: {
   const tallest = (free: [number, number][]) => free.sort((x, y) => y[1] - y[0] - (x[1] - x[0]))[0];
   const b2 = tallest(bands(all).filter(([a, b]) => b - a >= CARD_MIN_H));
   if (b2) return place(b2);
+  // 2b. A DO card shrinks to one line before it covers what to watch.
+  if (i.compactOk) {
+    const bc = pick(bands(all), CARD_COMPACT_H);
+    if (bc) return { ...place(bc), compact: true };
+  }
   // 3. Only then over a SOFT spot, never a control.
   const b3 = pick(bands(i.hard), need) ?? pick(bands(i.hard), CARD_MIN_H) ?? tallest(bands(i.hard)) ?? [lo, hi];
   return place(b3);

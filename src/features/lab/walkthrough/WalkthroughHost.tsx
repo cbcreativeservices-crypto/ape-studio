@@ -47,14 +47,14 @@ import {
   type CarriedLabTerm,
 } from '../../intro/screenIntros';
 import { screenIntroBusyId, setScreenIntroCardBusy } from '../screenGuide/screenIntroCardStore';
-import { measureGuideRegion, measureView, scrollWellBy, type GuideRegionKey } from '../screenGuide/guideRegions';
+import { measureGuideRegion, measureView, type GuideRegionKey } from '../screenGuide/guideRegions';
 import { useScreenGuideTakeover, type ScreenGuideTakeoverHandlers } from '../screenGuide/ScreenGuide';
-import { SCREEN_INTRO_TEXT } from '../screenGuide/types';
-import { ruleLeaves, ruleShowable, showMePlan } from './evaluate';
+import { SCREEN_INTRO_TEXT, SCREEN_INTRO_WALK_NOTE } from '../screenGuide/types';
+import { leafHolds, ruleLeaves, ruleShowable, showMePlan } from './evaluate';
 import { createWalkRunner, walkItems, type WalkRunner, type WalkView } from './flow';
-import { CARD_GAP, clipRect, dimPanes, glassRect, padRect, placeCard, type CardSlot, type Rect } from './layout';
+import { CARD_GAP, CARD_MIN_H, clipRect, dimPanes, glassRect, overlaps, padRect, placeCard, type CardSlot, type Rect } from './layout';
 import { GuideMeMenu } from './GuideMeKey';
-import { onWalkStartRequest, onWalkUse, requestLabNotesOpen, setWalkFocus, useRackFull, useRackLane, useRackTray } from './walkFocus';
+import { onWalkStartRequest, onWalkUse, setWalkFocus, setWalkHandoff, setWalkUp, takeWalkHandoff, useRackFull, useRackLane, useRackTray } from './walkFocus';
 import { autoStartFrom, markWalkAt, markWalkEnded, useWalkEntry } from './walkthroughStore';
 import { WALK_IDLE_MS, type AnchorId, type DoneRule, type WalkBinding, type WalkStep } from './types';
 
@@ -72,8 +72,6 @@ const REMEASURE_MS = 350;
  */
 const NOTICE_KEEP_USE_MS = 900;
 const NOTICE_KEEP_CHANGE_MS = 3000;
-/** A part of the reading well taller than this share of it goes to its top. */
-const WELL_TALL_SHARE = 0.45;
 /** "Show me": the pause between two moves, and a glide's length. */
 const SHOW_GAP_MS = 750;
 const SHOW_GLIDE_MS = 480;
@@ -95,6 +93,10 @@ export const WALK_TEXT = {
   /** `lane:<name>` while the lane drives something else. */
   laneHint: (label: string) => `Tap ${label} first to put it on the slider.`,
   nextHint: 'Tap NEXT › to go on.',
+  /** Another key's tray covers a control this step needs (never auto-closed). */
+  trayCovers: (label: string) => `Close the ${label} tray (its ✕) to reach this step’s control.`,
+  /** The opening card on LEARN (a walk lab's first visit lands there). */
+  startOnExplore: 'START ON EXPLORE ›',
   /** More of the NOTICE / WHY below the fold of a small card. */
   more: '▾ MORE',
 } as const;
@@ -147,11 +149,12 @@ export function viewAnchors(v: WalkView): AnchorId[] {
 }
 
 type Lit = { rect: Rect; hard: boolean; key: string };
-type Layout = { W: number; H: number; tabsBottom: number; lit: Lit[]; displayMissing: boolean };
+type Layout = { W: number; H: number; tabsBottom: number; lit: Lit[]; displayMissing: boolean; coveredBy: string | null; avoid: Rect | null };
 
 function sameLayout(a: Layout | null, b: Layout): boolean {
   if (!a) return false;
-  if (a.W !== b.W || a.H !== b.H || a.tabsBottom !== b.tabsBottom || a.displayMissing !== b.displayMissing || a.lit.length !== b.lit.length) return false;
+  if (a.W !== b.W || a.H !== b.H || a.tabsBottom !== b.tabsBottom || a.displayMissing !== b.displayMissing || a.coveredBy !== b.coveredBy || a.lit.length !== b.lit.length) return false;
+  if (JSON.stringify(a.avoid) !== JSON.stringify(b.avoid)) return false;
   return a.lit.every((l, i) => {
     const m = b.lit[i];
     return l.key === m.key && Math.abs(l.rect.x - m.rect.x) < 1 && Math.abs(l.rect.y - m.rect.y) < 1 && Math.abs(l.rect.w - m.rect.w) < 1 && Math.abs(l.rect.h - m.rect.h) < 1;
@@ -168,7 +171,7 @@ function blockedReason(rule: DoneRule | undefined, blocked: WalkBinding['blocked
   return null;
 }
 
-export function WalkthroughHost({ binding }: { binding: WalkBinding }) {
+export function WalkthroughHost({ binding, session }: { binding: WalkBinding; session?: string }) {
   const { walk, state, setters, blocked } = binding;
   const bypass = devBypass('alwaysShowIntros');
   const entry = useWalkEntry(walk.id);
@@ -179,9 +182,18 @@ export function WalkthroughHost({ binding }: { binding: WalkBinding }) {
   const stateRef = useRef(state);
   stateRef.current = state;
   const runnerRef = useRef<WalkRunner | null>(null);
+  // HANDOFF (owner 2026-11-29, one first-visit surface): the LEARN tab's
+  // opening card was this walk's first card; the walk carries on here at
+  // once, from the very first frame (no gate, no wait: the student tapped).
+  const handoffDone = useRef(false);
+  const [handoffAt] = useState(() => takeWalkHandoff(walk.id, session));
+  if (!handoffDone.current) {
+    handoffDone.current = true;
+    if (handoffAt != null) runnerRef.current = createWalkRunner(walk, state, handoffAt);
+  }
   const [tick, setTick] = useState(0);
   const bump = useCallback(() => setTick((t) => t + 1), []);
-  const [running, setRunning] = useState(false);
+  const [running, setRunning] = useState(handoffAt != null);
   const [term, setTermState] = useState<CarriedLabTerm | null>(null);
   const termRef = useRef<CarriedLabTerm | null>(null);
   const setTerm = useCallback((t: CarriedLabTerm | null) => {
@@ -223,6 +235,8 @@ export function WalkthroughHost({ binding }: { binding: WalkBinding }) {
   const handlers = useRef<ScreenGuideTakeoverHandlers>({ present: () => {}, onKey: () => {} });
   handlers.current = {
     present: (carried) => {
+      // Already running (a handoff from LEARN, GUIDE ME): never a second start.
+      if (runnerRef.current) return;
       const at = bypass ? 0 : (autoAt ?? 0);
       const isResume = !bypass && entry !== 'loading' && entry !== 'unreadable' && entry?.s === 'partial' && entry.v >= walk.version;
       start(at, carried, isResume);
@@ -269,10 +283,12 @@ export function WalkthroughHost({ binding }: { binding: WalkBinding }) {
     setIntroCardOwed(signalId, running);
     setScreenIntroCardBusy(busyId, running);
     setScreenWork(signalId, running);
+    setWalkUp(running);
     return () => {
       setIntroCardOwed(signalId, false);
       setScreenIntroCardBusy(busyId, false);
       setScreenWork(signalId, false);
+      setWalkUp(false);
     };
   }, [running, busyId, signalId]);
 
@@ -387,25 +403,42 @@ export function WalkthroughHost({ binding }: { binding: WalkBinding }) {
     },
     [],
   );
-  /** Once per card: open LAB NOTES / scroll the well to a NOTICE inside it. */
-  const fixedFor = useRef<string>('');
+  /**
+   * NEVER MOVES THE STUDENT'S VIEW (owner 2026-11-29: "it changes just because
+   * the slider went to an extreme"). The walk only MEASURES: it never
+   * scrolls the reading well, opens LAB NOTES, folds or collapses the display.
+   * A spot that is not on screen is simply not lit; every step's NOTICE points
+   * at the display or the readouts, which are always there.
+   */
   const measure = useCallback(async () => {
     const root = await measureView(rootRef);
     if (!alive.current || !root) return;
     const rel = (r: Rect | null) => (r ? { x: r.x - root.x, y: r.y - root.y, w: r.w, h: r.h } : null);
-    const [tabs, well, glassWin] = await Promise.all([measureGuideRegion('tabs'), measureGuideRegion('well'), measureGuideRegion('glassWindow')]);
+    const [tabs, well, glassWin, trayM, toggleM] = await Promise.all([
+      measureGuideRegion('tabs'),
+      measureGuideRegion('well'),
+      measureGuideRegion('glassWindow'),
+      trayOpen ? measureGuideRegion('tray') : Promise.resolve(null),
+      measureGuideRegion('stageToggle'),
+    ]);
     const wellR = rel(well);
     const glassWinR = rel(glassWin);
+    const trayR = rel(trayM);
     const lit: Lit[] = [];
     let displayMissing = false;
-    let wellMissing = false;
-    let wellOff = 0;
+    /** A control this card needs sits under another key's open tray. */
+    let coveredBy: string | null = null;
     for (const r of resolved) {
       const m = rel(await measureGuideRegion(r.region));
       if (!m) {
         if (r.region === 'display') displayMissing = true;
-        if (r.region.startsWith('well:')) wellMissing = true;
+        // The lane gone while another key's tray is open (a tray that takes
+        // the lane's room): the card says to close that tray.
+        if (r.region === 'lane' && trayOpen && r.keyName !== trayOpen) coveredBy = trayOpen;
         continue;
+      }
+      if (r.hard && trayR && r.region !== 'tray' && !r.region.startsWith('chip:') && trayOpen && overlaps(m, trayR) && !resolved.some((x) => x.keyName === trayOpen)) {
+        coveredBy = trayOpen;
       }
       let rect: Rect | null = r.box ? glassRect(m, r.box) : m;
       // A folded display shows only its middle: light only what shows.
@@ -416,39 +449,26 @@ export function WalkthroughHost({ binding }: { binding: WalkBinding }) {
         if (!rect) continue;
       }
       if (r.region.startsWith('well:') && wellR) {
-        // A part of the reading area shows only inside the well's window.
-        // Not all in view → scrolled in (once per card): a short part to the
-        // FOOT of the well, so the card has the room above it; a tall one
-        // (the DESIGNED RESPONSE graph) to the TOP, with the card above or
-        // below it, wherever there is more room.
-        const fully = m.y >= wellR.y - 2 && m.y + m.h <= wellR.y + wellR.h + 2;
-        if (!wellOff && !fully) {
-          const tall = m.h > wellR.h * WELL_TALL_SHARE;
-          wellOff = tall ? m.y - wellR.y - 8 : Math.min(m.y - wellR.y - 8, m.y + m.h - (wellR.y + wellR.h) + 8);
-        }
+        // A part of the reading area is lit only where it shows in the well's
+        // window, as the student left it (an extra, never the main spot).
         rect = clipRect({ x: m.x, y: Math.max(m.y, wellR.y), w: m.w, h: Math.min(m.y + m.h, wellR.y + wellR.h) - Math.max(m.y, wellR.y) }, root.w, root.h);
         if (!rect) continue;
       }
       lit.push({ rect: padRect(rect), hard: r.hard, key: r.key });
     }
     if (!alive.current) return;
-    const cardKey = `${tick}:${anchors.join('|')}`;
-    if (fixedFor.current !== cardKey) {
-      if (wellMissing) {
-        fixedFor.current = cardKey;
-        requestLabNotesOpen();
-      } else if (wellOff) {
-        fixedFor.current = cardKey;
-        scrollWellBy(wellOff);
-      }
-    }
     const tabsR = rel(tabs);
-    const next: Layout = { W: root.w, H: root.h, tabsBottom: tabsR ? tabsR.y + tabsR.h : 0, lit, displayMissing };
+    // A tray the student opened is in use: the card never sits on it, lit or not.
+    // …nor on ▾ SHOW DISPLAY while the card's hint asks for it.
+    const toggleR = displayMissing ? rel(toggleM) : null;
+    const tp = toggleR ? padRect(toggleR) : trayR && !lit.some((l) => l.key === 'tray') ? padRect(trayR) : null;
+    const avoid = tp ? { x: Math.round(tp.x), y: Math.round(tp.y), w: Math.round(tp.w), h: Math.round(tp.h) } : null;
+    const next: Layout = { W: root.w, H: root.h, tabsBottom: tabsR ? tabsR.y + tabsR.h : 0, lit, displayMissing, coveredBy, avoid };
     if (!sameLayout(layoutRef.current, next)) {
       layoutRef.current = next;
       setLayout(next);
     }
-  }, [resolved, anchors, tick]);
+  }, [resolved, trayOpen]);
   useEffect(() => {
     if (!shown) return undefined;
     const soon = runSoon(() => void measure());
@@ -553,24 +573,6 @@ export function WalkthroughHost({ binding }: { binding: WalkBinding }) {
   if (!shown || !view) return menuNode;
 
   const L = layout;
-  const holes = L ? L.lit.map((l) => l.rect) : [];
-  const dimmed = view.kind !== 'free';
-  const panes = L && dimmed && !lowLight ? dimPanes(holes, L.W, L.H) : [];
-  const slot: CardSlot | null = L
-    ? view.kind === 'intro' || view.kind === 'free' || !L.lit.length
-      ? placeCard({ W: L.W, H: L.H, topLimit: L.tabsBottom, bottomLimit: L.H - insets.bottom, hard: [], soft: [], cardH })
-      : placeCard({
-          W: L.W,
-          H: L.H,
-          topLimit: L.tabsBottom,
-          bottomLimit: L.H - insets.bottom,
-          hard: L.lit.filter((l) => l.hard).map((l) => l.rect),
-          soft: L.lit.filter((l) => !l.hard).map((l) => l.rect),
-          primary: L.lit[0]?.rect ?? null,
-          cardH,
-        })
-    : null;
-
   const step = view.kind === 'do' || view.kind === 'listen' ? view.step : null;
   const stepBlocked = view.kind === 'do' ? blockedReason(view.step.done, blocked) : null;
   const laneHint =
@@ -580,8 +582,55 @@ export function WalkthroughHost({ binding }: { binding: WalkBinding }) {
           .map((a) => a.slice(5))
           .find((n) => n !== lane)
       : undefined;
+  const label = (n: string) => walk.labels?.[n] ?? n.toUpperCase();
+  // Values this step needs to stay put (its DO says they are already there).
+  const keepHints = view.kind === 'do' ? (view.step.keep ?? []).filter((k) => !ruleLeaves(k.rule).every((r) => leafHolds(r, state))).map((k) => k.hint) : [];
   const needsDisplay = anchors.some((a) => a === 'display' || a.startsWith('glass:'));
   const canShow = view.kind === 'do' && step?.done != null && ruleShowable(step.done, setters);
+  const hints = [
+    needsDisplay && L?.displayMissing ? WALK_TEXT.displayHidden : null,
+    L?.coveredBy ? WALK_TEXT.trayCovers(label(L.coveredBy)) : null,
+    laneHint ? WALK_TEXT.laneHint(label(laneHint)) : null,
+    ...keepHints,
+    stepBlocked ? `${stepBlocked} ${WALK_TEXT.nextHint}` : null,
+  ];
+  const showNext = view.kind === 'do' ? stepBlocked != null || reader || !view.step.done : true;
+  // The one-line form only for a plain DO card: nothing else it must say.
+  const compactOk = view.kind === 'do' && !view.notice && !showNext && !(idle && view.kind === 'do') && hints.every((h) => !h);
+
+  const rolling = (view.kind === 'do' && view.notice != null) || view.kind === 'listen';
+  const noticeKeys = new Set<string>(
+    view.kind === 'do' && view.notice
+      ? list(view.notice.step.noticeAnchor ?? view.notice.step.anchor)
+      : view.kind === 'listen'
+        ? list(view.step.noticeAnchor ?? view.step.anchor)
+        : [],
+  );
+  const holes = L ? L.lit.map((l) => l.rect) : [];
+  const dimmed = view.kind !== 'free';
+  const panes = L && dimmed && !lowLight ? dimPanes(holes, L.W, L.H) : [];
+  const slot: CardSlot | null = L
+    ? view.kind === 'intro' || view.kind === 'free' || !L.lit.length
+      ? placeCard({ W: L.W, H: L.H, topLimit: L.tabsBottom, bottomLimit: L.H - insets.bottom, hard: L.avoid ? [L.avoid] : [], soft: [], cardH })
+      : placeCard({
+          W: L.W,
+          H: L.H,
+          topLimit: L.tabsBottom,
+          bottomLimit: L.H - insets.bottom,
+          // ROLLING (a NOTICE showing): what to notice must never be covered —
+          // it counts as a control here — while an open tray is the one thing
+          // the card may sit on (it folds away the moment the student acts).
+          hard: rolling
+            ? L.lit.filter((l) => noticeKeys.has(l.key) || (l.hard && l.key !== 'tray')).map((l) => l.rect)
+            : [...L.lit.filter((l) => l.hard).map((l) => l.rect), ...(L.avoid ? [L.avoid] : [])],
+          soft: rolling
+            ? [...L.lit.filter((l) => !noticeKeys.has(l.key) && !(l.hard && l.key !== 'tray')).map((l) => l.rect), ...(L.avoid ? [L.avoid] : [])]
+            : L.lit.filter((l) => !l.hard).map((l) => l.rect),
+          primary: L.lit[0]?.rect ?? null,
+          cardH,
+          compactOk,
+        })
+    : null;
 
   const next = () => {
     runnerRef.current?.next();
@@ -597,12 +646,9 @@ export function WalkthroughHost({ binding }: { binding: WalkBinding }) {
       intro={walk.intro}
       term={term}
       freePlay={walk.freePlay}
-      hints={[
-        needsDisplay && L?.displayMissing ? WALK_TEXT.displayHidden : null,
-        laneHint ? WALK_TEXT.laneHint(laneHint.toUpperCase()) : null,
-        stepBlocked ? `${stepBlocked} ${WALK_TEXT.nextHint}` : null,
-      ]}
-      showNext={view.kind === 'do' ? stepBlocked != null || reader || !view.step.done : true}
+      hints={hints}
+      showNext={showNext}
+      compact={slot?.compact === true}
       idle={idle && view.kind === 'do'}
       canShow={canShow}
       onShow={() => step && showMe(step)}
@@ -651,6 +697,142 @@ export function WalkthroughHost({ binding }: { binding: WalkBinding }) {
   );
 }
 
+// ───────────────────────────────────────────── the LEARN tab's opening card ──
+
+/**
+ * ONE FIRST-VISIT SURFACE (owner 2026-11-29: "fix the popup pile-up"). A rack
+ * lab's first visit lands on LEARN (owner decision 3, phase 3), where the
+ * LEARN tab's own intro card used to show, then the Sound Safety arrival ask,
+ * then the walk on EXPLORE. On a lab with a walk, the LEARN tab's first-visit
+ * slot now shows the walk's OPENING card instead: the lab's glossary term (it
+ * carries it, as the intro card did), WHAT YOU'RE LEARNING, WHERE TO START and
+ * the GUIDE ME line, with START ON EXPLORE ›. That button opens EXPLORE and the
+ * walk carries on at its next card at once (HANDOFF): no second popup. The
+ * walk itself never runs on LEARN (H8): this card is only its opening.
+ *   • SKIP / ✕ / Android BACK: the walk is skipped (GUIDE ME still runs it).
+ *   • Leaving LEARN any other way while it is up hands the walk over too.
+ *   • Not owed (done, skipped, resumed, a failed read): nothing shows, and the
+ *     LEARN tab's own intro card does not show either — its words live here.
+ *   • While it is up, every other first-open popup waits, and the arrival
+ *     Sound Safety ask is dropped (the existing 2026-11-14 rule: an arrival ask
+ *     never opens over a card), so the sheet comes on the first ▶ instead —
+ *     still before any sound plays.
+ */
+export function WalkOpener({ binding, session, onGoExplore }: { binding: WalkBinding; session?: string; onGoExplore: () => void }) {
+  const { walk } = binding;
+  const bypass = devBypass('alwaysShowIntros');
+  const entry = useWalkEntry(walk.id);
+  const fresh = entry !== 'loading' && entry !== 'unreadable' && (!entry || entry.v < walk.version);
+  const seen: 'loading' | 'unreadable' | boolean =
+    entry === 'loading' ? 'loading' : entry === 'unreadable' ? 'unreadable' : bypass ? false : !fresh;
+  const [shown, setShown] = useState<{ term: CarriedLabTerm | null } | null>(null);
+  const shownRef = useRef(shown);
+  shownRef.current = shown;
+  const handlers = useRef<ScreenGuideTakeoverHandlers>({ present: () => {}, onKey: () => {} });
+  handlers.current = {
+    present: (term) => {
+      setShown({ term });
+      if (!bypass) void markWalkAt(walk.id, walk.version, 0);
+    },
+    // On LEARN the ⓘ explains the page, as before.
+    onKey: (explain) => explain(),
+  };
+  useScreenGuideTakeover(`walk:${walk.id}:learn`, seen, handlers);
+  const nextAt = walk.intro ? 1 : 0;
+  const finishTerm = () => {
+    const t = shownRef.current?.term;
+    if (t) finishCarriedLabTerm(t.key);
+  };
+  const go = () => {
+    finishTerm();
+    setWalkHandoff({ walkId: walk.id, session: session ?? '', at: nextAt });
+    shownRef.current = null;
+    setShown(null);
+    onGoExplore();
+  };
+  const skip = () => {
+    finishTerm();
+    shownRef.current = null;
+    setShown(null);
+    if (!bypass) void markWalkEnded(walk.id, walk.version, 'skipped');
+  };
+  // Off LEARN some other way while it is up: the walk carries on in EXPLORE.
+  useEffect(
+    () => () => {
+      if (!shownRef.current) return;
+      const t = shownRef.current.term;
+      if (t) finishCarriedLabTerm(t.key);
+      setWalkHandoff({ walkId: walk.id, session: session ?? '', at: nextAt });
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [],
+  );
+  const up = shown != null;
+  const [busyId] = useState(screenIntroBusyId);
+  const [signalId] = useState(labTermSignalId);
+  useLayoutEffect(() => {
+    setIntroCardOwed(signalId, up);
+    setScreenIntroCardBusy(busyId, up);
+    setScreenWork(signalId, up);
+    setLabTermCarrier(signalId, up && shown?.term ? 'ready' : 'none');
+    return () => {
+      setIntroCardOwed(signalId, false);
+      setScreenIntroCardBusy(busyId, false);
+      setScreenWork(signalId, false);
+      setLabTermCarrier(signalId, 'none');
+    };
+  }, [up, shown, busyId, signalId]);
+  useBackWhileFocused(up, () => {
+    skip();
+    return true;
+  });
+  const insets = useSafeAreaInsets();
+  const rootRef = useRef<View>(null);
+  const [top, setTop] = useState<number | null>(null);
+  const [rootH, setRootH] = useState(0);
+  // Layout only (not a press): where the card sits under the tab row.
+  const placeOpener = useCallback(() => {
+    void Promise.all([measureView(rootRef), measureGuideRegion('tabs')]).then(([root, tabs]) => {
+      if (!root) return;
+      setRootH(root.h);
+      setTop(tabs ? tabs.y + tabs.h - root.y + CARD_GAP : insets.top + CARD_GAP);
+    });
+  }, [insets.top]);
+  const cardRef = useRef<View>(null);
+  if (!shown) return null;
+  return (
+    <View ref={rootRef} collapsable={false} style={styles.overlay} pointerEvents="box-none" onLayout={placeOpener}>
+      {/* The whole page dims; the dim takes no touch (tabs, header live). */}
+      <View pointerEvents="none" style={[styles.pane, StyleSheet.absoluteFill]} />
+      {top != null ? (
+        <View pointerEvents="box-none" style={[styles.cardSlot, { top }]}>
+          <WalkCard
+            cardRef={cardRef}
+            view={{ kind: 'intro', at: 0 }}
+            title={walk.title}
+            intro={walk.intro}
+            term={shown.term}
+            freePlay={walk.freePlay}
+            hints={[]}
+            showNext
+            idle={false}
+            canShow={false}
+            onShow={() => {}}
+            onSkipStep={() => {}}
+            onNext={go}
+            onBack={() => {}}
+            onSkip={skip}
+            onDone={() => {}}
+            maxHeight={rootH > 0 ? Math.max(CARD_MIN_H, rootH - top - insets.bottom - CARD_GAP) : undefined}
+            onHeight={() => {}}
+            primaryLabel={WALK_TEXT.startOnExplore}
+          />
+        </View>
+      ) : null}
+    </View>
+  );
+}
+
 // ───────────────────────────────────────────────────────────────── the card ──
 
 function WalkCard({
@@ -672,7 +854,13 @@ function WalkCard({
   onDone,
   maxHeight,
   onHeight,
+  primaryLabel,
+  compact = false,
 }: {
+  /** The intro card's primary button words (the LEARN opener: START ON EXPLORE ›). */
+  primaryLabel?: string;
+  /** The one-line DO card (layout.ts CARD_COMPACT_H): STEP n, its DO, ✕. */
+  compact?: boolean;
   cardRef: RefObject<View | null>;
   view: WalkView;
   title: string;
@@ -749,6 +937,25 @@ function WalkCard({
   }, [overflows, view.at, view.kind]);
   /** Words still below the fold: a small "▾ MORE" says so. */
   const moreBelow = hasScroll && overflows && scrollY + viewH < contentH - 4;
+  if (compact && view.kind === 'do') {
+    return (
+      <View
+        ref={cardRef}
+        collapsable={false}
+        style={[styles.card, styles.cardCompact]}
+        onLayout={(e) => setLayH(e.nativeEvent.layout.height)}
+        accessibilityLabel={`${walkStepLabel(view.n)}: ${view.step.do}`}
+      >
+        <Text style={[styles.doText, styles.compactText]} numberOfLines={2}>
+          <Text style={styles.label}>{walkStepLabel(view.n)}  </Text>
+          {view.step.do}
+        </Text>
+        <Pressable onPress={onSkip} hitSlop={10} style={styles.closeX} accessibilityRole="button" accessibilityLabel="Skip the guide">
+          <Text style={styles.closeXText}>✕</Text>
+        </Pressable>
+      </View>
+    );
+  }
   return (
     <View
       ref={cardRef}
@@ -807,6 +1014,10 @@ function WalkCard({
                 </View>
               </>
             ) : null}
+            {/* Names GUIDE ME (owner 2026-11-29): the ⓘ on a walk page opens
+                Guide me, so the old "Tap ⓘ … explained step by step" line
+                would no longer say what happens. */}
+            <Text style={styles.note}>{SCREEN_INTRO_WALK_NOTE}</Text>
           </>
         ) : null}
         {view.kind === 'tour' ? <Text style={styles.lead}>{view.card.line}</Text> : null}
@@ -879,8 +1090,8 @@ function WalkCard({
               <Text style={[styles.navText, styles.primaryText]}>{WALK_TEXT.done}</Text>
             </Pressable>
           ) : (
-            <Pressable onPress={onNext} style={[styles.navBtn, styles.primary]} accessibilityRole="button" accessibilityLabel="Next">
-              <Text style={[styles.navText, styles.primaryText]}>{WALK_TEXT.next}</Text>
+            <Pressable onPress={onNext} style={[styles.navBtn, styles.primary]} accessibilityRole="button" accessibilityLabel={primaryLabel ?? 'Next'}>
+              <Text style={[styles.navText, styles.primaryText]}>{primaryLabel ?? WALK_TEXT.next}</Text>
             </Pressable>
           )}
         </View>
@@ -909,6 +1120,8 @@ const styles = StyleSheet.create({
     gap: 7,
     overflow: 'hidden',
   },
+  cardCompact: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingTop: 7, paddingBottom: 7 },
+  compactText: { flex: 1, fontSize: 13, lineHeight: 17 },
   cardHead: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   headText: { flex: 1, fontFamily: fonts.oswaldSemiBold, fontSize: 12.5, letterSpacing: 1.1, color: colors.amber },
   soundTag: {
@@ -937,6 +1150,7 @@ const styles = StyleSheet.create({
   text: { fontFamily: fonts.barlowRegular, fontSize: 13.5, lineHeight: 18, color: colors.textPrimary },
   textSub: { fontFamily: fonts.barlowRegular, fontSize: 13, lineHeight: 17, color: colors.textSecondary },
   doText: { fontFamily: fonts.barlowSemiBold, fontSize: 14, lineHeight: 19, color: colors.textPrimary },
+  note: { fontFamily: fonts.barlowRegular, fontSize: 12.5, lineHeight: 17, color: colors.textSecondary },
   hint: { fontFamily: fonts.barlowMedium, fontSize: 12.5, lineHeight: 17, color: colors.amber },
   termTitle: { fontFamily: fonts.oswaldMedium, fontSize: 19, lineHeight: 24, color: colors.textPrimary },
   termRule: { width: 36, height: 2, backgroundColor: colors.amber, borderRadius: 1, marginVertical: 2 },

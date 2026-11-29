@@ -45,12 +45,11 @@ import { LabNextButton, useLabNavContext } from '../kit/LabNavBar';
 // visible, so it MEASURES these three views when it shows a step. Register-only
 // refs — no layout change, nothing runs unless a guide asks.
 import { useGuideRegion } from '../../../features/lab/screenGuide/guideRegions';
-import { useWellScroller } from '../../../features/lab/screenGuide/guideRegions';
 // Guided walkthrough (2026-11-29, plan 4.2-4.4): the lane, the well and each
 // key register as named spots; the rack tells the walk which key the lane is
 // bound to and whether FULL SCREEN is open; a walk card dims the keys it is
 // not explaining (a look only, never `locked`). Leaf module, React only.
-import { noteWalkUse, reportRackFull, reportRackLane, reportRackTray, useWalkFocus, walkDims } from '../../../features/lab/walkthrough/walkFocus';
+import { noteWalkUse, reportRackFull, reportRackLane, reportRackTray, useWalkFocus, useWalkUp, walkDims } from '../../../features/lab/walkthrough/walkFocus';
 // …and the first-visit intro card never rises over a tray or a drag already
 // under way (held frame item 2, 2026-11-13): leaf context, nothing else.
 import { useScreenGuideWork } from '../../../features/lab/screenGuide/introHold';
@@ -221,18 +220,19 @@ export function RackUnit({
   /** The window onto the glass (folded or not): what of the display shows. */
   const glassWindowRef = useRef<View>(null);
   useGuideRegion('glassWindow', glassWindowRef);
+  /** HIDE / SHOW DISPLAY: a walk card never covers it (its hint names it). */
+  const stageToggleRef = useRef<View>(null);
+  useGuideRegion('stageToggle', stageToggleRef);
   useGuideRegion('display', glassRef);
   useGuideRegion('readouts', bezelRef);
   useGuideRegion('dock', dockRef);
   useGuideRegion('lane', laneRef);
   useGuideRegion('well', wellWrapRef);
-  // The walkthrough scrolls a NOTICE in the well into view (plan 4.2).
-  const wellYRef = useRef(0);
-  const scrollWellBy = useCallback((dy: number) => {
-    wellRef.current?.scrollTo({ y: Math.max(0, wellYRef.current + dy), animated: true });
-  }, []);
-  useWellScroller(scrollWellBy);
   const walkFocus = useWalkFocus();
+  // While a walk card is up the display never folds (owner 2026-11-29: the
+  // display part a callout talks about must be ON SCREEN). The walk itself
+  // never scrolls, folds or collapses anything.
+  const walkUp = useWalkUp();
   // SHOWN AGAIN, MEASURED AGAIN (phase 3): a rack that mounted hidden (a
   // first visit opens on LEARN) measured 0, and the web does not always send
   // a new layout when `display` comes back, so the glass never drew. When the
@@ -461,6 +461,11 @@ export function RackUnit({
   useEffect(() => {
     if (peek && (interacting || !peekAllowed)) setPeek(false);
   }, [peek, interacting, peekAllowed]);
+  // …and never while a walk card is up (walkUp, above): the display it points
+  // at stays whole. The walk itself never folds, scrolls or collapses anything.
+  useEffect(() => {
+    if (peek && walkUp) setPeek(false);
+  }, [peek, walkUp]);
   /**
    * AN OPEN TRAY ON A TALL DISPLAY FOLDS IT TOO (row 8, F2 on DJ screen 10 at
    * 390 × 844: under DjRack's tall glass an open tray left ONE lesson line).
@@ -483,7 +488,8 @@ export function RackUnit({
     !trayIsSticky &&
     peekAllowed &&
     !full &&
-    shouldTrayFold({ rootH, bottom, dockH, cardH: inlineTrayH, wellTop: wellTopY + (peek || trayFoldRef.current ? glassH - peekHeight(glassH) : 0), glassH });
+    shouldTrayFold({ rootH, bottom, dockH, cardH: inlineTrayH, wellTop: wellTopY + (peek || trayFoldRef.current ? glassH - peekHeight(glassH) : 0), glassH }) &&
+    !walkUp;
   trayFoldRef.current = trayFold;
   /** The display is folded now: for reading (peek) or under a tray. */
   const folded = peek || trayFold;
@@ -944,7 +950,7 @@ export function RackUnit({
           faceplate between the stage and the well, never floated over the
           glass (owner 2026-08-23: nothing may hover over the display). House
           wording, matching the SPL meter's HIDE CONTROLS / HIDE LED. */}
-      <View style={styles.stageToggleRow}>
+      <View ref={stageToggleRef} collapsable={false} style={styles.stageToggleRow}>
         <Pressable
           onPress={toggleStage}
           style={[styles.stageToggle, styles.stageToggleFlex]}
@@ -1050,12 +1056,11 @@ export function RackUnit({
             onScroll={(e) => {
               const { contentOffset, contentSize, layoutMeasurement } = e.nativeEvent;
               const y = contentOffset.y;
-              wellYRef.current = y;
               if (peek) {
                 if (y <= 4) setPeek(false);
                 return;
               }
-              if (shouldPeek({ y, contentH: contentSize.height, viewH: layoutMeasurement.height, glassH, busy: interacting, allowed: peekAllowed && !full && !peekOptOut.current })) setPeek(true);
+              if (shouldPeek({ y, contentH: contentSize.height, viewH: layoutMeasurement.height, glassH, busy: interacting, allowed: peekAllowed && !walkUp && !full && !peekOptOut.current })) setPeek(true);
             }}
           >
             {/* The silent learner's line (row 3): only while sound is off,

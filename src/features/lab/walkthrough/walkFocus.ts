@@ -9,7 +9,8 @@
  *   RACK   (dock → walk): which key the shared lane is bound to (`lane:<name>`
  *          anchors), and whether FULL SCREEN is open (the walk pauses there).
  *   USE    (dock → walk): a key was used — the H9 idle clock starts over.
- *   NOTES  (walk → LabShell): open LAB NOTES when a NOTICE points inside it.
+ *   UP     (walk → dock): a walk card is up, so the display stays unfolded.
+ *   HANDOFF (LEARN opener → EXPLORE host): the walk carries on at the next card.
  *   START  (Guide me button → walk host): start a walk from the beginning.
  */
 import { useSyncExternalStore } from 'react';
@@ -102,15 +103,16 @@ export function onWalkUse(l: Listener): () => void {
   };
 }
 
-// ── NOTES ────────────────────────────────────────────────────────────────────
-const notes = signal(0);
-/** Ask LabShell to open LAB NOTES (a NOTICE points inside it). */
-export function requestLabNotesOpen(): void {
-  notes.set(notes.get() + 1);
+// ── UP ───────────────────────────────────────────────────────────────────────
+// A walk card is on screen (any card, Free play included). The Rack Unit keeps
+// its display unfolded meanwhile: what a callout points at must be on screen
+// (owner 2026-11-29). The walk never scrolls, folds or collapses anything.
+const up = signal(false);
+export function setWalkUp(on: boolean): void {
+  up.set(on);
 }
-/** Changes every time LAB NOTES is asked to open (0 = never). */
-export function useLabNotesOpenSignal(): number {
-  return useSyncExternalStore(notes.subscribe, notes.get, notes.get);
+export function useWalkUp(): boolean {
+  return useSyncExternalStore(up.subscribe, up.get, up.get);
 }
 
 // ── START ────────────────────────────────────────────────────────────────────
@@ -129,4 +131,23 @@ export function onWalkStartRequest(walkId: string, l: Listener): () => void {
   return () => {
     ls.delete(l);
   };
+}
+
+// ── HANDOFF ──────────────────────────────────────────────────────────────────
+// The LEARN tab's opening card (a walk lab's first visit lands on LEARN, owner
+// decision 3 of phase 3) is the walk's first card. "START ON EXPLORE ›" (or any
+// way off LEARN while it is up) hands the walk to the EXPLORE host, which
+// carries on at the next card at once: no second popup, no wait. Keyed by the
+// LabShell instance, so a stale handoff never starts a walk on a later visit.
+type Handoff = { walkId: string; session: string; at: number };
+let handoff: Handoff | null = null;
+export function setWalkHandoff(h: Handoff | null): void {
+  handoff = h;
+}
+/** The item to carry on at, once (null = no handoff for this host). */
+export function takeWalkHandoff(walkId: string, session: string | undefined): number | null {
+  const h = handoff;
+  if (!h || h.walkId !== walkId || h.session !== session) return null;
+  handoff = null;
+  return h.at;
 }

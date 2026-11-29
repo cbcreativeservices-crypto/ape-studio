@@ -13,7 +13,7 @@
  */
 import { LAB_LESSONS } from '../../features/lab/guidedLessons/content';
 import type { LabId } from '../../features/lab/guidedLessons/types';
-import { tourWith } from '../../features/lab/walkthrough/defaultTour';
+import { controlCard, tourWith } from '../../features/lab/walkthrough/defaultTour';
 import type { Walk, WalkStep } from '../../features/lab/walkthrough/types';
 import { DELAY_SCREEN_GUIDES } from './delayScreenGuides';
 
@@ -29,7 +29,13 @@ function stepsOf(labId: LabId): WalkStep[] {
  * its seconds ruler run from just right of the stage to the right edge. So
  * `glass:out` = x 0.43 → 1.0 and the scene's height (≈ 0.12 → 0.88 of the
  * glass); with PING-PONG on, the L and R lanes are the top and bottom halves
- * of that same box.
+ * of that same box. `glass:in` = IN ▸, from the left edge to just before the
+ * stage (x 0 → 0.40).
+ *
+ * TOUR (owner 2026-11-29): the display, the readouts, then ONE card per
+ * control in dock order — the TIME slider (with − / +), TIME, FDBK, MIX,
+ * COLOR, SOURCE — and the header ▶. Each lights its control, its readout and
+ * the part of the display that changes (the control → display connection).
  */
 export const DELAY_WALK: Walk = {
   id: 'delay.explore',
@@ -45,17 +51,23 @@ export const DELAY_WALK: Walk = {
       line: 'The readouts show TIME, FDBK and MIX, the three settings that shape the echoes. Long-press one for its lesson.',
       introduces: ['bezel:time', 'bezel:fdbk', 'bezel:mix'],
     },
-    controls: {
-      line: 'Slide the TIME fader; tap FDBK, MIX, COLOR or SOURCE for their choices. ▶ at the top plays the sound.',
-      introduces: ['key:time', 'key:fdbk', 'key:mix', 'key:color', 'key:src', 'play'],
-    },
-  }),
+  }).concat([
+    controlCard('lane', 'lane:time', 'THE TIME SLIDER', 'Slide it to set TIME, from 80 to 500 ms; − and + nudge it. Watch the gap from each click to its echo on ▸ OUT.', ['bezel:time', 'glass:out']),
+    controlCard('time', 'key:time', 'TIME', 'Tap TIME to put it on the slider. Its readout shows the delay time; ▸ OUT shows it as the gap to each echo.', ['bezel:time', 'glass:out']),
+    controlCard('fdbk', 'key:fdbk', 'FDBK (FEEDBACK)', 'Tap FDBK for 0 to 75%. It feeds each echo back in: more FDBK, more repeats after each click on ▸ OUT.', ['bezel:fdbk', 'glass:out']),
+    controlCard('mix', 'key:mix', 'MIX', 'Tap MIX for 25%, 50% or 100% WET: how loud the echoes are against your click. Watch the echoes on ▸ OUT.', ['bezel:mix', 'glass:out']),
+    controlCard('color', 'key:color', 'COLOR', 'Tap COLOR for PING-PONG, which splits ▸ OUT into L and R lanes, and REPEAT DAMPING, which darkens repeats.', ['glass:out']),
+    controlCard('src', 'key:src', 'SOURCE', 'Tap SOURCE to pick the sound going in: CLICK, PINK NOISE or SINE. Watch it enter on IN ▸.', ['glass:in']),
+    controlCard('play', 'play', '▶ PLAY', '▶ at the top plays your source through the delay; ■ stops it. The display moves either way, sound on or off.', ['glass:in', 'glass:out']),
+  ]),
   steps: stepsOf('delay'),
   freePlay: 'You’ve tried every control. Play freely.',
   glass: {
     out: { x: 0.43, y: 0.1, w: 0.57, h: 0.8 },
+    in: { x: 0, y: 0.1, w: 0.4, h: 0.8 },
   },
-  introduces: ['display', 'bezel:time', 'bezel:fdbk', 'bezel:mix', 'key:time', 'key:fdbk', 'key:mix', 'key:color', 'key:src', 'play'],
+  labels: { time: 'TIME', fdbk: 'FDBK', mix: 'MIX', color: 'COLOR', src: 'SOURCE', pingpong: 'PING-PONG', repeatdamping: 'REPEAT DAMPING' },
+  introduces: ['display', 'bezel:time', 'bezel:fdbk', 'bezel:mix', 'lane:time', 'key:time', 'key:fdbk', 'key:mix', 'key:color', 'key:src', 'play'],
 };
 
 const FX_WALKS: Partial<Record<LabId, Walk>> = {

@@ -41,6 +41,7 @@ export type GuideRegionKey =
   | 'tabs'
   | 'well'
   | 'glassWindow'
+  | 'stageToggle'
   | `key:${string}`
   | `bezel:${string}`
   | `chip:${string}`
@@ -91,30 +92,4 @@ export function measureGuideRegion(key: GuideRegionKey): Promise<GuideRect | nul
 /** For tests: how many views are registered under a key. */
 export function guideRegionCount(key: GuideRegionKey): number {
   return (stacks.get(key) ?? []).length;
-}
-
-// ───────────────────────────────────── the reading well's scroll (2026-11-29) ──
-/**
- * The walkthrough brings a NOTICE inside the reading well into view (plan
- * 4.2: "the engine scrolls the reading area to it"). The Rack Unit registers
- * how to scroll its well by a distance; newest registration wins, as above.
- */
-type Scroller = { id: number; by: (dy: number) => void };
-let scrollers: Scroller[] = [];
-export function useWellScroller(by: (dy: number) => void): void {
-  useEffect(() => {
-    const id = ++seq;
-    scrollers = [...scrollers, { id, by }];
-    return () => {
-      scrollers = scrollers.filter((x) => x.id !== id);
-    };
-  }, [by]);
-}
-/** Scroll the newest registered well by `dy` (positive = further down the
- *  content). False when no well is registered. */
-export function scrollWellBy(dy: number): boolean {
-  const top = scrollers[scrollers.length - 1];
-  if (!top) return false;
-  top.by(dy);
-  return true;
 }

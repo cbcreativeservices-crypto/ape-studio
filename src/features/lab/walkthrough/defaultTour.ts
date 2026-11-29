@@ -1,8 +1,14 @@
 /**
- * The shared Tour (plan 4.1): three cards every Rack Unit page can use as
- * they are — the display, the readouts, the controls — written once. A lab
- * replaces any line (≤ 120 characters, WALK_BUDGET.tourLine) and says which of
- * its controls and readouts each card names (`introduces`, owner H7).
+ * The shared Tour (plan 4.1): the cards every Rack Unit page can use as they
+ * are — the display and the readouts — written once. A lab replaces any line
+ * (≤ 120 characters, WALK_BUDGET.tourLine) and says which readouts a card
+ * names (`introduces`, owner H7).
+ *
+ * The CONTROLS get one card EACH, in dock order (owner 2026-11-29: "each
+ * bottom user control button/setting gets its own individual call out"):
+ * written by the lab (`controlCard`), each naming its control, what it does
+ * and what to watch, and lighting the control, its readout and the part of
+ * the display that changes.
  */
 import type { AnchorId, TourCard } from './types';
 
@@ -19,13 +25,13 @@ export const DEFAULT_TOUR: readonly TourCard[] = [
     title: 'THE READOUTS',
     line: 'These are the readouts: the values of your settings. Long-press one for its lesson.',
   },
-  {
-    id: 'controls',
-    anchor: ['dock', 'play'],
-    title: 'YOUR CONTROLS',
-    line: 'These are your controls. Slide the fader, or tap a key for its choices. ▶ at the top plays the sound.',
-  },
 ];
+
+/** One control's own Tour card: `control` is the key / lane / ▶ it
+ *  introduces; `watch` the readout and the part of the display that change. */
+export function controlCard(id: string, control: AnchorId, title: string, line: string, watch: AnchorId[]): TourCard {
+  return { id, anchor: [control, ...watch], title, line, introduces: [control] };
+}
 
 /** The shared Tour with a lab's own lines and `introduces` lists. */
 export function tourWith(over: Partial<Record<string, { line?: string; introduces?: AnchorId[] }>>): TourCard[] {

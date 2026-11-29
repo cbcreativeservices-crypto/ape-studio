@@ -16,7 +16,7 @@
  * The shell itself produces no sound; each lab's Explore panel owns its audio
  * lifecycle (the compact header PLAY is supplied BY the lab via headerAction).
  */
-import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { labProbe } from '../../features/lab/labProbe';
 import { Animated, Easing, LayoutAnimation, Platform, Pressable, ScrollView, StyleSheet, Text, View, type GestureResponderEvent } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -52,8 +52,7 @@ import { isLabTermIntroOwed, useLabTermIntroOwed } from '../../features/intro/sc
 // gets it on its EXPLORE tab — the walk host, the big GUIDE ME button at the
 // top of the well, and the named spots it lights (the ▶, the tab row).
 import { GuideMeButton } from '../../features/lab/walkthrough/GuideMeKey';
-import { WalkthroughHost } from '../../features/lab/walkthrough/WalkthroughHost';
-import { useLabNotesOpenSignal } from '../../features/lab/walkthrough/walkFocus';
+import { WalkOpener, WalkthroughHost } from '../../features/lab/walkthrough/WalkthroughHost';
 import type { WalkBinding } from '../../features/lab/walkthrough/types';
 import { useGuideRegion } from '../../features/lab/screenGuide/guideRegions';
 
@@ -323,11 +322,6 @@ export function HeaderTextButton({ label, onPress, disabled, accessibilityLabel 
   );
 }
 
-/** A request to open the section with this title (guided walkthrough
- *  2026-11-29): `signal` changes each time a walk asks. Only that section
- *  answers, never one nested inside it. */
-const SectionOpenRequest = createContext<{ title: string; signal: number } | null>(null);
-
 /** Collapsible content section (owner 2026-07-29: every section collapsible).
  *  Standard section titles across labs: DESCRIPTION · READOUTS · DISPLAY ·
  *  CONTROLS · ACTIONS — but any title works. */
@@ -348,13 +342,6 @@ export function CollapsibleSection({
   onHelp?: () => void;
 }) {
   const [open, setOpen] = useState(startOpen);
-  // ADDITIVE (guided walkthrough 2026-11-29): a walk's NOTICE points inside
-  // this section, so it is asked to open (SectionOpenRequest, by title).
-  const openReq = useContext(SectionOpenRequest);
-  const openSignal = openReq && openReq.title === title ? openReq.signal : 0;
-  useEffect(() => {
-    if (openSignal > 0) setOpen(true);
-  }, [openSignal]);
   return (
     <View style={styles.section}>
       {/* Expand and help are two SEPARATE buttons side by side, not one inside
@@ -564,12 +551,14 @@ export function LabShell({
   };
   const shownGuide = typeof guide === 'function' ? guide(mode) : mode === 'explore' ? guide : undefined;
   // The walkthrough's card never covers the header or the tabs (their foot is
-  // its top limit), and it can ask LAB NOTES to open.
+  // its top limit).
   const tabRowRef = useRef<View>(null);
   useGuideRegion('tabs', tabRowRef);
-  const notesOpenSignal = useLabNotesOpenSignal();
-  const notesOpenRequest = useMemo(() => ({ title: 'LAB NOTES', signal: notesOpenSignal }), [notesOpenSignal]);
   const walkOn = !!walk && !!rack && mode === 'explore';
+  // ONE first-visit surface (owner 2026-11-29): on LEARN the walk's opening
+  // card takes the intro card's slot; START ON EXPLORE › hands the walk over.
+  const walkOpenerOn = !!walk && !!rack && mode === 'learn';
+  const [walkSession] = useState(() => `${Date.now()}:${Math.random()}`);
   /**
    * Already passed on an earlier visit?
    *
@@ -878,7 +867,6 @@ export function LabShell({
                   {walk ? <GuideMeButton walkId={walk.walk.id} /> : null}
                   {typeof rack.wellTop === 'function' ? rack.wellTop(api) : rack.wellTop}
                   <Text style={styles.caption}>{exploreCaption}</Text>
-                  <SectionOpenRequest.Provider value={walk ? notesOpenRequest : null}>
                   <CollapsibleSection title="LAB NOTES" keepMounted>
                     <Text style={styles.intro}>{intro}</Text>
                     {typeof children === 'function' ? children(api) : children}
@@ -895,7 +883,6 @@ export function LabShell({
                         disclosure, so the open well gains nothing. */}
                     {hasCheck ? <TryCheckLine onPress={openCheck} /> : null}
                   </CollapsibleSection>
-                  </SectionOpenRequest.Provider>
                 </View>
               )}
             </RackUnit>
@@ -943,7 +930,18 @@ export function LabShell({
 
       <GuidedLessonSheet visible={lessonOpen} lesson={lesson} onClose={() => setLessonOpen(false)} />
       {/* The guided walkthrough, EXPLORE only (H8: none on LEARN / CHECK). */}
-      {walkOn && walk ? <WalkthroughHost binding={walk} /> : null}
+      {walkOn && walk ? <WalkthroughHost binding={walk} session={walkSession} /> : null}
+      {walkOpenerOn && walk ? (
+        <WalkOpener
+          binding={walk}
+          session={walkSession}
+          onGoExplore={() => {
+            pickedTabRef.current = true;
+            setScrollLocked(false);
+            setMode('explore');
+          }}
+        />
+      ) : null}
       </ScreenGuideHost>
     </View>
   );

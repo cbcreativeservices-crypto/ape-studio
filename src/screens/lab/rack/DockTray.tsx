@@ -126,7 +126,9 @@ export function DockTray({
 }) {
   const open = param != null;
   const cardRef = useRef<View>(null);
-  useGuideRegion('tray', cardRef);
+  // Only the OPEN INLINE tray registers (`passThrough` = the inline rack's;
+  // the full-screen copy may stay mounted unseen, and a walk pauses there).
+  useGuideRegion(open && passThrough ? 'tray' : null, cardRef);
   // Latest onClose by ref: the host passes a fresh closure every render, and
   // re-registering on each one kept moving this listener to the top of the
   // BACK stack (over an open CONTENTS list registered after it).

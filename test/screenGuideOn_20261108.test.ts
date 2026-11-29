@@ -291,7 +291,10 @@ describe('5. when it shows, and the wiring', () => {
     assert.match(card, /\{SCREEN_INTRO_TEXT\.learning\}<\/Text>\s*<Text style=\{styles\.introLearning\}>\{intro\.learning\}<\/Text>/);
     assert.match(card, /\{SCREEN_INTRO_TEXT\.start\}<\/Text>\s*<Text style=\{styles\.introStart\}>\{intro\.start\}<\/Text>/);
     assert.doesNotMatch(card, /SCREEN_INTRO_TEXT\.explain/);
-    assert.match(card, /<Text style=\{styles\.introGuideNote\}>\{SCREEN_INTRO_GUIDE_NOTE\}<\/Text>/);
+    // 2026-11-29 (owner: "fix the intro wording"): on a page with a guided
+    // walkthrough the line names GUIDE ME instead (SCREEN_INTRO_WALK_NOTE);
+    // everywhere else it is this one, unchanged.
+    assert.match(card, /<Text style=\{styles\.introGuideNote\}>\{note \?\? SCREEN_INTRO_GUIDE_NOTE\}<\/Text>/);
     assert.equal(T.SCREEN_INTRO_GUIDE_NOTE, 'Tap ⓘ at the top of the screen to have it explained step by step.');
   });
   it('no host: the key presents the card itself, intro and guide sharing ONE DimModal (never close-then-present)', () => {

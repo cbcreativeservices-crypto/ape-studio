@@ -225,7 +225,7 @@ describe('3. H7 — everything on the page is introduced', () => {
     return new RegExp((label ?? name).replace(/[-]/g, '\\-'));
   };
   it('every dock key, every readout and the display is on the page’s introduces list', () => {
-    const need = ['display', 'play', ...BEZEL.map((b) => `bezel:${b}`), 'key:src', ...GROUPS.map((g) => `key:${g.id}`)];
+    const need = ['display', 'play', 'lane:time', ...BEZEL.map((b) => `bezel:${b}`), 'key:src', ...GROUPS.map((g) => `key:${g.id}`)];
     for (const p of PARAMS) if (!GROUPS.some((g) => g.members.includes(`P.${p.id}`))) need.push(`key:${p.name}`);
     for (const n of need) assert.ok(walk.introduces.includes(n as never), `${n} is not introduced`);
   });
@@ -235,6 +235,146 @@ describe('3. H7 — everything on the page is introduced', () => {
       const byStep = walk.steps.some((s) => asList(s.anchor).includes(a) && word(a).test(s.do));
       assert.ok(byTour || byStep, `${a}: no card names it`);
     }
+  });
+  it('each dock control (and the header ▶) has its OWN Tour card, in dock order — never one card for the whole dock (owner 2026-11-29)', () => {
+    const order = ['lane:time', 'key:time', 'key:fdbk', 'key:mix', 'key:color', 'key:src', 'play'];
+    const own = walk.tour.filter((c) => (c.introduces ?? []).length === 1 && order.includes((c.introduces ?? [])[0]));
+    assert.deepEqual(own.map((c) => (c.introduces ?? [])[0]), order);
+    for (const c of walk.tour) {
+      assert.ok(!asList(c.anchor).includes('dock'), `${c.id}: one card for the whole dock`);
+      const controls = (c.introduces ?? []).filter((a) => /^(key:|lane:|chip:|play$)/.test(a));
+      assert.ok(controls.length <= 1, `${c.id} introduces ${controls.length} controls`);
+      for (const a of controls) assert.ok(word(a).test(c.line), `${c.id}: its line does not name ${a}`);
+    }
+  });
+});
+
+describe('7. control → display connection (owner 2026-11-29)', () => {
+  const walk = DELAY_WALK;
+  const isControl = (a: string) => /^(key:|lane:|chip:)/.test(a) || a === 'play';
+  const isWatch = (a: string) => /^(glass:|bezel:)/.test(a) || a === 'display' || a === 'readouts';
+  it('every card or step that points at a control also lights a readout or the part of the display that changes (a well spot alone never counts)', () => {
+    for (const c of walk.tour) {
+      const a = asList(c.anchor);
+      if (a.some(isControl)) assert.ok(a.some(isWatch), `tour ${c.id}`);
+    }
+    for (const s of walk.steps) {
+      const a = asList(s.anchor);
+      if (a.some(isControl)) assert.ok(a.some((x) => /^glass:/.test(x) || x === 'display'), `${s.id}: no part of the display`);
+    }
+  });
+  it('each control card lights its own readout where it has one (TIME, FDBK, MIX)', () => {
+    for (const [id, cell] of [['lane', 'bezel:time'], ['time', 'bezel:time'], ['fdbk', 'bezel:fdbk'], ['mix', 'bezel:mix']]) {
+      const c = walk.tour.find((x) => x.id === id)!;
+      assert.ok(asList(c.anchor).includes(cell as never), `${id} → ${cell}`);
+    }
+    assert.ok(asList(walk.tour.find((x) => x.id === 'src')!.anchor).includes('glass:in'), 'SOURCE → IN ▸');
+    assert.ok(asList(walk.tour.find((x) => x.id === 'color')!.anchor).includes('glass:out'), 'COLOR → OUT (L / R lanes)');
+  });
+  it('every NOTICE points at something on screen: the display, a readout or a key — never only LAB NOTES', () => {
+    for (const s of walk.steps) {
+      const n = asList(s.noticeAnchor ?? s.anchor);
+      assert.ok(n.some((x) => isWatch(x) || /^key:/.test(x)), `${s.id}: ${n.join(', ')}`);
+    }
+  });
+  it('the display stays unfolded while a walk card is up (the walk never folds it; the rack holds its fold)', () => {
+    const rack = code('src/screens/lab/rack/RackUnit.tsx');
+    assert.match(rack, /const walkUp = useWalkUp\(\);/);
+    assert.match(rack, /if \(peek && walkUp\) setPeek\(false\);/);
+    assert.match(rack, /shouldTrayFold\([^;]*\) &&\s*!walkUp;/);
+    assert.match(rack, /allowed: peekAllowed && !walkUp && /);
+    const host = code('src/features/lab/walkthrough/WalkthroughHost.tsx');
+    assert.match(host, /setWalkUp\(running\);/);
+  });
+});
+
+describe('8. the walk never moves the student’s view (owner 2026-11-29: "it changes just because the slider went to an extreme")', () => {
+  const DIR = 'src/features/lab/walkthrough';
+  for (const f of readdirSync(join(ROOT, DIR))) {
+    it(`${f}: no scrolling, no LAB NOTES opening, no fold / collapse / tab switch`, () => {
+      const s = code(`${DIR}/${f}`);
+      assert.doesNotMatch(s, /scrollTo\b|scrollWellTo|scrollWellBy|requestLabNotesOpen|setPeek|toggleStage|setStageCollapsed|scrollToEnd/);
+    });
+  }
+  it('the scroll and LAB NOTES plumbing is gone from the frame', () => {
+    assert.doesNotMatch(code('src/features/lab/screenGuide/guideRegions.ts'), /useWellScroller|scrollWellBy/);
+    assert.doesNotMatch(code('src/screens/lab/rack/RackUnit.tsx'), /useWellScroller|wellYRef/);
+    assert.doesNotMatch(code('src/screens/lab/LabShell.tsx'), /SectionOpenRequest|useLabNotesOpenSignal/);
+  });
+});
+
+describe('9. step 4 and every step that names a control: the control or its readout is lit (owner 2026-11-29)', () => {
+  const NAMES: [RegExp, string[]][] = [
+    [/\bTIME\b/, ['lane:time', 'key:time', 'bezel:time']],
+    [/\bFDBK\b/, ['key:fdbk', 'bezel:fdbk']],
+    [/\bMIX\b/, ['key:mix', 'bezel:mix']],
+    [/\bCOLOR\b/, ['key:color']],
+    [/\bSOURCE\b/, ['key:src']],
+    [/▶/, ['play']],
+  ];
+  it('a step that names a control lights it or its readout', () => {
+    for (const s of DELAY_WALK.steps) {
+      const a = asList(s.anchor);
+      for (const [re, spots] of NAMES) if (re.test(s.do)) assert.ok(spots.some((x) => a.includes(x as never)), `${s.id} names ${re} but lights none of ${spots.join(', ')}`);
+    }
+  });
+  it('never asks to "keep" a value: a value an earlier step set is said to be there, its readout lit, with a hint while it is not', () => {
+    const s4 = DELAY_WALK.steps[3];
+    assert.doesNotMatch(s4.do, /^Keep\b/);
+    assert.match(s4.do, /already at 500 ms/);
+    assert.equal(s4.keep?.length, 2);
+    for (const a of ['bezel:time', 'bezel:mix']) assert.ok(asList(s4.anchor).includes(a as never), a);
+    for (const s of DELAY_WALK.steps) assert.doesNotMatch(s.do, /^Keep\b/, s.id);
+  });
+  it('a tray covering a needed control: the card says to close it, never closes it', () => {
+    const host = code('src/features/lab/walkthrough/WalkthroughHost.tsx');
+    assert.match(host, /trayCovers: \(label: string\) => `Close the \$\{label\} tray \(its ✕\) to reach this step’s control\.`/);
+    assert.doesNotMatch(host, /closeTray|setOpenTrayId/);
+  });
+});
+
+describe('10. one first-visit surface (owner 2026-11-29: "fix the popup pile-up")', () => {
+  const shell = code('src/screens/lab/LabShell.tsx');
+  const host = code('src/features/lab/walkthrough/WalkthroughHost.tsx');
+  it('on LEARN the walk’s opening card takes the intro card’s slot (H8: the walk itself only on EXPLORE)', () => {
+    assert.match(shell, /const walkOpenerOn = !!walk && !!rack && mode === 'learn';/);
+    assert.match(shell, /const walkOn = !!walk && !!rack && mode === 'explore';/);
+    assert.match(host, /useScreenGuideTakeover\(`walk:\$\{walk\.id\}:learn`, seen, handlers\);/);
+    assert.match(host, /primaryLabel=\{WALK_TEXT\.startOnExplore\}/);
+  });
+  it('START ON EXPLORE › hands the walk over: it carries on at its next card from the first frame, no gate and no wait', () => {
+    assert.match(host, /setWalkHandoff\(\{ walkId: walk\.id, session: session \?\? '', at: nextAt \}\);/);
+    assert.match(host, /const \[handoffAt\] = useState\(\(\) => takeWalkHandoff\(walk\.id, session\)\);/);
+    assert.match(host, /const \[running, setRunning\] = useState\(handoffAt != null\);/);
+    assert.match(host, /if \(runnerRef\.current\) return;/, 'never a second start');
+  });
+  it('while the opening card or the walk is up, the arrival Sound Safety ask never opens over it (dropped, not declined: the first ▶ asks)', () => {
+    const opener = host.slice(host.indexOf('export function WalkOpener('));
+    assert.match(opener, /setIntroCardOwed\(signalId, up\);/);
+    assert.match(host, /setIntroCardOwed\(signalId, running\);/);
+    const ack = code('src/features/audio/soundSafetyAck.ts');
+    assert.match(ack, /if \(i\.kind === 'auto' && \(i\.workUnderway \|\| i\.cardOwed\)\) return 'drop';/);
+    assert.doesNotMatch(host, /markSoundAsk|requestAudioOutput|SoundSafety/, 'the walk never asks for sound, nor dismisses the sheet');
+  });
+  it('the takeover’s auto-start has no wait of its own (presents with the page)', () => {
+    assert.match(code('src/features/lab/screenGuide/ScreenGuide.tsx'), /export const SCREEN_INTRO_SETTLE_MS = 0;/);
+  });
+});
+
+describe('11. intro wording (owner 2026-11-29)', () => {
+  it('on a walk page the intro line names GUIDE ME (the big button and the ⓘ), not "Tap ⓘ … explained step by step"', async () => {
+    const T2 = await import('../src/features/lab/screenGuide/types.ts');
+    assert.match(T2.SCREEN_INTRO_WALK_NOTE, /GUIDE ME STEP BY STEP/);
+    assert.match(T2.SCREEN_INTRO_WALK_NOTE, /ⓘ/);
+    const host = code('src/features/lab/walkthrough/WalkthroughHost.tsx');
+    assert.match(host, /<Text style=\{styles\.note\}>\{SCREEN_INTRO_WALK_NOTE\}<\/Text>/);
+    assert.match(code('src/features/lab/screenGuide/ScreenGuide.tsx'), /note=\{takeover \? SCREEN_INTRO_WALK_NOTE : undefined\}/);
+  });
+  it('Delay’s WHERE TO START agrees with the steps: no FDBK 75% before step 2’s 0%, and it names GUIDE ME', () => {
+    const start = DELAY_WALK.intro!.start;
+    assert.doesNotMatch(start, /75%/);
+    assert.match(start, /GUIDE ME/);
+    assert.match(start, /SOURCE on CLICK 120 and ▶/);
   });
 });
 
@@ -331,7 +471,7 @@ describe('5. house rules in the source', () => {
   it('EXPLORE only (H8), mounted inside the Screen Guide host; the big button sits first in the well', () => {
     const shell = code('src/screens/lab/LabShell.tsx');
     assert.match(shell, /const walkOn = !!walk && !!rack && mode === 'explore';/);
-    assert.match(shell, /\{walkOn && walk \? <WalkthroughHost binding=\{walk\} \/> : null\}\s*<\/ScreenGuideHost>/);
+    assert.match(shell, /\{walkOn && walk \? <WalkthroughHost binding=\{walk\} session=\{walkSession\} \/> : null\}/);
     assert.match(shell, /\{walk \? <GuideMeButton walkId=\{walk\.walk\.id\} \/> : null\}/);
   });
   it('never blocks leaving: BACK closes the walk first, the header stays live (the dim takes no touch)', () => {

@@ -38,6 +38,11 @@ export const SCREEN_INTRO_TEXT = {
  *  (owner 2026-11-14: "Remove from all popups"). */
 export const SCREEN_INTRO_GUIDE_NOTE = 'Tap ⓘ at the top of the screen to have it explained step by step.';
 
+/** The same line on a page with a guided walkthrough (owner 2026-11-29: "fix
+ *  the intro wording"): there the ⓘ opens GUIDE ME, and the page has the big
+ *  GUIDE ME STEP BY STEP button, so the line names both. */
+export const SCREEN_INTRO_WALK_NOTE = 'You can run this guide again any time: tap ▶ GUIDE ME STEP BY STEP on EXPLORE, or ⓘ at the top.';
+
 /**
  * The intro's "seen" id: a short hash of its two lines, so every screen that
  * shows a guide gets its own once-per-device card with no per-screen id

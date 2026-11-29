@@ -128,7 +128,8 @@ describe('1. the done-rule checker', () => {
     const c = check({ seq: [{ param: 'v', eq: 1 }] });
     c.prime({ v: 1 });
     assert.equal(c.update({ v: 1 }), true, 'the next change counts');
-    const r = F.createWalkRunner(DELAY_WALK, { fdbk: 0, time: 80, mix: 0.5, playing: false, source: 'click' }, DELAY_WALK.intro ? 5 : 4);
+    const step2 = F.walkItems(DELAY_WALK).findIndex((it: { kind: string; n?: number }) => it.kind === 'step' && it.n === 2);
+    const r = F.createWalkRunner(DELAY_WALK, { fdbk: 0, time: 80, mix: 0.5, playing: false, source: 'click' }, step2);
     assert.equal(r.view().kind, 'do');
     assert.equal((r.view() as { n: number }).n, 2, 'step 2 shows, already true, not flipped');
   });
@@ -352,5 +353,25 @@ describe('6. scene-page walks (the Grounding & Electrical draft format) map onto
   it('a free-form dotted anchor is a named spot (WalkAnchor id)', async () => {
     assert.equal(steps[0].anchor, 'ge.01.volts');
     assert.deepEqual(['ge.01.volts', 'ge.03.cards'].map((a) => /^[a-z0-9]+(\.[a-z0-9_]+)+$/i.test(a)), [true, true]);
+  });
+});
+
+describe('7. a tight phone with a tray open (owner 2026-11-29, step 4): the DO card shrinks, it never sits on what to watch', () => {
+  it('no room for the whole card beside every lit spot → the one-line DO card, beside them', () => {
+    const W = 375;
+    const H = 667;
+    const glass = { x: 10, y: 110, w: 355, h: 160 };
+    const bezel = { x: 10, y: 270, w: 355, h: 60 };
+    const tray = { x: 8, y: 436, w: 359, h: 104 };
+    const keys = { x: 8, y: 600, w: 359, h: 50 };
+    const slot = Lo.placeCard({ W, H, topLimit: 96, bottomLimit: H, hard: [keys, tray], soft: [glass, bezel], primary: keys, cardH: 150, compactOk: true });
+    assert.equal(slot.compact, true);
+    const top = slot.top ?? H - (slot.bottom as number) - Lo.CARD_COMPACT_H;
+    const box = { x: 8, y: top, w: W - 16, h: Lo.CARD_COMPACT_H };
+    for (const r of [glass, bezel, tray, keys]) assert.equal(Lo.overlaps(box, r), false, JSON.stringify(r));
+  });
+  it('a card with more to say (a NOTICE, a hint) is never shrunk', () => {
+    const slot = Lo.placeCard({ W: 375, H: 667, topLimit: 96, bottomLimit: 667, hard: [{ x: 8, y: 600, w: 359, h: 50 }], soft: [{ x: 10, y: 110, w: 355, h: 220 }], cardH: 260 });
+    assert.equal(slot.compact, undefined);
   });
 });

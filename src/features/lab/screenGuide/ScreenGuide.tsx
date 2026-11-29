@@ -114,6 +114,7 @@ import {
   SCREEN_GUIDES_ON,
   SCREEN_INTRO_GUIDE_NOTE,
   SCREEN_INTRO_TEXT,
+  SCREEN_INTRO_WALK_NOTE,
   screenGuideStepLabel,
   screenIntroId,
   type ScreenGuide,
@@ -295,11 +296,15 @@ function IntroCard({
   onClose,
   maxHeight,
   term,
+  note,
 }: {
   title: string;
   intro: ScreenIntro;
   onClose: () => void;
   maxHeight?: number;
+  /** ADDITIVE (2026-11-29): the last line on a page with a walk, where the ⓘ
+   *  opens GUIDE ME (SCREEN_INTRO_WALK_NOTE). Default: SCREEN_INTRO_GUIDE_NOTE. */
+  note?: string;
   /** CARRY (2026-11-14): the lab's glossary term, drawn on top so the lab
    *  opens with ONE card instead of a term popup and then this one. */
   term?: CarriedLabTerm;
@@ -337,7 +342,7 @@ function IntroCard({
       {/* No EXPLAIN THIS SCREEN button on a popup (owner 2026-11-14: "an extra
           option that does not make sense for a pop up message"; chose "Remove
           from all popups"). The header ⓘ still opens the stepped guide. */}
-      <Text style={styles.introGuideNote}>{SCREEN_INTRO_GUIDE_NOTE}</Text>
+      <Text style={styles.introGuideNote}>{note ?? SCREEN_INTRO_GUIDE_NOTE}</Text>
       <View style={styles.navRow}>
         <Pressable onPress={onClose} style={[styles.navBtn, styles.navPrimary]} accessibilityRole="button" accessibilityLabel="Got it">
           <Text style={[styles.navText, styles.navPrimaryText]}>{SCREEN_INTRO_TEXT.dismiss}</Text>
@@ -786,6 +791,7 @@ export function ScreenGuideHost({
           regions={regions}
           term={shown.term}
           onClose={close}
+          note={takeover ? SCREEN_INTRO_WALK_NOTE : undefined}
         />
       ) : shown ? (
         <ScreenGuideOverlay
@@ -814,12 +820,14 @@ function ScreenIntroOverlay({
   regions,
   term,
   onClose: closeNow,
+  note,
 }: {
   title: string;
   intro: ScreenIntro;
   regions: boolean;
   term?: CarriedLabTerm;
   onClose: () => void;
+  note?: string;
 }) {
   // Never takes a tap in its first moment (POPUP_ARM_MS); BACK is not a
   // stray tap and closes at once.
@@ -889,7 +897,7 @@ function ScreenIntroOverlay({
       {place ? pane(StyleSheet.absoluteFill, 'all') : null}
       {place ? (
         <View pointerEvents="box-none" style={[styles.introSlot, { top: place.slot.top, height: place.slot.height }]}>
-          <IntroCard title={title} intro={intro} term={term} onClose={onClose} maxHeight={place.slot.height} />
+          <IntroCard title={title} intro={intro} term={term} onClose={onClose} maxHeight={place.slot.height} note={note} />
         </View>
       ) : null}
     </View>

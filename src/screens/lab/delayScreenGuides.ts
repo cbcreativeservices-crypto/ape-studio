@@ -50,7 +50,7 @@ export const DELAY_SCREEN_GUIDES: Record<DelayScreenId, ScreenGuide> = {
   explore: {
     intro: {
       learning: 'How a delay works: TIME sets the gap between repeats, FEEDBACK sets how long the trail lasts, and a delay time can match the song’s tempo.',
-      start: 'Watch ▸ OUT: each gray click comes back once, as a blue echo. Then step FDBK to 75% and see the trail grow while the spacing stays the same. Tap ▶ with CLICK 120 to hear it.',
+      start: 'Watch ▸ OUT: each gray click comes back once, as a blue echo. Then GUIDE ME takes you through each control, starting with SOURCE on CLICK 120 and ▶ to hear it.',
     },
     seeing: [
       'Your source comes in on IN ▸ in gray, passes the green DELAY stage and leaves on ▸ OUT with its repeats in color. OUT’s ruler: seconds since a sound passed the stage.',
