@@ -41,7 +41,7 @@ export const LESSON_10: LessonDef = {
     kind: 'simulator',
     unit: 'l10_identify',
     intro:
-      'Pick a sound to see its waveform and spectrum. Sound is optional: hold LISTEN to play it, and the written symptom under each one gives the same information. Nothing plays by itself. A spectrum shows evidence, never a diagnosis.',
+      'Pick a sound to see its waveform and spectrum. Sound is optional: tap LISTEN to play it, and the written symptom under each one gives the same information. Nothing plays by itself. A spectrum shows evidence, never a diagnosis.',
     states: [
       {
         id: 'clean',
@@ -102,7 +102,7 @@ export const LESSON_10: LessonDef = {
       { id: 'sound', label: 'SOUND', note: 'Tap keys, one per sound. Each shows its written symptom and peak list.' },
       { id: 'region', label: 'REGION', range: '60 Hz · 50 Hz', note: 'Tap key: 60 Hz (US) or 50 Hz. Lights the matching peak pair.' },
       { id: 'ab', label: 'A / B', note: 'Tap key: A is the clean program, B adds the chosen noise.' },
-      { id: 'listen', label: 'LISTEN', note: 'Hold to play. Muted by default and never plays on its own.' },
+      { id: 'listen', label: 'LISTEN', note: 'Tap to play, tap again to stop. Muted by default and never plays on its own.' },
     ],
   },
   checks: [
@@ -213,7 +213,7 @@ export const LESSON_10: LessonDef = {
     {
       id: 't_listen',
       anchor: ['ge.10.ab', 'ge.10.listen'],
-      says: 'A / B switches between the clean program and the added noise. Hold LISTEN to play; nothing plays on its own.',
+      says: 'A / B switches between the clean program and the added noise. Tap LISTEN to play; nothing plays on its own.',
     },
     {
       id: 't_symptom',
@@ -247,7 +247,7 @@ export const LESSON_10: LessonDef = {
     {
       id: 'listen_b',
       anchor: ['ge.10.ab', 'ge.10.listen'],
-      do: 'Tap B, then hold LISTEN.',
+      do: 'Tap B, then tap LISTEN.',
       notice: 'B adds a low, steady tone under the clean program.',
       why: 'Comparing A and B helps separate noise from program.',
       target: { control: 'listen', value: 'on' },
@@ -264,7 +264,7 @@ export const LESSON_10: LessonDef = {
     {
       id: 'compare_ripple',
       anchor: ['ge.10.sound', 'ge.10.listen'],
-      do: 'Tap "Ripple" and hold LISTEN, then do the same on "Power-line hum".',
+      do: 'Tap "Ripple" and tap LISTEN, then do the same on "Power-line hum".',
       notice: 'Ripple sounds an octave higher than power-line hum.',
       why: 'Twice the frequency is one octave up.',
       target: { control: 'sound', value: 'ripple' },

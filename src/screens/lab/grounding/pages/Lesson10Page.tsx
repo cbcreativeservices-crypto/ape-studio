@@ -13,15 +13,19 @@
  *          reading, TRY IT, three QUICK CHECKS (scored by choice id; never
  *          locking), the takeaway, the glossary's words, MORE DETAIL (closed).
  *   DOCK   SOUND (the lesson's nine sounds), REGION (60 Hz / 50 Hz), A / B,
- *          and LISTEN — LOCKED in this build: sound playback is the next
- *          build step, so nothing here ever plays. The written symptom and
- *          the spectrum carry the whole lesson without sound.
+ *          and LISTEN (Phase 5, owner "Start Phase 5", 2026-11-29): a tap
+ *          plays the chosen example once (audio/humPlayer.ts: the gate, the
+ *          fence, the ceiling, the stop hooks), a second tap stops it.
+ *          Nothing plays on opening, on a question, or on a SOUND / REGION /
+ *          A-B change (a change only STOPS). The written symptom and the
+ *          spectrum carry the whole lesson without sound; a refused gate
+ *          says so in one line (SOUND_OFF_NOTE) and never locks progress.
  *
  * Every word the learner reads about a sound comes from data/lesson10.ts;
  * the page adds the chrome and the peak list. Progress: local only; the page
  * marks itself done (PagedLab manualDone) once every quick check is right.
  */
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Text, View, useWindowDimensions } from 'react-native';
 import { colors } from '../../../../theme/tokens';
 import { RackUnit } from '../../rack/RackUnit';
@@ -35,6 +39,8 @@ import { LESSON_10 } from '../data/lesson10';
 import type { Interaction, SimState } from '../labTypes';
 import { REGION_SOUNDS, fmtHz, humAnalysis, humRecipe } from '../engine/hum';
 import { runSoon, type SoonHandle } from '../../../../lib/afterInteractions';
+import { useLatchedPress } from '../../../../lib/latch';
+import { useHumPlayer } from '../audio/humPlayer';
 import { HumScopeStage, type HumStageState } from '../art/humScope/scene';
 import { SOUND_IDS, SOUND_SHORT, START, peakList, type AB, type Region, type SoundId } from '../art/humScope/model';
 import { GROUNDING_SCREEN_GUIDES_B } from '../groundingScreenGuidesB';
@@ -48,9 +54,11 @@ const STATE: Readonly<Record<string, SimState>> = Object.fromEntries(SIM.states.
 const CTL = Object.fromEntries(SIM.controls.map((c) => [c.id, c])) as Record<'sound' | 'region' | 'ab' | 'listen', Sim['controls'][number]>;
 const WALK = lesson10Walk(L, GROUNDING_SCREEN_GUIDES_B.l10_hum_buzz?.intro);
 
-/** LISTEN's reason while sound playback is not built yet (the rack prints it
- *  under the keys when the locked key is tapped; the walk card says it too). */
-export const LISTEN_LOCKED = 'Sound is off on this page: the symptom and the spectrum show it all';
+/** The one line the page says when the audio gate is declined (sound stays
+ *  off; nothing is locked). */
+export const SOUND_OFF_NOTE = 'Sound is off. The written symptom and the spectrum carry the same information.';
+/** The one line the page says when an example could not load. */
+export const SOUND_FAILED_NOTE = 'This sound could not play. The written symptom and the spectrum carry the same information.';
 
 /** The one sentence the stage says about itself (charter §12). */
 const MODEL_NOTE = 'Sounds made in the app, not recordings; a spectrum is evidence, never a diagnosis.';
@@ -78,6 +86,22 @@ export function Lesson10Page({ ctx, walkHost = false }: { ctx: PageCtx; walkHost
   const [ab, setAb] = useState<AB>(START.ab);
   const { height: winH } = useWindowDimensions();
   const st = STATE[sound];
+  const hum = useHumPlayer();
+  const listenOn = hum.playing || hum.pending;
+  // LISTEN is the ONLY way a sound starts (a press; latched while its gate
+  // ask and load are in flight). A second tap stops it.
+  const startListen = useLatchedPress(() => hum.play(sound, region, ab));
+
+  // A SOUND / REGION / A-B change only ever STOPS the example (never plays):
+  // the next LISTEN press plays the new state.
+  const { stop: stopHum } = hum;
+  const heard = `${sound}|${region}|${ab}`;
+  const heardRef = useRef(heard);
+  useEffect(() => {
+    if (heardRef.current === heard) return;
+    heardRef.current = heard;
+    stopHum();
+  }, [heard, stopHum]);
 
   // Pre-warm the other states one at a time, off the render path, when the
   // phone is idle (runSoon with an idle timeout), so a tap draws at once.
@@ -157,12 +181,11 @@ export function Lesson10Page({ ctx, walkHost = false }: { ctx: PageCtx; walkHost
       onSelect: (id) => setAb(id === 'a' ? 'a' : 'b'),
       sticky: true,
     },
-    // Sound playback is the next build step: the key is there, locked, and says why.
-    { kind: 'toggle', id: 'listen', label: CTL.listen.label, value: false, onToggle: () => {}, locked: LISTEN_LOCKED },
+    { kind: 'toggle', id: 'listen', label: CTL.listen.label, value: listenOn, onToggle: () => (listenOn ? hum.stop() : startListen()) },
   ];
 
   // ── the walkthrough's view of this page (control ids from the data; region a number)
-  const walkState = useWalkState({ sound, region, ab, listen: 'off' });
+  const walkState = useWalkState({ sound, region, ab, listen: listenOn ? 'on' : 'off' });
   const walkSetters = useMemo<WalkSetters>(
     () => ({
       sound: {
@@ -173,11 +196,11 @@ export function Lesson10Page({ ctx, walkHost = false }: { ctx: PageCtx; walkHost
       },
       region: { set: (v) => setRegion(asRegion(v)) },
       ab: { set: (v) => setAb(v === 'a' ? 'a' : 'b') },
-      // LISTEN gets no setter: sound is always the learner's own hold (and is not built yet).
+      // LISTEN gets no setter: a sound is always the learner's own press.
     }),
     [],
   );
-  const walk: WalkBinding = { walk: WALK, state: walkState, setters: walkSetters, blocked: { listen: LISTEN_LOCKED } };
+  const walk: WalkBinding = { walk: WALK, state: walkState, setters: walkSetters };
 
   const shown: SimState[] = st ? [st] : [];
   const peaks = peakList(sound, region, ab);
@@ -199,6 +222,11 @@ export function Lesson10Page({ ctx, walkHost = false }: { ctx: PageCtx; walkHost
         initialParam="sound"
       >
         <View style={partStyles.well}>
+          {hum.declined || hum.failed ? (
+            <Text style={partStyles.small} accessibilityRole="alert">
+              {hum.declined ? SOUND_OFF_NOTE : SOUND_FAILED_NOTE}
+            </Text>
+          ) : null}
           <WalkAnchor id="ge.10.symptom">
             <NowBox
               shown={shown}

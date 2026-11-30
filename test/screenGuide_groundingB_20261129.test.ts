@@ -24,8 +24,11 @@
  *      every step to do, every "tap" text has tap targets, no "Show me" for
  *      LISTEN;
  *   9. the docks: every control in the dock, no control that removes PE,
- *      2–4 positions as options keys, LISTEN locked with its reason, no audio
- *      anywhere on these pages; motion only behind the decorative gate.
+ *      2–4 positions as options keys; LISTEN (Phase 5) is L10's only sound,
+ *      a press-only key whose player goes through the gate, the fence and the
+ *      ceiling (test/groundingSound_20261129 has the full rules); no audio on
+ *      the L7 / L8 pages, the scenes or the engine; motion only behind the
+ *      decorative gate.
  */
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -424,7 +427,7 @@ describe('8. the walks', () => {
     assert.equal(GL.START.paths, true, 'step 1 says the loop arrows are drawn');
     assert.match(code(PAGE[8]), /useWalkState\(\{ scenario, paths: paths \? 'on' : 'off' \}\)/);
   });
-  it('L10: done rules name SOUND / REGION values the keys reach (region a number); LISTEN steps wait on NEXT; no LISTEN setter; LISTEN blocked with its reason', () => {
+  it('L10: done rules name SOUND / REGION values the keys reach (region a number); LISTEN steps wait on NEXT; no LISTEN setter; LISTEN reports on / off and is never blocked', () => {
     const w = W10.lesson10Walk(LESSON_10);
     for (const s of w.steps) {
       const r = s.done as { param?: string; eq?: unknown } | undefined;
@@ -441,10 +444,10 @@ describe('8. the walks', () => {
     for (const s of w.steps.filter((x: { needsSound?: boolean }) => x.needsSound)) assert.notEqual((s.done as { param?: string } | undefined)?.param, 'listen', s.id);
     assert.equal(w.steps.find((s: { id: string }) => s.id === 'ge.10.listen_b').done, undefined);
     const p = code(PAGE[10]);
-    assert.match(p, /useWalkState\(\{ sound, region, ab, listen: 'off' \}\)/);
+    assert.match(p, /useWalkState\(\{ sound, region, ab, listen: listenOn \? 'on' : 'off' \}\)/);
     const setters = p.slice(p.indexOf('const walkSetters'), p.indexOf('const walk: WalkBinding'));
     assert.doesNotMatch(setters, /\blisten:/);
-    assert.match(p, /blocked: \{ listen: LISTEN_LOCKED \}/);
+    assert.doesNotMatch(p, /blocked:|LISTEN_LOCKED/);
   });
   it('no lesson asks to hide a "Show me" here, and none of these walks has a hazard pick', () => {
     for (const l of [LESSON_07, LESSON_08, LESSON_10]) for (const s of l.walkthrough) assert.notEqual(s.showMe, false, `${l.id}.${s.id} says showMe: false — drop its setter`);
@@ -469,11 +472,14 @@ describe('9. the docks, sound and motion', () => {
     assert.match(p10, /id: 'region',[\s\S]*?options: \[\s*\{ id: '60'[\s\S]*?\{ id: '50'/);
     assert.match(p10, /id: 'ab',[\s\S]*?options: \[\s*\{ id: 'a'[\s\S]*?\{ id: 'b'/);
   });
-  it('LISTEN is a locked key with its reason; nothing on these pages plays audio', () => {
+  it('LISTEN is a live press-only key (no lock); the L10 player is the one sound source; nothing else on these pages plays audio', () => {
     const p10 = code(PAGE[10]);
-    assert.match(p10, /export const LISTEN_LOCKED = 'Sound is off on this page: the symptom and the spectrum show it all'/);
-    assert.match(p10, /\{ kind: 'toggle', id: 'listen', label: CTL\.listen\.label, value: false, onToggle: \(\) => \{\}, locked: LISTEN_LOCKED \}/);
-    for (const f of [PAGE[7], PAGE[8], PAGE[10], SCENE[7], SCENE[8], SCENE[10], `${GP}engine/hum.ts`]) {
+    assert.doesNotMatch(p10, /LISTEN_LOCKED|locked:/);
+    assert.match(p10, /\{ kind: 'toggle', id: 'listen', label: CTL\.listen\.label, value: listenOn, onToggle: \(\) => \(listenOn \? hum\.stop\(\) : startListen\(\)\) \}/);
+    assert.match(p10, /import \{ useHumPlayer \} from '\.\.\/audio\/humPlayer'/);
+    // the page itself owns no player: every sound goes through audio/humPlayer.ts
+    assert.doesNotMatch(p10, /expo-av|expo-audio|AudioContext|playAsync|createAsync|ape-dsp|createAudioPlayer/);
+    for (const f of [PAGE[7], PAGE[8], SCENE[7], SCENE[8], SCENE[10], `${GP}engine/hum.ts`]) {
       const c = code(f);
       assert.doesNotMatch(c, /expo-av|expo-audio|startFenced|armFence|AudioContext|playAsync|createAsync|ape-dsp/, f);
     }

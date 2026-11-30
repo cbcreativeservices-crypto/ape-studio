@@ -102,7 +102,7 @@ export const GROUNDING_SCREEN_GUIDES_B: Partial<Record<LessonId, ScreenGuide>> =
     control: [
       'SOUND: the nine sounds, from Clean program to Transformer hum in the room.',
       'REGION: 60 Hz (US) or 50 Hz, which lights the matching pair. A / B: A is the clean program, B adds the chosen noise.',
-      'LISTEN is locked for now; the written symptom and the spectrum carry the same information.',
+      'LISTEN: tap to play the chosen sound, tap again to stop. The written symptom and the spectrum carry the same information.',
       'Under the reading: three QUICK CHECKS, then NEXT at the end of the page.',
     ],
     changes: [

@@ -66,6 +66,17 @@ proven by function; text ≥ 9 pt). Lesson 10 LISTEN is locked ("Sound is off on
 - L10 sound switch took 0.1–1.6 s in the web dev build — time it on a real phone.
 - Walkthrough host is built into every page but not switched on (PagedLab has no walk slot yet).
 
+## 2026-11-29 — Owner: "Start Phase 5", "Yes, tick it", "Yes, commit and push."
+
+Lesson 10 LISTEN plays in-app-made 4 s examples (`audio/humExamples.ts`, `audio/humPlayer.ts`; seed 7, 48 kHz,
+30 ms fades, DC removed, shared −6 dBFS reference + the −12 dB house ceiling ≈ −18 dBFS peak). Gate
+(`requestAudioOutput`) → `startFenced` → play; stops on a second tap, a new start, a SOUND / REGION / A-B change,
+page close (`useStopOnClose` — house policy) and silencing. No autoplay; completion never needs sound; gate declined →
+one plain line, nothing locked. Verified in the local preview (owner allowed ticking the Sound Safety agreement there):
+plays, stops, swaps and stops on leaving the page; no sound errors. Not verified: how it sounds, phones.
+**For the owner:** learner wording "hold LISTEN" → "tap LISTEN" (the rack has no hold key); stopping mid-sound has no
+fade, so a small click is possible.
+
 ## Server check results (Comp A, 2026-11-29 — read-only; full return in `SERVER_CHECK_RESULTS_2026_11_29.md`)
 
 - `mark_lab_complete` RAISES `lab_not_found` when no ACTIVE `labs` row has the key (an inactive row counts as missing), so a completion stays unsent and is retried — the plan's "switch" works as assumed.

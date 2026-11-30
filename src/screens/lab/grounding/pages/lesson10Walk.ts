@@ -10,8 +10,9 @@
  *     and the checks (in the well) keep their dotted names and are
  *     <WalkAnchor>s.
  * The page reports `sound`, `region` (60 or 50, a number), `ab` and `listen`.
- * LISTEN is locked in this build (sound is the next build step), so the two
- * NEEDS SOUND steps wait on NEXT, as the engine does for any listening step.
+ * LISTEN plays the chosen example on a tap (Phase 5); the two NEEDS SOUND
+ * steps still wait on NEXT, as the engine does for any listening step (sound
+ * may be off), and LISTEN never gets a "Show me" setter.
  */
 import type { AnchorId, Walk } from '../../../../features/lab/walkthrough/types';
 import type { LessonDef } from '../labTypes';

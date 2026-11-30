@@ -17,8 +17,10 @@
  *     any other prime by a direct DFT), because 48 000 = 2⁷ · 3 · 5³ is not a
  *     power of two and the meter lab offers no FFT of its own.
  *
- * Nothing here plays sound (sound is the next build step). The signatures are
- * representative recipes made in the app, not recordings of real faults.
+ * Nothing here plays sound: Lesson 10's LISTEN examples (audio/humExamples.ts)
+ * are longer renders of these same recipes (the optional length `n`; the 1 s
+ * analysis buffers are unchanged). The signatures are representative recipes
+ * made in the app, not recordings of real faults.
  */
 import { isFiniteNumber, seededRandom } from './num.ts';
 
@@ -242,10 +244,10 @@ function addPartial(out: Float64Array, hz: number, amp: number, phase: number): 
  *  partials each), plucked twice a second with a 10 ms smooth attack and an
  *  exponential decay. Nothing below 400 Hz, so the low end stays clear. */
 const PROGRAM_NOTES = [440, 554.37, 659.26] as const;
-const PROGRAM_PEAK = 0.34;
+export const PROGRAM_PEAK = 0.34;
 
-function programBuffer(): Float64Array {
-  const out = new Float64Array(HUM_N);
+function programBuffer(n: number = HUM_N): Float64Array {
+  const out = new Float64Array(n);
   for (const f of PROGRAM_NOTES) {
     addPartial(out, f, 0.18, 0);
     addPartial(out, 2 * f, 0.07, 0.4);
@@ -274,11 +276,12 @@ function gauss(rnd: () => number): number {
 }
 
 /** Peak of each noise part (headroom: program + noise stays under 0.8). */
-const NOISE_PEAK = 0.32;
+export const NOISE_PEAK = 0.32;
 
-/** The noise part alone (the B buffer is program + this). Seeded. */
-export function noiseBuffer(sound: SoundId, region: Region, seed = 7): Float64Array {
-  const out = new Float64Array(HUM_N);
+/** The noise part alone (the B buffer is program + this). Seeded. `n` is the
+ *  length in samples (default the 1 s analysis buffer). */
+export function noiseBuffer(sound: SoundId, region: Region, seed = 7, n: number = HUM_N): Float64Array {
+  const out = new Float64Array(n);
   const f0 = region === 50 ? 50 : 60;
   const rnd = seededRandom(seed);
   switch (sound) {
@@ -329,8 +332,11 @@ export function noiseBuffer(sound: SoundId, region: Region, seed = 7): Float64Ar
     case 'crackle': {
       // Random pops: short decaying bursts of noise at random times; the
       // first falls inside the waveform window so the view always shows one.
+      // Eleven pops a second (the 1 s buffer: exactly the original recipe).
+      const secs = n / HUM_SR;
       const starts = [Math.round(0.031 * HUM_SR)];
-      for (let k = 0; k < 11; k++) starts.push(Math.round((0.12 + rnd() * 0.85) * HUM_SR));
+      const pops = Math.max(1, Math.round(11 * secs));
+      for (let k = 0; k < pops; k++) starts.push(Math.round((0.12 + rnd() * Math.max(0, 0.85 + (secs - 1))) * HUM_SR));
       for (const st of starts) {
         const amp = 0.45 + rnd() * 0.55;
         const len = Math.round((0.0008 + rnd() * 0.0025) * HUM_SR);
@@ -353,20 +359,25 @@ function removeDc(x: Float64Array): void {
   for (let i = 0; i < x.length; i++) x[i] -= m;
 }
 
-let PROGRAM: Float64Array | null = null;
-function program(): Float64Array {
-  if (!PROGRAM) PROGRAM = programBuffer();
-  return PROGRAM;
+const PROGRAM = new Map<number, Float64Array>();
+function program(n: number): Float64Array {
+  let p = PROGRAM.get(n);
+  if (!p) {
+    p = programBuffer(n);
+    PROGRAM.set(n, p);
+  }
+  return p;
 }
 
 /** The 1 s buffer the display analyzes: A = the clean program; B = the
- *  program plus the chosen noise ('clean' B is the program alone). */
-export function humSignal(sound: SoundId, region: Region, ab: AB, seed = 7): Float64Array {
-  const p = program();
-  const out = new Float64Array(p);
+ *  program plus the chosen noise ('clean' B is the program alone). `n`: the
+ *  length in samples (default 1 s; the LISTEN examples ask for longer). */
+export function humSignal(sound: SoundId, region: Region, ab: AB, seed = 7, n: number = HUM_N): Float64Array {
+  const len = Number.isInteger(n) && n > 0 ? n : HUM_N;
+  const out = new Float64Array(program(len));
   if (ab === 'b') {
-    const n = noiseBuffer(sound, region, seed);
-    for (let i = 0; i < out.length; i++) out[i] += n[i];
+    const noise = noiseBuffer(sound, region, seed, len);
+    for (let i = 0; i < out.length; i++) out[i] += noise[i];
   }
   return out;
 }

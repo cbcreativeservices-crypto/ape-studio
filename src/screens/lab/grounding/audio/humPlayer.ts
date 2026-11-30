@@ -1,0 +1,248 @@
+/**
+ * Grounding & Electrical Fundamentals — Lesson 10's LISTEN player (Phase 5,
+ * owner "Start Phase 5", 2026-11-29). The ONLY sound in the lab.
+ *
+ * The house pattern for an in-app-made clip (Ear Training → Drum Tuning,
+ * drumtuning/useDrumPlayback.ts): a synthesized buffer (audio/humExamples.ts)
+ * is encoded to a WAV (earPlayer.bufToWavFile) and played through expo-audio.
+ *
+ *   • NOTHING PLAYS UNTIL A PRESS. `play` is called only from the LISTEN key;
+ *     the page never calls it from an effect, and a SOUND / REGION / A-B
+ *     change only ever STOPS (Lesson10Page).
+ *   • THE GATE FIRST. requestAudioOutput() before every start (muted by
+ *     default; the 5-second hold). Declined → nothing plays and `declined`
+ *     is set, so the page can say, in one line, that the symptom and the
+ *     spectrum carry the same information. Never a lock on progress.
+ *   • THE FENCE. The WAV write + player load runs as startFenced's `start`,
+ *     so a mute, a stop, a newer press, a blur or a stop-all inside it means
+ *     nothing sounds.
+ *   • THE CEILING. applyCeiling on the one player (−12 dB, and the safety
+ *     registry, so shake-to-mute and leaving the app stop it); its measured
+ *     level is handed to the exposure monitor (setFilePlayerLevel).
+ *   • STOPS on the LISTEN key, on a new start, on any control change, when
+ *     the page closes (useStopOnClose, the house rule; a press never starts
+ *     while the screen is out of focus), and when sound is silenced
+ *     app-wide (useStopWhenSilenced: mute, idle lock, leaving the app, a lost
+ *     headphone route). The example also ends by itself after EXAMPLE_S.
+ *   • CACHE. One encoded WAV per example key, written on first use and freed
+ *     when the page closes.
+ */
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Platform } from 'react-native';
+import { useFocusEffect } from '@react-navigation/native';
+import * as FileSystem from 'expo-file-system/legacy';
+import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from 'expo-audio';
+import { useAudioOutputGate } from '../../../../features/audio/AudioOutputGate';
+import { startFenced } from '../../../../features/audio/startFenced';
+import { applyCeiling } from '../../../../features/audio/outputCeiling';
+import { measuredClipLevelDb, setFilePlayerLevel, unregisterFilePlayer } from '../../../../features/audio/filePlayers';
+import { useStopOnClose } from '../../../../features/audio/useStopOnBlur';
+import { useStopWhenSilenced } from '../../../../features/audio/useStopWhenSilenced';
+import { bufToWavFile } from '../../../../features/ear/earPlayer';
+import { runSoon } from '../../../../lib/afterInteractions';
+import type { AB, Region, SoundId } from '../engine/hum';
+import { exampleKey, humExample } from './humExamples';
+
+export type HumPlayback = {
+  /** The example is sounding. */
+  playing: boolean;
+  /** A press is loading its example (after the gate said yes). */
+  pending: boolean;
+  /** The last press was refused by the audio gate (sound stays off). */
+  declined: boolean;
+  /** The last press could not load its example (a file or player error). */
+  failed: boolean;
+  /** Play the example for this state. Resolves true only when it sounds. */
+  play: (sound: SoundId, region: Region, ab: AB) => Promise<boolean>;
+  stop: () => void;
+};
+
+type Clip = { uri: string; level: number };
+
+const isWeb = Platform.OS === 'web';
+
+async function freeUri(uri: string): Promise<void> {
+  if (isWeb) {
+    try {
+      URL.revokeObjectURL(uri);
+    } catch {}
+    return;
+  }
+  await FileSystem.deleteAsync(uri, { idempotent: true }).catch(() => {});
+}
+
+/** Play in silent mode too: an example the learner pressed for is content.
+ *  Re-asserted on every start; waited for once per app run, never longer
+ *  than 1.5 s (earPlayer.settleMode's rule). */
+let modeAsked = false;
+async function settleMode(): Promise<void> {
+  const mode = setAudioModeAsync({ playsInSilentMode: true }).catch(() => {});
+  if (modeAsked) return;
+  modeAsked = true;
+  let t: ReturnType<typeof setTimeout> | undefined;
+  await Promise.race([mode, new Promise<void>((r) => (t = setTimeout(r, 1500)))]);
+  if (t !== undefined) clearTimeout(t);
+}
+
+export function useHumPlayer(): HumPlayback {
+  const { requestAudioOutput } = useAudioOutputGate();
+  const [playing, setPlaying] = useState(false);
+  const [pending, setPending] = useState(false);
+  const [declined, setDeclined] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const playerRef = useRef<AudioPlayer | null>(null);
+  const subRef = useRef<{ remove: () => void } | null>(null);
+  const loadedRef = useRef<string | null>(null);
+  const clipsRef = useRef(new Map<string, Promise<Clip>>());
+  const aliveRef = useRef(true);
+  const focusedRef = useRef(true);
+  /** The newest press; a stop bumps it too, so an older press still in the
+   *  gate or the load never sounds when it lands. */
+  const tokRef = useRef(0);
+
+  useFocusEffect(
+    useCallback(() => {
+      focusedRef.current = true;
+      return () => {
+        focusedRef.current = false;
+      };
+    }, []),
+  );
+
+  /** The encoded WAV for a key, written once and kept until the page closes. */
+  const clipFor = useCallback((key: string, make: () => Float32Array): Promise<Clip> => {
+    let c = clipsRef.current.get(key);
+    if (!c) {
+      c = (async () => {
+        await new Promise<void>((r) => runSoon(r)); // off the tap's frame
+        const buf = make();
+        const uri = await bufToWavFile(buf);
+        if (!aliveRef.current) {
+          await freeUri(uri);
+          throw new Error('closed');
+        }
+        return { uri, level: measuredClipLevelDb([buf]) };
+      })();
+      clipsRef.current.set(key, c);
+      // A failed write is not cached: the next press tries again.
+      c.catch(() => {
+        if (clipsRef.current.get(key) === c) clipsRef.current.delete(key);
+      });
+    }
+    return c;
+  }, []);
+
+  const ensurePlayer = useCallback((uri: string): AudioPlayer => {
+    let p = playerRef.current;
+    if (!p) {
+      p = createAudioPlayer({ uri });
+      // The hard output ceiling + the safety registry (shake-to-mute,
+      // leaving the app): expo-audio would otherwise play at full volume.
+      applyCeiling(p);
+      playerRef.current = p;
+      try {
+        subRef.current = p.addListener('playbackStatusUpdate', (st: { didJustFinish?: boolean }) => {
+          if (st?.didJustFinish && aliveRef.current) setPlaying(false);
+        });
+      } catch {
+        /* an older expo-audio without the event: LISTEN stays on until tapped */
+      }
+    }
+    return p;
+  }, []);
+
+  const stop = useCallback(() => {
+    tokRef.current++;
+    try {
+      playerRef.current?.pause();
+    } catch {
+      /* released */
+    }
+    setPending(false);
+    setPlaying(false);
+  }, []);
+
+  const play = useCallback(
+    (sound: SoundId, region: Region, ab: AB): Promise<boolean> => {
+      // A new start stops the one before it.
+      try {
+        playerRef.current?.pause();
+      } catch {}
+      setPlaying(false);
+      const t = ++tokRef.current;
+      const current = () => aliveRef.current && focusedRef.current && t === tokRef.current;
+      setDeclined(false);
+      setFailed(false);
+      return (async () => {
+        const granted = await requestAudioOutput();
+        if (!current()) return false;
+        if (!granted) {
+          setDeclined(true);
+          setPending(false);
+          return false;
+        }
+        setPending(true);
+        const key = exampleKey(sound, region, ab);
+        const fenced = await startFenced({
+          start: async () => {
+            await settleMode();
+            const clip = await clipFor(key, () => humExample(sound, region, ab));
+            const p = ensurePlayer(clip.uri);
+            if (loadedRef.current !== key) {
+              if (loadedRef.current !== null) p.replace({ uri: clip.uri });
+              loadedRef.current = key;
+              setFilePlayerLevel(p, clip.level);
+            }
+            return p;
+          },
+          // Loaded, not sounding yet: nothing to silence.
+          stop: () => {},
+          isCurrent: current,
+        }).catch(() => {
+          if (current()) setFailed(true);
+          return null;
+        });
+        if (!current()) return false;
+        setPending(false);
+        if (!fenced || fenced.status !== 'started') return false;
+        const p = fenced.value;
+        void p.seekTo(0);
+        p.play();
+        setPlaying(true);
+        return true;
+      })().catch(() => false);
+    },
+    [requestAudioOutput, clipFor, ensurePlayer],
+  );
+
+  // Close: the player and every written file go.
+  useEffect(() => {
+    aliveRef.current = true;
+    const clips = clipsRef.current;
+    return () => {
+      aliveRef.current = false;
+      tokRef.current++;
+      subRef.current?.remove();
+      subRef.current = null;
+      const p = playerRef.current;
+      playerRef.current = null;
+      if (p) {
+        try {
+          p.pause();
+        } catch {}
+        unregisterFilePlayer(p);
+        try {
+          p.remove();
+        } catch {}
+      }
+      loadedRef.current = null;
+      for (const c of clips.values()) void c.then((clip) => freeUri(clip.uri)).catch(() => {});
+      clips.clear();
+    };
+  }, []);
+
+  useStopOnClose(stop);
+  useStopWhenSilenced(playing || pending, stop);
+
+  return useMemo(() => ({ playing, pending, declined, failed, play, stop }), [playing, pending, declined, failed, play, stop]);
+}

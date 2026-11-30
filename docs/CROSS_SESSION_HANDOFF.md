@@ -728,6 +728,11 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-11-29 · ccode · 800d677e + Phase 5 (this commit)
+changed: Grounding & Electrical lab — all 12 lesson pages + capstone (web harness only, #labpreview/GroundingElectricalLab) and Lesson 10 sound (in-app clips through the audio gate, fence and ceiling; stops on close).
+affects other side: nothing (no Labs-menu row, no route, no server change; af_grounding_electrical row still NOT added).
+needs: nothing now.
+
 ### 2026-11-29 12:50 · ccode · 4ba435a2
 changed: Grounding & Electrical lab Phase 3: six pure engines + 57 tests (owner "Start Phase 3", 2026-11-29)
 affects other side: nothing (lab content and pure engines only; no server change)
