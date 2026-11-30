@@ -118,7 +118,7 @@ describe('K01 — Long Power Run step 3 checks the 240.4 breaker limit too', () 
   it('the step note is Comp A’s wording', () => {
     assert.equal(
       note,
-      'Whether the gauge from step 2 may carry the current (NEC Table 310.16 and its limits): the current from step 1 must be no more than its ALLOWABLE AMPACITY and no more than its MAX OVERCURRENT DEVICE (240.4) — the breaker has to carry the load, and 240.4(D) caps it at 15 A for 14 AWG, 20 A for 12 AWG and 30 A for 10 AWG; for a load that runs 3 hours or more, compare with MAX CONTINUOUS LOAD instead. If the current is more, choose a thicker conductor (a lower AWG number) and check again.',
+      'This step checks whether the gauge from step 2 may carry the current (NEC Table 310.16 and its limits). The current from step 1 must be no more than its ALLOWABLE AMPACITY and no more than its MAX OVERCURRENT DEVICE (240.4), because the breaker has to carry the load, and 240.4(D) caps the breaker at 15 A for 14 AWG, 20 A for 12 AWG and 30 A for 10 AWG. For a load that runs 3 hours or more, compare the current with MAX CONTINUOUS LOAD instead. If the current is more, choose a thicker conductor (a lower AWG number) and check again.',
     );
     assert.doesNotMatch(note, /its ALLOWABLE AMPACITY must be at least the current/);
   });
@@ -149,7 +149,8 @@ describe('K02 — a workflow report headlines the step’s primaryResultLabel', 
       2: { awg: manual('12'), insul: manual('90'), term: manual('75'), ambient: manual('40'), ccc: manual('6') },
     });
     const flagged = summary.results.filter((x: AnyObj) => x.primary === true);
-    assert.deepEqual(flagged.map((x: AnyObj) => x.label), ['ALLOWABLE AMPACITY']);
+    // Every step flags its own headline row (calc audit R3 K14 gave steps 1 and 2 one); the report leads with the LAST step's.
+    assert.deepEqual(flagged.map((x: AnyObj) => x.label), ['VOLTAGE DROP', 'DROP-LIMITED AWG (CHECK AMPACITY)', 'ALLOWABLE AMPACITY']);
     assert.equal(report.primaryResult?.label, 'ALLOWABLE AMPACITY');
     assert.equal(report.primaryResult?.formattedValue, '21.84 A');
     assert.match(R.reportToText(report), /PRIMARY RESULT\nALLOWABLE AMPACITY \.+ 21\.84 A/);

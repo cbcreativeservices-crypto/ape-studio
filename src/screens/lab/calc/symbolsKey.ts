@@ -70,7 +70,7 @@ export const SYMBOL_GROUPS: SymbolGroup[] = [
   {
     title: 'GREEK LETTERS',
     entries: [
-      { symbol: 'π', name: 'pi', meaning: 'The constant 3.14159… the circle ratio; appears wherever rotation or waves do.', example: 'XL = 2·π·f·L', glossaryTerm: 'Pi' },
+      { symbol: 'π', name: 'pi', meaning: 'The constant 3.14159…, the circle ratio; it appears wherever rotation or waves do.', example: 'XL = 2·π·f·L', glossaryTerm: 'Pi' },
       { symbol: 'Σ', name: 'sigma (capital)', meaning: 'Sum — add up every term in a series. Also this lab’s emblem.', example: 'Total absorption = Σ (S·α)' },
       { symbol: 'Δ', name: 'delta (capital)', meaning: 'A change, or the difference between two values.', example: 'Δt = arrival-time difference' },
       { symbol: 'λ', name: 'lambda', meaning: 'Wavelength — the length of one cycle in space, in meters.', example: 'λ = c / f', glossaryTerm: 'Wavelength' },
@@ -104,10 +104,10 @@ export const SYMBOL_GROUPS: SymbolGroup[] = [
       { symbol: '≠', name: 'not equal', meaning: 'The two sides are different.' },
       { symbol: '∥', name: 'parallel', meaning: 'Combine impedances in parallel.', example: 'Z₁ ∥ Z₂', glossaryTerm: 'Parallel Impedance' },
       { symbol: '| |', name: 'absolute value / magnitude', meaning: 'The size of a value, ignoring its sign or phase.', example: '|Z| = impedance magnitude', glossaryTerm: 'Magnitude' },
-      { symbol: '∝', name: 'proportional to', meaning: 'Changes by the same ratio: double one and the other doubles.', example: 'Intensity ∝ 1 / r²', glossaryTerm: 'Inverse Square Law' },
+      { symbol: '∝', name: 'proportional to', meaning: 'Changes by the same ratio: when the right-hand side doubles, the left-hand side doubles too.', example: 'Intensity ∝ 1 / r²', glossaryTerm: 'Inverse Square Law' },
       { symbol: '→', name: 'yields / sends', meaning: 'Leads to — or SEND a result into the next calculator.', example: 'sensitivity → voltage → gain' },
       { symbol: '↔︎', name: 'converts both ways', meaning: 'A two-way conversion.', example: 'frames ↔︎ time' },
-      { symbol: ':', name: 'ratio', meaning: 'A ratio between two quantities.', example: '3:1 mic rule · N:1 turns', glossaryTerm: 'Ratio' },
+      { symbol: ':', name: 'ratio', meaning: 'Compares the size of one quantity with another.', example: '3:1 mic rule · N:1 turns', glossaryTerm: 'Ratio' },
     ],
   },
   {

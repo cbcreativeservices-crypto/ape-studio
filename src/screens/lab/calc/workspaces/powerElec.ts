@@ -61,20 +61,20 @@ const TRANSFORMER: Workspace = {
   section: 'electronics',
   reportPrefix: 'XFMR',
   intro:
-    'A transformer trades voltage for current (or impedance for impedance) by its turns ratio. ' +
+    'A transformer trades voltage for current (and converts one impedance into another) by its turns ratio. ' +
     'Voltage scales with the ratio, current scales inversely, and impedance scales with the ' +
     'SQUARE of the ratio. Enter what you know and read the rest.',
   whyItMatters:
-    'Mic and line transformers, 70/100 V distribution, tube output stages, and DI boxes all live ' +
+    'Mic and line transformers, 70/100 V distribution, tube output stages, and DI boxes all depend ' +
     'on this relationship. "Reflected impedance" — what one side looks like from the other — is ' +
-    'why an output transformer can match a tiny speaker load to a big tube plate.',
+    'why an output transformer can match a low-impedance speaker load to a high-impedance tube plate.',
   example:
     'A line-to-mic pad transformer stepping 600 Ω down to 150 Ω: turns ratio = √(600/150) = 2:1. ' +
     'Voltage drops 2×, current rises 2×, and a 150 Ω load looks like 600 Ω on the primary.',
   mistakes: [
     'Confusing the voltage ratio with the impedance ratio — impedance scales as the SQUARE of turns (a 2:1 transformer is a 4:1 impedance transformer).',
     'Forgetting a transformer is passive — it can match impedances, but it never adds power (voltage up means current down).',
-    'Ignoring that real transformers have loss, leakage inductance, and bandwidth limits the ideal ratio hides.',
+    'Ignoring that real transformers have loss, leakage inductance, and bandwidth limits that the ideal ratio hides.',
   ],
   warnings:
     'Ideal-transformer model: turns ratio N = Vp/Vs = √(Zp/Zs); impedance ratio = N². Real ' +
@@ -119,7 +119,7 @@ const TRANSFORMER: Workspace = {
       formula: 'Zp = N² · Zs',
       plainFormula: 'The reflected primary impedance equals the square of the turns ratio times the secondary impedance.',
       explain:
-        'What the secondary load looks like from the primary side. Because impedance scales as the square of the turns ratio, a small load can be reflected up to match a large source — how an output transformer matches a speaker to a tube plate. A transformer is passive: it matches impedances but never adds power.',
+        'What the secondary load looks like from the primary side. Because impedance scales as the square of the turns ratio, a low load impedance can be reflected up to match a high source impedance — this is how an output transformer matches a speaker to a tube plate. A transformer is passive: it matches impedances but never adds power.',
       keySymbols: ['x²', '·', 'Z', 'x₁'],
       note: 'What the secondary load looks like from the primary side.',
       compute: (v) => {
@@ -157,7 +157,7 @@ const PADS: Workspace = {
     'fixed trims. A matched T or Pi pad holds a set impedance on both sides — what 600 Ω matched ' +
     'systems and test gear expect. Most modern gear is bridging instead (a low-impedance output ' +
     'into a high-impedance input), where a simple L-pad divider (one series and one shunt ' +
-    'resistor) sets the loss and matching is not the goal. A bare series resistor alone gives a ' +
+    'resistor) sets the loss and matching is not the goal. A bare series resistor gives a ' +
     'loss that depends on whatever input it feeds.',
   example:
     'A −20 dB, 600 Ω T-pad: K = 10^(20/20) = 10. Series arms R1 = R2 = 600·(10−1)/(10+1) ≈ 491 Ω; ' +
@@ -166,7 +166,7 @@ const PADS: Workspace = {
     'Using a single series resistor as a "pad" — its loss depends on the input it feeds, unlike a proper L, T or Pi network.',
     'Using a matched pad where nothing is matched — a 600 Ω T or Pi pad between a low-impedance output and a 10 kΩ input does not give its rated loss; on bridging gear, work out an L-pad divider instead.',
     'Building an unbalanced T or Pi pad into a balanced line — use the H-pad (from a T) or O-pad (from a Pi): split each series arm, one half per leg.',
-    'Forgetting pads are lossy by design — they throw signal away as heat; that is the point, but mind resistor power ratings on hot lines.',
+    'Forgetting that pads are lossy by design — they throw signal away as heat; that is the point, but mind resistor power ratings on hot lines.',
   ],
   warnings:
     'Symmetric, impedance-matched networks (source Z = load Z = Z). K = 10^(dB/20). ' +
@@ -254,10 +254,10 @@ const VDROP: Workspace = {
   whyItMatters:
     'Long DC runs to pedals, remote 48 V supplies, AC power to powered speakers, and lighting all sag if ' +
     'the wire is too thin. A supply that reads fine at the rack can arrive out of spec at the far ' +
-    'end. This is how you size a gauge before the gear misbehaves.',
+    'end. This is how you choose a wire gauge before the gear misbehaves.',
   example:
     'A 30 m run of 16 AWG carrying 3 A from a 48 V supply, copper at 75 °C: round-trip resistance ' +
-    '≈ 0.96 Ω, so the drop ≈ 2.9 V (≈ 6%) and ≈ 8.7 W is lost as heat in the cable. Costed cold at ' +
+    '≈ 0.96 Ω, so the drop ≈ 2.9 V (≈ 6%) and ≈ 8.7 W is lost as heat in the cable. Calculated cold at ' +
     '20 °C the same run reads 0.79 Ω and 2.4 V — 18% less than the loaded cable really drops.',
   mistakes: [
     'Counting only the one-way length — current flows OUT and BACK, so voltage drop uses TWICE the run length.',
@@ -266,16 +266,16 @@ const VDROP: Workspace = {
   ],
   warnings:
     'DC or SINGLE-PHASE AC only: round-trip resistance R = ρ(T)·2L/A, drop = I·R. For a ' +
-    'THREE-PHASE feeder use √3·I·R₁, with R₁ = ρ(T)·L/A the one-way resistance of one conductor (line-to-line drop) — this calculator will read about 15% high. ' +
+    'THREE-PHASE feeder use √3·I·R₁, with R₁ = ρ(T)·L/A the one-way resistance of one conductor (line-to-line drop); on a three-phase feeder this calculator reads about 15% high. ' +
     'Solid annealed copper (IACS: ρ = 1.7241×10⁻⁸ Ω·m at 20 °C, rising 0.393% per °C), at the ' +
     'conductor temperature you enter — use 75 °C (or the insulation rating) for a cable carrying ' +
-    'its load; costed at 20 °C a loaded cable’s drop reads about 18% low. Stranded wire reads about ' +
+    'its load; calculated at 20 °C, a loaded cable’s drop reads about 18% low. Stranded wire reads about ' +
     '2% higher than solid. Conductor reactance, power factor and connector resistance are not ' +
     'modeled (reactance matters on large AC conductors). AWG area from the ASTM B258 definition.',
   glossary: ['Voltage', 'Resistance', 'Current', 'AWG', 'Power'],
   fields: [
     { key: 'awg', name: 'WIRE GAUGE (AWG)', quantity: 'number', signed: true, integer: true, range: [-3, 40], rangeMsg: 'WIRE GAUGE must be from 40 AWG up to 4/0. Type 1/0 as 0, 2/0 as −1, 3/0 as −2 and 4/0 as −3.', placeholder: '16', help: 'American Wire Gauge — smaller number = thicker wire.' },
-    { key: 'len', name: 'RUN LENGTH (one way)', quantity: 'length', placeholder: '30', help: 'One-way cable length; the calc doubles it for the return path.', positive: true, warn: { test: (x) => x <= 0, msg: 'Length must be greater than zero.' } },
+    { key: 'len', name: 'RUN LENGTH (one way)', quantity: 'length', placeholder: '30', help: 'One-way cable length; the calculator doubles it for the return path.', positive: true, warn: { test: (x) => x <= 0, msg: 'Length must be greater than zero.' } },
     { key: 'current', name: 'CURRENT', quantity: 'current', meaning: 'current:load', nonNegative: true, placeholder: '3', help: 'Current the load draws through the cable.', positive: true, warn: { test: (x) => x <= 0, msg: 'Current must be greater than zero.' } },
     { key: 'vsrc', name: 'SUPPLY VOLTAGE', quantity: 'voltage', nonNegative: true, placeholder: '48', help: 'Source voltage, for the percentage-drop figure.', positive: true, warn: { test: (x) => x <= 0, msg: 'Voltage must be greater than zero.' } },
     { key: 'pct', name: 'ALLOWABLE DROP', quantity: 'percent', nonNegative: true, placeholder: '3', help: 'The maximum voltage drop you will accept, in percent.', positive: true, warn: { test: (x) => x <= 0, msg: 'Allowable drop must be greater than zero.' } },
@@ -285,10 +285,11 @@ const VDROP: Workspace = {
     {
       key: 'drop',
       name: 'Voltage drop over a run',
+      primaryResultLabel: 'VOLTAGE DROP',
       inputs: ['awg', 'len', 'current', 'vsrc', 'condTemp'],
       formula: 'R = ρ(T)·2L/A; ρ(T) = ρ₂₀·(1 + 0.00393·(T − 20)); Vdrop = I·R; loss = I²·R',
       plainFormula:
-        'The round-trip resistance equals the copper resistivity at the conductor temperature times twice the length over the cross-section area; the voltage drop equals the current times that resistance; and the power lost equals the current squared times the resistance.',
+        'The round-trip resistance equals the copper resistivity at the conductor temperature times twice the length over the cross-sectional area; the voltage drop equals the current times that resistance; and the power lost equals the current squared times the resistance.',
       explain:
         'Every meter of cable has resistance, and the current flows out and back (hence ×2), dropping voltage before it reaches the load. Copper resistance rises with temperature (0.393% per °C), so a loaded cable at 75 °C drops about 22% more than the same cable at 20 °C. This gives the round-trip resistance, the volts lost, the share that never arrives, and the power burned as heat. Model: solid copper, DC or single-phase AC, no reactance.',
       keySymbols: ['ρ', '·', '/', 'R', 'x²'],
@@ -335,12 +336,13 @@ const VDROP: Workspace = {
     {
       key: 'gaugeFor',
       name: 'Gauge needed for an allowable drop (reverse)',
+      primaryResultLabel: 'DROP-LIMITED AWG (CHECK AMPACITY)',
       inputs: ['len', 'current', 'vsrc', 'pct', 'condTemp'],
       formula: 'A = ρ(T)·2L·I / (Vsrc·pct%)',
       plainFormula:
         'The required conductor area equals the copper resistivity at the conductor temperature times twice the length times the current, divided by the supply voltage times the allowable-drop percentage.',
       explain:
-        'The voltage-drop calculation solved backwards: the wire cross-section — and so the gauge — needed to keep a run within an allowable percentage drop. A longer run or more current needs more copper; choose the resulting AWG number or thicker (a lower number).',
+        'This is the voltage-drop calculation solved backwards: it finds the wire cross-section — and so the gauge — needed to keep a run within an allowable percentage drop. A longer run or more current needs more copper; choose the resulting AWG number or thicker (a lower number).',
       keySymbols: ['ρ', '·', '/', '%'],
       note:
         'Voltage-drop sizing only — this is NOT an ampacity calculation. It gives the smallest ' +
@@ -426,10 +428,10 @@ const RACK: Workspace = {
   reportPrefix: 'RACK',
   intro:
     'Every watt a rack draws that isn’t sent down speaker cables ends up as heat. Enter the total device ' +
-    'wattage (a safe high guess for amp racks) and read the AC current it pulls, the heat it dumps in BTU/hr, and the airflow ' +
+    'wattage (for amp racks, treating all of it as heat is a safe high guess) and read the AC current the rack pulls, the heat it dumps in BTU/hr, and the airflow ' +
     'needed to hold a chosen temperature rise.',
   whyItMatters:
-    'Racks trip breakers and cook gear when nobody added up the load. This sizes the circuit ' +
+    'Racks trip breakers and cook gear when nobody adds up the load. This sizes the circuit ' +
     '(amps), the room/AC load (BTU/hr), and the fans (CFM) before the amp shuts down mid-show or ' +
     'the converters drift with heat.',
   example:
@@ -463,7 +465,7 @@ const RACK: Workspace = {
       plainFormula:
         'The AC current equals the power over the voltage; the heat output equals the wattage times 3.4121 (BTU per hour for each watt); and the cooling airflow equals the heat output divided by the product of 1.08 and the temperature rise in °F.',
       explain:
-        'Every watt a rack draws that isn’t sent down speaker cables ends up as heat, so total wattage is a safe high guess for amp racks. From the total device wattage this gives the AC current it pulls, the heat it dumps in BTU per hour, and the airflow (CFM) needed to hold a chosen temperature rise — sizing the circuit, the AC load, and the fans before something trips or cooks.',
+        'Every watt a rack draws that isn’t sent down speaker cables ends up as heat, so total wattage is a safe high guess for amp racks. From the total device wattage, this calculator gives the AC current the rack pulls, the heat it dumps in BTU per hour, and the airflow (CFM) needed to hold a chosen temperature rise — sizing the circuit, the AC load, and the fans before something trips or cooks.',
       keySymbols: ['Δ', '·', '/'],
       compute: (v) => {
         const W = n(v.watts);
@@ -522,10 +524,10 @@ const COMPLEXZ: Workspace = {
   intro:
     'Resistors, inductors, and capacitors each oppose AC differently. Inductive reactance rises ' +
     'with frequency, capacitive reactance falls, and together with resistance they set the total ' +
-    'impedance magnitude and its phase angle. Enter R, L, C and a frequency to see all of it.',
+    'impedance magnitude and its phase angle. Enter R, L, C and a frequency to see the reactances, the impedance magnitude and the phase angle.',
   whyItMatters:
     'This is the engine under crossovers, filters, EQ, pickup loading, and impedance matching. ' +
-    'Where inductive and capacitive reactance cancel, the circuit RESONATES — the frequency where ' +
+    'Where inductive and capacitive reactance cancel, the circuit RESONATES; that is the frequency where ' +
     'a series LC looks purely resistive (and a parallel LC looks huge).',
   example:
     'R = 8 Ω, L = 1 mH, C = 10 µF at 1 kHz: XL = 2π·1000·0.001 ≈ 6.28 Ω, XC = 1/(2π·1000·10µ) ≈ ' +
@@ -534,11 +536,11 @@ const COMPLEXZ: Workspace = {
   mistakes: [
     'Adding reactances to resistance arithmetically — they combine in quadrature: |Z| = √(R² + X²), not R + X.',
     'Forgetting the sign: inductive reactance is + (voltage leads current), capacitive is − (voltage lags current); the NET reactance is XL − XC.',
-    'Reading a phase angle without its meaning — positive = inductive (current lags), negative = capacitive (current leads).',
+    'Reading a phase angle without knowing what its sign means — positive = inductive (current lags), negative = capacitive (current leads).',
   ],
   warnings:
     'Ideal lumped components. XL = 2πfL, XC = 1/(2πfC), |Z| = √(R²+(XL−XC)²), phase = ' +
-    'atan((XL−XC)/R), series resonance f₀ = 1/(2π√(LC)). Real parts add parasitics (stray R, L and C) and tolerance. ' +
+    'atan((XL−XC)/R), series resonance f₀ = 1/(2π√(LC)). Real components have parasitics (stray R, L and C) and tolerances. ' +
     'Enter L in mH and C in µF.',
   glossary: ['Impedance', 'Reactance', 'Resonance', 'Capacitor', 'Inductor', 'Resistance'],
   fields: [

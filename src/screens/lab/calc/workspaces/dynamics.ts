@@ -68,7 +68,7 @@ const WS_COMPRESSOR: Workspace = {
   mistakes: [
     'Applying the ratio to the WHOLE level instead of only the part ABOVE threshold — a 4:1 ratio does not make a −8 dBFS signal −2 dBFS; it acts on the 12 dB of overshoot, not the full level.',
     'Reading the settled (steady-state) gain reduction as the peak reduction — attack time means transients briefly get LESS reduction than this static math predicts; release means it lingers after the signal drops.',
-    'Forgetting a signal below threshold is untouched — no ratio does anything until the level crosses the threshold.',
+    'Forgetting that a signal below threshold is untouched — no ratio does anything until the level crosses the threshold.',
     'Confusing gain reduction with makeup gain — GR is how much the loud parts are pushed DOWN; makeup gain is a separate, opposite move to bring the whole signal back up afterward.',
     'Treating a hard-knee number as exact on a soft-knee unit — most soft knees start compressing gently BELOW the nominal threshold and ease into the full ratio a few dB above it, so near the corner real gain reduction is MORE than this model shows. A few units put the whole knee above the threshold; check the manual.',
   ],
@@ -97,7 +97,7 @@ const WS_COMPRESSOR: Workspace = {
       plainFormula:
         'The output equals the threshold plus the input’s amount above the threshold divided by the ratio; the gain reduction equals the input minus the output.',
       explain:
-        'Above the threshold a compressor lets only one part in “ratio” of each extra decibel through. It takes how far the input sits above the threshold, divides that overshoot by the ratio, and adds it back onto the threshold — that is the output. Gain reduction is just how far the output landed below the input. A signal below the threshold passes untouched.',
+        'Above the threshold, a compressor lets only 1/ratio of each extra decibel through. It takes how far the input sits above the threshold, divides that overshoot by the ratio, and adds it back onto the threshold — that is the output. Gain reduction is just how far the output landed below the input. A signal below the threshold passes untouched.',
       keySymbols: ['−', '/'],
       note: 'Settled hard-knee gain. A signal below threshold passes at unity (0 dB reduction).',
       compute: (v) => {

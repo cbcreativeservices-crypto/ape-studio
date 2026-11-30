@@ -248,7 +248,7 @@ describe('C2 — Long Power Run: the gauge arrives as a size Table 310.16 lists'
 describe('C3, C4 — the step notes', () => {
   it('Long Power Run step 3 names MAX CONTINUOUS LOAD for a load of 3 hours or more (an output the step really shows)', () => {
     const note = tplOf('tpl-power-run').steps[2].note;
-    assert.match(note, /for a load that runs 3 hours or more, compare with MAX CONTINUOUS LOAD instead\./);
+    assert.match(note, /For a load that runs 3 hours or more, compare the current with MAX CONTINUOUS LOAD instead\./);
     const o = getWorkspace('ampacity').functions.find((f: AnyObj) => f.key === 'awg').compute({ awg: 10, insul: 90, term: 60, ambient: 30, ccc: 3 });
     assert.ok(o.some((x: AnyObj) => x.label.startsWith('MAX CONTINUOUS LOAD')));
   });

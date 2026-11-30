@@ -56,7 +56,8 @@ test('TC1 timecode → frames uses whole frames per timecode second', () => {
   const to = fn('timecode', 'toFrames');
   const ntsc = to.compute({ hours: 0, mins: 5, secs: 0, fps: 29.97 });
   assert.equal(num(ntsc, 'TOTAL FRAMES'), 9000);
-  assert.ok(Math.abs(num(ntsc, 'REAL ELAPSED TIME') - 9000 / 29.97) < 1e-9);
+  // 29.97 is the exact 30000/1001 rate (calc audit R3 K13): 9000 frames = 300.3 s.
+  assert.ok(Math.abs(num(ntsc, 'REAL ELAPSED TIME') - 9000 / (30000 / 1001)) < 1e-9);
   // Integer rates are unchanged.
   assert.equal(num(to.compute({ hours: 0, mins: 6, secs: 0, fps: 25 }), 'TOTAL FRAMES'), 9000);
   // Round trip with Frames → timecode's own table.

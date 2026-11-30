@@ -46,7 +46,7 @@ const fsplDb = (distM: number, fHz: number) => 20 * Math.log10(distM) + 20 * Mat
 export function friisNearField(distM: number, fHz: number): string | null {
   const lambda = C_LIGHT / fHz;
   return distM < lambda
-    ? `${fmt(distM)} m is closer than one wavelength (${fmt(lambda * 100)} cm at ${fmt(fHz / 1e6)} MHz). Free-space path loss only holds in the far field — at least a wavelength or so apart; this close, the antennas sit in each other’s near field, and under about a twelfth of a wavelength the formula would even show a gain. Enter a distance of at least ${fmt(lambda)} m.`
+    ? `${fmt(distM)} m is closer than one wavelength (${fmt(lambda * 100)} cm at ${fmt(fHz / 1e6)} MHz). Free-space path loss holds only in the far field, with the antennas at least about a wavelength apart; this close, the antennas are in each other’s near field, and under about a twelfth of a wavelength the formula would even show a gain. Enter a distance of at least ${fmt(lambda)} m.`
     : null;
 }
 
@@ -67,7 +67,7 @@ const STEREOMIC: Workspace = {
   whyItMatters:
     'It is the math behind AB, ORTF, and the classic 3:1 rule for multi-mic setups. Time-of-arrival ' +
     'delay creates width but risks mono comb filtering; the 3:1 rule keeps bleed between two spot ' +
-    'mics low enough that the comb it makes when summed is shallow and hard to hear.',
+    'mics low enough that the comb filtering it causes when the mics are summed is shallow and hard to hear.',
   example:
     'A 40 cm spaced pair, source 30° off-center (20 °C): path difference = 0.40·sin30° = 0.20 m, so ' +
     'Δt ≈ 0.58 ms and the first mono comb null sits at c/(2·0.20) ≈ 858 Hz.',
@@ -91,12 +91,13 @@ const STEREOMIC: Workspace = {
     {
       key: 'pathDelay',
       name: 'Arrival delay & first comb null',
+      primaryResultLabel: 'ARRIVAL DELAY Δt',
       inputs: ['spacing', 'angle', 'temp'],
       formula: 'path = spacing·sin(θ); Δt = path/c; null = c/(2·path)',
       plainFormula:
         'The path difference equals the mic spacing times the sine of the source angle; the arrival delay equals that path divided by the speed of sound; and the first mono comb null is the speed of sound divided by twice the path difference.',
       explain:
-        'Spaced mics hear an off-axis source at slightly different times — the delay that both builds the stereo image and, summed to mono, combs the response. This finds the extra distance to the farther mic, the arrival delay it creates, and the first cancellation frequency when the two mics are mixed to mono.',
+        'Spaced mics hear an off-axis source at slightly different times — a delay that builds the stereo image and, when the mics are summed to mono, combs the response. This finds the extra distance to the farther mic, the arrival delay it creates, and the first cancellation frequency when the two mics are mixed to mono.',
       keySymbols: ['θ', 'Δ', '·', '/', 'c'],
       compute: (v) => {
         const c = speedOfSoundAir(n(v.temp));
@@ -171,20 +172,20 @@ const MICSENS: Workspace = {
     'This converts between them and, given a real SPL at the capsule, tells you the output voltage ' +
     'in volts, dBu, and dBV so you can set gain with confidence.',
   whyItMatters:
-    'It is how you compare a hot condenser to a quiet ribbon and predict how much preamp gain you ' +
+    'It is how you compare a hot condenser to a low-output ribbon and predict how much preamp gain you ' +
     'need. Two mics on the same source can differ by 30–40 dB of output; sensitivity is the number ' +
     'that tells you before you plug in.',
   example:
     'A 15 mV/Pa condenser = 20·log₁₀(0.015) ≈ −36.5 dBV/Pa. At 94 dB SPL (≈ 1 Pa — 1.0024 Pa) it puts out ' +
     '≈ 15 mV (≈ −34.2 dBu); at 114 dB SPL (≈ 10 Pa) it swings to ≈ 150 mV.',
   mistakes: [
-    'Comparing a dBV/Pa number to a mV/Pa number directly — they’re the same quantity in different clothes; convert first.',
+    'Comparing a dBV/Pa number to a mV/Pa number directly — they’re the same quantity in different units; convert first.',
     'Forgetting the reference SPL — sensitivity is quoted at 1 Pa, which is ≈ 94 dB SPL (93.98 dB SPL exactly; 94 dB SPL is 1.0024 Pa).',
     'Assuming a "more sensitive" mic is always better — high output can overload a preamp on loud sources; it’s a matching question, not a quality one.',
   ],
   warnings:
     'Definitions: dBV/Pa = 20·log₁₀(mV/Pa ÷ 1000). Pressure from SPL: p = 20µPa·10^(SPL/20); output = ' +
-    'sensitivity(V/Pa)·p. dBu referenced to 0.7746 V, dBV to 1 V. Ideal, unloaded figures: before a preamp input loads the mic.',
+    'sensitivity(V/Pa)·p. dBu referenced to 0.7746 V, dBV to 1 V. These are ideal, unloaded figures: the output before a preamp input loads the mic.',
   glossary: ['Sensitivity', 'Sound Pressure Level', 'Decibel', 'Microphone (Mic)', 'dBu'],
   fields: [
     { key: 'mvpa', name: 'SENSITIVITY (mV/Pa)', quantity: 'number', meaning: 'number:mic-sens', nonNegative: true, ...MIC_SENS_FIELD('SENSITIVITY (mV/Pa)'), placeholder: '15', help: 'Output in millivolts for a 1 Pa (≈ 94 dB SPL) input.', positive: true, warn: { test: (x) => x <= 0, msg: 'Sensitivity must be greater than zero.' } },
@@ -336,7 +337,7 @@ const RFLINK: Workspace = {
         const fspl = fsplDb(n(v.dist), f);
         return [
           `FSPL = 20·log₁₀(${fmt(n(v.dist))}) + 20·log₁₀(${fmt(f)}) − ${FSPL_K_TXT} = ${fmt(fspl)} dB.`,
-          `RF wavelength = c/f = 2.998×10⁸ ÷ ${fmt(f)} ≈ ${fmt((C_LIGHT / f) * 100)} cm — antenna-length territory.`,
+          `RF wavelength = c/f = 2.998×10⁸ ÷ ${fmt(f)} ≈ ${fmt((C_LIGHT / f) * 100)} cm, which is on the scale of the antennas themselves.`,
         ];
       },
     },

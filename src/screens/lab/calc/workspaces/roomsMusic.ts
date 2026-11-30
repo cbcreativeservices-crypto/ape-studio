@@ -97,7 +97,7 @@ const WS_BPM: Workspace = {
   whyItMatters:
     'A delay set to a musical division sits IN the groove; one set to a round number sits on ' +
     'top of it. The same tempo math drives synced LFOs (tremolo, auto-pan, filter sweeps) and ' +
-    'reverb pre-delay, so one number — the beat in milliseconds — unlocks the whole time domain.',
+    'reverb pre-delay, so one number — the beat in milliseconds — sets all of them.',
   example:
     'At 120 BPM the beat is 60000 ÷ 120 = 500 ms, so a quarter-note delay is 500 ms and a ' +
     'dotted 8th is 500 × 0.5 × 1.5 = 375 ms — THE classic U2 delay: play straight 8ths and the ' +
@@ -216,7 +216,7 @@ const WS_BPM: Workspace = {
       inputs: ['bpm', 'beatsPerCycle'],
       formula: 'Hz = BPM / (60 × beats per cycle)',
       plainFormula:
-        'The LFO rate in hertz equals the tempo divided by 60 times the number of beats per cycle.',
+        'The LFO rate in hertz equals the tempo divided by the product of 60 and the number of beats per cycle.',
       explain:
         'Syncs a modulation rate to the song. The BPM over 60 is beats per second; dividing by the beats you want one cycle to span gives the LFO frequency. A tremolo, auto-pan, or filter sweep at this rate breathes with the music instead of drifting against it.',
       keySymbols: ['/', '×'],
@@ -364,6 +364,7 @@ const WS_PITCH: Workspace = {
     {
       key: 'freqToNote',
       name: 'Note name from frequency',
+      primaryResultLabel: 'NEAREST NOTE',
       inputs: ['f', 'ref'],
       formula: 'm = 69 + 12·log₂(f / A4); cents = (m − round m) × 100',
       plainFormula:
@@ -439,7 +440,7 @@ const WS_PITCH: Workspace = {
       inputs: ['midi', 'ref'],
       formula: 'f = A4 · 2^((m − 69) / 12)',
       plainFormula:
-        'The frequency equals the A4 reference times two raised to the number of semitones from A4 (the MIDI number minus 69) divided by twelve.',
+        'The frequency equals the A4 reference times two raised to the power of the number of semitones from A4 (the MIDI number minus 69) divided by twelve.',
       explain:
         'The reverse: the frequency of a MIDI note. Each of the twelve equal semitones per octave multiplies the frequency by the twelfth root of two, so raising two to the semitone distance over twelve and scaling by the A4 reference gives the note’s pitch in hertz.',
       keySymbols: ['·', 'x²', '−', '/'],
@@ -456,7 +457,7 @@ const WS_PITCH: Workspace = {
         const m = n(v.midi);
         const ref = n(v.ref);
         return [
-          `MIDI ${fmt(m)} sits ${fmt(m - 69)} semitone(s) from A4 (MIDI 69).`,
+          `MIDI ${fmt(m)} is ${fmt(Math.abs(m - 69))} semitone(s) ${m < 69 ? 'below' : 'above'} A4 (MIDI 69).`,
           `f = ${fmt(ref)} × 2^(${fmt(m - 69)}/12) = ${fmt(ref * Math.pow(2, (m - 69) / 12))} Hz.`,
         ];
       },
@@ -467,7 +468,7 @@ const WS_PITCH: Workspace = {
       inputs: ['f', 'f2'],
       formula: 'semitones = 12·log₂(f₂/f₁); cents = 1200·log₂(f₂/f₁)',
       plainFormula:
-        'The interval in semitones equals twelve times the base-two log of the ratio of the two frequencies; in cents it is 1200 times that log.',
+        'The interval in semitones equals twelve times the base-two log of the second frequency over the first; in cents it is 1200 times that log.',
       explain:
         'Measures the musical distance between two tones. Pitch intervals live in ratios, not differences, so it takes the base-two log of the frequency ratio — times twelve for semitones, times 1200 for cents — and names the nearest equal-tempered interval.',
       keySymbols: ['·', '/', 'x₁'],
@@ -506,7 +507,7 @@ const WS_PITCH: Workspace = {
       inputs: ['semi', 'cents'],
       formula: 'ratio = 2^((semitones + cents/100) / 12)',
       plainFormula:
-        'The frequency ratio equals two raised to the total shift — semitones plus cents over 100 — divided by twelve.',
+        'The frequency ratio equals two raised to the power of the total shift (semitones plus cents over 100) divided by twelve.',
       explain:
         'Turns a transposition in semitones and cents into the ratio every frequency is multiplied by. As pure varispeed that ratio is also the playback speed, so a clip’s pitch and length change together; keeping the length while shifting pitch needs a separate time-stretch DSP process.',
       keySymbols: ['x²', '/'],
@@ -601,7 +602,7 @@ const WS_FILESIZE: Workspace = {
       positive: 'BIT DEPTH must be at least 1 bit (common values: 16, 24, 32).',
       placeholder: '24',
       help: '16/24/32',
-      warn: { test: (x) => ![8, 16, 24, 32, 64].includes(x), msg: 'Unusual bit depth — common PCM depths are 16, 24, and 32 bit.' },
+      warn: { test: (x) => ![8, 16, 24, 32, 64].includes(x), msg: 'Unusual bit depth — common PCM depths are 16, 24, and 32 bits.' },
     },
     {
       key: 'ch',
@@ -706,9 +707,9 @@ const WS_FILESIZE: Workspace = {
       inputs: ['sr', 'bits', 'ch', 'tracks'],
       formula: 'session bytes/s = tracks × sample rate × bit depth ÷ 8 × channels',
       plainFormula:
-        'The session’s bytes per second equal the track count times the sample rate times the bit depth, divided by eight, times the channels.',
+        'The session’s bytes per second equal the track count times the sample rate times the bit depth, divided by eight, times the number of channels.',
       explain:
-        'Scales the single-file rate by the number of simultaneously recording tracks. A 24-track session writes 24× the data of one track — the number that decides whether a drive survives a long multitrack date.',
+        'Scales the single-file rate by the number of simultaneously recording tracks. A 24-track session writes 24× the data of one track — the number that decides whether a drive has room for a long multitrack date.',
       keySymbols: ['×', '÷'],
       compute: (v) => {
         const rate = pcmBytesPerSec(n(v.sr), n(v.bits), n(v.ch)) * n(v.tracks);
@@ -752,7 +753,7 @@ const WS_ROOMMODES: Workspace = {
     'distance evenly form standing waves — room modes. Enter the room dimensions and the lab ' +
     'lists the axial modes: where the low end of the room will peak, null, and ring.',
   whyItMatters:
-    'Below a few hundred hertz the ROOM is the biggest EQ in the monitoring chain. Knowing the ' +
+    'Below a few hundred hertz the room is the biggest EQ in the monitoring chain. Knowing the ' +
     'modal frequencies tells you why the bass disappears at the mix position, where to try ' +
     'moving the speakers or the chair, and which frequencies the bass trapping has to reach.',
   example:
@@ -761,18 +762,18 @@ const WS_ROOMMODES: Workspace = {
     'mode stack at 68.6 Hz, and they stack again at 137.3 Hz — a 2:1 dimension ratio piles ' +
     'modes on the same frequencies.',
   mistakes: [
-    'EQing a null — a cancellation is missing energy at that point in space; boosting the band just eats headroom and rings elsewhere. Move the listener, the source, or add treatment.',
-    'Treating this table as a full low-frequency prediction — mode math says where modes CAN sit, not how audible each one is from your seat.',
+    'EQing a null — a cancellation is missing energy at that point in space; boosting the band just eats headroom and makes the room ring elsewhere. Move the listener, the source, or add treatment.',
+    'Treating this table as a full low-frequency prediction — mode math says where modes can sit, not how audible each one is from your seat.',
     'Cube-ish rooms (or 2:1 ratios) stacking coincident modes — equal dimensions put multiple modes on the same frequency and multiply the damage.',
   ],
   warnings:
     'Axial modes only — tangential and oblique modes are weaker but real, and this tool does not ' +
-    'list them. Mode presence ≠ audibility: level depends on source/listener position and ' +
+    'list them. A mode being present does not make it audible: level depends on source/listener position and ' +
     'surface absorption. Treat modes with bass traps and placement; EQ can trim a peak at one seat but cannot fill a null — formal room ' +
     'measurement (a measured frequency response at the listening seat) confirms what the modes actually do.',
   glossary: ['Room Mode', 'Standing wave', 'Frequency', 'Wavelength'],
   fields: [
-    { key: 'len', name: 'ROOM LENGTH', quantity: 'length', placeholder: '5', help: 'Longest floor dimension, wall to wall.' },
+    { key: 'len', name: 'ROOM LENGTH', quantity: 'length', placeholder: '5', help: 'Longer floor dimension, wall to wall.' },
     { key: 'wid', name: 'ROOM WIDTH', quantity: 'length', placeholder: '4', help: 'Shorter floor dimension, wall to wall.' },
     { key: 'hei', name: 'CEILING HEIGHT', quantity: 'length', placeholder: '2.5', help: 'Floor to ceiling.' },
     { key: 'temp', name: 'AIR TEMPERATURE', quantity: 'temperature', signed: true, ...AIR_TEMP_FIELD, placeholder: '20', help: 'Air temperature sets the speed of sound (dry air assumed).' },
@@ -916,7 +917,7 @@ const WS_SABINE: Workspace = {
   section: 'rooms',
   intro:
     "Sabine's equation ties a room's reverberation time to its volume and total absorption: " +
-    'RT60 = 0.161·V/A. Solve any direction — RT from a known absorption, RT from a surface ' +
+    'RT60 = 0.161·V/A. Solve in any direction — RT from a known absorption, RT from a surface ' +
     'list, or the absorption a target RT demands.',
   whyItMatters:
     'RT60 is the single most quoted room-acoustics number: it decides speech intelligibility, ' +
@@ -935,7 +936,7 @@ const WS_SABINE: Workspace = {
   warnings:
     'Sabine RT60 = 0.161·V/A (0.161 = 24·ln10/c for air at about 20 °C). It assumes a diffuse field ' +
     'and average absorption below roughly 0.3 — dead rooms need the Eyring equation (see Eyring & Millington RT), ' +
-    'and it leaves out air absorption (the 4mV term, m = air’s absorption per meter), which shortens the decay of large rooms above ' +
+    'and Sabine also leaves out air absorption (the 4mV term, m = air’s absorption per meter), which shortens the decay of large rooms above ' +
     'about 2 kHz. Coefficients here are single-band values; real products are measured per ' +
     'frequency band under ISO 354, and real rooms under ISO 3382.',
   glossary: ['Reverberation Time', 'RT60', 'Absorption Coefficient', 'Room Mode'],
@@ -947,7 +948,7 @@ const WS_SABINE: Workspace = {
       quantity: 'area',
       meaning: 'area:absorption',
       placeholder: '54',
-      help: 'total equivalent absorption, m² sabins',
+      help: 'Total equivalent absorption, in m² sabins.',
     },
     {
       key: 'surfaces',
@@ -975,7 +976,7 @@ const WS_SABINE: Workspace = {
       defaultUnit: 's',
       placeholder: '0.3',
       help: 'The reverberation time you are designing toward.',
-      warn: { test: (x) => x < 0.05 || x > 15, msg: 'RT60 outside 0.05–15 s is outside any normal room — check the value.' },
+      warn: { test: (x) => x < 0.05 || x > 15, msg: 'An RT60 below 0.05 s or above 15 s does not fit any normal room — check the value.' },
     },
   ],
   functions: [
@@ -986,7 +987,7 @@ const WS_SABINE: Workspace = {
       formula: 'RT60 = 0.161 · V / A',
       plainFormula: 'The reverberation time equals 0.161 times the room volume, divided by the total absorption.',
       explain:
-        'Sabine’s equation: RT60 is set by a room’s volume and its total absorption. A bigger room decays longer; more absorption decays shorter. The 0.161 is the metric Sabine constant. It assumes a diffuse field and average absorption below about 0.3 — dead rooms need the Eyring form instead.',
+        'Sabine’s equation: RT60 is set by a room’s volume and its total absorption. A bigger room decays longer; more absorption makes the decay shorter. The 0.161 is the metric Sabine constant. It assumes a diffuse field and average absorption below about 0.3 — dead rooms need the Eyring form instead.',
       keySymbols: ['·', '/'],
       compute: (v) => [
         { label: 'RT60', value: (SABINE_K * n(v.vol)) / n(v.absA), quantity: 'time', meaning: 'time:rt60', unit: 's' },
@@ -1003,6 +1004,7 @@ const WS_SABINE: Workspace = {
     {
       key: 'rtFromSurfaces',
       name: 'RT60 from a surface list',
+      primaryResultLabel: 'RT60',
       inputs: ['vol', 'surfaces', 'coeffs'],
       formula: 'A = Σ (Sᵢ · αᵢ); RT60 = 0.161 · V / A',
       plainFormula:
@@ -1029,7 +1031,7 @@ const WS_SABINE: Workspace = {
                   text:
                     aBar >= 1
                       ? `The listed surfaces average α = ${fmt(aBar)} — fully absorptive. Sabine still prints a decay time, but a room this dead has essentially none; if these are all the room’s surfaces, do not trust the RT60 below.`
-                      : `The listed surfaces average α = ${fmt(aBar)}, above the ≈ 0.3 where Sabine holds. If these are ALL the room’s surfaces, Sabine reads long here — Eyring gives ${fmt(eyringRt(n(v.vol), Ssum, aBar))} s.`,
+                      : `The listed surfaces average α = ${fmt(aBar)}, above the ≈ 0.3 limit below which Sabine holds. If these are ALL the room’s surfaces, Sabine reads long here — Eyring gives ${fmt(eyringRt(n(v.vol), Ssum, aBar))} s.`,
                 },
               ]
             : [];
@@ -1130,7 +1132,7 @@ const WS_TREATMENT: Workspace = {
   tagline: 'How many panels to hit a target RT60',
   section: 'rooms',
   intro:
-    "The Sabine math chained end-to-end into a shopping answer: from the room's current decay " +
+    "This lab chains the Sabine math end to end into a buying plan: from the room's current decay " +
     'and your target, the lab computes the missing absorption and converts it into a whole ' +
     'number of panels of a given size and coefficient.',
   whyItMatters:
@@ -1149,7 +1151,7 @@ const WS_TREATMENT: Workspace = {
   ],
   warnings:
     'Same Sabine limits as the Reverberation Time workspace: diffuse field, average absorption ' +
-    'below ~0.3, single-band α values. Lab-measured α above 1.0 happens (edge diffraction) — ' +
+    'below ~0.3, single-band α values. A lab-measured α above 1.0 can occur (edge diffraction) — ' +
     'treat it as ≈1. Placement matters as much as quantity: first-reflection points and corners ' +
     '(for bass) do the most work — pair this plan with the Room Modes workspace to see WHAT ' +
     'needs absorbing down low.',
@@ -1172,7 +1174,7 @@ const WS_TREATMENT: Workspace = {
       defaultUnit: 's',
       placeholder: '0.5',
       help: 'The decay time you want (speech ≈ 0.4–0.6 s, mix rooms ≈ 0.2–0.4 s).',
-      warn: { test: (x) => x < 0.05, msg: 'Below 0.05 s is anechoic territory — no panel count gets a normal room there.' },
+      warn: { test: (x) => x < 0.05, msg: 'A target below 0.05 s is anechoic territory — no number of panels can bring a normal room that low.' },
     },
     {
       key: 'panelArea',
@@ -1195,12 +1197,13 @@ const WS_TREATMENT: Workspace = {
     {
       key: 'panels',
       name: 'Panels needed for the target RT',
+      primaryResultLabel: 'PANELS NEEDED',
       inputs: ['vol', 'rtCur', 'rtTgt', 'panelArea', 'alpha'],
       formula: 'ΔA = 0.161·V/RT(target) − 0.161·V/RT(current); panels = ΔA ÷ (S(panel) · α), rounded up',
       plainFormula:
         'The absorption to add is 0.161 times the volume over the target RT minus the same over the current RT; the panel count is that shortfall divided by each panel’s area times its coefficient, rounded up.',
       explain:
-        'The Sabine math chained into a shopping answer: from the room’s current decay and your target, it finds the missing absorption and converts it into a whole number of panels of a given size and coefficient — then predicts the RT60 you’ll actually land on, since a fraction of a panel doesn’t exist.',
+        'This chains the Sabine math into a buying plan: from the room’s current decay and your target, it finds the missing absorption and converts it into a whole number of panels of a given size and coefficient — then predicts the RT60 you’ll actually land on, since a fraction of a panel doesn’t exist.',
       keySymbols: ['Δ', '·', '/', '−', 'α'],
       compute: (v) => {
         const V = n(v.vol);

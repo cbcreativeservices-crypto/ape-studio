@@ -58,7 +58,7 @@ const WS_LEVEL: Workspace = {
     'A console outputs +4 dBu: V = 0.7746 × 10^(4/20) ≈ 1.228 V. A consumer device expects ' +
     '−10 dBV ≈ 0.316 V. The real level gap is 20·log10(1.228/0.316) ≈ 11.8 dB — the famous ' +
     '"about 12 dB" difference between pro and consumer line level, and why plugging one into ' +
-    'the other without matching sounds too hot or too weak.',
+    'the other without matching makes it sound too hot or too weak.',
   mistakes: [
     'Using 10·log10 on a voltage ratio (or 20·log10 on a power ratio) — amplitude quantities use 20, power quantities use 10. The same dB result describes both only when the load stays the same, because power goes as voltage squared.',
     'Treating dBu and dBV as interchangeable — they differ by a fixed 2.22 dB (dBu reads higher for the same voltage) because their references differ: 0.7746 V vs 1 V.',
@@ -84,7 +84,7 @@ const WS_LEVEL: Workspace = {
     { key: 'powRatio', name: 'POWER RATIO', quantity: 'ratio', meaning: 'ratio:power', nonNegative: true, placeholder: '2', help: 'Linear ratio of powers or intensities (out ÷ in) — watts, not volts.', positive: true, warn: { test: (x) => x <= 0, msg: 'Ratio must be positive — a zero or negative ratio has no dB value.' } },
     { key: 'dbAmp', name: 'LEVEL CHANGE', quantity: 'db', meaning: ['db:change', 'db:gain', 'db:loss'], signed: true, placeholder: '6', help: 'Gain or attenuation in dB to convert back to an amplitude (voltage) ratio.' },
     { key: 'dbPow', name: 'LEVEL CHANGE', quantity: 'db', meaning: ['db:change', 'db:gain', 'db:loss'], signed: true, placeholder: '3', help: 'Gain or attenuation in dB to convert back to a power (wattage) ratio.' },
-    { key: 'pct', name: 'PERCENT CHANGE', quantity: 'percent', signed: true, placeholder: '50', help: 'Change in an amplitude quantity: +50 means one and a half times the voltage, −50 means half the voltage.', warn: { test: (x) => x <= -100, msg: '−100% is already silence — amplitude cannot drop by more than 100%.' } },
+    { key: 'pct', name: 'PERCENT CHANGE', quantity: 'percent', signed: true, placeholder: '50', help: 'Change in an amplitude quantity: +50 means one and a half times the voltage; −50 means half the voltage.', warn: { test: (x) => x <= -100, msg: '−100% is already silence — amplitude cannot drop by more than 100%.' } },
   ],
   functions: [
     {
@@ -94,7 +94,7 @@ const WS_LEVEL: Workspace = {
       formula: 'V = 0.7746 · 10^(dBu/20)',
       plainFormula: 'The voltage equals 0.7746 volts times ten raised to the dBu level over twenty.',
       explain:
-        'dBu is referenced to 0.7746 V RMS (√0.6 V, often rounded to 0.775 V), the professional line-level scale. This undoes the twenty-times-log to recover the actual RMS voltage, and shows the same level in dBV. The 20 (not 10) is because voltage is an amplitude quantity.',
+        'dBu is referenced to 0.7746 V RMS (√0.6 V, often rounded to 0.775 V), the professional line-level scale. This undoes the twenty-times-log to recover the actual RMS voltage, and shows the same level in dBV. The divisor is 20 (not 10) because voltage is an amplitude quantity.',
       keySymbols: ['·', 'x²'],
       refuse: (v) => tooFarFromRef(n(v.dbu), 20, 'a voltage'),
       compute: (v) => {
@@ -163,7 +163,7 @@ const WS_LEVEL: Workspace = {
       formula: 'dBV = 20 · log10(V / 1)',
       plainFormula: 'The dBV level equals twenty times the base-ten log of the voltage divided by one.',
       explain:
-        'Expresses a voltage on the consumer dBV scale (referenced to 1 V), so the ratio is just the voltage itself. The 20 multiplier is because voltage is an amplitude quantity.',
+        'Expresses a voltage on the consumer dBV scale (referenced to 1 V), so the ratio is just the voltage itself. The multiplier is 20 because voltage is an amplitude quantity.',
       keySymbols: ['·', 'log₁₀', '/'],
       compute: (v) => [{ label: 'LEVEL (dBV)', value: 20 * log10(n(v.vFromDbv)), quantity: 'db', meaning: 'db:level' }],
       steps: (v) => {
@@ -207,7 +207,7 @@ const WS_LEVEL: Workspace = {
     },
     {
       key: 'ampToDb',
-      name: 'dB from an AMPLITUDE ratio (voltage, SPL pressure)',
+      name: 'dB from an AMPLITUDE ratio (voltage, sound pressure)',
       inputs: ['ampRatio'],
       formula: 'dB = 20 · log10(ratio)',
       plainFormula: 'The level change in dB equals twenty times the base-ten log of the amplitude ratio.',
@@ -381,7 +381,7 @@ const WS_OHMS: Workspace = {
       formula: 'P = V² / Z',
       plainFormula: 'The power equals the voltage squared divided by the impedance.',
       explain:
-        'One form of the power law for an amp-to-speaker circuit: from the RMS voltage across the load and its impedance, the power dissipated — and the current that flows with it. All these formulas assume RMS voltage.',
+        'One form of the power law for an amp-to-speaker circuit: it finds the power dissipated from the RMS voltage across the load and its impedance, along with the current that flows. All these formulas assume RMS voltage.',
       keySymbols: ['x²', '/', 'Z'],
       compute: (v) => {
         const V = n(v.vrms);
@@ -408,7 +408,7 @@ const WS_OHMS: Workspace = {
       plainFormula:
         'The RMS voltage equals the peak voltage over root two; the power equals that RMS voltage squared over the impedance.',
       explain:
-        'An oscilloscope shows PEAK volts, but every power formula needs RMS. This converts peak to RMS first (÷√2 for a sine), then computes power — skipping it reads exactly 2× too high, the classic amplifier-power mistake, because power goes as voltage squared and (√2)² is 2.',
+        'An oscilloscope shows PEAK volts, but every power formula needs RMS. This converts peak to RMS first (÷√2 for a sine), then computes power. Skipping the conversion gives a result exactly 2× too high, the classic amplifier-power mistake, because power goes as voltage squared and (√2)² is 2.',
       keySymbols: ['√', '/', '·', 'x²', 'Z'],
       note: 'Sine-wave assumption. Reading a scope gives PEAK volts — you MUST convert to RMS before the power formula, or the answer is 2× too high.',
       compute: (v) => {
@@ -537,7 +537,7 @@ const WS_OHMS: Workspace = {
       plainFormula:
         'The RMS voltage equals the peak voltage over root two; the peak-to-peak voltage is twice the peak.',
       explain:
-        'The reverse: from a scope’s peak reading to the RMS value every power formula on this page needs, plus the peak-to-peak swing. Forgetting the ÷√2 is what doubles a computed power.',
+        'The reverse: this converts a scope’s peak reading to the RMS value every power formula on this page needs, and also gives the peak-to-peak swing. Forgetting the ÷√2 is what doubles a computed power.',
       keySymbols: ['/', '√', '·'],
       compute: (v) => {
         const pk = n(v.vpk);
@@ -569,13 +569,13 @@ const WS_ELECTRONICS: Workspace = {
   tagline: 'Series & parallel R · dividers · reactance · RC filters',
   section: 'electronics',
   intro:
-    'The handful of passive-circuit calculations audio keeps reusing: combining resistors, the ' +
+    'These are the handful of passive-circuit calculations audio work keeps reusing: combining resistors, the ' +
     'voltage divider hiding inside every pad and gain pot, how capacitors and inductors "resist" ' +
     'differently at different frequencies, and the RC corner that sets a filter’s cutoff.',
   whyItMatters:
     'A passive attenuator IS a voltage divider; a crossover IS reactance doing frequency-' +
     'dependent voltage division; a coupling cap and the next stage’s input impedance form an ' +
-    'unintended high-pass filter. Being able to run these numbers explains why a passive DI ' +
+    'unintended high-pass filter. These numbers explain why a passive DI ' +
     'loads a pickup, why long cable + high output impedance dulls the top end, and what the ' +
     '"−3 dB point" on a spec sheet physically is.',
   example:
@@ -614,7 +614,7 @@ const WS_ELECTRONICS: Workspace = {
       formula: 'Rtotal = R1 + R2 + …',
       plainFormula: 'The total resistance equals the sum of all the series resistances.',
       explain:
-        'In series the same current passes through every resistor, so their oppositions simply add. The total is never smaller than the largest resistor; with two or more non-zero resistors it is larger.',
+        'In series the same current passes through every resistor, so their resistances simply add. The total is never smaller than the largest resistor; with two or more non-zero resistors it is larger.',
       keySymbols: ['R', 'x₁'],
       compute: (v) => {
         const rs = arr(v.rlist);
@@ -624,7 +624,7 @@ const WS_ELECTRONICS: Workspace = {
         const rs = arr(v.rlist);
         const sum = rs.reduce((a, b) => a + b, 0);
         return [
-          `In series the same current passes through every resistor, so their oppositions simply add.`,
+          `In series the same current passes through every resistor, so their resistances simply add.`,
           `Rtotal = ${rs.map((r) => fmt(r)).join(' + ')} = ${fmt(sum)} Ω.`,
         ];
       },
@@ -673,7 +673,7 @@ const WS_ELECTRONICS: Workspace = {
       formula: 'Vout = Vin · R2 / (R1 + R2)',
       plainFormula: 'The output voltage equals the input voltage times R2, divided by R1 plus R2.',
       explain:
-        'The input voltage splits across two resistors in proportion to their values, and the output is R2’s share. This circuit is every passive pad and volume pot. It assumes no load; whatever the output feeds sits in parallel with R2 and lowers the real output.',
+        'The input voltage splits across two resistors in proportion to their values, and the output is R2’s share. This circuit is inside every passive pad and volume pot. It assumes no load; whatever the output feeds sits in parallel with R2 and lowers the real output.',
       keySymbols: ['·', 'R', '/', 'x₁'],
       note: 'UNLOADED divider — whatever the output feeds sits in parallel with R2 and lowers the real Vout.',
       compute: (v) => {
@@ -699,7 +699,7 @@ const WS_ELECTRONICS: Workspace = {
         return [
           `The input voltage splits across R1 and R2 in proportion to their resistances; the output is R2’s share.`,
           `Vout = ${fmt(vin)} × ${fmt(r2)} ÷ (${fmt(r1)} + ${fmt(r2)}) = ${fmt(vin)} × ${fmt(r2 / (r1 + r2))} = ${fmt(vout)} V.`,
-          `That is ${fmt(20 * log10((r1 + r2) / r2))} dB of attenuation — this circuit is every passive pad and volume pot.`,
+          `That is ${fmt(20 * log10((r1 + r2) / r2))} dB of attenuation — this circuit is inside every passive pad and volume pot.`,
         ];
       },
     },
@@ -762,7 +762,7 @@ const WS_ELECTRONICS: Workspace = {
       plainFormula:
         'The cutoff frequency equals one divided by two pi times the resistance times the capacitance.',
       explain:
-        'The −3 dB corner of a first-order RC filter, where the capacitor’s reactance equals the resistance and the output sits 3 dB down. Whether it is high-pass or low-pass depends only on whether the output is taken across the resistor or the capacitor. It’s a gentle 6 dB/octave slope, not a brick wall.',
+        'The −3 dB corner of a first-order RC filter, where the capacitor’s reactance equals the resistance and the output sits 3 dB down. Whether it is high-pass or low-pass depends only on whether the output is taken across the resistor or the capacitor. The filter rolls off at a gentle 6 dB/octave; it is not a brick wall.',
       keySymbols: ['/', 'π', '·', 'R'],
       note: 'The −3 dB corner of a first-order RC filter (6 dB/octave slope). C entered in µF.',
       compute: (v) => {
@@ -832,7 +832,7 @@ const WS_QBW: Workspace = {
   section: 'filters',
   intro:
     'What a filter’s Q knob actually means: the ratio of center frequency to bandwidth, the ' +
-    'exact −3 dB edge frequencies (which are GEOMETRIC around the center, not symmetric), and ' +
+    'exact −3 dB edge frequencies (which are GEOMETRIC around the center, not symmetric in hertz), and ' +
     'the translation to octave widths that EQ plots are drawn in.',
   whyItMatters:
     'Every parametric EQ move is a bet about width. Knowing that Q 1.41 ≈ one octave, that the ' +
@@ -1007,7 +1007,7 @@ const WS_QBW: Workspace = {
       inputs: ['noct'],
       formula: 'Q = √(2^N) / (2^N − 1)',
       plainFormula:
-        'The Q equals the square root of two raised to the octave width, divided by two raised to that width minus one.',
+        'The Q equals the square root of two raised to the octave width, divided by one less than two raised to that width.',
       explain:
         'The reverse: the Q for a target octave width. It raises two to the octave count (the edge ratio), then combines it into Q. Handy anchors: one octave is Q ≈ 1.41, one-third octave Q ≈ 4.32, two octaves Q ≈ 0.67.',
       keySymbols: ['√', 'x²', '/', '−'],
@@ -1061,9 +1061,9 @@ const WS_QBW: Workspace = {
             text:
               g === 0
                 ? `At 0 dB of gain the bell is flat — it changes nothing, inside or beyond ${fmt(f1)}–${fmt(f2)} Hz. ` +
-                  `The edges show where a boost or cut at this Q would center its −3 dB width.`
-                : `The band edges mark the −3 dB points of the shape, but a ${fmt(Math.abs(g))} dB ` +
-                  `${g >= 0 ? 'boost' : 'cut'} is still audibly shifting energy beyond ${fmt(f1)}–${fmt(f2)} Hz — ` +
+                  `The edges show where a boost or cut at this Q would put its −3 dB points.`
+                : `The band edges mark the −3 dB points of the shape, but a ${g >= 0 ? 'boost' : 'cut'} of ${fmt(Math.abs(g))} dB ` +
+                  `is still audibly shifting energy beyond ${fmt(f1)}–${fmt(f2)} Hz — ` +
                   `the skirts of the bell only approach flat gradually, and the higher the gain, the further past ` +
                   `the −3 dB points the audible influence extends.`,
           },

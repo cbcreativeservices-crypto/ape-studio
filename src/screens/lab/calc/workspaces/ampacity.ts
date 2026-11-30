@@ -162,7 +162,7 @@ export const AMPACITY_CALC_NAME = 'Conductor Ampacity (NEC) calculator';
 export const CORD_REFUSAL = 'This uses building-wire tables (NEC 310.16); flexible cord uses NEC Table 400.5(A)(1).';
 /** The plain licence / code line (owner rule: disclose required licences). */
 export const AMPACITY_SCOPE =
-  'This is a code-table figure for learning and planning. The installation must follow the electrical code your area has adopted and the authority having jurisdiction (the inspector), and the work is done by a licensed electrician.';
+  'This is a code-table figure for learning and planning. The installation must follow the electrical code your area has adopted and the authority having jurisdiction (the inspector), and the work must be done by a licensed electrician.';
 /** NEC is the US method — said plainly, no metric conversion offered. */
 export const AMPACITY_METRIC_NOTE =
   'This is the NEC (US) method. Elsewhere follow your local code — BS 7671 in the UK, IEC 60364-5-52 in many other countries — which use their own tables and methods; do not convert these figures to mm².';
@@ -350,7 +350,7 @@ function stepsOf(e: Ok | Refusal): string[] {
   if (!e.ok) return [e.why];
   const s = [
     `${e.sizeName} copper with ${e.insul} °C insulation: Table 310.16 gives ${e.base} A (30 °C ambient, not more than 3 current-carrying conductors).`,
-    `Ambient ${fmt(e.ambientC)} °C${e.readAs !== snapWhole(e.ambientC) ? ` (read as ${e.readAs} °C — the table rows are whole degrees, so a fraction rounds up)` : ''} → the ${e.ambientRow} °C row of Table 310.15(B)(1)(1), ${e.insul} °C column: × ${f2(e.ca)}.`,
+    `Ambient ${fmt(e.ambientC)} °C${e.readAs !== snapWhole(e.ambientC) ? ` (read as ${e.readAs} °C — the table rows are whole degrees, so a fraction rounds up)` : ''} → the ${e.ambientRow === '10 or less' ? '10 °C or less' : `${e.ambientRow} °C`} row of Table 310.15(B)(1)(1), ${e.insul} °C column: × ${f2(e.ca)}.`,
     e.adj === 1
       ? `${e.ccc} current-carrying conductor${e.ccc === 1 ? '' : 's'}: 3 or fewer, so no adjustment (× 1.00).`
       : `${e.ccc} current-carrying conductors → the ${e.adjRow} row of Table 310.15(C)(1): × ${f2(e.adj)} (${Math.round(e.adj * 100)}%).`,
@@ -592,6 +592,7 @@ export const AMPACITY: Workspace = {
     {
       key: 'factors',
       name: 'Ambient & bundling factors only',
+      primaryResultLabel: 'COMBINED FACTOR',
       inputs: ['insul', 'ambient', 'ccc'],
       formula: 'C = Ca × Cn',
       plainFormula: 'The combined factor equals the ambient correction factor times the conductor-count adjustment factor.',
@@ -615,7 +616,7 @@ export const AMPACITY: Workspace = {
         const e = evalFactors(v);
         if (!e.ok) return [e.why];
         return [
-          `Ambient ${fmt(e.ambientC)} °C${e.readAs !== snapWhole(e.ambientC) ? ` (read as ${e.readAs} °C — a fraction of a degree rounds up)` : ''} → the ${e.row} °C row of Table 310.15(B)(1)(1), ${e.insul} °C column: ${f2(e.ca)}.`,
+          `Ambient ${fmt(e.ambientC)} °C${e.readAs !== snapWhole(e.ambientC) ? ` (read as ${e.readAs} °C — a fraction of a degree rounds up)` : ''} → the ${e.row === '10 or less' ? '10 °C or less' : `${e.row} °C`} row of Table 310.15(B)(1)(1), ${e.insul} °C column: ${f2(e.ca)}.`,
           e.adj === 1
             ? `${e.ccc} current-carrying conductor${e.ccc === 1 ? '' : 's'}: 3 or fewer, so no adjustment (1.00).`
             : `${e.ccc} current-carrying conductors → the ${e.adjRow} row of Table 310.15(C)(1): ${f2(e.adj)}.`,

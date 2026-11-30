@@ -163,7 +163,7 @@ function buildRunSummary(
       c.result.outputs.forEach((o, oi) => {
         const primary = headline !== undefined && o.label === headline ? { primary: true as const } : {};
         if ('value' in o) results.push({ label: estimateLabel(o.label, !!marks?.has(oi)), value: formatOutput(o, 4, 0), unit: '', step, ...primary });
-        else results.push({ label: o.label, value: o.text, unit: '', step });
+        else results.push({ label: o.label, value: o.text, unit: '', step, ...primary });
       });
     }
     if (c.resolved.ws.warnings) warnings.add(c.resolved.ws.warnings);
@@ -373,7 +373,7 @@ export function CalcWorkflowRunScreen() {
       if (workflowListUnreadable(runs) && limits.canResume && !workflowBlockedRef.current) {
         notify(
           'Saved progress not read',
-          'Your saved progress couldn’t be read from this device just now — it isn’t lost. This run can’t be saved until it can be read: leave the workflow and open it again in a moment.',
+          'Your saved progress couldn’t be read from this device just now — it isn’t lost. This run can’t be saved until your saved progress can be read: leave the workflow and open it again in a moment.',
         );
       }
       // A draft started BEFORE the workflow was last edited is keyed to the old
