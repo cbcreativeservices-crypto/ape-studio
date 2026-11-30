@@ -227,12 +227,12 @@ export const LESSON_03: LessonDef = {
     {
       id: 't_drawing',
       anchor: 'ge.03.drawing',
-      says: 'Two verified 120 V branch circuits, each running from its breaker through a rated cord and strip to the equipment cards. 230 V systems follow the same idea.',
+      says: 'Two verified 120 V branch circuits, each from its breaker through a rated cord and strip. 230 V works the same way.',
     },
     {
       id: 't_key',
       anchor: 'ge.03.key',
-      says: 'The key names the breaker, the rated cord, the strip, the equipment cards, the existing load and the weakest rating in each path.',
+      says: 'The key names the breaker, the cord, the strip, the equipment cards, the existing load and the weakest rating.',
     },
     {
       id: 't_cards',
@@ -247,7 +247,7 @@ export const LESSON_03: LessonDef = {
     {
       id: 't_meter',
       anchor: 'ge.03.meter',
-      says: 'Each meter compares its circuit’s total with the weakest rating in its path. Its verdict is a comparison of numbers, never a safety certificate.',
+      says: 'Each meter compares its circuit total with the weakest rating in its path: numbers, never a safety certificate.',
     },
     {
       id: 't_checks',

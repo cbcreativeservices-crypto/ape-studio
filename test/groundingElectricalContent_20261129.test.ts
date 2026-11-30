@@ -66,6 +66,7 @@ describe('grounding lab: lessons', () => {
           covered.add(a.split('.')[2]);
         }
       }
+      for (const t of l.tour) assert.ok(t.says.length <= 120, `${l.id}/${t.id}: tour line ${t.says.length} chars (walkthrough budget 120)`);
       for (const x of l.introduces) assert.ok(covered.has(x), `${l.id}: introduces '${x}' but no Tour stop or step points at it (H7)`);
       for (const s of l.walkthrough) {
         if (s.target && ['card', 'state', 'case', 'scenario'].includes(s.target.control) && l.interaction.kind === 'cards') {

@@ -376,7 +376,7 @@ export const LESSON_02: LessonDef = {
     {
       id: 't_connectors',
       anchor: 'ge.02.connectors',
-      says: 'The drawing shows each connector from its mating face, the side that plugs in, with L, N and PE named in words. No terminals or wiring are shown.',
+      says: 'Each connector is drawn from its mating face, the side that plugs in, with L, N and PE named in words.',
     },
     {
       id: 't_key',
@@ -391,12 +391,12 @@ export const LESSON_02: LessonDef = {
     {
       id: 't_label',
       anchor: 'ge.02.label',
-      says: 'Read every line of both labels: voltage, frequency, AC or DC, polarity, current and connector. One mismatched item is enough to reject a supply.',
+      says: 'Read every line of both labels: voltage, frequency, AC or DC, polarity, current, connector. One mismatch rejects it.',
     },
     {
       id: 't_choices',
       anchor: ['ge.02.choices', 'ge.02.alert'],
-      says: 'Pick an answer on each card, and the reason for it appears. A card marked as a safety decision is explained, not just marked wrong.',
+      says: 'Pick an answer on each card to see the reason. A safety decision is explained, not just marked wrong.',
     },
     {
       id: 't_checks',

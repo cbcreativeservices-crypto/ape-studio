@@ -276,7 +276,7 @@ export const LESSON_11: LessonDef = {
     {
       id: 't_key',
       anchor: 'ge.11.key',
-      says: 'The key names the hazard check, the stop-work path and symbol, the evidence card, the one-variable test and the last box.',
+      says: 'The key names the hazard check, the stop-work path and symbol, the evidence card, the one-variable test, the last box.',
     },
     {
       id: 't_cases',

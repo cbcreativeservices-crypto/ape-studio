@@ -49,6 +49,23 @@ the continuous-load check is local (no shared calculator does noncontinuous + 1.
 **For the audio-expert review:** the routing-risk weights in `evaluateRouting.ts` are a coarse teaching model
 written for this lab, not a value from the spec.
 
+## 2026-11-29 — Owner: "Start Phase 4", "Yes, start pilot", "Yes, build the rest", "Yes, commit and push."
+
+All 12 lesson pages + the capstone built in `src/screens/lab/grounding/` (GroundingElectricalLabScreen.tsx,
+pages/, art/, groundingScreenGuides*.ts, engine/hum.ts), visible ONLY in the web harness
+(`#labpreview/GroundingElectricalLab`): no Labs-menu row, no route, no credit wiring (Phase 6). Lesson 1 was the
+owner-approved pilot; three builders then one browser checker (every page at 375×812, 375×667, desktop; controls
+proven by function; text ≥ 9 pt). Lesson 10 LISTEN is locked ("Sound is off on this page…") until Phase 5.
+
+**For the owner or reviewers (not blocking the commit):**
+- Short phones (~667 tall): Lesson 1, 6 and 7 drawings shrink to ~0.6–0.7 and some labels still clip; FULL SCREEN is
+  clean. Fix = a taller display under 760 tall, or a compact layout — owner's call.
+- XLR mating faces (L6, L7 agree: male pin side, 1 upper left, 2 upper right, 3 bottom, key at top; female mirrored)
+  and the NEMA 5-15 plug face (L2: ground pin down, narrow L left, wide N right) — electrical reviewer to confirm.
+- L9 routes C and D share one blue ~25 px apart (letter badges tell them apart) — design call.
+- L10 sound switch took 0.1–1.6 s in the web dev build — time it on a real phone.
+- Walkthrough host is built into every page but not switched on (PagedLab has no walk slot yet).
+
 ## Server check results (Comp A, 2026-11-29 — read-only; full return in `SERVER_CHECK_RESULTS_2026_11_29.md`)
 
 - `mark_lab_complete` RAISES `lab_not_found` when no ACTIVE `labs` row has the key (an inactive row counts as missing), so a completion stays unsent and is retried — the plan's "switch" works as assumed.

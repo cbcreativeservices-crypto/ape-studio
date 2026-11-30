@@ -188,12 +188,12 @@ export const LESSON_07: LessonDef = {
     {
       id: 't_drawing',
       anchor: 'ge.07.drawing',
-      says: 'Each setup is drawn as a conceptual path, not wiring instructions. Every XLR connector is seen from its mating face, the end that plugs in.',
+      says: 'Each setup is a conceptual path, not wiring instructions. Every XLR is seen from its mating face, the end that plugs in.',
     },
     {
       id: 't_key',
       anchor: 'ge.07.key',
-      says: 'The key names the three XLR pins, the shield, the connector shell, the chassis, PE, the transformer windings and the phantom parts.',
+      says: 'The key names the three XLR pins, the shield, the shell, the chassis, PE, the transformer windings and phantom parts.',
     },
     {
       id: 't_config',

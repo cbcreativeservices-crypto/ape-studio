@@ -1,0 +1,86 @@
+/**
+ * Page group A drawings (Lessons 3, 4, 6) — the KEY strip's layout, the same
+ * rules as the Lesson 1 pilot (art/circuit/geometry.ts keyLayout /
+ * stageLayout) with the item count as a parameter. Pure, zero React: the node
+ * tests import it.
+ *
+ * The key is always part of the drawing (owner rule 2026-11-12): it sits
+ * under the picture inside the pinned display and in FULL SCREEN, and on a
+ * short glass it scrolls INSIDE the display with every line still there.
+ */
+
+export type Rect = { x: number; y: number; w: number; h: number };
+
+/** Key text size (pt) on the glass; × the full-screen text scale. Never
+ *  under 9 pt. */
+export const KEY_FS = 10;
+export const KEY_ROW = 15;
+export const KEY_HEAD = 17;
+export const KEY_SWATCH = { w: 24, h: 12 } as const;
+
+export type KeyCell = { i: number; x: number; y: number; w: number; swatch: Rect; textX: number; lines: 1 | 2 };
+export type KeyLayout = { cols: number; height: number; cells: KeyCell[]; fs: number };
+
+/** A key line's printed width (pt), estimated on the safe side (Barlow
+ *  Medium runs ≈ 0.41–0.46 em a character; 0.5 em leaves room). */
+export const keyTextW = (text: string, fs: number): number => text.length * fs * 0.5;
+
+/** The key's cells, in the lesson's order, down each column. Two columns on
+ *  a phone glass; three where the strip is wide (a tablet, FULL SCREEN). A
+ *  line too long for its column wraps onto a second line (never cut off):
+ *  that row of the key is drawn two lines tall (browser check 2026-11-29). */
+export function keyLayout(w: number, ts: number, items: number, labels?: readonly string[]): KeyLayout {
+  const fs = KEY_FS * ts;
+  const row = KEY_ROW * ts;
+  const head = KEY_HEAD * ts;
+  const cols = w >= 600 * ts ? 3 : 2;
+  const rows = Math.ceil(items / cols);
+  const colW = (w - 12 * ts) / cols;
+  const textW = colW - (2 + KEY_SWATCH.w + 6 + 2) * ts;
+  const linesOf = (i: number): 1 | 2 => (labels && labels[i] != null && keyTextW(labels[i], fs) > textW ? 2 : 1);
+  const rowLines: number[] = [];
+  for (let i = 0; i < items; i++) {
+    const r = i % rows;
+    rowLines[r] = Math.max(rowLines[r] ?? 1, linesOf(i));
+  }
+  const rowY: number[] = [];
+  let acc = head;
+  for (let r = 0; r < rows; r++) {
+    rowY[r] = acc;
+    acc += row * (rowLines[r] ?? 1);
+  }
+  const cells: KeyCell[] = [];
+  for (let i = 0; i < items; i++) {
+    const c = Math.floor(i / rows);
+    const r = i % rows;
+    const x = 6 * ts + c * colW;
+    const y = rowY[r];
+    const rh = row * (rowLines[r] ?? 1);
+    const sw = { x: x + 2 * ts, y: y + (rh - KEY_SWATCH.h * ts) / 2, w: KEY_SWATCH.w * ts, h: KEY_SWATCH.h * ts };
+    cells.push({ i, x, y, w: colW, swatch: sw, textX: sw.x + sw.w + 6 * ts, lines: linesOf(i) === 2 ? 2 : 1 });
+  }
+  return { cols, height: acc + 5 * ts, cells, fs };
+}
+
+export type StageSplit = {
+  /** The drawing's area (above the key). */
+  scene: Rect;
+  /** The key strip: its full height, and how much of it shows. */
+  key: { y: number; need: number; shown: number };
+  layout: KeyLayout;
+};
+
+/** The drawing keeps at least 55 % of the glass — and at least `minScene`
+ *  (what the drawing itself needs) when the glass has room for it; the key
+ *  scrolls if it must, never covering the drawing. */
+export function stageSplit(w: number, h: number, ts: number, items: number, labels?: readonly string[], minScene = 0): StageSplit {
+  const layout = keyLayout(w, ts, items, labels);
+  const cap = Math.max(40, h * 0.45);
+  const room = minScene > 0 ? Math.max(40, h - minScene) : cap;
+  // Wrapped lines make the key longer, not the drawing smaller: unless the
+  // whole key fits in 40 % of the glass (FULL SCREEN, a tablet), it shows
+  // what its one-line layout would and scrolls the rest.
+  const all = Math.min(layout.height, cap, room);
+  const shown = all <= h * 0.4 ? all : Math.min(keyLayout(w, ts, items).height, cap, room);
+  return { scene: { x: 0, y: 0, w, h: h - shown }, key: { y: h - shown, need: layout.height, shown }, layout };
+}

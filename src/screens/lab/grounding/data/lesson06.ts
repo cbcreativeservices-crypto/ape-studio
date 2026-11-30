@@ -258,7 +258,7 @@ export const LESSON_06: LessonDef = {
     {
       id: 't_controls',
       anchor: ['ge.06.noise', 'ge.06.mismatch', 'ge.06.source'],
-      says: 'NOISE adds the same interference to both conductors. MISMATCH makes one leg pick up more than the other. SOURCE switches the source type.',
+      says: 'NOISE adds the same interference to both legs. MISMATCH makes one leg pick up more. SOURCE changes the source type.',
     },
     {
       id: 't_picker',

@@ -1,0 +1,419 @@
+/**
+ * Lesson 3 power distribution — HOW IT LOOKS (charter §2 layer 3). The Rack
+ * Unit's stage for Lesson 3: the drawing over its KEY, inline and in FULL
+ * SCREEN (a drawing always carries its key).
+ *
+ * Per circuit (A above, B below): its BREAKER and title, the circuit's
+ * wiring, the EXISTING load already on it (A: 2 A; B: none), the outlet → the
+ * rated CORD → the STRIP / rack DISTRIBUTION, the EQUIPMENT CARDS placed on
+ * it (name and nameplate amps), and a METER beside it: the engine's total
+ * against the weakest rating in the path, a bar with the limit marked, and
+ * the engine's verdict words — WITHIN THE STATED RATINGS, EXCEEDS or NOT
+ * VERIFIED. Never "safe", and never green. With UPSTREAM UNKNOWN the meter
+ * shows NOT VERIFIED and no total, and each circuit carries a "? UNKNOWN"
+ * tag: what else is on it is not known.
+ *
+ * The ratings that equal the weakest rating in the path wear the WEAKEST
+ * ring. Nothing moves on this stage. Words are React Native Text at ≥ 9 pt
+ * (geometry.ts lays them out in points).
+ */
+import { useMemo, type ReactNode } from 'react';
+import { StyleSheet, Text, View } from 'react-native';
+import { Canvas, DashPathEffect, Group, Line, LinearGradient, Path, Rect, RoundedRect, Skia, vec } from '@shopify/react-native-skia';
+import { colors, fonts } from '../../../../../theme/tokens';
+import { fitValue } from '../../../../../theme/legibility';
+import { useStageTextScale } from '../../../rack/stageAspect';
+import { WalkAnchor } from '../../../../../features/lab/walkthrough/WalkAnchor';
+import { L03_EQUIPMENT, VERDICT_LABEL, type CircuitResult } from '../../engine/evaluateDistribution';
+import { stageSplit, type Rect as KR } from '../keyStripA/geometry';
+import { KeyStripA } from '../keyStripA/scene';
+import { CARD_NAME, KEY_SYMBOLS, METER_FULL_A, fmtA, keyHere, pathParts, type CircuitId, type StripB, type Upstream } from './model';
+import { NEED_COMPACT_H, distLayout, meterShares, type DistLayout, type LaneBox, type Rect as R } from './geometry';
+
+const INK = {
+  glass: '#0b0c0f',
+  print: '#e9eaee',
+  dim: '#a6a8b0',
+  amber: colors.amber,
+  /** within the stated ratings: a neutral blue, never green */
+  within: '#8fb8ff',
+  exceeds: '#ff6b5e',
+  unknown: colors.amber,
+  sel: '#7fd4ff',
+};
+
+const mk = (d: string) => Skia.Path.MakeFromSVGString(d) ?? Skia.Path.Make();
+
+export type DistStageState = {
+  /** The engine's result per circuit (null = refused: no numbers drawn). */
+  circuits: Readonly<Record<CircuitId, CircuitResult | null>>;
+  stripB: StripB;
+  upstream: Upstream;
+  /** The selected card (tray), outlined. */
+  selected: string | null;
+  keyItems: readonly string[];
+  summary: string;
+};
+
+export function DistributionStage({ w, h, st }: { w: number; h: number; st: DistStageState }) {
+  const ts = useStageTextScale();
+  // The key never covers the drawing: the scene keeps what COMPACT needs.
+  const S = useMemo(() => stageSplit(w, h, ts, st.keyItems.length, st.keyItems, NEED_COMPACT_H), [w, h, ts, st.keyItems]);
+  const anyPlaced = (['A', 'B'] as const).some((c) => (st.circuits[c]?.equipmentIds.length ?? 0) > 0);
+  return (
+    <View style={{ width: w, height: h, backgroundColor: INK.glass }}>
+      <WalkAnchor id="ge.03.drawing" style={{ width: w, height: S.scene.h }}>
+        <View accessible accessibilityRole="image" accessibilityLabel={st.summary} style={{ width: w, height: S.scene.h, overflow: 'hidden' }}>
+          <DistScene w={w} h={S.scene.h} st={st} />
+        </View>
+      </WalkAnchor>
+      <WalkAnchor id="ge.03.key" style={{ width: w, height: S.key.shown }}>
+        <KeyStripA
+          w={w}
+          layout={S.layout}
+          shown={S.key.shown}
+          ts={ts}
+          items={st.keyItems}
+          swatch={(i, r) => <Swatch i={i} r={r} />}
+          here={(i) => keyHere(KEY_SYMBOLS[i], st.upstream, anyPlaced)}
+          letter={(i) => (KEY_SYMBOLS[i] === 'circuitTag' ? { text: 'A/B', color: INK.amber } : KEY_SYMBOLS[i] === 'notVerified' ? { text: '?', color: INK.unknown } : null)}
+          note="DIM LINES: NOT IN THE DRAWING NOW"
+        />
+      </WalkAnchor>
+    </View>
+  );
+}
+
+function DistScene({ w, h, st }: { w: number; h: number; st: DistStageState }) {
+  const L = useMemo(() => distLayout(w, h), [w, h]);
+  const mA = L.lanes.A.meter;
+  const mB = L.lanes.B.meter;
+  return (
+    <View style={{ width: w, height: h }}>
+      <Canvas style={{ width: w, height: h }} pointerEvents="none">
+        {(['A', 'B'] as const).map((c) => (
+          <LaneArt key={c} c={c} box={L.lanes[c]} L={L} st={st} />
+        ))}
+      </Canvas>
+      {(['A', 'B'] as const).map((c) => (
+        <LaneWords key={c} c={c} box={L.lanes[c]} L={L} st={st} />
+      ))}
+      {/* the meters: one named spot for both (they share the right column) */}
+      <WalkAnchor id="ge.03.meter" style={[styles.spot, { left: mA.x, top: mA.y, width: mA.w, height: mB.y + mB.h - mA.y }]}>
+        <View />
+      </WalkAnchor>
+    </View>
+  );
+}
+
+/* ── the Skia parts of one circuit ───────────────────────────────────────── */
+
+function LaneArt({ c, box, L, st }: { c: CircuitId; box: LaneBox; L: DistLayout; st: DistStageState }) {
+  const k = L.k;
+  const r = st.circuits[c];
+  const placed = r?.equipmentIds ?? [];
+  const b = box.breaker;
+  const hasExisting = c === 'A';
+  const unknown = st.upstream === 'unknown';
+  const firstUnknownSlot = hasExisting ? 1 : 0;
+  const stripPart = pathParts(c, st.stripB)[2];
+  return (
+    <Group>
+      {/* the breaker: a panel breaker with its toggle */}
+      <RoundedRect x={b.x} y={b.y} width={b.w} height={b.h} r={1.5 * k}>
+        <LinearGradient start={vec(b.x, b.y)} end={vec(b.x + b.w, b.y + b.h)} colors={['#4a4e56', '#1c1f24']} />
+      </RoundedRect>
+      <RoundedRect x={b.x + b.w * 0.28} y={b.y + b.h * 0.18} width={b.w * 0.44} height={b.h * 0.4} r={1 * k} color="#d7dae0" />
+      {/* the circuit's wiring */}
+      <Path path={mk(`M${box.busX0} ${b.y + b.h} L${box.busX0} ${box.busY} L${box.outlet.x + box.outlet.w / 2} ${box.busY}`)} style="stroke" strokeWidth={1.6 * k} color="#c9ccd2" />
+      {/* drops to the existing-load column */}
+      {hasExisting || unknown ? <Line p1={vec(box.exDropX, box.busY)} p2={vec(box.exDropX, box.ex[0].y)} color="#c9ccd2" strokeWidth={1.2 * k} /> : null}
+      {hasExisting ? <ExistingCard r={box.ex[0]} k={k} /> : null}
+      {unknown ? (
+        <Group>
+          {firstUnknownSlot === 1 ? <Line p1={vec(box.exDropX, box.ex[0].y + box.ex[0].h)} p2={vec(box.exDropX, box.ex[1].y)} color="#c9ccd2" strokeWidth={1.2 * k} /> : null}
+          <UnknownCard r={box.ex[firstUnknownSlot]} k={k} />
+        </Group>
+      ) : null}
+      {/* the outlet, the rated cord down to the strip */}
+      <RoundedRect x={box.outlet.x} y={box.outlet.y} width={box.outlet.w} height={box.outlet.h} r={1.2 * k} color="#e7e3da" />
+      <Line p1={vec(box.outlet.x + box.outlet.w * 0.35, box.outlet.y + box.outlet.h * 0.3)} p2={vec(box.outlet.x + box.outlet.w * 0.35, box.outlet.y + box.outlet.h * 0.7)} color="#3a3c42" strokeWidth={0.8 * k} />
+      <Line p1={vec(box.outlet.x + box.outlet.w * 0.65, box.outlet.y + box.outlet.h * 0.3)} p2={vec(box.outlet.x + box.outlet.w * 0.65, box.outlet.y + box.outlet.h * 0.7)} color="#3a3c42" strokeWidth={0.8 * k} />
+      <Line p1={vec(box.outlet.x + box.outlet.w / 2, box.outlet.y + box.outlet.h)} p2={vec(box.outlet.x + box.outlet.w / 2, box.strip.y)} color="#050506" strokeWidth={3.6 * k} />
+      <Line p1={vec(box.outlet.x + box.outlet.w / 2, box.outlet.y + box.outlet.h)} p2={vec(box.outlet.x + box.outlet.w / 2, box.strip.y)} color="#2a2d33" strokeWidth={2.4 * k} />
+      {/* the strip / rack distribution, with its sockets */}
+      <StripBody r={box.strip} k={k} rack={stripPart.part === 'distribution'} />
+      {/* the equipment cards on it */}
+      {placed.map((id, i) => {
+        const cell = box.cells[i];
+        if (!cell) return null;
+        return (
+          <Group key={id}>
+            <Line p1={vec(cell.x + cell.w / 2, box.strip.y + box.strip.h)} p2={vec(cell.x + cell.w / 2, cell.y)} color="#7b8088" strokeWidth={1 * k} />
+            <RoundedRect x={cell.x} y={cell.y} width={cell.w} height={cell.h} r={3 * k} color="#15171b" />
+            <RoundedRect x={cell.x} y={cell.y} width={cell.w} height={cell.h} r={3 * k} style="stroke" strokeWidth={(st.selected === id ? 1.6 : 0.8) * k} color={st.selected === id ? INK.sel : '#3a3d44'} />
+          </Group>
+        );
+      })}
+      <MeterArt box={box} r={r} unknown={unknown} k={k} />
+    </Group>
+  );
+}
+
+function ExistingCard({ r, k }: { r: R; k: number }) {
+  return (
+    <Group>
+      <RoundedRect x={r.x} y={r.y} width={r.w} height={r.h} r={3 * k} color="#1a1712" />
+      <Hatch r={r} k={k} color="rgba(255,198,77,0.16)" />
+      <RoundedRect x={r.x} y={r.y} width={r.w} height={r.h} r={3 * k} style="stroke" strokeWidth={1 * k} color="rgba(255,198,77,0.7)">
+        <DashPathEffect intervals={[3 * k, 2 * k]} />
+      </RoundedRect>
+    </Group>
+  );
+}
+
+function UnknownCard({ r, k }: { r: R; k: number }) {
+  return (
+    <Group>
+      <RoundedRect x={r.x} y={r.y} width={r.w} height={r.h} r={3 * k} color="#1d1708" />
+      <RoundedRect x={r.x} y={r.y} width={r.w} height={r.h} r={3 * k} style="stroke" strokeWidth={1.2 * k} color={INK.unknown}>
+        <DashPathEffect intervals={[2 * k, 2 * k]} />
+      </RoundedRect>
+    </Group>
+  );
+}
+
+function Hatch({ r, k, color }: { r: R; k: number; color: string }) {
+  const d = useMemo(() => {
+    let s = '';
+    for (let x = r.x - r.h; x < r.x + r.w; x += 5 * k) {
+      const x0 = Math.max(r.x, x);
+      const y0 = r.y + r.h - (x0 - x);
+      const x1 = Math.min(r.x + r.w, x + r.h);
+      const y1 = r.y + r.h - (x1 - x);
+      s += `M${x0} ${y0} L${x1} ${y1} `;
+    }
+    return mk(s);
+  }, [r.x, r.y, r.w, r.h, k]);
+  return <Path path={d} style="stroke" strokeWidth={0.8 * k} color={color} />;
+}
+
+function StripBody({ r, k, rack }: { r: R; k: number; rack: boolean }) {
+  const n = Math.max(4, Math.floor(r.w / (16 * k)));
+  return (
+    <Group>
+      <RoundedRect x={r.x} y={r.y} width={r.w} height={r.h} r={(rack ? 1.5 : 3) * k}>
+        <LinearGradient start={vec(0, r.y)} end={vec(0, r.y + r.h)} colors={rack ? ['#3a3d43', '#1f2125'] : ['#2f3237', '#17191c']} />
+      </RoundedRect>
+      <RoundedRect x={r.x} y={r.y} width={r.w} height={r.h} r={(rack ? 1.5 : 3) * k} style="stroke" strokeWidth={0.8 * k} color="#6b6f77" />
+      {rack
+        ? [r.x + 4 * k, r.x + r.w - 4 * k].map((x) => <Rect key={x} x={x - 1.5 * k} y={r.y + r.h / 2 - 1.5 * k} width={3 * k} height={3 * k} color="#9ea2aa" />)
+        : null}
+      {/* sockets along the bottom edge, behind the label */}
+      {Array.from({ length: n }, (_, i) => (
+        <RoundedRect key={i} x={r.x + ((i + 0.5) * r.w) / n - 2.5 * k} y={r.y + r.h - 3.2 * k} width={5 * k} height={2.2 * k} r={0.8 * k} color="#0b0c0f" />
+      ))}
+    </Group>
+  );
+}
+
+function MeterArt({ box, r, unknown, k }: { box: LaneBox; r: CircuitResult | null; unknown: boolean; k: number }) {
+  const m = box.meter;
+  const bar = box.m.bar;
+  const verdictInk = !r ? INK.dim : r.verdict === 'exceeds' ? INK.exceeds : r.verdict === 'not_verified' ? INK.unknown : INK.within;
+  const sh = r && r.totalA != null ? meterShares(r.totalA, r.limitingRatingA, METER_FULL_A) : null;
+  const tick = r ? meterShares(0, r.limitingRatingA, METER_FULL_A).tick : 0;
+  return (
+    <Group>
+      <RoundedRect x={m.x} y={m.y} width={m.w} height={m.h} r={4 * k} color="#0e1013" />
+      <RoundedRect x={m.x} y={m.y} width={m.w} height={m.h} r={4 * k} style="stroke" strokeWidth={(r?.verdict === 'exceeds' ? 1.4 : 0.8) * k} color={r?.verdict === 'exceeds' ? INK.exceeds : '#2c3038'} />
+      <RoundedRect x={bar.x} y={bar.y} width={bar.w} height={bar.h} r={1.5 * k} color="#05070a" />
+      {sh ? <RoundedRect x={bar.x} y={bar.y} width={bar.w * sh.fill} height={bar.h} r={1.5 * k} color={verdictInk} /> : null}
+      {unknown ? <Hatch r={bar} k={k} color="rgba(255,198,77,0.55)" /> : null}
+      {r ? <Line p1={vec(bar.x + bar.w * tick, bar.y - 2.5 * k)} p2={vec(bar.x + bar.w * tick, bar.y + bar.h + 1 * k)} color={INK.print} strokeWidth={1.4 * k} /> : null}
+    </Group>
+  );
+}
+
+/* ── the words of one circuit ────────────────────────────────────────────── */
+
+function Tag({ text, weakest, fs, style }: { text: string; weakest: boolean; fs: number; style?: object }) {
+  return (
+    <View style={[styles.tag, weakest && styles.tagWeak, style]}>
+      <Text {...fitValue(fs)} style={{ color: weakest ? INK.amber : INK.print, fontFamily: fonts.oswaldMedium, fontSize: fs, lineHeight: fs * 1.25, letterSpacing: 0.4 }}>
+        {text}
+      </Text>
+    </View>
+  );
+}
+
+function LaneWords({ c, box, L, st }: { c: CircuitId; box: LaneBox; L: DistLayout; st: DistStageState }): ReactNode {
+  const r = st.circuits[c];
+  const fs = L.fs;
+  const parts = pathParts(c, st.stripB);
+  const limit = r?.limitingRatingA ?? Math.min(...parts.map((p) => p.ratingA));
+  const weak = (a: number) => a === limit;
+  const unknown = st.upstream === 'unknown';
+  const full = L.mode === 'full';
+  const placed = r?.equipmentIds ?? [];
+  const exA = c === 'A';
+  const unknownSlot = exA ? 1 : 0;
+  const verdict = r ? VERDICT_LABEL[r.verdict] : 'NO VALUE';
+  const verdictInk = !r ? INK.dim : r.verdict === 'exceeds' ? INK.exceeds : r.verdict === 'not_verified' ? INK.unknown : INK.within;
+  const m = box.meter;
+  const brk = parts[0];
+  const cord = parts[1];
+  const strip = parts[2];
+  return (
+    <>
+      {/* head: the circuit's tag and its breaker rating */}
+      <View style={[styles.row, { left: box.title.x, top: box.title.y - fs.title * 0.7, width: box.titleW, gap: 5 * L.k }]}>
+        <Tag text={`CIRCUIT ${c}`} weakest={false} fs={fs.title} style={styles.circuitTag} />
+        <Tag text={`${brk.label} ${fmtA(brk.ratingA)}`} weakest={weak(brk.ratingA)} fs={fs.part} />
+      </View>
+      <View style={[styles.abs, { left: box.cordLabel.x, top: box.cordLabel.y - fs.part * 0.72 - 1 }]}>
+        <Tag text={`${cord.label} ${fmtA(cord.ratingA)}`} weakest={weak(cord.ratingA)} fs={fs.part} />
+      </View>
+      <View style={[styles.abs, styles.center, { left: box.strip.x, top: box.strip.y - 1, width: box.strip.w, height: box.strip.h }]}>
+        <Tag text={`${strip.label} ${fmtA(strip.ratingA)}`} weakest={weak(strip.ratingA)} fs={fs.part} style={styles.stripTag} />
+      </View>
+
+      {/* the existing-load column */}
+      {exA ? <CardText r={box.ex[0]} name="EXISTING" amps="2 A" fs={fs} full={full} ink={INK.amber} /> : !unknown ? <CardText r={box.ex[0]} name="NO OTHER" amps="LOADS" fs={fs} full={full} ink={INK.dim} plain /> : null}
+      {/* COMPACT: one 9 pt line in the column, so the tag reads "? UNKNOWN" (the key spells it out). */}
+      {unknown ? <CardText r={box.ex[unknownSlot]} name="? UNKNOWN" amps={full ? 'LOADS' : ''} fs={fs} full={full} ink={INK.unknown} /> : null}
+
+      {/* the equipment cards */}
+      {placed.map((id, i) => {
+        const cell = box.cells[i];
+        const e = L03_EQUIPMENT.find((x) => x.id === id);
+        if (!cell || !e) return null;
+        return <CardText key={id} r={cell} name={full && cell.w >= 62 * L.k ? CARD_NAME[id].full : CARD_NAME[id].short} amps={fmtA(e.amps)} fs={fs} full={full} ink={INK.print} />;
+      })}
+
+      {/* the meter */}
+      <Text {...fitValue(fs.meterTitle)} style={[styles.meterLine, { left: m.x, top: box.m.title - fs.meterTitle * 0.7, width: m.w, fontSize: fs.meterTitle, lineHeight: fs.meterTitle * 1.3, color: INK.dim, fontFamily: fonts.oswaldMedium }]}>
+        {`METER ${c} · TOTAL`}
+      </Text>
+      <Text {...fitValue(r?.totalA != null ? fs.total : fs.meterText * 1.15)} style={[styles.meterLine, r?.totalA != null ? { left: m.x, top: box.m.total - fs.total * 0.7, width: m.w, fontSize: fs.total, lineHeight: fs.total * 1.3, color: verdictInk, fontFamily: fonts.mono } : { left: m.x, top: box.m.total - fs.meterText * 0.8, width: m.w, fontSize: fs.meterText * 1.15, lineHeight: fs.meterText * 1.5, color: INK.unknown, fontFamily: fonts.oswaldSemiBold }]}>
+        {r ? (r.totalA != null ? fmtA(r.totalA) : 'NOT VERIFIED') : 'NO VALUE'}
+      </Text>
+      <Text {...fitValue(fs.meterText)} style={[styles.meterLine, { left: m.x, top: box.m.limit - fs.meterText * 0.7, width: m.w, fontSize: fs.meterText, lineHeight: fs.meterText * 1.3, color: INK.print, fontFamily: fonts.oswaldMedium }]}>
+        {`LIMIT ${fmtA(limit)} · ${r?.limitedBy === 'strip' ? 'STRIP' : 'CIRCUIT'}`}
+      </Text>
+      <Text numberOfLines={2} style={[styles.meterLine, { left: m.x + 3 * L.k, top: box.m.verdictTop, width: m.w - 6 * L.k, fontSize: fs.meterText, lineHeight: fs.meterText * 1.25, color: verdictInk, fontFamily: fonts.oswaldSemiBold }]}>
+        {verdict}
+      </Text>
+    </>
+  );
+}
+
+function CardText({ r, name, amps, fs, full, ink, plain = false }: { r: R; name: string; amps: string; fs: DistLayout['fs']; full: boolean; ink: string; plain?: boolean }) {
+  if (!full) {
+    return (
+      <View style={[styles.abs, styles.center, { left: r.x + 2, top: r.y, width: r.w - 4, height: r.h }]}>
+        <Text {...fitValue(fs.card)} style={{ color: ink, fontFamily: fonts.oswaldMedium, fontSize: fs.card, lineHeight: fs.card * 1.2 }}>
+          {`${name} ${amps}`.trim()}
+        </Text>
+      </View>
+    );
+  }
+  return (
+    <View style={[styles.abs, styles.center, { left: r.x + 2, top: r.y, width: r.w - 4, height: r.h }]}>
+      <Text {...fitValue(fs.card)} style={{ color: ink, fontFamily: fonts.oswaldMedium, fontSize: fs.card, lineHeight: fs.card * 1.18 }}>
+        {name}
+      </Text>
+      <Text {...fitValue(fs.cardAmps)} style={{ color: plain ? ink : INK.amber, fontFamily: plain ? fonts.oswaldMedium : fonts.mono, fontSize: fs.cardAmps, lineHeight: fs.cardAmps * 1.18 }}>
+        {amps}
+      </Text>
+    </View>
+  );
+}
+
+/* ── the KEY's symbols (design 24 × 12) ──────────────────────────────────── */
+
+function Swatch({ i, r }: { i: number; r: KR }): ReactNode {
+  const k = r.h / 12;
+  const t = [{ translateX: r.x }, { translateY: r.y }, { scale: k }];
+  switch (KEY_SYMBOLS[i]) {
+    case 'breaker':
+      return (
+        <Group transform={t}>
+          <RoundedRect x={8} y={0.5} width={8} height={11} r={1} color="#3a3d43" />
+          <RoundedRect x={10.2} y={2.4} width={3.6} height={4.4} r={0.7} color="#d7dae0" />
+        </Group>
+      );
+    case 'circuitTag':
+      return null; // the tag's letters are the symbol (drawn as text)
+    case 'cord':
+      return (
+        <Group transform={t}>
+          <RoundedRect x={0.5} y={3.5} width={5} height={5} r={1} color="#e7e3da" />
+          <Line p1={vec(5.5, 6)} p2={vec(24, 6)} color="#2a2d33" strokeWidth={2.6} />
+        </Group>
+      );
+    case 'strip':
+      return (
+        <Group transform={t}>
+          <RoundedRect x={1} y={3} width={22} height={6} r={2} color="#2f3237" />
+          {[5, 10, 15, 20].map((x) => (
+            <Rect key={x} x={x - 1.4} y={6.4} width={2.8} height={1.6} color="#0b0c0f" />
+          ))}
+        </Group>
+      );
+    case 'card':
+      return (
+        <Group transform={t}>
+          <RoundedRect x={4} y={0.5} width={16} height={11} r={1.8} color="#15171b" />
+          <RoundedRect x={4} y={0.5} width={16} height={11} r={1.8} style="stroke" strokeWidth={0.7} color="#5a5e66" />
+          <Line p1={vec(7, 4)} p2={vec(17, 4)} color="#e9eaee" strokeWidth={1} />
+          <Line p1={vec(9, 8)} p2={vec(15, 8)} color={colors.amber} strokeWidth={1} />
+        </Group>
+      );
+    case 'existing':
+      return (
+        <Group transform={t}>
+          <RoundedRect x={4} y={0.5} width={16} height={11} r={1.8} color="#1a1712" />
+          <RoundedRect x={4} y={0.5} width={16} height={11} r={1.8} style="stroke" strokeWidth={0.8} color="rgba(255,198,77,0.8)">
+            <DashPathEffect intervals={[2, 1.5]} />
+          </RoundedRect>
+        </Group>
+      );
+    case 'weakest':
+      return (
+        <Group transform={t}>
+          <RoundedRect x={2} y={1.5} width={20} height={9} r={2} style="stroke" strokeWidth={1.3} color={colors.amber} />
+        </Group>
+      );
+    case 'total':
+      return (
+        <Group transform={t}>
+          <RoundedRect x={1} y={4} width={22} height={4} r={1} color="#05070a" />
+          <RoundedRect x={1} y={4} width={13} height={4} r={1} color={INK.within} />
+          <Line p1={vec(17, 2)} p2={vec(17, 10)} color="#e9eaee" strokeWidth={1.2} />
+        </Group>
+      );
+    case 'notVerified':
+      return (
+        <Group transform={t}>
+          <RoundedRect x={3} y={0.5} width={18} height={11} r={1.8} style="stroke" strokeWidth={1} color={INK.unknown}>
+            <DashPathEffect intervals={[1.6, 1.6]} />
+          </RoundedRect>
+        </Group>
+      );
+    default:
+      return null;
+  }
+}
+
+const styles = StyleSheet.create({
+  spot: { position: 'absolute' },
+  abs: { position: 'absolute' },
+  center: { alignItems: 'center', justifyContent: 'center' },
+  row: { position: 'absolute', flexDirection: 'row', alignItems: 'center' },
+  tag: { borderRadius: 3, borderWidth: 1, borderColor: 'transparent', paddingHorizontal: 3, flexShrink: 1 },
+  tagWeak: { borderColor: colors.amber, backgroundColor: 'rgba(255,198,77,0.08)' },
+  circuitTag: { backgroundColor: 'rgba(255,198,77,0.14)', borderColor: 'rgba(255,198,77,0.35)' },
+  stripTag: { backgroundColor: 'rgba(11,12,15,0.75)', paddingVertical: 0 },
+  meterLine: { position: 'absolute', textAlign: 'center' },
+});

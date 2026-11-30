@@ -1,0 +1,228 @@
+/**
+ * Lesson 10 — Recognizing hum, buzz and interference (Grounding & Electrical
+ * Fundamentals, Phase 4, page group B). A Rack Unit page (PageDef `rack`),
+ * built like the approved Lesson 1 pilot:
+ *
+ *   STAGE  the waveform over the spectrum (low end 0–300 Hz linear, full
+ *          range 20 Hz–20 kHz log) with its KEY (art/humScope/scene.tsx),
+ *          pinned; every trace is a seeded synthesized buffer and its FFT
+ *          (engine/hum.ts: 1 s at 48 kHz → 1 Hz bins). The bezel's read-only
+ *          readouts SHOWING, MAIN PEAK and REGION. FULL SCREEN on.
+ *   WELL   the WRITTEN SYMPTOM (always shown: the lesson's own words for the
+ *          sound) and the written peak list (the spectrum in words), the
+ *          reading, TRY IT, three QUICK CHECKS (scored by choice id; never
+ *          locking), the takeaway, the glossary's words, MORE DETAIL (closed).
+ *   DOCK   SOUND (the lesson's nine sounds), REGION (60 Hz / 50 Hz), A / B,
+ *          and LISTEN — LOCKED in this build: sound playback is the next
+ *          build step, so nothing here ever plays. The written symptom and
+ *          the spectrum carry the whole lesson without sound.
+ *
+ * Every word the learner reads about a sound comes from data/lesson10.ts;
+ * the page adds the chrome and the peak list. Progress: local only; the page
+ * marks itself done (PagedLab manualDone) once every quick check is right.
+ */
+import { useEffect, useMemo, useState } from 'react';
+import { Text, View, useWindowDimensions } from 'react-native';
+import { colors } from '../../../../theme/tokens';
+import { RackUnit } from '../../rack/RackUnit';
+import type { BezelItem, DockParam } from '../../rack/rackTypes';
+import type { PageCtx } from '../../kit/PagedLab';
+import { WalkAnchor } from '../../../../features/lab/walkthrough/WalkAnchor';
+import { WalkthroughHost } from '../../../../features/lab/walkthrough/WalkthroughHost';
+import { useWalkState } from '../../../../features/lab/walkthrough/useWalkState';
+import type { WalkBinding, WalkSetters } from '../../../../features/lab/walkthrough/types';
+import { LESSON_10 } from '../data/lesson10';
+import type { Interaction, SimState } from '../labTypes';
+import { REGION_SOUNDS, fmtHz, humAnalysis, humRecipe } from '../engine/hum';
+import { runSoon, type SoonHandle } from '../../../../lib/afterInteractions';
+import { HumScopeStage, type HumStageState } from '../art/humScope/scene';
+import { SOUND_IDS, SOUND_SHORT, START, peakList, type AB, type Region, type SoundId } from '../art/humScope/model';
+import { GROUNDING_SCREEN_GUIDES_B } from '../groundingScreenGuidesB';
+import { LessonEnd, LessonReading, NowBox, TryIt, partStyles } from './groupBParts';
+import { lesson10Walk } from './lesson10Walk';
+
+type Sim = Extract<Interaction, { kind: 'simulator' }>;
+const L = LESSON_10;
+const SIM = L.interaction as Sim;
+const STATE: Readonly<Record<string, SimState>> = Object.fromEntries(SIM.states.map((s) => [s.id, s]));
+const CTL = Object.fromEntries(SIM.controls.map((c) => [c.id, c])) as Record<'sound' | 'region' | 'ab' | 'listen', Sim['controls'][number]>;
+const WALK = lesson10Walk(L, GROUNDING_SCREEN_GUIDES_B.l10_hum_buzz?.intro);
+
+/** LISTEN's reason while sound playback is not built yet (the rack prints it
+ *  under the keys when the locked key is tapped; the walk card says it too). */
+export const LISTEN_LOCKED = 'Sound is off on this page: the symptom and the spectrum show it all';
+
+/** The one sentence the stage says about itself (charter §12). */
+const MODEL_NOTE = 'Sounds made in the app, not recordings; a spectrum is evidence, never a diagnosis.';
+
+function glassHeight(winH: number): number | undefined {
+  if (!(winH >= 760)) return undefined;
+  return Math.max(290, Math.min(360, Math.round(winH * 0.42)));
+}
+
+/** The states to analyze ahead of a tap (each is a 1 s buffer + its FFT,
+ *  computed once and kept): the walk's sounds first, then the rest, the 50 Hz
+ *  versions of the power-line sounds, and A. */
+const PREWARM: readonly [SoundId, Region, AB][] = [
+  ...(['mains_hum', 'ripple', 'buzz', 'transformer_acoustic', 'whine', 'rf', 'hiss', 'crackle'] as SoundId[]).map((s) => [s, 60, 'b'] as [SoundId, Region, AB]),
+  ...REGION_SOUNDS.map((s) => [s, 50, 'b'] as [SoundId, Region, AB]),
+  ['clean', 60, 'a'],
+];
+
+const asSound = (v: unknown): SoundId | null => (typeof v === 'string' && (SOUND_IDS as readonly string[]).includes(v) ? (v as SoundId) : null);
+const asRegion = (v: unknown): Region => (v === 50 || v === '50' ? 50 : 60);
+
+export function Lesson10Page({ ctx, walkHost = false }: { ctx: PageCtx; walkHost?: boolean }) {
+  const [sound, setSound] = useState<SoundId>(START.sound);
+  const [region, setRegion] = useState<Region>(START.region);
+  const [ab, setAb] = useState<AB>(START.ab);
+  const { height: winH } = useWindowDimensions();
+  const st = STATE[sound];
+
+  // Pre-warm the other states one at a time, off the render path, when the
+  // phone is idle (runSoon with an idle timeout), so a tap draws at once.
+  useEffect(() => {
+    let i = 0;
+    let h: SoonHandle | null = null;
+    const step = () => {
+      const next = PREWARM[i++];
+      if (!next) return;
+      humAnalysis(next[0], next[1], next[2]);
+      h = runSoon(step, { idleTimeoutMs: 400 });
+    };
+    h = runSoon(step, { idleTimeoutMs: 800 });
+    return () => h?.cancel();
+  }, []);
+  const recipe = humRecipe(sound, region);
+
+  const stageState: HumStageState = { sound, region, ab, soundLabel: st?.label ?? sound, symptom: st?.caption ?? '', keyItems: L.figure.key };
+
+  // ── readouts (read-only bezel) ─────────────────────────────────────────
+  const main = ab === 'a' ? 'NONE' : recipe.main ? fmtHz(recipe.main.hz) : recipe.broadband ? 'BROADBAND' : 'NONE';
+  const bezel: BezelItem[] = [
+    { k: 'SHOWING', v: ab === 'a' ? 'A · CLEAN' : 'B · NOISY', vA11y: ab === 'a' ? 'Showing A, the clean program' : `Showing B, the program plus ${(st?.label ?? '').toLowerCase()}`, caption: 'which signal' },
+    {
+      k: 'MAIN PEAK',
+      kNarrow: 'PEAK',
+      v: main,
+      sub: ab === 'b' && recipe.main && recipe.main.kind === 'power' ? 'power line' : ab === 'b' && recipe.main?.kind === 'ripple' ? 'ripple' : undefined,
+      vA11y: `Main noise peak: ${main === 'NONE' ? 'none' : main}`,
+      tint: main === 'NONE' ? colors.textSub : colors.amber,
+      flex: 1.2,
+      caption: 'loudest noise',
+    },
+    { k: 'REGION', v: `${region} Hz`, sub: region === 60 ? 'US' : undefined, vA11y: `Region: ${region} hertz power`, caption: 'power line' },
+  ];
+
+  // ── the dock (every control) ───────────────────────────────────────────
+  const params: DockParam[] = [
+    {
+      kind: 'options',
+      id: 'sound',
+      label: CTL.sound.label,
+      valueLabel: SOUND_SHORT[sound],
+      valueA11y: st?.label,
+      options: SOUND_IDS.map((s) => ({ id: s, label: STATE[s]?.label ?? s, blurb: STATE[s]?.caption })),
+      selectedId: sound,
+      onSelect: (id) => {
+        const s = asSound(id);
+        if (s) setSound(s);
+      },
+      sticky: true,
+    },
+    {
+      kind: 'options',
+      id: 'region',
+      label: CTL.region.label,
+      valueLabel: `${region} Hz`,
+      options: [
+        { id: '60', label: '60 Hz (US)', blurb: 'Lights the 60 and 120 Hz pair: US 120 V / 60 Hz power.' },
+        { id: '50', label: '50 Hz', blurb: 'Lights the 50 and 100 Hz pair: 230 V / 50 Hz power in many other regions.' },
+      ],
+      selectedId: String(region),
+      onSelect: (id) => setRegion(asRegion(id)),
+      sticky: true,
+    },
+    {
+      kind: 'options',
+      id: 'ab',
+      label: CTL.ab.label,
+      valueLabel: ab === 'a' ? 'A CLEAN' : 'B NOISY',
+      valueA11y: ab === 'a' ? 'A, the clean program' : 'B, the clean program plus the chosen noise',
+      options: [
+        { id: 'a', label: 'A · clean', blurb: 'A is the clean program alone.' },
+        { id: 'b', label: 'B · noisy', blurb: 'B adds the chosen noise to the clean program.' },
+      ],
+      selectedId: ab,
+      onSelect: (id) => setAb(id === 'a' ? 'a' : 'b'),
+      sticky: true,
+    },
+    // Sound playback is the next build step: the key is there, locked, and says why.
+    { kind: 'toggle', id: 'listen', label: CTL.listen.label, value: false, onToggle: () => {}, locked: LISTEN_LOCKED },
+  ];
+
+  // ── the walkthrough's view of this page (control ids from the data; region a number)
+  const walkState = useWalkState({ sound, region, ab, listen: 'off' });
+  const walkSetters = useMemo<WalkSetters>(
+    () => ({
+      sound: {
+        set: (v) => {
+          const s = asSound(v);
+          if (s) setSound(s);
+        },
+      },
+      region: { set: (v) => setRegion(asRegion(v)) },
+      ab: { set: (v) => setAb(v === 'a' ? 'a' : 'b') },
+      // LISTEN gets no setter: sound is always the learner's own hold (and is not built yet).
+    }),
+    [],
+  );
+  const walk: WalkBinding = { walk: WALK, state: walkState, setters: walkSetters, blocked: { listen: LISTEN_LOCKED } };
+
+  const shown: SimState[] = st ? [st] : [];
+  const peaks = peakList(sound, region, ab);
+
+  return (
+    <>
+      <RackUnit
+        stage={{
+          render: (w, h) => <HumScopeStage w={w} h={h} st={stageState} />,
+          size: 'L',
+          phoneHeight: glassHeight(winH),
+          minWell: 96,
+          bezel,
+          modelNote: MODEL_NOTE,
+          fullScreen: true,
+          captionsId: 'grounding.l10',
+        }}
+        params={params}
+        initialParam="sound"
+      >
+        <View style={partStyles.well}>
+          <WalkAnchor id="ge.10.symptom">
+            <NowBox
+              shown={shown}
+              extra={
+                <View>
+                  <Text style={partStyles.listHead}>{`PEAK LIST · ${ab === 'a' ? 'A' : 'B'} · ${region} Hz REGION`}</Text>
+                  {peaks.map((line) => (
+                    <Text key={line} style={partStyles.listItem}>
+                      {`• ${line}`}
+                    </Text>
+                  ))}
+                </View>
+              }
+            />
+          </WalkAnchor>
+
+          <LessonReading lesson={L} />
+
+          <TryIt intro={SIM.intro} rows={SIM.controls.map((c) => ({ name: c.range ? `${c.label} · ${c.range}` : c.label, note: c.note }))} />
+
+          <LessonEnd lesson={L} ctx={ctx} checksAnchor="ge.10.checks" />
+        </View>
+      </RackUnit>
+      {walkHost ? <WalkthroughHost binding={walk} /> : null}
+    </>
+  );
+}

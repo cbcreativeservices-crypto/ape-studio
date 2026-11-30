@@ -220,22 +220,22 @@ export const LESSON_01: LessonDef = {
     {
       id: 't_circuit',
       anchor: 'ge.01.circuit',
-      says: 'This is the virtual battery, switch and resistor in one loop. When current flows, arrows show its direction around the loop.',
+      says: 'A virtual battery, switch and resistor in one loop. When current flows, arrows show its direction.',
     },
     {
       id: 't_key',
       anchor: 'ge.01.key',
-      says: 'The key names every part of the drawing: the battery and its + and − terminals, the switch, the resistor, and V, I, R and P.',
+      says: 'The key names every part: the battery and its + and − terminals, the switch, the resistor, and V, I, R and P.',
     },
     {
       id: 't_faders',
       anchor: ['ge.01.volts', 'ge.01.resistance'],
-      says: 'VOLTS sets the battery’s voltage. RESISTANCE sets the load, and it is a log fader: equal finger moves change the value by equal ratios.',
+      says: 'VOLTS sets the battery voltage. RESISTANCE sets the load on a log fader: equal moves change it by equal ratios.',
     },
     {
       id: 't_keys',
       anchor: ['ge.01.switch', 'ge.01.view', 'ge.01.short'],
-      says: 'SWITCH opens or closes the loop. VIEW swaps to the AC / DC traces, a separate picture. SHORT (DEMO) plays a warning animation only.',
+      says: 'SWITCH opens or closes the loop. VIEW shows the AC / DC traces. SHORT (DEMO) plays a warning animation only.',
     },
     {
       id: 't_readouts',

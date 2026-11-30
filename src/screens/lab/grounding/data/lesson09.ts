@@ -317,7 +317,7 @@ export const LESSON_09: LessonDef = {
     {
       id: 't_plan',
       anchor: 'ge.09.plan',
-      says: 'The stage plan is a top-down view of the stage and rack. Each route is drawn as its own lane, and risk is shown in words only.',
+      says: 'A top-down view of the stage and rack. Each route has its own lane, and risk is shown in words only.',
     },
     {
       id: 't_key',

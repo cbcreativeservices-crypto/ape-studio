@@ -361,7 +361,7 @@ export const LESSON_05: LessonDef = {
     {
       id: 't_protection',
       anchor: 'ge.05.protection',
-      says: 'Three protection devices side by side, each with what it watches: current too high, current out not equal to current back, and voltage spikes.',
+      says: 'Three protection devices, each with what it watches: too much current, current out not equal to back, and spikes.',
     },
     {
       id: 't_key',

@@ -186,12 +186,12 @@ export const LESSON_04: LessonDef = {
     {
       id: 't_paths',
       anchor: 'ge.04.paths',
-      says: 'A grounded source feeds a device through L, N and PE, and arrows show where current goes. It is a picture of paths, not a wiring guide.',
+      says: 'A grounded source feeds a device through L, N and PE; arrows show where current goes. Paths, not a wiring guide.',
     },
     {
       id: 't_key',
       anchor: 'ge.04.key',
-      says: 'The key names L, N and PE, the source, the breaker or fuse, the load, the chassis, the fault mark and both current paths.',
+      says: 'The key names L, N, PE, the source, the breaker or fuse, the load, the chassis, the fault mark and both paths.',
     },
     {
       id: 't_case',

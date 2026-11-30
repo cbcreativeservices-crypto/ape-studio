@@ -404,7 +404,7 @@ export const LESSON_12: LessonDef = {
     {
       id: 't_cards',
       anchor: ['ge.12.cards', 'ge.12.details'],
-      says: 'Work through the job cards from setup to shutdown, then the scenarios. Each card asks for the response that protects people first.',
+      says: 'Work through the job cards from setup to shutdown, then the scenarios. Each asks for the response that protects people.',
     },
     {
       id: 't_stop_work',

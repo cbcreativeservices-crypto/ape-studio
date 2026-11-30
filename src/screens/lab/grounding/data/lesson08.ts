@@ -186,7 +186,7 @@ export const LESSON_08: LessonDef = {
     {
       id: 't_drawing',
       anchor: 'ge.08.drawing',
-      says: 'A mixer and a powered speaker, each on its own power cord with PE, joined by a balanced cable. PE, the signal pair and the shield are drawn as separate lines.',
+      says: 'A mixer and a powered speaker, each with PE, joined by a balanced cable. PE, signal pair and shield are separate lines.',
     },
     {
       id: 't_key',

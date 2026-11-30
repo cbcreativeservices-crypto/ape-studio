@@ -198,7 +198,7 @@ export const LESSON_10: LessonDef = {
     {
       id: 't_display',
       anchor: ['ge.10.waveform', 'ge.10.spectrum'],
-      says: 'The waveform on top shows the sound over time. The spectrum below shows it by frequency, marked at 50, 60, 100 and 120 Hz.',
+      says: 'The waveform on top shows the sound over time; the spectrum below shows it by frequency, marked at 50 to 120 Hz.',
     },
     {
       id: 't_key',
@@ -218,7 +218,7 @@ export const LESSON_10: LessonDef = {
     {
       id: 't_symptom',
       anchor: 'ge.10.symptom',
-      says: 'The written symptom under each sound gives the same information as listening. A spectrum shows evidence, never a diagnosis.',
+      says: 'The written symptom under each sound gives the same information as listening. A spectrum is evidence, not a diagnosis.',
     },
     {
       id: 't_checks',

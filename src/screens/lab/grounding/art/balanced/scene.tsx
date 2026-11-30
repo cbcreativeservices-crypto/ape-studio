@@ -1,0 +1,469 @@
+/**
+ * Lesson 6 balanced lines — HOW IT LOOKS (charter §2 layer 3). The Rack Unit's
+ * stage for Lesson 6: the drawing over its KEY, inline and in FULL SCREEN.
+ *
+ *   TRACES — V+, V− and the receiver's OUTPUT on ONE time base (10 ms, ticks
+ *     every 2 ms), drawn from the engine's samples (model tracesFor →
+ *     differentialSignal, with the engine's seeded noise). The wanted signal
+ *     s is drawn dashed behind the output, so what is left over shows.
+ *   CABLE — the XLR mating face (male, pin side, the shell separate from
+ *     pin 1), the TRS plug (tip, ring, sleeve), the noise n arriving the same
+ *     on both conductors, and the cable: a twisted pair in a shield, or one
+ *     conductor in a shield for UNBALANCED. Every conductor is named in
+ *     words, never by color alone.
+ *
+ * Static: nothing on this stage moves (the traces are a picture of one
+ * window of time). Words are React Native Text over the canvas at fixed point
+ * sizes (≥ 9 pt, × the full-screen text scale), placed from the geometry.
+ */
+import { useMemo, type ReactNode } from 'react';
+import { StyleSheet, Text, View } from 'react-native';
+import { Canvas, Circle, DashPathEffect, Group, Line, LinearGradient, Path, Rect, RoundedRect, Skia, vec } from '@shopify/react-native-skia';
+import { colors, fonts } from '../../../../../theme/tokens';
+import { fitValue } from '../../../../../theme/legibility';
+import { useStageTextScale } from '../../../rack/stageAspect';
+import { WalkAnchor } from '../../../../../features/lab/walkthrough/WalkAnchor';
+import type { SourceType } from '../../engine/differentialSignal';
+import { stageSplit, type Rect as KR } from '../keyStripA/geometry';
+import { KeyStripA } from '../keyStripA/scene';
+import { FULL_SCALE, KEY_SYMBOLS, TICK_MS, WINDOW_MS, XLR_PINS, XLR_VIEW, keyHere, type Traces } from './model';
+import {
+  AXIS_Y,
+  BOX,
+  CABLE,
+  LABEL_AT,
+  LEADS,
+  NOISE_AT,
+  PANEL_OUT,
+  PANEL_VM,
+  PANEL_VP,
+  RECEIVER,
+  TRS,
+  XLR,
+  XLR_PIN_R,
+  fitBox,
+  polyD,
+  strandPathD,
+  ticks,
+  toScreen,
+  tracePathD,
+  valueY,
+  xlrPin,
+  type Pt,
+  type Rect as R,
+} from './geometry';
+
+const INK = {
+  glass: '#0b0c0f',
+  print: '#e9eaee',
+  dim: '#a6a8b0',
+  amber: colors.amber,
+  plus: '#ffb347',
+  minus: '#6fa8ff',
+  out: '#9fe8b0',
+  noise: '#ff8a3d',
+  s: 'rgba(235,235,240,0.55)',
+};
+
+const mk = (d: string) => Skia.Path.MakeFromSVGString(d) ?? Skia.Path.Make();
+
+export type BalancedStageState = {
+  source: SourceType;
+  /** null = the engine refused the inputs (never drawn as a number). */
+  traces: Traces | null;
+  noisePct: number;
+  keyItems: readonly string[];
+  summary: string;
+};
+
+export function BalancedStage({ w, h, st }: { w: number; h: number; st: BalancedStageState }) {
+  const ts = useStageTextScale();
+  // The key scrolls sooner on a short glass: the picture keeps 70 % of its design height.
+  const L = useMemo(() => stageSplit(w, h, ts, st.keyItems.length, st.keyItems, Math.round(BOX.h * 0.7)), [w, h, ts, st.keyItems]);
+  return (
+    <View style={{ width: w, height: h, backgroundColor: INK.glass }}>
+      <View accessible accessibilityRole="image" accessibilityLabel={st.summary} style={{ width: w, height: L.scene.h }}>
+        <BalancedScene w={w} h={L.scene.h} ts={ts} st={st} />
+      </View>
+      <WalkAnchor id="ge.06.key" style={{ width: w, height: L.key.shown }}>
+        <KeyStripA
+          w={w}
+          layout={L.layout}
+          shown={L.key.shown}
+          ts={ts}
+          items={st.keyItems}
+          swatch={(i, r) => <Swatch i={i} r={r} />}
+          here={(i) => keyHere(KEY_SYMBOLS[i], st.source)}
+          letter={(i) => (KEY_SYMBOLS[i] === 's' ? { text: 's', color: INK.print } : KEY_SYMBOLS[i] === 'n' ? { text: 'n', color: INK.noise } : null)}
+          note={st.source === 'unbalanced' ? 'DIM LINES: NOT IN AN UNBALANCED LINE' : undefined}
+        />
+      </WalkAnchor>
+    </View>
+  );
+}
+
+function Lbl({ x, y, fs, color, children, face = 'label', align = 'center', width = 120, wrap = false }: { x: number; y: number; fs: number; color: string; children: string; face?: 'label' | 'mono' | 'body'; align?: 'center' | 'left' | 'right'; width?: number; wrap?: boolean }) {
+  const family = face === 'mono' ? fonts.mono : face === 'body' ? fonts.barlowMedium : fonts.oswaldMedium;
+  const left = align === 'center' ? x - width / 2 : align === 'right' ? x - width : x;
+  // `wrap`: a label too long for its room takes a second line BELOW (never cut off).
+  const two = wrap && labelW(children, fs) > width;
+  return (
+    <Text {...(two ? { numberOfLines: 2 } : fitValue(fs))} style={{ position: 'absolute', left, top: y - fs * 0.72, width, textAlign: align, color, fontFamily: family, fontSize: fs, lineHeight: fs * 1.35, letterSpacing: face === 'label' ? 0.5 : 0 }}>
+      {children}
+    </Text>
+  );
+}
+
+const PANEL_TITLES: Readonly<Record<SourceType, { vp: string; vm: string }>> = {
+  differential: { vp: 'V+ · XLR PIN 2 / TRS TIP · 0.5s + n', vm: 'V− · XLR PIN 3 / TRS RING · −0.5s + n' },
+  impedance_balanced: { vp: 'V+ · XLR PIN 2 / TRS TIP · s + n', vm: 'V− · XLR PIN 3 / TRS RING · n (NO SIGNAL)' },
+  unbalanced: { vp: 'SIGNAL CONDUCTOR · s + n', vm: '− INPUT · THE RETURN IN THE SHIELD (0)' },
+};
+/** The same titles for a narrow glass (the pins are in the KEY), so a title
+ *  is never cut off (browser check 2026-11-29). */
+const PANEL_TITLES_SHORT: Readonly<Record<SourceType, { vp: string; vm: string }>> = {
+  differential: { vp: 'V+ · 0.5s + n', vm: 'V− · −0.5s + n' },
+  impedance_balanced: { vp: 'V+ · s + n', vm: 'V− · n (NO SIGNAL)' },
+  unbalanced: { vp: 'SIGNAL · s + n', vm: '− INPUT · RETURN (0)' },
+};
+/** A label's printed width (pt), estimated on the safe side. */
+const labelW = (text: string, fs: number): number => text.length * (fs * 0.55 + 0.5);
+
+function BalancedScene({ w, h, ts, st }: { w: number; h: number; ts: number; st: BalancedStageState }) {
+  const fit = useMemo(() => fitBox({ x: 0, y: 0, w, h }, 5 * ts), [w, h, ts]);
+  const S = (q: Pt) => toScreen(fit, q);
+  const fs = 9.5 * ts;
+  const t = st.traces;
+  const unbal = st.source === 'unbalanced';
+  const fullTitles = PANEL_TITLES[st.source];
+  const paths = useMemo(
+    () =>
+      t
+        ? {
+            vp: mk(tracePathD(PANEL_VP, t.vPlus, FULL_SCALE)),
+            vm: mk(tracePathD(PANEL_VM, t.vMinus, FULL_SCALE)),
+            out: mk(tracePathD(PANEL_OUT, t.out, FULL_SCALE)),
+            s: mk(tracePathD(PANEL_OUT, t.s, FULL_SCALE)),
+          }
+        : null,
+    [t],
+  );
+  const tk = ticks(WINDOW_MS, TICK_MS);
+  const traceTL = S({ x: PANEL_VP.x, y: PANEL_VP.y });
+  const traceBR = S({ x: PANEL_VM.x + PANEL_VM.w, y: PANEL_VM.y + PANEL_VM.h });
+  const outTL = S({ x: RECEIVER.x - 50, y: RECEIVER.y - 4 });
+  const outBR = S({ x: PANEL_OUT.x + PANEL_OUT.w, y: PANEL_OUT.y + PANEL_OUT.h });
+  const panelW = PANEL_VP.w * fit.s - 8;
+  const roomy = labelW(fullTitles.vp, fs) <= panelW && labelW(fullTitles.vm, fs) <= panelW;
+  const titles = roomy ? fullTitles : PANEL_TITLES_SHORT[st.source];
+  // TIP (12 DU) and RING (12 DU) sit 16 DU apart: the words need room.
+  const trsWords = labelW('RING', 9 * ts) + labelW('TIP', 9 * ts) <= 2 * 16 * fit.s - 4;
+  const outFull = unbal ? 'OUTPUT · s + n (DASHED: s ALONE)' : 'OUTPUT = V+ − V− (DASHED: s ALONE)';
+  const outTitle = labelW(outFull, fs) <= panelW ? outFull : unbal ? 'OUT · s + n (DASHED: s)' : 'OUT = V+ − V− (DASHED: s)';
+  return (
+    <View style={{ width: w, height: h }}>
+      <Canvas style={{ width: w, height: h }} pointerEvents="none">
+        <Group transform={[{ translateX: fit.ox }, { translateY: fit.oy }, { scale: fit.s }]}>
+          {[PANEL_VP, PANEL_VM, PANEL_OUT].map((p, k) => (
+            <ScopePanel key={k} p={p} />
+          ))}
+          {paths ? (
+            <Group>
+              <Path path={paths.vp} style="stroke" strokeWidth={1.3} strokeJoin="round" color={INK.plus} />
+              <Path path={paths.vm} style="stroke" strokeWidth={1.3} strokeJoin="round" color={INK.minus} />
+              <Path path={paths.s} style="stroke" strokeWidth={1.2} color={INK.s}>
+                <DashPathEffect intervals={[3, 3]} />
+              </Path>
+              <Path path={paths.out} style="stroke" strokeWidth={1.5} strokeJoin="round" color={INK.out} />
+            </Group>
+          ) : null}
+          {tk.map((k) => (
+            <Line key={k.ms} p1={vec(k.x, PANEL_OUT.y + PANEL_OUT.h)} p2={vec(k.x, PANEL_OUT.y + PANEL_OUT.h + 3)} color="#7b8088" strokeWidth={1} />
+          ))}
+          <Receiver />
+          <XlrFace />
+          <TrsPlug />
+          <NoiseIn on={st.noisePct > 0} />
+          <Cable unbalanced={unbal} />
+        </Group>
+      </Canvas>
+
+      {/* panel titles */}
+      <Lbl x={S(LABEL_AT.panelTitle(PANEL_VP)).x} y={S(LABEL_AT.panelTitle(PANEL_VP)).y} fs={fs} color={INK.plus} align="left" width={panelW}>
+        {titles.vp}
+      </Lbl>
+      <Lbl x={S(LABEL_AT.panelTitle(PANEL_VM)).x} y={S(LABEL_AT.panelTitle(PANEL_VM)).y} fs={fs} color={INK.minus} align="left" width={panelW}>
+        {titles.vm}
+      </Lbl>
+      <Lbl x={S(LABEL_AT.panelTitle(PANEL_OUT)).x} y={S(LABEL_AT.panelTitle(PANEL_OUT)).y} fs={fs} color={INK.out} align="left" width={panelW}>
+        {outTitle}
+      </Lbl>
+      <Lbl x={S(LABEL_AT.receiver).x} y={S(LABEL_AT.receiver).y} fs={fs} color={INK.print} align="left" width={(PANEL_OUT.x + PANEL_OUT.w - LABEL_AT.receiver.x) * fit.s}>
+        {labelW('DIFFERENTIAL RECEIVER', fs) <= (PANEL_OUT.x + PANEL_OUT.w - LABEL_AT.receiver.x) * fit.s ? 'DIFFERENTIAL RECEIVER' : 'DIFF. RECEIVER'}
+      </Lbl>
+      <Lbl x={S(LABEL_AT.receiverSub).x} y={S(LABEL_AT.receiverSub).y} fs={fs} color={INK.dim} face="mono" align="left" width={(PANEL_OUT.x + PANEL_OUT.w - LABEL_AT.receiver.x) * fit.s}>
+        V+ − V−
+      </Lbl>
+      <Lbl x={S(LABEL_AT.plus).x} y={S(LABEL_AT.plus).y} fs={10 * ts} color={INK.plus} face="mono" width={14 * ts}>
+        +
+      </Lbl>
+      <Lbl x={S(LABEL_AT.minus).x} y={S(LABEL_AT.minus).y} fs={10 * ts} color={INK.minus} face="mono" width={14 * ts}>
+        −
+      </Lbl>
+      {tk.map((k, i) => (
+        <Lbl key={k.ms} x={S({ x: k.x, y: AXIS_Y }).x} y={S({ x: k.x, y: AXIS_Y }).y} fs={9 * ts} color={INK.dim} face="mono" width={36 * ts} align={i === tk.length - 1 ? 'right' : 'center'}>
+          {i === tk.length - 1 ? `${k.ms} ms` : String(k.ms)}
+        </Lbl>
+      ))}
+
+      {/* the cable column */}
+      <Lbl x={S(LABEL_AT.xlrHead).x} y={S(LABEL_AT.xlrHead).y} fs={fs} color={INK.print} width={Math.min(96 * fit.s + 16, 2 * (S({ x: PANEL_VP.x - 2, y: 0 }).x - S({ x: XLR.cx, y: 0 }).x))} wrap>
+        {`XLR ${XLR_VIEW}`}
+      </Lbl>
+      {XLR_PINS.map((p) => {
+        const c = S(xlrPin(p.x, p.y));
+        return (
+          <Lbl key={p.pin} x={c.x} y={c.y + (XLR_PIN_R + 5) * fit.s} fs={9 * ts} color={p.pin === 1 ? INK.dim : p.pin === 2 ? INK.plus : INK.minus} face="mono" width={14 * ts}>
+            {String(p.pin)}
+          </Lbl>
+        );
+      })}
+      <Lbl x={S(LABEL_AT.shell).x} y={S(LABEL_AT.shell).y} fs={9 * ts} color={INK.dim} align="left" width={40 * ts}>
+        SHELL
+      </Lbl>
+      {/* TIP · RING · SLEEVE run together under a small plug: then the
+          letters T · R · S (the KEY reads "TRS plug: tip, ring, sleeve"). */}
+      <Lbl x={S(LABEL_AT.tip).x} y={S(LABEL_AT.tip).y} fs={9 * ts} color={INK.plus} width={28 * ts}>
+        {trsWords ? 'TIP' : 'T'}
+      </Lbl>
+      <Lbl x={S(LABEL_AT.ring).x} y={S(LABEL_AT.ring).y} fs={9 * ts} color={INK.minus} width={28 * ts}>
+        {trsWords ? 'RING' : 'R'}
+      </Lbl>
+      <Lbl x={S(LABEL_AT.sleeve).x} y={S(LABEL_AT.sleeve).y} fs={9 * ts} color={INK.dim} width={40 * ts}>
+        {trsWords ? 'SLEEVE' : 'S'}
+      </Lbl>
+      <Lbl x={S(LABEL_AT.noise).x} y={S(LABEL_AT.noise).y} fs={fs} color={INK.noise} width={90 * fit.s + 10}>
+        {st.noisePct > 0 ? (labelW('n · NOISE ARRIVES', fs) <= 90 * fit.s + 10 ? 'n · NOISE ARRIVES' : 'n · NOISE IN') : 'n · NO NOISE'}
+      </Lbl>
+      <Lbl x={S(LABEL_AT.shield).x} y={S(LABEL_AT.shield).y} fs={9 * ts} color={INK.amber} width={CABLE.w * fit.s + 10}>
+        SHIELD
+      </Lbl>
+      <Lbl x={S(LABEL_AT.pair).x} y={S(LABEL_AT.pair).y} fs={9 * ts} color={INK.print} width={CABLE.w * fit.s + 14}>
+        {unbal ? 'ONE CONDUCTOR' : 'TWISTED PAIR'}
+      </Lbl>
+      {!t ? (
+        <View style={[styles.refused, { left: traceTL.x, top: traceTL.y }]}>
+          <Text style={[styles.refusedText, { fontSize: 10 * ts }]}>NO TRACE · these settings were refused</Text>
+        </View>
+      ) : null}
+
+      {/* named spots for the walk */}
+      <WalkAnchor id="ge.06.traces" style={[styles.spot, { left: traceTL.x, top: traceTL.y, width: traceBR.x - traceTL.x, height: traceBR.y - traceTL.y }]}>
+        <View />
+      </WalkAnchor>
+      <WalkAnchor id="ge.06.output" style={[styles.spot, { left: outTL.x, top: outTL.y, width: outBR.x - outTL.x, height: outBR.y - outTL.y }]}>
+        <View />
+      </WalkAnchor>
+    </View>
+  );
+}
+
+/* ── parts ───────────────────────────────────────────────────────────────── */
+
+function ScopePanel({ p }: { p: R }) {
+  return (
+    <Group>
+      <RoundedRect x={p.x} y={p.y} width={p.w} height={p.h} r={3} color="#060a08" />
+      {ticks(WINDOW_MS, TICK_MS).map((k) => (
+        <Line key={k.ms} p1={vec(k.x, p.y)} p2={vec(k.x, p.y + p.h)} color="rgba(120,210,150,0.12)" strokeWidth={0.6} />
+      ))}
+      <Line p1={vec(p.x, valueY(p, 0, FULL_SCALE))} p2={vec(p.x + p.w, valueY(p, 0, FULL_SCALE))} color="rgba(235,235,240,0.35)" strokeWidth={0.6}>
+        <DashPathEffect intervals={[2, 2]} />
+      </Line>
+      <RoundedRect x={p.x + 0.4} y={p.y + 0.4} width={p.w - 0.8} height={p.h - 0.8} r={3} style="stroke" strokeWidth={0.7} color="#26302a" />
+    </Group>
+  );
+}
+
+function Receiver() {
+  const r = RECEIVER;
+  const tri = mk(`M${r.x} ${r.y} L${r.x + r.w} ${r.y + r.h / 2} L${r.x} ${r.y + r.h} Z`);
+  return (
+    <Group>
+      <Path path={mk(polyD(LEADS.plus))} style="stroke" strokeWidth={1.4} color={INK.plus} />
+      <Path path={mk(polyD(LEADS.minus))} style="stroke" strokeWidth={1.4} color={INK.minus} />
+      <Path path={mk(polyD(LEADS.out))} style="stroke" strokeWidth={1.4} color={INK.out} />
+      <Path path={mk(`M296 ${PANEL_OUT.y - 7} L300 ${PANEL_OUT.y - 1} L304 ${PANEL_OUT.y - 7}`)} style="stroke" strokeWidth={1.4} color={INK.out} />
+      <Path path={tri} color="#1a1d22" />
+      <Path path={tri} style="stroke" strokeWidth={1.3} strokeJoin="round" color="#d7dae0" />
+    </Group>
+  );
+}
+
+function XlrFace() {
+  const x = XLR;
+  return (
+    <Group>
+      {/* the metal shell (NOT pin 1) */}
+      <Circle cx={x.cx} cy={x.cy} r={x.r}>
+        <LinearGradient start={vec(x.cx - x.r, x.cy - x.r)} end={vec(x.cx + x.r, x.cy + x.r)} colors={['#d7dae0', '#8d9199', '#5d6168']} />
+      </Circle>
+      {/* the insulating insert */}
+      <Circle cx={x.cx} cy={x.cy} r={x.r - 4} color="#1c1e22" />
+      {/* the latch key slot at the top of the shell */}
+      <Rect x={x.cx - 3} y={x.cy - x.r - 0.5} width={6} height={5} color="#0b0c0f" />
+      {XLR_PINS.map((p) => {
+        const c = xlrPin(p.x, p.y);
+        return (
+          <Group key={p.pin}>
+            <Circle cx={c.x} cy={c.y} r={XLR_PIN_R}>
+              <LinearGradient start={vec(c.x - 2, c.y - 2)} end={vec(c.x + 2, c.y + 2)} colors={['#f1d79c', '#a8823f']} />
+            </Circle>
+            <Circle cx={c.x} cy={c.y} r={XLR_PIN_R} style="stroke" strokeWidth={0.6} color={p.pin === 2 ? INK.plus : p.pin === 3 ? INK.minus : '#7b8088'} />
+          </Group>
+        );
+      })}
+    </Group>
+  );
+}
+
+function TrsPlug() {
+  const t = TRS;
+  const metal = ['#eef0f3', '#a9adb5', '#7d828a'];
+  return (
+    <Group>
+      <RoundedRect x={t.body.x} y={t.y - 3} width={t.body.w} height={t.h + 6} r={3} color="#2a2d33" />
+      <Rect x={t.sleeve.x} y={t.y} width={t.sleeve.w} height={t.h}>
+        <LinearGradient start={vec(0, t.y)} end={vec(0, t.y + t.h)} colors={metal} />
+      </Rect>
+      <Rect x={t.ring.x + t.ring.w} y={t.y + 1} width={t.insulator} height={t.h - 2} color="#111215" />
+      <Rect x={t.ring.x} y={t.y} width={t.ring.w} height={t.h}>
+        <LinearGradient start={vec(0, t.y)} end={vec(0, t.y + t.h)} colors={metal} />
+      </Rect>
+      <Rect x={t.tip.x + t.tip.w} y={t.y + 1} width={t.insulator} height={t.h - 2} color="#111215" />
+      <RoundedRect x={t.tip.x} y={t.y} width={t.tip.w} height={t.h} r={5}>
+        <LinearGradient start={vec(0, t.y)} end={vec(0, t.y + t.h)} colors={metal} />
+      </RoundedRect>
+    </Group>
+  );
+}
+
+function NoiseIn({ on }: { on: boolean }) {
+  const n = NOISE_AT;
+  return (
+    <Group opacity={on ? 1 : 0.35}>
+      {[-22, 0, 22].map((dx) => (
+        <Path key={dx} path={mk(`M${n.x + dx} ${n.y} l3 5 l-4 4 l3 5 l-4 4 l2 5`)} style="stroke" strokeWidth={1.3} color={INK.noise} />
+      ))}
+    </Group>
+  );
+}
+
+function Cable({ unbalanced }: { unbalanced: boolean }) {
+  const c = CABLE;
+  const braid = useMemo(() => {
+    let d = '';
+    for (let x = c.x + 2; x < c.x + c.w - 2; x += 5) d += `M${x} ${c.y + 1} L${x + 5} ${c.y + c.h - 1} M${x + 5} ${c.y + 1} L${x} ${c.y + c.h - 1} `;
+    return mk(d);
+  }, [c.x, c.y, c.w, c.h]);
+  const a = useMemo(() => mk(strandPathD(0, 3)), []);
+  const b = useMemo(() => mk(strandPathD(1, 3)), []);
+  return (
+    <Group>
+      <RoundedRect x={c.x} y={c.y} width={c.w} height={c.h} r={c.h / 2} color="#2e2a22" />
+      <Path path={braid} style="stroke" strokeWidth={0.5} color="rgba(217,179,106,0.55)" />
+      <RoundedRect x={c.x} y={c.y} width={c.w} height={c.h} r={c.h / 2} style="stroke" strokeWidth={0.8} color="#8a7444" />
+      {unbalanced ? (
+        <Line p1={vec(c.x + 3, c.y + c.h / 2)} p2={vec(c.x + c.w - 3, c.y + c.h / 2)} color={INK.plus} strokeWidth={2.2} />
+      ) : (
+        <Group>
+          <Path path={a} style="stroke" strokeWidth={2} color={INK.plus} />
+          <Path path={b} style="stroke" strokeWidth={2} color={INK.minus} />
+        </Group>
+      )}
+    </Group>
+  );
+}
+
+/* ── the KEY's symbols (design 24 × 12) ──────────────────────────────────── */
+
+function Swatch({ i, r }: { i: number; r: KR }): ReactNode {
+  const k = r.h / 12;
+  const t = [{ translateX: r.x }, { translateY: r.y }, { scale: k }];
+  const sine = (ink: string, dashed = false) => {
+    let d = '';
+    for (let j = 0; j <= 24; j++) d += `${j ? 'L' : 'M'}${j} ${(6 - 4 * Math.sin((j / 24) * 2 * Math.PI)).toFixed(2)} `;
+    return (
+      <Group transform={t}>
+        <Path path={mk(d)} style="stroke" strokeWidth={1.2} color={ink}>
+          {dashed ? <DashPathEffect intervals={[2, 2]} /> : null}
+        </Path>
+      </Group>
+    );
+  };
+  switch (KEY_SYMBOLS[i]) {
+    case 's':
+    case 'n':
+      return null; // the letter itself is the symbol (drawn as text)
+    case 'vplus':
+      return sine(INK.plus);
+    case 'vminus':
+      return (
+        <Group transform={t}>
+          <Path path={mk('M0 6 L3 3 L6 9 L9 2 L12 8 L15 4 L18 9 L21 3 L24 6')} style="stroke" strokeWidth={1.1} color={INK.minus} />
+        </Group>
+      );
+    case 'shield':
+      return (
+        <Group transform={t}>
+          <RoundedRect x={1} y={3} width={22} height={6} r={3} color="#2e2a22" />
+          <Path path={mk('M3 3.5 L6 8.5 M6 3.5 L3 8.5 M9 3.5 L12 8.5 M12 3.5 L9 8.5 M15 3.5 L18 8.5 M18 3.5 L15 8.5')} style="stroke" strokeWidth={0.6} color="#d9b36a" />
+        </Group>
+      );
+    case 'receiver':
+      return (
+        <Group transform={t}>
+          <Path path={mk('M7 1 L19 6 L7 11 Z')} style="stroke" strokeWidth={1} color="#d7dae0" />
+          <Line p1={vec(1, 3.5)} p2={vec(7, 3.5)} color={INK.plus} strokeWidth={0.9} />
+          <Line p1={vec(1, 8.5)} p2={vec(7, 8.5)} color={INK.minus} strokeWidth={0.9} />
+          <Line p1={vec(19, 6)} p2={vec(24, 6)} color={INK.out} strokeWidth={0.9} />
+        </Group>
+      );
+    case 'output':
+      return sine(INK.out);
+    case 'twisted':
+      return (
+        <Group transform={t}>
+          <Path path={mk('M0 6 C3 2 5 2 6 6 C7 10 9 10 12 6 C15 2 17 2 18 6 C19 10 21 10 24 6')} style="stroke" strokeWidth={1.1} color={INK.plus} />
+          <Path path={mk('M0 6 C3 10 5 10 6 6 C7 2 9 2 12 6 C15 10 17 10 18 6 C19 2 21 2 24 6')} style="stroke" strokeWidth={1.1} color={INK.minus} />
+        </Group>
+      );
+    case 'xlr':
+      return (
+        <Group transform={t}>
+          <Circle cx={12} cy={6} r={5.6} color="#9ea2aa" />
+          <Circle cx={12} cy={6} r={4.4} color="#1c1e22" />
+          {XLR_PINS.map((p) => (
+            <Circle key={p.pin} cx={6.4 + p.x * 11.2} cy={0.4 + p.y * 11.2} r={1} color="#e0c27a" />
+          ))}
+        </Group>
+      );
+    case 'trs':
+      return (
+        <Group transform={t}>
+          <RoundedRect x={0.5} y={4} width={5} height={4} r={2} color="#c9ccd2" />
+          <Rect x={7} y={4} width={5} height={4} color="#c9ccd2" />
+          <Rect x={13.5} y={4} width={7} height={4} color="#c9ccd2" />
+          <Rect x={20.5} y={3} width={3.5} height={6} color="#2a2d33" />
+        </Group>
+      );
+    default:
+      return null;
+  }
+}
+
+const styles = StyleSheet.create({
+  spot: { position: 'absolute' },
+  refused: { position: 'absolute', paddingHorizontal: 6, paddingVertical: 3, backgroundColor: 'rgba(40,10,8,0.9)', borderRadius: 4 },
+  refusedText: { color: '#ffd0a6', fontFamily: fonts.barlowMedium },
+});
