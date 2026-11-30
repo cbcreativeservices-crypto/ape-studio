@@ -55,6 +55,7 @@ import { leafHolds, ruleLeaves, ruleParams, ruleShowable, showMePlan } from './e
 import { controlName, paramControl, touchSpots, watchSpots, TOUCH_HOLD_MS } from './touch';
 import { pulseTargets, tapTargetDone, usedName, viewTapTargets, type TapContext } from './tapTargets';
 import { list, resolveAnchor, viewAnchors, type Resolved } from './spots';
+import { noticeStepOf, unmetRequires, viewRestore } from './requires';
 import { ATTENTION_PULSE_MS, usePulseStyle } from '../attentionPulse';
 import { createWalkRunner, walkItems, type WalkRunner, type WalkView } from './flow';
 import { CARD_GAP, CARD_MIN_H, cardKeepOut, clipRect, dimPanes, glassRect, overlaps, padRect, placeCard, TAP_PAD, type CardSlot, type Rect } from './layout';
@@ -378,11 +379,13 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
           lightTouch([name]);
           noteUsed([name]);
         }
-        if (Date.now() - flipAtRef.current >= NOTICE_KEEP_USE_MS && runnerRef.current?.dropNotice()) bump();
+        if (!noticeHeldRef.current && Date.now() - flipAtRef.current >= NOTICE_KEEP_USE_MS && runnerRef.current?.dropNotice()) bump();
       }),
     [poke, bump, lightTouch, noteUsed],
   );
   const prevStateRef = useRef(state);
+  /** The NOTICE on the card is replaced by its restore line (requires.ts). */
+  const noticeHeldRef = useRef(false);
   const [doneFlash, setDoneFlash] = useState(0);
   useEffect(() => {
     // A value changed (a tray pick, a toggle, a drag, Show me): light its control.
@@ -403,9 +406,17 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
       flipAtRef.current = Date.now();
       setDoneFlash((n) => n + 1);
       bump();
-    } else if (Date.now() - flipAtRef.current >= NOTICE_KEEP_CHANGE_MS && r.dropNotice()) {
+    } else if (!noticeHeldRef.current && Date.now() - flipAtRef.current >= NOTICE_KEEP_CHANGE_MS && r.dropNotice()) {
       bump();
     }
+    // NOTICE PRECONDITIONS (requires.ts): while the NOTICE waits for its
+    // restore, it never folds away; the moment it comes back it counts as new,
+    // so it stays up to be read.
+    const v = r.view();
+    const ns = noticeStepOf(v);
+    const held = ns ? unmetRequires(ns.requires, state).length > 0 : false;
+    if (held || noticeHeldRef.current) flipAtRef.current = Date.now();
+    noticeHeldRef.current = held;
   }, [state, poke, bump, lightTouch, noteUsed, walk]);
 
   // H9: idle on a DO step → "Skip this step ›" (+ "Show me").
@@ -446,7 +457,9 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
     if (!doneFlash || Platform.OS === 'web') return;
     const v = runnerRef.current?.view();
     const n = v && (v.kind === 'do' || v.kind === 'free') ? v.notice : v && v.kind === 'listen' ? { step: v.step } : undefined;
-    if (n) AccessibilityInfo.announceForAccessibility(`Done. Notice: ${n.step.notice}`);
+    if (!n) return;
+    const unmet = unmetRequires(n.step.requires, stateRef.current);
+    AccessibilityInfo.announceForAccessibility(unmet.length ? `Done. ${unmet.map((u) => u.restore).join(' ')}` : `Done. Notice: ${n.step.notice}`);
   }, [doneFlash]);
 
   // ── where things are ──
@@ -455,9 +468,16 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
   const lane = useRackLane();
   const trayOpen = useRackTray();
   const shown = running && focused && !full && !menu;
-  const anchors = useMemo(() => (view ? viewAnchors(view) : []), [view]);
+  // A NOTICE (or Tour line) waiting for its restore: the controls that bring
+  // it back light and pulse first (requires.ts).
+  const restore = view ? viewRestore(view, state) : null;
+  const restoreKey = restore ? restore.tap.join('|') : '';
+  const anchors = useMemo(
+    () => (view ? [...new Set([...viewAnchors(view), ...(restoreKey ? (restoreKey.split('|') as AnchorId[]) : [])])] : []),
+    [view, restoreKey],
+  );
   // What this card's words tell the student to tap, in order (tapTargets.ts).
-  const tapKey = view ? viewTapTargets(walk, view).join('|') : '';
+  const tapKey = view ? [...new Set([...(restore?.tap ?? []), ...viewTapTargets(walk, view)])].join('|') : '';
   const tapList = useMemo(() => (tapKey ? (tapKey.split('|') as AnchorId[]) : []), [tapKey]);
   const [turn, setTurn] = useState(0);
   // A value a step needs kept (its hint is showing): its control and readout
@@ -775,7 +795,7 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
   const tapCtx: TapContext = {
     walk,
     rule: view.kind === 'do' ? view.step.done : undefined,
-    keep: view.kind === 'do' ? (view.step.keep ?? []).map((k) => k.rule) : undefined,
+    keep: [...(view.kind === 'do' ? (view.step.keep ?? []).map((k) => k.rule) : []), ...(restore?.rules ?? [])],
     state,
     used,
     tray: trayOpen,
@@ -813,6 +833,7 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
       term={term}
       freePlay={walk.freePlay}
       hints={hints}
+      restore={restore}
       showNext={showNext}
       compact={slot?.compact === true}
       idle={idle && view.kind === 'do'}
@@ -1105,7 +1126,11 @@ function WalkCard({
   onHeight,
   primaryLabel,
   compact = false,
+  restore = null,
 }: {
+  /** What the card says instead of the NOTICE (or under the Tour line) while
+   *  the screen does not show what its words describe (requires.ts). */
+  restore?: { where: 'notice' | 'tour'; lines: string[] } | null;
   /** The intro card's primary button words (the LEARN opener: START ON EXPLORE ›). */
   primaryLabel?: string;
   /** The one-line DO card (layout.ts CARD_COMPACT_H): STEP n, its DO, ✕. */
@@ -1270,7 +1295,23 @@ function WalkCard({
           </>
         ) : null}
         {view.kind === 'tour' ? <Text style={styles.lead}>{view.card.line}</Text> : null}
-        {noticeOf ? (
+        {view.kind === 'tour' && restore?.where === 'tour'
+          ? restore.lines.map((l) => (
+              <Text key={l} style={styles.hint} accessibilityLiveRegion="polite">
+                {l}
+              </Text>
+            ))
+          : null}
+        {noticeOf && restore?.where === 'notice' ? (
+          <View style={styles.part}>
+            <Text style={styles.label}>{WALK_TEXT.notice}</Text>
+            {restore.lines.map((l) => (
+              <Text key={l} style={styles.hint} accessibilityLiveRegion="polite">
+                {l}
+              </Text>
+            ))}
+          </View>
+        ) : noticeOf ? (
           <View style={styles.part}>
             <Text style={styles.label}>{WALK_TEXT.notice}</Text>
             <Text style={styles.text}>{noticeOf.step.notice}</Text>

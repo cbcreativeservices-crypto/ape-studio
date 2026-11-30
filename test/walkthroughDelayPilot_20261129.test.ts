@@ -863,3 +863,85 @@ describe('14. the card never covers what it points at (owner 2026-11-29: "time b
     assert.match(host, /hard: keepOut\.hard,\s*soft: keepOut\.soft,\s*may: keepOut\.may,/);
   });
 });
+
+describe('15. the guide never says what the screen does not show (owner 2026-11-29: "it says each gray click — but there isn’t any shown")', async () => {
+  const RQ = await import('../src/features/lab/walkthrough/requires.ts');
+  const walk = DELAY_WALK;
+  const step = (id: string) => walk.steps.find((s) => s.id === id)!;
+  const has = (reqs: { rule: Rule }[] | undefined, pred: (r: Rule) => boolean) => (reqs ?? []).some((r) => pred(r.rule));
+  const isClick = (r: Rule) => 'state' in r && r.state === 'source' && 'eq' in r && r.eq === 'click';
+  const isPingpong = (r: Rule) => 'param' in r && r.param === 'pingpong';
+
+  it('RATCHET: every NOTICE and Tour line that names a click, an echo, a lane or a stem declares what it needs', () => {
+    const texts = [
+      ...walk.steps.map((s) => ({ id: s.id, text: s.notice, reqs: s.requires })),
+      ...walk.tour.map((c) => ({ id: `tour.${c.id}`, text: c.line, reqs: c.requires })),
+    ];
+    for (const t of texts) {
+      if (!RQ.DESCRIBES_MARKS.test(t.text)) continue;
+      assert.ok(Array.isArray(t.reqs), `${t.id}: "${t.text}" declares no requires`);
+      if (/\b(click|clicks|echo|stem|stems)\b/.test(t.text) && t.id !== 'tour.readouts') assert.ok(has(t.reqs, isClick), `${t.id}: names a click / echo / stem but does not need CLICK`);
+      if (/\b(lane|lanes)\b/.test(t.text) && t.id.startsWith('delay.')) assert.ok(has(t.reqs, isPingpong), `${t.id}: names a lane but says nothing about PING-PONG`);
+    }
+    // Every Delay step declares it, even when it needs nothing.
+    for (const s of walk.steps) assert.ok(Array.isArray(s.requires), s.id);
+  });
+  it('the Delay NOTICEs, checked word by word', () => {
+    const need = (id: string) => (step(id).requires ?? []).map((r) => JSON.stringify(r.rule)).sort();
+    const CLICK = JSON.stringify({ state: 'source', eq: 'click' });
+    assert.deepEqual(need('delay.play'), [CLICK]);
+    assert.deepEqual(need('delay.slapback'), [JSON.stringify({ param: 'pingpong', eq: 0 }), CLICK].sort(), 'one blue echo close behind each gray click: one lane');
+    assert.deepEqual(need('delay.quarter'), [JSON.stringify({ param: 'tempo', eq: 120 }), CLICK].sort(), 'lands on the next click: 120 BPM');
+    assert.deepEqual(need('delay.feedback'), [JSON.stringify({ param: 'tempo', eq: 120 }), CLICK].sort());
+    assert.deepEqual(need('delay.pingpong'), [JSON.stringify({ param: 'pingpong', eq: 1 }), CLICK].sort());
+    assert.deepEqual(need('delay.damping'), [], 'duller repeats, easiest on PINK NOISE: any source');
+    assert.equal(walk.paramControls?.tempo, 'src', 'the click tempo lives on the SOURCE key');
+    assert.match(code('src/screens/lab/FxLabScreen.tsx'), /source: sourceKeyForGen\(sources\[sourceIdx\]\.gen\), tempo: labClickBpm \?\? 0 \};/);
+  });
+
+  // ✓ STEP 2 DONE, rolled into step 3 (the owner's screenshot).
+  const rolled = { kind: 'do' as const, at: 20, step: step('delay.quarter'), n: 3, notice: { step: step('delay.slapback'), n: 2, done: true } };
+  const OK = { playing: false, source: 'click', tempo: 120, time: 80, fdbk: 0, mix: 0.5, pingpong: 0, repeatdamping: 6000 };
+  it('step 2 done with SOURCE = SINE: the restore line, not the NOTICE', () => {
+    assert.equal(RQ.viewRestore(rolled, OK), null, 'all as the NOTICE says: the NOTICE');
+    const r = RQ.viewRestore(rolled, { ...OK, source: 'sine' });
+    assert.ok(r);
+    assert.equal(r.where, 'notice');
+    assert.deepEqual(r.lines, ['To see the clicks and their echoes, set SOURCE back to CLICK 120.']);
+    assert.deepEqual(r.tap, ['key:src', 'chip:src'], 'SOURCE lights and pulses');
+  });
+  it('step 2 done with PING-PONG = ON: the restore line, not the NOTICE', () => {
+    const r = RQ.viewRestore(rolled, { ...OK, pingpong: 1 });
+    assert.ok(r);
+    assert.deepEqual(r.lines, ['Turn PING-PONG off (in COLOR) to see the echoes on one lane.']);
+    assert.deepEqual(r.tap, ['key:color', 'chip:pingpong']);
+    // Both at once (the owner's exact screen): both lines, SOURCE first.
+    assert.deepEqual(RQ.viewRestore(rolled, { ...OK, source: 'sine', pingpong: 1 })!.lines.length, 2);
+  });
+  it('a NEEDS SOUND notice and a Tour card get the same check; a card about the readouts needs nothing', () => {
+    const display = walk.tour.find((c) => c.id === 'display')!;
+    const t = RQ.viewRestore({ kind: 'tour', at: 1, card: display, first: false }, { ...OK, source: 'pink' });
+    assert.ok(t);
+    assert.equal(t.where, 'tour');
+    assert.match(t.lines[0], /draws a band, not separate clicks\. Set SOURCE to CLICK 120/);
+    const readouts = walk.tour.find((c) => c.id === 'readouts')!;
+    assert.equal(RQ.viewRestore({ kind: 'tour', at: 2, card: readouts, first: false }, { ...OK, source: 'pink' }), null);
+    const listen = { kind: 'listen' as const, at: 30, step: step('delay.damping'), n: 6, done: true };
+    assert.equal(RQ.viewRestore(listen, { ...OK, source: 'pink' }), null, 'damping is easiest on PINK NOISE');
+  });
+  it('wired: the NOTICE swaps to the restore line and back while it is up; it never folds away meanwhile; its controls light and pulse', () => {
+    const host = code('src/features/lab/walkthrough/WalkthroughHost.tsx');
+    assert.match(host, /const restore = view \? viewRestore\(view, state\) : null;/, 'checked on every render: a change while the NOTICE is up swaps it');
+    assert.match(host, /\{noticeOf && restore\?\.where === 'notice' \? \(/);
+    assert.match(host, /if \(!noticeHeldRef\.current && Date\.now\(\) - flipAtRef\.current >= NOTICE_KEEP_USE_MS/);
+    assert.match(host, /const tapKey = view \? \[\.\.\.new Set\(\[\.\.\.\(restore\?\.tap \?\? \[\]\), \.\.\.viewTapTargets\(walk, view\)\]\)\]\.join\('\|'\) : '';/);
+    assert.match(host, /keep: \[\.\.\.\(view\.kind === 'do' \? \(view\.step\.keep \?\? \[\]\)\.map\(\(k\) => k\.rule\) : \[\]\), \.\.\.\(restore\?\.rules \?\? \[\]\)\],/);
+  });
+  it('every restore control is a real anchor of the page', () => {
+    const ok = validAnchors(walk);
+    for (const p of PARAMS) if (!GROUPS.some((g) => g.members.includes(`P.${p.id}`))) ok.add(`chip:${p.name}`);
+    ok.add('chip:src');
+    const all = [...walk.steps.flatMap((s) => s.requires ?? []), ...walk.tour.flatMap((c) => c.requires ?? [])];
+    for (const r of all) for (const a of r.tap ?? []) assert.ok(ok.has(a), a);
+  });
+});

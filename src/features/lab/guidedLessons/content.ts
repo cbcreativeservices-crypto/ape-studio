@@ -17,6 +17,21 @@
  * style; they are not locked engine values. NOTHING here is invented requirement.
  */
 import type { LabId, LabLesson } from './types';
+import type { Requirement } from '../walkthrough/types';
+
+/**
+ * What the Delay steps' NOTICEs assume is on screen (owner 2026-11-29: "it
+ * says each gray click — but there isn't any shown"; walkthrough/requires.ts).
+ * While one is not met, the card shows its restore line instead of the
+ * NOTICE, and lights and pulses its control. `tempo` = the lab's CLICK tempo
+ * (the SOURCE slider while CLICK is picked).
+ */
+const DELAY_NEEDS = {
+  click: { rule: { state: 'source', eq: 'click' }, restore: 'To see the clicks and their echoes, set SOURCE back to CLICK 120.', tap: ['key:src', 'chip:src'] },
+  tempo120: { rule: { param: 'tempo', eq: 120 }, restore: 'Set the CLICK tempo back to 120 BPM (SOURCE) so each echo lands on a click.', tap: ['lane:src'] },
+  pingpongOff: { rule: { param: 'pingpong', eq: 0 }, restore: 'Turn PING-PONG off (in COLOR) to see the echoes on one lane.', tap: ['key:color', 'chip:pingpong'] },
+  pingpongOn: { rule: { param: 'pingpong', eq: 1 }, restore: 'Turn PING-PONG back on (in COLOR) to see the L and R lanes.', tap: ['key:color', 'chip:pingpong'] },
+} satisfies Record<string, Requirement>;
 
 export const LAB_LESSONS: Record<LabId, LabLesson> = {
   // ─────────────────────────────────────────────────────────── LAB 1 · EQ ──
@@ -105,19 +120,19 @@ export const LAB_LESSONS: Record<LabId, LabLesson> = {
     ],
     steps: [
       { do: "Set SOURCE to CLICK 120 and tap ▶.", notice: "The gray click enters at IN ▸, passes the green DELAY stage and leaves at ▸ OUT with its repeats in color.", why: "A delay hands back separate copies of your sound, spaced in time.",
-        id: "delay.play", tapTargets: ["key:src", "chip:src", "play"], anchor: ["key:src", "play", "glass:in"], noticeAnchor: "display", done: { all: [{ state: "source", eq: "click" }, { state: "playing" }] } },
+        id: "delay.play", requires: [DELAY_NEEDS.click], tapTargets: ["key:src", "chip:src", "play"], anchor: ["key:src", "play", "glass:in"], noticeAnchor: "display", done: { all: [{ state: "source", eq: "click" }, { state: "playing" }] } },
       { do: "Set FDBK to 0% and slide TIME down to 80 ms.", notice: "On ▸ OUT, each gray click now has one blue echo close behind it. LAB NOTES › DESIGNED RESPONSE shows the same: one stem after the dry one.", why: "One quick repeat right behind the sound is a slapback.",
-        id: "delay.slapback", tapTargets: ["key:fdbk", "chip:fdbk", "lane:time"], anchor: ["key:fdbk", "bezel:fdbk", "lane:time", "bezel:time", "glass:out"], noticeAnchor: ["glass:out", "well:designedResponse"], done: { all: [{ param: "fdbk", eq: 0 }, { param: "time", near: 80 }] } },
+        id: "delay.slapback", requires: [DELAY_NEEDS.click, DELAY_NEEDS.pingpongOff], tapTargets: ["key:fdbk", "chip:fdbk", "lane:time"], anchor: ["key:fdbk", "bezel:fdbk", "lane:time", "bezel:time", "glass:out"], noticeAnchor: ["glass:out", "well:designedResponse"], done: { all: [{ param: "fdbk", eq: 0 }, { param: "time", near: 80 }] } },
       { do: "With FDBK under 75%, slide TIME to the top.", notice: "The TIME readout says 500 ms, and on ▸ OUT each echo now lands on the next click: a quarter note at 120 BPM. The caption under DESIGNED RESPONSE says so too.", why: "A quarter note lasts 60,000 ÷ BPM ms, so a delay time can match the song.",
         // "The top" is the lane's end, 500 ms. 498 or more keeps the NOTICE true: the caption rounds 60,000 ÷ TIME to 120 BPM.
-        id: "delay.quarter", tapTargets: ["key:fdbk", "chip:fdbk", "lane:time"], anchor: ["lane:time", "bezel:time", "bezel:fdbk", "glass:out"], noticeAnchor: ["bezel:time", "glass:out", "well:responseCaption"], done: { all: [{ param: "fdbk", lt: 0.75, show: 0.25 }, { param: "time", min: 498, show: 500 }] } },
+        id: "delay.quarter", requires: [DELAY_NEEDS.click, DELAY_NEEDS.tempo120], tapTargets: ["key:fdbk", "chip:fdbk", "lane:time"], anchor: ["lane:time", "bezel:time", "bezel:fdbk", "glass:out"], noticeAnchor: ["bezel:time", "glass:out", "well:responseCaption"], done: { all: [{ param: "fdbk", lt: 0.75, show: 0.25 }, { param: "time", min: 498, show: 500 }] } },
       { do: "TIME is already at 500 ms and MIX at 50%: see their readouts. Now set FDBK to 25%, then to 75%.", notice: "The FDBK readout goes to 25%, then 75%, and the echoes on ▸ OUT stay on the clicks: their spacing never moves. LAB NOTES › DESIGNED RESPONSE shows 3 stems, then 6.", why: "Feedback changes how many repeats you get and how slowly they fade, never their spacing.",
-        id: "delay.feedback", tapTargets: ["lane:time", "key:mix", "chip:mix", "key:fdbk", "chip:fdbk"], anchor: ["key:fdbk", "bezel:fdbk", "bezel:time", "bezel:mix", "glass:out"], noticeAnchor: ["bezel:fdbk", "glass:out", "well:designedResponse"],
+        id: "delay.feedback", requires: [DELAY_NEEDS.click, DELAY_NEEDS.tempo120], tapTargets: ["lane:time", "key:mix", "chip:mix", "key:fdbk", "chip:fdbk"], anchor: ["key:fdbk", "bezel:fdbk", "bezel:time", "bezel:mix", "glass:out"], noticeAnchor: ["bezel:fdbk", "glass:out", "well:designedResponse"],
         keep: [{ rule: { param: "time", min: 498 }, hint: "TIME needs to read 500 ms again: tap TIME and slide it to the top." }, { rule: { param: "mix", eq: 0.5 }, hint: "MIX needs to read 50% again: tap MIX and pick 50%." }], done: { all: [{ param: "time", min: 498, show: 500 }, { param: "mix", eq: 0.5 }, { seq: [{ param: "fdbk", eq: 0.25 }, { param: "fdbk", eq: 0.75 }] }] } },
       { do: "Slide TIME to 250 ms, set FDBK to 75% and MIX to 100% WET, then open COLOR and turn PING-PONG on.", notice: "OUT splits into an L lane over an R lane: odd repeats go left, even repeats go right. In headphones the echoes bounce left, right, left.", why: "Ping-pong moves the repeats across the stereo image without changing their timing. 100% WET takes out the centered dry click, and at 250 ms every echo that lands at the same moment is on the same side, so the bounce is easy to hear.",
-        id: "delay.pingpong", tapTargets: ["lane:time", "key:fdbk", "chip:fdbk", "key:mix", "chip:mix", "key:color", "chip:pingpong"], anchor: ["lane:time", "bezel:time", "key:fdbk", "bezel:fdbk", "key:mix", "bezel:mix", "key:color", "chip:pingpong", "glass:out"], noticeAnchor: "glass:out", done: { all: [{ param: "time", near: 250 }, { param: "fdbk", eq: 0.75 }, { param: "mix", eq: 1 }, { param: "pingpong", eq: 1 }] } },
+        id: "delay.pingpong", requires: [DELAY_NEEDS.click, DELAY_NEEDS.pingpongOn], tapTargets: ["lane:time", "key:fdbk", "chip:fdbk", "key:mix", "chip:mix", "key:color", "chip:pingpong"], anchor: ["lane:time", "bezel:time", "key:fdbk", "bezel:fdbk", "key:mix", "bezel:mix", "key:color", "chip:pingpong", "glass:out"], noticeAnchor: "glass:out", done: { all: [{ param: "time", near: 250 }, { param: "fdbk", eq: 0.75 }, { param: "mix", eq: 1 }, { param: "pingpong", eq: 1 }] } },
       { do: "In COLOR, switch REPEAT DAMPING to DARK 2k.", notice: "The COLOR key now shows 2k, and later repeats turn slightly duller. It is easiest to hear on PINK NOISE; the caption under DESIGNED RESPONSE says so too.", why: "Real echoes lose their highs as they travel, so darker repeats seem farther back.", needsSound: true,
-        id: "delay.damping", tapTargets: ["key:color", "chip:repeatdamping"], anchor: ["key:color", "chip:repeatdamping", "glass:out"], noticeAnchor: ["key:color", "glass:out", "well:responseCaption"], done: { param: "repeatdamping", eq: 2000 } },
+        id: "delay.damping", requires: [], tapTargets: ["key:color", "chip:repeatdamping"], anchor: ["key:color", "chip:repeatdamping", "glass:out"], noticeAnchor: ["key:color", "glass:out", "well:responseCaption"], done: { param: "repeatdamping", eq: 2000 } },
     ],
   },
 

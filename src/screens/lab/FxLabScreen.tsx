@@ -1028,7 +1028,9 @@ export function FxLabScreen({ config }: { config: FxLabConfig }) {
   // "Show me" moves them with (H10) — the lab's own setParam / pickSource. ▶
   // has no setter: the student plays it themselves.
   const walkDef = fxWalkFor(config.labId);
-  const walkRaw: Record<string, number | string | boolean> = { playing: running, source: sourceKeyForGen(sources[sourceIdx].gen) };
+  // `tempo`: the lab's CLICK tempo (a NOTICE that says "each echo lands on the
+  // next click" needs it at the lab's own; walkthrough/requires.ts).
+  const walkRaw: Record<string, number | string | boolean> = { playing: running, source: sourceKeyForGen(sources[sourceIdx].gen), tempo: labClickBpm ?? 0 };
   for (const p of config.params) walkRaw[fxWalkName(p)] = values[p.paramId];
   const walkState = useWalkState(walkRaw);
   const setParamRef = useRef(setParam);

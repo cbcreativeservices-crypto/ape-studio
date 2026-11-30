@@ -87,6 +87,16 @@ export type DoneRule =
   | { tray: string }
   | { event: string };
 
+/**
+ * What a NOTICE (or a Tour line) depends on being so on screen (owner
+ * 2026-11-29: "it says each gray click — but there isn't any shown"). While
+ * `rule` does not hold, the card shows `restore` instead of the NOTICE — the
+ * plain words that bring it back — and `tap` (tapTargets.ts) light and pulse.
+ * Once it holds again the NOTICE shows. Free experimenting never makes the
+ * guide say something the screen does not show.
+ */
+export type Requirement = { rule: DoneRule; restore: string; tap?: AnchorId[] };
+
 /** The walkthrough fields a guided step may carry (guidedLessons/types.ts
  *  GuidedStep). All optional and additive: the LEARN tab ignores them. */
 export type StepWiring = {
@@ -110,6 +120,10 @@ export type StepWiring = {
    *  its words name them. Each pulses in turn until it is done. Required (a
    *  ratchet) wherever the DO uses one of those words. */
   tapTargets?: AnchorId[];
+  /** What its NOTICE assumes is on screen (Requirement). An empty list =
+   *  checked, assumes nothing. A ratchet makes every NOTICE that names a
+   *  click, an echo, a lane or a stem declare it. */
+  requires?: Requirement[];
 };
 
 /** One Tour card: the element it explains, a heading and one line (≤ 120
@@ -122,6 +136,9 @@ export type TourCard = {
   introduces?: AnchorId[];
   /** The controls its line tells the student to tap / slide (tapTargets.ts). */
   tapTargets?: AnchorId[];
+  /** What its line assumes is on screen (Requirement): while unmet, the
+   *  card says what is showing instead and how to bring it back. */
+  requires?: Requirement[];
 };
 
 /** A box inside the display drawing, as shares (0–1) of the glass's width and
