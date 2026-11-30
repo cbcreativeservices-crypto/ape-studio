@@ -38,7 +38,7 @@ The rule "every control gets its own callout" was applied literally. The code sa
 ## D. Words
 
 13. **Spell out every instruction:** what to tap, what opens, what to pick (the exact on-screen labels), then what changes and where to look.
-14. **An instruction is never cut off or hidden behind ▾ MORE.** Only the WHY can fold.
+14. **An instruction is never cut off or folded.** Only the rest of the NOTICE and the WHY can fold, and they open with ▾ READ MORE (rule 32).
 15. **The text is always true for what's on screen.** No "already at 500 ms" unless it is. If a setting the step relies on was changed, the card asks to put it back, in order, with the control pulsing. *(test)*
 16. **One control, one card. Never the same action twice in a row.** A key and its own slider are one control. *(test)*
 17. **House copy rules apply:** plain words, American spelling, knowledge not skills, never "N of total".
@@ -67,3 +67,4 @@ The rule "every control gets its own callout" was applied literally. The code sa
 29. **Ask for preconditions before the task.** When a step starts, anything its NOTICE needs (CLICK as the source, PING-PONG off, the 120 BPM tempo) that is not already so leads the instruction as a "First, …" line, and that control pulses first. The step does not count until it holds, so finishing the task always shows the real NOTICE. The "set it back" line on the NOTICE stays only as a fallback for a change made afterwards. *(test)*
 30. **The next task waits for a beat or a tap.** After DONE, the card shows only the done line, NOTICE and WHY. The NEXT TASK block appears about 3 s later (this replaces the 2 s in rule 19), or at once when the student taps "NEXT TASK ›" at the card's foot. Its controls light only once it appears. *(test)*
 31. **Never show a fix-it line that's already satisfied.** No "if it does not, …" lines. A value the task needs is asked for only while it is wrong ("First, FDBK needs to read under 75%: …"); otherwise the card starts with the real action ("Drag the TIME slider all the way up, to 500 ms."). *(test)*
+32. **READ MORE opens the card.** When the NOTICE and WHY don't fit, the card shows a ▾ READ MORE button. Tapping it grows the card to show every word; it may cover the display and readouts while open (the student is reading), never a control, the dock or the slider. ▴ SHOW LESS, or the next card, puts it back. Never a tiny scroll window to work through. *(test)*

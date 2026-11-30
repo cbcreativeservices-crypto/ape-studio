@@ -964,7 +964,8 @@ describe('14. the card never covers what it points at (owner 2026-11-29: "time b
     assert.deepEqual(k.may.map((r) => r.y), [40]);
     const host = code('src/features/lab/walkthrough/WalkthroughHost.tsx');
     assert.match(host, /const blocks = \[rel\(dockM\), rel\(laneM\)\]/, 'the host measures the dock and the lane every time');
-    assert.match(host, /hard: keepOut\.hard,\s*soft: keepOut\.soft,\s*may: keepOut\.may,/);
+    // READ MORE (rule 32): while the student has opened the card, only the controls stay clear.
+    assert.match(host, /hard: keepOut\.hard,\s*soft: expanded \? \[\] : keepOut\.soft,\s*may: expanded \? \[\] : keepOut\.may,/);
   });
 });
 
@@ -1441,5 +1442,42 @@ describe('21. the change in view, then the next task (owner 2026-11-29: "when I 
     assert.match(book, /29\. \*\*Ask for preconditions before the task\.\*\*/);
     assert.match(book, /30\. \*\*The next task waits for a beat or a tap\.\*\*/);
     assert.match(book, /31\. \*\*Never show a fix-it line that's already satisfied\.\*\*/);
+  });
+});
+
+// Owner 2026-11-29: "the text ▾ MORE area is really difficult to scroll and
+// read. Can we expand the container to make the area larger when needed?"
+// Rulebook rule 32: folded words open with a READ MORE button that grows the
+// card; the student never has to work a tiny scroll window.
+describe('READ MORE opens the card to its full size (rule 32)', () => {
+  const host = code('src/features/lab/walkthrough/WalkthroughHost.tsx');
+  it('READ MORE is a real button that toggles the card open, with SHOW LESS', () => {
+    assert.match(read('src/features/lab/walkthrough/WalkthroughHost.tsx'), /more: '▾ READ MORE',\n\s*less: '▴ SHOW LESS',/);
+    assert.match(host, /<Pressable\s+onPress=\{onToggleMore\}[\s\S]{0,200}accessibilityRole="button"/);
+    assert.match(host, /onToggleMore=\{\(\) => setExpanded\(\(e\) => !e\)\}/);
+    assert.match(host, /moreBtn: \{[^}]*minHeight: 32/);
+    // Latched per card: the button's own room changes the fit, so it would blink.
+    assert.match(host, /if \(overflows\) setFolded\(true\);/);
+    assert.match(host, /const moreBtn = hasScroll && onToggleMore != null && \(expanded \|\| overflows \|\| folded\);/);
+  });
+  it('open, the card keeps clear of the controls only, and closes on every new card', () => {
+    assert.match(host, /soft: expanded \? \[\] : keepOut\.soft,/);
+    assert.match(host, /readouts: expanded \? \[\] : keepOut\.readouts,/);
+    assert.match(host, /may: expanded \? \[\] : keepOut\.may,/);
+    assert.match(host, /hard: keepOut\.hard,/);
+    assert.match(host, /rolling: rolling && !expanded,/);
+    assert.match(host, /useEffect\(\(\) => \{\s*setExpanded\(false\);\s*\}, \[viewKey\]\);/);
+  });
+  it('with only the controls kept clear, the whole card fits over the display', async () => {
+    const Lo = await import('../src/features/lab/walkthrough/layout.ts');
+    const dock = { x: 0, y: 560, w: 375, h: 107 };
+    const display = { x: 10, y: 120, w: 355, h: 200 };
+    const shut = Lo.placeCard({ W: 375, H: 667, topLimit: 96, bottomLimit: 667, hard: [dock], soft: [display], cardH: 380, minH: 180 });
+    const open = Lo.placeCard({ W: 375, H: 667, topLimit: 96, bottomLimit: 667, hard: [dock], soft: [], cardH: 380, minH: 180 });
+    assert.ok(shut.maxHeight < 380, 'folded: beside the display, too short for all of it');
+    assert.ok(open.maxHeight >= 380, 'opened: room for every word');
+  });
+  it('the rulebook in the repo carries rule 32', () => {
+    assert.match(read('docs/walkthrough/CALLOUT_RULEBOOK.md'), /32\. \*\*READ MORE opens the card\.\*\*/);
   });
 });

@@ -111,8 +111,11 @@ export const WALK_TEXT = {
   skipTitle: 'Skip the guide?',
   skipYes: 'SKIP GUIDE',
   skipNo: 'KEEP GOING',
-  /** More of the NOTICE / WHY below the fold of a small card. */
-  more: '▾ MORE',
+  /** More of the NOTICE / WHY than the card has room for (owner 2026-11-29:
+   *  "really difficult to scroll and read"): a button that OPENS the card to
+   *  its full size, never a tiny scroll window; SHOW LESS puts it back. */
+  more: '▾ READ MORE',
+  less: '▴ SHOW LESS',
 } as const;
 
 /** The step label: its number, never "N of total" (owner rule). `done`:
@@ -783,6 +786,18 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
   const [cardH, setCardH] = useState(0);
   /** The card's part that never scrolls (the instruction, the NOTICE): placement gives it at least this. */
   const [cardFixedH, setCardFixedH] = useState(0);
+  /**
+   * READ MORE (owner 2026-11-29: the folded NOTICE / WHY was "really difficult
+   * to scroll and read"): the student opens the card to its full size. While
+   * open it may cover the display and readouts (they are reading, not
+   * watching), never a control, a tap target, the dock or the slider lane.
+   * It closes on SHOW LESS and on every new card.
+   */
+  const [expanded, setExpanded] = useState(false);
+  const viewKey = view ? `${view.kind}:${at}:${(view.kind === 'do' || view.kind === 'free') && view.notice ? view.notice.n : ''}` : '';
+  useEffect(() => {
+    setExpanded(false);
+  }, [viewKey]);
 
   const runnerNow = runnerRef.current;
   const menuNode = menu ? (
@@ -859,7 +874,8 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
         blocks: L.blocks,
         watch: readOnly ? [] : L.watch,
         avoid: L.avoid,
-        rolling,
+        // READ MORE open: the NOTICE's display spots may be covered while reading.
+        rolling: rolling && !expanded,
         noticeKeys,
       })
     : null;
@@ -871,14 +887,15 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
           topLimit: L.tabsBottom,
           bottomLimit: L.H - insets.bottom,
           hard: keepOut.hard,
-          soft: keepOut.soft,
-          may: keepOut.may,
-          readouts: keepOut.readouts,
+          // READ MORE open: only the controls are kept clear (the student is reading).
+          soft: expanded ? [] : keepOut.soft,
+          may: expanded ? [] : keepOut.may,
+          readouts: expanded ? [] : keepOut.readouts,
           primary: readOnly ? null : (placeLit[0]?.rect ?? null),
           cardH,
           minH: cardFixedH,
           compactH: view.kind === 'do' ? compactHeight(view.step.do) : undefined,
-          compactOk,
+          compactOk: compactOk && !expanded,
         })
       : null;
 
@@ -969,6 +986,8 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
       onSkip={skip}
       onDone={() => end('done')}
       maxHeight={slot?.maxHeight}
+      expanded={expanded}
+      onToggleMore={() => setExpanded((e) => !e)}
       onHeight={(h, f) => {
         setCardH(h);
         setCardFixedH(f);
@@ -1269,7 +1288,12 @@ function WalkCard({
   onRevealNext,
   doneGreen = false,
   allDone: allDoneProp = false,
+  expanded = false,
+  onToggleMore,
 }: {
+  /** READ MORE: the card opened to its full size by the student. */
+  expanded?: boolean;
+  onToggleMore?: () => void;
   /** Free play reached with the last task done (segue.ts): "✓ ALL TASKS DONE". */
   allDone?: boolean;
   /** DONE (segue.ts): the green border — a brief flash, or steady with motion off. */
@@ -1368,8 +1392,19 @@ function WalkCard({
   useEffect(() => {
     if (overflows) scrollRef.current?.flashScrollIndicators?.();
   }, [overflows, view.at, view.kind]);
-  /** Words still below the fold: a small "▾ MORE" says so. */
-  const moreBelow = hasScroll && overflows && scrollY + viewH < contentH - 4;
+  /** Words that do not fit: a READ MORE button opens the card (never a
+   *  scroll the student has to work); SHOW LESS while it is open. */
+  void scrollY;
+  // LATCHED for the card: the button's own room changes the fit, so it would
+  // blink on and off; once words were folded it stays until the next card.
+  const [folded, setFolded] = useState(false);
+  useEffect(() => {
+    setFolded(false);
+  }, [view.at, view.kind]);
+  useEffect(() => {
+    if (overflows) setFolded(true);
+  }, [overflows]);
+  const moreBtn = hasScroll && onToggleMore != null && (expanded || overflows || folded);
   if (compact && view.kind === 'do') {
     return (
       <View
@@ -1498,10 +1533,16 @@ function WalkCard({
       ) : null}
       {/* BOTTOM (fixed): ▾ MORE, the next task's DO, hints, buttons. */}
       <View style={styles.group} onLayout={(e) => setBotH(e.nativeEvent.layout.height)}>
-      {moreBelow ? (
-        <Text style={styles.more} accessibilityElementsHidden importantForAccessibility="no">
-          {WALK_TEXT.more}
-        </Text>
+      {moreBtn ? (
+        <Pressable
+          onPress={onToggleMore}
+          hitSlop={8}
+          style={styles.moreBtn}
+          accessibilityRole="button"
+          accessibilityLabel={expanded ? 'Show less' : 'Read more'}
+        >
+          <Text style={styles.more}>{expanded ? WALK_TEXT.less : WALK_TEXT.more}</Text>
+        </Pressable>
       ) : null}
       {/* The DO line stays OUTSIDE the scroll: always in view. */}
         {view.kind === 'do' ? (
@@ -1636,7 +1677,9 @@ const styles = StyleSheet.create({
   bodyScroll: { flexGrow: 0, flexShrink: 1 },
   body: { gap: 6 },
   part: { gap: 2 },
-  more: { alignSelf: 'flex-end', marginTop: -4, fontFamily: fonts.oswaldSemiBold, fontSize: 10.5, letterSpacing: 1, color: colors.amber },
+  // READ MORE: a real button (≥ 32 pt tall to tap), not a hint.
+  moreBtn: { alignSelf: 'flex-end', minHeight: 32, justifyContent: 'center', paddingHorizontal: 12, borderRadius: 8, borderWidth: 1, borderColor: 'rgba(255,198,77,.55)' },
+  more: { fontFamily: fonts.oswaldSemiBold, fontSize: 12, letterSpacing: 1, color: colors.amber },
   // HANDOFF: the next task in its own block, under a clear divider.
   nextDo: { borderTopWidth: 1.5, borderTopColor: 'rgba(255,198,77,.35)', paddingTop: 8, marginTop: 2 },
   nextWaiting: { opacity: 0 },
