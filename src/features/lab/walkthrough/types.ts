@@ -123,6 +123,10 @@ export type StepWiring = {
    *  hints lead, in order, then the rest of the DO (owner 2026-11-29: no
    *  card text asserts a value the screen contradicts). */
   given?: string;
+  /** The DO as the WALK says it, when the LEARN tab's words carry a fix-it
+   *  clause the walk asks for only when needed (a `keep`): owner 2026-11-29,
+   *  "never show a fix-it line whose condition is already met". */
+  walkDo?: string;
   /** TAP TARGETS (owner 2026-11-29, tapTargets.ts): the controls the DO tells
    *  the student to tap / press / open / pick / switch / slide, in the order
    *  its words name them. Each pulses in turn until it is done. Required (a

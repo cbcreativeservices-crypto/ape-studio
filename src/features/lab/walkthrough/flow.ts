@@ -15,7 +15,7 @@
  * scripted values.
  */
 import { createDoneCheck, type DoneCheck } from './evaluate';
-import type { TourCard, Walk, WalkState, WalkStep } from './types';
+import type { DoneRule, TourCard, Walk, WalkState, WalkStep } from './types';
 
 export type WalkItem =
   | { kind: 'intro' }
@@ -47,8 +47,14 @@ export type WalkView =
 export type WalkRunner = {
   readonly items: readonly WalkItem[];
   view: () => WalkView;
-  /** The page reported a change. Returns true when it finished a DO. */
+  /** The page reported a change. Returns true when it finished a DO. With
+   *  `deferDone`, the card does not change yet: the DO is PENDING until
+   *  `finish()` (the host gives the student a beat to see the change land). */
   setState: (s: WalkState) => boolean;
+  /** A DO finished but its card not yet changed (deferDone). */
+  pending: () => boolean;
+  /** Change the card for the pending DO. True when one was pending. */
+  finish: () => boolean;
   /** NEXT: a Tour card, a NEEDS SOUND notice, or the DO fallback (counts as done). */
   next: () => void;
   /** ‹ BACK on a Tour card. */
@@ -64,7 +70,18 @@ export type WalkRunner = {
   dropNotice: () => boolean;
 };
 
-export function createWalkRunner(walk: Walk, initial: WalkState, startAt = 0): WalkRunner {
+/**
+ * A step counts as done only when its DO is met AND what its NOTICE needs is
+ * on screen (owner 2026-11-29: "ask for preconditions before the task"): the
+ * card asks for those first, so the student always gets the real NOTICE.
+ */
+export function stepRule(step: WalkStep): DoneRule | undefined {
+  if (!step.done) return undefined;
+  const req = (step.requires ?? []).map((r) => r.rule);
+  return req.length ? { all: [step.done, ...req] } : step.done;
+}
+
+export function createWalkRunner(walk: Walk, initial: WalkState, startAt = 0, opts?: { deferDone?: boolean }): WalkRunner {
   const items = walkItems(walk);
   let state = initial;
   let at = Math.max(0, Math.min(items.length - 1, startAt));
@@ -73,11 +90,14 @@ export function createWalkRunner(walk: Walk, initial: WalkState, startAt = 0): W
   /** The NOTICE showing belongs to a step really done (not passed with NEXT). */
   let noticeDone = true;
   let check: DoneCheck | null = null;
+  let pending = false;
 
   const arm = () => {
     const it = items[at];
-    check = it.kind === 'step' && it.step.done ? createDoneCheck(it.step.done) : null;
+    const rule = it.kind === 'step' ? stepRule(it.step) : undefined;
+    check = rule ? createDoneCheck(rule) : null;
     check?.prime(state);
+    pending = false;
   };
   arm();
 
@@ -118,12 +138,20 @@ export function createWalkRunner(walk: Walk, initial: WalkState, startAt = 0): W
     view,
     setState: (s) => {
       state = s;
-      if (!check || listening) return false;
+      if (!check || listening || pending) return false;
       if (check.update(s)) {
-        done();
+        if (opts?.deferDone) pending = true;
+        else done();
         return true;
       }
       return false;
+    },
+    pending: () => pending,
+    finish: () => {
+      if (!pending) return false;
+      pending = false;
+      done();
+      return true;
     },
     next: () => {
       const it = items[at];

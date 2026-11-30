@@ -137,7 +137,9 @@ describe('1. the done-rule checker', () => {
 
 /** A scripted student: the Delay state as FxLabScreen reports it. */
 function delayState(over: Partial<S> = {}): S {
-  return { time: 250, fdbk: 0, mix: 0.5, pingpong: 0, repeatdamping: 6000, playing: false, source: 'click', ...over };
+  // `tempo`: the CLICK's tempo, as the page reports it (FxLabScreen walkRaw).
+  // A step counts only with its NOTICE's preconditions met (flow.ts stepRule).
+  return { time: 250, fdbk: 0, mix: 0.5, pingpong: 0, repeatdamping: 6000, playing: false, source: 'click', tempo: 120, ...over };
 }
 
 describe('2. the walk sequence — the Delay pilot, scripted', () => {

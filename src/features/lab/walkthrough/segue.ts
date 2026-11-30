@@ -9,18 +9,31 @@
  *                "Done." and that line;
  *   2. LEARN   — NOTICE and WHY, labeled;
  *   3. HANDOFF — a divider, an amber "NEXT TASK · STEP n" and the next DO.
- *                Its controls light and pulse only after the student has had
- *                a moment with the NOTICE (NEXT_TASK_LIGHT_MS), or at once
- *                when they touch one of them. The card itself never moves for
- *                it: placement always keeps clear of the next task's controls.
+ *                The block shows only after the student has had a moment
+ *                with the NOTICE (NEXT_TASK_LIGHT_MS), or at once when they
+ *                tap "NEXT TASK ›" at the card's foot (owner 2026-11-29: "NEXT
+ *                TASK appears too soon"); its controls light and pulse only
+ *                once it shows. Its room is kept while it waits, so the card
+ *                never grows or moves for it.
  * Never "N of total". Free play: "✓ ALL TASKS DONE", then FREE PLAY.
+ *
+ * THE BEAT (owner 2026-11-29: "when I dragged the slider down to 80 it
+ * instantly jumped away … I didn't get to see my change or any
+ * acknowledgment"): a DO is judged when the finger LIFTS (never mid-drag), and
+ * once it is done the card waits DONE_BEAT_MS before it changes. Meanwhile the
+ * control's readout and display part stay lit, and the readout gets a green ✓
+ * (motion on; with motion off there is no flash, but the beat is kept). A tap
+ * on a key gets the same beat. `createDoneGate` is that timing, pure.
  *
  * Pure, no React: the tests import it.
  */
-import type { WalkStep } from './types';
+import type { WalkRunner } from './flow';
+import type { WalkState, WalkStep } from './types';
 
-/** How long the NOTICE has the student's eye before the next task lights. */
-export const NEXT_TASK_LIGHT_MS = 2000;
+/** How long the NOTICE has the student's eye before the next task shows. */
+export const NEXT_TASK_LIGHT_MS = 3000;
+/** How long a finished DO stays on screen, the change in view, before the card changes. */
+export const DONE_BEAT_MS = 1000;
 /** The green border flash on a finished task (motion on). */
 export const DONE_FLASH_MS = 900;
 /** A doneLine's budget. */
@@ -45,6 +58,51 @@ export function nextTaskLabel(n: number): string {
  */
 export function nextTaskLit(i: { flipAt: number; now: number; touchedNext: boolean }): boolean {
   return i.flipAt <= 0 || i.touchedNext || i.now - i.flipAt >= NEXT_TASK_LIGHT_MS;
+}
+
+/**
+ * WHEN A DO COUNTS, AND WHEN THE CARD CHANGES (the beat, above). Feed it every
+ * change with whether a finger is on a slider; it never judges mid-drag, and
+ * a change that finishes the DO starts the beat (the runner, made with
+ * `deferDone`, holds the card). `tick` changes the card once the beat is over.
+ */
+export type DoneGate = {
+  /** 'held' = a finger is down (not judged); 'done' = the DO just finished
+   *  and the beat starts; 'beat' = inside the beat; 'none' = nothing. */
+  change: (s: WalkState, dragging: boolean, now: number) => 'none' | 'held' | 'done' | 'beat';
+  /** When the beat ends, or null when none is running. */
+  due: () => number | null;
+  /** True when it changed the card (the beat was over). */
+  tick: (now: number) => boolean;
+  /** The step changed some other way (NEXT, skip, back, a jump): no beat. */
+  reset: () => void;
+};
+
+export function createDoneGate(runner: () => Pick<WalkRunner, 'setState' | 'pending' | 'finish'> | null, beatMs = DONE_BEAT_MS): DoneGate {
+  let due: number | null = null;
+  return {
+    change: (s, dragging, now) => {
+      const r = runner();
+      if (!r) return 'none';
+      if (due != null) {
+        r.setState(s);
+        return 'beat';
+      }
+      if (dragging) return 'held';
+      if (!r.setState(s)) return 'none';
+      due = now + beatMs;
+      return 'done';
+    },
+    due: () => due,
+    tick: (now) => {
+      if (due == null || now < due) return false;
+      due = null;
+      return runner()?.finish() ?? false;
+    },
+    reset: () => {
+      due = null;
+    },
+  };
 }
 
 /** What the screen reader says when a task is done. */

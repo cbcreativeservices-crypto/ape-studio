@@ -57,7 +57,7 @@ import { controlName, paramControl, touchSpots, watchSpots, TOUCH_HOLD_MS } from
 import { pulseTargets, tapTargetDone, usedName, viewTapTargets, type TapContext } from './tapTargets';
 import { focusKeys, list, resolveAnchor, viewAnchors, type Resolved } from './spots';
 import { noticeStepOf, stepDoNow, unmetRequires, viewRestore } from './requires';
-import { DONE_FLASH_MS, doneAnnouncement, NEXT_TASK_LIGHT_MS, nextTaskLabel, nextTaskLit, SEGUE_TEXT } from './segue';
+import { createDoneGate, DONE_FLASH_MS, doneAnnouncement, NEXT_TASK_LIGHT_MS, nextTaskLabel, nextTaskLit, SEGUE_TEXT, type DoneGate } from './segue';
 import * as Haptics from 'expo-haptics';
 import { hapticsEnabled } from '../../settings/store';
 import { ATTENTION_PULSE_MS, usePulseStyle } from '../attentionPulse';
@@ -214,8 +214,12 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
   const [handoffAt] = useState(() => takeWalkHandoff(walk.id, session));
   if (!handoffDone.current) {
     handoffDone.current = true;
-    if (handoffAt != null) runnerRef.current = createWalkRunner(walk, state, handoffAt);
+    if (handoffAt != null) runnerRef.current = createWalkRunner(walk, state, handoffAt, { deferDone: true });
   }
+  // THE BEAT (segue.ts): a DO is judged on finger lift, and the card waits a
+  // moment before it changes.
+  const gateRef = useRef<DoneGate | null>(null);
+  if (!gateRef.current) gateRef.current = createDoneGate(() => runnerRef.current);
   const [tick, setTick] = useState(0);
   const bump = useCallback(() => setTick((t) => t + 1), []);
   const [running, setRunning] = useState(handoffAt != null);
@@ -246,7 +250,8 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
 
   const start = useCallback(
     (at: number, carried: CarriedLabTerm | null, resumed: boolean) => {
-      runnerRef.current = createWalkRunner(walk, stateRef.current, at);
+      runnerRef.current = createWalkRunner(walk, stateRef.current, at, { deferDone: true });
+      gateRef.current?.reset();
       resumedRef.current = resumed;
       setTerm(carried);
       setMenu(null);
@@ -395,6 +400,24 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
   /** The NOTICE on the card is replaced by its restore line (requires.ts). */
   const noticeHeldRef = useRef(false);
   const [doneFlash, setDoneFlash] = useState(0);
+  /** Inside the beat: the readouts that get the green ✓ (bezel anchors). */
+  const [beat, setBeat] = useState<readonly string[] | null>(null);
+  const beatTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const endBeat = useCallback(() => {
+    beatTimer.current = null;
+    setBeat(null);
+    if (gateRef.current?.tick(Date.now())) {
+      flipAtRef.current = Date.now();
+      setDoneFlash((n) => n + 1);
+      bump();
+    }
+  }, [bump]);
+  useEffect(
+    () => () => {
+      if (beatTimer.current) clearTimeout(beatTimer.current);
+    },
+    [],
+  );
   useEffect(() => {
     // A value changed (a tray pick, a toggle, a drag, Show me): light its control.
     const before = prevStateRef.current;
@@ -408,15 +431,23 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
       }
     }
     const r = runnerRef.current;
-    if (!r) return;
+    const g = gateRef.current;
+    if (!r || !g) return;
     poke();
-    if (r.setState(state)) {
-      flipAtRef.current = Date.now();
-      setDoneFlash((n) => n + 1);
-      // DONE (segue.ts): a haptic tick where haptics are on (never on the web).
+    // Judged only once the finger is off the slider (never mid-drag).
+    const was = r.view();
+    const res = g.change(state, draggingRef.current, Date.now());
+    if (res === 'done') {
+      // THE BEAT: the change stays in view, lit, its readout with a green ✓;
+      // a haptic tick where haptics are on (never on the web). Then the card changes.
+      const params = was.kind === 'do' && was.step.done ? ruleParams(was.step.done) : [];
+      const names = [...new Set(params.map((p) => paramControl(walk, p)))];
+      lightTouch(names);
+      setBeat(names.map((n) => `bezel:${n}`));
       if (Platform.OS !== 'web' && hapticsEnabled()) void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
-      bump();
-    } else if (!noticeHeldRef.current && Date.now() - flipAtRef.current >= NOTICE_KEEP_CHANGE_MS && r.dropNotice()) {
+      if (beatTimer.current) clearTimeout(beatTimer.current);
+      beatTimer.current = setTimeout(endBeat, Math.max(0, (g.due() ?? Date.now()) - Date.now()));
+    } else if (res === 'none' && !noticeHeldRef.current && Date.now() - flipAtRef.current >= NOTICE_KEEP_CHANGE_MS && r.dropNotice()) {
       bump();
     }
     // NOTICE PRECONDITIONS (requires.ts): while the NOTICE waits for its
@@ -427,10 +458,16 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
     const held = ns ? unmetRequires(ns.requires, state).length > 0 : false;
     if (held || noticeHeldRef.current) flipAtRef.current = Date.now();
     noticeHeldRef.current = held;
-  }, [state, poke, bump, lightTouch, noteUsed, walk]);
+    // `dragging`: the finger lifting is a change to judge.
+  }, [state, dragging, poke, bump, lightTouch, noteUsed, walk, endBeat]);
 
   // H9: idle on a DO step → "Skip this step ›" (+ "Show me").
   useEffect(() => {
+    // The step changed (the beat's end, NEXT, skip, back, a jump): no beat left.
+    gateRef.current?.reset();
+    if (beatTimer.current) clearTimeout(beatTimer.current);
+    beatTimer.current = null;
+    setBeat(null);
     setIdle(false);
     lastActRef.current = Date.now();
     setUsed(new Set());
@@ -522,13 +559,16 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
   // A NOTICE (or Tour line) waiting for its restore: the controls that bring
   // it back light and pulse first (requires.ts).
   const restore = view ? viewRestore(view, state) : null;
-  const restoreKey = restore ? restore.tap.join('|') : '';
+  // PRECONDITIONS (requires.ts stepDoNow): an unmet one leads the DO, and its
+  // controls light and pulse first.
+  const doNow = view?.kind === 'do' ? stepDoNow(view.step, state) : null;
+  const restoreKey = [...new Set([...(restore?.tap ?? []), ...(doNow?.tap ?? [])])].join('|');
   const anchors = useMemo(
     () => (view ? [...new Set([...viewAnchors(view), ...(restoreKey ? (restoreKey.split('|') as AnchorId[]) : [])])] : []),
     [view, restoreKey],
   );
   // What this card's words tell the student to tap, in order (tapTargets.ts).
-  const tapKey = view ? [...new Set([...(restore?.tap ?? []), ...viewTapTargets(walk, view)])].join('|') : '';
+  const tapKey = view ? [...new Set([...(restore?.tap ?? []), ...(doNow?.tap ?? []), ...viewTapTargets(walk, view)])].join('|') : '';
   const tapList = useMemo(() => (tapKey ? (tapKey.split('|') as AnchorId[]) : []), [tapKey]);
   const [turn, setTurn] = useState(0);
   // A value a step needs kept (its hint is showing): its control and readout
@@ -781,9 +821,7 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
           .find((n) => n !== lane && !laneSet(n))
       : undefined;
   const label = (n: string) => walk.labels?.[n] ?? n.toUpperCase();
-  // Values this step needs to stay put (its DO says they are already there).
-  // The DO as it may be said now: the keep hints lead it while broken (stepDoNow).
-  const doNow = view.kind === 'do' ? stepDoNow(view.step, state) : null;
+  // The DO as it may be said now (`doNow`, above): preconditions and keep hints lead it.
   const needsDisplay = anchors.some((a) => a === 'display' || a.startsWith('glass:'));
   const canShow = view.kind === 'do' && step?.done != null && ruleShowable(step.done, setters);
   const hints = [
@@ -851,7 +889,7 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
   const tapCtx: TapContext = {
     walk,
     rule: view.kind === 'do' ? view.step.done : undefined,
-    keep: [...(view.kind === 'do' ? (view.step.keep ?? []).map((k) => k.rule) : []), ...(restore?.rules ?? [])],
+    keep: [...(view.kind === 'do' ? (view.step.keep ?? []).map((k) => k.rule) : []), ...(restore?.rules ?? []), ...(doNow?.rules ?? [])],
     state,
     used,
     tray: trayOpen,
@@ -864,7 +902,7 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
     view.kind === 'do' && view.notice != null && !nextTaskLit({ flipAt: flipAtRef.current, now: Date.now(), touchedNext });
   const heldKeys = new Set<string>(
     nextHeld && view.kind === 'do'
-      ? list(view.step.anchor).filter((a) => !noticeKeys.has(a) && !(restore?.tap ?? []).includes(a))
+      ? [...list(view.step.anchor), ...(doNow?.tap ?? [])].filter((a) => !noticeKeys.has(a) && !(restore?.tap ?? []).includes(a))
       : [],
   );
   const litShown = L ? L.lit.filter((l) => l.touch || !heldKeys.has(l.key)) : [];
@@ -910,6 +948,8 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
       primaryLabel={view.kind === 'intro' && walk.walkIntro ? WALK_TEXT.startOnExplore : undefined}
       restore={restore}
       doNow={doNow}
+      nextHidden={nextHeld}
+      onRevealNext={() => setTouchedNext(true)}
       doneGreen={motionOk ? flashOn : true}
       allDone={view.kind === 'free' && (view.notice ? view.notice.done : listenDoneRef.current)}
       showNext={showNext}
@@ -954,6 +994,20 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
         {tapNow.map((t) => (
           <TapPulse key={t.key} rect={t.rect} lowLight={lowLight} />
         ))}
+        {/* THE BEAT: the changed readout's green ✓ (motion on; off = no flash, the beat stays). */}
+        {beat && motionOk && L
+          ? L.lit
+              .filter((l) => beat.includes(l.key))
+              .map((l) => (
+                <View
+                  key={`tick:${l.key}`}
+                  pointerEvents="none"
+                  style={[styles.tick, { left: l.rect.x, top: l.rect.y, width: l.rect.w, height: l.rect.h }]}
+                >
+                  <Text style={styles.tickMark}>✓</Text>
+                </View>
+              ))
+          : null}
         {slot ? (
           <View
             pointerEvents="box-none"
@@ -1211,6 +1265,8 @@ function WalkCard({
   compact = false,
   restore = null,
   doNow = null,
+  nextHidden = false,
+  onRevealNext,
   doneGreen = false,
   allDone: allDoneProp = false,
 }: {
@@ -1218,8 +1274,12 @@ function WalkCard({
   allDone?: boolean;
   /** DONE (segue.ts): the green border — a brief flash, or steady with motion off. */
   doneGreen?: boolean;
-  /** The DO as it may be said now (requires.ts stepDoNow): keep hints first. */
+  /** The DO as it may be said now (requires.ts stepDoNow): preconditions and keep hints first. */
   doNow?: { lead: string[]; text: string } | null;
+  /** The NEXT TASK block waits (segue.ts NEXT_TASK_LIGHT_MS): its room is
+   *  kept, hidden, with a "NEXT TASK ›" link that shows it at once. */
+  nextHidden?: boolean;
+  onRevealNext?: () => void;
   /** What the card says instead of the NOTICE (or under the Tour line) while
    *  the screen does not show what its words describe (requires.ts). */
   restore?: { where: 'notice' | 'tour'; lines: string[] } | null;
@@ -1446,13 +1506,31 @@ function WalkCard({
       {/* The DO line stays OUTSIDE the scroll: always in view. */}
         {view.kind === 'do' ? (
           <View style={[styles.part, view.notice ? styles.nextDo : null]}>
-            {view.notice ? <Text style={styles.label}>{nextTaskLabel(view.n)}</Text> : null}
-            {(doNow?.lead ?? []).map((l) => (
-              <Text key={l} style={styles.keepLead} accessibilityLiveRegion="polite">
-                {l}
-              </Text>
-            ))}
-            <Text style={styles.doText}>{doNow?.text ?? view.step.do}</Text>
+            {/* NEXT TASK waits for a beat or a tap (segue.ts): hidden, its room kept. */}
+            <View
+              style={[styles.part, view.notice && nextHidden ? styles.nextWaiting : null]}
+              accessibilityElementsHidden={view.notice != null && nextHidden}
+              importantForAccessibility={view.notice && nextHidden ? 'no-hide-descendants' : 'auto'}
+            >
+              {view.notice ? <Text style={styles.label}>{nextTaskLabel(view.n)}</Text> : null}
+              {(doNow?.lead ?? []).map((l) => (
+                <Text key={l} style={styles.keepLead} accessibilityLiveRegion="polite">
+                  {l}
+                </Text>
+              ))}
+              <Text style={styles.doText}>{doNow?.text ?? view.step.do}</Text>
+            </View>
+            {view.notice && nextHidden ? (
+              <Pressable
+                onPress={onRevealNext}
+                hitSlop={8}
+                style={styles.revealNext}
+                accessibilityRole="button"
+                accessibilityLabel="Show the next task"
+              >
+                <Text style={styles.revealNextText}>{SEGUE_TEXT.nextTaskButton}</Text>
+              </Pressable>
+            ) : null}
           </View>
         ) : null}
         {view.kind === 'free' ? (
@@ -1561,6 +1639,11 @@ const styles = StyleSheet.create({
   more: { alignSelf: 'flex-end', marginTop: -4, fontFamily: fonts.oswaldSemiBold, fontSize: 10.5, letterSpacing: 1, color: colors.amber },
   // HANDOFF: the next task in its own block, under a clear divider.
   nextDo: { borderTopWidth: 1.5, borderTopColor: 'rgba(255,198,77,.35)', paddingTop: 8, marginTop: 2 },
+  nextWaiting: { opacity: 0 },
+  revealNext: { position: 'absolute', left: 0, bottom: 0, minHeight: 34, justifyContent: 'center' },
+  revealNextText: { fontFamily: fonts.barlowSemiBold, fontSize: 14, color: colors.amber },
+  tick: { position: 'absolute', borderWidth: 2.5, borderColor: colors.green, borderRadius: 10 },
+  tickMark: { position: 'absolute', top: -11, right: -7, fontFamily: fonts.barlowSemiBold, fontSize: 16, lineHeight: 18, color: colors.green },
   // A value the step needs back: said first, in amber, before the DO.
   keepLead: { fontFamily: fonts.barlowSemiBold, fontSize: 13.5, lineHeight: 18, color: colors.amber },
   // DONE: green head, the line saying what was done, the green border.

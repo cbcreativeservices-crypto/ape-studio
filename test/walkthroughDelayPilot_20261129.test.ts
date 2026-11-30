@@ -122,7 +122,9 @@ describe('1. content (the Delay pilot)', () => {
     const src = LAB_LESSONS.delay.steps ?? [];
     assert.equal(walk.steps.length, 6);
     walk.steps.forEach((s: Walk['steps'][number], i: number) => {
-      assert.equal(s.do, src[i].do);
+      // The walk says `walkDo` where content.ts gives one (owner 2026-11-29:
+      // never a fix-it line whose condition is already met).
+      assert.equal(s.do, src[i].walkDo ?? src[i].do);
       assert.equal(s.notice, src[i].notice);
       assert.equal(s.why, src[i].why);
       assert.equal(s.id, src[i].id, 'the id is written in content.ts');
@@ -1036,8 +1038,9 @@ describe('15. the guide never says what the screen does not show (owner 2026-11-
     assert.match(host, /const restore = view \? viewRestore\(view, state\) : null;/, 'checked on every render: a change while the NOTICE is up swaps it');
     assert.match(host, /\{noticeOf && restore\?\.where === 'notice' \? \(/);
     assert.match(host, /if \(!noticeHeldRef\.current && Date\.now\(\) - flipAtRef\.current >= NOTICE_KEEP_USE_MS/);
-    assert.match(host, /const tapKey = view \? \[\.\.\.new Set\(\[\.\.\.\(restore\?\.tap \?\? \[\]\), \.\.\.viewTapTargets\(walk, view\)\]\)\]\.join\('\|'\) : '';/);
-    assert.match(host, /keep: \[\.\.\.\(view\.kind === 'do' \? \(view\.step\.keep \?\? \[\]\)\.map\(\(k\) => k\.rule\) : \[\]\), \.\.\.\(restore\?\.rules \?\? \[\]\)\],/);
+    // The restore's controls first, then a precondition's (section 21), then the card's own.
+    assert.match(host, /const tapKey = view \? \[\.\.\.new Set\(\[\.\.\.\(restore\?\.tap \?\? \[\]\), \.\.\.\(doNow\?\.tap \?\? \[\]\), \.\.\.viewTapTargets\(walk, view\)\]\)\]\.join\('\|'\) : '';/);
+    assert.match(host, /keep: \[\.\.\.\(view\.kind === 'do' \? \(view\.step\.keep \?\? \[\]\)\.map\(\(k\) => k\.rule\) : \[\]\), \.\.\.\(restore\?\.rules \?\? \[\]\), \.\.\.\(doNow\?\.rules \?\? \[\]\)\],/);
   });
   it('every restore control is a real anchor of the page', () => {
     const ok = validAnchors(walk);
@@ -1067,10 +1070,11 @@ describe('16. done, then the next task (owner 2026-11-29: "each task/assignment 
     assert.equal(SG.doneAnnouncement(walk.steps[1]), `Done. ${walk.steps[1].doneLine}`);
   });
   it('RATCHET (pure timing): the next task lights after the NOTICE has had its moment, or at once on a touch of its control', () => {
-    assert.equal(SG.NEXT_TASK_LIGHT_MS, 2000);
+    // 3 s since owner 2026-11-29 ("NEXT TASK appears too soon"; section 21).
+    assert.equal(SG.NEXT_TASK_LIGHT_MS, 3000);
     assert.equal(SG.nextTaskLit({ flipAt: 10_000, now: 10_500, touchedNext: false }), false, 'half a second in: the NOTICE has the eye');
-    assert.equal(SG.nextTaskLit({ flipAt: 10_000, now: 11_999, touchedNext: false }), false);
-    assert.equal(SG.nextTaskLit({ flipAt: 10_000, now: 12_000, touchedNext: false }), true, 'after 2 s: lit');
+    assert.equal(SG.nextTaskLit({ flipAt: 10_000, now: 12_999, touchedNext: false }), false);
+    assert.equal(SG.nextTaskLit({ flipAt: 10_000, now: 13_000, touchedNext: false }), true, 'after 3 s: lit');
     assert.equal(SG.nextTaskLit({ flipAt: 10_000, now: 10_100, touchedNext: true }), true, 'a touch on the next control: lit at once');
     assert.equal(SG.nextTaskLit({ flipAt: 0, now: 5, touchedNext: false }), true, 'nothing just done: lit');
   });
@@ -1117,7 +1121,8 @@ describe('17. every instruction says what to tap, what opens and what to pick (o
     [...t.replace(/\b\d+ (to|ms)\b[^.]*?ms/g, '').matchAll(/\d+% WET|\d+%|DARK 2k|TAPE 6k|OFF 20k|ON \(L↔︎?R\)|CLICK \d+|PINK NOISE|SINE \d+ Hz/g)].map((m) => m[0]);
   const texts = () => [
     ...walk.tour.map((c) => ({ id: `tour.${c.id}`, text: c.line, tray: ['fdbk', 'mix', 'color', 'src'].includes(c.id) })),
-    ...walk.steps.map((s) => ({ id: s.id, text: s.do, tray: (s.tapTargets ?? []).some((a) => a.startsWith('chip:')) })),
+    // A step's keep hints are part of its instruction: the walk shows them, leading the DO, while needed.
+    ...walk.steps.map((s) => ({ id: s.id, text: [...(s.keep ?? []).map((k) => k.hint), s.do].join(' '), tray: (s.tapTargets ?? []).some((a) => a.startsWith('chip:')) })),
   ];
 
   it('RATCHET: a card or DO that opens a row of settings says so, and says what to pick', () => {
@@ -1179,7 +1184,7 @@ describe('18. no card text asserts a value the screen contradicts (owner 2026-11
       if (!s.given) assert.doesNotMatch(s.do, /\balready\b/, `${s.id}: says a value is already there without a keep check`);
     }
     const host = code('src/features/lab/walkthrough/WalkthroughHost.tsx');
-    assert.match(host, /const doNow = view\.kind === 'do' \? stepDoNow\(view\.step, state\) : null;/);
+    assert.match(host, /const doNow = view\?\.kind === 'do' \? stepDoNow\(view\.step, state\) : null;/);
     assert.match(host, /\{\(doNow\?\.lead \?\? \[\]\)\.map\(\(l\) => \(/, 'the keep lines lead the DO');
     assert.doesNotMatch(host, /\.\.\.keepHints,/, 'no longer trailing the DO');
   });
@@ -1271,5 +1276,170 @@ describe('20. every abbreviation is explained the first time it appears (owner 2
   });
   it('rulebook rule 27 is in the repo copy', () => {
     assert.match(read('docs/walkthrough/CALLOUT_RULEBOOK.md'), /27\. \*\*Explain every abbreviation the first time it appears:\*\* FDBK \(FEEDBACK\)/);
+  });
+});
+
+describe('21. the change in view, then the next task (owner 2026-11-29: "when I dragged the slider down to 80 it instantly jumped away … I didn’t get to see my change or any acknowledgment")', async () => {
+  const SG = await import('../src/features/lab/walkthrough/segue.ts');
+  const RQ = await import('../src/features/lab/walkthrough/requires.ts');
+  const walk = DELAY_WALK;
+  const step = (id: string) => walk.steps.find((s) => s.id === id)!;
+  const tourLen = walk.tour.length + (walk.intro ? 1 : 0);
+  const OK = { playing: true, source: 'click', tempo: 120, time: 250, fdbk: 0.25, mix: 0.5, pingpong: 0, repeatdamping: 20000 };
+  type V = { kind: string; n?: number; notice?: { n: number } };
+  /** A runner on step 2 (slapback), as the host makes it. */
+  const atStep2 = (over: Partial<typeof OK> = {}) => {
+    let s = { ...OK, ...over };
+    const r = F.createWalkRunner(walk, s, tourLen + 1, { deferDone: true });
+    const g = SG.createDoneGate(() => r);
+    const view = () => r.view() as V;
+    const feed = (o: Partial<typeof OK>, dragging: boolean, now: number) => {
+      s = { ...s, ...o };
+      return g.change(s, dragging, now);
+    };
+    return { r, g, view, feed };
+  };
+
+  it('RATCHET (pure timing): a slider DO is judged on finger lift, never mid-drag; then a 1 s beat before the card changes', () => {
+    assert.equal(SG.DONE_BEAT_MS, 1000);
+    const { g, view, feed } = atStep2({ fdbk: 0 });
+    assert.equal(view().n, 2);
+    assert.equal(feed({ time: 150 }, true, 1000), 'held');
+    assert.equal(feed({ time: 80 }, true, 1100), 'held', 'the finger is still down at 80: not judged');
+    assert.equal(view().n, 2, 'the card does not change mid-drag');
+    assert.equal(feed({}, false, 1200), 'done', 'the finger lifts at 80: done, the beat starts');
+    assert.equal(g.due(), 2200);
+    assert.deepEqual([view().kind, view().n], ['do', 2], 'during the beat the card still shows step 2: the change in view');
+    assert.equal(feed({ time: 81 }, false, 1500), 'beat');
+    assert.equal(g.tick(2199), false);
+    assert.equal(view().n, 2);
+    assert.equal(g.tick(2200), true, 'one second after the lift the card changes');
+    assert.deepEqual([view().n, view().notice?.n], [3, 2], 'then DONE + the NOTICE of step 2, and step 3 next');
+    assert.equal(g.due(), null);
+  });
+  it('RATCHET (pure timing): a drag that passes the target but lifts elsewhere does not count', () => {
+    const { view, feed } = atStep2({ fdbk: 0 });
+    assert.equal(feed({ time: 80 }, true, 0), 'held');
+    assert.equal(feed({ time: 200 }, true, 50), 'held');
+    assert.equal(feed({}, false, 100), 'none');
+    assert.equal(view().n, 2);
+  });
+  it('RATCHET (pure timing): a tap on a choice key gets the same beat; NEXT / skip in the beat leaves no beat behind', () => {
+    const { r, g, view, feed } = atStep2({ time: 80, fdbk: 0.5 });
+    assert.equal(feed({ fdbk: 0 }, false, 0), 'done');
+    assert.equal(view().n, 2);
+    assert.equal(g.tick(999), false);
+    assert.equal(g.tick(1000), true);
+    assert.equal(view().n, 3);
+    // A beat cut short by the student tapping on: the runner moves, the gate forgets.
+    assert.equal(feed({ time: 500, fdbk: 0 }, false, 2000), 'done');
+    r.skipStep();
+    g.reset();
+    assert.equal(g.tick(5000), false, 'no beat left to finish');
+  });
+  it('RATCHET: a runner without deferDone still changes at once (the engine tests and other hosts)', () => {
+    const r = F.createWalkRunner(walk, { ...OK, fdbk: 0 }, tourLen + 1);
+    assert.equal(r.setState({ ...OK, fdbk: 0, time: 80 }), true);
+    assert.equal((r.view() as V).n, 3);
+    assert.equal(r.pending(), false);
+  });
+  it('wired: the host judges with the finger state, re-judges on lift, holds the beat, and the green ✓ rides motion', () => {
+    const host = code('src/features/lab/walkthrough/WalkthroughHost.tsx');
+    assert.equal((host.match(/createWalkRunner\([^)]*\{ deferDone: true \}\)/g) ?? []).length, 2, 'both runners defer');
+    assert.match(host, /const res = g\.change\(state, draggingRef\.current, Date\.now\(\)\);/);
+    assert.match(host, /\}, \[state, dragging, poke, bump, lightTouch, noteUsed, walk, endBeat\]\);/, 'the lift is a change to judge');
+    assert.match(host, /beatTimer\.current = setTimeout\(endBeat, Math\.max\(0, \(g\.due\(\) \?\? Date\.now\(\)\) - Date\.now\(\)\)\);/);
+    assert.match(host, /if \(gateRef\.current\?\.tick\(Date\.now\(\)\)\) \{\s*flipAtRef\.current = Date\.now\(\);\s*setDoneFlash/);
+    assert.match(host, /lightTouch\(names\);\s*setBeat\(names\.map\(\(n\) => `bezel:\$\{n\}`\)\);/, 'the readout and display part stay lit');
+    assert.match(host, /\{beat && motionOk && L\s*\? L\.lit/, 'the ✓ only with motion on; the beat itself always');
+    assert.match(host, /gateRef\.current\?\.reset\(\);\s*if \(beatTimer\.current\) clearTimeout\(beatTimer\.current\);/);
+  });
+
+  it('RATCHET: an unmet precondition leads the DO before completion (PING-PONG on before step 2)', () => {
+    const s2 = step('delay.slapback');
+    const on = RQ.stepDoNow(s2, { ...OK, pingpong: 1 });
+    assert.deepEqual(on.lead, ['First, turn PING-PONG off (in COLOR) to see the echoes on one lane.']);
+    assert.equal(on.text, s2.do);
+    assert.deepEqual(on.tap, ['key:color', 'chip:pingpong'], 'its controls pulse first');
+    assert.deepEqual(RQ.stepDoNow(s2, OK).lead, [], 'nothing to ask when it holds');
+    const { view, feed } = atStep2({ pingpong: 1 });
+    assert.equal(feed({ fdbk: 0, time: 80 }, false, 0), 'none', 'the task alone does not count while PING-PONG is on');
+    assert.equal(view().n, 2);
+    assert.equal(feed({ pingpong: 0 }, false, 100), 'done', 'once it is off, the step is done');
+  });
+  it('RATCHET: completing a step after its preconditions always shows the real NOTICE (no restore line)', () => {
+    const { g, r, feed } = atStep2({ pingpong: 1 });
+    feed({ fdbk: 0, time: 80 }, false, 0);
+    feed({ pingpong: 0 }, false, 10);
+    assert.equal(g.tick(2000), true);
+    assert.equal(RQ.viewRestore(r.view(), { ...OK, fdbk: 0, time: 80, pingpong: 0 }), null);
+  });
+  it('RATCHET: a requirement on a value the DO itself sets is the task, never a "First, …" (step 1 SOURCE, step 5 PING-PONG)', () => {
+    assert.deepEqual(RQ.stepDoNow(step('delay.play'), { ...OK, source: 'pink', playing: false }).lead, []);
+    assert.deepEqual(RQ.stepDoNow(step('delay.pingpong'), { ...OK, pingpong: 0 }).lead, []);
+    const s3 = RQ.stepDoNow(step('delay.quarter'), { ...OK, tempo: 90, fdbk: 0 });
+    assert.deepEqual(s3.lead, ['First, set the CLICK tempo on SOURCE back to 120 BPM (beats per minute), so each echo lands on a click.']);
+    // A precondition, then a keep hint: "First, …" then "Then …".
+    const s4 = RQ.stepDoNow(step('delay.feedback'), { ...OK, tempo: 90, time: 102, mix: 0.5 });
+    assert.deepEqual(s4.lead, [
+      'First, set the CLICK tempo on SOURCE back to 120 BPM (beats per minute), so each echo lands on a click.',
+      'Then TIME needs to read 500 ms: tap TIME, then drag the slider all the way up.',
+    ]);
+  });
+  it('RATCHET: every step counts only with its requirements met (flow.ts stepRule)', () => {
+    for (const s of walk.steps) {
+      if (!s.done) continue;
+      const rule = JSON.stringify(F.stepRule(s));
+      for (const r of s.requires ?? []) assert.ok(rule.includes(JSON.stringify(r.rule)), `${s.id}: ${JSON.stringify(r.rule)} not in its rule`);
+    }
+  });
+
+  it('RATCHET: NEXT TASK stays hidden (its room kept) until 3 s pass or "NEXT TASK ›" is tapped; its controls light only then', () => {
+    assert.equal(SG.NEXT_TASK_LIGHT_MS, 3000);
+    assert.equal(SG.nextTaskLit({ flipAt: 1000, now: 3999, touchedNext: false }), false);
+    assert.equal(SG.nextTaskLit({ flipAt: 1000, now: 4000, touchedNext: false }), true);
+    assert.equal(SG.nextTaskLit({ flipAt: 1000, now: 1001, touchedNext: true }), true, 'the link shows it at once');
+    const host = code('src/features/lab/walkthrough/WalkthroughHost.tsx');
+    assert.match(host, /nextHidden=\{nextHeld\}\s*onRevealNext=\{\(\) => setTouchedNext\(true\)\}/);
+    assert.match(host, /style=\{\[styles\.part, view\.notice && nextHidden \? styles\.nextWaiting : null\]\}/);
+    assert.match(host, /nextWaiting: \{ opacity: 0 \},/, 'hidden, its room kept: the card never grows or moves');
+    assert.match(host, /importantForAccessibility=\{view\.notice && nextHidden \? 'no-hide-descendants' : 'auto'\}/, 'a screen reader does not read it early');
+    assert.match(host, /\{view\.notice && nextHidden \? \(\s*<Pressable\s*onPress=\{onRevealNext\}/);
+    assert.match(host, /<Text style=\{styles\.revealNextText\}>\{SEGUE_TEXT\.nextTaskButton\}<\/Text>/);
+    assert.match(host, /\? \[\.\.\.list\(view\.step\.anchor\), \.\.\.\(doNow\?\.tap \?\? \[\]\)\]\.filter/, 'a precondition’s controls wait with the block');
+  });
+
+  /** Everything the walk can put on a card. */
+  const walkTexts = (w: Walk): { id: string; text: string }[] => [
+    ...(w.walkIntro ? [{ id: 'walkIntro', text: `${w.walkIntro.learn} ${w.walkIntro.next}` }] : []),
+    ...w.tour.flatMap((c) => [{ id: `tour.${c.id}`, text: c.line }, ...(c.requires ?? []).map((r) => ({ id: `tour.${c.id}.restore`, text: r.restore }))]),
+    ...w.steps.flatMap((s) => [
+      { id: `${s.id}.do`, text: s.do },
+      { id: `${s.id}.notice`, text: s.notice },
+      { id: `${s.id}.why`, text: s.why },
+      ...(s.doneLine ? [{ id: `${s.id}.doneLine`, text: s.doneLine }] : []),
+      ...(s.keep ?? []).map((k, i) => ({ id: `${s.id}.keep${i}`, text: k.hint })),
+      ...(s.requires ?? []).map((r, i) => ({ id: `${s.id}.restore${i}`, text: r.restore })),
+    ]),
+    { id: 'freePlay', text: w.freePlay },
+  ];
+  const CONDITIONAL = /\bif (it|they|that|this|the \w+) (does|do|is|are|reads?|shows?)( not|n[’']t)\b|\bif not\b|\botherwise\b|\bunless\b/i;
+  it('RATCHET: no card carries a fix-it line that may already be satisfied ("if it does not, …"): a `keep` asks only while needed', () => {
+    for (const t of walkTexts(walk)) assert.doesNotMatch(t.text, CONDITIONAL, `${t.id}: ${t.text}`);
+    assert.match('FDBK needs to read under 75%: if it does not, tap FDBK', CONDITIONAL, 'the pattern catches the old line');
+  });
+  it('step 3 starts with the real action; FDBK is asked for only while it reads 75% or more', () => {
+    const s3 = step('delay.quarter');
+    assert.equal(s3.do, 'Drag the TIME slider all the way up, to 500 ms.');
+    assert.deepEqual(RQ.stepDoNow(s3, { ...OK, fdbk: 0 }).lead, [], 'FDBK at 0%: no FDBK line at all');
+    assert.deepEqual(RQ.stepDoNow(s3, { ...OK, fdbk: 0.75 }).lead, ['First, FDBK needs to read under 75%: tap FDBK and pick 0%, 25% or 50%.']);
+    assert.ok(s3.keep!.every((k) => JSON.stringify(s3.done).includes(JSON.stringify(k.rule).slice(0, -1))), 'what the keep asks for, the step needs');
+  });
+  it('rulebook rules 28–31 are in the repo copy', () => {
+    const book = read('docs/walkthrough/CALLOUT_RULEBOOK.md');
+    assert.match(book, /28\. \*\*Complete a slider on release, then a 1 s beat to see the change\.\*\*/);
+    assert.match(book, /29\. \*\*Ask for preconditions before the task\.\*\*/);
+    assert.match(book, /30\. \*\*The next task waits for a beat or a tap\.\*\*/);
+    assert.match(book, /31\. \*\*Never show a fix-it line that's already satisfied\.\*\*/);
   });
 });

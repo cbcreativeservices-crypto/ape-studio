@@ -21,7 +21,8 @@ import { DELAY_SCREEN_GUIDES } from './delayScreenGuides';
 
 /** The lab's guided steps as walk steps (each must carry its id). */
 function stepsOf(labId: LabId): WalkStep[] {
-  return (LAB_LESSONS[labId].steps ?? []).map((s, i) => ({ ...s, id: s.id ?? `${labId}.step${i + 1}` }));
+  // The walk says `walkDo` when there is one (types.ts StepWiring.walkDo).
+  return (LAB_LESSONS[labId].steps ?? []).map((s, i) => ({ ...s, id: s.id ?? `${labId}.step${i + 1}`, ...(s.walkDo ? { do: s.walkDo } : null) }));
 }
 
 /**
