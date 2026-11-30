@@ -176,9 +176,19 @@ export type Walk = {
   title: string;
   /** Tour card 1's words: today's first-visit intro card (owner H3). */
   intro?: { learning: string; start: string };
-  /** What the intro card's words tell the student to tap: its GUIDE ME line
-   *  names the big button and the header ⓘ (tapTargets.ts). */
+  /** What the intro card's words tell the student to tap (tapTargets.ts). */
   introTapTargets?: AnchorId[];
+  /**
+   * THE OPENING CARD (owner 2026-11-29: "the WHERE TO START instructions
+   * (complicated) are intimidating and not understood before the start"): it
+   * calms, it does not brief. ONE plain sentence on what they will learn (no
+   * control or screen-part names, ≤ 90 characters) and ONE line on what
+   * happens next. The screen's own intro (`intro`, the ⓘ guide) is unchanged.
+   */
+  walkIntro?: { learn: string; next: string };
+  /** What the Free play card's words tell the student to tap: its "run this
+   *  guide again" line names the big button and the header ⓘ. */
+  freeTapTargets?: AnchorId[];
   tour: TourCard[];
   steps: WalkStep[];
   /** The Free play card's line. */

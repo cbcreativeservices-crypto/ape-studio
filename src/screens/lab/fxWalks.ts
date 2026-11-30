@@ -59,12 +59,17 @@ export const DELAY_WALK: Walk = {
   version: 1,
   title: 'DELAY LAB',
   intro: DELAY_SCREEN_GUIDES.explore.intro,
-  // The intro card's GUIDE ME line: "tap ▶ GUIDE ME STEP BY STEP on EXPLORE,
-  // or ⓘ at the top" — the big button, then the header ⓘ, take turns.
-  introTapTargets: ['guideMe', 'info'],
+  // The opening card (owner 2026-11-29): calm, no controls named. The
+  // "watch ▸ OUT" idea lives on THE DISPLAY card; "run it again" on the end card.
+  walkIntro: {
+    learn: 'How an echo works, and how to time it to music.',
+    next: 'We’ll walk you through the screen one step at a time: nothing to do yet.',
+  },
+  // The end card's "run this guide again" line: the big button, then the header ⓘ.
+  freeTapTargets: ['guideMe', 'info'],
   tour: tourWith({
     display: {
-      line: 'The display: your click enters at IN ▸, passes the green DELAY stage and leaves at ▸ OUT with its echoes.',
+      line: 'The display: your click enters at IN ▸, passes the green DELAY stage and leaves at ▸ OUT. Watch ▸ OUT: each gray click comes back as a blue echo.',
       introduces: ['display'],
       requires: [CLICK_ON_GLASS],
     },

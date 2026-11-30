@@ -44,6 +44,7 @@ export function viewTapTargets(walk: Walk, v: WalkView): AnchorId[] {
   if (v.kind === 'intro') return walk.introTapTargets ?? [];
   if (v.kind === 'tour') return v.card.tapTargets ?? [];
   if (v.kind === 'do') return v.step.tapTargets ?? [];
+  if (v.kind === 'free') return walk.freeTapTargets ?? [];
   return [];
 }
 

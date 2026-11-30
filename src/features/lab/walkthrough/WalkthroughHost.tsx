@@ -37,6 +37,7 @@ import { colors, fonts } from '../../../theme/tokens';
 import { devBypass } from '../../../config/devMode';
 import { useBackWhileFocused } from '../../../lib/useBackWhileFocused';
 import { runSoon } from '../../../lib/afterInteractions';
+import { confirmDialog } from '../../../lib/confirm';
 import { useDecorativeMotion } from '../../settings/decorativeMotion';
 import { useLowLight } from '../../settings/lowLight';
 import {
@@ -105,7 +106,11 @@ export const WALK_TEXT = {
   /** Another key's tray covers a control this step needs (never auto-closed). */
   trayCovers: (label: string) => `Close the ${label} tray (its ✕) to reach this step’s control.`,
   /** The opening card on LEARN (a walk lab's first visit lands there). */
-  startOnExplore: 'START ON EXPLORE ›',
+  startOnExplore: 'START ›',
+  /** SKIP's confirmation (owner 2026-11-29: the "run it again" line lives here and on the end card). */
+  skipTitle: 'Skip the guide?',
+  skipYes: 'SKIP GUIDE',
+  skipNo: 'KEEP GOING',
   /** More of the NOTICE / WHY below the fold of a small card. */
   more: '▾ MORE',
 } as const;
@@ -884,7 +889,13 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
     runnerRef.current?.next();
     bump();
   };
-  const skip = () => end('skipped');
+  const skip = () => {
+    if (view.kind === 'free') {
+      end('done');
+      return;
+    }
+    confirmDialog(WALK_TEXT.skipTitle, SCREEN_INTRO_WALK_NOTE, WALK_TEXT.skipYes, () => end('skipped'), { cancelText: WALK_TEXT.skipNo });
+  };
 
   const body = (
     <WalkCard
@@ -892,9 +903,11 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
       view={view}
       title={walk.title}
       intro={walk.intro}
+      walkIntro={walk.walkIntro}
       term={term}
       freePlay={walk.freePlay}
       hints={hints}
+      primaryLabel={view.kind === 'intro' && walk.walkIntro ? WALK_TEXT.startOnExplore : undefined}
       restore={restore}
       doNow={doNow}
       doneGreen={motionOk ? flashOn : true}
@@ -1149,6 +1162,7 @@ export function WalkOpener({ binding, session, onGoExplore }: { binding: WalkBin
             view={{ kind: 'intro', at: 0 }}
             title={walk.title}
             intro={walk.intro}
+            walkIntro={walk.walkIntro}
             term={shown.term}
             freePlay={walk.freePlay}
             hints={[]}
@@ -1159,7 +1173,7 @@ export function WalkOpener({ binding, session, onGoExplore }: { binding: WalkBin
             onSkipStep={() => {}}
             onNext={go}
             onBack={() => {}}
-            onSkip={skip}
+            onSkip={() => confirmDialog(WALK_TEXT.skipTitle, SCREEN_INTRO_WALK_NOTE, WALK_TEXT.skipYes, skip, { cancelText: WALK_TEXT.skipNo })}
             onDone={() => {}}
             maxHeight={rootH > 0 ? Math.max(CARD_MIN_H, rootH - top - insets.bottom - CARD_GAP) : undefined}
             onHeight={setOpenerH}
@@ -1193,6 +1207,7 @@ function WalkCard({
   maxHeight,
   onHeight,
   primaryLabel,
+  walkIntro,
   compact = false,
   restore = null,
   doNow = null,
@@ -1216,6 +1231,9 @@ function WalkCard({
   view: WalkView;
   title: string;
   intro?: { learning: string; start: string };
+  /** The calm opening card's two lines (Walk.walkIntro): used instead of the
+   *  screen intro's WHAT YOU'RE LEARNING / WHERE TO START when present. */
+  walkIntro?: { learn: string; next: string };
   term: CarriedLabTerm | null;
   freePlay: string;
   hints: (string | null)[];
@@ -1380,14 +1398,20 @@ function WalkCard({
           <>
             {term ? (
               <View style={styles.part}>
-                <Text style={styles.termTitle} accessibilityRole="header">
+                <Text style={[styles.termTitle, walkIntro ? styles.termTitleSmall : null]} accessibilityRole="header">
                   {term.title}
                 </Text>
                 <View style={styles.termRule} />
-                <Text style={styles.termBody}>{term.plainEnglish}</Text>
+                <Text style={[styles.termBody, walkIntro ? styles.termBodySmall : null]}>{term.plainEnglish}</Text>
               </View>
             ) : null}
-            {intro ? (
+            {walkIntro ? (
+              <>
+                {/* CALM (owner 2026-11-29): what they'll learn, what happens next. */}
+                <Text style={styles.lead}>{walkIntro.learn}</Text>
+                <Text style={styles.text}>{walkIntro.next}</Text>
+              </>
+            ) : intro ? (
               <>
                 <View style={styles.part}>
                   <Text style={styles.label}>{SCREEN_INTRO_TEXT.learning}</Text>
@@ -1399,10 +1423,6 @@ function WalkCard({
                 </View>
               </>
             ) : null}
-            {/* Names GUIDE ME (owner 2026-11-29): the ⓘ on a walk page opens
-                Guide me, so the old "Tap ⓘ … explained step by step" line
-                would no longer say what happens. */}
-            <Text style={styles.note}>{SCREEN_INTRO_WALK_NOTE}</Text>
           </>
         ) : null}
         {hasWhy && noticeOf && firstSentence(noticeOf.step.notice)[1] ? (
@@ -1439,6 +1459,8 @@ function WalkCard({
           <View style={[styles.part, view.notice ? styles.nextDo : null]}>
             {view.notice || allDone ? <Text style={styles.label}>{SEGUE_TEXT.freePlay}</Text> : null}
             <Text style={styles.doText}>{freePlay}</Text>
+            {/* Names GUIDE ME (owner 2026-11-29): run it again from the big button or the ⓘ. */}
+            <Text style={styles.note}>{SCREEN_INTRO_WALK_NOTE}</Text>
           </View>
         ) : null}
         {shownHints.map((h) => (
@@ -1554,6 +1576,8 @@ const styles = StyleSheet.create({
   note: { fontFamily: fonts.barlowRegular, fontSize: 12.5, lineHeight: 17, color: colors.textSecondary },
   hint: { fontFamily: fonts.barlowMedium, fontSize: 12.5, lineHeight: 17, color: colors.amber },
   termTitle: { fontFamily: fonts.oswaldMedium, fontSize: 19, lineHeight: 24, color: colors.textPrimary },
+  termTitleSmall: { fontSize: 15, lineHeight: 19 },
+  termBodySmall: { fontSize: 12.5, lineHeight: 17 },
   termRule: { width: 36, height: 2, backgroundColor: colors.amber, borderRadius: 1, marginVertical: 2 },
   termBody: { fontFamily: fonts.barlowMedium, fontSize: 14, lineHeight: 19, color: colors.textSecondary },
   idleRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },

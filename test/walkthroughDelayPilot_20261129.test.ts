@@ -341,6 +341,7 @@ describe('10. one first-visit surface (owner 2026-11-29: "fix the popup pile-up"
     assert.match(shell, /const walkOn = !!walk && !!rack && mode === 'explore';/);
     assert.match(host, /useScreenGuideTakeover\(`walk:\$\{walk\.id\}:learn`, seen, handlers\);/);
     assert.match(host, /primaryLabel=\{WALK_TEXT\.startOnExplore\}/);
+    assert.match(host, /startOnExplore: 'START ›',/);
   });
   it('START ON EXPLORE › hands the walk over: it carries on at its next card from the first frame, no gate and no wait', () => {
     assert.match(host, /setWalkHandoff\(\{ walkId: walk\.id, session: session \?\? '', at: nextAt \}\);/);
@@ -589,10 +590,10 @@ describe('13. tap targets pulse (owner 2026-11-29: "at every stage where it says
   }
   /** Every text the student reads on a card, with its tap targets. */
   const texts = (): { id: string; text: string; taps: string[] }[] => [
-    { id: 'intro', text: `${walk.intro!.learning} ${walk.intro!.start} ${ST.SCREEN_INTRO_WALK_NOTE}`, taps: walk.introTapTargets ?? [] },
+    { id: 'intro', text: `${walk.walkIntro!.learn} ${walk.walkIntro!.next}`, taps: walk.introTapTargets ?? [] },
     ...walk.tour.map((c) => ({ id: `tour.${c.id}`, text: c.line, taps: c.tapTargets ?? [] })),
     ...walk.steps.map((s) => ({ id: s.id, text: s.do, taps: s.tapTargets ?? [] })),
-    { id: 'free', text: walk.freePlay, taps: [] },
+    { id: 'free', text: `${walk.freePlay} ${ST.SCREEN_INTRO_WALK_NOTE}`, taps: walk.freeTapTargets ?? [] },
   ];
 
   it('RATCHET: every card or step whose words say tap / press / open / pick / switch / slide declares a tap target', () => {
@@ -606,7 +607,8 @@ describe('13. tap targets pulse (owner 2026-11-29: "at every stage where it says
     for (const t of texts()) for (const a of t.taps) assert.ok(ok.has(a), `${t.id}: ${a} is not a registered anchor`);
   });
   it('filled for every Delay card and step that names a control, in the order the words name them', () => {
-    assert.deepEqual(walk.introTapTargets, ['guideMe', 'info']);
+    assert.equal(walk.introTapTargets, undefined, 'the calm opening card names no control');
+    assert.deepEqual(walk.freeTapTargets, ['guideMe', 'info'], 'the end card: run it again from the big button or the ⓘ');
     for (const c of walk.tour.filter((c) => c.id !== 'display' && c.id !== 'readouts')) assert.deepEqual(c.tapTargets, (c.introduces ?? []).slice(0, 1), c.id);
     assert.deepEqual(step('delay.play').tapTargets, ['key:src', 'chip:src', 'play']);
     assert.deepEqual(step('delay.slapback').tapTargets, ['key:fdbk', 'chip:fdbk', 'lane:time']);
@@ -662,8 +664,8 @@ describe('13. tap targets pulse (owner 2026-11-29: "at every stage where it says
     assert.deepEqual(TT.pulseTargets(card.tapTargets!, read([]), all), ['key:time']);
     assert.deepEqual(TT.pulseTargets(card.tapTargets!, read([TT.usedName('time')]), all), []);
     assert.equal(TT.usedName('lane:time'), 'time');
-    // The intro's GUIDE ME line: the big button, then the ⓘ, wherever they are.
-    const intro = walk.introTapTargets!;
+    // The end card's GUIDE ME line: the big button, then the ⓘ, wherever they are.
+    const intro = walk.freeTapTargets!;
     assert.deepEqual(TT.pulseTargets(intro, read([]), all, 0), ['guideMe']);
     assert.deepEqual(TT.pulseTargets(intro, read([]), all, 1), ['info']);
     assert.deepEqual(TT.pulseTargets(intro, read([]), all, 2), ['guideMe']);
@@ -1162,5 +1164,46 @@ describe('18. no card text asserts a value the screen contradicts (owner 2026-11
     assert.match(host, /const doNow = view\.kind === 'do' \? stepDoNow\(view\.step, state\) : null;/);
     assert.match(host, /\{\(doNow\?\.lead \?\? \[\]\)\.map\(\(l\) => \(/, 'the keep lines lead the DO');
     assert.doesNotMatch(host, /\.\.\.keepHints,/, 'no longer trailing the DO');
+  });
+});
+
+describe('19. the opening card calms, it does not brief (owner 2026-11-29: "the WHERE TO START instructions (complicated) are intimidating")', async () => {
+  const ST2 = await import('../src/features/lab/screenGuide/types.ts');
+  const { FX_WALK_LIST } = { FX_WALK_LIST: [DELAY_WALK] };
+  /** Control and screen-part words a student has not met yet. */
+  const PARTS = /[▸▶ⓘ■]|\b(IN|OUT|TIME|FDBK|MIX|COLOR|SOURCE|CLICK|PING-PONG|REPEAT DAMPING|GUIDE ME|LAB NOTES|DESIGNED RESPONSE)\b/;
+  const sentences = (t: string) => t.split(/(?<=[.!?])\s+/).filter((x) => x.trim()).length;
+  it('RATCHET: every walk with an opening card has the calm one: learn ≤ 90 characters, ≤ 2 sentences of body, no control or screen-part names', () => {
+    for (const w of FX_WALK_LIST) {
+      if (!w.intro) continue;
+      assert.ok(w.walkIntro, `${w.id}: no calm opening card`);
+      const { learn, next } = w.walkIntro;
+      assert.ok(learn.length <= 90, `${w.id}: learn line ${learn.length} characters`);
+      assert.ok(sentences(`${learn} ${next}`) <= 2, `${w.id}: more than two sentences`);
+      assert.doesNotMatch(`${learn} ${next}`, PARTS, `${w.id}: names a control or a screen part`);
+    }
+    assert.equal(DELAY_WALK.walkIntro!.learn, 'How an echo works, and how to time it to music.');
+    assert.equal(DELAY_WALK.walkIntro!.next, 'We’ll walk you through the screen one step at a time: nothing to do yet.');
+  });
+  it('the card shows only that: no WHERE TO START block, no run-again note; START › on the button; the term stays, small', () => {
+    const host = code('src/features/lab/walkthrough/WalkthroughHost.tsx');
+    const card = host.slice(host.indexOf('{walkIntro ? ('), host.indexOf(') : intro ? ('));
+    assert.match(card, /<Text style=\{styles\.lead\}>\{walkIntro\.learn\}<\/Text>/);
+    assert.match(card, /<Text style=\{styles\.text\}>\{walkIntro\.next\}<\/Text>/);
+    assert.doesNotMatch(card, /SCREEN_INTRO_TEXT\.start|SCREEN_INTRO_WALK_NOTE/);
+    assert.match(host, /primaryLabel=\{view\.kind === 'intro' && walk\.walkIntro \? WALK_TEXT\.startOnExplore : undefined\}/);
+    assert.match(host, /walkIntro \? styles\.termTitleSmall : null/);
+    // The ⓘ guide's own words are untouched.
+    assert.match(code('src/screens/lab/delayScreenGuides.ts'), /start: 'Watch ▸ OUT: each gray click comes back once, as a blue echo\. Then GUIDE ME takes you through each control/);
+  });
+  it('RATCHET: the details moved where they make sense: "watch ▸ OUT" on THE DISPLAY card; the run-again line on the end card and in SKIP’s confirmation', () => {
+    const display = DELAY_WALK.tour.find((c) => c.id === 'display')!;
+    assert.match(display.line, /Watch ▸ OUT: each gray click comes back as a blue echo\./);
+    const host = code('src/features/lab/walkthrough/WalkthroughHost.tsx');
+    const free = host.slice(host.indexOf("{view.kind === 'free' ? ("));
+    assert.match(free.slice(0, 900), /<Text style=\{styles\.note\}>\{SCREEN_INTRO_WALK_NOTE\}<\/Text>/, 'on the end card');
+    assert.match(host, /confirmDialog\(WALK_TEXT\.skipTitle, SCREEN_INTRO_WALK_NOTE, WALK_TEXT\.skipYes, \(\) => end\('skipped'\), \{ cancelText: WALK_TEXT\.skipNo \}\);/);
+    assert.match(host, /onSkip=\{\(\) => confirmDialog\(WALK_TEXT\.skipTitle, SCREEN_INTRO_WALK_NOTE, WALK_TEXT\.skipYes, skip, \{ cancelText: WALK_TEXT\.skipNo \}\)\}/, 'the LEARN opening card too');
+    assert.match(ST2.SCREEN_INTRO_WALK_NOTE, /GUIDE ME STEP BY STEP/);
   });
 });
