@@ -236,15 +236,32 @@ describe('3. H7 — everything on the page is introduced', () => {
       assert.ok(byTour || byStep, `${a}: no card names it`);
     }
   });
+  /** A control as the student sees it: a fader key and its own lane are ONE
+   *  (owner 2026-11-29: "I have to do the TIME stage twice"). */
+  const controlOf = (a: string) => (a === 'play' ? 'play' : a.replace(/^(key|lane|chip):/, ''));
   it('each dock control (and the header ▶) has its OWN Tour card, in dock order — never one card for the whole dock (owner 2026-11-29)', () => {
-    const order = ['lane:time', 'key:time', 'key:fdbk', 'key:mix', 'key:color', 'key:src', 'play'];
-    const own = walk.tour.filter((c) => (c.introduces ?? []).length === 1 && order.includes((c.introduces ?? [])[0]));
-    assert.deepEqual(own.map((c) => (c.introduces ?? [])[0]), order);
+    const order = ['time', 'fdbk', 'mix', 'color', 'src', 'play'];
+    const cards = walk.tour.filter((c) => (c.introduces ?? []).some((a) => /^(key:|lane:|play$)/.test(a)));
+    assert.deepEqual(cards.map((c) => controlOf((c.introduces ?? [])[0])), order);
     for (const c of walk.tour) {
       assert.ok(!asList(c.anchor).includes('dock'), `${c.id}: one card for the whole dock`);
-      const controls = (c.introduces ?? []).filter((a) => /^(key:|lane:|chip:|play$)/.test(a));
+      const controls = [...new Set((c.introduces ?? []).filter((a) => /^(key:|lane:|chip:|play$)/.test(a)).map(controlOf))];
       assert.ok(controls.length <= 1, `${c.id} introduces ${controls.length} controls`);
-      for (const a of controls) assert.ok(word(a).test(c.line), `${c.id}: its line does not name ${a}`);
+      for (const a of (c.introduces ?? []).filter((x) => /^(key:|lane:|chip:|play$)/.test(x))) assert.ok(word(a).test(c.line), `${c.id}: its line does not name ${a}`);
+    }
+  });
+  it('RATCHET: a fader key and its own lane are ONE control with exactly ONE card introducing both; no two cards share a primary control; no two cards in a row ask for the same action', () => {
+    const time = walk.tour.filter((c) => (c.introduces ?? []).some((a) => controlOf(a) === 'time'));
+    assert.equal(time.length, 1, 'one TIME card');
+    assert.deepEqual([...(time[0].introduces ?? [])].sort(), ['key:time', 'lane:time']);
+    assert.deepEqual(time[0].tapTargets, ['lane:time'], 'it pulses the slider');
+    assert.doesNotMatch(time[0].line, /Tap TIME/, 'TIME is already on the slider');
+    const primaries = walk.tour.map((c) => (c.introduces ?? []).find((a) => /^(key:|lane:|play$)/.test(a))).filter(Boolean).map((a) => controlOf(a!));
+    assert.equal(new Set(primaries).size, primaries.length, `a control with two cards: ${primaries.join(', ')}`);
+    const action = (c: (typeof walk.tour)[number]) => [...new Set((c.tapTargets ?? []).map(controlOf))].sort().join('|');
+    for (let i = 1; i < walk.tour.length; i++) {
+      const a = action(walk.tour[i - 1]);
+      if (a) assert.notEqual(action(walk.tour[i]), a, `${walk.tour[i - 1].id} → ${walk.tour[i].id} ask for the same thing`);
     }
   });
 });
@@ -264,7 +281,7 @@ describe('7. control → display connection (owner 2026-11-29)', () => {
     }
   });
   it('each control card lights its own readout where it has one (TIME, FDBK, MIX)', () => {
-    for (const [id, cell] of [['lane', 'bezel:time'], ['time', 'bezel:time'], ['fdbk', 'bezel:fdbk'], ['mix', 'bezel:mix']]) {
+    for (const [id, cell] of [['time', 'bezel:time'], ['fdbk', 'bezel:fdbk'], ['mix', 'bezel:mix']]) {
       const c = walk.tour.find((x) => x.id === id)!;
       assert.ok(asList(c.anchor).includes(cell as never), `${id} → ${cell}`);
     }
@@ -661,7 +678,7 @@ describe('13. tap targets pulse (owner 2026-11-29: "at every stage where it says
   it('a card the student reads: a target stops once used; the rest take turns (motion) or hold together (motion off)', () => {
     const card = walk.tour.find((c) => c.id === 'time')!;
     const read = (used: string[]) => ({ walk, state: BASE, used: new Set(used), tray: null });
-    assert.deepEqual(TT.pulseTargets(card.tapTargets!, read([]), all), ['key:time']);
+    assert.deepEqual(TT.pulseTargets(card.tapTargets!, read([]), all), ['lane:time'], 'TIME: its slider pulses');
     assert.deepEqual(TT.pulseTargets(card.tapTargets!, read([TT.usedName('time')]), all), []);
     assert.equal(TT.usedName('lane:time'), 'time');
     // The end card's GUIDE ME line: the big button, then the ⓘ, wherever they are.
@@ -1122,7 +1139,8 @@ describe('17. every instruction says what to tap, what opens and what to pick (o
   });
   it('action → result: the tap first, then (a separate sentence) what changes and where to look', () => {
     for (const c of walk.tour.filter((x) => ['time', 'fdbk', 'mix', 'color', 'src'].includes(x.id))) {
-      assert.match(c.line, /^Tap [A-Z]+\b/, `${c.id}: starts with the tap`);
+      // TIME is already on the slider: its card says what it does, then the drag.
+      assert.match(c.line, c.id === 'time' ? /Drag the slider/ : /^Tap [A-Z]+\b/, `${c.id}: says the action`);
       assert.ok(c.line.split(/(?<=\.)\s+/).length >= 2, `${c.id}: the result is its own sentence`);
       assert.match(c.line, /▸ OUT|IN ▸/, `${c.id}: says where to look`);
     }
@@ -1183,7 +1201,7 @@ describe('19. the opening card calms, it does not brief (owner 2026-11-29: "the 
       assert.doesNotMatch(`${learn} ${next}`, PARTS, `${w.id}: names a control or a screen part`);
     }
     assert.equal(DELAY_WALK.walkIntro!.learn, 'How an echo works, and how to time it to music.');
-    assert.equal(DELAY_WALK.walkIntro!.next, 'We’ll walk you through the screen one step at a time: nothing to do yet.');
+    assert.equal(DELAY_WALK.walkIntro!.next, 'You’ll set the echoes yourself and see each change as it happens.');
   });
   it('the card shows only that: no WHERE TO START block, no run-again note; START › on the button; the term stays, small', () => {
     const host = code('src/features/lab/walkthrough/WalkthroughHost.tsx');
@@ -1198,12 +1216,60 @@ describe('19. the opening card calms, it does not brief (owner 2026-11-29: "the 
   });
   it('RATCHET: the details moved where they make sense: "watch ▸ OUT" on THE DISPLAY card; the run-again line on the end card and in SKIP’s confirmation', () => {
     const display = DELAY_WALK.tour.find((c) => c.id === 'display')!;
-    assert.match(display.line, /Watch ▸ OUT: each gray click comes back as a blue echo\./);
+    assert.match(display.line, /Watch ▸ OUT: each gray click is followed by a blue echo, a copy of it played a moment later\./);
     const host = code('src/features/lab/walkthrough/WalkthroughHost.tsx');
     const free = host.slice(host.indexOf("{view.kind === 'free' ? ("));
     assert.match(free.slice(0, 900), /<Text style=\{styles\.note\}>\{SCREEN_INTRO_WALK_NOTE\}<\/Text>/, 'on the end card');
     assert.match(host, /confirmDialog\(WALK_TEXT\.skipTitle, SCREEN_INTRO_WALK_NOTE, WALK_TEXT\.skipYes, \(\) => end\('skipped'\), \{ cancelText: WALK_TEXT\.skipNo \}\);/);
     assert.match(host, /onSkip=\{\(\) => confirmDialog\(WALK_TEXT\.skipTitle, SCREEN_INTRO_WALK_NOTE, WALK_TEXT\.skipYes, skip, \{ cancelText: WALK_TEXT\.skipNo \}\)\}/, 'the LEARN opening card too');
     assert.match(ST2.SCREEN_INTRO_WALK_NOTE, /GUIDE ME STEP BY STEP/);
+  });
+});
+
+describe('20. every abbreviation is explained the first time it appears (owner 2026-11-29: "FDBK should include (Feedback) as a word")', async () => {
+  const ST3 = await import('../src/features/lab/screenGuide/types.ts');
+  const walk = DELAY_WALK;
+  const map = walk.abbreviations ?? {};
+  /** How each short form shows in the words. */
+  const TOKEN: Record<string, RegExp> = { FDBK: /\bFDBK\b/, ms: /\d\s?ms\b/, k: /\d+k\b/, Hz: /\bHz\b/, BPM: /\bBPM\b/ };
+  const explained = (t: string, abbr: string) => t.includes(`(${map[abbr]})`) || t.includes(`= ${map[abbr]}`);
+  /** The words in the order a student meets them. */
+  const inOrder = (): { id: string; text: string }[] => [
+    { id: 'opening', text: `${walk.walkIntro!.learn} ${walk.walkIntro!.next}` },
+    ...walk.tour.map((c) => ({ id: `tour.${c.id}`, text: c.line })),
+    ...walk.steps.flatMap((s) => [
+      { id: `${s.id}.do`, text: s.do },
+      ...(s.keep ?? []).map((k, i) => ({ id: `${s.id}.keep${i + 1}`, text: k.hint })),
+      { id: `${s.id}.done`, text: s.doneLine ?? '' },
+      { id: `${s.id}.notice`, text: s.notice },
+      { id: `${s.id}.why`, text: s.why },
+    ]),
+    { id: 'free', text: `${walk.freePlay} ${ST3.SCREEN_INTRO_WALK_NOTE}` },
+  ];
+  /** Lines that can show at any time: each writes out what it uses. */
+  const anyTime = (): { id: string; text: string }[] => [
+    ...walk.tour.flatMap((c) => (c.requires ?? []).map((r) => ({ id: `tour.${c.id}.restore`, text: r.restore }))),
+    ...walk.steps.flatMap((s) => (s.requires ?? []).map((r) => ({ id: `${s.id}.restore`, text: r.restore }))),
+  ];
+  it('the map: FDBK (FEEDBACK), ms (milliseconds), k (1,000 hertz), Hz (hertz), BPM (beats per minute)', () => {
+    assert.deepEqual(map, { FDBK: 'FEEDBACK', ms: 'milliseconds', k: '1,000 hertz', Hz: 'hertz', BPM: 'beats per minute' });
+    for (const a of Object.keys(map)) assert.ok(TOKEN[a], `${a}: no token pattern`);
+  });
+  it('RATCHET: walking the cards in order, the first card that uses each short form writes it out; a line that can show any time always does', () => {
+    for (const abbr of Object.keys(map)) {
+      const first = inOrder().find((t) => TOKEN[abbr].test(t.text));
+      if (first) assert.ok(explained(first.text, abbr), `${abbr} first appears on ${first.id} without (${map[abbr]})`);
+    }
+    for (const t of anyTime()) for (const abbr of Object.keys(map)) if (TOKEN[abbr].test(t.text)) assert.ok(explained(t.text, abbr), `${t.id}: ${abbr} not written out`);
+    assert.match(walk.tour.find((c) => c.id === 'readouts')!.line, /FDBK \(FEEDBACK\)/);
+  });
+  it('RATCHET: every ALL-CAPS short word (2–5 letters) in the words is a plain word or an on-screen label, or it is in the map', () => {
+    const KNOWN = new Set(['TIME', 'MIX', 'COLOR', 'CLICK', 'PINK', 'NOISE', 'SINE', 'WET', 'OFF', 'ON', 'DARK', 'TAPE', 'PING', 'PONG', 'IN', 'OUT', 'DELAY', 'LAB', 'NOTES', 'GUIDE', 'ME', 'STEP', 'BY']);
+    const unknown = new Set<string>();
+    for (const t of [...inOrder(), ...anyTime()]) for (const m of t.text.matchAll(/\b[A-Z]{2,5}\b/g)) if (!KNOWN.has(m[0]) && !(m[0] in map)) unknown.add(m[0]);
+    assert.deepEqual([...unknown], []);
+  });
+  it('rulebook rule 27 is in the repo copy', () => {
+    assert.match(read('docs/walkthrough/CALLOUT_RULEBOOK.md'), /27\. \*\*Explain every abbreviation the first time it appears:\*\* FDBK \(FEEDBACK\)/);
   });
 });

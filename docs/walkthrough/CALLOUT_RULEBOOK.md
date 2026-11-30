@@ -1,0 +1,64 @@
+# Guided walkthrough: CALLOUT RULEBOOK for every lab (v1.1, 2026-11-29)
+
+All rules below come from your decisions and your Delay pilot findings on 2026-11-29. Every future lab walkthrough (wave 1 effect labs, Fundamentals, the three new labs) must follow them. Each rule says how it is checked.
+
+## The lesson from the "TIME twice" error
+
+The rule "every control gets its own callout" was applied literally. The code saw the TIME key and its slider as two controls and wrote two cards that asked for the same action. A student sees one thing, TIME, so they did the same thing twice.
+
+**What changes for all future work:**
+1. **Write for what the student sees, not for how the code is built.** A key and its own slider are one control. One thing on screen gets one card.
+2. **Read the whole tour in order before showing it.** The checks so far looked at each card on its own; nobody read the sequence the way a student meets it. A new test now fails if two cards in a row ask for the same action.
+3. **Every finding becomes a written rule and a test,** not just a fix for one lab. That way wave 1 gets it right the first time.
+
+## A. The first moment
+
+1. **One popup only on a first visit.** The opening card replaces the old intro card. The Sound Safety warning comes at the first ▶, not on arrival. *(test: one first-visit surface)*
+2. **The opening card must not intimidate.** It holds the lab name, one plain line on what they'll learn (≤ 90 characters), one inviting line, and START. It never names controls or screen parts the student hasn't seen. *(test: no ▸ ▶ ⓘ / IN / OUT / key names on it)*
+3. **No "your …" for things the student hasn't met yet.** Say "the click", not "your click".
+4. **GUIDE ME is easy to find:** a big spelled-out button on the lab page, and inside ⓘ. The "run it again" line belongs on the end card.
+
+## B. What is lit and what is dimmed
+
+5. **Dim everything except what's in focus:**
+   - Tour card: only the element being explained.
+   - Try step: the control plus the exact part of the display to watch.
+   - NOTICE: only what to notice.
+6. **Show the connection.** A control card always lights the control's readout AND the part of the display it changes.
+7. **Moving any control under any card lights it, its readout and its display part,** for about 2 s.
+8. **A control the card asks for must look live and ready:** full brightness, normal colors. An outline around a dimmed control isn't enough, and nothing is drawn over it. *(test)*
+9. **Dimmed controls still work.** The dim never blocks a touch, Back or Home.
+
+## C. Where the card sits
+
+10. **The card never covers** what it talks about, the buttons it says to tap, the dock, or a key's slider with its − / +. *(test at 375×667 and 375×812)*
+11. **The guide never moves the view:** no scrolling, folding or switching, even when a slider hits either end.
+12. **Never ask for something the student can't see or use.** If a tray covers it, the card asks them to close the tray.
+
+## D. Words
+
+13. **Spell out every instruction:** what to tap, what opens, what to pick (the exact on-screen labels), then what changes and where to look.
+14. **An instruction is never cut off or hidden behind ▾ MORE.** Only the WHY can fold.
+15. **The text is always true for what's on screen.** No "already at 500 ms" unless it is. If a setting the step relies on was changed, the card asks to put it back, in order, with the control pulsing. *(test)*
+16. **One control, one card. Never the same action twice in a row.** A key and its own slider are one control. *(test)*
+17. **House copy rules apply:** plain words, American spelling, knowledge not skills, never "N of total".
+
+## E. Flow
+
+18. **A task moves on when the student does it,** within about ±4% on a slider and exact on choice keys. NEXT appears only on listening steps.
+19. **A clear segue at the end of each task:**
+   - a green ✓ DONE with one line on what they did;
+   - then the NOTICE and WHY;
+   - then a separated NEXT TASK block, whose controls light up about 2 s later.
+20. **Anything the card says to tap, open, pick or slide pulses until done,** one target at a time, in the order the words name them. With reduced motion or Low-Light it shows a steady outline instead.
+21. **Stuck for 20 s:** "Skip this step ›" and "Show me" appear. Show me never presses play, answers a quiz or picks a safety STOP, and never affects credit.
+22. **A student who leaves halfway resumes once.** SKIP asks before skipping. There's no walkthrough on the LEARN and CHECK tabs.
+
+## F. Process for each new lab
+
+23. **Tour only on the lab's first page.** After that, every new control or idea gets its own callout when it first appears.
+24. **Before handover:** read the whole tour and every step in order at 375×667, as a first-time student would. Check every line against what's actually on screen. Take screenshots. Run the full test suite.
+25. **List every new or changed line for your review,** and only ship after your go. No publishing during store review.
+
+26. **Describe the effect accurately.** An echo is an added copy, not the original sound coming back. Say "followed by a blue echo, a copy of it played a moment later", not "comes back".
+27. **Explain every abbreviation the first time it appears:** FDBK (FEEDBACK), ms (milliseconds), BPM (beats per minute), dB (decibels). After that the short form is fine. *(test)*

@@ -1,4 +1,6 @@
 /**
+ * Every walk follows docs/walkthrough/CALLOUT_RULEBOOK.md
+ *
  * The effect labs' guided walkthroughs (owner plan 2026-11-29). WAVE 0 = the
  * Delay lab's EXPLORE page only; the other eleven effect labs follow in wave 1
  * (H6) once the owner has tried the pilot.
@@ -63,30 +65,45 @@ export const DELAY_WALK: Walk = {
   // "watch ▸ OUT" idea lives on THE DISPLAY card; "run it again" on the end card.
   walkIntro: {
     learn: 'How an echo works, and how to time it to music.',
-    next: 'We’ll walk you through the screen one step at a time: nothing to do yet.',
+    // Owner's pick, 2026-11-29 ("Hands-on promise").
+    next: 'You’ll set the echoes yourself and see each change as it happens.',
   },
   // The end card's "run this guide again" line: the big button, then the header ⓘ.
   freeTapTargets: ['guideMe', 'info'],
+  // Rule 27: written out the first time each appears (k as in DARK 2k).
+  abbreviations: { FDBK: 'FEEDBACK', ms: 'milliseconds', k: '1,000 hertz', Hz: 'hertz', BPM: 'beats per minute' },
   tour: tourWith({
     display: {
-      line: 'The display: your click enters at IN ▸, passes the green DELAY stage and leaves at ▸ OUT. Watch ▸ OUT: each gray click comes back as a blue echo.',
+      line: 'The display: the click enters at IN ▸, passes the green DELAY stage and leaves at ▸ OUT. Watch ▸ OUT: each gray click is followed by a blue echo, a copy of it played a moment later.',
       introduces: ['display'],
       requires: [CLICK_ON_GLASS],
     },
     readouts: {
-      line: 'The readouts show TIME, FDBK and MIX, the three settings that shape the echoes. Long-press one for its lesson.',
+      line: 'The readouts show TIME, FDBK (FEEDBACK) and MIX, the three settings that shape the echoes. Long-press one for its lesson.',
       introduces: ['bezel:time', 'bezel:fdbk', 'bezel:mix'],
       // About the readouts, true whatever the source: assumes nothing.
       requires: [],
     },
   }).concat([
-    controlCard('lane', 'lane:time', 'THE TIME SLIDER', 'Drag the slider (or tap − / +) to set TIME from 80 to 500 ms. Watch the gap from each click to its echo on ▸ OUT.', ['bezel:time', 'glass:out'], ['lane:time'], [CLICK_ON_GLASS]),
-    controlCard('time', 'key:time', 'TIME', 'Tap TIME to put it on the slider below. Drag the slider (or tap − / +) to set 80 to 500 ms. Watch the gap from each click to its echo on ▸ OUT.', ['bezel:time', 'glass:out'], ['key:time'], [CLICK_ON_GLASS]),
+    // ONE card for TIME (owner 2026-11-29: "I have to do the TIME stage twice"):
+    // the TIME key and its slider are one control to the student — TIME is
+    // already on the slider when the page opens — so one card introduces both
+    // and pulses the slider. "Tap TIME first" lives only in the steps' restore
+    // lines, where the slider may hold another fader.
+    {
+      id: 'time',
+      anchor: ['lane:time', 'key:time', 'bezel:time', 'glass:out'],
+      title: 'TIME',
+      line: 'TIME sets the gap between each click and its echo. Drag the slider (or tap − / +) to set 80 to 500 ms (milliseconds), and watch the gap on ▸ OUT.',
+      introduces: ['lane:time', 'key:time'],
+      tapTargets: ['lane:time'],
+      requires: [CLICK_ON_GLASS],
+    },
     controlCard('fdbk', 'key:fdbk', 'FDBK (FEEDBACK)', 'Tap FDBK. A row of settings opens: pick 0%, 25%, 50% or 75%. More FDBK feeds each echo back in, so you see more repeats after each click on ▸ OUT.', ['bezel:fdbk', 'glass:out'], ['key:fdbk'], [CLICK_ON_GLASS]),
-    controlCard('mix', 'key:mix', 'MIX', 'Tap MIX. A row of settings opens: pick 25%, 50% or 100% WET. That sets how loud the echoes are against your click on ▸ OUT.', ['bezel:mix', 'glass:out'], ['key:mix'], [CLICK_ON_GLASS]),
-    controlCard('color', 'key:color', 'COLOR', 'Tap COLOR. Two rows of settings open: pick PING-PONG OFF or ON (L↔︎R), and REPEAT DAMPING DARK 2k, TAPE 6k or OFF 20k. ON splits ▸ OUT into L and R lanes; DARK dulls the repeats.', ['glass:out'], ['key:color'], [CLICK_ON_GLASS]),
-    controlCard('src', 'key:src', 'SOURCE', 'Tap SOURCE. A row of settings opens: pick CLICK 120, PINK NOISE or SINE 220 Hz. Watch your sound enter on IN ▸.', ['glass:in'], ['key:src'], []),
-    controlCard('play', 'play', '▶ PLAY', 'Tap ▶ at the top to play your source through the delay; tap ■ to stop it. The display moves either way, sound on or off.', ['glass:in', 'glass:out'], ['play'], []),
+    controlCard('mix', 'key:mix', 'MIX', 'Tap MIX. A row of settings opens: pick 25%, 50% or 100% WET. That sets how loud the echoes are against the click on ▸ OUT.', ['bezel:mix', 'glass:out'], ['key:mix'], [CLICK_ON_GLASS]),
+    controlCard('color', 'key:color', 'COLOR', 'Tap COLOR. Two rows of settings open: pick PING-PONG OFF or ON (L↔︎R), and REPEAT DAMPING DARK 2k, TAPE 6k or OFF 20k (k = 1,000 hertz). ON splits ▸ OUT into L and R lanes; DARK dulls the repeats.', ['glass:out'], ['key:color'], [CLICK_ON_GLASS]),
+    controlCard('src', 'key:src', 'SOURCE', 'Tap SOURCE. A row of settings opens: pick CLICK 120, PINK NOISE or SINE 220 Hz (hertz). Watch the sound enter on IN ▸.', ['glass:in'], ['key:src'], []),
+    controlCard('play', 'play', '▶ PLAY', 'Tap ▶ at the top to play the source through the delay; tap ■ to stop it. The display moves either way, sound on or off.', ['glass:in', 'glass:out'], ['play'], []),
   ]),
   steps: stepsOf('delay'),
   freePlay: 'You’ve tried every control. Play freely.',

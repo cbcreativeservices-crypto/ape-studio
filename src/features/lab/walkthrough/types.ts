@@ -1,4 +1,6 @@
 /**
+ * Every walk follows docs/walkthrough/CALLOUT_RULEBOOK.md
+ *
  * Guided walkthrough — the data model (owner plan 2026-11-29, sections 3–4 and
  * the ten decisions of section 13; wave 0 = the engine + the Delay pilot).
  *
@@ -186,6 +188,14 @@ export type Walk = {
    * happens next. The screen's own intro (`intro`, the ⓘ guide) is unchanged.
    */
   walkIntro?: { learn: string; next: string };
+  /**
+   * ABBREVIATIONS (owner 2026-11-29: "It is important to explain abbreviations
+   * for users"): every short form the walk's words use, with what it stands
+   * for. The FIRST card that uses one writes it out, "FDBK (FEEDBACK)";
+   * after that the short form is fine. A line that can show at any time (a
+   * restore line) always writes it out. Rulebook rule 27; a ratchet checks it.
+   */
+  abbreviations?: Record<string, string>;
   /** What the Free play card's words tell the student to tap: its "run this
    *  guide again" line names the big button and the header ⓘ. */
   freeTapTargets?: AnchorId[];
