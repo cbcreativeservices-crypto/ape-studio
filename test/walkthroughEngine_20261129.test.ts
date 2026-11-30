@@ -206,7 +206,7 @@ describe('2. the walk sequence — the Delay pilot, scripted', () => {
     r.jump(tourLen + 3);
     assert.equal((r.view() as { n: number }).n, 4);
     const labels = r.items.map(F.walkItemLabel);
-    assert.ok(labels.some((l: string) => l.startsWith('1 · Set SOURCE')));
+    assert.ok(labels.some((l: string) => l.startsWith('1 · Tap SOURCE')));
     for (const l of labels) assert.doesNotMatch(l, /\b\d+\s*(of|\/)\s*\d+\b/i, l);
   });
 });

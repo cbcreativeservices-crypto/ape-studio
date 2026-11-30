@@ -98,7 +98,8 @@ describe('DL-02 · one tempo: a 120 BPM click, TIME 250 ms, a caption in the cli
   it('no CLICK 90 left in the Delay guide or lesson', () => {
     for (const g of Object.values(DG)) assert.doesNotMatch(text(g as G), /CLICK 90|90 BPM|160 BPM/);
     assert.doesNotMatch(lesson('delay', 'reverb'), /CLICK 90/);
-    assert.match(lesson('delay', 'reverb'), /Set SOURCE to CLICK 120 and tap ▶\./);
+    // Owner 2026-11-29: every DO says what to tap, what opens and what to pick.
+    assert.match(lesson('delay', 'reverb'), /Tap SOURCE and pick CLICK 120 from its row of settings\. Then tap ▶ at the top to play it\./);
   });
 });
 
@@ -414,7 +415,8 @@ describe('checker fixes · words that stay true at the new defaults', () => {
     // sounds mono. 250 ms (half the click spacing), FDBK 75% and 100% WET make
     // every echo at one moment land on one side — approved word for word.
     assert.match((DG.explore as unknown as { tryThis: string[] }).tryThis[2], /^Slide TIME to 250 ms, FDBK to 75% and MIX to 100% WET, then turn PING-PONG on in COLOR: .*in headphones the echoes bounce left, right, left\./);
-    assert.match(lesson('delay', 'reverb'), /\{ do: "Slide TIME to 250 ms, set FDBK to 75% and MIX to 100% WET, then open COLOR and turn PING-PONG on\."/);
+    // Same values, owner 2026-11-29 wording (tap what, pick what).
+    assert.match(lesson('delay', 'reverb'), /\{ do: "Drag the TIME slider to 250 ms\. Tap FDBK and pick 75%, then tap MIX and pick 100% WET\. Then tap COLOR and pick ON \(L↔︎R\) under PING-PONG\."/);
     assert.match(lesson('delay', 'reverb'), /100% WET takes out the centered dry click, and at 250 ms every echo that lands at the same moment is on the same side, so the bounce is easy to hear\./);
   });
   it('the Phaser in-notes wrong-answer hint sets STATIC before the count', () => {

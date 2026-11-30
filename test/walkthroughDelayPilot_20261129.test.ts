@@ -766,6 +766,24 @@ describe('14. the card never covers what it points at (owner 2026-11-29: "time b
   const walk = DELAY_WALK;
   const steps = walk.steps;
   /** Every card the walk shows, with a card height as tall as it draws on a phone. */
+  /**
+   * NOTHING TRUNCATED (owner 2026-11-29): the card's FIXED part — its head,
+   * the instruction (Tour line / DO), the done line, the NOTICE's first
+   * sentence, its buttons — as it draws at 375 wide (about 42 characters a
+   * line in a 333 pt text column; 19 pt lines, 15 pt labels, 6 pt gaps).
+   */
+  const LINE = LY.CHARS_PER_LINE;
+  const ln = (t: string) => Math.max(1, Math.ceil(t.length / LINE));
+  const fixedOf = (v: Parameters<typeof SP.viewAnchors>[0]): number => {
+    let h = 16 + 30;
+    if (v.kind === 'intro') return h + 6 + 36 + 60;
+    if (v.kind === 'tour') return h + 6 + ln(v.card.line) * 19 + 6 + 36;
+    if (v.kind === 'do') {
+      if (v.notice) h += 6 + ln(v.notice.step.doneLine ?? '') * 19 + 6 + 15 + ln(LY.firstSentence(v.notice.step.notice)[0]) * 18 + 6 + 25;
+      h += 6 + ln(v.step.do) * 19;
+    }
+    return h;
+  };
   const views: { id: string; view: Parameters<typeof SP.viewAnchors>[0]; cardH: number }[] = [
     { id: 'intro', view: { kind: 'intro', at: 0 }, cardH: 330 },
     ...walk.tour.map((card, i) => ({ id: `tour.${card.id}`, view: { kind: 'tour' as const, at: i + 1, card, first: i === 0 }, cardH: 150 })),
@@ -816,10 +834,20 @@ describe('14. the card never covers what it points at (owner 2026-11-29: "time b
     const noticeKeys = new Set<string>(rolling && v.view.kind === 'do' && v.view.notice ? asList(v.view.notice.step.noticeAnchor ?? v.view.notice.step.anchor) : []);
     const avoid = trayOpen && !lit.some((l) => l.key === 'tray') ? LY.padRect(geo.tray!) : null;
     const k = LY.cardKeepOut({ lit: readOnly ? [] : lit, taps: taps.map((t) => t.rect), blocks, watch: readOnly ? [] : watch, avoid, rolling, noticeKeys });
-    const slot = LY.placeCard({ W: size.W, H: size.H, topLimit: geo.tabs!.y + geo.tabs!.h, bottomLimit: size.H, hard: k.hard, soft: k.soft, may: k.may, primary: readOnly ? null : (lit[0]?.rect ?? null), cardH: v.cardH });
-    const h = Math.min(v.cardH, slot.maxHeight);
+    const minH = fixedOf(v.view);
+    const cardH = Math.max(v.cardH, minH);
+    const base = { W: size.W, H: size.H, topLimit: geo.tabs!.y + geo.tabs!.h, bottomLimit: size.H, hard: k.hard, may: k.may, primary: readOnly ? null : (lit[0]?.rect ?? null), cardH, minH };
+    const slot = LY.placeCard({ ...base, soft: k.soft, readouts: k.readouts });
+    // The room there is with nothing named covered, and with only the readouts given up:
+    // a readout may be covered only when the words do not fit beside it, and a
+    // part of the display only when they do not fit beside the display either.
+    const roomClear = LY.placeCard({ ...base, hard: [...k.hard, ...k.soft, ...k.readouts], soft: [], readouts: [], may: [] }).maxHeight;
+    const roomOverReadouts = LY.placeCard({ ...base, hard: [...k.hard, ...k.soft], soft: [], readouts: [], may: [] }).maxHeight;
+    const readoutsNeeded = roomClear < minH;
+    const displayNeeded = roomOverReadouts < minH;
+    const h = Math.min(cardH, slot.maxHeight);
     const card: Rect = { x: 0, y: slot.top != null ? slot.top : size.H - (slot.bottom ?? 0) - h, w: size.W, h };
-    return { card, slot, lit, taps, blocks };
+    return { card, slot, lit, taps, blocks, minH, readoutsNeeded, displayNeeded };
   }
 
   it('the TIME card at 375x812 (the owner’s finding) sits clear of the slider lane, − / + included', () => {
@@ -832,15 +860,41 @@ describe('14. the card never covers what it points at (owner 2026-11-29: "time b
     it(`RATCHET ${size.name}: every card and step clears the lane + dock block, every tap target and every focus spot`, () => {
       const bad: string[] = [];
       for (const v of views) {
-        const { card, slot, lit, taps, blocks } = place(size, v);
+        const { card, slot, lit, taps, blocks, readoutsNeeded, displayNeeded } = place(size, v);
         if (slot.maxHeight < 100) bad.push(`${v.id}: only ${slot.maxHeight} pt of room`);
         for (const b of blocks) if (LY.overlaps(card, b)) bad.push(`${v.id}: over the lane / dock`);
         for (const t of taps) if (LY.overlaps(card, t.rect)) bad.push(`${v.id}: over tap target ${t.key}`);
-        for (const l of lit) if (!l.key.startsWith('well:') && LY.overlaps(card, l.rect)) bad.push(`${v.id}: over focus spot ${l.key}`);
+        for (const l of lit) {
+          if (l.key.startsWith('well:') || !LY.overlaps(card, l.rect)) continue;
+          // A readout cell only when the instruction could not fit beside it.
+          if ((l.key === 'readouts' || l.key.startsWith('bezel:')) && readoutsNeeded) continue;
+          // A part of the display only with the card's own tray open on a small
+          // phone, when the words fit nowhere else (never with no tray).
+          if (size.tray && displayNeeded && !l.hard) continue;
+          bad.push(`${v.id}: over focus spot ${l.key}`);
+        }
       }
       assert.deepEqual(bad, []);
     });
   }
+  it('RATCHET (nothing truncated, owner 2026-11-29): at 375x667 every card and step gets room for its whole instruction and its NOTICE’s first sentence', () => {
+    for (const size of SIZES.filter((x) => x.name === '375x667')) {
+      const bad: string[] = [];
+      for (const v of views) {
+        const { slot, minH } = place(size, v);
+        if (slot.maxHeight < minH) bad.push(`${v.id}: ${slot.maxHeight} pt for ${minH} pt of words`);
+      }
+      assert.deepEqual(bad, []);
+    }
+    // The card itself: no line limit on any instruction, the DO never folded,
+    // only the WHY (and the rest of the NOTICE) in the scroll.
+    const host = code('src/features/lab/walkthrough/WalkthroughHost.tsx');
+    assert.doesNotMatch(host, /foldDo|numberOfLines=\{2\}>\s*<Text style=\{styles\.label\}>/);
+    assert.match(host, /<Text style=\{\[styles\.doText, styles\.compactText\]\}>/, 'the compact card shows the whole DO');
+    assert.match(host, /<Text style=\{styles\.text\}>\{firstSentence\(noticeOf\.step\.notice\)\[0\]\}<\/Text>/);
+    assert.match(host, /const hasScroll = view\.kind === 'intro' \|\| hasWhy;/);
+    assert.match(host, /minH: cardFixedH,/);
+  });
   it('the keep-out tiers: controls, tap targets, the dock and the lane are HARD; a display part is SOFT; the reading area is given up first', () => {
     const k = LY.cardKeepOut({
       lit: [
@@ -988,5 +1042,60 @@ describe('16. done, then the next task (owner 2026-11-29: "each task/assignment 
     assert.match(host, /doneGreen=\{motionOk \? flashOn : true\}/);
     assert.match(host, /if \(Platform\.OS !== 'web' && hapticsEnabled\(\)\) void Haptics\.notificationAsync\(/);
     assert.match(host, /AccessibilityInfo\.announceForAccessibility\(unmet\.length \? `\$\{doneAnnouncement\(n\.step\)\} /);
+  });
+});
+
+describe('17. every instruction says what to tap, what opens and what to pick (owner 2026-11-29: "Tap FDBK and select from setting 0 to 75%")', () => {
+  const walk = DELAY_WALK;
+  /** Every option label the Delay page draws, read from its source. */
+  const labels = (): Set<string> => {
+    const out = new Set<string>();
+    for (const m of DELAY.matchAll(/\{ label: '([^']+)', value:/g)) out.add(m[1]);
+    // FDBK's labels are built: [0, 0.25, 0.5, 0.75].map((f) => `${f * 100}%`).
+    assert.match(DELAY, /choices: \[0, 0\.25, 0\.5, 0\.75\]\.map\(\(f\) => \(\{ label: `\$\{f \* 100\}%`, value: f \}\)\)/);
+    for (const f of [0, 0.25, 0.5, 0.75]) out.add(`${f * 100}%`);
+    // The SOURCE row: srcClick(DELAY_BPM), SRC_PINK, srcSine(220).
+    const cfg = code('src/screens/lab/fxLabConfigs.tsx');
+    assert.match(cfg, /const srcClick = \(bpm: number\) => \(\{ label: `CLICK \$\{bpm\}`/);
+    assert.match(cfg, /const SRC_PINK = \{ label: 'PINK NOISE'/);
+    assert.match(cfg, /const srcSine = \(hz: number\) => \(\{ label: `SINE \$\{hz\} Hz`/);
+    assert.match(DELAY, /sources: \[srcClick\(DELAY_BPM\), SRC_PINK, srcSine\(220\)\]/);
+    assert.match(cfg, /const DELAY_BPM = 120;/);
+    for (const l of ['CLICK 120', 'PINK NOISE', 'SINE 220 Hz']) out.add(l);
+    return out;
+  };
+  /** Option-like words in an instruction (a percentage, a named choice). */
+  const quoted = (t: string): string[] =>
+    [...t.replace(/\b\d+ (to|ms)\b[^.]*?ms/g, '').matchAll(/\d+% WET|\d+%|DARK 2k|TAPE 6k|OFF 20k|ON \(L↔︎?R\)|CLICK \d+|PINK NOISE|SINE \d+ Hz/g)].map((m) => m[0]);
+  const texts = () => [
+    ...walk.tour.map((c) => ({ id: `tour.${c.id}`, text: c.line, tray: ['fdbk', 'mix', 'color', 'src'].includes(c.id) })),
+    ...walk.steps.map((s) => ({ id: s.id, text: s.do, tray: (s.tapTargets ?? []).some((a) => a.startsWith('chip:')) })),
+  ];
+
+  it('RATCHET: a card or DO that opens a row of settings says so, and says what to pick', () => {
+    for (const t of texts()) {
+      if (!t.tray) continue;
+      if (t.id.startsWith('tour.')) assert.match(t.text, /\brows? of settings opens?\b/, `${t.id}: does not say what opens`);
+      assert.match(t.text, /\bpick\b/, `${t.id}: does not say what to pick`);
+      assert.ok(quoted(t.text).length > 0, `${t.id}: names no setting to pick`);
+    }
+    // FDBK names every setting, never a compressed range.
+    const fdbk = walk.tour.find((c) => c.id === 'fdbk')!;
+    assert.match(fdbk.line, /pick 0%, 25%, 50% or 75%/);
+    assert.doesNotMatch(fdbk.line, /for 0 to 75%/);
+  });
+  it('RATCHET: every option label an instruction quotes is drawn on the page, exactly', () => {
+    const ok = labels();
+    for (const t of texts()) for (const q of quoted(t.text)) assert.ok(ok.has(q), `${t.id}: "${q}" is not a label on the page`);
+    assert.ok(ok.has('ON (L↔︎R)'), 'PING-PONG ON, spelled as on the key');
+  });
+  it('action → result: the tap first, then (a separate sentence) what changes and where to look', () => {
+    for (const c of walk.tour.filter((x) => ['time', 'fdbk', 'mix', 'color', 'src'].includes(x.id))) {
+      assert.match(c.line, /^Tap [A-Z]+\b/, `${c.id}: starts with the tap`);
+      assert.ok(c.line.split(/(?<=\.)\s+/).length >= 2, `${c.id}: the result is its own sentence`);
+      assert.match(c.line, /▸ OUT|IN ▸/, `${c.id}: says where to look`);
+    }
+    for (const s of walk.steps) assert.ok(s.do.length <= T.WALK_BUDGET.do, `${s.id}: ${s.do.length}`);
+    assert.equal(T.WALK_BUDGET.do, 200);
   });
 });

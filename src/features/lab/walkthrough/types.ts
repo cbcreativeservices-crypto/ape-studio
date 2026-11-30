@@ -209,8 +209,10 @@ export type WalkBinding = {
   blocked?: Readonly<Record<string, string>>;
 };
 
-/** Size budgets (plan 4.9), pinned by a test. */
-export const WALK_BUDGET = { do: 160, notice: 200, why: 240, tourLine: 120 } as const;
+/** Size budgets (plan 4.9), pinned by a test. DO and Tour lines raised to 200
+ *  (owner 2026-11-29: an instruction says what to tap, what opens, what to
+ *  pick and what changes — never compressed until it is unclear). */
+export const WALK_BUDGET = { do: 200, notice: 200, why: 240, tourLine: 200 } as const;
 
 /** H9 / H10: after this long with no action on a DO step, "Skip this step ›"
  *  (and "Show me", where the rule can be set) appear. */

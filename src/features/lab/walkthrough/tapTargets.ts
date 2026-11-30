@@ -37,7 +37,7 @@ import type { AnchorId, DoneRule, Walk, WalkState } from './types';
 /** The instruction words that call for a tap target (case-insensitive).
  *  "Long-press one for its lesson" is an aside about the lessons, not a step
  *  to do, so it is not one. */
-export const TAP_WORDS = /(?<!long-)\b(tap|taps|tapping|press|presses|open|opens|pick|picks|switch|switches|slide|slides)\b/i;
+export const TAP_WORDS = /(?<!long-)\b(tap|taps|tapping|press|presses|open|opens|pick|picks|switch|switches|slide|slides|drag|drags)\b/i;
 
 /** The tap targets of what is on screen now. */
 export function viewTapTargets(walk: Walk, v: WalkView): AnchorId[] {

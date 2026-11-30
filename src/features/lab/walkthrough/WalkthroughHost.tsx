@@ -61,7 +61,7 @@ import * as Haptics from 'expo-haptics';
 import { hapticsEnabled } from '../../settings/store';
 import { ATTENTION_PULSE_MS, usePulseStyle } from '../attentionPulse';
 import { createWalkRunner, walkItems, type WalkRunner, type WalkView } from './flow';
-import { CARD_GAP, CARD_MIN_H, cardKeepOut, clipRect, dimPanes, glassRect, overlaps, padRect, placeCard, TAP_PAD, type CardSlot, type Rect } from './layout';
+import { CARD_GAP, CARD_MIN_H, cardKeepOut, clipRect, compactHeight, dimPanes, firstSentence, glassRect, overlaps, padRect, placeCard, TAP_PAD, type CardSlot, type Rect } from './layout';
 import { GuideMeMenu } from './GuideMeKey';
 import { onWalkStartRequest, onWalkUse, setWalkFocus, setWalkHandoff, setWalkUp, takeWalkHandoff, useRackDrag, useRackFull, useRackLane, useRackTray } from './walkFocus';
 import { autoStartFrom, markWalkAt, markWalkEnded, useWalkEntry } from './walkthroughStore';
@@ -736,6 +736,8 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
   const lowLight = useLowLight();
   const insets = useSafeAreaInsets();
   const [cardH, setCardH] = useState(0);
+  /** The card's part that never scrolls (the instruction, the NOTICE): placement gives it at least this. */
+  const [cardFixedH, setCardFixedH] = useState(0);
 
   const runnerNow = runnerRef.current;
   const menuNode = menu ? (
@@ -828,8 +830,11 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
           hard: keepOut.hard,
           soft: keepOut.soft,
           may: keepOut.may,
+          readouts: keepOut.readouts,
           primary: readOnly ? null : (placeLit[0]?.rect ?? null),
           cardH,
+          minH: cardFixedH,
+          compactH: view.kind === 'do' ? compactHeight(view.step.do) : undefined,
           compactOk,
         })
       : null;
@@ -910,7 +915,10 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
       onSkip={skip}
       onDone={() => end('done')}
       maxHeight={slot?.maxHeight}
-      onHeight={setCardH}
+      onHeight={(h, f) => {
+        setCardH(h);
+        setCardFixedH(f);
+      }}
     />
   );
 
@@ -1217,7 +1225,7 @@ function WalkCard({
   onSkip: () => void;
   onDone: () => void;
   maxHeight?: number;
-  onHeight: (h: number) => void;
+  onHeight: (h: number, fixedH: number) => void;
 }) {
   const head =
     view.kind === 'intro'
@@ -1245,29 +1253,28 @@ function WalkCard({
   const [layH, setLayH] = useState(0);
   const [viewH, setViewH] = useState(0);
   const [contentH, setContentH] = useState(0);
-  const hasScroll = view.kind === 'intro' || view.kind === 'tour' || noticeOf != null;
-  const natural = layH > 0 ? Math.round(hasScroll ? layH - viewH + contentH : layH) : 0;
-  useEffect(() => {
-    if (natural > 0) onHeight(natural);
-  }, [natural, onHeight]);
   /**
-   * CRAMPED (a small phone, a tray open): the rolling card has less room than
-   * its words. The NOTICE + WHY keep the room and the next step's DO folds to
-   * two lines (its control is still lit, H1); tap the line, or start on it, and
-   * it opens again. Latched per card, so the card never flickers between the
-   * two shapes.
+   * NOTHING TRUNCATED (owner 2026-11-29: "the current truncated version is not
+   * clear enough"): the instruction (a Tour line, a DO), the done line and the
+   * NOTICE are never cut, folded or hidden behind ▾ MORE. Only the WHY (and
+   * the intro card's reading) sits in the scroll that may fold. The card
+   * reports its FIXED height so placement gives it at least that room.
    */
-  const rolling = view.kind === 'do' && view.notice != null;
-  const cardKey = `${view.at}:${view.kind}:${rolling ? 'r' : ''}`;
-  const [cramped, setCramped] = useState<string | null>(null);
-  const [doOpen, setDoOpen] = useState(false);
+  const hasWhy = noticeOf != null && restore?.where !== 'notice';
+  const hasScroll = view.kind === 'intro' || hasWhy;
+  const [topH, setTopH] = useState(0);
+  const [botH, setBotH] = useState(0);
+  const CARD_PAD = 16;
+  const CARD_GAP_IN = 6;
+  const fixedH = compact
+    ? Math.round(layH)
+    : topH > 0
+      ? Math.round(CARD_PAD + topH + botH + (botH > 0 ? CARD_GAP_IN : 0) + (hasScroll ? CARD_GAP_IN : 0))
+      : 0;
+  const natural = fixedH > 0 ? Math.round(fixedH + (hasScroll && !compact ? contentH : 0)) : 0;
   useEffect(() => {
-    setDoOpen(false);
-  }, [cardKey]);
-  useEffect(() => {
-    if (rolling && maxHeight != null && natural > maxHeight + 4 && cramped !== cardKey) setCramped(cardKey);
-  }, [rolling, maxHeight, natural, cramped, cardKey]);
-  const foldDo = rolling && cramped === cardKey && !doOpen;
+    if (natural > 0) onHeight(natural, fixedH);
+  }, [natural, fixedH, onHeight]);
   const nav = view.kind === 'tour' || view.kind === 'free' || view.kind === 'intro' || showNext;
   // More words than room: the scroll bar shows for a moment (phones hide it).
   const scrollRef = useRef<ScrollView>(null);
@@ -1290,7 +1297,7 @@ function WalkCard({
         onLayout={(e) => setLayH(e.nativeEvent.layout.height)}
         accessibilityLabel={`${walkStepLabel(view.n)}: ${view.step.do}`}
       >
-        <Text style={[styles.doText, styles.compactText]} numberOfLines={2}>
+        <Text style={[styles.doText, styles.compactText]}>
           <Text style={styles.label}>{walkStepLabel(view.n)}  </Text>
           {view.step.do}
         </Text>
@@ -1308,6 +1315,8 @@ function WalkCard({
       onLayout={(e) => setLayH(e.nativeEvent.layout.height)}
       accessibilityLabel={head}
     >
+      {/* TOP (fixed): head, the Tour line, DONE, the NOTICE's first sentence. */}
+      <View style={styles.group} onLayout={(e) => setTopH(e.nativeEvent.layout.height)}>
       <View style={styles.cardHead}>
         <Text style={[styles.headText, justDone || allDone ? styles.headDone : null]} accessibilityRole="header" numberOfLines={2}>
           {head}
@@ -1323,6 +1332,33 @@ function WalkCard({
         <Pressable onPress={onSkip} hitSlop={10} style={styles.closeX} accessibilityRole="button" accessibilityLabel="Close the guide">
           <Text style={styles.closeXText}>✕</Text>
         </Pressable>
+      </View>
+      {/* The Tour line: the instruction, never in the scroll. */}
+      {view.kind === 'tour' ? <Text style={styles.lead}>{view.card.line}</Text> : null}
+      {view.kind === 'tour' && restore?.where === 'tour'
+        ? restore.lines.map((l) => (
+            <Text key={l} style={styles.hint} accessibilityLiveRegion="polite">
+              {l}
+            </Text>
+          ))
+        : null}
+      {/* DONE and the NOTICE: never in the scroll (only the WHY may fold). */}
+      {noticeOf && justDone && noticeOf.step.doneLine ? <Text style={styles.doneLine}>{noticeOf.step.doneLine}</Text> : null}
+      {noticeOf && restore?.where === 'notice' ? (
+        <View style={styles.part}>
+          <Text style={styles.label}>{WALK_TEXT.notice}</Text>
+          {restore.lines.map((l) => (
+            <Text key={l} style={styles.hint} accessibilityLiveRegion="polite">
+              {l}
+            </Text>
+          ))}
+        </View>
+      ) : noticeOf ? (
+        <View style={styles.part}>
+          <Text style={styles.label}>{WALK_TEXT.notice}</Text>
+          <Text style={styles.text}>{firstSentence(noticeOf.step.notice)[0]}</Text>
+        </View>
+      ) : null}
       </View>
       {hasScroll ? (
       <ScrollView
@@ -1364,53 +1400,26 @@ function WalkCard({
             <Text style={styles.note}>{SCREEN_INTRO_WALK_NOTE}</Text>
           </>
         ) : null}
-        {view.kind === 'tour' ? <Text style={styles.lead}>{view.card.line}</Text> : null}
-        {view.kind === 'tour' && restore?.where === 'tour'
-          ? restore.lines.map((l) => (
-              <Text key={l} style={styles.hint} accessibilityLiveRegion="polite">
-                {l}
-              </Text>
-            ))
-          : null}
-        {noticeOf && justDone && noticeOf.step.doneLine ? <Text style={styles.doneLine}>{noticeOf.step.doneLine}</Text> : null}
-        {noticeOf && restore?.where === 'notice' ? (
+        {hasWhy && noticeOf && firstSentence(noticeOf.step.notice)[1] ? (
+          <Text style={styles.text}>{firstSentence(noticeOf.step.notice)[1]}</Text>
+        ) : null}
+        {hasWhy && noticeOf ? (
           <View style={styles.part}>
-            <Text style={styles.label}>{WALK_TEXT.notice}</Text>
-            {restore.lines.map((l) => (
-              <Text key={l} style={styles.hint} accessibilityLiveRegion="polite">
-                {l}
-              </Text>
-            ))}
-          </View>
-        ) : noticeOf ? (
-          <View style={styles.part}>
-            <Text style={styles.label}>{WALK_TEXT.notice}</Text>
-            <Text style={styles.text}>{noticeOf.step.notice}</Text>
-            <Text style={[styles.label, styles.labelGap]}>{WALK_TEXT.why}</Text>
+            <Text style={styles.label}>{WALK_TEXT.why}</Text>
             <Text style={styles.textSub}>{noticeOf.step.why}</Text>
           </View>
         ) : null}
       </ScrollView>
       ) : null}
+      {/* BOTTOM (fixed): ▾ MORE, the next task's DO, hints, buttons. */}
+      <View style={styles.group} onLayout={(e) => setBotH(e.nativeEvent.layout.height)}>
       {moreBelow ? (
         <Text style={styles.more} accessibilityElementsHidden importantForAccessibility="no">
           {WALK_TEXT.more}
         </Text>
       ) : null}
       {/* The DO line stays OUTSIDE the scroll: always in view. */}
-        {view.kind === 'do' && foldDo ? (
-          <Pressable
-            onPress={() => setDoOpen(true)}
-            style={[styles.part, styles.nextDo]}
-            accessibilityRole="button"
-            accessibilityLabel={`${walkStepLabel(view.n)}: ${view.step.do}`}
-          >
-            <Text style={styles.doText} numberOfLines={2}>
-              <Text style={styles.label}>{nextTaskLabel(view.n)} ›  </Text>
-              {view.step.do}
-            </Text>
-          </Pressable>
-        ) : view.kind === 'do' ? (
+        {view.kind === 'do' ? (
           <View style={[styles.part, view.notice ? styles.nextDo : null]}>
             {view.notice ? <Text style={styles.label}>{nextTaskLabel(view.n)}</Text> : null}
             <Text style={styles.doText}>{view.step.do}</Text>
@@ -1462,6 +1471,7 @@ function WalkCard({
           )}
         </View>
       ) : null}
+      </View>
     </View>
   );
 }
@@ -1484,11 +1494,14 @@ const styles = StyleSheet.create({
     borderColor: 'rgba(255,198,77,.6)',
     backgroundColor: '#101014',
     paddingHorizontal: 13,
-    paddingTop: 9,
-    paddingBottom: 9,
-    gap: 7,
+    // A little tighter (2026-11-29): the whole instruction fits on a 375 x 667 phone.
+    paddingTop: 8,
+    paddingBottom: 8,
+    gap: 6,
     overflow: 'hidden',
   },
+  // The card's fixed parts, grouped so their true height is measured.
+  group: { gap: 6, flexShrink: 0 },
   cardCompact: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingTop: 7, paddingBottom: 7 },
   compactText: { flex: 1, fontSize: 13, lineHeight: 17 },
   cardHead: { flexDirection: 'row', alignItems: 'center', gap: 8 },

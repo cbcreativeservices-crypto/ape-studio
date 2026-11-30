@@ -104,11 +104,22 @@ export function placeCard(i: {
   soft: readonly Rect[];
   /** The reading area: covered before a SOFT spot is (MAY tier). */
   may?: readonly Rect[];
+  /** The readout strip's cells the card names: given up after the reading
+   *  area, before any part of the display — and only when the card's fixed
+   *  part (its instruction, its NOTICE's first sentence) cannot fit beside
+   *  them (owner 2026-11-29: nothing truncated). */
+  readouts?: readonly Rect[];
   /** The spot the card talks about first (its edge is the one hugged). */
   primary?: Rect | null;
   cardH: number;
   /** This card may shrink to its one-line form (a DO card with nothing else to say). */
   compactOk?: boolean;
+  /** The card's part that never scrolls (its instruction, its NOTICE): no
+   *  band smaller than this is ever used while a bigger one exists (owner
+   *  2026-11-29: nothing truncated). 0 = not measured yet. */
+  minH?: number;
+  /** The compact card's height for this DO (compactHeight). */
+  compactH?: number;
 }): CardSlot {
   const lo = Math.max(0, i.topLimit + CARD_GAP);
   const hi = Math.min(i.H, i.bottomLimit - CARD_GAP);
@@ -126,7 +137,11 @@ export function placeCard(i: {
     if (y < hi) free.push([y, hi]);
     return free.filter(([a, b]) => b - a >= 1);
   };
-  const need = Math.max(CARD_MIN_H, i.cardH);
+  const minH = i.minH ?? 0;
+  const need = Math.max(CARD_MIN_H, i.cardH, minH);
+  const scrollFloor = Math.max(CARD_MIN_H, minH);
+  const shrinkFloor = Math.max(CARD_SHRINK_H, minH);
+  const compactNeed = Math.max(CARD_COMPACT_H, i.compactH ?? 0);
   const pick = (free: [number, number][], fit: number) => {
     const ok = free.filter(([a, b]) => b - a >= fit);
     if (!ok.length) return null;
@@ -145,32 +160,54 @@ export function placeCard(i: {
     if (p && b <= p.y + 0.5) return { bottom: Math.round(i.H - b), maxHeight };
     return { top: Math.round(a), maxHeight };
   };
-  const keep = [...i.hard, ...i.soft];
+  const display = [...i.hard, ...i.soft];
+  const keep = [...display, ...(i.readouts ?? [])];
   const all = [...keep, ...(i.may ?? [])];
   const tallest = (free: [number, number][]) => free.sort((x, y) => y[1] - y[0] - (x[1] - x[0]))[0];
-  for (const spots of i.may?.length ? [all, keep] : [all]) {
+  // The tiers, given up in order: the reading area, then the readouts.
+  const tiers = [all, ...(i.may?.length ? [keep] : []), ...(i.readouts?.length ? [display] : [])];
+  for (const spots of tiers.slice(0, i.may?.length ? 2 : 1)) {
     // 1. Room for the whole card beside every spot.
     const b1 = pick(bands(spots), need);
     if (b1) return place(b1);
     // 2. Beside every spot, scrolling inside: what to watch stays in view (the
     //    card keeps its DO line and buttons outside its scroll).
-    const b2 = tallest(bands(spots).filter(([a, b]) => b - a >= CARD_MIN_H));
+    const b2 = tallest(bands(spots).filter(([a, b]) => b - a >= scrollFloor));
     if (b2) return place(b2);
-    // 2b. A DO card shrinks to one line before it covers what to watch.
+    // 2b. A DO card shrinks to its DO alone (whole, wrapped) before it covers what to watch.
     if (i.compactOk) {
-      const bc = pick(bands(spots), CARD_COMPACT_H);
+      const bc = pick(bands(spots), compactNeed);
       if (bc) return { ...place(bc), compact: true };
     }
   }
   // 2c. Shrunk below its usual least height, scrolling inside, before it
   //     covers what to watch.
-  for (const spots of i.may?.length ? [all, keep] : [all]) {
-    const bs = tallest(bands(spots).filter(([a, b]) => b - a >= CARD_SHRINK_H));
+  for (const spots of tiers.slice(0, i.may?.length ? 2 : 1)) {
+    const bs = tallest(bands(spots).filter(([a, b]) => b - a >= shrinkFloor));
     if (bs) return place(bs);
   }
+  // 2d. Over the readout strip before the display: the instruction is never cut.
+  if (i.readouts?.length) {
+    const br = pick(bands(display), need) ?? pick(bands(display), scrollFloor) ?? tallest(bands(display).filter(([a, b]) => b - a >= shrinkFloor));
+    if (br) return place(br);
+  }
   // 3. Only then over a SOFT spot, never a control.
-  const b3 = pick(bands(i.hard), need) ?? pick(bands(i.hard), CARD_MIN_H) ?? tallest(bands(i.hard)) ?? [lo, hi];
+  const b3 = pick(bands(i.hard), need) ?? pick(bands(i.hard), scrollFloor) ?? pick(bands(i.hard), shrinkFloor) ?? tallest(bands(i.hard)) ?? [lo, hi];
   return place(b3);
+}
+
+/** A NOTICE split at its first sentence: that much always shows (owner
+ *  2026-11-29); the rest may scroll with the WHY. */
+export function firstSentence(t: string): [string, string] {
+  const m = /^(.+?[.!?])\s+(\S[\s\S]*)$/.exec(t);
+  return m ? [m[1], m[2]] : [t, ''];
+}
+
+/** The compact card's height for a DO: the whole DO wrapped at the card's
+ *  width (no line is ever cut), at about 42 characters a line on a phone. */
+export const CHARS_PER_LINE = 42;
+export function compactHeight(doText: string): number {
+  return 16 + 17 * Math.max(1, Math.ceil((doText.length + 8) / CHARS_PER_LINE));
 }
 
 /** A lit spot as placement sees it. */
@@ -198,12 +235,14 @@ export function cardKeepOut(i: {
   avoid: Rect | null;
   rolling: boolean;
   noticeKeys: ReadonlySet<string>;
-}): { hard: Rect[]; soft: Rect[]; may: Rect[] } {
+}): { hard: Rect[]; soft: Rect[]; readouts: Rect[]; may: Rect[] } {
   const reading = (l: PlaceSpot) => l.key.startsWith('well:');
-  const hardLit = (l: PlaceSpot) => l.hard || (i.rolling && i.noticeKeys.has(l.key) && !reading(l));
+  const readout = (l: PlaceSpot) => l.key === 'readouts' || l.key.startsWith('bezel:');
+  const hardLit = (l: PlaceSpot) => l.hard || (i.rolling && i.noticeKeys.has(l.key) && !reading(l) && !readout(l));
   return {
     hard: [...i.lit.filter(hardLit).map((l) => l.rect), ...i.blocks, ...i.taps],
-    soft: [...i.lit.filter((l) => !hardLit(l) && !reading(l)).map((l) => l.rect), ...i.watch],
+    soft: [...i.lit.filter((l) => !hardLit(l) && !reading(l) && !readout(l)).map((l) => l.rect), ...i.watch],
+    readouts: i.lit.filter((l) => !hardLit(l) && readout(l)).map((l) => l.rect),
     may: [...i.lit.filter(reading).map((l) => l.rect), ...(i.avoid ? [i.avoid] : [])],
   };
 }
