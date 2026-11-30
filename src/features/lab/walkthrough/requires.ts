@@ -55,6 +55,20 @@ export function viewRestore(v: WalkView, state: WalkState): Restore | null {
   };
 }
 
+/**
+ * The DO as the card may say it now (owner 2026-11-29: "TIME is already at
+ * 500 ms … while the readouts show 102 ms"). While a `keep` rule is broken,
+ * the step's `given` sentence (which says those values are there) is left
+ * out and the keep hints LEAD, in the step's own order; the rest of the DO
+ * follows. When all hold, the whole DO.
+ */
+export function stepDoNow(step: WalkStep, state: WalkState): { lead: string[]; text: string } {
+  const broken = (step.keep ?? []).filter((k) => !ruleLeaves(k.rule).every((l) => leafHolds(l, state)));
+  if (!broken.length) return { lead: [], text: step.do };
+  const text = step.given && step.do.startsWith(step.given) ? step.do.slice(step.given.length).trim() : step.do;
+  return { lead: broken.map((k) => k.hint), text };
+}
+
 /** The words that say a NOTICE or a Tour line describes the display's marks
  *  (a click, an echo, a lane, a stem): such words must declare `requires`.
  *  Lower case on purpose: the SOURCE names (CLICK, PINK NOISE) are labels. */

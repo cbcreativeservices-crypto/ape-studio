@@ -45,3 +45,18 @@ export function viewAnchors(v: WalkView): AnchorId[] {
   const notice = v.notice ? list(v.notice.step.noticeAnchor ?? v.notice.step.anchor) : [];
   return [...new Set([...notice, ...list(v.step.anchor)])];
 }
+
+/**
+ * READY (owner 2026-11-29): the dock keys that keep their normal look — never
+ * walkDim — while a card is up: every key the card lights, the key of a
+ * slider it names (lane:<n> → <n>, whichever way the lane is bound), every
+ * tap target and every restore target. Pure; the ratchet imports it.
+ */
+export function focusKeys(resolved: readonly { keyName?: string }[], named: readonly string[]): string[] {
+  const out = new Set<string>(resolved.filter((r) => r.keyName).map((r) => r.keyName as string));
+  for (const a of named) {
+    const m = /^(key|lane):(.+)$/.exec(a);
+    if (m) out.add(m[2]);
+  }
+  return [...out];
+}

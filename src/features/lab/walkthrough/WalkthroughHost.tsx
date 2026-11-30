@@ -54,8 +54,8 @@ import { SCREEN_INTRO_TEXT, SCREEN_INTRO_WALK_NOTE } from '../screenGuide/types'
 import { leafHolds, ruleLeaves, ruleParams, ruleShowable, showMePlan } from './evaluate';
 import { controlName, paramControl, touchSpots, watchSpots, TOUCH_HOLD_MS } from './touch';
 import { pulseTargets, tapTargetDone, usedName, viewTapTargets, type TapContext } from './tapTargets';
-import { list, resolveAnchor, viewAnchors, type Resolved } from './spots';
-import { noticeStepOf, unmetRequires, viewRestore } from './requires';
+import { focusKeys, list, resolveAnchor, viewAnchors, type Resolved } from './spots';
+import { noticeStepOf, stepDoNow, unmetRequires, viewRestore } from './requires';
 import { DONE_FLASH_MS, doneAnnouncement, NEXT_TASK_LIGHT_MS, nextTaskLabel, nextTaskLit, SEGUE_TEXT } from './segue';
 import * as Haptics from 'expo-haptics';
 import { hapticsEnabled } from '../../settings/store';
@@ -571,8 +571,8 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
       setWalkFocus(false);
       return;
     }
-    setWalkFocus(true, resolved.filter((r) => r.keyName).map((r) => r.keyName as string));
-  }, [shown, view, anchors, resolved]);
+    setWalkFocus(true, focusKeys(resolved, [...anchors, ...tapList]));
+  }, [shown, view, anchors, resolved, tapList]);
   useEffect(() => () => setWalkFocus(false), []);
 
   const rootRef = useRef<View>(null);
@@ -777,14 +777,14 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
       : undefined;
   const label = (n: string) => walk.labels?.[n] ?? n.toUpperCase();
   // Values this step needs to stay put (its DO says they are already there).
-  const keepHints = view.kind === 'do' ? (view.step.keep ?? []).filter((k) => !ruleLeaves(k.rule).every((r) => leafHolds(r, state))).map((k) => k.hint) : [];
+  // The DO as it may be said now: the keep hints lead it while broken (stepDoNow).
+  const doNow = view.kind === 'do' ? stepDoNow(view.step, state) : null;
   const needsDisplay = anchors.some((a) => a === 'display' || a.startsWith('glass:'));
   const canShow = view.kind === 'do' && step?.done != null && ruleShowable(step.done, setters);
   const hints = [
     needsDisplay && L?.displayMissing ? WALK_TEXT.displayHidden : null,
     L?.coveredBy ? WALK_TEXT.trayCovers(label(L.coveredBy)) : null,
     laneHint ? WALK_TEXT.laneHint(label(laneHint)) : null,
-    ...keepHints,
     stepBlocked ? `${stepBlocked} ${WALK_TEXT.nextHint}` : null,
   ];
   const showNext = view.kind === 'do' ? stepBlocked != null || reader || !view.step.done : true;
@@ -896,6 +896,7 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
       freePlay={walk.freePlay}
       hints={hints}
       restore={restore}
+      doNow={doNow}
       doneGreen={motionOk ? flashOn : true}
       allDone={view.kind === 'free' && (view.notice ? view.notice.done : listenDoneRef.current)}
       showNext={showNext}
@@ -1194,6 +1195,7 @@ function WalkCard({
   primaryLabel,
   compact = false,
   restore = null,
+  doNow = null,
   doneGreen = false,
   allDone: allDoneProp = false,
 }: {
@@ -1201,6 +1203,8 @@ function WalkCard({
   allDone?: boolean;
   /** DONE (segue.ts): the green border — a brief flash, or steady with motion off. */
   doneGreen?: boolean;
+  /** The DO as it may be said now (requires.ts stepDoNow): keep hints first. */
+  doNow?: { lead: string[]; text: string } | null;
   /** What the card says instead of the NOTICE (or under the Tour line) while
    *  the screen does not show what its words describe (requires.ts). */
   restore?: { where: 'notice' | 'tour'; lines: string[] } | null;
@@ -1299,7 +1303,8 @@ function WalkCard({
       >
         <Text style={[styles.doText, styles.compactText]}>
           <Text style={styles.label}>{walkStepLabel(view.n)}  </Text>
-          {view.step.do}
+          {doNow?.lead.length ? `${doNow.lead.join(' ')} ` : ''}
+          {doNow?.text ?? view.step.do}
         </Text>
         <Pressable onPress={onSkip} hitSlop={10} style={styles.closeX} accessibilityRole="button" accessibilityLabel="Skip the guide">
           <Text style={styles.closeXText}>✕</Text>
@@ -1422,7 +1427,12 @@ function WalkCard({
         {view.kind === 'do' ? (
           <View style={[styles.part, view.notice ? styles.nextDo : null]}>
             {view.notice ? <Text style={styles.label}>{nextTaskLabel(view.n)}</Text> : null}
-            <Text style={styles.doText}>{view.step.do}</Text>
+            {(doNow?.lead ?? []).map((l) => (
+              <Text key={l} style={styles.keepLead} accessibilityLiveRegion="polite">
+                {l}
+              </Text>
+            ))}
+            <Text style={styles.doText}>{doNow?.text ?? view.step.do}</Text>
           </View>
         ) : null}
         {view.kind === 'free' ? (
@@ -1482,9 +1492,11 @@ const styles = StyleSheet.create({
   pane: { position: 'absolute', backgroundColor: DIM },
   spot: { position: 'absolute', borderWidth: 1.5, borderColor: 'rgba(255,198,77,.9)', borderRadius: 10 },
   spotLow: { borderWidth: 2 },
-  tap: { position: 'absolute', borderWidth: 3, borderColor: colors.amber, borderRadius: 12, backgroundColor: 'rgba(255,198,77,.14)' },
-  // Low-Light: the outline only (no tint over the control), still bright.
-  tapLow: { backgroundColor: 'transparent' },
+  // READY (owner 2026-11-29: "the slider is not undimmed and in a ready
+  // state"): an outline only, outside the control — nothing is ever drawn
+  // over the control itself, so it looks exactly as with no walk running.
+  tap: { position: 'absolute', borderWidth: 3, borderColor: colors.amber, borderRadius: 12 },
+  tapLow: {},
   cardSlot: { position: 'absolute', left: CARD_GAP, right: CARD_GAP, alignItems: 'center' },
   card: {
     width: '100%',
@@ -1527,6 +1539,8 @@ const styles = StyleSheet.create({
   more: { alignSelf: 'flex-end', marginTop: -4, fontFamily: fonts.oswaldSemiBold, fontSize: 10.5, letterSpacing: 1, color: colors.amber },
   // HANDOFF: the next task in its own block, under a clear divider.
   nextDo: { borderTopWidth: 1.5, borderTopColor: 'rgba(255,198,77,.35)', paddingTop: 8, marginTop: 2 },
+  // A value the step needs back: said first, in amber, before the DO.
+  keepLead: { fontFamily: fonts.barlowSemiBold, fontSize: 13.5, lineHeight: 18, color: colors.amber },
   // DONE: green head, the line saying what was done, the green border.
   headDone: { color: colors.green },
   doneLine: { fontFamily: fonts.barlowSemiBold, fontSize: 14, lineHeight: 19, color: colors.green },

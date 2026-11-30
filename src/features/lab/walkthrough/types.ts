@@ -115,6 +115,12 @@ export type StepWiring = {
    *  The step's DO says they are already there; while one is not, the card
    *  shows its `hint` and the step does not count. Its readout is lit. */
   keep?: { rule: DoneRule; hint: string }[];
+  /** The DO's opening sentence that says those kept values are there ("TIME
+   *  is already at 500 ms and MIX at 50%: …"). The DO starts with it; the
+   *  walk shows it only while every `keep` rule holds — otherwise the keep
+   *  hints lead, in order, then the rest of the DO (owner 2026-11-29: no
+   *  card text asserts a value the screen contradicts). */
+  given?: string;
   /** TAP TARGETS (owner 2026-11-29, tapTargets.ts): the controls the DO tells
    *  the student to tap / press / open / pick / switch / slide, in the order
    *  its words name them. Each pulses in turn until it is done. Required (a

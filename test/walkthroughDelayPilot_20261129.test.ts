@@ -895,6 +895,35 @@ describe('14. the card never covers what it points at (owner 2026-11-29: "time b
     assert.match(host, /const hasScroll = view\.kind === 'intro' \|\| hasWhy;/);
     assert.match(host, /minH: cardFixedH,/);
   });
+  it('RATCHET (ready, owner 2026-11-29: "the slider is not undimmed and in a ready state"): no dim over anything a card lights or names, the lane included while a tray is open; no walkDim on its keys', () => {
+    const shrink = (r: Rect): Rect => ({ x: r.x + 1, y: r.y + 1, w: r.w - 2, h: r.h - 2 });
+    for (const size of SIZES) {
+      const bad: string[] = [];
+      for (const v of views) {
+        const { lit, taps } = place(size, v);
+        const holes = [...lit.map((l) => l.rect), ...taps.map((t) => t.rect)];
+        const panes = LY.dimPanes(holes, size.W, size.H);
+        for (const spot of [...lit, ...taps.map((t) => ({ key: t.key, rect: t.rect }))]) {
+          if (panes.some((p) => LY.overlaps(p, shrink(spot.rect)))) bad.push(`${size.name} ${v.id}: a dim pane over ${spot.key}`);
+        }
+        // walkDim: every key the card names (a key, a slider's key, a tap target) keeps its normal look.
+        const resolved = SP.viewAnchors(v.view)
+          .map((a) => SP.resolveAnchor(a, 'time', walk.glass))
+          .filter((r): r is NonNullable<typeof r> => r != null);
+        const named = [...SP.viewAnchors(v.view), ...TT.viewTapTargets(walk, v.view)];
+        const keys = SP.focusKeys(resolved, named);
+        for (const a of named) {
+          const m = /^(key|lane):(.+)$/.exec(a);
+          if (m && !keys.includes(m[2])) bad.push(`${size.name} ${v.id}: ${m[2]} would be walkDim`);
+        }
+      }
+      assert.deepEqual(bad, []);
+    }
+    const host = code('src/features/lab/walkthrough/WalkthroughHost.tsx');
+    assert.match(host, /tap: \{ position: 'absolute', borderWidth: 3, borderColor: colors\.amber, borderRadius: 12 \},/, 'the pulse ring is an outline: nothing drawn over the control');
+    assert.match(host, /setWalkFocus\(true, focusKeys\(resolved, \[\.\.\.anchors, \.\.\.tapList\]\)\);/);
+    assert.doesNotMatch(code('src/screens/lab/rack/RackUnit.tsx'), /laneRow[^\n]*opacity/, 'the lane itself is never faded');
+  });
   it('the keep-out tiers: controls, tap targets, the dock and the lane are HARD; a display part is SOFT; the reading area is given up first', () => {
     const k = LY.cardKeepOut({
       lit: [
@@ -1097,5 +1126,41 @@ describe('17. every instruction says what to tap, what opens and what to pick (o
     }
     for (const s of walk.steps) assert.ok(s.do.length <= T.WALK_BUDGET.do, `${s.id}: ${s.do.length}`);
     assert.equal(T.WALK_BUDGET.do, 200);
+  });
+});
+
+describe('18. no card text asserts a value the screen contradicts (owner 2026-11-29: "TIME is already at 500 ms" while it reads 102 ms)', async () => {
+  const RQ = await import('../src/features/lab/walkthrough/requires.ts');
+  const walk = DELAY_WALK;
+  const step4 = walk.steps.find((s) => s.id === 'delay.feedback')!;
+  const OK = { playing: false, source: 'click', tempo: 120, time: 500, fdbk: 0.25, mix: 0.5, pingpong: 0, repeatdamping: 20000 };
+  it('step 4: "already" only when true; otherwise the restore lines lead, TIME first, then MIX, then the action', () => {
+    assert.equal(RQ.stepDoNow(step4, OK).text, step4.do);
+    assert.deepEqual(RQ.stepDoNow(step4, OK).lead, []);
+    const off = RQ.stepDoNow(step4, { ...OK, time: 102, mix: 1 });
+    assert.doesNotMatch(off.text, /already/);
+    assert.deepEqual(off.lead, [
+      'First, TIME needs to read 500 ms: tap TIME, then drag the slider all the way up.',
+      'Then MIX needs to read 50%: tap MIX and pick 50%.',
+    ]);
+    assert.equal(off.text, 'Tap FDBK and pick 25% from its row of settings, then pick 75%.');
+    assert.deepEqual(RQ.stepDoNow(step4, { ...OK, mix: 1 }).lead, ['Then MIX needs to read 50%: tap MIX and pick 50%.']);
+    // The pulse goes the same way: TIME's slider, then MIX, then FDBK.
+    assert.deepEqual(step4.tapTargets!.slice(0, 3), ['lane:time', 'key:mix', 'chip:mix']);
+  });
+  it('RATCHET: a DO says a value is there only in its `given` sentence, which the walk shows only while the step\u2019s keep rules hold', () => {
+    for (const s of walk.steps) {
+      const rest = s.given ? s.do.slice(s.given.length) : s.do;
+      if (s.given) {
+        assert.ok(s.do.startsWith(s.given), `${s.id}: the DO starts with its given sentence`);
+        assert.ok((s.keep ?? []).length > 0, `${s.id}: a given sentence needs keep rules to check it`);
+      }
+      assert.doesNotMatch(rest, /\balready\b/, `${s.id}: "already" outside its given sentence`);
+      if (!s.given) assert.doesNotMatch(s.do, /\balready\b/, `${s.id}: says a value is already there without a keep check`);
+    }
+    const host = code('src/features/lab/walkthrough/WalkthroughHost.tsx');
+    assert.match(host, /const doNow = view\.kind === 'do' \? stepDoNow\(view\.step, state\) : null;/);
+    assert.match(host, /\{\(doNow\?\.lead \?\? \[\]\)\.map\(\(l\) => \(/, 'the keep lines lead the DO');
+    assert.doesNotMatch(host, /\.\.\.keepHints,/, 'no longer trailing the DO');
   });
 });
