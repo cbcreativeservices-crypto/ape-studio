@@ -41,8 +41,16 @@ import { SpectrogramScreen } from '../screens/tools/SpectrogramScreen';
 import { ToolsHubScreen } from '../screens/tools/ToolsHubScreen';
 import { ToolDemoPreview } from '../screens/tools/ToolDemoPreview';
 import { CalcWorkspaceScreen } from '../screens/lab/calc/CalcWorkspaceScreen';
+// Guided walkthrough wave 1 (2026-11-29): `#labpreview/ReverbLab`.
+import { ReverbLabScreen } from '../screens/lab/fxLabConfigs';
 import { EqModuleScreen } from '../screens/lab/eq/EqModuleScreen';
 import { CompressionLabScreen, DelayLabScreen, GateLabScreen, LimiterLabScreen, StereoLabScreen } from '../screens/lab/fxLabConfigs';
+// Guided walkthrough wave 1 (2026-11-29): `#labpreview/ChorusLab`.
+import { ChorusLabScreen } from '../screens/lab/fxLabConfigs';
+// Guided walkthrough wave 1 (2026-11-29): `#labpreview/FlangerLab`.
+import { FlangerLabScreen } from '../screens/lab/fxLabConfigs';
+// Guided walkthrough wave 1 batch B (2026-11-30).
+import { DistortionLabScreen, PhaseLabScreen, PhaserLabScreen } from '../screens/lab/fxLabConfigs';
 // Beginner waves (F7a, 2026-11-15): the Smart Processors hub and the EQ Lab menu at 390.
 import { SmartProcessorsLabScreen } from '../screens/lab/deesser/SmartProcessorsLabScreen';
 import { EqLabHomeScreen } from '../screens/lab/eq/EqLabHomeScreen';
@@ -236,8 +244,14 @@ const LAB_PREVIEW_SCREENS: Record<string, ComponentType> = {
   CompressionLab: CompressionLabScreen as ComponentType,
   GateLab: GateLabScreen as ComponentType,
   StereoLab: StereoLabScreen as ComponentType,
+  ReverbLab: ReverbLabScreen as ComponentType,
   // Guided walkthrough pilot (2026-11-29): `#labpreview/DelayLab`.
   DelayLab: DelayLabScreen as ComponentType,
+  ChorusLab: ChorusLabScreen as ComponentType,
+  FlangerLab: FlangerLabScreen as ComponentType,
+  PhaserLab: PhaserLabScreen as ComponentType,
+  DistortionLab: DistortionLabScreen as ComponentType,
+  PhaseLab: PhaseLabScreen as ComponentType,
   LimiterLab: LimiterLabScreen as ComponentType,
   SmartProcessorsLab: SmartProcessorsLabScreen as ComponentType,
   EqLabHome: EqLabHomeScreen as ComponentType,

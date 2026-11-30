@@ -23,7 +23,7 @@ import { hapticsEnabled } from '../../../features/settings/store';
 // (register-only, nothing runs unless a walk asks) and tells the walk it was
 // used (H9's idle clock). Both leaf modules.
 import { useGuideRegion } from '../../../features/lab/screenGuide/guideRegions';
-import { noteWalkUse } from '../../../features/lab/walkthrough/walkFocus';
+import { noteLockedTap, noteWalkUse, useWalkFocus, walkNames } from '../../../features/lab/walkthrough/walkFocus';
 
 /** What DockStrip hands each key: its width when the keys are not equal, and
  *  where to report the least width its words need. `padX` (ADDITIVE,
@@ -143,18 +143,22 @@ export function DockButton({
    * flashes amber for a moment — long enough to see, short enough not to be
    * mistaken for a selected state.
    */
+  /** The walk card on screen names this key (rule 8: a named control looks live, G3). */
+  const walkNamed = walkNames(useWalkFocus(), anchorId);
   const [fired, setFired] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const handlePress = useCallback(() => {
     if (hapticsEnabled()) void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
     noteWalkUse(anchorId);
+    // A LOCKED key changes nothing, so the walk counts the tap itself (H1).
+    if (dim) noteLockedTap(anchorId);
     if (isAction) {
       setFired(true);
       if (timer.current) clearTimeout(timer.current);
       timer.current = setTimeout(() => setFired(false), 220);
     }
     onPress();
-  }, [isAction, onPress]);
+  }, [isAction, onPress, dim, anchorId]);
 
   /**
    * SHRINK TO FIT, NEVER "…" (owner 2026-10-19: "shrink cut-off dock words
@@ -324,7 +328,9 @@ export function DockButton({
         // Every key now answers the finger.
         pressed && styles.btnPressed,
         fired && styles.btnFired,
-        dim && { opacity: 0.45 },
+        // A LOCKED key the walk card names looks live and ready (rule 8, G3):
+        // its face still reads LOCKED and a tap still prints why.
+        dim && !walkNamed && { opacity: 0.45 },
         // The walkthrough's look: never `dim`, never locked; it still fires.
         walkDim && !dim && styles.walkDim,
       ]}

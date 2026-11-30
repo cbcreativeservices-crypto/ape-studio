@@ -191,9 +191,53 @@ export function placeCard(i: {
     const br = pick(bands(display), need) ?? pick(bands(display), scrollFloor) ?? tallest(bands(display).filter(([a, b]) => b - a >= shrinkFloor));
     if (br) return place(br);
   }
-  // 3. Only then over a SOFT spot, never a control.
-  const b3 = pick(bands(i.hard), need) ?? pick(bands(i.hard), scrollFloor) ?? pick(bands(i.hard), shrinkFloor) ?? tallest(bands(i.hard)) ?? [lo, hi];
-  return place(b3);
+  // 3. Only then over a SOFT spot, never a control — and where it covers the
+  //    LEAST of what to watch (Reverb builder 2026-11-29: the display card
+  //    landed square on the display with a tray open): leastCover.
+  const hb = bands(i.hard);
+  const lc = leastCover(hb.length ? hb : [[lo, hi]], { need, scrollFloor, shrinkFloor, soft: i.soft, readouts: i.readouts ?? [], may: i.may ?? [], primary: i.primary ?? null });
+  return { top: lc.top, maxHeight: lc.maxHeight };
+}
+
+/**
+ * The last tier's spot (placeCard step 3): inside the bands free of every HARD
+ * spot, the card slides to where it covers the least of the SOFT spots (the
+ * display parts to watch), then the readouts, then the reading area. Bands
+ * that hold the whole card come first, then a scrolling card, then a shrunk
+ * one, then whatever is left. Pure; exported for the tests.
+ */
+export function leastCover(
+  free: readonly (readonly [number, number])[],
+  i: { need: number; scrollFloor: number; shrinkFloor: number; soft: readonly Rect[]; readouts: readonly Rect[]; may: readonly Rect[]; primary: Rect | null },
+): { top: number; maxHeight: number } {
+  const cover = (y0: number, y1: number) => {
+    const part = (rs: readonly Rect[], w: number) => rs.reduce((s, r) => s + Math.max(0, Math.min(y1, r.y + r.h) - Math.max(y0, r.y)) * r.w * w, 0);
+    return part(i.soft, 1) + part(i.readouts, 0.6) + part(i.may, 0.3);
+  };
+  const cls = (h: number) => (h >= i.need ? 0 : h >= i.scrollFloor ? 1 : h >= i.shrinkFloor ? 2 : 3);
+  let best: { top: number; maxHeight: number; c: number; cov: number; d: number; h: number } | null = null;
+  for (const [a, b] of free) {
+    const h = Math.min(i.need, b - a);
+    if (h < 1) continue;
+    const edges = [a, b - h, ...[...i.soft, ...i.readouts].flatMap((r) => [r.y + r.h + CARD_GAP, r.y - CARD_GAP - h])];
+    for (const e of edges) {
+      const t = Math.max(a, Math.min(b - h, e));
+      const p = i.primary;
+      const d = p ? (t + h <= p.y ? p.y - (t + h) : t >= p.y + p.h ? t - (p.y + p.h) : 0) : 0;
+      const cand = { top: Math.round(t), maxHeight: Math.round(b - t), c: cls(h), cov: cover(t, t + h), d, h };
+      // A band that holds the whole card: the least covered. Otherwise never
+      // a sliver: the TALLEST band first (the card scrolls or shrinks least),
+      // and only between equally tall spots the least covered.
+      const better = (x: typeof cand, y: typeof cand) => {
+        if (x.c !== y.c) return x.c < y.c;
+        if (x.c > 0 && Math.abs(x.h - y.h) > 0.5) return x.h > y.h;
+        if (Math.abs(x.cov - y.cov) > 0.5) return x.cov < y.cov;
+        return x.d < y.d;
+      };
+      if (!best || better(cand, best)) best = cand;
+    }
+  }
+  return best ? { top: best.top, maxHeight: best.maxHeight } : { top: Math.round(free[0]?.[0] ?? 0), maxHeight: Math.round((free[0]?.[1] ?? 0) - (free[0]?.[0] ?? 0)) };
 }
 
 /** A NOTICE split at its first sentence: that much always shows (owner
@@ -225,7 +269,14 @@ export type PlaceSpot = { rect: Rect; hard: boolean; key: string };
  *   avoid    — another key's open tray, or ▾ SHOW DISPLAY while asked for:
  *              given up first, with the reading area (MAY): it is not this
  *              card's control, and a card's hint says when to close it;
- *   rolling  — a NOTICE shows: its spots count as controls (never covered).
+ *   rolling  — a NOTICE shows: its spots count as controls (never covered);
+ *   trayNamed — the open tray is one the card NAMES (tapTargets.ts trayNamed:
+ *              its key or a chip in it, from the words, a precondition or a
+ *              restore): then `avoid` is HARD, never given up (engine gap A,
+ *              2026-11-29: the step card sat on the open MIX tray whose
+ *              50% EVEN chip its own "First, …" line asked for).
+ * Every tap target in `taps` is HARD: the host passes cardTapTargets — the
+ * card's own words AND its preconditions' and restores' controls.
  */
 export function cardKeepOut(i: {
   lit: readonly PlaceSpot[];
@@ -235,15 +286,17 @@ export function cardKeepOut(i: {
   avoid: Rect | null;
   rolling: boolean;
   noticeKeys: ReadonlySet<string>;
+  trayNamed?: boolean;
 }): { hard: Rect[]; soft: Rect[]; readouts: Rect[]; may: Rect[] } {
   const reading = (l: PlaceSpot) => l.key.startsWith('well:');
   const readout = (l: PlaceSpot) => l.key === 'readouts' || l.key.startsWith('bezel:');
   const hardLit = (l: PlaceSpot) => l.hard || (i.rolling && i.noticeKeys.has(l.key) && !reading(l) && !readout(l));
+  const ownTray = i.avoid && i.trayNamed ? [i.avoid] : [];
   return {
-    hard: [...i.lit.filter(hardLit).map((l) => l.rect), ...i.blocks, ...i.taps],
+    hard: [...i.lit.filter(hardLit).map((l) => l.rect), ...i.blocks, ...i.taps, ...ownTray],
     soft: [...i.lit.filter((l) => !hardLit(l) && !reading(l) && !readout(l)).map((l) => l.rect), ...i.watch],
     readouts: i.lit.filter((l) => !hardLit(l) && readout(l)).map((l) => l.rect),
-    may: [...i.lit.filter(reading).map((l) => l.rect), ...(i.avoid ? [i.avoid] : [])],
+    may: [...i.lit.filter(reading).map((l) => l.rect), ...(i.avoid && !i.trayNamed ? [i.avoid] : [])],
   };
 }
 

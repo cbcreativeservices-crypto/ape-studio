@@ -39,7 +39,12 @@ export const list = (a: AnchorId | AnchorId[] | undefined): AnchorId[] => (a == 
  *  a NEEDS SOUND notice its NOTICE spot; the intro nothing; Free play is not
  *  dimmed at all. */
 export function viewAnchors(v: WalkView): AnchorId[] {
-  if (v.kind === 'intro' || v.kind === 'free') return [];
+  if (v.kind === 'intro') return [];
+  // The end card carrying the last step's NOTICE (Reverb builder 2026-11-29:
+  // "Only the wash is left on OUT" while the card sat on ▸ OUT): its NOTICE's
+  // spots, so placement keeps them clear as on a DO card. Free play is still
+  // never dimmed (the host draws no dim on it).
+  if (v.kind === 'free') return v.notice ? list(v.notice.step.noticeAnchor ?? v.notice.step.anchor) : [];
   if (v.kind === 'tour') return list(v.card.anchor);
   if (v.kind === 'listen') return list(v.step.noticeAnchor ?? v.step.anchor);
   const notice = v.notice ? list(v.notice.step.noticeAnchor ?? v.notice.step.anchor) : [];

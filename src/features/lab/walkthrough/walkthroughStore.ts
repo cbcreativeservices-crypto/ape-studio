@@ -71,6 +71,19 @@ export function autoStartFrom(entry: WalkEntry | undefined, version: number): nu
   return null;
 }
 
+/**
+ * Does the walk own this visit (it will run: a first visit, or the one
+ * resume)? Then nothing else claims the arrival — the Sound Safety arrival ask
+ * is not made; it comes at the first ▶ (owner rule 1; Phaser builder E2,
+ * 2026-11-30: a resumed walk got the arrival sheet). 'loading' while the
+ * store is read; a failed read owns nothing (nothing auto-starts).
+ */
+export function walkOwnsVisit(entry: 'loading' | 'unreadable' | WalkEntry | undefined, version: number): boolean | 'loading' {
+  if (entry === 'loading') return 'loading';
+  if (entry === 'unreadable') return false;
+  return autoStartFrom(entry, version) != null;
+}
+
 /** 'loading' | 'unreadable' | the saved entry (undefined = never run). */
 export function useWalkEntry(id: string): 'loading' | 'unreadable' | WalkEntry | undefined {
   const saved = store.use();

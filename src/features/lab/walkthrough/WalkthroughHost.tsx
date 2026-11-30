@@ -54,9 +54,9 @@ import { useScreenGuideTakeover, type ScreenGuideTakeoverHandlers } from '../scr
 import { SCREEN_INTRO_TEXT, SCREEN_INTRO_WALK_NOTE } from '../screenGuide/types';
 import { leafHolds, ruleLeaves, ruleParams, ruleShowable, showMePlan } from './evaluate';
 import { controlName, paramControl, touchSpots, watchSpots, TOUCH_HOLD_MS } from './touch';
-import { pulseTargets, tapTargetDone, usedName, viewTapTargets, type TapContext } from './tapTargets';
+import { cardTapTargets, laneHintFor, ownTray, pulseTargets, usedName, type TapContext } from './tapTargets';
 import { focusKeys, list, resolveAnchor, viewAnchors, type Resolved } from './spots';
-import { noticeStepOf, stepDoNow, unmetRequires, viewRestore } from './requires';
+import { cardAsks, noticeRequires, noticeStepOf, stepBlockedReason, stepUnblockedHolds, unmetRequires } from './requires';
 import { createDoneGate, DONE_FLASH_MS, doneAnnouncement, NEXT_TASK_LIGHT_MS, nextTaskLabel, nextTaskLit, SEGUE_TEXT, type DoneGate } from './segue';
 import * as Haptics from 'expo-haptics';
 import { hapticsEnabled } from '../../settings/store';
@@ -64,7 +64,7 @@ import { ATTENTION_PULSE_MS, usePulseStyle } from '../attentionPulse';
 import { createWalkRunner, walkItems, type WalkRunner, type WalkView } from './flow';
 import { CARD_GAP, CARD_MIN_H, cardKeepOut, clipRect, compactHeight, dimPanes, firstSentence, glassRect, overlaps, padRect, placeCard, TAP_PAD, type CardSlot, type Rect } from './layout';
 import { GuideMeMenu } from './GuideMeKey';
-import { onWalkStartRequest, onWalkUse, setWalkFocus, setWalkHandoff, setWalkUp, takeWalkHandoff, useRackDrag, useRackFull, useRackLane, useRackTray } from './walkFocus';
+import { onWalkStartRequest, onWalkUse, setWalkFocus, setWalkHandoff, setWalkUp, takeWalkHandoff, useLockedTaps, useRackDrag, useRackFull, useRackLane, useRackTray } from './walkFocus';
 import { autoStartFrom, markWalkAt, markWalkEnded, useWalkEntry } from './walkthroughStore';
 import { WALK_IDLE_MS, type AnchorId, type DoneRule, type WalkBinding, type WalkStep } from './types';
 
@@ -147,6 +147,10 @@ type Layout = {
   displayMissing: boolean;
   coveredBy: string | null;
   avoid: Rect | null;
+  /** The card this was measured for (cardKey): a card is never PLACED from
+   *  another card's layout (engine gap A, 2026-11-29: on NEXT the new card
+   *  was placed from the last card's spots and tap targets for a moment). */
+  forKey: string;
 };
 
 const sameRects = (a: readonly Rect[], b: readonly Rect[]) =>
@@ -162,6 +166,7 @@ function sameLits(a: Lit[], b: Lit[]): boolean {
 
 function sameLayout(a: Layout | null, b: Layout): boolean {
   if (!a) return false;
+  if (a.forKey !== b.forKey) return false;
   if (a.W !== b.W || a.H !== b.H || a.tabsBottom !== b.tabsBottom || a.displayMissing !== b.displayMissing || a.coveredBy !== b.coveredBy) return false;
   if (JSON.stringify(a.avoid) !== JSON.stringify(b.avoid)) return false;
   return sameLits(a.lit, b.lit) && sameLits(a.taps, b.taps) && sameRects(a.blocks, b.blocks) && sameRects(a.watch, b.watch);
@@ -200,7 +205,11 @@ function blockedReason(rule: DoneRule | undefined, blocked: WalkBinding['blocked
 }
 
 export function WalkthroughHost({ binding, session }: { binding: WalkBinding; session?: string }) {
-  const { walk, state, setters, blocked } = binding;
+  const { walk, state: pageState, setters, blocked } = binding;
+  // H1: a LOCKED key's tap reaches the walk as `event:lockedtap:<name>`
+  // (walkFocus noteLockedTap), merged into what the page reports.
+  const lockedTaps = useLockedTaps();
+  const state = useMemo(() => (Object.keys(lockedTaps).length ? { ...pageState, ...lockedTaps } : pageState), [pageState, lockedTaps]);
   const bypass = devBypass('alwaysShowIntros');
   const entry = useWalkEntry(walk.id);
   const autoAt = entry === 'loading' || entry === 'unreadable' ? null : autoStartFrom(entry, walk.version);
@@ -284,6 +293,8 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
   const runner = runnerRef.current;
   const view = running && runner ? runner.view() : null;
   const at = view?.at ?? -1;
+  /** Which card is up: a new card (or its NOTICE folding) is a new key. */
+  const cardKey = view ? `${view.kind}:${at}:${(view.kind === 'do' || view.kind === 'free') && view.notice ? view.notice.n : ''}` : '';
 
   // The store: what really showed (never under the dev bypass).
   useEffect(() => {
@@ -326,7 +337,27 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
   }, [running, busyId, signalId]);
 
   // Leaving the page mid-walk: progress stays where it was (resume once).
-  useEffect(() => () => endRef.current('left'), []);
+  // G4 (Gate builder 2026-11-30: the card vanished mid-walk, store still
+  // "partial"): when this host unmounts while the walk runs but the lab visit
+  // goes on (a tab switch to LEARN / CHECK and back, a re-layout that remounts
+  // the host), the walk hands itself over to the next host of the SAME visit
+  // (the `session`), which carries on at the same card — exactly the LEARN
+  // opener's handoff. Before, the screen's first-visit slot was already used,
+  // so nothing restarted it and the card was simply gone. A new visit has a
+  // new session and takes nothing.
+  const walkIdRef = useRef(walk.id);
+  walkIdRef.current = walk.id;
+  const sessionRef = useRef(session);
+  sessionRef.current = session;
+  useEffect(
+    () => () => {
+      const r = runnerRef.current;
+      const visit = sessionRef.current;
+      if (r && visit != null && r.view().kind !== 'free') setWalkHandoff({ walkId: walkIdRef.current, session: visit, at: r.at() });
+      endRef.current('left');
+    },
+    [],
+  );
 
   // ── the page reported a change: check the step (after every change) ──
   const [idle, setIdle] = useState(false);
@@ -439,7 +470,10 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
     poke();
     // Judged only once the finger is off the slider (never mid-drag).
     const was = r.view();
+    const passedBefore = r.passed().length;
     const res = g.change(state, draggingRef.current, Date.now());
+    // SEQ PROGRESS moved (a seq passed one more value): the pulse moves on now.
+    if (r.passed().length !== passedBefore) bump();
     if (res === 'done') {
       // THE BEAT: the change stays in view, lit, its readout with a green ✓;
       // a haptic tick where haptics are on (never on the web). Then the card changes.
@@ -458,7 +492,9 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
     // so it stays up to be read.
     const v = r.view();
     const ns = noticeStepOf(v);
-    const held = ns ? unmetRequires(ns.requires, state).length > 0 : false;
+    // THE HAND-OFF (requires.ts noticeRequires): never held by a value the
+    // next task itself asks the student to change.
+    const held = ns ? unmetRequires(noticeRequires(v), state).length > 0 : false;
     if (held || noticeHeldRef.current) flipAtRef.current = Date.now();
     noticeHeldRef.current = held;
     // `dragging`: the finger lifting is a change to judge.
@@ -549,7 +585,7 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
     const v = runnerRef.current?.view();
     const n = v && (v.kind === 'do' || v.kind === 'free') ? v.notice : v && v.kind === 'listen' ? { step: v.step } : undefined;
     if (!n) return;
-    const unmet = unmetRequires(n.step.requires, stateRef.current);
+    const unmet = v ? unmetRequires(noticeRequires(v), stateRef.current) : [];
     AccessibilityInfo.announceForAccessibility(unmet.length ? `${doneAnnouncement(n.step)} ${unmet.map((u) => u.restore).join(' ')}` : doneAnnouncement(n.step));
   }, [doneFlash]);
 
@@ -561,17 +597,21 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
   const shown = running && focused && !full && !menu;
   // A NOTICE (or Tour line) waiting for its restore: the controls that bring
   // it back light and pulse first (requires.ts).
-  const restore = view ? viewRestore(view, state) : null;
+  // CARD ASKS (requires.ts cardAsks): each ask once (G2), nothing the page
+  // says cannot be done now (▶ on the web).
+  const asks = view ? cardAsks(view, state, blocked) : null;
+  const restore = asks?.restore ?? null;
   // PRECONDITIONS (requires.ts stepDoNow): an unmet one leads the DO, and its
   // controls light and pulse first.
-  const doNow = view?.kind === 'do' ? stepDoNow(view.step, state) : null;
+  const doNow = asks?.doNow ?? null;
   const restoreKey = [...new Set([...(restore?.tap ?? []), ...(doNow?.tap ?? [])])].join('|');
   const anchors = useMemo(
     () => (view ? [...new Set([...viewAnchors(view), ...(restoreKey ? (restoreKey.split('|') as AnchorId[]) : [])])] : []),
     [view, restoreKey],
   );
   // What this card's words tell the student to tap, in order (tapTargets.ts).
-  const tapKey = view ? [...new Set([...(restore?.tap ?? []), ...(doNow?.tap ?? []), ...viewTapTargets(walk, view)])].join('|') : '';
+  // cardTapTargets: the restore's, the preconditions' and the words' own, all HARD keep-out.
+  const tapKey = view ? cardTapTargets(walk, view, state, blocked).join('|') : '';
   const tapList = useMemo(() => (tapKey ? (tapKey.split('|') as AnchorId[]) : []), [tapKey]);
   const [turn, setTurn] = useState(0);
   // A value a step needs kept (its hint is showing): its control and readout
@@ -583,6 +623,9 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
           .flatMap((k) => ruleParams(k.rule).map((p) => paramControl(walk, p)))
       : [];
   const keepKey = keepNames.join('|');
+  /** The open tray is this card's own (tapTargets.ts ownTray): HARD keep-out. */
+  //  (A broken `keep` asks for its control too: "First, MIX needs to read …".)
+  const trayOwn = view ? ownTray(walk, view, trayOpen, [...tapList, ...keepNames.map((n) => `key:${n}` as AnchorId)], state) : false;
   const resolved = useMemo(() => {
     const keep = keepKey ? keepKey.split('|').flatMap((n) => touchSpots(walk, n)) : [];
     const own = [...new Set([...anchors, ...keep])];
@@ -593,11 +636,13 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
       const r = resolveAnchor(a, lane, walk.glass);
       if (r) out.push({ ...r, touch: true });
     }
-    // The open tray of a key this card explains is lit with it (its chips
-    // are what the student taps next).
-    if (trayOpen && out.some((r) => r.keyName === trayOpen)) out.push({ key: 'tray', region: 'tray', hard: true });
+    // The open tray of a key this card explains, or whose chip it names (a
+    // tap target, a precondition, a restore: tapTargets.ts trayNamed), is lit
+    // with it and is HARD keep-out (its chips are what the student taps next).
+    // A key just touched opens its tray: kept clear while the touch lasts.
+    if (trayOpen && (trayOwn || out.some((r) => r.touch && r.keyName === trayOpen))) out.push({ key: 'tray', region: 'tray', hard: true });
     return out;
-  }, [anchors, lane, walk, trayOpen, touched, keepKey]);
+  }, [anchors, lane, walk, trayOpen, touched, keepKey, trayOwn]);
   // What lights when the controls this card names are touched (touch.ts): the
   // card keeps off those readout / display parts too (KEEP-OUT, below).
   const watchKey = useMemo(() => {
@@ -700,12 +745,12 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
     // Another key's open tray: given up before any part of the display (MAY).
     const tp = trayR && !lit.some((l) => l.key === 'tray') ? padRect(trayR) : null;
     const avoid = tp ? { x: Math.round(tp.x), y: Math.round(tp.y), w: Math.round(tp.w), h: Math.round(tp.h) } : null;
-    const next: Layout = { W: root.w, H: root.h, tabsBottom: tabsR ? tabsR.y + tabsR.h : 0, lit, taps, blocks, watch, displayMissing, coveredBy, avoid };
+    const next: Layout = { W: root.w, H: root.h, tabsBottom: tabsR ? tabsR.y + tabsR.h : 0, lit, taps, blocks, watch, displayMissing, coveredBy, avoid, forKey: cardKey };
     if (!sameLayout(layoutRef.current, next)) {
       layoutRef.current = next;
       setLayout(next);
     }
-  }, [resolved, trayOpen, tapList, watchList, lane, walk.glass]);
+  }, [resolved, trayOpen, tapList, watchList, lane, walk.glass, cardKey]);
   useEffect(() => {
     if (!shown) return undefined;
     const soon = runSoon(() => void measure());
@@ -794,7 +839,7 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
    * It closes on SHOW LESS and on every new card.
    */
   const [expanded, setExpanded] = useState(false);
-  const viewKey = view ? `${view.kind}:${at}:${(view.kind === 'do' || view.kind === 'free') && view.notice ? view.notice.n : ''}` : '';
+  const viewKey = cardKey;
   useEffect(() => {
     setExpanded(false);
   }, [viewKey]);
@@ -821,20 +866,19 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
   if (!shown || !view) return menuNode;
 
   const L = layout;
+  /** The layout was measured for THIS card. */
+  const placed = L != null && L.forKey === cardKey;
   const step = view.kind === 'do' || view.kind === 'listen' ? view.step : null;
   const stepBlocked = view.kind === 'do' ? blockedReason(view.step.done, blocked) : null;
-  // "Tap TIME first…" only while the step still needs TIME moved: never
-  // beside a pulse on another key once TIME already reads right.
-  const laneSet = (n: string) =>
-    view.kind === 'do' &&
-    tapTargetDone(`lane:${n}`, { walk, rule: view.step.done, keep: (view.step.keep ?? []).map((k) => k.rule), state, used: new Set(), tray: null });
-  const laneHint =
-    view.kind === 'do'
-      ? list(view.step.anchor)
-          .filter((a) => a.startsWith('lane:'))
-          .map((a) => a.slice(5))
-          .find((n) => n !== lane && !laneSet(n))
-      : undefined;
+  // G1: ▶ (or any control the page cannot use now) in the step's `requires`
+  // blocks it too (requires.ts stepBlockedReason reads done + requires).
+  const blockedNow = stepBlocked ?? (view.kind === 'do' ? stepBlockedReason(view.step, blocked) : null);
+  /** Everything this step asks for that CAN be done here already holds. */
+  const restHolds = view.kind !== 'do' || stepUnblockedHolds(view.step, state, blocked);
+  // "Tap TIME first…" (tapTargets.ts laneHintFor): on a DO only while the
+  // step still needs TIME moved; on a Tour card about the slider whenever the
+  // slider holds another control (picking CLICK hands it to TEMPO).
+  const laneHint = laneHintFor(walk, view, lane, state);
   const label = (n: string) => walk.labels?.[n] ?? n.toUpperCase();
   // The DO as it may be said now (`doNow`, above): preconditions and keep hints lead it.
   const needsDisplay = anchors.some((a) => a === 'display' || a.startsWith('glass:'));
@@ -843,15 +887,19 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
     needsDisplay && L?.displayMissing ? WALK_TEXT.displayHidden : null,
     L?.coveredBy ? WALK_TEXT.trayCovers(label(L.coveredBy)) : null,
     laneHint ? WALK_TEXT.laneHint(label(laneHint)) : null,
-    stepBlocked ? `${stepBlocked} ${WALK_TEXT.nextHint}` : null,
+    blockedNow ? (restHolds ? `${blockedNow} ${WALK_TEXT.nextHint}` : blockedNow) : null,
   ];
-  const showNext = view.kind === 'do' ? stepBlocked != null || reader || !view.step.done : true;
+  // A blocked step offers NEXT only once the rest of its rule holds, so the
+  // NOTICE that rolls in is true (requires.ts stepUnblockedHolds).
+  const showNext = view.kind === 'do' ? (blockedNow != null && restHolds) || reader || !view.step.done : true;
   // The one-line form only for a plain DO card: nothing else it must say.
   const compactOk = view.kind === 'do' && !view.notice && !showNext && !(idle && view.kind === 'do') && hints.every((h) => !h);
 
-  const rolling = (view.kind === 'do' && view.notice != null) || view.kind === 'listen';
+  // The end card carrying the last NOTICE keeps that NOTICE's spots clear,
+  // exactly as a DO card does (Reverb builder 2026-11-29).
+  const rolling = ((view.kind === 'do' || view.kind === 'free') && view.notice != null) || view.kind === 'listen';
   const noticeKeys = new Set<string>(
-    view.kind === 'do' && view.notice
+    (view.kind === 'do' || view.kind === 'free') && view.notice
       ? list(view.notice.step.noticeAnchor ?? view.notice.step.anchor)
       : view.kind === 'listen'
         ? list(view.step.noticeAnchor ?? view.step.anchor)
@@ -866,7 +914,7 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
   // own open tray; it shrinks and scrolls inside, then gives up the reading
   // area, before it covers a part of the display it names. The intro and Free
   // play cards keep off the dock, the lane and their tap targets too.
-  const readOnly = view.kind === 'intro' || view.kind === 'free' || !placeLit.length;
+  const readOnly = view.kind === 'intro' || (view.kind === 'free' && !view.notice) || !placeLit.length;
   const keepOut = L
     ? cardKeepOut({
         lit: readOnly ? [] : placeLit,
@@ -874,6 +922,8 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
         blocks: L.blocks,
         watch: readOnly ? [] : L.watch,
         avoid: L.avoid,
+        // The open tray is the card's own when the card names it (tapTargets.ts trayNamed).
+        trayNamed: trayOwn,
         // READ MORE open: the NOTICE's display spots may be covered while reading.
         rolling: rolling && !expanded,
         noticeKeys,
@@ -911,6 +961,8 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
     used,
     tray: trayOpen,
     blocked,
+    // The runner's seq progress (engine gap E1): a passed seq value is done.
+    passed: new Set(runnerRef.current?.passed() ?? []),
   };
   // HANDOFF: until the next task lights, only the NOTICE's spots (and a
   // restore's controls) are lit; placement above already keeps clear of all.
@@ -941,7 +993,10 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
   const panes = L && dimmed && !lowLight ? dimPanes(holes, L.W, L.H) : [];
 
   const next = () => {
-    runnerRef.current?.next();
+    // NEVER A FALSE NOTICE: NEXT on a DO whose rule does not hold (a screen
+    // reader's NEXT) passes the step without rolling its NOTICE in.
+    if (view.kind === 'do' && !restHolds) runnerRef.current?.skipStep();
+    else runnerRef.current?.next();
     bump();
   };
   const skip = () => {
@@ -1029,8 +1084,11 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
           : null}
         {slot ? (
           <View
-            pointerEvents="box-none"
-            style={[styles.cardSlot, slot.top != null ? { top: slot.top } : null, slot.bottom != null ? { bottom: slot.bottom } : null]}
+            // PLACED ONLY FROM ITS OWN LAYOUT (engine gap A): until this card's
+            // spots and tap targets are measured it is laid out unseen and
+            // takes no touch, so it never shows over the last card's gaps.
+            pointerEvents={placed ? 'box-none' : 'none'}
+            style={[styles.cardSlot, slot.top != null ? { top: slot.top } : null, slot.bottom != null ? { bottom: slot.bottom } : null, placed ? null : styles.unplaced]}
           >
             {body}
           </View>
@@ -1370,13 +1428,39 @@ function WalkCard({
   const hasScroll = view.kind === 'intro' || hasWhy;
   const [topH, setTopH] = useState(0);
   const [botH, setBotH] = useState(0);
+  /** The controls at the foot (Skip this step › / Show me, ‹ BACK / NEXT ›). */
+  const [ctlH, setCtlH] = useState(0);
   const CARD_PAD = 16;
   const CARD_GAP_IN = 6;
+  /** The card's 1 pt border, top and bottom. */
+  const CARD_BORDER = 2;
   const fixedH = compact
     ? Math.round(layH)
     : topH > 0
-      ? Math.round(CARD_PAD + topH + botH + (botH > 0 ? CARD_GAP_IN : 0) + (hasScroll ? CARD_GAP_IN : 0))
+      ? Math.round(CARD_PAD + CARD_BORDER + topH + botH + (botH > 0 ? CARD_GAP_IN : 0) + (ctlH > 0 ? ctlH + CARD_GAP_IN : 0) + (hasScroll ? CARD_GAP_IN : 0))
       : 0;
+  /**
+   * SQUEEZED (Reverb builder 2026-11-29: "Skip this step ›" / "Show me" cut
+   * off at the card's foot; Flanger step 1: NEXT › cut off): when placement
+   * has less room than the card's fixed part, the controls at the foot NEVER
+   * give way. The words above them (head, instruction, NOTICE, WHY) scroll
+   * together instead, the scroll bar flashing so the student sees there is more.
+   */
+  const squeezed = !compact && maxHeight != null && fixedH > 0 && maxHeight < fixedH - 1;
+  /**
+   * THE INSTRUCTION STAYS (rule 14; Limiter gap 1, Distortion, 2026-11-30: on
+   * a hand-off card the NEXT TASK's DO scrolled out of sight; the end card's
+   * last line went under DONE): squeezed, the head, the DONE line and the
+   * NOTICE scroll FIRST, while the next task's words (or the end card's) and
+   * the foot stay whole — as long as that leaves the scroll a usable window.
+   * Only on a card too small even for that do the words scroll as well.
+   */
+  const SQUEEZE_WINDOW = 44;
+  const keepWords = squeezed && maxHeight != null && maxHeight - (CARD_PAD + CARD_BORDER + botH + (ctlH > 0 ? ctlH + CARD_GAP_IN : 0) + 2 * CARD_GAP_IN) >= SQUEEZE_WINDOW;
+  const squeezeRef = useRef<ScrollView>(null);
+  useEffect(() => {
+    if (squeezed) squeezeRef.current?.flashScrollIndicators?.();
+  }, [squeezed, view.at, view.kind]);
   const natural = fixedH > 0 ? Math.round(fixedH + (hasScroll && !compact ? contentH : 0)) : 0;
   useEffect(() => {
     if (natural > 0) onHeight(natural, fixedH);
@@ -1404,6 +1488,11 @@ function WalkCard({
   useEffect(() => {
     if (overflows) setFolded(true);
   }, [overflows]);
+  // A squeezed card has words folded too: READ MORE stays (rule 32), so the
+  // student can open the card to its full size over the display.
+  useEffect(() => {
+    if (squeezed && hasScroll) setFolded(true);
+  }, [squeezed, hasScroll]);
   const moreBtn = hasScroll && onToggleMore != null && (expanded || overflows || folded);
   if (compact && view.kind === 'do') {
     return (
@@ -1425,15 +1514,8 @@ function WalkCard({
       </View>
     );
   }
-  return (
-    <View
-      ref={cardRef}
-      collapsable={false}
-      style={[styles.card, maxHeight ? { maxHeight } : null, justDone && doneGreen ? styles.cardDone : null]}
-      onLayout={(e) => setLayH(e.nativeEvent.layout.height)}
-      accessibilityLabel={head}
-    >
-      {/* TOP (fixed): head, the Tour line, DONE, the NOTICE's first sentence. */}
+  // TOP (fixed): head, the Tour line, DONE, the NOTICE's first sentence.
+  const topEl = (
       <View style={styles.group} onLayout={(e) => setTopH(e.nativeEvent.layout.height)}>
       <View style={styles.cardHead}>
         <Text style={[styles.headText, justDone || allDone ? styles.headDone : null]} accessibilityRole="header" numberOfLines={2}>
@@ -1478,17 +1560,9 @@ function WalkCard({
         </View>
       ) : null}
       </View>
-      {hasScroll ? (
-      <ScrollView
-        ref={scrollRef}
-        style={styles.bodyScroll}
-        contentContainerStyle={styles.body}
-        showsVerticalScrollIndicator
-        onLayout={(e) => setViewH(e.nativeEvent.layout.height)}
-        onContentSizeChange={(_w, h) => setContentH(h)}
-        onScroll={(e) => setScrollY(e.nativeEvent.contentOffset.y)}
-        scrollEventThrottle={64}
-      >
+  );
+  const scrollInner = (
+    <>
         {view.kind === 'intro' ? (
           <>
             {term ? (
@@ -1529,9 +1603,10 @@ function WalkCard({
             <Text style={styles.textSub}>{noticeOf.step.why}</Text>
           </View>
         ) : null}
-      </ScrollView>
-      ) : null}
-      {/* BOTTOM (fixed): ▾ MORE, the next task's DO, hints, buttons. */}
+    </>
+  );
+  // BOTTOM (fixed): ▾ MORE, the next task's DO, hints.
+  const wordsEl = (
       <View style={styles.group} onLayout={(e) => setBotH(e.nativeEvent.layout.height)}>
       {moreBtn ? (
         <Pressable
@@ -1587,6 +1662,11 @@ function WalkCard({
             {h}
           </Text>
         ))}
+      </View>
+  );
+  // THE FOOT (fixed, never clipped): the idle row and the nav buttons.
+  const ctlEl = (
+      <View style={styles.group} onLayout={(e) => setCtlH(e.nativeEvent.layout.height)}>
       {idle ? (
         <View style={styles.idleRow}>
           <Pressable onPress={onSkipStep} hitSlop={6} style={styles.linkBtn} accessibilityRole="button" accessibilityLabel="Skip this step">
@@ -1623,6 +1703,50 @@ function WalkCard({
         </View>
       ) : null}
       </View>
+  );
+  return (
+    <View
+      ref={cardRef}
+      collapsable={false}
+      style={[styles.card, maxHeight ? { maxHeight } : null, justDone && doneGreen ? styles.cardDone : null]}
+      onLayout={(e) => setLayH(e.nativeEvent.layout.height)}
+      accessibilityLabel={head}
+    >
+      {squeezed && keepWords ? (
+        <>
+          <ScrollView ref={squeezeRef} style={styles.squeezeScroll} contentContainerStyle={styles.squeezeBody} showsVerticalScrollIndicator>
+            {topEl}
+            {hasScroll ? scrollInner : null}
+          </ScrollView>
+          {wordsEl}
+        </>
+      ) : squeezed ? (
+        <ScrollView ref={squeezeRef} style={styles.squeezeScroll} contentContainerStyle={styles.squeezeBody} showsVerticalScrollIndicator>
+          {topEl}
+          {hasScroll ? scrollInner : null}
+          {wordsEl}
+        </ScrollView>
+      ) : (
+        <>
+          {topEl}
+          {hasScroll ? (
+      <ScrollView
+        ref={scrollRef}
+        style={styles.bodyScroll}
+        contentContainerStyle={styles.body}
+        showsVerticalScrollIndicator
+        onLayout={(e) => setViewH(e.nativeEvent.layout.height)}
+        onContentSizeChange={(_w, h) => setContentH(h)}
+        onScroll={(e) => setScrollY(e.nativeEvent.contentOffset.y)}
+        scrollEventThrottle={64}
+      >
+            {scrollInner}
+      </ScrollView>
+          ) : null}
+          {wordsEl}
+        </>
+      )}
+      {ctlEl}
     </View>
   );
 }
@@ -1639,6 +1763,10 @@ const styles = StyleSheet.create({
   tap: { position: 'absolute', borderWidth: 3, borderColor: colors.amber, borderRadius: 12 },
   tapLow: {},
   cardSlot: { position: 'absolute', left: CARD_GAP, right: CARD_GAP, alignItems: 'center' },
+  unplaced: { opacity: 0 },
+  // SQUEEZED card: the words scroll together above the foot's controls.
+  squeezeScroll: { flexShrink: 1, flexGrow: 0 },
+  squeezeBody: { gap: 6 },
   card: {
     width: '100%',
     maxWidth: 480,

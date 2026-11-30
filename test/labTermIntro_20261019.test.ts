@@ -430,7 +430,9 @@ describe('5. ordering — first, and never stacked', () => {
     // ask, and after a card closes it asks at once (rootModalHoldMs).
     assert.match(shell, /if \(labTermFirst\) \{\s*waitedRef\.current = true;\s*return undefined;\s*\}\s*if \(entryAskedRef\.current\) return undefined;/);
     assert.match(shell, /if \(isLabTermIntroOwed\(\)\) return;[^\n]*\n\s*entryAskedRef\.current = true;\s*markSoundAsk\('auto'\);[^\n]*\n\s*void requestAudioOutput\(\);/);
-    assert.match(shell, /\}, \[labTermFirst\]\);/);
+    // 2026-11-30 (walkthrough E2): it also re-runs when the lab's walk store is
+    // read (walkHold), so a visit the guide owns makes no arrival ask.
+    assert.match(shell, /\}, \[labTermFirst, walkHold\]\);/);
   });
   it('the owed flag is published before paint and cleared on unmount', () => {
     const src = code('src/features/intro/LabTermIntro.tsx');

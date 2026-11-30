@@ -89,6 +89,26 @@ export function useRackFull(): boolean {
   return useSyncExternalStore(full.subscribe, full.get, full.get);
 }
 
+// ── LOCKED TAPS (dock → walk) ───────────────────────────────────────────────
+// H1 (EQ builder 2026-11-30): a tap on a LOCKED key changes no value, so the
+// walk never saw it. Every such tap bumps a counter the walk reads as the
+// event `event:lockedtap:<name>` (WalkthroughHost merges it into the page's
+// state), so a step can count "tap GAIN: it says why it is locked".
+const lockedTaps = signal<Readonly<Record<string, number>>>({});
+export function noteLockedTap(name: string | undefined): void {
+  if (!name) return;
+  const cur = lockedTaps.get();
+  const k = `event:lockedtap:${name}`;
+  lockedTaps.set({ ...cur, [k]: (cur[k] ?? 0) + 1 });
+}
+export function useLockedTaps(): Readonly<Record<string, number>> {
+  return useSyncExternalStore(lockedTaps.subscribe, lockedTaps.get, lockedTaps.get);
+}
+/** Is this dock key one the walk card now on screen names (it is in focus)? */
+export function walkNames(f: WalkFocus, name: string | undefined): boolean {
+  return !!name && f.active && f.keys.has(name);
+}
+
 // ── USE ──────────────────────────────────────────────────────────────────────
 type UseListener = (name?: string) => void;
 const useListeners = new Set<UseListener>();

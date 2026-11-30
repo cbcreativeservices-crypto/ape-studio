@@ -18,6 +18,17 @@ import type { LabId } from '../../features/lab/guidedLessons/types';
 import { controlCard, tourWith } from '../../features/lab/walkthrough/defaultTour';
 import type { Requirement, Walk, WalkStep } from '../../features/lab/walkthrough/types';
 import { DELAY_SCREEN_GUIDES } from './delayScreenGuides';
+import { CHORUS_WALK } from './walks/chorusWalk';
+import { FLANGER_WALK } from './walks/flangerWalk';
+import { REVERB_WALK } from './walks/reverbWalk';
+import { EQ_WALK } from './walks/eqWalk';
+import { PHASER_WALK } from './walks/phaserWalk';
+import { COMPRESSION_WALK } from './walks/compressionWalk';
+import { GATE_WALK } from './walks/gateWalk';
+import { LIMITER_WALK } from './walks/limiterWalk';
+import { DISTORTION_WALK } from './walks/distortionWalk';
+import { PHASE_WALK } from './walks/phaseWalk';
+import { STEREO_WALK } from './walks/stereoWalk';
 
 /** The lab's guided steps as walk steps (each must carry its id). */
 function stepsOf(labId: LabId): WalkStep[] {
@@ -119,6 +130,18 @@ export const DELAY_WALK: Walk = {
 
 const FX_WALKS: Partial<Record<LabId, Walk>> = {
   delay: DELAY_WALK,
+  // Wave 1 (owner go 2026-11-29): each lab's walk in its own file (walks/).
+  ...(REVERB_WALK ? { reverb: REVERB_WALK } : null),
+  ...(CHORUS_WALK ? { chorus: CHORUS_WALK } : null),
+  ...(FLANGER_WALK ? { flanger: FLANGER_WALK } : null),
+  ...(EQ_WALK ? { eq: EQ_WALK } : null),
+  ...(PHASER_WALK ? { phaser: PHASER_WALK } : null),
+  ...(COMPRESSION_WALK ? { compression: COMPRESSION_WALK } : null),
+  ...(GATE_WALK ? { gate: GATE_WALK } : null),
+  ...(LIMITER_WALK ? { limiter: LIMITER_WALK } : null),
+  ...(DISTORTION_WALK ? { distortion: DISTORTION_WALK } : null),
+  ...(PHASE_WALK ? { phase: PHASE_WALK } : null),
+  ...(STEREO_WALK ? { stereo: STEREO_WALK } : null),
 };
 
 /** The walk for an effect lab's EXPLORE page, or undefined (no walk yet). */

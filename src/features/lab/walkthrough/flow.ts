@@ -65,6 +65,9 @@ export type WalkRunner = {
   jump: (at: number) => void;
   /** The item index reached (what the store saves). */
   at: () => number;
+  /** The seq leaves the student has passed on the current DO (evaluate.ts
+   *  DoneCheck.passed): the tap pulse counts them done (engine gap E1). */
+  passed: () => DoneRule[];
   /** The student has moved on to the next DO: the step just done's NOTICE
    *  folds away, so the card is the DO alone. True when one was showing. */
   dropNotice: () => boolean;
@@ -193,6 +196,7 @@ export function createWalkRunner(walk: Walk, initial: WalkState, startAt = 0, op
       arm();
     },
     at: () => at,
+    passed: () => (check ? check.passed() : []),
     dropNotice: () => {
       if (noticeOf == null || listening || items[at].kind !== 'step') return false;
       noticeOf = null;

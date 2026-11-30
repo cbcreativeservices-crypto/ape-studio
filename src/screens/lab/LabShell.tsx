@@ -53,6 +53,7 @@ import { isLabTermIntroOwed, useLabTermIntroOwed } from '../../features/intro/sc
 // top of the well, and the named spots it lights (the ▶, the tab row).
 import { GuideMeButton } from '../../features/lab/walkthrough/GuideMeKey';
 import { WalkOpener, WalkthroughHost } from '../../features/lab/walkthrough/WalkthroughHost';
+import { useWalkEntry, walkOwnsVisit } from '../../features/lab/walkthrough/walkthroughStore';
 import type { WalkBinding } from '../../features/lab/walkthrough/types';
 import { useGuideRegion } from '../../features/lab/screenGuide/guideRegions';
 
@@ -633,6 +634,13 @@ export function LabShell({
   // fade). Asked at most once per visit.
   const labTermFirst = useLabTermIntroOwed();
   const entryAskedRef = useRef(false);
+  // THE GUIDE OWNS THE VISIT (owner rule 1 + the Delay ruling; Phaser builder
+  // E2, 2026-11-30: a RESUMED walk got the arrival sheet): when this lab's walk
+  // will run on this visit (a first visit, or the one resume), the arrival ask
+  // is never made — Sound Safety comes at the first ▶ (the gate asks then, a
+  // deliberate tap). 'loading' = the walk store is still being read: wait.
+  const walkEntryNow = useWalkEntry(walk?.walk.id ?? '');
+  const walkHold = walk && rack ? walkOwnsVisit(walkEntryNow, walk.walk.version) : false;
   // S1's SN1 (lab fix round 1, 2026-11-14, row 2; owner: "Once per session
   // (Recommended)"): the arrival ask is an `auto` ask (it never counts as a
   // tap on ▶), and once a first-open card has closed it asks RIGHT AWAY (after
@@ -647,6 +655,11 @@ export function LabShell({
   const touchingRef = useRef(false);
   const touchAtRef = useRef(0);
   useEffect(() => {
+    if (walkHold === true) {
+      entryAskedRef.current = true; // this visit's sheet comes at the first ▶
+      return undefined;
+    }
+    if (walkHold === 'loading') return undefined; // re-runs once the store is read
     if (labTermFirst) {
       waitedRef.current = true;
       return undefined;
@@ -693,7 +706,7 @@ export function LabShell({
       unsub?.();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [labTermFirst]);
+  }, [labTermFirst, walkHold]);
 
   // The header, built once: wrapped in the Screen Guide hint anchor only when
   // this lab passes a `guide` (no guide = exactly the old tree).

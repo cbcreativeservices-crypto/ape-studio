@@ -62,6 +62,12 @@ export type DoneCheck = {
   prime: (s: WalkState) => void;
   /** After a change: is the rule done now? `gate` false holds a `seq` still. */
   update: (s: WalkState, gate?: boolean) => boolean;
+  /** SEQ PROGRESS (engine gap E1, Phaser builder 2026-11-29): the leaves of
+   *  every `seq` the student has already passed, in order (the same objects
+   *  as in the rule). The tap pulse counts them done, so it moves on to the
+   *  next target ("DEPTH 50% then 100%, then RATE") instead of pulsing DEPTH
+   *  until the whole step is done. */
+  passed: () => DoneRule[];
 };
 
 export function createDoneCheck(rule: DoneRule): DoneCheck {
@@ -75,8 +81,8 @@ export function createDoneCheck(rule: DoneRule): DoneCheck {
         const g = plain(s);
         for (const k of kids) {
           // A seq counts where the student already stands only while the
-          // rules beside it hold.
-          if (!k.seq || g) k.c.prime(s);
+          // rules beside it hold — a seq nested in an inner `all` too (H2).
+          if ((!k.seq && !('all' in k.r)) || g) k.c.prime(s);
         }
       },
       update: (s, gate = true) => {
@@ -85,10 +91,15 @@ export function createDoneCheck(rule: DoneRule): DoneCheck {
         for (const k of kids) {
           if (k.seq) {
             if (!k.c.update(s, g)) ok = false;
-          } else if (!k.c.update(s, gate)) ok = false;
+            // H2 (EQ builder 2026-11-29): a nested `all` (a step's done rule
+            // wrapped with its requires, flow.ts stepRule) gets THIS gate, so
+            // its seq advances only while every rule beside it holds — never
+            // while a requirement is broken, to complete the moment it is put back.
+          } else if (!k.c.update(s, g)) ok = false;
         }
         return ok;
       },
+      passed: () => kids.flatMap((k) => k.c.passed()),
     };
   }
   if ('seq' in rule) {
@@ -120,6 +131,7 @@ export function createDoneCheck(rule: DoneRule): DoneCheck {
         if (k >= n) k = n - 1;
       },
       update: (s, gate = true) => step(s, gate),
+      passed: () => rule.seq.slice(0, k).flatMap(ruleLeaves),
     };
   }
   if ('event' in rule) {
@@ -130,9 +142,10 @@ export function createDoneCheck(rule: DoneRule): DoneCheck {
         base = count(s);
       },
       update: (s) => count(s) > base,
+      passed: () => [],
     };
   }
-  return { prime: () => {}, update: (s) => leafHolds(rule, s) };
+  return { prime: () => {}, update: (s) => leafHolds(rule, s), passed: () => [] };
 }
 
 /** A plain condition: a leaf, or an `all` of plain conditions (a `seq`
@@ -167,7 +180,13 @@ export function showValue(rule: DoneRule): WalkValue | null {
 /** H10: can "Show me" do this whole rule? Only when EVERY leaf is a param the
  *  page can set and has a show value. ▶ (`state`), a tray, an event: never. */
 export function ruleShowable(rule: DoneRule, setters: Readonly<Record<string, unknown>>): boolean {
-  return ruleLeaves(rule).every((r) => 'param' in r && setters[r.param] != null && showValue(r) != null);
+  return ruleLeaves(rule).every((r) =>
+    'param' in r
+      ? setters[r.param] != null && showValue(r) != null
+      : // A picked state with a setter (SOURCE: `{ state: 'source', eq: 'click' }`,
+        // Limiter builder 2026-11-30) can be shown; ▶ (`playing`, no value) never.
+        'state' in r && r.eq !== undefined && setters[r.state] != null,
+  );
 }
 
 /**
@@ -186,6 +205,11 @@ export function showMePlan(rule: DoneRule, s: WalkState): { param: string; value
     }
     if ('seq' in r) {
       for (const k of r.seq) visit(k, true);
+      return;
+    }
+    if ('state' in r) {
+      // A picked state (the source): set like a choice key, once, first.
+      if (r.eq !== undefined && !leafHolds(r, s)) out.push({ param: r.state, value: r.eq });
       return;
     }
     if (!('param' in r)) return;

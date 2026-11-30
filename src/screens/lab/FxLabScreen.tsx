@@ -919,8 +919,11 @@ export function FxLabScreen({ config }: { config: FxLabConfig }) {
         label: p.short ?? p.label,
         value: faderPos(s, values[p.paramId]),
         onChange: (pos) => setParam(p.paramId, faderVal(s, pos)),
-        format: () => s.format(values[p.paramId]),
-        formatShort: s.formatShort ? () => s.formatShort!(values[p.paramId]) : undefined,
+        // The readout AT a lane position (laneStep.ts): an honest format lets
+        // − / + step to the next value the readout shows, rather than a fixed
+        // 5 % jump that skips a walkthrough's ±4 % target (wave 1 Chorus, 2026-11-30).
+        format: (pos) => s.format(faderVal(s, pos)),
+        formatShort: s.formatShort ? (pos) => s.formatShort!(faderVal(s, pos)) : undefined,
         home: s.home != null ? faderPos(s, s.home) : undefined,
         steps: s.steps,
         helpKey: p.lessonKey,
@@ -1032,11 +1035,25 @@ export function FxLabScreen({ config }: { config: FxLabConfig }) {
   // next click" needs it at the lab's own; walkthrough/requires.ts).
   const walkRaw: Record<string, number | string | boolean> = { playing: running, source: sourceKeyForGen(sources[sourceIdx].gen), tempo: labClickBpm ?? 0 };
   for (const p of config.params) walkRaw[fxWalkName(p)] = values[p.paramId];
+  // G3 (Gate builder 2026-11-30): the sound switch, and which keys are LOCKED
+  // right now (the dock's `locked`, the same test as below), so a card or a
+  // requirement can say "while ▶ plays…" / "turn sound on" truthfully.
+  walkRaw.soundOff = soundOff;
+  // `srcHz` (Distortion builder 2026-11-30): the source's generator frequency,
+  // 0 when it has none (noise, click), so a step can tell SINE 220 Hz from
+  // SINE 5 kHz — `source` reads 'sine' for both.
+  walkRaw.srcHz = sources[sourceIdx].gen.frequency ?? 0;
+  // `monoSource` (Stereo builder 2026-11-30): PINK NOISE · MONO and PINK NOISE ·
+  // STEREO both read `source: 'pink'`; this tells them apart.
+  walkRaw.monoSource = sources[sourceIdx].monoCompare === true;
+  for (const p of config.params) walkRaw[`locked:${fxWalkName(p)}`] = !!(ignored(p.paramId) ?? quiet(p.paramId)?.why);
   const walkState = useWalkState(walkRaw);
   const setParamRef = useRef(setParam);
   setParamRef.current = setParam;
   const pickSourceRef = useRef(pickSource);
   pickSourceRef.current = pickSource;
+  const sourceIdxRef = useRef(sourceIdx);
+  sourceIdxRef.current = sourceIdx;
   const walkSetters = useMemo<WalkSetters>(() => {
     const out: Record<string, WalkSetters[string]> = {};
     for (const p of config.params) {
@@ -1045,6 +1062,29 @@ export function FxLabScreen({ config }: { config: FxLabConfig }) {
     out.source = {
       set: (v) => {
         const i = sources.findIndex((s) => sourceKeyForGen(s.gen) === v);
+        if (i >= 0) pickSourceRef.current(i);
+      },
+    };
+    // Show me picks the MONO or STEREO version of the same kind of source.
+    out.monoSource = {
+      set: (v) => {
+        if (typeof v !== 'boolean') return;
+        const kind = sourceKeyForGen(sources[sourceIdxRef.current]?.gen ?? sources[0].gen);
+        const hit = (s: (typeof sources)[number]) => (s.monoCompare === true) === v;
+        let i = sources.findIndex((s) => hit(s) && sourceKeyForGen(s.gen) === kind);
+        if (i < 0) i = sources.findIndex(hit);
+        if (i >= 0) pickSourceRef.current(i);
+      },
+    };
+    // Show me picks the source whose frequency matches (the same kind as the
+    // current source first: SINE 220 Hz → SINE 5 kHz, not a 5 kHz burst).
+    out.srcHz = {
+      set: (v) => {
+        if (typeof v !== 'number') return;
+        const kind = sourceKeyForGen(sources[sourceIdxRef.current]?.gen ?? sources[0].gen);
+        const hit = (s: (typeof sources)[number]) => (s.gen.frequency ?? 0) === v;
+        let i = sources.findIndex((s) => hit(s) && sourceKeyForGen(s.gen) === kind);
+        if (i < 0) i = sources.findIndex(hit);
         if (i >= 0) pickSourceRef.current(i);
       },
     };

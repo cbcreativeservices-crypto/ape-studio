@@ -85,10 +85,13 @@ describe('0. the page, read from the source', () => {
     assert.match(DELAY, /\{ label: 'DARK 2k', value: 2000 \},\s*\{ label: 'TAPE 6k', value: 6000 \},\s*\{ label: 'OFF 20k', value: 20000 \}/);
     assert.match(DELAY, /sources: \[srcClick\(DELAY_BPM\)/);
   });
-  it('the walk is the Delay lab’s, and only the Delay lab’s (wave 0)', () => {
+  it('Delay has its walk; labs not yet built have none (wave 1 batch A = reverb, chorus, flanger, own tests)', () => {
     assert.equal(fxWalkFor('delay'), DELAY_WALK);
+    // Wave 1 builds each lab in its own file (walks/): a lab has no walk until
+    // it is ready, and a ready walk is that lab's own EXPLORE walk.
     for (const id of ['eq', 'reverb', 'chorus', 'flanger', 'phaser', 'compression', 'gate', 'limiter', 'distortion', 'phase', 'stereo']) {
-      assert.equal(fxWalkFor(id), undefined, `${id}: wave 1, not yet`);
+      const w = fxWalkFor(id);
+      if (w) assert.equal(w.id, `${id}.explore`, `${id}: its own walk`);
     }
   });
 });
@@ -721,9 +724,13 @@ describe('13. tap targets pulse (owner 2026-11-29: "at every stage where it says
     assert.match(host, /return !!t && !\(cardBox && overlaps\(t\.rect, cardBox\)\);/, 'never under the card');
   });
   it('the words agree with the pulse: "Tap TIME first…" only while TIME still needs moving', () => {
+    // (2026-11-29: the rule moved, unchanged for a DO, into the pure tapTargets.ts
+    // laneHintFor, which Tour cards about the slider now use too.)
     const host = code('src/features/lab/walkthrough/WalkthroughHost.tsx');
-    assert.match(host, /tapTargetDone\(`lane:\$\{n\}`, \{ walk, rule: view\.step\.done,/);
-    assert.match(host, /\.find\(\(n\) => n !== lane && !laneSet\(n\)\)/);
+    assert.match(host, /const laneHint = laneHintFor\(walk, view, lane, state\);/);
+    const tt = code('src/features/lab/walkthrough/tapTargets.ts');
+    assert.match(tt, /tapTargetDone\(`lane:\$\{n\}`, \{ walk, rule: v\.step\.done,/);
+    assert.match(tt, /if \(n === lane\) continue;/);
     // Step 5 with TIME already at 250 ms: TIME is done, so no hint and no pulse on it.
     assert.equal(TT.tapTargetDone('lane:time', ctxFor('delay.pingpong', { time: 250 })), true);
     assert.equal(TT.tapTargetDone('lane:time', ctxFor('delay.pingpong', { time: 400 })), false);
@@ -1036,11 +1043,15 @@ describe('15. the guide never says what the screen does not show (owner 2026-11-
   });
   it('wired: the NOTICE swaps to the restore line and back while it is up; it never folds away meanwhile; its controls light and pulse', () => {
     const host = code('src/features/lab/walkthrough/WalkthroughHost.tsx');
-    assert.match(host, /const restore = view \? viewRestore\(view, state\) : null;/, 'checked on every render: a change while the NOTICE is up swaps it');
+    // (2026-11-30, G2: through requires.ts cardAsks, which calls viewRestore with the page's blocked controls)
+    assert.match(host, /const asks = view \? cardAsks\(view, state, blocked\) : null;\s*const restore = asks\?\.restore \?\? null;/, 'checked on every render: a change while the NOTICE is up swaps it');
+    assert.match(code('src/features/lab/walkthrough/requires.ts'), /const restore = viewRestore\(v, state, blocked\);/);
     assert.match(host, /\{noticeOf && restore\?\.where === 'notice' \? \(/);
     assert.match(host, /if \(!noticeHeldRef\.current && Date\.now\(\) - flipAtRef\.current >= NOTICE_KEEP_USE_MS/);
     // The restore's controls first, then a precondition's (section 21), then the card's own.
-    assert.match(host, /const tapKey = view \? \[\.\.\.new Set\(\[\.\.\.\(restore\?\.tap \?\? \[\]\), \.\.\.\(doNow\?\.tap \?\? \[\]\), \.\.\.viewTapTargets\(walk, view\)\]\)\]\.join\('\|'\) : '';/);
+    // (engine gap A, 2026-11-29: one shared list, tapTargets.ts cardTapTargets, for the host and the placement ratchet)
+    assert.match(host, /const tapKey = view \? cardTapTargets\(walk, view, state, blocked\)\.join\('\|'\) : '';/);
+    assert.match(code('src/features/lab/walkthrough/tapTargets.ts'), /return \[\.\.\.new Set\(\[\.\.\.\(restore\?\.tap \?\? \[\]\), \.\.\.\(doNow\?\.tap \?\? \[\]\), \.\.\.viewTapTargets\(walk, v\)\]\)\];/);
     assert.match(host, /keep: \[\.\.\.\(view\.kind === 'do' \? \(view\.step\.keep \?\? \[\]\)\.map\(\(k\) => k\.rule\) : \[\]\), \.\.\.\(restore\?\.rules \?\? \[\]\), \.\.\.\(doNow\?\.rules \?\? \[\]\)\],/);
   });
   it('every restore control is a real anchor of the page', () => {
@@ -1185,7 +1196,9 @@ describe('18. no card text asserts a value the screen contradicts (owner 2026-11
       if (!s.given) assert.doesNotMatch(s.do, /\balready\b/, `${s.id}: says a value is already there without a keep check`);
     }
     const host = code('src/features/lab/walkthrough/WalkthroughHost.tsx');
-    assert.match(host, /const doNow = view\?\.kind === 'do' \? stepDoNow\(view\.step, state\) : null;/);
+    // (2026-11-30, G2: requires.ts cardAsks runs stepDoNow for a DO, minus asks the card already makes)
+    assert.match(host, /const doNow = asks\?\.doNow \?\? null;/);
+    assert.match(code('src/features/lab/walkthrough/requires.ts'), /const doNow = v\.kind === 'do' \? stepDoNow\(v\.step, state, \{ asked: restore\?\.where === 'notice' \? restore\.rules : \[\], blocked \}\) : null;/);
     assert.match(host, /\{\(doNow\?\.lead \?\? \[\]\)\.map\(\(l\) => \(/, 'the keep lines lead the DO');
     assert.doesNotMatch(host, /\.\.\.keepHints,/, 'no longer trailing the DO');
   });

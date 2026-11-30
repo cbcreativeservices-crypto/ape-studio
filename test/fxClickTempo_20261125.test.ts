@@ -602,7 +602,8 @@ describe('6. words that name ruler marks or the key (third pass, items 5 and 6)'
   const HELP = read('src/features/lab/guidedLessons/sourceHelp.ts');
   it('the reverb steps name the time, not a mark that a tempo can take away', () => {
     assert.match(CONTENT, /notice: "At 0\.40 s the wash sinks to the bottom by about 0\.5 s\. At 6\.0 s it falls only a little before the next click, and the tails pile up\."/);
-    assert.match(CONTENT, /notice: "The wash nearly reaches the bottom within about 1 s, while DESIGNED RESPONSE stays put\."/);
+    // Wave 1 walkthrough (owner approved Reverb 2026-11-30): the NOTICE points at the RT60 slider, which is visible, not at DESIGNED RESPONSE under the card.
+    assert.match(CONTENT, /notice: "The wash nearly reaches the bottom within about 1 s, while the RT60 slider still reads about 1.5 s."/);
     assert.match(RG, /the wash nearly reaches the bottom within about 1 s\. DESIGNED RESPONSE stays put/);
     assert.doesNotMatch(CONTENT + RG, /by the 1 s mark/);
   });
