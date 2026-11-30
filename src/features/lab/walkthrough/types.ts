@@ -124,6 +124,10 @@ export type StepWiring = {
    *  checked, assumes nothing. A ratchet makes every NOTICE that names a
    *  click, an echo, a lane or a stem declare it. */
   requires?: Requirement[];
+  /** DONE (segue.ts): one plain line saying what the student just did, shown
+   *  in green under "✓ STEP n DONE" (≤ 60 characters, the student's own
+   *  words: "You set TIME to 80 ms…"). */
+  doneLine?: string;
 };
 
 /** One Tour card: the element it explains, a heading and one line (≤ 120

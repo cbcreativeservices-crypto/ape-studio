@@ -696,7 +696,7 @@ describe('13. tap targets pulse (owner 2026-11-29: "at every stage where it says
     // never off the one pulsing now — so the turns never move the card.
     assert.doesNotMatch(host.slice(kept, taps), /tapNow|turn\b/);
     assert.match(host.slice(kept, placed), /taps: L\.taps\.map\(\(t\) => t\.rect\),/);
-    assert.match(host, /const holes = L \? \[\.\.\.L\.lit\.map\(\(l\) => l\.rect\), \.\.\.tapNow\.map\(\(t\) => t\.rect\)\] : \[\];/);
+    assert.match(host, /const holes = L \? \[\.\.\.litShown\.map\(\(l\) => l\.rect\), \.\.\.tapNow\.map\(\(t\) => t\.rect\)\] : \[\];/);
     assert.match(host, /return !!t && !\(cardBox && overlaps\(t\.rect, cardBox\)\);/, 'never under the card');
   });
   it('the words agree with the pulse: "Tap TIME first…" only while TIME still needs moving', () => {
@@ -943,5 +943,50 @@ describe('15. the guide never says what the screen does not show (owner 2026-11-
     ok.add('chip:src');
     const all = [...walk.steps.flatMap((s) => s.requires ?? []), ...walk.tour.flatMap((c) => c.requires ?? [])];
     for (const r of all) for (const a of r.tap ?? []) assert.ok(ok.has(a), a);
+  });
+});
+
+describe('16. done, then the next task (owner 2026-11-29: "each task/assignment for user needs a more clear done and then next task segue")', async () => {
+  const SG = await import('../src/features/lab/walkthrough/segue.ts');
+  const walk = DELAY_WALK;
+  it('RATCHET: every step says what the student did (doneLine): ≤ 60 characters, their own words, American spelling, no "N of total"', () => {
+    for (const s of walk.steps) {
+      assert.ok(s.doneLine, `${s.id}: no doneLine`);
+      assert.ok(s.doneLine.length <= SG.DONE_LINE_MAX, `${s.id}: ${s.doneLine.length} characters`);
+      assert.match(s.doneLine, /^You /, `${s.id}: the student's own words`);
+      assert.doesNotMatch(s.doneLine, /\bcolour|\bgrey|\bbehaviour|\bcentre|\bmetre\b/i, s.id);
+      assert.doesNotMatch(s.doneLine, /\b\d+ of \d+\b/, s.id);
+    }
+  });
+  it('the handoff label: the step number, never "N of total"; Free play and NEEDS SOUND words', () => {
+    assert.equal(SG.nextTaskLabel(3), 'NEXT TASK · STEP 3');
+    assert.equal(SG.SEGUE_TEXT.allDone, '✓ ALL TASKS DONE');
+    assert.equal(SG.SEGUE_TEXT.nextTaskButton, 'NEXT TASK ›');
+    assert.equal(SG.doneAnnouncement(walk.steps[1]), `Done. ${walk.steps[1].doneLine}`);
+  });
+  it('RATCHET (pure timing): the next task lights after the NOTICE has had its moment, or at once on a touch of its control', () => {
+    assert.equal(SG.NEXT_TASK_LIGHT_MS, 2000);
+    assert.equal(SG.nextTaskLit({ flipAt: 10_000, now: 10_500, touchedNext: false }), false, 'half a second in: the NOTICE has the eye');
+    assert.equal(SG.nextTaskLit({ flipAt: 10_000, now: 11_999, touchedNext: false }), false);
+    assert.equal(SG.nextTaskLit({ flipAt: 10_000, now: 12_000, touchedNext: false }), true, 'after 2 s: lit');
+    assert.equal(SG.nextTaskLit({ flipAt: 10_000, now: 10_100, touchedNext: true }), true, 'a touch on the next control: lit at once');
+    assert.equal(SG.nextTaskLit({ flipAt: 0, now: 5, touchedNext: false }), true, 'nothing just done: lit');
+  });
+  it('wired: held spots stay dim and do not pulse until lit, but the card is placed clear of them all along (it never moves)', () => {
+    const host = code('src/features/lab/walkthrough/WalkthroughHost.tsx');
+    assert.match(host, /const nextHeld =\s*view\.kind === 'do' && view\.notice != null && !nextTaskLit\(\{ flipAt: flipAtRef\.current, now: Date\.now\(\), touchedNext \}\);/);
+    assert.match(host, /const litShown = L \? L\.lit\.filter\(\(l\) => l\.touch \|\| !heldKeys\.has\(l\.key\)\) : \[\];/);
+    assert.match(host, /nextHeld \? tapList\.filter\(\(a\) => \(restore\?\.tap \?\? \[\]\)\.includes\(a\)\) : tapList,/);
+    const placed = host.indexOf('const slot: CardSlot | null =');
+    assert.ok(placed > 0 && host.indexOf('const nextHeld =') > placed, 'placement is decided before (and without) the hold');
+    assert.match(host, /if \(name && nextNamesRef\.current\.has\(usedName\(name\)\)\) setTouchedNext\(true\);/);
+  });
+  it('RATCHET: no flash without useDecorativeMotion (steady green with motion off); the haptic tick only where haptics are on', () => {
+    const host = code('src/features/lab/walkthrough/WalkthroughHost.tsx');
+    assert.match(host, /const motionOk = useDecorativeMotion\(\);/);
+    assert.match(host, /if \(!doneFlash \|\| !motionOk\) return undefined;\s*setFlashOn\(true\);/);
+    assert.match(host, /doneGreen=\{motionOk \? flashOn : true\}/);
+    assert.match(host, /if \(Platform\.OS !== 'web' && hapticsEnabled\(\)\) void Haptics\.notificationAsync\(/);
+    assert.match(host, /AccessibilityInfo\.announceForAccessibility\(unmet\.length \? `\$\{doneAnnouncement\(n\.step\)\} /);
   });
 });

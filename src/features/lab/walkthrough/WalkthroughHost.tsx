@@ -56,6 +56,9 @@ import { controlName, paramControl, touchSpots, watchSpots, TOUCH_HOLD_MS } from
 import { pulseTargets, tapTargetDone, usedName, viewTapTargets, type TapContext } from './tapTargets';
 import { list, resolveAnchor, viewAnchors, type Resolved } from './spots';
 import { noticeStepOf, unmetRequires, viewRestore } from './requires';
+import { DONE_FLASH_MS, doneAnnouncement, NEXT_TASK_LIGHT_MS, nextTaskLabel, nextTaskLit, SEGUE_TEXT } from './segue';
+import * as Haptics from 'expo-haptics';
+import { hapticsEnabled } from '../../settings/store';
 import { ATTENTION_PULSE_MS, usePulseStyle } from '../attentionPulse';
 import { createWalkRunner, walkItems, type WalkRunner, type WalkView } from './flow';
 import { CARD_GAP, CARD_MIN_H, cardKeepOut, clipRect, dimPanes, glassRect, overlaps, padRect, placeCard, TAP_PAD, type CardSlot, type Rect } from './layout';
@@ -405,6 +408,8 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
     if (r.setState(state)) {
       flipAtRef.current = Date.now();
       setDoneFlash((n) => n + 1);
+      // DONE (segue.ts): a haptic tick where haptics are on (never on the web).
+      if (Platform.OS !== 'web' && hapticsEnabled()) void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
       bump();
     } else if (!noticeHeldRef.current && Date.now() - flipAtRef.current >= NOTICE_KEEP_CHANGE_MS && r.dropNotice()) {
       bump();
@@ -425,6 +430,47 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
     lastActRef.current = Date.now();
     setUsed(new Set());
   }, [at, view?.kind]);
+  // ── THE SEGUE (segue.ts) ──
+  // DONE: a brief green border flash (motion on) or a steady green border
+  // (motion off) on the finished task.
+  const motionOk = useDecorativeMotion();
+  const [flashOn, setFlashOn] = useState(false);
+  useEffect(() => {
+    if (!doneFlash || !motionOk) return undefined;
+    setFlashOn(true);
+    const t = setTimeout(() => setFlashOn(false), DONE_FLASH_MS);
+    return () => clearTimeout(t);
+  }, [doneFlash, motionOk]);
+  // HANDOFF: the next task's controls light and pulse after the NOTICE has had
+  // a moment (NEXT_TASK_LIGHT_MS), or at once when one of them is touched.
+  const [touchedNext, setTouchedNext] = useState(false);
+  const [lightTick, setLightTick] = useState(0);
+  const nextNames = useMemo(() => {
+    const v = view;
+    if (!v || v.kind !== 'do' || !v.notice) return new Set<string>();
+    return new Set([...list(v.step.anchor), ...(v.step.tapTargets ?? [])].map((a) => usedName(a)));
+  }, [view]);
+  const nextNamesRef = useRef(nextNames);
+  nextNamesRef.current = nextNames;
+  useEffect(() => {
+    setTouchedNext(false);
+    const wait = NEXT_TASK_LIGHT_MS - (Date.now() - flipAtRef.current);
+    if (wait <= 0) return undefined;
+    const t = setTimeout(() => setLightTick((n) => n + 1), wait + 20);
+    return () => clearTimeout(t);
+  }, [doneFlash, at]);
+  useEffect(
+    () =>
+      onWalkUse((name) => {
+        if (name && nextNamesRef.current.has(usedName(name))) setTouchedNext(true);
+      }),
+    [],
+  );
+  // Free play after a NEEDS SOUND step finished with NEXT TASK ›: still
+  // "✓ ALL TASKS DONE" (its NOTICE was read on the step's own card).
+  const listenDoneRef = useRef(false);
+  if (view?.kind === 'listen') listenDoneRef.current = view.done;
+  else if (view && view.kind !== 'free') listenDoneRef.current = false;
   const isDo = view?.kind === 'do';
   useEffect(() => {
     if (!isDo || idle) return undefined;
@@ -459,7 +505,7 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
     const n = v && (v.kind === 'do' || v.kind === 'free') ? v.notice : v && v.kind === 'listen' ? { step: v.step } : undefined;
     if (!n) return;
     const unmet = unmetRequires(n.step.requires, stateRef.current);
-    AccessibilityInfo.announceForAccessibility(unmet.length ? `Done. ${unmet.map((u) => u.restore).join(' ')}` : `Done. Notice: ${n.step.notice}`);
+    AccessibilityInfo.announceForAccessibility(unmet.length ? `${doneAnnouncement(n.step)} ${unmet.map((u) => u.restore).join(' ')}` : doneAnnouncement(n.step));
   }, [doneFlash]);
 
   // ── where things are ──
@@ -801,9 +847,20 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
     tray: trayOpen,
     blocked,
   };
+  // HANDOFF: until the next task lights, only the NOTICE's spots (and a
+  // restore's controls) are lit; placement above already keeps clear of all.
+  void lightTick;
+  const nextHeld =
+    view.kind === 'do' && view.notice != null && !nextTaskLit({ flipAt: flipAtRef.current, now: Date.now(), touchedNext });
+  const heldKeys = new Set<string>(
+    nextHeld && view.kind === 'do'
+      ? list(view.step.anchor).filter((a) => !noticeKeys.has(a) && !(restore?.tap ?? []).includes(a))
+      : [],
+  );
+  const litShown = L ? L.lit.filter((l) => l.touch || !heldKeys.has(l.key)) : [];
   const tapNow = L
     ? pulseTargets(
-        tapList,
+        nextHeld ? tapList.filter((a) => (restore?.tap ?? []).includes(a)) : tapList,
         tapCtx,
         (a) => {
           const t = L.taps.find((x) => x.key === a);
@@ -815,7 +872,7 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
         .map((a) => L.taps.find((x) => x.key === a))
         .filter((t): t is Lit => t != null)
     : [];
-  const holes = L ? [...L.lit.map((l) => l.rect), ...tapNow.map((t) => t.rect)] : [];
+  const holes = L ? [...litShown.map((l) => l.rect), ...tapNow.map((t) => t.rect)] : [];
   const panes = L && dimmed && !lowLight ? dimPanes(holes, L.W, L.H) : [];
 
   const next = () => {
@@ -834,6 +891,8 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
       freePlay={walk.freePlay}
       hints={hints}
       restore={restore}
+      doneGreen={motionOk ? flashOn : true}
+      allDone={view.kind === 'free' && (view.notice ? view.notice.done : listenDoneRef.current)}
       showNext={showNext}
       compact={slot?.compact === true}
       idle={idle && view.kind === 'do'}
@@ -862,7 +921,7 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
           <View key={i} pointerEvents="none" style={[styles.pane, { left: p.x, top: p.y, width: p.w, height: p.h }]} />
         ))}
         {dimmed && L
-          ? L.lit.map((l) => (
+          ? litShown.map((l) => (
               <View
                 key={l.key}
                 pointerEvents="none"
@@ -1127,7 +1186,13 @@ function WalkCard({
   primaryLabel,
   compact = false,
   restore = null,
+  doneGreen = false,
+  allDone: allDoneProp = false,
 }: {
+  /** Free play reached with the last task done (segue.ts): "✓ ALL TASKS DONE". */
+  allDone?: boolean;
+  /** DONE (segue.ts): the green border — a brief flash, or steady with motion off. */
+  doneGreen?: boolean;
   /** What the card says instead of the NOTICE (or under the Tour line) while
    *  the screen does not show what its words describe (requires.ts). */
   restore?: { where: 'notice' | 'tour'; lines: string[] } | null;
@@ -1160,15 +1225,20 @@ function WalkCard({
       : view.kind === 'tour'
         ? view.card.title
         : view.kind === 'free'
-          ? view.notice
-            ? walkStepLabel(view.notice.n, view.notice.done ? 'done' : 'passed')
-            : WALK_TEXT.freePlay
+          ? allDoneProp
+            ? SEGUE_TEXT.allDone
+            : view.notice
+              ? walkStepLabel(view.notice.n, 'passed')
+              : WALK_TEXT.freePlay
           : view.kind === 'listen'
             ? walkStepLabel(view.n, view.done ? 'done' : 'passed')
             : view.notice
               ? walkStepLabel(view.notice.n, view.notice.done ? 'done' : 'passed')
               : walkStepLabel(view.n);
   const noticeOf = view.kind === 'listen' ? { step: view.step } : (view.kind === 'do' || view.kind === 'free') && view.notice ? view.notice : null;
+  /** A task really done (not passed with NEXT): DONE in green, with its line. */
+  const justDone = view.kind === 'listen' ? view.done : (view.kind === 'do' || view.kind === 'free') && view.notice ? view.notice.done : false;
+  const allDone = view.kind === 'free' && allDoneProp;
   const shownHints = hints.filter((h): h is string => !!h);
   // The NATURAL height = the card as laid out, less its scroll's window, plus
   // everything the scroll holds: placeCard needs the unscrolled size.
@@ -1234,12 +1304,12 @@ function WalkCard({
     <View
       ref={cardRef}
       collapsable={false}
-      style={[styles.card, maxHeight ? { maxHeight } : null]}
+      style={[styles.card, maxHeight ? { maxHeight } : null, justDone && doneGreen ? styles.cardDone : null]}
       onLayout={(e) => setLayH(e.nativeEvent.layout.height)}
       accessibilityLabel={head}
     >
       <View style={styles.cardHead}>
-        <Text style={styles.headText} accessibilityRole="header" numberOfLines={2}>
+        <Text style={[styles.headText, justDone || allDone ? styles.headDone : null]} accessibilityRole="header" numberOfLines={2}>
           {head}
         </Text>
         {view.kind === 'listen' ? <Text style={styles.soundTag}>{WALK_TEXT.needsSound}</Text> : null}
@@ -1302,6 +1372,7 @@ function WalkCard({
               </Text>
             ))
           : null}
+        {noticeOf && justDone && noticeOf.step.doneLine ? <Text style={styles.doneLine}>{noticeOf.step.doneLine}</Text> : null}
         {noticeOf && restore?.where === 'notice' ? (
           <View style={styles.part}>
             <Text style={styles.label}>{WALK_TEXT.notice}</Text>
@@ -1335,19 +1406,19 @@ function WalkCard({
             accessibilityLabel={`${walkStepLabel(view.n)}: ${view.step.do}`}
           >
             <Text style={styles.doText} numberOfLines={2}>
-              <Text style={styles.label}>{walkStepLabel(view.n)} ›  </Text>
+              <Text style={styles.label}>{nextTaskLabel(view.n)} ›  </Text>
               {view.step.do}
             </Text>
           </Pressable>
         ) : view.kind === 'do' ? (
           <View style={[styles.part, view.notice ? styles.nextDo : null]}>
-            {view.notice ? <Text style={styles.label}>{walkStepLabel(view.n)}</Text> : null}
+            {view.notice ? <Text style={styles.label}>{nextTaskLabel(view.n)}</Text> : null}
             <Text style={styles.doText}>{view.step.do}</Text>
           </View>
         ) : null}
         {view.kind === 'free' ? (
           <View style={[styles.part, view.notice ? styles.nextDo : null]}>
-            {view.notice ? <Text style={styles.label}>{WALK_TEXT.freePlay}</Text> : null}
+            {view.notice || allDone ? <Text style={styles.label}>{SEGUE_TEXT.freePlay}</Text> : null}
             <Text style={styles.doText}>{freePlay}</Text>
           </View>
         ) : null}
@@ -1380,8 +1451,13 @@ function WalkCard({
               <Text style={[styles.navText, styles.primaryText]}>{WALK_TEXT.done}</Text>
             </Pressable>
           ) : (
-            <Pressable onPress={onNext} style={[styles.navBtn, styles.primary]} accessibilityRole="button" accessibilityLabel={primaryLabel ?? 'Next'}>
-              <Text style={[styles.navText, styles.primaryText]}>{primaryLabel ?? WALK_TEXT.next}</Text>
+            <Pressable
+              onPress={onNext}
+              style={[styles.navBtn, styles.primary]}
+              accessibilityRole="button"
+              accessibilityLabel={primaryLabel ?? (view.kind === 'listen' ? 'Next task' : 'Next')}
+            >
+              <Text style={[styles.navText, styles.primaryText]}>{primaryLabel ?? (view.kind === 'listen' ? SEGUE_TEXT.nextTaskButton : WALK_TEXT.next)}</Text>
             </Pressable>
           )}
         </View>
@@ -1436,7 +1512,12 @@ const styles = StyleSheet.create({
   body: { gap: 6 },
   part: { gap: 2 },
   more: { alignSelf: 'flex-end', marginTop: -4, fontFamily: fonts.oswaldSemiBold, fontSize: 10.5, letterSpacing: 1, color: colors.amber },
-  nextDo: { borderTopWidth: 1, borderTopColor: '#2a2a31', paddingTop: 7 },
+  // HANDOFF: the next task in its own block, under a clear divider.
+  nextDo: { borderTopWidth: 1.5, borderTopColor: 'rgba(255,198,77,.35)', paddingTop: 8, marginTop: 2 },
+  // DONE: green head, the line saying what was done, the green border.
+  headDone: { color: colors.green },
+  doneLine: { fontFamily: fonts.barlowSemiBold, fontSize: 14, lineHeight: 19, color: colors.green },
+  cardDone: { borderColor: colors.green },
   label: { fontFamily: fonts.oswaldSemiBold, fontSize: 11, letterSpacing: 1.2, color: colors.amber },
   labelGap: { marginTop: 4 },
   lead: { fontFamily: fonts.barlowMedium, fontSize: 14, lineHeight: 19, color: colors.textPrimary },
