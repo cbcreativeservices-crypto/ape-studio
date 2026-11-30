@@ -54,6 +54,14 @@ const store = createLocalStore<EnrolledBundle[]>({
 export function getBundles(): EnrolledBundle[] {
   return store.get();
 }
+/** Wait for the stored enrollments to be read. False when the copy on the
+ *  device could not be read (nothing may then be written over it). Used by
+ *  the slug backfill (bundleSlugBackfill), which must not judge "nothing to
+ *  fill" from the empty placeholder before the read lands. */
+export async function readBundles(): Promise<EnrolledBundle[] | null> {
+  await store.hydrate();
+  return store.isHydrated() ? store.get() : null;
+}
 export function isBundleEnrolled(key: string): boolean {
   return store.get().some((b) => b.key === key);
 }
