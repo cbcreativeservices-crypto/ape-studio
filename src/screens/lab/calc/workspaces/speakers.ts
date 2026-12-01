@@ -64,7 +64,7 @@ const WS_SPEAKERPOWER: Workspace = {
     'which is exactly the answer this workspace exists to give you before load-in, not after.',
   mistakes: [
     'Buying double the amplifier power expecting double the loudness — 2× power is +3 dB, a small but clearly audible step; "twice as loud" needs roughly +10 dB (10× power).',
-    'Ignoring power compression: voice coils heat up and real boxes give back 2–4 dB less than the cold-spec math at full tilt.',
+    'Ignoring power compression: voice coils heat up, and at full tilt real boxes deliver 2–4 dB less than the cold-spec math predicts.',
     'Quoting the 1 m sensitivity spec at FOH distance — a 97 dB/W/m box is doing 71 dB at 20 m on 1 watt.',
     'Treating the multi-speaker +10·log10(N) bonus as guaranteed — it assumes uncorrelated sources; coupled/arrayed boxes behave differently.',
   ],
@@ -129,7 +129,7 @@ const WS_SPEAKERPOWER: Workspace = {
       integer: true,
       nonNegative: true,
       placeholder: '1',
-      help: 'Identical boxes covering the same listener. The extra level is an average power sum, as if the boxes were uncorrelated. Boxes playing the same signal can add more where they couple and comb in other places.',
+      help: 'Identical boxes covering the same listener. The extra level is an average power sum, as if the boxes were uncorrelated. Boxes playing the same signal can add more where they couple, and they comb filter in other places.',
       warn: { test: (x) => x < 1 || !Number.isInteger(x), msg: 'Enter a whole number of speakers, 1 or more.' },
     },
   ],
@@ -142,7 +142,7 @@ const WS_SPEAKERPOWER: Workspace = {
       plainFormula:
         'The predicted SPL equals the speaker’s sensitivity, plus ten times the base-ten log of the power, minus twenty times the base-ten log of the distance, minus the headroom.',
       explain:
-        'The feasibility math of loudness: from a speaker’s 1 W / 1 m sensitivity, the power fed to it, and the listening distance, it predicts the level at the listener. Every doubling of power adds only 3 dB; every doubling of distance costs 6 dB. Extra boxes add 10·log of their count, assuming uncorrelated sources.',
+        'The feasibility math of loudness: this calculator predicts the level at the listener from a speaker’s 1 W / 1 m sensitivity, the power fed to it, and the listening distance. Every doubling of power adds only 3 dB; every doubling of distance costs 6 dB. Extra boxes add 10·log of their count, assuming uncorrelated sources.',
       keySymbols: ['·', 'log₁₀', '−'],
       note: 'Free-field inverse-square model; rooms add reverberant support this does not count.',
       primaryResultLabel: 'PREDICTED SPL (one speaker, after headroom)',
@@ -203,7 +203,7 @@ const WS_SPEAKERPOWER: Workspace = {
       plainFormula:
         'The required power equals ten raised to the quantity: target SPL plus twenty times the log of distance, minus sensitivity, plus headroom, all divided by ten.',
       explain:
-        'Runs the SPL prediction backwards: how much amplifier power a target level actually demands at a given distance. One speaker carries the whole target; with several uncorrelated boxes the demand splits. It exposes when no single amplifier can save an insensitive box at the back of the room.',
+        'Runs the SPL prediction backwards: how much amplifier power a target level actually demands at a given distance. One speaker carries the whole target; with several uncorrelated boxes the demand splits. It shows when no single amplifier can make an insensitive box loud enough at the back of the room.',
       keySymbols: ['x²', '·', 'log₁₀', '−', '/'],
       note: 'Solves the SPL prediction backwards for power — one speaker carries the whole target; with N speakers the demand is split.',
       // The box would have to make more than air can carry at 1 m (audit R2).
@@ -328,7 +328,7 @@ const WS_IMPEDANCE: Workspace = {
     'impedance (more current demanded), series raises it (less power delivered). This workspace ' +
     'combines the NOMINAL values and flags loads an amplifier will not like.',
   whyItMatters:
-    'An amplifier rated to 4 Ω that gets shown 2.7 Ω of paralleled boxes will run hot, ' +
+    'An amplifier rated down to 4 Ω that is asked to drive 2.7 Ω of paralleled boxes will run hot, ' +
     'current-limit, or shut down mid-show. And when mismatched boxes share an amp, the LOWER ' +
     'impedance takes MORE of the power — the level balance is decided by the wiring before you ' +
     'touch a fader.',
@@ -338,9 +338,9 @@ const WS_IMPEDANCE: Workspace = {
     'parallel instead: Ztot = 2.67 Ω AND the 4 Ω box takes two-thirds of the power — louder by ' +
     '3 dB with no fader involved.',
   mistakes: [
-    'Paralleling boxes until the amplifier current-limits — every added parallel speaker LOWERS the load; check the amp’s minimum-impedance rating first.',
+    'Paralleling boxes until the amplifier current-limits — every added parallel speaker LOWERS the load impedance; check the amp’s minimum-impedance rating first.',
     'Mixing 4 Ω and 8 Ω boxes expecting equal power share — parallel branches share the same voltage, so the 4 Ω box draws double the power of the 8 Ω box.',
-    'Wiring speakers in series "for safety" — the raised impedance also puts the other speakers’ impedance between the amp and each driver, degrading damping and letting one failed voice coil silence the whole string.',
+    'Wiring speakers in series "for safety" — series wiring raises the impedance and also puts the other speakers’ impedance between the amp and each driver, degrading damping and letting one failed voice coil silence the whole string.',
   ],
   warnings:
     'Nominal impedance is a label, not a measurement — a real "8 Ω" box swings with frequency ' +
@@ -374,7 +374,7 @@ const WS_IMPEDANCE: Workspace = {
       plainFormula:
         'The total parallel impedance equals one divided by the sum of the reciprocals of each speaker’s impedance.',
       explain:
-        'Wiring speakers in parallel lowers the load the amplifier sees — always below the lowest single box — so it demands more current. All branches share the amp’s voltage, so the lowest-impedance speaker draws the biggest power share. Below about 4 Ω many amplifiers run hot or current-limit.',
+        'Wiring speakers in parallel lowers the load impedance the amplifier sees — always below the lowest single box — so the load demands more current. All branches share the amp’s voltage, so the lowest-impedance speaker draws the biggest power share. Below about 4 Ω many amplifiers run hot or current-limit.',
       keySymbols: ['/', 'Σ', 'Z', 'x₁'],
       note: 'Parallel branches all see the amplifier’s full voltage — lower impedances draw a bigger power share.',
       refuse: (v) => zeroOhmRefusal(v.zlist),
@@ -419,9 +419,9 @@ const WS_IMPEDANCE: Workspace = {
       formula: 'Ztot = ΣZi',
       plainFormula: 'The total series impedance equals the sum of each speaker’s impedance.',
       explain:
-        'Wiring speakers in series raises the load — always above the highest single box — so the amplifier delivers less total power. The same current flows through every speaker, so one open voice coil silences the whole string, and the raised impedance degrades the amp’s damping of each driver.',
+        'Wiring speakers in series raises the load impedance — always above the highest single box — so the amplifier delivers less total power. The same current flows through every speaker, so one open voice coil silences the whole string, and the raised impedance degrades the amp’s damping of each driver.',
       keySymbols: ['Σ', 'Z', 'x₁'],
-      note: 'Series speakers share the amplifier’s current; the amp delivers LESS total power into the raised load.',
+      note: 'Series speakers carry the same current from the amplifier; the amp delivers LESS total power into the raised load impedance.',
       refuse: (v) => zeroOhmRefusal(v.zlist),
       compute: (v) => {
         const zs = impedances(v.zlist);
@@ -450,7 +450,7 @@ const WS_IMPEDANCE: Workspace = {
       plainFormula:
         'The total impedance equals speaker one in parallel with speaker two, plus speaker three in parallel with speaker four.',
       explain:
-        'The classic four-speaker wiring: two parallel pairs placed in series. Four 8-ohm boxes land back at 8 ohms — a load-friendly way to run four speakers off one amplifier. Each parallel pair halves, and the two pairs in series add back up.',
+        'The classic four-speaker wiring: two parallel pairs placed in series. Four 8-ohm boxes land back at 8 ohms — a load-friendly way to run four speakers off one amplifier. Each parallel pair halves the impedance, and the two pairs in series add it back up.',
       keySymbols: ['∥', 'Z', 'x₁'],
       note: 'The classic four-speaker wiring: two parallel pairs placed in series — four 8 Ω boxes land back at 8 Ω.',
       // The count first, then the zeros, each in its own words (audit R2,
@@ -529,7 +529,7 @@ const WS_CABLE: Workspace = {
   intro:
     'Speaker cable is a resistor in series with the speaker. The longer and thinner it is, the ' +
     'more level and damping it steals. This workspace turns gauge and length into dB, watts, ' +
-    'and a maximum run — before you buy the drum of wire.',
+    'and a maximum run — before you buy the spool of wire.',
   whyItMatters:
     'The loss is invisible until you do the math: a long thin run can quietly burn 10% of the ' +
     'amplifier’s power warming copper, shave nearly a dB off the level, and cap the system ' +
@@ -543,13 +543,13 @@ const WS_CABLE: Workspace = {
   mistakes: [
     'Judging a cable by the thickness of its insulation — only the copper cross-section (gauge) sets the resistance.',
     'Using instrument (guitar) cable for speakers — its thin conductor wastes power and its shield adds nothing; speaker runs need heavy unshielded pairs.',
-    'Thinking a gauge number halved means resistance halved — AWG is logarithmic: −3 gauge numbers ≈ half the resistance (12 AWG is ~half of 15, not of 24).',
+    'Thinking a gauge number halved means resistance halved — AWG is logarithmic: every 3 gauge numbers lower ≈ half the resistance (12 AWG has ~half the resistance of 15 AWG, not of 24 AWG).',
   ],
   warnings:
     'Solid annealed copper at 20 °C (IACS, ρ = 1.7241×10⁻⁸ Ω·m — the same copper model as Voltage ' +
     'Drop); resistance rises 0.393% per °C, and stranded cable reads about 2% higher. Connector ' +
     'and terminal resistance is not modeled, and the load is treated as its nominal resistance. ' +
-    'Any whole gauge 0–40 AWG is costed from its standard (ASTM B258) copper area; a fractional ' +
+    'Any whole gauge 0–40 AWG is calculated from its standard (ASTM B258) copper area; a fractional ' +
     'entry is rounded to the nearest whole gauge.',
   glossary: ['Damping Factor', 'Impedance', 'Resistance', 'AWG'],
   fields: [
@@ -599,6 +599,7 @@ const WS_CABLE: Workspace = {
     {
       key: 'loss',
       name: 'Loss from a given gauge and length',
+      primaryResultLabel: 'LEVEL LOSS',
       inputs: ['len', 'awg', 'z', 'pamp'],
       formula: 'Rloop = 2·L·R/m; loss = 20·log10(Z/(Z+Rloop))',
       plainFormula:
@@ -656,7 +657,7 @@ const WS_CABLE: Workspace = {
       plainFormula:
         'The maximum loop resistance equals the impedance times (ten raised to the loss over twenty, minus one); the maximum length is that resistance divided by twice the resistance per meter.',
       explain:
-        'The level-loss formula solved backwards for length: the longest one-way cable run of a given gauge that stays within your loss budget. A thicker gauge (lower AWG number) or a higher load impedance both allow a longer run.',
+        'The level-loss formula solved backwards for length: the longest one-way cable run of a given gauge that stays within your loss budget. A thicker gauge (lower AWG number) and a higher load impedance each allow a longer run.',
       keySymbols: ['Z', '·', 'x²', '/', '−', 'R'],
       note: 'The level-loss formula solved backwards for length.',
       compute: (v) => {
@@ -687,6 +688,7 @@ const WS_CABLE: Workspace = {
     {
       key: 'recgauge',
       name: 'Suggested gauge for a run (reverse)',
+      primaryResultLabel: 'SUGGESTED GAUGE',
       inputs: ['len', 'z', 'maxloss'],
       formula: 'thinnest (highest AWG number) listed gauge with 20·log10(Z/(Z+2·L·R/m)) within budget',
       plainFormula:
@@ -786,7 +788,7 @@ const WS_CV70: Workspace = {
   mistakes: [
     'Loading an amplifier to 100% of its rating — distributed amps want about 20% of the rating held in reserve (load to ≈ 80% — the 1 dB default here) for transformer losses, line loss, and program peaks.',
     'Summing speaker RATINGS instead of TAP settings — a "32 W" ceiling speaker tapped at 5 W puts 5 W on the line, not 32.',
-    'Running long 8 Ω low-impedance lines where a 70 V system belongs — for distributed speakers, the cable loss math (see Speaker Cable Loss) turns brutal past ~20–30 m of light-gauge cable into a low-impedance load. For a few full-range speakers, moving the amplifier nearer (or using powered speakers) is the other fix.',
+    'Running long 8 Ω low-impedance lines where a 70 V system belongs — for distributed speakers, the cable loss (see Speaker Cable Loss) becomes severe past ~20–30 m of light-gauge cable into a low-impedance load. For a few full-range speakers, moving the amplifier nearer (or using powered speakers) is the other fix.',
   ],
   warnings:
     'Keep roughly 20% of the amplifier’s rating in reserve on distributed lines (load it to about ' +
@@ -857,7 +859,7 @@ const WS_CV70: Workspace = {
       plainFormula:
         'The line load equals the sum of the tap settings; the suggested amplifier is at least that sum times ten raised to the headroom over ten; the line current is the load divided by the line voltage.',
       explain:
-        'Budgeting a constant-voltage (70 V / 100 V) distributed line is simple addition: sum every speaker’s tap wattage. The amplifier’s rating is a hard ceiling — keep about 20% of it in reserve (≈ 1 dB). High line voltage means low current, which is exactly why these lines can run lighter cable than an 8 Ω run to dozens of speakers — line loss still applies on long runs.',
+        'Budgeting a constant-voltage (70 V / 100 V) distributed line is simple addition: sum every speaker’s tap wattage. The amplifier’s rating is a hard ceiling — keep about 20% of it in reserve (≈ 1 dB). High line voltage means low current, which is exactly why these lines can feed dozens of speakers on lighter cable than an 8 Ω run — line loss still applies on long runs.',
       keySymbols: ['Σ', '≥', '×', 'x²', '/'],
       compute: (v) => {
         const taps = arr(v.taps).filter((t) => t > 0);
@@ -908,6 +910,7 @@ const WS_CV70: Workspace = {
     {
       key: 'morespeakers',
       name: 'How many more speakers fit (reverse)',
+      primaryResultLabel: 'MORE SPEAKERS THAT FIT',
       inputs: ['taps', 'prated', 'tapw', 'hr'],
       formula: 'more = (Prated/10^(headroom/10) − Σtaps) ÷ tap, rounded down',
       plainFormula:

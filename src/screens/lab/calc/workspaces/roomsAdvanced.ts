@@ -113,7 +113,7 @@ const EYRING: Workspace = {
       plainFormula:
         'The Eyring reverberation time equals 0.161 times the room volume, divided by the surface area times minus the natural log of one minus the average absorption.',
       explain:
-        'Sabine’s reverberation formula reads long once a room is fairly dead. Eyring corrects it by using −ln(1−ā) in place of the raw average absorption, which matters as absorption climbs. This gives the Eyring RT60 and how far Sabine over-estimates it for the same room. It assumes a diffuse field and ignores air absorption.',
+        'Sabine’s reverberation formula reads long once a room is fairly dead. Eyring corrects it by using −ln(1−ā) in place of the raw average absorption, which matters as absorption climbs. This gives the Eyring RT60 and shows how far Sabine overestimates it for the same room. It assumes a diffuse field and ignores air absorption.',
       keySymbols: ['·', '/', '−', 'ln', 'ā'],
       refuse: (v) => surfaceTooSmall(n(v.vol), n(v.surf)),
       compute: (v) => {
@@ -156,9 +156,9 @@ const EYRING: Workspace = {
       inputs: ['vol', 'surf', 'rtTarget'],
       formula: 'ā = 1 − exp(−0.161·V / (S·RT60))',
       plainFormula:
-        'The required average absorption equals one minus e raised to the power of negative 0.161 times the volume, divided by the surface area times the target reverberation time.',
+        'The required average absorption equals one minus e raised to a power, where the power is negative 0.161 times the volume, divided by the surface area times the target reverberation time.',
       explain:
-        'The reverse of the Eyring model: the area-averaged absorption a room needs to reach your target RT60. It rearranges the Eyring equation to solve for absorption, then multiplies it by the room’s surface area — the total of area × α (each surface’s absorption coefficient) the surfaces must add up to.',
+        'The reverse of the Eyring model: the area-averaged absorption a room needs to reach your target RT60. It rearranges the Eyring equation to solve for absorption, then multiplies that absorption by the room’s surface area to give the total of area × α (each surface’s absorption coefficient) the surfaces must add up to.',
       keySymbols: ['ā', '−', 'e', '·', '/'],
       note: 'The area-averaged absorption the room needs to hit your target RT60, by the Eyring model.',
       refuse: (v) => {
@@ -189,7 +189,7 @@ const EYRING: Workspace = {
         const a = 1 - Math.exp((-SABINE_K * V) / (S * rt));
         return [
           `Rearranging Eyring: ā = 1 − exp(−0.161 × ${fmt(V)} ÷ (${fmt(S)} × ${fmt(rt)})) = ${fmt(a)}.`,
-          `That is ${fmt(S * a)} m² of area × α spread over ${fmt(S)} m² of surface. Sabine would ask for ${fmt((SABINE_K * V) / rt)} m² for the same room and target — Eyring needs less because it does not over-count a dead room.`,
+          `That is ${fmt(S * a)} m² of area × α spread over ${fmt(S)} m² of surface. Sabine would ask for ${fmt((SABINE_K * V) / rt)} m² for the same room and target — Eyring needs less because Sabine overestimates the reverberation time of a dead room.`,
         ];
       },
     },
@@ -205,7 +205,7 @@ const DIFFUSER: Workspace = {
   intro:
     'A quadratic-residue diffuser (QRD) is a row of wells whose depths follow the sequence ' +
     'sₙ = n² mod N (the remainder after dividing n² by N), for a prime N. That number-theory pattern scatters sound evenly over a band. ' +
-    'Enter the prime, the design (lowest) frequency, and the well width to get the depths and range.',
+    'Enter the prime, the design (lowest) frequency, and the well width to get the well depths and the diffusion frequency range.',
   whyItMatters:
     'A diffuser breaks up strong reflections without deadening the room — it keeps energy and ' +
     'liveliness while killing flutter and harsh specular (mirror-like) reflections. The well depths set the LOW ' +
@@ -238,14 +238,14 @@ const DIFFUSER: Workspace = {
       plainFormula:
         'Each well depth equals its residue (n squared, modulo N) times the design wavelength, divided by twice N; the high-frequency edge is the speed of sound divided by twice the well width.',
       explain:
-        'A quadratic-residue diffuser is a row of wells whose depths follow the number-theory sequence n² mod N for a prime N, which scatters sound evenly over a band. The well DEPTHS set the low edge of diffusion (the design frequency); the well WIDTH sets the high edge. N must be prime for the pattern to spread energy evenly.',
+        'A quadratic-residue diffuser is a row of wells whose depths follow the number-theory sequence n² mod N for a prime N; that pattern scatters sound evenly over a band. The well DEPTHS set the low edge of diffusion (the design frequency); the well WIDTH sets the high edge. N must be prime for the pattern to spread energy evenly.',
       keySymbols: ['λ', '·', '/', 'c', 'x²', 'x₁'],
       // Not a QRD unless N is prime (audit R2, 2026-10-23): N = 14 printed a
       // full well table beside "N must be a prime number".
       refuse: (v) =>
         isPrime(n(v.N))
           ? null
-          : `${fmt(n(v.N))} is not a prime number (or is above ${QRD_MAX_N}), so this is no quadratic-residue diffuser. Use a prime such as 7, 11, 13 or 17.`,
+          : `${fmt(n(v.N))} is not a prime number from 2 to ${QRD_MAX_N}, so it cannot set up a quadratic-residue diffuser. Use a prime such as 7, 11, 13 or 17.`,
       compute: (v) => {
         const c = speedOfSoundAir(n(v.temp));
         const N = qrdN(v.N);
@@ -294,11 +294,11 @@ const ABSORBER: Workspace = {
   section: 'rooms',
   reportPrefix: 'ABS',
   intro:
-    'Porous absorption struggles low; tuned absorbers fill the gap. A PANEL (membrane) absorber ' +
+    'Porous absorption struggles at low frequencies; tuned absorbers fill the gap. A PANEL (membrane) absorber ' +
     'flexes a mass over a sealed air gap; a HELMHOLTZ (perforated-panel) absorber resonates the ' +
     'air in its holes against the cavity. Both are tuned to a target frequency — here is the math.',
   whyItMatters:
-    'Low-frequency room problems need absorbers that WORK low, and thin porous foam doesn’t. ' +
+    'Low-frequency room problems need absorbers that WORK at low frequencies, and thin porous foam doesn’t. ' +
     'Panel and Helmholtz resonators put absorption in the band where a mode or a boom lives, using ' +
     'depth and mass instead of meters of foam.',
   example:
@@ -306,7 +306,7 @@ const ABSORBER: Workspace = {
     'Perforated Helmholtz: 5% open area, 10 cm cavity, 12 mm panel, 8 mm holes tunes near 285 Hz.',
   mistakes: [
     'Building a panel absorber with a leaky (non-sealed) cavity — it only works if the trapped air is the spring.',
-    'Filling a Helmholtz cavity solidly with dense fill — a little damping broadens it, too much kills the resonance.',
+    'Filling a Helmholtz cavity solidly with dense fill — a little damping broadens the resonance, too much kills it.',
     'Expecting a razor-sharp notch — real tuned absorbers have a useful bandwidth of roughly an octave around f₀, not a single frequency.',
   ],
   warnings:
@@ -336,7 +336,7 @@ const ABSORBER: Workspace = {
       inputs: ['mass', 'gap'],
       formula: 'f₀ = (c/2π)·√(ρ₀ / (m · d)) ≈ 59.9 / √(m · d)',
       plainFormula:
-        'The resonant frequency equals the speed of sound over two pi, times the square root of the air density over the panel mass times the air-gap depth — about 59.9 divided by the square root of mass times depth for air at 20 °C.',
+        'The resonant frequency equals the speed of sound over two pi, times the square root of the air density divided by the product of the panel mass and the air-gap depth — about 59.9 divided by the square root of mass times depth for air at 20 °C.',
       explain:
         'A panel (membrane) absorber flexes a mass over a sealed air gap, resonating at a low frequency where thin porous foam fails. A heavier panel or a deeper gap tunes it lower. It works across roughly a half-octave on either side of this frequency, and only if the cavity is sealed so the trapped air acts as the spring.',
       keySymbols: ['≈', '/', '√', '·', 'f', 'x₁'],
@@ -363,7 +363,7 @@ const ABSORBER: Workspace = {
       inputs: ['openPct', 'depth', 'thick', 'hole', 'temp'],
       formula: 'f₀ ≈ (c/2π)·√(P / (d·(t + 0.8·D)))',
       plainFormula:
-        'The resonant frequency is about the speed of sound over two pi, times the square root of the open-area fraction divided by the cavity depth times the effective neck length.',
+        'The resonant frequency is about the speed of sound over two pi, times the square root of the open-area fraction divided by the product of the cavity depth and the effective neck length.',
       explain:
         'A Helmholtz (perforated-panel) absorber resonates the air in its holes against the cavity behind it. More open area or shorter necks tune it higher; a deeper cavity tunes it lower. The effective neck length adds a little (0.8 × hole diameter) to the panel thickness because the moving plug of air extends past the holes.',
       keySymbols: ['≈', 'c', '/', 'π', '·', '√', 'f', 'x₁'],
@@ -415,7 +415,7 @@ const TRANSMISSION: Workspace = {
     'A 25 kg/m² wall at 125 Hz: TL ≈ 20·log₁₀(25·125) − 47 ≈ 23 dB. The same wall at 1 kHz: ' +
     'TL ≈ 41 dB. Doubling the mass to 50 kg/m² adds ~6 dB everywhere.',
   mistakes: [
-    'Expecting mass law to hold everywhere — near the panel’s coincidence (critical) frequency TL dips sharply below the prediction.',
+    'Expecting the mass law to hold everywhere — near the panel’s coincidence (critical) frequency, TL dips sharply below the prediction.',
     'Adding a second identical layer (leaf) tight against the first — you gain mass (~6 dB) but not the far bigger benefit of a decoupled, air-gapped double wall.',
     'Quoting one TL number as if isolation were flat — by the mass law it rises ~6 dB/octave, so bass is most often the weakest link.',
   ],
@@ -426,7 +426,7 @@ const TRANSMISSION: Workspace = {
     'below about half its coincidence (critical) frequency, where stiffness takes over and TL dips ' +
     'well below this line — neither edge is computed here, because both need the panel’s stiffness. ' +
     'Near 0 dB (m·f below about 400) the simplified form departs from the full mass law by more ' +
-    'than 0.5 dB; below m·f ≈ 224 it is refused. Flanking paths are ignored. Rated partition ' +
+    'than 0.5 dB; below m·f ≈ 224 the calculator gives no answer. Flanking paths are ignored. Rated partition ' +
     'performance is measured (ASTM E90 / STC, ISO 10140), not computed here.',
   glossary: ['Transmission Loss', 'Decibel', 'Sound Isolation', 'Mass Law', 'Frequency'],
   fields: [
@@ -443,7 +443,7 @@ const TRANSMISSION: Workspace = {
       plainFormula:
         'The transmission loss in dB is about twenty times the base-ten log of the panel mass times the frequency, minus 47.',
       explain:
-        'How much a single limp wall knocks a sound down as it passes through, by the field-incidence mass law: heavier and higher in frequency both mean more isolation — about 6 dB for every doubling of either. That is why bass leaks first and why doubling drywall only adds ~6 dB. It holds between the panel’s own resonance and about half its coincidence frequency; it ignores stiffness, the coincidence dip, and flanking paths, so real walls can measure well below it.',
+        'How much a single limp wall knocks a sound down as it passes through, by the field-incidence mass law: a heavier wall and a higher frequency both mean more isolation — about 6 dB for every doubling of either. That is why bass leaks first and why doubling drywall only adds ~6 dB. It holds between the panel’s own resonance and about half its coincidence frequency; it ignores stiffness, the coincidence dip, and flanking paths, so real walls can measure well below it.',
       keySymbols: ['≈', '·', 'log₁₀', '−', 'f'],
       compute: (v) => {
         const m = n(v.mass);

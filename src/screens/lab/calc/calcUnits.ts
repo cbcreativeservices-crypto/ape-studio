@@ -358,7 +358,7 @@ export const LIMITER_MARGIN_OUTSIDE_LIMIT =
 export const COMP_GR_OUTSIDE_LIMIT =
   'TARGET GAIN REDUCTION must be from 0 to 60 dB. 60 dB of reduction leaves one thousandth of the input’s voltage, far past any real compressor setting. Check the amount you entered.';
 export const COMP_THRESHOLD_BELOW_FLOOR =
-  'No real threshold gives that much gain reduction at this ratio: the answer falls below −150 dBFS, under any real signal. Raise the ratio, or ask for less gain reduction.';
+  'No real threshold gives that much gain reduction at this ratio: the answer falls below −150 dBFS, lower than any real signal level. Raise the ratio, or ask for less gain reduction.';
 export const AMP_GAIN_OUTSIDE_LIMIT =
   'AMPLIFIER VOLTAGE GAIN must be from 0 to 100 dB. Power amps sit around 26 to 44 dB, so a figure past that span is not a real spec. Check the gain you entered.';
 export const Q_OUTSIDE_LIMIT =
@@ -377,7 +377,7 @@ export const AIR_TEMP_MAX_C = 60;
 export const AIR_TEMP_FIELD = {
   range: [AIR_TEMP_MIN_C, AIR_TEMP_MAX_C] as const,
   rangeMsg:
-    'AIR TEMPERATURE must be from −40 to 60 °C (−40 to 140 °F) — the span of air you can work in. Check the temperature you entered.',
+    'AIR TEMPERATURE must be from −40 to 60 °C (−40 to 140 °F) — the range of air temperatures you can work in. Check the temperature you entered.',
 };
 
 /** Microphone sensitivity span (owner decision 2026-10-23, item 7): 0.05 to

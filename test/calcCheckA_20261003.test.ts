@@ -222,7 +222,7 @@ describe('A9 — a 0 dB bell is not "still audibly shifting energy"', () => {
     assert.doesNotMatch(steps('qbw', 'paramReach', v), /expect the move to be audible/);
   });
   it('a 9 dB boost keeps its reach wording', () => {
-    assert.match(row(outs('qbw', 'paramReach', { fc: 1000, q: 1.41, gain: 9 }), 'AUDIBLE REACH')?.text ?? '', /9 dB boost is still audibly shifting/);
+    assert.match(row(outs('qbw', 'paramReach', { fc: 1000, q: 1.41, gain: 9 }), 'AUDIBLE REACH')?.text ?? '', /boost of 9 dB is still audibly shifting/);
   });
 });
 

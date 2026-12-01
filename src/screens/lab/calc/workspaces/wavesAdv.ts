@@ -37,7 +37,7 @@ const ALIGN: Workspace = {
     'time-of-flight part.',
   glossary: ['Phase', 'Delay', 'Comb Filtering', 'Crossover', 'Wavelength'],
   fields: [
-    { key: 'offset', name: 'PATH OFFSET', quantity: 'length', meaning: 'length:pathdiff', placeholder: '1.2', help: 'How much farther one source is than the other.', warn: { test: (x) => x < 0, msg: 'Offset cannot be negative.' } },
+    { key: 'offset', name: 'PATH OFFSET', quantity: 'length', meaning: 'length:pathdiff', placeholder: '1.2', help: 'How much farther one source is from the listener than the other.', warn: { test: (x) => x < 0, msg: 'Offset cannot be negative.' } },
     { key: 'temp', name: 'AIR TEMPERATURE', quantity: 'temperature', signed: true, ...AIR_TEMP_FIELD, placeholder: '20', help: 'Sets the speed of sound.' },
     { key: 'freq', name: 'FREQUENCY', quantity: 'frequency', meaning: ['frequency:point', 'frequency:edge'], placeholder: '80', help: 'Frequency to evaluate the phase relationship at (e.g. the crossover).', positive: true, warn: { test: (x) => x <= 0, msg: 'Frequency must be greater than zero.' } },
     { key: 'sr', name: 'SAMPLE RATE', quantity: 'samplerate', defaultUnit: 'srkhz', placeholder: '48', help: 'Your session’s sample rate, used to give the delay in samples.', positive: true, warn: { test: (x) => x <= 0, msg: 'Sample rate must be greater than zero.' } },
@@ -51,7 +51,7 @@ const ALIGN: Workspace = {
       formula: 'delay = offset / c',
       plainFormula: 'The delay equals the path offset divided by the speed of sound.',
       explain:
-        'When two sources reach the listener at different times they comb-filter (cancel at some frequencies, add at others). This turns the extra distance one source travels into the delay you add to the CLOSER (earlier) source so both arrive together, and also gives that delay in samples. The speed of sound comes from the air temperature.',
+        'When two sources reach the listener at different times, they comb-filter (cancel at some frequencies, add at others). This turns the extra distance one source travels into the delay you add to the CLOSER (earlier) source so both arrive together, and also gives that delay in samples. The speed of sound comes from the air temperature.',
       keySymbols: ['/', 'c'],
       compute: (v) => {
         const c = speedOfSoundAir(n(v.temp));
@@ -154,10 +154,10 @@ const IMD: Workspace = {
   whyItMatters:
     'Unlike harmonic distortion, intermodulation (IMD) products are usually NOT musically related to the source, so ' +
     'they sound harsh and "wrong." The third-order products (2f₁−f₂ and 2f₂−f₁) are often the worst: with close tones they ' +
-    'fall right next to the originals, where you can’t filter them away.',
+    'fall right next to the originals, where you can’t filter them out.',
   example:
     'Tones at 19 kHz and 20 kHz through a nonlinearity: the difference tone is 1 kHz — audible in the ' +
-    'midrange from two nearly-inaudible highs. Third-order 2·19−20 = 18 kHz and 2·20−19 = 21 kHz sit ' +
+    'midrange from two nearly inaudible highs. The third-order products 2·19−20 = 18 kHz and 2·20−19 = 21 kHz sit ' +
     'right beside the originals.',
   mistakes: [
     'Confusing IMD with harmonic distortion — harmonics are integer multiples (musical); IMD sums/differences usually are not (harsh).',
@@ -221,7 +221,7 @@ const IMD: Workspace = {
         return [
           `Difference f₂−f₁ = ${fmt(Math.abs(f2 - f1))} Hz; sum f₁+f₂ = ${fmt(f1 + f2)} Hz (2nd order).`,
           `Third order: 2f₁−f₂ = ${fmt(Math.abs(2 * f1 - f2))} Hz and 2f₂−f₁ = ${fmt(Math.abs(2 * f2 - f1))} Hz.`,
-          `With close tones, the third-order pair sits closest to the originals — the hardest IMD to filter and the most telling of a stressed stage.`,
+          `With close tones, the third-order pair sits closest to the originals — the hardest IMD to filter and the clearest sign of a stressed stage.`,
         ];
       },
     },

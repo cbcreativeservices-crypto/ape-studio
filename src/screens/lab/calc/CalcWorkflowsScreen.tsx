@@ -219,7 +219,7 @@ export function CalcWorkflowsScreen() {
       else
         notify(
           'Favorite not changed',
-          'Your saved favorites could not be read from this device just now — they are not lost, and nothing is written over them. Leave this screen and come back to try again.',
+          'Your saved favorites could not be read from this device just now — they are not lost, and nothing will be written over them. Leave this screen and come back to try again.',
         );
     });
   };
@@ -319,7 +319,7 @@ export function CalcWorkflowsScreen() {
         {mine.length === 0 ? (
           <Text style={styles.caption}>
             {mineUnreadable
-              ? 'Your saved workflows could not be read from this device just now — they are not lost, and nothing is written over them. Leave this screen and come back to try again.'
+              ? 'Your saved workflows could not be read from this device just now — they are not lost, and nothing will be written over them. Leave this screen and come back to try again.'
               : !mineLoaded
               ? 'Loading your workflows…'
               : tierUnconfirmed

@@ -169,7 +169,7 @@ describe('R3-CA-02 — a hot mic needs a pad, never a bare negative gain', () =>
     assert.equal(o.length, 1);
     assert.equal(o[0]!.label, 'NEEDS A PAD, NOT GAIN');
     assert.match(o[0]!.text!, /most preamps cannot go below 0 dB/);
-    assert.match(o[0]!.text!, /pad on the mic or the preamp/);
+    assert.match(o[0]!.text!, /pad of about [\d.]+ dB on the mic or the preamp/);
     assert.ok(o.every((x) => x.value === undefined));
     assert.match(steps('micgain', 'gain', hot), /pad/);
   });

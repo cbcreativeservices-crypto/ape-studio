@@ -803,7 +803,7 @@ const WorkspaceLowerBody = memo(function WorkspaceLowerBody({
       {chain ? (
         <View style={styles.chainRow}>
           <Text style={[styles.chainBanner, { flex: 1 }]}>
-            CHAIN: {chain.label} from {chain.fromWorkspace} is ready — any matching input offers “USE”.
+            CHAIN: {chain.label} from {chain.fromWorkspace} is ready — tap USE under any matching input.
           </Text>
           <Pressable onPress={() => setChainValue(null)} hitSlop={8} accessibilityRole="button" accessibilityLabel="Clear the calculation chain">
             <Text style={styles.chainClear}>✕ CLEAR</Text>
@@ -844,7 +844,7 @@ const WorkspaceLowerBody = memo(function WorkspaceLowerBody({
           no focused term. The popup shows the SPECIFIC term and keeps every
           input + the scroll position, so the user returns right here to keep
           going. */}
-      <Text style={styles.caption}>Tap any term for its definition — it opens right here and keeps your inputs, so you return to your calculation.</Text>
+      <Text style={styles.caption}>Tap any term for its definition — it opens right here and keeps your inputs, so you can go right back to your calculation.</Text>
       <View style={styles.chipRow}>
         {ws.glossary.map((g) => (
           <Pressable

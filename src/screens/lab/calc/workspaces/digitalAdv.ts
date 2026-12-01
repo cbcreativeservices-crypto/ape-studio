@@ -23,6 +23,18 @@ const tcRateRefusal = (fps: number): string | null =>
   TC_RATES.some((r) => Math.abs(fps - r) < 0.005)
     ? null
     : `Timecode needs a standard frame rate — ${TC_RATE_LIST.slice(0, -1).join(', ')} or ${TC_RATE_LIST[TC_RATE_LIST.length - 1]} fps. ${fmt(fps, 6)} fps has no HH:MM:SS:FF labels.`;
+/** The exact standard rate a typed fps stands for (calc audit R3 K13, owner GO
+ *  2026-11-29): the refusal accepts the shorthand 23.98 as 24000/1001 and
+ *  47.95 as 48000/1001, so the math must use that exact rate, not the typed
+ *  label — 86 400 frames at 23.98 is 3603.6 s, the same as at 23.976. */
+const tcExactRate = (fps: number): number => TC_RATES.find((r) => Math.abs(fps - r) < 0.005) ?? fps;
+/** "23.976 fps" — plus "(the exact 24000/1001 rate for 23.98)" when the typed
+ *  shorthand differs from the exact rate the math uses. */
+const tcRateText = (fps: number): string => {
+  const r = tcExactRate(fps);
+  if (fmt(r, 6) === fmt(fps, 6)) return `${fmt(r, 6)} fps`;
+  return `${fmt(r, 6)} fps (the exact ${Math.round(r * 1001)}/1001 rate for ${fmt(fps, 6)})`;
+};
 
 /** TPDF dither (the standard choice) adds twice the quantization noise power:
  *  10·log10(3) = 4.77 dB more noise (Lipshitz, Wannamaker & Vanderkooy, JAES
@@ -82,7 +94,7 @@ const CLOCKDRIFT: Workspace = {
   reportPrefix: 'CLK',
   intro:
     'Two digital devices never run at exactly the same rate unless they share a clock. A tiny ' +
-    'frequency error — measured in parts per million — slowly slips samples, and eventually a ' +
+    'frequency error — measured in parts per million — slowly slips samples and eventually causes a ' +
     'click or a dropout. Enter the sample rate, the clock error, and a duration to see the slip.',
   whyItMatters:
     'This is why word clock, AES sync, and PTP (Precision Time Protocol) exist. An unsynced digital link that "sounds fine" ' +
@@ -93,8 +105,8 @@ const CLOCKDRIFT: Workspace = {
     'second — a full sample about every 0.42 s, and ≈ 8640 samples (180 ms) adrift over an hour.',
   mistakes: [
     'Assuming "same sample rate" means "same clock" — nominal 48 kHz devices still differ by ppm unless one slaves to the other.',
-    'Ignoring drift on long records — the error is cumulative, so a rate that seems tiny becomes audible over time.',
-    'Confusing ppm of frequency with the timing error — the sample slip grows with BOTH the rate and the elapsed time.',
+    'Ignoring drift on long recordings — the error is cumulative, so a drift rate that seems tiny adds up to an audible slip over time.',
+    'Confusing ppm of frequency with the timing error — ppm is a fixed rate, but the timing error grows with the elapsed time, and the sample slip grows with the sample rate as well.',
   ],
   warnings:
     'Ideal constant-offset model: sample slip = sample rate × (ppm×10⁻⁶) × time; time error = ' +
@@ -116,7 +128,7 @@ const CLOCKDRIFT: Workspace = {
       plainFormula:
         'The samples slipped equal the sample rate times the clock error in parts per million (times ten to the minus six), times the elapsed time.',
       explain:
-        'Two digital devices never run at exactly the same rate unless they share a clock. A tiny frequency error in parts per million slowly slips samples until a click or dropout. This gives the samples slipped, the timing error, and how often a whole sample is lost — the cumulative reason word clock and PTP (Precision Time Protocol) exist.',
+        'Two digital devices never run at exactly the same rate unless they share a clock. A tiny frequency error in parts per million slowly slips samples until it causes a click or dropout. This gives the samples slipped, the timing error, and how often a whole sample is lost; this slip adds up over time, which is why word clock and PTP (Precision Time Protocol) exist.',
       keySymbols: ['·', '×', 'x⁻¹'],
       compute: (v) => {
         const drift = n(v.ppm) * 1e-6;
@@ -148,7 +160,7 @@ const CLOCKDRIFT: Workspace = {
       plainFormula:
         'The time to reach the slip budget equals the number of samples of slip divided by the product of the sample rate and the clock error in parts per million (times ten to the minus six).',
       explain:
-        'The reverse: how long two unsynced clocks can run before they drift by a tolerable number of samples. A higher sample rate or a larger ppm error uses up the budget sooner — the practical measure of how tight your sync must be.',
+        'The reverse: how long two unsynced clocks can run before they drift by a tolerable number of samples. A higher sample rate or a larger ppm error uses up the budget sooner, so this time is the practical measure of how tight your sync must be.',
       keySymbols: ['/', '·', '×', 'x⁻¹'],
       compute: (v) => {
         const drift = n(v.ppm) * 1e-6;
@@ -160,7 +172,7 @@ const CLOCKDRIFT: Workspace = {
         if (drift === 0) return [BUDGET_NEVER_USED];
         const t = n(v.maxSlip) / (n(v.sr) * drift);
         return [
-          `t = ${fmt(n(v.maxSlip))} samples ÷ (${fmt(n(v.sr))} × ${fmt(drift)}) = ${fmt(t)} s (${fmt(t / 60)} min).`,
+          `t = ${fmt(n(v.maxSlip))} sample${n(v.maxSlip) === 1 ? '' : 's'} ÷ (${fmt(n(v.sr))} × ${fmt(drift)}) = ${fmt(t)} s (${fmt(t / 60)} min).`,
           `After this long, the two unsynced clocks have drifted by your ${fmt(n(v.maxSlip))}-sample budget.`,
         ];
       },
@@ -188,7 +200,7 @@ const NETAUDIO: Workspace = {
     'of audio, so that takes at least 7 packets every ms (7000 packets/s), each with ~78 bytes of header.',
   mistakes: [
     'Sizing only the raw audio rate — at low latency, per-packet headers add a large, real overhead on top.',
-    'Forgetting bandwidth is per DIRECTION — a full-duplex link carries its full rate each way, so check the sending and the receiving traffic against the link on their own; do not add them.',
+    'Forgetting bandwidth is per DIRECTION — a full-duplex link carries its full rate each way, so check the sending and the receiving traffic against the link separately; do not add them.',
     'Running audio and control/other traffic on a switch with no QoS (traffic priority) and hoping the other traffic stays light — audio over IP (AoIP) needs QoS and headroom.',
   ],
   warnings:
@@ -210,7 +222,7 @@ const NETAUDIO: Workspace = {
       formula: 'rate = channels × sample rate × bit depth',
       plainFormula: 'The raw data rate equals the number of channels times the sample rate times the bit depth.',
       explain:
-        'Audio-over-IP turns channels into data. The raw payload is simply channels times sample rate times bit depth — the bits per second one direction of a stream carries before any packet overhead. A full-duplex flow needs this rate both ways.',
+        'Audio-over-IP turns channels into data. The raw payload is simply channels times sample rate times bit depth — the bits per second a stream carries in one direction before any packet overhead. If the same channels also run the other way, that direction needs this rate too.',
       keySymbols: ['×'],
       compute: (v) => {
         const raw = n(v.channels) * n(v.sr) * n(v.bitdepth);
@@ -225,13 +237,14 @@ const NETAUDIO: Workspace = {
         const raw = n(v.channels) * n(v.sr) * n(v.bitdepth);
         return [
           `Raw = ${fmtCount(n(v.channels))} ch × ${fmt(n(v.sr))} Hz × ${fmtCount(n(v.bitdepth))} bit = ${fmt(raw / 1e6)} Mbit/s.`,
-          `That is one direction; a full-duplex flow needs it both ways.`,
+          `That is one direction; if the same channels also run the other way, that direction needs it too.`,
         ];
       },
     },
     {
       key: 'packetize',
       name: 'Packets & on-the-wire rate',
+      primaryResultLabel: 'ON-THE-WIRE RATE',
       inputs: ['channels', 'sr', 'bitdepth', 'packetms'],
       formula: 'packets = ⌈audio ÷ ~1460 B⌉; wire = (audio + packets × ~78 B) × 8 ÷ packet time',
       plainFormula:
@@ -284,7 +297,7 @@ const TIMECODE: Workspace = {
   mistakes: [
     'Mixing frame rates — 24, 25, 29.97, and 30 fps all count differently; a frame number means nothing without its fps.',
     'Confusing 30 fps with 29.97 — the 0.1% difference is exactly the pulldown that drifts audio against picture.',
-    'Forgetting drop-frame timecode SKIPS labels (not frames) to track real time at 29.97 — it is a counting trick, not lost media.',
+    'Forgetting that drop-frame timecode SKIPS labels (not frames) to track real time at 29.97 — it is a counting trick, not lost media.',
   ],
   warnings:
     'Non-drop conversions: time = frames ÷ fps. Pulldown offset uses the 1000/1001 (0.1%) film↔︎video ' +
@@ -310,7 +323,7 @@ const TIMECODE: Workspace = {
       keySymbols: ['÷'],
       refuse: (v) => tcRateRefusal(n(v.fps)),
       compute: (v) => {
-        const totS = n(v.frames) / n(v.fps);
+        const totS = n(v.frames) / tcExactRate(n(v.fps));
         return [
           { label: 'TOTAL TIME', value: totS, quantity: 'time', meaning: 'time:duration', unit: 's' },
           { label: 'WHOLE SECONDS', value: Math.floor(snapWhole(totS)), quantity: 'time', unit: 's', chainable: false },
@@ -335,14 +348,15 @@ const TIMECODE: Workspace = {
         };
       },
       steps: (v) => {
-        const totS = n(v.frames) / n(v.fps);
+        const rate = tcExactRate(n(v.fps));
+        const totS = n(v.frames) / rate;
         return [
-          `Time = ${fmtCount(n(v.frames))} frames ÷ ${fmt(n(v.fps), 6)} fps = ${fmt(totS)} s.`,
+          `Time = ${fmtCount(n(v.frames))} frames ÷ ${tcRateText(n(v.fps))} = ${fmt(totS)} s.`,
           // Comp A audit C12 (2026-11-26): the table is the non-drop LABEL, not a
           // breakdown of the real time above — at 29.97 they differ by 3.6 s/hour.
-          Number.isInteger(snapWhole(n(v.fps)))
+          Number.isInteger(snapWhole(rate))
             ? `Broken out into HH:MM:SS:FF in the table below.`
-            : `The table below is the non-drop timecode label: it counts ${fmtCount(Math.round(n(v.fps)))} frames per timecode second, so at ${fmt(n(v.fps), 6)} fps it reads behind the real time above ` +
+            : `The table below is the non-drop timecode label: it counts ${fmtCount(Math.round(rate))} frames per timecode second, so at ${fmt(rate, 6)} fps it reads behind the real time above ` +
               `(${fmtCount(Math.round(n(v.frames)))} frames = ${fmt(totS)} s real, labeled ${tcLabel(Math.round(n(v.frames)), Math.round(n(v.fps)))} non-drop).`,
         ];
       },
@@ -359,7 +373,7 @@ const TIMECODE: Workspace = {
       plainFormula:
         'The total frames equal the hours times 3600, plus the minutes times 60, plus the seconds, all times the whole-number frame rate.',
       explain:
-        'The reverse: turns an HH:MM:SS timecode into a total frame count. It converts the timecode to seconds, then multiplies by the whole-number frame rate — non-drop 29.97 timecode still counts 30 frame labels per timecode second, so it runs slightly behind the wall clock. Used to locate an exact frame or line up audio to a picture edit.',
+        'The reverse: turns an HH:MM:SS timecode into a total frame count. It converts the timecode to seconds, then multiplies by the whole-number frame rate — non-drop 29.97 timecode still counts 30 frame labels per timecode second, so it runs slightly behind the wall clock. Use it to locate an exact frame or line up audio to a picture edit.',
       keySymbols: ['·'],
       refuse: (v) => tcRateRefusal(n(v.fps)),
       compute: (v) => {
@@ -367,7 +381,7 @@ const TIMECODE: Workspace = {
         const frames = Math.round(totS * Math.round(n(v.fps)));
         return [
           { label: 'TOTAL FRAMES', value: frames, quantity: 'number', meaning: 'number:frames' },
-          { label: 'REAL ELAPSED TIME', value: frames / n(v.fps), quantity: 'time', meaning: 'time:duration', unit: 's' },
+          { label: 'REAL ELAPSED TIME', value: frames / tcExactRate(n(v.fps)), quantity: 'time', meaning: 'time:duration', unit: 's' },
         ];
       },
       steps: (v) => {
@@ -377,7 +391,7 @@ const TIMECODE: Workspace = {
         return [
           `Timecode seconds = ${fmt(n(v.hours))}·3600 + ${fmt(n(v.mins))}·60 + ${fmt(n(v.secs))} = ${fmt(totS, 9)} s.`,
           `Frames = ${fmt(totS, 9)} × ${fmt(fpsInt)} (whole frames per timecode second) = ${fmt(frames, 9)}.`,
-          `At ${fmt(n(v.fps), 6)} fps those frames take ${fmt(frames, 9)} ÷ ${fmt(n(v.fps), 6)} = ${fmt(frames / n(v.fps))} s of real time.`,
+          `At ${tcRateText(n(v.fps))} those frames take ${fmt(frames, 9)} ÷ ${fmt(tcExactRate(n(v.fps)), 6)} = ${fmt(frames / tcExactRate(n(v.fps)))} s of real time.`,
         ];
       },
     },
@@ -388,7 +402,7 @@ const TIMECODE: Workspace = {
       formula: 'offset = duration × (1/1000)',
       plainFormula: 'The pulldown offset equals the duration times one one-thousandth.',
       explain:
-        'The 0.1% difference between 30 fps and 29.97 fps (and 48 kHz and 47.952 kHz), from the 1000/1001 film-to-video factor. Over an hour it is about 3.6 seconds of drift — the classic reason audio pulls up or down to stay locked to picture.',
+        'This is the 0.1% difference between 30 fps and 29.97 fps (and between 48 kHz and 47.952 kHz), which comes from the 1000/1001 film-to-video factor. Over an hour it is about 3.6 seconds of drift — the classic reason audio pulls up or down to stay locked to picture.',
       keySymbols: ['×', '/'],
       note: 'The 1000/1001 factor between 30 fps and 29.97 fps (and 48 kHz ↔︎ 47.952 kHz).',
       compute: (v) => {
@@ -440,7 +454,7 @@ const FIRLEN: Workspace = {
   glossary: ['FIR Filter', 'Linear Phase', 'Latency', 'Sample Rate', 'Transition Band'],
   fields: [
     { key: 'sr', name: 'SAMPLE RATE', quantity: 'samplerate', defaultUnit: 'srkhz', placeholder: '48', help: 'Processing sample rate.', positive: true, warn: { test: (x) => x <= 0, msg: 'Sample rate must be greater than zero.' } },
-    { key: 'trans', name: 'TRANSITION WIDTH', quantity: 'frequency', placeholder: '100', help: 'Hz between passband edge and stopband edge.', positive: true, warn: { test: (x) => x <= 0, msg: 'Transition width must be greater than zero.' } },
+    { key: 'trans', name: 'TRANSITION WIDTH', quantity: 'frequency', placeholder: '100', help: 'The width in Hz between the passband edge and the stopband edge.', positive: true, warn: { test: (x) => x <= 0, msg: 'Transition width must be greater than zero.' } },
     { key: 'atten', name: 'STOPBAND ATTENUATION', quantity: 'db', nonNegative: true, placeholder: '60', help: 'How deep the stopband rejection must be, in dB.', positive: true, warn: { test: (x) => x <= 0, msg: 'Attenuation must be greater than zero.' } },
     { key: 'taps', name: 'TAP COUNT', quantity: 'number', meaning: 'number:taps', nonNegative: true, integer: true, placeholder: '1024', help: 'Filter length in taps, for “Latency from a tap count”.', positive: true, warn: { test: (x) => x <= 0, msg: 'Tap count must be greater than zero.' } },
   ],
@@ -451,7 +465,7 @@ const FIRLEN: Workspace = {
       inputs: ['sr', 'trans', 'atten'],
       formula: 'N ≈ (fs/Δf)·(A/22); latency = (N−1)/2',
       plainFormula:
-        'The number of taps is about the sample rate divided by the transition width, times the stopband attenuation over 22; the latency is the taps minus one, over two.',
+        'The number of taps is about the sample rate divided by the transition width, times the stopband attenuation over 22; the latency is the number of taps minus one, divided by two.',
       explain:
         'A linear-phase FIR filter’s sharpness comes from its length: a narrower transition band and a deeper stopband both need more taps, and every tap adds latency. This sizes the tap count by fred harris’s rule of thumb — an estimate a real design lands near, not on — and gives the delay it costs, which for a linear-phase filter is exact.',
       keySymbols: ['≈', 'fs', '/', 'Δ', '·', '−'],
@@ -526,7 +540,7 @@ const CONVOLUTION: Workspace = {
   reportPrefix: 'CONV',
   intro:
     'Convolution reverb multiplies your signal by every sample of an impulse response. Direct-form ' +
-    'convolution is brutally expensive; this workspace shows the raw multiply-accumulate load and ' +
+    'convolution is extremely expensive; this workspace shows the raw multiply-accumulate load and ' +
     'the memory an IR needs, plus the latency of a processing block.',
   whyItMatters:
     'It explains why convolution reverb is heavy and why real plug-ins use PARTITIONED FFT ' +
@@ -539,7 +553,7 @@ const CONVOLUTION: Workspace = {
   mistakes: [
     'Assuming direct-form convolution is feasible — the MAC/s count shows why partitioned FFT convolution is mandatory for long IRs.',
     'Forgetting cost scales with BOTH IR length and sample rate — a 96 kHz project doubles the taps of the same reverb.',
-    'Confusing block latency with quality — a bigger FFT block is cheaper per sample but adds delay; partitioning keeps the first block small.',
+    'Thinking a bigger FFT block improves quality — a bigger block is only cheaper per sample, and it adds delay; partitioning keeps the first block small.',
   ],
   warnings:
     'Direct-form teaching figures: taps = IR seconds × sample rate; MAC/s = taps × sample rate × ' +
@@ -556,6 +570,7 @@ const CONVOLUTION: Workspace = {
     {
       key: 'cost',
       name: 'Direct-form compute & memory',
+      primaryResultLabel: 'DIRECT-FORM LOAD (GMAC/s)',
       inputs: ['irSec', 'sr', 'channels'],
       formula: 'taps = IR·fs; MAC/s = taps·fs·ch; mem = taps·4·ch',
       plainFormula:
@@ -670,7 +685,7 @@ const BITDEPTH: Workspace = {
       refuse: (v) =>
         Number.isFinite(Math.pow(2, n(v.bits)))
           ? null
-          : 'That many bits has more code values than any number this app can show — enter a real PCM depth: 16, 24 or 32 bits.',
+          : 'With that many bits, the number of code values is larger than any number this app can show — enter a real PCM depth: 16, 24 or 32 bits.',
       compute: (v) => {
         const N = n(v.bits);
         return [
@@ -700,7 +715,7 @@ const BITDEPTH: Workspace = {
       formula: 'N = dynamic range / 6.02 (rounded up)',
       plainFormula: 'The number of bits equals the dynamic range divided by 6.02, rounded up to a whole number.',
       explain:
-        'The reverse: the bit depth a target dynamic range needs. Since each bit adds about 6.02 dB, it divides the target by 6.02 and rounds up to a whole bit — then shows the range those whole bits actually deliver. In practice you round up to the next standard depth (16, 24, 32).',
+        'The reverse: the bit depth a target dynamic range needs. Since each bit adds about 6.02 dB, the calculator divides the target by 6.02 and rounds up to a whole bit — then shows the range those whole bits actually deliver. In practice you round up to the next standard depth (16, 24, 32).',
       keySymbols: ['/'],
       compute: (v) => {
         const dr = n(v.dr);

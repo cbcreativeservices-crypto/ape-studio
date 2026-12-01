@@ -147,7 +147,7 @@ export function estimateText(id: EstimateId, f: FieldDef, unitIdx: number, est: 
 
 /** The report's line for an estimated input (results view, shared text). */
 export function estimateReportLine(stepNo: number, f: FieldDef, unitIdx: number, est: { value: number; S: number }): string {
-  return `Step ${stepNo}: ${f.name} is an ESTIMATE, not a measurement — ${assumption(f, unitIdx, est)} Every answer marked (ESTIMATE) changes with it; measure the room to replace it.`;
+  return `Step ${stepNo}: ${f.name} is an ESTIMATE, not a measurement — ${assumption(f, unitIdx, est)} Every answer marked (ESTIMATE) changes with it; measure the room’s absorption to replace it.`;
 }
 
 /** The short source label (report inputs). */

@@ -134,7 +134,7 @@ export function micNeedsPad(micDbu: number, target: number, headroom: number, sp
   return (
     `At ${fmt(spl)} dB SPL this mic already puts out about ${fmt(micDbu)} dBu, which is ${fmt(-required)} dB above your ` +
     `${fmt(target)} dBu target. That would take less than 0 dB of gain, and most preamps cannot go below 0 dB. ` +
-    `Switch in a pad on the mic or the preamp of about ${fmt(headroom - required)} dB (that also keeps your ${fmt(headroom)} dB of headroom), ` +
+    `Switch in a pad of about ${fmt(headroom - required)} dB on the mic or the preamp (that also keeps your ${fmt(headroom)} dB of headroom), ` +
     'or move the mic back from the source.'
   );
 }
@@ -240,7 +240,7 @@ const WS_SPL_DIST: Workspace = {
       plainFormula:
         'The new level equals the known level minus twenty times the base-ten log of the ratio of the two distances.',
       explain:
-        'A free-field point source loses 6 dB every time the distance doubles. This predicts the level at a new distance from a known level at a known distance — the basis of every coverage question, from the back row to the front-row heat.',
+        'A free-field point source loses 6 dB every time the distance doubles. This predicts the level at a new distance from a known level at a known distance — the basis of every coverage question, from the back row to how hot the front row gets.',
       keySymbols: ['−', '·', 'log₁₀', '/', 'x₁'],
       note: 'Free-field point source: −6 dB per doubling of distance.',
       refuse: (v) => underFloor(n(v.l1)) ?? pastCeiling(n(v.l1) - 20 * Math.log10(n(v.d2) / n(v.d1))),
@@ -269,7 +269,7 @@ const WS_SPL_DIST: Workspace = {
       plainFormula:
         'The new level equals the known level minus ten times the base-ten log of the ratio of the two distances.',
       explain:
-        'An idealized (infinite) line source spreads cylindrically, so it loses only 3 dB per doubling of distance — half the falloff of a point source. Real line arrays only approximate this, and only in their near field, which is exactly why arrays throw farther.',
+        'An idealized (infinite) line source spreads cylindrically, so it loses only 3 dB per doubling of distance — half the falloff of a point source. Real line arrays only approximate this, and only in their near field; that slower falloff is why arrays throw farther.',
       keySymbols: ['−', '·', 'log₁₀', '/', 'x₁'],
       note: 'Idealized (infinite) line source: −3 dB per doubling. Real line arrays only approximate this, and only in their near field.',
       refuse: (v) => underFloor(n(v.l1)) ?? pastCeiling(n(v.l1) - 10 * Math.log10(n(v.d2) / n(v.d1))),
@@ -326,9 +326,9 @@ const WS_SPL_DIST: Workspace = {
       plainFormula:
         'The required source level equals the target level plus twenty times the base-ten log of the distance ratio.',
       explain:
-        'The reverse of the point-source law: how loud a source must be at the reference distance to deliver a target level farther away. It adds back the distance loss the target must overcome — sizing a system before the show.',
+        'The reverse of the point-source law: how loud a source must be at the reference distance to deliver a target level farther away. It adds back the distance loss the source must overcome to reach the target, which is how you size a system before the show.',
       keySymbols: ['·', 'log₁₀', '/', 'x₁'],
-      note: 'Reverse of the point-source law: how loud must it be at the reference distance to deliver the target level at d₂.',
+      note: 'Reverse of the point-source law: how loud the source must be at the reference distance to deliver the target level at d₂.',
       // A required level past the ceiling of air is no source at all (audit
       // R2, 2026-10-23): a 192 dB SPL target at 8 m asked for "210.1 dB SPL".
       refuse: (v) =>
@@ -376,7 +376,7 @@ const WS_SPL_ADD: Workspace = {
     'source buys less than the last.',
   mistakes: [
     'Adding decibels arithmetically — 95 + 95 = 190 is the classic. Two equal uncorrelated sources give +3 dB, never a doubling of the numbers.',
-    'Expecting two subs to give +6 dB everywhere. Coherent (in-phase, same-signal) coupling can reach +6 dB at some positions. Uncorrelated summing gives +3 dB, and partly correlated summing falls in between — while phase misalignment can give less, or cancellation. This tool computes the uncorrelated (energy) sum.',
+    'Expecting two subs to give +6 dB everywhere. Coherent (in-phase, same-signal) coupling can reach +6 dB at some positions. Uncorrelated summing gives +3 dB, and partly correlated summing falls in between, while phase misalignment can give less or even cancel. This tool computes the uncorrelated (energy) sum.',
     'Removing a much quieter source and expecting an audible change — anything more than ~10 dB below the loudest contributes under half a dB to the total.',
   ],
   warnings:
@@ -426,7 +426,7 @@ const WS_SPL_ADD: Workspace = {
         const sum = energies.reduce((a, b) => a + b, 0);
         return [
           `Convert each level to an energy ratio: ${ls.map((L) => `10^(${fmt(L)}/10) = ${fmt(Math.pow(10, L / 10))}`).join(' · ')}.`,
-          `Add the energies (this is the step decibels skip): Σ = ${fmt(sum)}.`,
+          `Add the energies (the step that adding decibels directly skips): Σ = ${fmt(sum)}.`,
           `Back to decibels: Ltot = 10 × log10(${fmt(sum)}) = ${fmt(10 * Math.log10(sum))} dB SPL.`,
         ];
       },
@@ -478,7 +478,7 @@ const WS_SPL_ADD: Workspace = {
       formula: 'N = 10^(ΔdB/10)',
       plainFormula: 'The number of sources equals ten raised to the power of (the target increase in dB divided by ten).',
       explain:
-        'The reverse: how many uncorrelated sources a target increase over one source needs. Because doubling sources always buys just +3 dB, the price of each extra dB grows fast — a 6 dB gain needs four sources, 10 dB needs ten.',
+        'The reverse: how many uncorrelated sources you need for a target increase over one source. Because doubling sources always buys just +3 dB, the price of each extra dB grows fast — a 6 dB gain needs four sources, 10 dB needs ten.',
       keySymbols: ['x²', 'Δ', '/'],
       note: 'Uncorrelated sum. Doubling sources always buys +3 dB — the price of each extra dB grows fast.',
       // An increase whose source count overflows (audit R2, 2026-10-23) got the
@@ -519,7 +519,7 @@ const WS_SPL_ADD: Workspace = {
       plainFormula:
         'The combined level equals ten times the base-ten log of the sum of the two sources’ energy ratios.',
       explain:
-        'Energy-sums two levels and checks which dominates. When one source is more than about 10 dB below the other, it adds under half a dB — muting it barely moves the meter. Within 10 dB, both matter. It is why removing a quiet channel often barely changes the total level.',
+        'Energy-sums two levels and checks which dominates. When one source is more than about 10 dB below the other, it adds under half a dB — muting it barely moves the meter. Within 10 dB, both matter. That is why removing a quiet channel often barely changes the total level.',
       keySymbols: ['·', 'log₁₀', 'x²'],
       refuse: (v) => underFloor(Math.min(n(v.la), n(v.lb))) ?? pastCeiling(dbSum([n(v.la), n(v.lb)])),
       compute: (v) => {
@@ -530,7 +530,7 @@ const WS_SPL_ADD: Workspace = {
         const verdict =
           diff > 10
             ? `The quieter source is ${fmt(diff)} dB down — it adds only ${fmt(tot - Math.max(la, lb))} dB (<0.5 dB). The louder source dominates; muting the quiet one barely moves the meter.`
-            : `The sources are within ${fmt(diff)} dB of each other, so both matter: the quieter one adds ${fmt(tot - Math.max(la, lb))} dB to the louder.`;
+            : `The sources are ${fmt(diff)} dB apart, so both matter: the quieter one adds ${fmt(tot - Math.max(la, lb))} dB to the louder.`;
         return [
           { label: 'COMBINED LEVEL', value: tot, quantity: 'spl', meaning: 'spl:level' },
           { label: 'VERDICT', text: verdict },
@@ -560,12 +560,12 @@ const WS_DOSE: Workspace = {
   tagline: 'Allowable time · daily dose · Leq — criterion always shown',
   section: 'spl',
   intro:
-    'How long a given level can run before a published exposure criterion is used up, and how ' +
+    'How long a given level can run before the daily allowance under a published exposure criterion is used up, and how ' +
     'a day of mixed levels adds into a single dose. Every function names its criterion and ' +
     'exchange rate — the answer changes completely when they do.',
   whyItMatters:
-    'Hearing damage is cumulative and painless until it is permanent. The exchange-rate math ' +
-    'is brutally unintuitive: under a 3 dB exchange rate, turning it up just 3 dB HALVES the ' +
+    'Hearing damage is cumulative and causes no pain, so it goes unnoticed until it is permanent. The exchange-rate math ' +
+    'is far from intuitive: under a 3 dB exchange rate, turning the level up just 3 dB HALVES the ' +
     'allowable time. Engineers who cannot run this math are guessing with their ears.',
   example:
     'A 4-hour show at 97 dBA under the NIOSH-style criterion (85 dBA, 3 dB exchange, 8 h): ' +
@@ -599,7 +599,7 @@ const WS_DOSE: Workspace = {
       plainFormula:
         'The allowable time equals 480 minutes divided by two raised to the level minus 85, over three.',
       explain:
-        'How long a level can run before the NIOSH-style criterion (85 dBA, 3 dB exchange, 8 hours) is used up. Every 3 dB above 85 halves the allowable time — brutally unintuitive, and why turning it up “just a little” matters so much. A teaching calculation, not medical or legal advice.',
+        'How long a level can run before the daily allowance under the NIOSH-style criterion (85 dBA, 3 dB exchange, 8 hours) is used up. Every 3 dB above 85 halves the allowable time, which is far from intuitive and is why turning it up “just a little” matters so much. A teaching calculation, not medical or legal advice.',
       keySymbols: ['/', 'x²', '−'],
       // Names the authorities (owner ruling 2026-10-23).
       note: 'Criterion 85 dBA · exchange rate 3 dB · reference duration 8 h. The NIOSH recommended exposure limit is 85 dBA for 8 hours, halving the time for every 3 dB above that; the US legal limit (OSHA) is 90 dBA for 8 hours, halving the time for every 5 dB above that.',
@@ -629,7 +629,7 @@ const WS_DOSE: Workspace = {
         const none = nioshNoLimit(L);
         if (none) return [`${fmt(L)} dBA is below the 80 dBA level NIOSH starts counting at.`, none];
         return [
-          `Excess over the 85 dBA criterion: ${fmt(L)} − 85 = ${fmt(L - 85)} dB → ${fmt(halvings)} halvings at the 3 dB exchange rate.`,
+          `Level relative to the 85 dBA criterion: ${fmt(L)} − 85 = ${fmt(L - 85)} dB → ${fmt(halvings)} halving${Math.abs(halvings) === 1 ? '' : 's'} at the 3 dB exchange rate (a negative count means the time doubles).`,
           `T = 480 min ÷ 2^${fmt(halvings)} = ${fmt(allowMin(L, 85, 3))} minutes.`,
         ];
       },
@@ -672,7 +672,7 @@ const WS_DOSE: Workspace = {
         const none = oshaNoLimit(L);
         if (none) return [`${fmt(L)} dBA is below the 80 dBA level OSHA starts counting at.`, none];
         return [
-          `Excess over the 90 dBA criterion: ${fmt(L)} − 90 = ${fmt(L - 90)} dB → ${fmt(halvings)} halvings at the 5 dB exchange rate.`,
+          `Level relative to the 90 dBA criterion: ${fmt(L)} − 90 = ${fmt(L - 90)} dB → ${fmt(halvings)} halving${Math.abs(halvings) === 1 ? '' : 's'} at the 5 dB exchange rate (a negative count means the time doubles).`,
           `T = 480 min ÷ 2^${fmt(halvings)} = ${fmt(allowMin(L, 90, 5))} minutes.`,
           ...(L < OSHA_PEL_THRESHOLD ? [OSHA_ACTION_ONLY_TEXT] : []),
         ];
@@ -852,7 +852,7 @@ const WS_DOSE: Workspace = {
       inputs: ['doseLevels', 'doseMins'],
       formula: 'Leq = 10·log10(Σ tᵢ·10^(Lᵢ/10) / Σ tᵢ)',
       plainFormula:
-        'The equivalent level equals ten times the base-ten log of the time-weighted sum of each interval’s energy, divided by the total time.',
+        'The equivalent level equals ten times the base-ten log of the time-weighted sum of the interval energies divided by the total time, with the division done before taking the log.',
       explain:
         'The single steady level carrying the same total energy as the varying intervals. It weights each interval’s energy by its duration — criterion-free, pure energy math — so the loudest intervals dominate the average. Arithmetic dB averaging would badly under-read it.',
       keySymbols: ['·', 'log₁₀', 'Σ', 'x²', '/', 'x₁'],
@@ -929,11 +929,11 @@ const WS_MIC_GAIN: Workspace = {
   mistakes: [
     'Comparing condenser and dynamic "gain needs" without sensitivity — a 20 mV/Pa condenser starts 20 dB hotter than a 2 mV/Pa dynamic on the same source.',
     'Forgetting that louder sources need LESS gain: +10 dB SPL at the capsule is +10 dB at the mic output, so the preamp needs 10 dB less.',
-    'Chasing meters to 0 dBFS — healthy tracking level leaves headroom; the "required gain" here targets a working level, not the clip point.',
+    'Chasing meters to 0 dBFS — a healthy tracking level leaves headroom; the "required gain" here targets a working level, not the clip point.',
   ],
   warnings:
     'IEC 60268-4 governs formal microphone measurement; published sensitivity varies with the ' +
-    'measurement method (open-circuit vs loaded, tolerance ±dB) and real output depends on the ' +
+    'measurement method (open-circuit vs loaded) and carries a ± dB tolerance, and real output depends on the ' +
     'load impedance. This workspace models the spec-sheet number at 1 Pa (≈ 94 dB SPL; exactly 93.98 dB SPL).',
   glossary: ['Sensitivity', 'Sound Pressure Level', 'Decibel', 'Gain Staging', 'Headroom', 'Preamplifier'],
   fields: [
@@ -954,7 +954,7 @@ const WS_MIC_GAIN: Workspace = {
       plainFormula:
         'The pressure equals 20 micropascals times ten raised to the SPL over twenty, in pascals; the voltage equals the sensitivity over 1000 times that pressure.',
       explain:
-        'From sound pressure at the capsule to volts on the wire. Sensitivity is quoted at 1 pascal — about 94 dB SPL — so the SPL sets the pressure (against the 20 µPa reference), and the mic’s millivolts-per-pascal sets the output voltage, also shown in dBV and dBu.',
+        'From sound pressure at the capsule to volts on the wire. The SPL sets the pressure (against the 20 µPa reference), and the mic’s sensitivity in millivolts per pascal, quoted at 1 pascal (about 94 dB SPL), sets the output voltage, also shown in dBV and dBu.',
       keySymbols: ['x²', 'µ', '/', '×'],
       note: '1 pascal is ≈ 94 dB SPL (93.98 dB exactly; 94 dB SPL is 1.0024 Pa) — the anchor every sensitivity spec hangs on.',
       refuse: (v) => underFloor(n(v.spl)),
@@ -1081,11 +1081,11 @@ const WS_LIMITER: Workspace = {
   tagline: 'Speaker rating → max voltage → processor threshold',
   section: 'speakers',
   intro:
-    'Working backwards from a speaker’s power rating to the voltage it can take, and from ' +
+    'Working backward from a speaker’s power rating to the voltage it can take, and from ' +
     'there — through the amplifier’s gain — to the threshold to set on the processor that ' +
     'feeds it.',
   whyItMatters:
-    'A limiter set from math protects drivers on the worst night, not just the soundcheck. The ' +
+    'A limiter set from the math protects drivers on the worst night, not just at soundcheck. The ' +
     'same processor threshold means a different speaker voltage on every amp, because the amp’s ' +
     'voltage gain sits between them — skip that step and the "protection" is fiction.',
   example:
@@ -1152,7 +1152,7 @@ const WS_LIMITER: Workspace = {
       plainFormula:
         'The threshold in dBu equals twenty times the base-ten log of the max speaker voltage (root of power times impedance) over 0.7746, minus the amplifier gain, minus the safety margin.',
       explain:
-        'Turns a speaker’s voltage limit into a processor threshold by removing the amplifier’s voltage gain and a safety margin. The same threshold means a different speaker voltage on every amp, because the amp’s gain sits between them — an RMS/average protection starting point, not a tuned limiter.',
+        'Turns a speaker’s voltage limit into a processor threshold by removing the amplifier’s voltage gain and a safety margin. The same threshold means a different speaker voltage on every amp, because the amp’s gain sits between them. The result is an RMS/average protection starting point, not a tuned limiter.',
       keySymbols: ['·', 'log₁₀', '√', '/', '−', 'Z'],
       note: 'RMS/average protection starting point. Verify the processor’s meter reference (dBu vs dBFS) before entering it.',
       refuse: (v) => {
@@ -1176,7 +1176,7 @@ const WS_LIMITER: Workspace = {
             label: 'WHAT THIS IS',
             text:
               'An RMS/average protection starting point: the processor level that — after the amp’s ' +
-              `${fmt(n(v.ampGain))} dB of gain — keeps continuous voltage ${fmt(n(v.margin))} dB below the rating. ` +
+              `${fmt(n(v.ampGain))} dB of gain — keeps the continuous speaker voltage ${fmt(n(v.margin))} dB below its rated voltage. ` +
               'Tune attack/release by driver type, and handle excursion separately.',
           },
           // R3-CA-03 (wiring round 3): the amp's gain spec holds only at one

@@ -57,7 +57,7 @@ export const LOUDNESS_TARGETS: readonly { who: string; loudness: string; truePea
 ];
 /** The one-line honesty note under the table. */
 export const LOUDNESS_TARGETS_NOTE =
-  'As published by each platform; they change — check the platform’s current spec. A streaming platform’s level is where it turns playback to, not a mastering requirement: a louder master is simply turned down. Broadcast figures are delivery requirements.';
+  'As published by each platform; they change — check the platform’s current spec. A streaming platform’s level is the level it normalizes playback to, not a mastering requirement: a louder master is simply turned down. Broadcast figures are delivery requirements.';
 
 const LOUDNORM: Workspace = {
   id: 'loudnorm',
@@ -71,14 +71,14 @@ const LOUDNORM: Workspace = {
     'pushes your true peak past a safe ceiling.',
   whyItMatters:
     'Master too loud and the platform turns you DOWN (and your dynamics were crushed for nothing); ' +
-    'too quiet and some platforms turn you up, often only as far as your peaks allow, while others leave you sitting weak. Normalization is level, not tone — ' +
+    'too quiet and some platforms turn you up, often only as far as your peaks allow, while others leave you quieter than the tracks around you. Normalization is level, not tone — ' +
     'the goal is to land on target with peaks under the ceiling so no limiter fires on playback.',
   example:
     'A master at −9 LUFS aimed at Spotify’s −14 LUFS will be turned down 5 dB at playback, so its −0.5 dBTP peak plays back at −5.5 dBTP. ' +
     'But Spotify turns it down in the player, not in your file: a master louder than −14 LUFS should itself peak below −2 dBTP to avoid distortion when it is encoded, ' +
     'so this −0.5 dBTP master still needs about 1.5 dB more peak limiting.',
   mistakes: [
-    'Mastering hotter than the target "to be safe" — the platform just attenuates it, so you lost loudness AND dynamics for nothing.',
+    'Mastering hotter than the target "to be safe" — the platform just attenuates it, so the extra loudness is gone and you crushed the dynamics for nothing.',
     'Forgetting true peak moves WITH the gain — lowering loudness also lowers peaks; RAISING loudness can push peaks over the ceiling.',
     'Confusing LUFS (a loudness average) with dBTP (a peak) — you must satisfy both the loudness target and the peak ceiling.',
   ],
@@ -104,7 +104,7 @@ const LOUDNORM: Workspace = {
       plainFormula:
         'The gain change equals the target loudness minus your measured loudness; the new true peak equals the old true peak plus that same gain.',
       explain:
-        'Streaming and broadcast normalize everything to a loudness target in LUFS, where one LU equals one dB. This finds the level move to reach the target from your measured integrated loudness, then adds that same move to your true peak to confirm it stays under the ceiling. It changes level, not tone.',
+        'Streaming and broadcast normalize everything to a loudness target in LUFS, where one LU equals one dB. This finds the gain change needed to reach the target from your measured integrated loudness, then adds that same change to your true peak to check whether it stays under the ceiling. It changes level, not tone.',
       keySymbols: ['−'],
       compute: (v) => {
         const gain = n(v.target) - n(v.measured);
@@ -154,7 +154,7 @@ const LOUDTP: Workspace = {
   whyItMatters:
     'Understanding the measurement stops the guesswork: why momentary and short-term meters react at ' +
     'different speeds, why 10 LU sounds roughly twice as loud, and why a track that reads −0.1 dBFS ' +
-    'on a sample meter can still clip a converter or codec on the true-peak meter.',
+    'on a sample meter can still read over on the true-peak meter and clip a converter or codec.',
   example:
     'At 48 kHz the momentary (400 ms) window is 19,200 samples and the short-term (3 s) window is ' +
     '144,000. A section 6 LU louder than another sounds about 2^(6/10) ≈ 1.5× as loud.',
@@ -248,9 +248,9 @@ const LOUDTP: Workspace = {
       inputs: ['samplePeak', 'lossy'],
       formula: 'ceiling = −1 dBTP (lossless) or −2 dBTP (lossy)',
       plainFormula:
-        'A commonly quoted true-peak margin is minus one dBTP; lossy delivery often uses minus two dBTP. Check the destination’s current spec.',
+        'A commonly quoted true-peak ceiling is minus one dBTP; lossy delivery often uses minus two dBTP. Check the destination’s current spec.',
       explain:
-        'Suggests a starting true-peak ceiling and shows your margin to it: −1 dBTP is a commonly quoted margin, and lossy delivery often uses −2 dBTP. A sample-peak meter can under-read: true inter-sample peaks can sit higher, sometimes by 3 dB or more, and lossy encoding (MP3/AAC) adds overshoot. Check the destination’s current spec, and measure true peak with an oversampling meter to be sure.',
+        'Suggests a starting true-peak ceiling and shows your margin to it: −1 dBTP is a commonly quoted ceiling, and lossy delivery often uses −2 dBTP. A sample-peak meter can under-read: true inter-sample peaks can sit higher, sometimes by 3 dB or more, and lossy encoding (MP3/AAC) adds overshoot. Check the destination’s current spec, and measure true peak with an oversampling meter to be sure.',
       keySymbols: ['−'],
       note: 'Inter-sample peaks can exceed the sample peak, sometimes by 3 dB or more; lossy encoding adds overshoot, so lossy delivery often drops the ceiling to −2 dBTP. Check the destination’s current spec.',
       compute: (v) => {
@@ -265,7 +265,7 @@ const LOUDTP: Workspace = {
         const ceiling = n(v.lossy) >= 1 ? -2 : -1;
         const cm = ceilingMargin(ceiling - n(v.samplePeak));
         return [
-          `${n(v.lossy) >= 1 ? 'Lossy' : 'Lossless'} delivery → suggested true-peak ceiling ${fmt(ceiling)} dBTP (a commonly quoted margin — check the destination’s current spec).`,
+          `${n(v.lossy) >= 1 ? 'Lossy' : 'Lossless'} delivery → suggested true-peak ceiling ${fmt(ceiling)} dBTP (a commonly quoted ceiling — check the destination’s current spec).`,
           `Your sample peak of ${fmt(n(v.samplePeak))} dBFS is ${fmt(-n(v.samplePeak))} dB below full scale — but true peak can sit higher, sometimes by 3 dB or more.`,
           cm.label === 'OVER CEILING BY'
             ? `Sample peak − ceiling = ${fmt(n(v.samplePeak))} − (${fmt(ceiling)}) = ${fmt(cm.value)} dB OVER the ceiling — lower the level or limit before export; measure true peak with an oversampling meter to be sure.`

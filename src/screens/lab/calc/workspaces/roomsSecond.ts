@@ -60,7 +60,7 @@ const CRITICAL_DISTANCE: Workspace = {
       inputs: ['vol', 'rt60', 'q'],
       formula: 'Dc = 0.0566 · √(Q · V / RT60)',
       plainFormula:
-        'The critical distance equals 0.0566 (the square root of 0.161 over 16π) times the square root of the directivity times the room volume divided by the reverberation time.',
+        'The critical distance equals 0.0566 (the square root of 0.161 over 16π) times the square root of the quantity: directivity times room volume, divided by reverberation time.',
       explain:
         'The critical distance is where a source’s direct sound and the room’s reverberant field are equally loud — closer, you hear the source; farther, the room. A more directional source (higher Q) or a bigger, deader room pushes it out. Doubling the directivity multiplies the distance by about 1.4.',
       keySymbols: ['·', '√', 'Q', '/'],
@@ -85,7 +85,7 @@ const CRITICAL_DISTANCE: Workspace = {
       inputs: ['vol', 'rt60', 'q', 'r'],
       formula: 'D/R = 20·log₁₀(Dc / r)',
       plainFormula:
-        'The direct-to-reverberant ratio in dB equals twenty times the base-ten log of the critical distance divided by the listening distance.',
+        'The direct-to-reverberant ratio in dB equals twenty times the base-ten log of the ratio of the critical distance to the listening distance.',
       explain:
         'Compares direct sound to the reverberant field at a given distance. Positive dB means the source still leads; zero is exactly at the critical distance; negative means the room is louder. Beyond the critical distance, moving farther costs clarity, not level.',
       keySymbols: ['/', 'log₁₀'],
@@ -177,7 +177,7 @@ const SCHROEDER: Workspace = {
       plainFormula:
         'The required room volume equals the reverberation time times the square of 2000 divided by the target Schroeder frequency.',
       explain:
-        'The reverse: how big a room must be, at a given reverberation time, to bring the modal transition down to a target frequency. Because the frequency depends on the square root of volume, lowering it needs dramatically more space — halving the Schroeder frequency takes about four times the volume.',
+        'The reverse: how big a room must be, at a given reverberation time, to bring the modal transition down to a target frequency. Because the frequency varies inversely with the square root of volume, lowering it needs dramatically more space — halving the Schroeder frequency takes about four times the volume.',
       keySymbols: ['·', '/', 'x²'],
       note: 'How big a room must be (at this RT60) to bring the modal transition down to your target.',
       compute: (v) => {
@@ -205,8 +205,8 @@ const BOUNDARY: Workspace = {
   section: 'rooms',
   reportPrefix: 'SBIR',
   intro:
-    'A speaker near a wall, floor, or console hears its own reflection. The direct and reflected ' +
-    'sound comb-filter: cancellations where the round trip is a half wavelength out of phase, ' +
+    'A speaker near a wall, floor, or console sends a reflection to the listener along with its direct sound. The direct and reflected ' +
+    'sound comb-filter: cancellations where the round trip puts the reflection a half wavelength out of phase, ' +
     'reinforcements where it is in phase. This is SBIR — the dip that plagues near-wall monitors.',
   whyItMatters:
     'The first, deepest cancellation is the one you feel: a suck-out in the low mids set ' +
@@ -217,7 +217,7 @@ const BOUNDARY: Workspace = {
     'first reinforcement at c/(2·0.6) ≈ 286 Hz. Pulling it to 0.3 m moves the null up to ≈ 286 Hz.',
   mistakes: [
     'Trying to EQ a boundary dip back. The null is two waves canceling, not lost energy — a boost feeds the reflection too, so the dip stays. Move the speaker or treat the boundary.',
-    'Measuring to the cabinet face instead of the driver — SBIR is set by the DRIVER-to-boundary path.',
+    'Measuring to the side of the cabinet nearest the boundary instead of to the driver — SBIR is set by the DRIVER-to-boundary path.',
     'Forgetting the floor and side walls: every nearby surface adds its own comb; the worst is usually the closest boundary.',
   ],
   warnings:
@@ -239,7 +239,7 @@ const BOUNDARY: Workspace = {
       plainFormula:
         'Cancellations fall at odd multiples of the speed of sound over four times the boundary distance; reinforcements fall at whole multiples of the speed of sound over twice the distance.',
       explain:
-        'A speaker near a wall, floor, or console hears its own reflection, and the two comb-filter. The first, deepest cancellation is set purely by the driver-to-boundary distance. You cannot EQ a true cancellation back — a boost feeds the reflection too — so you move the speaker or treat the boundary.',
+        'When a speaker sits near a wall, floor, or console, its direct sound and its reflection comb-filter. The first, deepest cancellation is set purely by the driver-to-boundary distance. You cannot EQ a true cancellation back — a boost feeds the reflection too — so you move the speaker or treat the boundary.',
       keySymbols: ['−', '·', 'c', '/'],
       compute: (v) => {
         const c = speedOfSoundAir(n(v.temp));
@@ -319,7 +319,7 @@ const REFLECTION: Workspace = {
     'A mic 0.30 m from a source with a desk reflection traveling 0.75 m total: Δd = 0.45 m, ' +
     'Δt ≈ 1.31 ms. Comb teeth every c/Δd ≈ 762 Hz, first notch at half that ≈ 381 Hz.',
   mistakes: [
-    'Assuming a distant reflection is harmless — a long path difference makes the comb FINER (more notches per octave), and only shallower if the reflection arrives much quieter.',
+    'Assuming a distant reflection is harmless — a long path difference makes the comb FINER (more notches per octave), and the notches get shallower only if the reflection arrives much quieter.',
     'Forgetting that level matters too: a reflection much quieter than the direct sound makes shallow teeth; equal levels make total nulls.',
     'Measuring straight-line distance instead of the actual reflected path (source → surface → listener).',
   ],
@@ -337,12 +337,13 @@ const REFLECTION: Workspace = {
     {
       key: 'comb',
       name: 'Comb pattern from two path lengths',
+      primaryResultLabel: 'FIRST NULL',
       inputs: ['dDirect', 'dReflected', 'temp'],
       formula: 'Δd = d₂ − d₁; Δt = Δd/c; Δf = c/Δd; first null = c/(2Δd)',
       plainFormula:
         'The path difference equals the reflected path minus the direct path; the delay equals that difference over the speed of sound; the comb teeth are spaced by the speed of sound over the path difference; and the first null sits at half that spacing.',
       explain:
-        'When a delayed copy of a sound arrives off a floor, desk, or wall, it combs with the direct sound. The extra distance the reflection travels sets everything — a longer difference packs more, closer-spaced notches. This is the physics behind desk-bounce dips and the 3:1 mic rule.',
+        'When a delayed copy of a sound bounces off a floor, desk, or wall, it combs with the direct sound. The extra distance the reflection travels sets everything — a longer difference packs more, closer-spaced notches. This is the physics behind desk-bounce dips and the 3:1 mic rule.',
       keySymbols: ['Δ', '−', '/', 'c', 'x₁'],
       compute: (v) => {
         const c = speedOfSoundAir(n(v.temp));
@@ -389,7 +390,7 @@ const REFLECTION: Workspace = {
       plainFormula:
         'The path difference equals the speed of sound divided by twice the target first-null frequency.',
       explain:
-        'The reverse: the extra reflected-path length that would place the first comb notch at a chosen frequency. Any reflection whose path is that much longer than the direct sound notches first there.',
+        'The reverse: the extra reflected-path length that would place the first comb notch at a chosen frequency. Any reflection whose path is that much longer than the direct path puts its first notch there.',
       keySymbols: ['Δ', 'c', '/', '·'],
       compute: (v) => {
         const c = speedOfSoundAir(n(v.temp));
@@ -404,7 +405,7 @@ const REFLECTION: Workspace = {
         const dd = c / (2 * n(v.fNull));
         return [
           `Δd = ${fmt(c)} ÷ (2 × ${fmt(n(v.fNull))}) = ${fmt(dd)} m.`,
-          `Any reflection whose path is ${fmt(dd)} m longer than the direct sound notches first at ${fmt(n(v.fNull))} Hz.`,
+          `Any reflection whose path is ${fmt(dd)} m longer than the direct path puts its first notch at ${fmt(n(v.fNull))} Hz.`,
         ];
       },
     },
