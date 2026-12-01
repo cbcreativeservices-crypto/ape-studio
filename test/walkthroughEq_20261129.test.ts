@@ -633,9 +633,9 @@ describe('7. rule 13: every setting an instruction quotes is drawn on the page, 
       assert.match(c.line, c.id === 'src' ? /display/ : c.id === 'freq' ? /on the graph/ : /FREQUENCY GRAPH/, `${c.id}: says where to look`);
     }
   });
-  it('the SOURCE card says what is true here: the display is a model, the same test wave whatever plays (fxAnim EqFlow ignores the source)', () => {
-    assert.match(walk.tour.find((c) => c.id === 'src')!.line, /The display keeps drawing its own test tone/);
-    assert.match(EQ, /anim: \(v\) => \(\{ kind: 'eq', bands: \[eqBandOf\(v\)\] \}\),/);
+  it('the SOURCE card says what is true here: the display draws the SOURCE you pick (owner 2026-12-01)', () => {
+    assert.match(walk.tour.find((c) => c.id === 'src')!.line, /That is what you hear and what the display draws/);
+    assert.match(EQ, /anim: \(v, src\) => \(\{ kind: 'eq', bands: \[eqBandOf\(v\)\], src: fxSrcOf\(src\) \}\),/);
   });
 });
 
@@ -1027,7 +1027,7 @@ describe('12. the owner-approved rewrites (2026-11-30; rule 35 and the GAIN / Q 
     assert.equal(step('eq.sweep').notice, 'You hear the boost move from low to high. On the FREQUENCY GRAPH the band and its dot move with FREQ.');
     assert.equal(step('eq.sweep').why, 'FREQ sets the center frequency, the middle of the band. Frequencies far from the band hardly change.');
     // True to the drawing: OUT is the gain at the 1 kHz test tone; the dot rides at FREQ.
-    assert.match(ANIM, /Math\.min\(Math\.pow\(10, eqResponseDb\(bands, toneHz\) \/ 20\), 4\)/);
+    assert.match(ANIM, /Math\.min\(Math\.pow\(10, eqResponseDb\(bands, pt\.f\) \/ 20\), 4\)/);
     assert.match(ANIM, /const dotY = eqCurveY\(centerDb, mid, halfH, EQ_STRIP_RANGE_DB\);/);
   });
   it('step 4: the GAIN slider, its readout exactly as printed ("-6 dB", a plain hyphen)', () => {
@@ -1060,8 +1060,8 @@ describe('13. the opening card calms (rule 2)', () => {
   });
   it('the display card says what the drawing shows, true at every setting: three model test tones, one per lane (owner 2026-11-30: one summed wave did not look real), a tone turned up is louder and its wave bigger, one turned down smaller (owner 2026-12-01: a sound gets louder, never taller) (age-13 words, owner 2026-11-30)', () => {
     const display = walk.tour.find((c) => c.id === 'display')!;
-    assert.match(display.line, /a test tone at the band’s center frequency goes IN, through the green EQ \(EQUALIZER\) stage, to OUT/);
-    assert.match(display.line, /Turned up \(a boost\), it is louder and its wave bigger\. Turned down \(a cut\), smaller\./);
+    assert.match(display.line, /the SOURCE sound goes IN, through the green EQ \(EQUALIZER\) stage, to OUT/);
+    assert.match(display.line, /Frequencies turned up \(a boost\) make the wave on OUT bigger\. Turned down \(a cut\), smaller\./);
     // Rule 34: everyday words first, the term in brackets after; never "lifts" or a bare "cuts".
     assert.doesNotMatch(display.line, /\blifts?\b|\bcuts\b/);
     // RATCHET (rule 34): "lift" never comes back anywhere the student reads.

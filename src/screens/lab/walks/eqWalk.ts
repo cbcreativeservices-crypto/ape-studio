@@ -129,7 +129,7 @@ export const EQ_WALK: Walk | undefined = {
   tour: [
     ...tourWith({
       display: {
-        line: 'The display: a test tone at the band’s center frequency goes IN, through the green EQ (EQUALIZER) stage, to OUT. Turned up (a boost), it is louder and its wave bigger. Turned down (a cut), smaller.',
+        line: 'The display: the SOURCE sound goes IN, through the green EQ (EQUALIZER) stage, to OUT. Frequencies turned up (a boost) make the wave on OUT bigger. Turned down (a cut), smaller.',
         introduces: ['display'],
         // A model: the same test wave whatever SOURCE plays, and the line is
         // true at every setting (at 0 dB nothing is turned up or down).
@@ -201,7 +201,7 @@ export const EQ_WALK: Walk | undefined = {
       'src',
       'key:src',
       'SOURCE',
-      'Tap SOURCE. A row of settings opens. Pick PINK NOISE, SINE 440 Hz or WHITE NOISE. That is what you hear. The display keeps drawing its own test tone.',
+      'Tap SOURCE. A row of settings opens. Pick PINK NOISE, SINE 440 Hz or WHITE NOISE. That is what you hear and what the display draws.',
       ['eq.in'],
       ['key:src'],
       [],

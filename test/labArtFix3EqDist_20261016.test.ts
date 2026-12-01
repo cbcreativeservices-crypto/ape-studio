@@ -29,7 +29,7 @@ test('EQ hero: one steady test tone drawn in true time over one window (owner pi
   const eq = block(anim, 'function EqFlow(', '// ─────────────────────────────────────────────────────────── delay flow ──');
   assert.match(anim, /const EQ_TONE_HZ = 1000;/);
   assert.match(anim, /const EQ_TONE_CYCLES = 8;/);
-  assert.match(eq, /const k = \(PI2 \* EQ_TONE_CYCLES\) \/ w;/);
+  assert.match(anim, /k: \(PI2 \* EQ_TONE_CYCLES\) \/ w/);
   assert.doesNotMatch(anim, /EQ_CYCLES/);
 });
 

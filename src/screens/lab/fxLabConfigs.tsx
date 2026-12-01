@@ -287,7 +287,7 @@ const eqConfig: FxLabConfig = {
       />
     );
   },
-  anim: (v) => ({ kind: 'eq', bands: [eqBandOf(v)] }),
+  anim: (v, src) => ({ kind: 'eq', bands: [eqBandOf(v)], src: fxSrcOf(src) }),
   heroBadge: ANALYTIC,
   // Phase 3 (owner's decision 3): plain sentences instead of all-caps badges.
   modelNote: 'This picture is a model of the EQ, drawn from the audio’s own math, not a meter.',

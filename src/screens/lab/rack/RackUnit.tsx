@@ -60,6 +60,7 @@ import { captionsIdFor, markCaptionsSeen, useCaptionsUnseen } from './bezelFirst
 import { laneStepA11y, laneStepTries } from './laneStep';
 import { TRAY_READ_MIN, peekHeight, shouldPeek, shouldTrayFold } from './peekRules';
 import { DrawingPlaceholder, ModelNote } from './ModelNote';
+import { onLaneRequest } from '../../../features/lab/walkthrough/laneRequest';
 
 /** Tablet glass height as a share of the window height, per declared size
  *  (owner 2026-09-29, tablet pass). 1366-tall portrait iPad: M 464 · L 546;
@@ -264,6 +265,18 @@ export function RackUnit({
     else setBoundId(appeared.id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [faders]);
+  // The walk asks for a slider (laneRequest.ts, owner 2026-12-01): bind the
+  // fader whose walk anchor is that name, after the finger lifts.
+  useEffect(
+    () =>
+      onLaneRequest((name) => {
+        const f = faders.find((x) => x.anchor === name);
+        if (!f) return;
+        if (laneActive) pendingAutoBind.current = f.id;
+        else setBoundId(f.id);
+      }),
+    [faders, laneActive],
+  );
   useEffect(() => {
     if (laneActive || pendingAutoBind.current == null) return;
     const id = pendingAutoBind.current;

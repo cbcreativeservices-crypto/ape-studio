@@ -117,7 +117,7 @@ export type DynSignal =
 /** Per-lab animation model — plain resolved numbers, built by each config's
  *  `anim(values)` mapping from the SAME values driving the audio. */
 export type FxAnimModel =
-  | { kind: 'eq'; bands: EqBandSpec[] }
+  | { kind: 'eq'; bands: EqBandSpec[]; src?: FxSrc }
   | { kind: 'delay'; timeMs: number; feedback: number; mix: number; pingpong: boolean; dampHz: number; src: FxSrc }
   | { kind: 'reverb'; rt60: number; preDelayMs: number; mix: number; dampHz: number; src: FxSrc }
   | {
@@ -639,9 +639,43 @@ function ioScaled(ts: number) {
 // the gain the band gives its own center (its cutoff on a pass filter), so
 // every GAIN move shows. EQ_TONE_HZ is only the fallback for no single band.
 const EQ_TONE_HZ = 1000;
-/** Whole cycles the wave box shows across its width, whatever the center
- *  frequency (no time axis is drawn, so the window follows the tone). */
+/** Whole cycles the wave box shows across its width for a SINE source (no
+ *  time axis is drawn, so the window follows the tone). */
 const EQ_TONE_CYCLES = 8;
+/** A noise source: whole-cycle partials of EQ_NOISE_F0 across the window (its
+ *  period), from EQ_NOISE_F0 up to EQ_NOISE_PARTIALS × EQ_NOISE_F0. */
+const EQ_NOISE_F0 = 125;
+const EQ_NOISE_PARTIALS = 40;
+type EqPartial = { f: number; k: number; a: number; ph: number };
+/** The partials a source is drawn from (radians per glass unit, amplitude,
+ *  fixed phase). Seeded so the drawing never jumps between renders. */
+function eqPartials(src: FxSrc | undefined, w: number): EqPartial[] {
+  if (src?.kind === 'tone') return [{ f: src.hz, k: (PI2 * EQ_TONE_CYCLES) / w, a: 1, ph: 0 }];
+  const pink = !(src?.kind === 'noise' && src.color === 'white');
+  const out: EqPartial[] = [];
+  let seed = 0x2545f491;
+  // Cycles across the panel: the window is one EQ_NOISE_F0 period per
+  // EQ_NOISE_WINDOW_CYCLES, so partial n shows n × that many cycles.
+  for (let n = 1; n <= EQ_NOISE_PARTIALS; n++) {
+    seed = (seed * 1103515245 + 12345) & 0x7fffffff;
+    const ph = (seed / 0x7fffffff) * PI2;
+    out.push({ f: n * EQ_NOISE_F0, k: (PI2 * n * 2) / w, a: pink ? 1 / Math.sqrt(n) : 0.45, ph });
+  }
+  return out;
+}
+/** The highest |sum| over one window (sampled), for scaling IN. */
+function eqPeak(parts: EqPartial[], gains: number[] | null): number {
+  if (parts.length === 1) return parts[0].a * (gains ? gains[0] : 1);
+  let m = 1e-6;
+  const T = PI2 / parts[0].k; // the fundamental's period, glass units
+  for (let i = 0; i < 400; i++) {
+    const x = (T * i) / 400;
+    let v = 0;
+    for (let j = 0; j < parts.length; j++) v += parts[j].a * (gains ? gains[j] : 1) * Math.sin(parts[j].k * x + parts[j].ph);
+    m = Math.max(m, Math.abs(v));
+  }
+  return m;
+}
 const TRAVEL_PX_PER_RAD = 13;
 /** IN height as a share of the box's half-height. Linear and honest: +12 dB
  *  (×4) reaches the full half-height, −12 dB (×¼) is a quarter of IN. */
@@ -667,15 +701,23 @@ const EQ_HZ_ROW: readonly (readonly [number, string])[] = [
   [1000, '1k'], [2000, '2k'], [5000, '5k'], [10000, '10k'], [20000, '20k'],
 ];
 
-function EqFlow({ w, h, active, label, bands }: { w: number; h: number; active: boolean; label: string; bands: EqBandSpec[] }) {
+function EqFlow({ w, h, active, label, bands, src }: { w: number; h: number; active: boolean; label: string; bands: EqBandSpec[]; src?: FxSrc }) {
   const ts = useStageTextScale();
   const hw = EQ_WAVE_H; // the wave box (h stays FLOW_H for every other lab)
   void h;
   const stageX = w * STAGE_FRAC;
   const phase = usePhaseClock(active, 0.5);
   // The gain the band gives the tone — the EXACT fxViz curve math, linear.
-  const toneHz = bands.length === 1 ? bands[0].freq : EQ_TONE_HZ;
-  const toneGain = useMemo(() => Math.min(Math.pow(10, eqResponseDb(bands, toneHz) / 20), 4), [bands, toneHz]);
+  // THE SOURCE IS WHAT IT DRAWS (owner 2026-12-01: "with different source the
+  // top display signal does not reflect. it stays looking like a sine wave").
+  // SINE: that sine; OUT is it times the band's exact gain at its frequency.
+  // PINK / WHITE NOISE: a sum of whole-cycle partials across the band of
+  // frequencies (pink falls 3 dB per octave, white is flat), each times the
+  // band's gain at its own frequency — so a boost adds that part of the
+  // spectrum, a HIGH-PASS strips the slow swings. Every partial is a whole
+  // number of cycles over the window, so the wave stays centered on the line.
+  const parts = useMemo(() => eqPartials(src, w), [src, w]);
+  const gains = useMemo(() => parts.map((pt) => Math.min(Math.pow(10, eqResponseDb(bands, pt.f) / 20), 4)), [parts, bands]);
   // THE RESPONSE CURVE (owner hold #27, 2026-10-14: it must be on the display)
   // in its own strip: 20 Hz → 20 kHz across, 0 dB on the strip's zero line,
   // from eqResponseDb on the SAME band the DSP runs. The dot is the wave's
@@ -765,41 +807,46 @@ function EqFlow({ w, h, active, label, bands }: { w: number; h: number; active: 
   const lbl = (left: number, top: number, width: number, align: 'left' | 'center' | 'right') => ({
     left: left * ts, top: top * ts, width: width * ts, textAlign: align, fontSize: 9 * ts,
   });
-  const g = useGlide(toneGain);
-  // EQ_TONE_CYCLES whole cycles across the box (radians per glass unit).
-  const k = (PI2 * EQ_TONE_CYCLES) / w;
-  const A = (hw / 2 - 6) * EQ_TONE_IN;
+  // IN at EQ_TONE_IN of the half-height at its own peak; OUT on the SAME scale
+  // (honest: +12 dB broadband is ×4, which still fits the half-height).
+  const A = ((hw / 2 - 6) * EQ_TONE_IN) / eqPeak(parts, null);
+  const ks = useMemo(() => parts.map((pt) => pt.k), [parts]);
+  const amps = useMemo(() => parts.map((pt) => pt.a), [parts]);
+  const phs = useMemo(() => parts.map((pt) => pt.ph), [parts]);
 
   const inPath = useDerivedValue(() => {
     const s = phase.value * TRAVEL_PX_PER_RAD;
     const p = Skia.Path.Make();
     const x0 = 6;
     const x1 = stageX - 10;
-    const N = Math.ceil((x1 - x0) / 0.8);
+    const N = Math.ceil((x1 - x0) / 1);
     for (let i = 0; i <= N; i++) {
       const x = x0 + ((x1 - x0) * i) / N;
-      const y = hw / 2 - A * Math.sin(k * (x - s));
+      let v = 0;
+      for (let j = 0; j < ks.length; j++) v += amps[j] * Math.sin(ks[j] * (x - s) + phs[j]);
+      const y = hw / 2 - A * v;
       if (i === 0) p.moveTo(x, y);
       else p.lineTo(x, y);
     }
     return p;
-  }, [phase, stageX, w, hw]);
+  }, [phase, stageX, w, hw, ks, amps, phs, A]);
 
   const outPath = useDerivedValue(() => {
     const s = phase.value * TRAVEL_PX_PER_RAD;
-    const amp = A * g.value;
     const p = Skia.Path.Make();
     const x0 = stageX + 10;
     const x1 = w - 6;
-    const N = Math.ceil((x1 - x0) / 0.8);
+    const N = Math.ceil((x1 - x0) / 1);
     for (let i = 0; i <= N; i++) {
       const x = x0 + ((x1 - x0) * i) / N;
-      const y = hw / 2 - amp * Math.sin(k * (x - s));
+      let v = 0;
+      for (let j = 0; j < ks.length; j++) v += amps[j] * gains[j] * Math.sin(ks[j] * (x - s) + phs[j]);
+      const y = hw / 2 - A * v;
       if (i === 0) p.moveTo(x, y);
       else p.lineTo(x, y);
     }
     return p;
-  }, [phase, g, stageX, w, hw]);
+  }, [phase, stageX, w, hw, ks, amps, phs, gains, A]);
 
   return (
     <View>
@@ -2823,7 +2870,7 @@ function FlowBody({ model, w, active, grDb, clickAnchor }: { model: FxAnimModel;
   const label = stageLabel(model);
   switch (model.kind) {
     case 'eq':
-      return <EqFlow w={w} h={h} active={active} label={label} bands={model.bands} />;
+      return <EqFlow w={w} h={h} active={active} label={label} bands={model.bands} src={model.src} />;
     case 'delay':
       return (
         <EchoFlow

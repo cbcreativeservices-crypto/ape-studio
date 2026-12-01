@@ -67,6 +67,7 @@ import { GuideMeMenu } from './GuideMeKey';
 import { onWalkStartRequest, onWalkUse, setWalkFocus, setWalkHandoff, setWalkUp, takeWalkHandoff, useLockedTaps, useRackDrag, useRackFull, useRackLane, useRackTray } from './walkFocus';
 import { autoStartFrom, markWalkAt, markWalkEnded, useWalkEntry } from './walkthroughStore';
 import { WALK_IDLE_MS, type AnchorId, type DoneRule, type WalkBinding, type WalkStep } from './types';
+import { laneOf, requestLane } from './laneRequest';
 
 /** About 62 % black (plan 4.3: 60–65 %): the bright spots lead, the rest stays readable. */
 const DIM = 'rgba(0,0,0,0.62)';
@@ -656,6 +657,14 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
     return [...new Set([...names].flatMap((n) => watchSpots(walk, n)))].filter((a) => !own.has(a)).join('|');
   }, [resolved, tapList, walk]);
   const watchList = useMemo(() => (watchKey ? (watchKey.split('|') as AnchorId[]) : []), [watchKey]);
+  // The slider this card or step is about is already on the lane when it
+  // opens (owner 2026-12-01: "It should not require an extra click to open up
+  // the slider"). Asked once per card; the rack waits for a lifted finger.
+  const laneWanted =
+    view?.kind === 'tour' ? laneOf(list(view.card.anchor)) : view?.kind === 'do' || view?.kind === 'listen' ? laneOf(list(view.step.anchor)) : null;
+  useEffect(() => {
+    if (laneWanted) requestLane(laneWanted);
+  }, [cardKey, laneWanted]);
   // TourCard.hide (owner 2026-12-01): parts covered completely while this card is up.
   const hideKey = view?.kind === 'tour' ? (view.card.hide ?? []).join('|') : '';
   const hideList = useMemo(() => (hideKey ? (hideKey.split('|') as AnchorId[]) : []), [hideKey]);

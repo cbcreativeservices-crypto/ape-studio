@@ -39,10 +39,10 @@ export const EQUALIZER_SCREEN_GUIDES: Record<EqualizerScreenId, ScreenGuide> = {
   explore: {
     intro: {
       learning: 'How one EQ band changes a sound: TYPE picks the shape, FREQ its center frequency, GAIN how much it turns up or down, and Q how wide it reaches.',
-      start: 'Drag the FREQ slider and watch the band and its dot move on the FREQUENCY GRAPH. The test tone moves with the dot. Tap Q and drag its slider. Then tap ▶ with PINK NOISE.',
+      start: 'Drag the FREQ slider and watch the band and its dot move on the FREQUENCY GRAPH. The wave on OUT changes with it. Tap Q and drag its slider. Then tap ▶ with PINK NOISE.',
     },
     seeing: [
-      'The moving picture is a model, not the SOURCE you hear: a test tone at the band’s center goes IN, through the green EQ, and OUT. Turned up (a boost), it is louder and its wave bigger. Turned down (a cut), smaller.',
+      'The moving picture is a model, not the SOURCE you hear: the SOURCE sound goes IN, through the green EQ, and OUT. Turned up (a boost), it is louder and its wave bigger. Turned down (a cut), smaller.',
       'Under it, the FREQUENCY GRAPH runs from 20 Hz to 20 kHz. Above NO CHANGE is louder, below is quieter. Its dot is the band’s center frequency.',
       'The frame shows the band’s TYPE, FREQ, GAIN and Q.',
     ],
