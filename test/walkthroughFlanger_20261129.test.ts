@@ -353,7 +353,8 @@ describe('5. the text is always true for what is on screen', () => {
     );
   it('RATCHET: a NOTICE about notches, peaks or the trace counts only where they show: MIX on 50% EVEN unless the step sets MIX itself, and FDBK not on −70% HOLLOW unless the step sets it', () => {
     for (const s of walk.steps) {
-      if (!/\bnotch|\bpeaks?\b|\btrace\b|\bripples?\b|\bcomb\b/.test(s.notice)) continue;
+      // "amber line" is the trace in the age-13 words (rule 34, 2026-11-30).
+      if (!/\bnotch|\bpeaks?\b|\btrace\b|\bamber line\b|\bripples?\b|\bcomb\b/.test(s.notice)) continue;
       assert.ok(pins(s, 'mix', () => true), `${s.id}: says nothing about MIX`);
       assert.ok(pins(s, 'fdbk', () => true) || pins(s, 'mix', () => true), `${s.id}: says nothing about FDBK`);
     }
@@ -387,19 +388,19 @@ describe('5. the text is always true for what is on screen', () => {
     assert.equal(RQ.viewRestore({ kind: 'tour', at: 1, card: display, first: false }, START), null);
     const r = RQ.viewRestore({ kind: 'tour', at: 1, card: display, first: false }, { ...START, mix: 1 });
     assert.ok(r);
-    assert.deepEqual(r.lines, ['To see the deep notches, set MIX back to 50% EVEN.']);
+    assert.deepEqual(r.lines, ['Tap MIX and pick 50% EVEN.']);
     assert.deepEqual(r.tap, ['key:mix', 'chip:mix']);
     const lead = RQ.stepDoNow(step('flanger.play'), { ...START, mix: 1, fdbk: -0.7 });
     assert.deepEqual(lead.lead, [
-      'First, to see the deep notches, set MIX back to 50% EVEN.',
-      'Then, to see the notches, set FDBK (FEEDBACK) to 0%, 40% or 70% METALLIC: −70% HOLLOW draws a nearly flat trace here.',
+      'First, tap MIX and pick 50% EVEN.',
+      'Then tap FDBK (FEEDBACK) and pick 0%, 40% or 70% METALLIC.',
     ]);
     assert.deepEqual(RQ.stepDoNow(step('flanger.play'), START).lead, []);
     assert.deepEqual(RQ.viewRestore({ kind: 'tour', at: 2, card: walk.tour.find((c) => c.id === 'readouts')!, first: false }, { ...START, mix: 1 }), null, 'the readouts card needs nothing');
   });
   it('step 3 with MIX on 100%: the keep line leads; with MIX right, the DO alone', () => {
     const s3 = step('flanger.feedback');
-    assert.deepEqual(RQ.stepDoNow(s3, { ...START, mix: 1 }).lead, ['First, MIX needs to read 50% EVEN: tap MIX and pick 50% EVEN.']);
+    assert.deepEqual(RQ.stepDoNow(s3, { ...START, mix: 1 }).lead, ['First, tap MIX and pick 50% EVEN.']);
     assert.deepEqual(RQ.stepDoNow(s3, START).lead, []);
     assert.ok(s3.keep!.every((k) => JSON.stringify(s3.done).includes(JSON.stringify(k.rule))), 'what the keep asks for, the step needs');
   });
@@ -518,14 +519,15 @@ describe('7. words: every instruction names what to tap, what opens, what to pic
   it('RATCHET: a tour card that opens a row says so, and says what to pick', () => {
     for (const t of texts().filter((x) => x.tray)) {
       assert.match(t.text, /\b(A row|Two rows) of settings opens?\b/, `${t.id}: does not say what opens`);
-      assert.match(t.text, /\bpick\b/, `${t.id}: does not say what to pick`);
+      // Age-13 pass (rule 34): "A row of settings opens. Pick …" is its own sentence.
+      assert.match(t.text, /\b[Pp]ick\b/, `${t.id}: does not say what to pick`);
       assert.ok(quoted(t.text).length > 0, t.id);
     }
     // Every chip of each key, never a compressed range.
-    assert.match(walk.tour.find((c) => c.id === 'fdbk')!.line, /pick 0%, 40%, 70% METALLIC or −70% HOLLOW/);
+    assert.match(walk.tour.find((c) => c.id === 'fdbk')!.line, /Pick 0%, 40%, 70% METALLIC or −70% HOLLOW/);
     assert.match(walk.tour.find((c) => c.id === 'sweep')!.line, /RATE 0\.1 Hz \(hertz\), 0\.2 Hz JET, 1 Hz or 5 Hz WARBLE, and DEPTH 30%, 50% or 90%/);
-    assert.match(walk.tour.find((c) => c.id === 'mix')!.line, /pick 50% EVEN or 100%/);
-    assert.match(walk.tour.find((c) => c.id === 'src')!.line, /pick PINK NOISE or WHITE NOISE/);
+    assert.match(walk.tour.find((c) => c.id === 'mix')!.line, /Pick 50% EVEN or 100%/);
+    assert.match(walk.tour.find((c) => c.id === 'src')!.line, /Pick PINK NOISE or WHITE NOISE/);
   });
   it('RATCHET: every option label quoted is drawn on the page, character for character (the minus in −70% is U+2212)', () => {
     for (const t of texts()) for (const q of quoted(t.text)) assert.ok(LABELS.has(q) || /^\d+%$/.test(q) && [...LABELS].some((l) => l.startsWith(q)) || /^\d+(\.\d+)? Hz$/.test(q) && [...LABELS].some((l) => l.startsWith(q)), `${t.id}: "${q}" is not a label on the page`);
@@ -540,7 +542,7 @@ describe('7. words: every instruction names what to tap, what opens, what to pic
   });
   it('the effect described accurately: FDBK raises the peaks only at 70% METALLIC (−70% HOLLOW draws flat at 50% EVEN)', () => {
     const fdbk = walk.tour.find((c) => c.id === 'fdbk')!.line;
-    assert.match(fdbk, /at 70% METALLIC the peaks between the notches on the OUT side rise/);
+    assert.match(fdbk, /At 70% METALLIC the peaks between the notches on the OUT side rise/);
     assert.doesNotMatch(fdbk, /\bMore FDBK\b/);
   });
 });
@@ -593,5 +595,12 @@ describe('8. the opening card, abbreviations, done lines', () => {
       assert.match(s.doneLine!, /^You /, s.id);
     }
     assert.equal(step('flanger.hollow').doneLine, 'You set FDBK to −70% HOLLOW, then MIX to 50% EVEN.');
+  });
+  it('RATCHET (rule 34, owner 2026-11-30): age-13 words, no figurative verbs, no colon or semicolon chains in the walk’s own lines', () => {
+    const FIGURATIVE = /\b(lifts?|packs?|tames?|colou?rs?|smears?|swallows?|carves?|rides?|crowds?)\b/i;
+    for (const t of [...inOrder(), ...anyTime()]) assert.doesNotMatch(t.text, FIGURATIVE, `${t.id}: ${t.text}`);
+    // "The display:" is a label; any other colon or semicolon joins two clauses.
+    const own = [walk.walkIntro!.learn, walk.walkIntro!.next, ...walk.tour.map((c) => c.line.replace(/^The display: /, '')), walk.freePlay, ...walk.steps.flatMap((s) => [s.doneLine ?? '', ...(s.keep ?? []).map((k) => k.hint), ...(s.requires ?? []).map((r) => r.restore)])];
+    for (const t of own) assert.doesNotMatch(t, /[:;]/, t);
   });
 });

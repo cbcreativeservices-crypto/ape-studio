@@ -251,10 +251,10 @@ describe('2. budgets and wording', () => {
   });
   it('the effect described accurately (rule 26): a copy whose delay time keeps wobbling, which bends its pitch a little', () => {
     const tour = (id: string) => walk.tour.find((c) => c.id === id)!.line;
-    assert.match(tour('display'), /a blue copy runs a little late, and the bold line is the two mixed/);
-    assert.match(tour('rate'), /wobbles the copy’s delay time/);
+    assert.match(tour('display'), /a blue copy runs a little late\. The bold line is the two mixed\./);
+    assert.match(tour('rate'), /the copy’s delay time wobbles/);
     assert.match(tour('depth'), /how far the delay time swings/);
-    assert.match(tour('depth'), /its pitch bends more/);
+    assert.match(tour('depth'), /its pitch goes up and down more/);
     assert.match(tour('mix'), /At 100% only the copy is left/);
     // Never the Delay lab's "comes back" idea, never "echo".
     for (const t of ownTexts()) assert.doesNotMatch(t.text, /comes back|\becho/i, t.id);
@@ -574,11 +574,11 @@ describe('7. the words are true for the screen (rules 15, 29, 31)', () => {
   });
   it('an unmet precondition leads the DO as "First, …", its control pulsing first (rule 29)', () => {
     const s1 = RQ.stepDoNow(step('chorus.play'), { ...START, mix: 1 });
-    assert.deepEqual(s1.lead, ['First, set MIX back to 30% or 50%: at 100% = VIBRATO only the copy is left, with nothing to swell against.']);
+    assert.deepEqual(s1.lead, ['First, tap MIX and pick 30% or 50%.']);
     assert.deepEqual(s1.tap, ['key:mix', 'chip:mix']);
     assert.deepEqual(RQ.stepDoNow(step('chorus.play'), START).lead, []);
     const s4 = RQ.stepDoNow(step('chorus.seasick'), { ...START, source: 'pink' });
-    assert.deepEqual(s4.lead, ['First, set SOURCE back to SINE 440 Hz (hertz): the pitch wobble is clearest on a steady tone.']);
+    assert.deepEqual(s4.lead, ['First, tap SOURCE and pick SINE 440 Hz (hertz).']);
     const s5 = RQ.stepDoNow(step('chorus.notches'), { ...START, mix: 1, rate: 3 });
     assert.equal(s5.lead.length, 1);
     assert.equal(s5.text, step('chorus.notches').do);
@@ -588,7 +588,7 @@ describe('7. the words are true for the screen (rules 15, 29, 31)', () => {
   it('step 3 asks for DEPTH only while it is not on CLASSIC (a keep), never as an "if it does not" line (rule 31)', () => {
     const s3 = step('chorus.rate');
     assert.deepEqual(RQ.stepDoNow(s3, START).lead, []);
-    assert.deepEqual(RQ.stepDoNow(s3, { ...START, depth: 1 }).lead, ['First, DEPTH needs to read CLASSIC: tap DEPTH and pick CLASSIC.']);
+    assert.deepEqual(RQ.stepDoNow(s3, { ...START, depth: 1 }).lead, ['First, tap DEPTH and pick CLASSIC.']);
     assert.equal(s3.given, undefined, 'no "already" sentence');
   });
   it('the restore line replaces a NOTICE that is no longer true, then the NOTICE comes back', () => {
@@ -660,7 +660,7 @@ describe('8. the opening card, done lines, abbreviations (rules 2, 19, 27)', () 
       'You set MIX to 100% = VIBRATO, then back to 50%.',
       'You took RATE past 0.87 Hz with DEPTH on CLASSIC.',
       'You set DEPTH to DEEP and RATE to 3.00 Hz.',
-      'You stepped DELAY from 15 to 20 to 35 ms.',
+      'You set DELAY to 15, then 20, then 35 ms.',
     ]);
   });
   const map = walk.abbreviations ?? {};
@@ -706,16 +706,16 @@ describe('9. every option label quoted is drawn on the page, exactly (rule 13)',
   const quoted = (t: string): string[] => [...t.matchAll(/100% = VIBRATO|\d+%|\d+ ms|SUBTLE|CLASSIC|DEEP|SINE 440 Hz|PINK NOISE/g)].map((m) => m[0]);
   it('the Tour cards that open a row of settings say so, say what to pick, and quote real labels', () => {
     for (const c of walk.tour.filter((x) => ['depth', 'delay', 'mix', 'src'].includes(x.id))) {
-      assert.match(c.line, /^Tap [A-Z]+\. A row of settings opens: pick /, c.id);
+      assert.match(c.line, /^Tap [A-Z]+\. A row of settings opens\. Pick /, c.id);
       assert.ok(c.line.split(/(?<=\.)\s+/).length >= 2, `${c.id}: the result is its own sentence`);
       assert.match(c.line, /OUT|IN/, `${c.id}: says where to look`);
       // A bare "100%" names the 100% = VIBRATO chip by its value ("At 100% only the copy is left").
       for (const q of quoted(c.line)) assert.ok(CHIP_LABELS.some((l) => l === q || l.startsWith(`${q} `)), `${c.id}: "${q}"`);
     }
-    assert.match(walk.tour.find((c) => c.id === 'depth')!.line, /pick SUBTLE, CLASSIC or DEEP/);
-    assert.match(walk.tour.find((c) => c.id === 'delay')!.line, /pick 15 ms, 20 ms or 35 ms/);
-    assert.match(walk.tour.find((c) => c.id === 'mix')!.line, /pick 30%, 50% or 100% = VIBRATO/);
-    assert.match(walk.tour.find((c) => c.id === 'src')!.line, /pick SINE 440 Hz or PINK NOISE/);
+    assert.match(walk.tour.find((c) => c.id === 'depth')!.line, /Pick SUBTLE, CLASSIC or DEEP/);
+    assert.match(walk.tour.find((c) => c.id === 'delay')!.line, /Pick 15 ms, 20 ms or 35 ms/);
+    assert.match(walk.tour.find((c) => c.id === 'mix')!.line, /Pick 30%, 50% or 100% = VIBRATO/);
+    assert.match(walk.tour.find((c) => c.id === 'src')!.line, /Pick SINE 440 Hz or PINK NOISE/);
   });
   it('every label a step, keep hint or restore line quotes is drawn on the page', () => {
     for (const s of walk.steps) for (const t of [s.do, ...(s.keep ?? []).map((k) => k.hint), ...(s.requires ?? []).map((r) => r.restore)]) for (const q of quoted(t)) {
@@ -734,7 +734,7 @@ describe('9. every option label quoted is drawn on the page, exactly (rule 13)',
     assert.match(step('chorus.rate').do, /past 0\.87 Hz/, 'the words name what the done rule needs');
     assert.doesNotMatch(step('chorus.notches').do, /open LAB NOTES/, 'the walk cannot light or open LAB NOTES');
     // Step 5's NOTICE points at what is visible with the card up; the caption is only its second sentence (batch rule).
-    assert.equal(step('chorus.notches').notice, 'The DELAY key reads 15, 20, then 35 ms, yet OUT looks the same: the copy keeps sliding and the bold line keeps swelling. The caption under DESIGNED RESPONSE reads notches every 67, 50, then 29 Hz.');
+    assert.equal(step('chorus.notches').notice, 'The DELAY key reads 15, 20, then 35 ms, yet OUT looks the same. The copy and the bold line keep moving as before. The caption under DESIGNED RESPONSE reads notches every 67, 50, then 29 Hz.');
     for (const st of walk.steps) {
       const first = st.notice.split(/(?<=\.)\s+/)[0];
       assert.doesNotMatch(first, /LAB NOTES|DESIGNED RESPONSE|caption/, `${st.id}: the NOTICE's first sentence points under the card`);

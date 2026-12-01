@@ -45,13 +45,13 @@ import { stepsWith } from './stepsWith';
 /** The deep notches on the OUT side need the dry sound at an even balance … */
 const MIX_EVEN: Requirement = {
   rule: { param: 'mix', eq: 0.5 },
-  restore: 'To see the deep notches, set MIX back to 50% EVEN.',
+  restore: 'Tap MIX and pick 50% EVEN.',
   tap: ['key:mix', 'chip:mix'],
 };
 /** … and FDBK (FEEDBACK) off −70% HOLLOW, which at 50% EVEN draws a nearly flat trace. */
 const FDBK_NOT_HOLLOW: Requirement = {
   rule: { param: 'fdbk', min: 0 },
-  restore: 'To see the notches, set FDBK (FEEDBACK) to 0%, 40% or 70% METALLIC: −70% HOLLOW draws a nearly flat trace here.',
+  restore: 'Tap FDBK (FEEDBACK) and pick 0%, 40% or 70% METALLIC.',
   tap: ['key:fdbk', 'chip:fdbk'],
 };
 const NOTCHES_SHOW: Requirement[] = [MIX_EVEN, FDBK_NOT_HOLLOW];
@@ -63,7 +63,7 @@ export const FLANGER_WALK: Walk = {
   intro: FLANGER_SCREEN_GUIDES.explore.intro,
   // The opening card: calm, no controls named (rule 2).
   walkIntro: {
-    learn: 'How a tiny delay cuts notches in a sound, and how sweeping them makes the jet.',
+    learn: 'How a very short delay makes quiet gaps in a sound, and how moving them sounds like a jet.',
     next: 'You’ll set the sweep yourself and see each change as it happens.',
   },
   // The end card's "run this guide again" line: the big button, then the header ⓘ.
@@ -72,12 +72,12 @@ export const FLANGER_WALK: Walk = {
   abbreviations: { FDBK: 'FEEDBACK', ms: 'milliseconds', Hz: 'hertz' },
   tour: tourWith({
     display: {
-      line: 'The display: the noise enters at IN, passes the green FLANGER stage and leaves at OUT. On the OUT side the amber trace dips below the dotted input line: each dip is a notch the copy cancels.',
+      line: 'The display: noise enters at IN, passes the green FLANGER stage and leaves at OUT. At OUT the amber line dips below the dotted input line. Each dip (a notch) is a frequency a late copy cancels.',
       introduces: ['display'],
       requires: NOTCHES_SHOW,
     },
     readouts: {
-      line: 'The readouts show CENTER, SWEEP and FDBK (FEEDBACK): the delay, how fast it sweeps, and how much is fed back. Long-press one for its lesson.',
+      line: 'The readouts show CENTER, SWEEP and FDBK (FEEDBACK). They give the delay time, how fast the notches move, and how much sound is sent back in. Long-press one for its lesson.',
       introduces: ['bezel:center', 'bezel:sweep', 'bezel:fdbk'],
       // About the readouts, true whatever the settings: assumes nothing.
       requires: [],
@@ -89,7 +89,7 @@ export const FLANGER_WALK: Walk = {
       id: 'center',
       anchor: ['lane:center', 'key:center', 'bezel:center', 'glass:out'],
       title: 'CENTER',
-      line: 'CENTER sets the delay the sweep moves around. Drag the slider (or tap − / +) from 0.50 to 5.0 ms (milliseconds), and watch the notches on the OUT side spread apart or crowd together.',
+      line: 'CENTER sets the delay time in the middle of the sweep. Drag the slider (or tap − or +) from 0.50 to 5.0 ms (milliseconds). Watch the notches on the OUT side spread apart or move closer together.',
       introduces: ['lane:center', 'key:center'],
       tapTargets: ['lane:center'],
       requires: NOTCHES_SHOW,
@@ -98,7 +98,7 @@ export const FLANGER_WALK: Walk = {
       'sweep',
       'key:sweep',
       'SWEEP',
-      'Tap SWEEP. Two rows of settings open: pick RATE 0.1 Hz (hertz), 0.2 Hz JET, 1 Hz or 5 Hz WARBLE, and DEPTH 30%, 50% or 90%. RATE sets how fast the notches on the OUT side sweep, DEPTH how far.',
+      'Tap SWEEP. Two rows of settings open. Pick RATE 0.1 Hz (hertz), 0.2 Hz JET, 1 Hz or 5 Hz WARBLE, and DEPTH 30%, 50% or 90%. RATE sets how fast the notches on the OUT side move. DEPTH sets how far.',
       ['bezel:sweep', 'glass:out'],
       ['key:sweep'],
       NOTCHES_SHOW,
@@ -107,7 +107,7 @@ export const FLANGER_WALK: Walk = {
       'fdbk',
       'key:fdbk',
       'FDBK (FEEDBACK)',
-      'Tap FDBK. A row of settings opens: pick 0%, 40%, 70% METALLIC or −70% HOLLOW. FDBK feeds the copy back in: at 70% METALLIC the peaks between the notches on the OUT side rise above the dotted line.',
+      'Tap FDBK. A row of settings opens. Pick 0%, 40%, 70% METALLIC or −70% HOLLOW. FDBK sends the copy back in. At 70% METALLIC the peaks between the notches on the OUT side rise above the dotted line.',
       ['bezel:fdbk', 'glass:out'],
       ['key:fdbk'],
       [MIX_EVEN],
@@ -116,7 +116,7 @@ export const FLANGER_WALK: Walk = {
       'mix',
       'key:mix',
       'MIX',
-      'Tap MIX. A row of settings opens: pick 50% EVEN or 100%. 50% EVEN mixes the dry sound and the copy equally, so the notches on the OUT side cut deep.',
+      'Tap MIX. A row of settings opens. Pick 50% EVEN or 100%. 50% EVEN mixes equal amounts of the original sound (the dry sound) and the copy. That makes the notches on the OUT side deep.',
       ['glass:out'],
       ['key:mix'],
       [FDBK_NOT_HOLLOW],
@@ -125,12 +125,12 @@ export const FLANGER_WALK: Walk = {
       'src',
       'key:src',
       'SOURCE',
-      'Tap SOURCE. A row of settings opens: pick PINK NOISE or WHITE NOISE. Watch the noise enter on IN: PINK NOISE draws flat, WHITE NOISE rises to the right.',
+      'Tap SOURCE. A row of settings opens. Pick PINK NOISE or WHITE NOISE. Watch the noise at IN. PINK NOISE draws a flat line, and WHITE NOISE rises to the right.',
       ['glass:in'],
       ['key:src'],
       [],
     ),
-    controlCard('play', 'play', 'PLAY', 'Tap the play button at the top to play the noise through the flanger; tap it again to stop it. The display moves either way, sound on or off.', ['glass:in', 'glass:out'], ['play'], []),
+    controlCard('play', 'play', 'PLAY', 'Tap the play button at the top to play the noise through the flanger, and tap it again to stop it. The display moves either way, sound on or off.', ['glass:in', 'glass:out'], ['play'], []),
   ]),
   // The lab's six GUIDED STEPS (content.ts), wired by position.
   steps: stepsWith('flanger', [
@@ -149,7 +149,7 @@ export const FLANGER_WALK: Walk = {
     // (snap2sig: 0.51 → 1961 Hz, 4.9 → 204 Hz), so the ends are exact.
     {
       id: 'flanger.spacing',
-      doneLine: 'You took CENTER from 0.50 ms to 5.0 ms.',
+      doneLine: 'You moved CENTER from 0.50 ms to 5.0 ms.',
       done: { seq: [{ param: 'center', max: 0.505, show: 0.5 }, { param: 'center', min: 4.95, show: 5 }] },
       // The caption's "notches every … Hz" shows only below MIX 100%.
       requires: NOTCHES_SHOW,
@@ -161,12 +161,12 @@ export const FLANGER_WALK: Walk = {
     // ±4 % of 2.0 ms takes only 2.0 (snap2sig: 1.9 and 2.1 lie outside).
     {
       id: 'flanger.feedback',
-      doneLine: 'You took FDBK from 0% to 70% METALLIC.',
+      doneLine: 'You moved FDBK from 0% to 70% METALLIC.',
       // MIX 50% EVEN is a `keep` (asked only while it is off) and part of the
       // done rule, never a `requires`: step 4 sets MIX to 100% while this
       // NOTICE is still on its card, and a requirement would ask it back.
       done: { all: [{ param: 'mix', eq: 0.5 }, { param: 'center', near: 2 }, { seq: [{ param: 'fdbk', eq: 0 }, { param: 'fdbk', eq: 0.7 }] }] },
-      keep: [{ rule: { param: 'mix', eq: 0.5 }, hint: 'First, MIX needs to read 50% EVEN: tap MIX and pick 50% EVEN.' }],
+      keep: [{ rule: { param: 'mix', eq: 0.5 }, hint: 'First, tap MIX and pick 50% EVEN.' }],
       requires: [],
       tapTargets: ['key:mix', 'chip:mix', 'lane:center', 'key:fdbk', 'chip:fdbk'],
       // MIX lights (with its pulse) only while its keep hint shows: the host
@@ -204,7 +204,7 @@ export const FLANGER_WALK: Walk = {
     // RATE sits in the SWEEP tray (key:sweep → chip:rate).
     {
       id: 'flanger.rate',
-      doneLine: 'You took RATE from 0.2 Hz JET to 5 Hz WARBLE.',
+      doneLine: 'You switched RATE from 0.2 Hz JET to 5 Hz WARBLE.',
       done: { all: [{ param: 'fdbk', eq: 0.4 }, { seq: [{ param: 'rate', eq: 0.2 }, { param: 'rate', eq: 5 }] }] },
       requires: [MIX_EVEN],
       tapTargets: ['key:fdbk', 'chip:fdbk', 'key:sweep', 'chip:rate'],

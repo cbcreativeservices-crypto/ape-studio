@@ -386,6 +386,17 @@ describe('5. rule 27: every short form is written out the first time it appears'
     assert.equal(inOrder().find((t) => TOKEN.dB.test(t.text))!.id, 'tour.gain');
     assert.match(walk.tour.find((c) => c.id === 'gain')!.line, /\+12 dB \(decibels\)/);
   });
+  it('RATCHET (rule 34, owner 2026-11-30): age-13 words, no figurative verbs, no colon or semicolon chains in the walk’s own lines', () => {
+    const FIGURATIVE = /\b(lifts?|packs?|tames?|colou?rs?|smears?|swallows?|carves?|rides?|crowds?)\b/i;
+    for (const t of [...inOrder(), ...anyTime()]) assert.doesNotMatch(t.text, FIGURATIVE, `${t.id}: ${t.text}`);
+    // "The display:" is a label; any other colon or semicolon joins two clauses.
+    const own = [walk.walkIntro!.learn, walk.walkIntro!.next, ...walk.tour.map((c) => c.line.replace(/^The display: /, '')), walk.freePlay, ...walk.steps.flatMap((s) => [s.doneLine ?? '', ...(s.keep ?? []).map((k) => k.hint), ...(s.requires ?? []).map((r) => r.restore)])];
+    for (const t of own) assert.doesNotMatch(t, /[:;]/, t);
+    // Boost and cut are said in everyday words first, the term in brackets after (owner's EQ finding).
+    const first = (re: RegExp) => inOrder().find((t) => re.test(t.text));
+    assert.match(first(/\bboost/)!.text, /turned up \(a boost\)/);
+    assert.match(first(/\bcut\b/)!.text, /turned down \(a cut\)/);
+  });
   it('RATCHET: every ALL-CAPS short word in the words is a plain word, an on-screen label, or in the map', () => {
     const KNOWN = new Set(['TYPE', 'GAIN', 'SOURCE', 'PEAK', 'BELL', 'LOW', 'HIGH', 'SHELF', 'PASS', 'WIDE', 'NARROW', 'PINK', 'NOISE', 'WHITE', 'SINE', 'IN', 'OUT', 'CURVE', 'EQUALIZER', 'FREQUENCY', 'LAB', 'NOTES', 'DESIGNED', 'RESPONSE', 'GUIDE', 'ME', 'STEP', 'BY', 'EXPLORE', 'LOCKED']);
     const unknown = new Set<string>();
@@ -481,7 +492,8 @@ describe('7. rule 13: every setting an instruction quotes is drawn on the page, 
       if (!t.tray) continue;
       if (t.id.startsWith('tour.') && !t.id.endsWith('.restore')) assert.match(t.text, /\brow of settings opens\b/, `${t.id}: does not say what opens`);
       if (t.id.endsWith('.restore')) assert.match(t.text, /\b[Tt]ap [A-Z-]+(?: \([A-Z ]+\))? and pick\b/, `${t.id}: does not say what to tap and pick`);
-      assert.match(t.text, /\bpick\b/, `${t.id}: does not say what to pick`);
+      // Age-13 pass (rule 34, 2026-11-30): "A row of settings opens. Pick …" is its own sentence.
+      assert.match(t.text, /\b[Pp]ick\b/, `${t.id}: does not say what to pick`);
       assert.ok(quoted(t.text).length > 0, `${t.id}: names no setting`);
     }
   });
@@ -490,7 +502,7 @@ describe('7. rule 13: every setting an instruction quotes is drawn on the page, 
     assert.ok(ok.has('PEAK (BELL)') && ok.has('8 NARROW') && ok.has('0.7 WIDE') && ok.has('HIGH-PASS'));
     for (const t of texts()) for (const q of quoted(t.text)) assert.ok(ok.has(q), `${t.id}: "${q}" is not a label on the page`);
     const gain = walk.tour.find((c) => c.id === 'gain')!.line;
-    assert.match(gain, /pick -12 dB, -6 dB, 0 dB, \+6 dB or \+12 dB/);
+    assert.match(gain, /Pick -12 dB, -6 dB, 0 dB, \+6 dB or \+12 dB/);
   });
   it('action → result: the tap first, then (its own sentence) what changes and where to look', () => {
     for (const c of walk.tour.filter((x) => DOCK.includes(x.id))) {
@@ -500,7 +512,7 @@ describe('7. rule 13: every setting an instruction quotes is drawn on the page, 
     }
   });
   it('the SOURCE card says what is true here: the display is a model, the same test wave whatever plays (fxAnim EqFlow ignores the source)', () => {
-    assert.match(walk.tour.find((c) => c.id === 'src')!.line, /the display keeps drawing its own three-tone test wave/);
+    assert.match(walk.tour.find((c) => c.id === 'src')!.line, /The display keeps drawing its own three-tone test wave/);
     assert.match(EQ, /anim: \(v\) => \(\{ kind: 'eq', bands: \[eqBandOf\(v\)\] \}\),/);
   });
 });
@@ -533,7 +545,7 @@ describe('8. rules 15, 29, 31: the words are always true for what is on screen',
     for (const type of [TYPE.highPass, TYPE.lowPass]) {
       const r = RQ.viewRestore({ kind: 'tour', at: 6, card: gain, first: false }, { ...START, type });
       assert.ok(r, String(type));
-      assert.deepEqual(r.lines, ['A pass filter has no gain, so GAIN reads LOCKED. Tap TYPE and pick PEAK (BELL), LOW SHELF or HIGH SHELF to use it.']);
+      assert.deepEqual(r.lines, ['HIGH-PASS and LOW-PASS have no gain, so GAIN reads LOCKED. Tap TYPE and pick PEAK (BELL), LOW SHELF or HIGH SHELF to use it.']);
       assert.deepEqual(r.tap, ['key:type', 'chip:type']);
     }
     for (const type of [TYPE.peak, TYPE.lowShelf, TYPE.highShelf]) assert.equal(RQ.viewRestore({ kind: 'tour', at: 6, card: gain, first: false }, { ...START, type }), null);
@@ -541,20 +553,20 @@ describe('8. rules 15, 29, 31: the words are always true for what is on screen',
   it('RATCHET: an unmet precondition leads the DO as "First, …" (then "Then, …"), with its control pulsing; a value the DO sets is the task, never a precondition', () => {
     const s1 = RQ.stepDoNow(step('eq.narrow'), { ...START, gain: 0, freq: 1250 });
     assert.deepEqual(s1.lead, [
-      'First, this step describes a boost: tap GAIN and pick +6 dB or +12 dB (decibels).',
+      'First, tap GAIN and pick +6 dB or +12 dB (decibels).',
       // Engine L4 (2026-11-30, coordinator's go): no comma between "Then" and an instruction verb.
-      'Then drag the slider until the FREQ (FREQUENCY) readout says 1.0k (k = 1,000 hertz), the spot this step describes.',
+      'Then drag the slider until the FREQ (FREQUENCY) readout says 1.0k (k = 1,000 hertz).',
     ]);
     assert.equal(s1.text, step('eq.narrow').do);
     assert.deepEqual(s1.tap, ['key:gain', 'chip:gain', 'lane:freq']);
     // Steps 2 and 3 ask for the boosted bell through `keep` (it is in their done rule, so it gates their sequence).
-    assert.deepEqual(RQ.stepDoNow(step('eq.listen'), { ...START, q: 8, type: TYPE.highShelf }).lead, ['First, TYPE needs to read PEAK (BELL): tap TYPE and pick PEAK (BELL).']);
-    assert.deepEqual(RQ.stepDoNow(step('eq.sweep'), { ...START, q: 0.7, gain: -6 }).lead, ['First, GAIN needs a boost: tap GAIN and pick +6 dB or +12 dB (decibels).']);
+    assert.deepEqual(RQ.stepDoNow(step('eq.listen'), { ...START, q: 8, type: TYPE.highShelf }).lead, ['First, tap TYPE and pick PEAK (BELL).']);
+    assert.deepEqual(RQ.stepDoNow(step('eq.sweep'), { ...START, q: 0.7, gain: -6 }).lead, ['First, tap GAIN and pick +6 dB or +12 dB (decibels).']);
     assert.deepEqual(RQ.stepDoNow(step('eq.sweep'), { ...START, q: 0.7, gain: 0, type: TYPE.lowPass }).lead, [
-      'First, TYPE needs to read PEAK (BELL): tap TYPE and pick PEAK (BELL).',
-      'Then GAIN needs a boost: tap GAIN and pick +6 dB or +12 dB (decibels).',
+      'First, tap TYPE and pick PEAK (BELL).',
+      'Then tap GAIN and pick +6 dB or +12 dB (decibels).',
     ]);
-    assert.deepEqual(RQ.stepDoNow(step('eq.boostcut'), { ...START, type: TYPE.lowPass }).lead, ['First, to see the bell, tap TYPE and pick PEAK (BELL).']);
+    assert.deepEqual(RQ.stepDoNow(step('eq.boostcut'), { ...START, type: TYPE.lowPass }).lead, ['First, tap TYPE and pick PEAK (BELL).']);
     assert.deepEqual(RQ.stepDoNow(step('eq.boostcut'), { ...START, gain: 12 }).lead, [], 'GAIN is the task of step 4');
     for (const s of walk.steps) assert.deepEqual(RQ.stepDoNow(s, START).lead, [], `${s.id}: nothing to ask on the page as it opens`);
   });
@@ -569,7 +581,7 @@ describe('8. rules 15, 29, 31: the words are always true for what is on screen',
       }
     }
     assert.deepEqual(walk.steps.filter((s) => s.keep).map((s) => s.id), ['eq.narrow', 'eq.listen', 'eq.sweep']);
-    assert.deepEqual(RQ.stepDoNow(step('eq.narrow'), { ...START, type: TYPE.lowShelf }).lead, ['First, TYPE needs to read PEAK (BELL): tap TYPE and pick PEAK (BELL).']);
+    assert.deepEqual(RQ.stepDoNow(step('eq.narrow'), { ...START, type: TYPE.lowShelf }).lead, ['First, tap TYPE and pick PEAK (BELL).']);
   });
   it('RATCHET: a listening step’s sequence moves only while the boosted bell holds (the rules sit inside the done rule’s own `all`)', () => {
     for (const id of ['eq.listen', 'eq.sweep']) {
@@ -854,7 +866,7 @@ describe('12. the owner-approved rewrites (2026-11-30, report section 2 A–E): 
   it('step 1: the tap and the pick spelled out; the NOTICE on the EQ CURVE and the Q key, never LAB NOTES', () => {
     const s1 = step('eq.narrow');
     assert.equal(s1.do, 'Tap Q and pick 8 NARROW from its row of settings.');
-    assert.equal(s1.notice, 'On the EQ CURVE the bell around the 1k dot turns thin, and the Q key reads 8 NARROW.');
+    assert.equal(s1.notice, 'On the EQ CURVE the bell around the 1k dot gets thin. The Q key reads 8 NARROW.');
     // The Q KEY: the rolled-in card covers the readout strip at 375x667 (checked on screen).
     assert.deepEqual(s1.noticeAnchor, ['glass:curve', 'key:q']);
     for (const s of walk.steps) assert.doesNotMatch(`${s.do} ${s.notice} ${s.doneLine}`, /LAB NOTES|DESIGNED RESPONSE|caption/, `${s.id}: names LAB NOTES, which sits under the card`);
@@ -863,17 +875,17 @@ describe('12. the owner-approved rewrites (2026-11-30, report section 2 A–E): 
     assert.equal(step('eq.listen').do, 'Tap SOURCE and pick PINK NOISE from its row of settings. Then tap the play button at the top, and tap Q to switch between 8 NARROW and 0.7 WIDE.');
   });
   it('step 3: the dots RISE (fixed size, eqCurveY), the tones grow', () => {
-    assert.equal(step('eq.sweep').notice, 'You hear the boost travel from low to high, and the 150 Hz, 1k and 6k dots on the EQ CURVE rise as the bell passes them.');
+    assert.equal(step('eq.sweep').notice, 'You hear the boost move from low to high. On the EQ CURVE, the 150 Hz, 1k and 6k dots rise as the bell passes them.');
     assert.match(read('src/screens/lab/fxAnim.tsx'), /dots\.addCircle\(eqCurveX\(f, x0, x1\), eqCurveY\(eqResponseDb\(bands, f\), sh \/ 2, halfH\), 2\.6\);/);
   });
   it('step 4: the chip labels exactly as printed ("-6 dB", a plain hyphen)', () => {
-    assert.equal(step('eq.boostcut').do, 'Tap GAIN and pick +6 dB, then -6 dB, at one FREQ.');
+    assert.equal(step('eq.boostcut').do, 'Tap GAIN and pick +6 dB, then -6 dB. Leave FREQ where it is.');
     assert.doesNotMatch(step('eq.boostcut').do, /−/);
   });
   it('step 5 (C1): pick HIGH-PASS; the NOTICE shows GAIN and Q reading LOCKED and lights both keys (no "tap through GAIN": a locked key opens nothing)', () => {
     const s5 = step('eq.highpass');
     assert.equal(s5.do, 'Tap TYPE and pick HIGH-PASS from its row of settings.');
-    assert.equal(s5.notice, 'GAIN and Q now read LOCKED: a pass filter has no gain to set. On the EQ CURVE, everything below FREQ falls away, 12 dB per octave.');
+    assert.equal(s5.notice, 'GAIN and Q now read LOCKED. This HIGH-PASS has no gain, and Q does nothing on it. On the EQ CURVE, everything below FREQ drops away. It gets 12 dB quieter each time the frequency halves (an octave).');
     assert.deepEqual(s5.done, { param: 'type', eq: TYPE.highPass });
     assert.deepEqual(s5.noticeAnchor, ['glass:curve', 'key:gain', 'key:q']);
     // HIGH-PASS locks both (ignoredBy): the NOTICE is the task's own result.
@@ -890,12 +902,17 @@ describe('13. the opening card calms (rule 2)', () => {
     assert.equal(`${learn} ${next}`.split(/(?<=[.!?])\s+/).filter((x) => x.trim()).length, 2);
     assert.doesNotMatch(`${learn} ${next}`, PARTS);
     assert.doesNotMatch(`${learn} ${next}`, /\byour\b/i);
-    assert.equal(learn, 'How an equalizer lifts or cuts one part of a sound, and how wide that change reaches.');
-    assert.equal(next, 'You’ll shape the tone yourself and see each change as it happens.');
+    assert.equal(learn, 'How an equalizer turns one part of a sound up or down, and how wide that change is.');
+    assert.equal(next, 'You’ll try it yourself and see each change as it happens.');
   });
-  it('the display card says what the drawing shows, true at every setting: a model test wave, lifted tones grow and cut tones shrink on the OUT side', () => {
+  it('the display card says what the drawing shows, true at every setting: a model test wave, tones turned up get taller and tones turned down get shorter on the OUT side (age-13 words, owner 2026-11-30)', () => {
     const display = walk.tour.find((c) => c.id === 'display')!;
     assert.match(display.line, /a test wave of three tones enters at IN, passes the green EQ \(EQUALIZER\) stage and leaves at OUT/);
-    assert.match(display.line, /A tone the band lifts grows on the OUT side; a tone it cuts shrinks\./);
+    assert.match(display.line, /A tone turned up \(a boost\) gets taller at OUT\. A tone turned down \(a cut\) gets shorter\./);
+    // Rule 34: everyday words first, the term in brackets after; never "lifts" or a bare "cuts".
+    assert.doesNotMatch(display.line, /\blifts?\b|\bcuts\b/);
+    // RATCHET (rule 34): "lift" never comes back anywhere the student reads.
+    const words = [walk.walkIntro!.learn, walk.walkIntro!.next, ...walk.tour.map((c) => c.line), walk.freePlay, ...walk.steps.flatMap((s) => [s.do, s.notice, s.why, s.doneLine ?? '', ...(s.keep ?? []).map((k) => k.hint), ...(s.requires ?? []).map((r) => r.restore)])];
+    for (const t of words) assert.doesNotMatch(t, /\blift(s|ed|ing)?\b/i, t);
   });
 });

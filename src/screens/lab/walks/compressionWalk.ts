@@ -82,28 +82,28 @@ const NEEDS = {
    *  "TONE · TRY CLICK", PINK NOISE "NOISE · TRY CLICK"). */
   click: { rule: { state: 'source', eq: 'click' }, restore: 'To see each click and its amber strip, tap SOURCE and pick CLICK 120.', tap: ['key:src', 'chip:src'] },
   /** Steps 3–4 quote the steady tone's GR. */
-  sine: { rule: { state: 'source', eq: 'sine' }, restore: 'Set SOURCE back to SINE 440 Hz (hertz): tap SOURCE and pick SINE 440 Hz.', tap: ['key:src', 'chip:src'] },
+  sine: { rule: { state: 'source', eq: 'sine' }, restore: 'Tap SOURCE and pick SINE 440 Hz (hertz), the steady tone.', tap: ['key:src', 'chip:src'] },
   /** GR is measured only while the sound plays ("— dB" stopped). */
-  playing: { rule: { state: 'playing' }, restore: 'GR (GAIN REDUCTION) is measured only while the sound plays: tap the play button at the top.', tap: ['play'] },
+  playing: { rule: { state: 'playing' }, restore: 'Tap the play button at the top. GR (GAIN REDUCTION) is measured only while the sound plays.', tap: ['play'] },
   /** "3–5 dB" and "about 1 dB lower" hold at −40 only (−35: 1.7 dB, −45: 9.2 dB). */
-  thresh40: { rule: { param: 'thresh', eq: -40 }, restore: 'Set THRESH (THRESHOLD) back to −40 dB (decibels): drag the THRESH slider.', tap: ['lane:thresh'] },
+  thresh40: { rule: { param: 'thresh', eq: -40 }, restore: 'Drag the THRESH (THRESHOLD) slider back to −40 dB (decibels), the level this step uses.', tap: ['lane:thresh'] },
   /** 8:1 and 20:1 kick 6.4 / 6.9 dB (not "3–5"); 2:1 squeezes the FAST spike only 7.7 dB (not "about 10"). */
-  ratio4: { rule: { param: 'ratio', eq: 4 }, restore: 'Set RATIO back to 4:1 MEDIUM: tap RATIO and pick 4:1 MEDIUM.', tap: ['key:ratio', 'chip:ratio'] },
+  ratio4: { rule: { param: 'ratio', eq: 4 }, restore: 'Tap RATIO and pick 4:1 MEDIUM, the setting this step uses.', tap: ['key:ratio', 'chip:ratio'] },
   /** RELEASE 500 ms: GR never falls back to 0.0 between clicks, and the spike
    *  drops 4.5 dB; GR PEAK reads 5.5 only at 120 ms (30 ms: 5.4) and FAST's
    *  13.0 reads 13.1 at 500 ms. */
-  release120: { rule: { param: 'release', eq: 120 }, restore: 'Set RELEASE back to 120 ms (milliseconds): tap SPEED and, under RELEASE, pick 120 ms.', tap: ['key:env', 'chip:release'] },
+  release120: { rule: { param: 'release', eq: 120 }, restore: 'Tap SPEED and, under RELEASE, pick 120 ms (milliseconds), the setting this step uses.', tap: ['key:env', 'chip:release'] },
   /** GR PEAK 5.5 dB is the CLICK at 120 BPM (60: 5.4, 240: 5.9), and the
    *  words' "CLICK 120" is the chip's label only at that tempo (it reads the
    *  live tempo: "CLICK 150"). With another source picked, the slider holds
    *  the tempo only after the CLICK is picked: the line says so. */
-  tempo120: { rule: { param: 'tempo', eq: 120 }, restore: 'Set the CLICK tempo back to 120 BPM (beats per minute): tap SOURCE, pick the CLICK and drag the slider to 120.', tap: ['key:src', 'lane:src'] },
+  tempo120: { rule: { param: 'tempo', eq: 120 }, restore: 'Set the CLICK tempo back to 120 BPM (beats per minute). Tap SOURCE, pick the CLICK and drag the slider to 120.', tap: ['key:src', 'lane:src'] },
   /** +6 dB lifts the spike 4.8 dB OVER its outline. */
-  makeup0: { rule: { param: 'makeup', eq: 0 }, restore: 'Set MAKEUP back to 0 dB (decibels): tap MAKEUP and pick 0 dB.', tap: ['key:makeup', 'chip:makeup'] },
+  makeup0: { rule: { param: 'makeup', eq: 0 }, restore: 'Tap MAKEUP and pick 0 dB (decibels), the setting this step uses.', tap: ['key:makeup', 'chip:makeup'] },
 } satisfies Record<string, Requirement>;
 
 /** "First, …" while ▶ is stopped (shown only while unmet; part of the done rule). */
-const KEEP_PLAYING = { rule: { state: 'playing' }, hint: 'First, tap the play button at the top: GR is measured only while the sound plays.' } as const;
+const KEEP_PLAYING = { rule: { state: 'playing' }, hint: 'First, tap the play button at the top. GR is measured only while the sound plays.' } as const;
 
 /** The Tour's display lines assume the CLICK: only it draws the amber strip. */
 const CLICK_ON_GLASS: Requirement = {
@@ -119,8 +119,8 @@ export const COMPRESSION_WALK: Walk | undefined = {
   intro: COMPRESSION_SCREEN_GUIDES.explore.intro,
   // The opening card (rulebook 2): calm, no controls named.
   walkIntro: {
-    learn: 'How a compressor turns down only the loud parts, and how fast it grabs and lets go.',
-    next: 'You’ll set the squeeze yourself and see each change as it happens.',
+    learn: 'How a compressor turns only the loud parts down, and how fast it starts and stops.',
+    next: 'You’ll set the compressor yourself and see each change as it happens.',
   },
   // The end card's "run this guide again" line: the big button, then the header ⓘ.
   freeTapTargets: ['guideMe', 'info'],
@@ -136,12 +136,12 @@ export const COMPRESSION_WALK: Walk | undefined = {
   },
   tour: tourWith({
     display: {
-      line: 'The display: the click enters at IN, passes the green COMP stage and leaves at OUT. There the dotted outline is the click untouched; the amber strip below is its GR (GAIN REDUCTION).',
+      line: 'On the display, a click enters at IN, passes the green COMP stage and leaves at OUT. The dotted outline is the click untouched. The amber strip shows GR (GAIN REDUCTION), how much it is turned down.',
       introduces: ['display'],
       requires: [CLICK_ON_GLASS],
     },
     readouts: {
-      line: 'The readouts show THRESH (THRESHOLD), RATIO and GR: where the compressor starts, how hard it works, and how far it turns the sound down (live while the sound plays). Long-press one for its lesson.',
+      line: 'The readouts show THRESH (THRESHOLD), RATIO and GR. They show where the compressor starts, how hard it works and how far it turns the sound down right now. Long-press one for its lesson.',
       introduces: ['bezel:thresh', 'bezel:ratio', 'bezel:gr'],
       // About the readouts, true whatever the settings: assumes nothing.
       requires: [],
@@ -153,7 +153,7 @@ export const COMPRESSION_WALK: Walk | undefined = {
       id: 'thresh',
       anchor: ['lane:thresh', 'key:thresh', 'bezel:thresh', 'glass:gr'],
       title: 'THRESH',
-      line: 'THRESH sets the level where the compressor starts working. Drag the slider (or tap − / +) from −50 to −10 dB (decibels): the lower it sits, the deeper the amber strip under OUT hangs.',
+      line: 'THRESH is the level where the compressor starts turning loud parts down. Drag the slider (or tap − or +) from −50 to −10 dB (decibels). The lower it sits, the deeper the amber strip under OUT goes.',
       introduces: ['lane:thresh', 'key:thresh'],
       tapTargets: ['lane:thresh'],
       requires: [CLICK_ON_GLASS],
@@ -162,7 +162,7 @@ export const COMPRESSION_WALK: Walk | undefined = {
       'ratio',
       'key:ratio',
       'RATIO',
-      'Tap RATIO. A row of settings opens: pick 2:1 GENTLE, 4:1 MEDIUM, 8:1 STRONG or 20:1 ALMOST A WALL. The higher the ratio, the harder a click over THRESH is turned down, so the strip hangs deeper.',
+      'Tap RATIO. A row of settings opens. Pick 2:1 GENTLE, 4:1 MEDIUM, 8:1 STRONG or 20:1 ALMOST A WALL. RATIO sets how hard a click over THRESH is turned down. The higher the ratio, the deeper the strip.',
       ['bezel:ratio', 'glass:gr'],
       ['key:ratio'],
       [CLICK_ON_GLASS],
@@ -171,7 +171,7 @@ export const COMPRESSION_WALK: Walk | undefined = {
       'env',
       'key:env',
       'SPEED',
-      'Tap SPEED. Two rows of settings open: pick ATTACK 0.5 ms FAST, 5 ms, 25 ms PUNCH or 100 ms (milliseconds), and RELEASE 30 ms, 120 ms or 500 ms: how fast the strip under OUT dips and recovers.',
+      'Tap SPEED. Two rows of settings open. Pick ATTACK 0.5 ms FAST, 5 ms, 25 ms PUNCH or 100 ms (milliseconds). Pick RELEASE 30 ms, 120 ms or 500 ms. They set how fast the strip under OUT dips and returns.',
       ['glass:gr'],
       ['key:env'],
       [CLICK_ON_GLASS],
@@ -180,7 +180,7 @@ export const COMPRESSION_WALK: Walk | undefined = {
       'makeup',
       'key:makeup',
       'MAKEUP',
-      'Tap MAKEUP. A row of settings opens: pick 0 dB or +6 dB. MAKEUP raises everything that leaves the compressor: at +6 dB the sound on the OUT side stands taller, while GR stays the same.',
+      'Tap MAKEUP. A row of settings opens. Pick 0 dB or +6 dB. MAKEUP turns up everything that leaves the compressor. At +6 dB the sound on the OUT side is drawn taller, but GR stays the same.',
       ['glass:out'],
       ['key:makeup'],
       [],
@@ -189,12 +189,12 @@ export const COMPRESSION_WALK: Walk | undefined = {
       'src',
       'key:src',
       'SOURCE',
-      'Tap SOURCE. A row of settings opens: pick CLICK 120, SINE 440 Hz (hertz) or PINK NOISE. Each enters at IN peaking near −20 dBFS (decibels relative to full scale).',
+      'Tap SOURCE. A row of settings opens. Pick CLICK 120, SINE 440 Hz (hertz) or PINK NOISE. Each enters at IN with its loudest moments near −20 dBFS (decibels relative to full scale).',
       ['glass:in'],
       ['key:src'],
       [],
     ),
-    controlCard('play', 'play', 'PLAY', 'Tap the play button at the top to play the source through the compressor; tap it again to stop it. GR is measured only while it plays. The display moves either way, sound on or off.', ['bezel:gr', 'glass:in', 'glass:out'], ['play'], []),
+    controlCard('play', 'play', 'PLAY', 'Tap the play button at the top to hear the source through the compressor. Tap it again to stop it. GR is measured only while it plays. The display moves either way, sound on or off.', ['bezel:gr', 'glass:in', 'glass:out'], ['play'], []),
   ]),
   steps: stepsWith('compression', [
     // 1 · "Tap SOURCE and pick CLICK 120 from its row of settings. Then tap ▶
@@ -211,8 +211,8 @@ export const COMPRESSION_WALK: Walk | undefined = {
       doneLine: 'You picked CLICK 120 and pressed play.',
       done: { all: [{ state: 'source', eq: 'click' }, { param: 'thresh', eq: -40 }, { param: 'attack', eq: 5 }, { state: 'playing' }] },
       keep: [
-        { rule: { param: 'thresh', eq: -40 }, hint: 'First, THRESH needs to read −40 dB: drag the THRESH slider to −40 dB.' },
-        { rule: { param: 'attack', eq: 5 }, hint: 'First, ATTACK needs to read 5 ms: tap SPEED and, under ATTACK, pick 5 ms.' },
+        { rule: { param: 'thresh', eq: -40 }, hint: 'First, drag the THRESH slider to −40 dB.' },
+        { rule: { param: 'attack', eq: 5 }, hint: 'First, tap SPEED and, under ATTACK, pick 5 ms.' },
       ],
       requires: [NEEDS.click, NEEDS.thresh40, NEEDS.tempo120, NEEDS.ratio4, NEEDS.release120, NEEDS.makeup0],
       tapTargets: ['lane:thresh', 'key:env', 'chip:attack', 'key:src', 'chip:src', 'play'],
@@ -229,9 +229,9 @@ export const COMPRESSION_WALK: Walk | undefined = {
     // judging the CLICK there.
     {
       id: 'compression.attack',
-      doneLine: 'You took ATTACK from 25 ms PUNCH to 0.5 ms FAST.',
+      doneLine: 'You picked ATTACK 25 ms PUNCH, then 0.5 ms FAST.',
       done: { all: [{ param: 'thresh', eq: -40 }, { seq: [{ param: 'attack', eq: 25 }, { param: 'attack', eq: 0.5 }] }] },
-      keep: [{ rule: { param: 'thresh', eq: -40 }, hint: 'First, THRESH needs to read −40 dB: drag the THRESH slider to −40 dB.' }],
+      keep: [{ rule: { param: 'thresh', eq: -40 }, hint: 'First, drag the THRESH slider to −40 dB.' }],
       requires: [NEEDS.click, NEEDS.tempo120, NEEDS.ratio4, NEEDS.release120, NEEDS.makeup0],
       tapTargets: ['lane:thresh', 'key:env', 'chip:attack'],
       anchor: ['key:env', 'glass:gr', 'glass:out'],
@@ -244,7 +244,7 @@ export const COMPRESSION_WALK: Walk | undefined = {
     // reads 6.8, −31 8.3; at −20 the tone no longer crosses).
     {
       id: 'compression.threshold',
-      doneLine: 'You rode THRESH from −30 dB up to −20 dB.',
+      doneLine: 'You moved THRESH from −30 dB up to −20 dB.',
       done: {
         all: [
           { param: 'attack', eq: 5 },
@@ -267,7 +267,7 @@ export const COMPRESSION_WALK: Walk | undefined = {
     // exactly −30. Live GR: ▶ first.
     {
       id: 'compression.ratio',
-      doneLine: 'You stepped RATIO from 2:1 GENTLE to 20:1 ALMOST A WALL.',
+      doneLine: 'You tried RATIO from 2:1 GENTLE up to 20:1 ALMOST A WALL.',
       done: {
         all: [
           { param: 'thresh', near: -30, tol: 0.5 },

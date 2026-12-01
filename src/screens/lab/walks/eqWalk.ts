@@ -73,9 +73,9 @@ const HIGH_PASS = 5;
  *             caption under DESIGNED RESPONSE in LAB NOTES, under the card.)
  */
 const NEEDS = {
-  bell: { rule: { param: 'type', eq: PEAK }, restore: 'To see the bell, tap TYPE and pick PEAK (BELL).', tap: ['key:type', 'chip:type'] },
-  boost: { rule: { param: 'gain', min: 6 }, restore: 'This step describes a boost: tap GAIN and pick +6 dB or +12 dB (decibels).', tap: ['key:gain', 'chip:gain'] },
-  freq1k: { rule: { param: 'freq', near: 1000 }, restore: 'Drag the slider until the FREQ (FREQUENCY) readout says 1.0k (k = 1,000 hertz), the spot this step describes.', tap: ['lane:freq'] },
+  bell: { rule: { param: 'type', eq: PEAK }, restore: 'Tap TYPE and pick PEAK (BELL).', tap: ['key:type', 'chip:type'] },
+  boost: { rule: { param: 'gain', min: 6 }, restore: 'Tap GAIN and pick +6 dB or +12 dB (decibels).', tap: ['key:gain', 'chip:gain'] },
+  freq1k: { rule: { param: 'freq', near: 1000 }, restore: 'Drag the slider until the FREQ (FREQUENCY) readout says 1.0k (k = 1,000 hertz).', tap: ['lane:freq'] },
 } satisfies Record<string, Requirement>;
 
 /**
@@ -87,13 +87,13 @@ const NEEDS = {
  * The same rules stay as `requires`, so the NOTICE on its listening card asks
  * for them back after a stray change.
  */
-const KEEP_BELL = { rule: { param: 'type', eq: PEAK }, hint: 'First, TYPE needs to read PEAK (BELL): tap TYPE and pick PEAK (BELL).' };
-const KEEP_BOOST = { rule: { param: 'gain', min: 6 }, hint: 'First, GAIN needs a boost: tap GAIN and pick +6 dB or +12 dB (decibels).' };
+const KEEP_BELL = { rule: { param: 'type', eq: PEAK }, hint: 'First, tap TYPE and pick PEAK (BELL).' };
+const KEEP_BOOST = { rule: { param: 'gain', min: 6 }, hint: 'First, tap GAIN and pick +6 dB or +12 dB (decibels).' };
 
 /** GAIN opens a row of settings only on a bell or a shelf: a pass filter locks it. */
 const GAIN_OPENS: Requirement = {
   rule: { param: 'type', min: PEAK, max: HIGH_SHELF },
-  restore: 'A pass filter has no gain, so GAIN reads LOCKED. Tap TYPE and pick PEAK (BELL), LOW SHELF or HIGH SHELF to use it.',
+  restore: 'HIGH-PASS and LOW-PASS have no gain, so GAIN reads LOCKED. Tap TYPE and pick PEAK (BELL), LOW SHELF or HIGH SHELF to use it.',
   tap: ['key:type', 'chip:type'],
 };
 
@@ -104,8 +104,8 @@ export const EQ_WALK: Walk | undefined = {
   intro: EQUALIZER_SCREEN_GUIDES.explore.intro,
   // The opening card (rulebook 2): calm, no controls named.
   walkIntro: {
-    learn: 'How an equalizer lifts or cuts one part of a sound, and how wide that change reaches.',
-    next: 'You’ll shape the tone yourself and see each change as it happens.',
+    learn: 'How an equalizer turns one part of a sound up or down, and how wide that change is.',
+    next: 'You’ll try it yourself and see each change as it happens.',
   },
   // The end card's "run this guide again" line: the big button, then the header ⓘ.
   freeTapTargets: ['guideMe', 'info'],
@@ -122,10 +122,10 @@ export const EQ_WALK: Walk | undefined = {
   tour: [
     ...tourWith({
       display: {
-        line: 'The display: a test wave of three tones enters at IN, passes the green EQ (EQUALIZER) stage and leaves at OUT. A tone the band lifts grows on the OUT side; a tone it cuts shrinks.',
+        line: 'The display: a test wave of three tones enters at IN, passes the green EQ (EQUALIZER) stage and leaves at OUT. A tone turned up (a boost) gets taller at OUT. A tone turned down (a cut) gets shorter.',
         introduces: ['display'],
         // A model: the same test wave whatever SOURCE plays, and the line is
-        // true at every setting (at 0 dB nothing is lifted or cut).
+        // true at every setting (at 0 dB nothing is turned up or down).
         requires: [],
       },
     }).slice(0, 1),
@@ -133,12 +133,12 @@ export const EQ_WALK: Walk | undefined = {
       id: 'curve',
       anchor: 'glass:curve',
       title: 'THE EQ CURVE',
-      line: 'Under the wave, the EQ CURVE runs from 20 Hz (hertz) on the left to 20 kHz on the right (k = 1,000 hertz). Its line is the band; its dots are the three tones, rising for a lift and sinking for a cut.',
+      line: 'The EQ CURVE runs from 20 Hz (hertz) at the left to 20 kHz (k = 1,000 hertz) at the right. Its line shows how much each tone is turned up or down. Its dots are the three test tones.',
       requires: [],
     },
     ...tourWith({
       readouts: {
-        line: 'The readouts show TYPE, FREQ (FREQUENCY), GAIN and Q (quality factor, the band’s width): shape, where, how much, how wide. Long-press one for its lesson.',
+        line: 'The readouts show TYPE, FREQ (FREQUENCY), GAIN and Q (quality factor, the band’s width). They give the band’s shape, where it sits, how much and how wide. Long-press one for its lesson.',
         introduces: ['bezel:type', 'bezel:freq', 'bezel:gain', 'bezel:q'],
         // About the readouts, true whatever the settings: assumes nothing.
         requires: [],
@@ -150,7 +150,7 @@ export const EQ_WALK: Walk | undefined = {
       id: 'freq',
       anchor: ['lane:freq', 'key:freq', 'bezel:freq', 'glass:curve'],
       title: 'FREQ',
-      line: 'FREQ sets where the band works. Drag the slider (or tap − / +) from 100 Hz to 8 kHz, and watch the band slide along the EQ CURVE.',
+      line: 'FREQ sets where the band sits. The band is the group of tones the EQ changes. Drag the slider (or tap − or +) from 100 Hz to 8 kHz. Watch the band move along the EQ CURVE.',
       introduces: ['lane:freq', 'key:freq'],
       tapTargets: ['lane:freq'],
       requires: [],
@@ -159,7 +159,7 @@ export const EQ_WALK: Walk | undefined = {
       'type',
       'key:type',
       'TYPE',
-      'Tap TYPE. A row of settings opens: pick PEAK (BELL), LOW SHELF, HIGH SHELF, HIGH-PASS or LOW-PASS. That sets the band’s shape, so you see the line on the EQ CURVE change form.',
+      'Tap TYPE. A row of settings opens. Pick PEAK (BELL), LOW SHELF, HIGH SHELF, HIGH-PASS or LOW-PASS. That sets the band’s shape. Watch the line on the EQ CURVE change shape.',
       ['bezel:type', 'glass:curve'],
       ['key:type'],
       [],
@@ -168,7 +168,7 @@ export const EQ_WALK: Walk | undefined = {
       'gain',
       'key:gain',
       'GAIN',
-      'Tap GAIN. A row of settings opens: pick -12 dB, -6 dB, 0 dB, +6 dB or +12 dB (decibels). That sets how far the band lifts or cuts, so you see the EQ CURVE rise or dip.',
+      'Tap GAIN. A row of settings opens. Pick -12 dB, -6 dB, 0 dB, +6 dB or +12 dB (decibels). A plus value turns the band up, and a minus value turns it down. Watch the EQ CURVE rise or dip.',
       ['bezel:gain', 'glass:curve'],
       ['key:gain'],
       [GAIN_OPENS],
@@ -177,7 +177,7 @@ export const EQ_WALK: Walk | undefined = {
       'q',
       'key:q',
       'Q',
-      'Tap Q. A row of settings opens: pick 0.7 WIDE, 1.4, 4 or 8 NARROW. That sets how wide the band reaches, so you see the bell on the EQ CURVE spread out or turn thin.',
+      'Tap Q. A row of settings opens. Pick 0.7 WIDE, 1.4, 4 or 8 NARROW. That sets how wide the band is. Watch the bell on the EQ CURVE get wider or thinner.',
       ['bezel:q', 'glass:curve'],
       ['key:q'],
       [NEEDS.bell],
@@ -186,12 +186,12 @@ export const EQ_WALK: Walk | undefined = {
       'src',
       'key:src',
       'SOURCE',
-      'Tap SOURCE. A row of settings opens: pick PINK NOISE, SINE 440 Hz or WHITE NOISE. That is what you hear; the display keeps drawing its own three-tone test wave.',
+      'Tap SOURCE. A row of settings opens. Pick PINK NOISE, SINE 440 Hz or WHITE NOISE. That is what you hear. The display keeps drawing its own three-tone test wave.',
       ['glass:in'],
       ['key:src'],
       [],
     ),
-    controlCard('play', 'play', 'PLAY', 'Tap the play button at the top to play the source through the EQ; tap it again to stop it. The display moves either way, sound on or off.', ['glass:in', 'glass:out'], ['play'], []),
+    controlCard('play', 'play', 'PLAY', 'Tap the play button at the top to play the sound through the EQ, and tap it again to stop it. The display moves either way, sound on or off.', ['glass:in', 'glass:out'], ['play'], []),
   ],
   // The lab's five GUIDED STEPS (content.ts eq), wired by position.
   steps: stepsWith('eq', [
@@ -201,7 +201,7 @@ export const EQ_WALK: Walk | undefined = {
     // a keep (asked only while off, its key pulsing) inside the done rule.
     {
       id: 'eq.narrow',
-      doneLine: 'You set Q to 8 NARROW: a thin bell.',
+      doneLine: 'You set Q to 8 NARROW, for a thin bell.',
       done: { all: [KEEP_BELL.rule, { param: 'q', eq: 8 }] },
       keep: [KEEP_BELL],
       requires: [NEEDS.boost, NEEDS.freq1k],
@@ -213,7 +213,7 @@ export const EQ_WALK: Walk | undefined = {
     },
     // 2 · "Tap SOURCE and pick PINK NOISE … Then tap the play button at the top, and tap Q to
     // switch between 8 NARROW and 0.7 WIDE." A listening step (NEXT). Q leaves 8 NARROW for 0.7 WIDE while
-    // PINK NOISE plays. "A thin ring … a broad change in tone" is a boosted
+    // PINK NOISE plays. "A thin ringing tone … a broad change in the sound" is a boosted
     // bell (KEEP_BELL, KEEP_BOOST). ▶ is in the done rule, so on the web (▶
     // grayed) the card says why and shows NEXT.
     {
@@ -227,12 +227,12 @@ export const EQ_WALK: Walk | undefined = {
       anchor: ['key:src', 'play', 'key:q', 'bezel:q', 'glass:curve'],
       noticeAnchor: ['glass:curve', 'bezel:q'],
     },
-    // 3 · "Keep it playing and sweep FREQ from bottom to top." The ends a hair
+    // 3 · "Keep it playing and drag the FREQ slider from the bottom to the top." The ends a hair
     // inside ±4 % (104 Hz, 7,700 Hz); hold − / + lands on 100 Hz / 8,000 Hz.
     // Judged on release, the bottom first.
     {
       id: 'eq.sweep',
-      doneLine: 'You swept FREQ from 100 Hz to 8 kHz.',
+      doneLine: 'You moved FREQ from 100 Hz to 8 kHz.',
       done: { all: [{ state: 'playing' }, KEEP_BELL.rule, KEEP_BOOST.rule, { seq: [{ param: 'freq', max: 104, show: 100 }, { param: 'freq', min: 7700, show: 8000 }] }] },
       keep: [KEEP_BELL, KEEP_BOOST],
       requires: [NEEDS.bell, NEEDS.boost],
@@ -240,8 +240,8 @@ export const EQ_WALK: Walk | undefined = {
       anchor: ['lane:freq', 'bezel:freq', 'glass:curve'],
       noticeAnchor: ['glass:dot150', 'glass:dot1k', 'glass:dot6k'],
     },
-    // 4 · "Tap GAIN and pick +6 dB, then -6 dB, at one FREQ." GAIN opens at +6 dB,
-    // so the sequence starts there and ends on -6 dB. "The bell flips" needs PEAK.
+    // 4 · "Tap GAIN and pick +6 dB, then -6 dB. Leave FREQ where it is." GAIN opens at +6 dB,
+    // so the sequence starts there and ends on -6 dB. "The bell turns from a bump up into a dip" needs PEAK.
     {
       id: 'eq.boostcut',
       doneLine: 'You compared GAIN at +6 dB and -6 dB.',
@@ -256,7 +256,7 @@ export const EQ_WALK: Walk | undefined = {
     // high-pass itself (ignoredBy), so its own task is all it needs.
     {
       id: 'eq.highpass',
-      doneLine: 'You picked HIGH-PASS: GAIN and Q are locked.',
+      doneLine: 'You picked HIGH-PASS. GAIN and Q are now locked.',
       done: { param: 'type', eq: HIGH_PASS },
       requires: [],
       tapTargets: ['key:type', 'chip:type'],

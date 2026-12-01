@@ -390,18 +390,18 @@ describe('5. the text is always true for what is on screen', () => {
     assert.deepEqual(step('distortion.parallel').keep!.map((k) => k.rule), [{ param: 'type', eq: 0 }, { param: 'drive', near: 24 }]);
   });
   it('step 1 on SOFT and step 5 at +30 dB on TUBE: the keep lines lead; all right, the DO alone (rule 31: never "set TYPE to HARD" while it is HARD)', () => {
-    assert.deepEqual(RQ.stepDoNow(step('distortion.gain'), { ...START, type: 1 }).lead, ['First, TYPE needs to read HARD (FLAT TOPS): tap TYPE and pick HARD (FLAT TOPS).']);
+    assert.deepEqual(RQ.stepDoNow(step('distortion.gain'), { ...START, type: 1 }).lead, ['First, tap TYPE and pick HARD (FLAT TOPS).']);
     assert.deepEqual(RQ.stepDoNow(step('distortion.gain'), START).lead, []);
     assert.doesNotMatch(step('distortion.gain').do, /TYPE|HARD/);
     assert.deepEqual(RQ.stepDoNow(step('distortion.parallel'), { ...START, type: 2, drive: 30 }).lead, [
-      'First, TYPE needs to read HARD (FLAT TOPS): tap TYPE and pick HARD (FLAT TOPS).',
-      'Then DRIVE needs to read +24 dB: drag the DRIVE slider to +24 dB.',
+      'First, tap TYPE and pick HARD (FLAT TOPS).',
+      'Then drag the DRIVE slider to +24 dB.',
     ]);
     assert.deepEqual(RQ.stepDoNow(step('distortion.parallel'), START).lead, []);
     for (const id of ['distortion.aliasing', 'distortion.parallel']) assert.doesNotMatch(step(id).do, /\bKeep\b|HARD|DRIVE/, id);
   });
   it('step 3’s NOTICE says what is on screen when it shows (HARD, the task’s last pick) and what TUBE did (rule 15)', () => {
-    assert.match(step('distortion.lopsided').notice, /^On TUBE the top flattened lower than the bottom, which edged just past the 0 dBFS line\. On HARD, top and bottom are cut flat alike\.$/);
+    assert.match(step('distortion.lopsided').notice, /^On TUBE the top went flat below the line\. The bottom reached just past the 0 dBFS line\. On HARD, the top and bottom are cut flat the same way\.$/);
     const last = (step('distortion.lopsided').done as { all: Rule[] }).all.find((r) => 'seq' in r) as { seq: Rule[] };
     assert.deepEqual(last.seq[last.seq.length - 1], { param: 'type', eq: 0 });
   });
@@ -420,14 +420,14 @@ describe('5. the text is always true for what is on screen', () => {
   it('step 2 with TYPE on SOFT and MIX on 50%: "First, …" leads with MIX, then the TYPE keep; all right, the DO alone', () => {
     const s2 = step('distortion.clip');
     assert.deepEqual(RQ.stepDoNow(s2, { ...START, type: 1, mix: 0.5 }).lead, [
-      'First, to see the wave reach the red 0 dBFS (decibels full scale) lines, tap MIX and pick 100%: 50% PARALLEL keeps it smaller.',
-      'Then TYPE needs to read HARD (FLAT TOPS): tap TYPE and pick HARD (FLAT TOPS).',
+      'First, tap MIX and pick 100%. On 50% PARALLEL the wave stays below the red lines.',
+      'Then tap TYPE and pick HARD (FLAT TOPS).',
     ]);
     assert.deepEqual(RQ.stepDoNow(s2, START).lead, []);
   });
   it('step 4 stopped: "First, … tap ▶" leads; playing, the DO alone', () => {
     const s4 = step('distortion.aliasing');
-    assert.deepEqual(RQ.stepDoNow(s4, START).lead, ['First, to hear it, tap the play button at the top to play.']);
+    assert.deepEqual(RQ.stepDoNow(s4, START).lead, ['First, tap the play button at the top to play.']);
     assert.deepEqual(RQ.stepDoNow(s4, { ...START, playing: true }).lead, []);
   });
   it('RATCHET: every step counts only with its requirements met (flow.ts stepRule)', () => {
@@ -553,14 +553,14 @@ describe('7. words: every instruction names what to tap, what opens, what to pic
   it('RATCHET: a tour card that opens a row says so, and lists every chip of its key', () => {
     for (const t of texts().filter((x) => x.tray)) {
       assert.match(t.text, /\bA row of settings opens\b/, `${t.id}: does not say what opens`);
-      assert.match(t.text, /\bpick\b/, `${t.id}: does not say what to pick`);
+      assert.match(t.text, /\b[Pp]ick\b/, `${t.id}: does not say what to pick`);
       assert.ok(quoted(t.text).length > 0, t.id);
     }
     const line = (id: string) => walk.tour.find((c) => c.id === id)!.line;
-    assert.match(line('type'), /pick HARD \(FLAT TOPS\), SOFT \(ROUNDED\) or TUBE \(LOPSIDED\)/);
-    assert.match(line('oversampling'), /pick ON \(CLEAN\) or OFF \(ALIASING\)/);
-    assert.match(line('mix'), /pick 100% or 50% PARALLEL/);
-    assert.match(line('src'), /pick SINE 220 Hz \(hertz\), SINE 5 kHz or PINK NOISE/);
+    assert.match(line('type'), /Pick HARD \(FLAT TOPS\), SOFT \(ROUNDED\) or TUBE \(LOPSIDED\)/);
+    assert.match(line('oversampling'), /Pick ON \(CLEAN\) or OFF \(ALIASING\)/);
+    assert.match(line('mix'), /Pick 100% or 50% PARALLEL/);
+    assert.match(line('src'), /Pick SINE 220 Hz \(hertz\), SINE 5 kHz or PINK NOISE/);
   });
   it('RATCHET: every option label quoted is drawn on the page, character for character', () => {
     for (const t of texts()) for (const q of quoted(t.text)) assert.ok(LABELS.has(q), `${t.id}: "${q}" is not a label on the page`);
@@ -574,9 +574,9 @@ describe('7. words: every instruction names what to tap, what opens, what to pic
   });
   it('the effect described accurately: clipping flattens the peaks and adds harmonics; OVERSAMPLING is heard, not drawn; MIX blends the clean sound in', () => {
     const line = (id: string) => walk.tour.find((c) => c.id === id)!.line;
-    assert.match(line('display'), /on the OUT side flattens at the red 0 dBFS[^.]*lines, clipping adds harmonics/);
+    assert.match(line('display'), /Where OUT is cut flat at the red 0 dBFS[^.]*lines, that clipping adds harmonics/);
     assert.match(line('oversampling'), /The display does not change/);
-    assert.match(line('mix'), /blends the clean, undriven sound back in/);
+    assert.match(line('mix'), /mixes the clean sound from before DRIVE in with the bent one/);
     // Never "about half" on the MIX card: that holds only at high DRIVE (+12 dB: about 60 %).
     assert.doesNotMatch(line('mix'), /half/);
     // Never "louder" or "more harmonics" for MIX (it acts after the shaper).
@@ -642,6 +642,6 @@ describe('8. the opening card, abbreviations, done lines', () => {
       assert.ok(s.doneLine && s.doneLine.length <= SG.DONE_LINE_MAX, `${s.id}: ${s.doneLine?.length}`);
       assert.match(s.doneLine!, /^You /, s.id);
     }
-    assert.equal(step('distortion.clip').doneLine, 'You raised DRIVE to +36 dB: the tops are cut flat.');
+    assert.equal(step('distortion.clip').doneLine, 'You turned DRIVE up to +36 dB. The tops are cut flat.');
   });
 });

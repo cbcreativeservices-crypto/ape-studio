@@ -70,37 +70,37 @@ import { stepsWith } from './stepsWith';
 const NEEDS = {
   panCenter: {
     rule: { param: 'pan', eq: 0 },
-    restore: 'Tap PAN and pick CENTER: at L (left) or R (right) one channel is muted, and its trace on the OUT side stays flat.',
+    restore: 'Tap PAN and pick CENTER. At L (left) or R (right) one side is turned off, and its line on the OUT side stays flat.',
     tap: ['key:pan', 'chip:pan'],
   },
   monoOff: {
     rule: { param: 'monocheck', eq: 0 },
-    restore: 'MONO CHECK ON draws both traces as one line: tap MONO CHECK and pick OFF.',
+    restore: 'Tap MONO CHECK and pick OFF. ON draws both lines as one.',
     tap: ['key:monocheck', 'chip:monocheck'],
   },
   widthUp: {
     rule: { param: 'width', min: 5 },
-    restore: 'At WIDTH 0% the two traces are already one line: drag the WIDTH slider above 0%.',
+    restore: 'Drag the WIDTH slider above 0%. At 0% the two lines are already one.',
     tap: ['lane:width'],
   },
   bassMonoOff: {
     rule: { param: 'monocheck', eq: 0 },
-    restore: 'BASS is LOCKED while MONO CHECK is ON, since no SIDE is left: tap MONO CHECK and pick OFF.',
+    restore: 'Tap MONO CHECK and pick OFF. BASS is LOCKED while MONO CHECK is ON, since no SIDE is left.',
     tap: ['key:monocheck', 'chip:monocheck'],
   },
   bassWidthUp: {
     rule: { param: 'width', min: 5 },
-    restore: 'BASS is LOCKED at WIDTH 0%, since no SIDE is left: drag the WIDTH slider above 0%.',
+    restore: 'Drag the WIDTH slider above 0%. BASS is LOCKED at WIDTH 0%, since no SIDE is left.',
     tap: ['lane:width'],
   },
   bassOff: {
     rule: { param: 'bass', eq: 0 },
-    restore: 'With BASS on 120 Hz (hertz) the note under IN names the tone instead: tap BASS and pick OFF.',
+    restore: 'Tap BASS and pick OFF. With BASS on 120 Hz (hertz) the note under IN names the tone instead.',
     tap: ['key:bass', 'chip:bass'],
   },
   stereoSrc: {
     rule: { param: 'monoSource', eq: false },
-    restore: 'PINK NOISE · MONO has no SIDE, so WIDTH has nothing to widen: tap SOURCE and pick PINK NOISE · STEREO.',
+    restore: 'Tap SOURCE and pick PINK NOISE · STEREO. PINK NOISE · MONO has no SIDE, so WIDTH has nothing to widen.',
     tap: ['key:src', 'chip:src'],
   },
 } satisfies Record<string, Requirement>;
@@ -112,7 +112,7 @@ export const STEREO_WALK: Walk | undefined = {
   intro: STEREO_SCREEN_GUIDES.explore.intro,
   // The opening card (rulebook 2): calm, no controls or screen parts named.
   walkIntro: {
-    learn: 'How a stereo sound splits into what both sides share and what differs.',
+    learn: 'How a stereo sound splits into the part both sides share and the part that differs.',
     next: 'You’ll set the width yourself and see each change as it happens.',
   },
   // The end card's "run this guide again" line: the big button, then the header ⓘ.
@@ -122,13 +122,13 @@ export const STEREO_WALK: Walk | undefined = {
   abbreviations: { 'M/S': 'MID/SIDE', L: 'left', R: 'right', Hz: 'hertz' },
   tour: tourWith({
     display: {
-      line: 'The display: a test tone enters at IN, passes the green M/S (MID/SIDE) WIDTH stage and leaves at OUT. One trace per channel: amber is L (left), blue is R (right).',
+      line: 'On the display, a test tone enters at IN, passes the green M/S (MID/SIDE) WIDTH stage and leaves at OUT. Each side gets its own line. Amber is L (left) and blue is R (right).',
       introduces: ['display'],
       // True for every source and setting: the legend and both traces are always drawn.
       requires: [],
     },
     readouts: {
-      line: 'The readouts show WIDTH, PAN, BASS and MONO CHECK, the four settings that shape the stereo picture. Long-press one for its lesson.',
+      line: 'The readouts show WIDTH, PAN, BASS and MONO CHECK. These four settings change how the sound spreads between left and right. Long-press one for its lesson.',
       introduces: ['bezel:width', 'bezel:pan', 'bezel:bass', 'bezel:monocheck'],
       requires: [],
     },
@@ -139,7 +139,7 @@ export const STEREO_WALK: Walk | undefined = {
       id: 'width',
       anchor: ['lane:width', 'key:width', 'bezel:width', 'glass:out'],
       title: 'WIDTH',
-      line: 'WIDTH turns the SIDE (what differs between L and R) up or down against the MID (what they share). Drag the slider (or tap − / +) from 0% to 200%: the traces on the OUT side merge or pull apart.',
+      line: 'WIDTH turns the SIDE (what differs between L and R) up or down. The MID (what they share) stays the same. Drag the slider, or tap − or +, from 0% to 200%. At OUT, the two lines join or pull apart.',
       introduces: ['lane:width', 'key:width'],
       tapTargets: ['lane:width'],
       requires: [NEEDS.panCenter, NEEDS.monoOff, NEEDS.stereoSrc],
@@ -148,7 +148,7 @@ export const STEREO_WALK: Walk | undefined = {
       'pan',
       'key:pan',
       'PAN',
-      'Tap PAN. A row of settings opens: pick L, CENTER or R. L mutes the right channel and R the left, so you see one trace on the OUT side go flat while the other grows.',
+      'Tap PAN. A row of settings opens. Pick L, CENTER or R. L turns off the right side and R turns off the left. So you see one line on the OUT side go flat while the other grows.',
       ['bezel:pan', 'glass:out'],
       ['key:pan'],
       [NEEDS.monoOff],
@@ -157,7 +157,7 @@ export const STEREO_WALK: Walk | undefined = {
       'bass',
       'key:bass',
       'BASS',
-      'Tap BASS. A row of settings opens: pick OFF or 120 Hz (hertz). 120 Hz makes the lows below it mono. The drawn tone is 440 Hz, so at 120 Hz the note under IN reads TONE 440 Hz: NO CHANGE.',
+      'Tap BASS. A row of settings opens. Pick OFF or 120 Hz (hertz). 120 Hz makes the deep sounds below it the same on both sides (mono). The note under IN then reads TONE 440 Hz: NO CHANGE.',
       ['bezel:bass', 'glass:note'],
       ['key:bass'],
       [NEEDS.bassMonoOff, NEEDS.bassWidthUp],
@@ -166,7 +166,7 @@ export const STEREO_WALK: Walk | undefined = {
       'monocheck',
       'key:monocheck',
       'MONO CHECK',
-      'Tap MONO CHECK. A row of settings opens: pick OFF or ON. ON adds L and R into one, the way a phone speaker hears the mix, so the two traces on the OUT side glide onto one line.',
+      'Tap MONO CHECK. A row of settings opens. Pick OFF or ON. ON adds L and R into one, the way a single phone speaker plays them. At OUT, the two lines become one.',
       ['bezel:monocheck', 'glass:out'],
       ['key:monocheck'],
       [NEEDS.widthUp, NEEDS.stereoSrc],
@@ -175,12 +175,12 @@ export const STEREO_WALK: Walk | undefined = {
       'src',
       'key:src',
       'SOURCE',
-      'Tap SOURCE. A row of settings opens: pick PINK NOISE · STEREO, SINE 440 Hz · STEREO or PINK NOISE · MONO. Under IN, a stereo source reads STEREO TEST TONE · L ≠ R; MONO reads SAME TONE IN L AND R.',
+      'Tap SOURCE. A row of settings opens. Pick PINK NOISE · STEREO, SINE 440 Hz · STEREO or PINK NOISE · MONO. Under IN, a stereo source reads STEREO TEST TONE · L ≠ R. MONO reads SAME TONE IN L AND R.',
       ['glass:in', 'glass:note'],
       ['key:src'],
       [NEEDS.bassOff],
     ),
-    controlCard('play', 'play', 'PLAY', 'Tap the play button at the top to play the source through the stereo stage; tap it again to stop it. The display moves either way, sound on or off.', ['glass:in', 'glass:out'], ['play'], []),
+    controlCard('play', 'play', 'PLAY', 'Tap the play button at the top to hear the source through the stereo stage, and tap it again to stop. The display moves whether the sound is on or off.', ['glass:in', 'glass:out'], ['play'], []),
   ]),
   // The lab's six GUIDED STEPS (content.ts), wired by position.
   steps: stepsWith('stereo', [
@@ -217,9 +217,9 @@ export const STEREO_WALK: Walk | undefined = {
     {
       id: 'stereo.fold',
       doneLine: 'You turned MONO CHECK on at WIDTH 200%.',
-      given: 'WIDTH is already at 200%: see its readout.',
+      given: 'WIDTH is already at 200%, as its readout shows.',
       done: { all: [{ param: 'width', min: 198, show: 200 }, { param: 'monocheck', eq: 1 }] },
-      keep: [{ rule: { param: 'width', min: 198, show: 200 }, hint: 'First, WIDTH needs to read 200%: drag the WIDTH slider all the way up.' }],
+      keep: [{ rule: { param: 'width', min: 198, show: 200 }, hint: 'First, drag the WIDTH slider all the way up, to 200%.' }],
       requires: [NEEDS.stereoSrc],
       tapTargets: ['lane:width', 'key:monocheck', 'chip:monocheck'],
       // WIDTH lights (with its pulse) only while its keep hint shows.

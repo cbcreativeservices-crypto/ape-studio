@@ -417,7 +417,8 @@ describe('checker fixes · words that stay true at the new defaults', () => {
     assert.match((DG.explore as unknown as { tryThis: string[] }).tryThis[2], /^Slide TIME to 250 ms, FDBK to 75% and MIX to 100% WET, then turn PING-PONG on in COLOR: .*in headphones the echoes bounce left, right, left\./);
     // Same values, owner 2026-11-29 wording (tap what, pick what).
     assert.match(lesson('delay', 'reverb'), /\{ do: "Drag the TIME slider to 250 ms\. Tap FDBK and pick 75%, then tap MIX and pick 100% WET\. Then tap COLOR and pick ON \(L↔︎R\) under PING-PONG\."/);
-    assert.match(lesson('delay', 'reverb'), /100% WET takes out the centered dry click, and at 250 ms every echo that lands at the same moment is on the same side, so the bounce is easy to hear\./);
+    // Age-13 English (rule 34, owner 2026-11-30): the same claim in plain words.
+    assert.match(lesson('delay', 'reverb'), /100% WET takes out the original click in the middle\. At 250 ms, echoes that arrive together are on the same side, so the bounce is easy to hear\./);
   });
   it('the Phaser in-notes wrong-answer hint sets STATIC before the count', () => {
     assert.match(PHASER, /wrongHint: 'Set the sweep to STATIC, then tap through STAGES and count the dips in the curve\.'/);

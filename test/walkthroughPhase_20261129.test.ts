@@ -218,15 +218,15 @@ describe('2. content', () => {
   it('the lab’s words as approved (coordinator 2026-11-30): every NOTICE points at what is visible while the card is up, or is heard (NEEDS SOUND)', () => {
     const s = LAB_LESSONS.phase.steps ?? [];
     assert.equal(s[0].do, 'Tap SOURCE and pick SINE 440 Hz from its row of settings. Then tap the play button at the top to play it.');
-    assert.equal(s[0].notice, 'On the OUT side the amber L and the blue R draw as one line: the two channels match exactly.');
+    assert.equal(s[0].notice, 'On the OUT side the amber L and the blue R draw as one line. The two sides match exactly.');
     assert.equal(s[1].notice, 'OUT goes flat and reads SILENCE: THE TWO SIDES ERASED EACH OTHER. In MONO you hear nothing at all.');
-    assert.equal(s[1].why, 'Multiplying by −1 makes each value in R the mirror of the matching value in L, so L + R is zero at every moment.');
-    assert.equal(s[2].notice, 'The trace on the OUT side shrinks to a nearly flat line, and the tone nearly vanishes.');
-    assert.equal(s[3].notice, 'The trace on the OUT side grows back to nearly full height, and the tone is back.');
+    assert.equal(s[1].why, 'The flip makes R the exact opposite of L at every moment. Where L goes up, R goes down. Added together, they cancel out to zero.');
+    assert.equal(s[2].notice, 'The line on the OUT side shrinks until it is nearly flat, and the tone nearly disappears.');
+    assert.equal(s[3].notice, 'The line on the OUT side grows back to nearly full height, and the tone returns.');
     assert.equal(s[4].do, 'Keep MONO (L+R) and DELAY R at 1.1 ms. Tap SOURCE and pick PINK NOISE, then tap FLIP R and switch it back and forth.');
-    assert.equal(s[4].notice, 'The noise sounds hollow and combed either way: the notches move but stay. The display draws only the 440 Hz part of the noise, so it can’t show the comb.');
+    assert.equal(s[4].notice, 'Either way the noise sounds hollow (combed). The missing pitches move, but they stay missing. The display draws only the 440 Hz part of the noise, so it can’t show the comb.');
     assert.equal(s[5].do, 'Set FLIP R to NORMAL and double-tap the DELAY R slider to return to 0 ms.');
-    assert.equal(s[5].notice, 'The comb clears and the noise sounds full again. On the OUT side the trace is back to full height.');
+    assert.equal(s[5].notice, 'The hollow sound goes away and the noise sounds full again. On the OUT side the line is back to full height.');
     // RATCHET (addendum): no NOTICE or DO points at a LAB NOTES part, which sits under the card.
     for (const x of s) for (const t of [x.do, x.notice]) assert.doesNotMatch(t, /LAB NOTES|DESIGNED RESPONSE|CORRELATION|\bscope\b/, t);
     // "lane" is not a word on screen: the slider is.
@@ -480,7 +480,7 @@ describe('6. the text is always true for what is on screen', () => {
       assert.equal(RQ.viewRestore({ kind: 'tour', at: 3, card: card(id), first: false }, START), null);
       const r = RQ.viewRestore({ kind: 'tour', at: 3, card: card(id), first: false }, { ...START, listen: 1 });
       assert.ok(r, id);
-      assert.deepEqual(r.lines, ['To see L (left) and R (right) apart on the OUT side, tap LISTEN and pick STEREO: MONO (L+R) draws their sum as one line.']);
+      assert.deepEqual(r.lines, ['Tap LISTEN and pick STEREO. MONO (L+R) draws L (left) and R (right) added together, as one line.']);
       assert.deepEqual(r.tap, ['key:listen', 'chip:listen']);
     }
     for (const id of ['display', 'readouts', 'listen', 'src', 'play']) assert.equal(RQ.viewRestore({ kind: 'tour', at: 1, card: card(id), first: false }, { ...START, listen: 1, flipr: 1, delayr: 4.4, source: 'pink' }), null, id);
@@ -488,28 +488,28 @@ describe('6. the text is always true for what is on screen', () => {
   it('step 1 after a tour that moved things: the "First, …" lines lead, in order; from the start, the DO alone', () => {
     assert.deepEqual(RQ.stepDoNow(step('phase.play'), START).lead, []);
     assert.deepEqual(RQ.stepDoNow(step('phase.play'), { ...START, flipr: 1, delayr: 2.3 }).lead, [
-      'First, FLIP R needs to read NORMAL: tap FLIP R and pick NORMAL.',
-      'Then DELAY R needs to read 0 ms: double-tap the DELAY R slider.',
+      'First, tap FLIP R and pick NORMAL.',
+      'Then double-tap the DELAY R slider to set 0 ms.',
     ]);
   });
   it('step 3 with LISTEN on STEREO, step 3 on PINK NOISE, step 5 on SINE: the right line leads', () => {
-    assert.deepEqual(RQ.stepDoNow(step('phase.delay'), { ...START, flipr: 1 }).lead, ['First, LISTEN needs to read MONO (L+R): tap LISTEN and pick MONO (L+R).']);
-    assert.deepEqual(RQ.stepDoNow(step('phase.delay'), { ...START, listen: 1, source: 'pink' }).lead, ['First, this step is about the tone: tap SOURCE and pick SINE 440 Hz (hertz).']);
+    assert.deepEqual(RQ.stepDoNow(step('phase.delay'), { ...START, flipr: 1 }).lead, ['First, tap LISTEN and pick MONO (L+R).']);
+    assert.deepEqual(RQ.stepDoNow(step('phase.delay'), { ...START, listen: 1, source: 'pink' }).lead, ['First, tap SOURCE and pick SINE 440 Hz (hertz).']);
     assert.deepEqual(RQ.stepDoNow(step('phase.noise'), { ...START, listen: 1, delayr: 1.1, flipr: 1 }).lead, [], 'PINK NOISE is the task itself, not a precondition');
-    assert.deepEqual(RQ.stepDoNow(step('phase.undo'), { ...START, listen: 1, delayr: 1.1, source: 'pink' }).lead, ['First, SOURCE needs to read SINE 440 Hz: tap SOURCE and pick SINE 440 Hz.']);
+    assert.deepEqual(RQ.stepDoNow(step('phase.undo'), { ...START, listen: 1, delayr: 1.1, source: 'pink' }).lead, ['First, tap SOURCE and pick SINE 440 Hz.']);
   });
   it('step 5’s NOTICE on its NEEDS SOUND card: switching LISTEN to STEREO or the source to SINE swaps it for its restore', () => {
     const v = { kind: 'listen' as const, at: 0, step: step('phase.noise'), n: 5, done: true };
     const base = { ...START, source: 'pink', listen: 1, delayr: 1.1, flipr: 1 };
     assert.equal(RQ.viewRestore(v, base), null);
-    assert.deepEqual(RQ.viewRestore(v, { ...base, listen: 0 })!.lines, ['To hear the comb, L (left) and R (right) must be added: tap LISTEN and pick MONO (L+R).']);
-    assert.deepEqual(RQ.viewRestore(v, { ...base, source: 'sine' })!.lines, ['This step is about the noise: tap SOURCE and pick PINK NOISE.']);
+    assert.deepEqual(RQ.viewRestore(v, { ...base, listen: 0 })!.lines, ['Tap LISTEN and pick MONO (L+R). The hollow sound needs L (left) and R (right) added together.']);
+    assert.deepEqual(RQ.viewRestore(v, { ...base, source: 'sine' })!.lines, ['Tap SOURCE and pick PINK NOISE.']);
     // Step 6's task (FLIP R NORMAL, 0 ms) never flips it either.
     assert.equal(RQ.viewRestore(v, { ...base, flipr: 0, delayr: 0 }), null);
     // Step 6's own NOTICE, heard too, keeps the same two requirements.
     const v6 = { kind: 'listen' as const, at: 0, step: step('phase.clear'), n: 6, done: true };
     assert.equal(RQ.viewRestore(v6, { ...base, flipr: 0, delayr: 0 }), null);
-    assert.deepEqual(RQ.viewRestore(v6, { ...base, flipr: 0, delayr: 0, listen: 0 })!.lines, ['To hear the comb, L (left) and R (right) must be added: tap LISTEN and pick MONO (L+R).']);
+    assert.deepEqual(RQ.viewRestore(v6, { ...base, flipr: 0, delayr: 0, listen: 0 })!.lines, ['Tap LISTEN and pick MONO (L+R). The hollow sound needs L (left) and R (right) added together.']);
   });
   it('RATCHET: every step counts only with its requirements met (flow.ts stepRule)', () => {
     for (const s of walk.steps) {
@@ -642,12 +642,12 @@ describe('8. words: every instruction names what to tap, what opens, what to pic
   it('RATCHET: a tour card that opens a row says so, says what to pick, and names every chip', () => {
     for (const t of texts().filter((x) => x.tray)) {
       assert.match(t.text, /\bA row of settings opens\b/, `${t.id}: does not say what opens`);
-      assert.match(t.text, /\bpick\b/, `${t.id}: does not say what to pick`);
+      assert.match(t.text, /\b[Pp]ick\b/, `${t.id}: does not say what to pick`);
       assert.ok(quoted(t.text).length > 0, t.id);
     }
-    assert.match(walk.tour.find((c) => c.id === 'flipr')!.line, /pick NORMAL or FLIPPED Ø \(Ø means flipped upside down\)/);
-    assert.match(walk.tour.find((c) => c.id === 'listen')!.line, /pick STEREO or MONO \(L\+R\)/);
-    assert.match(walk.tour.find((c) => c.id === 'src')!.line, /pick SINE 440 Hz \(hertz\) or PINK NOISE/);
+    assert.match(walk.tour.find((c) => c.id === 'flipr')!.line, /Pick NORMAL or FLIPPED Ø \(Ø means flipped upside down\)/);
+    assert.match(walk.tour.find((c) => c.id === 'listen')!.line, /Pick STEREO or MONO \(L\+R\)/);
+    assert.match(walk.tour.find((c) => c.id === 'src')!.line, /Pick SINE 440 Hz \(hertz\) or PINK NOISE/);
     // The note it points at is the drawing's own words (fxAnim StereoFlow, pinned in section 0).
     assert.match(walk.tour.find((c) => c.id === 'src')!.line, /the 440 Hz part of the noise, PART OF THE NOISE · L = R\.$/);
   });

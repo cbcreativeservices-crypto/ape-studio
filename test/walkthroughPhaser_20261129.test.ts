@@ -471,33 +471,33 @@ describe('5. the text is always true for what is on screen', () => {
     assert.deepEqual((s1.requires ?? []).map((r) => r.rule), [{ state: 'source', eq: 'pink' }, { param: 'stages', eq: 4 }, { param: 'depthsweep', min: 0.5 }]);
     assert.deepEqual(RQ.stepDoNow(s1, START).lead, []);
     assert.deepEqual(RQ.stepDoNow(s1, { ...START, stages: 2, depthsweep: 0, source: 'white' }).lead, [
-      'First, to see the two dips, tap STAGES and pick 4.',
-      'Then, to see the dips sweep, tap SWEEP and, under DEPTH (SWEEP), pick 50% or 100%: STATIC holds them still.',
+      'First, tap STAGES and pick 4.',
+      'Then tap SWEEP and, under DEPTH (SWEEP), pick 50% or 100%.',
     ], 'checked on screen 2026-11-30 (SOURCE is the task, not a precondition)');
   });
   it('step 1’s NOTICE on step 2’s card: STATIC is step 2’s task, so "sweeping" is not judged there; a stray WHITE NOISE still is', () => {
     const v = { kind: 'do', at: 0, step: step('phaser.center'), n: 2, notice: { step: step('phaser.play'), n: 1, done: true } } as Parameters<typeof RQ.viewRestore>[0];
     assert.equal(RQ.viewRestore(v, { ...START, depthsweep: 0, playing: true }), null);
-    assert.deepEqual(RQ.viewRestore(v, { ...START, depthsweep: 0, playing: true, source: 'white' })?.lines, ['To see IN flat, tap SOURCE and pick PINK NOISE.']);
+    assert.deepEqual(RQ.viewRestore(v, { ...START, depthsweep: 0, playing: true, source: 'white' })?.lines, ['Tap SOURCE and pick PINK NOISE.']);
   });
   it('step 3 counts the dips only while they hold still: STATIC leads as "First, …" (checked on screen) and stays judged on step 4’s card', () => {
     const s3 = step('phaser.stages');
-    assert.deepEqual(RQ.stepDoNow(s3, { ...START, depthsweep: 0.5 }).lead, ['First, to count the dips, tap SWEEP and, under DEPTH (SWEEP), pick STATIC so they hold still.']);
+    assert.deepEqual(RQ.stepDoNow(s3, { ...START, depthsweep: 0.5 }).lead, ['First, tap SWEEP and, under DEPTH (SWEEP), pick STATIC.']);
     assert.deepEqual(RQ.stepDoNow(s3, { ...START, depthsweep: 0 }).lead, []);
     assert.ok(!RQ.nextTaskBreaks(s3.requires![0], step('phaser.res')), 'step 4 leaves DEPTH alone');
   });
   it('steps 2–4: each NOTICE says only what OUT shows at the step’s end (content.ts 2026-11-30)', () => {
-    assert.equal(step('phaser.center').notice, 'The two dips slide up OUT together, one on either side of CENTER.');
+    assert.equal(step('phaser.center').notice, 'On the OUT side the two dips move up together, one on each side of CENTER.');
     assert.doesNotMatch(step('phaser.center').notice, /1000 Hz|kHz/, 'the task ends at 2000 Hz');
-    assert.equal(step('phaser.stages').notice, 'OUT shows 1, 2, 3, then 4 dips: one more for every two stages.');
+    assert.equal(step('phaser.stages').notice, 'OUT shows 1, 2, 3, then 4 dips. That is one more dip for every two stages.');
     for (const s of walk.steps) assert.doesNotMatch(s.notice, /DESIGNED RESPONSE|caption/, s.id);
     const n4 = step('phaser.res').notice;
-    assert.match(n4, /a little at 30% and about 5 dB at 60%, and the dips get shallower/);
+    assert.match(n4, /a little at 30% and about 5 dB at 60%\. The dips get shallower/);
     assert.doesNotMatch(n4, /sweep/, 'DEPTH is still STATIC from steps 2–3: nothing sweeps');
   });
-  it('step 5: "one octave up and down; at 100%, two octaves" holds at every CENTER (the corner swings ×/÷ 2^(2·DEPTH)), so it needs nothing', () => {
+  it('step 5: "one octave up and down … At 100% they swing two octaves" holds at every CENTER (the corner swings ×/÷ 2^(2·DEPTH)), so it needs nothing', () => {
     const s5 = step('phaser.sweep');
-    assert.match(s5.notice, /At 50% the dips swing one octave up and down; at 100%, two octaves\./);
+    assert.match(s5.notice, /At 50% the dips swing one octave up and down \(to double and half the frequency\)\. At 100% they swing two octaves\./);
     assert.deepEqual(s5.requires, []);
     for (const fc of [400, 1000, 2000]) {
       const low = (c: number) => response(c, 4, 0.3).dips[0];
@@ -654,13 +654,14 @@ describe('7. words: every instruction names what to tap, what opens, what to pic
   it('RATCHET: a tour card that opens a row says so, and says what to pick', () => {
     for (const t of texts().filter((x) => x.tray)) {
       assert.match(t.text, /\b(A row|Two rows) of settings opens?\b/, `${t.id}: does not say what opens`);
-      assert.match(t.text, /\bpick\b/, `${t.id}: does not say what to pick`);
+      // Age-13 pass (rule 34): "A row of settings opens. Pick …" is its own sentence.
+      assert.match(t.text, /\b[Pp]ick\b/, `${t.id}: does not say what to pick`);
     }
     // Every chip of each key, never a compressed range.
-    assert.match(walk.tour.find((c) => c.id === 'stages')!.line, /pick 2, 4, 6 or 8/);
-    assert.match(walk.tour.find((c) => c.id === 'sweep')!.line, /pick RATE 0\.1, 0\.3, 1 or 3 Hz, and DEPTH \(SWEEP\) STATIC, 50% or 100%/);
-    assert.match(walk.tour.find((c) => c.id === 'res')!.line, /pick 0%, 30% or 60%/);
-    assert.match(walk.tour.find((c) => c.id === 'src')!.line, /pick PINK NOISE or WHITE NOISE/);
+    assert.match(walk.tour.find((c) => c.id === 'stages')!.line, /Pick 2, 4, 6 or 8/);
+    assert.match(walk.tour.find((c) => c.id === 'sweep')!.line, /Pick RATE 0\.1, 0\.3, 1 or 3 Hz \(speed\), and DEPTH \(SWEEP\) STATIC, 50% or 100% \(how far\)/);
+    assert.match(walk.tour.find((c) => c.id === 'res')!.line, /Pick 0%, 30% or 60%/);
+    assert.match(walk.tour.find((c) => c.id === 'src')!.line, /Pick PINK NOISE or WHITE NOISE/);
   });
   it('RATCHET: every option label a walk line quotes is drawn on the page, character for character', () => {
     for (const t of texts()) for (const q of quoted(t.text)) assert.ok(LABELS.has(q) || /^\d+(\.\d+)?$/.test(q.replace(/ Hz$/, '')), `${t.id}: "${q}" is not a label on the page`);
@@ -681,13 +682,13 @@ describe('7. words: every instruction names what to tap, what opens, what to pic
   });
   it('the effect described accurately, checked against EVERY option (addendum)', () => {
     // RES: 0% sits ON the line (never "the peaks rise" for every option).
-    assert.match(walk.tour.find((c) => c.id === 'res')!.line, /at 0% the peaks between the dips on the OUT side sit on the dotted line, at 60% about 5 dB \(decibels\) above it/);
+    assert.match(walk.tour.find((c) => c.id === 'res')!.line, /At 0% the peaks between the dips at OUT sit on the dotted line\. At 60% they are about 5 dB \(decibels\) above it/);
     // STAGES: a law, not a count for every setting (at 100% with CENTER 400 the 8-stage low dip can drop under 20 Hz).
     assert.equal(response(100, 8, 0.3).dips.length, 3, 'why the STAGES card gives no fixed count');
     assert.match(walk.tour.find((c) => c.id === 'stages')!.line, /Every two stages add one dip/);
     // The display card: a dip is a cancellation of the shifted sound against the dry sound, never a delay or an echo.
     const display = walk.tour.find((c) => c.id === 'display')!.line;
-    assert.match(display, /dips below the dotted input line where the shifted sound cancels the dry sound/);
+    assert.match(display, /dips below the dotted input line\. There the shifted sound cancels the original \(dry\) sound/);
     assert.doesNotMatch(allWalkLines(), /\b(delay|delayed|echo|copy)\b/i);
   });
   /** The lines this walk writes itself (not the lab's steps). */
@@ -749,6 +750,13 @@ describe('8. the opening card, abbreviations, done lines', () => {
       assert.ok(s.doneLine && s.doneLine.length <= SG.DONE_LINE_MAX, `${s.id}: ${s.doneLine?.length}`);
       assert.match(s.doneLine!, /^You /, s.id);
     }
-    assert.equal(step('phaser.center').doneLine, 'You took CENTER from 400 Hz to 2000 Hz.');
+    assert.equal(step('phaser.center').doneLine, 'You moved CENTER from 400 Hz to 2000 Hz.');
+  });
+  it('RATCHET (rule 34, owner 2026-11-30): age-13 words, no figurative verbs, no colon or semicolon chains in the walk’s own lines', () => {
+    const FIGURATIVE = /\b(lifts?|packs?|tames?|colou?rs?|smears?|swallows?|carves?|rides?|crowds?)\b/i;
+    for (const t of [...inOrder(), ...anyTime()]) assert.doesNotMatch(t.text, FIGURATIVE, `${t.id}: ${t.text}`);
+    // "The display:" is a label; any other colon or semicolon joins two clauses.
+    const own = [walk.walkIntro!.learn, walk.walkIntro!.next, ...walk.tour.map((c) => c.line.replace(/^The display: /, '')), walk.freePlay, ...walk.steps.flatMap((s) => [s.doneLine ?? '', ...(s.keep ?? []).map((k) => k.hint), ...(s.requires ?? []).map((r) => r.restore)])];
+    for (const t of own) assert.doesNotMatch(t, /[:;]/, t);
   });
 });

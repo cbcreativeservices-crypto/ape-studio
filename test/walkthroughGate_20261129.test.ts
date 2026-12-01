@@ -154,7 +154,7 @@ describe('1. content', () => {
     assert.equal(step('gate.range').do, 'Drag the THRESH slider all the way down, to −50 dB. Tap RLS and pick 20 ms CHATTER. Then tap RANGE and pick −20 dB GENTLE, −40 dB, then −70 dB SILENCE.');
     assert.equal(step('gate.hold').do, 'Keep THRESH at −50 dB and RLS at 20 ms CHATTER. Tap HOLD and pick 0 ms, then 100 ms.');
     assert.equal(step('gate.slow').do, 'Keep THRESH at −50 dB. Tap RLS and pick 500 ms.');
-    assert.equal(step('gate.chatter').do, 'Tap SOURCE and pick PINK NOISE, tap RLS and pick 20 ms CHATTER, then drag the THRESH slider slowly up toward −20 dB.');
+    assert.equal(step('gate.chatter').do, 'Tap SOURCE and pick PINK NOISE. Tap RLS and pick 20 ms CHATTER. Then drag the THRESH slider slowly up toward −20 dB.');
     // The DO names RANGE's chips in the order the done rule (and the NOTICE) needs.
     assert.deepEqual((E.ruleLeaves(step('gate.range').done as Rule) as { param?: string; eq?: number }[]).filter((r) => r.param === 'range').map((r) => r.eq), [-20, -40, -70]);
     // A DO that says "Keep …" carries it as `given`, shown only while true.
@@ -422,35 +422,36 @@ describe('5. the text is always true for what is on screen', () => {
     assert.equal(RQ.viewRestore({ kind: 'tour', at: 1, card: display, first: false }, START), null);
     const r = RQ.viewRestore({ kind: 'tour', at: 1, card: display, first: false }, { ...START, source: 'pink' });
     assert.ok(r);
-    assert.deepEqual(r.lines, ['This source is a steady noise, not single hits. Tap SOURCE and pick CLICK 90 to see each hit and the gap the gate takes.']);
+    assert.deepEqual(r.lines, ['This source is a steady noise, not single hits. Tap SOURCE and pick CLICK 90 to see each hit and what the gate turns down.']);
     assert.deepEqual(r.tap, ['key:src', 'chip:src']);
     assert.equal(RQ.viewRestore({ kind: 'tour', at: 2, card: tour('readouts'), first: false }, { ...START, source: 'pink' }), null);
   });
   it('RANGE / HOLD / RLS Tour cards: the row opens "While the sound plays" (sound off on the CLICK, their keys open none)', () => {
     for (const id of ['range', 'hold', 'rls']) {
       const line = tour(id).line;
-      assert.match(line, new RegExp(`While the sound plays, tap ${tour(id).title.split(' ')[0]}: a row of settings opens\\.`), id);
+      // Age-13 pass (rule 34): "and" in place of the colon; the condition still leads the tap.
+      assert.match(line, new RegExp(`While the sound plays, tap ${tour(id).title.split(' ')[0]} and a row of settings opens\\.`), id);
       assert.doesNotMatch(line, /^Tap /, `${id}: never a bare "Tap … A row opens"`);
     }
   });
   it('the "First, …" lines, in order: the CLICK, then ▶, then a kept value; with all met, the DO alone', () => {
     const shut = RQ.stepDoNow(step('gate.shut'), { ...START, source: 'pink', thresh: -35 });
-    assert.deepEqual(shut.lead, ['First, these GR (GAIN REDUCTION) readings are for the click: tap SOURCE and pick CLICK 90.', 'Then tap the play button at the top to play.']);
+    assert.deepEqual(shut.lead, ['First, tap SOURCE and pick CLICK 90. These GR (GAIN REDUCTION) readings are for the click.', 'Then tap the play button at the top to play.']);
     assert.deepEqual(shut.tap, ['key:src', 'chip:src']);
     assert.deepEqual(RQ.stepDoNow(step('gate.shut'), { ...START, playing: true }).lead, []);
     // Step 4: the "Keep …" sentence only while it is true.
     const hold = RQ.stepDoNow(step('gate.hold'), { ...START, playing: true, thresh: -50 });
-    assert.deepEqual(hold.lead, ['First, RLS needs to read 20 ms CHATTER: tap RLS and pick 20 ms CHATTER.']);
+    assert.deepEqual(hold.lead, ['First, tap RLS and pick 20 ms CHATTER.']);
     assert.equal(hold.text, 'Tap HOLD and pick 0 ms, then 100 ms.');
     // Step 5: THRESH off → its keep leads and "Keep THRESH …" is left out.
     const slow = RQ.stepDoNow(step('gate.slow'), { ...START, playing: true, thresh: -40 });
-    assert.deepEqual(slow.lead, ['First, THRESH needs to read −50 dB: drag the THRESH slider to −50 dB.']);
+    assert.deepEqual(slow.lead, ['First, drag the THRESH slider to −50 dB.']);
     assert.equal(slow.text, 'Tap RLS and pick 500 ms.');
     const held = RQ.stepDoNow(step('gate.hold'), { ...START, playing: true, thresh: -50, rls: 20 });
     assert.deepEqual(held.lead, []);
     assert.equal(held.text, step('gate.hold').do);
     // Step 1: RLS at 500 ms is asked back first (sound on, its tray opens).
-    assert.deepEqual(RQ.stepDoNow(step('gate.open'), { ...START, rls: 500 }).lead, ['First, this step watches the gate close between hits: tap RLS (RELEASE) and pick 20 ms CHATTER or 100 ms (milliseconds).']);
+    assert.deepEqual(RQ.stepDoNow(step('gate.open'), { ...START, rls: 500 }).lead, ['First, tap RLS (RELEASE) and pick 20 ms CHATTER or 100 ms (milliseconds). This step watches the gate close between hits.']);
   });
   it('RATCHET: every step counts only with its requirements met (flow.ts stepRule)', () => {
     for (const s of walk.steps) {
@@ -565,7 +566,7 @@ describe('7. words: every instruction names what to tap, what opens, what to pic
     assert.match(tour('range').line, /Pick −20 dB GENTLE, −40 dB or −70 dB SILENCE/);
     assert.match(tour('hold').line, /Pick 0 ms, 10 ms or 100 ms/);
     assert.match(tour('rls').line, /Pick 20 ms CHATTER, 100 ms or 500 ms/);
-    assert.match(tour('src').line, /pick CLICK 90 or PINK NOISE/);
+    assert.match(tour('src').line, /Pick CLICK 90 or PINK NOISE/);
   });
   it('RATCHET: every option label quoted is drawn on the page, character for character', () => {
     for (const t of texts()) for (const q of quoted(t.text)) assert.ok(LABELS.has(q), `${t.id}: "${q}" is not a label on the page`);
@@ -581,7 +582,12 @@ describe('7. words: every instruction names what to tap, what opens, what to pic
   it('the effect described accurately: a gate turns down what falls below THRESH; above it, the sound passes', () => {
     assert.match(walk.walkIntro!.learn, /turns quiet sound down and lets loud sound through/);
     assert.match(tour('thresh').line, /the level a hit must rise above to open the gate/);
-    assert.match(tour('display').line, /dotted outline of the hit untouched/);
+    assert.match(tour('display').line, /a dotted outline shows the hit untouched/);
+    // Rule 34: the gate's words said in everyday words the first time.
+    assert.match(tour('range').line, /^RANGE sets how far down the gate turns the sound when it closes\./);
+    assert.match(tour('hold').line, /^HOLD sets how long the gate waits before it starts to close\./);
+    assert.match(tour('rls').line, /^RLS \(RELEASE\) sets how fast the gate closes once HOLD runs out\./);
+    assert.match(tour('readouts').line, /GR is how far the gate turns the sound down right now\./);
   });
 });
 
@@ -632,6 +638,30 @@ describe('8. the opening card, abbreviations, done lines', () => {
       assert.ok(s.doneLine && s.doneLine.length <= SG.DONE_LINE_MAX, `${s.id}: ${s.doneLine?.length}`);
       assert.match(s.doneLine!, /^You /, s.id);
     }
-    assert.equal(step('gate.range').doneLine, 'You stepped RANGE through −20, −40 and −70 dB.');
+    assert.equal(step('gate.range').doneLine, 'You tried RANGE at −20, −40 and −70 dB.');
+  });
+});
+
+describe('9. the lab’s CURRENT words, pinned (age-13 pass, rule 34): a content.ts change re-checks this wiring', () => {
+  const src = LAB_LESSONS.gate.steps ?? [];
+  it('the NOTICEs as content.ts has them', () => {
+    assert.deepEqual(src.map((s: { notice: string }) => s.notice), [
+      'GR drops to 0.0 as each hit opens the gate. Between hits it goes back up.',
+      'GR stays at the RANGE amount the whole time. The short click never opens the gate.',
+      'Between hits GR reaches 20.0, 40.0, then 70.0 dB.',
+      'At 100 ms, GR stays at 0.0 for a moment after each hit. Then it starts to go up.',
+      'GR stays at 0.0 the whole time.',
+      'Listen for the noise jumping louder and quieter as the gate opens and shuts quickly. This is called chatter. Then try HOLD 100 ms or a slower RLS.',
+    ]);
+  });
+  it('the WHYs as content.ts has them', () => {
+    assert.deepEqual(src.map((s: { why: string }) => s.why), [
+      'Sound above THRESH opens the gate and gets through untouched. Once it falls below THRESH, the gate turns it down.',
+      'The gate measures this short click as quieter than −20 dB. So to the gate it is all quiet sound.',
+      'RANGE sets how far the gate turns the sound down when it closes. The number is how many dB quieter it makes it.',
+      'The gate waits for the HOLD time before it starts to close. So a sound that is fading away can’t shut it too soon.',
+      'With a slow RLS, the level the gate measures also falls slowly. So it never drops below −50 dB before the next hit.',
+      'The noise level keeps moving just above and below THRESH. With a fast RLS, the gate opens and shuts on every small change.',
+    ]);
   });
 });

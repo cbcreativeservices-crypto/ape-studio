@@ -82,19 +82,19 @@ const NEEDS = {
   /** Steps 1–4 quote the steady tone's GR (the sum −20 − CEILING). */
   sine: {
     rule: { state: 'source', eq: 'sine' },
-    restore: 'Tap SOURCE and pick SINE 440 Hz (hertz): these GR (GAIN REDUCTION) numbers are for the steady tone.',
+    restore: 'Tap SOURCE and pick SINE 440 Hz (hertz). These GR (GAIN REDUCTION) numbers are for the steady tone.',
     tap: ['key:src', 'chip:src'],
   },
   /** Step 5 watches GR recover between hits. */
   click: {
     rule: { state: 'source', eq: 'click' },
-    restore: 'Tap SOURCE and pick CLICK 120: this step watches GR (GAIN REDUCTION) recover between hits.',
+    restore: 'Tap SOURCE and pick CLICK 120. This step watches GR (GAIN REDUCTION) fall back between hits.',
     tap: ['key:src', 'chip:src'],
   },
   /** GR is measured only while the sound plays ("— dB" stopped, with sound on). */
   playing: {
     rule: { state: 'playing' },
-    restore: 'Tap the play button at the top to play: GR (GAIN REDUCTION) is measured only from the live sound.',
+    restore: 'Tap the play button at the top to play. GR (GAIN REDUCTION) is measured only while the sound plays.',
     tap: ['play'],
   },
   /** Step 1's "about 15 dB" holds at −35 only (−34 reads 14, −36 16). */
@@ -115,7 +115,7 @@ const NEEDS = {
  *  ("TONE · TRY CLICK"), PINK NOISE a hiss ("NOISE · TRY CLICK"). */
 const CLICK_ON_GLASS: Requirement = {
   rule: { state: 'source', eq: 'click' },
-  restore: 'This source is steady, not single hits. Tap SOURCE and pick CLICK 120 to see each hit flatten at the ceiling.',
+  restore: 'This source is steady, not single hits. Tap SOURCE and pick CLICK 120 to see the top of each hit stop at the ceiling.',
   tap: ['key:src', 'chip:src'],
 };
 
@@ -126,7 +126,7 @@ export const LIMITER_WALK: Walk | undefined = {
   intro: LIMITER_SCREEN_GUIDES.explore.intro,
   // The opening card (rulebook 2): calm, no controls named.
   walkIntro: {
-    learn: 'How a limiter keeps peaks under a set level and lets the rest through untouched.',
+    learn: 'How a limiter keeps the loudest moments under a set level and leaves the rest alone.',
     next: 'You’ll set the limit yourself and see each change as it happens.',
   },
   // The end card's "run this guide again" line: the big button, then the header ⓘ.
@@ -144,12 +144,12 @@ export const LIMITER_WALK: Walk | undefined = {
   },
   tour: tourWith({
     display: {
-      line: 'The display: each hit enters at IN, passes the green LIMIT stage and leaves at OUT. There the amber dashed lines mark the ceiling, over a dotted outline of the hit before the limiter.',
+      line: 'On the display, each hit enters at IN, passes the green LIMIT stage and leaves at OUT. There, amber dashed lines mark the ceiling. A dotted outline shows the hit before the limiter.',
       introduces: ['display'],
       requires: [CLICK_ON_GLASS],
     },
     readouts: {
-      line: 'The readouts show CEIL (CEILING), RLS (RELEASE) and GR (GAIN REDUCTION): how far the limiter holds the level down right now, measured while the sound plays. Long-press one for its lesson.',
+      line: 'The readouts show CEIL (CEILING), RLS (RELEASE) and GR (GAIN REDUCTION). GR is how far the limiter turns the sound down right now, while the sound plays. Long-press one for its lesson.',
       introduces: ['bezel:ceil', 'bezel:rls', 'bezel:gr'],
       // About the readouts, true whatever the settings: assumes nothing.
       requires: [],
@@ -161,7 +161,7 @@ export const LIMITER_WALK: Walk | undefined = {
       id: 'ceiling',
       anchor: ['lane:ceiling', 'key:ceiling', 'bezel:ceil', 'glass:out'],
       title: 'CEILING',
-      line: 'CEILING is the level the output must not pass. Drag the slider (or tap − / +) from −45 to −15 dB (decibels) and watch the OUT side: the lower the amber dashed lines sit, the more of each hit flattens.',
+      line: 'CEILING is the level the output must not pass. Drag the slider (or tap − or +) from −45 to −15 dB (decibels). The lower the amber dashed lines on the OUT side, the more of each hit is turned down.',
       introduces: ['lane:ceiling', 'key:ceiling'],
       tapTargets: ['lane:ceiling'],
       requires: [CLICK_ON_GLASS],
@@ -170,7 +170,7 @@ export const LIMITER_WALK: Walk | undefined = {
       'rls',
       'key:rls',
       'RLS (RELEASE)',
-      'RLS (RELEASE) sets how fast the limiter lets go after a peak. Tap RLS. A row of settings opens: pick 30 ms, 120 ms or 500 ms (milliseconds). With the sound playing, watch GR fall back after each hit.',
+      'RLS (RELEASE) sets how fast the limiter lets go after a peak. Tap RLS. A row of settings opens. Pick 30 ms, 120 ms or 500 ms (milliseconds). With the sound playing, watch GR fall back after each hit.',
       ['bezel:rls', 'bezel:gr', 'glass:gr'],
       ['key:rls'],
       // About the key and the live GR: true on every source.
@@ -180,7 +180,7 @@ export const LIMITER_WALK: Walk | undefined = {
       'src',
       'key:src',
       'SOURCE',
-      'Tap SOURCE. A row of settings opens: pick CLICK 120, SINE 440 Hz (hertz) or PINK NOISE. Each enters at IN peaking near −20 dBFS (decibels relative to full scale).',
+      'Tap SOURCE. A row of settings opens. Pick CLICK 120, SINE 440 Hz (hertz) or PINK NOISE. Each enters at IN with its loudest moments near −20 dBFS (decibels relative to full scale).',
       ['glass:in'],
       ['key:src'],
       [],
@@ -189,7 +189,7 @@ export const LIMITER_WALK: Walk | undefined = {
       'play',
       'play',
       'PLAY',
-      'Tap the play button at the top to play the source through the limiter; tap it again to stop. The display moves either way. GR is measured only while it plays; stopped, it reads — dB or MODEL.',
+      'Tap the play button at the top to play the source through the limiter, and tap it again to stop. The display moves either way. GR is measured only while it plays. Stopped, it reads — dB or MODEL.',
       ['bezel:gr', 'glass:gr'],
       ['play'],
       [],
@@ -239,7 +239,7 @@ export const LIMITER_WALK: Walk | undefined = {
     //     hand-off drops SINE from this NOTICE's requirements.
     {
       id: 'limiter.steady',
-      doneLine: 'You stepped RLS through 30, 120 and 500 ms.',
+      doneLine: 'You tried RLS at 30, 120 and 500 ms.',
       done: {
         all: [
           { param: 'ceiling', near: -45, tol: 0.5 },
@@ -267,7 +267,7 @@ export const LIMITER_WALK: Walk | undefined = {
           { seq: [{ param: 'rls', eq: 30 }, { param: 'rls', eq: 500 }] },
         ],
       },
-      keep: [{ rule: { param: 'ceiling', near: -45, tol: 0.5 }, hint: 'First, CEILING needs to read −45 dB: drag the CEILING slider to −45 dB.' }],
+      keep: [{ rule: { param: 'ceiling', near: -45, tol: 0.5 }, hint: 'First, drag the CEILING slider to −45 dB.' }],
       requires: [NEEDS.click, NEEDS.playing, NEEDS.ceil45],
       tapTargets: ['lane:ceiling', 'key:src', 'chip:src', 'key:rls', 'chip:rls'],
       anchor: ['key:src', 'key:rls', 'bezel:rls', 'glass:in', 'bezel:gr', 'glass:gr'],

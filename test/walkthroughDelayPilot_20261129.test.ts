@@ -1019,13 +1019,13 @@ describe('15. the guide never says what the screen does not show (owner 2026-11-
     const r = RQ.viewRestore(rolled, { ...OK, source: 'sine' });
     assert.ok(r);
     assert.equal(r.where, 'notice');
-    assert.deepEqual(r.lines, ['To see the clicks and their echoes, set SOURCE back to CLICK 120.']);
+    assert.deepEqual(r.lines, ['Tap SOURCE and pick CLICK 120.']);
     assert.deepEqual(r.tap, ['key:src', 'chip:src'], 'SOURCE lights and pulses');
   });
   it('step 2 done with PING-PONG = ON: the restore line, not the NOTICE', () => {
     const r = RQ.viewRestore(rolled, { ...OK, pingpong: 1 });
     assert.ok(r);
-    assert.deepEqual(r.lines, ['Turn PING-PONG off (in COLOR) to see the echoes on one lane.']);
+    assert.deepEqual(r.lines, ['Tap COLOR and pick OFF under PING-PONG.']);
     assert.deepEqual(r.tap, ['key:color', 'chip:pingpong']);
     // Both at once (the owner's exact screen): both lines, SOURCE first.
     assert.deepEqual(RQ.viewRestore(rolled, { ...OK, source: 'sine', pingpong: 1 })!.lines.length, 2);
@@ -1035,7 +1035,7 @@ describe('15. the guide never says what the screen does not show (owner 2026-11-
     const t = RQ.viewRestore({ kind: 'tour', at: 1, card: display, first: false }, { ...OK, source: 'pink' });
     assert.ok(t);
     assert.equal(t.where, 'tour');
-    assert.match(t.lines[0], /draws a band, not separate clicks\. Set SOURCE to CLICK 120/);
+    assert.match(t.lines[0], /shows as a band, not as separate clicks\. To see the clicks, tap SOURCE and pick CLICK 120\./);
     const readouts = walk.tour.find((c) => c.id === 'readouts')!;
     assert.equal(RQ.viewRestore({ kind: 'tour', at: 2, card: readouts, first: false }, { ...OK, source: 'pink' }), null);
     const listen = { kind: 'listen' as const, at: 30, step: step('delay.damping'), n: 6, done: true };
@@ -1141,12 +1141,12 @@ describe('17. every instruction says what to tap, what opens and what to pick (o
     for (const t of texts()) {
       if (!t.tray) continue;
       if (t.id.startsWith('tour.')) assert.match(t.text, /\brows? of settings opens?\b/, `${t.id}: does not say what opens`);
-      assert.match(t.text, /\bpick\b/, `${t.id}: does not say what to pick`);
+      assert.match(t.text, /\b[Pp]ick\b/, `${t.id}: does not say what to pick`);
       assert.ok(quoted(t.text).length > 0, `${t.id}: names no setting to pick`);
     }
     // FDBK names every setting, never a compressed range.
     const fdbk = walk.tour.find((c) => c.id === 'fdbk')!;
-    assert.match(fdbk.line, /pick 0%, 25%, 50% or 75%/);
+    assert.match(fdbk.line, /Pick 0%, 25%, 50% or 75%/);
     assert.doesNotMatch(fdbk.line, /for 0 to 75%/);
   });
   it('RATCHET: every option label an instruction quotes is drawn on the page, exactly', () => {
@@ -1177,11 +1177,11 @@ describe('18. no card text asserts a value the screen contradicts (owner 2026-11
     const off = RQ.stepDoNow(step4, { ...OK, time: 102, mix: 1 });
     assert.doesNotMatch(off.text, /already/);
     assert.deepEqual(off.lead, [
-      'First, TIME needs to read 500 ms: tap TIME, then drag the slider all the way up.',
-      'Then MIX needs to read 50%: tap MIX and pick 50%.',
+      'First, tap TIME and drag the slider all the way up, to 500 ms.',
+      'Then tap MIX and pick 50%.',
     ]);
     assert.equal(off.text, 'Tap FDBK and pick 25% from its row of settings, then pick 75%.');
-    assert.deepEqual(RQ.stepDoNow(step4, { ...OK, mix: 1 }).lead, ['Then MIX needs to read 50%: tap MIX and pick 50%.']);
+    assert.deepEqual(RQ.stepDoNow(step4, { ...OK, mix: 1 }).lead, ['First, tap MIX and pick 50%.']);
     // The pulse goes the same way: TIME's slider, then MIX, then FDBK.
     assert.deepEqual(step4.tapTargets!.slice(0, 3), ['lane:time', 'key:mix', 'chip:mix']);
   });
@@ -1235,7 +1235,7 @@ describe('19. the opening card calms, it does not brief (owner 2026-11-29: "the 
   });
   it('RATCHET: the details moved where they make sense: "watch the OUT side" on THE DISPLAY card; the run-again line on the end card and in SKIP’s confirmation', () => {
     const display = DELAY_WALK.tour.find((c) => c.id === 'display')!;
-    assert.match(display.line, /Watch the OUT side: each gray click is followed by a blue echo, a copy of it played a moment later\./);
+    assert.match(display.line, /Watch the OUT side\. Each gray click is followed by a blue echo, a copy of it played a moment later\./);
     const host = code('src/features/lab/walkthrough/WalkthroughHost.tsx');
     const free = host.slice(host.indexOf("{view.kind === 'free' ? ("));
     assert.match(free.slice(0, 900), /<Text style=\{styles\.note\}>\{SCREEN_INTRO_WALK_NOTE\}<\/Text>/, 'on the end card');
@@ -1283,7 +1283,7 @@ describe('20. every abbreviation is explained the first time it appears (owner 2
     assert.match(walk.tour.find((c) => c.id === 'readouts')!.line, /FDBK \(FEEDBACK\)/);
   });
   it('RATCHET: every ALL-CAPS short word (2–5 letters) in the words is a plain word or an on-screen label, or it is in the map', () => {
-    const KNOWN = new Set(['TIME', 'MIX', 'COLOR', 'CLICK', 'PINK', 'NOISE', 'SINE', 'WET', 'OFF', 'ON', 'DARK', 'TAPE', 'PING', 'PONG', 'IN', 'OUT', 'DELAY', 'LAB', 'NOTES', 'GUIDE', 'ME', 'STEP', 'BY']);
+    const KNOWN = new Set(['TIME', 'MIX', 'COLOR', 'CLICK', 'PINK', 'NOISE', 'SINE', 'WET', 'OFF', 'ON', 'DARK', 'TAPE', 'PING', 'PONG', 'IN', 'OUT', 'DELAY', 'LAB', 'NOTES', 'GUIDE', 'ME', 'STEP', 'BY', 'TEMPO']);
     const unknown = new Set<string>();
     for (const t of [...inOrder(), ...anyTime()]) for (const m of t.text.matchAll(/\b[A-Z]{2,5}\b/g)) if (!KNOWN.has(m[0]) && !(m[0] in map)) unknown.add(m[0]);
     assert.deepEqual([...unknown], []);
@@ -1372,7 +1372,7 @@ describe('21. the change in view, then the next task (owner 2026-11-29: "when I 
   it('RATCHET: an unmet precondition leads the DO before completion (PING-PONG on before step 2)', () => {
     const s2 = step('delay.slapback');
     const on = RQ.stepDoNow(s2, { ...OK, pingpong: 1 });
-    assert.deepEqual(on.lead, ['First, turn PING-PONG off (in COLOR) to see the echoes on one lane.']);
+    assert.deepEqual(on.lead, ['First, tap COLOR and pick OFF under PING-PONG.']);
     assert.equal(on.text, s2.do);
     assert.deepEqual(on.tap, ['key:color', 'chip:pingpong'], 'its controls pulse first');
     assert.deepEqual(RQ.stepDoNow(s2, OK).lead, [], 'nothing to ask when it holds');
@@ -1392,12 +1392,12 @@ describe('21. the change in view, then the next task (owner 2026-11-29: "when I 
     assert.deepEqual(RQ.stepDoNow(step('delay.play'), { ...OK, source: 'pink', playing: false }).lead, []);
     assert.deepEqual(RQ.stepDoNow(step('delay.pingpong'), { ...OK, pingpong: 0 }).lead, []);
     const s3 = RQ.stepDoNow(step('delay.quarter'), { ...OK, tempo: 90, fdbk: 0 });
-    assert.deepEqual(s3.lead, ['First, set the CLICK tempo on SOURCE back to 120 BPM (beats per minute), so each echo lands on a click.']);
+    assert.deepEqual(s3.lead, ['First, tap SOURCE, then drag the slider back to CLICK TEMPO 120 BPM (beats per minute).']);
     // A precondition, then a keep hint: "First, …" then "Then …".
     const s4 = RQ.stepDoNow(step('delay.feedback'), { ...OK, tempo: 90, time: 102, mix: 0.5 });
     assert.deepEqual(s4.lead, [
-      'First, set the CLICK tempo on SOURCE back to 120 BPM (beats per minute), so each echo lands on a click.',
-      'Then TIME needs to read 500 ms: tap TIME, then drag the slider all the way up.',
+      'First, tap SOURCE, then drag the slider back to CLICK TEMPO 120 BPM (beats per minute).',
+      'Then tap TIME and drag the slider all the way up, to 500 ms.',
     ]);
   });
   it('RATCHET: every step counts only with its requirements met (flow.ts stepRule)', () => {
@@ -1446,7 +1446,7 @@ describe('21. the change in view, then the next task (owner 2026-11-29: "when I 
     const s3 = step('delay.quarter');
     assert.equal(s3.do, 'Drag the TIME slider all the way up, to 500 ms.');
     assert.deepEqual(RQ.stepDoNow(s3, { ...OK, fdbk: 0 }).lead, [], 'FDBK at 0%: no FDBK line at all');
-    assert.deepEqual(RQ.stepDoNow(s3, { ...OK, fdbk: 0.75 }).lead, ['First, FDBK needs to read under 75%: tap FDBK and pick 0%, 25% or 50%.']);
+    assert.deepEqual(RQ.stepDoNow(s3, { ...OK, fdbk: 0.75 }).lead, ['First, tap FDBK and pick 0%, 25% or 50%.']);
     assert.ok(s3.keep!.every((k) => JSON.stringify(s3.done).includes(JSON.stringify(k.rule).slice(0, -1))), 'what the keep asks for, the step needs');
   });
   it('rulebook rules 28–31 are in the repo copy', () => {

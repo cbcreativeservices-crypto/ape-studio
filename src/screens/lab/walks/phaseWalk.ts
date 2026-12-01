@@ -55,25 +55,25 @@ import { stepsWith } from './stepsWith';
 /** L and R drawn apart on the OUT side: in MONO (L+R) both traces are their sum. */
 const APART: Requirement = {
   rule: { param: 'listen', eq: 0 },
-  restore: 'To see L (left) and R (right) apart on the OUT side, tap LISTEN and pick STEREO: MONO (L+R) draws their sum as one line.',
+  restore: 'Tap LISTEN and pick STEREO. MONO (L+R) draws L (left) and R (right) added together, as one line.',
   tap: ['key:listen', 'chip:listen'],
 };
 /** "The tone": SINE 440 Hz (PINK NOISE has no tone to vanish or come back). */
 const SINE: Requirement = {
   rule: { state: 'source', eq: 'sine' },
-  restore: 'This step is about the tone: tap SOURCE and pick SINE 440 Hz (hertz).',
+  restore: 'Tap SOURCE and pick SINE 440 Hz (hertz).',
   tap: ['key:src', 'chip:src'],
 };
 /** "The noise sounds hollow / full": PINK NOISE. */
 const PINK: Requirement = {
   rule: { state: 'source', eq: 'pink' },
-  restore: 'This step is about the noise: tap SOURCE and pick PINK NOISE.',
+  restore: 'Tap SOURCE and pick PINK NOISE.',
   tap: ['key:src', 'chip:src'],
 };
 /** The comb is a MONO effect: L and R must be added. */
 const MONO: Requirement = {
   rule: { param: 'listen', eq: 1 },
-  restore: 'To hear the comb, L (left) and R (right) must be added: tap LISTEN and pick MONO (L+R).',
+  restore: 'Tap LISTEN and pick MONO (L+R). The hollow sound needs L (left) and R (right) added together.',
   tap: ['key:listen', 'chip:listen'],
 };
 
@@ -87,11 +87,11 @@ const NO_DELAY: DoneRule = { param: 'delayr', max: 0, show: 0 };
  *  NOTICE's −0.99 / +0.99 are worked out for. */
 const DELAY_11: DoneRule = { param: 'delayr', near: 1.1 };
 const KEEP = {
-  normal: { rule: R_NORMAL, hint: 'First, FLIP R needs to read NORMAL: tap FLIP R and pick NORMAL.' },
-  noDelay: { rule: NO_DELAY, hint: 'First, DELAY R needs to read 0 ms: double-tap the DELAY R slider.' },
-  mono: { rule: IN_MONO, hint: 'First, LISTEN needs to read MONO (L+R): tap LISTEN and pick MONO (L+R).' },
-  delay11: { rule: DELAY_11, hint: 'First, DELAY R needs to read 1.1 ms: drag the DELAY R slider, or tap − / +, to 1.1 ms.' },
-  sine: { rule: { state: 'source', eq: 'sine' } as DoneRule, hint: 'First, SOURCE needs to read SINE 440 Hz: tap SOURCE and pick SINE 440 Hz.' },
+  normal: { rule: R_NORMAL, hint: 'First, tap FLIP R and pick NORMAL.' },
+  noDelay: { rule: NO_DELAY, hint: 'First, double-tap the DELAY R slider to set 0 ms.' },
+  mono: { rule: IN_MONO, hint: 'First, tap LISTEN and pick MONO (L+R).' },
+  delay11: { rule: DELAY_11, hint: 'First, drag the DELAY R slider, or tap − or +, to 1.1 ms.' },
+  sine: { rule: { state: 'source', eq: 'sine' } as DoneRule, hint: 'First, tap SOURCE and pick SINE 440 Hz.' },
 };
 
 export const PHASE_WALK: Walk | undefined = {
@@ -101,7 +101,7 @@ export const PHASE_WALK: Walk | undefined = {
   intro: PHASE_SCREEN_GUIDES.explore.intro,
   // The opening card (rulebook 2): calm, no controls or screen parts named.
   walkIntro: {
-    learn: 'Why flipping a sound upside down is not the same as delaying it, and what cancels.',
+    learn: 'Why flipping a sound upside down is not the same as delaying it, and what cancels out.',
     next: 'You’ll flip and delay one side yourself and see each change as it happens.',
   },
   // The end card's "run this guide again" line: the big button, then the header ⓘ.
@@ -110,13 +110,13 @@ export const PHASE_WALK: Walk | undefined = {
   abbreviations: { L: 'left', R: 'right', ms: 'milliseconds', Hz: 'hertz' },
   tour: tourWith({
     display: {
-      line: 'The display: the same tone enters L (left) and R (right) at IN, and only R passes the green FLIP · DELAY stage. On the OUT side, L is amber and R is blue; when they match, they draw as one line.',
+      line: 'On the display, the same tone enters L (left) and R (right) at IN. Only R goes through the green FLIP · DELAY stage. At OUT, L is amber and R is blue. When they match, they draw as one line.',
       introduces: ['display'],
       // True on every setting: in MONO (L+R) both traces draw their sum.
       requires: [],
     },
     readouts: {
-      line: 'The readouts show FLIP R, DELAY R and LISTEN: whether R is upside down, how late R arrives, and whether L and R are added into one. Long-press one for its lesson.',
+      line: 'The readouts show FLIP R, DELAY R and LISTEN. They tell you if R is upside down, how late R arrives, and if L and R are added into one. Long-press one for its lesson.',
       introduces: ['bezel:flipr', 'bezel:delayr', 'bezel:listen'],
       // About the readouts, true whatever the settings: assumes nothing.
       requires: [],
@@ -128,7 +128,7 @@ export const PHASE_WALK: Walk | undefined = {
       id: 'delayr',
       anchor: ['lane:delayr', 'key:delayr', 'bezel:delayr', 'glass:out'],
       title: 'DELAY R',
-      line: 'DELAY R makes R arrive later than L. Drag the slider (or tap − / +) from 0 to 10 ms (milliseconds), and watch the blue R on the OUT side slide along against the amber L.',
+      line: 'DELAY R makes R arrive later than L. Drag the slider, or tap − or +, from 0 to 10 ms (milliseconds). At OUT, the blue R slides sideways while the amber L stays still.',
       introduces: ['lane:delayr', 'key:delayr'],
       tapTargets: ['lane:delayr'],
       requires: [APART],
@@ -137,7 +137,7 @@ export const PHASE_WALK: Walk | undefined = {
       'flipr',
       'key:flipr',
       'FLIP R',
-      'Tap FLIP R. A row of settings opens: pick NORMAL or FLIPPED Ø (Ø means flipped upside down). FLIPPED Ø turns R upside down, so the blue R on the OUT side flips over against the amber L.',
+      'Tap FLIP R. A row of settings opens. Pick NORMAL or FLIPPED Ø (Ø means flipped upside down). FLIPPED Ø turns R upside down (a polarity flip). At OUT, only the blue R flips over, not the amber L.',
       ['bezel:flipr', 'glass:out'],
       ['key:flipr'],
       [APART],
@@ -146,7 +146,7 @@ export const PHASE_WALK: Walk | undefined = {
       'listen',
       'key:listen',
       'LISTEN',
-      'Tap LISTEN. A row of settings opens: pick STEREO or MONO (L+R). MONO (L+R) adds L and R into one, as a single speaker plays them, so OUT draws their sum as one line.',
+      'Tap LISTEN. A row of settings opens. Pick STEREO or MONO (L+R). MONO (L+R) adds L and R into one, as a single speaker plays them. OUT then draws them added together, as one line.',
       ['bezel:listen', 'glass:out'],
       ['key:listen'],
       [],
@@ -155,12 +155,12 @@ export const PHASE_WALK: Walk | undefined = {
       'src',
       'key:src',
       'SOURCE',
-      'Tap SOURCE. A row of settings opens: pick SINE 440 Hz (hertz) or PINK NOISE. Watch IN: with PINK NOISE the display draws the 440 Hz part of the noise, PART OF THE NOISE · L = R.',
+      'Tap SOURCE. A row of settings opens. Pick SINE 440 Hz (hertz) or PINK NOISE (a hiss). Watch IN. With PINK NOISE the display draws the 440 Hz part of the noise, PART OF THE NOISE · L = R.',
       ['glass:in'],
       ['key:src'],
       [],
     ),
-    controlCard('play', 'play', 'PLAY', 'Tap the play button at the top to play the sound; tap it again to stop it. The display moves either way, sound on or off.', ['glass:in', 'glass:out'], ['play'], []),
+    controlCard('play', 'play', 'PLAY', 'Tap the play button at the top to hear the sound, and tap it again to stop. The display moves whether the sound is on or off.', ['glass:in', 'glass:out'], ['play'], []),
   ]),
   steps: stepsWith('phase', [
     // 1 · "Tap SOURCE and pick SINE 440 Hz … Then tap ▶ …" (Delay step-1

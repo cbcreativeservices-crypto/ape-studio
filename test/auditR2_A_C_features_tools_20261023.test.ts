@@ -8,7 +8,7 @@ import { join } from 'node:path';
 const read = (p: string) => readFileSync(join(import.meta.dirname, '..', p), 'utf8').replace(/\r\n/g, '\n');
 
 const CASES: { id: string; file: string; now: string; gone: string | null }[] = [
-  {"id": "R000042", "file": "src/features/lab/guidedLessons/content.ts", "now": "RT60 is read on the time axis: the moment the decay has fallen 60 dB.", "gone": "RT60 is WHERE it crosses −60 dB (a time, not an amount)."},
+  {"id": "R000042", "file": "src/features/lab/guidedLessons/content.ts", "now": "RT60 is a time. It is how long the sound takes to get 60 dB quieter.", "gone": "RT60 is WHERE it crosses −60 dB (a time, not an amount)."},
   {"id": "R000076", "file": "src/features/lab/guidedLessons/content.ts", "now": "FDBK works on the spaces between the notches, not the notches", "gone": "'deepens the notches. Evenly-spaced"},
   {"id": "R000110", "file": "src/features/lab/guidedLessons/content.ts", "now": "RES lifts the peaks between the dips, and the dips actually get shallower.", "gone": "definition: 'Sharpens and deepens the notches.' }"},
   {"id": "R000156", "file": "src/features/lab/guidedLessons/content.ts", "now": "A minimum open time, a gentler close or hysteresis calms it.", "gone": "definition: 'Minimum open time after the signal drops below threshold, before release — the primary anti-chatter control.' }"},

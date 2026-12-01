@@ -446,7 +446,7 @@ describe('7. rule 13: every setting an instruction quotes is drawn on the page, 
       if (!t.tray) continue;
       if (t.id.startsWith('tour.')) assert.match(t.text, /\brow of settings opens\b/, `${t.id}: does not say what opens`);
       if (t.id.endsWith('.restore')) assert.match(t.text, /\b[Tt]ap [A-Z-]+(?: \([A-Z ]+\))? and pick\b/, `${t.id}: does not say what to tap and pick`);
-      if (!t.id.endsWith('.restore')) assert.match(t.text, /\bpick\b/, `${t.id}: does not say what to pick`);
+      if (!t.id.endsWith('.restore')) assert.match(t.text, /\b[Pp]ick\b/, `${t.id}: does not say what to pick`);
       assert.ok(quoted(t.text).length > 0, `${t.id}: names no setting`);
     }
   });
@@ -493,7 +493,7 @@ describe('8. rules 15, 29, 31: the words are always true for what is on screen',
       const r = RQ.viewRestore({ kind: 'tour', at: 1, card: display, first: false }, { ...START, source });
       assert.ok(r, source);
       assert.equal(r.where, 'tour');
-      assert.deepEqual(r.lines, ['This source draws no single clicks. Tap SOURCE and pick CLICK 60 to see each click and its wash.']);
+      assert.deepEqual(r.lines, ['This source does not show separate clicks. Tap SOURCE and pick CLICK 60 to see each click and its wash.']);
       assert.deepEqual(r.tap, ['key:src', 'chip:src']);
     }
     assert.equal(RQ.viewRestore({ kind: 'tour', at: 1, card: display, first: false }, START), null);
@@ -501,18 +501,18 @@ describe('8. rules 15, 29, 31: the words are always true for what is on screen',
     assert.equal(RQ.viewRestore({ kind: 'tour', at: 2, card: readouts, first: false }, { ...START, source: 'pink' }), null);
   });
   it('RATCHET: an unmet precondition leads the DO as "First, …" (then "Then, …"), with its control pulsing; a value the DO sets is the task, never a precondition', () => {
-    assert.deepEqual(RQ.stepDoNow(step('reverb.play'), { ...START, mix: 1 }).lead, ['First, to see the gray click on OUT, tap MIX and pick 35% or 70%: at 100% WET only the wash is left.']);
+    assert.deepEqual(RQ.stepDoNow(step('reverb.play'), { ...START, mix: 1 }).lead, ['First, tap MIX and pick 35% or 70%.']);
     assert.deepEqual(RQ.stepDoNow(step('reverb.play'), { ...START, source: 'pink' }).lead, [], 'SOURCE is the task of step 1');
     const s2 = RQ.stepDoNow(step('reverb.range'), { ...START, damp: 2000, tempo: 90 });
     assert.deepEqual(s2.lead, [
-      'First, tap SOURCE, then drag the slider back to CLICK TEMPO 60 BPM (beats per minute): one click each second.',
-      'Then, DARK 2k makes the wash fall faster than this step describes: tap DAMP (DAMPING) and pick NATURAL 5.5k or BRIGHT 12k (k = 1,000 hertz).',
+      'First, tap SOURCE, then drag the slider back to CLICK TEMPO 60 BPM (beats per minute).',
+      'Then tap DAMP (DAMPING) and pick NATURAL 5.5k or BRIGHT 12k (k = 1,000 hertz).',
     ]);
     assert.equal(s2.text, step('reverb.range').do);
     assert.deepEqual(s2.tap, ['lane:src', 'key:damp', 'chip:damp']);
-    assert.deepEqual(RQ.stepDoNow(step('reverb.damping'), { ...START, mix: 1 }).lead, ['First, tap MIX and pick 35%, the level this step describes.']);
+    assert.deepEqual(RQ.stepDoNow(step('reverb.damping'), { ...START, mix: 1 }).lead, ['First, tap MIX and pick 35%.']);
     assert.deepEqual(RQ.stepDoNow(step('reverb.damping'), { ...START, damp: 12000 }).lead, [], 'DAMP is the task of step 5');
-    assert.deepEqual(RQ.stepDoNow(step('reverb.predelay'), { ...START, source: 'burst' }).lead, ['First, to see each click and its wash, tap SOURCE and pick CLICK 60.']);
+    assert.deepEqual(RQ.stepDoNow(step('reverb.predelay'), { ...START, source: 'burst' }).lead, ['First, tap SOURCE and pick CLICK 60.']);
     for (const s of walk.steps) assert.deepEqual(RQ.stepDoNow(s, START).lead, [], `${s.id}: nothing to ask on the page as it opens`);
   });
   it('RATCHET: no fix-it line that may already be met: no "if it does not", no "already", no keep / given needed', () => {
@@ -784,7 +784,7 @@ describe('12. the coordinator-approved rewrites (2026-11-29, report section 2 A�
   it('step 3 is its own task on the display: drag RT60 to 1.0 s and read 60 dB within about 1 s (no DESIGNED RESPONSE under the card, no repeat of step 2)', () => {
     const s3 = step('reverb.clock');
     assert.equal(s3.do, 'Drag the RT60 slider to 1.0 s.');
-    assert.equal(s3.notice, 'On OUT the wash falls from just above the upper dashed guide almost to the bottom within about 1 s: two 30 dB gaps, 60 dB in 1.0 s.');
+    assert.equal(s3.notice, 'On OUT, the wash drops from just above the upper dashed line almost to the bottom in about 1 s. That is two 30 dB gaps, so 60 dB in 1.0 s.');
     assert.deepEqual(s3.done, { param: 'rt60', near: 1.0 });
     assert.deepEqual(E.nearBand(s3.done as { near: number }).map((x: number) => Math.round(x * 100) / 100), [0.96, 1.04], 'the − / + step at 0.96 counts');
     assert.equal(s3.noticeAnchor, 'glass:out');
@@ -808,12 +808,12 @@ describe('13. the opening card calms (rule 2)', () => {
     assert.equal(`${learn} ${next}`.split(/(?<=[.!?])\s+/).filter((x) => x.trim()).length, 2);
     assert.doesNotMatch(`${learn} ${next}`, PARTS);
     assert.doesNotMatch(`${learn} ${next}`, /\byour\b/i);
-    assert.equal(learn, 'How a room’s reflections blend into one fading sound, and how to shape it.');
-    assert.equal(next, 'You’ll shape the room yourself and see each change as it happens.');
+    assert.equal(learn, 'How sound bouncing around a room turns into one fading sound, and how to change it.');
+    assert.equal(next, 'You’ll set the room’s sound yourself and see each change as it happens.');
   });
   it('the display card says what the drawing shows with the default source, accurately: a wash that fades, made of many reflections (rule 26)', () => {
     const display = walk.tour.find((c) => c.id === 'display')!;
-    assert.match(display.line, /Watch the OUT side: each gray click is followed by the amber wash, thousands of reflections blended into one fade\./);
+    assert.match(display.line, /Watch the OUT side\. After each gray click comes the amber wash, thousands of reflections heard as one fade\./);
     assert.doesNotMatch(display.line, /comes back|echoes? of/);
   });
 });

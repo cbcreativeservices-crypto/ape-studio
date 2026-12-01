@@ -390,7 +390,7 @@ describe('5. the text is always true for what is on screen', () => {
       assert.ok(hasPlaying(s), `${s.id}: ▶ in the done rule`);
       assert.ok((s.requires ?? []).some((r) => JSON.stringify(r.rule) === JSON.stringify({ state: 'playing' })), `${s.id}: its NOTICE quotes GR`);
       const lead = RQ.stepDoNow(s, { ...START, source: 'sine', thresh: -30 }).lead;
-      assert.deepEqual(lead, ['First, tap the play button at the top: GR is measured only while the sound plays.'], s.id);
+      assert.deepEqual(lead, ['First, tap the play button at the top. GR is measured only while the sound plays.'], s.id);
     }
     // Step 1 counts with ▶ because its DO asks for it; step 2 needs no sound at all.
     assert.ok(hasPlaying(step('compression.play')));
@@ -410,7 +410,7 @@ describe('5. the text is always true for what is on screen', () => {
     assert.equal(RQ.viewRestore(v1, START), null);
     // Stopped after step 3 (▶ not blocked): the NOTICE quotes a live GR that is not measured, so it gives way to the restore line.
     const v3 = { kind: 'do', at: 0, step: walk.steps[3], n: 4, notice: { step: walk.steps[2], n: 3, done: false } } as View;
-    assert.deepEqual(RQ.viewRestore(v3, { ...START, source: 'sine', thresh: -20 })?.lines, ['GR (GAIN REDUCTION) is measured only while the sound plays: tap the play button at the top.']);
+    assert.deepEqual(RQ.viewRestore(v3, { ...START, source: 'sine', thresh: -20 })?.lines, ['Tap the play button at the top. GR (GAIN REDUCTION) is measured only while the sound plays.']);
   });
   it('step 1’s NOTICE numbers (GR PEAK 5.5 dB, about 1 dB lower, 3–5 dB live) need THRESH −40, the CLICK at 120 BPM, RATIO 4:1, RELEASE 120 ms and MAKEUP 0 dB', () => {
     const need = (step('compression.play').requires ?? []).map((r) => JSON.stringify(r.rule)).sort();
@@ -426,10 +426,10 @@ describe('5. the text is always true for what is on screen', () => {
     assert.deepEqual(RQ.stepDoNow(step('compression.play'), START).lead, []);
     // Changed in the tour: the preconditions lead, then the keeps, in order; the DO asks for the CLICK itself.
     assert.deepEqual(RQ.stepDoNow(step('compression.play'), { ...START, release: 500, tempo: 150, source: 'sine', attack: 25 }).lead, [
-      'First, set the CLICK tempo back to 120 BPM (beats per minute): tap SOURCE, pick the CLICK and drag the slider to 120.',
+      'First, set the CLICK tempo back to 120 BPM (beats per minute). Tap SOURCE, pick the CLICK and drag the slider to 120.',
       // Engine L4 (2026-11-30, coordinator's go): no comma between "Then" and an instruction verb.
-      'Then set RELEASE back to 120 ms (milliseconds): tap SPEED and, under RELEASE, pick 120 ms.',
-      'Then ATTACK needs to read 5 ms: tap SPEED and, under ATTACK, pick 5 ms.',
+      'Then tap SPEED and, under RELEASE, pick 120 ms (milliseconds), the setting this step uses.',
+      'Then tap SPEED and, under ATTACK, pick 5 ms.',
     ]);
   });
   it('step 2’s NOTICE (GR PEAK 0.0 then 13.0 dB, about 10 dB lower) needs the CLICK at 120 BPM, RATIO 4:1, RELEASE 120 ms and MAKEUP 0 dB; THRESH −40 is a keep', () => {
@@ -448,7 +448,7 @@ describe('5. the text is always true for what is on screen', () => {
   it('steps 3 and 4 quote the steady tone: SINE is part of step 3’s task and step 4’s precondition; step 4’s DO asks for THRESH −30 itself', () => {
     assert.ok(JSON.stringify(step('compression.threshold').done).includes('{"state":"source","eq":"sine"}'));
     const s4 = step('compression.ratio');
-    assert.deepEqual(RQ.stepDoNow(s4, { ...START, source: 'click', thresh: -30, playing: true }).lead, ['First, set SOURCE back to SINE 440 Hz (hertz): tap SOURCE and pick SINE 440 Hz.']);
+    assert.deepEqual(RQ.stepDoNow(s4, { ...START, source: 'click', thresh: -30, playing: true }).lead, ['First, tap SOURCE and pick SINE 440 Hz (hertz), the steady tone.']);
     assert.deepEqual(RQ.stepDoNow(s4, { ...START, source: 'sine', thresh: -20, playing: true }).lead, [], 'the DO says "Drag THRESH back down to −30 dB"');
     assert.match(s4.do, /^Drag THRESH back down to −30 dB\./);
   });
@@ -592,20 +592,21 @@ describe('7. words: every instruction names what to tap, what opens, what to pic
   it('RATCHET: a tour card that opens a row says so, and says what to pick, every chip of the key', () => {
     for (const t of texts().filter((x) => x.tray)) {
       assert.match(t.text, /\b(A row|Two rows) of settings opens?\b/, `${t.id}: does not say what opens`);
-      assert.match(t.text, /\bpick\b/, `${t.id}: does not say what to pick`);
+      // Age-13 pass (rule 34): "A row of settings opens. Pick …" is two sentences, so Pick may lead one.
+      assert.match(t.text, /\b[Pp]ick\b/, `${t.id}: does not say what to pick`);
       assert.ok(quoted(t.text).length > 0, t.id);
     }
-    assert.match(tour('ratio').line, /pick 2:1 GENTLE, 4:1 MEDIUM, 8:1 STRONG or 20:1 ALMOST A WALL/);
-    assert.match(tour('env').line, /ATTACK 0\.5 ms FAST, 5 ms, 25 ms PUNCH or 100 ms \(milliseconds\), and RELEASE 30 ms, 120 ms or 500 ms/);
-    assert.match(tour('makeup').line, /pick 0 dB or \+6 dB/);
-    assert.match(tour('src').line, /pick CLICK 120, SINE 440 Hz \(hertz\) or PINK NOISE/);
+    assert.match(tour('ratio').line, /Pick 2:1 GENTLE, 4:1 MEDIUM, 8:1 STRONG or 20:1 ALMOST A WALL/);
+    assert.match(tour('env').line, /Pick ATTACK 0\.5 ms FAST, 5 ms, 25 ms PUNCH or 100 ms \(milliseconds\)\. Pick RELEASE 30 ms, 120 ms or 500 ms\./);
+    assert.match(tour('makeup').line, /Pick 0 dB or \+6 dB/);
+    assert.match(tour('src').line, /Pick CLICK 120, SINE 440 Hz \(hertz\) or PINK NOISE/);
   });
   it('RATCHET: every option label quoted is drawn on the page, character for character', () => {
     for (const t of texts()) for (const q of quoted(t.text)) assert.ok(LABELS.has(q) || [...LABELS].some((l) => l.startsWith(`${q} `)), `${t.id}: "${q}" is not a label on the page`);
   });
   it('RATCHET (addendum): ATTACK and RELEASE are reached through SPEED, and the walk’s own lines say so', () => {
     for (const t of [...walk.steps.flatMap((s) => (s.keep ?? []).map((k) => k.hint)), ...walk.steps.flatMap((s) => (s.requires ?? []).map((r) => r.restore))]) {
-      if (/\b(ATTACK|RELEASE)\b/.test(t) && /\bpick\b/.test(t)) assert.match(t, /tap SPEED and, under (ATTACK|RELEASE), pick/, t);
+      if (/\b(ATTACK|RELEASE)\b/.test(t) && /\bpick\b/.test(t)) assert.match(t, /\b[Tt]ap SPEED and, under (ATTACK|RELEASE), pick/, t);
     }
   });
   it('action → result: the tap first, then (its own sentence) what changes and where to look', () => {
@@ -614,13 +615,17 @@ describe('7. words: every instruction names what to tap, what opens, what to pic
       assert.ok(c.line.split(/(?<=\.)\s+/).length >= 2, `${c.id}: the result is its own sentence`);
     }
     for (const id of ['thresh', 'env', 'makeup']) assert.match(tour(id).line, /OUT/, id);
-    assert.match(tour('ratio').line, /the strip hangs deeper/, 'the strip the cards before it place under OUT');
+    assert.match(tour('ratio').line, /the deeper the strip\./, 'the strip the cards before it place under OUT');
     assert.match(tour('src').line, /IN/);
   });
-  it('the effect described accurately, true for every option: MAKEUP lifts the sound, not its GR; the strip hangs deeper with RATIO only "over THRESH"', () => {
-    assert.match(tour('makeup').line, /at \+6 dB the sound on the OUT side stands taller, while GR stays the same/);
+  it('the effect described accurately, true for every option: MAKEUP turns the sound up, not its GR; the strip goes deeper with RATIO only "over THRESH"', () => {
+    assert.match(tour('makeup').line, /MAKEUP turns up everything that leaves the compressor\. At \+6 dB the sound on the OUT side is drawn taller, but GR stays the same\./);
     assert.doesNotMatch(tour('makeup').line, /past (its|the) dotted outline/, 'at 0.5 ms FAST the spike stays 4 dB under it even at +6 dB');
     assert.match(tour('ratio').line, /a click over THRESH is turned down/);
+    // Rule 34: the dynamics words are said in everyday words the first time.
+    assert.match(tour('thresh').line, /^THRESH is the level where the compressor starts turning loud parts down\./);
+    assert.match(tour('ratio').line, /RATIO sets how hard a click over THRESH is turned down\./);
+    assert.match(tour('env').line, /They set how fast the strip under OUT dips and returns\./);
   });
 });
 
@@ -632,7 +637,7 @@ describe('8. the opening card, abbreviations, done lines', () => {
     assert.equal(`${learn} ${next}`.split(/(?<=[.!?])\s+/).filter((x) => x.trim()).length, 2);
     assert.doesNotMatch(`${learn} ${next}`, PARTS);
     assert.doesNotMatch(`${learn} ${next}`, /\byour\b/i);
-    assert.match(next, /^You’ll set the squeeze yourself/);
+    assert.match(next, /^You’ll set the compressor yourself/);
   });
   const map = walk.abbreviations ?? {};
   const TOKEN: Record<string, RegExp> = { GR: /\bGR\b/, THRESH: /\bTHRESH\b/, dB: /\bdB\b/, dBFS: /\bdBFS\b/, ms: /\d\s?ms\b/, Hz: /\bHz\b/, BPM: /\bBPM\b/ };
@@ -679,9 +684,9 @@ describe('8. the opening card, abbreviations, done lines', () => {
     }
     assert.deepEqual(walk.steps.map((s) => s.doneLine), [
       'You picked CLICK 120 and pressed play.',
-      'You took ATTACK from 25 ms PUNCH to 0.5 ms FAST.',
-      'You rode THRESH from −30 dB up to −20 dB.',
-      'You stepped RATIO from 2:1 GENTLE to 20:1 ALMOST A WALL.',
+      'You picked ATTACK 25 ms PUNCH, then 0.5 ms FAST.',
+      'You moved THRESH from −30 dB up to −20 dB.',
+      'You tried RATIO from 2:1 GENTLE up to 20:1 ALMOST A WALL.',
       'You set MAKEUP to +6 dB.',
     ]);
   });
@@ -700,11 +705,20 @@ describe('9. the lab’s CURRENT words, pinned: a content.ts change re-checks th
   });
   it('the NOTICEs as content.ts has them today', () => {
     assert.deepEqual(src.map((s: { notice: string }) => s.notice), [
-      'On OUT the amber strip dips on each click: GR PEAK reads 5.5 dB. The spike passes almost whole, about 1 dB lower. With sound on, GR kicks about 3–5 dB, then falls back to 0.0.',
-      'At 25 ms PUNCH, GR PEAK reads 0.0 dB and the spike passes untouched. At 0.5 ms FAST, GR PEAK reads 13.0 dB and the spike on OUT is squeezed, about 10 dB lower.',
-      'At −30 dB, GR holds at about 7 dB. At −20 dB it falls to 0.0.',
-      'GR reads about 5, 7, 8, then 9 dB, never past the 10 dB the tone goes over.',
+      'On OUT the amber strip dips on each click, and GR PEAK reads 5.5 dB. The spike gets through almost whole, about 1 dB lower. With sound on, GR jumps to about 3–5 dB, then falls back to 0.0.',
+      'At 25 ms PUNCH, GR PEAK reads 0.0 dB and the spike gets through untouched. At 0.5 ms FAST, GR PEAK reads 13.0 dB. The spike on OUT is turned down, about 10 dB lower.',
+      'At −30 dB, GR stays at about 7 dB. At −20 dB it falls to 0.0.',
+      'GR reads about 5, 7, 8, then 9 dB. It never passes 10 dB, the amount the tone goes over THRESH.',
       'OUT gets louder, but GR stays the same.',
+    ]);
+  });
+  it('the WHYs as content.ts has them (age-13 pass, rule 34): ATTACK, RELEASE, THRESH, RATIO and MAKEUP in everyday words', () => {
+    assert.deepEqual(src.map((s: { why: string }) => s.why), [
+      'The compressor starts turning each hit down as it goes over THRESH. It lets go again at the RELEASE speed. At 5 ms ATTACK it starts just after the click’s loudest moment.',
+      'ATTACK is how fast the compressor starts turning a sound down. The click lasts only 5 ms, so it is over before a slow ATTACK starts. A fast ATTACK catches the hit itself.',
+      'The tone’s loudest moments are near −20 dBFS. With THRESH above that, nothing goes over it. So the compressor turns nothing down.',
+      'A higher RATIO turns down more of the part that goes over THRESH. But it can only turn down that part, so GR never passes 10 dB.',
+      'MAKEUP turns the sound up after the compressor. It changes how loud you hear it, not how much is turned down.',
     ]);
   });
 });

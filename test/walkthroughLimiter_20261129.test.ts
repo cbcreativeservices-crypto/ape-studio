@@ -157,11 +157,19 @@ describe('1. content', () => {
     // A DO that says "Keep …" carries it as `given`, shown only while true.
     assert.equal(step('limiter.hits').given, 'Keep CEILING at −45 dB.');
     assert.ok(step('limiter.hits').do.startsWith(step('limiter.hits').given!));
-    assert.equal(step('limiter.sum').notice, 'GR holds at about 15 dB.');
+    assert.equal(step('limiter.sum').notice, 'GR stays at about 15 dB.');
     assert.equal(step('limiter.lower').notice, 'GR rises to about 25 dB.');
     assert.equal(step('limiter.raise').notice, 'GR reads 0.0.');
     assert.equal(step('limiter.steady').notice, 'GR barely changes on the steady tone.');
-    assert.equal(step('limiter.hits').notice, 'At 30 ms GR flicks up and is gone. At 500 ms it falls back so slowly it never reaches 0.0 before the next hit.');
+    assert.equal(step('limiter.hits').notice, 'At 30 ms, GR jumps up and drops back fast. At 500 ms it falls back so slowly that it never reaches 0.0 before the next hit.');
+    // Age-13 pass (rule 34): the WHYs in everyday words.
+    assert.deepEqual(walk.steps.map((s: Step) => s.why), [
+      'The tone’s loudest point is −20 dBFS. That is 15 dB over the ceiling, so the limiter turns it down by that much.',
+      'The ceiling is now 10 dB lower. So the tone’s peak sits 10 dB further over it, and GR grows by 10 dB.',
+      'The tone’s loudest point is now under the ceiling, so it gets through untouched. With nothing over the ceiling, the limiter has nothing to do.',
+      'RLS is how fast the limiter lets go after a peak. A steady tone stays at the same level, so the limiter never gets a moment to let go.',
+      'A slow RLS keeps the sound turned down between hits. That is how heavy limiting makes the hits stand out less.',
+    ]);
     // The RLS sequences follow the order the DO names them.
     const rlsSeq = (id: string) => (E.ruleLeaves(step(id).done as Rule) as { param?: string; eq?: number }[]).filter((r) => r.param === 'rls').map((r) => r.eq);
     assert.deepEqual(rlsSeq('limiter.steady'), [30, 120, 500]);
@@ -438,7 +446,7 @@ describe('5. the text is always true for what is on screen', () => {
       assert.equal(RQ.viewRestore({ kind: 'tour', at: 1, card, first: false }, START), null, id);
       const r = RQ.viewRestore({ kind: 'tour', at: 1, card, first: false }, { ...START, source: 'sine' });
       assert.ok(r, id);
-      assert.deepEqual(r.lines, ['This source is steady, not single hits. Tap SOURCE and pick CLICK 120 to see each hit flatten at the ceiling.']);
+      assert.deepEqual(r.lines, ['This source is steady, not single hits. Tap SOURCE and pick CLICK 120 to see the top of each hit stop at the ceiling.']);
       assert.deepEqual(r.tap, ['key:src', 'chip:src']);
     }
     assert.equal(RQ.viewRestore({ kind: 'tour', at: 2, card: tour('readouts'), first: false }, { ...START, source: 'pink' }), null);
@@ -446,14 +454,14 @@ describe('5. the text is always true for what is on screen', () => {
   it('the "First, …" lines, in order: SINE, then ▶, then a kept value; with all met, the DO alone', () => {
     const lower2 = RQ.stepDoNow(step('limiter.lower'), { ...START, ceiling: -35 });
     assert.deepEqual(lower2.lead, [
-      'First, tap SOURCE and pick SINE 440 Hz (hertz): these GR (GAIN REDUCTION) numbers are for the steady tone.',
-      'Then tap the play button at the top to play: GR (GAIN REDUCTION) is measured only from the live sound.',
+      'First, tap SOURCE and pick SINE 440 Hz (hertz). These GR (GAIN REDUCTION) numbers are for the steady tone.',
+      'Then tap the play button at the top to play. GR (GAIN REDUCTION) is measured only while the sound plays.',
     ]);
     assert.deepEqual(lower2.tap, ['key:src', 'chip:src', 'play']);
     assert.deepEqual(RQ.stepDoNow(step('limiter.lower'), { ...START, source: 'sine', playing: true }).lead, []);
     // Step 5: ▶ (a precondition), then CEILING −45 (a keep); CLICK is the task itself.
     const hits = RQ.stepDoNow(step('limiter.hits'), { ...START, source: 'sine', ceiling: -40, rls: 500 });
-    assert.deepEqual(hits.lead, ['First, tap the play button at the top to play: GR (GAIN REDUCTION) is measured only from the live sound.', 'Then CEILING needs to read −45 dB: drag the CEILING slider to −45 dB.']);
+    assert.deepEqual(hits.lead, ['First, tap the play button at the top to play. GR (GAIN REDUCTION) is measured only while the sound plays.', 'Then drag the CEILING slider to −45 dB.']);
     // CEILING off: "Keep CEILING …" is left out (never "keep" a value not there).
     assert.equal(hits.text, 'Tap SOURCE and pick CLICK 120, then tap RLS and pick 30 ms, then 500 ms.');
     const held = RQ.stepDoNow(step('limiter.hits'), { ...START, source: 'sine', ceiling: -45, rls: 500, playing: true });
@@ -589,10 +597,11 @@ describe('7. words: every instruction names what to tap, what opens, what to pic
   it('RATCHET: a tour card that opens a row says so, and says what to pick — every chip', () => {
     for (const t of texts().filter((x) => x.tray)) {
       assert.match(t.text, /\bA row of settings opens\b/, `${t.id}: does not say what opens`);
-      assert.match(t.text, /\bpick\b/, `${t.id}: does not say what to pick`);
+      // Age-13 pass (rule 34): "A row of settings opens. Pick …" is two sentences, so Pick may lead one.
+      assert.match(t.text, /\b[Pp]ick\b/, `${t.id}: does not say what to pick`);
     }
-    assert.match(tour('rls').line, /pick 30 ms, 120 ms or 500 ms/);
-    assert.match(tour('src').line, /pick CLICK 120, SINE 440 Hz \(hertz\) or PINK NOISE/);
+    assert.match(tour('rls').line, /Pick 30 ms, 120 ms or 500 ms/);
+    assert.match(tour('src').line, /Pick CLICK 120, SINE 440 Hz \(hertz\) or PINK NOISE/);
   });
   it('RATCHET: every option label quoted is drawn on the page, character for character', () => {
     // "30, 120 and 500 ms" (step 4) names the RLS values in one list.
@@ -607,12 +616,13 @@ describe('7. words: every instruction names what to tap, what opens, what to pic
     assert.match(tour('ceiling').line, /Drag the slider/);
   });
   it('the effect described accurately: a limiter caps peaks at the ceiling; under it, the sound passes', () => {
-    assert.match(walk.walkIntro!.learn, /keeps peaks under a set level and lets the rest through untouched/);
+    assert.match(walk.walkIntro!.learn, /keeps the loudest moments under a set level and leaves the rest alone/);
     assert.match(tour('ceiling').line, /the level the output must not pass/);
-    assert.match(tour('display').line, /amber dashed lines mark the ceiling, over a dotted outline of the hit before the limiter/);
+    assert.match(tour('display').line, /amber dashed lines mark the ceiling\. A dotted outline shows the hit before the limiter\./);
+    assert.match(tour('readouts').line, /GR is how far the limiter turns the sound down right now, while the sound plays\./);
     assert.match(tour('rls').line, /how fast the limiter lets go after a peak/);
     // Stopped, the GR cell reads "— dB", or on SINE with sound off a MODEL value (seen on the web preview): the card says both.
-    assert.match(tour('play').line, /GR is measured only while it plays; stopped, it reads — dB or MODEL\./);
+    assert.match(tour('play').line, /GR is measured only while it plays\. Stopped, it reads — dB or MODEL\./);
   });
 });
 
@@ -674,7 +684,7 @@ describe('8. the opening card, abbreviations, done lines', () => {
       assert.ok(s.doneLine && s.doneLine.length <= SG.DONE_LINE_MAX, `${s.id}: ${s.doneLine?.length}`);
       assert.match(s.doneLine!, /^You /, s.id);
     }
-    assert.equal(step('limiter.steady').doneLine, 'You stepped RLS through 30, 120 and 500 ms.');
+    assert.equal(step('limiter.steady').doneLine, 'You tried RLS at 30, 120 and 500 ms.');
   });
 });
 

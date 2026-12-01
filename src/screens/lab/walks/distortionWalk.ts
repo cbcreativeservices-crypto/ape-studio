@@ -62,17 +62,17 @@ import { stepsWith } from './stepsWith';
  *   playing — the OVERSAMPLING step is heard, not seen.
  */
 const NEEDS = {
-  sine: { rule: { state: 'source', eq: 'sine' }, restore: 'On PINK NOISE the display still draws a sine (NOISE · SINE DRAWN). Tap SOURCE and pick SINE 220 Hz (hertz) to see the sine you hear.', tap: ['key:src', 'chip:src'] },
-  mix100: { rule: { param: 'mix', eq: 1 }, restore: 'To see the wave reach the red 0 dBFS (decibels full scale) lines, tap MIX and pick 100%: 50% PARALLEL keeps it smaller.', tap: ['key:mix', 'chip:mix'] },
-  drive24: { rule: { param: 'drive', min: 24 }, restore: 'To see each shape, drag the DRIVE slider to +24 dB (decibels) or more: below +20 dB HARD (FLAT TOPS) has nothing to cut.', tap: ['lane:drive'] },
-  playing: { rule: { state: 'playing' }, restore: 'To hear it, tap the play button at the top to play.', tap: ['play'] },
+  sine: { rule: { state: 'source', eq: 'sine' }, restore: 'Tap SOURCE and pick SINE 220 Hz (hertz). On PINK NOISE the display still draws a sine (NOISE · SINE DRAWN).', tap: ['key:src', 'chip:src'] },
+  mix100: { rule: { param: 'mix', eq: 1 }, restore: 'Tap MIX and pick 100%. On 50% PARALLEL the wave stays below the red lines.', tap: ['key:mix', 'chip:mix'] },
+  drive24: { rule: { param: 'drive', min: 24 }, restore: 'Drag the DRIVE slider to +24 dB (decibels) or more. Below +20 dB, HARD (FLAT TOPS) has nothing to cut off.', tap: ['lane:drive'] },
+  playing: { rule: { state: 'playing' }, restore: 'Tap the play button at the top to play.', tap: ['play'] },
 } satisfies Record<string, Requirement>;
 
 /** TYPE back on HARD (FLAT TOPS), asked only while it is not (rule 31). */
-const HARD_FIRST = { rule: { param: 'type', eq: 0 }, hint: 'First, TYPE needs to read HARD (FLAT TOPS): tap TYPE and pick HARD (FLAT TOPS).' } as const;
+const HARD_FIRST = { rule: { param: 'type', eq: 0 }, hint: 'First, tap TYPE and pick HARD (FLAT TOPS).' } as const;
 /** DRIVE back on +24 dB (step 5), asked only while it is not: whole dB, so
  *  ±4 % takes +24 alone. */
-const DRIVE24_FIRST = { rule: { param: 'drive', near: 24 }, hint: 'First, DRIVE needs to read +24 dB: drag the DRIVE slider to +24 dB.' } as const;
+const DRIVE24_FIRST = { rule: { param: 'drive', near: 24 }, hint: 'First, drag the DRIVE slider to +24 dB.' } as const;
 
 export const DISTORTION_WALK: Walk | undefined = {
   id: 'distortion.explore',
@@ -81,7 +81,7 @@ export const DISTORTION_WALK: Walk | undefined = {
   intro: DISTORTION_SCREEN_GUIDES.explore.intro,
   // The opening card (rulebook 2): calm, no controls named.
   walkIntro: {
-    learn: 'How bending a wave’s shape adds new tones (harmonics), and how the bend decides which.',
+    learn: 'How bending a wave adds new tones (harmonics), and how the kind of bend decides which.',
     next: 'You’ll bend the wave yourself and see each change as it happens.',
   },
   // The end card's "run this guide again" line: the big button, then the header ⓘ.
@@ -95,12 +95,12 @@ export const DISTORTION_WALK: Walk | undefined = {
   },
   tour: tourWith({
     display: {
-      line: 'The display: the sine enters at IN, passes the green DRIVE stage and leaves at OUT. Where the wave on the OUT side flattens at the red 0 dBFS (decibels full scale) lines, clipping adds harmonics.',
+      line: 'A smooth tone (a sine) enters the display at IN, passes the green DRIVE stage and leaves at OUT. Where OUT is cut flat at the red 0 dBFS (decibels full scale) lines, that clipping adds harmonics.',
       introduces: ['display'],
       requires: [NEEDS.sine],
     },
     readouts: {
-      line: 'The readouts show TYPE, DRIVE and MIX: the shape of the bend, how hard the sound is pushed, and how much of the bent sound you hear. Long-press one for its lesson.',
+      line: 'The readouts show TYPE, DRIVE and MIX. TYPE is the shape of the bend. DRIVE is how much the sound is turned up first. MIX is how much bent sound you hear. Long-press one for its lesson.',
       introduces: ['bezel:type', 'bezel:drive', 'bezel:mix'],
       // About the readouts, true whatever the settings: assumes nothing.
       requires: [],
@@ -112,7 +112,7 @@ export const DISTORTION_WALK: Walk | undefined = {
       id: 'drive',
       anchor: ['lane:drive', 'key:drive', 'bezel:drive', 'glass:out'],
       title: 'DRIVE',
-      line: 'DRIVE sets how hard the sound is pushed into the DRIVE stage. Drag the slider (or tap − / +) from +6 to +36 dB (decibels), and watch the dashed DRIVEN wave on the OUT side grow past the red lines.',
+      line: 'DRIVE turns the sound up before the stage bends it. Drag the slider, or tap − or +, from +6 to +36 dB (decibels). At OUT, watch the dashed DRIVEN wave pass the red lines, the loudest level allowed.',
       introduces: ['lane:drive', 'key:drive'],
       tapTargets: ['lane:drive'],
       requires: [],
@@ -121,7 +121,7 @@ export const DISTORTION_WALK: Walk | undefined = {
       'type',
       'key:type',
       'TYPE',
-      'Tap TYPE. A row of settings opens: pick HARD (FLAT TOPS), SOFT (ROUNDED) or TUBE (LOPSIDED). That picks the shape of the bend, so you see the tops at OUT cut flat, rounded off, or bent unevenly.',
+      'Tap TYPE. A row of settings opens. Pick HARD (FLAT TOPS), SOFT (ROUNDED) or TUBE (LOPSIDED). Each one bends the wave a different way. At OUT the tops are cut flat, rounded off, or uneven.',
       ['bezel:type', 'glass:out'],
       ['key:type'],
       [NEEDS.drive24],
@@ -130,7 +130,7 @@ export const DISTORTION_WALK: Walk | undefined = {
       'oversampling',
       'key:oversampling',
       'OVERSAMPLING',
-      'Tap OVERSAMPLING. A row of settings opens: pick ON (CLEAN) or OFF (ALIASING). The display does not change: you hear it on SINE 5 kHz (5,000 hertz), where OFF adds off-key tones.',
+      'Tap OVERSAMPLING. A row of settings opens. Pick ON (CLEAN) or OFF (ALIASING). The display does not change. You hear it on SINE 5 kHz (5,000 hertz), where OFF adds wrong, off-key tones.',
       ['glass:out'],
       ['key:oversampling'],
       [],
@@ -139,7 +139,7 @@ export const DISTORTION_WALK: Walk | undefined = {
       'mix',
       'key:mix',
       'MIX',
-      'Tap MIX. A row of settings opens: pick 100% or 50% PARALLEL. 50% PARALLEL blends the clean, undriven sound back in with the bent one, so the wave on the OUT side gets smaller.',
+      'Tap MIX. A row of settings opens. Pick 100% or 50% PARALLEL. 50% PARALLEL mixes the clean sound from before DRIVE in with the bent one. The wave at OUT gets smaller.',
       ['bezel:mix', 'glass:out'],
       ['key:mix'],
       [],
@@ -148,12 +148,12 @@ export const DISTORTION_WALK: Walk | undefined = {
       'src',
       'key:src',
       'SOURCE',
-      'Tap SOURCE. A row of settings opens: pick SINE 220 Hz (hertz), SINE 5 kHz or PINK NOISE. Watch IN: the display always draws a sine, and on PINK NOISE it says NOISE · SINE DRAWN.',
+      'Tap SOURCE. A row of settings opens. Pick SINE 220 Hz (hertz), SINE 5 kHz or PINK NOISE (a hiss). Watch IN. The display always draws a sine. On PINK NOISE it says NOISE · SINE DRAWN.',
       ['glass:in'],
       ['key:src'],
       [],
     ),
-    controlCard('play', 'play', 'PLAY', 'Tap the play button at the top to play the source through the distortion; tap it again to stop it. The display moves either way, sound on or off.', ['glass:in', 'glass:out'], ['play'], []),
+    controlCard('play', 'play', 'PLAY', 'Tap the play button at the top to hear the source through the distortion, and tap it again to stop. The display moves whether the sound is on or off.', ['glass:in', 'glass:out'], ['play'], []),
   ]),
   steps: stepsWith('distortion', [
     // 1. "Drag the DRIVE slider down to +12 dB. Then tap the play button at the top to
@@ -176,7 +176,7 @@ export const DISTORTION_WALK: Walk | undefined = {
     //    and MIX 100%.
     {
       id: 'distortion.clip',
-      doneLine: 'You raised DRIVE to +36 dB: the tops are cut flat.',
+      doneLine: 'You turned DRIVE up to +36 dB. The tops are cut flat.',
       done: { all: [{ param: 'type', eq: 0 }, { param: 'drive', min: 35.5, show: 36 }] },
       keep: [HARD_FIRST],
       requires: [NEEDS.mix100],

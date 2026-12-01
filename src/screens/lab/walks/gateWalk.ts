@@ -83,13 +83,13 @@ const NEEDS = {
    *  route-dependent (the phone speaker's high-pass moves its level). */
   click: {
     rule: { state: 'source', eq: 'click' },
-    restore: 'These GR (GAIN REDUCTION) readings are for the click: tap SOURCE and pick CLICK 90.',
+    restore: 'Tap SOURCE and pick CLICK 90. These GR (GAIN REDUCTION) readings are for the click.',
     tap: ['key:src', 'chip:src'],
   },
   /** GR is measured live: "— dB" and an empty ladder while stopped. */
   playing: {
     rule: { state: 'playing' },
-    restore: 'GR (GAIN REDUCTION) reads only the live sound: tap the play button at the top to play.',
+    restore: 'Tap the play button at the top to play. GR (GAIN REDUCTION) reads only while the sound plays.',
     tap: ['play'],
   },
   /** Step 1's NOTICE: at THRESH −35 dB each click opens the gate. */
@@ -102,7 +102,7 @@ const NEEDS = {
    *  barely starts to close before the next hit. */
   rlsCloses: {
     rule: { param: 'rls', max: 100 },
-    restore: 'This step watches the gate close between hits: tap RLS (RELEASE) and pick 20 ms CHATTER or 100 ms (milliseconds).',
+    restore: 'Tap RLS (RELEASE) and pick 20 ms CHATTER or 100 ms (milliseconds). This step watches the gate close between hits.',
     tap: ['key:rls', 'chip:rls'],
   },
   /** Steps 3–5: the gate shut between hits needs THRESH −50 dB … */
@@ -114,7 +114,7 @@ const NEEDS = {
   /** … and, for steps 3 and 4, the fast close. */
   rls20: {
     rule: { param: 'rls', eq: 20 },
-    restore: 'Tap RLS (RELEASE) and pick 20 ms CHATTER (milliseconds), the release this step describes.',
+    restore: 'Tap RLS (RELEASE) and pick 20 ms CHATTER (milliseconds), the setting this step uses.',
     tap: ['key:rls', 'chip:rls'],
   },
 } satisfies Record<string, Requirement>;
@@ -128,7 +128,7 @@ const PLAY_FIRST = { rule: { state: 'playing' }, hint: 'First, tap the play butt
  *  CLICK: PINK NOISE draws a steady band ("NOISE · PEAKS ≈ −20 dBFS"). */
 const CLICK_ON_GLASS: Requirement = {
   rule: { state: 'source', eq: 'click' },
-  restore: 'This source is a steady noise, not single hits. Tap SOURCE and pick CLICK 90 to see each hit and the gap the gate takes.',
+  restore: 'This source is a steady noise, not single hits. Tap SOURCE and pick CLICK 90 to see each hit and what the gate turns down.',
   tap: ['key:src', 'chip:src'],
 };
 
@@ -155,12 +155,12 @@ export const GATE_WALK: Walk | undefined = {
   },
   tour: tourWith({
     display: {
-      line: 'The display: each hit enters at IN, where dashed lines mark THRESH (THRESHOLD), passes the green GATE stage and leaves at OUT over a dotted outline of the hit untouched.',
+      line: 'On the display, each hit enters at IN, where dashed lines mark THRESH (THRESHOLD). It passes the green GATE stage and leaves at OUT. There, a dotted outline shows the hit untouched.',
       introduces: ['display'],
       requires: [CLICK_ON_GLASS],
     },
     readouts: {
-      line: 'The readouts show THRESH, RANGE and GR (GAIN REDUCTION): how far the gate turns the sound down right now. Long-press one for its lesson.',
+      line: 'The readouts show THRESH, RANGE and GR (GAIN REDUCTION). GR is how far the gate turns the sound down right now. Long-press one for its lesson.',
       introduces: ['bezel:thresh', 'bezel:range', 'bezel:gr'],
       // About the readouts, true whatever the source: assumes nothing.
       requires: [],
@@ -172,7 +172,7 @@ export const GATE_WALK: Walk | undefined = {
       id: 'thresh',
       anchor: ['lane:thresh', 'key:thresh', 'bezel:thresh', 'glass:in', 'glass:out'],
       title: 'THRESH',
-      line: 'THRESH is the level a hit must rise above to open the gate. Drag the slider (or tap − / +) from −50 to −20 dB (decibels), and watch how much of each hit gets through on the OUT side.',
+      line: 'THRESH is the level a hit must rise above to open the gate. Drag the slider (or tap − or +) from −50 to −20 dB (decibels). Watch how much of each hit gets through on the OUT side.',
       introduces: ['lane:thresh', 'key:thresh'],
       tapTargets: ['lane:thresh'],
       requires: [CLICK_ON_GLASS],
@@ -185,7 +185,7 @@ export const GATE_WALK: Walk | undefined = {
       'range',
       'key:range',
       'RANGE',
-      'RANGE sets how far down the gate turns the sound when it closes. While the sound plays, tap RANGE: a row of settings opens. Pick −20 dB GENTLE, −40 dB or −70 dB SILENCE, and watch GR.',
+      'RANGE sets how far down the gate turns the sound when it closes. While the sound plays, tap RANGE and a row of settings opens. Pick −20 dB GENTLE, −40 dB or −70 dB SILENCE, and watch GR.',
       ['bezel:range', 'bezel:gr', 'glass:gr'],
       ['key:range'],
       [],
@@ -194,7 +194,7 @@ export const GATE_WALK: Walk | undefined = {
       'hold',
       'key:hold',
       'HOLD',
-      'HOLD sets how long the gate waits before it starts to close. While the sound plays, tap HOLD: a row of settings opens. Pick 0 ms, 10 ms or 100 ms (milliseconds), and watch GR.',
+      'HOLD sets how long the gate waits before it starts to close. While the sound plays, tap HOLD and a row of settings opens. Pick 0 ms, 10 ms or 100 ms (milliseconds), and watch GR.',
       ['bezel:gr', 'glass:gr', 'glass:out'],
       ['key:hold'],
       [],
@@ -203,7 +203,7 @@ export const GATE_WALK: Walk | undefined = {
       'rls',
       'key:rls',
       'RLS (RELEASE)',
-      'RLS (RELEASE) sets how fast the gate closes once HOLD runs out. While the sound plays, tap RLS: a row of settings opens. Pick 20 ms CHATTER, 100 ms or 500 ms, and watch how fast GR climbs.',
+      'RLS (RELEASE) sets how fast the gate closes once HOLD runs out. While the sound plays, tap RLS and a row of settings opens. Pick 20 ms CHATTER, 100 ms or 500 ms, and watch how fast GR goes up.',
       ['bezel:gr', 'glass:gr', 'glass:out'],
       ['key:rls'],
       [],
@@ -212,7 +212,7 @@ export const GATE_WALK: Walk | undefined = {
       'src',
       'key:src',
       'SOURCE',
-      'Tap SOURCE. A row of settings opens: pick CLICK 90 or PINK NOISE. Watch the sound enter on IN. With CLICK, the slider sets its tempo in BPM (beats per minute).',
+      'Tap SOURCE. A row of settings opens. Pick CLICK 90 or PINK NOISE. Watch the sound enter at IN. With CLICK picked, the slider sets how fast it clicks, in BPM (beats per minute).',
       ['glass:in'],
       ['key:src'],
       [],
@@ -221,7 +221,7 @@ export const GATE_WALK: Walk | undefined = {
       'play',
       'play',
       'PLAY',
-      'Tap the play button at the top to play the source through the gate; tap it again to stop it. The display moves either way, sound on or off. GR and its ladder read only while it plays.',
+      'Tap the play button at the top to play the source, and tap it again to stop it. The display moves either way, sound on or off. GR and its ladder read only while it plays.',
       ['bezel:gr', 'glass:gr'],
       ['play'],
       [],
@@ -236,7 +236,7 @@ export const GATE_WALK: Walk | undefined = {
       id: 'gate.open',
       doneLine: 'You played CLICK 90 with THRESH at −35 dB.',
       done: { all: [{ state: 'source', eq: 'click' }, { param: 'thresh', near: -35, tol: 0.5 }, { state: 'playing' }] },
-      keep: [{ rule: { param: 'thresh', near: -35, tol: 0.5 }, hint: 'First, THRESH needs to read −35 dB: drag the THRESH slider to −35 dB.' }],
+      keep: [{ rule: { param: 'thresh', near: -35, tol: 0.5 }, hint: 'First, drag the THRESH slider to −35 dB.' }],
       requires: [NEEDS.click, NEEDS.playing, NEEDS.thresh35, NEEDS.rlsCloses],
       tapTargets: ['lane:thresh', 'key:src', 'chip:src', 'play'],
       anchor: ['play', 'key:src', 'glass:in'],
@@ -260,7 +260,7 @@ export const GATE_WALK: Walk | undefined = {
     //     RANGE −20 → −40 → −70 (it opens at −40), while THRESH and RLS hold.
     {
       id: 'gate.range',
-      doneLine: 'You stepped RANGE through −20, −40 and −70 dB.',
+      doneLine: 'You tried RANGE at −20, −40 and −70 dB.',
       done: {
         all: [
           { param: 'thresh', near: -50, tol: 0.5 },
@@ -293,8 +293,8 @@ export const GATE_WALK: Walk | undefined = {
       },
       keep: [
         PLAY_FIRST,
-        { rule: { param: 'thresh', near: -50, tol: 0.5 }, hint: 'First, THRESH needs to read −50 dB: drag the THRESH slider to −50 dB.' },
-        { rule: { param: 'rls', eq: 20 }, hint: 'First, RLS needs to read 20 ms CHATTER: tap RLS and pick 20 ms CHATTER.' },
+        { rule: { param: 'thresh', near: -50, tol: 0.5 }, hint: 'First, drag the THRESH slider to −50 dB.' },
+        { rule: { param: 'rls', eq: 20 }, hint: 'First, tap RLS and pick 20 ms CHATTER.' },
       ],
       requires: [NEEDS.click, NEEDS.playing, NEEDS.thresh50, NEEDS.rls20],
       tapTargets: ['play', 'lane:thresh', 'key:rls', 'chip:rls', 'key:hold', 'chip:hold'],
@@ -309,7 +309,7 @@ export const GATE_WALK: Walk | undefined = {
       // "Keep …" only while THRESH (and ▶) hold; otherwise the keep hints lead.
       given: 'Keep THRESH at −50 dB.',
       done: { all: [{ param: 'thresh', near: -50, tol: 0.5 }, { state: 'playing' }, { param: 'rls', eq: 500 }] },
-      keep: [PLAY_FIRST, { rule: { param: 'thresh', near: -50, tol: 0.5 }, hint: 'First, THRESH needs to read −50 dB: drag the THRESH slider to −50 dB.' }],
+      keep: [PLAY_FIRST, { rule: { param: 'thresh', near: -50, tol: 0.5 }, hint: 'First, drag the THRESH slider to −50 dB.' }],
       requires: [NEEDS.click, NEEDS.playing, NEEDS.thresh50],
       tapTargets: ['play', 'lane:thresh', 'key:rls', 'chip:rls'],
       anchor: ['key:rls', 'bezel:gr', 'glass:gr', 'glass:out'],

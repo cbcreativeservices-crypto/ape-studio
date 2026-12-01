@@ -64,7 +64,7 @@ function stepsOf(labId: LabId): WalkStep[] {
  */
 const CLICK_ON_GLASS: Requirement = {
   rule: { state: 'source', eq: 'click' },
-  restore: 'A steady sound draws a band, not separate clicks. Set SOURCE to CLICK 120 to see them.',
+  restore: 'A steady sound shows as a band, not as separate clicks. To see the clicks, tap SOURCE and pick CLICK 120.',
   tap: ['key:src', 'chip:src'],
 };
 
@@ -86,12 +86,12 @@ export const DELAY_WALK: Walk = {
   abbreviations: { FDBK: 'FEEDBACK', ms: 'milliseconds', k: '1,000 hertz', Hz: 'hertz', BPM: 'beats per minute' },
   tour: tourWith({
     display: {
-      line: 'The display: the click enters at IN, passes the green DELAY stage and leaves at OUT. Watch the OUT side: each gray click is followed by a blue echo, a copy of it played a moment later.',
+      line: 'This is the display. The click comes in at IN, goes through the green DELAY stage and leaves at OUT. Watch the OUT side. Each gray click is followed by a blue echo, a copy of it played a moment later.',
       introduces: ['display'],
       requires: [CLICK_ON_GLASS],
     },
     readouts: {
-      line: 'The readouts show TIME, FDBK (FEEDBACK) and MIX, the three settings that shape the echoes. Long-press one for its lesson.',
+      line: 'The readouts show TIME, FDBK (FEEDBACK) and MIX. These are the three settings that change the echoes. Long-press one for its lesson.',
       introduces: ['bezel:time', 'bezel:fdbk', 'bezel:mix'],
       // About the readouts, true whatever the source: assumes nothing.
       requires: [],
@@ -106,16 +106,16 @@ export const DELAY_WALK: Walk = {
       id: 'time',
       anchor: ['lane:time', 'key:time', 'bezel:time', 'glass:out'],
       title: 'TIME',
-      line: 'TIME sets the gap between each click and its echo. Drag the slider (or tap − / +) to set 80 to 500 ms (milliseconds), and watch the gap on the OUT side.',
+      line: 'TIME sets the gap between each click and its echo. Drag the slider, or tap − and +, to set 80 to 500 ms (milliseconds). Watch the gap change on the OUT side.',
       introduces: ['lane:time', 'key:time'],
       tapTargets: ['lane:time'],
       requires: [CLICK_ON_GLASS],
     },
-    controlCard('fdbk', 'key:fdbk', 'FDBK (FEEDBACK)', 'Tap FDBK. A row of settings opens: pick 0%, 25%, 50% or 75%. More FDBK feeds each echo back in, so you see more repeats after each click on the OUT side.', ['bezel:fdbk', 'glass:out'], ['key:fdbk'], [CLICK_ON_GLASS]),
-    controlCard('mix', 'key:mix', 'MIX', 'Tap MIX. A row of settings opens: pick 25%, 50% or 100% WET. That sets how loud the echoes are against the click on the OUT side.', ['bezel:mix', 'glass:out'], ['key:mix'], [CLICK_ON_GLASS]),
-    controlCard('color', 'key:color', 'COLOR', 'Tap COLOR. Two rows of settings open: pick PING-PONG OFF or ON (L↔︎R), and REPEAT DAMPING DARK 2k, TAPE 6k or OFF 20k (k = 1,000 hertz). ON splits OUT into L and R lanes; DARK dulls the repeats.', ['glass:out'], ['key:color'], [CLICK_ON_GLASS]),
-    controlCard('src', 'key:src', 'SOURCE', 'Tap SOURCE. A row of settings opens: pick CLICK 120, PINK NOISE or SINE 220 Hz (hertz). Watch the sound enter on IN.', ['glass:in'], ['key:src'], []),
-    controlCard('play', 'play', 'PLAY', 'Tap the play button at the top to play the source through the delay; tap it again to stop it. The display moves either way, sound on or off.', ['glass:in', 'glass:out'], ['play'], []),
+    controlCard('fdbk', 'key:fdbk', 'FDBK (FEEDBACK)', 'Tap FDBK. A row of settings opens. Pick 0%, 25%, 50% or 75%. FDBK sends each echo back into the delay to make the next one. More FDBK means more echoes after each click on the OUT side.', ['bezel:fdbk', 'glass:out'], ['key:fdbk'], [CLICK_ON_GLASS]),
+    controlCard('mix', 'key:mix', 'MIX', 'Tap MIX. A row of settings opens. Pick 25%, 50% or 100% WET. MIX sets how loud the echoes are compared with the click. Watch the OUT side.', ['bezel:mix', 'glass:out'], ['key:mix'], [CLICK_ON_GLASS]),
+    controlCard('color', 'key:color', 'COLOR', 'Tap COLOR. Two rows of settings open. Pick PING-PONG OFF or ON (L↔︎R). Pick REPEAT DAMPING DARK 2k, TAPE 6k or OFF 20k (k = 1,000 hertz). ON splits OUT into L and R lanes. DARK makes echoes duller.', ['glass:out'], ['key:color'], [CLICK_ON_GLASS]),
+    controlCard('src', 'key:src', 'SOURCE', 'Tap SOURCE. A row of settings opens. Pick CLICK 120, PINK NOISE or SINE 220 Hz (hertz). Watch the sound come in at IN.', ['glass:in'], ['key:src'], []),
+    controlCard('play', 'play', 'PLAY', 'Tap the play button at the top to hear the source through the delay. Then tap it again to stop it. The display moves either way, with the sound on or off.', ['glass:in', 'glass:out'], ['play'], []),
   ]),
   steps: stepsOf('delay'),
   freePlay: 'You’ve tried every control. Play freely.',

@@ -49,21 +49,21 @@ import { stepsWith } from './stepsWith';
 export const CHORUS_NEEDS = {
   mixUnder100: {
     rule: { param: 'mix', lt: 1 },
-    restore: 'Set MIX back to 30% or 50%: at 100% = VIBRATO only the copy is left, with nothing to swell against.',
+    restore: 'Tap MIX and pick 30% or 50%.',
     tap: ['key:mix', 'chip:mix'],
   },
   /** The "From 0.87 Hz" mark (the LFO SLOWED note) holds for DEPTH on
    *  CLASSIC: 45 / (2π·440·0.006·0.5·2π) = 0.864 Hz (chorusLfoSlowed). */
   depthClassic: {
     rule: { param: 'depth', eq: 0.5 },
-    restore: 'The 0.87 Hz (hertz) mark is for DEPTH on CLASSIC. Tap DEPTH and pick CLASSIC.',
+    restore: 'Tap DEPTH and pick CLASSIC.',
     tap: ['key:depth', 'chip:depth'],
   },
   /** A pitch wobble is clearest on the steady tone (the lab's own pro tip:
    *  on the noise you hear a shifting color instead). */
   sine: {
     rule: { state: 'source', eq: 'sine' },
-    restore: 'Set SOURCE back to SINE 440 Hz (hertz): the pitch wobble is clearest on a steady tone.',
+    restore: 'Tap SOURCE and pick SINE 440 Hz (hertz).',
     tap: ['key:src', 'chip:src'],
   },
 } satisfies Record<string, Requirement>;
@@ -71,7 +71,7 @@ export const CHORUS_NEEDS = {
 /** The display's lines describe the bold line swelling: MIX must leave the dry sound in. */
 const SWELL_ON_GLASS: Requirement = {
   rule: { param: 'mix', lt: 1 },
-  restore: 'At MIX 100% = VIBRATO only the copy is left, so the bold line holds still. Set MIX to 30% or 50% to see it swell.',
+  restore: 'At MIX 100% = VIBRATO only the copy is left, so the bold line holds still. Tap MIX and pick 30% or 50% to see it grow and shrink.',
   tap: ['key:mix', 'chip:mix'],
 };
 
@@ -91,12 +91,12 @@ export const CHORUS_WALK: Walk = {
   abbreviations: { LFO: 'low-frequency oscillator', Hz: 'hertz', ms: 'milliseconds' },
   tour: tourWith({
     display: {
-      line: 'The display: the sound enters at IN in gray and passes the green CHORUS stage. At OUT, a blue copy runs a little late, and the bold line is the two mixed. Watch it swell and thin.',
+      line: 'This is the display. The sound comes in at IN in gray and goes through the green CHORUS stage. At OUT, a blue copy runs a little late. The bold line is the two mixed. Watch it grow and shrink.',
       introduces: ['display'],
       requires: [SWELL_ON_GLASS],
     },
     readouts: {
-      line: 'The readouts show RATE, DEPTH and MIX: how fast the copy wobbles, how far, and how loud it is against the dry sound. Long-press one for its lesson.',
+      line: 'The readouts show RATE, DEPTH and MIX. They show how fast the copy wobbles, how far, and how loud it is next to the original sound. Long-press one for its lesson.',
       introduces: ['bezel:rate', 'bezel:depth', 'bezel:mix'],
       requires: [],
     },
@@ -107,16 +107,16 @@ export const CHORUS_WALK: Walk = {
       id: 'rate',
       anchor: ['lane:rate', 'key:rate', 'bezel:rate', 'glass:out'],
       title: 'RATE',
-      line: 'RATE sets how fast an LFO (low-frequency oscillator) wobbles the copy’s delay time. Drag the slider (or tap − / +) from 0.10 to 3.00 Hz (hertz) and watch the blue copy on the OUT side.',
+      line: 'RATE sets how fast the copy’s delay time wobbles. An LFO (low-frequency oscillator) makes the wobble. Drag the slider, or tap − and +, from 0.10 to 3.00 Hz (hertz). Watch the blue copy on OUT.',
       introduces: ['lane:rate', 'key:rate'],
       tapTargets: ['lane:rate'],
       requires: [],
     },
-    controlCard('depth', 'key:depth', 'DEPTH', 'Tap DEPTH. A row of settings opens: pick SUBTLE, CLASSIC or DEEP. That sets how far the delay time swings, so the blue copy slides farther on the OUT side and its pitch bends more.', ['bezel:depth', 'glass:out'], ['key:depth'], []),
-    controlCard('delay', 'key:delay', 'DELAY', 'Tap DELAY. A row of settings opens: pick 15 ms, 20 ms or 35 ms (milliseconds). That sets how far behind the dry sound the copy runs, so the blue copy shifts on the OUT side.', ['glass:out'], ['key:delay'], []),
-    controlCard('mix', 'key:mix', 'MIX', 'Tap MIX. A row of settings opens: pick 30%, 50% or 100% = VIBRATO. That sets how loud the copy is. At 100% only the copy is left, so the bold line on the OUT side stops swelling.', ['bezel:mix', 'glass:out'], ['key:mix'], []),
-    controlCard('src', 'key:src', 'SOURCE', 'Tap SOURCE. A row of settings opens: pick SINE 440 Hz or PINK NOISE. Watch the sound enter on IN. With PINK NOISE the display draws one 440 Hz part of it.', ['glass:in', 'glass:note'], ['key:src'], []),
-    controlCard('play', 'play', 'PLAY', 'Tap the play button at the top to play the source through the chorus; tap it again to stop it. The display moves either way, sound on or off.', ['glass:in', 'glass:out'], ['play'], []),
+    controlCard('depth', 'key:depth', 'DEPTH', 'Tap DEPTH. A row of settings opens. Pick SUBTLE, CLASSIC or DEEP. DEPTH sets how far the delay time swings. The blue copy on OUT slides farther, and its pitch goes up and down more.', ['bezel:depth', 'glass:out'], ['key:depth'], []),
+    controlCard('delay', 'key:delay', 'DELAY', 'Tap DELAY. A row of settings opens. Pick 15 ms, 20 ms or 35 ms (milliseconds). DELAY sets how far behind the original sound the copy runs. Watch the blue copy on OUT.', ['glass:out'], ['key:delay'], []),
+    controlCard('mix', 'key:mix', 'MIX', 'Tap MIX. A row of settings opens. Pick 30%, 50% or 100% = VIBRATO. MIX sets how loud the copy is. At 100% only the copy is left, so the bold line on OUT stops getting taller and shorter.', ['bezel:mix', 'glass:out'], ['key:mix'], []),
+    controlCard('src', 'key:src', 'SOURCE', 'Tap SOURCE. A row of settings opens. Pick SINE 440 Hz or PINK NOISE. Watch the sound come in at IN. With PINK NOISE, the display shows just one 440 Hz part of the noise.', ['glass:in', 'glass:note'], ['key:src'], []),
+    controlCard('play', 'play', 'PLAY', 'Tap the play button at the top to hear the source through the chorus. Then tap it again to stop it. The display moves either way, with the sound on or off.', ['glass:in', 'glass:out'], ['play'], []),
   ]),
   // One wiring entry per guided step, in content.ts order.
   steps: stepsWith('chorus', [
@@ -147,7 +147,7 @@ export const CHORUS_WALK: Walk = {
       // while it is not on CLASSIC (rule 31).
       id: 'chorus.rate',
       doneLine: 'You took RATE past 0.87 Hz with DEPTH on CLASSIC.',
-      keep: [{ rule: { param: 'depth', eq: 0.5 }, hint: 'First, DEPTH needs to read CLASSIC: tap DEPTH and pick CLASSIC.' }],
+      keep: [{ rule: { param: 'depth', eq: 0.5 }, hint: 'First, tap DEPTH and pick CLASSIC.' }],
       requires: [CHORUS_NEEDS.depthClassic],
       tapTargets: ['key:depth', 'chip:depth', 'lane:rate'],
       anchor: ['lane:rate', 'bezel:rate', 'bezel:depth', 'glass:out', 'glass:note'],
@@ -171,7 +171,7 @@ export const CHORUS_WALK: Walk = {
       // the next value the readout shows (FxLabScreen lane format, fixed
       // 2026-11-29), so coming down from 3.00 Hz they stop at 0.51 and 0.48.
       id: 'chorus.notches',
-      doneLine: 'You stepped DELAY from 15 to 20 to 35 ms.',
+      doneLine: 'You set DELAY to 15, then 20, then 35 ms.',
       requires: [CHORUS_NEEDS.mixUnder100],
       tapTargets: ['lane:rate', 'key:delay', 'chip:delay'],
       anchor: ['lane:rate', 'bezel:rate', 'key:delay', 'glass:out'],

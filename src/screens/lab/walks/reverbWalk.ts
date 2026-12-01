@@ -70,18 +70,18 @@ import { stepsWith } from './stepsWith';
  *             upper guide (about −26 dB), so 60 dB later it is near the floor.
  */
 const NEEDS = {
-  click: { rule: { state: 'source', eq: 'click' }, restore: 'To see each click and its wash, tap SOURCE and pick CLICK 60.', tap: ['key:src', 'chip:src'] },
-  tempo60: { rule: { param: 'tempo', eq: 60 }, restore: 'Tap SOURCE, then drag the slider back to CLICK TEMPO 60 BPM (beats per minute): one click each second.', tap: ['lane:src'] },
-  dryOnOut: { rule: { param: 'mix', lt: 1 }, restore: 'To see the gray click on OUT, tap MIX and pick 35% or 70%: at 100% WET only the wash is left.', tap: ['key:mix', 'chip:mix'] },
-  dampNotDark: { rule: { param: 'damp', min: 5500 }, restore: 'DARK 2k makes the wash fall faster than this step describes: tap DAMP (DAMPING) and pick NATURAL 5.5k or BRIGHT 12k (k = 1,000 hertz).', tap: ['key:damp', 'chip:damp'] },
-  mix35: { rule: { param: 'mix', eq: 0.35 }, restore: 'Tap MIX and pick 35%, the level this step describes.', tap: ['key:mix', 'chip:mix'] },
+  click: { rule: { state: 'source', eq: 'click' }, restore: 'Tap SOURCE and pick CLICK 60.', tap: ['key:src', 'chip:src'] },
+  tempo60: { rule: { param: 'tempo', eq: 60 }, restore: 'Tap SOURCE, then drag the slider back to CLICK TEMPO 60 BPM (beats per minute).', tap: ['lane:src'] },
+  dryOnOut: { rule: { param: 'mix', lt: 1 }, restore: 'Tap MIX and pick 35% or 70%.', tap: ['key:mix', 'chip:mix'] },
+  dampNotDark: { rule: { param: 'damp', min: 5500 }, restore: 'Tap DAMP (DAMPING) and pick NATURAL 5.5k or BRIGHT 12k (k = 1,000 hertz).', tap: ['key:damp', 'chip:damp'] },
+  mix35: { rule: { param: 'mix', eq: 0.35 }, restore: 'Tap MIX and pick 35%.', tap: ['key:mix', 'chip:mix'] },
 } satisfies Record<string, Requirement>;
 
 /** The Tour's display lines assume the CLICK source: BURST and PINK NOISE
  *  draw no single clicks (and no GAP bracket). */
 const CLICK_ON_GLASS: Requirement = {
   rule: { state: 'source', eq: 'click' },
-  restore: 'This source draws no single clicks. Tap SOURCE and pick CLICK 60 to see each click and its wash.',
+  restore: 'This source does not show separate clicks. Tap SOURCE and pick CLICK 60 to see each click and its wash.',
   tap: ['key:src', 'chip:src'],
 };
 
@@ -92,8 +92,8 @@ export const REVERB_WALK: Walk | undefined = {
   intro: REVERB_SCREEN_GUIDES.explore.intro,
   // The opening card (rulebook 2): calm, no controls named.
   walkIntro: {
-    learn: 'How a room’s reflections blend into one fading sound, and how to shape it.',
-    next: 'You’ll shape the room yourself and see each change as it happens.',
+    learn: 'How sound bouncing around a room turns into one fading sound, and how to change it.',
+    next: 'You’ll set the room’s sound yourself and see each change as it happens.',
   },
   // The end card's "run this guide again" line: the big button, then the header ⓘ.
   freeTapTargets: ['guideMe', 'info'],
@@ -111,12 +111,12 @@ export const REVERB_WALK: Walk | undefined = {
   },
   tour: tourWith({
     display: {
-      line: 'The display: the click enters at IN, passes the green REVERB stage and leaves at OUT. Watch the OUT side: each gray click is followed by the amber wash, thousands of reflections blended into one fade.',
+      line: 'On the display, the click comes in at IN, passes the green REVERB stage and leaves at OUT. Watch the OUT side. After each gray click comes the amber wash, thousands of reflections heard as one fade.',
       introduces: ['display'],
       requires: [CLICK_ON_GLASS],
     },
     readouts: {
-      line: 'The readouts show DECAY TIME (RT60), PRE-DLY (PRE-DELAY) and MIX, the three settings that shape the wash. Long-press one for its lesson.',
+      line: 'The readouts show DECAY TIME (RT60), PRE-DLY (PRE-DELAY) and MIX. These are the three settings that change the wash. Long-press one for its lesson.',
       introduces: ['bezel:decaytimert60', 'bezel:predly', 'bezel:mix'],
       // About the readouts, true whatever the source: assumes nothing.
       requires: [],
@@ -128,16 +128,16 @@ export const REVERB_WALK: Walk | undefined = {
       id: 'rt60',
       anchor: ['lane:rt60', 'key:rt60', 'bezel:decaytimert60', 'glass:out'],
       title: 'RT60',
-      line: 'RT60 sets how long the wash takes to fall 60 dB (decibels). Drag the slider (or tap − / +) to set 0.40 to 6.0 s (seconds), and watch the slope on the OUT side get gentler or steeper.',
+      line: 'RT60 sets how long the wash takes to get 60 dB (decibels) quieter. Drag the slider, or tap − and +, to set 0.40 to 6.0 s (seconds). Watch the wash on the OUT side drop slower or faster.',
       introduces: ['lane:rt60', 'key:rt60'],
       tapTargets: ['lane:rt60'],
       requires: [CLICK_ON_GLASS],
     },
-    controlCard('predly', 'key:predly', 'PRE-DLY', 'Tap PRE-DLY. A row of settings opens: pick 0 ms, 20 ms or 60 ms (milliseconds). That sets the wait before the wash starts, so you see the GAP bracket over OUT grow or shrink.', ['bezel:predly', 'glass:gap'], ['key:predly'], [CLICK_ON_GLASS]),
-    controlCard('damp', 'key:damp', 'DAMP', 'Tap DAMP (DAMPING). A row of settings opens: pick DARK 2k, NATURAL 5.5k or BRIGHT 12k (k = 1,000 hertz). DARK fades the wash’s highs fastest, so you see the slope on the OUT side fall sooner.', ['glass:out'], ['key:damp'], [CLICK_ON_GLASS]),
-    controlCard('mix', 'key:mix', 'MIX', 'Tap MIX. A row of settings opens: pick 35%, 70% or 100% WET. That sets how loud the wash is against the gray click on the OUT side.', ['bezel:mix', 'glass:out'], ['key:mix'], [CLICK_ON_GLASS]),
-    controlCard('src', 'key:src', 'SOURCE', 'Tap SOURCE. A row of settings opens: pick CLICK 60, BURST 1 kHz (1,000 hertz) or PINK NOISE. Watch the sound enter on IN. With CLICK, the slider sets its tempo.', ['glass:in'], ['key:src'], []),
-    controlCard('play', 'play', 'PLAY', 'Tap the play button at the top to play the source through the reverb; tap it again to stop it. The display moves either way, sound on or off.', ['glass:in', 'glass:out'], ['play'], []),
+    controlCard('predly', 'key:predly', 'PRE-DLY', 'Tap PRE-DLY. A row of settings opens. Pick 0 ms, 20 ms or 60 ms (milliseconds). PRE-DLY sets the wait before the wash starts. Watch the GAP bracket over OUT get longer or shorter.', ['bezel:predly', 'glass:gap'], ['key:predly'], [CLICK_ON_GLASS]),
+    controlCard('damp', 'key:damp', 'DAMP', 'Tap DAMP (DAMPING). A row of settings opens. Pick DARK 2k, NATURAL 5.5k or BRIGHT 12k (k = 1,000 hertz). DARK makes the high sounds in the wash fade fastest. Watch the wash on OUT drop sooner.', ['glass:out'], ['key:damp'], [CLICK_ON_GLASS]),
+    controlCard('mix', 'key:mix', 'MIX', 'Tap MIX. A row of settings opens. Pick 35%, 70% or 100% WET. MIX sets how loud the wash is compared with the gray click. Watch the OUT side.', ['bezel:mix', 'glass:out'], ['key:mix'], [CLICK_ON_GLASS]),
+    controlCard('src', 'key:src', 'SOURCE', 'Tap SOURCE. A row of settings opens. Pick CLICK 60, BURST 1 kHz (1,000 hertz) or PINK NOISE. Watch the sound come in at IN. With CLICK, the slider sets how fast it clicks.', ['glass:in'], ['key:src'], []),
+    controlCard('play', 'play', 'PLAY', 'Tap the play button at the top to hear the source through the reverb. Then tap it again to stop it. The display moves either way, with the sound on or off.', ['glass:in', 'glass:out'], ['play'], []),
   ]),
   steps: stepsWith('reverb', [
     // 1. "Tap SOURCE and pick CLICK 60 … Then tap ▶ …" — the gray dry click on OUT needs MIX under 100% WET.
@@ -168,7 +168,7 @@ export const REVERB_WALK: Walk | undefined = {
     //    the wash ~9 dB higher, DARK 2k falls faster than RT60 says.
     {
       id: 'reverb.clock',
-      doneLine: 'You set RT60 near 1.0 s: 60 dB down in about 1 s.',
+      doneLine: 'You set RT60 near 1.0 s. It gets 60 dB quieter in about 1 s.',
       requires: [NEEDS.click, NEEDS.tempo60, NEEDS.dampNotDark, NEEDS.mix35],
       tapTargets: ['lane:rt60'],
       anchor: ['lane:rt60', 'bezel:decaytimert60', 'glass:out'],
@@ -202,7 +202,7 @@ export const REVERB_WALK: Walk | undefined = {
     // 6. "Open MIX and pick 100% WET." Only the wash is left on OUT, whatever the source.
     {
       id: 'reverb.mix',
-      doneLine: 'You set MIX to 100% WET: only the wash is left.',
+      doneLine: 'You set MIX to 100% WET. Only the wash is left.',
       requires: [],
       tapTargets: ['key:mix', 'chip:mix'],
       anchor: ['key:mix', 'bezel:mix', 'glass:out'],
