@@ -155,6 +155,10 @@ export type TourCard = {
   /** What its line assumes is on screen (Requirement): while unmet, the
    *  card says what is showing instead and how to bring it back. */
   requires?: Requirement[];
+  /** Parts covered completely (not just dimmed) while this card is up, so the
+   *  student sees only what the card explains (owner 2026-12-01: "hide the eq
+   *  curve when explaining the 1kHz tone call out"). Never a control. */
+  hide?: AnchorId[];
 };
 
 /** A box inside the display drawing, as shares (0–1) of the glass's width and

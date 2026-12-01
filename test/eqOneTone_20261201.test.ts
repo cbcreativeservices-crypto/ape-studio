@@ -39,3 +39,13 @@ test('the strip marks the tone with one dot, and every word says one tone', () =
     assert.doesNotMatch(code(p), /three test tones|test wave of three tones|one per lane|150 Hz, 1k and 6k dots|150 Hz · 1k · 6k tones/, p);
   }
 });
+
+test('the display card lights only the wave and HIDES the EQ CURVE strip until its own card (owner 2026-12-01)', () => {
+  const walk = code('src/screens/lab/walks/eqWalk.ts');
+  assert.match(walk, /\.map\(\(c\) => \(\{ \.\.\.c, anchor: 'glass:wave' as const, hide: \['glass:curve' as const\] \}\)\)/);
+  assert.match(walk, /wave: \{ x: 0, y: 0\.02, w: 1, h: 0\.56 \}/);
+  const host = code('src/features/lab/walkthrough/WalkthroughHost.tsx');
+  assert.match(host, /const hideKey = view\?\.kind === 'tour' \? \(view\.card\.hide \?\? \[\]\)\.join\('\|'\) : '';/);
+  assert.match(host, /hidePane: \{ position: 'absolute', backgroundColor: '#000'/);
+  assert.match(code('src/features/lab/walkthrough/types.ts'), /hide\?: AnchorId\[\];/);
+});

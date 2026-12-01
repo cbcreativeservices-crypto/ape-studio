@@ -128,7 +128,12 @@ export const EQ_WALK: Walk | undefined = {
         // true at every setting (at 0 dB nothing is turned up or down).
         requires: [],
       },
-    }).slice(0, 1),
+    })
+      .slice(0, 1)
+      // Owner 2026-12-01: "hide the eq curve when explaining the 1kHz tone
+      // call out". Only the wave box is lit; the EQ CURVE strip is covered
+      // until its own card (next) explains it.
+      .map((c) => ({ ...c, anchor: 'glass:wave' as const, hide: ['glass:curve' as const] })),
     {
       id: 'curve',
       anchor: 'glass:curve',
@@ -266,6 +271,7 @@ export const EQ_WALK: Walk | undefined = {
   ]),
   freePlay: 'You’ve tried every control. Play freely.',
   glass: {
+    wave: { x: 0, y: 0.02, w: 1, h: 0.56 },
     in: { x: 0, y: 0.1, w: 0.4, h: 0.48 },
     out: { x: 0.44, y: 0.1, w: 0.56, h: 0.48 },
     curve: { x: 0, y: 0.58, w: 1, h: 0.31 },

@@ -144,6 +144,8 @@ type Layout = {
   blocks: Rect[];
   /** The readout / display parts of the controls this card names. */
   watch: Rect[];
+  /** Parts this tour card hides completely (TourCard.hide). */
+  hidden: Rect[];
   displayMissing: boolean;
   coveredBy: string | null;
   avoid: Rect | null;
@@ -169,7 +171,7 @@ function sameLayout(a: Layout | null, b: Layout): boolean {
   if (a.forKey !== b.forKey) return false;
   if (a.W !== b.W || a.H !== b.H || a.tabsBottom !== b.tabsBottom || a.displayMissing !== b.displayMissing || a.coveredBy !== b.coveredBy) return false;
   if (JSON.stringify(a.avoid) !== JSON.stringify(b.avoid)) return false;
-  return sameLits(a.lit, b.lit) && sameLits(a.taps, b.taps) && sameRects(a.blocks, b.blocks) && sameRects(a.watch, b.watch);
+  return sameLits(a.lit, b.lit) && sameLits(a.taps, b.taps) && sameRects(a.blocks, b.blocks) && sameRects(a.watch, b.watch) && sameRects(a.hidden, b.hidden);
 }
 
 /** Where a card's tap targets are now: each one on screen (clipped to the
@@ -654,6 +656,9 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
     return [...new Set([...names].flatMap((n) => watchSpots(walk, n)))].filter((a) => !own.has(a)).join('|');
   }, [resolved, tapList, walk]);
   const watchList = useMemo(() => (watchKey ? (watchKey.split('|') as AnchorId[]) : []), [watchKey]);
+  // TourCard.hide (owner 2026-12-01): parts covered completely while this card is up.
+  const hideKey = view?.kind === 'tour' ? (view.card.hide ?? []).join('|') : '';
+  const hideList = useMemo(() => (hideKey ? (hideKey.split('|') as AnchorId[]) : []), [hideKey]);
   // The dock keys this card explains keep their normal look.
   useEffect(() => {
     if (!shown || !view) {
@@ -737,6 +742,7 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
     // The keys' control surface: the dock and the slider lane (− / + included).
     const blocks = [rel(dockM), rel(laneM)].filter((r): r is Rect => r != null).map((r) => padRect(r));
     const watch = watchList.length ? (await measureTaps(watchList, lane, walk.glass, root, wellR)).map((t) => t.rect) : [];
+    const hidden = hideList.length ? (await measureTaps(hideList, lane, walk.glass, root, wellR)).map((t) => t.rect) : [];
     if (!alive.current) return;
     const tabsR = rel(tabs);
     // ▾ SHOW DISPLAY while the card's hint asks for it: never covered.
@@ -745,12 +751,12 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
     // Another key's open tray: given up before any part of the display (MAY).
     const tp = trayR && !lit.some((l) => l.key === 'tray') ? padRect(trayR) : null;
     const avoid = tp ? { x: Math.round(tp.x), y: Math.round(tp.y), w: Math.round(tp.w), h: Math.round(tp.h) } : null;
-    const next: Layout = { W: root.w, H: root.h, tabsBottom: tabsR ? tabsR.y + tabsR.h : 0, lit, taps, blocks, watch, displayMissing, coveredBy, avoid, forKey: cardKey };
+    const next: Layout = { W: root.w, H: root.h, tabsBottom: tabsR ? tabsR.y + tabsR.h : 0, lit, taps, blocks, watch, hidden, displayMissing, coveredBy, avoid, forKey: cardKey };
     if (!sameLayout(layoutRef.current, next)) {
       layoutRef.current = next;
       setLayout(next);
     }
-  }, [resolved, trayOpen, tapList, watchList, lane, walk.glass, cardKey]);
+  }, [resolved, trayOpen, tapList, watchList, hideList, lane, walk.glass, cardKey]);
   useEffect(() => {
     if (!shown) return undefined;
     const soon = runSoon(() => void measure());
@@ -1056,6 +1062,11 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
         {panes.map((p, i) => (
           <View key={i} pointerEvents="none" style={[styles.pane, { left: p.x, top: p.y, width: p.w, height: p.h }]} />
         ))}
+        {L && L.forKey === cardKey
+          ? L.hidden.map((h, i) => (
+              <View key={`hide${i}`} pointerEvents="none" style={[styles.hidePane, { left: h.x, top: h.y, width: h.w, height: h.h }]} />
+            ))
+          : null}
         {dimmed && L
           ? litShown.map((l) => (
               <View
@@ -1755,6 +1766,7 @@ const styles = StyleSheet.create({
   // Below the Screen Guide's own overlay (zIndex 100), above the rack's trays.
   overlay: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, zIndex: 90, elevation: 90 },
   pane: { position: 'absolute', backgroundColor: DIM },
+  hidePane: { position: 'absolute', backgroundColor: '#000', borderRadius: 6 },
   spot: { position: 'absolute', borderWidth: 1.5, borderColor: 'rgba(255,198,77,.9)', borderRadius: 10 },
   spotLow: { borderWidth: 2 },
   // READY (owner 2026-11-29: "the slider is not undimmed and in a ready
