@@ -981,8 +981,9 @@ export function FxLabScreen({ config }: { config: FxLabConfig }) {
     // A CLICK is selected: the SAME key is the house chooser-fader (owner
     // 2026-11-25, click tempo, D85: "Add a way to change BPM in the lab screens
     // that show the waveform going by"). A tap opens the same sticky source
-    // tray; closing it with ✕ hands the lane to the click's TEMPO (rack: a
-    // chooser fader binds on close). − / + = 1 BPM (steps), hold = the lab's
+    // tray; picking CLICK hands the lane to the click's TEMPO at once (owner
+    // 2026-11-28: autoBind + bindOnPick; closing with ✕ still binds it too).
+    // − / + = 1 BPM (steps), hold = the lab's
     // lowest or highest tempo, double-tap = the lab's own tempo (home). The key
     // reads "TEMPO 45" (it names what its fader sets, visible without opening
     // anything), the lane and the screen reader "CLICK TEMPO 45 BPM".
@@ -999,12 +1000,17 @@ export function FxLabScreen({ config }: { config: FxLabConfig }) {
       home: clickTempoPos(clickPreset, range),
       steps: clickTempoSteps(range),
       helpKey: 'src',
+      // Owner 2026-11-28 ("switch the fader to TEMPO when CLICK is picked"):
+      // from another source the fader APPEARS (autoBind); re-picking CLICK
+      // binds it too (bindOnPick). The tray stays open for A/B as before.
+      autoBind: true,
       chooser: {
         title: 'SOURCE',
         options: sourceOptions,
         selectedId: String(sourceIdx),
         onSelect: (id) => pickSource(Number(id)),
         sticky: true,
+        bindOnPick: true,
       },
     });
   } else {

@@ -153,7 +153,7 @@ describe('1. the helper', () => {
     const b = T.clickTempoBlurb({ min: 60, max: 240 });
     assert.equal(
       b,
-      'Close this tray with ✕ and drag the fader to set its tempo, 60 to 240 BPM. Slowing the tempo also slows how fast the picture moves, so the picture keeps step with what you hear.',
+      'Drag the fader to set its tempo, 60 to 240 BPM. Slowing the tempo also slows how fast the picture moves, so the picture keeps step with what you hear.',
     );
     assert.doesNotMatch(b, /\blane\b/);
     assert.match(T.clickTempoBlurb({ min: 45, max: 105 }, 'WHY.'), /45 to 105 BPM\. [\s\S]* WHY\.$/);
@@ -381,6 +381,10 @@ describe('3. ratchets: one source of truth, the house fader, the window in beats
     assert.match(k, /chooser: \{\s*title: 'SOURCE',\s*options: sourceOptions,\s*selectedId: String\(sourceIdx\),\s*onSelect: \(id\) => pickSource\(Number\(id\)\),\s*sticky: true,/);
     assert.match(k, /\} else \{\s*dockParams\.push\(\{\s*kind: 'options',\s*id: 'src',\s*label: 'SOURCE',\s*valueLabel: sources\[sourceIdx\]\.short \?\? sources\[sourceIdx\]\.label,/);
     assert.match(code('src/screens/lab/rack/RackUnit.tsx'), /if \(chooserTray\) setBoundId\(chooserTray\.id\);/);
+    // Owner 2026-11-28: picking CLICK hands the lane to TEMPO at once — from
+    // another source (the fader appears: autoBind) and on a re-pick (bindOnPick).
+    assert.match(k, /autoBind: true,\s*chooser: \{[\s\S]*?sticky: true,\s*bindOnPick: true,/);
+    assert.match(code('src/screens/lab/rack/RackUnit.tsx'), /\} else if \(openParam\.chooser\?\.bindOnPick\) \{[\s\S]*?setBoundId\(openParam\.id\);/);
     // The CLICK option's blurb ends with the lab's own tempo sentence.
     assert.match(SCREEN, /clickTempoBlurb\(clickTempoRange\(preset, config\.clickTempoMax\?\.bpm\), config\.clickTempoMax\?\.why\)/);
   });
