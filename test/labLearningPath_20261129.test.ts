@@ -200,8 +200,26 @@ describe('4. the saved choice: one display preference, swept by the wipe', () =>
   });
   it('an unreadable saved value is never written over; the tap still works for the visit', () => {
     const s = code('src/screens/lab/EarLabScreen.tsx');
-    assert.match(s, /const view: LabMenuView = section \? \(visitView \?\? savedView\) : 'category';/);
-    assert.match(s, /setVisitView\(next\);\s*if \(!labMenuViewUnreadable\(\)\) void setLabMenuView\(next\);/);
+    assert.match(s, /const view: LabMenuView = section \? \(visitView \?\? \(remembersView \? savedView : 'category'\)\) : 'category';/);
+    assert.match(s, /setVisitView\(next\);\s*if \(remembersView && !labMenuViewUnreadable\(\)\) void setLabMenuView\(next\);/);
+  });
+  it('Advanced Training Labs always opens on BY CATEGORY and never saves a tap (owner 2026-12-01)', () => {
+    const s = code('src/screens/lab/EarLabScreen.tsx');
+    assert.match(s, /const remembersView = section === 'fundamentals';/);
+  });
+  it('a locked preview skips the colour-language page so the real lab display sits behind the lock (owner 2026-12-01)', () => {
+    const s = code('src/screens/lab/amplitude/AmplitudeOrientation.tsx');
+    assert.match(s, /const lockedPreview = gate === 'locked' && isMemberOnlyLabRoute\(route\.name, route\.params\);/);
+    assert.match(s, /if \(done \|\| overlaysSuppressed \|\| sampling \|\| lockedPreview\) return <Screen \{\.\.\.props\} \/>;/);
+    // Skipping marks nothing: the only write stays the page's own CONTINUE.
+    const gated = s.slice(s.indexOf('export function withAmplitudeOrientation'));
+    assert.doesNotMatch(gated, /markAmplitudeOrientation|setAmplitudeOrientation/);
+  });
+  it('a locked preview holds the lab’s own intro card (owed, never marked seen) so the display shows behind the lock', () => {
+    const s = code('src/features/lab/screenGuide/ScreenGuide.tsx');
+    assert.match(s, /import \{ useLabPreview \} from '\.\.\/labPreviewStore';/);
+    assert.match(s, /const previewActive = useLabPreview\(\)\.active;/);
+    assert.match(s, /const clear = seen === false && focused && !suppressed && !previewActive && /);
   });
 });
 

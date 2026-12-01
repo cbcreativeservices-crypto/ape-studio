@@ -307,7 +307,7 @@ describe('arrival: the intro card carries the term, comes WITH the page, and is 
     assert.match(ctl, /setLabTermCarrier\(carrierId, carrierState\)/);
     assert.match(ctl, /const carrying = carry && offered != null;/);
     assert.match(ctl, /const labTermFirst = termOwed && !carrying;/);
-    assert.match(ctl, /const clear = seen === false && focused && !suppressed && !labTermFirst && !hold && \(inModal \|\| !modalUp\);/);
+    assert.match(ctl, /const clear = seen === false && focused && !suppressed && !previewActive && !labTermFirst && !hold && \(inModal \|\| !modalUp\);/);
     assert.match(ctl, /presentRef\.current\(offeredRef\.current\)/);
     const host = block(SG, 'export function ScreenGuideHost(');
     assert.match(host, /carry=\{backRef == null\}/);

@@ -120,6 +120,7 @@ import {
   type ScreenGuide,
   type ScreenIntro,
 } from './types';
+import { useLabPreview } from '../labPreviewStore';
 
 /** How long the screen must sit quiet (focused, no popup) before the hint
  *  shows: past GuestStartReminder's 1.2 s fallback, so a guest's reminder
@@ -463,6 +464,11 @@ function IntroCardController({
   const termOwed = useLabTermOnlyOwed();
   const offered = useOfferedLabTerm();
   const modalUp = useModalHostOpen();
+  // A LOCKED PREVIEW (owner 2026-12-01, "the display of each lab is the visual
+  // bait"): no card over the lab while the membership lock is up, so the real
+  // display shows behind it. Nothing is written: the card stays owed, and a
+  // member's first real visit still gets it.
+  const previewActive = useLabPreview().active;
   const owed = seen === 'loading' || seen === false;
   // The hint waits while owed; every other first-open popup waits too, but
   // not on a card that cannot show (Low-Light: it stays owed, unseen).
@@ -482,7 +488,7 @@ function IntroCardController({
   const carrying = carry && offered != null;
   // The term popup goes first only when this card is NOT carrying it.
   const labTermFirst = termOwed && !carrying;
-  const clear = seen === false && focused && !suppressed && !labTermFirst && !hold && (inModal || !modalUp);
+  const clear = seen === false && focused && !suppressed && !previewActive && !labTermFirst && !hold && (inModal || !modalUp);
   const presentRef = useRef(onPresent);
   presentRef.current = onPresent;
   const offeredRef = useRef(offered);

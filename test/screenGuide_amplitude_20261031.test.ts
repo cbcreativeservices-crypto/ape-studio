@@ -165,7 +165,7 @@ describe('3. each guide quotes the page’s real names', () => {
     assert.match(lab, /once passed: ✓ ORIENTATION COMPLETE/);
     assert.match(lab, /Passed the color check before[\s\S]*MARK REVIEWED if the lab isn’t marked yet[\s\S]*TEST YOURSELF AGAIN ›/);
     // The primer never shows the done branch: the gate swaps to the chosen screen once the flag is set.
-    assert.match(SRC, /if \(done \|\| overlaysSuppressed \|\| sampling\) return <Screen \{\.\.\.props\} \/>;/);
+    assert.match(SRC, /if \(done \|\| overlaysSuppressed \|\| sampling \|\| lockedPreview\) return <Screen \{\.\.\.props\} \/>;/);
   });
   it('no claim wider than the page: level colours apply where level is shown; the primer gates labs and tools, not only colour screens', () => {
     assert.match(SRC, /whenever level or amplitude is being visualized/);

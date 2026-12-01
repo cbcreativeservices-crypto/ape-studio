@@ -477,7 +477,7 @@ describe('5. house rules in the source', () => {
   it('auto-start goes through the Screen Guide host’s gates (Low-Light / kill switch, focus, popups, hold, work under way)', () => {
     const sg = code('src/features/lab/screenGuide/ScreenGuide.tsx');
     assert.match(sg, /const seen = seenOverride !== undefined \? seenOverride : bypass \? false : stored;/);
-    assert.match(sg, /const clear = seen === false && focused && !suppressed && !labTermFirst && !hold && \(inModal \|\| !modalUp\);/);
+    assert.match(sg, /const clear = seen === false && focused && !suppressed && !previewActive && !labTermFirst && !hold && \(inModal \|\| !modalUp\);/);
     assert.match(sg, /seenOverride=\{takeover\?\.seen\}/);
     assert.match(host, /useScreenGuideTakeover\(`walk:\$\{walk\.id\}`, seen, handlers\);/);
   });
