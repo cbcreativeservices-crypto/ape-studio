@@ -237,7 +237,7 @@ describe('5. when it shows, and the wiring', () => {
     for (const re of [/useOverlaysSuppressed\(\)/, /useIsFocused\(\)/, /useLabTermOnlyOwed\(\)/, /useModalHostOpen\(\)/]) {
       assert.match(ctl, re);
     }
-    assert.match(ctl, /const clear = seen === false && focused && !suppressed && !labTermFirst && !hold && \(inModal \|\| !modalUp\);/);
+    assert.match(ctl, /const clear = seen === false && focused && !suppressed && !previewActive && !labTermFirst && !hold && \(inModal \|\| !modalUp\);/);
     // Low-Light re-checked at the moment it would present.
     assert.match(ctl, /if \(areOverlaysSuppressed\(\)\) return;/);
     assert.match(ctl, /\}, SCREEN_INTRO_SETTLE_MS\);/);
