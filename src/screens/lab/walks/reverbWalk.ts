@@ -23,8 +23,8 @@
  * 375x667: glass [10,126,355,160], the flow scene [11,147,353,118]): the
  * scene is FLOW_H = 118 pt, centered in the 160 pt glass (y 0.13 → 0.87);
  * the green REVERB stage stands at STAGE_FRAC = 0.42 of the width.
- *   `in`    IN ▸: the left edge to just before the stage (x 0 → 0.40).
- *   `out`   ▸ OUT: from just right of the green bar (x 0.44; OUT draws from
+ *   `in`    IN: the left edge to just before the stage (x 0 → 0.40).
+ *   `out`   OUT: from just right of the green bar (x 0.44; OUT draws from
  *           0.45) to the right edge, the whole height — the gray dry click, the amber wash, the dashed
  *           guides 30 dB apart, the seconds ruler.
  *   `gap`   the start of OUT, where PRE-DLY shows: the GAP bracket (scene y
@@ -111,7 +111,7 @@ export const REVERB_WALK: Walk | undefined = {
   },
   tour: tourWith({
     display: {
-      line: 'The display: the click enters at IN ▸, passes the green REVERB stage and leaves at ▸ OUT. Watch ▸ OUT: each gray click is followed by the amber wash, thousands of reflections blended into one fade.',
+      line: 'The display: the click enters at IN, passes the green REVERB stage and leaves at OUT. Watch the OUT side: each gray click is followed by the amber wash, thousands of reflections blended into one fade.',
       introduces: ['display'],
       requires: [CLICK_ON_GLASS],
     },
@@ -128,22 +128,22 @@ export const REVERB_WALK: Walk | undefined = {
       id: 'rt60',
       anchor: ['lane:rt60', 'key:rt60', 'bezel:decaytimert60', 'glass:out'],
       title: 'RT60',
-      line: 'RT60 sets how long the wash takes to fall 60 dB (decibels). Drag the slider (or tap − / +) to set 0.40 to 6.0 s (seconds), and watch the slope on ▸ OUT get gentler or steeper.',
+      line: 'RT60 sets how long the wash takes to fall 60 dB (decibels). Drag the slider (or tap − / +) to set 0.40 to 6.0 s (seconds), and watch the slope on the OUT side get gentler or steeper.',
       introduces: ['lane:rt60', 'key:rt60'],
       tapTargets: ['lane:rt60'],
       requires: [CLICK_ON_GLASS],
     },
-    controlCard('predly', 'key:predly', 'PRE-DLY', 'Tap PRE-DLY. A row of settings opens: pick 0 ms, 20 ms or 60 ms (milliseconds). That sets the wait before the wash starts, so you see the GAP bracket over ▸ OUT grow or shrink.', ['bezel:predly', 'glass:gap'], ['key:predly'], [CLICK_ON_GLASS]),
-    controlCard('damp', 'key:damp', 'DAMP', 'Tap DAMP (DAMPING). A row of settings opens: pick DARK 2k, NATURAL 5.5k or BRIGHT 12k (k = 1,000 hertz). DARK fades the wash’s highs fastest, so you see the slope on ▸ OUT fall sooner.', ['glass:out'], ['key:damp'], [CLICK_ON_GLASS]),
-    controlCard('mix', 'key:mix', 'MIX', 'Tap MIX. A row of settings opens: pick 35%, 70% or 100% WET. That sets how loud the wash is against the gray click on ▸ OUT.', ['bezel:mix', 'glass:out'], ['key:mix'], [CLICK_ON_GLASS]),
-    controlCard('src', 'key:src', 'SOURCE', 'Tap SOURCE. A row of settings opens: pick CLICK 60, BURST 1 kHz (1,000 hertz) or PINK NOISE. Watch the sound enter on IN ▸. With CLICK, the slider sets its tempo.', ['glass:in'], ['key:src'], []),
-    controlCard('play', 'play', '▶ PLAY', 'Tap ▶ at the top to play the source through the reverb; tap ■ to stop it. The display moves either way, sound on or off.', ['glass:in', 'glass:out'], ['play'], []),
+    controlCard('predly', 'key:predly', 'PRE-DLY', 'Tap PRE-DLY. A row of settings opens: pick 0 ms, 20 ms or 60 ms (milliseconds). That sets the wait before the wash starts, so you see the GAP bracket over OUT grow or shrink.', ['bezel:predly', 'glass:gap'], ['key:predly'], [CLICK_ON_GLASS]),
+    controlCard('damp', 'key:damp', 'DAMP', 'Tap DAMP (DAMPING). A row of settings opens: pick DARK 2k, NATURAL 5.5k or BRIGHT 12k (k = 1,000 hertz). DARK fades the wash’s highs fastest, so you see the slope on the OUT side fall sooner.', ['glass:out'], ['key:damp'], [CLICK_ON_GLASS]),
+    controlCard('mix', 'key:mix', 'MIX', 'Tap MIX. A row of settings opens: pick 35%, 70% or 100% WET. That sets how loud the wash is against the gray click on the OUT side.', ['bezel:mix', 'glass:out'], ['key:mix'], [CLICK_ON_GLASS]),
+    controlCard('src', 'key:src', 'SOURCE', 'Tap SOURCE. A row of settings opens: pick CLICK 60, BURST 1 kHz (1,000 hertz) or PINK NOISE. Watch the sound enter on IN. With CLICK, the slider sets its tempo.', ['glass:in'], ['key:src'], []),
+    controlCard('play', 'play', 'PLAY', 'Tap the play button at the top to play the source through the reverb; tap it again to stop it. The display moves either way, sound on or off.', ['glass:in', 'glass:out'], ['play'], []),
   ]),
   steps: stepsWith('reverb', [
     // 1. "Tap SOURCE and pick CLICK 60 … Then tap ▶ …" — the gray dry click on OUT needs MIX under 100% WET.
     {
       id: 'reverb.play',
-      doneLine: 'You picked CLICK 60 and pressed ▶.',
+      doneLine: 'You picked CLICK 60 and pressed play.',
       requires: [NEEDS.click, NEEDS.dryOnOut],
       tapTargets: ['key:src', 'chip:src', 'play'],
       anchor: ['key:src', 'play', 'glass:in'],

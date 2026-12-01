@@ -224,7 +224,7 @@ describe('3. H7 — everything on the page is introduced', () => {
   /** The on-screen word for an anchor, which the card's words must contain. */
   const word = (a: string) => {
     if (a === 'display') return /display/i;
-    if (a === 'play') return /▶/;
+    if (a === 'play') return /play button/;
     const name = a.slice(a.indexOf(':') + 1);
     const label = { time: 'TIME', fdbk: 'FDBK', mix: 'MIX', color: 'COLOR', src: 'SOURCE', pingpong: 'PING-PONG', repeatdamping: 'REPEAT DAMPING' }[name];
     return new RegExp((label ?? name).replace(/[-]/g, '\\-'));
@@ -290,7 +290,7 @@ describe('7. control → display connection (owner 2026-11-29)', () => {
       const c = walk.tour.find((x) => x.id === id)!;
       assert.ok(asList(c.anchor).includes(cell as never), `${id} → ${cell}`);
     }
-    assert.ok(asList(walk.tour.find((x) => x.id === 'src')!.anchor).includes('glass:in'), 'SOURCE → IN ▸');
+    assert.ok(asList(walk.tour.find((x) => x.id === 'src')!.anchor).includes('glass:in'), 'SOURCE → IN');
     assert.ok(asList(walk.tour.find((x) => x.id === 'color')!.anchor).includes('glass:out'), 'COLOR → OUT (L / R lanes)');
   });
   it('every NOTICE points at something on screen: the display, a readout or a key — never only LAB NOTES', () => {
@@ -332,7 +332,7 @@ describe('9. step 4 and every step that names a control: the control or its read
     [/\bMIX\b/, ['key:mix', 'bezel:mix']],
     [/\bCOLOR\b/, ['key:color']],
     [/\bSOURCE\b/, ['key:src']],
-    [/▶/, ['play']],
+    [/play button/, ['play']],
   ];
   it('a step that names a control lights it or its readout', () => {
     for (const s of DELAY_WALK.steps) {
@@ -562,7 +562,7 @@ describe('12. touch lights (owner 2026-11-29: "I was moving TIME, but did not se
     for (const a of ['lane:time', 'key:time', 'bezel:time', 'glass:out']) assert.ok(lit.has(a as never), a);
     assert.deepEqual(TO.touchSpots(walk, 'fdbk').sort(), ['bezel:fdbk', 'glass:out', 'key:fdbk']);
   });
-  it('a change made in a tray lights the key that holds it (PING-PONG → COLOR → ▸ OUT); ▶ → its own spots', () => {
+  it('a change made in a tray lights the key that holds it (PING-PONG → COLOR → OUT); ▶ → its own spots', () => {
     assert.equal(TO.paramControl(walk, 'pingpong'), 'color');
     assert.equal(TO.paramControl(walk, 'repeatdamping'), 'color');
     assert.equal(TO.paramControl(walk, 'time'), 'time');
@@ -1159,7 +1159,7 @@ describe('17. every instruction says what to tap, what opens and what to pick (o
       // TIME is already on the slider: its card says what it does, then the drag.
       assert.match(c.line, c.id === 'time' ? /Drag the slider/ : /^Tap [A-Z]+\b/, `${c.id}: says the action`);
       assert.ok(c.line.split(/(?<=\.)\s+/).length >= 2, `${c.id}: the result is its own sentence`);
-      assert.match(c.line, /▸ OUT|IN ▸/, `${c.id}: says where to look`);
+      assert.match(c.line, /OUT|IN/, `${c.id}: says where to look`);
     }
     for (const s of walk.steps) assert.ok(s.do.length <= T.WALK_BUDGET.do, `${s.id}: ${s.do.length}`);
     assert.equal(T.WALK_BUDGET.do, 200);
@@ -1233,9 +1233,9 @@ describe('19. the opening card calms, it does not brief (owner 2026-11-29: "the 
     // The ⓘ guide's own words are untouched.
     assert.match(code('src/screens/lab/delayScreenGuides.ts'), /start: 'Watch ▸ OUT: each gray click comes back once, as a blue echo\. Then GUIDE ME takes you through each control/);
   });
-  it('RATCHET: the details moved where they make sense: "watch ▸ OUT" on THE DISPLAY card; the run-again line on the end card and in SKIP’s confirmation', () => {
+  it('RATCHET: the details moved where they make sense: "watch the OUT side" on THE DISPLAY card; the run-again line on the end card and in SKIP’s confirmation', () => {
     const display = DELAY_WALK.tour.find((c) => c.id === 'display')!;
-    assert.match(display.line, /Watch ▸ OUT: each gray click is followed by a blue echo, a copy of it played a moment later\./);
+    assert.match(display.line, /Watch the OUT side: each gray click is followed by a blue echo, a copy of it played a moment later\./);
     const host = code('src/features/lab/walkthrough/WalkthroughHost.tsx');
     const free = host.slice(host.indexOf("{view.kind === 'free' ? ("));
     assert.match(free.slice(0, 900), /<Text style=\{styles\.note\}>\{SCREEN_INTRO_WALK_NOTE\}<\/Text>/, 'on the end card');

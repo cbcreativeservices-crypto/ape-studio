@@ -15,8 +15,8 @@
  *
  * THE DISPLAY (fxAnim.tsx ModFlow inside FlowScene): the same flow geometry as
  * Delay — FLOW_H = 118 pt centered in the 160 pt glass (≈ 0.13 → 0.87 of its
- * height), the green CHORUS stage at STAGE_FRAC = 0.42 of the width. IN ▸
- * draws the gray tone from x = 6 to stageX − 10; ▸ OUT draws, from stageX +
+ * height), the green CHORUS stage at STAGE_FRAC = 0.42 of the width. IN
+ * draws the gray tone from x = 6 to stageX − 10; OUT draws, from stageX +
  * 10 to w − 6, the dry tone again (faint gray), the copy (blue) and the mix,
  * what you hear (the bold glowing line). So `glass:in` = x 0 → 0.40 and
  * `glass:out` = x 0.43 → 1.0. The scope note (SCOPE · 440 Hz TONE, 440 Hz PART
@@ -91,7 +91,7 @@ export const CHORUS_WALK: Walk = {
   abbreviations: { LFO: 'low-frequency oscillator', Hz: 'hertz', ms: 'milliseconds' },
   tour: tourWith({
     display: {
-      line: 'The display: the sound enters at IN ▸ in gray and passes the green CHORUS stage. At ▸ OUT, a blue copy runs a little late, and the bold line is the two mixed. Watch it swell and thin.',
+      line: 'The display: the sound enters at IN in gray and passes the green CHORUS stage. At OUT, a blue copy runs a little late, and the bold line is the two mixed. Watch it swell and thin.',
       introduces: ['display'],
       requires: [SWELL_ON_GLASS],
     },
@@ -107,23 +107,23 @@ export const CHORUS_WALK: Walk = {
       id: 'rate',
       anchor: ['lane:rate', 'key:rate', 'bezel:rate', 'glass:out'],
       title: 'RATE',
-      line: 'RATE sets how fast an LFO (low-frequency oscillator) wobbles the copy’s delay time. Drag the slider (or tap − / +) from 0.10 to 3.00 Hz (hertz) and watch the blue copy on ▸ OUT.',
+      line: 'RATE sets how fast an LFO (low-frequency oscillator) wobbles the copy’s delay time. Drag the slider (or tap − / +) from 0.10 to 3.00 Hz (hertz) and watch the blue copy on the OUT side.',
       introduces: ['lane:rate', 'key:rate'],
       tapTargets: ['lane:rate'],
       requires: [],
     },
-    controlCard('depth', 'key:depth', 'DEPTH', 'Tap DEPTH. A row of settings opens: pick SUBTLE, CLASSIC or DEEP. That sets how far the delay time swings, so the blue copy slides farther on ▸ OUT and its pitch bends more.', ['bezel:depth', 'glass:out'], ['key:depth'], []),
-    controlCard('delay', 'key:delay', 'DELAY', 'Tap DELAY. A row of settings opens: pick 15 ms, 20 ms or 35 ms (milliseconds). That sets how far behind the dry sound the copy runs, so the blue copy shifts on ▸ OUT.', ['glass:out'], ['key:delay'], []),
-    controlCard('mix', 'key:mix', 'MIX', 'Tap MIX. A row of settings opens: pick 30%, 50% or 100% = VIBRATO. That sets how loud the copy is. At 100% only the copy is left, so the bold line on ▸ OUT stops swelling.', ['bezel:mix', 'glass:out'], ['key:mix'], []),
-    controlCard('src', 'key:src', 'SOURCE', 'Tap SOURCE. A row of settings opens: pick SINE 440 Hz or PINK NOISE. Watch the sound enter on IN ▸. With PINK NOISE the display draws one 440 Hz part of it.', ['glass:in', 'glass:note'], ['key:src'], []),
-    controlCard('play', 'play', '▶ PLAY', 'Tap ▶ at the top to play the source through the chorus; tap ■ to stop it. The display moves either way, sound on or off.', ['glass:in', 'glass:out'], ['play'], []),
+    controlCard('depth', 'key:depth', 'DEPTH', 'Tap DEPTH. A row of settings opens: pick SUBTLE, CLASSIC or DEEP. That sets how far the delay time swings, so the blue copy slides farther on the OUT side and its pitch bends more.', ['bezel:depth', 'glass:out'], ['key:depth'], []),
+    controlCard('delay', 'key:delay', 'DELAY', 'Tap DELAY. A row of settings opens: pick 15 ms, 20 ms or 35 ms (milliseconds). That sets how far behind the dry sound the copy runs, so the blue copy shifts on the OUT side.', ['glass:out'], ['key:delay'], []),
+    controlCard('mix', 'key:mix', 'MIX', 'Tap MIX. A row of settings opens: pick 30%, 50% or 100% = VIBRATO. That sets how loud the copy is. At 100% only the copy is left, so the bold line on the OUT side stops swelling.', ['bezel:mix', 'glass:out'], ['key:mix'], []),
+    controlCard('src', 'key:src', 'SOURCE', 'Tap SOURCE. A row of settings opens: pick SINE 440 Hz or PINK NOISE. Watch the sound enter on IN. With PINK NOISE the display draws one 440 Hz part of it.', ['glass:in', 'glass:note'], ['key:src'], []),
+    controlCard('play', 'play', 'PLAY', 'Tap the play button at the top to play the source through the chorus; tap it again to stop it. The display moves either way, sound on or off.', ['glass:in', 'glass:out'], ['play'], []),
   ]),
   // One wiring entry per guided step, in content.ts order.
   steps: stepsWith('chorus', [
     {
       // "Tap SOURCE and pick SINE 440 Hz … Then tap ▶ …": the bold line swells only with the dry sound in.
       id: 'chorus.play',
-      doneLine: 'You picked SINE 440 Hz and pressed ▶.',
+      doneLine: 'You picked SINE 440 Hz and pressed play.',
       requires: [CHORUS_NEEDS.mixUnder100],
       tapTargets: ['key:src', 'chip:src', 'play'],
       anchor: ['key:src', 'play', 'glass:in', 'glass:out'],
@@ -176,7 +176,7 @@ export const CHORUS_WALK: Walk = {
       tapTargets: ['lane:rate', 'key:delay', 'chip:delay'],
       anchor: ['lane:rate', 'bezel:rate', 'key:delay', 'glass:out'],
       // The NOTICE points at what is visible with the card up (batch rule: never a
-      // LAB NOTES part): the DELAY key's value, and ▸ OUT, which looks the same at
+      // LAB NOTES part): the DELAY key's value, and OUT, which looks the same at
       // 15, 20 and 35 ms — the LFO swings the copy ±6·DEPTH ms, more than a whole
       // 440 Hz cycle, so every center draws the same sliding copy (chorusScope).
       noticeAnchor: ['key:delay', 'glass:out'],

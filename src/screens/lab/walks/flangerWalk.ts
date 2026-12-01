@@ -24,8 +24,8 @@
  *
  * DISPLAY GEOMETRY (fxAnim.tsx SpectrumFlow inside FlowScene): the scene is
  * FLOW_H = 118 pt tall in the 160 pt 'S' glass; the green FLANGER stage stands
- * at STAGE_FRAC = 0.42 of the width. IN ▸ (the noise going in) runs from
- * inX0 = 8 to inX1 = stage − 18; ▸ OUT (DIPS = CANCELED HERE, the amber trace
+ * at STAGE_FRAC = 0.42 of the width. IN (the noise going in) runs from
+ * inX0 = 8 to inX1 = stage − 18; OUT (DIPS = CANCELED HERE, the amber trace
  * over the dotted input line) from outX0 = stage + 14 to w − 8. So, as on
  * Delay, `glass:in` = x 0 → 0.40 and `glass:out` = x 0.43 → 1.0, over the
  * scene's height (≈ 0.12 → 0.88 of the glass).
@@ -42,7 +42,7 @@ import { controlCard, tourWith } from '../../../features/lab/walkthrough/default
 import type { Requirement, Walk } from '../../../features/lab/walkthrough/types';
 import { stepsWith } from './stepsWith';
 
-/** The deep notches on ▸ OUT need the dry sound at an even balance … */
+/** The deep notches on the OUT side need the dry sound at an even balance … */
 const MIX_EVEN: Requirement = {
   rule: { param: 'mix', eq: 0.5 },
   restore: 'To see the deep notches, set MIX back to 50% EVEN.',
@@ -72,7 +72,7 @@ export const FLANGER_WALK: Walk = {
   abbreviations: { FDBK: 'FEEDBACK', ms: 'milliseconds', Hz: 'hertz' },
   tour: tourWith({
     display: {
-      line: 'The display: the noise enters at IN ▸, passes the green FLANGER stage and leaves at ▸ OUT. On ▸ OUT the amber trace dips below the dotted input line: each dip is a notch the copy cancels.',
+      line: 'The display: the noise enters at IN, passes the green FLANGER stage and leaves at OUT. On the OUT side the amber trace dips below the dotted input line: each dip is a notch the copy cancels.',
       introduces: ['display'],
       requires: NOTCHES_SHOW,
     },
@@ -89,7 +89,7 @@ export const FLANGER_WALK: Walk = {
       id: 'center',
       anchor: ['lane:center', 'key:center', 'bezel:center', 'glass:out'],
       title: 'CENTER',
-      line: 'CENTER sets the delay the sweep moves around. Drag the slider (or tap − / +) from 0.50 to 5.0 ms (milliseconds), and watch the notches on ▸ OUT spread apart or crowd together.',
+      line: 'CENTER sets the delay the sweep moves around. Drag the slider (or tap − / +) from 0.50 to 5.0 ms (milliseconds), and watch the notches on the OUT side spread apart or crowd together.',
       introduces: ['lane:center', 'key:center'],
       tapTargets: ['lane:center'],
       requires: NOTCHES_SHOW,
@@ -98,7 +98,7 @@ export const FLANGER_WALK: Walk = {
       'sweep',
       'key:sweep',
       'SWEEP',
-      'Tap SWEEP. Two rows of settings open: pick RATE 0.1 Hz (hertz), 0.2 Hz JET, 1 Hz or 5 Hz WARBLE, and DEPTH 30%, 50% or 90%. RATE sets how fast the notches on ▸ OUT sweep, DEPTH how far.',
+      'Tap SWEEP. Two rows of settings open: pick RATE 0.1 Hz (hertz), 0.2 Hz JET, 1 Hz or 5 Hz WARBLE, and DEPTH 30%, 50% or 90%. RATE sets how fast the notches on the OUT side sweep, DEPTH how far.',
       ['bezel:sweep', 'glass:out'],
       ['key:sweep'],
       NOTCHES_SHOW,
@@ -107,7 +107,7 @@ export const FLANGER_WALK: Walk = {
       'fdbk',
       'key:fdbk',
       'FDBK (FEEDBACK)',
-      'Tap FDBK. A row of settings opens: pick 0%, 40%, 70% METALLIC or −70% HOLLOW. FDBK feeds the copy back in: at 70% METALLIC the peaks between the notches on ▸ OUT rise above the dotted line.',
+      'Tap FDBK. A row of settings opens: pick 0%, 40%, 70% METALLIC or −70% HOLLOW. FDBK feeds the copy back in: at 70% METALLIC the peaks between the notches on the OUT side rise above the dotted line.',
       ['bezel:fdbk', 'glass:out'],
       ['key:fdbk'],
       [MIX_EVEN],
@@ -116,7 +116,7 @@ export const FLANGER_WALK: Walk = {
       'mix',
       'key:mix',
       'MIX',
-      'Tap MIX. A row of settings opens: pick 50% EVEN or 100%. 50% EVEN mixes the dry sound and the copy equally, so the notches on ▸ OUT cut deep.',
+      'Tap MIX. A row of settings opens: pick 50% EVEN or 100%. 50% EVEN mixes the dry sound and the copy equally, so the notches on the OUT side cut deep.',
       ['glass:out'],
       ['key:mix'],
       [FDBK_NOT_HOLLOW],
@@ -125,19 +125,19 @@ export const FLANGER_WALK: Walk = {
       'src',
       'key:src',
       'SOURCE',
-      'Tap SOURCE. A row of settings opens: pick PINK NOISE or WHITE NOISE. Watch the noise enter on IN ▸: PINK NOISE draws flat, WHITE NOISE rises to the right.',
+      'Tap SOURCE. A row of settings opens: pick PINK NOISE or WHITE NOISE. Watch the noise enter on IN: PINK NOISE draws flat, WHITE NOISE rises to the right.',
       ['glass:in'],
       ['key:src'],
       [],
     ),
-    controlCard('play', 'play', '▶ PLAY', 'Tap ▶ at the top to play the noise through the flanger; tap ■ to stop it. The display moves either way, sound on or off.', ['glass:in', 'glass:out'], ['play'], []),
+    controlCard('play', 'play', 'PLAY', 'Tap the play button at the top to play the noise through the flanger; tap it again to stop it. The display moves either way, sound on or off.', ['glass:in', 'glass:out'], ['play'], []),
   ]),
   // The lab's six GUIDED STEPS (content.ts), wired by position.
   steps: stepsWith('flanger', [
     // 1 · "Set SOURCE to PINK NOISE and tap ▶ at the start settings."
     {
       id: 'flanger.play',
-      doneLine: 'You picked PINK NOISE and pressed ▶.',
+      doneLine: 'You picked PINK NOISE and pressed play.',
       done: { all: [{ state: 'source', eq: 'pink' }, { state: 'playing' }] },
       requires: NOTCHES_SHOW,
       tapTargets: ['key:src', 'chip:src', 'play'],

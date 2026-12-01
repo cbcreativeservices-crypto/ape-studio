@@ -86,7 +86,7 @@ const START = { playing: false, source: 'sine', tempo: 0, rate: 0.5, depth: 0.5,
 describe('0. the page, read from the source', () => {
   it('the Chorus controls by name, their readouts, their values, its sources', () => {
     assert.deepEqual(PARAMS.map((p) => p.name), ['rate', 'depth', 'delay', 'mix']);
-    assert.deepEqual(BEZEL, ['rate', 'depth', 'mix'], 'no DELAY readout: DELAY lights ▸ OUT and its own key');
+    assert.deepEqual(BEZEL, ['rate', 'depth', 'mix'], 'no DELAY readout: DELAY lights OUT and its own key');
     assert.doesNotMatch(CHORUS, /groups:/, 'no group keys: every control has its own dock key');
     assert.match(CHORUS, /label: 'VOICE DELAY', short: 'DELAY', paramId: P\.centerMs/, 'the key and its tray read DELAY');
     assert.match(CHORUS, /fader: \{\s*min: 0\.1, max: 3, log: true/);
@@ -200,12 +200,12 @@ describe('1. content', () => {
       assert.ok(stops.some((v) => v >= lo - 1e-9 && v <= hi + 1e-9), `from ${start} Hz: no stop in ${lo}–${hi}: ${stops.join(' ')}`);
     }
   });
-  it('step 5: ▸ OUT draws the same at DELAY 15, 20 and 35 ms (the LFO swing covers more than a whole 440 Hz cycle), so the NOTICE says so instead of inventing a change', async () => {
+  it('step 5: OUT draws the same at DELAY 15, 20 and 35 ms (the LFO swing covers more than a whole 440 Hz cycle), so the NOTICE says so instead of inventing a change', async () => {
     const CS = await import('../src/screens/lab/chorusScope.ts');
     // The copy's delay swings ± 6 ms × DEPTH; at 440 Hz one cycle is 2.27 ms.
     assert.equal(CS.CHORUS_SWING_MS, 6);
     for (const depth of [0.2, 0.5, 1.0]) assert.ok(2 * CS.CHORUS_SWING_MS * depth > 1000 / 440, `DEPTH ${depth}: the swing covers a whole cycle`);
-    assert.match(step('chorus.notches').notice, /^The DELAY key reads 15, 20, then 35 ms, yet ▸ OUT looks the same/);
+    assert.match(step('chorus.notches').notice, /^The DELAY key reads 15, 20, then 35 ms, yet OUT looks the same/);
     assert.deepEqual(asList(step('chorus.notches').noticeAnchor), ['key:delay', 'glass:out']);
   });
   it('NEEDS SOUND steps wait on NEXT; the others roll on by themselves', () => {
@@ -275,7 +275,7 @@ describe('2. budgets and wording', () => {
 describe('3. one card per control, in dock order (rule 16)', () => {
   const controlOf = (a: string) => (a === 'play' ? 'play' : a.replace(/^(key|lane|chip):/, ''));
   const LABEL: Record<string, string> = { rate: 'RATE', depth: 'DEPTH', delay: 'DELAY', mix: 'MIX', src: 'SOURCE' };
-  const word = (a: string) => (a === 'display' ? /display/i : a === 'play' ? /▶/ : new RegExp(LABEL[a.slice(a.indexOf(':') + 1)] ?? a.slice(a.indexOf(':') + 1)));
+  const word = (a: string) => (a === 'display' ? /display/i : a === 'play' ? /play button/ : new RegExp(LABEL[a.slice(a.indexOf(':') + 1)] ?? a.slice(a.indexOf(':') + 1)));
   it('every dock key, every readout, the RATE slider, ▶ and the display are introduced, each by a card that names it', () => {
     const need = ['display', 'play', 'lane:rate', ...BEZEL.map((b) => `bezel:${b}`), 'key:src', ...PARAMS.map((p) => `key:${p.name}`)];
     assert.deepEqual([...walk.introduces].sort(), [...need].sort());
@@ -318,13 +318,13 @@ describe('4. control → readout → display (rules 5–7)', () => {
     for (const c of walk.tour) if (asList(c.anchor).some(isControl)) assert.ok(asList(c.anchor).some(isWatch), `tour ${c.id}`);
     for (const s of walk.steps) if (asList(s.anchor).some(isControl)) assert.ok(asList(s.anchor).some((x) => /^glass:/.test(x) || x === 'display'), `${s.id}`);
   });
-  it('each control card lights its own readout where it has one, and ▸ OUT; SOURCE lights IN ▸ and the note', () => {
+  it('each control card lights its own readout where it has one, and OUT; SOURCE lights IN and the note', () => {
     const anchorOf = (id: string) => asList(walk.tour.find((c) => c.id === id)!.anchor);
     for (const [id, cell] of [['rate', 'bezel:rate'], ['depth', 'bezel:depth'], ['mix', 'bezel:mix']]) {
       assert.ok(anchorOf(id).includes(cell as never), `${id} → ${cell}`);
-      assert.ok(anchorOf(id).includes('glass:out' as never), `${id} → ▸ OUT`);
+      assert.ok(anchorOf(id).includes('glass:out' as never), `${id} → OUT`);
     }
-    assert.ok(anchorOf('delay').includes('glass:out' as never), 'DELAY → ▸ OUT (it has no readout)');
+    assert.ok(anchorOf('delay').includes('glass:out' as never), 'DELAY → OUT (it has no readout)');
     assert.deepEqual(anchorOf('src').slice(1), ['glass:in', 'glass:note']);
   });
   it('every NOTICE points at something on screen: the display, a readout or a key', () => {
@@ -334,7 +334,7 @@ describe('4. control → readout → display (rules 5–7)', () => {
     }
     assert.deepEqual(asList(step('chorus.rate').noticeAnchor), ['glass:out', 'glass:note'], 'the LFO SLOWED note is lit');
   });
-  it('touch lights: every dock control (and ▶) has watch spots; DEPTH → its readout and ▸ OUT', () => {
+  it('touch lights: every dock control (and ▶) has watch spots; DEPTH → its readout and OUT', () => {
     for (const n of ['rate', 'depth', 'delay', 'mix', 'src', 'play']) assert.ok(TO.watchSpots(walk, n).length > 0, n);
     assert.deepEqual(TO.watchSpots(walk, 'key:depth'), ['bezel:depth', 'glass:out']);
     assert.equal(TO.paramControl(walk, 'source'), 'src');
@@ -358,7 +358,7 @@ describe('5. tap targets (rule 20)', () => {
     for (const r of [...walk.steps.flatMap((s) => s.requires ?? []), ...walk.tour.flatMap((c) => c.requires ?? [])]) for (const a of r.tap ?? []) assert.ok(valid.has(a), a);
   });
   it('each tap target names a control the words mention, in the order the words name them', () => {
-    const LABEL: Record<string, string> = { rate: 'RATE', depth: 'DEPTH', delay: 'DELAY', mix: 'MIX', src: 'SOURCE', play: '▶', guideMe: 'GUIDE ME', info: 'ⓘ' };
+    const LABEL: Record<string, string> = { rate: 'RATE', depth: 'DEPTH', delay: 'DELAY', mix: 'MIX', src: 'SOURCE', play: 'play button', guideMe: 'GUIDE ME', info: 'ⓘ' };
     for (const t of texts()) {
       let at = -1;
       for (const a of t.taps) {
@@ -656,7 +656,7 @@ describe('8. the opening card, done lines, abbreviations (rules 2, 19, 27)', () 
   });
   it('each done line names what the student did', () => {
     assert.deepEqual(walk.steps.map((s: Step) => s.doneLine), [
-      'You picked SINE 440 Hz and pressed ▶.',
+      'You picked SINE 440 Hz and pressed play.',
       'You set MIX to 100% = VIBRATO, then back to 50%.',
       'You took RATE past 0.87 Hz with DEPTH on CLASSIC.',
       'You set DEPTH to DEEP and RATE to 3.00 Hz.',
@@ -708,7 +708,7 @@ describe('9. every option label quoted is drawn on the page, exactly (rule 13)',
     for (const c of walk.tour.filter((x) => ['depth', 'delay', 'mix', 'src'].includes(x.id))) {
       assert.match(c.line, /^Tap [A-Z]+\. A row of settings opens: pick /, c.id);
       assert.ok(c.line.split(/(?<=\.)\s+/).length >= 2, `${c.id}: the result is its own sentence`);
-      assert.match(c.line, /▸ OUT|IN ▸/, `${c.id}: says where to look`);
+      assert.match(c.line, /OUT|IN/, `${c.id}: says where to look`);
       // A bare "100%" names the 100% = VIBRATO chip by its value ("At 100% only the copy is left").
       for (const q of quoted(c.line)) assert.ok(CHIP_LABELS.some((l) => l === q || l.startsWith(`${q} `)), `${c.id}: "${q}"`);
     }
@@ -734,7 +734,7 @@ describe('9. every option label quoted is drawn on the page, exactly (rule 13)',
     assert.match(step('chorus.rate').do, /past 0\.87 Hz/, 'the words name what the done rule needs');
     assert.doesNotMatch(step('chorus.notches').do, /open LAB NOTES/, 'the walk cannot light or open LAB NOTES');
     // Step 5's NOTICE points at what is visible with the card up; the caption is only its second sentence (batch rule).
-    assert.equal(step('chorus.notches').notice, 'The DELAY key reads 15, 20, then 35 ms, yet ▸ OUT looks the same: the copy keeps sliding and the bold line keeps swelling. The caption under DESIGNED RESPONSE reads notches every 67, 50, then 29 Hz.');
+    assert.equal(step('chorus.notches').notice, 'The DELAY key reads 15, 20, then 35 ms, yet OUT looks the same: the copy keeps sliding and the bold line keeps swelling. The caption under DESIGNED RESPONSE reads notches every 67, 50, then 29 Hz.');
     for (const st of walk.steps) {
       const first = st.notice.split(/(?<=\.)\s+/)[0];
       assert.doesNotMatch(first, /LAB NOTES|DESIGNED RESPONSE|caption/, `${st.id}: the NOTICE's first sentence points under the card`);
@@ -742,7 +742,7 @@ describe('9. every option label quoted is drawn on the page, exactly (rule 13)',
     }
     for (const s of walk.steps) for (const t of [s.do, s.notice, s.why]) assert.doesNotMatch(t, /\byour (gray|sound|dry)\b/, `${s.id}: "your" (rule 3)`);
     assert.deepEqual(walk.steps.map((s: Step) => s.do), [
-      'Tap SOURCE and pick SINE 440 Hz from its row of settings. Then tap ▶ at the top to play it.',
+      'Tap SOURCE and pick SINE 440 Hz from its row of settings. Then tap the play button at the top to play it.',
       'Tap MIX and pick 100% = VIBRATO from its row of settings, then pick 50%.',
       'With DEPTH on CLASSIC, drag the RATE slider up, past 0.87 Hz.',
       'Tap DEPTH and pick DEEP from its row of settings. Then drag the RATE slider all the way up, to 3.00 Hz.',

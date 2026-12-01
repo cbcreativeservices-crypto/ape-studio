@@ -104,7 +104,7 @@ describe('0. the page, read from the source', () => {
     assert.match(flow, /text="SILENCE: THE TWO SIDES ERASED EACH OTHER"/);
     assert.match(flow, /flavor === 'phase' && srcIsNoise \? 'PART OF THE NOISE · L = R' : 'SAME TONE IN L AND R'/);
     assert.match(flow, /\{ label: 'L', color: AMBER \}, \{ label: 'R', color: BLUE \}/);
-    // IN ▸ and ▸ OUT spans (the glass boxes): x = 6 → stage − 10, stage + 10 → w − 6.
+    // IN and OUT spans (the glass boxes): x = 6 → stage − 10, stage + 10 → w − 6.
     assert.match(flow, /const x = 6 \+ \(\(stageX - 16\) \* i\) \/ N;/);
     assert.match(flow, /const x = stageX \+ 10 \+ \(\(w - 6 - \(stageX \+ 10\)\) \* i\) \/ N;/);
   });
@@ -125,10 +125,10 @@ describe('1. every Tour claim, checked against every option (addendum: Flanger�
   it('THE DISPLAY "when they match, they draw as one line": on every setting, matching channels are one line', () => {
     for (const o of ALL) if (o.flipr === 0 && o.delayr === 0) assert.ok(same(o), JSON.stringify(o));
   });
-  it('LISTEN "MONO (L+R) … ▸ OUT draws their sum as one line": on every DELAY R and FLIP R', () => {
+  it('LISTEN "MONO (L+R) … OUT draws their sum as one line": on every DELAY R and FLIP R', () => {
     for (const o of ALL.filter((x) => x.listen === 1)) assert.ok(same(o), JSON.stringify(o));
   });
-  it('FLIP R "the blue R on ▸ OUT flips over against the amber L": true in STEREO at every delay; in MONO nothing flips (hence APART)', () => {
+  it('FLIP R "the blue R on the OUT side flips over against the amber L": true in STEREO at every delay; in MONO nothing flips (hence APART)', () => {
     for (const delayr of GRID) {
       const n = { delayr, flipr: 0, listen: 0 };
       const f = { delayr, flipr: 1, listen: 0 };
@@ -153,14 +153,14 @@ describe('1. every Tour claim, checked against every option (addendum: Flanger�
     assert.ok(peak({ delayr: 1.1, flipr: 1, listen: 1 }, 'L') > 0.99);
     assert.ok(peak({ delayr: 0, flipr: 0, listen: 1 }, 'L') > 0.99, 'step 6: full again');
   });
-  it('the CORRELATION in LAB NOTES (cos 2π·440·τ, negated when flipped) at the values the done rules land on; the NOTICEs point at ▸ OUT instead (addendum)', () => {
+  it('the CORRELATION in LAB NOTES (cos 2π·440·τ, negated when flipped) at the values the done rules land on; the NOTICEs point at OUT instead (addendum)', () => {
     const corr = (flipr: number, ms: number) => (flipr ? -1 : 1) * Math.cos(2 * Math.PI * 440 * ms * 0.001);
     const fmt = (v: number) => (v < 0 ? '−' : '+') + Math.abs(v).toFixed(2);
     assert.equal(fmt(corr(0, 0)), '+1.00');
     assert.equal(fmt(corr(1, 0)), '−1.00');
     assert.equal(fmt(corr(0, 1.1)), '−0.99');
     assert.equal(fmt(corr(1, 1.1)), '+0.99');
-    for (const id of ['phase.play', 'phase.flip', 'phase.delay', 'phase.undo']) assert.match(step(id).notice, /▸ OUT/, id);
+    for (const id of ['phase.play', 'phase.flip', 'phase.delay', 'phase.undo']) assert.match(step(id).notice, /OUT/, id);
     // Step 2 quotes the drawing's own label, character for character (section 0 pins it in fxAnim).
     assert.ok(step('phase.flip').notice.includes('SILENCE: THE TWO SIDES ERASED EACH OTHER'));
     // Step 5: on PINK NOISE the drawing is the 440 Hz part, which a flip DOES bring back — the NOTICE says the display can't show the comb.
@@ -217,16 +217,16 @@ describe('2. content', () => {
   });
   it('the lab’s words as approved (coordinator 2026-11-30): every NOTICE points at what is visible while the card is up, or is heard (NEEDS SOUND)', () => {
     const s = LAB_LESSONS.phase.steps ?? [];
-    assert.equal(s[0].do, 'Tap SOURCE and pick SINE 440 Hz from its row of settings. Then tap ▶ at the top to play it.');
-    assert.equal(s[0].notice, 'On ▸ OUT the amber L and the blue R draw as one line: the two channels match exactly.');
-    assert.equal(s[1].notice, '▸ OUT goes flat and reads SILENCE: THE TWO SIDES ERASED EACH OTHER. In MONO you hear nothing at all.');
+    assert.equal(s[0].do, 'Tap SOURCE and pick SINE 440 Hz from its row of settings. Then tap the play button at the top to play it.');
+    assert.equal(s[0].notice, 'On the OUT side the amber L and the blue R draw as one line: the two channels match exactly.');
+    assert.equal(s[1].notice, 'OUT goes flat and reads SILENCE: THE TWO SIDES ERASED EACH OTHER. In MONO you hear nothing at all.');
     assert.equal(s[1].why, 'Multiplying by −1 makes each value in R the mirror of the matching value in L, so L + R is zero at every moment.');
-    assert.equal(s[2].notice, 'The trace on ▸ OUT shrinks to a nearly flat line, and the tone nearly vanishes.');
-    assert.equal(s[3].notice, 'The trace on ▸ OUT grows back to nearly full height, and the tone is back.');
+    assert.equal(s[2].notice, 'The trace on the OUT side shrinks to a nearly flat line, and the tone nearly vanishes.');
+    assert.equal(s[3].notice, 'The trace on the OUT side grows back to nearly full height, and the tone is back.');
     assert.equal(s[4].do, 'Keep MONO (L+R) and DELAY R at 1.1 ms. Tap SOURCE and pick PINK NOISE, then tap FLIP R and switch it back and forth.');
     assert.equal(s[4].notice, 'The noise sounds hollow and combed either way: the notches move but stay. The display draws only the 440 Hz part of the noise, so it can’t show the comb.');
     assert.equal(s[5].do, 'Set FLIP R to NORMAL and double-tap the DELAY R slider to return to 0 ms.');
-    assert.equal(s[5].notice, 'The comb clears and the noise sounds full again. On ▸ OUT the trace is back to full height.');
+    assert.equal(s[5].notice, 'The comb clears and the noise sounds full again. On the OUT side the trace is back to full height.');
     // RATCHET (addendum): no NOTICE or DO points at a LAB NOTES part, which sits under the card.
     for (const x of s) for (const t of [x.do, x.notice]) assert.doesNotMatch(t, /LAB NOTES|DESIGNED RESPONSE|CORRELATION|\bscope\b/, t);
     // "lane" is not a word on screen: the slider is.
@@ -269,7 +269,7 @@ describe('2. content', () => {
     // − / + step exactly 0.1 ms: 1.1 ms is 11 taps from 0.
     assert.equal(Math.round(11 * 0.1 * 10) / 10, 1.1);
   });
-  it('NEXT waits only where a NOTICE is heard, not seen: steps 5 and 6 (the comb); steps 1–4 are drawn on ▸ OUT', () => {
+  it('NEXT waits only where a NOTICE is heard, not seen: steps 5 and 6 (the comb); steps 1–4 are drawn on the OUT side', () => {
     assert.deepEqual(walk.steps.filter((s) => s.needsSound).map((s) => s.id), ['phase.noise', 'phase.clear']);
     for (const s of walk.steps.filter((x) => x.needsSound)) assert.match(s.notice, /\bsounds?\b/, s.id);
   });
@@ -314,18 +314,18 @@ describe('3. budgets and wording', () => {
     for (const t of allTexts()) assert.doesNotMatch(t.text, /start settings/i, t.id);
     for (const t of allTexts().filter((x) => !/\.(do|notice|why)$/.test(x.id))) assert.doesNotMatch(t.text, /LAB NOTES|DESIGNED RESPONSE|CORRELATION|\bscope\b/, t.id);
   });
-  it('glass boxes sit inside the display (0–1); IN ▸ left of the stage, ▸ OUT right of it', () => {
+  it('glass boxes sit inside the display (0–1); IN left of the stage, OUT right of it', () => {
     for (const [k, b] of Object.entries(walk.glass ?? {}) as [string, { x: number; y: number; w: number; h: number }][]) {
       assert.ok(b.x >= 0 && b.y >= 0 && b.w > 0 && b.h > 0 && b.x + b.w <= 1.0001 && b.y + b.h <= 1.0001, k);
     }
-    assert.ok(walk.glass!.in.x + walk.glass!.in.w <= 0.42 && walk.glass!.out.x >= 0.42, 'IN ▸ left of the stage, ▸ OUT right of it');
+    assert.ok(walk.glass!.in.x + walk.glass!.in.w <= 0.42 && walk.glass!.out.x >= 0.42, 'IN left of the stage, OUT right of it');
     assert.deepEqual(Object.keys(walk.glass!).sort(), ['in', 'out']);
   });
 });
 
 describe('4. tour: one card per thing on screen, in screen order', () => {
   const controlOf = (a: string) => (a === 'play' ? 'play' : a.replace(/^(key|lane|chip):/, ''));
-  const LABEL: Record<string, RegExp> = { delayr: /DELAY R/, flipr: /FLIP R/, listen: /LISTEN/, src: /SOURCE/, play: /▶/, display: /display/i };
+  const LABEL: Record<string, RegExp> = { delayr: /DELAY R/, flipr: /FLIP R/, listen: /LISTEN/, src: /SOURCE/, play: /play button/, display: /display/i };
   const word = (a: string) => LABEL[a === 'display' ? 'display' : controlOf(a.replace(/^bezel:/, ''))] ?? /$^/;
   it('every dock key, every readout and the display is introduced, each by a card that names it', () => {
     const need = ['display', 'play', 'lane:delayr', 'key:delayr', 'key:flipr', 'key:listen', 'key:src', ...BEZEL.map((b) => `bezel:${b}`)];
@@ -362,8 +362,8 @@ describe('4. tour: one card per thing on screen, in screen order', () => {
   it('the connection: each control card lights its readout and the part of the display it changes', () => {
     const lit = (id: string) => asList(walk.tour.find((c) => c.id === id)!.anchor);
     for (const [id, cell] of [['delayr', 'bezel:delayr'], ['flipr', 'bezel:flipr'], ['listen', 'bezel:listen']]) assert.ok(lit(id).includes(cell as never), `${id} → ${cell}`);
-    for (const id of ['delayr', 'flipr', 'listen']) assert.ok(lit(id).includes('glass:out' as never), `${id} → ▸ OUT`);
-    assert.ok(lit('src').includes('glass:in' as never), 'SOURCE → IN ▸');
+    for (const id of ['delayr', 'flipr', 'listen']) assert.ok(lit(id).includes('glass:out' as never), `${id} → OUT`);
+    assert.ok(lit('src').includes('glass:in' as never), 'SOURCE → IN');
     for (const s of walk.steps) assert.ok(asList(s.anchor).some((a) => /^glass:/.test(a)), `${s.id}: no part of the display`);
     for (const s of walk.steps) assert.ok(asList(s.noticeAnchor ?? s.anchor).some((a) => /^(glass:|bezel:|key:)/.test(a)), `${s.id}: NOTICE points at nothing on screen`);
   });
@@ -388,7 +388,7 @@ describe('5. tap targets: named, registered, in word order', () => {
   /** The words a target goes by on screen. */
   const WORDS: Record<string, RegExp> = {
     delayr: /DELAY R/, flipr: /FLIP R|NORMAL|FLIPPED Ø/, listen: /LISTEN|STEREO|MONO \(L\+R\)/,
-    src: /SOURCE|SINE 440 Hz|PINK NOISE/, play: /▶/, guideMe: /GUIDE ME/, info: /ⓘ/,
+    src: /SOURCE|SINE 440 Hz|PINK NOISE/, play: /play button/, guideMe: /GUIDE ME/, info: /ⓘ/,
   };
   it('RATCHET: every text that says tap / pick / open / switch / slide / drag declares tap targets; each is a registered anchor', () => {
     for (const t of texts()) {
@@ -480,7 +480,7 @@ describe('6. the text is always true for what is on screen', () => {
       assert.equal(RQ.viewRestore({ kind: 'tour', at: 3, card: card(id), first: false }, START), null);
       const r = RQ.viewRestore({ kind: 'tour', at: 3, card: card(id), first: false }, { ...START, listen: 1 });
       assert.ok(r, id);
-      assert.deepEqual(r.lines, ['To see L (left) and R (right) apart on ▸ OUT, tap LISTEN and pick STEREO: MONO (L+R) draws their sum as one line.']);
+      assert.deepEqual(r.lines, ['To see L (left) and R (right) apart on the OUT side, tap LISTEN and pick STEREO: MONO (L+R) draws their sum as one line.']);
       assert.deepEqual(r.tap, ['key:listen', 'chip:listen']);
     }
     for (const id of ['display', 'readouts', 'listen', 'src', 'play']) assert.equal(RQ.viewRestore({ kind: 'tour', at: 1, card: card(id), first: false }, { ...START, listen: 1, flipr: 1, delayr: 4.4, source: 'pink' }), null, id);
@@ -658,7 +658,7 @@ describe('8. words: every instruction names what to tap, what opens, what to pic
     for (const c of walk.tour.filter((x) => ['delayr', 'flipr', 'listen', 'src'].includes(x.id))) {
       assert.match(c.line, c.id === 'delayr' ? /Drag the slider/ : /^Tap [A-Z ]+\./, c.id);
       assert.ok(c.line.split(/(?<=\.)\s+/).length >= 2, `${c.id}: the result is its own sentence`);
-      assert.match(c.line, /▸ OUT|IN ▸/, `${c.id}: says where to look`);
+      assert.match(c.line, /OUT|IN/, `${c.id}: says where to look`);
     }
   });
   it('the DO names a control inside no group key (this lab has none): every tray is one key', () => {
@@ -713,7 +713,7 @@ describe('9. the opening card, abbreviations, done lines', () => {
       assert.ok(s.doneLine && s.doneLine.length <= SG.DONE_LINE_MAX, `${s.id}: ${s.doneLine?.length}`);
       assert.match(s.doneLine!, /^You /, s.id);
     }
-    assert.equal(step('phase.play').doneLine, 'You picked SINE 440 Hz and pressed ▶.');
+    assert.equal(step('phase.play').doneLine, 'You picked SINE 440 Hz and pressed play.');
     assert.equal(step('phase.delay').doneLine, 'You set FLIP R to NORMAL and DELAY R to 1.1 ms.');
   });
 });

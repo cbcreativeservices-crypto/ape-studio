@@ -249,7 +249,7 @@ describe('3. H7 and rule 16: one card per control, in dock order, never the same
   /** The on-screen word a card must name for an anchor. */
   const word = (a: string) => {
     if (a === 'display') return /display/i;
-    if (a === 'play') return /▶/;
+    if (a === 'play') return /play button/;
     const name = a.slice(a.indexOf(':') + 1);
     const label = ({ rt60: 'RT60', predly: 'PRE-DLY', damp: 'DAMP', mix: 'MIX', src: 'SOURCE', decaytimert60: 'DECAY TIME \\(RT60\\)' } as Record<string, string>)[name];
     return new RegExp(label ?? name);
@@ -393,7 +393,7 @@ describe('6. rule 20: tap targets', () => {
     assert.deepEqual(step('reverb.damping').tapTargets, ['lane:rt60', 'key:damp', 'chip:damp']);
     assert.deepEqual(step('reverb.mix').tapTargets, ['key:mix', 'chip:mix']);
     // Word order: each target's label appears in the DO in the same order.
-    const LABEL: Record<string, string> = { rt60: 'RT60', predly: 'PRE-DLY', damp: 'DAMP', mix: 'MIX', src: 'SOURCE', play: '▶' };
+    const LABEL: Record<string, string> = { rt60: 'RT60', predly: 'PRE-DLY', damp: 'DAMP', mix: 'MIX', src: 'SOURCE', play: 'play button' };
     for (const s of walk.steps) {
       const pos = (s.tapTargets ?? []).filter((a) => !a.startsWith('chip:')).map((a) => s.do.indexOf(LABEL[TT.tapName(a)]));
       assert.ok(pos.every((p) => p >= 0), `${s.id}: a target its words do not name`);
@@ -459,7 +459,7 @@ describe('7. rule 13: every setting an instruction quotes is drawn on the page, 
     for (const c of walk.tour.filter((x) => DOCK.includes(x.id))) {
       assert.match(c.line, c.id === 'rt60' ? /Drag the slider/ : /^Tap [A-Z-]+\b/, `${c.id}: says the action`);
       assert.ok(c.line.split(/(?<=\.)\s+/).length >= 2, `${c.id}: the result is its own sentence`);
-      assert.match(c.line, /▸ OUT|IN ▸/, `${c.id}: says where to look`);
+      assert.match(c.line, /OUT|IN/, `${c.id}: says where to look`);
     }
   });
 });
@@ -796,7 +796,7 @@ describe('12. the coordinator-approved rewrites (2026-11-29, report section 2 A�
     assert.deepEqual(s5.noticeAnchor, ['glass:out', 'lane:rt60']);
   });
   it('step 1 is spelled out: what to tap, what to pick, then ▶ (rule 13)', () => {
-    assert.equal(step('reverb.play').do, 'Tap SOURCE and pick CLICK 60 from its row of settings. Then tap ▶ at the top to play it.');
+    assert.equal(step('reverb.play').do, 'Tap SOURCE and pick CLICK 60 from its row of settings. Then tap the play button at the top to play it.');
   });
 });
 
@@ -813,7 +813,7 @@ describe('13. the opening card calms (rule 2)', () => {
   });
   it('the display card says what the drawing shows with the default source, accurately: a wash that fades, made of many reflections (rule 26)', () => {
     const display = walk.tour.find((c) => c.id === 'display')!;
-    assert.match(display.line, /Watch ▸ OUT: each gray click is followed by the amber wash, thousands of reflections blended into one fade\./);
+    assert.match(display.line, /Watch the OUT side: each gray click is followed by the amber wash, thousands of reflections blended into one fade\./);
     assert.doesNotMatch(display.line, /comes back|echoes? of/);
   });
 });

@@ -25,7 +25,7 @@
  *
  * THE DISPLAY (fxAnim.tsx EqFlow): unlike the time-based labs, the drawing is a
  * MODEL that ignores SOURCE — a three-tone test wave (150 Hz · 1 kHz · 6 kHz)
- * goes IN ▸, through the green EQ stage (STAGE_FRAC 0.42), and comes ▸ OUT
+ * goes IN, through the green EQ stage (STAGE_FRAC 0.42), and comes OUT
  * re-weighted by the band's gain at each tone. FLOW_H = 118 is split: the wave
  * box (118 − 44 − 3 = 71 pt) on top, then the EQ CURVE strip (EQ_STRIP_H 44)
  * under it: 20 Hz → 20 kHz across (x0 = 8, x1 = w − 8, log), 0 dB on its middle
@@ -34,8 +34,8 @@
  * at FREQ for a bell or a shelf (eqBandMarkHz). Glass boxes as shares of the
  * 160 pt glass (the scene centred: y 0.13 → 0.87), measured in the preview at
  * 375x667 (see the test, section 2):
- *   `in`     IN ▸: the wave left of the stage (x 0 → 0.40), the wave box only;
- *   `out`    ▸ OUT: the wave right of the stage (x 0.44 → 1.0), the wave box;
+ *   `in`     IN: the wave left of the stage (x 0 → 0.40), the wave box only;
+ *   `out`    OUT: the wave right of the stage (x 0.44 → 1.0), the wave box;
  *   `curve`  the EQ CURVE strip, the whole width;
  *   `dot150` / `dot1k` / `dot6k`  a column of the strip round each dot.
  *
@@ -122,7 +122,7 @@ export const EQ_WALK: Walk | undefined = {
   tour: [
     ...tourWith({
       display: {
-        line: 'The display: a test wave of three tones enters at IN ▸, passes the green EQ (EQUALIZER) stage and leaves at ▸ OUT. A tone the band lifts grows on ▸ OUT; a tone it cuts shrinks.',
+        line: 'The display: a test wave of three tones enters at IN, passes the green EQ (EQUALIZER) stage and leaves at OUT. A tone the band lifts grows on the OUT side; a tone it cuts shrinks.',
         introduces: ['display'],
         // A model: the same test wave whatever SOURCE plays, and the line is
         // true at every setting (at 0 dB nothing is lifted or cut).
@@ -191,7 +191,7 @@ export const EQ_WALK: Walk | undefined = {
       ['key:src'],
       [],
     ),
-    controlCard('play', 'play', '▶ PLAY', 'Tap ▶ at the top to play the source through the EQ; tap ■ to stop it. The display moves either way, sound on or off.', ['glass:in', 'glass:out'], ['play'], []),
+    controlCard('play', 'play', 'PLAY', 'Tap the play button at the top to play the source through the EQ; tap it again to stop it. The display moves either way, sound on or off.', ['glass:in', 'glass:out'], ['play'], []),
   ],
   // The lab's five GUIDED STEPS (content.ts eq), wired by position.
   steps: stepsWith('eq', [
@@ -211,7 +211,7 @@ export const EQ_WALK: Walk | undefined = {
       // readout strip (checked on screen 2026-11-30); the dock is never covered.
       noticeAnchor: ['glass:curve', 'key:q'],
     },
-    // 2 · "Tap SOURCE and pick PINK NOISE … Then tap ▶ at the top, and tap Q to
+    // 2 · "Tap SOURCE and pick PINK NOISE … Then tap the play button at the top, and tap Q to
     // switch between 8 NARROW and 0.7 WIDE." A listening step (NEXT). Q leaves 8 NARROW for 0.7 WIDE while
     // PINK NOISE plays. "A thin ring … a broad change in tone" is a boosted
     // bell (KEEP_BELL, KEEP_BOOST). ▶ is in the done rule, so on the web (▶

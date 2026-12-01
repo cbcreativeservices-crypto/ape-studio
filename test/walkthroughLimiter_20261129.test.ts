@@ -2,7 +2,7 @@
  * Guided walkthrough, WAVE 1 batch B: the LIMITER lab's EXPLORE walk
  * (src/screens/lab/walks/limiterWalk.ts), pinned to the builder guide Part 2H
  * and docs/walkthrough/CALLOUT_RULEBOOK.md, plus what is special to this lab:
- *   • GR, what every NOTICE reads, is MEASURED LIVE while ▶ plays ("— dB"
+ *   • GR, what every NOTICE reads, is MEASURED LIVE while the sound plays ("— dB"
  *     stopped with sound on; the ladder empty). Step 1's DO says "tap ▶", so ▶
  *     is in its done rule; steps 2–5 carry ▶ in `requires` only, so it leads
  *     the DO as "First, tap ▶ …" while stopped, the step counts only with it,
@@ -149,7 +149,7 @@ describe('1. content', () => {
     assert.equal(new Set(ids).size, ids.length);
   });
   it('the lab’s words (coordinator-approved 2026-11-30, rules 13 and 15: what to tap, what opens, the exact labels)', () => {
-    assert.equal(step('limiter.sum').do, 'Tap SOURCE and pick SINE 440 Hz from its row of settings. Tap ▶ at the top to play it. Then drag the CEILING slider to −35 dB.');
+    assert.equal(step('limiter.sum').do, 'Tap SOURCE and pick SINE 440 Hz from its row of settings. Tap the play button at the top to play it. Then drag the CEILING slider to −35 dB.');
     assert.equal(step('limiter.lower').do, 'Drag the CEILING slider all the way down, to −45 dB.');
     assert.equal(step('limiter.raise').do, 'Drag the CEILING slider all the way up, to −15 dB.');
     assert.equal(step('limiter.steady').do, 'Drag the CEILING slider back down to −45 dB. Then tap RLS and pick 30 ms, 120 ms, then 500 ms.');
@@ -260,15 +260,15 @@ describe('2. budgets and wording', () => {
     assert.match(anim, /const x0 = mode === 'limiter' \? outX0 : inX0;/);
     assert.match(anim, /model\.mode === 'compressor' \? 'COMP' : model\.mode === 'gate' \? 'GATE' : 'LIMIT'/);
     const g = walk.glass!;
-    assert.ok(g.in.x + g.in.w <= 0.42 * (313 / 355) && g.out.x >= 0.42 * (313 / 355), 'IN ▸ left of the LIMIT bar, ▸ OUT right of it');
-    assert.ok(g.out.x + g.out.w <= g.gr.x, '▸ OUT ends before the GR ladder');
+    assert.ok(g.in.x + g.in.w <= 0.42 * (313 / 355) && g.out.x >= 0.42 * (313 / 355), 'IN left of the LIMIT bar, OUT right of it');
+    assert.ok(g.out.x + g.out.w <= g.gr.x, 'OUT ends before the GR ladder');
     assert.match(SCREEN, /<GrLadder/);
   });
 });
 
 describe('3. tour: one card per thing on screen, in screen order', () => {
   const controlOf = (a: string) => (a === 'play' ? 'play' : a.replace(/^(key|lane|chip):/, ''));
-  const LABEL: Record<string, RegExp> = { ceiling: /CEILING/, ceil: /CEIL\b/, rls: /RLS/, gr: /GR/, src: /SOURCE/, play: /▶/, display: /display/i };
+  const LABEL: Record<string, RegExp> = { ceiling: /CEILING/, ceil: /CEIL\b/, rls: /RLS/, gr: /GR/, src: /SOURCE/, play: /play button/, display: /display/i };
   const word = (a: string) => LABEL[a === 'display' ? 'display' : controlOf(a.replace(/^bezel:/, ''))] ?? /$^/;
   it('every dock key, every readout and the display is introduced, each by a card that names it', () => {
     const need = ['display', 'play', 'lane:ceiling', 'key:ceiling', 'key:rls', 'key:src', ...BEZEL.map((b) => `bezel:${b}`)];
@@ -298,10 +298,10 @@ describe('3. tour: one card per thing on screen, in screen order', () => {
   });
   it('the connection: each control card lights its readout and the part of the display it changes', () => {
     const lit = (id: string) => asList(tour(id).anchor);
-    assert.ok(lit('ceiling').includes('bezel:ceil' as never) && lit('ceiling').includes('glass:out' as never), 'CEILING → CEIL and the dashed lines on ▸ OUT');
+    assert.ok(lit('ceiling').includes('bezel:ceil' as never) && lit('ceiling').includes('glass:out' as never), 'CEILING → CEIL and the dashed lines on the OUT side');
     assert.ok(lit('rls').includes('bezel:rls' as never));
     for (const id of ['rls', 'play']) assert.ok(lit(id).includes('bezel:gr' as never) && lit(id).includes('glass:gr' as never), `${id} → GR and its ladder`);
-    assert.ok(lit('src').includes('glass:in' as never), 'SOURCE → IN ▸');
+    assert.ok(lit('src').includes('glass:in' as never), 'SOURCE → IN');
     for (const s of walk.steps) assert.ok(asList(s.anchor).some((a) => /^glass:/.test(a) || a === 'display'), `${s.id}: no part of the display`);
   });
   it('RATCHET: a NOTICE about GR lights GR and its ladder, and only what is visible while the card is up', () => {
@@ -334,7 +334,7 @@ describe('4. tap targets: named, registered, in word order', () => {
   /** The words a target goes by on screen. */
   const WORDS: Record<string, RegExp> = {
     ceiling: /CEILING/, rls: /RLS/,
-    src: /SOURCE|CLICK 120|SINE 440 Hz|PINK NOISE/, play: /▶|\bPlay\b/, guideMe: /GUIDE ME/, info: /ⓘ/,
+    src: /SOURCE|CLICK 120|SINE 440 Hz|PINK NOISE/, play: /play button|\bPlay\b/, guideMe: /GUIDE ME/, info: /ⓘ/,
   };
   it('RATCHET: every text that says tap / pick / open / switch / slide / drag declares tap targets; each is a registered anchor', () => {
     for (const t of texts()) {
@@ -406,7 +406,7 @@ describe('5. the text is always true for what is on screen', () => {
       if (!/\bGR\b/.test(s.notice)) continue;
       assert.ok(has(s, { state: 'playing' }), `${s.id}: GR reads "— dB" while stopped`);
       assert.ok(has(s, { state: 'source', eq: 'sine' }) || has(s, { state: 'source', eq: 'click' }), `${s.id}: the GR numbers are one source's`);
-      assert.ok(hasPlaying(F.stepRule(s)), `${s.id}: the step counts only while ▶ plays`);
+      assert.ok(hasPlaying(F.stepRule(s)), `${s.id}: the step counts only while the sound plays`);
     }
     assert.equal(walk.steps.filter((s) => /\bGR\b/.test(s.notice)).length, 5);
     assert.ok(hasPlaying(step('limiter.sum').done), 'step 1’s DO says "tap ▶"');
@@ -447,13 +447,13 @@ describe('5. the text is always true for what is on screen', () => {
     const lower2 = RQ.stepDoNow(step('limiter.lower'), { ...START, ceiling: -35 });
     assert.deepEqual(lower2.lead, [
       'First, tap SOURCE and pick SINE 440 Hz (hertz): these GR (GAIN REDUCTION) numbers are for the steady tone.',
-      'Then tap ▶ at the top to play: GR (GAIN REDUCTION) is measured only from the live sound.',
+      'Then tap the play button at the top to play: GR (GAIN REDUCTION) is measured only from the live sound.',
     ]);
     assert.deepEqual(lower2.tap, ['key:src', 'chip:src', 'play']);
     assert.deepEqual(RQ.stepDoNow(step('limiter.lower'), { ...START, source: 'sine', playing: true }).lead, []);
     // Step 5: ▶ (a precondition), then CEILING −45 (a keep); CLICK is the task itself.
     const hits = RQ.stepDoNow(step('limiter.hits'), { ...START, source: 'sine', ceiling: -40, rls: 500 });
-    assert.deepEqual(hits.lead, ['First, tap ▶ at the top to play: GR (GAIN REDUCTION) is measured only from the live sound.', 'Then CEILING needs to read −45 dB: drag the CEILING slider to −45 dB.']);
+    assert.deepEqual(hits.lead, ['First, tap the play button at the top to play: GR (GAIN REDUCTION) is measured only from the live sound.', 'Then CEILING needs to read −45 dB: drag the CEILING slider to −45 dB.']);
     // CEILING off: "Keep CEILING …" is left out (never "keep" a value not there).
     assert.equal(hits.text, 'Tap SOURCE and pick CLICK 120, then tap RLS and pick 30 ms, then 500 ms.');
     const held = RQ.stepDoNow(step('limiter.hits'), { ...START, source: 'sine', ceiling: -45, rls: 500, playing: true });
@@ -602,7 +602,7 @@ describe('7. words: every instruction names what to tap, what opens, what to pic
   it('action → result: the instruction, then what changes and where to look', () => {
     for (const c of walk.tour.filter((x) => ['ceiling', 'rls', 'src'].includes(x.id))) {
       assert.ok(c.line.split(/(?<=[.:])\s+/).length >= 2, `${c.id}: the result is its own clause`);
-      assert.match(c.line, /▸ OUT|IN ▸|\bGR\b/, `${c.id}: says where to look`);
+      assert.match(c.line, /OUT|IN|\bGR\b/, `${c.id}: says where to look`);
     }
     assert.match(tour('ceiling').line, /Drag the slider/);
   });

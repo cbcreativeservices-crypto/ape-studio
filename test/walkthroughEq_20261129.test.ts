@@ -267,7 +267,7 @@ describe('3. H7 and rule 16: one card per control, in dock order, never the same
   /** The on-screen word a card must name for an anchor. */
   const word = (a: string) => {
     if (a === 'display') return /display/i;
-    if (a === 'play') return /▶/;
+    if (a === 'play') return /play button/;
     const name = a.slice(a.indexOf(':') + 1);
     const label = ({ freq: 'FREQ', type: 'TYPE', gain: 'GAIN', q: 'Q', src: 'SOURCE' } as Record<string, string>)[name];
     return new RegExp(`\\b${label ?? name}\\b`);
@@ -420,7 +420,7 @@ describe('6. rule 20: tap targets', () => {
     assert.deepEqual(step('eq.boostcut').tapTargets, ['key:gain', 'chip:gain']);
     assert.deepEqual(step('eq.highpass').tapTargets, ['key:type', 'chip:type']);
     // Word order: each target's label appears in the DO in the same order.
-    const LABEL: Record<string, RegExp> = { freq: /\bFREQ\b/, type: /\bTYPE\b/, gain: /\bGAIN\b/, q: /\bQ\b/, src: /\bSOURCE\b/, play: /▶|playing/ };
+    const LABEL: Record<string, RegExp> = { freq: /\bFREQ\b/, type: /\bTYPE\b/, gain: /\bGAIN\b/, q: /\bQ\b/, src: /\bSOURCE\b/, play: /play button|playing/ };
     for (const s of walk.steps) {
       // A kept value's control (TYPE, GAIN on steps 2–3) is named by its keep hint, not the DO.
       const kept = new Set((s.keep ?? []).flatMap((k) => E.ruleParams(k.rule)));
@@ -860,7 +860,7 @@ describe('12. the owner-approved rewrites (2026-11-30, report section 2 A–E): 
     for (const s of walk.steps) assert.doesNotMatch(`${s.do} ${s.notice} ${s.doneLine}`, /LAB NOTES|DESIGNED RESPONSE|caption/, `${s.id}: names LAB NOTES, which sits under the card`);
   });
   it('step 2: the Delay step-1 pattern (SOURCE, its pick, ▶ at the top, then Q)', () => {
-    assert.equal(step('eq.listen').do, 'Tap SOURCE and pick PINK NOISE from its row of settings. Then tap ▶ at the top, and tap Q to switch between 8 NARROW and 0.7 WIDE.');
+    assert.equal(step('eq.listen').do, 'Tap SOURCE and pick PINK NOISE from its row of settings. Then tap the play button at the top, and tap Q to switch between 8 NARROW and 0.7 WIDE.');
   });
   it('step 3: the dots RISE (fixed size, eqCurveY), the tones grow', () => {
     assert.equal(step('eq.sweep').notice, 'You hear the boost travel from low to high, and the 150 Hz, 1k and 6k dots on the EQ CURVE rise as the bell passes them.');
@@ -893,9 +893,9 @@ describe('13. the opening card calms (rule 2)', () => {
     assert.equal(learn, 'How an equalizer lifts or cuts one part of a sound, and how wide that change reaches.');
     assert.equal(next, 'You’ll shape the tone yourself and see each change as it happens.');
   });
-  it('the display card says what the drawing shows, true at every setting: a model test wave, lifted tones grow and cut tones shrink on ▸ OUT', () => {
+  it('the display card says what the drawing shows, true at every setting: a model test wave, lifted tones grow and cut tones shrink on the OUT side', () => {
     const display = walk.tour.find((c) => c.id === 'display')!;
-    assert.match(display.line, /a test wave of three tones enters at IN ▸, passes the green EQ \(EQUALIZER\) stage and leaves at ▸ OUT/);
-    assert.match(display.line, /A tone the band lifts grows on ▸ OUT; a tone it cuts shrinks\./);
+    assert.match(display.line, /a test wave of three tones enters at IN, passes the green EQ \(EQUALIZER\) stage and leaves at OUT/);
+    assert.match(display.line, /A tone the band lifts grows on the OUT side; a tone it cuts shrinks\./);
   });
 });

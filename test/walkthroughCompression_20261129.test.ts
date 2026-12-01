@@ -4,7 +4,7 @@
  * Part 2H, its batch-B addendum and docs/walkthrough/CALLOUT_RULEBOOK.md,
  * plus what is special to this lab:
  *   • GR is LIVE: every NOTICE quotes the GR readout, which measures only
- *     while ▶ plays, so every step's done rule holds ▶ playing, steps 2–5 ask
+ *     while the sound plays, so every step's done rule holds ▶ playing, steps 2–5 ask
  *     for ▶ first (a keep), and a stopped sound swaps the NOTICE for its
  *     restore line; on the web ▶ is blocked and every step offers NEXT;
  *   • the SPEED group key (`env`) holds ATTACK + RELEASE (chip:attack,
@@ -228,7 +228,7 @@ describe('2. budgets and wording', () => {
     for (const t of allTexts().filter((x) => !/\.(do|notice|why)$/.test(x.id))) assert.doesNotMatch(t.text, /LAB NOTES|DESIGNED RESPONSE|GAIN REDUCTION meter|caption/i, t.id);
     for (const s of walk.steps) for (const a of [...asList(s.anchor), ...asList(s.noticeAnchor)]) assert.doesNotMatch(a, /^well:/, s.id);
   });
-  it('glass boxes sit inside the display (0–1), measured from DynamicsFlow: IN ▸ left of the COMP stage, ▸ OUT and the GR strip right of it, the ladder at the right edge', () => {
+  it('glass boxes sit inside the display (0–1), measured from DynamicsFlow: IN left of the COMP stage, OUT and the GR strip right of it, the ladder at the right edge', () => {
     for (const [k, b] of Object.entries(walk.glass ?? {}) as [string, { x: number; y: number; w: number; h: number }][]) {
       assert.ok(b.x >= 0 && b.y >= 0 && b.w > 0 && b.h > 0 && b.x + b.w <= 1.0001 && b.y + b.h <= 1.0001, k);
     }
@@ -244,10 +244,10 @@ describe('2. budgets and wording', () => {
     const sx = (u: number) => (11 + u - glass.x) / glass.w;
     const stage = 313 * 0.42;
     const g = walk.glass!;
-    assert.ok(g.in.x + g.in.w <= sx(stage - 16) + 0.02 && g.in.x + g.in.w < sx(stage), 'IN ▸ stops before the stage');
-    assert.ok(g.out.x <= sx(stage + 10) && g.out.x > sx(stage), '▸ OUT starts past the stage');
-    assert.ok(g.out.x + g.out.w >= sx(313 - 6), '▸ OUT reaches the scene’s right edge');
-    assert.ok(g.gr.x >= g.out.x && g.gr.x + g.gr.w <= g.out.x + g.out.w + 1e-9, 'the strip lies inside ▸ OUT');
+    assert.ok(g.in.x + g.in.w <= sx(stage - 16) + 0.02 && g.in.x + g.in.w < sx(stage), 'IN stops before the stage');
+    assert.ok(g.out.x <= sx(stage + 10) && g.out.x > sx(stage), 'OUT starts past the stage');
+    assert.ok(g.out.x + g.out.w >= sx(313 - 6), 'OUT reaches the scene’s right edge');
+    assert.ok(g.gr.x >= g.out.x && g.gr.x + g.gr.w <= g.out.x + g.out.w + 1e-9, 'the strip lies inside OUT');
     assert.ok(g.ladder.x >= sx(313), 'the ladder sits right of the scene');
     // The strip: scene y 147 + (118 − 30) = 235 → +22 at 20 dB = 257; GR PEAK label from y 222.
     const sy = (y: number) => (y - 126) / 160;
@@ -257,7 +257,7 @@ describe('2. budgets and wording', () => {
 
 describe('3. tour: one card per thing on screen, in screen order', () => {
   const controlOf = (a: string) => (a === 'play' ? 'play' : a.replace(/^(key|lane|chip):/, ''));
-  const LABEL: Record<string, RegExp> = { thresh: /THRESH/, ratio: /RATIO/, env: /SPEED/, makeup: /MAKEUP/, src: /SOURCE/, gr: /\bGR\b/, play: /▶/, display: /display/i };
+  const LABEL: Record<string, RegExp> = { thresh: /THRESH/, ratio: /RATIO/, env: /SPEED/, makeup: /MAKEUP/, src: /SOURCE/, gr: /\bGR\b/, play: /play button/, display: /display/i };
   const word = (a: string) => LABEL[a === 'display' ? 'display' : controlOf(a.replace(/^bezel:/, ''))] ?? /$^/;
   it('every dock key, every readout and the display is introduced, each by a card that names it', () => {
     const need = ['display', 'play', 'lane:thresh', 'key:thresh', 'key:ratio', 'key:env', 'key:makeup', 'key:src', ...BEZEL.map((b) => `bezel:${b}`)];
@@ -289,8 +289,8 @@ describe('3. tour: one card per thing on screen, in screen order', () => {
     const lit = (id: string) => asList(tour(id).anchor);
     for (const [id, cell] of [['thresh', 'bezel:thresh'], ['ratio', 'bezel:ratio'], ['play', 'bezel:gr']]) assert.ok(lit(id).includes(cell as never), `${id} → ${cell}`);
     for (const id of ['thresh', 'ratio', 'env']) assert.ok(lit(id).includes('glass:gr' as never), `${id} → the GR strip`);
-    assert.ok(lit('makeup').includes('glass:out' as never), 'MAKEUP → ▸ OUT');
-    assert.ok(lit('src').includes('glass:in' as never), 'SOURCE → IN ▸');
+    assert.ok(lit('makeup').includes('glass:out' as never), 'MAKEUP → OUT');
+    assert.ok(lit('src').includes('glass:in' as never), 'SOURCE → IN');
     for (const s of walk.steps) assert.ok(asList(s.anchor).some((a) => /^glass:/.test(a) || a === 'display'), `${s.id}: no part of the display`);
     // Steps 1–2 read GR PEAK and the strip on the display; steps 3–5 the live GR readout.
     for (const id of ['compression.play', 'compression.attack']) assert.ok(asList(step(id).noticeAnchor).includes('glass:gr' as never), `${id}: its NOTICE reads GR PEAK: the strip box is lit`);
@@ -320,7 +320,7 @@ describe('4. tap targets: named, registered, in word order', () => {
   /** The words a target goes by on screen. */
   const WORDS: Record<string, RegExp> = {
     thresh: /THRESH/, ratio: /RATIO/, env: /SPEED|ATTACK|RELEASE/, attack: /ATTACK/, release: /RELEASE/, makeup: /MAKEUP/,
-    src: /SOURCE|CLICK 120|SINE 440 Hz|PINK NOISE/, play: /▶/, guideMe: /GUIDE ME/, info: /ⓘ/,
+    src: /SOURCE|CLICK 120|SINE 440 Hz|PINK NOISE/, play: /play button/, guideMe: /GUIDE ME/, info: /ⓘ/,
   };
   it('RATCHET: every text that says tap / pick / open / switch / slide / drag declares tap targets; each is a registered anchor', () => {
     for (const t of texts()) {
@@ -390,7 +390,7 @@ describe('5. the text is always true for what is on screen', () => {
       assert.ok(hasPlaying(s), `${s.id}: ▶ in the done rule`);
       assert.ok((s.requires ?? []).some((r) => JSON.stringify(r.rule) === JSON.stringify({ state: 'playing' })), `${s.id}: its NOTICE quotes GR`);
       const lead = RQ.stepDoNow(s, { ...START, source: 'sine', thresh: -30 }).lead;
-      assert.deepEqual(lead, ['First, tap ▶ at the top: GR is measured only while the sound plays.'], s.id);
+      assert.deepEqual(lead, ['First, tap the play button at the top: GR is measured only while the sound plays.'], s.id);
     }
     // Step 1 counts with ▶ because its DO asks for it; step 2 needs no sound at all.
     assert.ok(hasPlaying(step('compression.play')));
@@ -410,7 +410,7 @@ describe('5. the text is always true for what is on screen', () => {
     assert.equal(RQ.viewRestore(v1, START), null);
     // Stopped after step 3 (▶ not blocked): the NOTICE quotes a live GR that is not measured, so it gives way to the restore line.
     const v3 = { kind: 'do', at: 0, step: walk.steps[3], n: 4, notice: { step: walk.steps[2], n: 3, done: false } } as View;
-    assert.deepEqual(RQ.viewRestore(v3, { ...START, source: 'sine', thresh: -20 })?.lines, ['GR (GAIN REDUCTION) is measured only while the sound plays: tap ▶ at the top.']);
+    assert.deepEqual(RQ.viewRestore(v3, { ...START, source: 'sine', thresh: -20 })?.lines, ['GR (GAIN REDUCTION) is measured only while the sound plays: tap the play button at the top.']);
   });
   it('step 1’s NOTICE numbers (GR PEAK 5.5 dB, about 1 dB lower, 3–5 dB live) need THRESH −40, the CLICK at 120 BPM, RATIO 4:1, RELEASE 120 ms and MAKEUP 0 dB', () => {
     const need = (step('compression.play').requires ?? []).map((r) => JSON.stringify(r.rule)).sort();
@@ -613,12 +613,12 @@ describe('7. words: every instruction names what to tap, what opens, what to pic
       assert.match(c.line, c.id === 'thresh' ? /Drag the slider/ : /^Tap [A-Z]+\b/, c.id);
       assert.ok(c.line.split(/(?<=\.)\s+/).length >= 2, `${c.id}: the result is its own sentence`);
     }
-    for (const id of ['thresh', 'env', 'makeup']) assert.match(tour(id).line, /▸ OUT/, id);
-    assert.match(tour('ratio').line, /the strip hangs deeper/, 'the strip the cards before it place under ▸ OUT');
-    assert.match(tour('src').line, /IN ▸/);
+    for (const id of ['thresh', 'env', 'makeup']) assert.match(tour(id).line, /OUT/, id);
+    assert.match(tour('ratio').line, /the strip hangs deeper/, 'the strip the cards before it place under OUT');
+    assert.match(tour('src').line, /IN/);
   });
   it('the effect described accurately, true for every option: MAKEUP lifts the sound, not its GR; the strip hangs deeper with RATIO only "over THRESH"', () => {
-    assert.match(tour('makeup').line, /at \+6 dB the sound on ▸ OUT stands taller, while GR stays the same/);
+    assert.match(tour('makeup').line, /at \+6 dB the sound on the OUT side stands taller, while GR stays the same/);
     assert.doesNotMatch(tour('makeup').line, /past (its|the) dotted outline/, 'at 0.5 ms FAST the spike stays 4 dB under it even at +6 dB');
     assert.match(tour('ratio').line, /a click over THRESH is turned down/);
   });
@@ -678,7 +678,7 @@ describe('8. the opening card, abbreviations, done lines', () => {
       assert.match(s.doneLine!, /^You /, s.id);
     }
     assert.deepEqual(walk.steps.map((s) => s.doneLine), [
-      'You picked CLICK 120 and pressed ▶.',
+      'You picked CLICK 120 and pressed play.',
       'You took ATTACK from 25 ms PUNCH to 0.5 ms FAST.',
       'You rode THRESH from −30 dB up to −20 dB.',
       'You stepped RATIO from 2:1 GENTLE to 20:1 ALMOST A WALL.',
@@ -691,7 +691,7 @@ describe('9. the lab’s CURRENT words, pinned: a content.ts change re-checks th
   const src = LAB_LESSONS.compression.steps ?? [];
   it('the five DOs as content.ts has them today', () => {
     assert.deepEqual(src.map((s: { do: string }) => s.do), [
-      'Tap SOURCE and pick CLICK 120 from its row of settings. Then tap ▶ at the top to play it.',
+      'Tap SOURCE and pick CLICK 120 from its row of settings. Then tap the play button at the top to play it.',
       'Tap SPEED and, under ATTACK, pick 25 ms PUNCH, then 0.5 ms FAST.',
       'Tap SPEED and, under ATTACK, pick 5 ms. Then set SOURCE to SINE 440 Hz, RATIO to 4:1 MEDIUM and THRESH to −30 dB. Then drag THRESH up to −20 dB.',
       'Drag THRESH back down to −30 dB. Then tap RATIO and pick 2:1 GENTLE, 4:1 MEDIUM, 8:1 STRONG and 20:1 ALMOST A WALL, in that order.',

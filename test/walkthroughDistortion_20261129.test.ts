@@ -221,23 +221,23 @@ describe('2. budgets and wording', () => {
     // The walk's own lines (not the lab's steps) never say "your".
     for (const t of allTexts().filter((x) => !/\.(do|notice|why)$/.test(x.id))) assert.doesNotMatch(t.text, /\byour\b/i, t.id);
   });
-  it('glass boxes sit inside the display (0–1); IN ▸ and ▸ OUT are measured from DistFlow', () => {
+  it('glass boxes sit inside the display (0–1); IN and OUT are measured from DistFlow', () => {
     for (const [k, b] of Object.entries(walk.glass ?? {}) as [string, { x: number; y: number; w: number; h: number }][]) {
       assert.ok(b.x >= 0 && b.y >= 0 && b.w > 0 && b.h > 0 && b.x + b.w <= 1.0001 && b.y + b.h <= 1.0001, k);
     }
     const anim = code('src/screens/lab/fxAnim.tsx');
     const dist = anim.slice(anim.indexOf('function DistFlow('), anim.indexOf('function DistFlow(') + 4500);
-    assert.match(dist, /const x = 6 \+ \(\(stageX - 16\) \* i\) \/ N;/, 'IN ▸ runs from 6 to stageX − 10');
-    assert.match(dist, /const x = stageX \+ 10 \+ \(\(w - 6 - \(stageX \+ 10\)\) \* i\) \/ N;/, '▸ OUT runs from stageX + 10 to w − 6');
+    assert.match(dist, /const x = 6 \+ \(\(stageX - 16\) \* i\) \/ N;/, 'IN runs from 6 to stageX − 10');
+    assert.match(dist, /const x = stageX \+ 10 \+ \(\(w - 6 - \(stageX \+ 10\)\) \* i\) \/ N;/, 'OUT runs from stageX + 10 to w − 6');
     assert.match(anim, /const STAGE_FRAC = 0\.42;/);
     assert.match(anim, /case 'distortion': return 'DRIVE';/, 'the green stage is labeled DRIVE');
-    assert.ok(walk.glass!.in.x + walk.glass!.in.w <= 0.42 && walk.glass!.out.x >= 0.42, 'IN ▸ left of the stage, ▸ OUT right of it');
+    assert.ok(walk.glass!.in.x + walk.glass!.in.w <= 0.42 && walk.glass!.out.x >= 0.42, 'IN left of the stage, OUT right of it');
   });
 });
 
 describe('3. tour: one card per thing on screen, in screen order', () => {
   const controlOf = (a: string) => (a === 'play' ? 'play' : a.replace(/^(key|lane|chip):/, ''));
-  const LABEL: Record<string, RegExp> = { drive: /DRIVE/, type: /TYPE/, oversampling: /OVERSAMPLING/, mix: /MIX/, src: /SOURCE/, play: /▶/, display: /display/i };
+  const LABEL: Record<string, RegExp> = { drive: /DRIVE/, type: /TYPE/, oversampling: /OVERSAMPLING/, mix: /MIX/, src: /SOURCE/, play: /play button/, display: /display/i };
   const word = (a: string) => LABEL[a === 'display' ? 'display' : controlOf(a.replace(/^bezel:/, ''))] ?? /$^/;
   it('every dock key, every readout and the display is introduced, each by a card that names it', () => {
     const need = ['display', 'play', 'lane:drive', 'key:drive', 'key:type', 'key:oversampling', 'key:mix', 'key:src', ...BEZEL.map((b) => `bezel:${b}`)];
@@ -268,8 +268,8 @@ describe('3. tour: one card per thing on screen, in screen order', () => {
   it('the connection: each control card lights its readout (where it has one) and the part of the display it changes', () => {
     const lit = (id: string) => asList(walk.tour.find((c) => c.id === id)!.anchor);
     for (const [id, cell] of [['drive', 'bezel:drive'], ['type', 'bezel:type'], ['mix', 'bezel:mix']]) assert.ok(lit(id).includes(cell as never), `${id} → ${cell}`);
-    for (const id of ['drive', 'type', 'oversampling', 'mix']) assert.ok(lit(id).includes('glass:out' as never), `${id} → ▸ OUT`);
-    assert.ok(lit('src').includes('glass:in' as never), 'SOURCE → IN ▸');
+    for (const id of ['drive', 'type', 'oversampling', 'mix']) assert.ok(lit(id).includes('glass:out' as never), `${id} → OUT`);
+    assert.ok(lit('src').includes('glass:in' as never), 'SOURCE → IN');
     for (const s of walk.steps) assert.ok(asList(s.anchor).some((a) => /^glass:/.test(a) || a === 'display'), `${s.id}: no part of the display`);
     for (const s of walk.steps) assert.ok(asList(s.noticeAnchor ?? s.anchor).some((a) => /^(glass:|bezel:|key:)/.test(a) || a === 'display'), `${s.id}: NOTICE points at nothing on screen`);
   });
@@ -294,7 +294,7 @@ describe('4. tap targets: named, registered, in word order', () => {
   /** The words a target goes by on screen. */
   const WORDS: Record<string, RegExp> = {
     drive: /DRIVE/, type: /TYPE|HARD \(FLAT TOPS\)/, oversampling: /OVERSAMPLING/, mix: /MIX/,
-    src: /SOURCE/, play: /▶/, guideMe: /GUIDE ME/, info: /ⓘ/,
+    src: /SOURCE/, play: /play button/, guideMe: /GUIDE ME/, info: /ⓘ/,
   };
   it('RATCHET: every text that says tap / pick / open / switch / slide / drag declares tap targets; each is a registered anchor', () => {
     for (const t of texts()) {
@@ -427,7 +427,7 @@ describe('5. the text is always true for what is on screen', () => {
   });
   it('step 4 stopped: "First, … tap ▶" leads; playing, the DO alone', () => {
     const s4 = step('distortion.aliasing');
-    assert.deepEqual(RQ.stepDoNow(s4, START).lead, ['First, to hear it, tap ▶ at the top to play.']);
+    assert.deepEqual(RQ.stepDoNow(s4, START).lead, ['First, to hear it, tap the play button at the top to play.']);
     assert.deepEqual(RQ.stepDoNow(s4, { ...START, playing: true }).lead, []);
   });
   it('RATCHET: every step counts only with its requirements met (flow.ts stepRule)', () => {
@@ -569,12 +569,12 @@ describe('7. words: every instruction names what to tap, what opens, what to pic
     for (const c of walk.tour.filter((x) => ['drive', 'type', 'oversampling', 'mix', 'src'].includes(x.id))) {
       assert.match(c.line, c.id === 'drive' ? /Drag the slider/ : /^Tap [A-Z]+\b/, c.id);
       assert.ok(c.line.split(/(?<=\.)\s+/).length >= 2, `${c.id}: the result is its own sentence`);
-      assert.match(c.line, /▸ OUT|IN ▸|display/, `${c.id}: says where to look`);
+      assert.match(c.line, /OUT|IN|display/, `${c.id}: says where to look`);
     }
   });
   it('the effect described accurately: clipping flattens the peaks and adds harmonics; OVERSAMPLING is heard, not drawn; MIX blends the clean sound in', () => {
     const line = (id: string) => walk.tour.find((c) => c.id === id)!.line;
-    assert.match(line('display'), /on ▸ OUT flattens at the red 0 dBFS[^.]*lines, clipping adds harmonics/);
+    assert.match(line('display'), /on the OUT side flattens at the red 0 dBFS[^.]*lines, clipping adds harmonics/);
     assert.match(line('oversampling'), /The display does not change/);
     assert.match(line('mix'), /blends the clean, undriven sound back in/);
     // Never "about half" on the MIX card: that holds only at high DRIVE (+12 dB: about 60 %).
@@ -582,14 +582,14 @@ describe('7. words: every instruction names what to tap, what opens, what to pic
     // Never "louder" or "more harmonics" for MIX (it acts after the shaper).
     assert.doesNotMatch(line('mix'), /louder|more harmonics/);
   });
-  it('no line points at a LAB NOTES part as the thing to watch (addendum): the NOTICEs point at ▸ OUT', () => {
+  it('no line points at a LAB NOTES part as the thing to watch (addendum): the NOTICEs point at OUT', () => {
     const all = [
       walk.walkIntro!.learn, walk.walkIntro!.next, walk.freePlay,
       ...walk.tour.flatMap((c) => [c.line, ...(c.requires ?? []).map((r) => r.restore)]),
       ...walk.steps.flatMap((s) => [s.do, s.notice, s.doneLine ?? '', ...(s.keep ?? []).map((k) => k.hint), ...(s.requires ?? []).map((r) => r.restore)]),
     ];
     for (const t of all) assert.doesNotMatch(t, /LAB NOTES|DESIGNED RESPONSE|caption/i, t);
-    assert.match(step('distortion.gain').notice, /^On ▸ OUT the wave stays round, well under the red 0 dBFS lines/);
+    assert.match(step('distortion.gain').notice, /^On the OUT side the wave stays round, well under the red 0 dBFS lines/);
   });
 });
 

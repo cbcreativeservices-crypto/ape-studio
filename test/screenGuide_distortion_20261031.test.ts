@@ -347,7 +347,7 @@ describe('4. the numbers follow from the lab’s own math', () => {
     const next = LESSON_DIST.slice(d0 + 5).search(/key: ["']/);
     const entry = LESSON_DIST.slice(d0, next < 0 ? undefined : d0 + 5 + next);
     assert.match(entry, /name: ["']What the display shows["']/);
-    assert.match(entry, /IN ▸[\s\S]*passes the green DRIVE stage and leaves at ▸ OUT/);
+    assert.match(entry, /IN[\s\S]*passes the green DRIVE stage and leaves at OUT/);
     for (const name of ['IN ▸', '▸ OUT', "'IN = −20 dBFS sine'", "label: 'DRIVEN (before clip)'", "label: '0 dBFS'", "case 'distortion': return 'DRIVE';"]) assert.ok(ANIM.includes(name), `fxAnim: ${name}`);
     assert.match(entry, /DRIVEN \(before clip\)/);
     assert.doesNotMatch(entry, /curve|amber/i, 'not a transfer curve; the OUT wave is the level gradient, not amber');

@@ -21,12 +21,12 @@
  *
  * THE DISPLAY (fxAnim.tsx StereoFlow inside FlowScene, flavor 'width'): the
  * scene is FLOW_H = 118 pt in the 160 pt glass (y 0.13 → 0.87); the green
- * M/S WIDTH stage stands at STAGE_FRAC = 0.42. IN ▸ draws two traces from
- * x 6 to stage − 10, ▸ OUT from stage + 10 to w − 6: L amber, R blue, the
- * legend "— L — R" bottom right. The note under IN ▸ (bottom left) reads
+ * M/S WIDTH stage stands at STAGE_FRAC = 0.42. IN draws two traces from
+ * x 6 to stage − 10, OUT from stage + 10 to w − 6: L amber, R blue, the
+ * legend "— L — R" bottom right. The note under IN (bottom left) reads
  * STEREO TEST TONE · L ≠ R (a stereo source), SAME TONE IN L AND R (PINK
  * NOISE · MONO) or, with BASS on 120 Hz, TONE 440 Hz: NO CHANGE (any source);
- * with BASS on, BASS-MONO 120 Hz is written at the bottom of ▸ OUT.
+ * with BASS on, BASS-MONO 120 Hz is written at the bottom of OUT.
  *   `in`   x 0 → 0.40;   `out`  x 0.44 → 1.0 (both y 0.1 → 0.9);
  *   `note` the note line, measured in the preview (see `glass` below).
  * What the OUT traces do, from the drawing's own law (outL / outR):
@@ -62,7 +62,7 @@ import { stepsWith } from './stepsWith';
  *   bassMonoOff / bassWidthUp — the same two rules in BASS's words: with
  *               MONO CHECK ON or WIDTH 0 % no SIDE is left, the BASS key reads
  *               LOCKED and its readout "—" (checked on screen 2026-11-30);
- *   bassOff   — with BASS on 120 Hz the note under IN ▸ reads TONE 440 Hz:
+ *   bassOff   — with BASS on 120 Hz the note under IN reads TONE 440 Hz:
  *               NO CHANGE for every source, not STEREO / SAME TONE;
  *   stereoSrc — on PINK NOISE · MONO, L = R going in: the OUT traces are one
  *               line at every WIDTH and nothing merges, pulls apart or glides.
@@ -70,7 +70,7 @@ import { stepsWith } from './stepsWith';
 const NEEDS = {
   panCenter: {
     rule: { param: 'pan', eq: 0 },
-    restore: 'Tap PAN and pick CENTER: at L (left) or R (right) one channel is muted, and its trace on ▸ OUT stays flat.',
+    restore: 'Tap PAN and pick CENTER: at L (left) or R (right) one channel is muted, and its trace on the OUT side stays flat.',
     tap: ['key:pan', 'chip:pan'],
   },
   monoOff: {
@@ -95,7 +95,7 @@ const NEEDS = {
   },
   bassOff: {
     rule: { param: 'bass', eq: 0 },
-    restore: 'With BASS on 120 Hz (hertz) the note under IN ▸ names the tone instead: tap BASS and pick OFF.',
+    restore: 'With BASS on 120 Hz (hertz) the note under IN names the tone instead: tap BASS and pick OFF.',
     tap: ['key:bass', 'chip:bass'],
   },
   stereoSrc: {
@@ -122,7 +122,7 @@ export const STEREO_WALK: Walk | undefined = {
   abbreviations: { 'M/S': 'MID/SIDE', L: 'left', R: 'right', Hz: 'hertz' },
   tour: tourWith({
     display: {
-      line: 'The display: a test tone enters at IN ▸, passes the green M/S (MID/SIDE) WIDTH stage and leaves at ▸ OUT. One trace per channel: amber is L (left), blue is R (right).',
+      line: 'The display: a test tone enters at IN, passes the green M/S (MID/SIDE) WIDTH stage and leaves at OUT. One trace per channel: amber is L (left), blue is R (right).',
       introduces: ['display'],
       // True for every source and setting: the legend and both traces are always drawn.
       requires: [],
@@ -139,7 +139,7 @@ export const STEREO_WALK: Walk | undefined = {
       id: 'width',
       anchor: ['lane:width', 'key:width', 'bezel:width', 'glass:out'],
       title: 'WIDTH',
-      line: 'WIDTH turns the SIDE (what differs between L and R) up or down against the MID (what they share). Drag the slider (or tap − / +) from 0% to 200%: the traces on ▸ OUT merge or pull apart.',
+      line: 'WIDTH turns the SIDE (what differs between L and R) up or down against the MID (what they share). Drag the slider (or tap − / +) from 0% to 200%: the traces on the OUT side merge or pull apart.',
       introduces: ['lane:width', 'key:width'],
       tapTargets: ['lane:width'],
       requires: [NEEDS.panCenter, NEEDS.monoOff, NEEDS.stereoSrc],
@@ -148,7 +148,7 @@ export const STEREO_WALK: Walk | undefined = {
       'pan',
       'key:pan',
       'PAN',
-      'Tap PAN. A row of settings opens: pick L, CENTER or R. L mutes the right channel and R the left, so you see one trace on ▸ OUT go flat while the other grows.',
+      'Tap PAN. A row of settings opens: pick L, CENTER or R. L mutes the right channel and R the left, so you see one trace on the OUT side go flat while the other grows.',
       ['bezel:pan', 'glass:out'],
       ['key:pan'],
       [NEEDS.monoOff],
@@ -157,7 +157,7 @@ export const STEREO_WALK: Walk | undefined = {
       'bass',
       'key:bass',
       'BASS',
-      'Tap BASS. A row of settings opens: pick OFF or 120 Hz (hertz). 120 Hz makes the lows below it mono. The drawn tone is 440 Hz, so at 120 Hz the note under IN ▸ reads TONE 440 Hz: NO CHANGE.',
+      'Tap BASS. A row of settings opens: pick OFF or 120 Hz (hertz). 120 Hz makes the lows below it mono. The drawn tone is 440 Hz, so at 120 Hz the note under IN reads TONE 440 Hz: NO CHANGE.',
       ['bezel:bass', 'glass:note'],
       ['key:bass'],
       [NEEDS.bassMonoOff, NEEDS.bassWidthUp],
@@ -166,7 +166,7 @@ export const STEREO_WALK: Walk | undefined = {
       'monocheck',
       'key:monocheck',
       'MONO CHECK',
-      'Tap MONO CHECK. A row of settings opens: pick OFF or ON. ON adds L and R into one, the way a phone speaker hears the mix, so the two traces on ▸ OUT glide onto one line.',
+      'Tap MONO CHECK. A row of settings opens: pick OFF or ON. ON adds L and R into one, the way a phone speaker hears the mix, so the two traces on the OUT side glide onto one line.',
       ['bezel:monocheck', 'glass:out'],
       ['key:monocheck'],
       [NEEDS.widthUp, NEEDS.stereoSrc],
@@ -175,22 +175,22 @@ export const STEREO_WALK: Walk | undefined = {
       'src',
       'key:src',
       'SOURCE',
-      'Tap SOURCE. A row of settings opens: pick PINK NOISE · STEREO, SINE 440 Hz · STEREO or PINK NOISE · MONO. Under IN ▸, a stereo source reads STEREO TEST TONE · L ≠ R; MONO reads SAME TONE IN L AND R.',
+      'Tap SOURCE. A row of settings opens: pick PINK NOISE · STEREO, SINE 440 Hz · STEREO or PINK NOISE · MONO. Under IN, a stereo source reads STEREO TEST TONE · L ≠ R; MONO reads SAME TONE IN L AND R.',
       ['glass:in', 'glass:note'],
       ['key:src'],
       [NEEDS.bassOff],
     ),
-    controlCard('play', 'play', '▶ PLAY', 'Tap ▶ at the top to play the source through the stereo stage; tap ■ to stop it. The display moves either way, sound on or off.', ['glass:in', 'glass:out'], ['play'], []),
+    controlCard('play', 'play', 'PLAY', 'Tap the play button at the top to play the source through the stereo stage; tap it again to stop it. The display moves either way, sound on or off.', ['glass:in', 'glass:out'], ['play'], []),
   ]),
   // The lab's six GUIDED STEPS (content.ts), wired by position.
   steps: stepsWith('stereo', [
-    // 1 · "Tap ▶ at the top to play. Then drag the WIDTH slider all the way
+    // 1 · "Tap the play button at the top to play. Then drag the WIDTH slider all the way
     // down, to 0%." WIDTH snaps to 5 %: ±2 takes only 0 %. "One line" needs PAN
     // CENTER (step 2 never moves PAN). (Coordinator-approved 2026-11-30: the DO
-    // no longer sends the student to LAB NOTES, and the NOTICE leads with ▸ OUT.)
+    // no longer sends the student to LAB NOTES, and the NOTICE leads with OUT.)
     {
       id: 'stereo.mono',
-      doneLine: 'You pressed ▶ and set WIDTH to 0%.',
+      doneLine: 'You pressed play and set WIDTH to 0%.',
       done: { all: [{ state: 'playing' }, { param: 'width', near: 0, tol: 2 }] },
       requires: [NEEDS.panCenter],
       tapTargets: ['play', 'lane:width'],
@@ -254,7 +254,7 @@ export const STEREO_WALK: Walk | undefined = {
       noticeAnchor: ['glass:note', 'glass:out', 'bezel:width'],
     },
     // 6 · "Tap SOURCE and pick PINK NOISE · STEREO. Then tap BASS and pick
-    // 120 Hz." The NOTICE quotes the note under IN ▸ (glass:note). The BASS
+    // 120 Hz." The NOTICE quotes the note under IN (glass:note). The BASS
     // readout shows 120 Hz only while a SIDE is left: MONO CHECK OFF and WIDTH
     // above 0 % (otherwise it reads "—" and the key is LOCKED).
     // PINK NOISE · STEREO = monoSource false and srcHz 0 (noise, not the sine; header).

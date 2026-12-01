@@ -92,7 +92,7 @@ describe('1. every Phase screen has a complete guide', () => {
     const next = LESSON_PH.slice(d0 + 5).search(/key: ["']/);
     const entry = LESSON_PH.slice(d0, next < 0 ? undefined : d0 + 5 + next);
     assert.match(entry, /name: ["']What the display shows["']/);
-    assert.match(entry, /the same (tone|sound) enters L and R at IN ▸[\s\S]*FLIP · DELAY stage[\s\S]*L \(amber\) and R \(blue\)/i);
+    assert.match(entry, /the same (tone|sound) enters L and R at IN[\s\S]*FLIP · DELAY stage[\s\S]*L \(amber\) and R \(blue\)/i);
     // owner 2026-11-15: "build waves 1 thru 3" (D62 adoption plan, item PH-01): the stage label in words.
     for (const name of ['IN ▸', '▸ OUT', "'SAME TONE IN L AND R'", "'FLIP · DELAY'", "{ label: 'L', color: AMBER }, { label: 'R', color: BLUE }"]) assert.ok(ANIM.includes(name), `fxAnim: ${name}`);
     // FOLD pulls both traces onto (L+R)/2; INVERTED Ø + MONO is a flat line

@@ -24,8 +24,8 @@
  * THE DISPLAY (fxAnim.tsx SpectrumFlow, mode 'phaser' — the Flanger's
  * drawing, measured the same way): the scene is FLOW_H = 118 pt in the
  * 160 pt glass; the green PHASER stage stands at STAGE_FRAC = 0.42 of the
- * width. IN ▸ (the noise going in) runs from inX0 = 8 to inX1 = stage − 18;
- * ▸ OUT (titled SPECTRUM (dB): the amber trace over the dotted input line)
+ * width. IN (the noise going in) runs from inX0 = 8 to inX1 = stage − 18;
+ * OUT (titled SPECTRUM (dB): the amber trace over the dotted input line)
  * from outX0 = stage + 14 to w − 8. So `glass:in` = x 0 → 0.40 and
  * `glass:out` = x 0.43 → 1.0, over the scene's height (≈ 0.12 → 0.88).
  *
@@ -48,7 +48,7 @@
  * TOUR (as Flanger): the display, the readouts, then ONE card per control in
  * dock order — CENTER (its key and its own slider are one control: one card,
  * pulsing the slider), STAGES, SWEEP, RES, SOURCE — and the header ▶. Each
- * lights its control, its readout and ▸ OUT (SOURCE: IN ▸).
+ * lights its control, its readout and OUT (SOURCE: IN).
  */
 import { PHASER_SCREEN_GUIDES } from '../phaserScreenGuides';
 import { controlCard, tourWith } from '../../../features/lab/walkthrough/defaultTour';
@@ -105,7 +105,7 @@ export const PHASER_WALK: Walk | undefined = {
   abbreviations: { dB: 'decibels', RES: 'RESONANCE', Hz: 'hertz', LFO: 'low-frequency oscillator' },
   tour: tourWith({
     display: {
-      line: 'The display: the noise enters at IN ▸, passes the green PHASER stage and leaves at ▸ OUT. On ▸ OUT the amber trace dips below the dotted input line where the shifted sound cancels the dry sound.',
+      line: 'The display: the noise enters at IN, passes the green PHASER stage and leaves at OUT. On the OUT side the amber trace dips below the dotted input line where the shifted sound cancels the dry sound.',
       introduces: ['display'],
       // True at every setting: every STAGES value draws at least one dip,
       // and MIX is fixed at 50% (the lab has no MIX key).
@@ -123,7 +123,7 @@ export const PHASER_WALK: Walk | undefined = {
       id: 'center',
       anchor: ['lane:center', 'key:center', 'bezel:center', 'glass:out'],
       title: 'CENTER',
-      line: 'CENTER sets where the dips sit. Drag the slider (or tap − / +) from 400 to 2000 Hz (hertz), and watch the dips on ▸ OUT slide down or up together.',
+      line: 'CENTER sets where the dips sit. Drag the slider (or tap − / +) from 400 to 2000 Hz (hertz), and watch the dips on the OUT side slide down or up together.',
       introduces: ['lane:center', 'key:center'],
       tapTargets: ['lane:center'],
       requires: [],
@@ -132,7 +132,7 @@ export const PHASER_WALK: Walk | undefined = {
       'stages',
       'key:stages',
       'STAGES',
-      'Tap STAGES. A row of settings opens: pick 2, 4, 6 or 8. Every two stages add one dip, so you see more dips on ▸ OUT as you go up.',
+      'Tap STAGES. A row of settings opens: pick 2, 4, 6 or 8. Every two stages add one dip, so you see more dips on the OUT side as you go up.',
       ['bezel:stages', 'glass:out'],
       ['key:stages'],
       [],
@@ -141,7 +141,7 @@ export const PHASER_WALK: Walk | undefined = {
       'sweep',
       'key:sweep',
       'SWEEP',
-      'Tap SWEEP. Two rows of settings open: pick RATE 0.1, 0.3, 1 or 3 Hz, and DEPTH (SWEEP) STATIC, 50% or 100%. The LFO (low-frequency oscillator) moves the dips on ▸ OUT: RATE how fast, DEPTH how far.',
+      'Tap SWEEP. Two rows of settings open: pick RATE 0.1, 0.3, 1 or 3 Hz, and DEPTH (SWEEP) STATIC, 50% or 100%. The LFO (low-frequency oscillator) moves the dips at OUT: RATE how fast, DEPTH how far.',
       ['glass:out'],
       ['key:sweep'],
       [],
@@ -150,7 +150,7 @@ export const PHASER_WALK: Walk | undefined = {
       'res',
       'key:res',
       'RES (RESONANCE)',
-      'Tap RES. A row of settings opens: pick 0%, 30% or 60%. RES feeds the output back in: at 0% the peaks between the dips on ▸ OUT sit on the dotted line, at 60% about 5 dB (decibels) above it.',
+      'Tap RES. A row of settings opens: pick 0%, 30% or 60%. RES feeds the output back in: at 0% the peaks between the dips on the OUT side sit on the dotted line, at 60% about 5 dB (decibels) above it.',
       ['bezel:res', 'glass:out'],
       ['key:res'],
       [],
@@ -159,12 +159,12 @@ export const PHASER_WALK: Walk | undefined = {
       'src',
       'key:src',
       'SOURCE',
-      'Tap SOURCE. A row of settings opens: pick PINK NOISE or WHITE NOISE. Watch the noise enter on IN ▸: PINK NOISE draws flat, WHITE NOISE rises to the right.',
+      'Tap SOURCE. A row of settings opens: pick PINK NOISE or WHITE NOISE. Watch the noise enter on IN: PINK NOISE draws flat, WHITE NOISE rises to the right.',
       ['glass:in'],
       ['key:src'],
       [],
     ),
-    controlCard('play', 'play', '▶ PLAY', 'Tap ▶ at the top to play the noise through the phaser; tap ■ to stop it. The display moves either way, sound on or off.', ['glass:in', 'glass:out'], ['play'], []),
+    controlCard('play', 'play', 'PLAY', 'Tap the play button at the top to play the noise through the phaser; tap it again to stop it. The display moves either way, sound on or off.', ['glass:in', 'glass:out'], ['play'], []),
   ]),
   // The lab's five GUIDED STEPS (content.ts), wired by position.
   steps: stepsWith('phaser', [
@@ -174,7 +174,7 @@ export const PHASER_WALK: Walk | undefined = {
     // this NOTICE rides on step 2's card (noticeRequires).
     {
       id: 'phaser.play',
-      doneLine: 'You picked PINK NOISE and pressed ▶.',
+      doneLine: 'You picked PINK NOISE and pressed play.',
       done: { all: [{ state: 'source', eq: 'pink' }, { state: 'playing' }] },
       requires: [NEEDS.pink, NEEDS.twoDips, NEEDS.sweeping],
       tapTargets: ['key:src', 'chip:src', 'play'],

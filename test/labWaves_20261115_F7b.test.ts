@@ -99,7 +99,7 @@ describe('DL-02 · one tempo: a 120 BPM click, TIME 250 ms, a caption in the cli
     for (const g of Object.values(DG)) assert.doesNotMatch(text(g as G), /CLICK 90|90 BPM|160 BPM/);
     assert.doesNotMatch(lesson('delay', 'reverb'), /CLICK 90/);
     // Owner 2026-11-29: every DO says what to tap, what opens and what to pick.
-    assert.match(lesson('delay', 'reverb'), /Tap SOURCE and pick CLICK 120 from its row of settings\. Then tap ▶ at the top to play it\./);
+    assert.match(lesson('delay', 'reverb'), /Tap SOURCE and pick CLICK 120 from its row of settings\. Then tap the play button at the top to play it\./);
   });
 });
 

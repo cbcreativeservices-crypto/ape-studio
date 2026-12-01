@@ -161,7 +161,7 @@ describe('1. content', () => {
     assert.deepEqual(
       src.map((s: { do: string }) => s.do),
       [
-        'Tap ▶ at the top to play. Then drag the WIDTH slider all the way down, to 0%.',
+        'Tap the play button at the top to play. Then drag the WIDTH slider all the way down, to 0%.',
         'Slide WIDTH to 100%, then to 200%.',
         'WIDTH is already at 200%: see its readout. Tap MONO CHECK and pick ON.',
         'Tap MONO CHECK and pick OFF. Then tap PAN and pick L.',
@@ -170,12 +170,12 @@ describe('1. content', () => {
       ],
     );
     // Coordinator-approved 2026-11-30: each NOTICE leads with what is visible
-    // while the card is up (▸ OUT, the note under IN ▸); LAB NOTES only echoes it.
-    assert.equal(src[0].notice, 'On ▸ OUT the two traces become one line. LAB NOTES › DESIGNED RESPONSE shows the same: the goniometer is a vertical line and CORRELATION reads +1.00.');
-    assert.equal(src[1].notice, 'On ▸ OUT the two traces pull apart and grow. LAB NOTES › DESIGNED RESPONSE shows the same: CORRELATION falls to +0.45, then −0.20, and the goniometer’s line opens out sideways.');
-    assert.equal(src[5].notice, 'The BASS readout shows 120 Hz, and the note under IN ▸ reads TONE 440 Hz: NO CHANGE, since the drawn tone is above 120 Hz. Below about 120 Hz the noise is now the same in both channels.');
+    // while the card is up (OUT, the note under IN); LAB NOTES only echoes it.
+    assert.equal(src[0].notice, 'On the OUT side the two traces become one line. LAB NOTES › DESIGNED RESPONSE shows the same: the goniometer is a vertical line and CORRELATION reads +1.00.');
+    assert.equal(src[1].notice, 'On the OUT side the two traces pull apart and grow. LAB NOTES › DESIGNED RESPONSE shows the same: CORRELATION falls to +0.45, then −0.20, and the goniometer’s line opens out sideways.');
+    assert.equal(src[5].notice, 'The BASS readout shows 120 Hz, and the note under IN reads TONE 440 Hz: NO CHANGE, since the drawn tone is above 120 Hz. Below about 120 Hz the noise is now the same in both channels.');
     for (const st of src) assert.doesNotMatch(st.do, /LAB NOTES/, 'a DO never sends the student under the card');
-    for (const st of src.slice(0, 2)) assert.match(st.notice, /^On ▸ OUT /, 'the visible change comes first');
+    for (const st of src.slice(0, 2)) assert.match(st.notice, /^On the OUT side /, 'the visible change comes first');
   });
   it('every anchor names a real key, readout or spot on this page', () => {
     for (const s of walk.steps) for (const a of [...asList(s.anchor), ...asList(s.noticeAnchor)]) assert.ok(valid.has(a), `${s.id}: ${a}`);
@@ -262,26 +262,26 @@ describe('2. budgets and wording', () => {
     }
     for (const s of walk.steps) for (const a of [...asList(s.anchor), ...asList(s.noticeAnchor)]) assert.doesNotMatch(a, /^well:/, s.id);
   });
-  it('glass boxes sit inside the display (0–1); IN ▸, ▸ OUT and the note are measured from StereoFlow / FlowScene', () => {
+  it('glass boxes sit inside the display (0–1); IN, OUT and the note are measured from StereoFlow / FlowScene', () => {
     for (const [k, b] of Object.entries(walk.glass ?? {}) as [string, { x: number; y: number; w: number; h: number }][]) {
       assert.ok(b.x >= 0 && b.y >= 0 && b.w > 0 && b.h > 0 && b.x + b.w <= 1.0001 && b.y + b.h <= 1.0001, k);
     }
     const anim = code('src/screens/lab/fxAnim.tsx');
     assert.match(anim, /const STAGE_FRAC = 0\.42;/);
     assert.match(anim, /const FLOW_H = 118;/);
-    // The note sits bottom-left (FlowScene: left 8, bottom 3), under IN ▸.
+    // The note sits bottom-left (FlowScene: left 8, bottom 3), under IN.
     assert.match(anim, /flowStyles\.note, \{ fontSize: 10 \* ts, left: 8 \* ts, bottom: 3 \* ts \}/);
     const sf = anim.slice(anim.indexOf('function StereoFlow('), anim.indexOf('function FlowBody('));
     assert.match(sf, /note=\{bassOn \? 'TONE 440 Hz: NO CHANGE' : stereoIn \? 'STEREO TEST TONE · L ≠ R' : flavor === 'phase' && srcIsNoise \? 'PART OF THE NOISE · L = R' : 'SAME TONE IN L AND R'\}/);
     const g = walk.glass!;
-    assert.ok(g.in.x + g.in.w <= 0.42 && g.out.x >= 0.42, 'IN ▸ left of the stage, ▸ OUT right of it');
-    assert.ok(g.note.x + g.note.w <= 0.42 && g.note.y >= 0.7, 'the note: bottom left, under IN ▸');
+    assert.ok(g.in.x + g.in.w <= 0.42 && g.out.x >= 0.42, 'IN left of the stage, OUT right of it');
+    assert.ok(g.note.x + g.note.w <= 0.42 && g.note.y >= 0.7, 'the note: bottom left, under IN');
   });
 });
 
 describe('3. tour: one card per thing on screen, in screen order', () => {
   const controlOf = (a: string) => (a === 'play' ? 'play' : a.replace(/^(key|lane|chip):/, ''));
-  const LABEL: Record<string, RegExp> = { width: /WIDTH/, pan: /PAN/, bass: /BASS/, monocheck: /MONO CHECK/, src: /SOURCE/, play: /▶/, display: /display/i };
+  const LABEL: Record<string, RegExp> = { width: /WIDTH/, pan: /PAN/, bass: /BASS/, monocheck: /MONO CHECK/, src: /SOURCE/, play: /play button/, display: /display/i };
   const word = (a: string) => LABEL[a === 'display' ? 'display' : controlOf(a.replace(/^bezel:/, ''))] ?? /$^/;
   it('every dock key, every readout and the display is introduced, each by a card that names it', () => {
     const need = ['display', 'play', 'lane:width', 'key:width', 'key:pan', 'key:bass', 'key:monocheck', 'key:src', ...BEZEL.map((b) => `bezel:${b}`)];
@@ -312,9 +312,9 @@ describe('3. tour: one card per thing on screen, in screen order', () => {
   it('the connection: each control card lights its readout and the part of the display it changes', () => {
     const lit = (id: string) => asList(walk.tour.find((c) => c.id === id)!.anchor);
     for (const [id, cell] of [['width', 'bezel:width'], ['pan', 'bezel:pan'], ['bass', 'bezel:bass'], ['monocheck', 'bezel:monocheck']]) assert.ok(lit(id).includes(cell as never), `${id} → ${cell}`);
-    for (const id of ['width', 'pan', 'monocheck']) assert.ok(lit(id).includes('glass:out' as never), `${id} → ▸ OUT`);
-    assert.ok(lit('bass').includes('glass:note' as never), 'BASS → the note under IN ▸ (TONE 440 Hz: NO CHANGE)');
-    assert.ok(lit('src').includes('glass:in' as never) && lit('src').includes('glass:note' as never), 'SOURCE → IN ▸ and its note');
+    for (const id of ['width', 'pan', 'monocheck']) assert.ok(lit(id).includes('glass:out' as never), `${id} → OUT`);
+    assert.ok(lit('bass').includes('glass:note' as never), 'BASS → the note under IN (TONE 440 Hz: NO CHANGE)');
+    assert.ok(lit('src').includes('glass:in' as never) && lit('src').includes('glass:note' as never), 'SOURCE → IN and its note');
     for (const s of walk.steps) assert.ok(asList(s.anchor).some((a) => /^glass:/.test(a) || a === 'display'), `${s.id}: no part of the display`);
     for (const s of walk.steps) assert.ok(asList(s.noticeAnchor ?? s.anchor).some((a) => /^(glass:|bezel:|key:)/.test(a) || a === 'display'), `${s.id}: NOTICE points at nothing on screen`);
   });
@@ -337,7 +337,7 @@ describe('4. tap targets: named, registered, in word order', () => {
   ];
   /** The words a target goes by on screen. */
   const WORDS: Record<string, RegExp> = {
-    width: /WIDTH/, pan: /PAN/, bass: /BASS/, monocheck: /MONO CHECK/, src: /SOURCE|PINK NOISE|SINE 440/, play: /▶/, guideMe: /GUIDE ME/, info: /ⓘ/,
+    width: /WIDTH/, pan: /PAN/, bass: /BASS/, monocheck: /MONO CHECK/, src: /SOURCE|PINK NOISE|SINE 440/, play: /play button/, guideMe: /GUIDE ME/, info: /ⓘ/,
   };
   it('RATCHET: every text that says tap / pick / open / switch / slide / drag declares tap targets; each is a registered anchor', () => {
     for (const t of texts()) {
@@ -395,7 +395,7 @@ describe('5. the text is always true for what is on screen', () => {
   /** The rules a card is judged on: its own done rule, requires and keeps. */
   const pinsOf = (rules: Rule[], param: string) => rules.flatMap((r) => E.ruleLeaves(r)).filter((r: Rule) => 'param' in r && r.param === param);
   const stepRules = (s: Step) => [...(s.done ? [s.done as Rule] : []), ...(s.requires ?? []).map((r) => r.rule), ...(s.keep ?? []).map((k) => k.rule)];
-  it('RATCHET: "one line / pull apart" on ▸ OUT needs PAN on CENTER (at L or R one trace is flat), unless the step moves PAN itself', () => {
+  it('RATCHET: "one line / pull apart" on the OUT side needs PAN on CENTER (at L or R one trace is flat), unless the step moves PAN itself', () => {
     for (const s of walk.steps) {
       if (!/one line|pull apart/.test(s.notice)) continue;
       if (pinsOf([s.done as Rule], 'monocheck').some((r: Rule) => 'eq' in r && r.eq === 1)) continue; // the fold sums after the pan: one line at any PAN
@@ -421,7 +421,7 @@ describe('5. the text is always true for what is on screen', () => {
     // WIDTH 5 % is the first value above 0 on the fader's grid.
     assert.ok(E.leafHolds({ param: 'width', min: 5 }, { width: 5 }) && !E.leafHolds({ param: 'width', min: 5 }, { width: 0 }));
   });
-  it('RATCHET: the note under IN ▸ is quoted only with BASS OFF (at 120 Hz it reads TONE 440 Hz: NO CHANGE)', () => {
+  it('RATCHET: the note under IN is quoted only with BASS OFF (at 120 Hz it reads TONE 440 Hz: NO CHANGE)', () => {
     for (const c of walk.tour.filter((x) => /SAME TONE IN L AND R|STEREO TEST TONE/.test(x.line))) {
       assert.ok((c.requires ?? []).some((r) => JSON.stringify(r.rule) === JSON.stringify({ param: 'bass', eq: 0 })), c.id);
     }
@@ -449,7 +449,7 @@ describe('5. the text is always true for what is on screen', () => {
   });
   it('step 1 with PAN on L: the "First, …" lead; with PAN on CENTER, the DO alone', () => {
     const lead = RQ.stepDoNow(step('stereo.mono'), { ...START, pan: -1 });
-    assert.deepEqual(lead.lead, ['First, tap PAN and pick CENTER: at L (left) or R (right) one channel is muted, and its trace on ▸ OUT stays flat.']);
+    assert.deepEqual(lead.lead, ['First, tap PAN and pick CENTER: at L (left) or R (right) one channel is muted, and its trace on the OUT side stays flat.']);
     assert.deepEqual(lead.tap, ['key:pan', 'chip:pan']);
     assert.deepEqual(RQ.stepDoNow(step('stereo.mono'), START).lead, []);
   });
@@ -632,14 +632,14 @@ describe('7. words: every instruction names what to tap, what opens, what to pic
       if (c.id === 'width') assert.match(c.line, /Drag the slider/);
       else assert.match(c.line, /^Tap [A-Z ]+\./, c.id);
       assert.ok(c.line.split(/(?<=\.)\s+/).length >= 2, `${c.id}: the result is its own sentence`);
-      assert.match(c.line, /▸ OUT|IN ▸/, `${c.id}: says where to look`);
+      assert.match(c.line, /OUT|IN/, `${c.id}: says where to look`);
     }
   });
   it('each tour claim holds for EVERY option it names (checked against StereoFlow’s law)', () => {
     // PAN: L and R each flatten one trace (CENTER is named as the third option, not the flattener).
-    assert.match(walk.tour.find((c) => c.id === 'pan')!.line, /L mutes the right channel and R the left, so you see one trace on ▸ OUT go flat/);
+    assert.match(walk.tour.find((c) => c.id === 'pan')!.line, /L mutes the right channel and R the left, so you see one trace on the OUT side go flat/);
     // BASS: only 120 Hz changes the note; the line says "at 120 Hz".
-    assert.match(walk.tour.find((c) => c.id === 'bass')!.line, /at 120 Hz the note under IN ▸ reads TONE 440 Hz: NO CHANGE/);
+    assert.match(walk.tour.find((c) => c.id === 'bass')!.line, /at 120 Hz the note under IN reads TONE 440 Hz: NO CHANGE/);
     // MONO CHECK: only ON merges them.
     assert.match(walk.tour.find((c) => c.id === 'monocheck')!.line, /ON adds L and R into one/);
     // SOURCE: both stereo sources read STEREO TEST TONE · L ≠ R, MONO reads SAME TONE IN L AND R.

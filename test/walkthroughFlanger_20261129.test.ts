@@ -217,7 +217,7 @@ describe('2. budgets and wording', () => {
     // The walk's own lines (not the lab's steps) never say "your".
     for (const t of allTexts().filter((x) => !/\.(do|notice|why)$/.test(x.id))) assert.doesNotMatch(t.text, /\byour\b/i, t.id);
   });
-  it('glass boxes sit inside the display (0–1); ▸ OUT and IN ▸ are measured from SpectrumFlow', () => {
+  it('glass boxes sit inside the display (0–1); OUT and IN are measured from SpectrumFlow', () => {
     for (const [k, b] of Object.entries(walk.glass ?? {}) as [string, { x: number; y: number; w: number; h: number }][]) {
       assert.ok(b.x >= 0 && b.y >= 0 && b.w > 0 && b.h > 0 && b.x + b.w <= 1.0001 && b.y + b.h <= 1.0001, k);
     }
@@ -226,13 +226,13 @@ describe('2. budgets and wording', () => {
     assert.match(spec, /const inX1 = stageX - 18;/);
     assert.match(spec, /const outX0 = stageX \+ 14;/);
     assert.match(anim, /const STAGE_FRAC = 0\.42;/);
-    assert.ok(walk.glass!.in.x + walk.glass!.in.w <= 0.42 && walk.glass!.out.x >= 0.42, 'IN ▸ left of the stage, ▸ OUT right of it');
+    assert.ok(walk.glass!.in.x + walk.glass!.in.w <= 0.42 && walk.glass!.out.x >= 0.42, 'IN left of the stage, OUT right of it');
   });
 });
 
 describe('3. tour: one card per thing on screen, in screen order', () => {
   const controlOf = (a: string) => (a === 'play' ? 'play' : a.replace(/^(key|lane|chip):/, ''));
-  const LABEL: Record<string, RegExp> = { center: /CENTER/, sweep: /SWEEP/, fdbk: /FDBK/, mix: /MIX/, src: /SOURCE/, play: /▶/, display: /display/i };
+  const LABEL: Record<string, RegExp> = { center: /CENTER/, sweep: /SWEEP/, fdbk: /FDBK/, mix: /MIX/, src: /SOURCE/, play: /play button/, display: /display/i };
   const word = (a: string) => LABEL[a === 'display' ? 'display' : controlOf(a.replace(/^bezel:/, ''))] ?? /$^/;
   it('every dock key, every readout and the display is introduced, each by a card that names it', () => {
     const need = ['display', 'play', 'lane:center', 'key:center', 'key:sweep', 'key:fdbk', 'key:mix', 'key:src', ...BEZEL.map((b) => `bezel:${b}`)];
@@ -263,12 +263,12 @@ describe('3. tour: one card per thing on screen, in screen order', () => {
   it('the connection: each control card lights its readout (where it has one) and the part of the display it changes', () => {
     const lit = (id: string) => asList(walk.tour.find((c) => c.id === id)!.anchor);
     for (const [id, cell] of [['center', 'bezel:center'], ['sweep', 'bezel:sweep'], ['fdbk', 'bezel:fdbk']]) assert.ok(lit(id).includes(cell as never), `${id} → ${cell}`);
-    for (const id of ['center', 'sweep', 'fdbk', 'mix']) assert.ok(lit(id).includes('glass:out' as never), `${id} → ▸ OUT`);
-    assert.ok(lit('src').includes('glass:in' as never), 'SOURCE → IN ▸');
+    for (const id of ['center', 'sweep', 'fdbk', 'mix']) assert.ok(lit(id).includes('glass:out' as never), `${id} → OUT`);
+    assert.ok(lit('src').includes('glass:in' as never), 'SOURCE → IN');
     for (const s of walk.steps) assert.ok(asList(s.anchor).some((a) => /^glass:/.test(a) || a === 'display'), `${s.id}: no part of the display`);
     for (const s of walk.steps) assert.ok(asList(s.noticeAnchor ?? s.anchor).some((a) => /^(glass:|bezel:|key:)/.test(a) || a === 'display'), `${s.id}: NOTICE points at nothing on screen`);
   });
-  it('the SWEEP group: RATE and DEPTH changes light the SWEEP key, its readout and ▸ OUT; ▶ and SOURCE their own', () => {
+  it('the SWEEP group: RATE and DEPTH changes light the SWEEP key, its readout and OUT; ▶ and SOURCE their own', () => {
     assert.equal(TO.paramControl(walk, 'rate'), 'sweep');
     assert.equal(TO.paramControl(walk, 'depth'), 'sweep');
     assert.equal(TO.paramControl(walk, 'source'), 'src');
@@ -291,7 +291,7 @@ describe('4. tap targets: named, registered, in word order', () => {
   /** The words a target goes by on screen. */
   const WORDS: Record<string, RegExp> = {
     center: /CENTER/, sweep: /SWEEP|RATE|DEPTH/, rate: /RATE/, depth: /DEPTH/, fdbk: /FDBK/, mix: /MIX/,
-    src: /SOURCE|PINK NOISE|WHITE NOISE/, play: /▶/, guideMe: /GUIDE ME/, info: /ⓘ/,
+    src: /SOURCE|PINK NOISE|WHITE NOISE/, play: /play button/, guideMe: /GUIDE ME/, info: /ⓘ/,
   };
   it('RATCHET: every text that says tap / pick / open / switch / slide / drag declares tap targets; each is a registered anchor', () => {
     for (const t of texts()) {
@@ -535,12 +535,12 @@ describe('7. words: every instruction names what to tap, what opens, what to pic
     for (const c of walk.tour.filter((x) => ['center', 'sweep', 'fdbk', 'mix', 'src'].includes(x.id))) {
       assert.match(c.line, c.id === 'center' ? /Drag the slider/ : /^Tap [A-Z]+\b/, c.id);
       assert.ok(c.line.split(/(?<=\.)\s+/).length >= 2, `${c.id}: the result is its own sentence`);
-      assert.match(c.line, /▸ OUT|IN ▸/, `${c.id}: says where to look`);
+      assert.match(c.line, /OUT|IN/, `${c.id}: says where to look`);
     }
   });
   it('the effect described accurately: FDBK raises the peaks only at 70% METALLIC (−70% HOLLOW draws flat at 50% EVEN)', () => {
     const fdbk = walk.tour.find((c) => c.id === 'fdbk')!.line;
-    assert.match(fdbk, /at 70% METALLIC the peaks between the notches on ▸ OUT rise/);
+    assert.match(fdbk, /at 70% METALLIC the peaks between the notches on the OUT side rise/);
     assert.doesNotMatch(fdbk, /\bMore FDBK\b/);
   });
 });

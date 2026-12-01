@@ -37,7 +37,7 @@
  * (gateConfig ignoredBy → rack `lockedValue: 'with sound'`): a tap prints the
  * reason and opens NO tray. ▶ turns sound on (FxLabScreen start →
  * requestAudioOutput; a mute stops the transport), so while it plays the
- * three trays open. Their Tour cards therefore say "While ▶ plays, tap …"
+ * three trays open. Their Tour cards therefore say "While the sound plays, tap …"
  * and name what the key reads otherwise; the walk state cannot see the
  * sound switch itself (no `soundOff` in walkRaw), so no rule pretends to.
  *
@@ -46,16 +46,16 @@
  * [11,147,313,118] — narrower than the glass, the GR ladder stands to its
  * right): the scene is FLOW_H = 118 pt (y 0.13 → 0.87 of the glass);
  * stageX = 0.42 × 313 = 131.5 (screen x 142.5); the green GATE bar x 136–149.
- *   `in`   IN ▸: the gray DRUM-HIT MODEL hit and the dashed THRESH lines,
+ *   `in`   IN: the gray DRUM-HIT MODEL hit and the dashed THRESH lines,
  *          inX0 = 6 → inX1 = stageX − 16 = 115.5 (screen 17 → 126.5):
  *          x 0 → 0.33.
- *   `out`  ▸ OUT: the blue hit after the gate over the dotted outline of the
+ *   `out`  OUT: the blue hit after the gate over the dotted outline of the
  *          hit untouched, outX0 = stageX + 10 = 141.5 → outX1 = w − 6 = 307
  *          (screen 152.5 → 318): x 0.40 → 0.87.
  *   `gr`   the GR ladder (FxLabScreen GrLadder, 0 … 70 dB, hanging from 0):
  *          the GR head x 337–350 y 146, the ticks x 347–357 y 164–268, the
  *          column from x 324: x 0.88 → 0.99, y 0.11 → 0.90.
- *   Checked on screen: at THRESH −20 dB ▸ OUT holds only the dotted outline
+ *   Checked on screen: at THRESH −20 dB OUT holds only the dotted outline
  *   (nothing gets through); at −50 dB the whole hit and its tail do.
  *
  * GR NUMBERS (gateScreenGuides.ts header, the engine's law re-run sample by
@@ -89,7 +89,7 @@ const NEEDS = {
   /** GR is measured live: "— dB" and an empty ladder while stopped. */
   playing: {
     rule: { state: 'playing' },
-    restore: 'GR (GAIN REDUCTION) reads only the live sound: tap ▶ at the top to play.',
+    restore: 'GR (GAIN REDUCTION) reads only the live sound: tap the play button at the top to play.',
     tap: ['play'],
   },
   /** Step 1's NOTICE: at THRESH −35 dB each click opens the gate. */
@@ -122,7 +122,7 @@ const NEEDS = {
 /** The "First, …" line while stopped (a `keep`: asked only while unmet).
  *  Short on purpose: the NOTICE's restore line (NEEDS.playing) says why, and
  *  both show together on the web, where ▶ is grayed. */
-const PLAY_FIRST = { rule: { state: 'playing' }, hint: 'First, tap ▶ at the top to play.' } as const;
+const PLAY_FIRST = { rule: { state: 'playing' }, hint: 'First, tap the play button at the top to play.' } as const;
 
 /** The display card's words (hits, the dotted outline, the gap) are about the
  *  CLICK: PINK NOISE draws a steady band ("NOISE · PEAKS ≈ −20 dBFS"). */
@@ -155,7 +155,7 @@ export const GATE_WALK: Walk | undefined = {
   },
   tour: tourWith({
     display: {
-      line: 'The display: each hit enters at IN ▸, where dashed lines mark THRESH (THRESHOLD), passes the green GATE stage and leaves at ▸ OUT over a dotted outline of the hit untouched.',
+      line: 'The display: each hit enters at IN, where dashed lines mark THRESH (THRESHOLD), passes the green GATE stage and leaves at OUT over a dotted outline of the hit untouched.',
       introduces: ['display'],
       requires: [CLICK_ON_GLASS],
     },
@@ -172,20 +172,20 @@ export const GATE_WALK: Walk | undefined = {
       id: 'thresh',
       anchor: ['lane:thresh', 'key:thresh', 'bezel:thresh', 'glass:in', 'glass:out'],
       title: 'THRESH',
-      line: 'THRESH is the level a hit must rise above to open the gate. Drag the slider (or tap − / +) from −50 to −20 dB (decibels), and watch how much of each hit gets through on ▸ OUT.',
+      line: 'THRESH is the level a hit must rise above to open the gate. Drag the slider (or tap − / +) from −50 to −20 dB (decibels), and watch how much of each hit gets through on the OUT side.',
       introduces: ['lane:thresh', 'key:thresh'],
       tapTargets: ['lane:thresh'],
       requires: [CLICK_ON_GLASS],
     },
     // RANGE, HOLD and RLS: with sound off on the CLICK their keys read "with
     // sound" and open no tray (gateConfig ignoredBy; a tap prints why), so
-    // each card says when the row opens: while ▶ plays (▶ turns sound on).
+    // each card says when the row opens: while the sound plays (▶ turns sound on).
     // About the key itself, true on every source: they assume nothing.
     controlCard(
       'range',
       'key:range',
       'RANGE',
-      'RANGE sets how far down the gate turns the sound when it closes. While ▶ plays, tap RANGE: a row of settings opens. Pick −20 dB GENTLE, −40 dB or −70 dB SILENCE, and watch GR.',
+      'RANGE sets how far down the gate turns the sound when it closes. While the sound plays, tap RANGE: a row of settings opens. Pick −20 dB GENTLE, −40 dB or −70 dB SILENCE, and watch GR.',
       ['bezel:range', 'bezel:gr', 'glass:gr'],
       ['key:range'],
       [],
@@ -194,7 +194,7 @@ export const GATE_WALK: Walk | undefined = {
       'hold',
       'key:hold',
       'HOLD',
-      'HOLD sets how long the gate waits before it starts to close. While ▶ plays, tap HOLD: a row of settings opens. Pick 0 ms, 10 ms or 100 ms (milliseconds), and watch GR.',
+      'HOLD sets how long the gate waits before it starts to close. While the sound plays, tap HOLD: a row of settings opens. Pick 0 ms, 10 ms or 100 ms (milliseconds), and watch GR.',
       ['bezel:gr', 'glass:gr', 'glass:out'],
       ['key:hold'],
       [],
@@ -203,7 +203,7 @@ export const GATE_WALK: Walk | undefined = {
       'rls',
       'key:rls',
       'RLS (RELEASE)',
-      'RLS (RELEASE) sets how fast the gate closes once HOLD runs out. While ▶ plays, tap RLS: a row of settings opens. Pick 20 ms CHATTER, 100 ms or 500 ms, and watch how fast GR climbs.',
+      'RLS (RELEASE) sets how fast the gate closes once HOLD runs out. While the sound plays, tap RLS: a row of settings opens. Pick 20 ms CHATTER, 100 ms or 500 ms, and watch how fast GR climbs.',
       ['bezel:gr', 'glass:gr', 'glass:out'],
       ['key:rls'],
       [],
@@ -212,7 +212,7 @@ export const GATE_WALK: Walk | undefined = {
       'src',
       'key:src',
       'SOURCE',
-      'Tap SOURCE. A row of settings opens: pick CLICK 90 or PINK NOISE. Watch the sound enter on IN ▸. With CLICK, the slider sets its tempo in BPM (beats per minute).',
+      'Tap SOURCE. A row of settings opens: pick CLICK 90 or PINK NOISE. Watch the sound enter on IN. With CLICK, the slider sets its tempo in BPM (beats per minute).',
       ['glass:in'],
       ['key:src'],
       [],
@@ -220,8 +220,8 @@ export const GATE_WALK: Walk | undefined = {
     controlCard(
       'play',
       'play',
-      '▶ PLAY',
-      'Tap ▶ at the top to play the source through the gate; tap ■ to stop it. The display moves either way, sound on or off. GR and its ladder read only while it plays.',
+      'PLAY',
+      'Tap the play button at the top to play the source through the gate; tap it again to stop it. The display moves either way, sound on or off. GR and its ladder read only while it plays.',
       ['bezel:gr', 'glass:gr'],
       ['play'],
       [],

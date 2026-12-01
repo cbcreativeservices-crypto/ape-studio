@@ -19,13 +19,13 @@
  *
  * THE DISPLAY (fxAnim.tsx DistFlow inside FlowScene): the scene is FLOW_H =
  * 118 pt tall in the glass; the green DRIVE stage stands at STAGE_FRAC = 0.42
- * of the width. IN ▸ (the −20 dBFS sine, dim) runs from x 6 to stageX − 10;
- * ▸ OUT (the driven wave, faint dashed "DRIVEN (before clip)", and the shaped
+ * of the width. IN (the −20 dBFS sine, dim) runs from x 6 to stageX − 10;
+ * OUT (the driven wave, faint dashed "DRIVEN (before clip)", and the shaped
  * wave coloured by level) from stageX + 10 to w − 6. The red dashed 0 dBFS
  * lines run the whole width at h/2 ± (h/2 − 22). The note at the bottom-left
  * ("IN = −20 dBFS sine", or "NOISE · SINE DRAWN" on PINK NOISE) sits under
- * IN ▸; the legend ("— DRIVEN (before clip)  — 0 dBFS") at the bottom-right
- * sits under ▸ OUT. So `glass:in` = x 0 → 0.40, `glass:out` = x 0.44 → 1.0,
+ * IN; the legend ("— DRIVEN (before clip)  — 0 dBFS") at the bottom-right
+ * sits under OUT. So `glass:in` = x 0 → 0.40, `glass:out` = x 0.44 → 1.0,
  * over the scene's height (≈ 0.12 → 0.88 of the glass).
  *
  * WHAT THE DISPLAY SHOWS, checked against every option (fxViz distShape,
@@ -65,7 +65,7 @@ const NEEDS = {
   sine: { rule: { state: 'source', eq: 'sine' }, restore: 'On PINK NOISE the display still draws a sine (NOISE · SINE DRAWN). Tap SOURCE and pick SINE 220 Hz (hertz) to see the sine you hear.', tap: ['key:src', 'chip:src'] },
   mix100: { rule: { param: 'mix', eq: 1 }, restore: 'To see the wave reach the red 0 dBFS (decibels full scale) lines, tap MIX and pick 100%: 50% PARALLEL keeps it smaller.', tap: ['key:mix', 'chip:mix'] },
   drive24: { rule: { param: 'drive', min: 24 }, restore: 'To see each shape, drag the DRIVE slider to +24 dB (decibels) or more: below +20 dB HARD (FLAT TOPS) has nothing to cut.', tap: ['lane:drive'] },
-  playing: { rule: { state: 'playing' }, restore: 'To hear it, tap ▶ at the top to play.', tap: ['play'] },
+  playing: { rule: { state: 'playing' }, restore: 'To hear it, tap the play button at the top to play.', tap: ['play'] },
 } satisfies Record<string, Requirement>;
 
 /** TYPE back on HARD (FLAT TOPS), asked only while it is not (rule 31). */
@@ -95,7 +95,7 @@ export const DISTORTION_WALK: Walk | undefined = {
   },
   tour: tourWith({
     display: {
-      line: 'The display: the sine enters at IN ▸, passes the green DRIVE stage and leaves at ▸ OUT. Where the wave on ▸ OUT flattens at the red 0 dBFS (decibels full scale) lines, clipping adds harmonics.',
+      line: 'The display: the sine enters at IN, passes the green DRIVE stage and leaves at OUT. Where the wave on the OUT side flattens at the red 0 dBFS (decibels full scale) lines, clipping adds harmonics.',
       introduces: ['display'],
       requires: [NEEDS.sine],
     },
@@ -112,7 +112,7 @@ export const DISTORTION_WALK: Walk | undefined = {
       id: 'drive',
       anchor: ['lane:drive', 'key:drive', 'bezel:drive', 'glass:out'],
       title: 'DRIVE',
-      line: 'DRIVE sets how hard the sound is pushed into the DRIVE stage. Drag the slider (or tap − / +) from +6 to +36 dB (decibels), and watch the dashed DRIVEN wave on ▸ OUT grow past the red lines.',
+      line: 'DRIVE sets how hard the sound is pushed into the DRIVE stage. Drag the slider (or tap − / +) from +6 to +36 dB (decibels), and watch the dashed DRIVEN wave on the OUT side grow past the red lines.',
       introduces: ['lane:drive', 'key:drive'],
       tapTargets: ['lane:drive'],
       requires: [],
@@ -121,7 +121,7 @@ export const DISTORTION_WALK: Walk | undefined = {
       'type',
       'key:type',
       'TYPE',
-      'Tap TYPE. A row of settings opens: pick HARD (FLAT TOPS), SOFT (ROUNDED) or TUBE (LOPSIDED). That picks the shape of the bend, so you see the tops on ▸ OUT cut flat, rounded off, or bent unevenly.',
+      'Tap TYPE. A row of settings opens: pick HARD (FLAT TOPS), SOFT (ROUNDED) or TUBE (LOPSIDED). That picks the shape of the bend, so you see the tops at OUT cut flat, rounded off, or bent unevenly.',
       ['bezel:type', 'glass:out'],
       ['key:type'],
       [NEEDS.drive24],
@@ -139,7 +139,7 @@ export const DISTORTION_WALK: Walk | undefined = {
       'mix',
       'key:mix',
       'MIX',
-      'Tap MIX. A row of settings opens: pick 100% or 50% PARALLEL. 50% PARALLEL blends the clean, undriven sound back in with the bent one, so the wave on ▸ OUT gets smaller.',
+      'Tap MIX. A row of settings opens: pick 100% or 50% PARALLEL. 50% PARALLEL blends the clean, undriven sound back in with the bent one, so the wave on the OUT side gets smaller.',
       ['bezel:mix', 'glass:out'],
       ['key:mix'],
       [],
@@ -148,21 +148,21 @@ export const DISTORTION_WALK: Walk | undefined = {
       'src',
       'key:src',
       'SOURCE',
-      'Tap SOURCE. A row of settings opens: pick SINE 220 Hz (hertz), SINE 5 kHz or PINK NOISE. Watch IN ▸: the display always draws a sine, and on PINK NOISE it says NOISE · SINE DRAWN.',
+      'Tap SOURCE. A row of settings opens: pick SINE 220 Hz (hertz), SINE 5 kHz or PINK NOISE. Watch IN: the display always draws a sine, and on PINK NOISE it says NOISE · SINE DRAWN.',
       ['glass:in'],
       ['key:src'],
       [],
     ),
-    controlCard('play', 'play', '▶ PLAY', 'Tap ▶ at the top to play the source through the distortion; tap ■ to stop it. The display moves either way, sound on or off.', ['glass:in', 'glass:out'], ['play'], []),
+    controlCard('play', 'play', 'PLAY', 'Tap the play button at the top to play the source through the distortion; tap it again to stop it. The display moves either way, sound on or off.', ['glass:in', 'glass:out'], ['play'], []),
   ]),
   steps: stepsWith('distortion', [
-    // 1. "Drag the DRIVE slider down to +12 dB. Then tap ▶ at the top to
+    // 1. "Drag the DRIVE slider down to +12 dB. Then tap the play button at the top to
     //    play." The slider snaps to whole dB, so ±4 % of 12 takes only +12.
     //    HARD is the opening TYPE: asked for (a keep) only while it is off.
     //    Round, under the lines, at either MIX (50% PARALLEL: 0.25 of full scale).
     {
       id: 'distortion.gain',
-      doneLine: 'You set DRIVE to +12 dB on HARD and pressed ▶.',
+      doneLine: 'You set DRIVE to +12 dB on HARD and pressed play.',
       done: { all: [{ param: 'type', eq: 0 }, { param: 'drive', near: 12 }, { state: 'playing' }] },
       keep: [HARD_FIRST],
       requires: [],

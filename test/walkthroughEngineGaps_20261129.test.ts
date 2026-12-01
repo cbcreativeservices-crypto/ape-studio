@@ -16,7 +16,7 @@
  *      card asks the student to set.
  *   R1. Reverb: a Tour card about the slider said "Drag the slider" while the
  *      slider held TEMPO: it now says "Tap RT60 first to put it on the slider."
- *   R2. Reverb: the end card sat on ▸ OUT while its NOTICE said "Only the wash
+ *   R2. Reverb: the end card sat on the OUT side while its NOTICE said "Only the wash
  *      is left on OUT": a free card carrying a NOTICE keeps its spots clear.
  *   R3. Reverb: the display card landed square on the display with a tray
  *      open: when a SOFT spot must be given up, the card covers the least of it.
@@ -702,7 +702,7 @@ describe('G1. ▶ may sit in `requires`: the step still says why on the web, and
     notice: 'n',
     why: 'w',
     done: { param: 'thresh', near: -50, tol: 1 },
-    requires: [{ rule: { state: 'playing' }, restore: 'Tap ▶ at the top to play it.', tap: ['play'] }],
+    requires: [{ rule: { state: 'playing' }, restore: 'Tap the play button at the top to play it.', tap: ['play'] }],
   };
   const blocked = { playing: 'On the web the effect audio can’t play, so ▶ is grayed here.' };
   it('stepBlockedReason reads done AND requires; Show me reads only the done rule', () => {
@@ -723,7 +723,7 @@ describe('G1. ▶ may sit in `requires`: the step still says why on the web, and
 describe('G2. one card asks for each thing once (rule 13)', () => {
   it('a precondition the rolled-in NOTICE already asks for is not asked again; a blocked ▶ is asked by its blocked line only', () => {
     const need = { rule: { param: 'rls', eq: 20 } as Rule, restore: 'Tap RLS and pick 20 ms CHATTER.', tap: ['key:rls', 'chip:rls'] as Step['tapTargets'] };
-    const play = { rule: { state: 'playing' } as Rule, restore: 'Tap ▶ at the top to play it.', tap: ['play'] as Step['tapTargets'] };
+    const play = { rule: { state: 'playing' } as Rule, restore: 'Tap the play button at the top to play it.', tap: ['play'] as Step['tapTargets'] };
     const prev: Step = { id: 'g.a', do: 'a', notice: 'n', why: 'w', done: { param: 'x', eq: 1 }, requires: [need, play] };
     const next: Step = { id: 'g.b', do: 'Drag THRESH.', notice: 'n', why: 'w', done: { param: 'thresh', eq: -50 }, requires: [need, play], keep: [{ rule: need.rule, hint: 'First, RLS needs to read 20 ms CHATTER.' }] };
     const v = { kind: 'do', at: 0, step: next, n: 2, notice: { step: prev, n: 1, done: true } } as View;
@@ -733,7 +733,7 @@ describe('G2. one card asks for each thing once (rule 13)', () => {
     assert.deepEqual(doNow?.lead, [], 'the DO does not ask for RLS (or ▶) a second time');
     // On a phone, with no NOTICE above: the DO asks for both, once each.
     const alone = RQ.cardAsks({ kind: 'do', at: 0, step: next, n: 2 } as View, s);
-    assert.deepEqual(alone.doNow?.lead, ['First, tap RLS and pick 20 ms CHATTER.', `Then${RQ.THEN_COMMA_BEFORE_VERB ? ',' : ''} tap ▶ at the top to play it.`]);
+    assert.deepEqual(alone.doNow?.lead, ['First, tap RLS and pick 20 ms CHATTER.', `Then${RQ.THEN_COMMA_BEFORE_VERB ? ',' : ''} tap the play button at the top to play it.`]);
   });
   for (const walk of WALKS) {
     it(`RATCHET ${walk.id}: no card asks for the same thing twice, whatever is broken (web and phone)`, () => {
@@ -941,11 +941,11 @@ describe('L3. Show me can pick a source (rule 21)', () => {
 describe('L4 (HELD behind THEN_COMMA_BEFORE_VERB). "First, …" then "Then …"', () => {
   it('with the switch off a restore that opens with a verb reads "Then tap …"; a lead-in clause always keeps its comma', () => {
     const a = { rule: { param: 'a', eq: 1 } as Rule, restore: 'Set A to 1.' };
-    const b = { rule: { state: 'playing' } as Rule, restore: 'Tap ▶ at the top to play it.' };
+    const b = { rule: { state: 'playing' } as Rule, restore: 'Tap the play button at the top to play it.' };
     const c = { rule: { param: 'c', eq: 1 } as Rule, restore: 'To see the dips, set C to 1.' };
     const st: Step = { id: 'l4', do: 'Drag X.', notice: 'n', why: 'w', done: { param: 'x', eq: 1 }, requires: [a, b, c] };
     const c0 = RQ.THEN_COMMA_BEFORE_VERB ? ',' : '';
-    assert.deepEqual(RQ.stepDoNow(st, {}).lead, ['First, set A to 1.', `Then${c0} tap ▶ at the top to play it.`, 'Then, to see the dips, set C to 1.']);
+    assert.deepEqual(RQ.stepDoNow(st, {}).lead, ['First, set A to 1.', `Then${c0} tap the play button at the top to play it.`, 'Then, to see the dips, set C to 1.']);
   });
 });
 

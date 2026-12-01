@@ -149,7 +149,7 @@ describe('1. content', () => {
     assert.equal(new Set(ids).size, ids.length);
   });
   it('the lab’s words (coordinator-approved 2026-11-30, rule 13: what to tap, what opens, the exact labels)', () => {
-    assert.equal(step('gate.open').do, 'Tap SOURCE and pick CLICK 90 from its row of settings. Then tap ▶ at the top to play it.');
+    assert.equal(step('gate.open').do, 'Tap SOURCE and pick CLICK 90 from its row of settings. Then tap the play button at the top to play it.');
     assert.equal(step('gate.shut').do, 'Drag the THRESH slider all the way up, to −20 dB.');
     assert.equal(step('gate.range').do, 'Drag the THRESH slider all the way down, to −50 dB. Tap RLS and pick 20 ms CHATTER. Then tap RANGE and pick −20 dB GENTLE, −40 dB, then −70 dB SILENCE.');
     assert.equal(step('gate.hold').do, 'Keep THRESH at −50 dB and RLS at 20 ms CHATTER. Tap HOLD and pick 0 ms, then 100 ms.');
@@ -250,18 +250,18 @@ describe('2. budgets and wording', () => {
     assert.match(dyn, /const outX0 = stageX \+ 10;/);
     assert.match(anim, /const STAGE_FRAC = 0\.42;/);
     // The flow canvas is narrower than the glass (the ladder stands to its
-    // right, measured 313 of 355 pt at 375 wide): IN ▸ ends and ▸ OUT starts
+    // right, measured 313 of 355 pt at 375 wide): IN ends and OUT starts
     // left of the 0.42 a full-width scene would put the stage at.
     const g = walk.glass!;
-    assert.ok(g.in.x + g.in.w <= 0.42 * (313 / 355) && g.out.x >= 0.42 * (313 / 355), 'IN ▸ left of the GATE bar, ▸ OUT right of it');
-    assert.ok(g.out.x + g.out.w <= g.gr.x, '▸ OUT ends before the GR ladder');
+    assert.ok(g.in.x + g.in.w <= 0.42 * (313 / 355) && g.out.x >= 0.42 * (313 / 355), 'IN left of the GATE bar, OUT right of it');
+    assert.ok(g.out.x + g.out.w <= g.gr.x, 'OUT ends before the GR ladder');
     assert.match(SCREEN, /<GrLadder/);
   });
 });
 
 describe('3. tour: one card per thing on screen, in screen order', () => {
   const controlOf = (a: string) => (a === 'play' ? 'play' : a.replace(/^(key|lane|chip):/, ''));
-  const LABEL: Record<string, RegExp> = { thresh: /THRESH/, range: /RANGE/, hold: /HOLD/, rls: /RLS/, gr: /GR/, src: /SOURCE/, play: /▶/, display: /display/i };
+  const LABEL: Record<string, RegExp> = { thresh: /THRESH/, range: /RANGE/, hold: /HOLD/, rls: /RLS/, gr: /GR/, src: /SOURCE/, play: /play button/, display: /display/i };
   const word = (a: string) => LABEL[a === 'display' ? 'display' : controlOf(a.replace(/^bezel:/, ''))] ?? /$^/;
   it('every dock key, every readout and the display is introduced, each by a card that names it', () => {
     const need = ['display', 'play', 'lane:thresh', 'key:thresh', 'key:range', 'key:hold', 'key:rls', 'key:src', ...BEZEL.map((b) => `bezel:${b}`)];
@@ -294,8 +294,8 @@ describe('3. tour: one card per thing on screen, in screen order', () => {
     assert.ok(lit('thresh').includes('bezel:thresh' as never) && lit('thresh').includes('glass:in' as never) && lit('thresh').includes('glass:out' as never));
     assert.ok(lit('range').includes('bezel:range' as never));
     for (const id of ['range', 'hold', 'rls', 'play']) assert.ok(lit(id).includes('bezel:gr' as never) && lit(id).includes('glass:gr' as never), `${id} → GR and its ladder`);
-    for (const id of ['hold', 'rls']) assert.ok(lit(id).includes('glass:out' as never), `${id} → the tail on ▸ OUT`);
-    assert.ok(lit('src').includes('glass:in' as never), 'SOURCE → IN ▸');
+    for (const id of ['hold', 'rls']) assert.ok(lit(id).includes('glass:out' as never), `${id} → the tail on the OUT side`);
+    assert.ok(lit('src').includes('glass:in' as never), 'SOURCE → IN');
     for (const s of walk.steps) assert.ok(asList(s.anchor).some((a) => /^glass:/.test(a) || a === 'display'), `${s.id}: no part of the display`);
   });
   it('RATCHET: a NOTICE about GR lights GR and its ladder, and only what is visible while the card is up', () => {
@@ -327,7 +327,7 @@ describe('4. tap targets: named, registered, in word order', () => {
   /** The words a target goes by on screen. */
   const WORDS: Record<string, RegExp> = {
     thresh: /THRESH/, range: /RANGE/, hold: /HOLD/, rls: /RLS/,
-    src: /SOURCE|CLICK 90|PINK NOISE/, play: /▶|\bPlay\b/, guideMe: /GUIDE ME/, info: /ⓘ/,
+    src: /SOURCE|CLICK 90|PINK NOISE/, play: /play button|\bPlay\b/, guideMe: /GUIDE ME/, info: /ⓘ/,
   };
   it('RATCHET: every text that says tap / pick / open / switch / slide / drag declares tap targets; each is a registered anchor', () => {
     for (const t of texts()) {
@@ -392,7 +392,7 @@ describe('5. the text is always true for what is on screen', () => {
       assert.ok(has(s, { state: 'source', eq: 'click' }), `${s.id}: the GR numbers are the CLICK's`);
       assert.ok(E.ruleLeaves(s.done as Rule).some((r: Rule) => 'state' in r && r.state === 'playing'), `${s.id}: ▶ in the done rule (the web's grayed ▶ gives NEXT)`);
     }
-    for (const id of GR_STEPS.slice(1)) assert.ok((step(id).keep ?? []).some((k) => JSON.stringify(k.rule) === '{"state":"playing"}' && /^First, tap ▶/.test(k.hint)), id);
+    for (const id of GR_STEPS.slice(1)) assert.ok((step(id).keep ?? []).some((k) => JSON.stringify(k.rule) === '{"state":"playing"}' && /^First, tap the play button/.test(k.hint)), id);
     assert.equal(GR_STEPS.filter((id) => /\bGR\b/.test(step(id).notice)).length, 5);
   });
   it('the GR numbers’ conditions: step 1 at −35 dB with a release that closes; steps 3–4 at −50 dB and 20 ms CHATTER; step 5 at −50 dB', () => {
@@ -426,16 +426,16 @@ describe('5. the text is always true for what is on screen', () => {
     assert.deepEqual(r.tap, ['key:src', 'chip:src']);
     assert.equal(RQ.viewRestore({ kind: 'tour', at: 2, card: tour('readouts'), first: false }, { ...START, source: 'pink' }), null);
   });
-  it('RANGE / HOLD / RLS Tour cards: the row opens "While ▶ plays" (sound off on the CLICK, their keys open none)', () => {
+  it('RANGE / HOLD / RLS Tour cards: the row opens "While the sound plays" (sound off on the CLICK, their keys open none)', () => {
     for (const id of ['range', 'hold', 'rls']) {
       const line = tour(id).line;
-      assert.match(line, new RegExp(`While ▶ plays, tap ${tour(id).title.split(' ')[0]}: a row of settings opens\\.`), id);
+      assert.match(line, new RegExp(`While the sound plays, tap ${tour(id).title.split(' ')[0]}: a row of settings opens\\.`), id);
       assert.doesNotMatch(line, /^Tap /, `${id}: never a bare "Tap … A row opens"`);
     }
   });
   it('the "First, …" lines, in order: the CLICK, then ▶, then a kept value; with all met, the DO alone', () => {
     const shut = RQ.stepDoNow(step('gate.shut'), { ...START, source: 'pink', thresh: -35 });
-    assert.deepEqual(shut.lead, ['First, these GR (GAIN REDUCTION) readings are for the click: tap SOURCE and pick CLICK 90.', 'Then tap ▶ at the top to play.']);
+    assert.deepEqual(shut.lead, ['First, these GR (GAIN REDUCTION) readings are for the click: tap SOURCE and pick CLICK 90.', 'Then tap the play button at the top to play.']);
     assert.deepEqual(shut.tap, ['key:src', 'chip:src']);
     assert.deepEqual(RQ.stepDoNow(step('gate.shut'), { ...START, playing: true }).lead, []);
     // Step 4: the "Keep …" sentence only while it is true.
@@ -574,7 +574,7 @@ describe('7. words: every instruction names what to tap, what opens, what to pic
   it('action → result: the instruction, then (its own sentence) what changes and where to look', () => {
     for (const c of walk.tour.filter((x) => ['thresh', 'range', 'hold', 'rls', 'src'].includes(x.id))) {
       assert.ok(c.line.split(/(?<=\.)\s+/).length >= 2, `${c.id}: the result is its own sentence`);
-      assert.match(c.line, /▸ OUT|IN ▸|\bGR\b/, `${c.id}: says where to look`);
+      assert.match(c.line, /OUT|IN|\bGR\b/, `${c.id}: says where to look`);
     }
     assert.match(tour('thresh').line, /Drag the slider/);
   });
