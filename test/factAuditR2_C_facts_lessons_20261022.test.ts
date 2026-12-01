@@ -104,7 +104,7 @@ describe('guided lessons and tool help', () => {
     assert.ok(!CONTENT.includes('A = total absorption in sabins)'));
   });
   it('F001536 / F001542: asymmetric shaping adds even AND odd harmonics', () => {
-    assert.ok(CONTENT.includes('An uneven bend adds even harmonics (440, 880 Hz…) to the odd ones'));
+    assert.ok(CONTENT.includes('An uneven bend adds tones at two and four times the note, 440 Hz and 880 Hz (even harmonics). They join the odd ones'));
     assert.ok(CONTENT.includes('if g(−x) = −g(x) (symmetric), a sine at f comes out with odd harmonics only (3f, 5f…); if not, even ones join (2f, 4f…)'));
     assert.ok(!CONTENT.includes('asymmetric f → even. Any harmonic'));
   });
