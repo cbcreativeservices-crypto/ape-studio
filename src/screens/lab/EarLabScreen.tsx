@@ -146,18 +146,22 @@ export function EarLabScreen({ navigation, route }: Props) {
   const { width: winW } = useWindowDimensions();
   const tabletTile = winW >= 1100 ? styles.tileQuarter : styles.tileThird;
 
-  // BY CATEGORY / LEARNING PATH (2026-11-29). One saved choice for both menus
-  // (HOLD 3), BY CATEGORY by default (HOLD 1). A tap is held for this visit in
-  // `visitView`; it is saved only when the stored value could be READ — an
-  // unreadable value is never written over (createLocalStore). Single-section
-  // menus only: the combined list keeps its categories.
+  // BY CATEGORY / LEARNING PATH (2026-11-29). BY CATEGORY by default (HOLD 1).
+  // A tap is held for this visit in `visitView`. Audio Fundamentals keeps the
+  // saved choice; it is saved only when the stored value could be READ — an
+  // unreadable value is never written over (createLocalStore). Advanced
+  // Training Labs ALWAYS opens on BY CATEGORY and never saves a tap (owner
+  // 2026-12-01: "advanced labs should default to open on categories, not
+  // learning path"; replaces HOLD 3's shared choice for this menu).
+  // Single-section menus only: the combined list keeps its categories.
   const savedView = useLabMenuView();
   const [visitView, setVisitView] = useState<LabMenuView | null>(null);
-  const view: LabMenuView = section ? (visitView ?? savedView) : 'category';
+  const remembersView = section === 'fundamentals';
+  const view: LabMenuView = section ? (visitView ?? (remembersView ? savedView : 'category')) : 'category';
   const changeView = (next: LabMenuView) => {
     if (next === view) return;
     setVisitView(next);
-    if (!labMenuViewUnreadable()) void setLabMenuView(next);
+    if (remembersView && !labMenuViewUnreadable()) void setLabMenuView(next);
     AccessibilityInfo.announceForAccessibility(VIEW_ANNOUNCEMENT[next]);
   };
   // The path's tiles: the SAME leaves the category view draws, in path order.

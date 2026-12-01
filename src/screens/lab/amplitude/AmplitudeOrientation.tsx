@@ -33,7 +33,9 @@
  */
 import { useEffect, useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation, useRoute } from '@react-navigation/native';
+import { useMemberGate } from '../../../features/commercial/useTier';
+import { isMemberOnlyLabRoute } from '../labCatalog';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { markLabReviewed, useLabDone } from '../../../features/lab/labCompletion';
 import { GuestStartReminder } from '../../../features/lab/GuestStartReminder';
@@ -1186,6 +1188,13 @@ export function AmplitudeOrientationGatePage() {
  * straight into the originally selected screen. Exiting first marks nothing.
  *
  * Dev/low-light overlay suppression (D6) skips the gate WITHOUT marking it.
+ *
+ * A LOCKED PREVIEW skips it too, WITHOUT marking it (owner 2026-12-01: "the
+ * display of each lab is the visual bait"): a known non-member
+ * (useMemberGate 'locked', never decided from `resolved` alone) who opens a
+ * members-only lab sees that lab's real display behind the membership lock,
+ * not this text page. Only 'locked' skips: 'checking' / 'unconfirmed' keep
+ * the page, and a member who joins later still gets it once.
  */
 export function withAmplitudeOrientation<P extends object>(
   Screen: React.ComponentType<P>,
@@ -1196,8 +1205,11 @@ export function withAmplitudeOrientation<P extends object>(
     // First-run sampler loop (§2.1): while sampling, this educational-prerequisite
     // gate is bypassed so the sample is clean. Both hooks run every render.
     const sampling = useSamplingActive();
+    const route = useRoute();
+    const gate = useMemberGate();
+    const lockedPreview = gate === 'locked' && isMemberOnlyLabRoute(route.name, route.params);
     if (done === null) return null; // hydration beat (ms at boot) — no flash either way
-    if (done || overlaysSuppressed || sampling) return <Screen {...props} />;
+    if (done || overlaysSuppressed || sampling || lockedPreview) return <Screen {...props} />;
     return <AmplitudeOrientationGatePage />;
   }
   Gated.displayName = `WithAmplitudeOrientation(${Screen.displayName ?? Screen.name ?? 'Screen'})`;

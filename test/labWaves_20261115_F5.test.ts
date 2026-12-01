@@ -474,7 +474,7 @@ describe('SC-02 / EQL-02 · the color primer line (done by F7a, checked by F5)',
     const amp = code('src/screens/lab/amplitude/AmplitudeOrientation.tsx');
     assert.match(amp, /const GATE_INTRO =\s*'A one-time stop, about a minute:/);
     // The gate shows the page until the orientation flag is set (passing the check), then never again.
-    assert.match(amp, /if \(done \|\| overlaysSuppressed \|\| sampling\) return <Screen \{\.\.\.props\} \/>;\s*return <AmplitudeOrientationGatePage \/>;/);
+    assert.match(amp, /if \(done \|\| overlaysSuppressed \|\| sampling \|\| lockedPreview\) return <Screen \{\.\.\.props\} \/>;\s*return <AmplitudeOrientationGatePage \/>;/);
   });
 });
 
