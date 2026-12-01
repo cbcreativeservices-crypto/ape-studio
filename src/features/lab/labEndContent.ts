@@ -16,7 +16,13 @@
  * teaches", its guided-lesson text, its pages), said as what the learner now
  * KNOWS. The next lab follows the Labs menu: Fundamentals in menu order, then
  * a natural next topic in Advanced Training (never a lock, never a
- * placeholder). A few hosts do not pass their id to the end screen yet; their
+ * placeholder). LEARNING PATH (owner 2026-11-29, HOLD 8 accepted): each
+ * Advanced lab now points to the next lab on the Advanced path
+ * (src/screens/lab/learningPath.ts) that opens with a bare route, so the path
+ * and the end screens never disagree. Microphone Selection → Miking Labs;
+ * every Miking family → Bass Guitar Physics (a family cannot point at its own
+ * MikingHub); the production labs, whose routes need params, are skipped;
+ * the last Sound Systems mode suggests the Stage Plot (the path ends there). A few hosts do not pass their id to the end screen yet; their
  * entries wait here under the id S4_REPORT.md asks them to pass (SHARED NEED),
  * and test/labFixes_20261114_S4 lists them.
  *
@@ -115,7 +121,7 @@ export const LAB_END_CONTENT: Readonly<Record<string, LabEndContent>> = {
       'Height plus down-tilt evens out the front and back rows, which is why speakers fly.',
       'Where one box can’t reach everyone, front fills cover the front rows and time-aligned delay speakers cover the back.',
     ],
-    next: { route: 'RoomDesignLab', title: 'Room Design & Monitoring', why: 'the room around your speakers: its modes, reflections and treatment' },
+    next: { route: 'CableInstallLab', title: 'Cable Dressing & Installation', why: 'how professionals route, support and protect the cable to every speaker' },
   },
   'room-design': {
     recap: [
@@ -189,7 +195,7 @@ export const LAB_END_CONTENT: Readonly<Record<string, LabEndContent>> = {
       'No single separation distance keeps signal cable quiet; power and signal stay apart, and cross near a right angle where they must meet.',
       'A cable’s identity is labels at both ends plus records that match reality, with service slack planned, not left over.',
     ],
-    next: { route: 'PatchbayLab', title: 'Patchbay Signal Flow & Normalling', why: 'how a patchbay connects the gear, and what each patch changes' },
+    next: { route: 'StagePlotLab', title: 'Stage Plot and Channel Designer', why: 'the stage plot and input list a venue’s engineer works from' },
   },
   patchbay: {
     recap: [
@@ -248,7 +254,7 @@ export const LAB_END_CONTENT: Readonly<Record<string, LabEndContent>> = {
       'Reading styles side by side shows what one style puts up front and another keeps in the background.',
       'Every value is a suggested starting point, not a rule: check against a reference in the style, matched in level.',
     ],
-    next: { route: 'EarTrainingLab', title: 'Ear Training Lab', why: 'naming the changes you hear, then seeing them measured' },
+    next: { route: 'GameAudioLab', title: 'Game Audio Lab', why: 'sound for a game: events, distance, music, dialogue and the mix' },
   },
 
   // ══ ADVANCED TRAINING · PRODUCTION WORKFLOW ══════════════════════════════
@@ -260,7 +266,7 @@ export const LAB_END_CONTENT: Readonly<Record<string, LabEndContent>> = {
       'The input list is the document everything on the day is patched from: each source, how it is captured, and its channel.',
       'A plan is ready when its decisions are made and its blockers fixed or accepted in writing by a named person; a high score can’t outrank a blocker.',
     ],
-    next: { route: 'StagePlotLab', title: 'Stage Plot and Channel Designer', why: 'the stage plot and input list a venue’s engineer works from' },
+    next: { route: 'GameAudioLab', title: 'Game Audio Lab', why: 'how a game asks for sound, and how the audio side answers' },
   },
   postprod: {
     recap: [
@@ -270,7 +276,7 @@ export const LAB_END_CONTENT: Readonly<Record<string, LabEndContent>> = {
       'A null test plays the stems against the approved mix with polarity flipped: if they match, the sum is silence.',
       'Exported, uploaded, received, verified and accepted are five different steps; only accepted means delivered.',
     ],
-    next: { route: 'MasteringLab', title: 'Mastering Lab: From Final Mix to Release', why: 'the last listening, decision and delivery stage before release' },
+    next: { route: 'GameAudioLab', title: 'Game Audio Lab', why: 'how a game asks for sound, and how the audio side answers' },
   },
 
   // ══ ADVANCED TRAINING · LIVE SOUND REINFORCEMENT ═════════════════════════
@@ -325,7 +331,7 @@ export const LAB_END_CONTENT: Readonly<Record<string, LabEndContent>> = {
       'In a routing fault nothing is broken: the signal is healthy, but a send, an assignment or a patch points it to the wrong place.',
       'Two loudspeakers playing the same sound add up only when they arrive in time and in the same polarity.',
     ],
-    next: { route: 'DJSystemsLab', title: 'DJ Systems Lab', why: 'a two-deck booth as one chain, from player to PA' },
+    next: { route: 'StagePlotLab', title: 'Stage Plot and Channel Designer', why: 'the next show starts on paper: the stage plot and input list' },
   },
   'dj-systems': {
     recap: [
@@ -335,7 +341,7 @@ export const LAB_END_CONTENT: Readonly<Record<string, LabEndContent>> = {
       'Trim sets how much signal enters the channel; the fader only sets how much of it goes to the mix.',
       'Beatmatching needs the same tempo and the beats lined up, and a beatgrid is only the software’s guess at where the beats are.',
     ],
-    next: { route: 'StagePlotLab', title: 'Stage Plot and Channel Designer', why: 'the stage plot and input list a venue’s engineer works from' },
+    next: { route: 'SoundSystemsLab', title: 'Sound Systems Lab', why: 'the capstone: an empty venue turned into a working live show' },
   },
   'stage-plot': {
     recap: [
@@ -345,7 +351,7 @@ export const LAB_END_CONTENT: Readonly<Record<string, LabEndContent>> = {
       'A packet joins the stage plot, input list and monitor plan from one revision, and an open question is printed, not hidden.',
       '“Ready to advance” means the document is prepared for discussion, not that the venue has agreed.',
     ],
-    next: { route: 'MikingHub', title: 'Miking Labs', why: 'where each microphone on the input list goes on the instrument' },
+    next: { route: 'DJSystemsLab', title: 'DJ Systems Lab', why: 'a two-deck booth as one chain, from player to PA' },
   },
 
   // ══ ADVANCED TRAINING · GAME AUDIO ═══════════════════════════════════════
@@ -358,7 +364,7 @@ export const LAB_END_CONTENT: Readonly<Record<string, LabEndContent>> = {
       'A blocked direct path, sound through a wall, reflections, reverberation and bending through a doorway are five different things.',
       'A networked game usually sends events, not audio, so each machine plays the sound for its own listener.',
     ],
-    next: { route: 'BinauralLab', title: 'Binaural Panner', why: 'how two ears place a sound around a listener, as headphone 3D does' },
+    next: { route: 'TubeLab', title: 'Vacuum Tube Fundamentals', why: 'inside the gear: how a tube amplifies by steering a flow of electrons' },
   },
 
   // ══ ADVANCED TRAINING · EQUALIZATION ═════════════════════════════════════
@@ -470,7 +476,7 @@ export const LAB_END_CONTENT: Readonly<Record<string, LabEndContent>> = {
       'Every two stages make one dip, and the dips sit unevenly, unlike a flanger’s even comb.',
       'Nothing is delayed in a phaser: an LFO slides the dips up and down, and too much resonance rings.',
     ],
-    next: { route: 'PhaseLab', title: 'Phase', why: 'why a polarity flip and a time delay are different, and what mono reveals' },
+    next: { route: 'DistortionLab', title: 'Distortion', why: 'how bending a wave adds harmonics that were never played' },
   },
 
   // ══ ADVANCED TRAINING · DISTORTION & SATURATION ══════════════════════════
@@ -504,7 +510,7 @@ export const LAB_END_CONTENT: Readonly<Record<string, LabEndContent>> = {
       'A pulse wave’s duty cycle changes its mix of harmonics, never its pitch: at 25% every 4th harmonic goes.',
       'Digital audio can’t hold anything above Nyquist, half the sample rate; a harmonic past it lands at a wrong frequency.',
     ],
-    next: { route: 'NoiseLab', title: 'Noise', why: 'sound with no pitch at all: energy spread across every frequency' },
+    next: { route: 'HarmonicLab', title: 'Harmonics', why: 'a tone’s recipe built one harmonic at a time, on top of these wave shapes' },
   },
   noise: {
     recap: [
@@ -513,7 +519,7 @@ export const LAB_END_CONTENT: Readonly<Record<string, LabEndContent>> = {
       'Pink falls 3 dB per octave, so an octave-band analyzer, the kind used on rooms and speakers, reads it flat.',
       'White noise is a common raw source in synthesis, for sounds like a snare’s rattle or wind.',
     ],
-    next: { route: 'HarmonicLab', title: 'Harmonics', why: 'a pitched tone’s recipe, built one harmonic at a time' },
+    next: { route: 'EnvelopeLab', title: 'Sound Envelope & Transients Lab', why: 'how a sound starts, holds and fades over time at its source' },
   },
   harmonic: {
     recap: [
@@ -522,7 +528,7 @@ export const LAB_END_CONTENT: Readonly<Record<string, LabEndContent>> = {
       'A sine has only the fundamental, a saw has every harmonic, and square and triangle use odd ones only.',
       'The spectrum shows timbre better than the wave’s shape.',
     ],
-    next: { route: 'DistortionLab', title: 'Distortion', why: 'how bending a wave adds harmonics that were never played' },
+    next: { route: 'NoiseLab', title: 'Noise', why: 'sound with no pitch at all: energy spread across every frequency' },
   },
   fm: {
     recap: [
@@ -541,7 +547,7 @@ export const LAB_END_CONTENT: Readonly<Record<string, LabEndContent>> = {
       'One LFO makes different effects depending on where it goes, and above about 20 Hz it adds new tones, the sidebands of FM.',
       'An envelope, attack, decay, sustain and release, shapes how each note starts and ends.',
     ],
-    next: { route: 'EnvelopeLab', title: 'Sound Envelope & Transients Lab', why: 'how a sound’s level rises, holds and fades at its source' },
+    next: { route: 'PhaseLab', title: 'Phase', why: 'why a polarity flip and a time delay are different, and what mono reveals' },
   },
   envelope: {
     recap: [
@@ -550,7 +556,7 @@ export const LAB_END_CONTENT: Readonly<Record<string, LabEndContent>> = {
       'Crest factor is the gap between one sound’s peak and its average level; dynamic range spans a whole performance.',
       'The tail a room adds is reverberation, not the source’s release: a snare’s own envelope is the same near or far.',
     ],
-    next: { route: 'CompressionLab', title: 'Compression', why: 'the processor that changes a sound’s level over time' },
+    next: { route: 'EqLab', title: 'Equalizer', why: 'shaping tone by frequency: one EQ band, read on the spectrum' },
   },
 
   // ══ ADVANCED TRAINING · STEREO & SPATIAL ═════════════════════════════════
@@ -570,7 +576,7 @@ export const LAB_END_CONTENT: Readonly<Record<string, LabEndContent>> = {
       'Binaural works on headphones: speakers send both channels into the room, and both ears pick up both (crosstalk).',
       'The head here is a plain sphere with no outer ears, so some directions stay vague; noise is easier to place than a low, steady tone.',
     ],
-    next: { route: 'BeginningMixingLab', title: 'Beginning Mixing', why: 'a repeatable process that gives every processor its place in a mix' },
+    next: { route: 'EarTrainingLab', title: 'Ear Training Lab', why: 'naming by ear the changes seen so far, then seeing them measured' },
   },
 
   // ══ ADVANCED TRAINING · PITCH & TUNING ═══════════════════════════════════
@@ -581,7 +587,7 @@ export const LAB_END_CONTENT: Readonly<Record<string, LabEndContent>> = {
       'AMOUNT sets how much of a note’s error is removed, and SPEED how fast.',
       'At its fastest SPEED gives the robotic “hard-tune” effect; slower, a voice’s natural glides and vibrato survive.',
     ],
-    next: { route: 'TuningLab', title: 'Tuning & Temperament Lab', why: 'what the grid of notes is built from, and other ways to build it' },
+    next: { route: 'HarmonographLab', title: 'Harmonograph', why: 'the same interval ratios, drawn as living figures' },
   },
   tuning: {
     recap: [
@@ -591,7 +597,7 @@ export const LAB_END_CONTENT: Readonly<Record<string, LabEndContent>> = {
       'Equal temperament uses twelve equal ratios: its fifth is about 1.96 ¢ narrow and its major third about 13.69 ¢ wide.',
       'Two nearly equal pitches played together beat at the difference between their frequencies.',
     ],
-    next: { route: 'HarmonographLab', title: 'Harmonograph', why: 'the same interval ratios, drawn as living figures' },
+    next: { route: 'AutotuneLab', title: 'Autotune', why: 'pulling a voice to that grid of notes, counted in cents' },
   },
   'drum-tuning': {
     recap: [
@@ -601,7 +607,7 @@ export const LAB_END_CONTENT: Readonly<Record<string, LabEndContent>> = {
       'The method runs in order: seat the head, finger-tighten, tighten in a star pattern, tap near each lug, adjust, then play from the seat.',
       'Hardware faults often sound like tuning faults, and the ears make the final call, not a number.',
     ],
-    next: { route: 'EarTrainingLab', title: 'Ear Training Lab', why: 'naming the changes you hear, then seeing them measured' },
+    next: { route: 'RoomDesignLab', title: 'Room Design & Monitoring', why: 'the room around your speakers: its modes, reflections and treatment' },
   },
 
   // ══ ADVANCED TRAINING · SOUND VISUALIZATION ══════════════════════════════
@@ -657,7 +663,7 @@ export const LAB_END_CONTENT: Readonly<Record<string, LabEndContent>> = {
       'The same method covers the drum kit, hand drums, concert drums and speaker cabinets, with a safe clearance kept, studio or live.',
       MIKING_STARTS,
     ],
-    next: { route: 'DrumTuningLab', title: 'Drum Tuning Lab', why: 'how the drums you place mics on are tuned, head by head' },
+    next: { route: 'BassLab', title: 'Bass Guitar Physics', why: 'pitch and vibration next: how a string’s length sets its pitch and its harmonics' },
   },
   'miking-percussion': {
     recap: [
@@ -666,7 +672,7 @@ export const LAB_END_CONTENT: Readonly<Record<string, LabEndContent>> = {
       'Some instruments, like the electric pianos, offer a direct signal as well as a mic.',
       MIKING_STARTS,
     ],
-    next: { route: 'CymaticsLab', title: 'Cymatics Lab: Sound Made Visible', why: 'why struck plates and bells ring without a clear pitch' },
+    next: { route: 'BassLab', title: 'Bass Guitar Physics', why: 'pitch and vibration next: how a string’s length sets its pitch and its harmonics' },
   },
   'miking-winds': {
     recap: [
@@ -675,7 +681,7 @@ export const LAB_END_CONTENT: Readonly<Record<string, LabEndContent>> = {
       'Starting points stay clear of the mouth, the hands, the bell, the slide, the keys, the breath and the player’s movement.',
       MIKING_STARTS,
     ],
-    next: { route: 'HarmonicLab', title: 'Harmonics', why: 'what gives each instrument its tone color: its harmonic recipe' },
+    next: { route: 'BassLab', title: 'Bass Guitar Physics', why: 'pitch and vibration next: how a string’s length sets its pitch and its harmonics' },
   },
   'miking-strings': {
     recap: [
@@ -692,7 +698,7 @@ export const LAB_END_CONTENT: Readonly<Record<string, LabEndContent>> = {
       'Support mics are added only for a named need, studio or live.',
       MIKING_STARTS,
     ],
-    next: { route: 'SpeechLab', title: 'Speech & Voice Lab', why: 'how a voice is made, from the lungs to the microphone' },
+    next: { route: 'BassLab', title: 'Bass Guitar Physics', why: 'pitch and vibration next: how a string’s length sets its pitch and its harmonics' },
   },
   'miking-field': {
     recap: [
@@ -702,7 +708,7 @@ export const LAB_END_CONTENT: Readonly<Record<string, LabEndContent>> = {
       'A measurement mic or a meter goes where the question asked needs it, with an honest label for the result.',
       MIKING_STARTS,
     ],
-    next: { route: 'SpeechLab', title: 'Speech & Voice Lab', why: 'how the speech on a set is made, from the lungs to the microphone' },
+    next: { route: 'BassLab', title: 'Bass Guitar Physics', why: 'pitch and vibration next: how a string’s length sets its pitch and its harmonics' },
   },
   'miking-broadcast': {
     recap: [
@@ -711,7 +717,7 @@ export const LAB_END_CONTENT: Readonly<Record<string, LabEndContent>> = {
       'In sport, every position is approved and clear of play, and commentary, action and audience run as separate feeds.',
       MIKING_STARTS,
     ],
-    next: { route: 'SpeechLab', title: 'Speech & Voice Lab', why: 'how speech is made, from the lungs to the microphone' },
+    next: { route: 'BassLab', title: 'Bass Guitar Physics', why: 'pitch and vibration next: how a string’s length sets its pitch and its harmonics' },
   },
 
   // ══ ADVANCED TRAINING · VOICE & SPEECH ═══════════════════════════════════
@@ -723,7 +729,7 @@ export const LAB_END_CONTENT: Readonly<Record<string, LabEndContent>> = {
       'A “P” is a small sound plus a gust of air; a pop filter’s mesh breaks up the gust and lets the sound through.',
       'Distance is the biggest control at the microphone: it sets the direct-to-room balance and costs nothing.',
     ],
-    next: { route: 'SmartProcessorsLab', title: 'Smart Processors Lab', why: 'the de-esser: a processor that acts only while it hears an S' },
+    next: { route: 'MicSelectLab', title: 'Microphone Selection Lab', why: 'choosing the mic for a voice or an instrument before placing it' },
   },
 
   // ══ ADVANCED TRAINING · AUDIO ELECTRONICS ════════════════════════════════
@@ -745,7 +751,7 @@ export const LAB_END_CONTENT: Readonly<Record<string, LabEndContent>> = {
       'Lower impedance draws more current for the same voltage: I = V ÷ R, and P = Vrms² ÷ R.',
       'Every amplifier runs out of voltage or current somewhere, and each limit leaves a different shape on the waveform.',
     ],
-    next: { route: 'SoundSystemsLab', title: 'Sound Systems Lab', why: 'amplifiers, loads and loudspeakers joined into one complete live system' },
+    next: { route: 'SpeakerLab', title: 'Speaker Placement & Coverage', why: 'where the amplified sound goes: aim, height and tilt on a coverage map' },
   },
 
   // ══ ADVANCED TRAINING · EAR TRAINING ═════════════════════════════════════
@@ -757,7 +763,7 @@ export const LAB_END_CONTENT: Readonly<Record<string, LabEndContent>> = {
       'Louder usually wins a comparison even when nothing else changed, so fair comparisons match loudness.',
       'Each fault leaves a mark an analyzer shows: harmonics of hum from AC power, a raised noise floor, a spike or a hole.',
     ],
-    next: { route: 'TuningLab', title: 'Tuning & Temperament Lab', why: 'the ratios behind the intervals you hear' },
+    next: { route: 'SpeechLab', title: 'Speech & Voice Lab', why: 'how a voice is made, from the lungs to the microphone' },
   },
 };
 

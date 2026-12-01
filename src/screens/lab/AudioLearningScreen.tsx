@@ -11,7 +11,7 @@
  * PREVIEW (EarLab enforces the per-lab lock + shared UpgradeSheet); this screen
  * only chooses the path.
  */
-import { ImageBackground, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Image, ImageBackground, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
@@ -57,7 +57,25 @@ const INTRO_MEMBER =
 const FUND_DESC_MEMBER =
   'The bedrock of professional audio: how sound behaves, how we hear it, and how ' +
   'signal moves through a system.';
-const FUND_CERT = 'Required for every Academy certificate';
+// Owner 2026-11-29: "I want the top Audio Fundamentals lab container more
+// highlighted and user aware that that is the required part for all
+// certificates and academy programs". Chosen look: the lab menus' REQUIRED
+// blue (commit 5e6bddf3) — a blue frame on the whole card, a full-width blue
+// band at its top, and a REQUIRED pill by the title. TRUE for everyone (guest
+// or member): every af_* lab is required for every credential, all
+// certificates and all programs (src/data/labRequirements.ts "The product
+// rule"; the Lab Requirements sheet says the same). Not marketing, so no
+// upsell branch. Pinned by test/fundamentalsRequiredHighlight_20261129.
+export const FUND_REQUIRED_HEADLINE = 'Required for every Academy certificate and program';
+export const FUND_REQUIRED_SUB = 'Finish each lab once and it counts toward all of them.';
+// Owner 2026-11-29: "The Advance Training Labs need to look now enticing and
+// desirable" — chosen: the SHOWCASE card. The photo shows through brighter
+// (a clear window at the top), a bold purple frame, and chips naming real
+// subjects inside (each is a Training category in labCatalog.ts; pinned by
+// test/fundamentalsRequiredHighlight_20261129). Guests also read one line
+// that membership opens them; members never see it (no selling to members).
+export const TRAIN_CHIPS = ['Mixing', 'Miking', 'EQ', 'Dynamics', 'Synthesis', 'Live Sound', 'Game Audio', 'Ear Training'] as const;
+export const TRAIN_GUEST_LINE = 'Academy membership opens every one of them.';
 const TRAIN_DESC =
   'Go further: interactive demonstrations, visualizations, hands-on controls, ' +
   'listening exercises, and guided experiments across every audio discipline.';
@@ -116,8 +134,8 @@ export function AudioLearningScreen({ navigation }: Props) {
           key="fundamentals"
           onPress={goFundamentals}
           accessibilityRole="button"
-          accessibilityLabel={`Audio Fundamentals. ${locked ? 'Free to start. ' : ''}Required for every Academy certificate. Explore fundamentals.`}
-          style={({ pressed }) => [styles.card, styles.cardFree, pressed && styles.cardPressed]}
+          accessibilityLabel={`Audio Fundamentals. ${FUND_REQUIRED_HEADLINE}. ${FUND_REQUIRED_SUB} ${locked ? 'Free to start. ' : ''}Explore fundamentals.`}
+          style={({ pressed }) => [styles.card, styles.cardFree, styles.cardRequired, pressed && styles.cardPressed]}
         >
           <ImageBackground
             source={BG_FUNDAMENTALS ?? undefined}
@@ -131,9 +149,20 @@ export function AudioLearningScreen({ navigation }: Props) {
                 style={StyleSheet.absoluteFill}
               />
             ) : null}
+            {/* The REQUIRED band: flush with the card's top and sides. */}
+            <View style={styles.requiredBand}>
+              <View style={styles.requiredBandRow}>
+                <Text style={styles.requiredBandGlyph}>🎓</Text>
+                <Text style={styles.requiredBandTitle}>{FUND_REQUIRED_HEADLINE.toUpperCase()}</Text>
+              </View>
+              <Text style={styles.requiredBandSub}>{FUND_REQUIRED_SUB}</Text>
+            </View>
             <View style={styles.cardHead}>
               <View style={{ gap: 6 }}>
-                <Text style={styles.cardTitle}>Audio Fundamentals</Text>
+                <View style={styles.titleWithPill}>
+                  <Text style={styles.cardTitle}>Audio Fundamentals</Text>
+                  <Text style={styles.requiredPill}>REQUIRED</Text>
+                </View>
                 {locked ? (
                   <View style={[styles.badge, styles.badgeFree]}>
                     <Text style={styles.badgeFreeText}>FREE TO START</Text>
@@ -142,10 +171,6 @@ export function AudioLearningScreen({ navigation }: Props) {
               </View>
             </View>
             <Text style={styles.cardDesc}>{locked ? FUND_DESC : FUND_DESC_MEMBER}</Text>
-            <View style={styles.certNote}>
-              <Text style={styles.certGlyph}>🎓</Text>
-              <Text style={styles.certText}>{FUND_CERT}</Text>
-            </View>
             <View style={[styles.cta, styles.ctaFree]}>
               <Text style={[styles.ctaText, styles.ctaTextFree]}>EXPLORE FUNDAMENTALS</Text>
               <Text style={[styles.ctaChevron, styles.ctaTextFree]}>›</Text>
@@ -160,23 +185,29 @@ export function AudioLearningScreen({ navigation }: Props) {
           accessibilityRole="button"
           accessibilityLabel={
             !locked
-              ? 'Advanced Training Labs. Explore the advanced training labs.'
-              : 'Advanced Training Labs. Requires Academy membership. Preview advanced training labs.'
+              ? `Advanced Training Labs. Includes ${TRAIN_CHIPS.join(', ')}. Explore the advanced training labs.`
+              : `Advanced Training Labs. Includes ${TRAIN_CHIPS.join(', ')}. ${TRAIN_GUEST_LINE} Preview advanced training labs.`
           }
-          style={({ pressed }) => [styles.card, styles.cardMember, pressed && styles.cardPressed]}
+          style={({ pressed }) => [styles.card, styles.cardMember, styles.cardShowcase, pressed && styles.cardPressed]}
         >
           <ImageBackground
-            source={BG_TRAINING ?? undefined}
+            source={undefined}
             style={styles.cardBg}
             imageStyle={styles.cardImg}
           >
+            {/* The art's subject (tube, rack, waveforms) is on its RIGHT half;
+                a centred cover crop showed only the dark left. Pinned to the
+                right edge, 300 pt tall, instead (same on every platform). */}
+            {BG_TRAINING != null ? <Image source={BG_TRAINING} style={styles.trainArt} resizeMode="cover" accessible={false} /> : null}
             {BG_TRAINING != null ? (
               <LinearGradient
-                colors={['rgba(20,15,26,0.78)', 'rgba(20,15,26,0.42)', 'rgba(20,15,26,0.88)']}
-                locations={[0, 0.5, 1]}
+                colors={['rgba(20,15,26,0.12)', 'rgba(20,15,26,0.10)', 'rgba(20,15,26,0.80)', 'rgba(20,15,26,0.94)']}
+                locations={[0, 0.22, 0.5, 1]}
                 style={StyleSheet.absoluteFill}
               />
             ) : null}
+            {/* The photo's clear window: the art is the invitation. */}
+            {BG_TRAINING != null ? <View style={styles.photoWindow} /> : null}
             <View style={styles.cardHead}>
               <View style={{ gap: 6 }}>
                 <Text style={styles.cardTitle}>Advanced Training Labs</Text>
@@ -188,6 +219,12 @@ export function AudioLearningScreen({ navigation }: Props) {
               </View>
             </View>
             <Text style={styles.cardDesc}>{TRAIN_DESC}</Text>
+            <View style={styles.chipRow}>
+              {TRAIN_CHIPS.map((c) => (
+                <Text key={c} style={styles.chip}>{c}</Text>
+              ))}
+            </View>
+            {locked ? <Text style={styles.guestLine}>{TRAIN_GUEST_LINE}</Text> : null}
             {/* Free users PREVIEW → green (they can look); Academy members OPEN → purple (matches the card). */}
             <View style={[styles.cta, !locked ? styles.ctaMember : styles.ctaFree]}>
               <Text style={[styles.ctaText, !locked ? styles.ctaTextMember : styles.ctaTextFree]}>
@@ -244,22 +281,68 @@ const styles = StyleSheet.create({
 
   cardDesc: { fontFamily: fonts.barlowRegular, fontSize: 13.5, lineHeight: 19, color: colors.textSecondary },
 
-  // Certificate requirement — amber (academy/credential gold), set apart from the
-  // free/paid green so it reads as "this matters for your certificate."
-  certNote: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-    alignSelf: 'flex-start',
-    borderRadius: 8,
-    borderWidth: 1,
-    borderColor: 'rgba(255,198,77,.5)',
-    backgroundColor: 'rgba(255,198,77,.12)',
-    paddingHorizontal: 10,
-    paddingVertical: 6,
+  // REQUIRED (owner 2026-11-29): the lab menus' REQUIRED blue (colors.blue,
+  // EarLabScreen requiredPill / tileRequired), a step bolder here because it
+  // marks the whole section, not one tile. No Platform branch: identical on
+  // iOS, Android and web.
+  cardRequired: { borderWidth: 2, borderColor: colors.blue },
+  requiredBand: {
+    marginTop: -16,
+    marginHorizontal: -16,
+    paddingHorizontal: 16,
+    paddingVertical: 10,
+    gap: 3,
+    backgroundColor: 'rgba(47,155,255,.22)',
+    borderBottomWidth: 1,
+    borderBottomColor: colors.blue,
   },
-  certGlyph: { fontSize: 13 },
-  certText: { fontFamily: fonts.oswaldSemiBold, fontSize: 11.5, letterSpacing: 0.8, color: '#ffdd94' },
+  requiredBandRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 8 },
+  requiredBandGlyph: { fontSize: 15, lineHeight: 19 },
+  requiredBandTitle: {
+    flexShrink: 1,
+    fontFamily: fonts.oswaldSemiBold,
+    fontSize: 13.5,
+    lineHeight: 19,
+    letterSpacing: 0.9,
+    color: '#ffffff',
+  },
+  requiredBandSub: { fontFamily: fonts.barlowRegular, fontSize: 13, lineHeight: 18, color: colors.textSecondary, paddingLeft: 23 },
+  titleWithPill: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 8 },
+  // UP NEXT's shape, as on the lab menus.
+  requiredPill: {
+    fontFamily: fonts.oswaldSemiBold,
+    fontSize: 10.5,
+    letterSpacing: 1.2,
+    color: colors.blue,
+    borderWidth: 1,
+    borderColor: colors.blue,
+    borderRadius: 4,
+    overflow: 'hidden',
+    paddingHorizontal: 6,
+    paddingVertical: 1,
+  },
+
+  // SHOWCASE (owner 2026-11-29): a bold purple frame (a border, not a shadow,
+  // so iOS, Android and web match), a clear photo window, subject chips.
+  cardShowcase: { borderWidth: 2, borderColor: '#b45bff' },
+  photoWindow: { height: 84 },
+  // 300 pt tall, right-anchored: the tube AND the rack sit in the photo window.
+  trainArt: { position: 'absolute', top: 0, right: 0, height: 300, aspectRatio: 1290 / 726 },
+  chipRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
+  chip: {
+    fontFamily: fonts.oswaldSemiBold,
+    fontSize: 11.5,
+    letterSpacing: 0.6,
+    color: '#e6ccff',
+    borderWidth: 1,
+    borderColor: 'rgba(180,91,255,.6)',
+    backgroundColor: 'rgba(180,91,255,.18)',
+    borderRadius: 999,
+    overflow: 'hidden',
+    paddingHorizontal: 10,
+    paddingVertical: 3,
+  },
+  guestLine: { fontFamily: fonts.barlowRegular, fontSize: 13, lineHeight: 18, color: '#c98bff' },
 
   cta: {
     flexDirection: 'row',
