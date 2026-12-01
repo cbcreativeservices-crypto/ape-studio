@@ -321,7 +321,9 @@ function labPreviewFromHash(hash: string): { name: string; component: ComponentT
   return {
     name,
     component: withLabTermPopup(component),
-    initialParams: id ? { id } : undefined,
+    // The Labs menu takes its menu as `section` (`#labpreview/EarLab/fundamentals`
+    // or `/training`, 2026-11-29 Learning Path check); every other lab takes `{ id }`.
+    initialParams: id ? (name === 'EarLab' ? { section: id } : { id }) : undefined,
     screens: Object.entries(LAB_PREVIEW_SCREENS)
       .filter(([n]) => n !== name)
       .map(([n, c]) => ({ name: n, component: withLabTermPopup(c) })),

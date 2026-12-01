@@ -163,7 +163,8 @@ export function StudyAreaExplore({
         return;
       }
       guardEnroll(() => {
-        addBundle(kind, c.name, c.topics);
+        // The slug rides along (required-labs highlight, HOLD 4, 2026-11-29).
+        addBundle(kind, c.name, c.topics, c.slug || undefined);
         addTopicsUnloaded(c.topics); // new topics only (bug hunt 2026-09-29)
         addTopics([...COREQ_TOPIC_GS]);
       }, c.topics);

@@ -64,6 +64,7 @@ import {
   moveBundle,
   removeBundle,
   setBundleLoaded,
+  setBundleSlugs,
   useBundles,
   useBundlesHydrated,
   useBundlesReadState,
@@ -493,11 +494,11 @@ export const EnrollmentView = memo(function EnrollmentView({
     pruneInvalidGs(new Set(topicIndex.keys()));
   }, [topicIndex]);
   const PROGRAM_PATHS = useMemo(
-    () => v3Programs.map((p) => ({ name: p.name, requiredTopics: p.topicsGs })),
+    () => v3Programs.map((p) => ({ name: p.name, slug: p.slug, requiredTopics: p.topicsGs })),
     [v3Programs],
   );
   const SPECIALIZED_CERTIFICATES = useMemo(
-    () => v3Certs.map((c) => ({ name: c.name, specializationTopics: c.topicsGs })),
+    () => v3Certs.map((c) => ({ name: c.name, slug: c.slug, specializationTopics: c.topicsGs })),
     [v3Certs],
   );
   const [openSubject, setOpenSubject] = useState<number | null>(enrollUi.openSubject);
@@ -990,17 +991,19 @@ export const EnrollmentView = memo(function EnrollmentView({
   // ADD (free users build a list)" above. Every ADD ALL goes through the one
   // shared gate: a non-member's tap changes nothing and the members-only popup
   // says why. REMOVE ALL is never gated.
-  const addWholeCert = (name: string, topics: number[]) =>
+  // The credential's slug is saved with it (required-labs highlight, HOLD 4,
+  // 2026-11-29), so the lab menus can read its requirements offline.
+  const addWholeCert = (name: string, topics: number[], slug?: string) =>
     guardEnroll(() => {
-      addBundle('cert', name, topics);
+      addBundle('cert', name, topics, slug || undefined);
       // NEW topics only, not loaded onto the Dashboard until LOAD; a shared topic
       // already loaded for another credential keeps its state (bug hunt 2026-09-29).
       addTopicsUnloaded(topics);
       addTopics([...COREQ_TOPIC_GS]);
     }, topics);
-  const addWholeProgram = (name: string, topics: number[]) =>
+  const addWholeProgram = (name: string, topics: number[], slug?: string) =>
     guardEnroll(() => {
-      addBundle('program', name, topics);
+      addBundle('program', name, topics, slug || undefined);
       addTopicsUnloaded(topics);
       addTopics([...COREQ_TOPIC_GS]);
     }, topics);
@@ -1437,6 +1440,27 @@ export const EnrollmentView = memo(function EnrollmentView({
     for (const pgm of v3Programs) if (pgm.slug) m.set(pgm.name, pgm.slug);
     return m;
   }, [v3Certs, v3Programs]);
+
+  /**
+   * SLUG BACKFILL (required-labs highlight, HOLD 4, 2026-11-29). A bundle
+   * saved before the slug was stored has none, and the lab menus then say
+   * "Couldn't check which labs your enrollments require" for it. Once this
+   * screen's catalog has loaded AND the stored bundles have been read, each
+   * certificate / program without a slug gets the one its name matches —
+   * by kind, so a certificate and a program sharing a name cannot swap. A
+   * name the catalog does not know keeps no slug (never a guess). The store
+   * writes nothing when nothing changes, queues behind its read, and never
+   * writes over an unreadable copy.
+   */
+  useEffect(() => {
+    if (browseState !== 'ready' || bundlesReadState !== 'read') return;
+    if (!bundles.some((b) => b.kind !== 'subject' && !b.slug)) return;
+    const certSlug = new Map<string, string>();
+    const progSlug = new Map<string, string>();
+    for (const c of v3Certs) if (c.slug) certSlug.set(c.name, c.slug);
+    for (const pgm of v3Programs) if (pgm.slug) progSlug.set(pgm.name, pgm.slug);
+    setBundleSlugs((kind, name) => (kind === 'cert' ? certSlug.get(name) : kind === 'program' ? progSlug.get(name) : undefined));
+  }, [browseState, bundlesReadState, bundles, v3Certs, v3Programs]);
 
   /**
    * Member labs required across EVERY credential this learner holds or is
@@ -2657,7 +2681,7 @@ export const EnrollmentView = memo(function EnrollmentView({
                           {c.name}
                         </Text>
                       </Pressable>
-                      <Pressable style={[styles.addAllBtn, added && styles.removeAllBtn]} onPress={() => bulkOnce(() => (added ? removeWhole('cert', c.name, c.specializationTopics) : addWholeCert(c.name, c.specializationTopics)))} accessibilityRole="button" accessibilityLabel={added ? `Remove all ${c.name}` : `Add whole ${c.name}`}>
+                      <Pressable style={[styles.addAllBtn, added && styles.removeAllBtn]} onPress={() => bulkOnce(() => (added ? removeWhole('cert', c.name, c.specializationTopics) : addWholeCert(c.name, c.specializationTopics, c.slug)))} accessibilityRole="button" accessibilityLabel={added ? `Remove all ${c.name}` : `Add whole ${c.name}`}>
                         <Text style={[styles.addAllText, added && styles.removeAllText]}>{added ? 'REMOVE ALL' : addAllLabel}</Text>
                       </Pressable>
                     </View>
@@ -2683,7 +2707,7 @@ export const EnrollmentView = memo(function EnrollmentView({
                             {p.name}
                           </Text>
                         </Pressable>
-                        <Pressable style={[styles.addAllBtn, added && styles.removeAllBtn]} onPress={() => bulkOnce(() => (added ? removeWhole('program', p.name, p.requiredTopics) : addWholeProgram(p.name, p.requiredTopics)))} accessibilityRole="button" accessibilityLabel={added ? `Remove all ${p.name}` : `Add whole ${p.name}`}>
+                        <Pressable style={[styles.addAllBtn, added && styles.removeAllBtn]} onPress={() => bulkOnce(() => (added ? removeWhole('program', p.name, p.requiredTopics) : addWholeProgram(p.name, p.requiredTopics, p.slug)))} accessibilityRole="button" accessibilityLabel={added ? `Remove all ${p.name}` : `Add whole ${p.name}`}>
                           <Text style={[styles.addAllText, added && styles.removeAllText]}>{added ? 'REMOVE ALL' : addAllLabel}</Text>
                         </Pressable>
                       </View>

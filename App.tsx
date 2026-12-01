@@ -296,6 +296,19 @@ function App() {
     });
   }, []);
 
+  // Credential slugs for enrollments saved before they were stored (owner
+  // 2026-11-29, OTA list H1: "Yes, add the fix"): filled once per session, off
+  // the render path, so the lab menus' REQUIRED tags work without the learner
+  // opening Enrollments first. Required here, not imported: keeps the catalog
+  // code out of the app-start graph (perf start trim budget).
+  useEffect(() => {
+    const task = runSoon(() => {
+      // eslint-disable-next-line @typescript-eslint/no-var-requires
+      void (require('./src/features/enrollment/bundleSlugBackfill') as typeof import('./src/features/enrollment/bundleSlugBackfill')).backfillBundleSlugs();
+    }, { idleTimeoutMs: 5000 });
+    return () => task.cancel();
+  }, []);
+
   // Community unread counts + this phone's alert registration (owner
   // 2026-10-04): read on launch, on every return to the foreground, and every
   // two minutes while the app is in front. Each read is newest-wins and fenced

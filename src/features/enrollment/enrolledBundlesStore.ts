@@ -19,7 +19,12 @@ import { useSyncExternalStore } from 'react';
 import { createLocalStore } from '../storage/localStore';
 
 export type BundleKind = 'cert' | 'program' | 'subject';
-export type EnrolledBundle = { key: string; kind: BundleKind; name: string; topics: number[]; loaded: boolean };
+/** `slug` (2026-11-29, required-labs highlight HOLD 4): the credential's
+ *  catalog slug, saved at enrolment so the lab menus can read its lab
+ *  requirements (labRequirementsFor) offline. OPTIONAL: bundles saved before it
+ *  carry none until the Enrollments screen backfills them (setBundleSlugs);
+ *  a subject never has one (it requires no labs). */
+export type EnrolledBundle = { key: string; kind: BundleKind; name: string; topics: number[]; loaded: boolean; slug?: string };
 
 const KEY = 'ape:enrolledBundles';
 
@@ -40,6 +45,8 @@ const store = createLocalStore<EnrolledBundle[]>({
         name: b.name as string,
         topics: b.topics as number[],
         loaded: !!b.loaded,
+        // Old saved bundles have no slug and still load; a bad one is dropped.
+        ...(typeof b.slug === 'string' && b.slug ? { slug: b.slug as string } : {}),
       }));
   },
 });
@@ -47,15 +54,51 @@ const store = createLocalStore<EnrolledBundle[]>({
 export function getBundles(): EnrolledBundle[] {
   return store.get();
 }
+/** Wait for the stored enrollments to be read. False when the copy on the
+ *  device could not be read (nothing may then be written over it). Used by
+ *  the slug backfill (bundleSlugBackfill), which must not judge "nothing to
+ *  fill" from the empty placeholder before the read lands. */
+export async function readBundles(): Promise<EnrolledBundle[] | null> {
+  await store.hydrate();
+  return store.isHydrated() ? store.get() : null;
+}
 export function isBundleEnrolled(key: string): boolean {
   return store.get().some((b) => b.key === key);
 }
 
 /** Add a cert/program bundle. NOT loaded by default (user request 2026-07-22:
  *  topics only join the Dashboard when the user explicitly taps LOAD). */
-export function addBundle(kind: BundleKind, name: string, topics: number[]): void {
+export function addBundle(kind: BundleKind, name: string, topics: number[], slug?: string): void {
   const key = bundleKey(kind, name);
-  void store.mutate((list) => (list.some((b) => b.key === key) ? list : [...list, { key, kind, name, topics, loaded: false }]));
+  const entry: EnrolledBundle = { key, kind, name, topics, loaded: false, ...(slug ? { slug } : {}) };
+  void store.mutate((list) => (list.some((b) => b.key === key) ? list : [...list, entry]));
+}
+
+/**
+ * BACKFILL (HOLD 4): give each saved certificate / program that has no slug
+ * the one `slugFor(kind, name)` finds — the Enrollments screen calls this once
+ * its catalog has loaded. A bundle that already has a slug, a subject, or a
+ * name the catalog does not know is left as it is. Nothing is written when
+ * nothing would change (decided from get() first, then mutated with that
+ * intent — the mutation itself re-checks against the hydrated list). The
+ * shared store keeps its rules: queued until read, never written over an
+ * unreadable copy.
+ */
+export function setBundleSlugs(slugFor: (kind: BundleKind, name: string) => string | undefined): void {
+  const fill = (list: EnrolledBundle[]): EnrolledBundle[] => {
+    let changed = false;
+    const next = list.map((b) => {
+      if (b.slug || b.kind === 'subject') return b;
+      const slug = slugFor(b.kind, b.name);
+      if (!slug) return b;
+      changed = true;
+      return { ...b, slug };
+    });
+    return changed ? next : list;
+  };
+  const now = store.get();
+  if (fill(now) === now) return;
+  void store.mutate(fill);
 }
 
 export function removeBundle(key: string): void {
