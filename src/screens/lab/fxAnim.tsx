@@ -635,6 +635,13 @@ const EQ_COMP_FREQS = [150, 1000, 6000];
 /** The wave box's true time span, ms (the whole panel width). */
 const EQ_WINDOW_MS = 8;
 const TRAVEL_PX_PER_RAD = 13;
+/** Lane wave height, as a share of the lane's half-height: IN (and 0 dB on
+ *  OUT) sits at EQ_LANE_REF; every EQ_LANE_DB_SPAN dB of gain adds one whole
+ *  half-height, so +12 dB → 0.9, −12 dB → 0.1; clamped to the lane. */
+const EQ_LANE_REF = 0.5;
+const EQ_LANE_DB_SPAN = 30;
+const EQ_LANE_MIN = 0.03;
+const EQ_LANE_MAX = 0.95;
 /** The curve strip's height (glass units) and the gap above it; the wave box
  *  gets the rest of FLOW_H, so the hero keeps its glass size. */
 const EQ_STRIP_H = 44;
@@ -645,11 +652,8 @@ function EqFlow({ w, h, active, label, bands }: { w: number; h: number; active: 
   const hw = h - EQ_STRIP_H - EQ_STRIP_GAP; // the wave box
   const stageX = w * STAGE_FRAC;
   const phase = usePhaseClock(active, 0.5);
-  // Linear gains at the component frequencies — the EXACT fxViz curve math.
-  const gains = useMemo(
-    () => EQ_COMP_FREQS.map((f) => Math.min(Math.pow(10, eqResponseDb(bands, f) / 20), 4)),
-    [bands],
-  );
+  // The gain (dB) the band gives each tone — the EXACT fxViz curve math.
+  const gainsDb = useMemo(() => EQ_COMP_FREQS.map((f) => eqResponseDb(bands, f)), [bands]);
   // THE RESPONSE CURVE (owner hold #27, 2026-10-14: it must be on the display)
   // in its own strip: 20 Hz → 20 kHz across, 0 dB on the strip's zero line,
   // from eqResponseDb on the SAME band the DSP runs. The three dots are the
@@ -688,58 +692,81 @@ function EqFlow({ w, h, active, label, bands }: { w: number; h: number; active: 
     }
     return { line, area, dots, ticks, mark };
   }, [bands, w, sh]);
-  const g0 = useGlide(gains[0]);
-  const g1 = useGlide(gains[1]);
-  const g2 = useGlide(gains[2]);
+  const g0 = useGlide(gainsDb[0]);
+  const g1 = useGlide(gainsDb[1]);
+  const g2 = useGlide(gainsDb[2]);
   // True proportion: k = 2π · f · window / w (cycles per glass unit).
   const k0 = (PI2 * EQ_COMP_FREQS[0] * EQ_WINDOW_MS) / 1000 / w;
   const k1 = (PI2 * EQ_COMP_FREQS[1] * EQ_WINDOW_MS) / 1000 / w;
   const k2 = (PI2 * EQ_COMP_FREQS[2] * EQ_WINDOW_MS) / 1000 / w;
+  // THREE LANES, one per tone (owner 2026-11-30): "it has 2 center zero
+  // crossing lines … the wave form does not look real". Summed into one wave,
+  // the 6 kHz tone became a solid band riding on the 150 Hz one. Now each tone
+  // has its own lane and its own steady center line — 150 Hz on top, 1 kHz in
+  // the middle, 6 kHz at the bottom — still in true time proportion. IN draws
+  // each at the same height; on OUT a tone the band turns up gets taller and
+  // a tone it turns down gets shorter. Height follows the gain in dB
+  // (EQ_LANE_DB_SPAN), so ±12 dB both stay readable inside a lane.
+  const lanes = useMemo(() => {
+    const top = 5;
+    const laneH = (hw - 10) / 3;
+    return [0, 1, 2].map((i) => ({ y: top + laneH * (i + 0.5), half: laneH / 2 - 1 }));
+  }, [hw]);
+  const laneLines = useMemo(() => {
+    const p = Skia.Path.Make();
+    for (const l of lanes) {
+      p.moveTo(4, l.y);
+      p.lineTo(w - 4, l.y);
+    }
+    return p;
+  }, [lanes, w]);
 
   const inPath = useDerivedValue(() => {
     const s = phase.value * TRAVEL_PX_PER_RAD;
     const p = Skia.Path.Make();
     const x0 = 6;
     const x1 = stageX - 10;
-    const A = hw * 0.32;
     const N = Math.ceil((x1 - x0) / 0.8); // ≥ 8 points per 6 kHz cycle
-    for (let i = 0; i <= N; i++) {
-      const x = x0 + ((x1 - x0) * i) / N;
-      const y = hw / 2 - (A / 3) * (Math.sin(k0 * (x - s)) + Math.sin(k1 * (x - s)) + Math.sin(k2 * (x - s)));
-      if (i === 0) p.moveTo(x, y);
-      else p.lineTo(x, y);
+    const ks = [k0, k1, k2];
+    for (let li = 0; li < 3; li++) {
+      const A = lanes[li].half * EQ_LANE_REF;
+      for (let i = 0; i <= N; i++) {
+        const x = x0 + ((x1 - x0) * i) / N;
+        const y = lanes[li].y - A * Math.sin(ks[li] * (x - s));
+        if (i === 0) p.moveTo(x, y);
+        else p.lineTo(x, y);
+      }
     }
     return p;
-  }, [phase, stageX, w, hw]);
+  }, [phase, stageX, w, lanes]);
 
   const outPath = useDerivedValue(() => {
     const s = phase.value * TRAVEL_PX_PER_RAD;
-    const a0 = g0.value;
-    const a1 = g1.value;
-    const a2 = g2.value;
-    // Preserve the RELATIVE re-weighting (the lesson) while staying in-panel.
-    const norm = 1 / Math.max(1, (a0 + a1 + a2) / 3);
+    const dbs = [g0.value, g1.value, g2.value];
+    const ks = [k0, k1, k2];
     const p = Skia.Path.Make();
     const x0 = stageX + 10;
     const x1 = w - 6;
-    const A = hw * 0.32;
     const N = Math.ceil((x1 - x0) / 0.8);
-    for (let i = 0; i <= N; i++) {
-      const x = x0 + ((x1 - x0) * i) / N;
-      const y =
-        hw / 2 -
-        ((A * norm) / 3) * (a0 * Math.sin(k0 * (x - s)) + a1 * Math.sin(k1 * (x - s)) + a2 * Math.sin(k2 * (x - s)));
-      if (i === 0) p.moveTo(x, y);
-      else p.lineTo(x, y);
+    for (let li = 0; li < 3; li++) {
+      const frac = Math.min(EQ_LANE_MAX, Math.max(EQ_LANE_MIN, EQ_LANE_REF + dbs[li] / EQ_LANE_DB_SPAN));
+      const A = lanes[li].half * frac;
+      for (let i = 0; i <= N; i++) {
+        const x = x0 + ((x1 - x0) * i) / N;
+        const y = lanes[li].y - A * Math.sin(ks[li] * (x - s));
+        if (i === 0) p.moveTo(x, y);
+        else p.lineTo(x, y);
+      }
     }
     return p;
-  }, [phase, g0, g1, g2, stageX, w, hw]);
+  }, [phase, g0, g1, g2, stageX, w, lanes]);
 
   return (
     <View>
-      <FlowScene w={w} h={hw} label={label}>
+      <FlowScene w={w} h={hw} label={label} zeroY={null}>
+        <Path path={laneLines} color={ZERO} style="stroke" strokeWidth={1} />
         <Path path={inPath} color={DIM} style="stroke" strokeWidth={1.1} opacity={0.85} />
-        <FlowGlow path={outPath} gradH={hw} width={1.6} />
+        <FlowGlow path={outPath} width={1.4} />
       </FlowScene>
       <View style={{ width: w * ts, height: sh * ts, marginTop: EQ_STRIP_GAP * ts }}>
         <Canvas style={{ position: 'absolute', width: w * ts, height: sh * ts }}>
@@ -758,7 +785,7 @@ function EqFlow({ w, h, active, label, bands }: { w: number; h: number; active: 
           {`EQ CURVE · ${EQ_CURVE_F_MIN} Hz → ${EQ_CURVE_F_MAX / 1000} kHz`}
         </Text>
         <Text style={[flowStyles.note, flowStyles.noteChip, { fontSize: 10 * ts, right: 6 * ts, bottom: 2 * ts, paddingHorizontal: 3 * ts, borderRadius: 3 * ts }]}>
-          {'● = the wave’s 150 Hz · 1k · 6k tones'}
+          {'● = the lanes’ tones: 150 Hz · 1k · 6k, top to bottom'}
         </Text>
       </View>
     </View>

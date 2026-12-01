@@ -512,7 +512,7 @@ describe('7. rule 13: every setting an instruction quotes is drawn on the page, 
     }
   });
   it('the SOURCE card says what is true here: the display is a model, the same test wave whatever plays (fxAnim EqFlow ignores the source)', () => {
-    assert.match(walk.tour.find((c) => c.id === 'src')!.line, /The display keeps drawing its own three-tone test wave/);
+    assert.match(walk.tour.find((c) => c.id === 'src')!.line, /The display keeps drawing its own three test tones/);
     assert.match(EQ, /anim: \(v\) => \(\{ kind: 'eq', bands: \[eqBandOf\(v\)\] \}\),/);
   });
 });
@@ -905,10 +905,10 @@ describe('13. the opening card calms (rule 2)', () => {
     assert.equal(learn, 'How an equalizer turns one part of a sound up or down, and how wide that change is.');
     assert.equal(next, 'You’ll try it yourself and see each change as it happens.');
   });
-  it('the display card says what the drawing shows, true at every setting: a model test wave, tones turned up get taller and tones turned down get shorter on the OUT side (age-13 words, owner 2026-11-30)', () => {
+  it('the display card says what the drawing shows, true at every setting: three model test tones, one per lane (owner 2026-11-30: one summed wave did not look real), tones turned up get taller and tones turned down get shorter on the OUT side (age-13 words, owner 2026-11-30)', () => {
     const display = walk.tour.find((c) => c.id === 'display')!;
-    assert.match(display.line, /a test wave of three tones enters at IN, passes the green EQ \(EQUALIZER\) stage and leaves at OUT/);
-    assert.match(display.line, /A tone turned up \(a boost\) gets taller at OUT\. A tone turned down \(a cut\) gets shorter\./);
+    assert.match(display.line, /three test tones enter at IN, one per lane\. They pass the green EQ \(EQUALIZER\) stage to OUT/);
+    assert.match(display.line, /A tone turned up \(a boost\) gets taller\. One turned down \(a cut\) gets shorter\./);
     // Rule 34: everyday words first, the term in brackets after; never "lifts" or a bare "cuts".
     assert.doesNotMatch(display.line, /\blifts?\b|\bcuts\b/);
     // RATCHET (rule 34): "lift" never comes back anywhere the student reads.

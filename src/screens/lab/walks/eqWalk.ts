@@ -24,7 +24,7 @@
  *   +6 dB, Q 1.4, PINK NOISE.
  *
  * THE DISPLAY (fxAnim.tsx EqFlow): unlike the time-based labs, the drawing is a
- * MODEL that ignores SOURCE — a three-tone test wave (150 Hz · 1 kHz · 6 kHz)
+ * MODEL that ignores SOURCE — three test tones, one lane each (150 Hz · 1 kHz · 6 kHz)
  * goes IN, through the green EQ stage (STAGE_FRAC 0.42), and comes OUT
  * re-weighted by the band's gain at each tone. FLOW_H = 118 is split: the wave
  * box (118 − 44 − 3 = 71 pt) on top, then the EQ CURVE strip (EQ_STRIP_H 44)
@@ -122,7 +122,7 @@ export const EQ_WALK: Walk | undefined = {
   tour: [
     ...tourWith({
       display: {
-        line: 'The display: a test wave of three tones enters at IN, passes the green EQ (EQUALIZER) stage and leaves at OUT. A tone turned up (a boost) gets taller at OUT. A tone turned down (a cut) gets shorter.',
+        line: 'The display: three test tones enter at IN, one per lane. They pass the green EQ (EQUALIZER) stage to OUT. A tone turned up (a boost) gets taller. One turned down (a cut) gets shorter.',
         introduces: ['display'],
         // A model: the same test wave whatever SOURCE plays, and the line is
         // true at every setting (at 0 dB nothing is turned up or down).
@@ -186,7 +186,7 @@ export const EQ_WALK: Walk | undefined = {
       'src',
       'key:src',
       'SOURCE',
-      'Tap SOURCE. A row of settings opens. Pick PINK NOISE, SINE 440 Hz or WHITE NOISE. That is what you hear. The display keeps drawing its own three-tone test wave.',
+      'Tap SOURCE. A row of settings opens. Pick PINK NOISE, SINE 440 Hz or WHITE NOISE. That is what you hear. The display keeps drawing its own three test tones.',
       ['glass:in'],
       ['key:src'],
       [],
