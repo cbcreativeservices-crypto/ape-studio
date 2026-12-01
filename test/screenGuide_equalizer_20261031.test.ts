@@ -114,7 +114,7 @@ describe('2. stepped: every section fits its no-scroll budget', () => {
 describe('3. each guide quotes its screen’s real names', () => {
   const NAMES: Record<string, [string, string][]> = {
     explore: [
-      ...['TYPE', 'FREQ', 'GAIN', 'Q', 'PEAK (BELL)', 'LOW SHELF', 'HIGH SHELF', 'HIGH-PASS', 'LOW-PASS', '0.7 WIDE', '1.4', '8 NARROW'].map((n): [string, string] => [n, EQ_CFG]),
+      ...['TYPE', 'FREQ', 'GAIN', 'Q', 'PEAK (BELL)', 'LOW SHELF', 'HIGH SHELF', 'HIGH-PASS', 'LOW-PASS', 'WIDE', 'NARROW'].map((n): [string, string] => [n, EQ_CFG]),
       ['PINK NOISE', SHARED],
       ['WHITE NOISE', SHARED],
       ['SINE ', SHARED],
@@ -127,7 +127,9 @@ describe('3. each guide quotes its screen’s real names', () => {
       // Rule 33 (owner 2026-11-30): no arrows in sentences; the guide says IN and OUT.
       ['IN', ANIM],
       ['OUT', ANIM],
-      ['EQ CURVE', ANIM],
+      // Owner 2026-12-01 (rule 35): the line graph is the FREQUENCY GRAPH; its dot the center frequency.
+      ['FREQUENCY GRAPH', ANIM],
+      ['center frequency', ANIM],
       ['NO CHANGE', ANIM],
     ],
     learn: [
@@ -175,23 +177,29 @@ describe('3. each guide quotes its screen’s real names', () => {
     assert.match(EQ_CFG, /anim: \(v\) => \(\{ kind: 'eq', bands: \[eqBandOf\(v\)\] \}\)/);
     assert.ok(GUIDES.explore.seeing[0].includes('not the SOURCE you hear'));
   });
-  it('explore: the dock — FREQ fader 100 Hz–8 kHz; GAIN −12…+12; Q 0.7…8; three sources; the display toggles play', () => {
+  it('explore: the dock — FREQ, GAIN and Q sliders (100 Hz–8 kHz; −12…+12 dB; Q 0.7 WIDE…8.0 NARROW); three sources; the display toggles play', () => {
     assert.match(EQ_CFG, /min: 100, max: 8000, log: true/);
-    assert.match(EQ_CFG, /\[-12, -6, 0, 6, 12\]\.map/);
-    assert.match(EQ_CFG, /\{ label: '4', value: 4 \}/);
+    // Owner 2026-12-01: GAIN and Q got their own sliders (their chips are not drawn).
+    assert.match(EQ_CFG, /fader: \{\s*min: -12, max: 12,/);
+    assert.match(EQ_CFG, /fader: \{\s*min: 0\.7, max: 8, log: true,/);
+    assert.match(EQ_CFG, /format: \(v\) => `Q \$\{v\.toFixed\(1\)\} \$\{eqQWord\(v\)\}`/);
     assert.match(EQ_CFG, /sources: \[SRC_PINK, srcSine\(440\), SRC_WHITE\]/);
     assert.match(FX, /onToggle=\{fxReady \? \(\) => \(running \? stop\(\) : void start\(\)\) : undefined\}/);
     const t = textOf(GUIDES.explore);
-    for (const s of ['100 Hz to 8 kHz', '−12, −6, 0, +6 or +12 dB', '0.7 WIDE, 1.4, 4 or 8 NARROW', 'PINK NOISE, SINE 440 Hz or WHITE NOISE', 'two CHECK YOURSELF cards']) assert.ok(t.includes(s), s);
+    for (const s of ['100 Hz to 8 kHz', 'Tap GAIN or Q to put its slider above the keys', 'GAIN runs from −12 dB to +12 dB', 'Q runs from Q 0.7 WIDE to Q 8.0 NARROW', 'PINK NOISE, SINE 440 Hz or WHITE NOISE', 'two CHECK YOURSELF cards']) assert.ok(t.includes(s), s);
+    // No row of settings for GAIN or Q any more; rule 35's words (tone only as the test tone).
+    assert.doesNotMatch(t, /Tap GAIN for|Q for 0\.7 WIDE, 1\.4|EQ CURVE|\blifts?\b/);
+    for (const m of t.matchAll(/\b(\w+\s+)?tones?\b/gi)) assert.match(m[0], /^test tone$/i, m[0]);
     assert.equal((EQ_CFG.match(/question: '/g) ?? []).length, 2);
   });
   it('learn: the lesson’s Frequency, Gain and Q ranges are the rack’s (100 Hz–8 kHz, −12…+12, 0.7…8), and the guide says so', () => {
     // the current lesson or the Part A rewrite (another worker loads it): same ranges, either wording
-    assert.match(EQ_LESSON, /range: ['"](0\.7 wide … 8 narrow|0\.7 WIDE · 1\.4 · 4 · 8 NARROW)['"]/);
-    assert.match(EQ_LESSON, /range: ['"](−12 … \+12 dB|−12 · −6 · 0 · \+6 · \+12 dB)['"]/);
+    // Sliders since 2026-12-01: the lesson gives the slider ranges.
+    assert.match(EQ_LESSON, /range: ['"]0\.7 WIDE to 8\.0 NARROW, a slider['"]/);
+    assert.match(EQ_LESSON, /range: ['"]−12 dB to \+12 dB, a slider in 0\.5 dB steps['"]/);
     assert.match(EQ_LESSON, /range: ['"]100 Hz – 8 kHz here \(EQs reach (~|about )20 Hz – 20 kHz\)['"]/);
     assert.match(EQ_LESSON, /Filter slope = 6\/12\/18\/24 dB per octave \(1\/2\/3\/4-pole\)|give 6, 12, 18 or 24 dB per octave/);
-    assert.ok(GUIDES.learn.changes.join(' ').includes('FREQ 100 Hz to 8 kHz here (EQs reach about 20 Hz to 20 kHz), GAIN −12 to +12 dB, Q 0.7 WIDE to 8 NARROW'));
+    assert.ok(GUIDES.learn.changes.join(' ').includes('FREQ 100 Hz to 8 kHz here (EQs reach about 20 Hz to 20 kHz), GAIN −12 to +12 dB, Q 0.7 WIDE to 8.0 NARROW'));
   });
   it('check: five questions, four answers each, and the topics the guide lists', () => {
     const ids = [...EQ_QS.matchAll(/id: '([\w-]+)'/g)].map((m) => m[1]);

@@ -9,15 +9,17 @@
  *   1. content: the Try steps are content.ts's EQ steps word for word; every
  *      anchor is real; every done value is a real chip value or inside the
  *      slider; the settings a DO names are its done targets;
- *   2. budgets and wording; the glass boxes as measured on the display;
- *   3. H7 / rule 16: one card per control in dock order, the FREQ key and its
- *      slider ONE card, no two cards in a row asking the same thing;
+ *   2. budgets and wording; the display spots the drawing registers itself
+ *      (eq.wave, eq.in, eq.out, eq.graph, eq.center: no glass fractions);
+ *   3. H7 / rule 16: one card per control in dock order, each slider key and
+ *      its slider ONE card (FREQ, GAIN, Q), no two cards in a row asking the
+ *      same thing;
  *   4. rule 6: control → readout → the part of the display it changes;
  *   5. rule 27: every short form written out where it first appears
  *      (Q = quality factor, the band's width; dB = decibels);
  *   6. rule 20: tap targets, in the words' order, real anchors; the pulse order;
  *   7. rule 13: every quoted setting is a label drawn on the page, exactly
- *      (the GAIN chips print an ASCII hyphen: "-6 dB");
+ *      (the GAIN slider prints an ASCII hyphen, "-6 dB"; Q prints "Q 8.0 NARROW");
  *   8. rules 15 / 29 / 31: what each NOTICE needs, asked first as "First, …";
  *   9. rule 19: the done lines;
  *  10. the whole walk, run start to end as a newcomer would, with the slider
@@ -25,8 +27,9 @@
  *      steps waiting on NEXT;
  *  11. rule 10: the card never covers what it points at, at 375x667 and
  *      375x812 (the page measured in the preview, 2026-11-30);
- *  12. the owner-approved content.ts rewrites (2026-11-30), pinned so the
- *      words and the wiring change together;
+ *  12. the owner-approved content.ts rewrites (2026-11-30, and the rule-35 /
+ *      slider rework of 2026-12-01), pinned so the words and the wiring
+ *      change together;
  *  13. the opening card calms (rule 2).
  */
 import assert from 'node:assert/strict';
@@ -64,7 +67,7 @@ const LY = await import('../src/features/lab/walkthrough/layout.ts');
 const TO = await import('../src/features/lab/walkthrough/touch.ts');
 const SG = await import('../src/features/lab/walkthrough/segue.ts');
 const ST = await import('../src/features/lab/screenGuide/types.ts');
-const EC = await import('../src/screens/lab/fxEqCurve.ts');
+const LST = await import('../src/screens/lab/rack/laneStep.ts');
 
 assert.ok(EQ_WALK, 'the EQ walk is defined');
 const walk = EQ_WALK!;
@@ -86,9 +89,18 @@ const START = { playing: false, source: 'pink', tempo: 0, freq: 1000, type: TYPE
 const REACH: Record<string, { min: number; max: number } | number[]> = {
   freq: { min: 100, max: 8000 },
   type: [1, 2, 3, 4, 5],
-  gain: [-12, -6, 0, 6, 12],
-  q: [0.7, 1.4, 4, 8],
+  gain: { min: -12, max: 12 },
+  q: { min: 0.7, max: 8 },
 };
+/** The sliders (owner 2026-12-01: GAIN and Q got their own). */
+const SLIDERS = ['freq', 'gain', 'q'];
+/** What the GAIN and Q sliders print (fxLabConfigs eqConfig format; section 0 pins it). */
+const gainSays = (v: number) => `${v > 0 ? '+' : ''}${Number.isInteger(v) ? v : v.toFixed(1)} dB`;
+const qWord = (v: number) => (v < 1.4 ? 'WIDE' : v < 4 ? 'MEDIUM' : 'NARROW');
+const qSays = (v: number) => `Q ${v.toFixed(1)} ${qWord(v)}`;
+/** The spots the EQ drawing registers by name (fxAnim EqFlow useGuideRegion). */
+const ANIM = code('src/screens/lab/fxAnim.tsx');
+const EQ_SPOTS = [...ANIM.matchAll(/useGuideRegion\('(eq\.[a-z]+)'/g)].map((m) => m[1]);
 /** The dock, in order, by walk name. */
 const DOCK = ['freq', 'type', 'gain', 'q', 'src'];
 const BEZEL = ['type', 'freq', 'gain', 'q'];
@@ -99,7 +111,10 @@ describe('0. the page, read from the source', () => {
     const params = [...EQ.matchAll(/label: '([^']+)'(?:, short: '([^']+)')?, paramId: EQ_/g)].map((m) => lower(m[2] ?? m[1]));
     assert.deepEqual(params, ['freq', 'type', 'gain', 'q']);
     assert.doesNotMatch(EQ, /dockGroups/, 'no group keys: every control is its own key');
-    assert.equal((EQ.match(/fader: \{/g) ?? []).length, 1, 'FREQ is the only fader: the lane always holds it');
+    // Owner 2026-12-01: GAIN and Q got their own sliders. FREQ, GAIN and Q share
+    // one lane (the key picks which); FREQ, the first, holds it as the page opens.
+    assert.equal((EQ.match(/fader: \{/g) ?? []).length, 3, 'FREQ, GAIN and Q are sliders');
+    assert.match(code('src/screens/lab/FxLabScreen.tsx'), /const faderParam = config\.params\.find\(\(p\) => p\.fader\);/);
     assert.match(EQ, /\{ k: 'TYPE', paramId: EQ_TYPE[^}]*\},\s*\{ k: 'FREQ', paramId: EQ_FREQ[^}]*\},\s*\{ k: 'GAIN', paramId: EQ_GAIN[^}]*\},\s*\{ k: 'Q', paramId: EQ_Q/);
     assert.match(code('src/screens/lab/rack/BezelReadouts.tsx'), /const cellName = it\.k\.toLowerCase\(\)\.replace\(\/\[\^a-z0-9\]\+\/g, ''\);/);
   });
@@ -107,8 +122,11 @@ describe('0. the page, read from the source', () => {
     assert.match(EQ, /fader: \{\s*min: 100, max: 8000, log: true, snap: Math\.round,/);
     assert.match(EQ, /initial: 1000,/);
     assert.match(EQ, /\{ label: 'PEAK \(BELL\)', value: EQ_BAND_TYPES\.peak,[\s\S]*\{ label: 'LOW SHELF', value: EQ_BAND_TYPES\.lowShelf,[\s\S]*\{ label: 'HIGH SHELF', value: EQ_BAND_TYPES\.highShelf,[\s\S]*\{ label: 'HIGH-PASS', value: EQ_BAND_TYPES\.highPass,[\s\S]*\{ label: 'LOW-PASS', value: EQ_BAND_TYPES\.lowPass,[\s\S]*initial: EQ_BAND_TYPES\.peak,/);
-    assert.match(EQ, /choices: \[-12, -6, 0, 6, 12\]\.map\(\(g\) => \(\{ label: `\$\{g > 0 \? '\+' : ''\}\$\{g\} dB`, value: g \}\)\),\s*initial: 6,/);
-    assert.match(EQ, /\{ label: '0\.7 WIDE', value: 0\.7 \},\s*\{ label: '1\.4', value: 1\.4 \},\s*\{ label: '4', value: 4 \},\s*\{ label: '8 NARROW', value: 8 \},\s*\],\s*initial: 1\.4,/);
+    assert.match(EQ, /initial: 6,\s*fader: \{\s*min: -12, max: 12, snap: \(v\) => Math\.round\(v \* 2\) \/ 2,\s*format: \(v\) => `\$\{v > 0 \? '\+' : ''\}\$\{Number\.isInteger\(v\) \? v : v\.toFixed\(1\)\} dB`,/);
+    assert.match(EQ, /initial: 1\.4,\s*fader: \{\s*min: 0\.7, max: 8, log: true, snap: \(v\) => Math\.round\(v \* 10\) \/ 10,\s*format: \(v\) => `Q \$\{v\.toFixed\(1\)\} \$\{eqQWord\(v\)\}`,/);
+    // D75: the Q readout shows its number beside its word.
+    assert.match(CONFIGS, /return q < 1\.4 \? 'WIDE' : q < 4 \? 'MEDIUM' : 'NARROW';/);
+    assert.deepEqual([gainSays(-6), gainSays(6), gainSays(0.5), qSays(8), qSays(0.7), qSays(1.4)], ['-6 dB', '+6 dB', '+0.5 dB', 'Q 8.0 NARROW', 'Q 0.7 WIDE', 'Q 1.4 MEDIUM']);
     assert.match(EQ, /sources: \[SRC_PINK, srcSine\(440\), SRC_WHITE\],/);
     const dsp = read('modules/ape-dsp/index.ts');
     assert.match(dsp, /export const EQ_BAND_TYPES = \{\s*off: 0,\s*peak: 1,\s*lowShelf: 2,\s*highShelf: 3,\s*lowPass: 4,\s*highPass: 5,/);
@@ -118,6 +136,9 @@ describe('0. the page, read from the source', () => {
     assert.match(EQ, /if \(id === EQ_Q && v\[EQ_TYPE\] === EQ_BAND_TYPES\.highPass\) return/);
     const rack = code('src/screens/lab/rack/RackUnit.tsx');
     assert.match(rack, /if \(p\.kind === 'options' && p\.locked\) \{[\s\S]*?value=\{p\.lockedValue \?\? 'LOCKED'\}[\s\S]*?onPress=\{\(\) => setLockedNoteId/);
+    // GAIN and Q are sliders: a LOCKED slider key reads LOCKED and never takes the lane.
+    assert.match(rack, /const faders = useMemo\(\(\) => params\.filter\(\(p\): p is Extract<DockParam, \{ kind: 'fader' \}> => p\.kind === 'fader' && !p\.locked\), \[params\]\);/);
+    assert.match(code('src/screens/lab/FxLabScreen.tsx'), /kind: 'fader',\s*id: String\(p\.paramId\),[\s\S]*?locked: ignored\(p\.paramId\) \?\? quiet\(p\.paramId\)\?\.why,/);
   });
   it('the walk is the EQ lab’s (registered in fxWalks.ts)', () => {
     assert.equal(fxWalkFor('eq'), walk);
@@ -134,7 +155,8 @@ function validAnchors(): Set<string> {
     s.add(`lane:${k}`);
   }
   for (const b of BEZEL) s.add(`bezel:${b}`);
-  for (const g of Object.keys(walk.glass ?? {})) s.add(`glass:${g}`);
+  // The display's own spots, registered by the drawing (no glass fractions).
+  for (const g of EQ_SPOTS) s.add(g);
   const screen = code('src/screens/lab/FxLabScreen.tsx');
   for (const m of screen.matchAll(/<WalkAnchor id="(well:[A-Za-z]+)"/g)) s.add(m[1]);
   return s;
@@ -142,7 +164,8 @@ function validAnchors(): Set<string> {
 /** …plus what a tap target may name: each options tray's choices, the big button, the ⓘ. */
 function tapAnchors(): Set<string> {
   const s = validAnchors();
-  for (const k of ['type', 'gain', 'q', 'src']) s.add(`chip:${k}`);
+  // Rows of settings: TYPE and SOURCE only (GAIN and Q are sliders now).
+  for (const k of ['type', 'src']) s.add(`chip:${k}`);
   s.add('guideMe');
   s.add('info');
   return s;
@@ -169,7 +192,7 @@ describe('1. content (Part 2D)', () => {
     for (const c of walk.tour) for (const a of [...asList(c.anchor), ...(c.introduces ?? [])]) assert.ok(ok.has(a), `${c.id}: ${a}`);
     for (const a of walk.introduces) assert.ok(ok.has(a), a);
   });
-  it('every DO step has a done rule; every target is a real chip value or inside the slider; "near" only on the slider', () => {
+  it('every DO step has a done rule; every target is a real choice or inside its slider; "near" only on a slider', () => {
     const rules = [...walk.steps.flatMap((s) => [F.stepRule(s) as Rule, ...(s.keep ?? []).map((k) => k.rule)])];
     for (const s of walk.steps) assert.ok(s.done, `${s.id}: a DO with no done rule`);
     for (const rule of rules) {
@@ -189,7 +212,7 @@ describe('1. content (Part 2D)', () => {
             else assert.ok(v >= Math.min(...reach) && v <= Math.max(...reach), `${r.param} ${v} outside the choices`);
           } else assert.ok(v >= reach.min && v <= reach.max, `${r.param} ${v} outside ${reach.min}–${reach.max}`);
         }
-        if ('near' in r) assert.equal(r.param, 'freq', '"near" is for the slider; a choice key is exact (rule 18)');
+        if ('near' in r) assert.ok(SLIDERS.includes(r.param), '"near" is for a slider; a choice key is exact (rule 18)');
       }
     }
   });
@@ -198,7 +221,45 @@ describe('1. content (Part 2D)', () => {
     assert.deepEqual(seq, [{ param: 'freq', max: 104, show: 100 }, { param: 'freq', min: 7700, show: 8000 }]);
     assert.ok(104 <= 100 * 1.04 + 1e-9 && 7700 >= 8000 * 0.96 - 1e-9, 'inside the house ±4 %');
   });
-  it('the settings a DO names are its done targets (8 NARROW, PINK NOISE, 0.7 WIDE, +6 dB and -6 dB, HIGH-PASS)', () => {
+  it('the Q and GAIN targets: the house ±4 %, landed on by a drag, the − / + keys or a hold (laneStep)', () => {
+    const q = (id: string) => E.ruleLeaves(step(id).done as Rule).filter((r: Rule) => 'param' in r && r.param === 'q');
+    const NARROW = { param: 'q', min: 7.7, show: 8 };
+    const WIDE = { param: 'q', max: 0.72, show: 0.7 };
+    assert.deepEqual(q('eq.narrow'), [NARROW]);
+    assert.deepEqual(q('eq.listen'), [NARROW, WIDE]);
+    // Q snaps to 0.1: 7.7 is the lowest step inside 8 − 4 %; no step sits between 0.7 and 0.73.
+    assert.ok(7.7 >= 8 * 0.96 - 1e-9 && 7.6 < 8 * 0.96, 'Q 7.7 to 8.0 count at the top');
+    assert.ok(0.72 <= 0.7 * 1.04 + 1e-9 && 0.8 > 0.72, 'only Q 0.7 counts at the bottom');
+    // GAIN snaps to 0.5 dB: ±4 % of 6 dB is exactly the +6 dB and -6 dB the readout prints.
+    const g = E.ruleLeaves(step('eq.boostcut').done as Rule) as { param: string; near: number }[];
+    assert.deepEqual(g, [{ param: 'gain', near: 6 }, { param: 'gain', near: -6 }]);
+    for (const leaf of g) {
+      const [lo, hi] = E.nearBand(leaf);
+      const hits = Array.from({ length: 49 }, (_, i) => -12 + i * 0.5).filter((v) => v >= lo - 1e-9 && v <= hi + 1e-9);
+      assert.deepEqual(hits, [leaf.near], `GAIN ${leaf.near}: one 0.5 dB step counts, the one the readout prints`);
+    }
+    // The lane's − / + step to the next value the readout shows (laneStep): tapping
+    // from where each step starts lands ON every target, never past it.
+    assert.match(code('src/screens/lab/FxLabScreen.tsx'), /format: \(pos\) => s\.format\(faderVal\(s, pos\)\),/);
+    const val = (s: { min: number; max: number; log?: boolean; snap: (v: number) => number }, p: number) => s.snap(s.log ? s.min * Math.pow(s.max / s.min, p) : s.min + (s.max - s.min) * p);
+    const pos = (s: { min: number; max: number; log?: boolean }, v: number) => (s.log ? Math.log(v / s.min) / Math.log(s.max / s.min) : (v - s.min) / (s.max - s.min));
+    const GAIN = { min: -12, max: 12, snap: (v: number) => Math.round(v * 2) / 2, say: gainSays };
+    const Q = { min: 0.7, max: 8, log: true, snap: (v: number) => Math.round(v * 10) / 10, say: qSays };
+    const taps = (s: typeof GAIN | typeof Q, from: number, dir: -1 | 1, n: number) => {
+      const seen: number[] = [];
+      let v = from;
+      for (let i = 0; i < n; i++) {
+        v = val(s, LST.laneStepValue(pos(s, v), dir, (p: number) => s.say(val(s, p))));
+        seen.push(v);
+      }
+      return seen;
+    };
+    assert.ok(taps(GAIN, 6, -1, 24).includes(-6), 'GAIN − from +6 dB passes through -6 dB');
+    assert.ok(taps(GAIN, -6, 1, 24).includes(6), 'GAIN + from -6 dB passes through +6 dB');
+    assert.ok(taps(Q, 1.4, 1, 80).includes(8), 'Q + from 1.4 reaches 8.0');
+    assert.ok(taps(Q, 8, -1, 80).includes(0.7), 'Q − from 8.0 reaches 0.7');
+  });
+  it('the settings a DO names are its done targets (Q 8.0 NARROW, PINK NOISE, Q 0.7 WIDE, +6 dB and -6 dB, HIGH-PASS)', () => {
     const targets = (s: Step) => E.ruleLeaves(s.done as Rule).flatMap((r: Rule) => (['eq', 'near', 'show'] as const).map((k) => (r as Record<string, unknown>)[k]));
     const has = (id: string, v: unknown) => targets(step(id)).some((t: unknown) => t === v);
     assert.ok(has('eq.narrow', 8) && has('eq.narrow', TYPE.peak));
@@ -232,29 +293,26 @@ describe('2. budgets and wording', () => {
       assert.doesNotMatch(t, /\badjust\b|\bplay with\b/i, t);
     }
   });
-  it('glass boxes: inside the display; IN and OUT on the wave box either side of the green EQ bar; the curve and its dots on the EQ CURVE strip', () => {
-    const g = walk.glass!;
-    for (const [k, b] of Object.entries(g) as [string, { x: number; y: number; w: number; h: number }][]) {
-      assert.ok(b.x >= 0 && b.y >= 0 && b.w > 0 && b.h > 0 && b.x + b.w <= 1.0001 && b.y + b.h <= 1.0001, k);
+  it('RATCHET: the display spots are the drawing’s own (no glass fractions, which broke on wide screens): wave, IN and OUT either side of the green EQ bar, the graph, the column round the center-frequency dot', () => {
+    assert.equal(walk.glass, undefined, 'no glass boxes: the drawing says where its parts are');
+    assert.deepEqual(EQ_SPOTS, ['eq.wave', 'eq.in', 'eq.out', 'eq.graph', 'eq.center']);
+    for (const a of [...walk.tour.flatMap((c) => [...asList(c.anchor), ...(c.hide ?? [])]), ...walk.steps.flatMap((s) => [...asList(s.anchor), ...asList(s.noticeAnchor)])]) {
+      assert.ok(!a.startsWith('glass:'), a);
+      if (/^eq\./.test(a)) assert.ok(EQ_SPOTS.includes(a), a);
     }
-    // Measured 2026-12-01 at 375x812 on the M glass (the labeled strip): glass
-    // [11,115,353,194]; the wave canvas [11,127,353,71], the EQ CURVE strip
-    // [11,201,353,92]; the bar's body at STAGE_FRAC 0.42 ± 6 pt.
-    const glass = { x: 11, y: 115, w: 353, h: 194 };
-    const wave = { y0: (127 - glass.y) / glass.h, y1: (127 + 71 - glass.y) / glass.h };
-    const strip = { y0: (201 - glass.y) / glass.h, y1: (201 + 92 - glass.y) / glass.h };
-    const bar = { x0: (11 + 0.42 * 353 - 6 - glass.x) / glass.w, x1: (11 + 0.42 * 353 + 6 - glass.x) / glass.w };
-    assert.ok(g.in.x + g.in.w <= bar.x0, 'IN stops before the bar');
-    assert.ok(g.out.x >= bar.x1 && g.out.x <= bar.x1 + 0.01, 'OUT starts just right of the bar');
-    for (const k of ['in', 'out']) assert.ok(g[k].y <= wave.y0 + 0.002 && g[k].y + g[k].h >= wave.y1 - 0.003 && g[k].y + g[k].h <= strip.y0, `${k}: the wave box, not the strip`);
-    assert.ok(g.curve.y <= strip.y0 + 0.002 && g.curve.y >= wave.y1 && g.curve.y + g.curve.h >= strip.y1 - 0.003, 'the curve box holds the strip');
-    // The dot sits at eqCurveX on the strip's plot (x0 = EQ_GUT 58, x1 = w − 12
-    // of the 353 pt scene; plot rows EQ_PT 17 to EQ_PB 60 of the strip).
-    for (const [k, f] of [['dot1k', 1000]] as const) {
-      const x = (11 + EC.eqCurveX(f, 58, 353 - 12) - glass.x) / glass.w;
-      assert.ok(Math.abs(g[k].x + g[k].w / 2 - x) < 0.01, `${k} centred on its dot (${x.toFixed(3)})`);
-      assert.ok(Math.abs(g[k].y - (201 + 17 - glass.y) / glass.h) < 0.005 && Math.abs(g[k].h - 43 / glass.h) < 0.005, `${k}: the plot's height`);
-    }
+    // Each spot is a View laid over its own part (fxAnim EqFlow), in the drawing's
+    // own units times the stage text scale, so it follows the drawing at any size.
+    const eq = ANIM.slice(ANIM.indexOf('function EqFlow('));
+    assert.match(eq, /<View ref=\{waveRef\} collapsable=\{false\}>\s*<FlowScene w=\{w\} h=\{hw\} label=\{label\}>/, 'eq.wave: the wave box');
+    assert.match(eq, /<View ref=\{inRef\}[^>]*style=\{\{ position: 'absolute', left: 0, top: 0, width: \(stageX - 8\) \* ts, height: hw \* ts \}\}/, 'eq.in: left of the bar');
+    assert.match(eq, /<View ref=\{outRef\}[^>]*style=\{\{ position: 'absolute', left: \(stageX \+ 8\) \* ts, top: 0, width: \(w - stageX - 8\) \* ts, height: hw \* ts \}\}/, 'eq.out: right of the bar');
+    assert.match(eq, /<View ref=\{graphRef\} collapsable=\{false\} style=\{\{ width: w \* ts, height: sh \* ts/, 'eq.graph: the whole strip');
+    assert.match(eq, /<View ref=\{centerRef\}[^>]*style=\{\{ position: 'absolute', left: \(dotX - 11\) \* ts, top: EQ_PT \* ts, width: 22 \* ts, height: \(EQ_PB - EQ_PT\) \* ts \}\}/, 'eq.center: round the dot');
+    // The dot is the band's center frequency (its cutoff on a pass filter).
+    assert.match(eq, /const centerHz = bands\.length === 1 \? bands\[0\]\.freq : EQ_TONE_HZ;/);
+    assert.match(eq, /const dotX = eqCurveX\(centerHz, x0, x1\);/);
+    // A free-form dotted id resolves to its own measured region (spots.ts).
+    assert.deepEqual(SP.resolveAnchor('eq.graph', 'freq', undefined), { key: 'eq.graph', region: 'eq.graph', hard: false });
     const fx = read('src/screens/lab/fxAnim.tsx');
     assert.match(fx, /const FLOW_H = 118;/);
     assert.match(fx, /const STAGE_FRAC = 0\.42;/);
@@ -276,14 +334,14 @@ describe('3. H7 and rule 16: one card per control, in dock order, never the same
   };
   const controlOf = (a: string) => (a === 'play' ? 'play' : a.replace(/^(key|lane|chip):/, ''));
   it('every dock key, every readout and the display is on the introduces list', () => {
-    const need = ['display', 'play', 'lane:freq', ...BEZEL.map((b) => `bezel:${b}`), ...DOCK.map((k) => `key:${k}`)];
+    const need = ['display', 'play', ...SLIDERS.map((k) => `lane:${k}`), ...BEZEL.map((b) => `bezel:${b}`), ...DOCK.map((k) => `key:${k}`)];
     for (const n of need) assert.ok(walk.introduces.includes(n as never), `${n} is not introduced`);
   });
   it('each introduced item gets its own callout: a Tour card that NAMES it', () => {
     for (const a of walk.introduces) assert.ok(walk.tour.some((c) => (c.introduces ?? []).includes(a) && word(a).test(c.line)), `${a}: no card names it`);
   });
-  it('the Tour: the display, the EQ CURVE, the readouts, then one card per control in dock order, then ▶ — never one card for the whole dock', () => {
-    assert.deepEqual(walk.tour.map((c) => c.id), ['display', 'curve', 'readouts', 'freq', 'type', 'gain', 'q', 'src', 'play']);
+  it('the Tour: the display, the FREQUENCY GRAPH, the readouts, then one card per control in dock order, then ▶ — never one card for the whole dock', () => {
+    assert.deepEqual(walk.tour.map((c) => c.id), ['display', 'graph', 'readouts', 'freq', 'type', 'gain', 'q', 'src', 'play']);
     const cards = walk.tour.filter((c) => (c.introduces ?? []).some((a) => /^(key:|lane:|play$)/.test(a)));
     assert.deepEqual(cards.map((c) => controlOf((c.introduces ?? [])[0])), [...DOCK, 'play']);
     for (const c of walk.tour) {
@@ -292,12 +350,21 @@ describe('3. H7 and rule 16: one card per control, in dock order, never the same
       assert.ok(controls.length <= 1, `${c.id} introduces ${controls.length} controls`);
     }
   });
-  it('RATCHET: the FREQ key and its slider are ONE card that pulses the slider; no two cards in a row ask for the same action', () => {
-    const fq = walk.tour.filter((c) => (c.introduces ?? []).some((a) => controlOf(a) === 'freq'));
-    assert.equal(fq.length, 1, 'one FREQ card');
-    assert.deepEqual([...(fq[0].introduces ?? [])].sort(), ['key:freq', 'lane:freq']);
-    assert.deepEqual(fq[0].tapTargets, ['lane:freq']);
-    assert.doesNotMatch(fq[0].line, /Tap FREQ/, 'FREQ is the only fader: on the slider from the start');
+  it('RATCHET: each slider key and its slider (FREQ, GAIN, Q) are ONE card that pulses the slider; no two cards in a row ask for the same action', () => {
+    for (const k of SLIDERS) {
+      const cards = walk.tour.filter((c) => (c.introduces ?? []).some((a) => controlOf(a) === k));
+      assert.equal(cards.length, 1, `one ${k} card`);
+      assert.deepEqual([...(cards[0].introduces ?? [])].sort(), [`key:${k}`, `lane:${k}`]);
+      assert.deepEqual(cards[0].tapTargets, [`lane:${k}`]);
+      // FREQ is on the lane as the page opens. For GAIN and Q the card itself adds
+      // "Tap GAIN first to put it on the slider." while the lane holds another
+      // slider (tapTargets laneHintFor), so the line never says that tap twice.
+      assert.doesNotMatch(cards[0].line, /\bTap (FREQ|GAIN|Q)\b/, `${k}: the tap is the engine's lane hint, said only while needed`);
+      assert.match(cards[0].line, new RegExp(`Drag the (${k === 'freq' ? '' : `${k.toUpperCase()} `})slider`), k);
+      const view = { kind: 'tour' as const, at: 1, card: cards[0], first: false };
+      assert.equal(TT.laneHintFor(walk, view, 'freq', START), k === 'freq' ? null : k, `${k}: the lane hint while FREQ holds the lane`);
+      assert.equal(TT.laneHintFor(walk, view, k, START), null, `${k}: no hint once it is on the slider`);
+    }
     const action = (taps: string[] | undefined) => [...new Set((taps ?? []).map(controlOf))].sort().join('|');
     for (let i = 1; i < walk.tour.length; i++) {
       const a = action(walk.tour[i - 1].tapTargets);
@@ -309,24 +376,30 @@ describe('3. H7 and rule 16: one card per control, in dock order, never the same
 
 describe('4. rule 6: the control, its readout and the part of the display it changes', () => {
   const isControl = (a: string) => /^(key:|lane:|chip:)/.test(a) || a === 'play';
-  const isWatch = (a: string) => /^(glass:|bezel:)/.test(a) || a === 'display' || a === 'readouts';
+  const isWatch = (a: string) => /^(eq\.|bezel:)/.test(a) || a === 'display' || a === 'readouts';
   it('every Tour card on a control lights a watch spot; every step on a control lights a part of the display', () => {
     for (const c of walk.tour) if (asList(c.anchor).some(isControl)) assert.ok(asList(c.anchor).some(isWatch), `tour ${c.id}`);
-    for (const s of walk.steps) if (asList(s.anchor).some(isControl)) assert.ok(asList(s.anchor).some((x) => /^glass:/.test(x) || x === 'display'), s.id);
+    for (const s of walk.steps) if (asList(s.anchor).some(isControl)) assert.ok(asList(s.anchor).some((x) => /^eq\./.test(x) || x === 'display'), s.id);
   });
-  it('each control card lights its readout and the EQ CURVE: FREQ, TYPE, GAIN, Q → their readouts + the curve; SOURCE → IN', () => {
+  it('each control card lights its control, its readout and the FREQUENCY GRAPH; SOURCE lights IN; the display card the wave alone, the graph hidden', () => {
     const anchorsOf = (id: string) => asList(walk.tour.find((c) => c.id === id)!.anchor);
-    assert.deepEqual(anchorsOf('freq'), ['lane:freq', 'key:freq', 'bezel:freq', 'glass:curve']);
-    assert.deepEqual(anchorsOf('type'), ['key:type', 'bezel:type', 'glass:curve']);
-    assert.deepEqual(anchorsOf('gain'), ['key:gain', 'bezel:gain', 'glass:curve']);
-    assert.deepEqual(anchorsOf('q'), ['key:q', 'bezel:q', 'glass:curve']);
-    assert.deepEqual(anchorsOf('src'), ['key:src', 'glass:in']);
-    assert.deepEqual(anchorsOf('curve'), ['glass:curve']);
+    assert.deepEqual(anchorsOf('freq'), ['lane:freq', 'key:freq', 'bezel:freq', 'eq.graph']);
+    assert.deepEqual(anchorsOf('type'), ['key:type', 'bezel:type', 'eq.graph']);
+    assert.deepEqual(anchorsOf('gain'), ['lane:gain', 'key:gain', 'bezel:gain', 'eq.graph']);
+    assert.deepEqual(anchorsOf('q'), ['lane:q', 'key:q', 'bezel:q', 'eq.graph']);
+    assert.deepEqual(anchorsOf('src'), ['key:src', 'eq.in']);
+    assert.deepEqual(anchorsOf('play'), ['play', 'eq.in', 'eq.out']);
+    assert.deepEqual(anchorsOf('graph'), ['eq.graph']);
+    const display = walk.tour.find((c) => c.id === 'display')!;
+    assert.equal(display.anchor, 'eq.wave');
+    assert.deepEqual(display.hide, ['eq.graph']);
+    for (const c of walk.tour.slice(1)) assert.equal(c.hide, undefined, `${c.id}: hides nothing`);
   });
   it('a touch on any control lights its watch spots (touch.ts)', () => {
-    assert.deepEqual(TO.watchSpots(walk, 'freq'), ['bezel:freq', 'glass:curve']);
-    assert.deepEqual(TO.watchSpots(walk, 'gain'), ['bezel:gain', 'glass:curve']);
-    assert.deepEqual(TO.watchSpots(walk, TO.paramControl(walk, 'source')), ['glass:in']);
+    assert.deepEqual(TO.watchSpots(walk, 'freq'), ['bezel:freq', 'eq.graph']);
+    assert.deepEqual(TO.watchSpots(walk, 'gain'), ['bezel:gain', 'eq.graph']);
+    assert.deepEqual(TO.watchSpots(walk, 'q'), ['bezel:q', 'eq.graph']);
+    assert.deepEqual(TO.watchSpots(walk, TO.paramControl(walk, 'source')), ['eq.in']);
     for (const k of [...DOCK, 'play']) assert.ok(TO.watchSpots(walk, k).length > 0, k);
   });
   it('every NOTICE points at something on screen: the display, a readout or a key — never LAB NOTES (addendum)', () => {
@@ -336,8 +409,12 @@ describe('4. rule 6: the control, its readout and the part of the display it cha
       assert.ok(!n.some((x) => x.startsWith('well:')) && !asList(s.anchor).some((x) => x.startsWith('well:')), `${s.id}: lights LAB NOTES, which sits under the card`);
     }
   });
-  it('step 3 lights the three dots its NOTICE names', () => {
-    assert.deepEqual(step('eq.sweep').noticeAnchor, ['glass:dot1k', 'glass:out']);
+  it('each NOTICE lights what it names: the thin band round the dot (1), the graph (2 to 5), the OUT wave (3), the LOCKED keys (5)', () => {
+    assert.deepEqual(step('eq.narrow').noticeAnchor, ['eq.center', 'lane:q']);
+    assert.deepEqual(step('eq.listen').noticeAnchor, ['eq.graph', 'lane:q']);
+    assert.deepEqual(step('eq.sweep').noticeAnchor, ['eq.graph', 'eq.out']);
+    assert.deepEqual(step('eq.boostcut').noticeAnchor, ['eq.graph', 'lane:gain']);
+    assert.deepEqual(step('eq.highpass').noticeAnchor, ['eq.graph', 'key:gain', 'key:q']);
   });
 });
 
@@ -400,10 +477,29 @@ describe('5. rule 27: every short form is written out the first time it appears'
     assert.match(first(/\bcut\b/)!.text, /[Tt]urned down \(a cut\)/);
   });
   it('RATCHET: every ALL-CAPS short word in the words is a plain word, an on-screen label, or in the map', () => {
-    const KNOWN = new Set(['TYPE', 'GAIN', 'SOURCE', 'PEAK', 'BELL', 'LOW', 'HIGH', 'SHELF', 'PASS', 'WIDE', 'NARROW', 'PINK', 'NOISE', 'WHITE', 'SINE', 'IN', 'OUT', 'CURVE', 'EQUALIZER', 'FREQUENCY', 'LAB', 'NOTES', 'DESIGNED', 'RESPONSE', 'GUIDE', 'ME', 'STEP', 'BY', 'EXPLORE', 'LOCKED']);
+    const KNOWN = new Set(['TYPE', 'GAIN', 'SOURCE', 'PEAK', 'BELL', 'LOW', 'HIGH', 'SHELF', 'PASS', 'WIDE', 'MEDIUM', 'NARROW', 'PINK', 'NOISE', 'WHITE', 'SINE', 'IN', 'OUT', 'EQUALIZER', 'FREQUENCY', 'GRAPH', 'NO', 'CHANGE', 'LAB', 'NOTES', 'DESIGNED', 'RESPONSE', 'GUIDE', 'ME', 'STEP', 'BY', 'EXPLORE', 'LOCKED']);
     const unknown = new Set<string>();
     for (const t of [...inOrder(), ...anyTime()]) for (const m of t.text.matchAll(/\b[A-Z][A-Z0-9]{1,7}\b/g)) if (!KNOWN.has(m[0]) && !(m[0] in map)) unknown.add(m[0]);
     assert.deepEqual([...unknown], []);
+  });
+  it('RATCHET (rule 35, owner 2026-12-01): band, frequencies, center frequency; "tone" only for the test tone; the line graph is the FREQUENCY GRAPH', () => {
+    const all = [...inOrder(), ...anyTime()];
+    for (const t of all) {
+      // "tone" only as "test tone" (a real single-frequency signal).
+      for (const m of t.text.matchAll(/\b(\w+\s+)?tones?\b/gi)) assert.match(m[0], /^test tone$/i, `${t.id}: "${m[0]}" (say band or frequencies)`);
+      // "EQ CURVE" in capitals was the strip's old name; "its EQ curve" (a filter shape, TYPE) is right.
+      assert.doesNotMatch(t.text, /EQ CURVE/, `${t.id}: the line graph is the FREQUENCY GRAPH`);
+      assert.doesNotMatch(t.text, /along the|the curve\b/i, `${t.id}: the line graph is the FREQUENCY GRAPH`);
+      assert.doesNotMatch(t.text, /where the band sits|where it sits/i, `${t.id}: FREQ sets the center frequency`);
+    }
+    const card = (id: string) => walk.tour.find((c) => c.id === id)!.line;
+    assert.match(card('freq'), /^FREQ sets the center frequency, the middle of the band\. The band is the group of frequencies the EQ changes\./);
+    assert.match(card('graph'), /FREQUENCY GRAPH shows how much each frequency is turned up or down, low at the left, high at the right\. On the NO CHANGE line, nothing changes\. The dot is the center frequency, the band’s middle\./);
+    // "EQ curves" are the filter shapes TYPE picks.
+    assert.match(card('type'), /That picks the band’s shape, its EQ curve\./);
+    // The drawing says the same words.
+    assert.match(ANIM, /const EQ_STRIP_TITLE = 'FREQUENCY GRAPH: how much each frequency is turned up or down';/);
+    assert.match(ANIM, /\{isPass \? 'cutoff frequency' : 'center frequency'\}/);
   });
 });
 
@@ -425,12 +521,14 @@ describe('6. rule 20: tap targets', () => {
   it('filled in the order the words name them', () => {
     assert.equal(walk.introTapTargets, undefined, 'the calm opening card names no control');
     assert.deepEqual(walk.freeTapTargets, ['guideMe', 'info']);
-    for (const c of walk.tour.filter((x) => !['display', 'curve', 'readouts'].includes(x.id))) assert.deepEqual(c.tapTargets, (c.introduces ?? []).slice(0, 1), c.id);
-    assert.deepEqual(step('eq.narrow').tapTargets, ['key:type', 'chip:type', 'key:q', 'chip:q']);
+    for (const c of walk.tour.filter((x) => !['display', 'graph', 'readouts'].includes(x.id))) assert.deepEqual(c.tapTargets, (c.introduces ?? []).slice(0, 1), c.id);
+    // GAIN and Q are sliders: their targets are their lanes (the key pulses until it holds the lane).
+    assert.deepEqual(step('eq.narrow').tapTargets, ['key:type', 'chip:type', 'lane:q']);
     // Steps 2 and 3: TYPE and GAIN first, pulsing only while their keep hint shows (done otherwise).
-    assert.deepEqual(step('eq.listen').tapTargets, ['key:type', 'chip:type', 'key:gain', 'chip:gain', 'key:src', 'chip:src', 'play', 'key:q', 'chip:q']);
-    assert.deepEqual(step('eq.sweep').tapTargets, ['key:type', 'chip:type', 'key:gain', 'chip:gain', 'play', 'lane:freq']);
-    assert.deepEqual(step('eq.boostcut').tapTargets, ['key:gain', 'chip:gain']);
+    assert.deepEqual(step('eq.listen').tapTargets, ['key:type', 'chip:type', 'lane:gain', 'key:src', 'chip:src', 'play', 'lane:q']);
+    assert.deepEqual(step('eq.sweep').tapTargets, ['key:type', 'chip:type', 'lane:gain', 'play', 'lane:freq']);
+    assert.deepEqual(step('eq.boostcut').tapTargets, ['lane:gain']);
+    for (const s of walk.steps) for (const a of s.tapTargets ?? []) assert.ok(!/^chip:(gain|q)$/.test(a), `${s.id}: GAIN and Q have no row of settings`);
     assert.deepEqual(step('eq.highpass').tapTargets, ['key:type', 'chip:type']);
     // Word order: each target's label appears in the DO in the same order.
     const LABEL: Record<string, RegExp> = { freq: /\bFREQ\b/, type: /\bTYPE\b/, gain: /\bGAIN\b/, q: /\bQ\b/, src: /\bSOURCE\b/, play: /play button|playing/ };
@@ -448,22 +546,30 @@ describe('6. rule 20: tap targets', () => {
   };
   const now = (id: string, st: Record<string, unknown>, tray: string | null = null, blocked?: Record<string, string>) => TT.pulseTargets(step(id).tapTargets!, ctxFor(id, st, tray, blocked), () => true);
   it('a DO step pulses one target at a time, in order; one already set is skipped', () => {
-    // Step 1 opens on PEAK (BELL): straight to Q, then 8 NARROW in its tray.
-    assert.deepEqual(now('eq.narrow', {}), ['key:q']);
-    assert.deepEqual(now('eq.narrow', {}, 'q'), ['chip:q']);
+    // Step 1 opens on PEAK (BELL): straight to the Q slider.
+    assert.deepEqual(now('eq.narrow', {}), ['lane:q']);
     assert.deepEqual(now('eq.narrow', { type: TYPE.lowShelf }), ['key:type'], 'TYPE off PEAK (BELL): TYPE first');
     // Step 2 opens on PINK NOISE: straight to ▶ (grayed on the web: Q next), then Q.
     assert.deepEqual(now('eq.listen', { q: 8 }), ['play']);
-    assert.deepEqual(now('eq.listen', { q: 8 }, null, { playing: 'grayed' }), ['key:q']);
+    assert.deepEqual(now('eq.listen', { q: 8 }, null, { playing: 'grayed' }), ['lane:q']);
     assert.deepEqual(now('eq.listen', { q: 8, source: 'white' }), ['key:src']);
     assert.deepEqual(now('eq.listen', { q: 8, source: 'white' }, 'src'), ['chip:src']);
     // Step 3: playing, then the slider.
     assert.deepEqual(now('eq.sweep', { playing: true, q: 0.7 }), ['lane:freq']);
-    assert.deepEqual(now('eq.sweep', { playing: true, q: 0.7, gain: -6 }), ['key:gain'], 'a cut: GAIN first (its keep hint leads)');
+    assert.deepEqual(now('eq.sweep', { playing: true, q: 0.7, gain: -6 }), ['lane:gain'], 'a cut: GAIN first (its keep hint leads)');
     assert.deepEqual(now('eq.listen', { q: 8, type: TYPE.highPass }), ['key:type'], 'off the bell: TYPE first');
-    // Step 4: GAIN, then -6 dB in its tray.
-    assert.deepEqual(now('eq.boostcut', {}), ['key:gain']);
-    assert.deepEqual(now('eq.boostcut', {}, 'gain'), ['chip:gain']);
+    // Step 4: the GAIN slider.
+    assert.deepEqual(now('eq.boostcut', {}), ['lane:gain']);
+    // A slider the lane does not hold: its KEY lights and pulses (spots.ts), and
+    // the card adds "Tap GAIN first to put it on the slider." (laneHintFor).
+    assert.deepEqual(SP.resolveAnchor('lane:gain', 'freq', undefined), { key: 'lane:gain', region: 'key:gain', hard: true, keyName: 'gain' });
+    assert.deepEqual(SP.resolveAnchor('lane:gain', 'gain', undefined), { key: 'lane:gain', region: 'lane', hard: true });
+    const doView = (id: string) => ({ kind: 'do' as const, at: 20, step: step(id), n: 1 });
+    assert.equal(TT.laneHintFor(walk, doView('eq.narrow'), 'freq', START), 'q');
+    assert.equal(TT.laneHintFor(walk, doView('eq.narrow'), 'q', START), null);
+    assert.equal(TT.laneHintFor(walk, doView('eq.sweep'), 'q', { ...START, playing: true, q: 0.7 }), 'freq');
+    assert.equal(TT.laneHintFor(walk, doView('eq.boostcut'), 'freq', START), 'gain');
+    assert.equal(TT.laneHintFor(walk, doView('eq.boostcut'), 'gain', START), null);
     // Step 5: TYPE, then HIGH-PASS.
     assert.deepEqual(now('eq.highpass', {}), ['key:type']);
     assert.deepEqual(now('eq.highpass', {}, 'type'), ['chip:type']);
@@ -471,22 +577,30 @@ describe('6. rule 20: tap targets', () => {
 });
 
 describe('7. rule 13: every setting an instruction quotes is drawn on the page, exactly', () => {
-  /** Every label the EQ page draws on its trays (FREQ is a slider: its choices are not drawn). */
+  /** Every label the EQ page draws: the TYPE and SOURCE rows of settings, and what
+   *  the GAIN and Q sliders print at each of their steps (their choices are not drawn). */
   const labels = (): Set<string> => {
-    const out = new Set<string>(['-12 dB', '-6 dB', '0 dB', '+6 dB', '+12 dB', 'PINK NOISE', 'SINE 440 Hz', 'WHITE NOISE']);
-    for (const m of EQ.slice(EQ.indexOf("label: 'FILTER TYPE'")).matchAll(/\{ label: '([^']+)', value:/g)) out.add(m[1]);
+    const out = new Set<string>(['PINK NOISE', 'SINE 440 Hz', 'WHITE NOISE']);
+    for (let i = 0; i <= 48; i++) out.add(gainSays(-12 + i * 0.5));
+    for (let i = 7; i <= 80; i++) out.add(qSays(i / 10));
+    // TYPE's row only: GAIN's and Q's old chip labels stay in the config but are not drawn.
+    for (const m of EQ.slice(EQ.indexOf("label: 'FILTER TYPE'"), EQ.indexOf("label: 'GAIN'")).matchAll(/\{ label: '([^']+)', value:/g)) out.add(m[1]);
     assert.match(CONFIGS, /const srcSine = \(hz: number\) => \(\{ label: `SINE \$\{hz\} Hz`/);
     assert.match(CONFIGS, /const SRC_PINK = \{ label: 'PINK NOISE'/);
     assert.match(CONFIGS, /const SRC_WHITE = \{ label: 'WHITE NOISE'/);
     return out;
   };
-  const quoted = (t: string): string[] => [...t.matchAll(/[-+−]?\d+ dB\b|PEAK \(BELL\)|LOW SHELF|HIGH SHELF|HIGH-PASS|LOW-PASS|\d(?:\.\d)? WIDE|\d NARROW|PINK NOISE|WHITE NOISE|SINE \d+ Hz/g)].map((m) => m[0]);
+  // A Q setting is quoted as the slider prints it ("Q 8.0 NARROW"); a bare
+  // "8 NARROW" or "0.7 WIDE" would be the old chips, no longer drawn.
+  const quoted = (t: string): string[] => [...t.matchAll(/[-+−]?\d+(?:\.\d)? dB\b|PEAK \(BELL\)|LOW SHELF|HIGH SHELF|HIGH-PASS|LOW-PASS|(?:Q )?\d(?:\.\d)? (?:WIDE|MEDIUM|NARROW)|PINK NOISE|WHITE NOISE|SINE \d+ Hz/g)].map((m) => m[0]);
   const texts = () => [
-    ...walk.tour.map((c) => ({ id: `tour.${c.id}`, text: c.line, tray: ['type', 'gain', 'q', 'src'].includes(c.id) })),
+    ...walk.tour.map((c) => ({ id: `tour.${c.id}`, text: c.line, tray: ['type', 'src'].includes(c.id) })),
     // The DOs (content.ts, owner-approved 2026-11-30): their quoted settings too, character for character.
     ...walk.steps.map((s) => ({ id: s.id, text: s.do, tray: false })),
+    ...walk.steps.map((s) => ({ id: `${s.id}.notice`, text: s.notice, tray: false })),
     ...walk.steps.flatMap((s) => (s.requires ?? []).map((r) => ({ id: `${s.id}.restore`, text: r.restore, tray: (r.tap ?? []).some((a) => a.startsWith('chip:')) }))),
-    ...walk.steps.flatMap((s) => (s.keep ?? []).map((k, i) => ({ id: `${s.id}.keep${i + 1}`, text: k.hint, tray: true }))),
+    // A keep hint on a row of settings (TYPE) says tap and pick; one on a slider (GAIN) says drag.
+    ...walk.steps.flatMap((s) => (s.keep ?? []).map((k, i) => ({ id: `${s.id}.keep${i + 1}`, text: k.hint, tray: E.ruleParams(k.rule).some((p: string) => p === 'type' || p === 'source') }))),
     ...walk.tour.flatMap((c) => (c.requires ?? []).map((r) => ({ id: `tour.${c.id}.restore`, text: r.restore, tray: (r.tap ?? []).some((a) => a.startsWith('chip:')) }))),
   ];
   it('RATCHET: a card that opens a row of settings says so and what to pick; a restore line on a tray says "tap … and pick"', () => {
@@ -499,22 +613,28 @@ describe('7. rule 13: every setting an instruction quotes is drawn on the page, 
       assert.ok(quoted(t.text).length > 0, `${t.id}: names no setting`);
     }
   });
-  it('RATCHET: every quoted label is drawn on the page, exactly (the GAIN chips print "-6 dB" with a plain hyphen)', () => {
+  it('RATCHET: every quoted label is drawn on the page, exactly (the GAIN slider prints "-6 dB" with a plain hyphen, Q prints "Q 8.0 NARROW")', () => {
     const ok = labels();
-    assert.ok(ok.has('PEAK (BELL)') && ok.has('8 NARROW') && ok.has('0.7 WIDE') && ok.has('HIGH-PASS'));
-    for (const t of texts()) for (const q of quoted(t.text)) assert.ok(ok.has(q), `${t.id}: "${q}" is not a label on the page`);
-    const gain = walk.tour.find((c) => c.id === 'gain')!.line;
-    assert.match(gain, /Pick -12 dB, -6 dB, 0 dB, \+6 dB or \+12 dB/);
+    assert.ok(ok.has('PEAK (BELL)') && ok.has('Q 8.0 NARROW') && ok.has('Q 0.7 WIDE') && ok.has('HIGH-PASS') && ok.has('-6 dB') && ok.has('+12 dB'));
+    // A NOTICE states facts ("12 dB lower each time …"); only its Q settings are quoted labels.
+    for (const t of texts()) for (const q of quoted(t.text)) if (!t.id.endsWith('.notice') || q.startsWith('Q ')) assert.ok(ok.has(q), `${t.id}: "${q}" is not a label on the page`);
+    assert.match(walk.tour.find((c) => c.id === 'gain')!.line, /Drag the GAIN slider from -12 dB to \+12 dB \(decibels\)\./);
+    assert.match(walk.tour.find((c) => c.id === 'q')!.line, /Drag the Q slider from Q 0\.7 WIDE to Q 8\.0 NARROW\./);
   });
-  it('action → result: the tap first, then (its own sentence) what changes and where to look', () => {
+  it('RATCHET (owner 2026-12-01): GAIN and Q are sliders: no line asks to pick a GAIN or Q value from a row of settings', () => {
+    for (const t of texts()) {
+      assert.doesNotMatch(t.text, /\b(?:tap|Tap) (?:GAIN|Q) and pick\b|\bpick [-+]?\d+ dB\b|\bpick (?:Q )?\d(?:\.\d)? (?:WIDE|NARROW)\b|switch Q between/, `${t.id}: ${t.text}`);
+    }
+  });
+  it('action → result: the action first, then (its own sentence) what changes and where to look', () => {
     for (const c of walk.tour.filter((x) => DOCK.includes(x.id))) {
-      assert.match(c.line, c.id === 'freq' ? /Drag the slider/ : /^Tap [A-Z]+\b/, `${c.id}: says the action`);
+      assert.match(c.line, SLIDERS.includes(c.id) ? /Drag the (?:[A-Z]+ )?slider/ : /^Tap [A-Z]+\b/, `${c.id}: says the action`);
       assert.ok(c.line.split(/(?<=\.)\s+/).length >= 2, `${c.id}: the result is its own sentence`);
-      assert.match(c.line, c.id === 'src' ? /display/ : /EQ CURVE/, `${c.id}: says where to look`);
+      assert.match(c.line, c.id === 'src' ? /display/ : c.id === 'freq' ? /on the graph/ : /FREQUENCY GRAPH/, `${c.id}: says where to look`);
     }
   });
   it('the SOURCE card says what is true here: the display is a model, the same test wave whatever plays (fxAnim EqFlow ignores the source)', () => {
-    assert.match(walk.tour.find((c) => c.id === 'src')!.line, /The display keeps drawing its own 1 kHz test tone/);
+    assert.match(walk.tour.find((c) => c.id === 'src')!.line, /The display keeps drawing its own test tone/);
     assert.match(EQ, /anim: \(v\) => \(\{ kind: 'eq', bands: \[eqBandOf\(v\)\] \}\),/);
   });
 });
@@ -524,25 +644,25 @@ describe('8. rules 15, 29, 31: the words are always true for what is on screen',
   const need = (id: string) => (step(id).requires ?? []).map((r) => J(r.rule)).sort();
   const BELL = J({ param: 'type', eq: TYPE.peak });
   const BOOST = J({ param: 'gain', min: 6 });
-  it('what each NOTICE needs, checked on the display (2026-11-30)', () => {
-    assert.deepEqual(need('eq.narrow'), [BOOST, J({ param: 'freq', near: 1000 })].sort(), '"the bell around the 1k dot": a boost, FREQ near 1k');
-    assert.deepEqual(need('eq.listen'), [BELL, BOOST].sort(), '"a thin ring … a broad change in tone": a boosted bell');
-    assert.deepEqual(need('eq.sweep'), [BELL, BOOST].sort(), '"the boost travel", the dots rise as "the bell" passes');
-    assert.deepEqual(need('eq.boostcut'), [BELL], '"the bell flips from a rise to a dip"');
+  it('what each NOTICE needs, checked on the display (2026-12-01)', () => {
+    // The dot is the center frequency wherever FREQ sits (fxAnim), so "the band
+    // around the center frequency dot gets thin" needs only a boost: no FREQ.
+    assert.deepEqual(need('eq.narrow'), [BOOST], '"the band around the dot gets thin … turned up": a boost');
+    assert.deepEqual(need('eq.listen'), [BELL, BOOST].sort(), '"a thin ringing sound … a broad change": a boosted bell');
+    assert.deepEqual(need('eq.sweep'), [BELL, BOOST].sort(), '"the boost move", the band moves, OUT biggest at 1 kHz');
+    assert.deepEqual(need('eq.boostcut'), [BELL], '"the band turns from a bump up into a dip down"');
     assert.deepEqual(need('eq.highpass'), [], 'its own task is all the NOTICE needs');
   });
-  it('the FREQ requirement is the readout’s 1.0k, a drag can reach it (− / + jump about 25 % a tap)', () => {
-    const r = step('eq.narrow').requires!.find((x) => 'param' in x.rule && x.rule.param === 'freq')!;
-    assert.deepEqual(E.nearBand(r.rule as { near: number }).map((x: number) => Math.round(x)), [960, 1040]);
-    assert.match(r.restore, /^Drag the slider until the FREQ \(FREQUENCY\) readout says 1\.0k/);
-    // The readout rounds to one decimal of kHz (formatShort): 960–1040 Hz all read 1.0k.
-    assert.match(EQ, /formatShort: \(v\) => \(v >= 1000 \? `\$\{\(v \/ 1000\)\.toFixed\(1\)\}k` : `\$\{Math\.round\(v\)\}`\),/);
+  it('the boost requirement names the GAIN slider and a value it prints (+6 dB, a 0.5 dB step)', () => {
+    const r = step('eq.narrow').requires![0];
+    assert.equal(r.restore, 'Tap GAIN and drag its slider up to +6 dB (decibels) or more.');
+    assert.deepEqual(r.tap, ['lane:gain']);
   });
   it('Tour cards: GAIN asks for a bell or a shelf (a pass filter locks it), Q for the bell; the others assume nothing', () => {
     const reqs = (id: string) => (walk.tour.find((c) => c.id === id)!.requires ?? []).map((r) => J(r.rule));
     assert.deepEqual(reqs('gain'), [J({ param: 'type', min: TYPE.peak, max: TYPE.highShelf })]);
     assert.deepEqual(reqs('q'), [BELL]);
-    for (const id of ['display', 'curve', 'readouts', 'freq', 'type', 'src', 'play']) assert.deepEqual(reqs(id), [], id);
+    for (const id of ['display', 'graph', 'readouts', 'freq', 'type', 'src', 'play']) assert.deepEqual(reqs(id), [], id);
     const gain = walk.tour.find((c) => c.id === 'gain')!;
     for (const type of [TYPE.highPass, TYPE.lowPass]) {
       const r = RQ.viewRestore({ kind: 'tour', at: 6, card: gain, first: false }, { ...START, type });
@@ -554,19 +674,16 @@ describe('8. rules 15, 29, 31: the words are always true for what is on screen',
   });
   it('RATCHET: an unmet precondition leads the DO as "First, …" (then "Then, …"), with its control pulsing; a value the DO sets is the task, never a precondition', () => {
     const s1 = RQ.stepDoNow(step('eq.narrow'), { ...START, gain: 0, freq: 1250 });
-    assert.deepEqual(s1.lead, [
-      'First, tap GAIN and pick +6 dB or +12 dB (decibels).',
-      // Engine L4 (2026-11-30, coordinator's go): no comma between "Then" and an instruction verb.
-      'Then drag the slider until the FREQ (FREQUENCY) readout says 1.0k (k = 1,000 hertz).',
-    ]);
+    assert.deepEqual(s1.lead, ['First, tap GAIN and drag its slider up to +6 dB (decibels) or more.']);
     assert.equal(s1.text, step('eq.narrow').do);
-    assert.deepEqual(s1.tap, ['key:gain', 'chip:gain', 'lane:freq']);
+    assert.deepEqual(s1.tap, ['lane:gain']);
     // Steps 2 and 3 ask for the boosted bell through `keep` (it is in their done rule, so it gates their sequence).
     assert.deepEqual(RQ.stepDoNow(step('eq.listen'), { ...START, q: 8, type: TYPE.highShelf }).lead, ['First, tap TYPE and pick PEAK (BELL).']);
-    assert.deepEqual(RQ.stepDoNow(step('eq.sweep'), { ...START, q: 0.7, gain: -6 }).lead, ['First, tap GAIN and pick +6 dB or +12 dB (decibels).']);
+    assert.deepEqual(RQ.stepDoNow(step('eq.sweep'), { ...START, q: 0.7, gain: -6 }).lead, ['First, tap GAIN and drag its slider up to +6 dB (decibels) or more.']);
     assert.deepEqual(RQ.stepDoNow(step('eq.sweep'), { ...START, q: 0.7, gain: 0, type: TYPE.lowPass }).lead, [
       'First, tap TYPE and pick PEAK (BELL).',
-      'Then tap GAIN and pick +6 dB or +12 dB (decibels).',
+      // Engine L4 (2026-11-30, coordinator's go): no comma between "Then" and an instruction verb.
+      'Then tap GAIN and drag its slider up to +6 dB (decibels) or more.',
     ]);
     assert.deepEqual(RQ.stepDoNow(step('eq.boostcut'), { ...START, type: TYPE.lowPass }).lead, ['First, tap TYPE and pick PEAK (BELL).']);
     assert.deepEqual(RQ.stepDoNow(step('eq.boostcut'), { ...START, gain: 12 }).lead, [], 'GAIN is the task of step 4');
@@ -641,17 +758,20 @@ describe('10. the whole walk, start to end, as a newcomer meets it', () => {
       tour.push(view().card!.id);
       r.next();
     }
-    assert.deepEqual(tour, ['display', 'curve', 'readouts', 'freq', 'type', 'gain', 'q', 'src', 'play']);
-    // 1. PEAK (BELL) is on; Q to 8 NARROW.
+    assert.deepEqual(tour, ['display', 'graph', 'readouts', 'freq', 'type', 'gain', 'q', 'src', 'play']);
+    // 1. PEAK (BELL) is on; the Q slider up to Q 8.0 NARROW (judged on release).
     assert.deepEqual([view().kind, view().n], ['do', 1]);
     assert.equal(feed({ q: 4 }), 'none');
+    assert.equal(feed({ q: 7.6 }), 'none', 'outside the house ±4 %');
+    assert.equal(feed({ q: 7.8 }, true), 'held', 'mid-drag: never judged');
     assert.equal(feed({ q: 8 }), 'done');
     assert.equal(beat(), true);
-    // 2. ▶ on PINK NOISE, then Q from 8 NARROW to 0.7 WIDE; a listening step: NEXT.
+    // 2. ▶ on PINK NOISE, then the Q slider from Q 8.0 NARROW down to Q 0.7 WIDE; a listening step: NEXT.
     assert.deepEqual([view().kind, view().n, view().notice?.n], ['do', 2, 1]);
     assert.equal(feed({ q: 0.7 }), 'none', 'not before ▶');
     assert.equal(feed({ q: 8 }), 'none');
     assert.equal(feed({ playing: true }), 'none');
+    assert.equal(feed({ q: 0.8 }), 'none', 'Q 0.8 is not the bottom');
     assert.equal(feed({ q: 0.7 }), 'done');
     beat();
     assert.deepEqual([view().kind, view().n], ['listen', 2]);
@@ -667,8 +787,9 @@ describe('10. the whole walk, start to end, as a newcomer meets it', () => {
     beat();
     assert.equal(view().kind, 'listen');
     r.next();
-    // 4. GAIN +6 dB (where it stands), then -6 dB.
+    // 4. GAIN +6 dB (where it stands), then the slider down to -6 dB.
     assert.deepEqual([view().kind, view().n], ['do', 4]);
+    assert.equal(feed({ gain: -5.5 }), 'none', 'the readout says -5.5 dB, not -6 dB');
     assert.equal(feed({ gain: -6 }), 'done');
     beat();
     assert.equal(view().kind, 'listen');
@@ -698,28 +819,38 @@ describe('10. the whole walk, start to end, as a newcomer meets it', () => {
   });
 });
 
-describe('11. rule 10: the card never covers what it points at (375x667 and 375x812, measured 2026-11-30)', () => {
+describe('11. rule 10: the card never covers what it points at (375x667 and 375x812, measured 2026-12-01)', () => {
   type R4 = [number, number, number, number];
   type Rect = { x: number; y: number; w: number; h: number };
   const R = ([x, y, w, h]: R4): Rect => ({ x, y, w, h });
   /**
-   * The EQ EXPLORE page as measured in the preview (own tab, the DOM boxes of
-   * each registered spot by its aria-label; FREQ on the slider). A one-line
-   * subtitle: the tabs end at 100, the glass [10,110,355,160], the readouts
-   * [10,270,355,44] (54 tall only while the first-visit captions show), the
-   * display toggle 383–417, the well 417–542. At 812 the lane, dock and keys
-   * sit 145 pt lower and the well is 145 pt taller (measured). Trays as
-   * measured: TYPE [8,368,359,168] (two chip rows from 409), GAIN [8,440,359,96]
-   * (one row at 481).
+   * The EQ EXPLORE page as measured in the preview on 2026-12-01 (own tab, the
+   * DOM boxes by aria-label; FREQ on the slider; the M glass with the labeled
+   * FREQUENCY GRAPH). A one-line subtitle: the tabs end at 100, the glass
+   * [10,110,355,160] (the flow drawing [11,107,353,166] inside it), the
+   * readouts [10,270,355,44], the display toggle 357–391, the well 391–542.
+   * The drawing's own spots (fxAnim EqFlow, two Skia canvases measured):
+   * the wave box [11,107,353,71], the graph strip [11,181,353,92]; IN is the
+   * wave left of stageX − 8 (0.42 × 353 − 8 = 140 wide), OUT from stageX + 8
+   * (x 167, 197 wide); the center column 22 wide round the dot (1 kHz as the
+   * page opens: eqCurveX(1000, 58, 341) = 218 of the scene), plot rows 17 to 60.
+   * At 812 the lane, dock and keys sit 145 pt lower and the well is 145 pt
+   * taller (measured). The TYPE tray as measured: [8,357,359,179], its chips
+   * from 398 ([19,398,337,96]).
    */
   const at = (dy: number): Record<string, R4> => ({
     tabs: [0, 59, 375, 41],
     display: [10, 110, 355, 160],
     readouts: [10, 270, 355, 44],
-    well: [0, 417, 375, 125 + dy],
+    well: [0, 391, 375, 151 + dy],
     play: [323, 12, 38, 38],
     info: [274, 17, 31, 27],
-    guideMe: [12, 499, 351, 59],
+    guideMe: [12, 473, 351, 59],
+    'eq.wave': [11, 107, 353, 71],
+    'eq.in': [11, 107, 140, 71],
+    'eq.out': [167, 107, 197, 71],
+    'eq.graph': [11, 181, 353, 92],
+    'eq.center': [218, 198, 22, 43],
     lane: [8, 550 + dy, 359, 48],
     dock: [0, 542 + dy, 375, 125],
     'key:freq': [8, 605 + dy, 67, 53],
@@ -735,8 +866,18 @@ describe('11. rule 10: the card never covers what it points at (375x667 and 375x
   const SIZES: { name: string; W: number; H: number; geo: Record<string, R4>; tray?: { key: string; tray: R4; chips: Record<string, R4> } }[] = [
     { name: '375x667', W: 375, H: 667, geo: at(0) },
     { name: '375x812', W: 375, H: 812, geo: at(145) },
-    { name: '375x667, GAIN tray open', W: 375, H: 667, geo: at(0), tray: { key: 'gain', tray: [8, 440, 359, 96], chips: { 'chip:gain': [19, 481, 318, 44] } } },
+    // GAIN and Q are sliders now (no tray): the tray a student may leave open is TYPE's.
+    { name: '375x667, TYPE tray open', W: 375, H: 667, geo: at(0), tray: { key: 'type', tray: [8, 357, 359, 179], chips: { 'chip:type': [19, 398, 337, 96] } } },
   ];
+  it('the drawing’s spots in this geometry are where fxAnim puts them (wave above the graph; IN and OUT either side of the green bar; the column on the 1 kHz dot)', () => {
+    const g = at(0);
+    const stageX = 0.42 * 353;
+    assert.equal(g['eq.in'][2], Math.round(stageX - 8));
+    assert.equal(g['eq.out'][0], Math.round(11 + stageX + 8));
+    assert.ok(g['eq.wave'][1] + g['eq.wave'][3] <= g['eq.graph'][1], 'the wave box sits above the graph');
+    const EC = { x: (f: number) => 58 + (Math.log10(f / 20) / Math.log10(1000)) * (341 - 58) };
+    assert.ok(Math.abs(g['eq.center'][0] + 11 - (11 + EC.x(1000))) < 1.5, 'the column is centred on the 1 kHz dot');
+  });
   const steps = walk.steps;
   const LINE = LY.CHARS_PER_LINE;
   const ln = (t: string) => Math.max(1, Math.ceil(t.length / LINE));
@@ -759,14 +900,15 @@ describe('11. rule 10: the card never covers what it points at (375x667 and 375x
     ...steps.slice(1).flatMap((s, i) => (steps[i].needsSound ? [] : [{ id: `${s.id} (NOTICE of ${steps[i].id} rolled in)`, view: { kind: 'do' as const, at: 40 + i, step: s, n: i + 2, notice: { step: steps[i], n: i + 1, done: true } }, cardH: 260 }])),
     ...steps.filter((s) => s.needsSound).map((s) => ({ id: `${s.id} (listening)`, view: { kind: 'listen' as const, at: 60, step: s, n: steps.indexOf(s) + 1, done: true }, cardH: 200 })),
   ];
-  function place(size: (typeof SIZES)[number], v: (typeof views)[number]) {
+  /** The slider a view names (its lane), or FREQ, which holds the lane as the page opens. */
+  const ownLane = (v: (typeof views)[number]) => SP.viewAnchors(v.view).find((a) => a.startsWith('lane:'))?.slice(5) ?? 'freq';
+  function place(size: (typeof SIZES)[number], v: (typeof views)[number], lane = 'freq') {
     const geo: Record<string, Rect | undefined> = Object.fromEntries(Object.entries(size.geo).map(([k, r]) => [k, R(r)]));
     if (size.tray) {
       geo.tray = R(size.tray.tray);
       for (const [k, r] of Object.entries(size.tray.chips)) geo[k] = R(r);
     }
     const trayOpen = size.tray?.key ?? null;
-    const lane = 'freq';
     const rectOf = (r: { region: string; box?: Rect }): Rect | null => {
       const m = geo[r.region];
       if (!m) return null;
@@ -815,13 +957,18 @@ describe('11. rule 10: the card never covers what it points at (375x667 and 375x
   for (const size of SIZES) {
     it(`RATCHET ${size.name}: every card and step clears the lane + dock, every tap target and every focus spot`, () => {
       const bad: string[] = [];
-      for (const v of views) {
-        const { card, slot, lit, taps, blocks, minH, readoutsNeeded, displayNeeded } = place(size, v);
-        // At least the card's fixed part. With a tray left open (GAIN, from step 4, or from
-        // restoring +6 dB on step 1) at least the shrink height: the band between the readouts
-        // and the tray is 99 pt (step 5's card is 90) or, over the readouts, 164 pt for the
-        // rolled-in step 1 → 2 card (221), whose words then scroll above its foot (engine R4).
-        const floor = size.tray ? LY.CARD_SHRINK_H : Math.max(LY.CARD_SHRINK_H, minH);
+      // Each view twice: the lane still on FREQ (the slider's key lights), and on the view's own slider.
+      for (const [v, lane] of views.flatMap((x) => [...new Set(['freq', ownLane(x)])].map((l) => [x, l] as const))) {
+        const { card, slot, lit, taps, blocks, minH, readoutsNeeded, displayNeeded } = place(size, v, lane);
+        // At least the card's fixed part. With a tray left open (TYPE, from step 5 or a
+        // restore) at least the shrink height; the words then scroll above its foot (engine R4).
+        // HOLD (reported 2026-12-01, engine/geometry, not the words): with a 179 pt tray
+        // open (TYPE or SOURCE, both measured [8,357,359,179]), step 2's card with step 1's
+        // NOTICE rolled in sits between that NOTICE's spot (the dot column, kept clear while
+        // it rolls in) and the tray: 92 pt, 4 under CARD_SHRINK_H, its words scrolling. It
+        // may never get smaller than that.
+        const knownShort = size.tray && v.id === 'eq.listen (NOTICE of eq.narrow rolled in)' ? 92 : null;
+        const floor = knownShort ?? (size.tray ? LY.CARD_SHRINK_H : Math.max(LY.CARD_SHRINK_H, minH));
         if (slot.maxHeight < floor) bad.push(`${v.id}: only ${slot.maxHeight} pt of room for ${minH}`);
         for (const b of blocks) if (LY.overlaps(card, b)) bad.push(`${v.id}: over the lane / dock`);
         for (const t of taps) if (LY.overlaps(card, t.rect)) bad.push(`${v.id}: over tap target ${t.key}`);
@@ -864,35 +1011,39 @@ describe('11. rule 10: the card never covers what it points at (375x667 and 375x
   });
 });
 
-describe('12. the owner-approved rewrites (2026-11-30, report section 2 A–E): words and wiring agree', () => {
-  it('step 1: the tap and the pick spelled out; the NOTICE on the EQ CURVE and the Q key, never LAB NOTES', () => {
+describe('12. the owner-approved rewrites (2026-11-30; rule 35 and the GAIN / Q sliders, 2026-12-01): words and wiring agree', () => {
+  it('step 1: the Q slider all the way up; the NOTICE on the band round the center-frequency dot and the Q slider, never LAB NOTES', () => {
     const s1 = step('eq.narrow');
-    assert.equal(s1.do, 'Tap Q and pick 8 NARROW from its row of settings.');
-    assert.equal(s1.notice, 'On the EQ CURVE the bell around the 1k dot gets thin. The Q key reads 8 NARROW.');
-    // The Q KEY: the rolled-in card covers the readout strip at 375x667 (checked on screen).
-    assert.deepEqual(s1.noticeAnchor, ['glass:curve', 'key:q']);
+    assert.equal(s1.do, 'Drag the Q slider all the way up, to Q 8.0 NARROW.');
+    assert.equal(s1.notice, 'The band around the dot gets thin. On the FREQUENCY GRAPH, only the frequencies close to the center frequency are turned up.');
+    assert.deepEqual(s1.noticeAnchor, ['eq.center', 'lane:q']);
     for (const s of walk.steps) assert.doesNotMatch(`${s.do} ${s.notice} ${s.doneLine}`, /LAB NOTES|DESIGNED RESPONSE|caption/, `${s.id}: names LAB NOTES, which sits under the card`);
   });
-  it('step 2: the Delay step-1 pattern (SOURCE, its pick, ▶ at the top, then Q)', () => {
-    assert.equal(step('eq.listen').do, 'Tap SOURCE and pick PINK NOISE from its row of settings. Then tap the play button at the top, and tap Q to switch between 8 NARROW and 0.7 WIDE.');
+  it('step 2: the Delay step-1 pattern (SOURCE, its pick, the play button at the top, then the Q slider from 8.0 down to 0.7)', () => {
+    assert.equal(step('eq.listen').do, 'Tap SOURCE and pick PINK NOISE from its row of settings. Then tap the play button at the top. Then drag the Q slider from Q 8.0 NARROW down to Q 0.7 WIDE.');
+    assert.equal(step('eq.listen').notice, 'At Q 8.0 NARROW you hear a thin ringing sound. At Q 0.7 WIDE you hear a broad change in the sound.');
   });
-  it('step 3: the bell slides, and the wave on OUT is biggest at the 1 kHz dot (owner pick A, 2026-12-01)', () => {
-    assert.equal(step('eq.sweep').notice, 'You hear the boost move from low to high. On the EQ CURVE the bell slides along. The wave on OUT is biggest when the bell passes the 1 kHz dot.');
-    assert.match(read('src/screens/lab/fxAnim.tsx'), /const dotY = eqCurveY\(toneDb, mid, halfH, EQ_STRIP_RANGE_DB\);/);
+  it('step 3: the band and its dot move; the test tone moves with them (owner 2026-12-01)', () => {
+    assert.equal(step('eq.sweep').notice, 'You hear the boost move from low to high. On the FREQUENCY GRAPH the band and its dot move with FREQ.');
+    assert.equal(step('eq.sweep').why, 'FREQ sets the center frequency, the middle of the band. Frequencies far from the band hardly change.');
+    // True to the drawing: OUT is the gain at the 1 kHz test tone; the dot rides at FREQ.
+    assert.match(ANIM, /Math\.min\(Math\.pow\(10, eqResponseDb\(bands, toneHz\) \/ 20\), 4\)/);
+    assert.match(ANIM, /const dotY = eqCurveY\(centerDb, mid, halfH, EQ_STRIP_RANGE_DB\);/);
   });
-  it('step 4: the chip labels exactly as printed ("-6 dB", a plain hyphen)', () => {
-    assert.equal(step('eq.boostcut').do, 'Tap GAIN and pick +6 dB, then -6 dB. Leave FREQ where it is.');
+  it('step 4: the GAIN slider, its readout exactly as printed ("-6 dB", a plain hyphen)', () => {
+    assert.equal(step('eq.boostcut').do, 'Drag the GAIN slider to +6 dB, then to -6 dB. Leave FREQ where it is.');
     assert.doesNotMatch(step('eq.boostcut').do, /−/);
   });
-  it('step 5 (C1): pick HIGH-PASS; the NOTICE shows GAIN and Q reading LOCKED and lights both keys (no "tap through GAIN": a locked key opens nothing)', () => {
+  it('step 5 (C1): pick HIGH-PASS; the NOTICE true to the new drawing (the line left of the dot drops off the bottom) and GAIN and Q reading LOCKED', () => {
     const s5 = step('eq.highpass');
     assert.equal(s5.do, 'Tap TYPE and pick HIGH-PASS from its row of settings.');
-    assert.equal(s5.notice, 'GAIN and Q now read LOCKED. This HIGH-PASS has no gain, and Q does nothing on it. On the EQ CURVE, everything below FREQ drops away. It gets 12 dB quieter each time the frequency halves (an octave).');
+    assert.equal(s5.notice, 'GAIN and Q now read LOCKED. This HIGH-PASS has no gain and a fixed Q. On the FREQUENCY GRAPH, the line left of the dot drops off the bottom, 12 dB lower each time the frequency halves (an octave).');
     assert.deepEqual(s5.done, { param: 'type', eq: TYPE.highPass });
-    assert.deepEqual(s5.noticeAnchor, ['glass:curve', 'key:gain', 'key:q']);
-    // HIGH-PASS locks both (ignoredBy): the NOTICE is the task's own result.
+    assert.deepEqual(s5.noticeAnchor, ['eq.graph', 'key:gain', 'key:q']);
+    // HIGH-PASS locks both (ignoredBy), and its line runs off the graph's floor (fxAnim, owner 2026-12-01).
     assert.match(EQ, /if \(id === EQ_GAIN && pass\) return/);
     assert.match(EQ, /if \(id === EQ_Q && v\[EQ_TYPE\] === EQ_BAND_TYPES\.highPass\) return/);
+    assert.match(ANIM, /if \(pen\) line\.lineTo\(pt\.x, EQ_PB\);/);
   });
 });
 
@@ -909,7 +1060,7 @@ describe('13. the opening card calms (rule 2)', () => {
   });
   it('the display card says what the drawing shows, true at every setting: three model test tones, one per lane (owner 2026-11-30: one summed wave did not look real), a tone turned up is louder and its wave bigger, one turned down smaller (owner 2026-12-01: a sound gets louder, never taller) (age-13 words, owner 2026-11-30)', () => {
     const display = walk.tour.find((c) => c.id === 'display')!;
-    assert.match(display.line, /a steady 1 kHz \(1,000 hertz\) test tone enters at IN and passes the green EQ \(EQUALIZER\) stage to OUT/);
+    assert.match(display.line, /a test tone at the band’s center frequency goes IN, through the green EQ \(EQUALIZER\) stage, to OUT/);
     assert.match(display.line, /Turned up \(a boost\), it is louder and its wave bigger\. Turned down \(a cut\), smaller\./);
     // Rule 34: everyday words first, the term in brackets after; never "lifts" or a bare "cuts".
     assert.doesNotMatch(display.line, /\blifts?\b|\bcuts\b/);

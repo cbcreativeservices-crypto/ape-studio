@@ -8,42 +8,48 @@
  * same kinds of rules. Pure data (no React): test/walkthroughEq_20261129.test.ts
  * imports it.
  *
+ * REWORKED 2026-12-01 (owner, on the EQ walk): rule 35's words (band,
+ * frequencies, center frequency; "tone" only for the 1 kHz test tone; the line
+ * graph is the FREQUENCY GRAPH; "EQ curves" are the filter shapes), and GAIN
+ * and Q are SLIDERS now, each with its own lane.
+ *
  * THE PAGE (fxLabConfigs.tsx eqConfig, FxLabScreen fxWalkName):
- *   dock, in order — FREQ (the teaching slider, the page's only fader, so the
- *   lane always holds it; 100 Hz – 8 kHz, log, snapped to whole hertz) · TYPE
- *   (PEAK (BELL) 1 / LOW SHELF 2 / HIGH SHELF 3 / HIGH-PASS 5 / LOW-PASS 4) ·
- *   GAIN (-12 dB … +12 dB, ASCII hyphen on the chips) · Q (0.7 WIDE / 1.4 / 4 /
- *   8 NARROW) · SOURCE (PINK NOISE 'pink' / SINE 440 Hz 'sine' / WHITE NOISE
- *   'white'); walk names freq · type · gain · q · src. No group keys.
+ *   dock, in order — FREQ (slider, 100 Hz – 8 kHz, log, whole hertz; on the
+ *   lane when the page opens) · TYPE (PEAK (BELL) 1 / LOW SHELF 2 / HIGH SHELF
+ *   3 / HIGH-PASS 5 / LOW-PASS 4, a row of settings) · GAIN (slider, -12 dB to
+ *   +12 dB in 0.5 dB steps, readout "+6 dB", ASCII hyphen) · Q (slider, 0.7 to
+ *   8, log, 0.1 steps, readout "Q 8.0 NARROW": WIDE / MEDIUM / NARROW, D75) ·
+ *   SOURCE (PINK NOISE 'pink' / SINE 440 Hz 'sine' / WHITE NOISE 'white'); walk
+ *   names freq · type · gain · q · src. A slider key puts ITS slider on the one
+ *   lane above the keys (lane:<name>; until then the <name> key lights, and the
+ *   card adds "Tap GAIN first to put it on the slider.", tapTargets laneHintFor).
+ *   The lane's − / + keys step to the next value the readout shows (laneStep):
+ *   0.5 dB on GAIN, 0.1 on Q; HOLD jumps to an end.
  *   Readouts — TYPE · FREQ · GAIN · Q → bezel:type · bezel:freq · bezel:gain ·
  *   bezel:q. On HIGH-PASS, GAIN and Q read LOCKED (ignoredBy); on LOW-PASS,
- *   GAIN does. A locked key opens no row of settings: a tap prints its reason
- *   under the keys.
- *   Page values in real units: freq in Hz, type the EQ_BAND_TYPES number,
- *   gain in dB, q the Q number. The page opens on PEAK (BELL), 1000 Hz,
- *   +6 dB, Q 1.4, PINK NOISE.
+ *   GAIN does. A locked slider key never takes the lane; a tap prints its reason.
+ *   Page values in real units. The page opens on PEAK (BELL), 1000 Hz, +6 dB,
+ *   Q 1.4, PINK NOISE.
  *
- * THE DISPLAY (fxAnim.tsx EqFlow): unlike the time-based labs, the drawing is a
- * MODEL that ignores SOURCE — one steady 1 kHz test tone (owner pick A, 2026-12-01)
- * goes IN, through the green EQ stage (STAGE_FRAC 0.42), and comes OUT
- * re-weighted by the band's gain at each tone. FLOW_H = 118 is split: the wave
- * box (118 − 44 − 3 = 71 pt) on top, then the EQ CURVE strip (EQ_STRIP_H 44)
- * under it: 20 Hz → 20 kHz across (x0 = 8, x1 = w − 8, log), 0 dB on its middle
- * line, ±18 dB to its edges; three dots at the tones (eqCurveX: 150 Hz at
- * u 0.292, 1 kHz at 0.566, 6 kHz at 0.826 of x0 → x1), and a dashed amber line
- * at FREQ for a bell or a shelf (eqBandMarkHz). Glass boxes as shares of the
- * 160 pt glass (the scene centred: y 0.13 → 0.87), measured in the preview at
- * 375x667 (see the test, section 2):
- *   `in`     IN: the wave left of the stage (x 0 → 0.40), the wave box only;
- *   `out`    OUT: the wave right of the stage (x 0.44 → 1.0), the wave box;
- *   `curve`  the EQ CURVE strip, the whole width;
- *   `dot1k`  a column of the strip round the test tone's dot.
+ * THE DISPLAY (fxAnim.tsx EqFlow): a MODEL that ignores SOURCE. On top, one
+ * steady 1 kHz test tone goes IN, through the green EQ stage, and comes OUT
+ * louder or quieter by the band's gain at 1 kHz (its wave bigger or smaller).
+ * Under it, the FREQUENCY GRAPH (20 Hz to 20 kHz, LOUDER / NO CHANGE /
+ * QUIETER); its DOT is the band's CENTER FREQUENCY ("cutoff frequency" on a
+ * pass filter), and a pass filter's line runs down off the graph's floor.
+ * The drawing REGISTERS its own spots by name (spots.ts free-form dotted ids),
+ * so they stay right at every screen size:
+ *   'eq.wave'   the whole IN to OUT wave box;
+ *   'eq.in'     the wave left of the green EQ stage;
+ *   'eq.out'    the wave right of it;
+ *   'eq.graph'  the whole FREQUENCY GRAPH strip;
+ *   'eq.center' a column of the graph around the center-frequency dot (it
+ *               moves with FREQ).
  *
- * TOUR (as Reverb and Flanger): the display, the EQ CURVE (a part of the
- * display the student sees as its own strip, so its own card), the readouts,
- * then ONE card per control in dock order — FREQ (its key and the slider are
- * one control), TYPE, GAIN, Q, SOURCE — and the header ▶. Each lights its
- * control, its readout and the part of the display it changes.
+ * TOUR (as Reverb and Flanger): the display (the wave only, the graph HIDDEN,
+ * owner 2026-12-01), the FREQUENCY GRAPH, the readouts, then ONE card per
+ * control in dock order — FREQ, TYPE, GAIN, Q (each slider key and its slider
+ * are one control), SOURCE — and the header play button.
  *
  * THE STEPS are the lab's GUIDED STEPS (content.ts eq), word for word; this
  * file adds only their wiring (stepsWith), by position.
@@ -59,38 +65,39 @@ const HIGH_SHELF = 3;
 const HIGH_PASS = 5;
 
 /**
+ * Slider targets (rule 18, the house ±4 %). GAIN moves in 0.5 dB steps, so
+ * ±4 % of 6 dB lands on exactly +6 dB or -6 dB, the value the readout prints
+ * (the − / + keys step 0.5 dB a tap). Q moves in 0.1 steps: Q 8.0 is the top
+ * (hold + lands there), and 7.7 is the lowest 0.1 step inside 8 − 4 %; Q 0.7
+ * is the bottom (hold − lands there); 0.72 sits inside 0.7 + 4 %, with no step between.
+ */
+const Q_NARROW = { param: 'q', min: 7.7, show: 8 } as const;
+const Q_WIDE = { param: 'q', max: 0.72, show: 0.7 } as const;
+
+/**
  * What the words assume is on screen (walkthrough/requires.ts). Each line can
  * show at any time, so it writes out every short form it uses.
- *   bell    — "the bell" is drawn only on PEAK (BELL): a shelf is a step, a
- *             pass filter a slope;
- *   boost   — "the boost", "a thin ring", the dots rising as the bell passes:
- *             GAIN +6 dB or +12 dB (at 0 dB the curve is flat; a cut dips);
- *   freq1k  — step 1's NOTICE: "the bell around the 1k dot". The FREQ readout
- *             says 1.0k from 950 to 1049 Hz; the requirement is the house ±4 %
- *             (960–1040 Hz), a drag the readout confirms (the − / + keys jump
- *             2–25 % a tap, so an exact value is not asked for).
- *             (Owner-approved rewrite 2026-11-30: the NOTICE used to quote the
- *             caption under DESIGNED RESPONSE in LAB NOTES, under the card.)
+ *   bell  — "the band ... turns from a bump up into a dip" is a PEAK (BELL):
+ *           a shelf is a step, a pass filter a slope;
+ *   boost — "the band around the dot gets thin", "the boost moves": GAIN at
+ *           +6 dB or more (at 0 dB the line is flat; a cut dips).
  */
 const NEEDS = {
   bell: { rule: { param: 'type', eq: PEAK }, restore: 'Tap TYPE and pick PEAK (BELL).', tap: ['key:type', 'chip:type'] },
-  boost: { rule: { param: 'gain', min: 6 }, restore: 'Tap GAIN and pick +6 dB or +12 dB (decibels).', tap: ['key:gain', 'chip:gain'] },
-  freq1k: { rule: { param: 'freq', near: 1000 }, restore: 'Drag the slider until the FREQ (FREQUENCY) readout says 1.0k (k = 1,000 hertz).', tap: ['lane:freq'] },
+  boost: { rule: { param: 'gain', min: 6 }, restore: 'Tap GAIN and drag its slider up to +6 dB (decibels) or more.', tap: ['lane:gain'] },
 } satisfies Record<string, Requirement>;
 
 /**
- * Steps 2 and 3 (listening steps) need the boosted bell step 1 left. Each is
- * part of the done rule, so the Q / FREQ sequence moves on only while it holds
- * (an `all` inside the done rule gates its own `seq`; stepRule's outer `all`
- * would not: evaluate.ts updates a nested `all` with the outer gate), and asked
- * as a `keep` hint ("First, …") only while it is off, with its key pulsing.
- * The same rules stay as `requires`, so the NOTICE on its listening card asks
- * for them back after a stray change.
+ * Steps 1 to 3 need the boosted bell. Each is part of the done rule, so a
+ * sequence moves on only while it holds (an `all` inside the done rule gates
+ * its own `seq`; evaluate.ts), and asked as a `keep` hint ("First, …") only
+ * while it is off, with its control pulsing. The same rules stay as
+ * `requires`, so the NOTICE asks for them back after a stray change.
  */
 const KEEP_BELL = { rule: { param: 'type', eq: PEAK }, hint: 'First, tap TYPE and pick PEAK (BELL).' };
-const KEEP_BOOST = { rule: { param: 'gain', min: 6 }, hint: 'First, tap GAIN and pick +6 dB or +12 dB (decibels).' };
+const KEEP_BOOST = { rule: { param: 'gain', min: 6 }, hint: 'First, tap GAIN and drag its slider up to +6 dB (decibels) or more.' };
 
-/** GAIN opens a row of settings only on a bell or a shelf: a pass filter locks it. */
+/** GAIN works only on a bell or a shelf: a pass filter locks it. */
 const GAIN_OPENS: Requirement = {
   rule: { param: 'type', min: PEAK, max: HIGH_SHELF },
   restore: 'HIGH-PASS and LOW-PASS have no gain, so GAIN reads LOCKED. Tap TYPE and pick PEAK (BELL), LOW SHELF or HIGH SHELF to use it.',
@@ -122,7 +129,7 @@ export const EQ_WALK: Walk | undefined = {
   tour: [
     ...tourWith({
       display: {
-        line: 'The display: a steady 1 kHz (1,000 hertz) test tone enters at IN and passes the green EQ (EQUALIZER) stage to OUT. Turned up (a boost), it is louder and its wave bigger. Turned down (a cut), smaller.',
+        line: 'The display: a test tone at the band’s center frequency goes IN, through the green EQ (EQUALIZER) stage, to OUT. Turned up (a boost), it is louder and its wave bigger. Turned down (a cut), smaller.',
         introduces: ['display'],
         // A model: the same test wave whatever SOURCE plays, and the line is
         // true at every setting (at 0 dB nothing is turned up or down).
@@ -131,31 +138,31 @@ export const EQ_WALK: Walk | undefined = {
     })
       .slice(0, 1)
       // Owner 2026-12-01: "hide the eq curve when explaining the 1kHz tone
-      // call out". Only the wave box is lit; the EQ CURVE strip is covered
+      // call out". Only the wave box is lit; the FREQUENCY GRAPH is covered
       // until its own card (next) explains it.
-      .map((c) => ({ ...c, anchor: 'glass:wave' as const, hide: ['glass:curve' as const] })),
+      .map((c) => ({ ...c, anchor: 'eq.wave' as const, hide: ['eq.graph' as const] })),
     {
-      id: 'curve',
-      anchor: 'glass:curve',
-      title: 'THE EQ CURVE',
-      line: 'The EQ CURVE runs from 20 Hz (hertz) at the left to 20 kHz (k = 1,000 hertz) at the right. Its line shows how much each tone is turned up or down. Its dot is the test tone, at 1 kHz.',
+      id: 'graph',
+      anchor: 'eq.graph',
+      title: 'THE FREQUENCY GRAPH',
+      line: 'The FREQUENCY GRAPH shows how much each frequency is turned up or down, low at the left, high at the right. On the NO CHANGE line, nothing changes. The dot is the center frequency, the band’s middle.',
       requires: [],
     },
     ...tourWith({
       readouts: {
-        line: 'The readouts show TYPE, FREQ (FREQUENCY), GAIN and Q (quality factor, the band’s width). They give the band’s shape, where it sits, how much and how wide. Long-press one for its lesson.',
+        line: 'The readouts show TYPE, FREQ (FREQUENCY), GAIN and Q (quality factor, the band’s width). They give the band’s shape, its center frequency, how much it is turned up or down, and how wide it is.',
         introduces: ['bezel:type', 'bezel:freq', 'bezel:gain', 'bezel:q'],
         // About the readouts, true whatever the settings: assumes nothing.
         requires: [],
       },
     }).slice(1),
-    // ONE card for FREQ: its key and the slider are one control to the
-    // student (rule 16); FREQ is the page's only fader, on the lane from the start.
+    // ONE card for each slider: its key and its slider are one control to the
+    // student (rule 16). FREQ is on the lane when the page opens.
     {
       id: 'freq',
-      anchor: ['lane:freq', 'key:freq', 'bezel:freq', 'glass:curve'],
+      anchor: ['lane:freq', 'key:freq', 'bezel:freq', 'eq.graph'],
       title: 'FREQ',
-      line: 'FREQ sets where the band sits. The band is the group of tones the EQ changes. Drag the slider (or tap − or +) from 100 Hz to 8 kHz. Watch the band move along the EQ CURVE.',
+      line: 'FREQ sets the center frequency, the middle of the band. The band is the group of frequencies the EQ changes. Drag the slider from 100 Hz (hertz) to 8 kHz (k = 1,000 hertz). Watch it move on the graph.',
       introduces: ['lane:freq', 'key:freq'],
       tapTargets: ['lane:freq'],
       requires: [],
@@ -164,123 +171,121 @@ export const EQ_WALK: Walk | undefined = {
       'type',
       'key:type',
       'TYPE',
-      'Tap TYPE. A row of settings opens. Pick PEAK (BELL), LOW SHELF, HIGH SHELF, HIGH-PASS or LOW-PASS. That sets the band’s shape. Watch the line on the EQ CURVE change shape.',
-      ['bezel:type', 'glass:curve'],
+      'Tap TYPE. A row of settings opens. Pick PEAK (BELL), LOW SHELF, HIGH SHELF, HIGH-PASS or LOW-PASS. That picks the band’s shape, its EQ curve. Watch the line on the FREQUENCY GRAPH change shape.',
+      ['bezel:type', 'eq.graph'],
       ['key:type'],
       [],
     ),
-    controlCard(
-      'gain',
-      'key:gain',
-      'GAIN',
-      'Tap GAIN. A row of settings opens. Pick -12 dB, -6 dB, 0 dB, +6 dB or +12 dB (decibels). A plus value turns the band up, and a minus value turns it down. Watch the EQ CURVE rise or dip.',
-      ['bezel:gain', 'glass:curve'],
-      ['key:gain'],
-      [GAIN_OPENS],
-    ),
-    controlCard(
-      'q',
-      'key:q',
-      'Q',
-      'Tap Q. A row of settings opens. Pick 0.7 WIDE, 1.4, 4 or 8 NARROW. That sets how wide the band is. Watch the bell on the EQ CURVE get wider or thinner.',
-      ['bezel:q', 'glass:curve'],
-      ['key:q'],
-      [NEEDS.bell],
-    ),
+    // GAIN and Q: while the lane holds another slider, the card adds "Tap GAIN
+    // first to put it on the slider." (tapTargets laneHintFor), so the line
+    // itself starts at the drag and never says the tap twice.
+    {
+      id: 'gain',
+      anchor: ['lane:gain', 'key:gain', 'bezel:gain', 'eq.graph'],
+      title: 'GAIN',
+      line: 'GAIN sets how much the band is turned up or down. Drag the GAIN slider from -12 dB to +12 dB (decibels). Watch the band rise above NO CHANGE or dip below it on the FREQUENCY GRAPH.',
+      introduces: ['lane:gain', 'key:gain'],
+      tapTargets: ['lane:gain'],
+      requires: [GAIN_OPENS],
+    },
+    {
+      id: 'q',
+      anchor: ['lane:q', 'key:q', 'bezel:q', 'eq.graph'],
+      title: 'Q',
+      line: 'Q sets how wide the band is. Drag the Q slider from Q 0.7 WIDE to Q 8.0 NARROW. Watch the band around the dot get wider or thinner on the FREQUENCY GRAPH.',
+      introduces: ['lane:q', 'key:q'],
+      tapTargets: ['lane:q'],
+      requires: [NEEDS.bell],
+    },
     controlCard(
       'src',
       'key:src',
       'SOURCE',
-      'Tap SOURCE. A row of settings opens. Pick PINK NOISE, SINE 440 Hz or WHITE NOISE. That is what you hear. The display keeps drawing its own 1 kHz test tone.',
-      ['glass:in'],
+      'Tap SOURCE. A row of settings opens. Pick PINK NOISE, SINE 440 Hz or WHITE NOISE. That is what you hear. The display keeps drawing its own test tone.',
+      ['eq.in'],
       ['key:src'],
       [],
     ),
-    controlCard('play', 'play', 'PLAY', 'Tap the play button at the top to play the sound through the EQ, and tap it again to stop it. The display moves either way, sound on or off.', ['glass:in', 'glass:out'], ['play'], []),
+    controlCard('play', 'play', 'PLAY', 'Tap the play button at the top to play the sound through the EQ, and tap it again to stop it. The display moves either way, sound on or off.', ['eq.in', 'eq.out'], ['play'], []),
   ],
   // The lab's five GUIDED STEPS (content.ts eq), wired by position.
   steps: stepsWith('eq', [
-    // 1 · "Tap Q and pick 8 NARROW from its row of settings." The NOTICE ("the
-    // bell around the 1k dot turns thin") needs a boost and FREQ near 1k: asked
-    // first ("First, …") when the Tour left them elsewhere. TYPE PEAK (BELL) is
-    // a keep (asked only while off, its key pulsing) inside the done rule.
+    // 1 · "Drag the Q slider all the way up, to Q 8.0 NARROW." The NOTICE (the
+    // band around the dot gets thin, the frequencies near it turned up) needs a
+    // boost, asked first ("First, …") when the Tour left GAIN lower. TYPE PEAK
+    // (BELL) is a keep inside the done rule. The dot is the center frequency
+    // wherever FREQ sits, so FREQ is not asked for.
     {
       id: 'eq.narrow',
-      doneLine: 'You set Q to 8 NARROW, for a thin bell.',
-      done: { all: [KEEP_BELL.rule, { param: 'q', eq: 8 }] },
+      doneLine: 'You set Q to 8.0 NARROW, for a thin band.',
+      done: { all: [KEEP_BELL.rule, Q_NARROW] },
       keep: [KEEP_BELL],
-      requires: [NEEDS.boost, NEEDS.freq1k],
-      tapTargets: ['key:type', 'chip:type', 'key:q', 'chip:q'],
-      anchor: ['key:type', 'bezel:type', 'key:q', 'bezel:q', 'glass:curve'],
-      // The Q KEY, not the readout: at 375x667 the rolled-in card sits over the
-      // readout strip (checked on screen 2026-11-30); the dock is never covered.
-      noticeAnchor: ['glass:curve', 'key:q'],
+      requires: [NEEDS.boost],
+      tapTargets: ['key:type', 'chip:type', 'lane:q'],
+      anchor: ['key:type', 'bezel:type', 'lane:q', 'bezel:q', 'eq.graph'],
+      // The thin band around the dot, and the Q slider (never under the card;
+      // the readout strip is given up first at 375x667).
+      noticeAnchor: ['eq.center', 'lane:q'],
     },
-    // 2 · "Tap SOURCE and pick PINK NOISE … Then tap the play button at the top, and tap Q to
-    // switch between 8 NARROW and 0.7 WIDE." A listening step (NEXT). Q leaves 8 NARROW for 0.7 WIDE while
-    // PINK NOISE plays. "A thin ringing tone … a broad change in the sound" is a boosted
-    // bell (KEEP_BELL, KEEP_BOOST). ▶ is in the done rule, so on the web (▶
-    // grayed) the card says why and shows NEXT.
+    // 2 · "Tap SOURCE … PINK NOISE … the play button at the top. Then drag the Q
+    // slider from Q 8.0 NARROW down to Q 0.7 WIDE." A listening step (NEXT).
+    // Q 8 (step 1 leaves it there), then Q 0.7, while PINK NOISE plays a
+    // boosted bell (KEEP_BELL, KEEP_BOOST). ▶ is in the done rule, so on the
+    // web (▶ grayed) the card says why and shows NEXT.
     {
       id: 'eq.listen',
-      doneLine: 'You played PINK NOISE and switched Q to 0.7 WIDE.',
-      done: { all: [{ state: 'source', eq: 'pink' }, { state: 'playing' }, KEEP_BELL.rule, KEEP_BOOST.rule, { seq: [{ param: 'q', eq: 8 }, { param: 'q', eq: 0.7 }] }] },
+      doneLine: 'You played PINK NOISE and dragged Q to 0.7 WIDE.',
+      done: { all: [{ state: 'source', eq: 'pink' }, { state: 'playing' }, KEEP_BELL.rule, KEEP_BOOST.rule, { seq: [Q_NARROW, Q_WIDE] }] },
       keep: [KEEP_BELL, KEEP_BOOST],
       requires: [NEEDS.bell, NEEDS.boost],
       // TYPE and GAIN pulse (and light) only while their keep hint shows.
-      tapTargets: ['key:type', 'chip:type', 'key:gain', 'chip:gain', 'key:src', 'chip:src', 'play', 'key:q', 'chip:q'],
-      anchor: ['key:src', 'play', 'key:q', 'bezel:q', 'glass:curve'],
-      noticeAnchor: ['glass:curve', 'bezel:q'],
+      tapTargets: ['key:type', 'chip:type', 'lane:gain', 'key:src', 'chip:src', 'play', 'lane:q'],
+      anchor: ['key:src', 'play', 'lane:q', 'bezel:q', 'eq.center'],
+      noticeAnchor: ['eq.graph', 'lane:q'],
     },
-    // 3 · "Keep it playing and drag the FREQ slider from the bottom to the top." The ends a hair
-    // inside ±4 % (104 Hz, 7,700 Hz); hold − / + lands on 100 Hz / 8,000 Hz.
-    // Judged on release, the bottom first.
+    // 3 · "Keep it playing and drag the FREQ slider from the bottom to the top."
+    // The ends a hair inside ±4 % (104 Hz, 7,700 Hz); hold − / + lands on
+    // 100 Hz / 8,000 Hz. Judged on release, the bottom first. The lane holds Q
+    // after step 2: the card adds "Tap FREQ first to put it on the slider."
     {
       id: 'eq.sweep',
       doneLine: 'You moved FREQ from 100 Hz to 8 kHz.',
       done: { all: [{ state: 'playing' }, KEEP_BELL.rule, KEEP_BOOST.rule, { seq: [{ param: 'freq', max: 104, show: 100 }, { param: 'freq', min: 7700, show: 8000 }] }] },
       keep: [KEEP_BELL, KEEP_BOOST],
       requires: [NEEDS.bell, NEEDS.boost],
-      tapTargets: ['key:type', 'chip:type', 'key:gain', 'chip:gain', 'play', 'lane:freq'],
-      anchor: ['lane:freq', 'bezel:freq', 'glass:curve'],
-      noticeAnchor: ['glass:dot1k', 'glass:out'],
+      tapTargets: ['key:type', 'chip:type', 'lane:gain', 'play', 'lane:freq'],
+      anchor: ['lane:freq', 'bezel:freq', 'eq.graph'],
+      // "The band and its dot move" on the graph; "the wave on OUT is biggest".
+      noticeAnchor: ['eq.graph', 'eq.out'],
     },
-    // 4 · "Tap GAIN and pick +6 dB, then -6 dB. Leave FREQ where it is." GAIN opens at +6 dB,
-    // so the sequence starts there and ends on -6 dB. "The bell turns from a bump up into a dip" needs PEAK.
+    // 4 · "Drag the GAIN slider to +6 dB, then to -6 dB. Leave FREQ where it
+    // is." GAIN opens at +6 dB, so the sequence usually starts there and ends
+    // on -6 dB. "The band turns from a bump up into a dip" needs PEAK (BELL).
     {
       id: 'eq.boostcut',
       doneLine: 'You compared GAIN at +6 dB and -6 dB.',
-      done: { seq: [{ param: 'gain', eq: 6 }, { param: 'gain', eq: -6 }] },
+      done: { seq: [{ param: 'gain', near: 6 }, { param: 'gain', near: -6 }] },
       requires: [NEEDS.bell],
-      tapTargets: ['key:gain', 'chip:gain'],
-      anchor: ['key:gain', 'bezel:gain', 'glass:curve'],
-      noticeAnchor: ['glass:curve', 'bezel:gain'],
+      tapTargets: ['lane:gain'],
+      anchor: ['lane:gain', 'bezel:gain', 'eq.graph'],
+      noticeAnchor: ['eq.graph', 'lane:gain'],
     },
-    // 5 · "Tap TYPE and pick HIGH-PASS from its row of settings." (owner-approved
-    // C1, 2026-11-30). The NOTICE's "GAIN and Q now read LOCKED" is the
-    // high-pass itself (ignoredBy), so its own task is all it needs.
+    // 5 · "Tap TYPE and pick HIGH-PASS from its row of settings." The NOTICE's
+    // "GAIN and Q now read LOCKED" and "the line left of the dot drops off the
+    // bottom" are the high-pass itself (ignoredBy; EqFlow runs a pass filter's
+    // line off the floor), so its own task is all it needs.
     {
       id: 'eq.highpass',
       doneLine: 'You picked HIGH-PASS. GAIN and Q are now locked.',
       done: { param: 'type', eq: HIGH_PASS },
       requires: [],
       tapTargets: ['key:type', 'chip:type'],
-      anchor: ['key:type', 'bezel:type', 'glass:curve'],
-      noticeAnchor: ['glass:curve', 'key:gain', 'key:q'],
+      anchor: ['key:type', 'bezel:type', 'eq.graph'],
+      noticeAnchor: ['eq.graph', 'key:gain', 'key:q'],
     },
   ]),
   freePlay: 'You’ve tried every control. Play freely.',
-  glass: {
-    // Measured 2026-12-01 at 375x812 on the M glass (the labeled strip): the
-    // display is [11,115,353,194]; wave canvas y 127 h 71; strip y 201 h 92;
-    // the strip's plot runs y 17-60 and x 58 to w-12 (fxAnim EQ_GUT, EQ_PT, EQ_PB).
-    wave: { x: 0, y: 0.062, w: 1, h: 0.366 },
-    in: { x: 0, y: 0.062, w: 0.4, h: 0.366 },
-    out: { x: 0.44, y: 0.062, w: 0.56, h: 0.366 },
-    curve: { x: 0, y: 0.443, w: 1, h: 0.474 },
-    dot1k: { x: 0.588, y: 0.531, w: 0.06, h: 0.222 },
-  },
   paramControls: { source: 'src', playing: 'play' },
   labels: { freq: 'FREQ', type: 'TYPE', gain: 'GAIN', q: 'Q', src: 'SOURCE' },
-  introduces: ['display', 'bezel:type', 'bezel:freq', 'bezel:gain', 'bezel:q', 'lane:freq', 'key:freq', 'key:type', 'key:gain', 'key:q', 'key:src', 'play'],
+  introduces: ['display', 'bezel:type', 'bezel:freq', 'bezel:gain', 'bezel:q', 'lane:freq', 'key:freq', 'key:type', 'lane:gain', 'key:gain', 'lane:q', 'key:q', 'key:src', 'play'],
 };

@@ -28,8 +28,8 @@ test('EQ hero: the curve has its own strip, never drawn inside the wave box', ()
 test('EQ hero: one steady test tone drawn in true time over one window (owner pick A, 2026-12-01)', () => {
   const eq = block(anim, 'function EqFlow(', '// ─────────────────────────────────────────────────────────── delay flow ──');
   assert.match(anim, /const EQ_TONE_HZ = 1000;/);
-  assert.match(anim, /const EQ_WINDOW_MS = \d+;/);
-  assert.match(eq, /const k = \(PI2 \* EQ_TONE_HZ \* EQ_WINDOW_MS\) \/ 1000 \/ w;/);
+  assert.match(anim, /const EQ_TONE_CYCLES = 8;/);
+  assert.match(eq, /const k = \(PI2 \* EQ_TONE_CYCLES\) \/ w;/);
   assert.doesNotMatch(anim, /EQ_CYCLES/);
 });
 

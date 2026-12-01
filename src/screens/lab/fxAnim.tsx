@@ -50,6 +50,7 @@ import {
   type SharedValue,
 } from 'react-native-reanimated';
 import { STEREO_TEST_LR_RAD, distShape, eqResponseDb, type EqBandSpec } from '../../features/lab/fxViz';
+import { useGuideRegion } from '../../features/lab/screenGuide/guideRegions';
 import { eqBandMarkHz, eqCurvePoints, eqCurveX, eqCurveY } from './fxEqCurve';
 import { usePhaseClock } from './foundations/viz';
 import {
@@ -631,9 +632,16 @@ function ioScaled(ts: number) {
 // whole band, with one dot at the tone.
 // Round 3 (lab-art grading 2026-10-16) still holds: the curve has its OWN
 // strip under the wave box, and the box spans a true time window.
+// THE TEST TONE SITS AT THE BAND'S CENTER FREQUENCY (owner 2026-12-01: "when
+// moving the gain the upper display waveform on the post EQ out does not
+// reflect with height change corresponding to gain adjustments"): a fixed
+// 1 kHz tone ignored GAIN whenever the band sat elsewhere. Now OUT is always
+// the gain the band gives its own center (its cutoff on a pass filter), so
+// every GAIN move shows. EQ_TONE_HZ is only the fallback for no single band.
 const EQ_TONE_HZ = 1000;
-/** The wave box's true time span, ms (the whole panel width): 8 cycles of 1 kHz. */
-const EQ_WINDOW_MS = 8;
+/** Whole cycles the wave box shows across its width, whatever the center
+ *  frequency (no time axis is drawn, so the window follows the tone). */
+const EQ_TONE_CYCLES = 8;
 const TRAVEL_PX_PER_RAD = 13;
 /** IN height as a share of the box's half-height. Linear and honest: +12 dB
  *  (×4) reaches the full half-height, −12 dB (×¼) is a quarter of IN. */
@@ -646,7 +654,9 @@ const EQ_STRIP_GAP = 3;
 const EQ_WAVE_H = FLOW_H - 44 - EQ_STRIP_GAP;
 /** The strip's ± dB: the lab's GAIN tops out at ±12 dB, which fills it. */
 const EQ_STRIP_RANGE_DB = 12;
-const EQ_STRIP_TITLE = 'EQ CURVE: how much each pitch is turned up or down';
+// Owner 2026-12-01: the line graph is the FREQUENCY GRAPH ("EQ curves" are the
+// filter shapes: cut, pass, band-pass, shelf, bell).
+const EQ_STRIP_TITLE = 'FREQUENCY GRAPH: how much each frequency is turned up or down';
 /** The strip's layout (glass units): left words gutter, plot top / bottom. */
 const EQ_GUT = 58;
 const EQ_PT = 17;
@@ -664,7 +674,8 @@ function EqFlow({ w, h, active, label, bands }: { w: number; h: number; active: 
   const stageX = w * STAGE_FRAC;
   const phase = usePhaseClock(active, 0.5);
   // The gain the band gives the tone — the EXACT fxViz curve math, linear.
-  const toneGain = useMemo(() => Math.min(Math.pow(10, eqResponseDb(bands, EQ_TONE_HZ) / 20), 4), [bands]);
+  const toneHz = bands.length === 1 ? bands[0].freq : EQ_TONE_HZ;
+  const toneGain = useMemo(() => Math.min(Math.pow(10, eqResponseDb(bands, toneHz) / 20), 4), [bands, toneHz]);
   // THE RESPONSE CURVE (owner hold #27, 2026-10-14: it must be on the display)
   // in its own strip: 20 Hz → 20 kHz across, 0 dB on the strip's zero line,
   // from eqResponseDb on the SAME band the DSP runs. The dot is the wave's
@@ -678,18 +689,45 @@ function EqFlow({ w, h, active, label, bands }: { w: number; h: number; active: 
   const x1 = w - 12;
   const mid = (EQ_PT + EQ_PB) / 2;
   const halfH = (EQ_PB - EQ_PT) / 2;
-  const toneDb = eqResponseDb(bands, EQ_TONE_HZ);
-  const dotX = eqCurveX(EQ_TONE_HZ, x0, x1);
-  const dotY = eqCurveY(toneDb, mid, halfH, EQ_STRIP_RANGE_DB);
+  // THE DOT is the band's CENTER FREQUENCY, the middle of the band (owner
+  // 2026-12-01); on a pass filter, its cutoff. It sits on the line there.
+  const centerHz = bands.length === 1 ? bands[0].freq : EQ_TONE_HZ;
+  const centerDb = eqResponseDb(bands, centerHz);
+  const dotX = eqCurveX(centerHz, x0, x1);
+  const dotY = eqCurveY(centerDb, mid, halfH, EQ_STRIP_RANGE_DB);
+  const isPass = bands.length === 1 && (bands[0].type === 'highPass' || bands[0].type === 'lowPass');
   const curve = useMemo(() => {
     const centre = bands.length === 1 ? bands[0].freq : undefined;
     const pts = eqCurvePoints((f) => eqResponseDb(bands, f), x0, x1, mid, halfH, centre, EQ_STRIP_RANGE_DB);
+    // A pass filter keeps falling past the graph's floor (owner 2026-12-01:
+    // clamped at the floor, HIGH-PASS and LOW-PASS "go flat and therefore look
+    // like shelf EQs"). The line runs down OFF the graph instead of riding
+    // along its bottom edge.
+    const floor = -EQ_STRIP_RANGE_DB;
     const line = Skia.Path.Make();
-    pts.forEach((pt, i) => (i === 0 ? line.moveTo(pt.x, pt.y) : line.lineTo(pt.x, pt.y)));
-    const area = line.copy();
-    area.lineTo(x1, mid);
-    area.lineTo(x0, mid);
-    area.close();
+    let pen = false;
+    let clipped = false;
+    for (let i = 0; i < pts.length; i++) {
+      const pt = pts[i];
+      if (pt.db >= floor) {
+        if (!pen) {
+          if (i > 0) line.moveTo(pt.x, EQ_PB);
+          else line.moveTo(pt.x, pt.y);
+          if (i > 0) line.lineTo(pt.x, pt.y);
+          pen = true;
+        } else line.lineTo(pt.x, pt.y);
+      } else {
+        clipped = true;
+        if (pen) line.lineTo(pt.x, EQ_PB);
+        pen = false;
+      }
+    }
+    const area = clipped ? Skia.Path.Make() : line.copy();
+    if (!clipped) {
+      area.lineTo(x1, mid);
+      area.lineTo(x0, mid);
+      area.close();
+    }
     const dots = Skia.Path.Make();
     dots.addCircle(dotX, dotY, 3);
     const ticks = Skia.Path.Make();
@@ -711,13 +749,25 @@ function EqFlow({ w, h, active, label, bands }: { w: number; h: number; active: 
     }
     return { line, area, dots, ticks, mark };
   }, [bands, x0, x1, mid, halfH, dotX, dotY]);
+  // The walk lights these by name (spots.ts free-form dotted ids): the drawing
+  // says where its own parts are, so the spots stay right at every size.
+  const waveRef = useRef<View>(null);
+  const inRef = useRef<View>(null);
+  const outRef = useRef<View>(null);
+  const graphRef = useRef<View>(null);
+  const centerRef = useRef<View>(null);
+  useGuideRegion('eq.wave', waveRef);
+  useGuideRegion('eq.in', inRef);
+  useGuideRegion('eq.out', outRef);
+  useGuideRegion('eq.graph', graphRef);
+  useGuideRegion('eq.center', centerRef);
   /** A label over the strip: glass units in, points x ts out. */
   const lbl = (left: number, top: number, width: number, align: 'left' | 'center' | 'right') => ({
     left: left * ts, top: top * ts, width: width * ts, textAlign: align, fontSize: 9 * ts,
   });
   const g = useGlide(toneGain);
-  // True time: k = 2π · f · window / w (radians per glass unit).
-  const k = (PI2 * EQ_TONE_HZ * EQ_WINDOW_MS) / 1000 / w;
+  // EQ_TONE_CYCLES whole cycles across the box (radians per glass unit).
+  const k = (PI2 * EQ_TONE_CYCLES) / w;
   const A = (hw / 2 - 6) * EQ_TONE_IN;
 
   const inPath = useDerivedValue(() => {
@@ -753,11 +803,15 @@ function EqFlow({ w, h, active, label, bands }: { w: number; h: number; active: 
 
   return (
     <View>
-      <FlowScene w={w} h={hw} label={label}>
-        <Path path={inPath} color={DIM} style="stroke" strokeWidth={1.2} opacity={0.9} />
-        <FlowGlow path={outPath} width={1.6} />
-      </FlowScene>
-      <View style={{ width: w * ts, height: sh * ts, marginTop: EQ_STRIP_GAP * ts }}>
+      <View ref={waveRef} collapsable={false}>
+        <FlowScene w={w} h={hw} label={label}>
+          <Path path={inPath} color={DIM} style="stroke" strokeWidth={1.2} opacity={0.9} />
+          <FlowGlow path={outPath} width={1.6} />
+        </FlowScene>
+        <View ref={inRef} collapsable={false} pointerEvents="none" style={{ position: 'absolute', left: 0, top: 0, width: (stageX - 8) * ts, height: hw * ts }} />
+        <View ref={outRef} collapsable={false} pointerEvents="none" style={{ position: 'absolute', left: (stageX + 8) * ts, top: 0, width: (w - stageX - 8) * ts, height: hw * ts }} />
+      </View>
+      <View ref={graphRef} collapsable={false} style={{ width: w * ts, height: sh * ts, marginTop: EQ_STRIP_GAP * ts }}>
         <Canvas style={{ position: 'absolute', width: w * ts, height: sh * ts }}>
           <Group transform={[{ scale: ts }]}>
             <RoundedRect x={0} y={0} width={w} height={sh} r={6} color={BG} />
@@ -783,7 +837,8 @@ function EqFlow({ w, h, active, label, bands }: { w: number; h: number; active: 
         <Text style={[flowStyles.stripDim, lbl(x0, EQ_PB + 16, 120, 'left')]}>LOW PITCH (BASS)</Text>
         <Text style={[flowStyles.stripDim, lbl((x0 + x1) / 2 - 30, EQ_PB + 16, 60, 'center')]}>MIDS</Text>
         <Text style={[flowStyles.stripDim, lbl(x1 - 120, EQ_PB + 16, 120, 'right')]}>HIGH PITCH (TREBLE)</Text>
-        <Text style={[flowStyles.note, lbl(dotX - 76, dotY <= mid ? mid + 2 : mid - 13, 72, 'right')]}>the test tone</Text>
+        <View ref={centerRef} collapsable={false} pointerEvents="none" style={{ position: 'absolute', left: (dotX - 11) * ts, top: EQ_PT * ts, width: 22 * ts, height: (EQ_PB - EQ_PT) * ts }} />
+        <Text style={[flowStyles.note, lbl(dotX - 96, dotY <= mid ? mid + 2 : mid - 13, 92, 'right')]}>{isPass ? 'cutoff frequency' : 'center frequency'}</Text>
       </View>
     </View>
   );

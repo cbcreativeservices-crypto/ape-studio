@@ -172,6 +172,11 @@ function eqBandOf(v: Record<number, number>): EqBandSpec {
   };
 }
 
+/** The Q slider's word (D75): WIDE under 1.4, NARROW from 4 up, MEDIUM between. */
+export function eqQWord(q: number): 'WIDE' | 'MEDIUM' | 'NARROW' {
+  return q < 1.4 ? 'WIDE' : q < 4 ? 'MEDIUM' : 'NARROW';
+}
+
 /** Bands 1–5 off: the EQ audition modules push up to six live bands and a
  *  reset clears only `enabled`, so without this an audition's bands stay in the
  *  sound while the curve draws band 0 alone. The screen says the curve is
@@ -183,14 +188,14 @@ const eqConfig: FxLabConfig = {
   guide: equalizerScreenGuide,
   accuracy: false,
   // Phase 2 (S3 silent path): the lab’s own line says what to watch with sound off.
-  soundOffLine: 'Sound off? The picture shows what you would hear: move FREQ, GAIN and Q and watch the wave on OUT get bigger or smaller.',
+  soundOffLine: 'Sound off? The picture shows what you would hear: move FREQ, GAIN and Q and watch the band on the FREQUENCY GRAPH and the wave on OUT.',
   fxId: FX.eq,
   title: 'EQUALIZER LAB',
   subtitle: 'Boost · Cut · Q · Filter shapes',
   intro:
-    'Shape the balance of frequencies and SEE the curve you are applying. One band, four ' +
-    'controls — the response curve below is exactly the filter the audio runs through.',
-  exploreCaption: 'Pick a filter shape, place it, and watch the curve — then play pink noise through it.',
+    'Shape the balance of frequencies and SEE what one band does on the FREQUENCY GRAPH. One band, ' +
+    'four controls. The graph is worked out from the same math as the filter the audio runs through.',
+  exploreCaption: 'Pick a filter shape, set its center frequency, and watch the FREQUENCY GRAPH. Then play pink noise through it.',
   sources: [SRC_PINK, srcSine(440), SRC_WHITE],
   fixed: EQ_OTHER_BANDS_OFF,
   params: [
@@ -221,6 +226,14 @@ const eqConfig: FxLabConfig = {
       label: 'GAIN', paramId: EQ_GAIN, lessonKey: 'gain',
       choices: [-12, -6, 0, 6, 12].map((g) => ({ label: `${g > 0 ? '+' : ''}${g} dB`, value: g })),
       initial: 6,
+      // Its own slider too (owner 2026-12-01): drag the band up and down.
+      fader: {
+        min: -12, max: 12, snap: (v) => Math.round(v * 2) / 2,
+        format: (v) => `${v > 0 ? '+' : ''}${Number.isInteger(v) ? v : v.toFixed(1)} dB`,
+        // The key and the readout cell print the same half step as the lane
+        // (seen 2026-12-01: -5.5 dB read "-5" on the GAIN cell).
+        formatShort: (v) => `${v > 0 ? '+' : ''}${Number.isInteger(v) ? v : v.toFixed(1)}`,
+      },
     },
     {
       label: 'Q (BANDWIDTH)', short: 'Q', paramId: EQ_Q, lessonKey: 'q',
@@ -231,6 +244,15 @@ const eqConfig: FxLabConfig = {
         { label: '8 NARROW', value: 8 },
       ],
       initial: 1.4,
+      // Its own slider too (owner 2026-12-01): drag the band wide or narrow.
+      // D75: the readout shows its number beside its word (the old chips' WIDE
+      // and NARROW, with MEDIUM between: 1.4 is about an octave wide, 4 about
+      // a third of one).
+      fader: {
+        min: 0.7, max: 8, log: true, snap: (v) => Math.round(v * 10) / 10,
+        format: (v) => `Q ${v.toFixed(1)} ${eqQWord(v)}`,
+        formatShort: (v) => v.toFixed(1),
+      },
     },
   ],
   bezel: [
@@ -300,7 +322,7 @@ const eqConfig: FxLabConfig = {
         1: 'A shelf lowers everything below 100 Hz together, so the bass around the hum goes down too.',
         2: 'A high-pass at 200 Hz removes everything below it, including the bass you wanted to keep.',
       },
-      wrongHint: 'Set Q to 8 NARROW and watch how little of the curve moves.',
+      wrongHint: 'Drag the Q slider to Q 8.0 NARROW and watch how little of the FREQUENCY GRAPH moves.',
     },
     {
       question: 'A HIGH-PASS filter is set at 250 Hz. What does the GAIN control do to it?',
@@ -317,7 +339,7 @@ const eqConfig: FxLabConfig = {
       // A reason per wrong option (phase 2, F5's `why`): names the mix-up, never the answer.
       why: {
         0: 'A pass filter has no depth to set: past the cutoff it keeps falling on its fixed slope.',
-        2: 'Lifting everything above a frequency is a shelf’s job. Watch the curve above 250 Hz while you try GAIN.',
+        2: 'Turning up everything above a frequency is a shelf’s job. Pick HIGH SHELF and watch the FREQUENCY GRAPH above 250 Hz while you drag GAIN.',
       },
       wrongHint: 'Switch TYPE to HIGH-PASS, then tap the GAIN key and read what it says.',
     },

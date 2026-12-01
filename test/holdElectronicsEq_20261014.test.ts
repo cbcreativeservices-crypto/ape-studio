@@ -164,7 +164,8 @@ describe('#27 — FX EQ draws the bell on the display', () => {
     assert.match(anim, /<Path path=\{curve\.line\} color=\{STAGE_GREEN\} style="stroke"/);
     // LABELED (owner 2026-12-01): it says what it is, and an RTA-style Hz row
     // runs 20 Hz to 20 kHz under it. Every label rides the stage text scale (≥ 9 pt at 1×).
-    assert.match(anim, /const EQ_STRIP_TITLE = 'EQ CURVE: how much each pitch is turned up or down';/);
+    // Owner 2026-12-01 (rule 35): the line graph is the FREQUENCY GRAPH ("EQ curves" are the filter shapes).
+    assert.match(anim, /const EQ_STRIP_TITLE = 'FREQUENCY GRAPH: how much each frequency is turned up or down';/);
     assert.match(anim, /\[20, '20'\], \[50, '50'\], \[100, '100'\], \[200, '200'\], \[500, '500'\],\s*\[1000, '1k'\], \[2000, '2k'\], \[5000, '5k'\], \[10000, '10k'\], \[20000, '20k'\],/);
     assert.match(anim, /textAlign: align, fontSize: 9 \* ts,/);
   });

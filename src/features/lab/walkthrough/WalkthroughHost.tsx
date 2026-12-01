@@ -980,8 +980,11 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
       ? [...list(view.step.anchor), ...(doNow?.tap ?? [])].filter((a) => !noticeKeys.has(a) && !(restore?.tap ?? []).includes(a))
       : [],
   );
-  const litShown = L ? L.lit.filter((l) => l.touch || !heldKeys.has(l.key)) : [];
-  const tapNow = L
+  // Only THIS card's spots light (owner 2026-12-01: after NEXT "the last button
+  // remains highlighted for a while along with the new button. That makes it
+  // confusing"). Until the new card is measured, nothing old stays lit.
+  const litShown = L && placed ? L.lit.filter((l) => l.touch || !heldKeys.has(l.key)) : [];
+  const tapNow = L && placed
     ? pulseTargets(
         nextHeld ? tapList.filter((a) => (restore?.tap ?? []).includes(a)) : tapList,
         tapCtx,

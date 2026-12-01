@@ -146,7 +146,8 @@ describe('F7-5 · Flanger: "evenly spaced" says in Hz, and why the octave axis b
 describe('F7-6 · silent first step in every effect lab’s EXPLORE start', () => {
   // [guide file, the export, the silent first action the start must open with]
   const LABS: [string, string, RegExp][] = [
-    ['src/screens/lab/eq/equalizerScreenGuides.ts', 'EQUALIZER_SCREEN_GUIDES', /^Drag the FREQ fader and watch the bump/],
+    // Owner 2026-12-01 (rule 35, sliders): the band and its dot on the FREQUENCY GRAPH.
+    ['src/screens/lab/eq/equalizerScreenGuides.ts', 'EQUALIZER_SCREEN_GUIDES', /^Drag the FREQ slider and watch the band and its dot move on the FREQUENCY GRAPH/],
     ['src/screens/lab/compressionScreenGuides.ts', 'COMPRESSION_SCREEN_GUIDES', /^Drag THRESH down and watch the amber strip under OUT/],
     ['src/screens/lab/gateScreenGuides.ts', 'GATE_SCREEN_GUIDES', /^Drag THRESH up to −20 dB/],
     ['src/screens/lab/limiterScreenGuides.ts', 'LIMITER_SCREEN_GUIDES', /^Drag CEILING down and watch OUT/],

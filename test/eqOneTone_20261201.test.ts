@@ -24,27 +24,33 @@ test('one steady 1 kHz tone, centered on the scene’s one zero line (no lanes, 
 });
 
 test('OUT height is the exact linear gain at the tone (honest), and +12 dB still fits', () => {
-  assert.match(eq, /Math\.min\(Math\.pow\(10, eqResponseDb\(bands, EQ_TONE_HZ\) \/ 20\), 4\)/);
+  assert.match(eq, /Math\.min\(Math\.pow\(10, eqResponseDb\(bands, toneHz\) \/ 20\), 4\)/);
   assert.match(eq, /const amp = A \* g\.value;/);
   assert.match(anim, /const EQ_TONE_IN = 0\.24;/);
   assert.ok(0.24 * 4 <= 1, '+12 dB (×4) stays inside the half-height');
 });
 
-test('the strip marks the tone with one dot, and every word says one tone', () => {
+test('the strip marks the band’s CENTER FREQUENCY with one dot (owner 2026-12-01), and every word says one test tone', () => {
   assert.match(eq, /dots\.addCircle\(dotX, dotY, 3\);/);
-  assert.match(eq, /const dotX = eqCurveX\(EQ_TONE_HZ, x0, x1\);/);
-  assert.match(eq, />the test tone<\/Text>/);
+  // The dot is the band's center frequency (the middle of the band); on a pass filter, its cutoff.
+  assert.match(eq, /const centerHz = bands\.length === 1 \? bands\[0\]\.freq : EQ_TONE_HZ;/);
+  assert.match(eq, /const dotX = eqCurveX\(centerHz, x0, x1\);/);
+  assert.match(eq, /\{isPass \? 'cutoff frequency' : 'center frequency'\}/);
   const walk = code('src/screens/lab/walks/eqWalk.ts');
-  assert.match(walk, /a steady 1 kHz \(1,000 hertz\) test tone enters at IN/);
+  assert.match(walk, /a test tone at the band’s center frequency goes IN/);
+  assert.match(walk, /The dot is the center frequency, the band’s middle\./);
   for (const p of ['src/screens/lab/walks/eqWalk.ts', 'src/features/lab/guidedLessons/content.ts', 'src/screens/lab/fxLabConfigs.tsx', 'src/screens/lab/eq/equalizerScreenGuides.ts']) {
     assert.doesNotMatch(code(p), /three test tones|test wave of three tones|one per lane|150 Hz, 1k and 6k dots|150 Hz · 1k · 6k tones/, p);
   }
 });
 
-test('the display card lights only the wave and HIDES the EQ CURVE strip until its own card (owner 2026-12-01)', () => {
+test('the display card lights only the wave and HIDES the FREQUENCY GRAPH until its own card (owner 2026-12-01), by the drawing’s own spots', () => {
   const walk = code('src/screens/lab/walks/eqWalk.ts');
-  assert.match(walk, /\.map\(\(c\) => \(\{ \.\.\.c, anchor: 'glass:wave' as const, hide: \['glass:curve' as const\] \}\)\)/);
-  assert.match(walk, /wave: \{ x: 0, y: 0\.062, w: 1, h: 0\.366 \}/);
+  assert.match(walk, /\.map\(\(c\) => \(\{ \.\.\.c, anchor: 'eq\.wave' as const, hide: \['eq\.graph' as const\] \}\)\)/);
+  // The drawing registers the spots itself (no glass fractions: they broke on wide screens).
+  assert.match(anim, /useGuideRegion\('eq\.wave', waveRef\);/);
+  assert.match(anim, /useGuideRegion\('eq\.graph', graphRef\);/);
+  assert.doesNotMatch(walk, /glass:|glass: \{/);
   const host = code('src/features/lab/walkthrough/WalkthroughHost.tsx');
   assert.match(host, /const hideKey = view\?\.kind === 'tour' \? \(view\.card\.hide \?\? \[\]\)\.join\('\|'\) : '';/);
   assert.match(host, /hidePane: \{ position: 'absolute', backgroundColor: '#000'/);

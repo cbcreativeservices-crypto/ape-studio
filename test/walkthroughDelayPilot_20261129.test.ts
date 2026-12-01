@@ -1093,7 +1093,7 @@ describe('16. done, then the next task (owner 2026-11-29: "each task/assignment 
   it('wired: held spots stay dim and do not pulse until lit, but the card is placed clear of them all along (it never moves)', () => {
     const host = code('src/features/lab/walkthrough/WalkthroughHost.tsx');
     assert.match(host, /const nextHeld =\s*view\.kind === 'do' && view\.notice != null && !nextTaskLit\(\{ flipAt: flipAtRef\.current, now: Date\.now\(\), touchedNext \}\);/);
-    assert.match(host, /const litShown = L \? L\.lit\.filter\(\(l\) => l\.touch \|\| !heldKeys\.has\(l\.key\)\) : \[\];/);
+    assert.match(host, /const litShown = L && placed \? L\.lit\.filter\(\(l\) => l\.touch \|\| !heldKeys\.has\(l\.key\)\) : \[\];/);
     assert.match(host, /nextHeld \? tapList\.filter\(\(a\) => \(restore\?\.tap \?\? \[\]\)\.includes\(a\)\) : tapList,/);
     const placed = host.indexOf('const slot: CardSlot | null =');
     assert.ok(placed > 0 && host.indexOf('const nextHeld =') > placed, 'placement is decided before (and without) the hold');

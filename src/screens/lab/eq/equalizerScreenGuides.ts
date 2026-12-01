@@ -7,8 +7,8 @@
  * with three tabs, so the guides are keyed by the shell's tab id — the same
  * shape as the sibling effect labs (chorusScreenGuides.ts and others):
  *   explore — the rack: the animated EqFlow hero (fxAnim), the bezel
- *             (TYPE · FREQ · GAIN · Q), the dock (FREQ fader · TYPE · GAIN ·
- *             Q · SOURCE), the header ▶, LAB NOTES (DESIGNED RESPONSE + its
+ *             (TYPE · FREQ · GAIN · Q), the dock (FREQ slider · TYPE · GAIN
+ *             slider · Q slider · SOURCE), the header ▶, LAB NOTES (DESIGNED RESPONSE + its
  *             caption, THE AUDIO PATH, two CHECK YOURSELF cards, ⓘ GUIDED
  *             LESSON);
  *   learn   — the reading page (the 'eq' guided lesson in full);
@@ -38,37 +38,37 @@ export const EQUALIZER_SCREEN_GUIDES: Record<EqualizerScreenId, ScreenGuide> = {
   // ── EXPLORE — the rack ────────────────────────────────────────────────────
   explore: {
     intro: {
-      learning: 'How one EQ band reshapes a sound: TYPE picks the shape, FREQ where it acts, GAIN how far it lifts or cuts, and Q how wide it reaches.',
-      start: 'Drag the FREQ fader and watch the bump on the EQ CURVE. The wave on OUT is biggest on the 1 kHz dot. Switch Q between 0.7 WIDE and 8 NARROW. Then tap ▶ with PINK NOISE.',
+      learning: 'How one EQ band changes a sound: TYPE picks the shape, FREQ its center frequency, GAIN how much it turns up or down, and Q how wide it reaches.',
+      start: 'Drag the FREQ slider and watch the band and its dot move on the FREQUENCY GRAPH. The test tone moves with the dot. Tap Q and drag its slider. Then tap ▶ with PINK NOISE.',
     },
     seeing: [
-      'The moving picture is a model, not the SOURCE you hear: a steady 1 kHz test tone goes IN, through the green EQ stage, and OUT. Turned up (a boost), it is louder and its wave bigger. Turned down (a cut), smaller.',
-      'Under it, the EQ CURVE strip runs from 20 Hz to 20 kHz. Above NO CHANGE is louder, below is quieter. Its dot is the 1 kHz tone.',
-      'TYPE, FREQ, GAIN and Q on the frame show your band’s settings.',
+      'The moving picture is a model, not the SOURCE you hear: a test tone at the band’s center goes IN, through the green EQ, and OUT. Turned up (a boost), it is louder and its wave bigger. Turned down (a cut), smaller.',
+      'Under it, the FREQUENCY GRAPH runs from 20 Hz to 20 kHz. Above NO CHANGE is louder, below is quieter. Its dot is the band’s center frequency.',
+      'The frame shows the band’s TYPE, FREQ, GAIN and Q.',
     ],
     control: [
-      'Slide the FREQ fader to place the band anywhere from 100 Hz to 8 kHz.',
+      'Drag the FREQ slider to set the center frequency anywhere from 100 Hz to 8 kHz.',
       'Tap TYPE to pick the shape: PEAK (BELL), LOW SHELF, HIGH SHELF, HIGH-PASS or LOW-PASS. Each comes with a one-line description.',
-      'Tap GAIN for −12, −6, 0, +6 or +12 dB, and Q for 0.7 WIDE, 1.4, 4 or 8 NARROW.',
+      'Tap GAIN or Q to put its slider above the keys. GAIN runs from −12 dB to +12 dB. Q runs from Q 0.7 WIDE to Q 8.0 NARROW.',
       'Tap SOURCE for PINK NOISE, SINE 440 Hz or WHITE NOISE, then ▶ at the top right (or tap the display) to hear it through the EQ. Change any control while it plays.',
       'Long-press a control for its GUIDED LESSON entry. Below the dock, read DESIGNED RESPONSE and open THE AUDIO PATH in LAB NOTES, then try the two CHECK YOURSELF cards.',
     ],
     changes: [
-      'FREQ moves the filter; the dots show which tones it lifts or lowers.',
+      'FREQ moves the band and its dot to the left or right.',
       'GAIN sets how far a bell or shelf rises or falls. HIGH-PASS and LOW-PASS lock it: they cut on a fixed slope.',
-      'Q sets a bell’s width, 0.7 broad to 8 narrow. On LOW-PASS a high Q adds a bump before the cutoff (where the cut starts); this HIGH-PASS locks Q.',
-      'The curve shows what the band is set to do, not what your speaker plays.',
+      'Q sets a bell’s width, 0.7 wide to 8.0 narrow. On LOW-PASS a high Q adds a bump before the cutoff (where the cut starts); this HIGH-PASS locks Q.',
+      'The graph shows what the band is set to do, not what your speaker plays.',
     ],
     teaches: [
-      'What one EQ band does — shape, frequency, gain and Q — seen and heard together. This band is parametric; a graphic band fixes frequency and width and moves only gain.',
+      'What one EQ band does — shape, center frequency, gain and Q — seen and heard together. This band is parametric; a graphic band fixes frequency and width and moves only gain.',
       'Pass filters have no gain: they remove one end on a fixed slope.',
-      'A shelf lifts or lowers everything below or above FREQ; a bell touches only the region around it.',
-      'Narrow Q is surgical, for one problem tone; wide Q is a broad, musical move.',
+      'A shelf moves everything below or above FREQ; a bell only the frequencies around it.',
+      'Narrow Q is surgical, for one problem frequency; wide Q is a broad, musical move.',
     ],
     tryThis: [
-      'Set Q to 8 NARROW: the bell turns thin and the caption under DESIGNED RESPONSE reads +6 dB at 1 kHz, Q 8.',
+      'Drag the Q slider to Q 8.0 NARROW: the band turns thin and the caption under DESIGNED RESPONSE reads +6 dB at 1 kHz, Q 8.',
       'Switch TYPE to HIGH-PASS: GAIN and Q turn gray and read LOCKED. Tap GAIN to read why — a pass filter has no gain.',
-      'Pick PINK NOISE, tap ▶ and sweep FREQ from bottom to top: you hear the boost travel from low to high. For the low end use headphones or full-range speakers: a phone speaker can’t reproduce deep bass.',
+      'Pick PINK NOISE, tap ▶ and sweep FREQ from bottom to top: you hear the boost move from low to high. For the low end use headphones or full-range speakers: a phone speaker can’t reproduce deep bass.',
     ],
   },
 
@@ -76,7 +76,7 @@ export const EQUALIZER_SCREEN_GUIDES: Record<EqualizerScreenId, ScreenGuide> = {
   learn: {
     intro: {
       learning: 'The words of EQ — filter type, frequency, gain, Q, bandwidth and slope — and which key on the EXPLORE rack each one names.',
-      start: 'Open CONTROLS and read the Q entry first. Then open EXPLORE, play PINK NOISE and switch Q between 0.7 WIDE and 8 NARROW to hear what you just read.',
+      start: 'Open CONTROLS and read the Q entry first. Then open EXPLORE, play PINK NOISE and drag Q between 0.7 WIDE and 8.0 NARROW to hear what you just read.',
     },
     seeing: [
       'You’re on the LEARN tab: the Equalizer guided lesson as one page to read. Nothing here plays.',
@@ -90,7 +90,7 @@ export const EQUALIZER_SCREEN_GUIDES: Record<EqualizerScreenId, ScreenGuide> = {
     changes: [
       'Nothing on this page moves; it is the reference for what EXPLORE shows.',
       'Each CONTROLS entry is named for its key on EXPLORE: TYPE, FREQ, GAIN and Q.',
-      'The ranges are the rack’s: FREQ 100 Hz to 8 kHz here (EQs reach about 20 Hz to 20 kHz), GAIN −12 to +12 dB, Q 0.7 WIDE to 8 NARROW.',
+      'The ranges are the rack’s: FREQ 100 Hz to 8 kHz here (EQs reach about 20 Hz to 20 kHz), GAIN −12 to +12 dB, Q 0.7 WIDE to 8.0 NARROW.',
     ],
     teaches: [
       'The words for EQ: filter type, frequency, gain, Q, bandwidth, slope.',
@@ -98,7 +98,7 @@ export const EQUALIZER_SCREEN_GUIDES: Record<EqualizerScreenId, ScreenGuide> = {
       'Q = center frequency ÷ bandwidth. Slopes of 6, 12, 18 or 24 dB per octave come from 1 to 4 poles (filter stages).',
     ],
     tryThis: [
-      'Open CONTROLS and read the Q entry, then on EXPLORE play PINK NOISE and switch Q between 0.7 WIDE and 8 NARROW: wide shapes the tone, narrow rings.',
+      'Open CONTROLS and read the Q entry, then on EXPLORE play PINK NOISE and drag Q between 0.7 WIDE and 8.0 NARROW: wide changes the overall sound, narrow rings.',
       'Open COMMON MISTAKES and read the line on boosting, then on EXPLORE compare GAIN at +6 dB and −6 dB at the same FREQ.',
     ],
   },
