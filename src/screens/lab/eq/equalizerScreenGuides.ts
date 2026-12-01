@@ -43,7 +43,7 @@ export const EQUALIZER_SCREEN_GUIDES: Record<EqualizerScreenId, ScreenGuide> = {
     },
     seeing: [
       'The moving picture is a model, not the SOURCE you hear: a steady 1 kHz test tone goes IN, through the green EQ stage, and OUT. Turned up (a boost), it is louder and its wave bigger. Turned down (a cut), smaller.',
-      'Under it, the EQ CURVE strip runs from 20 Hz to 20 kHz, lows left, highs right. Its dot is the 1 kHz tone.',
+      'Under it, the EQ CURVE strip runs from 20 Hz to 20 kHz. Above NO CHANGE is louder, below is quieter. Its dot is the 1 kHz tone.',
       'TYPE, FREQ, GAIN and Q on the frame show your band’s settings.',
     ],
     control: [

@@ -1141,7 +1141,9 @@ export function FxLabScreen({ config }: { config: FxLabConfig }) {
         stage: {
           // The animated flow is compact (118dp); the static heroes want the
           // taller glass. Sized once at mount — skiaAvailable is static.
-          size: animOnStage ? 'S' : 'M',
+          // EQ's flow carries the LABELED curve strip (owner 2026-12-01), so it
+          // takes the M glass.
+          size: animOnStage && config.labId !== 'eq' ? 'S' : 'M',
           // Honesty badge verbatim (§1.7). The strip may ellipsize the long
           // animated-model badge — its full text prints in the well below.
           badge: animOnStage ? ANIM_BADGE : heroBadgeText,

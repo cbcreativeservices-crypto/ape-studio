@@ -50,7 +50,7 @@ import {
   type SharedValue,
 } from 'react-native-reanimated';
 import { STEREO_TEST_LR_RAD, distShape, eqResponseDb, type EqBandSpec } from '../../features/lab/fxViz';
-import { EQ_CURVE_F_MAX, EQ_CURVE_F_MIN, eqBandMarkHz, eqCurvePoints, eqCurveX, eqCurveY } from './fxEqCurve';
+import { eqBandMarkHz, eqCurvePoints, eqCurveX, eqCurveY } from './fxEqCurve';
 import { usePhaseClock } from './foundations/viz';
 import {
   SCOPE_DIV_MS,
@@ -638,14 +638,29 @@ const TRAVEL_PX_PER_RAD = 13;
 /** IN height as a share of the box's half-height. Linear and honest: +12 dB
  *  (×4) reaches the full half-height, −12 dB (×¼) is a quarter of IN. */
 const EQ_TONE_IN = 0.24;
-/** The curve strip's height (glass units) and the gap above it; the wave box
- *  gets the rest of FLOW_H, so the hero keeps its glass size. */
-const EQ_STRIP_H = 44;
+/** The curve strip's height (glass units) and the gap above it. The wave box
+ *  keeps FLOW_H - 47; the LABELED strip (owner 2026-12-01: "EQ curve needs Hz
+ *  range numbers below since this is like a RTA") makes the EQ hero taller. */
+const EQ_STRIP_H = 92;
 const EQ_STRIP_GAP = 3;
+const EQ_WAVE_H = FLOW_H - 44 - EQ_STRIP_GAP;
+/** The strip's ± dB: the lab's GAIN tops out at ±12 dB, which fills it. */
+const EQ_STRIP_RANGE_DB = 12;
+const EQ_STRIP_TITLE = 'EQ CURVE: how much each pitch is turned up or down';
+/** The strip's layout (glass units): left words gutter, plot top / bottom. */
+const EQ_GUT = 58;
+const EQ_PT = 17;
+const EQ_PB = 60;
+/** The RTA-style frequency row under the curve. */
+const EQ_HZ_ROW: readonly (readonly [number, string])[] = [
+  [20, '20'], [50, '50'], [100, '100'], [200, '200'], [500, '500'],
+  [1000, '1k'], [2000, '2k'], [5000, '5k'], [10000, '10k'], [20000, '20k'],
+];
 
 function EqFlow({ w, h, active, label, bands }: { w: number; h: number; active: boolean; label: string; bands: EqBandSpec[] }) {
   const ts = useStageTextScale();
-  const hw = h - EQ_STRIP_H - EQ_STRIP_GAP; // the wave box
+  const hw = EQ_WAVE_H; // the wave box (h stays FLOW_H for every other lab)
+  void h;
   const stageX = w * STAGE_FRAC;
   const phase = usePhaseClock(active, 0.5);
   // The gain the band gives the tone — the EXACT fxViz curve math, linear.
@@ -653,27 +668,35 @@ function EqFlow({ w, h, active, label, bands }: { w: number; h: number; active: 
   // THE RESPONSE CURVE (owner hold #27, 2026-10-14: it must be on the display)
   // in its own strip: 20 Hz → 20 kHz across, 0 dB on the strip's zero line,
   // from eqResponseDb on the SAME band the DSP runs. The dot is the wave's
-  // tone: the gain the curve gives it is how much taller or shorter it is on OUT.
+  // tone: the gain the curve gives it is how much louder or quieter it is on OUT.
+  // LABELED (owner 2026-12-01: "not explained ... I have no idea what you are
+  // trying to show with the green line"): the strip says what it is, LOUDER /
+  // NO CHANGE / QUIETER, an RTA-style Hz row, LOW / MIDS / HIGH, and names
+  // the dot "the test tone".
   const sh = EQ_STRIP_H;
+  const x0 = EQ_GUT;
+  const x1 = w - 12;
+  const mid = (EQ_PT + EQ_PB) / 2;
+  const halfH = (EQ_PB - EQ_PT) / 2;
+  const toneDb = eqResponseDb(bands, EQ_TONE_HZ);
+  const dotX = eqCurveX(EQ_TONE_HZ, x0, x1);
+  const dotY = eqCurveY(toneDb, mid, halfH, EQ_STRIP_RANGE_DB);
   const curve = useMemo(() => {
-    const x0 = 8;
-    const x1 = w - 8;
-    const halfH = sh / 2 - 5;
     const centre = bands.length === 1 ? bands[0].freq : undefined;
-    const pts = eqCurvePoints((f) => eqResponseDb(bands, f), x0, x1, sh / 2, halfH, centre);
+    const pts = eqCurvePoints((f) => eqResponseDb(bands, f), x0, x1, mid, halfH, centre, EQ_STRIP_RANGE_DB);
     const line = Skia.Path.Make();
     pts.forEach((pt, i) => (i === 0 ? line.moveTo(pt.x, pt.y) : line.lineTo(pt.x, pt.y)));
     const area = line.copy();
-    area.lineTo(x1, sh / 2);
-    area.lineTo(x0, sh / 2);
+    area.lineTo(x1, mid);
+    area.lineTo(x0, mid);
     area.close();
     const dots = Skia.Path.Make();
-    dots.addCircle(eqCurveX(EQ_TONE_HZ, x0, x1), eqCurveY(eqResponseDb(bands, EQ_TONE_HZ), sh / 2, halfH), 2.6);
+    dots.addCircle(dotX, dotY, 3);
     const ticks = Skia.Path.Make();
-    for (const f of [100, 1000, 10000]) {
+    for (const [f] of EQ_HZ_ROW) {
       const x = eqCurveX(f, x0, x1);
-      ticks.moveTo(x, 3);
-      ticks.lineTo(x, sh - 3);
+      ticks.moveTo(x, EQ_PT);
+      ticks.lineTo(x, EQ_PB + 2);
     }
     // Where the band is (owner 2026-11-25, audit B17): at GAIN 0 dB the curve is
     // flat, so a short amber centre line shows FREQ on the strip whatever the gain.
@@ -681,13 +704,17 @@ function EqFlow({ w, h, active, label, bands }: { w: number; h: number; active: 
     const mark = Skia.Path.Make();
     if (markHz != null) {
       const x = eqCurveX(markHz, x0, x1);
-      for (let y = 4; y < sh - 4; y += 6) {
+      for (let y = EQ_PT; y < EQ_PB; y += 6) {
         mark.moveTo(x, y);
-        mark.lineTo(x, Math.min(sh - 4, y + 3));
+        mark.lineTo(x, Math.min(EQ_PB, y + 3));
       }
     }
     return { line, area, dots, ticks, mark };
-  }, [bands, w, sh]);
+  }, [bands, x0, x1, mid, halfH, dotX, dotY]);
+  /** A label over the strip: glass units in, points x ts out. */
+  const lbl = (left: number, top: number, width: number, align: 'left' | 'center' | 'right') => ({
+    left: left * ts, top: top * ts, width: width * ts, textAlign: align, fontSize: 9 * ts,
+  });
   const g = useGlide(toneGain);
   // True time: k = 2π · f · window / w (radians per glass unit).
   const k = (PI2 * EQ_TONE_HZ * EQ_WINDOW_MS) / 1000 / w;
@@ -735,7 +762,7 @@ function EqFlow({ w, h, active, label, bands }: { w: number; h: number; active: 
           <Group transform={[{ scale: ts }]}>
             <RoundedRect x={0} y={0} width={w} height={sh} r={6} color={BG} />
             <Path path={curve.ticks} color={FRAME} style="stroke" strokeWidth={0.8} />
-            <SkLine p1={{ x: 4, y: sh / 2 }} p2={{ x: w - 4, y: sh / 2 }} color={ZERO} strokeWidth={1} />
+            <SkLine p1={{ x: x0, y: mid }} p2={{ x: x1, y: mid }} color={ZERO} strokeWidth={1.1} />
             <Path path={curve.mark} color={AMBER} style="stroke" strokeWidth={1.2} opacity={0.75} />
             <Path path={curve.area} color={STAGE_GREEN} opacity={0.1} />
             <Path path={curve.line} color={STAGE_GREEN} style="stroke" strokeWidth={1.6} strokeJoin="round" opacity={0.85} />
@@ -743,12 +770,20 @@ function EqFlow({ w, h, active, label, bands }: { w: number; h: number; active: 
             <RoundedRect x={0.5} y={0.5} width={w - 1} height={sh - 1} r={5.5} color={FRAME} style="stroke" strokeWidth={1} />
           </Group>
         </Canvas>
-        <Text style={[flowStyles.note, flowStyles.noteChip, { fontSize: 10 * ts, left: 6 * ts, top: 2 * ts, paddingHorizontal: 3 * ts, borderRadius: 3 * ts }]}>
-          {`EQ CURVE · ${EQ_CURVE_F_MIN} Hz → ${EQ_CURVE_F_MAX / 1000} kHz`}
-        </Text>
-        <Text style={[flowStyles.note, flowStyles.noteChip, { fontSize: 10 * ts, right: 6 * ts, bottom: 2 * ts, paddingHorizontal: 3 * ts, borderRadius: 3 * ts }]}>
-          {'● = the wave’s tone: 1 kHz'}
-        </Text>
+        <Text style={[flowStyles.note, { fontSize: 10.5 * ts, left: 6 * ts, top: 2 * ts }]}>{EQ_STRIP_TITLE}</Text>
+        <Text style={[flowStyles.stripTxt, lbl(2, EQ_PT - 2, EQ_GUT - 6, 'right')]}>LOUDER</Text>
+        <Text style={[flowStyles.stripTxt, lbl(2, mid - 6, EQ_GUT - 6, 'right')]}>NO CHANGE</Text>
+        <Text style={[flowStyles.stripTxt, lbl(2, EQ_PB - 11, EQ_GUT - 6, 'right')]}>QUIETER</Text>
+        <Text style={[flowStyles.stripDim, lbl(2, EQ_PB + 3, EQ_GUT - 20, 'right')]}>Hz</Text>
+        {EQ_HZ_ROW.map(([f, t]) => (
+          <Text key={f} style={[flowStyles.stripTxt, lbl(eqCurveX(f, x0, x1) - 15, EQ_PB + 3, 30, 'center')]}>
+            {t}
+          </Text>
+        ))}
+        <Text style={[flowStyles.stripDim, lbl(x0, EQ_PB + 16, 120, 'left')]}>LOW PITCH (BASS)</Text>
+        <Text style={[flowStyles.stripDim, lbl((x0 + x1) / 2 - 30, EQ_PB + 16, 60, 'center')]}>MIDS</Text>
+        <Text style={[flowStyles.stripDim, lbl(x1 - 120, EQ_PB + 16, 120, 'right')]}>HIGH PITCH (TREBLE)</Text>
+        <Text style={[flowStyles.note, lbl(dotX - 76, dotY <= mid ? mid + 2 : mid - 13, 72, 'right')]}>the test tone</Text>
       </View>
     </View>
   );
@@ -2914,6 +2949,10 @@ const flowStyles = StyleSheet.create({
   // The EQ strip's keys sit on a dark chip so the curve can pass under them
   // (padding and radius are set inline × ts, like every point size here).
   noteChip: { backgroundColor: 'rgba(12,12,15,.78)', overflow: 'hidden' },
+  // The labeled EQ strip's words (owner 2026-12-01): bright for the scale and
+  // the Hz row, dim for the region names under it.
+  stripTxt: { position: 'absolute', fontFamily: fonts.oswaldSemiBold, color: colors.textPrimary },
+  stripDim: { position: 'absolute', fontFamily: fonts.oswaldMedium, color: DIM },
   // Processor name along the divider — rotated to run vertically down the bar,
   // green to match it (owner 2026-08-05). Size/spacing set inline × ts.
   stageLbl: {

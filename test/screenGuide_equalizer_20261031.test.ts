@@ -128,7 +128,7 @@ describe('3. each guide quotes its screen’s real names', () => {
       ['IN', ANIM],
       ['OUT', ANIM],
       ['EQ CURVE', ANIM],
-      ['1 kHz', ANIM],
+      ['NO CHANGE', ANIM],
     ],
     learn: [
       ['LEARN', SHELL],

@@ -271,11 +271,14 @@ export const EQ_WALK: Walk | undefined = {
   ]),
   freePlay: 'You’ve tried every control. Play freely.',
   glass: {
-    wave: { x: 0, y: 0.02, w: 1, h: 0.56 },
-    in: { x: 0, y: 0.1, w: 0.4, h: 0.48 },
-    out: { x: 0.44, y: 0.1, w: 0.56, h: 0.48 },
-    curve: { x: 0, y: 0.58, w: 1, h: 0.31 },
-    dot1k: { x: 0.53, y: 0.58, w: 0.06, h: 0.31 },
+    // Measured 2026-12-01 at 375x812 on the M glass (the labeled strip): the
+    // display is [11,115,353,194]; wave canvas y 127 h 71; strip y 201 h 92;
+    // the strip's plot runs y 17-60 and x 58 to w-12 (fxAnim EQ_GUT, EQ_PT, EQ_PB).
+    wave: { x: 0, y: 0.062, w: 1, h: 0.366 },
+    in: { x: 0, y: 0.062, w: 0.4, h: 0.366 },
+    out: { x: 0.44, y: 0.062, w: 0.56, h: 0.366 },
+    curve: { x: 0, y: 0.443, w: 1, h: 0.474 },
+    dot1k: { x: 0.588, y: 0.531, w: 0.06, h: 0.222 },
   },
   paramControls: { source: 'src', playing: 'play' },
   labels: { freq: 'FREQ', type: 'TYPE', gain: 'GAIN', q: 'Q', src: 'SOURCE' },

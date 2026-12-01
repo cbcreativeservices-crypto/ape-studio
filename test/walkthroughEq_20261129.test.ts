@@ -237,29 +237,31 @@ describe('2. budgets and wording', () => {
     for (const [k, b] of Object.entries(g) as [string, { x: number; y: number; w: number; h: number }][]) {
       assert.ok(b.x >= 0 && b.y >= 0 && b.w > 0 && b.h > 0 && b.x + b.w <= 1.0001 && b.y + b.h <= 1.0001, k);
     }
-    // Measured 2026-11-30 at 375x667: glass [10,110,355,160]; the wave canvas
-    // [11,131,353,71] (y 0.131 → 0.575), the EQ CURVE strip [11,205,353,44]
-    // (y 0.594 → 0.869); the bar's body at STAGE_FRAC 0.42 ± 6 pt → x 0.403 → 0.437.
-    const glass = { x: 10, y: 110, w: 355, h: 160 };
-    const wave = { y0: (131 - glass.y) / glass.h, y1: (131 + 71 - glass.y) / glass.h };
-    const strip = { y0: (205 - glass.y) / glass.h, y1: (205 + 44 - glass.y) / glass.h };
+    // Measured 2026-12-01 at 375x812 on the M glass (the labeled strip): glass
+    // [11,115,353,194]; the wave canvas [11,127,353,71], the EQ CURVE strip
+    // [11,201,353,92]; the bar's body at STAGE_FRAC 0.42 ± 6 pt.
+    const glass = { x: 11, y: 115, w: 353, h: 194 };
+    const wave = { y0: (127 - glass.y) / glass.h, y1: (127 + 71 - glass.y) / glass.h };
+    const strip = { y0: (201 - glass.y) / glass.h, y1: (201 + 92 - glass.y) / glass.h };
     const bar = { x0: (11 + 0.42 * 353 - 6 - glass.x) / glass.w, x1: (11 + 0.42 * 353 + 6 - glass.x) / glass.w };
     assert.ok(g.in.x + g.in.w <= bar.x0, 'IN stops before the bar');
     assert.ok(g.out.x >= bar.x1 && g.out.x <= bar.x1 + 0.01, 'OUT starts just right of the bar');
-    for (const k of ['in', 'out']) assert.ok(g[k].y <= wave.y0 && g[k].y + g[k].h >= wave.y1 - 0.001 && g[k].y + g[k].h <= strip.y0, `${k}: the wave box, not the strip`);
-    assert.ok(g.curve.y <= strip.y0 && g.curve.y >= wave.y1 && g.curve.y + g.curve.h >= strip.y1, 'the curve box holds the strip');
-    // The dots sit at eqCurveX on the strip (x0 = 8, x1 = w − 8 of the 353 pt scene).
+    for (const k of ['in', 'out']) assert.ok(g[k].y <= wave.y0 + 0.002 && g[k].y + g[k].h >= wave.y1 - 0.003 && g[k].y + g[k].h <= strip.y0, `${k}: the wave box, not the strip`);
+    assert.ok(g.curve.y <= strip.y0 + 0.002 && g.curve.y >= wave.y1 && g.curve.y + g.curve.h >= strip.y1 - 0.003, 'the curve box holds the strip');
+    // The dot sits at eqCurveX on the strip's plot (x0 = EQ_GUT 58, x1 = w − 12
+    // of the 353 pt scene; plot rows EQ_PT 17 to EQ_PB 60 of the strip).
     for (const [k, f] of [['dot1k', 1000]] as const) {
-      const x = (11 + EC.eqCurveX(f, 8, 353 - 8) - glass.x) / glass.w;
+      const x = (11 + EC.eqCurveX(f, 58, 353 - 12) - glass.x) / glass.w;
       assert.ok(Math.abs(g[k].x + g[k].w / 2 - x) < 0.01, `${k} centred on its dot (${x.toFixed(3)})`);
-      assert.ok(g[k].y === g.curve.y && g[k].h === g.curve.h, `${k}: the strip's height`);
+      assert.ok(Math.abs(g[k].y - (201 + 17 - glass.y) / glass.h) < 0.005 && Math.abs(g[k].h - 43 / glass.h) < 0.005, `${k}: the plot's height`);
     }
     const fx = read('src/screens/lab/fxAnim.tsx');
     assert.match(fx, /const FLOW_H = 118;/);
     assert.match(fx, /const STAGE_FRAC = 0\.42;/);
     assert.match(fx, /const EQ_TONE_HZ = 1000;/);
-    assert.match(fx, /const EQ_STRIP_H = 44;\s*const EQ_STRIP_GAP = 3;/);
-    assert.match(fx, /const x0 = 8;\s*const x1 = w - 8;/);
+    assert.match(fx, /const EQ_STRIP_H = 92;\s*const EQ_STRIP_GAP = 3;/);
+    assert.match(fx, /const EQ_GUT = 58;\s*const EQ_PT = 17;\s*const EQ_PB = 60;/);
+    assert.match(fx, /const x0 = EQ_GUT;\s*const x1 = w - 12;/);
   });
 });
 
@@ -876,7 +878,7 @@ describe('12. the owner-approved rewrites (2026-11-30, report section 2 A–E): 
   });
   it('step 3: the bell slides, and the wave on OUT is biggest at the 1 kHz dot (owner pick A, 2026-12-01)', () => {
     assert.equal(step('eq.sweep').notice, 'You hear the boost move from low to high. On the EQ CURVE the bell slides along. The wave on OUT is biggest when the bell passes the 1 kHz dot.');
-    assert.match(read('src/screens/lab/fxAnim.tsx'), /dots\.addCircle\(eqCurveX\(EQ_TONE_HZ, x0, x1\), eqCurveY\(eqResponseDb\(bands, EQ_TONE_HZ\), sh \/ 2, halfH\), 2\.6\);/);
+    assert.match(read('src/screens/lab/fxAnim.tsx'), /const dotY = eqCurveY\(toneDb, mid, halfH, EQ_STRIP_RANGE_DB\);/);
   });
   it('step 4: the chip labels exactly as printed ("-6 dB", a plain hyphen)', () => {
     assert.equal(step('eq.boostcut').do, 'Tap GAIN and pick +6 dB, then -6 dB. Leave FREQ where it is.');

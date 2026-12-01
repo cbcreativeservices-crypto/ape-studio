@@ -27,10 +27,11 @@ export function eqCurveX(f: number, x0: number, x1: number): number {
   return x0 + Math.max(0, Math.min(1, u)) * (x1 - x0);
 }
 
-/** y for a dB value: midY at 0 dB, boost UP, clamped to ±EQ_CURVE_RANGE_DB. */
-export function eqCurveY(db: number, midY: number, halfH: number): number {
-  const d = Math.max(-EQ_CURVE_RANGE_DB, Math.min(EQ_CURVE_RANGE_DB, Number.isFinite(db) ? db : -EQ_CURVE_RANGE_DB));
-  return midY - (d / EQ_CURVE_RANGE_DB) * halfH;
+/** y for a dB value: midY at 0 dB, boost UP, clamped to ±rangeDb
+ *  (default EQ_CURVE_RANGE_DB). */
+export function eqCurveY(db: number, midY: number, halfH: number, rangeDb: number = EQ_CURVE_RANGE_DB): number {
+  const d = Math.max(-rangeDb, Math.min(rangeDb, Number.isFinite(db) ? db : -rangeDb));
+  return midY - (d / rangeDb) * halfH;
 }
 
 /** The curve, left to right. `centreHz` (the band's frequency) is inserted
@@ -42,6 +43,7 @@ export function eqCurvePoints(
   midY: number,
   halfH: number,
   centreHz?: number,
+  rangeDb: number = EQ_CURVE_RANGE_DB,
 ): CurvePt[] {
   const fs: number[] = [];
   for (let k = 0; k <= EQ_CURVE_POINTS; k++) {
@@ -53,7 +55,7 @@ export function eqCurvePoints(
   }
   return fs.map((f) => {
     const db = respDb(f);
-    return { f, db, x: eqCurveX(f, x0, x1), y: eqCurveY(db, midY, halfH) };
+    return { f, db, x: eqCurveX(f, x0, x1), y: eqCurveY(db, midY, halfH, rangeDb) };
   });
 }
 

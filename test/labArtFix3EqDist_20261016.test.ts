@@ -21,7 +21,8 @@ test('EQ hero: the curve has its own strip, never drawn inside the wave box', ()
   const eq = block(anim, 'function EqFlow(', '// ─────────────────────────────────────────────────────────── delay flow ──');
   const scene = block(eq, '<FlowScene', '</FlowScene>');
   assert.doesNotMatch(scene, /curve\./, 'no curve path inside the wave box');
-  assert.match(eq, /const hw = h - EQ_STRIP_H - EQ_STRIP_GAP;/);
+  assert.match(eq, /const hw = EQ_WAVE_H;/);
+  assert.match(anim, /const EQ_WAVE_H = FLOW_H - 44 - EQ_STRIP_GAP;/);
 });
 
 test('EQ hero: one steady test tone drawn in true time over one window (owner pick A, 2026-12-01)', () => {

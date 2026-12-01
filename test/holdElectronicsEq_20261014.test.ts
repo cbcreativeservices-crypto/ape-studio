@@ -160,11 +160,13 @@ describe('#27 — FX EQ draws the bell on the display', () => {
     const anim = read('screens/lab/fxAnim.tsx');
     // Round 3 (2026-10-16): the curve lives in its OWN strip (sh tall) under
     // the time-domain wave box, never across the wave.
-    assert.match(anim, /eqCurvePoints\(\(f\) => eqResponseDb\(bands, f\), x0, x1, sh \/ 2, halfH, centre\)/);
+    assert.match(anim, /eqCurvePoints\(\(f\) => eqResponseDb\(bands, f\), x0, x1, mid, halfH, centre, EQ_STRIP_RANGE_DB\)/);
     assert.match(anim, /<Path path=\{curve\.line\} color=\{STAGE_GREEN\} style="stroke"/);
-    assert.match(anim, /\{`EQ CURVE · \$\{EQ_CURVE_F_MIN\} Hz → \$\{EQ_CURVE_F_MAX \/ 1000\} kHz`\}/);
-    // The note's points ride the stage text scale (≥ 9 pt at 1×).
-    assert.match(anim, /fontSize: 10 \* ts, left: 8 \* ts, bottom: 3 \* ts/);
+    // LABELED (owner 2026-12-01): it says what it is, and an RTA-style Hz row
+    // runs 20 Hz to 20 kHz under it. Every label rides the stage text scale (≥ 9 pt at 1×).
+    assert.match(anim, /const EQ_STRIP_TITLE = 'EQ CURVE: how much each pitch is turned up or down';/);
+    assert.match(anim, /\[20, '20'\], \[50, '50'\], \[100, '100'\], \[200, '200'\], \[500, '500'\],\s*\[1000, '1k'\], \[2000, '2k'\], \[5000, '5k'\], \[10000, '10k'\], \[20000, '20k'\],/);
+    assert.match(anim, /textAlign: align, fontSize: 9 \* ts,/);
   });
 });
 
