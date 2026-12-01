@@ -39,11 +39,11 @@ export const EQUALIZER_SCREEN_GUIDES: Record<EqualizerScreenId, ScreenGuide> = {
   explore: {
     intro: {
       learning: 'How one EQ band reshapes a sound: TYPE picks the shape, FREQ where it acts, GAIN how far it lifts or cuts, and Q how wide it reaches.',
-      start: 'Drag the FREQ fader and watch the bump slide along the EQ CURVE strip as the dots grow and shrink. Switch Q between 0.7 WIDE and 8 NARROW. To hear it, set SOURCE to PINK NOISE and tap ▶.',
+      start: 'Drag the FREQ fader and watch the bump on the EQ CURVE. The wave on OUT is biggest on the 1 kHz dot. Switch Q between 0.7 WIDE and 8 NARROW. Then tap ▶ with PINK NOISE.',
     },
     seeing: [
-      'The moving picture is a model, not the SOURCE you hear: a test wave of three tones goes IN ▸, through the green EQ stage, and comes ▸ OUT reshaped. Compare IN with OUT.',
-      'Under it, the EQ CURVE strip runs 20 Hz → 20 kHz, lows left, highs right. Its dots are the wave’s 150 Hz · 1k · 6k tones; each grows or shrinks in OUT by the curve’s gain there.',
+      'The moving picture is a model, not the SOURCE you hear: a steady 1 kHz test tone goes IN, through the green EQ stage, and OUT. Turned up (a boost), it is louder and its wave bigger. Turned down (a cut), smaller.',
+      'Under it, the EQ CURVE strip runs from 20 Hz to 20 kHz, lows left, highs right. Its dot is the 1 kHz tone.',
       'TYPE, FREQ, GAIN and Q on the frame show your band’s settings.',
     ],
     control: [

@@ -249,7 +249,7 @@ describe('2. budgets and wording', () => {
     for (const k of ['in', 'out']) assert.ok(g[k].y <= wave.y0 && g[k].y + g[k].h >= wave.y1 - 0.001 && g[k].y + g[k].h <= strip.y0, `${k}: the wave box, not the strip`);
     assert.ok(g.curve.y <= strip.y0 && g.curve.y >= wave.y1 && g.curve.y + g.curve.h >= strip.y1, 'the curve box holds the strip');
     // The dots sit at eqCurveX on the strip (x0 = 8, x1 = w − 8 of the 353 pt scene).
-    for (const [k, f] of [['dot150', 150], ['dot1k', 1000], ['dot6k', 6000]] as const) {
+    for (const [k, f] of [['dot1k', 1000]] as const) {
       const x = (11 + EC.eqCurveX(f, 8, 353 - 8) - glass.x) / glass.w;
       assert.ok(Math.abs(g[k].x + g[k].w / 2 - x) < 0.01, `${k} centred on its dot (${x.toFixed(3)})`);
       assert.ok(g[k].y === g.curve.y && g[k].h === g.curve.h, `${k}: the strip's height`);
@@ -257,7 +257,7 @@ describe('2. budgets and wording', () => {
     const fx = read('src/screens/lab/fxAnim.tsx');
     assert.match(fx, /const FLOW_H = 118;/);
     assert.match(fx, /const STAGE_FRAC = 0\.42;/);
-    assert.match(fx, /const EQ_COMP_FREQS = \[150, 1000, 6000\];/);
+    assert.match(fx, /const EQ_TONE_HZ = 1000;/);
     assert.match(fx, /const EQ_STRIP_H = 44;\s*const EQ_STRIP_GAP = 3;/);
     assert.match(fx, /const x0 = 8;\s*const x1 = w - 8;/);
   });
@@ -335,7 +335,7 @@ describe('4. rule 6: the control, its readout and the part of the display it cha
     }
   });
   it('step 3 lights the three dots its NOTICE names', () => {
-    assert.deepEqual(step('eq.sweep').noticeAnchor, ['glass:dot150', 'glass:dot1k', 'glass:dot6k']);
+    assert.deepEqual(step('eq.sweep').noticeAnchor, ['glass:dot1k', 'glass:out']);
   });
 });
 
@@ -394,8 +394,8 @@ describe('5. rule 27: every short form is written out the first time it appears'
     for (const t of own) assert.doesNotMatch(t, /[:;]/, t);
     // Boost and cut are said in everyday words first, the term in brackets after (owner's EQ finding).
     const first = (re: RegExp) => inOrder().find((t) => re.test(t.text));
-    assert.match(first(/\bboost/)!.text, /turned up \(a boost\)/);
-    assert.match(first(/\bcut\b/)!.text, /turned down \(a cut\)/);
+    assert.match(first(/\bboost/)!.text, /[Tt]urned up \(a boost\)/);
+    assert.match(first(/\bcut\b/)!.text, /[Tt]urned down \(a cut\)/);
   });
   it('RATCHET: every ALL-CAPS short word in the words is a plain word, an on-screen label, or in the map', () => {
     const KNOWN = new Set(['TYPE', 'GAIN', 'SOURCE', 'PEAK', 'BELL', 'LOW', 'HIGH', 'SHELF', 'PASS', 'WIDE', 'NARROW', 'PINK', 'NOISE', 'WHITE', 'SINE', 'IN', 'OUT', 'CURVE', 'EQUALIZER', 'FREQUENCY', 'LAB', 'NOTES', 'DESIGNED', 'RESPONSE', 'GUIDE', 'ME', 'STEP', 'BY', 'EXPLORE', 'LOCKED']);
@@ -512,7 +512,7 @@ describe('7. rule 13: every setting an instruction quotes is drawn on the page, 
     }
   });
   it('the SOURCE card says what is true here: the display is a model, the same test wave whatever plays (fxAnim EqFlow ignores the source)', () => {
-    assert.match(walk.tour.find((c) => c.id === 'src')!.line, /The display keeps drawing its own three test tones/);
+    assert.match(walk.tour.find((c) => c.id === 'src')!.line, /The display keeps drawing its own 1 kHz test tone/);
     assert.match(EQ, /anim: \(v\) => \(\{ kind: 'eq', bands: \[eqBandOf\(v\)\] \}\),/);
   });
 });
@@ -874,9 +874,9 @@ describe('12. the owner-approved rewrites (2026-11-30, report section 2 A–E): 
   it('step 2: the Delay step-1 pattern (SOURCE, its pick, ▶ at the top, then Q)', () => {
     assert.equal(step('eq.listen').do, 'Tap SOURCE and pick PINK NOISE from its row of settings. Then tap the play button at the top, and tap Q to switch between 8 NARROW and 0.7 WIDE.');
   });
-  it('step 3: the dots RISE (fixed size, eqCurveY), the tones grow', () => {
-    assert.equal(step('eq.sweep').notice, 'You hear the boost move from low to high. On the EQ CURVE, the 150 Hz, 1k and 6k dots rise as the bell passes them.');
-    assert.match(read('src/screens/lab/fxAnim.tsx'), /dots\.addCircle\(eqCurveX\(f, x0, x1\), eqCurveY\(eqResponseDb\(bands, f\), sh \/ 2, halfH\), 2\.6\);/);
+  it('step 3: the bell slides, and the wave on OUT is biggest at the 1 kHz dot (owner pick A, 2026-12-01)', () => {
+    assert.equal(step('eq.sweep').notice, 'You hear the boost move from low to high. On the EQ CURVE the bell slides along. The wave on OUT is biggest when the bell passes the 1 kHz dot.');
+    assert.match(read('src/screens/lab/fxAnim.tsx'), /dots\.addCircle\(eqCurveX\(EQ_TONE_HZ, x0, x1\), eqCurveY\(eqResponseDb\(bands, EQ_TONE_HZ\), sh \/ 2, halfH\), 2\.6\);/);
   });
   it('step 4: the chip labels exactly as printed ("-6 dB", a plain hyphen)', () => {
     assert.equal(step('eq.boostcut').do, 'Tap GAIN and pick +6 dB, then -6 dB. Leave FREQ where it is.');
@@ -905,10 +905,10 @@ describe('13. the opening card calms (rule 2)', () => {
     assert.equal(learn, 'How an equalizer turns one part of a sound up or down, and how wide that change is.');
     assert.equal(next, 'You’ll try it yourself and see each change as it happens.');
   });
-  it('the display card says what the drawing shows, true at every setting: three model test tones, one per lane (owner 2026-11-30: one summed wave did not look real), tones turned up get taller and tones turned down get shorter on the OUT side (age-13 words, owner 2026-11-30)', () => {
+  it('the display card says what the drawing shows, true at every setting: three model test tones, one per lane (owner 2026-11-30: one summed wave did not look real), a tone turned up is louder and its wave bigger, one turned down smaller (owner 2026-12-01: a sound gets louder, never taller) (age-13 words, owner 2026-11-30)', () => {
     const display = walk.tour.find((c) => c.id === 'display')!;
-    assert.match(display.line, /three test tones enter at IN, one per lane\. They pass the green EQ \(EQUALIZER\) stage to OUT/);
-    assert.match(display.line, /A tone turned up \(a boost\) gets taller\. One turned down \(a cut\) gets shorter\./);
+    assert.match(display.line, /a steady 1 kHz \(1,000 hertz\) test tone enters at IN and passes the green EQ \(EQUALIZER\) stage to OUT/);
+    assert.match(display.line, /Turned up \(a boost\), it is louder and its wave bigger\. Turned down \(a cut\), smaller\./);
     // Rule 34: everyday words first, the term in brackets after; never "lifts" or a bare "cuts".
     assert.doesNotMatch(display.line, /\blifts?\b|\bcuts\b/);
     // RATCHET (rule 34): "lift" never comes back anywhere the student reads.

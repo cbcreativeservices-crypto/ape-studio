@@ -24,7 +24,7 @@
  *   +6 dB, Q 1.4, PINK NOISE.
  *
  * THE DISPLAY (fxAnim.tsx EqFlow): unlike the time-based labs, the drawing is a
- * MODEL that ignores SOURCE — three test tones, one lane each (150 Hz · 1 kHz · 6 kHz)
+ * MODEL that ignores SOURCE — one steady 1 kHz test tone (owner pick A, 2026-12-01)
  * goes IN, through the green EQ stage (STAGE_FRAC 0.42), and comes OUT
  * re-weighted by the band's gain at each tone. FLOW_H = 118 is split: the wave
  * box (118 − 44 − 3 = 71 pt) on top, then the EQ CURVE strip (EQ_STRIP_H 44)
@@ -37,7 +37,7 @@
  *   `in`     IN: the wave left of the stage (x 0 → 0.40), the wave box only;
  *   `out`    OUT: the wave right of the stage (x 0.44 → 1.0), the wave box;
  *   `curve`  the EQ CURVE strip, the whole width;
- *   `dot150` / `dot1k` / `dot6k`  a column of the strip round each dot.
+ *   `dot1k`  a column of the strip round the test tone's dot.
  *
  * TOUR (as Reverb and Flanger): the display, the EQ CURVE (a part of the
  * display the student sees as its own strip, so its own card), the readouts,
@@ -122,7 +122,7 @@ export const EQ_WALK: Walk | undefined = {
   tour: [
     ...tourWith({
       display: {
-        line: 'The display: three test tones enter at IN, one per lane. They pass the green EQ (EQUALIZER) stage to OUT. A tone turned up (a boost) gets taller. One turned down (a cut) gets shorter.',
+        line: 'The display: a steady 1 kHz (1,000 hertz) test tone enters at IN and passes the green EQ (EQUALIZER) stage to OUT. Turned up (a boost), it is louder and its wave bigger. Turned down (a cut), smaller.',
         introduces: ['display'],
         // A model: the same test wave whatever SOURCE plays, and the line is
         // true at every setting (at 0 dB nothing is turned up or down).
@@ -133,7 +133,7 @@ export const EQ_WALK: Walk | undefined = {
       id: 'curve',
       anchor: 'glass:curve',
       title: 'THE EQ CURVE',
-      line: 'The EQ CURVE runs from 20 Hz (hertz) at the left to 20 kHz (k = 1,000 hertz) at the right. Its line shows how much each tone is turned up or down. Its dots are the three test tones.',
+      line: 'The EQ CURVE runs from 20 Hz (hertz) at the left to 20 kHz (k = 1,000 hertz) at the right. Its line shows how much each tone is turned up or down. Its dot is the test tone, at 1 kHz.',
       requires: [],
     },
     ...tourWith({
@@ -186,7 +186,7 @@ export const EQ_WALK: Walk | undefined = {
       'src',
       'key:src',
       'SOURCE',
-      'Tap SOURCE. A row of settings opens. Pick PINK NOISE, SINE 440 Hz or WHITE NOISE. That is what you hear. The display keeps drawing its own three test tones.',
+      'Tap SOURCE. A row of settings opens. Pick PINK NOISE, SINE 440 Hz or WHITE NOISE. That is what you hear. The display keeps drawing its own 1 kHz test tone.',
       ['glass:in'],
       ['key:src'],
       [],
@@ -238,7 +238,7 @@ export const EQ_WALK: Walk | undefined = {
       requires: [NEEDS.bell, NEEDS.boost],
       tapTargets: ['key:type', 'chip:type', 'key:gain', 'chip:gain', 'play', 'lane:freq'],
       anchor: ['lane:freq', 'bezel:freq', 'glass:curve'],
-      noticeAnchor: ['glass:dot150', 'glass:dot1k', 'glass:dot6k'],
+      noticeAnchor: ['glass:dot1k', 'glass:out'],
     },
     // 4 · "Tap GAIN and pick +6 dB, then -6 dB. Leave FREQ where it is." GAIN opens at +6 dB,
     // so the sequence starts there and ends on -6 dB. "The bell turns from a bump up into a dip" needs PEAK.
@@ -269,9 +269,7 @@ export const EQ_WALK: Walk | undefined = {
     in: { x: 0, y: 0.1, w: 0.4, h: 0.48 },
     out: { x: 0.44, y: 0.1, w: 0.56, h: 0.48 },
     curve: { x: 0, y: 0.58, w: 1, h: 0.31 },
-    dot150: { x: 0.27, y: 0.58, w: 0.06, h: 0.31 },
     dot1k: { x: 0.53, y: 0.58, w: 0.06, h: 0.31 },
-    dot6k: { x: 0.78, y: 0.58, w: 0.06, h: 0.31 },
   },
   paramControls: { source: 'src', playing: 'play' },
   labels: { freq: 'FREQ', type: 'TYPE', gain: 'GAIN', q: 'Q', src: 'SOURCE' },

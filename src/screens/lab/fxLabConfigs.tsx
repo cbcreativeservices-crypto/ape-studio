@@ -183,7 +183,7 @@ const eqConfig: FxLabConfig = {
   guide: equalizerScreenGuide,
   accuracy: false,
   // Phase 2 (S3 silent path): the lab’s own line says what to watch with sound off.
-  soundOffLine: 'Sound off? The picture shows what you would hear: move FREQ, GAIN and Q and watch which of the three tones on OUT get taller or shorter.',
+  soundOffLine: 'Sound off? The picture shows what you would hear: move FREQ, GAIN and Q and watch the wave on OUT get bigger or smaller.',
   fxId: FX.eq,
   title: 'EQUALIZER LAB',
   subtitle: 'Boost · Cut · Q · Filter shapes',

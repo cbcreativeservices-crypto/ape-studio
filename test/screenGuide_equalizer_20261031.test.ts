@@ -124,10 +124,11 @@ describe('3. each guide quotes its screen’s real names', () => {
       ['GUIDED LESSON', SHELL],
       ['LAB NOTES', SHELL],
       ['CHECK YOURSELF', code('src/screens/lab/foundations/bits.tsx')],
-      ['IN ▸', ANIM],
-      ['▸ OUT', ANIM],
+      // Rule 33 (owner 2026-11-30): no arrows in sentences; the guide says IN and OUT.
+      ['IN', ANIM],
+      ['OUT', ANIM],
       ['EQ CURVE', ANIM],
-      ['150 Hz · 1k · 6k', ANIM],
+      ['1 kHz', ANIM],
     ],
     learn: [
       ['LEARN', SHELL],
@@ -164,13 +165,13 @@ describe('3. each guide quotes its screen’s real names', () => {
       }
     });
   }
-  it('explore: the animated EQ curve strip spans 20 Hz → 20 kHz at the three tones', () => {
+  it('explore: the animated EQ curve strip spans 20 Hz to 20 kHz, with the one test tone (owner pick A, 2026-12-01)', () => {
     assert.match(ANIM, /export const EQ_CURVE_F_MIN = 20;/);
     assert.match(ANIM, /export const EQ_CURVE_F_MAX = 20000;/);
-    assert.match(ANIM, /const EQ_COMP_FREQS = \[150, 1000, 6000\];/);
+    assert.match(ANIM, /const EQ_TONE_HZ = 1000;/);
     assert.match(ANIM, /case 'eq': return 'EQ';/);
-    assert.ok(GUIDES.explore.seeing.join(' ').includes('20 Hz → 20 kHz'));
-    // The hero is a fixed three-tone teaching wave — SOURCE never reaches it (anim: bands only).
+    assert.ok(GUIDES.explore.seeing.join(' ').includes('from 20 Hz to 20 kHz'));
+    // The hero is a fixed one-tone teaching wave — SOURCE never reaches it (anim: bands only).
     assert.match(EQ_CFG, /anim: \(v\) => \(\{ kind: 'eq', bands: \[eqBandOf\(v\)\] \}\)/);
     assert.ok(GUIDES.explore.seeing[0].includes('not the SOURCE you hear'));
   });
