@@ -352,7 +352,7 @@ export function CalcProjectsScreen() {
           ) : workflowListUnreadable(projects) ? (
             // A failed READ is not an empty list (hunt 5, 2026-10-03).
             <Text style={styles.caption}>
-              Your saved projects could not be read from this device just now — they are not lost, and nothing is written over them. Leave this screen and come back to try again.
+              Your saved projects could not be read from this device just now — they are not lost, and nothing will be written over them. Leave this screen and come back to try again.
             </Text>
           ) : (
             <Text style={styles.caption}>

@@ -123,7 +123,7 @@ export function calcWorkspaceGuideTitle(ws: Workspace): string {
 /** The intro card every calculator shares, shown once per device. */
 export const CALC_WORKSPACE_INTRO = {
   learning: 'What each calculator works out, and how each input moves the answer through its formula.',
-  start: 'Type the gray example value into each box (then CALCULATE, if it shows) and read each line of YOUR ANSWER. Then change one input and watch which results move. Tap ⓘ for this calculation’s own example.',
+  start: 'Type the gray example value into each box (then CALCULATE, if it shows) and read each line of YOUR ANSWER. Then change one input and watch which results move. Tap the ⓘ at the top for this calculation’s own example.',
 } as const;
 
 /** The guide for one calculator, on the calculation currently picked.
@@ -284,7 +284,7 @@ export const CALC_SCREEN_GUIDES: Record<CalcScreenId, ScreenGuide> = {
   // ── CalcLabScreen ─────────────────────────────────────────────────────────
   home: {
     intro: {
-      learning: 'How the everyday numbers of audio work — level, distance and time, power, rooms, digital — come from short formulas, and how one answer can feed the next.',
+      learning: 'How the everyday numbers of audio jobs — level, distance and time, power, rooms, digital — come from short formulas, and how one answer can feed the next.',
       start: 'New here? Tap a job under PICK A JOB, GET A NUMBER YOU CAN USE. Or tap WAVES & TIME, open Sound & Wave and type 100 in FREQUENCY: PERIOD reads 10 ms.',
     },
     seeing: [
@@ -293,7 +293,7 @@ export const CALC_SCREEN_GUIDES: Record<CalcScreenId, ScreenGuide> = {
       'π KEY opens the SYMBOL KEY; ✓ opens VERIFIED CALCULATION, how each result is computed. OPEN CALCULATORS on Home brings you back here.',
     ],
     control: [
-      'Tap a job to run its calculators in order (members) or open its first calculator. Or tap a category tile under OR BROWSE ALL 166 CALCULATORS BY TOPIC for its popup list; ✕ closes it.',
+      'Tap a job: members run its calculators in order; everyone else opens its first calculator. Or tap a category tile under OR BROWSE ALL 166 CALCULATORS BY TOPIC for its popup list; ✕ closes it.',
       'Tap ▸ CUSTOM CALCULATOR WORKFLOWS for ＋ NEW WORKFLOW, MY WORKFLOWS & TEMPLATES ›, SAVED PROJECTS ›, SAVED RESULTS › and your last workflow under RECENT · TAP TO RUN.',
       'When ⛓ CHAIN ACTIVE shows, tap ✕ CLEAR to drop the result you sent.',
       'Tap π KEY to look up the Greek letters and math symbols the calculators use.',

@@ -63,7 +63,7 @@ export function CalcResultsScreen() {
     const ok = await shareImage.captureAndShare(shareRef.current, 'Workflow results');
     if (!ok) {
       // notify, not Alert.alert: RN-web's Alert is a no-op (B-018/B-062).
-      notify('Image sharing unavailable', 'Sharing as an image isn’t available on this device. SHARE AS TEXT works now.');
+      notify('Image sharing unavailable', 'Sharing as an image isn’t available on this device. Use SHARE AS TEXT instead.');
     }
   });
 
@@ -131,7 +131,7 @@ export function CalcResultsScreen() {
           // A failed READ is not an empty list (hunt 5, 2026-10-03): it said
           // "Nothing saved yet" over every saved result. Writes refuse on it.
           <Text style={styles.caption}>
-            Your saved results could not be read from this device just now — they are not lost, and nothing is written over them. Leave this screen and come back to try again.
+            Your saved results could not be read from this device just now — they are not lost, and nothing will be written over them. Leave this screen and come back to try again.
           </Text>
         ) : (
           <Text style={styles.caption}>

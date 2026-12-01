@@ -406,7 +406,7 @@ const V: [string, string, Record<string, unknown>, Record<string, number> | stri
   // ── timecode
   ['timecode', 'fromFrames', { frames: 9000, fps: 25 }, { 'TOTAL TIME': 360 }],
   ['timecode', 'fromFrames', { frames: 0, fps: 29.97 }, { 'TOTAL TIME': 0 }],
-  ['timecode', 'toFrames', { hours: 0, mins: 5, secs: 0, fps: 29.97 }, { 'TOTAL FRAMES': 9000, 'REAL ELAPSED TIME': 9000 / 29.97 }],
+  ['timecode', 'toFrames', { hours: 0, mins: 5, secs: 0, fps: 29.97 }, { 'TOTAL FRAMES': 9000, 'REAL ELAPSED TIME': 9000 / (30000 / 1001) }],
   ['timecode', 'toFrames', { hours: 1, mins: 0, secs: 0, fps: 24 }, { 'TOTAL FRAMES': 86400 }],
   ['timecode', 'pulldown', { dur: 3600 }, { 'PULLDOWN OFFSET': 3.6 }],
   ['timecode', 'pulldown', { dur: 1 }, { 'PULLDOWN OFFSET': 0.001 }],

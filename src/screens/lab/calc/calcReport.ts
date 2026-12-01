@@ -179,8 +179,9 @@ export function buildReportFromSummary(s: SavedRunSummary): SharedCalculatorRepo
     sourceStepName: isWorkflow ? stripStepNumber(r.step) : undefined,
   }));
 
-  // PRIMARY = the final step's headline: the FIRST numeric result of the last
-  // step (every function lists its answer first). It used to be the very last
+  // PRIMARY = the final step's headline: its `primaryResultLabel` row (a text
+  // answer too, calc audit R3 K14), else the FIRST numeric result of the last
+  // step. It used to be the very last
   // numeric row — Delay Speaker Setup headlined "375" (buffers per second, a
   // side figure of the last step) with no name or unit (beginner audit
   // 2026-11-14). The card now prints the result's label with it, too.
@@ -191,8 +192,8 @@ export function buildReportFromSummary(s: SavedRunSummary): SharedCalculatorRepo
   // A result saved before the flag: look the step's headline label up.
   const oldHeadline = s.results.some((r) => r.primary === true) ? undefined : savedStepHeadline(s.workflowName, lastStep);
   const primaryResult =
-    results.find((r, idx) => s.results[idx].step === lastStep && s.results[idx].primary === true && looksNumeric(r.formattedValue)) ??
-    (oldHeadline !== undefined ? results.find((r, idx) => s.results[idx].step === lastStep && s.results[idx].label === oldHeadline && looksNumeric(r.formattedValue)) : undefined) ??
+    results.find((r, idx) => s.results[idx].step === lastStep && s.results[idx].primary === true && r.formattedValue.trim() !== '') ??
+    (oldHeadline !== undefined ? results.find((r, idx) => s.results[idx].step === lastStep && s.results[idx].label === oldHeadline && r.formattedValue.trim() !== '') : undefined) ??
     results.find((r, idx) => s.results[idx].step === lastStep && looksNumeric(r.formattedValue)) ??
     [...results].reverse().find((r) => looksNumeric(r.formattedValue));
 
@@ -229,7 +230,9 @@ export function buildReportFromCalc(p: {
   workspaceName: string;
   functionName: string;
   reportPrefix?: string;
-  /** Output label chosen as the headline result; falls back to first numeric. */
+  /** Output label chosen as the headline result — a text answer too, when the
+   *  label names it (calc audit R3 K14: "Suggested gauge" headlined its loss
+   *  in dB, not the gauge); falls back to the first numeric. */
   primaryResultLabel?: string;
   /** The calculator REFUSED the inputs (calcTypes `refusal`): there is no
    *  answer to headline (hunt 9, 2026-10-03). The first numeric row of a
@@ -249,11 +252,8 @@ export function buildReportFromCalc(p: {
     formattedValue: r.formattedValue,
   }));
   const numeric = results.filter((r, idx) => !p.results[idx].isText && looksNumeric(r.formattedValue));
-  const primaryResult = p.refused
-    ? undefined
-    : p.primaryResultLabel
-      ? numeric.find((r) => r.label === p.primaryResultLabel) ?? numeric[0]
-      : numeric[0];
+  const named = p.primaryResultLabel ? results.find((r) => r.label === p.primaryResultLabel && r.formattedValue.trim() !== '') : undefined;
+  const primaryResult = p.refused ? undefined : named ?? numeric[0];
 
   const notes: string[] = [];
   const warnings: string[] = [];
@@ -353,5 +353,5 @@ export function reportToText(r: SharedCalculatorReport): string {
 /** A one-line accessibility summary of a report (image preview label). */
 export function reportAccessibilityLabel(r: SharedCalculatorReport): string {
   const primary = r.primaryResult ? `, primary result ${r.primaryResult.formattedValue}` : '';
-  return `${r.reportLabel}: ${r.title}${primary}. ${r.inputs.length} inputs, ${r.results.length} results.`;
+  return `${r.reportLabel}: ${r.title}${primary}. ${r.inputs.length} ${r.inputs.length === 1 ? 'input' : 'inputs'}, ${r.results.length} ${r.results.length === 1 ? 'result' : 'results'}.`;
 }

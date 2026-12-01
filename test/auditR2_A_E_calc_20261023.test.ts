@@ -212,7 +212,7 @@ describe('E3 — overflow and underflow are refused in words', () => {
     ['spladd', 'needed', { delta: 6e6 }, /more sources than could ever exist/],
     ['pitch', 'transpose', { semi: 3e6, cents: 0 }, /far too large for varispeed/],
     ['transloss', 'massForTL', { tlTarget: 4e7, f: 125 }, /far beyond any real wall/],
-    ['bitdepth', 'fromBits', { bits: 24e6 }, /more code values than any number/],
+    ['bitdepth', 'fromBits', { bits: 24e6 }, /the number of code values is larger than any number/],
     ['micsens', 'dbToMv', { dbvpa: -3.65e7 }, /from about −86 to −14 dBV\/Pa/],
     ['loudtp', 'loudnessDelta', { lufsA: -1.4e7, lufsB: -20 }, /LOUDNESS A \(LUFS\) must be from −70 to 0 LUFS/],
   ];

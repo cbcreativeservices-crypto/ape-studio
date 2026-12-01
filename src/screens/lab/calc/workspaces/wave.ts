@@ -15,21 +15,21 @@ export const WS_WAVE: Workspace = {
   section: 'waves',
   intro:
     'The four quantities every audio calculation eventually touches. Pick what you are trying ' +
-    'to determine, enter what you know, and the lab shows the result, the working, and why ' +
+    'to determine, enter what you know, and the lab shows the result, the worked steps, and why ' +
     'you would care on a real job.',
   whyItMatters:
     'Wavelength is the bridge between electrical audio and physical space: it decides room-mode ' +
     'frequencies, speaker spacing, mic-placement interference, and absorber depth. Period is the ' +
-    'bridge between frequency and time: delays, LFOs, and DSP all count in it.',
+    'bridge between frequency and time: delays, LFOs, and DSP all measure time in it.',
   example:
     'A 100 Hz tone at 20 °C: speed of sound ≈ 343 m/s, so λ = 343 ÷ 100 ≈ 3.43 m (11.3 ft). Its ' +
     'quarter wavelength ≈ 0.86 m — that is why a porous absorber needs roughly that depth (or an ' +
-    'air gap) to touch 100 Hz, and why a mic 0.86 m from a wall notches near 100 Hz.',
+    'air gap) to reach down to 100 Hz, and why a mic 0.86 m from a wall notches near 100 Hz.',
   mistakes: [
     'Using 1130 ft/s and 343 m/s interchangeably without tracking units — keep one system per calculation.',
-    'Forgetting temperature: from a cold morning load-in (10 °C) to show heat (30 °C) the speed of sound changes ~3.5% — enough to move alignment.',
+    'Forgetting temperature: from a cold morning load-in (10 °C) to a hot show (30 °C), the speed of sound changes ~3.5% — enough to throw off alignment.',
     'Confusing period (time of ONE cycle) with wavelength (distance of one cycle) — same wave, different axes.',
-    'Quoting a room-mode frequency from λ = room length; the fundamental axial mode is at HALF a wavelength per length (f = c ÷ 2L).',
+    'Quoting a room-mode frequency from λ = room length; at the fundamental axial mode, the room length is HALF a wavelength (f = c ÷ 2L).',
   ],
   warnings:
     'Speed of sound here is the classroom dry-air model c = 331.3·√(1 + T/273.15). Humidity and ' +
@@ -169,9 +169,9 @@ export const WS_WAVE: Workspace = {
       plainFormula:
         'Frequency equals the speed of sound divided by the wavelength — reading a given distance as a full, half, or quarter wavelength.',
       explain:
-        'A placement-oriented reverse of the wavelength calculation: instead of asking how long a frequency’s wave is, it asks which frequencies treat THIS distance as a whole, half, or quarter wave — the frequencies most affected by a boundary gap, driver spacing, or room dimension.',
+        'A placement-oriented reverse of the wavelength calculation: instead of asking how long a frequency’s wave is, it asks at which frequencies THIS distance is a whole, half, or quarter wave — the frequencies most affected by a boundary gap, driver spacing, or room dimension.',
       keySymbols: ['λ', '/', 'c', 'f'],
-      note: 'Placement-oriented reverse solve: which frequencies treat THIS distance as a full, half, or quarter wave.',
+      note: 'Placement-oriented reverse solve: at which frequencies THIS distance is a full, half, or quarter wave.',
       compute: (v) => {
         const c = speedOfSoundAir(n(v.temp));
         const d = n(v.dist);

@@ -114,7 +114,7 @@ const tpl = (id: string, name: string, description: string, steps: TplStep[]): W
 export const WORKFLOW_TEMPLATES: Workflow[] = [
   tpl('delay-speaker', 'Delay Speaker Setup', 'Speed of sound, then distance delay, then device latency.', [
     { workspaceId: 'wave', fnKey: 'speed', note: 'Get the speed of sound for today’s temperature.' },
-    { workspaceId: 'distdelay', fnKey: 'distToDelay', note: 'Turn the distance to the delay speaker into milliseconds.', carry: { temp: inp(0, 'temp') } },
+    { workspaceId: 'distdelay', fnKey: 'distToDelay', note: 'Turn the distance from the main PA to the delay speaker into milliseconds.', carry: { temp: inp(0, 'temp') } },
     { workspaceId: 'latency', fnKey: 'bufLatency', note: 'Account for the processor’s own buffer latency.' },
   ]),
   tpl('spl-estimate', 'Loudspeaker SPL Estimate', 'Predicted SPL from sensitivity/power, then at the listener distance.', [
@@ -188,7 +188,7 @@ export const WORKFLOW_TEMPLATES: Workflow[] = [
     // more is compared with the 80 % continuous figure (NEC 210.19 / 210.20).
     // Calc audit R2 K01 (owner GO 2026-11-27): the load must also fit the
     // largest breaker 240.4 allows — 240.4(D) caps 14/12/10 AWG at 15/20/30 A.
-    { workspaceId: 'ampacity', fnKey: 'awg', note: 'Whether the gauge from step 2 may carry the current (NEC Table 310.16 and its limits): the current from step 1 must be no more than its ALLOWABLE AMPACITY and no more than its MAX OVERCURRENT DEVICE (240.4) — the breaker has to carry the load, and 240.4(D) caps it at 15 A for 14 AWG, 20 A for 12 AWG and 30 A for 10 AWG; for a load that runs 3 hours or more, compare with MAX CONTINUOUS LOAD instead. If the current is more, choose a thicker conductor (a lower AWG number) and check again.', carry: { awg: ans(1, 'DROP-LIMITED AWG (CHECK AMPACITY)', 'awg-table') } },
+    { workspaceId: 'ampacity', fnKey: 'awg', note: 'This step checks whether the gauge from step 2 may carry the current (NEC Table 310.16 and its limits). The current from step 1 must be no more than its ALLOWABLE AMPACITY and no more than its MAX OVERCURRENT DEVICE (240.4), because the breaker has to carry the load, and 240.4(D) caps the breaker at 15 A for 14 AWG, 20 A for 12 AWG and 30 A for 10 AWG. For a load that runs 3 hours or more, compare the current with MAX CONTINUOUS LOAD instead. If the current is more, choose a thicker conductor (a lower AWG number) and check again.', carry: { awg: ans(1, 'DROP-LIMITED AWG (CHECK AMPACITY)', 'awg-table') } },
   ]),
   tpl('passive-crossover', 'Passive Crossover', 'First-order and second-order component values for the crossover.', [
     { workspaceId: 'crossover', fnKey: 'firstOrder', note: '6 dB/oct inductor & capacitor values.' },
@@ -196,7 +196,7 @@ export const WORKFLOW_TEMPLATES: Workflow[] = [
   ]),
   tpl('line-array', 'Line-Array Aim', 'Directivity control, spatial aliasing, and far-throw loss.', [
     { workspaceId: 'linearray', fnKey: 'directivity', note: 'Where the array controls directivity.' },
-    { workspaceId: 'linearray', fnKey: 'aliasing', note: 'Where element spacing starts to lobe.', carry: { temp: inp(0, 'temp') } },
+    { workspaceId: 'linearray', fnKey: 'aliasing', note: 'Where the element spacing makes the array start to lobe.', carry: { temp: inp(0, 'temp') } },
     { workspaceId: 'linearray', fnKey: 'distanceLoss', note: 'Level lost to the far seats.' },
   ]),
   tpl('sub-enclosure', 'Subwoofer Enclosure', 'Sealed tuning, vented port length, and displacement-limited SPL.', [
@@ -206,10 +206,10 @@ export const WORKFLOW_TEMPLATES: Workflow[] = [
   ]),
   tpl('stereo-mic', 'Stereo Mic Setup', 'Arrival delay & comb null, then the 3:1 spacing rule.', [
     { workspaceId: 'stereomic', fnKey: 'pathDelay', note: 'Arrival delay and the first mono comb null.' },
-    { workspaceId: 'stereomic', fnKey: 'threeToOne', note: '3:1 spacing for two mics on different sources, so bleed stays clean in mono.' },
+    { workspaceId: 'stereomic', fnKey: 'threeToOne', note: '3:1 spacing for two mics on different sources, so bleed stays low when they are summed to mono.' },
   ]),
   tpl('network-audio', 'Network Audio Link', 'Raw audio bandwidth, then the on-the-wire packet rate.', [
-    { workspaceId: 'netaudio', fnKey: 'bandwidth', note: 'Raw channels × sample rate × bit depth.' },
+    { workspaceId: 'netaudio', fnKey: 'bandwidth', note: 'Raw data rate: channels × sample rate × bit depth.' },
     { workspaceId: 'netaudio', fnKey: 'packetize', note: 'Packets per second and the on-the-wire rate.', carry: { channels: inp(0, 'channels'), sr: inp(0, 'sr'), bitdepth: inp(0, 'bitdepth') } },
   ]),
 
@@ -225,14 +225,14 @@ export const WORKFLOW_TEMPLATES: Workflow[] = [
     { workspaceId: 'dose', fnKey: 'allowNiosh', note: 'Allowable exposure time (NIOSH: 85 dBA, 3 dB exchange).', carry: { lex: ans(0, 'LEVEL AT d₂') } },
     { workspaceId: 'dose', fnKey: 'doseNiosh', note: 'Daily dose from the actual exposure intervals.' },
   ]),
-  tpl('gain-staging', 'Input Gain Staging', 'Mic output, the preamp gain to reach target, and the clip ceiling.', [
+  tpl('gain-staging', 'Input Gain Staging', 'Mic output, the preamp gain to reach the target, and the clip ceiling.', [
     { workspaceId: 'micgain', fnKey: 'micout', note: 'Mic output voltage at the source SPL.' },
     { workspaceId: 'micgain', fnKey: 'gain', note: 'Preamp gain to reach your target level.', carry: { sens: inp(0, 'sens'), spl: inp(0, 'spl') } },
     { workspaceId: 'micgain', fnKey: 'maxspl', note: 'Loudest SPL before the preamp input clips.', carry: { sens: inp(1, 'sens') } },
   ]),
   tpl('cv-distribution', '70V / 100V Distribution', 'System load and line current, then how many more speakers fit.', [
     { workspaceId: 'cv70', fnKey: 'load', note: 'System load, amp fit, and line current.' },
-    { workspaceId: 'cv70', fnKey: 'morespeakers', note: 'How many more taps the amplifier will take.', carry: { taps: inp(0, 'taps'), prated: inp(0, 'prated'), hr: inp(0, 'hr') } },
+    { workspaceId: 'cv70', fnKey: 'morespeakers', note: 'How many more speakers the amplifier will take.', carry: { taps: inp(0, 'taps'), prated: inp(0, 'prated'), hr: inp(0, 'hr') } },
   ]),
   tpl('time-align', 'System Time Alignment', 'Delay to align a path offset, then the phase at the crossover.', [
     { workspaceId: 'align', fnKey: 'delayForOffset', note: 'Delay to add to the closer source.' },
@@ -246,7 +246,7 @@ export const WORKFLOW_TEMPLATES: Workflow[] = [
   // who does not know the absorption may tap a stated ESTIMATE (a typical
   // untreated room, workflowEstimate.ts); every answer resting on it says so.
   tpl('treatment-plan', 'Acoustic Treatment Plan', 'The room’s RT60 now, the absorption needed for the target RT, the panels, and wall isolation.', [
-    { workspaceId: 'sabine', fnKey: 'rtFromVA', note: 'The room’s RT60 now, from its volume and total absorption. Don’t know the absorption? Tap I DON’T KNOW IT for a typical untreated room: an estimate, said as one.', estimate: { absA: 'untreated-room' } },
+    { workspaceId: 'sabine', fnKey: 'rtFromVA', note: 'The room’s RT60 now, from its volume and total absorption. Don’t know the absorption? Tap I DON’T KNOW IT for a typical untreated room; the answer is labeled as an estimate.', estimate: { absA: 'untreated-room' } },
     { workspaceId: 'sabine', fnKey: 'neededA', note: 'Absorption needed for the target RT60.', carry: { vol: inp(0, 'vol'), absA: inp(0, 'absA') } },
     { workspaceId: 'treatment', fnKey: 'panels', note: 'Panels for the same target. The volume and both RT60s come in from steps 1 and 2. In PANEL AREA (EACH) enter ONE panel’s face area, not the absorption figure.', carry: { vol: inp(0, 'vol'), rtCur: ans(0, 'RT60'), rtTgt: inp(1, 'targetRt') } },
     { workspaceId: 'transloss', fnKey: 'massTL', note: 'Isolation from a wall’s mass at a frequency.' },
@@ -255,7 +255,7 @@ export const WORKFLOW_TEMPLATES: Workflow[] = [
     { workspaceId: 'latency', fnKey: 'bufLatency', note: 'Latency of one processing buffer.' },
     { workspaceId: 'latency', fnKey: 'roundTrip', note: 'Round-trip in + out monitoring latency.', carry: { inBuf: inp(0, 'buf'), outBuf: inp(0, 'buf'), sr: inp(0, 'sr') } },
   ]),
-  tpl('session-storage', 'Digital Session Storage', 'Multitrack session data rate, then the record time storage allows. In step 2 enter CHANNELS × TRACK COUNT as the channel count.', [
+  tpl('session-storage', 'Digital Session Storage', 'Multitrack session data rate, then the recording time the storage allows. In step 2 enter CHANNELS × TRACK COUNT as the channel count.', [
     { workspaceId: 'filesize', fnKey: 'multitrack', note: 'Data rate of the multitrack session, per minute and per hour.' },
     { workspaceId: 'filesize', fnKey: 'recTime', note: 'Record time for the whole session: in CHANNELS enter channels × tracks (for example 2 × 24 = 48).', carry: { sr: inp(0, 'sr'), bits: inp(0, 'bits') } },
   ]),

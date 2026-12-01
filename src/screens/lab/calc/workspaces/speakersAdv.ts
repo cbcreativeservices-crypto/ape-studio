@@ -82,7 +82,7 @@ const CROSSOVER: Workspace = {
       inputs: ['fx', 'z'],
       formula: 'C = 0.1592/(f·R); L = 0.1592·R/f',
       plainFormula:
-        'The capacitor equals 0.1592 divided by the crossover frequency times the impedance; the inductor equals 0.1592 times the impedance divided by the frequency.',
+        'The capacitor equals 0.1592 divided by the product of the crossover frequency and the impedance; the inductor equals 0.1592 times the impedance divided by the frequency.',
       explain:
         'A first-order (6 dB/octave) passive crossover uses one capacitor in series with the tweeter to pass highs and one inductor in series with the woofer to pass lows. It is the gentlest slope and stays phase-coherent. The values assume a purely resistive load, so real reactive drivers need measurement and adjustment.',
       keySymbols: ['/', '·', 'R', 'f'],
@@ -111,9 +111,9 @@ const CROSSOVER: Workspace = {
       inputs: ['fx', 'z'],
       formula: 'C = 0.1125/(f·R); L = 0.2251·R/f',
       plainFormula:
-        'The capacitor equals 0.1125 divided by the frequency times the impedance; the inductor equals 0.2251 times the impedance divided by the frequency.',
+        'The capacitor equals 0.1125 divided by the product of the frequency and the impedance; the inductor equals 0.2251 times the impedance divided by the frequency.',
       explain:
-        'A second-order Butterworth (12 dB/octave) crossover — steeper than first-order, using a capacitor and inductor per filter at a Q of 0.707. Each filter on its own is maximally flat, but the two do not add up flat. Wired with normal polarity, they cancel in a deep notch at the crossover frequency, so the tweeter is wired with reversed polarity. Even then, a Butterworth pair sums about 3 dB high at the crossover. For a flat summed response, most designers use a second-order Linkwitz-Riley crossover (Q = 0.5, different part values) with the tweeter reversed.',
+        'A second-order Butterworth (12 dB/octave) crossover is steeper than a first-order one and uses a capacitor and an inductor in each filter, at a Q of 0.707. Each filter on its own is maximally flat, but the two do not add up flat. Wired with normal polarity, they cancel in a deep notch at the crossover frequency, so the tweeter is wired with reversed polarity. Even then, a Butterworth pair sums about 3 dB high at the crossover. For a flat summed response, most designers use a second-order Linkwitz-Riley crossover (Q = 0.5, different part values) with the tweeter reversed.',
       keySymbols: ['/', '·', 'R', 'f'],
       note: 'Butterworth (Q = 0.707) alignment. Reverse the tweeter’s polarity or the sum notches at the crossover; reversed, it sums about +3 dB there. A flat sum needs Linkwitz-Riley (Q = 0.5).',
       compute: (v) => {
@@ -156,8 +156,8 @@ const LINEARRAY: Workspace = {
     '~343 Hz. Elements spaced 0.25 m alias above c/spacing ≈ 1.37 kHz — beyond that, side lobes.',
   mistakes: [
     'Expecting low-frequency directivity from a short array — pattern control only reaches down to roughly where the array is one wavelength long.',
-    'Spacing elements too far apart — above c/spacing the array grating-lobes, spraying energy off-axis.',
-    'Applying the −3 dB/doubling "line source" rule everywhere — it only holds in the near field; past the transition it reverts to −6 dB/doubling like any point source.',
+    'Spacing elements too far apart — above c/spacing the array produces grating lobes, spraying energy off-axis.',
+    'Applying the −3 dB/doubling "line source" rule everywhere — it holds only in the near field; past the transition the array reverts to −6 dB/doubling like any point source.',
   ],
   warnings:
     'Rules of thumb: directivity control onset ≈ c/L (tight at 2c/L); spatial-aliasing ' +
@@ -207,7 +207,7 @@ const LINEARRAY: Workspace = {
       formula: 'f(alias) ≈ c / spacing',
       plainFormula: 'The spatial-aliasing frequency is about the speed of sound divided by the element spacing.',
       explain:
-        'Above the frequency where elements are more than a wavelength apart, a line array grating-lobes — spraying energy off-axis into comb-filtered side lobes. Keeping element spacing under half a wavelength is the cleanest region. Tight spacing buys high-frequency cleanliness.',
+        'Above the frequency where elements are more than a wavelength apart, a line array produces grating lobes — spraying energy off-axis into comb-filtered side lobes. The cleanest region is where element spacing is under half a wavelength. Tight spacing buys high-frequency cleanliness.',
       keySymbols: ['≈', 'c', '/'],
       compute: (v) => {
         const c = speedOfSoundAir(n(v.temp));
@@ -220,7 +220,7 @@ const LINEARRAY: Workspace = {
         const c = speedOfSoundAir(n(v.temp));
         return [
           `f(alias) = ${fmt(c)} ÷ ${fmt(n(v.spacing))} = ${fmt(c / n(v.spacing))} Hz.`,
-          `Above this, elements are more than a wavelength apart and grating lobes appear. Keeping spacing under λ/2 (below ${fmt(c / (2 * n(v.spacing)))} Hz here) is the cleanest region.`,
+          `Above this, elements are more than a wavelength apart and grating lobes appear. The cleanest region is where spacing is under λ/2 (below ${fmt(c / (2 * n(v.spacing)))} Hz here).`,
         ];
       },
     },
@@ -232,7 +232,7 @@ const LINEARRAY: Workspace = {
       plainFormula:
         'A point source loses twenty times the base-ten log of the distance ratio; a line source in its near field loses only ten times that log.',
       explain:
-        'How level falls with distance for the two source types. A point source drops about 6 dB per doubling of distance; a line source in its near field drops only about 3 dB per doubling, giving it more reach — but only while the near field lasts, after which it reverts to point-source behavior.',
+        'This shows how level falls with distance for the two source types. A point source drops about 6 dB per doubling of distance; a line source in its near field drops only about 3 dB per doubling, giving it more reach — but only while the near field lasts, after which it reverts to point-source behavior.',
       keySymbols: ['−', 'log₁₀', '/', 'x₁'],
       // A level past the ceiling of air is never printed (D53, audit R2).
       refuse: (v) => {
@@ -276,16 +276,16 @@ const DRIVER: Workspace = {
     'air is cone area × excursion. This workspace finds the SPL a driver’s excursion can produce, ' +
     'and the system tuning for sealed and vented boxes.',
   whyItMatters:
-    'It answers the two questions that decide a subwoofer: "how loud can this driver play THIS low ' +
+    'It answers the two questions that decide a subwoofer design: "how loud can this driver play THIS low ' +
     'before it runs out of travel?" and "what does the box do to its tuning?" Excursion sets max ' +
     'SPL; the box sets the system resonance and the low-end shape.',
   example:
     'A driver with Sd = 0.05 m² and Xmax = 5 mm at 40 Hz, 1 m half-space: peak volume displacement ' +
-    'produces ≈ 100 dB SPL. In a sealed box, fc = fs·√(1+Vas/Vb) raises the resonance and Q.',
+    'produces ≈ 100 dB SPL. In a sealed box, the resonance rises to fc = fs·√(1+Vas/Vb), and Q rises by the same factor.',
   mistakes: [
     'Chasing deep bass from a small cone — halving the frequency needs 4× the excursion for the same SPL; area and travel are everything down low.',
     'Judging a sealed box by volume alone — the ratio Vas/Vb sets both the resonance shift AND the Q (a small box means a peaky, higher-tuned system).',
-    'Ignoring port end correction on vented boxes — the air plug is acoustically longer than the physical port, tuning lower than the raw length suggests.',
+    'Ignoring port end correction on vented boxes — the air plug is acoustically longer than the physical port, so the box tunes lower than the raw length suggests.',
   ],
   warnings:
     'Rigid piston in an infinite baffle (half-space), far field, on axis: p = ρ₀·2π·f²·Sd·(Xpk/√2)/r ' +
@@ -380,11 +380,11 @@ const DRIVER: Workspace = {
       inputs: ['fbTarget', 'av', 'vb', 'temp'],
       formula: 'Leff = c²·Av / ((2π·fb)²·Vb); Lv = Leff − 1.46·√(Av/π)',
       plainFormula:
-        'The effective port length equals the speed of sound squared times the port area, divided by the square of two pi times the tuning frequency times the box volume; the physical length subtracts the end correction — 1.46 times the square root of the port area over pi.',
+        'The effective port length equals the speed of sound squared times the port area, divided by the product of the box volume and the square of two pi times the tuning frequency; the physical length is the effective length minus the end correction — 1.46 times the square root of the port area over pi.',
       explain:
-        'In a vented (bass-reflex) box the port and the box air form a Helmholtz resonator tuned to fb. This finds the port length for a target tuning. The moving plug of air is acoustically longer than the physical port (the end correction), so a longer or narrower port tunes lower. If even a zero-length port of this area tunes below the target, no port length can reach it — a larger port area or a smaller box raises the tuning. Model: lumped Helmholtz resonator (box and port small next to the wavelength), net box volume, round port with one flanged and one free end; a port longer than about λ/12 is flagged.',
+        'In a vented (bass-reflex) box the port and the box air form a Helmholtz resonator tuned to fb. This finds the port length for a target tuning. The moving plug of air is acoustically longer than the physical port (the end correction), and a longer or narrower port tunes lower. If even a zero-length port of this area tunes below the target, no port length can reach it — a larger port area or a smaller box raises the tuning. Model: lumped Helmholtz resonator (box and port small next to the wavelength), net box volume, round port with one flanged and one free end; a port longer than about λ/12 is flagged.',
       keySymbols: ['c', '·', '/', 'π', 'x²', '√', '−', 'f'],
-      note: 'End correction 1.46·√(Av/π) added back (one flanged + one free end); real ports vary.',
+      note: 'End correction 1.46·√(Av/π) subtracted from the effective length (one flanged + one free end); real ports vary.',
       compute: (v) => {
         const c = speedOfSoundAir(n(v.temp));
         const leff = (c * c * n(v.av)) / (Math.pow(TWO_PI * n(v.fbTarget), 2) * n(v.vb));
