@@ -149,7 +149,7 @@ export const COMPRESSION_WALK: Walk | undefined = {
   tour: [
     ...tourWith({
       display: {
-        line: 'The display zooms in on one click: IN, through the green COMP stage, to OUT. The dashed THRESH (THRESHOLD) line is where the compressor starts. The dotted line on OUT is the click with no compression.',
+        line: 'On the display, a white NOW line sweeps left to right. Each click is a spike: IN, through COMP, to OUT. The dashed THRESH (THRESHOLD) line is where it starts. Dotted: the click with no compression.',
         introduces: ['display'],
         requires: [CLICK_ON_GLASS],
       },
@@ -162,7 +162,7 @@ export const COMPRESSION_WALK: Walk | undefined = {
       id: 'gr',
       anchor: 'comp.gr',
       title: 'THE GR GRAPH',
-      line: 'The GR (GAIN REDUCTION) graph shows how much each click is turned down. NOW is at the right. On its top line, 0 dB (decibels), nothing is. Lower means more. GR PEAK is the most a click is turned down.',
+      line: 'The GR (GAIN REDUCTION) graph, right under OUT on the same sweep, shows how much each click is turned down. At 0 dB (decibels), nothing is. GR PEAK is the most a click is turned down.',
       requires: [CLICK_ON_GLASS],
     },
     ...tourWith({

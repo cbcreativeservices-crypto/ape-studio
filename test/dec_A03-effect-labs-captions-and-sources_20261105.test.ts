@@ -232,7 +232,7 @@ describe('decision 20: RATIO and THRESH show on the compressor’s CLICK', () =>
     assert.match(flow, /if \(ping\) \{\s*const aAtk = 1 - Math\.exp\(-PING_DT \/ atk\);/);
     assert.match(flow, /\{\.\.\.fitValue\(10 \* ts\)\}/);
     assert.match(flow, /`GR PEAK \$\{grPeakDb\.toFixed\(1\)\} dB`/);
-    assert.match(guide('compressionScreenGuides.ts'), /The GR graph under the display is the drawing’s GR, NOW at its right: THRESH and RATIO change how deep it dips/);
+    assert.match(guide('compressionScreenGuides.ts'), /The GR graph right under OUT is the drawing’s GR, on the same sweep: THRESH and RATIO change how deep it dips/);
     assert.match(configOf('compConfig'), /RATIO and THRESH change how deep it dips/);
   });
 });

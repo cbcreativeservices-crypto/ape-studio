@@ -63,14 +63,14 @@ export const COMPRESSION_SCREEN_GUIDES: Record<CompressionScreenId, ScreenGuide>
       start: 'Drag THRESH down and watch the GR graph under the display dip deeper: the compressor turns each click down. Then tap ▶ to play CLICK 120 and watch GR (gain reduction) kick live on each hit.',
     },
     seeing: [
-      'The display zooms in on one click: IN, COMP, OUT. Dashed lines mark the threshold; the dotted line on OUT is the click with no compression.',
+      'A white NOW line sweeps across IN, COMP, OUT and the GR graph; each click is a spike. Dashed lines mark the threshold; dotted, no compression.',
       'THRESH and RATIO show your settings. GR is gain reduction, the dB being turned down now (— dB if stopped); the ladder at right echoes it.',
       'The drawing is a model, but its 5 ms CLICK is the real click. At ATTACK 5 ms its start passes whole; GR builds as it ends.',
     ],
     control: [
       'Tap ▶ in the header or the display to play the SOURCE through the compressor; ■ stops it. Drag the THRESH fader from −50 to −10 dB.',
       'RATIO: 2:1 GENTLE to 20:1 ALMOST A WALL. SPEED: ATTACK, how fast it grabs (0.5 ms FAST to 100 ms); RELEASE, how fast it lets go.',
-      'The GR graph under the display is the drawing’s GR, NOW at its right: THRESH and RATIO change how deep it dips. GR PEAK prints its deepest point.',
+      'The GR graph right under OUT is the drawing’s GR, on the same sweep: THRESH and RATIO change how deep it dips. GR PEAK prints its deepest point.',
       'Tap MAKEUP for 0 dB or +6 dB, and SOURCE for CLICK, SINE 440 Hz or PINK NOISE.',
       'Long-press any key or readout for its lesson entry. Below, LAB NOTES holds the GAIN REDUCTION meter, the DESIGNED RESPONSE curve, THE AUDIO PATH, two CHECK YOURSELF questions and the GUIDED LESSON.',
     ],

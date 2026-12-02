@@ -432,7 +432,8 @@ describe('3. ratchets: one source of truth, the house fader, the window in beats
     assert.match(ANIM, /return \(g\[2\] === 1 \? performance\.now\(\) : c\) - g\[1\];/);
     assert.equal((ECHO.match(/hitNowMs\(clock\.value, (g|grid\.value)\)/g) ?? []).length, 4);
     assert.equal((REV.match(/hitNowMs\(clock\.value, (g|grid\.value)\)/g) ?? []).length, 6);
-    assert.equal((DYN.match(/hitNowMs\(clock\.value, g\)/g) ?? []).length, 4);
+    // +3 (owner 2026-12-01, "Same time base"): IN and OUT on the GR graph's sweep, and the COMP glow on the beat.
+    assert.equal((DYN.match(/hitNowMs\(clock\.value, g\)/g) ?? []).length, 7);
     assert.doesNotMatch(ANIM, /\(clock\.value \/ PI2\) \* 1000 - (g|grid\.value)\[1\]/);
     assert.match(ANIM, /<FlowBody model=\{model\} w=\{glassUnitsW\} active=\{active\} grDb=\{grDb\} clickAnchor=\{clickAnchor\} \/>/);
     // 5: the compressor's own flow (CompFlow, owner review 2026-12-01) is routed too.

@@ -321,7 +321,7 @@ describe('3b. one thing at a time (rule 40), as EQ', () => {
     assert.deepEqual(tour('display').hide, ['comp.gr']);
     assert.equal(walk.tour[1].id, 'gr');
     assert.equal(tour('gr').anchor, 'comp.gr');
-    assert.match(tour('gr').line, /^The GR \(GAIN REDUCTION\) graph shows how much each click is turned down\./);
+    assert.match(tour('gr').line, /^The GR \(GAIN REDUCTION\) graph, right under OUT on the same sweep, shows how much each click is turned down\./);
     for (const c of walk.tour.slice(1)) assert.equal(c.hide, undefined, `${c.id}: hides nothing`);
   });
 });
@@ -754,7 +754,7 @@ describe('10. the display, pre-review and owner review 2026-12-01 (rules 36–39
     assert.match(gl, /<WaveMidiGradient h=\{h\} y0=\{mid - fsHalf\} y1=\{mid \+ fsHalf\} \/>/, 'their OUT keeps the level gradient');
   });
   it('rule 36: the house look: OUT is amber, IN gray, one center line; the threshold line is light, not amber', () => {
-    assert.match(dyn, /<FlowGlow path=\{outPath\} width=\{1\.4\} \/>/);
+    assert.match(dyn, /<FlowGlow path=\{outPath\} width=\{2\} \/>/);
     assert.match(dyn, /<Path path=\{inPath\} color=\{DIM\}/);
     assert.match(dyn, /<Path path=\{guidePath\} color=\{THR_LINE\}/);
     assert.match(dyn, /zeroY=\{mid\}/);
@@ -763,13 +763,21 @@ describe('10. the display, pre-review and owner review 2026-12-01 (rules 36–39
   it('rule 39: every line, scale and graph is named on the drawing, every label at least 9 pt', () => {
     assert.match(dyn, /const thrText = `THRESH \$\{Math\.round\(thresholdDb\)\} dB`;/);
     assert.match(dyn, /NO COMPRESSION/);
-    assert.match(dyn, /`ZOOMED · \$\{COMP_ZOOM_DIV_MS\} ms \/ DIV`/);
     assert.match(dyn, />GR \(GAIN REDUCTION\)</);
     assert.match(dyn, />MODEL, NOT MEASURED</);
     assert.match(dyn, /`\$\{COMP_GR_DIV_MS\} ms \/ DIV`/);
     assert.match(dyn, />0 dB</);
     assert.match(dyn, /`\$\{COMP_GR_MAX_DB\} dB`/);
-    assert.match(dyn, />NOW</);
+    assert.match(dyn, />WHITE LINE = NOW</);
+    assert.match(dyn, /grCursor/, 'the NOW line sweeps left to right');
+    assert.doesNotMatch(dyn, /s AGO/, 'no right-to-left scroll');
+    // Owner 2026-12-01 ("Same time base"): IN, OUT and the GR graph share ONE sweep and ONE window.
+    assert.match(dyn, /compSweepHalf\(p, inX0, inX1, hitNowMs\(clock\.value, g\), grWinMs,/);
+    assert.match(dyn, /compSweepHalf\(p, outX0, outX1, hitNowMs\(clock\.value, g\), grWinMs,/);
+    assert.equal((dyn.match(/const fNow = compSweepFrac\(now, grWinMs\);/g) ?? []).length, 2, 'the GR graph and its NOW line on the same sweep');
+    assert.match(dyn, /const grWinMs = ping \? COMP_GR_BEATS \* periodMs : DYN_WINDOW_MS \* winScale;/, 'whole beats: a click lands in the same place every sweep');
+    assert.doesNotMatch(dyn, /ZOOMED/, 'no zoomed view stacked over a 1 s graph');
+    assert.match(dyn, /<Path path=\{waveCursor\} color=\{colors\.textPrimary\}/, 'the same NOW line through IN and OUT');
     assert.match(dyn, /`DEEPER THAN \$\{COMP_GR_MAX_DB\} dB`/, 'past the floor, said in words');
     for (const m of dyn.matchAll(/fontSize: ([\d.]+) \* ts/g)) assert.ok(Number(m[1]) >= 9, m[0]);
     for (const m of dyn.matchAll(/<GlassText [^>]*size=\{([\d.]+)\}/g)) assert.ok(Number(m[1]) >= 9, m[0]);
@@ -789,11 +797,9 @@ describe('10. the display, pre-review and owner review 2026-12-01 (rules 36–39
     assert.match(dyn, /dynNoiseGrDb\(thresholdDb, ratio, attackMs, releaseMs\)/);
     assert.match(dyn, /const grReadout = sigKind === 1 \? `GR \$\{steadyGrDb\.toFixed\(1\)\} dB` : `GR PEAK \$\{grPeakDb\.toFixed\(1\)\} dB`;/);
   });
-  it('rule 37: every zoomed wave is centered on its line (the click and its outline are symmetric, the tone and the noise are odd about the middle)', () => {
-    assert.match(dyn, /PING_PEAK \* Math\.sin\(2 \* Math\.PI \* 0\.44 \* u\)/, 'the SINE through a zero crossing at the middle');
-    assert.match(ANIM, /v \+= ak \* Math\.sin\(wk \* u\);/, 'the NOISE: a sum of sines, odd about the middle');
-    assert.match(ANIM, /for \(let k = 3; k <= 40; k\+\+\)/, 'nothing slower than two cycles a half');
-    assert.match(dyn, /for \(const sgn of \[1, -1\]\)/, 'the outline is drawn on both sides');
+  it('rule 37: every wave is centered on its line (each column is drawn from its loudest sample above to the same below; the outline is on both sides)', () => {
+    assert.match(ANIM, /p\.moveTo\(x, mid - y\);\s*p\.lineTo\(x, mid \+ y\);/, 'each column symmetric about the center line');
+    assert.match(dyn, /p\.moveTo\(outX0, mid - y\);\s*p\.lineTo\(outX1, mid - y\);\s*p\.moveTo\(outX0, mid \+ y\);/, 'NO COMPRESSION on both sides');
   });
 });
 
