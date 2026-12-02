@@ -162,7 +162,9 @@ export function EarTrainingLabScreen() {
           All fourteen modules are open to you. Emulated processors and program beds made by the
           app are labeled as such throughout.
         </Text>
-        <LabEndLink onPress={() => setEnding(true)} />
+        {/* Only once the ladder has been read (toddler P1 2026-12-01): opened while loading, every
+            credited module was listed as still to do. */}
+        {progress ? <LabEndLink onPress={() => setEnding(true)} /> : null}
       </ScrollView>
       )}
       </ScreenGuideHost>

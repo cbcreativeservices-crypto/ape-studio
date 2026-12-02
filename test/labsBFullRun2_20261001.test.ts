@@ -32,5 +32,6 @@ test('cymatics experiment ticks: a tick before the stored ticks LOAD never write
   // waits for the stored ticks to land (or for the read to have FAILED, when
   // the tick is queued onto the stored series, never written over it).
   assert.match(body, /const toggle = \(i: number\) => \{\s*if \(!ticksReady\) return;/);
-  assert.match(src, /const ticksReady = ticksStore\.useHydrated\(\) \|\| ticksStore\.isUnreadable\(\);/);
+  // Same rule, read reactively (toddler P1 2026-12-01): a failed read re-renders through useReadState.
+  assert.match(src, /const ticksReady = ticksStore\.useReadState\(\) !== 'loading';/);
 });

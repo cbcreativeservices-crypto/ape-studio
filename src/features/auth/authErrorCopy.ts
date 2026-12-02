@@ -35,7 +35,11 @@ export function friendlyAuthError(error: { message?: string } | null | undefined
   if (/different from the old password/i.test(m)) {
     return 'That is already this account’s password — choose a different one.';
   }
-  if (/rate limit|too many/i.test(m)) {
+  // GoTrue's per-address throttle on a code email reads "For security purposes,
+  // you can only request this after 52 seconds." — it fell through to the
+  // generic line, so RESEND CODE tapped twice in a minute said "We couldn't
+  // complete that" instead of "wait" (toddler 2026-12-01).
+  if (/rate limit|too many|for security purposes|only request this/i.test(m)) {
     return 'Too many attempts — wait a moment and try again.';
   }
   /**

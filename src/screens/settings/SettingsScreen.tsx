@@ -584,7 +584,9 @@ ${LOCAL_LOSS}`
       weeklyBusyRef.current = true;
       setWeeklyBusy(true);
       try {
-      setPrefs({ ...prefs, notify_weekly_concept: on, push_enabled: on ? true : prefs.push_enabled });
+      // An UPDATER, like setPref's (toddler 2026-12-01): spreading the closure's
+      // `prefs` put back a transport switch (Email) tapped in the same frame.
+      setPrefs((p) => (p ? { ...p, notify_weekly_concept: on, push_enabled: on ? true : p.push_enabled } : p));
       if (on) {
         // [49] (2026-09-07): the old `if (!prefs.push_enabled) …persist push on`
         // branch was unreachable — the Weekly toggle is disabled whenever push is
@@ -1139,7 +1141,10 @@ ${LOCAL_LOSS}`
               style={({ pressed }) => [styles.row, styles.rowBorder, pressed && styles.rowPressed]}
               // Every feedback submission carries locating data (owner rule
               // 2026-08-13): screen, tier, student id (Bug+Hater night C1-04).
-              onPress={() => sendFeedback(kind, undefined, { screen: 'Settings', tier: entitlement, studentId: apeId || undefined })}
+              // `tier` only once a read has produced it (toddler 2026-12-01): before
+              // that `entitlement` is the provider's 'anonymous' boot default, and a
+              // member's report said "tier: anonymous" (same rule as setReportedTier).
+              onPress={() => sendFeedback(kind, undefined, { screen: 'Settings', tier: tierKnown ? entitlement : undefined, studentId: apeId || undefined })}
               accessibilityRole="button"
             >
               <Text style={styles.rowLabel}>{label}</Text>
@@ -1159,7 +1164,17 @@ ${LOCAL_LOSS}`
             <Pressable
               key={path}
               style={({ pressed }) => [styles.row, i < arr.length - 1 && styles.rowBorder, pressed && styles.rowPressed]}
-              onPress={() => void Linking.openURL(`https://www.proaudiotrainingacademy.com/${path}`).catch(() => {})}
+              // A link that would not open said nothing (toddler 2026-12-01; owner
+              // 2026-10-03 "if it fails the user needs to know") — the Paywall's
+              // and sign-in screen's own words for the same failure.
+              onPress={() =>
+                void Linking.openURL(`https://www.proaudiotrainingacademy.com/${path}`).catch(() =>
+                  notify(
+                    'Page unavailable',
+                    `We couldn’t open the page — visit proaudiotrainingacademy.com/${path} in your browser.`,
+                  ),
+                )
+              }
               accessibilityRole="link"
               accessibilityLabel={label}
             >

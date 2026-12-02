@@ -95,8 +95,9 @@ export function Ch2Landmarks({ ctx }: ChapterProps) {
       // window): the win is exact 701.955, so the gentle snap is what makes
       // it reachable by thumb.
       onChange: (p) => onChallenge(snapToLandmark(p * 1200, 9)),
-      format: (p) => `${(p * 1200).toFixed(2)} ¢`,
-      formatShort: (p) => `${Math.round(p * 1200)} ¢`,
+      // the readout shows the SAME snapped value the marker takes (toddler P1 2026-12-01; ch13's rule)
+      format: (p) => `${snapToLandmark(p * 1200, 9).toFixed(2)} ¢`,
+      formatShort: (p) => `${Math.round(snapToLandmark(p * 1200, 9))} ¢`,
     },
     playTray({
       player: ctx.player,

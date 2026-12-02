@@ -2349,7 +2349,11 @@ export function FoundationsCourseScreen() {
   const s = STEPS[step];
   const openPlayground = useCallback(() => {
     tone.stop();
-    navigation.navigate('FoundationsPlayground');
+    // `pop: true` (toddler P1 2026-12-01): the Playground links back here, so
+    // a Playground already under this screen is gone BACK to. React
+    // Navigation 7's navigate pushed a duplicate: Course → Playground →
+    // Course → Playground… each a live lab, and BACK walked through them all.
+    navigation.navigate('FoundationsPlayground', undefined, { pop: true });
   }, [navigation, tone]);
   // M13 — each concept card opens the REAL measurement tool.
   const goTool = useCallback(

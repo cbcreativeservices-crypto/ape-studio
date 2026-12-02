@@ -22,7 +22,7 @@
  * (the tools' own EngineGate remains the recovery surface).
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { AppState } from 'react-native';
+import { AppState, PermissionsAndroid, Platform } from 'react-native';
 import { useFocusEffect, useIsFocused } from '@react-navigation/native';
 import {
   ApeDsp,
@@ -239,6 +239,51 @@ export function useHubPreviewEngine(): HubPreview {
     const t = setTimeout(() => start(), 400);
     return () => clearTimeout(t);
   }, [isFocused, appActive, state, start, navLocked]);
+
+  // DENIED, THEN ALLOWED (toddler P1 2026-12-01). The auto-start above never
+  // fires from 'denied' (no prompt loops) — but nothing else ever left it
+  // either, so a learner who refused the mic here, then allowed it from a
+  // tool's ALLOW MICROPHONE / OPEN SETTINGS, came back to tiles still reading
+  // "MIC OFF · DEMO" over a working mic until the hub was rebuilt. On each
+  // return (focus or foreground) ask the OS SILENTLY whether the mic is now
+  // allowed, and only then start — never a prompt, and a still-refused mic
+  // never flickers the tiles through 'starting'. Android: PermissionsAndroid
+  // (EngineGate's check). iOS: expo-audio's read-only recording-permission
+  // status (the same AVAudioSession record permission ApeDsp asks for; already
+  // in every build — the lab players use it), required lazily.
+  useEffect(() => {
+    if (!(isFocused && appActive && state === 'denied')) return undefined;
+    let alive = true;
+    // Same 400 ms defer as the idle auto-start above: a popped tool's deferred
+    // unmount teardown (its global ApeDsp.stop()) must land BEFORE this start.
+    let t: ReturnType<typeof setTimeout> | null = null;
+    const startIfGranted = (granted: boolean) => {
+      if (alive && granted) t = setTimeout(() => { if (alive) void start(); }, 400);
+    };
+    if (Platform.OS === 'android') {
+      PermissionsAndroid.check(PermissionsAndroid.PERMISSIONS.RECORD_AUDIO)
+        .then(startIfGranted)
+        .catch(() => {});
+    } else if (Platform.OS === 'ios') {
+      try {
+        // eslint-disable-next-line @typescript-eslint/no-var-requires
+        const audio = require('expo-audio') as { getRecordingPermissionsAsync?: () => Promise<{ granted: boolean }> };
+        void audio
+          .getRecordingPermissionsAsync?.()
+          .then((p) => startIfGranted(!!p?.granted))
+          .catch(() => {});
+      } catch {
+        /* no status to read — stay on the honest MIC OFF tiles */
+      }
+    }
+    return () => {
+      alive = false;
+      if (t) clearTimeout(t);
+    };
+    // `state` only gates; re-running on its own changes would retry a fresh
+    // 'denied' at once — one try per return is the rule.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isFocused, appActive]);
 
   const stopForNavigation = useCallback(() => {
     setNavLocked(true);

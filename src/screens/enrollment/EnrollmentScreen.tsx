@@ -81,7 +81,7 @@ import {
   useHomeBundles,
   useHomeGs,
 } from '../../features/home/homeCardsStore';
-import { FLAGGED_TOPIC_ID, FLAGGED_TOPIC_NAME, readTermList, useTermList } from '../../features/flags/flaggedStore';
+import { FLAGGED_TOPIC_ID, FLAGGED_TOPIC_NAME, readTermList, useTermList, useTermListUnreadable } from '../../features/flags/flaggedStore';
 import { TermSelectIcons } from '../../features/flags/TermSelectIcons';
 import { fetchGlossaryItemsByIds } from '../../features/study/api';
 import { useLastStudyLocation } from '../../features/study/lastStudyLocation';
@@ -1154,6 +1154,9 @@ export const EnrollmentView = memo(function EnrollmentView({
 
   /** The ★ list, for the MY CUSTOM LIST selection's count (owner 2026-10-14). */
   const starredTerms = useTermList('starred');
+  /** The ★ list's stored copy could not be read: `starredTerms` is then the
+   *  empty stand-in, never "No terms yet" / "0" (toddler 2026-12-01). */
+  const starredUnreadable = useTermListUnreadable('starred');
 
   // SEE & EDIT → a term-list popup of the custom list (like a flashcards filter's
   // held list); the TermSelectIcons row lets the user edit membership inline.
@@ -1508,6 +1511,7 @@ export const EnrollmentView = memo(function EnrollmentView({
       slug: null,
       pct: topicPct,
       topicCount: enrolled.length,
+      countUnknown: enrollRead !== 'read',
       allLoaded: enrolled.length > 0 && enrolled.every((e) => activeGs.has(e.gs)),
       // Shown under the title (owner 2026-10-15): enrolled + loaded into study.
       loadedCount: enrolled.filter((e) => activeGs.has(e.gs)).length,
@@ -1559,6 +1563,7 @@ export const EnrollmentView = memo(function EnrollmentView({
       slug: null,
       pct: 0,
       topicCount: starredTerms.size,
+      countUnknown: starredUnreadable,
       // Always in study (owner 2026-10-19) — never offered as UNLOAD.
       allLoaded: true,
     };
@@ -1580,7 +1585,7 @@ export const EnrollmentView = memo(function EnrollmentView({
       })),
       custom,
     ];
-  }, [bundles, derivedBundles, enrolled, prog, activeGs, slugByName, starredTerms]);
+  }, [bundles, derivedBundles, enrolled, prog, activeGs, slugByName, starredTerms, enrollRead, starredUnreadable]);
 
   /**
    * ⛔ CLAMP IN RENDER, NOT IN AN EFFECT. An effect resetting this runs one
@@ -2204,10 +2209,12 @@ export const EnrollmentView = memo(function EnrollmentView({
             // Certificates; it jumps to the ALL TOPICS card (owner 2026-09-20).
             // Each chip names HOW MANY the learner is enrolled in, and My
             // Custom List is the fourth (owner 2026-10-14).
-            { k: 'all', label: `${enrolled.length} Topics`, tint: GREEN, name: 'All Topics' },
-            { k: 'program', label: `${enrolledProgramCount} Program${enrolledProgramCount === 1 ? '' : 's'}`, tint: PROGRAM_PURPLE, name: 'Programs' },
-            { k: 'cert', label: `${enrolledCertCount} Certificate${enrolledCertCount === 1 ? '' : 's'}`, tint: CERT_BLUE, name: 'Certificates' },
-            { k: 'custom', label: `${starredTerms.size} Custom List`, tint: CUSTOM_CYAN, name: 'My Custom List' },
+            // A list not read yet (or unreadable) counts as "—", never 0
+            // (toddler 2026-12-01: a failed read is not "nothing enrolled").
+            { k: 'all', label: `${enrollRead === 'read' ? enrolled.length : '—'} Topics`, tint: GREEN, name: 'All Topics' },
+            { k: 'program', label: enrollRead === 'read' ? `${enrolledProgramCount} Program${enrolledProgramCount === 1 ? '' : 's'}` : '— Programs', tint: PROGRAM_PURPLE, name: 'Programs' },
+            { k: 'cert', label: enrollRead === 'read' ? `${enrolledCertCount} Certificate${enrolledCertCount === 1 ? '' : 's'}` : '— Certificates', tint: CERT_BLUE, name: 'Certificates' },
+            { k: 'custom', label: `${starredUnreadable ? '—' : starredTerms.size} Custom List`, tint: CUSTOM_CYAN, name: 'My Custom List' },
           ] as const).map((t) => {
             /**
              * A JUMP, and a readout of where you are — not a filter. The chip
@@ -2375,7 +2382,13 @@ export const EnrollmentView = memo(function EnrollmentView({
                    * there are requirements; what they cannot see from here is
                    * WHICH ones they still owe.
                    */
-                  const outstanding = requirementRows(centredBundle).filter((r) => pctFor(r.gs) < 100);
+                  // An UNREAD % is not 0 (toddler 2026-12-01; see pctText): offline,
+                  // or before the progress read lands, this listed finished topics
+                  // as outstanding. With any row unread, name nothing and go on to
+                  // the credential's page, which reads its own progress.
+                  const reqRows = requirementRows(centredBundle);
+                  const progressRead = reqRows.every((r) => prog.has(r.gs));
+                  const outstanding = progressRead ? reqRows.filter((r) => pctFor(r.gs) < 100) : [];
                   if (outstanding.length > 0) {
                     const named = outstanding.slice(0, 6).map((r) => '•  ' + nameFor(r.gs));
                     const rest = outstanding.length - named.length;
@@ -2524,7 +2537,11 @@ export const EnrollmentView = memo(function EnrollmentView({
         {customCentred ? (
           <View style={styles.customPanel}>
             <Text style={styles.customPanelText}>
-              {starredTerms.size === 0 ? (
+              {starredUnreadable ? (
+                // Unreadable is not empty (toddler 2026-12-01; SEE & EDIT below
+                // already says so) — the quiz's own sentence for it.
+                'My Custom List couldn’t be read on this device just now. Nothing has been removed — try again in a moment.'
+              ) : starredTerms.size === 0 ? (
                 // The custom list's own 3-card icon, not a ★ (owner 2026-10-16).
                 <>
                   No terms yet. Tap <DeckIcon color={colors.customList} size={15} /> on any glossary term or flashcard to

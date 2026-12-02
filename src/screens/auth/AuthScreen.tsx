@@ -633,8 +633,12 @@ export function AuthScreen({ navigation }: Props) {
           // Offline / stalled is not a wrong code (night bug pass 2,
           // 2026-10-01): blaming the code sent the person to request a new
           // one when only the connection had failed.
+          // Nor is "too many attempts" (toddler 2026-12-01): blaming the code
+          // sent them to request a new one, which the same limit refuses.
+          const rateLimited = /too many/i.test(verifyErr) ? verifyErr : null;
           setError(
-            /offline/i.test(verifyErr) ? verifyErr : 'That code is incorrect or expired. Request a new one and try again.',
+            rateLimited ??
+              (/offline/i.test(verifyErr) ? verifyErr : 'That code is incorrect or expired. Request a new one and try again.'),
           );
           return;
         }

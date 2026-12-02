@@ -11,7 +11,7 @@
  * has every right to know it, why, and when it lifts.
  */
 import { supabase } from '../../lib/supabase';
-import { hasSafeSession } from '../../lib/getSessionSafe';
+import { safeSessionResult } from '../../lib/getSessionSafe';
 
 export type AccountStatus = 'active' | 'warned' | 'suspended' | 'banned' | 'removed';
 
@@ -145,7 +145,12 @@ export async function fetchMyStanding(): Promise<MyStanding | null> {
 export async function readMyStanding(): Promise<{ ok: true; standing: MyStanding | null } | { ok: false }> {
   try {
     // No session, no standing to read — and the RPC would only answer 401.
-    if (!(await hasSafeSession(supabase.auth.getSession(), 'fetchMyStanding'))) return { ok: true, standing: null };
+    // A session read that stalled is UNKNOWN, never "signed out": it answers
+    // "could not ask", so the notice keeps what it last knew instead of
+    // erasing a suspension (toddler 2026-12-01).
+    const { result, timedOut } = await safeSessionResult(supabase.auth.getSession(), 'fetchMyStanding');
+    if (timedOut) return { ok: false };
+    if (!result?.data?.session) return { ok: true, standing: null };
     const { data, error } = await supabase.rpc('account_standing_mine');
     if (error) return { ok: false };
     const r = (data as Record<string, unknown>[] | null)?.[0];

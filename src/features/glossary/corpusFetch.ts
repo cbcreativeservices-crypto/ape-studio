@@ -58,6 +58,11 @@ export async function fetchCorpusTerms(table: CorpusTable): Promise<CorpusTerm[]
           .from(table)
           .select('id, term, achievement_id, also_called')
           .order('term')
+          // A tie-breaker (toddler P1 2026-12-01): `term` alone is not unique, and
+          // paging over a non-unique order lets Postgres put two same-named rows
+          // in either order on each request — one can land on both pages and the
+          // other on neither, so a card silently goes missing from the device copy.
+          .order('id')
           .range(from, from + PAGE - 1),
       'glossary corpus page',
       PAGE_DEADLINE_MS,

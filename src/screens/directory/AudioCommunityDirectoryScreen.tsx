@@ -301,6 +301,12 @@ function MemberSheet({
       setConfirmBlock(false);
       setErr(null);
       setSettled(false);
+      // The composer and the report box close with the sheet (toddler
+      // 2026-12-01). An alert tap closes the sheet while one is open (CODE-1-18),
+      // and they stayed "open" here: the next member opened straight into a
+      // contact request or a report.
+      setContactOpen(false);
+      setReportOpen(false);
       return;
     }
     setBusy(true);

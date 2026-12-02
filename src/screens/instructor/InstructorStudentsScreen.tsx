@@ -55,7 +55,16 @@ export function InstructorStudentsScreen() {
     const mine = ++ticket.current;
     if (!quiet) setRead('loading');
     const got = await fetchMyClass();
-    if (mine === ticket.current) setRead(got);
+    if (mine !== ticket.current) return;
+    // A QUIET re-read that FAILED keeps the class on screen (toddler P1,
+    // 2026-12-01): coming back from one student over a dropped connection
+    // replaced the whole loaded list with "couldn't load". Same keep rule as
+    // AwardProgress's dropped reload; RETRY and the first read are not quiet.
+    if (quiet && got.state === 'error') {
+      setRead((cur) => (typeof cur === 'object' && cur.state === 'ready' ? cur : got));
+      return;
+    }
+    setRead(got);
   }, []);
   useEffect(() => {
     void load();

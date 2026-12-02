@@ -2526,6 +2526,19 @@ ${COPY.glossaryFreeAllowance}`,
     },
     [navigation],
   );
+  /** The same, from inside the term popup: its body is the tap-to-go-back
+   *  handler, so a Σ tap marks itself the way a term link does (onLinkPress)
+   *  and the hop the reader is on is still there when they come back. */
+  const popupOpenCalc = useCallback(
+    (workspaceId: string) => {
+      suppressBack.current = true;
+      setTimeout(() => {
+        suppressBack.current = false;
+      }, 350);
+      onOpenCalc(workspaceId);
+    },
+    [onOpenCalc],
+  );
 
   /** Unwind one hop (back pill / tap on popup body); closes at the root. A tap
    *  that hit a term link is suppressed so the link navigates forward instead. */
@@ -4580,8 +4593,10 @@ ${COPY.glossaryFreeAllowance}`,
                 ) : (
                   <>
                     <Text style={styles.offlineStat}>
-                      Academy members can save all {offlineStats.terms.toLocaleString()} terms to this
-                      phone and read them with no connection.
+                      {/* Every searchable name, like the other totals (owner 2026-11-27), and
+                          "this device" (owner 2026-11-21) — toddler P1 2026-12-01. */}
+                      Academy members can save all {Math.max(searchableTotal, offlineStats.terms).toLocaleString()} terms to this
+                      device and read them with no connection.
                     </Text>
                     <Text style={styles.offlineHint}>
                       Working on a ship, on a flight, or out on a tour with no wi-fi — the glossary keeps
@@ -4784,6 +4799,7 @@ ${COPY.glossaryFreeAllowance}`,
                           // Honor the links toggle here too (user bug 2026-08-12:
                           // the card popup's main definition ignored it).
                           linksOn={linksOn}
+                          onOpenCalc={popupOpenCalc}
                         />
                         <ShortReadNote kind={shortRead[item.id]} />
                         {d ? (
@@ -4798,7 +4814,7 @@ ${COPY.glossaryFreeAllowance}`,
                             mistakesReadable={isMember}
                             mistakesLockLine={mistakesLockLine}
                             onLabAction={onLabAction}
-                            onOpenCalc={onOpenCalc}
+                            onOpenCalc={popupOpenCalc}
                             linksOn={linksOn}
                           />
                         ) : detailErrs[item.id] ? (

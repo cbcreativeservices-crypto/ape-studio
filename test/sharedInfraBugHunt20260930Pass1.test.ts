@@ -118,7 +118,7 @@ describe('P7 — SHARE AS TEXT is busy while the system sheet is up', () => {
   test('sets busy before Share.share and clears it after', () => {
     const src = code('src/components/ShareTermSheet.tsx');
     const fn = src.slice(src.indexOf('const doShareText'), src.indexOf('const doShareImage'));
-    assert.ok(fn.indexOf('setBusy(true)') >= 0 && fn.indexOf('setBusy(true)') < fn.indexOf('Share.share'));
+    assert.ok(fn.indexOf('setBusy(true)') >= 0 && fn.indexOf('setBusy(true)') < fn.indexOf('shareTextSheet(')); // Share.share via lib/shareSheet (toddler P1 2026-12-01)
     assert.match(fn, /setBusy\(false\);\s*onClose\(\);/);
   });
 });

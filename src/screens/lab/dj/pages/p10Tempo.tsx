@@ -202,7 +202,8 @@ function PageTempo({ ctx }: { ctx: PageCtx }) {
     tr.toggle('B');
   };
   if (fault.current.on && B.playing && booth.ch[2].fader <= 0.05) fault.current.pulled = true;
-  const hits = [tempoOk, aligned, phraseStart, faultFixed, check];
+  // Two copies of ONE track at pitch 0 (START THE FAULT) match with no move: that is not the skill (toddler P1 2026-12-01).
+  const hits = [tempoOk && A.track !== B.track, aligned, phraseStart, faultFixed, check];
   const goals = GOALS_TEMPO.map((label, i) => ({ label, hit: hits[i] }));
   const latched = useVisitGoals(ctx, goals, 'TEMPO');
   const lanesH = (h: number, k = 1) => Math.round(Math.min(160 * k, h * 0.52));

@@ -1676,7 +1676,7 @@ export function FlashcardsScreen({ navigation, route }: Props) {
   // SHAKE IS CONFIRMED ON SCREEN (owner 2026-11-22: "show visual confirmation
   // that a term has been marked known when shaken"). A short badge over the card
   // says what the shake did (a banner at the TOP of the screen) — marked Known, put back in the deck, or (inside the
-  // 1.5 s dwell) that the card needs a moment first — then fades out.
+  // 0.6 s dwell) that the card needs a moment first — then fades out.
   const [shakeNote, setShakeNote] = useState<'known' | 'unknown' | 'wait' | null>(null);
   const shakeNoteTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(() => () => {
@@ -1684,7 +1684,10 @@ export function FlashcardsScreen({ navigation, route }: Props) {
   }, []);
   useShake(
     () => {
-      if (!card) return;
+      // Not while the linked-term viewer is up (toddler 2026-12-01): it covers
+      // the card, and the deck must not move under it (2026-07-18) — the
+      // swipes already yield to it the same way.
+      if (!card || stateRef.current.linkedOpen) return;
       const r = toggleKnown();
       if (!r) return;
       setShakeNote(r);

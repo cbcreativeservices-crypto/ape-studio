@@ -22,6 +22,8 @@ export type ProfileData = {
   photoUrl: string | null;
   /** Permanent per-user credential token → the QR / public registry lookup. */
   qrToken: string | null;
+  /** The my_identity() read FAILED: no ID / QR is known, not "not issued". */
+  identityFailed: boolean;
   completeCount: number;
   /** The denominator the percentage is over — the live ACTIVE v3 topic count.
    *  Exposed (2026-09-22) so the Profile readout can state "163 of 166" rather
@@ -43,12 +45,14 @@ export async function fetchProfile(): Promise<ProfileRead> {
   // columns (ape_student_id, qr_token) come from the my_identity() RPC
   // (schema-isolation Phase 1, Computer A 2026-09-04) instead of a direct read.
   //
-  // The RPC's own error is deliberately ignored (it only decorates the card
-  // with an ID + QR), but a REJECTION would take the whole Promise.all down, so
+  // The RPC's own error does not fail the whole read (it decorates the card
+  // with an ID + QR) — it is carried as `identityFailed` (toddler P1,
+  // 2026-12-01) so the card says "couldn't load", never "not issued". A REJECTION would take the whole Promise.all down, so
   // the throw is caught and reported as `unavailable` rather than escaping as
   // an unhandled rejection.
   let user: UserRow | null = null;
   let identity: unknown = null;
+  let identityFailed = false;
   try {
     // A GUEST has no account, so there is no ID to load and nothing to retry.
     // Settle that BEFORE the read rather than trying to read it out of the
@@ -86,6 +90,12 @@ export async function fetchProfile(): Promise<ProfileRead> {
     if (verdict !== 'profile') return { state: verdict };
     user = userRes.data as UserRow;
     identity = identityRes.data;
+    // ⛔ A FAILED IDENTITY READ IS NOT "NOT ISSUED" (toddler P1, 2026-12-01).
+    // The rest of the profile still renders, but the card must not say
+    // "Issued when your Registry ID goes live" to a member whose ID simply
+    // could not be read — it says so and offers RETRY. Only "no row"
+    // (PGRST116) is a genuine "not issued".
+    identityFailed = !!identityRes.error && identityRes.error.code !== 'PGRST116';
   } catch {
     return { state: 'unavailable' };
   }
@@ -175,6 +185,7 @@ export async function fetchProfile(): Promise<ProfileRead> {
       initials,
       photoUrl: user.photo_url,
       qrToken: ident?.qr_token ?? null,
+      identityFailed,
       completeCount: done,
       topicTotal: total,
       overallPct,

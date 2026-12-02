@@ -523,6 +523,9 @@ export function FinalExamScreen({ navigation, route }: Props) {
   );
 
   const toggleMulti = useCallback((idx: number) => {
+    // Port of the quiz twin's latch (2026-11-05; toddler 2026-12-01): once
+    // Confirm has saved the answer, the highlight must not move off it.
+    if (pickedRef.current) return;
     setMultiSel((cur) => {
       const next = new Set(cur);
       if (next.has(idx)) next.delete(idx);
@@ -532,7 +535,11 @@ export function FinalExamScreen({ navigation, route }: Props) {
   }, []);
 
   const confirmMulti = useCallback(() => {
-    if (!question || multiSel.size === 0) return;
+    // Single-fire (toddler 2026-12-01, the quiz twin's 2026-11-05 fix): a
+    // second Confirm during the 350 ms highlight overwrote the saved answer,
+    // and one landing after advance() from a stale render skipped a question.
+    if (!question || pickedRef.current || multiSel.size === 0) return;
+    pickedRef.current = true;
     // Preserve served order for determinism (grading is set-based server-side);
     // map the selected INDICES back to their value strings.
     const opts = Array.isArray(question.options) ? (question.options as string[]) : [];
@@ -946,9 +953,11 @@ const styles = StyleSheet.create({
     borderBottomColor: colors.hairlineDim,
     backgroundColor: '#121212',
   },
-  headerLeft: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  // LARGE TEXT (toddler 2026-12-01): the left cluster may shrink and its
+  // counter wrap, so the countdown on the right is never pushed off screen.
+  headerLeft: { flexDirection: 'row', alignItems: 'center', gap: 10, flexShrink: 1 },
   back: { fontFamily: fonts.oswaldMedium, fontSize: 24, color: colors.textSub, marginTop: -2 },
-  headerCounter: { fontFamily: fonts.oswaldSemiBold, fontSize: 13, letterSpacing: 1.3, color: colors.textPrimary },
+  headerCounter: { flexShrink: 1, fontFamily: fonts.oswaldSemiBold, fontSize: 13, letterSpacing: 1.3, color: colors.textPrimary },
   examChip: {
     fontFamily: fonts.oswaldSemiBold,
     fontSize: 10,
@@ -974,6 +983,8 @@ const styles = StyleSheet.create({
   subBarText: { flex: 1, fontFamily: fonts.barlowRegular, fontSize: 13, color: colors.textSecondary },
   subBarMark: { fontFamily: fonts.mono, fontSize: 12, letterSpacing: 1, color: colors.textSubAlt },
   timer: {
+    flexShrink: 0,
+    marginLeft: 8,
     fontFamily: fonts.mono,
     fontSize: 18,
     letterSpacing: 1,

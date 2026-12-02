@@ -441,7 +441,10 @@ function AskForm({
       topicKind: job ? ('job' as TopicKind) : draft.topicKind,
       clientId: cid,
       category: category?.slug,
-      labKey: lab ? labKeyOf(lab) : null,
+      // Only the question form shows LINK A LAB: a lab picked there and then
+      // left behind by a switch to another category's form is not on screen,
+      // so it is not posted (toddler 2026-12-01).
+      labKey: lab && form === 'question' ? labKeyOf(lab) : null,
     });
     setPosting(false);
     if (!r.ok) {

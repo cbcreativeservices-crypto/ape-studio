@@ -248,7 +248,6 @@ const CLIP_ALLOW: Record<string, string> = {
   'src/features/ear/earPlayer.ts': 'load() never sounds and play(i) is synchronous; every async caller fences its load',
   'src/components/AudioPlayer.tsx': 'plays synchronously in the gate\'s own continuation; the gate ask is the only await and resolves true only while open',
   'src/components/SpeakButton.tsx': 'speaks synchronously in the gate\'s own continuation; the gate ask is the only await and resolves true only while open',
-  'src/screens/lab/eartraining/EarModuleScreen.tsx': 'plays synchronously after the gate ask (the only await); the trial load never sounds',
 };
 
 /** (c) The only files that may read the epoch by hand: the store, the fence,

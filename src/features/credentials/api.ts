@@ -76,11 +76,17 @@ export async function fetchMyCredentials(): Promise<EarnedCredentialRow[]> {
     const [certRes, progRes] = await Promise.all([
       certIds.length
         ? supabase.from('certificates').select('id, name, level, track, slug').in('id', certIds)
-        : Promise.resolve({ data: [] as unknown[] }),
+        : Promise.resolve({ data: [] as unknown[], error: null }),
       progIds.length
         ? supabase.from('programs').select('id, name, tier, track, slug').in('id', progIds)
-        : Promise.resolve({ data: [] as unknown[] }),
+        : Promise.resolve({ data: [] as unknown[], error: null }),
     ]);
+    // A FAILED NAME READ IS A FAILED READ (toddler P1, 2026-12-01). These
+    // resolve `{ error }` too, and ignoring it gave every held credential the
+    // stand-in name "Certificate" / "Program" with no slug: listed that way,
+    // printed that way on a PDF, and shared that way in a link message. The
+    // stand-in below stays for a row the read genuinely did not return.
+    if (certRes.error || progRes.error) throw new Error('credential names read failed');
 
     const meta = new Map<string, { name: string; levelOrTier: string | null; track: string | null; slug: string | null }>();
     for (const c of (certRes.data ?? []) as { id: string; name: string; level: string | null; track: string | null; slug: string | null }[]) {

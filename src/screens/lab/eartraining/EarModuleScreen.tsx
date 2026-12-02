@@ -20,6 +20,7 @@ import type { RootStackParamList } from '../../../navigation/types';
 import { useAudioOutputGate } from '../../../features/audio/AudioOutputGate';
 import { useStopWhenSilenced } from '../../../features/audio/useStopWhenSilenced';
 import { useStopOnBlur } from '../../../features/audio/useStopOnBlur';
+import { armFence, type FenceBlock } from '../../../features/audio/startFenced';
 import { EarClipPlayer } from '../../../features/ear/earPlayer';
 import { AUDIO_UNAVAILABLE_MESSAGE } from '../../../../modules/ape-dsp';
 import { isStereo } from '../../../features/ear/earDsp';
@@ -374,6 +375,7 @@ export function EarModuleScreen() {
       if (playReqRef.current) return;
       playReqRef.current = true;
       let okOut = false;
+      let fence: (() => FenceBlock | null) | null = null;
       try {
         // The trial's load failed: try it again BEFORE the gate ask, so a
         // play still starts synchronously after the gate's answer. A load
@@ -393,6 +395,9 @@ export function EarModuleScreen() {
           }
           if (!aliveRef.current) return;
         }
+        // The fence (armFence): a stop-all, or a screen pushed over the drill while the gate was
+        // open, wins — the clip never starts behind the learner (toddler P1 2026-12-01).
+        fence = armFence(() => navigation.isFocused());
         okOut = await requestAudioOutput();
       } finally {
         playReqRef.current = false;
@@ -402,6 +407,7 @@ export function EarModuleScreen() {
       // started the PLAYING player that replace() then resumed into the next
       // trial's clip, unasked (bug pass 2026-10-01).
       if (!okOut || !aliveRef.current || busyRef.current) return;
+      if (!fence || fence() !== null) return;
       player()?.play(i);
       playingNowRef.current = i;
       setPlaying(i);

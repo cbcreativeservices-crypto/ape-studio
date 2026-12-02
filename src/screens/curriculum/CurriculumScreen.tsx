@@ -405,7 +405,11 @@ export const CurriculumView = memo(function CurriculumView({
           monochrome (owner refinement 2026-09-15): white figures, muted labels,
           hairline spokes; the hub ring is the single amber accent. */}
       <InsideStats
-        hero={{ id: 'terms', value: academy.terms ?? stats.totalTerms }}
+        // Searchable names only (academy_stats.terms: headwords + "Also called",
+        // owner 2026-11-27) — never the cards-only get_glossary_term_count,
+        // which read ~4,600 low until the academy row landed (toddler
+        // 2026-12-01). Unknown shows the dash.
+        hero={{ id: 'terms', value: academy.terms }}
         satellites={insideGrid}
         live={onScreen && isFocused}
       />

@@ -114,7 +114,9 @@ export function ExperimentWell({ experiment }: { experiment: Experiment }) {
    *  on or off from what the learner SEES, so it waits for the read — or for
    *  the read to have FAILED, when the tick is applied to the stored series
    *  once a read succeeds (never written over it; a lab never locks). */
-  const ticksReady = ticksStore.useHydrated() || ticksStore.isUnreadable();
+  // useReadState (toddler P1 2026-12-01): a FAILED read changes neither use() nor useHydrated(),
+  // so `|| isUnreadable()` was never re-read and every tick tap did nothing.
+  const ticksReady = ticksStore.useReadState() !== 'loading';
   const toggle = (i: number) => {
     if (!ticksReady) return;
     const on = !done.includes(i);

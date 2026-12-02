@@ -1013,6 +1013,16 @@ const WS_SABINE: Workspace = {
         'Builds the total absorption from a list of surfaces: each area times its absorption coefficient, summed. Because absorption is area × coefficient, treatment is bought in square meters that actually absorb. The result feeds straight into Sabine for the room’s RT60.',
       keySymbols: ['Σ', 'α', '·', '/', 'x₁'],
       note: 'Areas and coefficients pair by position: first area with first α, and so on.',
+      // D53 (toddler P1 2026-12-01): surfaces that absorb nothing printed
+      // TOTAL ABSORPTION A "0 m²" beside an RT60 of "— s".
+      refuse: (v) => {
+        const S = arr(v.surfaces);
+        const al = arr(v.coeffs);
+        const A = S.reduce((sum, s, i) => sum + s * (al[i] ?? 0), 0);
+        return A > 0
+          ? null
+          : 'The listed surfaces absorb nothing (total absorption A = 0 m²), so Sabine has no decay time to give. Give at least one surface an area and an α above 0.';
+      },
       compute: (v) => {
         const S = arr(v.surfaces);
         const al = arr(v.coeffs);

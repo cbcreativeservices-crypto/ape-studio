@@ -563,7 +563,11 @@ export function ProductionStageScreen() {
               whole plan's WHAT'S LEFT, stage by stage, with a way into each. */}
           <Pressable
             style={styles.leftLink}
-            onPress={() => navigation.navigate('ProductionPacket', { lab, projectId: project.id })}
+            // `pop: true` (toddler P1 2026-12-01): a stage opened FROM the
+            // packet's what's-left rows goes BACK to that packet (it re-reads
+            // on focus). React Navigation 7's navigate pushed another packet,
+            // and packet → stage → packet → stage… grew without end.
+            onPress={() => navigation.navigate('ProductionPacket', { lab, projectId: project.id }, { pop: true })}
             accessibilityRole="button"
             accessibilityLabel={`See what is left in the whole plan, and the ${labDef(lab)?.packetName ?? 'packet'}`}
           >

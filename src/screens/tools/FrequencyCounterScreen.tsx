@@ -318,7 +318,13 @@ function LightPulseMode({ blurb, help, helpAll }: { blurb: string; help: (key: s
   const [armed, setArmed] = useState(false);
   const [blocked, setBlocked] = useState(false);
   const { request, promptProps } = usePermissionFlow('camera', requestCameraOs);
-  const { state, reading, lastError } = useOpticalCounter(armed);
+  // The camera closes behind a pushed screen (toddler P1 2026-12-01): this
+  // tool sits on the root stack, so a screen pushed over it (a notification
+  // tap, a deep link) left the camera session open and capturing out of sight
+  // — the mic tools' spec §18 rule, for the camera. Still ARMED, so it reopens
+  // on return, exactly as the Home-and-back path in useOpticalCounter does.
+  const focused = useIsFocused();
+  const { state, reading, lastError } = useOpticalCounter(armed && focused);
 
   const onStart = useCallback(async () => {
     const r = await request();
@@ -734,6 +740,17 @@ function LivePitchMode({
   }
   if (state !== 'running' && !micPaused) {
     // Opens straight into the live counter/tuner (auto-start).
+    // 'idle' is NOT 'starting' (toddler P1 2026-12-01 — the Spectrogram's
+    // owner device pass 2026-09-11 fix, carried here): an idle engine that
+    // auto-start could not take used to sit on "Starting…" with no control.
+    if (state === 'idle') {
+      return (
+        <View style={{ gap: 12 }}>
+          <Text style={styles.intro}>The {kind === 'sound' ? 'counter' : 'tuner'} is not running.</Text>
+          <GlassButton label="START" tint="gold" onPress={onStart} />
+        </View>
+      );
+    }
     return <Text style={styles.intro}>Starting the {kind === 'sound' ? 'counter' : 'tuner'}…</Text>;
   }
   return (

@@ -64,6 +64,7 @@ export function useObservations(lessonId: string): ObservationSheet[] {
   return s.sheets.filter((x) => x.lessonId === lessonId);
 }
 export function useObservationsUnreadable(): boolean {
-  store.use();
-  return store.isUnreadable();
+  // The read state itself (toddler P1 2026-12-01): a FAILED read changes
+  // neither the value nor `isHydrated`, so `use()` never re-rendered on it.
+  return store.useReadState() === 'unreadable';
 }

@@ -51,7 +51,21 @@ let feedbackAllowed = false;
 const listeners = new Set<() => void>();
 
 function emit(): void {
-  listeners.forEach((l) => l());
+  // Each listener on its own (toddler P1 2026-12-01): useStopWhenSilenced runs
+  // a screen's own stop() in here, synchronously, on the shake-to-mute / leave
+  // path. One stop that throws (a sync native throw) skipped every later
+  // listener — other transports left lit over silence — and escaped
+  // panicMuteAudio itself. A copy, so a listener that unsubscribes mid-emit
+  // cannot skip its neighbour.
+  for (const l of [...listeners]) {
+    try {
+      l();
+    } catch (e) {
+      // One listener's failure must not stop the others hearing the mute, but
+      // it is still a bug in that screen's stop(): say so (it used to throw).
+      console.warn('[audioOutputStore] a listener threw:', (e as Error)?.message);
+    }
+  }
 }
 
 function clearIdleTimer(): void {

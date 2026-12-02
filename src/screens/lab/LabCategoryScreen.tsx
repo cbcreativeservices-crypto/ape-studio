@@ -16,6 +16,7 @@ import { AccuracyNote } from '../../components/AccuracyNote';
 import type { RootStackParamList } from '../../navigation/types';
 import { categoryCountLabel, DEV_NOTE, getCategory, type LabLeaf } from './labCatalog';
 import { useLabDone } from '../../features/lab/labCompletion';
+import { trainingKeyFor } from '../../features/lab/trainingLabKeys';
 import { useEntitlement } from '../../features/commercial/EntitlementProvider';
 import { useMemberGate } from '../../features/commercial/useTier';
 import { MEMBERSHIP_NOT_CONFIRMED } from '../../features/commercial/tier';
@@ -172,7 +173,10 @@ function LabRow({
   const dev = leaf.status === 'development';
   // Audio Fundamentals labs carry a stable `key`; show a ✓ once its credit is
   // done (R6c). Hook called unconditionally — keyless labs pass '' (never done).
-  const done = useLabDone(leaf.key ?? '');
+  // A training lab reads its tr_ key by route, as the lab menus' tiles do
+  // (EarLabScreen tileDoneKey; toddler 2026-12-01: this deep-link list never
+  // showed ✓ on a finished training lab).
+  const done = useLabDone(leaf.key ?? (leaf.route ? trainingKeyFor(leaf.route) : '')) && !dev;
   return (
       // Demoted from a button (QA night 2026-09-01): the row wrapped the
       // real OPEN button — invalid nesting on web, and the outer label

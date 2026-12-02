@@ -156,7 +156,11 @@ export function MikingLessonScreen() {
       </View>
     );
   }
-  return <LessonHost lesson={lesson} art={art} startPage={params.page} />;
+  // Keyed by the lesson (toddler P1 2026-12-01): React Navigation 7 reuses the
+  // TOP route for a navigate to the same name, so a second lesson tile tapped
+  // while the first was still opening changed this screen's `id` in place,
+  // and the host kept the first lesson's page, step, setup and answers.
+  return <LessonHost key={lesson.id} lesson={lesson} art={art} startPage={params.page} />;
 }
 
 /** The web preview harness only: `&unlock=1` treats the quick check as passed

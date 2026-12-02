@@ -6,9 +6,9 @@
  * Why: the lab menus read each certificate / program's lab requirements by
  * slug (requiredLabsCore). An enrollment saved before 5e6bddf3 has none, so
  * until EnrollmentScreen's own backfill ran, the menus said "Couldn't check
- * which labs your enrollments require." This runs once per app session:
- *   • at app start, from the Dashboard, off the render path (runSoon), and
- *   • from the lab menus, if they find a slug still missing.
+ * which labs your enrollments require." This runs once per app session (per
+ * account — the account wipe resets it), from the lab menus, when they find a
+ * slug still missing (requiredLabs.ts; EnrollmentScreen has its own backfill).
  * While it runs, the menus treat the answer as still loading (no line); only a
  * finished attempt that still leaves a slug missing shows the line.
  *
@@ -23,6 +23,7 @@
  */
 import { useSyncExternalStore } from 'react';
 import { readBundles, setBundleSlugs, type BundleKind, type EnrolledBundle } from './enrolledBundlesStore';
+import { registerLocalStoreReset } from '../storage/localStoreRegistry';
 
 export type SlugBackfillState = 'idle' | 'running' | 'done';
 
@@ -53,6 +54,19 @@ function setState(next: SlugBackfillState) {
   state = next;
   for (const l of listeners) l();
 }
+/**
+ * "Once per session" is once per ACCOUNT in a session (toddler 2026-12-01):
+ * the account wipe sends it back to idle, so a sign-out and sign-in as
+ * someone else fills THEIR old enrollments too, instead of the lab menus
+ * saying "Couldn't check" until relaunch. A run still in flight for the
+ * departing account writes nothing and does not mark the new one done.
+ */
+let generation = 0;
+registerLocalStoreReset(() => {
+  generation++;
+  inFlight = null;
+  setState('idle');
+});
 
 type CatalogModule = {
   fetchV3CertsStrict: () => Promise<Credential[]>;
@@ -66,8 +80,9 @@ type CatalogModule = {
 export function backfillBundleSlugs(loadCatalog?: () => CatalogModule): Promise<void> {
   if (inFlight) return inFlight;
   if (state === 'done') return Promise.resolve();
+  const gen = generation;
   setState('running');
-  inFlight = (async () => {
+  const run = (async () => {
     try {
       // Wait for the device's copy: before the read lands the store shows an
       // empty placeholder, which would wrongly read as "nothing to fill".
@@ -76,16 +91,20 @@ export function backfillBundleSlugs(loadCatalog?: () => CatalogModule): Promise<
       // eslint-disable-next-line @typescript-eslint/no-var-requires
       const cat: CatalogModule = loadCatalog ? loadCatalog() : (require('../../data/v3Curriculum') as CatalogModule);
       const [certs, programs] = await Promise.all([cat.fetchV3CertsStrict(), cat.fetchV3ProgramsStrict()]);
+      if (gen !== generation) return; // the account changed meanwhile
       setBundleSlugs(slugMatcher(certs, programs));
     } catch {
       // Offline or the server said no: nothing is written; the menus show the
       // honest "Couldn't check" line, and the next session tries again.
     } finally {
-      inFlight = null;
-      setState('done');
+      if (gen === generation) {
+        inFlight = null;
+        setState('done');
+      }
     }
   })();
-  return inFlight;
+  inFlight = run;
+  return run;
 }
 
 export function slugBackfillState(): SlugBackfillState {

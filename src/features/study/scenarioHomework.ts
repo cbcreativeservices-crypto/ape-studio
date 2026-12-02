@@ -461,7 +461,10 @@ export function buildRoundReport(
     if (correct) c.correct++;
     byCat.set(cat, c);
     if (!correct) {
-      missed.push({ term: q.term, prompt: q.prompt, answer: q.correct[0] ?? '', explanation: q.explanation });
+      // EVERY correct option (toddler 2026-12-01): a multi_select has several
+      // and a sequencing item's answer is the whole order, so `correct[0]`
+      // printed one option as if it were the whole answer. In served order.
+      missed.push({ term: q.term, prompt: q.prompt, answer: q.correct.join(', '), explanation: q.explanation });
     }
   }
   const stats: CategoryStat[] = [...byCat.entries()]

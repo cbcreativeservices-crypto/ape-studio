@@ -846,9 +846,11 @@ const styles = StyleSheet.create({
     borderBottomColor: colors.hairlineDim,
     backgroundColor: '#121212',
   },
-  headerLeft: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  // LARGE TEXT (toddler 2026-12-01): the left cluster may shrink and its
+  // counter wrap, so the countdown on the right is never pushed off screen.
+  headerLeft: { flexDirection: 'row', alignItems: 'center', gap: 10, flexShrink: 1 },
   back: { fontFamily: fonts.oswaldMedium, fontSize: 24, color: colors.textSub, marginTop: -2 },
-  headerCounter: { fontFamily: fonts.oswaldSemiBold, fontSize: 13, letterSpacing: 1.3, color: colors.textPrimary },
+  headerCounter: { flexShrink: 1, fontFamily: fonts.oswaldSemiBold, fontSize: 13, letterSpacing: 1.3, color: colors.textPrimary },
   practiceChip: {
     fontFamily: fonts.oswaldSemiBold,
     fontSize: 10,
@@ -861,6 +863,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: 6,
   },
   timer: {
+    flexShrink: 0,
+    marginLeft: 8,
     fontFamily: fonts.mono,
     fontSize: 18,
     letterSpacing: 1,

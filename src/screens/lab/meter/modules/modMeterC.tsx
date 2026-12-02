@@ -1371,6 +1371,9 @@ export function DetectiveModule(p: MeterModuleProps) {
       setSolvedN(solvedRef.current.size);
       // A whole case already answered right (saved on this device) is work done.
       if (aCaseSolved(solvedRef.current)) goalMet();
+      // …and the whole deck already solved is the standalone PASS (toddler P1 2026-12-01: a set
+      // carried back after sign-in read 28 SOLVED while the pass waited for one more answer).
+      if (solvedRef.current.size >= CASES.length * qCount) markLabUnit('af_signal_detective', PASS_UNIT);
     });
     return () => {
       live = false;
@@ -1431,7 +1434,14 @@ export function DetectiveModule(p: MeterModuleProps) {
       kind: 'action',
       id: 'prevq',
       label: '‹ PREVIOUS',
-      onPress: () => (step > 0 ? setStep(step - 1) : goCase(idx - 1)),
+      // the question BEFORE this one: on a case's first, the previous case's LAST (toddler P1 2026-12-01)
+      onPress: () => {
+        if (step > 0) setStep(step - 1);
+        else {
+          goCase(idx - 1);
+          setStep(qCount - 1);
+        }
+      },
     },
     step < qCount - 1
       ? { kind: 'action', id: 'nextq', label: 'NEXT QUESTION ›', onPress: () => setStep(step + 1) }

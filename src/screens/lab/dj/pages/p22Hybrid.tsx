@@ -400,7 +400,7 @@ function PageHybrid({ ctx }: { ctx: PageCtx }) {
               return { ...x, decks: { ...x.decks, A: { ...x.decks.A, playing: true, at: t } } };
             });
           }}
-          fixed={arrives && dm.sync === 'EXT' && dm.clockSrc !== 'OFF'}
+          fixed={dm.sync === 'EXT' && bpm != null /* a clock that ARRIVES and carries a tempo (toddler P1 2026-12-01: CLOCK on an empty CH 2 read Fixed over NO CLOCK) */}
           hints={['Read the callout at the drum machine’s MIDI IN: does any clock arrive?', 'The lead is a TRS-MIDI of type B; this drum machine uses type A. The plug fits — the wiring does not.', 'Open CLOCK and use a type A cable, or a 5-pin MIDI cable into the DIN input.']}
           why="MIDI on a 3.5 mm jack comes in more than one wiring, most often type A or B. The wrong one fits perfectly and delivers nothing — like a USB cable between two USB devices with no computer (host) to run the link. When a follower will not follow, check what actually ARRIVES before touching the tempo."
           onFixed={() => setFaultFixed(true)}

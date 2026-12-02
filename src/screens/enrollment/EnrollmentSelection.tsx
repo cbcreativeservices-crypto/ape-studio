@@ -54,6 +54,9 @@ export type CarouselCard = {
   /** 0–100 across this selection's topics. */
   pct: number;
   topicCount: number;
+  /** The stored list behind `topicCount` has not been read (loading, or the
+   *  read failed): the count shows "—", never 0 (toddler 2026-12-01). */
+  countUnknown?: boolean;
   /** ALL TOPICS only: how many are loaded into the study dashboard. */
   loadedCount?: number;
   /** Every one of its topics is in the study deck. */
@@ -244,7 +247,9 @@ export function EnrollmentSelection({
                 {card.title}
               </Text>
               <Text style={s.count}>
-                {isTopics && card.loadedCount != null
+                {card.countUnknown
+                  ? `— ${isCustom ? 'terms' : 'topics'}`
+                  : isTopics && card.loadedCount != null
                   ? `${card.topicCount} topic${card.topicCount === 1 ? '' : 's'} enrolled · ${card.loadedCount} loaded into study`
                   : `${card.topicCount} ${isCustom ? 'term' : 'topic'}${card.topicCount === 1 ? '' : 's'}`}
                 {summary ? ` · ${summary}` : ''}

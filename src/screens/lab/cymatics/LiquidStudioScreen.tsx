@@ -221,20 +221,25 @@ function LiquidStudio() {
   // Preset "drive at twice dish mode k" resolves once the modes exist, then
   // "land just above onset" once the threshold at that frequency is known.
   const landedF = useRef(false);
+  /** The frequency the preset landed on: onset waits until the state has it (below). */
+  const landedHz = useRef<number | null>(null);
   useEffect(() => {
     if (landedF.current || preset?.driveMode == null) return;
     const m = modes[Math.min(preset.driveMode, modes.length - 1)];
     if (!m) return;
     landedF.current = true;
-    setFreq(Math.round(2 * m.hz * 10) / 10);
+    landedHz.current = Math.round(2 * m.hz * 10) / 10;
+    setFreq(landedHz.current);
   }, [preset, modes]);
   const landed = useRef(false);
   useEffect(() => {
     if (landed.current || preset?.accelG !== 'onset') return;
-    if (preset.driveMode != null && !landedF.current) return;
+    // …and the threshold read AT that frequency (toddler P1 2026-12-01): both effects ran in one
+    // commit, so onset was set from the opening frequency's threshold and the dish started BELOW it.
+    if (preset.driveMode != null && (!landedF.current || freq !== landedHz.current)) return;
     landed.current = true;
     setAccel(Math.min(A_MAX, Math.max(A_MIN, fr.thresholdG * 1.3)));
-  }, [preset, fr.thresholdG]);
+  }, [preset, fr.thresholdG, freq]);
 
   // Reopen a saved pattern's EXACT configuration (Gallery → OPEN IN STUDIO).
   const savedId = route.params?.saved;

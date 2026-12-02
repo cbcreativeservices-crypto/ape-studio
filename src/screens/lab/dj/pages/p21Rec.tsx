@@ -188,7 +188,8 @@ const fmtT = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).
 
 function PageRec({ ctx }: { ctx: PageCtx }) {
   const onChunk = useCallback((r: BoothRender) => {
-    if (isEventRender(r)) writeChunk(r);
+    // a FULL take closes itself: the recorder disarms with it (toddler P1 2026-12-01)
+    if (isEventRender(r) && writeChunk(r)) updateBooth((x) => withRec(x, { armedAt: null }));
   }, []);
   const { booth, audio, tr, motion, last } = useEventKit({ onChunk });
   const { ready } = useScreenSetup((b) => {
@@ -198,6 +199,9 @@ function PageRec({ ctx }: { ctx: PageCtx }) {
   });
   const take = useTake();
   const player = useTakePlayer(audio.stop);
+  // One sound at a time, BOTH ways (toddler P1 2026-12-01): the take player stops the booth when it starts,
+  // and every booth key here (■ STOP, PLAY A, TALK NOW, RECORD) stops the take first.
+  const trOne: Transport = { ...tr, toggle: (d) => { player.stop(); tr.toggle(d); }, play: (d) => { player.stop(); tr.play(d); }, stopAll: () => { player.stop(); tr.stopAll(); } };
   // A take left RECORDING by a screen the learner walked away from (here, or
   // the capstone) kept filling from every chunk while the recorder read
   // STOPPED: close it on arrival and on leaving (toddler hunt 2026-10-19).
@@ -350,8 +354,8 @@ function PageRec({ ctx }: { ctx: PageCtx }) {
             onSelect: (id) => updateBooth((b) => withRec(b, { tap: id as RecTap })),
             sticky: true,
           },
-          { kind: 'group', id: 'rec', label: 'REC', valueLabel: armed ? '● REC' : player.playing ? '▶ TAKE' : take ? 'TAKE' : 'READY', render: () => <RecTray tr={tr} lead={audio.leadSec} onPlay={() => { const t = getTake(); if (t) { playedTake.current = t.armedAt; player.play(t); } }} onStop={player.stop} onArm={(t) => { armedHere.current = t; }} playing={player.playing} /> },
-          stopKey(tr),
+          { kind: 'group', id: 'rec', label: 'REC', valueLabel: armed ? '● REC' : player.playing ? '▶ TAKE' : take ? 'TAKE' : 'READY', render: () => <RecTray tr={trOne} lead={audio.leadSec} onPlay={() => { const t = getTake(); if (t) { playedTake.current = t.armedAt; player.play(t); } }} onStop={player.stop} onArm={(t) => { player.stop(); armedHere.current = t; }} playing={player.playing} /> },
+          stopKey(trOne),
         ],
         initialParam: 'tap',
       }}

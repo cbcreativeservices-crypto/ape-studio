@@ -74,7 +74,9 @@ function addUnder(b: Mono, sig: Mono, mixDb: number): Mono {
 
 function groundLoop(seconds: number, mains: 50 | 60): Mono {
   // Rectified hum: dominant 2× mains + rich even harmonics (emulation).
-  const h = hum(seconds, mains, 2);
+  // a PURE line sine, rectified: twice the line frequency and only even harmonics, as the truth
+  // line says (toddler P1 2026-12-01 — rectifying hum WITH its 2nd harmonic kept a strong 50/60 Hz).
+  const h = hum(seconds, mains, 1);
   const out = new Float32Array(h.length);
   let mean = 0;
   for (let i = 0; i < h.length; i++) mean += Math.abs(h[i]);
@@ -100,8 +102,10 @@ function click(rng: Rng): Mono {
   return out;
 }
 
-function hissSig(rng: Rng): Mono {
-  return applyBiquad(gainDb(whiteNoise(1.6, rng), -12), highShelf(3000, 4));
+/** `seconds`: the bed's length on a music bed (toddler P1 2026-12-01 — a fixed 1.6 s stopped dead
+ *  under a 2.4 s bed, which sounded like a dropout). */
+function hissSig(rng: Rng, seconds = 1.6): Mono {
+  return applyBiquad(gainDb(whiteNoise(seconds, rng), -12), highShelf(3000, 4));
 }
 
 const mains = (rng: Rng): 50 | 60 => (rng() < 0.5 ? 50 : 60);
@@ -129,7 +133,7 @@ const DEFECTS: Defect[] = [
     key: 'hiss', label: 'Hiss', core: true,
     truth: 'Broadband hiss with a gentle presence tilt — the classic noise floor.',
     solo: (rng) => hissSig(rng),
-    onBed: (b, rng, mix) => addUnder(b, hissSig(rng), mix),
+    onBed: (b, rng, mix) => addUnder(b, hissSig(rng, b.length / SR), mix),
   },
   {
     key: 'crackle', label: 'Crackle', confusableWith: ['click'],

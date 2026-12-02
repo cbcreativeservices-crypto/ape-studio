@@ -387,7 +387,9 @@ export function spLibraryFace(): SpLibraryFace {
   return store.isHydrated() ? 'ready' : 'loading';
 }
 export function useSpLibraryFace(): SpLibraryFace {
-  store.use(); // re-render when a read lands or fails
-  store.useHydrated();
-  return spLibraryFace();
+  // The store's own read state (toddler P1 2026-12-01): `use()` and
+  // `useHydrated()` do not change when a read FAILS, so the list sat on
+  // "Reading your stage plots…" for ever and never offered TRY AGAIN.
+  const read = store.useReadState();
+  return read === 'unreadable' ? 'unreadable' : read === 'read' ? 'ready' : 'loading';
 }

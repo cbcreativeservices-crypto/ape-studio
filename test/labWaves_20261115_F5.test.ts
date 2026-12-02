@@ -209,7 +209,8 @@ describe('PG-01 · the Playground says it comes after Foundations of Sound, and 
   it('the page subtitle is the line, and a tap opens Foundations of Sound', () => {
     const src = code(`${F}FoundationsPlaygroundScreen.tsx`);
     assert.match(src, /export const PLAYGROUND_AFTER_LINE = 'Best after Foundations of Sound; every control here was taught there';/);
-    assert.match(src, /onPress=\{\(\) => navigation\.navigate\('FoundationsCourse' as never\)\}[\s\S]{0,400}\{PLAYGROUND_AFTER_LINE\} ›/);
+    // toddler P1 2026-12-01: the link goes BACK to a course already under it (`pop: true`), never pushes a second one
+    assert.match(src, /onPress=\{\(\) => \(navigation as unknown as [\s\S]{0,120}?\)\.navigate\('FoundationsCourse', undefined, \{ pop: true \}\)\}[\s\S]{0,400}\{PLAYGROUND_AFTER_LINE\} ›/);
     assert.doesNotMatch(src, />Drive the views, hear the change/);
     assert.match(read('src/navigation/types.ts'), /FoundationsCourse: undefined;/);
   });

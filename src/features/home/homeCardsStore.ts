@@ -217,7 +217,10 @@ export function toggleHomeBundle(key: string): 'added' | 'removed' | 'full' {
   }
   if (homeCardCount() >= HOME_MAX) return 'full';
   void bundleStore.mutate((b) =>
-    b.includes(key) || b.length + listStore.get().length >= HOME_MAX ? b : [...b, key],
+    // Topics only: the stored list can carry Start Here's slot marker, which
+    // never counts toward HOME_MAX (toddler P1 2026-12-01 — the marker made
+    // this refuse the 20th card after the tap had already said 'added').
+    b.includes(key) || b.length + topicsView(listStore.get()).length >= HOME_MAX ? b : [...b, key],
   );
   return 'added';
 }

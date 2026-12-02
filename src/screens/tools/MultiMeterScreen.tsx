@@ -1769,10 +1769,17 @@ export function MultiMeterScreen({ navigation }: Props) {
                 panels below it. It now lives under everything else. */}
 
             {/* 8 ── MEASUREMENT SNAPSHOT */}
+            {/* Greyed while nothing is live (toddler P1 2026-12-01): stopped or
+                stalled, openSnapshot returns without a word, so the key looked
+                live and did nothing — the SPL / Waveform / Spectrogram SAVE keys
+                already disable on the same verdict. */}
             <Pressable
-              style={[styles.snapBtn, justSaved && styles.snapBtnSaved]}
+              style={[styles.snapBtn, justSaved && styles.snapBtnSaved, !captureLive && !justSaved && styles.snapBtnDisabled]}
               onPress={openSnapshot}
+              disabled={!captureLive}
               accessibilityRole="button"
+              accessibilityState={{ disabled: !captureLive }}
+              aria-disabled={!captureLive}
               accessibilityLabel="Measurement snapshot"
             >
               <Text style={[styles.snapText, justSaved && styles.snapTextSaved]}>
@@ -2267,6 +2274,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   snapBtnSaved: { borderColor: 'rgba(91,255,133,.65)', backgroundColor: '#0d1710' },
+  snapBtnDisabled: { opacity: 0.4 },
   snapText: { fontFamily: fonts.oswaldSemiBold, fontSize: 15, letterSpacing: 1.6, color: '#c9d6e4' },
   snapTextSaved: { color: '#5bff85' },
 

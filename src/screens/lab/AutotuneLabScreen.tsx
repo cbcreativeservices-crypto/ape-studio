@@ -137,6 +137,9 @@ export function AutotuneLabScreen() {
   // Without this the transport stays lit over silence.
   useStopOnAudioMute(setPlaying);
   const [activeNote, setActiveNote] = useState(-1); // -1 = idle
+  /** A note SOUNDS (not just armed): after the pass rings out the dot is the idle ring, never live
+   *  over silence (toddler P1 2026-12-01). */
+  const sounding = playing && activeNote >= 0;
   // Bumped at every pass start so the grid's pitch dot restarts in step with the audio.
   const [passId, setPassId] = useState(0);
   const [genError, setGenError] = useState('');
@@ -344,7 +347,7 @@ export function AutotuneLabScreen() {
               accessibilityRole="button"
               accessibilityLabel={playing ? 'Tap to stop' : 'Tap to play'}
             >
-              <CentsGrid amount={amount} tau={tau} activeNote={activeNote} playing={playing} passId={passId} replayKey={speedKey} width={w} height={h} />
+              <CentsGrid amount={amount} tau={tau} activeNote={activeNote} playing={sounding} passId={passId} replayKey={speedKey} width={w} height={h} />
             </Pressable>
           ),
         },

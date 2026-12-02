@@ -222,7 +222,7 @@ function PlugTray({ onHot, onEarth, onUnplug2 }: { onHot: (w: string | null) => 
   );
 }
 
-function PredictTray({ marked, setMarked, onCheck, verdict }: { marked: ReadonlySet<ChangeItem>; setMarked: (s: Set<ChangeItem>) => void; onCheck: () => void; verdict: { right: boolean; perItem: Record<ChangeItem, boolean> } | null }) {
+function PredictTray({ marked, setMarked, onCheck, verdict, idle }: { marked: ReadonlySet<ChangeItem>; setMarked: (s: Set<ChangeItem>) => void; onCheck: () => void; verdict: { right: boolean; perItem: Record<ChangeItem, boolean> } | null; idle: boolean }) {
   return (
     <View style={styles.tray}>
       <TrayNote>Mark every one that would stop the music the CROWD hears right now, then check. (Numbers match the board.)</TrayNote>
@@ -245,6 +245,8 @@ function PredictTray({ marked, setMarked, onCheck, verdict }: { marked: Readonly
       <Row head="">
         <LabChip label="CHECK MY ANSWER" selected={false} onPress={onCheck} compact />
       </Row>
+      {/* Nothing on air: no answer can be judged (toddler P1 2026-12-01 — an empty answer read "Right" over silence). */}
+      {idle && !verdict ? <TrayNote tone="warn">Nothing reaches the crowd yet. Play DJ 1 first (MIX), then check.</TrayNote> : null}
       {verdict ? (
         <TrayNote tone={verdict.right ? undefined : 'warn'}>
           {verdict.right
@@ -315,6 +317,7 @@ function PageChange({ ctx }: { ctx: PageCtx }) {
   const [earth, setEarth] = useState<string | null>(null);
   const [marked, setMarked] = useState<Set<ChangeItem>>(new Set());
   const [verdict, setVerdict] = useState<{ right: boolean; perItem: Record<ChangeItem, boolean> } | null>(null);
+  const [predictIdle, setPredictIdle] = useState(false);
   const [check, setCheck] = useState(false);
   const [faultFixed, setFaultFixed] = useState(false);
   const [gapNote, setGapNote] = useState<string | null>(null);
@@ -350,7 +353,7 @@ function PageChange({ ctx }: { ctx: PageCtx }) {
   const backupProved = fresh && backupArmed.current && !ev.lap1.usb && backupOnAir && programOn(booth) && !!last && last.rmsDb.crowd > -45;
   const hits = [
     !!verdict?.right,
-    ev.lap2.usb && booth.ch[2].input === 'USB' && !hotSeen.current,
+    ev.lap2.usb && booth.ch[2].input === 'USB' && !hotSeen.current && booth.ch[2].fader <= 0.05 /* "with CH 2 down" (toddler P1 2026-12-01: START THE FAULT ticked it at 0.85) */,
     humSeen.current && ev.lap2.usb && !hum,
     matched,
     trans.current.done && !trans.current.failed,
@@ -380,7 +383,7 @@ function PageChange({ ctx }: { ctx: PageCtx }) {
         params: [
           trimKey(booth, 2),
           { kind: 'group', id: 'plug', label: 'PLUG', valueLabel: ev.lap2.usb ? 'DJ2 IN' : 'DJ2 OUT', render: () => <PlugTray onHot={setHot} onEarth={setEarth} onUnplug2={() => { hotSeen.current = false; setHot(null); }} /> },
-          { kind: 'group', id: 'predict', label: 'PREDICT', valueLabel: verdict ? (verdict.right ? 'RIGHT' : 'RETRY') : `${marked.size} MARKED`, render: () => <PredictTray marked={marked} setMarked={(s) => { setMarked(s); setVerdict(null); }} onCheck={() => setVerdict(gradePrediction(getBooth(), marked))} verdict={verdict} /> },
+          { kind: 'group', id: 'predict', label: 'PREDICT', valueLabel: verdict ? (verdict.right ? 'RIGHT' : 'RETRY') : `${marked.size} MARKED`, render: () => <PredictTray marked={marked} setMarked={(s) => { setMarked(s); setVerdict(null); }} onCheck={() => { const b = getBooth(); const on = programOn(b); setPredictIdle(!on); setVerdict(on ? gradePrediction(b, marked) : null); }} verdict={verdict} idle={predictIdle && !programOn(booth)} /> },
           { kind: 'group', id: 'mix', label: 'MIX', valueLabel: programOn(booth) ? 'ON AIR' : 'SILENT', render: () => <MixTray tr={tr} req={() => void audio.requestSound()} /> },
           stopKey(tr),
         ],

@@ -123,16 +123,26 @@ export function MixingGuidesHubScreen() {
   // was ignored. The list now recognises a tap itself (lands and lifts on the
   // same card, moved < 10 px, under 700 ms) and opens that card.
   const down = useRef<{ x: number; y: number; t: number; id: string | null } | null>(null);
+  // A TAP THAT STOPS A FLING IS NOT A TAP ON A CARD (toddler P1 2026-12-01):
+  // a finger laid on the list while it was still gliding only stops it (a
+  // card's own press never fires then), but the tap detector above opened
+  // whichever guide was under the finger — read from a scroll offset up to
+  // 100 ms old, so sometimes a neighbour. Such a touch now opens nothing.
+  const flinging = useRef(false);
   const onFinger = useCallback((e: GestureResponderEvent) => {
     const { pageX, pageY } = e.nativeEvent;
     const hit = tileAt(pageX, pageY);
-    down.current = { x: pageX, y: pageY, t: Date.now(), id: hit ? hit.id : null };
+    const stopsFling = flinging.current;
+    down.current = { x: pageX, y: pageY, t: Date.now(), id: hit && !stopsFling ? hit.id : null };
     if (mapHidden) return;
     setActiveId(hit ? hit.id : null);
   }, [mapHidden, tileAt]);
   const onFingerEnd = useCallback((e: GestureResponderEvent) => {
     const d = down.current;
     down.current = null;
+    // The glide is over once a finger has stopped it (a momentum end can go
+    // missing on Android: never leave the flag set past this touch).
+    flinging.current = false;
     if (d && d.id) {
       const { pageX, pageY } = e.nativeEvent;
       const still = Math.abs(pageX - d.x) < 10 && Math.abs(pageY - d.y) < 10 && Date.now() - d.t < 700;
@@ -141,7 +151,19 @@ export function MixingGuidesHubScreen() {
     onFingerUp();
   }, [selectGuide]); // eslint-disable-line react-hooks/exhaustive-deps
   const onFingerUp = useCallback(() => setActiveId(null), []);
-  const onDragStart = measureScroll;
+  // A new drag ends any glide too: iOS sends no momentum end when a finger
+  // stops the glide and then drags, and a slow release starts no new one, so
+  // the flag would swallow the next real tap (checker P1 2026-12-01).
+  const onDragStart = useCallback(() => {
+    flinging.current = false;
+    measureScroll();
+  }, [measureScroll]);
+  const onFlingStart = useCallback(() => {
+    flinging.current = true;
+  }, []);
+  const onFlingEnd = useCallback(() => {
+    flinging.current = false;
+  }, []);
   const onScroll = useCallback((e: NativeSyntheticEvent<NativeScrollEvent>) => {
     scrollY.current = e.nativeEvent.contentOffset.y;
   }, []);
@@ -165,6 +187,8 @@ export function MixingGuidesHubScreen() {
         scrollEventThrottle={100}
         onScrollBeginDrag={onDragStart}
         onScrollEndDrag={onFingerUp}
+        onMomentumScrollBegin={onFlingStart}
+        onMomentumScrollEnd={onFlingEnd}
         contentContainerStyle={[styles.scroll, cardColumn, wide, { paddingBottom: insets.bottom + 24 }]}
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="on-drag"

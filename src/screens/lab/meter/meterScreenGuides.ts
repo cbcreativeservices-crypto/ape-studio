@@ -57,7 +57,7 @@ export const METER_HOME_GUIDE: ScreenGuide = {
   ],
   tryThis: [
     'Work in order, starting with Waveform. Each module reuses what the last one showed you.',
-    'Pick SNARE in VU / RMS Meter: PEAK −1.6, yet NDL MAX (the needle’s highest) only −23.0. That’s a fast reading and a slow one of the same sound.',
+    'Pick SNARE in VU / RMS Meter: PEAK −3.1, yet NDL MAX (the needle’s highest) only −24.5. That’s a fast reading and a slow one of the same sound.',
     'Finish with Signal Detective, and try to name each display before you read the answers.',
   ],
 };

@@ -34,7 +34,9 @@ export function ampModuleLeft(state: AmpProgressState, id: AmpModuleId): string 
 function moduleLeft(state: AmpProgressState, id: AmpModuleId): string | undefined {
   const m = state.modules[id];
   if (m?.done) return undefined;
-  if (id === 'apply') return 'Still to do: submit the final assessment in its last step.';
+  // A final already submitted is never asked for again (toddler P1 2026-12-01): left by ‹,
+  // the module still needs only its last tap.
+  if (id === 'apply') return state.final || state.bestFinal ? 'Still to do: tap MARK COMPLETE › at the end of the module.' : 'Still to do: submit the final assessment in its last step.';
   const answered = Object.keys(m?.checks ?? {}).length;
   const left = Math.max(0, checksForModule(id).length - answered);
   if (left === 0) return 'Still to do: tap MARK COMPLETE › at the end of the module.';

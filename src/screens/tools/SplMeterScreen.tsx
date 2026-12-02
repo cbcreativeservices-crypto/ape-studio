@@ -1589,8 +1589,17 @@ export function SplMeterScreen({ navigation }: Props) {
         <EngineGate state={state} lastError={lastError} onRetry={start} noSignal={noSignal} />
 
         {/* Opens straight into the live meter (auto-start). */}
-        {!micPaused && (state === 'idle' || state === 'starting') && (
+        {!micPaused && state === 'starting' && (
           <Text style={styles.intro}>Starting the meter…</Text>
+        )}
+        {/* 'idle' is NOT 'starting' (toddler P1 2026-12-01 — the Spectrogram's
+            owner device pass 2026-09-11 ruling): an idle meter auto-start could
+            not take offers the same START the SPL HOME does. */}
+        {!micPaused && state === 'idle' && (
+          <>
+            <Text style={styles.intro}>The meter is not running.</Text>
+            <GlassButton label="START METER" tint="gold" onPress={startMeter} />
+          </>
         )}
 
         {showMeter && (

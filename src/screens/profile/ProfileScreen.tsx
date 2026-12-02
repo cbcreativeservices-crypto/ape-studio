@@ -288,6 +288,10 @@ export function ProfileScreen() {
   // [39] (2026-09-07): a transient profile-read failure must not silently render
   // as a blank ID (no number, pending QR) — track it and offer a retry.
   const [profileError, setProfileError] = useState(false);
+  /** The ID read has answered at least once (toddler P1, 2026-12-01): until
+   *  then the QR tile must not say "Issued when your Registry ID goes live",
+   *  which is a claim that this member has no ID yet. */
+  const [profileAnswered, setProfileAnswered] = useState(false);
   const [shareMessage, setShareMessage] = useState<string | null>(null);
   const { caps, entitlement, resolved, tierKnown, tierReadFailed } = useEntitlement();
   const memberGate = useMemberGate();
@@ -300,6 +304,10 @@ export function ProfileScreen() {
   // Earned credentials (runbook item 3, 2026-08-29). Read-only, RLS-scoped.
   const [credentials, setCredentials] = useState<EarnedCredentialRow[]>([]);
   const [credsFailed, setCredsFailed] = useState(false);
+  /** A credentials read has ANSWERED (toddler P1, 2026-12-01). Until then
+   *  `credentials` is the empty default, so the publish manifest stated
+   *  "0 certificates you have earned" as fact for the length of the read. */
+  const [credsRead, setCredsRead] = useState(false);
   const [exportingId, setExportingId] = useState<string | null>(null);
   const [credMessage, setCredMessage] = useState<string | null>(null);
 
@@ -317,6 +325,7 @@ export function ProfileScreen() {
     fetchProfile()
       .then((res) => {
         if (!current()) return;
+        setProfileAnswered(true);
         if (res.state === 'profile') {
           setProfile(res.profile);
           return;
@@ -333,6 +342,7 @@ export function ProfileScreen() {
       })
       .catch(() => {
         if (current()) setProfileError(true);
+        if (current()) setProfileAnswered(true);
       });
   }, []);
   useFocusEffect(
@@ -355,6 +365,7 @@ export function ProfileScreen() {
           if (creds !== credsTicket.current) return;
           setCredentials(rows);
           setCredsFailed(false);
+          setCredsRead(true);
         },
         () => {
           if (creds === credsTicket.current) setCredsFailed(true);
@@ -816,6 +827,13 @@ export function ProfileScreen() {
         ? colors.amber
         : colors.textSubAlt;
   const goalCount = certBundles.length + programBundles.length;
+  /** The QR tile's words while there is no token to draw: reading, could not
+   *  read, or (the component's default) genuinely not issued yet. */
+  const idQrPending = profileError || profile?.identityFailed
+    ? 'Couldn’t load your QR'
+    : !profileAnswered
+      ? 'Loading your ID…'
+      : undefined;
 
   // One header for both faces below (so one Settings door).
   const headerRow = (
@@ -922,7 +940,7 @@ export function ProfileScreen() {
             <Text style={styles.idExpand}>SHOW FULL ID ›</Text>
           </View>
           <View style={styles.idRight}>
-            <CredentialQr token={profile?.qrToken} size={104} />
+            <CredentialQr token={profile?.qrToken} size={104} pendingLabel={idQrPending} />
             <Text style={styles.idScan}>SCAN TO VERIFY</Text>
           </View>
         </Pressable>
@@ -953,7 +971,7 @@ export function ProfileScreen() {
         {/* [39] (2026-09-07): the ID card renders blank (no ID, pending QR) when
             the profile read fails — say so and offer a retry instead of a
             silent empty card. */}
-        {profileError ? (
+        {profileError || profile?.identityFailed ? (
           <Pressable
             style={styles.profileErrorRow}
             onPress={loadProfile}
@@ -1536,7 +1554,9 @@ export function ProfileScreen() {
             <Text style={styles.manifestOn}>
               {credsFailed
                 ? '· The certificates you have earned (couldn’t be loaded just now)'
-                : `· ${credentials.length} certificate${credentials.length === 1 ? '' : 's'} you have earned`}
+                : !credsRead
+                  ? '· The certificates you have earned'
+                  : `· ${credentials.length} certificate${credentials.length === 1 ? '' : 's'} you have earned`}
             </Text>
             <Text style={styles.manifestOn}>
               ·{' '}
@@ -1613,6 +1633,16 @@ export function ProfileScreen() {
         {/* —— CREDENTIALS — every non-revoked certificate/program the user
             holds. Hidden entirely when none are earned: an empty trophy case
             on a new account reads as a failure rather than a not-yet. —— */}
+        {/* A FAILED read with nothing on screen is said (toddler P1,
+            2026-12-01): hiding the section then read exactly like "none
+            earned" for a member who holds credentials. */}
+        {credsFailed && credentials.length === 0 ? (
+          <Section title="CREDENTIALS" summary="—">
+            <Text style={styles.rowHint}>
+              Couldn’t load your credentials just now. Nothing you’ve earned is affected. Reopen Profile to try again.
+            </Text>
+          </Section>
+        ) : null}
         {credentials.length > 0 ? (
           <Section title="CREDENTIALS" summary={String(credentials.length)}>
             {credentials.map((c) => (
@@ -1686,7 +1716,7 @@ export function ProfileScreen() {
             <Text style={[styles.idStatus, { color: statusColor, marginBottom: 22 }]}>
               {statusLabel}
             </Text>
-            <CredentialQr token={profile?.qrToken} size={248} />
+            <CredentialQr token={profile?.qrToken} size={248} pendingLabel={idQrPending} />
             {profile?.apeStudentId ? (
               <Text style={styles.fullIdNumber}>ID {profile.apeStudentId}</Text>
             ) : null}

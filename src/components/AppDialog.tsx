@@ -56,6 +56,15 @@ export type AppDialogRequest = {
    * dismissal that skipped this would leave them signed in on two devices.
    */
   onCancel?: () => void;
+  /**
+   * BOOKKEEPING ONLY, never a user-facing handler: runs when `clearAppDialogs`
+   * drops this request unanswered (a forced sign-out or an expired session).
+   * For a caller that holds state until the answer — a module "a notice is
+   * up" flag, an awaited promise — which would otherwise wait for ever
+   * (toddler P1 2026-12-01: the audio-update notice's flag stranded and every
+   * later ▶ in a listed lab was refused for the rest of the session).
+   */
+  onDropped?: () => void;
 };
 
 let current: AppDialogRequest | null = null;
@@ -140,10 +149,20 @@ export function showAppDialog(req: AppDialogRequest): void {
  * "Signed out") is shown normally.
  */
 export function clearAppDialogs(): void {
+  const dropped = current ? [current, ...queue] : [...queue];
   queue.length = 0;
   if (current) {
     current = null;
     emit();
+  }
+  // Not an answer (see above): only each request's own bookkeeping hears it.
+  for (const req of dropped) {
+    try {
+      req.onDropped?.();
+    } catch (e) {
+      // one caller's bookkeeping must not stop the others'
+      console.warn('[AppDialog] onDropped threw:', (e as Error)?.message);
+    }
   }
 }
 

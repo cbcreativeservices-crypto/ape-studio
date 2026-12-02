@@ -1050,12 +1050,12 @@ const WS_MIC_GAIN: Workspace = {
         if (overAirCeiling(clip)) {
           return [
             { label: 'SPL AT PREAMP INPUT CLIP', text: MIC_NEVER_CLIPS },
-            { label: 'MIC LEVEL AT 1 Pa (≈ 94 dB SPL)', value: sensDbu, quantity: 'db', chainable: false },
+            { label: 'MIC LEVEL IN dBu AT 1 Pa (≈ 94 dB SPL)', value: sensDbu, quantity: 'db', chainable: false },
           ];
         }
         return [
           { label: 'SPL AT PREAMP INPUT CLIP', value: clip, quantity: 'spl' },
-          { label: 'MIC LEVEL AT 1 Pa (≈ 94 dB SPL)', value: sensDbu, quantity: 'db', chainable: false },
+          { label: 'MIC LEVEL IN dBu AT 1 Pa (≈ 94 dB SPL)', value: sensDbu, quantity: 'db', chainable: false },
         ];
       },
       steps: (v) => {

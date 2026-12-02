@@ -249,11 +249,19 @@ export type ActiveEmployer = {
 
 /** True only for a user whose `users.role` is 'admin'. */
 export async function amIAdmin(): Promise<boolean> {
+  return (await amIAdminRead()) === true;
+}
+
+/** Same question, but a read that FAILED answers null instead of false
+ *  (toddler P1, 2026-12-01), so the Profile row can ask again on the next
+ *  focus instead of staying hidden until the app is restarted. */
+export async function amIAdminRead(): Promise<boolean | null> {
   try {
     const { data, error } = await supabase.rpc('is_admin');
-    return !error && data === true;
+    if (error) return null;
+    return data === true;
   } catch {
-    return false;
+    return null;
   }
 }
 

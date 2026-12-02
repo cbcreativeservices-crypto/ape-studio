@@ -55,16 +55,19 @@ export function clearTake(): void {
   emit();
 }
 
-/** Write a chunk that has just started sounding. */
-export function writeChunk(r: EventRender): void {
-  if (!take || take.closedAt != null || !r.ext.take) return;
+/** Write a chunk that has just started sounding. Returns true when this
+ *  chunk found the take FULL and closed it (TAKE_MAX_S): the screen then
+ *  disarms its recorder, or it read RECORDING over a closed take (toddler P1
+ *  2026-12-01). */
+export function writeChunk(r: EventRender): boolean {
+  if (!take || take.closedAt != null || !r.ext.take) return false;
   const off = Math.round((r.t0 - take.armedAt) * SR);
   const src = r.ext.take;
   const n = src.l.length;
   const cap = take.l.length;
   if (off >= cap) {
     closeTake(take.armedAt + TAKE_MAX_S);
-    return;
+    return true;
   }
   for (let i = Math.max(0, -off); i < n && off + i < cap; i++) {
     take.l[off + i] = src.l[i];
@@ -75,6 +78,7 @@ export function writeChunk(r: EventRender): void {
   // contiguous chunk continues — so the take ends where this chunk does
   take.written = Math.min(cap, Math.max(0, off + n));
   emit();
+  return false;
 }
 
 export type TakeView = {

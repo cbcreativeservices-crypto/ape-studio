@@ -356,7 +356,8 @@ function PageCue({ ctx }: { ctx: PageCtx }) {
   const boothDown = gainDb(levelKnobGain(start.current.booth)) - gainDb(levelKnobGain(m.booth));
   const hits = [
     booth.decks.B.playing && booth.ch[2].cue && booth.ch[2].fader <= 0.05,
-    booth.perspective === 'PHONES' && cueSig && booth.ch[2].fader <= 0.05 && (hearL || hearR),
+    // "it" is deck B, cued (toddler P1 2026-12-01: deck A's CUE alone ticked this)
+    booth.perspective === 'PHONES' && cueSig && booth.decks.B.playing && booth.ch[2].cue && booth.ch[2].fader <= 0.05 && (hearL || hearR),
     upDown.current.down,
     m.splitCue && cueSig && mstSig && hearL && hearR,
     boothDown >= 5.5 && boothDown <= 7 && Math.abs(m.master - start.current.master) < 0.005,

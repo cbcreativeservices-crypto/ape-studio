@@ -290,6 +290,9 @@ export function BassLabScreen() {
     }
     const ok = await requestAudioOutput();
     if (!ok || gen !== genRef.current) return;
+    // An older recording still ringing is stopped first: never both at once (toddler P1 2026-12-01 —
+    // a failed fetch left the previous clip sounding under the model note).
+    sampleStop();
     setSource('model');
     ApeDsp.genSet(genParams());
     modelGenRef.current = gen;

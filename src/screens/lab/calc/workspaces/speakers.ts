@@ -98,6 +98,9 @@ const WS_SPEAKERPOWER: Workspace = {
       name: 'LISTENING DISTANCE',
       quantity: 'length',
       meaning: 'length:path',
+      // D53 (toddler P1 2026-12-01): at 0 m the REQUIRED POWER read "0 W" and
+      // the dB above 1 W "—" — a confident answer for no distance at all.
+      positive: true,
       placeholder: '10',
       help: 'Speaker to listener. Sensitivity is referenced to 1 m, so distance loss is 20·log10(d/1).',
       warn: { test: (x) => x < 1, msg: 'Inside 1 m the point-source model (and the 1 m reference) breaks down.' },
@@ -128,6 +131,9 @@ const WS_SPEAKERPOWER: Workspace = {
       quantity: 'number',
       integer: true,
       nonNegative: true,
+      // D53 (toddler P1 2026-12-01): 0 speakers was silently counted as 1 —
+      // a confident SPL / required power for no speaker at all.
+      positive: true,
       placeholder: '1',
       help: 'Identical boxes covering the same listener. The extra level is an average power sum, as if the boxes were uncorrelated. Boxes playing the same signal can add more where they couple, and they comb filter in other places.',
       warn: { test: (x) => x < 1 || !Number.isInteger(x), msg: 'Enter a whole number of speakers, 1 or more.' },
@@ -803,6 +809,9 @@ const WS_CV70: Workspace = {
       name: 'LINE VOLTAGE',
       quantity: 'voltage',
       nonNegative: true,
+      // D53 (toddler P1 2026-12-01): a 0 V line printed LINE CURRENT "— A"
+      // beside a confident load and amp fit.
+      positive: true,
       placeholder: '70.7',
       help: '70.7, 100, or 25. US systems are 70.7 V ("70 V"); 100 V is common internationally.',
       warn: {

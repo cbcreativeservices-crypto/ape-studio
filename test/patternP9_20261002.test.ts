@@ -143,7 +143,7 @@ describe('fixed sites stay latched', () => {
     const s = read('src/components/ShareTermSheet.tsx');
     const text = s.slice(s.indexOf('const doShareText'), s.indexOf('const doShareImage'));
     const image = s.slice(s.indexOf('const doShareImage'), s.indexOf('const doCopy'));
-    assert.match(text, /void shareLatch\.run\(\(\) => \{\s*setBusy\(true\);\s*return Share\.share\(/);
+    assert.match(text, /void shareLatch\.run\(\(\) => \{\s*setBusy\(true\);\s*return shareTextSheet\(/); // Share.share via lib/shareSheet (toddler P1 2026-12-01)
     assert.match(image, /void shareLatch\.run\(\(\) => \{\s*setBusy\(true\);\s*return shareImage\s*\.captureAndShare\(/);
   });
 

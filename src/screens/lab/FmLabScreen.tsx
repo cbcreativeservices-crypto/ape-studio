@@ -370,7 +370,8 @@ export function FmLabScreen() {
           },
           // STRIKE stays a real key: re-striking a running voice restarts the
           // index-decay envelope, which the header ▶ play/stop can't express.
-          { kind: 'action', id: 'strike', label: 'STRIKE', onPress: () => void strike() },
+          // …and only where it can sound: with no FM voice (engine below v7) it was a dead key (toddler P1 2026-12-01).
+          ...(fmReady ? [{ kind: 'action', id: 'strike', label: 'STRIKE', onPress: () => void strike() } as const] : []),
         ],
       }}
     >

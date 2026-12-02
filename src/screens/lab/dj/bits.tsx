@@ -210,7 +210,7 @@ export function EvidenceCheck({ eyebrow = 'CHECK YOURSELF', task, start, startLa
  * (booth/goalStore.faultStep), and solved only while armed. START AGAIN
  * re-runs `start` for a fault the learner has wrecked mid-run.
  */
-export function FaultCard({ title, symptom, start, fixed, hints, why, onFixed, startLabel = 'START THE FAULT', intro, extra, open, halfway }: {
+export function FaultCard({ title, symptom, start, fixed: fixedNow, hints, why, onFixed, startLabel = 'START THE FAULT', intro, extra, open, halfway }: {
   title: string;
   symptom: string;
   start: () => void;
@@ -252,10 +252,14 @@ export function FaultCard({ title, symptom, start, fixed, hints, why, onFixed, s
     // follow the page's flag only
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
+  const fired = useRef(false);
+  // Once fixed, the card STAYS fixed for this run (toddler P1 2026-12-01): a `fixed` read from one
+  // sound chunk (Screen 19's voice in the recording) dropped back to the hints on the next chunk.
+  // `fired` is this run's fix (cleared by START, START AGAIN, PRACTICE AGAIN and the page's `open`).
+  const fixed = fixedNow || (on && fired.current);
   const step = faultStep(armed.current, on, fixed);
   armed.current = step.armed;
   const solved = step.solved;
-  const fired = useRef(false);
   /** START and START AGAIN: the fault from its beginning, disarmed. */
   const begin = () => {
     armed.current = false;

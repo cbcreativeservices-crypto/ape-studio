@@ -59,7 +59,9 @@ export function GalleryArt({
   const [style, setStyle] = useState<FillStyle>('solid');
   const [erase, setErase] = useState(false);
   const [pickerOpen, setPickerOpen] = useState(false);
-  const [saveState, setSaveState] = useState<'saved' | 'saving' | 'failed'>('saved');
+  // 'idle' until the first write: "Artwork saved ✓" only from a write result (toddler P1 2026-12-01 —
+  // a fresh board read SAVED before anything was written).
+  const [saveState, setSaveState] = useState<'idle' | 'saved' | 'saving' | 'failed'>('idle');
   const analysis = useMemo(() => analyse(geometry), [geometry]);
   const filled = useMemo(() => new Set(art.fills.map((f) => f.region)).size, [art.fills]);
 
@@ -301,7 +303,7 @@ export function GalleryArt({
         <View style={styles.well}>
           <Text style={styles.caption}>Tap a region to fill it. Nodal lines are the still lines of the figure — a fill never crosses one. UNDO, REDO and CLEAR are in the FILL tray.</Text>
           <View style={styles.chips}>
-            <LabChip label={saveState === 'saved' ? 'Artwork saved ✓' : saveState === 'saving' ? 'Saving…' : 'Save failed — retry'} selected={false} onPress={retrySave} />
+            {saveState === 'idle' ? null : <LabChip label={saveState === 'saved' ? 'Artwork saved ✓' : saveState === 'saving' ? 'Saving…' : 'Save failed — retry'} selected={false} onPress={retrySave} />}
           </View>
           <ExportPanel subject={{ kind: 'pattern', pattern, geometry, artwork: art }} onHelp={onHelp} />
           <Pressable style={styles.lessonRow} onPress={() => onHelp('gallery')} accessibilityRole="button" accessibilityLabel="Open the guided lesson">

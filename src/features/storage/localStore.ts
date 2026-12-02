@@ -112,7 +112,15 @@ export type LocalStore<T> = {
   use(): T;
   /** React: whether the read has landed. */
   useHydrated(): boolean;
+  /** The three faces of a list (AGENTS.md): still reading / could not be
+   *  read / read (which may be truly empty). A re-render on a FAILED read too:
+   *  neither `use()` nor `useHydrated()` changes then, so a screen that read
+   *  `isUnreadable()` beside them stayed on "loading" (toddler P1 2026-12-01:
+   *  Stage Plot library face, Cymatics ticks). */
+  useReadState(): LocalReadState;
 };
+
+export type LocalReadState = 'loading' | 'unreadable' | 'read';
 
 type Queued<T> = { fn: (value: T) => T; resolve: ((ok: boolean) => void) | null; report: boolean };
 
@@ -341,6 +349,7 @@ export function createLocalStore<T>(spec: LocalStoreSpec<T>): LocalStore<T> {
   }
 
   const isHydrated = () => hydrated;
+  const readState = (): LocalReadState => (hydrated ? 'read' : unreadable ? 'unreadable' : 'loading');
 
   registerLocalStoreReset(reset);
 
@@ -357,5 +366,6 @@ export function createLocalStore<T>(spec: LocalStoreSpec<T>): LocalStore<T> {
     reset,
     use: () => useSyncExternalStore(subscribe, snap, snap),
     useHydrated: () => useSyncExternalStore(subscribe, isHydrated, isHydrated),
+    useReadState: () => useSyncExternalStore(subscribe, readState, readState),
   };
 }

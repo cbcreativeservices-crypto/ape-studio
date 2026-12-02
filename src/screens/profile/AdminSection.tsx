@@ -12,27 +12,41 @@
  * were bypassed entirely, the screen would render and then show nothing but
  * refusals.
  */
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
+import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { colors, fonts } from '../../theme/tokens';
-import { amIAdmin } from '../../features/employer/api';
+import { amIAdminRead } from '../../features/employer/api';
 import type { RootStackParamList } from '../../navigation/types';
 
 export function AdminSection() {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const [isAdmin, setIsAdmin] = useState(false);
 
-  useEffect(() => {
-    let alive = true;
-    void amIAdmin().then((v) => {
-      if (alive) setIsAdmin(v);
+  /**
+   * ASK AGAIN AFTER A FAILED READ (toddler P1, 2026-12-01). This asked once,
+   * at mount, and Profile is a TAB that stays mounted: an admin who opened the
+   * app offline lost the ADMIN rows until the app was killed. A failed read
+   * now re-asks when Profile is focused again; a clean answer never does.
+   * Newest read wins, and nothing lands after unmount.
+   */
+  const ticket = useRef(0);
+  const failed = useRef(true);
+  const ask = useCallback(() => {
+    const mine = ++ticket.current;
+    void amIAdminRead().then((v) => {
+      if (mine !== ticket.current) return;
+      failed.current = v === null;
+      if (v !== null) setIsAdmin(v);
     });
-    return () => {
-      alive = false;
-    };
   }, []);
+  useEffect(() => () => void ++ticket.current, []);
+  useFocusEffect(
+    useCallback(() => {
+      if (failed.current) ask();
+    }, [ask]),
+  );
 
   if (!isAdmin) return null;
 

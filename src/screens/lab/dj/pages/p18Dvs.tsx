@@ -24,7 +24,7 @@ import { DjRack } from '../DjRack';
 import { Do, FaultCard, GoalChips, Look, Note, P, Step, Terms, useVisitGoals } from '../bits';
 import { waitFor, waitIf } from '../goalWords';
 import { stopKey } from '../dock';
-import { getBooth, updateBooth } from '../booth/boothStore';
+import { boothNow, getBooth, updateBooth } from '../booth/boothStore';
 import { useScreenSetup } from '../booth/setup';
 import { TRIM_UNITY, connect, type Booth } from '../model/djModel';
 import { TRACKS, barSec, trackSeconds } from '../engine/djMusic';
@@ -43,6 +43,9 @@ const TERMS = [
   { term: 'Absolute / relative', def: 'ABSOLUTE: the needle’s place is the track’s place, so a needle drop jumps the music. RELATIVE: only speed and direction follow; the music keeps its own place.' },
   { term: 'Internal', def: 'The software plays on its own and ignores the turntable — the way to keep the music going when the control signal fails.' },
 ] as const;
+
+/** Booth seconds between two needle skips (useBoothAudio's FIRST_CHUNK_S). */
+const SKIP_GAP_S = 3;
 
 export const GOALS_DVS = ['Play deck 1 from the turntable', 'Needle drop in ABSOLUTE', 'Needle drop in RELATIVE', 'Ride out a dirty record', 'Calibrate after a change', 'Get the tone off the speakers', 'Pass the check'] as const;
 
@@ -142,10 +145,16 @@ function PageDvs({ ctx }: { ctx: PageCtx }) {
   // (once per sound chunk while it is dusty — driven by the render, no timer)
   const skipping = tt.playing && d.dirty;
   const lastSkip = useRef<unknown>(null);
+  const lastSkipAt = useRef(-Infinity);
   useEffect(() => {
     const l = audio.last;
     if (!skipping || !l || lastSkip.current === l) return;
+    // Each skip is a booth change, which re-renders a new FIRST chunk and so a new `last`: without a gap
+    // the needle skipped about every second and raced through the record (toddler P1 2026-12-01).
+    // At most one skip per first-chunk length of booth time.
+    if (boothNow() - lastSkipAt.current < SKIP_GAP_S) return;
     lastSkip.current = l;
+    lastSkipAt.current = boothNow();
     dvsUpdate((b, t) => ({ ...b, tt: { ...b.tt, posSec: b.tt.posSec + REV_SEC, at: t } }));
   }, [skipping, audio.last]);
   const musicLive = A.playing && booth.ch[1].input === 'USB' && d.mode !== 'THRU';
@@ -242,7 +251,15 @@ function PageDvs({ ctx }: { ctx: PageCtx }) {
             })),
             selectedId: d.mode,
             sticky: true,
-            onSelect: (id) => setDvs(() => ({ mode: id as DvsMode })),
+            // INTERNAL while the platter turns = the software plays on ("many switch to INTERNAL the moment a
+            // signal fails"): a deck the failing signal had stopped starts again from where it is (toddler P1
+            // 2026-12-01 — the page has no deck PLAY key, so the dusty-record goal was out of reach).
+            onSelect: (id) =>
+              dvsUpdate((x, t) => {
+                const y = { ...x, dvs: { ...(x.dvs ?? freshDvs()), mode: id as DvsMode } };
+                const A = y.decks.A;
+                return id === 'INT' && y.tt.playing && !!A.track && !A.playing ? { ...y, decks: { ...y.decks, A: { ...A, playing: true, at: t } } } : y;
+              }),
           },
           {
             kind: 'options',

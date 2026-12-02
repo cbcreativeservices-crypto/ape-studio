@@ -47,6 +47,7 @@ import { trainingKeyForCheck } from '../../features/lab/trainingLabKeys';
 import { reportTrainingComplete } from '../../features/lab/trainingSignal';
 import { markLabUnit, registerLabUnits, useLabClearedUnits } from '../../features/lab/labCompletion';
 import { GuestStartReminder } from '../../features/lab/GuestStartReminder';
+import { getLabPreview } from '../../features/lab/labPreviewStore';
 import { isLabTermIntroOwed, useLabTermIntroOwed } from '../../features/intro/screenIntros';
 // Guided walkthrough (owner plan 2026-11-29, wave 0): a lab that passes `walk`
 // gets it on its EXPLORE tab — the walk host, the big GUIDE ME button at the
@@ -213,9 +214,12 @@ export function HeaderPlayButton({
   // `firedRef` makes the two paths one press, never two.
   const firedRef = useRef(false);
   const touchRef = useRef({ x: 0, y: 0, t: 0 });
+  // A finger is on (or just lifted from) the button: only then can the two
+  // paths double up, so only then does a press latch (toddler 2026-12-01).
+  const touchLiveRef = useRef(false);
   const press = (via: string) => {
     if (firedRef.current) return;
-    firedRef.current = true;
+    if (touchLiveRef.current) firedRef.current = true;
     labProbe(`▶ press via ${via}`); // TEMP probe
     onPress();
   };
@@ -235,6 +239,7 @@ export function HeaderPlayButton({
       backupRef.current = null;
     }
     firedRef.current = false;
+    touchLiveRef.current = true;
     touchRef.current = { x: e.nativeEvent.pageX, y: e.nativeEvent.pageY, t: Date.now() };
     labProbe(`▶ touch${disabled ? ' (DISABLED)' : ''}`); // TEMP probe
     setRingLive(!disabled);
@@ -245,6 +250,9 @@ export function HeaderPlayButton({
   return (
     <View
       onTouchStart={burst}
+      onTouchCancel={() => {
+        touchLiveRef.current = false;
+      }}
       onTouchEnd={(e) => {
         const t0 = touchRef.current;
         const moved = Math.hypot(e.nativeEvent.pageX - t0.x, e.nativeEvent.pageY - t0.y);
@@ -253,7 +261,20 @@ export function HeaderPlayButton({
         if (backupRef.current) clearTimeout(backupRef.current);
         backupRef.current = setTimeout(() => {
           backupRef.current = null;
-          if (firedRef.current) return;
+          // The Pressable fired for this touch: the gesture is over, so the
+          // latch opens again (toddler 2026-12-01). A press with no touch
+          // events at all (TalkBack's double-tap, a keyboard, a web mouse)
+          // never reaches onTouchStart; left latched, every such ▶ after the
+          // first was swallowed — the sound could start but never stop.
+          if (firedRef.current) {
+            firedRef.current = false;
+            touchLiveRef.current = false;
+            return;
+          }
+          // No backup press below: this touch is over. A backup press keeps
+          // the latch (a late Pressable press is then never a second one)
+          // until the next touch starts.
+          if (disabled || moved > 14 || held > 1500) touchLiveRef.current = false;
           if (disabled) {
             labProbe('▶ release — button disabled, no press'); // TEMP probe
             return;
@@ -537,7 +558,15 @@ export function LabShell({
   // landed on EXPLORE. Once known (rack/learnFirstStore), a first visit turns
   // to LEARN unless the learner already picked a tab; later visits open on
   // EXPLORE as before.
-  const firstVisit = useFirstLabVisit(labId, !!rack);
+  // A LOCKED PREVIEW never takes the first visit (toddler 2026-12-01, the
+  // owner's 2026-12-01 rule "the display of each lab is the visual bait" —
+  // the intro card and the Amplitude gate already step aside): turning to
+  // LEARN put the membership scrim over a text page instead of the real
+  // display, and recorded the visit, so the member's own first visit later
+  // opened on EXPLORE. Read once, at mount (the lab mounts behind an armed
+  // preview); nothing is written, and the first real visit still turns.
+  const [previewAtOpen] = useState(() => getLabPreview().active);
+  const firstVisit = useFirstLabVisit(labId, !!rack && !previewAtOpen);
   const pickedTabRef = useRef(false);
   useEffect(() => {
     if (firstVisit === true && !pickedTabRef.current) setMode('learn');

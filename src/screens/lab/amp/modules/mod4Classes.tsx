@@ -191,11 +191,14 @@ export function Mod4Classes() {
             })
           : null;
 
-  const distortionWord = lin?.crossoverNotch ? 'NOTCH' : cls === 'C' && c?.conductionDeg === 0 ? 'NO OUT' : cls === 'C' && (c?.resonanceGain ?? 1) < 0.9 ? 'DETUNED' : 'CLEAN';
-  const distortionWarn = !!lin?.crossoverNotch || (cls === 'C' && ((c?.resonanceGain ?? 1) < 0.9 || c?.conductionDeg === 0));
+  // B / AB with the whole signal INSIDE the dead zone (LEVEL at its bottom end, toddler P1 2026-12-01):
+  // neither device ever conducts and the output is silent — it read CLEAN, "smooth through zero".
+  const deadOut = cls !== 'A' && cls !== 'C' && effDrive > 0 && sim.conductionDeg === 0;
+  const distortionWord = deadOut ? 'NO OUT' : lin?.crossoverNotch ? 'NOTCH' : cls === 'C' && c?.conductionDeg === 0 ? 'NO OUT' : cls === 'C' && (c?.resonanceGain ?? 1) < 0.9 ? 'DETUNED' : 'CLEAN';
+  const distortionWarn = deadOut || !!lin?.crossoverNotch || (cls === 'C' && ((c?.resonanceGain ?? 1) < 0.9 || c?.conductionDeg === 0));
   const zoomRead = (
     <Text style={styles.zoomNote}>
-      {lin?.crossoverNotch ? 'The flat step at the crossing is the region where neither device conducts.' : 'Smooth through zero — the devices overlap.'}
+      {deadOut ? 'The whole signal sits inside the dead zone: neither device conducts, so nothing reaches the output.' : lin?.crossoverNotch ? 'The flat step at the crossing is the region where neither device conducts.' : 'Smooth through zero — the devices overlap.'}
     </Text>
   );
 
@@ -265,7 +268,7 @@ export function Mod4Classes() {
                   <Stat label="CONDUCTION" value={`${Math.round(sim.conductionDeg)}°`} />
                   <Stat label="IDLE CURRENT" value={`${Math.round(sim.idleCurrent * 100)}%`} sub="relative" />
                   <Stat label="EFFICIENCY" value={`${Math.round(sim.efficiencyPct)}%`} sub="illustrative, at this level" />
-                  <Stat label="DISTORTION" value={lin?.crossoverNotch ? 'NOTCH' : cls === 'C' && c?.conductionDeg === 0 ? 'NO OUTPUT' : cls === 'C' && (c?.resonanceGain ?? 1) < 0.9 ? 'MISTUNED' : 'CLEAN'} warn={distortionWarn} />
+                  <Stat label="DISTORTION" value={deadOut ? 'NO OUTPUT' : lin?.crossoverNotch ? 'NOTCH' : cls === 'C' && c?.conductionDeg === 0 ? 'NO OUTPUT' : cls === 'C' && (c?.resonanceGain ?? 1) < 0.9 ? 'MISTUNED' : 'CLEAN'} warn={distortionWarn} />
                 </View>
                 <Body>
                   {cls === 'A' && !signalOn

@@ -26,7 +26,7 @@ import { DjRack } from '../DjRack';
 import { Do, FaultCard, GoalChips, Look, Note, P, Step, Terms, useVisitGoals } from '../bits';
 import { waitIf } from '../goalWords';
 import { stopKey, pct } from '../dock';
-import { getBooth, updateBooth } from '../booth/boothStore';
+import { boothNow, getBooth, updateBooth } from '../booth/boothStore';
 import { useScreenSetup } from '../booth/setup';
 import { TRIM_UNITY, channelRoute, connect, hotPatchSpeakers, type Booth, type JackId } from '../model/djModel';
 import { TRACKS, barSec, trackSeconds } from '../engine/djMusic';
@@ -42,6 +42,9 @@ const TERMS = [
   { term: 'Phono stage', def: 'The preamp a raw cartridge needs: about +36 dB for the moving-magnet cartridges DJs use, and the RIAA curve undone (bass back up, treble back down). Exactly one in the chain.' },
   { term: 'Ground wire', def: 'The thin wire from the turntable to the mixer’s GND post. A SIGNAL ground against hum — never a reason to touch the safety ground.' },
 ] as const;
+
+/** Booth seconds between two needle skips (useBoothAudio's FIRST_CHUNK_S). */
+const SKIP_GAP_S = 3;
 
 export const GOALS_VINYL = ['Balance, zero, set 4 g', 'Check it with a stylus scale', 'Match the anti-skate', 'Ground it: lose the hum', 'Stop the howl, booth still up', 'Fix the thin, quiet record', 'Pass the check'] as const;
 
@@ -176,10 +179,16 @@ function PageVinyl({ ctx }: { ctx: PageCtx }) {
   // chunk while it is too light — driven by the render, no timer
   const skipping = tt.playing && skips(v);
   const lastSkip = useRef<unknown>(null);
+  const lastSkipAt = useRef(-Infinity);
   useEffect(() => {
     const l = audio.last;
     if (!skipping || !l || lastSkip.current === l) return;
+    // Each skip is a booth change, which re-renders a new FIRST chunk and so a new `last`: without a gap
+    // the needle skipped about every second and raced through the record (toddler P1 2026-12-01).
+    // At most one skip per first-chunk length of booth time.
+    if (boothNow() - lastSkipAt.current < SKIP_GAP_S) return;
     lastSkip.current = l;
+    lastSkipAt.current = boothNow();
     updateBooth((b, t) => ({ ...b, tt: { ...b.tt, posSec: b.tt.posSec + REV_SEC, at: t } }));
   }, [skipping, audio.last]);
   const zeroedRight = v.ringZero != null && Math.abs(v.ringZero - BALANCE_AT) <= 0.1;

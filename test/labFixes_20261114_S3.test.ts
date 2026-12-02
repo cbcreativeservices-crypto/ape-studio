@@ -463,7 +463,7 @@ describe('Phase 3 · S3: LEARN first, the plain model note, "drawing…", a visi
     assert.match(f, /else if \(unreadable\) latched\.current = false;/, 'a failed read opens EXPLORE, as before');
     const s = code('screens/lab/LabShell.tsx');
     assert.match(s, /useState<LabMode>\('explore'\)/, 'later visits: EXPLORE as before');
-    assert.match(s, /const firstVisit = useFirstLabVisit\(labId, !!rack\);/);
+    assert.match(s, /const firstVisit = useFirstLabVisit\(labId, !!rack(?: && !previewAtOpen)?\);/);
     assert.match(s, /if \(firstVisit === true && !pickedTabRef\.current\) setMode\('learn'\);/);
     assert.match(s, /pickedTabRef\.current = true;/, 'a tab the learner picked is never overridden');
   });

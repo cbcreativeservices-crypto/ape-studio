@@ -643,7 +643,18 @@ export function Rt60Screen({ navigation }: Props) {
             {/* Opens straight into the live capture (auto-start); the decay
                 viewer is already up so the screen isn't blank while the mic
                 warms up. */}
-            <Text style={styles.intro}>Starting the RT60 capture…</Text>
+            {/* 'idle' is NOT 'starting' (toddler P1 2026-12-01 — the
+                Spectrogram's owner device pass 2026-09-11 fix, carried here):
+                an idle engine that auto-start could not take used to sit on
+                "Starting…" with no control at all. */}
+            {state === 'idle' ? (
+              <>
+                <Text style={styles.intro}>The RT60 capture is not running.</Text>
+                <GlassButton label="START" tint="steel" height={46} fontSize={14} onPress={onStart} />
+              </>
+            ) : (
+              <Text style={styles.intro}>Starting the RT60 capture…</Text>
+            )}
             <DecayCurve curveDb={rt60?.curveDb ?? []} stepSec={rt60?.curveStepSec ?? 0.05} />
           </>
         ) : (

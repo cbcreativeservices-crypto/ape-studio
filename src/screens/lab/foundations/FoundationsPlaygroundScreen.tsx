@@ -623,7 +623,10 @@ export function FoundationsPlaygroundScreen() {
               (was "Drive the views, hear the change — experiment freely") says
               where this lab sits, and is the way to that lab. */}
           <Pressable
-            onPress={() => navigation.navigate('FoundationsCourse' as never)}
+            // `pop: true` (toddler P1 2026-12-01): opened FROM the course (its
+            // PLAYGROUND door), this goes BACK to that course instead of
+            // pushing a second one over the Playground (React Navigation 7).
+            onPress={() => (navigation as unknown as { navigate: (r: 'FoundationsCourse', p: undefined, o: { pop: boolean }) => void }).navigate('FoundationsCourse', undefined, { pop: true })}
             hitSlop={6}
             accessibilityRole="link"
             accessibilityLabel="Best after Foundations of Sound. Open Foundations of Sound"

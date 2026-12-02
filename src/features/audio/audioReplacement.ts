@@ -243,6 +243,15 @@ export function runAfterNotice(start: () => void, declined?: () => void): void {
       showing = false; // closed without PLAY: nothing sounds, and the next press asks again
       declined?.();
     },
+    // Dropped unanswered by clearAppDialogs (session expired / forced sign-out
+    // while it was up): no answer is ever coming. Without this `showing` stayed
+    // true — every later press in a listed lab was refused for the rest of the
+    // session — and the awaiting start never settled (toddler P1 2026-12-01).
+    // Nothing sounds; the next press asks again.
+    onDropped: () => {
+      showing = false;
+      declined?.();
+    },
   });
 }
 

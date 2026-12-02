@@ -200,7 +200,10 @@ export const M2_EQ: EarModule = {
     // Question first, because the AMOUNT question needs a magnitude drawn
     // from the unlocked set (L2: 12 or 9 · L3: 12/9/6 · L4: all four). At L1
     // only 12 dB exists, so L1 asks frequency or direction only.
-    const q = level <= 1 ? pickInt(rng, 2) : pickInt(rng, 3);
+    // L1 is boosts only (its level name): a direction question there was always "Boost" — a free
+    // answer (toddler P1 2026-12-01). The draw is kept so every later roll of a seed is unchanged.
+    const qDraw = level <= 1 ? pickInt(rng, 2) : pickInt(rng, 3);
+    const q = level <= 1 ? 0 : qDraw;
     const rollMag = () => (q === 2 ? choice(rng, EQ_AMOUNTS.slice(0, Math.min(level, 4))) : undefined);
     // A harmonic-complex source has DISCRETE partials — an EQ centre can land
     // where the source has no energy, making the "change" inaudible. So the
@@ -212,7 +215,10 @@ export const M2_EQ: EarModule = {
     let dry = present(src);
     let wet = present(applyBiquad(src, move.filter));
     for (let attempt = 0; attempt < 6; attempt++) {
-      const c = Math.min(move.freq, 16000);
+      // A shelf gives only about half its gain AT its corner: measure an octave inside it, where the
+      // stated gain is really in the sound (toddler P1 2026-12-01 — at the corner almost every shelf
+      // failed this check, so L3/L4 practically never played one).
+      const c = Math.min(move.shape === 'shelf' ? (move.freq <= 500 ? move.freq / 2 : move.freq * 2) : move.freq, 16000);
       const delta = bandDb(wet, c, 0.33) - bandDb(dry, c, 0.33);
       if (Math.sign(delta) === Math.sign(move.gain) && Math.abs(delta) >= Math.abs(move.gain) * 0.6) break;
       // Last resort is pink noise — continuous spectrum, always verifies.

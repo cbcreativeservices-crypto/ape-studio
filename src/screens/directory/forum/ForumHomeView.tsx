@@ -23,10 +23,12 @@ import {
   type ForumCategory,
   type ForumTopic,
 } from '../../../features/forum/api';
+import { useGuestWording } from '../../../features/commercial/useTier';
 import { useForumFlags } from '../../../features/forum/forumFlags';
 import {
   ANNOUNCEMENTS_SLUG,
   ASK_SLUG,
+  FORUM_SIGN_IN_TO_SEE,
   IDEAS_SLUG,
   SEARCH_MIN,
   emptyTopicsWords,
@@ -58,6 +60,7 @@ import {
   TopicRow,
   topicRoute,
 } from './forumBits';
+import { RetryOrSignIn } from '../directoryBits';
 import { DiscussLabLink } from './DiscussLabLink';
 import { ForumWelcomePopup } from './ForumWelcomePopup';
 import { RulesPopup } from './forumPopups';
@@ -307,8 +310,14 @@ function LatestList({
 }
 
 /** Three faces of its own: searching / could not search / truly no match. */
-function useSearch(query: string): { face: 'idle' | 'loading' | 'unreadable' | 'ready'; rows: ForumSearchHit[]; error: string | null } {
-  const [state, setState] = useState<ReturnType<typeof useSearch>>({ face: 'idle', rows: [], error: null });
+type SearchState = { face: 'idle' | 'loading' | 'unreadable' | 'ready'; rows: ForumSearchHit[]; error: string | null };
+
+function useSearch(query: string): SearchState & { retry: () => void } {
+  const [state, setState] = useState<SearchState>({ face: 'idle', rows: [], error: null });
+  // A failed search can be tried again without retyping it (toddler
+  // 2026-12-01): the words were all that re-ran it.
+  const [attempt, setAttempt] = useState(0);
+  const retry = useCallback(() => setAttempt((n) => n + 1), []);
   useEffect(() => {
     const q = query.trim();
     if (q.length < SEARCH_MIN) {
@@ -331,8 +340,8 @@ function useSearch(query: string): { face: 'idle' | 'loading' | 'unreadable' | '
       live = false;
       clearTimeout(t);
     };
-  }, [query]);
-  return state;
+  }, [query, attempt]);
+  return { ...state, retry };
 }
 
 function SearchResults({
@@ -344,6 +353,10 @@ function SearchResults({
   categories: ForumCategory[];
   onOpen: (topicId: string) => void;
 }) {
+  // A KNOWN guest is offered SIGN IN below, so the words say sign in too,
+  // never "check your connection" over a SIGN IN button (UI-3-04, as
+  // ForumUnreadable).
+  const { guest } = useGuestWording();
   if (hits.face === 'loading' || hits.face === 'idle') {
     return (
       <View style={st.searching}>
@@ -351,7 +364,14 @@ function SearchResults({
       </View>
     );
   }
-  if (hits.face === 'unreadable') return <ForumEmpty title="Search could not be completed" text={hits.error ?? ''} />;
+  if (hits.face === 'unreadable') {
+    return (
+      <>
+        <ForumEmpty title="Search could not be completed" text={guest ? FORUM_SIGN_IN_TO_SEE : (hits.error ?? '')} />
+        <RetryOrSignIn message={hits.error} onRetry={hits.retry} />
+      </>
+    );
+  }
   if (hits.rows.length === 0) {
     return <ForumEmpty title="No topics match" text="Try other words, or ask the community." />;
   }

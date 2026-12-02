@@ -638,8 +638,20 @@ export function WaveformScreen({ navigation }: Props) {
         <EngineGate state={state} lastError={lastError} onRetry={start} noSignal={noSignal} />
 
         {/* Opens straight into the live oscilloscope (auto-start). */}
-        {!micPaused && (state === 'idle' || state === 'starting') ? (
+        {!micPaused && state === 'starting' ? (
           <Text style={styles.intro}>Starting the oscilloscope…</Text>
+        ) : null}
+        {/* 'idle' is NOT 'starting' (toddler P1 2026-12-01 — the Spectrogram's
+            owner device pass 2026-09-11 fix, carried here). Auto-start moves
+            idle → starting within a frame; idle only stays when auto-start
+            could not take (a superseded start, a spent re-arm budget, a resume
+            that never landed) — and then "Starting…" was a dead end with no
+            control, because the viewer below only mounts while running. */}
+        {!micPaused && state === 'idle' ? (
+          <View style={{ gap: 12 }}>
+            <Text style={styles.intro}>The oscilloscope is not running.</Text>
+            <GlassButton label="START" tint="teal" height={52} fontSize={15} onPress={onStart} />
+          </View>
         ) : null}
 
         {showView ? (

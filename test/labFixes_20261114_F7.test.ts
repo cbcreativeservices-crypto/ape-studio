@@ -476,7 +476,7 @@ describe('F7 phase 3 · LEARN first (S3, automatic for rack LabShell labs)', () 
     const fx = code('src/screens/lab/FxLabScreen.tsx');
     assert.match(fx, /rack=\{\{/);
     assert.match(code('src/screens/lab/BinauralLabScreen.tsx'), /rack=\{\{/);
-    assert.match(code('src/screens/lab/LabShell.tsx'), /const firstVisit = useFirstLabVisit\(labId, !!rack\);/);
+    assert.match(code('src/screens/lab/LabShell.tsx'), /const firstVisit = useFirstLabVisit\(labId, !!rack(?: && !previewAtOpen)?\);/);
     for (const n of ['equalizer', 'compression', 'gate', 'limiter', 'delay', 'reverb', 'chorus', 'flanger', 'phaser', 'distortion', 'phase', 'stereo', 'binaural']) {
       const file = n === 'equalizer' ? 'src/screens/lab/eq/equalizerScreenGuides.ts' : `src/screens/lab/${n}ScreenGuides.ts`;
       const mod = (await import(new URL(file, ROOT).href)) as Record<string, unknown>;

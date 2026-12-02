@@ -274,7 +274,10 @@ function MembraneStudio() {
   const nearestDriven = drivenModes.length ? drivenModes.reduce((a, b) => (Math.abs(a.hz - freq) < Math.abs(b.hz - freq) ? a : b)) : null;
 
   // ── dock ─────────────────────────────────────────────────────────────────
-  const modeOptions = isSpeaker
+  // Only stages the FREQ lane can drive (toddler P1 2026-12-01): a small tweeter's edge flexing (9.9 kHz)
+  // and breakup (28.6 kHz) sent the tone past the 6 kHz lane and past what the output can play, as the
+  // sweep already refuses to (its stops are filtered to the same range).
+  const modeOptions = (isSpeaker
     ? [
         { id: 'fs', hz: driver.fs, label: `${formatHz(driver.fs)} · resonance fs`, blurb: 'The suspension resonance: mass and suspension spring balance here, so the cone moves most easily.' },
         { id: 'piston', hz: driver.fs * 3, label: `${formatHz(driver.fs * 3)} · piston band`, blurb: 'Mass-controlled: the whole cone moves as one and excursion falls as 1/f², while the on-axis output stays flat (in a baffle, up to about ka = 1).' },
@@ -285,7 +288,7 @@ function MembraneStudio() {
     : modes
         .filter((m) => m.drive > 0.05)
         .slice(0, 10)
-        .map((m) => ({ id: m.id, hz: m.hz, label: `${formatHz(m.hz)} · ${m.label}`, blurb: `Mode ${m.label}: ${m.n} nodal diameter${m.n === 1 ? '' : 's'}, ${m.s - 1} interior circle${m.s - 1 === 1 ? '' : 's'}. Jump the drive onto this resonance.` }));
+        .map((m) => ({ id: m.id, hz: m.hz, label: `${formatHz(m.hz)} · ${m.label}`, blurb: `Mode ${m.label}: ${m.n} nodal diameter${m.n === 1 ? '' : 's'}, ${m.s - 1} interior circle${m.s - 1 === 1 ? '' : 's'}. Jump the drive onto this resonance.` }))).filter((o) => o.hz >= F_MIN && o.hz <= F_MAX);
 
   const params: DockParam[] = [
     {

@@ -1532,8 +1532,14 @@ export function RtaScreen({ navigation }: Props) {
 
         {/* Opens straight into the live tool (auto-start); a brief starting note
             bridges the mic warm-up instead of a redundant intro screen. */}
-        {!micPaused && (state === 'idle' || state === 'starting') && (
+        {!micPaused && state === 'starting' && (
           <Text style={styles.intro}>Starting the analyzer…</Text>
+        )}
+        {/* 'idle' is NOT 'starting' (toddler P1 2026-12-01 — the Spectrogram's
+            owner device pass 2026-09-11 ruling). The dock's CAPTURE key is the
+            control here, so idle only stops claiming to start. */}
+        {!micPaused && state === 'idle' && (
+          <Text style={styles.intro}>The analyzer is not running.</Text>
         )}
 
         {/* Q2 honesty note for the pinned glass — reads in the well. */}

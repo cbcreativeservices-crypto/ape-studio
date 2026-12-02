@@ -19,10 +19,12 @@
  * capture reuses the calc shareImage chain. Definitions are never rewritten.
  */
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Pressable, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { ALL_ORIENTATIONS } from './modalOrientations';
 import { notify } from '../lib/confirm';
 import { useInFlightLatch } from '../lib/latch';
+// The sheet is ours: opening it is not leaving the app (no auto-mute, owner 2026-10-09).
+import { shareText as shareTextSheet } from '../lib/shareSheet';
 import { GlassButton } from './GlassButton';
 import { StudioButton } from './StudioButton';
 import { ShareIcon } from './ShareIcon';
@@ -201,7 +203,7 @@ export function ShareTermSheet({
       // ref latch (pattern P9, 2026-10-02) is claimed inside the tap.
       void shareLatch.run(() => {
         setBusy(true);
-        return Share.share({ message })
+        return shareTextSheet({ message })
           .catch(() => {})
           .finally(() => {
             setBusy(false);
@@ -232,7 +234,7 @@ export function ShareTermSheet({
                * informational, and it is raised AFTER onClose, so nothing is
                * waiting on a dialog nobody can see.
                */
-              void Share.share({ message })
+              void shareTextSheet({ message })
                 .catch(() => {})
                 .finally(() => {
                   onClose();
