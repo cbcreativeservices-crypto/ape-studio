@@ -435,7 +435,9 @@ describe('3. ratchets: one source of truth, the house fader, the window in beats
     assert.equal((DYN.match(/hitNowMs\(clock\.value, g\)/g) ?? []).length, 4);
     assert.doesNotMatch(ANIM, /\(clock\.value \/ PI2\) \* 1000 - (g|grid\.value)\[1\]/);
     assert.match(ANIM, /<FlowBody model=\{model\} w=\{glassUnitsW\} active=\{active\} grDb=\{grDb\} clickAnchor=\{clickAnchor\} \/>/);
-    assert.equal((ANIM.match(/clickAnchor=\{clickAnchor\}/g) ?? []).length, 4);
+    // 5: the compressor's own flow (CompFlow, owner review 2026-12-01) is routed too.
+    assert.equal((ANIM.match(/clickAnchor=\{clickAnchor\}/g) ?? []).length, 5);
+    assert.match(ANIM, /const grid = useHitGrid\(clock, periodMs, signal\?\.kind === 'hits' \? clickAnchor : undefined\);[\s\S]*function CompFlow\([\s\S]*const grid = useHitGrid\(clock, periodMs, signal\?\.kind === 'hits' \? clickAnchor : undefined\);/);
   });
   it('every drawing, readout and caption is fed the live source', () => {
     assert.match(SCREEN, /staticHero=\{AnimHero \? null : config\.Hero\(values, sources\[sourceIdx\]\)\}/);

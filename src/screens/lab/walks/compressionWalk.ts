@@ -22,46 +22,57 @@
  *   Opening values: thresh −40, ratio 4, attack 5, release 120, makeup 0,
  *   source 'click', tempo 120.
  *
- * THE DISPLAY (fxAnim.tsx DynamicsFlow, measured in the preview 2026-11-30 at
- * 375x667: glass [10,126,355,160]; the flow canvas [11,147,313,118], so the
- * scene is 313 units wide; the live GR ladder sits right of it, x 337–357,
- * y 146–268). STAGE_FRAC 0.42 → the green COMP bar at x ≈ 142.
- *   `in`     IN: inX0 = 6 → inX1 = stage − 16 (x 17 → 127) with the dashed
- *            threshold guides and the "5 ms CLICK · 120 BPM" note: x 0 → 0.34.
- *   `out`    OUT: outX0 = stage + 10 → outX1 = w − 6 (x 152 → 318): the
- *            output over the dotted outline (the click untouched) and, on
- *            CLICK, the amber GR strip: x 0.39 → 0.88.
- *   `gr`     the amber GR strip (its 0 dB line at scene y h − 30, 22 pt deep
- *            at 20 dB: screen y 235 → 257) and its GR PEAK label (y 222–237,
- *            x 156–252): x 0.40 → 0.88, y 0.58 → 0.86.
- *   `ladder` the live GR ladder (0 … 30): x 0.92 → 0.99, y 0.10 → 0.90.
+ * THE DISPLAY (fxAnim.tsx CompFlow; pre-review 2026-12-01 on rules 36–42 and
+ * the approved EQ pattern; owner review 2026-12-01: "as ratio and speed are
+ * being adjusted below i see no change to the display above"). The house look
+ * on top, ZOOMED IN ON ONE CLICK (each half shows the same 5.6 ms, a faint
+ * division every 1 ms, "ZOOMED · 1 ms / DIV"): a gray source goes IN, through
+ * the green COMP stage, and comes OUT amber, on one center line, every 48 kHz
+ * sample through the engine's detector. The top row names its lines: the
+ * dashed THRESH line (with the slider's number) and the dotted NO COMPRESSION
+ * line (the click's untouched outline). Under it, its own labeled strip: GR
+ * (GAIN REDUCTION), 0 to 15 dB with 5 dB lines, scrolling at the click's
+ * tempo with NOW at the right (100 ms / DIV), with its readout (GR PEAK on
+ * the CLICK and the NOISE, GR on the SINE) marked MODEL, NOT MEASURED: worked
+ * out from the settings, so it teaches on the web and with the sound off.
+ * Every SOURCE draws it. The drawing REGISTERS its spots by name (rule 41):
+ *   'comp.wave'   the whole IN to OUT wave box;
+ *   'comp.in'     the wave left of the green COMP stage (and the THRESH line);
+ *   'comp.out'    the wave right of it;
+ *   'comp.gr'     the whole GR strip;
+ *   'comp.ladder' the live GR ladder right of the display (FxLabScreen FxStage).
  *
  * WHAT THE DISPLAY SHOWS (fxAnim's detector, the engine's own, re-run for
  * this walk on the 48 kHz grid at CLICK 120): at THRESH −40, ATTACK 5,
- * RATIO 4:1, RELEASE 120 the GR PEAK is 5.5 dB and the spike sits 1.2 dB
- * under its outline; RATIO 2:1 / 8:1 / 20:1 → 3.6 / 6.4 / 6.9 dB; ATTACK
- * 25 ms PUNCH → 0.0, 0.5 ms FAST → 13.0 dB with the spike 10.0 dB lower
- * (8:1 10.5, 20:1 10.8, but 2:1 only 7.7); RELEASE 500 ms → GR never back to
- * 0.0 before the next click and the spike 4.5 dB lower; MAKEUP +6 dB → the
- * spike 4.8 dB OVER its outline. GR PEAK prints 5.5 dB only at RELEASE
+ * RATIO 4:1, RELEASE 120 the GR PEAK is 5.5 dB; the zoomed click's first
+ * 2 ms pass whole, its end is turned down 4–5.5 dB, and its loudest moment
+ * sits 1.2 dB under its outline; RATIO 2:1 / 8:1 / 20:1 → 3.6 / 6.4 / 6.9 dB;
+ * ATTACK 25 ms PUNCH → 0.0 (the click passes untouched), 0.5 ms FAST →
+ * 13.0 dB with only the click's first millisecond whole and the rest about
+ * 10 dB lower (8:1 10.5, 20:1 10.8, but 2:1 only 7.7); RELEASE 500 ms → GR
+ * never back to 0.0 before the next click, so the click is turned down
+ * sooner (3.4 dB at 2 ms), 4.5 dB lower at its peak; MAKEUP +6 dB → the click drawn
+ * 4.8 dB OVER its outline. GR PEAK prints 5.5 dB only at RELEASE
  * 120 ms and the CLICK at 120 BPM (30 ms: 5.4; 60 BPM 5.4, 180 BPM 5.6,
  * 240 BPM 5.9); the FAST 13.0 holds at every tempo but reads 13.1 at
  * RELEASE 500. Hence the requirements below.
  *
  * GR PEAK OR LIVE GR (coordinator-approved content.ts A–G, 2026-11-30):
- * steps 1–2 read GR PEAK and the strip, which the display draws from the
+ * steps 1–2 read GR PEAK and the GR graph, which the display draws from the
  * settings, sound on or off — so they need no sound (step 1 still asks for ▶
  * because its DO does; step 2 works stopped, on the web, and with Show me).
- * Steps 3–5 quote the LIVE GR readout on the steady tone (sound off it shows
- * a MODEL value that does not match: 7.5 for "about 7"), so their done rule
+ * Steps 3–5 quote the LIVE GR readout on the steady tone, so their done rule
  * includes ▶ playing, a `keep` asks for ▶ first while it is stopped, and a
  * requirement keeps a stopped sound from leaving a GR claim on screen. On
  * the web ▶ is `blocked`: the card says so and shows NEXT (WalkthroughHost
- * blockedReason).
+ * blockedReason); the GR graph then still shows the same number as a MODEL
+ * (the engine's detector on the real sine, compSineGr.ts: 4.7 / 7.0 / 8.2 /
+ * 8.9 dB at −30 dB for 2:1 … 20:1, the NOTICEs' "about 5, 7, 8, then 9").
  *
- * TOUR (as Delay): the display, the readouts, then ONE card per dock key in
- * dock order — THRESH (its key and its own slider are one control: one card,
- * pulsing the slider), RATIO, SPEED, MAKEUP, SOURCE — and the header ▶.
+ * TOUR (as EQ): the display (the wave box only, the GR graph HIDDEN), the GR
+ * graph, the readouts, then ONE card per dock key in dock order — THRESH (its
+ * key and its own slider are one control: one card, pulsing the slider; on the
+ * lane when the page opens), RATIO, SPEED, MAKEUP, SOURCE — and the header ▶.
  *
  * THE STEPS are the lab's GUIDED STEPS (content.ts compression), word for
  * word; this file adds only their wiring (stepsWith), by position.
@@ -78,9 +89,9 @@ import { stepsWith } from './stepsWith';
  * every short form it uses.
  */
 const NEEDS = {
-  /** The amber GR strip and GR PEAK are drawn for CLICK only (SINE draws
-   *  "TONE · TRY CLICK", PINK NOISE "NOISE · TRY CLICK"). */
-  click: { rule: { state: 'source', eq: 'click' }, restore: 'To see each click and its amber strip, tap SOURCE and pick CLICK 120.', tap: ['key:src', 'chip:src'] },
+  /** Steps 1–2 read the CLICK's spikes and its GR PEAK (SINE draws one
+   *  steady GR, PINK NOISE a wandering one). */
+  click: { rule: { state: 'source', eq: 'click' }, restore: 'To see each click and how far it is turned down, tap SOURCE and pick CLICK 120.', tap: ['key:src', 'chip:src'] },
   /** Steps 3–4 quote the steady tone's GR. */
   sine: { rule: { state: 'source', eq: 'sine' }, restore: 'Tap SOURCE and pick SINE 440 Hz (hertz), the steady tone.', tap: ['key:src', 'chip:src'] },
   /** GR is measured only while the sound plays ("— dB" stopped). */
@@ -105,10 +116,11 @@ const NEEDS = {
 /** "First, …" while ▶ is stopped (shown only while unmet; part of the done rule). */
 const KEEP_PLAYING = { rule: { state: 'playing' }, hint: 'First, tap the play button at the top. GR is measured only while the sound plays.' } as const;
 
-/** The Tour's display lines assume the CLICK: only it draws the amber strip. */
+/** The Tour's display lines describe the CLICK: its spikes, and the GR graph
+ *  dipping on each one (SINE draws one steady GR, PINK NOISE a wandering one). */
 const CLICK_ON_GLASS: Requirement = {
   rule: { state: 'source', eq: 'click' },
-  restore: 'This source draws no amber strip. Tap SOURCE and pick CLICK 120 to see each click turned down.',
+  restore: 'These words are about the CLICK. Tap SOURCE and pick CLICK 120 to see each click turned down.',
   tap: ['key:src', 'chip:src'],
 };
 
@@ -134,26 +146,40 @@ export const COMPRESSION_WALK: Walk | undefined = {
     Hz: 'hertz',
     BPM: 'beats per minute',
   },
-  tour: tourWith({
-    display: {
-      line: 'On the display, a click enters at IN, passes the green COMP stage and leaves at OUT. The dotted outline is the click untouched. The amber strip shows GR (GAIN REDUCTION), how much it is turned down.',
-      introduces: ['display'],
+  tour: [
+    ...tourWith({
+      display: {
+        line: 'The display zooms in on one click: IN, through the green COMP stage, to OUT. The dashed THRESH (THRESHOLD) line is where the compressor starts. The dotted line on OUT is the click with no compression.',
+        introduces: ['display'],
+        requires: [CLICK_ON_GLASS],
+      },
+    })
+      .slice(0, 1)
+      // Rule 40 (as EQ): only the wave box is lit; the GR graph is covered
+      // until its own card (next) explains it.
+      .map((c) => ({ ...c, anchor: 'comp.wave' as const, hide: ['comp.gr' as const] })),
+    {
+      id: 'gr',
+      anchor: 'comp.gr',
+      title: 'THE GR GRAPH',
+      line: 'The GR (GAIN REDUCTION) graph shows how much each click is turned down. NOW is at the right. On its top line, 0 dB (decibels), nothing is. Lower means more. GR PEAK is the most a click is turned down.',
       requires: [CLICK_ON_GLASS],
     },
-    readouts: {
-      line: 'The readouts show THRESH (THRESHOLD), RATIO and GR. They show where the compressor starts, how hard it works and how far it turns the sound down right now. Long-press one for its lesson.',
-      introduces: ['bezel:thresh', 'bezel:ratio', 'bezel:gr'],
-      // About the readouts, true whatever the settings: assumes nothing.
-      requires: [],
-    },
-  }).concat([
+    ...tourWith({
+      readouts: {
+        line: 'The readouts show THRESH (THRESHOLD), RATIO and GR. They show where the compressor starts, how hard it works and how far it turns the sound down right now. Long-press one for its lesson.',
+        introduces: ['bezel:thresh', 'bezel:ratio', 'bezel:gr'],
+        // About the readouts, true whatever the settings: assumes nothing.
+        requires: [],
+      },
+    }).slice(1),
     // ONE card for THRESH (Delay's "TIME twice" lesson): the key and its own
     // slider are one control, already on the slider when the page opens.
     {
       id: 'thresh',
-      anchor: ['lane:thresh', 'key:thresh', 'bezel:thresh', 'glass:gr'],
+      anchor: ['lane:thresh', 'key:thresh', 'bezel:thresh', 'comp.in', 'comp.gr'],
       title: 'THRESH',
-      line: 'THRESH is the level where the compressor starts turning loud parts down. Drag the slider (or tap − or +) from −50 to −10 dB (decibels). The lower it sits, the deeper the amber strip under OUT goes.',
+      line: 'THRESH is the level where the compressor starts turning loud parts down. Drag the slider from −50 to −10 dB. The dashed line on IN moves with it. The lower it sits, the deeper the GR graph dips.',
       introduces: ['lane:thresh', 'key:thresh'],
       tapTargets: ['lane:thresh'],
       requires: [CLICK_ON_GLASS],
@@ -162,8 +188,8 @@ export const COMPRESSION_WALK: Walk | undefined = {
       'ratio',
       'key:ratio',
       'RATIO',
-      'Tap RATIO. A row of settings opens. Pick 2:1 GENTLE, 4:1 MEDIUM, 8:1 STRONG or 20:1 ALMOST A WALL. RATIO sets how hard a click over THRESH is turned down. The higher the ratio, the deeper the strip.',
-      ['bezel:ratio', 'glass:gr'],
+      'Tap RATIO. A row of settings opens. Pick 2:1 GENTLE, 4:1 MEDIUM, 8:1 STRONG or 20:1 ALMOST A WALL. RATIO sets how hard a click over THRESH is turned down. A higher ratio makes the GR graph dip deeper.',
+      ['bezel:ratio', 'comp.gr'],
       ['key:ratio'],
       [CLICK_ON_GLASS],
     ),
@@ -171,8 +197,8 @@ export const COMPRESSION_WALK: Walk | undefined = {
       'env',
       'key:env',
       'SPEED',
-      'Tap SPEED. Two rows of settings open. Pick ATTACK 0.5 ms FAST, 5 ms, 25 ms PUNCH or 100 ms (milliseconds). Pick RELEASE 30 ms, 120 ms or 500 ms. They set how fast the strip under OUT dips and returns.',
-      ['glass:gr'],
+      'Tap SPEED. Two rows of settings open. Pick ATTACK 0.5 ms FAST, 5 ms, 25 ms PUNCH or 100 ms (milliseconds). Pick RELEASE 30 ms, 120 ms or 500 ms. They set how fast the GR graph dips and comes back.',
+      ['comp.gr', 'comp.out'],
       ['key:env'],
       [CLICK_ON_GLASS],
     ),
@@ -180,8 +206,8 @@ export const COMPRESSION_WALK: Walk | undefined = {
       'makeup',
       'key:makeup',
       'MAKEUP',
-      'Tap MAKEUP. A row of settings opens. Pick 0 dB or +6 dB. MAKEUP turns up everything that leaves the compressor. At +6 dB the sound on the OUT side is drawn taller, but GR stays the same.',
-      ['glass:out'],
+      'Tap MAKEUP. A row of settings opens. Pick 0 dB or +6 dB. MAKEUP turns up everything that leaves the compressor. At +6 dB the wave on OUT is drawn bigger, but the GR graph stays the same.',
+      ['comp.out', 'comp.gr'],
       ['key:makeup'],
       [],
     ),
@@ -189,13 +215,21 @@ export const COMPRESSION_WALK: Walk | undefined = {
       'src',
       'key:src',
       'SOURCE',
-      'Tap SOURCE. A row of settings opens. Pick CLICK 120, SINE 440 Hz (hertz) or PINK NOISE. Each enters at IN with its loudest moments near −20 dBFS (decibels relative to full scale).',
-      ['glass:in'],
+      'Tap SOURCE. A row of settings opens. Pick CLICK 120, SINE 440 Hz (hertz) or PINK NOISE. The display draws it at IN, its loudest moments near −20 dBFS (decibels relative to full scale).',
+      ['comp.in', 'comp.gr'],
       ['key:src'],
       [],
     ),
-    controlCard('play', 'play', 'PLAY', 'Tap the play button at the top to hear the source through the compressor. Tap it again to stop it. GR is measured only while it plays. The display moves either way, sound on or off.', ['bezel:gr', 'glass:in', 'glass:out'], ['play'], []),
-  ]),
+    controlCard(
+      'play',
+      'play',
+      'PLAY',
+      'Tap the play button at the top to hear the compressor. Tap it again to stop it. The GR readout and the GR meter at the right are measured only while it plays. The display works either way.',
+      ['bezel:gr', 'comp.ladder', 'comp.in', 'comp.out'],
+      ['play'],
+      [],
+    ),
+  ],
   steps: stepsWith('compression', [
     // 1 · "Tap SOURCE and pick CLICK 120 from its row of settings. Then tap ▶
     // at the top to play it." THRESH −40 and ATTACK 5 (the opening values the
@@ -216,8 +250,8 @@ export const COMPRESSION_WALK: Walk | undefined = {
       ],
       requires: [NEEDS.click, NEEDS.thresh40, NEEDS.tempo120, NEEDS.ratio4, NEEDS.release120, NEEDS.makeup0],
       tapTargets: ['lane:thresh', 'key:env', 'chip:attack', 'key:src', 'chip:src', 'play'],
-      anchor: ['key:src', 'play', 'glass:in'],
-      noticeAnchor: ['glass:gr', 'glass:out', 'bezel:gr'],
+      anchor: ['key:src', 'play', 'comp.in'],
+      noticeAnchor: ['comp.gr', 'comp.out', 'bezel:gr'],
     },
     // 2 · "Tap SPEED and, under ATTACK, pick 25 ms PUNCH, then 0.5 ms FAST."
     // Its NOTICE reads GR PEAK (0.0 dB, then 13.0 dB) and the drawn spike: no
@@ -234,8 +268,8 @@ export const COMPRESSION_WALK: Walk | undefined = {
       keep: [{ rule: { param: 'thresh', eq: -40 }, hint: 'First, drag the THRESH slider to −40 dB.' }],
       requires: [NEEDS.click, NEEDS.tempo120, NEEDS.ratio4, NEEDS.release120, NEEDS.makeup0],
       tapTargets: ['lane:thresh', 'key:env', 'chip:attack'],
-      anchor: ['key:env', 'glass:gr', 'glass:out'],
-      noticeAnchor: ['glass:gr', 'glass:out'],
+      anchor: ['key:env', 'comp.gr', 'comp.out'],
+      noticeAnchor: ['comp.gr', 'comp.out'],
     },
     // 3 · "Tap SPEED and, under ATTACK, pick 5 ms. Then set SOURCE to SINE
     // 440 Hz, RATIO to 4:1 MEDIUM and THRESH to −30 dB. Then drag THRESH up to
@@ -257,8 +291,8 @@ export const COMPRESSION_WALK: Walk | undefined = {
       keep: [KEEP_PLAYING],
       requires: [NEEDS.playing, NEEDS.sine],
       tapTargets: ['play', 'key:env', 'chip:attack', 'key:src', 'chip:src', 'key:ratio', 'chip:ratio', 'lane:thresh'],
-      anchor: ['lane:thresh', 'bezel:thresh', 'bezel:gr', 'glass:out'],
-      noticeAnchor: ['bezel:gr', 'glass:ladder'],
+      anchor: ['lane:thresh', 'bezel:thresh', 'bezel:gr', 'comp.out', 'comp.gr'],
+      noticeAnchor: ['bezel:gr', 'comp.ladder', 'comp.gr'],
     },
     // 4 · "Drag THRESH back down to −30 dB. Then tap RATIO and pick 2:1
     // GENTLE, 4:1 MEDIUM, 8:1 STRONG and 20:1 ALMOST A WALL, in that order."
@@ -278,8 +312,8 @@ export const COMPRESSION_WALK: Walk | undefined = {
       keep: [KEEP_PLAYING],
       requires: [NEEDS.playing, NEEDS.sine],
       tapTargets: ['play', 'lane:thresh', 'key:ratio', 'chip:ratio'],
-      anchor: ['lane:thresh', 'bezel:thresh', 'key:ratio', 'bezel:ratio', 'bezel:gr', 'glass:out'],
-      noticeAnchor: ['bezel:gr', 'glass:ladder'],
+      anchor: ['lane:thresh', 'bezel:thresh', 'key:ratio', 'bezel:ratio', 'bezel:gr', 'comp.gr'],
+      noticeAnchor: ['bezel:gr', 'comp.ladder', 'comp.gr'],
     },
     // 5 · "Tap MAKEUP and pick +6 dB from its row of settings." OUT grows on
     // any source; "GR stays the same" is the live readout: ▶ first.
@@ -290,17 +324,11 @@ export const COMPRESSION_WALK: Walk | undefined = {
       keep: [KEEP_PLAYING],
       requires: [NEEDS.playing],
       tapTargets: ['play', 'key:makeup', 'chip:makeup'],
-      anchor: ['key:makeup', 'bezel:gr', 'glass:out'],
-      noticeAnchor: ['glass:out', 'bezel:gr'],
+      anchor: ['key:makeup', 'bezel:gr', 'comp.out'],
+      noticeAnchor: ['comp.out', 'bezel:gr', 'comp.gr'],
     },
   ]),
   freePlay: 'You’ve tried every control. Play freely.',
-  glass: {
-    in: { x: 0, y: 0.12, w: 0.34, h: 0.76 },
-    out: { x: 0.39, y: 0.12, w: 0.49, h: 0.76 },
-    gr: { x: 0.4, y: 0.58, w: 0.48, h: 0.28 },
-    ladder: { x: 0.92, y: 0.1, w: 0.07, h: 0.8 },
-  },
   // ATTACK and RELEASE live in the SPEED tray; ▶, the source and its tempo have keys of their own.
   paramControls: { attack: 'env', release: 'env', source: 'src', playing: 'play', tempo: 'src' },
   labels: { thresh: 'THRESH', ratio: 'RATIO', env: 'SPEED', attack: 'ATTACK', release: 'RELEASE', makeup: 'MAKEUP', src: 'SOURCE' },

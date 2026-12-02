@@ -35,9 +35,12 @@
  * generator's 5 ms ping through the engine's detector on its 48 kHz grid
  * (it used to draw a 90 ms DRUM-HIT MODEL that clamped ~14 dB while the meter
  * kicked ~5.5). So the drawn detector peaks where GR does (5.5 dB at the
- * start), and the drawn spike is the engine's real output: about 1 dB under
+ * start), and the drawn click is the engine's real output: about 1 dB under
  * the dotted outline at ATTACK 5 ms (GR peaks at the end of the ping, after
  * its loudest moment), about 10 dB at 0.5 ms FAST, untouched at 25 ms PUNCH.
+ * Owner review 2026-12-01: the display ZOOMS IN on one click (fxAnim
+ * CompFlow, 1 ms a division), so that shape is seen sample by sample, and
+ * the GR graph under it (0–15 dB) scrolls with NOW at its right.
  * The bezel prints GR as "x.x dB" (FxLabScreen), the meter in LAB NOTES as
  * "−x.x dB". Change a label, a default or the source level → update this
  * file; test/screenGuide_compression_20261031.test.ts pins names + numbers.
@@ -57,17 +60,17 @@ export const COMPRESSION_SCREEN_GUIDES: Record<CompressionScreenId, ScreenGuide>
   explore: {
     intro: {
       learning: 'How a compressor turns down only the level above the threshold, by the ratio, and how attack and release set how fast it clamps and lets go.',
-      start: 'Drag THRESH down and watch the amber strip under OUT hang deeper: the compressor turns each click down. Then tap ▶ to play CLICK 120 and watch GR (gain reduction) kick live on each hit.',
+      start: 'Drag THRESH down and watch the GR graph under the display dip deeper: the compressor turns each click down. Then tap ▶ to play CLICK 120 and watch GR (gain reduction) kick live on each hit.',
     },
     seeing: [
-      'Sound flows IN ▸ through COMP ▸ OUT. Dashed lines mark the threshold; the dotted outline is the sound untouched.',
+      'The display zooms in on one click: IN, COMP, OUT. Dashed lines mark the threshold; the dotted line on OUT is the click with no compression.',
       'THRESH and RATIO show your settings. GR is gain reduction, the dB being turned down now (— dB if stopped); the ladder at right echoes it.',
-      'The drawing is a model, but its 5 ms CLICK is the real click. At ATTACK 5 ms its spike passes almost whole (about 1 dB lower): GR peaks as each click ends.',
+      'The drawing is a model, but its 5 ms CLICK is the real click. At ATTACK 5 ms its start passes whole; GR builds as it ends.',
     ],
     control: [
       'Tap ▶ in the header or the display to play the SOURCE through the compressor; ■ stops it. Drag the THRESH fader from −50 to −10 dB.',
       'RATIO: 2:1 GENTLE to 20:1 ALMOST A WALL. SPEED: ATTACK, how fast it grabs (0.5 ms FAST to 100 ms); RELEASE, how fast it lets go.',
-      'On CLICK, the amber strip under OUT is the drawing’s GR: THRESH and RATIO change how deep it hangs. GR PEAK prints its deepest point; live GR can read lower.',
+      'The GR graph under the display is the drawing’s GR, NOW at its right: THRESH and RATIO change how deep it dips. GR PEAK prints its deepest point.',
       'Tap MAKEUP for 0 dB or +6 dB, and SOURCE for CLICK, SINE 440 Hz or PINK NOISE.',
       'Long-press any key or readout for its lesson entry. Below, LAB NOTES holds the GAIN REDUCTION meter, the DESIGNED RESPONSE curve, THE AUDIO PATH, two CHECK YOURSELF questions and the GUIDED LESSON.',
     ],
@@ -85,7 +88,7 @@ export const COMPRESSION_SCREEN_GUIDES: Record<CompressionScreenId, ScreenGuide>
     tryThis: [
       'Set SOURCE to SINE 440 Hz, tap ▶ and put THRESH at −30 dB: GR holds at about 7 dB. Ride THRESH up to −20 dB: GR falls to 0.0, because the tone no longer crosses the threshold.',
       'Back at −30 dB, step RATIO: 2:1 GENTLE about 5 dB, 4:1 about 7, 8:1 about 8, 20:1 about 9 — never past the 10 dB the tone peaks over the threshold.',
-      'On CLICK 120 at THRESH −40 dB, GR kicks on each hit, then falls to 0.0. Pick ATTACK 25 ms PUNCH: GR stays 0.0. The 5 ms click ends before the clamp builds, so the spike passes untouched.',
+      'On CLICK 120 at THRESH −40 dB, GR kicks on each hit, then falls to 0.0. Pick ATTACK 25 ms PUNCH: GR stays 0.0. The 5 ms click ends before the clamp builds, so the click passes untouched.',
     ],
   },
 
@@ -116,7 +119,7 @@ export const COMPRESSION_SCREEN_GUIDES: Record<CompressionScreenId, ScreenGuide>
     ],
     tryThis: [
       'Work the formula: 12 dB over at 4:1 → 12 × (1 − 1/4) = 9 dB of gain reduction, so the output sits 3 dB over the threshold. CHECK asks the same kind of sum.',
-      'Open COMMON MISTAKES and read the line on attack, then on EXPLORE play CLICK 120 at THRESH −40 dB: ATTACK 0.5 ms FAST kicks GR deeper and squeezes the drawn spike; 25 ms PUNCH leaves GR at 0.0.',
+      'Open COMMON MISTAKES and read the line on attack, then on EXPLORE play CLICK 120 at THRESH −40 dB: ATTACK 0.5 ms FAST kicks GR deeper and squeezes the drawn click; 25 ms PUNCH leaves GR at 0.0.',
     ],
   },
 

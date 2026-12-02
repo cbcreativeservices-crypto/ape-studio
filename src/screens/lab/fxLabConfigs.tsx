@@ -65,6 +65,7 @@ import { chorusScreenGuide } from './chorusScreenGuides';
 import { flangerScreenGuide } from './flangerScreenGuides';
 import { phaserScreenGuide } from './phaserScreenGuides';
 import { compressionScreenGuide } from './compressionScreenGuides';
+import { compSineGrDb } from './compSineGr';
 import { gateScreenGuide } from './gateScreenGuides';
 import { limiterScreenGuide } from './limiterScreenGuides';
 import { distortionScreenGuide } from './distortionScreenGuides';
@@ -1209,24 +1210,28 @@ const compConfig: FxLabConfig = {
   guide: compressionScreenGuide,
   accuracy: false,
   // Phase 2 (S3 silent path): the lab’s own line says what to watch with sound off.
-  soundOffLine: 'Sound off? The drawing shows what you would hear: drag THRESH and watch the hits on OUT get turned down. On SINE 440 Hz, GR shows the MODEL value.',
+  soundOffLine: 'Sound off? The drawing shows what you would hear: drag THRESH and watch the click on OUT get turned down and the GR graph dip. On SINE 440 Hz, GR shows the MODEL value.',
   fxId: FX.comp,
   title: 'COMPRESSION LAB',
   subtitle: 'Threshold · Ratio · Attack · Release',
   intro:
     'Above the threshold, gain is reduced by the ratio — the bend in the transfer curve below. ' +
     'The GR meter is LIVE: it shows the real gain reduction being applied to the sound right now.',
-  // NEW COPY 2026-10-16 (grading fix) — owner review.
+  // NEW COPY 2026-10-16 (grading fix) — owner review. Pre-review 2026-12-01:
+  // no arrow in the sentence (rule 33), and the GR graph by its on-screen name.
+  // Owner review 2026-12-01: the display zooms in on one click, and the GR
+  // graph scrolls with NOW at the right (fxAnim CompFlow).
   exploreCaption:
-    'Push the source over the threshold and watch measured GR appear. On the display the sound flows left → right ' +
-    'through COMP; each CLICK is a 5 ms spike, and the dotted outline is the hit untouched. The amber strip under OUT is the ' +
-    'gain reduction on each click: RATIO and THRESH change how deep it hangs.',
+    'Push the source over the threshold and watch measured GR appear. On the display the sound flows from left to right ' +
+    'through COMP, zoomed in on one 5 ms CLICK (1 ms a division); the dotted NO COMPRESSION line is the click with nothing turned down. ' +
+    'The GR graph under it is the gain reduction on each click, with NOW at the right: RATIO and THRESH change how deep it dips, ' +
+    'ATTACK how much of the click gets through, RELEASE how fast it climbs back to 0 dB.',
   // A steady source holds GR still, so the SPEED tray has nothing to show.
   exploreCaptionBySource: {
     // "the CLICK", not "CLICK 120" (owner 2026-11-25, click tempo): its label
     // follows the tempo the student sets.
-    'SINE 440 Hz': 'SINE 440 Hz source: a steady tone at −20 dBFS. Push it over the threshold and GR settles at one value and stays there; the dotted outline is the signal untouched. SPEED only shows clearly on a transient: choose the CLICK.',
-    'PINK NOISE': 'PINK NOISE source: a steady hiss peaking near −20 dBFS, with no hits, so GR hovers around one value; the dotted outline is the signal untouched. SPEED only shows clearly on a transient: choose the CLICK.',
+    'SINE 440 Hz': 'SINE 440 Hz source: a steady tone at −20 dBFS. Push it over the threshold and GR settles at one value and stays there, flat on the GR graph; the dotted NO COMPRESSION line is the signal with nothing turned down. SPEED only shows clearly on a transient: choose the CLICK.',
+    'PINK NOISE': 'PINK NOISE source: a steady hiss peaking near −20 dBFS, with no hits, so GR hovers around one value; the dotted NO COMPRESSION line is the signal with nothing turned down. SPEED only shows clearly on a transient: choose the CLICK.',
   },
   // CLICK FIRST (owner 2026-09-11). A steady 440 Hz sine against a fixed
   // threshold produces CONSTANT gain reduction, so the GR meter lights and then
@@ -1353,10 +1358,14 @@ const compConfig: FxLabConfig = {
       ? 'over the threshold, so a steady tone compresses. A short CLICK is sensed lower than its peak (the attack time smooths it), so it can stay under: the live GR readout shows what really happens. On SINE 440 the curve marks the tone’s peak at SOURCE; GR reads a little less, because the level sensor rides just under the peak (further under with a slow ATTACK and fast RELEASE).'
       : 'below the threshold, so nothing happens (drop the threshold).'),
   pollGr: 'comp',
-  // Sound off: the transfer curve's own GR for a steady tone (hard knee,
-  // GR = over × (1 − 1/ratio), Effects.hpp) — shown marked MODEL; a click or
-  // noise has no steady level, so no model there.
-  grModel: (v, src) => (src.steadyPeakDb != null ? Math.max(0, src.steadyPeakDb - v[P.thresholdDb]) * (1 - 1 / v[P.ratio]) : undefined),
+  // Sound off: the GR the engine settles at on the steady tone — its own
+  // detector (ATTACK / RELEASE) on the real sine, then GR = over × (1 − 1/ratio)
+  // (Effects.hpp; compSineGr.ts) — shown marked MODEL; a click or noise has no
+  // steady level, so no model there. Pre-review 2026-12-01: the static law
+  // read 7.5 where the live readout and the NOTICE say about 7 (the detector
+  // rides just under a sine's peak); the drawing's GR graph shows this number.
+  grModel: (v, src) =>
+    src.steadyPeakDb != null ? compSineGrDb(v[P.thresholdDb], v[P.ratio], v[P.attackMs], v[P.releaseMs], src.gen?.frequency ?? 440, src.steadyPeakDb) : undefined,
   checks: [
     {
       question: 'The GR meter reads 0 dB while audio plays. What does that tell you?',

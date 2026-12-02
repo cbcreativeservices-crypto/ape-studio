@@ -190,8 +190,9 @@ describe('decision 20: RATIO and THRESH show on the compressor’s CLICK', () =>
   it('the opening setting reads the kick the meter measures', () => {
     assert.ok(Math.abs(start() - 5.5) < 0.05, `${start()}`);
   });
+  // Owner review 2026-12-01: the GR graph is COMP_GR_PLOT_H units for COMP_GR_MAX_DB (was 22 for 20).
   it('RATIO and THRESH each change the depth by more than a pixel of the strip', () => {
-    const pxPerDb = Number(ANIM.match(/const GR_TRACE_H = (\d+);/)?.[1]) / Number(ANIM.match(/const GR_TRACE_MAX_DB = (\d+);/)?.[1]);
+    const pxPerDb = Number(ANIM.match(/const COMP_GR_PLOT_H = (\d+);/)?.[1]) / Number(ANIM.match(/const COMP_GR_MAX_DB = (\d+);/)?.[1]);
     const depths = [2, 4, 8, 20].map((r) => start(r));
     for (let i = 1; i < depths.length; i++) assert.ok((depths[i] - depths[i - 1]) * pxPerDb > 0.5, `${depths}`);
     assert.ok((depths[3] - depths[0]) * pxPerDb > 3, `${depths}`);
@@ -201,8 +202,11 @@ describe('decision 20: RATIO and THRESH show on the compressor’s CLICK', () =>
     assert.equal(start(4, -30), 0);
     assert.equal(tools.peak(-40, 4, 25, 120, 500), 0);
   });
-  it('the deepest kick the fader reaches at the opening ATTACK fits the scale', () => {
-    assert.ok(tools.peak(-50, 20, 5, 120, 500) <= Number(ANIM.match(/const GR_TRACE_MAX_DB = (\d+);/)?.[1]));
+  it('the deepest kick the fader reaches at the opening ATTACK and RATIO fits the scale; deeper than the floor is said in words', () => {
+    const max = Number(ANIM.match(/const COMP_GR_MAX_DB = (\d+);/)?.[1]);
+    assert.ok(tools.peak(-50, 4, 5, 120, 500) <= max);
+    assert.ok(tools.peak(-40, 4, 0.5, 120, 500) <= max, 'the lesson’s FAST 13.0 dB');
+    assert.match(ANIM, /`DEEPER THAN \$\{COMP_GR_MAX_DB\} dB`/);
   });
   it('the strip walks the same train as the readout', () => {
     const aA = 1 - Math.exp(-(1000 / 48000) / 5), aR = 1 - Math.exp(-(1000 / 48000) / 120);
@@ -215,14 +219,21 @@ describe('decision 20: RATIO and THRESH show on the compressor’s CLICK', () =>
     }
     assert.ok(Math.abs(top - start()) < 0.05, `${top}`);
   });
-  it('it is drawn on the compressor’s click alone, with a readout that fits', () => {
-    const flow = ANIM.slice(ANIM.indexOf('function DynamicsFlow'), ANIM.indexOf('function distCycle'));
-    assert.match(flow, /\{ping \? <Path path=\{grPath\} color=\{AMBER\} opacity=\{0\.45\} \/> : null\}/);
-    assert.match(flow, /if \(!ping\) return p;/);
+  // Compression pre-review 2026-12-01 (rules 36–42): the GR graph moved into
+  // its own labeled strip under the wave box, drawn for the compressor on every
+  // SOURCE (the CLICK's kicks, the SINE's steady GR, the NOISE's wander); the
+  // CLICK's walk above is unchanged.
+  // Owner review 2026-12-01: the compressor draws in its own flow (CompFlow),
+  // the wave box zoomed in on one click and the GR graph scrolling under it.
+  it('it is drawn for the compressor alone, in its own strip, with a readout that fits', () => {
+    const flow = ANIM.slice(ANIM.indexOf('function CompFlow'), ANIM.indexOf('function distCycle'));
+    assert.match(flow, /<Path path=\{grPath\} color=\{AMBER\} opacity=\{0\.4\} \/>/);
+    assert.doesNotMatch(ANIM.slice(ANIM.indexOf('function DynamicsFlow'), ANIM.indexOf('function CompFlow')), /grPath/);
+    assert.match(flow, /if \(ping\) \{\s*const aAtk = 1 - Math\.exp\(-PING_DT \/ atk\);/);
     assert.match(flow, /\{\.\.\.fitValue\(10 \* ts\)\}/);
     assert.match(flow, /`GR PEAK \$\{grPeakDb\.toFixed\(1\)\} dB`/);
-    assert.match(guide('compressionScreenGuides.ts'), /the amber strip under OUT is the drawing’s GR: THRESH and RATIO change how deep it hangs/);
-    assert.match(configOf('compConfig'), /RATIO and THRESH change how deep it hangs/);
+    assert.match(guide('compressionScreenGuides.ts'), /The GR graph under the display is the drawing’s GR, NOW at its right: THRESH and RATIO change how deep it dips/);
+    assert.match(configOf('compConfig'), /RATIO and THRESH change how deep it dips/);
   });
 });
 

@@ -77,6 +77,7 @@ import { useStopOnAudioMute } from '../../features/audio/useStopOnAudioMute';
 // Guided walkthrough (owner plan 2026-11-29, wave 0 = Delay): the page
 // reports its values in real units and hands the walk its setters ("Show me").
 import { WalkAnchor } from '../../features/lab/walkthrough/WalkAnchor';
+import { useGuideRegion } from '../../features/lab/screenGuide/guideRegions';
 import { useWalkState, walkName } from '../../features/lab/walkthrough/useWalkState';
 import type { WalkBinding, WalkSetters } from '../../features/lab/walkthrough/types';
 import { fxWalkFor } from './fxWalks';
@@ -120,6 +121,9 @@ const GR_POLL_MS = 50;
 /** The animated flow panel's height in glass units — fxAnim's FLOW_H (that
  *  module is Skia-gated, so it cannot be imported here; a test pins the two). */
 const FX_FLOW_PANEL_H = 118;
+/** The compressor's taller display (fxAnim COMP_FLOW_H: the zoomed wave box
+ *  plus its GR graph, owner review 2026-12-01); a test pins the two. */
+const FX_COMP_FLOW_H = 157;
 
 /** fxAnim — the Skia ANIMATED signal-flow heroes. Loaded ONLY via this inline
  *  require, gated on the foundations Skia probe (skiaGate idiom): pre-Skia
@@ -508,6 +512,11 @@ function FxStage({
   // Glass units: on the glass this is (w, h); in the viewer the box is the
   // glass × ts, so dividing by ts gives the glass back.
   const gh = h / ts;
+  // The Compression walk lights the GR ladder by name (rule 41, pre-review
+  // 2026-12-01): a measured spot, not a share of the glass, which drifts on
+  // wide screens. The gate and limiter walks still use their glass boxes.
+  const ladderRef = useRef<View>(null);
+  useGuideRegion(pollGr === 'comp' ? 'comp.ladder' : null, ladderRef);
   return (
     // Tapping the display toggles play/stop (owner 2026-07-31).
     <Pressable
@@ -528,7 +537,7 @@ function FxStage({
           while nothing is sounding. In full screen it scales with the
           drawing (`scale`), never left behind at glass size. */}
       {pollGr ? (
-        <View style={{ paddingRight: 4 * ts, paddingLeft: 2 * ts }}>
+        <View ref={ladderRef} collapsable={false} style={{ paddingRight: 4 * ts, paddingLeft: 2 * ts }}>
           <GrLadder
             grDb={running ? grDb : 0}
             maxDb={pollGr === 'gate' ? 70 : 30}
@@ -536,7 +545,7 @@ function FxStage({
             // head included, so the ladder stands exactly as tall as the display
             // beside it — it used to run past the panel to within a few points
             // of the bezel (grading 2026-10-16: "top cut off").
-            height={Math.max(60, Math.min(gh - 26, FX_FLOW_PANEL_H - 20))}
+            height={Math.max(60, Math.min(gh - 26, (pollGr === 'comp' ? FX_COMP_FLOW_H : FX_FLOW_PANEL_H) - 20))}
             scale={ts}
           />
         </View>

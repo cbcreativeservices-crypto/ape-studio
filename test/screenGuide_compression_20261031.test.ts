@@ -123,8 +123,9 @@ describe('2. every step fits its no-scroll budget', () => {
 describe('3. each guide quotes its screen’s real names', () => {
   const NAMES: Record<string, string[]> = {
     explore: [
-      // the display (fxAnim FlowScene + DynamicsFlow) and the GR ladder
-      'IN ▸', '▸ OUT', 'COMP', 'GR',
+      // the display (fxAnim FlowScene + CompFlow) and the GR ladder; the
+      // display parts in plain words, IN and OUT, no arrows (rulebook 33).
+      'IN', 'OUT', 'COMP', 'GR',
       // bezel keys + the stopped GR value
       'THRESH', 'RATIO', '— dB',
       // dock keys and their choices (compConfig)
@@ -334,7 +335,11 @@ describe('6. the compressor drawing and the GR meter run the same click (D41 J4)
     const lim = CFG.slice(CFG.indexOf('const limiterConfig'), CFG.indexOf('export const LimiterLabScreen'));
     assert.match(gate, /signal: dynSignalOf\(src\),/);
     assert.match(lim, /signal: dynSignalOf\(src\),/);
-    assert.match(ANIM, /const ping = sigKind === 0 && signal\?\.kind === 'hits' && signal\.ping === true && mode !== 'gate';/);
+    // Owner review 2026-12-01: the compressor draws in CompFlow (its hits are
+    // always the ping); the gate / limiter flow has no ping at all.
+    assert.match(ANIM, /if \(model\.mode === 'compressor'\) \{\s*return \(\s*<CompFlow/);
+    assert.match(ANIM, /const ping = sigKind === 0;/);
+    assert.doesNotMatch(ANIM.slice(ANIM.indexOf('function DynamicsFlow('), ANIM.indexOf('function CompFlow(')), /\bping\b|PING_/);
     // the ping = Generator.hpp GenMode::Click at −20 dBFS, on the 48 kHz grid
     assert.match(ANIM, /const PING_MS = 5;/);
     assert.match(ANIM, /const PING_DT = 1000 \/ 48000;/);
@@ -344,10 +349,33 @@ describe('6. the compressor drawing and the GR meter run the same click (D41 J4)
     // the walk: the engine's per-sample coefficients, its detector and law, silence between pings
     assert.match(ANIM, /const aAtkP = 1 - Math\.exp\(-PING_DT \/ atk\);\s*const aRelP = 1 - Math\.exp\(-PING_DT \/ rel\);/);
     assert.match(ANIM, /env \+= \(xp > env \? aAtkP : aRelP\) \* \(xp - env\);/);
-    assert.match(ANIM, /\? \(env > thrLin \? Math\.exp\(-slope \* Math\.log\(env \/ thrLin\)\) : 1\) \* mkLin/);
-    assert.match(ANIM, /env \*= Math\.exp\(-\(uEnd - u\) \/ rel\);/);
-    assert.match(ANIM, /: ping\s*\? `5 ms CLICK · \$\{Math\.round\(60000 \/ periodMs\)\} BPM`/);
+    assert.match(ANIM, /g\.push\(\(env > thrLin \? Math\.exp\(-slope \* Math\.log\(env \/ thrLin\)\) : 1\) \* mkLin\);/);
+    assert.match(ANIM, /env \*= Math\.exp\(-\(uEnd - u\) \/ relMs\);/);
+    assert.match(ANIM, /: `5 ms CLICK · \$\{Math\.round\(60000 \/ periodMs\)\} BPM`/);
   });
+
+  /** The ZOOMED click CompFlow draws on OUT (owner review 2026-12-01): its
+   *  own functions, lifted from fxAnim and run, sample by sample. */
+  const lift = (name: string): string => {
+    const m = ANIM.match(new RegExp(`function ${name}\\([\\s\\S]*?\\n\\}\\n`));
+    assert.ok(m, `${name} not found`);
+    return m[0].replace(/\): (number|number\[\]) \{/, ') {').replace(/: number(?=[,)])/g, '').replace(/(const|let) (\w+): number\[\] =/g, '$1 $2 =');
+  };
+  const Z = new Function(
+    [
+      'const DYN_PEAK_DB = -20, PING_MS = 5, PING_DT = 1000 / 48000, PING_N = 240;',
+      'const PING_PEAK = Math.pow(10, DYN_PEAK_DB / 20);',
+      ...['dynPingAbs', 'dynPingStep', 'compClickGains'].map(lift),
+      'return { abs: dynPingAbs, gains: compClickGains };',
+    ].join('\n'),
+  )() as { abs: (u: number) => number; gains: (thr: number, ratio: number, atk: number, rel: number, mk: number, period: number) => number[] };
+  const zoomed = (thr: number, atk: number, ratio = 4, rel = 120) => {
+    const g = Z.gains(thr, ratio, atk, rel, 0, 500);
+    let dry = 0, wet = 0;
+    g.forEach((gj, j) => { const x = Z.abs(j * PDT0); dry = Math.max(dry, x); wet = Math.max(wet, x * gj); });
+    return { gr: -20 * Math.log10(Math.min(...g)), drop: 20 * Math.log10(dry / wet) };
+  };
+  const PDT0 = 1000 / FS;
 
   /** The DynamicsFlow OUT walk at a phone width: the detector's peak GR and
    *  the drawn spike's drop under the dotted outline (dB), CLICK 120. */
@@ -412,8 +440,8 @@ describe('6. the compressor drawing and the GR meter run the same click (D41 J4)
   });
   const CASES: [string, number, number][] = [['the opening settings', -40, 5], ['0.5 ms FAST', -40, 0.5], ['25 ms PUNCH', -40, 25], ['THRESH −50', -50, 5], ['THRESH −30', -30, 5]];
   for (const [label, thr, atk] of CASES) {
-    it(`${label}: the drawn detector's GR matches the meter's within 0.5 dB, and the drawn spike drops what the engine's output does`, () => {
-      const d = drawn(thr, atk, true);
+    it(`${label}: the drawn detector's GR matches the meter's within 0.5 dB, and the zoomed click on OUT drops what the engine's output does`, () => {
+      const d = zoomed(thr, atk);
       const meter = run(click(120), thr, 4, atk, 120, false).mx;
       assert.ok(Math.abs(d.gr - meter) <= 0.5, `drawn GR ${d.gr.toFixed(2)} vs meter ${meter.toFixed(2)}`);
       const e = engineDrop(thr, atk);
@@ -429,13 +457,15 @@ describe('6. the compressor drawing and the GR meter run the same click (D41 J4)
     const caught = Array.from({ length: 50 }, (_, ms) => gr[peakAt + Math.round((ms * FS) / 1000)]);
     assert.ok(Math.min(...caught) > 2.5 && Math.max(...caught) < 5.7, `poll reads ${Math.min(...caught).toFixed(1)}–${Math.max(...caught).toFixed(1)}`);
   });
-  it('what the guide says the spike does: ~1 dB at the start, squeezed at 0.5 ms FAST, untouched at 25 ms PUNCH', () => {
-    assert.ok(drawn(-40, 5, true).drop < 2, 'the opening spike drops about 1 dB');
-    assert.ok(drawn(-40, 0.5, true).drop > 8, '0.5 ms FAST squeezes it');
-    assert.equal(+drawn(-40, 25, true).drop.toFixed(1), 0, '25 ms PUNCH leaves it untouched');
-    assert.match(GUIDES.explore.tryThis[2], /so the spike passes untouched/);
-    assert.match(GUIDES.learn.tryThis[1], /0\.5 ms FAST kicks GR deeper and squeezes the drawn spike; 25 ms PUNCH leaves GR at 0\.0/);
-    assert.match(GUIDES.explore.seeing.join(' '), /The drawing is a model, but its 5 ms CLICK is the real click. At ATTACK 5 ms its spike passes almost whole \(about 1 dB lower\): GR peaks as each click ends/);
+  it('what the guide says the click does: its start passes whole at the opening, squeezed at 0.5 ms FAST, untouched at 25 ms PUNCH', () => {
+    assert.ok(zoomed(-40, 5).drop < 2, 'the opening click drops about 1 dB at its loudest');
+    assert.ok(zoomed(-40, 0.5).drop > 8, '0.5 ms FAST squeezes it');
+    assert.ok(zoomed(-40, 25).drop < 0.05, '25 ms PUNCH leaves it untouched');
+    // the start passes whole at ATTACK 5 ms: no gain change in its first 2 ms
+    assert.ok(Z.gains(-40, 4, 5, 120, 0, 500).slice(0, 96).every((g) => g === 1));
+    assert.match(GUIDES.explore.tryThis[2], /so the click passes untouched/);
+    assert.match(GUIDES.learn.tryThis[1], /0\.5 ms FAST kicks GR deeper and squeezes the drawn click; 25 ms PUNCH leaves GR at 0\.0/);
+    assert.match(GUIDES.explore.seeing.join(' '), /The drawing is a model, but its 5 ms CLICK is the real click. At ATTACK 5 ms its start passes whole; GR builds as it ends/);
     for (const gd of Object.values(GUIDES)) assert.doesNotMatch(textOf(gd), /DRUM-HIT|drawn hit still clamps|longer drawn hit/);
     assert.doesNotMatch(COMP, /its tail trails behind/);
   });

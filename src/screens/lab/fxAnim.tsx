@@ -64,6 +64,7 @@ import {
   scopeWindowMs,
 } from './chorusScope';
 import { useStageTextScale } from './rack/stageAspect';
+import { compSineGrDb } from './compSineGr';
 import { WAVE_LEVEL_STOPS } from '../../features/tools/levelColor';
 import { colors, fonts } from '../../theme/tokens';
 import { fitValue } from '../../theme/legibility';
@@ -78,6 +79,9 @@ const DIM = '#9a9ca8';
 const BG = '#0c0c0f';
 const FRAME = '#262b36';
 const ZERO = '#5a6376';
+/** The compressor's THRESHOLD line and its key: a light dashed limit, so it
+ *  never reads as the amber OUT (Compression pre-review 2026-12-01). */
+const THR_LINE = 'rgba(226,230,238,.8)';
 // The middle EFFECT divider bar + its label are GREEN (owner 2026-08-05) — the
 // bar and the effect it represents read as one green "processor" element.
 const STAGE_GREEN = colors.green; // #37e05f
@@ -350,22 +354,6 @@ function dynPingAbs(u: number): number {
   return PING_PEAK * win * Math.abs(Math.sin(2 * Math.PI * u));
 }
 
-/** The loudest engine sample of the ping train inside signal time [t0, t1)
- *  — a DAW overview's column max, on the same sample grid the walk uses. */
-function dynPingMax(t0: number, t1: number, periodMs: number): number {
-  'worklet';
-  let best = 0;
-  for (let h = Math.floor(t0 / periodMs) * periodMs; h < t1; h += periodMs) {
-    const a = t0 - h > 0 ? t0 - h : 0;
-    const b = t1 - h < PING_MS ? t1 - h : PING_MS;
-    for (let j = Math.ceil(a / PING_DT - 1e-9); j < PING_N && j * PING_DT < b - 1e-9; j++) {
-      const v = dynPingAbs(j * PING_DT);
-      if (v > best) best = v;
-    }
-  }
-  return best;
-}
-
 /** Linear amplitude (0..1 of the panel half-height) of a dBFS level. */
 function dynLin(db: number): number {
   'worklet';
@@ -373,18 +361,105 @@ function dynLin(db: number): number {
   return a > 1 ? 1 : a;
 }
 
-/* ── the GR trace (audit decision 20, 2026-11-05) ─────────────────────────
- * On the compressor's CLICK the drawn spike barely moves with RATIO or THRESH:
- * the 5 ms ping is nearly over before GR peaks. So the reduction itself hangs
- * under OUT, on OUT's own time base, like the ladder: from 0 downward. It comes
- * from the drawing's detector, not from fxGrStatus: a 50 ms poll can miss a
- * kick, and there is nothing to poll while stopped. */
-/** The strip's 0 dB line, this far above the panel's foot. */
-const GR_TRACE_TOP = 30;
-/** The strip's height at GR_TRACE_MAX_DB. */
-const GR_TRACE_H = 22;
-/** Scale: the deepest CLICK kick the fader reaches at ATTACK 5 ms is ~16 dB. */
-const GR_TRACE_MAX_DB = 20;
+/* ── THE COMPRESSOR'S DISPLAY (owner review 2026-12-01) ───────────────────
+ * Owner: "as ratio and speed are being adjusted below i see no change to the
+ * display above showing results". The old picture was an overview of 900 ms:
+ * the 5 ms CLICK was a one-pixel spike, so its height (the column's loudest
+ * sample) barely moved, and the GR trace was 22 px for 20 dB. Two honest
+ * changes, the same engine math (the detector below, sample by sample):
+ *  1. THE WAVE BOX ZOOMS IN ON ONE CLICK (CompFlow). Each half shows the same
+ *     COMP_ZOOM_MS of signal time, on one shared time base, like a scope
+ *     triggered on the click (the Chorus scope does the same, "ms / DIV").
+ *     IN is the click as it arrives, OUT the same click after the
+ *     compressor, every 48 kHz sample. So the eye sees WHERE in the click the
+ *     gain reduction starts (ATTACK), how far its back half is turned down
+ *     (RATIO, THRESH), and whether the click starts already turned down
+ *     (RELEASE carried over from the last click). Amplitude stays LINEAR: the
+ *     click sits near the top of the scale, where linear shows a dB step more
+ *     than a dB scale would (1 dB ≈ 12 % of the height at −20 dBFS).
+ *  2. THE GR GRAPH IS TALLER, ON A 0–15 dB SCALE (every number the lesson
+ *     quotes, 0 to 13 dB, fits), 3 units per dB (was 1.1), with 5 dB grid
+ *     lines, and it SCROLLS AT THE CLICK'S TEMPO with NOW at the right, over
+ *     DYN_WINDOW_MS × the tempo scale: long enough for RELEASE 500 ms to climb
+ *     back. Deeper than 15 dB it lies on the floor and says so in words. */
+/** The wave box, the gap, the GR strip: COMP_FLOW_H in all (fits the S glass). */
+const COMP_WAVE_H = 90;
+const COMP_GR_GAP = 3;
+const COMP_GR_H = 64;
+export const COMP_FLOW_H = COMP_WAVE_H + COMP_GR_GAP + COMP_GR_H;
+/** The wave box's top row (IN / OUT chips, line keys) and bottom row (the
+ *  note, the time scale): the waves swing between them, on their own line. */
+const COMP_TOP_ROW = 22;
+const COMP_BOT_ROW = 13;
+/** Signal time each half shows: the 5 ms click plus a little silence. */
+const COMP_ZOOM_MS = 5.6;
+/** The GR graph: its 0 dB line, its height and the dB at its floor. */
+const COMP_GR_Y0 = 6;
+const COMP_GR_PLOT_H = 45;
+const COMP_GR_MAX_DB = 15;
+/** One time division on the GR graph. */
+const COMP_GR_DIV_MS = 100;
+/** The zoom's ms per division (its faint grid). */
+const COMP_ZOOM_DIV_MS = 1;
+
+/** The ping's SIGNED sample, u ms after the hit starts (dynPingAbs is |x|). */
+function dynPingSigned(u: number): number {
+  'worklet';
+  if (u < 0 || u >= PING_MS) return 0;
+  const win = 0.5 * (1 - Math.cos((2 * Math.PI * u) / PING_MS));
+  return PING_PEAK * win * Math.sin(2 * Math.PI * u);
+}
+
+/** The drawing's NOISE model through the engine's detector and law, once
+ *  settled: [the deepest GR (the readout on PINK NOISE), the mean GR (the
+ *  zoomed noise on OUT)]. */
+function dynNoiseGrDb(thrDb: number, ratio: number, atkMs: number, relMs: number): number[] {
+  const dt = 0.5;
+  const aA = 1 - Math.exp(-dt / Math.max(atkMs, 0.1));
+  const aR = 1 - Math.exp(-dt / Math.max(relMs, 1));
+  let env = 0;
+  let top = 0;
+  let sum = 0;
+  let n = 0;
+  for (let t = 0; t < 3000; t += dt) {
+    const x = Math.pow(10, dynLevelDb(t, 2, 500) / 20);
+    env += (x > env ? aA : aR) * (x - env);
+    if (t >= 1500) {
+      if (env > top) top = env;
+      sum += dynGrDb(env, thrDb, ratio);
+      n++;
+    }
+  }
+  return [dynGrDb(top, thrDb, ratio), sum / n];
+}
+
+/** PINK NOISE, zoomed: a fixed ODD sum of partials, so each half is centered
+ *  on its line (rule 37), from 360 Hz (two cycles in a half: nothing slow
+ *  drags it off the line) to 4.8 kHz, each falling 3 dB per octave (pink).
+ *  [radians per ms, amplitude]; seeded, so it never jumps between renders. */
+const COMP_NOISE_PARTS: number[][] = (() => {
+  const parts: number[][] = [];
+  let seed = 0x2545f491;
+  for (let k = 3; k <= 40; k++) {
+    seed = (seed * 1103515245 + 12345) & 0x7fffffff;
+    const s = seed / 0x7fffffff;
+    parts.push([2 * Math.PI * k * 0.12, ((s < 0.5 ? -1 : 1) * (0.4 + s)) / Math.sqrt(k)]);
+  }
+  return parts;
+})();
+/** The zoomed noise, u ms from the middle of a half, before scaling. */
+function compNoiseRaw(u: number): number {
+  let v = 0;
+  for (const [wk, ak] of COMP_NOISE_PARTS) v += ak * Math.sin(wk * u);
+  return v;
+}
+/** The scale that puts the noise's loudest sample within ±halfMs at the
+ *  lab's −20 dBFS (its "loudest moments near −20 dBFS"). */
+function compNoiseScale(halfMs: number): number {
+  let pk = 1e-9;
+  for (let i = 0; i <= 600; i++) pk = Math.max(pk, Math.abs(compNoiseRaw(-halfMs + (2 * halfMs * i) / 600)));
+  return PING_PEAK / pk;
+}
 
 /** The engine's detector across [u, u + span) ms after a hit of the click
  *  train: [the level it ends on, the highest it reached]. Inside a ping, every
@@ -431,6 +506,31 @@ function dynPingGrPeakDb(thrDb: number, ratio: number, atkMs: number, relMs: num
   let r = [0, 0];
   for (let i = 0; i < hits; i++) r = dynPingStep(r[0], 0, periodMs, periodMs, aAtk, aRel, relMs);
   return dynGrDb(r[1], thrDb, ratio);
+}
+
+/** THE CLICK THROUGH THE COMPRESSOR, the engine's walk sample by sample
+ *  (Effects.hpp DynamicsEffect, as dynPingStep): the gain on each of the
+ *  ping's PING_N samples, makeup included, once the click train has settled.
+ *  The detector starts each click where the last one's RELEASE left it. */
+function compClickGains(thrDb: number, ratio: number, atkMs: number, relMs: number, makeupDb: number, periodMs: number): number[] {
+  'worklet';
+  const atk = atkMs > 0.1 ? atkMs : 0.1;
+  const rel = relMs > 1 ? relMs : 1;
+  const aAtkP = 1 - Math.exp(-PING_DT / atk);
+  const aRelP = 1 - Math.exp(-PING_DT / rel);
+  const hits = Math.ceil((5 * rel) / periodMs) + 2;
+  let env = 0;
+  for (let i = 0; i < hits; i++) env = dynPingStep(env, 0, periodMs, periodMs, aAtkP, aRelP, rel)[0];
+  const thrLin = Math.pow(10, thrDb / 20);
+  const slope = 1 - 1 / (ratio > 1 ? ratio : 1);
+  const mkLin = Math.pow(10, makeupDb / 20);
+  const g: number[] = [];
+  for (let j = 0; j < PING_N; j++) {
+    const xp = dynPingAbs(j * PING_DT);
+    env += (xp > env ? aAtkP : aRelP) * (xp - env);
+    g.push((env > thrLin ? Math.exp(-slope * Math.log(env / thrLin)) : 1) * mkLin);
+  }
+  return g;
 }
 
 /** Mirror of fxViz TransferCurveGraph's outAt — keep in lockstep (the transfer
@@ -947,6 +1047,17 @@ function GlassText({
     >
       {text}
     </Text>
+  );
+}
+
+/** A short sample of a dashed / dotted line for a key on the drawing: two
+ *  dashes of `dash` glass units with `gap` between, × ts like every label. */
+function LineSample({ ts, color, dash, gap }: { ts: number; color: string; dash: number; gap: number }) {
+  return (
+    <View style={[flowStyles.keyDash, { gap: gap * ts }]}>
+      <View style={{ width: dash * ts, height: 1.2 * ts, backgroundColor: color }} />
+      <View style={{ width: dash * ts, height: 1.2 * ts, backgroundColor: color }} />
+    </View>
   );
 }
 
@@ -2139,8 +2250,9 @@ function DynamicsFlow({
    *  of the click you hear and the glass holds as many of them; 1 at the lab's
    *  own tempo (the old picture). Every shape stays at its true duration. */
   const winScale = signal?.kind === 'hits' ? (signal.windowScale ?? 1) : 1;
-  /** Hits drawn as the REAL 5 ms click (the compressor), not the drum model. */
-  const ping = sigKind === 0 && signal?.kind === 'hits' && signal.ping === true && mode !== 'gate';
+  // The compressor (the REAL 5 ms click, `signal.ping`) draws in CompFlow
+  // since the owner review 2026-12-01; this flow is the gate's and the
+  // limiter's, whose CLICK is the DRUM-HIT MODEL.
 
   /** Shared time base: the OUT half defines ms-per-pixel and the IN half
    *  uses the same, so one hit is the SAME WIDTH on both sides of the stage —
@@ -2157,7 +2269,6 @@ function DynamicsFlow({
    *  scale (levelColor: "the colour tracks true level regardless of vertical
    *  zoom"), so a −20 dBFS hit reads in the quiet colours it really is. */
   const fsHalf = A * Math.pow(10, -DYN_TOP_DB / 20);
-  const ts = useStageTextScale();
 
   const inPath = useDerivedValue(() => {
     const g = grid.value;
@@ -2169,11 +2280,6 @@ function DynamicsFlow({
     const amps: number[] = [];
     for (let c = 0; c < cols; c++) {
       // min/max per column: the loudest moment inside the column's time span.
-      if (ping) {
-        const pk = dynPingMax(now - (inX0 + (c + 1) * cw - stageX) * msPerPx, now - (inX0 + c * cw - stageX) * msPerPx, periodMs);
-        amps.push(dynLin(20 * Math.log10(pk + 1e-12)));
-        continue;
-      }
       let best = -200;
       for (let s = 0; s < DYN_SUB; s++) {
         const x = inX0 + c * cw + ((s + 0.5) * cw) / DYN_SUB;
@@ -2190,7 +2296,7 @@ function DynamicsFlow({
     for (let c = cols - 1; c >= 0; c--) p.lineTo(inX0 + (c + 0.5) * cw, mid + A * amps[c]);
     p.close();
     return p;
-  }, [clock, inX0, inX1, stageX, msPerPx, mid, A, sigKind, grid, ping]);
+  }, [clock, inX0, inX1, stageX, msPerPx, mid, A, sigKind, grid]);
 
   const outPath = useDerivedValue(() => {
     const g = grid.value;
@@ -2253,49 +2359,9 @@ function DynamicsFlow({
     let env = 0;
     let gG = floorG;
     let holdLeft = 0;
-    // The REAL click (ping): the engine's per-sample coefficients.
-    const aAtkP = 1 - Math.exp(-PING_DT / atk);
-    const aRelP = 1 - Math.exp(-PING_DT / rel);
     for (let k = 0; k < total; k++) {
       const coarse = k < pre;
       const dt = coarse ? dtc : dts;
-      if (ping) {
-        // Walk this step's signal time [tb, tb + dt): inside a ping, every
-        // 48 kHz sample (the engine's detector and law, sample for sample);
-        // between pings, true silence — the detector releases toward 0, which
-        // over n samples is exactly env·e^(−n·T/RELEASE).
-        const c = coarse ? -1 : cols - 1 - Math.floor((k - pre) / DYN_SUB);
-        let u = tb;
-        let rem = dt;
-        while (rem > 1e-9) {
-          if (u >= periodMs) u -= periodMs;
-          if (u < PING_MS) {
-            const uEnd = u + rem < PING_MS ? u + rem : PING_MS;
-            for (let j = Math.ceil(u / PING_DT - 1e-9); j < PING_N && j * PING_DT < uEnd - 1e-9; j++) {
-              const xp = dynPingAbs(j * PING_DT);
-              env += (xp > env ? aAtkP : aRelP) * (xp - env);
-              if (c >= 0) {
-                const gp =
-                  mode === 'compressor'
-                    ? (env > thrLin ? Math.exp(-slope * Math.log(env / thrLin)) : 1) * mkLin
-                    : env > ceilLin ? ceilLin / env : 1;
-                if (xp * gp > peaks[c]) peaks[c] = xp * gp;
-              }
-            }
-            rem -= uEnd - u;
-            u = uEnd;
-          } else {
-            const uEnd = u + rem < periodMs ? u + rem : periodMs;
-            env *= Math.exp(-(uEnd - u) / rel);
-            rem -= uEnd - u;
-            u = uEnd;
-          }
-        }
-        t += dt;
-        tb += dt;
-        if (tb >= periodMs) tb -= periodMs;
-        continue;
-      }
       const x =
         sigKind === 1 ? peakLin : sigKind === 2 ? Math.pow(10, dynLevelDb(t, 2, periodMs) / 20) : xd > floorLin ? xd : floorLin;
       const aAtk = coarse ? aAtkC : aAtkF;
@@ -2346,7 +2412,7 @@ function DynamicsFlow({
     for (let c = cols - 1; c >= 0; c--) p.lineTo(outX0 + (c + 0.5) * cw, mid + A * peaks[c]);
     p.close();
     return p;
-  }, [clock, thrG, ratG, rngG, ceilG, mkG, atkG, relG, holdG, outX0, outX1, stageX, msPerPx, mid, A, mode, sigKind, grid, ping]);
+  }, [clock, thrG, ratG, rngG, ceilG, mkG, atkG, relG, holdG, outX0, outX1, stageX, msPerPx, mid, A, mode, sigKind, grid]);
 
   // The UNPROCESSED signal's outline behind OUT (cognitive review 2026-10-16:
   // with nothing to compare against, a squeezed hit or a gated tail did not
@@ -2360,11 +2426,6 @@ function DynamicsFlow({
     const cw = (outX1 - outX0) / cols;
     const amps: number[] = [];
     for (let c = 0; c < cols; c++) {
-      if (ping) {
-        const pk = dynPingMax(now - (outX0 + (c + 1) * cw - stageX) * msPerPx, now - (outX0 + c * cw - stageX) * msPerPx, periodMs);
-        amps.push(dynLin(20 * Math.log10(pk + 1e-12)));
-        continue;
-      }
       let best = -200;
       for (let s = 0; s < DYN_SUB; s++) {
         const x = outX0 + c * cw + ((s + 0.5) * cw) / DYN_SUB;
@@ -2381,7 +2442,7 @@ function DynamicsFlow({
     for (let c = cols - 1; c >= 0; c--) p.lineTo(outX0 + (c + 0.5) * cw, mid + A * amps[c]);
     p.close();
     return p;
-  }, [clock, outX0, outX1, stageX, msPerPx, mid, A, sigKind, grid, ping]);
+  }, [clock, outX0, outX1, stageX, msPerPx, mid, A, sigKind, grid]);
 
   // Dashed limit guides at their LINEAR height: threshold over the IN side
   // (comp/gate), ceiling over the OUT side (limiter) — dashed = a limit.
@@ -2398,52 +2459,6 @@ function DynamicsFlow({
     return p;
   }, [thrG, ceilG, mode, inX0, inX1, outX0, outX1, mid, A]);
 
-  // The GR trace: same columns and time base as OUT, one detector step a column.
-  const grPath = useDerivedValue(() => {
-    const p = Skia.Path.Make();
-    if (!ping) return p;
-    const g = grid.value;
-    const periodMs = g[0];
-    const now = hitNowMs(clock.value, g);
-    const cols = Math.max(2, Math.floor(outX1 - outX0));
-    const cw = (outX1 - outX0) / cols;
-    const dt = cw * msPerPx;
-    const atk = Math.max(atkG.value, 0.1);
-    const rel = Math.max(relG.value, 1);
-    const ratV = Math.max(ratG.value, 1);
-    const thr = thrG.value;
-    const aAtk = 1 - Math.exp(-PING_DT / atk);
-    const aRel = 1 - Math.exp(-PING_DT / rel);
-    const tOld = now - (outX1 - stageX) * msPerPx;
-    const pre = Math.ceil(Math.min(2500, Math.max(periodMs, 5 * rel)) / dt);
-    let u = tOld - pre * dt;
-    u -= Math.floor(u / periodMs) * periodMs;
-    let env = 0;
-    const y0 = h - GR_TRACE_TOP;
-    const pxPerDb = GR_TRACE_H / GR_TRACE_MAX_DB;
-    const depth: number[] = [];
-    for (let c = 0; c < cols; c++) depth.push(0);
-    for (let k = 0; k < pre + cols; k++) {
-      const r = dynPingStep(env, u, dt, periodMs, aAtk, aRel, rel);
-      env = r[0];
-      u += dt;
-      if (u >= periodMs) u -= periodMs;
-      if (k >= pre) depth[cols - 1 - (k - pre)] = dynGrDb(r[1], thr, ratV);
-    }
-    p.moveTo(outX0, y0);
-    for (let c = 0; c < cols; c++) {
-      const db = depth[c] > GR_TRACE_MAX_DB ? GR_TRACE_MAX_DB : depth[c];
-      p.lineTo(outX0 + (c + 0.5) * cw, y0 + db * pxPerDb);
-    }
-    p.lineTo(outX1, y0);
-    p.close();
-    return p;
-  }, [clock, thrG, ratG, atkG, relG, ping, outX0, outX1, stageX, msPerPx, h, grid]);
-  const grPeakDb = useMemo(
-    () => (ping ? dynPingGrPeakDb(thresholdDb, ratio, Math.max(attackMs, 0.1), Math.max(releaseMs, 1), periodMs) : 0),
-    [ping, thresholdDb, ratio, attackMs, releaseMs, periodMs],
-  );
-
   // What the IN half is: the source as the hero models it (RN text, ≥ 9 pt).
   // A steady source holds the GR still, so ATK/REL and RLS cannot show on it:
   // the compressor and limiter notes say TRY CLICK, as Delay and Reverb do.
@@ -2453,7 +2468,7 @@ function DynamicsFlow({
     // ⚠️ "DRUM-HIT MODEL" (gate, limiter): the lab's CLICK is a 5 ms ping
     // (Generator.hpp), so those drawings borrow only its TEMPO — the decaying
     // hit is a model, and the glass says so (audio-expert review 2026-10-16).
-    // The compressor draws the ping itself (D41 J4) and names it.
+    // The compressor draws the ping itself (D41 J4, CompFlow) and names it.
     sigKind === 1
       ? mode === 'gate'
         ? 'STEADY TONE · −20 dBFS'
@@ -2462,9 +2477,7 @@ function DynamicsFlow({
         ? mode === 'gate'
           ? 'NOISE · PEAKS ≈ −20 dBFS'
           : 'NOISE · TRY CLICK'
-        : ping
-          ? `5 ms CLICK · ${Math.round(60000 / periodMs)} BPM`
-          : `DRUM-HIT MODEL · ${Math.round(60000 / periodMs)} BPM`;
+        : `DRUM-HIT MODEL · ${Math.round(60000 / periodMs)} BPM`;
 
   return (
     <FlowScene
@@ -2475,16 +2488,8 @@ function DynamicsFlow({
       note={note}
       noteColor={DIM}
       overlay={
-        ping || winScale !== 1 ? (
+        winScale !== 1 ? (
           <>
-            {ping ? (
-              <Text
-                {...fitValue(10 * ts)}
-                style={[flowStyles.tag, { fontSize: 10 * ts, letterSpacing: 0.5 * ts, left: (stageX + 14) * ts, top: (h - GR_TRACE_TOP - 13) * ts, width: 96 * ts, color: AMBER }]}
-              >
-                {`GR PEAK ${grPeakDb.toFixed(1)} dB`}
-              </Text>
-            ) : null}
             {/* The real time OUT spans, once the tempo has moved it off the
                 opening 900 ms (owner 2026-11-25: an honest time axis; the
                 strip has no ruler, so it says its span in words). */}
@@ -2505,10 +2510,413 @@ function DynamicsFlow({
         <WaveMidiGradient h={h} y0={mid - fsHalf} y1={mid + fsHalf} />
       </Path>
       <FlowGlow path={outPath} width={1.4} gradH={h} gradY={[mid - fsHalf, mid + fsHalf]} />
-      {ping ? <SkLine p1={{ x: outX0, y: h - GR_TRACE_TOP }} p2={{ x: outX1, y: h - GR_TRACE_TOP }} color={AMBER} strokeWidth={1} opacity={0.4} /> : null}
-      {ping ? <Path path={grPath} color={AMBER} opacity={0.45} /> : null}
-      {ping ? <Path path={grPath} color={AMBER} style="stroke" strokeWidth={1.2} strokeJoin="round" /> : null}
     </FlowScene>
+  );
+}
+
+// ───────────────────────────────────────────────────── compressor flow ──
+// THE COMPRESSOR'S DISPLAY (owner review 2026-12-01; see the note above
+// COMP_WAVE_H). On top, the house look (rule 36): a gray click goes IN,
+// through the green COMP stage, and comes OUT amber, on one center line, the
+// dashed THRESH line and the dotted NO COMPRESSION outline named in the top
+// row (rule 39). It is ZOOMED IN on one click: each half shows the same
+// COMP_ZOOM_MS on one time base (a faint division every millisecond), so
+// ATTACK, RATIO, THRESH and MAKEUP change the click's shape where the eye can
+// see it. Under it, the GR graph, scrolling at the click's tempo with NOW at
+// the right, on its own 0–15 dB scale: RELEASE shows as the climb back to 0 dB.
+// Every number is the engine's (the detector and law above, sample by sample);
+// the walk's spots register by name (rule 41).
+function CompFlow({
+  w,
+  active,
+  label,
+  thresholdDb,
+  ratio,
+  makeupDb,
+  attackMs,
+  releaseMs,
+  grDb,
+  signal,
+  clickAnchor,
+}: {
+  w: number;
+  active: boolean;
+  label: string;
+  thresholdDb: number;
+  ratio: number;
+  makeupDb: number;
+  attackMs: number;
+  releaseMs: number;
+  grDb: number;
+  signal?: DynSignal;
+  clickAnchor?: ClickAnchor;
+}) {
+  const ts = useStageTextScale();
+  const hw = COMP_WAVE_H;
+  const stageX = w * STAGE_FRAC;
+  // ONE clock in real seconds (as DynamicsFlow): the GR graph scrolls at the
+  // true speed of the signal, its kicks at the click's real tempo.
+  const clock = usePhaseClock(active, 1);
+  const thrG = useGlide(thresholdDb);
+  const ratG = useGlide(ratio);
+  const mkG = useGlide(makeupDb);
+  const atkG = useGlide(attackMs);
+  const relG = useGlide(releaseMs);
+  const grG = useGlide(grDb, 140); // LIVE measured GR → stage glow
+  const glow = useDerivedValue(() => Math.min(grG.value / 12, 1), [grG]);
+  const sigKind = signal?.kind === 'steady' ? 1 : signal?.kind === 'noise' ? 2 : 0;
+  const periodMs = signal?.kind === 'hits' ? Math.max(100, signal.periodMs) : 500;
+  const grid = useHitGrid(clock, periodMs, signal?.kind === 'hits' ? clickAnchor : undefined);
+  /** The GR graph keeps step with the CLICK's tempo (owner 2026-11-25). */
+  const winScale = signal?.kind === 'hits' ? (signal.windowScale ?? 1) : 1;
+  /** The compressor's hits are the REAL 5 ms click (D41 J4): `signal.ping`. */
+  const ping = sigKind === 0;
+
+  // The halves of the wave box and the zoom's ONE time base: the IN half shows
+  // COMP_ZOOM_MS, the OUT half the same ms per unit, each centered on the click.
+  const inX0 = 6;
+  const inX1 = stageX - 16;
+  const outX0 = stageX + 10;
+  const outX1 = w - 6;
+  const zoomMsPerPx = COMP_ZOOM_MS / Math.max(1, inX1 - inX0);
+  const inMid = (inX0 + inX1) / 2;
+  const outMid = (outX0 + outX1) / 2;
+  /** The waves' own line, between the top row and the bottom row. */
+  const mid = (COMP_TOP_ROW + hw - COMP_BOT_ROW) / 2;
+  /** Their half-height = DYN_TOP_DB (−14 dBFS: the −20 dBFS source plus the
+   *  +6 dB MAKEUP), LINEAR, so nothing is drawn clipped that the audio is not. */
+  const A = (hw - COMP_TOP_ROW - COMP_BOT_ROW) / 2;
+  const topLin = Math.pow(10, DYN_TOP_DB / 20);
+
+  /** The steady GR the SINE settles at (the engine's detector on the real
+   *  sine, compSineGr.ts) and the NOISE's [deepest, mean] (its model). */
+  const steadyGrDb = useMemo(
+    () => (sigKind === 1 ? compSineGrDb(thresholdDb, ratio, attackMs, releaseMs) : 0),
+    [sigKind, thresholdDb, ratio, attackMs, releaseMs],
+  );
+  const noiseGr = useMemo(
+    () => (sigKind === 2 ? dynNoiseGrDb(thresholdDb, ratio, attackMs, releaseMs) : [0, 0]),
+    [sigKind, thresholdDb, ratio, attackMs, releaseMs],
+  );
+  /** The GR a steady source holds, glided like every setting. */
+  const holdGrG = useGlide(sigKind === 1 ? steadyGrDb : noiseGr[1]);
+
+  // ── the zoomed waves ──
+  /** One half's samples: x, the untouched signal (linear) and, on the CLICK,
+   *  which of the engine's ping samples it is (−1 in the silence around it). */
+  const halves = useMemo(() => {
+    const noiseScale = sigKind === 2 ? compNoiseScale(((outX1 - outX0) / 2) * zoomMsPerPx) : 1;
+    const half = (x0: number, x1: number, xc: number) => {
+      const xs: number[] = [];
+      const ys: number[] = [];
+      const js: number[] = [];
+      if (sigKind === 0) {
+        // The ping's 240 samples, centered on xc; flat silence either side.
+        const xAt = (u: number) => xc + (u - PING_MS / 2) / zoomMsPerPx;
+        xs.push(x0);
+        ys.push(0);
+        js.push(-1);
+        for (let j = 0; j < PING_N; j++) {
+          xs.push(xAt(j * PING_DT));
+          ys.push(dynPingSigned(j * PING_DT));
+          js.push(j);
+        }
+        xs.push(xAt(PING_MS), x1);
+        ys.push(0, 0);
+        js.push(-1, -1);
+      } else {
+        const n = Math.max(2, Math.ceil((x1 - x0) * 3));
+        for (let i = 0; i <= n; i++) {
+          const x = x0 + ((x1 - x0) * i) / n;
+          const u = (x - xc) * zoomMsPerPx;
+          xs.push(x);
+          // SINE 440 Hz through a zero crossing at the middle (odd: centered);
+          // the NOISE's fixed odd sum, its loudest sample at −20 dBFS.
+          ys.push(sigKind === 1 ? PING_PEAK * Math.sin(2 * Math.PI * 0.44 * u) : noiseScale * compNoiseRaw(u));
+          js.push(-1);
+        }
+      }
+      return { xs, ys, js };
+    };
+    return { inH: half(inX0, inX1, inMid), outH: half(outX0, outX1, outMid) };
+  }, [sigKind, inX0, inX1, outX0, outX1, inMid, outMid, zoomMsPerPx]);
+
+  /** IN: the source as it arrives (gray). */
+  const inPath = useMemo(() => {
+    const p = Skia.Path.Make();
+    const { xs, ys } = halves.inH;
+    for (let i = 0; i < xs.length; i++) {
+      const y = mid - (A * ys[i]) / topLin;
+      if (i === 0) p.moveTo(xs[i], y);
+      else p.lineTo(xs[i], y);
+    }
+    return p;
+  }, [halves, mid, A, topLin]);
+
+  /** The dotted NO COMPRESSION outline on OUT: the click's (or the tone's)
+   *  untouched envelope; the noise's untouched wave itself. */
+  const dryOutPath = useMemo(() => {
+    const p = Skia.Path.Make();
+    const { xs, ys } = halves.outH;
+    if (sigKind === 2) {
+      for (let i = 0; i < xs.length; i++) {
+        const y = mid - (A * ys[i]) / topLin;
+        if (i === 0) p.moveTo(xs[i], y);
+        else p.lineTo(xs[i], y);
+      }
+      return p;
+    }
+    for (const sgn of [1, -1]) {
+      const env = (x: number) => {
+        if (sigKind === 1) return PING_PEAK;
+        const u = (x - outMid) * zoomMsPerPx + PING_MS / 2;
+        return u <= 0 || u >= PING_MS ? 0 : PING_PEAK * 0.5 * (1 - Math.cos((2 * Math.PI * u) / PING_MS));
+      };
+      const n = Math.ceil((outX1 - outX0) * 2);
+      for (let i = 0; i <= n; i++) {
+        const x = outX0 + ((outX1 - outX0) * i) / n;
+        const y = mid - (sgn * A * env(x)) / topLin;
+        if (i === 0) p.moveTo(x, y);
+        else p.lineTo(x, y);
+      }
+    }
+    return p;
+  }, [halves, sigKind, mid, A, topLin, outX0, outX1, outMid, zoomMsPerPx]);
+
+  /** OUT: the same signal after the compressor, every sample times the
+   *  engine's gain at that sample (the CLICK), or times the steady GR the
+   *  detector settles at (SINE, NOISE), plus MAKEUP. */
+  const outPath = useDerivedValue(() => {
+    const p = Skia.Path.Make();
+    const { xs, ys, js } = halves.outH;
+    const gains = sigKind === 0 ? compClickGains(thrG.value, ratG.value, atkG.value, relG.value, mkG.value, periodMs) : null;
+    const steady = Math.pow(10, (mkG.value - holdGrG.value) / 20);
+    for (let i = 0; i < xs.length; i++) {
+      const g = gains ? (js[i] >= 0 ? gains[js[i]] : 1) : steady;
+      const y = mid - (A * ys[i] * g) / topLin;
+      if (i === 0) p.moveTo(xs[i], y);
+      else p.lineTo(xs[i], y);
+    }
+    return p;
+  }, [halves, sigKind, thrG, ratG, atkG, relG, mkG, holdGrG, periodMs, mid, A, topLin]);
+
+  /** The dashed THRESH line on IN, at its LINEAR height (as the wave). */
+  const guidePath = useDerivedValue(() => {
+    const p = Skia.Path.Make();
+    const yOff = A * dynLin(thrG.value);
+    p.moveTo(inX0, mid - yOff);
+    p.lineTo(inX1, mid - yOff);
+    p.moveTo(inX0, mid + yOff);
+    p.lineTo(inX1, mid + yOff);
+    return p;
+  }, [thrG, inX0, inX1, mid, A]);
+
+  /** The zoom's faint divisions: one per COMP_ZOOM_DIV_MS, from each half's middle. */
+  const zoomGrid = useMemo(() => {
+    const p = Skia.Path.Make();
+    const step = COMP_ZOOM_DIV_MS / zoomMsPerPx;
+    for (const [x0, x1, xc] of [[inX0, inX1, inMid], [outX0, outX1, outMid]]) {
+      for (let k = -8; k <= 8; k++) {
+        const x = xc + k * step;
+        if (x < x0 || x > x1) continue;
+        p.moveTo(x, COMP_TOP_ROW);
+        p.lineTo(x, hw - COMP_BOT_ROW);
+      }
+    }
+    return p;
+  }, [zoomMsPerPx, inX0, inX1, inMid, outX0, outX1, outMid, hw]);
+
+  // ── the GR graph: under OUT, NOW at the right, at the click's tempo ──
+  const gx0 = outX0;
+  const gx1 = outX1;
+  const grWinMs = DYN_WINDOW_MS * winScale;
+  const grMsPerPx = grWinMs / Math.max(1, gx1 - gx0);
+  const pxPerDb = COMP_GR_PLOT_H / COMP_GR_MAX_DB;
+  const grPath = useDerivedValue(() => {
+    const p = Skia.Path.Make();
+    const g = grid.value;
+    const periodMs = g[0];
+    const now = hitNowMs(clock.value, g);
+    const cols = Math.max(2, Math.floor(gx1 - gx0));
+    const cw = (gx1 - gx0) / cols;
+    const dt = cw * grMsPerPx;
+    const atk = Math.max(atkG.value, 0.1);
+    const rel = Math.max(relG.value, 1);
+    const ratV = Math.max(ratG.value, 1);
+    const thr = thrG.value;
+    // The OLDEST time on the graph is its left edge; the detector is causal,
+    // so it walks forward from before it (pre-roll) to NOW, one column a step.
+    const tOld = now - (gx1 - gx0) * grMsPerPx;
+    let env = 0;
+    const depth: number[] = [];
+    for (let c = 0; c < cols; c++) depth.push(0);
+    if (ping) {
+      const aAtk = 1 - Math.exp(-PING_DT / atk);
+      const aRel = 1 - Math.exp(-PING_DT / rel);
+      const pre = Math.ceil(Math.min(2500, Math.max(periodMs, 5 * rel)) / dt);
+      let u = tOld - pre * dt;
+      u -= Math.floor(u / periodMs) * periodMs;
+      for (let k = 0; k < pre + cols; k++) {
+        const r = dynPingStep(env, u, dt, periodMs, aAtk, aRel, rel);
+        env = r[0];
+        u += dt;
+        if (u >= periodMs) u -= periodMs;
+        if (k >= pre) depth[k - pre] = dynGrDb(r[1], thr, ratV);
+      }
+    } else if (sigKind === 1) {
+      // A SINE holds one GR: the engine's, on the real sine (steadyGrDb).
+      for (let c = 0; c < cols; c++) depth[c] = holdGrG.value;
+    } else {
+      // NOISE: the drawing's own noise level through the detector and law.
+      const ds = dt / DYN_SUB;
+      const aAtk = 1 - Math.exp(-ds / atk);
+      const aRel = 1 - Math.exp(-ds / rel);
+      const pre = Math.ceil(Math.min(2500, Math.max(200, 5 * rel, 5 * atk)) / dt);
+      let t = tOld - pre * dt;
+      for (let k = 0; k < pre + cols; k++) {
+        let top = 0;
+        for (let s = 0; s < DYN_SUB; s++) {
+          const x = Math.pow(10, dynLevelDb(t, 2, periodMs) / 20);
+          env += (x > env ? aAtk : aRel) * (x - env);
+          if (env > top) top = env;
+          t += ds;
+        }
+        if (k >= pre) depth[k - pre] = dynGrDb(top, thr, ratV);
+      }
+    }
+    p.moveTo(gx0, COMP_GR_Y0);
+    for (let c = 0; c < cols; c++) {
+      const db = depth[c] > COMP_GR_MAX_DB ? COMP_GR_MAX_DB : depth[c];
+      p.lineTo(gx0 + (c + 0.5) * cw, COMP_GR_Y0 + db * pxPerDb);
+    }
+    p.lineTo(gx1, COMP_GR_Y0);
+    p.close();
+    return p;
+  }, [clock, thrG, ratG, atkG, relG, holdGrG, ping, sigKind, gx0, gx1, grMsPerPx, pxPerDb, grid]);
+  /** The GR graph's grid: 5 dB lines, and a division every COMP_GR_DIV_MS back from NOW. */
+  const grGrid = useMemo(() => {
+    const p = Skia.Path.Make();
+    for (const db of [5, 10, 15]) {
+      p.moveTo(gx0, COMP_GR_Y0 + db * pxPerDb);
+      p.lineTo(gx1, COMP_GR_Y0 + db * pxPerDb);
+    }
+    for (let x = gx1; x >= gx0 - 0.5; x -= COMP_GR_DIV_MS / grMsPerPx) {
+      p.moveTo(x, COMP_GR_Y0);
+      p.lineTo(x, COMP_GR_Y0 + COMP_GR_PLOT_H);
+    }
+    return p;
+  }, [gx0, gx1, pxPerDb, grMsPerPx]);
+  /** The GR graph's readout: the CLICK's settled kick, the SINE's steady GR,
+   *  the NOISE's deepest. */
+  const grPeakDb = useMemo(
+    () =>
+      ping
+        ? dynPingGrPeakDb(thresholdDb, ratio, Math.max(attackMs, 0.1), Math.max(releaseMs, 1), periodMs)
+        : sigKind === 1
+          ? steadyGrDb
+          : noiseGr[0],
+    [ping, sigKind, steadyGrDb, noiseGr, thresholdDb, ratio, attackMs, releaseMs, periodMs],
+  );
+  const grReadout = sigKind === 1 ? `GR ${steadyGrDb.toFixed(1)} dB` : `GR PEAK ${grPeakDb.toFixed(1)} dB`;
+  /** The graph's left end, in words (it stretches with the tempo). */
+  const grSpan = `${(grWinMs / 1000).toFixed(1)} s AGO`;
+
+  // The walk lights the compressor's parts by name (spots.ts dotted ids), so
+  // the spots stay right at every size (rule 41).
+  const waveRef = useRef<View>(null);
+  const inRef = useRef<View>(null);
+  const outRef = useRef<View>(null);
+  const grRef = useRef<View>(null);
+  useGuideRegion('comp.wave', waveRef);
+  useGuideRegion('comp.in', inRef);
+  useGuideRegion('comp.out', outRef);
+  useGuideRegion('comp.gr', grRef);
+  /** The threshold line's key, on the IN side of the top row: the bezel's and
+   *  the slider's own name and number (THRESHOLD itself does not fit at 375). */
+  const thrText = `THRESH ${Math.round(thresholdDb)} dB`;
+  // What the IN half is (RN text, ≥ 9 pt). A steady source holds the GR
+  // still, so SPEED cannot show on it: TRY CLICK, as Delay and Reverb do.
+  const note = sigKind === 1 ? 'TONE · TRY CLICK' : sigKind === 2 ? 'NOISE · TRY CLICK' : `5 ms CLICK · ${Math.round(60000 / periodMs)} BPM`;
+
+  // The gutter under IN carries the GR graph's words (glass units).
+  const gut = gx0 - 6;
+  const lbl = (left: number, top: number, width: number, align: 'left' | 'right' | 'center') => ({
+    left: left * ts, top: top * ts, width: width * ts, textAlign: align, fontSize: 9 * ts,
+  });
+  const grFloorY = COMP_GR_Y0 + COMP_GR_PLOT_H;
+  return (
+    <View>
+      <View ref={waveRef} collapsable={false}>
+        <FlowScene
+          w={w}
+          h={hw}
+          label={label}
+          glow={glow}
+          zeroY={mid}
+          overlay={
+            <>
+              {/* Every line on the wave box is named on it (rule 39), in the
+                  top row beside the IN and OUT chips, on dark chips. */}
+              <View style={[flowStyles.keyRow, flowStyles.noteChip, { left: 44 * ts, top: 7 * ts, maxWidth: Math.max(0, inX1 - 42) * ts, gap: 3 * ts, paddingHorizontal: 2 * ts, borderRadius: 3 * ts }]}>
+                <LineSample ts={ts} color={THR_LINE} dash={4} gap={3} />
+                <Text style={[flowStyles.keyTxt, { fontSize: 9 * ts, color: THR_LINE }]} {...fitValue(9 * ts)}>
+                  {thrText}
+                </Text>
+              </View>
+              <View style={[flowStyles.keyRow, flowStyles.noteChip, { left: (outX0 + 6) * ts, top: 7 * ts, maxWidth: Math.max(0, outX1 - outX0 - 50) * ts, gap: 3 * ts, paddingHorizontal: 2 * ts, borderRadius: 3 * ts }]}>
+                <LineSample ts={ts} color={DIM} dash={3} gap={2} />
+                <Text style={[flowStyles.keyTxt, { fontSize: 9 * ts, color: DIM }]} {...fitValue(9 * ts)}>
+                  NO COMPRESSION
+                </Text>
+              </View>
+              <Text style={[flowStyles.note, flowStyles.noteChip, { fontSize: 10 * ts, left: 6 * ts, bottom: 2 * ts, color: DIM, paddingHorizontal: 2 * ts, borderRadius: 3 * ts }]} {...fitValue(10 * ts)}>
+                {note}
+              </Text>
+              {/* The zoom's time scale: each half is ONE click, zoomed in. */}
+              <GlassText x={outX1 - 2} y={hw - 13} align="right" w={96} size={9} text={`ZOOMED · ${COMP_ZOOM_DIV_MS} ms / DIV`} />
+            </>
+          }
+        >
+          <Path path={zoomGrid} color={FRAME} style="stroke" strokeWidth={1} opacity={0.9} />
+          <Path path={guidePath} color={THR_LINE} style="stroke" strokeWidth={1}>
+            <DashPathEffect intervals={[4, 3]} />
+          </Path>
+          <Path path={inPath} color={DIM} style="stroke" strokeWidth={1.2} strokeJoin="round" opacity={0.9} />
+          <Path path={dryOutPath} color={DIM} style="stroke" strokeWidth={1} opacity={0.7}>
+            <DashPathEffect intervals={[3, 2]} />
+          </Path>
+          {/* The compressor's OUT is AMBER, the house look (rule 36). */}
+          <FlowGlow path={outPath} width={1.4} />
+        </FlowScene>
+        <View ref={inRef} collapsable={false} pointerEvents="none" style={{ position: 'absolute', left: 0, top: 0, width: (stageX - 8) * ts, height: hw * ts }} />
+        <View ref={outRef} collapsable={false} pointerEvents="none" style={{ position: 'absolute', left: (stageX + 8) * ts, top: 0, width: (w - stageX - 8) * ts, height: hw * ts }} />
+      </View>
+      <View ref={grRef} collapsable={false} style={{ width: w * ts, height: COMP_GR_H * ts, marginTop: COMP_GR_GAP * ts }}>
+        <Canvas style={{ position: 'absolute', width: w * ts, height: COMP_GR_H * ts }}>
+          <Group transform={[{ scale: ts }]}>
+            <RoundedRect x={0} y={0} width={w} height={COMP_GR_H} r={6} color={BG} />
+            <Path path={grGrid} color={FRAME} style="stroke" strokeWidth={1} />
+            <SkLine p1={{ x: gx0, y: COMP_GR_Y0 }} p2={{ x: gx1, y: COMP_GR_Y0 }} color={AMBER} strokeWidth={1} opacity={0.5} />
+            <Path path={grPath} color={AMBER} opacity={0.4} />
+            <Path path={grPath} color={AMBER} style="stroke" strokeWidth={1.3} strokeJoin="round" />
+            <RoundedRect x={0.5} y={0.5} width={w - 1} height={COMP_GR_H - 1} r={5.5} color={FRAME} style="stroke" strokeWidth={1} />
+          </Group>
+        </Canvas>
+        <Text style={[flowStyles.note, { fontSize: 10 * ts, left: 6 * ts, top: 1 * ts, color: AMBER }]}>GR (GAIN REDUCTION)</Text>
+        <Text {...fitValue(10 * ts)} style={[flowStyles.tag, { fontSize: 10 * ts, letterSpacing: 0.5 * ts, left: 6 * ts, top: 14 * ts, width: (gut - 40) * ts, color: AMBER }]}>
+          {grReadout}
+        </Text>
+        <Text style={[flowStyles.stripDim, lbl(6, 28, gut - 40, 'left')]}>MODEL, NOT MEASURED</Text>
+        <Text style={[flowStyles.stripDim, lbl(6, 40, gut - 40, 'left')]}>{`${COMP_GR_DIV_MS} ms / DIV`}</Text>
+        {grPeakDb > COMP_GR_MAX_DB ? <Text style={[flowStyles.stripTxt, lbl(6, 51, gut - 40, 'left'), { color: AMBER }]}>{`DEEPER THAN ${COMP_GR_MAX_DB} dB`}</Text> : null}
+        <Text style={[flowStyles.stripTxt, lbl(gut - 34, COMP_GR_Y0 - 6, 32, 'right')]}>0 dB</Text>
+        <Text style={[flowStyles.stripTxt, lbl(gut - 34, COMP_GR_Y0 + 5 * pxPerDb - 6, 32, 'right')]}>5</Text>
+        <Text style={[flowStyles.stripTxt, lbl(gut - 34, COMP_GR_Y0 + 10 * pxPerDb - 6, 32, 'right')]}>10</Text>
+        <Text style={[flowStyles.stripTxt, lbl(gut - 34, grFloorY - 6, 32, 'right')]}>{`${COMP_GR_MAX_DB} dB`}</Text>
+        <Text style={[flowStyles.stripDim, lbl(gx0, grFloorY + 1, 70, 'left')]}>{grSpan}</Text>
+        <Text style={[flowStyles.stripDim, lbl(gx1 - 40, grFloorY + 1, 40, 'right')]}>NOW</Text>
+      </View>
+    </View>
   );
 }
 
@@ -2956,6 +3364,24 @@ function FlowBody({ model, w, active, grDb, clickAnchor }: { model: FxAnimModel;
         />
       );
     case 'dynamics':
+      // The compressor draws its own zoomed display (owner review 2026-12-01).
+      if (model.mode === 'compressor') {
+        return (
+          <CompFlow
+            w={w}
+            active={active}
+            label={label}
+            thresholdDb={model.thresholdDb}
+            ratio={model.ratio}
+            makeupDb={model.makeupDb}
+            attackMs={model.attackMs}
+            releaseMs={model.releaseMs}
+            grDb={grDb}
+            signal={model.signal}
+            clickAnchor={clickAnchor}
+          />
+        );
+      }
       return (
         <DynamicsFlow
           w={w}
@@ -3055,6 +3481,11 @@ const flowStyles = StyleSheet.create({
   // the Hz row, dim for the region names under it.
   stripTxt: { position: 'absolute', fontFamily: fonts.oswaldSemiBold, color: colors.textPrimary },
   stripDim: { position: 'absolute', fontFamily: fonts.oswaldMedium, color: DIM },
+  // The compressor's line keys (THRESHOLD, UNTOUCHED): a short sample of the
+  // line, then its name, in the wave box's top row (sizes inline × ts).
+  keyRow: { position: 'absolute', flexDirection: 'row', alignItems: 'center' },
+  keyDash: { flexDirection: 'row', alignItems: 'center' },
+  keyTxt: { fontFamily: fonts.oswaldMedium, flexShrink: 1 },
   // Processor name along the divider — rotated to run vertically down the bar,
   // green to match it (owner 2026-08-05). Size/spacing set inline × ts.
   stageLbl: {

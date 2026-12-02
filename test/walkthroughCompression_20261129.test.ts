@@ -13,7 +13,16 @@
  *   • the numbers the NOTICEs quote need RATIO 4:1, RELEASE ≤ 120 ms and
  *     MAKEUP 0 dB on the CLICK (fxAnim's detector, re-run for this walk);
  *   • the lab's current words are pinned (section 9) so a content.ts change
- *     re-checks its wiring.
+ *     re-checks its wiring;
+ *   • pre-review 2026-12-01 (rules 36–42, the EQ pattern): the display's parts
+ *     are spots the drawing registers by name (comp.wave · comp.in · comp.out ·
+ *     comp.gr, and comp.ladder beside it), never glass fractions; the GR graph
+ *     has its own labeled strip and its own tour card, hidden on the display card;
+ *   • owner review 2026-12-01 ("as ratio and speed are being adjusted below i
+ *     see no change to the display above"): the compressor draws in its own
+ *     flow (fxAnim CompFlow), the wave box ZOOMED IN on one click, the GR graph
+ *     0–15 dB scrolling with NOW at the right; section 12 pins that every
+ *     control's change is visible and is the engine's own number.
  */
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -60,6 +69,13 @@ const step = (id: string) => walk.steps.find((s) => s.id === id)!;
 const tour = (id: string) => walk.tour.find((c) => c.id === id)!;
 
 const CONFIGS = code('src/screens/lab/fxLabConfigs.tsx');
+const ANIM = code('src/screens/lab/fxAnim.tsx');
+const SCREEN = code('src/screens/lab/FxLabScreen.tsx');
+/** The spots the compressor drawing registers by name (fxAnim CompFlow), and its GR ladder (FxLabScreen FxStage). */
+const COMP_SPOTS = [
+  ...[...ANIM.matchAll(/useGuideRegion\('(comp\.[a-z]+)', [a-z]+Ref\)/g)].map((m) => m[1]),
+  ...[...SCREEN.matchAll(/useGuideRegion\(pollGr === 'comp' \? '(comp\.[a-z]+)' : null/g)].map((m) => m[1]),
+];
 const COMP = CONFIGS.slice(CONFIGS.indexOf('const compConfig: FxLabConfig = {'), CONFIGS.indexOf('export const CompressionLabScreen'));
 
 /** The page's controls by walk name (FxLabScreen fxWalkName: short ?? label). */
@@ -119,7 +135,7 @@ function validAnchors(): Set<string> {
   s.add('key:src');
   s.add('lane:src');
   for (const b of BEZEL) s.add(`bezel:${b}`);
-  for (const g of Object.keys(walk.glass ?? {})) s.add(`glass:${g}`);
+  for (const g of COMP_SPOTS) s.add(g);
   for (const m of code('src/screens/lab/FxLabScreen.tsx').matchAll(/<WalkAnchor id="(well:[A-Za-z]+)"/g)) s.add(m[1]);
   return s;
 }
@@ -149,7 +165,7 @@ describe('1. content', () => {
   });
   it('every anchor names a real key, readout or spot on this page', () => {
     for (const s of walk.steps) for (const a of [...asList(s.anchor), ...asList(s.noticeAnchor)]) assert.ok(valid.has(a), `${s.id}: ${a}`);
-    for (const c of walk.tour) for (const a of [...asList(c.anchor), ...(c.introduces ?? [])]) assert.ok(valid.has(a), `${c.id}: ${a}`);
+    for (const c of walk.tour) for (const a of [...asList(c.anchor), ...(c.introduces ?? []), ...(c.hide ?? [])]) assert.ok(valid.has(a), `${c.id}: ${a}`);
     for (const a of walk.introduces) assert.ok(valid.has(a), a);
   });
   it('every DO step has a done rule; every value equals a real chip value exactly, or sits in the fader’s range', () => {
@@ -228,30 +244,17 @@ describe('2. budgets and wording', () => {
     for (const t of allTexts().filter((x) => !/\.(do|notice|why)$/.test(x.id))) assert.doesNotMatch(t.text, /LAB NOTES|DESIGNED RESPONSE|GAIN REDUCTION meter|caption/i, t.id);
     for (const s of walk.steps) for (const a of [...asList(s.anchor), ...asList(s.noticeAnchor)]) assert.doesNotMatch(a, /^well:/, s.id);
   });
-  it('glass boxes sit inside the display (0–1), measured from DynamicsFlow: IN left of the COMP stage, OUT and the GR strip right of it, the ladder at the right edge', () => {
-    for (const [k, b] of Object.entries(walk.glass ?? {}) as [string, { x: number; y: number; w: number; h: number }][]) {
-      assert.ok(b.x >= 0 && b.y >= 0 && b.w > 0 && b.h > 0 && b.x + b.w <= 1.0001 && b.y + b.h <= 1.0001, k);
-    }
-    const anim = code('src/screens/lab/fxAnim.tsx');
-    const dyn = anim.slice(anim.indexOf('function DynamicsFlow('), anim.indexOf('function DynamicsFlow(') + 4000);
-    assert.match(dyn, /const inX1 = stageX - 16;/);
-    assert.match(dyn, /const outX0 = stageX \+ 10;/);
-    assert.match(anim, /const STAGE_FRAC = 0\.42;/);
-    assert.match(anim, /const GR_TRACE_TOP = 30;/);
-    assert.match(anim, /const GR_TRACE_H = 22;/);
-    // Measured 2026-11-30 at 375x667: glass x 10, w 355; the canvas x 11, w 313 (the ladder takes the rest).
-    const glass = { x: 10, w: 355 };
-    const sx = (u: number) => (11 + u - glass.x) / glass.w;
-    const stage = 313 * 0.42;
-    const g = walk.glass!;
-    assert.ok(g.in.x + g.in.w <= sx(stage - 16) + 0.02 && g.in.x + g.in.w < sx(stage), 'IN stops before the stage');
-    assert.ok(g.out.x <= sx(stage + 10) && g.out.x > sx(stage), 'OUT starts past the stage');
-    assert.ok(g.out.x + g.out.w >= sx(313 - 6), 'OUT reaches the scene’s right edge');
-    assert.ok(g.gr.x >= g.out.x && g.gr.x + g.gr.w <= g.out.x + g.out.w + 1e-9, 'the strip lies inside OUT');
-    assert.ok(g.ladder.x >= sx(313), 'the ladder sits right of the scene');
-    // The strip: scene y 147 + (118 − 30) = 235 → +22 at 20 dB = 257; GR PEAK label from y 222.
-    const sy = (y: number) => (y - 126) / 160;
-    assert.ok(g.gr.y <= sy(222) && g.gr.y + g.gr.h >= sy(257), 'the strip and its GR PEAK label');
+  it('RATCHET (rule 41): the walk lights the drawing’s own named spots, never glass fractions', () => {
+    assert.equal(walk.glass, undefined, 'no glass boxes: they drift on other screen sizes');
+    assert.deepEqual(COMP_SPOTS, ['comp.wave', 'comp.in', 'comp.out', 'comp.gr', 'comp.ladder']);
+    const all = [...walk.tour.flatMap((c) => [...asList(c.anchor), ...(c.hide ?? [])]), ...walk.steps.flatMap((s) => [...asList(s.anchor), ...asList(s.noticeAnchor)])];
+    for (const a of all) assert.doesNotMatch(a, /^glass:/, a);
+    for (const a of all.filter((x) => /^comp\./.test(x))) assert.ok(COMP_SPOTS.includes(a), `${a} is not registered`);
+    // Each spot wraps the part it names (the compressor only: the gate and limiter register nothing).
+    const dyn = ANIM.slice(ANIM.indexOf('function DynamicsFlow('), ANIM.indexOf('const DIST_TAB_N'));
+    assert.match(dyn, /<View ref=\{waveRef\} collapsable=\{false\}>\s*<FlowScene/, 'comp.wave: the wave box');
+    assert.match(dyn, /<View ref=\{grRef\} collapsable=\{false\} style=\{\{ width: w \* ts, height: COMP_GR_H \* ts/, 'comp.gr: the whole GR strip');
+    assert.match(SCREEN, /<View ref=\{ladderRef\} collapsable=\{false\}[^>]*>\s*<GrLadder/, 'comp.ladder: the ladder');
   });
 });
 
@@ -270,7 +273,7 @@ describe('3. tour: one card per thing on screen, in screen order', () => {
   it('one card per dock control, in dock order, then ▶; never one card for the whole dock', () => {
     const cards = walk.tour.filter((c) => (c.introduces ?? []).some((a) => /^(key:|lane:|play$)/.test(a)));
     assert.deepEqual(cards.map((c) => controlOf((c.introduces ?? [])[0])), ['thresh', 'ratio', 'env', 'makeup', 'src', 'play']);
-    assert.deepEqual(walk.tour.map((c) => c.id), ['display', 'readouts', 'thresh', 'ratio', 'env', 'makeup', 'src', 'play']);
+    assert.deepEqual(walk.tour.map((c) => c.id), ['display', 'gr', 'readouts', 'thresh', 'ratio', 'env', 'makeup', 'src', 'play']);
     for (const c of walk.tour) assert.ok(!asList(c.anchor).includes('dock'), c.id);
   });
   it('RATCHET: THRESH’s key and slider are ONE card that pulses the slider; no two cards in a row ask for the same action', () => {
@@ -288,12 +291,15 @@ describe('3. tour: one card per thing on screen, in screen order', () => {
   it('the connection: each control card lights its readout (where it has one) and the part of the display it changes', () => {
     const lit = (id: string) => asList(tour(id).anchor);
     for (const [id, cell] of [['thresh', 'bezel:thresh'], ['ratio', 'bezel:ratio'], ['play', 'bezel:gr']]) assert.ok(lit(id).includes(cell as never), `${id} → ${cell}`);
-    for (const id of ['thresh', 'ratio', 'env']) assert.ok(lit(id).includes('glass:gr' as never), `${id} → the GR strip`);
-    assert.ok(lit('makeup').includes('glass:out' as never), 'MAKEUP → OUT');
-    assert.ok(lit('src').includes('glass:in' as never), 'SOURCE → IN');
-    for (const s of walk.steps) assert.ok(asList(s.anchor).some((a) => /^glass:/.test(a) || a === 'display'), `${s.id}: no part of the display`);
-    // Steps 1–2 read GR PEAK and the strip on the display; steps 3–5 the live GR readout.
-    for (const id of ['compression.play', 'compression.attack']) assert.ok(asList(step(id).noticeAnchor).includes('glass:gr' as never), `${id}: its NOTICE reads GR PEAK: the strip box is lit`);
+    for (const id of ['thresh', 'ratio', 'env']) assert.ok(lit(id).includes('comp.gr' as never), `${id} → the GR graph`);
+    assert.ok(lit('thresh').includes('comp.in' as never), 'THRESH → its dashed line on IN');
+    assert.ok(lit('makeup').includes('comp.out' as never), 'MAKEUP → OUT');
+    assert.ok(lit('src').includes('comp.in' as never), 'SOURCE → IN');
+    assert.ok(lit('play').includes('comp.ladder' as never), 'PLAY → the live GR ladder');
+    for (const s of walk.steps) assert.ok(asList(s.anchor).some((a) => /^comp\./.test(a) || a === 'display'), `${s.id}: no part of the display`);
+    // Steps 1–2 read GR PEAK and the GR graph; steps 3–5 the live GR readout (and the graph's MODEL number).
+    for (const id of ['compression.play', 'compression.attack']) assert.ok(asList(step(id).noticeAnchor).includes('comp.gr' as never), `${id}: its NOTICE reads GR PEAK: the GR graph is lit`);
+    for (const id of ['compression.threshold', 'compression.ratio', 'compression.makeup']) assert.ok(asList(step(id).noticeAnchor).includes('comp.gr' as never), `${id}: the GR graph shows the same number as a MODEL`);
     for (const id of ['compression.threshold', 'compression.ratio', 'compression.makeup']) assert.ok(asList(step(id).noticeAnchor).includes('bezel:gr' as never), `${id}: its NOTICE reads GR: its readout is lit`);
   });
   it('the SPEED group: ATTACK and RELEASE changes light the SPEED key and the GR strip; ▶ and SOURCE their own', () => {
@@ -302,10 +308,21 @@ describe('3. tour: one card per thing on screen, in screen order', () => {
     assert.equal(TO.paramControl(walk, 'source'), 'src');
     assert.equal(TO.paramControl(walk, 'tempo'), 'src');
     assert.equal(TO.paramControl(walk, 'playing'), 'play');
-    assert.deepEqual(TO.touchSpots(walk, TO.paramControl(walk, 'attack')).sort(), ['glass:gr', 'key:env']);
+    assert.deepEqual(TO.touchSpots(walk, TO.paramControl(walk, 'attack')).sort(), ['comp.gr', 'comp.out', 'key:env']);
     for (const c of ['lane:thresh', 'key:thresh', 'key:ratio', 'key:env', 'key:makeup', 'key:src', 'play']) {
-      assert.ok(TO.watchSpots(walk, c).some((a: string) => /^(glass:|bezel:)/.test(a)), `${c}: no watch spot`);
+      assert.ok(TO.watchSpots(walk, c).some((a: string) => /^(comp\.|bezel:)/.test(a)), `${c}: no watch spot`);
     }
+  });
+});
+
+describe('3b. one thing at a time (rule 40), as EQ', () => {
+  it('the display card lights only the wave box and hides the GR graph; the GR graph gets its own card next; no other card hides anything', () => {
+    assert.equal(tour('display').anchor, 'comp.wave');
+    assert.deepEqual(tour('display').hide, ['comp.gr']);
+    assert.equal(walk.tour[1].id, 'gr');
+    assert.equal(tour('gr').anchor, 'comp.gr');
+    assert.match(tour('gr').line, /^The GR \(GAIN REDUCTION\) graph shows how much each click is turned down\./);
+    for (const c of walk.tour.slice(1)) assert.equal(c.hide, undefined, `${c.id}: hides nothing`);
   });
 });
 
@@ -343,7 +360,7 @@ describe('4. tap targets: named, registered, in word order', () => {
     }
   });
   it('the tour cards pulse their own key; the steps pulse key → chip → next key', () => {
-    for (const c of walk.tour.filter((x) => x.id !== 'display' && x.id !== 'readouts')) assert.deepEqual(c.tapTargets, (c.introduces ?? []).slice(0, 1), c.id);
+    for (const c of walk.tour.filter((x) => !['display', 'gr', 'readouts'].includes(x.id))) assert.deepEqual(c.tapTargets, (c.introduces ?? []).slice(0, 1), c.id);
     assert.deepEqual(step('compression.play').tapTargets, ['lane:thresh', 'key:env', 'chip:attack', 'key:src', 'chip:src', 'play']);
     assert.deepEqual(step('compression.attack').tapTargets, ['lane:thresh', 'key:env', 'chip:attack']);
     assert.deepEqual(step('compression.threshold').tapTargets, ['play', 'key:env', 'chip:attack', 'key:src', 'chip:src', 'key:ratio', 'chip:ratio', 'lane:thresh']);
@@ -379,8 +396,8 @@ describe('5. the text is always true for what is on screen', () => {
     for (const s of walk.steps) assert.ok(Array.isArray(s.requires), s.id);
     for (const c of walk.tour) assert.ok(Array.isArray(c.requires), c.id);
   });
-  /** A NOTICE that quotes the LIVE GR readout (not GR PEAK, not "With sound on, GR …"). */
-  const quotesLiveGr = (n: string) => /\bGR\b(?! PEAK)/.test(n.replace(/With sound on, GR[^.]*\./g, ''));
+  /** A NOTICE that quotes the LIVE GR readout (not GR PEAK, not the drawn GR graph, not "With sound on, GR …"). */
+  const quotesLiveGr = (n: string) => /\bGR\b(?! PEAK| graph)/.test(n.replace(/With sound on, GR[^.]*\./g, ''));
   it('RATCHET (GR is live): a NOTICE that quotes the GR readout counts only with ▶ playing, needs it, and asks for ▶ first while stopped; GR PEAK needs no sound', () => {
     const live = walk.steps.filter((s) => quotesLiveGr(s.notice)).map((s) => s.id);
     assert.deepEqual(live, ['compression.threshold', 'compression.ratio', 'compression.makeup']);
@@ -443,7 +460,7 @@ describe('5. the text is always true for what is on screen', () => {
     ].map((x) => JSON.stringify(x)).sort());
     assert.deepEqual(s2.keep!.map((k) => k.rule), [{ param: 'thresh', eq: -40 }]);
     for (const k of s2.keep!) assert.ok(JSON.stringify(s2.done).includes(JSON.stringify(k.rule)), 'what a keep asks for, the step needs');
-    assert.deepEqual(RQ.stepDoNow(s2, { ...START, source: 'sine' }).lead, ['First, to see each click and its amber strip, tap SOURCE and pick CLICK 120.']);
+    assert.deepEqual(RQ.stepDoNow(s2, { ...START, source: 'sine' }).lead, ['First, to see each click and how far it is turned down, tap SOURCE and pick CLICK 120.']);
   });
   it('steps 3 and 4 quote the steady tone: SINE is part of step 3’s task and step 4’s precondition; step 4’s DO asks for THRESH −30 itself', () => {
     assert.ok(JSON.stringify(step('compression.threshold').done).includes('{"state":"source","eq":"sine"}'));
@@ -463,12 +480,12 @@ describe('5. the text is always true for what is on screen', () => {
       }
     }
   });
-  it('the Tour: the display, THRESH, RATIO and SPEED cards describe the amber strip, which only CLICK draws', () => {
-    for (const id of ['display', 'thresh', 'ratio', 'env']) {
+  it('the Tour: the display, GR graph, THRESH, RATIO and SPEED cards describe the CLICK (SINE draws one steady GR, PINK NOISE a wandering one)', () => {
+    for (const id of ['display', 'gr', 'thresh', 'ratio', 'env']) {
       const c = tour(id);
       assert.deepEqual((c.requires ?? []).map((r) => r.rule), [{ state: 'source', eq: 'click' }], id);
       const r = RQ.viewRestore({ kind: 'tour', at: 1, card: c, first: false }, { ...START, source: 'sine' });
-      assert.deepEqual(r?.lines, ['This source draws no amber strip. Tap SOURCE and pick CLICK 120 to see each click turned down.']);
+      assert.deepEqual(r?.lines, ['These words are about the CLICK. Tap SOURCE and pick CLICK 120 to see each click turned down.']);
       assert.equal(RQ.viewRestore({ kind: 'tour', at: 1, card: c, first: false }, START), null);
     }
     for (const id of ['readouts', 'makeup', 'src', 'play']) assert.deepEqual(tour(id).requires, [], id);
@@ -614,18 +631,22 @@ describe('7. words: every instruction names what to tap, what opens, what to pic
       assert.match(c.line, c.id === 'thresh' ? /Drag the slider/ : /^Tap [A-Z]+\b/, c.id);
       assert.ok(c.line.split(/(?<=\.)\s+/).length >= 2, `${c.id}: the result is its own sentence`);
     }
-    for (const id of ['thresh', 'env', 'makeup']) assert.match(tour(id).line, /OUT/, id);
-    assert.match(tour('ratio').line, /the deeper the strip\./, 'the strip the cards before it place under OUT');
+    // Where to look: the part of the display the control changes, by its on-screen name.
+    assert.match(tour('thresh').line, /The dashed line on IN moves with it\. The lower it sits, the deeper the GR graph dips\./);
+    assert.match(tour('env').line, /GR graph/);
+    assert.match(tour('makeup').line, /OUT/);
+    assert.match(tour('ratio').line, /A higher ratio makes the GR graph dip deeper\./, 'the GR graph the card before it places under OUT');
     assert.match(tour('src').line, /IN/);
   });
   it('the effect described accurately, true for every option: MAKEUP turns the sound up, not its GR; the strip goes deeper with RATIO only "over THRESH"', () => {
-    assert.match(tour('makeup').line, /MAKEUP turns up everything that leaves the compressor\. At \+6 dB the sound on the OUT side is drawn taller, but GR stays the same\./);
+    // Rule 4D: a sound gets louder, its wave on the display gets bigger.
+    assert.match(tour('makeup').line, /MAKEUP turns up everything that leaves the compressor\. At \+6 dB the wave on OUT is drawn bigger, but the GR graph stays the same\./);
     assert.doesNotMatch(tour('makeup').line, /past (its|the) dotted outline/, 'at 0.5 ms FAST the spike stays 4 dB under it even at +6 dB');
     assert.match(tour('ratio').line, /a click over THRESH is turned down/);
     // Rule 34: the dynamics words are said in everyday words the first time.
     assert.match(tour('thresh').line, /^THRESH is the level where the compressor starts turning loud parts down\./);
     assert.match(tour('ratio').line, /RATIO sets how hard a click over THRESH is turned down\./);
-    assert.match(tour('env').line, /They set how fast the strip under OUT dips and returns\./);
+    assert.match(tour('env').line, /They set how fast the GR graph dips and comes back\./);
   });
 });
 
@@ -666,13 +687,14 @@ describe('8. the opening card, abbreviations, done lines', () => {
       if (first) assert.ok(explained(first.text, abbr), `${abbr} first appears on ${first.id} without (${map[abbr]})`);
     }
     // GR, dB and dBFS on the cards the brief names: the display, THRESH, SOURCE.
-    assert.equal(inOrder().find((t) => TOKEN.GR.test(t.text))!.id, 'tour.display');
-    assert.equal(inOrder().find((t) => TOKEN.dB.test(t.text))!.id, 'tour.thresh');
+    assert.equal(inOrder().find((t) => TOKEN.GR.test(t.text))!.id, 'tour.gr');
+    assert.equal(inOrder().find((t) => TOKEN.dB.test(t.text))!.id, 'tour.gr');
     assert.equal(inOrder().find((t) => TOKEN.dBFS.test(t.text))!.id, 'tour.src');
     for (const t of anyTime()) for (const abbr of Object.keys(map)) if (TOKEN[abbr].test(t.text)) assert.ok(explained(t.text, abbr), `${t.id}: ${abbr} not written out`);
   });
   it('RATCHET: every ALL-CAPS short word (2–5 letters) is a plain word or an on-screen label, or it is in the map', () => {
-    const KNOWN = new Set(['IN', 'OUT', 'COMP', 'RATIO', 'SPEED', 'FAST', 'PUNCH', 'CLICK', 'SINE', 'PINK', 'NOISE', 'WALL', 'GAIN', 'LAB', 'NOTES', 'GUIDE', 'ME', 'STEP', 'BY', 'PEAK', 'PLAY']);
+    // NOW: the GR graph's right end, named on the drawing (owner review 2026-12-01).
+    const KNOWN = new Set(['IN', 'OUT', 'COMP', 'RATIO', 'SPEED', 'FAST', 'PUNCH', 'CLICK', 'SINE', 'PINK', 'NOISE', 'WALL', 'GAIN', 'LAB', 'NOTES', 'GUIDE', 'ME', 'STEP', 'BY', 'PEAK', 'PLAY', 'NOW']);
     const unknown = new Set<string>();
     for (const t of [...inOrder(), ...anyTime()]) for (const m of t.text.matchAll(/\b[A-Z]{2,5}\b/g)) if (!KNOWN.has(m[0]) && !(m[0] in map)) unknown.add(m[0]);
     assert.deepEqual([...unknown], []);
@@ -705,11 +727,11 @@ describe('9. the lab’s CURRENT words, pinned: a content.ts change re-checks th
   });
   it('the NOTICEs as content.ts has them today', () => {
     assert.deepEqual(src.map((s: { notice: string }) => s.notice), [
-      'On OUT the amber strip dips on each click, and GR PEAK reads 5.5 dB. The spike gets through almost whole, about 1 dB lower. With sound on, GR jumps to about 3–5 dB, then falls back to 0.0.',
-      'At 25 ms PUNCH, GR PEAK reads 0.0 dB and the spike gets through untouched. At 0.5 ms FAST, GR PEAK reads 13.0 dB. The spike on OUT is turned down, about 10 dB lower.',
+      'The GR graph dips on each click, and GR PEAK reads 5.5 dB. On OUT, the click starts whole and its end is drawn smaller. With sound on, GR jumps to about 3–5 dB, then falls back to 0.0.',
+      'At 25 ms PUNCH, GR PEAK reads 0.0 dB and the click on OUT gets through untouched. At 0.5 ms FAST, GR PEAK reads 13.0 dB. Only the very start of the click gets through; the rest is drawn much smaller.',
       'At −30 dB, GR stays at about 7 dB. At −20 dB it falls to 0.0.',
       'GR reads about 5, 7, 8, then 9 dB. It never passes 10 dB, the amount the tone goes over THRESH.',
-      'OUT gets louder, but GR stays the same.',
+      'OUT gets louder and its wave is drawn bigger, but GR stays the same.',
     ]);
   });
   it('the WHYs as content.ts has them (age-13 pass, rule 34): ATTACK, RELEASE, THRESH, RATIO and MAKEUP in everyday words', () => {
@@ -720,5 +742,177 @@ describe('9. the lab’s CURRENT words, pinned: a content.ts change re-checks th
       'A higher RATIO turns down more of the part that goes over THRESH. But it can only turn down that part, so GR never passes 10 dB.',
       'MAKEUP turns the sound up after the compressor. It changes how loud you hear it, not how much is turned down.',
     ]);
+  });
+});
+
+describe('10. the display, pre-review and owner review 2026-12-01 (rules 36–39)', () => {
+  const dyn = ANIM.slice(ANIM.indexOf('function CompFlow('), ANIM.indexOf('const DIST_TAB_N'));
+  it('the compressor draws in its own flow (CompFlow); the gate and limiter keep DynamicsFlow, untouched', () => {
+    assert.match(ANIM, /if \(model\.mode === 'compressor'\) \{\s*return \(\s*<CompFlow/);
+    const gl = ANIM.slice(ANIM.indexOf('function DynamicsFlow('), ANIM.indexOf('function CompFlow('));
+    assert.doesNotMatch(gl, /useGuideRegion|COMP_|THR_LINE|NO COMPRESSION/, 'nothing of the compressor in the gate / limiter flow');
+    assert.match(gl, /<WaveMidiGradient h=\{h\} y0=\{mid - fsHalf\} y1=\{mid \+ fsHalf\} \/>/, 'their OUT keeps the level gradient');
+  });
+  it('rule 36: the house look: OUT is amber, IN gray, one center line; the threshold line is light, not amber', () => {
+    assert.match(dyn, /<FlowGlow path=\{outPath\} width=\{1\.4\} \/>/);
+    assert.match(dyn, /<Path path=\{inPath\} color=\{DIM\}/);
+    assert.match(dyn, /<Path path=\{guidePath\} color=\{THR_LINE\}/);
+    assert.match(dyn, /zeroY=\{mid\}/);
+    assert.match(ANIM, /const THR_LINE = 'rgba\(226,230,238,\.8\)';/);
+  });
+  it('rule 39: every line, scale and graph is named on the drawing, every label at least 9 pt', () => {
+    assert.match(dyn, /const thrText = `THRESH \$\{Math\.round\(thresholdDb\)\} dB`;/);
+    assert.match(dyn, /NO COMPRESSION/);
+    assert.match(dyn, /`ZOOMED · \$\{COMP_ZOOM_DIV_MS\} ms \/ DIV`/);
+    assert.match(dyn, />GR \(GAIN REDUCTION\)</);
+    assert.match(dyn, />MODEL, NOT MEASURED</);
+    assert.match(dyn, /`\$\{COMP_GR_DIV_MS\} ms \/ DIV`/);
+    assert.match(dyn, />0 dB</);
+    assert.match(dyn, /`\$\{COMP_GR_MAX_DB\} dB`/);
+    assert.match(dyn, />NOW</);
+    assert.match(dyn, /`DEEPER THAN \$\{COMP_GR_MAX_DB\} dB`/, 'past the floor, said in words');
+    for (const m of dyn.matchAll(/fontSize: ([\d.]+) \* ts/g)) assert.ok(Number(m[1]) >= 9, m[0]);
+    for (const m of dyn.matchAll(/<GlassText [^>]*size=\{([\d.]+)\}/g)) assert.ok(Number(m[1]) >= 9, m[0]);
+  });
+  it('the display fits the S glass, and the GR ladder beside it is as tall as the display (FxLabScreen mirrors COMP_FLOW_H)', () => {
+    const n = (name: string) => Number(ANIM.match(new RegExp(`const ${name} = (\\d+);`))?.[1]);
+    const flowH = n('COMP_WAVE_H') + n('COMP_GR_GAP') + n('COMP_GR_H');
+    assert.match(ANIM, /export const COMP_FLOW_H = COMP_WAVE_H \+ COMP_GR_GAP \+ COMP_GR_H;/);
+    assert.ok(flowH <= 158, `${flowH}: the S glass draws 158 units`);
+    assert.equal(Number(SCREEN.match(/const FX_COMP_FLOW_H = (\d+);/)?.[1]), flowH);
+    assert.match(SCREEN, /\(pollGr === 'comp' \? FX_COMP_FLOW_H : FX_FLOW_PANEL_H\) - 20/);
+  });
+  it('rule 38: every SOURCE draws the GR graph, honestly: the CLICK’s kicks, the SINE’s steady GR from the engine’s detector, the NOISE’s wander', () => {
+    assert.match(dyn, /if \(ping\) \{\s*const aAtk = 1 - Math\.exp\(-PING_DT \/ atk\);/);
+    assert.match(dyn, /\} else if \(sigKind === 1\) \{\s*\s*for \(let c = 0; c < cols; c\+\+\) depth\[c\] = holdGrG\.value;/);
+    assert.match(dyn, /compSineGrDb\(thresholdDb, ratio, attackMs, releaseMs\)/);
+    assert.match(dyn, /dynNoiseGrDb\(thresholdDb, ratio, attackMs, releaseMs\)/);
+    assert.match(dyn, /const grReadout = sigKind === 1 \? `GR \$\{steadyGrDb\.toFixed\(1\)\} dB` : `GR PEAK \$\{grPeakDb\.toFixed\(1\)\} dB`;/);
+  });
+  it('rule 37: every zoomed wave is centered on its line (the click and its outline are symmetric, the tone and the noise are odd about the middle)', () => {
+    assert.match(dyn, /PING_PEAK \* Math\.sin\(2 \* Math\.PI \* 0\.44 \* u\)/, 'the SINE through a zero crossing at the middle');
+    assert.match(ANIM, /v \+= ak \* Math\.sin\(wk \* u\);/, 'the NOISE: a sum of sines, odd about the middle');
+    assert.match(ANIM, /for \(let k = 3; k <= 40; k\+\+\)/, 'nothing slower than two cycles a half');
+    assert.match(dyn, /for \(const sgn of \[1, -1\]\)/, 'the outline is drawn on both sides');
+  });
+});
+
+describe('12. the owner’s review (2026-12-01): every control visibly and honestly changes the display', () => {
+  // The engine walk fxAnim runs, lifted and run together (types stripped).
+  const lift = (name: string): string => {
+    const m = ANIM.match(new RegExp(`(?:export )?function ${name}\\([\\s\\S]*?\\n\\}\\n`));
+    assert.ok(m, `${name} not found`);
+    return m[0]
+      .replace(/^export /, '')
+      .replace(/\): (number|number\[\]) \{/, ') {')
+      .replace(/: number(?=[,)])/g, '')
+      .replace(/(const|let) (\w+): number\[\] =/g, '$1 $2 =');
+  };
+  const num = (name: string) => Number(ANIM.match(new RegExp(`const ${name} = (-?[\\d.]+);`))?.[1]);
+  const tools = new Function(
+    [
+      `const DYN_PEAK_DB = ${num('DYN_PEAK_DB')}, PING_MS = ${num('PING_MS')}, PING_DT = 1000 / 48000, PING_N = ${num('PING_N')};`,
+      'const PING_PEAK = Math.pow(10, DYN_PEAK_DB / 20);',
+      lift('dynPingAbs'),
+      lift('dynPingSigned'),
+      lift('dynPingStep'),
+      lift('dynGrDb'),
+      lift('dynPingGrPeakDb'),
+      lift('compClickGains'),
+      'return { abs: dynPingAbs, signed: dynPingSigned, peak: dynPingGrPeakDb, gains: compClickGains };',
+    ].join('\n'),
+  )() as {
+    abs: (u: number) => number;
+    signed: (u: number) => number;
+    peak: (thr: number, ratio: number, atk: number, rel: number, period: number) => number;
+    gains: (thr: number, ratio: number, atk: number, rel: number, mk: number, period: number) => number[];
+  };
+  const DT = 1000 / 48000;
+  /** OUT's zoomed click as drawn: every sample times its gain. */
+  const out = (thr = -40, ratio = 4, atk = 5, rel = 120, mk = 0) => {
+    const g = tools.gains(thr, ratio, atk, rel, mk, 500);
+    return g.map((gj, j) => Math.abs(tools.signed(j * DT)) * gj);
+  };
+  /** The drawn click's loudest sample in [a, b) ms, as a share of the untouched one there. */
+  const kept = (o: number[], a: number, b: number) => {
+    let dry = 0, wet = 0;
+    for (let j = Math.ceil(a / DT); j < Math.min(o.length, b / DT); j++) {
+      dry = Math.max(dry, tools.abs(j * DT));
+      wet = Math.max(wet, o[j]);
+    }
+    return wet / dry;
+  };
+  const db = (x: number) => 20 * Math.log10(x);
+  /** Units on the GR graph per dB. */
+  const PX_PER_DB = num('COMP_GR_PLOT_H') / num('COMP_GR_MAX_DB');
+
+  it('the zoomed OUT is the engine’s own output: its loudest moment drops what the GR PEAK walk gives (opening 1.2 dB, FAST 10 dB, PUNCH 0)', () => {
+    assert.ok(Math.abs(-db(Math.max(...out())) + db(0.1) - 1.2) < 0.3, `${db(Math.max(...out()))}`);
+    assert.ok(Math.abs(-db(Math.max(...out(-40, 4, 0.5))) + db(0.1) - 10) < 0.5);
+    assert.ok(Math.abs(db(Math.max(...out(-40, 4, 25))) - db(0.1)) < 0.3);
+    // the GR the gains carry peaks where the readout says
+    const g = tools.gains(-40, 4, 5, 120, 0, 500);
+    assert.ok(Math.abs(-db(Math.min(...g)) - tools.peak(-40, 4, 5, 120, 500)) < 0.05);
+  });
+  it('RATIO: the GR graph dips deeper at every step (2:1 to 20:1 nearly doubles), and the end of the click on OUT gets smaller', () => {
+    const depth = [2, 4, 8, 20].map((r) => tools.peak(-40, r, 5, 120, 500));
+    for (let i = 1; i < depth.length; i++) assert.ok((depth[i] - depth[i - 1]) * PX_PER_DB > 1.4, `${depth}`);
+    assert.ok((depth[3] - depth[0]) * PX_PER_DB > 9, 'GENTLE against ALMOST A WALL: about 10 units apart');
+    const end = [2, 4, 8, 20].map((r) => kept(out(-40, r), 3, 5));
+    for (let i = 1; i < end.length; i++) assert.ok(end[i] < end[i - 1], `${end}`);
+    assert.ok(end[0] / end[3] > 1.25, `${end}`);
+    // the start of the click is the same at every ratio (the clamp has not begun)
+    for (const r of [2, 8, 20]) assert.ok(Math.abs(kept(out(-40, r), 0, 1.5) - 1) < 0.01);
+  });
+  it('ATTACK: how much of the click’s start gets through. FAST keeps only the first millisecond; 5 ms the first half; PUNCH and 100 ms all of it at −40 (the engine), and they part at −50', () => {
+    const fast = out(-40, 4, 0.5), mid = out(-40, 4, 5), punch = out(-40, 4, 25), slow = out(-40, 4, 100);
+    assert.ok(kept(fast, 0, 1) > 0.97 && kept(fast, 2, 5) < 0.35, `FAST ${kept(fast, 0, 1)} ${kept(fast, 2, 5)}`);
+    assert.ok(kept(mid, 0, 2) > 0.99 && kept(mid, 3, 5) < 0.7, `5 ms ${kept(mid, 3, 5)}`);
+    assert.ok(kept(punch, 0, 5) > 0.999 && kept(slow, 0, 5) > 0.999);
+    const at50 = [0.5, 5, 25, 100].map((a) => tools.peak(-50, 4, a, 120, 500));
+    for (let i = 1; i < at50.length; i++) assert.ok((at50[i - 1] - at50[i]) * PX_PER_DB > 9, `${at50}`);
+  });
+  it('RELEASE: how fast the GR graph climbs back. The climb takes about 25, 95 and 490 ms, inside the 900 ms window, and 500 ms carries GR into the next click', () => {
+    const climb = (rel: number) => {
+      // ms from the kick until GR is under 0.5 dB, on the engine's grid
+      const aA = 1 - Math.exp(-DT / 5), aR = 1 - Math.exp(-DT / rel);
+      let env = 0;
+      for (let h = 0; h < 12; h++) for (let i = 0; i < 24000; i++) { const x = tools.abs(i * DT); env += (x > env ? aA : aR) * (x - env); }
+      for (let i = 0; i < 24000; i++) {
+        const x = tools.abs(i * DT);
+        env += (x > env ? aA : aR) * (x - env);
+        const gr = env > 0.01 ? 0.75 * db(env / 0.01) : 0;
+        if (i * DT > 5 && gr < 0.5) return i * DT;
+      }
+      return Infinity;
+    };
+    const t = [30, 120, 500].map(climb);
+    assert.ok(t[0] < 40 && t[1] > 80 && t[1] < 110 && t[2] > 450 && t[2] < 500, `${t}`);
+    assert.ok(t[2] < num('DYN_WINDOW_MS'), 'the slowest climb fits the graph');
+    // carried over: the click starts already turned down at 500 ms, not at 120 ms
+    assert.ok(-db(tools.gains(-40, 4, 5, 500, 0, 500)[96]) > 0.5 && -db(tools.gains(-40, 4, 5, 120, 0, 500)[96]) < 0.01);
+  });
+  it('THRESH and MAKEUP: a lower THRESH dips deeper (−50 13 dB, −40 5.5, −30 0); +6 dB draws the click twice as big and leaves GR alone', () => {
+    assert.deepEqual([-50, -40, -30].map((t) => +tools.peak(t, 4, 5, 120, 500).toFixed(1)), [13, 5.5, 0]);
+    const a = out(-40, 4, 5, 120, 0), b = out(-40, 4, 5, 120, 6);
+    assert.ok(Math.abs(Math.max(...b) / Math.max(...a) - 2) < 0.01);
+  });
+  it('the 0–15 dB scale holds every number the lesson quotes (0 to 13 dB); deeper is said in words', () => {
+    assert.equal(num('COMP_GR_MAX_DB'), 15);
+    for (const v of [tools.peak(-40, 4, 5, 120, 500), tools.peak(-40, 4, 0.5, 120, 500), tools.peak(-50, 4, 5, 120, 500)]) assert.ok(v <= 15, `${v}`);
+    assert.ok(PX_PER_DB >= 3, 'at least 3 units a dB (was 1.1)');
+  });
+});
+
+describe('11. the SINE’s GR: the engine’s detector on the real sine (compSineGr.ts), the NOTICEs’ numbers', () => {
+  it('THRESH −30 dB, 4:1 reads about 7 dB (the static law’s 7.5 was the old MODEL); RATIO 2:1 … 20:1 reads about 5, 7, 8, 9, never past 10; −20 dB reads 0.0', async () => {
+    const { compSineGrDb } = await import('../src/screens/lab/compSineGr.ts');
+    const at = (r: number) => compSineGrDb(-30, r, 5, 120);
+    assert.equal(Math.round(at(4)), 7);
+    assert.deepEqual([2, 4, 8, 20].map((r) => Math.round(at(r))), [5, 7, 8, 9]);
+    for (const r of [2, 4, 8, 20]) assert.ok(at(r) < 10);
+    assert.equal(compSineGrDb(-20, 4, 5, 120), 0);
+    // The bezel's MODEL (sound off) is the same number.
+    assert.match(COMP, /grModel: \(v, src\) =>\s*src\.steadyPeakDb != null \? compSineGrDb\(/);
   });
 });

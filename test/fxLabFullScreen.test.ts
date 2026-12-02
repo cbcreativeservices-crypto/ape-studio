@@ -68,10 +68,14 @@ describe('FX labs — full screen', () => {
     assert.match(stage, /<GrLadder[\s\S]*?scale=\{ts\}/, 'GrLadder scale={ts}');
     // Grading fix 2026-10-16: the column is capped to the flow PANEL so the
     // ladder stands exactly as tall as the display beside it.
-    assert.match(stage, /height=\{Math\.max\(60,\s*Math\.min\(gh - 26,\s*FX_FLOW_PANEL_H - 20\)\)\}/, 'ladder height in glass units');
+    // Owner review 2026-12-01: the compressor's display is taller (fxAnim
+    // COMP_FLOW_H: the zoomed wave box and its GR graph), so its ladder is too.
+    assert.match(stage, /height=\{Math\.max\(60,\s*Math\.min\(gh - 26,\s*\(pollGr === 'comp' \? FX_COMP_FLOW_H : FX_FLOW_PANEL_H\) - 20\)\)\}/, 'ladder height in glass units');
     const panel = screen.match(/const FX_FLOW_PANEL_H = (\d+);/);
     const flowH = anim.match(/const FLOW_H = (\d+);/);
     assert.ok(panel && flowH && panel[1] === flowH[1], 'FX_FLOW_PANEL_H mirrors fxAnim FLOW_H');
+    const n = (name: string) => Number(anim.match(new RegExp(`const ${name} = (\\d+);`))?.[1]);
+    assert.equal(Number(screen.match(/const FX_COMP_FLOW_H = (\d+);/)?.[1]), n('COMP_WAVE_H') + n('COMP_GR_GAP') + n('COMP_GR_H'), 'FX_COMP_FLOW_H mirrors fxAnim COMP_FLOW_H');
     assert.match(stage, /paddingRight:\s*4 \* ts,\s*paddingLeft:\s*2 \* ts/, 'its margins scale too');
     assert.equal((screen.match(/<GrLadder\b/g) ?? []).length, 1, 'exactly one ladder render path');
   });
