@@ -10,7 +10,8 @@
  */
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { BACK_HIT_SLOP } from '../../components/backHitSlop';
-import { Pressable, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { shareText } from '../../lib/shareSheet';
 import { confirmDialog, notify } from '../../lib/confirm';
 import { useNavigation } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -512,7 +513,7 @@ export function ExposureMonitorScreen() {
                 // reject on device (no share target) — never leave it unhandled
                 // and silent (B-069).
                 void exportExposureHistory()
-                  .then((json) => Share.share({ message: json }))
+                  .then((json) => shareText({ message: json }))
                   .catch(() =>
                     // The catch covers the read as well as the share, so it
                     // must not name a device capability as the cause — and it

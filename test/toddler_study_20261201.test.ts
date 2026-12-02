@@ -61,7 +61,8 @@ test('deck chips show a dash, not 0, until the enrollments are read', () => {
   assert.match(enroll, /label: `\$\{enrollRead === 'read' \? enrolled\.length : '—'\} Topics`/);
   assert.match(enroll, /enrollRead === 'read' \? `\$\{enrolledProgramCount\} Program/);
   assert.match(enroll, /enrollRead === 'read' \? `\$\{enrolledCertCount\} Certificate/);
-  assert.match(enroll, /`\$\{starredUnreadable \? '—' : starredTerms\.size\} Custom List`/);
+  // Pass 2 (2026-12-02): loading counts as unknown too — see toddler2_study.
+  assert.match(enroll, /`\$\{starredCountKnown \? starredTerms\.size : '—'\} Custom List`/);
 });
 
 test('the MY CUSTOM LIST panel says "could not be read", never "No terms yet", for an unreadable list', () => {
@@ -123,5 +124,5 @@ test('the selection head shows a dash for an unread topics / custom-list count',
   assert.match(sel, /countUnknown\?: boolean;/);
   assert.match(sel, /\{card\.countUnknown\n\s+\? `— \$\{isCustom \? 'terms' : 'topics'\}`/);
   assert.match(enroll, /topicCount: enrolled\.length,\n\s+countUnknown: enrollRead !== 'read',/);
-  assert.match(enroll, /topicCount: starredTerms\.size,\n\s+countUnknown: starredUnreadable,/);
+  assert.match(enroll, /topicCount: starredTerms\.size,\n\s+countUnknown: !starredCountKnown,/);
 });

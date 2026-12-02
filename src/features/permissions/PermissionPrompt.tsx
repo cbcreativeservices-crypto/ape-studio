@@ -10,7 +10,7 @@
  * build): camera → ape-optical, location → expo-location, photo →
  * expo-image-picker. All are behind optional-require gates upstream.
  */
-import { useCallback, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Modal } from '../../components/DimModal';
 import { colors, fonts } from '../../theme/tokens';
@@ -91,6 +91,23 @@ export function usePermissionFlow(cap: CapabilityKey, osRequest: () => Promise<'
    * nothing.
    */
   const pendingRef = useRef<((r: FlowResult) => void) | null>(null);
+  /**
+   * The screen closing with the explainer up (toddler 2026-12-02, P1 F1): the
+   * caller's `await request()` never got an answer — whatever it held (a busy
+   * flag, a spinner) stayed held. Leaving is "not now": answer 'cancelled'.
+   * A request whose ask-mode read lands after the screen has gone is answered
+   * the same way instead of opening a popup on nothing.
+   */
+  const mountedRef = useRef(true);
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+      const resolve = pendingRef.current;
+      pendingRef.current = null;
+      resolve?.('cancelled');
+    };
+  }, []);
 
   const runOs = useCallback(
     async (resolve: (r: FlowResult) => void) => {
@@ -113,6 +130,10 @@ export function usePermissionFlow(cap: CapabilityKey, osRequest: () => Promise<'
       }
       if (mode === 'always') {
         void runOs(resolve); // skip our explainer, go straight to the OS
+        return;
+      }
+      if (!mountedRef.current) {
+        resolve('cancelled');
         return;
       }
       setAlways(false);

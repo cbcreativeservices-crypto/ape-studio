@@ -52,6 +52,7 @@ import { TrophyImage } from '../../components/TrophyImage';
 import { topicImagePath } from '../../data/topicImages';
 import { useMemberGate } from '../../features/commercial/useTier';
 import { isFreeEnrollGs } from '../../features/enrollment/enrollmentStore';
+import { useEnrollmentReadState } from '../../features/enrollment/enrollmentStore';
 import { V3_CURRICULUM_VERSION_ID } from '../../data/v3Curriculum';
 import { supabase } from '../../lib/supabase';
 import { colors, fonts } from '../../theme/tokens';
@@ -201,6 +202,11 @@ export function TopicDetailModal({
   // the live enrolled state and toggles it.
   const canEnroll = !!onEnrollTopic && topic != null;
   const enrolled = !!topic && !!isTopicEnrolled?.(topic.gs);
+  // An UNREAD list is not "not enrolled" (D51; toddler 2 2026-12-02): while the
+  // stored enrolments are loading or unreadable, isTopicEnrolled reads the
+  // empty stand-in, so an enrolled topic showed an empty box and "Add this
+  // topic" / "🔒 Members only". The box waits for the read.
+  const enrollListRead = useEnrollmentReadState();
   // THE CLAIM COMES FROM THE WRITE (G7, owner 2026-10-02): the box ticks from
   // the live list, which shows a tap even when the device refused to save it.
   // Per topic: 'pending' while the add is being written, 'failed' when the
@@ -331,6 +337,7 @@ export function TopicDetailModal({
                       const now = Date.now();
                       if (now - lastAckAt.current < ACK_REPEAT_MS) return;
                       lastAckAt.current = now;
+                      if (enrollListRead !== 'read') return; // not known yet: nothing to toggle
                       if (topic) enrollTapped(topic.gs);
                     }}
                     accessibilityRole="checkbox"
@@ -346,7 +353,11 @@ export function TopicDetailModal({
                         Home gate and on the Enrollments screen. Say the
                         condition here, at the moment the box is ticked. */}
                     <Text style={styles.ackText}>
-                      {enrolled && topicWrite === 'pending'
+                      {enrollListRead === 'loading'
+                        ? 'Checking your enrollments…'
+                        : enrollListRead === 'unreadable'
+                        ? 'Your enrolled topics couldn’t be read on this device just now. Nothing has been removed.'
+                        : enrolled && topicWrite === 'pending'
                         ? 'Adding to My Enrollments…'
                         : enrolled && topicWrite === 'failed'
                         ? 'In your list for now, but this device could not save it yet. Close this and add it again.'

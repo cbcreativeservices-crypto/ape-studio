@@ -370,6 +370,7 @@ export function ScenariosScreen({ route }: Props) {
     mirrorAnswered();
     if (!customMode) void saveLocalMethodStates(achievementId, 'scenarios', scenarioStatesRef.current);
     if (hw.roundsCompleted >= SCENARIO_ROUNDS) {
+      setRoundSaved(true); // the server's own count says every round is in
       setView('done');
       return;
     }
@@ -658,8 +659,16 @@ export function ScenariosScreen({ route }: Props) {
         <Text style={styles.emptyBody}>
           {customMode
             ? 'You’ve worked through every scenario for the terms in My Custom List. It’s practice, so nothing is recorded — open Scenarios again any time for a fresh set.'
+            : roundSaved === false && !roundKept
+            ? // Not KEPT either (toddler 2 2026-12-02): the report just said the
+              // device could not keep the round — this must not say "saved".
+              'You’ve worked through every scenario for this topic. Your last round hasn’t reached your account, and this device could not keep it for a retry — the scenarios meter fills and the topic quiz unlocks only once it reaches your account.'
             : roundSaved === false
             ? 'You’ve worked through every scenario for this topic. Your last round is saved on this device but hasn’t reached your account yet — the scenarios meter fills and the topic quiz unlocks once it syncs, next time you’re online.'
+            : roundSaved === null
+            ? // Still asking the server (toddler 2 2026-12-02): "full" and
+              // "unlocked" only from the write's answer.
+              'You’ve worked through every scenario for this topic. Your last round is on its way to your account — the scenarios meter fills and the topic quiz unlocks once it lands.'
             : "You've worked through every scenario for this topic — the scenarios meter on your Study Dashboard is full, and the topic quiz is unlocked."}
         </Text>
         <View style={{ width: 240, marginTop: 8, gap: 10 }}>

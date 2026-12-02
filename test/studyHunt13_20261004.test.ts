@@ -183,7 +183,7 @@ describe('4 · Flashcards global list popup: a failed name read is not an empty 
   });
   it('the popup says so instead of "No terms in this set."', () => {
     assert.match(src, /globalListIds && listFetch === 'failed' \? \(\s*<Text style=\{styles\.tlEmpty\}>\s*Some terms in this list could not be loaded\./);
-    assert.match(src, /\) : globalListIds && listFetch === 'loading' \? \(\s*<Text style=\{styles\.tlEmpty\}>Loading…<\/Text>\s*\) : globalListIds && listFetch === 'failed' \? null : \(\s*<Text style=\{styles\.tlEmpty\}>No terms in this set\.<\/Text>/);
+    assert.match(src, /\) : globalListIds && listFetch === 'loading' \? \(\s*<Text style=\{styles\.tlEmpty\}>Loading…<\/Text>\s*\) : \(globalListIds && listFetch === 'failed'\) \|\| popupListUnreadable \? null : \(\s*<Text style=\{styles\.tlEmpty\}>No terms in this set\.<\/Text>/);
   });
 });
 

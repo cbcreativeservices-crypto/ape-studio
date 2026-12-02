@@ -11,9 +11,10 @@
  * never reads as "no students". No "N of total" anywhere (owner 2026-10-29).
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { FlatList, Pressable, Share, StyleSheet, Text, View } from 'react-native';
+import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { useLatchedPress } from '../../lib/latch';
+import { shareText } from '../../lib/shareSheet';
 import { fonts } from '../../theme/tokens';
 import { fetchMyClass, type ClassState } from '../../features/instructor/classApi';
 import {
@@ -93,7 +94,7 @@ export function InstructorStudentsScreen() {
   const onShare = useLatchedPress(async () => {
     if (!code) return;
     try {
-      await Share.share({
+      await shareText({
         message: `My Pro Audio Training Academy instructor code is ${code}. In the app, open Profile → MY INSTRUCTOR and enter it to share your progress with me.`,
       });
       setNote(null);

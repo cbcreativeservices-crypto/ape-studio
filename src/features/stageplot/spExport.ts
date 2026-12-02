@@ -48,6 +48,7 @@
 import { Platform } from 'react-native';
 import * as FileSystem from 'expo-file-system/legacy';
 import { copyText, isCopyAvailable } from '../glossary/shareCopy';
+import { openSystemSheet } from '../../lib/shareSheet';
 import { optionalModule } from '../tools/capture/optionalModule';
 import type { SpDoc } from './spDocTypes';
 import { spBase64, spPdfPageCount } from './spPacket';
@@ -198,7 +199,9 @@ export async function spSharePdf(file: Pick<SpPdfFile, 'uri' | 'fileName'>): Pro
   if (SP_IS_WEB || !share) return 'unavailable';
   try {
     if (!(await share.isAvailableAsync())) return 'no-target';
-    await share.shareAsync(asFileUri(file.uri), { mimeType: 'application/pdf', dialogTitle: file.fileName, UTI: 'com.adobe.pdf' });
+    // Our own sheet is not leaving the app (toddler P2 2026-12-02): opened
+    // through lib/shareSheet so the leave-the-app mute does not fire.
+    await openSystemSheet(() => share.shareAsync(asFileUri(file.uri), { mimeType: 'application/pdf', dialogTitle: file.fileName, UTI: 'com.adobe.pdf' }));
     return 'opened';
   } catch {
     return 'failed';
@@ -219,7 +222,7 @@ export async function spPrintNative(d: SpDoc): Promise<SpPrintResult> {
   const own = await writeOwnPdf(d);
   const via: SpPdfVia = own ? 'writer' : 'html';
   try {
-    await print.printAsync(own ? { uri: asFileUri(own.uri) } : htmlOptions(d));
+    await openSystemSheet(() => print.printAsync(own ? { uri: asFileUri(own.uri) } : htmlOptions(d)));
     return { outcome: Platform.OS === 'ios' ? 'sent' : 'opened', via };
   } catch (e) {
     // An iPhone rejects when the person closes the dialog without printing.

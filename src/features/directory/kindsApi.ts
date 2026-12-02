@@ -8,7 +8,7 @@
  */
 import { supabase } from '../../lib/supabase';
 import { withDeadline } from '../../lib/boundedCall';
-import { directorySearchArgs, searchDirectory, readableError, type DirectoryCard, type DirectoryFilters, type WorkPref } from './api';
+import { directorySearchArgs, searchDirectory, readableError, signInChecked, type DirectoryCard, type DirectoryFilters, type WorkPref } from './api';
 import {
   KIND_SCAN_PAGES,
   KIND_SCAN_SIZE,
@@ -64,7 +64,7 @@ export async function fetchGraduates(f: DirectoryFilters, page = 0, pageSize = 3
       'directory_graduates',
       10000,
     );
-    if (error) return { status: 'error', error: readableError(error.message) };
+    if (error) return { status: 'error', error: await signInChecked(readableError(error.message)) };
     const rows = (raw ?? []) as Record<string, unknown>[];
     return {
       status: 'ok',
@@ -84,7 +84,7 @@ export async function fetchGraduates(f: DirectoryFilters, page = 0, pageSize = 3
       })),
     };
   } catch (e) {
-    return { status: 'error', error: readableError(e instanceof Error ? e.message : undefined) };
+    return { status: 'error', error: await signInChecked(readableError(e instanceof Error ? e.message : undefined)) };
   }
 }
 
@@ -138,8 +138,15 @@ async function scanKind(kind: VerifierKind, f: DirectoryFilters): Promise<ChipOu
 const chipCall: ChipRpc = (fn, args) =>
   withDeadline(async () => await supabase.rpc(fn as never, args as never), fn, 10000) as never;
 
-/** One search for whichever chip is on. */
+/** One search for whichever chip is on. Its error says "Sign in" only when
+ *  nobody is signed in (signInChecked, toddler pass 2): the verified-kind
+ *  chips map their own errors, so the check is made here, once for every chip. */
 export async function searchByChip(chip: DirectoryChip, f: DirectoryFilters, page = 0): Promise<ChipOutcome> {
+  const out = await searchOneChip(chip, f, page);
+  return out.status === 'error' ? { ...out, error: await signInChecked(out.error) } : out;
+}
+
+async function searchOneChip(chip: DirectoryChip, f: DirectoryFilters, page: number): Promise<ChipOutcome> {
   if (chip === 'graduates') {
     const out = await fetchGraduates(f, page);
     if (out.status === 'error') return out;

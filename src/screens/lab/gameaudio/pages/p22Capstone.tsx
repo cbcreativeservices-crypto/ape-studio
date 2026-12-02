@@ -72,8 +72,9 @@
  * the key-by-key lines went into the hints.
  */
 import { useState } from 'react';
-import { Platform, Pressable, Share, StyleSheet, Text, View } from 'react-native';
+import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useInFlightLatch } from '../../../../lib/latch';
+import { shareText } from '../../../../lib/shareSheet';
 import { colors, fonts } from '../../../../theme/tokens';
 import type { PageCtx, PageDef } from '../../kit/PagedLab';
 import { useRackLeaveFull } from '../../rack/RackUnit';
@@ -345,7 +346,9 @@ function Page({ ctx }: { ctx: PageCtx }) {
     const message = gaCapstoneSummary(platform, listening, latched);
     void shareLatch.run(async () => {
       try {
-        await Share.share({ message });
+        // through lib/shareSheet (toddler P2 2026-12-02): our own sheet is not
+        // leaving the app, so it must not trip the leave-the-app mute.
+        await shareText({ message });
         setShareNote(null);
       } catch (e) {
         // closing the share sheet is not a failure

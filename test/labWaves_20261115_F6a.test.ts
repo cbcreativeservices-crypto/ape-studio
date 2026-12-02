@@ -98,7 +98,7 @@ describe('MT-03 · Meter: Waterfall and Loudness open with less on a first visit
   const B = read('src/screens/lab/meter/modules/modMeterB.tsx');
   it('Waterfall: a first visit (per device) shows only REPLAY and Q RING until the first move', () => {
     const w = fnBody(B, 'WaterfallModule');
-    assert.match(w, /useFirstLabVisit\('meter-waterfall', true\)/);
+    assert.match(w, /useFirstLabVisit\('meter-waterfall', !previewAtOpen\)/);
     assert.match(w, /const simpleDock = firstVisit !== false && !moved;/);
     assert.match(w, /params=\{simpleDock \? params\.filter\(\(q\) => q\.id === 'replay' \|\| q\.id === 'qring'\) : params\}/);
     // both first-step keys count as the first move
@@ -106,7 +106,7 @@ describe('MT-03 · Meter: Waterfall and Loudness open with less on a first visit
   });
   it('Loudness: a first visit shows the one INTEGRATED number until the first SIGNAL pick', () => {
     const l = fnBody(A, 'LoudnessModule');
-    assert.match(l, /useFirstLabVisit\('meter-loudness', true\)/);
+    assert.match(l, /useFirstLabVisit\('meter-loudness', !previewAtOpen\)/);
     assert.match(l, /bezel: oneNumber \? \[bezel\[0\]\] : bezel,/);
     assert.match(l, /\{ k: 'INTEGRATED', kNarrow: 'INTEG\.'/, 'INTEGRATED is the first cell');
     assert.match(l, /setSignalRaw\(k\);\n\s*setMoved\(true\);/);

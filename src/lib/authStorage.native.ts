@@ -110,10 +110,38 @@ export const authStorage = {
   },
   async removeItem(key: string): Promise<void> {
     if (!SecureStore) return AsyncStorage.removeItem(key);
+    // Sign-out must never leave a readable token behind (toddler P2
+    // 2026-12-02, FO1): before, a keychain delete that threw removed only the
+    // AsyncStorage copy, so the next launch read the keychain and was signed
+    // in again. Retry the head alone (a missing head reads as signed out even
+    // if chunks linger), else overwrite it with 'null' (auth-js parses it as
+    // "no session"). The AsyncStorage copy goes either way: the account wipe
+    // never sweeps `sb-*` keys, and a fallback write may have left one. Only
+    // when the head could be neither deleted nor overwritten (the token still
+    // reads back) does this re-throw — after the AsyncStorage remove — so
+    // auth-js's signOut fails ("Couldn't sign out") instead of claiming it.
+    const store = SecureStore;
+    // A flag, not the error's truthiness: a falsy rejection value must still
+    // count as "the token still reads back" (checker 2026-12-02).
+    let stuck = false;
+    let stuckError: unknown;
     try {
-      await secureRemove(SecureStore, key);
+      await secureRemove(store, key);
     } catch {
-      await AsyncStorage.removeItem(key);
+      try {
+        await store.deleteItemAsync(safe(key));
+      } catch {
+        try {
+          await store.setItemAsync(safe(key), 'null');
+        } catch (e) {
+          stuck = true;
+          stuckError = e;
+        }
+      }
     }
+    // A refusal here goes to auth-js too: a plaintext copy may remain, so the
+    // sign-out must not be claimed.
+    await AsyncStorage.removeItem(key);
+    if (stuck) throw stuckError ?? new Error('auth session could not be removed from the keychain');
   },
 };

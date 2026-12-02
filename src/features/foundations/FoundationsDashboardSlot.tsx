@@ -102,7 +102,11 @@ export function FoundationsDashboardSlot({
           onRead={async () => {
             // Closes only on a write that landed; otherwise the lesson stays up to try again.
             if (await rs.markRead()) setOpen(false);
-            else notify('Not saved', 'This lesson couldn’t be marked as read. Try again, or tap LATER and come back to it.');
+            // A refused WRITE is already told by the shared save-failure notice
+            // (markFoundationsRead does not opt out) — one message per failure,
+            // never two (toddler 2 2026-12-02). Only a mark that never reached
+            // the store (no learner known) needs its own line.
+            else if (!rs.known) notify('Not saved', 'This lesson couldn’t be marked as read. Try again, or tap LATER and come back to it.');
           }}
         />
       ) : null}

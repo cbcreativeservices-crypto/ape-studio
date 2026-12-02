@@ -21,6 +21,7 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { RootStackParamList } from '../../navigation/types';
 import { safeGoBack } from '../../lib/safeGoBack';
 import { MEMBERSHIP_NOT_CONFIRMED } from '../../features/commercial/tier';
+import { holdUpdateReload } from '../../features/updates/autoUpdate';
 import { openSubscriptions, readMembership } from '../../features/exit/api';
 import { formatDate, membershipView, type MembershipCard, type MembershipView, type PlanKind } from '../../features/exit/membershipState';
 import { PROVIDER_NAME, type Provider } from '../../features/exit/survey';
@@ -57,6 +58,12 @@ export function MembershipBillingScreen({ navigation }: Props) {
       alive.current = false;
     };
   }, []);
+
+  // "Manage subscription" sends the app to the BACKGROUND, which is when a
+  // pending OTA update reloads the app (autoUpdate.ts): the person came back to
+  // Home instead of this screen's re-read. No reload while it is open (toddler
+  // P2 2026-12-02, same as the cancel and delete flows).
+  useEffect(() => holdUpdateReload('billing'), []);
 
   // On every focus (first open, and back from the cancel flow) and on return
   // to the app from the store page.

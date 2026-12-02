@@ -11,12 +11,13 @@
  * the code has loaded, i.e. once the server confirmed an ACTIVE instructor.
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Pressable, Share, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 
 import { fetchMyInstructorCode } from '../../features/instructor/api';
 import { CLASS_COPY } from '../../features/instructor/classRules';
 import { useLatchedPress } from '../../lib/latch';
+import { shareText } from '../../lib/shareSheet';
 import { colors, fonts } from '../../theme/tokens';
 
 export function InstructorCodeRow() {
@@ -40,7 +41,7 @@ export function InstructorCodeRow() {
   const onShare = useLatchedPress(async () => {
     if (typeof code !== 'string' || code === 'error' || code === 'loading') return;
     try {
-      await Share.share({
+      await shareText({
         message: `My Pro Audio Training Academy instructor code is ${code}. In the app, open Profile → MY INSTRUCTOR and enter it to share your progress with me.`,
       });
       setNote(null);

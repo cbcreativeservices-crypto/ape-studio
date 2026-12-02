@@ -198,7 +198,7 @@ export function WaveformScreen({ navigation }: Props) {
   // trace, persisted per user, first-ever default ON.
   const [colorsOn, setColorsOn] = useColorModePref();
   // Custom flat-trace colour — applied when the MIDI gradient (COLORS) is off.
-  // The colour-wheel button (member-gated) opens the picker (owner rev 24 / rule).
+  // The colour-wheel button opens the picker (owner rev 24; open to all since 2026-09-13).
   const [waveColor, setWaveColor] = useWaveColorPref();
   const traceColor = waveColor ?? TRACE;
   // Whether the colour popup is showing the full spectrum wheel vs the swatches.
@@ -769,8 +769,8 @@ export function WaveformScreen({ navigation }: Props) {
               >
                 <Text style={[styles.chipText, colorsOn && styles.chipTextGreen]}>COLORS</Text>
               </Pressable>
-              {/* Custom trace colour — discreet color-wheel, member-gated (owner
-                  2026-08-20 rule); non-members get the membership popup. The dot
+              {/* Custom trace colour — discreet color-wheel (owner 2026-08-20
+                  rule); open to everyone since 2026-09-13, no membership popup. The dot
                   shows the current colour. */}
               <View style={[styles.chip, styles.colorChip]}>
                 <View style={[styles.colorDot, { backgroundColor: traceColor }]} />

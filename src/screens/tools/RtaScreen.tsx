@@ -58,7 +58,7 @@
  *  - DOCK (5 keys): BANDS sticky tray (A/B while the glass reacts) · AVG
  *    group tray (averaging α + STD/HI-RES resolution — they interact on
  *    response speed — and the PEAK HOLD reset) · VIEW group tray (COLORS toggle,
- *    member-gated colour wheel, LEVEL weighting Z/A/C, PIANO toggle) · MIC
+ *    colour wheel (open to all since 2026-09-13), LEVEL weighting Z/A/C, PIANO toggle) · MIC
  *    toggle (pause/resume; a tap on the glass too) · SAVE action (exact §7
  *    flow). No continuous param exists, so initialParam names the
  *    teaching-central BANDS tray and the lane hides itself.
@@ -1023,7 +1023,7 @@ export function RtaScreen({ navigation }: Props) {
   // Display toggles (owner 2026-08-05): recolor the bars with the MIDI level
   // ramp (persisted, first-ever default ON — item 7), and a piano keyboard.
   const [colorsOn, setColorsOn] = useColorModePref();
-  // Custom flat bar colour (member-gated) — used when COLORS (the MIDI ramp) is
+  // Custom flat bar colour (open to all since 2026-09-13) — used when COLORS (the MIDI ramp) is
   // off (owner rule 2026-08-20). BAR_HOT is the default gradient's top colour.
   const [rtaColor, setRtaColor] = useToolColorPref('ape:tools:rtaColor');
   // Band-reading cursor, shared by the rack glass and the full screen (owner 2026-10-23).
@@ -1397,8 +1397,8 @@ export function RtaScreen({ navigation }: Props) {
               onPress={() => setColorsOn(!colorsOn)}
               a11yLabel="Toggle MIDI level colors on the display"
             />
-            {/* Custom bar colour — discreet wheel, member-gated (owner rule
-                2026-08-20). Gating lives inside ColorWheelButton, unchanged. */}
+            {/* Custom bar colour — discreet wheel (owner rule 2026-08-20). Open
+                to everyone since 2026-09-13: ColorWheelButton has no gate. */}
             <ColorWheelButton
               style={styles.rtaColorBtn}
               current={rtaColor}
@@ -1442,7 +1442,17 @@ export function RtaScreen({ navigation }: Props) {
     // glass tap now places the cursor; "MIC" read as a mute, so CAPTURE).
     { kind: 'toggle', id: 'mic', label: 'CAPTURE', value: state === 'running', onToggle: state === 'running' ? onStop : onStart },
     // SAVE TRACE — exact §7 flow (onSaveTrace guards on running+bands itself).
-    { kind: 'action', id: 'save', label: justSaved ? 'SAVED ✓' : saveGate.label('SAVE'), onPress: onSaveTrace },
+    {
+      kind: 'action',
+      id: 'save',
+      label: justSaved ? 'SAVED ✓' : saveGate.label('SAVE'),
+      onPress: onSaveTrace,
+      // Greyed while there is nothing live to save (toddler P2 2026-12-02, P1
+      // X1): onSaveTrace returns in silence on exactly this verdict, so the key
+      // looked live and did nothing — the SPL / Waveform / Spectrogram SAVE
+      // keys and the MultiMeter SNAPSHOT already disable the same way.
+      disabled: !(state === 'running' && frameIsLive(frames.meter) && frames.bands != null && frames.bands.centers.length > 0),
+    },
   ];
 
   /** The live glass at any size — the rack stage and the full screen share it.

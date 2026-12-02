@@ -162,13 +162,17 @@ export function useRecordedPlayback(
   );
 
   const stop = useCallback(() => {
-    // A STOP during a render cancels the queued play too.
-    if (pending) seqRef.current++;
+    // A STOP during a render cancels the queued play too. Always, not only when
+    // the `pending` STATE says so (toddler P2 2026-12-02, FO4): a ■ in the same
+    // frame as ▶ ran before that re-render, saw pending=null and let the render
+    // finish and play after the stop. The counter only fences renderAndPlay, so
+    // a bump with no render in flight changes nothing.
+    seqRef.current++;
     playerRef.current?.stop();
     setActive(null);
     setPending(null);
     if (idsRef.current.length === 0) setStatus('idle');
-  }, [pending]);
+  }, []);
 
   useStopWhenSilenced(active != null || pending != null, stop);
   useStopOnClose(stop);

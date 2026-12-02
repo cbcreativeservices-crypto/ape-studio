@@ -74,7 +74,15 @@ import { COPY } from '../../lib/copy';
 import { useCoachMark } from '../../lib/coachMark';
 import { sendFeedback } from '../../lib/feedback';
 import { afterDialogCloses, confirmDialog, notify, useModalHandoff } from '../../lib/confirm';
-import { fetchCorpusTerms, fetchDefinitionsFor, yieldToUi } from '../../features/glossary/corpusFetch';
+import {
+  CORPUS_CONTENT_REV,
+  corpusRevKey,
+  corpusShownKey,
+  fetchCorpusTerms,
+  fetchDefinitionsFor,
+  readShownTotal,
+  yieldToUi,
+} from '../../features/glossary/corpusFetch';
 import {
   aliasMatchLabel,
   formatAlsoCalled,
@@ -634,42 +642,9 @@ const EMPTY_TERMS: { id: string; term: string; achievement_id: string | null; al
  * column. Recorded rather than pretended: this catches additions and removals,
  * which is what Discovery-style batches actually are.
  */
-/**
- * The device copy's content version (owner GO 2026-11-26, must-do D88). The
- * count check above cannot see a change that leaves the count alone — the
- * 2026-11-23 duplicate merge moved 2,125 names into kept cards' `also_called`,
- * and a phone holding an older copy would keep searching without them. A
- * stored copy whose version differs from this one is re-downloaded ONCE, then
- * the count check takes over again.
- *
- * ⛔ Raise this string whenever the server changes the corpus in a way that
- * keeps the term count (renamed headwords, alias-only edits, achievement moves).
- */
-const CORPUS_CONTENT_REV = '2026-11-26-also-called';
-const corpusRevKey = (table: string) => `corpus_rev:${table}`;
-
-/**
- * The SHOWN total the device copy was last downloaded for (owner 2026-11-27: the
- * header "reflects current count and is not static"). `academy_stats.terms` counts
- * every searchable name, so it moves when "Also called" names are added or removed
- * even though the card count does not. When it moves, the copy is downloaded again
- * and the header, counted from that copy, follows. Remembering the total we last
- * downloaded FOR (not comparing it with our own count) means a phone re-downloads
- * at most once per change, even if its count and the server's ever disagree.
- */
-const corpusShownKey = (table: string) => `corpus_shown_total:${table}`;
-
-/** academy_stats.terms, or null when it cannot be read (offline, RPC error). */
-async function readShownTotal(): Promise<number | null> {
-  try {
-    const { data, error } = await supabase.rpc('get_academy_stats');
-    const row = (Array.isArray(data) ? data[0] : data) as { terms?: unknown } | null;
-    const n = row?.terms;
-    return !error && typeof n === 'number' && Number.isFinite(n) ? n : null;
-  } catch {
-    return null;
-  }
-}
+// The content-version mark, the shown-total mark and readShownTotal live in
+// corpusFetch (toddler P2 2026-12-02) so the background save writes the same
+// marks as this screen — see the note there.
 
 async function revalidateCorpus(table: 'glossary' | 'glossary_browse_v', haveCount: number): Promise<void> {
   try {
@@ -2732,21 +2707,6 @@ ${COPY.glossaryFreeAllowance}`,
     };
   }, [resolved, capped, memberGate, openPopupRoot]);
 
-  // Retry for the offline empty-state card. loadAllEntries() does NOT cache a
-  // rejection, so re-running it after reconnecting genuinely re-fetches.
-  const reloadCorpus = useCallback(async () => {
-    setLoadError(false);
-    setLoading(true);
-    try {
-      const all = await loadAllEntries(table);
-      setEntries(all);
-    } catch {
-      setLoadError(true);
-    } finally {
-      setLoading(false);
-    }
-  }, [table]);
-
   const selTopic = topics.find((t) => t.id === selTopicId) ?? null;
   // DATA ISSUE (confirmed 2026-07-18): the `achievements` table has DUPLICATE
   // rows — 28 topic names appear twice (2 different ids), and
@@ -2900,6 +2860,25 @@ ${COPY.glossaryFreeAllowance}`,
     if (!OFFLINE_AVAILABLE) return;
     void corpusStats(table).then(setOfflineStats, () => {});
   }, [table]);
+
+  // Retry for the offline empty-state card. loadAllEntries() does NOT cache a
+  // rejection, so re-running it after reconnecting genuinely re-fetches.
+  // Declared after refreshOfflineStats (toddler P2 2026-12-02): a successful
+  // Retry refreshes the offline counts too, as the focus load does — before,
+  // the offline footer stayed hidden until the screen was left and re-entered.
+  const reloadCorpus = useCallback(async () => {
+    setLoadError(false);
+    setLoading(true);
+    try {
+      const all = await loadAllEntries(table);
+      setEntries(all);
+      refreshOfflineStats();
+    } catch {
+      setLoadError(true);
+    } finally {
+      setLoading(false);
+    }
+  }, [table, refreshOfflineStats]);
 
   // A fresh corpus landed while this Glossary is open (owner 2026-11-27): show it
   // now — the header count and the search move together, so the number shown is

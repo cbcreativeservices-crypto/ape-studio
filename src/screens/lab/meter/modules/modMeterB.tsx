@@ -37,6 +37,7 @@ import { GoalCheck } from '../moduleGoal';
 import { CollapsibleSection } from '../../LabShell';
 import { RackUnit } from '../../rack/RackUnit';
 import { useFirstLabVisit } from '../../rack/learnFirstStore';
+import { getLabPreview } from '../../../../features/lab/labPreviewStore';
 import type { DockParam } from '../../rack/rackTypes';
 import { requireVizSpectral, type VizSpectralModule } from '../skiaGate';
 import {
@@ -663,7 +664,10 @@ export function WaterfallModule(p: MeterModuleProps) {
   // learner's FIRST visit (per device, the shared ape:intro:* first-visit list) the dock opens with
   // only REPLAY and Q RING, the card's first step; the other four keys join after the first move.
   // While the read is out the dock stays short; a failed read shows every key.
-  const firstVisit = useFirstLabVisit('meter-waterfall', true);
+  // A non-member's locked PREVIEW gets the full view and writes no visit (toddler P2 2026-12-02;
+  // LabShell's LS-3 rule): read once at mount, so the first real visit still turns.
+  const [previewAtOpen] = useState(() => getLabPreview().active);
+  const firstVisit = useFirstLabVisit('meter-waterfall', !previewAtOpen);
   const [moved, setMoved] = useState(false);
   const simpleDock = firstVisit !== false && !moved;
   const eqGain = eqGains[eqFilter] ?? 0;

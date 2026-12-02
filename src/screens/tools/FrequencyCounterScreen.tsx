@@ -785,7 +785,8 @@ function LivePitchMode({
             inTune={tunerInTune}
             tuneColor={tunerColor}
             // Tap the display → fullscreen (owner 2026-09-10) — like the other
-            // audio tools; overlay at the screen root, member-gated.
+            // audio tools; overlay at the screen root (full screens open to all
+            // since 2026-09-13 — useFullScreenGate always proceeds).
             onExpand={() => fsGate.gate(() => openVuTuner())}
           />
 

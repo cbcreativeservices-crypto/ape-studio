@@ -18,7 +18,20 @@ import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { colors, fonts } from '../../theme/tokens';
 import { amIAdminRead } from '../../features/employer/api';
+import { supabase } from '../../lib/supabase';
+import { safeSessionResult } from '../../lib/getSessionSafe';
 import type { RootStackParamList } from '../../navigation/types';
+
+/** The signed-in account, read locally. `undefined` = the read stalled
+ *  (unknown, never evidence of a change); `null` = nobody signed in. */
+async function sessionUid(): Promise<string | null | undefined> {
+  try {
+    const { result, timedOut } = await safeSessionResult(supabase.auth.getSession(), 'adminSection');
+    return timedOut ? undefined : result.data.session?.user?.id ?? null;
+  } catch {
+    return undefined;
+  }
+}
 
 export function AdminSection() {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
@@ -30,21 +43,41 @@ export function AdminSection() {
    * app offline lost the ADMIN rows until the app was killed. A failed read
    * now re-asks when Profile is focused again; a clean answer never does.
    * Newest read wins, and nothing lands after unmount.
+   *
+   * KEYED ON THE ACCOUNT (toddler P2, 2026-12-02): a clean answer is kept
+   * only for the account it was asked for. If Profile is still mounted when a
+   * different account is signed in, the old admin rows are hidden and the
+   * question is asked again for the new account. A stalled session read is
+   * never taken as a change.
    */
   const ticket = useRef(0);
   const failed = useRef(true);
+  const askedFor = useRef<string | null | undefined>(undefined);
   const ask = useCallback(() => {
     const mine = ++ticket.current;
-    void amIAdminRead().then((v) => {
+    void (async () => {
+      const uid = await sessionUid();
+      const v = await amIAdminRead();
       if (mine !== ticket.current) return;
       failed.current = v === null;
       if (v !== null) setIsAdmin(v);
-    });
+      // An answer for an account we could not name is asked again next focus.
+      if (uid === undefined) failed.current = true;
+      else if (v !== null) askedFor.current = uid;
+    })();
   }, []);
   useEffect(() => () => void ++ticket.current, []);
   useFocusEffect(
     useCallback(() => {
       if (failed.current) ask();
+      else {
+        const mine = ticket.current;
+        void sessionUid().then((uid) => {
+          if (mine !== ticket.current || uid === undefined || uid === askedFor.current) return;
+          setIsAdmin(false);
+          ask();
+        });
+      }
     }, [ask]),
   );
 

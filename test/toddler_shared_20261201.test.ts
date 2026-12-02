@@ -505,24 +505,16 @@ function sheetCallsIn(sf: ts.SourceFile): string[] {
 /** Reviewed 2026-12-01 — raw sheet opens NOT yet through lib/shareSheet
  *  (openSystemSheet / shareText). Count per file. MAY ONLY SHRINK: migrate a
  *  site and lower/remove its entry (pass 2 migrates the other areas). */
+// Shrunk 2026-12-02 (toddler pass 2 migrated 11 files). The entries left are
+// shareAsync calls that now sit INSIDE openSystemSheet(() => …): this scan
+// counts the call itself, so they stay listed; toddler2_shared's isWrapped()
+// ratchet is the one that proves they are wrapped.
 const RAW_SHEET_ALLOW: Record<string, number> = {
-  'features/credentials/shareCredential.ts': 1,
   'features/credentials/certificatePdf.ts': 1,
   'features/production/packet.ts': 1,
   'features/stageplot/spExport.ts': 1,
-  'screens/instructor/InstructorStudentsScreen.tsx': 1,
-  'screens/lab/calc/CalcResultsScreen.tsx': 1,
-  'screens/lab/calc/CalcWorkflowRunScreen.tsx': 1,
-  'screens/lab/calc/CalcWorkspaceScreen.tsx': 1,
-  // shareAsync already marked by hand (expectSystemSheet + finally: fine for
-  // expo-sharing, which resolves on return); its iOS Share.share is in-process.
   'screens/lab/calc/shareImage.ts': 2,
-  'screens/lab/cymatics/galleryExport.ts': 3,
-  'screens/lab/gameaudio/pages/p22Capstone.tsx': 1,
-  'screens/profile/InstructorCodeRow.tsx': 1,
-  'screens/profile/PublicPageRow.tsx': 1,
-  'screens/tools/ExposureMonitorScreen.tsx': 1,
-  'screens/tools/MeasurementLibraryScreen.tsx': 1,
+  'screens/lab/cymatics/galleryExport.ts': 2,
 };
 
 describe('ratchet: share / save sheets open through lib/shareSheet (allowlist only shrinks)', () => {

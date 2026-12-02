@@ -126,7 +126,7 @@ const EYRING: Workspace = {
         // printed an Eyring RT60 of 0 s. → the "check your inputs" state.
         if (!(a > 0 && a < 1)) throw new Error('average absorption must be between 0 and 1');
         const sabine = (SABINE_K * V) / (S * a);
-        const eyring = (SABINE_K * V) / (-S * Math.log(1 - a));
+        const eyring = (SABINE_K * V) / (-S * Math.log1p(-a));
         return [
           { label: 'RT60 (EYRING)', value: eyring, quantity: 'time', meaning: 'time:rt60', unit: 's' },
           { label: 'RT60 (SABINE)', value: sabine, quantity: 'time', unit: 's', chainable: false },
@@ -142,11 +142,11 @@ const EYRING: Workspace = {
         const S = n(v.surf);
         const a = n(v.aBar);
         const sabine = (SABINE_K * V) / (S * a);
-        const eyring = (SABINE_K * V) / (-S * Math.log(1 - a));
+        const eyring = (SABINE_K * V) / (-S * Math.log1p(-a));
         return [
           `Sabine: 0.161 × ${fmt(V)} ÷ (${fmt(S)} × ${fmt(a)}) = ${fmt(sabine)} s.`,
-          `Eyring uses −ln(1−ā) = −ln(${fmt(1 - a)}) = ${fmt(-Math.log(1 - a))} in place of ā.`,
-          `Eyring: 0.161 × ${fmt(V)} ÷ (${fmt(S)} × ${fmt(-Math.log(1 - a))}) = ${fmt(eyring)} s — ${fmt(((sabine - eyring) / sabine) * 100)}% shorter than Sabine, so Sabine reads ${fmt(((sabine - eyring) / eyring) * 100)}% long.`,
+          `Eyring uses −ln(1−ā) = −ln(${fmt(1 - a)}) = ${fmt(-Math.log1p(-a))} in place of ā.`,
+          `Eyring: 0.161 × ${fmt(V)} ÷ (${fmt(S)} × ${fmt(-Math.log1p(-a))}) = ${fmt(eyring)} s — ${fmt(((sabine - eyring) / sabine) * 100)}% shorter than Sabine, so Sabine reads ${fmt(((sabine - eyring) / eyring) * 100)}% long.`,
         ];
       },
     },

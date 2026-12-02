@@ -9,12 +9,14 @@
  * open. A null (not verified, revoked) also draws nothing.
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Pressable, Share, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { useFocusEffect } from '@react-navigation/native';
 
 import { myEmployerPublicToken } from '../../features/employer/api';
 import { employerPageUrl } from '../../features/employer/publicPage';
 import type { VerifierKind } from '../../features/employer/verifierKind';
 import { useLatchedPress } from '../../lib/latch';
+import { shareText } from '../../lib/shareSheet';
 import { notify } from '../../lib/confirm';
 import { colors, fonts } from '../../theme/tokens';
 
@@ -32,11 +34,25 @@ export function PublicPageRow({ kind }: { kind: VerifierKind }) {
   useEffect(() => {
     void load();
   }, [load]);
+  // NO LINK YET IS ASKED AGAIN (toddler P2, 2026-12-02). Profile is a TAB that
+  // stays mounted, and a failed read answers null exactly like "no page": one
+  // dropped read (airplane mode at the first open) hid the row for the rest of
+  // the app session. Each return to Profile asks again while there is no link;
+  // a link already shown is never re-read.
+  const urlRef = useRef(url);
+  urlRef.current = url;
+  const seen = useRef(false);
+  useFocusEffect(
+    useCallback(() => {
+      if (seen.current && !urlRef.current) void load();
+      seen.current = true;
+    }, [load]),
+  );
 
   const onShare = useLatchedPress(async () => {
     if (!url) return;
     try {
-      await Share.share({
+      await shareText({
         message:
           kind === 'instructor'
             ? `My verified instructor page on Pro Audio Training Academy: ${url}`

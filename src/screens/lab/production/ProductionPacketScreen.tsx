@@ -36,6 +36,7 @@ import { AccuracyNote } from '../../../components/AccuracyNote';
 import type { RootStackParamList } from '../../../navigation/types';
 import { notify } from '../../../lib/confirm';
 import { useLatchedPress } from '../../../lib/latch';
+import { openSystemSheet } from '../../../lib/shareSheet';
 import { safeGoBack } from '../../../lib/safeGoBack';
 import { resolveLab } from '../../../features/production/schema';
 import { projectLeftItems, readProject, type LeftItem } from '../../../features/production/readiness';
@@ -128,7 +129,7 @@ export function ProductionPacketScreen() {
     if (!project || !built) return;
     setExportNote(null);
     const printed = nextRevision(project);
-    const res = await exportPacketPdf({ project: printed, stages: built.stages, report: built.report });
+    const res = await exportPacketPdf({ project: printed, stages: built.stages, report: built.report }, openSystemSheet);
     if (res.ok) {
       const saved = await projectStore().recordExport(lab, project.id, printed.revision);
       if (saved) {
@@ -296,7 +297,9 @@ export function ProductionPacketScreen() {
                   {c.next ? (
                     <Pressable
                       style={styles.leftRow}
-                      onPress={() => (navigation as unknown as { navigate: (route: string) => void }).navigate(c.next!.route)}
+                      // `pop: true` (toddler P2 2026-12-02, mirrors kit/LabEndScreen): a lab
+                      // already lower in the stack is gone BACK to, not pushed a second time.
+                      onPress={() => (navigation as unknown as { navigate: (route: string, params?: undefined, opts?: { pop: boolean }) => void }).navigate(c.next!.route, undefined, { pop: true })}
                       accessibilityRole="button"
                       accessibilityLabel={`${done ? 'Up next' : 'After this lab'}: ${c.next.title}${c.next.why ? `, ${c.next.why}` : ''}. Opens it.`}
                     >

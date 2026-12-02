@@ -86,7 +86,7 @@ describe('MultiMeter: MEASUREMENT SNAPSHOT is greyed while nothing is live', () 
 
 describe('Tools hub: a refused mic that is later allowed recovers on return', () => {
   const src = read('src/screens/tools/hubPreviewEngine.ts');
-  const at = src.indexOf("if (!(isFocused && appActive && state === 'denied')) return undefined;");
+  const at = src.indexOf("if (!(isFocused && appActive && (state === 'denied' || state === 'error'))) return undefined;"); // P2: 'error' shares it
   const body = src.slice(at, src.indexOf('const stopForNavigation', at));
 
   it('retries from denied only on focus / foreground, never on its own state change', () => {

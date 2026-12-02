@@ -74,7 +74,9 @@ import {
   toggleTermList,
   removeBookmarks,
   useBookmarks,
+  useBookmarksUnreadable,
   useTermList,
+  useTermListUnreadable,
 } from '../../features/flags/flaggedStore';
 import { BookmarkIcon, TermSelectIcons } from '../../features/flags/TermSelectIcons';
 import { consumeDevPreview } from '../../features/dev/devPreview';
@@ -157,6 +159,10 @@ const SHOW_MEDIA_KEY = 'ape:fcShowMedia';
 /** Show/hide the tappable in-definition glossary links — device-global, default
  *  ON (owner 2026-08-13). Toggling on any card applies to every definition. */
 const SHOW_LINKS_KEY = 'ape:fcShowLinks';
+/** A saved list (custom / bookmarks / known) whose stored copy could not be
+ *  read — the Glossary's CUSTOM_UNREADABLE pattern (toddler 2 2026-12-02). */
+const SAVED_LIST_UNREADABLE =
+  'This saved list couldn’t be read on this device just now. Nothing has been removed — it’ll show again once the list can be read.';
 
 /**
  * In-definition links: names that link only as the card spells them, keyed by
@@ -481,6 +487,13 @@ export function FlashcardsScreen({ navigation, route }: Props) {
   // shows it UNIONED with the per-topic known-hidden cards, so ✓-marks made in
   // any term list show up here too (Booth 2026-07-18 fix).
   const knownList = useTermList('known');
+  // A stored list that could NOT be read is the empty stand-in, not the saved
+  // list (D51; the Glossary twin, hunt 13): its popup and its filtered deck
+  // say so instead of "No terms in this set" / "No cards match" (toddler 2
+  // 2026-12-02).
+  const bookmarksUnreadable = useBookmarksUnreadable(achievementId);
+  const starredUnreadable = useTermListUnreadable('starred');
+  const knownUnreadable = useTermListUnreadable('known');
   const [error, setError] = useState<string | null>(null);
   const [idx, setIdx] = useState(0);
   const [level, setLevel] = useState(0);
@@ -1130,6 +1143,14 @@ export function FlashcardsScreen({ navigation, route }: Props) {
       .map((it) => ({ id: it.id, term: it.term }))
       .sort((a, b) => a.term.localeCompare(b.term));
   }, [termList, globalListIds, itemsById, listMembers, items, states]);
+  /** The open popup's own stored list could not be read (toddler 2 2026-12-02). */
+  const popupListUnreadable =
+    (termList?.key === 'starred' && starredUnreadable) ||
+    (termList?.key === 'bookmark' && bookmarksUnreadable) ||
+    (termList?.key === 'known' && knownUnreadable);
+  /** A lit list chip whose stored list could not be read (toddler 2 2026-12-02). */
+  const deckListUnreadable =
+    (starredOnly && starredUnreadable) || (bookmarkedOnly && bookmarksUnreadable) || (showKnown && knownUnreadable);
 
   // ---- In-definition glossary term links (Booth 2026-07-18) ----
   // Terms of THIS topic appearing inside a definition are highlighted and
@@ -2179,7 +2200,9 @@ export function FlashcardsScreen({ navigation, route }: Props) {
           ) : (
             <View style={[styles.card, { justifyContent: 'center' }]}>
               <Text style={styles.term}>No cards match</Text>
-              <Text style={styles.hint}>Adjust the filter buttons above to see cards</Text>
+              <Text style={styles.hint}>
+                {deckListUnreadable ? SAVED_LIST_UNREADABLE : 'Adjust the filter buttons above to see cards'}
+              </Text>
             </View>
           )}
         </View>
@@ -2522,8 +2545,11 @@ export function FlashcardsScreen({ navigation, route }: Props) {
           />
           <View style={styles.tlCard}>
             <Text style={styles.tlTitle}>
-              {termList?.title} · {termListRows.length}
+              {termList?.title}{popupListUnreadable ? '' : ` · ${termListRows.length}`}
             </Text>
+            {popupListUnreadable ? (
+              <Text style={styles.tlEmpty}>{SAVED_LIST_UNREADABLE}</Text>
+            ) : null}
             {globalListIds && listFetch === 'failed' ? (
               <Text style={styles.tlEmpty}>
                 Some terms in this list could not be loaded. Check your connection and open it again.
@@ -2567,7 +2593,7 @@ export function FlashcardsScreen({ navigation, route }: Props) {
               />
             ) : globalListIds && listFetch === 'loading' ? (
               <Text style={styles.tlEmpty}>Loading…</Text>
-            ) : globalListIds && listFetch === 'failed' ? null : (
+            ) : (globalListIds && listFetch === 'failed') || popupListUnreadable ? null : (
               <Text style={styles.tlEmpty}>No terms in this set.</Text>
             )}
             <Pressable accessibilityRole="button" style={styles.tlClose} onPress={() => setTermList(null)}>

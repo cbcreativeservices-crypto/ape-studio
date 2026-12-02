@@ -24,7 +24,8 @@ import { memo, useCallback, useMemo, useRef, useState } from 'react';
 import { BACK_HIT_SLOP } from '../../components/backHitSlop';
 // `Alert` is imported by nobody here any more — the only mention is a comment
 // explaining why confirmDialog replaced it. Dropped with the Modal swap.
-import { FlatList, Pressable, Share, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { FlatList, Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { shareText } from '../../lib/shareSheet';
 // ⛔ DimModal, not react-native's Modal: the full-screen measurement view was
 //    the last modal in the app that could light a dark room to full
 //    brightness in Low-Light Production Mode.
@@ -130,7 +131,7 @@ async function shareMeasurementsNow(ms: SavedMeasurement[]): Promise<void> {
   const footer = shareFooterBlock().join('\n');
   const body = `${header}\n\n${middle}\n\n${footer}`;
   try {
-    await Share.share({
+    await shareText({
       title: ms.length === 1 ? ms[0].title : `${BRAND.name} — saved measurements`,
       message: body,
     });

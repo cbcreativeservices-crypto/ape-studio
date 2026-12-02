@@ -100,6 +100,9 @@ export function usePostGate(opts: {
 } = {}): PostGate {
   const navigation = useNavigation() as unknown as { navigate: (route: string, params?: object) => void };
   const focused = useIsFocused();
+  /** In front NOW (read after an await, so a ref, never the render's value). */
+  const inFront = useRef(true);
+  inFront.current = focused && (opts.active ?? true);
   const flags = useForumFlags();
   // One popup goes before the next comes, and nothing opens while one is still
   // fading (iOS refuses to present then): the house hand-off.
@@ -139,6 +142,10 @@ export function usePostGate(opts: {
       const fresh = await fetchPostStanding();
       if (!mounted.current) return;
       setChecking(false);
+      // The member moved on while this was read (opened a topic, switched
+      // tab): never push the composer or a popup over where they went
+      // (toddler pass 2; the CODE-1-32 rule DiscussLabLink keeps).
+      if (!inFront.current) return;
       const standing = fresh.ok ? fresh.value : known;
       const step = fresh.ok ? decide(fresh.value, where) : (first ?? { kind: 'open' as const });
       if (step.kind === 'open') {

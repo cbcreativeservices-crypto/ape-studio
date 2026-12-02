@@ -203,7 +203,31 @@ export async function signOutThisDevice(): Promise<void> {
   markIntentionalSignOut();
   const auth = supabase.auth as unknown as { _removeSession?: () => Promise<void> };
   if (typeof auth._removeSession === 'function') {
-    await softDeadline(async () => await auth._removeSession?.(), undefined, 'removeSession', 5000);
+    // ⛔ A REFUSED LOCAL REMOVAL IS RETRIED, NOT SWALLOWED (toddler P2 check,
+    // 2026-12-02, X1). authStorage.removeItem now REJECTS when the keychain
+    // could neither delete nor overwrite the stored session (it still reads
+    // back); the bounded wrapper turned that into "done" and the device carried on
+    // as signed out. One direct retry of the local half — never the public
+    // signOut(), whose server call could land late and remove a newer sign-in
+    // — and only while no newer sign-in has started. A stall is not retried
+    // (a second removal would race the first). Still never rejects.
+    const removeLocal = () =>
+      softDeadline<'removed' | 'threw' | 'stalled'>(
+        async () => {
+          try {
+            await auth._removeSession?.();
+            return 'removed';
+          } catch {
+            return 'threw';
+          }
+        },
+        'stalled',
+        'removeSession',
+        5000,
+      );
+    if ((await removeLocal()) === 'threw' && gen === signInAttempt && (await removeLocal()) === 'threw') {
+      console.warn('[auth] signOutThisDevice: the stored session could not be removed');
+    }
   } else {
     // A supabase-js without the private local half: the public sign-out, bounded.
     await softDeadline(async () => void (await supabase.auth.signOut({ scope: 'local' })), undefined, 'signOut', 8000);
@@ -257,7 +281,23 @@ export async function signOutLocalRefusing(ms: number): Promise<{ error: Error |
       error: e as Error,
     }));
   }
-  await softDeadline(async () => await auth._removeSession?.(), undefined, 'removeSession', 5000);
+  // A refused removal (the session still reads back — authStorage.removeItem
+  // rejects only then) is a failure like any other: { error }, never "signed
+  // out" (toddler P2 check, 2026-12-02, X1). The caller re-reads the session.
+  const removed = await softDeadline<'removed' | 'threw' | 'stalled'>(
+    async () => {
+      try {
+        await auth._removeSession?.();
+        return 'removed';
+      } catch {
+        return 'threw';
+      }
+    },
+    'stalled',
+    'removeSession',
+    5000,
+  );
+  if (removed === 'threw') return { error: new Error('signOut failed: the stored session could not be removed') };
   return { error: null };
 }
 

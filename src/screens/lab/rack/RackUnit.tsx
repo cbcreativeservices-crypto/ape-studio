@@ -828,6 +828,10 @@ export function RackUnit({
                   value=""
                   variant="key"
                   frameTint={p.tint}
+                  // `disabled` (toddler P2 2026-12-02): dimmed, a no-op (the
+                  // key itself refuses the press), and announced as disabled,
+                  // never a live-looking key that silently does nothing.
+                  disabled={p.disabled}
                   onPress={p.leavesFull ? () => leaveFullThen(p.onPress) : p.onPress}
                   a11y={p.label}
                 />

@@ -866,6 +866,16 @@ export function MultiMeterScreen({ navigation }: Props) {
   const onStopRef = useRef(onStop);
   onStopRef.current = onStop;
   const releasedForBgRef = useRef(false);
+  // Focus, live for the AppState handler (toddler P2 2026-12-02 — see below).
+  const isFocusedRef = useRef(isFocused);
+  isFocusedRef.current = isFocused;
+  const resumeOnFocusRef = useRef(false);
+  useEffect(() => {
+    if (isFocused && resumeOnFocusRef.current) {
+      resumeOnFocusRef.current = false;
+      onStartRef.current();
+    }
+  }, [isFocused]);
   useEffect(() => {
     const sub = AppState.addEventListener('change', (s) => {
       if (!micReleaseOnBackgroundEnabled()) return; // OFF → keep the warm session
@@ -898,6 +908,14 @@ export function MultiMeterScreen({ navigation }: Props) {
         }
       } else if (s === 'active' && releasedForBgRef.current) {
         releasedForBgRef.current = false;
+        // NOT BEHIND ANOTHER SCREEN (toddler P2 2026-12-02): a notification or
+        // deep link opened while the app was away can push a screen over this
+        // one before 'active' arrives; starting now opened the mic behind it,
+        // where no blur cleanup would close it (spec §18). Resume on return.
+        if (!isFocusedRef.current) {
+          resumeOnFocusRef.current = true;
+          return;
+        }
         onStartRef.current(); // resume on return — re-acquires (cold, since released)
       }
     });

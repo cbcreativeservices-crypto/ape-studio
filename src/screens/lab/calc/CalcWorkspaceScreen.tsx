@@ -8,7 +8,7 @@
  */
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { BACK_HIT_SLOP } from '../../../components/backHitSlop';
-import { Pressable, ScrollView, Share, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { afterDialogCloses, confirmDialog, notify } from '../../../lib/confirm';
 import { LinearGradient } from 'expo-linear-gradient';
 import { KeyboardAwareScrollView } from '../../../features/keyboard/keyboardControllerSafe';
@@ -40,6 +40,7 @@ import { calcAllowanceAction, calcGuestUsedUpPanel, calcHalfwayBody, calcLastOne
 // and centred instead of stretching rows 990 pt wide. No-op on a phone.
 import { cardColumn } from '../../../theme/readingColumn';
 import { safeGoBack } from '../../../lib/safeGoBack';
+import { shareText as shareTextSheet } from '../../../lib/shareSheet';
 // Screen Guide (2026-10-31): the header ⓘ "this screen, explained", built for
 // THIS calculator and calculation (calcScreenGuides.ts); the ✓ VERIFIED chip
 // stays (calculators keep AccuracyNote variant "calc") and the key sits beside it.
@@ -405,7 +406,7 @@ export function CalcWorkspaceScreen() {
       notes: [fn.note, ws.warnings].filter((x): x is string => !!x),
       createdAtISO: new Date().toISOString(),
     });
-    Share.share({ message: reportToText(report) }).catch(() => {});
+    shareTextSheet({ message: reportToText(report) }).catch(() => {});
   };
 
   function formatOut(o: Extract<OutputVal, { value: number }>, extraIdx: number): string {

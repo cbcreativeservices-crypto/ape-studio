@@ -16,6 +16,8 @@
 import { supabase } from '../../lib/supabase';
 import { withDeadline } from '../../lib/boundedCall';
 import { LIMITS, readableError, reportDetail } from './rules';
+import { safeSessionResult } from '../../lib/getSessionSafe';
+import { sessionKindOf } from '../forum/rules.ts';
 import { registerLocalStoreReset } from '../storage/localStoreRegistry';
 import { contactKindOf, type ContactKind } from '../employer/verifierKind.ts';
 import { sampleForumOn } from '../forum/sampleSwitch.ts';
@@ -48,6 +50,33 @@ import {
 export const ACTION_FAILED = 'Something went wrong, so that didn’t go through. Try again.';
 
 export { LIMITS, readableError };
+
+/** What an UNKNOWN session reads instead of "Sign in" — readableError's own
+ *  offline words, so no new copy. */
+export const ACCOUNT_UNREACHED = 'No connection. Try again.';
+
+/**
+ * A server answer that says "Sign in" is believed only when the phone KNOWS
+ * nobody is signed in (toddler pass 2, 2026-12-02; the forum's failChecked
+ * rule). readableError turns "permission denied for function" and "sign in
+ * first" into sign-in words, and the screens then draw SIGN IN — but a member
+ * whose token refresh failed on a flaky network reaches the server on the
+ * anonymous key and gets exactly that refusal. A stalled session read, or a
+ * real session, is UNKNOWN: it reads as "No connection" with RETRY. A known
+ * no-session (or the app's anonymous meter session) keeps the sign-in words.
+ * Every directory read and write maps its error through this.
+ */
+export async function signInChecked(text: string): Promise<string> {
+  if (!/\bSign in\b/.test(text)) return text;
+  let session: 'none' | 'present' | 'unknown' = 'unknown';
+  try {
+    const { result, timedOut } = await safeSessionResult(supabase.auth.getSession(), 'directory');
+    session = sessionKindOf(result?.data?.session, timedOut);
+  } catch {
+    session = 'unknown';
+  }
+  return session === 'none' ? text : ACCOUNT_UNREACHED;
+}
 
 /* ── Taxonomy ─────────────────────────────────────────────────────────── */
 
@@ -180,7 +209,7 @@ export async function fetchMyCommunityProfile(): Promise<MyProfileLoad> {
   if (sampleDirectoryOn()) return sampleMyProfile(); // dev preview only
   try {
     const { data, error } = await supabase.rpc('community_profile_mine');
-    if (error) return { status: 'error', error: readableError(error.message) };
+    if (error) return { status: 'error', error: await signInChecked(readableError(error.message)) };
     const r = (data as Record<string, unknown>[] | null)?.[0];
     if (!r) return { status: 'none' };
     const arr = (v: unknown): string[] => (Array.isArray(v) ? (v as string[]) : []);
@@ -231,7 +260,7 @@ export async function saveCommunityProfile(p: CommunityProfile): Promise<SaveRes
       p_open_to: p.openTo,
       p_languages: p.languages,
     });
-    return error ? { ok: false, error: readableError(error.message) } : { ok: true };
+    return error ? { ok: false, error: await signInChecked(readableError(error.message)) } : { ok: true };
   } catch {
     return { ok: false, error: 'No connection. Your changes are still here. Try again.' };
   }
@@ -241,7 +270,7 @@ export async function setFeaturedCredentials(ids: string[]): Promise<SaveResult>
   if (sampleDirectoryOn()) return sampleSetFeatured(ids); // dev preview only
   try {
     const { error } = await supabase.rpc('community_profile_set_credentials', { p_ids: ids });
-    return error ? { ok: false, error: readableError(error.message) } : { ok: true };
+    return error ? { ok: false, error: await signInChecked(readableError(error.message)) } : { ok: true };
   } catch {
     // supabase-js RESOLVES with `{ error }` on a network failure — that path
     // goes through readableError above. Only a genuine thrown exception
@@ -261,7 +290,7 @@ export async function publishCommunityProfile(on: boolean, adult = false): Promi
       p_adult: adult,
       p_policy_version: DIRECTORY_POLICY_VERSION,
     });
-    return error ? { ok: false, error: readableError(error.message) } : { ok: true };
+    return error ? { ok: false, error: await signInChecked(readableError(error.message)) } : { ok: true };
   } catch {
     // supabase-js RESOLVES with `{ error }` on a network failure — that path
     // goes through readableError above. Only a genuine thrown exception
@@ -274,7 +303,7 @@ export async function setDiscoverable(on: boolean): Promise<SaveResult> {
   if (sampleDirectoryOn()) return sampleSetSwitch('discoverable', on); // dev preview only
   try {
     const { error } = await supabase.rpc('community_profile_set_discoverable', { p_on: on });
-    return error ? { ok: false, error: readableError(error.message) } : { ok: true };
+    return error ? { ok: false, error: await signInChecked(readableError(error.message)) } : { ok: true };
   } catch {
     // supabase-js RESOLVES with `{ error }` on a network failure — that path
     // goes through readableError above. Only a genuine thrown exception
@@ -287,7 +316,7 @@ export async function setContactEnabled(on: boolean): Promise<SaveResult> {
   if (sampleDirectoryOn()) return sampleSetSwitch('contactEnabled', on); // dev preview only
   try {
     const { error } = await supabase.rpc('community_profile_set_contact', { p_on: on });
-    return error ? { ok: false, error: readableError(error.message) } : { ok: true };
+    return error ? { ok: false, error: await signInChecked(readableError(error.message)) } : { ok: true };
   } catch {
     // supabase-js RESOLVES with `{ error }` on a network failure — that path
     // goes through readableError above. Only a genuine thrown exception
@@ -300,7 +329,7 @@ export async function deleteCommunityProfile(): Promise<SaveResult> {
   if (sampleDirectoryOn()) return sampleDeleteProfile(); // dev preview only
   try {
     const { error } = await supabase.rpc('community_profile_delete');
-    return error ? { ok: false, error: readableError(error.message) } : { ok: true };
+    return error ? { ok: false, error: await signInChecked(readableError(error.message)) } : { ok: true };
   } catch {
     // supabase-js RESOLVES with `{ error }` on a network failure — that path
     // goes through readableError above. Only a genuine thrown exception
@@ -378,7 +407,7 @@ export async function searchDirectory(
       'directory_search',
       10000,
     );
-    if (error) return { status: 'error', error: readableError(error.message) };
+    if (error) return { status: 'error', error: await signInChecked(readableError(error.message)) };
     const rows = (data ?? []) as Record<string, unknown>[];
     return {
       status: 'ok',
@@ -592,7 +621,7 @@ export async function fetchContactThreads(): Promise<ListResult<ContactThread>> 
   if (sampleDirectoryOn()) return sampleThreads(); // dev preview only
   try {
     const { data, error } = await supabase.rpc('contact_threads');
-    if (error) return { ok: false, error: readableError(error.message) };
+    if (error) return { ok: false, error: await signInChecked(readableError(error.message)) };
     const rows = ((data ?? []) as Record<string, unknown>[]).map((r) => ({
       id: r.id as string,
       direction: (r.direction as 'incoming' | 'outgoing') ?? 'incoming',
@@ -629,7 +658,7 @@ export async function fetchThreadMessages(requestId: string): Promise<ListResult
   if (sampleDirectoryOn()) return sampleMessages(requestId);
   try {
     const { data, error } = await supabase.rpc('contact_thread_messages', { p_request_id: requestId });
-    if (error) return { ok: false, error: readableError(error.message) };
+    if (error) return { ok: false, error: await signInChecked(readableError(error.message)) };
     const rows = ((data ?? []) as Record<string, unknown>[]).map((r) => ({
       id: r.id as string,
       mine: !!r.mine,
@@ -654,7 +683,7 @@ export async function sendContactRequest(
       p_purpose: purpose,
       p_message: message,
     });
-    return error ? { ok: false, error: readableError(error.message) } : { ok: true };
+    return error ? { ok: false, error: await signInChecked(readableError(error.message)) } : { ok: true };
   } catch {
     // supabase-js RESOLVES with `{ error }` on a network failure — that path
     // goes through readableError above. Only a genuine thrown exception
@@ -670,7 +699,7 @@ export async function respondToRequest(
   if (sampleDirectoryOn()) return sampleRespond(id, action);
   try {
     const { error } = await supabase.rpc('contact_request_respond', { p_id: id, p_action: action });
-    return error ? { ok: false, error: readableError(error.message) } : { ok: true };
+    return error ? { ok: false, error: await signInChecked(readableError(error.message)) } : { ok: true };
   } catch {
     // supabase-js RESOLVES with `{ error }` on a network failure — that path
     // goes through readableError above. Only a genuine thrown exception
@@ -745,7 +774,7 @@ export async function sendThreadMessage(requestId: string, body: string, clientM
         p_body: body,
       }));
     }
-    return error ? { ok: false, error: readableError(error.message) } : { ok: true };
+    return error ? { ok: false, error: await signInChecked(readableError(error.message)) } : { ok: true };
   } catch {
     // supabase-js RESOLVES with `{ error }` on a network failure — that path
     // goes through readableError above. Only a genuine thrown exception
@@ -774,7 +803,7 @@ export async function blockThread(requestId: string, on = true): Promise<SaveRes
       p_request_id: requestId,
       p_on: on,
     });
-    return error ? { ok: false, error: readableError(error.message) } : { ok: true };
+    return error ? { ok: false, error: await signInChecked(readableError(error.message)) } : { ok: true };
   } catch {
     // supabase-js RESOLVES with `{ error }` on a network failure — that path
     // goes through readableError above. Only a genuine thrown exception
@@ -789,7 +818,7 @@ export async function blockMember(token: string, on = true): Promise<SaveResult>
   if (sampleDirectoryOn()) return sampleBlockMember(token, on); // dev preview only
   try {
     const { error } = await supabase.rpc('contact_block', { p_token: token, p_on: on });
-    return error ? { ok: false, error: readableError(error.message) } : { ok: true };
+    return error ? { ok: false, error: await signInChecked(readableError(error.message)) } : { ok: true };
   } catch {
     // supabase-js RESOLVES with `{ error }` on a network failure — that path
     // goes through readableError above. Only a genuine thrown exception
@@ -816,7 +845,7 @@ export async function reportMember(input: {
       // CODE-1-28): both report sheets sent the box exactly as typed.
       p_detail: reportDetail(input.detail),
     });
-    return error ? { ok: false, error: readableError(error.message) } : { ok: true };
+    return error ? { ok: false, error: await signInChecked(readableError(error.message)) } : { ok: true };
   } catch {
     // supabase-js RESOLVES with `{ error }` on a network failure — that path
     // goes through readableError above. Only a genuine thrown exception

@@ -35,6 +35,9 @@ import { registryUrl } from '../profile/registry';
 import type { CertificateRequest } from './certificatePdf';
 import { certificateImageAvailable, useCertificateImage } from './useCertificateImage';
 
+/** Time for the off-screen card to repaint a changed name before view-shot. */
+const NAME_REPAINT_MS = 250;
+
 export function CredentialShareRow({
   credentialName,
   certificate,
@@ -108,10 +111,13 @@ export function CredentialShareRow({
   // setMessage and showed under a certificate nobody had touched. A row that
   // has unmounted reports nothing.
   const mounted = useRef(false);
+  /** SHARE QR's repaint beat; cleared on unmount, so a closed row shares nothing. */
+  const settle = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(() => {
     mounted.current = true;
     return () => {
       mounted.current = false;
+      if (settle.current) clearTimeout(settle.current);
     };
   }, []);
   const say = useCallback(
@@ -158,6 +164,30 @@ export function CredentialShareRow({
       return;
     }
     setBusy('qr');
+    // THE NAME AS IT IS NOW (toddler P2, 2026-12-02). The reads above run once
+    // at mount, and Profile is a TAB that stays mounted: a member who changed
+    // "Name on your certificates" further down the same screen sent a card
+    // carrying the OLD name. Read the server copy again (the one the QR's page
+    // shows) and let the card repaint before it is photographed.
+    let fresh: string | null;
+    try {
+      fresh = await fetchMyRegistryName();
+    } catch {
+      setBusy(null);
+      setLoadNonce((n) => n + 1);
+      say(shareOutcomeMessage({ ok: false, reason: 'failed' }, 'QR'));
+      return;
+    }
+    // Closed during the read: no beat is started after the unmount cleanup ran.
+    if (!mounted.current) return;
+    const nameNow = fresh ?? 'Academy Member';
+    if (nameNow !== holderName) {
+      setHolderName(nameNow);
+      // A settle beat for the off-screen card to repaint (useCertificateImage's way).
+      await new Promise((done) => {
+        settle.current = setTimeout(done, NAME_REPAINT_MS);
+      });
+    }
     const ok = await captureAndShare(
       cardRef.current,
       'Your credential',
@@ -168,7 +198,7 @@ export function CredentialShareRow({
     // cancelled", so this cannot distinguish them — it says the one thing that
     // is true either way rather than guessing.
     say(ok ? null : 'Could not share the QR image. You can copy the link instead.');
-  }, [token, tokenFailed, nameFailed, url, say]);
+  }, [token, tokenFailed, nameFailed, holderName, url, say]);
 
   const imageNow = useCallback(async () => {
     if (!certificate) return;

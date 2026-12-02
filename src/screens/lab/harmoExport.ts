@@ -14,6 +14,7 @@
 import { Platform } from 'react-native';
 import { optionalModule } from '../../features/tools/capture/optionalModule';
 import * as shareImage from './calc/shareImage';
+import { openSystemSheet } from '../../lib/shareSheet';
 
 type ViewShotLib = {
   captureRef: (
@@ -103,7 +104,8 @@ export async function printCard(ref: unknown): Promise<boolean> {
   if (!vs || !pr || ref == null) return false;
   try {
     const uri = await vs.captureRef(ref, { format: 'png', quality: 1, result: 'tmpfile' });
-    await pr.printAsync({ uri: asFileUri(uri) });
+    // through lib/shareSheet: the print dialog must not trip the leave-the-app mute (toddler P2 2026-12-02)
+    await openSystemSheet(() => pr.printAsync({ uri: asFileUri(uri) }));
     return true;
   } catch {
     return false;

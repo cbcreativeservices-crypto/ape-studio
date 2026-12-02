@@ -8,8 +8,8 @@
  * failures return false so the caller can say "needs the next app build" and
  * point at share-as-text — never a dead or lying control.
  */
-import { expectSystemSheet } from '../../../features/audio/leaveAppMute';
 import { Platform, Share } from 'react-native';
+import { openSystemSheet } from '../../../lib/shareSheet';
 import { optionalModule } from '../../../features/tools/capture/optionalModule';
 
 type ViewShotLib = {
@@ -60,18 +60,15 @@ export async function captureAndShare(ref: unknown, dialogTitle: string, message
       // Both, in one sheet: the picture AND the words that say whose it is and
       // where to find more. Messages renders the URL in the text as a tappable
       // link, which the file-only path cannot do.
-      await Share.share({ url: uri, message }, { dialogTitle });
+      await openSystemSheet(() => Share.share({ url: uri, message }, { dialogTitle }));
       return true;
     }
     const ok = await sh.isAvailableAsync();
     if (!ok) return false;
     // The sheet is ours: opening it is not leaving the app (no auto-mute).
-    const endSheet = expectSystemSheet();
-    try {
-      await sh.shareAsync(uri, { mimeType: 'image/png', dialogTitle, UTI: 'public.png' });
-    } finally {
-      endSheet();
-    }
+    // openSystemSheet holds the mark until the app is back (or the sheet
+    // failed), the same hand-marking this site did with expectSystemSheet.
+    await openSystemSheet(() => sh.shareAsync(uri, { mimeType: 'image/png', dialogTitle, UTI: 'public.png' }));
     return true;
   } catch {
     return false;

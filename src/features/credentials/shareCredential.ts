@@ -30,6 +30,7 @@
  */
 import { Share } from 'react-native';
 
+import { shareText } from '../../lib/shareSheet';
 import { optionalModule } from '../tools/capture/optionalModule';
 import { fetchMyQrTokenOrThrow } from '../profile/api';
 import { registryUrl } from '../profile/registry';
@@ -105,7 +106,7 @@ export async function shareRegistryLink(credentialName?: string): Promise<ShareO
     const message = credentialName
       ? `${credentialName} — verify this credential at Pro Audio Training Academy: ${url}`
       : `My verified record at Pro Audio Training Academy: ${url}`;
-    const res = await Share.share({ message, url });
+    const res = await shareText({ message, url });
     if (res.action === Share.dismissedAction) return { ok: false, reason: 'dismissed' };
     return { ok: true };
   } catch {

@@ -251,8 +251,16 @@ export function useHubPreviewEngine(): HubPreview {
   // (EngineGate's check). iOS: expo-audio's read-only recording-permission
   // status (the same AVAudioSession record permission ApeDsp asks for; already
   // in every build — the lab players use it), required lazily.
+  //
+  // ERROR, THEN WORKING (toddler P2 2026-12-02; checker: through this SAME
+  // silent read). 'error' (mic held by a call or another app, the 12 s open
+  // watchdog) was never left either, so the tiles kept "MIC OFF · DEMO" over
+  // a mic the tools were using fine until the hub was rebuilt. It shares this
+  // block, not a blind start(): the watchdog can fire while an Android
+  // permission prompt is still unanswered, and a blind retry after a later
+  // refusal would ask the OS again — a prompt on a plain return to the hub.
   useEffect(() => {
-    if (!(isFocused && appActive && state === 'denied')) return undefined;
+    if (!(isFocused && appActive && (state === 'denied' || state === 'error'))) return undefined;
     let alive = true;
     // Same 400 ms defer as the idle auto-start above: a popped tool's deferred
     // unmount teardown (its global ApeDsp.stop()) must land BEFORE this start.

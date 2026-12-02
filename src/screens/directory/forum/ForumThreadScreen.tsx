@@ -722,7 +722,11 @@ function Thread({ topicId, jumpTo, unreadMark }: { topicId: string; jumpTo: stri
       setSendError(hidden);
     } else if (r.value.state === 'checking') {
       // The check ran past the wait: read once more when it should have landed.
-      recheck.current = setTimeout(() => void reloadAll(), 8000);
+      // Only while this thread is still open: the unmount clear has already run
+      // for a thread that was left mid-send (toddler pass 2, F3). One timer at
+      // a time, so a second long check does not orphan the first.
+      if (recheck.current) clearTimeout(recheck.current);
+      recheck.current = onScreen.current ? setTimeout(() => void reloadAll(), 8000) : null;
     } else if (outcomeKind(r.value.state) === 'removed') {
       setSendError(null);
     }

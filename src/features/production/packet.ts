@@ -415,7 +415,14 @@ export type PacketResult =
  * Returns a typed reason instead of a boolean so a screen can say "needs the
  * next app build" honestly rather than failing silently.
  */
-export async function exportPacketPdf(input: PacketInput): Promise<PacketResult> {
+export async function exportPacketPdf(
+  input: PacketInput,
+  // The screen passes lib/shareSheet's openSystemSheet (toddler P2
+  // 2026-12-02): our own share sheet is not leaving the app, so it must not
+  // trip the leave-the-app mute. Injected because this file stays
+  // React-Native-free for the node tests.
+  openSheet: <T>(open: () => Promise<T>) => Promise<T> = (open) => open(),
+): Promise<PacketResult> {
   const print = printLib();
   const share = shareLib();
   if (!print || !share) return { ok: false, reason: 'needs_build' };
@@ -424,11 +431,13 @@ export async function exportPacketPdf(input: PacketInput): Promise<PacketResult>
     const { uri } = await print.printToFileAsync({ html, width: PAGE_W, height: PAGE_H });
     if (!uri) return { ok: false, reason: 'failed' };
     if (!(await share.isAvailableAsync())) return { ok: false, reason: 'no_share_target' };
-    await share.shareAsync(uri.startsWith('file://') ? uri : `file://${uri}`, {
-      mimeType: 'application/pdf',
-      dialogTitle: input.title ?? 'Production Packet',
-      UTI: 'com.adobe.pdf',
-    });
+    await openSheet(() =>
+      share.shareAsync(uri.startsWith('file://') ? uri : `file://${uri}`, {
+        mimeType: 'application/pdf',
+        dialogTitle: input.title ?? 'Production Packet',
+        UTI: 'com.adobe.pdf',
+      }),
+    );
     return { ok: true, uri };
   } catch {
     return { ok: false, reason: 'failed' };

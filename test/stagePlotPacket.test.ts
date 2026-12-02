@@ -1206,7 +1206,7 @@ describe('the Export area: its guide, its memory and its wiring', async () => {
   it('a phone uses the app’s own PDF writer first: for the file, for sharing and for printing; the HTML sheet is the fallback', () => {
     assert.match(exportTs, /async function writeOwnPdf\(d: SpDoc\): Promise<SpPdfFile \| null> \{[\s\S]*?spPdfBytes\(d\)[\s\S]*?writeAsStringAsync\(uri, spBase64\(bytes\), \{ encoding: FileSystem\.EncodingType\.Base64 \}\)[\s\S]*?via: 'writer'/);
     assert.match(exportTs, /const file = \(await writeOwnPdf\(d\)\) \?\? \(await convertHtmlPdf\(d\)\);/);
-    assert.match(exportTs, /await print\.printAsync\(own \? \{ uri: asFileUri\(own\.uri\) \} : htmlOptions\(d\)\);/);
+    assert.match(exportTs, /await openSystemSheet\(\(\) => print\.printAsync\(own \? \{ uri: asFileUri\(own\.uri\) \} : htmlOptions\(d\)\)\);/); // through lib/shareSheet (toddler P2 2026-12-02)
     assert.match(exportTs, /via: 'html'/);
     // the status line says which engine made the PDF to a screen reader, not in the visible words
     assert.match(area, /a11y: `\$\{text\} \$\{VIA_WORDS\[file\.via\]\}`/);

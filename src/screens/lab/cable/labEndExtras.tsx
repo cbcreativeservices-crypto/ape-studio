@@ -22,7 +22,9 @@ export function LabRecapNext({ labId, complete, beforeLeave }: { labId: string; 
   const openNext = () => {
     if (!next || !claimLabLeave()) return;
     beforeLeave?.();
-    runSoon(() => (navigation as unknown as { navigate: (route: string) => void }).navigate(next.route));
+    // `pop: true` (toddler P2 2026-12-02, mirrors kit/LabEndScreen): a lab
+    // already lower in the stack is gone BACK to, not pushed a second time.
+    runSoon(() => (navigation as unknown as { navigate: (route: string, params?: undefined, opts?: { pop: boolean }) => void }).navigate(next.route, undefined, { pop: true }));
   };
   const nextHead = complete ? 'UP NEXT' : 'AFTER THIS LAB';
   return (

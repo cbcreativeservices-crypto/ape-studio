@@ -45,7 +45,8 @@ describe('the glossary total counts every searchable name', () => {
     // revalidateCorpus still compares the stored card count with the cards-only RPC.
     assert.match(src, /async function revalidateCorpus[\s\S]{0,500}supabase\.rpc\('get_glossary_term_count'\)[\s\S]{0,160}data !== haveCount/);
     // The loading screen shows the display total, the same number as the curriculum hero.
-    assert.match(src, /supabase\.rpc\('get_academy_stats'\)/);
+    // (readShownTotal lives in corpusFetch since toddler P2 2026-12-02, shared with the background save.)
+    assert.match(read('src/features/glossary/corpusFetch.ts'), /supabase\.rpc\('get_academy_stats'\)/);
     assert.match(src, /const n = await readShownTotal\(\);\s*if \(alive && n != null\) setCachedCount\(n\);/);
   });
 

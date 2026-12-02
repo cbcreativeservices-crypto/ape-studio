@@ -35,7 +35,16 @@ import {
   saveTerms,
   writesSettled,
 } from './offlineCorpus';
-import { fetchCorpusTerms, fetchDefinitionsFor, yieldToUi, type CorpusTable } from './corpusFetch';
+import {
+  CORPUS_CONTENT_REV,
+  corpusRevKey,
+  corpusShownKey,
+  fetchCorpusTerms,
+  fetchDefinitionsFor,
+  readShownTotal,
+  yieldToUi,
+  type CorpusTable,
+} from './corpusFetch';
 import { autoOfflineEnabled } from './autoOfflinePref';
 
 /** Small enough that a cancelled run has wasted almost nothing. */
@@ -116,9 +125,14 @@ export async function prefetchGlossary(table: CorpusTable = 'glossary_browse_v')
     const stats = await corpusStats(table);
     const complete = Number(await getMeta(`terms_complete:${table}`));
     if (!stats.terms || complete !== stats.terms) {
-      const terms = await fetchCorpusTerms(table);
+      const [terms, shown] = await Promise.all([fetchCorpusTerms(table), readShownTotal()]);
       if (cancelled()) return;
       await saveTerms(table, terms);
+      // The same marks the screen writes on a fresh download (toddler P2
+      // 2026-12-02): this copy is current by definition. Without them the next
+      // Glossary open read it as an old copy and downloaded the list again.
+      await setMeta(corpusRevKey(table), CORPUS_CONTENT_REV);
+      if (shown != null) await setMeta(corpusShownKey(table), String(shown));
     }
 
     let downloaded = false;

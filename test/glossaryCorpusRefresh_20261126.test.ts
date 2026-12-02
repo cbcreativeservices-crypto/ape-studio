@@ -18,8 +18,11 @@ const body = (() => {
 })();
 
 it('a content version mark exists, keyed per table', () => {
-  assert.match(src, /const CORPUS_CONTENT_REV = '2026-11-26-also-called';/);
-  assert.match(src, /const corpusRevKey = \(table: string\) => `corpus_rev:\$\{table\}`;/);
+  // Shared from corpusFetch since toddler P2 2026-12-02, so the background save
+  // (offlinePrefetch) writes the same mark as the screen.
+  const shared = readFileSync(new URL('../src/features/glossary/corpusFetch.ts', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
+  assert.match(shared, /const CORPUS_CONTENT_REV = '2026-11-26-also-called';/);
+  assert.match(shared, /const corpusRevKey = \(table: string\) => `corpus_rev:\$\{table\}`;/);
 });
 
 it('a stale or missing mark re-downloads even when the count has not moved', () => {

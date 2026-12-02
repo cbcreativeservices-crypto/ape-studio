@@ -31,6 +31,7 @@ import { useLatchedPress } from '../../lib/latch';
 import { confirmDialog, notify } from '../../lib/confirm';
 import { TextField } from '../../components/TextField';
 import { trackEvent } from '../../features/telemetry/telemetry';
+import { holdUpdateReload } from '../../features/updates/autoUpdate';
 import { MEMBERSHIP_NOT_CONFIRMED } from '../../features/commercial/tier';
 import { confirmCurrentPassword } from '../../features/auth/api';
 import {
@@ -112,6 +113,13 @@ export function DeleteAccountFlowScreen({ navigation }: Props) {
       alive.current = false;
     };
   }, []);
+
+  // "Manage subscription" (and a phone call, a lock…) sends the app to the
+  // BACKGROUND, which is when a pending OTA update reloads the app
+  // (autoUpdate.ts): the answers, the certificate choice and a deletion still
+  // in flight (its local wipe and sign-out run after the server answers) went
+  // with it. No reload while this flow is open (toddler P2 2026-12-02).
+  useEffect(() => holdUpdateReload('delete'), []);
 
   useEffect(() => {
     scroller.current?.scrollTo?.({ y: 0, animated: false });

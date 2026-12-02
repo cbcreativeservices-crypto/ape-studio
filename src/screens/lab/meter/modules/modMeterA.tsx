@@ -39,6 +39,7 @@ import { levelColor } from '../../../../features/tools/levelColor';
 import { colors, fonts } from '../../../../theme/tokens';
 import { RackUnit } from '../../rack/RackUnit';
 import { useFirstLabVisit } from '../../rack/learnFirstStore';
+import { getLabPreview } from '../../../../features/lab/labPreviewStore';
 import type { BezelItem, DockParam } from '../../rack/rackTypes';
 import {
   SIGNAL_LABELS,
@@ -842,7 +843,10 @@ export function LoudnessModule(p: MeterModuleProps) {
   // MT-03 (owner 2026-11-15: "build waves 1 thru 3", D62): on the learner's FIRST visit (per device,
   // the shared ape:intro:* first-visit list) the strip opens on the one big INTEGRATED number; LRA,
   // SAMPLE PK, TRUE PK and TP GAP join after the first move (a SIGNAL pick). A failed read shows all five.
-  const firstVisit = useFirstLabVisit('meter-loudness', true);
+  // A non-member's locked PREVIEW gets the full view and writes no visit (toddler P2 2026-12-02;
+  // LabShell's LS-3 rule): read once at mount, so the first real visit still turns.
+  const [previewAtOpen] = useState(() => getLabPreview().active);
+  const firstVisit = useFirstLabVisit('meter-loudness', !previewAtOpen);
   const [moved, setMoved] = useState(false);
   const oneNumber = firstVisit !== false && !moved;
   const setSignal = (k: SignalKey) => {

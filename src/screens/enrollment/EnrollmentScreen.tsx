@@ -1157,6 +1157,23 @@ export const EnrollmentView = memo(function EnrollmentView({
   /** The ★ list's stored copy could not be read: `starredTerms` is then the
    *  empty stand-in, never "No terms yet" / "0" (toddler 2026-12-01). */
   const starredUnreadable = useTermListUnreadable('starred');
+  /** …and while it is still LOADING `starredTerms` is the same empty stand-in:
+   *  the chip, card and panel said "0 Custom List" / "0 terms" / "No terms
+   *  yet" over a saved list until the read landed (toddler 2 2026-12-02).
+   *  readTermList resolves once the read lands (rejects when it failed); it
+   *  re-runs when an unreadable list later reads, so the count comes back. */
+  const [starredRead, setStarredRead] = useState(false);
+  useEffect(() => {
+    if (starredUnreadable) return;
+    let alive = true;
+    readTermList('starred').then(
+      () => { if (alive) setStarredRead(true); },
+      () => {},
+    );
+    return () => { alive = false; };
+  }, [starredUnreadable]);
+  /** The ★ count is a fact only once the list has been read. */
+  const starredCountKnown = starredRead && !starredUnreadable;
 
   // SEE & EDIT → a term-list popup of the custom list (like a flashcards filter's
   // held list); the TermSelectIcons row lets the user edit membership inline.
@@ -1563,7 +1580,7 @@ export const EnrollmentView = memo(function EnrollmentView({
       slug: null,
       pct: 0,
       topicCount: starredTerms.size,
-      countUnknown: starredUnreadable,
+      countUnknown: !starredCountKnown,
       // Always in study (owner 2026-10-19) — never offered as UNLOAD.
       allLoaded: true,
     };
@@ -1585,7 +1602,7 @@ export const EnrollmentView = memo(function EnrollmentView({
       })),
       custom,
     ];
-  }, [bundles, derivedBundles, enrolled, prog, activeGs, slugByName, starredTerms, enrollRead, starredUnreadable]);
+  }, [bundles, derivedBundles, enrolled, prog, activeGs, slugByName, starredTerms, enrollRead, starredCountKnown]);
 
   /**
    * ⛔ CLAMP IN RENDER, NOT IN AN EFFECT. An effect resetting this runs one
@@ -2214,7 +2231,7 @@ export const EnrollmentView = memo(function EnrollmentView({
             { k: 'all', label: `${enrollRead === 'read' ? enrolled.length : '—'} Topics`, tint: GREEN, name: 'All Topics' },
             { k: 'program', label: enrollRead === 'read' ? `${enrolledProgramCount} Program${enrolledProgramCount === 1 ? '' : 's'}` : '— Programs', tint: PROGRAM_PURPLE, name: 'Programs' },
             { k: 'cert', label: enrollRead === 'read' ? `${enrolledCertCount} Certificate${enrolledCertCount === 1 ? '' : 's'}` : '— Certificates', tint: CERT_BLUE, name: 'Certificates' },
-            { k: 'custom', label: `${starredUnreadable ? '—' : starredTerms.size} Custom List`, tint: CUSTOM_CYAN, name: 'My Custom List' },
+            { k: 'custom', label: `${starredCountKnown ? starredTerms.size : '—'} Custom List`, tint: CUSTOM_CYAN, name: 'My Custom List' },
           ] as const).map((t) => {
             /**
              * A JUMP, and a readout of where you are — not a filter. The chip
@@ -2541,6 +2558,9 @@ export const EnrollmentView = memo(function EnrollmentView({
                 // Unreadable is not empty (toddler 2026-12-01; SEE & EDIT below
                 // already says so) — the quiz's own sentence for it.
                 'My Custom List couldn’t be read on this device just now. Nothing has been removed — try again in a moment.'
+              ) : !starredRead ? (
+                // Loading is not empty either (toddler 2 2026-12-02).
+                'Loading My Custom List…'
               ) : starredTerms.size === 0 ? (
                 // The custom list's own 3-card icon, not a ★ (owner 2026-10-16).
                 <>

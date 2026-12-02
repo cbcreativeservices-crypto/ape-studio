@@ -35,8 +35,10 @@ const MIC_INPUT_TOOLS: ReadonlySet<ToolKey> = new Set<ToolKey>(['spl', 'rta', 'w
 /** OPEN TOOL → the live screen for each tool that routes through ToolInfo. Keys
  *  absent here show NO open button rather than falling through to the wrong tool:
  *  the previous ternary sent ANY unmapped key (e.g. multimeter, reachable via a
- *  concept module's related-tool link) to the Signal Generator. hzcounter is
- *  intentionally omitted — it opens from its own hub entry, not here. */
+ *  concept module's related-tool link) to the Signal Generator. hzcounter
+ *  normally opens from its own hub entry, but the deep link /tools/hzcounter
+ *  lands HERE (toddler P2 2026-12-02) — without a route it was an info page
+ *  with no way into the tool, the dead end ConceptModule fixed 2026-07-23. */
 const OPEN_TOOL_ROUTE: Partial<Record<ToolKey, keyof RootStackParamList>> = {
   spl: 'SplMeter',
   rta: 'Rta',
@@ -45,6 +47,7 @@ const OPEN_TOOL_ROUTE: Partial<Record<ToolKey, keyof RootStackParamList>> = {
   rt60: 'Rt60Live',
   signalgen: 'SignalGen',
   multimeter: 'MultiMeter',
+  hzcounter: 'FrequencyCounter',
 };
 
 function Bullets({ items }: { items: string[] }) {

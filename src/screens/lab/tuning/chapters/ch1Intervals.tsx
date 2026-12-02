@@ -69,8 +69,9 @@ export function Ch1Intervals({ ctx }: ChapterProps) {
       // The lane snaps the way a finger on the rail does (9 ¢ window), so the
       // landmarks are reachable by thumb.
       onChange: (p) => setFromLane(snapToLandmark(p * 1200, 9)),
-      format: (p) => `${(p * 1200).toFixed(2)} ¢`,
-      formatShort: (p) => `${Math.round(p * 1200)} ¢`,
+      // the readout shows the SAME snapped value the UPPER note takes (toddler P2 2026-12-02; F5's rule)
+      format: (p) => `${snapToLandmark(p * 1200, 9).toFixed(2)} ¢`,
+      formatShort: (p) => `${Math.round(snapToLandmark(p * 1200, 9))} ¢`,
     },
     playTray({
       player: ctx.player,

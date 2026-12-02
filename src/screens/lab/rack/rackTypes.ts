@@ -349,4 +349,9 @@ export type DockParam =
        *  in full screen the rack leaves full screen first (hunt 13,
        *  2026-10-04). Opt-in: an in-rack action (replay, reset) stays put. */
       leavesFull?: boolean;
+      /** ADDITIVE (toddler P2 2026-12-02): the action cannot run right now
+       *  (e.g. the RTA's SAVE while the analyser is stopped). The key is drawn
+       *  dimmed, a tap does nothing, and a screen reader hears "dimmed /
+       *  disabled". Omitted = live, exactly as before. */
+      disabled?: boolean;
     };

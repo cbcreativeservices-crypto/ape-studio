@@ -486,6 +486,8 @@ export function useToolAutoStart(state: EngineState, start: () => void, stop?: (
    * focus returns; the focus effect above then re-runs it.
    */
   const focused = useIsFocused();
+  const focusedRef = useRef(focused);
+  focusedRef.current = focused;
   useEffect(() => {
     if (done.current) return;
     if (!focused) return undefined;
@@ -560,6 +562,15 @@ export function useToolAutoStart(state: EngineState, start: () => void, stop?: (
         }
       } else if (s === 'active' && releasedForBg.current) {
         releasedForBg.current = false;
+        // NOT BEHIND ANOTHER SCREEN (toddler P2 2026-12-02): a notification or
+        // deep link opened while the app was away can push a screen over this
+        // tool before 'active' arrives. Starting here opened the mic behind
+        // it, where no blur cleanup would ever close it (spec §18). Resume on
+        // return instead — the focus effect above re-arms the auto-start.
+        if (!focusedRef.current) {
+          resumeOnFocus.current = true;
+          return;
+        }
         startRef.current(); // resume on return — re-acquires (cold, since released)
       }
     });

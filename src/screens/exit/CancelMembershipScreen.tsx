@@ -33,6 +33,7 @@ import { useBackWhileFocused } from '../../lib/useBackWhileFocused';
 import { useLatchedPress } from '../../lib/latch';
 import { softDeadline } from '../../lib/boundedCall';
 import { trackEvent } from '../../features/telemetry/telemetry';
+import { holdUpdateReload } from '../../features/updates/autoUpdate';
 import { useEntitlement } from '../../features/commercial/EntitlementProvider';
 import { openSubscriptions, readFirstName, readMembership, submitExitFeedback } from '../../features/exit/api';
 import { accessEndFor, cancellationVerified, formatDate } from '../../features/exit/membershipState';
@@ -97,6 +98,12 @@ export function CancelMembershipScreen({ navigation, route }: Props) {
       alive.current = false;
     };
   }, []);
+
+  // The store page sends the app to the BACKGROUND, which is exactly when a
+  // pending OTA update reloads the app (autoUpdate.ts). That threw away this
+  // screen and its promised check on return ("We check the result when you
+  // come back"). No reload while this flow is open (toddler P2 2026-12-02).
+  useEffect(() => holdUpdateReload('cancel'), []);
 
   useEffect(() => {
     if (step === 'c1' || step === 'c2') trackEvent('question_presented', { flow: 'cancel', question: step === 'c1' ? 'q1' : 'q2' });

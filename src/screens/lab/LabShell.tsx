@@ -252,6 +252,9 @@ export function HeaderPlayButton({
       onTouchStart={burst}
       onTouchCancel={() => {
         touchLiveRef.current = false;
+        // A cancelled touch never gets a backup press (that is set only in
+        // onTouchEnd), so nothing can double up: open the latch (toddler P2).
+        firedRef.current = false;
       }}
       onTouchEnd={(e) => {
         const t0 = touchRef.current;
@@ -273,7 +276,9 @@ export function HeaderPlayButton({
           }
           // No backup press below: this touch is over. A backup press keeps
           // the latch (a late Pressable press is then never a second one)
-          // until the next touch starts.
+          // for a grace window, then opens it (toddler P2 2026-12-02: left
+          // shut until the next touch, every TalkBack / keyboard ▶ after a
+          // backup press was swallowed). The next touch also opens it.
           if (disabled || moved > 14 || held > 1500) touchLiveRef.current = false;
           if (disabled) {
             labProbe('▶ release — button disabled, no press'); // TEMP probe
@@ -284,6 +289,11 @@ export function HeaderPlayButton({
             return;
           }
           press('backup');
+          backupRef.current = setTimeout(() => {
+            backupRef.current = null;
+            firedRef.current = false;
+            touchLiveRef.current = false;
+          }, 1000);
         }, 120);
       }}
       style={styles.headerPlayWrap}

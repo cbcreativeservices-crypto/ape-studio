@@ -266,7 +266,9 @@ function LabRecap() {
       ) : null}
       {c.next ? (
         <Pressable
-          onPress={() => (navigation as unknown as { navigate: (route: string) => void }).navigate(c.next!.route)}
+          // `pop: true` (toddler P2 2026-12-02, mirrors kit/LabEndScreen): a lab
+          // already lower in the stack is gone BACK to, not pushed a second time.
+          onPress={() => (navigation as unknown as { navigate: (route: string, params?: undefined, opts?: { pop: boolean }) => void }).navigate(c.next!.route, undefined, { pop: true })}
           style={styles.recapNext}
           accessibilityRole="button"
           accessibilityLabel={`After this lab: ${c.next.title}${c.next.why ? `, ${c.next.why}` : ''}. Leaves this lab and opens it.`}

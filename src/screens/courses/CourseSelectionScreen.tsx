@@ -201,6 +201,52 @@ const CARD_W = Math.min(Math.round(BASE_W * 0.7 * 0.93), CARD_MAX_W);
 const SCREEN_LONG = Math.max(SCREEN.width, SCREEN.height);
 const CARD_H = Math.max(260, Math.min(409, SCREEN_LONG - 394)); // was a flat 409
 const CARD_GAP = 14;
+/**
+ * The CENTRED card among the viewable ones (toddler 2 2026-12-02). A wide
+ * window (iPad landscape: card 292 of 1180) shows each neighbour 100%, so
+ * `viewableItems[0]` was the LEFT neighbour: headline, shimmer, dot, "Card N"
+ * and the remembered card all named the card left of centre. The neighbours
+ * sit symmetrically, so the centre is the middle one; at either end of the
+ * deck only the inner neighbour shows, so the end card is the centre. A phone
+ * shows one card, which is that card.
+ *
+ * `perSide` (checker 2026-12-02): how many neighbours each side pass the
+ * viewability threshold on this window (viewablePerSide). A 1280 × 800 tablet
+ * shows TWO each side, so near an end the set is lopsided ([0,1,2] is card 0,
+ * not 1): with it, the centre is the first viewable + perSide, or — at the
+ * deck start — the last viewable − perSide. Without it, the 0/1-per-side rule.
+ */
+export function centredViewableIndex(
+  indices: (number | null | undefined)[],
+  perSide?: number,
+  count?: number,
+): number | null {
+  const ids = indices.filter((n): n is number => n != null).sort((a, b) => a - b);
+  if (ids.length === 0) return null;
+  const first = ids[0];
+  const last = ids[ids.length - 1];
+  if (perSide === 0) return first; // a phone: exactly the old viewableItems[0]
+  if (perSide != null && perSide > 0) {
+    if (first > 0) return Math.min(first + perSide, last);
+    if (count != null && last < count - 1) return Math.max(last - perSide, first);
+  }
+  if (ids.length % 2 === 1) return ids[(ids.length - 1) / 2];
+  return first === 0 ? 0 : last;
+}
+/** Neighbours each side of the centred card that are at least `threshold`
+ *  visible: the centred card spans [pad, pad + w] of the window, so the j-th
+ *  neighbour shows `pad − j·gap − (j−1)·w` of its width. */
+export function viewablePerSide(cardW: number, pad: number, gap: number, threshold = 0.6): number {
+  if (!(cardW > 0)) return 0;
+  let k = 0;
+  while (k < 20) {
+    const j = k + 1;
+    const shown = Math.min(cardW, pad - j * gap - (j - 1) * cardW);
+    if (shown / cardW < threshold) break;
+    k = j;
+  }
+  return k;
+}
 /** Larger Text cap for the whole Home deck — header, chip row, captions, card
  *  titles and keys (build 32 tester; why in BRAND_MAX_FONT_SCALE, tokens.ts).
  *  The deck is fixed-height: past this the chrome pushes the card off its row. */
@@ -1718,7 +1764,14 @@ export function CourseSelectionScreen() {
   // focus / Low-Light gates as useScreenIntro, read here.
   const guestVideo = privacyGuest && homeFocused && !homeSuppressed && guestIntroVideoOwed();
   const videoDue = introVideo.visible || guestVideo;
+  // A Home sheet OPEN holds the video (toddler 2 2026-12-02): IntroVideo is a
+  // stack screen, so pushed while About / Upgrade / a study-area sheet is up
+  // (the account read landing after the tap) it played BEHIND that sheet.
+  // rootModalHoldMs below covers only a sheet that is closing. The
+  // PrivacyNotice already holds on the same three.
+  const homeSheetOpen = aboutOpen || upgradeOpen || exploreArea != null;
   useEffect(() => {
+    if (homeSheetOpen) return undefined;
     if (accountVideo !== 'free' || !videoDue || introVideoLaunched || privacyFirst) return undefined;
     const launch = () => {
       if (introVideoLaunched) return;
@@ -1733,7 +1786,7 @@ export function CourseSelectionScreen() {
     }
     const t = setTimeout(launch, wait);
     return () => clearTimeout(t);
-  }, [accountVideo, videoDue, navigation, privacyFirst]);
+  }, [accountVideo, videoDue, navigation, privacyFirst, homeSheetOpen]);
   // First-run "start here" cues (owner 2026-09-14): Explore breathes until first
   // opened; About breathes until opened OR one week after this first Home view.
   const attract = useHomeAttract();
@@ -2076,8 +2129,16 @@ export function CourseSelectionScreen() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cards, defaultHomeGs, resolved]);
 
+  // Neighbours per side passing the 60% threshold on THIS window (read by the
+  // stable callback below; 0 on every phone).
+  const perSideRef = useRef(0);
+  perSideRef.current = viewablePerSide(cd.w, sidePad, CARD_GAP, 0.6);
   const onViewableItemsChanged = useRef(({ viewableItems }: { viewableItems: ViewToken[] }) => {
-    const idx = viewableItems[0]?.index;
+    const idx = centredViewableIndex(
+      viewableItems.map((v) => v.index),
+      perSideRef.current,
+      deckRef.current?.length,
+    );
     if (idx != null) {
       setActiveIdx(idx);
       // Remember the centered card (by id) so an in-session return re-centers it.

@@ -78,6 +78,7 @@ export function DockButton({
   valueSpan,
   anchorId,
   walkDim,
+  disabled,
 }: {
   label: string;
   /** Current value (mono amber). Key-variant buttons pass ''. */
@@ -123,6 +124,10 @@ export function DockButton({
    *  one it explains. A LOOK only, separate from `dim` (locked): the key
    *  still works exactly as before (owner ruling "dimmed, not hidden"). */
   walkDim?: boolean;
+  /** ADDITIVE (toddler P2 2026-12-02): an action that cannot run now. Drawn
+   *  dimmed, a tap does nothing (no haptic, no flash), and it is announced
+   *  as disabled. Unset = live, exactly as before. */
+  disabled?: boolean;
 }) {
   const keyRef = useRef<View>(null);
   useGuideRegion(anchorId ? `key:${anchorId}` : null, keyRef);
@@ -148,6 +153,7 @@ export function DockButton({
   const [fired, setFired] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const handlePress = useCallback(() => {
+    if (disabled) return;
     if (hapticsEnabled()) void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
     noteWalkUse(anchorId);
     // A LOCKED key changes nothing, so the walk counts the tap itself (H1).
@@ -158,7 +164,7 @@ export function DockButton({
       timer.current = setTimeout(() => setFired(false), 220);
     }
     onPress();
-  }, [isAction, onPress, dim, anchorId]);
+  }, [isAction, onPress, dim, anchorId, disabled]);
 
   /**
    * SHRINK TO FIT, NEVER "…" (owner 2026-10-19: "shrink cut-off dock words
@@ -333,14 +339,17 @@ export function DockButton({
         dim && !walkNamed && { opacity: 0.45 },
         // The walkthrough's look: never `dim`, never locked; it still fires.
         walkDim && !dim && styles.walkDim,
+        disabled && { opacity: 0.45 },
       ]}
       ref={keyRef}
       collapsable={false}
       onPress={handlePress}
       onLongPress={onLongPress}
       delayLongPress={350}
+      disabled={!!disabled}
       accessibilityRole="button"
-      accessibilityState={{ selected: !!selected || !!led }}
+      accessibilityState={{ selected: !!selected || !!led, disabled: !!disabled }}
+      aria-disabled={!!disabled}
       aria-pressed={!!selected || !!led}
       accessibilityLabel={a11y}
       onLayout={onBtnLayout}

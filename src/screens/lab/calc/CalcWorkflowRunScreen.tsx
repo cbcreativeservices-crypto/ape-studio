@@ -28,7 +28,7 @@
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { BACK_HIT_SLOP } from '../../../components/backHitSlop';
-import { AccessibilityInfo, Pressable, Share, StyleSheet, Text, TextInput, View, type ScrollView as RNScrollView } from 'react-native';
+import { AccessibilityInfo, Pressable, StyleSheet, Text, TextInput, View, type ScrollView as RNScrollView } from 'react-native';
 import { KeyboardAwareScrollView } from '../../../features/keyboard/keyboardControllerSafe';
 import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -40,6 +40,7 @@ import { confirmDialog, notify } from '../../../lib/confirm';
 import type { RootStackParamList } from '../../../navigation/types';
 import { useEntitlement } from '../../../features/commercial/EntitlementProvider';
 import { useTier } from '../../../features/commercial/useTier';
+import { CALC_WEEKLY_LIMIT } from '../../../features/lab/calcUsage';
 import { MEMBERSHIP_NOT_CONFIRMED } from '../../../features/commercial/tier';
 import { refusalRows, type CalcFunction, type FieldDef, type Workspace } from './calcTypes';
 import { aliasUnitFits, chainFits, fmt, fmtCarried, liveImport, outputUnits, parseQuantity, unitFits, unitsFor } from './calcUnits';
@@ -58,6 +59,7 @@ import * as shareImage from './shareImage';
 // and centred instead of stretching rows 990 pt wide. No-op on a phone.
 import { cardColumn } from '../../../theme/readingColumn';
 import { useLatchedPress } from '../../../lib/latch';
+import { shareText as shareTextSheet } from '../../../lib/shareSheet';
 import { safeGoBack } from '../../../lib/safeGoBack';
 // Screen Guide (2026-10-31): the header ⓘ "this screen, explained" — one
 // guide for a step, one for the finished report. The ✓ VERIFIED chip stays.
@@ -720,7 +722,7 @@ export function CalcWorkflowRunScreen() {
   // ONE formatted-text layout for sharing — shared with the Saved Results screen.
   const shareText = () => {
     if (!summary) return;
-    Share.share({ message: summaryToText(summary) }).catch(() => {});
+    shareTextSheet({ message: summaryToText(summary) }).catch(() => {});
   };
 
   /** SHARE AS IMAGE (Phase 5): capture the branded summary card as a PNG and
@@ -805,7 +807,7 @@ export function CalcWorkflowRunScreen() {
           <View style={styles.scroll}>
             <Text style={styles.sectionTitle}>WORKFLOWS ARE AN ACADEMY FEATURE</Text>
             <Text style={styles.caption}>
-              Calculator workflows — running a guided multi-step sequence, using templates, or building your own — are part of Academy membership. Every individual calculator stays open to browse, with 5 free calculations a week; membership removes that limit.
+              Calculator workflows — running a guided multi-step sequence, using templates, or building your own — are part of Academy membership. Every individual calculator stays open to browse, with {CALC_WEEKLY_LIMIT} free calculations a week; membership removes that limit.
             </Text>
           </View>
         )}

@@ -55,7 +55,10 @@ export function useShake(
     if (!enabled || !Accelerometer) return;
     let sub: { remove: () => void } | null = null;
     try {
-      Accelerometer.setUpdateInterval(120);
+      // The sensor's rate is GLOBAL: 120 here slowed the safety shake-mute
+      // (ShakeToMute, 80) to ~8 Hz for as long as sound stayed on after a
+      // study full-screen opened (toddler P2 2026-12-02, FO2). Same rate as it.
+      Accelerometer.setUpdateInterval(80);
       sub = Accelerometer.addListener(({ x, y, z }) => {
         const g = Math.sqrt(x * x + y * y + z * z);
         if (g > 1.8) {

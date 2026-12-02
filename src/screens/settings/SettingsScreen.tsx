@@ -13,7 +13,7 @@
  * MEMBERSHIP · ACCOUNT · ONBOARDING HINTS · DELETE ACCOUNT (red, collapsed).
  * Writes are immediate; there is no Save button.
  */
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { BACK_HIT_SLOP } from '../../components/backHitSlop';
 import { ActivityIndicator, Alert, Keyboard, KeyboardAvoidingView, Linking, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { confirmDialog, notify } from '../../lib/confirm';
@@ -87,7 +87,7 @@ import {
 } from '../../features/notifications/weeklyConcept';
 import { SettingsSection } from '../../features/settings/SettingsSection';
 import { LowLightRow } from '../../features/settings/LowLightLayer';
-import { osReduceMotionOn } from '../../features/settings/a11y';
+import { osReduceMotionOn, subscribeA11y } from '../../features/settings/a11y';
 import type { RootStackParamList } from '../../navigation/types';
 // Tablet (owner 2026-09-29): a page of rows/cards - capped at the card column
 // and centred instead of stretching rows 990 pt wide. No-op on a phone.
@@ -147,6 +147,10 @@ export function SettingsScreen({ navigation }: Props) {
   // and hid DELETE ACCOUNT entirely — the one control a store reviewer looks
   // for. `resolved` still governs the first-paint neutral beat.
   const { entitlement, refreshEntitlement, resolved, tierKnown, tierReadFailed } = useEntitlement();
+  // The PHONE's reduce-motion, SUBSCRIBED (toddler 2026-12-02, P1 F2): read
+  // per render, the Reduce animations row kept its old state and hint when the
+  // OS setting changed with Settings open (e.g. from Control Centre).
+  const osReduceMotion = useSyncExternalStore(subscribeA11y, osReduceMotionOn, osReduceMotionOn);
   // The STORE's own offer-code screen (owner 2026-10-24, build 39) — the same
   // control as the Paywall's; the redeemed purchase arrives through the shared
   // purchase listener started at the app root.
@@ -961,7 +965,7 @@ ${LOCAL_LOSS}`
             reads"), so they live in one section rather than two one-row stubs. */}
         <SettingsSection
           title="DISPLAY & ACCESSIBILITY"
-          summary={local.reduceAnimations || osReduceMotionOn() ? 'reduced motion' : undefined}
+          summary={local.reduceAnimations || osReduceMotion ? 'reduced motion' : undefined}
         >
           {/* DARK MODE ROW REMOVED (owner 2026-08-31: "I don't want the other
               mode — so no confusion"). It was a permanently `disabled` switch
@@ -999,14 +1003,14 @@ ${LOCAL_LOSS}`
             <View style={{ flex: 1, paddingRight: 10 }}>
               <Text style={styles.rowLabel}>Reduce animations</Text>
               <Text style={styles.rowHint}>
-                {osReduceMotionOn()
+                {osReduceMotion
                   ? 'Your phone already has reduced motion switched on, so animations are off here regardless.'
                   : 'Turns off motion in the labs and menus.'}
               </Text>
             </View>
             <Toggle
-              on={local.reduceAnimations || osReduceMotionOn()}
-              disabled={osReduceMotionOn()}
+              on={local.reduceAnimations || osReduceMotion}
+              disabled={osReduceMotion}
               label="Reduce animations"
               onChange={(v) => setLocalKey('reduceAnimations', v)}
             />

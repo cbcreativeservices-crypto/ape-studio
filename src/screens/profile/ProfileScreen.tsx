@@ -317,14 +317,22 @@ export function ProfileScreen() {
    *  the card and put up "check your connection" over a good answer. The same
    *  for the credentials read beside it ("couldn't load" over loaded rows). */
   const profileTicket = useRef(0);
+  /** The last profile read failed (so a re-read shows "Loading" again). */
+  const profileFailed = useRef(false);
   const credsTicket = useRef(0);
   const loadProfile = useCallback(() => {
     const ticket = ++profileTicket.current;
     const current = () => ticket === profileTicket.current;
     setProfileError(false);
+    // A re-read after a FAILED read is unanswered again (toddler P2,
+    // 2026-12-02): clearing the error alone left the QR tile saying "Issued
+    // when your Registry ID goes live" for the length of the retry. A re-read
+    // after a clean answer keeps it (no "Loading" flicker on every focus).
+    if (profileFailed.current) setProfileAnswered(false);
     fetchProfile()
       .then((res) => {
         if (!current()) return;
+        profileFailed.current = res.state === 'unavailable';
         setProfileAnswered(true);
         if (res.state === 'profile') {
           setProfile(res.profile);
@@ -342,6 +350,7 @@ export function ProfileScreen() {
       })
       .catch(() => {
         if (current()) setProfileError(true);
+        if (current()) profileFailed.current = true;
         if (current()) setProfileAnswered(true);
       });
   }, []);

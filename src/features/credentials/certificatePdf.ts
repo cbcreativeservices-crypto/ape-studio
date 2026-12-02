@@ -14,6 +14,7 @@
  * before the module shipped.
  */
 import * as FileSystem from 'expo-file-system/legacy';
+import { openSystemSheet } from '../../lib/shareSheet';
 import { optionalModule } from '../tools/capture/optionalModule';
 import { fetchMyQrTokenOrThrow, fetchMyRegistryName } from '../profile/api';
 import { registryUrl } from '../profile/registry';
@@ -107,11 +108,13 @@ export async function exportCertificate(req: CertificateRequest): Promise<Certif
     const uri = await withReadableName(printed, certificateFileName(holderName, req.credentialName, req.awardType));
 
     if (!(await share.isAvailableAsync())) return { ok: false, reason: 'no_share_target' };
-    await share.shareAsync(uri.startsWith('file://') ? uri : `file://${uri}`, {
-      mimeType: 'application/pdf',
-      dialogTitle: 'Your credential',
-      UTI: 'com.adobe.pdf',
-    });
+    await openSystemSheet(() =>
+      share.shareAsync(uri.startsWith('file://') ? uri : `file://${uri}`, {
+        mimeType: 'application/pdf',
+        dialogTitle: 'Your credential',
+        UTI: 'com.adobe.pdf',
+      }),
+    );
     return { ok: true, uri };
   } catch {
     return { ok: false, reason: 'failed' };

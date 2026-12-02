@@ -900,7 +900,7 @@ const WS_ROOMMODES: Workspace = {
 /** Sabine reads long once the average absorption passes about 0.3 (Kuttruff,
  *  Room Acoustics, §5.1); past it the Eyring figure is the better estimate. */
 const SABINE_ALPHA_LIMIT = 0.3;
-const eyringRt = (V: number, S: number, aBar: number) => (SABINE_K * V) / (-S * Math.log(1 - aBar));
+const eyringRt = (V: number, S: number, aBar: number) => (SABINE_K * V) / (-S * Math.log1p(-aBar));
 
 /** The room already holds MORE absorption than the target needs (beyond float
  *  noise) — the shortfall is negative and there is nothing to add. */
@@ -989,6 +989,10 @@ const WS_SABINE: Workspace = {
       explain:
         'Sabine’s equation: RT60 is set by a room’s volume and its total absorption. A bigger room decays longer; more absorption makes the decay shorter. The 0.161 is the metric Sabine constant. It assumes a diffuse field and average absorption below about 0.3 — dead rooms need the Eyring form instead.',
       keySymbols: ['·', '/'],
+      // D53 (toddler P2 2026-12-02): A = 0 ended in the generic error, not a
+      // field sentence. Not a field-level `positive`: Absorption needed takes
+      // the same field, where a current absorption of 0 is a real entry.
+      refuse: (v) => (n(v.absA) > 0 ? null : 'TOTAL ABSORPTION A must be above 0.'),
       compute: (v) => [
         { label: 'RT60', value: (SABINE_K * n(v.vol)) / n(v.absA), quantity: 'time', meaning: 'time:rt60', unit: 's' },
       ],

@@ -8,7 +8,7 @@
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { BACK_HIT_SLOP } from '../../../components/backHitSlop';
-import { FlatList, Pressable, Share, StyleSheet, Text, View } from 'react-native';
+import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
@@ -25,6 +25,7 @@ import { ReportCard } from './ReportCard';
 // and centred instead of stretching rows 990 pt wide. No-op on a phone.
 import { cardColumn } from '../../../theme/readingColumn';
 import { useLatchedPress } from '../../../lib/latch';
+import { shareText as shareTextSheet } from '../../../lib/shareSheet';
 import { safeGoBack } from '../../../lib/safeGoBack';
 // Screen Guide (2026-10-31): the header ⓘ "this screen, explained". The ✓
 // VERIFIED chip stays.
@@ -162,7 +163,7 @@ export function CalcResultsScreen() {
                       IMAGE; every interactive control stays outside it. */}
                   <ReportCard ref={shareRef} report={buildReportFromSummary(r)} />
                   <View style={styles.actionRow}>
-                    <ActionBtn label="SHARE AS TEXT" onPress={() => Share.share({ message: summaryToText(r) }).catch(() => {})} />
+                    <ActionBtn label="SHARE AS TEXT" onPress={() => shareTextSheet({ message: summaryToText(r) }).catch(() => {})} />
                     {shareImage.isAvailable() ? <ActionBtn label="SHARE AS IMAGE" onPress={() => void shareAsImage()} /> : null}
                     <ActionBtn label="DELETE" destructive onPress={() => remove(r)} />
                   </View>

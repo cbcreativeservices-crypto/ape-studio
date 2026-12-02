@@ -116,19 +116,21 @@ describe("(a) I'VE READ THIS answers the write result", () => {
     assert.deepEqual(h.notices, []);
   });
 
-  it('a write that failed keeps the sheet open and tells the learner; trying again can succeed', async () => {
+  // Toddler 2 (2026-12-02): a refused WRITE is told by the store's shared
+  // save-failure notice (markFoundationsRead does not opt out), so the slot adds
+  // no second popup; its own line is only for a mark with no learner known.
+  it('a write that failed keeps the sheet open (the shared notice tells it, once); trying again can succeed', async () => {
     h.rs.markRead = async () => false;
     await opened().onRead();
     const after = render().sheet;
     assert.ok(after, 'still open');
     assert.equal(after.alreadyRead, false, "I'VE READ THIS is still offered");
-    assert.equal(h.notices.length, 1);
-    assert.match(h.notices[0][1], /couldn.t be marked as read/);
+    assert.equal(h.notices.length, 0, 'no second message on top of the shared notice');
 
     h.rs.markRead = async () => true;
     await after.onRead();
     assert.equal(render().sheet, null);
-    assert.equal(h.notices.length, 1);
+    assert.equal(h.notices.length, 0);
   });
 
   it("an unknown state does not offer I'VE READ THIS", () => {

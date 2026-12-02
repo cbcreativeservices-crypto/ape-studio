@@ -15,8 +15,10 @@
  *          text, and the panel says so.
  *
  * PNG share / save-to-Photos stay on harmoExport (view-shot gates).
+ * Every sheet opens through lib/shareSheet (toddler P2 2026-12-02): a sheet the
+ * app opened must not trip the leave-the-app audio mute.
  */
-import { Share } from 'react-native';
+import { openSystemSheet, shareText } from '../../../lib/shareSheet';
 import * as FileSystem from 'expo-file-system/legacy';
 import { optionalModule } from '../../../features/tools/capture/optionalModule';
 import { PAGES, type PageId } from '../../../features/cymatics/svgExport';
@@ -60,7 +62,7 @@ export async function printHtml(html: string, page: PageId): Promise<boolean> {
   if (!pr) return false;
   try {
     const { w, h } = PAGES[page];
-    await pr.printAsync({ html, width: w, height: h });
+    await openSystemSheet(() => pr.printAsync({ html, width: w, height: h }));
     return true;
   } catch {
     return false;
@@ -78,7 +80,7 @@ export async function sharePdf(html: string, page: PageId, dialogTitle: string):
     const { uri } = await pr.printToFileAsync({ html, width: w, height: h });
     const ok = await sh.isAvailableAsync();
     if (!ok) return 'unavailable';
-    await sh.shareAsync(uri.startsWith('file://') ? uri : `file://${uri}`, { mimeType: 'application/pdf', UTI: 'com.adobe.pdf', dialogTitle });
+    await openSystemSheet(() => sh.shareAsync(uri.startsWith('file://') ? uri : `file://${uri}`, { mimeType: 'application/pdf', UTI: 'com.adobe.pdf', dialogTitle }));
     return 'shared';
   } catch {
     return 'failed';
@@ -96,7 +98,7 @@ export async function shareSvg(svg: string, name: string, dialogTitle: string): 
       const uri = `${FileSystem.cacheDirectory}${safeName(name)}-${Date.now().toString(36)}.svg`;
       await FileSystem.writeAsStringAsync(uri, svg, { encoding: FileSystem.EncodingType.UTF8 });
       if (await sh.isAvailableAsync()) {
-        await sh.shareAsync(uri, { mimeType: 'image/svg+xml', UTI: 'public.svg-image', dialogTitle });
+        await openSystemSheet(() => sh.shareAsync(uri, { mimeType: 'image/svg+xml', UTI: 'public.svg-image', dialogTitle }));
         return 'file';
       }
     } catch {
@@ -104,7 +106,7 @@ export async function shareSvg(svg: string, name: string, dialogTitle: string): 
     }
   }
   try {
-    await Share.share({ message: svg, title: dialogTitle }, { dialogTitle, subject: `${name}.svg` });
+    await shareText({ message: svg, title: dialogTitle }, { dialogTitle, subject: `${name}.svg` });
     return 'text';
   } catch {
     return 'failed';

@@ -193,10 +193,19 @@ export function LabEndScreen({
   // The NEXT-LAB card leaves this lab for another (the same shared one-exit
   // window as DONE and the header ‹), off this tap, after the host's layer
   // (if any) has started to close.
+  // `pop: true` (toddler P2 2026-12-02): when that lab is already lower in
+  // the stack (Course end → Sound Playground, opened from the Playground),
+  // go BACK to it instead of pushing a second copy; otherwise push as before.
   const openNext = () => {
     if (!next || !claimLabLeave()) return;
     beforeLeave?.();
-    runSoon(() => (navigation as unknown as { navigate: (route: string) => void }).navigate(next.route));
+    runSoon(() =>
+      (navigation as unknown as { navigate: (route: string, params?: undefined, opts?: { pop: boolean }) => void }).navigate(
+        next.route,
+        undefined,
+        { pop: true },
+      ),
+    );
   };
   const jumpTo = (id: string) => (shownHereId !== undefined && id === shownHereId && extra != null ? toShownHere() : onJump(id));
   const recapBlock =
