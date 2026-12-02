@@ -1220,10 +1220,10 @@ const compConfig: FxLabConfig = {
   // NEW COPY 2026-10-16 (grading fix) — owner review. Pre-review 2026-12-01:
   // no arrow in the sentence (rule 33), and the GR graph by its on-screen name.
   // Owner review 2026-12-01: the display and the GR graph share ONE time base,
-  // one white NOW line sweeping left to right (fxAnim CompFlow).
+  // one NOW bar sweeping left to right (fxAnim CompFlow).
   exploreCaption:
     'Push the source over the threshold and watch measured GR appear. On the display the sound flows from left to right ' +
-    'through COMP, each 5 ms CLICK a spike, written by a white NOW line sweeping left to right; the dotted NO COMPRESSION line is the click with nothing turned down. ' +
+    'through COMP, each 5 ms CLICK a spike, written by a NOW bar sweeping left to right (on OUT it shrinks as the sound is turned down); the dotted NO COMPRESSION line is the click with nothing turned down. ' +
     'The GR graph right under OUT is on the same sweep, so each dip sits under the click that caused it: RATIO and THRESH change how deep it dips, ' +
     'ATTACK how much of the click gets through, RELEASE how fast it climbs back to 0 dB.',
   // A steady source holds GR still, so the SPEED tray has nothing to show.

@@ -63,7 +63,7 @@ export const COMPRESSION_SCREEN_GUIDES: Record<CompressionScreenId, ScreenGuide>
       start: 'Drag THRESH down and watch the GR graph under the display dip deeper: the compressor turns each click down. Then tap ▶ to play CLICK 120 and watch GR (gain reduction) kick live on each hit.',
     },
     seeing: [
-      'A white NOW line sweeps across IN, COMP, OUT and the GR graph; each click is a spike. Dashed lines mark the threshold; dotted, no compression.',
+      'A NOW bar sweeps across IN, COMP, OUT and the GR graph; each click is a spike. On OUT the bar shrinks as it is turned down. Dashed: threshold.',
       'THRESH and RATIO show your settings. GR is gain reduction, the dB being turned down now (— dB if stopped); the ladder at right echoes it.',
       'The drawing is a model, but its 5 ms CLICK is the real click. At ATTACK 5 ms its start passes whole; GR builds as it ends.',
     ],

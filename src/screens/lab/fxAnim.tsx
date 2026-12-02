@@ -65,7 +65,7 @@ import {
 } from './chorusScope';
 import { useStageTextScale } from './rack/stageAspect';
 import { compSineGrDb } from './compSineGr';
-import { WAVE_LEVEL_STOPS } from '../../features/tools/levelColor';
+import { LOUDNESS_STOPS, WAVE_LEVEL_STOPS } from '../../features/tools/levelColor';
 import { colors, fonts } from '../../theme/tokens';
 import { fitValue } from '../../theme/legibility';
 import { ECHO_SPAN_MS, echoSpacingFrac } from '../../features/lab/sliderMaps';
@@ -405,6 +405,9 @@ const COMP_ZOOM_DIV_MS = 1;
 const COMP_BEAT_GHOST = 0.18;
 /** Beats in one sweep of the GR graph: one dip, its climb back, the next dip. */
 const COMP_GR_BEATS = 2;
+/** The GR bar's colors, top (0 dB, silence blue) to the floor (red): the house
+ *  level ramp (levelColor.ts LOUDNESS_STOPS), read from the floor up. */
+const GR_BAR_STOPS = [...LOUDNESS_STOPS].reverse().map((st) => ({ offset: 1 - st.pos, color: st.color }));
 /** Where the sweep's NOW line is, 0..1 across the window: shifted a quarter
  *  window so the beats land at 1/4 and 3/4, never on the edges. */
 function compSweepFrac(now: number, winMs: number): number {
@@ -2740,8 +2743,9 @@ function CompFlow({
   }, [clock, grid, ping, beatFade]);
 
   // ── the GR graph: under OUT, on the same sweep ──
-  const grPath = useDerivedValue(() => {
+  const grBoth = useDerivedValue(() => {
     const p = Skia.Path.Make();
+    const bar = Skia.Path.Make();
     const g = grid.value;
     const periodMs = g[0];
     const now = hitNowMs(clock.value, g);
@@ -2828,29 +2832,44 @@ function CompFlow({
       p.lineTo(lastX, COMP_GR_Y0);
       p.close();
     }
-    return p;
+    // THE GR BAR (owner 2026-12-02: "make the GR moving bar reflect the cut in
+    // level by moving its height down and back up to match the amber triangle
+    // of GR from 0 dB"): the NOW line reaches from 0 dB down to the GR being
+    // written right now (the newest column), so it drops on each click and
+    // climbs back at the RELEASE speed, tracing the triangle's edge.
+    const dNow = depth[cols - 1] > COMP_GR_MAX_DB ? COMP_GR_MAX_DB : depth[cols - 1];
+    const bx = gx0 + fNow * (gx1 - gx0);
+    bar.moveTo(bx, COMP_GR_Y0 - 2);
+    bar.lineTo(bx, COMP_GR_Y0 + Math.max(dNow * pxPerDb, 3));
+    return { area: p, bar, dbNow: depth[cols - 1] };
   }, [clock, thrG, ratG, atkG, relG, holdGrG, ping, sigKind, gx0, gx1, grMsPerPx, pxPerDb, grid, grWinMs]);
+  const grPath = useDerivedValue(() => grBoth.value.area, [grBoth]);
   /** The sweep's NOW line: where the GR is being written, moving left to right. */
-  const grCursor = useDerivedValue(() => {
-    const p = Skia.Path.Make();
-    const now = hitNowMs(clock.value, grid.value);
-    const fNow = compSweepFrac(now, grWinMs);
-    const x = gx0 + fNow * (gx1 - gx0);
-    p.moveTo(x, COMP_GR_Y0 - 2);
-    p.lineTo(x, COMP_GR_Y0 + COMP_GR_PLOT_H + 1);
-    return p;
-  }, [clock, grid, gx0, gx1, grWinMs]);
+  const grCursor = useDerivedValue(() => grBoth.value.bar, [grBoth]);
   /** The same NOW line through IN and OUT on the wave box (one clock). */
+  // THE LEVEL BARS (owner 2026-12-02: the moving line on top "must also
+  // match the corresponding level change on output. it shows that level the
+  // same on both sides"). The NOW line on each half is a bar about the center
+  // line: on IN as tall as the source's peak; on OUT as tall as that peak
+  // comes out RIGHT NOW (GR now, plus MAKEUP). So OUT's bar drops on each
+  // click and grows back at the RELEASE speed, with the GR bar under it.
   const waveCursor = useDerivedValue(() => {
     const p = Skia.Path.Make();
     const fNow = compSweepFrac(hitNowMs(clock.value, grid.value), grWinMs);
-    for (const [x0, x1] of [[inX0, inX1], [outX0, outX1]]) {
+    const db = grBoth.value.dbNow;
+    const outLin = PING_PEAK * Math.pow(10, (mkG.value - (db > 0 ? db : 0)) / 20);
+    const halves: number[][] = [
+      [inX0, inX1, PING_PEAK],
+      [outX0, outX1, outLin],
+    ];
+    for (const [x0, x1, lin] of halves) {
       const x = x0 + fNow * (x1 - x0);
-      p.moveTo(x, COMP_TOP_ROW);
-      p.lineTo(x, hw - COMP_BOT_ROW);
+      const y = Math.max((A * lin) / topLin, 2);
+      p.moveTo(x, mid - y);
+      p.lineTo(x, mid + y);
     }
     return p;
-  }, [clock, grid, grWinMs, inX0, inX1, outX0, outX1, hw]);
+  }, [clock, grid, grWinMs, grBoth, mkG, inX0, inX1, outX0, outX1, A, mid, topLin]);
   /** The GR graph's grid: 5 dB lines, and a division every COMP_GR_DIV_MS back from NOW. */
   const grGrid = useMemo(() => {
     const p = Skia.Path.Make();
@@ -2949,7 +2968,10 @@ function CompFlow({
           </Path>
           {/* The compressor's OUT is AMBER, the house look (rule 36). */}
           <FlowGlow path={outPath} width={2} />
-          <Path path={waveCursor} color={colors.textPrimary} style="stroke" strokeWidth={1.4} opacity={0.85} />
+          {/* The NOW level bars in the house level colors (levelColor.ts). */}
+          <Path path={waveCursor} style="stroke" strokeWidth={3} strokeCap="round">
+            <WaveMidiGradient h={hw} y0={mid - A} y1={mid + A} />
+          </Path>
         </FlowScene>
         <View ref={inRef} collapsable={false} pointerEvents="none" style={{ position: 'absolute', left: 0, top: 0, width: (stageX - 8) * ts, height: hw * ts }} />
         <View ref={outRef} collapsable={false} pointerEvents="none" style={{ position: 'absolute', left: (stageX + 8) * ts, top: 0, width: (w - stageX - 8) * ts, height: hw * ts }} />
@@ -2962,7 +2984,16 @@ function CompFlow({
             <SkLine p1={{ x: gx0, y: COMP_GR_Y0 }} p2={{ x: gx1, y: COMP_GR_Y0 }} color={AMBER} strokeWidth={1} opacity={0.5} />
             <Path path={grPath} color={AMBER} opacity={0.4} />
             <Path path={grPath} color={AMBER} style="stroke" strokeWidth={1.3} strokeJoin="round" />
-            <Path path={grCursor} color={colors.textPrimary} style="stroke" strokeWidth={1.4} opacity={0.85} />
+            {/* The GR bar in the house level colors (levelColor.ts): blue at
+                0 dB, climbing to red at the floor, so the deeper the cut the hotter. */}
+            <Path path={grCursor} style="stroke" strokeWidth={3} strokeCap="round">
+              <LinearGradient
+                start={vec(0, COMP_GR_Y0)}
+                end={vec(0, COMP_GR_Y0 + COMP_GR_PLOT_H)}
+                colors={GR_BAR_STOPS.map((st) => st.color)}
+                positions={GR_BAR_STOPS.map((st) => st.offset)}
+              />
+            </Path>
             <RoundedRect x={0.5} y={0.5} width={w - 1} height={COMP_GR_H - 1} r={5.5} color={FRAME} style="stroke" strokeWidth={1} />
           </Group>
         </Canvas>
@@ -2978,7 +3009,7 @@ function CompFlow({
         <Text style={[flowStyles.stripTxt, lbl(gut - 34, COMP_GR_Y0 + 10 * pxPerDb - 6, 32, 'right')]}>10</Text>
         <Text style={[flowStyles.stripTxt, lbl(gut - 34, grFloorY - 6, 32, 'right')]}>{`${COMP_GR_MAX_DB} dB`}</Text>
         <Text style={[flowStyles.stripDim, lbl(gx0, grFloorY + 1, 40, 'left')]}>0 s</Text>
-        <Text style={[flowStyles.stripDim, lbl((gx0 + gx1) / 2 - 60, grFloorY + 1, 120, 'center')]}>WHITE LINE = NOW</Text>
+        <Text style={[flowStyles.stripDim, lbl((gx0 + gx1) / 2 - 60, grFloorY + 1, 120, 'center')]}>BAR = NOW</Text>
         <Text style={[flowStyles.stripDim, lbl(gx1 - 50, grFloorY + 1, 50, 'right')]}>{grSpan}</Text>
       </View>
     </View>

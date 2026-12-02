@@ -149,7 +149,7 @@ export const COMPRESSION_WALK: Walk | undefined = {
   tour: [
     ...tourWith({
       display: {
-        line: 'On the display, a white NOW line sweeps left to right. Each click is a spike: IN, through COMP, to OUT. The dashed THRESH (THRESHOLD) line is where it starts. Dotted: the click with no compression.',
+        line: 'On the display, a NOW bar sweeps left to right. Each click is a spike: IN, through COMP, to OUT. On OUT the bar shrinks by what is turned down. The dashed THRESH (THRESHOLD) line is where it starts.',
         introduces: ['display'],
         requires: [CLICK_ON_GLASS],
       },

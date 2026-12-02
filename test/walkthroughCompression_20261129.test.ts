@@ -768,16 +768,21 @@ describe('10. the display, pre-review and owner review 2026-12-01 (rules 36–39
     assert.match(dyn, /`\$\{COMP_GR_DIV_MS\} ms \/ DIV`/);
     assert.match(dyn, />0 dB</);
     assert.match(dyn, /`\$\{COMP_GR_MAX_DB\} dB`/);
-    assert.match(dyn, />WHITE LINE = NOW</);
+    assert.match(dyn, />BAR = NOW</);
+    // Owner 2026-12-02: the GR bar drops to the GR being written now, in the house level colors.
+    assert.match(dyn, /bar\.lineTo\(bx, COMP_GR_Y0 \+ Math\.max\(dNow \* pxPerDb, 3\)\);/);
+    assert.match(ANIM, /const GR_BAR_STOPS = \[\.\.\.LOUDNESS_STOPS\]\.reverse\(\)/);
     assert.match(dyn, /grCursor/, 'the NOW line sweeps left to right');
     assert.doesNotMatch(dyn, /s AGO/, 'no right-to-left scroll');
     // Owner 2026-12-01 ("Same time base"): IN, OUT and the GR graph share ONE sweep and ONE window.
     assert.match(dyn, /compSweepHalf\(p, inX0, inX1, hitNowMs\(clock\.value, g\), grWinMs,/);
     assert.match(dyn, /compSweepHalf\(p, outX0, outX1, hitNowMs\(clock\.value, g\), grWinMs,/);
-    assert.equal((dyn.match(/const fNow = compSweepFrac\(now, grWinMs\);/g) ?? []).length, 2, 'the GR graph and its NOW line on the same sweep');
+    assert.match(dyn, /const fNow = compSweepFrac\(now, grWinMs\);[\s\S]*const bx = gx0 \+ fNow \* \(gx1 - gx0\);/, 'the GR graph and its NOW bar on the same sweep');
     assert.match(dyn, /const grWinMs = ping \? COMP_GR_BEATS \* periodMs : DYN_WINDOW_MS \* winScale;/, 'whole beats: a click lands in the same place every sweep');
     assert.doesNotMatch(dyn, /ZOOMED/, 'no zoomed view stacked over a 1 s graph');
-    assert.match(dyn, /<Path path=\{waveCursor\} color=\{colors\.textPrimary\}/, 'the same NOW line through IN and OUT');
+    assert.match(dyn, /<Path path=\{waveCursor\} style="stroke"/, 'the same NOW bar through IN and OUT');
+    // Owner 2026-12-02: OUT's bar is the level let through now (GR now + MAKEUP), IN's the source.
+    assert.match(dyn, /const outLin = PING_PEAK \* Math\.pow\(10, \(mkG\.value - \(db > 0 \? db : 0\)\) \/ 20\);/);
     assert.match(dyn, /`DEEPER THAN \$\{COMP_GR_MAX_DB\} dB`/, 'past the floor, said in words');
     for (const m of dyn.matchAll(/fontSize: ([\d.]+) \* ts/g)) assert.ok(Number(m[1]) >= 9, m[0]);
     for (const m of dyn.matchAll(/<GlassText [^>]*size=\{([\d.]+)\}/g)) assert.ok(Number(m[1]) >= 9, m[0]);
