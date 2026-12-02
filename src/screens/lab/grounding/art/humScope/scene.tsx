@@ -18,11 +18,12 @@
  */
 import { useMemo } from 'react';
 import { View } from 'react-native';
-import { Canvas, DashPathEffect, Group, Line, Path, RoundedRect, vec } from '@shopify/react-native-skia';
+import { BlurMask, Canvas, DashPathEffect, Group, Line, Path, RoundedRect, vec } from '@shopify/react-native-skia';
 import { useStageTextScale } from '../../../rack/stageAspect';
 import { WalkAnchor } from '../../../../../features/lab/walkthrough/WalkAnchor';
 import { splitStage, type Rect } from '../sharedB/fit';
 import { INK, KeyStrip, Lbl, mk, type KeyCellSpec } from '../sharedB/parts';
+import { ScopeGlass } from '../sharedB/finish';
 import { fmtHz, humAnalysis, type HumAnalysis, type PeakKind } from '../../engine/hum';
 import { KEY_SYMBOLS, SOUND_SHORT, keyHere, labeledPeaks, type AB, type KeySymbol, type Region, type SoundId } from './model';
 import { DB_BOTTOM, LOG_MAX_HZ, LOG_TICKS, LOW_MAX_HZ, MARKERS, dbY, logSpecPathD, logX, lowSpecPathD, lowX, scopeLayout, scopeNeedH, wavePathD, type ScopeLayout } from './geometry';
@@ -105,6 +106,9 @@ function ScopeScene({ w, h, ts, st, a }: { w: number; h: number; ts: number; st:
         <Line p1={vec(L.wave.x, L.wave.y + L.wave.h / 2)} p2={vec(L.wave.x + L.wave.w, L.wave.y + L.wave.h / 2)} color="rgba(235,235,240,0.4)" strokeWidth={1}>
           <DashPathEffect intervals={dash} />
         </Line>
+        <Path path={wave} style="stroke" strokeWidth={4 * ts} strokeJoin="round" color={waveInk} opacity={0.22}>
+          <BlurMask blur={2.4 * ts} style="normal" />
+        </Path>
         <Path path={wave} style="stroke" strokeWidth={1.1 * ts} strokeJoin="round" color={waveInk} />
 
         {/* low end: the four marked frequencies, the region's pair lit */}
@@ -116,6 +120,9 @@ function ScopeScene({ w, h, ts, st, a }: { w: number; h: number; ts: number; st:
         {lit.map((f) => (
           <Line key={`l${f}`} p1={vec(lowX(L.low, f), L.low.y)} p2={vec(lowX(L.low, f), L.low.y + L.low.h)} color="rgba(255,198,77,0.55)" strokeWidth={1.3} />
         ))}
+        <Path path={low} style="stroke" strokeWidth={4 * ts} strokeJoin="round" color={TRACE} opacity={0.22}>
+          <BlurMask blur={2.4 * ts} style="normal" />
+        </Path>
         <Path path={low} style="stroke" strokeWidth={1.3 * ts} strokeJoin="round" color={TRACE} />
         {lowPeaks.map((p) => (
           <PeakMark key={p.hz} x={lowX(L.low, p.hz)} y={dbY(L.low, a.db[Math.round(p.hz)])} kind={p.kind} ts={ts} />
@@ -125,6 +132,9 @@ function ScopeScene({ w, h, ts, st, a }: { w: number; h: number; ts: number; st:
         {LOG_TICKS.map((f) => (
           <Line key={f} p1={vec(logX(L.full, f), L.full.y)} p2={vec(logX(L.full, f), L.full.y + L.full.h)} color="rgba(120,210,150,0.13)" strokeWidth={1} />
         ))}
+        <Path path={full} style="stroke" strokeWidth={4 * ts} strokeJoin="round" color={TRACE} opacity={0.22}>
+          <BlurMask blur={2.4 * ts} style="normal" />
+        </Path>
         <Path path={full} style="stroke" strokeWidth={1.1 * ts} strokeJoin="round" color={TRACE} />
         {fullPeaks.map((p) => (
           <PeakMark key={p.hz} x={logX(L.full, p.hz)} y={dbY(L.full, peakDb(a, p.hz))} kind={p.kind} ts={ts} />
@@ -233,15 +243,9 @@ function peakDb(a: HumAnalysis, hz: number): number {
 }
 
 function Panel({ p, ts }: { p: Rect; ts: number }) {
-  return (
-    <Group>
-      <RoundedRect x={p.x} y={p.y} width={p.w} height={p.h} r={4 * ts} color="#060a08" />
-      {[0.25, 0.5, 0.75].map((f) => (
-        <Line key={f} p1={vec(p.x, p.y + p.h * f)} p2={vec(p.x + p.w, p.y + p.h * f)} color="rgba(120,210,150,0.08)" strokeWidth={1} />
-      ))}
-      <RoundedRect x={p.x + 0.5} y={p.y + 0.5} width={p.w - 1} height={p.h - 1} r={4 * ts} style="stroke" strokeWidth={1} color="#26302a" />
-    </Group>
-  );
+  // The analyzer's screen: bezel, glass, level lines at quarters (the time
+  // and frequency lines are drawn by the scene on their true positions).
+  return <ScopeGlass x={p.x} y={p.y} w={p.w} h={p.h} r={4 * ts} divX={1} divY={4} bezel={2 * ts} minor={false} />;
 }
 
 /** A small triangle above a peak: its color names its kind (also in words). */

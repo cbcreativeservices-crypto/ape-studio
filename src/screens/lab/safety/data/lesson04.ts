@@ -1,0 +1,447 @@
+/**
+ * Pro Audio Safety Lab — Lesson 4, "Personal protective equipment and
+ * practical tool safety" (spec §5 Lesson 4). Pure data, zero React.
+ *
+ * Cards: "Prepare for work" — the spec's six scenario cards (loud drum
+ * session; loading a truck; unpacking cases with sharp edges; approved overhead
+ * work zone with the learner as ground crew; computer editing; dusty
+ * installation area needing qualified assessment), each showing task controls
+ * first and PPE next, with feedback on insufficient, unsuitable or damaged gear,
+ * gloves near machinery, and a hard hat in place of respecting an exclusion
+ * zone. Then the tool check: flush-cutting a cable tie (suitable tool, eye
+ * protection, cut away from people) and a defective tool removed from use.
+ * No glove ever protects against live electricity; no respiratory selection
+ * outside a program; bench soldering and internal service belong to Workbench.
+ */
+import type { SafetyLessonDef } from '../labTypes';
+
+export const SAFETY_LESSON_04: SafetyLessonDef = {
+  id: 's04_ppe_tools',
+  num: 4,
+  title: 'Protective equipment and tool safety',
+  purpose:
+    'Protective equipment only helps when it matches the real hazard, fits, and is in good condition. It is the last layer, after the hazard itself has been removed or controlled.',
+  points: [
+    'Control the task first, then choose PPE. Protective equipment is the last line of defense and never makes an uncontrolled major hazard acceptable.',
+    'Hearing protection must fit, be in good condition, work with what you need to hear, and block enough sound without cutting you off more than necessary.',
+    'Match equipment to the task: protective footwear and suitable handling gloves for moving gear; eye protection where particles can fly; head protection where an area requires it; high-visibility clothing around vehicles. Breathing protection is only for a task that calls for it, under a program with training and fit.',
+    'Gloves can catch in moving machinery, so they are not worn everywhere. No glove or generic PPE protects against live electricity or permits work on energized equipment.',
+    'Use the right tool for the job, inspect it first, secure the work, and never improvise cutting or prying. Cut cable ties with a flush cutter, away from people, with eye protection, and take damaged tools out of use.',
+  ],
+  figure: {
+    caption:
+      'Six scenario panels, each a schematic task scene with its task controls listed first and its PPE icons second. Below them, a tool tray shows a flush cutter, a utility knife and a cutter with a cracked handle. No people or hands are drawn.',
+    key: [
+      'Task controls (listed first)',
+      'Hearing protection (earplugs or earmuffs)',
+      'Protective footwear',
+      'Handling gloves',
+      'Eye protection',
+      'Head protection (hard hat)',
+      'High-visibility vest',
+      'Exclusion zone boundary',
+      'Flush cutter',
+      'DEFECTIVE tag (cracked handle)',
+    ],
+  },
+  interaction: {
+    kind: 'cards',
+    unit: 's04_task',
+    intro:
+      'Prepare for six fictional tasks, then a quick tool check. For each, look at the task controls first, then choose protection that matches the hazard. More than one combination can be right; the wrong ones are missing protection, the wrong protection, damaged protection, or PPE used instead of a control.',
+    cards: [
+      {
+        id: 's04_card_drums',
+        title: 'Recording session with loud drums',
+        details: [
+          'You will spend three hours in the live room setting mics around a loud drum kit.',
+          'The drummer will play while you adjust positions. You need to hear the drummer’s requests.',
+        ],
+        choices: [
+          {
+            id: 'a_none',
+            text: 'Nothing; you are used to loud drums.',
+            why: 'Getting used to loud sound is not protection. Damage builds up without pain.',
+          },
+          {
+            id: 'b_plan_plugs',
+            text: 'Ask the drummer to stop while you move mics, limit time in the room, and wear well-fitted earplugs that let speech through when you are in the room.',
+            why: 'Right. Task controls first (stop the playing during adjustments, less time near the kit), then fitted hearing protection suited to hearing speech.',
+          },
+          {
+            id: 'c_old_plugs',
+            text: 'The squashed foam earplugs from the bottom of your bag.',
+            why: 'Worn or dirty protection may not seal or may irritate the ear. Protection has to fit and be in good condition.',
+          },
+        ],
+        correctId: 'b_plan_plugs',
+      },
+      {
+        id: 's04_card_truck',
+        title: 'Loading a truck',
+        details: [
+          'Heavy road cases go up a ramp into a truck at a busy dock. Vehicles move in the yard.',
+          'The truck has a powered lift gate run by the driver.',
+        ],
+        choices: [
+          {
+            id: 'a_full_kit',
+            text: 'Plan the route and the crew first, then wear protective footwear, handling gloves and a high-visibility vest; stay clear of the lift gate unless you are the authorized operator.',
+            why: 'Right. Planning comes first; then footwear for dropped cases, gloves for handling, high visibility around vehicles. Moving machinery stays with its operator.',
+          },
+          {
+            id: 'b_gloves_lift',
+            text: 'Wear thick loose gloves and help guide cases on the powered lift gate.',
+            why: 'Loose gloves can catch in moving machinery, and the lift gate belongs to its authorized operator.',
+            dangerous: true,
+          },
+          {
+            id: 'c_sneakers',
+            text: 'Soft sneakers, no vest: it is only a short load.',
+            why: 'A dropped case or a reversing vehicle does not care how short the job is. Footwear and visibility fit this task.',
+          },
+        ],
+        correctId: 'a_full_kit',
+      },
+      {
+        id: 's04_card_sharp',
+        title: 'Unpacking cases with sharp edges',
+        details: [
+          'New gear arrives in cases with metal corners and strapping bands under tension.',
+        ],
+        choices: [
+          {
+            id: 'a_knife_pry',
+            text: 'Pry the bands off with a screwdriver.',
+            why: 'Improvised prying can slip, and tensioned bands can spring back. Use the right cutting tool.',
+          },
+          {
+            id: 'b_gloves_eyes',
+            text: 'Use a proper band or tie cutter, cut away from yourself and others, and wear cut-resistant handling gloves and eye protection.',
+            why: 'Right. The right tool and the cutting direction control the hazard; gloves and eye protection cover what remains.',
+          },
+          {
+            id: 'c_bare',
+            text: 'Bare hands are fine if you go slowly.',
+            why: 'Going slowly does not stop a sharp edge or a springing band. The task needs the right tool and suitable gloves.',
+          },
+        ],
+        correctId: 'b_gloves_eyes',
+      },
+      {
+        id: 's04_card_overhead_zone',
+        title: 'Approved overhead work zone',
+        details: [
+          'An approved crew is working overhead. The area below is marked as an exclusion zone.',
+          'You are ground crew. Your cable run would be quicker straight through the zone. A hard hat is hanging by the door.',
+        ],
+        choices: [
+          {
+            id: 'a_hat_enter',
+            text: 'Put on the hard hat and cross the zone quickly.',
+            why: 'Never. A hard hat does not give permission to enter an exclusion zone. The zone keeps everyone out while work happens overhead.',
+            dangerous: true,
+          },
+          {
+            id: 'b_stay_out',
+            text: 'Stay out of the zone, route around it, and wait for the zone lead to open it if you need to pass.',
+            why: 'Right. The exclusion zone is the control. Respect it, and ask the person in charge of it when you need access.',
+          },
+          {
+            id: 'c_ask_up',
+            text: 'Shout up to the crew that you are coming through.',
+            why: 'Shouting does not make the zone clear. Only the person controlling the zone can open it.',
+          },
+        ],
+        correctId: 'b_stay_out',
+        critical: true,
+      },
+      {
+        id: 's04_card_editing',
+        title: 'Computer editing',
+        details: ['A long day editing dialogue on headphones at a desk.'],
+        choices: [
+          {
+            id: 'a_hardhat',
+            text: 'Hard hat, boots and gloves, just in case.',
+            why: 'PPE should match a real hazard. Unneeded gear adds discomfort and nothing else.',
+          },
+          {
+            id: 'b_level_breaks',
+            text: 'No special PPE: keep headphone levels moderate and take regular listening breaks.',
+            why: 'Right. The hazards here are listening level and posture (Lesson 11). Controls, not gear, address them.',
+          },
+          {
+            id: 'c_earplugs_under',
+            text: 'Earplugs under the headphones, with the volume turned up to compensate.',
+            why: 'Turning up to compensate defeats the point and can raise exposure. Keep levels moderate instead.',
+          },
+        ],
+        correctId: 'b_level_breaks',
+      },
+      {
+        id: 's04_card_dust',
+        title: 'Dusty installation area',
+        details: [
+          'An installation site has heavy dust from ongoing building work. No one has said what the dust is.',
+          'A box of basic paper dust masks sits by the door.',
+        ],
+        choices: [
+          {
+            id: 'a_mask_go',
+            text: 'Put on a paper mask and get started.',
+            why: 'Breathing protection depends on what the dust is. Without an assessment and a program, a paper mask is a guess.',
+            dangerous: true,
+          },
+          {
+            id: 'b_hold_assess',
+            text: 'Hold your work there and ask the site lead for a qualified assessment of the dust and the right controls before entering.',
+            why: 'Right. An unknown airborne hazard needs a qualified assessment first. Controls such as stopping the dust come before masks.',
+          },
+          {
+            id: 'c_open_window',
+            text: 'Open a window and work fast.',
+            why: 'Fresh air may help, but it does not identify the hazard. Ask for the assessment first.',
+          },
+        ],
+        correctId: 'b_hold_assess',
+        critical: true,
+      },
+      {
+        id: 's04_card_tie',
+        title: 'Tool check: cutting a cable tie',
+        details: [
+          'A bundle of cables on a rack is held by a cable tie that must come off. A crew member is standing beside you.',
+          'Available: a flush cutter, a utility knife, and scissors.',
+        ],
+        choices: [
+          {
+            id: 'a_knife_toward',
+            text: 'Slice it with the utility knife, pulling toward you.',
+            why: 'A blade can slip into the cables or into you. Use a flush cutter instead.',
+          },
+          {
+            id: 'b_flush',
+            text: 'Flush cutter, eye protection on, the cut aimed away from the crew member, and the clipped end picked up.',
+            why: 'Right. The right tool leaves no sharp stub, eye protection covers the flying piece, and the cut points away from people.',
+          },
+          {
+            id: 'c_scissors_twist',
+            text: 'Scissors, twisting until it snaps.',
+            why: 'Twisting with the wrong tool can make the piece fly unpredictably and leave a sharp edge.',
+          },
+        ],
+        correctId: 'b_flush',
+      },
+      {
+        id: 's04_card_defective',
+        title: 'Tool check: a cracked handle',
+        details: ['The only flush cutter in the kit has a cracked handle that pinches when squeezed.'],
+        choices: [
+          {
+            id: 'a_tape',
+            text: 'Wrap the handle in tape and keep using it.',
+            why: 'Tape hides the damage; it does not repair it. The tool can fail in use.',
+          },
+          {
+            id: 'b_remove',
+            text: 'Take it out of use, tag it as defective, report it, and get a sound replacement.',
+            why: 'Right. Defective tools come out of service so no one else picks them up.',
+          },
+          {
+            id: 'c_careful',
+            text: 'Use it carefully for today only.',
+            why: 'Care does not stop a cracked tool failing. Remove it and use another.',
+          },
+        ],
+        correctId: 'b_remove',
+      },
+    ],
+  },
+  checks: [
+    {
+      id: 's04_q1',
+      prompt: 'Where does PPE sit among the controls?',
+      choices: [
+        {
+          id: 'a_first',
+          text: 'First: put it on before thinking about anything else.',
+          why: 'PPE is chosen after the task controls, not instead of them.',
+        },
+        {
+          id: 'b_last',
+          text: 'Last: after removing, substituting, guarding and organizing around the hazard.',
+          why: 'Right. PPE is the final layer and never makes an uncontrolled major hazard acceptable.',
+        },
+        {
+          id: 'c_only',
+          text: 'It is the only control that really works.',
+          why: 'PPE depends on fit, condition and use every time. Controls that change the hazard are stronger.',
+        },
+      ],
+      correctId: 'b_last',
+    },
+    {
+      id: 's04_q2',
+      prompt: 'Your earplugs feel loose and keep working out of your ears. What does that mean?',
+      choices: [
+        {
+          id: 'a_fine',
+          text: 'Nothing; any earplug gives its full rating.',
+          why: 'A rating assumes a good fit. A loose plug may block far less sound.',
+        },
+        {
+          id: 'b_refit',
+          text: 'They are not protecting as intended; refit them or get a size or type that fits.',
+          why: 'Right. Fit decides how much protection you actually get.',
+        },
+        {
+          id: 'c_turn_up',
+          text: 'Turn your monitors down a little to make up for it.',
+          why: 'Lower levels help, but loose protection is still loose. Fix the fit.',
+        },
+      ],
+      correctId: 'b_refit',
+    },
+    {
+      id: 's04_q3',
+      prompt: 'Before using a hand tool, what comes first?',
+      choices: [
+        {
+          id: 'a_inspect',
+          text: 'Check it is the right tool and inspect it for damage; remove it from use if it is defective.',
+          why: 'Right. The right tool in good condition comes before the task starts.',
+        },
+        {
+          id: 'b_gloves',
+          text: 'Put on gloves; then any tool will do.',
+          why: 'Gloves do not make a wrong or damaged tool acceptable.',
+        },
+        {
+          id: 'c_speed',
+          text: 'Work fast so the tool has less time to fail.',
+          why: 'Speed adds risk. Inspection prevents the failure.',
+        },
+      ],
+      correctId: 'a_inspect',
+    },
+    {
+      id: 's04_q4',
+      prompt: 'An exclusion zone is set below overhead work. You are wearing a hard hat. May you enter?',
+      choices: [
+        {
+          id: 'a_yes_hat',
+          text: 'Yes; the hard hat protects you.',
+          why: 'PPE never overrides an exclusion zone. The zone keeps people out entirely.',
+        },
+        {
+          id: 'b_quick',
+          text: 'Only for a quick crossing.',
+          why: 'A quick crossing is still being under the work. Stay out.',
+        },
+        {
+          id: 'c_no',
+          text: 'No. Stay out until the person controlling the zone opens it.',
+          why: 'Right. The exclusion zone is the control; a hard hat is not a pass.',
+        },
+      ],
+      correctId: 'c_no',
+    },
+  ],
+  checkUnit: 's04_check',
+  takeaway: 'Choose protection that matches the hazard and never substitute PPE for removing it.',
+  // Exact live glossary names only (Comp A check 2026-11-29 + cable lab list 2026-08-15); unverified names dropped.
+  glossary: ['Cable Tie'],
+  details: [
+    {
+      title: 'Why gloves are not for everything',
+      body: [
+        'Handling gloves protect against cuts, splinters and pinches when moving gear. Near rotating or moving machinery, a glove can be caught and pull a hand in, so the task decides whether gloves help or hurt.',
+        'No ordinary glove protects against electricity. Work on energized equipment is for authorized, qualified people under their own procedures, not something a pair of gloves makes acceptable.',
+      ],
+    },
+    {
+      title: 'Breathing protection',
+      body: [
+        'Choosing a respirator depends on what is in the air and how much. It needs an assessment, fitting and training under a program. This lab does not teach respirator selection; it teaches when to hold and ask for that assessment.',
+      ],
+    },
+    {
+      title: 'Bench work belongs elsewhere',
+      body: [
+        'Soldering, opening equipment and internal service are covered in the Electronics Workbench lab, not here.',
+      ],
+    },
+  ],
+  tour: [
+    {
+      id: 't_panels',
+      anchor: 'sa.04.panels',
+      says: 'Six task scenes, each with its task controls listed first and its protective equipment second.',
+    },
+    {
+      id: 't_key',
+      anchor: 'sa.04.key',
+      says: 'The key names each kind of protection, the exclusion zone, the flush cutter and the DEFECTIVE tag.',
+    },
+    {
+      id: 't_cards',
+      anchor: ['sa.04.cards', 'sa.04.choices'],
+      says: 'Each card is one task. Choose the controls and protection that match it. More than one mix can be right.',
+    },
+    {
+      id: 't_tools',
+      anchor: 'sa.04.tools',
+      says: 'The last two cards are a tool check: cutting a cable tie and a damaged cutter.',
+    },
+    {
+      id: 't_alert',
+      anchor: 'sa.04.alert',
+      says: 'A safety decision stops the scenario when PPE is used in place of a control.',
+    },
+    {
+      id: 't_checks',
+      anchor: 'sa.04.checks',
+      says: 'The quick checks come at the end of the page. Answer each one to finish the lesson.',
+    },
+  ],
+  introduces: ['panels', 'key', 'cards', 'choices', 'tools', 'alert'],
+  walkthrough: [
+    {
+      id: 'prepare_drums',
+      anchor: ['sa.04.card_drums', 'sa.04.panels'],
+      do: 'Prepare for the loud drum session.',
+      notice: 'The task controls come before the earplugs.',
+      why: 'Less exposure first, then protection that fits and lets speech through.',
+      target: { control: 's04_card_drums', value: 'b_plan_plugs' },
+      showMe: false,
+    },
+    {
+      id: 'decide_zone',
+      anchor: ['sa.04.card_overhead_zone', 'sa.04.alert'],
+      do: 'Decide what to do at the overhead exclusion zone.',
+      notice: 'This card is marked as a safety decision.',
+      why: 'A hard hat is not permission to enter an exclusion zone.',
+      target: { control: 's04_card_overhead_zone', value: 'b_stay_out' },
+      showMe: false,
+    },
+    {
+      id: 'decide_dust',
+      anchor: ['sa.04.card_dust', 'sa.04.alert'],
+      do: 'Decide what to do in the dusty installation area.',
+      notice: 'No one knows what the dust is.',
+      why: 'An unknown airborne hazard needs a qualified assessment before any mask is chosen.',
+      target: { control: 's04_card_dust', value: 'b_hold_assess' },
+      showMe: false,
+    },
+    {
+      id: 'cut_tie',
+      anchor: ['sa.04.card_tie', 'sa.04.tools'],
+      do: 'Choose how to cut the cable tie.',
+      notice: 'Tool, eye protection and cutting direction all count.',
+      why: 'The right tool and direction control the hazard; eye protection covers the rest.',
+      target: { control: 's04_card_tie', value: 'b_flush' },
+      showMe: false,
+    },
+  ],
+};

@@ -1,0 +1,91 @@
+/**
+ * Pro Audio Safety Lab, page group B: ONE card-lesson page, parametrized
+ * (Lessons 9 to 14). A reading / decision page, not a Rack Unit (no live
+ * display): the Grounding lab's CardLessonFrame (WHY THIS MATTERS, KEY IDEAS,
+ * THE DRAWING with its KEY, TRY IT, QUICK CHECKS, takeaway, glossary chips,
+ * closed MORE DETAIL) around this lab's pick-mode cards (BCardParts.tsx).
+ *
+ * The page marks itself done once every card AND every quick check is
+ * answered correctly (the lab's rule, as in group A's SafetyCardLessonPage:
+ * "its hands-on part and every quick check"). Nothing is saved as credit
+ * here: the credit wiring is a later phase. The walk gets NO setters, so
+ * "Show me" never opens or answers a card: every safety decision is the
+ * learner's own. PREV / NEXT / CONTENTS belong to the lab shell and always move.
+ */
+import { useEffect, useState, type ReactNode } from 'react';
+import { StyleSheet, Text } from 'react-native';
+import { colors, fonts } from '../../../../theme/tokens';
+import type { PageCtx } from '../../kit/PagedLab';
+import { WalkthroughHost } from '../../../../features/lab/walkthrough/WalkthroughHost';
+import { useWalkState } from '../../../../features/lab/walkthrough/useWalkState';
+import type { WalkBinding, WalkSetters } from '../../../../features/lab/walkthrough/types';
+import type { ScreenGuide } from '../../../../features/lab/screenGuide/types';
+import { CardLessonFrame, isRight, useAnswers, type Answers } from '../../grounding/pages/DecisionCards';
+import type { SafetyLessonDef } from '../labTypes';
+import { BPickCards, asCardLesson, type ClockRow } from './BCardParts';
+import { TOUR_TITLES_B, bLessonWalk, lessonCards, type BLayout } from './bWalk';
+
+/** No setters: every open and every answer is the learner's own (no "Show me"). */
+const NO_SETTERS: WalkSetters = {};
+
+export type FigureState = { openId: string | undefined; onOpen: (cardId: string) => void; answers: Answers };
+
+export type BLessonConfig = {
+  lesson: SafetyLessonDef;
+  layout: BLayout;
+  guide?: ScreenGuide;
+  listHead: string;
+  pickPrompt: string;
+  detailsHead: string;
+  clock?: ClockRow;
+  /** The lesson's drawing; it gets the lesson's own figure.key from the frame's caller. */
+  figure: (s: FigureState) => ReactNode;
+};
+
+export function makeBLessonPage(cfg: BLessonConfig) {
+  const L = cfg.lesson;
+  const WALK = bLessonWalk(L, cfg.layout, TOUR_TITLES_B[L.num], cfg.guide?.intro);
+  const CARDS = lessonCards(L);
+  return function BLessonPage({ ctx, walkHost = false }: { ctx: PageCtx; walkHost?: boolean }) {
+    const [answers, pick] = useAnswers();
+    const [openId, setOpenId] = useState<string | undefined>(undefined);
+    const walkState = useWalkState({ card: openId });
+    const walk: WalkBinding = { walk: WALK, state: walkState, setters: NO_SETTERS };
+
+    // Done = every card right AND every quick check right (group A's rule).
+    // The frame reports the checks through its markDone; the page marks once both are met.
+    const [checksRight, setChecksRight] = useState(false);
+    const cardsRight = CARDS.every((c) => isRight(answers, c.id, c.correctId));
+    const frameCtx: PageCtx = { ...ctx, isDone: ctx.isDone || checksRight, markDone: () => setChecksRight(true) };
+    useEffect(() => {
+      if (checksRight && cardsRight && !ctx.isDone) ctx.markDone();
+      // ctx.markDone is stable per page; isDone guards a second mark
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [checksRight, cardsRight]);
+
+    return (
+      <>
+        <CardLessonFrame lesson={asCardLesson(L)} ctx={frameCtx} checksAnchor={cfg.layout.checks} figure={cfg.figure({ openId, onOpen: setOpenId, answers })}>
+          <BPickCards
+            lesson={L}
+            layout={cfg.layout}
+            openId={openId}
+            onOpen={setOpenId}
+            answers={answers}
+            onPick={pick}
+            listHead={cfg.listHead}
+            pickPrompt={cfg.pickPrompt}
+            detailsHead={cfg.detailsHead}
+            clock={cfg.clock}
+          />
+          {checksRight && !cardsRight ? <Text style={styles.remaining}>The quick checks are done. Answer every card above correctly to finish the lesson.</Text> : null}
+        </CardLessonFrame>
+        {walkHost ? <WalkthroughHost binding={walk} /> : null}
+      </>
+    );
+  };
+}
+
+const styles = StyleSheet.create({
+  remaining: { color: colors.amber, fontFamily: fonts.barlowMedium, fontSize: 13.5, lineHeight: 19 },
+});

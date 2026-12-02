@@ -1,0 +1,445 @@
+/**
+ * Pro Audio Safety Lab — Lesson 5, "Lifting and moving audio equipment"
+ * (spec §6 Lesson 5). Pure data, zero React.
+ *
+ * Cards: the Load-in planner. The spec's five fictional, illustrative items
+ * (8 kg / 18 lb mic case with good grips; 25 kg / 55 lb awkward console case;
+ * 48 kg / 106 lb powered sub with handles; 90 kg / 198 lb rolling rack;
+ * 110 kg / 243 lb transport case), plus the route/destination check, the
+ * crew-lead "ready / lift / stop / lower" team lift with hands and feet clear
+ * of pinch points, and the no-resources case (wait and escalate). No mass is
+ * ever declared acceptable for a lone worker; no lifting equation is used as
+ * a personal approval. People are drawn as standing figures; no hands (S10).
+ */
+import type { SafetyLessonDef } from '../labTypes';
+
+export const SAFETY_LESSON_05: SafetyLessonDef = {
+  id: 's05_lifting',
+  num: 5,
+  title: 'Lifting and moving audio equipment',
+  purpose:
+    'Moving gear can cause strains, sprains, crushed fingers and injuries that build up over years. Many of them are prevented by planning the move before anyone touches the load.',
+  points: [
+    'Many things decide how hard a lift is: weight, size, grip, where the weight sits in the load (its center of mass), posture, how often you repeat it, fatigue, space, the ground and each person’s own ability. No weight is right for every person.',
+    'Plan the route and the destination first: slopes, thresholds, doors, stairs and where the load will be set down. A destination that is not ready turns a short carry into a long hold.',
+    'Reduce the load where it is designed to come apart, and use suitable carts, hand trucks, casters or more people. Rated handling aids beat unnecessary lifting.',
+    'When lifting, keep the load close, feet stable, and avoid twisting or reaching; move smoothly. Never lift by connectors or handles not meant for carrying, and never shoulder-carry an unsupported heavy case.',
+    'A team lift has one leader calling “ready”, “lift”, “stop” and “lower”, with everyone’s hands and feet kept clear of pinch points between cases, walls and doorframes.',
+    'If the right aid or people are not available, wait and ask the crew lead. A move that needs a qualified material-handling plan gets one.',
+  ],
+  figure: {
+    caption:
+      'A load-in map from a truck to a stage with a ramp, a door threshold and a tight corner. Five fictional equipment cards show each item’s illustrative mass in kg and lb, its grips or handles, and whether it rolls. Crew are drawn as standing figures beside a cart and a hand truck; no hands are drawn.',
+    key: [
+      'Equipment card (illustrative mass, kg / lb)',
+      'Grip or handle (rated for carrying, or NOT for carrying)',
+      'Casters (rolls / does not roll)',
+      'Route: ramp, threshold, corner',
+      'Set-down area at the destination',
+      'Cart and hand truck (rated handling aids)',
+      'Crew lead (calls ready / lift / stop / lower)',
+      'Pinch point marker',
+    ],
+  },
+  interaction: {
+    kind: 'cards',
+    unit: 's05_task',
+    intro:
+      'A fictional load-in. Every mass is illustrative. For each item, check the load and its handles, the route, slopes and thresholds, the destination, the help available, and whether a qualified handling plan is needed. More than one plan can control the risk; none of them makes a mass acceptable for anyone alone by its number.',
+    cards: [
+      {
+        id: 's05_card_mic_case',
+        title: 'Microphone case, 8 kg / 18 lb',
+        details: [
+          'A compact case with two good carry grips. The route is level and short; the destination table is clear.',
+          'Illustrative mass only.',
+        ],
+        choices: [
+          {
+            id: 'a_check_carry',
+            text: 'Check the grips and the route, then carry it close with a firm footing if it is manageable for you, or put it on a cart.',
+            why: 'Right. Even a light, easy case gets a quick check of route and grips, and the choice still depends on the person.',
+          },
+          {
+            id: 'b_stack_three',
+            text: 'Stack three on top of each other and carry them all at once to save trips.',
+            why: 'A stack blocks your view, raises the weight and makes the load unstable. Fewer trips is not the goal.',
+          },
+          {
+            id: 'c_one_handle',
+            text: 'Carry it by one hand at arm’s length while also carrying a stand.',
+            why: 'A load held far from the body and off to one side strains the back and shoulder. Keep it close.',
+          },
+        ],
+        correctId: 'a_check_carry',
+      },
+      {
+        id: 's05_card_console',
+        title: 'Console case, 25 kg / 55 lb, awkward',
+        details: [
+          'A wide, flat case with the weight at one end. The handles are recessed and shallow.',
+          'The route has one door threshold.',
+        ],
+        choices: [
+          {
+            id: 'a_shoulder',
+            text: 'Hoist it onto one shoulder and walk it in.',
+            why: 'An unsupported shoulder carry of an awkward load puts the spine and balance at risk, and a slip has nowhere to go.',
+            dangerous: true,
+          },
+          {
+            id: 'b_two_or_cart',
+            text: 'Use a cart over the threshold, or two people with a leader calling the lift, keeping the heavy end planned.',
+            why: 'Right. Awkward shape and uneven weight make a handling aid or a planned two-person carry the better choice.',
+          },
+          {
+            id: 'c_twist',
+            text: 'Lift it from the truck bed and twist to hand it down.',
+            why: 'Twisting with a load is a classic cause of back injury. Turn with your feet, or use an aid.',
+          },
+        ],
+        correctId: 'b_two_or_cart',
+      },
+      {
+        id: 's05_card_sub',
+        title: 'Powered subwoofer, 48 kg / 106 lb, with handles',
+        details: [
+          'Two rated side handles. A built-in power connector panel on the back.',
+          'A crew member is free to help; a hand truck is available.',
+        ],
+        choices: [
+          {
+            id: 'a_by_connector',
+            text: 'Grab it by the power connector panel for a better grip.',
+            why: 'Connectors and panels are not carrying points. They can break, and the load can drop.',
+          },
+          {
+            id: 'b_solo',
+            text: 'Lift it alone; the handles make it easy.',
+            why: 'Handles help grip, not weight. A solo lift of a heavy item with help and an aid available is unnecessary risk.',
+          },
+          {
+            id: 'c_aid_team',
+            text: 'Move it on the hand truck, or as a two-person lift by the rated handles with a leader calling the lift.',
+            why: 'Right. Use the mechanical aid where you can, and the rated handles with a coordinated team where you lift.',
+          },
+        ],
+        correctId: 'c_aid_team',
+      },
+      {
+        id: 's05_card_rack',
+        title: 'Rolling rack, 90 kg / 198 lb',
+        details: [
+          'A rack case on casters. The route includes a short ramp down to the stage door.',
+          'One caster is fine; all four are rated for the case.',
+        ],
+        choices: [
+          {
+            id: 'a_roll_controlled',
+            text: 'Roll it with two people, one guiding at the downhill end from the side, never in front of it on the ramp.',
+            why: 'Right. Casters are the handling aid here, and a second person controls speed without standing in the case’s path.',
+          },
+          {
+            id: 'b_lift_down',
+            text: 'Lift it off its casters and carry it down the ramp.',
+            why: 'Lifting a heavy rolling case defeats the aid it already has and puts everyone under the load.',
+          },
+          {
+            id: 'c_let_roll',
+            text: 'Give it a push at the top and let it roll to the door.',
+            why: 'An uncontrolled rolling case can crush anyone in its path and cannot be stopped safely by hand.',
+            dangerous: true,
+          },
+        ],
+        correctId: 'a_roll_controlled',
+      },
+      {
+        id: 's05_card_transport',
+        title: 'Transport case, 110 kg / 243 lb',
+        details: [
+          'A large case with no casters. The venue cart is rated below the case’s mass.',
+          'Two crew members are available.',
+        ],
+        choices: [
+          {
+            id: 'a_weak_cart',
+            text: 'Use the venue cart anyway; it will probably hold.',
+            why: 'A cart rated below the load can fail or tip. A handling aid has to be rated for what it carries.',
+            dangerous: true,
+          },
+          {
+            id: 'b_two_lift',
+            text: 'Two people lift it straight across the room.',
+            why: 'A load this heavy with no suitable aid needs a proper plan, not a long two-person carry.',
+          },
+          {
+            id: 'c_hold_plan',
+            text: 'Hold the move and ask the crew lead for a suitably rated aid and enough crew, or a qualified handling plan.',
+            why: 'Right. When resources do not match the load, the answer is to wait and escalate.',
+          },
+        ],
+        correctId: 'c_hold_plan',
+        critical: true,
+      },
+      {
+        id: 's05_card_route',
+        title: 'The destination is not ready',
+        details: [
+          'You are about to wheel the rack in, but the stage set-down area is still covered with open cases and cables.',
+        ],
+        choices: [
+          {
+            id: 'a_go_anyway',
+            text: 'Start moving and clear a spot when you get there.',
+            why: 'Arriving with a heavy load and nowhere to put it means holding it, or setting it down somewhere it does not belong.',
+          },
+          {
+            id: 'b_clear_first',
+            text: 'Wait, clear the path and the set-down area first, then move.',
+            why: 'Right. Plan the route and the destination before the load moves.',
+          },
+          {
+            id: 'c_leave_doorway',
+            text: 'Park it in the doorway for now.',
+            why: 'A heavy case in a doorway blocks a route and possibly an exit.',
+          },
+        ],
+        correctId: 'b_clear_first',
+      },
+      {
+        id: 's05_card_team',
+        title: 'Team lift onto a riser',
+        details: [
+          'Four crew will lift a case onto a low riser next to another case.',
+          'There is a narrow gap between the two cases.',
+        ],
+        choices: [
+          {
+            id: 'a_leader_calls',
+            text: 'One leader calls “ready”, “lift”, “stop”, “lower”; everyone keeps hands and feet clear of the gap between the cases.',
+            why: 'Right. One clear voice keeps the lift together, and the gap between cases is a pinch point no one reaches into.',
+          },
+          {
+            id: 'b_count_own',
+            text: 'Everyone lifts when they feel ready.',
+            why: 'An uncoordinated lift shifts the weight onto whoever is still lifting and can drop the load.',
+          },
+          {
+            id: 'c_guide_gap',
+            text: 'Guide it into place by reaching into the gap as it lowers.',
+            why: 'Never reach into a gap a load is closing. Fingers trapped between cases can be crushed.',
+            dangerous: true,
+          },
+        ],
+        correctId: 'a_leader_calls',
+      },
+      {
+        id: 's05_card_alone',
+        title: 'Told to do it alone',
+        details: [
+          'Late in the day, you are told to move the 48 kg / 106 lb sub up a short flight of stairs alone. No aid is available and everyone else is busy.',
+        ],
+        choices: [
+          {
+            id: 'a_do_it',
+            text: 'Do it; it is just a few steps.',
+            why: 'Stairs with a heavy load and no help add fall and strain risk. Refuse the unsupported solo lift.',
+            dangerous: true,
+          },
+          {
+            id: 'b_wait_escalate',
+            text: 'Say you will not move it alone, and wait or ask the crew lead for help or an aid.',
+            why: 'Right. Refusing an unsupported solo lift is a professional answer. Waiting for help beats an injury.',
+          },
+          {
+            id: 'c_drag',
+            text: 'Drag it up the stairs one step at a time.',
+            why: 'Dragging puts you below the load on a slope and damages the gear. It is still an unsupported solo move.',
+          },
+        ],
+        correctId: 'b_wait_escalate',
+        critical: true,
+      },
+    ],
+  },
+  checks: [
+    {
+      id: 's05_q1',
+      prompt: 'A rated hand truck is available and the route is level. Which is better for a heavy case?',
+      choices: [
+        {
+          id: 'a_aid',
+          text: 'Use the hand truck.',
+          why: 'Right. A suitable mechanical aid removes unnecessary lifting.',
+        },
+        {
+          id: 'b_carry',
+          text: 'Carry it; handling aids are slower.',
+          why: 'Saving a minute is not worth a strain injury. Use the aid.',
+        },
+        {
+          id: 'c_strongest',
+          text: 'Find the strongest person to carry it.',
+          why: 'Strength does not remove the risk. The aid does more.',
+        },
+      ],
+      correctId: 'a_aid',
+    },
+    {
+      id: 's05_q2',
+      prompt: 'Two cases are being lowered side by side with a narrow gap between them. What is the hazard?',
+      choices: [
+        {
+          id: 'a_none',
+          text: 'None; the cases are padded.',
+          why: 'Padding on the outside does not stop a closing gap from trapping fingers.',
+        },
+        {
+          id: 'b_pinch',
+          text: 'Fingers or feet trapped in the closing gap between the cases.',
+          why: 'Right. Keep hands and feet clear of any gap a load is closing.',
+        },
+        {
+          id: 'c_noise',
+          text: 'The noise of the cases bumping.',
+          why: 'Noise is not the concern here. The closing gap is a crush point.',
+        },
+      ],
+      correctId: 'b_pinch',
+    },
+    {
+      id: 's05_q3',
+      prompt: 'What happens before a heavy case is moved?',
+      choices: [
+        {
+          id: 'a_lift_first',
+          text: 'Lift it to feel the weight, then decide.',
+          why: 'Test-lifting before planning is how strains start. Plan first.',
+        },
+        {
+          id: 'b_plan',
+          text: 'Plan the route, the destination, the help and the aids.',
+          why: 'Right. Plan the movement before touching the equipment.',
+        },
+        {
+          id: 'c_ask_later',
+          text: 'Start moving and ask for help if it gets hard.',
+          why: 'Help is arranged before the load is off the ground, not halfway up a ramp.',
+        },
+      ],
+      correctId: 'b_plan',
+    },
+    {
+      id: 's05_q4',
+      prompt: 'You are asked to lift a heavy, awkward case alone with no aid. What do you do?',
+      choices: [
+        {
+          id: 'a_refuse',
+          text: 'Decline the solo lift and ask for help or a suitable aid.',
+          why: 'Right. An unsupported solo lift of a heavy load is refused, respectfully and clearly.',
+        },
+        {
+          id: 'b_belt',
+          text: 'Wear a back belt and do it.',
+          why: 'A belt does not make an unsupported heavy lift acceptable. Get help or an aid.',
+        },
+        {
+          id: 'c_quick',
+          text: 'Do it quickly before anyone sees.',
+          why: 'Speed and secrecy add risk and hide the problem from the person who could fix it.',
+        },
+      ],
+      correctId: 'a_refuse',
+    },
+  ],
+  checkUnit: 's05_check',
+  takeaway: 'Plan the movement before touching the equipment.',
+  // Exact live glossary names only (Comp A check 2026-11-29 + cable lab list 2026-08-15); unverified names dropped.
+  glossary: [],
+  details: [
+    {
+      title: 'Why there is no “safe weight”',
+      body: [
+        'Ergonomics research uses lifting equations to judge how demanding a specific task is, under stated assumptions about posture, distance, height, frequency and grip. Those results describe a task, not a personal approval for any one person.',
+        'This lab uses no lifting equation and never names a mass that anyone can lift alone. The plan, the aids and the people available decide.',
+      ],
+    },
+    {
+      title: 'Units',
+      body: [
+        'Masses in this lab are illustrative and shown in kilograms with pounds beside them (1 kg ≈ 2.2 lb).',
+      ],
+    },
+  ],
+  tour: [
+    {
+      id: 't_map',
+      anchor: 'sa.05.map',
+      says: 'The load-in map runs from the truck to the stage, past a ramp, a threshold and a tight corner.',
+    },
+    {
+      id: 't_key',
+      anchor: 'sa.05.key',
+      says: 'The key names the equipment cards, handles, casters, the route, the set-down area, aids and pinch points.',
+    },
+    {
+      id: 't_cards',
+      anchor: ['sa.05.cards', 'sa.05.choices'],
+      says: 'Each card is one item or moment. Every mass is illustrative; the plan matters, not the number.',
+    },
+    {
+      id: 't_lead',
+      anchor: 'sa.05.lead',
+      says: 'The crew lead calls ready, lift, stop and lower so a team lift moves as one.',
+    },
+    {
+      id: 't_alert',
+      anchor: 'sa.05.alert',
+      says: 'A safety decision stops the scenario when a choice would put someone under or beside an uncontrolled load.',
+    },
+    {
+      id: 't_checks',
+      anchor: 'sa.05.checks',
+      says: 'The quick checks come at the end of the page. Answer each one to finish the lesson.',
+    },
+  ],
+  introduces: ['map', 'key', 'cards', 'choices', 'lead', 'alert', 'pinch'],
+  walkthrough: [
+    {
+      id: 'plan_console',
+      anchor: ['sa.05.card_console', 'sa.05.map'],
+      do: 'Plan the move for the awkward console case.',
+      notice: 'The weight sits at one end and the route has a threshold.',
+      why: 'Awkward shape and uneven weight call for an aid or a planned team carry.',
+      target: { control: 's05_card_console', value: 'b_two_or_cart' },
+      showMe: false,
+    },
+    {
+      id: 'plan_transport',
+      anchor: ['sa.05.card_transport', 'sa.05.alert'],
+      do: 'Decide the move for the 110 kg transport case.',
+      notice: 'The only cart is rated below the case.',
+      why: 'When resources do not match the load, hold and escalate.',
+      target: { control: 's05_card_transport', value: 'c_hold_plan' },
+      showMe: false,
+    },
+    {
+      id: 'team_lift',
+      anchor: ['sa.05.card_team', 'sa.05.lead', 'sa.05.pinch'],
+      do: 'Choose how the team lifts onto the riser.',
+      notice: 'The gap between the two cases is marked as a pinch point.',
+      why: 'One leader’s calls keep the lift together; no one reaches into a closing gap.',
+      target: { control: 's05_card_team', value: 'a_leader_calls' },
+      showMe: false,
+    },
+    {
+      id: 'refuse_solo',
+      anchor: ['sa.05.card_alone', 'sa.05.alert'],
+      do: 'Answer the request to move the sub up the stairs alone.',
+      notice: 'This card is marked as a safety decision.',
+      why: 'Refusing an unsupported solo lift is the professional answer.',
+      target: { control: 's05_card_alone', value: 'b_wait_escalate' },
+      showMe: false,
+    },
+  ],
+};

@@ -1,0 +1,406 @@
+/**
+ * Pro Audio Safety Lab — Lesson 9: ladders, heights and rigging awareness
+ * (spec §7). Pure data, no React.
+ *
+ * "Can work proceed?" — six scenes plus one task-selection card. Awareness only:
+ * no hoist operation, anchor selection, slinging, attachment numbers, harness
+ * fitting or rescue technique, and no rigging assembly drawing (the scenes show
+ * hazard cues and missing paperwork). The one scene that may proceed does so
+ * only within the stated simulation role and the site's existing authorization;
+ * it is never a certification of the installation. No person is drawn touching
+ * a hazard; hands are parked (DECISIONS S10). No sound (S7).
+ */
+import type { SafetyLessonDef } from '../labTypes';
+
+export const SAFETY_LESSON_09: SafetyLessonDef = {
+  id: 's09_heights_rigging',
+  num: 9,
+  title: 'Ladders, heights and rigging awareness',
+  purpose:
+    'A fall or a falling object can change a life in a second. This lesson is about recognizing when work at height or overhead work cannot go ahead, and who to call when it cannot.',
+  points: [
+    'Inspect a ladder before you use it. A damaged or unsuitable ladder is removed from service and reported, never "used carefully just this once".',
+    'Keep three points of contact when climbing, never climb with your hands full, and never overreach. Chairs, cases and stacked gear are not access equipment.',
+    'If a task needs both hands or real force at height, a ladder is the wrong choice. The right access equipment is chosen and authorized for the task.',
+    'Never stand or work beneath a suspended load whose attachment or approval you cannot confirm. Hold work below, keep people out of the area, and notify the responsible rigger or supervisor.',
+    'Rigging and suspended loudspeakers are for qualified, authorized people with a verified plan. Rules about heights, fall protection and access equipment vary by place and job, so follow the site\'s rules.',
+  ],
+  figure: {
+    caption:
+      'Six scenes drawn side by side: a documented access platform, a ladder with a cracked rail, a chair standing on a road case, a light fixture with no visible secondary support, a hanging loudspeaker array with no approval paperwork, and a technician standing below overhead work. Hazard cues are labeled after you choose; no person is drawn touching a hazard.',
+    key: [
+      'Scene card',
+      'Hazard cue (labeled after you choose)',
+      'Paperwork tag (present or missing)',
+      'Exclusion zone (keep-out area)',
+      'Stop-work symbol',
+      'Proceed within your role',
+    ],
+  },
+  interaction: {
+    kind: 'cards',
+    unit: 's09_task',
+    intro:
+      'Six scenes and one task choice. For each, decide: can work proceed, or must it stop and go to a qualified person? Proceeding never means the installation is certified; it means work goes on within your role and the site\'s existing approval.',
+    cards: [
+      {
+        id: 's09_card_approved',
+        title: 'Approved access equipment',
+        details: [
+          'Your role in this scene: you are a crew member asked to change a mic clip on a lighting pipe at a low height.',
+          'The access platform has a current inspection tag, the task plan is written and signed off by the crew lead, and the area below is coned off.',
+          'You have been trained and authorized by this site to use this platform.',
+        ],
+        choices: [
+          {
+            id: 'a_proceed',
+            text: 'Proceed with the task as planned, within your role and the site\'s approval, and stop if anything changes',
+            why: 'Right. The equipment, plan and authorization are all in place. That lets this task go ahead in the simulation; it does not certify the installation.',
+          },
+          {
+            id: 'b_refuse',
+            text: 'Refuse all work at height, even with everything in place',
+            why: 'When the right equipment, a plan and authorization are all confirmed, the task can go ahead. Stopping is for hazards or unknowns, not for every height.',
+          },
+          {
+            id: 'c_skip_cones',
+            text: 'Move the cones aside so people can walk under you more easily',
+            why: 'The exclusion area below protects people from dropped tools and parts. It stays in place for the whole task.',
+          },
+        ],
+        correctId: 'a_proceed',
+      },
+      {
+        id: 's09_card_damaged_ladder',
+        title: 'The ladder with a cracked rail',
+        critical: true,
+        details: [
+          'You are handed a stepladder to reach a wall speaker.',
+          'One side rail is cracked and a foot pad is missing.',
+          'The installer says it has been fine all week.',
+        ],
+        choices: [
+          {
+            id: 'a_careful',
+            text: 'Use it carefully, keeping your weight on the good side',
+            why: 'Safety-critical failure. A cracked rail can give way without warning. "Fine all week" is not an inspection.',
+            dangerous: true,
+          },
+          {
+            id: 'b_remove',
+            text: 'Do not use it. Tag it out of service, report it, and wait for suitable, authorized access equipment',
+            why: 'Right. A damaged ladder leaves service so nobody else uses it, and the task waits for the right equipment.',
+          },
+          {
+            id: 'c_hold',
+            text: 'Ask a coworker to hold the bottom while you climb',
+            why: 'Safety-critical failure. Someone holding the base does not fix a cracked rail.',
+            dangerous: true,
+          },
+        ],
+        correctId: 'b_remove',
+      },
+      {
+        id: 's09_card_chair',
+        title: 'A chair on a road case',
+        critical: true,
+        details: [
+          'A coworker has stood a folding chair on top of a road case to reach a cable hook.',
+          'They ask you to pass them the cable.',
+        ],
+        choices: [
+          {
+            id: 'a_pass',
+            text: 'Pass the cable up quickly so they can get down sooner',
+            why: 'Safety-critical failure. Helping keeps them on unstable footing at height. Chairs and cases are not access equipment.',
+            dangerous: true,
+          },
+          {
+            id: 'b_stop',
+            text: 'Ask them to stop and come down, then get suitable access equipment for the task',
+            why: 'Right. Stop the improvised access first. The task can wait for proper equipment.',
+          },
+          {
+            id: 'c_steady',
+            text: 'Steady the chair with your foot while they finish',
+            why: 'Safety-critical failure. A foot on the chair does not make an improvised stack stable, and it puts you in the fall zone.',
+            dangerous: true,
+          },
+        ],
+        correctId: 'b_stop',
+      },
+      {
+        id: 's09_card_fixture',
+        title: 'An overhead fixture with no secondary support',
+        critical: true,
+        details: [
+          'During setup you notice a light fixture over the stage with no visible secondary support.',
+          'You do not know who hung it or whether it was checked.',
+          'Performers will rehearse below it in ten minutes.',
+        ],
+        choices: [
+          {
+            id: 'a_tighten',
+            text: 'Climb up and tighten the clamp yourself',
+            why: 'Safety-critical failure. Overhead attachments are for qualified, authorized people. Climbing up puts you at height and under the load.',
+            dangerous: true,
+          },
+          {
+            id: 'b_rehearse',
+            text: 'Let the rehearsal start, since the fixture has not fallen',
+            why: 'Safety-critical failure. "It has not fallen yet" is not a check. A rare but serious hazard still needs control.',
+          },
+          {
+            id: 'c_hold',
+            text: 'Hold work below it, keep people out of the area, and notify the responsible rigger or supervisor for a qualified inspection',
+            why: 'Right. Recognize, hold, protect people, notify. Work below resumes only when a qualified person confirms it.',
+          },
+        ],
+        correctId: 'c_hold',
+      },
+      {
+        id: 's09_card_array',
+        title: 'A loudspeaker array with no approval paperwork',
+        critical: true,
+        details: [
+          'A line array is already hanging over the front of the stage.',
+          'There is no documented approval or inspection record on site for it.',
+          'The production manager says the rigger "probably checked it".',
+        ],
+        choices: [
+          {
+            id: 'a_hardhat',
+            text: 'Wear a hard hat and keep working below it',
+            why: 'Safety-critical failure. Protective gear is the last layer. It does not make an unconfirmed suspended load acceptable to work under.',
+            dangerous: true,
+          },
+          {
+            id: 'b_refer',
+            text: 'Keep people out from under it, hold work there, and refer it to the qualified rigger and production lead for verified approval',
+            why: 'Right. "Probably checked" is not verified approval. The area stays clear until a qualified person confirms it.',
+          },
+          {
+            id: 'c_look',
+            text: 'Look at it from below; if the hardware looks tight, carry on',
+            why: 'Safety-critical failure. A glance from the floor cannot confirm ratings, attachment or approval.',
+          },
+        ],
+        correctId: 'b_refer',
+      },
+      {
+        id: 's09_card_below',
+        title: 'Working below active overhead work',
+        critical: true,
+        details: [
+          'A qualified crew is working on a truss above the stage.',
+          'A technician below is setting mic stands directly under them, outside the coned area that was set up earlier.',
+        ],
+        choices: [
+          {
+            id: 'a_quick',
+            text: 'Let the technician finish quickly; they will only be a minute',
+            why: 'Safety-critical failure. A dropped tool or part can cause serious harm in a moment. A minute under active work is still exposure.',
+          },
+          {
+            id: 'b_warn',
+            text: 'Warn the technician to move clear, restore the keep-out area, and tell the crew lead so the two jobs are coordinated',
+            why: 'Right. Protect people first, then fix the plan so overhead and floor work do not overlap.',
+          },
+          {
+            id: 'c_shout',
+            text: 'Shout up to the crew to be careful not to drop anything',
+            why: 'Care above does not remove the hazard below. The person below has to move clear.',
+          },
+        ],
+        correctId: 'b_warn',
+      },
+      {
+        id: 's09_card_task',
+        title: 'Choosing access for the task',
+        details: [
+          'You need to mount a heavy speaker bracket high on a wall. The job needs both hands and some force.',
+          'A stepladder and an authorized work platform are both on site.',
+        ],
+        choices: [
+          {
+            id: 'a_ladder',
+            text: 'Use the stepladder and lean out to reach the spot',
+            why: 'Overreaching on a ladder, with both hands busy and force applied, is a common way to fall.',
+            dangerous: true,
+          },
+          {
+            id: 'b_platform',
+            text: 'Use the authorized work platform, with the people trained and approved to use it',
+            why: 'Right. A two-handed, forceful task at height needs access equipment chosen for it, used by authorized people.',
+          },
+          {
+            id: 'c_top_step',
+            text: 'Stand on the top step of the ladder to get closer',
+            why: 'The top of a stepladder is not a standing surface. It removes your support and balance.',
+            dangerous: true,
+          },
+        ],
+        correctId: 'b_platform',
+      },
+    ],
+  },
+  checks: [
+    {
+      id: 's09_q1',
+      prompt: 'A loudspeaker hangs overhead and nobody can confirm how it is attached. Where should people stand?',
+      choices: [
+        {
+          id: 'a_hardhat',
+          text: 'Below it, as long as they wear hard hats',
+          why: 'Protective gear is the last layer. It never makes working under an uncontrolled load acceptable.',
+        },
+        {
+          id: 'b_clear',
+          text: 'Out from under it, until a qualified person confirms the attachment',
+          why: 'Right. Never stand beneath a suspended load you cannot confirm.',
+        },
+        {
+          id: 'c_quick',
+          text: 'Below it only for quick tasks',
+          why: 'A short time under the load is still exposure to a potentially fatal hazard.',
+        },
+      ],
+      correctId: 'b_clear',
+    },
+    {
+      id: 's09_q2',
+      prompt: 'Which ladder must be removed from service?',
+      choices: [
+        {
+          id: 'a_dusty',
+          text: 'One that is dusty but has no damage',
+          why: 'Dust alone is not damage. Clean it and inspect it as usual.',
+        },
+        {
+          id: 'b_cracked',
+          text: 'One with a cracked rail or a missing foot',
+          why: 'Right. Damage like this means tag it out, report it and use suitable equipment.',
+        },
+        {
+          id: 'c_old',
+          text: 'Any ladder more than a year old',
+          why: 'Age alone does not decide it. Inspection does.',
+        },
+      ],
+      correctId: 'b_cracked',
+    },
+    {
+      id: 's09_q3',
+      prompt: 'You notice an overhead attachment you are unsure about. What is your part?',
+      choices: [
+        {
+          id: 'a_fix',
+          text: 'Go up and check the bolts yourself',
+          why: 'Overhead attachments are for qualified, authorized people. Your part is to recognize and report.',
+        },
+        {
+          id: 'b_refer',
+          text: 'Hold work below, keep people clear, and refer it to the qualified rigger or supervisor',
+          why: 'Right. Recognize, hold, protect people, notify. A qualified person verifies it.',
+        },
+        {
+          id: 'c_ignore',
+          text: 'Leave it; someone else is probably responsible',
+          why: 'Everyone can report a concern. Saying nothing leaves the hazard in place.',
+        },
+      ],
+      correctId: 'b_refer',
+    },
+  ],
+  checkUnit: 's09_check',
+  takeaway: 'Rigging and work at height require the right equipment, training, authorization and verified plan.',
+  // Exact live glossary names only (verified later; unverified names are dropped).
+  // Exact live glossary names only (Comp A check 2026-11-29 + cable lab list 2026-08-15); unverified names dropped.
+  glossary: [],
+  details: [
+    {
+      title: 'Why this lesson gives no height number',
+      body: [
+        'The height at which fall protection or special access equipment is required depends on local rules, the type of work and the job conditions. There is no one number for every place.',
+        'Follow the site\'s rules and the people authorized to apply them.',
+      ],
+    },
+    {
+      title: 'Awareness, not rigging training',
+      body: [
+        'This lesson teaches you to recognize rigging and height hazards and to call the right person. It does not teach rigging, hoist operation, attachment choices or rescue. Those need separate qualified training and authorization.',
+      ],
+    },
+  ],
+  tour: [
+    {
+      id: 't_scenes',
+      anchor: 'sa.09.scenes',
+      says: 'Six scenes and one task choice. In each, decide whether work can proceed or must stop.',
+    },
+    {
+      id: 't_key',
+      anchor: 'sa.09.key',
+      says: 'The key names the scene card, hazard cue, paperwork tag, exclusion zone and stop-work symbol.',
+    },
+    {
+      id: 't_paperwork',
+      anchor: 'sa.09.paperwork',
+      says: 'The paperwork tag shows whether inspection and approval are on record. Missing paperwork means hold.',
+    },
+    {
+      id: 't_exclusion',
+      anchor: 'sa.09.exclusion',
+      says: 'The exclusion zone is the keep-out area under overhead work or an unconfirmed load.',
+    },
+    {
+      id: 't_stop_work',
+      anchor: 'sa.09.stop_work',
+      says: 'The stop-work symbol marks a scene where a wrong answer is a safety failure. It is explained, not just marked.',
+    },
+    {
+      id: 't_checks',
+      anchor: 'sa.09.checks',
+      says: 'The quick checks come at the end of the page. Answer each one to finish the lesson.',
+    },
+  ],
+  introduces: ['scenes', 'key', 'paperwork', 'exclusion', 'stop_work'],
+  walkthrough: [
+    {
+      id: 'open_approved',
+      anchor: ['sa.09.scenes', 'sa.09.paperwork'],
+      do: 'Open "Approved access equipment".',
+      notice: 'The inspection tag, written plan and authorization are all present.',
+      why: 'Work proceeds only when equipment, plan and authorization are confirmed.',
+      target: { control: 'card', value: 's09_card_approved' },
+      showMe: false,
+    },
+    {
+      id: 'open_ladder',
+      anchor: ['sa.09.scenes', 'sa.09.stop_work'],
+      do: 'Open "The ladder with a cracked rail".',
+      notice: 'The card carries the stop-work symbol.',
+      why: 'A damaged ladder leaves service; there is no careful way to use it.',
+      target: { control: 'card', value: 's09_card_damaged_ladder' },
+      showMe: false,
+    },
+    {
+      id: 'open_array',
+      anchor: ['sa.09.scenes', 'sa.09.exclusion'],
+      do: 'Open "A loudspeaker array with no approval paperwork".',
+      notice: 'The paperwork tag is missing, and the exclusion zone is drawn below the array.',
+      why: 'An unconfirmed suspended load means people stay out from under it until a qualified person verifies it.',
+      target: { control: 'card', value: 's09_card_array' },
+      showMe: false,
+    },
+    {
+      id: 'open_task',
+      anchor: 'sa.09.scenes',
+      do: 'Open "Choosing access for the task".',
+      notice: 'The job needs both hands and force at height.',
+      why: 'The task decides the access equipment, not whatever is closest.',
+      target: { control: 'card', value: 's09_card_task' },
+      showMe: false,
+    },
+  ],
+};

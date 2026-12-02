@@ -190,6 +190,8 @@ import { GameAudioLabScreen } from '../screens/lab/gameaudio/GameAudioLabScreen'
 import { StagePlotLabScreen } from '../screens/lab/stageplot/StagePlotLabScreen'; // 2026-11-12, must-do D60: `#labpreview/StagePlotLab`; in the Labs menu since 2026-11-13 (Live Sound Reinforcement, members only)
 // Grounding & Electrical Fundamentals, Phase 4 pilot (2026-11-29): `#labpreview/GroundingElectricalLab` — harness only (no Labs-menu row, no route yet).
 import { GroundingElectricalLabScreen } from '../screens/lab/grounding/GroundingElectricalLabScreen';
+// Pro Audio Safety Lab (owner build go 2026-12-01): `#labpreview/SafetyLab` — harness only (no Labs-menu row, no route).
+import { SafetyLabScreen } from '../screens/lab/safety/SafetyLabScreen';
 
 const LAB_PREVIEW_SCREENS: Record<string, ComponentType> = {
   OnboardingLanding: OnboardingLandingScreen as ComponentType,
@@ -290,6 +292,7 @@ const LAB_PREVIEW_SCREENS: Record<string, ComponentType> = {
   GameAudioLab: GameAudioLabScreen as ComponentType,
   StagePlotLab: StagePlotLabScreen as ComponentType,
   GroundingElectricalLab: GroundingElectricalLabScreen as ComponentType,
+  SafetyLab: SafetyLabScreen as ComponentType,
   MikingHub: MikingHubScreen as ComponentType,
   EarLab: EarLabScreen as ComponentType,
   MikingLesson: MikingLessonScreen as ComponentType,

@@ -1,0 +1,418 @@
+/**
+ * Pro Audio Safety Lab — Lesson 8, "Loading docks, transport and road cases"
+ * (spec §6 Lesson 8). Pure data, zero React.
+ *
+ * Cards: the Backstage-to-truck route through the spec's zones (stage door,
+ * corridor, dock edge, pedestrian lane, active lift-truck lane, loading ramp,
+ * vehicle) with a fictional heavy case on a questionable caster: stop for the
+ * defective caster; use the pedestrian lane and stay out of the lift-truck
+ * lane; communicate with the authorized operator; dock readiness confirmed by
+ * the responsible person; never stand downhill of a rolling case; the
+ * near miss (clear the route, halt, report, correct); cargo securing by the
+ * responsible person (no climbing on cases); fatigue after load-out. Awareness
+ * only: no forklift operation, no tie-down calculations. No speed score.
+ */
+import type { SafetyLessonDef } from '../labTypes';
+
+export const SAFETY_LESSON_08: SafetyLessonDef = {
+  id: 's08_docks_transport',
+  num: 8,
+  title: 'Loading docks, transport and road cases',
+  purpose:
+    'Load-out happens when everyone is tired and in a hurry, among moving vehicles, dock edges and heavy rolling cases. Knowing the hazards keeps people out of the paths where they get hurt.',
+  points: [
+    'Know the dock: edges you can fall from, ramps, moving vehicles and their blind spots, trailers that can shift, uneven surfaces, and pinch points between cases, walls and vehicles.',
+    'Use the site’s marked pedestrian lanes. Stay clear of moving lift trucks and anything suspended, make eye contact or talk with the operator before crossing their area, and never ride on forks or climb on cases.',
+    'Forklifts and powered lifts are run only by qualified, authorized operators. This lesson is awareness, not operating training.',
+    'Check road cases before moving them: casters, brakes, latches and handles. A defective caster stops the move until the case is fixed or moved another way.',
+    'Never stand in the downhill path of a rolling heavy case, and never try to stop a runaway load with your body. Move out of its path and warn others.',
+    'Cargo securing and dock procedures vary by site and vehicle. The responsible person confirms the dock is ready and the load is secured before the vehicle moves.',
+  ],
+  figure: {
+    caption:
+      'A map of a fictional route from the stage door to a truck: corridor, dock edge, a marked pedestrian lane beside an active lift-truck lane, a loading ramp and the vehicle. A heavy road case with one questionable caster is shown at the stage door. Crew are standing figures in the pedestrian lane; no one is drawn in a vehicle’s path.',
+    key: [
+      'Stage door',
+      'Corridor',
+      'Dock edge (fall hazard)',
+      'Pedestrian lane (marked)',
+      'Active lift-truck lane',
+      'Loading ramp (slope direction arrow)',
+      'Vehicle (truck)',
+      'Road case with questionable caster',
+      'Downhill path of a rolling case',
+      'Responsible person / authorized operator',
+    ],
+  },
+  interaction: {
+    kind: 'cards',
+    unit: 's08_task',
+    intro:
+      'Take a fictional heavy case from the stage door to the truck. Each card is one zone or moment on the route. There is no time score: the right answer is the one that keeps people out of harm’s way, even if it is slower, such as another route, a later time slot, more crew or a better handling aid.',
+    cards: [
+      {
+        id: 's08_card_caster',
+        title: 'Stage door: a wobbling caster',
+        details: [
+          'One caster on the heavy case wobbles and drags. The route ahead includes a ramp.',
+          'A spare cart rated for the case is in the corridor.',
+        ],
+        choices: [
+          {
+            id: 'a_push_on',
+            text: 'Push on; it only has to make it to the truck.',
+            why: 'A failing caster can collapse or swerve on the ramp, sending the case out of control.',
+            dangerous: true,
+          },
+          {
+            id: 'b_stop',
+            text: 'Stop, tag the case, report the caster, and move it on the rated cart with crew support.',
+            why: 'Right. A defective caster stops the move. An approved handling aid and enough crew carry on the job.',
+          },
+          {
+            id: 'c_kick',
+            text: 'Kick the caster until it straightens out.',
+            why: 'An improvised fix hides the defect from the next person. Report it and use another way.',
+          },
+        ],
+        correctId: 'b_stop',
+      },
+      {
+        id: 's08_card_lanes',
+        title: 'Pedestrian lane or lift-truck lane?',
+        details: [
+          'The dock has a marked pedestrian lane and, beside it, an active lane where a lift truck is moving pallets.',
+          'The lift-truck lane is the shorter route to the ramp.',
+        ],
+        choices: [
+          {
+            id: 'a_short',
+            text: 'Take the lift-truck lane; it is shorter and the operator will see you.',
+            why: 'Lift trucks have blind spots and cannot stop quickly. Stay out of their travel path.',
+            dangerous: true,
+          },
+          {
+            id: 'b_ped_lane',
+            text: 'Use the pedestrian lane, and before crossing the truck’s area, wait for the operator’s clear signal.',
+            why: 'Right. Pedestrians and vehicles stay separated, and any crossing is agreed with the authorized operator.',
+          },
+          {
+            id: 'c_ride',
+            text: 'Ask the operator to carry the case and ride along on the forks to steady it.',
+            why: 'Never ride on forks. Moving a case by lift truck is the operator’s decision, with no one on the load.',
+            dangerous: true,
+          },
+        ],
+        correctId: 'b_ped_lane',
+        critical: true,
+      },
+      {
+        id: 's08_card_dock_ready',
+        title: 'Dock edge and trailer',
+        details: [
+          'The truck has just backed up to the dock. No one has said whether the dock plate is in place or the trailer is secured against moving.',
+        ],
+        choices: [
+          {
+            id: 'a_roll_in',
+            text: 'Roll the case straight in; it looks lined up.',
+            why: 'A gap, a loose plate or a trailer that creeps forward can drop a case and a person off the dock edge.',
+          },
+          {
+            id: 'b_confirm',
+            text: 'Wait for the responsible person to confirm the dock is ready and the trailer secured, then go.',
+            why: 'Right. Dock readiness is confirmed by the person responsible, not judged by eye.',
+          },
+          {
+            id: 'c_jump',
+            text: 'Jump across into the truck first to check from inside.',
+            why: 'Jumping a dock gap is a fall hazard. Wait for confirmation instead.',
+          },
+        ],
+        correctId: 'b_confirm',
+      },
+      {
+        id: 's08_card_ramp',
+        title: 'On the loading ramp',
+        details: [
+          'Two crew are pushing the case up the ramp. A third crew member wants to help.',
+        ],
+        choices: [
+          {
+            id: 'a_below',
+            text: 'Stand at the bottom of the ramp, behind the case, to catch it if it slips.',
+            why: 'Never stand in the downhill path of a heavy rolling case. If it gets away, you are in its path.',
+            dangerous: true,
+          },
+          {
+            id: 'b_side',
+            text: 'Help from the side of the case, out of its downhill path, with one person calling the moves.',
+            why: 'Right. Stay to the side, never below, and keep the team coordinated.',
+          },
+          {
+            id: 'c_rush',
+            text: 'Push harder so it gets up the ramp faster.',
+            why: 'Speed makes a case harder to control. Smooth and coordinated beats fast.',
+          },
+        ],
+        correctId: 'b_side',
+      },
+      {
+        id: 's08_card_near_miss',
+        title: 'Near miss: the case rolls back',
+        details: [
+          'Halfway up the ramp, the case slips back and rolls to the bottom, stopping a step away from a crew member. No one is hurt.',
+        ],
+        choices: [
+          {
+            id: 'a_carry_on',
+            text: 'Laugh it off and try again.',
+            why: 'The same conditions will produce the same result. A near miss is the warning to fix the cause.',
+          },
+          {
+            id: 'b_halt_report',
+            text: 'Halt the work, clear the route, report the near miss, and correct the cause before trying again.',
+            why: 'Right. Stop, protect people, report, correct and verify, then resume.',
+          },
+          {
+            id: 'c_hide',
+            text: 'Keep it quiet so the crew does not get in trouble.',
+            why: 'Hiding a near miss leaves the hazard for the next person. Reporting is about fixing causes, not blame.',
+          },
+        ],
+        correctId: 'b_halt_report',
+      },
+      {
+        id: 's08_card_runaway',
+        title: 'A runaway case',
+        details: ['A heavy case breaks free on the dock slope and rolls toward the street end of the dock.'],
+        choices: [
+          {
+            id: 'a_block',
+            text: 'Step in front of it and stop it with your body.',
+            why: 'Never. A heavy rolling case can crush a person. Move out of its path.',
+            dangerous: true,
+          },
+          {
+            id: 'b_clear_warn',
+            text: 'Get out of its path, shout a warning to anyone ahead, and let it stop.',
+            why: 'Right. People come before equipment. Warn, clear the path, and report afterward.',
+          },
+          {
+            id: 'c_grab',
+            text: 'Run alongside and grab a handle.',
+            why: 'Grabbing a moving heavy case can pull you under it or into a pinch point.',
+            dangerous: true,
+          },
+        ],
+        correctId: 'b_clear_warn',
+        critical: true,
+      },
+      {
+        id: 's08_card_secure',
+        title: 'Inside the truck',
+        details: [
+          'Cases are loaded. Straps hang loose, and one tall case at the back is unsecured.',
+          'The driver wants to leave.',
+        ],
+        choices: [
+          {
+            id: 'a_climb',
+            text: 'Climb up on the stacked cases to throw a strap over the top.',
+            why: 'Never climb on cases. A stack can shift, and the fall is long.',
+            dangerous: true,
+          },
+          {
+            id: 'b_confirm_secure',
+            text: 'Tell the driver the load is not secured; the responsible person secures it to the site’s procedure and confirms it before the truck moves.',
+            why: 'Right. Cargo securing follows the site and vehicle procedure, confirmed by the responsible person.',
+          },
+          {
+            id: 'c_slow',
+            text: 'Let them go; they will drive slowly.',
+            why: 'An unsecured case can shift with any braking or turn, endangering the driver and the people unloading later.',
+          },
+        ],
+        correctId: 'b_confirm_secure',
+        critical: true,
+      },
+      {
+        id: 's08_card_fatigue',
+        title: 'End of a long load-out',
+        details: [
+          'It is 2 a.m. after a 16-hour day. Everyone is exhausted, and there are six cases left.',
+        ],
+        choices: [
+          {
+            id: 'a_rush',
+            text: 'Rush the last six to get home sooner.',
+            why: 'Fatigue and rushing together are when cases get dropped and fingers get caught.',
+          },
+          {
+            id: 'b_slow_rotate',
+            text: 'Slow down, keep the same checks, rotate tasks, and tell the crew lead if anyone is too tired to work safely.',
+            why: 'Right. Load-out is not finished until people and equipment can travel safely; fatigue is a hazard to plan for.',
+          },
+          {
+            id: 'c_skip_checks',
+            text: 'Skip the caster and latch checks; they were fine on the way in.',
+            why: 'Cases can be damaged during the show and load-out. The checks still apply.',
+          },
+        ],
+        correctId: 'b_slow_rotate',
+      },
+    ],
+  },
+  checks: [
+    {
+      id: 's08_q1',
+      prompt: 'A lift truck is working in the dock’s travel lane. Where do you walk?',
+      choices: [
+        {
+          id: 'a_behind',
+          text: 'Right behind it, so you are out of its way.',
+          why: 'Lift trucks reverse and turn. Behind it is a blind spot, not a clear zone.',
+        },
+        {
+          id: 'b_ped_lane',
+          text: 'In the marked pedestrian lane, crossing only after the operator signals you.',
+          why: 'Right. Keep away from the travel path and coordinate with the authorized operator.',
+        },
+        {
+          id: 'c_quick',
+          text: 'Through its lane quickly while it is facing away.',
+          why: 'The operator cannot see you, and the truck can turn at any moment. Stay out of its lane.',
+        },
+      ],
+      correctId: 'b_ped_lane',
+    },
+    {
+      id: 's08_q2',
+      prompt: 'A heavy case is rolling away down a slope toward you. What do you do?',
+      choices: [
+        {
+          id: 'a_stop_it',
+          text: 'Brace and stop it with your body.',
+          why: 'Never control a runaway load with your body. It can crush you.',
+        },
+        {
+          id: 'b_move',
+          text: 'Move out of its path and warn anyone ahead.',
+          why: 'Right. Get clear, warn others, and report it afterward.',
+        },
+        {
+          id: 'c_trip',
+          text: 'Throw a cable in front of it to trip it.',
+          why: 'Improvised stops are unpredictable and can send the case toward someone else.',
+        },
+      ],
+      correctId: 'b_move',
+    },
+    {
+      id: 's08_q3',
+      prompt: 'Before the truck leaves the dock, what has to be true?',
+      choices: [
+        {
+          id: 'a_full',
+          text: 'The truck is full.',
+          why: 'A full truck with a loose load is still a hazard. Securing matters more than filling.',
+        },
+        {
+          id: 'b_secured',
+          text: 'The load is secured by the responsible person to the site’s procedure, and the authorized driver confirms it is ready.',
+          why: 'Right. Authorized people secure and confirm the load before the vehicle moves.',
+        },
+        {
+          id: 'c_driver_wants',
+          text: 'The driver says they want to go.',
+          why: 'Wanting to leave is not confirmation that the load is secured.',
+        },
+      ],
+      correctId: 'b_secured',
+    },
+  ],
+  checkUnit: 's08_check',
+  takeaway: 'Load-out is not finished until people and equipment can travel safely.',
+  // Exact live glossary names only (Comp A check 2026-11-29 + cable lab list 2026-08-15); unverified names dropped.
+  glossary: [],
+  details: [
+    {
+      title: 'Why awareness, not operation',
+      body: [
+        'Lift trucks, powered lifts and tail lifts need specific training and authorization. This lesson teaches how to stay out of harm’s way around them and how to communicate with their operators, not how to drive or operate them.',
+        'Likewise, how a load is strapped depends on the vehicle, the cargo and local rules. No tie-down calculations are taught here.',
+      ],
+    },
+  ],
+  tour: [
+    {
+      id: 't_map',
+      anchor: 'sa.08.map',
+      says: 'The route runs from the stage door down a corridor to the dock, the ramp and the truck.',
+    },
+    {
+      id: 't_key',
+      anchor: 'sa.08.key',
+      says: 'The key names each zone, the dock edge, both lanes, the ramp’s slope, the case and its downhill path.',
+    },
+    {
+      id: 't_lanes',
+      anchor: 'sa.08.lanes',
+      says: 'The pedestrian lane is for people. The lift-truck lane is for vehicles and their authorized operators.',
+    },
+    {
+      id: 't_cards',
+      anchor: ['sa.08.cards', 'sa.08.choices'],
+      says: 'Each card is one zone or moment on the route. There is no time score; slower and clear beats fast.',
+    },
+    {
+      id: 't_alert',
+      anchor: 'sa.08.alert',
+      says: 'A safety decision stops the scenario when a choice would put a person in a vehicle’s or a load’s path.',
+    },
+    {
+      id: 't_checks',
+      anchor: 'sa.08.checks',
+      says: 'The quick checks come at the end of the page. Answer each one to finish the lesson.',
+    },
+  ],
+  introduces: ['map', 'key', 'lanes', 'cards', 'choices', 'alert', 'downhill'],
+  walkthrough: [
+    {
+      id: 'stop_caster',
+      anchor: ['sa.08.card_caster', 'sa.08.map'],
+      do: 'Decide what happens with the wobbling caster.',
+      notice: 'The route ahead includes a ramp.',
+      why: 'A defective caster stops the move until there is another way.',
+      target: { control: 's08_card_caster', value: 'b_stop' },
+      showMe: false,
+    },
+    {
+      id: 'choose_lane',
+      anchor: ['sa.08.card_lanes', 'sa.08.lanes'],
+      do: 'Choose the route past the working lift truck.',
+      notice: 'This card is marked as a safety decision.',
+      why: 'People and vehicles stay separated; crossings are agreed with the operator.',
+      target: { control: 's08_card_lanes', value: 'b_ped_lane' },
+      showMe: false,
+    },
+    {
+      id: 'ramp_position',
+      anchor: ['sa.08.card_ramp', 'sa.08.downhill'],
+      do: 'Choose where the third crew member helps on the ramp.',
+      notice: 'The downhill path of the case is marked.',
+      why: 'No one stands below a heavy rolling case.',
+      target: { control: 's08_card_ramp', value: 'b_side' },
+      showMe: false,
+    },
+    {
+      id: 'runaway',
+      anchor: ['sa.08.card_runaway', 'sa.08.alert'],
+      do: 'Respond to the runaway case.',
+      notice: 'This card is marked as a safety decision.',
+      why: 'Never use your body to stop a runaway load; get clear and warn others.',
+      target: { control: 's08_card_runaway', value: 'b_clear_warn' },
+      showMe: false,
+    },
+  ],
+};

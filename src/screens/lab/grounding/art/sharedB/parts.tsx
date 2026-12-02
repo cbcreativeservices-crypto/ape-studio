@@ -25,6 +25,7 @@ import { colors, fonts } from '../../../../../theme/tokens';
 import { fitValue } from '../../../../../theme/legibility';
 import type { KeyLayout } from '../keyStripA/geometry';
 import type { Rect as R } from './fit';
+import { BraidTube } from './finish';
 
 export const INK = {
   glass: '#0b0c0f',
@@ -275,10 +276,12 @@ export function braidD(x0: number, x1: number, y: number): string {
 
 export function Braid({ x0, x1, y }: { x0: number; x1: number; y: number }) {
   if (x1 - x0 < 1) return null;
+  // A tinned-copper braid drawn as a tube: crossing strands, a lit top and a
+  // shaded underside (the finish shared by every drawing).
   return (
     <Group>
-      <Line p1={vec(x0, y)} p2={vec(x1, y)} color="#4a4e57" strokeWidth={3.4} strokeCap="butt" />
-      <Path path={mk(braidD(x0, x1, y))} style="stroke" strokeWidth={0.7} color={INK.shield} />
+      <Line p1={vec(x0, y + 0.8)} p2={vec(x1, y + 0.8)} color="rgba(0,0,0,0.45)" strokeWidth={4.6} strokeCap="butt" />
+      <BraidTube x0={x0} x1={x1} y={y} h={4.2} />
     </Group>
   );
 }

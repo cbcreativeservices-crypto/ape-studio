@@ -25,7 +25,7 @@
  */
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { ScrollView, StyleSheet, Text, View, type LayoutChangeEvent } from 'react-native';
-import { Canvas, Circle, DashPathEffect, Group, Line, LinearGradient, Path, Rect, RoundedRect, Skia, vec } from '@shopify/react-native-skia';
+import { BlurMask, Canvas, Circle, DashPathEffect, Group, Line, LinearGradient, Path, Rect, RoundedRect, Skia, vec } from '@shopify/react-native-skia';
 import { Easing, cancelAnimation, useDerivedValue, useSharedValue, withRepeat, withTiming, type SharedValue } from 'react-native-reanimated';
 import { useIsFocused } from '@react-navigation/native';
 import { colors, fonts } from '../../../../../theme/tokens';
@@ -33,6 +33,7 @@ import { fitValue } from '../../../../../theme/legibility';
 import { useDecorativeMotion } from '../../../../../features/settings/decorativeMotion';
 import { useStageTextScale } from '../../../rack/stageAspect';
 import { WalkAnchor } from '../../../../../features/lab/walkthrough/WalkAnchor';
+import { Recess, ScopeGlass, Screw, Shadow } from '../sharedB/finish';
 import type { ResistiveLoadResult } from '../../engine/idealResistiveLoad';
 import { AC_EXAMPLE_HZ, KEY_SYMBOLS, TRACE_TICK_MS, TRACE_WINDOW_MS, sig3, fmtAmps, fmtMilliamps, fmtOhms, fmtVolts, fmtWatts, type KeySymbol, type ViewId } from './model';
 import {
@@ -271,9 +272,18 @@ function WireRun({ d, ink, width = 4.4 }: { d: string; ink: { base: string; edge
   const p = useMemo(() => mk(d), [d]);
   return (
     <Group>
+      {/* the wire's soft shadow on the bench, down and to the right */}
+      <Group transform={[{ translateX: 1.2 }, { translateY: 2 }]}>
+        <Path path={p} style="stroke" strokeWidth={width + 1} strokeCap="round" strokeJoin="round" color="rgba(0,0,0,0.5)">
+          <BlurMask blur={1.6} style="normal" />
+        </Path>
+      </Group>
       <Path path={p} style="stroke" strokeWidth={width + 1.6} strokeCap="round" strokeJoin="round" color={ink.edge} />
       <Path path={p} style="stroke" strokeWidth={width} strokeCap="round" strokeJoin="round" color={ink.base} />
-      {/* the insulation's sheen, lit from the upper left */}
+      {/* the round insulation's core shade, then its sheen, lit from the upper left */}
+      <Group transform={[{ translateX: 0.5 }, { translateY: 0.7 }]}>
+        <Path path={p} style="stroke" strokeWidth={width * 0.45} strokeCap="round" strokeJoin="round" color="rgba(0,0,0,0.18)" />
+      </Group>
       <Group transform={[{ translateX: -0.7 }, { translateY: -0.8 }]}>
         <Path path={p} style="stroke" strokeWidth={width * 0.24} strokeCap="round" strokeJoin="round" color={ink.lite} />
       </Group>
@@ -297,12 +307,18 @@ function Wires() {
       <WireRun d={ds.sm} ink={RED_WIRE} />
       <WireRun d={ds.mr} ink={RED_WIRE} />
       <WireRun d={ds.rn} ink={BLACK_WIRE} />
-      {/* ring terminals on the battery blades */}
+      {/* crimped ring terminals on the battery blades: ring, barrel, stud */}
       {[TERM.pos.x, TERM.neg.x].map((x) => (
         <Group key={x}>
-          <Circle cx={x} cy={TERM.pos.tabTop} r={3.1} color="#7d8088" />
-          <Circle cx={x} cy={TERM.pos.tabTop} r={2.2} color="#d7dae0" />
-          <Circle cx={x} cy={TERM.pos.tabTop} r={0.9} color="#3a3c42" />
+          <Circle cx={x + 0.4} cy={TERM.pos.tabTop + 0.6} r={3.4} color="rgba(0,0,0,0.5)" />
+          <Circle cx={x} cy={TERM.pos.tabTop} r={3.2}>
+            <LinearGradient start={vec(x - 3, TERM.pos.tabTop - 3)} end={vec(x + 3, TERM.pos.tabTop + 3)} colors={['#f4f5f7', '#b8bcc4', '#70747c']} />
+          </Circle>
+          <Circle cx={x} cy={TERM.pos.tabTop} r={1.5} color="#2e3035" />
+          <Circle cx={x} cy={TERM.pos.tabTop} r={1.1}>
+            <LinearGradient start={vec(x - 1, TERM.pos.tabTop - 1)} end={vec(x + 1, TERM.pos.tabTop + 1)} colors={['#dfe2e7', '#7d8189']} />
+          </Circle>
+          <Circle cx={x} cy={TERM.pos.tabTop} r={3.2} style="stroke" strokeWidth={0.4} color="#1b1c20" />
         </Group>
       ))}
     </Group>
@@ -311,24 +327,52 @@ function Wires() {
 
 function Battery() {
   const b = BATTERY;
+  const bodyTop = b.y + b.lid;
+  const plate = { x: b.x + 10, y: bodyTop + 6, w: b.w - 20, h: b.h - b.lid - 12 };
   return (
     <Group>
+      {/* a sealed lead-acid case (151 × 94 mm face), its contact shadow */}
+      <Shadow x={b.x} y={b.y} w={b.w} h={b.h} r={3} blur={4} dx={2} dy={3} opacity={0.6} />
       {/* case, lit from the upper left */}
       <RoundedRect x={b.x} y={b.y} width={b.w} height={b.h} r={3}>
         <LinearGradient start={vec(b.x, b.y)} end={vec(b.x + b.w * 0.35, b.y + b.h)} colors={['#4a4e56', '#2a2d33', '#17191d']} />
       </RoundedRect>
-      <RoundedRect x={b.x} y={b.y} width={b.w} height={b.lid} r={3}>
-        <LinearGradient start={vec(0, b.y)} end={vec(0, b.y + b.lid)} colors={['#5a5f68', '#363a41']} />
+      {/* the molded side ribs at each end of the case */}
+      {[b.x + 3, b.x + 5.4, b.x + b.w - 5.4, b.x + b.w - 3].map((x) => (
+        <Line key={x} p1={vec(x, bodyTop + 4)} p2={vec(x, b.y + b.h - 4)} color="rgba(0,0,0,0.45)" strokeWidth={0.9} />
+      ))}
+      {[b.x + 3.7, b.x + 6.1, b.x + b.w - 4.7, b.x + b.w - 2.3].map((x) => (
+        <Line key={x} p1={vec(x, bodyTop + 4)} p2={vec(x, b.y + b.h - 4)} color="rgba(255,255,255,0.08)" strokeWidth={0.5} />
+      ))}
+      {/* the lid, heat-sealed to the case (a lip and its seam) */}
+      <RoundedRect x={b.x - 0.6} y={b.y} width={b.w + 1.2} height={b.lid} r={3}>
+        <LinearGradient start={vec(0, b.y)} end={vec(0, b.y + b.lid)} colors={['#626771', '#454950', '#33363c']} />
       </RoundedRect>
-      <Line p1={vec(b.x + 1, b.y + b.lid)} p2={vec(b.x + b.w - 1, b.y + b.lid)} color="#121417" strokeWidth={0.9} />
-      <Line p1={vec(b.x + 2, b.y + 0.7)} p2={vec(b.x + b.w - 3, b.y + 0.7)} color="rgba(255,255,255,0.22)" strokeWidth={0.8} />
+      <Line p1={vec(b.x + 1, bodyTop)} p2={vec(b.x + b.w - 1, bodyTop)} color="#0c0d10" strokeWidth={1} />
+      <Line p1={vec(b.x + 1, bodyTop + 0.9)} p2={vec(b.x + b.w - 1, bodyTop + 0.9)} color="rgba(255,255,255,0.1)" strokeWidth={0.5} />
+      {/* the vent-cap strip molded into the lid between the terminals */}
+      <RoundedRect x={TERM.pos.x + 14} y={b.y + 2.2} width={TERM.neg.x - TERM.pos.x - 28} height={b.lid - 4.4} r={1.6}>
+        <LinearGradient start={vec(0, b.y + 2.2)} end={vec(0, b.y + b.lid - 2.2)} colors={['#2e3136', '#41454c']} />
+      </RoundedRect>
+      {Array.from({ length: 6 }, (_, i) => {
+        const x = TERM.pos.x + 20 + (i * (TERM.neg.x - TERM.pos.x - 40)) / 5;
+        return <Circle key={i} cx={x} cy={b.y + b.lid / 2} r={1.1} color="#1a1c20" />;
+      })}
+      <Line p1={vec(b.x + 2, b.y + 0.7)} p2={vec(b.x + b.w - 3, b.y + 0.7)} color="rgba(255,255,255,0.26)" strokeWidth={0.8} />
       <Line p1={vec(b.x + 0.7, b.y + 2)} p2={vec(b.x + 0.7, b.y + b.h - 3)} color="rgba(255,255,255,0.12)" strokeWidth={0.8} />
-      {/* the label plate the virtual voltage is printed on */}
-      <RoundedRect x={b.x + 10} y={b.y + b.lid + 6} width={b.w - 20} height={b.h - b.lid - 12} r={2.5} color="#0f1114" />
-      <RoundedRect x={b.x + 10} y={b.y + b.lid + 6} width={b.w - 20} height={b.h - b.lid - 12} r={2.5} style="stroke" strokeWidth={0.7} color="rgba(255,198,77,0.35)" />
+      <RoundedRect x={b.x} y={b.y} width={b.w} height={b.h} r={3} style="stroke" strokeWidth={0.9} color="#08090b" />
+      {/* the label plate the virtual voltage is printed on: a recessed panel */}
+      <RoundedRect x={plate.x} y={plate.y} width={plate.w} height={plate.h} r={2.5}>
+        <LinearGradient start={vec(0, plate.y)} end={vec(0, plate.y + plate.h)} colors={['#0a0b0e', '#12141a']} />
+      </RoundedRect>
+      <Line p1={vec(plate.x + 2, plate.y + plate.h + 0.5)} p2={vec(plate.x + plate.w - 2, plate.y + plate.h + 0.5)} color="rgba(255,255,255,0.14)" strokeWidth={0.6} />
+      <RoundedRect x={plate.x} y={plate.y} width={plate.w} height={plate.h} r={2.5} style="stroke" strokeWidth={0.7} color="rgba(255,198,77,0.35)" />
+      {/* printed rules on the plate, under and beside the words */}
+      <Line p1={vec(plate.x + 6, plate.y + plate.h * 0.52)} p2={vec(plate.x + plate.w - 6, plate.y + plate.h * 0.52)} color="rgba(255,198,77,0.18)" strokeWidth={0.5} />
+      <Rect x={plate.x + 4} y={plate.y + plate.h - 6} width={plate.w - 8} height={2} color="rgba(255,198,77,0.12)" />
       {/* terminal boots + blades: + red, − black */}
-      <Terminal x={TERM.pos.x} boot={['#e0483c', '#9b2219']} />
-      <Terminal x={TERM.neg.x} boot={['#3a3c42', '#121315']} />
+      <Terminal x={TERM.pos.x} boot={['#f05a4c', '#c4322a', '#7f1a13']} />
+      <Terminal x={TERM.neg.x} boot={['#4a4c52', '#26282c', '#0e0f11']} />
       {/* molded polarity marks on the lid */}
       <Path path={mk(`M${TERM.pos.x + 11} ${b.y + 4.5} h4 M${TERM.pos.x + 13} ${b.y + 2.5} v4`)} style="stroke" strokeWidth={0.9} color="rgba(255,138,122,0.9)" />
       <Path path={mk(`M${TERM.neg.x - 15} ${b.y + 4.5} h4`)} style="stroke" strokeWidth={0.9} color="rgba(230,230,235,0.85)" />
@@ -336,16 +380,24 @@ function Battery() {
   );
 }
 
-function Terminal({ x, boot }: { x: number; boot: [string, string] }) {
+function Terminal({ x, boot }: { x: number; boot: [string, string, string] }) {
   const bx = x - TERM.bootW / 2;
+  const tx = x - TERM.tabW / 2;
+  const th = TERM.pos.bootY - TERM.pos.tabTop;
   return (
     <Group>
-      <RoundedRect x={bx} y={TERM.pos.bootY} width={TERM.bootW} height={TERM.bootH} r={1.6}>
-        <LinearGradient start={vec(bx, TERM.pos.bootY)} end={vec(bx, TERM.pos.bootY + TERM.bootH)} colors={boot} />
-      </RoundedRect>
-      <Rect x={x - TERM.tabW / 2} y={TERM.pos.tabTop} width={TERM.tabW} height={TERM.pos.bootY - TERM.pos.tabTop}>
-        <LinearGradient start={vec(x - TERM.tabW / 2, 0)} end={vec(x + TERM.tabW / 2, 0)} colors={['#eef0f3', '#a9adb5']} />
+      {/* the 6.3 mm blade (tinned brass) with its push-on hole */}
+      <Rect x={tx} y={TERM.pos.tabTop} width={TERM.tabW} height={th}>
+        <LinearGradient start={vec(tx, 0)} end={vec(tx + TERM.tabW, 0)} colors={['#fbfcfd', '#c9ccd2', '#8f939b']} />
       </Rect>
+      <Rect x={tx} y={TERM.pos.tabTop} width={TERM.tabW} height={th} style="stroke" strokeWidth={0.4} color="#3a3c42" />
+      <Circle cx={x} cy={TERM.pos.tabTop + th * 0.62} r={0.75} color="#3a3c42" />
+      {/* the soft boot around the blade's root */}
+      <RoundedRect x={bx} y={TERM.pos.bootY} width={TERM.bootW} height={TERM.bootH} r={1.6}>
+        <LinearGradient start={vec(bx, TERM.pos.bootY)} end={vec(bx + TERM.bootW * 0.4, TERM.pos.bootY + TERM.bootH)} colors={boot} />
+      </RoundedRect>
+      <Line p1={vec(bx + 1.6, TERM.pos.bootY + 0.6)} p2={vec(bx + TERM.bootW - 1.6, TERM.pos.bootY + 0.6)} color="rgba(255,255,255,0.35)" strokeWidth={0.5} />
+      <RoundedRect x={bx} y={TERM.pos.bootY} width={TERM.bootW} height={TERM.bootH} r={1.6} style="stroke" strokeWidth={0.5} color="#0b0c0f" />
     </Group>
   );
 }
@@ -365,45 +417,78 @@ function KnifeSwitch({ closed, animate }: { closed: boolean; animate: boolean })
   const py = sw.pivot.y;
   const blade = useDerivedValue(() => [{ translateX: px }, { translateY: py }, { rotate: angle.value }]);
   const b = sw.base;
+  const post = (cx: number, top: number) => (
+    <Group>
+      {/* a folded copper bracket: its cheek seen edge-on, lit on the left */}
+      <Rect x={cx - 3} y={top} width={6} height={b.y - top}>
+        <LinearGradient start={vec(cx - 3, 0)} end={vec(cx + 3, 0)} colors={['#f2b27a', '#d0813f', '#9c5524', '#6e3814']} />
+      </Rect>
+      <Line p1={vec(cx - 2.6, top + 0.4)} p2={vec(cx - 2.6, b.y)} color="rgba(255,236,210,0.55)" strokeWidth={0.5} />
+      <Rect x={cx - 3} y={top} width={6} height={b.y - top} style="stroke" strokeWidth={0.4} color="#3e1e08" />
+      {/* its foot, riveted to the base */}
+      <Rect x={cx - 4.4} y={b.y - 1.2} width={8.8} height={1.4} color="#a85f2a" />
+    </Group>
+  );
   return (
     <Group>
-      {/* insulating base */}
+      {/* insulating base (a phenolic board) and its shadow */}
+      <Shadow x={b.x} y={b.y} w={b.w} h={b.h} r={2} blur={2.2} dx={1.2} dy={2} />
       <RoundedRect x={b.x} y={b.y} width={b.w} height={b.h} r={2}>
-        <LinearGradient start={vec(b.x, b.y)} end={vec(b.x + 20, b.y + b.h)} colors={['#5b3f2c', '#3a271a', '#24170e']} />
+        <LinearGradient start={vec(b.x, b.y)} end={vec(b.x + 20, b.y + b.h)} colors={['#6a4a33', '#4a3121', '#2e1d12', '#22150c']} />
       </RoundedRect>
-      <Line p1={vec(b.x + 2, b.y + 0.6)} p2={vec(b.x + b.w - 2, b.y + 0.6)} color="rgba(255,220,190,0.22)" strokeWidth={0.7} />
+      {/* the board's grain and its lit top edge */}
+      {[0.35, 0.6, 0.82].map((f) => (
+        <Line key={f} p1={vec(b.x + 2, b.y + b.h * f)} p2={vec(b.x + b.w - 2, b.y + b.h * f)} color="rgba(0,0,0,0.22)" strokeWidth={0.4} />
+      ))}
+      <Line p1={vec(b.x + 2, b.y + 0.6)} p2={vec(b.x + b.w - 2, b.y + 0.6)} color="rgba(255,220,190,0.3)" strokeWidth={0.7} />
+      <RoundedRect x={b.x} y={b.y} width={b.w} height={b.h} r={2} style="stroke" strokeWidth={0.7} color="#140b05" />
       {/* copper straps from the screw terminals to the hinge and the clip */}
-      <Rect x={sw.screwIn.x} y={b.y - 1} width={sw.pivot.x - sw.screwIn.x} height={1.6} color="#b46d35" />
-      <Rect x={sw.clipX} y={b.y - 1} width={sw.screwOut.x - sw.clipX} height={1.6} color="#b46d35" />
+      {[[sw.screwIn.x, sw.pivot.x], [sw.clipX, sw.screwOut.x]].map(([x0, x1]) => (
+        <Rect key={x0} x={x0} y={b.y - 1} width={x1 - x0} height={1.6}>
+          <LinearGradient start={vec(0, b.y - 1)} end={vec(0, b.y + 0.6)} colors={['#e9a466', '#b46d35', '#7a4019']} />
+        </Rect>
+      ))}
       {[sw.screwIn, sw.screwOut].map((s) => (
         <Group key={s.x}>
-          <Circle cx={s.x} cy={s.y} r={3.3} color="#6b5531" />
-          <Circle cx={s.x} cy={s.y} r={2.6}>
-            <LinearGradient start={vec(s.x - 2, s.y - 2)} end={vec(s.x + 2, s.y + 2)} colors={['#f1d79c', '#a8823f']} />
+          {/* the binding post: a brass washer under a slotted screw */}
+          <Circle cx={s.x + 0.4} cy={s.y + 0.6} r={3.6} color="rgba(0,0,0,0.5)" />
+          <Circle cx={s.x} cy={s.y} r={3.4}>
+            <LinearGradient start={vec(s.x - 3, s.y - 3)} end={vec(s.x + 3, s.y + 3)} colors={['#f6e3b0', '#c9a052', '#7d5a1c']} />
           </Circle>
-          <Line p1={vec(s.x - 1.8, s.y + 0.6)} p2={vec(s.x + 1.8, s.y - 0.6)} color="#5a4422" strokeWidth={0.7} />
+          <Circle cx={s.x} cy={s.y} r={2.4}>
+            <LinearGradient start={vec(s.x - 2, s.y - 2)} end={vec(s.x + 2, s.y + 2)} colors={['#fff1c2', '#b98d34']} />
+          </Circle>
+          <Line p1={vec(s.x - 1.8, s.y + 0.6)} p2={vec(s.x + 1.8, s.y - 0.6)} color="#4a3412" strokeWidth={0.8} strokeCap="round" />
+          <Circle cx={s.x} cy={s.y} r={3.4} style="stroke" strokeWidth={0.4} color="#3a2808" />
         </Group>
       ))}
       {/* hinge post */}
-      <Rect x={sw.pivot.x - 3} y={sw.pivot.y - 3} width={6} height={b.y - sw.pivot.y + 3}>
-        <LinearGradient start={vec(sw.pivot.x - 3, 0)} end={vec(sw.pivot.x + 3, 0)} colors={['#e39a5c', '#9c5524']} />
-      </Rect>
+      {post(sw.pivot.x, sw.pivot.y - 3)}
       {/* the blade + its insulated handle, rotating about the pivot */}
       <Group transform={blade}>
         <Rect x={0} y={-1.7} width={sw.blade} height={3.4}>
-          <LinearGradient start={vec(0, -1.7)} end={vec(0, 1.7)} colors={['#f2b27a', '#c06a2e', '#8f4a1c']} />
+          <LinearGradient start={vec(0, -1.7)} end={vec(0, 1.7)} colors={['#ffd2a4', '#e0925a', '#c06a2e', '#8f4a1c']} />
         </Rect>
-        <RoundedRect x={sw.blade} y={-3.2} width={sw.handle} height={6.4} r={3}>
-          <LinearGradient start={vec(0, -3.2)} end={vec(0, 3.2)} colors={['#3d3f45', '#141518']} />
+        <Line p1={vec(1, -1.2)} p2={vec(sw.blade - 1, -1.2)} color="rgba(255,240,220,0.7)" strokeWidth={0.45} />
+        <Rect x={0} y={-1.7} width={sw.blade} height={3.4} style="stroke" strokeWidth={0.35} color="#4a2208" />
+        {/* the handle's ferrule, then the molded grip with its rings */}
+        <Rect x={sw.blade - 1} y={-2.4} width={2.4} height={4.8} color="#a9adb5" />
+        <RoundedRect x={sw.blade + 1} y={-3.2} width={sw.handle} height={6.4} r={3}>
+          <LinearGradient start={vec(0, -3.2)} end={vec(0, 3.2)} colors={['#5a5d65', '#2a2c31', '#0f1012']} />
         </RoundedRect>
-        <Line p1={vec(sw.blade + 2, -2.2)} p2={vec(sw.blade + sw.handle - 2, -2.2)} color="rgba(255,255,255,0.25)" strokeWidth={0.6} />
+        {[0.3, 0.5, 0.7].map((f) => (
+          <Line key={f} p1={vec(sw.blade + 1 + sw.handle * f, -3)} p2={vec(sw.blade + 1 + sw.handle * f, 3)} color="rgba(0,0,0,0.5)" strokeWidth={0.4} />
+        ))}
+        <Line p1={vec(sw.blade + 3, -2.2)} p2={vec(sw.blade + sw.handle - 1, -2.2)} color="rgba(255,255,255,0.3)" strokeWidth={0.6} strokeCap="round" />
       </Group>
       {/* the clip jaws the blade drops into (drawn over the blade's end) */}
-      <Rect x={sw.clipX - 3} y={sw.pivot.y - 5} width={6} height={b.y - sw.pivot.y + 5}>
-        <LinearGradient start={vec(sw.clipX - 3, 0)} end={vec(sw.clipX + 3, 0)} colors={['#e39a5c', '#9c5524']} />
-      </Rect>
+      {post(sw.clipX, sw.pivot.y - 5)}
       <Line p1={vec(sw.clipX - 3, sw.pivot.y)} p2={vec(sw.clipX + 3, sw.pivot.y)} color="#5a2e10" strokeWidth={closed ? 0 : 0.8} />
-      <Circle cx={sw.pivot.x} cy={sw.pivot.y} r={1.8} color="#f3d2a5" />
+      {/* the pivot rivet */}
+      <Circle cx={sw.pivot.x} cy={sw.pivot.y} r={2}>
+        <LinearGradient start={vec(sw.pivot.x - 2, sw.pivot.y - 2)} end={vec(sw.pivot.x + 2, sw.pivot.y + 2)} colors={['#fff0d8', '#c9a26a']} />
+      </Circle>
+      <Circle cx={sw.pivot.x} cy={sw.pivot.y} r={2} style="stroke" strokeWidth={0.35} color="#4a2a08" />
     </Group>
   );
 }
@@ -415,16 +500,32 @@ function Ammeter() {
   const unitY = l.y + l.h + 4.2;
   return (
     <Group>
-      {/* terminal studs on the sides */}
-      <Rect x={m.x - 3} y={RAIL.top - 1.6} width={3.2} height={3.2} color="#c9ccd2" />
-      <Rect x={m.x + m.w - 0.2} y={RAIL.top - 1.6} width={3.2} height={3.2} color="#c9ccd2" />
+      {/* terminal studs on the sides: a nut on a threaded stud */}
+      {[m.x - 3.4, m.x + m.w + 0.2].map((x) => (
+        <Group key={x}>
+          <Rect x={x} y={RAIL.top - 1.8} width={3.2} height={3.6}>
+            <LinearGradient start={vec(0, RAIL.top - 1.8)} end={vec(0, RAIL.top + 1.8)} colors={['#f2f3f5', '#a9adb5', '#6b6f77']} />
+          </Rect>
+          <Rect x={x} y={RAIL.top - 1.8} width={3.2} height={3.6} style="stroke" strokeWidth={0.35} color="#2a2c31" />
+          <Line p1={vec(x + 1.6, RAIL.top - 1.8)} p2={vec(x + 1.6, RAIL.top + 1.8)} color="rgba(0,0,0,0.35)" strokeWidth={0.3} />
+        </Group>
+      ))}
+      {/* the panel meter: a raised bezel around a recessed face */}
+      <Shadow x={m.x} y={m.y} w={m.w} h={m.h} r={2.6} blur={2.4} dx={1.2} dy={2} />
       <RoundedRect x={m.x} y={m.y} width={m.w} height={m.h} r={2.6}>
-        <LinearGradient start={vec(m.x, m.y)} end={vec(m.x + 10, m.y + m.h)} colors={['#3a3d43', '#1c1e22', '#0f1012']} />
+        <LinearGradient start={vec(m.x, m.y)} end={vec(m.x + 10, m.y + m.h)} colors={['#4a4e56', '#26292e', '#131417']} />
       </RoundedRect>
-      <RoundedRect x={m.x + 0.5} y={m.y + 0.5} width={m.w - 1} height={m.h - 1} r={2.3} style="stroke" strokeWidth={0.6} color="rgba(255,255,255,0.16)" />
-      <RoundedRect x={l.x} y={l.y} width={l.w} height={l.h} r={1}>
-        <LinearGradient start={vec(0, l.y)} end={vec(0, l.y + l.h)} colors={['#14201a', '#0b130e']} />
+      <RoundedRect x={m.x + 0.5} y={m.y + 0.5} width={m.w - 1} height={m.h - 1} r={2.3} style="stroke" strokeWidth={0.6} color="rgba(255,255,255,0.2)" />
+      <RoundedRect x={m.x + 1.8} y={m.y + 1.8} width={m.w - 3.6} height={m.h - 3.6} r={1.6}>
+        <LinearGradient start={vec(0, m.y + 1.8)} end={vec(0, m.y + m.h - 1.8)} colors={['#121317', '#1d1f24']} />
       </RoundedRect>
+      <RoundedRect x={m.x} y={m.y} width={m.w} height={m.h} r={2.6} style="stroke" strokeWidth={0.7} color="#060708" />
+      {/* the LCD window: glass over the segments, a reflection across it */}
+      <Recess x={l.x} y={l.y} w={l.w} h={l.h} r={1} fill="#0b130e" />
+      <RoundedRect x={l.x + 0.6} y={l.y + 0.6} width={l.w - 1.2} height={l.h - 1.2} r={0.8}>
+        <LinearGradient start={vec(0, l.y)} end={vec(0, l.y + l.h)} colors={['#17261d', '#0d1711']} />
+      </RoundedRect>
+      <Path path={mk(`M${l.x + 1} ${l.y + 1} L${l.x + l.w * 0.42} ${l.y + 1} L${l.x + l.w * 0.3} ${l.y + l.h - 1} L${l.x + 1} ${l.y + l.h - 1} Z`)} color="rgba(255,255,255,0.05)" />
       {/* the printed unit: mA (milliamperes) */}
       <Path
         path={mk(
@@ -434,25 +535,51 @@ function Ammeter() {
         strokeWidth={0.6}
         color="#c9ccd2"
       />
+      {/* the bezel's two mounting screws */}
+      <Screw x={m.x + 3.2} y={m.y + m.h - 3.4} r={1.1} />
+      <Screw x={m.x + m.w - 3.2} y={m.y + m.h - 3.4} r={1.1} angle={1.2} />
     </Group>
   );
 }
 
 function PowerResistor({ bypassed }: { bypassed: boolean }) {
   const r = RESISTOR;
+  // The printed rating on a cement resistor's face, drawn as fine print bars
+  // (no number: the R readout carries the value).
+  const print = [0.16, 0.36, 0.5, 0.66].map((f, i) => ({ x: r.x + r.w * f, w: i === 0 ? r.w * 0.14 : r.w * 0.1 }));
   return (
     <Group opacity={bypassed ? 0.5 : 1}>
-      <Line p1={vec(RES_LEAD.a, RAIL.bottom)} p2={vec(r.x, RAIL.bottom)} color="#c9ccd2" strokeWidth={1.3} />
-      <Line p1={vec(r.x + r.w, RAIL.bottom)} p2={vec(RES_LEAD.b, RAIL.bottom)} color="#c9ccd2" strokeWidth={1.3} />
+      {/* tinned leads, lit along their top */}
+      {[[RES_LEAD.a, r.x], [r.x + r.w, RES_LEAD.b]].map(([x0, x1]) => (
+        <Group key={x0}>
+          <Line p1={vec(x0, RAIL.bottom)} p2={vec(x1, RAIL.bottom)} color="#6b6f77" strokeWidth={1.6} />
+          <Line p1={vec(x0, RAIL.bottom - 0.3)} p2={vec(x1, RAIL.bottom - 0.3)} color="#eef0f3" strokeWidth={0.6} />
+        </Group>
+      ))}
+      {/* the ceramic body: a square-section cement block, lit top-left */}
+      <Shadow x={r.x} y={r.y} w={r.w} h={r.h} r={1.2} blur={1.8} dx={1} dy={1.6} />
       <RoundedRect x={r.x} y={r.y} width={r.w} height={r.h} r={1.2}>
-        <LinearGradient start={vec(r.x, r.y)} end={vec(r.x + 6, r.y + r.h)} colors={['#fbf8f1', '#dcd6ca', '#b9b2a4']} />
+        <LinearGradient start={vec(r.x, r.y)} end={vec(r.x, r.y + r.h)} colors={['#fffdf8', '#ece6da', '#cfc7b8', '#b0a898']} />
       </RoundedRect>
-      <Line p1={vec(r.x + 1.5, r.y + 0.6)} p2={vec(r.x + r.w - 1.5, r.y + 0.6)} color="rgba(255,255,255,0.8)" strokeWidth={0.5} />
+      {/* the cement's speckle */}
+      {[0.08, 0.22, 0.31, 0.47, 0.58, 0.73, 0.86, 0.94].map((f, i) => (
+        <Circle key={f} cx={r.x + r.w * f} cy={r.y + r.h * (0.25 + ((i * 37) % 50) / 100)} r={0.28} color="rgba(90,80,64,0.35)" />
+      ))}
+      {print.map((p) => (
+        <Rect key={p.x} x={p.x} y={r.y + r.h * 0.42} width={p.w} height={r.h * 0.18} color="rgba(40,36,30,0.55)" />
+      ))}
+      <Line p1={vec(r.x + 1.5, r.y + 0.6)} p2={vec(r.x + r.w - 1.5, r.y + 0.6)} color="rgba(255,255,255,0.9)" strokeWidth={0.5} />
       {/* end caps where the leads enter the cement */}
       <Rect x={r.x} y={r.y + 1} width={1.4} height={r.h - 2} color="#9d968a" />
       <Rect x={r.x + r.w - 1.4} y={r.y + 1} width={1.4} height={r.h - 2} color="#9d968a" />
+      <RoundedRect x={r.x} y={r.y} width={r.w} height={r.h} r={1.2} style="stroke" strokeWidth={0.45} color="#6e6656" />
       {[RES_LEAD.a, RES_LEAD.b].map((x) => (
-        <Circle key={x} cx={x} cy={RAIL.bottom} r={1.5} color="#9fa3aa" />
+        <Group key={x}>
+          <Circle cx={x} cy={RAIL.bottom} r={1.6}>
+            <LinearGradient start={vec(x - 1.6, RAIL.bottom - 1.6)} end={vec(x + 1.6, RAIL.bottom + 1.6)} colors={['#eef0f3', '#7d8189']} />
+          </Circle>
+          <Circle cx={x} cy={RAIL.bottom} r={1.6} style="stroke" strokeWidth={0.3} color="#2a2c31" />
+        </Group>
       ))}
     </Group>
   );
@@ -463,12 +590,18 @@ function Jumper() {
   return (
     <Group>
       <WireRun d={p} ink={CLIP_LEAD} width={3.2} />
-      {/* alligator clips, jaws biting the resistor's leads */}
+      {/* alligator clips biting the resistor's leads: toothed jaws on a
+          spring, the lead's boot behind them */}
       {[JUMPER.a, JUMPER.b].map((q) => (
         <Group key={q.x}>
-          <RoundedRect x={q.x - 2.4} y={q.y - 1} width={4.8} height={7} r={1}>
-            <LinearGradient start={vec(q.x - 2.4, 0)} end={vec(q.x + 2.4, 0)} colors={['#eef0f3', '#9ea2aa']} />
+          <RoundedRect x={q.x - 2.2} y={q.y + 4.4} width={4.4} height={4.2} r={1.4}>
+            <LinearGradient start={vec(q.x - 2.2, 0)} end={vec(q.x + 2.2, 0)} colors={['#f2d65a', '#c9a420', '#7d6608']} />
           </RoundedRect>
+          <RoundedRect x={q.x - 2.4} y={q.y - 1} width={4.8} height={6} r={1}>
+            <LinearGradient start={vec(q.x - 2.4, 0)} end={vec(q.x + 2.4, 0)} colors={['#f6f7f9', '#b9bdc5', '#7d8189']} />
+          </RoundedRect>
+          <Path path={mk(`M${q.x - 2.4} ${q.y - 0.4} l0.8 0.9 l0.8 -0.9 l0.8 0.9 l0.8 -0.9 l0.8 0.9 l0.8 -0.9`)} style="stroke" strokeWidth={0.35} color="#3a3c42" />
+          <RoundedRect x={q.x - 2.4} y={q.y - 1} width={4.8} height={6} r={1} style="stroke" strokeWidth={0.35} color="#2a2c31" />
           {/* the junction: the model joins the jumper to the lead here */}
           <Circle cx={q.x} cy={q.y} r={2.3} color="#f2f3f5" />
           <Circle cx={q.x} cy={q.y} r={2.3} style="stroke" strokeWidth={0.6} color="#1a1b1e" />
@@ -546,20 +679,21 @@ function TracesScene({ w, h, ts, volts }: { w: number; h: number; ts: number; vo
       <Canvas style={{ width: w, height: h }} pointerEvents="none">
         {[T.dc, T.ac].map((p, k) => (
           <Group key={k}>
-            <RoundedRect x={p.x} y={p.y} width={p.w} height={p.h} r={4 * ts} color="#060a08" />
-            {T.ticks.map((t) => (
-              <Line key={t.ms} p1={vec(t.x, p.y)} p2={vec(t.x, p.y + p.h)} color="rgba(120,210,150,0.13)" strokeWidth={1} />
-            ))}
-            {[0.25, 0.75].map((f) => (
-              <Line key={f} p1={vec(p.x, p.y + p.h * f)} p2={vec(p.x + p.w, p.y + p.h * f)} color="rgba(120,210,150,0.10)" strokeWidth={1} />
-            ))}
+            {/* the scope's screen: bezel, glass, graticule (5 time divisions = the 10 ms ticks) */}
+            <ScopeGlass x={p.x} y={p.y} w={p.w} h={p.h} r={4 * ts} divX={TRACE_WINDOW_MS / TRACE_TICK_MS} divY={4} bezel={2 * ts} />
             {/* zero */}
             <Line p1={vec(p.x, p.y + p.h / 2)} p2={vec(p.x + p.w, p.y + p.h / 2)} color="rgba(235,235,240,0.45)" strokeWidth={1}>
               <DashPathEffect intervals={dash} />
             </Line>
-            <RoundedRect x={p.x + 0.5} y={p.y + 0.5} width={p.w - 1} height={p.h - 1} r={4 * ts} style="stroke" strokeWidth={1} color="#26302a" />
           </Group>
         ))}
+        {/* each trace over a soft phosphor glow */}
+        <Line p1={vec(T.dc.x + 1, dcY)} p2={vec(T.dc.x + T.dc.w - 1, dcY)} color={INK.blue} strokeWidth={5 * ts} strokeCap="round" opacity={0.35}>
+          <BlurMask blur={3 * ts} style="normal" />
+        </Line>
+        <Path path={acPath} style="stroke" strokeWidth={5 * ts} strokeJoin="round" color={INK.amber} opacity={0.3}>
+          <BlurMask blur={3 * ts} style="normal" />
+        </Path>
         <Line p1={vec(T.dc.x + 1, dcY)} p2={vec(T.dc.x + T.dc.w - 1, dcY)} color={INK.blue} strokeWidth={2.2 * ts} strokeCap="round" />
         <Path path={acPath} style="stroke" strokeWidth={2.2 * ts} strokeJoin="round" color={INK.amber} />
         {T.ticks.map((t) => (

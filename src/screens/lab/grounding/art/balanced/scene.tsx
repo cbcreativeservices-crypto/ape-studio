@@ -18,7 +18,7 @@
  */
 import { useMemo, type ReactNode } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { Canvas, Circle, DashPathEffect, Group, Line, LinearGradient, Path, Rect, RoundedRect, Skia, vec } from '@shopify/react-native-skia';
+import { BlurMask, Canvas, Circle, DashPathEffect, Group, Line, LinearGradient, Path, RadialGradient, Rect, RoundedRect, Skia, vec } from '@shopify/react-native-skia';
 import { colors, fonts } from '../../../../../theme/tokens';
 import { fitValue } from '../../../../../theme/legibility';
 import { useStageTextScale } from '../../../rack/stageAspect';
@@ -26,6 +26,7 @@ import { WalkAnchor } from '../../../../../features/lab/walkthrough/WalkAnchor';
 import type { SourceType } from '../../engine/differentialSignal';
 import { stageSplit, type Rect as KR } from '../keyStripA/geometry';
 import { KeyStripA } from '../keyStripA/scene';
+import { BraidTube, MAT, RoundRecess, ScopeGlass, Shadow } from '../sharedB/finish';
 import { FULL_SCALE, KEY_SYMBOLS, TICK_MS, WINDOW_MS, XLR_PINS, XLR_VIEW, keyHere, type Traces } from './model';
 import {
   AXIS_Y,
@@ -38,6 +39,8 @@ import {
   PANEL_VM,
   PANEL_VP,
   RECEIVER,
+  RX_IN,
+  RX_OUT,
   TRS,
   XLR,
   XLR_PIN_R,
@@ -273,14 +276,11 @@ function BalancedScene({ w, h, ts, st }: { w: number; h: number; ts: number; st:
 function ScopePanel({ p }: { p: R }) {
   return (
     <Group>
-      <RoundedRect x={p.x} y={p.y} width={p.w} height={p.h} r={3} color="#060a08" />
-      {ticks(WINDOW_MS, TICK_MS).map((k) => (
-        <Line key={k.ms} p1={vec(k.x, p.y)} p2={vec(k.x, p.y + p.h)} color="rgba(120,210,150,0.12)" strokeWidth={0.6} />
-      ))}
+      {/* the scope's screen: bezel, glass, graticule (one division per time tick) */}
+      <ScopeGlass x={p.x} y={p.y} w={p.w} h={p.h} r={3} divX={WINDOW_MS / TICK_MS} divY={4} bezel={1.8} />
       <Line p1={vec(p.x, valueY(p, 0, FULL_SCALE))} p2={vec(p.x + p.w, valueY(p, 0, FULL_SCALE))} color="rgba(235,235,240,0.35)" strokeWidth={0.6}>
         <DashPathEffect intervals={[2, 2]} />
       </Line>
-      <RoundedRect x={p.x + 0.4} y={p.y + 0.4} width={p.w - 0.8} height={p.h - 0.8} r={3} style="stroke" strokeWidth={0.7} color="#26302a" />
     </Group>
   );
 }
@@ -294,8 +294,21 @@ function Receiver() {
       <Path path={mk(polyD(LEADS.minus))} style="stroke" strokeWidth={1.4} color={INK.minus} />
       <Path path={mk(polyD(LEADS.out))} style="stroke" strokeWidth={1.4} color={INK.out} />
       <Path path={mk(`M296 ${PANEL_OUT.y - 7} L300 ${PANEL_OUT.y - 1} L304 ${PANEL_OUT.y - 7}`)} style="stroke" strokeWidth={1.4} color={INK.out} />
-      <Path path={tri} color="#1a1d22" />
+      {/* the amplifier block: a soft shadow, a lit face, a crisp outline */}
+      <Group transform={[{ translateX: 1.2 }, { translateY: 2 }]}>
+        <Path path={tri} color="rgba(0,0,0,0.6)">
+          <BlurMask blur={2} style="normal" />
+        </Path>
+      </Group>
+      <Path path={tri}>
+        <LinearGradient start={vec(r.x, r.y)} end={vec(r.x + r.w * 0.6, r.y + r.h)} colors={['#2e333b', '#1a1d22', '#121418']} />
+      </Path>
+      <Path path={mk(`M${r.x + 1.2} ${r.y + r.h - 3} L${r.x + 1.2} ${r.y + 2.4} L${r.x + r.w - 4} ${r.y + r.h / 2 - 1.4}`)} style="stroke" strokeWidth={0.6} color="rgba(255,255,255,0.22)" />
       <Path path={tri} style="stroke" strokeWidth={1.3} strokeJoin="round" color="#d7dae0" />
+      {/* its input and output pins */}
+      {[RX_IN.plus, RX_IN.minus, RX_OUT].map((q, i) => (
+        <Circle key={i} cx={q.x} cy={q.y} r={1.3} color="#e9eaee" />
+      ))}
     </Group>
   );
 }
@@ -304,20 +317,33 @@ function XlrFace() {
   const x = XLR;
   return (
     <Group>
-      {/* the metal shell (NOT pin 1) */}
-      <Circle cx={x.cx} cy={x.cy} r={x.r}>
-        <LinearGradient start={vec(x.cx - x.r, x.cy - x.r)} end={vec(x.cx + x.r, x.cy + x.r)} colors={['#d7dae0', '#8d9199', '#5d6168']} />
+      {/* the metal shell (NOT pin 1): a turned nickel sleeve, lit upper left */}
+      <Circle cx={x.cx + 1.4} cy={x.cy + 2.2} r={x.r} color="rgba(0,0,0,0.6)">
+        <BlurMask blur={2.6} style="normal" />
       </Circle>
-      {/* the insulating insert */}
-      <Circle cx={x.cx} cy={x.cy} r={x.r - 4} color="#1c1e22" />
+      <Circle cx={x.cx} cy={x.cy} r={x.r}>
+        <LinearGradient start={vec(x.cx - x.r, x.cy - x.r)} end={vec(x.cx + x.r, x.cy + x.r)} colors={['#f3f5f8', '#b9bdc5', '#8d9199', '#5d6168']} />
+      </Circle>
+      <Circle cx={x.cx} cy={x.cy} r={x.r - 0.6} style="stroke" strokeWidth={0.6} color="rgba(255,255,255,0.6)" />
+      <Circle cx={x.cx} cy={x.cy} r={x.r - 2.6} style="stroke" strokeWidth={0.5} color="rgba(0,0,0,0.35)" />
+      <Circle cx={x.cx} cy={x.cy} r={x.r} style="stroke" strokeWidth={0.6} color="#2a2c31" />
+      {/* the insulating insert, set back inside the shell */}
+      <Circle cx={x.cx} cy={x.cy} r={x.r - 4}>
+        <RadialGradient c={vec(x.cx + 3, x.cy + 4)} r={x.r} colors={['#26292e', '#1c1e22', '#101114']} />
+      </Circle>
+      <Circle cx={x.cx} cy={x.cy} r={x.r - 4} style="stroke" strokeWidth={1.2} color="rgba(0,0,0,0.75)" />
       {/* the latch key slot at the top of the shell */}
       <Rect x={x.cx - 3} y={x.cy - x.r - 0.5} width={6} height={5} color="#0b0c0f" />
+      <Line p1={vec(x.cx - 3, x.cy - x.r + 4.5)} p2={vec(x.cx + 3, x.cy - x.r + 4.5)} color="rgba(255,255,255,0.3)" strokeWidth={0.5} />
       {XLR_PINS.map((p) => {
         const c = xlrPin(p.x, p.y);
         return (
           <Group key={p.pin}>
+            {/* each pin stands in a molded collar; gold-plated, lit upper left */}
+            <RoundRecess cx={c.x} cy={c.y} r={XLR_PIN_R + 1.1} />
+            <Circle cx={c.x + 0.6} cy={c.y + 0.9} r={XLR_PIN_R} color="rgba(0,0,0,0.6)" />
             <Circle cx={c.x} cy={c.y} r={XLR_PIN_R}>
-              <LinearGradient start={vec(c.x - 2, c.y - 2)} end={vec(c.x + 2, c.y + 2)} colors={['#f1d79c', '#a8823f']} />
+              <RadialGradient c={vec(c.x - 1.2, c.y - 1.3)} r={XLR_PIN_R * 1.6} colors={['#fff6d8', '#e9c46a', '#a8823f']} />
             </Circle>
             <Circle cx={c.x} cy={c.y} r={XLR_PIN_R} style="stroke" strokeWidth={0.6} color={p.pin === 2 ? INK.plus : p.pin === 3 ? INK.minus : '#7b8088'} />
           </Group>
@@ -329,21 +355,39 @@ function XlrFace() {
 
 function TrsPlug() {
   const t = TRS;
-  const metal = ['#eef0f3', '#a9adb5', '#7d828a'];
+  const metal = [...MAT.chrome];
+  const ins = ['#3a3d44', '#0b0c0e', '#1c1e22'];
   return (
     <Group>
-      <RoundedRect x={t.body.x} y={t.y - 3} width={t.body.w} height={t.h + 6} r={3} color="#2a2d33" />
+      <Shadow x={t.tip.x} y={t.y - 3} w={t.body.x + t.body.w - t.tip.x} h={t.h + 6} r={4} blur={2.2} dx={1} dy={1.8} />
+      {/* the molded body with its grip ribs, then the strain relief */}
+      <RoundedRect x={t.body.x} y={t.y - 3} width={t.body.w} height={t.h + 6} r={3}>
+        <LinearGradient start={vec(0, t.y - 3)} end={vec(0, t.y + t.h + 3)} colors={[...MAT.plastic]} />
+      </RoundedRect>
+      {[0.3, 0.45, 0.6, 0.75].map((f) => (
+        <Line key={f} p1={vec(t.body.x + t.body.w * f, t.y - 2)} p2={vec(t.body.x + t.body.w * f, t.y + t.h + 2)} color="rgba(0,0,0,0.6)" strokeWidth={0.8} />
+      ))}
+      <Line p1={vec(t.body.x + 2, t.y - 2.2)} p2={vec(t.body.x + t.body.w - 2, t.y - 2.2)} color="rgba(255,255,255,0.22)" strokeWidth={0.7} />
       <Rect x={t.sleeve.x} y={t.y} width={t.sleeve.w} height={t.h}>
         <LinearGradient start={vec(0, t.y)} end={vec(0, t.y + t.h)} colors={metal} />
       </Rect>
-      <Rect x={t.ring.x + t.ring.w} y={t.y + 1} width={t.insulator} height={t.h - 2} color="#111215" />
+      <Rect x={t.ring.x + t.ring.w} y={t.y + 1} width={t.insulator} height={t.h - 2}>
+        <LinearGradient start={vec(0, t.y)} end={vec(0, t.y + t.h)} colors={ins} />
+      </Rect>
       <Rect x={t.ring.x} y={t.y} width={t.ring.w} height={t.h}>
         <LinearGradient start={vec(0, t.y)} end={vec(0, t.y + t.h)} colors={metal} />
       </Rect>
-      <Rect x={t.tip.x + t.tip.w} y={t.y + 1} width={t.insulator} height={t.h - 2} color="#111215" />
+      <Rect x={t.tip.x + t.tip.w} y={t.y + 1} width={t.insulator} height={t.h - 2}>
+        <LinearGradient start={vec(0, t.y)} end={vec(0, t.y + t.h)} colors={ins} />
+      </Rect>
       <RoundedRect x={t.tip.x} y={t.y} width={t.tip.w} height={t.h} r={5}>
         <LinearGradient start={vec(0, t.y)} end={vec(0, t.y + t.h)} colors={metal} />
       </RoundedRect>
+      {/* the metal parts' outlines */}
+      {[[t.sleeve.x, t.sleeve.w], [t.ring.x, t.ring.w]].map(([x, w]) => (
+        <Rect key={x} x={x} y={t.y} width={w} height={t.h} style="stroke" strokeWidth={0.4} color="#2a2c31" />
+      ))}
+      <RoundedRect x={t.tip.x} y={t.y} width={t.tip.w} height={t.h} r={5} style="stroke" strokeWidth={0.4} color="#2a2c31" />
     </Group>
   );
 }
@@ -353,7 +397,12 @@ function NoiseIn({ on }: { on: boolean }) {
   return (
     <Group opacity={on ? 1 : 0.35}>
       {[-22, 0, 22].map((dx) => (
-        <Path key={dx} path={mk(`M${n.x + dx} ${n.y} l3 5 l-4 4 l3 5 l-4 4 l2 5`)} style="stroke" strokeWidth={1.3} color={INK.noise} />
+        <Group key={dx}>
+          <Path path={mk(`M${n.x + dx} ${n.y} l3 5 l-4 4 l3 5 l-4 4 l2 5`)} style="stroke" strokeWidth={3} strokeJoin="round" color={INK.noise} opacity={0.25}>
+            <BlurMask blur={1.6} style="normal" />
+          </Path>
+          <Path path={mk(`M${n.x + dx} ${n.y} l3 5 l-4 4 l3 5 l-4 4 l2 5`)} style="stroke" strokeWidth={1.3} strokeJoin="round" color={INK.noise} />
+        </Group>
       ))}
     </Group>
   );
@@ -361,24 +410,37 @@ function NoiseIn({ on }: { on: boolean }) {
 
 function Cable({ unbalanced }: { unbalanced: boolean }) {
   const c = CABLE;
-  const braid = useMemo(() => {
-    let d = '';
-    for (let x = c.x + 2; x < c.x + c.w - 2; x += 5) d += `M${x} ${c.y + 1} L${x + 5} ${c.y + c.h - 1} M${x + 5} ${c.y + 1} L${x} ${c.y + c.h - 1} `;
-    return mk(d);
-  }, [c.x, c.y, c.w, c.h]);
   const a = useMemo(() => mk(strandPathD(0, 3)), []);
   const b = useMemo(() => mk(strandPathD(1, 3)), []);
+  const strand = (p: ReturnType<typeof mk>, ink: string) => (
+    <Group>
+      <Path path={p} style="stroke" strokeWidth={2.8} strokeCap="round" color="#050506" />
+      <Path path={p} style="stroke" strokeWidth={2} strokeCap="round" color={ink} />
+      <Group transform={[{ translateX: -0.2 }, { translateY: -0.5 }]}>
+        <Path path={p} style="stroke" strokeWidth={0.5} strokeCap="round" color="rgba(255,255,255,0.55)" />
+      </Group>
+    </Group>
+  );
   return (
     <Group>
+      {/* the cable cut open: its jacket's ends, the braid shield as a tube,
+          the conductors drawn inside it */}
+      <Shadow x={c.x} y={c.y} w={c.w} h={c.h} r={c.h / 2} blur={2.4} dx={1} dy={1.8} />
       <RoundedRect x={c.x} y={c.y} width={c.w} height={c.h} r={c.h / 2} color="#2e2a22" />
-      <Path path={braid} style="stroke" strokeWidth={0.5} color="rgba(217,179,106,0.55)" />
+      <BraidTube x0={c.x + c.h / 2} x1={c.x + c.w - c.h / 2} y={c.y + c.h / 2} h={c.h - 2} />
+      <Group opacity={0.55}>
+        <RoundedRect x={c.x + 4} y={c.y + 4} width={c.w - 8} height={c.h - 8} r={(c.h - 8) / 2} color="#0e0f12" />
+      </Group>
       <RoundedRect x={c.x} y={c.y} width={c.w} height={c.h} r={c.h / 2} style="stroke" strokeWidth={0.8} color="#8a7444" />
       {unbalanced ? (
-        <Line p1={vec(c.x + 3, c.y + c.h / 2)} p2={vec(c.x + c.w - 3, c.y + c.h / 2)} color={INK.plus} strokeWidth={2.2} />
+        <Group>
+          <Line p1={vec(c.x + 3, c.y + c.h / 2)} p2={vec(c.x + c.w - 3, c.y + c.h / 2)} color="#050506" strokeWidth={3} strokeCap="round" />
+          <Line p1={vec(c.x + 3, c.y + c.h / 2)} p2={vec(c.x + c.w - 3, c.y + c.h / 2)} color={INK.plus} strokeWidth={2.2} strokeCap="round" />
+        </Group>
       ) : (
         <Group>
-          <Path path={a} style="stroke" strokeWidth={2} color={INK.plus} />
-          <Path path={b} style="stroke" strokeWidth={2} color={INK.minus} />
+          {strand(a, INK.plus)}
+          {strand(b, INK.minus)}
         </Group>
       )}
     </Group>

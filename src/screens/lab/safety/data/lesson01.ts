@@ -1,0 +1,403 @@
+/**
+ * Pro Audio Safety Lab — Lesson 1, "Safety culture, responsibility and risk"
+ * (spec §5 Lesson 1; shared risk and response model §4). Pure data, zero React.
+ *
+ * Cards: control selection in a fictional crowded rehearsal room — a cable in
+ * the aisle (reroute; if not possible, a suitable protector on an approved path
+ * with the accessible route kept; footwear alone rejected), a heavy case by the
+ * exit (clear required egress; a warning sign never replaces it), and an
+ * unchecked overhead fixture (hold work below, exclusion, qualified person;
+ * never "tighten the bolt"). Two risk-reading cards ask who could be harmed and
+ * how badly, and one card separates training from authorization. Words follow
+ * §4: severity minor / serious / potentially fatal or life-altering;
+ * likelihood unlikely / plausible / likely / unknown; urgency routine
+ * correction / hold work / immediate emergency. No score is multiplied.
+ */
+import type { SafetyLessonDef } from '../labTypes';
+
+export const SAFETY_LESSON_01: SafetyLessonDef = {
+  id: 's01_culture_risk',
+  num: 1,
+  title: 'Safety culture, responsibility and risk',
+  purpose:
+    'No show, recording, deadline or client request is more important than someone’s safety. This lesson is about seeing hazards before anyone is hurt and deciding what can go ahead.',
+  points: [
+    'A hazard is a source of possible harm. Risk is how likely and how severe that harm is, given who is exposed and the controls already in place. An incident is an event that caused or could have caused harm; a near miss is one where, this time, no one was hurt and nothing was damaged.',
+    'Describe risk in words: severity (minor, serious, or potentially fatal or life-altering), likelihood (unlikely, plausible, likely or unknown) and urgency (routine correction, hold work, or immediate emergency). A low chance of a potentially fatal outcome never justifies carrying on with an uncontrolled hazard.',
+    'Prefer the strongest control first: remove the hazard (elimination), swap in something that really is less hazardous (substitution), guard or separate it (engineering), change how and when people work (administrative), and only then protective equipment (PPE). Several layers together are often right. PPE is the last line of defense, never a reason to keep a dangerous setup.',
+    'The shared response: Recognize → Stop or hold if needed → Protect people without exposing yourself → Notify the responsible person or emergency services → Correct through authorized controls → Verify with the responsible qualified person → Resume only with authorization when required.',
+    'Safety is shared by the worker, crew lead, venue, employer, organizer and qualified specialists, and who does what varies by job and by place. Everyone can stop their own unsafe work, report a concern and follow the site’s emergency plan.',
+    'Training is not authorization. Knowing about a task does not make you the person approved to do it, and an unverified condition is not the same as a routine, known risk.',
+  ],
+  figure: {
+    caption:
+      'A top-down drawing of a fictional crowded rehearsal room. A cable crosses the main aisle, a heavy road case sits beside the exit door, and a lighting fixture hangs above the stage with no sign that its attachment was checked. People are shown as standing figures, well clear of each hazard.',
+    key: [
+      'Main aisle (walking route)',
+      'Cable crossing the aisle',
+      'Exit door and its required clear path',
+      'Heavy road case',
+      'Overhead fixture, attachment not checked',
+      'Area below the overhead fixture',
+      'Crew, performer and public figures',
+      'Hazard marker (numbered, with a text label)',
+    ],
+  },
+  interaction: {
+    kind: 'cards',
+    unit: 's01_task',
+    intro:
+      'A fictional crowded rehearsal room, one hour before people arrive. For each hazard, think about who could be harmed, how badly, and which controls fit. When several controls work together, the best answer combines them; when safety cannot be established, the answer is to hold and get qualified help.',
+    cards: [
+      {
+        id: 's01_card_cable_aisle',
+        title: 'Cable across the main aisle',
+        details: [
+          'A loose audio cable runs straight across the main aisle between the stage and the seats.',
+          'Crew, performers and members of the public will all walk this aisle, some carrying gear or looking at their phones.',
+          'There is a longer route along the wall that no one walks on.',
+        ],
+        choices: [
+          {
+            id: 'a_reroute',
+            text: 'Reroute the cable along the wall, out of the aisle. If that is not possible, use a suitable protector on an approved path that keeps the walking route and accessible route open.',
+            why: 'Right. Rerouting removes the hazard from where people walk (elimination). A protector is a fallback only where it is permitted and the route stays usable for everyone.',
+          },
+          {
+            id: 'b_boots',
+            text: 'Leave it; the crew wear protective boots.',
+            why: 'Boots do not stop anyone tripping, and the public and performers have none. PPE alone never controls a hazard that everyone walks through.',
+          },
+          {
+            id: 'c_sign',
+            text: 'Put a “Watch your step” sign beside it.',
+            why: 'A warning sign is the weakest kind of control and is easy to miss in a crowd. Removing the cable from the aisle is much stronger.',
+          },
+        ],
+        correctId: 'a_reroute',
+      },
+      {
+        id: 's01_card_cable_who',
+        title: 'Who could the aisle cable harm, and how badly?',
+        details: [
+          'Same cable, same aisle. People will walk it all evening, some in low light.',
+          'Choose the description that fits best.',
+        ],
+        choices: [
+          {
+            id: 'a_crew_minor',
+            text: 'Crew only; minor; unlikely.',
+            why: 'Everyone who uses the aisle is exposed, not just crew, and a trip can cause serious injury. A cable in a busy walking route makes a trip likely, not unlikely.',
+          },
+          {
+            id: 'b_everyone_serious',
+            text: 'Crew, performers and public; serious; likely while it stays there.',
+            why: 'Right. A fall can seriously injure anyone who walks the aisle, and with steady foot traffic a trip is likely. It calls for correction before people arrive.',
+          },
+          {
+            id: 'c_nobody',
+            text: 'No one, because people can see it.',
+            why: 'People look ahead, carry things and walk in low light. Being visible does not remove a trip hazard.',
+          },
+        ],
+        correctId: 'b_everyone_serious',
+      },
+      {
+        id: 's01_card_case_exit',
+        title: 'Heavy case beside the exit',
+        details: [
+          'A heavy road case has been left so that it narrows the path to the exit door.',
+          'The room will be crowded. The exit must stay usable by everyone, including people using wheelchairs.',
+          'The case can be rolled away by two crew members on its own casters to a storage corner.',
+        ],
+        choices: [
+          {
+            id: 'a_sign',
+            text: 'Post a “Mind the case” sign so people know to squeeze past.',
+            why: 'Never choose a warning instead of clearing a required exit. In an emergency a crowd cannot squeeze past an obstruction.',
+            dangerous: true,
+          },
+          {
+            id: 'b_clear',
+            text: 'Have the case moved to storage, clear of the exit path, and tell the crew lead so it stays clear.',
+            why: 'Right. Removing the obstruction keeps the exit fully usable, and telling the crew lead keeps it clear for the whole event, not just right now.',
+          },
+          {
+            id: 'c_later',
+            text: 'Leave it until load-out, when it will be moved anyway.',
+            why: 'Exits must stay clear the whole time people are in the room, not only at the end of the night.',
+          },
+        ],
+        correctId: 'b_clear',
+        critical: true,
+      },
+      {
+        id: 's01_card_overhead',
+        title: 'Overhead fixture, attachment unknown',
+        details: [
+          'A heavy fixture hangs above the stage. No one present knows who attached it or whether it was checked.',
+          'The band will set up and rehearse directly underneath it.',
+          'A bolt on the clamp looks loose from the floor.',
+        ],
+        choices: [
+          {
+            id: 'a_tighten',
+            text: 'Climb up and tighten the bolt.',
+            why: 'Never. Overhead attachments are work for a qualified person, and climbing up to it exposes you to a fall and the people below to anything dropped.',
+            dangerous: true,
+          },
+          {
+            id: 'b_hold',
+            text: 'Hold work underneath it, keep everyone out of the area below, and refer it to the venue’s qualified rigger or lead.',
+            why: 'Right. When an overhead load cannot be confirmed, the response is hold, exclusion and qualified help. The rehearsal waits until it is checked.',
+          },
+          {
+            id: 'c_carry_on',
+            text: 'Carry on: it has not fallen so far.',
+            why: 'Not having fallen yet is not evidence that it is secure. A falling heavy fixture can be potentially fatal, so an unknown attachment means hold.',
+          },
+          {
+            id: 'd_hard_hats',
+            text: 'Hand out hard hats and keep rehearsing under it.',
+            why: 'PPE does not make an uncontrolled overhead hazard acceptable. The people below have to be kept out until the attachment is verified.',
+          },
+        ],
+        correctId: 'b_hold',
+        critical: true,
+      },
+      {
+        id: 's01_card_overhead_risk',
+        title: 'How should the overhead fixture be rated?',
+        details: [
+          'Same fixture. No one knows how it is attached, and no one can say how likely it is to fall.',
+          'Choose the description that fits best.',
+        ],
+        choices: [
+          {
+            id: 'a_minor_routine',
+            text: 'Minor severity; routine correction later.',
+            why: 'A heavy object falling on someone is not minor. Severity is judged by the worst credible outcome.',
+          },
+          {
+            id: 'b_unlikely_go',
+            text: 'Probably unlikely to fall, so work can continue.',
+            why: 'Low or unknown likelihood never justifies carrying on under a potentially fatal hazard that is not controlled.',
+          },
+          {
+            id: 'c_fatal_unknown_hold',
+            text: 'Potentially fatal; likelihood unknown; hold work until a qualified person checks it.',
+            why: 'Right. Uncertainty about a credible serious hazard triggers a hold and escalation, whatever the odds seem to be.',
+          },
+        ],
+        correctId: 'c_fatal_unknown_hold',
+        critical: true,
+      },
+      {
+        id: 's01_card_authorized',
+        title: 'A crew member offers to fix it',
+        details: [
+          'A friendly crew member says they watched a training video on clamps and can secure the fixture in two minutes.',
+          'They are not the venue’s rigger and have no approval from the venue.',
+        ],
+        choices: [
+          {
+            id: 'a_let_them',
+            text: 'Let them: they have been trained.',
+            why: 'Training is not authorization. Overhead work needs the person the venue has approved for it.',
+          },
+          {
+            id: 'b_thank_refer',
+            text: 'Thank them, keep the hold in place, and wait for the venue’s authorized person.',
+            why: 'Right. Respectfully keep the hold and refer it. Knowing about a task is not the same as being approved to do it.',
+          },
+          {
+            id: 'c_watch_them',
+            text: 'Let them do it while you hold the ladder.',
+            why: 'Helping with unauthorized overhead work puts both of you, and anyone below, at risk.',
+          },
+        ],
+        correctId: 'b_thank_refer',
+      },
+    ],
+  },
+  checks: [
+    {
+      id: 's01_q1',
+      prompt: 'A cable case rolls off a ramp and stops a step away from a crew member. No one is hurt. What is this?',
+      choices: [
+        {
+          id: 'a_nothing',
+          text: 'Nothing happened, so there is nothing to report.',
+          why: 'It could have caused harm. Unreported near misses are the warnings that never get acted on.',
+        },
+        {
+          id: 'b_near_miss',
+          text: 'A near miss: an incident that could have caused harm but did not this time.',
+          why: 'Right. A near miss is reported so the cause can be corrected before someone is hurt.',
+        },
+        {
+          id: 'c_injury',
+          text: 'An injury incident.',
+          why: 'No one was injured. It is still an incident worth reporting, but it is a near miss.',
+        },
+      ],
+      correctId: 'b_near_miss',
+    },
+    {
+      id: 's01_q2',
+      prompt: 'A cable crosses a walkway. Which control is the strongest choice when it is possible?',
+      choices: [
+        {
+          id: 'a_ppe',
+          text: 'Protective footwear for the crew.',
+          why: 'PPE is the last line of defense and protects no one else who walks the route.',
+        },
+        {
+          id: 'b_sign',
+          text: 'A warning sign at each end.',
+          why: 'A sign is an administrative control and relies on people noticing it.',
+        },
+        {
+          id: 'c_reroute',
+          text: 'Reroute the cable out of the walkway.',
+          why: 'Right. Removing the hazard from where people walk (elimination) beats warning about it or guarding against it.',
+        },
+      ],
+      correctId: 'c_reroute',
+    },
+    {
+      id: 's01_q3',
+      prompt: 'Which hazard is potentially fatal even though it may rarely happen?',
+      choices: [
+        {
+          id: 'a_overhead',
+          text: 'A heavy fixture overhead whose attachment no one has checked.',
+          why: 'Right. A fall from above is rare but can be potentially fatal, so an unknown attachment means hold and qualified help.',
+        },
+        {
+          id: 'b_sticker',
+          text: 'A peeling label on a microphone case.',
+          why: 'That is a minor housekeeping issue, not a potentially fatal hazard.',
+        },
+        {
+          id: 'c_cold_coffee',
+          text: 'A cup of cold coffee left on a desk away from any equipment.',
+          why: 'Worth tidying, but it is not a credible path to serious harm.',
+        },
+      ],
+      correctId: 'a_overhead',
+    },
+    {
+      id: 's01_q4',
+      prompt: 'You are asked to do a task, and you are not sure you are trained or authorized for it. What do you do?',
+      choices: [
+        {
+          id: 'a_try',
+          text: 'Try it carefully and ask if something goes wrong.',
+          why: 'If you cannot establish that a task is within your competence, starting it is the risk.',
+        },
+        {
+          id: 'b_stop_ask',
+          text: 'Do not start; say so plainly and ask the responsible person to arrange someone qualified.',
+          why: 'Right. Stopping your own work and asking is always allowed, and it is a professional answer, not a failure.',
+        },
+        {
+          id: 'c_video',
+          text: 'Watch a video first, then do it.',
+          why: 'A video may add knowledge, but it does not make you the person authorized to do the task.',
+        },
+      ],
+      correctId: 'b_stop_ask',
+    },
+  ],
+  checkUnit: 's01_check',
+  takeaway: 'If you cannot confirm that a task is within your competence and its hazards are controlled, do not proceed.',
+  // Exact live glossary names only (Comp A check 2026-11-29 + cable lab list 2026-08-15); unverified names dropped.
+  glossary: [],
+  details: [
+    {
+      title: 'Residual risk',
+      body: [
+        'Residual risk is the risk left after controls are in place. Almost every task has some.',
+        'The question is whether what remains is understood, as low as the available controls can make it, and accepted by the person responsible, not whether risk has reached zero.',
+      ],
+    },
+    {
+      title: 'Who is responsible for what',
+      body: [
+        'Workers, crew leads, venues, employers, organizers and specialists each carry parts of the responsibility. Exactly who must do what, and who may stop work for everyone, depends on the job, the contract and local law.',
+        'This lab never assumes every worker has the same legal power to stop a whole site. It does teach that you can always stop your own unsafe work, report a concern and follow the emergency plan.',
+      ],
+    },
+    {
+      title: 'Not a substitute for site training',
+      body: [
+        'This lab teaches awareness and judgment. It does not replace a site induction, a risk assessment, the maker’s instructions, local law, workplace training or a specialist’s qualification.',
+      ],
+    },
+  ],
+  tour: [
+    {
+      id: 't_drawing',
+      anchor: 'sa.01.drawing',
+      says: 'A fictional rehearsal room seen from above, with a hazard in the aisle, by the exit and overhead.',
+    },
+    {
+      id: 't_key',
+      anchor: 'sa.01.key',
+      says: 'The key names the aisle, the exit path, the road case, the overhead fixture and the hazard markers.',
+    },
+    {
+      id: 't_cards',
+      anchor: ['sa.01.cards', 'sa.01.choices'],
+      says: 'Each card is one hazard. Choose who is at risk, how badly, and which controls fit. Every answer shows its reason.',
+    },
+    {
+      id: 't_alert',
+      anchor: 'sa.01.alert',
+      says: 'A card marked as a safety decision stops the scenario if the choice would put people at risk.',
+    },
+    {
+      id: 't_checks',
+      anchor: 'sa.01.checks',
+      says: 'The quick checks come at the end of the page. Answer each one to finish the lesson.',
+    },
+  ],
+  introduces: ['drawing', 'key', 'cards', 'choices', 'alert', 'response'],
+  walkthrough: [
+    {
+      id: 'read_response',
+      anchor: 'sa.01.response',
+      do: 'Read the response steps, from Recognize to Resume.',
+      notice: 'Stopping or holding comes before correcting, and resuming waits for authorization.',
+      why: 'Every lesson in this lab uses the same steps.',
+    },
+    {
+      id: 'decide_cable_aisle',
+      anchor: ['sa.01.card_cable_aisle', 'sa.01.choices'],
+      do: 'Choose the controls for the cable across the aisle.',
+      notice: 'Rerouting comes first; a protector is the fallback, and footwear alone is rejected.',
+      why: 'The strongest control removes the hazard from where people walk.',
+      target: { control: 's01_card_cable_aisle', value: 'a_reroute' },
+      showMe: false,
+    },
+    {
+      id: 'decide_case_exit',
+      anchor: ['sa.01.card_case_exit', 'sa.01.alert'],
+      do: 'Decide what happens to the case by the exit.',
+      notice: 'This card is marked as a safety decision.',
+      why: 'A required exit is cleared, never signed around.',
+      target: { control: 's01_card_case_exit', value: 'b_clear' },
+      showMe: false,
+    },
+    {
+      id: 'decide_overhead',
+      anchor: ['sa.01.card_overhead', 'sa.01.alert'],
+      do: 'Decide what happens under the unchecked overhead fixture.',
+      notice: 'Hold, keep people out from below, and refer it to the qualified person.',
+      why: 'An unknown overhead attachment is never fixed by guesswork or by a hard hat.',
+      target: { control: 's01_card_overhead', value: 'b_hold' },
+      showMe: false,
+    },
+  ],
+};

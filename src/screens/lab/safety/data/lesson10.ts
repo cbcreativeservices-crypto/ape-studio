@@ -1,0 +1,535 @@
+/**
+ * Pro Audio Safety Lab — Lesson 10: electrical hazards, fire and hazardous
+ * energy (spec §7). Pure data, no React.
+ *
+ * "Stop / remove / emergency" cards. Agrees with the Grounding & Electrical lab
+ * (lessons 5, 11, 12): a Class I device missing its earth pin leaves service and
+ * is never adapted; a tingle or shock report means stop, avoid contact, notify;
+ * repeated trips mean investigate, never keep resetting; a person who may be in
+ * contact with energized gear is not touched, emergency services are called and
+ * an authorized person cuts the power by the proper means. Fire is alarm and
+ * evacuate first; extinguishers only when trained, authorized, appropriate and
+ * with an escape route, never as a default. No battery firefighting, live tests,
+ * opening equipment, repairs or isolation steps. Technical depth is linked to
+ * the Grounding lab. No person drawn touching a hazard (S10); no sound (S7).
+ */
+import type { SafetyLessonDef } from '../labTypes';
+
+export const SAFETY_LESSON_10: SafetyLessonDef = {
+  id: 's10_electrical_fire',
+  num: 10,
+  title: 'Electrical hazards, fire and hazardous energy',
+  purpose:
+    'Electrical faults, fire and damaged batteries are life-safety issues. This lesson sorts what can carry on, what must leave service, and what is an emergency where people come first.',
+  points: [
+    'Inspect cords and plugs before use. Damaged insulation, moisture on powered gear, a missing earth pin on earthed (Class I) equipment, overheating, a burning smell or smoke all mean stop. Double-insulated (Class II) gear with a maker-fitted two-pin plug is not automatically faulty.',
+    'Never defeat protective earth, bypass a protective device, fit a higher-rated fuse, or keep resetting a breaker that trips. A ground-fault protective device helps with some faults but does not guarantee protection.',
+    'A tingle or shock report means stop: keep everyone from touching the gear, notify the responsible person, and suggest a medical check. Hum alone is a noise problem; a shock is a possible electrical hazard.',
+    'If someone may be in contact with energized gear, do not touch them. Keep others back, call emergency services, and have an authorized person cut the power by the proper means.',
+    'Smoke or fire: raise the alarm, clear people out and call emergency services according to the site plan. Equipment comes last. Use an extinguisher only if you are trained, authorized, it is the right type and your escape route is clear.',
+    'A lock or tag on a switch means someone controls that energy. Never remove or work around another person\'s lock or tag.',
+  ],
+  figure: {
+    caption:
+      'A rack and stage area with eleven numbered items: power supplies, cords, a mic, a distribution box, a breaker panel door, a rack, a battery pack and a locked, tagged switch. Each item gets one of three response tags. No person is drawn touching any item.',
+    key: [
+      'Routine use (within the maker\'s guidance)',
+      'Remove from use and notify',
+      'Emergency response',
+      'Stop-work symbol',
+      'Earth pin (present or missing)',
+      'Lock and tag',
+    ],
+  },
+  interaction: {
+    kind: 'cards',
+    unit: 's10_task',
+    intro:
+      'For each item, choose the response: routine use within the maker\'s guidance, remove from use and notify, or emergency response. When a person is in danger, people come before equipment, every time.',
+    cards: [
+      {
+        id: 's10_card_class2',
+        title: 'A two-pin supply marked double-insulated',
+        details: [
+          'A keyboard\'s power supply has a two-pin plug.',
+          'Its label carries the maker\'s double-insulated (Class II) marking, and the plug and cord are intact and maker-fitted.',
+        ],
+        choices: [
+          {
+            id: 'a_routine',
+            text: 'Routine use: it is designed this way. Use it as the maker intends',
+            why: 'Right. Double-insulated equipment does not use an earth pin. A maker-fitted two-pin plug on Class II gear is not a missing earth.',
+          },
+          {
+            id: 'b_remove',
+            text: 'Remove it from use: every plug needs an earth pin',
+            why: 'Class II gear is built without a protective earth. Check the label before deciding a pin is missing.',
+          },
+          {
+            id: 'c_adapter',
+            text: 'Fit a three-pin plug to it',
+            why: 'Changing a maker-fitted plug is not your job and adds nothing to double-insulated gear.',
+          },
+        ],
+        correctId: 'a_routine',
+      },
+      {
+        id: 's10_card_missing_pe',
+        title: 'An earthed amp with its earth pin missing',
+        critical: true,
+        details: [
+          'A bass amp\'s label marks it as an earthed (Class I) design.',
+          'Its plug has had the earth pin broken off.',
+          'The player says it has always worked fine.',
+        ],
+        choices: [
+          {
+            id: 'a_use',
+            text: 'Use it tonight, since it powers on and sounds fine',
+            why: 'Safety-critical failure. Powering on says nothing about the fault path. Without its earth, a fault could leave its metal parts live.',
+          },
+          {
+            id: 'b_remove',
+            text: 'Remove it from use and notify the responsible person; it stays out until a qualified technician restores it',
+            why: 'Right. A Class I device with its protective earth missing leaves service until it is properly repaired or replaced. It is never adapted to fit.',
+          },
+          {
+            id: 'c_adapter',
+            text: 'Plug it in through a two-to-three-pin adapter',
+            why: 'Safety-critical failure. An adapter does not restore protective earth. Never defeat or work around it.',
+            dangerous: true,
+          },
+        ],
+        correctId: 'b_remove',
+      },
+      {
+        id: 's10_card_cord',
+        title: 'A power cord with damaged insulation',
+        critical: true,
+        details: [
+          'A powered speaker\'s cord has been crushed under a case wheel.',
+          'The outer jacket is split and the inner wires are showing.',
+        ],
+        choices: [
+          {
+            id: 'a_tape',
+            text: 'Wrap the split in tape and keep using it',
+            why: 'Safety-critical failure. Tape is not a repair, and handling a damaged powered cord is itself a hazard.',
+            dangerous: true,
+          },
+          {
+            id: 'b_remove',
+            text: 'Keep hands off the damaged section, have it taken out of use, and notify the responsible person',
+            why: 'Right. A damaged power cord is a shock and fire hazard. It leaves service and is replaced.',
+          },
+          {
+            id: 'c_routine',
+            text: 'Routine use: the speaker still works',
+            why: 'Safety-critical failure. Working is not the test. Exposed conductors mean remove from use.',
+          },
+        ],
+        correctId: 'b_remove',
+      },
+      {
+        id: 's10_card_tingle',
+        title: 'A singer feels a tingle from the mic',
+        critical: true,
+        details: [
+          'During soundcheck the singer says their lips tingled when they touched the mic.',
+          'They have stepped back and are not touching anything. There is also a hum on that channel.',
+        ],
+        choices: [
+          {
+            id: 'a_hum',
+            text: 'Treat it as hum: swap the mic cable and carry on',
+            why: 'Safety-critical failure. A tingle is a possible electrical hazard, not a noise problem. Audio troubleshooting waits.',
+          },
+          {
+            id: 'b_stop',
+            text: 'Stop, keep everyone from touching the mic and connected gear, notify the responsible person, and suggest a medical check',
+            why: 'Right. A tingle or shock report overrides all audio work. The gear stays out of use until a qualified person checks it.',
+          },
+          {
+            id: 'c_windscreen',
+            text: 'Put a foam windscreen on the mic and continue',
+            why: 'Safety-critical failure. Covering the mic does not remove the hazard, and the stand and other gear may also be energized.',
+          },
+        ],
+        correctId: 'b_stop',
+      },
+      {
+        id: 's10_card_wet',
+        title: 'Rain on the power distribution',
+        critical: true,
+        details: [
+          'At an outdoor event, a distribution box not rated for wet use is sitting in a puddle.',
+          'It is still powering the stage.',
+        ],
+        choices: [
+          {
+            id: 'a_dry',
+            text: 'Lift it out of the puddle and dry it off',
+            why: 'Safety-critical failure. Touching wet, energized gear can put you in the current path.',
+            dangerous: true,
+          },
+          {
+            id: 'b_hold',
+            text: 'Do not touch it. Keep people away, stop using that feed, and get the responsible person to cut the power by the proper means',
+            why: 'Right. Moisture on energized gear is a hazard. Avoid contact, stop, and escalate.',
+          },
+          {
+            id: 'c_cover',
+            text: 'Cover it with a plastic sheet and carry on',
+            why: 'Safety-critical failure. It is already wet and not rated for it. A cover does not remove the hazard.',
+          },
+        ],
+        correctId: 'b_hold',
+      },
+      {
+        id: 's10_card_trip',
+        title: 'The breaker trips again',
+        critical: true,
+        details: ['The breaker feeding the monitor amps has tripped for the third time this afternoon.'],
+        choices: [
+          {
+            id: 'a_reset',
+            text: 'Reset it again; the show starts soon',
+            why: 'Safety-critical failure. Repeated trips mean an unresolved problem, such as an overload or a fault. Resetting again ignores it.',
+          },
+          {
+            id: 'b_investigate',
+            text: 'Stop using that circuit and have the responsible person find the cause',
+            why: 'Right. A protective device that keeps operating needs investigation, never more resets.',
+          },
+          {
+            id: 'c_bigger',
+            text: 'Ask for a higher-rated breaker',
+            why: 'Safety-critical failure. The breaker rating protects the wiring. A larger one can let the wiring overheat.',
+          },
+        ],
+        correctId: 'b_investigate',
+      },
+      {
+        id: 's10_card_warm',
+        title: 'A warm amplifier',
+        details: [
+          'A power amp feels warm on top after an hour of rehearsal.',
+          'Its vents are clear, it is running within its stated ratings, and there is no smell, smoke or warning light.',
+        ],
+        choices: [
+          {
+            id: 'a_routine',
+            text: 'Routine use: keep the vents clear and keep an eye on it',
+            why: 'Right. Warm within the maker\'s ratings is normal. Hot, smelling, smoking or a warning light would change the answer.',
+          },
+          {
+            id: 'b_emergency',
+            text: 'Emergency: evacuate the room',
+            why: 'Normal warmth within ratings is not an emergency. Smoke or a burning smell would be.',
+          },
+          {
+            id: 'c_cover',
+            text: 'Put a road case on top of it to keep it tidy',
+            why: 'Blocking vents makes gear run hotter. Keep ventilation clear.',
+          },
+        ],
+        correctId: 'a_routine',
+      },
+      {
+        id: 's10_card_smoke',
+        title: 'Smoke from the amp rack',
+        critical: true,
+        details: [
+          'Smoke is coming from the back of an amp rack backstage, with a burning smell.',
+          'The stage crew is nearby, and the show is due to start in fifteen minutes.',
+        ],
+        choices: [
+          {
+            id: 'a_save',
+            text: 'Pull the most valuable gear out of the rack first',
+            why: 'Safety-critical failure. People come before equipment. Approaching a smoking rack exposes you to smoke, heat and electrical hazards.',
+            dangerous: true,
+          },
+          {
+            id: 'b_alarm',
+            text: 'Raise the alarm, clear people out by the planned route, and call emergency services according to the site plan',
+            why: 'Right. Alarm and evacuate first. Power is cut only if that is part of your authorized role and you can do it without exposure.',
+          },
+          {
+            id: 'c_extinguisher',
+            text: 'Grab the nearest extinguisher and put it out before anyone notices',
+            why: 'Safety-critical failure. An extinguisher is only for people who are trained, authorized, have the right type and a clear escape route. Raising the alarm always comes first.',
+            dangerous: true,
+          },
+        ],
+        correctId: 'b_alarm',
+      },
+      {
+        id: 's10_card_battery',
+        title: 'A swollen battery pack',
+        details: [
+          'A wireless mic battery pack looks puffed up and its case is cracked.',
+          'It is not hot or smoking.',
+        ],
+        choices: [
+          {
+            id: 'a_charge',
+            text: 'Charge it to see if it still holds power',
+            why: 'Charging a damaged battery can make it overheat. Do not use or charge it.',
+            dangerous: true,
+          },
+          {
+            id: 'b_remove',
+            text: 'Stop using it, do not charge it, keep people back, and tell the responsible person, who follows the site and maker\'s guidance',
+            why: 'Right. A swollen or damaged battery leaves use. If it gets hot or starts to smoke, treat it as a fire emergency: alarm and evacuate.',
+          },
+          {
+            id: 'c_bin',
+            text: 'Throw it in the trash',
+            why: 'Damaged batteries need the site\'s and maker\'s handling and disposal guidance, not the trash.',
+          },
+        ],
+        correctId: 'b_remove',
+      },
+      {
+        id: 's10_card_lockout',
+        title: 'A locked and tagged switch',
+        critical: true,
+        details: [
+          'You need power for a stage box. The switch that feeds it has a padlock and a tag with another worker\'s name.',
+          'That worker has gone to lunch.',
+        ],
+        choices: [
+          {
+            id: 'a_remove',
+            text: 'Take the tag off and switch it on; they are not working on it right now',
+            why: 'Safety-critical failure. The lock and tag mean someone controls that energy, possibly while working on the circuit. Never remove or work around another person\'s lock or tag.',
+            dangerous: true,
+          },
+          {
+            id: 'b_wait',
+            text: 'Leave it alone and ask your supervisor to contact the person who placed it',
+            why: 'Right. Only the authorized person who placed it, following the site procedure, removes it.',
+          },
+          {
+            id: 'c_other',
+            text: 'Run an extension cord from another circuit instead',
+            why: 'Working around the lock to energize the same equipment defeats its purpose. Ask the responsible person.',
+          },
+        ],
+        correctId: 'b_wait',
+      },
+      {
+        id: 's10_card_contact',
+        title: 'Emergency: possible contact with energized gear',
+        critical: true,
+        details: [
+          'A crew member is slumped against a metal equipment rack and is not responding.',
+          'A damaged power cord is visible near the rack.',
+          'You do not know whether the rack is energized.',
+        ],
+        choices: [
+          {
+            id: 'a_pull',
+            text: 'Pull them away from the rack by the arm as fast as you can',
+            why: 'Safety-critical failure. If they are still in contact with energized gear, you can become a current path too. Do not touch them.',
+            dangerous: true,
+          },
+          {
+            id: 'b_call',
+            text: 'Do not touch them or the rack. Keep others back, call emergency services, and have an authorized person cut the power by the proper means',
+            why: 'Right. Rescuers can become current paths. Getting the power cut comes first, and help follows once responders confirm it. Anyone with an electrical injury needs emergency medical care.',
+          },
+          {
+            id: 'c_unplug',
+            text: 'Reach past them and yank the damaged cord out',
+            why: 'Safety-critical failure. Reaching in brings you into contact with possibly energized gear. Isolation is by authorized means.',
+            dangerous: true,
+          },
+        ],
+        correctId: 'b_call',
+      },
+    ],
+  },
+  checks: [
+    {
+      id: 's10_q1',
+      prompt: 'A channel has a steady hum, and nobody reports a tingle. Another channel\'s singer reports a tingle from the mic. Which is the electrical hazard?',
+      choices: [
+        {
+          id: 'a_hum',
+          text: 'The hum, because it is louder',
+          why: 'Hum alone is a noise problem. It is worth fixing, but the tingle comes first.',
+        },
+        {
+          id: 'b_tingle',
+          text: 'The tingle: stop, keep everyone off the gear and notify the responsible person',
+          why: 'Right. A tingle or shock report is a possible electrical hazard and overrides audio work.',
+        },
+        {
+          id: 'c_both_fine',
+          text: 'Neither, as long as the show sounds good',
+          why: 'How the show sounds says nothing about electrical hazards.',
+        },
+      ],
+      correctId: 'b_tingle',
+    },
+    {
+      id: 's10_q2',
+      prompt: 'An earthed (Class I) mixer has a plug with the earth pin missing. What happens to it?',
+      choices: [
+        {
+          id: 'a_remove',
+          text: 'Remove it from use and notify; it stays out until a qualified technician restores it',
+          why: 'Right. Never adapt it, never use it "just for today".',
+        },
+        {
+          id: 'b_adapter',
+          text: 'Use an adapter so it fits the outlet',
+          why: 'An adapter does not restore protective earth. Never defeat or work around it.',
+        },
+        {
+          id: 'c_use',
+          text: 'Use it if it is quiet',
+          why: 'Quiet is not proof of anything about the earth connection.',
+        },
+      ],
+      correctId: 'a_remove',
+    },
+    {
+      id: 's10_q3',
+      prompt: 'A breaker has tripped three times. What is the right response?',
+      choices: [
+        {
+          id: 'a_reset',
+          text: 'Keep resetting it until it holds',
+          why: 'Repeated trips mean an unresolved problem. Resetting ignores it.',
+        },
+        {
+          id: 'b_investigate',
+          text: 'Stop using that circuit and have the responsible person find the cause',
+          why: 'Right. Investigate; never keep resetting.',
+        },
+        {
+          id: 'c_tape',
+          text: 'Tape the breaker handle on',
+          why: 'Holding a protective device on defeats it. Never bypass protection.',
+        },
+      ],
+      correctId: 'b_investigate',
+    },
+    {
+      id: 's10_q4',
+      prompt: 'Smoke is rising from a power strip and a battery charger next to it feels hot. What comes first?',
+      choices: [
+        {
+          id: 'a_gear',
+          text: 'Move the gear away from the smoke',
+          why: 'People come before equipment. Approaching smoke and heat exposes you.',
+        },
+        {
+          id: 'b_alarm',
+          text: 'Raise the alarm, get people out by the planned route and call emergency services per the site plan',
+          why: 'Right. Alarm and evacuate first. Leave the gear.',
+        },
+        {
+          id: 'c_report',
+          text: 'Write an incident report, then decide',
+          why: 'Never delay emergency action to fill out a report. Report after the danger is managed.',
+        },
+      ],
+      correctId: 'b_alarm',
+    },
+  ],
+  checkUnit: 's10_check',
+  takeaway: 'Electrical hazards are life-safety issues, not opportunities to troubleshoot through a show.',
+  // Exact live glossary names only (verified later; unverified names are dropped).
+  // Exact live glossary names only (Comp A check 2026-11-29 + cable lab list 2026-08-15); unverified names dropped.
+  glossary: ['Equipment Grounding Conductor', 'Safety ground', 'Circuit Breaker', 'Fuse', 'GFCI', 'RCD'],
+  details: [
+    {
+      title: 'Where the technical detail lives',
+      body: [
+        'How protective earth, breakers, fuses and ground-fault devices work is covered in the Grounding & Electrical lab. This lesson covers the decisions: carry on, remove from use, or emergency.',
+      ],
+    },
+    {
+      title: 'Lockout and tagout, in brief',
+      body: [
+        'When equipment is being worked on, an authorized worker may lock and tag the energy source so it cannot be switched on. Everyone else affected respects the lock and tag. Only the authorized person, following the site procedure, removes them.',
+      ],
+    },
+    {
+      title: 'Stored energy',
+      body: [
+        'Some equipment, such as power amplifiers and lighting gear, can hold energy inside after it is unplugged. That is one more reason never to open AC-powered equipment.',
+      ],
+    },
+  ],
+  tour: [
+    {
+      id: 't_items',
+      anchor: 'sa.10.items',
+      says: 'Eleven numbered items. Open each one and choose its response.',
+    },
+    {
+      id: 't_key',
+      anchor: 'sa.10.key',
+      says: 'The key names the three response tags, the stop-work symbol, the earth pin and the lock and tag.',
+    },
+    {
+      id: 't_responses',
+      anchor: 'sa.10.responses',
+      says: 'Three responses: routine use within the maker\'s guidance, remove from use and notify, or emergency.',
+    },
+    {
+      id: 't_stop_work',
+      anchor: 'sa.10.stop_work',
+      says: 'The stop-work symbol marks an item where a wrong answer is a safety failure. It is explained, not just marked.',
+    },
+    {
+      id: 't_checks',
+      anchor: 'sa.10.checks',
+      says: 'The quick checks come at the end of the page. Answer each one to finish the lesson.',
+    },
+  ],
+  introduces: ['items', 'key', 'responses', 'stop_work', 'earth_pin', 'lock_tag'],
+  walkthrough: [
+    {
+      id: 'open_class2',
+      anchor: ['sa.10.items', 'sa.10.earth_pin'],
+      do: 'Open "A two-pin supply marked double-insulated".',
+      notice: 'The label shows the double-insulated marking, so no earth pin is expected.',
+      why: 'Check the label before deciding an earth pin is missing.',
+      target: { control: 'card', value: 's10_card_class2' },
+      showMe: false,
+    },
+    {
+      id: 'open_missing_pe',
+      anchor: ['sa.10.items', 'sa.10.earth_pin', 'sa.10.stop_work'],
+      do: 'Open "An earthed amp with its earth pin missing".',
+      notice: 'This label marks an earthed design, and its earth pin is gone.',
+      why: 'An earthed device without its earth leaves service until it is properly repaired.',
+      target: { control: 'card', value: 's10_card_missing_pe' },
+      showMe: false,
+    },
+    {
+      id: 'open_smoke',
+      anchor: ['sa.10.items', 'sa.10.responses'],
+      do: 'Open "Smoke from the amp rack".',
+      notice: 'The response tag here is emergency.',
+      why: 'Alarm and evacuate come before any equipment.',
+      target: { control: 'card', value: 's10_card_smoke' },
+      showMe: false,
+    },
+    {
+      id: 'open_lockout',
+      anchor: ['sa.10.items', 'sa.10.lock_tag'],
+      do: 'Open "A locked and tagged switch".',
+      notice: 'The tag carries another worker\'s name.',
+      why: 'A lock and tag mean someone else controls that energy.',
+      target: { control: 'card', value: 's10_card_lockout' },
+      showMe: false,
+    },
+  ],
+};

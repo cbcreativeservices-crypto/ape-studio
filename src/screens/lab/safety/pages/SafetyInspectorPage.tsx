@@ -1,0 +1,225 @@
+/**
+ * Lesson 15 — Safety Inspector (Pro Audio Safety Lab, page 15; spec §10,
+ * default S4). A reading / decision page (no live display, so no Rack Unit),
+ * in the Grounding lab's card-lesson frame (CardLessonFrame):
+ *
+ *   THE DRAWING   the nine-step workflow and the object card with its status
+ *                 tags and decisions (art/d_workflow), KEY in the same frame;
+ *   TRY IT        the STATUS TAGS and DECISIONS legend; the three PRACTICE
+ *                 CARDS (open one at a time); then THE SAFETY INSPECTOR: choose
+ *                 one of the eight sites, read its brief, inspect it in GUIDED
+ *                 practice (InspectorWorkbench), read the debrief;
+ *   QUICK CHECKS  three.
+ *
+ * The lesson counts (ctx.markDone) once every practice card and every quick
+ * check is answered correctly AND the two required guided inspections
+ * (Recording Studio, Touring Load-In and Load-Out: units inspect_studio /
+ * inspect_touring) have each been passed. A pass is recorded only through
+ * recordInspectionPass, which only ever adds. The other six sites are open
+ * practice. Nothing blocks paging; there is no timer and no sound.
+ */
+import { useEffect, useState } from 'react';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { colors, fonts } from '../../../../theme/tokens';
+import type { PageCtx } from '../../kit/PagedLab';
+import { WalkAnchor } from '../../../../features/lab/walkthrough/WalkAnchor';
+import { WalkthroughHost } from '../../../../features/lab/walkthrough/WalkthroughHost';
+import { useWalkState } from '../../../../features/lab/walkthrough/useWalkState';
+import type { WalkBinding, WalkSetters } from '../../../../features/lab/walkthrough/types';
+import { CardLessonFrame, DecisionCardView, StopGlyph, cardStyles, isRight, useAnswers } from '../../grounding/pages/DecisionCards';
+import type { LessonDef } from '../../grounding/labTypes';
+import { SAFETY_LESSON_15 } from '../data/lesson15';
+import { SAFETY_LESSONS, ENVIRONMENTS } from '../data/index';
+import { REQUIRED_INSPECTIONS } from '../units';
+import type { EnvironmentId } from '../labTypes';
+import { WorkflowFigure } from '../art/d_workflow/scene';
+import { environmentById, inspectionUnit, recordInspectionPass } from '../engine/inspection';
+import { SAFETY_SCREEN_GUIDES_D } from '../safetyScreenGuidesD';
+import { InspectorBrief, InspectorWorkbench, type InspectorLessonLink } from './InspectorWorkbench';
+import { SITE_CHOSEN, inspectorWalk } from './InspectorWalk';
+
+const L = SAFETY_LESSON_15;
+/** The lesson frame is the Grounding lab's; the safety lesson has the same shape. */
+const FRAME_LESSON = L as unknown as LessonDef;
+const CARDS = L.interaction.kind === 'cards' ? L.interaction.cards : [];
+export const INSPECTOR_WALK = inspectorWalk(L, SAFETY_SCREEN_GUIDES_D.s15_inspector.intro);
+/** No setters: every open, answer and site choice is the learner's own (no "Show me"). */
+const NO_SETTERS: WalkSetters = {};
+
+export const INSPECTOR_NUM = 15;
+
+export const STATUS_TAGS = ['Not yet seen', 'Inspected', 'Action chosen', 'Pending qualified confirmation', 'Addressed in the simulation'] as const;
+export const DECISION_TAGS = ['Proceed', 'Correct', 'Hold', 'Emergency'] as const;
+
+export function SafetyInspectorPage({ ctx, lessonPage, walkHost = false }: { ctx: PageCtx; lessonPage?: (num: number) => number | undefined; walkHost?: boolean }) {
+  const [answers, pick] = useAnswers();
+  const [openCard, setOpenCard] = useState<string | undefined>(undefined);
+  const [checksDone, setChecksDone] = useState(ctx.isDone);
+  const [units, setUnits] = useState<Set<string>>(() => new Set(ctx.isDone ? [...REQUIRED_INSPECTIONS] : []));
+  const [envId, setEnvId] = useState<EnvironmentId | undefined>(undefined);
+  const [attempt, setAttempt] = useState(1);
+
+  const cardsRight = ctx.isDone || (CARDS.length > 0 && CARDS.every((c) => isRight(answers, c.id, c.correctId)));
+  const inspectionsDone = REQUIRED_INSPECTIONS.every((u) => units.has(u));
+  useEffect(() => {
+    if (cardsRight && checksDone && inspectionsDone && !ctx.isDone) ctx.markDone();
+    // ctx.markDone is stable per page; isDone guards a second mark
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [cardsRight, checksDone, inspectionsDone]);
+
+  /** The frame marks "every quick check right" here, not the whole page. */
+  const frameCtx: PageCtx = { ...ctx, isDone: checksDone, markDone: () => setChecksDone(true) };
+
+  const lessonLink: InspectorLessonLink = (id) => {
+    const l = SAFETY_LESSONS.find((x) => x.id === id);
+    if (!l) return undefined;
+    const idx = lessonPage?.(l.num);
+    return { label: `Taught in Lesson ${l.num}: ${l.title}`, go: idx !== undefined && ctx.goTo ? () => ctx.goTo?.(idx) : undefined };
+  };
+
+  const env = envId ? environmentById(envId) : undefined;
+  const choose = (id: EnvironmentId) => {
+    setEnvId(id);
+    setAttempt((n) => n + 1);
+  };
+
+  const walkState = useWalkState({ card: openCard, site: envId ? SITE_CHOSEN : undefined });
+  const walk: WalkBinding = { walk: INSPECTOR_WALK, state: walkState, setters: NO_SETTERS };
+  const open = CARDS.find((c) => c.id === openCard);
+
+  return (
+    <>
+      <CardLessonFrame lesson={FRAME_LESSON} ctx={frameCtx} checksAnchor="sa.15.checks" figure={<WorkflowFigure keyItems={L.figure.key} a11yLabel={L.figure.caption} />}>
+        <View style={styles.legend}>
+          <WalkAnchor id="sa.15.status" style={styles.legendBlock}>
+            <Text style={cardStyles.groupHead}>STATUS TAGS</Text>
+            <View style={styles.tags}>
+              {STATUS_TAGS.map((t) => (
+                <Text key={t} style={styles.tag}>
+                  {t}
+                </Text>
+              ))}
+            </View>
+            <Text style={styles.small}>Each object carries one of these. Inspected is not corrected; pending means controlled for now, waiting for the qualified person.</Text>
+          </WalkAnchor>
+          <WalkAnchor id="sa.15.decision" style={styles.legendBlock}>
+            <Text style={cardStyles.groupHead}>DECISIONS</Text>
+            <View style={styles.tags}>
+              {DECISION_TAGS.map((t) => (
+                <Text key={t} style={styles.tag}>
+                  {t}
+                </Text>
+              ))}
+            </View>
+            <Text style={styles.small}>Hold stops that work until the hazard is controlled or confirmed. Emergency means protect people and get help now.</Text>
+          </WalkAnchor>
+        </View>
+
+        <View style={cardStyles.list}>
+          <Text style={cardStyles.groupHead}>PRACTICE CARDS · OPEN ONE</Text>
+          {CARDS.map((c) => {
+            const isOpen = c.id === openCard;
+            const done = isRight(answers, c.id, c.correctId);
+            return (
+              <Pressable
+                key={c.id}
+                onPress={() => setOpenCard(c.id)}
+                accessibilityRole="button"
+                accessibilityState={{ selected: isOpen }}
+                accessibilityLabel={`${c.title}${c.critical ? ', a stop-work decision' : ''}${done ? ', answered correctly' : ''}${isOpen ? ', open' : ''}`}
+                style={({ pressed }) => [cardStyles.entry, isOpen && cardStyles.entryOpen, c.critical && cardStyles.entryCritical, pressed && cardStyles.choicePressed]}
+              >
+                <Text style={[cardStyles.entryMark, done && { color: colors.green }]}>{done ? '✓' : isOpen ? '▸' : '○'}</Text>
+                <Text style={[cardStyles.entryText, isOpen && { color: colors.textPrimary }]}>{c.title}</Text>
+                {c.critical ? <StopGlyph size={18} /> : null}
+              </Pressable>
+            );
+          })}
+        </View>
+        {open ? (
+          <DecisionCardView key={open.id} card={open} tried={answers[open.id] ?? []} onPick={(cid) => pick(open.id, cid)} detailsHead="THE SITUATION" />
+        ) : (
+          <View style={cardStyles.empty}>
+            <Text style={cardStyles.emptyText}>Open a practice card from the list to read the situation.</Text>
+          </View>
+        )}
+        {cardsRight && !ctx.isDone ? <Text style={cardStyles.allRight}>✓ Every practice card is answered correctly.</Text> : null}
+
+        <View style={styles.inspector}>
+          <Text style={cardStyles.sectionHead}>THE SAFETY INSPECTOR</Text>
+          <Text style={cardStyles.p}>
+            This lesson counts once every practice card and quick check is right and you have passed guided inspections of the Recording Studio and of Touring Load-In and Load-Out. The other sites are open practice: inspect any of them as often as you like.
+          </Text>
+          <WalkAnchor id="sa.15.sites" style={cardStyles.list}>
+            <Text style={cardStyles.groupHead}>CHOOSE A SITE</Text>
+            {ENVIRONMENTS.map((e) => {
+              const unit = inspectionUnit(e.id);
+              const passed = !!unit && units.has(unit);
+              const isOpen = e.id === envId;
+              const tail = `${unit ? ' · required for this lesson' : ' · open practice'}${passed ? ' · passed' : ''}`;
+              return (
+                <Pressable
+                  key={e.id}
+                  onPress={() => choose(e.id)}
+                  accessibilityRole="button"
+                  accessibilityState={{ selected: isOpen }}
+                  accessibilityLabel={`${e.title}${tail}${isOpen ? ', open' : ''}`}
+                  style={({ pressed }) => [cardStyles.entry, isOpen && cardStyles.entryOpen, pressed && cardStyles.choicePressed]}
+                >
+                  <Text style={[cardStyles.entryMark, passed && { color: colors.green }]}>{passed ? '✓' : isOpen ? '▸' : '○'}</Text>
+                  <View style={styles.siteBody}>
+                    <Text style={[cardStyles.entryText, isOpen && { color: colors.textPrimary }]}>{e.title}</Text>
+                    <Text style={[styles.siteTail, unit ? { color: '#9fd0ff' } : null]}>{tail.slice(3)}</Text>
+                  </View>
+                </Pressable>
+              );
+            })}
+          </WalkAnchor>
+
+          <WalkAnchor id="sa.15.brief">
+            {env ? (
+              <InspectorBrief env={env} />
+            ) : (
+              <View style={cardStyles.empty}>
+                <Text style={cardStyles.emptyText}>Choose a site above to read its brief: your role, the task, the site rules and the resources you have.</Text>
+              </View>
+            )}
+          </WalkAnchor>
+
+          {env ? (
+            <InspectorWorkbench
+              key={`${env.id}-${attempt}`}
+              mode="guided"
+              env={env}
+              anchors={{ scene: 'sa.15.scene', key: 'sa.15.scene_key', debrief: 'sa.15.debrief' }}
+              lessonLink={lessonLink}
+              onResult={(r) => {
+                if (r.passed) setUnits((u) => recordInspectionPass(u, env.id, r).units);
+              }}
+              onStartAgain={() => setAttempt((n) => n + 1)}
+              startAgainLabel="START THIS SITE AGAIN"
+            />
+          ) : (
+            <WalkAnchor id="sa.15.debrief">
+              <View style={cardStyles.empty}>
+                <Text style={cardStyles.emptyText}>The debrief appears here when you finish an inspection: what was addressed, anything missed and why, and a retry.</Text>
+              </View>
+            </WalkAnchor>
+          )}
+        </View>
+      </CardLessonFrame>
+      {walkHost ? <WalkthroughHost binding={walk} /> : null}
+    </>
+  );
+}
+
+const styles = StyleSheet.create({
+  legend: { gap: 10 },
+  legendBlock: { gap: 6, borderRadius: 10, borderWidth: 1, borderColor: '#2c2c33', backgroundColor: '#0f0f12', padding: 10 },
+  tags: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
+  tag: { color: colors.textPrimary, fontFamily: fonts.oswaldMedium, fontSize: 12, letterSpacing: 0.6, borderRadius: 5, borderWidth: 1, borderColor: '#4a4e58', paddingHorizontal: 7, paddingVertical: 3 },
+  small: { color: colors.textSecondary, fontFamily: fonts.barlowRegular, fontSize: 13.5, lineHeight: 19 },
+  inspector: { gap: 12, marginTop: 6 },
+  siteBody: { flex: 1, gap: 1 },
+  siteTail: { color: colors.textMuted, fontFamily: fonts.barlowMedium, fontSize: 12.5, lineHeight: 17 },
+});

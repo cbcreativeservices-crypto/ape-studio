@@ -1,0 +1,285 @@
+/**
+ * Pro Audio Safety Lab — Lesson 15: Safety Inspector (spec §10). Pure data, no
+ * React.
+ *
+ * This page wraps the inspection engine (built separately; environments in
+ * ./environments.ts). The text here teaches the inspection WORKFLOW: select
+ * site → brief → inspect → classify → exposed groups and severity → controls →
+ * decision → simulated state → debrief. The 'cards' interaction holds three
+ * short practice cards about the workflow itself (inspected is not corrected;
+ * pending qualified confirmation; a normal item handled as normal). No blanket
+ * "site certified" message, ever; the end line is the spec's. No person drawn
+ * touching a hazard (S10); no sound (S7).
+ */
+import type { SafetyLessonDef } from '../labTypes';
+
+export const SAFETY_LESSON_15: SafetyLessonDef = {
+  id: 's15_inspector',
+  num: 15,
+  title: 'Safety Inspector',
+  purpose:
+    'Everything in this lab comes together here. You inspect a work area before it opens or work begins, decide what each thing means for the people there, and choose what has to happen next.',
+  points: [
+    'The workflow: choose a site, read the brief (your role, the task, the site rules and what resources you have), inspect each zone and object, then classify what you found.',
+    'For each hazard, name who could be harmed (crew, performers, the public, yourself) and how badly: minor, serious, or potentially fatal or life-altering.',
+    'Choose one or more controls, higher-order first, and the decision: proceed, correct, hold, or emergency. PPE never turns an uncontrolled major hazard into an approved state.',
+    'Inspected is not corrected. Some controls need another authorized person, so they show "pending qualified confirmation" until that person acts, never an instant repair.',
+    'Some objects are normal, acceptable items. Recognize them as no apparent hazard from the facts given, and do not take an unsafe action on them.',
+    'The result is a simulated state, then a debrief that walks through anything you missed so you can try again. It is never a certificate that a real site has no hazards.',
+  ],
+  figure: {
+    caption:
+      'The inspection workflow drawn as a row of nine steps: site, brief, inspect, classify, who and how badly, controls, decision, simulated state, debrief. Beside it, an object card shows its status tags: not yet seen, inspected, action chosen, pending qualified confirmation, addressed.',
+    key: [
+      'Workflow step',
+      'Brief (role, task, rules, resources)',
+      'Object card',
+      'Status: inspected',
+      'Status: pending qualified confirmation',
+      'Status: addressed in the simulation',
+      'Decision: proceed, correct, hold, emergency',
+      'Stop-work symbol',
+    ],
+  },
+  interaction: {
+    kind: 'cards',
+    unit: 's15_task',
+    intro:
+      'Before you start an inspection, three short practice cards about how the workflow works. Then choose a site and inspect it.',
+    cards: [
+      {
+        id: 's15_card_inspected',
+        title: 'Inspected is not corrected',
+        critical: true,
+        details: [
+          'You have inspected a cable lying across the public aisle and marked it as a hazard.',
+          'The doors open in five minutes.',
+        ],
+        choices: [
+          {
+            id: 'a_done',
+            text: 'Move on: it is marked as inspected, so it is handled',
+            why: 'Safety-critical failure. Finding a hazard does not remove it. People will still trip on it when the doors open.',
+          },
+          {
+            id: 'b_control',
+            text: 'Choose a control for it, such as rerouting the cable away from the aisle, and confirm it is addressed before the doors open',
+            why: 'Right. An object is addressed only once a control is in place. Inspected and corrected are separate steps.',
+          },
+          {
+            id: 'c_note',
+            text: 'Add a note to look at it after the show',
+            why: 'The hazard is there during the show, when the most people are exposed. It needs a control now.',
+          },
+        ],
+        correctId: 'b_control',
+      },
+      {
+        id: 's15_card_pending',
+        title: 'Pending qualified confirmation',
+        critical: true,
+        details: [
+          'You chose "restrict access below and notify the qualified rigger" for a hanging speaker with no approval paperwork.',
+          'The object now shows "pending qualified confirmation".',
+        ],
+        choices: [
+          {
+            id: 'a_wait',
+            text: 'Keep the area below restricted and work held there until the qualified person confirms it',
+            why: 'Right. Pending means the hazard is controlled for now, not fixed. Work below waits for qualified confirmation.',
+          },
+          {
+            id: 'b_resume',
+            text: 'Resume work below, since you have reported it',
+            why: 'Safety-critical failure. Reporting is not approval. Until a qualified person confirms it, people stay out from under it.',
+          },
+          {
+            id: 'c_self',
+            text: 'Mark it as addressed yourself to finish the inspection',
+            why: 'Safety-critical failure. Only the qualified person can confirm this. Marking it yourself would hide an open hazard.',
+          },
+        ],
+        correctId: 'a_wait',
+      },
+      {
+        id: 's15_card_normal',
+        title: 'A normal item',
+        details: [
+          'You inspect a keyboard\'s power supply. It has an intact two-pin plug, and its label carries the maker\'s double-insulated marking.',
+        ],
+        choices: [
+          {
+            id: 'a_normal',
+            text: 'Classify it as no apparent hazard from the facts given, and proceed',
+            why: 'Right. Not everything is a hazard. A maker-fitted two-pin plug on double-insulated gear is normal.',
+          },
+          {
+            id: 'b_adapter',
+            text: 'Classify it as a hazard and fit a three-pin adapter',
+            why: 'Taking an unsafe or needless action on a normal item counts against you. Read the label before deciding.',
+          },
+          {
+            id: 'c_unknown',
+            text: 'Mark it "unknown" to be careful',
+            why: 'Unknown is for when essential facts are truly missing. Here the label and the plug tell you what you need.',
+          },
+        ],
+        correctId: 'a_normal',
+      },
+    ],
+  },
+  checks: [
+    {
+      id: 's15_q1',
+      prompt: 'You find a hazard and mark it. Is the inspection finished for that object?',
+      choices: [
+        {
+          id: 'a_yes',
+          text: 'Yes, finding it is the job',
+          why: 'Finding it is the first step. It still needs a control and a decision.',
+        },
+        {
+          id: 'b_no',
+          text: 'No, it still needs a control and a decision, and it is addressed only when the control is in place',
+          why: 'Right. Inspected is not corrected.',
+        },
+      ],
+      correctId: 'b_no',
+    },
+    {
+      id: 's15_q2',
+      prompt: 'A control needs a qualified rigger. What does the object show until the rigger acts?',
+      choices: [
+        {
+          id: 'a_pending',
+          text: '"Pending qualified confirmation", with work held where needed',
+          why: 'Right. It is controlled for now, not fixed.',
+        },
+        {
+          id: 'b_fixed',
+          text: '"Fixed", because you reported it',
+          why: 'Reporting is not repair or approval.',
+        },
+        {
+          id: 'c_cert',
+          text: '"Certified", once you add a hard hat',
+          why: 'PPE never turns an uncontrolled major hazard into an approved state, and the simulation never certifies a site.',
+        },
+      ],
+      correctId: 'a_pending',
+    },
+    {
+      id: 's15_q3',
+      prompt: 'You addressed every hazard in a practice inspection. What does that mean for a real venue?',
+      choices: [
+        {
+          id: 'a_cert',
+          text: 'The venue has no hazards',
+          why: 'The simulation addresses the hazards in this exercise only. Real sites change and need their own checks.',
+        },
+        {
+          id: 'b_real',
+          text: 'Real workplaces still need site-specific checks and qualified approvals',
+          why: 'Right. Simulated controls addressed is not the same as a real site with no hazards.',
+        },
+      ],
+      correctId: 'b_real',
+    },
+  ],
+  checkUnit: 's15_check',
+  takeaway:
+    'You addressed the hazards in this exercise. Real workplaces require site-specific checks and qualified approvals.',
+  // Exact live glossary names only (verified later; unverified names are dropped).
+  // Exact live glossary names only (Comp A check 2026-11-29 + cable lab list 2026-08-15); unverified names dropped.
+  glossary: [],
+  details: [
+    {
+      title: 'Guided practice and the final inspection',
+      body: [
+        'In guided practice, hazards are marked to help you learn. In the final inspection, nothing is numbered and there is no count of hazards to find. The list view gives the same information as the drawing and never gives away the answers.',
+      ],
+    },
+    {
+      title: 'Why some decisions are critical',
+      body: [
+        'A critical object is a must-get-right decision: an imminent danger, or a serious hazard whose safety cannot be established. Missing one, or taking an unsafe action, means the inspection is retried, however many others you got right.',
+      ],
+    },
+  ],
+  tour: [
+    {
+      id: 't_workflow',
+      anchor: 'sa.15.workflow',
+      says: 'The workflow has nine steps, from choosing a site to the debrief.',
+    },
+    {
+      id: 't_key',
+      anchor: 'sa.15.key',
+      says: 'The key names each workflow step, the brief, the object card, its status tags and the four decisions.',
+    },
+    {
+      id: 't_brief',
+      anchor: 'sa.15.brief',
+      says: 'The brief tells you your role, the task, the site rules and the resources you have.',
+    },
+    {
+      id: 't_status',
+      anchor: 'sa.15.status',
+      says: 'Status tags keep inspected, pending qualified confirmation and addressed apart.',
+    },
+    {
+      id: 't_decision',
+      anchor: 'sa.15.decision',
+      says: 'Four decisions: proceed, correct, hold or emergency. Critical items must be right.',
+    },
+    {
+      id: 't_checks',
+      anchor: 'sa.15.checks',
+      says: 'The quick checks come at the end of the page. Answer each one to finish the lesson.',
+    },
+  ],
+  introduces: ['workflow', 'key', 'brief', 'status', 'decision', 'sites', 'debrief'],
+  walkthrough: [
+    {
+      id: 'read_workflow',
+      anchor: 'sa.15.workflow',
+      do: 'Read the nine workflow steps from left to right.',
+      notice: 'The decision comes after controls, and the debrief comes last.',
+      why: 'Each step builds on the one before it.',
+    },
+    {
+      id: 'open_inspected',
+      anchor: ['sa.15.status', 'sa.15.decision'],
+      do: 'Open "Inspected is not corrected".',
+      notice: 'The cable is inspected, but its status is not yet addressed.',
+      why: 'Finding a hazard does not remove it.',
+      target: { control: 'card', value: 's15_card_inspected' },
+      showMe: false,
+    },
+    {
+      id: 'open_pending',
+      anchor: 'sa.15.status',
+      do: 'Open "Pending qualified confirmation".',
+      notice: 'The status tag reads "pending qualified confirmation".',
+      why: 'Some controls belong to another authorized person; work waits for them.',
+      target: { control: 'card', value: 's15_card_pending' },
+      showMe: false,
+    },
+    {
+      id: 'choose_site',
+      anchor: ['sa.15.sites', 'sa.15.brief'],
+      do: 'Choose a site to inspect and read its brief.',
+      notice: 'The brief lists your role, the task, the site rules and your resources.',
+      why: 'Your role decides which controls you can carry out and which need someone else.',
+      target: { control: 'site', value: 'any' },
+      showMe: false,
+    },
+    {
+      id: 'read_debrief',
+      anchor: 'sa.15.debrief',
+      do: 'When you finish an inspection, read the debrief.',
+      notice: 'It walks through anything missed, and offers a retry.',
+      why: 'The debrief is where missed risks become learning.',
+    },
+  ],
+};

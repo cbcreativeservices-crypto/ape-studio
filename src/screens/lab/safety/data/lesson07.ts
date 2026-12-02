@@ -1,0 +1,323 @@
+/**
+ * Pro Audio Safety Lab — Lesson 7, "Stability, falling equipment and crushing
+ * hazards" (spec §6 Lesson 7). Pure data, zero React.
+ *
+ * Simulator: the static stability model — an ideal rigid body, vertical
+ * gravity only, on a level surface, drawn as a 2D cross-section. Boundary
+ * half-width b (m) and combined center-of-mass projection offset x (m):
+ * |x| < b inside (in this idealized plane), |x| = b threshold, |x| > b outside
+ * (loss of static stability about the edge). The spec's examples: b = 0.4 m
+ * with x = 0.1 m inside, x = 0.4 m threshold, x = 0.5 m outside. There is NO
+ * positive "safe" state; the tilt formula is omitted (optional in the spec).
+ * Conceptual only, NOT an equipment calculator: no stand limits, ballast or
+ * wind resistance. Qualitative CONDITIONS (unknown rating, poor footing, wind,
+ * impact, height change) force HOLD regardless of the ideal result. The
+ * inspection SCENES (approved pairing on firm level ground; case-stacked
+ * speaker; obstructed stand leg; unbraked rack; public beside an unstable
+ * speaker) end with the RESPONSE key: restrict the area and get a correction.
+ * Catching falling gear is never modeled as success.
+ */
+import type { SafetyLessonDef } from '../labTypes';
+
+export const SAFETY_LESSON_07: SafetyLessonDef = {
+  id: 's07_stability',
+  num: 7,
+  title: 'Stability, falling equipment and crushing hazards',
+  purpose:
+    'Speakers, stands, racks and stacked cases can tip or fall on people. Something that is standing upright right now is not necessarily stable or approved.',
+  points: [
+    'A free-standing object stays upright only while its combined center of mass stays over its support footprint, the area inside its feet or base. Height, extra weight up high, sideways pushes, bumps, wind and soft or sloping ground all move that balance toward the edge.',
+    'Use stands, mounts and hardware the maker rates for the load and the configuration, on approved, firm, level surfaces. A number on a box does not turn an unknown combination into an approved one.',
+    'Lock caster brakes on racks and carts that are meant to stay put, and secure stored equipment so it cannot roll or slide. Watch for pinch points where heavy items meet.',
+    'Secondary retention, such as a safety cable, is used where the maker or a qualified design specifies it. It never replaces the primary attachment.',
+    'Never try to catch falling heavy equipment. Clear people away, keep them out, and notify the responsible staff. Do not approach an unstable load to adjust it if that puts you in its path.',
+  ],
+  figure: {
+    caption:
+      'A simplified side view (2D cross-section) of an idealized rigid object on a level surface. The support base is drawn as a bar of half-width b on each side of its center; a dot marks the combined center of mass and a vertical line drops from it to the ground at offset x. Axes: horizontal distance in meters; the vertical line is gravity only.',
+    key: [
+      'Support base edges (± b, meters)',
+      'Combined center of mass (dot)',
+      'Vertical projection line (gravity only)',
+      'Projection offset x (meters from the base center)',
+      'INSIDE / THRESHOLD / OUTSIDE label',
+      'Condition tags: UNKNOWN RATING, POOR FOOTING, WIND, IMPACT, HEIGHT CHANGE',
+      'HOLD banner',
+      'Restricted area boundary',
+      'Model banner: idealized and conceptual, not an equipment calculator',
+    ],
+  },
+  interaction: {
+    kind: 'simulator',
+    unit: 's07_task',
+    intro:
+      'An idealized model: a rigid object on a level surface with gravity acting straight down. Move the center-of-mass projection and the base half-width and watch where it falls. It is a picture of the idea only. It never predicts a real stand’s limit, ballast or wind resistance, and inside never means approved. Then look at five inspection scenes and choose a response.',
+    controls: [
+      { id: 'half_width', label: 'BASE HALF-WIDTH b', range: '0.1–0.8 m', note: 'Half the width of the support base in this cross-section.' },
+      { id: 'offset', label: 'OFFSET x', range: '0–0.8 m', note: 'How far the center-of-mass projection sits from the base center.' },
+      {
+        id: 'condition',
+        label: 'CONDITION',
+        note: 'Tap key: NONE / UNKNOWN RATING / POOR FOOTING / WIND / IMPACT / HEIGHT CHANGE. Any of these forces HOLD whatever the ideal result.',
+      },
+      {
+        id: 'scene',
+        label: 'SCENE',
+        note: 'Tap key: MODEL / APPROVED PAIRING / STACKED ON CASE / LEG BLOCKED / UNBRAKED RACK / PUBLIC NEARBY.',
+      },
+      {
+        id: 'response',
+        label: 'RESPONSE',
+        note: 'Tap key: RESTRICT AREA AND GET CORRECTION / ADJUST IT YOURSELF / KEEP GOING. Always the learner’s own choice.',
+      },
+    ],
+    states: [
+      {
+        id: 'inside',
+        label: 'b = 0.4 m, x = 0.1 m',
+        caption:
+          'The projection is 0.1 m from center with 0.4 m to the edge: INSIDE the base in this idealized plane. That describes the model only, not an approved or stable installation.',
+      },
+      {
+        id: 'threshold',
+        label: 'b = 0.4 m, x = 0.4 m',
+        caption: 'The projection sits exactly on the edge: THRESHOLD. Any further shift tips it in this model.',
+        alert: 'At the edge of the base. Hold and keep people clear.',
+      },
+      {
+        id: 'outside',
+        label: 'b = 0.4 m, x = 0.5 m',
+        caption: 'The projection is 0.1 m beyond the edge: OUTSIDE. In this model the object rotates about the edge and falls.',
+        alert: 'Outside the base: loss of static stability. Clear people away; never try to catch it.',
+      },
+      {
+        id: 'cond_unknown_rating',
+        label: 'Unknown rating',
+        caption: 'Even with the projection inside, no one knows whether the stand and mount are rated for this load. The ideal result does not decide.',
+        alert: 'HOLD. An unknown rating needs the maker’s information or a qualified check before use.',
+      },
+      {
+        id: 'cond_footing',
+        label: 'Poor footing',
+        caption: 'The model assumes a firm, level surface. Soft ground, a slope or an uneven floor changes the real base in ways the model cannot show.',
+        alert: 'HOLD until the surface is approved for the load.',
+      },
+      {
+        id: 'cond_wind',
+        label: 'Wind or sideways push',
+        caption: 'The model has gravity only. Wind, a bumped stand or a pulled cable push sideways and can tip an object the model shows inside.',
+        alert: 'HOLD and follow the site plan and the maker’s limits.',
+      },
+      {
+        id: 'cond_height',
+        label: 'Raised higher or struck',
+        caption: 'Raising the load or an impact changes the real forces. A stand that held at one height is not proven at another.',
+        alert: 'HOLD until the change is checked against the maker’s instructions.',
+      },
+      {
+        id: 'scene_approved',
+        label: 'Approved stand and speaker',
+        caption:
+          'A stand and speaker pairing the maker approves, on a firm level floor, legs fully open and clear. No hazard cue in the supplied facts; simulated controls addressed. A real site still needs its own checks.',
+      },
+      {
+        id: 'scene_stacked',
+        label: 'Speaker stacked on a road case',
+        caption: 'A speaker balanced on top of a road case that was never meant as a stand. No rating covers this combination.',
+        alert: 'HOLD. Restrict the area and get it set up on approved support.',
+      },
+      {
+        id: 'scene_leg_blocked',
+        label: 'Stand leg blocked',
+        caption: 'One stand leg cannot open fully because a case is in the way, so the real base is narrower than designed.',
+        alert: 'HOLD. Restrict the area and have the stand set up correctly.',
+      },
+      {
+        id: 'scene_rack_unbraked',
+        label: 'Rack left unbraked',
+        caption: 'A heavy rack on casters, parked on a slight slope with no brakes on.',
+        alert: 'HOLD. Keep people out of its path and have the responsible crew secure it.',
+      },
+      {
+        id: 'scene_public',
+        label: 'Public beside an unstable speaker',
+        caption: 'Audience members are standing next to a speaker on a stand that is leaning.',
+        alert: 'HOLD. Move people back, keep the area restricted and notify the responsible staff.',
+      },
+      {
+        id: 'response_restrict',
+        label: 'Restrict and get a correction',
+        caption: 'The area is restricted and the responsible person is notified. The status reads PENDING QUALIFIED CORRECTION until it is fixed and verified.',
+      },
+      {
+        id: 'response_unsafe',
+        label: 'Adjust it yourself or keep going',
+        caption: 'Approaching a leaning load to straighten it, or carrying on, puts people in its path.',
+        alert: 'Stop. Never approach an unstable load or try to catch it. Restrict the area and notify.',
+      },
+    ],
+  },
+  checks: [
+    {
+      id: 's07_q1',
+      prompt: 'In the idealized model, the center-of-mass projection is 0.5 m from center and the base half-width is 0.4 m. What does that show?',
+      choices: [
+        {
+          id: 'a_outside',
+          text: 'The projection is outside the base: the object tips about the edge.',
+          why: 'Right. Beyond the edge of the support, the model shows a loss of static stability.',
+        },
+        {
+          id: 'b_fine',
+          text: 'It is fine: 0.5 and 0.4 are close.',
+          why: 'Close is not inside. Any offset beyond the edge tips the object in this model.',
+        },
+        {
+          id: 'c_approved',
+          text: 'It is approved as long as it is not moving yet.',
+          why: 'Standing still for now is not stability, and the model never approves anything.',
+        },
+      ],
+      correctId: 'a_outside',
+    },
+    {
+      id: 's07_q2',
+      prompt: 'A speaker on a stand starts to lean near the audience. What do you do?',
+      choices: [
+        {
+          id: 'a_catch',
+          text: 'Run over and hold it up.',
+          why: 'Never try to catch or hold falling heavy equipment. You end up in its path.',
+        },
+        {
+          id: 'b_hold_restrict',
+          text: 'Move people back, keep the area restricted, and notify the responsible staff for a correction.',
+          why: 'Right. Clear people and hold the area; the correction comes from the right person once people are clear.',
+        },
+        {
+          id: 'c_watch',
+          text: 'Watch it and act if it gets worse.',
+          why: 'A leaning speaker beside people is already a hold. Act now.',
+        },
+      ],
+      correctId: 'b_hold_restrict',
+    },
+    {
+      id: 's07_q3',
+      prompt: 'A wall mount is offered for a heavy speaker. No one knows its rating or whether it suits the speaker. What happens?',
+      choices: [
+        {
+          id: 'a_try',
+          text: 'Try it and see if it holds.',
+          why: 'Testing an unknown mount with a heavy load overhead is how it fails onto someone.',
+        },
+        {
+          id: 'b_reject',
+          text: 'Do not use it until the maker’s rating and approval for this speaker are confirmed by a qualified person.',
+          why: 'Right. An unknown rated mount is rejected until it is confirmed. The ideal model never answers this question.',
+        },
+        {
+          id: 'c_safety_cable',
+          text: 'Use it with a safety cable added.',
+          why: 'Secondary retention never replaces a rated primary attachment.',
+        },
+      ],
+      correctId: 'b_reject',
+    },
+  ],
+  checkUnit: 's07_check',
+  takeaway: 'A load that stands upright is not necessarily a stable or approved installation.',
+  // Exact live glossary names only (Comp A check 2026-11-29 + cable lab list 2026-08-15); unverified names dropped.
+  glossary: [],
+  details: [
+    {
+      title: 'What the model leaves out',
+      body: [
+        'Real stability depends on the full 3D footprint, moving and dynamic loads, the equipment’s listing and the maker’s instructions, the surface and the conditions. The model shows one idea in one flat slice.',
+        'It is never used to choose a stand, work out ballast or predict wind resistance. Those come from the maker’s instructions and qualified people.',
+      ],
+    },
+    {
+      title: 'The rule in the model',
+      body: [
+        'With half-width b and offset x, both in meters: if |x| is less than b, the projection is inside; if |x| equals b, it is at the threshold; if |x| is greater than b, it is outside and the ideal body tips about that edge.',
+      ],
+    },
+  ],
+  tour: [
+    {
+      id: 't_model',
+      anchor: ['sa.07.model', 'sa.07.banner'],
+      says: 'A side view of an idealized object on level ground. The banner says it is a concept, not a calculator.',
+    },
+    {
+      id: 't_key',
+      anchor: 'sa.07.key',
+      says: 'The key names the base edges, the center of mass, the projection line, the offset and the condition tags.',
+    },
+    {
+      id: 't_sliders',
+      anchor: ['sa.07.half_width', 'sa.07.offset', 'sa.07.readout'],
+      says: 'BASE HALF-WIDTH and OFFSET move the base and the projection. The readout says INSIDE, THRESHOLD or OUTSIDE.',
+    },
+    {
+      id: 't_condition',
+      anchor: ['sa.07.condition', 'sa.07.hold'],
+      says: 'CONDITION adds real-world factors. Any of them raises HOLD, whatever the ideal model shows.',
+    },
+    {
+      id: 't_scenes',
+      anchor: ['sa.07.scene', 'sa.07.response'],
+      says: 'SCENE shows five inspection scenes. RESPONSE is your choice of what happens next.',
+    },
+    {
+      id: 't_checks',
+      anchor: 'sa.07.checks',
+      says: 'The quick checks come at the end of the page. Answer each one to finish the lesson.',
+    },
+  ],
+  introduces: ['model', 'banner', 'key', 'half_width', 'offset', 'readout', 'condition', 'hold', 'scene', 'response'],
+  walkthrough: [
+    {
+      id: 'set_inside',
+      anchor: ['sa.07.offset', 'sa.07.readout'],
+      do: 'With the base half-width at 0.4 m, set OFFSET to 0.1 m.',
+      notice: 'The readout says INSIDE, and nothing more.',
+      why: 'Inside the ideal base is not a verdict on a real installation.',
+      target: { control: 'state', value: 'inside' },
+    },
+    {
+      id: 'set_threshold',
+      anchor: ['sa.07.offset', 'sa.07.readout'],
+      do: 'Move OFFSET to 0.4 m.',
+      notice: 'The projection sits on the edge: THRESHOLD.',
+      why: 'At the edge, any extra push tips it.',
+      target: { control: 'state', value: 'threshold' },
+    },
+    {
+      id: 'set_outside',
+      anchor: ['sa.07.offset', 'sa.07.readout'],
+      do: 'Move OFFSET to 0.5 m.',
+      notice: 'The readout says OUTSIDE and the model tips about the edge.',
+      why: 'Beyond the edge, the ideal body loses static stability.',
+      target: { control: 'state', value: 'outside' },
+    },
+    {
+      id: 'add_unknown_rating',
+      anchor: ['sa.07.condition', 'sa.07.hold'],
+      do: 'Set OFFSET back to 0.1 m and CONDITION to UNKNOWN RATING.',
+      notice: 'HOLD appears even though the projection is inside.',
+      why: 'An unknown rating overrides any ideal result.',
+      target: { control: 'state', value: 'cond_unknown_rating' },
+    },
+    {
+      id: 'respond_public',
+      anchor: ['sa.07.scene', 'sa.07.response'],
+      do: 'Open the PUBLIC NEARBY scene and choose a RESPONSE.',
+      notice: 'Restricting the area shows PENDING QUALIFIED CORRECTION.',
+      why: 'Clear people first; the correction comes from the right person.',
+      target: { control: 'response', value: 'restrict' },
+      showMe: false,
+    },
+  ],
+};

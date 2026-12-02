@@ -1,0 +1,116 @@
+{
+ "lesson1": [
+  "Hazard",
+  "Risk Assessment",
+  "Near Miss",
+  "Hierarchy of Controls",
+  "Personal Protective Equipment",
+  "Residual Risk"
+ ],
+ "lesson2": [
+  "Noise-Induced Hearing Loss",
+  "Threshold Shift",
+  "Tinnitus",
+  "Hyperacusis",
+  "A-Weighting",
+  "Leq",
+  "Noise Dose",
+  "Hearing Protection"
+ ],
+ "lesson3": [
+  "In-Ear Monitor",
+  "Limiter",
+  "Cue Mix",
+  "Headphone Amplifier",
+  "Acoustic Feedback",
+  "dBFS",
+  "Sound Pressure Level"
+ ],
+ "lesson4": [
+  "Personal Protective Equipment",
+  "Hearing Protection",
+  "Earplugs",
+  "Earmuffs",
+  "Hard Hat",
+  "Flush Cutter"
+ ],
+ "lesson5": [
+  "Road Case",
+  "Center of Gravity",
+  "Hand Truck",
+  "Dolly",
+  "Caster",
+  "Team Lift"
+ ],
+ "lesson6": [
+  "Cable Protector",
+  "Egress",
+  "Gaffer Tape",
+  "Trip Hazard",
+  "Cable Management"
+ ],
+ "lesson7": [
+  "Center of Gravity",
+  "Speaker Stand",
+  "Caster",
+  "Safety Cable",
+  "Working Load Limit"
+ ],
+ "lesson8": [
+  "Loading Dock",
+  "Forklift",
+  "Dock Plate",
+  "Road Case",
+  "Caster",
+  "Load-Out",
+  "Ratchet Strap"
+ ],
+ "lesson9": [
+  "Rigging",
+  "Line Array",
+  "Truss",
+  "Working Load Limit",
+  "Fall Protection",
+  "Exclusion Zone"
+ ],
+ "lesson10": [
+  "Lockout/Tagout",
+  "Double Insulation"
+ ],
+ "lesson11": [
+  "Ergonomics",
+  "Ear Fatigue",
+  "Listening Fatigue",
+  "Repetitive Strain Injury"
+ ],
+ "lesson12": [
+  "Lightning",
+  "Heat Stroke",
+  "Heat Exhaustion",
+  "Wind Load",
+  "Haze"
+ ],
+ "lesson13": [
+  "Near Miss",
+  "Closed-Loop Communication",
+  "Production Meeting",
+  "Stage Manager",
+  "In-Ear Monitor"
+ ],
+ "lesson14": [
+  "AED",
+  "CPR",
+  "Emergency Action Plan",
+  "Assembly Area",
+  "Evacuation",
+  "Crowd Management"
+ ],
+ "lesson15": [
+  "Hazard",
+  "Risk Assessment",
+  "Hierarchy of Controls",
+  "Residual Risk",
+  "Near Miss",
+  "PPE"
+ ]
+}

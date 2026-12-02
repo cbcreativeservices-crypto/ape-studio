@@ -1,0 +1,420 @@
+/**
+ * Pro Audio Safety Lab — Lesson 6, "Slips, trips, falls and safe access"
+ * (spec §6 Lesson 6). Pure data, zero React.
+ *
+ * Cards: "Clear the path" on a fictional top-down stage and public corridor —
+ * the spec's blocked exit, cable across the aisle, wet patch, unlit step and
+ * case by the access route, plus an open floor panel, a reroute that would
+ * newly cross the exit (the engine's route-conflict rule, as a card), taping
+ * that makes things worse, and keeping exits clear during the show, not only
+ * before doors. Choices are list buttons, never drag-only. A cable ramp is
+ * never permission to block an exit or accessible route, and no ramp is
+ * judged compliant from its look.
+ */
+import type { SafetyLessonDef } from '../labTypes';
+
+export const SAFETY_LESSON_06: SafetyLessonDef = {
+  id: 's06_slips_trips',
+  num: 6,
+  title: 'Slips, trips, falls and clear access',
+  purpose:
+    'Slips, trips and falls are a major cause of injury at work in general. Good cable management and clear routes are safety work, not tidiness.',
+  points: [
+    'Look for loose cables, poor lighting, wet floors, loose rugs, steps and stage edges, open floor panels, blocked walkways, dark backstage areas and badly placed cable ramps.',
+    'Route cables away from where people walk whenever you can. Use a suitable cable protector only where it is permitted, and never let it block an exit or an accessible route.',
+    'Exits and accessible routes stay clear the whole time people are present, not only before doors open. A cable reroute must not create a new obstruction somewhere else.',
+    'Isolate a spill, a damaged floor or an open panel at once, and tell the responsible staff. Do not tape cables down in a way that makes a new hazard or damages the cable; use methods the floor and venue approve.',
+    'Never assume a ramp meets accessibility rules because of how it looks. Every person needs a clear, stable and visible path, including people using wheelchairs, walkers or canes.',
+  ],
+  figure: {
+    caption:
+      'A top-down drawing of a fictional stage and public corridor, shown before and after. Before: a cable crosses the aisle, cases block an exit, a wet patch sits by the bar, a step is unlit, a case narrows the accessible route and a floor panel is open. After: each is resolved, with the exit and accessible route drawn as continuous clear paths.',
+    key: [
+      'Exit door and required clear path',
+      'Accessible route (step-free)',
+      'Cable run (current route)',
+      'Proposed cable reroute',
+      'Cable protector (permitted location only)',
+      'Wet patch with barrier',
+      'Step edge and its lighting',
+      'Open floor panel with barrier',
+      'BEFORE / AFTER view labels',
+    ],
+  },
+  interaction: {
+    kind: 'cards',
+    unit: 's06_task',
+    intro:
+      'A fictional venue an hour before doors, then during the show. For each problem, choose route changes, approved protection, cleanup or isolation, lighting or storage. After each choice, check that the fix has not blocked an exit or the accessible route somewhere else.',
+    cards: [
+      {
+        id: 's06_card_exit',
+        title: 'Cases stacked in front of an exit',
+        details: [
+          'Empty road cases have been stacked against the side exit door to make room backstage.',
+          'The exit is one of the required exits for the audience.',
+        ],
+        choices: [
+          {
+            id: 'a_sign',
+            text: 'Put an “Exit blocked, use main doors” sign on them.',
+            why: 'Never. A required exit must be usable, not signed around. In an emergency people head for the nearest exit.',
+            dangerous: true,
+          },
+          {
+            id: 'b_clear',
+            text: 'Move the cases to proper storage now, before anyone is allowed in, and tell the stage manager.',
+            why: 'Right. A blocked required exit is cleared immediately and kept clear.',
+          },
+          {
+            id: 'c_half',
+            text: 'Move half of them so a person can squeeze through.',
+            why: 'A narrowed exit slows everyone and may stop a wheelchair user completely. Clear it fully.',
+          },
+        ],
+        correctId: 'b_clear',
+        critical: true,
+      },
+      {
+        id: 's06_card_aisle',
+        title: 'Cable across the audience aisle',
+        details: [
+          'A speaker cable crosses the main aisle. A longer route runs along the wall under the stage lip.',
+          'The wall route does not cross any door.',
+        ],
+        choices: [
+          {
+            id: 'a_reroute_wall',
+            text: 'Reroute it along the wall under the stage lip, out of the aisle.',
+            why: 'Right. Removing the cable from the walking route beats covering it or warning about it.',
+          },
+          {
+            id: 'b_sign',
+            text: 'Leave it and put a “Trip hazard” sign at each end.',
+            why: 'Signs alone are weak. A rerouting option exists, so use it.',
+          },
+          {
+            id: 'c_tape',
+            text: 'Tape it down with a few strips of whatever tape is handy.',
+            why: 'Loose strips of the wrong tape can peel, leave a raised edge or damage the floor and cable. Reroute it instead.',
+          },
+        ],
+        correctId: 'a_reroute_wall',
+      },
+      {
+        id: 's06_card_reroute_exit',
+        title: 'A reroute that crosses the exit',
+        details: [
+          'Another option for the same cable runs it through the side exit doorway and back in.',
+          'It would clear the aisle completely.',
+        ],
+        choices: [
+          {
+            id: 'a_accept',
+            text: 'Accept it: the aisle is clear now.',
+            why: 'Fixing one route by obstructing an exit trades a trip hazard for a blocked escape path.',
+          },
+          {
+            id: 'b_reject',
+            text: 'Reject it: a reroute cannot newly obstruct an exit. Use the wall route instead.',
+            why: 'Right. After every change, recheck the exits and the accessible route.',
+          },
+          {
+            id: 'c_ramp_door',
+            text: 'Accept it with a cable ramp across the doorway.',
+            why: 'A cable ramp is never permission to obstruct an exit. It can trip people and catch wheels in a hurry.',
+          },
+        ],
+        correctId: 'b_reject',
+      },
+      {
+        id: 's06_card_wet',
+        title: 'Wet patch by the bar',
+        details: ['A drink has spilled across the corridor floor near the bar. People are starting to walk through it.'],
+        choices: [
+          {
+            id: 'a_ignore',
+            text: 'Leave it; it will dry.',
+            why: 'People will slip on it before it dries. Isolate it now.',
+          },
+          {
+            id: 'b_isolate',
+            text: 'Keep people away from it with a barrier or by standing by it, and tell venue staff so it is cleaned up properly.',
+            why: 'Right. Isolate the spill, notify the responsible staff, and keep the area closed until it is cleaned and dry.',
+          },
+          {
+            id: 'c_towel',
+            text: 'Throw a stage towel over it.',
+            why: 'A towel on a wet floor can slide and hides the hazard. Isolate and get it cleaned.',
+          },
+        ],
+        correctId: 'b_isolate',
+      },
+      {
+        id: 's06_card_step',
+        title: 'Unlit step backstage',
+        details: ['A single step down to the wings is in darkness once the house lights go out.'],
+        choices: [
+          {
+            id: 'a_phone',
+            text: 'Tell people to use their phone lights.',
+            why: 'People carrying gear cannot hold a phone, and a phone light is easily forgotten.',
+          },
+          {
+            id: 'b_light_mark',
+            text: 'Ask for approved low-level lighting on the step and a clearly visible edge marking, and mention it at the crew briefing.',
+            why: 'Right. Light and mark the edge (engineering), and tell people about it (administrative).',
+          },
+          {
+            id: 'c_remember',
+            text: 'Everyone has been told; they will remember.',
+            why: 'In the dark, under pressure, people forget. A lit, marked edge does not rely on memory.',
+          },
+        ],
+        correctId: 'b_light_mark',
+      },
+      {
+        id: 's06_card_access',
+        title: 'Case narrowing the accessible route',
+        details: [
+          'A tall case has been parked on the step-free route from the entrance to the seating area.',
+          'Most people can step around it; a wheelchair user cannot.',
+        ],
+        choices: [
+          {
+            id: 'a_most',
+            text: 'Leave it; most people can get past.',
+            why: 'An accessible route is for everyone. If one person cannot pass, the route is blocked.',
+          },
+          {
+            id: 'b_store',
+            text: 'Move it to storage off the route so the full width is clear.',
+            why: 'Right. Storage off the route restores the full, step-free path.',
+          },
+          {
+            id: 'c_on_request',
+            text: 'Move it if someone asks.',
+            why: 'People should not have to ask to use an accessible route. Clear it before they arrive.',
+          },
+        ],
+        correctId: 'b_store',
+      },
+      {
+        id: 's06_card_panel',
+        title: 'Open floor panel',
+        details: [
+          'A floor access panel near the stage is open while a technician fetches a part. People are walking nearby.',
+        ],
+        choices: [
+          {
+            id: 'a_step_over',
+            text: 'Keep working; people can see it.',
+            why: 'An open floor panel is a fall hazard. People walking with gear may not see it in time.',
+            dangerous: true,
+          },
+          {
+            id: 'b_stop_traffic',
+            text: 'Stop foot traffic near it, stand by it or barrier it, and tell the responsible technician or venue staff.',
+            why: 'Right. Stop people approaching, guard it, and notify. It stays guarded until it is closed by the person responsible.',
+          },
+          {
+            id: 'c_cover',
+            text: 'Lay a piece of cardboard over the hole.',
+            why: 'A cover that cannot take weight turns a visible hole into a hidden one.',
+            dangerous: true,
+          },
+        ],
+        correctId: 'b_stop_traffic',
+        critical: true,
+      },
+      {
+        id: 's06_card_during',
+        title: 'During the show',
+        details: ['Halfway through the show, a crew member stacks spare mic stands against the main exit door “just for now”.'],
+        choices: [
+          {
+            id: 'a_after',
+            text: 'Fine for now; clear them before the audience leaves.',
+            why: 'Exits stay clear the whole time people are present. An emergency does not wait for the end of the show.',
+          },
+          {
+            id: 'b_clear_now',
+            text: 'Clear them now, and remind the crew that exits stay clear throughout.',
+            why: 'Right. Keep exits clear during the whole event, not only before doors open.',
+          },
+          {
+            id: 'c_tell_usher',
+            text: 'Ask an usher to stand by the stands.',
+            why: 'Someone guarding an obstruction does not make the exit usable. Clear it.',
+          },
+        ],
+        correctId: 'b_clear_now',
+      },
+    ],
+  },
+  checks: [
+    {
+      id: 's06_q1',
+      prompt: 'A cable crosses a walkway and can be rerouted along a wall. Which is the better control?',
+      choices: [
+        {
+          id: 'a_sign',
+          text: 'A warning sign at each end.',
+          why: 'A sign is the weakest option here when the hazard can be removed from the path.',
+        },
+        {
+          id: 'b_reroute',
+          text: 'Reroute it along the wall, out of the walkway.',
+          why: 'Right. Removing the hazard from where people walk beats warning about it.',
+        },
+        {
+          id: 'c_yellow',
+          text: 'Use a bright yellow cable so people see it.',
+          why: 'A brighter trip hazard is still a trip hazard.',
+        },
+      ],
+      correctId: 'b_reroute',
+    },
+    {
+      id: 's06_q2',
+      prompt: 'Which of these is an exit obstruction?',
+      choices: [
+        {
+          id: 'a_cases_door',
+          text: 'Road cases stacked in front of a required exit door.',
+          why: 'Right. It has to be cleared immediately, not signed around.',
+        },
+        {
+          id: 'b_exit_sign',
+          text: 'A lit exit sign above the door.',
+          why: 'That helps people find the exit. It is not an obstruction.',
+        },
+        {
+          id: 'c_cable_wall',
+          text: 'A cable run along the far wall, away from any door.',
+          why: 'Routed along a wall away from doors, it obstructs nothing.',
+        },
+      ],
+      correctId: 'a_cases_door',
+    },
+    {
+      id: 's06_q3',
+      prompt: 'A floor panel is open near a busy walkway. What comes first?',
+      choices: [
+        {
+          id: 'a_stop',
+          text: 'Stop foot traffic near it and guard it, then notify the responsible person.',
+          why: 'Right. Protect people first, then get it closed by whoever is responsible.',
+        },
+        {
+          id: 'b_report_later',
+          text: 'Note it for the end-of-day report.',
+          why: 'Reporting matters, but someone could fall in before then. Stop traffic first.',
+        },
+        {
+          id: 'c_close_yourself',
+          text: 'Slam it shut, even though the technician is working below.',
+          why: 'Closing it on someone working there is a new hazard. Guard it and talk to the technician.',
+        },
+      ],
+      correctId: 'a_stop',
+    },
+  ],
+  checkUnit: 's06_check',
+  takeaway: 'Every person needs a clear, stable and visible path, including people with mobility needs.',
+  // Exact live glossary names only (Comp A check 2026-11-29 + cable lab list 2026-08-15); unverified names dropped.
+  glossary: ['Cable Ramp'],
+  details: [
+    {
+      title: 'Cable protectors and ramps',
+      body: [
+        'A cable protector or ramp is an engineering control for a crossing that cannot be avoided. It must suit the floor and the traffic, be permitted by the venue, sit flat, and never be placed across an exit or in a way that blocks an accessible route.',
+        'Whether a ramp meets accessibility rules depends on its slope, edges and width under local rules, which this lab does not judge. Its appearance is not evidence either way.',
+      ],
+    },
+    {
+      title: 'Taping cables',
+      body: [
+        'Some venues approve specific tapes for specific floors. Short, uneven strips of the wrong tape can lift, leave sticky residue that people slip on, or damage the cable jacket. Follow the venue’s approved method, and prefer rerouting.',
+      ],
+    },
+  ],
+  tour: [
+    {
+      id: 't_plan',
+      anchor: 'sa.06.plan',
+      says: 'A top-down stage and public corridor. The exit and step-free route are drawn as continuous paths.',
+    },
+    {
+      id: 't_key',
+      anchor: 'sa.06.key',
+      says: 'The key names the exit path, the accessible route, cable runs, protectors, barriers and lighting.',
+    },
+    {
+      id: 't_cards',
+      anchor: ['sa.06.cards', 'sa.06.choices'],
+      says: 'Each card is one problem on the plan. Choose the fix from the list; nothing here needs dragging.',
+    },
+    {
+      id: 't_conflicts',
+      anchor: 'sa.06.conflicts',
+      says: 'After each fix, the route check flags any exit or accessible route the change would block.',
+    },
+    {
+      id: 't_views',
+      anchor: ['sa.06.before_after', 'sa.06.alert'],
+      says: 'BEFORE and AFTER show the venue as found and as corrected. A safety decision is flagged in words.',
+    },
+    {
+      id: 't_checks',
+      anchor: 'sa.06.checks',
+      says: 'The quick checks come at the end of the page. Answer each one to finish the lesson.',
+    },
+  ],
+  introduces: ['plan', 'key', 'cards', 'choices', 'conflicts', 'before_after', 'alert'],
+  walkthrough: [
+    {
+      id: 'clear_exit',
+      anchor: ['sa.06.card_exit', 'sa.06.alert'],
+      do: 'Decide what happens to the cases in front of the exit.',
+      notice: 'This card is marked as a safety decision.',
+      why: 'A required exit is cleared, never signed around.',
+      target: { control: 's06_card_exit', value: 'b_clear' },
+      showMe: false,
+    },
+    {
+      id: 'reroute_aisle',
+      anchor: ['sa.06.card_aisle', 'sa.06.plan'],
+      do: 'Choose the fix for the cable across the aisle.',
+      notice: 'The wall route takes the cable out of the walkway without crossing a door.',
+      why: 'Removing the hazard from the path beats signs and tape.',
+      target: { control: 's06_card_aisle', value: 'a_reroute_wall' },
+      showMe: false,
+    },
+    {
+      id: 'reject_exit_route',
+      anchor: ['sa.06.card_reroute_exit', 'sa.06.conflicts'],
+      do: 'Judge the reroute that runs through the exit doorway.',
+      notice: 'The route check flags the exit.',
+      why: 'A fix must not create a new obstruction somewhere else.',
+      target: { control: 's06_card_reroute_exit', value: 'b_reject' },
+      showMe: false,
+    },
+    {
+      id: 'guard_panel',
+      anchor: ['sa.06.card_panel', 'sa.06.alert'],
+      do: 'Respond to the open floor panel.',
+      notice: 'People are walking nearby.',
+      why: 'Stop foot traffic and guard it before anything else.',
+      target: { control: 's06_card_panel', value: 'b_stop_traffic' },
+      showMe: false,
+    },
+    {
+      id: 'compare_views',
+      anchor: 'sa.06.before_after',
+      do: 'Switch between BEFORE and AFTER.',
+      notice: 'In AFTER, the exit and the accessible route are continuous and clear.',
+      why: 'The goal is a clear path for every person, all the time people are present.',
+    },
+  ],
+};

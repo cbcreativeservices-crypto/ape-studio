@@ -27,6 +27,7 @@ import { WalkAnchor } from '../../../../../features/lab/walkthrough/WalkAnchor';
 import { L03_EQUIPMENT, VERDICT_LABEL, type CircuitResult } from '../../engine/evaluateDistribution';
 import { stageSplit, type Rect as KR } from '../keyStripA/geometry';
 import { KeyStripA } from '../keyStripA/scene';
+import { Jacket, JACKET, Led, Recess, RoundRecess, Screw, Shadow } from '../sharedB/finish';
 import { CARD_NAME, KEY_SYMBOLS, METER_FULL_A, fmtA, keyHere, pathParts, type CircuitId, type StripB, type Upstream } from './model';
 import { NEED_COMPACT_H, distLayout, meterShares, type DistLayout, type LaneBox, type Rect as R } from './geometry';
 
@@ -117,41 +118,64 @@ function LaneArt({ c, box, L, st }: { c: CircuitId; box: LaneBox; L: DistLayout;
   const unknown = st.upstream === 'unknown';
   const firstUnknownSlot = hasExisting ? 1 : 0;
   const stripPart = pathParts(c, st.stripB)[2];
+  const o = box.outlet;
+  const cordX = o.x + o.w / 2;
   return (
     <Group>
-      {/* the breaker: a panel breaker with its toggle */}
+      {/* the breaker: a molded panel breaker, its toggle in a slot, the
+          circuit's wire leaving its terminal */}
+      <Shadow x={b.x} y={b.y} w={b.w} h={b.h} r={1.5 * k} blur={1.6 * k} dx={0.8 * k} dy={1.2 * k} />
       <RoundedRect x={b.x} y={b.y} width={b.w} height={b.h} r={1.5 * k}>
-        <LinearGradient start={vec(b.x, b.y)} end={vec(b.x + b.w, b.y + b.h)} colors={['#4a4e56', '#1c1f24']} />
+        <LinearGradient start={vec(b.x, b.y)} end={vec(b.x + b.w, b.y + b.h)} colors={['#52565e', '#2c2f35', '#17191d']} />
       </RoundedRect>
-      <RoundedRect x={b.x + b.w * 0.28} y={b.y + b.h * 0.18} width={b.w * 0.44} height={b.h * 0.4} r={1 * k} color="#d7dae0" />
-      {/* the circuit's wiring */}
-      <Path path={mk(`M${box.busX0} ${b.y + b.h} L${box.busX0} ${box.busY} L${box.outlet.x + box.outlet.w / 2} ${box.busY}`)} style="stroke" strokeWidth={1.6 * k} color="#c9ccd2" />
+      <Line p1={vec(b.x + 0.8 * k, b.y + 0.6 * k)} p2={vec(b.x + b.w - 0.8 * k, b.y + 0.6 * k)} color="rgba(255,255,255,0.25)" strokeWidth={0.5 * k} />
+      <Recess x={b.x + b.w * 0.24} y={b.y + b.h * 0.14} w={b.w * 0.52} h={b.h * 0.5} r={0.8 * k} />
+      <RoundedRect x={b.x + b.w * 0.3} y={b.y + b.h * 0.16} width={b.w * 0.4} height={b.h * 0.3} r={0.8 * k}>
+        <LinearGradient start={vec(b.x + b.w * 0.3, 0)} end={vec(b.x + b.w * 0.7, 0)} colors={['#f2f3f5', '#b9bdc5', '#7d8189']} />
+      </RoundedRect>
+      <Line p1={vec(b.x + b.w * 0.25, b.y + b.h * 0.78)} p2={vec(b.x + b.w * 0.75, b.y + b.h * 0.78)} color="rgba(255,255,255,0.4)" strokeWidth={0.6 * k} />
+      <RoundedRect x={b.x} y={b.y} width={b.w} height={b.h} r={1.5 * k} style="stroke" strokeWidth={0.6 * k} color="#08090b" />
+      {/* the circuit's wiring: one insulated run along the lane */}
+      <Path path={mk(`M${box.busX0} ${b.y + b.h} L${box.busX0} ${box.busY} L${cordX} ${box.busY}`)} style="stroke" strokeWidth={2.2 * k} strokeJoin="round" color="#26282d" />
+      <Path path={mk(`M${box.busX0} ${b.y + b.h} L${box.busX0} ${box.busY} L${cordX} ${box.busY}`)} style="stroke" strokeWidth={1.4 * k} strokeJoin="round" color="#b9bdc5" />
+      <Path path={mk(`M${box.busX0 - 0.3 * k} ${b.y + b.h} L${box.busX0 - 0.3 * k} ${box.busY - 0.3 * k} L${cordX} ${box.busY - 0.3 * k}`)} style="stroke" strokeWidth={0.45 * k} strokeJoin="round" color="rgba(255,255,255,0.7)" />
       {/* drops to the existing-load column */}
-      {hasExisting || unknown ? <Line p1={vec(box.exDropX, box.busY)} p2={vec(box.exDropX, box.ex[0].y)} color="#c9ccd2" strokeWidth={1.2 * k} /> : null}
+      {hasExisting || unknown ? <Line p1={vec(box.exDropX, box.busY)} p2={vec(box.exDropX, box.ex[0].y)} color="#9a9ea6" strokeWidth={1.2 * k} /> : null}
       {hasExisting ? <ExistingCard r={box.ex[0]} k={k} /> : null}
       {unknown ? (
         <Group>
-          {firstUnknownSlot === 1 ? <Line p1={vec(box.exDropX, box.ex[0].y + box.ex[0].h)} p2={vec(box.exDropX, box.ex[1].y)} color="#c9ccd2" strokeWidth={1.2 * k} /> : null}
+          {firstUnknownSlot === 1 ? <Line p1={vec(box.exDropX, box.ex[0].y + box.ex[0].h)} p2={vec(box.exDropX, box.ex[1].y)} color="#9a9ea6" strokeWidth={1.2 * k} /> : null}
           <UnknownCard r={box.ex[firstUnknownSlot]} k={k} />
         </Group>
       ) : null}
-      {/* the outlet, the rated cord down to the strip */}
-      <RoundedRect x={box.outlet.x} y={box.outlet.y} width={box.outlet.w} height={box.outlet.h} r={1.2 * k} color="#e7e3da" />
-      <Line p1={vec(box.outlet.x + box.outlet.w * 0.35, box.outlet.y + box.outlet.h * 0.3)} p2={vec(box.outlet.x + box.outlet.w * 0.35, box.outlet.y + box.outlet.h * 0.7)} color="#3a3c42" strokeWidth={0.8 * k} />
-      <Line p1={vec(box.outlet.x + box.outlet.w * 0.65, box.outlet.y + box.outlet.h * 0.3)} p2={vec(box.outlet.x + box.outlet.w * 0.65, box.outlet.y + box.outlet.h * 0.7)} color="#3a3c42" strokeWidth={0.8 * k} />
-      <Line p1={vec(box.outlet.x + box.outlet.w / 2, box.outlet.y + box.outlet.h)} p2={vec(box.outlet.x + box.outlet.w / 2, box.strip.y)} color="#050506" strokeWidth={3.6 * k} />
-      <Line p1={vec(box.outlet.x + box.outlet.w / 2, box.outlet.y + box.outlet.h)} p2={vec(box.outlet.x + box.outlet.w / 2, box.strip.y)} color="#2a2d33" strokeWidth={2.4 * k} />
+      {/* the rated cord, from the outlet down to the strip */}
+      <Jacket d={`M${cordX} ${o.y + o.h} L${cordX} ${box.strip.y + 1 * k}`} w={2.6 * k} ink={JACKET.black} cap="butt" />
+      {/* the outlet: an ivory receptacle face, two slots and the ground hole */}
+      <Shadow x={o.x} y={o.y} w={o.w} h={o.h} r={1.2 * k} blur={1.2 * k} dx={0.6 * k} dy={1 * k} />
+      <RoundedRect x={o.x} y={o.y} width={o.w} height={o.h} r={1.2 * k}>
+        <LinearGradient start={vec(o.x, o.y)} end={vec(o.x + o.w * 0.4, o.y + o.h)} colors={['#fbf9f4', '#e7e3da', '#c9c3b6']} />
+      </RoundedRect>
+      <RoundedRect x={o.x} y={o.y} width={o.w} height={o.h} r={1.2 * k} style="stroke" strokeWidth={0.4 * k} color="#7d776a" />
+      <Recess x={o.x + o.w * 0.26} y={o.y + o.h * 0.18} w={0.8 * k} h={o.h * 0.4} r={0.2 * k} />
+      <Recess x={o.x + o.w * 0.66} y={o.y + o.h * 0.14} w={0.8 * k} h={o.h * 0.48} r={0.2 * k} />
+      <RoundRecess cx={o.x + o.w / 2} cy={o.y + o.h * 0.76} r={0.7 * k} />
       {/* the strip / rack distribution, with its sockets */}
       <StripBody r={box.strip} k={k} rack={stripPart.part === 'distribution'} />
-      {/* the equipment cards on it */}
+      {/* the equipment cards on it: each on its own short cord */}
       {placed.map((id, i) => {
         const cell = box.cells[i];
         if (!cell) return null;
+        const sel = st.selected === id;
         return (
           <Group key={id}>
-            <Line p1={vec(cell.x + cell.w / 2, box.strip.y + box.strip.h)} p2={vec(cell.x + cell.w / 2, cell.y)} color="#7b8088" strokeWidth={1 * k} />
-            <RoundedRect x={cell.x} y={cell.y} width={cell.w} height={cell.h} r={3 * k} color="#15171b" />
-            <RoundedRect x={cell.x} y={cell.y} width={cell.w} height={cell.h} r={3 * k} style="stroke" strokeWidth={(st.selected === id ? 1.6 : 0.8) * k} color={st.selected === id ? INK.sel : '#3a3d44'} />
+            <Line p1={vec(cell.x + cell.w / 2, box.strip.y + box.strip.h)} p2={vec(cell.x + cell.w / 2, cell.y)} color="#15161a" strokeWidth={1.8 * k} />
+            <Line p1={vec(cell.x + cell.w / 2 - 0.3 * k, box.strip.y + box.strip.h)} p2={vec(cell.x + cell.w / 2 - 0.3 * k, cell.y)} color="#5d616a" strokeWidth={0.5 * k} />
+            <Shadow x={cell.x} y={cell.y} w={cell.w} h={cell.h} r={3 * k} blur={1.8 * k} dx={0.8 * k} dy={1.4 * k} />
+            <RoundedRect x={cell.x} y={cell.y} width={cell.w} height={cell.h} r={3 * k}>
+              <LinearGradient start={vec(cell.x, cell.y)} end={vec(cell.x, cell.y + cell.h)} colors={['#22252b', '#15171b', '#101115']} />
+            </RoundedRect>
+            <Line p1={vec(cell.x + 3 * k, cell.y + 0.7 * k)} p2={vec(cell.x + cell.w - 3 * k, cell.y + 0.7 * k)} color="rgba(255,255,255,0.12)" strokeWidth={0.6 * k} />
+            <RoundedRect x={cell.x} y={cell.y} width={cell.w} height={cell.h} r={3 * k} style="stroke" strokeWidth={(sel ? 1.6 : 0.8) * k} color={sel ? INK.sel : '#3a3d44'} />
           </Group>
         );
       })}
@@ -200,19 +224,36 @@ function Hatch({ r, k, color }: { r: R; k: number; color: string }) {
 
 function StripBody({ r, k, rack }: { r: R; k: number; rack: boolean }) {
   const n = Math.max(4, Math.floor(r.w / (16 * k)));
+  const rr = (rack ? 1.5 : 3) * k;
   return (
     <Group>
-      <RoundedRect x={r.x} y={r.y} width={r.w} height={r.h} r={(rack ? 1.5 : 3) * k}>
-        <LinearGradient start={vec(0, r.y)} end={vec(0, r.y + r.h)} colors={rack ? ['#3a3d43', '#1f2125'] : ['#2f3237', '#17191c']} />
+      <Shadow x={r.x} y={r.y} w={r.w} h={r.h} r={rr} blur={2 * k} dx={1 * k} dy={1.6 * k} />
+      <RoundedRect x={r.x} y={r.y} width={r.w} height={r.h} r={rr}>
+        <LinearGradient start={vec(0, r.y)} end={vec(0, r.y + r.h)} colors={rack ? ['#4a4e56', '#2c2f35', '#1b1d21'] : ['#3c3f46', '#25272c', '#151619']} />
       </RoundedRect>
-      <RoundedRect x={r.x} y={r.y} width={r.w} height={r.h} r={(rack ? 1.5 : 3) * k} style="stroke" strokeWidth={0.8 * k} color="#6b6f77" />
-      {rack
-        ? [r.x + 4 * k, r.x + r.w - 4 * k].map((x) => <Rect key={x} x={x - 1.5 * k} y={r.y + r.h / 2 - 1.5 * k} width={3 * k} height={3 * k} color="#9ea2aa" />)
-        : null}
-      {/* sockets along the bottom edge, behind the label */}
-      {Array.from({ length: n }, (_, i) => (
-        <RoundedRect key={i} x={r.x + ((i + 0.5) * r.w) / n - 2.5 * k} y={r.y + r.h - 3.2 * k} width={5 * k} height={2.2 * k} r={0.8 * k} color="#0b0c0f" />
-      ))}
+      <Line p1={vec(r.x + rr, r.y + 0.6 * k)} p2={vec(r.x + r.w - rr, r.y + 0.6 * k)} color="rgba(255,255,255,0.2)" strokeWidth={0.6 * k} />
+      <RoundedRect x={r.x} y={r.y} width={r.w} height={r.h} r={rr} style="stroke" strokeWidth={0.8 * k} color="#6b6f77" />
+      {rack ? (
+        // rack distribution: the rack ears and their screws
+        [r.x + 4 * k, r.x + r.w - 4 * k].map((x) => <Screw key={x} x={x} y={r.y + r.h / 2} r={1.6 * k} />)
+      ) : (
+        // a power strip: its lit switch at the cord end
+        <Group>
+          <RoundedRect x={r.x + 2.5 * k} y={r.y + 2.5 * k} width={5 * k} height={r.h - 5 * k} r={1 * k} color="#5a1410" />
+          <RoundedRect x={r.x + 3 * k} y={r.y + 3 * k} width={4 * k} height={(r.h - 6 * k) / 2} r={0.8 * k} color="#e2483a" />
+          <Led x={r.x + r.w - 4 * k} y={r.y + 3.4 * k} r={0.9 * k} color="#ff8a7a" />
+        </Group>
+      )}
+      {/* sockets along the bottom edge, behind the label: slots and ground holes */}
+      {Array.from({ length: n }, (_, i) => {
+        const cx = r.x + ((i + 0.5) * r.w) / n;
+        return (
+          <Group key={i}>
+            <RoundedRect x={cx - 3 * k} y={r.y + r.h - 3.6 * k} width={6 * k} height={3 * k} r={1 * k} color="#0b0c0f" />
+            <Line p1={vec(cx - 3 * k, r.y + r.h - 0.5 * k)} p2={vec(cx + 3 * k, r.y + r.h - 0.5 * k)} color="rgba(255,255,255,0.12)" strokeWidth={0.4 * k} />
+          </Group>
+        );
+      })}
     </Group>
   );
 }
@@ -223,13 +264,30 @@ function MeterArt({ box, r, unknown, k }: { box: LaneBox; r: CircuitResult | nul
   const verdictInk = !r ? INK.dim : r.verdict === 'exceeds' ? INK.exceeds : r.verdict === 'not_verified' ? INK.unknown : INK.within;
   const sh = r && r.totalA != null ? meterShares(r.totalA, r.limitingRatingA, METER_FULL_A) : null;
   const tick = r ? meterShares(0, r.limitingRatingA, METER_FULL_A).tick : 0;
+  // The bar's printed scale: a tick every 5 A of its 25 A full scale.
+  const scale = Array.from({ length: METER_FULL_A / 5 + 1 }, (_, i) => meterShares(0, i * 5, METER_FULL_A).tick);
   return (
     <Group>
-      <RoundedRect x={m.x} y={m.y} width={m.w} height={m.h} r={4 * k} color="#0e1013" />
+      {/* the meter: a raised bezel around a dark recessed face */}
+      <Shadow x={m.x} y={m.y} w={m.w} h={m.h} r={4 * k} blur={2.4 * k} dx={1 * k} dy={1.8 * k} />
+      <RoundedRect x={m.x} y={m.y} width={m.w} height={m.h} r={4 * k}>
+        <LinearGradient start={vec(m.x, m.y)} end={vec(m.x, m.y + m.h)} colors={['#2a2d33', '#16181c', '#0e1013']} />
+      </RoundedRect>
+      <RoundedRect x={m.x + 2 * k} y={m.y + 2 * k} width={m.w - 4 * k} height={m.h - 4 * k} r={3 * k}>
+        <LinearGradient start={vec(0, m.y)} end={vec(0, m.y + m.h)} colors={['#07080a', '#0e1013']} />
+      </RoundedRect>
+      <RoundedRect x={m.x + 0.5 * k} y={m.y + 0.5 * k} width={m.w - 1 * k} height={m.h - 1 * k} r={4 * k} style="stroke" strokeWidth={0.6 * k} color="rgba(255,255,255,0.14)" />
       <RoundedRect x={m.x} y={m.y} width={m.w} height={m.h} r={4 * k} style="stroke" strokeWidth={(r?.verdict === 'exceeds' ? 1.4 : 0.8) * k} color={r?.verdict === 'exceeds' ? INK.exceeds : '#2c3038'} />
-      <RoundedRect x={bar.x} y={bar.y} width={bar.w} height={bar.h} r={1.5 * k} color="#05070a" />
-      {sh ? <RoundedRect x={bar.x} y={bar.y} width={bar.w * sh.fill} height={bar.h} r={1.5 * k} color={verdictInk} /> : null}
+      <Recess x={bar.x} y={bar.y} w={bar.w} h={bar.h} r={1.5 * k} fill="#05070a" />
+      {sh ? (
+        <RoundedRect x={bar.x} y={bar.y} width={bar.w * sh.fill} height={bar.h} r={1.5 * k}>
+          <LinearGradient start={vec(0, bar.y)} end={vec(0, bar.y + bar.h)} colors={['#ffffff', verdictInk, verdictInk]} positions={[0, 0.35, 1]} />
+        </RoundedRect>
+      ) : null}
       {unknown ? <Hatch r={bar} k={k} color="rgba(255,198,77,0.55)" /> : null}
+      {scale.map((f, i) => (
+        <Line key={i} p1={vec(bar.x + bar.w * f, bar.y + bar.h + 1 * k)} p2={vec(bar.x + bar.w * f, bar.y + bar.h + (i % 5 === 0 ? 3 : 2) * k)} color="#6b6f77" strokeWidth={0.6 * k} />
+      ))}
       {r ? <Line p1={vec(bar.x + bar.w * tick, bar.y - 2.5 * k)} p2={vec(bar.x + bar.w * tick, bar.y + bar.h + 1 * k)} color={INK.print} strokeWidth={1.4 * k} /> : null}
     </Group>
   );

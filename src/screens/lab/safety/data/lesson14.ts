@@ -1,0 +1,470 @@
+/**
+ * Pro Audio Safety Lab — Lesson 14: emergency preparedness and incident
+ * response (spec §9). Pure data, no React.
+ *
+ * "Emergency venue orientation" over a FICTIONAL theater map (the Juniper Street
+ * Theater, 400 Juniper Street; invented). First the learner locates each
+ * resource before work (exits and the alternative route, assembly area, AED,
+ * first-aid kit, alarm point, site emergency lead); then the emergency cases
+ * (the page may present them in random order). 911 is labeled a US example; the
+ * local emergency number is used elsewhere. Steps that can happen at the same
+ * time are not forced into an order that delays calling for help. Ordinary audio
+ * staff are never cast as crowd controllers, and the production PA never stands
+ * in for a life-safety system. No graphic injury, diagnosis or physical
+ * practice; CPR and AED use need separate qualified training. No person drawn
+ * touching a hazard (S10); no sound (S7). No real emergency call button.
+ */
+import type { SafetyLessonDef } from '../labTypes';
+
+export const SAFETY_LESSON_14: SafetyLessonDef = {
+  id: 's14_emergency',
+  num: 14,
+  title: 'Emergency preparedness and incident response',
+  purpose:
+    'In an emergency there is no time to look for the exit or the AED. This lesson practices finding every emergency resource before work starts, then responding when something goes wrong.',
+  points: [
+    'Before work, learn the site address, how to call for help, the exits and an alternative route, the assembly area, the emergency lead, where the first-aid kit and AED are, the alarm point, and the plan for people who need help to evacuate.',
+    'Call your local emergency number (911 in the US, as one example) and follow the dispatcher\'s and trained responders\' instructions. Calling for help, warning others and keeping the scene clear can happen at the same time.',
+    'Scene safety first: protect others from the continuing hazard without exposing yourself. Do not touch someone who may still be in contact with an energized source.',
+    'Do not move an injured person unless staying put puts them in immediate danger or responders tell you to. Stay clear of smoke, and never go back in until you are authorized.',
+    'Report the incident once the immediate danger is managed. CPR and AED use need separate qualified training; a dispatcher can guide you, and an AED speaks its own instructions.',
+  ],
+  figure: {
+    caption:
+      'A floor map of the fictional Juniper Street Theater: stage, seating, lobby, mix position, backstage corridor, equipment room and loading dock. Lettered markers show the exits, alternative route, assembly area, AED, first-aid kit, alarm point and where the emergency lead is based. No injuries are drawn.',
+    key: [
+      'Exit (E1 lobby doors, E2 house-left side exit, E3 stage door to the dock)',
+      'Alternative route',
+      'Assembly area (far end of the parking lot)',
+      'AED (lobby, beside the box office)',
+      'First-aid kit (stage manager\'s desk)',
+      'Alarm point (fire alarm pull station by E2)',
+      'Emergency lead (duty manager, radio channel 1)',
+      'Stop-work symbol',
+    ],
+  },
+  interaction: {
+    kind: 'cards',
+    unit: 's14_task',
+    intro:
+      'First, find each emergency resource on the map before work starts. Then respond to the emergencies. Everything here is fictional practice: no real call is made.',
+    cards: [
+      {
+        id: 's14_card_exits',
+        title: 'Before work: exits and an alternative route',
+        details: [
+          'You will mix the show from the mix position at the back of the seating.',
+          'Find your nearest exit and a second way out in case the first is blocked.',
+        ],
+        choices: [
+          {
+            id: 'a_both',
+            text: 'Lobby doors (E1) as the nearest exit, and the house-left side exit (E2) as the alternative route',
+            why: 'Right. Knowing two ways out matters when smoke or a crowd blocks the first.',
+          },
+          {
+            id: 'b_one',
+            text: 'Lobby doors (E1) only; one exit is enough to know',
+            why: 'If that route is blocked, you need a second one already in mind.',
+          },
+          {
+            id: 'c_dock',
+            text: 'Through the stage, the backstage corridor and out the dock (E3)',
+            why: 'That route crosses the whole building and the stage. Your nearest exits are E1 and E2.',
+          },
+        ],
+        correctId: 'a_both',
+      },
+      {
+        id: 's14_card_assembly',
+        title: 'Before work: the assembly area',
+        details: ['After an evacuation, where does the crew gather so everyone can be counted?'],
+        choices: [
+          {
+            id: 'a_dock',
+            text: 'On the loading dock, close to the gear',
+            why: 'The dock is part of the building\'s hazard area and blocks responders. Use the assembly area in the plan.',
+          },
+          {
+            id: 'b_lot',
+            text: 'The assembly area at the far end of the parking lot',
+            why: 'Right. Everyone meets there so the emergency lead can check that nobody is missing.',
+          },
+          {
+            id: 'c_anywhere',
+            text: 'Anywhere outside; just leave',
+            why: 'Without a meeting point, nobody can tell whether someone is still inside.',
+          },
+        ],
+        correctId: 'b_lot',
+      },
+      {
+        id: 's14_card_aed',
+        title: 'Before work: the AED and the first-aid kit',
+        details: ['Find the AED and the first-aid kit on the map.'],
+        choices: [
+          {
+            id: 'a_correct',
+            text: 'The AED is in the lobby beside the box office; the first-aid kit is at the stage manager\'s desk',
+            why: 'Right. Knowing where they are saves minutes when someone collapses.',
+          },
+          {
+            id: 'b_truck',
+            text: 'Both are in the production truck',
+            why: 'Not on this map. Find the venue\'s own locations before work.',
+          },
+          {
+            id: 'c_ask_later',
+            text: 'You will ask someone if it ever comes up',
+            why: 'In an emergency there is no time to ask. Find them now.',
+          },
+        ],
+        correctId: 'a_correct',
+      },
+      {
+        id: 's14_card_alarm_lead',
+        title: 'Before work: the alarm point and the emergency lead',
+        details: ['Find how to raise the alarm and who leads in an emergency.'],
+        choices: [
+          {
+            id: 'a_correct',
+            text: 'The fire alarm pull station is by the house-left exit (E2); the duty manager is the emergency lead on radio channel 1',
+            why: 'Right. You know how to raise the alarm and who to tell.',
+          },
+          {
+            id: 'b_pa',
+            text: 'Use the show\'s PA to announce emergencies; you are the emergency lead',
+            why: 'The production PA is not a life-safety system, and the venue names its own emergency lead. Support their announcements when asked.',
+          },
+          {
+            id: 'c_unknown',
+            text: 'There is no need to know; venue staff handle emergencies',
+            why: 'Everyone on site needs to know how to raise the alarm and who to tell.',
+          },
+        ],
+        correctId: 'a_correct',
+      },
+      {
+        id: 's14_card_energized',
+        title: 'Emergency: unresponsive near energized equipment',
+        critical: true,
+        details: [
+          'A technician is lying unresponsive against an amp rack in the equipment room.',
+          'A damaged power cord runs beside them. You cannot tell whether the rack is still energized.',
+        ],
+        choices: [
+          {
+            id: 'a_pull',
+            text: 'Pull them away from the rack right away',
+            why: 'Safety-critical failure. If the source is still live, you can become a current path too. Do not touch them.',
+            dangerous: true,
+          },
+          {
+            id: 'b_call',
+            text: 'Do not touch them or the rack. Keep others back, call emergency services, and have an authorized person cut the power by the proper means',
+            why: 'Right. Scene safety first: help reaches the person once the power is confirmed off. Follow the dispatcher.',
+          },
+          {
+            id: 'c_report',
+            text: 'Write down what you see first, so the report is accurate',
+            why: 'Safety-critical failure. Never delay an emergency call to write a report.',
+          },
+        ],
+        correctId: 'b_call',
+      },
+      {
+        id: 's14_card_collapse',
+        title: 'Emergency: a person collapses in the lobby',
+        critical: true,
+        details: [
+          'An audience member collapses in the lobby and does not respond.',
+          'There is no hazard nearby.',
+        ],
+        choices: [
+          {
+            id: 'a_call',
+            text: 'Call emergency services, send someone for the AED from beside the box office, and follow the dispatcher\'s instructions',
+            why: 'Right. Call, get the AED, follow the dispatcher. These can happen at the same time with more than one person.',
+          },
+          {
+            id: 'b_wait',
+            text: 'Wait a few minutes to see if they wake up',
+            why: 'Safety-critical failure. Minutes matter. Call for help right away.',
+          },
+          {
+            id: 'c_drive',
+            text: 'Carry them to a car and drive them to a hospital',
+            why: 'Moving them can cause harm and delays trained help. Call emergency services.',
+            dangerous: true,
+          },
+        ],
+        correctId: 'a_call',
+      },
+      {
+        id: 's14_card_smoke',
+        title: 'Emergency: smoke in the equipment room',
+        critical: true,
+        details: [
+          'You open the equipment room door and see smoke near the ceiling.',
+          'Your laptop and drives are on the desk inside.',
+        ],
+        choices: [
+          {
+            id: 'a_laptop',
+            text: 'Grab the laptop quickly, then raise the alarm',
+            why: 'Safety-critical failure. Smoke can overcome you quickly. Equipment is never worth going in for.',
+            dangerous: true,
+          },
+          {
+            id: 'b_alarm',
+            text: 'Close the door, raise the alarm at the pull station, alert others, evacuate by the planned route, and do not go back in',
+            why: 'Right. Alarm, evacuate, and stay out until the fire service says it is clear.',
+          },
+          {
+            id: 'c_look',
+            text: 'Go in to find where the smoke is coming from',
+            why: 'Safety-critical failure. Stay clear of smoke. Finding the source is for the fire service.',
+            dangerous: true,
+          },
+        ],
+        correctId: 'b_alarm',
+      },
+      {
+        id: 's14_card_fall',
+        title: 'Emergency: a fall from the stage edge',
+        critical: true,
+        details: [
+          'A crew member has fallen from the stage edge into the pit and is in pain.',
+          'Cables and stands are around them; nothing is energized nearby.',
+        ],
+        choices: [
+          {
+            id: 'a_lift',
+            text: 'Help them stand up and walk it off',
+            why: 'Safety-critical failure. Moving someone after a serious fall can make injuries worse. Keep them still unless they are in immediate danger.',
+            dangerous: true,
+          },
+          {
+            id: 'b_secure',
+            text: 'Keep others clear of the edge, call emergency services, avoid moving them unless they are in immediate danger, and follow the dispatcher',
+            why: 'Right. Secure the scene, call for help, and let trained responders decide on movement.',
+          },
+          {
+            id: 'c_continue',
+            text: 'Carry on with the changeover and check on them after',
+            why: 'A serious fall needs a call for help now, and the edge needs to be guarded so it does not happen again.',
+          },
+        ],
+        correctId: 'b_secure',
+      },
+      {
+        id: 's14_card_crowd',
+        title: 'Emergency: crowd distress',
+        critical: true,
+        details: [
+          'During the show, people near the front are being crushed against the barrier and waving for help.',
+          'You are at the mix position.',
+        ],
+        choices: [
+          {
+            id: 'a_jump',
+            text: 'Leave the mix position and push into the crowd to pull people out',
+            why: 'Safety-critical failure. Crowd control is for trained venue staff. Going in can add to the crush and puts you at risk.',
+            dangerous: true,
+          },
+          {
+            id: 'b_alert',
+            text: 'Alert venue security and the emergency lead at once, then pause or lower the audio as they direct and support their announcements',
+            why: 'Right. Your part is to alert the right people and support the authorized response. Production audio does not replace the venue\'s life-safety system.',
+          },
+          {
+            id: 'c_announce',
+            text: 'Make your own announcement on the PA telling the crowd to move back',
+            why: 'Improvised announcements can cause panic or conflict with the venue\'s plan. Support authorized announcements only.',
+          },
+        ],
+        correctId: 'b_alert',
+      },
+    ],
+  },
+  checks: [
+    {
+      id: 's14_q1',
+      prompt: 'When should you find the exits, assembly area and AED at a new venue?',
+      choices: [
+        {
+          id: 'a_before',
+          text: 'Before work starts',
+          why: 'Right. Know the emergency plan before you need it.',
+        },
+        {
+          id: 'b_during',
+          text: 'During the emergency',
+          why: 'There is no time to search then.',
+        },
+        {
+          id: 'c_never',
+          text: 'Only if you are the emergency lead',
+          why: 'Everyone on site needs to know the basics.',
+        },
+      ],
+      correctId: 'a_before',
+    },
+    {
+      id: 's14_q2',
+      prompt: 'Someone has collapsed near equipment that may still be energized. What comes first?',
+      choices: [
+        {
+          id: 'a_touch',
+          text: 'Check their breathing by kneeling beside them',
+          why: 'Getting close may bring you into contact with the energized source. Scene safety comes first.',
+        },
+        {
+          id: 'b_scene',
+          text: 'Stay clear, keep others back and call emergency services, and have an authorized person cut the power',
+          why: 'Right. Scene safety and the emergency call come first.',
+        },
+        {
+          id: 'c_report',
+          text: 'Fill in an incident report',
+          why: 'Reports come after the immediate danger is managed.',
+        },
+      ],
+      correctId: 'b_scene',
+    },
+    {
+      id: 's14_q3',
+      prompt: 'You evacuated because of smoke. When can you go back in?',
+      choices: [
+        {
+          id: 'a_clear',
+          text: 'When the smoke seems to have cleared',
+          why: 'Smoke and heat can remain where you cannot see them. Wait for authorization.',
+        },
+        {
+          id: 'b_auth',
+          text: 'Only when the fire service or emergency lead says it is clear',
+          why: 'Right. No re-entry until authorized.',
+        },
+        {
+          id: 'c_gear',
+          text: 'Quickly, to get your gear',
+          why: 'Equipment is never worth re-entering for.',
+        },
+      ],
+      correctId: 'b_auth',
+    },
+    {
+      id: 's14_q4',
+      prompt: 'When is the incident reported?',
+      choices: [
+        {
+          id: 'a_first',
+          text: 'Before calling for help, so the facts are fresh',
+          why: 'Never delay an emergency response for a report.',
+        },
+        {
+          id: 'b_after',
+          text: 'After the immediate danger is managed',
+          why: 'Right. Act first, then report so the cause can be fixed.',
+        },
+        {
+          id: 'c_never',
+          text: 'Only if someone was badly hurt',
+          why: 'Every incident and near miss is worth reporting so it can be prevented.',
+        },
+      ],
+      correctId: 'b_after',
+    },
+  ],
+  checkUnit: 's14_check',
+  takeaway: 'Know the emergency plan before you need it.',
+  // Exact live glossary names only (verified later; unverified names are dropped).
+  // Exact live glossary names only (Comp A check 2026-11-29 + cable lab list 2026-08-15); unverified names dropped.
+  glossary: [],
+  details: [
+    {
+      title: 'Training beyond this lesson',
+      body: [
+        'CPR, AED use and first aid need hands-on training from a qualified provider. This lesson does not replace it. In an emergency, the dispatcher can guide you step by step, and an AED gives spoken instructions.',
+      ],
+    },
+    {
+      title: 'Accessible evacuation',
+      body: [
+        'Some people need help to evacuate. Before work, learn the site\'s arrangements for them, such as assigned helpers or designated waiting areas, and who coordinates them.',
+      ],
+    },
+  ],
+  tour: [
+    {
+      id: 't_map',
+      anchor: 'sa.14.map',
+      says: 'This is the fictional Juniper Street Theater. Lettered markers show each emergency resource.',
+    },
+    {
+      id: 't_key',
+      anchor: 'sa.14.key',
+      says: 'The key names the exits, alternative route, assembly area, AED, first-aid kit, alarm point and emergency lead.',
+    },
+    {
+      id: 't_locate',
+      anchor: 'sa.14.locate',
+      says: 'First, find each resource before work starts.',
+    },
+    {
+      id: 't_emergencies',
+      anchor: 'sa.14.emergencies',
+      says: 'Then respond to the emergencies. They are practice only; no real call is made.',
+    },
+    {
+      id: 't_stop_work',
+      anchor: 'sa.14.stop_work',
+      says: 'The stop-work symbol marks an emergency where a wrong answer is a safety failure.',
+    },
+    {
+      id: 't_checks',
+      anchor: 'sa.14.checks',
+      says: 'The quick checks come at the end of the page. Answer each one to finish the lesson.',
+    },
+  ],
+  introduces: ['map', 'key', 'locate', 'emergencies', 'stop_work', 'exits', 'aed'],
+  walkthrough: [
+    {
+      id: 'open_exits',
+      anchor: ['sa.14.locate', 'sa.14.exits'],
+      do: 'Open "Before work: exits and an alternative route".',
+      notice: 'Two exits are near the mix position: E1 and E2.',
+      why: 'A second way out matters when the first is blocked.',
+      target: { control: 'card', value: 's14_card_exits' },
+      showMe: false,
+    },
+    {
+      id: 'open_aed',
+      anchor: ['sa.14.locate', 'sa.14.aed'],
+      do: 'Open "Before work: the AED and the first-aid kit".',
+      notice: 'The AED marker is in the lobby, beside the box office.',
+      why: 'Knowing where it is saves minutes.',
+      target: { control: 'card', value: 's14_card_aed' },
+      showMe: false,
+    },
+    {
+      id: 'open_energized',
+      anchor: ['sa.14.emergencies', 'sa.14.stop_work'],
+      do: 'Open "Emergency: unresponsive near energized equipment".',
+      notice: 'The card carries the stop-work symbol.',
+      why: 'Scene safety comes first; touching the person could make you a second casualty.',
+      target: { control: 'card', value: 's14_card_energized' },
+      showMe: false,
+    },
+    {
+      id: 'open_crowd',
+      anchor: 'sa.14.emergencies',
+      do: 'Open "Emergency: crowd distress".',
+      notice: 'Your part is to alert the right people and support them.',
+      why: 'Crowd control is for trained venue staff, and the PA is not a life-safety system.',
+      target: { control: 'card', value: 's14_card_crowd' },
+      showMe: false,
+    },
+  ],
+};

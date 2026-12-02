@@ -33,6 +33,7 @@ import { useStageTextScale } from '../../../rack/stageAspect';
 import { WalkAnchor } from '../../../../../features/lab/walkthrough/WalkAnchor';
 import { stageSplit, type Rect as KR } from '../keyStripA/geometry';
 import { KeyStripA } from '../keyStripA/scene';
+import { Body, BraidTube, MAT, Recess, Screw, Shadow, Vents } from '../sharedB/finish';
 import { KEY_SYMBOLS, keyHere, type FaultPicture } from './model';
 import {
   BOARD,
@@ -289,29 +290,43 @@ function SourceBox() {
   const wd = WINDING;
   return (
     <Group>
-      <RoundedRect x={s.x} y={s.y} width={s.w} height={s.h} r={4}>
-        <LinearGradient start={vec(s.x, s.y)} end={vec(s.x + 20, s.y + s.h)} colors={['#2b2f36', '#1a1d22', '#121418']} />
+      {/* the source's steel cabinet: shaded body, corner screws, a vent row
+          along its foot (the inside is drawn as a cutaway) */}
+      <Body x={s.x} y={s.y} w={s.w} h={s.h} r={4} ramp={['#353a42', '#22262c', '#181a1f', '#121418']} />
+      <RoundedRect x={s.x + 3} y={s.y + 3} width={s.w - 6} height={s.h - 6} r={2.6}>
+        <LinearGradient start={vec(0, s.y)} end={vec(0, s.y + s.h)} colors={['#101216', '#16191d']} />
       </RoundedRect>
-      <RoundedRect x={s.x + 0.5} y={s.y + 0.5} width={s.w - 1} height={s.h - 1} r={3.6} style="stroke" strokeWidth={0.8} color="rgba(255,255,255,0.18)" />
+      <RoundedRect x={s.x + 3} y={s.y + 3} width={s.w - 6} height={s.h - 6} r={2.6} style="stroke" strokeWidth={0.5} color="rgba(0,0,0,0.8)" />
+      {[[s.x + 3.4, s.y + 3.4], [s.x + s.w - 3.4, s.y + 3.4], [s.x + 3.4, s.y + s.h - 3.4], [s.x + s.w - 3.4, s.y + s.h - 3.4]].map(([x, y]) => (
+        <Screw key={`${x}-${y}`} x={x} y={y} r={1.4} />
+      ))}
+      <Vents x={s.x + 10} y={s.y + s.h - 8} w={s.w - 24} h={4} n={8} />
       {/* internal links: winding to L and N, N to the bond, the bond to PE */}
-      <Path path={mk(polyD(WIRES.SRC_L))} style="stroke" strokeWidth={2} color={WIRE_INK.L} />
-      <Path path={mk(polyD(WIRES.SRC_N))} style="stroke" strokeWidth={2} color={WIRE_INK.N} />
-      <Path path={mk(polyD(WIRES.BOND_N))} style="stroke" strokeWidth={2} color={WIRE_INK.N} />
-      <Path path={mk(polyD(WIRES.BOND_PE))} style="stroke" strokeWidth={2} color={WIRE_INK.PE} />
+      <Wire pts={WIRES.SRC_L} ink={WIRE_INK.L} width={1.8} />
+      <Wire pts={WIRES.SRC_N} ink={WIRE_INK.N} width={1.8} />
+      <Wire pts={WIRES.BOND_N} ink={WIRE_INK.N} width={1.8} />
+      <Wire pts={WIRES.BOND_PE} ink={WIRE_INK.PE} width={1.8} />
       {/* the generator symbol */}
-      <Circle cx={wd.cx} cy={wd.cy} r={wd.r} color="#15181c" />
+      <Circle cx={wd.cx + 0.6} cy={wd.cy + 1} r={wd.r} color="rgba(0,0,0,0.6)" />
+      <Circle cx={wd.cx} cy={wd.cy} r={wd.r}>
+        <LinearGradient start={vec(wd.cx - wd.r, wd.cy - wd.r)} end={vec(wd.cx + wd.r, wd.cy + wd.r)} colors={['#20242a', '#121418']} />
+      </Circle>
       <Circle cx={wd.cx} cy={wd.cy} r={wd.r} style="stroke" strokeWidth={1.4} color="#d7dae0" />
-      <Path path={mk(`M${wd.cx - 6} ${wd.cy} q3 -5 6 0 t6 0`)} style="stroke" strokeWidth={1.4} color="#d7dae0" />
+      <Path path={mk(`M${wd.cx - 6} ${wd.cy} q3 -5 6 0 t6 0`)} style="stroke" strokeWidth={1.4} strokeCap="round" color="#d7dae0" />
       {/* the abstract N–PE bond: a box, never a wiring detail */}
-      <RoundedRect x={BOND.x} y={BOND.y} width={BOND.w} height={BOND.h} r={3} color="rgba(255,198,77,0.10)" />
+      <RoundedRect x={BOND.x} y={BOND.y} width={BOND.w} height={BOND.h} r={3} color="rgba(255,198,77,0.12)" />
       <RoundedRect x={BOND.x} y={BOND.y} width={BOND.w} height={BOND.h} r={3} style="stroke" strokeWidth={1.1} color="rgba(255,198,77,0.8)">
         <DashPathEffect intervals={[3, 2]} />
       </RoundedRect>
-      {/* terminals */}
+      {/* terminals: a brass stud and nut for each conductor */}
       {(['L', 'N', 'PE'] as const).map((c) => (
         <Group key={c}>
-          <Circle cx={SRC_TERM[c].x} cy={SRC_TERM[c].y} r={2.6} color="#c9ccd2" />
-          <Circle cx={SRC_TERM[c].x} cy={SRC_TERM[c].y} r={1} color="#3a3c42" />
+          <Circle cx={SRC_TERM[c].x + 0.4} cy={SRC_TERM[c].y + 0.6} r={3} color="rgba(0,0,0,0.6)" />
+          <Circle cx={SRC_TERM[c].x} cy={SRC_TERM[c].y} r={2.8}>
+            <LinearGradient start={vec(SRC_TERM[c].x - 2.8, SRC_TERM[c].y - 2.8)} end={vec(SRC_TERM[c].x + 2.8, SRC_TERM[c].y + 2.8)} colors={['#f6e3b0', '#c9a052', '#7d5a1c']} />
+          </Circle>
+          <Circle cx={SRC_TERM[c].x} cy={SRC_TERM[c].y} r={1.1} color="#3a2808" />
+          <Circle cx={SRC_TERM[c].x} cy={SRC_TERM[c].y} r={2.8} style="stroke" strokeWidth={0.35} color="#2a1c06" />
         </Group>
       ))}
     </Group>
@@ -322,8 +337,15 @@ function Wire({ pts, ink, width = 2.6 }: { pts: readonly Pt[]; ink: string; widt
   const p = useMemo(() => mk(polyD(pts)), [pts]);
   return (
     <Group>
-      <Path path={p} style="stroke" strokeWidth={width + 1.4} strokeCap="round" strokeJoin="round" color="#050506" />
+      {/* an insulated conductor: dark rim, its ink, a fine sheen lit from the upper left */}
+      <Group transform={[{ translateX: 0.6 }, { translateY: 1 }]}>
+        <Path path={p} style="stroke" strokeWidth={width + 1} strokeCap="round" strokeJoin="round" color="rgba(0,0,0,0.45)" />
+      </Group>
+      <Path path={p} style="stroke" strokeWidth={width + 1.2} strokeCap="round" strokeJoin="round" color="#050506" />
       <Path path={p} style="stroke" strokeWidth={width} strokeCap="round" strokeJoin="round" color={ink} />
+      <Group transform={[{ translateX: -0.3 }, { translateY: -width * 0.22 }]}>
+        <Path path={p} style="stroke" strokeWidth={Math.max(0.4, width * 0.26)} strokeCap="round" strokeJoin="round" color="rgba(255,255,255,0.42)" />
+      </Group>
     </Group>
   );
 }
@@ -362,12 +384,14 @@ function Breaker() {
   const b = BREAKER;
   return (
     <Group>
-      <RoundedRect x={b.x} y={b.y} width={b.w} height={b.h} r={2}>
-        <LinearGradient start={vec(b.x, b.y)} end={vec(b.x, b.y + b.h)} colors={['#3a3d43', '#1b1d21']} />
+      {/* an inline breaker / fuse holder: molded body, the toggle in its slot */}
+      <Body x={b.x} y={b.y} w={b.w} h={b.h} r={2} ramp={MAT.plastic} />
+      <Recess x={b.x + b.w / 2 - 5} y={b.y + 1.8} w={10} h={b.h - 3.6} r={1.2} />
+      <RoundedRect x={b.x + b.w / 2 - 4} y={b.y + 2.5} width={5} height={b.h - 5} r={1.2}>
+        <LinearGradient start={vec(b.x + b.w / 2 - 4, 0)} end={vec(b.x + b.w / 2 + 1, 0)} colors={['#f2f3f5', '#b9bdc5', '#7d8189']} />
       </RoundedRect>
-      <RoundedRect x={b.x} y={b.y} width={b.w} height={b.h} r={2} style="stroke" strokeWidth={0.8} color="#8a8e96" />
-      {/* the toggle handle */}
-      <RoundedRect x={b.x + b.w / 2 - 4} y={b.y + 2.5} width={8} height={b.h - 5} r={1.4} color="#d7dae0" />
+      <Line p1={vec(b.x + 3, b.y + b.h / 2)} p2={vec(b.x + 8, b.y + b.h / 2)} color="rgba(255,255,255,0.35)" strokeWidth={0.6} />
+      <Line p1={vec(b.x + b.w - 8, b.y + b.h / 2)} p2={vec(b.x + b.w - 3, b.y + b.h / 2)} color="rgba(255,255,255,0.35)" strokeWidth={0.6} />
     </Group>
   );
 }
@@ -376,17 +400,26 @@ function ChassisDevice({ live }: { live: boolean }) {
   const d = DEVICE;
   return (
     <Group>
-      <RoundedRect x={d.x} y={d.y} width={d.w} height={d.h} r={3}>
-        <LinearGradient start={vec(d.x, d.y)} end={vec(d.x + 30, d.y + d.h)} colors={['#5a5f68', '#3a3e45', '#24272c']} />
+      {/* a Class I metal chassis, drawn cut away: the steel frame, its screws, the inside */}
+      <Body x={d.x} y={d.y} w={d.w} h={d.h} r={3} ramp={['#6a707a', '#4a4f57', '#34383f', '#24272c']} />
+      <RoundedRect x={d.x + 4} y={d.y + 4} width={d.w - 8} height={d.h - 8} r={2}>
+        <LinearGradient start={vec(0, d.y)} end={vec(0, d.y + d.h)} colors={['#0f1114', '#181a1e']} />
       </RoundedRect>
-      <RoundedRect x={d.x + 4} y={d.y + 4} width={d.w - 8} height={d.h - 8} r={2} color="#16181c" />
+      <RoundedRect x={d.x + 4} y={d.y + 4} width={d.w - 8} height={d.h - 8} r={2} style="stroke" strokeWidth={0.6} color="rgba(0,0,0,0.85)" />
+      <Line p1={vec(d.x + 6, d.y + d.h - 4.4)} p2={vec(d.x + d.w - 6, d.y + d.h - 4.4)} color="rgba(255,255,255,0.1)" strokeWidth={0.5} />
+      {[[d.x + 2, d.y + 2], [d.x + d.w - 2, d.y + 2], [d.x + 2, d.y + d.h - 2], [d.x + d.w - 2, d.y + d.h - 2]].map(([x, y]) => (
+        <Screw key={`${x}-${y}`} x={x} y={y} r={1.3} />
+      ))}
       <RoundedRect x={d.x} y={d.y} width={d.w} height={d.h} r={3} style="stroke" strokeWidth={live ? 2 : 1} color={live ? INK.red : 'rgba(255,255,255,0.3)'}>
         {live ? <DashPathEffect intervals={[5, 3]} /> : null}
       </RoundedRect>
       <Inside />
-      {/* the PE bond point on the chassis */}
-      <Circle cx={DEV_TERM.PE.x + 5} cy={DEV_TERM.PE.y} r={3} color="#c9ccd2" />
-      <Line p1={vec(DEV_TERM.PE.x + 3, DEV_TERM.PE.y + 1.4)} p2={vec(DEV_TERM.PE.x + 7, DEV_TERM.PE.y - 1.4)} color="#3a3c42" strokeWidth={0.8} />
+      {/* the PE bond point on the chassis: a ring lug under a screw */}
+      <Circle cx={DEV_TERM.PE.x + 5.4} cy={DEV_TERM.PE.y + 0.6} r={3.4} color="rgba(0,0,0,0.6)" />
+      <Circle cx={DEV_TERM.PE.x + 5} cy={DEV_TERM.PE.y} r={3.2}>
+        <LinearGradient start={vec(DEV_TERM.PE.x + 2, DEV_TERM.PE.y - 3)} end={vec(DEV_TERM.PE.x + 8, DEV_TERM.PE.y + 3)} colors={['#f4f5f7', '#b8bcc4', '#70747c']} />
+      </Circle>
+      <Screw x={DEV_TERM.PE.x + 5} y={DEV_TERM.PE.y} r={1.7} />
     </Group>
   );
 }
@@ -395,11 +428,17 @@ function Class2Device() {
   const d = DEVICE;
   return (
     <Group>
-      {/* an insulated enclosure: two outlines (double insulation) */}
-      <RoundedRect x={d.x} y={d.y} width={d.w} height={d.h} r={8} color="#1d2024" />
+      {/* an insulated enclosure: two outlines (double insulation), molded plastic */}
+      <Shadow x={d.x} y={d.y} w={d.w} h={d.h} r={8} blur={3.5} dx={1.6} dy={2.6} />
+      <RoundedRect x={d.x} y={d.y} width={d.w} height={d.h} r={8}>
+        <LinearGradient start={vec(d.x, d.y)} end={vec(d.x + d.w * 0.4, d.y + d.h)} colors={['#2e3238', '#1d2024', '#14161a']} />
+      </RoundedRect>
       <RoundedRect x={d.x} y={d.y} width={d.w} height={d.h} r={8} style="stroke" strokeWidth={1.4} color="#a6a8b0" />
       <RoundedRect x={d.x + 4} y={d.y + 4} width={d.w - 8} height={d.h - 8} r={6} style="stroke" strokeWidth={1.2} color="#a6a8b0" />
-      <RoundedRect x={d.x + 7} y={d.y + 7} width={d.w - 14} height={d.h - 14} r={4} color="#15171a" />
+      <RoundedRect x={d.x + 7} y={d.y + 7} width={d.w - 14} height={d.h - 14} r={4}>
+        <LinearGradient start={vec(0, d.y)} end={vec(0, d.y + d.h)} colors={['#101214', '#17191c']} />
+      </RoundedRect>
+      <Path path={mk(`M${d.x + 8} ${d.y + 1.2} L${d.x + d.w - 8} ${d.y + 1.2}`)} style="stroke" strokeWidth={0.8} color="rgba(255,255,255,0.2)" />
       <Inside />
       {/* the double-insulation mark: a square inside a square */}
       <Rect x={d.x + d.w - 20} y={d.y + 9} width={11} height={11} style="stroke" strokeWidth={1} color="#d7dae0" />
@@ -414,13 +453,20 @@ function Inside() {
     <Group>
       <Wire pts={WIRES.L_IN} ink={WIRE_INK.L} width={2.2} />
       <Wire pts={WIRES.N_IN} ink={WIRE_INK.N} width={2.2} />
+      <Shadow x={LOAD.x} y={LOAD.y} w={LOAD.w} h={LOAD.h} r={2} blur={1.8} dx={0.8} dy={1.4} />
       <RoundedRect x={LOAD.x} y={LOAD.y} width={LOAD.w} height={LOAD.h} r={2}>
         <LinearGradient start={vec(LOAD.x, LOAD.y)} end={vec(LOAD.x + 8, LOAD.y + LOAD.h)} colors={['#fbf8f1', '#cfc8ba', '#a9a294']} />
       </RoundedRect>
+      <Line p1={vec(LOAD.x + 1.5, LOAD.y + 0.7)} p2={vec(LOAD.x + LOAD.w - 1.5, LOAD.y + 0.7)} color="rgba(255,255,255,0.9)" strokeWidth={0.5} />
       <Path path={mk(`M${LOAD.x + 4} ${LOAD.y + LOAD.h / 2} l3 -5 l4 10 l4 -10 l4 10 l3 -5`)} style="stroke" strokeWidth={1.1} color="#5a5248" />
       {/* cord entries (grommets) on the left wall */}
       {(['L', 'N'] as const).map((c) => (
-        <Circle key={c} cx={DEV_TERM[c].x} cy={DEV_TERM[c].y} r={2.4} color="#2a2c31" />
+        <Group key={c}>
+          <Circle cx={DEV_TERM[c].x} cy={DEV_TERM[c].y} r={2.8}>
+            <LinearGradient start={vec(DEV_TERM[c].x - 2.8, DEV_TERM[c].y - 2.8)} end={vec(DEV_TERM[c].x + 2.8, DEV_TERM[c].y + 2.8)} colors={['#4a4d55', '#1b1c20']} />
+          </Circle>
+          <Circle cx={DEV_TERM[c].x} cy={DEV_TERM[c].y} r={1.4} color="#08090b" />
+        </Group>
       ))}
     </Group>
   );
@@ -442,33 +488,56 @@ function SignalPanel() {
   const p = PANEL;
   const dv = PANEL_DEVICE;
   const b = BRAID;
-  const braid = useMemo(() => {
-    let d = '';
-    for (let x = b.x + 2; x < b.x + b.w - 2; x += 4) d += `M${x} ${b.y + 1} L${x + 4} ${b.y + b.h - 1} M${x + 4} ${b.y + 1} L${x} ${b.y + b.h - 1} `;
-    return mk(d);
-  }, [b.x, b.y, b.w, b.h]);
+  // The circuit board's copper traces and two parts on it (a picture of
+  // "the maker's circuit", nothing wired to anything outside it).
+  const traces = useMemo(
+    () => mk(`M${BOARD.x + 3} ${BOARD.y + 3} H${BOARD.x + 20} V${BOARD.y + 8} H${BOARD.x + 34} M${BOARD.x + 3} ${BOARD.y + 9} H${BOARD.x + 14} M${BOARD.x + 40} ${BOARD.y + 3} H${BOARD.x + 44}`),
+    [],
+  );
   return (
     <Group>
-      <RoundedRect x={p.x} y={p.y} width={p.w} height={p.h} r={4} color="#0e1013" />
+      <Shadow x={p.x} y={p.y} w={p.w} h={p.h} r={4} blur={3} dx={0.8} dy={1.6} opacity={0.5} />
+      <RoundedRect x={p.x} y={p.y} width={p.w} height={p.h} r={4}>
+        <LinearGradient start={vec(0, p.y)} end={vec(0, p.y + p.h)} colors={['#14171b', '#0e1013']} />
+      </RoundedRect>
       <RoundedRect x={p.x} y={p.y} width={p.w} height={p.h} r={4} style="stroke" strokeWidth={0.8} color="#2c3038" />
       {/* the two signal wires, out of the braid at its left end */}
       {SIGNAL_WIRES.y.map((y, i) => (
-        <Line key={y} p1={vec(SIGNAL_WIRES.x0, y)} p2={vec(b.x + 4, y)} color={i === 0 ? '#e9eaee' : '#9aa0aa'} strokeWidth={1.6} />
+        <Group key={y}>
+          <Line p1={vec(SIGNAL_WIRES.x0, y)} p2={vec(b.x + 4, y)} color="#050506" strokeWidth={2.4} strokeCap="round" />
+          <Line p1={vec(SIGNAL_WIRES.x0, y)} p2={vec(b.x + 4, y)} color={i === 0 ? '#e9eaee' : '#9aa0aa'} strokeWidth={1.6} strokeCap="round" />
+          <Line p1={vec(SIGNAL_WIRES.x0, y - 0.4)} p2={vec(b.x + 4, y - 0.4)} color="rgba(255,255,255,0.6)" strokeWidth={0.4} />
+          {/* the stripped, tinned ends */}
+          <Line p1={vec(SIGNAL_WIRES.x0 - 3, y)} p2={vec(SIGNAL_WIRES.x0, y)} color="#c9ccd2" strokeWidth={0.9} />
+        </Group>
       ))}
-      {/* the braid shield */}
+      {/* the outer jacket's cut end, then the braid shield over the pair */}
+      <RoundedRect x={b.x - 1} y={b.y - 1} width={6} height={b.h + 2} r={2} color="#1c1d21" />
       <RoundedRect x={b.x} y={b.y} width={b.w} height={b.h} r={5} color="#3a3328" />
-      <Path path={braid} style="stroke" strokeWidth={0.7} color="#d9b36a" />
+      <BraidTube x0={b.x + 2} x1={b.x + b.w - 2} y={b.y + b.h / 2} h={b.h - 2} />
       <RoundedRect x={b.x} y={b.y} width={b.w} height={b.h} r={5} style="stroke" strokeWidth={0.8} color="#8a7444" />
       {/* the device: metal chassis, its circuit board, the signal reference */}
-      <RoundedRect x={dv.x} y={dv.y} width={dv.w} height={dv.h} r={3}>
-        <LinearGradient start={vec(dv.x, dv.y)} end={vec(dv.x + 20, dv.y + dv.h)} colors={['#5a5f68', '#2c3036']} />
+      <Body x={dv.x} y={dv.y} w={dv.w} h={dv.h} r={3} ramp={['#6a707a', '#4a4f57', '#34383f', '#24272c']} />
+      <RoundedRect x={dv.x + 3} y={dv.y + 12} width={dv.w - 6} height={dv.h - 15} r={2}>
+        <LinearGradient start={vec(0, dv.y + 12)} end={vec(0, dv.y + dv.h - 3)} colors={['#0f1114', '#181a1e']} />
       </RoundedRect>
-      <RoundedRect x={dv.x + 3} y={dv.y + 12} width={dv.w - 6} height={dv.h - 15} r={2} color="#16181c" />
-      <RoundedRect x={BOARD.x} y={BOARD.y} width={BOARD.w} height={BOARD.h} r={1.5} color="#1d4a2e" />
+      <Screw x={dv.x + dv.w - 4} y={dv.y + 4} r={1.3} />
+      <Screw x={dv.x + 4} y={dv.y + 4} r={1.3} />
+      <RoundedRect x={BOARD.x} y={BOARD.y} width={BOARD.w} height={BOARD.h} r={1.5}>
+        <LinearGradient start={vec(0, BOARD.y)} end={vec(0, BOARD.y + BOARD.h)} colors={['#2a6a40', '#1d4a2e', '#143823']} />
+      </RoundedRect>
+      <Path path={traces} style="stroke" strokeWidth={0.6} color="#c9a052" opacity={0.8} />
+      <RoundedRect x={BOARD.x + 22} y={BOARD.y + 1.6} width={10} height={5} r={0.6} color="#141519" />
+      <Line p1={vec(BOARD.x + 23, BOARD.y + 2.2)} p2={vec(BOARD.x + 31, BOARD.y + 2.2)} color="rgba(255,255,255,0.2)" strokeWidth={0.4} />
+      <RoundedRect x={BOARD.x + 36} y={BOARD.y + 6.4} width={6} height={3} r={0.6} color="#c9b48a" />
+      <RoundedRect x={BOARD.x} y={BOARD.y} width={BOARD.w} height={BOARD.h} r={1.5} style="stroke" strokeWidth={0.5} color="#0a2414" />
       {/* signal reference mark: a downward triangle */}
       <Path path={mk(`M${SIGNAL_REF.x - 4} ${SIGNAL_REF.y - 3} L${SIGNAL_REF.x + 4} ${SIGNAL_REF.y - 3} L${SIGNAL_REF.x} ${SIGNAL_REF.y + 3} Z`)} style="stroke" strokeWidth={1.1} color="#9fd0ff" />
-      {/* the connector in the chassis wall */}
-      <Rect x={dv.x - 2} y={b.y - 2} width={6} height={b.h + 4} color="#9ea2aa" />
+      {/* the connector in the chassis wall: a metal shell with its flange */}
+      <Rect x={dv.x - 2} y={b.y - 3} width={6} height={b.h + 6}>
+        <LinearGradient start={vec(dv.x - 2, 0)} end={vec(dv.x + 4, 0)} colors={['#eef0f3', '#a9adb5', '#6b6f77']} />
+      </Rect>
+      <Rect x={dv.x - 2} y={b.y - 3} width={6} height={b.h + 6} style="stroke" strokeWidth={0.4} color="#2a2c31" />
     </Group>
   );
 }

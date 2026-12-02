@@ -4,50 +4,50 @@
  * as Text over it, the KEY (the lesson's figure.key) in the same frame.
  * Static.
  */
-import { Group, Path, RoundedRect } from '@shopify/react-native-skia';
+import { Group, Path } from '@shopify/react-native-skia';
 import { FigLabels, FigureCanvas } from '../../pages/DecisionCards';
 import { INK } from '../figureKey/types';
+import { Card, StopSign, mkP } from '../sharedB/finish';
 import { ARROWS, BOX, KEY_SWATCHES, LABELS, NODES, STOP_SYMBOL, headDown, octagon } from './geometry';
 
-const NODE_INK: Record<keyof typeof NODES, { fill: string; edge: string; width: number }> = {
-  hazard: { fill: '#1a160c', edge: INK.title, width: 1.6 },
-  stop: { fill: '#200c0a', edge: INK.stop, width: 1.8 },
-  evidence: { fill: '#0f141c', edge: '#9fd0ff', width: 1.2 },
-  test: { fill: '#0f141c', edge: '#9fd0ff', width: 1.2 },
-  verify: { fill: '#0d1a12', edge: INK.PE, width: 1.4 },
+const NODE_INK: Record<keyof typeof NODES, { fill: string; edge: string; width: number; head: number }> = {
+  hazard: { fill: '#1a160c', edge: INK.title, width: 1.6, head: 16 },
+  stop: { fill: '#200c0a', edge: INK.stop, width: 1.8, head: 0 },
+  evidence: { fill: '#0f141c', edge: '#9fd0ff', width: 1.2, head: 0 },
+  test: { fill: '#0f141c', edge: '#9fd0ff', width: 1.2, head: 0 },
+  verify: { fill: '#0d1a12', edge: INK.PE, width: 1.4, head: 0 },
 };
 
 function Drawing() {
   const ev = NODES.evidence;
   return (
     <Group>
-      {(Object.keys(NODES) as (keyof typeof NODES)[]).map((id) => {
-        const n = NODES[id];
-        const ink = NODE_INK[id];
-        return (
-          <Group key={id}>
-            <RoundedRect x={n.x} y={n.y} width={n.w} height={n.h} r={6} color={ink.fill} />
-            <RoundedRect x={n.x + 0.5} y={n.y + 0.5} width={n.w - 1} height={n.h - 1} r={6} style="stroke" strokeWidth={ink.width} color={ink.edge} />
-          </Group>
-        );
-      })}
-      {/* the evidence card's folded corner */}
-      <Path path={`M${ev.x + ev.w - 14} ${ev.y + 0.5} L${ev.x + ev.w - 0.5} ${ev.y + 14} L${ev.x + ev.w - 14} ${ev.y + 14} Z`} color="#2b3a4f" />
-      {/* the stop-work symbol */}
-      <Path path={octagon(STOP_SYMBOL.cx, STOP_SYMBOL.cy, STOP_SYMBOL.r)} color="#d8362a" />
-      <Path path={octagon(STOP_SYMBOL.cx, STOP_SYMBOL.cy, STOP_SYMBOL.r)} style="stroke" strokeWidth={1} color="#ffd0c8" />
-      <RoundedRect x={STOP_SYMBOL.cx - 6} y={STOP_SYMBOL.cy - 1.6} width={12} height={3.2} r={0.6} color="#ffffff" />
-      {/* arrows */}
+      {/* arrows first, so each box sits over its arrow's tail */}
       {(Object.keys(ARROWS) as (keyof typeof ARROWS)[]).map((id) => {
         const a = ARROWS[id];
         const c = id === 'stop' ? INK.stop : '#c9ccd2';
+        const w = id === 'stop' ? 2.6 : 2;
         return (
           <Group key={id}>
-            <Path path={a.d} style="stroke" strokeWidth={id === 'stop' ? 2.6 : 2} strokeJoin="round" color={c} />
-            <Path path={headDown(a.head.x, a.head.y)} color={c} />
+            <Group transform={[{ translateX: 0.8 }, { translateY: 1.2 }]}>
+              <Path path={mkP(a.d)} style="stroke" strokeWidth={w + 0.6} strokeJoin="round" color="rgba(0,0,0,0.5)" />
+            </Group>
+            <Path path={mkP(a.d)} style="stroke" strokeWidth={w} strokeJoin="round" color={c} />
+            <Path path={mkP(headDown(a.head.x, a.head.y))} color={c} />
           </Group>
         );
       })}
+      {(Object.keys(NODES) as (keyof typeof NODES)[]).map((id) => {
+        const n = NODES[id];
+        const ink = NODE_INK[id];
+        return <Card key={id} x={n.x} y={n.y} w={n.w} h={n.h} r={6} fill={ink.fill} edge={ink.edge} width={ink.width} head={ink.head} />;
+      })}
+      {/* the evidence card's folded corner: the fold and its shadow */}
+      <Path path={mkP(`M${ev.x + ev.w - 14} ${ev.y + 0.5} L${ev.x + ev.w - 0.5} ${ev.y + 14} L${ev.x + ev.w - 14} ${ev.y + 14} Z`)} color="#3a4d66" />
+      <Path path={mkP(`M${ev.x + ev.w - 14} ${ev.y + 14} L${ev.x + ev.w - 0.5} ${ev.y + 14} L${ev.x + ev.w - 2} ${ev.y + 16} L${ev.x + ev.w - 14} ${ev.y + 16} Z`)} color="rgba(0,0,0,0.35)" />
+      <Path path={mkP(`M${ev.x + ev.w - 14} ${ev.y + 0.5} L${ev.x + ev.w - 0.5} ${ev.y + 14}`)} style="stroke" strokeWidth={0.8} color="#9fd0ff" />
+      {/* the stop-work symbol */}
+      <StopSign d={octagon(STOP_SYMBOL.cx, STOP_SYMBOL.cy, STOP_SYMBOL.r)} cx={STOP_SYMBOL.cx} cy={STOP_SYMBOL.cy} r={STOP_SYMBOL.r} />
     </Group>
   );
 }
