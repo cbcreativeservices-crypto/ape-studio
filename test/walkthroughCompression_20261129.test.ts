@@ -632,10 +632,10 @@ describe('7. words: every instruction names what to tap, what opens, what to pic
       assert.ok(c.line.split(/(?<=\.)\s+/).length >= 2, `${c.id}: the result is its own sentence`);
     }
     // Where to look: the part of the display the control changes, by its on-screen name.
-    assert.match(tour('thresh').line, /The dashed line on IN moves with it\. The lower it sits, the deeper the GR graph dips\./);
+    assert.match(tour('thresh').line, /The dashed line moves with it\. The lower it sits, the deeper the GR graph dips\./);
     assert.match(tour('env').line, /GR graph/);
     assert.match(tour('makeup').line, /OUT/);
-    assert.match(tour('ratio').line, /A higher ratio makes the GR graph dip deeper and the TARGET line drop\./, 'the GR graph the card before it places under OUT');
+    assert.match(tour('ratio').line, /A higher ratio makes the GR graph dip deeper and OUT come closer to the THRESH line\./, 'the GR graph the card before it places under OUT');
     assert.match(tour('src').line, /IN/);
   });
   it('the effect described accurately, true for every option: MAKEUP turns the sound up, not its GR; the strip goes deeper with RATIO only "over THRESH"', () => {
@@ -773,14 +773,18 @@ describe('10. the display, pre-review and owner review 2026-12-01 (rules 36–39
     assert.match(dyn, />MODEL, NOT MEASURED</);
     assert.match(dyn, /`\$\{divMs\} ms \/ DIV`/);
     assert.match(dyn, />0 dB</);
-    assert.match(dyn, /`\$\{COMP_GR_MAX_DB\} dB`/);
+    assert.match(dyn, /`−\$\{COMP_GR_MAX_DB\} dB`/);
+    // Owner 2026-12-03: "written with the negative: -5dB -10dB -15dB".
+    assert.match(dyn, />−5 dB</);
+    assert.match(dyn, />−10 dB</);
+    assert.doesNotMatch(dyn, />5<\/Text>|>10<\/Text>/);
     assert.match(dyn, />BAR = NOW</);
-    // Owner 2026-12-02 ("when i change Ratios, i do not see results changing ... check for makeup gain as well"):
-    // the dashed TARGET line on OUT follows THRESH, RATIO and MAKEUP, and is named on the box.
-    assert.match(dyn, /const outDb = \(over > 0 \? thrG\.value \+ over \/ Math\.max\(ratG\.value, 1\) : DYN_PEAK_DB\) \+ mkG\.value;/);
-    assert.match(dyn, /<Path path=\{targetPath\} color=\{AMBER\}/);
-    // RATIO and MAKEUP slide in half steps (owner 2026-12-02): the key prints a half step as one decimal.
-    assert.match(dyn, /const targetText = `TARGET \$\{Number\.isInteger\(ratio\) \? ratio : ratio\.toFixed\(1\)\}:1/);
+    // Owner 2026-12-03 ("EXPLAIN why you have put a threshold with dotted lines displaying on the output"; then
+    // "Yes, do that"): the amber TARGET line on OUT read as a second threshold that followed the output. It is
+    // gone; the dashed THRESH line is ONE line across IN and OUT at the same height.
+    assert.doesNotMatch(dyn, /targetPath|targetText|TARGET \$/);
+    assert.match(dyn, /const yOff = A \* dynLin\(thrG\.value\);\s*p\.moveTo\(inX0, mid - yOff\);\s*p\.lineTo\(outX1, mid - yOff\);\s*p\.moveTo\(inX0, mid \+ yOff\);\s*p\.lineTo\(outX1, mid \+ yOff\);/);
+    for (const t of [...walk.tour.map((c) => c.line)]) assert.doesNotMatch(t, /TARGET/, t);
     // Owner 2026-12-02: the GR bar drops to the GR being written now, in the house level colors.
     assert.match(dyn, /if \(dNow > 0\.05\) \{\s*bar\.moveTo\(bx, COMP_GR_Y0\);\s*bar\.lineTo\(bx, COMP_GR_Y0 \+ dNow \* pxPerDb\);/);
     assert.match(ANIM, /const GR_BAR_STOPS = \[\.\.\.LOUDNESS_STOPS\]\.reverse\(\)/);

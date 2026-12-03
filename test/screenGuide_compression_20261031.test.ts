@@ -131,7 +131,7 @@ describe('3. each guide quotes its screen’s real names', () => {
       // dock keys and their choices (compConfig)
       // owner 2026-11-15: "build waves 1 thru 3" (D62 adoption plan, item CMP-02): plain ratio words and a SPEED key.
       'SPEED', 'MAKEUP', 'SOURCE', '4:1', '8:1', 'how fast it grabs', 'how fast it lets go', '0.5 ms FAST', '25 ms PUNCH', '100 ms', '+12 dB',
-      'BURST 1 kHz', 'CLICK 120', 'SINE 440 Hz', 'PINK NOISE', 'ATTACK', 'RELEASE', 'TARGET',
+      'BURST 1 kHz', 'CLICK 120', 'SINE 440 Hz', 'PINK NOISE', 'ATTACK', 'RELEASE',
       // the well
       'LAB NOTES', 'GAIN REDUCTION', 'DESIGNED RESPONSE', 'GUIDED LESSON', 'THE AUDIO PATH',
       // the stage badge + the CLICK drawing's note (fxAnim)
@@ -547,7 +547,7 @@ describe('7. the BURST: every SPEED setting shows, and the drawing matches the e
     const first = (a: number) => B.prof(-40, 4, a, 30).findIndex((g) => g > 0);
     assert.ok(first(0.5) <= 7 && first(25) >= first(0.5) + 8, `${first(0.5)} / ${first(25)}`);
     assert.match(GUIDES.learn.tryThis[1], /ATTACK 0\.5 ms FAST turns the whole burst down; 25 ms PUNCH lets its start through/);
-    assert.match(GUIDES.explore.seeing.join(' '), /The drawing is a model of the real 50 ms BURST\. The dashed TARGET line on OUT is where a burst would land if caught at once/);
+    assert.match(GUIDES.explore.seeing.join(' '), /The drawing is a model of the real 50 ms BURST\. The dashed THRESH line runs across IN and OUT at the same level\./);
   });
   it('the live GR moves on the BURST: a 50 ms poll reads more than one value', () => {
     const polls = run(burst, -40, 4, 5, 120, false).polls.map((p) => +p.toFixed(1));

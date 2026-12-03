@@ -2870,35 +2870,19 @@ function CompFlow({
     return p;
   }, [A, topLin, mid, outX0, outX1]);
 
-  /** THE TARGET LINE on OUT (owner 2026-12-02: "when i change Ratios, i do
-   *  not see results changing in display above ... check for makeup gain as
-   *  well. If the user adjusts it - it should be visually shown"). The level
-   *  the click's peak comes out at if the compressor caught it at once: over
-   *  the threshold by X dB, it comes out over by X / RATIO, plus MAKEUP. It
-   *  moves with THRESH, RATIO and MAKEUP every time. The amber spike is what
-   *  really comes out; the gap between them is what ATTACK lets through. */
-  const targetPath = useDerivedValue(() => {
-    const p = Skia.Path.Make();
-    const over = DYN_PEAK_DB - thrG.value;
-    const outDb = (over > 0 ? thrG.value + over / Math.max(ratG.value, 1) : DYN_PEAK_DB) + mkG.value;
-    const y = (A * Math.pow(10, outDb / 20)) / topLin;
-    p.moveTo(outX0, mid - y);
-    p.lineTo(outX1, mid - y);
-    p.moveTo(outX0, mid + y);
-    p.lineTo(outX1, mid + y);
-    return p;
-  }, [thrG, ratG, mkG, A, topLin, mid, outX0, outX1]);
-
-  /** The dashed THRESH line on IN, at its LINEAR height (as the wave). */
+  /** The dashed THRESH line, ONE line across IN and OUT at the same height
+   *  (owner 2026-12-03: the amber TARGET line on OUT read as a second
+   *  threshold that moved with the output; "Yes, do that"). The burst goes
+   *  in over it and comes out closer to it. */
   const guidePath = useDerivedValue(() => {
     const p = Skia.Path.Make();
     const yOff = A * dynLin(thrG.value);
     p.moveTo(inX0, mid - yOff);
-    p.lineTo(inX1, mid - yOff);
+    p.lineTo(outX1, mid - yOff);
     p.moveTo(inX0, mid + yOff);
-    p.lineTo(inX1, mid + yOff);
+    p.lineTo(outX1, mid + yOff);
     return p;
-  }, [thrG, inX0, inX1, mid, A]);
+  }, [thrG, inX0, outX1, mid, A]);
 
   /** The wave box's faint divisions: one per COMP_GR_DIV_MS, as the GR graph. */
   const zoomGrid = useMemo(() => {
@@ -3115,8 +3099,6 @@ function CompFlow({
   /** The threshold line's key, on the IN side of the top row: the bezel's and
    *  the slider's own name and number (THRESHOLD itself does not fit at 375). */
   const thrText = `THRESH ${Math.round(thresholdDb)} dB`;
-  /** The TARGET line's key: the ratio, and the makeup when there is any. */
-  const targetText = `TARGET ${Number.isInteger(ratio) ? ratio : ratio.toFixed(1)}:1${makeupDb > 0 ? ` +${Number.isInteger(makeupDb) ? makeupDb : makeupDb.toFixed(1)} dB` : ''}`;
   // What the IN half is (RN text, ≥ 9 pt). A steady source holds the GR
   // still, so SPEED cannot show on it: TRY CLICK, as Delay and Reverb do.
   const note =
@@ -3156,14 +3138,6 @@ function CompFlow({
               <Text style={[flowStyles.note, flowStyles.noteChip, { fontSize: 10 * ts, left: 6 * ts, bottom: 2 * ts, color: DIM, paddingHorizontal: 2 * ts, borderRadius: 3 * ts }]} {...fitValue(10 * ts)}>
                 {note}
               </Text>
-              {/* The TARGET line's key, in OUT's bottom row (the time scale is
-                  the GR graph's, named under it). */}
-              <View style={[flowStyles.keyRow, flowStyles.noteChip, { left: (outX0 + 6) * ts, bottom: 2 * ts, maxWidth: Math.max(0, outX1 - outX0 - 12) * ts, gap: 3 * ts, paddingHorizontal: 2 * ts, borderRadius: 3 * ts }]}>
-                <LineSample ts={ts} color={AMBER} dash={5} gap={3} />
-                <Text style={[flowStyles.keyTxt, { fontSize: 9 * ts, color: AMBER }]} {...fitValue(9 * ts)}>
-                  {targetText}
-                </Text>
-              </View>
             </>
           }
         >
@@ -3180,9 +3154,6 @@ function CompFlow({
           </Path>
           <Path path={dryOutPath} color={DIM} style="stroke" strokeWidth={1} opacity={0.7}>
             <DashPathEffect intervals={[3, 2]} />
-          </Path>
-          <Path path={targetPath} color={AMBER} style="stroke" strokeWidth={1.2} opacity={0.9}>
-            <DashPathEffect intervals={[5, 3]} />
           </Path>
           <FlowGlow path={outPath} width={2} gradH={hw} gradY={[mid - A, mid + A]} />
           {/* The NOW level bars in the house level colors (levelColor.ts). */}
@@ -3228,9 +3199,12 @@ function CompFlow({
         <Text style={[flowStyles.stripDim, lbl(6, 40, gut - 40, 'left')]}>{`${divMs} ms / DIV`}</Text>
         {grPeakDb > COMP_GR_MAX_DB ? <Text style={[flowStyles.stripTxt, lbl(6, 51, gut - 40, 'left'), { color: AMBER }]}>{`DEEPER THAN ${COMP_GR_MAX_DB} dB`}</Text> : null}
         <Text style={[flowStyles.stripTxt, lbl(gut - 34, COMP_GR_Y0 - 6, 32, 'right')]}>0 dB</Text>
-        <Text style={[flowStyles.stripTxt, lbl(gut - 34, COMP_GR_Y0 + 5 * pxPerDb - 6, 32, 'right')]}>5</Text>
-        <Text style={[flowStyles.stripTxt, lbl(gut - 34, COMP_GR_Y0 + 10 * pxPerDb - 6, 32, 'right')]}>10</Text>
-        <Text style={[flowStyles.stripTxt, lbl(gut - 34, grFloorY - 6, 32, 'right')]}>{`${COMP_GR_MAX_DB} dB`}</Text>
+        {/* Written with the minus and dB on every step (owner 2026-12-03: "Make
+            sure it is written with the negative: -5dB -10dB -15dB"): the
+            graph shows the level being taken away. */}
+        <Text style={[flowStyles.stripTxt, lbl(gut - 40, COMP_GR_Y0 + 5 * pxPerDb - 6, 38, 'right')]}>−5 dB</Text>
+        <Text style={[flowStyles.stripTxt, lbl(gut - 40, COMP_GR_Y0 + 10 * pxPerDb - 6, 38, 'right')]}>−10 dB</Text>
+        <Text style={[flowStyles.stripTxt, lbl(gut - 40, grFloorY - 6, 38, 'right')]}>{`−${COMP_GR_MAX_DB} dB`}</Text>
         {burst ? null : (
           <>
             <Text style={[flowStyles.stripDim, lbl(gx0, grFloorY + 1, 40, 'left')]}>0 s</Text>

@@ -74,7 +74,7 @@ export const COMPRESSION_SCREEN_GUIDES: Record<CompressionScreenId, ScreenGuide>
     seeing: [
       'Each burst travels IN, through COMP, to OUT, slowed down; the GR graph dips under it. OUT shows it turned down. Dashed: threshold.',
       'THRESH and RATIO show your settings. GR is gain reduction, the dB being turned down now (— dB if stopped); the ladder at right echoes it.',
-      'The drawing is a model of the real 50 ms BURST. The dashed TARGET line on OUT is where a burst would land if caught at once.',
+      'The drawing is a model of the real 50 ms BURST. The dashed THRESH line runs across IN and OUT at the same level.',
     ],
     control: [
       'Tap ▶ in the header or the display to play the SOURCE through the compressor; ■ stops it. Drag the THRESH fader from −50 to −10 dB.',

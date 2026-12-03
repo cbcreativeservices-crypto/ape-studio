@@ -1183,7 +1183,8 @@ export function GrLadder({
       aria-valuenow={grDb}
       aria-valuetext={`${grDb.toFixed(1)} decibels of reduction`}
     >
-      <Text style={[ladderStyles.head, { fontSize: 9 * s, letterSpacing: 1.2 * s }]}>GR</Text>
+      {/* Amber like the GR graph's own name (owner 2026-12-03). */}
+      <Text style={[ladderStyles.head, { fontSize: 9 * s, letterSpacing: 1.2 * s, color: colors.amber }]}>GR</Text>
       <View style={[ladderStyles.body, { gap: 3 * s }]}>
         <View style={[ladderStyles.stack, { gap: SEG_GAP, padding: STACK_PAD, borderRadius: 3 * s }]}>
           {Array.from({ length: segs }, (_, i) => (
