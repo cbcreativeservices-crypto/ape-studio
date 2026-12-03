@@ -130,7 +130,7 @@ describe('3. each guide quotes its screen’s real names', () => {
       'THRESH', 'RATIO', '— dB',
       // dock keys and their choices (compConfig)
       // owner 2026-11-15: "build waves 1 thru 3" (D62 adoption plan, item CMP-02): plain ratio words and a SPEED key.
-      'SPEED', 'MAKEUP', 'SOURCE', '2:1 GENTLE', '4:1', '8:1', '20:1 ALMOST A WALL', 'how fast it grabs', 'how fast it lets go', '0.5 ms FAST', '25 ms PUNCH', '100 ms', '+6 dB',
+      'SPEED', 'MAKEUP', 'SOURCE', '4:1', '8:1', 'how fast it grabs', 'how fast it lets go', '0.5 ms FAST', '25 ms PUNCH', '100 ms', '+12 dB',
       'BURST 1 kHz', 'CLICK 120', 'SINE 440 Hz', 'PINK NOISE', 'ATTACK', 'RELEASE', 'TARGET',
       // the well
       'LAB NOTES', 'GAIN REDUCTION', 'DESIGNED RESPONSE', 'GUIDED LESSON', 'THE AUDIO PATH',
@@ -277,14 +277,17 @@ describe('4. the TRY THIS numbers follow from the lab and the engine', () => {
   it('the guide states exactly those readings', () => {
     const t = GUIDES.explore.tryThis;
     assert.match(t[0], /THRESH at −30 dB: GR holds at about 6 dB\. Ride THRESH up to −20 dB: GR falls to 0\.0/);
-    assert.match(t[1], /2:1 GENTLE about 4 dB, 4:1 about 6, 8:1 about 7, 20:1 about 8/);
+    // RATIO is a slider since owner 2026-12-02.
+    assert.match(t[1], /drag RATIO: 2:1 about 4 dB, 4:1 about 6, 8:1 about 7, 20:1 about 8/);
+    assert.match(COMP, /fader: \{\s*min: 1, max: 20, log: true, snap: compRatioSnap,/);
+    assert.match(COMP, /fader: \{ min: 0, max: 12, snap: \(v\) => Math\.round\(v \* 2\) \/ 2, format: compMakeupText, home: 0 \}/);
     assert.match(t[2], /On BURST 1 kHz at THRESH −40 dB, step ATTACK: GR PEAK reads 14\.6 dB at 0\.5 ms FAST, 12\.7 at 5 ms, 8\.1 at 25 ms PUNCH, 1\.5 at 100 ms\./);
     assert.match(GUIDES.learn.tryThis[0], /12 × \(1 − 1\/4\) = 9 dB of gain reduction, so the output sits 3 dB over the threshold/);
     // …the same kind of sum as the check's first question (8 dB over at 4:1 →
     // '2 dB'), with other numbers, so no guide step hands over that answer
     assert.match(CHECKS, /input rises 8 dB above the threshold[\s\S]*?correct: '2 dB'/);
     for (const gd of Object.values(GUIDES)) assert.doesNotMatch(textOf(gd), /8 ÷ 4|8 dB over at 4:1|8 dB over leaves 2/);
-    assert.match(GUIDES.check.tryThis[0], /SINE 440 Hz at THRESH −30 dB and step RATIO from 2:1 GENTLE to 20:1 ALMOST A WALL: GR grows from about 4 to 8 dB/);
+    assert.match(GUIDES.check.tryThis[0], /SINE 440 Hz at THRESH −30 dB and drag RATIO from 2:1 to 20:1: GR grows from about 4 to 8 dB/);
     assert.match(GUIDES.explore.changes.join(' '), /At the start \(BURST 1 kHz, ATTACK 5 ms, RELEASE 30 ms\) GR PEAK reads 12\.7 dB, back to 0 within 100 ms/);
     assert.doesNotMatch(textOf(GUIDES.explore), /at the start GR reads 0\.0/);
     assert.match(COMP, /label: 'THRESHOLD', short: 'THRESH'[\s\S]*?initial: -40,/);
@@ -608,7 +611,8 @@ describe('8. one burst a second, held still: the pace, the close-up, RELEASE 30'
     assert.ok(front(425, 300, 1) > 150 && front(849, 300, 1) < 350);
     assert.ok(front(900, 300, 1) < -1e8, 'nothing drawn between trips');
     assert.match(ANIM, /const p = Skia\.Path\.Make\(\);\s*(?:\/\/[^\n]*\n\s*)*if \(burst\) return p;\s*const now = hitNowMs/, 'no NOW bars on the burst');
-    assert.match(ANIM, /const glow = useDerivedValue\(\(\) => \(burst \? 0 :/);
+    assert.match(ANIM, /const glow = useDerivedValue\(\(\) => \(burst \|\| ping \? 0 :/, 'COMP never flashes: dark on the BURST and the CLICK');
+    assert.doesNotMatch(ANIM, /beatEnv/);
     assert.match(ANIM, /return \{ area: p, bar, dbNow: 0 \};/, 'the GR graph has no NOW bar on the burst');
   });
   it('the drawing says it is slowed (honest about time)', () => {

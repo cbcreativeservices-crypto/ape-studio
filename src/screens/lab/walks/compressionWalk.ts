@@ -9,7 +9,8 @@
  *
  * THE PAGE (fxLabConfigs.tsx compConfig, FxLabScreen fxWalkName):
  *   dock, in order — THRESH (THRESHOLD, the teaching slider, on the lane when
- *   the page opens: −50 … −10 dB, whole dB) · RATIO (2:1 GENTLE / 4:1 MEDIUM /
+ *   the page opens: −50 … −10 dB, whole dB) · RATIO (a slider since owner
+ *   2026-12-02, 1:1 … 20:1, the old chips
  *   8:1 STRONG / 20:1 ALMOST A WALL) · SPEED (the group key `env`: ATTACK
  *   0.5 ms FAST / 5 ms / 25 ms PUNCH / 100 ms and RELEASE 30 / 120 / 500 ms,
  *   chips `chip:attack` / `chip:release`) · MAKEUP (0 dB / +6 dB) · SOURCE
@@ -115,13 +116,13 @@ const NEEDS = {
   /** "3–5 dB" and "about 1 dB lower" hold at −40 only (−35: 1.7 dB, −45: 9.2 dB). */
   thresh40: { rule: { param: 'thresh', eq: -40 }, restore: 'Drag the THRESH (THRESHOLD) slider back to −40 dB (decibels), the level this step uses.', tap: ['lane:thresh'] },
   /** GR PEAK 12.7 / 14.6 / 8.1 hold at 4:1 only (2:1 8.4, 8:1 14.8, 20:1 16.0 at 5 ms). */
-  ratio4: { rule: { param: 'ratio', eq: 4 }, restore: 'Tap RATIO and pick 4:1 MEDIUM, the setting this step uses.', tap: ['key:ratio', 'chip:ratio'] },
+  ratio4: { rule: { param: 'ratio', near: 4, tol: 0.25 }, restore: 'Drag the RATIO slider back to 4:1, the setting this step uses.', tap: ['lane:ratio'] },
   /** GR PEAK reads 12.7, and the GR graph is back at 0 dB in the close-up,
    *  only at RELEASE 30 ms (120 ms: 12.9, 500 ms: 13.0). The SINE steps quote
    *  the opening RELEASE 30 (as they always quoted the opening value). */
   release30: { rule: { param: 'release', eq: 30 }, restore: 'Tap SPEED and, under RELEASE, pick 30 ms (milliseconds), the setting this step uses.', tap: ['key:env', 'chip:release'] },
   /** +6 dB draws the burst bigger on OUT ("drawn smaller than on IN" holds at 0 dB). */
-  makeup0: { rule: { param: 'makeup', eq: 0 }, restore: 'Tap MAKEUP and pick 0 dB (decibels), the setting this step uses.', tap: ['key:makeup', 'chip:makeup'] },
+  makeup0: { rule: { param: 'makeup', near: 0, tol: 0.25 }, restore: 'Drag the MAKEUP slider back to 0 dB (decibels), the setting this step uses.', tap: ['lane:makeup'] },
 } satisfies Record<string, Requirement>;
 
 /** "First, …" while ▶ is stopped (shown only while unmet; part of the done rule). */
@@ -195,15 +196,17 @@ export const COMPRESSION_WALK: Walk | undefined = {
       tapTargets: ['lane:thresh'],
       requires: [BURST_ON_GLASS],
     },
-    controlCard(
-      'ratio',
-      'key:ratio',
-      'RATIO',
-      'Tap RATIO. A row of settings opens. Pick 2:1 GENTLE, 4:1 MEDIUM, 8:1 STRONG or 20:1 ALMOST A WALL. RATIO sets how hard a burst over THRESH is turned down. A higher ratio makes the GR graph dip deeper.',
-      ['bezel:ratio', 'comp.gr'],
-      ['key:ratio'],
-      [BURST_ON_GLASS],
-    ),
+    // RATIO and MAKEUP are sliders (owner 2026-12-02): like THRESH, the card
+    // puts its slider on the lane (rule 42) and lights the parts it moves.
+    {
+      id: 'ratio',
+      anchor: ['lane:ratio', 'key:ratio', 'bezel:ratio', 'comp.out', 'comp.gr'],
+      title: 'RATIO',
+      line: 'RATIO sets how hard a burst over THRESH is turned down. Drag the RATIO slider from 1:1 to 20:1. A higher ratio makes the GR graph dip deeper and the TARGET line drop.',
+      introduces: ['lane:ratio', 'key:ratio'],
+      tapTargets: ['lane:ratio'],
+      requires: [BURST_ON_GLASS],
+    },
     controlCard(
       'env',
       'key:env',
@@ -213,15 +216,15 @@ export const COMPRESSION_WALK: Walk | undefined = {
       ['key:env'],
       [BURST_ON_GLASS],
     ),
-    controlCard(
-      'makeup',
-      'key:makeup',
-      'MAKEUP',
-      'Tap MAKEUP. A row of settings opens. Pick 0 dB or +6 dB. MAKEUP turns up everything that leaves the compressor. At +6 dB the wave on OUT is drawn bigger, but the GR graph stays the same.',
-      ['comp.out', 'comp.gr'],
-      ['key:makeup'],
-      [],
-    ),
+    {
+      id: 'makeup',
+      anchor: ['lane:makeup', 'key:makeup', 'comp.out', 'comp.gr'],
+      title: 'MAKEUP',
+      line: 'MAKEUP turns up everything that leaves the compressor. Drag the MAKEUP slider from 0 dB to +12 dB (decibels). The burst on OUT is drawn bigger, but the GR graph stays the same.',
+      introduces: ['lane:makeup', 'key:makeup'],
+      tapTargets: ['lane:makeup'],
+      requires: [],
+    },
     controlCard(
       'src',
       'key:src',
@@ -294,14 +297,14 @@ export const COMPRESSION_WALK: Walk | undefined = {
         all: [
           { param: 'attack', eq: 5 },
           { state: 'source', eq: 'sine' },
-          { param: 'ratio', eq: 4 },
+          { param: 'ratio', near: 4, tol: 0.25 },
           { state: 'playing' },
           { seq: [{ param: 'thresh', near: -30, tol: 0.5 }, { param: 'thresh', near: -20, tol: 0.5 }] },
         ],
       },
       keep: [KEEP_PLAYING],
       requires: [NEEDS.playing, NEEDS.sine],
-      tapTargets: ['play', 'key:env', 'chip:attack', 'key:src', 'chip:src', 'key:ratio', 'chip:ratio', 'lane:thresh'],
+      tapTargets: ['play', 'key:env', 'chip:attack', 'key:src', 'chip:src', 'lane:ratio', 'lane:thresh'],
       anchor: ['lane:thresh', 'bezel:thresh', 'bezel:gr', 'comp.out', 'comp.gr'],
       noticeAnchor: ['bezel:gr', 'comp.ladder', 'comp.gr'],
     },
@@ -312,18 +315,18 @@ export const COMPRESSION_WALK: Walk | undefined = {
     // exactly −30. Live GR: ▶ first.
     {
       id: 'compression.ratio',
-      doneLine: 'You tried RATIO from 2:1 GENTLE up to 20:1 ALMOST A WALL.',
+      doneLine: 'You moved RATIO from 2:1 up to 20:1.',
       done: {
         all: [
           { param: 'thresh', near: -30, tol: 0.5 },
           { state: 'playing' },
-          { seq: [{ param: 'ratio', eq: 2 }, { param: 'ratio', eq: 4 }, { param: 'ratio', eq: 8 }, { param: 'ratio', eq: 20 }] },
+          { seq: [{ param: 'ratio', near: 2, tol: 0.25 }, { param: 'ratio', near: 4, tol: 0.25 }, { param: 'ratio', near: 8, tol: 0.25 }, { param: 'ratio', near: 20, tol: 0.5 }] },
         ],
       },
       keep: [KEEP_PLAYING],
       requires: [NEEDS.playing, NEEDS.sine],
-      tapTargets: ['play', 'lane:thresh', 'key:ratio', 'chip:ratio'],
-      anchor: ['lane:thresh', 'bezel:thresh', 'key:ratio', 'bezel:ratio', 'bezel:gr', 'comp.gr'],
+      tapTargets: ['play', 'lane:thresh', 'lane:ratio'],
+      anchor: ['lane:thresh', 'bezel:thresh', 'lane:ratio', 'bezel:ratio', 'bezel:gr', 'comp.gr'],
       noticeAnchor: ['bezel:gr', 'comp.ladder', 'comp.gr'],
     },
     // 5 · "Tap MAKEUP and pick +6 dB from its row of settings." OUT grows on
@@ -331,11 +334,11 @@ export const COMPRESSION_WALK: Walk | undefined = {
     {
       id: 'compression.makeup',
       doneLine: 'You set MAKEUP to +6 dB.',
-      done: { all: [{ param: 'makeup', eq: 6 }, { state: 'playing' }] },
+      done: { all: [{ param: 'makeup', near: 6, tol: 0.25 }, { state: 'playing' }] },
       keep: [KEEP_PLAYING],
       requires: [NEEDS.playing],
-      tapTargets: ['play', 'key:makeup', 'chip:makeup'],
-      anchor: ['key:makeup', 'bezel:gr', 'comp.out'],
+      tapTargets: ['play', 'lane:makeup'],
+      anchor: ['lane:makeup', 'bezel:gr', 'comp.out'],
       noticeAnchor: ['comp.out', 'bezel:gr', 'comp.gr'],
     },
   ]),
@@ -343,5 +346,5 @@ export const COMPRESSION_WALK: Walk | undefined = {
   // ATTACK and RELEASE live in the SPEED tray; ▶, the source and its tempo have keys of their own.
   paramControls: { attack: 'env', release: 'env', source: 'src', playing: 'play', tempo: 'src' },
   labels: { thresh: 'THRESH', ratio: 'RATIO', env: 'SPEED', attack: 'ATTACK', release: 'RELEASE', makeup: 'MAKEUP', src: 'SOURCE' },
-  introduces: ['display', 'bezel:thresh', 'bezel:ratio', 'bezel:gr', 'lane:thresh', 'key:thresh', 'key:ratio', 'key:env', 'key:makeup', 'key:src', 'play'],
+  introduces: ['display', 'bezel:thresh', 'bezel:ratio', 'bezel:gr', 'lane:thresh', 'key:thresh', 'lane:ratio', 'key:ratio', 'key:env', 'lane:makeup', 'key:makeup', 'key:src', 'play'],
 };

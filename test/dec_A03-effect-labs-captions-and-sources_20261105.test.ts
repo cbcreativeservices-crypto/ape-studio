@@ -228,7 +228,7 @@ describe('decision 20: RATIO and THRESH show on the compressor’s CLICK', () =>
   // the wave box zoomed in on one click and the GR graph scrolling under it.
   it('it is drawn for the compressor alone, in its own strip, with a readout that fits', () => {
     const flow = ANIM.slice(ANIM.indexOf('function CompFlow'), ANIM.indexOf('function distCycle'));
-    assert.match(flow, /<Path path=\{grPath\} color=\{AMBER\} opacity=\{0\.4\} \/>/);
+    assert.match(flow, /<Path path=\{grPath\} opacity=\{0\.45\}>\s*<LinearGradient[^>]*colors=\{GR_BAR_STOPS/);
     assert.doesNotMatch(ANIM.slice(ANIM.indexOf('function DynamicsFlow'), ANIM.indexOf('function CompFlow')), /grPath/);
     assert.match(flow, /if \(ping\) \{\s*const aAtk = 1 - Math\.exp\(-PING_DT \/ atk\);/);
     assert.match(flow, /\{\.\.\.fitValue\(10 \* ts\)\}/);

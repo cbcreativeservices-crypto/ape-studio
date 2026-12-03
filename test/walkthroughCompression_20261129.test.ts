@@ -87,10 +87,11 @@ const grouped = (p: { id: string }) => GROUPS.some((g) => g.members.includes(`P.
 /** What each control can reach, read from the source and pinned here. */
 const REACH: Record<string, { min: number; max: number } | number[]> = {
   thresh: { min: -50, max: -10 },
-  ratio: [2, 4, 8, 20],
+  // RATIO and MAKEUP are sliders since owner 2026-12-02 ("add the sliders").
+  ratio: { min: 1, max: 20 },
   attack: [0.5, 5, 25, 100],
   release: [30, 120, 500],
-  makeup: [0, 6],
+  makeup: { min: 0, max: 12 },
   // The CLICK's tempo on the SOURCE slider (fxClickTempo clickTempoRange(120): 60–240 BPM).
   tempo: { min: 60, max: 240 },
 };
@@ -365,9 +366,9 @@ describe('4. tap targets: named, registered, in word order', () => {
     for (const c of walk.tour.filter((x) => !['display', 'gr', 'readouts'].includes(x.id))) assert.deepEqual(c.tapTargets, (c.introduces ?? []).slice(0, 1), c.id);
     assert.deepEqual(step('compression.play').tapTargets, ['lane:thresh', 'key:env', 'chip:attack', 'key:src', 'chip:src', 'play']);
     assert.deepEqual(step('compression.attack').tapTargets, ['lane:thresh', 'key:env', 'chip:attack']);
-    assert.deepEqual(step('compression.threshold').tapTargets, ['play', 'key:env', 'chip:attack', 'key:src', 'chip:src', 'key:ratio', 'chip:ratio', 'lane:thresh']);
-    assert.deepEqual(step('compression.ratio').tapTargets, ['play', 'lane:thresh', 'key:ratio', 'chip:ratio']);
-    assert.deepEqual(step('compression.makeup').tapTargets, ['play', 'key:makeup', 'chip:makeup']);
+    assert.deepEqual(step('compression.threshold').tapTargets, ['play', 'key:env', 'chip:attack', 'key:src', 'chip:src', 'lane:ratio', 'lane:thresh']);
+    assert.deepEqual(step('compression.ratio').tapTargets, ['play', 'lane:thresh', 'lane:ratio']);
+    assert.deepEqual(step('compression.makeup').tapTargets, ['play', 'lane:makeup']);
   });
   const now = (id: string, st: Record<string, unknown>, tray: string | null = null, blocked?: Record<string, string>) => {
     const s = step(id);
@@ -387,9 +388,9 @@ describe('4. tap targets: named, registered, in word order', () => {
     // Step 4 after step 3 (THRESH at −20): ▶ while stopped, then THRESH back, then RATIO.
     assert.deepEqual(now('compression.ratio', { source: 'sine', thresh: -20 }), ['play']);
     assert.deepEqual(now('compression.ratio', { source: 'sine', thresh: -20, playing: true }), ['lane:thresh']);
-    assert.deepEqual(now('compression.ratio', { source: 'sine', thresh: -30, playing: true }), ['key:ratio']);
+    assert.deepEqual(now('compression.ratio', { source: 'sine', thresh: -30, playing: true }), ['lane:ratio']);
     // On the web ▶ is blocked: it never pulses.
-    assert.deepEqual(now('compression.makeup', {}, null, { playing: 'web' }), ['key:makeup']);
+    assert.deepEqual(now('compression.makeup', {}, null, { playing: 'web' }), ['lane:makeup']);
   });
 });
 
@@ -434,8 +435,8 @@ describe('5. the text is always true for what is on screen', () => {
   it('step 1’s NOTICE numbers (GR PEAK 12.7 dB, back at 0 dB, drawn smaller on OUT) need THRESH −40, the BURST, RATIO 4:1, RELEASE 30 ms and MAKEUP 0 dB', () => {
     const need = (step('compression.play').requires ?? []).map((r) => JSON.stringify(r.rule)).sort();
     assert.deepEqual(need, [
-      { param: 'makeup', eq: 0 },
-      { param: 'ratio', eq: 4 },
+      { param: 'makeup', near: 0, tol: 0.25 },
+      { param: 'ratio', near: 4, tol: 0.25 },
       { param: 'release', eq: 30 },
       { param: 'thresh', eq: -40 },
       { state: 'source', eq: 'burst' },
@@ -451,8 +452,8 @@ describe('5. the text is always true for what is on screen', () => {
   it('step 2’s NOTICE (GR PEAK 8.1 then 14.6 dB) needs the BURST, RATIO 4:1, RELEASE 30 ms and MAKEUP 0 dB; THRESH −40 is a keep', () => {
     const s2 = step('compression.attack');
     assert.deepEqual((s2.requires ?? []).map((r) => JSON.stringify(r.rule)).sort(), [
-      { param: 'makeup', eq: 0 },
-      { param: 'ratio', eq: 4 },
+      { param: 'makeup', near: 0, tol: 0.25 },
+      { param: 'ratio', near: 4, tol: 0.25 },
       { param: 'release', eq: 30 },
       { state: 'source', eq: 'burst' },
     ].map((x) => JSON.stringify(x)).sort());
@@ -599,7 +600,7 @@ describe('7. words: every instruction names what to tap, what opens, what to pic
   const quoted = (t: string): string[] =>
     [...t.matchAll(/20:1 ALMOST A WALL|\d+:1(?: GENTLE| MEDIUM| STRONG)?|0\.5 ms FAST|25 ms PUNCH|\b\d+ ms\b|\+6 dB|\b0 dB|BURST 1 kHz|CLICK 120|SINE 440 Hz|PINK NOISE/g)].map((m) => m[0]);
   const texts = () => [
-    ...walk.tour.map((c) => ({ id: `tour.${c.id}`, text: c.line, tray: ['ratio', 'env', 'makeup', 'src'].includes(c.id) })),
+    ...walk.tour.map((c) => ({ id: `tour.${c.id}`, text: c.line, tray: ['env', 'src'].includes(c.id) })),
     ...walk.tour.flatMap((c) => (c.requires ?? []).map((r) => ({ id: `tour.${c.id}.restore`, text: r.restore, tray: false }))),
     ...walk.steps.map((s) => ({ id: s.id, text: [...(s.keep ?? []).map((k) => k.hint), s.do].join(' '), tray: false })),
     ...walk.steps.flatMap((s) => (s.requires ?? []).map((r) => ({ id: `${s.id}.restore`, text: r.restore, tray: false }))),
@@ -611,13 +612,14 @@ describe('7. words: every instruction names what to tap, what opens, what to pic
       assert.match(t.text, /\b[Pp]ick\b/, `${t.id}: does not say what to pick`);
       assert.ok(quoted(t.text).length > 0, t.id);
     }
-    assert.match(tour('ratio').line, /Pick 2:1 GENTLE, 4:1 MEDIUM, 8:1 STRONG or 20:1 ALMOST A WALL/);
+    assert.match(tour('ratio').line, /Drag the RATIO slider from 1:1 to 20:1\./);
     assert.match(tour('env').line, /Pick ATTACK 0\.5 ms FAST, 5 ms, 25 ms PUNCH or 100 ms \(milliseconds\)\. Pick RELEASE 30 ms, 120 ms or 500 ms\./);
-    assert.match(tour('makeup').line, /Pick 0 dB or \+6 dB/);
+    assert.match(tour('makeup').line, /Drag the MAKEUP slider from 0 dB to \+12 dB \(decibels\)\./);
     assert.match(tour('src').line, /Pick BURST 1 kHz \(kilohertz\), CLICK 120, SINE 440 Hz \(hertz\) or PINK NOISE/);
   });
   it('RATCHET: every option label quoted is drawn on the page, character for character', () => {
-    for (const t of texts()) for (const q of quoted(t.text)) assert.ok(LABELS.has(q) || [...LABELS].some((l) => l.startsWith(`${q} `)), `${t.id}: "${q}" is not a label on the page`);
+    // A slider's end (RATIO 1:1) is printed on its lane, not as a chip.
+    for (const t of texts()) for (const q of quoted(t.text)) assert.ok(LABELS.has(q) || [...LABELS].some((l) => l.startsWith(`${q} `)) || (q === '1:1' && /RATIO slider/.test(t.text)), `${t.id}: "${q}" is not a label on the page`);
   });
   it('RATCHET (addendum): ATTACK and RELEASE are reached through SPEED, and the walk’s own lines say so', () => {
     for (const t of [...walk.steps.flatMap((s) => (s.keep ?? []).map((k) => k.hint)), ...walk.steps.flatMap((s) => (s.requires ?? []).map((r) => r.restore))]) {
@@ -626,19 +628,19 @@ describe('7. words: every instruction names what to tap, what opens, what to pic
   });
   it('action → result: the tap first, then (its own sentence) what changes and where to look', () => {
     for (const c of walk.tour.filter((x) => ['thresh', 'ratio', 'env', 'makeup', 'src'].includes(x.id))) {
-      assert.match(c.line, c.id === 'thresh' ? /Drag the slider/ : /^Tap [A-Z]+\b/, c.id);
+      assert.match(c.line, c.id === 'thresh' ? /Drag the slider/ : c.id === 'ratio' || c.id === 'makeup' ? /Drag the (RATIO|MAKEUP) slider/ : /^Tap [A-Z]+\b/, c.id);
       assert.ok(c.line.split(/(?<=\.)\s+/).length >= 2, `${c.id}: the result is its own sentence`);
     }
     // Where to look: the part of the display the control changes, by its on-screen name.
     assert.match(tour('thresh').line, /The dashed line on IN moves with it\. The lower it sits, the deeper the GR graph dips\./);
     assert.match(tour('env').line, /GR graph/);
     assert.match(tour('makeup').line, /OUT/);
-    assert.match(tour('ratio').line, /A higher ratio makes the GR graph dip deeper\./, 'the GR graph the card before it places under OUT');
+    assert.match(tour('ratio').line, /A higher ratio makes the GR graph dip deeper and the TARGET line drop\./, 'the GR graph the card before it places under OUT');
     assert.match(tour('src').line, /IN/);
   });
   it('the effect described accurately, true for every option: MAKEUP turns the sound up, not its GR; the strip goes deeper with RATIO only "over THRESH"', () => {
     // Rule 4D: a sound gets louder, its wave on the display gets bigger.
-    assert.match(tour('makeup').line, /MAKEUP turns up everything that leaves the compressor\. At \+6 dB the wave on OUT is drawn bigger, but the GR graph stays the same\./);
+    assert.match(tour('makeup').line, /MAKEUP turns up everything that leaves the compressor\. Drag the MAKEUP slider from 0 dB to \+12 dB \(decibels\)\. The burst on OUT is drawn bigger, but the GR graph stays the same\./);
     assert.doesNotMatch(tour('makeup').line, /past (its|the) dotted outline/, 'at 0.5 ms FAST the spike stays 4 dB under it even at +6 dB');
     assert.match(tour('ratio').line, /a burst over THRESH is turned down/);
     // Rule 34: the dynamics words are said in everyday words the first time.
@@ -705,7 +707,7 @@ describe('8. the opening card, abbreviations, done lines', () => {
       'You picked BURST 1 kHz and pressed play.',
       'You picked ATTACK 25 ms PUNCH, then 0.5 ms FAST.',
       'You moved THRESH from −30 dB up to −20 dB.',
-      'You tried RATIO from 2:1 GENTLE up to 20:1 ALMOST A WALL.',
+      'You moved RATIO from 2:1 up to 20:1.',
       'You set MAKEUP to +6 dB.',
     ]);
   });
@@ -717,9 +719,10 @@ describe('9. the lab’s CURRENT words, pinned: a content.ts change re-checks th
     assert.deepEqual(src.map((s: { do: string }) => s.do), [
       'Tap SOURCE and pick BURST 1 kHz from its row of settings. Then tap the play button at the top to play it.',
       'Tap SPEED and, under ATTACK, pick 25 ms PUNCH, then 0.5 ms FAST.',
-      'Tap SPEED and, under ATTACK, pick 5 ms. Then set SOURCE to SINE 440 Hz, RATIO to 4:1 MEDIUM and THRESH to −30 dB. Then drag THRESH up to −20 dB.',
-      'Drag THRESH back down to −30 dB. Then tap RATIO and pick 2:1 GENTLE, 4:1 MEDIUM, 8:1 STRONG and 20:1 ALMOST A WALL, in that order.',
-      'Tap MAKEUP and pick +6 dB from its row of settings.',
+      // Owner 2026-12-02 ("add the sliders"): RATIO and MAKEUP are dragged.
+      'Tap SPEED and, under ATTACK, pick 5 ms. Then set SOURCE to SINE 440 Hz, the RATIO slider to 4:1 and THRESH to −30 dB. Then drag THRESH up to −20 dB.',
+      'Drag THRESH back down to −30 dB. Then drag the RATIO slider to 2:1, 4:1, 8:1, then 20:1, stopping at each one.',
+      'Drag the MAKEUP slider up to +6 dB.',
     ]);
   });
   it('the NOTICEs as content.ts has them today', () => {
@@ -752,9 +755,13 @@ describe('10. the display, pre-review and owner review 2026-12-01 (rules 36–39
     assert.doesNotMatch(gl, /useGuideRegion|COMP_|THR_LINE|NO COMPRESSION/, 'nothing of the compressor in the gate / limiter flow');
     assert.match(gl, /<WaveMidiGradient h=\{h\} y0=\{mid - fsHalf\} y1=\{mid \+ fsHalf\} \/>/, 'their OUT keeps the level gradient');
   });
-  it('rule 36: the house look: OUT is amber, IN gray, one center line; the threshold line is light, not amber', () => {
-    assert.match(dyn, /<FlowGlow path=\{outPath\} width=\{2\} \/>/);
-    assert.match(dyn, /<Path path=\{inPath\} color=\{DIM\}/);
+  // Owner 2026-12-02: "use our color spectrum for level rather than solid colors ... applied always to all of
+  // our step-by-step guide reviews of displays that are conveying level/dB" (rule 43). IN, OUT and the GR graph.
+  it('rule 43: level in the level colors: IN, OUT and the GR graph; one center line; the threshold line is light', () => {
+    assert.match(dyn, /<Path path=\{inPath\} style="stroke" strokeWidth=\{2\} opacity=\{0\.9\}>\s*<WaveMidiGradient h=\{hw\} y0=\{mid - A\} y1=\{mid \+ A\} \/>/);
+    assert.match(dyn, /<FlowGlow path=\{outPath\} width=\{2\} gradH=\{hw\} gradY=\{\[mid - A, mid \+ A\]\} \/>/);
+    assert.match(dyn, /<Path path=\{grPath\} opacity=\{0\.45\}>\s*<LinearGradient[^>]*colors=\{GR_BAR_STOPS/);
+    assert.doesNotMatch(dyn, /<Path path=\{grPath\} color=\{AMBER\}/);
     assert.match(dyn, /<Path path=\{guidePath\} color=\{THR_LINE\}/);
     assert.match(dyn, /zeroY=\{mid\}/);
     assert.match(ANIM, /const THR_LINE = 'rgba\(226,230,238,\.8\)';/);
@@ -772,9 +779,10 @@ describe('10. the display, pre-review and owner review 2026-12-01 (rules 36–39
     // the dashed TARGET line on OUT follows THRESH, RATIO and MAKEUP, and is named on the box.
     assert.match(dyn, /const outDb = \(over > 0 \? thrG\.value \+ over \/ Math\.max\(ratG\.value, 1\) : DYN_PEAK_DB\) \+ mkG\.value;/);
     assert.match(dyn, /<Path path=\{targetPath\} color=\{AMBER\}/);
-    assert.match(dyn, /const targetText = `TARGET \$\{ratio\}:1/);
+    // RATIO and MAKEUP slide in half steps (owner 2026-12-02): the key prints a half step as one decimal.
+    assert.match(dyn, /const targetText = `TARGET \$\{Number\.isInteger\(ratio\) \? ratio : ratio\.toFixed\(1\)\}:1/);
     // Owner 2026-12-02: the GR bar drops to the GR being written now, in the house level colors.
-    assert.match(dyn, /bar\.lineTo\(bx, COMP_GR_Y0 \+ Math\.max\(dNow \* pxPerDb, 3\)\);/);
+    assert.match(dyn, /if \(dNow > 0\.05\) \{\s*bar\.moveTo\(bx, COMP_GR_Y0\);\s*bar\.lineTo\(bx, COMP_GR_Y0 \+ dNow \* pxPerDb\);/);
     assert.match(ANIM, /const GR_BAR_STOPS = \[\.\.\.LOUDNESS_STOPS\]\.reverse\(\)/);
     assert.match(dyn, /grCursor/, 'the NOW line sweeps left to right');
     assert.doesNotMatch(dyn, /s AGO/, 'no right-to-left scroll');

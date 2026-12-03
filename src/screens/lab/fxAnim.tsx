@@ -2912,17 +2912,6 @@ function CompFlow({
     return p;
   }, [grWinMs, divMs, inX0, inX1, outX0, outX1, hw]);
 
-  /** 1 on the beat, fading before the next one: the COMP stage's glow. */
-  const beatFade = periodMs * 0.3;
-  const beatEnv = useDerivedValue(() => {
-    if (!ping && !burst) return 1;
-    const g = grid.value;
-    const P = g[0];
-    const now = hitNowMs(clock.value, g);
-    const u = now - Math.floor(now / P) * P;
-    return Math.exp(-u / beatFade);
-  }, [clock, grid, ping, burst, beatFade]);
-
   // ── the GR graph: under OUT, on the same sweep ──
   const grBoth = useDerivedValue(() => {
     const p = Skia.Path.Make();
@@ -3035,8 +3024,12 @@ function CompFlow({
     // climbs back at the RELEASE speed, tracing the triangle's edge.
     const dNow = depth[cols - 1] > COMP_GR_MAX_DB ? COMP_GR_MAX_DB : depth[cols - 1];
     const bx = gx0 + fNow * (gx1 - gx0);
-    bar.moveTo(bx, COMP_GR_Y0 - 2);
-    bar.lineTo(bx, COMP_GR_Y0 + Math.max(dNow * pxPerDb, 3));
+    // No dot at 0 dB (owner 2026-12-02: "get rid of this blue dot"): the bar
+    // shows only while something is turned down.
+    if (dNow > 0.05) {
+      bar.moveTo(bx, COMP_GR_Y0);
+      bar.lineTo(bx, COMP_GR_Y0 + dNow * pxPerDb);
+    }
     return { area: p, bar, dbNow: depth[cols - 1] };
   }, [clock, thrG, ratG, atkG, relG, holdGrG, ping, sigKind, gx0, gx1, grMsPerPx, pxPerDb, grid, grWinMs, burstProf, inLen, pathPx, sPx]);
   const grPath = useDerivedValue(() => grBoth.value.area, [grBoth]);
@@ -3099,12 +3092,11 @@ function CompFlow({
           : noiseGr[0],
     [ping, burst, sigKind, steadyGrDb, noiseGr, thresholdDb, ratio, attackMs, releaseMs, periodMs],
   );
-  /** The COMP stage glows on the beat, as deep as the drawing's GR (a steady
-   *  source holds its glow). */
+  /** The COMP stage never flashes (owner 2026-12-02: "get rid of this ...
+   *  flashing compressor pulse"): dark on the BURST and the CLICK; a steady
+   *  source holds a steady glow, as deep as its GR. */
   const glowDb = useGlide(grPeakDb);
-  // The BURST's still close-up has no flashing COMP stage (owner 2026-12-02:
-  // "get rid of this ... flashing compressor pulse").
-  const glow = useDerivedValue(() => (burst ? 0 : Math.min((glowDb.value * beatEnv.value) / 12, 1)), [glowDb, beatEnv, burst]);
+  const glow = useDerivedValue(() => (burst || ping ? 0 : Math.min(glowDb.value / 12, 1)), [glowDb, burst, ping]);
   const grReadout = sigKind === 1 ? `GR ${steadyGrDb.toFixed(1)} dB` : `GR PEAK ${grPeakDb.toFixed(1)} dB`;
   /** One sweep across the graph, in words (it stretches with the tempo). */
   const grSpan = burst ? `${COMP_BURST_WIN_MS} ms` : `${(grWinMs / 1000).toFixed(1)} s`;
@@ -3123,7 +3115,7 @@ function CompFlow({
    *  the slider's own name and number (THRESHOLD itself does not fit at 375). */
   const thrText = `THRESH ${Math.round(thresholdDb)} dB`;
   /** The TARGET line's key: the ratio, and the makeup when there is any. */
-  const targetText = `TARGET ${ratio}:1${makeupDb > 0 ? ` +${Math.round(makeupDb)} dB` : ''}`;
+  const targetText = `TARGET ${Number.isInteger(ratio) ? ratio : ratio.toFixed(1)}:1${makeupDb > 0 ? ` +${Number.isInteger(makeupDb) ? makeupDb : makeupDb.toFixed(1)} dB` : ''}`;
   // What the IN half is (RN text, ≥ 9 pt). A steady source holds the GR
   // still, so SPEED cannot show on it: TRY CLICK, as Delay and Reverb do.
   const note =
@@ -3178,15 +3170,20 @@ function CompFlow({
           <Path path={guidePath} color={THR_LINE} style="stroke" strokeWidth={1}>
             <DashPathEffect intervals={[4, 3]} />
           </Path>
-          <Path path={inPath} color={DIM} style="stroke" strokeWidth={2} opacity={0.9} />
+          {/* LEVEL IN THE LEVEL COLORS (owner 2026-12-02: "use our color
+              spectrum for level rather than solid colors"): IN and OUT are
+              colored by their height, blue at the line to red at the box
+              edge, on the same scale as the NOW bars (levelColor.ts). */}
+          <Path path={inPath} style="stroke" strokeWidth={2} opacity={0.9}>
+            <WaveMidiGradient h={hw} y0={mid - A} y1={mid + A} />
+          </Path>
           <Path path={dryOutPath} color={DIM} style="stroke" strokeWidth={1} opacity={0.7}>
             <DashPathEffect intervals={[3, 2]} />
           </Path>
           <Path path={targetPath} color={AMBER} style="stroke" strokeWidth={1.2} opacity={0.9}>
             <DashPathEffect intervals={[5, 3]} />
           </Path>
-          {/* The compressor's OUT is AMBER, the house look (rule 36). */}
-          <FlowGlow path={outPath} width={2} />
+          <FlowGlow path={outPath} width={2} gradH={hw} gradY={[mid - A, mid + A]} />
           {/* The NOW level bars in the house level colors (levelColor.ts). */}
           <Path path={waveCursor} style="stroke" strokeWidth={3} strokeCap="round">
             <WaveMidiGradient h={hw} y0={mid - A} y1={mid + A} />
@@ -3201,8 +3198,14 @@ function CompFlow({
             <RoundedRect x={0} y={0} width={w} height={COMP_GR_H} r={6} color={BG} />
             <Path path={grGrid} color={FRAME} style="stroke" strokeWidth={1} />
             <SkLine p1={{ x: gx0, y: COMP_GR_Y0 }} p2={{ x: gx1, y: COMP_GR_Y0 }} color={AMBER} strokeWidth={1} opacity={0.5} />
-            <Path path={grPath} color={AMBER} opacity={0.4} />
-            <Path path={grPath} color={AMBER} style="stroke" strokeWidth={1.3} strokeJoin="round" />
+            {/* The GR graph in the level colors (owner 2026-12-02), as the GR
+                bar: blue at 0 dB, hotter the deeper the cut. */}
+            <Path path={grPath} opacity={0.45}>
+              <LinearGradient start={vec(0, COMP_GR_Y0)} end={vec(0, COMP_GR_Y0 + COMP_GR_PLOT_H)} colors={GR_BAR_STOPS.map((st) => st.color)} positions={GR_BAR_STOPS.map((st) => st.offset)} />
+            </Path>
+            <Path path={grPath} style="stroke" strokeWidth={1.3} strokeJoin="round">
+              <LinearGradient start={vec(0, COMP_GR_Y0)} end={vec(0, COMP_GR_Y0 + COMP_GR_PLOT_H)} colors={GR_BAR_STOPS.map((st) => st.color)} positions={GR_BAR_STOPS.map((st) => st.offset)} />
+            </Path>
             {/* The GR bar in the house level colors (levelColor.ts): blue at
                 0 dB, climbing to red at the floor, so the deeper the cut the hotter. */}
             <Path path={grCursor} style="stroke" strokeWidth={3} strokeCap="round">

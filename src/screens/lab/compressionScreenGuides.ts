@@ -78,9 +78,9 @@ export const COMPRESSION_SCREEN_GUIDES: Record<CompressionScreenId, ScreenGuide>
     ],
     control: [
       'Tap ▶ in the header or the display to play the SOURCE through the compressor; ■ stops it. Drag the THRESH fader from −50 to −10 dB.',
-      'RATIO: 2:1 GENTLE to 20:1 ALMOST A WALL. SPEED: ATTACK, how fast it grabs (0.5 ms FAST to 100 ms); RELEASE, how fast it lets go.',
+      'RATIO: drag from 1:1 to 20:1. SPEED: ATTACK, how fast it grabs (0.5 ms FAST to 100 ms); RELEASE, how fast it lets go.',
       'The GR graph right under OUT is the drawing’s GR, in step with OUT: THRESH and RATIO change how deep it dips. GR PEAK prints its deepest point.',
-      'Tap MAKEUP for 0 dB or +6 dB, and SOURCE for BURST 1 kHz, CLICK 120, SINE 440 Hz or PINK NOISE.',
+      'Drag MAKEUP from 0 to +12 dB. Tap SOURCE for BURST 1 kHz, CLICK 120, SINE 440 Hz or PINK NOISE.',
       'Long-press any key or readout for its lesson entry. Below, LAB NOTES holds the GAIN REDUCTION meter, the DESIGNED RESPONSE curve, THE AUDIO PATH, two CHECK YOURSELF questions and the GUIDED LESSON.',
     ],
     changes: [
@@ -96,7 +96,7 @@ export const COMPRESSION_SCREEN_GUIDES: Record<CompressionScreenId, ScreenGuide>
     ],
     tryThis: [
       'Set SOURCE to SINE 440 Hz, tap ▶ and put THRESH at −30 dB: GR holds at about 6 dB. Ride THRESH up to −20 dB: GR falls to 0.0, because the tone no longer crosses the threshold.',
-      'Back at −30 dB, step RATIO: 2:1 GENTLE about 4 dB, 4:1 about 6, 8:1 about 7, 20:1 about 8 — never past the 10 dB the tone peaks over the threshold.',
+      'Back at −30 dB, drag RATIO: 2:1 about 4 dB, 4:1 about 6, 8:1 about 7, 20:1 about 8 — never past the 10 dB the tone peaks over the threshold.',
       'On BURST 1 kHz at THRESH −40 dB, step ATTACK: GR PEAK reads 14.6 dB at 0.5 ms FAST, 12.7 at 5 ms, 8.1 at 25 ms PUNCH, 1.5 at 100 ms. The slower it is, the more of each burst gets through.',
     ],
   },
@@ -156,7 +156,7 @@ export const COMPRESSION_SCREEN_GUIDES: Record<CompressionScreenId, ScreenGuide>
       'What attack time changes about a drum hit, and what makeup gain is for.',
     ],
     tryThis: [
-      'Stuck on the ratio question? On EXPLORE, play SINE 440 Hz at THRESH −30 dB and step RATIO from 2:1 GENTLE to 20:1 ALMOST A WALL: GR grows from about 4 to 8 dB, so less of the overshoot comes out.',
+      'Stuck on the ratio question? On EXPLORE, play SINE 440 Hz at THRESH −30 dB and drag RATIO from 2:1 to 20:1: GR grows from about 4 to 8 dB, so less of the overshoot comes out.',
       'Unsure about below the threshold? Open FORMULA / CONCEPT on LEARN, or long-press THRESH on EXPLORE to open its lesson entry.',
     ],
   },

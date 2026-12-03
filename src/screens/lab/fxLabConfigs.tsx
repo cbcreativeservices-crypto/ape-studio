@@ -107,6 +107,22 @@ const SRC_PINK_MONO = {
 // (owner 2026-11-25, click tempo, D85; FxLabScreen + fxClickTempo), and the
 // tray label, key value and generator tempo follow (liveClickSource). The
 // screen adds the tempo sentence to this blurb with the lab's own range.
+/** RATIO and MAKEUP sliders (owner 2026-12-02: "add the sliders"; the EQ
+ *  lesson of 2026-12-01: every control the lesson teaches by moving it gets
+ *  its own slider). RATIO moves in half steps up to 10:1, whole steps above,
+ *  so 2:1, 4:1, 8:1 and 20:1 can be set exactly; its readout shows its word
+ *  beside its number (D75). */
+export function compRatioSnap(v: number): number {
+  return v < 10 ? Math.round(v * 2) / 2 : Math.round(v);
+}
+export function compRatioWord(r: number): string {
+  return r < 1.5 ? 'NO CHANGE' : r < 3 ? 'GENTLE' : r < 6 ? 'MEDIUM' : r < 12 ? 'STRONG' : 'ALMOST A WALL';
+}
+const compNum = (v: number) => (Number.isInteger(v) ? `${v}` : v.toFixed(1));
+export function compMakeupText(v: number): string {
+  return v <= 0 ? '0 dB' : `+${compNum(v)} dB`;
+}
+
 /** The engine's TONE BURST: a 1 kHz tone, 50 ms long, Hann-windowed, at
  *  −20 dBFS, PACED to one a second (owner 2026-12-02: "slow down the tempo";
  *  FxLabScreen paceMs; the engine's own is four a second). */
@@ -1294,6 +1310,12 @@ const compConfig: FxLabConfig = {
         { label: '20:1 ALMOST A WALL', value: 20, blurb: 'Almost a wall: very little gets past the threshold. Here a compressor acts like a limiter.' },
       ],
       initial: 4,
+      // Its own slider (owner 2026-12-02): 1:1 (no change) to 20:1, log taper (D75).
+      fader: {
+        min: 1, max: 20, log: true, snap: compRatioSnap,
+        format: (v) => `${compNum(v)}:1 ${compRatioWord(v)}`,
+        formatShort: (v) => `${compNum(v)}:1`,
+      },
     },
     {
       label: 'ATTACK', paramId: P.attackMs, lessonKey: 'attack', hint: 'how fast it grabs',
@@ -1325,6 +1347,9 @@ const compConfig: FxLabConfig = {
         { label: '+6 dB', value: 6 },
       ],
       initial: 0,
+      // Its own slider (owner 2026-12-02): 0 to +12 dB in half steps; 0 dB is
+      // its honest home (nothing added).
+      fader: { min: 0, max: 12, snap: (v) => Math.round(v * 2) / 2, format: compMakeupText, home: 0 },
     },
   ],
   bezel: [
