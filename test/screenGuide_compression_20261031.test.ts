@@ -225,13 +225,14 @@ const run = (src: (i: number) => number, thr: number, ratio: number, att: number
 };
 
 describe('4. the TRY THIS numbers follow from the lab and the engine', () => {
-  it('the inputs: −20 dBFS sources, the default 4:1 / 5 ms / 120 ms, the engine law, the 5 ms click', () => {
+  // Owner 2026-12-02 ("Start RELEASE at 30 ms + burst shading"): the lab opens at RELEASE 30 ms.
+  it('the inputs: −20 dBFS sources, the default 4:1 / 5 ms / 30 ms, the engine law, the 5 ms click', () => {
     const fx = code('modules/ape-dsp/ios/core/Effects.hpp');
     assert.match(code('src/screens/lab/FxLabScreen.tsx'), /const GEN_LEVEL_DB = -20;/);
     assert.match(code('src/screens/lab/FxLabScreen.tsx'), /const GR_POLL_MS = 50;/);
     assert.match(COMP, /label: 'RATIO', paramId: P\.ratio[\s\S]*?initial: 4,/);
     assert.match(COMP, /label: 'ATTACK', paramId: P\.attackMs[\s\S]*?initial: 5,/);
-    assert.match(COMP, /label: 'RELEASE', paramId: P\.releaseMs[\s\S]*?initial: 120,/);
+    assert.match(COMP, /label: 'RELEASE', paramId: P\.releaseMs[\s\S]*?initial: 30,/);
     assert.match(fx, /if \(x > env_\) env_ \+= aA \* \(x - env_\);\s*else env_ \+= aR \* \(x - env_\);/);
     assert.match(fx, /const double gr = over > 0\.0 \? over \* \(1\.0 - 1\.0 \/ ratio\) : 0\.0;/);
     const gen = read('modules/ape-dsp/ios/core/Generator.hpp');
@@ -241,15 +242,15 @@ describe('4. the TRY THIS numbers follow from the lab and the engine', () => {
   });
   for (const speaker of [false, true]) {
     const route = speaker ? 'phone speaker' : 'headphones';
-    it(`EXPLORE 1 on ${route}: SINE 440 at −30 dB holds about 7 dB; −20 dB and above read 0.0`, () => {
-      const a = run(sine(440), -30, 4, 5, 120, speaker);
-      assert.equal(Math.round(a.mn), 7); assert.equal(Math.round(a.mx), 7);
+    it(`EXPLORE 1 on ${route}: SINE 440 at −30 dB (RELEASE 30) holds about 6 dB; −20 dB and above read 0.0`, () => {
+      const a = run(sine(440), -30, 4, 5, 30, speaker);
+      assert.equal(Math.round(a.mn), 6); assert.equal(Math.round(a.mx), 6);
       assert.ok(a.mx - a.mn < 0.1, 'it HOLDS (steady tone)');
       for (const thr of [-20, -15, -10]) assert.equal(+run(sine(440), thr, 4, 5, 120, speaker).mx.toFixed(1), 0, `THRESH ${thr}`);
     });
-    it(`EXPLORE 2 on ${route}: RATIO 2:1 / 4:1 / 8:1 / 20:1 at −30 → about 5 / 7 / 8 / 9, all under 10`, () => {
-      const got = [2, 4, 8, 20].map((r) => run(sine(440), -30, r, 5, 120, speaker).mx);
-      assert.deepEqual(got.map(Math.round), [5, 7, 8, 9]);
+    it(`EXPLORE 2 on ${route}: RATIO 2:1 / 4:1 / 8:1 / 20:1 at −30 (RELEASE 30) → about 4 / 6 / 7 / 8, all under 10`, () => {
+      const got = [2, 4, 8, 20].map((r) => run(sine(440), -30, r, 5, 30, speaker).mx);
+      assert.deepEqual(got.map(Math.round), [4, 6, 7, 8]);
       for (const g of got) assert.ok(g < 10);
     });
     it(`EXPLORE 3 + LEARN 2 on ${route}: CLICK 120 at −40 kicks then falls to 0.0; 25 ms PUNCH stays 0.0; 0.5 ms FAST kicks deeper`, () => {
@@ -275,16 +276,16 @@ describe('4. the TRY THIS numbers follow from the lab and the engine', () => {
   });
   it('the guide states exactly those readings', () => {
     const t = GUIDES.explore.tryThis;
-    assert.match(t[0], /THRESH at −30 dB: GR holds at about 7 dB\. Ride THRESH up to −20 dB: GR falls to 0\.0/);
-    assert.match(t[1], /2:1 GENTLE about 5 dB, 4:1 about 7, 8:1 about 8, 20:1 about 9/);
-    assert.match(t[2], /On BURST 1 kHz at THRESH −40 dB, step ATTACK: GR PEAK reads 14\.7 dB at 0\.5 ms FAST, 13\.0 at 5 ms, 8\.7 at 25 ms PUNCH, 2\.6 at 100 ms\./);
+    assert.match(t[0], /THRESH at −30 dB: GR holds at about 6 dB\. Ride THRESH up to −20 dB: GR falls to 0\.0/);
+    assert.match(t[1], /2:1 GENTLE about 4 dB, 4:1 about 6, 8:1 about 7, 20:1 about 8/);
+    assert.match(t[2], /On BURST 1 kHz at THRESH −40 dB, step ATTACK: GR PEAK reads 14\.6 dB at 0\.5 ms FAST, 12\.7 at 5 ms, 8\.2 at 25 ms PUNCH, 1\.6 at 100 ms\./);
     assert.match(GUIDES.learn.tryThis[0], /12 × \(1 − 1\/4\) = 9 dB of gain reduction, so the output sits 3 dB over the threshold/);
     // …the same kind of sum as the check's first question (8 dB over at 4:1 →
     // '2 dB'), with other numbers, so no guide step hands over that answer
     assert.match(CHECKS, /input rises 8 dB above the threshold[\s\S]*?correct: '2 dB'/);
     for (const gd of Object.values(GUIDES)) assert.doesNotMatch(textOf(gd), /8 ÷ 4|8 dB over at 4:1|8 dB over leaves 2/);
-    assert.match(GUIDES.check.tryThis[0], /SINE 440 Hz at THRESH −30 dB and step RATIO from 2:1 GENTLE to 20:1 ALMOST A WALL: GR grows from about 5 to 9 dB/);
-    assert.match(GUIDES.explore.changes.join(' '), /At the start \(BURST 1 kHz, THRESH −40 dB, ATTACK 5 ms\) GR PEAK reads 13\.0 dB, and GR rises and falls with each burst/);
+    assert.match(GUIDES.check.tryThis[0], /SINE 440 Hz at THRESH −30 dB and step RATIO from 2:1 GENTLE to 20:1 ALMOST A WALL: GR grows from about 4 to 8 dB/);
+    assert.match(GUIDES.explore.changes.join(' '), /At the start \(BURST 1 kHz, ATTACK 5 ms, RELEASE 30 ms\) GR PEAK reads 12\.7 dB; GR is 0 again before each burst/);
     assert.doesNotMatch(textOf(GUIDES.explore), /at the start GR reads 0\.0/);
     assert.match(COMP, /label: 'THRESHOLD', short: 'THRESH'[\s\S]*?initial: -40,/);
     assert.match(COMP, /sources: \[SRC_BURST_1K, srcClick\(120\)/);
@@ -507,35 +508,89 @@ describe('7. the BURST: every SPEED setting shows, and the drawing matches the e
   });
   for (const speaker of [false, true]) {
     const route = speaker ? 'phone speaker' : 'headphones';
-    it(`every ATTACK gives its own GR on ${route}: 0.5 / 5 / 25 / 100 ms → 14.7 / 13.0 / 8.7 / 2.6 dB at THRESH −40`, () => {
-      const got = [0.5, 5, 25, 100].map((a) => run(burst, -40, 4, a, 120, speaker).mx);
+    it(`every ATTACK gives its own GR on ${route}: 0.5 / 5 / 25 / 100 ms → 14.6 / 12.7 / 8.2 / 1.6 dB at THRESH −40, RELEASE 30`, () => {
+      const got = [0.5, 5, 25, 100].map((a) => run(burst, -40, 4, a, 30, speaker).mx);
       for (let k = 1; k < got.length; k++) assert.ok(got[k] < got[k - 1] - 1, `ATTACK steps apart: ${got.map((g) => g.toFixed(1))}`);
-      if (!speaker) assert.deepEqual(got.map((g) => +g.toFixed(1)), [14.7, 13.0, 8.7, 2.6]);
+      if (!speaker) assert.deepEqual(got.map((g) => +g.toFixed(1)), [14.6, 12.7, 8.2, 1.6]);
     });
   }
   it('the drawing’s GR PEAK is the engine’s, within 0.2 dB, for every setting the guides quote', () => {
-    const CASES: [number, number, number, number][] = [[-40, 4, 0.5, 120], [-40, 4, 5, 120], [-40, 4, 25, 120], [-40, 4, 100, 120], [-40, 2, 5, 120], [-40, 20, 5, 120], [-40, 4, 5, 30], [-40, 4, 5, 500], [-30, 4, 5, 120]];
+    const CASES: [number, number, number, number][] = [[-40, 4, 0.5, 30], [-40, 4, 5, 30], [-40, 4, 25, 30], [-40, 4, 100, 30], [-40, 2, 5, 30], [-40, 20, 5, 30], [-30, 4, 5, 30], [-40, 4, 0.5, 120], [-40, 4, 5, 120], [-40, 4, 25, 120], [-40, 4, 100, 120], [-40, 2, 5, 120], [-40, 20, 5, 120], [-40, 4, 5, 30], [-40, 4, 5, 500], [-30, 4, 5, 120]];
     for (const [thr, r, a, rel] of CASES) {
       const d = drawnPeak(thr, r, a, rel), e = run(burst, thr, r, a, rel, false).mx;
       assert.ok(Math.abs(d - e) <= 0.2, `${thr}/${r}:1/${a}/${rel}: drawn ${d.toFixed(2)} vs engine ${e.toFixed(2)}`);
     }
   });
-  it('the guides quote those numbers: GR PEAK 13.0 at the start, 8.7 at 25 ms PUNCH, 14.7 at 0.5 ms FAST, 2.6 at 100 ms', () => {
-    assert.equal(+drawnPeak(-40, 4, 5, 120).toFixed(1), 13.0);
-    assert.equal(+drawnPeak(-40, 4, 25, 120).toFixed(1), 8.7);
-    assert.equal(+drawnPeak(-40, 4, 0.5, 120).toFixed(1), 14.7);
-    assert.equal(+drawnPeak(-40, 4, 100, 120).toFixed(1), 2.6);
-    assert.match(LESSON, /GR PEAK reads 13\.0 dB/);
-    assert.match(LESSON, /At 25 ms PUNCH, GR PEAK reads 8\.7 dB and each burst’s start gets through whole\. At 0\.5 ms FAST, GR PEAK reads 14\.7 dB/);
+  it('the guides quote those numbers (RELEASE 30): GR PEAK 12.7 at the start, 8.2 at 25 ms PUNCH, 14.6 at 0.5 ms FAST, 1.6 at 100 ms', () => {
+    assert.equal(+drawnPeak(-40, 4, 5, 30).toFixed(1), 12.7);
+    assert.equal(+drawnPeak(-40, 4, 25, 30).toFixed(1), 8.2);
+    assert.equal(+drawnPeak(-40, 4, 0.5, 30).toFixed(1), 14.6);
+    assert.equal(+drawnPeak(-40, 4, 100, 30).toFixed(1), 1.6);
+    assert.match(LESSON, /GR PEAK reads 12\.7 dB/);
+    assert.match(LESSON, /At 25 ms PUNCH, GR PEAK reads 8\.2 dB and each burst’s start gets through whole\. At 0\.5 ms FAST, GR PEAK reads 14\.6 dB/);
     // "its start gets through whole" at 25 ms PUNCH: no GR in the burst's first 10 ms
-    assert.ok(B.prof(-40, 4, 25, 120).slice(0, 10).every((g) => g === 0));
-    // …and at 0.5 ms FAST the clamp is on from the start
-    assert.ok(B.prof(-40, 4, 0.5, 120)[2] > 0);
+    assert.ok(B.prof(-40, 4, 25, 30).slice(0, 10).every((g) => g === 0));
+    // …and at 0.5 ms FAST the clamp starts as soon as the burst crosses THRESH
+    // (about 6 ms in), at 25 ms PUNCH about 10 ms later
+    const first = (a: number) => B.prof(-40, 4, a, 30).findIndex((g) => g > 0);
+    assert.ok(first(0.5) <= 7 && first(25) >= first(0.5) + 8, `${first(0.5)} / ${first(25)}`);
     assert.match(GUIDES.learn.tryThis[1], /ATTACK 0\.5 ms FAST turns the whole burst down; 25 ms PUNCH lets its start through/);
     assert.match(GUIDES.explore.seeing.join(' '), /The drawing is a model of the real 50 ms BURST\. The dashed TARGET line on OUT is where a burst would land if caught at once/);
   });
   it('the live GR moves on the BURST: a 50 ms poll reads more than one value', () => {
     const polls = run(burst, -40, 4, 5, 120, false).polls.map((p) => +p.toFixed(1));
     assert.ok(new Set(polls).size > 1 && Math.max(...polls) > 3, `polls ${polls.join(', ')}`);
+  });
+});
+
+// ── ONE DIP UNDER EACH BURST (owner 2026-12-02: the amber GR graph "makes no
+// sense and is not good at teaching the basic concept the call out is
+// explaining"; picked "Start RELEASE at 30 ms + burst shading"). At RELEASE
+// 120 ms the GR was still letting go when the next burst came, so the graph
+// never reached 0 dB and read as a sawtooth. At 30 ms each burst makes one
+// dip, back at 0 dB well before the next; gray bands mark each burst.
+describe('8. one dip under each burst: RELEASE 30 and the gray bands', () => {
+  const ANIM = code('src/screens/lab/fxAnim.tsx');
+  const lift = (name: string): string => {
+    const m = ANIM.match(new RegExp(`function ${name}\\([\\s\\S]*?\\n\\}\\n`));
+    assert.ok(m, `${name} not found`);
+    return m[0].replace(/^export /, '').replace(/\): (number|number\[\]|number\[\]\[\]) \{/, ') {').replace(/: number(?=[,)])/g, '').replace(/: number\[\](?=[,)])/g, '').replace(/(const|let) (\w+): number\[\]\[\] =/g, '$1 $2 =').replace(/(const|let) (\w+): number\[\] =/g, '$1 $2 =');
+  };
+  const B = new Function(
+    [
+      'const DYN_PEAK_DB = -20, PING_DT = 1000 / 48000, BURST_ON_MS = 50, BURST_PERIOD_MS = 250;',
+      'const PING_PEAK = Math.pow(10, DYN_PEAK_DB / 20);',
+      ...['dynGrDb', 'burstEnv', 'compBurstGrProfile', 'compBurstBands'].map(lift),
+      'return { prof: compBurstGrProfile, bands: compBurstBands };',
+    ].join('\n'),
+  )() as { prof: (thr: number, ratio: number, atk: number, rel: number) => number[]; bands: (win: number, period: number, on: number) => number[][] };
+  it('the lab opens at RELEASE 30 ms', () => {
+    assert.match(COMP, /label: 'RELEASE', paramId: P\.releaseMs[\s\S]*?initial: 30,/);
+  });
+  it('at 30 ms the GR is back at 0 dB before the next burst, on every ATTACK; at 120 ms it never is', () => {
+    for (const a of [0.5, 5, 25, 100]) {
+      const prof = B.prof(-40, 4, a, 30);
+      const back = prof.findIndex((g, i) => i > 50 && g === 0);
+      assert.ok(back > 0 && back < 120, `ATTACK ${a}: back at 0 dB at ${back} ms`);
+      assert.ok(prof.slice(back).every((g) => g === 0), `ATTACK ${a}: stays at 0 dB until the next burst`);
+    }
+    assert.ok(Math.min(...B.prof(-40, 4, 5, 120)) > 1, 'RELEASE 120: never back to 0 dB (the sawtooth)');
+  });
+  it('the gray bands sit exactly where the bursts play on the sweep', () => {
+    const bands = B.bands(500, 250, 50);
+    assert.deepEqual(bands.map((b) => b.map((f) => +f.toFixed(3))), [[0.25, 0.35], [0.75, 0.85]]);
+    // compSweepFrac puts a sweep's start a quarter window before a beat: the
+    // time at fraction f is (f − 0.25) × 500 ms after a burst starts.
+    for (let f = 0; f < 1; f += 0.01) {
+      const u = ((((f - 0.25) * 500) % 250) + 250) % 250;
+      const inBand = bands.some(([a, b]) => f >= a - 1e-9 && f < b - 1e-9);
+      assert.equal(inBand, u < 50, `f ${f.toFixed(2)}`);
+    }
+    assert.match(ANIM, /t = now \+ winMs \* 0\.25;/);
+  });
+  it('the bands are drawn on OUT and on the GR graph, and named (rule 39)', () => {
+    assert.match(ANIM, /<Path path=\{outBands\} color=\{DIM\} opacity=\{0\.16\} \/>/);
+    assert.match(ANIM, /<Path path=\{grBands\} color=\{DIM\} opacity=\{0\.16\} \/>/);
+    assert.match(ANIM, />GRAY = BURST · BAR = NOW</);
   });
 });

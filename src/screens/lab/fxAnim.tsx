@@ -605,6 +605,23 @@ function burstGrAt(prof: number[], t0: number, t1: number): number {
   return g;
 }
 
+/** WHERE EACH BURST PLAYS on the sweep (owner 2026-12-02: the GR graph
+ *  "makes no sense and is not good at teaching the basic concept"; picked
+ *  "Start RELEASE at 30 ms + burst shading"). As [from, to] fractions of the
+ *  window. A sweep starts a quarter window before a beat (compSweepFrac) and
+ *  holds whole periods, so the bands stand still: on the 500 ms window the
+ *  bursts sit at 0.25–0.35 and 0.75–0.85. */
+export function compBurstBands(winMs: number, periodMs: number, onMs: number): number[][] {
+  const bands: number[][] = [];
+  for (let k = -1; k * periodMs < winMs; k++) {
+    const f0 = (k * periodMs + 0.25 * winMs) / winMs;
+    const f1 = f0 + onMs / winMs;
+    const a = f0 < 0 ? 0 : f0;
+    const b = f1 > 1 ? 1 : f1;
+    if (b > a) bands.push([a, b]);
+  }
+  return bands;
+}
 /** Where the sweep's NOW line is, 0..1 across the window: shifted a quarter
  *  window so the beats land at 1/4 and 3/4, never on the edges. */
 function compSweepFrac(now: number, winMs: number): number {
@@ -2834,6 +2851,20 @@ function CompFlow({
     return p;
   }, [grWinMs, inX0, inX1, outX0, outX1, hw]);
 
+  /** THE BURST BANDS: a faint gray band wherever a burst plays, behind OUT
+   *  and behind the GR graph, so each dip sits visibly under its burst. */
+  const bands = useMemo(() => (burst ? compBurstBands(grWinMs, BURST_PERIOD_MS, BURST_ON_MS) : []), [burst, grWinMs]);
+  const outBands = useMemo(() => {
+    const p = Skia.Path.Make();
+    for (const [a, b] of bands) p.addRect(Skia.XYWHRect(outX0 + a * (outX1 - outX0), COMP_TOP_ROW, (b - a) * (outX1 - outX0), hw - COMP_TOP_ROW - COMP_BOT_ROW));
+    return p;
+  }, [bands, outX0, outX1, hw]);
+  const grBands = useMemo(() => {
+    const p = Skia.Path.Make();
+    for (const [a, b] of bands) p.addRect(Skia.XYWHRect(gx0 + a * (gx1 - gx0), COMP_GR_Y0, (b - a) * (gx1 - gx0), COMP_GR_PLOT_H));
+    return p;
+  }, [bands, gx0, gx1]);
+
   /** 1 on the beat, fading before the next one: the COMP stage's glow. */
   const beatFade = periodMs * 0.3;
   const beatEnv = useDerivedValue(() => {
@@ -3080,6 +3111,7 @@ function CompFlow({
             </>
           }
         >
+          <Path path={outBands} color={DIM} opacity={0.16} />
           <Path path={zoomGrid} color={FRAME} style="stroke" strokeWidth={1} opacity={0.9} />
           <Path path={guidePath} color={THR_LINE} style="stroke" strokeWidth={1}>
             <DashPathEffect intervals={[4, 3]} />
@@ -3105,6 +3137,7 @@ function CompFlow({
         <Canvas style={{ position: 'absolute', width: w * ts, height: COMP_GR_H * ts }}>
           <Group transform={[{ scale: ts }]}>
             <RoundedRect x={0} y={0} width={w} height={COMP_GR_H} r={6} color={BG} />
+            <Path path={grBands} color={DIM} opacity={0.16} />
             <Path path={grGrid} color={FRAME} style="stroke" strokeWidth={1} />
             <SkLine p1={{ x: gx0, y: COMP_GR_Y0 }} p2={{ x: gx1, y: COMP_GR_Y0 }} color={AMBER} strokeWidth={1} opacity={0.5} />
             <Path path={grPath} color={AMBER} opacity={0.4} />
@@ -3133,8 +3166,15 @@ function CompFlow({
         <Text style={[flowStyles.stripTxt, lbl(gut - 34, COMP_GR_Y0 + 5 * pxPerDb - 6, 32, 'right')]}>5</Text>
         <Text style={[flowStyles.stripTxt, lbl(gut - 34, COMP_GR_Y0 + 10 * pxPerDb - 6, 32, 'right')]}>10</Text>
         <Text style={[flowStyles.stripTxt, lbl(gut - 34, grFloorY - 6, 32, 'right')]}>{`${COMP_GR_MAX_DB} dB`}</Text>
-        <Text style={[flowStyles.stripDim, lbl(gx0, grFloorY + 1, 40, 'left')]}>0 s</Text>
-        <Text style={[flowStyles.stripDim, lbl((gx0 + gx1) / 2 - 60, grFloorY + 1, 120, 'center')]}>BAR = NOW</Text>
+        {burst ? (
+          // The bands' key replaces "0 s" (a sweep has no fixed start).
+          <Text style={[flowStyles.stripDim, lbl(gx0, grFloorY + 1, gx1 - gx0 - 30, 'center')]}>GRAY = BURST · BAR = NOW</Text>
+        ) : (
+          <>
+            <Text style={[flowStyles.stripDim, lbl(gx0, grFloorY + 1, 40, 'left')]}>0 s</Text>
+            <Text style={[flowStyles.stripDim, lbl((gx0 + gx1) / 2 - 60, grFloorY + 1, 120, 'center')]}>BAR = NOW</Text>
+          </>
+        )}
         <Text style={[flowStyles.stripDim, lbl(gx1 - 50, grFloorY + 1, 50, 'right')]}>{grSpan}</Text>
       </View>
     </View>

@@ -95,7 +95,7 @@ const REACH: Record<string, { min: number; max: number } | number[]> = {
   tempo: { min: 60, max: 240 },
 };
 /** The values the page opens with. */
-const START = { thresh: -40, ratio: 4, attack: 5, release: 120, makeup: 0, source: 'burst', playing: false, tempo: 120 } as Record<string, number | string | boolean>;
+const START = { thresh: -40, ratio: 4, attack: 5, release: 30, makeup: 0, source: 'burst', playing: false, tempo: 120 } as Record<string, number | string | boolean>;
 
 describe('0. the page, read from the source', () => {
   it('the Compression controls by name, the SPEED group, the readouts (GR live), the sources, the opening values', () => {
@@ -113,7 +113,7 @@ describe('0. the page, read from the source', () => {
     assert.match(COMP, /\{ label: '0 dB', value: 0 \},\s*\{ label: '\+6 dB', value: 6 \}/);
     // Owner 2026-12-02 ("Yes, use BURST"): the BURST opens the lab.
     assert.match(COMP, /sources: \[SRC_BURST_1K, srcClick\(120\), srcSine\(440\), SRC_PINK\]/);
-    for (const [k, v] of [['initial: -40,', 'thresh'], ['initial: 4,', 'ratio'], ['initial: 5,', 'attack'], ['initial: 120,', 'release'], ['initial: 0,', 'makeup']]) assert.ok(COMP.includes(k), `${v} default`);
+    for (const [k, v] of [['initial: -40,', 'thresh'], ['initial: 4,', 'ratio'], ['initial: 5,', 'attack'], ['initial: 30,', 'release'], ['initial: 0,', 'makeup']]) assert.ok(COMP.includes(k), `${v} default`);
   });
   it('the walk is registered for the Compression lab', () => {
     assert.equal(fxWalkFor('compression'), walk);
@@ -322,7 +322,8 @@ describe('3b. one thing at a time (rule 40), as EQ', () => {
     assert.deepEqual(tour('display').hide, ['comp.gr']);
     assert.equal(walk.tour[1].id, 'gr');
     assert.equal(tour('gr').anchor, 'comp.gr');
-    assert.match(tour('gr').line, /^The GR \(GAIN REDUCTION\) graph, right under OUT on the same sweep, shows how much each burst is turned down\./);
+    // Owner 2026-12-02: the card names the gray bands the graph now dips under.
+    assert.match(tour('gr').line, /^The GR \(GAIN REDUCTION\) graph, under OUT on the same sweep, dips under each burst \(the gray bands\) by how much it is turned down\./);
     for (const c of walk.tour.slice(1)) assert.equal(c.hide, undefined, `${c.id}: hides nothing`);
   });
 });
@@ -430,12 +431,12 @@ describe('5. the text is always true for what is on screen', () => {
     const v3 = { kind: 'do', at: 0, step: walk.steps[3], n: 4, notice: { step: walk.steps[2], n: 3, done: false } } as View;
     assert.deepEqual(RQ.viewRestore(v3, { ...START, source: 'sine', thresh: -20 })?.lines, ['Tap the play button at the top. GR (GAIN REDUCTION) is measured only while the sound plays.']);
   });
-  it('step 1’s NOTICE numbers (GR PEAK 13.0 dB, drawn smaller on OUT) need THRESH −40, the BURST, RATIO 4:1, RELEASE 120 ms and MAKEUP 0 dB', () => {
+  it('step 1’s NOTICE numbers (GR PEAK 12.7 dB, back at 0 dB, drawn smaller on OUT) need THRESH −40, the BURST, RATIO 4:1, RELEASE 30 ms and MAKEUP 0 dB', () => {
     const need = (step('compression.play').requires ?? []).map((r) => JSON.stringify(r.rule)).sort();
     assert.deepEqual(need, [
       { param: 'makeup', eq: 0 },
       { param: 'ratio', eq: 4 },
-      { param: 'release', eq: 120 },
+      { param: 'release', eq: 30 },
       { param: 'thresh', eq: -40 },
       { state: 'source', eq: 'burst' },
     ].map((x) => JSON.stringify(x)).sort());
@@ -443,16 +444,16 @@ describe('5. the text is always true for what is on screen', () => {
     assert.deepEqual(RQ.stepDoNow(step('compression.play'), START).lead, []);
     // Changed in the tour: the preconditions lead, then the keeps, in order; the DO asks for the BURST itself.
     assert.deepEqual(RQ.stepDoNow(step('compression.play'), { ...START, release: 500, source: 'sine', attack: 25 }).lead, [
-      'First, tap SPEED and, under RELEASE, pick 120 ms (milliseconds), the setting this step uses.',
+      'First, tap SPEED and, under RELEASE, pick 30 ms (milliseconds), the setting this step uses.',
       'Then tap SPEED and, under ATTACK, pick 5 ms.',
     ]);
   });
-  it('step 2’s NOTICE (GR PEAK 8.7 then 14.7 dB) needs the BURST, RATIO 4:1, RELEASE 120 ms and MAKEUP 0 dB; THRESH −40 is a keep', () => {
+  it('step 2’s NOTICE (GR PEAK 8.2 then 14.6 dB) needs the BURST, RATIO 4:1, RELEASE 30 ms and MAKEUP 0 dB; THRESH −40 is a keep', () => {
     const s2 = step('compression.attack');
     assert.deepEqual((s2.requires ?? []).map((r) => JSON.stringify(r.rule)).sort(), [
       { param: 'makeup', eq: 0 },
       { param: 'ratio', eq: 4 },
-      { param: 'release', eq: 120 },
+      { param: 'release', eq: 30 },
       { state: 'source', eq: 'burst' },
     ].map((x) => JSON.stringify(x)).sort());
     assert.deepEqual(s2.keep!.map((k) => k.rule), [{ param: 'thresh', eq: -40 }]);
@@ -724,10 +725,11 @@ describe('9. the lab’s CURRENT words, pinned: a content.ts change re-checks th
   it('the NOTICEs as content.ts has them today', () => {
     assert.deepEqual(src.map((s: { notice: string }) => s.notice), [
       // Owner 2026-12-02 ("Yes, use BURST"): steps 1–2 read the 50 ms BURST (screenGuide_compression re-runs the numbers).
-      'The GR graph dips on each burst, and GR PEAK reads 13.0 dB. On OUT, each burst is drawn smaller than on IN. With sound on, GR rises and falls with each burst.',
-      'At 25 ms PUNCH, GR PEAK reads 8.7 dB and each burst’s start gets through whole. At 0.5 ms FAST, GR PEAK reads 14.7 dB and the whole burst is drawn much smaller.',
-      'At −30 dB, GR stays at about 7 dB. At −20 dB it falls to 0.0.',
-      'GR reads about 5, 7, 8, then 9 dB. It never passes 10 dB, the amount the tone goes over THRESH.',
+      // Owner 2026-12-02 ("Start RELEASE at 30 ms + burst shading"): the numbers at RELEASE 30.
+      'The GR graph dips under each burst, then is back at 0 dB before the next one. GR PEAK reads 12.7 dB. On OUT, each burst is drawn smaller than on IN.',
+      'At 25 ms PUNCH, GR PEAK reads 8.2 dB and each burst’s start gets through whole. At 0.5 ms FAST, GR PEAK reads 14.6 dB and the whole burst is drawn much smaller.',
+      'At −30 dB, GR stays at about 6 dB. At −20 dB it falls to 0.0.',
+      'GR reads about 4, 6, 7, then 8 dB. It never passes 10 dB, the amount the tone goes over THRESH.',
       'OUT gets louder and its wave is drawn bigger, but GR stays the same.',
     ]);
   });
@@ -766,6 +768,7 @@ describe('10. the display, pre-review and owner review 2026-12-01 (rules 36–39
     assert.match(dyn, />0 dB</);
     assert.match(dyn, /`\$\{COMP_GR_MAX_DB\} dB`/);
     assert.match(dyn, />BAR = NOW</);
+    assert.match(dyn, />GRAY = BURST · BAR = NOW</);
     // Owner 2026-12-02 ("when i change Ratios, i do not see results changing ... check for makeup gain as well"):
     // the dashed TARGET line on OUT follows THRESH, RATIO and MAKEUP, and is named on the box.
     assert.match(dyn, /const outDb = \(over > 0 \? thrG\.value \+ over \/ Math\.max\(ratG\.value, 1\) : DYN_PEAK_DB\) \+ mkG\.value;/);
@@ -919,11 +922,11 @@ describe('12. the owner’s review (2026-12-01): every control visibly and hones
 });
 
 describe('11. the SINE’s GR: the engine’s detector on the real sine (compSineGr.ts), the NOTICEs’ numbers', () => {
-  it('THRESH −30 dB, 4:1 reads about 7 dB (the static law’s 7.5 was the old MODEL); RATIO 2:1 … 20:1 reads about 5, 7, 8, 9, never past 10; −20 dB reads 0.0', async () => {
+  it('THRESH −30 dB, 4:1 reads about 6 dB at the opening RELEASE 30; RATIO 2:1 … 20:1 reads about 4, 6, 7, 8, never past 10; −20 dB reads 0.0', async () => {
     const { compSineGrDb } = await import('../src/screens/lab/compSineGr.ts');
-    const at = (r: number) => compSineGrDb(-30, r, 5, 120);
-    assert.equal(Math.round(at(4)), 7);
-    assert.deepEqual([2, 4, 8, 20].map((r) => Math.round(at(r))), [5, 7, 8, 9]);
+    const at = (r: number) => compSineGrDb(-30, r, 5, 30);
+    assert.equal(Math.round(at(4)), 6);
+    assert.deepEqual([2, 4, 8, 20].map((r) => Math.round(at(r))), [4, 6, 7, 8]);
     for (const r of [2, 4, 8, 20]) assert.ok(at(r) < 10);
     assert.equal(compSineGrDb(-20, 4, 5, 120), 0);
     // The bezel's MODEL (sound off) is the same number.

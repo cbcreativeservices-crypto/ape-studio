@@ -1257,7 +1257,7 @@ const compConfig: FxLabConfig = {
   // BURST FIRST (owner 2026-12-02, "Yes, use BURST"): the 5 ms CLICK is over
   // before any ATTACK slower than 0.5 ms can act, so only FAST showed. The
   // engine's 50 ms tone burst gives every SPEED setting its own GR (THRESH
-  // −40, 4:1, RELEASE 120: 0.5 ms 14.7 dB, 5 ms 13.0, 25 ms 8.7, 100 ms 2.6).
+  // −40, 4:1, RELEASE 30: 0.5 ms 14.6 dB, 5 ms 12.7, 25 ms 8.2, 100 ms 1.6).
   sources: [SRC_BURST_1K, srcClick(120), srcSine(440), SRC_PINK],
   params: [
     {
@@ -1309,7 +1309,11 @@ const compConfig: FxLabConfig = {
         { label: '120 ms', value: 120 },
         { label: '500 ms', value: 500 },
       ],
-      initial: 120,
+      // Owner 2026-12-02 (picked "Start RELEASE at 30 ms + burst shading"): at
+      // 30 ms the GR is back at 0 dB before the next burst, so each burst
+      // makes ONE dip under it. At 120 ms it was still letting go when the
+      // next burst came, and the graph read as a sawtooth.
+      initial: 30,
     },
     {
       label: 'MAKEUP', paramId: P.makeupDb, lessonKey: 'makeup_gain',

@@ -19,9 +19,10 @@
  * SINE 440 Hz and CLICK 120 at −20 dBFS peak — on BOTH routes (headphones,
  * and the phone speaker's 150 Hz high-pass), and the test re-runs it sample
  * by sample:
- *   SINE 440, THRESH −30, 4:1, 5/120 ms   → GR 7.0 (6.9 speaker)  "about 7"
+ *   (RELEASE 30 since 2026-12-02; the test re-runs the numbers below)
+ *   SINE 440, THRESH −30, 4:1, 5/30 ms    → GR 6.4                "about 6"
  *   … THRESH −20 and above               → GR 0.0
- *   RATIO 2:1 / 8:1 / 20:1 at −30         → 4.7 / 8.1 / 8.8       "5 / 8 / 9"
+ *   RATIO 2:1 / 8:1 / 20:1 at −30         → 4.2 / 7.4 / 8.1       "4 / 7 / 8"
  *   CLICK 120, THRESH −40 (the opening setting, D41 fix 2026-11-01),
  *     ATTACK 5 ms                         → kicks to ~5.5 dB, back to 0.0;
  *                                            the 50 ms poll catches it 2.8–5.5
@@ -43,8 +44,10 @@
  * the GR graph under it (0–15 dB) scrolls with NOW at its right.
  * BURST FIRST (owner 2026-12-02, "Yes, use BURST"): the 5 ms CLICK is over
  * before any ATTACK slower than 0.5 ms acts, so the lab opens on the engine's
- * 50 ms TONE BURST. At THRESH −40, 4:1, RELEASE 120 its GR PEAK is 14.7 /
- * 13.0 / 8.7 / 2.6 dB at ATTACK 0.5 / 5 / 25 / 100 ms (the test re-runs it).
+ * 50 ms TONE BURST. At THRESH −40, 4:1, RELEASE 30 (owner 2026-12-02: the
+ * lab opens at 30 ms, so the GR is back at 0 dB before the next burst) its
+ * GR PEAK is 14.6 / 12.7 / 8.2 / 1.6 dB at ATTACK 0.5 / 5 / 25 / 100 ms (the
+ * test re-runs it). Gray bands mark each burst on OUT and the GR graph.
  * The bezel prints GR as "x.x dB" (FxLabScreen), the meter in LAB NOTES as
  * "−x.x dB". Change a label, a default or the source level → update this
  * file; test/screenGuide_compression_20261031.test.ts pins names + numbers.
@@ -80,7 +83,7 @@ export const COMPRESSION_SCREEN_GUIDES: Record<CompressionScreenId, ScreenGuide>
     ],
     changes: [
       'Only level over the threshold is turned down: at 4:1, every 4 dB over comes out as 1 (12 dB over → 3).',
-      'ATTACK is how fast it clamps, RELEASE how fast it lets go. At the start (BURST 1 kHz, THRESH −40 dB, ATTACK 5 ms) GR PEAK reads 13.0 dB, and GR rises and falls with each burst.',
+      'ATTACK is how fast it clamps, RELEASE how fast it lets go. At the start (BURST 1 kHz, ATTACK 5 ms, RELEASE 30 ms) GR PEAK reads 12.7 dB; GR is 0 again before each burst.',
       'MAKEUP raises the output afterwards; GR stays the same.',
       'Every SOURCE peaks near −20 dBFS, so a threshold above that does nothing.',
     ],
@@ -90,9 +93,9 @@ export const COMPRESSION_SCREEN_GUIDES: Record<CompressionScreenId, ScreenGuide>
       'A gate or expander works on the other side of the threshold, below it. A limiter is compression with the ratio taken to the top.',
     ],
     tryThis: [
-      'Set SOURCE to SINE 440 Hz, tap ▶ and put THRESH at −30 dB: GR holds at about 7 dB. Ride THRESH up to −20 dB: GR falls to 0.0, because the tone no longer crosses the threshold.',
-      'Back at −30 dB, step RATIO: 2:1 GENTLE about 5 dB, 4:1 about 7, 8:1 about 8, 20:1 about 9 — never past the 10 dB the tone peaks over the threshold.',
-      'On BURST 1 kHz at THRESH −40 dB, step ATTACK: GR PEAK reads 14.7 dB at 0.5 ms FAST, 13.0 at 5 ms, 8.7 at 25 ms PUNCH, 2.6 at 100 ms. The slower it is, the more of each burst gets through.',
+      'Set SOURCE to SINE 440 Hz, tap ▶ and put THRESH at −30 dB: GR holds at about 6 dB. Ride THRESH up to −20 dB: GR falls to 0.0, because the tone no longer crosses the threshold.',
+      'Back at −30 dB, step RATIO: 2:1 GENTLE about 4 dB, 4:1 about 6, 8:1 about 7, 20:1 about 8 — never past the 10 dB the tone peaks over the threshold.',
+      'On BURST 1 kHz at THRESH −40 dB, step ATTACK: GR PEAK reads 14.6 dB at 0.5 ms FAST, 12.7 at 5 ms, 8.2 at 25 ms PUNCH, 1.6 at 100 ms. The slower it is, the more of each burst gets through.',
     ],
   },
 
@@ -151,7 +154,7 @@ export const COMPRESSION_SCREEN_GUIDES: Record<CompressionScreenId, ScreenGuide>
       'What attack time changes about a drum hit, and what makeup gain is for.',
     ],
     tryThis: [
-      'Stuck on the ratio question? On EXPLORE, play SINE 440 Hz at THRESH −30 dB and step RATIO from 2:1 GENTLE to 20:1 ALMOST A WALL: GR grows from about 5 to 9 dB, so less of the overshoot comes out.',
+      'Stuck on the ratio question? On EXPLORE, play SINE 440 Hz at THRESH −30 dB and step RATIO from 2:1 GENTLE to 20:1 ALMOST A WALL: GR grows from about 4 to 8 dB, so less of the overshoot comes out.',
       'Unsure about below the threshold? Open FORMULA / CONCEPT on LEARN, or long-press THRESH on EXPLORE to open its lesson entry.',
     ],
   },
