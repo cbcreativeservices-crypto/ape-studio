@@ -322,9 +322,9 @@ describe('3b. one thing at a time (rule 40), as EQ', () => {
     assert.equal(tour('display').anchor, 'comp.wave');
     assert.deepEqual(tour('display').hide, ['comp.gr']);
     assert.equal(walk.tour[1].id, 'gr');
-    assert.equal(tour('gr').anchor, 'comp.gr');
+    assert.deepEqual(tour('gr').anchor, ['comp.gr', 'comp.ladder']);
     // Owner 2026-12-02: the card names the gray bands the graph now dips under.
-    assert.match(tour('gr').line, /^Under OUT, the GR \(GAIN REDUCTION\) graph shows how much the burst is turned down: the deeper the dip, the more\. At 0 dB \(decibels\), nothing is turned down\./);
+    assert.match(tour('gr').line, /^The GR \(GAIN REDUCTION\) graph under OUT and the GR meter at the right start at 0 dB \(decibels\): nothing turned down\. The deeper they dip, the more the sound is turned down\./);
     for (const c of walk.tour.slice(1)) assert.equal(c.hide, undefined, `${c.id}: hides nothing`);
   });
 });
@@ -614,7 +614,7 @@ describe('7. words: every instruction names what to tap, what opens, what to pic
     }
     assert.match(tour('ratio').line, /Drag the RATIO slider from 1:1 to 20:1\./);
     assert.match(tour('env').line, /Pick ATTACK 0\.5 ms FAST, 5 ms, 25 ms PUNCH or 100 ms \(milliseconds\)\. Pick RELEASE 30, 120 or 500 ms\. They set how fast the volume drops and returns \(GR graph\)\./);
-    assert.match(tour('makeup').line, /Drag the MAKEUP slider from 0 dB to \+12 dB \(decibels\)\./);
+    assert.match(tour('makeup').line, /At 0 dB \(decibels\) it adds nothing\. Drag the MAKEUP slider to \+12 dB\./);
     assert.match(tour('src').line, /Pick BURST 1 kHz \(kilohertz\), CLICK 120, SINE 440 Hz \(hertz\) or PINK NOISE/);
   });
   it('RATCHET: every option label quoted is drawn on the page, character for character', () => {
@@ -635,12 +635,12 @@ describe('7. words: every instruction names what to tap, what opens, what to pic
     assert.match(tour('thresh').line, /The lower the dashed line, the more is turned down: the GR graph dips deeper\./);
     assert.match(tour('env').line, /GR graph/);
     assert.match(tour('makeup').line, /OUT/);
-    assert.match(tour('ratio').line, /The higher the ratio, the more is turned down: the GR graph dips deeper\./, 'the GR graph the card before it places under OUT');
+    assert.match(tour('ratio').line, /1:1 turns nothing down\. Drag the RATIO slider from 1:1 to 20:1\. The higher, the more is turned down: the GR graph dips deeper\./, 'the GR graph the card before it places under OUT');
     assert.match(tour('src').line, /IN/);
   });
   it('the effect described accurately, true for every option: MAKEUP turns the sound up, not its GR; the strip goes deeper with RATIO only "over THRESH"', () => {
     // Rule 4D: a sound gets louder, its wave on the display gets bigger.
-    assert.match(tour('makeup').line, /MAKEUP turns the sound up after the compressor\. Drag the MAKEUP slider from 0 dB to \+12 dB \(decibels\)\. The burst comes out louder, shown bigger on OUT, but the GR graph stays the same\./);
+    assert.match(tour('makeup').line, /MAKEUP turns the sound up after the compressor\. At 0 dB \(decibels\) it adds nothing\. Drag the MAKEUP slider to \+12 dB\. The burst comes out louder, shown bigger on OUT, but the GR graph stays the same\./);
     assert.doesNotMatch(tour('makeup').line, /past (its|the) dotted outline/, 'at 0.5 ms FAST the spike stays 4 dB under it even at +6 dB');
     assert.match(tour('ratio').line, /turns down what goes over THRESH/);
     // Rule 34: the dynamics words are said in everyday words the first time.
@@ -1010,6 +1010,12 @@ describe('13. the GR meter and the GR graph: shown at the start, in time, in the
 
 // Owner 2026-12-03: "color the outer dashed line on the post compressor out side to match always the color of the
 // 0dB line in GR below". NO COMPRESSION (line and key) and the GR graph's 0 dB line share GR_ZERO_COLOR.
+describe('15. the GR GRAPH card lights the GR meter too', () => {
+  it('owner 2026-12-03: "this should also be showing the vertical GR meter on the far right"', () => {
+    assert.deepEqual(walk.tour.find((c) => c.id === 'gr')!.anchor, ['comp.gr', 'comp.ladder']);
+  });
+});
+
 describe('14. NO COMPRESSION on OUT matches the GR graph’s 0 dB line', () => {
   it('one colour, the source peak’s, on both lines and the key', () => {
     assert.match(ANIM, /const GR_ZERO_COLOR = GR_BAR_STOPS\[0\]\.color;/);

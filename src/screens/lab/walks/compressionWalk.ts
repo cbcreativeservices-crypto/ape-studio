@@ -172,9 +172,11 @@ export const COMPRESSION_WALK: Walk | undefined = {
       .map((c) => ({ ...c, anchor: 'comp.wave' as const, hide: ['comp.gr' as const] })),
     {
       id: 'gr',
-      anchor: 'comp.gr',
+      // The GR meter beside the display is lit with the graph (owner 2026-12-03:
+      // "this should also be showing the vertical GR meter on the far right").
+      anchor: ['comp.gr', 'comp.ladder'],
       title: 'THE GR GRAPH',
-      line: 'Under OUT, the GR (GAIN REDUCTION) graph shows how much the burst is turned down: the deeper the dip, the more. At 0 dB (decibels), nothing is turned down. GR PEAK is the deepest dip.',
+      line: 'The GR (GAIN REDUCTION) graph under OUT and the GR meter at the right start at 0 dB (decibels): nothing turned down. The deeper they dip, the more the sound is turned down. GR PEAK is the deepest dip.',
       requires: [BURST_ON_GLASS],
     },
     ...tourWith({
@@ -202,7 +204,7 @@ export const COMPRESSION_WALK: Walk | undefined = {
       id: 'ratio',
       anchor: ['lane:ratio', 'key:ratio', 'bezel:ratio', 'comp.out', 'comp.gr'],
       title: 'RATIO',
-      line: 'RATIO sets how hard the compressor turns down what goes over THRESH. Drag the RATIO slider from 1:1 to 20:1. The higher the ratio, the more is turned down: the GR graph dips deeper.',
+      line: 'RATIO sets how hard the compressor turns down what goes over THRESH. 1:1 turns nothing down. Drag the RATIO slider from 1:1 to 20:1. The higher, the more is turned down: the GR graph dips deeper.',
       introduces: ['lane:ratio', 'key:ratio'],
       tapTargets: ['lane:ratio'],
       requires: [BURST_ON_GLASS],
@@ -220,7 +222,7 @@ export const COMPRESSION_WALK: Walk | undefined = {
       id: 'makeup',
       anchor: ['lane:makeup', 'key:makeup', 'comp.out', 'comp.gr'],
       title: 'MAKEUP',
-      line: 'MAKEUP turns the sound up after the compressor. Drag the MAKEUP slider from 0 dB to +12 dB (decibels). The burst comes out louder, shown bigger on OUT, but the GR graph stays the same.',
+      line: 'MAKEUP turns the sound up after the compressor. At 0 dB (decibels) it adds nothing. Drag the MAKEUP slider to +12 dB. The burst comes out louder, shown bigger on OUT, but the GR graph stays the same.',
       introduces: ['lane:makeup', 'key:makeup'],
       tapTargets: ['lane:makeup'],
       requires: [],

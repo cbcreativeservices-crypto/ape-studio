@@ -728,6 +728,12 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-12-03 10:30 · ccode · cabfb425
+changed: Compression: wave box in dB (THRESH −40 visible), GR meter shows MODEL in time with the burst, GR coloured by the level that leaves, ORIGINAL PEAK line, every size line says sound and picture; rulebook 50-54 (owner 2026-12-03)
+affects other side: nothing (JS only, no server change)
+needs: nothing
+
+
 ### 2026-12-03 09:13 · ccode · f03209c2
 changed: Compression: TARGET line removed, one THRESH line across IN and OUT; GR scale reads −5/−10/−15 dB; GR ladder heading amber; rulebook 47-48 (owner 2026-12-03)
 affects other side: nothing (JS only, no server change)
