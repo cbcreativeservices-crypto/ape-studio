@@ -15,6 +15,10 @@
  */
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { supabase } from '../../lib/supabase';
+/** The active curriculum version (same value as data/v3Curriculum's
+ *  V3_CURRICULUM_VERSION_ID; inlined because this module is on the app-start
+ *  graph and that one is not — test/compaReply_20261202 keeps them equal). */
+const ACTIVE_CURRICULUM_VERSION_ID = 'a7c1f2e0-9b34-4d55-8e21-0c4f6a9b1d72';
 
 import { myUserRow, myUserRowOrThrow } from '../account/myUserRow';
 import { safeSessionResult } from '../../lib/getSessionSafe';
@@ -338,6 +342,9 @@ export async function fetchEnrollmentDashboard(
           supabase
             .from('achievements')
             .select('id, name, applicable_methods, icon_url, global_sequence')
+            // Active version only (Comp A 2026-12-02): global_sequence is
+            // unique only within one curriculum version; a draft exists.
+            .eq('curriculum_version_id', ACTIVE_CURRICULUM_VERSION_ID)
             .in('global_sequence', gsList),
         )
       : null;

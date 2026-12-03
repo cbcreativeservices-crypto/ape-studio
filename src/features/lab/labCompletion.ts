@@ -480,10 +480,13 @@ async function fireCompleteOnce(labKey: string): Promise<void> {
     const af = (data as { audio_fundamentals_complete?: boolean } | null)?.audio_fundamentals_complete;
     // The store writes it and shows it at once; a write the device refuses is
     // told to the learner by the store's shared notice.
+    // ONLY EVER TURNS ON (Comp A 2026-12-02): this flag re-checks the labs on
+    // every call and answers false once a lab is added after the credit was
+    // earned, but the earned credit never goes back (see restoreAfCredit).
     void store.mutate((v) => {
       const sent = new Set(v.sent);
       sent.add(labKey);
-      return { ...v, sent, af: typeof af === 'boolean' ? af : v.af };
+      return { ...v, sent, af: af === true || v.af };
     });
     // gs3081 topic may now be complete server-side → nudge the Dashboard to refetch.
     emitStudyProgress();
@@ -742,6 +745,55 @@ async function pullServerLabCredit(): Promise<void> {
 onSessionCarrySettled(() => {
   void pullServerLabCredit();
 });
+
+/**
+ * THE AUDIO FUNDAMENTALS BANNER COMES BACK ON A NEW PHONE (toddler HOLD,
+ * owner 2026-12-02; source per Comp A 2026-12-02). `af` used to come only
+ * from mark_lab_complete's answer, so after a reinstall the "credit earned"
+ * banner never showed again. The saved credit (read by FundamentalsCreditBanner.tsx,
+ * which needs the users-row id) never goes back, so it may only turn `af` ON.
+ * `readEarned` answers true (earned), false (not earned) or null (could not
+ * read: nothing changes, and the next call reads again). One good read per
+ * account; an answer that lands after the account changed lands nowhere.
+ */
+let afRestoredGen = -1;
+const afRestoreInFlight = new Map<number, Promise<void>>();
+/** The reader, once a banner has asked: a sign-in settled later reads too. */
+let afReader: (() => Promise<boolean | null>) | null = null;
+export function restoreAfCredit(readEarned: () => Promise<boolean | null>): Promise<void> {
+  afReader = readEarned;
+  return runAfRestore(readEarned);
+}
+onSessionCarrySettled(() => {
+  if (afReader) void runAfRestore(afReader);
+});
+function runAfRestore(readEarned: () => Promise<boolean | null>): Promise<void> {
+  if (!sessionIsSettledAccount()) return Promise.resolve();
+  const gen = completionGen;
+  if (afRestoredGen === gen) return Promise.resolve();
+  const running = afRestoreInFlight.get(gen);
+  if (running) return running;
+  const p = (async () => {
+    try {
+      await hydrate();
+      if (gen !== completionGen) return;
+      if (rec().af) {
+        afRestoredGen = gen;
+        return;
+      }
+      const earned = await readEarned();
+      if (gen !== completionGen || earned === null) return;
+      afRestoredGen = gen;
+      if (earned) void store.mutate((v) => (v.af ? v : { ...v, af: true }));
+    } catch {
+      // read again on the next call
+    } finally {
+      afRestoreInFlight.delete(gen);
+    }
+  })();
+  afRestoreInFlight.set(gen, p);
+  return p;
+}
 // A guest's settle starts no read, but it does end "not known yet".
 onSessionCarrySettled(emit);
 

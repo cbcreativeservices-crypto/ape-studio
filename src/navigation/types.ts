@@ -61,6 +61,8 @@ export type ResultsParams = {
   questions: { slot: number; text: string }[];
   /** My Custom List only: the length the learner chose, for Retake. */
   customCount?: number;
+  /** server = phone + this (from the attempt's start answer); 0/absent → phone clock. */
+  clockOffsetMs?: number;
 };
 
 export type TrophyEntrySource = 'quiz_win' | 'gallery' | 'achievements_grid';
@@ -143,6 +145,8 @@ export type RootStackParamList = {
     awardName: string;
     awardType: import('../features/finalExam/api').AwardType;
     awardId: string;
+    /** server = phone + this (from the exam's start answer); 0/absent → phone clock. */
+    clockOffsetMs?: number;
   };
   Settings: undefined; // S11 — modal, bottom nav hidden
   /** Help hub (Pillar C) — modal; from Settings or a screen's "?" key.

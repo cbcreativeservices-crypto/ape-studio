@@ -285,7 +285,14 @@ export function QuizScreen({ navigation, route }: Props) {
             // REVIEW RESULTS must reach the graded attempt without asking the
             // server for it again.
             context: {
-              results: { result, topicName, achievementId, isPractice: payload.is_practice, questions },
+              results: {
+                result,
+                topicName,
+                achievementId,
+                isPractice: payload.is_practice,
+                questions,
+                clockOffsetMs: payload.clock_offset_ms,
+              },
             },
           });
         } else {
@@ -297,6 +304,8 @@ export function QuizScreen({ navigation, route }: Props) {
             questions,
             // Retake on Results asks for the same length again.
             ...(customMode ? { customCount } : null),
+            // The lockout countdown runs on the server's clock (Comp A 12-02).
+            clockOffsetMs: payload.clock_offset_ms,
           });
         }
       } catch (e) {

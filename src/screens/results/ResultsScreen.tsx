@@ -25,6 +25,7 @@ import { clearQuizIntent } from '../../features/quiz/api';
 import { isCustomListId } from '../../features/commercial/studyGate';
 import type { RootStackParamList } from '../../navigation/types';
 import { readingColumn } from '../../theme/readingColumn';
+import { toDeviceMs } from '../../features/assess/attemptDraft';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Results'>;
 
@@ -41,18 +42,22 @@ function fmtAnswer(v: unknown): string {
   return String(v);
 }
 
-function useLockoutCountdown(lockoutUntil?: string) {
-  const [msLeft, setMsLeft] = useState(() =>
-    lockoutUntil ? Math.max(0, new Date(lockoutUntil).getTime() - Date.now()) : 0,
-  );
+function useLockoutCountdown(lockoutUntil?: string, clockOffsetMs?: number) {
+  // lockout_until is the SERVER's time; count it down on the phone's clock
+  // using the offset measured when this attempt started (Comp A 12-02: the
+  // submit answer carries no server_now). No offset → today's behaviour.
+  const left = () => {
+    if (!lockoutUntil) return 0;
+    const ms = new Date(lockoutUntil).getTime();
+    return Number.isFinite(ms) ? Math.max(0, toDeviceMs(ms, clockOffsetMs) - Date.now()) : 0;
+  };
+  const [msLeft, setMsLeft] = useState(left);
   useEffect(() => {
     if (!lockoutUntil) return;
-    const t = setInterval(
-      () => setMsLeft(Math.max(0, new Date(lockoutUntil).getTime() - Date.now())),
-      1000,
-    );
+    const t = setInterval(() => setMsLeft(left()), 1000);
     return () => clearInterval(t);
-  }, [lockoutUntil]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [lockoutUntil, clockOffsetMs]);
   const s = Math.ceil(msLeft / 1000);
   return { msLeft, clock: `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` };
 }
@@ -66,7 +71,7 @@ export function ResultsScreen({ navigation, route }: Props) {
   // [45] (2026-09-07): default questions so .find() can't crash if the route is
   // ever entered without them (wrong_answers is already coalesced below).
   const questions = route.params.questions ?? [];
-  const { msLeft, clock } = useLockoutCountdown(result.lockout_until);
+  const { msLeft, clock } = useLockoutCountdown(result.lockout_until, route.params.clockOffsetMs);
 
   const wrongSlots = Object.entries(result.wrong_answers ?? {}).sort(
     (a, b) => Number(a[0]) - Number(b[0]),

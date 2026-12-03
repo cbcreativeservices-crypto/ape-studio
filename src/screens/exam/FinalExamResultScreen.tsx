@@ -29,6 +29,7 @@ import type { RootStackParamList } from '../../navigation/types';
 import { isReleased } from '../../features/finalExam/api';
 import { readingColumn } from '../../theme/readingColumn';
 import { safeGoBack } from '../../lib/safeGoBack';
+import { toDeviceMs } from '../../features/assess/attemptDraft';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'FinalExamResult'>;
 
@@ -88,20 +89,22 @@ const PASS_NOT_ISSUED = {
   tone: 'warn' as const,
 };
 
-function fmtLockout(iso: string | null): string | null {
+function fmtLockout(iso: string | null, clockOffsetMs?: number): string | null {
   if (!iso) return null;
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return null;
+  const serverMs = new Date(iso).getTime();
+  if (Number.isNaN(serverMs)) return null;
+  // The server's lockout moment shown on the PHONE's clock (Comp A 12-02).
+  const d = new Date(toDeviceMs(serverMs, clockOffsetMs));
   return d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
 }
 
 export function FinalExamResultScreen({ navigation, route }: Props) {
-  const { result, awardName, awardType, awardId } = route.params;
+  const { result, awardName, awardType, awardId, clockOffsetMs } = route.params;
   const insets = useSafeAreaInsets();
 
   const passNotIssued = result.outcome === 'pass' && result.credential_awarded !== true;
   const copy = passNotIssued ? PASS_NOT_ISSUED : (COPY[result.outcome] ?? COPY.no_pass);
-  const lockout = useMemo(() => fmtLockout(result.lockout_until), [result.lockout_until]);
+  const lockout = useMemo(() => fmtLockout(result.lockout_until, clockOffsetMs), [result.lockout_until, clockOffsetMs]);
   // Has the learner been TOLD their result? A held paper is graded; they simply
   // have not been shown it. Everything score-shaped hangs off this.
   const released = isReleased(result);

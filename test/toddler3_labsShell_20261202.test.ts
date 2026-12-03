@@ -218,12 +218,15 @@ describe('R2 — REQUIRED marks wait for a done record that can be trusted (owne
 });
 
 describe('R3 — the credit banner shows only the server\'s answer (no rule on the phone to derive it from)', () => {
-  it('afComplete comes only from mark_lab_complete; the server-record read adds `sent` only', () => {
+  it('afComplete comes from the server only (mark_lab_complete or the saved credit row); the lab-record read adds `sent` only', () => {
     const s = code('src/features/lab/labCompletion.ts');
-    const pull = s.slice(s.indexOf('async function pullServerLabCredit'), s.indexOf('export type LabServerRead'));
-    assert.doesNotMatch(pull, /\baf\b\s*:/, 'the pull must not decide the credit');
+    // Updated 2026-12-02 (Comp A's answer): the saved credit row now restores
+    // the banner on a new phone, pinned in test/compaReply_20261202.
+    const pull = s.slice(s.indexOf('async function pullServerLabCredit'), s.indexOf('let afRestoredGen'));
+    assert.ok(pull.length > 100);
+    assert.doesNotMatch(pull, /\baf\b\s*:/, 'the lab-record pull must not decide the credit');
     assert.match(s, /audio_fundamentals_complete/);
-    assert.match(read('src/features/lab/FundamentalsCreditBanner.tsx'), /const earned = useAudioFundamentalsComplete\(\);\s*if \(!earned\) return null;/);
+    assert.match(read('src/features/lab/FundamentalsCreditBanner.tsx'), /const earned = useAudioFundamentalsComplete\(\);[\s\S]{0,400}?if \(!earned\) return null;/);
   });
 });
 

@@ -242,6 +242,16 @@ export function deviceDeadlineMs(startedAt: string, limitSeconds: number, offset
   return new Date(startedAt).getTime() + limitSeconds * 1000 - (offsetMs ?? 0);
 }
 
+/**
+ * A server moment (e.g. a quiz or exam `lockout_until`) on the PHONE's clock,
+ * so a countdown or a "locked until" time matches the phone. The submit
+ * answers carry no `server_now` (Comp A, 2026-12-02): the screens reuse the
+ * offset measured at the start of the same attempt. No offset → unchanged.
+ */
+export function toDeviceMs(serverMs: number, offsetMs: number | undefined): number {
+  return serverMs - (offsetMs ?? 0);
+}
+
 /** A phone-clock moment as the server's time (the submit stamp). */
 export function toServerMs(deviceMs: number, offsetMs: number | undefined): number {
   return deviceMs + (offsetMs ?? 0);

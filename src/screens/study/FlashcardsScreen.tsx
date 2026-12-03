@@ -91,7 +91,7 @@ import { markTermsExempt } from '../../features/study/termsExempt';
 import { supabase } from '../../lib/supabase';
 import { safeSession } from '../../lib/getSessionSafe';
 import { isRealAccount } from '../../features/commercial/realAccount';
-import { useMemberGate, useTier } from '../../features/commercial/useTier';
+import { useGuestWording, useMemberGate, useTier } from '../../features/commercial/useTier';
 import { MEMBERSHIP_NOT_CONFIRMED, type MemberGate } from '../../features/commercial/tier';
 import {
   loadLocalMethodStates,
@@ -230,7 +230,7 @@ function seededShuffle<T>(arr: T[], seed: number): T[] {
   return a;
 }
 
-function levelText(item: GlossaryItem, level: number, gate: MemberGate): string {
+function levelText(item: GlossaryItem, level: number, gate: MemberGate, guest = false): string {
   const member = gate !== 'locked';
   const join = (a?: string[] | null) => (a && a.length ? a.map((s) => `• ${s}`).join('\n') : null);
   // A side with no authored content used to show the DEFINITION silently under
@@ -263,7 +263,12 @@ function levelText(item: GlossaryItem, level: number, gate: MemberGate): string 
             ? `(Checking your account… common-mistakes notes show once it is confirmed — here is the definition.)\n\n${item.definition}`
             : member
               ? fallback('common-mistakes note')
-              : memberOnly('Common-mistakes notes'))
+              : guest
+                ? // Comp A 2026-12-02: on the free topics (the only ones a
+                  // guest can study) the notes need a signed-in account,
+                  // not a membership.
+                  `(Common-mistakes notes show once you sign in — here is the definition.)\n\n${item.definition}`
+                : memberOnly('Common-mistakes notes'))
       );
     case 6:
       // RELATED TERMS shows TERMS only (tester Terry, 2026-10-08): the term's
@@ -453,6 +458,8 @@ export function FlashcardsScreen({ navigation, route }: Props) {
   // KNOWN non-member only (tier sweep 2026-10-03): a failed membership read
   // (`resolved`, no tier) was told "an Academy member feature" too.
   const memberGate = useMemberGate();
+  // A guest is told to sign in, not to join (levelText, MISTAKES side).
+  const guestWords = useGuestWording().guest;
   // The tier the topic terms are cached under (perf decisions 2026-10-04):
   // common_mistakes is membership-masked, so the session cache is keyed by it.
   // A ref, so a tier landing mid-session never reloads the deck.
@@ -1344,7 +1351,7 @@ export function FlashcardsScreen({ navigation, route }: Props) {
     const message =
       level === 0
         ? card.term
-        : `${LEVEL_LABELS[level - 1]}. ${levelText(card, level, memberGate)}`;
+        : `${LEVEL_LABELS[level - 1]}. ${levelText(card, level, memberGate, guestWords)}`;
     if (message) AccessibilityInfo.announceForAccessibility(message);
   }, [card, level, memberGate]);
 
@@ -2100,7 +2107,7 @@ export function FlashcardsScreen({ navigation, route }: Props) {
                       showsVerticalScrollIndicator
                       nestedScrollEnabled
                     >
-                      <Text style={styles.levelBody}>{renderLinked(levelText(card, 1, memberGate), card.id)}</Text>
+                      <Text style={styles.levelBody}>{renderLinked(levelText(card, 1, memberGate, guestWords), card.id)}</Text>
                     </ScrollView>
                   </>
                 ) : level === 0 ? (
@@ -2171,7 +2178,7 @@ export function FlashcardsScreen({ navigation, route }: Props) {
                     >
                       {/* In-deck glossary terms inside the text are tappable
                           links to their full-screen definition (2026-07-18). */}
-                      <Text style={styles.levelBody}>{renderLinked(levelText(card, level, memberGate), card.id)}</Text>
+                      <Text style={styles.levelBody}>{renderLinked(levelText(card, level, memberGate, guestWords), card.id)}</Text>
                     </DefinitionScroll>
                   </>
                 )}
@@ -2415,7 +2422,7 @@ export function FlashcardsScreen({ navigation, route }: Props) {
                   {enabledLevels.map((lvl) => (
                     <View key={lvl} style={styles.fsSheetSection}>
                       <Text style={styles.linkedEyebrow}>{LEVEL_LABELS[lvl - 1]}</Text>
-                      <Text style={styles.fsDef}>{renderLinked(levelText(card, lvl, memberGate), card.id)}</Text>
+                      <Text style={styles.fsDef}>{renderLinked(levelText(card, lvl, memberGate, guestWords), card.id)}</Text>
                     </View>
                   ))}
                 </ScrollView>
@@ -2493,7 +2500,7 @@ export function FlashcardsScreen({ navigation, route }: Props) {
                       onError={() => setBadImages((prev) => new Set(prev).add(card.id))}
                     />
                   ) : null}
-                  <Text style={styles.fsDef}>{renderLinked(levelText(card, level, memberGate), card.id)}</Text>
+                  <Text style={styles.fsDef}>{renderLinked(levelText(card, level, memberGate, guestWords), card.id)}</Text>
                 </ScrollView>
               )
             ) : (

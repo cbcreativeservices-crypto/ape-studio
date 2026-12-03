@@ -41,10 +41,10 @@ describe('tidy hunt 5 (2026-10-03)', () => {
 
   it('T3 Flashcards: an unconfirmed gate never claims the note is unwritten', () => {
     const src = read('src/screens/study/FlashcardsScreen.tsx');
-    assert.match(src, /function levelText\(item: GlossaryItem, level: number, gate: MemberGate\)/);
+    assert.match(src, /function levelText\(item: GlossaryItem, level: number, gate: MemberGate(, guest = false)?\)/);
     assert.match(src, /gate === 'unconfirmed'\s*\?\s*notConfirmed\('Common-mistakes notes'\)/);
     assert.match(src, /const notConfirmed = [^\n]*\n?[^\n]*\$\{MEMBERSHIP_NOT_CONFIRMED\}/);
-    assert.match(src, /levelText\(card, level, memberGate\)/);
+    assert.match(src, /levelText\(card, level, memberGate(, guestWords)?\)/);
   });
 
   it('T4 ToolInfo + Frequency Counter: no live LEARN/DEMO on an unconfirmed gate', () => {

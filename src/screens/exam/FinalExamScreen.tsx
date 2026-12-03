@@ -316,7 +316,14 @@ export function FinalExamScreen({ navigation, route }: Props) {
         // session hand-off. Replacing swaps the just-finished exam for the
         // result, leaving the originating AwardProgress beneath, so Done / back
         // returns there (the award's progress, now showing the credential).
-        (navigation as any).replace('FinalExamResult', { result, awardName, awardType, awardId });
+        (navigation as any).replace('FinalExamResult', {
+          result,
+          awardName,
+          awardType,
+          awardId,
+          // "Locked until" is shown on the phone's clock (Comp A 12-02).
+          clockOffsetMs: payload.clock_offset_ms,
+        });
       } catch (e) {
         // WIDENED 2026-09-17 to match the replay path: a timeout or an abort
         // contains neither "network" nor "fetch", so a graded capstone that

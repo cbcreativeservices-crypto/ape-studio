@@ -8,6 +8,7 @@
  */
 import { useEffect, useState } from 'react';
 import { supabase } from '../../lib/supabase';
+import { V3_CURRICULUM_VERSION_ID } from '../../data/v3Curriculum';
 
 export type CurriculumStats = { totalTerms: number | null; totalQuestions: number | null; termsByGs: Map<number, number> };
 
@@ -66,9 +67,13 @@ export function useCurriculumStats(gsList: number[]): CurriculumStats {
         const [count, qCount] = await Promise.all([totalGlossaryTerms(), totalQuestions()]);
 
         // gs → achievement id, then count glossary_topics rows per achievement.
+        // ACTIVE VERSION ONLY (Comp A 2026-12-02): global_sequence is unique
+        // only within one curriculum version, and a draft version exists, so
+        // without this a draft topic's id could sum into or overwrite a count.
         const { data: ach } = await supabase
           .from('achievements')
           .select('id, global_sequence')
+          .eq('curriculum_version_id', V3_CURRICULUM_VERSION_ID)
           .in('global_sequence', allGs);
         const gsById = new Map<string, number>(
           ((ach ?? []) as { id: string; global_sequence: number }[]).map((a) => [a.id, a.global_sequence]),
