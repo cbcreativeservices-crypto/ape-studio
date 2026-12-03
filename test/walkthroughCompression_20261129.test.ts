@@ -324,7 +324,7 @@ describe('3b. one thing at a time (rule 40), as EQ', () => {
     assert.equal(walk.tour[1].id, 'gr');
     assert.deepEqual(tour('gr').anchor, ['comp.gr', 'comp.ladder']);
     // Owner 2026-12-02: the card names the gray bands the graph now dips under.
-    assert.match(tour('gr').line, /^The GR \(GAIN REDUCTION\) graph under OUT and the GR meter at the right start at 0 dB \(decibels\): nothing turned down\. The deeper they dip, the more the sound is turned down\./);
+    assert.match(tour('gr').line, /^The GR \(GAIN REDUCTION\) graph and the GR meter start at 0 dB \(decibels\): nothing turned down\. The deeper they dip, the more the sound is turned down\./);
     for (const c of walk.tour.slice(1)) assert.equal(c.hide, undefined, `${c.id}: hides nothing`);
   });
 });
@@ -634,13 +634,16 @@ describe('7. words: every instruction names what to tap, what opens, what to pic
     // Where to look: the part of the display the control changes, by its on-screen name.
     assert.match(tour('thresh').line, /The lower the dashed line, the more is turned down: the GR graph dips deeper\./);
     assert.match(tour('env').line, /GR graph/);
-    assert.match(tour('makeup').line, /OUT/);
+    // Rule 56 (owner 2026-12-03, "remove 'under OUT' it is visibly highlighted"): where to look is the highlight, not words.
+    assert.ok([tour('makeup').anchor].flat().includes('comp.out' as never));
+    assert.doesNotMatch(tour('gr').line, /under OUT|at the right/);
+    assert.doesNotMatch(tour('play').line, /at the right/);
     assert.match(tour('ratio').line, /1:1 turns nothing down\. Drag the RATIO slider from 1:1 to 20:1\. The higher, the more is turned down: the GR graph dips deeper\./, 'the GR graph the card before it places under OUT');
     assert.match(tour('src').line, /IN/);
   });
   it('the effect described accurately, true for every option: MAKEUP turns the sound up, not its GR; the strip goes deeper with RATIO only "over THRESH"', () => {
     // Rule 4D: a sound gets louder, its wave on the display gets bigger.
-    assert.match(tour('makeup').line, /MAKEUP turns the sound up after the compressor\. At 0 dB \(decibels\) it adds nothing\. Drag the MAKEUP slider to \+12 dB\. The burst comes out louder, shown bigger on OUT, but the GR graph stays the same\./);
+    assert.match(tour('makeup').line, /MAKEUP turns the sound up after the compressor\. At 0 dB \(decibels\) it adds nothing\. Drag the MAKEUP slider to \+12 dB\. The burst comes out louder, shown bigger, but the GR graph stays the same\./);
     assert.doesNotMatch(tour('makeup').line, /past (its|the) dotted outline/, 'at 0.5 ms FAST the spike stays 4 dB under it even at +6 dB');
     assert.match(tour('ratio').line, /turns down what goes over THRESH/);
     // Rule 34: the dynamics words are said in everyday words the first time.

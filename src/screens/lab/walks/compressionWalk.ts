@@ -176,7 +176,7 @@ export const COMPRESSION_WALK: Walk | undefined = {
       // "this should also be showing the vertical GR meter on the far right").
       anchor: ['comp.gr', 'comp.ladder'],
       title: 'THE GR GRAPH',
-      line: 'The GR (GAIN REDUCTION) graph under OUT and the GR meter at the right start at 0 dB (decibels): nothing turned down. The deeper they dip, the more the sound is turned down. GR PEAK is the deepest dip.',
+      line: 'The GR (GAIN REDUCTION) graph and the GR meter start at 0 dB (decibels): nothing turned down. The deeper they dip, the more the sound is turned down. GR PEAK is the deepest dip.',
       requires: [BURST_ON_GLASS],
     },
     ...tourWith({
@@ -222,7 +222,7 @@ export const COMPRESSION_WALK: Walk | undefined = {
       id: 'makeup',
       anchor: ['lane:makeup', 'key:makeup', 'comp.out', 'comp.gr'],
       title: 'MAKEUP',
-      line: 'MAKEUP turns the sound up after the compressor. At 0 dB (decibels) it adds nothing. Drag the MAKEUP slider to +12 dB. The burst comes out louder, shown bigger on OUT, but the GR graph stays the same.',
+      line: 'MAKEUP turns the sound up after the compressor. At 0 dB (decibels) it adds nothing. Drag the MAKEUP slider to +12 dB. The burst comes out louder, shown bigger, but the GR graph stays the same.',
       introduces: ['lane:makeup', 'key:makeup'],
       tapTargets: ['lane:makeup'],
       requires: [],
@@ -240,7 +240,7 @@ export const COMPRESSION_WALK: Walk | undefined = {
       'play',
       'play',
       'PLAY',
-      'Tap the play button at the top to hear the compressor; tap it again to stop. While it plays, the GR readout and the GR meter at the right are measured; stopped, they show the MODEL.',
+      'Tap the play button at the top to hear the compressor; tap it again to stop. While it plays, the GR readout and the GR meter are measured; stopped, they show the MODEL.',
       ['bezel:gr', 'comp.ladder', 'comp.in', 'comp.out'],
       ['play'],
       [],
