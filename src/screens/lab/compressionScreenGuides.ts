@@ -85,7 +85,7 @@ export const COMPRESSION_SCREEN_GUIDES: Record<CompressionScreenId, ScreenGuide>
     ],
     changes: [
       'Only level over the threshold is turned down: at 4:1, every 4 dB over comes out as 1 dB over (12 dB over comes out as 3).',
-      'ATTACK is how fast it grabs, RELEASE how fast it lets go. At the start (ATTACK 5 ms, RELEASE 30 ms) GR PEAK reads 12.7 dB, back to 0 dB within 100 ms.',
+      'ATTACK is how fast it grabs, RELEASE how fast it lets go. At the start (ATTACK 0.5 ms FAST, RELEASE 30 ms) GR PEAK reads 14.6 dB, back to 0 dB within 100 ms.',
       'MAKEUP raises the output; GR stays the same.',
       'Every SOURCE peaks near −20 dBFS, so a THRESH at −20 dB or higher does nothing.',
     ],

@@ -728,10 +728,16 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-12-03 11:32 · ccode · 93061ae4
+changed: Compression + Reverb: "burst" becomes "sound event" in every learner line, the SOURCE button (SOUND EVENT 1 kHz) and the drawing labels; rulebook 58 (owner 2026-12-03)
+affects other side: nothing (JS only, no server change)
+needs: nothing
+
+
 ### 2026-12-03 11:05 · ccode · edc2fe26
 changed: Compression: cards no longer say where a highlighted part is ("under OUT", "at the right"); rulebook 56 (owner 2026-12-03)
-affects other side: <FILL — what A (backend) must re-read or adjust, or "nothing">
-needs: <FILL — what you need from A, or "nothing">
+affects other side: nothing (JS only, no server change)
+needs: nothing
 
 
 ### 2026-12-03 10:30 · ccode · cabfb425

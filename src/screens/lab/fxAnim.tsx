@@ -374,6 +374,20 @@ const BURST_FADE_MS = 10;
 const COMP_TRIP_MS = 2700;
 const COMP_BURST_WIN_MS = 200;
 const COMP_BURST_DIV_MS = 25;
+/** OUT's time span on the SOUND EVENT, set by RELEASE (owner 2026-12-03: "On
+ *  long releases, the tail end still must be shown"; "going across the
+ *  screen super long does not help"): the 50 ms sound event, then the GR's
+ *  climb back to 0 dB — the detector falls 20 dB in ln(10) × RELEASE — with a
+ *  little room after. Never under 300 ms, so the event takes at most a sixth
+ *  of OUT and ATTACK's 0.5–100 ms read as short. */
+function compBurstWinMs(releaseMs: number): number {
+  return Math.max(300, Math.ceil((BURST_ON_MS + Math.LN10 * releaseMs * 1.1) / 100) * 100);
+}
+/** About eight faint divisions across OUT, on round times. */
+function compBurstDivMs(winMs: number): number {
+  for (const d of [25, 50, 100, 200, 250]) if (winMs / d <= 12) return d;
+  return 500;
+}
 
 /** |x| of the ping, u ms after the hit starts (1 kHz → 2π·u with u in ms). */
 function dynPingAbs(u: number): number {
@@ -2836,12 +2850,14 @@ function CompFlow({
   // dip it causes sits right under it.
   const gx0 = outX0;
   const gx1 = outX1;
-  const grWinMs = burst ? COMP_BURST_WIN_MS : ping ? COMP_GR_BEATS * periodMs : DYN_WINDOW_MS * winScale;
+  /** The SOUND EVENT's window: long enough for the RELEASE tail. */
+  const burstWinMs = compBurstWinMs(releaseMs);
+  const grWinMs = burst ? burstWinMs : ping ? COMP_GR_BEATS * periodMs : DYN_WINDOW_MS * winScale;
   /** One grid division: the travelling burst's 25 ms, or the sweep's 100 ms. */
-  const divMs = burst ? COMP_BURST_DIV_MS : COMP_GR_DIV_MS;
+  const divMs = burst ? compBurstDivMs(burstWinMs) : COMP_GR_DIV_MS;
   /** The travelling burst's scale (px per ms of the burst) and its path: IN,
    *  then OUT (COMP's gap left out). */
-  const sPx = (outX1 - outX0) / COMP_BURST_WIN_MS;
+  const sPx = (outX1 - outX0) / burstWinMs;
   const inLen = inX1 - inX0;
   const pathPx = inLen + (outX1 - outX0);
   const grMsPerPx = grWinMs / Math.max(1, gx1 - gx0);
@@ -3135,7 +3151,7 @@ function CompFlow({
   const glow = useDerivedValue(() => (burst || ping ? 0 : Math.min(glowDb.value / 12, 1)), [glowDb, burst, ping]);
   const grReadout = sigKind === 1 ? `GR ${steadyGrDb.toFixed(1)} dB` : `GR PEAK ${grPeakDb.toFixed(1)} dB`;
   /** One sweep across the graph, in words (it stretches with the tempo). */
-  const grSpan = burst ? `${COMP_BURST_WIN_MS} ms` : `${(grWinMs / 1000).toFixed(1)} s`;
+  const grSpan = burst ? (burstWinMs < 1000 ? `${burstWinMs} ms` : `${(burstWinMs / 1000).toFixed(1)} s`) : `${(grWinMs / 1000).toFixed(1)} s`;
 
   // The walk lights the compressor's parts by name (spots.ts dotted ids), so
   // the spots stay right at every size (rule 41).

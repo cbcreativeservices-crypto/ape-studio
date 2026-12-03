@@ -206,7 +206,7 @@ export const COMPRESSION_WALK: Walk | undefined = {
       id: 'ratio',
       anchor: ['lane:ratio', 'key:ratio', 'bezel:ratio', 'comp.out', 'comp.gr'],
       title: 'RATIO',
-      line: 'RATIO sets how hard the compressor turns down what goes over THRESH. 1:1 turns nothing down. Drag the RATIO slider from 1:1 to 20:1. The higher, the more is turned down: the GR graph dips deeper.',
+      line: 'RATIO sets how hard the compressor turns down what goes over THRESH. 1:1 turns nothing down. Drag the RATIO slider from 1:1 to 20:1. At 20:1 the sound comes out near the dashed THRESH line.',
       introduces: ['lane:ratio', 'key:ratio'],
       tapTargets: ['lane:ratio'],
       requires: [BURST_ON_GLASS],
@@ -263,10 +263,10 @@ export const COMPRESSION_WALK: Walk | undefined = {
     {
       id: 'compression.play',
       doneLine: 'You picked SOUND EVENT 1 kHz and pressed play.',
-      done: { all: [{ state: 'source', eq: 'burst' }, { param: 'thresh', eq: -40 }, { param: 'attack', eq: 5 }, { state: 'playing' }] },
+      done: { all: [{ state: 'source', eq: 'burst' }, { param: 'thresh', eq: -40 }, { param: 'attack', eq: 0.5 }, { state: 'playing' }] },
       keep: [
         { rule: { param: 'thresh', eq: -40 }, hint: 'First, drag the THRESH slider to −40 dB.' },
-        { rule: { param: 'attack', eq: 5 }, hint: 'First, tap SPEED and, under ATTACK, pick 5 ms.' },
+        { rule: { param: 'attack', eq: 0.5 }, hint: 'First, tap SPEED and, under ATTACK, pick 0.5 ms FAST.' },
       ],
       requires: [NEEDS.burst, NEEDS.thresh40, NEEDS.ratio4, NEEDS.release30, NEEDS.makeup0],
       tapTargets: ['lane:thresh', 'key:env', 'chip:attack', 'key:src', 'chip:src', 'play'],

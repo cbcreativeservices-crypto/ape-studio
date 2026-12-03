@@ -96,7 +96,7 @@ const REACH: Record<string, { min: number; max: number } | number[]> = {
   tempo: { min: 60, max: 240 },
 };
 /** The values the page opens with. */
-const START = { thresh: -40, ratio: 4, attack: 5, release: 30, makeup: 0, source: 'burst', playing: false, tempo: 120 } as Record<string, number | string | boolean>;
+const START = { thresh: -40, ratio: 4, attack: 0.5, release: 30, makeup: 0, source: 'burst', playing: false, tempo: 120 } as Record<string, number | string | boolean>;
 
 describe('0. the page, read from the source', () => {
   it('the Compression controls by name, the SPEED group, the readouts (GR live), the sources, the opening values', () => {
@@ -114,7 +114,7 @@ describe('0. the page, read from the source', () => {
     assert.match(COMP, /\{ label: '0 dB', value: 0 \},\s*\{ label: '\+6 dB', value: 6 \}/);
     // Owner 2026-12-02 ("Yes, use BURST"): the BURST opens the lab.
     assert.match(COMP, /sources: \[SRC_BURST_1K, srcClick\(120\), srcSine\(440\), SRC_PINK\]/);
-    for (const [k, v] of [['initial: -40,', 'thresh'], ['initial: 4,', 'ratio'], ['initial: 5,', 'attack'], ['initial: 30,', 'release'], ['initial: 0,', 'makeup']]) assert.ok(COMP.includes(k), `${v} default`);
+    for (const [k, v] of [['initial: -40,', 'thresh'], ['initial: 4,', 'ratio'], ['initial: 0.5,', 'attack'], ['initial: 30,', 'release'], ['initial: 0,', 'makeup']]) assert.ok(COMP.includes(k), `${v} default`);
   });
   it('the walk is registered for the Compression lab', () => {
     assert.equal(fxWalkFor('compression'), walk);
@@ -446,7 +446,7 @@ describe('5. the text is always true for what is on screen', () => {
     // Changed in the tour: the preconditions lead, then the keeps, in order; the DO asks for the BURST itself.
     assert.deepEqual(RQ.stepDoNow(step('compression.play'), { ...START, release: 500, source: 'sine', attack: 25 }).lead, [
       'First, tap SPEED and, under RELEASE, pick 30 ms (milliseconds), the setting this step uses.',
-      'Then tap SPEED and, under ATTACK, pick 5 ms.',
+      'Then tap SPEED and, under ATTACK, pick 0.5 ms FAST.',
     ]);
   });
   it('step 2’s NOTICE (GR PEAK 8.1 then 14.6 dB) needs the BURST, RATIO 4:1, RELEASE 30 ms and MAKEUP 0 dB; THRESH −40 is a keep', () => {
@@ -515,7 +515,7 @@ describe('6. the whole walk, done as a student does it, from the start settings'
     const n = () => (r.view() as V).n;
     assert.equal(n(), 1);
     go({ playing: true });
-    assert.equal(n(), 2, 'SOUND EVENT 1 kHz, THRESH −40 and ATTACK 5 are the start: ▶ alone does step 1');
+    assert.equal(n(), 2, 'SOUND EVENT 1 kHz, THRESH −40 and ATTACK 0.5 ms FAST are the start: ▶ alone does step 1');
     go({ attack: 0.5 });
     assert.equal(n(), 2, 'FAST before PUNCH is not the order');
     go({ attack: 25 });
@@ -559,7 +559,8 @@ describe('6. the whole walk, done as a student does it, from the start settings'
   });
   it('step 3: the slider is judged on release, then the 1 s beat', () => {
     const at3 = items.findIndex((it: { kind: string; step?: { id: string } }) => it.kind === 'step' && it.step?.id === 'compression.threshold');
-    let s: Record<string, number | string | boolean> = { ...START, playing: true, source: 'sine' };
+    // Step 3's DO sets ATTACK 5 ms for the SINE (the lab opens at 0.5 ms FAST since 2026-12-03).
+    let s: Record<string, number | string | boolean> = { ...START, playing: true, source: 'sine', attack: 5 };
     const r = F.createWalkRunner(walk, s, at3, { deferDone: true });
     const g = SG.createDoneGate(() => r);
     const feed = (o: Record<string, number>, dragging: boolean, t: number) => {
@@ -638,7 +639,7 @@ describe('7. words: every instruction names what to tap, what opens, what to pic
     assert.ok([tour('makeup').anchor].flat().includes('comp.out' as never));
     assert.doesNotMatch(tour('gr').line, /under OUT|at the right/);
     assert.doesNotMatch(tour('play').line, /at the right/);
-    assert.match(tour('ratio').line, /1:1 turns nothing down\. Drag the RATIO slider from 1:1 to 20:1\. The higher, the more is turned down: the GR graph dips deeper\./, 'the GR graph the card before it places under OUT');
+    assert.match(tour('ratio').line, /1:1 turns nothing down\. Drag the RATIO slider from 1:1 to 20:1\. At 20:1 the sound comes out near the dashed THRESH line\./, 'the GR graph the card before it places under OUT');
     assert.match(tour('src').line, /IN/);
   });
   it('the effect described accurately, true for every option: MAKEUP turns the sound up, not its GR; the strip goes deeper with RATIO only "over THRESH"', () => {
@@ -732,7 +733,7 @@ describe('9. the lab’s CURRENT words, pinned: a content.ts change re-checks th
     assert.deepEqual(src.map((s: { notice: string }) => s.notice), [
       // Owner 2026-12-02 ("Yes, use BURST"): steps 1–2 read the 50 ms BURST (screenGuide_compression re-runs the numbers).
       // Owner 2026-12-02 ("Start RELEASE at 30 ms + burst shading"): the numbers at RELEASE 30.
-      'The GR graph dips as each sound event comes out, then climbs back to 0 dB. GR PEAK reads 12.7 dB. On OUT, it comes out lower in volume, shown smaller than on IN.',
+      'The GR graph dips as each sound event comes out, then climbs back to 0 dB. GR PEAK reads 14.6 dB. On OUT, it comes out lower in volume, shown smaller than on IN.',
       'At 25 ms PUNCH, GR PEAK reads 8.1 dB: the start of each sound event gets through first. At 0.5 ms FAST, GR PEAK reads 14.6 dB: the whole sound event is turned down, shown much smaller on OUT.',
       'At −30 dB, GR stays at about 6 dB. At −20 dB it falls to 0.0.',
       'GR reads about 4, 6, 7, then 8 dB. It never passes 10 dB, the amount the tone goes over THRESH.',
@@ -801,7 +802,7 @@ describe('10. the display, pre-review and owner review 2026-12-01 (rules 36–39
     assert.match(dyn, /compSweepHalf\(p, outX0, outX1, hitNowMs\(clock\.value, g\), grWinMs,/);
     assert.match(dyn, /const fNow = compSweepFrac\(now, grWinMs\);[\s\S]*const bx = gx0 \+ fNow \* \(gx1 - gx0\);/, 'the GR graph and its NOW bar on the same sweep');
     // Owner 2026-12-02 ("Still close-up of one burst"): the BURST is a still 200 ms close-up; the click keeps whole beats.
-    assert.match(dyn, /const grWinMs = burst \? COMP_BURST_WIN_MS : ping \? COMP_GR_BEATS \* periodMs : DYN_WINDOW_MS \* winScale;/, 'whole beats: a click lands in the same place every sweep');
+    assert.match(dyn, /const burstWinMs = compBurstWinMs\(releaseMs\);\s*const grWinMs = burst \? burstWinMs : ping \? COMP_GR_BEATS \* periodMs : DYN_WINDOW_MS \* winScale;/);
     assert.doesNotMatch(dyn, /ZOOMED/, 'no zoomed view stacked over a 1 s graph');
     assert.match(dyn, /<Path path=\{waveCursor\} style="stroke"/, 'the same NOW bar through IN and OUT');
     // Owner 2026-12-02: OUT's bar is the level let through now (GR now + MAKEUP), IN's the source.
@@ -1043,5 +1044,64 @@ describe('16. NEXT waits for the setting the next card needs', async () => {
     assert.ok(RQ2.noticeRequires(v).some((r: { rule: unknown }) => JSON.stringify(r.rule) === JSON.stringify({ param: 'thresh', max: -40 })));
     assert.match(HOST, /const tourNextLocked = view\?\.kind === 'tour' && unmetRequires\(view\.card\.nextRequires, state\)\.length > 0;/);
     assert.match(HOST, /onPress=\{nextLocked \? undefined : onNext\}\s*disabled=\{nextLocked\}/);
+  });
+});
+
+// RULE 59 (owner 2026-12-03: "YOU MUST always check that adjusted settings are connected to display animations. And
+// also that the logic of the processor must always be understood and be applied correctly in context to every
+// readout. This session you have forgotten several times what compressors do and what they show."). What a
+// compressor does, checked control by control against what OUT draws (compBurstOutPeakDb) and GR PEAK reads:
+describe('17. every control moves the display the way a compressor does (rule 59)', async () => {
+  const { compBurstGrPeakDb: gr, compBurstOutPeakDb: out } = await import('../src/screens/lab/compBurstGr.ts');
+  const S = { thr: -40, ratio: 4, atk: 0.5, rel: 30 };
+  it('the start: the sound event (−20 dBFS) goes 20 dB over THRESH and comes out turned down', () => {
+    assert.ok(gr(S.thr, S.ratio, S.atk, S.rel) > 10);
+    assert.ok(out(S.thr, S.ratio, S.atk, S.rel) < -20 - 10);
+  });
+  it('THRESH: lower = more turned down; at or above the peak (−20) nothing is', () => {
+    assert.ok(gr(-50, 4, 0.5, 30) > gr(-40, 4, 0.5, 30) && gr(-40, 4, 0.5, 30) > gr(-30, 4, 0.5, 30));
+    assert.equal(gr(-20, 4, 0.5, 30), 0);
+    assert.ok(Math.abs(out(-20, 4, 0.5, 30) - -20) < 0.1, 'nothing over THRESH: OUT = the original peak');
+  });
+  it('RATIO: 1:1 turns nothing down; higher = more; at 20:1 OUT sits near THRESH, almost a wall', () => {
+    assert.equal(gr(-40, 1, 0.5, 30), 0);
+    const outs = [2, 4, 8, 20].map((r) => out(-40, r, 0.5, 30));
+    for (let i = 1; i < outs.length; i++) assert.ok(outs[i] < outs[i - 1], `${outs}`);
+    assert.ok(outs[3] - -40 < 5, `20:1 comes out ${outs[3].toFixed(1)} dBFS, within 5 dB of THRESH −40`);
+    assert.ok(out(-40, 20, 0.5, 30) > -40, 'never pushed below THRESH: only the part over it is turned down');
+  });
+  it('ATTACK: slower lets more of the start through (less GR, louder OUT)', () => {
+    const g = [0.5, 5, 25, 100].map((a) => gr(-40, 4, a, 30));
+    for (let i = 1; i < g.length; i++) assert.ok(g[i] < g[i - 1], `${g}`);
+    assert.ok(out(-40, 4, 25, 30) > out(-40, 4, 0.5, 30));
+  });
+  it('MAKEUP: OUT louder by exactly MAKEUP; GR unchanged', () => {
+    assert.ok(Math.abs(out(-40, 4, 0.5, 30, 6) - out(-40, 4, 0.5, 30) - 6) < 1e-9);
+    assert.equal(gr(-40, 4, 0.5, 30), gr(-40, 4, 0.5, 30));
+  });
+  it('the display reads these same numbers: GR PEAK and the GR meter use compBurstGrPeakDb; OUT draws the GR profile of the same detector', () => {
+    assert.match(COMP, /compBurstGrPeakDb\(v\[P\.thresholdDb\], v\[P\.ratio\], v\[P\.attackMs\], v\[P\.releaseMs\]\)/);
+    assert.match(ANIM, /a \*= Math\.pow\(10, \(mkDb - burstGrAt\(prof, u0, u0 \+ msPerCol\)\) \/ 20\);/);
+    assert.match(ANIM, /compBurstGrProfile\(thrG\.value, ratG\.value, atkG\.value, relG\.value\)/);
+  });
+});
+
+// Owner 2026-12-03 ("On long releases, the tail end still must be shown"; "show the length of .5 ms, 25 ms, 100 ms
+// shorter ... going across the screen super long does not help"; rule 60): OUT's span follows RELEASE.
+describe('18. the time scale shows the whole RELEASE tail and keeps the sound event short', () => {
+  const win = new Function(`const BURST_ON_MS = 50;
+${ANIM.slice(ANIM.indexOf('function compBurstWinMs('), ANIM.indexOf('function compBurstDivMs(')).replace(/: number/g, '')}
+return compBurstWinMs;`)() as (r: number) => number;
+  it('the GR climb back (ln 10 × RELEASE after the event) always fits, and the event is at most a sixth of OUT', () => {
+    for (const r of [30, 120, 500]) {
+      assert.ok(win(r) >= 50 + Math.LN10 * r, `${r} ms: ${win(r)}`);
+      assert.ok(50 / win(r) <= 1 / 6, `${r} ms`);
+    }
+    assert.deepEqual([30, 120, 500].map(win), [300, 400, 1400]);
+  });
+  it('the scale, the divisions and the span label follow it', () => {
+    assert.match(ANIM, /const sPx = \(outX1 - outX0\) \/ burstWinMs;/);
+    assert.match(ANIM, /const divMs = burst \? compBurstDivMs\(burstWinMs\) : COMP_GR_DIV_MS;/);
+    assert.match(ANIM, /const grSpan = burst \? \(burstWinMs < 1000 \? `\$\{burstWinMs\} ms` :/);
   });
 });

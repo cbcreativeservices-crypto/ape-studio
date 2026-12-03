@@ -1327,7 +1327,10 @@ const compConfig: FxLabConfig = {
         { label: '25 ms PUNCH', value: 25, blurb: 'The clamp builds slowly (a 25 ms time constant), so most of the hit gets through before it bites — the tail is controlled. Punch.' },
         { label: '100 ms', value: 100, blurb: 'Slow — the compressor reacts to the body of the note, not the hit.' },
       ],
-      initial: 5,
+      // Opens at 0.5 ms FAST (owner 2026-12-03, rule 50: "at 20:1 ... the
+      // waveform up top should not be going past the threshold level"): at
+      // 5 ms the start of each sound event got through, so RATIO's wall never showed.
+      initial: 0.5,
     },
     {
       label: 'RELEASE', paramId: P.releaseMs, lessonKey: 'release', hint: 'how fast it lets go',

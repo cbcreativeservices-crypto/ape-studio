@@ -77,3 +77,34 @@ export function compGrLevelFrac(grDb: number): number {
   const f = (COMP_SOURCE_PEAK_DB - Math.max(0, grDb) - COMP_SCALE_FLOOR_DB) / (COMP_SCALE_TOP_DB - COMP_SCALE_FLOOR_DB);
   return f < 0 ? 0 : f > 1 ? 1 : f;
 }
+
+/** THE LOUDEST LEVEL THAT COMES OUT (dBFS) on the SOUND EVENT at these
+ *  settings: its level minus the GR at each moment, plus MAKEUP — what OUT
+ *  draws. Rule 59 (owner 2026-12-03: "always check that adjusted settings are
+ *  connected to display animations ... the logic of the processor must always
+ *  be understood"): test/walkthroughCompression checks every control moves
+ *  this the way a compressor does (at 20:1 it sits near THRESH). */
+export function compBurstOutPeakDb(thrDb: number, ratio: number, attackMs: number, releaseMs: number, makeupDb = 0): number {
+  const atk = attackMs > 0.1 ? attackMs : 0.1;
+  const rel = releaseMs > 1 ? releaseMs : 1;
+  const ratV = ratio > 1 ? ratio : 1;
+  const aAtk = 1 - Math.exp(-DT / atk);
+  const aRel = 1 - Math.exp(-DT / rel);
+  const n = Math.round(BURST_ON_MS / DT);
+  const periods = Math.ceil((5 * rel) / BURST_PERIOD_MS) + 2;
+  const offDecay = Math.exp(-(BURST_PERIOD_MS - BURST_ON_MS) / rel);
+  let e = 0;
+  let out = -200;
+  for (let k = 0; k < periods; k++) {
+    const last = k === periods - 1;
+    for (let j = 0; j < n; j++) {
+      const u = j * DT;
+      const lvl = env(u);
+      const x = lvl * Math.abs(Math.sin(2 * Math.PI * u));
+      e += (x > e ? aAtk : aRel) * (x - e);
+      if (last && lvl > 0) out = Math.max(out, 20 * Math.log10(lvl) - grDb(e, thrDb, ratV));
+    }
+    if (!last) e *= offDecay;
+  }
+  return out + makeupDb;
+}
