@@ -45,7 +45,7 @@ assert.match(CFG, /const srcSine = \(hz: number\) => \(\{ label: `SINE \$\{hz\} 
 assert.match(CFG, /const srcClick = \(bpm: number\) => \(\{ label: `CLICK \$\{bpm\}`/);
 const SRC = [
   COMP,
-  /sources: \[srcClick\(120\), srcSine\(440\), SRC_PINK\]/.test(COMP) ? 'CLICK 120 · SINE 440 Hz' : '',
+  /sources: \[SRC_BURST_1K, srcClick\(120\), srcSine\(440\), SRC_PINK\]/.test(COMP) ? 'CLICK 120 · SINE 440 Hz' : '',
   CFG.slice(0, CFG.indexOf('// Retrieval checks')), // the shared source specs
   code('src/screens/lab/FxLabScreen.tsx'),
   code('src/screens/lab/fxAnim.tsx'),
@@ -131,15 +131,16 @@ describe('3. each guide quotes its screen’s real names', () => {
       // dock keys and their choices (compConfig)
       // owner 2026-11-15: "build waves 1 thru 3" (D62 adoption plan, item CMP-02): plain ratio words and a SPEED key.
       'SPEED', 'MAKEUP', 'SOURCE', '2:1 GENTLE', '4:1', '8:1', '20:1 ALMOST A WALL', 'how fast it grabs', 'how fast it lets go', '0.5 ms FAST', '25 ms PUNCH', '100 ms', '+6 dB',
-      'CLICK 120', 'SINE 440 Hz', 'PINK NOISE', 'ATTACK', 'RELEASE',
+      'BURST 1 kHz', 'CLICK 120', 'SINE 440 Hz', 'PINK NOISE', 'ATTACK', 'RELEASE', 'TARGET',
       // the well
       'LAB NOTES', 'GAIN REDUCTION', 'DESIGNED RESPONSE', 'GUIDED LESSON', 'THE AUDIO PATH',
       // the stage badge + the CLICK drawing's note (fxAnim)
       // the CLICK is drawn as the real 5 ms ping since D41 J4 (was 'DRUM-HIT MODEL')
       // Phase 3, lab fix round (owner 2026-11-14, decision 3: a plain one-line model note instead of all-caps badges).
-      'is a model', '5 ms CLICK',
+      // owner 2026-12-02: the BURST's note on the drawing.
+      'is a model', '50 ms BURST',
     ],
-    learn: ['LEARN', 'EXPLORE', 'CHECK', 'CONTROLS', 'COMMON MISTAKES', 'PRO TIPS', 'FORMULA / CONCEPT', 'GUIDED LESSON', 'LAB NOTES', 'THRESH', 'RATIO', 'ATTACK', 'RELEASE', 'MAKEUP', 'CLICK 120', '0.5 ms FAST', '25 ms PUNCH'],
+    learn: ['LEARN', 'EXPLORE', 'CHECK', 'CONTROLS', 'COMMON MISTAKES', 'PRO TIPS', 'FORMULA / CONCEPT', 'GUIDED LESSON', 'LAB NOTES', 'THRESH', 'RATIO', 'ATTACK', 'RELEASE', 'MAKEUP', 'BURST 1 kHz', '0.5 ms FAST', '25 ms PUNCH'],
     check: ['CHECK YOUR UNDERSTANDING', 'CORRECT', 'NOT QUITE — TRY ANOTHER', '✓', 'LEARN', 'EXPLORE', 'SINE 440 Hz', 'THRESH'],
   };
   it('a name list for every screen', () => {
@@ -162,7 +163,8 @@ describe('3. each guide quotes its screen’s real names', () => {
     assert.match(COMP, /label: 'RELEASE', paramId: P\.releaseMs[\s\S]*?\[\s*\{ label: '30 ms', value: 30 \},\s*\{ label: '120 ms', value: 120 \},\s*\{ label: '500 ms', value: 500 \},/);
     // owner 2026-11-15: "build waves 1 thru 3" (D62 adoption plan, item CMP-02)
     assert.match(COMP, /id: 'env', label: 'SPEED', paramIds: \[P\.attackMs, P\.releaseMs\]/);
-    assert.match(COMP, /sources: \[srcClick\(120\), srcSine\(440\), SRC_PINK\]/);
+    // Owner 2026-12-02 ("Yes, use BURST"): the BURST opens the lab.
+    assert.match(COMP, /sources: \[SRC_BURST_1K, srcClick\(120\), srcSine\(440\), SRC_PINK\]/);
     // Phase 2, lab fix round (owner 2026-11-14: "Begin fixing all bugs found and do obvious ... fixes"): a bezel cell may carry its first-visit caption.
     assert.match(COMP, /bezel: \[\s*\{ k: 'THRESH', paramId: P\.thresholdDb(?:, caption: '[^']*')? \},\s*\{ k: 'RATIO', paramId: P\.ratio(?:, caption: '[^']*')? \},\s*\]/);
     assert.match(COMP, /pollGr: 'comp'/);
@@ -275,17 +277,17 @@ describe('4. the TRY THIS numbers follow from the lab and the engine', () => {
     const t = GUIDES.explore.tryThis;
     assert.match(t[0], /THRESH at −30 dB: GR holds at about 7 dB\. Ride THRESH up to −20 dB: GR falls to 0\.0/);
     assert.match(t[1], /2:1 GENTLE about 5 dB, 4:1 about 7, 8:1 about 8, 20:1 about 9/);
-    assert.match(t[2], /On CLICK 120 at THRESH −40 dB, GR kicks on each hit, then falls to 0\.0\. Pick ATTACK 25 ms PUNCH: GR stays 0\.0/);
+    assert.match(t[2], /On BURST 1 kHz at THRESH −40 dB, step ATTACK: GR PEAK reads 14\.7 dB at 0\.5 ms FAST, 13\.0 at 5 ms, 8\.7 at 25 ms PUNCH, 2\.6 at 100 ms\./);
     assert.match(GUIDES.learn.tryThis[0], /12 × \(1 − 1\/4\) = 9 dB of gain reduction, so the output sits 3 dB over the threshold/);
     // …the same kind of sum as the check's first question (8 dB over at 4:1 →
     // '2 dB'), with other numbers, so no guide step hands over that answer
     assert.match(CHECKS, /input rises 8 dB above the threshold[\s\S]*?correct: '2 dB'/);
     for (const gd of Object.values(GUIDES)) assert.doesNotMatch(textOf(gd), /8 ÷ 4|8 dB over at 4:1|8 dB over leaves 2/);
     assert.match(GUIDES.check.tryThis[0], /SINE 440 Hz at THRESH −30 dB and step RATIO from 2:1 GENTLE to 20:1 ALMOST A WALL: GR grows from about 5 to 9 dB/);
-    assert.match(GUIDES.explore.changes.join(' '), /At the start \(CLICK 120, THRESH −40 dB, ATTACK 5 ms\) GR kicks about 3–5 dB on each hit, then falls back to 0\.0/);
+    assert.match(GUIDES.explore.changes.join(' '), /At the start \(BURST 1 kHz, THRESH −40 dB, ATTACK 5 ms\) GR PEAK reads 13\.0 dB, and GR rises and falls with each burst/);
     assert.doesNotMatch(textOf(GUIDES.explore), /at the start GR reads 0\.0/);
     assert.match(COMP, /label: 'THRESHOLD', short: 'THRESH'[\s\S]*?initial: -40,/);
-    assert.match(COMP, /sources: \[srcClick\(120\)/);
+    assert.match(COMP, /sources: \[SRC_BURST_1K, srcClick\(120\)/);
     // owner 2026-11-21: 'Build all 40' (collapsed-sections proposal): the LEARN block starts closed, so the guide says open it.
     assert.match(GUIDES.check.tryThis[1], /Open FORMULA \/ CONCEPT on LEARN, or long-press THRESH on EXPLORE/);
     assert.match(COMP, /short: 'THRESH', paramId: P\.thresholdDb, lessonKey: 'threshold',/);
@@ -463,10 +465,77 @@ describe('6. the compressor drawing and the GR meter run the same click (D41 J4)
     assert.ok(zoomed(-40, 25).drop < 0.05, '25 ms PUNCH leaves it untouched');
     // the start passes whole at ATTACK 5 ms: no gain change in its first 2 ms
     assert.ok(Z.gains(-40, 4, 5, 120, 0, 500).slice(0, 96).every((g) => g === 1));
-    assert.match(GUIDES.explore.tryThis[2], /so the click passes untouched/);
-    assert.match(GUIDES.learn.tryThis[1], /0\.5 ms FAST kicks GR deeper and squeezes the drawn click; 25 ms PUNCH leaves GR at 0\.0/);
-    assert.match(GUIDES.explore.seeing.join(' '), /The drawing is a model, but its 5 ms CLICK is the real click. At ATTACK 5 ms its start passes whole; GR builds as it ends/);
     for (const gd of Object.values(GUIDES)) assert.doesNotMatch(textOf(gd), /DRUM-HIT|drawn hit still clamps|longer drawn hit/);
     assert.doesNotMatch(COMP, /its tail trails behind/);
+  });
+});
+
+// ── The BURST (owner 2026-12-02: "in SPEED: only 0.5 ms FAST shows on the
+// display"; picked "Yes, use BURST"). The 5 ms CLICK is over before a slower
+// ATTACK acts. The engine's TONE BURST (Generator.hpp GenMode::Burst: a 1 kHz
+// tone, Hann-windowed over 50 ms, every 250 ms) is long enough for every
+// SPEED setting. fxAnim draws it through compBurstGrProfile; this re-runs the
+// engine on it and checks the drawing and the guides against that.
+describe('7. the BURST: every SPEED setting shows, and the drawing matches the engine', () => {
+  const ANIM = code('src/screens/lab/fxAnim.tsx');
+  const burst = (i: number) => {
+    const t = (i / FS) % 0.25;
+    return t < 0.05 ? 0.1 * 0.5 * (1 - Math.cos((2 * Math.PI * t) / 0.05)) * Math.sin(2 * Math.PI * 1000 * t) : 0;
+  };
+  const lift = (name: string): string => {
+    const m = ANIM.match(new RegExp(`function ${name}\\([\\s\\S]*?\\n\\}\\n`));
+    assert.ok(m, `${name} not found`);
+    return m[0].replace(/\): (number|number\[\]) \{/, ') {').replace(/: number(?=[,)])/g, '').replace(/: number\[\](?=[,)])/g, '').replace(/(const|let) (\w+): number\[\] =/g, '$1 $2 =');
+  };
+  const B = new Function(
+    [
+      'const DYN_PEAK_DB = -20, PING_DT = 1000 / 48000, BURST_ON_MS = 50, BURST_PERIOD_MS = 250;',
+      'const PING_PEAK = Math.pow(10, DYN_PEAK_DB / 20);',
+      ...['dynGrDb', 'burstEnv', 'compBurstGrProfile'].map(lift),
+      'return { prof: compBurstGrProfile };',
+    ].join('\n'),
+  )() as { prof: (thr: number, ratio: number, atk: number, rel: number) => number[] };
+  const drawnPeak = (thr: number, ratio: number, atk: number, rel: number) => Math.max(...B.prof(thr, ratio, atk, rel));
+  it('source pins: the BURST opens the lab, at 1 kHz, and the compressor draws it', () => {
+    assert.match(CFG, /const SRC_BURST_1K = \{\s*label: 'BURST 1 kHz',\s*short: 'BURST',\s*gen: \{ mode: GEN_MODES\.burst, frequency: 1000 \},/);
+    assert.match(COMP, /sources: \[SRC_BURST_1K, /);
+    assert.match(CFG, /if \(ping && g\?\.mode === GEN_MODES\.burst\) return \{ kind: 'burst' \};/);
+    const gen = read('modules/ape-dsp/ios/core/Generator.hpp');
+    assert.match(gen, /if \(burstTimer_ >= 0\.25\) burstTimer_ -= 0\.25;\s*if \(burstTimer_ < 0\.05\) \{\s*const double win = 0\.5 \* \(1\.0 - std::cos\(2\.0 \* kPi \* burstTimer_ \/ 0\.05\)\);/);
+    assert.match(ANIM, /const BURST_ON_MS = 50;\s*const BURST_PERIOD_MS = 250;/);
+    assert.match(ANIM, /: burst \? '50 ms BURST · 1 kHz' :/);
+  });
+  for (const speaker of [false, true]) {
+    const route = speaker ? 'phone speaker' : 'headphones';
+    it(`every ATTACK gives its own GR on ${route}: 0.5 / 5 / 25 / 100 ms → 14.7 / 13.0 / 8.7 / 2.6 dB at THRESH −40`, () => {
+      const got = [0.5, 5, 25, 100].map((a) => run(burst, -40, 4, a, 120, speaker).mx);
+      for (let k = 1; k < got.length; k++) assert.ok(got[k] < got[k - 1] - 1, `ATTACK steps apart: ${got.map((g) => g.toFixed(1))}`);
+      if (!speaker) assert.deepEqual(got.map((g) => +g.toFixed(1)), [14.7, 13.0, 8.7, 2.6]);
+    });
+  }
+  it('the drawing’s GR PEAK is the engine’s, within 0.2 dB, for every setting the guides quote', () => {
+    const CASES: [number, number, number, number][] = [[-40, 4, 0.5, 120], [-40, 4, 5, 120], [-40, 4, 25, 120], [-40, 4, 100, 120], [-40, 2, 5, 120], [-40, 20, 5, 120], [-40, 4, 5, 30], [-40, 4, 5, 500], [-30, 4, 5, 120]];
+    for (const [thr, r, a, rel] of CASES) {
+      const d = drawnPeak(thr, r, a, rel), e = run(burst, thr, r, a, rel, false).mx;
+      assert.ok(Math.abs(d - e) <= 0.2, `${thr}/${r}:1/${a}/${rel}: drawn ${d.toFixed(2)} vs engine ${e.toFixed(2)}`);
+    }
+  });
+  it('the guides quote those numbers: GR PEAK 13.0 at the start, 8.7 at 25 ms PUNCH, 14.7 at 0.5 ms FAST, 2.6 at 100 ms', () => {
+    assert.equal(+drawnPeak(-40, 4, 5, 120).toFixed(1), 13.0);
+    assert.equal(+drawnPeak(-40, 4, 25, 120).toFixed(1), 8.7);
+    assert.equal(+drawnPeak(-40, 4, 0.5, 120).toFixed(1), 14.7);
+    assert.equal(+drawnPeak(-40, 4, 100, 120).toFixed(1), 2.6);
+    assert.match(LESSON, /GR PEAK reads 13\.0 dB/);
+    assert.match(LESSON, /At 25 ms PUNCH, GR PEAK reads 8\.7 dB and each burst’s start gets through whole\. At 0\.5 ms FAST, GR PEAK reads 14\.7 dB/);
+    // "its start gets through whole" at 25 ms PUNCH: no GR in the burst's first 10 ms
+    assert.ok(B.prof(-40, 4, 25, 120).slice(0, 10).every((g) => g === 0));
+    // …and at 0.5 ms FAST the clamp is on from the start
+    assert.ok(B.prof(-40, 4, 0.5, 120)[2] > 0);
+    assert.match(GUIDES.learn.tryThis[1], /ATTACK 0\.5 ms FAST turns the whole burst down; 25 ms PUNCH lets its start through/);
+    assert.match(GUIDES.explore.seeing.join(' '), /The drawing is a model of the real 50 ms BURST\. The dashed TARGET line on OUT is where a burst would land if caught at once/);
+  });
+  it('the live GR moves on the BURST: a 50 ms poll reads more than one value', () => {
+    const polls = run(burst, -40, 4, 5, 120, false).polls.map((p) => +p.toFixed(1));
+    assert.ok(new Set(polls).size > 1 && Math.max(...polls) > 3, `polls ${polls.join(', ')}`);
   });
 });

@@ -184,8 +184,9 @@ describe('decision 20: RATIO and THRESH show on the compressor’s CLICK', () =>
   );
   const start = (ratio = 4, thr = -40) => tools.peak(thr, ratio, 5, 120, 500);
 
-  it('CLICK stays the first source', () => {
-    assert.match(configOf('compConfig'), /sources: \[srcClick\(120\), srcSine\(440\), SRC_PINK\]/);
+  // Owner 2026-12-02 ("Yes, use BURST"): the 50 ms BURST opens the lab; the CLICK stays, second.
+  it('the BURST is the first source, the CLICK second', () => {
+    assert.match(configOf('compConfig'), /sources: \[SRC_BURST_1K, srcClick\(120\), srcSine\(440\), SRC_PINK\]/);
   });
   it('the opening setting reads the kick the meter measures', () => {
     assert.ok(Math.abs(start() - 5.5) < 0.05, `${start()}`);

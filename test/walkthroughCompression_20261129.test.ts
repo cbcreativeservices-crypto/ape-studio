@@ -95,7 +95,7 @@ const REACH: Record<string, { min: number; max: number } | number[]> = {
   tempo: { min: 60, max: 240 },
 };
 /** The values the page opens with. */
-const START = { thresh: -40, ratio: 4, attack: 5, release: 120, makeup: 0, source: 'click', playing: false, tempo: 120 } as Record<string, number | string | boolean>;
+const START = { thresh: -40, ratio: 4, attack: 5, release: 120, makeup: 0, source: 'burst', playing: false, tempo: 120 } as Record<string, number | string | boolean>;
 
 describe('0. the page, read from the source', () => {
   it('the Compression controls by name, the SPEED group, the readouts (GR live), the sources, the opening values', () => {
@@ -111,7 +111,8 @@ describe('0. the page, read from the source', () => {
     assert.match(COMP, /\{ label: '0\.5 ms FAST', value: 0\.5,[^}]*\},\s*\{ label: '5 ms', value: 5,[^}]*\},\s*\{ label: '25 ms PUNCH', value: 25,[^}]*\},\s*\{ label: '100 ms', value: 100,/);
     assert.match(COMP, /\{ label: '30 ms', value: 30 \},\s*\{ label: '120 ms', value: 120 \},\s*\{ label: '500 ms', value: 500 \}/);
     assert.match(COMP, /\{ label: '0 dB', value: 0 \},\s*\{ label: '\+6 dB', value: 6 \}/);
-    assert.match(COMP, /sources: \[srcClick\(120\), srcSine\(440\), SRC_PINK\]/);
+    // Owner 2026-12-02 ("Yes, use BURST"): the BURST opens the lab.
+    assert.match(COMP, /sources: \[SRC_BURST_1K, srcClick\(120\), srcSine\(440\), SRC_PINK\]/);
     for (const [k, v] of [['initial: -40,', 'thresh'], ['initial: 4,', 'ratio'], ['initial: 5,', 'attack'], ['initial: 120,', 'release'], ['initial: 0,', 'makeup']]) assert.ok(COMP.includes(k), `${v} default`);
   });
   it('the walk is registered for the Compression lab', () => {
@@ -175,7 +176,7 @@ describe('1. content', () => {
       for (const r of rules(s)) {
         if ('state' in r) {
           assert.ok(['playing', 'source'].includes(r.state), `${s.id}: ${r.state}`);
-          if (r.state === 'source') assert.ok(['click', 'sine', 'pink'].includes(String(r.eq)), `${s.id}: source ${r.eq}`);
+          if (r.state === 'source') assert.ok(['burst', 'click', 'sine', 'pink'].includes(String(r.eq)), `${s.id}: source ${r.eq}`);
           continue;
         }
         assert.ok('param' in r, `${s.id}: unknown rule`);
@@ -321,7 +322,7 @@ describe('3b. one thing at a time (rule 40), as EQ', () => {
     assert.deepEqual(tour('display').hide, ['comp.gr']);
     assert.equal(walk.tour[1].id, 'gr');
     assert.equal(tour('gr').anchor, 'comp.gr');
-    assert.match(tour('gr').line, /^The GR \(GAIN REDUCTION\) graph, right under OUT on the same sweep, shows how much each click is turned down\./);
+    assert.match(tour('gr').line, /^The GR \(GAIN REDUCTION\) graph, right under OUT on the same sweep, shows how much each burst is turned down\./);
     for (const c of walk.tour.slice(1)) assert.equal(c.hide, undefined, `${c.id}: hides nothing`);
   });
 });
@@ -337,7 +338,7 @@ describe('4. tap targets: named, registered, in word order', () => {
   /** The words a target goes by on screen. */
   const WORDS: Record<string, RegExp> = {
     thresh: /THRESH/, ratio: /RATIO/, env: /SPEED|ATTACK|RELEASE/, attack: /ATTACK/, release: /RELEASE/, makeup: /MAKEUP/,
-    src: /SOURCE|CLICK 120|SINE 440 Hz|PINK NOISE/, play: /play button/, guideMe: /GUIDE ME/, info: /ⓘ/,
+    src: /SOURCE|BURST 1 kHz|CLICK 120|SINE 440 Hz|PINK NOISE/, play: /play button/, guideMe: /GUIDE ME/, info: /ⓘ/,
   };
   it('RATCHET: every text that says tap / pick / open / switch / slide / drag declares tap targets; each is a registered anchor', () => {
     for (const t of texts()) {
@@ -371,8 +372,8 @@ describe('4. tap targets: named, registered, in word order', () => {
     const s = step(id);
     return TT.pulseTargets(s.tapTargets!, { walk, rule: s.done, keep: (s.keep ?? []).map((k) => k.rule), state: { ...START, ...st }, used: new Set<string>(), tray, blocked }, () => true);
   };
-  it('the pulse walks the DO one target at a time: SOURCE → its CLICK chip → ▶; SPEED → its ATTACK row; ▶ first on the live-GR steps', () => {
-    // Step 1 from the start: CLICK is already picked, so ▶ alone pulses.
+  it('the pulse walks the DO one target at a time: SOURCE → its BURST chip → ▶; SPEED → its ATTACK row; ▶ first on the live-GR steps', () => {
+    // Step 1 from the start: BURST is already picked, so ▶ alone pulses.
     assert.deepEqual(now('compression.play', {}), ['play']);
     assert.deepEqual(now('compression.play', { source: 'sine' }), ['key:src']);
     assert.deepEqual(now('compression.play', { source: 'sine' }, 'src'), ['chip:src']);
@@ -429,38 +430,34 @@ describe('5. the text is always true for what is on screen', () => {
     const v3 = { kind: 'do', at: 0, step: walk.steps[3], n: 4, notice: { step: walk.steps[2], n: 3, done: false } } as View;
     assert.deepEqual(RQ.viewRestore(v3, { ...START, source: 'sine', thresh: -20 })?.lines, ['Tap the play button at the top. GR (GAIN REDUCTION) is measured only while the sound plays.']);
   });
-  it('step 1’s NOTICE numbers (GR PEAK 5.5 dB, about 1 dB lower, 3–5 dB live) need THRESH −40, the CLICK at 120 BPM, RATIO 4:1, RELEASE 120 ms and MAKEUP 0 dB', () => {
+  it('step 1’s NOTICE numbers (GR PEAK 13.0 dB, drawn smaller on OUT) need THRESH −40, the BURST, RATIO 4:1, RELEASE 120 ms and MAKEUP 0 dB', () => {
     const need = (step('compression.play').requires ?? []).map((r) => JSON.stringify(r.rule)).sort();
     assert.deepEqual(need, [
       { param: 'makeup', eq: 0 },
       { param: 'ratio', eq: 4 },
       { param: 'release', eq: 120 },
-      { param: 'tempo', eq: 120 },
       { param: 'thresh', eq: -40 },
-      { state: 'source', eq: 'click' },
+      { state: 'source', eq: 'burst' },
     ].map((x) => JSON.stringify(x)).sort());
     // The start values: none of them leads.
     assert.deepEqual(RQ.stepDoNow(step('compression.play'), START).lead, []);
-    // Changed in the tour: the preconditions lead, then the keeps, in order; the DO asks for the CLICK itself.
-    assert.deepEqual(RQ.stepDoNow(step('compression.play'), { ...START, release: 500, tempo: 150, source: 'sine', attack: 25 }).lead, [
-      'First, set the CLICK tempo back to 120 BPM (beats per minute). Tap SOURCE, pick the CLICK and drag the slider to 120.',
-      // Engine L4 (2026-11-30, coordinator's go): no comma between "Then" and an instruction verb.
-      'Then tap SPEED and, under RELEASE, pick 120 ms (milliseconds), the setting this step uses.',
+    // Changed in the tour: the preconditions lead, then the keeps, in order; the DO asks for the BURST itself.
+    assert.deepEqual(RQ.stepDoNow(step('compression.play'), { ...START, release: 500, source: 'sine', attack: 25 }).lead, [
+      'First, tap SPEED and, under RELEASE, pick 120 ms (milliseconds), the setting this step uses.',
       'Then tap SPEED and, under ATTACK, pick 5 ms.',
     ]);
   });
-  it('step 2’s NOTICE (GR PEAK 0.0 then 13.0 dB, about 10 dB lower) needs the CLICK at 120 BPM, RATIO 4:1, RELEASE 120 ms and MAKEUP 0 dB; THRESH −40 is a keep', () => {
+  it('step 2’s NOTICE (GR PEAK 8.7 then 14.7 dB) needs the BURST, RATIO 4:1, RELEASE 120 ms and MAKEUP 0 dB; THRESH −40 is a keep', () => {
     const s2 = step('compression.attack');
     assert.deepEqual((s2.requires ?? []).map((r) => JSON.stringify(r.rule)).sort(), [
       { param: 'makeup', eq: 0 },
       { param: 'ratio', eq: 4 },
       { param: 'release', eq: 120 },
-      { param: 'tempo', eq: 120 },
-      { state: 'source', eq: 'click' },
+      { state: 'source', eq: 'burst' },
     ].map((x) => JSON.stringify(x)).sort());
     assert.deepEqual(s2.keep!.map((k) => k.rule), [{ param: 'thresh', eq: -40 }]);
     for (const k of s2.keep!) assert.ok(JSON.stringify(s2.done).includes(JSON.stringify(k.rule)), 'what a keep asks for, the step needs');
-    assert.deepEqual(RQ.stepDoNow(s2, { ...START, source: 'sine' }).lead, ['First, to see each click and how far it is turned down, tap SOURCE and pick CLICK 120.']);
+    assert.deepEqual(RQ.stepDoNow(s2, { ...START, source: 'sine' }).lead, ['First, to see each burst and how far it is turned down, tap SOURCE and pick BURST 1 kHz (kilohertz).']);
   });
   it('steps 3 and 4 quote the steady tone: SINE is part of step 3’s task and step 4’s precondition; step 4’s DO asks for THRESH −30 itself', () => {
     assert.ok(JSON.stringify(step('compression.threshold').done).includes('{"state":"source","eq":"sine"}'));
@@ -473,19 +470,19 @@ describe('5. the text is always true for what is on screen', () => {
     for (let i = 0; i + 1 < walk.steps.length; i++) {
       for (const r of walk.steps[i].requires ?? []) {
         if (!RQ.nextTaskBreaks(r, walk.steps[i + 1])) continue;
-        // The one exception: step 2's CLICK (a requirement, not a keep, so Show me can do step 2).
-        assert.deepEqual([walk.steps[i].id, r.rule], ['compression.attack', { state: 'source', eq: 'click' }], `${walk.steps[i].id}: ${JSON.stringify(r.rule)} vs ${walk.steps[i + 1].id}`);
+        // The one exception: step 2's BURST (a requirement, not a keep, so Show me can do step 2).
+        assert.deepEqual([walk.steps[i].id, r.rule], ['compression.attack', { state: 'source', eq: 'burst' }], `${walk.steps[i].id}: ${JSON.stringify(r.rule)} vs ${walk.steps[i + 1].id}`);
         const v = { kind: 'do', at: 0, step: walk.steps[i + 1], n: i + 2, notice: { step: walk.steps[i], n: i + 1, done: true } } as View;
         assert.ok(!RQ.noticeRequires(v).includes(r), 'the rolled-in NOTICE is not judged on it');
       }
     }
   });
-  it('the Tour: the display, GR graph, THRESH, RATIO and SPEED cards describe the CLICK (SINE draws one steady GR, PINK NOISE a wandering one)', () => {
+  it('the Tour: the display, GR graph, THRESH, RATIO and SPEED cards describe the BURST (SINE draws one steady GR, PINK NOISE a wandering one)', () => {
     for (const id of ['display', 'gr', 'thresh', 'ratio', 'env']) {
       const c = tour(id);
-      assert.deepEqual((c.requires ?? []).map((r) => r.rule), [{ state: 'source', eq: 'click' }], id);
+      assert.deepEqual((c.requires ?? []).map((r) => r.rule), [{ state: 'source', eq: 'burst' }], id);
       const r = RQ.viewRestore({ kind: 'tour', at: 1, card: c, first: false }, { ...START, source: 'sine' });
-      assert.deepEqual(r?.lines, ['These words are about the CLICK. Tap SOURCE and pick CLICK 120 to see each click turned down.']);
+      assert.deepEqual(r?.lines, ['These words are about the BURST. Tap SOURCE and pick BURST 1 kHz (kilohertz) to see each burst turned down.']);
       assert.equal(RQ.viewRestore({ kind: 'tour', at: 1, card: c, first: false }, START), null);
     }
     for (const id of ['readouts', 'makeup', 'src', 'play']) assert.deepEqual(tour(id).requires, [], id);
@@ -516,7 +513,7 @@ describe('6. the whole walk, done as a student does it, from the start settings'
     const n = () => (r.view() as V).n;
     assert.equal(n(), 1);
     go({ playing: true });
-    assert.equal(n(), 2, 'CLICK 120, THRESH −40 and ATTACK 5 are the start: ▶ alone does step 1');
+    assert.equal(n(), 2, 'BURST 1 kHz, THRESH −40 and ATTACK 5 are the start: ▶ alone does step 1');
     go({ attack: 0.5 });
     assert.equal(n(), 2, 'FAST before PUNCH is not the order');
     go({ attack: 25 });
@@ -596,10 +593,10 @@ describe('6. the whole walk, done as a student does it, from the start settings'
 describe('7. words: every instruction names what to tap, what opens, what to pick, exactly as drawn', () => {
   /** Every option label the Compression page draws. */
   const LABELS = new Set<string>([...COMP.matchAll(/\{ label: '([^']+)', value:/g)].map((m) => m[1]));
-  for (const l of ['CLICK 120', 'SINE 440 Hz', 'PINK NOISE']) LABELS.add(l);
+  for (const l of ['BURST 1 kHz', 'CLICK 120', 'SINE 440 Hz', 'PINK NOISE']) LABELS.add(l);
   /** Option-like words in an instruction (THRESH values are the slider's, checked by range). */
   const quoted = (t: string): string[] =>
-    [...t.matchAll(/20:1 ALMOST A WALL|\d+:1(?: GENTLE| MEDIUM| STRONG)?|0\.5 ms FAST|25 ms PUNCH|\b\d+ ms\b|\+6 dB|\b0 dB|CLICK 120|SINE 440 Hz|PINK NOISE/g)].map((m) => m[0]);
+    [...t.matchAll(/20:1 ALMOST A WALL|\d+:1(?: GENTLE| MEDIUM| STRONG)?|0\.5 ms FAST|25 ms PUNCH|\b\d+ ms\b|\+6 dB|\b0 dB|BURST 1 kHz|CLICK 120|SINE 440 Hz|PINK NOISE/g)].map((m) => m[0]);
   const texts = () => [
     ...walk.tour.map((c) => ({ id: `tour.${c.id}`, text: c.line, tray: ['ratio', 'env', 'makeup', 'src'].includes(c.id) })),
     ...walk.tour.flatMap((c) => (c.requires ?? []).map((r) => ({ id: `tour.${c.id}.restore`, text: r.restore, tray: false }))),
@@ -616,7 +613,7 @@ describe('7. words: every instruction names what to tap, what opens, what to pic
     assert.match(tour('ratio').line, /Pick 2:1 GENTLE, 4:1 MEDIUM, 8:1 STRONG or 20:1 ALMOST A WALL/);
     assert.match(tour('env').line, /Pick ATTACK 0\.5 ms FAST, 5 ms, 25 ms PUNCH or 100 ms \(milliseconds\)\. Pick RELEASE 30 ms, 120 ms or 500 ms\./);
     assert.match(tour('makeup').line, /Pick 0 dB or \+6 dB/);
-    assert.match(tour('src').line, /Pick CLICK 120, SINE 440 Hz \(hertz\) or PINK NOISE/);
+    assert.match(tour('src').line, /Pick BURST 1 kHz \(kilohertz\), CLICK 120, SINE 440 Hz \(hertz\) or PINK NOISE/);
   });
   it('RATCHET: every option label quoted is drawn on the page, character for character', () => {
     for (const t of texts()) for (const q of quoted(t.text)) assert.ok(LABELS.has(q) || [...LABELS].some((l) => l.startsWith(`${q} `)), `${t.id}: "${q}" is not a label on the page`);
@@ -642,16 +639,16 @@ describe('7. words: every instruction names what to tap, what opens, what to pic
     // Rule 4D: a sound gets louder, its wave on the display gets bigger.
     assert.match(tour('makeup').line, /MAKEUP turns up everything that leaves the compressor\. At \+6 dB the wave on OUT is drawn bigger, but the GR graph stays the same\./);
     assert.doesNotMatch(tour('makeup').line, /past (its|the) dotted outline/, 'at 0.5 ms FAST the spike stays 4 dB under it even at +6 dB');
-    assert.match(tour('ratio').line, /a click over THRESH is turned down/);
+    assert.match(tour('ratio').line, /a burst over THRESH is turned down/);
     // Rule 34: the dynamics words are said in everyday words the first time.
     assert.match(tour('thresh').line, /^THRESH is the level where the compressor starts turning loud parts down\./);
-    assert.match(tour('ratio').line, /RATIO sets how hard a click over THRESH is turned down\./);
+    assert.match(tour('ratio').line, /RATIO sets how hard a burst over THRESH is turned down\./);
     assert.match(tour('env').line, /They set how fast the GR graph dips and comes back\./);
   });
 });
 
 describe('8. the opening card, abbreviations, done lines', () => {
-  const PARTS = /[▸▶ⓘ■]|\b(IN|OUT|THRESH|RATIO|SPEED|ATTACK|RELEASE|MAKEUP|SOURCE|GR|COMP|CLICK|SINE|PINK|GUIDE ME|LAB NOTES|DESIGNED RESPONSE)\b/;
+  const PARTS = /[▸▶ⓘ■]|\b(IN|OUT|THRESH|RATIO|SPEED|ATTACK|RELEASE|MAKEUP|SOURCE|GR|COMP|BURST|CLICK|SINE|PINK|GUIDE ME|LAB NOTES|DESIGNED RESPONSE)\b/;
   it('RATCHET: the opening card calms: learn ≤ 90 characters, two sentences, no control or screen-part names', () => {
     const { learn, next } = walk.walkIntro!;
     assert.ok(learn.length <= 90, `${learn.length}`);
@@ -661,7 +658,7 @@ describe('8. the opening card, abbreviations, done lines', () => {
     assert.match(next, /^You’ll set the compressor yourself/);
   });
   const map = walk.abbreviations ?? {};
-  const TOKEN: Record<string, RegExp> = { GR: /\bGR\b/, THRESH: /\bTHRESH\b/, dB: /\bdB\b/, dBFS: /\bdBFS\b/, ms: /\d\s?ms\b/, Hz: /\bHz\b/, BPM: /\bBPM\b/ };
+  const TOKEN: Record<string, RegExp> = { GR: /\bGR\b/, THRESH: /\bTHRESH\b/, dB: /\bdB\b/, dBFS: /\bdBFS\b/, ms: /\d\s?ms\b/, Hz: /\bHz\b/, kHz: /\bkHz\b/ };
   const explained = (t: string, abbr: string) => t.includes(`(${map[abbr]})`) || t.includes(`= ${map[abbr]}`);
   const inOrder = (): { id: string; text: string }[] => [
     { id: 'opening', text: `${walk.walkIntro!.learn} ${walk.walkIntro!.next}` },
@@ -676,13 +673,12 @@ describe('8. the opening card, abbreviations, done lines', () => {
     { id: 'free', text: `${walk.freePlay} ${ST.SCREEN_INTRO_WALK_NOTE}` },
   ];
   const anyTime = () => [...walk.tour.flatMap((c) => (c.requires ?? []).map((r) => ({ id: `tour.${c.id}.restore`, text: r.restore }))), ...walk.steps.flatMap((s) => (s.requires ?? []).map((r) => ({ id: `${s.id}.restore`, text: r.restore })))];
-  it('the map: GR, THRESH, dB, dBFS, ms, Hz, BPM', () => {
-    assert.deepEqual(map, { GR: 'GAIN REDUCTION', THRESH: 'THRESHOLD', dB: 'decibels', dBFS: 'decibels relative to full scale', ms: 'milliseconds', Hz: 'hertz', BPM: 'beats per minute' });
+  it('the map: GR, THRESH, dB, dBFS, ms, Hz, kHz', () => {
+    assert.deepEqual(map, { GR: 'GAIN REDUCTION', THRESH: 'THRESHOLD', dB: 'decibels', dBFS: 'decibels relative to full scale', ms: 'milliseconds', Hz: 'hertz', kHz: 'kilohertz' });
   });
   it('RATCHET: the first card that uses each short form writes it out; a line that can show any time always does', () => {
     for (const abbr of Object.keys(map)) {
       const first = inOrder().find((t) => TOKEN[abbr].test(t.text));
-      // BPM appears only on the tempo restore line, which writes it out (checked below).
       assert.ok(first || anyTime().some((t) => TOKEN[abbr].test(t.text)), `${abbr} is never used`);
       if (first) assert.ok(explained(first.text, abbr), `${abbr} first appears on ${first.id} without (${map[abbr]})`);
     }
@@ -694,7 +690,7 @@ describe('8. the opening card, abbreviations, done lines', () => {
   });
   it('RATCHET: every ALL-CAPS short word (2–5 letters) is a plain word or an on-screen label, or it is in the map', () => {
     // NOW: the GR graph's right end, named on the drawing (owner review 2026-12-01).
-    const KNOWN = new Set(['IN', 'OUT', 'COMP', 'RATIO', 'SPEED', 'FAST', 'PUNCH', 'CLICK', 'SINE', 'PINK', 'NOISE', 'WALL', 'GAIN', 'LAB', 'NOTES', 'GUIDE', 'ME', 'STEP', 'BY', 'PEAK', 'PLAY', 'NOW']);
+    const KNOWN = new Set(['IN', 'OUT', 'COMP', 'RATIO', 'SPEED', 'FAST', 'PUNCH', 'BURST', 'CLICK', 'SINE', 'PINK', 'NOISE', 'WALL', 'GAIN', 'LAB', 'NOTES', 'GUIDE', 'ME', 'STEP', 'BY', 'PEAK', 'PLAY', 'NOW']);
     const unknown = new Set<string>();
     for (const t of [...inOrder(), ...anyTime()]) for (const m of t.text.matchAll(/\b[A-Z]{2,5}\b/g)) if (!KNOWN.has(m[0]) && !(m[0] in map)) unknown.add(m[0]);
     assert.deepEqual([...unknown], []);
@@ -705,7 +701,7 @@ describe('8. the opening card, abbreviations, done lines', () => {
       assert.match(s.doneLine!, /^You /, s.id);
     }
     assert.deepEqual(walk.steps.map((s) => s.doneLine), [
-      'You picked CLICK 120 and pressed play.',
+      'You picked BURST 1 kHz and pressed play.',
       'You picked ATTACK 25 ms PUNCH, then 0.5 ms FAST.',
       'You moved THRESH from −30 dB up to −20 dB.',
       'You tried RATIO from 2:1 GENTLE up to 20:1 ALMOST A WALL.',
@@ -718,7 +714,7 @@ describe('9. the lab’s CURRENT words, pinned: a content.ts change re-checks th
   const src = LAB_LESSONS.compression.steps ?? [];
   it('the five DOs as content.ts has them today', () => {
     assert.deepEqual(src.map((s: { do: string }) => s.do), [
-      'Tap SOURCE and pick CLICK 120 from its row of settings. Then tap the play button at the top to play it.',
+      'Tap SOURCE and pick BURST 1 kHz from its row of settings. Then tap the play button at the top to play it.',
       'Tap SPEED and, under ATTACK, pick 25 ms PUNCH, then 0.5 ms FAST.',
       'Tap SPEED and, under ATTACK, pick 5 ms. Then set SOURCE to SINE 440 Hz, RATIO to 4:1 MEDIUM and THRESH to −30 dB. Then drag THRESH up to −20 dB.',
       'Drag THRESH back down to −30 dB. Then tap RATIO and pick 2:1 GENTLE, 4:1 MEDIUM, 8:1 STRONG and 20:1 ALMOST A WALL, in that order.',
@@ -727,8 +723,9 @@ describe('9. the lab’s CURRENT words, pinned: a content.ts change re-checks th
   });
   it('the NOTICEs as content.ts has them today', () => {
     assert.deepEqual(src.map((s: { notice: string }) => s.notice), [
-      'The GR graph dips on each click, and GR PEAK reads 5.5 dB. On OUT, the click starts whole and its end is drawn smaller. With sound on, GR jumps to about 3–5 dB, then falls back to 0.0.',
-      'At 25 ms PUNCH, GR PEAK reads 0.0 dB and the click on OUT gets through untouched. At 0.5 ms FAST, GR PEAK reads 13.0 dB. Only the very start of the click gets through; the rest is drawn much smaller.',
+      // Owner 2026-12-02 ("Yes, use BURST"): steps 1–2 read the 50 ms BURST (screenGuide_compression re-runs the numbers).
+      'The GR graph dips on each burst, and GR PEAK reads 13.0 dB. On OUT, each burst is drawn smaller than on IN. With sound on, GR rises and falls with each burst.',
+      'At 25 ms PUNCH, GR PEAK reads 8.7 dB and each burst’s start gets through whole. At 0.5 ms FAST, GR PEAK reads 14.7 dB and the whole burst is drawn much smaller.',
       'At −30 dB, GR stays at about 7 dB. At −20 dB it falls to 0.0.',
       'GR reads about 5, 7, 8, then 9 dB. It never passes 10 dB, the amount the tone goes over THRESH.',
       'OUT gets louder and its wave is drawn bigger, but GR stays the same.',
@@ -736,8 +733,8 @@ describe('9. the lab’s CURRENT words, pinned: a content.ts change re-checks th
   });
   it('the WHYs as content.ts has them (age-13 pass, rule 34): ATTACK, RELEASE, THRESH, RATIO and MAKEUP in everyday words', () => {
     assert.deepEqual(src.map((s: { why: string }) => s.why), [
-      'The compressor starts turning each hit down as it goes over THRESH. It lets go again at the RELEASE speed. At 5 ms ATTACK it starts just after the click’s loudest moment.',
-      'ATTACK is how fast the compressor starts turning a sound down. The click lasts only 5 ms, so it is over before a slow ATTACK starts. A fast ATTACK catches the hit itself.',
+      'The compressor turns each burst down as it goes over THRESH, then lets go at the RELEASE speed. A 50 ms burst lasts long enough for every ATTACK setting to grab part of it.',
+      'ATTACK is how fast the compressor starts turning a sound down. A slow ATTACK lets the start of each burst through before it grabs; a fast one catches it at once.',
       'The tone’s loudest moments are near −20 dBFS. With THRESH above that, nothing goes over it. So the compressor turns nothing down.',
       'A higher RATIO turns down more of the part that goes over THRESH. But it can only turn down that part, so GR never passes 10 dB.',
       'MAKEUP turns the sound up after the compressor. It changes how loud you hear it, not how much is turned down.',
@@ -769,6 +766,11 @@ describe('10. the display, pre-review and owner review 2026-12-01 (rules 36–39
     assert.match(dyn, />0 dB</);
     assert.match(dyn, /`\$\{COMP_GR_MAX_DB\} dB`/);
     assert.match(dyn, />BAR = NOW</);
+    // Owner 2026-12-02 ("when i change Ratios, i do not see results changing ... check for makeup gain as well"):
+    // the dashed TARGET line on OUT follows THRESH, RATIO and MAKEUP, and is named on the box.
+    assert.match(dyn, /const outDb = \(over > 0 \? thrG\.value \+ over \/ Math\.max\(ratG\.value, 1\) : DYN_PEAK_DB\) \+ mkG\.value;/);
+    assert.match(dyn, /<Path path=\{targetPath\} color=\{AMBER\}/);
+    assert.match(dyn, /const targetText = `TARGET \$\{ratio\}:1/);
     // Owner 2026-12-02: the GR bar drops to the GR being written now, in the house level colors.
     assert.match(dyn, /bar\.lineTo\(bx, COMP_GR_Y0 \+ Math\.max\(dNow \* pxPerDb, 3\)\);/);
     assert.match(ANIM, /const GR_BAR_STOPS = \[\.\.\.LOUDNESS_STOPS\]\.reverse\(\)/);
@@ -778,11 +780,12 @@ describe('10. the display, pre-review and owner review 2026-12-01 (rules 36–39
     assert.match(dyn, /compSweepHalf\(p, inX0, inX1, hitNowMs\(clock\.value, g\), grWinMs,/);
     assert.match(dyn, /compSweepHalf\(p, outX0, outX1, hitNowMs\(clock\.value, g\), grWinMs,/);
     assert.match(dyn, /const fNow = compSweepFrac\(now, grWinMs\);[\s\S]*const bx = gx0 \+ fNow \* \(gx1 - gx0\);/, 'the GR graph and its NOW bar on the same sweep');
-    assert.match(dyn, /const grWinMs = ping \? COMP_GR_BEATS \* periodMs : DYN_WINDOW_MS \* winScale;/, 'whole beats: a click lands in the same place every sweep');
+    assert.match(dyn, /const grWinMs = ping \|\| burst \? COMP_GR_BEATS \* periodMs : DYN_WINDOW_MS \* winScale;/, 'whole beats: a click or a burst lands in the same place every sweep');
     assert.doesNotMatch(dyn, /ZOOMED/, 'no zoomed view stacked over a 1 s graph');
     assert.match(dyn, /<Path path=\{waveCursor\} style="stroke"/, 'the same NOW bar through IN and OUT');
     // Owner 2026-12-02: OUT's bar is the level let through now (GR now + MAKEUP), IN's the source.
-    assert.match(dyn, /const outLin = PING_PEAK \* Math\.pow\(10, \(mkG\.value - \(db > 0 \? db : 0\)\) \/ 20\);/);
+    assert.match(dyn, /const outLin = inLin \* Math\.pow\(10, \(mkG\.value - \(db > 0 \? db : 0\)\) \/ 20\);/);
+    assert.match(dyn, /const inLin = burst \? burstEnv\(/, 'on the BURST the bars follow it');
     assert.match(dyn, /`DEEPER THAN \$\{COMP_GR_MAX_DB\} dB`/, 'past the floor, said in words');
     for (const m of dyn.matchAll(/fontSize: ([\d.]+) \* ts/g)) assert.ok(Number(m[1]) >= 9, m[0]);
     for (const m of dyn.matchAll(/<GlassText [^>]*size=\{([\d.]+)\}/g)) assert.ok(Number(m[1]) >= 9, m[0]);

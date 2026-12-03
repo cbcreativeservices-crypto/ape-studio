@@ -128,9 +128,13 @@ describe('3. Compression and Limiter: a steady source points at CLICK', () => {
         const line = c.match(new RegExp(`'${label}': '([^']+)'`))?.[1];
         assert.ok(line, `${name} ${label}`);
         assert.ok(line.includes(control), line);
-        assert.match(line, /transient/);
-        // owner 2026-11-25, click tempo: "the CLICK" (its label follows the tempo the student sets), not "CLICK 120".
-        assert.match(line, /[Cc]hoose the CLICK\./);
+        // Owner 2026-12-02 ("Yes, use BURST"): the compressor points at its 50 ms BURST, the limiter at the CLICK.
+        if (name === 'compConfig') assert.match(line, /a sound that starts and stops: choose the BURST\./);
+        else {
+          assert.match(line, /transient/);
+          // owner 2026-11-25, click tempo: "the CLICK" (its label follows the tempo the student sets), not "CLICK 120".
+          assert.match(line, /[Cc]hoose the CLICK\./);
+        }
       }
       // `SINE ${hz} Hz` is what the screen looks the caption up by.
       assert.match(c, /sources: \[.*srcSine\(440\)/);
@@ -138,7 +142,8 @@ describe('3. Compression and Limiter: a steady source points at CLICK', () => {
     assert.match(CFG, /label: `SINE \$\{hz\} Hz`/);
   });
   it('the source orders stay as recorded', () => {
-    assert.match(configOf('compConfig'), /sources: \[srcClick\(120\), srcSine\(440\), SRC_PINK\]/);
+    // Owner 2026-12-02 ("Yes, use BURST"): the Compression lab opens on its 50 ms BURST.
+    assert.match(configOf('compConfig'), /sources: \[SRC_BURST_1K, srcClick\(120\), srcSine\(440\), SRC_PINK\]/);
     // owner 2026-11-15: "build waves 1 thru 3" (D62 adoption plan, item LIM-05): the Limiter now opens on CLICK 120.
     assert.match(configOf('limiterConfig'), /sources: \[srcClick\(120\), srcSine\(440\), SRC_PINK\]/);
   });

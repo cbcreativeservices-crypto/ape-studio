@@ -33,9 +33,11 @@ export type SpotTip = {
  * The lab menus' BY CATEGORY / LEARNING PATH switch (EarLabScreen
  * LabMenuViewSwitch, wrapped in <WalkAnchor id="labmenu.viewSwitch">; its two
  * halves are flex: 1 each, so each box is half the switch). ONCE PER DEVICE
- * FOR BOTH MENUS (one id): the switch and its saved choice are shared by both
- * menus (HOLD 3), so a student who has met it on one has met it on both — a
- * second showing would be a second popup about the same control.
+ * FOR BOTH MENUS (one id): both menus carry the same switch, so a student who
+ * has met it on one has met it on both — a second showing would be a second
+ * popup about the same control. (Since the owner's 2026-12-01 ruling only the
+ * Fundamentals menu saves the view choice; Advanced Training Labs always opens
+ * BY CATEGORY and never saves it.)
  */
 export const LAB_MENU_SWITCH_TIP: SpotTip = {
   id: 'labmenu.viewSwitch',

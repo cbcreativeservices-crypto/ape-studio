@@ -41,6 +41,10 @@
  * Owner review 2026-12-01: the display ZOOMS IN on one click (fxAnim
  * CompFlow, 1 ms a division), so that shape is seen sample by sample, and
  * the GR graph under it (0–15 dB) scrolls with NOW at its right.
+ * BURST FIRST (owner 2026-12-02, "Yes, use BURST"): the 5 ms CLICK is over
+ * before any ATTACK slower than 0.5 ms acts, so the lab opens on the engine's
+ * 50 ms TONE BURST. At THRESH −40, 4:1, RELEASE 120 its GR PEAK is 14.7 /
+ * 13.0 / 8.7 / 2.6 dB at ATTACK 0.5 / 5 / 25 / 100 ms (the test re-runs it).
  * The bezel prints GR as "x.x dB" (FxLabScreen), the meter in LAB NOTES as
  * "−x.x dB". Change a label, a default or the source level → update this
  * file; test/screenGuide_compression_20261031.test.ts pins names + numbers.
@@ -60,23 +64,23 @@ export const COMPRESSION_SCREEN_GUIDES: Record<CompressionScreenId, ScreenGuide>
   explore: {
     intro: {
       learning: 'How a compressor turns down only the level above the threshold, by the ratio, and how attack and release set how fast it clamps and lets go.',
-      start: 'Drag THRESH down and watch the GR graph under the display dip deeper: the compressor turns each click down. Then tap ▶ to play CLICK 120 and watch GR (gain reduction) kick live on each hit.',
+      start: 'Drag THRESH down and watch the GR graph under the display dip deeper: the compressor turns each burst down. Then tap ▶ to play BURST 1 kHz and watch GR (gain reduction) move live on each burst.',
     },
     seeing: [
-      'A NOW bar sweeps across IN, COMP, OUT and the GR graph; each click is a spike. On OUT the bar shrinks as it is turned down. Dashed: threshold.',
+      'A NOW bar sweeps across IN, COMP, OUT and the GR graph; each burst is a short tone. On OUT the bar shrinks as it is turned down. Dashed: threshold.',
       'THRESH and RATIO show your settings. GR is gain reduction, the dB being turned down now (— dB if stopped); the ladder at right echoes it.',
-      'The drawing is a model, but its 5 ms CLICK is the real click. At ATTACK 5 ms its start passes whole; GR builds as it ends.',
+      'The drawing is a model of the real 50 ms BURST. The dashed TARGET line on OUT is where a burst would land if caught at once.',
     ],
     control: [
       'Tap ▶ in the header or the display to play the SOURCE through the compressor; ■ stops it. Drag the THRESH fader from −50 to −10 dB.',
       'RATIO: 2:1 GENTLE to 20:1 ALMOST A WALL. SPEED: ATTACK, how fast it grabs (0.5 ms FAST to 100 ms); RELEASE, how fast it lets go.',
       'The GR graph right under OUT is the drawing’s GR, on the same sweep: THRESH and RATIO change how deep it dips. GR PEAK prints its deepest point.',
-      'Tap MAKEUP for 0 dB or +6 dB, and SOURCE for CLICK, SINE 440 Hz or PINK NOISE.',
+      'Tap MAKEUP for 0 dB or +6 dB, and SOURCE for BURST 1 kHz, CLICK 120, SINE 440 Hz or PINK NOISE.',
       'Long-press any key or readout for its lesson entry. Below, LAB NOTES holds the GAIN REDUCTION meter, the DESIGNED RESPONSE curve, THE AUDIO PATH, two CHECK YOURSELF questions and the GUIDED LESSON.',
     ],
     changes: [
       'Only level over the threshold is turned down: at 4:1, every 4 dB over comes out as 1 (12 dB over → 3).',
-      'ATTACK is how fast it clamps, RELEASE how fast it lets go. At the start (CLICK 120, THRESH −40 dB, ATTACK 5 ms) GR kicks about 3–5 dB on each hit, then falls back to 0.0.',
+      'ATTACK is how fast it clamps, RELEASE how fast it lets go. At the start (BURST 1 kHz, THRESH −40 dB, ATTACK 5 ms) GR PEAK reads 13.0 dB, and GR rises and falls with each burst.',
       'MAKEUP raises the output afterwards; GR stays the same.',
       'Every SOURCE peaks near −20 dBFS, so a threshold above that does nothing.',
     ],
@@ -88,7 +92,7 @@ export const COMPRESSION_SCREEN_GUIDES: Record<CompressionScreenId, ScreenGuide>
     tryThis: [
       'Set SOURCE to SINE 440 Hz, tap ▶ and put THRESH at −30 dB: GR holds at about 7 dB. Ride THRESH up to −20 dB: GR falls to 0.0, because the tone no longer crosses the threshold.',
       'Back at −30 dB, step RATIO: 2:1 GENTLE about 5 dB, 4:1 about 7, 8:1 about 8, 20:1 about 9 — never past the 10 dB the tone peaks over the threshold.',
-      'On CLICK 120 at THRESH −40 dB, GR kicks on each hit, then falls to 0.0. Pick ATTACK 25 ms PUNCH: GR stays 0.0. The 5 ms click ends before the clamp builds, so the click passes untouched.',
+      'On BURST 1 kHz at THRESH −40 dB, step ATTACK: GR PEAK reads 14.7 dB at 0.5 ms FAST, 13.0 at 5 ms, 8.7 at 25 ms PUNCH, 2.6 at 100 ms. The slower it is, the more of each burst gets through.',
     ],
   },
 
@@ -119,7 +123,7 @@ export const COMPRESSION_SCREEN_GUIDES: Record<CompressionScreenId, ScreenGuide>
     ],
     tryThis: [
       'Work the formula: 12 dB over at 4:1 → 12 × (1 − 1/4) = 9 dB of gain reduction, so the output sits 3 dB over the threshold. CHECK asks the same kind of sum.',
-      'Open COMMON MISTAKES and read the line on attack, then on EXPLORE play CLICK 120 at THRESH −40 dB: ATTACK 0.5 ms FAST kicks GR deeper and squeezes the drawn click; 25 ms PUNCH leaves GR at 0.0.',
+      'Open COMMON MISTAKES and read the line on attack, then on EXPLORE play BURST 1 kHz at THRESH −40 dB: ATTACK 0.5 ms FAST turns the whole burst down; 25 ms PUNCH lets its start through.',
     ],
   },
 

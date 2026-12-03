@@ -13,14 +13,14 @@
  *   8:1 STRONG / 20:1 ALMOST A WALL) · SPEED (the group key `env`: ATTACK
  *   0.5 ms FAST / 5 ms / 25 ms PUNCH / 100 ms and RELEASE 30 / 120 / 500 ms,
  *   chips `chip:attack` / `chip:release`) · MAKEUP (0 dB / +6 dB) · SOURCE
- *   (CLICK 120 / SINE 440 Hz / PINK NOISE; with CLICK picked the key reads
- *   TEMPO 120 and the lane sets the clicks' tempo); walk names thresh · ratio
+ *   (BURST 1 kHz / CLICK 120 / SINE 440 Hz / PINK NOISE; with CLICK picked
+ *   the key reads TEMPO 120 and the lane sets the clicks' tempo); walk names thresh · ratio
  *   · attack · release · makeup · src, the group key env.
  *   Readouts (BezelReadouts cellName): THRESH → bezel:thresh, RATIO →
  *   bezel:ratio, GR → bezel:gr (LIVE: fxGrStatus while the sound plays; "— dB"
  *   stopped; on SINE with the app's sound off, a MODEL value).
  *   Opening values: thresh −40, ratio 4, attack 5, release 120, makeup 0,
- *   source 'click', tempo 120.
+ *   source 'burst' (owner 2026-12-02, "Yes, use BURST"), tempo 120.
  *
  * THE DISPLAY (fxAnim.tsx CompFlow; pre-review 2026-12-01 on rules 36–42 and
  * the approved EQ pattern; owner review 2026-12-01: "as ratio and speed are
@@ -42,7 +42,18 @@
  *   'comp.gr'     the whole GR strip;
  *   'comp.ladder' the live GR ladder right of the display (FxLabScreen FxStage).
  *
- * WHAT THE DISPLAY SHOWS (fxAnim's detector, the engine's own, re-run for
+ * THE BURST (owner 2026-12-02: "in SPEED: only 0.5 ms FAST shows on the
+ * display"; picked "Yes, use BURST"). The 5 ms CLICK is over before any
+ * ATTACK slower than 0.5 ms can act, so the walk now reads the engine's 50 ms
+ * TONE BURST (fxAnim compBurstGrProfile, the engine's detector on its 48 kHz
+ * grid; test/screenGuide_compression_20261031 re-runs it): at THRESH −40,
+ * 4:1, RELEASE 120 the GR PEAK is 14.7 / 13.0 / 8.7 / 2.6 dB at ATTACK 0.5 /
+ * 5 / 25 / 100 ms; the burst's loudest moment on OUT drops 14.4 / 10.6 / 5.0
+ * / 0.0 dB; at 25 ms PUNCH GR starts 12.8 ms in, so the burst's start passes
+ * whole. RATIO 2:1 / 8:1 / 20:1 → 8.6 / 15.1 / 16.4; RELEASE 30 / 500 →
+ * 12.7 / 13.3; MAKEUP leaves GR alone. The CLICK notes below are history.
+ *
+ * WHAT THE CLICK SHOWED (fxAnim's detector, the engine's own, re-run for
  * this walk on the 48 kHz grid at CLICK 120): at THRESH −40, ATTACK 5,
  * RATIO 4:1, RELEASE 120 the GR PEAK is 5.5 dB; the zoomed click's first
  * 2 ms pass whole, its end is turned down 4–5.5 dB, and its loudest moment
@@ -89,38 +100,31 @@ import { stepsWith } from './stepsWith';
  * every short form it uses.
  */
 const NEEDS = {
-  /** Steps 1–2 read the CLICK's spikes and its GR PEAK (SINE draws one
-   *  steady GR, PINK NOISE a wandering one). */
-  click: { rule: { state: 'source', eq: 'click' }, restore: 'To see each click and how far it is turned down, tap SOURCE and pick CLICK 120.', tap: ['key:src', 'chip:src'] },
+  /** Steps 1–2 read the BURST and its GR PEAK (the CLICK is too short for a
+   *  slow ATTACK, SINE draws one steady GR, PINK NOISE a wandering one). */
+  burst: { rule: { state: 'source', eq: 'burst' }, restore: 'To see each burst and how far it is turned down, tap SOURCE and pick BURST 1 kHz (kilohertz).', tap: ['key:src', 'chip:src'] },
   /** Steps 3–4 quote the steady tone's GR. */
   sine: { rule: { state: 'source', eq: 'sine' }, restore: 'Tap SOURCE and pick SINE 440 Hz (hertz), the steady tone.', tap: ['key:src', 'chip:src'] },
   /** GR is measured only while the sound plays ("— dB" stopped). */
   playing: { rule: { state: 'playing' }, restore: 'Tap the play button at the top. GR (GAIN REDUCTION) is measured only while the sound plays.', tap: ['play'] },
   /** "3–5 dB" and "about 1 dB lower" hold at −40 only (−35: 1.7 dB, −45: 9.2 dB). */
   thresh40: { rule: { param: 'thresh', eq: -40 }, restore: 'Drag the THRESH (THRESHOLD) slider back to −40 dB (decibels), the level this step uses.', tap: ['lane:thresh'] },
-  /** 8:1 and 20:1 kick 6.4 / 6.9 dB (not "3–5"); 2:1 squeezes the FAST spike only 7.7 dB (not "about 10"). */
+  /** GR PEAK 13.0 / 14.7 / 8.7 hold at 4:1 only (2:1 8.6, 8:1 15.1, 20:1 16.4 at 5 ms). */
   ratio4: { rule: { param: 'ratio', eq: 4 }, restore: 'Tap RATIO and pick 4:1 MEDIUM, the setting this step uses.', tap: ['key:ratio', 'chip:ratio'] },
-  /** RELEASE 500 ms: GR never falls back to 0.0 between clicks, and the spike
-   *  drops 4.5 dB; GR PEAK reads 5.5 only at 120 ms (30 ms: 5.4) and FAST's
-   *  13.0 reads 13.1 at 500 ms. */
+  /** GR PEAK reads 13.0 only at RELEASE 120 ms (30 ms: 12.7, 500 ms: 13.3). */
   release120: { rule: { param: 'release', eq: 120 }, restore: 'Tap SPEED and, under RELEASE, pick 120 ms (milliseconds), the setting this step uses.', tap: ['key:env', 'chip:release'] },
-  /** GR PEAK 5.5 dB is the CLICK at 120 BPM (60: 5.4, 240: 5.9), and the
-   *  words' "CLICK 120" is the chip's label only at that tempo (it reads the
-   *  live tempo: "CLICK 150"). With another source picked, the slider holds
-   *  the tempo only after the CLICK is picked: the line says so. */
-  tempo120: { rule: { param: 'tempo', eq: 120 }, restore: 'Set the CLICK tempo back to 120 BPM (beats per minute). Tap SOURCE, pick the CLICK and drag the slider to 120.', tap: ['key:src', 'lane:src'] },
-  /** +6 dB lifts the spike 4.8 dB OVER its outline. */
+  /** +6 dB draws the burst bigger on OUT ("drawn smaller than on IN" holds at 0 dB). */
   makeup0: { rule: { param: 'makeup', eq: 0 }, restore: 'Tap MAKEUP and pick 0 dB (decibels), the setting this step uses.', tap: ['key:makeup', 'chip:makeup'] },
 } satisfies Record<string, Requirement>;
 
 /** "First, …" while ▶ is stopped (shown only while unmet; part of the done rule). */
 const KEEP_PLAYING = { rule: { state: 'playing' }, hint: 'First, tap the play button at the top. GR is measured only while the sound plays.' } as const;
 
-/** The Tour's display lines describe the CLICK: its spikes, and the GR graph
- *  dipping on each one (SINE draws one steady GR, PINK NOISE a wandering one). */
-const CLICK_ON_GLASS: Requirement = {
-  rule: { state: 'source', eq: 'click' },
-  restore: 'These words are about the CLICK. Tap SOURCE and pick CLICK 120 to see each click turned down.',
+/** The Tour's display lines describe the BURST, and the GR graph dipping on
+ *  each one (SINE draws one steady GR, PINK NOISE a wandering one). */
+const BURST_ON_GLASS: Requirement = {
+  rule: { state: 'source', eq: 'burst' },
+  restore: 'These words are about the BURST. Tap SOURCE and pick BURST 1 kHz (kilohertz) to see each burst turned down.',
   tap: ['key:src', 'chip:src'],
 };
 
@@ -144,14 +148,14 @@ export const COMPRESSION_WALK: Walk | undefined = {
     dBFS: 'decibels relative to full scale',
     ms: 'milliseconds',
     Hz: 'hertz',
-    BPM: 'beats per minute',
+    kHz: 'kilohertz',
   },
   tour: [
     ...tourWith({
       display: {
-        line: 'On the display, a NOW bar sweeps left to right. Each click is a spike: IN, through COMP, to OUT. On OUT the bar shrinks by what is turned down. The dashed THRESH (THRESHOLD) line is where it starts.',
+        line: 'On the display, a NOW bar sweeps left to right. Each burst goes IN, through COMP, to OUT. On OUT the bar shrinks by what is turned down. The dashed THRESH (THRESHOLD) line is where it starts.',
         introduces: ['display'],
-        requires: [CLICK_ON_GLASS],
+        requires: [BURST_ON_GLASS],
       },
     })
       .slice(0, 1)
@@ -162,8 +166,8 @@ export const COMPRESSION_WALK: Walk | undefined = {
       id: 'gr',
       anchor: 'comp.gr',
       title: 'THE GR GRAPH',
-      line: 'The GR (GAIN REDUCTION) graph, right under OUT on the same sweep, shows how much each click is turned down. At 0 dB (decibels), nothing is. GR PEAK is the most a click is turned down.',
-      requires: [CLICK_ON_GLASS],
+      line: 'The GR (GAIN REDUCTION) graph, right under OUT on the same sweep, shows how much each burst is turned down. At 0 dB (decibels), nothing is. GR PEAK is the most a burst is turned down.',
+      requires: [BURST_ON_GLASS],
     },
     ...tourWith({
       readouts: {
@@ -182,16 +186,16 @@ export const COMPRESSION_WALK: Walk | undefined = {
       line: 'THRESH is the level where the compressor starts turning loud parts down. Drag the slider from −50 to −10 dB. The dashed line on IN moves with it. The lower it sits, the deeper the GR graph dips.',
       introduces: ['lane:thresh', 'key:thresh'],
       tapTargets: ['lane:thresh'],
-      requires: [CLICK_ON_GLASS],
+      requires: [BURST_ON_GLASS],
     },
     controlCard(
       'ratio',
       'key:ratio',
       'RATIO',
-      'Tap RATIO. A row of settings opens. Pick 2:1 GENTLE, 4:1 MEDIUM, 8:1 STRONG or 20:1 ALMOST A WALL. RATIO sets how hard a click over THRESH is turned down. A higher ratio makes the GR graph dip deeper.',
+      'Tap RATIO. A row of settings opens. Pick 2:1 GENTLE, 4:1 MEDIUM, 8:1 STRONG or 20:1 ALMOST A WALL. RATIO sets how hard a burst over THRESH is turned down. A higher ratio makes the GR graph dip deeper.',
       ['bezel:ratio', 'comp.gr'],
       ['key:ratio'],
-      [CLICK_ON_GLASS],
+      [BURST_ON_GLASS],
     ),
     controlCard(
       'env',
@@ -200,7 +204,7 @@ export const COMPRESSION_WALK: Walk | undefined = {
       'Tap SPEED. Two rows of settings open. Pick ATTACK 0.5 ms FAST, 5 ms, 25 ms PUNCH or 100 ms (milliseconds). Pick RELEASE 30 ms, 120 ms or 500 ms. They set how fast the GR graph dips and comes back.',
       ['comp.gr', 'comp.out'],
       ['key:env'],
-      [CLICK_ON_GLASS],
+      [BURST_ON_GLASS],
     ),
     controlCard(
       'makeup',
@@ -215,7 +219,7 @@ export const COMPRESSION_WALK: Walk | undefined = {
       'src',
       'key:src',
       'SOURCE',
-      'Tap SOURCE. A row of settings opens. Pick CLICK 120, SINE 440 Hz (hertz) or PINK NOISE. The display draws it at IN, its loudest moments near −20 dBFS (decibels relative to full scale).',
+      'Tap SOURCE. A row of settings opens. Pick BURST 1 kHz (kilohertz), CLICK 120, SINE 440 Hz (hertz) or PINK NOISE. At IN, each peaks near −20 dBFS (decibels relative to full scale).',
       ['comp.in', 'comp.gr'],
       ['key:src'],
       [],
@@ -231,10 +235,10 @@ export const COMPRESSION_WALK: Walk | undefined = {
     ),
   ],
   steps: stepsWith('compression', [
-    // 1 · "Tap SOURCE and pick CLICK 120 from its row of settings. Then tap ▶
-    // at the top to play it." THRESH −40 and ATTACK 5 (the opening values the
+    // 1 · "Tap SOURCE and pick BURST 1 kHz from its row of settings. Then tap
+    // ▶ at the top to play it." THRESH −40 and ATTACK 5 (the opening values the
     // tour may have moved) are keeps: "First, …" only while one is off, and
-    // part of the done rule. The CLICK's tempo, RATIO, RELEASE and MAKEUP are
+    // part of the done rule. RATIO, RELEASE and MAKEUP are
     // what the NOTICE's numbers need (preconditions). ATTACK is a keep, never a
     // requirement: step 2 changes it while this NOTICE is still on its card.
     // The NOTICE reads GR PEAK and the strip (drawn, sound on or off) and
@@ -242,31 +246,31 @@ export const COMPRESSION_WALK: Walk | undefined = {
     // the web it still shows.
     {
       id: 'compression.play',
-      doneLine: 'You picked CLICK 120 and pressed play.',
-      done: { all: [{ state: 'source', eq: 'click' }, { param: 'thresh', eq: -40 }, { param: 'attack', eq: 5 }, { state: 'playing' }] },
+      doneLine: 'You picked BURST 1 kHz and pressed play.',
+      done: { all: [{ state: 'source', eq: 'burst' }, { param: 'thresh', eq: -40 }, { param: 'attack', eq: 5 }, { state: 'playing' }] },
       keep: [
         { rule: { param: 'thresh', eq: -40 }, hint: 'First, drag the THRESH slider to −40 dB.' },
         { rule: { param: 'attack', eq: 5 }, hint: 'First, tap SPEED and, under ATTACK, pick 5 ms.' },
       ],
-      requires: [NEEDS.click, NEEDS.thresh40, NEEDS.tempo120, NEEDS.ratio4, NEEDS.release120, NEEDS.makeup0],
+      requires: [NEEDS.burst, NEEDS.thresh40, NEEDS.ratio4, NEEDS.release120, NEEDS.makeup0],
       tapTargets: ['lane:thresh', 'key:env', 'chip:attack', 'key:src', 'chip:src', 'play'],
       anchor: ['key:src', 'play', 'comp.in'],
       noticeAnchor: ['comp.gr', 'comp.out', 'bezel:gr'],
     },
     // 2 · "Tap SPEED and, under ATTACK, pick 25 ms PUNCH, then 0.5 ms FAST."
-    // Its NOTICE reads GR PEAK (0.0 dB, then 13.0 dB) and the drawn spike: no
+    // Its NOTICE reads GR PEAK (8.7 dB, then 14.7 dB) and the drawn burst: no
     // sound needed, so it completes stopped and on the web, and Show me can do
     // it. THRESH −40 is a keep (in the done rule, a param Show me can set). The
-    // CLICK is a requirement, not a keep: a source in the done rule could not
+    // BURST is a requirement, not a keep: a source in the done rule could not
     // be shown (ruleShowable takes params only). Step 3 picks SINE while this
     // NOTICE is still on its card: the engine's hand-off (noticeRequires) stops
-    // judging the CLICK there.
+    // judging the BURST there.
     {
       id: 'compression.attack',
       doneLine: 'You picked ATTACK 25 ms PUNCH, then 0.5 ms FAST.',
       done: { all: [{ param: 'thresh', eq: -40 }, { seq: [{ param: 'attack', eq: 25 }, { param: 'attack', eq: 0.5 }] }] },
       keep: [{ rule: { param: 'thresh', eq: -40 }, hint: 'First, drag the THRESH slider to −40 dB.' }],
-      requires: [NEEDS.click, NEEDS.tempo120, NEEDS.ratio4, NEEDS.release120, NEEDS.makeup0],
+      requires: [NEEDS.burst, NEEDS.ratio4, NEEDS.release120, NEEDS.makeup0],
       tapTargets: ['lane:thresh', 'key:env', 'chip:attack'],
       anchor: ['key:env', 'comp.gr', 'comp.out'],
       noticeAnchor: ['comp.gr', 'comp.out'],

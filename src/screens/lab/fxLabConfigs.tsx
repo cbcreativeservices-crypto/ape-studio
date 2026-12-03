@@ -107,6 +107,14 @@ const SRC_PINK_MONO = {
 // (owner 2026-11-25, click tempo, D85; FxLabScreen + fxClickTempo), and the
 // tray label, key value and generator tempo follow (liveClickSource). The
 // screen adds the tempo sentence to this blurb with the lab's own range.
+/** The engine's TONE BURST: a 1 kHz tone, 50 ms on, 200 ms off (four a
+ *  second), Hann-windowed, at −20 dBFS. */
+const SRC_BURST_1K = {
+  label: 'BURST 1 kHz',
+  short: 'BURST',
+  gen: { mode: GEN_MODES.burst, frequency: 1000 },
+  blurb: 'A 50 ms tone burst, four times a second, with silence between: long enough for every ATTACK setting to grab part of it.',
+};
 const srcClick = (bpm: number) => ({ label: `CLICK ${bpm}`, short: `${bpm} BPM`, gen: { mode: GEN_MODES.click, clickBpm: bpm }, blurb: 'A dry click with silence between hits — echoes, tails and pumping have nowhere to hide.' });
 
 /** What a dynamics hero draws coming IN, from the selected source (fix pass
@@ -122,6 +130,7 @@ function dynSignalOf(src?: FxSourceSpec, ping = false): DynSignal {
     return { kind: 'hits', periodMs: clickPeriodMs(g.clickBpm), windowScale: clickWindowScale(src?.clickOpenBpm, g.clickBpm), ...(ping ? { ping: true } : null) };
   }
   if (g?.mode === GEN_MODES.sine) return { kind: 'steady' };
+  if (ping && g?.mode === GEN_MODES.burst) return { kind: 'burst' };
   return { kind: 'noise' };
 }
 
@@ -1210,7 +1219,7 @@ const compConfig: FxLabConfig = {
   guide: compressionScreenGuide,
   accuracy: false,
   // Phase 2 (S3 silent path): the lab’s own line says what to watch with sound off.
-  soundOffLine: 'Sound off? The drawing shows what you would hear: drag THRESH and watch the click on OUT get turned down and the GR graph dip. On SINE 440 Hz, GR shows the MODEL value.',
+  soundOffLine: 'Sound off? The drawing shows what you would hear: drag THRESH and watch each burst on OUT get turned down and the GR graph dip. On SINE 440 Hz, GR shows the MODEL value.',
   fxId: FX.comp,
   title: 'COMPRESSION LAB',
   subtitle: 'Threshold · Ratio · Attack · Release',
@@ -1221,17 +1230,20 @@ const compConfig: FxLabConfig = {
   // no arrow in the sentence (rule 33), and the GR graph by its on-screen name.
   // Owner review 2026-12-01: the display and the GR graph share ONE time base,
   // one NOW bar sweeping left to right (fxAnim CompFlow).
+  // Owner 2026-12-02 ("Yes, use BURST"): the lab opens on the 50 ms BURST;
+  // the dashed TARGET line on OUT follows THRESH, RATIO and MAKEUP.
   exploreCaption:
     'Push the source over the threshold and watch measured GR appear. On the display the sound flows from left to right ' +
-    'through COMP, each 5 ms CLICK a spike, written by a NOW bar sweeping left to right (on OUT it shrinks as the sound is turned down); the dotted NO COMPRESSION line is the click with nothing turned down. ' +
-    'The GR graph right under OUT is on the same sweep, so each dip sits under the click that caused it: RATIO and THRESH change how deep it dips, ' +
-    'ATTACK how much of the click gets through, RELEASE how fast it climbs back to 0 dB.',
+    'through COMP, written by a NOW bar sweeping left to right (on OUT it shrinks as the sound is turned down). The dotted NO COMPRESSION line is the sound with nothing turned down; ' +
+    'the dashed TARGET line is where it would land if the compressor caught it at once. ' +
+    'The GR graph right under OUT is on the same sweep, so each dip sits under the sound that caused it: RATIO and THRESH change how deep it dips, ' +
+    'ATTACK how much of each burst gets through, RELEASE how fast it climbs back to 0 dB.',
   // A steady source holds GR still, so the SPEED tray has nothing to show.
   exploreCaptionBySource: {
     // "the CLICK", not "CLICK 120" (owner 2026-11-25, click tempo): its label
     // follows the tempo the student sets.
-    'SINE 440 Hz': 'SINE 440 Hz source: a steady tone at −20 dBFS. Push it over the threshold and GR settles at one value and stays there, flat on the GR graph; the dotted NO COMPRESSION line is the signal with nothing turned down. SPEED only shows clearly on a transient: choose the CLICK.',
-    'PINK NOISE': 'PINK NOISE source: a steady hiss peaking near −20 dBFS, with no hits, so GR hovers around one value; the dotted NO COMPRESSION line is the signal with nothing turned down. SPEED only shows clearly on a transient: choose the CLICK.',
+    'SINE 440 Hz': 'SINE 440 Hz source: a steady tone at −20 dBFS. Push it over the threshold and GR settles at one value and stays there, flat on the GR graph; the dotted NO COMPRESSION line is the signal with nothing turned down. SPEED only shows clearly on a sound that starts and stops: choose the BURST.',
+    'PINK NOISE': 'PINK NOISE source: a steady hiss peaking near −20 dBFS, with no hits, so GR hovers around one value; the dotted NO COMPRESSION line is the signal with nothing turned down. SPEED only shows clearly on a sound that starts and stops: choose the BURST.',
   },
   // CLICK FIRST (owner 2026-09-11). A steady 440 Hz sine against a fixed
   // threshold produces CONSTANT gain reduction, so the GR meter lights and then
@@ -1242,7 +1254,11 @@ const compConfig: FxLabConfig = {
   // "A/B FAST against PUNCH on the click" — the default just never matched.
   // The sine stays one tap away; it is the better source for hearing STEADY
   // reduction, which is a different lesson.
-  sources: [srcClick(120), srcSine(440), SRC_PINK],
+  // BURST FIRST (owner 2026-12-02, "Yes, use BURST"): the 5 ms CLICK is over
+  // before any ATTACK slower than 0.5 ms can act, so only FAST showed. The
+  // engine's 50 ms tone burst gives every SPEED setting its own GR (THRESH
+  // −40, 4:1, RELEASE 120: 0.5 ms 14.7 dB, 5 ms 13.0, 25 ms 8.7, 100 ms 2.6).
+  sources: [SRC_BURST_1K, srcClick(120), srcSine(440), SRC_PINK],
   params: [
     {
       label: 'THRESHOLD', short: 'THRESH', paramId: P.thresholdDb, lessonKey: 'threshold',
