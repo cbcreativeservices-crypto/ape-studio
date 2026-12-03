@@ -270,7 +270,10 @@ function EventTray({ lead, onPower, lastPower, view, setView, onNew, onReplay, s
         <LabChip label={ev.mic.on ? 'MIC ON ●' : 'MIC OFF'} selected={ev.mic.on} onPress={() => updateBooth((x) => withMic(x, { on: !evOf(x).mic.on }))} compact />
         <LabChip label="LEVEL −" selected={false} onPress={() => micStep(-0.05)} compact />
         <LabChip label="LEVEL +" selected={false} onPress={() => micStep(0.05)} compact />
-        <LabChip label="● TALK NOW" selected={false} onPress={() => (musicOn(getBooth()) ? announce(lead()) : undefined)} compact />
+        {/* TALK NOW speaks over the music, so it says when there is none
+            (owner ruling 2026-12-02): it used to do nothing, silently. Disabled
+            (dimmed, announced) with no music, and the label carries the reason. */}
+        <LabChip label={musicOn(b) ? '● TALK NOW' : 'TALK NOW · PLAY MUSIC FIRST'} selected={false} disabled={!musicOn(b)} onPress={() => (musicOn(getBooth()) ? announce(lead()) : undefined)} compact />
         <LabChip label={ev.mic.toRec ? 'MIC → REC ON' : 'MIC → REC OFF'} selected={ev.mic.toRec} onPress={() => updateBooth((x) => withMic(x, { toRec: !evOf(x).mic.toRec }))} compact />
       </Row>
       <Row head={`THE RECORDER · INPUT ${recGainDb(ev.rec.gain) >= 0 ? '+' : '−'}${Math.abs(recGainDb(ev.rec.gain)).toFixed(0)} dB`}>

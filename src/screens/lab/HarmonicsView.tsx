@@ -158,6 +158,7 @@ import { HarmonicCard } from './HarmonicCard';
 import { HarmonicStems } from './HarmonicStems';
 import { useDecorativeMotion } from '../../features/settings/decorativeMotion';
 import { useStopWhenSilenced } from '../../features/audio/useStopWhenSilenced';
+import { stopAllSound } from '../../features/audio/panicMute';
 import { useStopOnBlur } from '../../features/audio/useStopOnBlur';
 
 type ViewMode = 'model' | 'live';
@@ -1016,6 +1017,10 @@ export type HarmonicRackParts = {
   };
   headerAction: ReactNode;
   renderWell: (api: LabShellExploreApi) => ReactNode;
+  /** FINISH · SEE WHAT'S LEFT: stop every sound AND close the live mic
+   *  (owner ruling 2026-12-02, labsSound [LEAD]) — the what's-left page is
+   *  no place for an open microphone. START opens it again. */
+  stopSoundAndMic: () => void;
   /** The MODE key's current screen (Screen Guide 2026-10-31): ANALYTIC MODEL
    *  and REAL SIGNAL are different screens, each with its own guide. */
   view: ViewMode;
@@ -2220,7 +2225,11 @@ export function HarmonicsView({
     </>
   );
 
-  return children({ rack, headerAction, renderWell, view });
+  const stopSoundAndMic = () => {
+    stopAllSound();
+    if (state === 'running' || state === 'starting') stop(); // closes the mic
+  };
+  return children({ rack, headerAction, renderWell, view, stopSoundAndMic });
 }
 
 const styles = StyleSheet.create({

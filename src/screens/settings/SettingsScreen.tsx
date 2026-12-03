@@ -19,7 +19,7 @@ import { ActivityIndicator, Alert, Keyboard, KeyboardAvoidingView, Linking, Plat
 import { confirmDialog, notify } from '../../lib/confirm';
 import { useLatchedPress } from '../../lib/latch';
 import { openStoreOfferCode } from '../../features/commercial/purchase';
-import { storeNotResponding } from '../../features/commercial/paywallCopy';
+import { OFFER_CODE_SIGN_IN, storeNotResponding } from '../../features/commercial/paywallCopy';
 import { Modal } from '../../components/DimModal';
 import Constants from 'expo-constants';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -44,6 +44,7 @@ import { useEntitlement } from '../../features/commercial/EntitlementProvider';
 import { supabase } from '../../lib/supabase';
 import { softDeadline, withDeadline } from '../../lib/boundedCall';
 import { consumeIntentionalSignOut, markIntentionalSignOut } from '../../features/auth/intentionalSignOut';
+import { SIGN_OUT_STUCK_WORDS, signOutStuckOnPhone } from '../../features/auth/api';
 import { replayQueue } from '../../features/study/sync';
 import { replayQuizSubmissions } from '../../features/quiz/api';
 import { flushScenarioQueue, pendingScenarioCount } from '../../features/study/scenarioHomework';
@@ -156,6 +157,18 @@ export function SettingsScreen({ navigation }: Props) {
   // purchase listener started at the app root.
   const onOfferCodePress = useLatchedPress(async () => {
     const r = await openStoreOfferCode();
+    if (r === 'signed_out') {
+      // Same way in as the guest "Sign in / create account" row (owner rulings
+      // 2026-12-02, account).
+      confirmDialog(
+        OFFER_CODE_SIGN_IN.title,
+        OFFER_CODE_SIGN_IN.body,
+        'Sign in',
+        () => navigation.reset({ index: 0, routes: [{ name: 'Splash' }] }),
+        { cancelText: 'Not now' },
+      );
+      return;
+    }
     if (r !== 'opened') notify('Purchasing unavailable', storeNotResponding(Platform.OS));
   });
   const [redeemOpen, setRedeemOpen] = useState(false);
@@ -210,7 +223,10 @@ export function SettingsScreen({ navigation }: Props) {
         Keyboard.dismiss();
       }
       const lagging = res.status === 'granted' && tier !== 'academy';
-      notify(res.ok ? 'Code applied' : 'Code not applied', lagging ? REDEEM_GRANTED_NOT_REFRESHED : res.message);
+      // A code already redeemed on this account is ok:true, but "Code applied"
+      // sat over "nothing to redeem" (owner rulings 2026-12-02, account).
+      const title = res.status === 'already_active' ? 'Already active' : res.ok ? 'Code applied' : 'Code not applied';
+      notify(title, lagging ? REDEEM_GRANTED_NOT_REFRESHED : res.message);
     } finally {
       redeemBusyRef.current = false;
       setRedeemBusy(false);
@@ -451,9 +467,13 @@ ${LOCAL_LOSS}`
             );
             if (error) {
               consumeIntentionalSignOut(); // no SIGNED_OUT is coming for it
+              // A keychain that kept the stored sign-in is not a connection
+              // problem (owner rulings 2026-12-02, account — as Guest Mode).
               notify(
                 'Couldn’t sign out',
-                'We couldn’t reach the Academy to sign you out — check your connection and try again.',
+                (await signOutStuckOnPhone(error))
+                  ? SIGN_OUT_STUCK_WORDS
+                  : 'We couldn’t reach the Academy to sign you out — check your connection and try again.',
               );
               return;
             }
@@ -1155,13 +1175,13 @@ ${LOCAL_LOSS}`
               <Text style={styles.chevron}>›</Text>
             </Pressable>
           ))}
-          {/* The Terms of Use and Privacy Policy, reachable from Settings by every
+          {/* The Terms of Service and Privacy Policy, reachable from Settings by every
               user — signed in, member or guest (pre-resubmission audit
               2026-10-24, Apple 5.1.1 / 3.1.2: before, only the sign-in and
               purchase screens linked them). Same pages as the paywall's links. */}
           {(
             [
-              ['terms', 'Terms of Use'],
+              ['terms', 'Terms of Service'],
               ['privacy', 'Privacy Policy'],
             ] as const
           ).map(([path, label], i, arr) => (
@@ -1482,7 +1502,9 @@ ${LOCAL_LOSS}`
               </View>
             ) : (
               <View style={{ gap: 10, marginTop: 6 }}>
-                <StudioButton label="Redeem" variant="primary" onPress={submitRedeem} />
+                {/* Empty field: REDEEM is disabled until something is typed (owner rulings
+                    2026-12-02, account) — before, it did nothing and said nothing. */}
+                <StudioButton label="Redeem" variant="primary" onPress={submitRedeem} disabled={!redeemCode.trim()} />
                 <StudioButton label="Cancel" variant="secondary" onPress={() => setRedeemOpen(false)} />
               </View>
             )}

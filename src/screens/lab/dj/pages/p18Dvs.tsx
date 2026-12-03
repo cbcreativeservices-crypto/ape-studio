@@ -292,7 +292,7 @@ function PageDvs({ ctx }: { ctx: PageCtx }) {
       </Step>
       <Step n={3}>
         <P>Open SIGNAL. Loosen the ground wire: the ring wobbles with hum and the quality drops — the deck stutters now and then. Switch the turntable to LINE: the phono stage clips the tone and the ring squares off. Put both back.</P>
-        <P>Make the record DUSTY: the needle skips, and in ABSOLUTE the music jumps with every skip. Switch to RELATIVE (the jumps stop) or INTERNAL (the software plays on its own) while you clean it.</P>
+        <P>Make the record DUSTY: the needle skips, and the dust hides the control tone. SIGNAL reads LOST and deck 1 stops, in ABSOLUTE and in RELATIVE alike, because both follow the record. Switch MODE to INTERNAL: the software plays on its own while you clean the record. (When the software can still follow a skipping record, ABSOLUTE jumps the music at every skip; RELATIVE does not.)</P>
         <Note>DVS hardware, software and modes vary; this lab simulates one generic system — no real control record is read. Your own system’s manual has its calibration steps.</Note>
       </Step>
       <Step n={4}>

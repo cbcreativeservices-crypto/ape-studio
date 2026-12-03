@@ -89,7 +89,8 @@ export const M11_PITCH: EarModule = {
       answers: deck.map((d) => ({ label: d.label })),
       correct: idx,
       near: near && near.length ? near : undefined,
-      ordered: { low: 'too narrow', high: 'too wide' }, // NEW COPY
+      // the miss line counts SEMITONES, not chips (the deck skips intervals below level 4)
+      ordered: { low: 'too narrow', high: 'too wide', unit: { word: 'semitone', at: deck.map((d) => d.semi) } }, // NEW COPY
       reveal: iv.truth,
       seeIt: {
         kind: 'spectrum',

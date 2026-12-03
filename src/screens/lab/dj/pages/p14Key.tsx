@@ -68,6 +68,11 @@ function KeyTray({ onShift }: { onShift: () => void }) {
   );
 }
 
+/** The −14 % stretch goal: −14 % and below, where every readout prints
+ *  14 (deck −14.0 %, fader −14.00 %). −13.95 printed −13.9 % on the deck
+ *  (toFixed rounds 13.95 down) and still ticked (checker, 2026-12-02). */
+const STRETCH_GOAL_PCT = -14;
+
 function PageKey({ ctx }: { ctx: PageCtx }) {
   const { booth, audio, tr, motion } = useBoothKit({ lockPhase: true });
   const { ready } = useScreenSetup((b) => {
@@ -94,7 +99,9 @@ function PageKey({ ctx }: { ctx: PageCtx }) {
   const range = B.tempoRange ?? 8;
   if (ready && both && matched && !B.keyLock && rel === 'OUT OF TUNE') h.current.flat = true;
   if (ready && !staged.current.lock && both && matched && B.keyLock && rel !== 'OUT OF TUNE') h.current.lock = true;
-  if (ready && B.playing && B.keyLock && B.pitch <= -12) h.current.stretch = true;
+  // "Hear the stretch at −14 %" ticks at −14 % (the deck prints −14.0 %;
+  // owner ruling 2026-12-02 — it used to tick at −12 %).
+  if (ready && B.playing && B.keyLock && B.pitch <= STRETCH_GOAL_PCT) h.current.stretch = true;
   if (ready && !staged.current.shift && B.playing && (B.keyShift ?? 0) !== 0) h.current.shift = true;
   if (ready && B.playing && B.keyLock && Math.abs(B.pitch - 4) <= 0.3 && Math.abs(B.keyShift ?? 0) < 0.01) h.current.own = true;
   const plan = speedPlan(B);
@@ -110,7 +117,7 @@ function PageKey({ ctx }: { ctx: PageCtx }) {
   const waits = [
     waitIf(matched && !B.keyLock && rel === 'OUT OF TUNE', !both, 'both'),
     waitIf(!staged.current.lock && matched && !!B.keyLock && rel !== 'OUT OF TUNE', !both, 'both'),
-    waitIf(!!B.keyLock && B.pitch <= -12, bStopped, 'B'),
+    waitIf(!!B.keyLock && B.pitch <= STRETCH_GOAL_PCT, bStopped, 'B'),
     waitIf(!staged.current.shift && (B.keyShift ?? 0) !== 0, bStopped, 'B'),
     waitIf(!!B.keyLock && Math.abs(B.pitch - 4) <= 0.3 && Math.abs(B.keyShift ?? 0) < 0.01, bStopped, 'B'),
     undefined,

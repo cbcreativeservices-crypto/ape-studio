@@ -33,8 +33,8 @@ test('Wikipedia: stored article first, else a search for the bare term; Google a
   assert.equal(wikipediaUrlFor('Phantom power', 'https://en.wikipedia.org/wiki/Phantom_power'), 'https://en.wikipedia.org/wiki/Phantom_power');
   assert.equal(wikipediaUrlFor('AED', null), 'https://en.wikipedia.org/w/index.php?search=AED');
   assert.equal(wikipediaUrlFor('Gain & headroom', 'https://bad.example/x'), 'https://en.wikipedia.org/w/index.php?search=Gain%20%26%20headroom');
-  assert.equal(googleUrlFor(' Phantom power '), 'https://www.google.com/search?q=Phantom%20power%20audio');
-  assert.equal(googleScholarUrlFor('Phantom power'), 'https://scholar.google.com/scholar?q=Phantom%20power%20audio');
+  assert.equal(googleUrlFor(' Phantom power '), 'https://www.google.com/search?safe=active&q=Phantom%20power%20audio');
+  assert.equal(googleScholarUrlFor('Phantom power'), 'https://scholar.google.com/scholar?safe=active&q=Phantom%20power%20audio');
 });
 
 test('View images: Google Images with SafeSearch ON, opened directly', () => {
@@ -88,8 +88,8 @@ test('the shared dialog has an optional second choice, through the same answer g
 
 test('Comp B search context: a stored plain phrase drives Google / Scholar / Images', () => {
   assert.equal(searchPhraseFor('Phantom', 'phantom power microphone'), 'phantom power microphone');
-  assert.equal(googleUrlFor('Phantom', 'phantom power microphone'), 'https://www.google.com/search?q=phantom%20power%20microphone');
-  assert.equal(googleScholarUrlFor('Bus', 'mixing console bus'), 'https://scholar.google.com/scholar?q=mixing%20console%20bus');
+  assert.equal(googleUrlFor('Phantom', 'phantom power microphone'), 'https://www.google.com/search?safe=active&q=phantom%20power%20microphone');
+  assert.equal(googleScholarUrlFor('Bus', 'mixing console bus'), 'https://scholar.google.com/scholar?safe=active&q=mixing%20console%20bus');
   assert.equal(googleImagesUrlFor('Gain', 'preamp gain knob'), 'https://www.google.com/search?tbm=isch&safe=active&q=preamp%20gain%20knob');
   for (const bad of ['', ' ', 'x', 'https://evil.example', 'a\nb', 'q'.repeat(121), null, 7]) {
     assert.equal(searchPhraseFor('Gain', bad), 'Gain audio', String(bad));

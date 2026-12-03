@@ -32,7 +32,7 @@ import { supabase } from '../../lib/supabase';
 import { withDeadline } from '../../lib/boundedCall';
 import { safeSessionResult } from '../../lib/getSessionSafe';
 import { trackEvent } from '../telemetry/telemetry';
-import { clearAttemptDraft } from '../assess/attemptDraft';
+import { clearAttemptDraft, withServerClock } from '../assess/attemptDraft';
 import { CUSTOM_LIST_ID, isCustomListId } from '../commercial/studyGate';
 import {
   deleteQueuedSubmission,
@@ -57,6 +57,11 @@ export type ServedQuestion = {
 export type AttemptPayload = {
   attempt_id: string;
   started_at: string;
+  /** The server's time when it answered (assess/attemptDraft, SERVER CLOCK). Optional: older
+   *  servers do not send it, and the clock then runs as before. */
+  server_now?: string;
+  /** Set by the client from `server_now` (0 without it): server = phone + this. */
+  clock_offset_ms?: number;
   is_practice: boolean;
   time_limit_seconds: number;
   questions: ServedQuestion[];
@@ -334,7 +339,10 @@ async function resolveIntentId(achievementId: string, tag?: string): Promise<str
 async function startWithAuthRetry(
   call: () => PromiseLike<{ data: unknown; error: { message: string } | null }>,
 ): Promise<AttemptPayload> {
+  // The round trip is timed for the server clock (assess/attemptDraft, SERVER CLOCK).
+  let sentAt = Date.now();
   let { data, error } = await call();
+  let receivedAt = Date.now();
   if (error && error.message.includes('user_not_found')) {
     // An UNKNOWN read (stall / rejection / offline refresh — the session is
     // still stored) still earns the one retry (safe-session sweep,
@@ -342,7 +350,9 @@ async function startWithAuthRetry(
     const { result: got, timedOut } = await safeSessionResult(supabase.auth.getSession(), 'quiz/start');
     if (timedOut || got.data.session) {
       console.warn('[quiz] start denied before the session loaded; retrying once');
+      sentAt = Date.now();
       ({ data, error } = await call());
+      receivedAt = Date.now();
     }
     // ⛔ STILL REFUSED WHILE THE SESSION IS UNKNOWN (hunt 12, 2026-10-04): the
     // token refresh did not reach the auth server, so the call went out as
@@ -353,7 +363,7 @@ async function startWithAuthRetry(
     if (timedOut && error && error.message.includes('user_not_found')) throw new QuizStartFailure('unknown');
   }
   if (error) throw new QuizStartFailure(parseStartError(error.message));
-  return data as AttemptPayload;
+  return withServerClock(data as AttemptPayload, sentAt, receivedAt);
 }
 
 /**

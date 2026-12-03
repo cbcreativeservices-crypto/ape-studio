@@ -136,16 +136,14 @@ export const M6_STEREO: EarModule = {
     const deck = VARIANTS.slice(0, level === 1 ? 3 : level === 2 ? 5 : 6);
     const idx = pickInt(rng, deck.length);
     const v = deck[idx];
-    const near =
-      level === 2 && (v.key === 'wide' || v.key === 'narrow')
-        ? [deck.findIndex((x) => x.key === (v.key === 'wide' ? 'narrow' : 'wide'))]
-        : undefined;
+    // No half credit (owner ruling 2026-12-02, labsSound [LEAD]): Wide and
+    // Narrow are OPPOSITE answers, so calling one the other is a miss, not
+    // a near one. (The pick used to earn half credit at level 2.)
     return {
       clips: [{ label: '▶', buf: presentStereo(v.make(m, rng)) }],
       question: 'What is this stereo image doing?',
       answers: deck.map((x) => ({ label: x.label })),
       correct: idx,
-      near,
       reveal: v.truth,
       seeIt: {
         kind: 'gonio',

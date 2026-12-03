@@ -503,7 +503,8 @@ describe('6. vetted review fixes (2026-10-31): each claim re-proved from the cod
   const HOME = code('src/screens/lab/eartraining/EarTrainingLabScreen.tsx');
   // Guided Lessons return (2026-11-08): the header line stays on Frequency Recognition only; whether the
   // other drills get it back is an open owner question (report_G4), so this pins the one that carries it.
-  const HEADER = 'Header: “last 20” score and level; above the question, trial number and streak.';
+  // Owner ruling 2026-12-02 (labsSound): the line says what the pill shows — the last 20, or the answers so far.
+  const HEADER = 'Header: score (last 20, or answers so far) and level; over the question, trial and streak.';
   it('the what’s-left guide card is titled WHAT’S LEFT on both screens (as the sibling labs do)', () => {
     assert.match(MOD, /guide=\{ending \? EAR_END_GUIDE : EAR_SCREEN_GUIDES\[mod\.id\]\}\s*guideTitle=\{ending \? 'WHAT’S LEFT' : undefined\}/);
     assert.match(HOME, /guide=\{ending \? EAR_END_GUIDE : EAR_HOME_GUIDE\}\s*guideTitle=\{ending \? 'WHAT’S LEFT' : undefined\}/);

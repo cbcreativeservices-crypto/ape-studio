@@ -272,7 +272,8 @@ describe('#27 guests are told a free ACCOUNT includes the calculations', () => {
     // get an allowance per week of use". A known guest now gets the same 5 a
     // week on the device, so "A free account also includes…" undersold a
     // guest's allowance and "Free use also includes…" is true again for both.
-    assert.match(copy, /calcFreeAllowance: 'Free use also includes 5 calculations a week\.'/);
+    // Rulings 2026-12-02: the number comes from CALC_WEEKLY_LIMIT (toddler3_shared).
+    assert.match(copy, /calcFreeAllowance: `Free use also includes \$\{CALC_WEEKLY_LIMIT\} calculations a week\.`/);
     assert.doesNotMatch(copy, /A free account also includes 5 calculations/);
     for (const f of ['src/features/commercial/UpgradeSheet.tsx', 'src/screens/commercial/PaywallScreen.tsx']) {
       assert.match(read(f), /COPY\.glossaryFreeAllowance \+ ' ' \+ COPY\.calcFreeAllowance/, f);

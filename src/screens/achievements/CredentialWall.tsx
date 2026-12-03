@@ -28,6 +28,7 @@ import { BACK_GLYPH_MAX_SCALE, colors, fonts } from '../../theme/tokens';
 import { useEntitlement } from '../../features/commercial/EntitlementProvider';
 import { CredentialBadge, type CredentialKind } from '../../components/CredentialBadge';
 import { ProgressRing } from '../../components/ProgressRing';
+import { topicsDoneHint } from '../../features/profile/progressWords';
 import { StudioButton } from '../../components/StudioButton';
 import { TrophyModal } from '../../components/TrophyModal';
 import { credentialArtFor } from '../../features/credentials/credentialArt';
@@ -605,16 +606,17 @@ function WaitingSlot({
         style={[styles.row, styles.rowWaiting, { borderLeftColor: `${accent}aa` }]}
         onPress={() => navigation.navigate('AwardProgress', { awardType: kind, awardId: result.id, awardName: result.name })}
         accessibilityRole="button"
-        accessibilityLabel={`Next up: ${result.name}, ${result.completeCount} of ${result.totalCount} topics complete. Opens its progress.`}
+        accessibilityLabel={`Next up: ${result.name}, ${topicsDoneHint(result.completeCount, result.totalCount)}. Opens its progress.`}
       >
-        <ProgressRing size={48} progress={progress} color={accent} centerLabel={`${result.completeCount}/${result.totalCount}`} />
+        {/* Rulings 2026-12-02 (D117): the ring is a picture only, never a "3/12". */}
+        <ProgressRing size={48} progress={progress} color={accent} />
         <View style={styles.rowMain}>
           <Text style={[styles.eyebrow, { color: accent }]}>NEXT UP</Text>
           <Text style={styles.waitingName} numberOfLines={2}>
             {result.name}
           </Text>
           <Text style={styles.waitingMeta}>
-            {`${result.completeCount} of ${result.totalCount} topics complete`}
+            {topicsDoneHint(result.completeCount, result.totalCount)}
           </Text>
         </View>
         <Text style={styles.chevron}>›</Text>

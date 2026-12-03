@@ -4,7 +4,7 @@
  * Follows the wave.ts exemplar (owner spec 2026-07-29).
  */
 import type { OutputVal, Workspace } from '../calcTypes';
-import { copperOhmPerM, fmt, fmtInt, fmtNotWhole, overAirCeiling, SPL_CEILING_WHY, SPL_INPUT_RANGE, snapWhole } from '../calcUnits';
+import { CALC_LIMITS, CV_HEADROOM_OUTSIDE_LIMIT, copperOhmPerM, fmt, fmtInt, fmtNotWhole, overAirCeiling, SPL_CEILING_WHY, SPL_INPUT_RANGE, snapWhole } from '../calcUnits';
 
 /** Owner decision 2026-10-23 (item 7, D53): past 100 kW for one speaker no
  *  amplifier can do it — words, never a number like "1.259e13 W". */
@@ -573,7 +573,11 @@ const WS_CABLE: Workspace = {
       nonNegative: true,
       placeholder: '16',
       help: '10–18 AWG typical. Smaller number = thicker wire. A fraction is rounded to the nearest whole gauge.',
-      warn: { test: (x) => !(x >= -0.5 && x < 40.5), msg: 'Enter a wire gauge from 0 to 40 AWG.' },
+      // The field's own words in the answer card too (rulings fix 2026-12-02,
+      // toddler H3): a gauge of 50 made nearestAwg throw, so the card said the
+      // vague "check for zeros or reversed inputs" while the row said this.
+      range: [0, 40],
+      rangeMsg: 'Enter a wire gauge from 0 to 40 AWG.',
     },
     {
       key: 'z',
@@ -843,6 +847,10 @@ const WS_CV70: Workspace = {
       // the "usable budget" 158% of the amp, so MORE SPEAKERS THAT FIT filled
       // past the rating, and a load above the rating lost its OVERLOADED flag.
       nonNegative: true,
+      // An upper limit too (rulings fix 2026-12-02, toddler H1): 40 dB asked
+      // for an amp 10,000× the load, and ≈ 3,083 dB printed SUGGESTED AMP "— W".
+      range: CALC_LIMITS.cvHeadroomDb,
+      rangeMsg: CV_HEADROOM_OUTSIDE_LIMIT,
       // 1 dB, not 2 (calc follow-up 2026-10-03): the text said "keep 20–25% in
       // reserve" while the 2 dB default kept 1 − 10^(−0.2) = 36.9 % of the amp
       // idle. Standard constant-voltage design practice loads the amplifier to

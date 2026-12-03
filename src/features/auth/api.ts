@@ -242,6 +242,31 @@ export async function signOutThisDevice(): Promise<void> {
  * signOutThisDevice, so a refused (timed-out) call can never land later and
  * remove a session the person signed into after the refusal.
  */
+/** signOutLocalRefusing's error when the phone's keychain kept the stored
+ *  sign-in (authStorage.removeItem re-threw). Exported so a caller can say THAT,
+ *  not "check your connection" (owner rulings 2026-12-02, account). */
+export const SIGN_OUT_STUCK_MESSAGE = 'signOut failed: the stored session could not be removed';
+
+/** What the learner reads in that case (Guest Mode, Settings › Sign out). */
+export const SIGN_OUT_STUCK_WORDS =
+  'This phone couldn’t remove your saved sign-in, so you are still signed in. Close the app, open it again, and try again.';
+
+/**
+ * Did a failed sign-out stop because THIS PHONE kept the stored sign-in, not
+ * because the Academy could not be reached? signOutLocalRefusing says so with
+ * SIGN_OUT_STUCK_MESSAGE; supabase's own signOut instead re-throws the
+ * keychain's error (authStorage.removeItem), which is neither an auth-js error
+ * nor a deadline. Either way only when a real account still reads back — an
+ * unknown read keeps the connection wording (rulings checker 2026-12-02).
+ */
+export async function signOutStuckOnPhone(error: unknown): Promise<boolean> {
+  const e = Object(error) as { message?: unknown };
+  const msg = typeof e.message === 'string' ? e.message : '';
+  if (msg !== SIGN_OUT_STUCK_MESSAGE && ('__isAuthError' in e || /timeout/i.test(msg))) return false;
+  const { result, timedOut } = await safeSessionResult(supabase.auth.getSession(), 'signOut/stuck');
+  return !timedOut && isRealAccount(result.data.session);
+}
+
 export async function signOutLocalRefusing(ms: number): Promise<{ error: Error | null }> {
   // Not safeSession: its timeout reads as "no session", which would skip the
   // server half and drop a live account locally. A stalled read refuses.
@@ -297,7 +322,7 @@ export async function signOutLocalRefusing(ms: number): Promise<{ error: Error |
     'removeSession',
     5000,
   );
-  if (removed === 'threw') return { error: new Error('signOut failed: the stored session could not be removed') };
+  if (removed === 'threw') return { error: new Error(SIGN_OUT_STUCK_MESSAGE) };
   return { error: null };
 }
 

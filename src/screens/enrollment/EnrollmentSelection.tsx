@@ -99,7 +99,7 @@ export function EnrollmentSelection({
   onRemove,
 }: {
   card: CarouselCard | null;
-  /** "3 of 7 complete" — omitted for ALL TOPICS, which has no requirement set. */
+  /** "3 complete" (no total: progress rule) — omitted for ALL TOPICS, which has no requirement set. */
   summary?: string | null;
   /** Load / unload EVERY topic of this selection in one action. */
   onToggleLoad: (card: CarouselCard) => void;

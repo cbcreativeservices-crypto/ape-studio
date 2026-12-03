@@ -132,12 +132,12 @@ export function DeleteAccountFlowScreen({ navigation }: Props) {
   // cancel flow instead.
   const renewing = view ? cancellableCard(view) : null;
   // Billing warnings: every store subscription still billing. If the read
-  // failed, warn for this phone's store (the honest fallback).
+  // failed — or is still loading (owner ruling 2026-12-02, toddler H4: the
+  // Delete button is live during the bounded read, so a fast tap must not
+  // skip the warning) — warn for this phone's store (the honest fallback).
   const billing: Provider[] = view
     ? providersStillBilling(view)
-    : membership.state === 'failed'
-      ? [Platform.OS === 'ios' ? 'apple' : 'google']
-      : [];
+    : [Platform.OS === 'ios' ? 'apple' : 'google'];
   const fu = deleteFollowUpFor(reason);
 
   const done = useCallback(() => {

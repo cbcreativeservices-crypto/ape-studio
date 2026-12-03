@@ -84,24 +84,28 @@ export const SIGNALGEN_LEARN: ToolLearnContent = {
         'dBFS describes digital level, not acoustic level — the same file value can be a whisper or painful depending on downstream gain. Worse, a continuous sine has a much lower crest factor than music, so it delivers far more sustained power to a driver than music peaking at the same reading. Digital level alone never guarantees safety.',
     },
   ],
+  // Each `text` is WORD FOR WORD the warning on the generator screen
+  // (SignalGenScreen WARNINGS), in the same order — this list is titled
+  // "warnings you will see" (rulings 2026-12-02, tools R2; pinned in
+  // test/toddler3_tools_20261202).
   warnings: [
     {
-      text: 'Very low frequencies can damage speakers.',
+      text: 'Very low frequencies can damage loudspeakers, especially at high level.',
       why:
         'Below a driver’s usable range, large cone excursion produces very little audible sound, so a woofer can bottom out or overheat while nothing ever sounds loud.',
     },
     {
-      text: 'High frequencies can damage hearing.',
+      text: 'Loud tones at any frequency can damage hearing, and high tones can also harm tweeters. Keep levels low and exposure short.',
       why:
-        'Sustained high-frequency tones can injure hearing at levels that do not feel dramatic in the moment — damage can accumulate before discomfort ever registers.',
+        'Hearing damage depends on how loud a sound is and how long you listen, at every frequency — and it can build up before the sound ever feels painful. High tones carry a second risk: a tweeter is a small driver, and a steady high tone can overheat it while it still sounds only bright, not dangerous.',
     },
     {
-      text: 'Start at low volume.',
+      text: 'Start at low volume, every time. Raise it only as far as the task needs.',
       why:
         'Until sound actually comes out, you do not know the downstream gain; starting low turns a wrong assumption into a surprise instead of a blown driver or an injury.',
     },
     {
-      text: 'Never connect directly to power amplifiers without understanding gain structure.',
+      text: 'Before you connect the output to a power amplifier, check the gain in between. Start with the amplifier turned down.',
       why:
         'A power amplifier applies large fixed gain, so a healthy test level at its input can become full rated power at its output — delivered continuously, because test signals never pause.',
     },

@@ -9,7 +9,7 @@
  * writes them to the account they sign in to in the same app session.
  */
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { holdSessionWork, peekSessionWork, registerSessionCarry } from '../lab/sessionCarry';
+import { dropSessionWork, holdSessionWork, peekSessionWork, registerSessionCarry, sessionIsSettledAccount } from '../lab/sessionCarry';
 import { armSaveFailureReport, reportUnhandledSaveFailure } from '../storage/saveFailureNotice';
 
 const KEY = 'ape:tuning:v1';
@@ -46,18 +46,37 @@ export async function loadTuningProgress(): Promise<TuningProgress> {
     storage.readFailed = true;
     return { ...EMPTY, completed: [] };
   }
+  if (!raw) return { ...EMPTY, completed: [] };
+  const parsed = parseTuning(raw);
+  if (parsed) return parsed;
+  // DAMAGED (owner ruling 2026-12-02, Top 5 #5 (a)): a copy that will not
+  // parse is SET ASIDE under `:damaged` and the lab starts fresh, like
+  // createLocalStore. Not UNREADABLE: damaged data never heals, so refusing
+  // saves would block START OVER and every chapter for good.
+  setAsideDamagedTuning(raw);
+  return { ...EMPTY, completed: [] };
+}
+
+/** Pure: a stored copy, or null when it will not parse (damaged). */
+export function parseTuning(raw: string): TuningProgress | null {
   try {
-    if (!raw) return { ...EMPTY, completed: [] };
-    const p = JSON.parse(raw) as Partial<TuningProgress>;
+    const p = JSON.parse(raw) as Partial<TuningProgress> | null;
+    if (p == null || typeof p !== 'object' || Array.isArray(p)) return null;
     return {
-      completed: Array.isArray(p.completed) ? p.completed : [],
+      completed: Array.isArray(p.completed) ? p.completed.filter((n): n is number => typeof n === 'number') : [],
       lastChapter: typeof p.lastChapter === 'number' ? p.lastChapter : 0,
       done: !!p.done,
       mathView: !!p.mathView,
     };
   } catch {
-    return { ...EMPTY, completed: [] };
+    return null;
   }
+}
+
+/** The damaged copy is kept under `ape:tuning:v1:damaged` (wiped with the
+ *  account like every `ape:` key), never silently discarded. Best-effort. */
+function setAsideDamagedTuning(raw: string): void {
+  void AsyncStorage.setItem(`${KEY}:damaged`, raw).catch(() => {});
 }
 
 export async function saveTuningProgress(p: TuningProgress): Promise<void> {
@@ -78,7 +97,7 @@ export async function saveTuningProgress(p: TuningProgress): Promise<void> {
 }
 
 /** A guest's work this session (deltas only). */
-export type HeldTuning = { completed: number[]; lastChapter?: number; mathView?: boolean };
+export type HeldTuning = { completed: number[]; lastChapter?: number; mathView?: boolean; /** the set was once complete (kept through a START OVER) */ done?: boolean };
 const CARRY_KEY = 'tuning';
 
 /** Hold a chapter finished, the chapter reached, or the BASIC/MATH pick. */
@@ -89,8 +108,27 @@ export function holdTuningProgress(d: { done?: number; lastChapter?: number; mat
       completed: d.done != null && !completed.includes(d.done) ? [...completed, d.done].sort((a, b) => a - b) : [...completed],
       lastChapter: d.lastChapter ?? prev?.lastChapter,
       mathView: d.mathView ?? prev?.mathView,
+      done: prev?.done,
     };
   });
+}
+
+/** START OVER (PRACTICE) clears the chapter marks held this session too
+ *  (owner ruling 2026-12-02, labsSound [LEAD]; the pagedProgress
+ *  forgetHeldPaged rule): otherwise the sign-in hand-off, or the next save
+ *  of a learner who signed in this session, put the cleared ✓ marks back.
+ *  The BASIC/MATH pick and a once-complete set (`done`, sticky) stay held. */
+export function forgetHeldTuningChapters(): void {
+  const prev = peekSessionWork<HeldTuning>(CARRY_KEY);
+  dropSessionWork(CARRY_KEY);
+  if (!prev) return;
+  // A settled account: the reset's own save writes `done` and the pick. A
+  // re-hold would flush the hand-off writer, whose read of the OLD copy lands
+  // after that save and puts the cleared marks back (checker, 2026-12-02).
+  if (sessionIsSettledAccount()) return;
+  const done =!!prev.done || (chapterTotal != null && prev.completed.length >= chapterTotal);
+  if (prev.mathView == null && !done) return;
+  holdSessionWork<HeldTuning>(CARRY_KEY, () => ({ completed: [], mathView: prev.mathView, done: done || undefined }));
 }
 
 /** Pure: a copy plus held work — chapters a union (`done` recomputed from
@@ -102,7 +140,7 @@ export function withHeldTuning(p: TuningProgress, h: HeldTuning | undefined, tak
   return {
     completed,
     lastChapter: takePlace && h.lastChapter != null ? h.lastChapter : p.lastChapter,
-    done: p.done || (chapterCount != null && completed.length >= chapterCount),
+    done: p.done || !!h.done || (chapterCount != null && completed.length >= chapterCount),
     mathView: takePlace && h.mathView != null ? h.mathView : p.mathView,
   };
 }
@@ -123,13 +161,10 @@ registerSessionCarry<HeldTuning>(CARRY_KEY, async (h) => {
     return false; // never over a copy that could not be read
   }
   let stored: TuningProgress = { ...EMPTY, completed: [] };
-  try {
-    if (raw) {
-      const p = JSON.parse(raw) as Partial<TuningProgress>;
-      stored = { completed: Array.isArray(p.completed) ? p.completed : [], lastChapter: typeof p.lastChapter === 'number' ? p.lastChapter : 0, done: !!p.done, mathView: !!p.mathView };
-    }
-  } catch {
-    /* damaged → empty, like a load */
+  if (raw) {
+    const parsed = parseTuning(raw);
+    if (parsed) stored = parsed;
+    else setAsideDamagedTuning(raw); // damaged: set aside, then start fresh, like a load
   }
   try {
     await AsyncStorage.setItem(KEY, JSON.stringify(withHeldTuning(stored, h, true, chapterTotal)));

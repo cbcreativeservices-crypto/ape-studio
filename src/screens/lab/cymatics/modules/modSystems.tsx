@@ -19,6 +19,7 @@ import type { RootStackParamList } from '../../../../navigation/types';
 import type { CymaticsModuleProps } from '../CymaticsModuleScreen';
 import { CymaticsRackLayout } from './rackLayout';
 import { P, useGlassUnits } from './shared';
+import { useDecorativeMotion } from '../../../../features/settings/decorativeMotion';
 // Cross-links go through goToCymatics so they return to a studio already in
 // the stack instead of stacking a second one (bug hunt 2026-09-29).
 import { goToCymatics } from '../goToCymatics';
@@ -33,11 +34,18 @@ const STOPS = WAVE_LEVEL_STOPS.map((s) => ({ offset: `${Math.round(s.offset * 10
 const PHASE_WRAP = 4 * Math.PI;
 function usePhase(running: boolean) {
   const [phase, setPhase] = useState(0);
+  // Decorative pacing (no sound, no learner start): Reduce animations parks it at
+  // full displacement, cos(0) = 1, where the standing wave still reads (owner ruling 2026-12-02).
+  const motion = useDecorativeMotion();
   useEffect(() => {
+    if (!motion) {
+      setPhase(0);
+      return;
+    }
     if (!running) return;
     const id = setInterval(() => setPhase((p) => (p + 0.35) % PHASE_WRAP), 100);
     return () => clearInterval(id);
-  }, [running]);
+  }, [running, motion]);
   return phase;
 }
 

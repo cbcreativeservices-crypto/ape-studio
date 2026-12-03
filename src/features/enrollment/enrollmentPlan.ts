@@ -109,3 +109,88 @@ export function mergeEnrollment(
   }
   return out;
 }
+
+/**
+ * REMOVE A WHOLE CERTIFICATE / PROGRAM / SUBJECT — what really leaves the list
+ * and what stays (owner 2026-12-02: the confirm said "all N of its topics",
+ * but the always-kept topics, topics another bundle still uses and unfinished
+ * required topics stay). The SAME rules the remove itself runs, so the confirm
+ * can say exactly what will happen.
+ *
+ * `removeOwn` / `removeCoreq` are what the remove calls removeTopic on (as
+ * before, not filtered by enrollment); the counts are enrolled topics only.
+ */
+export type WholeRemovalPlan = {
+  removeOwn: number[];
+  removeCoreq: number[];
+  /** Enrolled topics of this bundle that leave. */
+  goingCount: number;
+  /** Enrolled required topics outside the bundle that leave with it. */
+  coreqGoingCount: number;
+  keptAlways: number;
+  keptShared: number;
+  keptRequired: number;
+};
+export function planWholeRemoval(args: {
+  key: string;
+  topics: readonly number[];
+  bundles: readonly { key: string; kind: string; topics: readonly number[] }[];
+  enrolled: ReadonlySet<number>;
+  isAlwaysKept: (gs: number) => boolean;
+  coreLockedNow: (gs: number) => boolean;
+  coreqGs: readonly number[];
+}): WholeRemovalPlan {
+  const { key, topics, bundles, enrolled, isAlwaysKept, coreLockedNow, coreqGs } = args;
+  const others = bundles.filter((b) => b.key !== key).map((b) => b.topics);
+  const stillCredentialed = bundles.some((b) => b.key !== key && (b.kind === 'cert' || b.kind === 'program'));
+  const keepRequired = (gs: number) => stillCredentialed && coreLockedNow(gs);
+  const removeOwn = removableOnBundleDrop(topics, others, (gs) => isAlwaysKept(gs) || keepRequired(gs));
+  const removeCoreq = stillCredentialed ? [] : removableOnBundleDrop(coreqGs, others, isAlwaysKept);
+  const shared = new Set<number>();
+  for (const t of others) for (const gs of t) shared.add(gs);
+  const own = [...new Set(topics)].filter((gs) => enrolled.has(gs));
+  const going = new Set(removeOwn);
+  let keptAlways = 0;
+  let keptShared = 0;
+  let keptRequired = 0;
+  for (const gs of own) {
+    if (going.has(gs)) continue;
+    if (isAlwaysKept(gs)) keptAlways++;
+    else if (shared.has(gs)) keptShared++;
+    else keptRequired++;
+  }
+  const ownSet = new Set(topics);
+  return {
+    removeOwn,
+    removeCoreq,
+    goingCount: own.filter((gs) => going.has(gs)).length,
+    coreqGoingCount: [...new Set(removeCoreq)].filter((gs) => enrolled.has(gs) && !ownSet.has(gs)).length,
+    keptAlways,
+    keptShared,
+    keptRequired,
+  };
+}
+
+/** The remove-whole confirm, in plain words, from the plan above. */
+export function wholeRemovalBody(word: string, plan: WholeRemovalPlan): string {
+  const n = plan.goingCount;
+  const first =
+    n > 0
+      ? `This removes the ${word} and ${n} of its topics from your enrollment list.`
+      : `This removes the ${word} from your enrollment list.`;
+  const c = plan.coreqGoingCount;
+  const coreq =
+    c > 0
+      ? ` The ${c === 1 ? 'required topic' : `${c} required topics`} added with it ${c === 1 ? 'goes' : 'go'} too, because nothing left in your list needs ${c === 1 ? 'it' : 'them'}.`
+      : '';
+  const k = plan.keptAlways + plan.keptShared + plan.keptRequired;
+  // One kept topic reads in the singular ("1 topic stays in your list: a topic
+  // that is always part of your list"), not "…: topics that are…".
+  const reasons: string[] = [];
+  if (plan.keptAlways > 0) reasons.push(k === 1 ? 'a topic that is always part of your list' : 'topics that are always part of your list');
+  if (plan.keptShared > 0) reasons.push(k === 1 ? 'a topic a certificate, program or subject still in your list uses' : 'topics a certificate, program or subject still in your list uses');
+  if (plan.keptRequired > 0) reasons.push(k === 1 ? 'a required topic you haven’t completed' : 'required topics you haven’t completed');
+  const list = reasons.length > 1 ? `${reasons.slice(0, -1).join(', ')} and ${reasons[reasons.length - 1]}` : reasons[0];
+  const kept = k > 0 ? ` ${k === 1 ? '1 topic stays' : `${k} topics stay`} in your list: ${list}.` : '';
+  return first + coreq + kept;
+}

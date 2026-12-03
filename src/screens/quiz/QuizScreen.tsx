@@ -43,6 +43,8 @@ import { AccessibilityInfo } from 'react-native';
 import { noteHighValueEvent } from '../../features/review/reviewPrompt';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { menuClearance } from '../../components/nav/circleMenuPlaces';
+import { useHideCircleMenu } from '../../components/nav/CircleMenu';
+import { useIsFocused } from '@react-navigation/native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { AnswerCell, type AnswerCellState } from '../../components/AnswerCell';
 import { StudioButton } from '../../components/StudioButton';
@@ -65,6 +67,8 @@ import {
   type ServedQuestion,
 } from '../../features/quiz/api';
 import { clearAttemptDraft, isAttemptDraftUnreadable, loadAttemptDraft, saveAttemptDraft } from '../../features/assess/attemptDraft';
+// The server clock (owner 2026-12-02) lives in attemptDraft: already on the app-start graph.
+import { deviceDeadlineMs, toServerMs } from '../../features/assess/attemptDraft';
 import type { StudyStackParamList } from '../../navigation/types';
 import { parseSubmitError } from '../../features/finalExam/api';
 import { QUIZ_SUBMIT_ERROR_COPY, retiredContentCode } from '../../features/quiz/api';
@@ -98,7 +102,17 @@ export function QuizScreen({ navigation, route }: Props) {
   const quizAsGuest = remindAsGuest(useTier(), useGuestWording().guest);
 
   const [payload, setPayload] = useState<AttemptPayload | null>(null);
+  // NO CIRCLE MENU DURING A SITTING (owner 2026-12-02, Top 5 #1): MENU could
+  // push the Glossary (or any other screen) over a live timed quiz with no
+  // focus loss counted, so the answer could be looked up mid-paper. Hidden
+  // from the start call (the server's clock may already be running) until the
+  // paper is submitted; it comes back on the start-error / no-questions states
+  // and when the quiz loses focus (Results, Celebration) or closes.
   const [startError, setStartError] = useState<string | null>(null);
+  const quizFocused = useIsFocused();
+  const sitting = !startError && !(payload && payload.questions.length === 0);
+  useHideCircleMenu('topicQuiz', sitting && quizFocused);
+
   // [47] (2026-09-11): keep the start-failure CODE too, so a transient failure
   // can offer "Try again" in place while a real gate (lockout, not enrolled,
   // study gate) still only offers Back — a retry there would just re-fail.
@@ -192,7 +206,9 @@ export function QuizScreen({ navigation, route }: Props) {
   }, [achievementId, customMode, customCount, startNonce]);
 
   const deadline = useMemo(
-    () => (payload ? new Date(payload.started_at).getTime() + payload.time_limit_seconds * 1000 : null),
+    // On the PHONE's clock, corrected by the server's time when the start
+    // answer carried it (assess/attemptDraft SERVER CLOCK; offset 0 = today's behaviour).
+    () => (payload ? deviceDeadlineMs(payload.started_at, payload.time_limit_seconds, payload.clock_offset_ms) : null),
     [payload],
   );
 
@@ -210,7 +226,8 @@ export function QuizScreen({ navigation, route }: Props) {
         const stored = await loadAttemptDraft(payload.attempt_id);
         if (stored) answers.current = { ...(stored.answers as Record<string, AnswerValue>), ...answers.current };
       }
-      const submittedAt = new Date(submittedAtMs ?? Date.now()).toISOString();
+      // Stamped in the SERVER's time (submittedAtMs is a phone-clock moment).
+      const submittedAt = new Date(toServerMs(submittedAtMs ?? Date.now(), payload.clock_offset_ms)).toISOString();
       const args = {
         attemptId: payload.attempt_id,
         answers: answers.current,

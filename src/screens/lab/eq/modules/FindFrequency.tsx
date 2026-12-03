@@ -13,7 +13,7 @@
  * watching the bold curve settle onto the reference while you ride a lane);
  * FREQ/GAIN/Q are dock faders (FREQ pre-bound — the hunt starts with WHERE);
  * LEVEL is an options tray with NEW SIGNAL as its in-tray reset; CHECK is a
- * key. Game state reads on the bezel (LVL · BAND — tap to switch at level 5 ·
+ * key. Game state reads on the bezel (LVL · BAND at level 5, switched by the BAND dock key ·
  * RESULT). The brief, audition bar and the verdict lines live in the well.
  *
  * VISUAL + BY-EAR TRAINER — the spectrum is synthetic and labeled as such; on
@@ -97,6 +97,9 @@ function judge(hidden: Hidden[], user: UserBand[]): Verdict {
     const pctDiff = (u.f / h.f - 1) * 100;
     const freqOk = Math.abs(Math.log2(u.f / h.f)) <= 1 / 3;
     const gainOk = Math.abs(u.g + h.g) <= 3 && u.g * h.g < 0;
+    // A narrow problem (level 3, Q 8) needs a narrow fix — at least half its Q
+    // (owner ruling 2026-12-02, labsSound [LEAD]: level 3 used to pass a wide cut).
+    const qOk = h.q < 4 || u.q >= h.q / 2;
     lines.push(
       `Target: ${fmtHz(h.f)} · Your selection: ${fmtHz(u.f)} · Difference: ${pctDiff >= 0 ? '+' : ''}${pctDiff.toFixed(1)}%`,
     );
@@ -106,7 +109,7 @@ function judge(hidden: Hidden[], user: UserBand[]): Verdict {
     const wrongDir = u.g * h.g >= 0; // fixing a boost needs a cut (opposite signs)
     lines.push(
       `  needed ${h.g > 0 ? '−' : '+'}${Math.abs(h.g).toFixed(0)} dB · you applied ${u.g >= 0 ? '+' : ''}${u.g.toFixed(1)} dB → ${
-        freqOk && gainOk
+        freqOk && gainOk && qOk
           ? '✓ corrected'
           : !freqOk
             ? '✗ off-frequency'
@@ -114,12 +117,14 @@ function judge(hidden: Hidden[], user: UserBand[]): Verdict {
               ? '✗ no correction applied — ride GAIN'
               : wrongDir
               ? '✗ wrong direction'
-              : Math.abs(u.g) < Math.abs(h.g)
-                ? '✗ right direction — not enough'
-                : '✗ right direction — too much'
+              : !gainOk
+                ? Math.abs(u.g) < Math.abs(h.g)
+                  ? '✗ right direction — not enough'
+                  : '✗ right direction — too much'
+                : `✗ too wide — raise Q (yours ${u.q.toFixed(2)}, needs ${(h.q / 2).toFixed(0)} or more)`
       }`,
     );
-    if (!(freqOk && gainOk)) allPass = false;
+    if (!(freqOk && gainOk && qOk)) allPass = false;
   }
   return { lines, pass: allPass };
 }
@@ -233,7 +238,8 @@ export function FindFrequencyModule(p: EqModuleComponentProps) {
     { k: 'LVL', v: String(level) },
     // Level 5 gives two bands — which one the faders edit (read-only; the
     // BAND dock key switches).
-    ...(bands.length > 1 ? [{ k: 'BAND', v: `${Math.min(selIdx, bands.length - 1) + 1}/${bands.length}` }] : []),
+    // the band the faders edit, named by its frequency too: the graph marks only that one (owner ruling 2026-12-02)
+    ...(bands.length > 1 ? [{ k: 'BAND', v: `${Math.min(selIdx, bands.length - 1) + 1}/${bands.length} · ${fmtHz(sel.f)}` }] : []),
     {
       k: 'RESULT',
       v: verdict ? (verdict.pass ? 'PASS' : 'MISS') : '—',

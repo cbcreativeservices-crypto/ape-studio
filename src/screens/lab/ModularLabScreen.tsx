@@ -362,7 +362,7 @@ export function ModularLabScreen() {
           playing={running}
           disabled={!modReady}
           onPress={() => (running ? stop() : void start())}
-          label={running ? 'Stop' : patch.seqOn ? 'Run the sequence' : 'Play the drone'}
+          label={running ? 'Stop' : patch.seqOn ? 'Run the sequence' : env.s > 0 ? 'Play the drone' : 'Pluck the note once'}
         />
       }
       rack={{
@@ -616,7 +616,13 @@ export function ModularLabScreen() {
                 </View>
                 <Text style={styles.sectionHead}>SEQUENCER — 8 STEPS (TAP TO CYCLE · ✕ = REST)</Text>
                 {!patch.seqOn ? (
-                  <Text style={styles.caption}>Sequencer OFF — the voice is a steady drone. Tap a rate to turn it on at that speed.</Text>
+                  // PLUCK has no sustain: with the gate held open it plucks once and
+                  // falls silent (owner ruling 2026-12-02, labsSound [LEAD]).
+                  <Text style={styles.caption}>
+                    {env.s > 0
+                      ? 'Sequencer OFF — the voice is a steady drone. Tap a rate to turn it on at that speed.'
+                      : 'Sequencer OFF with PLUCK — ▶ plucks the note once, then it falls silent: PLUCK has no sustain, so a held note dies away. Pick PAD or ORGAN for a steady drone, or tap a rate to turn the sequencer on.'}
+                  </Text>
                 ) : null}
                 <Text style={styles.caption}>
                   Steps are semitone offsets from {BASE_FREQ} Hz; each active step retunes the VCO
@@ -651,7 +657,10 @@ export function ModularLabScreen() {
               <Text style={styles.caption}>
                 {patch.seqOn ? 'RUN SEQUENCE' : 'PLAY DRONE'} (header ▶) outputs −18 dBFS ·
                 uncalibrated. The output stage saturates softly at high resonance, like analog
-                gear. Sequencer off = a sustained drone so every knob is explorable.
+                gear.{' '}
+                {env.s > 0
+                  ? 'Sequencer off = a sustained drone so every knob is explorable.'
+                  : 'Sequencer off with PLUCK = one pluck, then silence (PLUCK has no sustain); PAD or ORGAN hold a steady drone.'}
               </Text>
               {genError ? <Text style={styles.error}>{genError}</Text> : null}
             </>

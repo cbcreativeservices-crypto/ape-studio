@@ -28,7 +28,8 @@ test('Redeem: a failure still says why, with the keyboard out of the way of OK',
   const body = submitRedeemBody();
   const fail = body.slice(body.indexOf('} else {'));
   assert.match(fail, /Keyboard\.dismiss\(\);/);
-  assert.match(fail, /notify\(res\.ok \? 'Code applied' : 'Code not applied'/);
+  // Title chosen by status since owner rulings 2026-12-02 ("Already active").
+  assert.match(fail, /res\.ok \? 'Code applied' : 'Code not applied';\n\s+notify\(title, /);
 });
 
 test('Redeem: the popup is a DimModal, so the notice can draw inside it', () => {

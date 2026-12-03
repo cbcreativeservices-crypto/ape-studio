@@ -22,17 +22,26 @@
  * warning there would spread the notice thin over screens that carry no risk and
  * teach people to swat the one that matters. See LEVEL_WARNING_SITES below.
  */
-import { notify } from '../../lib/confirm';
+import { confirmDialog } from '../../lib/confirm';
 import { LEVEL_HEARING_WARNING_BODY, LEVEL_HEARING_WARNING_TITLE } from './speakerSafety';
 
 /**
- * Show the reminder, then start the sound from its dismissal.
+ * Show the reminder; ONLY its OK button starts the sound.
  *
  * The tone starts from `onProceed` rather than beside it so the warning is READ
- * BEFORE anything sounds rather than shouted over it. `notify` routes every
- * dismissal (OK, scrim, Android BACK) through that handler, so a PLAY control
- * can never end up dead because the user tapped outside the card.
+ * BEFORE anything sounds rather than shouted over it. Rulings 2026-12-02: OK is
+ * the only yes. Cancel, a tap outside the card or Android BACK starts nothing
+ * (confirmDialog routes the scrim and BACK to cancel), so a learner who backs
+ * out of a hearing warning is never met by a tone. The PLAY control is not
+ * dead after a cancel: pressing it again shows the warning again.
+ *
+ * ⚠️ `onCancel`: a caller that holds a "start pending" latch while the warning
+ * is up (SignalGenScreen's startPendingRef) MUST clear it here, or its START
+ * stays dead after a Cancel — before this ruling every dismissal ran onProceed.
  */
-export function playWithHearingWarning(onProceed: () => void): void {
-  notify(LEVEL_HEARING_WARNING_TITLE, LEVEL_HEARING_WARNING_BODY, onProceed);
+export function playWithHearingWarning(onProceed: () => void, onCancel?: () => void): void {
+  confirmDialog(LEVEL_HEARING_WARNING_TITLE, LEVEL_HEARING_WARNING_BODY, 'OK', onProceed, {
+    cancelText: 'Cancel',
+    onCancel,
+  });
 }

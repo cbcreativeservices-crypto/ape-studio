@@ -343,7 +343,8 @@ describe('the allowance words', () => {
   });
 
   it('no sentence still tells a guest a calculation needs an account', () => {
-    assert.equal(read('src/lib/copy.ts').match(/calcFreeAllowance: '([^']+)'/)?.[1], 'Free use also includes 5 calculations a week.');
+    // Rulings 2026-12-02: built from CALC_WEEKLY_LIMIT (toddler3_shared pins the number).
+    assert.equal(read('src/lib/copy.ts').match(/calcFreeAllowance: `([^`]+)`/)?.[1], 'Free use also includes ${CALC_WEEKLY_LIMIT} calculations a week.');
     assert.match(read('src/features/help/helpContent.ts'), /Free use has weekly limits, with or without an account — 5 calculations and 14 glossary definitions a week/);
     assert.match(read('src/screens/lab/calc/CalcLabScreen.tsx'), /free use includes \$\{CALC_WEEKLY_LIMIT\} calculations a week, with or without an account, and membership removes the limit\./);
     assert.doesNotMatch(read('src/screens/lab/calc/calcScreenGuides.ts'), /On this account, CALCULATE/);

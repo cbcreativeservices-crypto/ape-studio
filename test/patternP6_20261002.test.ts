@@ -241,7 +241,8 @@ describe('Career Finder beta feedback: "Saved on this device" only when it was',
     const s = read('screens/careerfinder/CareerFinderResultsScreen.tsx');
     assert.match(s, /const \[fbUnsaved, setFbUnsaved\] = useState\(false\);/);
     assert.match(s, /setCareerFinderFeedback\(answer, text\)\.then\(\(ok\) => setFbUnsaved\(!ok\), \(\) => setFbUnsaved\(true\)\)/);
-    assert.match(s, /\{fbUnsaved \? 'This device could not save your feedback[^']*' : 'Saved on this device\./);
+    // Rulings 2026-12-02: a KNOWN guest's feedback is "Kept until you close the app" (D57).
+    assert.match(s, /\{fbUnsaved \? 'This device could not save your feedback[^']*' : guest \? 'Kept until you close the app\.[^']*' : 'Saved on this device\./);
     assert.match(s, /const keepFeedback = \(answer: FeedbackAnswer, text: string\) =>/);
     assert.equal((s.match(/void keepFeedback\(/g) ?? []).length, 2, 'the answer tap and the note blur both go through it');
   });

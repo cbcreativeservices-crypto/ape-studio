@@ -107,7 +107,7 @@ export function confirmDialog(
   }
   // ── Fallback: host not mounted (see the docblock) ──
   if (Platform.OS === 'web') {
-    if (typeof window === 'undefined' || window.confirm(`${title}\n\n${body}`)) onYes();
+    if (typeof window === 'undefined' || window.confirm(body ? `${title}\n\n${body}` : title)) onYes();
     else opts?.onCancel?.();
     return;
   }
@@ -137,7 +137,7 @@ export function notify(
   }
   // ── Fallback: host not mounted (see the docblock) ──
   if (Platform.OS === 'web') {
-    if (typeof window !== 'undefined') window.alert(`${title}\n\n${body}`);
+    if (typeof window !== 'undefined') window.alert(body ? `${title}\n\n${body}` : title);
     onDone?.();
     return;
   }

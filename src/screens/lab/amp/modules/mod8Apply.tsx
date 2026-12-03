@@ -26,6 +26,7 @@ import {
 } from '../../../../features/amp/ampContent';
 import { isAmpProgressUnreadable, loadAmpProgress, updateAmpProgress, type AmpProgressState } from '../../../../features/amp/ampProgress';
 import { ProgressUnreadableNote } from '../../kit/ProgressUnreadableNote';
+import { useLabEndGuest } from '../../kit/LabEndScreen';
 import { useEntitlement } from '../../../../features/commercial/EntitlementProvider';
 import { rigStatusBezel, type RigPicture, type RigTrace } from '../AmpRig';
 import { faderParam } from '../AmpRack';
@@ -117,6 +118,9 @@ export function Mod8Apply({ onFinalSubmitted }: AmpModuleProps) {
 
   // Wait for the tier (bug pass 3, 2026-09-30; see AmpModuleScreen).
   const { resolved } = useEntitlement();
+  /** A guest or a preview: the other modules' answers are not kept, so the
+   *  summary cannot list them (owner ruling 2026-12-02, labsSound [LEAD]). */
+  const notKept = useLabEndGuest();
   useEffect(() => {
     if (!resolved) return;
     let alive = true;
@@ -617,7 +621,13 @@ export function Mod8Apply({ onFinalSubmitted }: AmpModuleProps) {
                 ))}
                 {summary.mastered.length > 6 ? <Text style={styles.sumSmall}>…and {summary.mastered.length - 6} more</Text> : null}
                 <Text style={styles.sumLabel}>NEEDS REVIEW · {summary.review.length}</Text>
-                {summary.review.length === 0 ? <Text style={styles.sumSmall}>Nothing flagged — every module check you answered was right on the first pick{finalSubmitted ? ', and the final was clean' : ''}.</Text> : null}
+                {summary.review.length === 0 ? (
+                  <Text style={styles.sumSmall}>
+                    {notKept
+                      ? `Answers from the other modules are not kept here, so none are listed${finalSubmitted ? '. The final you just took was clean' : ''}.`
+                      : `Nothing flagged — every module check you answered was right on the first pick${finalSubmitted ? ', and the final was clean' : ''}.`}
+                  </Text>
+                ) : null}
                 {summary.review.map((r) => (
                   <Pressable key={r.q} onPress={() => openModule(r.moduleId)} style={styles.sumRow} accessibilityRole="button" accessibilityLabel={`Review in module: ${r.q}`}>
                     <Text style={[styles.sumSmall, { color: colors.gold, flex: 1 }]}>↺ {r.q}</Text>

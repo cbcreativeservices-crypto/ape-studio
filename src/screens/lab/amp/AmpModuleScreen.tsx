@@ -24,7 +24,7 @@ import { colors, fonts } from '../../../theme/tokens';
 import type { RootStackParamList } from '../../../navigation/types';
 import { AMP_MODULES, ampModuleById, checksForModule } from '../../../features/amp/ampContent';
 import { emptyAmpModule, isAmpProgressUnreadable, setAmpSaveBlocked, updateAmpProgress, type AmpProgressState } from '../../../features/amp/ampProgress';
-import { AMP_CHECK_UNIT, ampEndModel } from '../../../features/amp/ampEnd';
+import { AMP_CHECK_UNIT, ampEndModel, requestAmpFinalStep, takeAmpFinalStep } from '../../../features/amp/ampEnd';
 import { LabUnderstandingBlock } from '../../../components/LabUnderstandingBlock';
 import { useLabClearedUnits, useLabCompletionUnreadable } from '../../../features/lab/labCompletion';
 import { understandingFor } from '../../../features/lab/understanding';
@@ -169,7 +169,22 @@ export function AmpModuleScreen() {
   }, []);
   const setStep = useCallback((i: number) => setStepRaw(i), []);
   useEffect(() => setStepRaw(0), [mod.id]);
+  // WHAT'S LEFT: the final row opens Module 8 at its Final & summary step (owner ruling 2026-12-02).
+  const openEndRow = (id: string) => {
+    if (id === 'final') requestAmpFinalStep();
+    navigation.replace('AmpModule', { id: id === 'final' ? 'apply' : (id as typeof mod.id) });
+  };
   const stepCount = stepTitles.length;
+  // Opened from WHAT'S LEFT's "Final assessment" row: land on the module's
+  // last step (Module 8's Final & summary) once its steps are known.
+  // (taken ONCE, on the first render: the hand-off is one-shot)
+  const toFinalRef = useRef<boolean | null>(null);
+  if (toFinalRef.current === null) toFinalRef.current = mod.id === 'apply' && takeAmpFinalStep();
+  useEffect(() => {
+    if (!toFinalRef.current || stepCount === 0) return;
+    toFinalRef.current = false;
+    setStepRaw(stepCount - 1);
+  }, [stepCount]);
   const stepIdx = Math.min(step, Math.max(0, stepCount - 1));
 
   // The shared strip. A module move is a navigation.replace (as before), so
@@ -304,7 +319,7 @@ export function AmpModuleScreen() {
         unreadable={isAmpProgressUnreadable(endState) || (hasCheck && completionUnreadable)}
         mode="progress"
         // The CHECK row stays here: the check is drawn on this screen (extra).
-        onJump={(id) => { if (id !== AMP_CHECK_UNIT) navigation.replace('AmpModule', { id: id === 'final' ? 'apply' : (id as typeof mod.id) }); }}
+        onJump={(id) => { if (id !== AMP_CHECK_UNIT) openEndRow(id); }}
         // D41 K6: the CHECK row moves the screen to the check drawn here (extra).
         shownHereId={AMP_CHECK_UNIT}
         onPracticeAgain={() => navigation.replace('AmpModule', { id: built[0]?.id ?? mod.id })}

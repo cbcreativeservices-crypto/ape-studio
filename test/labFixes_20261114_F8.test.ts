@@ -221,7 +221,8 @@ describe('Phase 2 · FINISH · SEE WHAT’S LEFT under the CHECK stops the lab�
   const LABS: [string, string, string][] = [
     ['OscillatorLabScreen.tsx', 'oscillator', 'stopTone'],
     ['NoiseLabScreen.tsx', 'noise', 'stopNoise'],
-    ['HarmonicLabScreen.tsx', 'harmonic', 'stopAllSound'],
+    // owner ruling 2026-12-02 (labsSound): FINISH also closes the LIVE mic
+    ['HarmonicLabScreen.tsx', 'harmonic', 'stopSoundAndMic'],
     ['AutotuneLabScreen.tsx', 'autotune', 'stop'],
     ['HarmonographLabScreen.tsx', 'harmonograph', 'stopInterval'],
     ['BassLabScreen.tsx', 'bass', 'stopNote'],

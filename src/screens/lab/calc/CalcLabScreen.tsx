@@ -19,6 +19,7 @@ import type { RootStackParamList } from '../../../navigation/types';
 import { COMING_SOON, SECTION_META, WORKSPACES } from './registry';
 import { setChainValue, useChainValue } from './chainStore';
 import { workflowStore } from './workflowStore';
+import { pickRecentWorkflow } from './workflowCatalog';
 import { useCalcSectionOpen } from './calcPrefs';
 import type { Workflow } from './workflowModel';
 import { useEntitlement } from '../../../features/commercial/EntitlementProvider';
@@ -141,8 +142,8 @@ export function CalcLabScreen() {
   const loadRecent = useCallback(() => {
     void (async () => {
       const [ids, list] = await Promise.all([workflowStore.getRecents(), workflowStore.listWorkflows()]);
-      const hit = ids.map((id) => list.find((w) => w.id === id)).find((w) => w != null);
-      setRecent(hit ?? list[0] ?? null);
+      // Templates count too (rulings fix 2026-12-02): the runner records them.
+      setRecent(pickRecentWorkflow(ids, list));
     })();
   }, []);
   useEffect(() => {

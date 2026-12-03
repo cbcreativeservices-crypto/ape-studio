@@ -355,7 +355,6 @@ const REPORTED: Record<string, number> = {
   'features/glossary/autoOfflinePref.ts': 1,
   'features/glossary/deviceKey.ts': 1, // the device-key consent the user granted
   'features/glossary/linksPref.ts': 1,
-  'features/lab/labCompletion.ts': 1, // units cleared
   'features/lab/labVisits.ts': 2, // visits + the hand-off
   'features/lab/pagedProgress.ts': 3, // page, hand-off, practice reset
   'features/permissions/permissionStore.ts': 1, // "always" / "never"
@@ -433,6 +432,7 @@ const SILENT: Record<string, { count: number; why: string }> = {
   'features/study/localProgress.ts': { count: 1, why: 'B: clearAllLocalMethodStates, part of the account wipe' },
   'features/tools/measure/measurementsBackend.ts': { count: 1, why: 'B: setting a damaged library aside (housekeeping)' },
   'features/tools/measure/measurementStore.ts': { count: 1, why: 'B: freeing the legacy key after the SQLite migration (kept and logged when it fails)' },
+  'features/tuning/tuningProgress.ts': { count: 1, why: 'B: setting a damaged progress copy aside under :damaged, like the safe store (owner-approved 2026-12-02, Top 5 #5)' },
   'lib/coachMark.ts': { count: 2, why: 'B: the coach-mark retire counters; a lost count shows the hint once more' },
   'screens/auth/AuthScreen.tsx': { count: 1, why: 'B: inside the Guest Mode total wipe — the no-account identity marker (the Finder write-back is gone, guestEphemeral 2026-10-04)' },
   'screens/awards/AwardsScreen.tsx': { count: 2, why: 'B: the RE-write on every open once the tier resolves (usually the value already stored); the pick’s own write reports' },

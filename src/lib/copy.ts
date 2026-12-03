@@ -3,6 +3,15 @@
  * These strings are ratified marketing/lock copy; changes route to governance.
  */
 /**
+ * How many calculations free use gets each week (guest or free account). Held
+ * HERE, not imported (rulings 2026-12-02): this file is in the app-start graph
+ * (cap 260 modules) and is read by node tests, while features/lab/calcUsage.ts
+ * pulls in Supabase. calcUsage.ts has its own CALC_WEEKLY_LIMIT for counting;
+ * test/toddler3_shared_20261202 fails if the two ever differ. The server's
+ * `calc_consume()` sets the real limit (docs/APE_CALC_WEEKLY_LIMIT_5_2026_09_01.SQL).
+ */
+export const CALC_WEEKLY_LIMIT = 5;
+/**
  * When the current prices stop being the current prices (owner 2026-09-22:
  * "pricing changes Jan 1").
  *
@@ -103,8 +112,8 @@ export const COPY = {
   glossaryFreeAllowance:
     'Free use includes 14 definitions a week; Academy membership removes the limit.',
   /** The OTHER free-tier cap, which no upgrade surface used to admit to.
-   *  ⚠️ 5 mirrors CALC_WEEKLY_LIMIT in features/lab/calcUsage.ts and the
-   *  server's `calc_consume()`. If that constant moves, this moves with it.
+   *  Built from CALC_WEEKLY_LIMIT above (rulings 2026-12-02), pinned equal to features/lab/calcUsage.ts and the server's
+   *  `calc_consume()`, so the number cannot drift from the real limit.
    *  "A free ACCOUNT" (toddler hunt #27, owner 2026-10-14) was right while
    *  calculators asked a guest to create an account first. Owner 2026-11-23:
    *  "in the calculator the guest user does get an allowance per week of use"
@@ -112,7 +121,7 @@ export const COPY = {
    *  "Free use" is true for a guest and a free account alike (the same words
    *  as `glossaryFreeAllowance`, which it follows on the Upgrade sheet +
    *  Paywall). */
-  calcFreeAllowance: 'Free use also includes 5 calculations a week.',
+  calcFreeAllowance: `Free use also includes ${CALC_WEEKLY_LIMIT} calculations a week.`,
   /** The lab-preview sheet once the person BECOMES a member while it is open
    *  (toddler hunt #32, owner 2026-10-14): no more selling — one button that
    *  closes the sheet and leaves the (now unlocked) lab open. */

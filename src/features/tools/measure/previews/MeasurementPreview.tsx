@@ -12,7 +12,7 @@
  * underneath every preview regardless, so a measurement without a picture
  * simply looks the way the whole library used to.
  */
-import type { SavedMeasurement } from '../types';
+import type { SavedMeasurement, SplLogPayload } from '../types';
 import { PREVIEW_H } from './previewKit';
 import { SpectrogramPreview } from './SpectrogramPreview';
 import { WaveformPreview } from './WaveformPreview';
@@ -20,15 +20,33 @@ import { SpectrumPreview } from './SpectrumPreview';
 import { TimelinePreview } from './TimelinePreview';
 import { DecayPreview } from './DecayPreview';
 
+/**
+ * True when an SPL log stored at least one real level point to draw.
+ *
+ * ⛔ NO TIMELINE, NO CHART (rulings round 2026-12-02, tools R3). The SPL meter
+ * does not capture a timeline yet, so saved logs carry `timeline: []`. Each
+ * library row then drew an EMPTY chart frame reading "No usable level timeline
+ * was stored…", and SHARE sent a PICTURE of that empty frame. Such a log now
+ * has no preview at all: its LEQ / PEAK / DURATION rows are the whole record,
+ * and SHARE sends them as text — the library's own rule for records with
+ * nothing to draw.
+ */
+export function splLogHasTimeline(p: SplLogPayload): boolean {
+  if (!Array.isArray(p.timeline)) return false;
+  for (const v of p.timeline) if (Number.isFinite(v)) return true;
+  return false;
+}
+
 /** True when this record has something to draw — lets a caller decide whether
  *  to offer "tap to enlarge" without rendering the chart first. */
 export function hasPreview(m: SavedMeasurement): boolean {
-  const k = m.data_payload.kind;
+  const p = m.data_payload;
+  const k = p.kind;
   return (
     k === 'spectrogram_snapshot' ||
     k === 'waveform_snapshot' ||
     k === 'spectrum_trace' ||
-    k === 'spl_log' ||
+    (p.kind === 'spl_log' && splLogHasTimeline(p)) ||
     k === 'impulse_response'
   );
 }
@@ -67,6 +85,8 @@ export function MeasurementPreview({
         />
       );
     case 'spl_log':
+      // Nothing stored to draw ⇒ no chart (see splLogHasTimeline).
+      if (!splLogHasTimeline(p)) return null;
       // Same reason as the RTA trace: whether these levels are a calibrated
       // reading or an uncalibrated estimate is a property of the RECORD.
       return (

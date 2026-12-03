@@ -23,7 +23,7 @@ import { useEnrollGate } from '../../features/commercial/MembershipGate';
 import { useEnrollmentProgress } from '../../features/enrollment/enrollmentProgress';
 import { COREQ_TOPIC_GS } from '../awards/awardsData';
 import { notify } from '../../lib/confirm';
-import { useUpsellAllowed } from '../../features/commercial/useTier';
+import { useGuestWording, useUpsellAllowed } from '../../features/commercial/useTier';
 import { computeResult, explainFamily } from '../../features/careerfinder/scoring';
 import { CAREER_INDEX_VERSION, CENTRALITY, careersInFamily, centralitySplit, entryPoints, familyFieldOf, familyView, type Career } from '../../features/careerfinder/careerIndex';
 import { answeredCount, toggleSavedFamily, useCareerFinder, useCareerFinderSaving } from '../../features/careerfinder/store';
@@ -41,6 +41,8 @@ export function CareerFamilyScreen() {
   // Members never see "free" / membership marketing (owner 2026-09-29).
   // Free/member copy on the shared tier (final round A, 2026-10-02).
   const upsell = useUpsellAllowed();
+  // A KNOWN guest's star is erased at close (D57): never "saved" (rulings 2026-12-02).
+  const guest = useGuestWording().guest;
   const navigation = useNavigation();
   const { params } = useRoute<RouteProp<RootStackParamList, 'CareerFamily'>>();
   const fam = familyView(params.id);
@@ -180,13 +182,14 @@ export function CareerFamilyScreen() {
       title={fam.name}
       onBack={() => safeGoBack(navigation)}
       backLabel={params.from === 'results' ? 'Back to results' : params.from === 'browse' ? 'Back to all families' : 'Back'}
-      headerRight={<SaveStar saved={saved} onPress={() => toggleSavedFamily(fam.id)} name={fam.name} />}
+      headerRight={<SaveStar saved={saved} onPress={() => toggleSavedFamily(fam.id)} name={fam.name} guest={guest} />}
     >
       {rank != null && rank <= 5 ? <Text style={styles.rankLine}>RANKED #{rank} FOR YOU</Text> : rank != null && rank <= 10 ? <Text style={[styles.rankLine, { color: colors.textMuted }]}>IN YOUR TOP TEN</Text> : null}
       {/* The ★ on an UNREADABLE record is kept in memory only (hunt 13,
           2026-10-04; K2): the store writes nothing over a record it could not
           read, so the filled star must not pass for a saved family. */}
       {saved && !saving ? <Text style={[styles.rankLine, { color: colors.amber }]}>STARRED — NOT SAVED ON THIS DEVICE</Text> : null}
+      {saved && saving && guest ? <Text style={[styles.rankLine, { color: colors.amber }]}>STARRED — KEPT UNTIL YOU CLOSE THE APP</Text> : null}
       <Lead>{fam.description}</Lead>
 
       {result ? (

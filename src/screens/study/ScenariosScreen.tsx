@@ -188,6 +188,18 @@ export function ScenariosScreen({ route }: Props) {
     return () => clearInterval(id);
   }, [pace.enabled, running]);
 
+  // RESET (owner 2026-12-02: every paced method has RESET) — the clock, the
+  // pace bar's answered count and the brain-output tally go back to 0 (as
+  // Fill in the Blank / Matching). Answers and progress are kept.
+  const paceBaseRef = useRef<{ round: number; count: number }>({ round: 0, count: 0 });
+  const handlePaceReset = useCallback(() => {
+    paceBaseRef.current = { round: activeRoundRef.current, count: answeredInRoundRef.current };
+    startRef.current = Date.now();
+    elapsedRef.current = 0;
+    setElapsed(0);
+    resetBrainOutput('scenarios');
+  }, []);
+
   const roundQuestions: ScenarioQ[] = hw?.rounds[activeRound - 1] ?? [];
   const total = roundQuestions.length;
   const answeredInRound = useMemo(
@@ -195,6 +207,15 @@ export function ScenariosScreen({ route }: Props) {
     // recompute as the pointer moves / round changes
     [roundQuestions, idx, activeRound, view],
   );
+  const answeredInRoundRef = useRef(answeredInRound);
+  answeredInRoundRef.current = answeredInRound;
+  const activeRoundRef = useRef(activeRound);
+  activeRoundRef.current = activeRound;
+  // The base only applies inside the round RESET was pressed in.
+  const paceAnswered =
+    paceBaseRef.current.round === activeRound
+      ? Math.max(0, answeredInRound - paceBaseRef.current.count)
+      : answeredInRound;
 
   /** Progress across the WHOLE homework — all 3 rounds, not the round you are in
    *  (owner 2026-09-20). The "Scenario progress" meter was filling from
@@ -733,11 +754,12 @@ export function ScenariosScreen({ route }: Props) {
             method="scenarios"
             topicId={achievementId}
             preset={pace.preset}
-            answered={answeredInRound}
+            answered={paceAnswered}
             total={total}
             elapsed={elapsed}
             enabled={pace.enabled}
             onOpenSettings={() => setTimerOpen(true)}
+            onReset={handlePaceReset}
             running={running}
             onToggleRunning={() => setRunning('scenarios', !running)}
             onRemove={() => setEnabled(false)}

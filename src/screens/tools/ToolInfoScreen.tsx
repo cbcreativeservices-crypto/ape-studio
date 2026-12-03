@@ -18,7 +18,7 @@ import { markToolMount } from '../../features/tools/devTiming';
 import { holdMicWarm, releaseMic, releaseMicNow } from '../../features/tools/engine/micSession';
 import { micReleaseOnBackgroundEnabled } from '../../features/settings/store';
 import { BACK_GLYPH_MAX_SCALE, colors, fonts } from '../../theme/tokens';
-import { MIC_LIMITS, toolByKey, type ToolKey } from './toolsData';
+import { MIC_LIMITS, OUTPUT_LIMITS, toolByKey, type ToolKey } from './toolsData';
 import { LockedButton, MembershipRequiredNote, ToolGatePending, useToolsLocked } from './ToolLockUi';
 import { useMemberGate } from '../../features/commercial/useTier';
 import type { RootStackParamList } from '../../navigation/types';
@@ -211,8 +211,12 @@ export function ToolInfoScreen({ navigation, route }: Props) {
         <Text style={styles.sectionHead}>{tool.signalSource ? 'WHAT IT DOES NOT DO' : 'WHAT IT DOES NOT MEASURE'}</Text>
         <Bullets items={tool.notMeasures} />
 
-        <Text style={styles.sectionHead}>PHONE-MICROPHONE LIMITS</Text>
-        <Bullets items={MIC_LIMITS} />
+        {/* A signal SOURCE uses no microphone (rulings 2026-12-02, tools R1):
+            it shows the limits of the speaker/output it plays through. */}
+        <Text style={styles.sectionHead}>
+          {tool.signalSource ? 'SPEAKER & OUTPUT LIMITS' : 'PHONE-MICROPHONE LIMITS'}
+        </Text>
+        <Bullets items={tool.signalSource ? OUTPUT_LIMITS : MIC_LIMITS} />
       </ScrollView>
     </View>
   );

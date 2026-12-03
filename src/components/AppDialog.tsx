@@ -290,7 +290,9 @@ export function AppDialogHost() {
         {/* Stop card taps falling through to the scrim's dismiss. */}
         <Pressable style={styles.card} onPress={() => {}} accessible={false}>
           <Text style={styles.title}>{req.title}</Text>
-          <Text style={styles.body}>{req.body}</Text>
+          {/* An empty body draws nothing: no 12 px gap or blank Android line
+              (rulings 2026-12-02, the Withdraw confirm). */}
+          {req.body ? <Text style={styles.body}>{req.body}</Text> : null}
           <Pressable
             style={[styles.cta, req.destructive && styles.ctaDestructive]}
             onPress={() => resolve(isNotice ? 'cancel' : 'confirm')}

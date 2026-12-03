@@ -871,7 +871,7 @@ export function CalcWorkflowRunScreen() {
             accessibilityRole="button"
             accessibilityLabel={`Go to step ${i + 1}, ${stepName(i)}${computed[i]?.complete ? ', complete' : ', incomplete'}`}
           >
-            <Text style={[styles.stepPipText, i === idx && styles.stepPipTextCurrent]}>{i === 0 ? 'Step 1' : i + 1}</Text>
+            <Text style={[styles.stepPipText, i === idx && styles.stepPipTextCurrent]} maxFontSizeMultiplier={BACK_GLYPH_MAX_SCALE}>{i === 0 ? 'Step 1' : i + 1}</Text>
           </Pressable>
         ))}
         <Pressable hitSlop={6}
@@ -880,7 +880,7 @@ export function CalcWorkflowRunScreen() {
           accessibilityRole="button"
           accessibilityLabel="Go to results"
         >
-          <Text style={[styles.stepPipText, idx >= n && styles.stepPipTextCurrent]}>RESULTS</Text>
+          <Text style={[styles.stepPipText, idx >= n && styles.stepPipTextCurrent]} maxFontSizeMultiplier={BACK_GLYPH_MAX_SCALE}>RESULTS</Text>
         </Pressable>
       </View>
 
@@ -1256,6 +1256,8 @@ const styles = StyleSheet.create({
   caption: { fontFamily: fonts.barlowRegular, fontSize: 12.5, lineHeight: 17, color: colors.textSub, paddingHorizontal: 0 },
 
   stepStrip: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, paddingHorizontal: 16, paddingBottom: 8, alignItems: 'center' },
+  // Fixed 34-pt height: the pip labels are capped like the back glyph
+  // (rulings fix 2026-12-02, toddler H7) so the largest text cannot clip them.
   stepPip: {
     minWidth: 34,
     height: 34,

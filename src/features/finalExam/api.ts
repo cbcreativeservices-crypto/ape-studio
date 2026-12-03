@@ -27,7 +27,7 @@ import * as Crypto from 'expo-crypto';
 import { supabase } from '../../lib/supabase';
 import { safeSessionResult } from '../../lib/getSessionSafe';
 import { trackEvent } from '../telemetry/telemetry';
-import { clearAttemptDraft } from '../assess/attemptDraft';
+import { clearAttemptDraft, withServerClock } from '../assess/attemptDraft';
 import { registerLocalStoreReset } from '../storage/localStoreRegistry';
 
 export type AwardType = 'certificate' | 'program';
@@ -55,6 +55,11 @@ export type ExamPayload = {
   status: string;
   size: number;
   started_at: string;
+  /** The server's time when it answered (assess/attemptDraft, SERVER CLOCK).
+   *  Optional: older servers do not send it, and the clock runs as before. */
+  server_now?: string;
+  /** Set by the client from `server_now` (0 without it): server = phone + this. */
+  clock_offset_ms?: number;
   time_limit_seconds: number;
   items: ExamItem[];
 };
@@ -297,7 +302,10 @@ export async function startFinalExam(awardType: AwardType, awardId: string): Pro
       p_award_id: awardId,
       p_client_attempt_id: intentId,
     });
+  // The round trip is timed for the server clock (assess/attemptDraft, SERVER CLOCK).
+  let sentAt = Date.now();
   let { data, error } = await call();
+  let receivedAt = Date.now();
   /**
    * ⛔ `user_not_found` IS THE ANON CALL, NOT A MISSING ACCOUNT (hunt 12,
    * 2026-10-04) — the quiz twin's 2026-09-20 retry, which this twin never
@@ -313,14 +321,16 @@ export async function startFinalExam(awardType: AwardType, awardId: string): Pro
     const { result: got, timedOut } = await safeSessionResult(supabase.auth.getSession(), 'finalExam/start');
     if (timedOut || got.data.session) {
       console.warn('[final-exam] start denied before the session loaded; retrying once');
+      sentAt = Date.now();
       ({ data, error } = await call());
+      receivedAt = Date.now();
     }
     if (timedOut && error && error.message.includes('user_not_found')) throw new ExamStartFailure('unknown');
   }
   if (error) throw new ExamStartFailure(parseStartError(error.message));
   // Anonymous count only — award kind, never the award/attempt id.
   trackEvent('exam_start', { award: awardType });
-  return data as ExamPayload;
+  return withServerClock(data as ExamPayload, sentAt, receivedAt);
 }
 
 export async function clearExamIntent(awardType: AwardType, awardId: string): Promise<void> {

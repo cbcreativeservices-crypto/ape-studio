@@ -83,7 +83,11 @@ export function restoreToDeck(id: string): void {
  * Resolve the visible carousel order (list of IDs, left→right) from a full set
  * of deck members. `firstId` (the ★ Custom List) is pinned first in ALPHA mode.
  * Removed IDs are excluded. In CUSTOM mode, members follow `prefs.order`; any
- * not yet placed fall in alphabetically after the ordered ones.
+ * not yet placed fall in after the ordered ones in the A–Z deck's own order
+ * (`firstId` first, then by name). So the FIRST switch from A–Z to CUSTOM,
+ * with nothing arranged yet, keeps the order on screen — My Custom List stays
+ * in the first slot instead of being re-sorted in by name (owner ruling
+ * 2026-12-02, toddler HOLD).
  */
 export function orderDeckIds(all: { id: string; name: string }[], p: DeckPrefs, firstId?: string): string[] {
   // A `removed` entry for the custom list stored before 2026-10-19 is ignored.
@@ -95,7 +99,9 @@ export function orderDeckIds(all: { id: string; name: string }[], p: DeckPrefs, 
       .sort((a, b) => {
         const ia = idx.has(a.id) ? (idx.get(a.id) as number) : Number.MAX_SAFE_INTEGER;
         const ib = idx.has(b.id) ? (idx.get(b.id) as number) : Number.MAX_SAFE_INTEGER;
-        return ia !== ib ? ia - ib : a.name.localeCompare(b.name);
+        if (ia !== ib) return ia - ib;
+        if (firstId && (a.id === firstId) !== (b.id === firstId)) return a.id === firstId ? -1 : 1;
+        return a.name.localeCompare(b.name);
       })
       .map((t) => t.id);
   }

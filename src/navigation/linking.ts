@@ -66,7 +66,11 @@ export const linking: LinkingOptions<RootStackParamList> = {
       // Measurement & Analysis
       ToolsHub: 'tools',
       MultiMeter: 'tools/multimeter',
-      FrequencyCounter: 'tools/frequency-counter',
+      // `tools/hzcounter` (the tool's own key, claimed in linkPaths
+      // TOOL_INFO_KEYS) goes straight to the live counter too, like
+      // `tools/frequency-counter` — not to its ToolInfo page (owner ruling
+      // 2026-12-02, toddler HOLD). The static alias outranks `tools/:toolKey`.
+      FrequencyCounter: { path: 'tools/frequency-counter', alias: ['tools/hzcounter'] },
       ToolInfo: 'tools/:toolKey',
       // Audio Learning
       AudioLearning: 'learn',

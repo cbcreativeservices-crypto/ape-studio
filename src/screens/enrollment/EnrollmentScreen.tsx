@@ -55,7 +55,7 @@ import {
   useEnrollmentReadState,
   type EnrollTopic,
 } from '../../features/enrollment/enrollmentStore';
-import { removableOnBundleDrop } from '../../features/enrollment/enrollmentPlan';
+import { planWholeRemoval, removableOnBundleDrop, wholeRemovalBody } from '../../features/enrollment/enrollmentPlan';
 import { useEnrollGate } from '../../features/commercial/MembershipGate';
 import {
   addBundle,
@@ -1042,29 +1042,37 @@ export const EnrollmentView = memo(function EnrollmentView({
   // REMOVE ALL — drop a cert/program/subject bundle AND its topics from the
   // enrollment list (user request 2026-07-22). The two mandatory free topics are
   // kept (they can never be un-enrolled).
+  // The rules live in planWholeRemoval (enrollmentPlan.ts) so the confirm can
+  // say exactly what goes and what stays (owner 2026-12-02):
+  //   - a topic another still-enrolled bundle contains stays (bug hunt
+  //     2026-09-29) — removing a program used to strip the shared topics out
+  //     of the certificate that also lists them;
+  //   - while another certificate / program remains, an incomplete required
+  //     co-requisite this bundle happens to list stays (evening hunt
+  //     2026-10-02): it was removed here although the topic row refuses to;
+  //   - the core co-requisites were auto-enrolled (and locked) FOR a
+  //     certificate or program. Once no cert/program bundle remains they are
+  //     no longer required and go too, or they sit as permanently
+  //     un-removable "Required 🔒" rows (Bug+Hater night C1-03) — unless a
+  //     remaining subject bundle lists one (bug hunt 2026-09-29). The
+  //     mandatory free topics always stay.
+  const planRemoval = (kind: BundleKind, name: string, topics: number[]) =>
+    planWholeRemoval({
+      key: bundleKey(kind, name),
+      topics,
+      bundles,
+      enrolled: enrolledGs,
+      isAlwaysKept: isFreeEnrollGs,
+      coreLockedNow,
+      coreqGs: COREQ_TOPIC_GS,
+    });
   const removeWhole = (kind: BundleKind, name: string, topics: number[]) => {
     const key = bundleKey(kind, name);
+    const plan = planRemoval(kind, name, topics);
     removeBundle(key);
     removeHomeBundle(key);
-    // A topic another still-enrolled bundle contains stays (bug hunt
-    // 2026-09-29) — removing a program used to strip the shared topics out of
-    // the certificate that also lists them.
-    const others = bundles.filter((b) => b.key !== key).map((b) => b.topics);
-    const stillCredentialed = bundles.some((b) => b.key !== key && (b.kind === 'cert' || b.kind === 'program'));
-    // While another certificate / program remains, an incomplete required
-    // co-requisite this bundle happens to list stays (evening hunt
-    // 2026-10-02): it was removed here although the topic row refuses to.
-    removableOnBundleDrop(topics, others, (gs) => isFreeEnrollGs(gs) || (stillCredentialed && coreLockedNow(gs))).forEach((gs) =>
-      removeTopic(gs),
-    );
-    // The core co-requisites were auto-enrolled (and locked) FOR a certificate
-    // or program. Once no cert/program bundle remains, they are no longer
-    // required — drop them too, or they sit as permanently un-removable
-    // "Required 🔒" rows (Bug+Hater night C1-03). The mandatory free topics stay.
-    if (!stillCredentialed) {
-      // …unless a remaining subject bundle lists one (bug hunt 2026-09-29).
-      removableOnBundleDrop(COREQ_TOPIC_GS, others, isFreeEnrollGs).forEach((gs) => removeTopic(gs));
-    }
+    plan.removeOwn.forEach((gs) => removeTopic(gs));
+    plan.removeCoreq.forEach((gs) => removeTopic(gs));
   };
   const removeBundleEntry = (key: string) => {
     removeBundle(key);
@@ -1077,7 +1085,9 @@ export const EnrollmentView = memo(function EnrollmentView({
   const confirmRemoveWhole = (b: { kind: BundleKind; name: string; topics: number[] }) => {
     const word = b.kind === 'cert' ? 'certificate' : b.kind === 'program' ? 'program' : 'subject';
     const title = `Remove ${b.name}?`;
-    const body = `This removes the ${word} and all ${b.topics.length} of its topics from your enrollment list.`;
+    // Says what REALLY goes and what stays (owner 2026-12-02) — it used to say
+    // "all N of its topics" while the remove kept some of them.
+    const body = wholeRemovalBody(word, planRemoval(b.kind, b.name, b.topics));
     // confirmDialog carries its own web fallback AND renders in the app's own
     // dialog, so this no longer shows the OS grey card (owner 2026-09-19).
     confirmDialog(title, body, 'Remove', () => removeWhole(b.kind, b.name, b.topics), { destructive: true });
@@ -2053,17 +2063,18 @@ export const EnrollmentView = memo(function EnrollmentView({
   };
 
   /**
-   * "n of m complete" for a credential, counting the shared core alongside
-   * its own topics. It moved onto the selection head when the requirements
-   * container was removed — the number is worth keeping, the second copy of
-   * the meter beside it was not.
+   * "n complete" for a credential, counting the shared core alongside its own
+   * topics. It moved onto the selection head when the requirements container
+   * was removed — the number is worth keeping, the second copy of the meter
+   * beside it was not. NO TOTAL (owner rule "progress never shows N of total",
+   * ruled 2026-12-02): it read "n of m complete".
    */
   const requirementSummary = (b: EnrolledBundle): string => {
     const all = requirementRows(b);
     // Unread progress is not "0 complete" (hunt 12): the dash, as on the rows.
-    if (all.some((r) => !prog.has(r.gs))) return `— of ${all.length} complete`;
+    if (all.some((r) => !prog.has(r.gs))) return '— complete';
     const done = all.filter((r) => pctFor(r.gs) >= 100).length;
-    return `${done} of ${all.length} complete`;
+    return `${done} complete`;
   };
 
   const requirementRows = (b: EnrolledBundle): EnrollTopic[] => {

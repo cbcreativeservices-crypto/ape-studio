@@ -289,8 +289,16 @@ export const M12_POLARITY: EarModule = {
       };
     }
     // CHIPS: normal / inverted / partial-cancellation on a single sum.
+    // At levels 2–3 the "normal" copies are offset too, so the sum is a comb
+    // whose FIRST notch sits at 1 ÷ (2 × offset): 2.4 kHz (10 samples) and
+    // 1 kHz (24 samples). The truth says so (owner ruling 2026-12-02,
+    // labsSound: copy matches the audio) — it used to claim a plain reinforce.
+    const offSamples = Math.round((offsetMs / 1000) * 48000);
+    const normalTruth = offSamples
+      ? `In polarity, ${offsetMs} ms apart — the lows add up; the first comb notch sits high, near ${(24 / offSamples).toFixed(1).replace(/\.0$/, '')} kHz, so the body stays full.`
+      : 'In polarity — the copies reinforce.';
     const variants = [
-      { label: 'Normal sum', buf: sumIn, truth: 'In polarity — the copies reinforce.' },
+      { label: 'Normal sum', buf: sumIn, truth: normalTruth },
       { label: 'Polarity flipped', buf: sumOut, truth: `One copy flipped${offsetMs ? ` (${offsetMs} ms apart)` : ''} — the lows cancel hardest.` },
       {
         label: 'Partial cancellation',

@@ -685,6 +685,7 @@ export function FillInBlankScreen({ navigation, route }: Props) {
               answered={Math.max(0, answered - answeredBaseRef.current)}
               total={items.length}
               elapsed={elapsed}
+              onReset={handlePaceReset}
               variant="fullscreen"
             />
           ) : null

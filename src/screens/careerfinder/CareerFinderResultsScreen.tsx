@@ -23,7 +23,8 @@ import { EDUCATION_NOT_REPLACED, LICENSED_WARNING } from '../../features/careerf
 import { FAMILY_COUNT } from '../../features/careerfinder/families';
 import { LAB_FOR_DIMENSION } from '../../features/careerfinder/labsForDimension';
 import { answeredCount, getCareerFinder, resetCareerFinder, setCareerFinderFeedback, setQuestionIndex, toggleSavedFamily, useCareerFinder, useCareerFinderFace, useCareerFinderSaving, type FeedbackAnswer } from '../../features/careerfinder/store';
-import { confirmReset } from './CareerFinderScreen';
+import { confirmReset, GUEST_RESET_MESSAGE } from './CareerFinderScreen';
+import { useGuestWording, useUpsellAllowed } from '../../features/commercial/useTier';
 import { Body, Card, CountTag, CtaButton, DimChip, DimensionSpectrum, FinderShell, Lead, RankBadge, SectionLabel, TextLink } from './kit';
 import { safeGoBack } from '../../lib/safeGoBack';
 
@@ -35,6 +36,11 @@ export function CareerFinderResultsScreen() {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const rec = useCareerFinder();
   const saving = useCareerFinderSaving();
+  // Rulings 2026-12-02: a KNOWN guest's stars and feedback are erased at close
+  // (D57), so nothing here is called "saved" for them; and adding a topic is
+  // members-only, so step 1 does not send a free learner to add one.
+  const guest = useGuestWording().guest;
+  const upsell = useUpsellAllowed();
   const face = useCareerFinderFace();
   const result = useMemo(() => computeResult(rec.responses, familyFieldOf), [rec.responses]);
   const strongestCodes = result.strongest.map((d) => d.code);
@@ -75,7 +81,7 @@ export function CareerFinderResultsScreen() {
   // — answers save as they change, and results recompute live — so backing
   // out of a review leaves the finished result intact; only Finish re-freezes.
   const changeAnswers = () => { setQuestionIndex(0); navigation.replace('CareerFinderQuiz'); };
-  const retake = () => confirmReset(() => { resetCareerFinder(); setQuestionIndex(0); navigation.replace('CareerFinderQuiz'); });
+  const retake = () => confirmReset(() => { resetCareerFinder(); setQuestionIndex(0); navigation.replace('CareerFinderQuiz'); }, guest ? GUEST_RESET_MESSAGE : undefined);
 
   const feedback = (answer: FeedbackAnswer) => void keepFeedback(answer, note);
   const mailFeedback = () => {
@@ -154,11 +160,11 @@ export function CareerFinderResultsScreen() {
           <Pressable onPress={() => openFamily(f.id)} style={[styles.actBtn, styles.actExplore]} accessibilityRole="button" accessibilityLabel={`Explore ${f.name}`}>
             <Text style={[styles.actText, { color: colors.green }]}>EXPLORE FAMILY ›</Text>
           </Pressable>
-          <Pressable onPress={() => toggleSavedFamily(f.id)} style={[styles.actBtn, saved && styles.actSaved]} accessibilityRole="button" accessibilityState={{ selected: saved }} aria-pressed={saved} accessibilityLabel={saved ? `Remove ${f.name} from saved` : `Save ${f.name}`}>
+          <Pressable onPress={() => toggleSavedFamily(f.id)} style={[styles.actBtn, saved && styles.actSaved]} accessibilityRole="button" accessibilityState={{ selected: saved }} aria-pressed={saved} accessibilityLabel={guest ? (saved ? `Remove the star from ${f.name}` : `Star ${f.name}. Kept until you close the app.`) : saved ? `Remove ${f.name} from saved` : `Save ${f.name}`}>
             {/* ★ SAVED only when it was (hunt 13, 2026-10-04; K2): on an
                 UNREADABLE record the store keeps the ★ in memory and writes
                 nothing (`saving` false), so "SAVED" was untrue. */}
-            <Text style={[styles.actText, saved && { color: colors.amber }]}>{saved ? (saving ? '★ SAVED' : '★ NOT SAVED') : '☆ SAVE'}</Text>
+            <Text style={[styles.actText, saved && { color: colors.amber }]}>{saved ? (saving ? (guest ? '★ STARRED' : '★ SAVED') : '★ NOT SAVED') : guest ? '☆ STAR' : '☆ SAVE'}</Text>
           </Pressable>
         </View>
       </Card>
@@ -239,7 +245,11 @@ export function CareerFinderResultsScreen() {
       <Card tone="ok">
         <SectionLabel tone="green">WHAT TO DO NEXT</SectionLabel>
         <NextRow n={1} onPress={() => openFamily(result.top[0].family.id)} a11y={`Open ${result.top[0].family.name}`}>
-          Open <Text style={styles.em}>{result.top[0].family.name}</Text> and add its first topic to your study list.
+          {upsell ? (
+            <>Open <Text style={styles.em}>{result.top[0].family.name}</Text> and see which Academy topics lead into it.</>
+          ) : (
+            <>Open <Text style={styles.em}>{result.top[0].family.name}</Text> and add its first topic to your study list.</>
+          )}
         </NextRow>
         {lab && lead ? (
           <NextRow n={2} onPress={() => navigation.navigate(lab.route as never)} a11y={`Try the ${lab.title}`}>
@@ -295,7 +305,7 @@ export function CareerFinderResultsScreen() {
               style={styles.fbInput}
               accessibilityLabel="What did the Career Finder misunderstand"
             />
-            <Body muted>{fbUnsaved ? 'This device could not save your feedback. It stays on screen for now and will be gone when you close the app. You can still send it to the Academy with the button.' : 'Saved on this device. To send it to the Academy, use the button. It opens your mail app with the answer filled in, and you decide whether to send.'}</Body>
+            <Body muted>{fbUnsaved ? 'This device could not save your feedback. It stays on screen for now and will be gone when you close the app. You can still send it to the Academy with the button.' : guest ? 'Kept until you close the app. To send it to the Academy, use the button. It opens your mail app with the answer filled in, and you decide whether to send.' : 'Saved on this device. To send it to the Academy, use the button. It opens your mail app with the answer filled in, and you decide whether to send.'}</Body>
             <CtaButton label="SEND TO THE ACADEMY" onPress={mailFeedback} hint="Opens your mail app. Nothing is sent until you send it." />
           </>
         ) : null}

@@ -470,7 +470,10 @@ describe('G1: no failed storage read may become an empty value that the next sav
 
   it('the scan actually found the hand-rolled stores, multiGet readers included', () => {
     assert.ok(direct.length > 30, `expected many direct reader+writers, got ${direct.length}`);
-    assert.ok(direct.some((f) => f.rel === 'features/lab/labCompletion.ts'), 'labCompletion should be in the scanned set');
+    // labCompletion moved onto createLocalStore (rulings fix 2026-12-02,
+    // labsShell R1); labVisits is still hand-rolled and stands in for it.
+    assert.ok(direct.some((f) => f.rel === 'features/lab/labVisits.ts'), 'labVisits should be in the scanned set');
+    assert.ok(!direct.some((f) => f.rel === 'features/lab/labCompletion.ts'), 'labCompletion is on createLocalStore now');
     assert.ok(
       direct.some((f) => f.rel === 'screens/lab/cableinstall/CableInstallLabScreen.tsx'),
       'Cable Install reads with multiGet — it must be in the scanned set',

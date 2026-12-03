@@ -569,8 +569,12 @@ export type GainStructure = {
   levels: Record<GainStage, number>;
   /** The FIRST stage that clips, or null. */
   firstClip: GainStage | null;
-  /** Stage output is unhealthily low (noise floor creeps up). */
+  /** Stage output is unhealthily low (noise floor creeps up) — a stage at 0 %
+   *  included; 'amp' = so little reaches the speakers that the system's
+   *  headroom goes unused (the rig's poor-gain-structure rule, < 15 %). */
   starved: GainStage | null;
+  /** Nothing at all reaches the output (a stage is at 0 %). */
+  silent: boolean;
 };
 
 /**
@@ -584,8 +588,11 @@ export function evaluateGainStructure(source: number, mixer: number, ampInput: n
   const a = (Math.min(m, 1) * clamp(ampInput, 0, 1) * 1.6) / Math.max(railLimit, 0.05);
   const levels = { source: s, mixer: m, amp: a };
   const firstClip = s > 1 ? 'source' : m > 1 ? 'mixer' : a > 1 ? 'amp' : null;
-  const starved = s > 0 && s < 0.15 ? 'source' : m > 0 && m < 0.15 ? 'mixer' : null;
-  return { levels, firstClip, starved };
+  // A stage at 0 % is the MOST starved, never HEALTHY (owner ruling
+  // 2026-12-02, labsSound [LEAD]); the amp stage counts too, with the same
+  // 15 % line the rig verdict (evaluateRig) already used.
+  const starved = s < 0.15 ? 'source' : m < 0.15 ? 'mixer' : a < 0.15 ? 'amp' : null;
+  return { levels, firstClip, starved, silent: a <= 0 };
 }
 
 /* ── operating-condition evaluation (rig/challenge scenarios) ───────────── */
@@ -648,7 +655,8 @@ export function evaluateRig(s: RigState): RigVerdict {
   else if (thermal >= 0.75) faults.push('thermal-limiting');
   if (outputClips) faults.push('output-clipping');
   if (upstreamClips) faults.push('upstream-clipping');
-  if (!upstreamClips && !outputClips && ((demanded > 0 && demanded < 0.15) || gs.starved != null)) faults.push('poor-gain-structure');
+  // A chain at 0 % is starved too (owner ruling 2026-12-02): it used to pass as healthy.
+  if (!upstreamClips && !outputClips && (demanded < 0.15 || gs.starved != null)) faults.push('poor-gain-structure');
 
   return { ...prioritizeFaults(faults), upstreamClips, outputClips, effectiveLoadZ, currentDemand, thermal };
 }
@@ -711,8 +719,11 @@ export function simulateRailLimits(drive: number, railFrac: number, loadZ: numbe
   const voltageClipped = !protect && !currentLimited && requestedPeak > railEff;
   const x = sineCycle(requestedPeak / RAIL_V_FULL, n);
   const out = protect ? new Float32Array(n) : amplify(x, 1, vLimit / RAIL_V_FULL);
-  const vPeakOut = protect ? 0 : Math.min(requestedPeak, vLimit);
-  const vrms = vPeakOut / Math.SQRT2;
+  // MEASURED from the wave the screen draws (owner ruling 2026-12-02,
+  // labsSound [LEAD]): a flattened wave carries more rms than Vpeak ÷ √2, so
+  // the sine formula under-read every clipped state. A clean sine gives
+  // exactly Vpeak ÷ √2 (one whole cycle, evenly sampled).
+  const vrms = protect ? 0 : cycleRms(out) * RAIL_V_FULL;
   const irms = vrms / Z;
   const p = (vrms * vrms) / Z;
   const state: RailLimitState = protect ? 'protect' : currentLimited ? 'current-limit' : voltageClipped ? 'voltage-clip' : 'clean';

@@ -27,7 +27,7 @@ export type LiquidPreset = {
   hz: number;
   /** Vertical acceleration, g. `'onset'` = land just above this setup's threshold; a number = absolute. */
   accelG: number | 'onset';
-  /** Drive at TWICE the k-th dish mode (0-based) so the half-frequency response lands on it; `hz` is the fallback. */
+  /** Drive at TWICE the k-th dish mode (0-based, among the modes whose double the FREQ lane can play) so the half-frequency response lands on it; `hz` is the fallback. */
   driveMode?: number;
   view?: 'rig' | 'surface' | 'height' | 'contours' | 'refraction' | 'liquid3d' | 'section';
 };
@@ -193,13 +193,13 @@ export const EXPERIMENTS: readonly Experiment[] = [
     goal: 'Take a dish of water past the Faraday threshold and watch a standing pattern lock in at HALF the drive frequency.',
     predict: 'A liquid has no edges to hold still the way a plate does. Will it still form a repeating pattern, or just churn?',
     steps: [
-      'The dish starts just above threshold, driven at TWICE its lowest mode. Watch the RESP readout: half the drive.',
+      'The dish starts just above threshold, driven at TWICE its three-ring mode (the lowest ring pattern the FREQ lane can reach). Watch the RESP readout: half the drive.',
       'Switch VIEW to REFRACTION — the classic “light through the water” look.',
       'Nudge SHAKE up a little: the pattern sharpens; too far and it starts to break up.',
     ],
     lookFor: 'The surface oscillates at half the drive frequency — the subharmonic signature of Faraday waves. The pattern family depends on the dish size versus the wavelength: small dish → the dish’s own rings and lobes.',
     studio: 'liquid',
-    liquid: { id: 'liquid-first-pattern', spec: { liquid: 'water', sizeMm: 100, depthMm: 4 }, hz: 40, driveMode: 0, accelG: 'onset', view: 'surface' },
+    liquid: { id: 'liquid-first-pattern', spec: { liquid: 'water', sizeMm: 100, depthMm: 4 }, hz: 40, driveMode: 1, accelG: 'onset', view: 'surface' },
   },
   {
     id: 'liquid-threshold',

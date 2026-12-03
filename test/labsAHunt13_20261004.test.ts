@@ -90,7 +90,7 @@ describe('Production: a guest session\'s projects are carried into the account s
 
   it('the writer is registered with the ledger at module load', () => {
     const s = code(read('src/features/production/projectStore.ts'));
-    assert.match(s, /registerSessionCarry<HeldProjects>\(CARRY_KEY, \(held\) => projectStore\(\)\.carryIn\(held\)\);/);
+    assert.match(s, /registerSessionCarry<HeldProjects>\(CARRY_KEY, \(held\) => deviceProjectStore\(\)\.carryIn\(held\)\);/); // device store, never the preview overlay (rulings check 2026-12-02)
     assert.match(s, /holdSessionWork<HeldProjects>\(CARRY_KEY, [^;]*\{ guestOnly: true \}\);/);
   });
 });

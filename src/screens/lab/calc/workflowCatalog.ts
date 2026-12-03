@@ -264,3 +264,20 @@ export const WORKFLOW_TEMPLATES: Workflow[] = [
     { workspaceId: 'limiter', fnKey: 'threshold', note: 'Processor limiter threshold to set.', carry: { pwr: inp(0, 'pwr'), z: inp(0, 'z') } },
   ]),
 ];
+
+/**
+ * The workflow behind Calc Lab's "RECENT · TAP TO RUN" card (rulings fix
+ * 2026-12-02, toddler H6). The runner records EVERY run in the recents — a
+ * built-in template as well as your own — but the card searched only your
+ * saved workflows, so someone who ran a template saw another workflow labelled
+ * RECENT, or no card at all. The newest recent id that is still one of your
+ * workflows or a template wins; with no recents yet it falls back to the top
+ * of your own list, as before.
+ */
+export function pickRecentWorkflow(recentIds: readonly string[], mine: readonly Workflow[], templates: readonly Workflow[] = WORKFLOW_TEMPLATES): Workflow | null {
+  for (const id of recentIds) {
+    const hit = mine.find((w) => w.id === id) ?? templates.find((w) => w.id === id);
+    if (hit) return hit;
+  }
+  return mine[0] ?? null;
+}

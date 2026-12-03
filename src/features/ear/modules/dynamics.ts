@@ -99,21 +99,21 @@ export const M7_LOUDNESS: EarModule = {
 
 type CompSetting = { key: string; label: string; truth: string; apply?: (x: Mono) => Mono };
 const COMP: CompSetting[] = [
-  { key: 'none', label: 'None', truth: 'No compression — the transients keep their full snap.' },
+  { key: 'none', label: 'None', truth: 'No compression — each hit keeps its natural shape: a click, a full body, then a quick fade.' },
   {
     key: 'light', label: 'Light', truth: 'Light: 2:1 above −18 dBFS, 30 ms attack, 200 ms release — near transparent.',
     apply: (x) => compress(x, 2, -18, 30, 200),
   },
   {
-    key: 'moderate', label: 'Moderate', truth: 'Moderate: 4:1 above −24 dBFS, 10 ms attack, 150 ms release — the hits sit down noticeably.',
+    key: 'moderate', label: 'Moderate', truth: 'Moderate: 4:1 above −24 dBFS, 10 ms attack, 150 ms release — each hit’s body sits down and its ring-out comes up, while the first click still gets through.',
     apply: (x) => compress(x, 4, -24, 10, 150),
   },
   {
-    key: 'heavy', label: 'Heavy', truth: 'Heavy: 8:1 above −30 dBFS, 5 ms attack, 100 ms release — squashed, thick, up-front.',
+    key: 'heavy', label: 'Heavy', truth: 'Heavy: 8:1 above −30 dBFS, 5 ms attack, 100 ms release — the body of every hit is held right down, its ring-out comes up close behind, and only the first click snaps out ahead.',
     apply: (x) => compress(x, 8, -30, 5, 100),
   },
   {
-    key: 'pumping', label: 'Pumping', truth: 'Pumping: 10:1 above −35 dBFS, 1 ms attack, 400 ms release — the gain audibly swells back between hits.',
+    key: 'pumping', label: 'Pumping', truth: 'Pumping: 10:1 above −35 dBFS, 1 ms attack, 400 ms release — the 1 ms attack grabs each hit almost at once, and the slow release lets the level climb back up while each hit rings out.',
     apply: (x) => compress(x, 10, -35, 1, 400),
   },
 ];
@@ -153,7 +153,9 @@ export const M10_COMPRESSION: EarModule = {
   phones: 'recommended',
   playbackNote: 'A drum pattern made by the app; headphones help on the light settings. Levels 1–3 play quieter so no hit ever clips.',
   // NEW COPY
-  listenFor: 'Same loudness, different shape: do the hits snap, or sit down flat? Does the space between hits swell back up?',
+  // What the renders really do (measured 2026-12-02, owner ruling: copy matches the audio): the
+  // first click gets past the attack, the body is held down, the ring-out comes up — spikier, not flatter.
+  listenFor: 'Same loudness, different shape: listen to each hit. More compression lets its first click snap out, holds its body down and lets its ring-out last longer.',
   levels: 4,
   levelNames: ['None vs heavy', 'None / moderate / heavy', 'All five', 'None vs light — the hard one'],
   makeTrial: (level, seed) => {
@@ -175,7 +177,7 @@ export const M10_COMPRESSION: EarModule = {
         seeIt: {
           kind: 'wave',
           clips: [0, 1],
-          caption: 'Peak envelopes, one lane each — compression shaves the hits and lifts the space between them.',
+          caption: 'Peak envelopes, one lane each. The compressed lane shows a tall, thin spike at the start of each hit (the click gets through before the compressor reacts), then a lower body and a longer tail.',
         },
       };
     }
@@ -199,7 +201,7 @@ export const M10_COMPRESSION: EarModule = {
       seeIt: {
         kind: 'wave',
         clips: [0],
-        caption: 'The peak envelope — flatter tops and filled-in valleys mean more compression.',
+        caption: 'The peak envelope: a tall, thin spike on a lower, longer hit means more compression.',
       },
     };
   },

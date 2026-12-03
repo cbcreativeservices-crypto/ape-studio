@@ -53,7 +53,7 @@ export const MODULAR_SCREEN_GUIDES: Record<ModularScreenId, ScreenGuide> = {
       'Under the case, THE VOICE, AS SOUND: the 110 Hz note’s harmonics as bars under the filter’s dashed curve. Gray bars: filtered out.',
     ],
     control: [
-      '▶ in the header plays the drone (SEQ off) or runs the sequence (SEQ on); ■ stops it. The CUTOFF fader sets the filter’s cutoff, 250 Hz to 8.0 kHz.',
+      '▶ in the header plays the drone (SEQ off; with PLUCK, one pluck, then silence) or runs the sequence (SEQ on); ■ stops it. The CUTOFF fader sets the filter’s cutoff, 250 Hz to 8.0 kHz.',
       'PATCH picks RAW DRONE, ACID BASS, WOBBLE, VIBRATO LEAD or TREMOLO, each with its reason. VCO picks SAW, SQUARE, TRI or SINE.',
       'The readouts echo the keys: PATCH (or CUSTOM), VCO, RES, LFO (route or OFF), SEQ (rate or OFF).',
       'MOD: RES 0 / ½ / MAX. Envelope PLUCK, PAD or ORGAN, with ENV→VCF OFF, +50% or +100%. LFO 0.5, 2 or 6 Hz, DEPTH 0 / ½ / MAX, sent OFF, →PITCH, →CUTOFF or →AMP.',

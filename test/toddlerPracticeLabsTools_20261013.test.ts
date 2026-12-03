@@ -25,8 +25,11 @@ test('LabShell: a passed check reads the banked unit, never useLabDone (cold sta
 
 test('the banked unit is readable without registration (what LabShell now relies on)', () => {
   const src = read('src/features/lab/labCompletion.ts');
-  // useLabClearedUnits reads `cleared[labKey]` directly — no unitsFor() gate.
-  assert.match(src, /export function useLabClearedUnits[\s\S]{0,200}cleared\[labKey\]/);
+  // useLabClearedUnits reads the record's units for the key directly — no
+  // unitsFor() gate (`rec().units[labKey]` since the createLocalStore move,
+  // rulings fix 2026-12-02 labsShell R1).
+  assert.match(src, /export function useLabClearedUnits[\s\S]{0,200}rec\(\)\.units\[labKey\]/);
+  assert.doesNotMatch(src.slice(src.indexOf('export function useLabClearedUnits'), src.indexOf('export function useLabKeysDone')), /unitsFor\(/);
 });
 
 test('NO SOUND → TRY AGAIN forces a fresh capture instead of re-adopting the silent stream', () => {

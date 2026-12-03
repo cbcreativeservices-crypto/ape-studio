@@ -39,6 +39,7 @@ import { P, useGlassUnits } from './shared';
 import { useStopOnAudioMute } from '../../../../features/audio/useStopOnAudioMute';
 import { useStopWhenSilenced } from '../../../../features/audio/useStopWhenSilenced';
 import { goToCymatics } from '../goToCymatics';
+import { useDecorativeMotion } from '../../../../features/settings/decorativeMotion';
 import { useStopOnClose } from '../../../../features/audio/useStopOnBlur';
 
 const B_MIN = 55;
@@ -245,11 +246,13 @@ function WavesStage({ w: boxW, h: boxH, fA, fB, fSum, labels }: { w: number; h: 
 function LissajousStage({ w: boxW, h: boxH, n1, n2, detune, running }: { w: number; h: number; n1: number; n2: number; detune: number; running: boolean }) {
   const { w, h, svg } = useGlassUnits(boxW, boxH); // FULL SCREEN: glass units, scaled viewBox
   const [phase, setPhase] = useState(0);
+  // the precession pacing is decorative (it runs with no tone): gated (owner ruling 2026-12-02)
+  const motion = useDecorativeMotion();
   useEffect(() => {
-    if (!running || detune <= DETUNE_LOCK) return;
+    if (!running || !motion || detune <= DETUNE_LOCK) return;
     const id = setInterval(() => setPhase((t) => (t + 0.05) % 1), 100);
     return () => clearInterval(id);
-  }, [running, detune]);
+  }, [running, motion, detune]);
   const R = Math.min(w, h) / 2 - 10;
   const d = useMemo(() => {
     const n = 720;

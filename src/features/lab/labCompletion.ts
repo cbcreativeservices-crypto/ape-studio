@@ -20,15 +20,15 @@
  * Persistence: single `ape:labProgress` blob. It is device-local and is wiped
  * on account switch by clearLocalAccountData() (all `ape:*` keys) — critical, so
  * one user's viewed-modules never fire credit for the next user who signs in.
- * Tiny hand-rolled external store (same pattern as amplitudeOrientation).
+ * On the house safe store, createLocalStore (owner ruling 2026-12-02): a
+ * damaged blob is set aside, a failed read is never written over.
  */
 import { useEffect, useState } from 'react';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import { supabase } from '../../lib/supabase';
 import { emitStudyProgress } from '../study/sync';
 import { getLabPreview } from './labPreviewStore';
 import { flushSessionWork, holdSessionWork, onSessionCarrySettled, registerSessionCarry, sessionHasNoAccount, sessionIsSettledAccount, sessionWipePending } from './sessionCarry';
-import { reportUnhandledSaveFailure } from '../storage/saveFailureNotice';
+import { createLocalStore } from '../storage/localStore';
 import { WAVE_MODULES } from '../../screens/lab/wave/modules/registry';
 import { DIGITAL_MODULES } from '../../screens/lab/digital/modules/registry';
 import { METER_MODULES } from '../../screens/lab/meter/modules/registry';
@@ -126,104 +126,120 @@ export const LAB_UNITS: Partial<Record<LabKey, readonly string[]>> = {
   af_speaker_coverage: SPEAKER_COVERAGE_UNITS,
 };
 
-// ── in-memory state (mirrors persisted blob) ────────────────────────────────
-let cleared: Record<string, Set<string>> = {};
-let sent = new Set<string>(); // labs whose mark_lab_complete already succeeded
-let afComplete = false; // last server-reported audio_fundamentals_complete
-let hydrated = false;
-let hydrating: Promise<void> | null = null;
-/** Bumped by resetLocal (the account wipe): a device read or a
- *  mark_lab_complete answer that was out when the wipe ran belongs to the
- *  departing account and lands nowhere (evening pass 1, 2026-10-02). */
+// ── the stored record, on the house safe store ──────────────────────────────
+// DAMAGED DATA IS SET ASIDE, NEVER WRITTEN OVER (owner ruling 2026-12-02,
+// toddler HOLD H1: "move to the safe store that sets damaged data aside").
+// This store was hand-rolled: a CORRUPT `ape:labProgress` blob was read as
+// empty, the store called itself hydrated, and the next unit's write replaced
+// it — every unit not yet credited on the server was gone for good. It is now
+// on createLocalStore (src/features/storage/localStore.ts), so:
+//   · a damaged blob is copied to `ape:labProgress:damaged` and the record
+//     starts fresh (server-credited labs come back through
+//     pullServerLabCredit);
+//   · a FAILED READ is UNREADABLE: nothing is written over the stored copy,
+//     units recorded meanwhile wait in the store's queue (and show), and the
+//     next successful read applies them on top of what was stored (full run
+//     2, 2026-10-01; evening pass 2);
+//   · the account wipe resets it through the store (`onReset` below), and an
+//     answer from the departing account lands nowhere (evening pass 1).
+// The blob's shape is unchanged — { units, sent, af } — so every copy already
+// on a phone still loads.
+
+/** One account's lab record: the units cleared per lab, the labs whose
+ *  mark_lab_complete already succeeded (`sent`), and the last server-reported
+ *  audio_fundamentals_complete (`af`). Never changed in place — every change
+ *  is a new value, because the store replays queued changes onto the copy it
+ *  reads. */
+export type LabRecord = {
+  readonly units: Readonly<Record<string, ReadonlySet<string>>>;
+  readonly sent: ReadonlySet<string>;
+  readonly af: boolean;
+};
+
+type PersistShape = { units?: Record<string, string[]>; sent?: string[]; af?: boolean };
+
+const emptyRecord = (): LabRecord => ({ units: {}, sent: new Set<string>(), af: false });
+
+/** The stored JSON → a record (pure). Anything that is not an object cannot
+ *  be trusted: it THROWS, so the store sets the blob aside as damaged. Bad
+ *  fields inside a usable blob are dropped. */
+export function parseLabRecord(parsed: unknown): LabRecord {
+  if (parsed == null || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error('labProgress: not a record');
+  const blob = parsed as PersistShape;
+  const units: Record<string, ReadonlySet<string>> = {};
+  if (blob.units != null && typeof blob.units === 'object' && !Array.isArray(blob.units)) {
+    for (const [k, arr] of Object.entries(blob.units)) {
+      if (!Array.isArray(arr)) continue;
+      const set = new Set(arr.filter((u): u is string => typeof u === 'string'));
+      if (set.size) units[k] = set;
+    }
+  }
+  const sent = new Set(Array.isArray(blob.sent) ? blob.sent.filter((k): k is string => typeof k === 'string') : []);
+  return { units, sent, af: blob.af === true };
+}
+
+/** A record → the stored JSON, the same shape the hand-rolled store wrote. */
+export function serializeLabRecord(v: LabRecord): string {
+  const units: Record<string, string[]> = {};
+  for (const [k, set] of Object.entries(v.units)) if (set.size) units[k] = [...set];
+  const blob: PersistShape = { units, sent: [...v.sent], af: v.af };
+  return JSON.stringify(blob);
+}
+
+/** Bumped by the account wipe (the store's reset runs `onAccountWipe`): a
+ *  mark_lab_complete answer or a server read that was out when the wipe ran
+ *  belongs to the departing account and lands nowhere (evening pass 1,
+ *  2026-10-02). The store fences its own reads and writes the same way. */
 let completionGen = 0;
-/** A unit (or a `sent`) was recorded while the read had failed, so persist()
- *  wrote nothing: the next successful read writes it (evening pass 2). */
-let unsaved = false;
-/** The last device read THREW (owner 2026-10-03, "do 2"): until a read
- *  succeeds, the cleared units in memory are this session's only — not the
- *  learner's record — and the hubs say so instead of showing no ticks. Only
- *  a successful read (or the account wipe) clears it. Read-only state. */
-let lastReadFailed = false;
 /** How this account's read of its server lab record went (see
  *  pullServerLabCredit). The account wipe puts it back to 'unread'. */
 let serverRead: 'unread' | 'reading' | 'read' | 'failed' = 'unread';
 /** The generation of the server read that is out, if any. */
 let pullingGen: number | null = null;
+/** The generation whose first successful device read already started the
+ *  retry of unsent credit (once per read, as before). */
+let retriedGen = -1;
 const listeners = new Set<() => void>();
 
 function emit() {
   listeners.forEach((l) => l());
 }
 
-type PersistShape = { units?: Record<string, string[]>; sent?: string[]; af?: boolean };
+const store = createLocalStore<LabRecord>({
+  key: STORAGE_KEY,
+  empty: emptyRecord,
+  parse: parseLabRecord,
+  serialize: serializeLabRecord,
+  onReset: onAccountWipe,
+});
 
-function persist() {
-  // ⛔ NEVER OVER A COPY THAT COULD NOT BE READ (full run 2, 2026-10-01): a
-  // failed device read used to leave this store "hydrated" and empty, and the
-  // next unit's write replaced every unit banked before it.
-  if (!hydrated) {
-    unsaved = true;
-    return;
-  }
-  unsaved = false;
-  const units: Record<string, string[]> = {};
-  for (const [k, set] of Object.entries(cleared)) if (set.size) units[k] = [...set];
-  const blob: PersistShape = { units, sent: [...sent], af: afComplete };
-  // A unit the device refused is told to the learner (owner 2026-10-03: "if
-  // it fails the user needs to know") — never the departing account's write.
-  const gen = completionGen;
-  void AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(blob)).catch(() => {
-    if (gen === completionGen) reportUnhandledSaveFailure();
-  });
+/** The record as the screens should see it: the stored copy with every unit
+ *  recorded since applied (while a read is out or has FAILED, this session's
+ *  units on an empty copy — isLabCompletionUnreadable says so). */
+function rec(): LabRecord {
+  return store.get();
 }
 
-function hydrate(): Promise<void> {
-  if (hydrated) return Promise.resolve();
-  if (!hydrating) {
-    const gen = completionGen;
-    hydrating = (async () => {
-      let raw: string | null;
-      try {
-        raw = await AsyncStorage.getItem(STORAGE_KEY);
-        if (gen !== completionGen) return;
-      } catch {
-        if (gen !== completionGen) return;
-        // The READ failed (not "nothing stored"): stay unhydrated — persist()
-        // writes nothing — and read again on the next call (full run 2,
-        // 2026-10-01). Units recorded meanwhile live in memory and are merged
-        // with what the next read finds.
-        lastReadFailed = true;
-        hydrating = null;
-        emit();
-        return;
-      }
-      try {
-        if (raw != null) {
-          const blob = JSON.parse(raw) as PersistShape;
-          // Merged, never replaced: memory is empty on a first read, and on a
-          // read retried after a failure it holds this session's units.
-          for (const [k, arr] of Object.entries(blob.units ?? {})) cleared[k] = new Set([...arr, ...(cleared[k] ?? [])]);
-          sent = new Set([...(blob.sent ?? []), ...sent]);
-          afComplete = afComplete || (blob.af ?? false);
-        }
-      } catch {
-        // corrupt → keep defaults (nothing cleared)
-      }
-      hydrated = true;
-      lastReadFailed = false;
-      // Units (and a server `sent`) shown while the read had failed were never
-      // written; they are now, merged with what was stored — or a unit the
-      // screen showed as cleared was gone on the next launch.
-      if (unsaved) persist();
-      emit();
-      // Flush any lab completed while signed-out or offline last run.
-      void retryUnsent();
-    })();
+/** Every change of the store (a read landed or failed, a unit or a `sent`
+ *  recorded, the wipe) reaches this module's listeners. The first successful
+ *  read of an account flushes any lab completed while signed-out or offline
+ *  last run. */
+function onStoreChange() {
+  if (store.isHydrated() && retriedGen !== completionGen) {
+    retriedGen = completionGen;
+    void retryUnsent();
   }
-  return hydrating;
+  emit();
+}
+
+/** Load the stored record. Resolves when it is read — or when the read FAILED
+ *  (store unreadable; the next call reads again). */
+function hydrate(): Promise<void> {
+  return store.hydrate();
 }
 
 // Warm at boot so lab screens read progress synchronously.
+store.subscribe(onStoreChange);
 void hydrate();
 
 // Labs whose unit set is screen-local (Foundations steps, Mic/Speaker sections)
@@ -237,7 +253,7 @@ const dynamicUnits: Record<string, readonly string[]> = {};
 export function registerLabUnits(labKey: LabKey, unitIds: readonly string[]): void {
   dynamicUnits[labKey] = unitIds;
   void hydrate().then(() => {
-    if (isLabComplete(labKey) && !sent.has(labKey)) void fireComplete(labKey);
+    if (isLabComplete(labKey) && !isLabCreditSent(labKey)) void fireComplete(labKey);
   });
 }
 
@@ -285,7 +301,7 @@ function isServerLabKey(labKey: string): boolean {
 export function isLabComplete(labKey: string): boolean {
   const req = unitsFor(labKey);
   if (!req || req.length === 0) return false;
-  const c = cleared[labKey];
+  const c = rec().units[labKey];
   return !!c && req.every((u) => c.has(u));
 }
 
@@ -293,21 +309,21 @@ export function isLabComplete(labKey: string): boolean {
 export function labProgress(labKey: string): { cleared: number; total: number } {
   const req = unitsFor(labKey);
   const total = req?.length ?? 0;
-  const c = cleared[labKey];
+  const c = rec().units[labKey];
   const done = req && c ? req.filter((u) => c.has(u)).length : 0;
   return { cleared: done, total };
 }
 
 /** Last server-reported audio_fundamentals_complete (for "credit earned" UI). */
 export function audioFundamentalsComplete(): boolean {
-  return afComplete;
+  return rec().af;
 }
 
 /** Stable "is this lab done" for display — server-confirmed (sent) OR locally
  *  complete. `sent` persists across launches, so a lab whose credit already
  *  landed still reads done even before its screen re-registers its units. */
 export function isLabDone(labKey: string): boolean {
-  return sent.has(labKey) || isLabComplete(labKey);
+  return isLabCreditSent(labKey) || isLabComplete(labKey);
 }
 
 /** Reactive per-lab done flag (catalog checkmarks). Accepts any lab key. */
@@ -344,7 +360,7 @@ export function keepIfSameSet(prev: ReadonlySet<string>, next: ReadonlySet<strin
  *  Digital and Meter reviews independently flagged "11 rows, zero memory of
  *  which you've seen"). Returns a fresh Set per change so React re-renders. */
 export function useLabClearedUnits(labKey: string): ReadonlySet<string> {
-  const read = () => new Set(cleared[labKey] ?? []);
+  const read = () => new Set(rec().units[labKey] ?? []);
   const [v, setV] = useState<ReadonlySet<string>>(read);
   useEffect(() => {
     // Same units ⇒ the SAME Set, so React skips the render (perf hunt
@@ -394,9 +410,9 @@ export function useLabKeysDone(keys: readonly string[]): ReadonlySet<string> {
 
 /** Reactive "Audio Fundamentals credit earned" flag (Dashboard banner). */
 export function useAudioFundamentalsComplete(): boolean {
-  const [v, setV] = useState(afComplete);
+  const [v, setV] = useState(audioFundamentalsComplete);
   useEffect(() => {
-    const l = () => setV(afComplete);
+    const l = () => setV(audioFundamentalsComplete());
     listeners.add(l);
     void hydrate().then(l);
     return () => {
@@ -415,7 +431,7 @@ export function useAudioFundamentalsComplete(): boolean {
  *  for the next account's own. */
 const inFlight = new Map<string, Promise<void>>();
 function fireComplete(labKey: string): Promise<void> {
-  if (sent.has(labKey)) return Promise.resolve();
+  if (isLabCreditSent(labKey)) return Promise.resolve();
   const id = `${completionGen}:${labKey}`;
   const running = inFlight.get(id);
   if (running) return running;
@@ -427,7 +443,7 @@ function fireComplete(labKey: string): Promise<void> {
 }
 
 async function fireCompleteOnce(labKey: string): Promise<void> {
-  if (sent.has(labKey)) return;
+  if (isLabCreditSent(labKey)) return;
   // NOT WHILE A NEW IDENTITY'S WIPE IS PENDING (guest wave, 2026-10-04; owner
   // "not if they sign out or close app first"). Between a sign-in and its
   // device wipe, the units in memory are the device's previous occupant's —
@@ -461,11 +477,14 @@ async function fireCompleteOnce(labKey: string): Promise<void> {
       console.warn('[lab-complete] rpc rejected', labKey, error.message);
       return;
     }
-    sent.add(labKey);
     const af = (data as { audio_fundamentals_complete?: boolean } | null)?.audio_fundamentals_complete;
-    if (typeof af === 'boolean') afComplete = af;
-    persist();
-    emit();
+    // The store writes it and shows it at once; a write the device refuses is
+    // told to the learner by the store's shared notice.
+    void store.mutate((v) => {
+      const sent = new Set(v.sent);
+      sent.add(labKey);
+      return { ...v, sent, af: typeof af === 'boolean' ? af : v.af };
+    });
     // gs3081 topic may now be complete server-side → nudge the Dashboard to refetch.
     emitStudyProgress();
   } catch {
@@ -477,9 +496,9 @@ async function fireCompleteOnce(labKey: string): Promise<void> {
  *  the af_* labs AND every training key recorded on this device (owner
  *  2026-10-13 — not only LAB_UNITS). */
 async function retryUnsent(): Promise<void> {
-  const keys = [...Object.keys(LAB_UNITS), ...Object.keys(cleared).filter(isTrainingKey)];
+  const keys = [...Object.keys(LAB_UNITS), ...Object.keys(rec().units).filter(isTrainingKey)];
   for (const labKey of keys) {
-    if (isLabComplete(labKey) && !sent.has(labKey)) await fireComplete(labKey);
+    if (isLabComplete(labKey) && !isLabCreditSent(labKey)) await fireComplete(labKey);
   }
 }
 
@@ -496,8 +515,8 @@ export function retryUnsentLabCredit(): Promise<void> {
  * certificate credit is gone — the dialog must not call the progress safe.
  */
 export function unsentLabCreditCount(): number {
-  const keys = [...Object.keys(LAB_UNITS), ...Object.keys(cleared).filter(isTrainingKey)];
-  return keys.filter((k) => isServerLabKey(k) && isLabComplete(k) && !sent.has(k)).length;
+  const keys = [...Object.keys(LAB_UNITS), ...Object.keys(rec().units).filter(isTrainingKey)];
+  return keys.filter((k) => isServerLabKey(k) && isLabComplete(k) && !isLabCreditSent(k)).length;
 }
 
 // A completion held back while an identity's wipe was pending (fireComplete)
@@ -561,12 +580,13 @@ function recordUnit(labKey: string, unitId: string, gen: number = completionGen,
   if (gen !== completionGen) return Promise.resolve();
   return hydrate().then(() => {
     if (gen !== completionGen) return;
-    const set = cleared[labKey] ?? new Set<string>();
-    if (set.has(unitId)) return; // already recorded — no-op
-    set.add(unitId);
-    cleared[labKey] = set;
-    persist();
-    emit();
+    if (rec().units[labKey]?.has(unitId)) return; // already recorded — no-op
+    // Written by the store and shown at once (while a failed read keeps it
+    // queued, until the next successful read applies it to the stored copy).
+    void store.mutate((v) => {
+      if (v.units[labKey]?.has(unitId)) return v;
+      return { ...v, units: { ...v.units, [labKey]: new Set([...(v.units[labKey] ?? []), unitId]) } };
+    });
     if (isLabComplete(labKey)) {
       void fireComplete(labKey);
       // Store-review eligibility (launch readiness, 2026-09-06): a completed
@@ -613,7 +633,7 @@ export function labCompletionGeneration(): number {
 /** Whether a unit is banked for a lab id (read after `hydrateLabCompletion`) —
  *  the backfill reads passed understanding checks this way. */
 export function hasLabUnit(labKey: string, unitId: string): boolean {
-  return !!cleared[labKey]?.has(unitId);
+  return !!rec().units[labKey]?.has(unitId);
 }
 
 /** Load the stored units (resolves on a failed read too — see
@@ -624,7 +644,7 @@ export function hydrateLabCompletion(): Promise<void> {
 
 /** Whether mark_lab_complete has succeeded for this key on this device. */
 export function isLabCreditSent(labKey: string): boolean {
-  return sent.has(labKey);
+  return rec().sent.has(labKey);
 }
 
 // Every completion source reports through trainingSignal, which loads this
@@ -694,18 +714,18 @@ async function pullServerLabCredit(): Promise<void> {
     // The account changed while the read was out: those rows are the departing account's.
     if (gen !== completionGen || error || !Array.isArray(data)) return;
     answered = true;
-    let added = false;
+    const keys: string[] = [];
     for (const row of data as { labs?: { key?: unknown } | { key?: unknown }[] | null }[]) {
       const lab = Array.isArray(row.labs) ? row.labs[0] : row.labs;
       const key = lab?.key;
-      if (typeof key === 'string' && isServerLabKey(key) && !sent.has(key)) {
-        sent.add(key);
-        added = true;
-      }
+      if (typeof key === 'string' && isServerLabKey(key) && !isLabCreditSent(key)) keys.push(key);
     }
-    if (added) {
-      persist();
-      emit();
+    if (keys.length) {
+      void store.mutate((v) => {
+        const sent = new Set(v.sent);
+        for (const key of keys) sent.add(key);
+        return { ...v, sent };
+      });
     }
   } catch {
     // network error: read again on the next launch / sign-in / Retry
@@ -765,25 +785,36 @@ export function markLabReviewed(labKey: LabKey): void {
 }
 
 /** Reset in-memory caches on account switch (called by resetAllLocalStores();
- *  the persisted `ape:labProgress` key is removed by clearLocalAccountData). */
+ *  the persisted `ape:labProgress` key is removed by clearLocalAccountData).
+ *  The store's reset (the wipe registry reaches it too) drops the record and
+ *  its queued units, fences every read and write still out — a read that was
+ *  out lands nowhere; the next read is of the swept key — and runs
+ *  onAccountWipe. */
 export function resetLocal(): void {
+  store.reset();
+}
+
+/** The store's onReset: this module's own per-account state. */
+function onAccountWipe(): void {
   completionGen++;
-  // A read that was out lands nowhere; the next caller reads the swept key.
-  hydrating = null;
-  unsaved = false;
-  lastReadFailed = false;
   serverRead = 'unread';
   pullingGen = null;
-  cleared = {};
-  sent = new Set<string>();
-  afComplete = false;
-  emit();
+  // ⛔ THE NEXT ACCOUNT STARTS EMPTY EVEN IF THE SWEEP FAILED (labsShell
+  // check, 2026-12-02). The store reads the key again after a reset; the
+  // sweep removed it — but the sweep is best-effort, and when its removal
+  // failed that read loaded the DEPARTING account's units and `sent`, and
+  // retryUnsent then sent their finished labs as the new account's credit.
+  // Queued first after the reset, this empty record is applied to whatever
+  // that read finds, before any unit the new account (or a guest carry)
+  // records. Nothing legitimate is stored for the next person before the
+  // reset (clearLocalAccountData's second sweep).
+  void store.set(emptyRecord());
 }
 
 /** True while the stored lab units could NOT BE READ (owner 2026-10-03, "do
  *  2"): what the hubs show is this session's units on an empty copy. */
 export function isLabCompletionUnreadable(): boolean {
-  return !hydrated && lastReadFailed;
+  return store.isUnreadable();
 }
 
 /** Reactive form of isLabCompletionUnreadable for the lab hubs. Mounting it

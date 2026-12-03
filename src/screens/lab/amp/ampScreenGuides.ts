@@ -451,7 +451,7 @@ export const AMP_STEP_GUIDES: Record<AmpModuleId, AmpStepGuide[]> = {
         seeing: [
           'INPUT (signal) and OUTPUT (to load) against red dashed working rails. Faint outer lines show the idle rails once they sag; current limiting adds a gold dashed ceiling.',
           'Readouts: STATE (CLEAN, V-CLIP, I-LIMIT or PROTECT), RAILS, OUTPUT (volts rms), CURRENT (amps rms) and POWER (watts).',
-          'The numbers are a teaching example: ±40 V rails, a 9 A current limit and 13 A protection.',
+          'The numbers are a teaching example: ±40 V rails, a current limit of 12.7 A peak (9 A rms on a clean sine), 13 A protection.',
         ],
         control: [
           'LEVEL fader sets the drive. RAIL fader sets the nominal rails, ±12 V to ±40 V.',
@@ -462,7 +462,7 @@ export const AMP_STEP_GUIDES: Record<AmpModuleId, AmpStepGuide[]> = {
         changes: [
           'Too much drive into 8 Ω and the peaks flatten at the rails: voltage clipping.',
           'Current draw sags a linear supply’s rails, so clipping starts below the nominal figure. A switch-mode supply holds up better.',
-          'Into 2 Ω the output stage hits its 9 A limit before the rails, so the peaks flatten below them. Past 13 A of demand, protection mutes the output.',
+          'Into 2 Ω the output stage hits its current limit before the rails, so the peaks flatten below them. Past 13 A of demand, protection mutes the output.',
         ],
         teaches: [
           'Every amplifier runs out of voltage or current somewhere, and each limit leaves a different shape on the waveform.',
@@ -471,7 +471,7 @@ export const AMP_STEP_GUIDES: Record<AmpModuleId, AmpStepGuide[]> = {
         ],
         tryThis: [
           'At 8 Ω, raise LEVEL: STATE turns V-CLIP at 75%, with RAILS sagged to ±37 V.',
-          'Switch LOAD to 2 Ω: I-LIMIT from 51%, with CURRENT held at 9.0 A, then PROTECT from 74%.',
+          'Switch LOAD to 2 Ω: I-LIMIT from 51% at 9.0 A. Push on: the flattened wave reads up to 10.5 A, then PROTECT from 74%.',
           'Back at 8 Ω, pick Switch-mode supply: clipping now starts at 79%, because its rails sag less.',
         ],
       },
@@ -491,7 +491,7 @@ export const AMP_STEP_GUIDES: Record<AmpModuleId, AmpStepGuide[]> = {
         seeing: [
           'The chain: SOURCE → MIXER / DSP → AMP INPUT → AMP OUTPUT (rails) → SPEAKER. Meters under SOURCE, MIXER / DSP and AMP OUTPUT read % of clip.',
           'Each meter is green when healthy, gold when starved (too low) and red at CLIPPING.',
-          'Readouts: VERDICT (HEALTHY, STARVED or the first stage to clip) and the SOURCE, MIXER and AMP IN settings.',
+          'Readouts: VERDICT (HEALTHY, STARVED, TOO LOW, NO SIGNAL or the first stage to clip) and the SOURCE, MIXER and AMP IN settings.',
         ],
         control: [
           'SOURCE, MIXER and AMP IN faders (0–100%) set each stage’s level.',

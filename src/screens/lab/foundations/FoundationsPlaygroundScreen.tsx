@@ -596,11 +596,14 @@ export function FoundationsPlaygroundScreen() {
             onToggle: () => {
               if (playing) stop();
               else {
-                setEverPlayed(true);
                 // The LEVEL lane here is a real output-level control (dBFS), so
                 // PLAY carries the hearing reminder — owner 2026-09-13, EVERY
-                // press. See features/audio/levelHearingWarning.ts.
-                playWithHearingWarning(() => void start());
+                // press. See features/audio/levelHearingWarning.ts. "Played"
+                // only on OK: a Cancel plays nothing (rulings 2026-12-02).
+                playWithHearingWarning(() => {
+                  setEverPlayed(true);
+                  void start();
+                });
               }
             },
           } satisfies DockParam,

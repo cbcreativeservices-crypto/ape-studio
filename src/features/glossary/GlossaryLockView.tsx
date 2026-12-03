@@ -63,9 +63,19 @@ function formatCountdownLong(ms: number): string {
   return unit(m, 'minute');
 }
 
+/**
+ * The "all N" on the lock card (owner ruling 2026-12-02): the limit the server
+ * reported when the lock went up, when it is a real whole number; otherwise the
+ * app's own constant (the same number the server is set to today).
+ */
+export function lockCardLimit(limit: number | null | undefined): number {
+  return typeof limit === 'number' && Number.isInteger(limit) && limit > 0 ? limit : GLOSSARY_WEEKLY_LIMIT;
+}
+
 export function GlossaryLockView({
   visible,
   resetAt,
+  limit,
   onExit,
   onMembership,
   onExpired,
@@ -73,6 +83,8 @@ export function GlossaryLockView({
   visible: boolean;
   /** Epoch ms the weekly allowance resets (windowStart + 7 days), or null. */
   resetAt: number | null;
+  /** The weekly limit the meter reported, or null when not known. */
+  limit?: number | null;
   onExit: () => void;
   onMembership: () => void;
   /** Fired once when the countdown reaches zero, so the caller can re-check
@@ -148,7 +160,7 @@ export function GlossaryLockView({
             You’ve used this week’s free definitions
           </Text>
           <Text style={styles.body}>
-            You’ve used all {GLOSSARY_WEEKLY_LIMIT} of your free glossary definitions this week. Academy
+            You’ve used all {lockCardLimit(limit)} of your free glossary definitions this week. Academy
             membership removes the cap — every term, every definition, always.
           </Text>
 

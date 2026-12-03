@@ -239,7 +239,9 @@ describe('3. each guide quotes its screen’s real names', () => {
     const end = code('src/screens/lab/kit/LabEndScreen.tsx');
     for (const n of ['PRACTICE AGAIN FROM THE START', 'DONE · BACK TO LABS', 'REVIEW ▾', 'YOUR PROGRESS']) assert.ok(end.includes(n) && textOf(G.AMP_END_GUIDE as unknown as Guide).includes(n), n);
     assert.match(code('src/features/amp/ampEnd.ts'), /label: 'Final assessment'/);
-    assert.match(HOME, /onJump=\{\(id\) => \{ if \(id !== AMP_CHECK_UNIT\) open\(id === 'final' \? 'apply' : \(id as AmpModuleId\)\); \}\}/);
+    // owner ruling 2026-12-02 (labsSound): the final row opens Module 8 AT the final step
+    assert.match(HOME, /onJump=\{\(id\) => \{ if \(id !== AMP_CHECK_UNIT\) openEndRow\(id\); \}\}/);
+    assert.match(HOME, /if \(id === 'final'\) requestAmpFinalStep\(\);\s*open\(id === 'final' \? 'apply' : \(id as AmpModuleId\)\);/);
   });
   it('the summary label and diagnosis line claim knowledge, never mastery (owner rule 2026-10-31)', () => {
     assert.doesNotMatch(modSrc('apply'), /CONCEPTS MASTERED|you can read an amplifier/);
@@ -428,7 +430,9 @@ describe('4. the numbers in the guide are the numbers the screen prints', () => 
     assert.equal(Math.round(0.3 * 40), 12);
     const t = guideOf('supply', 'rails').tryThis.join(' ');
     assert.match(t, /V-CLIP at 75%, with RAILS sagged to ±37 V/);
-    assert.match(t, /I-LIMIT from 51%, with CURRENT held at 9\.0 A, then PROTECT from 74%/);
+    // owner ruling 2026-12-02 (labsSound): clipped readouts are measured from the wave, so CURRENT climbs past 9 A
+    assert.match(t, /I-LIMIT from 51% at 9\.0 A\. Push on: the flattened wave reads up to 10\.5 A, then PROTECT from 74%/);
+    assert.equal(M.simulateRailLimits(0.73, 1, 2, 'linear').irms.toFixed(1), '10.5');
     assert.match(t, /clipping now starts at 79%/);
   });
   it('Module 7: 80/64/51% of clip HEALTHY; SOURCE 63% → CLIP:SRC; AMP IN 98% → CLIP:OUT; load builder and power numbers', () => {

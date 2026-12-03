@@ -58,7 +58,8 @@ function GainChain({ levels, firstClip, starved, width, height }: { levels: Reco
         const x = x0 + i * (bw + gap);
         const lvl = s.key === 'source' || s.key === 'mixer' ? levels[s.key] : s.key === 'out' ? levels.amp : null;
         const clip = s.key === clipKey;
-        const starve = s.key === starved;
+        // A starved AMP stage is its OUTPUT (where its meter sits), like clipKey.
+        const starve = s.key === (starved === 'amp' ? 'out' : starved);
         const stroke = clip ? AMP_COLORS.fault : starve ? colors.gold : s.key === 'spk' ? AMP_COLORS.output : colors.steelBorder;
         return (
           <G key={s.key}>
@@ -150,13 +151,18 @@ export function Mod7RealWorld() {
     <Text style={[styles.verdict, { color: gs.firstClip ? colors.red : gs.starved ? colors.gold : colors.green }]}>
       {gs.firstClip
         ? `FIRST STAGE CLIPPING: ${gs.firstClip === 'amp' ? 'AMP OUTPUT (RAILS)' : gs.firstClip.toUpperCase()}`
-        : gs.starved
-          ? `${gs.starved.toUpperCase()} RUNNING STARVED — NOISE FLOOR RISES`
-          : 'HEALTHY GAIN STRUCTURE'}
+        : gs.silent
+          ? 'NO SIGNAL — A STAGE IS AT 0%'
+          : gs.starved === 'amp'
+            ? 'AMP OUTPUT VERY LOW — LITTLE REACHES THE SPEAKERS'
+            : gs.starved
+              ? `${gs.starved.toUpperCase()} RUNNING STARVED — NOISE FLOOR RISES`
+              : 'HEALTHY GAIN STRUCTURE'}
     </Text>
   );
   const pct = (v: number) => `${Math.round(v * 100)}%`;
-  const verdictShort = gs.firstClip ? `CLIP:${gs.firstClip === 'source' ? 'SRC' : gs.firstClip === 'mixer' ? 'MIX' : 'OUT'}` : gs.starved ? 'STARVED' : 'HEALTHY';
+  // No HEALTHY at 0 % or with a starved stage (owner ruling 2026-12-02, labsSound).
+  const verdictShort = gs.firstClip ? `CLIP:${gs.firstClip === 'source' ? 'SRC' : gs.firstClip === 'mixer' ? 'MIX' : 'OUT'}` : gs.silent ? 'NO SIGNAL' : gs.starved === 'amp' ? 'TOO LOW' : gs.starved ? 'STARVED' : 'HEALTHY';
 
   return (
     <AmpModuleSteps
@@ -211,9 +217,13 @@ export function Mod7RealWorld() {
                       ? 'The mixer clips before the amplifier sees anything. The amplifier’s CLIP light stays dark while the sound is harsh — the classic upstream-clipping trap.'
                       : gs.firstClip === 'amp'
                         ? 'Upstream is clean; the amplifier is being asked to swing past its rails. Reduce the amplifier input setting or the level feeding it.'
-                        : gs.starved
-                          ? 'A stage is sending almost nothing, so the next stage must add gain — and adds noise with it. Bring every stage to a healthy nominal level.'
-                          : 'Each stage sits comfortably below its ceiling with headroom for peaks.'}
+                        : gs.silent
+                          ? 'Nothing reaches the speakers: a stage is turned all the way down. Bring it up to a healthy level.'
+                          : gs.starved === 'amp'
+                            ? 'The amplifier output is so low that the speakers get almost nothing and most of the amplifier goes unused. To be heard, a stage gets pushed toward clipping. Bring AMP IN up, or the level feeding it.'
+                            : gs.starved
+                              ? 'A stage is sending almost nothing, so the next stage must add gain — and adds noise with it. Bring every stage to a healthy nominal level.'
+                              : 'Each stage sits comfortably below its ceiling with headroom for peaks.'}
                 </Body>
               </Card>
               <MisconceptionCard m={misc('gain-sets-watts')} />

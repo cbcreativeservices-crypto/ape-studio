@@ -51,7 +51,7 @@ import { frameIsLive, useDspEngine, useToolAutoStart } from '../../features/tool
 import { saveMeasurement } from '../../features/tools/measure/measurementStore';
 import { useSaveLatch } from '../../features/tools/measure/saveLatch';
 import { evaluateQuality } from '../../features/tools/measure/quality';
-import { WARNING_INFO } from '../../features/tools/measure/types';
+import { WARNING_INFO, type WarningFlag } from '../../features/tools/measure/types';
 import { BACK_GLYPH_MAX_SCALE, colors, fonts } from '../../theme/tokens';
 import { useFullScreenGate, useSaveGate } from './ToolLockUi';
 import { FsChooser, FsKey, ToolFullScreenView, fsTextScale, useToolFullScreen, type FsChoiceSection } from './ToolFullScreen';
@@ -329,6 +329,19 @@ export function SpectrogramScreen({ navigation }: Props) {
   const [speed, setSpeed] = useState<1 | 2 | 3>(1);
   const [frozen, setFrozen] = useState(false);
   const frozenRef = useRef(false);
+  /**
+   * ⛔ A FROZEN SNAPSHOT CARRIES THE FROZEN PICTURE'S FLAGS (rulings round
+   * 2026-12-02, tools R5). Capture keeps running under FREEZE, so SAVE used to
+   * read the flags from the LIVE frame at the moment of the tap: a clip, a
+   * dropout or a stall that happened AFTER the freeze — audio that is not in
+   * the saved grid — was stamped onto it, and the quality chip disagreed with
+   * the picture. FREEZE now copies the flags shown at that instant (the
+   * `liveFlags` the screen was displaying), and SAVE while frozen stores those.
+   * The clip / dropout flags are sticky for the capture, so this copy already
+   * covers every column in the frozen window.
+   */
+  const liveFlagsRef = useRef<WarningFlag[]>([]);
+  const frozenFlagsRef = useRef<WarningFlag[] | null>(null);
   const [chartW, setChartW] = useState(0);
   const colIdRef = useRef(0);
   const rowBinsRef = useRef<{ key: string; map: Int32Array } | null>(null);
@@ -430,6 +443,9 @@ export function SpectrogramScreen({ navigation }: Props) {
     const wasFrozen = frozenRef.current;
     frozenRef.current = !wasFrozen;
     setFrozen(frozenRef.current);
+    // The frozen picture keeps the quality flags it was captured under
+    // (rulings 2026-12-02, tools R5); RESUME forgets them with the picture.
+    frozenFlagsRef.current = wasFrozen ? null : [...liveFlagsRef.current];
     /**
      * ⛔ RESUME STARTS A NEW TIMELINE, because the old one would be a lie.
      *
@@ -474,7 +490,10 @@ export function SpectrogramScreen({ navigation }: Props) {
       return;
     }
     if (state !== 'running' || history.length === 0) return;
-    const flags = meterFlags(frames.meter);
+    const flags =
+      frozenRef.current && frozenFlagsRef.current
+        ? [...frozenFlagsRef.current]
+        : meterFlags(frames.meter);
     const meta = ApeDsp.getSpectrumMeta();
     const routeName = ApeDsp.getInfo()?.routeName;
     // One record per tap (bug hunt 2026-09-29): a double-tap SAVE wrote two.
@@ -543,6 +562,7 @@ export function SpectrogramScreen({ navigation }: Props) {
         : null;
 
   const liveFlags = state === 'running' ? meterFlags(frames.meter) : [];
+  liveFlagsRef.current = liveFlags;
   // A METER MUST NOT KEEP READING AFTER THE MIC IS RELEASED. `stop()` releases
   // the mic and halts polling but never clears `frames`, so the last live frame
   // stayed on screen indefinitely — a full trace and a real-looking level, with

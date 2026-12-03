@@ -111,7 +111,10 @@ const SWEEP_END_PRESETS_HZ = [2000, 5000, 10000, 20000];
 const SWEEP_DURATIONS_SEC = [5, 10, 30];
 const CLICK_BPM_PRESETS = [60, 90, 120, 150];
 
-/** Required warnings (spec Tool 6) — fixed amber list, always visible. */
+/** Required warnings (spec Tool 6) — fixed amber list, always visible.
+ *  The Learn page quotes these WORD FOR WORD under "WARNINGS YOU WILL SEE"
+ *  (src/features/tools/learn/signalgen.ts) — change both together (pinned in
+ *  test/toddler3_tools_20261202). */
 const WARNINGS = [
   'Very low frequencies can damage loudspeakers, especially at high level.',
   'Loud tones at any frequency can damage hearing, and high tones can also harm tweeters. Keep levels low and exposure short.',
@@ -787,7 +790,14 @@ export function SignalGenScreen({ navigation }: Props) {
         // One warning, one start: taps while a start is pending are ignored
         // (bug hunt 2026-09-29 — a double START queued two warnings).
         startPendingRef.current = true;
-        playWithHearingWarning(() => void onStart());
+        // Cancel / BACK / outside no longer start the tone (shared ruling
+        // 2026-12-02), so they must free the latch or START stays dead.
+        playWithHearingWarning(
+          () => void onStart(),
+          () => {
+            startPendingRef.current = false;
+          },
+        );
       }
     },
     helpKey: 'status',

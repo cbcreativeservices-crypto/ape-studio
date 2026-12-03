@@ -111,9 +111,14 @@ export function LinkRow({ children }: { children: ReactNode }) {
 }
 
 /** Header ★ save toggle (44 pt). */
-export function SaveStar({ saved, onPress, name }: { saved: boolean; onPress: () => void; name: string }) {
+/** `guest`: a KNOWN guest's stars are erased when the app closes (D57), so
+ *  the star is never called "saved" (rulings 2026-12-02). */
+export function SaveStar({ saved, onPress, name, guest = false }: { saved: boolean; onPress: () => void; name: string; guest?: boolean }) {
+  const label = guest
+    ? (saved ? `Remove the star from ${name}` : `Star ${name}. Kept until you close the app.`)
+    : (saved ? `Remove ${name} from saved families` : `Save ${name}`);
   return (
-    <Pressable onPress={onPress} style={styles.star} hitSlop={6} accessibilityRole="button" accessibilityState={{ selected: saved }} aria-pressed={saved} accessibilityLabel={saved ? `Remove ${name} from saved families` : `Save ${name}`}>
+    <Pressable onPress={onPress} style={styles.star} hitSlop={6} accessibilityRole="button" accessibilityState={{ selected: saved }} aria-pressed={saved} accessibilityLabel={label}>
       <Text style={[styles.starText, saved && { color: colors.amber }]}>{saved ? '★' : '☆'}</Text>
     </Pressable>
   );

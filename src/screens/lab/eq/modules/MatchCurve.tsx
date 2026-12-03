@@ -10,7 +10,7 @@
  * FREQ/GAIN/Q are dock faders (FREQ pre-bound: WHERE, then HOW MUCH, then HOW
  * WIDE); SCORE and NEW are keys. The MATCH score reads on the bezel — hidden
  * until you ask (the owner's check-yourself toggle, now a tap-to-reveal
- * readout window); BAND on the bezel switches bands on two-band targets.
+ * readout window); the BAND dock key switches bands on two-band targets.
  */
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
@@ -181,7 +181,8 @@ export function MatchCurveModule(p: EqModuleComponentProps) {
       tint: showScore ? (live >= 90 ? colors.green : undefined) : '#7a7f8a',
     },
     { k: 'BANDS', v: String(target.length) },
-    ...(bands.length > 1 ? [{ k: 'BAND', v: `${Math.min(selIdx, bands.length - 1) + 1}/${bands.length}` }] : []),
+    // the band the faders edit, named by its frequency too: the graph marks only that one (owner ruling 2026-12-02)
+    ...(bands.length > 1 ? [{ k: 'BAND', v: `${Math.min(selIdx, bands.length - 1) + 1}/${bands.length} · ${fmtHz(sel.f)}` }] : []),
   ];
 
   return (

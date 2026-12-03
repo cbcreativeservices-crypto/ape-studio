@@ -94,7 +94,8 @@ describe('H12-2 Career Finder hub: an unreadable record is not a fresh start (K2
   const branch = src.slice(at, src.indexOf('</View>', at));
 
   it('START does not promise "Progress is saved as you go" while the store cannot save', () => {
-    assert.match(branch, /hint=\{saving \? `Begins the \$\{QUESTION_COUNT\} questions\. Progress is saved as you go\.` : /);
+    // Rulings check 2026-12-02: a KNOWN guest's answers are kept until the app closes (D57), never "saved".
+    assert.match(branch, /hint=\{saving \? \(guest \? `Begins the \$\{QUESTION_COUNT\} questions\. Your answers are kept until you close the app\.` : `Begins the \$\{QUESTION_COUNT\} questions\. Progress is saved as you go\.`\) : /);
   });
 
   it('the note says the saved answers could not be read, instead of the trust line', () => {

@@ -407,7 +407,9 @@ function StepBtn({ label, a11y, onPress, disabled, danger }: { label: string; a1
       aria-disabled={!!disabled}
       accessibilityLabel={a11y}
     >
-      <Text style={[styles.stepBtnText, danger && styles.stepBtnTextDanger]}>{label}</Text>
+      {/* ▲ ▼ ✕ in a fixed 34-pt key: capped like the back glyph (rulings fix
+          2026-12-02, toddler H7) so the largest text size cannot clip them. */}
+      <Text style={[styles.stepBtnText, danger && styles.stepBtnTextDanger]} maxFontSizeMultiplier={BACK_GLYPH_MAX_SCALE}>{label}</Text>
     </Pressable>
   );
 }

@@ -6,7 +6,7 @@
  *     non-USD store price.
  *  2. The delete-account confirm says a store subscription is NOT cancelled by
  *     deleting, and where to cancel it.
- *  3. CREATE ACCOUNT carries a Terms of Use / Privacy Policy agreement line
+ *  3. CREATE ACCOUNT carries a Terms of Service / Privacy Policy agreement line
  *     with real, accessible links (Apple 1.2).
  */
 import { test } from 'node:test';
@@ -83,7 +83,7 @@ test('create account carries the Terms / Privacy agreement with accessible links
   const src = readFileSync('src/screens/auth/AuthScreen.tsx', 'utf8');
   assert.match(src, /By creating an account you agree to the /);
   assert.match(src, /proaudiotrainingacademy\.com\/\$\{path\}/);
-  assert.match(src, /accessibilityRole="link"\s*accessibilityLabel="Terms of Use"/);
+  assert.match(src, /accessibilityRole="link"\s*accessibilityLabel="Terms of Service"/);
   assert.match(src, /accessibilityRole="link"\s*accessibilityLabel="Privacy Policy"/);
   // Main (create/login) branch only — after the recovery branch's ternary.
   assert.ok(src.indexOf('By creating an account') > src.indexOf('<StudioButton label="Cancel"'));

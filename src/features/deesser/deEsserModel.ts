@@ -182,6 +182,16 @@ export function overStage(meanGrDb: number): OverStage {
   return OVER_STAGES.find((s) => meanGrDb <= s.maxGrDb) ?? OVER_STAGES[OVER_STAGES.length - 1];
 }
 
+/** The stage's NAME on a page with a Range control (owner ruling 2026-12-02,
+ *  labsSound [LEAD]): with the range closed the S's still cross the threshold
+ *  — it is the range that lets nothing be turned down, so "Not working yet"
+ *  (the threshold story) would teach the wrong cause. */
+export function overStageName(meanGrDb: number, rangeDb: number): string {
+  const st = overStage(meanGrDb);
+  if (st.id !== 'off' || rangeDb > st.maxGrDb) return st.name;
+  return rangeDb <= 0 ? 'Range at 0 dB: nothing can be turned down' : 'Range almost closed: hardly anything can be turned down';
+}
+
 /** How far the over-de-essing page's single control lowers the threshold at
  *  100 %. Chosen so the slider walks the WHOLE progression in order with the
  *  stages spread along its travel (a 40 dB span put "dull" across the top

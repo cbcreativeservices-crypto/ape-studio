@@ -33,6 +33,14 @@ export function storeNotResponding(os: string): string {
   return `${name} isn’t responding right now. Please try again in a moment.`;
 }
 
+/** "Redeem an offer code" when no account is signed in (owner rulings
+ *  2026-12-02, account): the store's sheet would take the code, but the
+ *  redeemed purchase has no account to go to and failed with no reason. */
+export const OFFER_CODE_SIGN_IN = {
+  title: 'Sign in first',
+  body: 'Sign in to redeem a code. A code is added to your account, so it needs an account to go to.',
+} as const;
+
 /** Restore found a purchase the store says is over (server #6 reason). Owner
  *  OK 2026-10-26: names the phone's own store, and no "above" — the
  *  'checking' Paywall face shows no plans; a refund points at the store,

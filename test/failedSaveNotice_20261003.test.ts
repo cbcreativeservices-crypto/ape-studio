@@ -239,7 +239,6 @@ const DIRECT_WRITERS = new Set([
   'features/intro/onboardingFlow.ts',
   'features/lab/amplitudeOrientation.ts',
   'features/lab/calcUsage.ts',
-  'features/lab/labCompletion.ts',
   'features/lab/labVisits.ts',
   'features/lab/pagedProgress.ts',
   'features/notifications/localSchedule.ts',

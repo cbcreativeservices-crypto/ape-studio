@@ -27,6 +27,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { ApeDsp, AUDIO_UNAVAILABLE_MESSAGE, GEN_MODES } from '../../../../../modules/ape-dsp';
+import { GEN_STEREO_OFF } from '../../fxStereoNeutral';
 import { GlassButton } from '../../../../components/GlassButton';
 import { useAudioOutputGate } from '../../../../features/audio/AudioOutputGate';
 import { noteAudioActivity } from '../../../../features/audio/audioOutputStore';
@@ -475,6 +476,7 @@ function useAliasTone(engineReady: boolean, focused: boolean) {
         const ok = await requestAudioOutput();
         if (!ok || gen !== genRef.current) return;
         setError('');
+        ApeDsp.genSet(GEN_STEREO_OFF); // D41: a plain mono voice, whatever an earlier lab left (owner ruling 2026-12-02)
         ApeDsp.genSet({
           mode: GEN_MODES.sine,
           frequency: freqHz,
@@ -649,7 +651,7 @@ export function SamplingModule(p: DigitalModuleProps) {
   const tone = useAliasTone(engineReady, p.focused);
   const { playing, play, stop, retarget } = tone;
 
-  // Retune LIVE while sounding: hold PLAY PREDICTED ALIAS and sweep the input
+  // Retune LIVE while sounding: with PLAY PREDICTED ALIAS on, sweep the input
   // through Nyquist — the pitch folds back down (phase-continuous genSet).
   // Outside ~40 Hz–16 kHz the tone goes quiet but stays armed (retarget).
   useEffect(() => {
@@ -892,8 +894,8 @@ export function SamplingModule(p: DigitalModuleProps) {
         <PanelCard>
           <Text style={dstyles.eyebrow}>ALIAS AUDIO — HEAR THE FOLD</Text>
           <Text style={dstyles.body}>
-            Open ALIAS in the dock: play the input tone, then the alias the math predicts for it. Hold PLAY PREDICTED ALIAS
-            and slide the FREQ fader up through Nyquist — the pitch folds back down while the
+            Open ALIAS in the dock: play the input tone, then the alias the math predicts for it. Tap PLAY PREDICTED ALIAS
+            (it keeps sounding until you tap STOP) and slide the FREQ fader up through Nyquist — the pitch folds back down while the
             input keeps rising.
           </Text>
           {!engineReady ? (

@@ -23,7 +23,7 @@ import { boothKey, stopKey } from '../dock';
 import { PatchTray, PowerTray, type PowerEvent } from '../trays';
 import { getBooth, setBooth, updateBooth } from '../booth/boothStore';
 import { useScreenSetup } from '../booth/setup';
-import { AUDIO_PLUGS, POWERED, POWER_PLUGS, PLUGS, SPEAKERS, connect, deviceLive, plugCorrect, speakerCabled, type Booth, type PlugId, type SpeakerId } from '../model/djModel';
+import { AUDIO_PLUGS, POWERED, POWER_PLUGS, PLUGS, SPEAKERS, connect, deviceLive, plugCorrect, powerThump, speakerCabled, type Booth, type PlugId, type SpeakerId } from '../model/djModel';
 import type { BoothRender } from '../engine/djRender';
 import type { BoothMotion } from '../art/motion';
 import { soundCell, useBoothKit } from './shared';
@@ -161,7 +161,7 @@ function PageBuild({ ctx }: { ctx: PageCtx }) {
   // start the goal chips empty as a fresh practice run"): a redo used to
   // keep the built system, so its three wiring chips ticked again on
   // arrival instead of being re-earned. The screen's done mark is kept.
-  useScreenSetup((b) => ({ ...unbuilt(b), perspective: 'CROWD' }), false);
+  const { ready } = useScreenSetup((b) => ({ ...unbuilt(b), perspective: 'CROWD' }), false);
   const [lastPower, setLastPower] = useState<PowerEvent | null>(null);
   // the power story since the last time everything was off
   const seq = useRef<{ thumpOn: boolean; wasAllOn: boolean; thumpOff: boolean; offOk: boolean }>({ thumpOn: false, wasAllOn: false, thumpOff: false, offOk: false });
@@ -170,6 +170,8 @@ function PageBuild({ ctx }: { ctx: PageCtx }) {
   const [heard, setHeard] = useState(false);
   const [check, setCheck] = useState(false);
   const [faultFixed, setFaultFixed] = useState(false);
+  /** What START THE FAULT wired or played for the learner (never a goal). */
+  const staged = useRef({ players: false, phones: false, heard: false });
   // the speakers that just THUMPED (or heard a hot-patch): flashed red on the map for a moment
   const [flash, setFlash] = useState<Flash | null>(null);
   useEffect(() => {
@@ -202,43 +204,76 @@ function PageBuild({ ctx }: { ctx: PageCtx }) {
     setLastPower(e);
     const b = getBooth();
     if (e.thump) setFlash({ keys: SPEAKERS.filter((sp) => deviceLive(b, sp) && speakerCabled(b, sp)), word: 'THUMP' });
-    const allOn = POWERED.every((d) => deviceLive(b, d));
-    const allOff = POWERED.every((d) => !b.power[d]);
-    const s = seq.current;
-    if (!s.wasAllOn) {
-      if (e.on && e.thump) s.thumpOn = true;
-      if (allOn) {
-        s.wasAllOn = true;
-        if (!s.thumpOn) {
-          setOnOk(true);
-          setMiss(null);
-        } else setMiss('on');
-      }
-    } else {
-      if (!e.on && e.thump) s.thumpOff = true;
-      if (allOff) {
-        if (!s.thumpOff) {
-          setOffOk(true);
-          setMiss(null);
-        } else setMiss('off');
-        seq.current = { thumpOn: false, wasAllOn: false, thumpOff: false, offOk: false };
-      }
-    }
+    // the power ORDER is judged from the booth itself (below), whatever path
+    // switched the device
   };
+  // POWER-ORDER CREDIT FROM ANY POWER PATH (owner ruling 2026-12-02,
+  // labsSound [LEAD]): a device goes live or dead by its POWER switch or by
+  // its cord going into (or out of) the strip in PATCH. Each real change is
+  // judged the same way: a player or the mixer switching while a speaker is
+  // live and cabled thumps it (powerThump).
+  const liveSig = POWERED.map((d) => (deviceLive(booth, d) ? '1' : '0')).join('');
+  const livePrev = useRef<string | null>(null);
+  /** The booth changed by the page itself (START THE FAULT, UNWIRE): the
+   *  next signature is a new baseline, never a learner's power move. */
+  const rebasePower = () => {
+    livePrev.current = POWERED.map((d) => (deviceLive(getBooth(), d) ? '1' : '0')).join('');
+  };
+  useEffect(() => {
+    const prev = livePrev.current;
+    livePrev.current = liveSig;
+    if (!ready || prev == null || prev === liveSig) return;
+    const b = getBooth();
+    POWERED.forEach((d, i) => {
+      if (prev[i] === liveSig[i]) return;
+      const on = liveSig[i] === '1';
+      const thump = powerThump(b, d);
+      if (thump) setFlash({ keys: SPEAKERS.filter((sp) => deviceLive(b, sp) && speakerCabled(b, sp)), word: 'THUMP' });
+      const s = seq.current;
+      if (!s.wasAllOn) {
+        if (on && thump) s.thumpOn = true;
+        if (POWERED.every((x) => deviceLive(b, x))) {
+          s.wasAllOn = true;
+          if (!s.thumpOn) {
+            setOnOk(true);
+            setMiss(null);
+          } else setMiss('on');
+        }
+      } else {
+        if (!on && thump) s.thumpOff = true;
+        if (POWERED.every((x) => !deviceLive(b, x))) {
+          if (!s.thumpOff) {
+            setOffOk(true);
+            setMiss(null);
+          } else setMiss('off');
+          seq.current = { thumpOn: false, wasAllOn: false, thumpOff: false, offOk: false };
+        }
+      }
+    });
+  }, [liveSig, ready]);
   const onHot = (spk: readonly SpeakerId[]) => setFlash({ keys: spk, word: 'HOT-PATCH' });
   const audioOk = AUDIO_PLUGS.filter((p) => plugCorrect(booth, p)).length;
   const powerOk = POWERED.filter((d) => deviceLive(booth, d)).length;
   const last = audio.last;
   const crowdLive = !!last && last.rmsDb.crowd > -80;
-  if (crowdLive && !heard) setHeard(true);
+  // GOALS NEVER TICK FROM START THE FAULT (owner ruling 2026-12-02): what the
+  // fault wired and played is not the learner's work. Each staged part stops
+  // counting as staged once the learner changes it (or, for the crowd feed,
+  // once the fault is fixed or the room goes quiet).
+  const playersIn = (['A.rcaL', 'A.rcaR', 'B.rcaL', 'B.rcaR'] as const).every((p) => plugCorrect(booth, p));
+  const phonesIn = plugCorrect(booth, 'phones');
+  if (staged.current.players && !playersIn) staged.current.players = false;
+  if (staged.current.phones && !phonesIn) staged.current.phones = false;
+  if (staged.current.heard && (faultFixed || !crowdLive)) staged.current.heard = false;
+  if (crowdLive && !heard && !staged.current.heard) setHeard(true);
   // each PA side on its own: the fault is "half the PA" (learning p04 #3)
   // the same per-feed test the map's speaker lights use (dressGeometry)
   const paL = speakerLit(booth, last, 'paL');
   const paR = speakerLit(booth, last, 'paR');
   const hits = [
-    (['A.rcaL', 'A.rcaR', 'B.rcaL', 'B.rcaR'] as const).every((p) => plugCorrect(booth, p)),
+    playersIn && !staged.current.players,
     (['mst.xlrL', 'mst.xlrR', 'bth.trsL', 'bth.trsR'] as const).every((p) => plugCorrect(booth, p)),
-    plugCorrect(booth, 'phones'),
+    phonesIn && !staged.current.phones,
     onOk,
     heard,
     offOk,
@@ -294,6 +329,7 @@ function PageBuild({ ctx }: { ctx: PageCtx }) {
             onPress: () => {
               tr.stopAll();
               setBooth(unbuilt(getBooth()));
+              rebasePower();
               setJustPatched(null);
               seq.current = { thumpOn: false, wasAllOn: false, thumpOff: false, offOk: false };
               setLastPower(null);
@@ -358,6 +394,11 @@ function PageBuild({ ctx }: { ctx: PageCtx }) {
               x = { ...x, power, perspective: 'CROWD', ch: { ...x.ch, 1: { ...x.ch[1], fader: 0.8, xf: 'THRU' } } };
               return { ...x, decks: { ...x.decks, A: { ...x.decks.A, playing: true, at: t } } };
             });
+            // the fault switched everything on: a baseline, not the learner's
+            // power order (their power-OFF from here is judged as usual)
+            rebasePower();
+            seq.current = { thumpOn: false, wasAllOn: true, thumpOff: false, offOk: false };
+            staged.current = { players: true, phones: true, heard: true };
           }}
           fixed={SPEAKERS.every((s) => booth.plugs[s === 'paL' ? 'mst.xlrL' : s === 'paR' ? 'mst.xlrR' : s === 'boothL' ? 'bth.trsL' : 'bth.trsR'] === `${s}.in`)}
           hints={['Turn the MASTER down (or the PA off) first — you are about to move cables on a live system. Then: which speaker is silent? Follow its cable back to the mixer.', 'One MASTER cable is plugged into a booth monitor instead of the PA.', 'Move MASTER L to the PA L input, and connect BOOTH L to the booth monitor.']}

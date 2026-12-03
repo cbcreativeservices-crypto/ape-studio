@@ -59,6 +59,7 @@ import { StudyGlyph } from '../../components/nav/NavIcon';
 import { credentialCopyLazy as credentialCopy } from '../../data/credentialCopyLazy';
 import { REQUIRES_LABEL } from '../../data/careerRequirement';
 import { credentialArtUrl, credentialEyebrow } from './CredentialThumb';
+import { useBundlesReadState } from '../../features/enrollment/enrolledBundlesStore';
 
 export type CredentialDetail = {
   kind: 'certificate' | 'program';
@@ -170,8 +171,19 @@ export function CredentialDetailModal({
   const budget = Math.min(Math.round(height * 0.88), scrimH > 0 ? scrimH - SCRIM_PAD * 2 : Infinity);
   const scrollMax = Math.max(120, budget - footerH - CARD_BORDER * 2);
 
-  const enrolled = !!credential && !!isEnrolled?.(credential);
-  const enrollLabel = enrolled
+  // An UNREAD bundle list is not "not enrolled" (D51; rulings 2026-12-02,
+  // toddler CP2-1): while the stored credentials are loading or unreadable,
+  // isEnrolled reads the empty stand-in, so an enrolled certificate showed
+  // "ENROLL IN THIS CERTIFICATE ›" and hid STUDY NOW. Until the read is back
+  // the button says so and does nothing — the twin of TopicDetailModal's box.
+  const bundlesRead = useBundlesReadState();
+  const enrollKnown = bundlesRead === 'read';
+  const enrolled = enrollKnown && !!credential && !!isEnrolled?.(credential);
+  const enrollLabel = !enrollKnown
+    ? bundlesRead === 'loading'
+      ? 'CHECKING YOUR ENROLLMENTS…'
+      : 'COULDN’T CHECK YOUR ENROLLMENTS'
+    : enrolled
     ? 'ENROLLED ✓'
     : credential?.kind === 'certificate'
       ? enrollLocked
@@ -342,17 +354,24 @@ export function CredentialDetailModal({
                     // enrol and then immediately unenrol — the learner saw
                     // ENROLL again and the credential was gone (bug pass
                     // 2026-09-30). A repeat within ENROLL_REPEAT_MS is ignored.
+                    if (!enrollKnown) return; // not known yet: nothing to toggle
                     const now = Date.now();
                     if (now - lastEnrollAt.current < ENROLL_REPEAT_MS) return;
                     lastEnrollAt.current = now;
                     onEnroll(credential);
                   }}
+                  disabled={!enrollKnown}
                   accessibilityRole="button"
-                  accessibilityState={{ checked: enrolled }}
-                  accessibilityLabel={enrolled ? `Enrolled in ${credential.name}` : enrollLocked ? `Enroll in ${credential.name}, members only` : `Enroll in ${credential.name}`}
+                  accessibilityState={{ checked: enrolled, disabled: !enrollKnown }}
+                  accessibilityLabel={!enrollKnown ? enrollLabel : enrolled ? `Enrolled in ${credential.name}` : enrollLocked ? `Enroll in ${credential.name}, members only` : `Enroll in ${credential.name}`}
                 >
-                  <Text style={styles.enrollBtnText}>{enrollLabel}</Text>
+                  <Text style={[styles.enrollBtnText, !enrollKnown && styles.enrollBtnTextUnknown]}>{enrollLabel}</Text>
                 </Pressable>
+                {bundlesRead === 'unreadable' ? (
+                  <Text style={styles.enrollUnknownNote}>
+                    Your enrollments couldn’t be read on this device just now. Nothing has been removed.
+                  </Text>
+                ) : null}
 
                 {/* ── ONCE ENROLLED, WHERE DO I GO? ────────────────────────────
                     Owner 2026-09-19, watching an enrol on the Pixel: the button
@@ -517,6 +536,8 @@ const styles = StyleSheet.create({
   },
   enrollBtnDone: { backgroundColor: 'rgba(55,224,95,.22)', borderColor: colors.green },
   enrollBtnText: { fontFamily: fonts.oswaldSemiBold, fontSize: 13, letterSpacing: 1, color: colors.green },
+  enrollBtnTextUnknown: { color: colors.textSub },
+  enrollUnknownNote: { marginTop: 6, fontFamily: fonts.barlowRegular, fontSize: 13, lineHeight: 18, color: colors.textSub, textAlign: 'center' },
   progressBtn: {
     marginTop: 8,
     borderWidth: 1.5,

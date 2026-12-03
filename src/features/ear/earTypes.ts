@@ -73,7 +73,15 @@ export type EarTrial = {
    *  delay times, severities…). The shell then turns a miss into targeted
    *  feedback — "2 steps too low" — using these direction words for a pick
    *  below / above the truth. Omit for categorical decks. */
-  ordered?: { low: string; high: string };
+  ordered?: {
+    low: string;
+    high: string;
+    /** When the chips are not evenly spaced in a real unit (Pitch's interval
+     *  deck skips intervals below level 4), the size of each answer in that
+     *  unit, so a miss says the true gap — "5 semitones too narrow", never
+     *  "2 steps" counted in chips (owner ruling 2026-12-02, labsSound). */
+    unit?: { word: string; at: readonly number[] };
+  };
   /** Feedback truth line, e.g. "+6 dB peak at 250 Hz (wide, Q 1.4)". */
   reveal: string;
   seeIt: SeeIt;

@@ -49,6 +49,7 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 import { ApeDsp, AUDIO_UNAVAILABLE_MESSAGE, GEN_MODES, type GenParams } from '../../../modules/ape-dsp';
+import { GEN_STEREO_OFF } from './fxStereoNeutral';
 import { useAudioOutputGate } from '../../features/audio/AudioOutputGate';
 import { noteAudioActivity } from '../../features/audio/audioOutputStore';
 import { startFenced } from '../../features/audio/startFenced';
@@ -187,6 +188,7 @@ export function OscillatorLabScreen() {
     const ok = await requestAudioOutput();
     if (!ok || gen !== genRef.current) return;
     setGenError('');
+    ApeDsp.genSet(GEN_STEREO_OFF); // D41: a plain mono voice, whatever an earlier lab left (owner ruling 2026-12-02)
     ApeDsp.genSet(paramsFor(wave, f0));
     try {
       // The fence (startFenced): a mute, a stop, or a stop-all that lands

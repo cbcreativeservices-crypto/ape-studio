@@ -233,5 +233,6 @@ test('EnrollmentScreen never prints 0% for a topic whose progress was not read',
   assert.doesNotMatch(s, /\{labPct\}%/, 'the lab row printed an unread % as 0%');
   assert.doesNotMatch(s, /\{pct\}%<\/Text>/, 'a topic row printed an unread % as 0%');
   assert.doesNotMatch(s, /CONTINUE LEARNING · \{resume\.pct\}%/, 'the resume banner printed an unread % as 0%');
-  assert.match(s, /if \(all\.some\(\(r\) => !prog\.has\(r\.gs\)\)\) return `— of \$\{all\.length\} complete`;/);
+  // No total since 2026-12-02 (owner: progress never shows N of total).
+  assert.match(s, /if \(all\.some\(\(r\) => !prog\.has\(r\.gs\)\)\) return '— complete';/);
 });

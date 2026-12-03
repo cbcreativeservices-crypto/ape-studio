@@ -92,6 +92,11 @@ const STATUS_LABEL: Record<ContactThread['status'], string> = {
 
 type ThreadAction = 'accept' | 'decline' | 'withdraw';
 
+/** The questions DECLINE and WITHDRAW ask first (owner rulings 2026-12-02,
+ *  wording as drafted in toddler HOLD H1). */
+export const DECLINE_CONFIRM = { title: 'Decline this request?', body: 'They are not told why.' } as const;
+export const WITHDRAW_CONFIRM = { title: 'Withdraw your request?', body: '' } as const;
+
 /** "OPEN CONVERSATION (5)", plus "· 2 NEW" when the server says two of them
  *  are unread (owner 2026-10-04). Nothing is added when unread is unknown. */
 export function conversationLabel(t: ContactThread, unread: number): string {
@@ -601,13 +606,26 @@ export function RequestsView({
   const [acting, runAct] = useSending();
   const act = useCallback(
     (t: ContactThread, action: ThreadAction) => {
-      runAct(() =>
-        respondToRequest(t.id, action).then(async (r) => {
-          if (!r.ok) return setErr(r.error);
-          setErr(null);
-          await load();
-        }),
-      );
+      const send = () =>
+        runAct(() =>
+          respondToRequest(t.id, action).then(async (r) => {
+            if (!r.ok) return setErr(r.error);
+            setErr(null);
+            await load();
+          }),
+        );
+      // DECLINE / WITHDRAW ASK FIRST (toddler HOLD H1, owner rulings
+      // 2026-12-02). Both are final — a declined or withdrawn request cannot
+      // be reopened, only sent again — and DECLINE sits right beside ACCEPT,
+      // so one stray tap closed it. ACCEPT stays one tap. BLOCK and Unpublish
+      // already confirm the same way.
+      if (action === 'decline') {
+        confirmThen(DECLINE_CONFIRM.title, DECLINE_CONFIRM.body, 'Decline', send, { destructive: true });
+      } else if (action === 'withdraw') {
+        confirmThen(WITHDRAW_CONFIRM.title, WITHDRAW_CONFIRM.body, 'Withdraw', send, { destructive: true });
+      } else {
+        send();
+      }
     },
     [load, runAct],
   );

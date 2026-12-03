@@ -357,7 +357,10 @@ describe('rail limits (Module 6)', () => {
     const lim = simulateRailLimits(0.6, 1, 2, 'linear');
     assert.equal(lim.state, 'current-limit');
     assert.ok(lim.iLimitNorm < lim.clipAtNorm, 'ceiling below the rail');
-    assert.ok(Math.abs(lim.irms - RAIL_I_LIMIT) < 1e-6);
+    // owner ruling 2026-12-02 (labsSound): the PEAK current is held at the limit (9 A rms on a clean
+    // sine = 12.7 A peak); the readout is MEASURED from the flattened wave, so its rms is above 9 A.
+    assert.ok(Math.abs((Math.max(...lim.out) * 40) / 2 - RAIL_I_LIMIT * Math.SQRT2) < 1e-4);
+    assert.ok(lim.irms > RAIL_I_LIMIT);
     // Regression: overcurrent protection was unreachable — the current limit
     // capped delivered current at 9 A so demand could never reach 13 A.
     const prot = simulateRailLimits(1, 1, 2, 'linear');

@@ -27,6 +27,10 @@
  *   · A failed or unfinished read is never "nothing required": loading,
  *     unreadable, or any certificate / program without its slug (HOLD 4) is
  *     'unknown'.
+ *   · The same holds for the DONE record (owner ruling 2026-12-02, toddler
+ *     HOLD H3): while the device's lab record could not be read, or the
+ *     server's lab record has not come back, a lab finished earlier (on this
+ *     phone, or on another) would wrongly read REQUIRED — see withDoneRecord.
  */
 import { LAB_CATEGORIES, type LabCategory, type LabLeaf } from '../../screens/lab/labCatalog';
 import { leafPathId } from '../../screens/lab/learningPath';
@@ -170,4 +174,35 @@ export function requiredLabMarks(input: {
   // tile whose open requirements are all lessons reads REQUIRED LESSONS.
   const lessons = new Set<string>([...lesson].filter((id) => !whole.has(id)));
   return { kind: 'set', required, lessons };
+}
+
+/** How far the learner's DONE record can be trusted right now: whether the
+ *  device's stored lab record could not be read (labCompletion
+ *  isLabCompletionUnreadable), and how the read of the server's lab record
+ *  went (labCompletion labServerCreditRead: 'none' = a known guest, no server
+ *  record; 'pending' = not answered yet; 'read'; 'failed'). */
+export type DoneRecordState = {
+  deviceUnreadable: boolean;
+  serverRead: 'none' | 'pending' | 'read' | 'failed';
+};
+
+/**
+ * A FAILED READ IS NEVER SHOWN AS "NOT DONE" (owner ruling 2026-12-02, toddler
+ * HOLD H3: show the "couldn't check" line). A REQUIRED mark says a lab is not
+ * done; the done record can only GROW when the missing read lands (the device
+ * copy, or the server's credit from another phone or before a reinstall), so
+ * a lab already done here is certainly done, and only a tile that would be
+ * marked is in doubt. While any tile would be marked:
+ *   · the device record unreadable, or the server read failed → 'unknown'
+ *     ('unreadable'): no tile is marked and the menu shows its "Couldn't
+ *     check" line;
+ *   · the server read still out → 'unknown' ('loading'): no tile is marked
+ *     and nothing is said, like the enrollments still loading.
+ * A set with nothing marked, 'none' and 'unknown' pass through. Pure.
+ */
+export function withDoneRecord(marks: RequiredMarks, rec: DoneRecordState): RequiredMarks {
+  if (marks.kind !== 'set' || marks.required.size === 0) return marks;
+  if (rec.deviceUnreadable || rec.serverRead === 'failed') return { kind: 'unknown', reason: 'unreadable' };
+  if (rec.serverRead === 'pending') return { kind: 'unknown', reason: 'loading' };
+  return marks;
 }

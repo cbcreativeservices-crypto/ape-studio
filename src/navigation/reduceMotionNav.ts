@@ -1,12 +1,22 @@
 /**
- * useReduceMotionNav — system Reduce Motion preference for the navigators
- * (owner transition standard 2026-08-16): when ON, screen pushes are replaced
- * with a very short fade; the standard's fades stay (already gentle).
+ * useReduceMotionNav — Reduce Motion for the navigators (owner transition
+ * standard 2026-08-16): when ON, screen pushes are replaced with a very short
+ * fade; the standard's fades stay (already gentle).
+ *
+ * ON when the PHONE asks for reduced motion OR the app's own Settings ›
+ * Reduce animations switch is on (owner ruling 2026-12-02, toddler HOLD: the
+ * app switch used to leave screen-to-screen slides untouched). Reactive: the
+ * switch is flipped in a modal, and the navigators behind it are already
+ * mounted, so the hook subscribes rather than reading once.
  */
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 import { AccessibilityInfo, Platform } from 'react-native';
+import { a11y, subscribeA11y } from '../features/settings/a11y';
+
+const appReduceAnimations = () => a11y().reduceAnimations;
 
 export function useReduceMotionNav(): boolean {
+  const appSwitch = useSyncExternalStore(subscribeA11y, appReduceAnimations, appReduceAnimations);
   const [rm, setRm] = useState(false);
   useEffect(() => {
     let live = true;
@@ -27,7 +37,7 @@ export function useReduceMotionNav(): boolean {
       sub?.remove?.();
     };
   }, []);
-  return rm;
+  return rm || appSwitch;
 }
 
 /**

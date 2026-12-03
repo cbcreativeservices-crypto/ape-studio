@@ -14,7 +14,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { colors, fonts } from '../../../theme/tokens';
 import {
   CONNECTIONS, DEFAULTS, FREQ_HINTS, FREQ_MAX, FREQ_MIN, OVER_STAGES, OVER_THRESHOLD_SPAN_DB, PATH_MAIN, PATH_SIDECHAIN, PATH_SPLIT, PHRASE,
-  bandpassGain, detectorCurve, eqCut, meanSibilantDropDb, meanSibilantGr, overSettings, overStage, processFrame, processPhrase, sFrameSpectrum, splitBandGain, toDb, vowelBrightnessLossDb,
+  bandpassGain, detectorCurve, eqCut, meanSibilantDropDb, meanSibilantGr, overSettings, overStage, overStageName, processFrame, processPhrase, sFrameSpectrum, splitBandGain, toDb, vowelBrightnessLossDb,
   type Frame, type FreqHint, type Mode, type Settings,
 } from '../../../features/deesser/deEsserModel';
 import { navigationRef } from '../../../navigation/navigationRef';
@@ -403,7 +403,7 @@ function PageGr({ ctx }: { ctx: PageCtx }) {
       <ControlSlider level label="Threshold" value={s.thresholdDb} min={-40} max={0} step={1} format={(v) => `${v.toFixed(0)} dB`} onChange={(v) => { set({ thresholdDb: v }); touch(ctx); }} />
     </View>
   );
-  const peak = <Text style={styles.read}>peak gain reduction {max.toFixed(1)} dB · average gain reduction on S’s {mean.toFixed(1)} dB · stage: {overStage(mean).name}</Text>;
+  const peak = <Text style={styles.read}>peak gain reduction {max.toFixed(1)} dB · average gain reduction on S’s {mean.toFixed(1)} dB · stage: {overStageName(mean, s.rangeDb)}</Text>;
   return (
     <View style={{ gap: 12 }}>
       {/* NEW COPY: "the only honest meter" → "the one essential display". */}

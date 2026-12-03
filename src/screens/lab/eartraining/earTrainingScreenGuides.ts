@@ -42,7 +42,7 @@ export const EAR_HOME_GUIDE: ScreenGuide = {
     'Tap a module’s name to read its description and playback note, then tap OPEN to start the drill.',
     'Inside a drill, the ▶ chips play the clips and the answer chips take your answer. NEXT TRIAL › draws the next one, and ‹ brings you back here.',
     'Tap ⓘ inside any drill to have that screen explained.',
-    'In every drill, the header shows your “last 20” score and level; above the question, the trial number and your streak.',
+    'In every drill, the header shows your score over your last 20 answers (or your answers so far, under 20) and your level; above the question, the trial number and your streak.',
     'Tap FINISH · SEE WHAT’S LEFT › to see the modules that don’t count yet. Any row there opens its module.',
   ],
   changes: [
@@ -104,9 +104,9 @@ export const EAR_SCREEN_GUIDES: Record<EarModuleId, ScreenGuide> = {
     },
     seeing: [
       'LISTEN FOR, then a question: name the tone, which of A and B is higher, or which of A, B, C is a named tone.',
-      'Naming chips: nine octave centers, 63 Hz–16 kHz (level 1); 13 third-octaves (level 2); all 25 (3–4). Otherwise: A/B or Clip A/B/C chips.',
-      'Then: the verdict, the truth line (what played) and SEE IT, a SPECTRUM of the clip.',
-      'Header: “last 20” score and level; above the question, trial number and streak.',
+      'Naming chips: nine octave centers, 63 Hz–16 kHz (level 1); 13 third-octaves (level 2); all 25 (3–4). Otherwise: A/B or Clip A/B/C.',
+      'Then the verdict, the truth line (what played) and SEE IT, the clip’s SPECTRUM.',
+      'Header: score (last 20, or answers so far) and level; over the question, trial and streak.',
     ],
     control: [
       '▶ plays a clip and ■ stops it. At the top level each clip allows two plays while you answer, so make the first listen count.',
@@ -402,7 +402,7 @@ export const EAR_SCREEN_GUIDES: Record<EarModuleId, ScreenGuide> = {
   // ── 10 ────────────────────────────────────────────────────────────────────
   compression: {
     intro: {
-      learning: 'What compression does to a sound’s shape — flatter peaks, fuller gaps, pumping — and why it can seem better only because it’s louder.',
+      learning: 'What compression does to a sound’s shape — a held-down body, a longer ring-out, pumping — and why it can seem better only because it’s louder.',
       start: 'Play ▶ A and ▶ B and listen to the drum hits, not the volume. Answer, then compare the two lanes in SEE IT.',
     },
     seeing: [
@@ -417,18 +417,18 @@ export const EAR_SCREEN_GUIDES: Record<EarModuleId, ScreenGuide> = {
     ],
     changes: [
       'Every clip is loudness-matched, so the clue is the shape, never the volume.',
-      'Compression turns the loudest hits down: peaks flatten and the gaps between hits fill in.',
-      'Light is 2:1 above −18 dBFS, Moderate 4:1 above −24, Heavy 8:1 above −30. Pumping, 10:1 above −35 with a 400 ms release, swells back up between hits.',
+      'Compression turns the loud part of each hit down. Here the click gets through before it reacts, so it stands out while the body sits down and the ring-out comes up.',
+      'Light is 2:1 above −18 dBFS, Moderate 4:1 above −24, Heavy 8:1 above −30. Pumping, 10:1 above −35 with a 400 ms release, swells back up as each hit rings out.',
     ],
     teaches: [
-      'What compression does to a sound’s shape: snappy versus flatter hits, and pumping.',
+      'What compression does to a hit’s shape: body down, ring-out up, and pumping.',
       'Why a compressed track can seem better only because it is louder.',
       'Reading “2:1 above −18 dBFS”: once the level passes −18 dBFS (18 dB under full scale), 2 dB more in gives 1 dB more out. Release is how fast it lets go.',
       'Light compression is meant to be hard to hear. The Compression lab shows the controls behind each setting.',
     ],
     tryThis: [
-      'At level 1, read SEE IT after answering: the compressed lane’s hits are flatter and its gaps fuller.',
-      'At level 3, when Pumping comes up, listen between the hits: the level swells back up.',
+      'At level 1, read SEE IT after answering: the compressed lane shows a tall, thin spike on each hit, then a lower, longer body.',
+      'At level 3, when Pumping comes up, listen to the end of each hit: the level climbs back up as it rings out.',
     ],
   },
 
@@ -483,7 +483,7 @@ export const EAR_SCREEN_GUIDES: Record<EarModuleId, ScreenGuide> = {
     changes: [
       'Level 1: identical copies. Flipped, they cancel completely, so silence is the expected result, not a fault; that clip’s level isn’t matched.',
       'Level 2: copies 0.2 ms apart; level 3: 0.5 ms apart, one 3 dB quieter. Flipped, the lows cancel: thin, not silent.',
-      'Partial cancellation keeps normal polarity but is 1.2 ms late: notches from about 400 Hz up, lows intact.',
+      'Partial cancellation: in polarity, 1.2 ms late, notches from 400 Hz up, lows intact. A Normal sum’s first notch is higher: 2.4 kHz, then 1 kHz at level 3.',
     ],
     teaches: [
       'Polarity (a flip) versus phase (a time offset), and what each does to a sum.',

@@ -38,6 +38,7 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 import { ApeDsp, AUDIO_UNAVAILABLE_MESSAGE, GEN_MODES } from '../../../modules/ape-dsp';
+import { GEN_STEREO_OFF } from './fxStereoNeutral';
 import { useAudioOutputGate } from '../../features/audio/AudioOutputGate';
 import { noteAudioActivity } from '../../features/audio/audioOutputStore';
 import { startFenced } from '../../features/audio/startFenced';
@@ -179,6 +180,7 @@ export function NoiseLabScreen() {
     setGenError('');
     // Speaker guard: brown/pink pile energy into the sub-bass the built-in
     // speaker can't handle → attenuate by color slope (white/blue/violet safe).
+    ApeDsp.genSet(GEN_STEREO_OFF); // D41: a plain mono voice, whatever an earlier lab left (owner ruling 2026-12-02)
     ApeDsp.genSet({ mode: COLORS.find((c) => c.key === color)!.mode, levelDb: guardNoiseLevelForEngine(GEN_LEVEL_DB, color) });
     try {
       // The fence (startFenced): a mute, a stop, or a stop-all that lands

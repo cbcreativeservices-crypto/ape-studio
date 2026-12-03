@@ -1210,7 +1210,11 @@ export function ToolsHubScreen({ navigation }: Props) {
           {/* Member-gated block — held until `resolved` so a real member never
               sees the 🔒 locked rows flash before the first entitlement read
               lands (M6 first-paint guard; launch audit 2026-09-09). It pops in a
-              beat later with the correct lock state rather than mis-gating. */}
+              beat later with the correct lock state rather than mis-gating.
+              While it is held, D52's 'checking' face says so (rulings
+              2026-12-02, tools R6) — the block used to be simply missing,
+              with nothing saying why. */}
+          {gate === 'checking' ? <Text style={styles.lockedNote}>Checking your account…</Text> : null}
           {gate === 'unconfirmed' ? <Text style={styles.lockedNote}>{MEMBERSHIP_NOT_CONFIRMED}</Text> : null}
           {(gate === 'open' || gate === 'locked') && (
           <>

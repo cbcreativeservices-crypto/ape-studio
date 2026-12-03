@@ -9,7 +9,9 @@
  *             header ▶, LAB NOTES (two CHECK YOURSELF questions);
  *   learn   — the reading page (the guided lesson in full);
  *   check   — CHECK YOUR UNDERSTANDING (understandingChecks.ts OSCILLATOR).
- * No what's-left page exists in this lab (LabShell gets no `checkEnd`).
+ * The CHECK tab ends on FINISH · SEE WHAT'S LEFT › (LabShell's `checkEnd`,
+ * LabCheckEnd): the what's-left page. Its line is in check.control
+ * (owner ruling 2026-12-02, labsSound [LEAD]; the FM guide's sentence).
  *
  * Every name is the on-screen name in OscillatorLabScreen.tsx (bezel keys,
  * dock labels, wave labels, section heads). Every number in TRY THIS is what
@@ -119,6 +121,7 @@ export const OSCILLATOR_SCREEN_GUIDES: Record<OscillatorScreenId, ScreenGuide> =
     control: [
       'Tap an answer. Right: it turns green, its number turns to ✓ and CORRECT explains why. Wrong: NOT QUITE — TRY ANOTHER says what to look at again; a second wrong pick also shows the explanation.',
       'The tabs under the title go to LEARN or EXPLORE.',
+      'Below the questions, FINISH · SEE WHAT’S LEFT › opens Where you are: the check’s status and the way back to labs.',
     ],
     changes: [
       'Answers already right stay right if you switch to LEARN or EXPLORE and come back; leaving the lab before the last one starts the check over.',

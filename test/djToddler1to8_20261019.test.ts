@@ -74,8 +74,9 @@ describe('a page’s own goal flags wait for its setup', () => {
   it('p01, p03, p05 and p08 judge their render-time flags only when ready', () => {
     const p01 = page('p01Welcome.tsx');
     assert.match(p01, /const \{ ready \} = useScreenSetup/);
-    assert.match(p01, /if \(ready && booth\.decks\.A\.playing && !heardA\)/);
-    assert.match(p01, /if \(ready && booth\.perspective !== 'CROWD' && !switched\)/);
+    // owner ruling 2026-12-02 (labsSound): still judged only when ready, and never from START THE FAULT
+    assert.match(p01, /if \(ready && booth\.decks\.A\.playing && !staged\.current\.playA && !heardA\)/);
+    assert.match(p01, /if \(ready && booth\.perspective !== 'CROWD' && !staged\.current\.phones && !switched\)/);
     assert.match(p01, /if \(ready && heardA && /);
     assert.match(page('p03Connect.tsx'), /if \(ready && lOnly && !oneSide\)/);
     const p05 = page('p05Play.tsx');

@@ -232,7 +232,9 @@ export function CalcWorkflowsScreen() {
     <View key={w.id} style={styles.card}>
       <View style={styles.cardHead}>
         <Text style={styles.cardName}>{w.name}</Text>
-        {/* Reorder My Workflows (owner 2026-08-06) — accessible ▲▼, persisted. */}
+        {/* Reorder My Workflows (owner 2026-08-06) — accessible ▲▼, persisted.
+            Fixed 30-pt keys: the glyphs are capped like the back glyph
+            (rulings fix 2026-12-02, toddler H7). */}
         {!template && index != null && count != null ? (
           <View style={styles.orderBtns}>
             <Pressable
@@ -245,7 +247,7 @@ export function CalcWorkflowsScreen() {
               aria-disabled={index === 0}
               accessibilityLabel={`Move ${w.name} up`}
             >
-              <Text style={styles.orderBtnText}>▲</Text>
+              <Text style={styles.orderBtnText} maxFontSizeMultiplier={BACK_GLYPH_MAX_SCALE}>▲</Text>
             </Pressable>
             <Pressable
               style={[styles.orderBtn, index === count - 1 && styles.orderBtnDisabled]}
@@ -257,7 +259,7 @@ export function CalcWorkflowsScreen() {
               aria-disabled={index === count - 1}
               accessibilityLabel={`Move ${w.name} down`}
             >
-              <Text style={styles.orderBtnText}>▼</Text>
+              <Text style={styles.orderBtnText} maxFontSizeMultiplier={BACK_GLYPH_MAX_SCALE}>▼</Text>
             </Pressable>
           </View>
         ) : null}

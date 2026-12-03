@@ -59,6 +59,12 @@ registerHooks({
     if (STUBS[specifier] && /features\/lab\/(labVisits|labCompletion|sessionCarry)\.ts(\?.*)?$/.test(parent)) {
       return { url: STUBS[specifier], shortCircuit: true };
     }
+    // labCompletion is on the safe store since 2026-12-02 (rulings fix,
+    // labsShell R1): its device reads and writes go through localStore.ts,
+    // so the fake storage reaches that file too (only the storage stub).
+    if (specifier === '@react-native-async-storage/async-storage' && /features\/storage\/localStore\.ts(\?.*)?$/.test(parent)) {
+      return { url: STUBS[specifier], shortCircuit: true };
+    }
     if (specifier.startsWith('.') && !/\.[cm]?[jt]sx?$/.test(specifier)) {
       const candidate = new URL(specifier + '.ts', parent);
       if (existsSync(fileURLToPath(candidate))) return { url: candidate.href, shortCircuit: true };

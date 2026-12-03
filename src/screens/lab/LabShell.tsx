@@ -131,6 +131,7 @@ export function LabChip({
   onLongPress,
   photoHint,
   compact,
+  disabled,
 }: {
   label: string;
   selected: boolean;
@@ -142,20 +143,27 @@ export function LabChip({
    *  padding and one line — "+12" wrapped to "+1 / 2" in a 42 dp chip
    *  (follow-up 2026-10-15). Shrinks to fit, never under 9 pt. */
   compact?: boolean;
+  /** ADDITIVE (rulings fix 2026-12-02, like DockButton): a chip that cannot
+   *  act now. Drawn dimmed, a tap does nothing, and it is announced as
+   *  disabled; the label carries the reason ("· PLAY FIRST"). Unset = live,
+   *  exactly as before. */
+  disabled?: boolean;
 }) {
   // In a full-screen rack tray, a lesson/photo long-press leaves full screen
   // first — a sibling Modal over it is refused on iOS (hunt 13, 2026-10-04).
   const leaveFull = useRackLeaveFull();
   return (
     <Pressable
-      style={[styles.chip, compact && styles.chipCompact, selected && styles.chipSelected]}
+      style={[styles.chip, compact && styles.chipCompact, selected && styles.chipSelected, disabled && { opacity: 0.45 }]}
       onPress={onPress}
+      disabled={!!disabled}
       onLongPress={onLongPress && leaveFull ? () => leaveFull(onLongPress) : onLongPress}
       delayLongPress={350}
       // 44pt effective target (design pass 2026-08-31): the chip draws ~33pt.
       hitSlop={{ top: 6, bottom: 6 }}
       accessibilityRole="button"
-      accessibilityState={{ selected }}
+      accessibilityState={{ selected, disabled: !!disabled }}
+      aria-disabled={!!disabled}
       aria-pressed={selected}
       accessibilityLabel={
         photoHint

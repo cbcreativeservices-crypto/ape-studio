@@ -296,6 +296,18 @@ export function MatchingScreen({ navigation, route }: Props) {
     resetBrainOutput('matching');
   }, [pace.enabled, items]);
 
+  // RESET (owner 2026-12-02: every paced method has RESET) — the same fresh
+  // pace window as Fill in the Blank's: pairs made so far stop counting, the
+  // clock and the brain-output tally go back to 0. Study progress is kept.
+  const handlePaceReset = useCallback(() => {
+    answeredBaseRef.current = answeredRef.current;
+    startRef.current = Date.now();
+    elapsedRef.current = 0;
+    recordedRef.current = false;
+    setElapsed(0);
+    resetBrainOutput('matching');
+  }, []);
+
   // STOPWATCH: on pairing every item WITHIN the timed window, log the run once
   // (encouraging records). Trivially short runs are skipped, as in AUTO TRACK.
   useEffect(() => {
@@ -675,6 +687,7 @@ export function MatchingScreen({ navigation, route }: Props) {
             elapsed={elapsed}
             enabled={pace.enabled}
             onOpenSettings={() => setTimerOpen(true)}
+            onReset={handlePaceReset}
             running={running}
             onToggleRunning={() => setRunning('matching', !running)}
             onRemove={() => setEnabled(false)}
@@ -734,6 +747,7 @@ export function MatchingScreen({ navigation, route }: Props) {
               answered={Math.max(0, answered - answeredBaseRef.current)}
               total={items.length}
               elapsed={elapsed}
+              onReset={handlePaceReset}
               variant="fullscreen"
             />
           ) : null

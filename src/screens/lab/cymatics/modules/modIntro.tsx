@@ -17,6 +17,7 @@ import type { CymaticsModuleProps } from '../CymaticsModuleScreen';
 import { P, PlateDemo, ResponseStrip, excitableModes } from './shared';
 import { goToCymatics } from '../goToCymatics';
 import { ExpandableFigure } from '../../kit/ExpandableFigure';
+import { useDecorativeMotion } from '../../../../features/settings/decorativeMotion';
 import { useStageTextScale } from '../../rack/stageAspect';
 
 /** The honesty badge printed on a figure — grows with it in FULL SCREEN (D35). */
@@ -28,6 +29,9 @@ function FigBadge({ text }: { text: string }) {
 export function IntroModule({ width, focused }: CymaticsModuleProps) {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const viz = skiaAvailable ? requireVizPlate() : null;
+  // The illustrative strip and phase view move on their own: decorative, gated
+  // (owner ruling 2026-12-02). The sand demo answers the learner's AT/OFF chip: a lesson.
+  const decorative = useDecorativeMotion();
   const spec = DEFAULT_PLATE;
   const modes = useMemo(() => excitableModes(spec), [spec]);
   const Q = useMemo(() => effectiveQ(spec.material, spec.damping), [spec]);
@@ -52,7 +56,7 @@ export function IntroModule({ width, focused }: CymaticsModuleProps) {
           badge="Illustrative: air molecules in a longitudinal wave."
           render={(w, h) => (
             <View style={{ width: w, height: h, borderRadius: 10, overflow: 'hidden' }}>
-              <viz.PressureWaveStrip width={w} height={h} running={focused} />
+              <viz.PressureWaveStrip width={w} height={h} running={focused && decorative} />
               <FigBadge text="Illustrative: air molecules in a longitudinal wave." />
             </View>
           )}
@@ -111,7 +115,7 @@ export function IntroModule({ width, focused }: CymaticsModuleProps) {
         badge="Phase view: amber rises while violet falls."
         render={(w, h) => (
           <View style={{ width: w, height: h, borderRadius: 10, overflow: 'hidden' }}>
-            <PlateDemo width={w} height={h} spec={spec} hz={f1} view="phase" running={focused} />
+            <PlateDemo width={w} height={h} spec={spec} hz={f1} view="phase" running={focused && decorative} />
             <FigBadge text="Phase view: amber rises while violet falls." />
           </View>
         )}

@@ -218,6 +218,7 @@ function PlateStudio() {
         setSandSize(s.sandSize);
         setFriction(s.friction);
         setReopened(p.name);
+        setSavedMsg(null); // a reopened pattern starts un-saved here
       })
       // An unreadable list now REJECTS (getPattern): nothing to reopen — and
       // the learner is told so (tidy hunt 5, 2026-10-03); it used to open in
@@ -470,7 +471,9 @@ function PlateStudio() {
           </View>
           <Text style={styles.trayHead}>RUN</Text>
           <View style={styles.chips}>
-            <LabChip label={sweeping ? '■ Stop sweep' : '▶ Sweep the modes'} selected={sweeping} onPress={() => setSweeping((s) => !s)} />
+            {/* SWEEP needs a drive (owner ruling 2026-12-02): with none it used to flash and do
+                nothing; the label says why, the chip is disabled and the tap is refused. */}
+            <LabChip label={sweeping ? '■ Stop sweep' : driving ? '▶ Sweep the modes' : '▶ Sweep the modes · PLAY FIRST'} selected={sweeping} disabled={!sweeping && !driving} onPress={() => setSweeping((s) => (s ? false : driving))} />
             <LabChip label={slowMo ? 'Slow motion ON' : 'Slow motion'} selected={slowMo} onPress={() => setSlowMo((s) => !s)} />
             <LabChip label={silentDrive ? 'Silent drive ON' : 'Silent drive'} selected={silentDrive} onPress={() => setSilentDrive((s) => !s)} onLongPress={() => openLesson('silent')} />
           </View>
@@ -593,15 +596,26 @@ function PlateStudio() {
   // 2026-09-29) — each tap used to write its own gallery row.
   const [saving, setSaving] = useState(false);
   const savingRef = useRef(false);
+
+  // "SAVED TO THE GALLERY ✓" is true only for the numbers saved (owner ruling
+  // 2026-12-02, labsSound [LEAD]): a later edit clears it, and a write that
+  // lands after an edit shows no ✓.
+  const editKey = JSON.stringify([spec, freq, amplitude, view, multi, sandCount, sandSize, friction]);
+  const editKeyRef = useRef(editKey);
+  editKeyRef.current = editKey;
+  useEffect(() => {
+    setSavedMsg(null);
+  }, [editKey]);
   const savePattern = () => {
     if (savingRef.current) return;
     savingRef.current = true;
     setSaving(true);
     const state = { studio: 'plate' as const, spec, hz: freq, amplitude, view, multi, sandCount, sandSize, friction };
+    const keyAtSave = editKey;
     const p = newPattern(state, badge, defaultPatternName(state));
     void patternStore()
       .upsertPattern(p)
-      .then((ok) => setSavedMsg(ok ? { id: p.id, name: p.name } : 'failed'))
+      .then((ok) => setSavedMsg(!ok ? 'failed' : editKeyRef.current === keyAtSave ? { id: p.id, name: p.name } : null))
       .finally(() => {
         savingRef.current = false;
         setSaving(false);

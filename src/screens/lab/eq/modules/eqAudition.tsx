@@ -19,6 +19,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { ApeDsp, AUDIO_UNAVAILABLE_MESSAGE, EQ_BAND_TYPES, FX, FX_PARAM, GEN_MODES, type GenParams } from '../../../../../modules/ape-dsp';
+import { GEN_STEREO_OFF } from '../../fxStereoNeutral';
 import { useAudioOutputGate } from '../../../../features/audio/AudioOutputGate';
 import { noteAudioActivity } from '../../../../features/audio/audioOutputStore';
 import { startFenced } from '../../../../features/audio/startFenced';
@@ -110,6 +111,7 @@ export function EqAuditionBar({ bands }: { bands: EqBandSpec[] }) {
       setError('');
       const srcOf = (k: SourceKey) => SOURCES.find((s) => s.key === k)!;
       const src = srcOf(sourceRef.current); // the latest chip, not the tap-time one
+      ApeDsp.genSet(GEN_STEREO_OFF); // D41: a plain mono voice, whatever an earlier lab left (owner ruling 2026-12-02)
       ApeDsp.genSet({ levelDb: GEN_LEVEL_DB, ...src.gen });
       pushBands(bands);
       try {

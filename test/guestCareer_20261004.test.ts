@@ -205,7 +205,8 @@ describe('1. guest lab credit carries only within the session', () => {
   it('the wiring: fireComplete waits on the pending wipe, and retries on settle', () => {
     const s = read('src/features/lab/labCompletion.ts');
     // fireCompleteOnce: the body behind the 2026-10-13 one-call-in-flight guard.
-    assert.match(s, /async function fireCompleteOnce\(labKey: string\): Promise<void> \{\s*if \(sent\.has\(labKey\)\) return;[\s\S]{0,900}?if \(sessionWipePending\(\)\) return;\s*const gen = completionGen;/);
+    // (isLabCreditSent: the record is on createLocalStore since 2026-12-02.)
+    assert.match(s, /async function fireCompleteOnce\(labKey: string\): Promise<void> \{\s*if \(isLabCreditSent\(labKey\)\) return;[\s\S]{0,900}?if \(sessionWipePending\(\)\) return;\s*const gen = completionGen;/);
     assert.match(s, /^onSessionCarrySettled\(\(\) => \{\s*void retryUnsent\(\);\s*\}\);/m);
     const c = read('src/features/lab/sessionCarry.ts');
     assert.match(c, /syncPending = false;\s*for \(const l of \[\.\.\.settledListeners\]\)/);
@@ -434,7 +435,7 @@ describe('3. Career Finder data on createLocalStore', () => {
     assert.match(res, /'Your saved answers and results could not be read on this device, so there is nothing to show yet\. Go back and open the Career Finder again to retry\.'/);
     assert.match(res, /'No results yet — answer the questions first\.'/);
     // Hunt 13's ★ honesty is kept.
-    assert.match(res, /saved \? \(saving \? '★ SAVED' : '★ NOT SAVED'\) : '☆ SAVE'/);
+    assert.match(res, /saved \? \(saving \? \(guest \? '★ STARRED' : '★ SAVED'\) : '★ NOT SAVED'\) : guest \? '☆ STAR' : '☆ SAVE'/);
     // Comp A Career Finder text review 2026-11-14 (owner: "assign an agent in the background to work on this"): "device", not "phone" (Pattern 2).
     assert.match(read('src/screens/careerfinder/CareerFamilyScreen.tsx'), /STARRED — NOT SAVED ON THIS DEVICE/);
   });

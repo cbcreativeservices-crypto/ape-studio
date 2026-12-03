@@ -473,7 +473,7 @@ export function Rt60Screen({ navigation }: Props) {
     });
   };
 
-  /** Input-level bar geometry (armed/recording panel): the SAME zFastDb value
+  /** Input-level bar geometry (armed/recording panel): the SAME peakDb value
    *  printed in the line below it, mapped −60…0 dBFS → 0…100% — a visual of
    *  an existing readout, not a new measurement. */
   /**
@@ -696,8 +696,12 @@ export function Rt60Screen({ navigation }: Props) {
                     {/* ~−35 dBFS trigger mark (the value the copy states). */}
                     <View style={[styles.levelTrigger, { left: `${TRIGGER_PCT}%` }]} />
                   </View>
+                  {/* The line prints the SAME peak the bar draws and the
+                      trigger tests (rulings 2026-12-02, tools R4) — it used to
+                      print zFastDb (Fast RMS), a different, lower number under
+                      the same bar. */}
                   <Text style={styles.levelLine}>
-                    input level {meter.zFastDb.toFixed(1)} dBFS · uncalibrated approximate
+                    peak level {meter.peakDb.toFixed(1)} dBFS · uncalibrated approximate
                   </Text>
                 </>
               )}
@@ -784,7 +788,7 @@ const styles = StyleSheet.create({
   stageTitle: { fontFamily: fonts.oswaldSemiBold, fontSize: 14, letterSpacing: 1.6, color: colors.textPrimary },
   stageBody: { fontFamily: fonts.barlowRegular, fontSize: 13.5, lineHeight: 19.5, color: colors.textSecondary, ...readingText },
 
-  // Live input-level bar — a visual of the zFastDb readout printed below it.
+  // Live input-level bar — a visual of the peakDb readout printed below it.
   levelTrack: {
     height: 7,
     borderRadius: 3.5,

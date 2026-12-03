@@ -42,6 +42,7 @@ import { isActivityProject } from '../../../features/production/activities';
 import { productionProjectComplete } from '../../../features/production/complete';
 import { reportTrainingComplete } from '../../../features/lab/trainingSignal';
 import { trainingKeyFor } from '../../../features/lab/trainingLabKeys';
+import { useTier } from '../../../features/commercial/useTier';
 // Tablet (owner 2026-09-29): a page of rows/cards - capped at the card column
 // and centred instead of stretching rows 990 pt wide. No-op on a phone.
 import { cardColumn } from '../../../theme/readingColumn';
@@ -55,6 +56,9 @@ import { productionHomeGuide } from './productionScreenGuides';
 type Nav = NativeStackNavigationProp<RootStackParamList>;
 type R = RouteProp<RootStackParamList, 'ProductionLab'>;
 
+/** The preview's line (the Stage Plot library's house sentence). */
+export const PRODUCTION_PREVIEW_LINE = 'This is a preview. Your projects are kept only until you close the app. They are not saved.';
+
 /** Small numbers read better as words in a heading. */
 const NUMBER_WORD: Record<number, string> = { 4: 'FOUR', 5: 'FIVE', 6: 'SIX', 7: 'SEVEN', 8: 'EIGHT', 9: 'NINE' };
 
@@ -63,6 +67,9 @@ export function ProductionLabScreen() {
   const navigation = useNavigation<Nav>();
   const { lab } = useRoute<R>().params;
   const def = labDef(lab);
+  // A members-only preview keeps its projects for this app session only
+  // (owner ruling 2026-12-02, H1; projectStore switches store) and says so.
+  const preview = useTier() === 'preview';
   const [projects, setProjects] = useState<ProductionProject[] | null>(null);
   const [openId, setOpenId] = useState<string | null>(null);
   /** The saved projects could not be READ (full run 2, 2026-10-01): never
@@ -333,6 +340,7 @@ export function ProductionLabScreen() {
         showsVerticalScrollIndicator={false}
       >
         <Text style={styles.blurb}>{def.blurb}</Text>
+        {preview ? <Text style={styles.sectionIntro}>{PRODUCTION_PREVIEW_LINE}</Text> : null}
 
         {/* A re-read on focus that FAILED keeps the list on screen (hunt 6,
             2026-10-03) — and must say so: it is the copy from before the

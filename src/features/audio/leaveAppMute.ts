@@ -21,6 +21,15 @@
 export const MUTE_ON_LEAVE_DEFAULT = true;
 
 let muteOnLeave = MUTE_ON_LEAVE_DEFAULT;
+// Listeners so a screen showing words that depend on the setting (the Profile
+// AUDIO OUTPUT row hint) re-renders when Settings changes it (rulings 2026-12-02).
+const muteOnLeaveListeners = new Set<() => void>();
+export function subscribeMuteOnLeave(cb: () => void): () => void {
+  muteOnLeaveListeners.add(cb);
+  return () => {
+    muteOnLeaveListeners.delete(cb);
+  };
+}
 
 /** Read by the AppState handler — synchronous, never awaits storage. */
 /**
@@ -48,7 +57,16 @@ export function muteOnLeaveEnabled(): boolean {
 
 /** Fed by settings/store.ts (load / save / resetLocal). */
 export function setMuteOnLeave(on: boolean): void {
-  muteOnLeave = on !== false; // anything but an explicit false keeps the safe default
+  const next = on !== false; // anything but an explicit false keeps the safe default
+  if (next === muteOnLeave) return;
+  muteOnLeave = next;
+  for (const l of [...muteOnLeaveListeners]) {
+    try {
+      l();
+    } catch {
+      /* one listener never skips the rest */
+    }
+  }
 }
 
 export type LeaveAction = 'mute' | 'stopSound';
@@ -74,6 +92,27 @@ export function enableAudioBody(muteOnLeaveOn: boolean): string {
   return muteOnLeaveOn
     ? "Hold the button for 5 seconds to allow sound. It stays on while you're using the app, mutes itself after 20 minutes untouched, and mutes when you leave the app — so nothing is left playing behind you."
     : "Hold the button for 5 seconds to allow sound. It stays on while you're using the app and mutes itself after 20 minutes untouched. When you leave the app, any sound that is playing stops — so nothing is left playing behind you.";
+}
+
+/**
+ * The Profile AUDIO OUTPUT · ON hint — names only the auto-mutes that will
+ * really happen (rulings 2026-12-02: the old "auto-mutes … or on reopen" was
+ * not true when coming back from another app with "Mute audio when I leave the
+ * app" OFF, and "after 20 min idle" was not true with the idle timer bypassed).
+ * A restart always mutes: audio output is never saved between app runs.
+ */
+export function audioOnHint(opts: { muteOnLeaveOn: boolean; idleBypass: boolean; idleMin: number }): string {
+  const when: string[] = [];
+  if (!opts.idleBypass) when.push(`after ${opts.idleMin} min untouched`);
+  if (opts.muteOnLeaveOn) when.push('when you leave the app');
+  when.push('when the app restarts');
+  const list =
+    when.length === 1
+      ? when[0]
+      : when.length === 2
+        ? `${when[0]} or ${when[1]}`
+        : `${when.slice(0, -1).join(', ')}, or ${when[when.length - 1]}`;
+  return `Shake to mute · mutes itself ${list}`;
 }
 
 /** Settings row copy. */

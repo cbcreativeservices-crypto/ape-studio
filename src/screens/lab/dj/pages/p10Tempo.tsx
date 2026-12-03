@@ -100,7 +100,7 @@ function PhaseStrip({ b, booth }: { b: Box; booth: Booth }) {
 
 const LOOK = 'You are looking at two zoomed waveforms, deck A over deck B, with their beat grids and a phase strip; below them deck B whole, with deck A’s tempo fader and the mixer’s faders beside it.';
 
-function JogTray({ onStartB, startMsg }: { onStartB: () => void; startMsg: string | null }) {
+function JogTray({ onStartB, onCueB, startMsg }: { onStartB: () => void; onCueB: () => void; startMsg: string | null }) {
   const b = getBooth();
   const n = (ms: number) => updateBooth((x, t) => nudge(x, t, 'B', ms));
   // a quarter of a beat of deck B's track: the BIG PUSH for a big offset
@@ -123,7 +123,7 @@ function JogTray({ onStartB, startMsg }: { onStartB: () => void; startMsg: strin
       <Text style={styles.head}>START DECK B (or re-drop it on the one)</Text>
       <View style={styles.row}>
         <LabChip label={b.decks.B.playing ? '❚❚ PAUSE B' : '▶ PLAY B NOW'} selected={b.decks.B.playing} onPress={onStartB} />
-        <LabChip label="CUE B BACK TO BAR 1" selected={false} onPress={() => updateBooth((x) => cueAtBar(x, 'B', x.decks.B.track ?? 'glassHarbour', 1))} />
+        <LabChip label="CUE B BACK TO BAR 1" selected={false} onPress={onCueB} />
       </View>
       {startMsg ? <Text style={styles.note}>{startMsg}</Text> : null}
       <Text style={styles.head}>{`CH2 FADER → ${Math.round(b.ch[2].fader * 100)}% (deck B in the mix)`}</Text>
@@ -146,11 +146,14 @@ function useTick(clock: ReturnType<typeof useBoothKit>['motion']['clock']) {
   );
 }
 
+/** Deck B's track on this page (126 BPM against deck A's 122). */
+const B_FIRST_TRACK = 'glassHarbour' as const;
+
 function PageTempo({ ctx }: { ctx: PageCtx }) {
   const { booth, audio, tr, motion } = useBoothKit();
   useScreenSetup((b) => {
     let x = cueAtBar(b, 'A', 'nightFerry', 17);
-    x = cueAtBar(x, 'B', 'glassHarbour', 1);
+    x = cueAtBar(x, 'B', B_FIRST_TRACK, 1);
     return {
       ...x,
       // plain players, as the page teaches (owner 2026-11-25, fix-first 15):
@@ -201,6 +204,13 @@ function PageTempo({ ctx }: { ctx: PageCtx }) {
     }
     tr.toggle('B');
   };
+  // CUE B BACK TO BAR 1 reloads the page's own deck B track (owner ruling
+  // 2026-12-02, labsSound [LEAD]): after START THE FAULT both decks hold one
+  // track, and the tempo goal (two different tracks) could only be earned on
+  // the next visit. While the fault is being fixed, the re-drop keeps the
+  // fault's track (its hint says "re-drop B on the one").
+  const cueB = () =>
+    updateBooth((x) => cueAtBar(x, 'B', fault.current.on && !faultFixed ? (x.decks.B.track ?? B_FIRST_TRACK) : B_FIRST_TRACK, 1));
   if (fault.current.on && B.playing && booth.ch[2].fader <= 0.05) fault.current.pulled = true;
   // Two copies of ONE track at pitch 0 (START THE FAULT) match with no move: that is not the skill (toddler P1 2026-12-01).
   const hits = [tempoOk && A.track !== B.track, aligned, phraseStart, faultFixed, check];
@@ -257,7 +267,7 @@ function PageTempo({ ctx }: { ctx: PageCtx }) {
         ],
         params: [
           tempoKey(booth, 'B'),
-          { kind: 'group', id: 'jog', label: 'JOG B', valueLabel: 'NUDGE', render: () => <JogTray onStartB={startB} startMsg={startMsg} /> },
+          { kind: 'group', id: 'jog', label: 'JOG B', valueLabel: 'NUDGE', render: () => <JogTray onStartB={startB} onCueB={cueB} startMsg={startMsg} /> },
           { kind: 'toggle', id: 'playB', label: 'PLAY B', value: B.playing, onToggle: startB },
           boothKey(booth, tr),
           stopKey(tr),

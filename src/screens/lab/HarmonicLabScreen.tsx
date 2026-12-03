@@ -33,7 +33,6 @@ import { HarmonicsView } from './HarmonicsView';
 import { harmonicScreenGuide } from './harmonicScreenGuides';
 import { LabShell } from './LabShell';
 import { LabCheckEnd } from './kit/LabCheckEnd';
-import { stopAllSound } from '../../features/audio/panicMute';
 import type { EngineState } from '../../features/tools/engine/useDspEngine';
 import type { RootStackParamList } from '../../navigation/types';
 
@@ -56,13 +55,14 @@ export function HarmonicLabScreen(_props: Props) {
 
   return (
     <HarmonicsView>
-      {({ rack, headerAction, renderWell, view }) => (
+      {({ rack, headerAction, renderWell, view, stopSoundAndMic }) => (
         <LabShell
           labId="harmonic"
           // FINISH · SEE WHAT'S LEFT under the CHECK (fix round 2026-11-14, S2). The tone
           // lives in HarmonicsView, which unwinds on the sound-stop signal
-          // (useStopWhenSilenced), so stopAllSound stops it.
-          checkEnd={<LabCheckEnd labId="harmonic" labTitle="Harmonic Lab" onOpen={stopAllSound} />}
+          // (useStopWhenSilenced); stopSoundAndMic also closes the LIVE mic
+          // (owner ruling 2026-12-02 — stopAllSound alone left it listening).
+          checkEnd={<LabCheckEnd labId="harmonic" labTitle="Harmonic Lab" onOpen={stopSoundAndMic} />}
           title="HARMONIC LAB"
           subtitle="Additive Synthesis · Spectrum · Distortion"
           intro={INTRO}

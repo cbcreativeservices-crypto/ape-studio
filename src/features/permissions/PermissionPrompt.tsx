@@ -2,8 +2,10 @@
  * PermissionPrompt + usePermissionFlow — the reusable PRE-PERMISSION popup
  * (owner 2026-07-29). Before the OS dialog we show a short explainer of WHY a
  * capability is needed; the user can Allow, decline (Not now), and — the owner
- * ask — tick "Always allow — don't ask me again" so future uses skip straight
- * to the OS request (which the OS itself only prompts for once).
+ * ask — tick "Remember my choice" so future uses skip straight to the OS
+ * request (which the OS itself only prompts for once). The box remembers
+ * EITHER answer: ticked + NOT NOW stores 'never', so the label says "Remember
+ * my choice", not "Always allow" (owner rulings 2026-12-02, account).
  *
  * The actual OS request is injected by the caller (`osRequest`) so this file
  * stays free of the native permission libs (which may be absent until the new
@@ -202,7 +204,7 @@ export function PermissionPrompt({
           <Text style={styles.body}>{copy.body}</Text>
           <Pressable style={styles.remember} onPress={onToggleAlways} accessibilityRole="checkbox" accessibilityState={{ checked: always }} aria-checked={always}>
             <View style={[styles.box, always && styles.boxOn]}>{always ? <Text style={styles.check}>✓</Text> : null}</View>
-            <Text style={styles.rememberText}>Always allow — don’t ask me again</Text>
+            <Text style={styles.rememberText}>Remember my choice</Text>
           </Pressable>
           <View style={styles.row}>
             <Pressable style={[styles.btn, styles.btnGhost]} onPress={onDecline} accessibilityRole="button" accessibilityLabel="Not now">

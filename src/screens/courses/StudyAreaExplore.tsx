@@ -16,7 +16,7 @@
  * Nested inside the picker modal so iOS layers it on top (AwardsScreen grammar).
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Animated, PanResponder, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { ActivityIndicator, Animated, PanResponder, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Modal, useAfterModalsClose } from '../../components/DimModal';
 import { CardArt } from '../../components/CardArt';
@@ -25,7 +25,8 @@ import { officialTopicName } from '../../data/officialTopicNames';
 import { STUDY_AREA_CREDENTIALS } from '../../data/studyAreaCredentials';
 import { fetchV3Certs, fetchV3Curriculum, fetchV3Programs, flattenV3, type V3Credential } from '../../data/v3Curriculum';
 import { addTopics, addTopicsUnloaded } from '../../features/enrollment/enrollmentStore';
-import { addBundle, bundleKey, removeBundle, useBundles, type BundleKind } from '../../features/enrollment/enrolledBundlesStore';
+import { addBundle, bundleKey, removeBundle, useBundles, useBundlesReadState, type BundleKind } from '../../features/enrollment/enrolledBundlesStore';
+import { confirmDialog } from '../../lib/confirm';
 import { useEnrollGate } from '../../features/commercial/MembershipGate';
 import { useEntitlement } from '../../features/commercial/EntitlementProvider';
 import { trackEvent } from '../../features/telemetry/telemetry';
@@ -87,6 +88,9 @@ export function StudyAreaExplore({
   const { height } = useWindowDimensions();
   const [catalog, setCatalog] = useState<Awaited<ReturnType<typeof loadCatalog>> | null>(null);
   const [detail, setDetail] = useState<CredentialDetail | null>(null);
+  /** The area resolved to nothing: the sheet closes, then the fallback runs. */
+  const [fallingBack, setFallingBack] = useState(false);
+  const afterClose = useAfterModalsClose();
   const { entitlement, resolved, tierReadFailed } = useEntitlement();
   // ENROLLING IS FOR MEMBERS (owner 2026-10-11): ENROLL goes through the one
   // shared gate; the old guest "won't be saved" heads-up is gone with it.
@@ -131,7 +135,12 @@ export function StudyAreaExplore({
     if (!area || !catalog) return;
     trackEvent('study_area_explore', { area: analyticsKey(area), options: list.length });
     if (list.length === 1) setDetail(list[0]);
-    else if (list.length === 0) onFallback();
+    else if (list.length === 0) {
+      // The loading sign is a Modal: leave only once it has gone (DimModal
+      // <nestedClose>; a route change under a closing Modal freezes iOS).
+      setFallingBack(true);
+      afterClose(() => onFallback());
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [area, catalog]);
 
@@ -144,32 +153,77 @@ export function StudyAreaExplore({
   useEffect(() => {
     if (!area) {
       setDetail(null);
+      setFallingBack(false);
       setCatalog((c) => (c && isDeadCatalog(c) ? null : c));
     }
   }, [area]);
 
   const nameForGs = useCallback((gs: number) => officialTopicName(gs, catalog?.names.get(gs)), [catalog]);
 
-  // In-place enrol/unenrol — identical to AwardsScreen.toggleEnrollInPlace.
+  // In-place enrol/unenrol — AwardsScreen.toggleEnrollInPlace's twin, plus
+  // the owner's 2026-12-02 rulings below.
   const bundles = useBundles();
+  // AN UNREAD BUNDLE LIST IS NOT "NOT ENROLLED" (D51; cross-area from
+  // profile, 2026-12-02): useBundles() is [] while the stored credentials are
+  // loading or unreadable, so an enrolled certificate's thumbnail lost its
+  // enrolled border. Nothing reads as enrolled until the read is back — the
+  // same gate CredentialDetailModal uses.
+  const bundlesRead = useBundlesReadState();
   const bundleKeys = useMemo(() => new Set(bundles.map((b) => b.key)), [bundles]);
   const credKey = (c: CredentialDetail) => bundleKey(c.kind === 'certificate' ? 'cert' : 'program', c.name);
-  const isCredEnrolled = useCallback((c: CredentialDetail) => bundleKeys.has(credKey(c)), [bundleKeys]);
+  // ENROLLED ✓ ONLY FROM THE SAVE RESULT (owner 2026-12-02): the bundle shows
+  // in the in-memory list the moment it is tapped, before the device has
+  // accepted it. Per credential: 'pending' while the add is written, 'failed'
+  // when the device refused it. Neither reads as enrolled; a tap on a
+  // 'failed' one saves again (the add re-writes the whole list).
+  const [enrollWrite, setEnrollWrite] = useState<Record<string, 'pending' | 'failed'>>({});
+  const enrollWriteRef = useRef(enrollWrite);
+  enrollWriteRef.current = enrollWrite;
+  const isCredEnrolled = useCallback(
+    (c: CredentialDetail) => bundlesRead === 'read' && bundleKeys.has(credKey(c)) && !enrollWrite[credKey(c)],
+    [bundlesRead, bundleKeys, enrollWrite],
+  );
   const toggleEnroll = useCallback(
     (c: CredentialDetail) => {
+      if (bundlesRead !== 'read') return; // not known yet: nothing to toggle
       const kind: BundleKind = c.kind === 'certificate' ? 'cert' : 'program';
-      if (bundleKeys.has(credKey(c))) {
-        removeBundle(credKey(c));
+      const key = credKey(c);
+      const state = enrollWriteRef.current[key];
+      if (state === 'pending') return; // the save is still being written
+      if (bundleKeys.has(key) && state !== 'failed') {
+        // A CONFIRM BEFORE UNENROLLING (owner 2026-12-02): one tap on
+        // ENROLLED ✓ used to take the credential off at once.
+        const word = c.kind === 'certificate' ? 'certificate' : 'program';
+        confirmDialog(
+          `Unenroll from ${c.name}?`,
+          `This takes the ${word} off your enrollment list. Its topics stay in your list, and progress already earned is kept.`,
+          'Unenroll',
+          () => {
+            void removeBundle(key);
+          },
+          { destructive: true },
+        );
         return;
       }
       guardEnroll(() => {
         // The slug rides along (required-labs highlight, HOLD 4, 2026-11-29).
-        addBundle(kind, c.name, c.topics, c.slug || undefined);
+        const write = addBundle(kind, c.name, c.topics, c.slug || undefined);
         addTopicsUnloaded(c.topics); // new topics only (bug hunt 2026-09-29)
         addTopics([...COREQ_TOPIC_GS]);
+        setEnrollWrite((m) => ({ ...m, [key]: 'pending' }));
+        void write.then(
+          (ok) =>
+            setEnrollWrite((m) => {
+              if (!ok) return { ...m, [key]: 'failed' };
+              const next = { ...m };
+              delete next[key];
+              return next;
+            }),
+          () => setEnrollWrite((m) => ({ ...m, [key]: 'failed' })),
+        );
       }, c.topics);
     },
-    [bundleKeys, guardEnroll],
+    [bundlesRead, bundleKeys, guardEnroll],
   );
 
   // ‹ › neighbours within THIS area's list (clamped, no wrap).
@@ -190,13 +244,17 @@ export function StudyAreaExplore({
    * the same tap (DimModal then closes the sheet after it), and the parent's
    * navigation runs only once both have gone (`afterClose`).
    */
-  const afterClose = useAfterModalsClose();
   const closeAll = () => {
     setDetail(null);
     onClose();
   };
   const closeDetail = () => (single ? closeAll() : setDetail(null));
-  const visible = !!area && list.length > 0;
+  // LOADING SIGN (owner 2026-12-02): between the EXPLORE tap and the catalog
+  // arriving nothing showed at all. The sheet now opens with a spinner while
+  // the catalog loads, and closes before the fallback when the area resolves
+  // to nothing.
+  const loading = !!area && catalog == null;
+  const visible = !!area && !fallingBack && (loading || list.length > 0);
   const sheetMax = Math.round(height * 0.72);
 
   // SWIPE DOWN TO CLOSE (owner 2026-09-16: "they do not wish to swipe down
@@ -256,7 +314,13 @@ export function StudyAreaExplore({
             popup alone over a plain scrim. */}
         <View style={styles.scrim}>
           <Pressable style={StyleSheet.absoluteFill} onPress={onClose} accessibilityRole="button" accessibilityLabel="Close" />
-          {!single && area ? (
+          {loading ? (
+            <View style={styles.loadingCard} accessible accessibilityRole="progressbar" accessibilityLabel="Loading this study area">
+              <ActivityIndicator color={AREA_AMBER} />
+              <Text style={styles.loadingText}>Loading this study area…</Text>
+            </View>
+          ) : null}
+          {!loading && !single && area ? (
             <Animated.View
               style={[styles.sheet, { maxHeight: sheetMax, paddingBottom: Math.max(insets.bottom, 12) + 6, transform: [{ translateY: dragY }] }]}
               {...pan.panHandlers}
@@ -355,6 +419,20 @@ export function StudyAreaExplore({
 }
 
 const styles = StyleSheet.create({
+  loadingCard: {
+    alignSelf: 'center',
+    marginBottom: '40%',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    paddingVertical: 16,
+    paddingHorizontal: 20,
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor: colors.hairline,
+    backgroundColor: '#141416',
+  },
+  loadingText: { fontFamily: fonts.barlowRegular, fontSize: 15, color: colors.textPrimary },
   scrim: { flex: 1, backgroundColor: 'rgba(0,0,0,0.62)', justifyContent: 'flex-end' },
   sheet: {
     // Tablet (owner 2026-09-29): the sheet rides centred at the card column

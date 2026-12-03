@@ -287,14 +287,19 @@ export function AwardProgressScreen({ navigation, route }: Props) {
           </View>
         ) : (
           <>
+            {/* Rulings 2026-12-02 (D117): progress says what was DONE, never
+                "3 / 12" or "25%". The bar stays as a picture only. */}
             <View style={styles.progressRow}>
-              <Text style={styles.progressCount}>
-                {completeCount}
-                <Text style={styles.progressOf}> / {totalCount}</Text>
-              </Text>
-              <Text style={styles.progressPct}>{pct}%</Text>
+              {completeCount > 0 ? (
+                <Text style={styles.progressCount}>
+                  {completeCount}
+                  <Text style={styles.progressOf}> done</Text>
+                </Text>
+              ) : (
+                <Text style={styles.progressOf}>Not started yet</Text>
+              )}
             </View>
-            <View style={styles.track}>
+            <View style={styles.track} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
               <View style={[styles.fill, { width: `${pct}%` }]} />
             </View>
           </>
@@ -420,7 +425,6 @@ const styles = StyleSheet.create({
   progressRow: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between', marginTop: 4 },
   progressCount: { fontFamily: fonts.mono, fontSize: 30, color: colors.textPrimary },
   progressOf: { fontSize: 18, color: colors.textSubAlt },
-  progressPct: { fontFamily: fonts.mono, fontSize: 15, color: colors.textSubAlt },
   track: { height: 6, borderRadius: 3, backgroundColor: '#1e1e1e', overflow: 'hidden' },
   fill: { height: 6, borderRadius: 3, backgroundColor: colors.green },
   sectionLabel: {

@@ -24,7 +24,7 @@ import { useStopWhenSilenced } from '../../../features/audio/useStopWhenSilenced
 import { useAnimationsAllowed } from '../../../features/settings/a11y';
 import { C4_ET } from '../../../features/tuning/tuningMath';
 import { TuningPlayer, type PlayerStatus } from '../../../features/tuning/tuningAudio';
-import { holdTuningProgress, isTuningProgressUnreadable, loadTuningProgress, saveTuningProgress, setTuningChapterCount, tuningResetForPractice, type TuningProgress } from '../../../features/tuning/tuningProgress';
+import { forgetHeldTuningChapters, holdTuningProgress, isTuningProgressUnreadable, loadTuningProgress, saveTuningProgress, setTuningChapterCount, tuningResetForPractice, type TuningProgress } from '../../../features/tuning/tuningProgress';
 import { ProgressUnreadableNote } from '../kit/ProgressUnreadableNote';
 import { peekSessionWork } from '../../../features/lab/sessionCarry';
 import { CHAPTERS, CHAPTER_COUNT, CHAPTER_FINISH, DEEPER_CHAPTERS, DEEPER_MARK, chapterFinishLine } from './chapters';
@@ -242,6 +242,8 @@ export function TuningLabScreen() {
   const doReset = () => {
     const base = progressRef.current;
     player.stop();
+    // The marks held this session go too (owner ruling 2026-12-02).
+    forgetHeldTuningChapters();
     if (base) persist(tuningResetForPractice(base, CHAPTERS[0].index));
     goTo(CHAPTERS[0].index);
   };

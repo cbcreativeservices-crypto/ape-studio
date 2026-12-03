@@ -145,15 +145,25 @@ function PageLaptop({ ctx }: { ctx: PageCtx }) {
     bump((n) => n + 1);
   }, [last, settingKey, dropTimes, A.playing, B.playing, l.device, l.usbMixer]);
   const h = useRef({ device: false, two: false, heavy: false, ctrl: false, hi: false, check: false });
+  /** What START THE FAULT set for the learner: MIXER USB, and its buffer
+   *  setting (`buffer:rate:workload`, null once the learner changes it). */
+  const staged = useRef<{ device: boolean; buffer: string | null }>({ device: false, buffer: null });
   // booth time SET IT UP was pressed: the check reads only renders made after
   // it (a chunk from before showed the music reaching channel 1)
   const checkAt = useRef<number | null>(null);
   const clean20 = run.current.clean >= 20;
-  if (ready && (A.playing || B.playing) && l.device === 'MIXER USB' && last && last.rmsDb.ch1 > -50) h.current.device = true;
-  if (ready && clean20 && both && l.workload === 'TWO DECKS' && l.buffer === stableBuffer('TWO DECKS', l.rate) && l.rate === 48000) h.current.two = true;
-  if (ready && clean20 && both && l.workload === 'STEMS LIVE' && l.buffer === stableBuffer('STEMS LIVE', l.rate)) h.current.heavy = true;
+  // GOALS NEVER TICK FROM START THE FAULT (owner ruling 2026-12-02): the fault
+  // picks MIXER USB and a 512 buffer for the learner. Those count again once
+  // the learner changes them (the device away and back; the buffer, rate or
+  // workload).
+  if (staged.current.device && (l.device !== 'MIXER USB' || !l.usbMixer)) staged.current.device = false;
+  if (staged.current.buffer != null && staged.current.buffer !== `${l.buffer}:${l.rate}:${l.workload}`) staged.current.buffer = null;
+  const byFault = staged.current.buffer != null;
+  if (ready && !staged.current.device && (A.playing || B.playing) && l.device === 'MIXER USB' && last && last.rmsDb.ch1 > -50) h.current.device = true;
+  if (ready && !byFault && clean20 && both && l.workload === 'TWO DECKS' && l.buffer === stableBuffer('TWO DECKS', l.rate) && l.rate === 48000) h.current.two = true;
+  if (ready && !byFault && clean20 && both && l.workload === 'STEMS LIVE' && l.buffer === stableBuffer('STEMS LIVE', l.rate)) h.current.heavy = true;
   if (ready && !l.usbCtrl && (A.playing || B.playing) && l.device === 'MIXER USB' && last && last.rmsDb.ch1 > -50) h.current.ctrl = true;
-  if (ready && clean20 && (A.playing || B.playing) && l.rate === 96000 && l.buffer === stableBuffer(l.workload, 96000)) h.current.hi = true;
+  if (ready && !byFault && clean20 && (A.playing || B.playing) && l.rate === 96000 && l.buffer === stableBuffer(l.workload, 96000)) h.current.hi = true;
   // CHECK YOURSELF, from evidence: from a silent room with the mixer's USB
   // out, the music reaches channel 1 over the mixer's interface
   if (ready && check && l.usbMixer && l.device === 'MIXER USB' && (A.playing || B.playing) && booth.ch[1].fader > 0.3 && last && renderedSince(last, checkAt.current) && last.rmsDb.ch1 > -50) h.current.check = true;
@@ -276,6 +286,8 @@ function PageLaptop({ ctx }: { ctx: PageCtx }) {
           symptom="Both software decks are playing, but channel 2’s meter is dead — and channel 1 seems to have both decks in it at once."
           start={() => {
             void audio.requestSound();
+            const lp0 = getBooth().laptop ?? freshLaptop();
+            staged.current = { device: true, buffer: `512:${lp0.rate}:${lp0.workload}` };
             updateBooth((b, t) => ({
               ...b,
               decks: { A: { ...b.decks.A, playing: true, at: t }, B: { ...b.decks.B, playing: true, at: t } },

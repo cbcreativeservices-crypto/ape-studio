@@ -234,7 +234,33 @@ TOOLS.push({
 
 export const toolByKey = (key: ToolKey): ToolDef => TOOLS.find((t) => t.key === key)!;
 
-/** Shared phone-mic honesty copy (functional spec §1.4) — shown on every tool. */
+/**
+ * Speaker / output honesty copy for the SIGNAL SOURCE (rulings round
+ * 2026-12-02, tools R1). The Tone / Noise Generator uses no microphone, so its
+ * info page printed microphone limits that had nothing to do with it. These are
+ * the limits of what it plays THROUGH. Facts behind each line:
+ *  1. phone micro-speakers reproduce little below ~300 Hz (speakerSafety.ts).
+ *  2. the built-in-speaker protection is the 150 Hz high-pass in
+ *     speakerSafety.ts (SPEAKER_HPF_HZ); the native generator HPF (engine >= 4)
+ *     is route-aware and bypassed on every other output (headphones,
+ *     Bluetooth, USB, line-out). (The generator's
+ *     SPEAKER HPF status row is __DEV__-only, so the copy does not point at it.)
+ *  3. an overdriven small driver distorts — it adds harmonics.
+ *  4. dBFS is digital level; acoustic level depends on everything after it.
+ *  5. top-octave roll-off of small drivers + age-related high-frequency loss.
+ *  6. Bluetooth audio adds codec/buffer latency (commonly 0.1–0.3 s).
+ */
+export const OUTPUT_LIMITS = [
+  'A phone’s built-in speaker is tiny. It plays very little below about 300 Hz, so low tones and the bottom of a sweep can sound weak or silent even though the app is making them.',
+  'To protect that speaker, the app turns down the lowest frequencies (below about 150 Hz) when sound plays through it. Through headphones, a cable or Bluetooth it does not, so the low end is not turned down there.',
+  'Played too loud, a small speaker distorts: it adds extra frequencies the generator never made. If a pure tone starts to sound buzzy or rough, turn it down.',
+  'The LEVEL number (dBFS) is the digital level inside the phone, not how loud the sound is in the room. The volume setting, the phone’s own sound processing and whatever you plug in all change that.',
+  'Very high tones are limited too. Many small speakers fade above about 15 kHz, and many people, especially adults, cannot hear that high, so a high tone can be playing even when you hear nothing.',
+  'Bluetooth speakers and headphones add a delay, often a tenth of a second or more. Use a wired connection for timing and delay checks.',
+];
+
+/** Shared phone-mic honesty copy (functional spec §1.4) — shown on every
+ *  MEASURING tool (the signal source shows OUTPUT_LIMITS instead). */
 export const MIC_LIMITS = [
   'Built-in phone mics are usably flat only ~100 Hz–8 kHz; response rolls off below and gets irregular above ~10 kHz',
   'Usable window is roughly ~30–35 dB SPL (self-noise) up to ~100–120 dB SPL (overload)',

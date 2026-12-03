@@ -202,7 +202,7 @@ export function Mod6Supply() {
                   <Readout
                     label="CURRENT"
                     value={`${sim.irms.toFixed(1)} A`}
-                    sub={sim.state === 'protect' ? `demand ${sim.iDemand.toFixed(1)} A` : sim.state === 'current-limit' ? `limit ${RAIL_I_LIMIT} A` : undefined}
+                    sub={sim.state === 'protect' ? `demand ${sim.iDemand.toFixed(1)} A` : sim.state === 'current-limit' ? `peaks held at ${(RAIL_I_LIMIT * Math.SQRT2).toFixed(1)} A` : undefined}
                     tone={sim.state === 'protect' ? 'fault' : sim.irms >= RAIL_I_LIMIT - 1e-6 ? 'warn' : undefined}
                   />
                   <Readout label="POWER" value={`${sim.p.toFixed(0)} W`} sub="resistive example" />
@@ -213,7 +213,7 @@ export function Mod6Supply() {
                     : sim.state === 'voltage-clip'
                       ? `The output wants to swing further than ±${sim.railEff.toFixed(0)} V. The peaks flatten exactly at the rail — that flat top IS the supply.${sagged ? ' The faint outer lines are the idle rails: they sagged under load, so clipping began earlier than the nominal figure suggests.' : ''}`
                       : sim.state === 'current-limit'
-                        ? `Into ${loadZ} Ω the output stage hits its ${RAIL_I_LIMIT} A current limit BEFORE the voltage reaches the rails. The peaks flatten below the rail line — a different limit with a different cause. Voltage was available; current was not.`
+                        ? `Into ${loadZ} Ω the output stage hits its current limit BEFORE the voltage reaches the rails: it holds the current peaks at ${(RAIL_I_LIMIT * Math.SQRT2).toFixed(1)} A (${RAIL_I_LIMIT} A rms on a clean sine). The peaks flatten below the rail line — a different limit with a different cause. Voltage was available; current was not.`
                         : `The load asked for ${sim.iDemand.toFixed(1)} A — past the ${RAIL_I_PROTECT} A protection threshold — so the amplifier muted its output: a flat line with the input still present. This is what a too-low load does at high level. Reduce the level or raise the load impedance, then let protection reset.`}
                 </Body>
               </Card>
@@ -226,7 +226,7 @@ export function Mod6Supply() {
                 <FormulaCard
                   title="What the rails and load decide"
                   lines={['Vrms = Vpeak / √2', 'I = V / R', 'P = Vrms² / R']}
-                  note={`Resistive example. Lower impedance → more current for the same voltage: ${loadZ} Ω at ${sim.vrms.toFixed(1)} Vrms draws ${sim.irms.toFixed(1)} A. A real loudspeaker’s impedance varies with frequency, so its current demand does too.`}
+                  note={`Resistive example. Lower impedance → more current for the same voltage: ${loadZ} Ω at ${sim.vrms.toFixed(1)} Vrms draws ${sim.irms.toFixed(1)} A. A real loudspeaker’s impedance varies with frequency, so its current demand does too.${sim.state === 'voltage-clip' || sim.state === 'current-limit' ? ' Vpeak ÷ √2 is true for a clean sine only. A flattened wave spends longer near its peaks, so the readouts here are measured from the wave itself: more rms than the formula gives.' : ''}`}
                 />
               </LearnMore>
 

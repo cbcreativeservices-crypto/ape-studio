@@ -234,6 +234,16 @@ export function TopicDetailModal({
     );
   };
   const topicWrite = topic ? writeState[topic.gs] : undefined;
+  // CLEARED ON CLOSE (owner 2026-12-02): the popup stays mounted under the
+  // Explore list, so a 'failed' line outlived the popup and showed again on
+  // the next open, even after a later change had saved the whole list. A write
+  // still in flight when it closes is no longer this popup's to report (the
+  // app-wide save notice still covers a refusal).
+  useEffect(() => {
+    if (topic != null) return;
+    writeTap.current++;
+    setWriteState((m) => (Object.keys(m).length === 0 ? m : {}));
+  }, [topic]);
 
   // One topic's content = the art head + the spec-sheet body, in its own
   // vertical ScrollView (nested inside the horizontal pager on Android).
@@ -360,13 +370,18 @@ export function TopicDetailModal({
                         : enrolled && topicWrite === 'pending'
                         ? 'Adding to My Enrollments…'
                         : enrolled && topicWrite === 'failed'
-                        ? 'In your list for now, but this device could not save it yet. Close this and add it again.'
+                        ? // TRUE (owner 2026-12-02): the topic stays in the list in
+                          // memory, and every later change writes the WHOLE list
+                          // (localStore scheduleWrite), so it saves then.
+                          'In your list for now, but this device could not save it yet. It will save with your next change.'
                         : enrolled
                         ? // Pro Audio Safety + DAW are free for everyone (FREE_ENROLL_GS):
                           // telling a free user they need membership to study them
                           // was false (bug pass 2026-09-30).
                           needsMembership && !isFreeEnrollGs(topic.gs)
-                          ?'Saved to your list — studying this topic needs Academy membership.'
+                          ? // "In", not "Saved" (owner 2026-12-02): this reads the
+                            // list, not a write result.
+                            'In your list — studying this topic needs Academy membership.'
                           : 'Added to My Enrollments'
                         : needsMembership && !isFreeEnrollGs(topic.gs)
                         ? // Up front, before the tap (owner 2026-10-11): adding is

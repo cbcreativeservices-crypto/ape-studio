@@ -18,7 +18,7 @@ import { afterDialogCloses, confirmDialog, notify } from '../../../lib/confirm';
 import type { RootStackParamList } from '../../../navigation/types';
 import { useEntitlement } from '../../../features/commercial/EntitlementProvider';
 import { useTier } from '../../../features/commercial/useTier';
-import { fmtCarried, parseQuantity, unitsFor, type QuantityKind } from './calcUnits';
+import { fmtCarried, parseQuantity, projectValueProblem, unitsFor, type QuantityKind } from './calcUnits';
 import { calcKeyboard } from './calcPanel';
 import type { Project } from './workflowModel';
 import { workflowLimitsFor } from './workflowModel';
@@ -247,6 +247,10 @@ export function CalcProjectsScreen() {
     // had typed was simply gone. In the calculator lab, where the
     // source-of-truth rule applies, silence is the wrong default. Count them.
     let skipped = 0;
+    // An impossible value is REFUSED at save (rulings fix 2026-12-02, toddler
+    // H2): a −10 m length or −100 W power was saved without a word, and only
+    // refused later inside a calculator. Name each one; save nothing.
+    const impossible: string[] = [];
     for (const v of values) {
       const label = v.label.trim();
       const kind = PROJECT_KINDS[v.kindIdx].kind;
@@ -265,11 +269,23 @@ export function CalcProjectsScreen() {
         if (label || v.raw.trim()) skipped += 1;
         continue;
       }
+      const problem = projectValueProblem(kind, base);
+      if (problem) {
+        impossible.push(`${label}: ${problem}`);
+        continue;
+      }
       if (out.some((x) => x.label === label)) {
         skipped += 1; // labels stay unique — but say a row was left out, never silently
         continue;
       }
       out.push({ label, quantity: kind, baseValue: base });
+    }
+    if (impossible.length > 0) {
+      notify(
+        'Fix a value first',
+        `${impossible.join('\n')}\n\nNothing was saved. Fix ${impossible.length === 1 ? 'that value' : 'those values'}, then tap SAVE again.`,
+      );
+      return;
     }
     const now = new Date().toISOString();
     const p: Project = {
@@ -403,6 +419,9 @@ export function CalcProjectsScreen() {
               const kind = PROJECT_KINDS[v.kindIdx];
               const units = unitsFor(kind.kind);
               const unit = units[v.unitIdx % units.length];
+              // The same refusal as SAVE, said under the row while typing.
+              const typedVal = parseQuantity(v.raw);
+              const rowProblem = typedVal === null ? null : projectValueProblem(kind.kind, unit.toBase(typedVal));
               return (
                 <View key={i} style={styles.valueCard}>
                   <View style={styles.valueRow}>
@@ -454,9 +473,13 @@ export function CalcProjectsScreen() {
                       accessibilityRole="button"
                       accessibilityLabel={`Remove value ${i + 1}`}
                     >
-                      <Text style={styles.removeBtnText}>✕</Text>
+                      {/* Capped like the back glyph (rulings fix 2026-12-02,
+                          toddler H7): a fixed 34-pt key clipped its ✕ at the
+                          largest text size. */}
+                      <Text style={styles.removeBtnText} maxFontSizeMultiplier={BACK_GLYPH_MAX_SCALE}>✕</Text>
                     </Pressable>
                   </View>
+                  {rowProblem ? <Text style={styles.warnText}>⚠ {rowProblem}</Text> : null}
                 </View>
               );
             })}
@@ -544,6 +567,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   removeBtnText: { fontFamily: fonts.oswaldSemiBold, fontSize: 14, color: '#ff8d7a' },
+  warnText: { fontFamily: fonts.barlowMedium, fontSize: 12.5, lineHeight: 17, color: '#ff9b8f' },
   addBtn: {
     borderRadius: 10,
     borderWidth: 1,

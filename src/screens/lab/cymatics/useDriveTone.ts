@@ -20,6 +20,7 @@
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ApeDsp, AUDIO_UNAVAILABLE_MESSAGE, GEN_MODES, type GenParams } from '../../../../modules/ape-dsp';
+import { GEN_STEREO_OFF } from '../fxStereoNeutral';
 import { useAudioOutputGate } from '../../../features/audio/AudioOutputGate';
 import { noteAudioActivity } from '../../../features/audio/audioOutputStore';
 import { startFenced } from '../../../features/audio/startFenced';
@@ -107,13 +108,21 @@ export function useDriveTone(hzA: number, hzB: number | null, amplitude01: numbe
   // start, and while the output popup was up (or failed to present) every
   // further ▶ was dead, so the gate's re-present-on-second-tap never ran.
   const stopGenRef = useRef(0);
+  // The controls as of the LATEST render (owner ruling 2026-12-02, labsSound
+  // [LEAD]): start() awaits the output gate, and a caller that picks a
+  // frequency and starts in one tap (Harmonics' MODE) ran this closure from
+  // the render before — the first sound was the OLD Hz.
+  const argsRef = useRef({ hzA, hzB, amplitude01, wave });
+  argsRef.current = { hzA, hzB, amplitude01, wave };
   const start = useCallback(async () => {
     if (!engineReady) return;
     const gen = ++genRef.current;
     const ok = await requestAudioOutput();
     if (!ok || gen !== genRef.current) return;
     setError('');
-    ApeDsp.genSet(params(hzA, hzB, amplitude01, wave));
+    const a = argsRef.current;
+    ApeDsp.genSet(GEN_STEREO_OFF); // D41: a plain mono voice, whatever an earlier lab left (owner ruling 2026-12-02)
+    ApeDsp.genSet(params(a.hzA, a.hzB, a.amplitude01, a.wave));
     try {
       // The fence (startFenced): a mute, a stop, or a stop-all that lands
       // while the native start is in flight wins — this start never sounds on.
@@ -130,7 +139,7 @@ export function useDriveTone(hzA: number, hzB: number | null, amplitude01: numbe
     } catch (e) {
       if (gen === genRef.current) setError(AUDIO_UNAVAILABLE_MESSAGE);
     }
-  }, [engineReady, requestAudioOutput, params, hzA, hzB, amplitude01, wave]);
+  }, [engineReady, requestAudioOutput, params]);
 
   const stop = useCallback(() => {
     stopGenRef.current = ++genRef.current;

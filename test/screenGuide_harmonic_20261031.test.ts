@@ -242,9 +242,10 @@ describe('5. wiring + the accuracy-chip decision', () => {
   const h = code(HOST);
   it('HarmonicsView hands `view` to its host; LabShell gets a mode → guide function closing over it', () => {
     assert.match(v, /export type HarmonicRackParts = \{[\s\S]*?\n\s*view: ViewMode;\n\};/);
-    assert.match(v, /return children\(\{ rack, headerAction, renderWell, view \}\);/);
+    // owner ruling 2026-12-02 (labsSound): the host also gets stopSoundAndMic for FINISH
+    assert.match(v, /return children\(\{ rack, headerAction, renderWell, view, stopSoundAndMic \}\);/);
     assert.match(h, /import \{ harmonicScreenGuide \} from '\.\/harmonicScreenGuides';/);
-    assert.match(h, /\{\(\{ rack, headerAction, renderWell, view \}\) => \(/);
+    assert.match(h, /\{\(\{ rack, headerAction, renderWell, view, stopSoundAndMic \}\) => \(/);
     assert.match(h, /<LabShell[\s\S]*?guide=\{\(mode\) => harmonicScreenGuide\(mode, view\)\}/);
   });
   it('chip KEPT: REAL SIGNAL opens the live microphone and prints measured dBFS — the owner’s live-mic rule', () => {

@@ -205,11 +205,18 @@ test('Enrollments: Field REMOVE ALL keeps bundle topics and incomplete co-requis
 });
 
 test('Enrollments: bundle REMOVE ALL keeps an incomplete co-requisite while a credential remains', () => {
+  // The rules moved into planWholeRemoval (enrollmentPlan.ts) on 2026-12-02 so
+  // the confirm can say what really goes (rulings round, study); the screen's
+  // removeWhole runs that plan. Behaviour is pinned in toddler3_study_20261202.
   const s = src('screens/enrollment/EnrollmentScreen.tsx');
   const whole = s.slice(s.indexOf('const removeWhole = '), s.indexOf('const removeBundleEntry'));
-  assert.match(whole, /isFreeEnrollGs\(gs\) \|\| \(stillCredentialed && coreLockedNow\(gs\)\)/);
+  assert.match(whole, /planRemoval\(kind, name, topics\)/);
+  assert.match(s, /isAlwaysKept: isFreeEnrollGs,/);
+  const plan = src('features/enrollment/enrollmentPlan.ts');
+  const fn = plan.slice(plan.indexOf('export function planWholeRemoval'));
+  assert.match(fn, /stillCredentialed && coreLockedNow\(gs\)/);
   assert.ok(
-    whole.indexOf('const stillCredentialed') < whole.indexOf('removableOnBundleDrop(topics'),
+    fn.indexOf('const stillCredentialed') < fn.indexOf('removableOnBundleDrop(topics'),
     'stillCredentialed must be known before the topics are dropped',
   );
 });

@@ -106,11 +106,17 @@ test('labCompletion: a mark_lab_complete answer that lands after the account wip
 });
 
 test('labCompletion: a device read that lands after the account wipe does not merge the departing user’s units', () => {
+  // Since 2026-12-02 (rulings fix, labsShell R1) the record is on the house
+  // safe store: its read is createLocalStore's, fenced by the store's own
+  // generation, and the account wipe is the store's reset.
   const src = read('../src/features/lab/labCompletion.ts');
-  const hyd = src.slice(src.indexOf('function hydrate()'), src.indexOf('// Warm at boot'));
-  assert.match(hyd, /const gen = completionGen;[\s\S]*await AsyncStorage\.getItem\(STORAGE_KEY\);[\s\S]*if \(gen !== completionGen\) return;[\s\S]*JSON\.parse/);
+  assert.match(src, /const store = createLocalStore<LabRecord>\(\{\s*key: STORAGE_KEY,[\s\S]*?onReset: onAccountWipe,\s*\}\);/);
+  assert.doesNotMatch(src, /AsyncStorage/, 'no hand-rolled read left');
   const reset = src.slice(src.indexOf('export function resetLocal'), src.indexOf('/** Live lab progress'));
-  assert.match(reset, /hydrating = null/);
+  assert.match(reset, /export function resetLocal\(\): void \{\s*store\.reset\(\);\s*\}/);
+  const ls = read('../src/features/storage/localStore.ts');
+  const hyd = ls.slice(ls.indexOf('  function hydrate(): Promise<void> {'), ls.indexOf('  function mutate('));
+  assert.match(hyd, /const gen = generation;[\s\S]*await AsyncStorage\.getItem\(key\);[\s\S]*if \(gen !== generation\) return;[\s\S]*JSON\.parse/);
 });
 
 // ── useLabNav: a DIMMED key must not eat the next real tap ─────────────────

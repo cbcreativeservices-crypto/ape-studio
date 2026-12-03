@@ -187,8 +187,6 @@ const LESSON_DISPLAY: Record<string, string> = {
   'src/screens/lab/cymatics/LiquidStudioScreen.tsx': 'the frequency SWEEP the learner started is the experiment',
   'src/screens/lab/cymatics/MembraneStudioScreen.tsx': 'the frequency SWEEP the learner started is the experiment',
   'src/screens/lab/cymatics/PlateStudioScreen.tsx': 'the frequency SWEEP the learner started is the experiment',
-  'src/screens/lab/cymatics/modules/modHarmony.tsx': 'Lissajous precession while the learner’s tone runs + keepalive',
-  'src/screens/lab/cymatics/modules/modSystems.tsx': 'standing-wave string phase while the learner runs it',
   'src/screens/lab/foundations/viz.tsx': 'wave clocks — the moving wave IS the content; active only while focused',
   'src/screens/lab/drumtuning/useDrumPlayback.ts': 'playhead under a clip the learner started — tracks the audio',
   'src/screens/lab/mastering/useMasterPlayback.ts': 'playhead under a clip the learner started — tracks the audio',

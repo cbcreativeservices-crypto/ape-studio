@@ -20,7 +20,7 @@ import type { RootStackParamList } from '../../../navigation/types';
 import { ShareIcon } from '../../../components/ShareIcon';
 import { AccuracyNote } from '../../../components/AccuracyNote';
 import { costsACalculation, refusalRows, type CalcValues, type FieldDef, type OutputVal, type Workspace } from './calcTypes';
-import { aliasUnitFits, chainFits, fmtCarried, outputUnits, unitsFor } from './calcUnits';
+import { aliasUnitFits, chainFits, fmtCarried, outputUnits, unitsFor, usedValueOnCycle, type UsedValue } from './calcUnits';
 import { getWorkspace } from './registry';
 import { setChainValue, useChainValue } from './chainStore';
 import { useCalcSectionOpen } from './calcPrefs';
@@ -92,6 +92,16 @@ export function CalcWorkspaceScreen() {
   });
   const [raw, setRaw] = useState<Record<string, string>>({});
   const [unitIdx, setUnitIdx] = useState<Record<string, number>>({});
+  // What ⤵ USE wrote into each input (rulings fix 2026-12-02, toddler H5): a
+  // used 10 m turned into 10 ft when the unit chip was cycled, because only
+  // the digits were kept. The runner converts a carried value; so does USE now.
+  // Refs mirror the two maps so the unit handler (FieldRow's memo keeps an
+  // older closure) always reads what is on screen.
+  const usedRef = useRef<Record<string, UsedValue>>({});
+  const rawRef = useRef(raw);
+  rawRef.current = raw;
+  const unitIdxRef = useRef(unitIdx);
+  unitIdxRef.current = unitIdx;
   const [outUnit, setOutUnit] = useState<Record<string, number>>({});
   const [sig, setSig] = useState<number>(4);
   const [stepsOpen, setStepsOpen] = useState(false);
@@ -669,8 +679,11 @@ export function CalcWorkspaceScreen() {
               <Pressable
                 style={styles.chainUse}
                 onPress={() => {
-                  const u = units[(unitIdx[f.key] ?? defaultUnitIdx(f)) % units.length];
-                  setRaw((r) => ({ ...r, [f.key]: fmtCarried(u.fromBase(chain.baseValue), f.quantity) }));
+                  const curIdx = unitIdx[f.key] ?? defaultUnitIdx(f);
+                  const u = units[curIdx % units.length];
+                  const text = fmtCarried(u.fromBase(chain.baseValue), f.quantity);
+                  usedRef.current[f.key] = { raw: text, unitIdx: curIdx, baseValue: chain.baseValue };
+                  setRaw((r) => ({ ...r, [f.key]: text }));
                 }}
                 accessibilityRole="button"
                 accessibilityLabel={`Use ${chain.label} from the calculation chain`}
@@ -685,7 +698,18 @@ export function CalcWorkspaceScreen() {
                 raw={raw[f.key] ?? ''}
                 unitIdx={unitIdx[f.key] ?? defaultUnitIdx(f)}
                 onText={(t) => setRaw((r) => ({ ...r, [f.key]: t }))}
-                onCycleUnit={() => setUnitIdx((u) => ({ ...u, [f.key]: ((u[f.key] ?? defaultUnitIdx(f)) + 1) % units.length }))}
+                onCycleUnit={() => {
+                  const curIdx = unitIdxRef.current[f.key] ?? defaultUnitIdx(f);
+                  const nextIdx = (curIdx + 1) % units.length;
+                  const used = usedRef.current[f.key];
+                  // A USE'd value is converted exactly; typed digits stay digits.
+                  const text = usedValueOnCycle(used, rawRef.current[f.key] ?? '', curIdx, units[nextIdx], f.quantity);
+                  if (text !== null && used) {
+                    usedRef.current[f.key] = { ...used, raw: text, unitIdx: nextIdx };
+                    setRaw((r) => ({ ...r, [f.key]: text }));
+                  }
+                  setUnitIdx((u) => ({ ...u, [f.key]: nextIdx }));
+                }}
                 onFocus={pinInputs}
                 footer={footer}
               />

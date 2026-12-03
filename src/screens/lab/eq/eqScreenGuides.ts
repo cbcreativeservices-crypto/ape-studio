@@ -493,7 +493,7 @@ export const EQ_SCREEN_GUIDES: Record<EqModuleId, ScreenGuide> = {
     ],
     changes: [
       'Your band adds to the signal: cut a boost, fill a hole, and the bold curve settles back onto the reference.',
-      'CHECK passes within a third of an octave of the problem, with your gain canceling it to within 3 dB.',
+      'CHECK passes within a third of an octave of the problem, with your gain canceling it to within 3 dB; on LEVEL 3 your Q must be at least 4.',
       'The result reads Target, Your selection and Difference, and says what is still wrong. Moving a fader clears it.',
     ],
     teaches: [

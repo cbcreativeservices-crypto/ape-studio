@@ -67,11 +67,15 @@ export function isBundleEnrolled(key: string): boolean {
 }
 
 /** Add a cert/program bundle. NOT loaded by default (user request 2026-07-22:
- *  topics only join the Dashboard when the user explicitly taps LOAD). */
-export function addBundle(kind: BundleKind, name: string, topics: number[], slug?: string): void {
+ *  topics only join the Dashboard when the user explicitly taps LOAD).
+ *  Answers the store's write result (true only when the device accepted the
+ *  list) so an ENROLLED ✓ can come from it (owner 2026-12-02); callers that
+ *  do not need it may ignore it. An add of a bundle already in the list still
+ *  writes the whole list, so a repeat retries a save that failed. */
+export function addBundle(kind: BundleKind, name: string, topics: number[], slug?: string): Promise<boolean> {
   const key = bundleKey(kind, name);
   const entry: EnrolledBundle = { key, kind, name, topics, loaded: false, ...(slug ? { slug } : {}) };
-  void store.mutate((list) => (list.some((b) => b.key === key) ? list : [...list, entry]));
+  return store.mutate((list) => (list.some((b) => b.key === key) ? list : [...list, entry]));
 }
 
 /**
@@ -101,8 +105,9 @@ export function setBundleSlugs(slugFor: (kind: BundleKind, name: string) => stri
   void store.mutate(fill);
 }
 
-export function removeBundle(key: string): void {
-  void store.mutate((list) => (list.some((b) => b.key === key) ? list.filter((b) => b.key !== key) : list));
+/** Answers the write result like addBundle; callers may ignore it. */
+export function removeBundle(key: string): Promise<boolean> {
+  return store.mutate((list) => (list.some((b) => b.key === key) ? list.filter((b) => b.key !== key) : list));
 }
 
 /** Reorder: shift a stored bundle one step up (dir −1) or down (dir +1) in the

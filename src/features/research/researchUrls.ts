@@ -30,13 +30,15 @@ export function searchPhraseFor(term: string, stored?: unknown): string {
   return `${term.trim()} audio`;
 }
 
+/** SafeSearch ON for every search link (owner 2026-12-02), as Images has
+ *  been since 2026-10-24: `safe=active`. */
 export function googleUrlFor(term: string, stored?: unknown): string {
-  return `https://www.google.com/search?q=${encodeURIComponent(searchPhraseFor(term, stored))}`;
+  return `https://www.google.com/search?safe=active&q=${encodeURIComponent(searchPhraseFor(term, stored))}`;
 }
 
 /** Google Scholar (owner 2026-10-24): papers and research on the term. */
 export function googleScholarUrlFor(term: string, stored?: unknown): string {
-  return `https://scholar.google.com/scholar?q=${encodeURIComponent(searchPhraseFor(term, stored))}`;
+  return `https://scholar.google.com/scholar?safe=active&q=${encodeURIComponent(searchPhraseFor(term, stored))}`;
 }
 
 /** View images (owner 2026-10-24): Google Images for the term, SafeSearch ON

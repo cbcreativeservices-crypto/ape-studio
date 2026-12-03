@@ -45,6 +45,23 @@ function moduleLeft(state: AmpProgressState, id: AmpModuleId): string | undefine
     : `Still to do: ${left} more check${left === 1 ? '' : 's'} to answer, then MARK COMPLETE ›.`;
 }
 
+/**
+ * THE FINAL ROW OPENS THE FINAL (owner ruling 2026-12-02, labsSound [LEAD]):
+ * a tap on WHAT'S LEFT's "Final assessment" opens Module 8 at its last step
+ * (Final & summary), where the assessment is — not at the module's first
+ * step. A one-shot hand-off the module host takes on mount (the route
+ * params stay `{ id }`).
+ */
+let finalStepWanted = false;
+export function requestAmpFinalStep(): void {
+  finalStepWanted = true;
+}
+export function takeAmpFinalStep(): boolean {
+  const w = finalStepWanted;
+  finalStepWanted = false;
+  return w;
+}
+
 export function ampEndModel(
   state: AmpProgressState,
   built: readonly { id: AmpModuleId; title: string }[],

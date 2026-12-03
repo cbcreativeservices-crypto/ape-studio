@@ -5,14 +5,17 @@
  *
  * The rules are the pure core's (requiredLabsCore.ts); this only feeds it the
  * live stores: the saved enrollments with their read state, and the device's
- * done record for exactly the keys behind the marks. It writes nothing itself;
+ * done record for exactly the keys behind the marks, and whether that record
+ * can be trusted yet (owner ruling 2026-12-02: while the device copy is
+ * unreadable or the server's lab record is not back, no tile is marked and
+ * the menu says it couldn't check — withDoneRecord). It writes nothing itself;
  * it only starts the once-per-session slug backfill (bundleSlugBackfill).
  */
 import { useEffect, useMemo } from 'react';
 import { useBundles, useBundlesReadState } from '../enrollment/enrolledBundlesStore';
 import { backfillBundleSlugs, useSlugBackfillState } from '../enrollment/bundleSlugBackfill';
-import { useLabKeysDone } from './labCompletion';
-import { requiredKeysFor, requiredLabMarks, type RequiredMarks } from './requiredLabsCore';
+import { useLabCompletionUnreadable, useLabKeysDone, useLabServerCreditRead } from './labCompletion';
+import { requiredKeysFor, requiredLabMarks, withDoneRecord, type RequiredMarks } from './requiredLabsCore';
 
 export type { RequiredMarks } from './requiredLabsCore';
 
@@ -22,7 +25,14 @@ export function useRequiredLabMarks(): RequiredMarks {
   // Memoised on the store's snapshot: useLabKeysDone re-subscribes per array.
   const keys = useMemo(() => requiredKeysFor(bundles), [bundles]);
   const done = useLabKeysDone(keys);
-  const marks = useMemo(() => requiredLabMarks({ readState, bundles, isDone: (k) => done.has(k) }), [readState, bundles, done]);
+  // Mounting either hook reads again after a failure (the device copy, the
+  // server's lab record), so coming back to the menu is the retry.
+  const deviceUnreadable = useLabCompletionUnreadable();
+  const serverRead = useLabServerCreditRead();
+  const marks = useMemo(
+    () => withDoneRecord(requiredLabMarks({ readState, bundles, isDone: (k) => done.has(k) }), { deviceUnreadable, serverRead }),
+    [readState, bundles, done, deviceUnreadable, serverRead],
+  );
   // OTA list H1 (owner 2026-11-29, "Yes, add the fix"): an enrollment saved
   // before the slug was stored gets it filled quietly (bundleSlugBackfill).
   // Until that attempt has FINISHED, a missing slug reads as still loading —

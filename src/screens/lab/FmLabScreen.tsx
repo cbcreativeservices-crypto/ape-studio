@@ -33,6 +33,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import Svg, { Circle, Line, Rect, Text as SvgText } from 'react-native-svg';
 import { ApeDsp, AUDIO_UNAVAILABLE_MESSAGE, GEN_MODES } from '../../../modules/ape-dsp';
+import { GEN_STEREO_OFF } from './fxStereoNeutral';
 import { useAudioOutputGate } from '../../features/audio/AudioOutputGate';
 import { noteAudioActivity } from '../../features/audio/audioOutputStore';
 import { startFenced } from '../../features/audio/startFenced';
@@ -173,6 +174,7 @@ export function FmLabScreen() {
     const ok = await requestAudioOutput();
     if (!ok || gen !== genRef.current) return;
     setGenError('');
+    ApeDsp.genSet(GEN_STEREO_OFF); // D41: a plain mono voice, whatever an earlier lab left (owner ruling 2026-12-02)
     pushParams();
     try {
       // genStart on a running tone = the STRIKE (click-free retrigger — the
@@ -499,6 +501,10 @@ function sidebandSticks(fc: number, fm: number, index: number) {
         fold = 'alias';
       }
       if (ff < 0) return; // double-fold — out of teaching range
+      // A sideband landing on 0 Hz (RATIO 1, k = 1; RATIO 0.5, k = 2) is a
+      // steady offset, not a sound: nothing is heard there, so no stick is
+      // drawn (owner ruling 2026-12-02, labsSound [LEAD]).
+      if (ff < 0.5) return;
       out.push({ f: ff, a, fold });
     };
     push(fc + k * fm);

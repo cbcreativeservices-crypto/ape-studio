@@ -329,7 +329,13 @@ export function rbj(freq: number, q: number, gainDb: number, type: 'peak' | 'low
     b0 = 1 + alpha * A; b1 = -2 * cw; b2 = 1 - alpha * A;
     a0 = 1 + alpha / A; a1 = -2 * cw; a2 = 1 - alpha / A;
   } else if (type === 'lowshelf' || type === 'highshelf') {
-    const s = Math.sqrt(A) * 2 * Math.sqrt(alpha * sw); // 2*sqrt(A)*alpha with S=1 form folded in
+    // NOT the cookbook's 2·√A·α (comment corrected 2026-12-02, owner ruling,
+    // labsSound): 2·√A·√(α·sin w0) = 2·√A·sin w0 / √(2q), which is the
+    // cookbook shelf at Q' = √(q / 2) — the default q 0.9 shapes a Q ≈ 0.67
+    // shelf (near the S = 1 slope's 0.707). The shelf GAIN (A² at one end, 1
+    // at the other) is exact; only the bend's shape follows Q'. Kept as is:
+    // every ear trial and every caller's shelf was tuned on it.
+    const s = Math.sqrt(A) * 2 * Math.sqrt(alpha * sw);
     const sgn = type === 'lowshelf' ? 1 : -1;
     b0 = A * (A + 1 - sgn * (A - 1) * cw + s);
     b1 = sgn * 2 * A * (A - 1 - sgn * (A + 1) * cw);

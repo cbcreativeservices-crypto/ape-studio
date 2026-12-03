@@ -44,6 +44,8 @@ import { getDeviceId } from '../../features/account/deviceIdentity';
 import { claimThisDevice, getActiveDeviceId } from '../../features/account/singleDevice';
 import {
   EMAIL_RE,
+  SIGN_OUT_STUCK_MESSAGE,
+  SIGN_OUT_STUCK_WORDS,
   checkMyAccountRecord,
   passwordIssue,
   requestPasswordReset,
@@ -339,7 +341,13 @@ export function AuthScreen({ navigation }: Props) {
       const { result: { data: still }, timedOut } = await safeSessionResult(supabase.auth.getSession(), 'AuthScreen/guest');
       if (timedOut || isRealAccount(still.session)) {
         consumeIntentionalSignOut(); // no SIGNED_OUT is coming for it
-        setError('Couldn’t reach the Academy — check your connection and try again.');
+        // A keychain that kept the stored sign-in is not a connection problem
+        // (owner rulings 2026-12-02, account): say what really happened.
+        setError(
+          outError.message === SIGN_OUT_STUCK_MESSAGE
+            ? SIGN_OUT_STUCK_WORDS
+            : 'Couldn’t reach the Academy — check your connection and try again.',
+        );
         return;
       }
     }
@@ -910,9 +918,9 @@ export function AuthScreen({ navigation }: Props) {
                 onPress={() => openPolicy('terms')}
                 hitSlop={8}
                 accessibilityRole="link"
-                accessibilityLabel="Terms of Use"
+                accessibilityLabel="Terms of Service"
               >
-                <Text style={[styles.termsText, styles.footerLink]}>Terms of Use</Text>
+                <Text style={[styles.termsText, styles.footerLink]}>Terms of Service</Text>
               </Pressable>
               <Text style={styles.termsText}> and </Text>
               <Pressable

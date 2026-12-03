@@ -13,7 +13,7 @@ import { confirmDialog } from '../../../lib/confirm';
 import type { RootStackParamList } from '../../../navigation/types';
 import { ModuleAccordionRow } from '../ModuleAccordionRow';
 import { AMP_MODULES, type AmpModuleId } from '../../../features/amp/ampContent';
-import { AMP_CHECK_UNIT, ampEndModel } from '../../../features/amp/ampEnd';
+import { AMP_CHECK_UNIT, ampEndModel, requestAmpFinalStep } from '../../../features/amp/ampEnd';
 import { isAmpProgressUnreadable, resetAmpProgress, setAmpSaveBlocked, updateAmpProgress, type AmpProgressState } from '../../../features/amp/ampProgress';
 import { ProgressLoadingNote, ProgressUnreadableNote } from '../kit/ProgressUnreadableNote';
 import { LabEndLink, LabEndScreen, useLabEndGuest } from '../kit/LabEndScreen';
@@ -112,6 +112,11 @@ export function AmpLabHomeScreen() {
     setEnding(false);
     navigation.navigate('AmpModule', { id });
   };
+  // The final row opens Module 8 AT the final (owner ruling 2026-12-02, labsSound [LEAD]).
+  const openEndRow = (id: string) => {
+    if (id === 'final') requestAmpFinalStep();
+    open(id === 'final' ? 'apply' : (id as AmpModuleId));
+  };
 
   // THREE FACES (owner 2026-10-03, "do 2"; D51): still reading → a quiet
   // line, never "0 of N modules complete"; the read FAILED → the shared note
@@ -176,7 +181,7 @@ export function AmpLabHomeScreen() {
           unreadable={endUnreadable}
           mode="progress"
           // The CHECK row stays here: the check is drawn on this screen (extra).
-          onJump={(id) => { if (id !== AMP_CHECK_UNIT) open(id === 'final' ? 'apply' : (id as AmpModuleId)); }}
+          onJump={(id) => { if (id !== AMP_CHECK_UNIT) openEndRow(id); }}
           // D41 K6: the CHECK row moves the screen to the check drawn here (extra).
           shownHereId={AMP_CHECK_UNIT}
           onPracticeAgain={() => open(built[0]?.id ?? AMP_MODULES[0].id)}
@@ -241,7 +246,14 @@ export function AmpLabHomeScreen() {
             <LabUnderstandingBlock labId="amp" labTitle="Amp Lab" />
           </LearnMore>
         ) : null}
-        <LabEndLink label="SEE WHAT’S LEFT ›" onPress={() => setEnding(true)} />
+        {/* Before the account is known the link could not open (setEnding waits
+            for `resolved`): it says so instead of a silent tap (owner ruling
+            2026-12-02, labsSound [LEAD]; D52's words). */}
+        {resolved ? (
+          <LabEndLink label="SEE WHAT’S LEFT ›" onPress={() => setEnding(true)} />
+        ) : (
+          <Text style={styles.note} accessibilityLiveRegion="polite">Checking your account…</Text>
+        )}
 
         <Text style={styles.safety}>
           ⚠ Amplifiers and their power supplies can contain lethal voltage, and capacitors can stay charged

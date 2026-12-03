@@ -53,7 +53,7 @@ const PAGE_DETAIL: Readonly<Record<number, string>> = {
   11: 'Still to do: diagnose all 4 cables on the tester.',
   12: 'Still to do: diagnose every cable in the fault finder.',
   13: 'Still to do: acknowledge all 9 rules (I WILL WORK THIS WAY).',
-  14: 'Still to do: settle all 9 myths.',
+  14: 'Still to do: bust all 9 myths.',
   15: 'Still to do: pass the job, with every safety call right.',
 };
 const pageDetail = (i: number): string | undefined => PAGE_DETAIL[i];

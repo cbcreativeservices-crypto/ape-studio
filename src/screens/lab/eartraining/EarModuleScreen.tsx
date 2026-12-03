@@ -92,9 +92,14 @@ function missLine(trial: EarTrial, picked: number): string | null {
   const pick = trial.answers[picked]?.label ?? '—';
   const ans = trial.answers[trial.correct].label;
   if (trial.ordered) {
-    const d = picked - trial.correct;
+    const u = trial.ordered.unit;
+    const pa = u?.at[picked];
+    const ca = u?.at[trial.correct];
+    // a real unit (semitones) when the trial gives one; else chip steps
+    const d = u && pa != null && ca != null ? pa - ca : picked - trial.correct;
     const n = Math.abs(d);
-    return `You picked ${pick} — ${n} step${n > 1 ? 's' : ''} ${d < 0 ? trial.ordered.low : trial.ordered.high}. It was ${ans}.`;
+    const word = u && pa != null && ca != null ? u.word : 'step';
+    return `You picked ${pick} — ${n} ${word}${n > 1 ? 's' : ''} ${d < 0 ? trial.ordered.low : trial.ordered.high}. It was ${ans}.`;
   }
   return `You picked ${pick}. It was ${ans}.`;
 }

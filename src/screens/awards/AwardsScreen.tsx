@@ -36,7 +36,8 @@ import { DirectoryView } from '../directory/DirectoryScreen';
 import { CredentialBlurb } from '../curriculum/CredentialBlurb';
 import { EnrollmentView } from '../enrollment/EnrollmentScreen';
 import { addTopics, addTopicsUnloaded } from '../../features/enrollment/enrollmentStore';
-import { addBundle, bundleKey, removeBundle, useBundles, type BundleKind } from '../../features/enrollment/enrolledBundlesStore';
+import { addBundle, bundleKey, removeBundle, useBundles, useBundlesReadState, type BundleKind } from '../../features/enrollment/enrolledBundlesStore';
+import { confirmDialog } from '../../lib/confirm';
 import { useEnrollGate } from '../../features/commercial/MembershipGate';
 import { useEntitlement } from '../../features/commercial/EntitlementProvider';
 import {
@@ -836,29 +837,68 @@ export function AwardsScreen({ navigation, route }: Props) {
   // the credential WITHOUT closing the popup or navigating to Enrollments —
   // mirrors the topic view. Reflected live via the bundle store.
   const bundles = useBundles();
+  const bundlesRead = useBundlesReadState();
   const bundleKeys = useMemo(() => new Set(bundles.map((b) => b.key)), [bundles]);
   const credKey = useCallback(
     (c: CredentialDetail) => bundleKey(c.kind === 'certificate' ? 'cert' : 'program', c.name),
     [],
   );
-  const isCredEnrolled = useCallback((c: CredentialDetail) => bundleKeys.has(credKey(c)), [bundleKeys, credKey]);
+  // ENROLLED ✓ ONLY FROM THE SAVE RESULT + A CONFIRM BEFORE UNENROLLING (owner
+  // 2026-12-02, the same rules as StudyAreaExplore.toggleEnroll): the bundle
+  // is in the in-memory list the moment ENROLL is tapped, before the device
+  // has accepted it. Per credential: 'pending' while the add is written,
+  // 'failed' when the device refused it. Neither reads as enrolled; a tap on
+  // a 'failed' one saves again (the add re-writes the whole list).
+  const [enrollWrite, setEnrollWrite] = useState<Record<string, 'pending' | 'failed'>>({});
+  const enrollWriteRef = useRef(enrollWrite);
+  enrollWriteRef.current = enrollWrite;
+  const isCredEnrolled = useCallback(
+    (c: CredentialDetail) => bundlesRead === 'read' && bundleKeys.has(credKey(c)) && !enrollWrite[credKey(c)],
+    [bundlesRead, bundleKeys, credKey, enrollWrite],
+  );
   const toggleEnrollInPlace = useCallback(
     (c: CredentialDetail) => {
+      if (bundlesRead !== 'read') return; // not known yet: nothing to toggle
       const kind: BundleKind = c.kind === 'certificate' ? 'cert' : 'program';
-      if (bundleKeys.has(credKey(c))) {
+      const key = credKey(c);
+      const state = enrollWriteRef.current[key];
+      if (state === 'pending') return; // the save is still being written
+      if (bundleKeys.has(key) && state !== 'failed') {
         // Un-enrol: drop the bundle record. Leave the shared topics enrolled so
         // other bundles that use them are unaffected (managed in Enrollments).
-        removeBundle(credKey(c));
+        // Asked first (owner 2026-12-02): one tap on ENROLLED ✓ used to take
+        // the credential off at once.
+        const word = c.kind === 'certificate' ? 'certificate' : 'program';
+        confirmDialog(
+          `Unenroll from ${c.name}?`,
+          `This takes the ${word} off your enrollment list. Its topics stay in your list, and progress already earned is kept.`,
+          'Unenroll',
+          () => {
+            void removeBundle(key);
+          },
+          { destructive: true },
+        );
         return;
       }
       guardEnroll(() => {
         // The slug rides along (required-labs highlight, HOLD 4, 2026-11-29).
-        addBundle(kind, c.name, c.topics, c.slug || undefined);
+        const write = addBundle(kind, c.name, c.topics, c.slug || undefined);
         addTopicsUnloaded(c.topics); // new topics only (bug hunt 2026-09-29)
         addTopics([...COREQ_TOPIC_GS]);
+        setEnrollWrite((m) => ({ ...m, [key]: 'pending' }));
+        void write.then(
+          (ok) =>
+            setEnrollWrite((m) => {
+              if (!ok) return { ...m, [key]: 'failed' };
+              const next = { ...m };
+              delete next[key];
+              return next;
+            }),
+          () => setEnrollWrite((m) => ({ ...m, [key]: 'failed' })),
+        );
       }, c.topics);
     },
-    [bundleKeys, credKey, guardEnroll],
+    [bundlesRead, bundleKeys, credKey, guardEnroll],
   );
   /**
    * STUDY NOW / GO TO MY ENROLLMENTS — the two onward doors that open once a

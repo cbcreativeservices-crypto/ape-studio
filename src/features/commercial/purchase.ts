@@ -17,7 +17,7 @@
  */
 import { supabase } from '../../lib/supabase';
 import { withDeadline } from '../../lib/boundedCall';
-import { safeSession } from '../../lib/getSessionSafe';
+import { safeSession, safeSessionResult } from '../../lib/getSessionSafe';
 import { isRealAccount } from './realAccount';
 import { optionalModule } from '../tools/capture/optionalModule';
 import { blockUpdateReloadForSession } from '../updates/autoUpdate';
@@ -412,10 +412,18 @@ export async function retryStoreConnection(): Promise<boolean> {
  * 'opened' also covers a deadline: the iOS sheet can stay up while the person
  * types, and a latched button must never wait on it forever.
  */
-export type OfferCodeResult = 'opened' | 'unavailable' | 'error';
+export type OfferCodeResult = 'opened' | 'unavailable' | 'error' | 'signed_out';
 export async function openStoreOfferCode(): Promise<OfferCodeResult> {
   const iap = getIap();
   if (!iap?.openRedeemOfferCode) return 'unavailable';
+  // Sign-in FIRST (owner rulings 2026-12-02, account): the row also shows when
+  // the tier read failed, so a real guest could redeem in the store's sheet and
+  // the purchase then failed validate-purchase (not_authenticated) with no
+  // reason. Only a session read that CAME BACK without an account says
+  // 'signed_out'; a stalled read stays open, so an offline member is never
+  // told to sign in.
+  const { result: got, timedOut } = await safeSessionResult(supabase.auth.getSession(), 'iap/offerCode');
+  if (!timedOut && !isRealAccount(got.data.session)) return 'signed_out';
   if (!(await retryStoreConnection())) return 'unavailable';
   try {
     await withDeadline(() => iap.openRedeemOfferCode!(), 'iap/openRedeemOfferCode', 10000);

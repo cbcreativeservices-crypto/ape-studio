@@ -144,7 +144,9 @@ test('1b · Amp hub: SEE WHAT’S LEFT shows the FINISH list — same read, same
   assert.match(h, /const open = \(id: AmpModuleId\) => \{\s*setEnding\(false\);\s*navigation\.navigate\('AmpModule', \{ id \}\);/);
   // PRACTISE AGAIN reopens Module 1 and clears nothing; DONE leaves through safeGoBack.
   assert.match(h, /onPracticeAgain=\{\(\) => open\(built\[0\]\?\.id \?\? AMP_MODULES\[0\]\.id\)\}/);
-  assert.match(h, /onJump=\{\(id\) => \{ if \(id !== AMP_CHECK_UNIT\) open\(id === 'final' \? 'apply' : \(id as AmpModuleId\)\); \}\}/);
+  // owner ruling 2026-12-02 (labsSound): the row goes through openEndRow, which opens Module 8 AT the final step
+  assert.match(h, /onJump=\{\(id\) => \{ if \(id !== AMP_CHECK_UNIT\) openEndRow\(id\); \}\}/);
+  assert.match(h, /open\(id === 'final' \? 'apply' : \(id as AmpModuleId\)\);/);
   assert.match(h, /onDone=\{\(\) => safeGoBack\(navigation\)\}/);
   assert.doesNotMatch(h, /navigation\.goBack\(/);
 });
@@ -223,7 +225,8 @@ test('4 · TopicDetailModal says "Added" only from the write result', () => {
   // The claim branches: pending and failed come BEFORE either "Added" / "Saved" text.
   const claim = m.slice(m.indexOf("enrolled && topicWrite === 'pending'"));
   assert.ok(claim.indexOf("topicWrite === 'failed'") < claim.indexOf("'Added to My Enrollments'"));
-  assert.ok(claim.indexOf("topicWrite === 'failed'") < claim.indexOf("'Saved to your list"));
+  // "In your list —" since 2026-12-02 (owner: not "Saved", which is a write claim).
+  assert.ok(claim.indexOf("topicWrite === 'failed'") < claim.indexOf("'In your list —"));
   const cur = code('screens/curriculum/CurriculumScreen.tsx');
   // 2026-10-11: the add goes through the members-only gate; the write result
   // still comes back (undefined when the gate refused — nothing was written).

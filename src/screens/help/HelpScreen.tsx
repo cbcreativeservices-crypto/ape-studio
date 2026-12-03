@@ -23,7 +23,10 @@ import { resetCoachMarks } from '../../lib/coachMark';
 import { resetScreenIntros } from '../../features/intro/screenIntros';
 import { resetOnboarding } from '../../features/intro/onboardingFlow';
 import { resetAmplitudeOrientation } from '../../features/lab/amplitudeOrientation';
-import { HELP_CATEGORIES, filterHelp, type HelpEntry } from '../../features/help/helpContent';
+import { HELP_CATEGORIES, filterHelp, helpJumpFor, type HelpEntry, type HelpJump } from '../../features/help/helpContent';
+import { useEntitlement } from '../../features/commercial/EntitlementProvider';
+import { guestWordingAllowed, tierOf } from '../../features/commercial/tier';
+import { exitFlowEnabled } from '../../config/exitFlow';
 import { readingColumn } from '../../theme/readingColumn';
 import { safeGoBack } from '../../lib/safeGoBack';
 import { HomeOrBackKey } from '../../components/nav/HomeOrBackKey';
@@ -47,6 +50,13 @@ export function HelpScreen() {
     if (routeSearch !== undefined) setQuery(routeSearch);
   }, [routeSearch]);
   const [open, setOpen] = useState<string | null>(null);
+  // Owner ruling 2026-12-02: "How do I cancel?" opens Membership and billing
+  // for an account holder; only a KNOWN guest keeps the entry's own jump. The
+  // same rule as the Settings row (tierKnown guest hides it). No preview flag:
+  // a free learner previewing a lab is still an account.
+  const { entitlement, resolved, tierKnown } = useEntitlement();
+  const knownGuest = guestWordingAllowed(tierOf(entitlement, resolved), tierKnown);
+  const exitFlow = exitFlowEnabled();
   const categories = useMemo(() => filterHelp(query), [query]);
   const searching = query.trim().length > 0;
   const noResults = searching && categories.length === 0;
@@ -149,7 +159,7 @@ export function HelpScreen() {
                   // SECOND Settings over Help, and Settings → Help → Settings →
                   // Help… grew a back-trail without end. Back to the one below
                   // when it is there; pushed as before when it is not.
-                  <Entry key={e.id} entry={e} last={i === c.entries.length - 1} open={open === e.id} onToggle={() => toggle(e.id)} onJump={(route, params) => navigation.navigate(route, params, { pop: true })} />
+                  <Entry key={e.id} entry={e} jump={helpJumpFor(e, { knownGuest, exitFlow })} last={i === c.entries.length - 1} open={open === e.id} onToggle={() => toggle(e.id)} onJump={(route, params) => navigation.navigate(route, params, { pop: true })} />
                 ))}
               </View>
             </View>
@@ -248,12 +258,15 @@ export function HelpScreen() {
 
 function Entry({
   entry,
+  jump,
   last,
   open,
   onToggle,
   onJump,
 }: {
   entry: HelpEntry;
+  /** The jump for THIS person (helpJumpFor) — may differ from the entry's own. */
+  jump: HelpJump | undefined;
   last: boolean;
   open: boolean;
   onToggle: () => void;
@@ -275,14 +288,14 @@ function Entry({
       {open ? (
         <View style={styles.answerWrap}>
           <Text style={styles.answer}>{entry.a}</Text>
-          {entry.jump ? (
+          {jump ? (
             <Pressable
               style={styles.jump}
-              onPress={() => onJump(entry.jump!.route, entry.jump!.params)}
+              onPress={() => onJump(jump.route, jump.params)}
               accessibilityRole="button"
-              accessibilityLabel={entry.jump.label}
+              accessibilityLabel={jump.label}
             >
-              <Text style={styles.jumpText}>{entry.jump.label.toUpperCase()} ›</Text>
+              <Text style={styles.jumpText}>{jump.label.toUpperCase()} ›</Text>
             </Pressable>
           ) : null}
         </View>

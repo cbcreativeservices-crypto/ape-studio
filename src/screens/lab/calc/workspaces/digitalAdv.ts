@@ -4,7 +4,7 @@
  * Convolution Resources. Section 'digital'. Same pattern as wave.ts.
  */
 import type { Workspace } from '../calcTypes';
-import { DB_PER_BIT, FULL_SCALE_SINE_DB, fmt, fmtCount, fmtSamples, snapWhole } from '../calcUnits';
+import { CALC_LIMITS, DB_PER_BIT, NET_BIT_DEPTH_OUTSIDE_LIMIT, FULL_SCALE_SINE_DB, fmt, fmtCount, fmtSamples, snapWhole } from '../calcUnits';
 
 /** 0 ppm is two clocks that match exactly (audit R2, 2026-10-23): it printed
  *  "TIME PER 1-SAMPLE SLIP — ms" beside "must be greater than zero". */
@@ -211,7 +211,9 @@ const NETAUDIO: Workspace = {
   fields: [
     { key: 'channels', name: 'CHANNELS', quantity: 'number', nonNegative: true, integer: true, placeholder: '64', help: 'Number of audio channels in one direction.', positive: true, warn: { test: (x) => x <= 0, msg: 'Channels must be greater than zero.' } },
     { key: 'sr', name: 'SAMPLE RATE', quantity: 'samplerate', defaultUnit: 'srkhz', placeholder: '48', help: 'Sample rate of each channel.', positive: true, warn: { test: (x) => x <= 0, msg: 'Sample rate must be greater than zero.' } },
-    { key: 'bitdepth', name: 'BIT DEPTH', quantity: 'bitdepth', integer: true, placeholder: '24', help: 'Bits per sample carried on the wire.', positive: true, warn: { test: (x) => x <= 0, msg: 'Bit depth must be greater than zero.' } },
+    // A real range (rulings fix 2026-12-02, toddler H4): 91 bits computed a
+    // confident data rate for a format no network carries (calcUnits netBitDepth).
+    { key: 'bitdepth', name: 'BIT DEPTH', quantity: 'bitdepth', integer: true, range: CALC_LIMITS.netBitDepth, rangeMsg: NET_BIT_DEPTH_OUTSIDE_LIMIT, placeholder: '24', help: 'Bits per sample carried on the wire — 16, 24 or 32 (24 is the usual choice).', positive: true, warn: { test: (x) => x <= 0, msg: 'Bit depth must be greater than zero.' } },
     { key: 'packetms', name: 'PACKET TIME', quantity: 'time', defaultUnit: 'ms', placeholder: '1', help: 'Audio time carried per packet — smaller = lower latency, more overhead.', positive: true, warn: { test: (x) => x <= 0, msg: 'Packet time must be greater than zero.' } },
   ],
   functions: [

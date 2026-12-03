@@ -54,6 +54,12 @@ function declaredPaths(): { route: string; path: string }[] {
   for (const m of body.matchAll(/^\s{4,8}(\w+):\s*'([^']+)',?\s*(?:\/\/.*)?$/gm)) {
     out.push({ route: m[1], path: m[2] });
   }
+  // A one-line `Route: { path: '…', alias: ['…'] }` entry (FrequencyCounter,
+  // 2026-12-02): its path AND every alias are declared URLs too.
+  for (const m of body.matchAll(/^\s{4,8}(\w+):\s*\{\s*path:\s*'([^']+)',\s*alias:\s*\[([^\]]*)\]\s*\},?\s*(?:\/\/.*)?$/gm)) {
+    out.push({ route: m[1], path: m[2] });
+    for (const a of m[3].matchAll(/'([^']+)'/g)) out.push({ route: m[1], path: a[1] });
+  }
   return out;
 }
 
@@ -100,6 +106,11 @@ describe('deep links: the navigator and the filter agree', () => {
     assert.ok(
       declared.some((d) => d.route === 'CymaticsPlateStudio'),
       'the Cymatics studios should be in the parsed set',
+    );
+    // The object form with an alias is parsed too (path + alias both swept).
+    assert.deepEqual(
+      declared.filter((d) => d.route === 'FrequencyCounter').map((d) => d.path),
+      ['tools/frequency-counter', 'tools/hzcounter'],
     );
   });
 

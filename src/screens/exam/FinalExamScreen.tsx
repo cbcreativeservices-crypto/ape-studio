@@ -38,6 +38,8 @@ import { AnswerCell, type AnswerCellState } from '../../components/AnswerCell';
 import { StudioButton } from '../../components/StudioButton';
 import { BACK_GLYPH_MAX_SCALE, colors, fonts } from '../../theme/tokens';
 import { clearAttemptDraft, isAttemptDraftUnreadable, loadAttemptDraft, saveAttemptDraft } from '../../features/assess/attemptDraft';
+// The server clock (owner 2026-12-02) lives in attemptDraft: already on the app-start graph.
+import { deviceDeadlineMs, toServerMs } from '../../features/assess/attemptDraft';
 import { ExamBriefing } from './ExamBriefing';
 import { confirmDialog, notify } from '../../lib/confirm';
 import { useBackWhileFocused } from '../../lib/useBackWhileFocused';
@@ -226,10 +228,35 @@ export function FinalExamScreen({ navigation, route }: Props) {
     };
   }, [awardType, awardId, startNonce, begun]);
 
+  /**
+   * BACK FROM "See membership plans" (owner 2026-12-02): the exam starts again
+   * by itself, so a learner who has just bought a membership is not left on
+   * the refusal they bought their way past. The start is the same idempotent
+   * call as "Try again"; the server decides (a learner who did not buy just
+   * sees the same refusal). The briefing was already accepted, so it is not
+   * shown again. Once the plans have been visited, "Try again" is offered on
+   * that refusal too: a purchase can take a moment to reach the server.
+   */
+  const plansVisitedRef = useRef(false);
+  const [plansVisited, setPlansVisited] = useState(false);
+  useEffect(
+    () =>
+      navigation.addListener('focus', () => {
+        if (!plansVisitedRef.current) return;
+        plansVisitedRef.current = false;
+        setStartError(null);
+        setStartErrorCode(null);
+        setStartNonce((n) => n + 1);
+      }),
+    [navigation],
+  );
+
   const deadline = useMemo(
     () =>
+      // On the PHONE's clock, corrected by the server's time when the start
+      // answer carried it (assess/attemptDraft SERVER CLOCK; offset 0 = as before).
       payload
-        ? new Date(payload.started_at).getTime() + (payload.time_limit_seconds ?? 600) * 1000
+        ? deviceDeadlineMs(payload.started_at, payload.time_limit_seconds ?? 600, payload.clock_offset_ms)
         : null,
     [payload],
   );
@@ -261,7 +288,10 @@ export function FinalExamScreen({ navigation, route }: Props) {
         const stored = await loadAttemptDraft(payload.attempt_id);
         if (stored) answers.current = { ...(stored.answers as Record<string, AnswerValue>), ...answers.current };
       }
-      const submittedAt = new Date(submittedAtMs ?? Date.now()).toISOString();
+      // The finish moment on the PHONE's clock (the retry loop re-sends this
+      // same moment) and its stamp in the SERVER's time.
+      const finishMs = submittedAtMs ?? Date.now();
+      const submittedAt = new Date(toServerMs(finishMs, payload.clock_offset_ms)).toISOString();
       const args = {
         attemptId: payload.attempt_id,
         answers: answers.current,
@@ -320,7 +350,7 @@ export function FinalExamScreen({ navigation, route }: Props) {
             // on a timer for as long as they leave the screen open.
             submitted.current = false;
             const already = retryFinishMsRef.current != null;
-            setRetryFinishMs(submittedAtMs ?? Date.parse(submittedAt));
+            setRetryFinishMs(finishMs);
             // TELL THEM ONCE (corrected 2026-09-17). The retry fires every 15
             // seconds, and `notify` QUEUES — so on a disk-full device this put
             // the learner in an un-escapable dialog storm on the one screen they
@@ -674,7 +704,10 @@ export function FinalExamScreen({ navigation, route }: Props) {
     // Only the transient codes get a retry. A lockout, an already-earned
     // credential or an incomplete award are STATES, not failures — offering
     // "Try again" on those would promise something that cannot happen.
-    const canRetryStart = startErrorCode === 'offline' || startErrorCode === 'unknown';
+    const canRetryStart =
+      startErrorCode === 'offline' ||
+      startErrorCode === 'unknown' ||
+      (startErrorCode === 'academy_required' && plansVisited);
     return (
       <View style={styles.center}>
         <Text style={styles.errorText}>{startError}</Text>
@@ -702,7 +735,11 @@ export function FinalExamScreen({ navigation, route }: Props) {
               label="See membership plans"
               variant="primary"
               small
-              onPress={() => (navigation as any).navigate('Paywall')}
+              onPress={() => {
+                plansVisitedRef.current = true;
+                setPlansVisited(true);
+                (navigation as any).navigate('Paywall');
+              }}
             />
           )}
           <StudioButton label="Back" variant="secondary" small onPress={leave} />

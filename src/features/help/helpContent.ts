@@ -39,6 +39,26 @@ export type HelpEntry = {
   jump?: HelpJump;
 };
 
+/**
+ * Owner ruling 2026-12-02 (toddler HOLD H1/H3): "How do I cancel?" sent a
+ * signed-in account to the Paywall — a sales page — although the cancel path
+ * lives in Settings › MEMBERSHIP › Membership and billing (exit flow, ON
+ * 2026-10-24). For an account holder the jump now opens that page. A KNOWN
+ * guest has nothing to cancel and keeps today's jump (the entry's own).
+ * Same visibility rule as the Settings row: shown unless the tier is known
+ * to be a guest, so an account whose read is still loading is never sent to
+ * plan cards and prices.
+ */
+export const CANCEL_ACCOUNT_JUMP: HelpJump = { label: 'Membership and billing', route: 'MembershipBilling' };
+
+export function helpJumpFor(
+  entry: HelpEntry,
+  who: { knownGuest: boolean; exitFlow: boolean },
+): HelpJump | undefined {
+  if (entry.id === 'acct-cancel' && who.exitFlow && !who.knownGuest) return CANCEL_ACCOUNT_JUMP;
+  return entry.jump;
+}
+
 export type HelpCategory = {
   key: HelpCategoryKey;
   title: string;

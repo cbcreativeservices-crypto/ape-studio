@@ -25,6 +25,13 @@ import { useMemberGate } from './useTier';
 import { Modal } from '../../components/DimModal';
 import { GlassButton } from '../../components/GlassButton';
 import { colors, fonts } from '../../theme/tokens';
+/** The real glossary weekly limit, never a typed 14 (owner rulings 2026-12-02,
+ *  account). A lazy require, as labCatalog reaches the calc registry: this
+ *  sheet is in the app-start graph (Dashboard) and glossaryCap is not, so a
+ *  static import would add a module to the start graph (perfStartTrim cap). */
+function glossaryWeeklyLimit(): number {
+  return (require('../glossary/glossaryCap') as { GLOSSARY_WEEKLY_LIMIT: number }).GLOSSARY_WEEKLY_LIMIT;
+}
 
 /**
  * MY CUSTOM LIST VARIANT (popup review 2 D1, owner OK 2026-10-27). The list is
@@ -131,7 +138,7 @@ export function StudyAccessSheet({
             : 'To study it: tap UNLOCK ACADEMY ACCESS below and choose a membership. Everything on this topic opens the moment it is active.'}
         </Text>
         <Text style={styles.body}>
-          You can explore individual terms in the glossary for free (14 definitions a
+          You can explore individual terms in the glossary for free ({glossaryWeeklyLimit()} definitions a
           week). Academy membership unlocks the complete study path for this topic—including flashcards,
           homework (fill-in-the-blank and matching), scenarios, and the Topic Quiz.
         </Text>

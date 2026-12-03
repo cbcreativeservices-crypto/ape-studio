@@ -48,7 +48,7 @@ import {
 } from '../../features/commercial/purchase';
 import { PLANS as IAP_PLANS, type PlanId } from '../../features/commercial/iapProducts';
 import { localizePlans, type PlanCopy } from '../../features/commercial/storePrices';
-import { buyLabel, planIdOf, purchaseDisclosure, restoreEndedCopy, storeNameFor, storeNotResponding } from '../../features/commercial/paywallCopy';
+import { buyLabel, OFFER_CODE_SIGN_IN, planIdOf, purchaseDisclosure, restoreEndedCopy, storeNameFor, storeNotResponding } from '../../features/commercial/paywallCopy';
 import { fitValue } from '../../theme/legibility';
 import { useLatchedPress } from '../../lib/latch';
 import type { RootStackParamList } from '../../navigation/types';
@@ -536,6 +536,21 @@ export function PaywallScreen({ navigation, route }: Props) {
   // people only: a redemption is attached to an account, as Restore explains.
   const onOfferCode = async () => {
     const r = await openStoreOfferCode();
+    if (r === 'signed_out') {
+      // Same way back as Restore's "Sign in to restore".
+      confirmDialog(
+        OFFER_CODE_SIGN_IN.title,
+        OFFER_CODE_SIGN_IN.body,
+        'Sign in',
+        () => {
+          holdPaywallReturn(selected as PlanId, !!toLanding.current);
+          leftForAccount.current = true;
+          (navigation as any).navigate('Auth');
+        },
+        { cancelText: 'Not now' },
+      );
+      return;
+    }
     if (r !== 'opened') notify('Purchasing unavailable', storeNotResponding(Platform.OS));
   };
   const onOfferCodePress = useLatchedPress(onOfferCode);
@@ -580,7 +595,7 @@ export function PaywallScreen({ navigation, route }: Props) {
           </Pressable>
           <View style={styles.policyRow}>
             <Pressable onPress={() => openPolicy('terms')} accessibilityRole="link" hitSlop={8}>
-              <Text style={styles.policyLink}>Terms of Use</Text>
+              <Text style={styles.policyLink}>Terms of Service</Text>
             </Pressable>
             <Text style={styles.policyDot}>·</Text>
             <Pressable onPress={() => openPolicy('privacy')} accessibilityRole="link" hitSlop={8}>
@@ -705,7 +720,7 @@ export function PaywallScreen({ navigation, route }: Props) {
         <View style={styles.policyRow}>
           <Pressable onPress={() => openPolicy('terms')} accessibilityRole="link" hitSlop={8}>
             {/* Ratified by the owner 2026-09-14 */}
-            <Text style={styles.policyLink}>Terms of Use</Text>
+            <Text style={styles.policyLink}>Terms of Service</Text>
           </Pressable>
           <Text style={styles.policyDot}>·</Text>
           <Pressable onPress={() => openPolicy('privacy')} accessibilityRole="link" hitSlop={8}>

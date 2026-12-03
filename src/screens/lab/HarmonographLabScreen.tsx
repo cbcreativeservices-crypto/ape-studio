@@ -366,8 +366,13 @@ export function HarmonographLabScreen() {
   };
   // Ratio chip: KEEP OSC 1 (your speed), set OSC 2 to form the interval ratio
   // n1:n2 at the current scale (owner 2026-08-23). detune silences separately.
+  // OSC 2's floor wins over the chip (owner ruling 2026-12-02, labsSound
+  // [LEAD]): a ratio that would put OSC 2 under 0.5 Hz is refused (its chip
+  // is disabled and the tray says why) — "KEEPS OSC 1" stays true.
+  const ratioFits = (r: (typeof RATIOS)[number]) => n1 * BASE_F0 * (r.n2 / r.n1) >= OSC_F_MIN - 1e-9;
   const pickRatio = (i: number) => {
     const r = RATIOS[i];
+    if (!ratioFits(r)) return;
     const nn2 = n1 * (r.n2 / r.n1);
     setN2(nn2);
     retuneOrHush(n1, nn2);
@@ -581,13 +586,23 @@ export function HarmonographLabScreen() {
                   {RATIOS.map((r, i) => (
                     <LabChip
                       key={r.label}
-                      label={`${r.label} ${r.interval}`}
+                      // a refused chip is disabled (dimmed, announced), says why in its
+                      // label, and pickRatio does nothing anyway
+                      label={ratioFits(r) ? `${r.label} ${r.interval}` : `${r.label} · OSC 1 TOO SLOW`}
                       selected={matched?.label === r.label}
+                      disabled={!ratioFits(r)}
                       onPress={() => pickRatio(i)}
                       onLongPress={() => openLesson('ratio_lock')}
                     />
                   ))}
                 </View>
+                {RATIOS.some((r) => !ratioFits(r)) ? (
+                  <Text style={styles.caption}>
+                    {`OSC 2 can’t swing slower than ${fmtHz(OSC_F_MIN)}, so ${RATIOS.filter((r) => !ratioFits(r))
+                      .map((r) => `${r.label} needs OSC 1 at ${fmtHz(OSC_F_MIN * (r.n1 / r.n2))} or faster`)
+                      .join('; ')}. Speed up OSC 1 to use ${RATIOS.filter((r) => !ratioFits(r)).length > 1 ? 'them' : 'it'}.`}
+                  </Text>
+                ) : null}
                 <Text style={styles.sectionHead}>DETUNE</Text>
                 <View style={styles.chipRow}>
                   {DETUNES.map((d) => (

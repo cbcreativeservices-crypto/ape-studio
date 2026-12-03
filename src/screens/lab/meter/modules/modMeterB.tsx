@@ -222,7 +222,7 @@ const SPECTRUM_CAPTIONS: Record<SpectrumKey, string> = {
     'Guitar: a HARMONIC COMB — evenly spaced spikes at multiples of the ~196 Hz fundamental, mostly getting lower as they go up. Spiky but ORDERLY = a pitched instrument.',
   hum: 'AC hum: NEEDLE spikes at exact multiples of the power-line frequency (60, 120, 180, 240 Hz… here; 50, 100, 150 Hz… in most other countries). A steady FAMILY of thin spikes locked to the power grid — rarely just one.',
   feedback:
-    'Feedback: ONE towering narrow spike (here near 1.7–1.8 kHz) and nothing else notable. A single spike that GROWS over time is the PA about to scream — act before it does.',
+    'Feedback: ONE towering narrow spike (here at 1.75 kHz) and nothing else notable. A single spike that GROWS over time is the PA about to scream — act before it does.',
   pinknoise:
     'Pink noise: a smooth −3 dB/octave RAMP, falling evenly left to right — how an FFT-style analyzer like this one (equal-width bands) draws it. A 1/3-octave RTA draws pink noise flat. On this display it is the reference tilt — finished mixes usually sit near it, not flat.',
 };
@@ -235,9 +235,9 @@ const LOOK_FOR = [
 
 const CHECK_SPECTRUM_ID: CheckSpec = {
   question:
-    'Soundcheck. The analyzer shows a single NARROW spike at 1.7 kHz — and it is slowly GROWING while the rest of the curve holds still. What are you looking at?',
+    'Soundcheck. The analyzer shows a single NARROW spike at 1.75 kHz — and it is slowly GROWING while the rest of the curve holds still. What are you looking at?',
   options: [
-    'Feedback building at 1.7 kHz — act before it screams',
+    'Feedback building at 1.75 kHz — act before it screams',
     'AC hum leaking in from the electrical grid',
     'The kick drum’s click bump',
     'Pink noise from the PA',
@@ -249,7 +249,7 @@ const CHECK_SPECTRUM_ID: CheckSpec = {
     3: 'Pink noise is a smooth, sloped curve across the whole band, with no single spike.',
   },
   reveal:
-    'ONE towering narrow spike that grows over time is the feedback signature. Hum would be a FAMILY of spikes locked to the power-line frequency and its multiples (60/120/180 Hz here); a kick click is broad and rhythm-locked; pink noise is a smooth ramp. Notch 1.7 kHz or change the mic/speaker geometry NOW.',
+    'ONE towering narrow spike that grows over time is the feedback signature. Hum would be a FAMILY of spikes locked to the power-line frequency and its multiples (60/120/180 Hz here); a kick click is broad and rhythm-locked; pink noise is a smooth ramp. Notch 1.75 kHz or change the mic/speaker geometry NOW.',
   wrongHint: 'Count the spikes and watch the clock: how many are there, and is it growing?',
 };
 
@@ -535,7 +535,7 @@ const ROOM_BLURBS: Record<RoomKey, string> = {
   classroom: 'A hard-walled medium room, ~2 s bare — with a 250 Hz mode that rings ~4 s until DAMPING tames it. Watch the marked ridge come and go.',
   studio: 'A small concrete box. BARE it rings ~1.5 s; ride DAMPING to PANELS and it becomes the dead control room (~0.15 s) — with the bass still hanging on. That gap is why bass traps exist.',
   theater: 'A large hall shell: as bare concrete it booms 5–6 s like an empty gymnasium. Around 50% DAMPING (seats + curtains) it becomes the ~1 s seated theater; 100% is cinema-dead.',
-  living: 'A domestic room, EMPTY (~1 s). DAMPING furnishes it — sofa, rugs, curtains — down to ~0.3 s, but the 110 Hz mode keeps ringing: thin soft goods cannot reach it.',
+  living: 'A domestic room, EMPTY (~1 s). DAMPING furnishes it — sofa, rugs, curtains — down to ~0.3 s. Its low mode near 110 Hz outlasts the rest, so RIDGE names it, until DAMPING passes about 20 %; after that it still lingers a little longer than its neighbors, because thin soft goods barely reach it.',
 };
 const REVERB_KEYS: ReverbKey[] = ['none', 'room', 'plate', 'hall', 'spring'];
 const REVERB_LABELS: Record<ReverbKey, string> = {
@@ -578,7 +578,7 @@ const FIELD_GUIDE: { title: string; helpKey: string; caption: string }[] = [
     title: 'COMPARE ROOMS',
     helpKey: 'room_ring',
     caption:
-      'CATHEDRAL: the whole range rings for seconds, lows longest. STUDIO: everything collapses almost immediately. THEATER sits between; LIVING ROOM adds a low ring near 110 Hz. Same axes, wildly different mountains.',
+      'CATHEDRAL: the whole range rings for seconds, lows longest. STUDIO: everything collapses almost immediately. THEATER sits between; LIVING ROOM adds a low ring near 110 Hz, which RIDGE names until DAMPING passes about 20 %. Same axes, wildly different mountains.',
   },
   {
     title: 'EQ EFFECTS',

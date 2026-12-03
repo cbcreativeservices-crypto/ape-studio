@@ -3,8 +3,12 @@
  * PATH (owner 2026-11-29: "yes start the build"; spec
  * Downloads/2026-11-29_LAB_LEARNING_PATH_PROPOSAL.md section 4, HOLDs 1 and 3).
  *
- *   • ONE choice shared by Audio Fundamentals and Advanced Training Labs
- *     (HOLD 3); BY CATEGORY until the learner picks otherwise (HOLD 1).
+ *   • The saved choice belongs to Audio Fundamentals only; BY CATEGORY until
+ *     the learner picks otherwise (HOLD 1). Advanced Training Labs ALWAYS
+ *     opens on BY CATEGORY and never saves a tap (owner 2026-12-01: "advanced
+ *     labs should default to open on categories, not learning path"; this
+ *     replaced HOLD 3's one choice shared by both menus — EarLabScreen
+ *     `remembersView`).
  *   • createLocalStore (house helper, D47): a FAILED READ is unreadable, shows
  *     BY CATEGORY, and is never written over. The menu keeps a tap in its
  *     own state for that visit (EarLabScreen), so the switch still works.

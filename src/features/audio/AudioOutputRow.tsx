@@ -5,8 +5,9 @@
  *  • MUTED (default): a status line ("AUDIO OUTPUT · MUTED") plus the 5-second
  *    HoldToActivate button — holding the full 5s enables output.
  *  • ON: an "AUDIO OUTPUT · ON" row that taps to mute again, with a hint that it
- *    auto-mutes after IDLE_MS (20 minutes, owner 2026-07-30) idle or when the
- *    app is reopened.
+ *    names only the auto-mutes that really apply (audioOnHint in
+ *    leaveAppMute.ts: 20 min untouched unless bypassed, leaving the app when
+ *    that setting is on, and always an app restart).
  *
  * Styling follows features/settings/LowLightLayer.tsx so it sits consistently in
  * the Profile row stack.
@@ -24,6 +25,7 @@
  * enable rather than the enabling itself. Once acknowledged, the gate's fast
  * path enables immediately and the extra step is invisible.
  */
+import { useSyncExternalStore } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { HoldToActivate } from '../../components/HoldToActivate';
 import { colors, fonts } from '../../theme/tokens';
@@ -31,9 +33,11 @@ import { useAudioOutputGate } from './AudioOutputGate';
 import {
   IDLE_MS,
   enableAudioOutput,
+  isIdleBypass,
   noteAudioActivity,
   useAudioOutputEnabled,
 } from './audioOutputStore';
+import { audioOnHint, muteOnLeaveEnabled, subscribeMuteOnLeave } from './leaveAppMute';
 import { isAcknowledged, markSoundAsk } from './soundSafetyAck';
 import { panicMuteAudio } from './panicMute';
 
@@ -48,6 +52,9 @@ const RED = '#e0342f';
 export function AudioOutputRow() {
   const { requestAudioOutput } = useAudioOutputGate();
   const on = useAudioOutputEnabled();
+  // Follows Settings › "Mute audio when I leave the app" live, so the hint
+  // below only names auto-mutes that really happen (rulings 2026-12-02).
+  const muteOnLeaveOn = useSyncExternalStore(subscribeMuteOnLeave, muteOnLeaveEnabled, muteOnLeaveEnabled);
 
   if (on) {
     return (
@@ -68,7 +75,9 @@ export function AudioOutputRow() {
           <Text style={[styles.label, styles.labelOn]}>AUDIO OUTPUT · ON</Text>
           {/* Shake-to-mute is the immediate panic gesture (owner 2026-08-01) —
               users already know to return here to switch it off. */}
-          <Text style={styles.hint}>Shake to mute · auto-mutes after {IDLE_MIN} min idle or on reopen</Text>
+          <Text style={styles.hint}>
+            {audioOnHint({ muteOnLeaveOn, idleBypass: isIdleBypass(), idleMin: IDLE_MIN })}
+          </Text>
         </View>
         <View style={[styles.track, styles.trackOn]}>
           <View style={[styles.thumb, styles.thumbOn]} />

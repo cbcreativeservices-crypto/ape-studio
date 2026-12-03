@@ -27,10 +27,11 @@ test('C6: the study-access sheet never tells a guest their progress is saved', (
   assert.match(sheet, /\{guest \? 'With an account and membership, your progress is saved' : 'Your progress is saved'\}/);
 });
 
-test('C6: the sheet’s glossary number mirrors GLOSSARY_WEEKLY_LIMIT (kept literal: the start graph)', () => {
-  const m = sheet.match(/glossary for free \((\d+) definitions a/);
-  assert.ok(m, 'allowance sentence present');
-  assert.equal(Number(m![1]), GLOSSARY_WEEKLY_LIMIT);
+test('C6: the sheet’s glossary number IS GLOSSARY_WEEKLY_LIMIT (lazy require: the start graph)', () => {
+  // Owner rulings 2026-12-02 (account): read from the constant, no literal.
+  assert.ok(GLOSSARY_WEEKLY_LIMIT > 0);
+  assert.match(sheet, /glossary for free \(\{glossaryWeeklyLimit\(\)\} definitions a/);
+  assert.match(sheet, /require\('\.\.\/glossary\/glossaryCap'\) as \{ GLOSSARY_WEEKLY_LIMIT: number \}\)\.GLOSSARY_WEEKLY_LIMIT/);
 });
 
 test('C9: the manage-subscription fallback names the phone’s own store', () => {

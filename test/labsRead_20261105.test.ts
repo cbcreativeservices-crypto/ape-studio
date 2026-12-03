@@ -61,6 +61,7 @@ registerHooks({
 const carry = await import('../src/features/lab/sessionCarry.ts');
 const lc = await import('../src/features/lab/labCompletion.ts');
 const { completedLabsFace } = await import('../src/features/lab/completedLabs.ts');
+const AS = (await import('@react-native-async-storage/async-storage' as string)).default as { removeItem(k: string): Promise<void> };
 
 const read = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8').replace(/\r\n/g, '\n');
 const tick = () => new Promise((r) => setTimeout(r, 0));
@@ -117,12 +118,20 @@ describe('the server read says how it went', () => {
   });
 
   it('a read left over from the departing account changes nothing', async () => {
-    lc.resetLocal();
+    // The account wipe as the app runs it: the ape:* sweep, THEN the reset.
+    // (labCompletion is on createLocalStore since 2026-12-02, rulings fix
+    // labsShell R1: after a reset it reads the swept key again, so a test
+    // that skipped the sweep would read the earlier test's record back.)
+    const wipe = async () => {
+      await AS.removeItem('ape:labProgress');
+      lc.resetLocal();
+    };
+    await wipe();
     let answer!: (a: Answer) => void;
     net.next = () => new Promise((r) => (answer = r));
     const out = lc.retryLabServerCredit();
     await tick();
-    lc.resetLocal();
+    await wipe();
     assert.equal(lc.labServerCreditRead(), 'pending');
     answer({ data: [{ labs: { key: 'af_cables' } }], error: null });
     await out;

@@ -12,14 +12,15 @@ describe('H13-1 Career Finder: a ★ on an unreadable record is never shown as S
   it('Results: the family button says NOT SAVED while the store cannot save', () => {
     const src = read('src/screens/careerfinder/CareerFinderResultsScreen.tsx');
     assert.match(src, /const saving = useCareerFinderSaving\(\);/);
-    assert.match(src, /\{saved \? \(saving \? '★ SAVED' : '★ NOT SAVED'\) : '☆ SAVE'\}/);
+    // Rulings 2026-12-02: a KNOWN guest reads STARRED / STAR, never SAVED (D57).
+    assert.match(src, /\{saved \? \(saving \? \(guest \? '★ STARRED' : '★ SAVED'\) : '★ NOT SAVED'\) : guest \? '☆ STAR' : '☆ SAVE'\}/);
     assert.doesNotMatch(src, /\{saved \? '★ SAVED' : '☆ SAVE'\}/);
   });
 
   it('Hub: families starred on an unreadable record are not listed under SAVED FAMILIES', () => {
     const src = read('src/screens/careerfinder/CareerFinderScreen.tsx');
     // Comp A Career Finder text review 2026-11-14 (owner: "assign an agent in the background to work on this"): "device", not "phone" (Pattern 2).
-    assert.match(src, /\{saving \? 'SAVED FAMILIES' : 'STARRED FAMILIES — NOT SAVED ON THIS DEVICE'\}/);
+    assert.match(src, /\{saving \? \(guest \? 'STARRED FAMILIES — KEPT UNTIL YOU CLOSE THE APP' : 'SAVED FAMILIES'\) : 'STARRED FAMILIES — NOT SAVED ON THIS DEVICE'\}/);
   });
 
   it('Family page: a filled ★ that was not written says so', () => {

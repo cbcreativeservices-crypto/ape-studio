@@ -1542,6 +1542,10 @@ export function GlossaryScreen({ route, navigation }: Props) {
   // re-assert a figure here.)
   const [filter, setFilter] = useState<Filter>(presetTopicId ? 'topic' : 'all');
   const [topicPickerOpen, setTopicPickerOpen] = useState(false);
+  // The filter that was showing when the Topic chip was tapped (owner ruling
+  // 2026-12-02, (a)): closing the topic list with NOTHING picked goes back to
+  // it, instead of leaving the whole list headed "· Topic" with Topic lit.
+  const preTopicFilterRef = useRef<Filter>('all');
   // Member gate for the topic filter (user request 2026-07-25): free/lapsed/
   // anonymous commercial users may VIEW the topic list but not activate a topic;
   // tapping a locked row raises this brief membership hint.
@@ -1843,6 +1847,10 @@ ${COPY.glossaryFreeAllowance}`,
     }, []),
   );
   const [resetAt, setResetAt] = useState<number | null>(null);
+  // The weekly limit the meter itself reported when the lock went up (owner
+  // ruling 2026-12-02): the lock card says "all N" from the server's answer
+  // when it has one; null = not known, and the card uses the app's constant.
+  const [lockLimit, setLockLimit] = useState<number | null>(null);
   const lastViewedTermRef = useRef<string | null>(null);
   /**
    * This reader's weekly count as last REPORTED by the meter itself — the
@@ -1905,6 +1913,7 @@ ${COPY.glossaryFreeAllowance}`,
       if (!u.allowed) {
         // Out of lookups → LOCK the glossary (owner 2026-09-10). Don't open.
         setResetAt(u.windowStart != null ? u.windowStart + GLOSSARY_WEEK_MS : null);
+        setLockLimit(u.limit);
         setLocked(true);
         return false;
       }
@@ -2123,6 +2132,7 @@ ${COPY.glossaryFreeAllowance}`,
         const st = await getGlossaryStatus('server');
         if (!st.unavailable) meterCountRef.current = { used: st.used, limit: st.limit };
         setResetAt(!st.unavailable && st.windowStart != null ? st.windowStart + GLOSSARY_WEEK_MS : null);
+        setLockLimit(st.unavailable ? null : st.limit);
         setLocked(true);
         return false;
       }
@@ -2605,6 +2615,7 @@ ${COPY.glossaryFreeAllowance}`,
             meterCountRef.current = st.unavailable ? null : { used: st.used, limit: st.limit };
             if (!st.unavailable && !st.allowed) {
               setResetAt(st.windowStart != null ? st.windowStart + GLOSSARY_WEEK_MS : null);
+              setLockLimit(st.limit);
               setLocked(true);
             } else {
               setLocked(false);
@@ -2756,6 +2767,20 @@ ${COPY.glossaryFreeAllowance}`,
     setSelTopicId(null); // a clean cross-topic view — no lingering topic selection
     setTopicPickerOpen(false);
   }, []);
+  /**
+   * Close the topic list WITHOUT picking (✕ on the view-only list, Android
+   * BACK). Owner ruling 2026-12-02 (a): with no topic chosen — always the case
+   * for a non-member, whose rows only show the members hint — the screen goes
+   * back to the filter that was showing before Topic was tapped (All,
+   * Equations & Formulas, Bookmarks…). A topic already chosen stays chosen.
+   */
+  const closeTopicPicker = useCallback(() => {
+    setTopicPickerOpen(false);
+    if (selTopicId == null) {
+      const prev = preTopicFilterRef.current;
+      setFilter(prev === 'topic' ? 'all' : prev);
+    }
+  }, [selTopicId]);
   // Sits IN the A–Z topic list under its full title, with the T's (owner
   // 2026-10-11) — no longer pinned at the top. Index of the first topic that
   // sorts after it; -1 = it goes last.
@@ -3791,7 +3816,7 @@ ${COPY.glossaryFreeAllowance}`,
       return true;
     }
     if (filter === 'topic' && topicPickerOpen) {
-      setTopicPickerOpen(false);
+      closeTopicPicker();
       return true;
     }
     return false;
@@ -4148,6 +4173,7 @@ ${COPY.glossaryFreeAllowance}`,
     <GlossaryLockView
       visible={locked && isFocused && !lockHandoff}
       resetAt={resetAt}
+      limit={lockLimit}
       onExit={exitGlossary}
       onMembership={() => {
         if (lockHandoff) return; // a second tap during the hand-off
@@ -4400,6 +4426,10 @@ ${COPY.glossaryFreeAllowance}`,
           active={filter === 'topic' || filter === 'equations'}
           accent="#ffc64d"
           onPress={() => {
+            // Remember what was showing, so closing with nothing picked can go
+            // back to it (owner ruling 2026-12-02). Re-opening the list while a
+            // topic is already shown keeps the older answer.
+            if (filter !== 'topic') preTopicFilterRef.current = filter;
             setFilter('topic');
             setTopicPickerOpen(true); // reopen the A–Z list to re-pick
           }}
@@ -4861,7 +4891,7 @@ ${COPY.glossaryFreeAllowance}`,
               <View style={styles.topicLockedHeader}>
                 <Text style={styles.topicOverlayTitle}>SELECT A TOPIC · A–Z</Text>
                 <Pressable
-                  onPress={() => setTopicPickerOpen(false)}
+                  onPress={closeTopicPicker}
                   hitSlop={12}
                   accessibilityRole="button"
                   accessibilityLabel="Close topic list"

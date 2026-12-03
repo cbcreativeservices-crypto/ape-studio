@@ -73,6 +73,7 @@ import {
   toggleBookmark,
   toggleTermList,
   removeBookmarks,
+  removeManyFromTermList,
   useBookmarks,
   useBookmarksUnreadable,
   useTermList,
@@ -1628,9 +1629,15 @@ export function FlashcardsScreen({ navigation, route }: Props) {
    *  — known:false is never emitted. */
   const resetDeck = useCallback(() => {
     const deckFlagIds = (items ?? []).map((it) => it.id).filter((id) => bookmarked.has(id));
+    // ✓ KNOWN COMES OFF TOO (owner 2026-12-02, ruling (a)): MARK KNOWN writes
+    // the hidden list AND the shared ✓ Known list, so clearing only the hidden
+    // list brought the cards back still reading MARK UNKNOWN and still in the
+    // KNOWN chip. The deck's own cards only; other topics' ✓ marks are kept.
+    const deckKnownIds = (items ?? []).map((it) => it.id).filter((id) => hidden.has(id) || knownList.has(id));
+    const knownCount = Math.max(deckKnownIds.length, hidden.size);
     // Nothing hidden/flagged to clear → still restart the deck at card 1 so the
     // button always does something visible (was silently no-op before).
-    if (hidden.size === 0 && deckFlagIds.length === 0) {
+    if (knownCount === 0 && deckFlagIds.length === 0) {
       resetToStart();
       return;
     }
@@ -1640,18 +1647,19 @@ export function FlashcardsScreen({ navigation, route }: Props) {
     // the empty-deck early return above.
     confirmDialog(
       'Reset deck?',
-      `Puts ${hidden.size} known card${hidden.size === 1 ? '' : 's'} back in the deck and clears ${deckFlagIds.length} flag${deckFlagIds.length === 1 ? '' : 's'} from this topic. Progress already earned is kept.`,
+      `Puts ${knownCount} known card${knownCount === 1 ? '' : 's'} back in the deck (their ✓ Known marks come off too) and clears ${deckFlagIds.length} flag${deckFlagIds.length === 1 ? '' : 's'} from this topic. Progress already earned is kept.`,
       'Reset',
       () => {
         const empty = new Set<string>();
         setHidden(empty);
         persistHidden(empty);
+        if (deckKnownIds.length > 0) removeManyFromTermList('known', deckKnownIds);
         removeBookmarks(achievementId, deckFlagIds);
         resetToStart();
       },
       { destructive: true },
     );
-  }, [hidden, bookmarked, items, persistHidden, resetToStart]);
+  }, [hidden, knownList, bookmarked, items, persistHidden, resetToStart]);
 
   // ---- Full-screen guide + shake-to-known (Booth 2026-07-11) ----
   useEffect(() => {
@@ -2362,6 +2370,7 @@ export function FlashcardsScreen({ navigation, route }: Props) {
               answered={paceAnswered}
               total={deck.length}
               elapsed={elapsed}
+              onReset={handlePaceReset}
               variant="fullscreen"
             />
           ) : null}

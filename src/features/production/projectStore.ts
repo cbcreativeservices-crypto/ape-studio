@@ -21,7 +21,8 @@ import type {
   ValueMap,
 } from './types';
 import { newProjectId, valueKey } from './types';
-import { holdSessionWork, peekSessionWork, registerSessionCarry, releaseSessionWork } from '../lab/sessionCarry';
+import { holdSessionWork, peekSessionWork, registerSessionCarry, releaseSessionWork, sessionCarryEpoch } from '../lab/sessionCarry';
+import { getLabPreview } from '../lab/labPreviewStore';
 import { reportUnhandledSaveFailure } from '../storage/saveFailureNotice';
 
 export const PROJECT_KEYS: Record<LabKind, string> = {
@@ -241,7 +242,10 @@ export type ProjectStore = {
   carryIn(held: HeldProjects): Promise<boolean>;
 };
 
-export function createProjectStore(kv: KeyValueStore): ProjectStore {
+/** `sessionOnly` (a members-only preview): nothing is held for a sign-in and
+ *  nothing is let go of in the ledger, since nothing here reaches the device. */
+export function createProjectStore(kv: KeyValueStore, opts?: { sessionOnly?: boolean }): ProjectStore {
+  const sessionOnly = opts?.sessionOnly === true;
   const list = (lab: LabKind) => loadList(kv, PROJECT_KEYS[lab]);
   const write = (lab: LabKind, l: ProductionProject[]) => saveList(kv, PROJECT_KEYS[lab], l);
 
@@ -288,7 +292,7 @@ export function createProjectStore(kv: KeyValueStore): ProjectStore {
       const next = { ...fn(all[i]), updatedAt: Date.now() };
       all[i] = next;
       const ok = await write(lab, all);
-      if (ok) holdProject({ project: next });
+      if (ok && !sessionOnly) holdProject({ project: next });
       return ok ? next : null;
     });
   }
@@ -315,7 +319,7 @@ export function createProjectStore(kv: KeyValueStore): ProjectStore {
         if (i >= 0) all[i] = row;
         else all.unshift(row);
         const ok = await write(p.lab, all);
-        if (ok) holdProject({ project: row });
+        if (ok && !sessionOnly) holdProject({ project: row });
         return ok;
       });
     },
@@ -334,7 +338,7 @@ export function createProjectStore(kv: KeyValueStore): ProjectStore {
         const ok = await write(lab, all.filter((p) => p.id !== id));
         // A REMOVAL: let go of in the ledger even after the account is
         // settled (a guestOnly hold refuses everything then; 2026-10-04).
-        if (ok) releaseSessionWork<HeldProjects>(CARRY_KEY, (prev) => withHeldProject(prev, { drop: { lab, id } }));
+        if (ok && !sessionOnly) releaseSessionWork<HeldProjects>(CARRY_KEY, (prev) => withHeldProject(prev, { drop: { lab, id } }));
         return ok;
       });
     },
@@ -360,7 +364,7 @@ export function createProjectStore(kv: KeyValueStore): ProjectStore {
       };
       all.unshift(copy);
       if (!(await write(lab, all))) return null;
-      holdProject({ project: copy });
+      if (!sessionOnly) holdProject({ project: copy });
       return copy;
       });
     },
@@ -426,6 +430,28 @@ export function createProjectStore(kv: KeyValueStore): ProjectStore {
   };
 }
 
+/**
+ * A members-only PREVIEW is SESSION ONLY (owner ruling 2026-12-02, H1; D57,
+ * like every other saving lab: Room Design, Stage Plot, Drum Tuning). Reads
+ * fall through to the device, so a lapsed member still sees their projects;
+ * every write lands in this app session's memory only and never on the
+ * device. The same overlay serves every preview until the app closes.
+ */
+export function sessionOverlayStore(device: KeyValueStore): KeyValueStore {
+  const m = new Map<string, string | null>();
+  return {
+    async getItem(k) {
+      return m.has(k) ? m.get(k)! : device.getItem(k);
+    },
+    async setItem(k, v) {
+      m.set(k, v);
+    },
+    async removeItem(k) {
+      m.set(k, null);
+    },
+  };
+}
+
 /** In-memory adapter (tests, and a safe fallback if AsyncStorage is missing). */
 export function memoryStore(): KeyValueStore {
   const m = new Map<string, string>();
@@ -442,26 +468,48 @@ export function memoryStore(): KeyValueStore {
   };
 }
 
+let deviceKv: KeyValueStore | undefined;
 let defaultStore: ProjectStore | undefined;
-/** The app's store on AsyncStorage (lazy — keeps this module importable in node). */
-export function projectStore(): ProjectStore {
-  if (!defaultStore) {
-    let kv: KeyValueStore;
+let previewStore: ProjectStore | undefined;
+/** The sessionCarry epoch the preview overlay belongs to: a sign-out or a
+ *  change of account starts a fresh overlay, so the next person never sees
+ *  the last one's preview copy (checker 2026-12-02). */
+let previewEpoch = -1;
+function device(): KeyValueStore {
+  if (!deviceKv) {
     try {
       // eslint-disable-next-line @typescript-eslint/no-var-requires
-      const AsyncStorage = require('@react-native-async-storage/async-storage').default as KeyValueStore;
-      kv = AsyncStorage;
+      deviceKv = require('@react-native-async-storage/async-storage').default as KeyValueStore;
     } catch {
-      kv = memoryStore();
+      deviceKv = memoryStore();
     }
-    defaultStore = createProjectStore(kv);
   }
+  return deviceKv;
+}
+/** The app's store on AsyncStorage (lazy — keeps this module importable in
+ *  node). During a members-only preview: the session-only store above. */
+export function projectStore(): ProjectStore {
+  if (getLabPreview().active) {
+    if (!previewStore || previewEpoch !== sessionCarryEpoch()) {
+      previewStore = createProjectStore(sessionOverlayStore(device()), { sessionOnly: true });
+      previewEpoch = sessionCarryEpoch();
+    }
+    return previewStore;
+  }
+  return deviceProjectStore();
+}
+/** Always the device store, preview or not. */
+function deviceProjectStore(): ProjectStore {
+  if (!defaultStore) defaultStore = createProjectStore(device());
   return defaultStore;
 }
 
 // The ledger's writer (see CARRY_KEY): registered at module load, like every
-// lab store's.
-registerSessionCarry<HeldProjects>(CARRY_KEY, (held) => projectStore().carryIn(held));
+// lab store's. Always the DEVICE store (checker 2026-12-02): a guest's held
+// work carried into their account while a preview happens to be open must
+// land on the device, not in the preview's session-only copy (the ledger
+// marks it written either way).
+registerSessionCarry<HeldProjects>(CARRY_KEY, (held) => deviceProjectStore().carryIn(held));
 
 /** Screen hook: the list for one lab, plus a reload. */
 export function useProductionProjects(lab: LabKind) {

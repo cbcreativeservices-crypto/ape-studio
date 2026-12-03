@@ -211,6 +211,23 @@ export function fmtCarried(x: number, quantity: string): string {
   return whole !== null ? String(whole) : fmt(x, 6);
 }
 
+/** What ⤵ USE wrote into an input (rulings fix 2026-12-02, toddler H5): the
+ *  text, the unit it was written in, and the exact quantity behind it. */
+export type UsedValue = { raw: string; unitIdx: number; baseValue: number };
+/**
+ * The text a ⤵ USE'd input shows after its unit chip is cycled, or null to keep
+ * the typed digits. A used value is a QUANTITY, not digits — like a saved
+ * project value in the workflow runner — so a used 10 m becomes 32.8084 ft,
+ * never "10 ft". It converts from the remembered EXACT base value (never by
+ * re-reading the 6-figure text), so cycling all the way round gives back the
+ * very text USE wrote. Once the user has typed over it (different text, or the
+ * text now sits in another unit) the digits are theirs and stay as they are.
+ */
+export function usedValueOnCycle(used: UsedValue | undefined, raw: string, curIdx: number, next: UnitDef, quantity: string): string | null {
+  if (!used || used.raw !== raw || used.unitIdx !== curIdx) return null;
+  return fmtCarried(next.fromBase(used.baseValue), quantity);
+}
+
 /** P17 — a value that is a whole number up to float noise IS that whole number;
  *  anything else comes back unchanged. Same 1e-9 RELATIVE rule as wholeCount
  *  (floor 1 so values near 0 snap too). Call it before Math.ceil / Math.floor /
@@ -342,7 +359,22 @@ export const CALC_LIMITS = {
   /** Amplifier voltage gain: spec sheets run 26–44 dB (audit decision 24). */
   ampGainDb: [0, 100],
   q: [0.1, 100],
+  /** 70 V / 100 V line HEADROOM (rulings fix 2026-12-02, toddler H1). Real
+   *  constant-voltage design keeps about 1 dB (load the amp to ≈ 80 %), up to
+   *  about 3 dB (≈ 50 %) for loud music with big peaks. 10 dB already asks for
+   *  an amplifier ten times the speaker load (10 % loading) — past any real
+   *  design — while 40 dB asked for 10,000× and ≈ 3,083 dB printed "— W". */
+  cvHeadroomDb: [0, 10],
+  /** Network-audio BIT DEPTH on the wire (rulings fix 2026-12-02, toddler H4):
+   *  RTP audio formats run from L8 (8-bit) to L24 (AES67), and Dante / AVB
+   *  carry 16, 24 or 32 bits. Nothing on an audio network carries more than
+   *  32 bits a sample, so 91 bits is a typing slip, not a format. */
+  netBitDepth: [8, 32],
 } as const;
+export const CV_HEADROOM_OUTSIDE_LIMIT =
+  'HEADROOM must be from 0 to 10 dB. 10 dB already asks for an amplifier ten times the speaker load, and most 70 V systems keep about 1 to 3 dB. Check the headroom you entered.';
+export const NET_BIT_DEPTH_OUTSIDE_LIMIT =
+  'BIT DEPTH must be from 8 to 32 bits. Audio networks carry 16, 24 or 32 bits per sample, and 24 is the usual choice. Check the bit depth you entered.';
 /** True when a value sits outside a limit (or is not a number at all). */
 export function outsideLimit(x: number, limit: readonly [number, number]): boolean {
   return !(x >= limit[0] && x <= limit[1]);
@@ -610,6 +642,19 @@ export const NON_NEGATIVE_KINDS: ReadonlySet<QuantityKind> = new Set<QuantityKin
   'bpm', 'samples', 'samplerate', 'bitdepth', 'datasize', 'datarate',
 ]);
 export const NEGATIVE_MSG = 'Can’t be negative.';
+/** A SAVED PROJECT value that no calculator could ever take (rulings fix
+ *  2026-12-02, toddler H2): a negative length, power, impedance, frequency or
+ *  time (the never-negative kinds above), or a temperature below absolute
+ *  zero. `base` is in the kind's BASE unit (m, W, Ω, Hz, s, °C). Returns the
+ *  sentence to show, or null. A signed kind (an SPL, a voltage, a percent, a
+ *  dB sensitivity) and the catch-all 'number' (it also holds LUFS) take a
+ *  negative, so they are never refused. */
+export function projectValueProblem(kind: QuantityKind, base: number): string | null {
+  if (!Number.isFinite(base)) return null;
+  if (NON_NEGATIVE_KINDS.has(kind) && base < 0) return NEGATIVE_MSG;
+  if (kind === 'temperature' && base < ABS_ZERO_C) return 'Can’t be colder than absolute zero (−273.15 °C, −459.67 °F).';
+  return null;
+}
 /** True when this field can never hold a negative — by its kind, or by its own
  *  `nonNegative` flag (a µF capacitance or a channel count rides the signed
  *  'number' kind, so the kind alone let −1 µF compute a negative cutoff). */

@@ -32,6 +32,7 @@ import { TabletGrid } from '../../../components/TabletGrid';
 import { safeGoBack } from '../../../lib/safeGoBack';
 import { LabUnderstandingBlock } from '../../../components/LabUnderstandingBlock';
 import { EXPERIMENTS, experimentRoute } from '../../../features/cymatics/presets';
+import { useDecorativeMotion } from '../../../features/settings/decorativeMotion';
 import { HOME_HERO_NOTE, HOME_PATH, HOME_PATH_HEAD, HOME_STUDIOS, STUDIOS_HEADING, type HomeStudio } from './homePath';
 
 const HERO_N = 48;
@@ -57,6 +58,9 @@ function HeroPlate({ width }: { width: number }) {
   // It is also the lab's only Low-Light concern: this is the one thing in
   // cymatics that starts moving before the learner asks for anything.
   const focused = useIsFocused();
+  // Decorative: it moves before the learner asks for anything, so it obeys
+  // Reduce animations / Low-Light (owner ruling 2026-12-02, labsSound [LEAD]).
+  const decorative = useDecorativeMotion();
   // The classic square aluminum plate parked on its second excitable mode.
   const spec = DEFAULT_PLATE;
   const { grid, strength, near } = useMemo(() => {
@@ -87,7 +91,7 @@ function HeroPlate({ width }: { width: number }) {
       near={near}
       amplitude={0.8}
       view="particles"
-      running={focused}
+      running={focused && decorative}
       slowMo={false}
       particleCount={2200}
       particleSize={0.4}

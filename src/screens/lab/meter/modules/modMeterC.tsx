@@ -29,6 +29,7 @@ import { registerLocalStoreReset } from '../../../../features/storage/localStore
 import { markLabUnit, PASS_UNIT } from '../../../../features/lab/labCompletion';
 import { holdSessionWork, registerSessionCarry } from '../../../../features/lab/sessionCarry';
 import { CollapsibleSection } from '../../LabShell';
+import { ProgressUnreadableNote } from '../../kit/ProgressUnreadableNote';
 import { CheckQuestion, VizUnavailableCard, type CheckSpec } from '../../foundations/bits';
 import { GoalCheck, useGoalMet } from '../moduleGoal';
 import { MythReality, dstyles } from '../../digital/bits';
@@ -648,7 +649,7 @@ export function ScopeModule(p: MeterModuleProps) {
       <View style={styles.well}>
         <Text style={dstyles.caption}>
           {xy
-            ? 'Left drives X, right drives Y: a thin 45° line = MONO (L and R identical). The OPPOSITE diagonal = anti-phase — the mono-death picture. A cloud between them is real stereo. A studio goniometer rotates this plot 45°, so there mono stands upright instead. Riding WIDTH or PHASE switches X-Y mode on; picking a SIGNAL goes back to TIME.'
+            ? 'Left drives X, right drives Y: a thin 45° line = MONO (L and R identical). The OPPOSITE diagonal = anti-phase — the mono-death picture. A cloud between them is real stereo. A studio goniometer rotates this plot 45°, so there mono stands upright instead. The X-Y key switches this view on and off (WIDTH and PHASE work only here); picking a SIGNAL goes back to TIME.'
             : 'Reading flat-tops: when the trace slams into a ceiling and flattens, the signal has clipped RIGHT THERE or earlier — whatever the meters further down the chain claim.'}
         </Text>
 
@@ -704,6 +705,9 @@ let solvedCache: Set<string> | null = null;
 /** Bumped by resetLocal: a persist still reading when the wipe ran never
  *  writes the departing user's set into the cleared key. */
 let solvedGen = 0;
+/** The last hydrate's read THREW (owner ruling 2026-12-02, labsSound [LEAD]):
+ *  the Detective shows the shared "couldn't read" note, never a count. */
+let solvedUnreadable = false;
 /** The stored ids; `null` when the read itself THREW (not a damaged blob). */
 async function readSolved(): Promise<string[] | null> {
   let raw: string | null;
@@ -720,7 +724,10 @@ async function readSolved(): Promise<string[] | null> {
   }
 }
 async function hydrateSolved(): Promise<Set<string>> {
-  if (solvedCache) return solvedCache;
+  if (solvedCache) {
+    solvedUnreadable = false;
+    return solvedCache;
+  }
   const gen = solvedGen;
   const stored = await readSolved();
   // The account was wiped while this read was out (hunt 12, K4/K5): what it
@@ -729,6 +736,7 @@ async function hydrateSolved(): Promise<Set<string>> {
   if (gen !== solvedGen) return new Set();
   // An unreadable store is NOT cached as empty (full-app run 1, 2026-10-01):
   // the next mount reads again.
+  solvedUnreadable = !stored;
   if (!stored) return new Set();
   solvedCache = new Set(stored);
   return solvedCache;
@@ -1367,6 +1375,7 @@ export function DetectiveModule(p: MeterModuleProps) {
     let live = true;
     void hydrateSolved().then((set) => {
       if (!live) return;
+      setSolvedRead(solvedUnreadable ? 'unreadable' : 'ok');
       set.forEach((k) => solvedRef.current.add(k));
       setSolvedN(solvedRef.current.size);
       // A whole case already answered right (saved on this device) is work done.
@@ -1392,6 +1401,9 @@ export function DetectiveModule(p: MeterModuleProps) {
   // backing out of the module at 27/28 threw the whole run away.
   const solvedRef = useRef<Set<string>>(new Set(solvedCache ?? []));
   const [solvedN, setSolvedN] = useState(solvedRef.current.size);
+  // THREE FACES (D51): reading → no count yet; the read FAILED → the shared
+  // note, never a count that looks like "nothing solved" (owner ruling 2026-12-02).
+  const [solvedRead, setSolvedRead] = useState<'loading' | 'ok' | 'unreadable'>(solvedCache ? 'ok' : 'loading');
   // "Done = work done" (owner's decision 1, phase 3, 2026-11-14): in the
   // Visual Audio Analysis lab this module counts once ONE whole case — all
   // four of its questions — is answered right (the standalone Signal
@@ -1453,7 +1465,9 @@ export function DetectiveModule(p: MeterModuleProps) {
     // Position only, never "N of total" (D117).
     { k: 'CASE', v: `${idx + 1}`, helpKey: 'detective' },
     { k: 'QUESTION', v: `${step + 1}`, helpKey: 'detective' },
-    { k: 'SOLVED', v: `${solvedN}`, tint: solvedN >= n * qCount ? '#5bff85' : undefined, helpKey: 'detective' },
+    solvedRead === 'ok'
+      ? { k: 'SOLVED', v: `${solvedN}`, tint: solvedN >= n * qCount ? '#5bff85' : undefined, helpKey: 'detective' }
+      : { k: 'SOLVED', v: '—', helpKey: 'detective' },
   ];
 
   return (
@@ -1481,6 +1495,7 @@ export function DetectiveModule(p: MeterModuleProps) {
         scrollWellRef.current = api.scrollWellTo;
         return (
       <View style={styles.well}>
+        {solvedRead === 'unreadable' ? <ProgressUnreadableNote /> : null}
         {/* ONE question at a time (owner 2026-08-05) — keyed per case+step so it
             resets cleanly. Move between the case's four questions with the dock keys. */}
         <CheckQuestion key={`${idx}-${step}`} spec={specs[step]} onSolved={onSolved} />

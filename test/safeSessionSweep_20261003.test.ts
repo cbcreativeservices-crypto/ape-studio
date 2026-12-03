@@ -282,9 +282,11 @@ test('F · myVerifierKind: an unknown session is "unknown" (read failed), not "n
 test('G · Guest Mode after a failed signOut refuses on an unknown session — never wipes over a stored account', () => {
   const src = read('src/screens/auth/AuthScreen.tsx').replace(/\r\n/g, '\n');
   const at = src.indexOf("'AuthScreen/guest'");
-  const seg = src.slice(at - 200, at + 400);
+  const seg = src.slice(at - 200, at + 900);
   assert.match(seg, /safeSessionResult\(supabase\.auth\.getSession\(\), 'AuthScreen\/guest'\)/);
-  assert.match(seg, /if \(timedOut \|\| isRealAccount\(still\.session\)\) \{\s*consumeIntentionalSignOut\(\);[^\n]*\n\s*setError\('Couldn’t reach the Academy — check your connection and try again\.'\);\s*return;/);
+  // The stuck-keychain case words it honestly (owner rulings 2026-12-02, account);
+  // the connection wording stays for everything else. Still refuses + returns.
+  assert.match(seg, /if \(timedOut \|\| isRealAccount\(still\.session\)\) \{\s*consumeIntentionalSignOut\(\);[^\n]*\n[\s\S]*?setError\(\n\s*outError\.message === SIGN_OUT_STUCK_MESSAGE\n\s*\? SIGN_OUT_STUCK_WORDS\n\s*: 'Couldn’t reach the Academy — check your connection and try again\.',\n\s*\);\s*return;/);
 });
 
 test('H · Home: an unknown session never flips the guest gate on', () => {

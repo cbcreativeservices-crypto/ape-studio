@@ -40,6 +40,10 @@ export const FINDER_INTRO = {
   scope: 'This is a career-exploration tool. It does not measure your worth, guarantee success or decide what you can learn. It gives no percentages, verdicts or talent scores, only possibilities to explore, each with a place to start learning.',
 };
 
+/** The reset question for a KNOWN guest (rulings 2026-12-02): nothing of a
+ *  guest's is "saved", so the starred families are "kept until you close the app". */
+export const GUEST_RESET_MESSAGE = 'Clears your answers and results. Starred families are kept until you close the app.';
+
 /** Confirm-then-run, web-safe (react-native-web's Alert is a no-op). */
 export function confirmReset(onConfirm: () => void, message = 'Clears your answers and results on this device. Saved families are kept.') {
   if (Platform.OS === 'web') {
@@ -122,7 +126,7 @@ export function CareerFinderScreen() {
               nothing over it (`saving` false), so "Progress is saved as you
               go" was untrue — and answers given before may still be on the
               phone. Same wording rule as the in-progress note above. */}
-          <CtaButton label="START CAREER FINDER" tone="green" onPress={start} hint={saving ? `Begins the ${QUESTION_COUNT} questions. Progress is saved as you go.` : `Begins the ${QUESTION_COUNT} questions. Your answers can’t be saved on this device right now.`} />
+          <CtaButton label="START CAREER FINDER" tone="green" onPress={start} hint={saving ? (guest ? `Begins the ${QUESTION_COUNT} questions. Your answers are kept until you close the app.` : `Begins the ${QUESTION_COUNT} questions. Progress is saved as you go.`) : `Begins the ${QUESTION_COUNT} questions. Your answers can’t be saved on this device right now.`} />
           <Text style={styles.note}>{saving ? (guest ? FINDER_INTRO.guestTrust : upsell ? FINDER_INTRO.trust : 'Your answers stay on this device.') : 'Your saved answers couldn’t be read on this device, so new answers aren’t being saved. Reopen the Career Finder to retry.'}</Text>
         </View>
       )}
@@ -141,7 +145,8 @@ export function CareerFinderScreen() {
         <View style={{ gap: 8 }}>
           {/* Starred on an UNREADABLE record they live in memory only (hunt
               13, 2026-10-04; K2) — never listed as "saved". */}
-          <SectionLabel tone="green">{saving ? 'SAVED FAMILIES' : 'STARRED FAMILIES — NOT SAVED ON THIS DEVICE'}</SectionLabel>
+          {/* A KNOWN guest's stars go when the app closes (rulings 2026-12-02). */}
+          <SectionLabel tone="green">{saving ? (guest ? 'STARRED FAMILIES — KEPT UNTIL YOU CLOSE THE APP' : 'SAVED FAMILIES') : 'STARRED FAMILIES — NOT SAVED ON THIS DEVICE'}</SectionLabel>
           {savedFamilies.map((f) => (
             <Pressable key={f.id} style={styles.savedRow} onPress={() => navigation.navigate('CareerFamily', { id: f.id })} accessibilityRole="button" accessibilityLabel={`Open ${f.name}`}>
               <Text style={styles.savedName} numberOfLines={2}>{f.name}</Text>
@@ -152,7 +157,7 @@ export function CareerFinderScreen() {
       ) : null}
 
       {answered > 0 || rec.completed ? (
-        <CtaButton label="RESET & START OVER" tone="danger" onPress={() => confirmReset(() => resetCareerFinder())} a11y="Reset and start over" hint="Clears your answers and results on this device. Asks first." />
+        <CtaButton label="RESET & START OVER" tone="danger" onPress={() => confirmReset(() => resetCareerFinder(), guest ? GUEST_RESET_MESSAGE : undefined)} a11y="Reset and start over" hint="Clears your answers and results on this device. Asks first." />
       ) : null}
 
       <View style={styles.links}>

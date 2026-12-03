@@ -5,7 +5,7 @@
  * function (calc/workspaces/splSafety.nioshDose — calculators are the source
  * of truth); the guideline is described in plain words, never by name.
  */
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Group, RoundedRect } from '@shopify/react-native-skia';
 import { StyleSheet, Text, View } from 'react-native';
 import { colors, fonts } from '../../../../theme/tokens';
@@ -129,12 +129,23 @@ function PageWelcome({ ctx }: { ctx: PageCtx }) {
   const [tile, setTile] = useState(false);
   const [check, setCheck] = useState(false);
   const [faultFixed, setFaultFixed] = useState(false);
+  /** What START THE FAULT did for the learner (never a goal). */
+  const staged = useRef({ playA: false, phones: false });
   // judged only once this screen's setup is applied: the first render still
   // sees the booth the last screen left (deck A playing, PHONES), which
   // ticked "Start deck A", "Switch who you listen as" and "Stop everything"
   // on arrival (toddler test 2026-10-19)
-  if (ready && booth.decks.A.playing && !heardA) setHeardA(true);
-  if (ready && booth.perspective !== 'CROWD' && !switched) setSwitched(true);
+  // GOALS NEVER TICK FROM START THE FAULT (owner ruling 2026-12-02): the
+  // fault plays deck A and switches LISTEN to PHONES for the learner. Deck A
+  // counts once the learner starts it again; leaving PHONES is the learner's
+  // own switch of who they listen as.
+  if (staged.current.playA && !booth.decks.A.playing) staged.current.playA = false;
+  if (staged.current.phones && booth.perspective !== 'PHONES') {
+    staged.current.phones = false;
+    if (ready && !switched) setSwitched(true);
+  }
+  if (ready && booth.decks.A.playing && !staged.current.playA && !heardA) setHeardA(true);
+  if (ready && booth.perspective !== 'CROWD' && !staged.current.phones && !switched) setSwitched(true);
   if (ready && heardA && !booth.decks.A.playing && !booth.decks.B.playing && !stopped && audio.status === 'idle') setStopped(true);
   const hits = [heardA, switched, stopped, reset, tile, check, faultFixed];
   const goals = GOALS_WELCOME.map((label, i) => ({ label, hit: hits[i] }));
@@ -183,6 +194,8 @@ function PageWelcome({ ctx }: { ctx: PageCtx }) {
             label: 'RESET',
             onPress: () => {
               tr.stopAll();
+              // RESET puts LISTEN back to CROWD: that is not the learner's switch
+              staged.current = { playA: false, phones: false };
               setBooth(welcomeBooth(freshBooth(), 'nightFerry'));
               setReset(true);
             },
@@ -233,6 +246,7 @@ function PageWelcome({ ctx }: { ctx: PageCtx }) {
           symptom="Deck A is playing and its waveform is moving, yet the phone is silent. The temptation is to turn everything up."
           start={() => {
             void audio.requestSound();
+            staged.current = { playA: true, phones: true };
             setPerspective('PHONES');
             updateBooth((b, t) => ({
               ...b,
