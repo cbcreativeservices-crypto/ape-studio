@@ -13,7 +13,7 @@
  * Pure (no React, no Skia), like compSineGr.ts.
  */
 const DT = 1000 / 48000;
-const BURST_ON_MS = 50;
+const BURST_ON_MS = 300;
 const BURST_FADE_MS = 10;
 const BURST_PERIOD_MS = 3000;
 const PEAK = Math.pow(10, -20 / 20);
@@ -22,8 +22,10 @@ const cache = new Map<string, number>();
 
 function env(u: number): number {
   if (u < 0 || u >= BURST_ON_MS) return 0;
-  const fade = u < BURST_FADE_MS ? u / BURST_FADE_MS : 1;
-  return PEAK * fade * 0.5 * (1 - Math.cos((2 * Math.PI * u) / BURST_ON_MS));
+  // The engine's linear 10 ms fade at the start and the stop (Generator.hpp).
+  const fIn = u / BURST_FADE_MS;
+  const fOut = (BURST_ON_MS - u) / BURST_FADE_MS;
+  return PEAK * (fIn < 1 ? fIn : fOut < 1 ? fOut : 1);
 }
 
 function grDb(e: number, thrDb: number, ratio: number): number {
@@ -31,34 +33,53 @@ function grDb(e: number, thrDb: number, ratio: number): number {
   return over > 0 ? over * (1 - 1 / ratio) : 0;
 }
 
-/** GR PEAK (dB, ≥ 0) on the BURST at these settings. */
+/** The lab's GR model on the SOUND EVENT, per ms (fxAnim compBurstGrProfile,
+ *  kept in lockstep and checked by test): the gain computer's GR smoothed in
+ *  dB — ATTACK while it deepens, RELEASE while it climbs back. */
+function profile(thrDb: number, ratio: number, attackMs: number, releaseMs: number): number[] {
+  const atk = attackMs > 0.1 ? attackMs : 0.1;
+  const rel = releaseMs > 1 ? releaseMs : 1;
+  const ratV = ratio > 1 ? ratio : 1;
+  const aAtk = 1 - Math.exp(-1 / atk);
+  const aRel = 1 - Math.exp(-1 / rel);
+  const prof: number[] = [];
+  let g = 0;
+  for (let m = 0; m < BURST_PERIOD_MS; m++) {
+    const lvl = env(m + 0.5);
+    const target = lvl > 0 ? grDb(lvl, thrDb, ratV) : 0;
+    g += (target > g ? aAtk : aRel) * (target - g);
+    prof.push(g);
+  }
+  return prof;
+}
+
+/** GR PEAK (dB, ≥ 0) on the SOUND EVENT at these settings. */
 export function compBurstGrPeakDb(thrDb: number, ratio: number, attackMs: number, releaseMs: number): number {
   const key = `${thrDb}|${ratio}|${attackMs}|${releaseMs}`;
   const hit = cache.get(key);
   if (hit != null) return hit;
-  const atk = attackMs > 0.1 ? attackMs : 0.1;
-  const rel = releaseMs > 1 ? releaseMs : 1;
-  const ratV = ratio > 1 ? ratio : 1;
-  const aAtk = 1 - Math.exp(-DT / atk);
-  const aRel = 1 - Math.exp(-DT / rel);
-  const n = Math.round(BURST_ON_MS / DT);
-  const periods = Math.ceil((5 * rel) / BURST_PERIOD_MS) + 2;
-  const offDecay = Math.exp(-(BURST_PERIOD_MS - BURST_ON_MS) / rel);
-  let e = 0;
-  let peak = 0;
-  for (let k = 0; k < periods; k++) {
-    const last = k === periods - 1;
-    for (let j = 0; j < n; j++) {
-      const u = j * DT;
-      const x = env(u) * Math.abs(Math.sin(2 * Math.PI * u));
-      e += (x > e ? aAtk : aRel) * (x - e);
-      if (last) peak = Math.max(peak, grDb(e, thrDb, ratV));
-    }
-    if (!last) e *= offDecay;
-  }
+  const peak = Math.max(...profile(thrDb, ratio, attackMs, releaseMs));
   if (cache.size > 500) cache.clear();
   cache.set(key, peak);
   return peak;
+}
+
+/** THE LOUDEST LEVEL THAT COMES OUT (dBFS) on the SOUND EVENT: its level minus
+ *  the GR at each ms, plus MAKEUP — what OUT draws. Rule 59: the processor
+ *  test checks every control moves it the way a compressor does. */
+export function compBurstOutPeakDb(thrDb: number, ratio: number, attackMs: number, releaseMs: number, makeupDb = 0): number {
+  const prof = profile(thrDb, ratio, attackMs, releaseMs);
+  let out = -200;
+  for (let m = 0; m < BURST_ON_MS; m++) {
+    const lvl = env(m + 0.5);
+    if (lvl > 0) out = Math.max(out, 20 * Math.log10(lvl) - prof[m]);
+  }
+  return out + makeupDb;
+}
+
+/** The GR the settings call for on the sound's peak (the FULL GR line). */
+export function compFullGrDb(thrDb: number, ratio: number): number {
+  return grDb(PEAK, thrDb, ratio > 1 ? ratio : 1);
 }
 
 /** THE GR COLORS (owner 2026-12-03: "gain reduction coloring going below 0 dB
@@ -76,35 +97,4 @@ export const COMP_SOURCE_PEAK_DB = -20;
 export function compGrLevelFrac(grDb: number): number {
   const f = (COMP_SOURCE_PEAK_DB - Math.max(0, grDb) - COMP_SCALE_FLOOR_DB) / (COMP_SCALE_TOP_DB - COMP_SCALE_FLOOR_DB);
   return f < 0 ? 0 : f > 1 ? 1 : f;
-}
-
-/** THE LOUDEST LEVEL THAT COMES OUT (dBFS) on the SOUND EVENT at these
- *  settings: its level minus the GR at each moment, plus MAKEUP — what OUT
- *  draws. Rule 59 (owner 2026-12-03: "always check that adjusted settings are
- *  connected to display animations ... the logic of the processor must always
- *  be understood"): test/walkthroughCompression checks every control moves
- *  this the way a compressor does (at 20:1 it sits near THRESH). */
-export function compBurstOutPeakDb(thrDb: number, ratio: number, attackMs: number, releaseMs: number, makeupDb = 0): number {
-  const atk = attackMs > 0.1 ? attackMs : 0.1;
-  const rel = releaseMs > 1 ? releaseMs : 1;
-  const ratV = ratio > 1 ? ratio : 1;
-  const aAtk = 1 - Math.exp(-DT / atk);
-  const aRel = 1 - Math.exp(-DT / rel);
-  const n = Math.round(BURST_ON_MS / DT);
-  const periods = Math.ceil((5 * rel) / BURST_PERIOD_MS) + 2;
-  const offDecay = Math.exp(-(BURST_PERIOD_MS - BURST_ON_MS) / rel);
-  let e = 0;
-  let out = -200;
-  for (let k = 0; k < periods; k++) {
-    const last = k === periods - 1;
-    for (let j = 0; j < n; j++) {
-      const u = j * DT;
-      const lvl = env(u);
-      const x = lvl * Math.abs(Math.sin(2 * Math.PI * u));
-      e += (x > e ? aAtk : aRel) * (x - e);
-      if (last && lvl > 0) out = Math.max(out, 20 * Math.log10(lvl) - grDb(e, thrDb, ratV));
-    }
-    if (!last) e *= offDecay;
-  }
-  return out + makeupDb;
 }

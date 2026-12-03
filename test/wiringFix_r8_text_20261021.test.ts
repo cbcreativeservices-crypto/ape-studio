@@ -92,11 +92,19 @@ describe('S1', () => {
 });
 
 describe('S2', () => {
-  it('R7-FX-02: attack is a time constant — how fast it clamps, not a wait', () => {
+  it('R7-FX-02: attack is a speed (a time constant), not a wait', () => {
     assert.doesNotMatch(FX, /waits before clamping/);
     assert.doesNotMatch(FX, /sneak through untouched/);
-    assert.match(FX, /Attack sets how fast the compressor clamps — it is a time constant, not a wait/);
-    assert.match(FX, /a 25 ms time constant/);
+    // 2026-12-03 (rulebook 58, plain words: no "clamp", no "time constant"): the same fact in everyday words.
+    assert.match(FX, /Attack sets how fast the compressor turns the sound down\. It is a speed, not a wait/);
+    assert.match(FX, /the start of a hit gets through before it is fully turned down/);
+    // …in every line a learner reads (code comments left out)
+    const compWords = FX.slice(FX.indexOf('const compConfig: FxLabConfig = {'), FX.indexOf('export const CompressionLabScreen'))
+      .split('\n')
+      .filter((l: string) => !l.trim().startsWith('//'))
+      .join('\n');
+    assert.ok(compWords.length > 2000);
+    assert.doesNotMatch(compWords, /[Cc]lamp|bites|Ride /);
   });
 
   it('R7-MTR-03: the loudness line reads STREAMING ≈ −14 (varies), never one TARGET', () => {

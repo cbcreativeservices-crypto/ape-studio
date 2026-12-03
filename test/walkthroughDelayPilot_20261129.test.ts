@@ -1008,7 +1008,7 @@ describe('15. the guide never says what the screen does not show (owner 2026-11-
     assert.deepEqual(need('delay.pingpong'), [JSON.stringify({ param: 'pingpong', eq: 1 }), CLICK].sort());
     assert.deepEqual(need('delay.damping'), [], 'duller repeats, easiest on PINK NOISE: any source');
     assert.equal(walk.paramControls?.tempo, 'src', 'the click tempo lives on the SOURCE key');
-    assert.match(code('src/screens/lab/FxLabScreen.tsx'), /source: sourceKeyForGen\(sources\[sourceIdx\]\.gen\), tempo: labClickBpm \?\? 0 \};/);
+    assert.match(code('src/screens/lab/FxLabScreen.tsx'), /source: sources\[sourceIdx\]\.walkKey \?\? sourceKeyForGen\(sources\[sourceIdx\]\.gen\), tempo: labClickBpm \?\? 0 \};/);
   });
 
   // ✓ STEP 2 DONE, rolled into step 3 (the owner's screenshot).

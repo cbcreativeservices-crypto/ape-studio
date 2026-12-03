@@ -207,7 +207,10 @@ describe('decision 20: RATIO and THRESH show on the compressor’s CLICK', () =>
     const max = Number(ANIM.match(/const COMP_GR_MAX_DB = (\d+);/)?.[1]);
     assert.ok(tools.peak(-50, 4, 5, 120, 500) <= max);
     assert.ok(tools.peak(-40, 4, 0.5, 120, 500) <= max, 'the lesson’s FAST 13.0 dB');
-    assert.match(ANIM, /`DEEPER THAN \$\{COMP_GR_MAX_DB\} dB`/);
+    // 2026-12-03 (rulebook 60): the scale holds the deepest GR the controls can ask for (the −20 dBFS source over
+    // THRESH −50 at 20:1 = 28.5 dB), so nothing runs off the bottom and no "DEEPER THAN" words are needed.
+    assert.ok((-20 - -50) * (1 - 1 / 20) <= max);
+    assert.doesNotMatch(ANIM, /DEEPER THAN/);
   });
   it('the strip walks the same train as the readout', () => {
     const aA = 1 - Math.exp(-(1000 / 48000) / 5), aR = 1 - Math.exp(-(1000 / 48000) / 120);
@@ -234,7 +237,7 @@ describe('decision 20: RATIO and THRESH show on the compressor’s CLICK', () =>
     assert.match(flow, /\{\.\.\.fitValue\(10 \* ts\)\}/);
     assert.match(flow, /`GR PEAK \$\{grPeakDb\.toFixed\(1\)\} dB`/);
     assert.match(guide('compressionScreenGuides.ts'), /The GR graph moves with the sound event: THRESH and RATIO change how deep it dips/);
-    assert.match(configOf('compConfig'), /RATIO and THRESH change how deep it dips/);
+    assert.match(configOf('compConfig'), /THRESH and RATIO set how deep it dips: the dashed FULL GR line\. ATTACK sets how fast it gets there\./);
   });
 });
 

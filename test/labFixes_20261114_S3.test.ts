@@ -351,7 +351,11 @@ describe('F2 · an open tray on a tall display folds it (DJ screen 10 left one l
   it('the rack folds with the same clip while such a tray is open and unfolds when it closes', () => {
     const r = code('screens/lab/rack/RackUnit.tsx');
     // 2026-11-21 (owner): a sticky ("compare while you watch") tray never folds the display.
-    assert.match(r, /const trayIsSticky = trayParam != null && 'sticky' in trayParam && trayParam\.sticky === true;/);
+    // 2026-12-03 (Compression at 375 × 812): a 'group' tray is always sticky (DockTray prints the same
+    // "stays open — compare while you watch" on it), so it never folds the display either: SPEED (ATTACK +
+    // RELEASE) folded the GR graph it is there to compare.
+    assert.match(r, /const trayIsSticky = trayParam != null && \(trayParam\.kind === 'group' \|\| \('sticky' in trayParam && trayParam\.sticky === true\)\);/);
+    assert.match(code('screens/lab/rack/DockTray.tsx'), /const sticky = param\.kind === 'group' \|\| param\.sticky === true;/, 'the same test the tray itself uses');
     assert.match(r, /const trayFold =\s*trayParam != null &&\s*!trayIsSticky &&\s*peekAllowed &&\s*!full &&\s*shouldTrayFold\(/);
     assert.match(r, /const folded = peek \|\| trayFold;/);
     assert.match(r, /style=\{\[styles\.peekClip, folded && \{ height: peekHeight\(glassH\) \}\]\}/);

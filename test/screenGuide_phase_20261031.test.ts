@@ -109,7 +109,7 @@ describe('1. every Phase screen has a complete guide', () => {
     assert.doesNotMatch(textOf(GUIDES.learn), /Nothing (here )?plays/i);
     assert.ok(PHASE_SCREEN_GUIDES.learn.seeing[0].includes('the header ▶ still plays or stops the sound'));
     // a SOURCE choice is chosen by a tap; its note opens on a long-press
-    assert.match(FXSCREEN, /onLongPress: \(\) => openSourceHelp\(s\.gen\)/);
+    assert.match(FXSCREEN, /onLongPress: \(\) => openSourceHelp\(s\.gen, s\.walkKey\)/);
     assert.match(PHASE_SCREEN_GUIDES.learn.control.join(' '), /long-press a SOURCE choice/i);
     assert.doesNotMatch(textOf(GUIDES.check), /points back to something the EXPLORE/);
   });

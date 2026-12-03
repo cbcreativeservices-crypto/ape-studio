@@ -139,7 +139,7 @@ describe('3. each guide quotes its screen’s real names', () => {
       // the CLICK is drawn as the real 5 ms ping since D41 J4 (was 'DRUM-HIT MODEL')
       // Phase 3, lab fix round (owner 2026-11-14, decision 3: a plain one-line model note instead of all-caps badges).
       // owner 2026-12-02: the BURST's note on the drawing.
-      'is a model', '50 ms SOUND EVENT',
+      'is a model', '300 ms SOUND EVENT',
     ],
     learn: ['LEARN', 'EXPLORE', 'CHECK', 'CONTROLS', 'COMMON MISTAKES', 'PRO TIPS', 'FORMULA / CONCEPT', 'GUIDED LESSON', 'LAB NOTES', 'THRESH', 'RATIO', 'ATTACK', 'RELEASE', 'MAKEUP', 'SOUND EVENT 1 kHz', '0.5 ms FAST', '25 ms PUNCH'],
     check: ['CHECK YOUR UNDERSTANDING', 'CORRECT', 'NOT QUITE — TRY ANOTHER', '✓', 'LEARN', 'EXPLORE', 'SINE 440 Hz', 'THRESH'],
@@ -282,14 +282,15 @@ describe('4. the TRY THIS numbers follow from the lab and the engine', () => {
     assert.match(t[1], /drag RATIO: 2:1 about 4 dB, 4:1 about 6, 8:1 about 7, 20:1 about 8/);
     assert.match(COMP, /fader: \{\s*min: 1, max: 20, log: true, snap: compRatioSnap,/);
     assert.match(COMP, /fader: \{ min: 0, max: 12, snap: \(v\) => Math\.round\(v \* 2\) \/ 2, format: compMakeupText, home: 0 \}/);
-    assert.match(t[2], /On SOUND EVENT 1 kHz at THRESH −40 dB, step ATTACK: GR PEAK reads 14\.6 dB at 0\.5 ms FAST, 12\.7 at 5 ms, 8\.1 at 25 ms PUNCH, 1\.5 at 100 ms\./);
+    // Owner 2026-12-03 ("The attack should change the SLOPE of the GR AND NOT the amount of GR"): no GR PEAK per ATTACK.
+    assert.match(t[2], /On SOUND EVENT 1 kHz at THRESH −40 dB, step ATTACK from 0\.5 ms FAST to 25 ms PUNCH: the GR graph slopes down more gently, to the same 15 dB FULL GR line\. ATTACK sets how fast, not how much\./);
     assert.match(GUIDES.learn.tryThis[0], /12 × \(1 − 1\/4\) = 9 dB of gain reduction, so the output sits 3 dB over the threshold/);
     // …the same kind of sum as the check's first question (8 dB over at 4:1 →
     // '2 dB'), with other numbers, so no guide step hands over that answer
     assert.match(CHECKS, /input rises 8 dB above the threshold[\s\S]*?correct: '2 dB'/);
     for (const gd of Object.values(GUIDES)) assert.doesNotMatch(textOf(gd), /8 ÷ 4|8 dB over at 4:1|8 dB over leaves 2/);
     assert.match(GUIDES.check.tryThis[0], /SINE 440 Hz at THRESH −30 dB and drag RATIO from 2:1 to 20:1: GR grows from about 4 to 8 dB/);
-    assert.match(GUIDES.explore.changes.join(' '), /At the start \(ATTACK 0\.5 ms FAST, RELEASE 30 ms\) GR PEAK reads 14\.6 dB, back to 0 dB in 100 ms/);
+    assert.match(GUIDES.explore.changes.join(' '), /At the start \(ATTACK 0\.5 ms FAST, RELEASE 30 ms\) GR PEAK reads 15\.0 dB\./);
     assert.doesNotMatch(textOf(GUIDES.explore), /at the start GR reads 0\.0/);
     assert.match(COMP, /label: 'THRESHOLD', short: 'THRESH'[\s\S]*?initial: -40,/);
     assert.match(COMP, /sources: \[SRC_BURST_1K, srcClick\(120\)/);
@@ -500,55 +501,77 @@ describe('7. the BURST: every SPEED setting shows, and the drawing matches the e
   };
   const B = new Function(
     [
-      'const DYN_PEAK_DB = -20, PING_DT = 1000 / 48000, BURST_ON_MS = 50, BURST_PERIOD_MS = 3000, BURST_FADE_MS = 10;',
+      'const DYN_PEAK_DB = -20, PING_DT = 1000 / 48000, BURST_ON_MS = 300, BURST_PERIOD_MS = 3000, BURST_FADE_MS = 10;',
       'const PING_PEAK = Math.pow(10, DYN_PEAK_DB / 20);',
       ...['dynGrDb', 'burstEnv', 'compBurstGrProfile'].map(lift),
       'return { prof: compBurstGrProfile };',
     ].join('\n'),
   )() as { prof: (thr: number, ratio: number, atk: number, rel: number) => number[] };
   const drawnPeak = (thr: number, ratio: number, atk: number, rel: number) => Math.max(...B.prof(thr, ratio, atk, rel));
-  it('source pins: the BURST opens the lab, at 1 kHz, and the compressor draws it', () => {
-    assert.match(CFG, /const SRC_BURST_1K = \{\s*label: 'SOUND EVENT 1 kHz',\s*short: 'EVENT',\s*gen: \{ mode: GEN_MODES\.burst, frequency: 1000 \},/);
+  // Owner 2026-12-03 ("The attack should change the SLOPE of the GR AND NOT the amount of GR" -> "Yes, 300 ms tone"):
+  // the SOUND EVENT is a 1 kHz sine the screen holds 300 ms (paceOnMs), one every 3 s, not the engine's 50 ms burst.
+  it('source pins: the SOUND EVENT opens the lab: a 1 kHz tone held 300 ms, one every 3 s, and the compressor draws it', () => {
+    assert.match(CFG, /const SRC_BURST_1K = \{\s*label: 'SOUND EVENT 1 kHz',\s*short: 'EVENT',\s*gen: \{ mode: GEN_MODES\.sine, frequency: 1000 \},\s*paceMs: 3000,\s*paceOnMs: 300,\s*walkKey: 'burst',/);
     assert.match(COMP, /sources: \[SRC_BURST_1K, /);
-    assert.match(CFG, /if \(ping && g\?\.mode === GEN_MODES\.burst\) return \{ kind: 'burst' \};/);
+    // the paced sine is the SOUND EVENT (its walk name), checked before any steady sine
+    assert.match(CFG, /if \(ping && src\?\.walkKey === 'burst'\) return \{ kind: 'burst' \};\s*if \(g\?\.mode === GEN_MODES\.sine\) return \{ kind: 'steady' \};/);
+    const SCREEN = code('src/screens/lab/FxLabScreen.tsx');
+    assert.match(SCREEN, /const paceOnMs = sources\[sourceIdx\]\?\.paceOnMs \?\? PACE_OFF_MS;/);
+    assert.match(SCREEN, /if \(paceRef\.current === token\) ApeDsp\.genSet\(\{ mode: GEN_MODES\.off \}\);\s*\}, paceOnMs\);/, 'OFF after the 300 ms');
+    assert.match(SCREEN, /source: sources\[sourceIdx\]\.walkKey \?\? sourceKeyForGen\(sources\[sourceIdx\]\.gen\)/, 'the guide still knows it as the sound event');
     const gen = read('modules/ape-dsp/ios/core/Generator.hpp');
-    assert.match(gen, /if \(burstTimer_ >= 0\.25\) burstTimer_ -= 0\.25;\s*if \(burstTimer_ < 0\.05\) \{\s*const double win = 0\.5 \* \(1\.0 - std::cos\(2\.0 \* kPi \* burstTimer_ \/ 0\.05\)\);/);
-    assert.match(ANIM, /const BURST_ON_MS = 50;[\s\S]*?const BURST_PERIOD_MS = 3000;\s*const BURST_FADE_MS = 10;/);
-    assert.match(gen, /burstTimer_ = 0\.0;/, 'a re-arm restarts the burst at its start (applyTrigger)');
-    assert.match(gen, /const double fadeStep = 1\.0 \/ static_cast<double>\(fadeSamples_/, 'the 10 ms fade the drawing copies');
-    assert.match(CFG, /paceMs: 3000,/);
-    assert.match(ANIM, /: burst \? '50 ms SOUND EVENT, SLOW MOTION' :/);
+    assert.match(ANIM, /const BURST_ON_MS = 300;[\s\S]*?const BURST_PERIOD_MS = 3000;\s*const BURST_FADE_MS = 10;/);
+    assert.match(gen, /const double fadeStep = 1\.0 \/ static_cast<double>\(fadeSamples_/, 'the 10 ms fade the drawing copies at the start and the stop');
+    assert.match(ANIM, /const fIn = u \/ BURST_FADE_MS;\s*const fOut = \(BURST_ON_MS - u\) \/ BURST_FADE_MS;/);
+    assert.match(ANIM, /: burst \? '300 ms SOUND EVENT, SLOW MOTION' :/);
   });
-  for (const speaker of [false, true]) {
-    const route = speaker ? 'phone speaker' : 'headphones';
-    it(`every ATTACK gives its own GR on ${route}: 0.5 / 5 / 25 / 100 ms → 14.6 / 12.7 / 8.1 / 1.5 dB at THRESH −40, RELEASE 30`, () => {
-      const got = [0.5, 5, 25, 100].map((a) => run(burst, -40, 4, a, 30, speaker).mx);
-      for (let k = 1; k < got.length; k++) assert.ok(got[k] < got[k - 1] - 1, `ATTACK steps apart: ${got.map((g) => g.toFixed(1))}`);
-      if (!speaker) assert.deepEqual(got.map((g) => +g.toFixed(1)), [14.6, 12.7, 8.1, 1.5]);
-    });
-  }
-  it('the drawing’s GR PEAK is the engine’s, within 0.2 dB, for every setting the guides quote', () => {
-    const CASES: [number, number, number, number][] = [[-40, 4, 0.5, 30], [-40, 4, 5, 30], [-40, 4, 25, 30], [-40, 4, 100, 30], [-40, 2, 5, 30], [-40, 20, 5, 30], [-30, 4, 5, 30], [-40, 4, 0.5, 120], [-40, 4, 5, 120], [-40, 4, 25, 120], [-40, 4, 100, 120], [-40, 2, 5, 120], [-40, 20, 5, 120], [-40, 4, 5, 30], [-40, 4, 5, 500], [-30, 4, 5, 120]];
-    for (const [thr, r, a, rel] of CASES) {
-      const d = drawnPeak(thr, r, a, rel), e = run(burst, thr, r, a, rel, false).mx;
-      assert.ok(Math.abs(d - e) <= 0.2, `${thr}/${r}:1/${a}/${rel}: drawn ${d.toFixed(2)} vs engine ${e.toFixed(2)}`);
+  // THE COMPRESSOR TRUTH SHEET (rulebook 59; owner 2026-12-03: "why does attack time change GR?", "The attack should
+  // change the SLOPE of the GR AND NOT the amount of GR"): the lab's model smooths the GR itself, in dB (ATTACK while
+  // it deepens, RELEASE while it climbs back), so every ATTACK heads for the same FULL GR.
+  it('ATTACK never changes HOW MUCH: 0.5 / 5 / 25 ms reach FULL GR 15.0 dB, and 100 ms is within 1 dB when the 300 ms sound ends', () => {
+    const peaks = [0.5, 5, 25, 100].map((a) => +drawnPeak(-40, 4, a, 30).toFixed(1));
+    assert.deepEqual(peaks, [15, 15, 15, 14.1]);
+    for (const [thr, r] of [[-40, 2], [-40, 8], [-40, 20], [-50, 4], [-30, 4]]) {
+      const full = (-20 - thr) * (1 - 1 / r);
+      for (const a of [0.5, 5, 25]) assert.ok(Math.abs(drawnPeak(thr, r, a, 30) - full) < 0.05, `${thr}/${r}:1/${a}`);
+      assert.ok(full - drawnPeak(thr, r, 100, 30) < 0.07 * full, `${thr}/${r}:1/100 ms`);
     }
   });
-  it('the guides quote those numbers (RELEASE 30): GR PEAK 14.6 at the start (0.5 ms FAST, owner 2026-12-03), 12.7 at 5 ms, 8.1 at 25 ms PUNCH, 1.5 at 100 ms', () => {
-    assert.equal(+drawnPeak(-40, 4, 5, 30).toFixed(1), 12.7);
-    assert.equal(+drawnPeak(-40, 4, 25, 30).toFixed(1), 8.1);
-    assert.equal(+drawnPeak(-40, 4, 0.5, 30).toFixed(1), 14.6);
-    assert.equal(+drawnPeak(-40, 4, 100, 30).toFixed(1), 1.5);
-    assert.match(LESSON, /GR PEAK reads 14\.6 dB\. On OUT/);
-    assert.match(LESSON, /At 25 ms PUNCH the sound event ends before GR reaches the dashed FULL GR line: GR PEAK reads 8\.1 dB\. At 0\.5 ms FAST it gets there: 14\.6 dB/);
-    // "its start gets through whole" at 25 ms PUNCH: no GR in the burst's first 10 ms
-    assert.ok(B.prof(-40, 4, 25, 30).slice(0, 10).every((g) => g === 0));
-    // …and at 0.5 ms FAST the clamp starts as soon as the burst crosses THRESH
-    // (about 6 ms in), at 25 ms PUNCH about 10 ms later
-    const first = (a: number) => B.prof(-40, 4, a, 30).findIndex((g) => g > 0);
-    assert.ok(first(0.5) <= 7 && first(25) >= first(0.5) + 8, `${first(0.5)} / ${first(25)}`);
+  it('ATTACK changes HOW FAST: the drop to 90% of FULL GR takes about 8, 16, 61 and 234 ms (each slope clearly gentler)', () => {
+    const t90 = [0.5, 5, 25, 100].map((a) => B.prof(-40, 4, a, 30).findIndex((g) => g >= 0.9 * 15));
+    assert.deepEqual(t90, [8, 16, 61, 234]);
+    // …so the start of the sound gets through at a slow ATTACK: 12 ms in, FAST is at full depth, PUNCH under a third
+    assert.ok(B.prof(-40, 4, 0.5, 30)[12] > 14.5 && B.prof(-40, 4, 25, 30)[12] < 5 && B.prof(-40, 4, 100, 30)[12] < 2);
+  });
+  it('the JS copy the readouts use (compBurstGr.ts) is the drawing’s model, number for number', async () => {
+    const { compBurstGrPeakDb, compFullGrDb } = await import('../src/screens/lab/compBurstGr.ts');
+    for (const [thr, r, a, rel] of [[-40, 4, 0.5, 30], [-40, 4, 5, 30], [-40, 4, 25, 30], [-40, 4, 100, 30], [-40, 2, 5, 120], [-40, 20, 0.5, 500], [-50, 20, 25, 30], [-30, 4, 100, 500]]) {
+      assert.ok(Math.abs(compBurstGrPeakDb(thr, r, a, rel) - drawnPeak(thr, r, a, rel)) < 1e-9, `${thr}/${r}:1/${a}/${rel}`);
+    }
+    assert.equal(+compFullGrDb(-40, 4).toFixed(6), 15);
+  });
+  // [MD:E5] THE KNOWN GAP UNTIL THE NEXT STORE BUILD: the phone's engine (Effects.hpp DynamicsEffect, `comp` above)
+  // smooths the LEVEL, not the GR, so with sound on its measured GR on the same 300 ms tone still settles shallower
+  // at a slow ATTACK. The drawing is labeled MODEL, NOT MEASURED. When the native detector is changed (build queue
+  // E5), this test changes with it: every ATTACK must then measure FULL GR too.
+  it('today’s engine, on the same 300 ms tone: 14.7 dB at 0.5 ms FAST (the drawing’s 15.0), but 13.9 / 12.3 / 10.0 at 5 / 25 / 100 ms', () => {
+    const measured = (a: number) => {
+      const g = comp(-40, 4, a, 30);
+      let mx = 0;
+      for (let i = 0; i < FS * 0.3; i++) {
+        const t = i / FS;
+        mx = Math.max(mx, g(0.1 * Math.min(1, t / 0.01, (0.3 - t) / 0.01) * Math.sin(2 * Math.PI * 1000 * t)));
+      }
+      return +mx.toFixed(1);
+    };
+    assert.deepEqual([0.5, 5, 25, 100].map(measured), [14.7, 13.9, 12.3, 10]);
+  });
+  it('the guides say it that way: one GR PEAK at the start (15.0 dB), the slope for ATTACK', () => {
+    assert.match(LESSON, /GR PEAK reads 15\.0 dB\. On OUT, the sound event is lower in volume, shown smaller than on IN\./);
+    assert.match(LESSON, /At 25 ms PUNCH, the GR graph slopes down to the dashed FULL GR line\. The start of the sound comes out louder, shown taller on OUT\. At 0\.5 ms FAST, the graph drops straight down to the same line\./);
+    assert.doesNotMatch(LESSON.slice(LESSON.indexOf('compression: {'), LESSON.indexOf('gate: {')), /14\.6|12\.7|8\.1 dB/);
     assert.match(GUIDES.learn.tryThis[1], /ATTACK 0\.5 ms FAST turns the whole sound event down; 25 ms PUNCH lets its start through/);
-    assert.match(GUIDES.explore.seeing.join(' '), /The drawing labeled 50 ms SOUND EVENT is a model in slow motion\. THRESH is one line across IN and OUT\./);
+    assert.match(GUIDES.explore.seeing.join(' '), /The drawing labeled 300 ms SOUND EVENT is a model in slow motion\. THRESH is one line across IN and OUT\./);
   });
   it('the live GR moves on the BURST: a 50 ms poll reads more than one value', () => {
     const polls = run(burst, -40, 4, 5, 120, false).polls.map((p) => +p.toFixed(1));
@@ -572,7 +595,7 @@ describe('8. one burst a second, held still: the pace, the close-up, RELEASE 30'
   };
   const B = new Function(
     [
-      'const DYN_PEAK_DB = -20, PING_DT = 1000 / 48000, BURST_ON_MS = 50, BURST_PERIOD_MS = 3000, BURST_FADE_MS = 10;',
+      'const DYN_PEAK_DB = -20, PING_DT = 1000 / 48000, BURST_ON_MS = 300, BURST_PERIOD_MS = 3000, BURST_FADE_MS = 10;',
       'const PING_PEAK = Math.pow(10, DYN_PEAK_DB / 20);',
       ...['dynGrDb', 'burstEnv', 'compBurstGrProfile'].map(lift),
       'return { prof: compBurstGrProfile };',
@@ -587,14 +610,17 @@ describe('8. one burst a second, held still: the pace, the close-up, RELEASE 30'
     // OFF after the burst's 50 ms (and its 10 ms fade-out), well before the engine's own next burst at 250 ms.
     assert.ok(70 > 50 + 10 && 70 < 250);
   });
-  it('the lab opens at RELEASE 30 ms, and the GR is back at 0 dB inside the 200 ms close-up on every ATTACK', () => {
+  it('the lab opens at RELEASE 30 ms: GR is back under 0.5 dB about 100 ms after the sound event ends, on every ATTACK; 120 and 500 ms take longer and still fit', () => {
     assert.match(COMP, /label: 'RELEASE', paramId: P\.releaseMs[\s\S]*?initial: 30,/);
     for (const a of [0.5, 5, 25, 100]) {
-      const back = B.prof(-40, 4, a, 30).findIndex((g, i) => i > 50 && g === 0);
-      assert.ok(back > 0 && back < 175, `ATTACK ${a}: back at 0 dB at ${back} ms`);
+      const back = B.prof(-40, 4, a, 30).findIndex((g, i) => i > 300 && g < 0.5);
+      assert.ok(back > 300 && back < 410, `ATTACK ${a}: back under 0.5 dB at ${back} ms`);
     }
-    // a slower RELEASE runs past the window: that is the RELEASE lesson
-    assert.ok(B.prof(-40, 4, 5, 120)[175] > 3);
+    // a slower RELEASE is still turning the sound down then: that is the RELEASE lesson
+    assert.ok(B.prof(-40, 4, 0.5, 120)[450] > 3 && B.prof(-40, 4, 0.5, 500)[450] > 10);
+    // …and the slowest one is back under 0.5 dB inside the drawing's fixed span (rule 60)
+    const span = Number(ANIM.match(/const COMP_BURST_SPAN_MS = (\d+);/)?.[1]);
+    assert.ok(B.prof(-40, 4, 0.5, 500)[span - 1] < 0.5, String(span));
   });
   // …then (owner 2026-12-02: the still close-up read as "an alternate view of
   // the amber version"; picked "The burst travels through"): each sound event
@@ -608,9 +634,10 @@ describe('8. one burst a second, held still: the pace, the close-up, RELEASE 30'
     assert.match(SCREEN, /setPaceAnchor\(anchorAtStart\(paceMs, performance\.now\(\)\)\);/);
     assert.match(SCREEN, /clickAnchor=\{paceMs \? \(running \? paceAnchor : undefined\) :/);
     // the front crosses IN then OUT, and is gone before the next burst
-    const front = new Function(`const COMP_TRIP_MS = 2700, BURST_ON_MS = 50;\n${lift('compTripFront')}\nreturn compTripFront;`)() as (u: number, L: number, s: number) => number;
+    const front = new Function(`const COMP_TRIP_MS = 2700, BURST_ON_MS = 300;\n${lift('compTripFront')}\nreturn compTripFront;`)() as (u: number, L: number, s: number) => number;
     assert.equal(front(0, 300, 1), 0);
-    assert.ok(front(1350, 300, 1) > 150 && front(2699, 300, 1) < 350);
+    // by the end of its trip the whole 300 ms event has left the 300-unit path
+    assert.ok(front(1350, 300, 1) > 150 && front(2699, 300, 1) > 590 && front(2699, 300, 1) < 600);
     assert.ok(front(2800, 300, 1) < -1e8, 'nothing drawn between trips');
     assert.match(ANIM, /const p = Skia\.Path\.Make\(\);\s*(?:\/\/[^\n]*\n\s*)*if \(burst\) return p;\s*const now = hitNowMs/, 'no NOW bars on the burst');
     assert.match(ANIM, /const glow = useDerivedValue\(\(\) => \(burst \|\| ping \? 0 :/, 'COMP never flashes: dark on the BURST and the CLICK');
@@ -618,6 +645,6 @@ describe('8. one burst a second, held still: the pace, the close-up, RELEASE 30'
     assert.match(ANIM, /return \{ area: p, bar, dbNow: 0 \};/, 'the GR graph has no NOW bar on the burst');
   });
   it('the drawing says it is slowed (honest about time)', () => {
-    assert.match(ANIM, /: burst \? '50 ms SOUND EVENT, SLOW MOTION' :/);
+    assert.match(ANIM, /: burst \? '300 ms SOUND EVENT, SLOW MOTION' :/);
   });
 });

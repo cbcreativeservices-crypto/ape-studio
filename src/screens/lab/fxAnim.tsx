@@ -351,26 +351,29 @@ const PING_DT = 1000 / 48000;
 const PING_N = 240;
 /** The ping's peak amplitude: the lab generators' −20 dBFS. */
 const PING_PEAK = Math.pow(10, DYN_PEAK_DB / 20);
-/** The engine's TONE BURST (Generator.hpp GenMode::Burst): 50 ms on, in a
- *  250 ms period. Declared up here: worklets capture their constants when
- *  they are defined (compSweepHalf, below, reads them). */
-const BURST_ON_MS = 50;
+/** THE SOUND EVENT: a 1 kHz tone held 300 ms (owner 2026-12-03: "The attack
+ *  should change the SLOPE of the GR AND NOT the amount" -> "Yes, 300 ms
+ *  tone": long enough for every ATTACK to reach FULL GR). Declared up here:
+ *  worklets capture their constants when they are defined (compSweepHalf,
+ *  below, reads them). */
+const BURST_ON_MS = 300;
 /** ONE BURST EVERY 3 SECONDS (owner 2026-12-02: "slow down the tempo, it is
  *  Way to fast for a new learner"; first "1 burst a second", then, the
  *  crossing still too fast to follow, "1 every 3 s"). The engine's own
- *  burst repeats every 250 ms, so FxLabScreen paces it (a source's `paceMs`):
- *  it re-arms the burst every period and turns the generator OFF once it has
- *  played. Re-armed from silence, the burst starts under the engine's 10 ms
- *  fade-in (Generator.hpp renderInto: env_ ramps 0 → 1), drawn here too. */
+ *  burst repeats every 250 ms, so FxLabScreen paces a sine instead (a source's
+ *  `paceMs` and `paceOnMs`): it starts the tone every period and turns the
+ *  generator OFF after 300 ms. The engine fades every start and stop over
+ *  10 ms (Generator.hpp renderInto: env_ ramps 0 → 1 and back), drawn here too. */
 const BURST_PERIOD_MS = 3000;
 const BURST_FADE_MS = 10;
 /** THE BURST TRAVELS THROUGH (owner 2026-12-02: the still close-up read as
  *  "an alternate view of the amber version"; picked "The burst travels
  *  through"). Every 3 s, as the burst sounds, it slides IN from the left,
  *  enters COMP and comes OUT amber and turned down, its GR dip travelling
- *  under it; then the box is empty until the next one. Slowed down: the 50 ms
- *  burst takes COMP_TRIP_MS to cross. OUT is COMP_BURST_WIN_MS of the burst's
- *  time wide, and IN uses the same scale. No NOW bar, no flashing COMP. */
+ *  under it; then the box is empty until the next one. The drawing is in slow
+ *  motion: the sound event takes COMP_TRIP_MS to cross. OUT is
+ *  COMP_BURST_SPAN_MS of time wide, and IN uses the same scale. No NOW bar,
+ *  no flashing COMP. */
 const COMP_TRIP_MS = 2700;
 const COMP_BURST_WIN_MS = 200;
 const COMP_BURST_DIV_MS = 25;
@@ -378,12 +381,13 @@ const COMP_BURST_DIV_MS = 25;
  *  (owner 2026-12-03: "there is no visual difference between the length of
  *  120 ms and 500 ms RELEASE"). A span that grew with RELEASE made every tail
  *  fill the same share of OUT, erasing the very difference RELEASE makes. The
- *  span fits the longest tail (500 ms: the detector falls 20 dB in about
- *  ln(10) × 500 ms) after the 50 ms event, so a short RELEASE ends early and a
- *  long one stretches across (500 ms: GR back under 0.5 dB at ~1.7 s); the event stays short (under 3% of OUT) and
- *  ATTACK shows as how deep the GR dips. The argument is kept so a future lab
- *  can pass its own longest RELEASE. */
-const COMP_BURST_SPAN_MS = 1800;
+ *  span fits the 300 ms event plus the longest tail (RELEASE 500 ms: GR is
+ *  back under 0.5 dB about 1.7 s after the event ends), so a short RELEASE
+ *  ends early and a long one stretches across. The event stays short (under
+ *  a seventh of OUT), and ATTACK shows as the SLOPE of the GR's drop, never as
+ *  its depth. The argument is kept so a future lab can pass its own longest
+ *  RELEASE. */
+const COMP_BURST_SPAN_MS = 2200;
 function compBurstWinMs(_releaseMs: number): number {
   return COMP_BURST_SPAN_MS;
 }
@@ -459,7 +463,13 @@ const COMP_ZOOM_MS = 5.6;
 /** The GR graph: its 0 dB line, its height and the dB at its floor. */
 const COMP_GR_Y0 = 6;
 const COMP_GR_PLOT_H = 45;
-const COMP_GR_MAX_DB = 15;
+/** The GR graph's floor (owner 2026-12-03: "why is the default more than
+ *  −15 dB GR, it does not show the complete" curve). Rule 60: the scale is
+ *  sized for the DEEPEST GR the controls can ask for, so no setting runs off
+ *  the bottom: the −20 dBFS sound over THRESH −50 dB at 20:1 is 28.5 dB. It is
+ *  also the range of the GR meter beside the display (FxLabScreen GrLadder
+ *  maxDb 30): one quantity, one scale. The starting 15 dB sits at half height. */
+const COMP_GR_MAX_DB = 30;
 /** One time division on the GR graph. */
 const COMP_GR_DIV_MS = 100;
 /** The zoom's ms per division (its faint grid). */
@@ -611,48 +621,39 @@ function compClickGains(thrDb: number, ratio: number, atkMs: number, relMs: numb
   return g;
 }
 
-/** THE TONE BURST (Generator.hpp GenMode::Burst): 50 ms on, 200 ms off, a
- *  Hann window over a 1 kHz sine at the lab's −20 dBFS. */
-/** The burst's envelope (its loudest at the middle, 25 ms in), u ms after it
- *  starts. */
+/** THE SOUND EVENT's level, u ms after it starts: the lab's −20 dBFS, held
+ *  BURST_ON_MS, under the engine's 10 ms fade at each end. */
 function burstEnv(u: number): number {
   'worklet';
   if (u < 0 || u >= BURST_ON_MS) return 0;
-  const fade = u < BURST_FADE_MS ? u / BURST_FADE_MS : 1;
-  return PING_PEAK * fade * 0.5 * (1 - Math.cos((2 * Math.PI * u) / BURST_ON_MS));
+  // The engine's linear 10 ms fade at the start and the stop (Generator.hpp).
+  const fIn = u / BURST_FADE_MS;
+  const fOut = (BURST_ON_MS - u) / BURST_FADE_MS;
+  return PING_PEAK * (fIn < 1 ? fIn : fOut < 1 ? fOut : 1);
 }
-/** THE BURST THROUGH THE COMPRESSOR, settled: the GR (dB) in each ms of one
- *  250 ms period (its deepest in that ms). The engine's detector walked on
- *  its own 48 kHz grid through the burst (Effects.hpp DynamicsEffect, as
- *  dynPingStep); between bursts it only releases. */
+/** THE SOUND EVENT THROUGH THE COMPRESSOR: the GR (dB) in each ms of one
+ *  period. THE LAB'S MODEL (owner 2026-12-03: "The attack should change the
+ *  SLOPE of the GR AND NOT the amount of GR"): the gain computer gives the GR
+ *  the level calls for, (level − THRESH) × (1 − 1/RATIO) over THRESH, and that
+ *  GR is smoothed in dB, ATTACK while it deepens and RELEASE while it climbs
+ *  back. So every ATTACK reaches the same FULL GR on a held sound; ATTACK only
+ *  sets the slope. (The engine's level detector, Effects.hpp, settles a little
+ *  shallower at slow ATTACK and fast RELEASE: the native change is queued,
+ *  must-do E5.) */
 function compBurstGrProfile(thrDb: number, ratio: number, atkMs: number, relMs: number): number[] {
   'worklet';
   const atk = atkMs > 0.1 ? atkMs : 0.1;
   const rel = relMs > 1 ? relMs : 1;
   const ratV = ratio > 1 ? ratio : 1;
-  const aAtk = 1 - Math.exp(-PING_DT / atk);
-  const aRel = 1 - Math.exp(-PING_DT / rel);
-  const n = Math.round(BURST_ON_MS / PING_DT);
-  const periods = Math.ceil((5 * rel) / BURST_PERIOD_MS) + 2;
-  const offDecay = Math.exp(-(BURST_PERIOD_MS - BURST_ON_MS) / rel);
+  const aAtk = 1 - Math.exp(-1 / atk);
+  const aRel = 1 - Math.exp(-1 / rel);
   const prof: number[] = [];
-  for (let m = 0; m < BURST_PERIOD_MS; m++) prof.push(0);
-  let env = 0;
-  for (let k = 0; k < periods; k++) {
-    const last = k === periods - 1;
-    for (let j = 0; j < n; j++) {
-      const u = j * PING_DT;
-      const x = burstEnv(u) * Math.abs(Math.sin(2 * Math.PI * u));
-      env += (x > env ? aAtk : aRel) * (x - env);
-      if (last) {
-        const ms = Math.floor(u);
-        const gr = dynGrDb(env, thrDb, ratV);
-        if (gr > prof[ms]) prof[ms] = gr;
-      }
-    }
-    if (last) {
-      for (let ms = BURST_ON_MS; ms < BURST_PERIOD_MS; ms++) prof[ms] = dynGrDb(env * Math.exp(-(ms - BURST_ON_MS) / rel), thrDb, ratV);
-    } else env *= offDecay;
+  let g = 0;
+  for (let m = 0; m < BURST_PERIOD_MS; m++) {
+    const lvl = burstEnv(m + 0.5);
+    const target = lvl > 0 ? dynGrDb(lvl, thrDb, ratV) : 0;
+    g += (target > g ? aAtk : aRel) * (target - g);
+    prof.push(g);
   }
   return prof;
 }
@@ -707,10 +708,19 @@ function compBurstTape(
   for (let c = 0; c < cols; c++) {
     const u0 = (front - (seg0 + (c + 1) * cw)) / sPx;
     if (u0 + msPerCol <= 0 || u0 >= BURST_ON_MS) continue;
-    const uc = u0 < BURST_ON_MS / 2 && u0 + msPerCol > BURST_ON_MS / 2 ? BURST_ON_MS / 2 : u0 + msPerCol / 2;
-    let a = burstEnv(uc);
+    // The column's LOUDEST moment, ms by ms: on OUT the level right then,
+    // turned down by the GR right then, plus MAKEUP. So the start of the
+    // sound that a slow ATTACK lets through is drawn as tall as it comes out
+    // (rule 59), not hidden behind the column's deepest GR.
+    const m0 = u0 < 0 ? 0 : Math.floor(u0);
+    const m1 = u0 + msPerCol >= BURST_ON_MS ? BURST_ON_MS - 1 : Math.floor(u0 + msPerCol);
+    let a = 0;
+    for (let m = m0; m <= m1; m++) {
+      let v = burstEnv(m + 0.5);
+      if (prof !== null) v *= Math.pow(10, (mkDb - prof[m]) / 20);
+      if (v > a) a = v;
+    }
     if (a <= 0) continue;
-    if (prof !== null) a *= Math.pow(10, (mkDb - burstGrAt(prof, u0, u0 + msPerCol)) / 20);
     const x = x0 + (c + 0.5) * cw;
     const y = A * compLevelFrac(a);
     p.moveTo(x, mid - y);
@@ -3126,9 +3136,12 @@ function CompFlow({
   /** THE FULL GR LINE (owner 2026-12-03: "why does attack time change GR?";
    *  then "Yes, do that"): the depth THRESH and RATIO call for on the sound's
    *  peak, (peak − THRESH) × (1 − 1/RATIO). ATTACK does not change it: ATTACK
-   *  is how fast GR gets there. On a short sound a slow ATTACK runs out of time,
-   *  so the GR curve stops short of this line. */
+   *  is how fast GR gets there (the slope of the drop). The 300 ms sound event
+   *  is long enough for every ATTACK setting to reach it or come within 1 dB. */
   const fullGrDb = Math.max(0, (DYN_PEAK_DB - thresholdDb) * (1 - 1 / Math.max(ratio, 1)));
+  /** Where the FULL GR line is; its label sits above it, or under it when the
+   *  line is too near the top of the graph for the words to fit. */
+  const fullGrY = COMP_GR_Y0 + Math.min(fullGrDb, COMP_GR_MAX_DB) * pxPerDb;
   const fullGrPath = useDerivedValue(() => {
     const p = Skia.Path.Make();
     const over = DYN_PEAK_DB - thrG.value;
@@ -3141,7 +3154,7 @@ function CompFlow({
   }, [thrG, ratG, gx0, gx1, pxPerDb]);
   const grGrid = useMemo(() => {
     const p = Skia.Path.Make();
-    for (const db of [5, 10, 15]) {
+    for (let db = 5; db <= COMP_GR_MAX_DB; db += 5) {
       p.moveTo(gx0, COMP_GR_Y0 + db * pxPerDb);
       p.lineTo(gx1, COMP_GR_Y0 + db * pxPerDb);
     }
@@ -3189,7 +3202,7 @@ function CompFlow({
   // What the IN half is (RN text, ≥ 9 pt). A steady source holds the GR
   // still, so SPEED cannot show on it: TRY CLICK, as Delay and Reverb do.
   const note =
-    sigKind === 1 ? 'TONE · TRY SOUND EVENT' : sigKind === 2 ? 'NOISE · TRY SOUND EVENT' : burst ? '50 ms SOUND EVENT, SLOW MOTION' : `5 ms CLICK · ${Math.round(60000 / periodMs)} BPM`;
+    sigKind === 1 ? 'TONE · TRY SOUND EVENT' : sigKind === 2 ? 'NOISE · TRY SOUND EVENT' : burst ? '300 ms SOUND EVENT, SLOW MOTION' : `5 ms CLICK · ${Math.round(60000 / periodMs)} BPM`;
 
   // The gutter under IN carries the GR graph's words (glass units).
   const gut = gx0 - 6;
@@ -3224,7 +3237,7 @@ function CompFlow({
               </View>
               {/* The box's scale is named on it (rule 39): height is level in dB
                   (owner 2026-12-03, rule 50). */}
-              <Text style={[flowStyles.note, flowStyles.noteChip, { fontSize: 9 * ts, left: (outX0 + 6) * ts, bottom: 2 * ts, color: DIM, paddingHorizontal: 2 * ts, borderRadius: 3 * ts }]} {...fitValue(9 * ts)}>
+              <Text style={[flowStyles.note, flowStyles.noteChip, { fontSize: 9 * ts, right: (w - outX1 + 2) * ts, bottom: 2 * ts, color: DIM, paddingHorizontal: 2 * ts, borderRadius: 3 * ts }]} {...fitValue(9 * ts)}>
                 HEIGHT = LEVEL IN dB
               </Text>
               <Text style={[flowStyles.note, flowStyles.noteChip, { fontSize: 10 * ts, left: 6 * ts, bottom: 2 * ts, color: DIM, paddingHorizontal: 2 * ts, borderRadius: 3 * ts }]} {...fitValue(10 * ts)}>
@@ -3296,15 +3309,14 @@ function CompFlow({
         <Text style={[flowStyles.stripDim, lbl(6, 28, gut - 40, 'left')]}>MODEL, NOT MEASURED</Text>
         <Text style={[flowStyles.stripDim, lbl(6, 40, gut - 40, 'left')]}>{`${divMs} ms / DIV`}</Text>
         {fullGrDb > 0.05 ? (
-          <Text style={[flowStyles.stripDim, lbl(gx1 - 120, COMP_GR_Y0 + Math.min(fullGrDb, COMP_GR_MAX_DB) * pxPerDb - 11, 116, 'right')]}>{`FULL GR −${fullGrDb.toFixed(1)} dB`}</Text>
+          <Text style={[flowStyles.stripDim, lbl(gx1 - 120, fullGrY < 14 ? fullGrY + 1 : fullGrY - 11, 116, 'right')]}>{`FULL GR −${fullGrDb.toFixed(1)} dB`}</Text>
         ) : null}
-        {grPeakDb > COMP_GR_MAX_DB ? <Text style={[flowStyles.stripTxt, lbl(6, 51, gut - 40, 'left'), { color: AMBER }]}>{`DEEPER THAN ${COMP_GR_MAX_DB} dB`}</Text> : null}
         <Text style={[flowStyles.stripTxt, lbl(gut - 34, COMP_GR_Y0 - 6, 32, 'right')]}>0 dB</Text>
         {/* Written with the minus and dB on every step (owner 2026-12-03: "Make
             sure it is written with the negative: -5dB -10dB -15dB"): the
             graph shows the level being taken away. */}
-        <Text style={[flowStyles.stripTxt, lbl(gut - 40, COMP_GR_Y0 + 5 * pxPerDb - 6, 38, 'right')]}>−5 dB</Text>
         <Text style={[flowStyles.stripTxt, lbl(gut - 40, COMP_GR_Y0 + 10 * pxPerDb - 6, 38, 'right')]}>−10 dB</Text>
+        <Text style={[flowStyles.stripTxt, lbl(gut - 40, COMP_GR_Y0 + 20 * pxPerDb - 6, 38, 'right')]}>−20 dB</Text>
         <Text style={[flowStyles.stripTxt, lbl(gut - 40, grFloorY - 6, 38, 'right')]}>{`−${COMP_GR_MAX_DB} dB`}</Text>
         {burst ? null : (
           <>

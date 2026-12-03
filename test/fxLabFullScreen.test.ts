@@ -88,7 +88,8 @@ describe('FX labs — full screen', () => {
     }
     assert.match(ladder, /const SEG_GAP = 2 \* s/);
     assert.match(ladder, /const STACK_PAD = 2 \* s/);
-    assert.match(ladder, /const colH = height \* s/);
+    // 2026-12-03: the MODEL line under the column has its own room inside `height` (it was cut off by the glass).
+    assert.match(ladder, /const colH = \(height - \(captionRoom \? CAPTION_H : 0\)\) \* s/);
     assert.match(ladder, /\(d \/ maxDb\) \* colH - 5 \* s/, 'tick position scales');
     assert.match(ladder, /const ticks: number\[\] = \[0\];/, 'the scale is headed by 0');
     const sheet = ladder.slice(ladder.indexOf('const ladderStyles'));

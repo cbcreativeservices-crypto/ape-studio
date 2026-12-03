@@ -495,8 +495,14 @@ export function RackUnit({
    * every peak above −12 dB, the 220 Hz marker and the Hz labels were cut off, so
    * pink noise read as a flat-topped block. While you compare, the WHOLE display
    * stays; the reading well behind the card gives up the room instead.
+   *
+   * A 'group' tray is ALWAYS sticky (rackTypes; DockTray prints the same
+   * "stays open — compare while you watch" on it), so it counts here too.
+   * 2026-12-03, Compression at 375 × 812: opening SPEED (ATTACK + RELEASE)
+   * folded the display to a strip, so the GR graph the tray is there to
+   * compare could not be seen.
    */
-  const trayIsSticky = trayParam != null && 'sticky' in trayParam && trayParam.sticky === true;
+  const trayIsSticky = trayParam != null && (trayParam.kind === 'group' || ('sticky' in trayParam && trayParam.sticky === true));
   const trayFold =
     trayParam != null &&
     !trayIsSticky &&

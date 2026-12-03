@@ -103,7 +103,7 @@ describe('0. the page, read from the source', () => {
   });
   it('the page tells the sources apart: `source` is the generator mode ("pink" twice), `monoSource` marks PINK NOISE · MONO, `srcHz` the sine', () => {
     const fx = code('src/screens/lab/FxLabScreen.tsx');
-    assert.match(fx, /source: sourceKeyForGen\(sources\[sourceIdx\]\.gen\)/);
+    assert.match(fx, /source: sources\[sourceIdx\]\.walkKey \?\? sourceKeyForGen\(sources\[sourceIdx\]\.gen\)/);
     assert.match(fx, /walkRaw\.monoSource = sources\[sourceIdx\]\.monoCompare === true;/);
     assert.match(fx, /walkRaw\.srcHz = sources\[sourceIdx\]\.gen\.frequency \?\? 0;/);
     assert.match(CONFIGS, /const SRC_PINK_MONO = \{\s*label: 'PINK NOISE · MONO'[\s\S]{0,120}?monoCompare: true,/);

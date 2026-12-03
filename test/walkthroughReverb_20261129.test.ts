@@ -485,7 +485,7 @@ describe('8. rules 15, 29, 31: the words are always true for what is on screen',
     assert.deepEqual(need('reverb.damping'), [CLICK, JSON.stringify({ param: 'tempo', eq: 60 }), JSON.stringify({ param: 'mix', eq: 0.35 })].sort(), 'at 100% WET the wash stays ~16 dB up at 1 s');
     assert.deepEqual(need('reverb.mix'), [], 'only the wash is left at 100% WET, whatever the source');
     assert.equal(walk.paramControls?.tempo, 'src', 'the click tempo lives on the SOURCE key');
-    assert.match(code('src/screens/lab/FxLabScreen.tsx'), /source: sourceKeyForGen\(sources\[sourceIdx\]\.gen\), tempo: labClickBpm \?\? 0 \};/);
+    assert.match(code('src/screens/lab/FxLabScreen.tsx'), /source: sources\[sourceIdx\]\.walkKey \?\? sourceKeyForGen\(sources\[sourceIdx\]\.gen\), tempo: labClickBpm \?\? 0 \};/);
   });
   it('a Tour card on the display keeps its line and adds the restore line on BURST or PINK NOISE; the readouts card needs nothing', () => {
     const display = walk.tour.find((c) => c.id === 'display')!;

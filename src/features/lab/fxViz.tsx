@@ -1142,10 +1142,17 @@ export function GrLadder({
   height = 104,
   scale = 1,
   model = false,
+  captionRoom = false,
   segColor,
   liveDb,
 }: {
   grDb: number;
+  /** Keep one caption line free under the column (the MODEL line), so the
+   *  head, the column and MODEL together stand `height` tall and none of them
+   *  is cut off by the display's edge (the MODEL line, added 2026-12-03, pushed
+   *  the GR head and itself 7 pt past the glass). The room is kept while sound
+   *  plays too, so the ladder does not jump when MODEL goes away. */
+  captionRoom?: boolean;
   /** The MODEL in time with the drawing (owner 2026-12-03: "it should turn
    *  on once the signal hits the compressor ... NOT BEFORE"): segments light
    *  from this value on the UI thread; grDb is then ignored. */
@@ -1181,7 +1188,9 @@ export function GrLadder({
   // thing that makes a meter feel untrustworthy up close.
   const SEG_GAP = 2 * s;
   const STACK_PAD = 2 * s;
-  const colH = height * s;
+  /** The MODEL line under the column: its text line plus the wrap's gap. */
+  const CAPTION_H = 14;
+  const colH = (height - (captionRoom ? CAPTION_H : 0)) * s;
   const segH = Math.max(3 * s, (colH - (segs - 1) * SEG_GAP) / segs);
   return (
     <View
@@ -1238,6 +1247,7 @@ export function GrLadder({
       </View>
       {/* A designed value, not a measurement (owner 2026-12-03). */}
       {model ? <Text style={[ladderStyles.head, { fontSize: 9 * s, letterSpacing: 0.6 * s }]}>MODEL</Text> : null}
+      {captionRoom && !model ? <View style={{ height: (CAPTION_H - 3) * s }} /> : null}
     </View>
   );
 }

@@ -299,6 +299,15 @@ export type FxSourceSpec = {
    *  from silence restarts the burst at its start) and sets the generator to
    *  OFF once the burst has played (PACE_OFF_MS). JS only, so OTA-safe. */
   paceMs?: number;
+  /** How long each paced sound plays before OFF (default PACE_OFF_MS).
+   *  The compressor's SOUND EVENT is a 1 kHz tone held 300 ms (owner
+   *  2026-12-03: "The attack should change the SLOPE of the GR AND NOT the
+   *  amount of GR" → "Yes, 300 ms tone"): long enough for every ATTACK to
+   *  reach full GR. The engine fades every start and stop over 10 ms. */
+  paceOnMs?: number;
+  /** The source's name for the guide and its help entry when the generator
+   *  mode alone cannot tell it apart (the SOUND EVENT is a sine). */
+  walkKey?: string;
 };
 
 /** When a paced burst is switched OFF: its 50 ms have played, and the engine's
@@ -569,6 +578,9 @@ function FxStage({
           <GrLadder
             grDb={running ? grDb : (grModel ?? 0)}
             model={!running && grModel != null}
+            // Room for the MODEL line inside the display's height (it was cut
+            // off at the bottom, and the GR head at the top).
+            captionRoom={grModel != null}
             // Stopped, the MODEL lights in time with the drawing: only once
             // the burst reaches COMP (owner 2026-12-03, "NOT BEFORE").
             liveDb={!running && grModel != null ? grLive : undefined}
@@ -656,7 +668,7 @@ export function FxLabScreen({ config }: { config: FxLabConfig }) {
   const [help, setHelp] = useState<{ lesson: LessonContent; key?: string } | null>(null);
   const labLesson = useMemo(() => getLabLesson(config.labId), [config.labId]);
   const openLesson = useCallback((key?: string) => setHelp({ lesson: labLesson, key }), [labLesson]);
-  const openSourceHelp = useCallback((gen: GenParams) => setHelp({ lesson: SOURCE_LESSON, key: sourceKeyForGen(gen) }), []);
+  const openSourceHelp = useCallback((gen: GenParams, walkKey?: string) => setHelp({ lesson: SOURCE_LESSON, key: walkKey ?? sourceKeyForGen(gen) }), []);
   // MONO comparison source: hide text that only holds in stereo (monoCompareHides).
   const monoSelected = sources[sourceIdx]?.monoCompare === true;
   const heroBadgeText = monoSelected && config.monoCompareHides?.badge ? undefined : config.heroBadge;
@@ -665,7 +677,7 @@ export function FxLabScreen({ config }: { config: FxLabConfig }) {
   // in the shared SOURCE lesson; everything else is a lab-lesson control key.
   const openHelp = useCallback(
     (key?: string) => {
-      if (key === 'src') openSourceHelp(sources[sourceIdx].gen);
+      if (key === 'src') openSourceHelp(sources[sourceIdx].gen, sources[sourceIdx].walkKey);
       else openLesson(key);
     },
     [sources, sourceIdx, openSourceHelp, openLesson],
@@ -801,6 +813,7 @@ export function FxLabScreen({ config }: { config: FxLabConfig }) {
   const [paceAnchor, setPaceAnchor] = useState<ClickAnchor | undefined>(undefined);
   const paceMs = sources[sourceIdx]?.paceMs;
   const paceMode = sources[sourceIdx]?.gen.mode;
+  const paceOnMs = sources[sourceIdx]?.paceOnMs ?? PACE_OFF_MS;
   useEffect(() => {
     if (!running || !paceMs || paceMode == null) return;
     const token = ++paceRef.current;
@@ -810,7 +823,7 @@ export function FxLabScreen({ config }: { config: FxLabConfig }) {
       if (off) clearTimeout(off);
       off = setTimeout(() => {
         if (paceRef.current === token) ApeDsp.genSet({ mode: GEN_MODES.off });
-      }, PACE_OFF_MS);
+      }, paceOnMs);
     };
     silenceSoon();
     const id = setInterval(() => {
@@ -823,7 +836,7 @@ export function FxLabScreen({ config }: { config: FxLabConfig }) {
       clearInterval(id);
       if (off) clearTimeout(off);
     };
-  }, [running, paceMs, paceMode]);
+  }, [running, paceMs, paceMode, paceOnMs]);
 
   // Live GR polling — the REAL measured gain reduction (honest bezel cell).
   useEffect(() => {
@@ -1049,7 +1062,7 @@ export function FxLabScreen({ config }: { config: FxLabConfig }) {
         preset == null
           ? s.blurb
           : `${s.blurb ? `${s.blurb} ` : ''}${clickTempoBlurb(clickTempoRange(preset, config.clickTempoMax?.bpm), config.clickTempoMax?.why)}`,
-      onLongPress: () => openSourceHelp(s.gen),
+      onLongPress: () => openSourceHelp(s.gen, s.walkKey),
     };
   });
   const clickPreset = clickPresetOf(presetSources[sourceIdx]);
@@ -1118,7 +1131,7 @@ export function FxLabScreen({ config }: { config: FxLabConfig }) {
   const walkDef = fxWalkFor(config.labId);
   // `tempo`: the lab's CLICK tempo (a NOTICE that says "each echo lands on the
   // next click" needs it at the lab's own; walkthrough/requires.ts).
-  const walkRaw: Record<string, number | string | boolean> = { playing: running, source: sourceKeyForGen(sources[sourceIdx].gen), tempo: labClickBpm ?? 0 };
+  const walkRaw: Record<string, number | string | boolean> = { playing: running, source: sources[sourceIdx].walkKey ?? sourceKeyForGen(sources[sourceIdx].gen), tempo: labClickBpm ?? 0 };
   for (const p of config.params) walkRaw[fxWalkName(p)] = values[p.paramId];
   // G3 (Gate builder 2026-11-30): the sound switch, and which keys are LOCKED
   // right now (the dock's `locked`, the same test as below), so a card or a

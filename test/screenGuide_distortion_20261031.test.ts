@@ -358,7 +358,7 @@ describe('4. the numbers follow from the lab’s own math', () => {
     assert.doesNotMatch(DISTORTION_SCREEN_GUIDES.learn.seeing.join(' '), /Nothing plays/, 'the header ▶ plays on every tab');
     assert.match(SHELL, /\{headerAction \? <View style=\{styles\.headerAction\}/);
     assert.ok(DISTORTION_SCREEN_GUIDES.learn.seeing[0].includes('the header ▶ still plays or stops the sound'));
-    assert.match(FXSCREEN, /onLongPress: \(\) => openSourceHelp\(s\.gen\)/);
+    assert.match(FXSCREEN, /onLongPress: \(\) => openSourceHelp\(s\.gen, s\.walkKey\)/);
     assert.match(DISTORTION_SCREEN_GUIDES.learn.control.join(' '), /long-press a SOURCE choice/);
     assert.doesNotMatch(textOf(GUIDES.check), /points back to something the EXPLORE/);
   });

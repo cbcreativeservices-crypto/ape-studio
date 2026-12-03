@@ -20,8 +20,31 @@
  *   Readouts (BezelReadouts cellName): THRESH → bezel:thresh, RATIO →
  *   bezel:ratio, GR → bezel:gr (LIVE: fxGrStatus while the sound plays; "— dB"
  *   stopped; on SINE with the app's sound off, a MODEL value).
- *   Opening values: thresh −40, ratio 4, attack 5, release 120, makeup 0,
- *   source 'burst' (owner 2026-12-02, "Yes, use BURST"), tempo 120.
+ *   Opening values: thresh −40, ratio 4, attack 0.5, release 30, makeup 0,
+ *   source 'burst' (the SOUND EVENT; owner 2026-12-02, "Yes, use BURST"), tempo 120.
+ *
+ * THE NUMBERS TABLE (2026-12-03; every number the words quote comes from here,
+ * and the tests re-run them). THE SOUND EVENT is a 1 kHz tone at −20 dBFS held
+ * 300 ms, one every 3 s (owner: "Yes, 300 ms tone"). The lab's model smooths
+ * the GR itself, in dB (ATTACK while it deepens, RELEASE while it climbs back),
+ * so ATTACK changes the SLOPE and never the amount (owner 2026-12-03: "The
+ * attack should change the SLOPE of the GR AND NOT the amount of GR").
+ *   ATTACK 0.5 / 5 / 25 / 100 ms at THRESH −40, 4:1, RELEASE 30:
+ *     GR PEAK 15.0 / 15.0 / 15.0 / 14.1 dB (FULL GR is 15.0);
+ *     90% of FULL GR after 8 / 16 / 61 / 234 ms;
+ *     OUT's loudest moment −34.9 / −30.2 / −23.6 / −21.0 dBFS.
+ *   RATIO 1:1 / 2:1 / 4:1 / 8:1 / 20:1 (ATTACK 0.5): FULL GR 0 / 10 / 15 /
+ *     17.5 / 19 dB; OUT −20 / −30 / −34.9 / −37.4 / −38.9 dBFS (THRESH is −40).
+ *   THRESH −50 / −45 / −40 / −30 / −20 (4:1): FULL GR 22.5 / 18.8 / 15 / 7.5 / 0.
+ *     The deepest the controls can ask for (−50, 20:1) is 28.5 dB: the GR graph
+ *     and the GR meter beside it both read 0 to −30 dB.
+ *   RELEASE 30 / 120 / 500 ms: GR back under 0.5 dB about 100 / 400 / 1700 ms
+ *     after the sound event ends; OUT's fixed span is 2.2 s.
+ *   MAKEUP: OUT louder by exactly MAKEUP; GR unchanged.
+ *   The phone's engine today (Effects.hpp smooths the LEVEL, not the GR)
+ *     measures 14.7 / 13.9 / 12.3 / 10.0 dB on the same tone at ATTACK 0.5 / 5 /
+ *     25 / 100 ms: the native change is on the build queue (must-do E5).
+ * The notes below about the 50 ms burst and the CLICK are HISTORY.
  *
  * THE DISPLAY (fxAnim.tsx CompFlow; pre-review 2026-12-01 on rules 36–42 and
  * the approved EQ pattern; owner review 2026-12-01: "as ratio and speed are
@@ -161,7 +184,9 @@ export const COMPRESSION_WALK: Walk | undefined = {
   tour: [
     ...tourWith({
       display: {
-        line: 'On the display, each sound event goes IN, through COMP, and OUT. Over the dashed THRESH (THRESHOLD) line it is turned down: lower in volume, shown smaller on OUT. It is drawn in slow motion.',
+        // Owner 2026-12-03 ("Things need to make as much sense the first time they are seen"): the card says what
+        // a sound event is the first time it names one.
+        line: 'On the display, each sound event (a tone) goes IN, through COMP, and OUT. Over the dashed THRESH (THRESHOLD) line it is turned down: lower in volume, shown smaller on OUT. It is drawn in slow motion.',
         introduces: ['display'],
         requires: [BURST_ON_GLASS],
       },
@@ -170,6 +195,19 @@ export const COMPRESSION_WALK: Walk | undefined = {
       // Rule 40 (as EQ): only the wave box is lit; the GR graph is covered
       // until its own card (next) explains it.
       .map((c) => ({ ...c, anchor: 'comp.wave' as const, hide: ['comp.gr' as const] })),
+    // The dotted ORIGINAL PEAK line gets its own card before the GR graph (owner
+    // 2026-12-03: "Things need to make as much sense the first time they are
+    // seen or introduced"; "help to teach and make connections"): it was on
+    // screen from the first card but no card explained it. The gap it shows on
+    // OUT is the very thing the GR graph (next card) measures.
+    {
+      id: 'peak',
+      anchor: 'comp.out',
+      hide: ['comp.gr'],
+      title: 'ORIGINAL PEAK',
+      line: 'The dotted ORIGINAL PEAK line shows how loud the sound was going in. The gap between that line and the sound on OUT is how much the compressor turned it down.',
+      requires: [BURST_ON_GLASS],
+    },
     {
       id: 'gr',
       // The GR meter beside the display is lit with the graph (owner 2026-12-03:
@@ -181,7 +219,8 @@ export const COMPRESSION_WALK: Walk | undefined = {
     },
     ...tourWith({
       readouts: {
-        line: 'The readouts show THRESH (THRESHOLD), RATIO and GR: the level where the compressor starts, how hard it turns the sound down, and how much it is turning it down now. Long-press one for its lesson.',
+        // MODEL is under the GR readout from the start: said here, where it is first lit.
+        line: 'The readouts show THRESH, RATIO and GR: where the compressor starts, how hard it works, and how much it turns down. MODEL: worked out from the settings, not measured. Long-press one for its lesson.',
         introduces: ['bezel:thresh', 'bezel:ratio', 'bezel:gr'],
         // About the readouts, true whatever the settings: assumes nothing.
         requires: [],
@@ -191,9 +230,11 @@ export const COMPRESSION_WALK: Walk | undefined = {
     // slider are one control, already on the slider when the page opens.
     {
       id: 'thresh',
-      anchor: ['lane:thresh', 'key:thresh', 'bezel:thresh', 'comp.in', 'comp.gr'],
+      // The whole wave box is lit (was the IN half only): THRESH's line runs across IN and OUT, and what it
+      // changes is seen on OUT. FULL GR is named here, on the first control that moves it.
+      anchor: ['lane:thresh', 'key:thresh', 'bezel:thresh', 'comp.wave', 'comp.gr'],
       title: 'THRESH',
-      line: 'THRESH is the level where the compressor starts turning loud parts down. Drag the slider from −50 to −10 dB. The lower the dashed line, the more is turned down: the GR graph dips deeper.',
+      line: 'THRESH is the level where the compressor starts turning loud parts down. Drag the slider from −50 to −10 dB. The lower it is, the more is turned down: the GR graph dips deeper, to the FULL GR line.',
       introduces: ['lane:thresh', 'key:thresh'],
       tapTargets: ['lane:thresh'],
       requires: [BURST_ON_GLASS],

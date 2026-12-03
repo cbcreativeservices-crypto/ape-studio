@@ -231,7 +231,7 @@ describe('F7 phase 2 · silent learner (S3 API)', () => {
     // compressor: hard knee, GR = over × (1 − 1/ratio) on the engine's own detector
     // (Compression pre-review 2026-12-01: compSineGr.ts, the number the live
     // readout and the GR graph show); limiter: GR = over the ceiling.
-    assert.match(cfg, /grModel: \(v, src\) =>\s*src\.steadyPeakDb != null\s*\? compSineGrDb\(v\[P\.thresholdDb\], v\[P\.ratio\], v\[P\.attackMs\], v\[P\.releaseMs\], src\.gen\?\.frequency \?\? 440, src\.steadyPeakDb\)\s*: src\.gen\?\.mode === GEN_MODES\.burst\s*\? compBurstGrPeakDb\(v\[P\.thresholdDb\], v\[P\.ratio\], v\[P\.attackMs\], v\[P\.releaseMs\]\)\s*: undefined,/);
+    assert.match(cfg, /grModel: \(v, src\) =>\s*src\.steadyPeakDb != null\s*\? compSineGrDb\(v\[P\.thresholdDb\], v\[P\.ratio\], v\[P\.attackMs\], v\[P\.releaseMs\], src\.gen\?\.frequency \?\? 440, src\.steadyPeakDb\)\s*: src\.walkKey === 'burst'\s*\? compBurstGrPeakDb\(v\[P\.thresholdDb\], v\[P\.ratio\], v\[P\.attackMs\], v\[P\.releaseMs\]\)\s*: undefined,/);
     assert.match(cfg, /grModel: \(v, src\) => \(src\.steadyPeakDb != null \? Math\.max\(0, src\.steadyPeakDb - v\[P\.ceilingDb\]\) : undefined\)/);
     // The limiter guide's "CEILING −25 dB: GR reads about 5 dB" on SINE 440 Hz (−20 dBFS).
     assert.equal(Math.max(0, -20 - -25), 5);

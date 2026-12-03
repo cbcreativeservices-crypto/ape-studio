@@ -124,15 +124,19 @@ export function compMakeupText(v: number): string {
   return v <= 0 ? '0 dB' : `+${compNum(v)} dB`;
 }
 
-/** The engine's TONE BURST: a 1 kHz tone, 50 ms long, Hann-windowed, at
- *  −20 dBFS, PACED to one every 3 s (owner 2026-12-02: "slow down the tempo"; "1 every 3 s";
- *  FxLabScreen paceMs; the engine's own is four a second). */
+/** THE SOUND EVENT: a 1 kHz tone at −20 dBFS held 300 ms (the engine fades
+ *  every start and stop over 10 ms), one every 3 s (owner 2026-12-02: "1 every
+ *  3 s"; 2026-12-03: "The attack should change the SLOPE of the GR AND NOT the
+ *  amount" → "Yes, 300 ms tone": long enough for every ATTACK to reach full GR).
+ *  FxLabScreen paces it: paceMs, paceOnMs. */
 const SRC_BURST_1K = {
   label: 'SOUND EVENT 1 kHz',
   short: 'EVENT',
-  gen: { mode: GEN_MODES.burst, frequency: 1000 },
+  gen: { mode: GEN_MODES.sine, frequency: 1000 },
   paceMs: 3000,
-  blurb: 'A 50 ms tone sound event, once every 3 seconds, with silence between: long enough for every ATTACK setting to grab part of it.',
+  paceOnMs: 300,
+  walkKey: 'burst',
+  blurb: 'A 1 kHz tone that lasts 300 ms, once every 3 seconds, with silence between. It is long enough to show how fast each ATTACK setting turns it down.',
 };
 const srcClick = (bpm: number) => ({ label: `CLICK ${bpm}`, short: `${bpm} BPM`, gen: { mode: GEN_MODES.click, clickBpm: bpm }, blurb: 'A dry click with silence between hits — echoes, tails and pumping have nowhere to hide.' });
 
@@ -148,6 +152,8 @@ function dynSignalOf(src?: FxSourceSpec, ping = false): DynSignal {
   if (g?.mode === GEN_MODES.click) {
     return { kind: 'hits', periodMs: clickPeriodMs(g.clickBpm), windowScale: clickWindowScale(src?.clickOpenBpm, g.clickBpm), ...(ping ? { ping: true } : null) };
   }
+  // The SOUND EVENT (a paced 300 ms sine) before any steady sine.
+  if (ping && src?.walkKey === 'burst') return { kind: 'burst' };
   if (g?.mode === GEN_MODES.sine) return { kind: 'steady' };
   if (ping && g?.mode === GEN_MODES.burst) return { kind: 'burst' };
   return { kind: 'noise' };
@@ -1238,13 +1244,13 @@ const compConfig: FxLabConfig = {
   guide: compressionScreenGuide,
   accuracy: false,
   // Phase 2 (S3 silent path): the lab’s own line says what to watch with sound off.
-  soundOffLine: 'Sound off? The drawing shows what you would hear: drag THRESH and watch each sound event on OUT get turned down and the GR graph dip. On SINE 440 Hz, GR shows the MODEL value.',
+  soundOffLine: 'Sound off? The drawing shows what you would hear: drag THRESH and watch each sound event on OUT get turned down and the GR graph dip. On SOUND EVENT 1 kHz and SINE 440 Hz, GR shows the MODEL value.',
   fxId: FX.comp,
   title: 'COMPRESSION LAB',
   subtitle: 'Threshold · Ratio · Attack · Release',
   intro:
     'Above the threshold, gain is reduced by the ratio — the bend in the transfer curve below. ' +
-    'The GR meter is LIVE: it shows the real gain reduction being applied to the sound right now.',
+    'While the sound plays, the GR meter is LIVE: it shows the real gain reduction being applied to the sound right now.',
   // NEW COPY 2026-10-16 (grading fix) — owner review. Pre-review 2026-12-01:
   // no arrow in the sentence (rule 33), and the GR graph by its on-screen name.
   // Owner review 2026-12-01: the display and the GR graph share ONE time base,
@@ -1252,12 +1258,15 @@ const compConfig: FxLabConfig = {
   // Owner 2026-12-02 ("Yes, use BURST"): the lab opens on the 50 ms BURST;
   // Owner 2026-12-03: the TARGET line is gone (it read as a second threshold);
   // the dashed THRESH line runs across IN and OUT at one height.
+  // Owner 2026-12-03 ("this does not read well anymore"): short sentences,
+  // one idea each; ATTACK is speed, not amount.
   exploreCaption:
-    'Lower THRESH until the sound goes over it, and the compressor starts turning it down. On the display the sound flows from left to right ' +
-    'through COMP. On SOUND EVENT (one every 3 seconds) each sound event is drawn in slow motion, so you can follow it; on the other sources a NOW bar sweeps left to right. Height on the display is level in dB. The dotted ORIGINAL PEAK line on OUT is how high the sound peaked going in, before anything was turned down; ' +
-    'the dashed THRESH line runs across IN and OUT at the same level, so you can see each sound event go in over it and come out turned down. ' +
-    'The GR graph under OUT is on the same time line, so each dip sits under the sound that caused it: RATIO and THRESH change how deep it dips, ' +
-    'ATTACK how much of each sound event gets through first, RELEASE how fast it climbs back to 0 dB.',
+    'The compressor turns down only the part of the sound that goes over THRESH. Drag THRESH lower: the sound goes further over it, so more is turned down. ' +
+    'The sound flows from left to right: IN, through COMP, and OUT. ' +
+    'With SOUND EVENT 1 kHz, one sound event plays every 3 seconds. The drawing shows it in slow motion. With the other sources, a NOW bar sweeps across. ' +
+    'Height shows level in dB. The dashed THRESH line is at the same level on IN and OUT. The dotted ORIGINAL PEAK line on OUT shows how loud the sound was going in. ' +
+    'The GR graph starts at 0 dB, where nothing is turned down. It dips as the sound is turned down. ' +
+    'THRESH and RATIO set how deep it dips: the dashed FULL GR line. ATTACK sets how fast it gets there. RELEASE sets how fast it climbs back to 0 dB.',
   // A steady source holds GR still, so the SPEED tray has nothing to show.
   exploreCaptionBySource: {
     // "the CLICK", not "CLICK 120" (owner 2026-11-25, click tempo): its label
@@ -1279,6 +1288,8 @@ const compConfig: FxLabConfig = {
   // engine's 50 ms tone burst gives every SPEED setting its own GR (THRESH
   // −40, 4:1, RELEASE 30: 0.5 ms 14.6 dB, 5 ms 12.7, 25 ms 8.1, 100 ms 1.5;
   // paced to one every 3 s since owner 2026-12-02).
+  // 2026-12-03: the SOUND EVENT is now a 1 kHz tone held 300 ms and ATTACK is
+  // slope only (numbers table: walks/compressionWalk.ts); the line above is history.
   sources: [SRC_BURST_1K, srcClick(120), srcSine(440), SRC_PINK],
   params: [
     {
@@ -1322,10 +1333,10 @@ const compConfig: FxLabConfig = {
     {
       label: 'ATTACK', paramId: P.attackMs, lessonKey: 'attack', hint: 'how fast it grabs',
       choices: [
-        { label: '0.5 ms FAST', value: 0.5, blurb: 'Clamps instantly — transients are caught, but the attack of a drum dulls.' },
-        { label: '5 ms', value: 5, blurb: 'Quick but not instant — most of the transient survives.' },
-        { label: '25 ms PUNCH', value: 25, blurb: 'The clamp builds slowly (a 25 ms time constant), so most of the hit gets through before it bites — the tail is controlled. Punch.' },
-        { label: '100 ms', value: 100, blurb: 'Slow — the compressor reacts to the body of the note, not the hit.' },
+        { label: '0.5 ms FAST', value: 0.5, blurb: 'Turns the sound down almost at once, even the very start of a hit. A drum hit can sound duller.' },
+        { label: '5 ms', value: 5, blurb: 'Quick, but not instant: a little of the start of the sound gets through first.' },
+        { label: '25 ms PUNCH', value: 25, blurb: 'Slower: the start of a hit gets through before it is fully turned down, so the hit keeps its punch.' },
+        { label: '100 ms', value: 100, blurb: 'Slow: the start of the sound gets through. Only the part after it is fully turned down.' },
       ],
       // Opens at 0.5 ms FAST (owner 2026-12-03, rule 50: "at 20:1 ... the
       // waveform up top should not be going past the threshold level"): at
@@ -1403,7 +1414,7 @@ const compConfig: FxLabConfig = {
   }),
   heroBadge: 'TRANSFER CURVE — CALCULATED · GR METER — LIVE',
   // Phase 3 (owner's decision 3): plain sentences instead of all-caps badges.
-  modelNote: 'This picture is a model of the compressor, from the audio’s math. GR is measured live.',
+  modelNote: 'This picture is a model of the compressor, from the audio’s math. GR is live while the sound plays.',
   curveNote: 'This curve is worked out from your settings; the GR meter above measures the live audio.',
   heroCaption: (v) =>
     `Above ${v[P.thresholdDb]} dB, every ${v[P.ratio]} dB in becomes 1 dB out. The source peaks at −20 dBFS — ` +
@@ -1422,7 +1433,7 @@ const compConfig: FxLabConfig = {
   grModel: (v, src) =>
     src.steadyPeakDb != null
       ? compSineGrDb(v[P.thresholdDb], v[P.ratio], v[P.attackMs], v[P.releaseMs], src.gen?.frequency ?? 440, src.steadyPeakDb)
-      : src.gen?.mode === GEN_MODES.burst
+      : src.walkKey === 'burst'
         ? compBurstGrPeakDb(v[P.thresholdDb], v[P.ratio], v[P.attackMs], v[P.releaseMs])
         : undefined,
   checks: [
@@ -1435,30 +1446,30 @@ const compConfig: FxLabConfig = {
       ],
       correctIdx: 1,
       reveal:
-        'No gain reduction = nothing crossed the threshold. A compressor only acts ABOVE it — drop the threshold into the signal and watch GR wake up.',
+        'No gain reduction = nothing crossed the threshold. A compressor only acts ABOVE it. Lower THRESH into the signal and watch GR rise.',
       // A reason per wrong option (phase 2, F5's `why`): names the mix-up, never the answer.
       why: {
-        0: 'Broken is not the only way GR sits at 0. Ride THRESH down through the source and watch GR.',
+        0: 'Broken is not the only way GR sits at 0. Drag THRESH down through the source’s level and watch GR.',
         2: 'A higher RATIO only acts harder once the sound crosses THRESH; it never stops the compressor from acting.',
       },
-      wrongHint: 'Ride the THRESHOLD fader down through the source\u2019s level.',
+      wrongHint: 'Drag the THRESH slider down through the source\u2019s level.',
     },
     {
       question: 'You want the drum\u2019s HIT to survive but its ring controlled. Which attack?',
       options: [
-        '0.5 ms FAST, to clamp everything at once',
+        '0.5 ms FAST, to turn everything down at once',
         '25 ms PUNCH, to let the hit through first',
         'Any attack: attack doesn\u2019t affect the hit',
       ],
       correctIdx: 1,
       reveal:
-        'Attack sets how fast the compressor clamps — it is a time constant, not a wait. At 25 ms the gain reduction builds slowly, so most of the hit gets through — punch — while the ring after it gets controlled. Fast attack dulls the hit itself.',
+        'Attack sets how fast the compressor turns the sound down. It is a speed, not a wait: at 25 ms the gain reduction builds slowly, so most of the hit gets through (the punch), while the ring after it is turned down. A fast attack dulls the hit itself.',
       // A reason per wrong option (phase 2, F5's `why`): names the mix-up, never the answer.
       why: {
-        0: 'The fastest attack clamps the very first instant too, so the hit itself gets dulled.',
+        0: 'The fastest attack turns down the very first instant too, so the hit itself gets dulled.',
         2: 'Attack is exactly the control that decides what happens to the start of each hit.',
       },
-      wrongHint: 'Open the SPEED tray and A/B FAST against PUNCH on the click.',
+      wrongHint: 'Open the SPEED tray and compare 0.5 ms FAST with 25 ms PUNCH on SOUND EVENT 1 kHz.',
     },
   ],
 };
