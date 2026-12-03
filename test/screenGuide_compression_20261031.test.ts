@@ -127,7 +127,8 @@ describe('3. each guide quotes its screen’s real names', () => {
       // display parts in plain words, IN and OUT, no arrows (rulebook 33).
       'IN', 'OUT', 'COMP', 'GR',
       // bezel keys + the stopped GR value
-      'THRESH', 'RATIO', '— dB',
+      // Stopped on BURST the GR cell and the ladder show MODEL (owner 2026-12-03).
+      'THRESH', 'RATIO', 'MODEL',
       // dock keys and their choices (compConfig)
       // owner 2026-11-15: "build waves 1 thru 3" (D62 adoption plan, item CMP-02): plain ratio words and a SPEED key.
       'SPEED', 'MAKEUP', 'SOURCE', '4:1', '8:1', 'how fast it grabs', 'how fast it lets go', '0.5 ms FAST', '25 ms PUNCH', '100 ms', '+12 dB',
@@ -238,7 +239,7 @@ describe('4. the TRY THIS numbers follow from the lab and the engine', () => {
     const gen = read('modules/ape-dsp/ios/core/Generator.hpp');
     assert.match(gen, /if \(t < 0\.005\) \{\s*const double win = 0\.5 \* \(1\.0 - std::cos\(2\.0 \* kPi \* t \/ 0\.005\)\);\s*return win \* std::sin\(2\.0 \* kPi \* 1000\.0 \* t\);/);
     // GR prints as "x.x dB" on the bezel (toFixed(1))
-    assert.match(code('src/screens/lab/FxLabScreen.tsx'), /v: running \? `\$\{grDb\.toFixed\(1\)\} dB` : '— dB'/);
+    assert.match(code('src/screens/lab/FxLabScreen.tsx'), /v: running \? `\$\{grDb\.toFixed\(1\)\} dB` : config\.pollGr === 'comp' && grModelDb != null \? `\$\{grModelDb\.toFixed\(1\)\} dB` : '— dB'/);
   });
   for (const speaker of [false, true]) {
     const route = speaker ? 'phone speaker' : 'headphones';
@@ -539,7 +540,7 @@ describe('7. the BURST: every SPEED setting shows, and the drawing matches the e
     assert.equal(+drawnPeak(-40, 4, 0.5, 30).toFixed(1), 14.6);
     assert.equal(+drawnPeak(-40, 4, 100, 30).toFixed(1), 1.5);
     assert.match(LESSON, /GR PEAK reads 12\.7 dB/);
-    assert.match(LESSON, /At 25 ms PUNCH, GR PEAK reads 8\.1 dB and the start of each burst gets through before it is turned down\. At 0\.5 ms FAST, GR PEAK reads 14\.6 dB/);
+    assert.match(LESSON, /At 25 ms PUNCH, GR PEAK reads 8\.1 dB: the start of each burst gets through first\. At 0\.5 ms FAST, GR PEAK reads 14\.6 dB/);
     // "its start gets through whole" at 25 ms PUNCH: no GR in the burst's first 10 ms
     assert.ok(B.prof(-40, 4, 25, 30).slice(0, 10).every((g) => g === 0));
     // …and at 0.5 ms FAST the clamp starts as soon as the burst crosses THRESH
@@ -547,7 +548,7 @@ describe('7. the BURST: every SPEED setting shows, and the drawing matches the e
     const first = (a: number) => B.prof(-40, 4, a, 30).findIndex((g) => g > 0);
     assert.ok(first(0.5) <= 7 && first(25) >= first(0.5) + 8, `${first(0.5)} / ${first(25)}`);
     assert.match(GUIDES.learn.tryThis[1], /ATTACK 0\.5 ms FAST turns the whole burst down; 25 ms PUNCH lets its start through/);
-    assert.match(GUIDES.explore.seeing.join(' '), /The drawing is a model of the real 50 ms BURST, in slow motion\. The dashed THRESH line runs across IN and OUT at the same level\./);
+    assert.match(GUIDES.explore.seeing.join(' '), /The drawing is a model of the real 50 ms BURST, in slow motion\. THRESH is one line across IN and OUT\./);
   });
   it('the live GR moves on the BURST: a 50 ms poll reads more than one value', () => {
     const polls = run(burst, -40, 4, 5, 120, false).polls.map((p) => +p.toFixed(1));

@@ -94,8 +94,8 @@ describe('0. the page, read from the source', () => {
     assert.match(GATE, /clickTempoMax: \{\s*bpm: 105,/);
   });
   it('GR is measured live: "— dB" on the readout and an empty ladder while stopped; the gate has no model GR', () => {
-    assert.match(SCREEN, /v: running \? `\$\{grDb\.toFixed\(1\)\} dB` : '— dB',/);
-    assert.match(SCREEN, /grDb=\{running \? grDb : 0\}/);
+    assert.match(SCREEN, /v: running \? `\$\{grDb\.toFixed\(1\)\} dB` : config\.pollGr === 'comp' && grModelDb != null \? `\$\{grModelDb\.toFixed\(1\)\} dB` : '— dB',/);
+    assert.match(SCREEN, /grDb=\{running \? grDb : \(grModel \?\? 0\)\}/);
     assert.doesNotMatch(GATE, /grModel/);
   });
   it('with sound off on the CLICK, RANGE / HOLD / RLS are "not yet" keys (their Tour cards rest on this)', () => {

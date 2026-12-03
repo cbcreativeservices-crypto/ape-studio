@@ -413,7 +413,7 @@ describe('3. ratchets: one source of truth, the house fader, the window in beats
     // a drag's many writes compare with the last WRITTEN tempo, not a stale render
     assert.match(set, /const was = writtenTempoRef\.current\[sourceIdx\] \?\? clampClickBpm\(sources\[sourceIdx\]\.gen\.clickBpm\);/);
     // the hero gets it; no per-mount token
-    assert.match(SCREEN, /<AnimHero model=\{config\.anim!\(values, sources\[sourceIdx\]\)\} active=\{focused\} grDb=\{running \? grDb : 0\} clickAnchor=\{paceMs \? \(running \? paceAnchor : undefined\) : labClickIdx >= 0 \? clickAnchor : undefined\} \/>/);
+    assert.match(SCREEN, /<AnimHero model=\{config\.anim!\(values, sources\[sourceIdx\]\)\} active=\{focused\} grDb=\{running \? grDb : 0\} clickAnchor=\{paceMs \? \(running \? paceAnchor : undefined\) : labClickIdx >= 0 \? clickAnchor : undefined\} grLive=\{grLive\} \/>/);
     // Owner 2026-12-02 ("1 burst a second"): a PACED source (the BURST) gets its own anchor, set when the pacing starts.
     assert.doesNotMatch(SCREEN, /playToken/);
   });
@@ -438,7 +438,7 @@ describe('3. ratchets: one source of truth, the house fader, the window in beats
     // −1 (owner 2026-12-02, "get rid of this ... flashing compressor pulse"): no beat glow on COMP.
     assert.equal((DYN.match(/hitNowMs\(clock\.value, g\)/g) ?? []).length, 8);
     assert.doesNotMatch(ANIM, /\(clock\.value \/ PI2\) \* 1000 - (g|grid\.value)\[1\]/);
-    assert.match(ANIM, /<FlowBody model=\{model\} w=\{glassUnitsW\} active=\{active\} grDb=\{grDb\} clickAnchor=\{clickAnchor\} \/>/);
+    assert.match(ANIM, /<FlowBody model=\{model\} w=\{glassUnitsW\} active=\{active\} grDb=\{grDb\} clickAnchor=\{clickAnchor\} grLive=\{grLive\} \/>/);
     // 5: the compressor's own flow (CompFlow, owner review 2026-12-01) is routed too.
     assert.equal((ANIM.match(/clickAnchor=\{clickAnchor\}/g) ?? []).length, 5);
     assert.match(ANIM, /const grid = useHitGrid\(clock, periodMs, signal\?\.kind === 'hits' \? clickAnchor : undefined\);[\s\S]*function CompFlow\([\s\S]*const grid = useHitGrid\(clock, periodMs, signal\?\.kind === 'hits' \|\| burst \? clickAnchor : undefined\);/);

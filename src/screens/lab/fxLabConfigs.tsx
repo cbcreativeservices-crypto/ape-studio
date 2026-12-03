@@ -66,6 +66,7 @@ import { flangerScreenGuide } from './flangerScreenGuides';
 import { phaserScreenGuide } from './phaserScreenGuides';
 import { compressionScreenGuide } from './compressionScreenGuides';
 import { compSineGrDb } from './compSineGr';
+import { compBurstGrPeakDb } from './compBurstGr';
 import { gateScreenGuide } from './gateScreenGuides';
 import { limiterScreenGuide } from './limiterScreenGuides';
 import { distortionScreenGuide } from './distortionScreenGuides';
@@ -1253,7 +1254,7 @@ const compConfig: FxLabConfig = {
   // the dashed THRESH line runs across IN and OUT at one height.
   exploreCaption:
     'Lower THRESH until the sound goes over it, and the compressor starts turning it down. On the display the sound flows from left to right ' +
-    'through COMP. On BURST (one every 3 seconds) each burst is drawn in slow motion, so you can follow it; on the other sources a NOW bar sweeps left to right. The dotted NO COMPRESSION line is the sound with nothing turned down; ' +
+    'through COMP. On BURST (one every 3 seconds) each burst is drawn in slow motion, so you can follow it; on the other sources a NOW bar sweeps left to right. Height on the display is level in dB. The dotted ORIGINAL PEAK line on OUT is how high the sound peaked going in, before anything was turned down; ' +
     'the dashed THRESH line runs across IN and OUT at the same level, so you can see each burst go in over it and come out turned down. ' +
     'The GR graph under OUT is on the same time line, so each dip sits under the sound that caused it: RATIO and THRESH change how deep it dips, ' +
     'ATTACK how much of each burst gets through first, RELEASE how fast it climbs back to 0 dB.',
@@ -1261,8 +1262,8 @@ const compConfig: FxLabConfig = {
   exploreCaptionBySource: {
     // "the CLICK", not "CLICK 120" (owner 2026-11-25, click tempo): its label
     // follows the tempo the student sets.
-    'SINE 440 Hz': 'SINE 440 Hz source: a steady tone at −20 dBFS. Push it over the threshold and GR settles at one value and stays there, flat on the GR graph; the dotted NO COMPRESSION line is the signal with nothing turned down. SPEED only shows clearly on a sound that starts and stops: choose the BURST.',
-    'PINK NOISE': 'PINK NOISE source: a steady hiss peaking near −20 dBFS, with no hits, so GR hovers around one value; the dotted NO COMPRESSION line is the signal with nothing turned down. SPEED only shows clearly on a sound that starts and stops: choose the BURST.',
+    'SINE 440 Hz': 'SINE 440 Hz source: a steady tone at −20 dBFS. Push it over the threshold and GR settles at one value and stays there, flat on the GR graph; the dotted ORIGINAL PEAK line is how high the signal peaked going in, before anything was turned down. SPEED only shows clearly on a sound that starts and stops: choose the BURST.',
+    'PINK NOISE': 'PINK NOISE source: a steady hiss peaking near −20 dBFS, with no hits, so GR hovers around one value; the dotted ORIGINAL PEAK line is how high the signal peaked going in, before anything was turned down. SPEED only shows clearly on a sound that starts and stops: choose the BURST.',
   },
   // CLICK FIRST (owner 2026-09-11). A steady 440 Hz sine against a fixed
   // threshold produces CONSTANT gain reduction, so the GR meter lights and then
@@ -1413,8 +1414,14 @@ const compConfig: FxLabConfig = {
   // steady level, so no model there. Pre-review 2026-12-01: the static law
   // read 7.5 where the live readout and the NOTICE say about 7 (the detector
   // rides just under a sine's peak); the drawing's GR graph shows this number.
+  // Owner 2026-12-03 ("Vertical GR meter on far right does not show
+  // anything"): on the BURST the model is GR PEAK, the drawing's own number.
   grModel: (v, src) =>
-    src.steadyPeakDb != null ? compSineGrDb(v[P.thresholdDb], v[P.ratio], v[P.attackMs], v[P.releaseMs], src.gen?.frequency ?? 440, src.steadyPeakDb) : undefined,
+    src.steadyPeakDb != null
+      ? compSineGrDb(v[P.thresholdDb], v[P.ratio], v[P.attackMs], v[P.releaseMs], src.gen?.frequency ?? 440, src.steadyPeakDb)
+      : src.gen?.mode === GEN_MODES.burst
+        ? compBurstGrPeakDb(v[P.thresholdDb], v[P.ratio], v[P.attackMs], v[P.releaseMs])
+        : undefined,
   checks: [
     {
       question: 'The GR meter reads 0 dB while audio plays. What does that tell you?',

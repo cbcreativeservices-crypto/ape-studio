@@ -69,17 +69,17 @@ export const COMPRESSION_SCREEN_GUIDES: Record<CompressionScreenId, ScreenGuide>
   explore: {
     intro: {
       learning: 'How a compressor turns down only the level above the threshold, by the ratio, and how attack and release set how fast it grabs and lets go.',
-      start: 'Drag THRESH down: each burst on OUT comes out smaller, and the GR (gain reduction) graph dips deeper. Then tap ▶ to hear BURST 1 kHz go through the compressor.',
+      start: 'Drag THRESH down: each burst comes out lower in volume, shown smaller on OUT, and the GR (gain reduction) graph dips deeper. Then tap ▶ to hear BURST 1 kHz go through the compressor.',
     },
     seeing: [
-      'Each burst goes IN, through COMP, and comes OUT turned down; the GR graph under OUT dips with it. The dashed line is THRESH.',
-      'THRESH and RATIO show your settings. GR is gain reduction, the dB being turned down now (— dB if stopped); the GR meter at the right shows the same.',
-      'The drawing is a model of the real 50 ms BURST, in slow motion. The dashed THRESH line runs across IN and OUT at the same level.',
+      'Each burst goes IN, through COMP, and comes OUT lower in volume, shown smaller; the GR graph under OUT dips to show how much. The dashed line is THRESH.',
+      'THRESH and RATIO show your settings. GR is gain reduction, the dB being turned down now (MODEL if stopped); the GR meter at the right shows the same.',
+      'The drawing is a model of the real 50 ms BURST, in slow motion. THRESH is one line across IN and OUT.',
     ],
     control: [
       'Tap ▶ in the header or the display to play the SOURCE through the compressor; ■ stops it. Drag the THRESH slider from −50 to −10 dB.',
       'RATIO: drag from 1:1 to 20:1. SPEED: ATTACK, how fast it grabs (0.5 ms FAST to 100 ms); RELEASE, how fast it lets go.',
-      'The GR graph under OUT moves with the burst: THRESH and RATIO change how deep it dips. GR PEAK shows its deepest point.',
+      'The GR graph under OUT moves with the burst: THRESH and RATIO change how deep it dips, that is how much is turned down. GR PEAK shows the deepest point.',
       'Drag MAKEUP from 0 to +12 dB. Tap SOURCE for BURST 1 kHz, CLICK 120, SINE 440 Hz or PINK NOISE.',
       'Long-press any key or readout for its lesson entry. Below, LAB NOTES holds the GAIN REDUCTION meter, the DESIGNED RESPONSE curve, THE AUDIO PATH, two CHECK YOURSELF questions and the GUIDED LESSON.',
     ],
@@ -117,7 +117,7 @@ export const COMPRESSION_SCREEN_GUIDES: Record<CompressionScreenId, ScreenGuide>
       'On EXPLORE, long-press any key or readout to open just its entry as a sheet. ⓘ GUIDED LESSON at the end of LAB NOTES opens this whole lesson.',
     ],
     changes: [
-      'Open CONTROLS and read it beside EXPLORE: each entry is a fader, key or readout you can try there.',
+      'Open CONTROLS and read it beside EXPLORE: each entry is a slider, key or readout you can try there.',
       'FORMULA / CONCEPT: above the threshold, gain reduction = (input − threshold) × (1 − 1/ratio); below it, nothing changes.',
       'Most COMMON MISTAKES are a setting pushed too far — attack too fast, release too fast, too much ratio — and what you hear when it is.',
     ],

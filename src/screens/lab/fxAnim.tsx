@@ -44,6 +44,7 @@ import {
 } from '@shopify/react-native-skia';
 import {
   Easing,
+  useAnimatedReaction,
   useDerivedValue,
   useSharedValue,
   withTiming,
@@ -65,7 +66,8 @@ import {
 } from './chorusScope';
 import { useStageTextScale } from './rack/stageAspect';
 import { compSineGrDb } from './compSineGr';
-import { LOUDNESS_STOPS, WAVE_LEVEL_STOPS } from '../../features/tools/levelColor';
+import { LOUDNESS_STOPS, WAVE_LEVEL_STOPS, levelColor } from '../../features/tools/levelColor';
+import { compGrLevelFrac } from './compBurstGr';
 import { colors, fonts } from '../../theme/tokens';
 import { fitValue } from '../../theme/legibility';
 import { ECHO_SPAN_MS, echoSpacingFrac } from '../../features/lab/sliderMaps';
@@ -388,6 +390,22 @@ function dynLin(db: number): number {
   return a > 1 ? 1 : a;
 }
 
+/** THE COMPRESSOR'S WAVE BOX IS DRAWN IN dB (owner 2026-12-03: "the threshold
+ *  on the left disappeared"; "the default should never make it hard to
+ *  understand and see visually what is being described", rule 50). At true
+ *  (linear) height THRESH −40 dB sat 1 px from the center line. Here height is
+ *  level in dB: the center line is COMP_FLOOR_DB, the box edge COMP_TOP_DB
+ *  (the −20 dBFS source plus the +12 dB MAKEUP maximum), so −40 dB sits about
+ *  40% of the way up and a burst over it shows clearly. */
+const COMP_FLOOR_DB = -60;
+const COMP_TOP_DB = -8;
+function compLevelFrac(lin: number): number {
+  'worklet';
+  if (lin <= 0) return 0;
+  const f = (20 * Math.log10(lin) - COMP_FLOOR_DB) / (COMP_TOP_DB - COMP_FLOOR_DB);
+  return f < 0 ? 0 : f > 1 ? 1 : f;
+}
+
 /* ── THE COMPRESSOR'S DISPLAY (owner review 2026-12-01) ───────────────────
  * Owner: "as ratio and speed are being adjusted below i see no change to the
  * display above showing results". The old picture was an overview of 900 ms:
@@ -432,9 +450,17 @@ const COMP_ZOOM_DIV_MS = 1;
 const COMP_BEAT_GHOST = 0.18;
 /** Beats in one sweep of the GR graph: one dip, its climb back, the next dip. */
 const COMP_GR_BEATS = 2;
-/** The GR bar's colors, top (0 dB, silence blue) to the floor (red): the house
- *  level ramp (levelColor.ts LOUDNESS_STOPS), read from the floor up. */
-const GR_BAR_STOPS = [...LOUDNESS_STOPS].reverse().map((st) => ({ offset: 1 - st.pos, color: st.color }));
+/** The GR graph's colors, top (0 dB) to its floor (owner 2026-12-03: "loud
+ *  (0 dB) should be the same color as original highest peak"): each depth is
+ *  coloured by the level the sound comes OUT at (compBurstGr
+ *  compGrLevelFrac), so 0 dB is the burst's own peak colour and deeper is
+ *  cooler. Was the meter ramp upside down: 0 dB blue, the floor red. */
+const GR_BAR_STOPS = Array.from({ length: 9 }, (_, k) => ({ offset: k / 8, color: levelColor(compGrLevelFrac((k / 8) * COMP_GR_MAX_DB)) }));
+/** The colour of the GR graph's 0 dB line: the source peak's own colour. The
+ *  NO COMPRESSION line on OUT always takes it (owner 2026-12-03: "color the
+ *  outer dashed line on the post compressor out side to match always the
+ *  color of the 0dB line in GR below"). */
+const GR_ZERO_COLOR = GR_BAR_STOPS[0].color;
 
 /** The ping's SIGNED sample, u ms after the hit starts (dynPingAbs is |x|). */
 function dynPingSigned(u: number): number {
@@ -668,7 +694,7 @@ function compBurstTape(
     if (a <= 0) continue;
     if (prof !== null) a *= Math.pow(10, (mkDb - burstGrAt(prof, u0, u0 + msPerCol)) / 20);
     const x = x0 + (c + 0.5) * cw;
-    const y = (A * a) / topLin;
+    const y = A * compLevelFrac(a);
     p.moveTo(x, mid - y);
     p.lineTo(x, mid + y);
   }
@@ -720,7 +746,7 @@ function compSweepHalf(
     }
     if (a <= 0) continue;
     const x = x0 + (c + 0.5) * cw;
-    const y = (A * a) / topLin;
+    const y = A * compLevelFrac(a);
     p.moveTo(x, mid - y);
     p.lineTo(x, mid + y);
   }
@@ -2731,6 +2757,7 @@ function CompFlow({
   grDb,
   signal,
   clickAnchor,
+  grLive,
 }: {
   w: number;
   active: boolean;
@@ -2743,6 +2770,9 @@ function CompFlow({
   grDb: number;
   signal?: DynSignal;
   clickAnchor?: ClickAnchor;
+  /** The drawing writes the GR at COMP here, in time with the burst, for the
+   *  GR meter beside the display (owner 2026-12-03). */
+  grLive?: SharedValue<number>;
 }) {
   const ts = useStageTextScale();
   const hw = COMP_WAVE_H;
@@ -2858,11 +2888,11 @@ function CompFlow({
     return p;
   }, [clock, grid, outX0, outX1, grWinMs, outPk, sigKind, periodMs, A, mid, topLin, burst, burstProf, mkG, inLen, pathPx, sPx]);
 
-  /** The dotted NO COMPRESSION line on OUT: how loud the source would come
+  /** The dotted ORIGINAL PEAK line on OUT (owner 2026-12-03: "No Compression label is confusing"; was NO COMPRESSION): how loud the source would come
    *  out untouched (its loudest sample, no makeup). */
   const dryOutPath = useMemo(() => {
     const p = Skia.Path.Make();
-    const y = (A * PING_PEAK) / topLin;
+    const y = A * compLevelFrac(PING_PEAK);
     p.moveTo(outX0, mid - y);
     p.lineTo(outX1, mid - y);
     p.moveTo(outX0, mid + y);
@@ -2876,7 +2906,7 @@ function CompFlow({
    *  in over it and comes out closer to it. */
   const guidePath = useDerivedValue(() => {
     const p = Skia.Path.Make();
-    const yOff = A * dynLin(thrG.value);
+    const yOff = A * compLevelFrac(Math.pow(10, thrG.value / 20));
     p.moveTo(inX0, mid - yOff);
     p.lineTo(outX1, mid - yOff);
     p.moveTo(inX0, mid + yOff);
@@ -3018,6 +3048,27 @@ function CompFlow({
     return { area: p, bar, dbNow: depth[cols - 1] };
   }, [clock, thrG, ratG, atkG, relG, holdGrG, ping, sigKind, gx0, gx1, grMsPerPx, pxPerDb, grid, grWinMs, burstProf, inLen, pathPx, sPx]);
   const grPath = useDerivedValue(() => grBoth.value.area, [grBoth]);
+  /** THE GR AT COMP, NOW, for the GR meter beside the display (owner
+   *  2026-12-03: "it should turn on once the signal hits the compressor ...
+   *  NOT BEFORE"). On the BURST, the part of the burst crossing from COMP into
+   *  OUT right now: 0 until the burst reaches COMP, then its GR as it is
+   *  turned down, then the RELEASE climb back; on the other sources the GR the
+   *  GR graph is writing now. */
+  const grAtComp = useDerivedValue(() => {
+    if (burst) {
+      const u = ((hitNowMs(clock.value, grid.value) % BURST_PERIOD_MS) + BURST_PERIOD_MS) % BURST_PERIOD_MS;
+      const b = (compTripFront(u, pathPx, sPx) - inLen) / sPx;
+      return b < 0 ? 0 : burstGrAt(burstProf.value, b, b + 1);
+    }
+    return sigKind === 1 ? holdGrG.value : grBoth.value.dbNow;
+  }, [burst, clock, grid, pathPx, sPx, inLen, burstProf, sigKind, holdGrG, grBoth]);
+  useAnimatedReaction(
+    () => grAtComp.value,
+    (v) => {
+      if (grLive) grLive.value = v;
+    },
+    [grLive],
+  );
   /** The sweep's NOW line: where the GR is being written, moving left to right. */
   const grCursor = useDerivedValue(() => grBoth.value.bar, [grBoth]);
   /** The same NOW line through IN and OUT on the wave box (one clock). */
@@ -3045,7 +3096,7 @@ function CompFlow({
     ];
     for (const [x0, x1, lin] of halves) {
       const x = x0 + fNow * (x1 - x0);
-      const y = Math.max((A * lin) / topLin, 2);
+      const y = Math.max(A * compLevelFrac(lin), 2);
       p.moveTo(x, mid - y);
       p.lineTo(x, mid + y);
     }
@@ -3130,11 +3181,16 @@ function CompFlow({
                 </Text>
               </View>
               <View style={[flowStyles.keyRow, flowStyles.noteChip, { left: (outX0 + 6) * ts, top: 7 * ts, maxWidth: Math.max(0, outX1 - outX0 - 50) * ts, gap: 3 * ts, paddingHorizontal: 2 * ts, borderRadius: 3 * ts }]}>
-                <LineSample ts={ts} color={DIM} dash={3} gap={2} />
-                <Text style={[flowStyles.keyTxt, { fontSize: 9 * ts, color: DIM }]} {...fitValue(9 * ts)}>
-                  NO COMPRESSION
+                <LineSample ts={ts} color={GR_ZERO_COLOR} dash={3} gap={2} />
+                <Text style={[flowStyles.keyTxt, { fontSize: 9 * ts, color: GR_ZERO_COLOR }]} {...fitValue(9 * ts)}>
+                  ORIGINAL PEAK
                 </Text>
               </View>
+              {/* The box's scale is named on it (rule 39): height is level in dB
+                  (owner 2026-12-03, rule 50). */}
+              <Text style={[flowStyles.note, flowStyles.noteChip, { fontSize: 9 * ts, left: (outX0 + 6) * ts, bottom: 2 * ts, color: DIM, paddingHorizontal: 2 * ts, borderRadius: 3 * ts }]} {...fitValue(9 * ts)}>
+                HEIGHT = LEVEL IN dB
+              </Text>
               <Text style={[flowStyles.note, flowStyles.noteChip, { fontSize: 10 * ts, left: 6 * ts, bottom: 2 * ts, color: DIM, paddingHorizontal: 2 * ts, borderRadius: 3 * ts }]} {...fitValue(10 * ts)}>
                 {note}
               </Text>
@@ -3152,7 +3208,7 @@ function CompFlow({
           <Path path={inPath} style="stroke" strokeWidth={2} opacity={0.9}>
             <WaveMidiGradient h={hw} y0={mid - A} y1={mid + A} />
           </Path>
-          <Path path={dryOutPath} color={DIM} style="stroke" strokeWidth={1} opacity={0.7}>
+          <Path path={dryOutPath} color={GR_ZERO_COLOR} style="stroke" strokeWidth={1} opacity={0.9}>
             <DashPathEffect intervals={[3, 2]} />
           </Path>
           <FlowGlow path={outPath} width={2} gradH={hw} gradY={[mid - A, mid + A]} />
@@ -3169,9 +3225,11 @@ function CompFlow({
           <Group transform={[{ scale: ts }]}>
             <RoundedRect x={0} y={0} width={w} height={COMP_GR_H} r={6} color={BG} />
             <Path path={grGrid} color={FRAME} style="stroke" strokeWidth={1} />
-            <SkLine p1={{ x: gx0, y: COMP_GR_Y0 }} p2={{ x: gx1, y: COMP_GR_Y0 }} color={AMBER} strokeWidth={1} opacity={0.5} />
-            {/* The GR graph in the level colors (owner 2026-12-02), as the GR
-                bar: blue at 0 dB, hotter the deeper the cut. */}
+            {/* The 0 dB line in the source peak's colour, as ORIGINAL PEAK on OUT
+                (owner 2026-12-03). */}
+            <SkLine p1={{ x: gx0, y: COMP_GR_Y0 }} p2={{ x: gx1, y: COMP_GR_Y0 }} color={GR_ZERO_COLOR} strokeWidth={1} opacity={0.9} />
+            {/* The GR graph in the level colors: each depth in the colour of the
+                level that leaves (owner 2026-12-03, rule 53). */}
             <Path path={grPath} opacity={0.45}>
               <LinearGradient start={vec(0, COMP_GR_Y0)} end={vec(0, COMP_GR_Y0 + COMP_GR_PLOT_H)} colors={GR_BAR_STOPS.map((st) => st.color)} positions={GR_BAR_STOPS.map((st) => st.offset)} />
             </Path>
@@ -3570,7 +3628,7 @@ function StereoFlow({
 }
 
 // ─────────────────────────────────────────────────────────── dispatcher ──
-function FlowBody({ model, w, active, grDb, clickAnchor }: { model: FxAnimModel; w: number; active: boolean; grDb: number; clickAnchor?: ClickAnchor }) {
+function FlowBody({ model, w, active, grDb, clickAnchor, grLive }: { model: FxAnimModel; w: number; active: boolean; grDb: number; clickAnchor?: ClickAnchor; grLive?: SharedValue<number> }) {
   const h = FLOW_H;
   const label = stageLabel(model);
   switch (model.kind) {
@@ -3676,6 +3734,7 @@ function FlowBody({ model, w, active, grDb, clickAnchor }: { model: FxAnimModel;
             grDb={grDb}
             signal={model.signal}
             clickAnchor={clickAnchor}
+            grLive={grLive}
           />
         );
       }
@@ -3727,7 +3786,7 @@ function FlowBody({ model, w, active, grDb, clickAnchor }: { model: FxAnimModel;
  *  LIVE measured gain reduction (dynamics labs) — 0 elsewhere/when stopped. */
 /** `clickAnchor` (third pass, 2026-11-25): the heard CLICK train from FxLabScreen,
  *  in wall-clock ms, so every drawing of it keeps step with the sound. */
-export function FxAnimHero({ model, active, grDb = 0, clickAnchor }: { model: FxAnimModel; active: boolean; grDb?: number; clickAnchor?: ClickAnchor }) {
+export function FxAnimHero({ model, active, grDb = 0, clickAnchor, grLive }: { model: FxAnimModel; active: boolean; grDb?: number; clickAnchor?: ClickAnchor; grLive?: SharedValue<number> }) {
   const [w, setW] = useState(0);
   // FULL SCREEN: the measured width is the ZOOMED width; the flow is laid out
   // in glass units (width ÷ ts) and painted ×ts, so the whole picture — not
@@ -3744,7 +3803,7 @@ export function FxAnimHero({ model, active, grDb = 0, clickAnchor }: { model: Fx
       accessible
       accessibilityLabel="Animated signal-flow model: the input wave enters the effect stage and emerges transformed by the current settings"
     >
-      {glassUnitsW >= 80 ? <FlowBody model={model} w={glassUnitsW} active={active} grDb={grDb} clickAnchor={clickAnchor} /> : <View style={{ height: FLOW_H * ts }} />}
+      {glassUnitsW >= 80 ? <FlowBody model={model} w={glassUnitsW} active={active} grDb={grDb} clickAnchor={clickAnchor} grLive={grLive} /> : <View style={{ height: FLOW_H * ts }} />}
     </View>
   );
 }

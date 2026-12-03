@@ -81,6 +81,9 @@ import { useGuideRegion } from '../../features/lab/screenGuide/guideRegions';
 import { useWalkState, walkName } from '../../features/lab/walkthrough/useWalkState';
 import type { WalkBinding, WalkSetters } from '../../features/lab/walkthrough/types';
 import { fxWalkFor } from './fxWalks';
+import { levelColor } from '../../features/tools/levelColor';
+import { useSharedValue, type SharedValue } from 'react-native-reanimated';
+import { compGrLevelFrac } from './compBurstGr';
 import { useStopWhenSilenced } from '../../features/audio/useStopWhenSilenced';
 import { useStopOnClose } from '../../features/audio/useStopOnBlur';
 import {
@@ -159,6 +162,12 @@ function grMeterCaption(
   modelShown = false,
 ): string {
   if (running) return 'Measured from the live audio — watch how fast it grabs and how it lets go.';
+  // The compressor shows its MODEL whenever nothing is measured (owner
+  // 2026-12-03): the GR readout and the GR meter say the same number.
+  if (kind === 'comp' && modelShown) {
+    const hear = fxReady ? ' Tap ▶ to measure the real one.' : Platform.OS === 'web' ? ' In the phone app, with sound on, ▶ measures the real one.' : '';
+    return `Nothing is measured while the sound is stopped, so the GR readout and the GR meter show MODEL: the reduction your settings are designed to give (on BURST, its deepest point).${hear}`;
+  }
   const drawn = kind === 'comp' ? ' On CLICK, the GR PEAK in the drawing is worked out from your settings, so it shows even while stopped.' : '';
   const measure = fxReady
     ? ' With sound on, ▶ measures the real one here.'
@@ -482,6 +491,8 @@ function FxStage({
   running,
   pollGr,
   grDb,
+  grModel,
+  grLive,
   anim,
   staticHero,
 }: {
@@ -496,6 +507,13 @@ function FxStage({
   running: boolean;
   pollGr?: 'comp' | 'gate' | 'limiter';
   grDb: number;
+  /** With nothing measured, the GR the settings are designed to give (the
+   *  compressor: GR PEAK on the BURST, the settled GR on the SINE); the ladder
+   *  shows it marked MODEL (owner 2026-12-03: "Vertical GR meter on far right
+   *  does not show anything"). */
+  grModel?: number;
+  /** The drawing's GR at COMP, in time with the burst (fxAnim CompFlow). */
+  grLive?: SharedValue<number>;
   /** The animated hero, or null when the static hero holds the stage. */
   anim: ReactNode | null;
   staticHero: ReactNode;
@@ -549,7 +567,14 @@ function FxStage({
       {pollGr ? (
         <View ref={ladderRef} collapsable={false} style={{ paddingRight: 4 * ts, paddingLeft: 2 * ts }}>
           <GrLadder
-            grDb={running ? grDb : 0}
+            grDb={running ? grDb : (grModel ?? 0)}
+            model={!running && grModel != null}
+            // Stopped, the MODEL lights in time with the drawing: only once
+            // the burst reaches COMP (owner 2026-12-03, "NOT BEFORE").
+            liveDb={!running && grModel != null ? grLive : undefined}
+            // The compressor's GR in the colour of the level it leaves, as
+            // the GR graph (owner 2026-12-03: 0 dB = the peak's own colour).
+            segColor={pollGr === 'comp' ? (d: number) => levelColor(compGrLevelFrac(d)) : undefined}
             maxDb={pollGr === 'gate' ? 70 : 30}
             // The column spans the flow PANEL (fxAnim FLOW_H = FX_FLOW_PANEL_H),
             // head included, so the ladder stands exactly as tall as the display
@@ -623,6 +648,8 @@ export function FxLabScreen({ config }: { config: FxLabConfig }) {
 
   const [genError, setGenError] = useState('');
   const [grDb, setGrDb] = useState(0);
+  /** The drawing's GR at COMP, written on the UI thread (the GR meter's MODEL). */
+  const grLive = useSharedValue(0);
 
   // Help popup — one sheet, but it can show either the LAB lesson (controls,
   // GR meter) or the shared SOURCE lesson (test signals). Track which.
@@ -907,7 +934,10 @@ export function FxLabScreen({ config }: { config: FxLabConfig }) {
         [
           {
             k: 'GR',
-            v: running ? `${grDb.toFixed(1)} dB` : '— dB',
+            // Stopped, the compressor shows its MODEL too, the same number as
+            // the GR meter beside the display (owner 2026-12-03).
+            v: running ? `${grDb.toFixed(1)} dB` : config.pollGr === 'comp' && grModelDb != null ? `${grModelDb.toFixed(1)} dB` : '— dB',
+            ...(!running && config.pollGr === 'comp' && grModelDb != null ? { sub: 'MODEL' } : {}),
             helpKey: 'gain_reduction',
             // First visit: what the code means (phase 2, S3 bezel captions).
             caption: 'turned down',
@@ -1223,7 +1253,9 @@ export function FxLabScreen({ config }: { config: FxLabConfig }) {
               running={running}
               pollGr={config.pollGr}
               grDb={grDb}
-              anim={AnimHero ? <AnimHero model={config.anim!(values, sources[sourceIdx])} active={focused} grDb={running ? grDb : 0} clickAnchor={paceMs ? (running ? paceAnchor : undefined) : labClickIdx >= 0 ? clickAnchor : undefined} /> : null}
+              grModel={config.pollGr === 'comp' ? grModelDb : undefined}
+              grLive={grLive}
+              anim={AnimHero ? <AnimHero model={config.anim!(values, sources[sourceIdx])} active={focused} grDb={running ? grDb : 0} clickAnchor={paceMs ? (running ? paceAnchor : undefined) : labClickIdx >= 0 ? clickAnchor : undefined} grLive={grLive} /> : null}
               staticHero={AnimHero ? null : config.Hero(values, sources[sourceIdx])}
             />
           ),

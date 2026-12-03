@@ -96,8 +96,8 @@ describe('0. the page, read from the source', () => {
     assert.deepEqual(CT.clickTempoRange(120), { min: 60, max: 240 });
   });
   it('GR is measured live ("— dB" and an empty ladder while stopped); a MODEL value on a steady tone with sound off', () => {
-    assert.match(SCREEN, /v: running \? `\$\{grDb\.toFixed\(1\)\} dB` : '— dB',/);
-    assert.match(SCREEN, /grDb=\{running \? grDb : 0\}/);
+    assert.match(SCREEN, /v: running \? `\$\{grDb\.toFixed\(1\)\} dB` : config\.pollGr === 'comp' && grModelDb != null \? `\$\{grModelDb\.toFixed\(1\)\} dB` : '— dB',/);
+    assert.match(SCREEN, /grDb=\{running \? grDb : \(grModel \?\? 0\)\}/);
     assert.match(LIM, /grModel: \(v, src\) => \(src\.steadyPeakDb != null \? Math\.max\(0, src\.steadyPeakDb - v\[P\.ceilingDb\]\) : undefined\)/);
     assert.match(SCREEN, /silent: \{ v: `\$\{grModelDb\.toFixed\(1\)\} dB`, sub: 'MODEL' \}/);
   });

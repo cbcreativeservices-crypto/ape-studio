@@ -105,7 +105,7 @@ describe('0. the page, read from the source', () => {
     assert.equal(GROUPS[0].members.replace(/\s/g, ''), 'P.attackMs,P.releaseMs');
     assert.match(COMP, /id: 'env', label: 'SPEED'/);
     assert.deepEqual(BEZEL, ['thresh', 'ratio', 'gr']);
-    assert.match(code('src/screens/lab/FxLabScreen.tsx'), /k: 'GR',\s*v: running \? `\$\{grDb\.toFixed\(1\)\} dB` : '— dB',/, 'GR reads live only while running');
+    assert.match(code('src/screens/lab/FxLabScreen.tsx'), /k: 'GR',\s*v: running \? `\$\{grDb\.toFixed\(1\)\} dB` : config\.pollGr === 'comp' && grModelDb != null \? `\$\{grModelDb\.toFixed\(1\)\} dB` : '— dB',/, 'GR reads live only while running; stopped, the compressor shows its MODEL (owner 2026-12-03)');
     assert.match(COMP, /fader: \{ min: -50, max: -10, snap: Math\.round,/);
     assert.match(COMP, /choices: \[-50, -40, -30, -20, -10\]\.map/);
     assert.match(COMP, /\{ label: '2:1 GENTLE', value: 2,[^}]*\},\s*\{ label: '4:1 MEDIUM', value: 4,[^}]*\},\s*\{ label: '8:1 STRONG', value: 8,[^}]*\},\s*\{ label: '20:1 ALMOST A WALL', value: 20,/);
@@ -613,7 +613,7 @@ describe('7. words: every instruction names what to tap, what opens, what to pic
       assert.ok(quoted(t.text).length > 0, t.id);
     }
     assert.match(tour('ratio').line, /Drag the RATIO slider from 1:1 to 20:1\./);
-    assert.match(tour('env').line, /Pick ATTACK 0\.5 ms FAST, 5 ms, 25 ms PUNCH or 100 ms \(milliseconds\)\. Pick RELEASE 30 ms, 120 ms or 500 ms\. They set how fast the GR graph dips and climbs back\./);
+    assert.match(tour('env').line, /Pick ATTACK 0\.5 ms FAST, 5 ms, 25 ms PUNCH or 100 ms \(milliseconds\)\. Pick RELEASE 30, 120 or 500 ms\. They set how fast the volume drops and returns \(GR graph\)\./);
     assert.match(tour('makeup').line, /Drag the MAKEUP slider from 0 dB to \+12 dB \(decibels\)\./);
     assert.match(tour('src').line, /Pick BURST 1 kHz \(kilohertz\), CLICK 120, SINE 440 Hz \(hertz\) or PINK NOISE/);
   });
@@ -632,21 +632,21 @@ describe('7. words: every instruction names what to tap, what opens, what to pic
       assert.ok(c.line.split(/(?<=\.)\s+/).length >= 2, `${c.id}: the result is its own sentence`);
     }
     // Where to look: the part of the display the control changes, by its on-screen name.
-    assert.match(tour('thresh').line, /the dashed line moves with it\. The lower the line, the deeper the GR graph dips\./);
+    assert.match(tour('thresh').line, /The lower the dashed line, the more is turned down: the GR graph dips deeper\./);
     assert.match(tour('env').line, /GR graph/);
     assert.match(tour('makeup').line, /OUT/);
-    assert.match(tour('ratio').line, /The higher the ratio, the deeper the GR graph dips\. At 1:1, nothing is turned down\./, 'the GR graph the card before it places under OUT');
+    assert.match(tour('ratio').line, /The higher the ratio, the more is turned down: the GR graph dips deeper\./, 'the GR graph the card before it places under OUT');
     assert.match(tour('src').line, /IN/);
   });
   it('the effect described accurately, true for every option: MAKEUP turns the sound up, not its GR; the strip goes deeper with RATIO only "over THRESH"', () => {
     // Rule 4D: a sound gets louder, its wave on the display gets bigger.
-    assert.match(tour('makeup').line, /MAKEUP turns the sound up after the compressor\. Drag the MAKEUP slider from 0 dB to \+12 dB \(decibels\)\. The burst on OUT gets bigger, but the GR graph stays the same\./);
+    assert.match(tour('makeup').line, /MAKEUP turns the sound up after the compressor\. Drag the MAKEUP slider from 0 dB to \+12 dB \(decibels\)\. The burst comes out louder, shown bigger on OUT, but the GR graph stays the same\./);
     assert.doesNotMatch(tour('makeup').line, /past (its|the) dotted outline/, 'at 0.5 ms FAST the spike stays 4 dB under it even at +6 dB');
     assert.match(tour('ratio').line, /turns down what goes over THRESH/);
     // Rule 34: the dynamics words are said in everyday words the first time.
     assert.match(tour('thresh').line, /^THRESH is the level where the compressor starts turning loud parts down\./);
     assert.match(tour('ratio').line, /RATIO sets how hard the compressor turns down what goes over THRESH\./);
-    assert.match(tour('env').line, /They set how fast the GR graph dips and climbs back./);
+    assert.match(tour('env').line, /They set how fast the volume drops and returns \(GR graph\)\./);
   });
 });
 
@@ -693,7 +693,7 @@ describe('8. the opening card, abbreviations, done lines', () => {
   });
   it('RATCHET: every ALL-CAPS short word (2–5 letters) is a plain word or an on-screen label, or it is in the map', () => {
     // NOW: the GR graph's right end, named on the drawing (owner review 2026-12-01).
-    const KNOWN = new Set(['IN', 'OUT', 'COMP', 'RATIO', 'SPEED', 'FAST', 'PUNCH', 'BURST', 'CLICK', 'SINE', 'PINK', 'NOISE', 'WALL', 'GAIN', 'LAB', 'NOTES', 'GUIDE', 'ME', 'STEP', 'BY', 'PEAK', 'PLAY', 'NOW']);
+    const KNOWN = new Set(['IN', 'OUT', 'COMP', 'RATIO', 'SPEED', 'FAST', 'PUNCH', 'BURST', 'CLICK', 'SINE', 'PINK', 'NOISE', 'WALL', 'GAIN', 'LAB', 'NOTES', 'GUIDE', 'ME', 'STEP', 'BY', 'PEAK', 'PLAY', 'NOW', 'MODEL']);
     const unknown = new Set<string>();
     for (const t of [...inOrder(), ...anyTime()]) for (const m of t.text.matchAll(/\b[A-Z]{2,5}\b/g)) if (!KNOWN.has(m[0]) && !(m[0] in map)) unknown.add(m[0]);
     assert.deepEqual([...unknown], []);
@@ -729,11 +729,11 @@ describe('9. the lab’s CURRENT words, pinned: a content.ts change re-checks th
     assert.deepEqual(src.map((s: { notice: string }) => s.notice), [
       // Owner 2026-12-02 ("Yes, use BURST"): steps 1–2 read the 50 ms BURST (screenGuide_compression re-runs the numbers).
       // Owner 2026-12-02 ("Start RELEASE at 30 ms + burst shading"): the numbers at RELEASE 30.
-      'The GR graph dips as each burst comes out, then climbs back to 0 dB. GR PEAK reads 12.7 dB. On OUT, the burst is smaller than on IN.',
-      'At 25 ms PUNCH, GR PEAK reads 8.1 dB and the start of each burst gets through before it is turned down. At 0.5 ms FAST, GR PEAK reads 14.6 dB and the whole burst comes out much smaller.',
+      'The GR graph dips as each burst comes out, then climbs back to 0 dB. GR PEAK reads 12.7 dB. On OUT, it comes out lower in volume, shown smaller than on IN.',
+      'At 25 ms PUNCH, GR PEAK reads 8.1 dB: the start of each burst gets through first. At 0.5 ms FAST, GR PEAK reads 14.6 dB: the whole burst is turned down, shown much smaller on OUT.',
       'At −30 dB, GR stays at about 6 dB. At −20 dB it falls to 0.0.',
       'GR reads about 4, 6, 7, then 8 dB. It never passes 10 dB, the amount the tone goes over THRESH.',
-      'OUT gets louder and its wave gets bigger, but GR stays the same.',
+      'The sound comes out louder, shown bigger on OUT, but GR stays the same.',
     ]);
   });
   it('the WHYs as content.ts has them (age-13 pass, rule 34): ATTACK, RELEASE, THRESH, RATIO and MAKEUP in everyday words', () => {
@@ -752,7 +752,7 @@ describe('10. the display, pre-review and owner review 2026-12-01 (rules 36–39
   it('the compressor draws in its own flow (CompFlow); the gate and limiter keep DynamicsFlow, untouched', () => {
     assert.match(ANIM, /if \(model\.mode === 'compressor'\) \{\s*return \(\s*<CompFlow/);
     const gl = ANIM.slice(ANIM.indexOf('function DynamicsFlow('), ANIM.indexOf('function CompFlow('));
-    assert.doesNotMatch(gl, /useGuideRegion|COMP_|THR_LINE|NO COMPRESSION/, 'nothing of the compressor in the gate / limiter flow');
+    assert.doesNotMatch(gl, /useGuideRegion|COMP_|THR_LINE|NO COMPRESSION|ORIGINAL PEAK/, 'nothing of the compressor in the gate / limiter flow');
     assert.match(gl, /<WaveMidiGradient h=\{h\} y0=\{mid - fsHalf\} y1=\{mid \+ fsHalf\} \/>/, 'their OUT keeps the level gradient');
   });
   // Owner 2026-12-02: "use our color spectrum for level rather than solid colors ... applied always to all of
@@ -768,7 +768,9 @@ describe('10. the display, pre-review and owner review 2026-12-01 (rules 36–39
   });
   it('rule 39: every line, scale and graph is named on the drawing, every label at least 9 pt', () => {
     assert.match(dyn, /const thrText = `THRESH \$\{Math\.round\(thresholdDb\)\} dB`;/);
-    assert.match(dyn, /NO COMPRESSION/);
+    // Owner 2026-12-03: "No Compression label is confusing": the line is the ORIGINAL PEAK.
+    assert.match(dyn, /ORIGINAL PEAK/);
+    assert.doesNotMatch(dyn, /NO COMPRESSION/);
     assert.match(dyn, />GR \(GAIN REDUCTION\)</);
     assert.match(dyn, />MODEL, NOT MEASURED</);
     assert.match(dyn, /`\$\{divMs\} ms \/ DIV`/);
@@ -783,11 +785,12 @@ describe('10. the display, pre-review and owner review 2026-12-01 (rules 36–39
     // "Yes, do that"): the amber TARGET line on OUT read as a second threshold that followed the output. It is
     // gone; the dashed THRESH line is ONE line across IN and OUT at the same height.
     assert.doesNotMatch(dyn, /targetPath|targetText|TARGET \$/);
-    assert.match(dyn, /const yOff = A \* dynLin\(thrG\.value\);\s*p\.moveTo\(inX0, mid - yOff\);\s*p\.lineTo\(outX1, mid - yOff\);\s*p\.moveTo\(inX0, mid \+ yOff\);\s*p\.lineTo\(outX1, mid \+ yOff\);/);
+    assert.match(dyn, /const yOff = A \* compLevelFrac\(Math\.pow\(10, thrG\.value \/ 20\)\);\s*p\.moveTo\(inX0, mid - yOff\);\s*p\.lineTo\(outX1, mid - yOff\);\s*p\.moveTo\(inX0, mid \+ yOff\);\s*p\.lineTo\(outX1, mid \+ yOff\);/);
     for (const t of [...walk.tour.map((c) => c.line)]) assert.doesNotMatch(t, /TARGET/, t);
     // Owner 2026-12-02: the GR bar drops to the GR being written now, in the house level colors.
     assert.match(dyn, /if \(dNow > 0\.05\) \{\s*bar\.moveTo\(bx, COMP_GR_Y0\);\s*bar\.lineTo\(bx, COMP_GR_Y0 \+ dNow \* pxPerDb\);/);
-    assert.match(ANIM, /const GR_BAR_STOPS = \[\.\.\.LOUDNESS_STOPS\]\.reverse\(\)/);
+    // Owner 2026-12-03: GR is coloured by the level the sound comes OUT at; 0 dB = the source peak's colour.
+    assert.match(ANIM, /const GR_BAR_STOPS = Array\.from\(\{ length: 9 \}, \(_, k\) => \(\{ offset: k \/ 8, color: levelColor\(compGrLevelFrac\(\(k \/ 8\) \* COMP_GR_MAX_DB\)\) \}\)\);/);
     assert.match(dyn, /grCursor/, 'the NOW line sweeps left to right');
     assert.doesNotMatch(dyn, /s AGO/, 'no right-to-left scroll');
     // Owner 2026-12-01 ("Same time base"): IN, OUT and the GR graph share ONE sweep and ONE window.
@@ -943,6 +946,75 @@ describe('11. the SINE’s GR: the engine’s detector on the real sine (compSin
     for (const r of [2, 4, 8, 20]) assert.ok(at(r) < 10);
     assert.equal(compSineGrDb(-20, 4, 5, 120), 0);
     // The bezel's MODEL (sound off) is the same number.
-    assert.match(COMP, /grModel: \(v, src\) =>\s*src\.steadyPeakDb != null \? compSineGrDb\(/);
+    assert.match(COMP, /grModel: \(v, src\) =>\s*src\.steadyPeakDb != null\s*\? compSineGrDb\(/);
+  });
+});
+
+// RULE 50 (owner 2026-12-03: "The threshold on the left disappeared!"; "the default should never make it hard to
+// understand and see visually what is being described"; "default should always be optimal"). At true (linear)
+// height THRESH −40 dB sat 1.4 units from the center line and merged into it. The wave box is drawn in dB: at the
+// STARTING settings every line the first cards name stands clear of the center and of each other.
+describe('12. rule 50: the starting view shows every line the cards name', () => {
+  const num = (n: string) => Number(ANIM.match(new RegExp(`const ${n} = (-?[\\d.]+);`))?.[1]);
+  const floor = num('COMP_FLOOR_DB');
+  const top = num('COMP_TOP_DB');
+  const A = (num('COMP_WAVE_H') - num('COMP_TOP_ROW') - num('COMP_BOT_ROW')) / 2;
+  const h = (db: number) => (A * Math.min(1, Math.max(0, (db - floor) / (top - floor))));
+  it('the box is drawn in dB, the scale named on it, and every height goes through compLevelFrac', () => {
+    assert.match(ANIM, /function compLevelFrac\(lin: number\): number \{\s*'worklet';\s*if \(lin <= 0\) return 0;\s*const f = \(20 \* Math\.log10\(lin\) - COMP_FLOOR_DB\) \/ \(COMP_TOP_DB - COMP_FLOOR_DB\);/);
+    assert.match(ANIM, /const yOff = A \* compLevelFrac\(Math\.pow\(10, thrG\.value \/ 20\)\);/);
+    assert.equal((ANIM.match(/const y = A \* compLevelFrac\(a\);/g) ?? []).length, 2);
+    assert.doesNotMatch(ANIM.slice(ANIM.indexOf('function CompFlow('), ANIM.indexOf('const DIST_TAB_N')), /\(A \* [a-zA-Z_]+\) \/ topLin/);
+    assert.match(ANIM, />\s*HEIGHT = LEVEL IN dB\s*</);
+  });
+  it('at THRESH −40 dB, 4:1, ATTACK 5 ms: THRESH, the burst, OUT and NO COMPRESSION each stand clear', () => {
+    const thr = h(-40), burst = h(-20), out = h(-20 - 12.7), maxOut = h(-20 + 12);
+    assert.ok(thr > 0.3 * A, `THRESH ${thr.toFixed(1)} of ${A}`);
+    assert.ok(burst - thr > 0.25 * A, 'the burst rises well over THRESH');
+    assert.ok(out - thr > 0.1 * A && burst - out > 0.15 * A, 'OUT sits between THRESH and the uncompressed burst');
+    assert.ok(maxOut <= A, '+12 dB MAKEUP still fits the box');
+  });
+});
+
+// Owner 2026-12-03, three in a row on the GR meter and graph:
+// "Vertical GR meter on far right does not show anything" (it showed only measured GR; the preview and a
+// stopped lab measure nothing); "it should turn on once the signal hits the compressor ... NOT BEFORE";
+// "loud (0 dB) should be the same color as original highest peak".
+describe('13. the GR meter and the GR graph: shown at the start, in time, in the colour of the level that leaves', async () => {
+  const { compBurstGrPeakDb, compGrLevelFrac, COMP_SCALE_FLOOR_DB, COMP_SCALE_TOP_DB } = await import('../src/screens/lab/compBurstGr.ts');
+  const { levelColor } = await import('../src/features/tools/levelColor.ts');
+  const SCREEN = code('src/screens/lab/FxLabScreen.tsx');
+  const VIZ = code('src/features/lab/fxViz.tsx');
+  it('stopped, the meter shows the MODEL: GR PEAK, the same number the lessons quote', () => {
+    assert.ok(Math.abs(compBurstGrPeakDb(-40, 4, 5, 30) - 12.7) < 0.1, String(compBurstGrPeakDb(-40, 4, 5, 30)));
+    assert.ok(Math.abs(compBurstGrPeakDb(-40, 4, 0.5, 30) - 14.6) < 0.1);
+    assert.ok(Math.abs(compBurstGrPeakDb(-40, 4, 25, 30) - 8.1) < 0.1);
+    assert.match(SCREEN, /model=\{!running && grModel != null\}/);
+    assert.match(VIZ, /\{model \? <Text[^>]*>MODEL<\/Text> : null\}/);
+  });
+  it('the meter lights only once the burst reaches COMP, from the drawing’s own clock', () => {
+    assert.match(ANIM, /const b = \(compTripFront\(u, pathPx, sPx\) - inLen\) \/ sPx;\s*return b < 0 \? 0 : burstGrAt\(burstProf\.value, b, b \+ 1\);/);
+    assert.match(ANIM, /if \(grLive\) grLive\.value = v;/);
+    assert.match(SCREEN, /liveDb=\{!running && grModel != null \? grLive : undefined\}/);
+    assert.match(VIZ, /function LiveSeg\(/);
+  });
+  it('0 dB of GR is the burst peak’s own colour; deeper is cooler; the meter uses the same colours', () => {
+    assert.equal(COMP_SCALE_FLOOR_DB, Number(ANIM.match(/const COMP_FLOOR_DB = (-?\d+);/)?.[1]));
+    assert.equal(COMP_SCALE_TOP_DB, Number(ANIM.match(/const COMP_TOP_DB = (-?\d+);/)?.[1]));
+    const peakFrac = (-20 - COMP_SCALE_FLOOR_DB) / (COMP_SCALE_TOP_DB - COMP_SCALE_FLOOR_DB);
+    assert.equal(levelColor(compGrLevelFrac(0)), levelColor(peakFrac));
+    assert.ok(compGrLevelFrac(15) < compGrLevelFrac(0));
+    assert.match(SCREEN, /segColor=\{pollGr === 'comp' \? \(d: number\) => levelColor\(compGrLevelFrac\(d\)\) : undefined\}/);
+  });
+});
+
+// Owner 2026-12-03: "color the outer dashed line on the post compressor out side to match always the color of the
+// 0dB line in GR below". NO COMPRESSION (line and key) and the GR graph's 0 dB line share GR_ZERO_COLOR.
+describe('14. NO COMPRESSION on OUT matches the GR graph’s 0 dB line', () => {
+  it('one colour, the source peak’s, on both lines and the key', () => {
+    assert.match(ANIM, /const GR_ZERO_COLOR = GR_BAR_STOPS\[0\]\.color;/);
+    assert.match(ANIM, /<Path path=\{dryOutPath\} color=\{GR_ZERO_COLOR\}/);
+    assert.match(ANIM, /<SkLine p1=\{\{ x: gx0, y: COMP_GR_Y0 \}\} p2=\{\{ x: gx1, y: COMP_GR_Y0 \}\} color=\{GR_ZERO_COLOR\}/);
+    assert.match(ANIM, /<LineSample ts=\{ts\} color=\{GR_ZERO_COLOR\} dash=\{3\} gap=\{2\} \/>/);
   });
 });

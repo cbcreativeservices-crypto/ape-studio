@@ -1132,14 +1132,29 @@ export function GrMeter({ grDb, maxDb = 24, label = 'GAIN REDUCTION' }: { grDb: 
  *
  * HONESTY: `grDb` is the REAL measured reduction (fxGrStatus), and callers
  * pass 0 while nothing is sounding — a lit meter over silence is a fake meter.
+ * The one exception is labelled: with `model`, the value is the designed
+ * reduction (the compressor's MODEL, owner 2026-12-03) and MODEL is printed
+ * under the column, so it never passes for a measurement.
  */
 export function GrLadder({
   grDb,
   maxDb = 24,
   height = 104,
   scale = 1,
+  model = false,
+  segColor,
+  liveDb,
 }: {
   grDb: number;
+  /** The MODEL in time with the drawing (owner 2026-12-03: "it should turn
+   *  on once the signal hits the compressor ... NOT BEFORE"): segments light
+   *  from this value on the UI thread; grDb is then ignored. */
+  liveDb?: SharedValue<number>;
+  /** The colour of the segment `d` dB down (the compressor: the level the
+   *  sound comes out at, owner 2026-12-03); else the amber ramp. */
+  segColor?: (d: number) => string;
+  /** grDb is a MODEL, not a measurement: print MODEL under the column. */
+  model?: boolean;
   maxDb?: number;
   /** The LED column's height in GLASS units (before `scale`). */
   height?: number;
@@ -1187,14 +1202,24 @@ export function GrLadder({
       <Text style={[ladderStyles.head, { fontSize: 9 * s, letterSpacing: 1.2 * s, color: colors.amber }]}>GR</Text>
       <View style={[ladderStyles.body, { gap: 3 * s }]}>
         <View style={[ladderStyles.stack, { gap: SEG_GAP, padding: STACK_PAD, borderRadius: 3 * s }]}>
-          {Array.from({ length: segs }, (_, i) => (
+          {Array.from({ length: segs }, (_, i) => liveDb ? (
+            <LiveSeg
+              key={i}
+              i={i}
+              segs={segs}
+              maxDb={maxDb}
+              liveDb={liveDb}
+              style={{ height: segH, width: 12 * s, borderRadius: 1.5 * s }}
+              color={segColor ? segColor(((i + 0.5) / segs) * maxDb) : GR_SEG_COLORS[Math.min(GR_SEGS - 1, Math.round((i / (segs - 1)) * (GR_SEGS - 1)))]}
+            />
+          ) : (
             <View
               key={i}
               style={[
                 ladderStyles.seg,
                 { height: segH, width: 12 * s, borderRadius: 1.5 * s },
                 // Lit from the TOP down — index 0 is the first to light.
-                i < lit ? { backgroundColor: GR_SEG_COLORS[Math.min(GR_SEGS - 1, Math.round((i / (segs - 1)) * (GR_SEGS - 1)))] } : null,
+                i < lit ? { backgroundColor: segColor ? segColor(((i + 0.5) / segs) * maxDb) : GR_SEG_COLORS[Math.min(GR_SEGS - 1, Math.round((i / (segs - 1)) * (GR_SEGS - 1)))] } : null,
               ]}
             />
           ))}
@@ -1211,8 +1236,20 @@ export function GrLadder({
           ))}
         </View>
       </View>
+      {/* A designed value, not a measurement (owner 2026-12-03). */}
+      {model ? <Text style={[ladderStyles.head, { fontSize: 9 * s, letterSpacing: 0.6 * s }]}>MODEL</Text> : null}
     </View>
   );
+}
+
+/** One ladder segment lit from a SharedValue on the UI thread: on when the
+ *  live GR reaches it (lit from the TOP down, as the static ladder). */
+function LiveSeg({ i, segs, maxDb, liveDb, style, color }: { i: number; segs: number; maxDb: number; liveDb: SharedValue<number>; style: object; color: string }) {
+  const lit = useAnimatedStyle(() => {
+    const on = Math.round((Math.min(Math.max(liveDb.value, 0), maxDb) / maxDb) * segs) > i;
+    return { backgroundColor: on ? color : '#1d1d24' };
+  }, [liveDb, i, segs, maxDb, color]);
+  return <Animated.View style={[ladderStyles.seg, style, lit]} />;
 }
 
 // Every pixel size of the ladder is set inline × `scale` (FULL SCREEN); the
