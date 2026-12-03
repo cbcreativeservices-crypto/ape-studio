@@ -159,7 +159,7 @@ describe('3. each guide quotes its screen’s real names', () => {
   it('the dock is exactly what the guide lists: THRESH fader −50…−10, RATIO, ATK/REL, MAKEUP, SOURCE', () => {
     assert.match(COMP, /label: 'THRESHOLD', short: 'THRESH'/);
     assert.match(COMP, /fader: \{ min: -50, max: -10,/);
-    assert.match(GUIDES.explore.control.join(' '), /THRESH fader from −50 to −10 dB/);
+    assert.match(GUIDES.explore.control.join(' '), /THRESH slider from −50 to −10 dB/);
     assert.match(COMP, /label: 'RELEASE', paramId: P\.releaseMs[\s\S]*?\[\s*\{ label: '30 ms', value: 30 \},\s*\{ label: '120 ms', value: 120 \},\s*\{ label: '500 ms', value: 500 \},/);
     // owner 2026-11-15: "build waves 1 thru 3" (D62 adoption plan, item CMP-02)
     assert.match(COMP, /id: 'env', label: 'SPEED', paramIds: \[P\.attackMs, P\.releaseMs\]/);
@@ -276,7 +276,7 @@ describe('4. the TRY THIS numbers follow from the lab and the engine', () => {
   });
   it('the guide states exactly those readings', () => {
     const t = GUIDES.explore.tryThis;
-    assert.match(t[0], /THRESH at −30 dB: GR holds at about 6 dB\. Ride THRESH up to −20 dB: GR falls to 0\.0/);
+    assert.match(t[0], /THRESH at −30 dB: GR holds at about 6 dB\. Drag THRESH up to −20 dB: GR falls to 0\.0/);
     // RATIO is a slider since owner 2026-12-02.
     assert.match(t[1], /drag RATIO: 2:1 about 4 dB, 4:1 about 6, 8:1 about 7, 20:1 about 8/);
     assert.match(COMP, /fader: \{\s*min: 1, max: 20, log: true, snap: compRatioSnap,/);
@@ -288,7 +288,7 @@ describe('4. the TRY THIS numbers follow from the lab and the engine', () => {
     assert.match(CHECKS, /input rises 8 dB above the threshold[\s\S]*?correct: '2 dB'/);
     for (const gd of Object.values(GUIDES)) assert.doesNotMatch(textOf(gd), /8 ÷ 4|8 dB over at 4:1|8 dB over leaves 2/);
     assert.match(GUIDES.check.tryThis[0], /SINE 440 Hz at THRESH −30 dB and drag RATIO from 2:1 to 20:1: GR grows from about 4 to 8 dB/);
-    assert.match(GUIDES.explore.changes.join(' '), /At the start \(BURST 1 kHz, ATTACK 5 ms, RELEASE 30 ms\) GR PEAK reads 12\.7 dB, back to 0 within 100 ms/);
+    assert.match(GUIDES.explore.changes.join(' '), /At the start \(BURST 1 kHz, ATTACK 5 ms, RELEASE 30 ms\) GR PEAK reads 12\.7 dB, back to 0 dB within 100 ms/);
     assert.doesNotMatch(textOf(GUIDES.explore), /at the start GR reads 0\.0/);
     assert.match(COMP, /label: 'THRESHOLD', short: 'THRESH'[\s\S]*?initial: -40,/);
     assert.match(COMP, /sources: \[SRC_BURST_1K, srcClick\(120\)/);
@@ -516,7 +516,7 @@ describe('7. the BURST: every SPEED setting shows, and the drawing matches the e
     assert.match(gen, /burstTimer_ = 0\.0;/, 'a re-arm restarts the burst at its start (applyTrigger)');
     assert.match(gen, /const double fadeStep = 1\.0 \/ static_cast<double>\(fadeSamples_/, 'the 10 ms fade the drawing copies');
     assert.match(CFG, /paceMs: 3000,/);
-    assert.match(ANIM, /: burst \? '50 ms BURST, SLOWED' :/);
+    assert.match(ANIM, /: burst \? '50 ms BURST, SLOW MOTION' :/);
   });
   for (const speaker of [false, true]) {
     const route = speaker ? 'phone speaker' : 'headphones';
@@ -539,7 +539,7 @@ describe('7. the BURST: every SPEED setting shows, and the drawing matches the e
     assert.equal(+drawnPeak(-40, 4, 0.5, 30).toFixed(1), 14.6);
     assert.equal(+drawnPeak(-40, 4, 100, 30).toFixed(1), 1.5);
     assert.match(LESSON, /GR PEAK reads 12\.7 dB/);
-    assert.match(LESSON, /At 25 ms PUNCH, GR PEAK reads 8\.1 dB and each burst’s start gets through whole\. At 0\.5 ms FAST, GR PEAK reads 14\.6 dB/);
+    assert.match(LESSON, /At 25 ms PUNCH, GR PEAK reads 8\.1 dB and the start of each burst gets through before it is turned down\. At 0\.5 ms FAST, GR PEAK reads 14\.6 dB/);
     // "its start gets through whole" at 25 ms PUNCH: no GR in the burst's first 10 ms
     assert.ok(B.prof(-40, 4, 25, 30).slice(0, 10).every((g) => g === 0));
     // …and at 0.5 ms FAST the clamp starts as soon as the burst crosses THRESH
@@ -547,7 +547,7 @@ describe('7. the BURST: every SPEED setting shows, and the drawing matches the e
     const first = (a: number) => B.prof(-40, 4, a, 30).findIndex((g) => g > 0);
     assert.ok(first(0.5) <= 7 && first(25) >= first(0.5) + 8, `${first(0.5)} / ${first(25)}`);
     assert.match(GUIDES.learn.tryThis[1], /ATTACK 0\.5 ms FAST turns the whole burst down; 25 ms PUNCH lets its start through/);
-    assert.match(GUIDES.explore.seeing.join(' '), /The drawing is a model of the real 50 ms BURST\. The dashed THRESH line runs across IN and OUT at the same level\./);
+    assert.match(GUIDES.explore.seeing.join(' '), /The drawing is a model of the real 50 ms BURST, in slow motion\. The dashed THRESH line runs across IN and OUT at the same level\./);
   });
   it('the live GR moves on the BURST: a 50 ms poll reads more than one value', () => {
     const polls = run(burst, -40, 4, 5, 120, false).polls.map((p) => +p.toFixed(1));
@@ -617,6 +617,6 @@ describe('8. one burst a second, held still: the pace, the close-up, RELEASE 30'
     assert.match(ANIM, /return \{ area: p, bar, dbNow: 0 \};/, 'the GR graph has no NOW bar on the burst');
   });
   it('the drawing says it is slowed (honest about time)', () => {
-    assert.match(ANIM, /: burst \? '50 ms BURST, SLOWED' :/);
+    assert.match(ANIM, /: burst \? '50 ms BURST, SLOW MOTION' :/);
   });
 });

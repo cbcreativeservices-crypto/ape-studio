@@ -728,6 +728,18 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-12-03 09:13 · ccode · f03209c2
+changed: Compression: TARGET line removed, one THRESH line across IN and OUT; GR scale reads −5/−10/−15 dB; GR ladder heading amber; rulebook 47-48 (owner 2026-12-03)
+affects other side: nothing (JS only, no server change)
+needs: nothing
+
+
+### 2026-12-02 22:22 · ccode · 9d92ed6a
+changed: Comp A's answers to the toddler server items, wired app-side (Comp A 2026-12-02)
+affects other side: nothing (JS only; reads server_now from the three start answers, student_achievement_progress own row for acc16ff3-… and filters achievements on curriculum_version_id a7c1f2e0-…, exactly as Comp A described)
+needs: nothing (Comp A's 2026-12-02 reply covered all five items)
+
+
 ### 2026-12-02 22:04 · ccode · 1569c8e5
 changed: Compression: RATIO and MAKEUP sliders, level colors on IN/OUT/GR, no GR dot or COMP flash; rulebook 43-45 (owner 2026-12-02)
 affects other side: nothing (JS only, no server change)

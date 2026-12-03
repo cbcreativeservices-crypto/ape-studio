@@ -3102,7 +3102,7 @@ function CompFlow({
   // What the IN half is (RN text, ≥ 9 pt). A steady source holds the GR
   // still, so SPEED cannot show on it: TRY CLICK, as Delay and Reverb do.
   const note =
-    sigKind === 1 ? 'TONE · TRY BURST' : sigKind === 2 ? 'NOISE · TRY BURST' : burst ? '50 ms BURST, SLOWED' : `5 ms CLICK · ${Math.round(60000 / periodMs)} BPM`;
+    sigKind === 1 ? 'TONE · TRY BURST' : sigKind === 2 ? 'NOISE · TRY BURST' : burst ? '50 ms BURST, SLOW MOTION' : `5 ms CLICK · ${Math.round(60000 / periodMs)} BPM`;
 
   // The gutter under IN carries the GR graph's words (glass units).
   const gut = gx0 - 6;

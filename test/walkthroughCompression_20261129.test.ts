@@ -324,7 +324,7 @@ describe('3b. one thing at a time (rule 40), as EQ', () => {
     assert.equal(walk.tour[1].id, 'gr');
     assert.equal(tour('gr').anchor, 'comp.gr');
     // Owner 2026-12-02: the card names the gray bands the graph now dips under.
-    assert.match(tour('gr').line, /^The GR \(GAIN REDUCTION\) graph, under OUT, dips under the burst as it comes out, by how much it is turned down\./);
+    assert.match(tour('gr').line, /^Under OUT, the GR \(GAIN REDUCTION\) graph shows how much the burst is turned down: the deeper the dip, the more\. At 0 dB \(decibels\), nothing is turned down\./);
     for (const c of walk.tour.slice(1)) assert.equal(c.hide, undefined, `${c.id}: hides nothing`);
   });
 });
@@ -613,7 +613,7 @@ describe('7. words: every instruction names what to tap, what opens, what to pic
       assert.ok(quoted(t.text).length > 0, t.id);
     }
     assert.match(tour('ratio').line, /Drag the RATIO slider from 1:1 to 20:1\./);
-    assert.match(tour('env').line, /Pick ATTACK 0\.5 ms FAST, 5 ms, 25 ms PUNCH or 100 ms \(milliseconds\)\. Pick RELEASE 30 ms, 120 ms or 500 ms\./);
+    assert.match(tour('env').line, /Pick ATTACK 0\.5 ms FAST, 5 ms, 25 ms PUNCH or 100 ms \(milliseconds\)\. Pick RELEASE 30 ms, 120 ms or 500 ms\. They set how fast the GR graph dips and climbs back\./);
     assert.match(tour('makeup').line, /Drag the MAKEUP slider from 0 dB to \+12 dB \(decibels\)\./);
     assert.match(tour('src').line, /Pick BURST 1 kHz \(kilohertz\), CLICK 120, SINE 440 Hz \(hertz\) or PINK NOISE/);
   });
@@ -632,21 +632,21 @@ describe('7. words: every instruction names what to tap, what opens, what to pic
       assert.ok(c.line.split(/(?<=\.)\s+/).length >= 2, `${c.id}: the result is its own sentence`);
     }
     // Where to look: the part of the display the control changes, by its on-screen name.
-    assert.match(tour('thresh').line, /The dashed line moves with it\. The lower it sits, the deeper the GR graph dips\./);
+    assert.match(tour('thresh').line, /the dashed line moves with it\. The lower the line, the deeper the GR graph dips\./);
     assert.match(tour('env').line, /GR graph/);
     assert.match(tour('makeup').line, /OUT/);
-    assert.match(tour('ratio').line, /A higher ratio makes the GR graph dip deeper and OUT come closer to the THRESH line\./, 'the GR graph the card before it places under OUT');
+    assert.match(tour('ratio').line, /The higher the ratio, the deeper the GR graph dips\. At 1:1, nothing is turned down\./, 'the GR graph the card before it places under OUT');
     assert.match(tour('src').line, /IN/);
   });
   it('the effect described accurately, true for every option: MAKEUP turns the sound up, not its GR; the strip goes deeper with RATIO only "over THRESH"', () => {
     // Rule 4D: a sound gets louder, its wave on the display gets bigger.
-    assert.match(tour('makeup').line, /MAKEUP turns up everything that leaves the compressor\. Drag the MAKEUP slider from 0 dB to \+12 dB \(decibels\)\. The burst on OUT is drawn bigger, but the GR graph stays the same\./);
+    assert.match(tour('makeup').line, /MAKEUP turns the sound up after the compressor\. Drag the MAKEUP slider from 0 dB to \+12 dB \(decibels\)\. The burst on OUT gets bigger, but the GR graph stays the same\./);
     assert.doesNotMatch(tour('makeup').line, /past (its|the) dotted outline/, 'at 0.5 ms FAST the spike stays 4 dB under it even at +6 dB');
-    assert.match(tour('ratio').line, /a burst over THRESH is turned down/);
+    assert.match(tour('ratio').line, /turns down what goes over THRESH/);
     // Rule 34: the dynamics words are said in everyday words the first time.
     assert.match(tour('thresh').line, /^THRESH is the level where the compressor starts turning loud parts down\./);
-    assert.match(tour('ratio').line, /RATIO sets how hard a burst over THRESH is turned down\./);
-    assert.match(tour('env').line, /They set how fast the GR graph dips and comes back\./);
+    assert.match(tour('ratio').line, /RATIO sets how hard the compressor turns down what goes over THRESH\./);
+    assert.match(tour('env').line, /They set how fast the GR graph dips and climbs back./);
   });
 });
 
@@ -729,18 +729,18 @@ describe('9. the lab’s CURRENT words, pinned: a content.ts change re-checks th
     assert.deepEqual(src.map((s: { notice: string }) => s.notice), [
       // Owner 2026-12-02 ("Yes, use BURST"): steps 1–2 read the 50 ms BURST (screenGuide_compression re-runs the numbers).
       // Owner 2026-12-02 ("Start RELEASE at 30 ms + burst shading"): the numbers at RELEASE 30.
-      'The GR graph dips under the burst, then climbs back to 0 dB. GR PEAK reads 12.7 dB. On OUT, the burst is drawn smaller than on IN.',
-      'At 25 ms PUNCH, GR PEAK reads 8.1 dB and each burst’s start gets through whole. At 0.5 ms FAST, GR PEAK reads 14.6 dB and the whole burst is drawn much smaller.',
+      'The GR graph dips as each burst comes out, then climbs back to 0 dB. GR PEAK reads 12.7 dB. On OUT, the burst is smaller than on IN.',
+      'At 25 ms PUNCH, GR PEAK reads 8.1 dB and the start of each burst gets through before it is turned down. At 0.5 ms FAST, GR PEAK reads 14.6 dB and the whole burst comes out much smaller.',
       'At −30 dB, GR stays at about 6 dB. At −20 dB it falls to 0.0.',
       'GR reads about 4, 6, 7, then 8 dB. It never passes 10 dB, the amount the tone goes over THRESH.',
-      'OUT gets louder and its wave is drawn bigger, but GR stays the same.',
+      'OUT gets louder and its wave gets bigger, but GR stays the same.',
     ]);
   });
   it('the WHYs as content.ts has them (age-13 pass, rule 34): ATTACK, RELEASE, THRESH, RATIO and MAKEUP in everyday words', () => {
     assert.deepEqual(src.map((s: { why: string }) => s.why), [
-      'The compressor turns each burst down as it goes over THRESH, then lets go at the RELEASE speed. A 50 ms burst lasts long enough for every ATTACK setting to grab part of it.',
+      'The compressor turns each burst down where it goes over THRESH. When the burst ends, it lets go at the RELEASE speed, so GR climbs back to 0 dB.',
       'ATTACK is how fast the compressor starts turning a sound down. A slow ATTACK lets the start of each burst through before it grabs; a fast one catches it at once.',
-      'The tone’s loudest moments are near −20 dBFS. With THRESH above that, nothing goes over it. So the compressor turns nothing down.',
+      'The tone’s loudest moments are near −20 dBFS. With THRESH at −20 dB, nothing goes over it, so the compressor turns nothing down.',
       'A higher RATIO turns down more of the part that goes over THRESH. But it can only turn down that part, so GR never passes 10 dB.',
       'MAKEUP turns the sound up after the compressor. It changes how loud you hear it, not how much is turned down.',
     ]);

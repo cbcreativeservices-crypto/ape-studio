@@ -1252,11 +1252,11 @@ const compConfig: FxLabConfig = {
   // Owner 2026-12-03: the TARGET line is gone (it read as a second threshold);
   // the dashed THRESH line runs across IN and OUT at one height.
   exploreCaption:
-    'Push the source over the threshold and watch measured GR appear. On the display the sound flows from left to right ' +
-    'through COMP. On BURST (one every 3 seconds) each burst travels through in slow motion, so you can follow it; on the other sources a NOW bar sweeps left to right. The dotted NO COMPRESSION line is the sound with nothing turned down; ' +
-    'the dashed THRESH line runs across IN and OUT at the same level, so you can see each burst go in over it and come out closer to it. ' +
-    'The GR graph right under OUT is on the same time line, so each dip sits under the sound that caused it: RATIO and THRESH change how deep it dips, ' +
-    'ATTACK how much of each burst gets through, RELEASE how fast it climbs back to 0 dB.',
+    'Lower THRESH until the sound goes over it, and the compressor starts turning it down. On the display the sound flows from left to right ' +
+    'through COMP. On BURST (one every 3 seconds) each burst is drawn in slow motion, so you can follow it; on the other sources a NOW bar sweeps left to right. The dotted NO COMPRESSION line is the sound with nothing turned down; ' +
+    'the dashed THRESH line runs across IN and OUT at the same level, so you can see each burst go in over it and come out turned down. ' +
+    'The GR graph under OUT is on the same time line, so each dip sits under the sound that caused it: RATIO and THRESH change how deep it dips, ' +
+    'ATTACK how much of each burst gets through first, RELEASE how fast it climbs back to 0 dB.',
   // A steady source holds GR still, so the SPEED tray has nothing to show.
   exploreCaptionBySource: {
     // "the CLICK", not "CLICK 120" (owner 2026-11-25, click tempo): its label

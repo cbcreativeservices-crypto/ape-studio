@@ -143,7 +143,7 @@ export const COMPRESSION_WALK: Walk | undefined = {
   intro: COMPRESSION_SCREEN_GUIDES.explore.intro,
   // The opening card (rulebook 2): calm, no controls named.
   walkIntro: {
-    learn: 'How a compressor turns only the loud parts down, and how fast it starts and stops.',
+    learn: 'How a compressor turns only the loud parts down, and how fast it grabs and lets go.',
     next: 'You’ll set the compressor yourself and see each change as it happens.',
   },
   // The end card's "run this guide again" line: the big button, then the header ⓘ.
@@ -161,7 +161,7 @@ export const COMPRESSION_WALK: Walk | undefined = {
   tour: [
     ...tourWith({
       display: {
-        line: 'On the display, each burst travels IN, through COMP, and comes OUT, slowed down. On OUT it is drawn smaller by what is turned down. The dashed THRESH (THRESHOLD) line is where it starts.',
+        line: 'On the display, each burst goes IN, through COMP, and OUT. Where it goes over the dashed THRESH (THRESHOLD) line, the compressor turns it down, so it comes out smaller. It is drawn in slow motion.',
         introduces: ['display'],
         requires: [BURST_ON_GLASS],
       },
@@ -174,12 +174,12 @@ export const COMPRESSION_WALK: Walk | undefined = {
       id: 'gr',
       anchor: 'comp.gr',
       title: 'THE GR GRAPH',
-      line: 'The GR (GAIN REDUCTION) graph, under OUT, dips under the burst as it comes out, by how much it is turned down. At 0 dB (decibels), nothing is. GR PEAK is the deepest dip.',
+      line: 'Under OUT, the GR (GAIN REDUCTION) graph shows how much the burst is turned down: the deeper the dip, the more. At 0 dB (decibels), nothing is turned down. GR PEAK is the deepest dip.',
       requires: [BURST_ON_GLASS],
     },
     ...tourWith({
       readouts: {
-        line: 'The readouts show THRESH (THRESHOLD), RATIO and GR. They show where the compressor starts, how hard it works and how far it turns the sound down right now. Long-press one for its lesson.',
+        line: 'The readouts show THRESH (THRESHOLD), RATIO and GR: the level where the compressor starts, how hard it turns the sound down, and how much it is turning it down now. Long-press one for its lesson.',
         introduces: ['bezel:thresh', 'bezel:ratio', 'bezel:gr'],
         // About the readouts, true whatever the settings: assumes nothing.
         requires: [],
@@ -191,7 +191,7 @@ export const COMPRESSION_WALK: Walk | undefined = {
       id: 'thresh',
       anchor: ['lane:thresh', 'key:thresh', 'bezel:thresh', 'comp.in', 'comp.gr'],
       title: 'THRESH',
-      line: 'THRESH is the level where the compressor starts turning loud parts down. Drag the slider from −50 to −10 dB. The dashed line moves with it. The lower it sits, the deeper the GR graph dips.',
+      line: 'THRESH is the level where the compressor starts turning loud parts down. Drag the slider from −50 to −10 dB and the dashed line moves with it. The lower the line, the deeper the GR graph dips.',
       introduces: ['lane:thresh', 'key:thresh'],
       tapTargets: ['lane:thresh'],
       requires: [BURST_ON_GLASS],
@@ -202,7 +202,7 @@ export const COMPRESSION_WALK: Walk | undefined = {
       id: 'ratio',
       anchor: ['lane:ratio', 'key:ratio', 'bezel:ratio', 'comp.out', 'comp.gr'],
       title: 'RATIO',
-      line: 'RATIO sets how hard a burst over THRESH is turned down. Drag the RATIO slider from 1:1 to 20:1. A higher ratio makes the GR graph dip deeper and OUT come closer to the THRESH line.',
+      line: 'RATIO sets how hard the compressor turns down what goes over THRESH. Drag the RATIO slider from 1:1 to 20:1. The higher the ratio, the deeper the GR graph dips. At 1:1, nothing is turned down.',
       introduces: ['lane:ratio', 'key:ratio'],
       tapTargets: ['lane:ratio'],
       requires: [BURST_ON_GLASS],
@@ -211,7 +211,7 @@ export const COMPRESSION_WALK: Walk | undefined = {
       'env',
       'key:env',
       'SPEED',
-      'Tap SPEED. Two rows of settings open. Pick ATTACK 0.5 ms FAST, 5 ms, 25 ms PUNCH or 100 ms (milliseconds). Pick RELEASE 30 ms, 120 ms or 500 ms. They set how fast the GR graph dips and comes back.',
+      'Tap SPEED. Two rows of settings open. Pick ATTACK 0.5 ms FAST, 5 ms, 25 ms PUNCH or 100 ms (milliseconds). Pick RELEASE 30 ms, 120 ms or 500 ms. They set how fast the GR graph dips and climbs back.',
       ['comp.gr', 'comp.out'],
       ['key:env'],
       [BURST_ON_GLASS],
@@ -220,7 +220,7 @@ export const COMPRESSION_WALK: Walk | undefined = {
       id: 'makeup',
       anchor: ['lane:makeup', 'key:makeup', 'comp.out', 'comp.gr'],
       title: 'MAKEUP',
-      line: 'MAKEUP turns up everything that leaves the compressor. Drag the MAKEUP slider from 0 dB to +12 dB (decibels). The burst on OUT is drawn bigger, but the GR graph stays the same.',
+      line: 'MAKEUP turns the sound up after the compressor. Drag the MAKEUP slider from 0 dB to +12 dB (decibels). The burst on OUT gets bigger, but the GR graph stays the same.',
       introduces: ['lane:makeup', 'key:makeup'],
       tapTargets: ['lane:makeup'],
       requires: [],
@@ -238,7 +238,7 @@ export const COMPRESSION_WALK: Walk | undefined = {
       'play',
       'play',
       'PLAY',
-      'Tap the play button at the top to hear the compressor. Tap it again to stop it. The GR readout and the GR meter at the right are measured only while it plays. The display works either way.',
+      'Tap the play button at the top to hear the compressor; tap it again to stop. The GR readout and the GR meter at the right are measured only while it plays. The display moves either way.',
       ['bezel:gr', 'comp.ladder', 'comp.in', 'comp.out'],
       ['play'],
       [],
