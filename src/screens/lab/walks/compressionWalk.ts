@@ -197,6 +197,8 @@ export const COMPRESSION_WALK: Walk | undefined = {
       introduces: ['lane:thresh', 'key:thresh'],
       tapTargets: ['lane:thresh'],
       requires: [BURST_ON_GLASS],
+      // Rule 57 (owner 2026-12-03): RATIO shows nothing with THRESH high.
+      nextRequires: [{ rule: { param: 'thresh', max: -40 }, restore: 'Before NEXT, drag THRESH back down to −40 dB or lower, so the burst goes over it and RATIO has something to turn down.', tap: ['lane:thresh'] }],
     },
     // RATIO and MAKEUP are sliders (owner 2026-12-02): like THRESH, the card
     // puts its slider on the lane (rule 42) and lights the parts it moves.
@@ -208,6 +210,8 @@ export const COMPRESSION_WALK: Walk | undefined = {
       introduces: ['lane:ratio', 'key:ratio'],
       tapTargets: ['lane:ratio'],
       requires: [BURST_ON_GLASS],
+      // Rule 57: at 1:1 nothing is turned down, so SPEED would show nothing.
+      nextRequires: [{ rule: { param: 'ratio', min: 4 }, restore: 'Before NEXT, drag RATIO back up to 4:1 or higher, so the sound is turned down and the SPEED settings can be seen on the GR graph.', tap: ['lane:ratio'] }],
     },
     controlCard(
       'env',

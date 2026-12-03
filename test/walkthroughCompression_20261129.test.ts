@@ -1027,3 +1027,21 @@ describe('14. NO COMPRESSION on OUT matches the GR graph’s 0 dB line', () => {
     assert.match(ANIM, /<LineSample ts=\{ts\} color=\{GR_ZERO_COLOR\} dash=\{3\} gap=\{2\} \/>/);
   });
 });
+
+// Rule 57 (owner 2026-12-03: "if the threshold is not set very low, the next ratio user slider adjustment makes no
+// change ... Have user set previous setting to desired setting for next before allowing [NEXT]").
+describe('16. NEXT waits for the setting the next card needs', async () => {
+  const RQ2 = await import('../src/features/lab/walkthrough/requires.ts');
+  const HOST = code('src/features/lab/walkthrough/WalkthroughHost.tsx');
+  it('THRESH holds NEXT until −40 dB or lower; RATIO until 4:1 or higher', () => {
+    assert.deepEqual(tour('thresh').nextRequires!.map((r) => r.rule), [{ param: 'thresh', max: -40 }]);
+    assert.deepEqual(tour('ratio').nextRequires!.map((r) => r.rule), [{ param: 'ratio', min: 4 }]);
+    assert.match(tour('thresh').nextRequires![0].restore, /^Before NEXT, drag THRESH back down to −40 dB or lower/);
+  });
+  it('the engine shows the ask, lights its control and locks NEXT while it is unmet', () => {
+    const v = { kind: 'tour', card: tour('thresh') } as never;
+    assert.ok(RQ2.noticeRequires(v).some((r: { rule: unknown }) => JSON.stringify(r.rule) === JSON.stringify({ param: 'thresh', max: -40 })));
+    assert.match(HOST, /const tourNextLocked = view\?\.kind === 'tour' && unmetRequires\(view\.card\.nextRequires, state\)\.length > 0;/);
+    assert.match(HOST, /onPress=\{nextLocked \? undefined : onNext\}\s*disabled=\{nextLocked\}/);
+  });
+});

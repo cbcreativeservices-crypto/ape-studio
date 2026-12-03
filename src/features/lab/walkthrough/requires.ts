@@ -91,7 +91,7 @@ export function nextTaskBreaks(r: Requirement, next: WalkStep): boolean {
  */
 export function noticeRequires(v: WalkView): Requirement[] {
   const step = noticeStepOf(v);
-  if (!step) return v.kind === 'tour' ? [...(v.card.requires ?? [])] : [];
+  if (!step) return v.kind === 'tour' ? [...(v.card.requires ?? []), ...(v.card.nextRequires ?? [])] : [];
   const reqs = step.requires ?? [];
   if (v.kind !== 'do' || !v.notice) return [...reqs];
   const next = v.step;

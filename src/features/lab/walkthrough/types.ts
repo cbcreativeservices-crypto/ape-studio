@@ -159,6 +159,12 @@ export type TourCard = {
    *  student sees only what the card explains (owner 2026-12-01: "hide the eq
    *  curve when explaining the 1kHz tone call out"). Never a control. */
   hide?: AnchorId[];
+  /** THE SETTING THE NEXT CARD NEEDS (owner 2026-12-03, rule 57: "When the
+   *  next step in the guide needs a previous setting ... have user set
+   *  previous setting to desired setting for next before allowing [NEXT]").
+   *  While one is unmet, its restore line shows under the card's line, its
+   *  controls light and pulse, and NEXT is locked. */
+  nextRequires?: Requirement[];
 };
 
 /** A box inside the display drawing, as shares (0–1) of the glass's width and

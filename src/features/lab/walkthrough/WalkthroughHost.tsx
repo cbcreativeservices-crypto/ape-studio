@@ -982,6 +982,8 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
   // HANDOFF: until the next task lights, only the NOTICE's spots (and a
   // restore's controls) are lit; placement above already keeps clear of all.
   void lightTick;
+  /** Rule 57: a Tour card whose NEXT waits for the setting the next card needs. */
+  const tourNextLocked = view?.kind === 'tour' && unmetRequires(view.card.nextRequires, state).length > 0;
   const nextHeld =
     view.kind === 'do' && view.notice != null && !nextTaskLit({ flipAt: flipAtRef.current, now: Date.now(), touchedNext });
   const heldKeys = new Set<string>(
@@ -1040,6 +1042,7 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
       doNow={doNow}
       nextHidden={nextHeld}
       onRevealNext={() => setTouchedNext(true)}
+      nextLocked={tourNextLocked}
       doneGreen={motionOk ? flashOn : true}
       allDone={view.kind === 'free' && (view.notice ? view.notice.done : listenDoneRef.current)}
       showNext={showNext}
@@ -1366,6 +1369,7 @@ function WalkCard({
   restore = null,
   doNow = null,
   nextHidden = false,
+  nextLocked = false,
   onRevealNext,
   doneGreen = false,
   allDone: allDoneProp = false,
@@ -1384,6 +1388,8 @@ function WalkCard({
   /** The NEXT TASK block waits (segue.ts NEXT_TASK_LIGHT_MS): its room is
    *  kept, hidden, with a "NEXT TASK ›" link that shows it at once. */
   nextHidden?: boolean;
+  /** NEXT is locked until the card's nextRequires hold (rule 57). */
+  nextLocked?: boolean;
   onRevealNext?: () => void;
   /** What the card says instead of the NOTICE (or under the Tour line) while
    *  the screen does not show what its words describe (requires.ts). */
@@ -1715,9 +1721,11 @@ function WalkCard({
             </Pressable>
           ) : (
             <Pressable
-              onPress={onNext}
-              style={[styles.navBtn, styles.primary]}
+              onPress={nextLocked ? undefined : onNext}
+              disabled={nextLocked}
+              style={[styles.navBtn, styles.primary, nextLocked ? { opacity: 0.35 } : null]}
               accessibilityRole="button"
+              accessibilityState={{ disabled: nextLocked }}
               accessibilityLabel={primaryLabel ?? (view.kind === 'listen' ? 'Next task' : 'Next')}
             >
               <Text style={[styles.navText, styles.primaryText]}>{primaryLabel ?? (view.kind === 'listen' ? SEGUE_TEXT.nextTaskButton : WALK_TEXT.next)}</Text>
