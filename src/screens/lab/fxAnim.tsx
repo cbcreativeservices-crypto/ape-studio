@@ -374,14 +374,18 @@ const BURST_FADE_MS = 10;
 const COMP_TRIP_MS = 2700;
 const COMP_BURST_WIN_MS = 200;
 const COMP_BURST_DIV_MS = 25;
-/** OUT's time span on the SOUND EVENT, set by RELEASE (owner 2026-12-03: "On
- *  long releases, the tail end still must be shown"; "going across the
- *  screen super long does not help"): the 50 ms sound event, then the GR's
- *  climb back to 0 dB — the detector falls 20 dB in ln(10) × RELEASE — with a
- *  little room after. Never under 300 ms, so the event takes at most a sixth
- *  of OUT and ATTACK's 0.5–100 ms read as short. */
-function compBurstWinMs(releaseMs: number): number {
-  return Math.max(300, Math.ceil((BURST_ON_MS + Math.LN10 * releaseMs * 1.1) / 100) * 100);
+/** OUT's time span on the SOUND EVENT: ONE fixed span for every RELEASE
+ *  (owner 2026-12-03: "there is no visual difference between the length of
+ *  120 ms and 500 ms RELEASE"). A span that grew with RELEASE made every tail
+ *  fill the same share of OUT, erasing the very difference RELEASE makes. The
+ *  span fits the longest tail (500 ms: the detector falls 20 dB in about
+ *  ln(10) × 500 ms) after the 50 ms event, so a short RELEASE ends early and a
+ *  long one stretches across (500 ms: GR back under 0.5 dB at ~1.7 s); the event stays short (under 3% of OUT) and
+ *  ATTACK shows as how deep the GR dips. The argument is kept so a future lab
+ *  can pass its own longest RELEASE. */
+const COMP_BURST_SPAN_MS = 1800;
+function compBurstWinMs(_releaseMs: number): number {
+  return COMP_BURST_SPAN_MS;
 }
 /** About eight faint divisions across OUT, on round times. */
 function compBurstDivMs(winMs: number): number {
@@ -3119,6 +3123,22 @@ function CompFlow({
     return p;
   }, [clock, grid, grWinMs, grBoth, mkG, inX0, inX1, outX0, outX1, A, mid, topLin, burst, periodMs]);
   /** The GR graph's grid: 5 dB lines, and a division every COMP_GR_DIV_MS back from NOW. */
+  /** THE FULL GR LINE (owner 2026-12-03: "why does attack time change GR?";
+   *  then "Yes, do that"): the depth THRESH and RATIO call for on the sound's
+   *  peak, (peak − THRESH) × (1 − 1/RATIO). ATTACK does not change it: ATTACK
+   *  is how fast GR gets there. On a short sound a slow ATTACK runs out of time,
+   *  so the GR curve stops short of this line. */
+  const fullGrDb = Math.max(0, (DYN_PEAK_DB - thresholdDb) * (1 - 1 / Math.max(ratio, 1)));
+  const fullGrPath = useDerivedValue(() => {
+    const p = Skia.Path.Make();
+    const over = DYN_PEAK_DB - thrG.value;
+    const d = over > 0 ? over * (1 - 1 / Math.max(ratG.value, 1)) : 0;
+    if (d <= 0.05) return p;
+    const y = COMP_GR_Y0 + (d > COMP_GR_MAX_DB ? COMP_GR_MAX_DB : d) * pxPerDb;
+    p.moveTo(gx0, y);
+    p.lineTo(gx1, y);
+    return p;
+  }, [thrG, ratG, gx0, gx1, pxPerDb]);
   const grGrid = useMemo(() => {
     const p = Skia.Path.Make();
     for (const db of [5, 10, 15]) {
@@ -3244,6 +3264,10 @@ function CompFlow({
             {/* The 0 dB line in the source peak's colour, as ORIGINAL PEAK on OUT
                 (owner 2026-12-03). */}
             <SkLine p1={{ x: gx0, y: COMP_GR_Y0 }} p2={{ x: gx1, y: COMP_GR_Y0 }} color={GR_ZERO_COLOR} strokeWidth={1} opacity={0.9} />
+            {/* FULL GR: the depth THRESH and RATIO call for (dashed). */}
+            <Path path={fullGrPath} color={THR_LINE} style="stroke" strokeWidth={1} opacity={0.8}>
+              <DashPathEffect intervals={[4, 3]} />
+            </Path>
             {/* The GR graph in the level colors: each depth in the colour of the
                 level that leaves (owner 2026-12-03, rule 53). */}
             <Path path={grPath} opacity={0.45}>
@@ -3271,6 +3295,9 @@ function CompFlow({
         </Text>
         <Text style={[flowStyles.stripDim, lbl(6, 28, gut - 40, 'left')]}>MODEL, NOT MEASURED</Text>
         <Text style={[flowStyles.stripDim, lbl(6, 40, gut - 40, 'left')]}>{`${divMs} ms / DIV`}</Text>
+        {fullGrDb > 0.05 ? (
+          <Text style={[flowStyles.stripDim, lbl(gx1 - 120, COMP_GR_Y0 + Math.min(fullGrDb, COMP_GR_MAX_DB) * pxPerDb - 11, 116, 'right')]}>{`FULL GR −${fullGrDb.toFixed(1)} dB`}</Text>
+        ) : null}
         {grPeakDb > COMP_GR_MAX_DB ? <Text style={[flowStyles.stripTxt, lbl(6, 51, gut - 40, 'left'), { color: AMBER }]}>{`DEEPER THAN ${COMP_GR_MAX_DB} dB`}</Text> : null}
         <Text style={[flowStyles.stripTxt, lbl(gut - 34, COMP_GR_Y0 - 6, 32, 'right')]}>0 dB</Text>
         {/* Written with the minus and dB on every step (owner 2026-12-03: "Make

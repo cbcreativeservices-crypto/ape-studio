@@ -289,7 +289,7 @@ describe('4. the TRY THIS numbers follow from the lab and the engine', () => {
     assert.match(CHECKS, /input rises 8 dB above the threshold[\s\S]*?correct: '2 dB'/);
     for (const gd of Object.values(GUIDES)) assert.doesNotMatch(textOf(gd), /8 ÷ 4|8 dB over at 4:1|8 dB over leaves 2/);
     assert.match(GUIDES.check.tryThis[0], /SINE 440 Hz at THRESH −30 dB and drag RATIO from 2:1 to 20:1: GR grows from about 4 to 8 dB/);
-    assert.match(GUIDES.explore.changes.join(' '), /At the start \(ATTACK 0\.5 ms FAST, RELEASE 30 ms\) GR PEAK reads 14\.6 dB, back to 0 dB within 100 ms/);
+    assert.match(GUIDES.explore.changes.join(' '), /At the start \(ATTACK 0\.5 ms FAST, RELEASE 30 ms\) GR PEAK reads 14\.6 dB, back to 0 dB in 100 ms/);
     assert.doesNotMatch(textOf(GUIDES.explore), /at the start GR reads 0\.0/);
     assert.match(COMP, /label: 'THRESHOLD', short: 'THRESH'[\s\S]*?initial: -40,/);
     assert.match(COMP, /sources: \[SRC_BURST_1K, srcClick\(120\)/);
@@ -540,7 +540,7 @@ describe('7. the BURST: every SPEED setting shows, and the drawing matches the e
     assert.equal(+drawnPeak(-40, 4, 0.5, 30).toFixed(1), 14.6);
     assert.equal(+drawnPeak(-40, 4, 100, 30).toFixed(1), 1.5);
     assert.match(LESSON, /GR PEAK reads 14\.6 dB\. On OUT/);
-    assert.match(LESSON, /At 25 ms PUNCH, GR PEAK reads 8\.1 dB: the start of each sound event gets through first\. At 0\.5 ms FAST, GR PEAK reads 14\.6 dB/);
+    assert.match(LESSON, /At 25 ms PUNCH the sound event ends before GR reaches the dashed FULL GR line: GR PEAK reads 8\.1 dB\. At 0\.5 ms FAST it gets there: 14\.6 dB/);
     // "its start gets through whole" at 25 ms PUNCH: no GR in the burst's first 10 ms
     assert.ok(B.prof(-40, 4, 25, 30).slice(0, 10).every((g) => g === 0));
     // …and at 0.5 ms FAST the clamp starts as soon as the burst crosses THRESH

@@ -400,7 +400,7 @@ describe('5. the text is always true for what is on screen', () => {
     for (const c of walk.tour) assert.ok(Array.isArray(c.requires), c.id);
   });
   /** A NOTICE that quotes the LIVE GR readout (not GR PEAK, not the drawn GR graph, not "With sound on, GR …"). */
-  const quotesLiveGr = (n: string) => /\bGR\b(?! PEAK| graph)/.test(n.replace(/With sound on, GR[^.]*\./g, ''));
+  const quotesLiveGr = (n: string) => /\bGR\b(?! PEAK| graph)/.test(n.replace(/With sound on, GR[^.]*\./g, '').replace(/\bFULL GR\b|GR reaches/g, ''));
   it('RATCHET (GR is live): a NOTICE that quotes the GR readout counts only with ▶ playing, needs it, and asks for ▶ first while stopped; GR PEAK needs no sound', () => {
     const live = walk.steps.filter((s) => quotesLiveGr(s.notice)).map((s) => s.id);
     assert.deepEqual(live, ['compression.threshold', 'compression.ratio', 'compression.makeup']);
@@ -697,7 +697,7 @@ describe('8. the opening card, abbreviations, done lines', () => {
   });
   it('RATCHET: every ALL-CAPS short word (2–5 letters) is a plain word or an on-screen label, or it is in the map', () => {
     // NOW: the GR graph's right end, named on the drawing (owner review 2026-12-01).
-    const KNOWN = new Set(['IN', 'OUT', 'COMP', 'RATIO', 'SPEED', 'FAST', 'PUNCH', 'BURST', 'CLICK', 'SINE', 'PINK', 'NOISE', 'WALL', 'GAIN', 'LAB', 'NOTES', 'GUIDE', 'ME', 'STEP', 'BY', 'PEAK', 'PLAY', 'NOW', 'MODEL', 'SOUND', 'EVENT']);
+    const KNOWN = new Set(['IN', 'OUT', 'COMP', 'RATIO', 'SPEED', 'FAST', 'PUNCH', 'BURST', 'CLICK', 'SINE', 'PINK', 'NOISE', 'WALL', 'GAIN', 'LAB', 'NOTES', 'GUIDE', 'ME', 'STEP', 'BY', 'PEAK', 'PLAY', 'NOW', 'MODEL', 'SOUND', 'EVENT', 'FULL']);
     const unknown = new Set<string>();
     for (const t of [...inOrder(), ...anyTime()]) for (const m of t.text.matchAll(/\b[A-Z]{2,5}\b/g)) if (!KNOWN.has(m[0]) && !(m[0] in map)) unknown.add(m[0]);
     assert.deepEqual([...unknown], []);
@@ -734,7 +734,7 @@ describe('9. the lab’s CURRENT words, pinned: a content.ts change re-checks th
       // Owner 2026-12-02 ("Yes, use BURST"): steps 1–2 read the 50 ms BURST (screenGuide_compression re-runs the numbers).
       // Owner 2026-12-02 ("Start RELEASE at 30 ms + burst shading"): the numbers at RELEASE 30.
       'The GR graph dips as each sound event comes out, then climbs back to 0 dB. GR PEAK reads 14.6 dB. On OUT, it comes out lower in volume, shown smaller than on IN.',
-      'At 25 ms PUNCH, GR PEAK reads 8.1 dB: the start of each sound event gets through first. At 0.5 ms FAST, GR PEAK reads 14.6 dB: the whole sound event is turned down, shown much smaller on OUT.',
+      'At 25 ms PUNCH the sound event ends before GR reaches the dashed FULL GR line: GR PEAK reads 8.1 dB. At 0.5 ms FAST it gets there: 14.6 dB, the sound shown much smaller on OUT.',
       'At −30 dB, GR stays at about 6 dB. At −20 dB it falls to 0.0.',
       'GR reads about 4, 6, 7, then 8 dB. It never passes 10 dB, the amount the tone goes over THRESH.',
       'The sound comes out louder, shown bigger on OUT, but GR stays the same.',
@@ -743,7 +743,7 @@ describe('9. the lab’s CURRENT words, pinned: a content.ts change re-checks th
   it('the WHYs as content.ts has them (age-13 pass, rule 34): ATTACK, RELEASE, THRESH, RATIO and MAKEUP in everyday words', () => {
     assert.deepEqual(src.map((s: { why: string }) => s.why), [
       'The compressor turns each sound event down where it goes over THRESH. When the sound event ends, it lets go at the RELEASE speed, so GR climbs back to 0 dB.',
-      'ATTACK is how fast the compressor starts turning a sound down. A slow ATTACK lets the start of each sound event through before it grabs; a fast one catches it at once.',
+      'ATTACK sets how fast GR reaches its full depth, not how deep: THRESH and RATIO set that (FULL GR). On a short sound, a slow ATTACK runs out of time, so the start gets through and GR PEAK stays short of FULL GR.',
       'The tone’s loudest moments are near −20 dBFS. With THRESH at −20 dB, nothing goes over it, so the compressor turns nothing down.',
       'A higher RATIO turns down more of the part that goes over THRESH. But it can only turn down that part, so GR never passes 10 dB.',
       'MAKEUP turns the sound up after the compressor. It changes how loud you hear it, not how much is turned down.',
@@ -1088,20 +1088,40 @@ describe('17. every control moves the display the way a compressor does (rule 59
 
 // Owner 2026-12-03 ("On long releases, the tail end still must be shown"; "show the length of .5 ms, 25 ms, 100 ms
 // shorter ... going across the screen super long does not help"; rule 60): OUT's span follows RELEASE.
-describe('18. the time scale shows the whole RELEASE tail and keeps the sound event short', () => {
-  const win = new Function(`const BURST_ON_MS = 50;
-${ANIM.slice(ANIM.indexOf('function compBurstWinMs('), ANIM.indexOf('function compBurstDivMs(')).replace(/: number/g, '')}
-return compBurstWinMs;`)() as (r: number) => number;
-  it('the GR climb back (ln 10 × RELEASE after the event) always fits, and the event is at most a sixth of OUT', () => {
-    for (const r of [30, 120, 500]) {
-      assert.ok(win(r) >= 50 + Math.LN10 * r, `${r} ms: ${win(r)}`);
-      assert.ok(50 / win(r) <= 1 / 6, `${r} ms`);
-    }
-    assert.deepEqual([30, 120, 500].map(win), [300, 400, 1400]);
+describe('18. one fixed time span: every RELEASE tail fits, and 30, 120 and 500 ms look different', async () => {
+  // Owner 2026-12-03: "On long releases, the tail end still must be shown"; then "there is no visual difference between
+  // the length of 120 ms and 500 ms RELEASE" (a span that followed RELEASE hid the difference; rule 60).
+  const { compBurstGrPeakDb: _g } = await import('../src/screens/lab/compBurstGr.ts');
+  const span = Number(ANIM.match(/const COMP_BURST_SPAN_MS = (\d+);/)?.[1]);
+  it('the span is fixed and fits the 500 ms tail after the 50 ms event; the event is under 4% of OUT', () => {
+    assert.match(ANIM, /function compBurstWinMs\(_releaseMs: number\): number \{\s*return COMP_BURST_SPAN_MS;/);
+    assert.ok(span >= 50 + Math.LN10 * 500, String(span));
+    assert.ok(50 / span < 0.04);
   });
-  it('the scale, the divisions and the span label follow it', () => {
+  it('the GR tail ends at clearly different places for RELEASE 30, 120 and 500 ms', () => {
+    // where GR has fallen to 0.5 dB, as a share of OUT: the detector falls from ~20 dB over THRESH at e^(−t/RELEASE)
+    const ends = [30, 120, 500].map((r) => (50 + r * Math.log(10 ** (20 / 20) / 10 ** (0.5 / 20 / (1 - 1 / 4)))) / span);
+    assert.ok(ends[1] - ends[0] > 0.1 && ends[2] - ends[1] > 0.3, ends.map((e) => e.toFixed(2)).join(' '));
+    assert.ok(ends[2] < 1, 'the 500 ms tail ends inside OUT');
+  });
+  it('the scale, the divisions and the span label follow the span', () => {
     assert.match(ANIM, /const sPx = \(outX1 - outX0\) \/ burstWinMs;/);
     assert.match(ANIM, /const divMs = burst \? compBurstDivMs\(burstWinMs\) : COMP_GR_DIV_MS;/);
     assert.match(ANIM, /const grSpan = burst \? \(burstWinMs < 1000 \? `\$\{burstWinMs\} ms` :/);
+  });
+});
+
+// Owner 2026-12-03: "why does attack time change GR?" → "Yes, do that": the FULL GR line on the GR graph is the depth
+// THRESH and RATIO call for; ATTACK never moves it — ATTACK is how fast GR gets there (rule 59 truth sheet).
+describe('19. FULL GR: set by THRESH and RATIO, never by ATTACK', () => {
+  it('drawn from THRESH and RATIO only, dashed, named with its depth', () => {
+    assert.match(ANIM, /const fullGrDb = Math\.max\(0, \(DYN_PEAK_DB - thresholdDb\) \* \(1 - 1 \/ Math\.max\(ratio, 1\)\)\);/);
+    assert.match(ANIM, /\}, \[thrG, ratG, gx0, gx1, pxPerDb\]\);/);
+    assert.match(ANIM, /`FULL GR −\$\{fullGrDb\.toFixed\(1\)\} dB`/);
+    const dyn = ANIM.slice(ANIM.indexOf('const fullGrPath'), ANIM.indexOf('const grGrid'));
+    assert.doesNotMatch(dyn, /atk|attack/i, 'ATTACK never moves FULL GR');
+  });
+  it('the words say ATTACK is speed, not depth', () => {
+    assert.match(step('compression.attack').why, /ATTACK sets how fast GR reaches its full depth, not how deep/);
   });
 });
