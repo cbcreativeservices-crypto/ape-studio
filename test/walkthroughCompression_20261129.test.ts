@@ -323,7 +323,7 @@ describe('3b. one thing at a time (rule 40), as EQ', () => {
     assert.equal(walk.tour[1].id, 'gr');
     assert.equal(tour('gr').anchor, 'comp.gr');
     // Owner 2026-12-02: the card names the gray bands the graph now dips under.
-    assert.match(tour('gr').line, /^The GR \(GAIN REDUCTION\) graph, under OUT on the same sweep, dips under each burst \(the gray bands\) by how much it is turned down\./);
+    assert.match(tour('gr').line, /^The GR \(GAIN REDUCTION\) graph, under OUT, dips under the burst as it comes out, by how much it is turned down\./);
     for (const c of walk.tour.slice(1)) assert.equal(c.hide, undefined, `${c.id}: hides nothing`);
   });
 });
@@ -448,7 +448,7 @@ describe('5. the text is always true for what is on screen', () => {
       'Then tap SPEED and, under ATTACK, pick 5 ms.',
     ]);
   });
-  it('step 2’s NOTICE (GR PEAK 8.2 then 14.6 dB) needs the BURST, RATIO 4:1, RELEASE 30 ms and MAKEUP 0 dB; THRESH −40 is a keep', () => {
+  it('step 2’s NOTICE (GR PEAK 8.1 then 14.6 dB) needs the BURST, RATIO 4:1, RELEASE 30 ms and MAKEUP 0 dB; THRESH −40 is a keep', () => {
     const s2 = step('compression.attack');
     assert.deepEqual((s2.requires ?? []).map((r) => JSON.stringify(r.rule)).sort(), [
       { param: 'makeup', eq: 0 },
@@ -726,8 +726,8 @@ describe('9. the lab’s CURRENT words, pinned: a content.ts change re-checks th
     assert.deepEqual(src.map((s: { notice: string }) => s.notice), [
       // Owner 2026-12-02 ("Yes, use BURST"): steps 1–2 read the 50 ms BURST (screenGuide_compression re-runs the numbers).
       // Owner 2026-12-02 ("Start RELEASE at 30 ms + burst shading"): the numbers at RELEASE 30.
-      'The GR graph dips under each burst, then is back at 0 dB before the next one. GR PEAK reads 12.7 dB. On OUT, each burst is drawn smaller than on IN.',
-      'At 25 ms PUNCH, GR PEAK reads 8.2 dB and each burst’s start gets through whole. At 0.5 ms FAST, GR PEAK reads 14.6 dB and the whole burst is drawn much smaller.',
+      'The GR graph dips under the burst, then climbs back to 0 dB. GR PEAK reads 12.7 dB. On OUT, the burst is drawn smaller than on IN.',
+      'At 25 ms PUNCH, GR PEAK reads 8.1 dB and each burst’s start gets through whole. At 0.5 ms FAST, GR PEAK reads 14.6 dB and the whole burst is drawn much smaller.',
       'At −30 dB, GR stays at about 6 dB. At −20 dB it falls to 0.0.',
       'GR reads about 4, 6, 7, then 8 dB. It never passes 10 dB, the amount the tone goes over THRESH.',
       'OUT gets louder and its wave is drawn bigger, but GR stays the same.',
@@ -764,11 +764,10 @@ describe('10. the display, pre-review and owner review 2026-12-01 (rules 36–39
     assert.match(dyn, /NO COMPRESSION/);
     assert.match(dyn, />GR \(GAIN REDUCTION\)</);
     assert.match(dyn, />MODEL, NOT MEASURED</);
-    assert.match(dyn, /`\$\{COMP_GR_DIV_MS\} ms \/ DIV`/);
+    assert.match(dyn, /`\$\{divMs\} ms \/ DIV`/);
     assert.match(dyn, />0 dB</);
     assert.match(dyn, /`\$\{COMP_GR_MAX_DB\} dB`/);
     assert.match(dyn, />BAR = NOW</);
-    assert.match(dyn, />GRAY = BURST · BAR = NOW</);
     // Owner 2026-12-02 ("when i change Ratios, i do not see results changing ... check for makeup gain as well"):
     // the dashed TARGET line on OUT follows THRESH, RATIO and MAKEUP, and is named on the box.
     assert.match(dyn, /const outDb = \(over > 0 \? thrG\.value \+ over \/ Math\.max\(ratG\.value, 1\) : DYN_PEAK_DB\) \+ mkG\.value;/);
@@ -783,12 +782,14 @@ describe('10. the display, pre-review and owner review 2026-12-01 (rules 36–39
     assert.match(dyn, /compSweepHalf\(p, inX0, inX1, hitNowMs\(clock\.value, g\), grWinMs,/);
     assert.match(dyn, /compSweepHalf\(p, outX0, outX1, hitNowMs\(clock\.value, g\), grWinMs,/);
     assert.match(dyn, /const fNow = compSweepFrac\(now, grWinMs\);[\s\S]*const bx = gx0 \+ fNow \* \(gx1 - gx0\);/, 'the GR graph and its NOW bar on the same sweep');
-    assert.match(dyn, /const grWinMs = ping \|\| burst \? COMP_GR_BEATS \* periodMs : DYN_WINDOW_MS \* winScale;/, 'whole beats: a click or a burst lands in the same place every sweep');
+    // Owner 2026-12-02 ("Still close-up of one burst"): the BURST is a still 200 ms close-up; the click keeps whole beats.
+    assert.match(dyn, /const grWinMs = burst \? COMP_BURST_WIN_MS : ping \? COMP_GR_BEATS \* periodMs : DYN_WINDOW_MS \* winScale;/, 'whole beats: a click lands in the same place every sweep');
     assert.doesNotMatch(dyn, /ZOOMED/, 'no zoomed view stacked over a 1 s graph');
     assert.match(dyn, /<Path path=\{waveCursor\} style="stroke"/, 'the same NOW bar through IN and OUT');
     // Owner 2026-12-02: OUT's bar is the level let through now (GR now + MAKEUP), IN's the source.
     assert.match(dyn, /const outLin = inLin \* Math\.pow\(10, \(mkG\.value - \(db > 0 \? db : 0\)\) \/ 20\);/);
-    assert.match(dyn, /const inLin = burst \? burstEnv\(/, 'on the BURST the bars follow it');
+    // Owner 2026-12-02 ("get rid of this blue dot"): the BURST's still close-up has no NOW bars.
+    assert.match(dyn, /if \(burst\) return p;/, 'no bars on the BURST');
     assert.match(dyn, /`DEEPER THAN \$\{COMP_GR_MAX_DB\} dB`/, 'past the floor, said in words');
     for (const m of dyn.matchAll(/fontSize: ([\d.]+) \* ts/g)) assert.ok(Number(m[1]) >= 9, m[0]);
     for (const m of dyn.matchAll(/<GlassText [^>]*size=\{([\d.]+)\}/g)) assert.ok(Number(m[1]) >= 9, m[0]);

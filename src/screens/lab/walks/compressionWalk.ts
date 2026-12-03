@@ -48,13 +48,14 @@
  * TONE BURST (fxAnim compBurstGrProfile, the engine's detector on its 48 kHz
  * grid; test/screenGuide_compression_20261031 re-runs it): at THRESH −40,
  * 4:1 and RELEASE 30 (the opening value since owner 2026-12-02: "Start RELEASE
- * at 30 ms + burst shading"; at 120 the GR was still letting go when the next
- * burst came) the GR PEAK is 14.6 / 12.7 / 8.2 / 1.6 dB at ATTACK 0.5 / 5 /
- * 25 / 100 ms, and the GR is back at 0 dB about 100 ms into each 250 ms
- * period; the burst's loudest moment on OUT drops 14.4 / 9.4 / 2.9 / 0.0 dB;
- * at 25 ms PUNCH GR starts 16 ms in, so the burst's start passes whole.
- * RATIO 2:1 / 8:1 / 20:1 → 8.5 / 14.8 / 16.1; RELEASE 120 / 500 → 13.0 /
- * 13.3; MAKEUP leaves GR alone. On the SINE at −30 dB (5/30 ms) GR is 4.2 /
+ * at 30 ms + burst shading") the GR PEAK at ATTACK 0.5 / 5 /
+ * 25 / 100 ms → 14.6 / 12.7 / 8.1 / 1.5 (ONE burst a second since owner
+ * 2026-12-02, paced by the screen, the engine's 10 ms fade-in on its start),
+ * back at 0 dB about 100 ms in; at 25 ms PUNCH GR starts 16 ms in, so the
+ * burst's start passes whole. On the display each burst travels through,
+ * slowed (owner 2026-12-02, "The burst travels through").
+ * RATIO 2:1 / 8:1 / 20:1 → 8.4 / 14.8 / 16.0; RELEASE 120 / 500 → 12.9 /
+ * 13.0; MAKEUP leaves GR alone. On the SINE at −30 dB (5/30 ms) GR is 4.2 /
  * 6.4 / 7.4 / 8.1 dB for 2:1 … 20:1. The CLICK notes below are history.
  *
  * WHAT THE CLICK SHOWED (fxAnim's detector, the engine's own, re-run for
@@ -113,10 +114,10 @@ const NEEDS = {
   playing: { rule: { state: 'playing' }, restore: 'Tap the play button at the top. GR (GAIN REDUCTION) is measured only while the sound plays.', tap: ['play'] },
   /** "3–5 dB" and "about 1 dB lower" hold at −40 only (−35: 1.7 dB, −45: 9.2 dB). */
   thresh40: { rule: { param: 'thresh', eq: -40 }, restore: 'Drag the THRESH (THRESHOLD) slider back to −40 dB (decibels), the level this step uses.', tap: ['lane:thresh'] },
-  /** GR PEAK 12.7 / 14.6 / 8.2 hold at 4:1 only (2:1 8.5, 8:1 14.8, 20:1 16.1 at 5 ms). */
+  /** GR PEAK 12.7 / 14.6 / 8.1 hold at 4:1 only (2:1 8.4, 8:1 14.8, 20:1 16.0 at 5 ms). */
   ratio4: { rule: { param: 'ratio', eq: 4 }, restore: 'Tap RATIO and pick 4:1 MEDIUM, the setting this step uses.', tap: ['key:ratio', 'chip:ratio'] },
-  /** GR PEAK reads 12.7, and the GR graph is back at 0 dB between bursts,
-   *  only at RELEASE 30 ms (120 ms: 13.0, 500 ms: 13.3). The SINE steps quote
+  /** GR PEAK reads 12.7, and the GR graph is back at 0 dB in the close-up,
+   *  only at RELEASE 30 ms (120 ms: 12.9, 500 ms: 13.0). The SINE steps quote
    *  the opening RELEASE 30 (as they always quoted the opening value). */
   release30: { rule: { param: 'release', eq: 30 }, restore: 'Tap SPEED and, under RELEASE, pick 30 ms (milliseconds), the setting this step uses.', tap: ['key:env', 'chip:release'] },
   /** +6 dB draws the burst bigger on OUT ("drawn smaller than on IN" holds at 0 dB). */
@@ -159,7 +160,7 @@ export const COMPRESSION_WALK: Walk | undefined = {
   tour: [
     ...tourWith({
       display: {
-        line: 'On the display, a NOW bar sweeps left to right. Each burst goes IN, through COMP, to OUT. On OUT the bar shrinks by what is turned down. The dashed THRESH (THRESHOLD) line is where it starts.',
+        line: 'On the display, each burst travels IN, through COMP, and comes OUT, slowed down. On OUT it is drawn smaller by what is turned down. The dashed THRESH (THRESHOLD) line is where it starts.',
         introduces: ['display'],
         requires: [BURST_ON_GLASS],
       },
@@ -172,7 +173,7 @@ export const COMPRESSION_WALK: Walk | undefined = {
       id: 'gr',
       anchor: 'comp.gr',
       title: 'THE GR GRAPH',
-      line: 'The GR (GAIN REDUCTION) graph, under OUT on the same sweep, dips under each burst (the gray bands) by how much it is turned down. At 0 dB (decibels), nothing is. GR PEAK is the deepest dip.',
+      line: 'The GR (GAIN REDUCTION) graph, under OUT, dips under the burst as it comes out, by how much it is turned down. At 0 dB (decibels), nothing is. GR PEAK is the deepest dip.',
       requires: [BURST_ON_GLASS],
     },
     ...tourWith({
@@ -264,7 +265,7 @@ export const COMPRESSION_WALK: Walk | undefined = {
       noticeAnchor: ['comp.gr', 'comp.out', 'bezel:gr'],
     },
     // 2 · "Tap SPEED and, under ATTACK, pick 25 ms PUNCH, then 0.5 ms FAST."
-    // Its NOTICE reads GR PEAK (8.2 dB, then 14.6 dB) and the drawn burst: no
+    // Its NOTICE reads GR PEAK (8.1 dB, then 14.6 dB) and the drawn burst: no
     // sound needed, so it completes stopped and on the web, and Show me can do
     // it. THRESH −40 is a keep (in the done rule, a param Show me can set). The
     // BURST is a requirement, not a keep: a source in the done rule could not

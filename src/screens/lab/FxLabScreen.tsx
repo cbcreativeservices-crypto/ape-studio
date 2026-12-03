@@ -284,7 +284,17 @@ export type FxSourceSpec = {
    *  lab's opening tempo, so a drawing scales its window by opening ÷ live
    *  and keeps step with the sound (owner 2026-11-25). */
   clickOpenBpm?: number;
+  /** PACED (owner 2026-12-02: "slow down the tempo"; picked "1 burst a
+   *  second"): the screen plays ONE of the generator's bursts every `paceMs`
+   *  — it re-arms the mode each period (Generator.hpp setMode: a retrigger
+   *  from silence restarts the burst at its start) and sets the generator to
+   *  OFF once the burst has played (PACE_OFF_MS). JS only, so OTA-safe. */
+  paceMs?: number;
 };
+
+/** When a paced burst is switched OFF: its 50 ms have played, and the engine's
+ *  next own burst (250 ms in) is far off, so timer slack cannot cut either. */
+export const PACE_OFF_MS = 70;
 
 /** Every generator write from an effect lab: the lab level, the stereo spread
  *  CLEARED unless this source sets it (engine 10 — the spread persists
@@ -729,6 +739,7 @@ export function FxLabScreen({ config }: { config: FxLabConfig }) {
   const stop = useCallback(() => {
     genRef.current++;
     wantRef.current = false;
+    paceRef.current++; // a queued paced-burst timer never writes after a stop
     void ApeDsp.genStop();
     ApeDsp.fxReset(); // leave NOTHING armed for the next lab
     // …including the Stereo lab's stereo spread (engine 10): it persists
@@ -752,6 +763,40 @@ export function FxLabScreen({ config }: { config: FxLabConfig }) {
     const id = setInterval(noteAudioActivity, ACTIVITY_MS);
     return () => clearInterval(id);
   }, [running]);
+
+  // THE PACED BURST (FxSourceSpec.paceMs). ▶ or the source pick has just
+  // started one burst: switch it off once played, then re-arm one burst every
+  // period. `paceRef` is bumped synchronously by every stop and source pick,
+  // so a timer already queued never writes over a newer source or a stop.
+  const paceRef = useRef(0);
+  /** When the paced burst sounds, for the drawing (fxAnim: the burst travels
+   *  through in time with it). */
+  const [paceAnchor, setPaceAnchor] = useState<ClickAnchor | undefined>(undefined);
+  const paceMs = sources[sourceIdx]?.paceMs;
+  const paceMode = sources[sourceIdx]?.gen.mode;
+  useEffect(() => {
+    if (!running || !paceMs || paceMode == null) return;
+    const token = ++paceRef.current;
+    setPaceAnchor(anchorAtStart(paceMs, performance.now()));
+    let off: ReturnType<typeof setTimeout> | undefined;
+    const silenceSoon = () => {
+      if (off) clearTimeout(off);
+      off = setTimeout(() => {
+        if (paceRef.current === token) ApeDsp.genSet({ mode: GEN_MODES.off });
+      }, PACE_OFF_MS);
+    };
+    silenceSoon();
+    const id = setInterval(() => {
+      if (paceRef.current !== token) return;
+      ApeDsp.genSet({ mode: paceMode });
+      silenceSoon();
+    }, paceMs);
+    return () => {
+      paceRef.current++;
+      clearInterval(id);
+      if (off) clearTimeout(off);
+    };
+  }, [running, paceMs, paceMode]);
 
   // Live GR polling — the REAL measured gain reduction (honest bezel cell).
   useEffect(() => {
@@ -784,6 +829,7 @@ export function FxLabScreen({ config }: { config: FxLabConfig }) {
     // write with a mode re-arms the generator (Generator.hpp setMode) and
     // would restart the click off the drawn beat (third pass, item 3).
     if (i === sourceIdx) return;
+    paceRef.current++; // a queued paced-burst timer never writes over the new source
     setSourceIdx(i);
     if (running) {
       ApeDsp.genSet(genParamsFor(sources[i]));
@@ -1177,7 +1223,7 @@ export function FxLabScreen({ config }: { config: FxLabConfig }) {
               running={running}
               pollGr={config.pollGr}
               grDb={grDb}
-              anim={AnimHero ? <AnimHero model={config.anim!(values, sources[sourceIdx])} active={focused} grDb={running ? grDb : 0} clickAnchor={labClickIdx >= 0 ? clickAnchor : undefined} /> : null}
+              anim={AnimHero ? <AnimHero model={config.anim!(values, sources[sourceIdx])} active={focused} grDb={running ? grDb : 0} clickAnchor={paceMs ? (running ? paceAnchor : undefined) : labClickIdx >= 0 ? clickAnchor : undefined} /> : null}
               staticHero={AnimHero ? null : config.Hero(values, sources[sourceIdx])}
             />
           ),

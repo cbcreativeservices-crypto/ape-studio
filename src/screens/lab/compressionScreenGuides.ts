@@ -46,8 +46,10 @@
  * before any ATTACK slower than 0.5 ms acts, so the lab opens on the engine's
  * 50 ms TONE BURST. At THRESH −40, 4:1, RELEASE 30 (owner 2026-12-02: the
  * lab opens at 30 ms, so the GR is back at 0 dB before the next burst) its
- * GR PEAK is 14.6 / 12.7 / 8.2 / 1.6 dB at ATTACK 0.5 / 5 / 25 / 100 ms (the
- * test re-runs it). Gray bands mark each burst on OUT and the GR graph.
+ * GR PEAK is 14.6 / 12.7 / 8.1 / 1.5 dB at ATTACK 0.5 / 5 / 25 / 100 ms (the
+ * test re-runs it). ONE BURST A SECOND (owner 2026-12-02): the screen paces
+ * the engine's burst, and on the display each burst travels IN, through
+ * COMP, to OUT, slowed, its GR dip travelling under it.
  * The bezel prints GR as "x.x dB" (FxLabScreen), the meter in LAB NOTES as
  * "−x.x dB". Change a label, a default or the source level → update this
  * file; test/screenGuide_compression_20261031.test.ts pins names + numbers.
@@ -70,20 +72,20 @@ export const COMPRESSION_SCREEN_GUIDES: Record<CompressionScreenId, ScreenGuide>
       start: 'Drag THRESH down and watch the GR graph under the display dip deeper: the compressor turns each burst down. Then tap ▶ to play BURST 1 kHz and watch GR (gain reduction) move live on each burst.',
     },
     seeing: [
-      'A NOW bar sweeps across IN, COMP, OUT and the GR graph; each burst is a short tone. On OUT the bar shrinks as it is turned down. Dashed: threshold.',
+      'Each burst travels IN, through COMP, to OUT, slowed down; the GR graph dips under it. OUT shows it turned down. Dashed: threshold.',
       'THRESH and RATIO show your settings. GR is gain reduction, the dB being turned down now (— dB if stopped); the ladder at right echoes it.',
       'The drawing is a model of the real 50 ms BURST. The dashed TARGET line on OUT is where a burst would land if caught at once.',
     ],
     control: [
       'Tap ▶ in the header or the display to play the SOURCE through the compressor; ■ stops it. Drag the THRESH fader from −50 to −10 dB.',
       'RATIO: 2:1 GENTLE to 20:1 ALMOST A WALL. SPEED: ATTACK, how fast it grabs (0.5 ms FAST to 100 ms); RELEASE, how fast it lets go.',
-      'The GR graph right under OUT is the drawing’s GR, on the same sweep: THRESH and RATIO change how deep it dips. GR PEAK prints its deepest point.',
+      'The GR graph right under OUT is the drawing’s GR, in step with OUT: THRESH and RATIO change how deep it dips. GR PEAK prints its deepest point.',
       'Tap MAKEUP for 0 dB or +6 dB, and SOURCE for BURST 1 kHz, CLICK 120, SINE 440 Hz or PINK NOISE.',
       'Long-press any key or readout for its lesson entry. Below, LAB NOTES holds the GAIN REDUCTION meter, the DESIGNED RESPONSE curve, THE AUDIO PATH, two CHECK YOURSELF questions and the GUIDED LESSON.',
     ],
     changes: [
       'Only level over the threshold is turned down: at 4:1, every 4 dB over comes out as 1 (12 dB over → 3).',
-      'ATTACK is how fast it clamps, RELEASE how fast it lets go. At the start (BURST 1 kHz, ATTACK 5 ms, RELEASE 30 ms) GR PEAK reads 12.7 dB; GR is 0 again before each burst.',
+      'ATTACK is how fast it clamps, RELEASE how fast it lets go. At the start (BURST 1 kHz, ATTACK 5 ms, RELEASE 30 ms) GR PEAK reads 12.7 dB, back to 0 within 100 ms.',
       'MAKEUP raises the output afterwards; GR stays the same.',
       'Every SOURCE peaks near −20 dBFS, so a threshold above that does nothing.',
     ],
@@ -95,7 +97,7 @@ export const COMPRESSION_SCREEN_GUIDES: Record<CompressionScreenId, ScreenGuide>
     tryThis: [
       'Set SOURCE to SINE 440 Hz, tap ▶ and put THRESH at −30 dB: GR holds at about 6 dB. Ride THRESH up to −20 dB: GR falls to 0.0, because the tone no longer crosses the threshold.',
       'Back at −30 dB, step RATIO: 2:1 GENTLE about 4 dB, 4:1 about 6, 8:1 about 7, 20:1 about 8 — never past the 10 dB the tone peaks over the threshold.',
-      'On BURST 1 kHz at THRESH −40 dB, step ATTACK: GR PEAK reads 14.6 dB at 0.5 ms FAST, 12.7 at 5 ms, 8.2 at 25 ms PUNCH, 1.6 at 100 ms. The slower it is, the more of each burst gets through.',
+      'On BURST 1 kHz at THRESH −40 dB, step ATTACK: GR PEAK reads 14.6 dB at 0.5 ms FAST, 12.7 at 5 ms, 8.1 at 25 ms PUNCH, 1.5 at 100 ms. The slower it is, the more of each burst gets through.',
     ],
   },
 

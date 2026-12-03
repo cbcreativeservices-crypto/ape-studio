@@ -413,7 +413,8 @@ describe('3. ratchets: one source of truth, the house fader, the window in beats
     // a drag's many writes compare with the last WRITTEN tempo, not a stale render
     assert.match(set, /const was = writtenTempoRef\.current\[sourceIdx\] \?\? clampClickBpm\(sources\[sourceIdx\]\.gen\.clickBpm\);/);
     // the hero gets it; no per-mount token
-    assert.match(SCREEN, /<AnimHero model=\{config\.anim!\(values, sources\[sourceIdx\]\)\} active=\{focused\} grDb=\{running \? grDb : 0\} clickAnchor=\{labClickIdx >= 0 \? clickAnchor : undefined\} \/>/);
+    assert.match(SCREEN, /<AnimHero model=\{config\.anim!\(values, sources\[sourceIdx\]\)\} active=\{focused\} grDb=\{running \? grDb : 0\} clickAnchor=\{paceMs \? \(running \? paceAnchor : undefined\) : labClickIdx >= 0 \? clickAnchor : undefined\} \/>/);
+    // Owner 2026-12-02 ("1 burst a second"): a PACED source (the BURST) gets its own anchor, set when the pacing starts.
     assert.doesNotMatch(SCREEN, /playToken/);
   });
   it('item 3 · re-tapping the chosen source sends nothing (a mode write would restart the click); a new CLICK re-anchors after the dip', () => {
@@ -433,12 +434,13 @@ describe('3. ratchets: one source of truth, the house fader, the window in beats
     assert.equal((ECHO.match(/hitNowMs\(clock\.value, (g|grid\.value)\)/g) ?? []).length, 4);
     assert.equal((REV.match(/hitNowMs\(clock\.value, (g|grid\.value)\)/g) ?? []).length, 6);
     // +3 (owner 2026-12-01, "Same time base"): IN and OUT on the GR graph's sweep, and the COMP glow on the beat.
-    assert.equal((DYN.match(/hitNowMs\(clock\.value, g\)/g) ?? []).length, 7);
+    // +2 (owner 2026-12-02, "The burst travels through"): the travelling BURST on IN and on OUT.
+    assert.equal((DYN.match(/hitNowMs\(clock\.value, g\)/g) ?? []).length, 9);
     assert.doesNotMatch(ANIM, /\(clock\.value \/ PI2\) \* 1000 - (g|grid\.value)\[1\]/);
     assert.match(ANIM, /<FlowBody model=\{model\} w=\{glassUnitsW\} active=\{active\} grDb=\{grDb\} clickAnchor=\{clickAnchor\} \/>/);
     // 5: the compressor's own flow (CompFlow, owner review 2026-12-01) is routed too.
     assert.equal((ANIM.match(/clickAnchor=\{clickAnchor\}/g) ?? []).length, 5);
-    assert.match(ANIM, /const grid = useHitGrid\(clock, periodMs, signal\?\.kind === 'hits' \? clickAnchor : undefined\);[\s\S]*function CompFlow\([\s\S]*const grid = useHitGrid\(clock, periodMs, signal\?\.kind === 'hits' \? clickAnchor : undefined\);/);
+    assert.match(ANIM, /const grid = useHitGrid\(clock, periodMs, signal\?\.kind === 'hits' \? clickAnchor : undefined\);[\s\S]*function CompFlow\([\s\S]*const grid = useHitGrid\(clock, periodMs, signal\?\.kind === 'hits' \|\| burst \? clickAnchor : undefined\);/);
   });
   it('every drawing, readout and caption is fed the live source', () => {
     assert.match(SCREEN, /staticHero=\{AnimHero \? null : config\.Hero\(values, sources\[sourceIdx\]\)\}/);

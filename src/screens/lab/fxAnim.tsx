@@ -353,7 +353,24 @@ const PING_PEAK = Math.pow(10, DYN_PEAK_DB / 20);
  *  250 ms period. Declared up here: worklets capture their constants when
  *  they are defined (compSweepHalf, below, reads them). */
 const BURST_ON_MS = 50;
-const BURST_PERIOD_MS = 250;
+/** ONE BURST A SECOND (owner 2026-12-02: "slow down the tempo, it is Way to
+ *  fast for a new learner"; picked "1 burst a second"). The engine's own
+ *  burst repeats every 250 ms, so FxLabScreen paces it (a source's `paceMs`):
+ *  it re-arms the burst every second and turns the generator OFF once it has
+ *  played. Re-armed from silence, the burst starts under the engine's 10 ms
+ *  fade-in (Generator.hpp renderInto: env_ ramps 0 → 1), drawn here too. */
+const BURST_PERIOD_MS = 1000;
+const BURST_FADE_MS = 10;
+/** THE BURST TRAVELS THROUGH (owner 2026-12-02: the still close-up read as
+ *  "an alternate view of the amber version"; picked "The burst travels
+ *  through"). Each second, as the burst sounds, it slides IN from the left,
+ *  enters COMP and comes OUT amber and turned down, its GR dip travelling
+ *  under it; then the box is empty until the next one. Slowed down: the 50 ms
+ *  burst takes COMP_TRIP_MS to cross. OUT is COMP_BURST_WIN_MS of the burst's
+ *  time wide, and IN uses the same scale. No NOW bar, no flashing COMP. */
+const COMP_TRIP_MS = 850;
+const COMP_BURST_WIN_MS = 200;
+const COMP_BURST_DIV_MS = 25;
 
 /** |x| of the ping, u ms after the hit starts (1 kHz → 2π·u with u in ms). */
 function dynPingAbs(u: number): number {
@@ -556,7 +573,8 @@ function compClickGains(thrDb: number, ratio: number, atkMs: number, relMs: numb
 function burstEnv(u: number): number {
   'worklet';
   if (u < 0 || u >= BURST_ON_MS) return 0;
-  return PING_PEAK * 0.5 * (1 - Math.cos((2 * Math.PI * u) / BURST_ON_MS));
+  const fade = u < BURST_FADE_MS ? u / BURST_FADE_MS : 1;
+  return PING_PEAK * fade * 0.5 * (1 - Math.cos((2 * Math.PI * u) / BURST_ON_MS));
 }
 /** THE BURST THROUGH THE COMPRESSOR, settled: the GR (dB) in each ms of one
  *  250 ms period (its deepest in that ms). The engine's detector walked on
@@ -605,29 +623,54 @@ function burstGrAt(prof: number[], t0: number, t1: number): number {
   return g;
 }
 
-/** WHERE EACH BURST PLAYS on the sweep (owner 2026-12-02: the GR graph
- *  "makes no sense and is not good at teaching the basic concept"; picked
- *  "Start RELEASE at 30 ms + burst shading"). As [from, to] fractions of the
- *  window. A sweep starts a quarter window before a beat (compSweepFrac) and
- *  holds whole periods, so the bands stand still: on the 500 ms window the
- *  bursts sit at 0.25–0.35 and 0.75–0.85. */
-export function compBurstBands(winMs: number, periodMs: number, onMs: number): number[][] {
-  const bands: number[][] = [];
-  for (let k = -1; k * periodMs < winMs; k++) {
-    const f0 = (k * periodMs + 0.25 * winMs) / winMs;
-    const f1 = f0 + onMs / winMs;
-    const a = f0 < 0 ? 0 : f0;
-    const b = f1 > 1 ? 1 : f1;
-    if (b > a) bands.push([a, b]);
-  }
-  return bands;
-}
 /** Where the sweep's NOW line is, 0..1 across the window: shifted a quarter
  *  window so the beats land at 1/4 and 3/4, never on the edges. */
 function compSweepFrac(now: number, winMs: number): number {
   'worklet';
   const t = now + winMs * 0.25;
   return (((t % winMs) + winMs) % winMs) / winMs;
+}
+/** Where the travelling burst's FRONT is, in px along the path IN then OUT
+ *  (COMP's gap left out), u ms after it sounded; far behind the start (so
+ *  nothing is drawn) once its trip is over. */
+function compTripFront(u: number, pathPx: number, sPx: number): number {
+  'worklet';
+  if (u < 0 || u >= COMP_TRIP_MS) return -1e9;
+  return (u / COMP_TRIP_MS) * (pathPx + BURST_ON_MS * sPx);
+}
+/** One half of the wave box for the travelling BURST: a column per unit at
+ *  path position seg0 + x; the burst's time there is (front − position) ÷
+ *  sPx. Its envelope at its loudest moment in the column; on OUT turned down
+ *  by the GR right then, plus MAKEUP. */
+function compBurstTape(
+  p: SkPathT,
+  x0: number,
+  x1: number,
+  seg0: number,
+  front: number,
+  sPx: number,
+  A: number,
+  mid: number,
+  topLin: number,
+  prof: number[] | null,
+  mkDb: number,
+): void {
+  'worklet';
+  const cols = Math.max(2, Math.floor(x1 - x0));
+  const cw = (x1 - x0) / cols;
+  const msPerCol = cw / sPx;
+  for (let c = 0; c < cols; c++) {
+    const u0 = (front - (seg0 + (c + 1) * cw)) / sPx;
+    if (u0 + msPerCol <= 0 || u0 >= BURST_ON_MS) continue;
+    const uc = u0 < BURST_ON_MS / 2 && u0 + msPerCol > BURST_ON_MS / 2 ? BURST_ON_MS / 2 : u0 + msPerCol / 2;
+    let a = burstEnv(uc);
+    if (a <= 0) continue;
+    if (prof !== null) a *= Math.pow(10, (mkDb - burstGrAt(prof, u0, u0 + msPerCol)) / 20);
+    const x = x0 + (c + 0.5) * cw;
+    const y = (A * a) / topLin;
+    p.moveTo(x, mid - y);
+    p.lineTo(x, mid + y);
+  }
 }
 /** One half of the compressor's wave box on the sweep: a column per unit, the
  *  loudest sample in it drawn as a line through the center (how a DAW draws a
@@ -2714,7 +2757,8 @@ function CompFlow({
   const burst = signal?.kind === 'burst';
   const sigKind = signal?.kind === 'steady' ? 1 : signal?.kind === 'noise' ? 2 : burst ? 3 : 0;
   const periodMs = signal?.kind === 'hits' ? Math.max(100, signal.periodMs) : burst ? BURST_PERIOD_MS : 500;
-  const grid = useHitGrid(clock, periodMs, signal?.kind === 'hits' ? clickAnchor : undefined);
+  // The CLICK and the paced BURST (FxLabScreen) keep time with the sound.
+  const grid = useHitGrid(clock, periodMs, signal?.kind === 'hits' || burst ? clickAnchor : undefined);
   /** The GR graph keeps step with the CLICK's tempo (owner 2026-11-25). */
   const winScale = signal?.kind === 'hits' ? (signal.windowScale ?? 1) : 1;
   /** The compressor's hits are the REAL 5 ms click (D41 J4): `signal.ping`. */
@@ -2761,7 +2805,14 @@ function CompFlow({
   // dip it causes sits right under it.
   const gx0 = outX0;
   const gx1 = outX1;
-  const grWinMs = ping || burst ? COMP_GR_BEATS * periodMs : DYN_WINDOW_MS * winScale;
+  const grWinMs = burst ? COMP_BURST_WIN_MS : ping ? COMP_GR_BEATS * periodMs : DYN_WINDOW_MS * winScale;
+  /** One grid division: the travelling burst's 25 ms, or the sweep's 100 ms. */
+  const divMs = burst ? COMP_BURST_DIV_MS : COMP_GR_DIV_MS;
+  /** The travelling burst's scale (px per ms of the burst) and its path: IN,
+   *  then OUT (COMP's gap left out). */
+  const sPx = (outX1 - outX0) / COMP_BURST_WIN_MS;
+  const inLen = inX1 - inX0;
+  const pathPx = inLen + (outX1 - outX0);
   const grMsPerPx = grWinMs / Math.max(1, gx1 - gx0);
   const pxPerDb = COMP_GR_PLOT_H / COMP_GR_MAX_DB;
 
@@ -2784,17 +2835,27 @@ function CompFlow({
   const inPath = useDerivedValue(() => {
     const p = Skia.Path.Make();
     const g = grid.value;
+    if (burst) {
+      const u = ((hitNowMs(clock.value, g) % BURST_PERIOD_MS) + BURST_PERIOD_MS) % BURST_PERIOD_MS;
+      compBurstTape(p, inX0, inX1, 0, compTripFront(u, pathPx, sPx), sPx, A, mid, topLin, null, 0);
+      return p;
+    }
     compSweepHalf(p, inX0, inX1, hitNowMs(clock.value, g), grWinMs, PING_PEAK, sigKind, periodMs, A, mid, topLin, null, 0);
     return p;
-  }, [clock, grid, inX0, inX1, grWinMs, sigKind, periodMs, A, mid, topLin]);
+  }, [clock, grid, inX0, inX1, grWinMs, sigKind, periodMs, A, mid, topLin, burst, pathPx, sPx]);
 
   /** OUT: the same, after the compressor (amber), on the same sweep. */
   const outPath = useDerivedValue(() => {
     const p = Skia.Path.Make();
     const g = grid.value;
-    compSweepHalf(p, outX0, outX1, hitNowMs(clock.value, g), grWinMs, outPk.value, sigKind, periodMs, A, mid, topLin, burst ? burstProf.value : null, mkG.value);
+    if (burst) {
+      const u = ((hitNowMs(clock.value, g) % BURST_PERIOD_MS) + BURST_PERIOD_MS) % BURST_PERIOD_MS;
+      compBurstTape(p, outX0, outX1, inLen, compTripFront(u, pathPx, sPx), sPx, A, mid, topLin, burstProf.value, mkG.value);
+      return p;
+    }
+    compSweepHalf(p, outX0, outX1, hitNowMs(clock.value, g), grWinMs, outPk.value, sigKind, periodMs, A, mid, topLin, null, mkG.value);
     return p;
-  }, [clock, grid, outX0, outX1, grWinMs, outPk, sigKind, periodMs, A, mid, topLin, burst, burstProf, mkG]);
+  }, [clock, grid, outX0, outX1, grWinMs, outPk, sigKind, periodMs, A, mid, topLin, burst, burstProf, mkG, inLen, pathPx, sPx]);
 
   /** The dotted NO COMPRESSION line on OUT: how loud the source would come
    *  out untouched (its loudest sample, no makeup). */
@@ -2842,28 +2903,14 @@ function CompFlow({
   const zoomGrid = useMemo(() => {
     const p = Skia.Path.Make();
     for (const [x0, x1] of [[inX0, inX1], [outX0, outX1]]) {
-      const step = (COMP_GR_DIV_MS / grWinMs) * (x1 - x0);
+      const step = (divMs / grWinMs) * (x1 - x0);
       for (let x = x0; x <= x1 + 0.5; x += step) {
         p.moveTo(x, COMP_TOP_ROW);
         p.lineTo(x, hw - COMP_BOT_ROW);
       }
     }
     return p;
-  }, [grWinMs, inX0, inX1, outX0, outX1, hw]);
-
-  /** THE BURST BANDS: a faint gray band wherever a burst plays, behind OUT
-   *  and behind the GR graph, so each dip sits visibly under its burst. */
-  const bands = useMemo(() => (burst ? compBurstBands(grWinMs, BURST_PERIOD_MS, BURST_ON_MS) : []), [burst, grWinMs]);
-  const outBands = useMemo(() => {
-    const p = Skia.Path.Make();
-    for (const [a, b] of bands) p.addRect(Skia.XYWHRect(outX0 + a * (outX1 - outX0), COMP_TOP_ROW, (b - a) * (outX1 - outX0), hw - COMP_TOP_ROW - COMP_BOT_ROW));
-    return p;
-  }, [bands, outX0, outX1, hw]);
-  const grBands = useMemo(() => {
-    const p = Skia.Path.Make();
-    for (const [a, b] of bands) p.addRect(Skia.XYWHRect(gx0 + a * (gx1 - gx0), COMP_GR_Y0, (b - a) * (gx1 - gx0), COMP_GR_PLOT_H));
-    return p;
-  }, [bands, gx0, gx1]);
+  }, [grWinMs, divMs, inX0, inX1, outX0, outX1, hw]);
 
   /** 1 on the beat, fading before the next one: the COMP stage's glow. */
   const beatFade = periodMs * 0.3;
@@ -2910,9 +2957,20 @@ function CompFlow({
         if (k >= pre) depth[k - pre] = dynGrDb(r[1], thr, ratV);
       }
     } else if (sigKind === 3) {
-      // THE BURST: its settled GR, ms by ms (burstProf).
+      // THE TRAVELLING BURST: the GR under OUT moves with it — at each column,
+      // the GR at the burst's time there (0 ahead of it). No NOW bar.
       const prof = burstProf.value;
-      for (let c = 0; c < cols; c++) depth[c] = burstGrAt(prof, tOld + c * dt, tOld + (c + 1) * dt);
+      const u = ((now % BURST_PERIOD_MS) + BURST_PERIOD_MS) % BURST_PERIOD_MS;
+      const front = compTripFront(u, pathPx, sPx);
+      p.moveTo(gx0, COMP_GR_Y0);
+      for (let c = 0; c < cols; c++) {
+        const b0 = (front - (inLen + (c + 1) * cw)) / sPx;
+        const d = b0 + dt <= 0 ? 0 : burstGrAt(prof, b0 < 0 ? 0 : b0, b0 + dt);
+        p.lineTo(gx0 + (c + 0.5) * cw, COMP_GR_Y0 + (d > COMP_GR_MAX_DB ? COMP_GR_MAX_DB : d) * pxPerDb);
+      }
+      p.lineTo(gx1, COMP_GR_Y0);
+      p.close();
+      return { area: p, bar, dbNow: 0 };
     } else if (sigKind === 1) {
       // A SINE holds one GR: the engine's, on the real sine (steadyGrDb).
       for (let c = 0; c < cols; c++) depth[c] = holdGrG.value;
@@ -2980,7 +3038,7 @@ function CompFlow({
     bar.moveTo(bx, COMP_GR_Y0 - 2);
     bar.lineTo(bx, COMP_GR_Y0 + Math.max(dNow * pxPerDb, 3));
     return { area: p, bar, dbNow: depth[cols - 1] };
-  }, [clock, thrG, ratG, atkG, relG, holdGrG, ping, sigKind, gx0, gx1, grMsPerPx, pxPerDb, grid, grWinMs, burstProf]);
+  }, [clock, thrG, ratG, atkG, relG, holdGrG, ping, sigKind, gx0, gx1, grMsPerPx, pxPerDb, grid, grWinMs, burstProf, inLen, pathPx, sPx]);
   const grPath = useDerivedValue(() => grBoth.value.area, [grBoth]);
   /** The sweep's NOW line: where the GR is being written, moving left to right. */
   const grCursor = useDerivedValue(() => grBoth.value.bar, [grBoth]);
@@ -2993,12 +3051,15 @@ function CompFlow({
   // click and grows back at the RELEASE speed, with the GR bar under it.
   const waveCursor = useDerivedValue(() => {
     const p = Skia.Path.Make();
+    // The BURST's close-up is still: no NOW bars (owner 2026-12-02: "get rid
+    // of this blue dot").
+    if (burst) return p;
     const now = hitNowMs(clock.value, grid.value);
     const fNow = compSweepFrac(now, grWinMs);
     const db = grBoth.value.dbNow;
     // On the BURST the bars follow it: as loud as it is right now on IN, and
     // that turned down by the GR now (plus MAKEUP) on OUT.
-    const inLin = burst ? burstEnv(((now % periodMs) + periodMs) % periodMs) : PING_PEAK;
+    const inLin = PING_PEAK;
     const outLin = inLin * Math.pow(10, (mkG.value - (db > 0 ? db : 0)) / 20);
     const halves: number[][] = [
       [inX0, inX1, inLin],
@@ -3019,12 +3080,12 @@ function CompFlow({
       p.moveTo(gx0, COMP_GR_Y0 + db * pxPerDb);
       p.lineTo(gx1, COMP_GR_Y0 + db * pxPerDb);
     }
-    for (let x = gx0; x <= gx1 + 0.5; x += COMP_GR_DIV_MS / grMsPerPx) {
+    for (let x = gx0; x <= gx1 + 0.5; x += divMs / grMsPerPx) {
       p.moveTo(x, COMP_GR_Y0);
       p.lineTo(x, COMP_GR_Y0 + COMP_GR_PLOT_H);
     }
     return p;
-  }, [gx0, gx1, pxPerDb, grMsPerPx]);
+  }, [gx0, gx1, pxPerDb, grMsPerPx, divMs]);
   /** The GR graph's readout: the CLICK's settled kick, the SINE's steady GR,
    *  the NOISE's deepest. */
   const grPeakDb = useMemo(
@@ -3041,10 +3102,12 @@ function CompFlow({
   /** The COMP stage glows on the beat, as deep as the drawing's GR (a steady
    *  source holds its glow). */
   const glowDb = useGlide(grPeakDb);
-  const glow = useDerivedValue(() => Math.min((glowDb.value * beatEnv.value) / 12, 1), [glowDb, beatEnv]);
+  // The BURST's still close-up has no flashing COMP stage (owner 2026-12-02:
+  // "get rid of this ... flashing compressor pulse").
+  const glow = useDerivedValue(() => (burst ? 0 : Math.min((glowDb.value * beatEnv.value) / 12, 1)), [glowDb, beatEnv, burst]);
   const grReadout = sigKind === 1 ? `GR ${steadyGrDb.toFixed(1)} dB` : `GR PEAK ${grPeakDb.toFixed(1)} dB`;
   /** One sweep across the graph, in words (it stretches with the tempo). */
-  const grSpan = `${(grWinMs / 1000).toFixed(1)} s`;
+  const grSpan = burst ? `${COMP_BURST_WIN_MS} ms` : `${(grWinMs / 1000).toFixed(1)} s`;
 
   // The walk lights the compressor's parts by name (spots.ts dotted ids), so
   // the spots stay right at every size (rule 41).
@@ -3064,7 +3127,7 @@ function CompFlow({
   // What the IN half is (RN text, ≥ 9 pt). A steady source holds the GR
   // still, so SPEED cannot show on it: TRY CLICK, as Delay and Reverb do.
   const note =
-    sigKind === 1 ? 'TONE · TRY BURST' : sigKind === 2 ? 'NOISE · TRY BURST' : burst ? '50 ms BURST · 1 kHz' : `5 ms CLICK · ${Math.round(60000 / periodMs)} BPM`;
+    sigKind === 1 ? 'TONE · TRY BURST' : sigKind === 2 ? 'NOISE · TRY BURST' : burst ? '50 ms BURST, SLOWED' : `5 ms CLICK · ${Math.round(60000 / periodMs)} BPM`;
 
   // The gutter under IN carries the GR graph's words (glass units).
   const gut = gx0 - 6;
@@ -3111,7 +3174,6 @@ function CompFlow({
             </>
           }
         >
-          <Path path={outBands} color={DIM} opacity={0.16} />
           <Path path={zoomGrid} color={FRAME} style="stroke" strokeWidth={1} opacity={0.9} />
           <Path path={guidePath} color={THR_LINE} style="stroke" strokeWidth={1}>
             <DashPathEffect intervals={[4, 3]} />
@@ -3137,7 +3199,6 @@ function CompFlow({
         <Canvas style={{ position: 'absolute', width: w * ts, height: COMP_GR_H * ts }}>
           <Group transform={[{ scale: ts }]}>
             <RoundedRect x={0} y={0} width={w} height={COMP_GR_H} r={6} color={BG} />
-            <Path path={grBands} color={DIM} opacity={0.16} />
             <Path path={grGrid} color={FRAME} style="stroke" strokeWidth={1} />
             <SkLine p1={{ x: gx0, y: COMP_GR_Y0 }} p2={{ x: gx1, y: COMP_GR_Y0 }} color={AMBER} strokeWidth={1} opacity={0.5} />
             <Path path={grPath} color={AMBER} opacity={0.4} />
@@ -3160,16 +3221,13 @@ function CompFlow({
           {grReadout}
         </Text>
         <Text style={[flowStyles.stripDim, lbl(6, 28, gut - 40, 'left')]}>MODEL, NOT MEASURED</Text>
-        <Text style={[flowStyles.stripDim, lbl(6, 40, gut - 40, 'left')]}>{`${COMP_GR_DIV_MS} ms / DIV`}</Text>
+        <Text style={[flowStyles.stripDim, lbl(6, 40, gut - 40, 'left')]}>{`${divMs} ms / DIV`}</Text>
         {grPeakDb > COMP_GR_MAX_DB ? <Text style={[flowStyles.stripTxt, lbl(6, 51, gut - 40, 'left'), { color: AMBER }]}>{`DEEPER THAN ${COMP_GR_MAX_DB} dB`}</Text> : null}
         <Text style={[flowStyles.stripTxt, lbl(gut - 34, COMP_GR_Y0 - 6, 32, 'right')]}>0 dB</Text>
         <Text style={[flowStyles.stripTxt, lbl(gut - 34, COMP_GR_Y0 + 5 * pxPerDb - 6, 32, 'right')]}>5</Text>
         <Text style={[flowStyles.stripTxt, lbl(gut - 34, COMP_GR_Y0 + 10 * pxPerDb - 6, 32, 'right')]}>10</Text>
         <Text style={[flowStyles.stripTxt, lbl(gut - 34, grFloorY - 6, 32, 'right')]}>{`${COMP_GR_MAX_DB} dB`}</Text>
-        {burst ? (
-          // The bands' key replaces "0 s" (a sweep has no fixed start).
-          <Text style={[flowStyles.stripDim, lbl(gx0, grFloorY + 1, gx1 - gx0 - 30, 'center')]}>GRAY = BURST · BAR = NOW</Text>
-        ) : (
+        {burst ? null : (
           <>
             <Text style={[flowStyles.stripDim, lbl(gx0, grFloorY + 1, 40, 'left')]}>0 s</Text>
             <Text style={[flowStyles.stripDim, lbl((gx0 + gx1) / 2 - 60, grFloorY + 1, 120, 'center')]}>BAR = NOW</Text>
