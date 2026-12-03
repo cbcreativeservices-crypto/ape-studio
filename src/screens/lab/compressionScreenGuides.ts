@@ -47,7 +47,7 @@
  * 50 ms TONE BURST. At THRESH −40, 4:1, RELEASE 30 (owner 2026-12-02: the
  * lab opens at 30 ms, so the GR is back at 0 dB before the next burst) its
  * GR PEAK is 14.6 / 12.7 / 8.1 / 1.5 dB at ATTACK 0.5 / 5 / 25 / 100 ms (the
- * test re-runs it). ONE BURST A SECOND (owner 2026-12-02): the screen paces
+ * test re-runs it). ONE BURST EVERY 3 SECONDS (owner 2026-12-02): the screen paces
  * the engine's burst, and on the display each burst travels IN, through
  * COMP, to OUT, slowed, its GR dip travelling under it.
  * The bezel prints GR as "x.x dB" (FxLabScreen), the meter in LAB NOTES as

@@ -124,14 +124,14 @@ export function compMakeupText(v: number): string {
 }
 
 /** The engine's TONE BURST: a 1 kHz tone, 50 ms long, Hann-windowed, at
- *  −20 dBFS, PACED to one a second (owner 2026-12-02: "slow down the tempo";
+ *  −20 dBFS, PACED to one every 3 s (owner 2026-12-02: "slow down the tempo"; "1 every 3 s";
  *  FxLabScreen paceMs; the engine's own is four a second). */
 const SRC_BURST_1K = {
   label: 'BURST 1 kHz',
   short: 'BURST',
   gen: { mode: GEN_MODES.burst, frequency: 1000 },
-  paceMs: 1000,
-  blurb: 'A 50 ms tone burst, once a second, with silence between: long enough for every ATTACK setting to grab part of it.',
+  paceMs: 3000,
+  blurb: 'A 50 ms tone burst, once every 3 seconds, with silence between: long enough for every ATTACK setting to grab part of it.',
 };
 const srcClick = (bpm: number) => ({ label: `CLICK ${bpm}`, short: `${bpm} BPM`, gen: { mode: GEN_MODES.click, clickBpm: bpm }, blurb: 'A dry click with silence between hits — echoes, tails and pumping have nowhere to hide.' });
 
@@ -1252,7 +1252,7 @@ const compConfig: FxLabConfig = {
   // the dashed TARGET line on OUT follows THRESH, RATIO and MAKEUP.
   exploreCaption:
     'Push the source over the threshold and watch measured GR appear. On the display the sound flows from left to right ' +
-    'through COMP. On BURST (one a second) each burst travels through, slowed so you can follow it; on the other sources a NOW bar sweeps left to right. The dotted NO COMPRESSION line is the sound with nothing turned down; ' +
+    'through COMP. On BURST (one every 3 seconds) each burst travels through in slow motion, so you can follow it; on the other sources a NOW bar sweeps left to right. The dotted NO COMPRESSION line is the sound with nothing turned down; ' +
     'the dashed TARGET line is where it would land if the compressor caught it at once. ' +
     'The GR graph right under OUT is on the same time line, so each dip sits under the sound that caused it: RATIO and THRESH change how deep it dips, ' +
     'ATTACK how much of each burst gets through, RELEASE how fast it climbs back to 0 dB.',
@@ -1276,7 +1276,7 @@ const compConfig: FxLabConfig = {
   // before any ATTACK slower than 0.5 ms can act, so only FAST showed. The
   // engine's 50 ms tone burst gives every SPEED setting its own GR (THRESH
   // −40, 4:1, RELEASE 30: 0.5 ms 14.6 dB, 5 ms 12.7, 25 ms 8.1, 100 ms 1.5;
-  // paced to one a second since owner 2026-12-02).
+  // paced to one every 3 s since owner 2026-12-02).
   sources: [SRC_BURST_1K, srcClick(120), srcSine(440), SRC_PINK],
   params: [
     {

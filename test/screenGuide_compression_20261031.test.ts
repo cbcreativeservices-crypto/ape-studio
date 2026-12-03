@@ -482,12 +482,13 @@ describe('6. the compressor drawing and the GR meter run the same click (D41 J4)
 // engine on it and checks the drawing and the guides against that.
 describe('7. the BURST: every SPEED setting shows, and the drawing matches the engine', () => {
   const ANIM = code('src/screens/lab/fxAnim.tsx');
-  // ONE burst a second (owner 2026-12-02: "slow down the tempo"): the screen
+  // ONE burst every 3 s (owner 2026-12-02: "slow down the tempo", "1 every 3 s"): the screen
   // re-arms the engine's burst from silence each second, so it starts under
   // the generator's 10 ms fade-in (Generator.hpp renderInto env_), and is
   // OFF until the next one.
   const burst = (i: number) => {
-    const t = (i / FS) % 1;
+    // run() measures its second second: the burst lands at its start (3 s apart, so the one before is long gone).
+    const t = (i / FS + 2) % 3;
     const fade = t < 0.01 ? t / 0.01 : 1;
     return t < 0.05 ? 0.1 * fade * 0.5 * (1 - Math.cos((2 * Math.PI * t) / 0.05)) * Math.sin(2 * Math.PI * 1000 * t) : 0;
   };
@@ -498,7 +499,7 @@ describe('7. the BURST: every SPEED setting shows, and the drawing matches the e
   };
   const B = new Function(
     [
-      'const DYN_PEAK_DB = -20, PING_DT = 1000 / 48000, BURST_ON_MS = 50, BURST_PERIOD_MS = 1000, BURST_FADE_MS = 10;',
+      'const DYN_PEAK_DB = -20, PING_DT = 1000 / 48000, BURST_ON_MS = 50, BURST_PERIOD_MS = 3000, BURST_FADE_MS = 10;',
       'const PING_PEAK = Math.pow(10, DYN_PEAK_DB / 20);',
       ...['dynGrDb', 'burstEnv', 'compBurstGrProfile'].map(lift),
       'return { prof: compBurstGrProfile };',
@@ -511,10 +512,10 @@ describe('7. the BURST: every SPEED setting shows, and the drawing matches the e
     assert.match(CFG, /if \(ping && g\?\.mode === GEN_MODES\.burst\) return \{ kind: 'burst' \};/);
     const gen = read('modules/ape-dsp/ios/core/Generator.hpp');
     assert.match(gen, /if \(burstTimer_ >= 0\.25\) burstTimer_ -= 0\.25;\s*if \(burstTimer_ < 0\.05\) \{\s*const double win = 0\.5 \* \(1\.0 - std::cos\(2\.0 \* kPi \* burstTimer_ \/ 0\.05\)\);/);
-    assert.match(ANIM, /const BURST_ON_MS = 50;[\s\S]*?const BURST_PERIOD_MS = 1000;\s*const BURST_FADE_MS = 10;/);
+    assert.match(ANIM, /const BURST_ON_MS = 50;[\s\S]*?const BURST_PERIOD_MS = 3000;\s*const BURST_FADE_MS = 10;/);
     assert.match(gen, /burstTimer_ = 0\.0;/, 'a re-arm restarts the burst at its start (applyTrigger)');
     assert.match(gen, /const double fadeStep = 1\.0 \/ static_cast<double>\(fadeSamples_/, 'the 10 ms fade the drawing copies');
-    assert.match(CFG, /paceMs: 1000,/);
+    assert.match(CFG, /paceMs: 3000,/);
     assert.match(ANIM, /: burst \? '50 ms BURST, SLOWED' :/);
   });
   for (const speaker of [false, true]) {
@@ -570,7 +571,7 @@ describe('8. one burst a second, held still: the pace, the close-up, RELEASE 30'
   };
   const B = new Function(
     [
-      'const DYN_PEAK_DB = -20, PING_DT = 1000 / 48000, BURST_ON_MS = 50, BURST_PERIOD_MS = 1000, BURST_FADE_MS = 10;',
+      'const DYN_PEAK_DB = -20, PING_DT = 1000 / 48000, BURST_ON_MS = 50, BURST_PERIOD_MS = 3000, BURST_FADE_MS = 10;',
       'const PING_PEAK = Math.pow(10, DYN_PEAK_DB / 20);',
       ...['dynGrDb', 'burstEnv', 'compBurstGrProfile'].map(lift),
       'return { prof: compBurstGrProfile };',
@@ -598,7 +599,7 @@ describe('8. one burst a second, held still: the pace, the close-up, RELEASE 30'
   // the amber version"; picked "The burst travels through"): each burst
   // slides IN, through COMP, OUT, in time with the sound.
   it('the burst travels through: IN then OUT on one path, its GR moving with it; no NOW bars, no flashing COMP', () => {
-    assert.match(ANIM, /const COMP_TRIP_MS = 850;\s*const COMP_BURST_WIN_MS = 200;/);
+    assert.match(ANIM, /const COMP_TRIP_MS = 2700;\s*const COMP_BURST_WIN_MS = 200;/);
     assert.match(ANIM, /compBurstTape\(p, inX0, inX1, 0, compTripFront\(u, pathPx, sPx\), sPx, A, mid, topLin, null, 0\);/);
     assert.match(ANIM, /compBurstTape\(p, outX0, outX1, inLen, compTripFront\(u, pathPx, sPx\), sPx, A, mid, topLin, burstProf\.value, mkG\.value\);/);
     assert.match(ANIM, /const b0 = \(front - \(inLen \+ \(c \+ 1\) \* cw\)\) \/ sPx;/, 'the GR graph on the same path as OUT');
@@ -606,10 +607,10 @@ describe('8. one burst a second, held still: the pace, the close-up, RELEASE 30'
     assert.match(SCREEN, /setPaceAnchor\(anchorAtStart\(paceMs, performance\.now\(\)\)\);/);
     assert.match(SCREEN, /clickAnchor=\{paceMs \? \(running \? paceAnchor : undefined\) :/);
     // the front crosses IN then OUT, and is gone before the next burst
-    const front = new Function(`const COMP_TRIP_MS = 850, BURST_ON_MS = 50;\n${lift('compTripFront')}\nreturn compTripFront;`)() as (u: number, L: number, s: number) => number;
+    const front = new Function(`const COMP_TRIP_MS = 2700, BURST_ON_MS = 50;\n${lift('compTripFront')}\nreturn compTripFront;`)() as (u: number, L: number, s: number) => number;
     assert.equal(front(0, 300, 1), 0);
-    assert.ok(front(425, 300, 1) > 150 && front(849, 300, 1) < 350);
-    assert.ok(front(900, 300, 1) < -1e8, 'nothing drawn between trips');
+    assert.ok(front(1350, 300, 1) > 150 && front(2699, 300, 1) < 350);
+    assert.ok(front(2800, 300, 1) < -1e8, 'nothing drawn between trips');
     assert.match(ANIM, /const p = Skia\.Path\.Make\(\);\s*(?:\/\/[^\n]*\n\s*)*if \(burst\) return p;\s*const now = hitNowMs/, 'no NOW bars on the burst');
     assert.match(ANIM, /const glow = useDerivedValue\(\(\) => \(burst \|\| ping \? 0 :/, 'COMP never flashes: dark on the BURST and the CLICK');
     assert.doesNotMatch(ANIM, /beatEnv/);

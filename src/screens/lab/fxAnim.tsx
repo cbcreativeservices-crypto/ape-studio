@@ -353,22 +353,23 @@ const PING_PEAK = Math.pow(10, DYN_PEAK_DB / 20);
  *  250 ms period. Declared up here: worklets capture their constants when
  *  they are defined (compSweepHalf, below, reads them). */
 const BURST_ON_MS = 50;
-/** ONE BURST A SECOND (owner 2026-12-02: "slow down the tempo, it is Way to
- *  fast for a new learner"; picked "1 burst a second"). The engine's own
+/** ONE BURST EVERY 3 SECONDS (owner 2026-12-02: "slow down the tempo, it is
+ *  Way to fast for a new learner"; first "1 burst a second", then, the
+ *  crossing still too fast to follow, "1 every 3 s"). The engine's own
  *  burst repeats every 250 ms, so FxLabScreen paces it (a source's `paceMs`):
- *  it re-arms the burst every second and turns the generator OFF once it has
+ *  it re-arms the burst every period and turns the generator OFF once it has
  *  played. Re-armed from silence, the burst starts under the engine's 10 ms
  *  fade-in (Generator.hpp renderInto: env_ ramps 0 → 1), drawn here too. */
-const BURST_PERIOD_MS = 1000;
+const BURST_PERIOD_MS = 3000;
 const BURST_FADE_MS = 10;
 /** THE BURST TRAVELS THROUGH (owner 2026-12-02: the still close-up read as
  *  "an alternate view of the amber version"; picked "The burst travels
- *  through"). Each second, as the burst sounds, it slides IN from the left,
+ *  through"). Every 3 s, as the burst sounds, it slides IN from the left,
  *  enters COMP and comes OUT amber and turned down, its GR dip travelling
  *  under it; then the box is empty until the next one. Slowed down: the 50 ms
  *  burst takes COMP_TRIP_MS to cross. OUT is COMP_BURST_WIN_MS of the burst's
  *  time wide, and IN uses the same scale. No NOW bar, no flashing COMP. */
-const COMP_TRIP_MS = 850;
+const COMP_TRIP_MS = 2700;
 const COMP_BURST_WIN_MS = 200;
 const COMP_BURST_DIV_MS = 25;
 

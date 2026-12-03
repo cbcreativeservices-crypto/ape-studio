@@ -728,14 +728,261 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
-### 2026-11-29 · ccode · 800d677e + Phase 5 (this commit)
-changed: Grounding & Electrical lab — all 12 lesson pages + capstone (web harness only, #labpreview/GroundingElectricalLab) and Lesson 10 sound (in-app clips through the audio gate, fence and ceiling; stops on close).
-affects other side: nothing (no Labs-menu row, no route, no server change; af_grounding_electrical row still NOT added).
-needs: nothing now.
+### 2026-12-02 22:04 · ccode · 1569c8e5
+changed: Compression: RATIO and MAKEUP sliders, level colors on IN/OUT/GR, no GR dot or COMP flash; rulebook 43-45 (owner 2026-12-02)
+affects other side: nothing (JS only, no server change)
+needs: nothing
+
+
+### 2026-12-02 21:33 · ccode · 046ac9b3
+changed: Compression: one BURST a second, travelling IN through COMP to OUT; no blue dot or flashing COMP on the BURST (owner 2026-12-02)
+affects other side: nothing (JS only, no server change)
+needs: nothing
+
+
+### 2026-12-02 20:43 · ccode · 60d2658e
+changed: Compression: RELEASE opens at 30 ms, gray burst bands on OUT and the GR graph (owner 2026-12-02)
+affects other side: nothing (JS only, no server change)
+needs: nothing
+
+
+### 2026-12-02 19:12 · ccode · 36068bd7
+changed: Compression: BURST 1 kHz opens the lab, TARGET line on OUT (owner 2026-12-02)
+affects other side: nothing (JS only, no server change)
+needs: nothing
+
+
+### 2026-12-02 16:22 · ccode · 167a35e9
+changed: Owner rulings on the 68 toddler HOLDs, built and independently checked (owner 2026-12-02)
+affects other side: nothing breaks on the server (client-only; backward compatible). The app now READS an optional `server_now` from start_quiz_attempt / start_custom_list_quiz / start_final_exam and is ready for a read-only my_audio_fundamentals_credit() — both absent today = today's behaviour.
+needs: nothing blocking (the optional server items are in Downloads/2026-12-02_FOR_COMP_A_TODDLER_SERVER_ITEMS.zip; owner said yes to server_now)
+
+
+### 2026-12-02 08:39 · ccode · af0b1155
+changed: Compression display: NOW bars show the level (GR bar from 0 dB in level colors; OUT bar shrinks by the GR) (owner 2026-12-02)
+affects other side: <FILL — what A (backend) must re-read or adjust, or "nothing">
+needs: <FILL — what you need from A, or "nothing">
+
+
+### 2026-12-02 01:49 · ccode · 040e9450
+changed: Pro Audio Safety Lab built (15 lessons, Safety Inspector, final assessment) + art upgrade for both new labs (owner 2026-12-01: "build the next lab (saftey) ... i will review both" / "improve the graphics and drawings")
+affects other side: nothing (two new labs in the web harness only; no server change; no labs rows added)
+needs: nothing now (D89: Safety lab glossary check ZIP sent to A 2026-12-01)
+
+
+### 2026-12-02 01:01 · ccode · 61eaf6ec
+changed: Toddler run 2 of 2 (2026-12-02): 45 new fixes + 2 pass-1 corrections across 12 areas, each pinned and independently checked
+affects other side: nothing on the server (client-only; no SQL, RLS, edge function or store change). Directory errors that say "Sign in" now check the local session first; corpus paging adds .order('id').
+needs: nothing (open questions for A — the curriculumStats.ts topic-number check and a server "now" for the quiz clock — are listed as owner HOLDs in Downloads/2026-12-02_TWO_TODDLER_RUNS_REPORT.md section 7, not yet must-do rows)
+
+
+### 2026-12-02 00:26 · ccode · 9a798e34
+changed: Toddler run 1 of 2 (2026-12-01 night): 85 fixes across 12 areas, each pinned by a test and independently checked (true count after checks is 82; the subject line is wrong)
+affects other side: nothing on the server (client-only; 26,861 tests green). Report: Downloads/2026-12-02_TWO_TODDLER_RUNS_REPORT.md
+needs: nothing
+
+
+### 2026-12-01 23:26 · ccode · 6dd2e74f
+changed: Compression display: one time base for IN, OUT and the GR graph, one white NOW line sweeping left to right (owner 2026-12-01)
+affects other side: <FILL — what A (backend) must re-read or adjust, or "nothing">
+needs: <FILL — what you need from A, or "nothing">
+
+
+### 2026-12-01 22:15 · ccode · b573ed9f
+changed: Compression lab: pre-review fixes and a display that reacts to every control; rulebook 36-42 (owner 2026-12-01)
+affects other side: <FILL — what A (backend) must re-read or adjust, or "nothing">
+needs: <FILL — what you need from A, or "nothing">
+
+
+### 2026-12-01 14:27 · ccode · d6435a5e
+changed: Locked labs show their real display behind the lock; Advanced Training Labs opens on BY CATEGORY (carry-back of OTA 22 / fb9f5f7c; owner 2026-12-01)
+affects other side: nothing on the server. OTAs 19–22 are LIVE on both runtimes from branches ota19-a-runtime100 (fb9f5f7c) and ota19-b-runtime101 (950f1a5d), both pushed. The preview channel now points at the production branch (undo: eas channel:edit preview --branch preview). Brief: Downloads/2026-12-01_FOR_COMP_A_OTA19-22_PUBLISHED.md
+needs: nothing
+
+
+### 2026-12-01 12:01 · ccode · 99483216
+changed: EQ Lab APPROVED: the display draws the SOURCE; a card's slider is already on the lane (owner 2026-12-01)
+affects other side: <FILL — what A (backend) must re-read or adjust, or "nothing">
+needs: <FILL — what you need from A, or "nothing">
+
+
+### 2026-12-01 11:26 · ccode · 0a08af76
+changed: EQ Lab: GAIN and Q sliders, FREQUENCY GRAPH, center-frequency dot, test tone at the center; walk spots from the drawing; no stale highlight after NEXT (owner 2026-12-01)
+affects other side: <FILL — what A (backend) must re-read or adjust, or "nothing">
+needs: <FILL — what you need from A, or "nothing">
+
+
+### 2026-12-01 10:00 · ccode · 4c0ceb96
+changed: EQ display: the EQ CURVE strip is labeled, with an RTA-style Hz row (owner 2026-12-01)
+affects other side: <FILL — what A (backend) must re-read or adjust, or "nothing">
+needs: <FILL — what you need from A, or "nothing">
+
+
+### 2026-12-01 09:35 · ccode · d01664d9
+changed: Walkthrough: a tour card can fully hide a part; EQ's 1 kHz tone card hides the EQ CURVE (owner 2026-12-01)
+affects other side: <FILL — what A (backend) must re-read or adjust, or "nothing">
+needs: <FILL — what you need from A, or "nothing">
+
+
+### 2026-12-01 09:16 · ccode · 007377e2
+changed: EQ display: one steady 1 kHz test tone on one center line (owner pick A, 2026-12-01) - the changes
+affects other side: <FILL — what A (backend) must re-read or adjust, or "nothing">
+needs: <FILL — what you need from A, or "nothing">
+
+
+### 2026-12-01 09:15 · ccode · 09d8ca4c
+changed: EQ display: one steady 1 kHz test tone on one center line (owner pick A, 2026-12-01)
+affects other side: <FILL — what A (backend) must re-read or adjust, or "nothing">
+needs: <FILL — what you need from A, or "nothing">
+
+
+### 2026-11-30 23:47 · ccode · 971cd77b
+changed: Learning Labs: Audio Fundamentals card says REQUIRED for every certificate and program; Advanced Training Labs card made a showcase (owner 2026-11-29)
+affects other side: nothing (app screen only; no server, table or key change)
+needs: nothing
+
+
+### 2026-11-30 23:32 · ccode · 873db642
+changed: EQ display: three lanes, one per test tone, each on its own center line (owner 2026-11-30)
+affects other side: <FILL — what A (backend) must re-read or adjust, or "nothing">
+needs: <FILL — what you need from A, or "nothing">
+
+
+### 2026-11-30 23:19 · ccode · 1c64f58e
+changed: Walkthrough age-13 follow-up: "canceled" (American English) and two fact pins moved to the new wording
+affects other side: <FILL — what A (backend) must re-read or adjust, or "nothing">
+needs: <FILL — what you need from A, or "nothing">
+
+
+### 2026-11-30 23:12 · ccode · 604167c5
+changed: Walkthrough: age-13 English in every callout of all 11 effect labs (owner rule 34, 2026-11-30)
+affects other side: <FILL — what A (backend) must re-read or adjust, or "nothing">
+needs: <FILL — what you need from A, or "nothing">
+
+
+### 2026-11-30 22:43 · ccode · 28525409
+changed: Walkthrough: plain words instead of arrows and symbols in every callout (owner 2026-11-30, rule 33); rule 34 age-13 English added
+affects other side: <FILL — what A (backend) must re-read or adjust, or "nothing">
+needs: <FILL — what you need from A, or "nothing">
+
+
+### 2026-11-30 01:54 · ccode · 06124b13
+changed: Walkthrough wave 1: guided walks for all 11 effect labs + engine fixes (owner go 2026-11-29; Reverb approved 2026-11-30)
+affects other side: <FILL — what A (backend) must re-read or adjust, or "nothing">
+needs: <FILL — what you need from A, or "nothing">
+
+
+### 2026-11-29 22:56 · ccode · 2d220369
+changed: Walkthrough: READ MORE opens the card to its full size instead of a tiny scroll; owner approves Delay (owner 2026-11-29)
+affects other side: <FILL — what A (backend) must re-read or adjust, or "nothing">
+needs: <FILL — what you need from A, or "nothing">
+
+
+### 2026-11-29 18:56 · ccode · 2aef52dd
+changed: Walkthrough: a slider task counts on release, then a 1 s beat to see it; preconditions asked first; NEXT TASK waits; no fix-it line already met (owner 2026-11-29)
+affects other side: <FILL — what A (backend) must re-read or adjust, or "nothing">
+needs: <FILL — what you need from A, or "nothing">
+
+
+### 2026-11-29 18:37 · ccode · 36e70adf
+changed: Walkthrough: one TIME card, no "your", copies not "comes back", abbreviations written out; callout rulebook in the repo (owner 2026-11-29)
+affects other side: <FILL — what A (backend) must re-read or adjust, or "nothing">
+needs: <FILL — what you need from A, or "nothing">
+
+
+### 2026-11-29 17:56 · ccode · 92083b88
+changed: Walkthrough: a calm opening card — what you'll learn, what happens next, START (owner 2026-11-29)
+affects other side: <FILL — what A (backend) must re-read or adjust, or "nothing">
+needs: <FILL — what you need from A, or "nothing">
+
+
+### 2026-11-29 17:42 · ccode · 9ea731cc
+changed: Walkthrough: a named control looks ready, and a card never says what is not true (owner 2026-11-29)
+affects other side: <FILL — what A (backend) must re-read or adjust, or "nothing">
+needs: <FILL — what you need from A, or "nothing">
+
+
+### 2026-11-29 17:25 · ccode · fc1c9b47
+changed: Calculators: audit round 3 — K13 exact timecode rate, K14 report headline, 247 language fixes (owner GO 2026-11-29 via Comp A) [MD:D52]
+affects other side: nothing on the server (client-only calculator code and copy). Comp A: report is Downloads/2026-11-29_CCODE_TO_COMP_A_CALC_R3_DONE.md — 14 primaryResultLabel functions, 3 language fixes skipped (2 governed allowance copy, 1 quote not found); 29.97 now also uses 30000/1001 (300.3 s for 00:05:00).
+needs: nothing
+
+
+### 2026-11-29 17:25 · ccode · 09b4f8ad
+changed: Walkthrough: every instruction says what to tap, what opens and what to pick; nothing truncated (owner 2026-11-29)
+affects other side: <FILL — what A (backend) must re-read or adjust, or "nothing">
+needs: <FILL — what you need from A, or "nothing">
+
+
+### 2026-11-29 16:51 · ccode · 005e441c
+changed: Walkthrough: a clear "done, then next task" segue (owner 2026-11-29)
+affects other side: <FILL — what A (backend) must re-read or adjust, or "nothing">
+needs: <FILL — what you need from A, or "nothing">
+
+
+### 2026-11-29 16:51 · ccode · 6d9d7609
+changed: Walkthrough: a NOTICE never says what the screen does not show (owner "it says each gray click — but there isn't any shown", 2026-11-29)
+affects other side: <FILL — what A (backend) must re-read or adjust, or "nothing">
+needs: <FILL — what you need from A, or "nothing">
+
+
+### 2026-11-29 16:35 · ccode · f43eec18
+changed: Lab menus: fill missing credential slugs quietly once per session (owner "Yes, add the fix", 2026-11-29, next-OTA list H1)
+affects other side: nothing (client-only; reads the existing public v3 certificate/program catalog once per session; no server change)
+needs: nothing
+
+
+### 2026-11-29 15:41 · ccode · fd6769da
+changed: Lab menus: mount the BY CATEGORY / LEARNING PATH walkthrough tip (owner "add the walkthrough tip for the switch", 2026-11-29)
+affects other side: nothing (client-only walkthrough tip on the lab menus; no server change)
+needs: nothing
+
+
+### 2026-11-29 15:34 · ccode · 3e5ab561
+changed: Walkthrough: the lab menus' switch tip — TWO WAYS TO SEE THE LABS (owner "add the walkthrough tip for the switch", 2026-11-29)
+affects other side: nothing (JavaScript only, walkthrough engine on the app; no server change; ships in the next OTA after store review)
+needs: nothing
+
+
+### 2026-11-29 15:27 · ccode · 5e6bddf3
+changed: Lab menus: highlight the labs a learner's enrollments require (owner "Yes, start the build", 2026-11-29)
+affects other side: nothing (client-only; enrollments keep an optional credential slug on the device; no server change; waits for the next OTA after store review)
+needs: nothing
+
+
+### 2026-11-29 15:18 · ccode · bfdd7205
+changed: Walkthrough: tap targets pulse + the card never covers the lane, dock or what it points at (owner 2026-11-29)
+affects other side: nothing (JavaScript only, walkthrough engine on the app; no server change; ships in the next OTA after store review)
+needs: nothing
+
+
+### 2026-11-29 14:43 · ccode · db84d478
+changed: Walkthrough: tap targets pulse — every control a card says to tap/open/pick/slide pulses until done (owner 2026-11-29)
+affects other side: nothing (JavaScript only, walkthrough engine on the app; no server change; ships in the next OTA after store review)
+needs: nothing
+
+
+### 2026-11-29 13:45 · ccode · c6655820
+changed: Walkthrough: touch lights — a touched control lights with its readout and display part, on any card (owner 2026-11-29)
+affects other side: nothing (JavaScript only, walkthrough engine on the app; no server change; ships in the next OTA after store review)
+needs: nothing
+
+
+### 2026-11-29 13:37 · ccode · 935cb9e5
+changed: Lab menus: LEARNING PATH view beside BY CATEGORY on Audio Fundamentals and Advanced Training Labs (owner "yes start the build", 2026-11-29)
+affects other side: nothing (client-only menu view and end-screen links; no server change, no new keys; OTA-safe, waits for the next OTA after store review)
+needs: nothing
+
 
 ### 2026-11-29 12:50 · ccode · 4ba435a2
 changed: Grounding & Electrical lab Phase 3: six pure engines + 57 tests (owner "Start Phase 3", 2026-11-29)
 affects other side: nothing (lab content and pure engines only; no server change)
+needs: nothing
+
+
+### 2026-11-29 12:33 · ccode · fa4924cf
+changed: Walkthrough pilot fixes (owner 2026-11-29): one first-visit popup, per-control tour, control→display lights, no view jumps, step 4
+affects other side: nothing (JavaScript only, walkthrough engine on the app; no server change; ships in the next OTA after store review)
 needs: nothing
 
 

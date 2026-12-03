@@ -50,7 +50,7 @@
  * grid; test/screenGuide_compression_20261031 re-runs it): at THRESH −40,
  * 4:1 and RELEASE 30 (the opening value since owner 2026-12-02: "Start RELEASE
  * at 30 ms + burst shading") the GR PEAK at ATTACK 0.5 / 5 /
- * 25 / 100 ms → 14.6 / 12.7 / 8.1 / 1.5 (ONE burst a second since owner
+ * 25 / 100 ms → 14.6 / 12.7 / 8.1 / 1.5 (ONE burst every 3 s since owner
  * 2026-12-02, paced by the screen, the engine's 10 ms fade-in on its start),
  * back at 0 dB about 100 ms in; at 25 ms PUNCH GR starts 16 ms in, so the
  * burst's start passes whole. On the display each burst travels through,
