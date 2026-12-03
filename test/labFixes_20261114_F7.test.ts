@@ -149,7 +149,7 @@ describe('F7-6 · silent first step in every effect lab’s EXPLORE start', () =
     // Owner 2026-12-01 (rule 35, sliders): the band and its dot on the FREQUENCY GRAPH.
     ['src/screens/lab/eq/equalizerScreenGuides.ts', 'EQUALIZER_SCREEN_GUIDES', /^Drag the FREQ slider and watch the band and its dot move on the FREQUENCY GRAPH/],
     // Owner review 2026-12-01: the GR graph has its own strip under the zoomed display.
-    ['src/screens/lab/compressionScreenGuides.ts', 'COMPRESSION_SCREEN_GUIDES', /^Drag THRESH down: each burst comes out lower in volume, shown smaller on OUT, and the GR \(gain reduction\) graph dips deeper/],
+    ['src/screens/lab/compressionScreenGuides.ts', 'COMPRESSION_SCREEN_GUIDES', /^Drag THRESH down: each sound event comes out lower in volume, shown smaller on OUT, and the GR \(gain reduction\) graph dips deeper/],
     ['src/screens/lab/gateScreenGuides.ts', 'GATE_SCREEN_GUIDES', /^Drag THRESH up to −20 dB/],
     ['src/screens/lab/limiterScreenGuides.ts', 'LIMITER_SCREEN_GUIDES', /^Drag CEILING down and watch OUT/],
     // owner 2026-11-15: "build waves 1 thru 3" (D62 adoption plan, items DL-01 and RV-04): Delay opens at FDBK 0%,

@@ -105,7 +105,7 @@ describe('0. the page, read from the source', () => {
     assert.match(REVERB, /choices: \[0, 20, 60\]\.map\(\(ms\) => \(\{ label: `\$\{ms\} ms`, value: ms \}\)\),\s*initial: 20,/);
     assert.match(REVERB, /\{ label: 'DARK 2k', value: 2000,[\s\S]*\{ label: 'NATURAL 5\.5k', value: 5500,[\s\S]*\{ label: 'BRIGHT 12k', value: 12000,[\s\S]*initial: 5500,/);
     assert.match(REVERB, /\{ label: '35%', value: 0\.35 \},\s*\{ label: '70%', value: 0\.7 \},\s*\{ label: '100% WET', value: 1\.0, blurb: SEND_RETURN_WET \},\s*\],\s*initial: 0\.35,/);
-    assert.match(REVERB, /sources: \[srcClick\(60\), \{ label: 'BURST 1 kHz', short: 'BURST', gen: \{ mode: GEN_MODES\.burst, frequency: 1000 \} \}, SRC_PINK\]/);
+    assert.match(REVERB, /sources: \[srcClick\(60\), \{ label: 'SOUND EVENT 1 kHz', short: 'EVENT', gen: \{ mode: GEN_MODES\.burst, frequency: 1000 \} \}, SRC_PINK\]/);
   });
   it('the walk is the Reverb lab’s (registered in fxWalks.ts)', () => {
     assert.equal(fxWalkFor('reverb'), walk);
@@ -360,7 +360,7 @@ describe('5. rule 27: every short form is written out the first time it appears'
     for (const t of anyTime()) for (const abbr of Object.keys(map)) if (TOKEN[abbr].test(t.text)) assert.ok(explained(t.text, abbr), `${t.id}: ${abbr} not written out`);
   });
   it('RATCHET: every ALL-CAPS short word in the words is a plain word, an on-screen label, or in the map', () => {
-    const KNOWN = new Set(['MIX', 'CLICK', 'PINK', 'NOISE', 'WET', 'DARK', 'IN', 'OUT', 'GAP', 'LAB', 'NOTES', 'GUIDE', 'ME', 'STEP', 'BY', 'TIME', 'DECAY', 'BURST', 'TEMPO', 'BRIGHT', 'NATURAL', 'DELAY', 'PRE', 'DLY', 'REVERB', 'SOURCE', 'DESIGNED', 'RESPONSE', 'DAMPING', 'HF', 'EXPLORE']);
+    const KNOWN = new Set(['MIX', 'CLICK', 'PINK', 'NOISE', 'WET', 'DARK', 'IN', 'OUT', 'GAP', 'LAB', 'NOTES', 'GUIDE', 'ME', 'STEP', 'BY', 'TIME', 'DECAY', 'BURST', 'SOUND', 'EVENT', 'TEMPO', 'BRIGHT', 'NATURAL', 'DELAY', 'PRE', 'DLY', 'REVERB', 'SOURCE', 'DESIGNED', 'RESPONSE', 'DAMPING', 'HF', 'EXPLORE']);
     const unknown = new Set<string>();
     for (const t of [...inOrder(), ...anyTime()]) for (const m of t.text.matchAll(/\b[A-Z][A-Z0-9]{1,7}\b/g)) if (!KNOWN.has(m[0]) && !(m[0] in map)) unknown.add(m[0]);
     assert.deepEqual([...unknown], []);
@@ -430,12 +430,12 @@ describe('7. rule 13: every setting an instruction quotes is drawn on the page, 
   const labels = (): Set<string> => {
     const out = new Set<string>(['0 ms', '20 ms', '60 ms', 'CLICK 60', 'PINK NOISE']);
     for (const m of REVERB.slice(REVERB.indexOf("label: 'HF DAMPING'")).matchAll(/\{ label: '([^']+)', value:/g)) out.add(m[1]);
-    out.add('BURST 1 kHz');
+    out.add('SOUND EVENT 1 kHz');
     assert.match(CONFIGS, /const srcClick = \(bpm: number\) => \(\{ label: `CLICK \$\{bpm\}`/);
     assert.match(CONFIGS, /const SRC_PINK = \{ label: 'PINK NOISE'/);
     return out;
   };
-  const quoted = (t: string): string[] => [...t.matchAll(/\d+% WET|\d+%|\d+ ms|DARK 2k|NATURAL 5\.5k|BRIGHT 12k|CLICK \d+|PINK NOISE|BURST 1 kHz/g)].map((m) => m[0]);
+  const quoted = (t: string): string[] => [...t.matchAll(/\d+% WET|\d+%|\d+ ms|DARK 2k|NATURAL 5\.5k|BRIGHT 12k|CLICK \d+|PINK NOISE|SOUND EVENT 1 kHz/g)].map((m) => m[0]);
   const texts = () => [
     ...walk.tour.map((c) => ({ id: `tour.${c.id}`, text: c.line, tray: ['predly', 'damp', 'mix', 'src'].includes(c.id) })),
     ...walk.steps.map((s) => ({ id: s.id, text: s.do, tray: (s.tapTargets ?? []).some((a) => a.startsWith('chip:')) })),

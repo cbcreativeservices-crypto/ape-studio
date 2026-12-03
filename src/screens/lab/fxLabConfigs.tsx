@@ -128,11 +128,11 @@ export function compMakeupText(v: number): string {
  *  −20 dBFS, PACED to one every 3 s (owner 2026-12-02: "slow down the tempo"; "1 every 3 s";
  *  FxLabScreen paceMs; the engine's own is four a second). */
 const SRC_BURST_1K = {
-  label: 'BURST 1 kHz',
-  short: 'BURST',
+  label: 'SOUND EVENT 1 kHz',
+  short: 'EVENT',
   gen: { mode: GEN_MODES.burst, frequency: 1000 },
   paceMs: 3000,
-  blurb: 'A 50 ms tone burst, once every 3 seconds, with silence between: long enough for every ATTACK setting to grab part of it.',
+  blurb: 'A 50 ms tone sound event, once every 3 seconds, with silence between: long enough for every ATTACK setting to grab part of it.',
 };
 const srcClick = (bpm: number) => ({ label: `CLICK ${bpm}`, short: `${bpm} BPM`, gen: { mode: GEN_MODES.click, clickBpm: bpm }, blurb: 'A dry click with silence between hits — echoes, tails and pumping have nowhere to hide.' });
 
@@ -619,7 +619,7 @@ const reverbConfig: FxLabConfig = {
     'tails pile up into a wash. OUT redraws from the left each time a click reaches the stage; its ruler counts seconds since then.',
   // The burst names its pitch: the generator keeps the LAST frequency any lab
   // set, so a burst with none played whatever tone the previous lab left.
-  sources: [srcClick(60), { label: 'BURST 1 kHz', short: 'BURST', gen: { mode: GEN_MODES.burst, frequency: 1000 } }, SRC_PINK],
+  sources: [srcClick(60), { label: 'SOUND EVENT 1 kHz', short: 'EVENT', gen: { mode: GEN_MODES.burst, frequency: 1000 } }, SRC_PINK],
   params: [
     {
       label: `${REVERB_RT60_WORDS} (${PLAIN_TERMS.rt60.term})`, short: 'RT60', paramId: P.rt60, lessonKey: 'decay',
@@ -1238,7 +1238,7 @@ const compConfig: FxLabConfig = {
   guide: compressionScreenGuide,
   accuracy: false,
   // Phase 2 (S3 silent path): the lab’s own line says what to watch with sound off.
-  soundOffLine: 'Sound off? The drawing shows what you would hear: drag THRESH and watch each burst on OUT get turned down and the GR graph dip. On SINE 440 Hz, GR shows the MODEL value.',
+  soundOffLine: 'Sound off? The drawing shows what you would hear: drag THRESH and watch each sound event on OUT get turned down and the GR graph dip. On SINE 440 Hz, GR shows the MODEL value.',
   fxId: FX.comp,
   title: 'COMPRESSION LAB',
   subtitle: 'Threshold · Ratio · Attack · Release',
@@ -1254,16 +1254,16 @@ const compConfig: FxLabConfig = {
   // the dashed THRESH line runs across IN and OUT at one height.
   exploreCaption:
     'Lower THRESH until the sound goes over it, and the compressor starts turning it down. On the display the sound flows from left to right ' +
-    'through COMP. On BURST (one every 3 seconds) each burst is drawn in slow motion, so you can follow it; on the other sources a NOW bar sweeps left to right. Height on the display is level in dB. The dotted ORIGINAL PEAK line on OUT is how high the sound peaked going in, before anything was turned down; ' +
-    'the dashed THRESH line runs across IN and OUT at the same level, so you can see each burst go in over it and come out turned down. ' +
+    'through COMP. On SOUND EVENT (one every 3 seconds) each sound event is drawn in slow motion, so you can follow it; on the other sources a NOW bar sweeps left to right. Height on the display is level in dB. The dotted ORIGINAL PEAK line on OUT is how high the sound peaked going in, before anything was turned down; ' +
+    'the dashed THRESH line runs across IN and OUT at the same level, so you can see each sound event go in over it and come out turned down. ' +
     'The GR graph under OUT is on the same time line, so each dip sits under the sound that caused it: RATIO and THRESH change how deep it dips, ' +
-    'ATTACK how much of each burst gets through first, RELEASE how fast it climbs back to 0 dB.',
+    'ATTACK how much of each sound event gets through first, RELEASE how fast it climbs back to 0 dB.',
   // A steady source holds GR still, so the SPEED tray has nothing to show.
   exploreCaptionBySource: {
     // "the CLICK", not "CLICK 120" (owner 2026-11-25, click tempo): its label
     // follows the tempo the student sets.
-    'SINE 440 Hz': 'SINE 440 Hz source: a steady tone at −20 dBFS. Push it over the threshold and GR settles at one value and stays there, flat on the GR graph; the dotted ORIGINAL PEAK line is how high the signal peaked going in, before anything was turned down. SPEED only shows clearly on a sound that starts and stops: choose the BURST.',
-    'PINK NOISE': 'PINK NOISE source: a steady hiss peaking near −20 dBFS, with no hits, so GR hovers around one value; the dotted ORIGINAL PEAK line is how high the signal peaked going in, before anything was turned down. SPEED only shows clearly on a sound that starts and stops: choose the BURST.',
+    'SINE 440 Hz': 'SINE 440 Hz source: a steady tone at −20 dBFS. Push it over the threshold and GR settles at one value and stays there, flat on the GR graph; the dotted ORIGINAL PEAK line is how high the signal peaked going in, before anything was turned down. SPEED only shows clearly on a sound that starts and stops: choose the SOUND EVENT.',
+    'PINK NOISE': 'PINK NOISE source: a steady hiss peaking near −20 dBFS, with no hits, so GR hovers around one value; the dotted ORIGINAL PEAK line is how high the signal peaked going in, before anything was turned down. SPEED only shows clearly on a sound that starts and stops: choose the SOUND EVENT.',
   },
   // CLICK FIRST (owner 2026-09-11). A steady 440 Hz sine against a fixed
   // threshold produces CONSTANT gain reduction, so the GR meter lights and then

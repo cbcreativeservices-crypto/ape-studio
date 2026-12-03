@@ -129,7 +129,7 @@ describe('3. Compression and Limiter: a steady source points at CLICK', () => {
         assert.ok(line, `${name} ${label}`);
         assert.ok(line.includes(control), line);
         // Owner 2026-12-02 ("Yes, use BURST"): the compressor points at its 50 ms BURST, the limiter at the CLICK.
-        if (name === 'compConfig') assert.match(line, /a sound that starts and stops: choose the BURST\./);
+        if (name === 'compConfig') assert.match(line, /a sound that starts and stops: choose the SOUND EVENT\./);
         else {
           assert.match(line, /transient/);
           // owner 2026-11-25, click tempo: "the CLICK" (its label follows the tempo the student sets), not "CLICK 120".

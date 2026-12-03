@@ -166,7 +166,7 @@ function grMeterCaption(
   // 2026-12-03): the GR readout and the GR meter say the same number.
   if (kind === 'comp' && modelShown) {
     const hear = fxReady ? ' Tap ▶ to measure the real one.' : Platform.OS === 'web' ? ' In the phone app, with sound on, ▶ measures the real one.' : '';
-    return `Nothing is measured while the sound is stopped, so the GR readout and the GR meter show MODEL: the reduction your settings are designed to give (on BURST, its deepest point).${hear}`;
+    return `Nothing is measured while the sound is stopped, so the GR readout and the GR meter show MODEL: the reduction your settings are designed to give (on SOUND EVENT, its deepest point).${hear}`;
   }
   const drawn = kind === 'comp' ? ' On CLICK, the GR PEAK in the drawing is worked out from your settings, so it shows even while stopped.' : '';
   const measure = fxReady

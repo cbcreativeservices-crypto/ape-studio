@@ -1948,7 +1948,7 @@ function ReverbFlow({
     p.lineTo(x1, gapY + 3);
     return p;
   }, [preG, sk, outX0, msPerPx, gapY]);
-  const note = sk === 0 ? 'CLICK · dB VIEW' : sk === 1 ? 'TONE BURSTS · dB VIEW' : 'STEADY NOISE · TRY CLICK';
+  const note = sk === 0 ? 'CLICK · dB VIEW' : sk === 1 ? 'SOUND EVENTS · dB VIEW' : 'STEADY NOISE · TRY CLICK';
 
   return (
     <FlowScene
@@ -3153,7 +3153,7 @@ function CompFlow({
   // What the IN half is (RN text, ≥ 9 pt). A steady source holds the GR
   // still, so SPEED cannot show on it: TRY CLICK, as Delay and Reverb do.
   const note =
-    sigKind === 1 ? 'TONE · TRY BURST' : sigKind === 2 ? 'NOISE · TRY BURST' : burst ? '50 ms BURST, SLOW MOTION' : `5 ms CLICK · ${Math.round(60000 / periodMs)} BPM`;
+    sigKind === 1 ? 'TONE · TRY SOUND EVENT' : sigKind === 2 ? 'NOISE · TRY SOUND EVENT' : burst ? '50 ms SOUND EVENT, SLOW MOTION' : `5 ms CLICK · ${Math.round(60000 / periodMs)} BPM`;
 
   // The gutter under IN carries the GR graph's words (glass units).
   const gut = gx0 - 6;

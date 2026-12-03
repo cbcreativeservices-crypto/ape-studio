@@ -136,7 +136,7 @@ export const REVERB_WALK: Walk | undefined = {
     controlCard('predly', 'key:predly', 'PRE-DLY', 'Tap PRE-DLY. A row of settings opens. Pick 0 ms, 20 ms or 60 ms (milliseconds). PRE-DLY sets the wait before the wash starts. Watch the GAP bracket over OUT get longer or shorter.', ['bezel:predly', 'glass:gap'], ['key:predly'], [CLICK_ON_GLASS]),
     controlCard('damp', 'key:damp', 'DAMP', 'Tap DAMP (DAMPING). A row of settings opens. Pick DARK 2k, NATURAL 5.5k or BRIGHT 12k (k = 1,000 hertz). DARK makes the high sounds in the wash fade fastest. Watch the wash on OUT drop sooner.', ['glass:out'], ['key:damp'], [CLICK_ON_GLASS]),
     controlCard('mix', 'key:mix', 'MIX', 'Tap MIX. A row of settings opens. Pick 35%, 70% or 100% WET. MIX sets how loud the wash is compared with the gray click. Watch the OUT side.', ['bezel:mix', 'glass:out'], ['key:mix'], [CLICK_ON_GLASS]),
-    controlCard('src', 'key:src', 'SOURCE', 'Tap SOURCE. A row of settings opens. Pick CLICK 60, BURST 1 kHz (1,000 hertz) or PINK NOISE. Watch the sound come in at IN. With CLICK, the slider sets how fast it clicks.', ['glass:in'], ['key:src'], []),
+    controlCard('src', 'key:src', 'SOURCE', 'Tap SOURCE. A row of settings opens. Pick CLICK 60, SOUND EVENT 1 kHz (1,000 hertz) or PINK NOISE. Watch the sound come in at IN. With CLICK, the slider sets how fast it clicks.', ['glass:in'], ['key:src'], []),
     controlCard('play', 'play', 'PLAY', 'Tap the play button at the top to hear the source through the reverb. Then tap it again to stop it. The display moves either way, with the sound on or off.', ['glass:in', 'glass:out'], ['play'], []),
   ]),
   steps: stepsWith('reverb', [

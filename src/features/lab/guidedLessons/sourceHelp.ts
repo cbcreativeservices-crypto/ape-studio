@@ -23,7 +23,7 @@ export const SOURCE_LESSON: LessonContent = {
     { key: "blue", name: "Blue noise", range: "+3 dB per octave", definition: "A bright noise that rises 3 dB per octave, the opposite tilt to pink. Most of what you hear is upper-mid and high hiss." },
     { key: "violet", name: "Violet noise", range: "+6 dB per octave", definition: "The brightest noise, rising 6 dB per octave: almost all high-frequency hiss, with very little low end." },
     { key: "click", name: "CLICK", definition: "A short, sharp sound that repeats at a steady rate. With silence between clicks you can see and hear each echo or decay on its own; at a fast tempo a long tail runs into the next click. In the Delay, Reverb, Compression, Gate and Limiter labs, close the SOURCE tray with ✕ and drag the fader to set its tempo; the picture slows or speeds up with it.", practical: "Use it for delay and reverb. The gap between repeats is the delay time, and the way the sound fades after each click is the decay." },
-    { key: "burst", name: "BURST", definition: "A short tone that switches on and off. You hear how an effect reacts when a sound starts and when it stops.", practical: "The start shows how fast a processor grabs a sound; the stop shows how it lets go. With reverb, the stop leaves the tail on its own, so you hear it fade." },
+    { key: "burst", name: "SOUND EVENT", definition: "A short tone that switches on and off. You hear how an effect reacts when a sound starts and when it stops.", practical: "The start shows how fast a processor grabs a sound; the stop shows how it lets go. With reverb, the stop leaves the tail on its own, so you hear it fade." },
     { key: "sweep", name: "Sweep", definition: "A tone that glides from low to high frequencies, so one pass visits each frequency in turn and you hear the effect change with pitch.", practical: "Use it on EQ and filters: the tone gets louder or quieter as it crosses a boost or a cut. Through a comb filter it rises and falls many times." },
     { key: "additive", name: "Harmonic tone", definition: "A tone built from a fundamental plus many harmonics, richer than a sine. You hear the effect act on many frequencies at once, as it would on a real instrument.", practical: "Compare it with SINE through the same effect. If the two change differently, the effect treats some frequencies differently from others, which one sine can’t show." },
   ],
@@ -35,16 +35,16 @@ export const SOURCE_LESSON: LessonContent = {
     "“The source level tells you how loud it is in the room.” Every source plays at −20 dBFS, a digital level, not a measured sound level. Loudness depends on your phone and its volume.",
   ],
   proTips: [
-    "Match the source to the concept: SINE for pitch and harmonics, noise for frequency response, CLICK for time, BURST for how a sound starts and stops.",
+    "Match the source to the concept: SINE for pitch and harmonics, noise for frequency response, CLICK for time, SOUND EVENT for how a sound starts and stops.",
     "Keep ▶ playing and switch SOURCE. The effect settings stay where they are, so every difference you hear comes from the signal you chose.",
     "Pink noise is the quickest way to hear a filter-type effect: a boost, a cut, a notch or a moving sweep changes the color of the hiss in one listen.",
     "Long-press a choice in the SOURCE tray to open its entry in this lesson, then listen for exactly what it describes.",
     "Keep the volume moderate, especially with noise on headphones. Bright noise like white or violet tires your ears quickly, and tired ears judge effects badly.",
   ],
-  formula: "Sine = one frequency. Noise tilt per octave: violet +6 dB, blue +3 dB, white 0 dB, pink −3 dB, brown −6 dB. Click and burst = short events in time; sweep = frequency changing over time. Each noise color is named for how its level per hertz changes every time the frequency doubles.",
+  formula: "Sine = one frequency. Noise tilt per octave: violet +6 dB, blue +3 dB, white 0 dB, pink −3 dB, brown −6 dB. Click and sound event = short events in time; sweep = frequency changing over time. Each noise color is named for how its level per hertz changes every time the frequency doubles.",
   outcomes: [
     "Why a known test signal shows an effect more clearly than music.",
-    "How a sine, noise, a click and a burst each reveal a different side of an effect: harmonics, frequency response, time and reaction.",
+    "How a sine, noise, a click and a sound event each reveal a different side of an effect: harmonics, frequency response, time and reaction.",
     "What the color of a noise means: how its level tilts from low to high.",
   ],
   steps: [

@@ -69,23 +69,23 @@ export const COMPRESSION_SCREEN_GUIDES: Record<CompressionScreenId, ScreenGuide>
   explore: {
     intro: {
       learning: 'How a compressor turns down only the level above the threshold, by the ratio, and how attack and release set how fast it grabs and lets go.',
-      start: 'Drag THRESH down: each burst comes out lower in volume, shown smaller on OUT, and the GR (gain reduction) graph dips deeper. Then tap ▶ to hear BURST 1 kHz go through the compressor.',
+      start: 'Drag THRESH down: each sound event comes out lower in volume, shown smaller on OUT, and the GR (gain reduction) graph dips deeper. Then tap ▶ to hear SOUND EVENT 1 kHz go through the compressor.',
     },
     seeing: [
-      'Each burst goes IN, through COMP, and comes OUT lower in volume, shown smaller; the GR graph under OUT dips to show how much. The dashed line is THRESH.',
+      'Each sound event goes IN, through COMP, and comes OUT lower in volume, shown smaller; the GR graph dips to show how much. The dashed line is THRESH.',
       'THRESH and RATIO show your settings. GR is gain reduction, the dB being turned down now (MODEL if stopped); the GR meter at the right shows the same.',
-      'The drawing is a model of the real 50 ms BURST, in slow motion. THRESH is one line across IN and OUT.',
+      'The drawing labeled 50 ms SOUND EVENT is a model in slow motion. THRESH is one line across IN and OUT.',
     ],
     control: [
       'Tap ▶ in the header or the display to play the SOURCE through the compressor; ■ stops it. Drag the THRESH slider from −50 to −10 dB.',
       'RATIO: drag from 1:1 to 20:1. SPEED: ATTACK, how fast it grabs (0.5 ms FAST to 100 ms); RELEASE, how fast it lets go.',
-      'The GR graph under OUT moves with the burst: THRESH and RATIO change how deep it dips, that is how much is turned down. GR PEAK shows the deepest point.',
-      'Drag MAKEUP from 0 to +12 dB. Tap SOURCE for BURST 1 kHz, CLICK 120, SINE 440 Hz or PINK NOISE.',
+      'The GR graph moves with the sound event: THRESH and RATIO change how deep it dips (how much is turned down). GR PEAK shows the deepest point.',
+      'Drag MAKEUP from 0 to +12 dB. Tap SOURCE for SOUND EVENT 1 kHz, CLICK 120, SINE 440 Hz or PINK NOISE.',
       'Long-press any key or readout for its lesson entry. Below, LAB NOTES holds the GAIN REDUCTION meter, the DESIGNED RESPONSE curve, THE AUDIO PATH, two CHECK YOURSELF questions and the GUIDED LESSON.',
     ],
     changes: [
       'Only level over the threshold is turned down: at 4:1, every 4 dB over comes out as 1 dB over (12 dB over comes out as 3).',
-      'ATTACK is how fast it grabs, RELEASE how fast it lets go. At the start (BURST 1 kHz, ATTACK 5 ms, RELEASE 30 ms) GR PEAK reads 12.7 dB, back to 0 dB within 100 ms.',
+      'ATTACK is how fast it grabs, RELEASE how fast it lets go. At the start (ATTACK 5 ms, RELEASE 30 ms) GR PEAK reads 12.7 dB, back to 0 dB within 100 ms.',
       'MAKEUP raises the output; GR stays the same.',
       'Every SOURCE peaks near −20 dBFS, so a THRESH at −20 dB or higher does nothing.',
     ],
@@ -97,7 +97,7 @@ export const COMPRESSION_SCREEN_GUIDES: Record<CompressionScreenId, ScreenGuide>
     tryThis: [
       'Set SOURCE to SINE 440 Hz, tap ▶ and put THRESH at −30 dB: GR holds at about 6 dB. Drag THRESH up to −20 dB: GR falls to 0.0, because the tone no longer crosses the threshold.',
       'Back at −30 dB, drag RATIO: 2:1 about 4 dB, 4:1 about 6, 8:1 about 7, 20:1 about 8 — never past the 10 dB the tone peaks over the threshold.',
-      'On BURST 1 kHz at THRESH −40 dB, step ATTACK: GR PEAK reads 14.6 dB at 0.5 ms FAST, 12.7 at 5 ms, 8.1 at 25 ms PUNCH, 1.5 at 100 ms. The slower it is, the more of each burst gets through.',
+      'On SOUND EVENT 1 kHz at THRESH −40 dB, step ATTACK: GR PEAK reads 14.6 dB at 0.5 ms FAST, 12.7 at 5 ms, 8.1 at 25 ms PUNCH, 1.5 at 100 ms. The slower it is, the more of each sound event gets through.',
     ],
   },
 
@@ -128,7 +128,7 @@ export const COMPRESSION_SCREEN_GUIDES: Record<CompressionScreenId, ScreenGuide>
     ],
     tryThis: [
       'Work the formula: 12 dB over at 4:1 → 12 × (1 − 1/4) = 9 dB of gain reduction, so the output sits 3 dB over the threshold. CHECK asks the same kind of sum.',
-      'Open COMMON MISTAKES and read the line on attack, then on EXPLORE play BURST 1 kHz at THRESH −40 dB: ATTACK 0.5 ms FAST turns the whole burst down; 25 ms PUNCH lets its start through.',
+      'Open COMMON MISTAKES and read the line on attack, then on EXPLORE play SOUND EVENT 1 kHz at THRESH −40 dB: ATTACK 0.5 ms FAST turns the whole sound event down; 25 ms PUNCH lets its start through.',
     ],
   },
 

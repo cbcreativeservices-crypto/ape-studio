@@ -108,7 +108,7 @@ import { stepsWith } from './stepsWith';
 const NEEDS = {
   /** Steps 1–2 read the BURST and its GR PEAK (the CLICK is too short for a
    *  slow ATTACK, SINE draws one steady GR, PINK NOISE a wandering one). */
-  burst: { rule: { state: 'source', eq: 'burst' }, restore: 'To see each burst and how far it is turned down, tap SOURCE and pick BURST 1 kHz (kilohertz).', tap: ['key:src', 'chip:src'] },
+  burst: { rule: { state: 'source', eq: 'burst' }, restore: 'To see each sound event and how far it is turned down, tap SOURCE and pick SOUND EVENT 1 kHz (kilohertz).', tap: ['key:src', 'chip:src'] },
   /** Steps 3–4 quote the steady tone's GR. */
   sine: { rule: { state: 'source', eq: 'sine' }, restore: 'Tap SOURCE and pick SINE 440 Hz (hertz), the steady tone.', tap: ['key:src', 'chip:src'] },
   /** GR is measured only while the sound plays ("— dB" stopped). */
@@ -132,7 +132,7 @@ const KEEP_PLAYING = { rule: { state: 'playing' }, hint: 'First, tap the play bu
  *  each one (SINE draws one steady GR, PINK NOISE a wandering one). */
 const BURST_ON_GLASS: Requirement = {
   rule: { state: 'source', eq: 'burst' },
-  restore: 'These words are about the BURST. Tap SOURCE and pick BURST 1 kHz (kilohertz) to see each burst turned down.',
+  restore: 'These words are about the SOUND EVENT. Tap SOURCE and pick SOUND EVENT 1 kHz (kilohertz) to see each sound event turned down.',
   tap: ['key:src', 'chip:src'],
 };
 
@@ -161,7 +161,7 @@ export const COMPRESSION_WALK: Walk | undefined = {
   tour: [
     ...tourWith({
       display: {
-        line: 'On the display, each burst goes IN, through COMP, and OUT. Over the dashed THRESH (THRESHOLD) line it is turned down: lower in volume, shown smaller on OUT. It is drawn in slow motion.',
+        line: 'On the display, each sound event goes IN, through COMP, and OUT. Over the dashed THRESH (THRESHOLD) line it is turned down: lower in volume, shown smaller on OUT. It is drawn in slow motion.',
         introduces: ['display'],
         requires: [BURST_ON_GLASS],
       },
@@ -198,7 +198,7 @@ export const COMPRESSION_WALK: Walk | undefined = {
       tapTargets: ['lane:thresh'],
       requires: [BURST_ON_GLASS],
       // Rule 57 (owner 2026-12-03): RATIO shows nothing with THRESH high.
-      nextRequires: [{ rule: { param: 'thresh', max: -40 }, restore: 'Before NEXT, drag THRESH back down to −40 dB or lower, so the burst goes over it and RATIO has something to turn down.', tap: ['lane:thresh'] }],
+      nextRequires: [{ rule: { param: 'thresh', max: -40 }, restore: 'Before NEXT, drag THRESH back down to −40 dB or lower, so the sound event goes over it and RATIO has something to turn down.', tap: ['lane:thresh'] }],
     },
     // RATIO and MAKEUP are sliders (owner 2026-12-02): like THRESH, the card
     // puts its slider on the lane (rule 42) and lights the parts it moves.
@@ -226,7 +226,7 @@ export const COMPRESSION_WALK: Walk | undefined = {
       id: 'makeup',
       anchor: ['lane:makeup', 'key:makeup', 'comp.out', 'comp.gr'],
       title: 'MAKEUP',
-      line: 'MAKEUP turns the sound up after the compressor. At 0 dB (decibels) it adds nothing. Drag the MAKEUP slider to +12 dB. The burst comes out louder, shown bigger, but the GR graph stays the same.',
+      line: 'MAKEUP turns the sound up after the compressor. At 0 dB (decibels) it adds nothing. Drag the MAKEUP slider to +12 dB. The sound event comes out louder, shown bigger, but the GR graph stays the same.',
       introduces: ['lane:makeup', 'key:makeup'],
       tapTargets: ['lane:makeup'],
       requires: [],
@@ -235,7 +235,7 @@ export const COMPRESSION_WALK: Walk | undefined = {
       'src',
       'key:src',
       'SOURCE',
-      'Tap SOURCE. A row of settings opens. Pick BURST 1 kHz (kilohertz), CLICK 120, SINE 440 Hz (hertz) or PINK NOISE. At IN, each peaks near −20 dBFS (decibels relative to full scale).',
+      'Tap SOURCE. A row of settings opens. Pick SOUND EVENT 1 kHz (kilohertz), CLICK 120, SINE 440 Hz (hertz) or PINK NOISE. At IN, each peaks near −20 dBFS (decibels relative to full scale).',
       ['comp.in', 'comp.gr'],
       ['key:src'],
       [],
@@ -262,7 +262,7 @@ export const COMPRESSION_WALK: Walk | undefined = {
     // the web it still shows.
     {
       id: 'compression.play',
-      doneLine: 'You picked BURST 1 kHz and pressed play.',
+      doneLine: 'You picked SOUND EVENT 1 kHz and pressed play.',
       done: { all: [{ state: 'source', eq: 'burst' }, { param: 'thresh', eq: -40 }, { param: 'attack', eq: 5 }, { state: 'playing' }] },
       keep: [
         { rule: { param: 'thresh', eq: -40 }, hint: 'First, drag the THRESH slider to −40 dB.' },

@@ -137,7 +137,7 @@ describe('3. each guide quotes its screen’s real names', () => {
       // Phase 3, lab fix round (owner 2026-11-14, decision 3: a plain one-line model note instead of all-caps badges).
       'IN ▸', '▸ OUT', 'REVERB', 'is a model',
       // bezel readouts, dock keys, tray heads + choices (literal in the source)
-      'RT60', 'PRE', 'MIX', 'PRE-DLY', 'DAMP', 'SOURCE', 'PRE-DELAY', 'HF DAMPING', 'DARK 2k', 'NATURAL 5.5k', 'BRIGHT 12k', '35%', '70%', '100% WET', 'BURST 1 kHz', 'PINK NOISE',
+      'RT60', 'PRE', 'MIX', 'PRE-DLY', 'DAMP', 'SOURCE', 'PRE-DELAY', 'HF DAMPING', 'DARK 2k', 'NATURAL 5.5k', 'BRIGHT 12k', '35%', '70%', '100% WET', 'SOUND EVENT 1 kHz', 'PINK NOISE',
       // the rack, the header and LAB NOTES
       '▶', '■', 'ⓘ', 'HIDE DISPLAY', 'FULL SCREEN', 'LAB NOTES', 'DESIGNED RESPONSE', 'THE AUDIO PATH', 'CHECK YOURSELF', 'GUIDED LESSON',
     ],
@@ -161,7 +161,7 @@ describe('3. each guide quotes its screen’s real names', () => {
   }
   it('the generated labels the guide quotes: CLICK 60 · PRE-DLY 0/20/60 ms · RT60 0.40 s – 6.0 s', () => {
     assert.match(CONFIGS, /const srcClick = \(bpm: number\) => \(\{ label: `CLICK \$\{bpm\}`/);
-    assert.match(REVERB, /sources: \[srcClick\(60\), \{ label: 'BURST 1 kHz', short: 'BURST', gen: \{ mode: GEN_MODES\.burst, frequency: 1000 \} \}, SRC_PINK\]/);
+    assert.match(REVERB, /sources: \[srcClick\(60\), \{ label: 'SOUND EVENT 1 kHz', short: 'EVENT', gen: \{ mode: GEN_MODES\.burst, frequency: 1000 \} \}, SRC_PINK\]/);
     assert.match(REVERB, /choices: \[0, 20, 60\]\.map\(\(ms\) => \(\{ label: `\$\{ms\} ms`, value: ms \}\)\)/);
     assert.match(REVERB, /fader: \{ min: 0\.4, max: 6, log: true, snap: snap2sig, format: \(v\) => `\$\{fmt2sig\(v\)\} s` \}/);
     assert.equal(`${fmt2sig(0.4)} s`, '0.40 s');
@@ -173,7 +173,7 @@ describe('3. each guide quotes its screen’s real names', () => {
     assert.match(ex, /DAMP \(HF DAMPING, high-frequency damping: DARK 2k, NATURAL 5\.5k, BRIGHT 12k\)/);
     assert.match(ex, /MIX \(35%, 70%, 100% WET\)/);
     // owner 2026-11-25, click tempo: the CLICK's tempo can move, so the guide names its opening 60 BPM.
-    assert.match(ex, /SOURCE picks CLICK \(opens at 60 BPM, one click a second\), BURST 1 kHz or PINK NOISE/);
+    assert.match(ex, /SOURCE picks CLICK \(60 BPM: one click a second\), SOUND EVENT 1 kHz or PINK NOISE/);
     assert.match(REVERB, /sources: \[srcClick\(60\),/); // CLICK 60 = 60 per minute: once a second
     // owner 2026-11-15: "build waves 1 thru 3" (D62 adoption plan, item RV-01): the words lead, from the shared PLAIN_TERMS.rt60.
     assert.match(CONFIGS, /const REVERB_RT60_WORDS = PLAIN_TERMS\.rt60\.short\.toUpperCase\(\);/);

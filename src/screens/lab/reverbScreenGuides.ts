@@ -74,7 +74,7 @@ export const REVERB_SCREEN_GUIDES: Record<ReverbScreenId, ScreenGuide> = {
     control: [
       'Tap ▶ in the header, or tap the glass, to play the source through the reverb; ■ stops it. Every control works while it plays.',
       'Drag the RT60 fader, 0.40 s to 6.0 s. Tap a key for its choices: PRE-DLY (PRE-DELAY: 0, 20, 60 ms), DAMP (HF DAMPING, high-frequency damping: DARK 2k, NATURAL 5.5k, BRIGHT 12k), MIX (35%, 70%, 100% WET).',
-      'SOURCE picks CLICK (opens at 60 BPM, one click a second), BURST 1 kHz or PINK NOISE. Long-press a key or readout for its lesson; the ⓘ after the readouts explains the display.',
+      'SOURCE picks CLICK (60 BPM: one click a second), SOUND EVENT 1 kHz or PINK NOISE. Long-press a key or readout for its lesson; the ⓘ after the readouts explains the display.',
       '▴ HIDE DISPLAY and ⤢ FULL SCREEN sit under the glass. See LAB NOTES for DESIGNED RESPONSE (the decay line and its RT60 marker), THE AUDIO PATH, two CHECK YOURSELF questions and ⓘ GUIDED LESSON.',
     ],
     changes: [
