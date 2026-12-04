@@ -61,8 +61,8 @@ export const GATE_SCREEN_GUIDES: Record<GateScreenId, ScreenGuide> = {
       'GR is gain reduction (MODEL if stopped). The SOUND EVENT is a model: a note, then a quiet part like hum.',
     ],
     control: [
-      'Tap ▶ in the header or the display to play the SOURCE through the gate; ■ stops it. Drag the THRESH slider from −50 to −20 dB.',
-      'RANGE: −20 dB GENTLE, −40 dB or −70 dB SILENCE. HOLD: 0, 100 or 300 ms. RLS (release): 20 ms CHATTER, 100 ms or 500 ms.',
+      'Tap ▶ in the header or the display to play the SOURCE through the gate; ■ stops it. The THRESH slider goes from −50 to −20 dB.',
+      'RANGE: −20 dB GENTLE, −40 dB or −70 dB SILENCE. HOLD: 0, 100 or 300 ms. RLS (release): 20 ms FAST, 100 ms or 500 ms.',
       'SOURCE: SOUND EVENT 1 kHz, CLICK 90 or PINK NOISE. GR PEAK, on the GR graph, shows the most a sound event is turned down.',
       'Long-press any key or readout for its lesson entry. Below, LAB NOTES holds the GATE ATTENUATION meter, the DESIGNED RESPONSE curve, THE AUDIO PATH, two CHECK YOURSELF questions and the GUIDED LESSON.',
     ],
@@ -74,7 +74,7 @@ export const GATE_SCREEN_GUIDES: Record<GateScreenId, ScreenGuide> = {
     teaches: [
       'A gate works on the other side of the threshold from a compressor: quiet sound is turned down; loud sound is let through.',
       'Range sets how far the gate closes; hold and release set when and how fast. A fast release with no hold, on a level that moves around the threshold, causes chatter.',
-      'In real work, a gate turns down what lies between the notes or hits: bleed, hum or spill.',
+      'In real work, a gate turns down what lies between the notes or hits: bleed, hum or room noise.',
     ],
     tryThis: [
       'On SOUND EVENT 1 kHz with THRESH −35 dB, HOLD 0 ms and RLS 100 ms, try RANGE at −20, −40 and −70 dB: GR PEAK reads 20.0, 40.0, then 70.0 dB. The quiet part on OUT gets smaller each time.',
@@ -87,7 +87,7 @@ export const GATE_SCREEN_GUIDES: Record<GateScreenId, ScreenGuide> = {
   learn: {
     intro: {
       learning: 'The language of gating (threshold, range, hold, release, hysteresis, key filter, chatter) and why a partial range often sounds more natural than full silence.',
-      start: 'Open CONTROLS and read the RLS entry. Then switch to EXPLORE, pick SOUND EVENT 1 kHz, and compare RLS 20 ms CHATTER with 500 ms on the GR graph.',
+      start: 'Open CONTROLS and read the RLS entry. Then switch to EXPLORE, pick SOUND EVENT 1 kHz, and compare RLS 20 ms FAST with 500 ms on the GR graph.',
     },
     seeing: [
       'This is the Gate guided lesson as one page to read. Nothing on it moves, but ▶ in the header still plays the sound.',
@@ -96,11 +96,11 @@ export const GATE_SCREEN_GUIDES: Record<GateScreenId, ScreenGuide> = {
     ],
     control: [
       'Scroll to read. Use the tabs under the title to switch between LEARN, EXPLORE (the live gate) and CHECK (four questions).',
-      'On EXPLORE, long-press any key or readout to open just its entry as a sheet. ⓘ GUIDED LESSON at the end of LAB NOTES opens this whole lesson.',
+      'On EXPLORE, long-press any key or readout to open just its entry. ⓘ GUIDED LESSON at the end of LAB NOTES opens this whole lesson.',
     ],
     changes: [
       'Read this page beside EXPLORE: THRESH, HOLD, RLS and RANGE each match a slider or key you can try there.',
-      'FORMULA / CONCEPT: below the threshold, gain falls toward the RANGE floor; above it, the gate is open at 0 dB.',
+      'FORMULA / CONCEPT: below the threshold, the gate turns the sound down toward the RANGE amount; above it, the gate is open at 0 dB.',
       'Two COMMON MISTAKES are a pair: a threshold set too high cuts off the fading ends of notes; set too low, it lets bleed through. A third explains chatter.',
     ],
     teaches: [
@@ -109,7 +109,7 @@ export const GATE_SCREEN_GUIDES: Record<GateScreenId, ScreenGuide> = {
       'How hold stops chatter when the level moves around the threshold, and how a slower release softens the chatter that is left.',
     ],
     tryThis: [
-      'Read the COMMON MISTAKES line on release. Then on EXPLORE pick PINK NOISE, THRESH −21 dB and RLS 20 ms CHATTER: the GR graph jumps up and down at HOLD 0 ms and stays at 0 dB at HOLD 300 ms.',
+      'Read the COMMON MISTAKES line on release. Then on EXPLORE set PINK NOISE, THRESH −21 dB and RLS 20 ms FAST: the GR graph jumps up and down at HOLD 0 ms and stays at 0 dB at HOLD 300 ms.',
       'Read the mistake on full silence. Then on EXPLORE (SOUND EVENT 1 kHz, THRESH −35 dB, HOLD 0 ms, RLS 100 ms) try RANGE at −70 dB SILENCE, then −20 dB GENTLE: GR PEAK reads 70.0 dB, then 20.0 dB.',
     ],
   },

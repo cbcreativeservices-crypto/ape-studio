@@ -42,7 +42,7 @@ export const GLOSSARY_HIDDEN_LAB_MISTAKES: Readonly<Partial<Record<LabId, readon
     '“A compressor turns everything down.” Watch GR when the sound never reaches THRESH: it reads 0.0, because the line was never crossed.',
   ],
   gate: [
-    '“Full silence between hits is cleanest.” Gating all the way down is easy to hear and strips out the room and the sustain. A partial RANGE, like −20 dB GENTLE, often sounds more natural.',
+    '“Full silence between hits is cleanest.” Gating all the way down is easy to hear and takes away the sound of the room and the ring of each note. A partial RANGE, like −20 dB GENTLE, often sounds more natural.',
   ],
   limiter: [
     '“Every limiter stops every peak.” Without lookahead, a sharp hit can rise past the ceiling before the limiter reacts. This lab has none, so a click can slip a few dB past.',

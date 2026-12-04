@@ -568,17 +568,23 @@ describe('5. the extremes of each lab’s range', () => {
     // the stopped GR readout follows the LIVE tempo, on the same model
     assert.match(cfg, /gateClickGrPeakDb\(v\[P\.thresholdDb\], v\[P\.rangeDb\], v\[P\.holdMs\], v\[P\.releaseMs\], clickPeriodMs\(src\.gen\.clickBpm\)\)/);
     assert.match(cfg, /attackMs: 1,/);
-    const peak = (bpm: number, thr: number, range: number, hold: number, rls: number) => G.gateClickGrPeakDb(thr, range, hold, rls, 60000 / bpm);
+    // `peak`: how far the gate closes between two clicks (the bottom of the GR graph). `quieter`: GR PEAK, the
+    // stopped readout: how much quieter the click itself comes out (2026-12-04: it answers to THRESH too).
+    const peak = (bpm: number, thr: number, range: number, hold: number, rls: number) => G.gateClickDeepestDb(thr, range, hold, rls, 60000 / bpm);
+    const quieter = (bpm: number, thr: number, range: number, hold: number, rls: number) => G.gateClickGrPeakDb(thr, range, hold, rls, 60000 / bpm);
     for (let b = 45; b <= 180; b++) {
       for (const range of [-20, -40, -70]) {
         // RLS 20 ms: the gate is fully closed again before the next click, at every tempo and both short HOLDs
         for (const hold of [0, 100]) assert.ok(Math.abs(peak(b, -35, range, hold, 20) - -range) < 0.05, `${b} BPM, RANGE ${range}, HOLD ${hold}`);
         // THRESH over what the gate senses of the click (−24.6 dBFS): it never opens
         assert.ok(Math.abs(peak(b, -24, range, 0, 100) - -range) < 0.05, `${b} BPM, RANGE ${range}: never opens`);
+        assert.ok(Math.abs(quieter(b, -24, range, 0, 100) - -range) < 0.05, `${b} BPM, RANGE ${range}: never opens, the click is down by RANGE`);
         // never an impossible reading
         for (const hold of [0, 100, 300]) for (const rls of [20, 100, 500]) {
           const g = peak(b, -35, range, hold, rls);
           assert.ok(Number.isFinite(g) && g >= 0 && g <= -range + 1e-6, `${b} BPM ${range}/${hold}/${rls}: ${g}`);
+          const q = quieter(b, -35, range, hold, rls);
+          assert.ok(Number.isFinite(q) && q >= 0 && q <= g + 1e-6, `${b} BPM ${range}/${hold}/${rls}: the click is never turned down more than the gate closes (${q} / ${g})`);
         }
       }
     }
@@ -590,6 +596,12 @@ describe('5. the extremes of each lab’s range', () => {
     assert.ok(Math.abs(slow[0] - 61.4) < 0.2 && Math.abs(slow[slow.length - 1] - 6.1) < 0.2);
     // at the opening settings (−35, −40, HOLD 0, RLS 100) the gate closes to within 1.5 dB at every tempo
     for (let b = 45; b <= 180; b++) assert.ok(peak(b, -35, -40, 0, 100) > 38.5, `${b} BPM`);
+    // GR PEAK at those settings: the click comes out about 9.5 dB quieter (the gate is still opening as it passes)
+    for (let b = 45; b <= 180; b++) assert.ok(Math.abs(quieter(b, -35, -40, 0, 100) - 9.4) < 0.3, `${b} BPM: ${quieter(b, -35, -40, 0, 100)}`);
+    // and a gate that has not closed again lets the next click through louder: it falls as the tempo rises
+    const q = [45, 60, 90, 120, 150, 180].map((b) => quieter(b, -35, -70, 300, 500));
+    for (let i = 1; i < q.length; i++) assert.ok(q[i] < q[i - 1]);
+    assert.ok(Math.abs(q[0] - 13.0) < 0.2 && Math.abs(q[q.length - 1] - 2.0) < 0.2);
   });
 });
 

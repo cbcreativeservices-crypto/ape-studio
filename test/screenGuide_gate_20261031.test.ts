@@ -116,12 +116,12 @@ describe('3. each guide quotes its screen’s real names', () => {
   const NAMES: Record<string, string[]> = {
     explore: [
       'IN', 'OUT', 'GATE', 'GR', 'GR PEAK', 'MODEL', 'THRESH', 'RANGE',
-      '−20 dB GENTLE', '−40 dB', '−70 dB SILENCE', 'HOLD', 'RLS', '20 ms CHATTER', '100 ms', '500 ms', 'SOURCE', 'SOUND EVENT 1 kHz', 'CLICK 90', 'PINK NOISE',
+      '−20 dB GENTLE', '−40 dB', '−70 dB SILENCE', 'HOLD', 'RLS', '20 ms FAST', '100 ms', '500 ms', 'SOURCE', 'SOUND EVENT 1 kHz', 'CLICK 90', 'PINK NOISE',
       'LAB NOTES', 'GATE ATTENUATION', 'DESIGNED RESPONSE', 'GUIDED LESSON', 'THE AUDIO PATH',
       // Phase 3, lab fix round (owner 2026-11-14, decision 3: a plain one-line model note instead of all-caps badges).
       'is a model',
     ],
-    learn: ['LEARN', 'EXPLORE', 'CHECK', 'CONTROLS', 'COMMON MISTAKES', 'PRO TIPS', 'FORMULA / CONCEPT', 'GUIDED LESSON', 'LAB NOTES', 'THRESH', 'Attack', 'HOLD', 'RLS', 'RANGE', 'Hysteresis', 'Lookahead', 'SOUND EVENT 1 kHz', 'PINK NOISE', '20 ms CHATTER', '−70 dB SILENCE', '−20 dB GENTLE'],
+    learn: ['LEARN', 'EXPLORE', 'CHECK', 'CONTROLS', 'COMMON MISTAKES', 'PRO TIPS', 'FORMULA / CONCEPT', 'GUIDED LESSON', 'LAB NOTES', 'THRESH', 'Attack', 'HOLD', 'RLS', 'RANGE', 'Hysteresis', 'Lookahead', 'SOUND EVENT 1 kHz', 'PINK NOISE', '20 ms FAST', '−70 dB SILENCE', '−20 dB GENTLE'],
     // '−20 dB GENTLE' left the CHECK guide (decision 6, 2026-11-08): it was the range-partial answer's setting
     check: ['CHECK YOUR UNDERSTANDING', 'CORRECT', 'NOT QUITE — TRY ANOTHER', '✓', 'LEARN', 'EXPLORE', 'SOUND EVENT 1 kHz', 'GR PEAK', 'RANGE', 'HOLD', 'THRESH', 'CONTROLS'],
   };
@@ -144,7 +144,7 @@ describe('3. each guide quotes its screen’s real names', () => {
   });
   it('the dock and bezel are exactly what the guide lists', () => {
     assert.match(GATE, /fader: \{ min: -50, max: -20,/);
-    assert.match(GUIDES.explore.control.join(' '), /THRESH slider from −50 to −20 dB/);
+    assert.match(GUIDES.explore.control.join(' '), /THRESH slider goes from −50 to −20 dB/);
     // 0 / 100 / 300 ms since 2026-12-04 (0 / 10 / 100 before: 10 ms cannot be seen on a 1.3 s sound event)
     assert.match(GATE, /choices: \[0, 100, 300\]\.map\(\(ms\) => \(\{ label: `\$\{ms\} ms`, value: ms \}\)\)/);
     assert.match(GUIDES.explore.control.join(' '), /HOLD: 0, 100 or 300 ms/);
@@ -297,7 +297,7 @@ describe('4. the TRY THIS numbers follow from the lab and its model', () => {
     // the opening state
     assert.match(GUIDES.explore.changes.join(' '), /At the starting THRESH −35 dB the note opens the gate and the quiet part does not\. At −50 dB both do; at −20 dB nothing does\./);
     for (const gd of allGuides.map(([, g]) => g)) for (const k of SECTION_KEYS) assert.doesNotMatch(gd[k].join(' '), /never registers/);
-    assert.equal(GUIDES.learn.tryThis[0], 'Read the COMMON MISTAKES line on release. Then on EXPLORE pick PINK NOISE, THRESH −21 dB and RLS 20 ms CHATTER: the GR graph jumps up and down at HOLD 0 ms and stays at 0 dB at HOLD 300 ms.');
+    assert.equal(GUIDES.learn.tryThis[0], 'Read the COMMON MISTAKES line on release. Then on EXPLORE set PINK NOISE, THRESH −21 dB and RLS 20 ms FAST: the GR graph jumps up and down at HOLD 0 ms and stays at 0 dB at HOLD 300 ms.');
     assert.equal(GUIDES.learn.tryThis[1], 'Read the mistake on full silence. Then on EXPLORE (SOUND EVENT 1 kHz, THRESH −35 dB, HOLD 0 ms, RLS 100 ms) try RANGE at −70 dB SILENCE, then −20 dB GENTLE: GR PEAK reads 70.0 dB, then 20.0 dB.');
     // CHECK (decision 6, 2026-11-08): HOLD is the hold-meaning answer itself, so the line points to where it is taught
     // owner 2026-11-21: 'Build all 40' (collapsed-sections proposal): the LEARN block starts closed, so the guide says open it.

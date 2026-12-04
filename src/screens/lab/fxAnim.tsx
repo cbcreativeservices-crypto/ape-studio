@@ -188,7 +188,7 @@ export type FxAnimModel =
       releaseMs: number;
       /** GATE only: how long the gate stays open after the signal drops below
        *  the threshold, before it starts closing. Anti-chatter — and the gate
-       *  lab teaches it ("20 ms CHATTER"), so the hero has to show it. 0
+       *  lab teaches it (its chatter step), so the hero has to show it. 0
        *  elsewhere. */
       holdMs: number;
       /** What the lab's selected SOURCE puts into the processor (2026-10-16

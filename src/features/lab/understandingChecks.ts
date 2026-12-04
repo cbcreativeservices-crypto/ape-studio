@@ -101,7 +101,7 @@ const GATE: readonly Q[] = [
       'Compresses it by a set ratio, such as 4:1',
     ],
     correct: 'Turns it down toward the RANGE (floor) setting',
-    explanation: 'A gate works on the other side of the threshold from a compressor: loud sound above the threshold passes untouched, quiet sound below it (bleed, hum, spill) is turned down toward the floor.',
+    explanation: 'A gate works on the other side of the threshold from a compressor: loud sound above the threshold passes untouched, and quiet sound below it (bleed, hum, room noise) is turned down toward the floor.',
     // Lab fix round 2026-11-14, phase 2 (S2): why each wrong option is not right — never the answer.
     why: {
       'Lets it through unchanged, exactly as it came in': 'That is what a gate does to sound ABOVE its threshold. Watch the quiet part after the note on OUT.',
@@ -119,7 +119,7 @@ const GATE: readonly Q[] = [
       'The gate stops opening at all, even on the loud hits',
     ],
     correct: 'The signal drops by 20 dB but stays faintly audible',
-    explanation: 'Range sets how far the gate turns down when closed. A partial floor lets leakage duck instead of vanishing, which often sounds more natural than full silence.',
+    explanation: 'Range sets how far the gate turns down when closed. A partial floor turns leakage down instead of removing it, which often sounds more natural than full silence.',
     // Lab fix round 2026-11-14, phase 2 (S2): why each wrong option is not right — never the answer.
     why: {
       'The signal is cut to complete silence until the next hit': 'That is RANGE at −70 dB SILENCE. Read the line under −20 dB GENTLE in the RANGE key.',
@@ -129,7 +129,7 @@ const GATE: readonly Q[] = [
   },
   {
     id: 'chatter',
-    prompt: 'A decaying note hovers right at the threshold and the gate flickers open and shut (chatter). What is a sensible first fix?',
+    prompt: 'A fading note hovers right at the threshold and the gate flickers open and shut (chatter). What is a sensible first fix?',
     options: [
       'Add some HOLD or lengthen the RELEASE',
       'Shorten the RELEASE as far as it goes',
@@ -139,10 +139,10 @@ const GATE: readonly Q[] = [
     correct: 'Add some HOLD or lengthen the RELEASE',
     // Lab fix round 2026-11-14 (F7 via the coordinator): the old text stated Q4's answer word for word
     // ("HOLD keeps the gate open for a minimum time"); this keeps the idea without naming it.
-    explanation: 'Chatter is the signal wobbling around the threshold. The fix is to stop the gate closing the instant the level dips: more time before it may close, or a gentler close, rides out the wobble instead of slamming shut on every one.',
+    explanation: 'Chatter is the level wobbling around the threshold. The fix is to stop the gate from closing the instant the level dips. More time before it may close, or a slower close, carries the gate through each wobble.',
     // Lab fix round 2026-11-14 (S2): why each wrong option is not right — never the answer.
     why: {
-      'Shorten the RELEASE as far as it goes': 'Look at the RELEASE key: its shortest setting is labeled 20 ms CHATTER. A faster release slams shut on every wobble.',
+      'Shorten the RELEASE as far as it goes': 'A faster release closes the gate on every wobble, so the flicker gets worse. Try RLS 20 ms FAST on PINK NOISE with THRESH at −21 dB.',
       'Set the RANGE to full silence': 'A deeper floor makes each flicker MORE obvious. Read the line under −70 dB SILENCE in the RANGE key.',
       'Remove the HOLD entirely': 'Taking HOLD away removes a control that steadies the gate, so the flicker gets worse, not better.',
     },

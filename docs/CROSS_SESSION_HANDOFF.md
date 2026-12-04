@@ -728,6 +728,17 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-12-04 12:31 · ccode · d03cd84a
+changed: Gate guide: a SOUND EVENT (a note, then a quiet part) as the test sound, a GR graph in time with it, and the step-by-step guide rewritten to the Compression standard
+affects other side: nothing (JS, learner text and tests; no server, no native code). The Gate's HOLD keys are now 0 / 100 / 300 ms (were 0 / 10 / 100) and it opens at 0 ms. On a phone the measured GR can read differently from the drawing at RLS 500 ms (the engine's level sensor; must-do E5).
+needs: nothing.
+
+
+### 2026-12-04 10:21 · ccode · 5eba8e58
+changed: Guides (every lab): only step 1's lead line says "First"; every later step's cue is "Next" (owner 2026-12-04); rulebook 65c reworded and rules 66-70 added (lessons from the whole Compression guide)
+affects other side: nothing (JS, one rulebook file and tests). The builder guide in Downloads has a START HERE table for the next lab's guide.
+needs: nothing.
+
 ### 2026-12-04 09:40 · ccode · 882da3b4
 changed: Compression guide: the owner's seven review points (FULL GR line and card removed, CLICK travels, one "First", a NOTICE is never cut, every named control lit, steps 4-6 confirm without the play button, a GUIDE COMPLETE end card); rulebook 65
 affects other side: nothing (JS, learner text, one rulebook rule and tests). The guide engine changes apply to every lab's guide; the other labs' guides were not walked on screen after them.

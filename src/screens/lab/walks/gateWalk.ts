@@ -13,7 +13,7 @@
  *   dock, in order: THRESH (THRESHOLD, the teaching slider, on the lane when
  *   the page opens: −50 … −20 dB, whole dB; − / + = 1 dB; opens at −35) ·
  *   RANGE (−20 dB GENTLE / −40 dB / −70 dB SILENCE; opens at −40) · HOLD
- *   (0 / 100 / 300 ms; opens at 0) · RLS (RELEASE: 20 ms CHATTER / 100 ms /
+ *   (0 / 100 / 300 ms; opens at 0) · RLS (RELEASE: 20 ms FAST / 100 ms /
  *   500 ms; opens at 100) · SOURCE (SOUND EVENT 1 kHz / CLICK 90 / PINK NOISE;
  *   with CLICK picked the lane sets the click's tempo). Walk names thresh ·
  *   range · hold · rls · src; source 'burst' = the SOUND EVENT, 'click',
@@ -54,7 +54,7 @@
  *           it ends, so GR PEAK reads 32.5
  *   PINK NOISE at THRESH −21 dB, RLS 20 ms, RANGE −40 (the drawing's noise,
  *           3 s of it): HOLD 0 → the gate closes and re-opens 87 times, as
- *           deep as 39 dB (CHATTER). At THRESH −22: 104 times. At −23 or
+ *           deep as 39 dB (CHATTER; at RLS 500 ms only a ripple, 5.6 dB deep). At THRESH −22: 104 times. At −23 or
  *           lower it stays open; at −20, closed.
  *           HOLD 300 → never closes (the noise is never at or under −21 dB
  *           for longer than 179 ms in an hour of it). HOLD 100 → not in
@@ -62,8 +62,10 @@
  *           step uses 300 ms: "the graph stays at 0 dB" must hold however
  *           long the student looks.
  *   CLICK   (5 ms, sensed about 4.6 dB under its peak): at THRESH −24 dB or
- *           higher it never opens the gate. Nothing quiet follows a click, so
- *           no step uses it.
+ *           higher it never opens the gate. Under that the gate is still
+ *           opening as the click passes: GR PEAK (how much quieter the click
+ *           comes out) reads 5.0 dB at THRESH −50, 9.5 at −35, 26.9 at −25.
+ *           Nothing quiet follows a click, so no step uses it.
  *
  * WHAT THE STEPS NEED. Every NOTICE reads the DRAWING and GR PEAK, which come
  * from the settings alone (the MODEL): steps 2 to 6 complete with the sound
@@ -237,7 +239,7 @@ export const GATE_WALK: Walk | undefined = {
       'rls',
       'key:rls',
       'RLS (RELEASE)',
-      'RLS (RELEASE) sets how fast the gate closes after HOLD. Tap RLS. A row of settings opens. Pick 20 ms CHATTER, 100 ms or 500 ms. At 20 ms the GR graph drops fast. The last step shows what CHATTER is.',
+      'RLS (RELEASE) sets how fast the gate closes after HOLD. Tap RLS. A row of settings opens. Pick 20 ms FAST, 100 ms or 500 ms. At 20 ms the GR graph drops fast.',
       ['gate.gr', 'gate.out'],
       ['key:rls'],
       [EVENT_ON_GLASS],
@@ -351,12 +353,12 @@ export const GATE_WALK: Walk | undefined = {
       // Its NOTICE says 'as tall as on IN': IN and OUT are both lit.
       noticeAnchor: ['gate.gr', 'gate.wave'],
     },
-    // 5 · "Tap RLS and pick 20 ms CHATTER. Watch one sound event go through.
+    // 5 · "Tap RLS and pick 20 ms FAST. Watch one sound event go through.
     // Then pick 500 ms." GR PEAK 32.5 at 500 ms holds at THRESH −35, RANGE
     // −40, HOLD 0 (keeps).
     {
       id: 'gate.release',
-      doneLine: 'You picked RLS 20 ms CHATTER, then 500 ms.',
+      doneLine: 'You picked RLS 20 ms FAST, then 500 ms.',
       done: {
         all: [KEEP.thresh35.rule, KEEP.range40.rule, KEEP.hold0.rule, { seq: [{ param: 'rls', eq: 20 }, { param: 'rls', eq: 500 }] }],
       },
@@ -366,25 +368,34 @@ export const GATE_WALK: Walk | undefined = {
       anchor: ['key:rls', 'gate.gr', 'gate.out'],
       noticeAnchor: ['gate.gr', 'gate.out'],
     },
-    // 6 · "Tap SOURCE and pick PINK NOISE. Tap RLS and pick 20 ms CHATTER.
-    // Drag the THRESH slider up to −21 dB. Then tap HOLD and pick 0 ms, then
-    // 300 ms." CHATTER shows at THRESH −22 or −21 dB (the drawing's noise
-    // wanders from −23 to −20 dBFS); Show me sets −21. The source is in the DO
-    // and the done rule, so nothing is restored: `requires` is empty.
+    // 6 · "Tap SOURCE and pick PINK NOISE. Drag the THRESH slider to −21 dB.
+    // Tap RLS and pick 20 ms FAST. Then tap HOLD and pick 300 ms." CHATTER
+    // shows at THRESH −22 or −21 dB (the drawing's noise wanders from −23 to
+    // −20 dBFS); Show me sets −21. The source is in the DO and the done rule,
+    // so nothing is restored: `requires` is empty.
+    // THE ORDER (owner 2026-12-04: every action must show a change). Step 5
+    // leaves RLS at 500 ms and HOLD at 0 ms. PINK NOISE: the sound on the
+    // display changes. THRESH −21: the GR graph starts to ripple (up to 5.6 dB
+    // at RLS 500). RLS 20 ms FAST: the ripple becomes chatter (to 39 dB).
+    // HOLD 300 ms: flat at 0 dB. (Before: RLS was picked while the gate was
+    // wide open, and "pick 0 ms" asked for the value HOLD already had: neither
+    // showed anything.) HOLD 0 ms is still the first half of the `seq`: it
+    // counts where HOLD already stands once the three rules beside it hold, so
+    // chatter has been on screen before HOLD 300 ms completes the step.
     {
       id: 'gate.chatter',
       doneLine: 'You saw chatter, then stopped it with HOLD 300 ms.',
       done: {
         all: [
           { state: 'source', eq: 'pink' },
-          { param: 'rls', eq: 20 },
           { param: 'thresh', min: -22, max: -21, show: -21 },
+          { param: 'rls', eq: 20 },
           { seq: [{ param: 'hold', eq: 0 }, { param: 'hold', eq: 300 }] },
         ],
       },
       requires: [],
-      tapTargets: ['key:src', 'chip:src', 'key:rls', 'chip:rls', 'lane:thresh', 'key:hold', 'chip:hold'],
-      anchor: ['key:src', 'key:rls', 'lane:thresh', 'bezel:thresh', 'key:hold', 'gate.out', 'gate.gr'],
+      tapTargets: ['key:src', 'chip:src', 'lane:thresh', 'key:rls', 'chip:rls', 'key:hold', 'chip:hold'],
+      anchor: ['key:src', 'lane:thresh', 'bezel:thresh', 'key:rls', 'key:hold', 'gate.out', 'gate.gr'],
       noticeAnchor: ['gate.out', 'gate.gr'],
     },
   ]),

@@ -53,7 +53,7 @@ describe('decision 2: the gate has a source that shows RANGE, HOLD and RELEASE',
     const GEN_MODES = { sine: 'sine', click: 'click', pink: 'pink' };
     const extra = run<(v: unknown, s: { walkKey?: string; gen: { mode: string } }) => string>(`return (_v, src) => ${body};`, ['GEN_MODES', GEN_MODES]);
     assert.equal(extra({}, { walkKey: 'burst', gen: { mode: 'sine' } }), 'SOUND EVENT 1 kHz: a note followed by a quiet part, once every 3 seconds.');
-    assert.equal(extra({}, { gen: { mode: 'click' } }), 'CLICK: 5 ms long with silence after it, so there is nothing quiet to turn down. The click is so short that the gate is still opening as it passes, so it comes out quieter. Choose SOUND EVENT 1 kHz to see RANGE, HOLD and RLS work.');
+    assert.equal(extra({}, { gen: { mode: 'click' } }), 'CLICK: 5 ms long with silence after it, so there is nothing quiet to turn down. The click is so short that the gate is still opening as it passes, so it comes out quieter. GR PEAK shows how much quieter. Choose SOUND EVENT 1 kHz to see RANGE, HOLD and RLS work.');
     assert.equal(extra({}, { gen: { mode: 'pink' } }), 'PINK NOISE: a steady hiss whose level moves a little. With THRESH at −21 dB, RLS at 20 ms and HOLD at 0 ms the gate opens and closes over and over (chatter); HOLD 300 ms stops it.');
   });
   it('the SOUND EVENT comes first, then CLICK and PINK NOISE, and the guide lists the same', () => {

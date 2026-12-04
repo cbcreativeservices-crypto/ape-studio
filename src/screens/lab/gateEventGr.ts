@@ -351,8 +351,40 @@ export function gateClickGrAt(prof: number[], t: number): number {
   const P = prof.length - 2;
   return prof[Math.floor(((t % P) + P) % P)];
 }
-/** GR PEAK on the CLICK: the deepest GR in one beat of the settled train. */
+/** The click's loudest moment going IN (linear): just under the lab's
+ *  −20 dBFS peak (−20.2 dBFS), the same samples gateClickGrProfile walks. */
+const CLICK_IN_PEAK = (() => {
+  const peak = Math.pow(10, GATE_EVENT_PEAK_DB / 20);
+  let top = 0;
+  for (let j = 0; j < CLICK_N; j++) {
+    const u = j * CLICK_DT;
+    const x = peak * 0.5 * (1 - Math.cos((2 * Math.PI * u) / CLICK_MS)) * Math.abs(Math.sin(2 * Math.PI * u));
+    if (x > top) top = x;
+  }
+  return top;
+})();
+/** GR PEAK on the CLICK (dB, 0 to the RANGE amount): HOW MUCH QUIETER THE
+ *  CLICK COMES OUT, its loudest moment on OUT against its loudest moment on
+ *  IN, in one beat of the settled train. The same meaning as on the sound
+ *  event: the most the SOUND is turned down (the silence between clicks is not
+ *  sound). The gate is still opening as the 5 ms click passes, so it reads
+ *  about 5 dB at THRESH −50 dB and 9.5 dB at −35 dB (RANGE −40 dB, 90 BPM); a
+ *  higher THRESH opens the gate later, so the click loses more; at −24 dB or
+ *  higher the gate never opens and it reads the RANGE amount.
+ *  (Until 2026-12-04 this was the deepest GR in the whole beat, silence
+ *  included: it read the RANGE amount at every THRESH, so the readout did not
+ *  answer to the slider. Owner's check that day: every control must show on
+ *  its readout.) */
 export function gateClickGrPeakDb(thrDb: number, rangeDb: number, holdMs: number, rlsMs: number, periodMs: number): number {
+  const R = Math.abs(rangeDb);
+  const out = gateClickOutPeak(gateClickGrProfile(thrDb, rangeDb, holdMs, rlsMs, periodMs));
+  if (!(out > 0)) return R;
+  const g = 20 * Math.log10(CLICK_IN_PEAK / out);
+  return g < 0 ? 0 : g > R ? R : g;
+}
+/** The DEEPEST GR in one beat of the settled click train (dB): how far the
+ *  gate closes between two clicks. The bottom of the GR graph on the CLICK. */
+export function gateClickDeepestDb(thrDb: number, rangeDb: number, holdMs: number, rlsMs: number, periodMs: number): number {
   const p = gateClickGrProfile(thrDb, rangeDb, holdMs, rlsMs, periodMs);
   let top = 0;
   for (let m = 0; m < p.length - 2; m++) if (p[m] > top) top = p[m];
