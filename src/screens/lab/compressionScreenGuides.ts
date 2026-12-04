@@ -51,8 +51,9 @@
  * the engine's burst, and on the display each burst travels IN, through
  * COMP, to OUT, in slow motion, its GR dip travelling under it.
  * 2026-12-03: THE SOUND EVENT IS NOW ONE NOTE WITH A REAL ADSR SHAPE (owner:
- * "Real ADSR, true GR"): GR PEAK 15.0 / 14.5 / 12.5 / 8.7 dB at ATTACK 0.5 / 5 /
- * 25 / 100 ms, because a slow ATTACK does not catch the short loud start. The
+ * "Real ADSR, true GR"), a short loud start and a held part: GR PEAK 15.0 /
+ * 14.8 / 11.1 / 7.5 dB at ATTACK 0.5 / 5 / 25 / 100 ms; at 25 ms PUNCH the loud
+ * start gets through and the held part after it is turned down. The
  * numbers table is in walks/compressionWalk.ts; the numbers above are history.
  * The bezel prints GR as "x.x dB" (FxLabScreen), the meter in LAB NOTES as
  * "−x.x dB". Change a label, a default or the source level → update this
@@ -101,7 +102,7 @@ export const COMPRESSION_SCREEN_GUIDES: Record<CompressionScreenId, ScreenGuide>
     tryThis: [
       'Set SOURCE to SINE 440 Hz, tap ▶ and put THRESH at −30 dB: GR holds at about 6 dB. Drag THRESH up to −20 dB: GR falls to 0.0, because the tone no longer crosses the threshold.',
       'Back at −30 dB, drag RATIO: 2:1 about 4 dB, 4:1 about 6, 8:1 about 7, 20:1 about 8 — never past the 10 dB the tone peaks over the threshold.',
-      'On SOUND EVENT 1 kHz at THRESH −40 dB, step ATTACK from 0.5 ms FAST to 25 ms PUNCH: GR PEAK falls from 15.0 to 12.5 dB and the loud start comes out louder. A slow ATTACK misses the short loud start.',
+      'On SOUND EVENT 1 kHz at THRESH −40 dB, step ATTACK from 0.5 ms FAST to 25 ms PUNCH: the loud start comes out about 11 dB louder and GR PEAK falls from 15.0 to 11.1 dB. The held part stays turned down.',
     ],
   },
 

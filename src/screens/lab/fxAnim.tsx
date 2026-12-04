@@ -354,19 +354,23 @@ const PING_PEAK = Math.pow(10, DYN_PEAK_DB / 20);
 /** THE SOUND EVENT: one 1 kHz note with a real ADSR shape (owner 2026-12-03:
  *  "the waveform traveling by should have a real ADSR shape to it and not a
  *  square on/sustain/off block moving across the screen"; picked "Real ADSR,
- *  true GR"). It RISES in 55 ms to its peak (the loud start), DROPS 12 dB over
- *  180 ms to the HELD PART, holds 265 ms, and FADES over 300 ms: 800 ms in
- *  all. The same shape, number for number, as compBurstGr.ts (compNoteAmp),
- *  which FxLabScreen plays (a test keeps the two in lockstep). Declared up
- *  here: worklets capture their constants when they are defined. */
+ *  true GR"), built like a struck note: a TRANSIENT and then a BODY (owner,
+ *  the same day: "that way the 25 ms PUNCH setting shows the transient pass
+ *  above and then compress the signal after it"). The LOUD START jumps to its
+ *  peak in 10 ms, stays 15 ms and drops 10 dB in 45 ms; the HELD PART lasts to
+ *  500 ms; the FADE takes 300 ms: 800 ms in all. The same shape, number for
+ *  number, as compBurstGr.ts (compNoteAmp), which FxLabScreen plays (a test
+ *  keeps the two in lockstep). Declared up here: worklets capture their
+ *  constants when they are defined. */
 const BURST_ON_MS = 800;
 const NOTE_FADE_IN_MS = 10;
 const NOTE_STEP_MS = 15;
-const NOTE_DROP_AT = 55;
-const NOTE_HOLD_AT = 235;
+const NOTE_DROP_AT = 25;
+const NOTE_HOLD_AT = 70;
 const NOTE_FADE_AT = 500;
-const NOTE_START_DB = -50;
-const NOTE_HELD_DB = -32;
+const NOTE_HELD_DB = -30;
+const NOTE_DROP_STEP_DB = -10 / 3;
+const NOTE_FADE_STEP_DB = -1.6;
 /** ONE BURST EVERY 3 SECONDS (owner 2026-12-02: "slow down the tempo, it is
  *  Way to fast for a new learner"; first "1 burst a second", then, the
  *  crossing still too fast to follow, "1 every 3 s"). The engine's own
@@ -650,27 +654,30 @@ function noteStepped(d: number, fromDb: number, stepDb: number): number {
   return a + (Math.pow(10, (fromDb + (k + 1) * stepDb) / 20) - a) * f;
 }
 /** THE SOUND EVENT's amplitude, u ms after it starts (compBurstGr.ts
- *  compNoteAmp, in lockstep): the rise to the loud start, the drop to the
- *  held part, the held part, the fade. */
+ *  compNoteAmp, in lockstep): the jump to the peak (the engine's 10 ms
+ *  fade-in), 15 ms at the peak, the drop to the held part, the held part, the
+ *  fade. */
 function burstEnv(u: number): number {
   'worklet';
   if (u < 0 || u >= BURST_ON_MS) return 0;
-  if (u < NOTE_FADE_IN_MS) return (u / NOTE_FADE_IN_MS) * Math.pow(10, NOTE_START_DB / 20);
-  if (u < NOTE_DROP_AT) return noteStepped(u - NOTE_FADE_IN_MS, NOTE_START_DB, 10);
-  if (u < NOTE_HOLD_AT) return noteStepped(u - NOTE_DROP_AT, DYN_PEAK_DB, -1);
+  if (u < NOTE_FADE_IN_MS) return (u / NOTE_FADE_IN_MS) * PING_PEAK;
+  if (u < NOTE_DROP_AT) return PING_PEAK;
+  if (u < NOTE_HOLD_AT) return noteStepped(u - NOTE_DROP_AT, DYN_PEAK_DB, NOTE_DROP_STEP_DB);
   if (u < NOTE_FADE_AT) return Math.pow(10, NOTE_HELD_DB / 20);
-  return noteStepped(u - NOTE_FADE_AT, NOTE_HELD_DB, -1.5);
+  return noteStepped(u - NOTE_FADE_AT, NOTE_HELD_DB, NOTE_FADE_STEP_DB);
 }
 /** THE SOUND EVENT THROUGH THE COMPRESSOR: the GR (dB) in each ms of one
  *  period. THE LAB'S MODEL (owner 2026-12-03: "The attack should change the
  *  SLOPE of the GR AND NOT the amount of GR"): the gain computer gives the GR
  *  the level calls for, (level − THRESH) × (1 − 1/RATIO) over THRESH, and that
  *  GR is smoothed in dB, ATTACK while it deepens and RELEASE while it climbs
- *  back. On the note that is the truth of a compressor: ATTACK sets how fast
- *  the GR chases what the level calls for, and the note's loud start is short,
- *  so a slow ATTACK does not reach FULL GR before it is over (GR PEAK reads
- *  lower and the loud start comes out louder); RELEASE sets how fast the GR
- *  climbs back, during the note's drop and after its end. (The engine's level
+ *  back. NOTHING HAPPENS UNTIL THE LEVEL GOES OVER THRESH (a hard knee), and
+ *  the ATTACK time begins there (owner 2026-12-03: "attack time BEGINS then,
+ *  once the threshold is passed"). The note's loud start is over in 70 ms, so
+ *  at 25 ms PUNCH it gets through and the held part after it is turned down
+ *  (the punch technique); at 0.5 ms FAST it is caught and flattened (peak
+ *  control). RELEASE sets how fast the GR climbs back, after the loud start
+ *  and after the note's end. (The engine's level
  *  detector, Effects.hpp, smooths the level instead of the GR: the native
  *  change is queued, must-do E5.) */
 function compBurstGrProfile(thrDb: number, ratio: number, atkMs: number, relMs: number): number[] {

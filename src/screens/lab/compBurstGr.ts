@@ -4,21 +4,34 @@
  * should have a real ADSR shape to it and not a square on/sustain/off block
  * moving across the screen"; picked "Real ADSR, true GR").
  *
- * THE SOUND EVENT is one 1 kHz note with a real ADSR shape:
- *   - a RISE: in 55 ms it climbs to its peak (−20 dBFS), the LOUD START,
- *   - a DROP: over 180 ms it falls 12 dB to the HELD PART (−32 dBFS),
- *   - the HELD PART: 265 ms at that level,
+ * THE SOUND EVENT is one 1 kHz note with a real ADSR shape, built like a
+ * struck or plucked note, a TRANSIENT and then a BODY:
+ *   - the LOUD START (the transient): it jumps to its peak (−20 dBFS) in
+ *     10 ms, stays there 15 ms, and drops 10 dB in the next 45 ms,
+ *   - the HELD PART (the body): 430 ms at −30 dBFS,
  *   - a FADE: over 300 ms it dies away.
  * 800 ms in all, one every 3 s. FxLabScreen plays it by writing the tone's
- * level in small steps (compNoteSchedule; the engine glides each write over
- * 15 ms, Generator.hpp kGainRampSec), so the sound has this shape too.
+ * level in small steps (compNoteSchedule; the engine fades a start in over
+ * 10 ms and glides each level write over 15 ms, Generator.hpp), so the sound
+ * has this shape too.
  *
- * WHAT IS TRUE ON A REAL NOTE (and was not on the old 300 ms block): the loud
- * start is short. A slow ATTACK is too slow to catch it, so the loud start
- * gets through and GR PEAK reads lower (see the numbers table in
- * walks/compressionWalk.ts). FULL GR is still what THRESH and
- * RATIO call for at the loudest moment. A slow RELEASE keeps the held part
- * turned down longer than its own level calls for.
+ * WHY A SHORT TRANSIENT (owner 2026-12-03: "the compressor is shown turning on
+ * at the beginning of the waveform but it should be triggering on only once
+ * the threshold is surpassed"; "attack time BEGINS then, once the threshold is
+ * passed"; "that way the 25 ms PUNCH setting shows the transient pass above
+ * and then compress the signal after it .... that compression technique.
+ * Review all compressor common techniques so you remember what we are doing
+ * and displaying"). The first ADSR note took 235 ms over its loud part, so
+ * every ATTACK squashed it and none showed a technique. Now the loud start is
+ * over in 70 ms and the body stays 10 dB over THRESH −40 dB:
+ *   - ATTACK 0.5 ms FAST catches the transient (peak control: the hit is
+ *     dulled, OUT is nearly flat);
+ *   - ATTACK 25 ms PUNCH lets the transient through and turns the body down
+ *     after it (punch);
+ *   - THRESH between the two levels turns only the transient down;
+ *   - a slow RELEASE keeps the GR down into the fade.
+ * The techniques table is in docs/walkthrough/CALLOUT_RULEBOOK.md (rule 59).
+ * FULL GR is what THRESH and RATIO call for at the loudest moment.
  *
  * Also the MODEL value of the GR meter beside the display (owner 2026-12-03:
  * "Vertical GR meter on far right does not show anything"): with nothing
@@ -28,27 +41,29 @@
  * Pure (no React, no Skia), like compSineGr.ts.
  */
 /** The note's shape (ms) and its levels (dBFS). */
-export const COMP_NOTE_ATTACK_MS = 55;
-export const COMP_NOTE_DECAY_MS = 180;
-export const COMP_NOTE_HOLD_MS = 265;
+/** The rise (the engine's 10 ms fade-in) and 15 ms at the peak. */
+export const COMP_NOTE_ATTACK_MS = 25;
+export const COMP_NOTE_DECAY_MS = 45;
+export const COMP_NOTE_HOLD_MS = 430;
 export const COMP_NOTE_FADE_MS = 300;
 export const COMP_NOTE_MS = COMP_NOTE_ATTACK_MS + COMP_NOTE_DECAY_MS + COMP_NOTE_HOLD_MS + COMP_NOTE_FADE_MS;
 export const COMP_NOTE_PEAK_DB = -20;
-export const COMP_NOTE_HELD_DB = -32;
+export const COMP_NOTE_HELD_DB = -30;
 /** One level write every 15 ms: the engine reaches each new level in 15 ms
  *  (Generator.hpp kGainRampSec), in a straight line in amplitude. */
 export const COMP_NOTE_STEP_MS = 15;
 /** The engine fades every start in over 10 ms (Generator.hpp env_). */
 export const COMP_NOTE_ENGINE_FADE_MS = 10;
-/** The level the tone STARTS at (reached at the end of the engine's 10 ms
- *  fade), and how far each 15 ms step moves it: up 10 dB a step on the rise,
- *  down 1 dB a step on the drop, down 1.5 dB a step on the fade (which ends
+/** The tone STARTS at its peak: the engine's own 10 ms fade-in is the rise.
+ *  Then each 15 ms step moves the level: down 10/3 dB a step on the drop
+ *  (three steps to the held part), down 1.6 dB a step on the fade, which ends
  *  at −62 dBFS, under the display's −60 dB floor, so the tone is switched off
- *  unheard). */
-export const COMP_NOTE_START_DB = -50;
-export const COMP_NOTE_RISE_STEP_DB = 10;
-export const COMP_NOTE_DROP_STEP_DB = -1;
-export const COMP_NOTE_FADE_STEP_DB = -1.5;
+ *  unheard. (A rise step is kept for a note that climbs in steps; this one
+ *  has none.) */
+export const COMP_NOTE_START_DB = COMP_NOTE_PEAK_DB;
+export const COMP_NOTE_RISE_STEP_DB = 0;
+export const COMP_NOTE_DROP_STEP_DB = (COMP_NOTE_HELD_DB - COMP_NOTE_PEAK_DB) / 3;
+export const COMP_NOTE_FADE_STEP_DB = -1.6;
 const BURST_PERIOD_MS = 3000;
 const PEAK = Math.pow(10, COMP_NOTE_PEAK_DB / 20);
 const DROP_AT = COMP_NOTE_ATTACK_MS;
@@ -93,7 +108,8 @@ const env = compNoteAmp;
 export function compNoteSchedule(): { startDb: number; steps: [number, number][]; offMs: number } {
   const steps: [number, number][] = [];
   const rel = (db: number) => Math.round((db - COMP_NOTE_PEAK_DB) * 100) / 100;
-  for (let t = COMP_NOTE_ENGINE_FADE_MS, db = COMP_NOTE_START_DB; t < DROP_AT; t += COMP_NOTE_STEP_MS) steps.push([t, rel((db += COMP_NOTE_RISE_STEP_DB))]);
+  // (no write where the level does not move: this note starts at its peak and stays there until the drop)
+  for (let t = COMP_NOTE_ENGINE_FADE_MS, db = COMP_NOTE_START_DB; t < DROP_AT; t += COMP_NOTE_STEP_MS) if (COMP_NOTE_RISE_STEP_DB !== 0) steps.push([t, rel((db += COMP_NOTE_RISE_STEP_DB))]);
   for (let t = DROP_AT, db = COMP_NOTE_PEAK_DB; t < HOLD_AT; t += COMP_NOTE_STEP_MS) steps.push([t, rel((db += COMP_NOTE_DROP_STEP_DB))]);
   for (let t = FADE_AT, db = COMP_NOTE_HELD_DB; t < COMP_NOTE_MS; t += COMP_NOTE_STEP_MS) steps.push([t, rel((db += COMP_NOTE_FADE_STEP_DB))]);
   return { startDb: rel(COMP_NOTE_START_DB), steps, offMs: COMP_NOTE_MS };

@@ -124,11 +124,11 @@ export function compMakeupText(v: number): string {
   return v <= 0 ? '0 dB' : `+${compNum(v)} dB`;
 }
 
-/** THE SOUND EVENT: one 1 kHz note with a real ADSR shape, 0.8 s long, one
+/** THE SOUND EVENT: one 1 kHz note with a real ADSR shape (a short loud
+ *  start, then a held part 10 dB lower, then a fade), 0.8 s long, one
  *  every 3 s (owner 2026-12-02: "1 every 3 s"; 2026-12-03: "the waveform
  *  traveling by should have a real ADSR shape to it and not a square
- *  on/sustain/off block"; picked "Real ADSR, true GR"). It rises to a loud
- *  start (−20 dBFS), drops 12 dB to a held part, then fades. FxLabScreen paces
+ *  on/sustain/off block"; picked "Real ADSR, true GR"). FxLabScreen paces
  *  it and writes its level in 15 ms steps (paceMs, paceOnMs, paceEnv; the
  *  shape is compBurstGr.ts compNoteSchedule, the one the display draws). The
  *  tone STARTS at the shape's first level, so `gen.levelDb` is set here. */
@@ -1271,8 +1271,8 @@ const compConfig: FxLabConfig = {
     'The sound flows from left to right: IN, through COMP, and OUT. ' +
     'With SOUND EVENT 1 kHz, one note plays every 3 seconds: it starts loud, drops to a quieter held part, then fades out. With the other sources, a NOW bar sweeps across. ' +
     'Height shows level in dB. The dashed THRESH line is at the same level on IN and OUT. The dotted ORIGINAL PEAK line on OUT shows how loud the loud start was going in. ' +
-    'The GR graph starts at 0 dB, where nothing is turned down. It dips as the sound is turned down. ' +
-    'THRESH and RATIO set how deep it aims: the dashed FULL GR line. ATTACK sets how fast it gets there; a slow ATTACK lets the short loud start through. RELEASE sets how fast it climbs back.',
+    'The GR graph stays at 0 dB, where nothing is turned down, until the sound goes over THRESH (a hard knee). Then the ATTACK time begins and the graph dips. ' +
+    'THRESH and RATIO set how deep it aims: the dashed FULL GR line. ATTACK sets how fast it gets there: at 25 ms PUNCH the loud start gets through and the held part after it is turned down. RELEASE sets how fast it climbs back.',
   // A steady source holds GR still, so the SPEED tray has nothing to show.
   exploreCaptionBySource: {
     // "the CLICK", not "CLICK 120" (owner 2026-11-25, click tempo): its label
