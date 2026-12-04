@@ -728,6 +728,12 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-12-03 17:18 · ccode · 577e5edd
+changed: EQ: the display fills a taller glass (tablet and desktop width); the ten compact effect labs have no tall glass to fill (owner 2026-12-03: "Yes, fill them")
+affects other side: nothing (one drawing's layout; JS and tests only). Also covers 2db718cf (HARD KNEE label on the Compression GR graph).
+needs: nothing.
+
+
 ### 2026-12-03 16:53 · ccode · 4eb50540
 changed: Compression: a shorter loud start, so ATTACK 100 ms reads four times as long as 25 ms (owner 2026-12-03)
 affects other side: nothing (JS, words and tests only). Also covers e6040be0 (the display fills a taller glass).

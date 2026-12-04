@@ -646,9 +646,13 @@ describe('7. words: every instruction names what to tap, what opens, what to pic
     // Where to look: the part of the display the control changes, by its on-screen name.
     // FULL GR is named on the first control that moves it (first-sight rule, owner 2026-12-03).
     assert.match(tour('thresh').line, /At −25 dB only the loud start goes over it\. Lower, GR dips deeper, to the FULL GR line\./);
-    // …and the first cards say what a sound event is and what MODEL means, where each is first seen.
-    // The ADSR note (owner 2026-12-03, "a real ADSR shape"): its three parts in plain words, on the first card.
-    assert.match(tour('display').line, /each sound event \(one note\) goes IN, through COMP, and OUT\. It starts loud, drops to a quieter held part, then fades\./);
+    // OWNER'S WORDING, LOCKED. The first card is the sentence the owner corrected on 2026-12-03 ("so it comes out
+    // lower in volume, shown smaller in the display"). That afternoon it was rewritten to describe the note's shape
+    // ("It starts loud, drops to a quieter held part, then fades") and his words were dropped; he caught it the same
+    // evening ("I fixed this text before - it read correct"). This is an exact match on purpose: the line changes
+    // only on a new instruction from the owner, quoted here. A new fact goes on another card.
+    assert.equal(tour('display').line, 'On the display, each sound event goes IN, through COMP, and OUT. Over the dashed THRESH (THRESHOLD) line it is turned down: lower in volume, shown smaller on OUT.');
+    assert.doesNotMatch(tour('display').line, /starts loud|held part|fades|one note/);
     assert.doesNotMatch(tour('display').line, /slow motion/i);
     assert.match(tour('readouts').line, /MODEL: worked out from the settings, not measured\./);
     assert.match(tour('env').line, /GR graph/);

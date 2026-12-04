@@ -205,10 +205,11 @@ export const COMPRESSION_WALK: Walk | undefined = {
   tour: [
     ...tourWith({
       display: {
-        // Owner 2026-12-03 ("Things need to make as much sense the first time they are seen"): the card says what
-        // a sound event is the first time it names one, and (the ADSR note, same day) names its three parts in
-        // plain words: the loud start, the held part, the fade.
-        line: 'On the display, each sound event (one note) goes IN, through COMP, and OUT. It starts loud, drops to a quieter held part, then fades. Over the dashed THRESH (THRESHOLD) line it is turned down.',
+        // OWNER'S WORDING, LOCKED (test/walkthroughCompression_20261129, exact match). He corrected this card on 2026-12-03
+        // ("so it comes out lower in volume, shown smaller in the display"). The same afternoon it was rewritten
+        // to describe the note's shape and his words were dropped; he caught it ("I fixed this text before - it
+        // read correct"). Do not reword it. A new fact goes on another card, or is put to the owner first.
+        line: 'On the display, each sound event goes IN, through COMP, and OUT. Over the dashed THRESH (THRESHOLD) line it is turned down: lower in volume, shown smaller on OUT.',
         introduces: ['display'],
         requires: [BURST_ON_GLASS],
       },
