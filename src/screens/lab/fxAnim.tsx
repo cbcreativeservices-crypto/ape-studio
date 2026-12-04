@@ -357,7 +357,9 @@ const PING_PEAK = Math.pow(10, DYN_PEAK_DB / 20);
  *  true GR"), built like a struck note: a TRANSIENT and then a BODY (owner,
  *  the same day: "that way the 25 ms PUNCH setting shows the transient pass
  *  above and then compress the signal after it"). The LOUD START jumps to its
- *  peak in 10 ms, stays 15 ms and drops 10 dB in 45 ms; the HELD PART lasts to
+ *  peak in 10 ms, stays 15 ms and drops 8 dB in 15 ms (short, so it does not
+ *  charge the GR up before the held part: owner, "im not seeing 100 ms (4x
+ *  longer) look any different than 25 ms attack"); the HELD PART lasts to
  *  500 ms; the FADE takes 300 ms: 800 ms in all. The same shape, number for
  *  number, as compBurstGr.ts (compNoteAmp), which FxLabScreen plays (a test
  *  keeps the two in lockstep). Declared up here: worklets capture their
@@ -366,11 +368,11 @@ const BURST_ON_MS = 800;
 const NOTE_FADE_IN_MS = 10;
 const NOTE_STEP_MS = 15;
 const NOTE_DROP_AT = 25;
-const NOTE_HOLD_AT = 70;
+const NOTE_HOLD_AT = 40;
 const NOTE_FADE_AT = 500;
-const NOTE_HELD_DB = -30;
-const NOTE_DROP_STEP_DB = -10 / 3;
-const NOTE_FADE_STEP_DB = -1.6;
+const NOTE_HELD_DB = -28;
+const NOTE_DROP_STEP_DB = -8;
+const NOTE_FADE_STEP_DB = -1.7;
 /** ONE BURST EVERY 3 SECONDS (owner 2026-12-02: "slow down the tempo, it is
  *  Way to fast for a new learner"; first "1 burst a second", then, the
  *  crossing still too fast to follow, "1 every 3 s"). The engine's own
@@ -673,7 +675,7 @@ function burstEnv(u: number): number {
  *  GR is smoothed in dB, ATTACK while it deepens and RELEASE while it climbs
  *  back. NOTHING HAPPENS UNTIL THE LEVEL GOES OVER THRESH (a hard knee), and
  *  the ATTACK time begins there (owner 2026-12-03: "attack time BEGINS then,
- *  once the threshold is passed"). The note's loud start is over in 70 ms, so
+ *  once the threshold is passed"). The note's loud start is over in 40 ms, so
  *  at 25 ms PUNCH it gets through and the held part after it is turned down
  *  (the punch technique); at 0.5 ms FAST it is caught and flattened (peak
  *  control). RELEASE sets how fast the GR climbs back, after the loud start

@@ -125,7 +125,7 @@ export function compMakeupText(v: number): string {
 }
 
 /** THE SOUND EVENT: one 1 kHz note with a real ADSR shape (a short loud
- *  start, then a held part 10 dB lower, then a fade), 0.8 s long, one
+ *  start, then a held part 8 dB lower, then a fade), 0.8 s long, one
  *  every 3 s (owner 2026-12-02: "1 every 3 s"; 2026-12-03: "the waveform
  *  traveling by should have a real ADSR shape to it and not a square
  *  on/sustain/off block"; picked "Real ADSR, true GR"). FxLabScreen paces
@@ -1342,7 +1342,7 @@ const compConfig: FxLabConfig = {
         { label: '0.5 ms FAST', value: 0.5, blurb: 'Turns the sound down almost at once, even the loud start of a note. A drum hit can sound duller.' },
         { label: '5 ms', value: 5, blurb: 'Quick, but not instant: a little of the loud start gets through first.' },
         { label: '25 ms PUNCH', value: 25, blurb: 'Slower: part of the loud start gets through before it is fully turned down, so a hit keeps its punch.' },
-        { label: '100 ms', value: 100, blurb: 'Slow: most of the loud start gets through. Only what comes after it is fully turned down.' },
+        { label: '100 ms', value: 100, blurb: 'Slow: the loud start gets through, and the held part comes out loud at first, then sinks as the GR builds over about 0.2 seconds.' },
       ],
       // Opens at 0.5 ms FAST (owner 2026-12-03, rule 50: "at 20:1 ... the
       // waveform up top should not be going past the threshold level"): at

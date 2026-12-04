@@ -31,28 +31,34 @@
  * body (owner, the same day: "attack time BEGINS then, once the threshold is
  * passed"; "that way the 25 ms PUNCH setting shows the transient pass above
  * and then compress the signal after it"): the LOUD START jumps to its peak
- * (−20 dBFS) in 10 ms, stays 15 ms and drops 10 dB in 45 ms; the HELD PART
- * (−30 dBFS) lasts to 500 ms; the FADE takes 300 ms; 0.8 s in all, one every
- * 3 s (compBurstGr.ts). The lab's model: nothing until the level goes over
+ * (−20 dBFS) in 10 ms, stays 15 ms and drops 8 dB in 15 ms; the HELD PART
+ * (−28 dBFS) lasts to 500 ms; the FADE takes 300 ms; 0.8 s in all, one every
+ * 3 s (compBurstGr.ts). The loud start is that short so that it does not
+ * charge the GR up before the held part (owner: "im not seeing 100 ms (4x
+ * longer) look any different than 25 ms attack"). The lab's model: nothing until the level goes over
  * THRESH (a hard knee); from there the GR is smoothed in dB, ATTACK while it
  * deepens, RELEASE while it climbs back. FULL GR is what THRESH and RATIO call
  * for at the loudest moment.
  *   ATTACK 0.5 / 5 / 25 / 100 ms at THRESH −40, 4:1, RELEASE 30:
- *     GR PEAK 15.0 / 14.8 / 11.1 / 7.5 dB (FULL GR is 15.0);
+ *     GR PEAK 15.0 / 14.8 / 10.2 / 9.0 dB (FULL GR is 15.0);
  *     OUT's loudest moment −34.9 / −30.2 / −23.6 / −21.0 dBFS (FAST flattens
  *     the loud start; PUNCH lets it through, 11 dB louder);
- *     GR on the held part 7.5 dB at every ATTACK (it goes 10 dB over THRESH).
+ *     GR on the held part 9.0 dB at every ATTACK (it goes 12 dB over THRESH);
+ *     WHEN THE HELD PART BEGINS (40 ms in) the GR is at 13.7 / 13.6 / 10.1 /
+ *     4.2 dB, and it is within 10% of 9.0 dB after about 90 / 90 / 50 / 210 ms:
+ *     at 100 ms the held part comes out loud and sinks, a slope four times as
+ *     long as at 25 ms.
  *   RATIO 1:1 / 2:1 / 4:1 / 8:1 / 20:1 (ATTACK 0.5): GR PEAK 0 / 10.0 / 15.0 /
- *     17.5 / 19.0 dB; on the held part 0 / 5.0 / 7.5 / 8.8 / 9.5 dB; at 20:1
- *     the loud start comes out at −38.9 dBFS and the held part at −39.5, both
+ *     17.5 / 19.0 dB; on the held part 0 / 6.0 / 9.0 / 10.5 / 11.4 dB; at 20:1
+ *     the loud start comes out at −38.9 dBFS and the held part at −39.4, both
  *     near THRESH (−40).
- *   THRESH −50 / −45 / −40 / −30 / −20 (4:1): GR PEAK 22.5 / 18.8 / 15.0 / 7.5 /
- *     0; on the held part 15.0 / 11.3 / 7.5 / 0 / 0 (at −30 dB only the loud
- *     start goes over). The deepest the controls can ask for (−50, 20:1) is
+ *   THRESH −50 / −45 / −40 / −30 / −25 / −20 (4:1): GR PEAK 22.5 / 18.8 / 15.0 /
+ *     7.5 / 3.8 / 0; on the held part 16.5 / 12.8 / 9.0 / 1.5 / 0 / 0 (at
+ *     −25 dB only the loud start goes over). The deepest the controls can ask for (−50, 20:1) is
  *     28.5 dB: the GR graph and the GR meter beside it both read 0 to −30 dB.
  *   RELEASE 30 / 120 / 500 ms (ATTACK 0.5): GR on the held part, just before
- *     the fade, 7.5 / 7.7 / 10.6 dB (a slow RELEASE keeps it turned down more
- *     than its own level calls for); GR back under 0.5 dB about 0.6 / 0.9 /
+ *     the fade, 9.0 / 9.1 / 11.4 dB (a slow RELEASE keeps it turned down more
+ *     than its own level calls for); GR back under 0.5 dB about 0.7 / 0.9 /
  *     2.1 s after the note starts; OUT's fixed span is 2.2 s.
  *   MAKEUP: OUT louder by exactly MAKEUP; GR unchanged.
  *   The phone's engine today (Effects.hpp smooths the LEVEL, not the GR) reads
@@ -153,10 +159,10 @@ const NEEDS = {
   playing: { rule: { state: 'playing' }, restore: 'Tap the play button at the top. GR (GAIN REDUCTION) is measured only while the sound plays.', tap: ['play'] },
   /** "3–5 dB" and "about 1 dB lower" hold at −40 only (−35: 1.7 dB, −45: 9.2 dB). */
   thresh40: { rule: { param: 'thresh', eq: -40 }, restore: 'Drag the THRESH (THRESHOLD) slider back to −40 dB (decibels), the level this step uses.', tap: ['lane:thresh'] },
-  /** GR PEAK 15.0 and "about 7.5 dB on the held part" hold at 4:1 only (2:1: 10.0 and 5.0, 8:1: 17.5 and 8.8). */
+  /** GR PEAK 15.0 and "about 9 dB on the held part" hold at 4:1 only (2:1: 10.0 and 6.0, 8:1: 17.5 and 10.5). */
   ratio4: { rule: { param: 'ratio', near: 4, tol: 0.25 }, restore: 'Drag the RATIO slider back to 4:1, the setting this step uses.', tap: ['lane:ratio'] },
-  /** "About 7.5 dB on the held part" holds at RELEASE 30 ms only (120 ms: 7.7,
-   *  500 ms: 10.6). The SINE steps quote the opening RELEASE 30 (as they
+  /** "About 9 dB on the held part" holds at RELEASE 30 ms only (120 ms: 9.1,
+   *  500 ms: 11.4). The SINE steps quote the opening RELEASE 30 (as they
    *  always quoted the opening value). */
   release30: { rule: { param: 'release', eq: 30 }, restore: 'Tap SPEED and, under RELEASE, pick 30 ms (milliseconds), the setting this step uses.', tap: ['key:env', 'chip:release'] },
   /** +6 dB draws the burst bigger on OUT ("drawn smaller than on IN" holds at 0 dB). */
@@ -252,7 +258,7 @@ export const COMPRESSION_WALK: Walk | undefined = {
       // changes is seen on OUT. FULL GR is named here, on the first control that moves it.
       anchor: ['lane:thresh', 'key:thresh', 'bezel:thresh', 'comp.wave', 'comp.gr'],
       title: 'THRESH',
-      line: 'THRESH is the level where the compressor starts turning the sound down. Drag the slider from −50 to −10 dB. At −30 dB only the loud start goes over it. Lower, GR dips deeper, to the FULL GR line.',
+      line: 'THRESH is the level where the compressor starts turning the sound down. Drag the slider from −50 to −10 dB. At −25 dB only the loud start goes over it. Lower, GR dips deeper, to the FULL GR line.',
       introduces: ['lane:thresh', 'key:thresh'],
       tapTargets: ['lane:thresh'],
       requires: [BURST_ON_GLASS],

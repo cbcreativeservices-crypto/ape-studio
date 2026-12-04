@@ -7,8 +7,8 @@
  * THE SOUND EVENT is one 1 kHz note with a real ADSR shape, built like a
  * struck or plucked note, a TRANSIENT and then a BODY:
  *   - the LOUD START (the transient): it jumps to its peak (−20 dBFS) in
- *     10 ms, stays there 15 ms, and drops 10 dB in the next 45 ms,
- *   - the HELD PART (the body): 430 ms at −30 dBFS,
+ *     10 ms, stays there 15 ms, and drops 8 dB in the next 15 ms,
+ *   - the HELD PART (the body): 460 ms at −28 dBFS,
  *   - a FADE: over 300 ms it dies away.
  * 800 ms in all, one every 3 s. FxLabScreen plays it by writing the tone's
  * level in small steps (compNoteSchedule; the engine fades a start in over
@@ -23,13 +23,22 @@
  * Review all compressor common techniques so you remember what we are doing
  * and displaying"). The first ADSR note took 235 ms over its loud part, so
  * every ATTACK squashed it and none showed a technique. Now the loud start is
- * over in 70 ms and the body stays 10 dB over THRESH −40 dB:
+ * over in 40 ms and the body stays 12 dB over THRESH −40 dB:
  *   - ATTACK 0.5 ms FAST catches the transient (peak control: the hit is
  *     dulled, OUT is nearly flat);
  *   - ATTACK 25 ms PUNCH lets the transient through and turns the body down
  *     after it (punch);
  *   - THRESH between the two levels turns only the transient down;
  *   - a slow RELEASE keeps the GR down into the fade.
+ * WHY SO SHORT (owner 2026-12-03, on a loud start of 70 ms and 10 dB: "i do
+ * not see much difference between ATTACK 25 ms and 100 ms with 30 ms release
+ * ... im not seeing 100 ms (4x longer) look any different than 25 ms attack").
+ * A long, tall loud start charges the GR up before the held part begins: at
+ * 100 ms the GR was already at 5.8 of its 7.5 dB there, so only a shoulder
+ * was left to see. With 40 ms and 8 dB the GR at 100 ms is under half way
+ * when the held part begins and takes about 0.2 s to settle (about 0.05 s at
+ * 25 ms): the slow ATTACK is seen as a long slope on the GR graph, and as a
+ * held part that comes out loud and sinks.
  * The techniques table is in docs/walkthrough/CALLOUT_RULEBOOK.md (rule 59).
  * FULL GR is what THRESH and RATIO call for at the loudest moment.
  *
@@ -43,27 +52,27 @@
 /** The note's shape (ms) and its levels (dBFS). */
 /** The rise (the engine's 10 ms fade-in) and 15 ms at the peak. */
 export const COMP_NOTE_ATTACK_MS = 25;
-export const COMP_NOTE_DECAY_MS = 45;
-export const COMP_NOTE_HOLD_MS = 430;
+export const COMP_NOTE_DECAY_MS = 15;
+export const COMP_NOTE_HOLD_MS = 460;
 export const COMP_NOTE_FADE_MS = 300;
 export const COMP_NOTE_MS = COMP_NOTE_ATTACK_MS + COMP_NOTE_DECAY_MS + COMP_NOTE_HOLD_MS + COMP_NOTE_FADE_MS;
 export const COMP_NOTE_PEAK_DB = -20;
-export const COMP_NOTE_HELD_DB = -30;
+export const COMP_NOTE_HELD_DB = -28;
 /** One level write every 15 ms: the engine reaches each new level in 15 ms
  *  (Generator.hpp kGainRampSec), in a straight line in amplitude. */
 export const COMP_NOTE_STEP_MS = 15;
 /** The engine fades every start in over 10 ms (Generator.hpp env_). */
 export const COMP_NOTE_ENGINE_FADE_MS = 10;
 /** The tone STARTS at its peak: the engine's own 10 ms fade-in is the rise.
- *  Then each 15 ms step moves the level: down 10/3 dB a step on the drop
- *  (three steps to the held part), down 1.6 dB a step on the fade, which ends
+ *  Then each 15 ms step moves the level: the drop is ONE step (8 dB, to the
+ *  held part), the fade goes down 1.7 dB a step and ends
  *  at −62 dBFS, under the display's −60 dB floor, so the tone is switched off
  *  unheard. (A rise step is kept for a note that climbs in steps; this one
  *  has none.) */
 export const COMP_NOTE_START_DB = COMP_NOTE_PEAK_DB;
 export const COMP_NOTE_RISE_STEP_DB = 0;
-export const COMP_NOTE_DROP_STEP_DB = (COMP_NOTE_HELD_DB - COMP_NOTE_PEAK_DB) / 3;
-export const COMP_NOTE_FADE_STEP_DB = -1.6;
+export const COMP_NOTE_DROP_STEP_DB = (COMP_NOTE_HELD_DB - COMP_NOTE_PEAK_DB) / (COMP_NOTE_DECAY_MS / COMP_NOTE_STEP_MS);
+export const COMP_NOTE_FADE_STEP_DB = -1.7;
 const BURST_PERIOD_MS = 3000;
 const PEAK = Math.pow(10, COMP_NOTE_PEAK_DB / 20);
 const DROP_AT = COMP_NOTE_ATTACK_MS;
