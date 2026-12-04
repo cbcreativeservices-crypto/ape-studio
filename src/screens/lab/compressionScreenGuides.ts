@@ -50,9 +50,10 @@
  * test re-runs it). ONE BURST EVERY 3 SECONDS (owner 2026-12-02): the screen paces
  * the engine's burst, and on the display each burst travels IN, through
  * COMP, to OUT, in slow motion, its GR dip travelling under it.
- * 2026-12-03: THE SOUND EVENT IS NOW A 300 ms TONE and ATTACK is slope only
- * (GR PEAK 15.0 dB at 0.5, 5 and 25 ms, 14.1 at 100 ms): the numbers table is
- * in walks/compressionWalk.ts; the 50 ms numbers above are history.
+ * 2026-12-03: THE SOUND EVENT IS NOW ONE NOTE WITH A REAL ADSR SHAPE (owner:
+ * "Real ADSR, true GR"): GR PEAK 15.0 / 14.5 / 12.5 / 8.7 dB at ATTACK 0.5 / 5 /
+ * 25 / 100 ms, because a slow ATTACK does not catch the short loud start. The
+ * numbers table is in walks/compressionWalk.ts; the numbers above are history.
  * The bezel prints GR as "x.x dB" (FxLabScreen), the meter in LAB NOTES as
  * "−x.x dB". Change a label, a default or the source level → update this
  * file; test/screenGuide_compression_20261031.test.ts pins names + numbers.
@@ -77,7 +78,7 @@ export const COMPRESSION_SCREEN_GUIDES: Record<CompressionScreenId, ScreenGuide>
     seeing: [
       'Each sound event goes IN, through COMP, and comes OUT lower in volume, shown smaller; the GR graph dips to show how much. The dashed line is THRESH.',
       'THRESH and RATIO show your settings. GR is gain reduction, the dB being turned down now (MODEL if stopped); the GR meter at the right shows the same.',
-      'The drawing labeled 300 ms SOUND EVENT is a model in slow motion. THRESH is one line across IN and OUT.',
+      'The 0.8 s SOUND EVENT is a model: a note, loud at first, then fading. THRESH is one line across IN and OUT.',
     ],
     control: [
       'Tap ▶ in the header or the display to play the SOURCE through the compressor; ■ stops it. Drag the THRESH slider from −50 to −10 dB.',
@@ -88,7 +89,7 @@ export const COMPRESSION_SCREEN_GUIDES: Record<CompressionScreenId, ScreenGuide>
     ],
     changes: [
       'Only level over the threshold is turned down: at 4:1, every 4 dB over comes out as 1 dB over (12 dB over comes out as 3).',
-      'ATTACK: how fast GR reaches FULL GR; RELEASE: how fast it lets go. At the start (ATTACK 0.5 ms FAST, RELEASE 30 ms) GR PEAK reads 15.0 dB.',
+      'ATTACK: how fast GR moves toward FULL GR; RELEASE: how fast it lets go. At the start (ATTACK 0.5 ms FAST, RELEASE 30 ms) GR PEAK reads 15.0 dB.',
       'MAKEUP raises the output; GR stays the same.',
       'Every SOURCE peaks near −20 dBFS, so a THRESH at −20 dB or higher does nothing.',
     ],
@@ -100,7 +101,7 @@ export const COMPRESSION_SCREEN_GUIDES: Record<CompressionScreenId, ScreenGuide>
     tryThis: [
       'Set SOURCE to SINE 440 Hz, tap ▶ and put THRESH at −30 dB: GR holds at about 6 dB. Drag THRESH up to −20 dB: GR falls to 0.0, because the tone no longer crosses the threshold.',
       'Back at −30 dB, drag RATIO: 2:1 about 4 dB, 4:1 about 6, 8:1 about 7, 20:1 about 8 — never past the 10 dB the tone peaks over the threshold.',
-      'On SOUND EVENT 1 kHz at THRESH −40 dB, step ATTACK from 0.5 ms FAST to 25 ms PUNCH: the GR graph slopes down more gently, to the same 15 dB FULL GR line. ATTACK sets how fast, not how much.',
+      'On SOUND EVENT 1 kHz at THRESH −40 dB, step ATTACK from 0.5 ms FAST to 25 ms PUNCH: GR PEAK falls from 15.0 to 12.5 dB and the loud start comes out louder. A slow ATTACK misses the short loud start.',
     ],
   },
 

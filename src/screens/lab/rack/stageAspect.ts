@@ -52,6 +52,16 @@ export const useStageTextScale = (): number => useContext(StageTextScale);
 export const StageGlassWidth = createContext(0);
 
 /**
+ * StageGlassUnitsH — the height the stage has to draw in, in GLASS UNITS (the
+ * glass's own height; in FULL SCREEN the box ÷ StageTextScale), 0 where no
+ * stage says. A drawing that has a compact and a tall layout picks by it: the
+ * Compression display is taller on the M glass and keeps its compact layout
+ * on a short phone, where the rack drops the glass to S (owner 2026-12-03:
+ * "Yes, taller display").
+ */
+export const StageGlassUnitsH = createContext(0);
+
+/**
  * StageInFullScreen — true inside the FULL SCREEN view, false on the glass.
  * TitledStage reads it (owner 2026-09-29): the item's name prints above the
  * drawing in full screen always, but on the glass only where it costs the

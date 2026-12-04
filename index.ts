@@ -36,6 +36,13 @@ if (Platform.OS === 'web') {
       // surface instead (Sentry APE-STUDIO-G; see skiaWebFallback.ts).
       const { installSkiaWebFallback } = await import('./src/lib/skiaWebFallback');
       installSkiaWebFallback((globalThis as { CanvasKit?: unknown }).CanvasKit);
+      // Paths and paints are made fresh every frame; in the browser nothing
+      // freed them, so a long session ran CanvasKit out of memory and every
+      // drawing froze (owner 2026-12-03; see skiaWebReclaim.ts). Free each
+      // one when the browser drops it.
+      const { installSkiaWebReclaim } = await import('./src/lib/skiaWebReclaim');
+      const { Skia } = await import('@shopify/react-native-skia');
+      installSkiaWebReclaim(Skia);
     } catch (e) {
       // Non-fatal: the app boots without Skia and falls back to SVG.
       console.warn('[skia-web] CanvasKit failed to load; Skia views fall back to SVG.', e);

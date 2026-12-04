@@ -97,7 +97,7 @@ describe('S2', () => {
     assert.doesNotMatch(FX, /sneak through untouched/);
     // 2026-12-03 (rulebook 58, plain words: no "clamp", no "time constant"): the same fact in everyday words.
     assert.match(FX, /Attack sets how fast the compressor turns the sound down\. It is a speed, not a wait/);
-    assert.match(FX, /the start of a hit gets through before it is fully turned down/);
+    assert.match(FX, /part of the loud start gets through before it is fully turned down, so a hit keeps its punch/);
     // …in every line a learner reads (code comments left out)
     const compWords = FX.slice(FX.indexOf('const compConfig: FxLabConfig = {'), FX.indexOf('export const CompressionLabScreen'))
       .split('\n')

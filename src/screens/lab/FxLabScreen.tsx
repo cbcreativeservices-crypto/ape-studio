@@ -70,7 +70,7 @@ import type { ScreenGuide } from '../../features/lab/screenGuide';
 import { skiaAvailable } from './foundations/skiaGate';
 import { CheckQuestion, type CheckSpec } from './foundations/bits';
 import type { BezelItem, DockParam } from './rack/rackTypes';
-import { StageAspectReport, StageInFullScreen, useStageTextScale } from './rack/stageAspect';
+import { StageAspectReport, StageGlassUnitsH, StageInFullScreen, useStageTextScale } from './rack/stageAspect';
 import { ModelNote } from './rack/ModelNote';
 import type { FxAnimModel } from './fxAnim';
 import { useStopOnAudioMute } from '../../features/audio/useStopOnAudioMute';
@@ -127,6 +127,9 @@ const FX_FLOW_PANEL_H = 118;
 /** The compressor's taller display (fxAnim COMP_FLOW_H: the zoomed wave box
  *  plus its GR graph, owner review 2026-12-01); a test pins the two. */
 const FX_COMP_FLOW_H = 157;
+/** Its tall layout on the M glass (fxAnim COMP_FLOW_TALL_H; owner 2026-12-03:
+ *  "Yes, taller display"); a test pins the two. */
+const FX_COMP_FLOW_TALL_H = 198;
 
 /** fxAnim — the Skia ANIMATED signal-flow heroes. Loaded ONLY via this inline
  *  require, gated on the foundations Skia probe (skiaGate idiom): pre-Skia
@@ -305,6 +308,13 @@ export type FxSourceSpec = {
    *  amount of GR" → "Yes, 300 ms tone"): long enough for every ATTACK to
    *  reach full GR. The engine fades every start and stop over 10 ms. */
   paceOnMs?: number;
+  /** THE PACED SOUND'S SHAPE (owner 2026-12-03: "a real ADSR shape"): the
+   *  level the tone starts at and the level writes that follow, each
+   *  `[ms after the start, dB]`, RELATIVE TO THE LAB LEVEL (0 = −20 dBFS).
+   *  The engine glides each write over 15 ms, so small steps make a smooth
+   *  rise, drop and fade (compBurstGr.ts compNoteSchedule). JS only, so
+   *  OTA-safe. */
+  paceEnv?: { startDb: number; steps: readonly (readonly [number, number])[] };
   /** The source's name for the guide and its help entry when the generator
    *  mode alone cannot tell it apart (the SOUND EVENT is a sine). */
   walkKey?: string;
@@ -563,7 +573,9 @@ function FxStage({
       accessibilityLabel={running ? 'Tap to stop the effect audio' : 'Tap to play the source through the effect'}
     >
       <View style={{ flex: 1, justifyContent: 'center' }}>
-        {hasAnim ? anim : <View style={{ paddingHorizontal: 6 }}>{staticHero}</View>}
+        {/* The drawing is told its room in glass units: the Compression display
+            draws its tall layout on the M glass (fxAnim CompFlow). */}
+        {hasAnim ? <StageGlassUnitsH.Provider value={gh}>{anim}</StageGlassUnitsH.Provider> : <View style={{ paddingHorizontal: 6 }}>{staticHero}</View>}
       </View>
       {/* The console's GR ladder, standing to the RIGHT of the display
           exactly as it does on the desk (owner 2026-09-11, from a Midas
@@ -592,7 +604,7 @@ function FxStage({
             // head included, so the ladder stands exactly as tall as the display
             // beside it — it used to run past the panel to within a few points
             // of the bezel (grading 2026-10-16: "top cut off").
-            height={Math.max(60, Math.min(gh - 26, (pollGr === 'comp' ? FX_COMP_FLOW_H : FX_FLOW_PANEL_H) - 20))}
+            height={Math.max(60, Math.min(gh - 26, (pollGr === 'comp' ? (gh >= FX_COMP_FLOW_TALL_H - 1 ? FX_COMP_FLOW_TALL_H : FX_COMP_FLOW_H) : FX_FLOW_PANEL_H) - 20))}
             scale={ts}
           />
         </View>
@@ -814,29 +826,49 @@ export function FxLabScreen({ config }: { config: FxLabConfig }) {
   const paceMs = sources[sourceIdx]?.paceMs;
   const paceMode = sources[sourceIdx]?.gen.mode;
   const paceOnMs = sources[sourceIdx]?.paceOnMs ?? PACE_OFF_MS;
+  const paceEnv = sources[sourceIdx]?.paceEnv;
   useEffect(() => {
     if (!running || !paceMs || paceMode == null) return;
     const token = ++paceRef.current;
     setPaceAnchor(anchorAtStart(paceMs, performance.now()));
     let off: ReturnType<typeof setTimeout> | undefined;
+    // The note's level writes (paceEnv), all timed from the note's start: by
+    // the next note every one has fired, so the list is simply replaced.
+    let shape: ReturnType<typeof setTimeout>[] = [];
+    const shapeNote = () => {
+      for (const t of shape) clearTimeout(t);
+      shape = (paceEnv?.steps ?? []).map(([atMs, db]) =>
+        setTimeout(() => {
+          if (paceRef.current === token) ApeDsp.genSet({ levelDb: GEN_LEVEL_DB + db });
+        }, atMs),
+      );
+    };
     const silenceSoon = () => {
       if (off) clearTimeout(off);
       off = setTimeout(() => {
         if (paceRef.current === token) ApeDsp.genSet({ mode: GEN_MODES.off });
       }, paceOnMs);
     };
+    // ▶ or the source pick has just started the first note at its start level
+    // (the source's own gen.levelDb): shape it from here.
+    shapeNote();
     silenceSoon();
     const id = setInterval(() => {
       if (paceRef.current !== token) return;
-      ApeDsp.genSet({ mode: paceMode });
+      ApeDsp.genSet(paceEnv ? { mode: paceMode, levelDb: GEN_LEVEL_DB + paceEnv.startDb } : { mode: paceMode });
+      shapeNote();
       silenceSoon();
     }, paceMs);
     return () => {
       paceRef.current++;
       clearInterval(id);
       if (off) clearTimeout(off);
+      for (const t of shape) clearTimeout(t);
+      // The generator keeps its level natively: a note stopped mid-fade must
+      // not leave the next source (or the next lab) quiet.
+      if (paceEnv) ApeDsp.genSet({ levelDb: GEN_LEVEL_DB });
     };
-  }, [running, paceMs, paceMode, paceOnMs]);
+  }, [running, paceMs, paceMode, paceOnMs, paceEnv]);
 
   // Live GR polling — the REAL measured gain reduction (honest bezel cell).
   useEffect(() => {
@@ -1241,7 +1273,9 @@ export function FxLabScreen({ config }: { config: FxLabConfig }) {
           // taller glass. Sized once at mount — skiaAvailable is static.
           // EQ's flow carries the LABELED curve strip (owner 2026-12-01), so it
           // takes the M glass.
-          size: animOnStage && config.labId !== 'eq' ? 'S' : 'M',
+          // Compression's display is taller on the M glass (owner 2026-12-03:
+          // "Yes, taller display"); a short phone still gets S from the rack.
+          size: animOnStage && config.labId !== 'eq' && config.pollGr !== 'comp' ? 'S' : 'M',
           // Honesty badge verbatim (§1.7). The strip may ellipsize the long
           // animated-model badge — its full text prints in the well below.
           badge: animOnStage ? ANIM_BADGE : heroBadgeText,

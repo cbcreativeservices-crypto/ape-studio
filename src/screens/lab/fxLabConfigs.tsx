@@ -66,7 +66,7 @@ import { flangerScreenGuide } from './flangerScreenGuides';
 import { phaserScreenGuide } from './phaserScreenGuides';
 import { compressionScreenGuide } from './compressionScreenGuides';
 import { compSineGrDb } from './compSineGr';
-import { compBurstGrPeakDb } from './compBurstGr';
+import { COMP_SOURCE_PEAK_DB, compBurstGrPeakDb, compNoteSchedule } from './compBurstGr';
 import { gateScreenGuide } from './gateScreenGuides';
 import { limiterScreenGuide } from './limiterScreenGuides';
 import { distortionScreenGuide } from './distortionScreenGuides';
@@ -124,19 +124,24 @@ export function compMakeupText(v: number): string {
   return v <= 0 ? '0 dB' : `+${compNum(v)} dB`;
 }
 
-/** THE SOUND EVENT: a 1 kHz tone at −20 dBFS held 300 ms (the engine fades
- *  every start and stop over 10 ms), one every 3 s (owner 2026-12-02: "1 every
- *  3 s"; 2026-12-03: "The attack should change the SLOPE of the GR AND NOT the
- *  amount" → "Yes, 300 ms tone": long enough for every ATTACK to reach full GR).
- *  FxLabScreen paces it: paceMs, paceOnMs. */
+/** THE SOUND EVENT: one 1 kHz note with a real ADSR shape, 0.8 s long, one
+ *  every 3 s (owner 2026-12-02: "1 every 3 s"; 2026-12-03: "the waveform
+ *  traveling by should have a real ADSR shape to it and not a square
+ *  on/sustain/off block"; picked "Real ADSR, true GR"). It rises to a loud
+ *  start (−20 dBFS), drops 12 dB to a held part, then fades. FxLabScreen paces
+ *  it and writes its level in 15 ms steps (paceMs, paceOnMs, paceEnv; the
+ *  shape is compBurstGr.ts compNoteSchedule, the one the display draws). The
+ *  tone STARTS at the shape's first level, so `gen.levelDb` is set here. */
+const COMP_NOTE_ENV = compNoteSchedule();
 const SRC_BURST_1K = {
   label: 'SOUND EVENT 1 kHz',
   short: 'EVENT',
-  gen: { mode: GEN_MODES.sine, frequency: 1000 },
+  gen: { mode: GEN_MODES.sine, frequency: 1000, levelDb: COMP_SOURCE_PEAK_DB + COMP_NOTE_ENV.startDb },
   paceMs: 3000,
-  paceOnMs: 300,
+  paceOnMs: COMP_NOTE_ENV.offMs,
+  paceEnv: COMP_NOTE_ENV,
   walkKey: 'burst',
-  blurb: 'A 1 kHz tone that lasts 300 ms, once every 3 seconds, with silence between. It is long enough to show how fast each ATTACK setting turns it down.',
+  blurb: 'One 1 kHz note, once every 3 seconds, with silence between. It starts loud, drops to a quieter held part, then fades out, like a real note. The loud start is short, so it shows what each ATTACK setting catches.',
 };
 const srcClick = (bpm: number) => ({ label: `CLICK ${bpm}`, short: `${bpm} BPM`, gen: { mode: GEN_MODES.click, clickBpm: bpm }, blurb: 'A dry click with silence between hits — echoes, tails and pumping have nowhere to hide.' });
 
@@ -1259,14 +1264,15 @@ const compConfig: FxLabConfig = {
   // Owner 2026-12-03: the TARGET line is gone (it read as a second threshold);
   // the dashed THRESH line runs across IN and OUT at one height.
   // Owner 2026-12-03 ("this does not read well anymore"): short sentences,
-  // one idea each; ATTACK is speed, not amount.
+  // one idea each. Same day, the ADSR note ("Real ADSR, true GR"): the note's
+  // three parts in plain words, and what a slow ATTACK does to its loud start.
   exploreCaption:
     'The compressor turns down only the part of the sound that goes over THRESH. Drag THRESH lower: the sound goes further over it, so more is turned down. ' +
     'The sound flows from left to right: IN, through COMP, and OUT. ' +
-    'With SOUND EVENT 1 kHz, one sound event plays every 3 seconds. The drawing shows it in slow motion. With the other sources, a NOW bar sweeps across. ' +
-    'Height shows level in dB. The dashed THRESH line is at the same level on IN and OUT. The dotted ORIGINAL PEAK line on OUT shows how loud the sound was going in. ' +
+    'With SOUND EVENT 1 kHz, one note plays every 3 seconds: it starts loud, drops to a quieter held part, then fades out. With the other sources, a NOW bar sweeps across. ' +
+    'Height shows level in dB. The dashed THRESH line is at the same level on IN and OUT. The dotted ORIGINAL PEAK line on OUT shows how loud the loud start was going in. ' +
     'The GR graph starts at 0 dB, where nothing is turned down. It dips as the sound is turned down. ' +
-    'THRESH and RATIO set how deep it dips: the dashed FULL GR line. ATTACK sets how fast it gets there. RELEASE sets how fast it climbs back to 0 dB.',
+    'THRESH and RATIO set how deep it aims: the dashed FULL GR line. ATTACK sets how fast it gets there; a slow ATTACK lets the short loud start through. RELEASE sets how fast it climbs back.',
   // A steady source holds GR still, so the SPEED tray has nothing to show.
   exploreCaptionBySource: {
     // "the CLICK", not "CLICK 120" (owner 2026-11-25, click tempo): its label
@@ -1288,8 +1294,8 @@ const compConfig: FxLabConfig = {
   // engine's 50 ms tone burst gives every SPEED setting its own GR (THRESH
   // −40, 4:1, RELEASE 30: 0.5 ms 14.6 dB, 5 ms 12.7, 25 ms 8.1, 100 ms 1.5;
   // paced to one every 3 s since owner 2026-12-02).
-  // 2026-12-03: the SOUND EVENT is now a 1 kHz tone held 300 ms and ATTACK is
-  // slope only (numbers table: walks/compressionWalk.ts); the line above is history.
+  // 2026-12-03: the SOUND EVENT is now one 1 kHz note with a real ADSR shape
+  // (numbers table: walks/compressionWalk.ts); the lines above are history.
   sources: [SRC_BURST_1K, srcClick(120), srcSine(440), SRC_PINK],
   params: [
     {
@@ -1333,10 +1339,10 @@ const compConfig: FxLabConfig = {
     {
       label: 'ATTACK', paramId: P.attackMs, lessonKey: 'attack', hint: 'how fast it grabs',
       choices: [
-        { label: '0.5 ms FAST', value: 0.5, blurb: 'Turns the sound down almost at once, even the very start of a hit. A drum hit can sound duller.' },
-        { label: '5 ms', value: 5, blurb: 'Quick, but not instant: a little of the start of the sound gets through first.' },
-        { label: '25 ms PUNCH', value: 25, blurb: 'Slower: the start of a hit gets through before it is fully turned down, so the hit keeps its punch.' },
-        { label: '100 ms', value: 100, blurb: 'Slow: the start of the sound gets through. Only the part after it is fully turned down.' },
+        { label: '0.5 ms FAST', value: 0.5, blurb: 'Turns the sound down almost at once, even the loud start of a note. A drum hit can sound duller.' },
+        { label: '5 ms', value: 5, blurb: 'Quick, but not instant: a little of the loud start gets through first.' },
+        { label: '25 ms PUNCH', value: 25, blurb: 'Slower: part of the loud start gets through before it is fully turned down, so a hit keeps its punch.' },
+        { label: '100 ms', value: 100, blurb: 'Slow: most of the loud start gets through. Only what comes after it is fully turned down.' },
       ],
       // Opens at 0.5 ms FAST (owner 2026-12-03, rule 50: "at 20:1 ... the
       // waveform up top should not be going past the threshold level"): at

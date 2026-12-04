@@ -728,6 +728,18 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-12-03 13:12 · ccode · fc39b235
+changed: Compression: 300 ms SOUND EVENT, ATTACK is slope only; display fits; first-sight tour (owner 2026-12-03)
+affects other side: nothing (app drawing, words and tests only; no server change)
+needs: nothing
+
+
+### 2026-12-03 12:21 · ccode · f4dbb323
+changed: Compression: one fixed 1.8 s span (RELEASE tails differ), FULL GR line on the GR graph, ATTACK worded as speed not depth; rulebook 61 (owner 2026-12-03)
+affects other side: nothing (app drawing, words and tests only; no server change)
+needs: nothing
+
+
 ### 2026-12-03 11:32 · ccode · 93061ae4
 changed: Compression + Reverb: "burst" becomes "sound event" in every learner line, the SOURCE button (SOUND EVENT 1 kHz) and the drawing labels; rulebook 58 (owner 2026-12-03)
 affects other side: nothing (JS only, no server change)

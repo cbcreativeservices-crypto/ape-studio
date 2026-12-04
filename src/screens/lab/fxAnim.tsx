@@ -28,7 +28,7 @@
  * ≤12 canvas elements including chrome); parameter changes GLIDE (withTiming
  * shared values / phase-continuous usePhaseClock) so nothing snaps or strobes.
  */
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import {
   BlurMask,
@@ -64,7 +64,7 @@ import {
   scopeOut,
   scopeWindowMs,
 } from './chorusScope';
-import { useStageTextScale } from './rack/stageAspect';
+import { StageGlassUnitsH, useStageTextScale } from './rack/stageAspect';
 import { compSineGrDb } from './compSineGr';
 import { LOUDNESS_STOPS, WAVE_LEVEL_STOPS, levelColor } from '../../features/tools/levelColor';
 import { compGrLevelFrac } from './compBurstGr';
@@ -351,27 +351,38 @@ const PING_DT = 1000 / 48000;
 const PING_N = 240;
 /** The ping's peak amplitude: the lab generators' −20 dBFS. */
 const PING_PEAK = Math.pow(10, DYN_PEAK_DB / 20);
-/** THE SOUND EVENT: a 1 kHz tone held 300 ms (owner 2026-12-03: "The attack
- *  should change the SLOPE of the GR AND NOT the amount" -> "Yes, 300 ms
- *  tone": long enough for every ATTACK to reach FULL GR). Declared up here:
- *  worklets capture their constants when they are defined (compSweepHalf,
- *  below, reads them). */
-const BURST_ON_MS = 300;
+/** THE SOUND EVENT: one 1 kHz note with a real ADSR shape (owner 2026-12-03:
+ *  "the waveform traveling by should have a real ADSR shape to it and not a
+ *  square on/sustain/off block moving across the screen"; picked "Real ADSR,
+ *  true GR"). It RISES in 55 ms to its peak (the loud start), DROPS 12 dB over
+ *  180 ms to the HELD PART, holds 265 ms, and FADES over 300 ms: 800 ms in
+ *  all. The same shape, number for number, as compBurstGr.ts (compNoteAmp),
+ *  which FxLabScreen plays (a test keeps the two in lockstep). Declared up
+ *  here: worklets capture their constants when they are defined. */
+const BURST_ON_MS = 800;
+const NOTE_FADE_IN_MS = 10;
+const NOTE_STEP_MS = 15;
+const NOTE_DROP_AT = 55;
+const NOTE_HOLD_AT = 235;
+const NOTE_FADE_AT = 500;
+const NOTE_START_DB = -50;
+const NOTE_HELD_DB = -32;
 /** ONE BURST EVERY 3 SECONDS (owner 2026-12-02: "slow down the tempo, it is
  *  Way to fast for a new learner"; first "1 burst a second", then, the
  *  crossing still too fast to follow, "1 every 3 s"). The engine's own
  *  burst repeats every 250 ms, so FxLabScreen paces a sine instead (a source's
- *  `paceMs` and `paceOnMs`): it starts the tone every period and turns the
- *  generator OFF after 300 ms. The engine fades every start and stop over
- *  10 ms (Generator.hpp renderInto: env_ ramps 0 → 1 and back), drawn here too. */
+ *  `paceMs`, `paceOnMs` and `paceEnv`): it starts the tone every period,
+ *  writes its level in 15 ms steps to give it the note's shape, and turns the
+ *  generator OFF after 800 ms. */
 const BURST_PERIOD_MS = 3000;
-const BURST_FADE_MS = 10;
 /** THE BURST TRAVELS THROUGH (owner 2026-12-02: the still close-up read as
  *  "an alternate view of the amber version"; picked "The burst travels
  *  through"). Every 3 s, as the burst sounds, it slides IN from the left,
  *  enters COMP and comes OUT amber and turned down, its GR dip travelling
- *  under it; then the box is empty until the next one. The drawing is in slow
- *  motion: the sound event takes COMP_TRIP_MS to cross. OUT is
+ *  under it; then the box is empty until the next one. The sound event takes
+ *  COMP_TRIP_MS to cross (the display no longer says "slow motion": with
+ *  2.2 s of time across OUT the picture moves a little faster than the
+ *  clock, so the words were not true). OUT is
  *  COMP_BURST_SPAN_MS of time wide, and IN uses the same scale. No NOW bar,
  *  no flashing COMP. */
 const COMP_TRIP_MS = 2700;
@@ -381,12 +392,10 @@ const COMP_BURST_DIV_MS = 25;
  *  (owner 2026-12-03: "there is no visual difference between the length of
  *  120 ms and 500 ms RELEASE"). A span that grew with RELEASE made every tail
  *  fill the same share of OUT, erasing the very difference RELEASE makes. The
- *  span fits the 300 ms event plus the longest tail (RELEASE 500 ms: GR is
- *  back under 0.5 dB about 1.7 s after the event ends), so a short RELEASE
- *  ends early and a long one stretches across. The event stays short (under
- *  a seventh of OUT), and ATTACK shows as the SLOPE of the GR's drop, never as
- *  its depth. The argument is kept so a future lab can pass its own longest
- *  RELEASE. */
+ *  span fits the 0.8 s note plus the longest tail (RELEASE 500 ms: GR is back
+ *  under 0.5 dB about 2.0 s after the note starts), so a short RELEASE ends
+ *  early and a long one stretches across. The argument is kept so a future
+ *  lab can pass its own longest RELEASE. */
 const COMP_BURST_SPAN_MS = 2200;
 function compBurstWinMs(_releaseMs: number): number {
   return COMP_BURST_SPAN_MS;
@@ -454,6 +463,16 @@ const COMP_WAVE_H = 90;
 const COMP_GR_GAP = 3;
 const COMP_GR_H = 64;
 export const COMP_FLOW_H = COMP_WAVE_H + COMP_GR_GAP + COMP_GR_H;
+/** THE TALL LAYOUT (owner 2026-12-03: "Yes, taller display"): on the M glass
+ *  (198 units) the wave box and the GR graph both grow, so the note's shape
+ *  and a small change (8:1 against 20:1) are easier to see, and the GR graph
+ *  is labeled every 5 dB. A short phone gets the S glass from the rack and
+ *  keeps the compact layout above. FxLabScreen mirrors the height
+ *  (FX_COMP_FLOW_TALL_H; a test pins the two). */
+const COMP_WAVE_TALL_H = 110;
+const COMP_GR_TALL_H = 85;
+const COMP_GR_PLOT_TALL_H = 66;
+export const COMP_FLOW_TALL_H = COMP_WAVE_TALL_H + COMP_GR_GAP + COMP_GR_TALL_H;
 /** The wave box's top row (IN / OUT chips, line keys) and bottom row (the
  *  note, the time scale): the waves swing between them, on their own line. */
 const COMP_TOP_ROW = 22;
@@ -621,25 +640,39 @@ function compClickGains(thrDb: number, ratio: number, atkMs: number, relMs: numb
   return g;
 }
 
-/** THE SOUND EVENT's level, u ms after it starts: the lab's −20 dBFS, held
- *  BURST_ON_MS, under the engine's 10 ms fade at each end. */
+/** A run of the note's 15 ms level steps from `fromDb`: its amplitude `d` ms
+ *  in. Each step is a straight line in amplitude (the engine's level glide). */
+function noteStepped(d: number, fromDb: number, stepDb: number): number {
+  'worklet';
+  const k = Math.floor(d / NOTE_STEP_MS);
+  const f = d / NOTE_STEP_MS - k;
+  const a = Math.pow(10, (fromDb + k * stepDb) / 20);
+  return a + (Math.pow(10, (fromDb + (k + 1) * stepDb) / 20) - a) * f;
+}
+/** THE SOUND EVENT's amplitude, u ms after it starts (compBurstGr.ts
+ *  compNoteAmp, in lockstep): the rise to the loud start, the drop to the
+ *  held part, the held part, the fade. */
 function burstEnv(u: number): number {
   'worklet';
   if (u < 0 || u >= BURST_ON_MS) return 0;
-  // The engine's linear 10 ms fade at the start and the stop (Generator.hpp).
-  const fIn = u / BURST_FADE_MS;
-  const fOut = (BURST_ON_MS - u) / BURST_FADE_MS;
-  return PING_PEAK * (fIn < 1 ? fIn : fOut < 1 ? fOut : 1);
+  if (u < NOTE_FADE_IN_MS) return (u / NOTE_FADE_IN_MS) * Math.pow(10, NOTE_START_DB / 20);
+  if (u < NOTE_DROP_AT) return noteStepped(u - NOTE_FADE_IN_MS, NOTE_START_DB, 10);
+  if (u < NOTE_HOLD_AT) return noteStepped(u - NOTE_DROP_AT, DYN_PEAK_DB, -1);
+  if (u < NOTE_FADE_AT) return Math.pow(10, NOTE_HELD_DB / 20);
+  return noteStepped(u - NOTE_FADE_AT, NOTE_HELD_DB, -1.5);
 }
 /** THE SOUND EVENT THROUGH THE COMPRESSOR: the GR (dB) in each ms of one
  *  period. THE LAB'S MODEL (owner 2026-12-03: "The attack should change the
  *  SLOPE of the GR AND NOT the amount of GR"): the gain computer gives the GR
  *  the level calls for, (level − THRESH) × (1 − 1/RATIO) over THRESH, and that
  *  GR is smoothed in dB, ATTACK while it deepens and RELEASE while it climbs
- *  back. So every ATTACK reaches the same FULL GR on a held sound; ATTACK only
- *  sets the slope. (The engine's level detector, Effects.hpp, settles a little
- *  shallower at slow ATTACK and fast RELEASE: the native change is queued,
- *  must-do E5.) */
+ *  back. On the note that is the truth of a compressor: ATTACK sets how fast
+ *  the GR chases what the level calls for, and the note's loud start is short,
+ *  so a slow ATTACK does not reach FULL GR before it is over (GR PEAK reads
+ *  lower and the loud start comes out louder); RELEASE sets how fast the GR
+ *  climbs back, during the note's drop and after its end. (The engine's level
+ *  detector, Effects.hpp, smooths the level instead of the GR: the native
+ *  change is queued, must-do E5.) */
 function compBurstGrProfile(thrDb: number, ratio: number, atkMs: number, relMs: number): number[] {
   'worklet';
   const atk = atkMs > 0.1 ? atkMs : 0.1;
@@ -768,8 +801,7 @@ function compSweepHalf(
       // THE BURST: its envelope at its loudest moment in this column; on OUT
       // turned down by the GR the engine applies right then, plus MAKEUP.
       const u0 = (((t - msPerCol / 2) % periodMs) + periodMs) % periodMs;
-      const uc = u0 + msPerCol / 2 < BURST_ON_MS / 2 && u0 + msPerCol > BURST_ON_MS / 2 ? BURST_ON_MS / 2 : u0 + msPerCol / 2;
-      a = burstEnv(uc);
+      a = burstEnv(u0 + msPerCol / 2);
       if (prof !== null && a > 0) a *= Math.pow(10, (mkDb - burstGrAt(prof, t - msPerCol / 2, t + msPerCol / 2)) / 20);
     }
     if (a <= 0) continue;
@@ -2803,7 +2835,13 @@ function CompFlow({
   grLive?: SharedValue<number>;
 }) {
   const ts = useStageTextScale();
-  const hw = COMP_WAVE_H;
+  // The tall layout where the glass has the room (the M glass), else the
+  // compact one (a short phone's S glass). One unit of slack: in FULL SCREEN
+  // the height is the box ÷ the zoom.
+  const tall = useContext(StageGlassUnitsH) >= COMP_FLOW_TALL_H - 1;
+  const hw = tall ? COMP_WAVE_TALL_H : COMP_WAVE_H;
+  const grH = tall ? COMP_GR_TALL_H : COMP_GR_H;
+  const plotH = tall ? COMP_GR_PLOT_TALL_H : COMP_GR_PLOT_H;
   const stageX = w * STAGE_FRAC;
   // ONE clock in real seconds (as DynamicsFlow): the GR graph scrolls at the
   // true speed of the signal, its kicks at the click's real tempo.
@@ -2875,7 +2913,7 @@ function CompFlow({
   const inLen = inX1 - inX0;
   const pathPx = inLen + (outX1 - outX0);
   const grMsPerPx = grWinMs / Math.max(1, gx1 - gx0);
-  const pxPerDb = COMP_GR_PLOT_H / COMP_GR_MAX_DB;
+  const pxPerDb = plotH / COMP_GR_MAX_DB;
 
   /** OUT's loudest sample, linear: the CLICK through the engine's gain on
    *  each of its samples (settled, makeup included); a steady source at its
@@ -3136,8 +3174,9 @@ function CompFlow({
   /** THE FULL GR LINE (owner 2026-12-03: "why does attack time change GR?";
    *  then "Yes, do that"): the depth THRESH and RATIO call for on the sound's
    *  peak, (peak − THRESH) × (1 − 1/RATIO). ATTACK does not change it: ATTACK
-   *  is how fast GR gets there (the slope of the drop). The 300 ms sound event
-   *  is long enough for every ATTACK setting to reach it or come within 1 dB. */
+   *  is how fast GR gets there (the slope of the drop). On the note the loud
+   *  start is short, so a slow ATTACK does not reach this line before it is
+   *  over (GR PEAK, the deepest the GR gets, then reads less than FULL GR). */
   const fullGrDb = Math.max(0, (DYN_PEAK_DB - thresholdDb) * (1 - 1 / Math.max(ratio, 1)));
   /** Where the FULL GR line is; its label sits above it, or under it when the
    *  line is too near the top of the graph for the words to fit. */
@@ -3160,10 +3199,10 @@ function CompFlow({
     }
     for (let x = gx0; x <= gx1 + 0.5; x += divMs / grMsPerPx) {
       p.moveTo(x, COMP_GR_Y0);
-      p.lineTo(x, COMP_GR_Y0 + COMP_GR_PLOT_H);
+      p.lineTo(x, COMP_GR_Y0 + plotH);
     }
     return p;
-  }, [gx0, gx1, pxPerDb, grMsPerPx, divMs]);
+  }, [gx0, gx1, pxPerDb, grMsPerPx, divMs, plotH]);
   /** The GR graph's readout: the CLICK's settled kick, the SINE's steady GR,
    *  the NOISE's deepest. */
   const grPeakDb = useMemo(
@@ -3202,14 +3241,14 @@ function CompFlow({
   // What the IN half is (RN text, ≥ 9 pt). A steady source holds the GR
   // still, so SPEED cannot show on it: TRY CLICK, as Delay and Reverb do.
   const note =
-    sigKind === 1 ? 'TONE · TRY SOUND EVENT' : sigKind === 2 ? 'NOISE · TRY SOUND EVENT' : burst ? '300 ms SOUND EVENT, SLOW MOTION' : `5 ms CLICK · ${Math.round(60000 / periodMs)} BPM`;
+    sigKind === 1 ? 'TONE · TRY SOUND EVENT' : sigKind === 2 ? 'NOISE · TRY SOUND EVENT' : burst ? '0.8 s SOUND EVENT' : `5 ms CLICK · ${Math.round(60000 / periodMs)} BPM`;
 
   // The gutter under IN carries the GR graph's words (glass units).
   const gut = gx0 - 6;
   const lbl = (left: number, top: number, width: number, align: 'left' | 'right' | 'center') => ({
     left: left * ts, top: top * ts, width: width * ts, textAlign: align, fontSize: 9 * ts,
   });
-  const grFloorY = COMP_GR_Y0 + COMP_GR_PLOT_H;
+  const grFloorY = COMP_GR_Y0 + plotH;
   return (
     <View>
       <View ref={waveRef} collapsable={false}>
@@ -3269,10 +3308,10 @@ function CompFlow({
         <View ref={inRef} collapsable={false} pointerEvents="none" style={{ position: 'absolute', left: 0, top: 0, width: (stageX - 8) * ts, height: hw * ts }} />
         <View ref={outRef} collapsable={false} pointerEvents="none" style={{ position: 'absolute', left: (stageX + 8) * ts, top: 0, width: (w - stageX - 8) * ts, height: hw * ts }} />
       </View>
-      <View ref={grRef} collapsable={false} style={{ width: w * ts, height: COMP_GR_H * ts, marginTop: COMP_GR_GAP * ts }}>
-        <Canvas style={{ position: 'absolute', width: w * ts, height: COMP_GR_H * ts }}>
+      <View ref={grRef} collapsable={false} style={{ width: w * ts, height: grH * ts, marginTop: COMP_GR_GAP * ts }}>
+        <Canvas style={{ position: 'absolute', width: w * ts, height: grH * ts }}>
           <Group transform={[{ scale: ts }]}>
-            <RoundedRect x={0} y={0} width={w} height={COMP_GR_H} r={6} color={BG} />
+            <RoundedRect x={0} y={0} width={w} height={grH} r={6} color={BG} />
             <Path path={grGrid} color={FRAME} style="stroke" strokeWidth={1} />
             {/* The 0 dB line in the source peak's colour, as ORIGINAL PEAK on OUT
                 (owner 2026-12-03). */}
@@ -3284,22 +3323,22 @@ function CompFlow({
             {/* The GR graph in the level colors: each depth in the colour of the
                 level that leaves (owner 2026-12-03, rule 53). */}
             <Path path={grPath} opacity={0.45}>
-              <LinearGradient start={vec(0, COMP_GR_Y0)} end={vec(0, COMP_GR_Y0 + COMP_GR_PLOT_H)} colors={GR_BAR_STOPS.map((st) => st.color)} positions={GR_BAR_STOPS.map((st) => st.offset)} />
+              <LinearGradient start={vec(0, COMP_GR_Y0)} end={vec(0, COMP_GR_Y0 + plotH)} colors={GR_BAR_STOPS.map((st) => st.color)} positions={GR_BAR_STOPS.map((st) => st.offset)} />
             </Path>
             <Path path={grPath} style="stroke" strokeWidth={1.3} strokeJoin="round">
-              <LinearGradient start={vec(0, COMP_GR_Y0)} end={vec(0, COMP_GR_Y0 + COMP_GR_PLOT_H)} colors={GR_BAR_STOPS.map((st) => st.color)} positions={GR_BAR_STOPS.map((st) => st.offset)} />
+              <LinearGradient start={vec(0, COMP_GR_Y0)} end={vec(0, COMP_GR_Y0 + plotH)} colors={GR_BAR_STOPS.map((st) => st.color)} positions={GR_BAR_STOPS.map((st) => st.offset)} />
             </Path>
             {/* The GR bar in the house level colors (levelColor.ts): blue at
                 0 dB, climbing to red at the floor, so the deeper the cut the hotter. */}
             <Path path={grCursor} style="stroke" strokeWidth={3} strokeCap="round">
               <LinearGradient
                 start={vec(0, COMP_GR_Y0)}
-                end={vec(0, COMP_GR_Y0 + COMP_GR_PLOT_H)}
+                end={vec(0, COMP_GR_Y0 + plotH)}
                 colors={GR_BAR_STOPS.map((st) => st.color)}
                 positions={GR_BAR_STOPS.map((st) => st.offset)}
               />
             </Path>
-            <RoundedRect x={0.5} y={0.5} width={w - 1} height={COMP_GR_H - 1} r={5.5} color={FRAME} style="stroke" strokeWidth={1} />
+            <RoundedRect x={0.5} y={0.5} width={w - 1} height={grH - 1} r={5.5} color={FRAME} style="stroke" strokeWidth={1} />
           </Group>
         </Canvas>
         <Text style={[flowStyles.note, { fontSize: 10 * ts, left: 6 * ts, top: 1 * ts, color: AMBER }]}>GR (GAIN REDUCTION)</Text>
@@ -3315,8 +3354,11 @@ function CompFlow({
         {/* Written with the minus and dB on every step (owner 2026-12-03: "Make
             sure it is written with the negative: -5dB -10dB -15dB"): the
             graph shows the level being taken away. */}
-        <Text style={[flowStyles.stripTxt, lbl(gut - 40, COMP_GR_Y0 + 10 * pxPerDb - 6, 38, 'right')]}>−10 dB</Text>
-        <Text style={[flowStyles.stripTxt, lbl(gut - 40, COMP_GR_Y0 + 20 * pxPerDb - 6, 38, 'right')]}>−20 dB</Text>
+        {/* Every 5 dB where the tall layout has the room (owner 2026-12-03:
+            "Yes, taller display"), every 10 dB on the compact one. */}
+        {(tall ? [5, 10, 15, 20, 25] : [10, 20]).map((db) => (
+          <Text key={db} style={[flowStyles.stripTxt, lbl(gut - 40, COMP_GR_Y0 + db * pxPerDb - 6, 38, 'right')]}>{`−${db} dB`}</Text>
+        ))}
         <Text style={[flowStyles.stripTxt, lbl(gut - 40, grFloorY - 6, 38, 'right')]}>{`−${COMP_GR_MAX_DB} dB`}</Text>
         {burst ? null : (
           <>

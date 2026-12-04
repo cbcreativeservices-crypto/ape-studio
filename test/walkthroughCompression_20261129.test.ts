@@ -255,7 +255,7 @@ describe('2. budgets and wording', () => {
     // Each spot wraps the part it names (the compressor only: the gate and limiter register nothing).
     const dyn = ANIM.slice(ANIM.indexOf('function DynamicsFlow('), ANIM.indexOf('const DIST_TAB_N'));
     assert.match(dyn, /<View ref=\{waveRef\} collapsable=\{false\}>\s*<FlowScene/, 'comp.wave: the wave box');
-    assert.match(dyn, /<View ref=\{grRef\} collapsable=\{false\} style=\{\{ width: w \* ts, height: COMP_GR_H \* ts/, 'comp.gr: the whole GR strip');
+    assert.match(dyn, /<View ref=\{grRef\} collapsable=\{false\} style=\{\{ width: w \* ts, height: grH \* ts/, 'comp.gr: the whole GR strip');
     assert.match(SCREEN, /<View ref=\{ladderRef\} collapsable=\{false\}[^>]*>\s*<GrLadder/, 'comp.ladder: the ladder');
   });
 });
@@ -328,7 +328,7 @@ describe('3b. one thing at a time (rule 40), as EQ', () => {
     assert.equal(walk.tour[1].id, 'peak');
     assert.equal(tour('peak').anchor, 'comp.out');
     assert.deepEqual(tour('peak').hide, ['comp.gr']);
-    assert.equal(tour('peak').line, 'The dotted ORIGINAL PEAK line shows how loud the sound was going in. The gap between that line and the sound on OUT is how much the compressor turned it down.');
+    assert.equal(tour('peak').line, 'The dotted ORIGINAL PEAK line shows how loud the loud start was going in. The gap between that line and the sound on OUT is how much the compressor turned it down: lower in volume, shown smaller.');
     assert.equal(walk.tour[2].id, 'gr');
     assert.deepEqual(tour('gr').anchor, ['comp.gr', 'comp.ladder']);
     // Owner 2026-12-02: the card names the gray bands the graph now dips under.
@@ -642,9 +642,11 @@ describe('7. words: every instruction names what to tap, what opens, what to pic
     }
     // Where to look: the part of the display the control changes, by its on-screen name.
     // FULL GR is named on the first control that moves it (first-sight rule, owner 2026-12-03).
-    assert.match(tour('thresh').line, /The lower it is, the more is turned down: the GR graph dips deeper, to the FULL GR line\./);
+    assert.match(tour('thresh').line, /At −30 dB only the loud start goes over it\. Lower, GR dips deeper, to the FULL GR line\./);
     // …and the first cards say what a sound event is and what MODEL means, where each is first seen.
-    assert.match(tour('display').line, /each sound event \(a tone\) goes IN, through COMP, and OUT\./);
+    // The ADSR note (owner 2026-12-03, "a real ADSR shape"): its three parts in plain words, on the first card.
+    assert.match(tour('display').line, /each sound event \(one note\) goes IN, through COMP, and OUT\. It starts loud, drops to a quieter held part, then fades\./);
+    assert.doesNotMatch(tour('display').line, /slow motion/i);
     assert.match(tour('readouts').line, /MODEL: worked out from the settings, not measured\./);
     assert.match(tour('env').line, /GR graph/);
     // Rule 56 (owner 2026-12-03, "remove 'under OUT' it is visibly highlighted"): where to look is the highlight, not words.
@@ -660,7 +662,7 @@ describe('7. words: every instruction names what to tap, what opens, what to pic
     assert.doesNotMatch(tour('makeup').line, /past (its|the) dotted outline/, 'at 0.5 ms FAST the spike stays 4 dB under it even at +6 dB');
     assert.match(tour('ratio').line, /turns down what goes over THRESH/);
     // Rule 34: the dynamics words are said in everyday words the first time.
-    assert.match(tour('thresh').line, /^THRESH is the level where the compressor starts turning loud parts down\./);
+    assert.match(tour('thresh').line, /^THRESH is the level where the compressor starts turning the sound down\./);
     assert.match(tour('ratio').line, /RATIO sets how hard the compressor turns down what goes over THRESH\./);
     assert.match(tour('env').line, /They set how fast the volume drops and returns \(GR graph\)\./);
   });
@@ -747,8 +749,10 @@ describe('9. the lab’s CURRENT words, pinned: a content.ts change re-checks th
       // Owner 2026-12-02 ("Start RELEASE at 30 ms + burst shading"): the numbers at RELEASE 30.
       // Owner 2026-12-03 ("The attack should change the SLOPE of the GR AND NOT the amount of GR"; "Yes, 300 ms tone"):
       // one GR PEAK (15.0 dB = FULL GR at the start); step 2 reads the slope, in the order its DO asks (25 ms, then 0.5 ms).
-      'The GR graph dips as each sound event comes out, then climbs back to 0 dB. GR PEAK reads 15.0 dB. On OUT, the sound event is lower in volume, shown smaller than on IN.',
-      'At 25 ms PUNCH, the GR graph slopes down to the dashed FULL GR line. The start of the sound comes out louder, shown taller on OUT. At 0.5 ms FAST, the graph drops straight down to the same line.',
+      // Owner 2026-12-03 ("a real ADSR shape"; picked "Real ADSR, true GR"): the note's loud start reads 15.0 dB, its
+      // held part about 6; at 25 ms PUNCH the GR stops short of FULL GR (12.5 dB), in the order the DO asks.
+      'The GR graph dips deepest at the loud start: GR PEAK reads 15.0 dB. On the held part it stays at about 6 dB, then climbs back to 0 dB. On OUT, the sound is lower in volume, shown smaller than on IN.',
+      'At 25 ms PUNCH, the GR graph slopes down and stops short of the dashed FULL GR line: GR PEAK reads 12.5 dB. The loud start comes out louder, shown taller on OUT. At 0.5 ms FAST it reaches the line.',
       'At −30 dB, GR stays at about 6 dB. At −20 dB it falls to 0.0.',
       'GR reads about 4, 6, 7, then 8 dB. It never passes 10 dB, the amount the tone goes over THRESH.',
       'The sound comes out louder, shown bigger on OUT, but GR stays the same.',
@@ -756,8 +760,8 @@ describe('9. the lab’s CURRENT words, pinned: a content.ts change re-checks th
   });
   it('the WHYs as content.ts has them (age-13 pass, rule 34): ATTACK, RELEASE, THRESH, RATIO and MAKEUP in everyday words', () => {
     assert.deepEqual(src.map((s: { why: string }) => s.why), [
-      'The compressor turns each sound event down where it goes over THRESH. When the sound event ends, it lets go at the RELEASE speed, so GR climbs back to 0 dB.',
-      'ATTACK sets how fast GR reaches its full depth. It does not set how deep: THRESH and RATIO do (FULL GR). With a slower ATTACK, the start of the sound gets through before it is fully turned down.',
+      'The compressor turns down what goes over THRESH. The loud start goes 20 dB over, so it is turned down most. The held part goes 8 dB over, so it is turned down less. When the sound fades under THRESH, GR climbs back to 0 dB.',
+      'ATTACK sets how fast the compressor turns the sound down. THRESH and RATIO set how much it aims for (FULL GR). The loud start is short, so a slower ATTACK does not get there in time, and part of the loud start gets through.',
       'The tone’s loudest moments are near −20 dBFS. With THRESH at −20 dB, nothing goes over it, so the compressor turns nothing down.',
       'A higher RATIO turns down more of the part that goes over THRESH. But it can only turn down that part, so GR never passes 10 dB.',
       'MAKEUP turns the sound up after the compressor. It changes how loud you hear it, not how much is turned down.',
@@ -795,9 +799,9 @@ describe('10. the display, pre-review and owner review 2026-12-01 (rules 36–39
     assert.match(dyn, />0 dB</);
     assert.match(dyn, /`−\$\{COMP_GR_MAX_DB\} dB`/);
     // Owner 2026-12-03: "written with the negative: -5dB -10dB -15dB": the minus sign and dB on every label.
-    // The scale is the GR meter's own 0 to −30 dB (rule 60), labeled every 10 dB, a faint line every 5 dB.
-    assert.match(dyn, />−10 dB</);
-    assert.match(dyn, />−20 dB</);
+    // The scale is the GR meter's own 0 to −30 dB (rule 60), a faint line every 5 dB; labeled every 5 dB on the tall
+    // layout (owner 2026-12-03: "Yes, taller display"), every 10 dB on the compact one.
+    assert.match(dyn, /\{\(tall \? \[5, 10, 15, 20, 25\] : \[10, 20\]\)\.map\(\(db\) => \(\s*<Text key=\{db\} style=\{\[flowStyles\.stripTxt, lbl\(gut - 40, COMP_GR_Y0 \+ db \* pxPerDb - 6, 38, 'right'\)\]\}>\{`−\$\{db\} dB`\}<\/Text>/);
     assert.match(dyn, /for \(let db = 5; db <= COMP_GR_MAX_DB; db \+= 5\) \{/);
     assert.doesNotMatch(dyn, />5<\/Text>|>10<\/Text>/);
     assert.match(dyn, />BAR = NOW</);
@@ -829,13 +833,28 @@ describe('10. the display, pre-review and owner review 2026-12-01 (rules 36–39
     for (const m of dyn.matchAll(/fontSize: ([\d.]+) \* ts/g)) assert.ok(Number(m[1]) >= 9, m[0]);
     for (const m of dyn.matchAll(/<GlassText [^>]*size=\{([\d.]+)\}/g)) assert.ok(Number(m[1]) >= 9, m[0]);
   });
-  it('the display fits the S glass, and the GR ladder beside it is as tall as the display (FxLabScreen mirrors COMP_FLOW_H)', () => {
+  it('the display fits its glass in both layouts, and the GR ladder beside it is as tall as the display (FxLabScreen mirrors both heights)', () => {
     const n = (name: string) => Number(ANIM.match(new RegExp(`const ${name} = (\\d+);`))?.[1]);
     const flowH = n('COMP_WAVE_H') + n('COMP_GR_GAP') + n('COMP_GR_H');
     assert.match(ANIM, /export const COMP_FLOW_H = COMP_WAVE_H \+ COMP_GR_GAP \+ COMP_GR_H;/);
     assert.ok(flowH <= 158, `${flowH}: the S glass draws 158 units`);
     assert.equal(Number(SCREEN.match(/const FX_COMP_FLOW_H = (\d+);/)?.[1]), flowH);
-    assert.match(SCREEN, /\(pollGr === 'comp' \? FX_COMP_FLOW_H : FX_FLOW_PANEL_H\) - 20/);
+    // THE TALL LAYOUT (owner 2026-12-03: "Yes, taller display"): Compression asks for the M glass (200, drawing 198
+    // units); a short phone (window under 700) is dropped to S by the rack and keeps the compact layout.
+    const tallH = n('COMP_WAVE_TALL_H') + n('COMP_GR_GAP') + n('COMP_GR_TALL_H');
+    assert.match(ANIM, /export const COMP_FLOW_TALL_H = COMP_WAVE_TALL_H \+ COMP_GR_GAP \+ COMP_GR_TALL_H;/);
+    assert.ok(tallH <= 198 && tallH > flowH, `${tallH}: the M glass draws 198 units`);
+    assert.equal(Number(SCREEN.match(/const FX_COMP_FLOW_TALL_H = (\d+);/)?.[1]), tallH);
+    assert.match(SCREEN, /size: animOnStage && config\.labId !== 'eq' && config\.pollGr !== 'comp' \? 'S' : 'M',/);
+    assert.match(code('src/screens/lab/rack/RackUnit.tsx'), /const effSize = winH < 700 \? \(size === 'L' \? 'M' : 'S'\) : size;/);
+    // the drawing is told its room and picks its layout by it; every height in it follows
+    assert.match(SCREEN, /\{hasAnim \? <StageGlassUnitsH\.Provider value=\{gh\}>\{anim\}<\/StageGlassUnitsH\.Provider> :/);
+    assert.match(dyn, /const tall = useContext\(StageGlassUnitsH\) >= COMP_FLOW_TALL_H - 1;\s*const hw = tall \? COMP_WAVE_TALL_H : COMP_WAVE_H;\s*const grH = tall \? COMP_GR_TALL_H : COMP_GR_H;\s*const plotH = tall \? COMP_GR_PLOT_TALL_H : COMP_GR_PLOT_H;/);
+    assert.match(dyn, /const pxPerDb = plotH \/ COMP_GR_MAX_DB;/);
+    assert.equal(dyn.match(/COMP_GR_PLOT_H|COMP_GR_H\b|COMP_WAVE_H\b/g)?.length, 3, 'the compact heights appear once each, in the layout pick');
+    // the labels every 5 dB have room: 11 units a step on the tall plot (9 pt text)
+    assert.ok((n('COMP_GR_PLOT_TALL_H') / 30) * 5 >= 11);
+    assert.match(SCREEN, /\(pollGr === 'comp' \? \(gh >= FX_COMP_FLOW_TALL_H - 1 \? FX_COMP_FLOW_TALL_H : FX_COMP_FLOW_H\) : FX_FLOW_PANEL_H\) - 20/);
   });
   it('rule 38: every SOURCE draws the GR graph, honestly: the CLICK’s kicks, the SINE’s steady GR from the engine’s detector, the NOISE’s wander', () => {
     assert.match(dyn, /if \(ping\) \{\s*const aAtk = 1 - Math\.exp\(-PING_DT \/ atk\);/);
@@ -1019,8 +1038,9 @@ describe('13. the GR meter and the GR graph: shown at the start, in time, in the
   const SCREEN = code('src/screens/lab/FxLabScreen.tsx');
   const VIZ = code('src/features/lab/fxViz.tsx');
   it('stopped, the meter shows the MODEL: GR PEAK, the same number the lessons quote', () => {
-    // Owner 2026-12-03: ATTACK changes the slope, not the amount: FULL GR at 0.5 / 5 / 25 ms, 14.1 dB at 100 ms.
-    assert.deepEqual([0.5, 5, 25, 100].map((a) => +compBurstGrPeakDb(-40, 4, a, 30).toFixed(1)), [15, 15, 15, 14.1]);
+    // Owner 2026-12-03 ("Real ADSR, true GR"): on the note a slow ATTACK does not reach FULL GR before the loud
+    // start is over, so GR PEAK reads 15.0 / 14.5 / 12.5 / 8.7 dB.
+    assert.deepEqual([0.5, 5, 25, 100].map((a) => +compBurstGrPeakDb(-40, 4, a, 30).toFixed(1)), [15, 14.5, 12.5, 8.7]);
     assert.match(SCREEN, /model=\{!running && grModel != null\}/);
     assert.match(VIZ, /\{model \? <Text[^>]*>MODEL<\/Text> : null\}/);
     // The MODEL line fits inside the display (seen 2026-12-03 at 375 × 812: the GR head and MODEL were each cut
@@ -1104,26 +1124,44 @@ describe('17. every control moves the display the way a compressor does (rule 59
     assert.ok(out(-40, 20, 0.5, 30) > -40, 'never pushed below THRESH: only the part over it is turned down');
   });
   // Owner 2026-12-03: "why does attack time change GR????? why are you not aware of this???"; "The attack should
-  // change the SLOPE of the GR AND NOT the amount of GR. PLEASE!"
-  it('ATTACK: how FAST GR reaches its full depth, never HOW MUCH. THRESH and RATIO set how much (FULL GR)', async () => {
+  // change the SLOPE of the GR AND NOT the amount of GR. PLEASE!" Then, the same day: "the waveform traveling by
+  // should have a real ADSR shape"; told that on a real ADSR a slow ATTACK reads a lower GR PEAK, picked "Real
+  // ADSR, true GR". So: FULL GR is set by THRESH and RATIO alone; ATTACK is how fast the GR moves toward it; the
+  // note's loud start is short, so a slower ATTACK gets less far before it is over.
+  it('ATTACK: how FAST GR moves toward FULL GR (THRESH and RATIO set that line). The fastest reaches it; a slower one never passes it and lets more of the loud start through', async () => {
     const { compFullGrDb } = await import('../src/screens/lab/compBurstGr.ts');
     for (const [thr, ratio] of [[-40, 4], [-40, 20], [-50, 4], [-30, 2]]) {
       const full = compFullGrDb(thr, ratio);
       assert.ok(Math.abs(full - (-20 - thr) * (1 - 1 / ratio)) < 1e-9);
-      for (const a of [0.5, 5, 25]) assert.ok(Math.abs(gr(thr, ratio, a, 30) - full) < 0.05, `${thr}/${ratio}:1 at ${a} ms: ${gr(thr, ratio, a, 30)} vs ${full}`);
-      // the slowest ATTACK is still on its way when the 300 ms sound ends: within 7% of FULL GR, never past it
-      assert.ok(gr(thr, ratio, 100, 30) <= full && full - gr(thr, ratio, 100, 30) < 0.07 * full);
+      assert.ok(Math.abs(gr(thr, ratio, 0.5, 30) - full) < 0.15, `${thr}/${ratio}:1 at 0.5 ms FAST: ${gr(thr, ratio, 0.5, 30)} vs ${full}`);
+      const peaks = [0.5, 5, 25, 100].map((a) => gr(thr, ratio, a, 30));
+      for (let i = 1; i < peaks.length; i++) assert.ok(peaks[i] < peaks[i - 1] && peaks[i] <= full, `${thr}/${ratio}:1: ${peaks}`);
     }
-    // a slower ATTACK lets more of the START through: OUT's loudest moment is louder, step by step
+    assert.deepEqual([0.5, 5, 25, 100].map((a) => +gr(-40, 4, a, 30).toFixed(1)), [15, 14.5, 12.5, 8.7]);
+    // a slower ATTACK lets more of the LOUD START through: OUT's loudest moment is louder, step by step
     const outs = [0.5, 5, 25, 100].map((a) => out(-40, 4, a, 30));
-    for (let i = 1; i < outs.length; i++) assert.ok(outs[i] > outs[i - 1] + 2, `${outs}`);
-    assert.deepEqual(outs.map((o) => +o.toFixed(1)), [-34.9, -30.2, -23.6, -21]);
+    for (let i = 1; i < outs.length; i++) assert.ok(outs[i] > outs[i - 1] + 1.5, `${outs}`);
+    assert.deepEqual(outs.map((o) => +o.toFixed(1)), [-35, -33.3, -26.9, -22.4]);
   });
-  it('RELEASE: how fast GR climbs back to 0 after the sound drops; it changes neither FULL GR nor OUT’s loudest moment', () => {
+  it('RELEASE: how fast GR climbs back when the sound gets quieter. It changes neither FULL GR nor OUT’s loudest moment; a slow one keeps the held part turned down longer', async () => {
+    const { compBurstHeldGrDb: held, compBurstGrBackMs: back } = await import('../src/screens/lab/compBurstGr.ts');
     for (const rel of [30, 120, 500]) {
       assert.ok(Math.abs(gr(-40, 4, 0.5, rel) - 15) < 0.05);
       assert.ok(Math.abs(out(-40, 4, 0.5, rel) - out(-40, 4, 0.5, 30)) < 1e-9);
     }
+    // the held part (−32 dBFS, 8 dB over THRESH −40) calls for 6 dB: 30 ms gets there, 500 ms is still letting go
+    assert.deepEqual([30, 120, 500].map((r) => +held(-40, 4, 0.5, r).toFixed(1)), [6, 6.5, 10.5]);
+    // …and after the note the GR is back under 0.5 dB about 0.6, 0.8 and 2.0 s after it started
+    assert.deepEqual([30, 120, 500].map((r) => Math.round(back(-40, 4, 0.5, r) / 100) / 10), [0.6, 0.8, 2]);
+  });
+  it('THE HELD PART: turned down less than the loud start (it goes less far over THRESH); with THRESH between the two, only the loud start is turned down', async () => {
+    const { compBurstHeldGrDb: held, COMP_NOTE_PEAK_DB, COMP_NOTE_HELD_DB } = await import('../src/screens/lab/compBurstGr.ts');
+    assert.equal(COMP_NOTE_PEAK_DB, -20);
+    assert.equal(COMP_NOTE_HELD_DB, -32);
+    assert.ok(Math.abs(held(-40, 4, 0.5, 30) - 6) < 0.05, 'the held part goes 8 dB over: 8 × (1 − 1/4) = 6 dB');
+    assert.deepEqual([1, 2, 4, 8, 20].map((r) => +held(-40, r, 0.5, 30).toFixed(1)), [0, 4, 6, 7, 7.6]);
+    assert.deepEqual([-50, -45, -40, -30, -20].map((t) => +held(t, 4, 0.5, 30).toFixed(1)), [13.5, 9.8, 6, 0, 0]);
+    assert.ok(gr(-30, 4, 0.5, 30) > 7 && held(-30, 4, 0.5, 30) < 0.05, 'THRESH −30: the loud start is turned down, the held part is not');
   });
   it('MAKEUP: OUT louder by exactly MAKEUP; GR unchanged', () => {
     assert.ok(Math.abs(out(-40, 4, 0.5, 30, 6) - out(-40, 4, 0.5, 30) - 6) < 1e-9);
@@ -1145,16 +1183,18 @@ describe('18. one fixed time span: every RELEASE tail fits, and 30, 120 and 500 
   // the length of 120 ms and 500 ms RELEASE" (a span that followed RELEASE hid the difference; rule 60).
   const { compBurstGrPeakDb: _g } = await import('../src/screens/lab/compBurstGr.ts');
   const span = Number(ANIM.match(/const COMP_BURST_SPAN_MS = (\d+);/)?.[1]);
-  it('the span is fixed and fits the 500 ms tail after the 300 ms event; the event is under a seventh of OUT', () => {
+  it('the span is fixed and fits the 0.8 s note and its 500 ms RELEASE tail; the note is well under half of OUT', async () => {
+    const { compBurstGrBackMs: back, COMP_NOTE_MS } = await import('../src/screens/lab/compBurstGr.ts');
     assert.match(ANIM, /function compBurstWinMs\(_releaseMs: number\): number \{\s*return COMP_BURST_SPAN_MS;/);
-    // the model's GR climbs back as 15 dB × e^(−t/RELEASE): under 0.5 dB after RELEASE × ln(30)
-    assert.ok(span >= 300 + 500 * Math.log(15 / 0.5), String(span));
-    assert.ok(300 / span < 1 / 7);
+    // at the lab's own settings the slowest RELEASE is back under 0.5 dB inside the span
+    assert.ok(back(-40, 4, 0.5, 500) < span, `${back(-40, 4, 0.5, 500)} ms in a ${span} ms span`);
+    assert.ok(COMP_NOTE_MS / span < 0.4);
   });
-  it('the GR tail ends at clearly different places for RELEASE 30, 120 and 500 ms', () => {
-    // where GR has fallen to 0.5 dB, as a share of OUT (about 0.18, 0.32 and 0.91)
-    const ends = [30, 120, 500].map((r) => (300 + r * Math.log(15 / 0.5)) / span);
-    assert.ok(ends[1] - ends[0] > 0.1 && ends[2] - ends[1] > 0.3, ends.map((e) => e.toFixed(2)).join(' '));
+  it('the GR tail ends at clearly different places for RELEASE 30, 120 and 500 ms', async () => {
+    const { compBurstGrBackMs: back } = await import('../src/screens/lab/compBurstGr.ts');
+    // where GR is back under 0.5 dB, as a share of OUT (about 0.28, 0.38 and 0.93)
+    const ends = [30, 120, 500].map((r) => back(-40, 4, 0.5, r) / span);
+    assert.ok(ends[1] - ends[0] > 0.08 && ends[2] - ends[1] > 0.3, ends.map((e) => e.toFixed(2)).join(' '));
     assert.ok(ends[2] < 1, 'the 500 ms tail ends inside OUT');
   });
   it('the scale, the divisions and the span label follow the span', () => {
@@ -1166,7 +1206,7 @@ describe('18. one fixed time span: every RELEASE tail fits, and 30, 120 and 500 
 
 // Owner 2026-12-03: "why does attack time change GR?" → "Yes, do that": the FULL GR line on the GR graph is the depth
 // THRESH and RATIO call for; ATTACK never moves it — ATTACK is how fast GR gets there (rule 59 truth sheet).
-describe('19. FULL GR: set by THRESH and RATIO, never by ATTACK', () => {
+describe('19. FULL GR: set by THRESH and RATIO, never moved by ATTACK', () => {
   it('drawn from THRESH and RATIO only, dashed, named with its depth', () => {
     assert.match(ANIM, /const fullGrDb = Math\.max\(0, \(DYN_PEAK_DB - thresholdDb\) \* \(1 - 1 \/ Math\.max\(ratio, 1\)\)\);/);
     assert.match(ANIM, /\}, \[thrG, ratG, gx0, gx1, pxPerDb\]\);/);
@@ -1174,10 +1214,69 @@ describe('19. FULL GR: set by THRESH and RATIO, never by ATTACK', () => {
     const dyn = ANIM.slice(ANIM.indexOf('const fullGrPath'), ANIM.indexOf('const grGrid'));
     assert.doesNotMatch(dyn, /atk|attack/i, 'ATTACK never moves FULL GR');
   });
-  it('the words say ATTACK is speed, not depth', () => {
-    assert.match(step('compression.attack').why, /ATTACK sets how fast GR reaches its full depth\. It does not set how deep: THRESH and RATIO do \(FULL GR\)\./);
-    assert.match(step('compression.attack').notice, /slopes down to the dashed FULL GR line[\s\S]*drops straight down to the same line/);
-    // no learner line gives ATTACK its own GR number any more
+  it('the words say ATTACK is a speed and FULL GR is what THRESH and RATIO aim for; on the note a slower ATTACK stops short of it', () => {
+    assert.match(step('compression.attack').why, /ATTACK sets how fast the compressor turns the sound down\. THRESH and RATIO set how much it aims for \(FULL GR\)\. The loud start is short, so a slower ATTACK does not get there in time/);
+    assert.match(step('compression.attack').notice, /slopes down and stops short of the dashed FULL GR line: GR PEAK reads 12\.5 dB[\s\S]*At 0\.5 ms FAST it reaches the line\./);
+    // the numbers of the old 50 ms burst are gone from every learner line
     for (const t of [...walk.tour.map((c) => c.line), ...(LAB_LESSONS.compression.steps ?? []).flatMap((s: { do: string; notice: string; why: string }) => [s.do, s.notice, s.why])]) assert.doesNotMatch(t, /14\.6|12\.7|8\.1/, t);
+  });
+});
+
+// Owner 2026-12-03: "GR display should alwasy follow attack-{hold if any}- release settings. This will be the same for
+// the gate, the limiter, etc..." (rulebook 63). The compressor has no HOLD. Its GR graph, GR meter and OUT are drawn
+// from ONE profile (compBurstGrProfile); here that profile is held to the two settings, ms by ms.
+describe('20. the GR display follows ATTACK and RELEASE (rule 63)', () => {
+  const lift = (name: string): string => {
+    const m = ANIM.match(new RegExp(`function ${name}\\([\\s\\S]*?\\n\\}\\n`));
+    assert.ok(m, `${name} not found`);
+    return m[0].replace(/\): (number|number\[\]) \{/, ') {').replace(/: number(?=[,)])/g, '').replace(/: number\[\](?=[,)])/g, '').replace(/(const|let) (\w+): number\[\] =/g, '$1 $2 =');
+  };
+  const M = new Function(
+    [
+      'const DYN_PEAK_DB = -20, BURST_ON_MS = 800, BURST_PERIOD_MS = 3000;',
+      'const NOTE_FADE_IN_MS = 10, NOTE_STEP_MS = 15, NOTE_DROP_AT = 55, NOTE_HOLD_AT = 235, NOTE_FADE_AT = 500, NOTE_START_DB = -50, NOTE_HELD_DB = -32;',
+      ...['dynGrDb', 'noteStepped', 'burstEnv', 'compBurstGrProfile'].map(lift),
+      'return { prof: compBurstGrProfile };',
+    ].join('\n'),
+  )() as { prof: (thr: number, ratio: number, atk: number, rel: number) => number[] };
+  const SETTINGS: [number, number][] = [];
+  for (const a of [0.5, 5, 25, 100]) for (const r of [30, 120, 500]) SETTINGS.push([a, r]);
+  it('it never deepens faster than ATTACK allows, and never climbs back faster than RELEASE allows, at every SPEED setting', () => {
+    for (const [atk, rel] of SETTINGS) {
+      const p = M.prof(-40, 4, atk, rel);
+      const aAtk = 1 - Math.exp(-1 / atk);
+      const aRel = 1 - Math.exp(-1 / rel);
+      for (let m = 1; m < p.length; m++) {
+        const d = p[m] - p[m - 1];
+        // toward FULL GR (15 dB) at most: one ATTACK step of what is left
+        if (d > 0) assert.ok(d <= aAtk * (15 - p[m - 1]) + 1e-9, `ATTACK ${atk}: +${d.toFixed(3)} dB in 1 ms at ${m} ms`);
+        // toward 0 dB at most: one RELEASE step of what is there
+        else assert.ok(-d <= aRel * p[m - 1] + 1e-9, `RELEASE ${rel}: ${d.toFixed(3)} dB in 1 ms at ${m} ms`);
+      }
+    }
+  });
+  it('after the note fades under THRESH the climb back is the RELEASE setting itself: one RELEASE time later, 37% of the GR is left', () => {
+    for (const [atk, rel] of SETTINGS) {
+      const p = M.prof(-40, 4, atk, rel);
+      const from = 600; // the fade crosses THRESH −40 dB about 580 ms in: nothing is called for after that
+      assert.ok(Math.abs(p[from + rel] / p[from] - Math.exp(-1)) < 0.01, `ATTACK ${atk} / RELEASE ${rel}: ${(p[from + rel] / p[from]).toFixed(3)}`);
+    }
+  });
+  it('the drop is the ATTACK setting: a faster ATTACK is at least as deep, ms for ms, while the note rises to its loud start', () => {
+    for (let m = 0; m < 55; m++) {
+      const g = [0.5, 5, 25, 100].map((a) => M.prof(-40, 4, a, 30)[m]);
+      for (let i = 1; i < g.length; i++) assert.ok(g[i] <= g[i - 1] + 1e-9, `${m} ms: ${g}`);
+    }
+    // a slow ATTACK is still deepening on the held part, long after the loud start
+    const slow = M.prof(-40, 4, 100, 500);
+    const peakAt = slow.indexOf(Math.max(...slow));
+    assert.ok(peakAt > 100 && peakAt < 500, String(peakAt));
+  });
+  it('ONE profile draws the GR graph, the GR meter and OUT, so all three follow the same two settings', () => {
+    assert.match(ANIM, /compBurstGrProfile\(thrG\.value, ratG\.value, atkG\.value, relG\.value\)/);
+    assert.match(ANIM, /const d = b0 \+ dt <= 0 \? 0 : burstGrAt\(prof, b0 < 0 \? 0 : b0, b0 \+ dt\);/, 'the GR graph');
+    assert.match(ANIM, /return b < 0 \? 0 : burstGrAt\(burstProf\.value, b, b \+ 1\);/, 'the GR meter');
+    assert.match(ANIM, /compBurstTape\(p, outX0, outX1, inLen, compTripFront\(u, pathPx, sPx\), sPx, A, mid, topLin, burstProf\.value, mkG\.value\);/, 'OUT');
+    assert.match(read('docs/walkthrough/CALLOUT_RULEBOOK.md'), /63\. \*\*The GR display always follows the ATTACK, HOLD \(if any\) and RELEASE settings\.\*\*/);
   });
 });
