@@ -307,7 +307,7 @@ describe('2. budgets and wording', () => {
     assert.match(eq, /<View ref=\{inRef\}[^>]*style=\{\{ position: 'absolute', left: 0, top: 0, width: \(stageX - 8\) \* ts, height: hw \* ts \}\}/, 'eq.in: left of the bar');
     assert.match(eq, /<View ref=\{outRef\}[^>]*style=\{\{ position: 'absolute', left: \(stageX \+ 8\) \* ts, top: 0, width: \(w - stageX - 8\) \* ts, height: hw \* ts \}\}/, 'eq.out: right of the bar');
     assert.match(eq, /<View ref=\{graphRef\} collapsable=\{false\} style=\{\{ width: w \* ts, height: sh \* ts/, 'eq.graph: the whole strip');
-    assert.match(eq, /<View ref=\{centerRef\}[^>]*style=\{\{ position: 'absolute', left: \(dotX - 11\) \* ts, top: EQ_PT \* ts, width: 22 \* ts, height: \(EQ_PB - EQ_PT\) \* ts \}\}/, 'eq.center: round the dot');
+    assert.match(eq, /<View ref=\{centerRef\}[^>]*style=\{\{ position: 'absolute', left: \(dotX - 11\) \* ts, top: EQ_PT \* ts, width: 22 \* ts, height: \(pb - EQ_PT\) \* ts \}\}/, 'eq.center: round the dot');
     // The dot is the band's center frequency (its cutoff on a pass filter).
     assert.match(eq, /const centerHz = bands\.length === 1 \? bands\[0\]\.freq : EQ_TONE_HZ;/);
     assert.match(eq, /const dotX = eqCurveX\(centerHz, x0, x1\);/);
@@ -1043,7 +1043,7 @@ describe('12. the owner-approved rewrites (2026-11-30; rule 35 and the GAIN / Q 
     // HIGH-PASS locks both (ignoredBy), and its line runs off the graph's floor (fxAnim, owner 2026-12-01).
     assert.match(EQ, /if \(id === EQ_GAIN && pass\) return/);
     assert.match(EQ, /if \(id === EQ_Q && v\[EQ_TYPE\] === EQ_BAND_TYPES\.highPass\) return/);
-    assert.match(ANIM, /if \(pen\) line\.lineTo\(pt\.x, EQ_PB\);/);
+    assert.match(ANIM, /if \(pen\) line\.lineTo\(pt\.x, pb\);/);
   });
 });
 

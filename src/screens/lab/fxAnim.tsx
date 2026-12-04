@@ -1074,6 +1074,10 @@ const EQ_TONE_IN = 0.24;
 const EQ_STRIP_H = 92;
 const EQ_STRIP_GAP = 3;
 const EQ_WAVE_H = FLOW_H - 44 - EQ_STRIP_GAP;
+/** The whole EQ drawing on a phone, and the glass height over which it grows
+ *  to fill (the phone's M glass draws 198 units; a tablet's is taller). */
+const EQ_FLOW_H = EQ_WAVE_H + EQ_STRIP_GAP + EQ_STRIP_H;
+const EQ_FILL_OVER = 210;
 /** The strip's ± dB: the lab's GAIN tops out at ±12 dB, which fills it. */
 const EQ_STRIP_RANGE_DB = 12;
 // Owner 2026-12-01: the line graph is the FREQUENCY GRAPH ("EQ curves" are the
@@ -1091,8 +1095,18 @@ const EQ_HZ_ROW: readonly (readonly [number, string])[] = [
 
 function EqFlow({ w, h, active, label, bands, src }: { w: number; h: number; active: boolean; label: string; bands: EqBandSpec[]; src?: FxSrc }) {
   const ts = useStageTextScale();
-  const hw = EQ_WAVE_H; // the wave box (h stays FLOW_H for every other lab)
   void h;
+  // A TALLER GLASS IS FILLED (owner 2026-12-03, on the Compression display at
+  // tablet width: "Yes, fill it"; then for the other effect labs: "Yes, fill
+  // them"). The EQ lab asks for the M glass; on a tablet or a desktop window
+  // the rack gives that glass a share of the window's height, and this
+  // 166-unit drawing sat between two empty bands. Over the phone's M glass
+  // (198 units) the wave box and the FREQUENCY GRAPH grow in their own
+  // proportion to fill it; the graph's plot takes the extra height, its
+  // word rows keep their size. On a phone nothing changes.
+  const glassH = useContext(StageGlassUnitsH);
+  const fillH = glassH > EQ_FILL_OVER ? Math.floor(glassH) : EQ_FLOW_H;
+  const hw = fillH > EQ_FLOW_H ? Math.round((fillH - EQ_STRIP_GAP) * (EQ_WAVE_H / (EQ_WAVE_H + EQ_STRIP_H))) : EQ_WAVE_H; // the wave box
   const stageX = w * STAGE_FRAC;
   const phase = usePhaseClock(active, 0.5);
   // The gain the band gives the tone — the EXACT fxViz curve math, linear.
@@ -1114,11 +1128,13 @@ function EqFlow({ w, h, active, label, bands, src }: { w: number; h: number; act
   // trying to show with the green line"): the strip says what it is, LOUDER /
   // NO CHANGE / QUIETER, an RTA-style Hz row, LOW / MIDS / HIGH, and names
   // the dot "the test tone".
-  const sh = EQ_STRIP_H;
+  const sh = fillH - EQ_STRIP_GAP - hw;
+  /** The plot's bottom: the rows of words under it keep their height. */
+  const pb = EQ_PB + (sh - EQ_STRIP_H);
   const x0 = EQ_GUT;
   const x1 = w - 12;
-  const mid = (EQ_PT + EQ_PB) / 2;
-  const halfH = (EQ_PB - EQ_PT) / 2;
+  const mid = (EQ_PT + pb) / 2;
+  const halfH = (pb - EQ_PT) / 2;
   // THE DOT is the band's CENTER FREQUENCY, the middle of the band (owner
   // 2026-12-01); on a pass filter, its cutoff. It sits on the line there.
   const centerHz = bands.length === 1 ? bands[0].freq : EQ_TONE_HZ;
@@ -1141,14 +1157,14 @@ function EqFlow({ w, h, active, label, bands, src }: { w: number; h: number; act
       const pt = pts[i];
       if (pt.db >= floor) {
         if (!pen) {
-          if (i > 0) line.moveTo(pt.x, EQ_PB);
+          if (i > 0) line.moveTo(pt.x, pb);
           else line.moveTo(pt.x, pt.y);
           if (i > 0) line.lineTo(pt.x, pt.y);
           pen = true;
         } else line.lineTo(pt.x, pt.y);
       } else {
         clipped = true;
-        if (pen) line.lineTo(pt.x, EQ_PB);
+        if (pen) line.lineTo(pt.x, pb);
         pen = false;
       }
     }
@@ -1164,7 +1180,7 @@ function EqFlow({ w, h, active, label, bands, src }: { w: number; h: number; act
     for (const [f] of EQ_HZ_ROW) {
       const x = eqCurveX(f, x0, x1);
       ticks.moveTo(x, EQ_PT);
-      ticks.lineTo(x, EQ_PB + 2);
+      ticks.lineTo(x, pb + 2);
     }
     // Where the band is (owner 2026-11-25, audit B17): at GAIN 0 dB the curve is
     // flat, so a short amber centre line shows FREQ on the strip whatever the gain.
@@ -1172,13 +1188,13 @@ function EqFlow({ w, h, active, label, bands, src }: { w: number; h: number; act
     const mark = Skia.Path.Make();
     if (markHz != null) {
       const x = eqCurveX(markHz, x0, x1);
-      for (let y = EQ_PT; y < EQ_PB; y += 6) {
+      for (let y = EQ_PT; y < pb; y += 6) {
         mark.moveTo(x, y);
-        mark.lineTo(x, Math.min(EQ_PB, y + 3));
+        mark.lineTo(x, Math.min(pb, y + 3));
       }
     }
     return { line, area, dots, ticks, mark };
-  }, [bands, x0, x1, mid, halfH, dotX, dotY]);
+  }, [bands, x0, x1, mid, halfH, dotX, dotY, pb]);
   // The walk lights these by name (spots.ts free-form dotted ids): the drawing
   // says where its own parts are, so the spots stay right at every size.
   const waveRef = useRef<View>(null);
@@ -1262,17 +1278,17 @@ function EqFlow({ w, h, active, label, bands, src }: { w: number; h: number; act
         <Text style={[flowStyles.note, { fontSize: 10.5 * ts, left: 6 * ts, top: 2 * ts }]}>{EQ_STRIP_TITLE}</Text>
         <Text style={[flowStyles.stripTxt, lbl(2, EQ_PT - 2, EQ_GUT - 6, 'right')]}>LOUDER</Text>
         <Text style={[flowStyles.stripTxt, lbl(2, mid - 6, EQ_GUT - 6, 'right')]}>NO CHANGE</Text>
-        <Text style={[flowStyles.stripTxt, lbl(2, EQ_PB - 11, EQ_GUT - 6, 'right')]}>QUIETER</Text>
-        <Text style={[flowStyles.stripDim, lbl(2, EQ_PB + 3, EQ_GUT - 20, 'right')]}>Hz</Text>
+        <Text style={[flowStyles.stripTxt, lbl(2, pb - 11, EQ_GUT - 6, 'right')]}>QUIETER</Text>
+        <Text style={[flowStyles.stripDim, lbl(2, pb + 3, EQ_GUT - 20, 'right')]}>Hz</Text>
         {EQ_HZ_ROW.map(([f, t]) => (
-          <Text key={f} style={[flowStyles.stripTxt, lbl(eqCurveX(f, x0, x1) - 15, EQ_PB + 3, 30, 'center')]}>
+          <Text key={f} style={[flowStyles.stripTxt, lbl(eqCurveX(f, x0, x1) - 15, pb + 3, 30, 'center')]}>
             {t}
           </Text>
         ))}
-        <Text style={[flowStyles.stripDim, lbl(x0, EQ_PB + 16, 120, 'left')]}>LOW PITCH (BASS)</Text>
-        <Text style={[flowStyles.stripDim, lbl((x0 + x1) / 2 - 30, EQ_PB + 16, 60, 'center')]}>MIDS</Text>
-        <Text style={[flowStyles.stripDim, lbl(x1 - 120, EQ_PB + 16, 120, 'right')]}>HIGH PITCH (TREBLE)</Text>
-        <View ref={centerRef} collapsable={false} pointerEvents="none" style={{ position: 'absolute', left: (dotX - 11) * ts, top: EQ_PT * ts, width: 22 * ts, height: (EQ_PB - EQ_PT) * ts }} />
+        <Text style={[flowStyles.stripDim, lbl(x0, pb + 16, 120, 'left')]}>LOW PITCH (BASS)</Text>
+        <Text style={[flowStyles.stripDim, lbl((x0 + x1) / 2 - 30, pb + 16, 60, 'center')]}>MIDS</Text>
+        <Text style={[flowStyles.stripDim, lbl(x1 - 120, pb + 16, 120, 'right')]}>HIGH PITCH (TREBLE)</Text>
+        <View ref={centerRef} collapsable={false} pointerEvents="none" style={{ position: 'absolute', left: (dotX - 11) * ts, top: EQ_PT * ts, width: 22 * ts, height: (pb - EQ_PT) * ts }} />
         <Text style={[flowStyles.note, lbl(dotX - 96, dotY <= mid ? mid + 2 : mid - 13, 92, 'right')]}>{isPass ? 'cutoff frequency' : 'center frequency'}</Text>
       </View>
     </View>

@@ -21,7 +21,9 @@ test('EQ hero: the curve has its own strip, never drawn inside the wave box', ()
   const eq = block(anim, 'function EqFlow(', '// ─────────────────────────────────────────────────────────── delay flow ──');
   const scene = block(eq, '<FlowScene', '</FlowScene>');
   assert.doesNotMatch(scene, /curve\./, 'no curve path inside the wave box');
-  assert.match(eq, /const hw = EQ_WAVE_H;/);
+  // On a phone the wave box is EQ_WAVE_H; on a taller glass (a tablet) it grows with it (owner 2026-12-03, "Yes, fill
+  // them"; test/fxFillTallGlass_20261203).
+  assert.match(eq, /const hw = fillH > EQ_FLOW_H \? Math\.round\(\(fillH - EQ_STRIP_GAP\) \* \(EQ_WAVE_H \/ \(EQ_WAVE_H \+ EQ_STRIP_H\)\)\) : EQ_WAVE_H;/);
   assert.match(anim, /const EQ_WAVE_H = FLOW_H - 44 - EQ_STRIP_GAP;/);
 });
 
