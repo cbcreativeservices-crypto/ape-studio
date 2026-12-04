@@ -276,7 +276,10 @@ describe('3. tour: one card per thing on screen, in screen order', () => {
     const cards = walk.tour.filter((c) => (c.introduces ?? []).some((a) => /^(key:|lane:|play$)/.test(a)));
     assert.deepEqual(cards.map((c) => controlOf((c.introduces ?? [])[0])), ['thresh', 'ratio', 'env', 'makeup', 'src', 'play']);
     // 2026-12-03: 'peak' (the dotted ORIGINAL PEAK line) has its own card, before the GR graph it leads to.
-    assert.deepEqual(walk.tour.map((c) => c.id), ['display', 'peak', 'gr', 'readouts', 'thresh', 'ratio', 'env', 'makeup', 'src', 'play']);
+    // 2026-12-03 evening: one fact per card. The note's three parts ('event'), the HARD KNEE ('knee', after RATIO,
+    // which it needs) and FULL GR ('fullgr', leading into SPEED) each have a card, so that no owner-worded card
+    // had to be rewritten into fragments to make room for them.
+    assert.deepEqual(walk.tour.map((c) => c.id), ['display', 'event', 'peak', 'gr', 'readouts', 'thresh', 'ratio', 'knee', 'fullgr', 'env', 'makeup', 'src', 'play']);
     for (const c of walk.tour) assert.ok(!asList(c.anchor).includes('dock'), c.id);
   });
   it('RATCHET: THRESH’s key and slider are ONE card that pulses the slider; no two cards in a row ask for the same action', () => {
@@ -325,18 +328,35 @@ describe('3b. one thing at a time (rule 40), as EQ', () => {
     assert.deepEqual(tour('display').hide, ['comp.gr']);
     // Owner 2026-12-03 ("Things need to make as much sense the first time they are seen or introduced"): the dotted
     // ORIGINAL PEAK line, on screen from the first card, has its own card; the gap it shows on OUT leads to the GR graph.
-    assert.equal(walk.tour[1].id, 'peak');
-    assert.equal(tour('peak').anchor, 'comp.out');
+    // The note's three parts, lit on IN, where the note is still as it was made. Nouns, never "drops" or "fades":
+    // those read as the compressor acting on it (owner 2026-12-03 evening: "THIS READ WRING NOW").
+    assert.equal(walk.tour[1].id, 'event');
+    assert.equal(tour('event').anchor, 'comp.in');
+    assert.deepEqual(tour('event').hide, ['comp.gr']);
+    assert.equal(tour('event').line, 'Each sound event is one note. On IN, before the compressor, it has three parts: a short loud start at the front, then a quieter held part, shown smaller, then a fade at the end.');
+    assert.doesNotMatch(tour('event').line, /drops|fades|starts loud/);
+    // The gap is the loud start's (on the held part the gap to the line is 17 dB while GR is 9), and the card
+    // compares IN with OUT, so the whole wave box is lit.
+    assert.equal(walk.tour[2].id, 'peak');
+    assert.equal(tour('peak').anchor, 'comp.wave');
     assert.deepEqual(tour('peak').hide, ['comp.gr']);
-    assert.equal(tour('peak').line, 'The dotted ORIGINAL PEAK line shows how loud the loud start was going in. The gap between that line and the sound on OUT is how much the compressor turned it down: lower in volume, shown smaller.');
-    assert.equal(walk.tour[2].id, 'gr');
+    assert.equal(tour('peak').line, 'The dotted ORIGINAL PEAK line shows how high the loud start reached on IN. On OUT it is lower in volume, shown smaller. The gap between them is how much its loudest moment was turned down.');
+    assert.equal(walk.tour[3].id, 'gr');
     assert.deepEqual(tour('gr').anchor, ['comp.gr', 'comp.ladder']);
     // Owner 2026-12-02: the card names the gray bands the graph now dips under.
     // Owner 2026-12-03 ("it should be triggering on only once the threshold is surpassed"): the reference point (0 dB,
     // nothing turned down) and the trigger (over THRESH) come before the change (rule 55).
-    // …and it names the HARD KNEE the graph is labeled with, the first time the graph is lit (rule 62; owner: "Yes, add it").
-    assert.equal(tour('gr').line, 'The GR (GAIN REDUCTION) graph and meter stay at 0 dB (decibels), nothing turned down, until the sound is over THRESH (a HARD KNEE). Then they dip: deeper is more turned down. GR PEAK: the deepest dip.');
-    for (const c of walk.tour.slice(2)) assert.equal(c.hide, undefined, `${c.id}: hides nothing`);
+    // OWNER'S WORDING, LOCKED (test/ownerWording_compression_20261203): the reference point first, then "the more the
+    // sound is turned down". The HARD KNEE has its own card after RATIO (owner: "Yes, add it").
+    assert.equal(tour('gr').line, 'The GR (GAIN REDUCTION) graph and the GR meter start at 0 dB (decibels): nothing turned down. The deeper they dip, the more the sound is turned down. GR PEAK is the deepest dip.');
+    for (const c of walk.tour.slice(3)) assert.equal(c.hide, undefined, `${c.id}: hides nothing`);
+    // The knee is about LEVEL, not time: true at every ATTACK setting. Never a "sharp start" (that reads as ATTACK).
+    assert.equal(tour('knee').line, 'HARD KNEE means there is no in-between: a sound just under THRESH is not turned down at all, and a sound just over it already gets the full RATIO.');
+    assert.doesNotMatch(tour('knee').line, /sharp|at once|fast|slow/i);
+    assert.ok(walk.tour.findIndex((c) => c.id === 'knee') > walk.tour.findIndex((c) => c.id === 'ratio'), 'the knee card needs RATIO');
+    // FULL GR: how much, set by THRESH and RATIO; SPEED sets how fast the graph dips TOWARD it (a slow ATTACK may not reach it).
+    assert.equal(tour('fullgr').line, 'The dashed FULL GR line shows how much THRESH and RATIO say to turn the loud start down. SPEED, the next control, sets how fast the GR graph dips toward that line and how fast it climbs back to 0 dB.');
+    assert.equal(walk.tour[walk.tour.findIndex((c) => c.id === 'fullgr') + 1].id, 'env', 'FULL GR leads into SPEED');
   });
 });
 
@@ -374,7 +394,7 @@ describe('4. tap targets: named, registered, in word order', () => {
     }
   });
   it('the tour cards pulse their own key; the steps pulse key → chip → next key', () => {
-    for (const c of walk.tour.filter((x) => !['display', 'peak', 'gr', 'readouts'].includes(x.id))) assert.deepEqual(c.tapTargets, (c.introduces ?? []).slice(0, 1), c.id);
+    for (const c of walk.tour.filter((x) => !['display', 'event', 'peak', 'gr', 'readouts', 'knee', 'fullgr'].includes(x.id))) assert.deepEqual(c.tapTargets, (c.introduces ?? []).slice(0, 1), c.id);
     assert.deepEqual(step('compression.play').tapTargets, ['lane:thresh', 'key:env', 'chip:attack', 'key:src', 'chip:src', 'play']);
     assert.deepEqual(step('compression.attack').tapTargets, ['lane:thresh', 'key:env', 'chip:attack']);
     assert.deepEqual(step('compression.threshold').tapTargets, ['play', 'key:env', 'chip:attack', 'key:src', 'chip:src', 'lane:ratio', 'lane:thresh']);
@@ -644,8 +664,8 @@ describe('7. words: every instruction names what to tap, what opens, what to pic
       assert.ok(c.line.split(/(?<=\.)\s+/).length >= 2, `${c.id}: the result is its own sentence`);
     }
     // Where to look: the part of the display the control changes, by its on-screen name.
-    // FULL GR is named on the first control that moves it (first-sight rule, owner 2026-12-03).
-    assert.match(tour('thresh').line, /At −25 dB only the loud start goes over it\. Lower, GR dips deeper, to the FULL GR line\./);
+    // The owner's reviewed THRESH card (2026-12-03 morning), whole sentences; FULL GR has its own card.
+    assert.equal(tour('thresh').line, 'THRESH is the level where the compressor starts turning loud parts down. Drag the slider from −50 to −10 dB. The lower the dashed line, the more is turned down: the GR graph dips deeper.');
     // OWNER'S WORDING, LOCKED. The first card is the sentence the owner corrected on 2026-12-03 ("so it comes out
     // lower in volume, shown smaller in the display"). That afternoon it was rewritten to describe the note's shape
     // ("It starts loud, drops to a quieter held part, then fades") and his words were dropped; he caught it the same
@@ -654,7 +674,9 @@ describe('7. words: every instruction names what to tap, what opens, what to pic
     assert.equal(tour('display').line, 'On the display, each sound event goes IN, through COMP, and OUT. Over the dashed THRESH (THRESHOLD) line it is turned down: lower in volume, shown smaller on OUT.');
     assert.doesNotMatch(tour('display').line, /starts loud|held part|fades|one note/);
     assert.doesNotMatch(tour('display').line, /slow motion/i);
-    assert.match(tour('readouts').line, /MODEL: worked out from the settings, not measured\./);
+    // The owner's reviewed readouts card (2026-12-03 morning), whole sentences. MODEL is explained on the PLAY card.
+    assert.equal(tour('readouts').line, 'The readouts show THRESH (THRESHOLD), RATIO and GR: the level where the compressor starts, how hard it turns the sound down, and how much it is turning it down now. Long-press one for its lesson.');
+    assert.match(tour('play').line, /stopped, they show the MODEL\./);
     assert.match(tour('env').line, /GR graph/);
     // Rule 56 (owner 2026-12-03, "remove 'under OUT' it is visibly highlighted"): where to look is the highlight, not words.
     assert.ok([tour('makeup').anchor].flat().includes('comp.out' as never));
@@ -669,7 +691,7 @@ describe('7. words: every instruction names what to tap, what opens, what to pic
     assert.doesNotMatch(tour('makeup').line, /past (its|the) dotted outline/, 'at 0.5 ms FAST the spike stays 4 dB under it even at +6 dB');
     assert.match(tour('ratio').line, /turns down what goes over THRESH/);
     // Rule 34: the dynamics words are said in everyday words the first time.
-    assert.match(tour('thresh').line, /^THRESH is the level where the compressor starts turning the sound down\./);
+    assert.match(tour('thresh').line, /^THRESH is the level where the compressor starts turning loud parts down\./);
     assert.match(tour('ratio').line, /RATIO sets how hard the compressor turns down what goes over THRESH\./);
     assert.match(tour('env').line, /They set how fast the volume drops and returns \(GR graph\)\./);
   });
@@ -760,8 +782,8 @@ describe('9. the lab’s CURRENT words, pinned: a content.ts change re-checks th
       // Owner 2026-12-03 ("a real ADSR shape"; picked "Real ADSR, true GR"): the note's loud start reads 15.0 dB, its
       // held part about 9; at 25 ms PUNCH the loud start gets through and the held part after it is turned down
       // (owner: "that way the 25 ms PUNCH setting shows the transient pass above and then compress the signal after it").
-      'The GR graph dips deepest at the loud start: GR PEAK reads 15.0 dB. On the held part it stays at about 9 dB, then climbs back to 0 dB. On OUT, the sound is lower in volume, shown smaller than on IN.',
-      'At 25 ms PUNCH, the loud start gets through: it stands tall on OUT. Then the GR graph slopes down: the held part is turned down. At 0.5 ms FAST, the graph drops at once: the loud start is flattened.',
+      'GR PEAK reads 15.0 dB: the GR graph dips deepest at the loud start. On the held part it stays about 9 dB down, then climbs back to 0 dB. On OUT, the sound is lower in volume, shown smaller than on IN.',
+      'At 25 ms PUNCH, the first moments of the loud start get through: on OUT they come out louder than at FAST, shown taller. Then the held part is turned down. At 0.5 ms FAST, they are turned down too.',
       'At −30 dB, GR stays at about 6 dB. At −20 dB it falls to 0.0.',
       'GR reads about 4, 6, 7, then 8 dB. It never passes 10 dB, the amount the tone goes over THRESH.',
       'The sound comes out louder, shown bigger on OUT, but GR stays the same.',
@@ -769,8 +791,8 @@ describe('9. the lab’s CURRENT words, pinned: a content.ts change re-checks th
   });
   it('the WHYs as content.ts has them (age-13 pass, rule 34): ATTACK, RELEASE, THRESH, RATIO and MAKEUP in everyday words', () => {
     assert.deepEqual(src.map((s: { why: string }) => s.why), [
-      'The compressor turns down what goes over THRESH. The loud start goes 20 dB over, so it is turned down most. The held part goes 12 dB over, so it is turned down less. When the sound fades under THRESH, GR climbs back to 0 dB.',
-      'ATTACK begins when the sound goes over THRESH. It sets how fast the compressor then turns the sound down. The loud start is short, so at 25 ms most of it gets through first. That keeps the punch of a hit.',
+      'At RATIO 4:1, every 4 dB over THRESH comes out as 1 dB over. The loud start is 20 dB over and is turned down 15 dB. The held part is 12 dB over and is turned down 9 dB. Loud and quiet parts come out closer together.',
+      'The ATTACK time begins when the sound goes over THRESH. It sets how fast the compressor turns the sound down. At 25 ms, the first moments of the loud start get through before being turned down. On a drum, that strong start is called punch.',
       'The tone’s loudest moments are near −20 dBFS. With THRESH at −20 dB, nothing goes over it, so the compressor turns nothing down.',
       'A higher RATIO turns down more of the part that goes over THRESH. But it can only turn down that part, so GR never passes 10 dB.',
       'MAKEUP turns the sound up after the compressor. It changes how loud you hear it, not how much is turned down.',
@@ -1248,8 +1270,11 @@ describe('19. FULL GR: set by THRESH and RATIO, never moved by ATTACK', () => {
     assert.doesNotMatch(dyn, /atk|attack/i, 'ATTACK never moves FULL GR');
   });
   it('the words say ATTACK begins once the sound is over THRESH and is a speed; at 25 ms PUNCH the loud start gets through', () => {
-    assert.match(step('compression.attack').why, /^ATTACK begins when the sound goes over THRESH\. It sets how fast the compressor then turns the sound down\. The loud start is short, so at 25 ms most of it gets through first\./);
-    assert.match(step('compression.attack').notice, /At 25 ms PUNCH, the loud start gets through: it stands tall on OUT\.[\s\S]*the held part is turned down\. At 0\.5 ms FAST, the graph drops at once: the loud start is flattened\./);
+    // "most of it gets through" was false (the loud start lasts 40 ms, longer than the 25 ms ATTACK): it gets
+    // through before it is FULLY turned down. The owner's words: "attack time BEGINS then".
+    assert.equal(step('compression.attack').why, 'The ATTACK time begins when the sound goes over THRESH. It sets how fast the compressor turns the sound down. At 25 ms, the first moments of the loud start get through before being turned down. On a drum, that strong start is called punch.');
+    assert.doesNotMatch(step('compression.attack').why, /most of it/);
+    assert.equal(step('compression.attack').notice, 'At 25 ms PUNCH, the first moments of the loud start get through: on OUT they come out louder than at FAST, shown taller. Then the held part is turned down. At 0.5 ms FAST, they are turned down too.');
     // the numbers of the old 50 ms burst are gone from every learner line
     for (const t of [...walk.tour.map((c) => c.line), ...(LAB_LESSONS.compression.steps ?? []).flatMap((s: { do: string; notice: string; why: string }) => [s.do, s.notice, s.why])]) assert.doesNotMatch(t, /14\.6|12\.7|8\.1/, t);
   });
@@ -1363,7 +1388,7 @@ describe('21. the compressor techniques the display must be able to show', async
   it('SLOW ATTACK (100 ms): the loud start passes whole, and the held part comes out loud and sinks; the rulebook says the settings must look as different as they are', () => {
     assert.ok(PEAK - outPk(-40, 4, 100, 30) < 1.5, 'the loud start loses about 1 dB');
     assert.match(read('docs/walkthrough/CALLOUT_RULEBOOK.md'), /THE ATTACK SETTINGS MUST LOOK AS DIFFERENT AS THEY ARE: 100 ms is four times 25 ms/);
-    assert.match(COMP, /label: '100 ms', value: 100, blurb: 'Slow: the loud start gets through, and the held part comes out loud at first, then sinks as the GR builds over about 0\.2 seconds\.'/);
+    assert.match(COMP, /label: '100 ms', value: 100, blurb: 'Slow: the loud start gets through, and the held part comes out loud at first\. Then it is turned down little by little, over about 0\.2 seconds\.'/);
   });
   it('LEVEL MATCHING (MAKEUP): OUT louder by exactly MAKEUP; GR unchanged', () => {
     assert.ok(Math.abs(outPk(-40, 4, 0.5, 30, 6) - outPk(-40, 4, 0.5, 30) - 6) < 1e-9);

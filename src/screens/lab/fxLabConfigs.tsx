@@ -141,7 +141,7 @@ const SRC_BURST_1K = {
   paceOnMs: COMP_NOTE_ENV.offMs,
   paceEnv: COMP_NOTE_ENV,
   walkKey: 'burst',
-  blurb: 'One 1 kHz note, once every 3 seconds, with silence between. It starts loud, drops to a quieter held part, then fades out, like a real note. The loud start is short, so it shows what each ATTACK setting catches.',
+  blurb: 'One 1 kHz note, once every 3 seconds, with silence between. It has a short loud start, a quieter held part and a fade at the end, like a real note. The loud start is short, so it shows what each ATTACK setting catches.',
 };
 const srcClick = (bpm: number) => ({ label: `CLICK ${bpm}`, short: `${bpm} BPM`, gen: { mode: GEN_MODES.click, clickBpm: bpm }, blurb: 'A dry click with silence between hits — echoes, tails and pumping have nowhere to hide.' });
 
@@ -1269,8 +1269,8 @@ const compConfig: FxLabConfig = {
   exploreCaption:
     'The compressor turns down only the part of the sound that goes over THRESH. Drag THRESH lower: the sound goes further over it, so more is turned down. ' +
     'The sound flows from left to right: IN, through COMP, and OUT. ' +
-    'With SOUND EVENT 1 kHz, one note plays every 3 seconds: it starts loud, drops to a quieter held part, then fades out. With the other sources, a NOW bar sweeps across. ' +
-    'Height shows level in dB. The dashed THRESH line is at the same level on IN and OUT. The dotted ORIGINAL PEAK line on OUT shows how loud the loud start was going in. ' +
+    'With SOUND EVENT 1 kHz, one note plays every 3 seconds. It has three parts: a short loud start, a quieter held part, and a fade at the end. With the other sources, a NOW bar sweeps across. ' +
+    'Height shows level in dB. The dashed THRESH line is at the same level on IN and OUT. The dotted ORIGINAL PEAK line on OUT shows how high the loud start reached going in. ' +
     'The GR graph stays at 0 dB, where nothing is turned down, until the sound goes over THRESH (a hard knee). Then the ATTACK time begins and the graph dips. ' +
     'THRESH and RATIO set how deep it aims: the dashed FULL GR line. ATTACK sets how fast it gets there: at 25 ms PUNCH the loud start gets through and the held part after it is turned down. RELEASE sets how fast it climbs back.',
   // A steady source holds GR still, so the SPEED tray has nothing to show.
@@ -1342,7 +1342,7 @@ const compConfig: FxLabConfig = {
         { label: '0.5 ms FAST', value: 0.5, blurb: 'Turns the sound down almost at once, even the loud start of a note. A drum hit can sound duller.' },
         { label: '5 ms', value: 5, blurb: 'Quick, but not instant: a little of the loud start gets through first.' },
         { label: '25 ms PUNCH', value: 25, blurb: 'Slower: part of the loud start gets through before it is fully turned down, so a hit keeps its punch.' },
-        { label: '100 ms', value: 100, blurb: 'Slow: the loud start gets through, and the held part comes out loud at first, then sinks as the GR builds over about 0.2 seconds.' },
+        { label: '100 ms', value: 100, blurb: 'Slow: the loud start gets through, and the held part comes out loud at first. Then it is turned down little by little, over about 0.2 seconds.' },
       ],
       // Opens at 0.5 ms FAST (owner 2026-12-03, rule 50: "at 20:1 ... the
       // waveform up top should not be going past the threshold level"): at

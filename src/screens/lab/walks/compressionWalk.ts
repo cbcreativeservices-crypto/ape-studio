@@ -218,6 +218,17 @@ export const COMPRESSION_WALK: Walk | undefined = {
       // Rule 40 (as EQ): only the wave box is lit; the GR graph is covered
       // until its own card (next) explains it.
       .map((c) => ({ ...c, anchor: 'comp.wave' as const, hide: ['comp.gr' as const] })),
+    // The note's three parts get a card of their own (owner 2026-12-03 evening: the first card is his
+    // wording and stays as it is; a new fact goes on another card). Lit on IN, where the note is still
+    // as it was made: nouns, not "drops" or "fades", which read as the compressor acting on it.
+    {
+      id: 'event',
+      anchor: 'comp.in',
+      hide: ['comp.gr'],
+      title: 'THE SOUND EVENT',
+      line: 'Each sound event is one note. On IN, before the compressor, it has three parts: a short loud start at the front, then a quieter held part, shown smaller, then a fade at the end.',
+      requires: [BURST_ON_GLASS],
+    },
     // The dotted ORIGINAL PEAK line gets its own card before the GR graph (owner
     // 2026-12-03: "Things need to make as much sense the first time they are
     // seen or introduced"; "help to teach and make connections"): it was on
@@ -225,10 +236,10 @@ export const COMPRESSION_WALK: Walk | undefined = {
     // OUT is the very thing the GR graph (next card) measures.
     {
       id: 'peak',
-      anchor: 'comp.out',
+      anchor: 'comp.wave',
       hide: ['comp.gr'],
       title: 'ORIGINAL PEAK',
-      line: 'The dotted ORIGINAL PEAK line shows how loud the loud start was going in. The gap between that line and the sound on OUT is how much the compressor turned it down: lower in volume, shown smaller.',
+      line: 'The dotted ORIGINAL PEAK line shows how high the loud start reached on IN. On OUT it is lower in volume, shown smaller. The gap between them is how much its loudest moment was turned down.',
       requires: [BURST_ON_GLASS],
     },
     {
@@ -237,16 +248,17 @@ export const COMPRESSION_WALK: Walk | undefined = {
       // "this should also be showing the vertical GR meter on the far right").
       anchor: ['comp.gr', 'comp.ladder'],
       title: 'THE GR GRAPH',
-      // Owner 2026-12-03 ("it should be triggering on only once the threshold is surpassed"): the card says the graph
-      // stays at 0 dB until the sound is over THRESH, and names that as the HARD KNEE the graph is labeled with
-      // (owner: "Yes, add it"), the first time the graph is lit (rule 62).
-      line: 'The GR (GAIN REDUCTION) graph and meter stay at 0 dB (decibels), nothing turned down, until the sound is over THRESH (a HARD KNEE). Then they dip: deeper is more turned down. GR PEAK: the deepest dip.',
+      // OWNER'S WORDING, LOCKED (test/ownerWording_compression_20261203). He set the reference point first
+      // ("explain 0dB so then the Deeper means more makes sense") and the words "the more the sound is turned
+      // down" on 2026-12-03. The HARD KNEE has a card of its own after RATIO, not squeezed into this one.
+      line: 'The GR (GAIN REDUCTION) graph and the GR meter start at 0 dB (decibels): nothing turned down. The deeper they dip, the more the sound is turned down. GR PEAK is the deepest dip.',
       requires: [BURST_ON_GLASS],
     },
     ...tourWith({
       readouts: {
-        // MODEL is under the GR readout from the start: said here, where it is first lit.
-        line: 'The readouts show THRESH, RATIO and GR: where the compressor starts, how hard it works, and how much it turns down. MODEL: worked out from the settings, not measured. Long-press one for its lesson.',
+        // The owner's reviewed sentence (2026-12-03 morning). MODEL is explained on the PLAY card, in a whole
+        // sentence; squeezing it in here had turned this card into fragments ("how hard it works").
+        line: 'The readouts show THRESH (THRESHOLD), RATIO and GR: the level where the compressor starts, how hard it turns the sound down, and how much it is turning it down now. Long-press one for its lesson.',
         introduces: ['bezel:thresh', 'bezel:ratio', 'bezel:gr'],
         // About the readouts, true whatever the settings: assumes nothing.
         requires: [],
@@ -257,10 +269,10 @@ export const COMPRESSION_WALK: Walk | undefined = {
     {
       id: 'thresh',
       // The whole wave box is lit (was the IN half only): THRESH's line runs across IN and OUT, and what it
-      // changes is seen on OUT. FULL GR is named here, on the first control that moves it.
+      // changes is seen on OUT. The owner's reviewed wording; FULL GR has a card of its own after RATIO.
       anchor: ['lane:thresh', 'key:thresh', 'bezel:thresh', 'comp.wave', 'comp.gr'],
       title: 'THRESH',
-      line: 'THRESH is the level where the compressor starts turning the sound down. Drag the slider from −50 to −10 dB. At −25 dB only the loud start goes over it. Lower, GR dips deeper, to the FULL GR line.',
+      line: 'THRESH is the level where the compressor starts turning loud parts down. Drag the slider from −50 to −10 dB. The lower the dashed line, the more is turned down: the GR graph dips deeper.',
       introduces: ['lane:thresh', 'key:thresh'],
       tapTargets: ['lane:thresh'],
       requires: [BURST_ON_GLASS],
@@ -279,6 +291,27 @@ export const COMPRESSION_WALK: Walk | undefined = {
       requires: [BURST_ON_GLASS],
       // Rule 57: at 1:1 nothing is turned down, so SPEED would show nothing.
       nextRequires: [{ rule: { param: 'ratio', min: 4 }, restore: 'Before NEXT, drag RATIO back up to 4:1 or higher, so the sound is turned down and the SPEED settings can be seen on the GR graph.', tap: ['lane:ratio'] }],
+    },
+    // The knee (the HARD KNEE label, owner 2026-12-03: "Yes, add it"). A knee is about LEVEL, not time: the
+    // full RATIO applies as soon as the level is over THRESH. A first draft called it a "sharp start", which
+    // on a time graph reads as ATTACK (both independent readers caught it). So it comes after RATIO, which
+    // it needs, and it is true at every ATTACK setting.
+    {
+      id: 'knee',
+      anchor: ['comp.gr', 'comp.wave'],
+      title: 'HARD KNEE',
+      line: 'HARD KNEE means there is no in-between: a sound just under THRESH is not turned down at all, and a sound just over it already gets the full RATIO.',
+      requires: [BURST_ON_GLASS],
+    },
+    // FULL GR, a line on the graph from the first card, named once both controls that set it have been
+    // tried, and just before SPEED: THRESH and RATIO set how far, SPEED sets how fast (owner 2026-12-03:
+    // "The attack should change the SLOPE of the GR AND NOT the amount of GR").
+    {
+      id: 'fullgr',
+      anchor: 'comp.gr',
+      title: 'FULL GR',
+      line: 'The dashed FULL GR line shows how much THRESH and RATIO say to turn the loud start down. SPEED, the next control, sets how fast the GR graph dips toward that line and how fast it climbs back to 0 dB.',
+      requires: [BURST_ON_GLASS],
     },
     controlCard(
       'env',
