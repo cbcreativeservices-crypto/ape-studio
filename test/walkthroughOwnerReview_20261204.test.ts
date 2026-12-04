@@ -69,7 +69,22 @@ describe('2. the CLICK travels: no static bars with a moving bar over them', () 
   });
 });
 
-describe('3. only one "First" on a card', () => {
+describe('3. only one "First": on a card, and in the whole guide', () => {
+  // The second ruling, the same day, after the fix had covered one card only: "IN INSTRUCTIONS: first, first,
+  // first. after the first 'first' all the next steps should be 'next'.... change those instruction cue
+  // beginnings only".
+  it('step 1 leads with "First"; steps 2 and 3, with THRESH still wrong, lead with "Next" and the same words after it', () => {
+    const wrong = { ...START, thresh: -50 };
+    const leadOf = (i: number) => RQ.cardAsks({ kind: 'do', at: i, step: walk.steps[i], n: i + 1 } as never, wrong).doNow?.lead ?? [];
+    assert.deepEqual(leadOf(0), ['First, drag the THRESH slider to −40 dB.']);
+    assert.deepEqual(leadOf(1), ['Next, drag the THRESH slider to −40 dB.']);
+    assert.deepEqual(leadOf(2), ['Next, drag the THRESH slider to −40 dB.']);
+  });
+  it('only the cue word changes: the engine swaps "First, " for "Next, " and touches nothing else', () => {
+    assert.deepEqual(RQ.leadForStep(['First, do A.', 'Then do B.'], 1), ['First, do A.', 'Then do B.']);
+    assert.deepEqual(RQ.leadForStep(['First, do A.', 'Then do B.'], 4), ['Next, do A.', 'Then do B.']);
+    assert.deepEqual(RQ.leadForStep(['Tap SOURCE.'], 4), ['Tap SOURCE.']);
+  });
   it('the slider hint has no "first" of its own', () => {
     assert.match(HOST, /laneHint: \(label: string\) => `Tap \$\{label\} to put it on the slider\.`,/);
     assert.doesNotMatch(HOST, /first to put it on the slider\.`/);
@@ -189,5 +204,16 @@ describe('the rule is written where the next builder reads it', () => {
   it('rulebook 65: the seven rulings', () => {
     assert.match(BOOK, /65\. \*\*What the owner's 2026-12-04 review of a finished guide ruled, for every lab\.\*\*/);
     for (const re of [/never taught as a concept/, /Nothing stands still under something that moves/, /ONE “First”|ONE "First"/, /never cut off/, /lit, never left under the dim/, /says so, in green/, /ends with a conclusion/]) assert.match(BOOK, re);
+    assert.match(BOOK, /ONE "First" in the whole guide\./);
+    assert.match(BOOK, /after the first 'first' all the next steps should be 'next'/);
+  });
+  it('rulebook 66 to 70: what the whole Compression guide taught (owner 2026-12-04: "learn from all change requests")', () => {
+    assert.match(BOOK, /66\. \*\*Understand the owner's point before fixing it: reproduce what he saw\.\*\*/);
+    assert.match(BOOK, /67\. \*\*Fix what was named, and only that\. Any other change needs evidence\.\*\*/);
+    assert.match(BOOK, /68\. \*\*When something is removed or replaced, remove everything built for it\.\*\*/);
+    assert.match(BOOK, /69\. \*\*Walk the guide the two ways a learner can\.\*\*/);
+    assert.match(BOOK, /70\. \*\*The owner always knows where the work stands\.\*\*/);
+    // Rule 68, applied to this rulebook: the removed FULL GR line is not described as a line that exists.
+    assert.doesNotMatch(BOOK, /FULL GR, a line that ATTACK never moves/);
   });
 });

@@ -735,7 +735,10 @@ describe('G2. one card asks for each thing once (rule 13)', () => {
     assert.deepEqual(doNow?.lead, [], 'the DO does not ask for RLS (or ▶) a second time');
     // On a phone, with no NOTICE above: the DO asks for both, once each.
     const alone = RQ.cardAsks({ kind: 'do', at: 0, step: next, n: 2 } as View, s);
-    assert.deepEqual(alone.doNow?.lead, ['First, tap RLS and pick 20 ms CHATTER.', `Then${RQ.THEN_COMMA_BEFORE_VERB ? ',' : ''} tap the play button at the top to play it.`]);
+    // Step 2 of a guide: the cue is "Next", never a second "First" (owner 2026-12-04; rulebook 65c).
+    assert.deepEqual(alone.doNow?.lead, ['Next, tap RLS and pick 20 ms CHATTER.', `Then${RQ.THEN_COMMA_BEFORE_VERB ? ',' : ''} tap the play button at the top to play it.`]);
+    const asFirst = RQ.cardAsks({ kind: 'do', at: 0, step: next, n: 1 } as View, s);
+    assert.equal(asFirst.doNow?.lead[0], 'First, tap RLS and pick 20 ms CHATTER.', 'on step 1 the same line opens with First');
   });
   for (const walk of WALKS) {
     it(`RATCHET ${walk.id}: no card asks for the same thing twice, whatever is broken (web and phone)`, () => {
@@ -753,12 +756,33 @@ describe('G2. one card asks for each thing once (rule 13)', () => {
           for (const blocked of [undefined, { playing: 'grayed' }]) {
             const s = apply(ok, [bv]);
             const { restore, doNow } = RQ.cardAsks(v, s, blocked);
-            const keepAsked = (step.keep ?? []).filter((k) => doNow?.lead.includes(k.hint) || doNow?.lead.includes(`Then ${k.hint.slice(7)}`)).map((k) => k.rule);
+            const keepAsked = (step.keep ?? []).filter((k) => doNow?.lead.includes(k.hint) || doNow?.lead.includes(`Then ${k.hint.slice(7)}`) || doNow?.lead.includes(`Next, ${k.hint.slice(7)}`)).map((k) => k.rule);
             const asks = [...(restore?.where === 'notice' ? restore.rules : []), ...(doNow?.rules ?? []), ...keepAsked].map((x) => JSON.stringify(x));
             const dup = asks.filter((a, j) => asks.indexOf(a) !== j);
             if (dup.length) bad.push(`${step.id} (${bv[0]} broken${blocked ? ', web' : ''}): asked twice ${dup.join(', ')}`);
             if (blocked && asks.some((a) => a.includes('"playing"'))) bad.push(`${step.id}: asks for ▶ on the web beside its blocked line`);
           }
+        }
+      });
+      assert.deepEqual(bad, []);
+    });
+    // ONE "FIRST" IN THE WHOLE GUIDE (owner 2026-12-04: "IN INSTRUCTIONS: first, first, first. after the first
+    // 'first' all the next steps should be 'next'"; rulebook 65c). Whatever is left wrong, a later step's card
+    // never opens with "First": its cue is "Next". Step 1 keeps "First".
+    it(`RATCHET ${walk.id}: only step 1 may say "First"; every later step's lead line says "Next"`, () => {
+      const bad: string[] = [];
+      walk.steps.forEach((step, i) => {
+        const rules = [...(step.requires ?? []), ...(step.keep ?? [])].map((r) => r.rule);
+        let ok: State = {};
+        for (const r of rules) ok = apply(ok, movesOf(r));
+        for (const r of rules) {
+          const bv = breakValue(E.ruleLeaves(r)[0]);
+          if (!bv) continue;
+          const lead = RQ.cardAsks({ kind: 'do', at: i, step, n: i + 1 } as View, apply(ok, [bv])).doNow?.lead ?? [];
+          lead.forEach((l, j) => {
+            if (/\bfirst\b/i.test(l) && (i > 0 || j > 0)) bad.push(`${step.id} (${bv[0]} broken): ${l}`);
+          });
+          if (i > 0 && lead.length && !/^(Next, |Then\b)/.test(lead[0]) && /^First\b/.test(RQ.stepDoNow(step, apply(ok, [bv])).lead[0] ?? '')) bad.push(`${step.id}: ${lead[0]}`);
         }
       });
       assert.deepEqual(bad, []);

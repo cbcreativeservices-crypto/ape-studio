@@ -202,6 +202,17 @@ export function stepDoNow(step: WalkStep, state: WalkState, onCard?: { asked?: r
 }
 
 /**
+ * ONE "FIRST" IN THE WHOLE GUIDE (owner 2026-12-04: "IN INSTRUCTIONS: first, first, first. after the first
+ * 'first' all the next steps should be 'next'"). A lead line opens with "First, …" on step 1 only. On every
+ * later step the same line opens with "Next, …": the learner has already done a first thing. Only the cue
+ * word changes; the rest of the line, and the "Then …" lines after it, stay as written.
+ */
+export const LATER_STEP_CUE = 'Next, ';
+export function leadForStep(lead: readonly string[], n: number): string[] {
+  return lead.map((l, i) => (i === 0 && n > 1 && l.startsWith('First, ') ? `${LATER_STEP_CUE}${l.slice(7)}` : l));
+}
+
+/**
  * Everything one card asks for right now, each ask ONCE (G2): the waiting
  * NOTICE's restore lines, then the DO's preconditions and keep hints without
  * the ones the restore already asks, and nothing the page says cannot be done
@@ -212,7 +223,7 @@ export function cardAsks(v: WalkView, state: WalkState, blocked?: Blocked): { re
   const doNow = v.kind === 'do' ? stepDoNow(v.step, state, { asked: restore?.where === 'notice' ? restore.rules : [], blocked }) : null;
   return {
     restore: restore ? { ...restore, lines: restore.lines.map((l) => liveWords(l, state)) } : null,
-    doNow: doNow ? { ...doNow, lead: doNow.lead.map((l) => liveWords(l, state)), text: liveWords(doNow.text, state) } : null,
+    doNow: doNow ? { ...doNow, lead: leadForStep(doNow.lead, v.kind === 'do' ? v.n : 1).map((l) => liveWords(l, state)), text: liveWords(doNow.text, state) } : null,
   };
 }
 
