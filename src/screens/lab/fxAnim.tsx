@@ -2845,10 +2845,17 @@ function CompFlow({
   // The tall layout where the glass has the room (the M glass), else the
   // compact one (a short phone's S glass). One unit of slack: in FULL SCREEN
   // the height is the box ÷ the zoom.
-  const tall = useContext(StageGlassUnitsH) >= COMP_FLOW_TALL_H - 1;
-  const hw = tall ? COMP_WAVE_TALL_H : COMP_WAVE_H;
-  const grH = tall ? COMP_GR_TALL_H : COMP_GR_H;
-  const plotH = tall ? COMP_GR_PLOT_TALL_H : COMP_GR_PLOT_H;
+  const glassH = useContext(StageGlassUnitsH);
+  const tall = glassH >= COMP_FLOW_TALL_H - 1;
+  // A TALLER GLASS IS FILLED (owner 2026-12-03: "Yes, fill it"): on a tablet or
+  // a desktop window the rack gives the glass a share of the window's height,
+  // and the display sat between two empty bands. The wave box and the GR graph
+  // now grow in the tall layout's own proportion (110 to 85) to fill it; at
+  // the M glass (198 units) this is the tall layout itself.
+  const fillH = tall ? Math.max(COMP_FLOW_TALL_H, Math.floor(glassH)) : COMP_FLOW_H;
+  const hw = tall ? Math.round((fillH - COMP_GR_GAP) * (COMP_WAVE_TALL_H / (COMP_WAVE_TALL_H + COMP_GR_TALL_H))) : COMP_WAVE_H;
+  const grH = tall ? fillH - COMP_GR_GAP - hw : COMP_GR_H;
+  const plotH = tall ? grH - (COMP_GR_TALL_H - COMP_GR_PLOT_TALL_H) : COMP_GR_PLOT_H;
   const stageX = w * STAGE_FRAC;
   // ONE clock in real seconds (as DynamicsFlow): the GR graph scrolls at the
   // true speed of the signal, its kicks at the click's real tempo.

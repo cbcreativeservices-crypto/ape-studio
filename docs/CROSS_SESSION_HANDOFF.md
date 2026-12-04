@@ -728,6 +728,12 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-12-03 16:27 · ccode · 0b028376
+changed: Compression: the sound event is a transient plus a body, so 25 ms PUNCH lets the loud start through; the trigger and the techniques table in the rulebook (owner 2026-12-03)
+affects other side: nothing (JS, words and tests only; no server, store or native change). Also covers fa057de2 of the same day (first ADSR note, taller display, web preview memory fix).
+needs: nothing. For the next store build, must-do E5: a real note envelope in Generator.hpp and the compressor detector change.
+
+
 ### 2026-12-03 13:12 · ccode · fc39b235
 changed: Compression: 300 ms SOUND EVENT, ATTACK is slope only; display fits; first-sight tour (owner 2026-12-03)
 affects other side: nothing (app drawing, words and tests only; no server change)

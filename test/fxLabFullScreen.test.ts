@@ -70,7 +70,7 @@ describe('FX labs — full screen', () => {
     // ladder stands exactly as tall as the display beside it.
     // Owner review 2026-12-01: the compressor's display is taller (fxAnim
     // COMP_FLOW_H: the zoomed wave box and its GR graph), so its ladder is too.
-    assert.match(stage, /height=\{Math\.max\(60,\s*Math\.min\(gh - 26,\s*\(pollGr === 'comp' \? \(gh >= FX_COMP_FLOW_TALL_H - 1 \? FX_COMP_FLOW_TALL_H : FX_COMP_FLOW_H\) : FX_FLOW_PANEL_H\) - 20\)\)\}/, 'ladder height in glass units');
+    assert.match(stage, /height=\{Math\.max\(60,\s*Math\.min\(gh - 26,\s*\(pollGr === 'comp' \? \(gh >= FX_COMP_FLOW_TALL_H - 1 \? Math\.max\(FX_COMP_FLOW_TALL_H, Math\.floor\(gh\)\) : FX_COMP_FLOW_H\) : FX_FLOW_PANEL_H\) - 20\)\)\}/, 'ladder height in glass units');
     const panel = screen.match(/const FX_FLOW_PANEL_H = (\d+);/);
     const flowH = anim.match(/const FLOW_H = (\d+);/);
     assert.ok(panel && flowH && panel[1] === flowH[1], 'FX_FLOW_PANEL_H mirrors fxAnim FLOW_H');

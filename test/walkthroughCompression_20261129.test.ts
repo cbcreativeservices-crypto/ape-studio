@@ -852,12 +852,30 @@ describe('10. the display, pre-review and owner review 2026-12-01 (rules 36–39
     assert.match(code('src/screens/lab/rack/RackUnit.tsx'), /const effSize = winH < 700 \? \(size === 'L' \? 'M' : 'S'\) : size;/);
     // the drawing is told its room and picks its layout by it; every height in it follows
     assert.match(SCREEN, /\{hasAnim \? <StageGlassUnitsH\.Provider value=\{gh\}>\{anim\}<\/StageGlassUnitsH\.Provider> :/);
-    assert.match(dyn, /const tall = useContext\(StageGlassUnitsH\) >= COMP_FLOW_TALL_H - 1;\s*const hw = tall \? COMP_WAVE_TALL_H : COMP_WAVE_H;\s*const grH = tall \? COMP_GR_TALL_H : COMP_GR_H;\s*const plotH = tall \? COMP_GR_PLOT_TALL_H : COMP_GR_PLOT_H;/);
+    assert.match(dyn, /const glassH = useContext\(StageGlassUnitsH\);\s*const tall = glassH >= COMP_FLOW_TALL_H - 1;/);
+    // A TALLER GLASS IS FILLED (owner 2026-12-03: "Yes, fill it"; a tablet or a desktop window): the two parts
+    // grow in the tall layout's own proportion; at the M glass this is the tall layout itself.
+    assert.match(dyn, /const fillH = tall \? Math\.max\(COMP_FLOW_TALL_H, Math\.floor\(glassH\)\) : COMP_FLOW_H;\s*const hw = tall \? Math\.round\(\(fillH - COMP_GR_GAP\) \* \(COMP_WAVE_TALL_H \/ \(COMP_WAVE_TALL_H \+ COMP_GR_TALL_H\)\)\) : COMP_WAVE_H;\s*const grH = tall \? fillH - COMP_GR_GAP - hw : COMP_GR_H;\s*const plotH = tall \? grH - \(COMP_GR_TALL_H - COMP_GR_PLOT_TALL_H\) : COMP_GR_PLOT_H;/);
+    const layout = (glass: number) => {
+      const W = n('COMP_WAVE_TALL_H'), G = n('COMP_GR_TALL_H'), P = n('COMP_GR_PLOT_TALL_H'), gap = n('COMP_GR_GAP');
+      if (glass < tallH - 1) return { hw: n('COMP_WAVE_H'), grH: n('COMP_GR_H'), plotH: n('COMP_GR_PLOT_H'), total: flowH };
+      const fill = Math.max(tallH, Math.floor(glass));
+      const hw = Math.round((fill - gap) * (W / (W + G)));
+      const grH = fill - gap - hw;
+      return { hw, grH, plotH: grH - (G - P), total: hw + gap + grH };
+    };
+    assert.deepEqual(layout(158), { hw: 90, grH: 64, plotH: 45, total: 157 }, 'a short phone: the compact layout');
+    assert.deepEqual(layout(198), { hw: 110, grH: 85, plotH: 66, total: 198 }, 'the M glass: the tall layout');
+    for (const glass of [250, 320, 400, 512.5]) {
+      const l = layout(glass);
+      assert.equal(l.total, Math.floor(glass), `a ${glass}-unit glass is filled`);
+      assert.ok(l.hw > 110 && l.grH > 85 && l.plotH > 66 && Math.abs(l.hw / l.grH - 110 / 85) < 0.03, JSON.stringify(l));
+    }
     assert.match(dyn, /const pxPerDb = plotH \/ COMP_GR_MAX_DB;/);
     assert.equal(dyn.match(/COMP_GR_PLOT_H|COMP_GR_H\b|COMP_WAVE_H\b/g)?.length, 3, 'the compact heights appear once each, in the layout pick');
     // the labels every 5 dB have room: 11 units a step on the tall plot (9 pt text)
     assert.ok((n('COMP_GR_PLOT_TALL_H') / 30) * 5 >= 11);
-    assert.match(SCREEN, /\(pollGr === 'comp' \? \(gh >= FX_COMP_FLOW_TALL_H - 1 \? FX_COMP_FLOW_TALL_H : FX_COMP_FLOW_H\) : FX_FLOW_PANEL_H\) - 20/);
+    assert.match(SCREEN, /\(pollGr === 'comp' \? \(gh >= FX_COMP_FLOW_TALL_H - 1 \? Math\.max\(FX_COMP_FLOW_TALL_H, Math\.floor\(gh\)\) : FX_COMP_FLOW_H\) : FX_FLOW_PANEL_H\) - 20/);
   });
   it('rule 38: every SOURCE draws the GR graph, honestly: the CLICK’s kicks, the SINE’s steady GR from the engine’s detector, the NOISE’s wander', () => {
     assert.match(dyn, /if \(ping\) \{\s*const aAtk = 1 - Math\.exp\(-PING_DT \/ atk\);/);

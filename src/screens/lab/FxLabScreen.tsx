@@ -604,7 +604,9 @@ function FxStage({
             // head included, so the ladder stands exactly as tall as the display
             // beside it — it used to run past the panel to within a few points
             // of the bezel (grading 2026-10-16: "top cut off").
-            height={Math.max(60, Math.min(gh - 26, (pollGr === 'comp' ? (gh >= FX_COMP_FLOW_TALL_H - 1 ? FX_COMP_FLOW_TALL_H : FX_COMP_FLOW_H) : FX_FLOW_PANEL_H) - 20))}
+            // The compressor's display fills a taller glass (a tablet, a desktop
+            // window): the ladder stands as tall as it does (fxAnim CompFlow fillH).
+            height={Math.max(60, Math.min(gh - 26, (pollGr === 'comp' ? (gh >= FX_COMP_FLOW_TALL_H - 1 ? Math.max(FX_COMP_FLOW_TALL_H, Math.floor(gh)) : FX_COMP_FLOW_H) : FX_FLOW_PANEL_H) - 20))}
             scale={ts}
           />
         </View>
