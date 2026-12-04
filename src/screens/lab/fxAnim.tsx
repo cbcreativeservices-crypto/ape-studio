@@ -3363,6 +3363,12 @@ function CompFlow({
         </Text>
         <Text style={[flowStyles.stripDim, lbl(6, 28, gut - 40, 'left')]}>MODEL, NOT MEASURED</Text>
         <Text style={[flowStyles.stripDim, lbl(6, 40, gut - 40, 'left')]}>{`${divMs} ms / DIV`}</Text>
+        {/* The knee is named on the graph that shows it (owner 2026-12-03: "we
+            need to state wherever appropriate" which knee the display shows;
+            then "Yes, add it"). This compressor's knee is HARD, in the engine
+            and in this model: the GR stays at 0 dB until the sound is over
+            THRESH. The GR GRAPH card says so the first time the graph is lit. */}
+        <Text style={[flowStyles.stripDim, lbl(6, 52, gut - 40, 'left')]}>HARD KNEE</Text>
         {fullGrDb > 0.05 ? (
           <Text style={[flowStyles.stripDim, lbl(gx1 - 120, fullGrY < 14 ? fullGrY + 1 : fullGrY - 11, 116, 'right')]}>{`FULL GR −${fullGrDb.toFixed(1)} dB`}</Text>
         ) : null}

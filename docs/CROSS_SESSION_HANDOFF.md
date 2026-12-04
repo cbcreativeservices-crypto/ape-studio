@@ -728,6 +728,12 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-12-03 16:53 · ccode · 4eb50540
+changed: Compression: a shorter loud start, so ATTACK 100 ms reads four times as long as 25 ms (owner 2026-12-03)
+affects other side: nothing (JS, words and tests only). Also covers e6040be0 (the display fills a taller glass).
+needs: nothing.
+
+
 ### 2026-12-03 16:27 · ccode · 0b028376
 changed: Compression: the sound event is a transient plus a body, so 25 ms PUNCH lets the loud start through; the trigger and the techniques table in the rulebook (owner 2026-12-03)
 affects other side: nothing (JS, words and tests only; no server, store or native change). Also covers fa057de2 of the same day (first ADSR note, taller display, web preview memory fix).

@@ -334,7 +334,8 @@ describe('3b. one thing at a time (rule 40), as EQ', () => {
     // Owner 2026-12-02: the card names the gray bands the graph now dips under.
     // Owner 2026-12-03 ("it should be triggering on only once the threshold is surpassed"): the reference point (0 dB,
     // nothing turned down) and the trigger (over THRESH) come before the change (rule 55).
-    assert.match(tour('gr').line, /^The GR \(GAIN REDUCTION\) graph and the GR meter stay at 0 dB \(decibels\), nothing turned down, until the sound goes over THRESH\. Then they dip: deeper means more turned down\./);
+    // …and it names the HARD KNEE the graph is labeled with, the first time the graph is lit (rule 62; owner: "Yes, add it").
+    assert.equal(tour('gr').line, 'The GR (GAIN REDUCTION) graph and meter stay at 0 dB (decibels), nothing turned down, until the sound is over THRESH (a HARD KNEE). Then they dip: deeper is more turned down. GR PEAK: the deepest dip.');
     for (const c of walk.tour.slice(2)) assert.equal(c.hide, undefined, `${c.id}: hides nothing`);
   });
 });
@@ -713,7 +714,8 @@ describe('8. the opening card, abbreviations, done lines', () => {
   });
   it('RATCHET: every ALL-CAPS short word (2–5 letters) is a plain word or an on-screen label, or it is in the map', () => {
     // NOW: the GR graph's right end, named on the drawing (owner review 2026-12-01).
-    const KNOWN = new Set(['IN', 'OUT', 'COMP', 'RATIO', 'SPEED', 'FAST', 'PUNCH', 'BURST', 'CLICK', 'SINE', 'PINK', 'NOISE', 'WALL', 'GAIN', 'LAB', 'NOTES', 'GUIDE', 'ME', 'STEP', 'BY', 'PEAK', 'PLAY', 'NOW', 'MODEL', 'SOUND', 'EVENT', 'FULL']);
+    // HARD KNEE: the label on the GR graph (owner 2026-12-03, "Yes, add it").
+    const KNOWN = new Set(['IN', 'OUT', 'COMP', 'RATIO', 'SPEED', 'FAST', 'PUNCH', 'BURST', 'CLICK', 'SINE', 'PINK', 'NOISE', 'WALL', 'GAIN', 'LAB', 'NOTES', 'GUIDE', 'ME', 'STEP', 'BY', 'PEAK', 'PLAY', 'NOW', 'MODEL', 'SOUND', 'EVENT', 'FULL', 'HARD', 'KNEE']);
     const unknown = new Set<string>();
     for (const t of [...inOrder(), ...anyTime()]) for (const m of t.text.matchAll(/\b[A-Z]{2,5}\b/g)) if (!KNOWN.has(m[0]) && !(m[0] in map)) unknown.add(m[0]);
     assert.deepEqual([...unknown], []);
@@ -798,6 +800,12 @@ describe('10. the display, pre-review and owner review 2026-12-01 (rules 36–39
     assert.doesNotMatch(dyn, /NO COMPRESSION/);
     assert.match(dyn, />GR \(GAIN REDUCTION\)</);
     assert.match(dyn, />MODEL, NOT MEASURED</);
+    // THE KNEE IS NAMED ON THE GRAPH (owner 2026-12-03: "we need to state wherever appropriate" which knee the display
+    // shows; told the code is a hard knee everywhere; "Yes, add it"): a label on the GR graph, true to the model (no
+    // GR until the level is over THRESH, then the full RATIO).
+    assert.match(dyn, /<Text style=\{\[flowStyles\.stripDim, lbl\(6, 52, gut - 40, 'left'\)\]\}>HARD KNEE<\/Text>/);
+    assert.match(ANIM, /return over > 0 \? over \* \(1 - 1 \/ ratio\) : 0;/);
+    assert.doesNotMatch(dyn, /SOFT KNEE|SMOOTH KNEE/);
     assert.match(dyn, /`\$\{divMs\} ms \/ DIV`/);
     assert.match(dyn, />0 dB</);
     assert.match(dyn, /`−\$\{COMP_GR_MAX_DB\} dB`/);

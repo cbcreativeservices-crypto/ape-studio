@@ -237,8 +237,9 @@ export const COMPRESSION_WALK: Walk | undefined = {
       anchor: ['comp.gr', 'comp.ladder'],
       title: 'THE GR GRAPH',
       // Owner 2026-12-03 ("it should be triggering on only once the threshold is surpassed"): the card says the graph
-      // stays at 0 dB until the sound goes over THRESH.
-      line: 'The GR (GAIN REDUCTION) graph and the GR meter stay at 0 dB (decibels), nothing turned down, until the sound goes over THRESH. Then they dip: deeper means more turned down. GR PEAK is the deepest dip.',
+      // stays at 0 dB until the sound is over THRESH, and names that as the HARD KNEE the graph is labeled with
+      // (owner: "Yes, add it"), the first time the graph is lit (rule 62).
+      line: 'The GR (GAIN REDUCTION) graph and meter stay at 0 dB (decibels), nothing turned down, until the sound is over THRESH (a HARD KNEE). Then they dip: deeper is more turned down. GR PEAK: the deepest dip.',
       requires: [BURST_ON_GLASS],
     },
     ...tourWith({
