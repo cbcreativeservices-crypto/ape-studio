@@ -104,9 +104,9 @@ const GATE: readonly Q[] = [
     explanation: 'A gate works on the other side of the threshold from a compressor: loud sound above the threshold passes untouched, quiet sound below it (bleed, hum, spill) is turned down toward the floor.',
     // Lab fix round 2026-11-14, phase 2 (S2): why each wrong option is not right — never the answer.
     why: {
-      'Lets it through unchanged, exactly as it came in': 'That is what a gate does to sound ABOVE its threshold. Watch the quiet tail between two hits on OUT.',
-      'Turns it up so the quiet parts are easier to hear': 'A gate never adds level. Watch the quiet tail between two hits on OUT: does it grow or shrink?',
-      'Compresses it by a set ratio, such as 4:1': 'A ratio is a compressor’s control, and it works above the threshold. This gate has no ratio: look at what RANGE does.',
+      'Lets it through unchanged, exactly as it came in': 'That is what a gate does to sound ABOVE its threshold. Watch the quiet part after the note on OUT.',
+      'Turns it up so the quiet parts are easier to hear': 'A gate never adds level. Watch the quiet part after the note on OUT: does it grow or shrink?',
+      'Compresses it by a set ratio, such as 4:1': 'Compressing squeezes sound above the threshold. Below it, this gate turns sound down by a set amount, not by a ratio: look at what RANGE does.',
     },
   },
   {
@@ -143,7 +143,7 @@ const GATE: readonly Q[] = [
     // Lab fix round 2026-11-14 (S2): why each wrong option is not right — never the answer.
     why: {
       'Shorten the RELEASE as far as it goes': 'Look at the RELEASE key: its shortest setting is labeled 20 ms CHATTER. A faster release slams shut on every wobble.',
-      'Set the RANGE to full silence': 'A deeper floor makes each flicker MORE obvious: the RANGE key calls −70 dB SILENCE the maximum chatter risk.',
+      'Set the RANGE to full silence': 'A deeper floor makes each flicker MORE obvious. Read the line under −70 dB SILENCE in the RANGE key.',
       'Remove the HOLD entirely': 'Taking HOLD away removes a control that steadies the gate, so the flicker gets worse, not better.',
     },
   },
@@ -157,7 +157,7 @@ const GATE: readonly Q[] = [
       'Sets how loud the signal is once the gate has opened again',
     ],
     correct: 'Keeps the gate open a minimum time after the signal falls below the threshold',
-    explanation: 'Hold is a minimum open time before the release begins — the main anti-chatter control. Range is the depth, and threshold is the opening level.',
+    explanation: 'Hold is a minimum open time before the release begins: a main cure for chatter. Range is the depth, and threshold is the opening level.',
     // Lab fix round 2026-11-14, phase 2 (S2): why each wrong option is not right — never the answer.
     why: {
       'Sets how far the gate turns the signal down once it has closed': 'That is RANGE (FLOOR): the depth of the cut when the gate is closed.',

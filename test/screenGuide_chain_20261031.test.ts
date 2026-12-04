@@ -353,11 +353,14 @@ describe('6. every dynamics param the engine reads is written by the chain (D41 
     for (const p of ['thresholdDb', 'ratio', 'attackMs', 'releaseMs', 'makeupDb']) assert.ok(written('comp').has(p), `comp ${p}`);
     assert.match(s, /\{ fx: FX\.comp, param: P\.makeupDb, value: 0 \}/);
   });
-  it('GATE writes threshold, range, release, attack and HOLD 10 ms (the Gate lab default)', () => {
+  it('GATE writes threshold, range, release, attack and HOLD 10 ms (the engine’s own default)', () => {
     for (const p of ['thresholdDb', 'rangeDb', 'releaseMs', 'attackMs', 'holdMs']) assert.ok(written('gate').has(p), `gate ${p}`);
     assert.match(s, /\{ fx: FX\.gate, param: P\.holdMs, value: 10 \}/);
+    // 2026-12-04: the Gate lab's HOLD is 0 / 100 / 300 ms and opens at 0 (its display shows the whole sound
+    // event, where 10 ms cannot be seen). The chain keeps its own pinned 10 ms: whatever HOLD the Gate lab last
+    // wrote, the chain's gate reads the same.
     const cfg = code('src/screens/lab/fxLabConfigs.tsx');
-    assert.match(cfg, /label: 'HOLD', paramId: P\.holdMs[\s\S]*?initial: 10,/);
+    assert.match(cfg, /label: 'HOLD', paramId: P\.holdMs[\s\S]*?choices: \[0, 100, 300\][\s\S]*?initial: 0,/);
   });
   it('LIMIT writes ceiling and release', () => {
     for (const p of ['ceilingDb', 'releaseMs']) assert.ok(written('limiter').has(p), `limiter ${p}`);

@@ -137,7 +137,7 @@ const DEFAULTS: Record<number, FxOp[]> = {
     { fx: FX.gate, param: P.releaseMs, value: 100 },
     // Same 1 ms attack the Gate lab writes (D41 #15): at the engine's built-in 10 ms a short click never opens a −35 dB gate, and params persist across labs.
     { fx: FX.gate, param: P.attackMs, value: 1 },
-    // HOLD written too (D41 J3): unwritten, the gate kept whatever HOLD the Gate lab last set (0/10/100 ms) and its GR peak swung 38–47 dB. 10 ms = the Gate lab's default and the engine's own.
+    // HOLD written too (D41 J3): unwritten, the gate kept whatever HOLD the Gate lab last set (0/100/300 ms since 2026-12-04; 0/10/100 before) and its GR peak swung 38–47 dB. 10 ms = the engine's own default (the Gate lab opened at it until 2026-12-04).
     { fx: FX.gate, param: P.holdMs, value: 10 },
   ],
   [FX.dist]: [

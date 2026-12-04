@@ -47,7 +47,7 @@ test('20. Gate RANGE labels carry dB, and THRESH uses the same minus sign', () =
   for (const l of ['−20 dB GENTLE', '−40 dB', '−70 dB SILENCE']) assert.ok(s.includes(`label: '${l}'`), l);
   assert.ok(s.includes('choices: [-50, -35, -20].map((t) => ({ label: `−${Math.abs(t)} dB`, value: t })),'));
   assert.ok(s.includes('format: (v) => `−${Math.abs(Math.round(v))} dB`'));
-  assert.ok(s.includes('`Below −${Math.abs(v[P.thresholdDb])} dB the output drops'));
+  assert.ok(s.includes('`Below −${Math.abs(v[P.thresholdDb])} dB the closed gate turns the output down by'));
 });
 
 test('21. the Advanced Tuner row reads CONFIDENCE, not SIGNAL', () => {

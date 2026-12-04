@@ -1,71 +1,84 @@
 /**
  * Every walk follows docs/walkthrough/CALLOUT_RULEBOOK.md
  *
- * GATE · EXPLORE walkthrough (wave 1 batch B, owner go 2026-11-29). Built to
- * the builder guide (Downloads/2026-11-29_WALKTHROUGH_LESSONS_AND_BUILDER_GUIDE.md,
- * Part 2) on the approved Delay pilot and the approved Reverb / Flanger walks:
- * the same screen (FxLabScreen + the Rack Unit), the same order of cards, the
- * same kinds of rules. The Try steps are the lab's own GUIDED STEPS
- * (content.ts gate.steps), word for word; this file adds only their wiring.
- * Pure data (no React): test/walkthroughGate_20261129.test.ts imports it.
+ * GATE · EXPLORE walkthrough, rebuilt 2026-12-04 to the standard the owner
+ * signed off for the Compression lab that day (builder guide START HERE rows
+ * 2 to 9: the truth sheet, the numbers table, the display finished BEFORE the
+ * words, then the words; rulebook 43 to 70). The Try steps are the lab's own
+ * GUIDED STEPS (content.ts gate.steps), word for word; this file adds only
+ * their wiring. Pure data (no React): test/walkthroughGate_20261129.test.ts
+ * imports it.
  *
  * THE PAGE (fxLabConfigs.tsx gateConfig, FxLabScreen fxWalkName):
- *   dock, in order — THRESH (THRESHOLD, the teaching slider, on the lane when
- *   the page opens: −50 … −20 dB, Math.round, so whole dB; − / + = 1 dB) ·
- *   RANGE (−20 dB GENTLE / −40 dB / −70 dB SILENCE) · HOLD (0 / 10 / 100 ms)
- *   · RLS (RELEASE: 20 ms CHATTER / 100 ms / 500 ms) · SOURCE (CLICK 90 /
- *   PINK NOISE; with CLICK picked the key reads TEMPO 90 and the lane sets
- *   the click's tempo, 45–105 BPM: clickTempoMax); walk names thresh · range
- *   · hold · rls · src. Readouts: THRESH → `bezel:thresh`, RANGE →
- *   `bezel:range`, GR (the live gain reduction, "— dB" while stopped) →
- *   `bezel:gr`. Page values in real units: thresh / range in dB, hold / rls
- *   in ms, `tempo` = the CLICK's BPM.
+ *   dock, in order: THRESH (THRESHOLD, the teaching slider, on the lane when
+ *   the page opens: −50 … −20 dB, whole dB; − / + = 1 dB; opens at −35) ·
+ *   RANGE (−20 dB GENTLE / −40 dB / −70 dB SILENCE; opens at −40) · HOLD
+ *   (0 / 100 / 300 ms; opens at 0) · RLS (RELEASE: 20 ms CHATTER / 100 ms /
+ *   500 ms; opens at 100) · SOURCE (SOUND EVENT 1 kHz / CLICK 90 / PINK NOISE;
+ *   with CLICK picked the lane sets the click's tempo). Walk names thresh ·
+ *   range · hold · rls · src; source 'burst' = the SOUND EVENT, 'click',
+ *   'pink'. Readouts: `bezel:thresh`, `bezel:range`, `bezel:gr` (measured
+ *   while it plays; the MODEL while stopped).
  *
- * WHAT IS SPECIAL HERE: GR, the thing five of the six NOTICEs read, is
- * MEASURED LIVE. It reads "— dB" and the GR ladder stays empty while nothing
- * plays (FxLabScreen: `running ? grDb : '— dB'`; GrLadder `running ? grDb :
- * 0`), and the gate has no grModel. So every GR step:
- *   • needs ▶ (`playing`) in its done rule — on the web, where ▶ is grayed
- *     (`blocked.playing`), the card says why and shows NEXT (host
- *     blockedReason reads the done rule only);
- *   • asks for it with a `keep` ("First, tap ▶ …", shown only while stopped):
- *     a requirement on a value the done rule sets is never a "First, …"
- *     precondition (requires.ts preconditionsUnmet);
- *   • declares it in `requires` too, so a ■ while the NOTICE is up swaps it
- *     for the restore line.
- * And with sound OFF on the CLICK, RANGE, HOLD and RLS are "not yet" keys
- * (gateConfig ignoredBy → rack `lockedValue: 'with sound'`): a tap prints the
- * reason and opens NO tray. ▶ turns sound on (FxLabScreen start →
- * requestAudioOutput; a mute stops the transport), so while it plays the
- * three trays open. Their Tour cards therefore say "While the sound plays, tap …"
- * and name what the key reads otherwise; the walk state cannot see the
- * sound switch itself (no `soundOff` in walkRaw), so no rule pretends to.
+ * THE TRUTH SHEET (rule 59; the full sheet, checked by an independent audio
+ * engineer, is in the report Downloads/2026-12-04_GATE_GUIDE_EVERY_LINE_GRADED;
+ * the model is gateEventGr.ts; test/walkthroughGate re-runs every number):
+ *   A gate turns DOWN what is UNDER THRESH and lets what is OVER it through.
+ *   At rest the gate is CLOSED (GR = the RANGE amount). When the sound goes
+ *   over THRESH it OPENS at ATTACK (fixed, 1 ms: open in about 4 ms); it stays
+ *   open while the sound is over THRESH, and for HOLD after it falls under;
+ *   then it CLOSES toward RANGE at RLS (63% of the way after one RLS time).
  *
- * THE DISPLAY (fxAnim.tsx DynamicsFlow in FlowScene, mode 'gate'; measured in
- * the preview 2026-11-30 at 375x667: glass [10,126,355,160]; the flow canvas
- * [11,147,313,118] — narrower than the glass, the GR ladder stands to its
- * right): the scene is FLOW_H = 118 pt (y 0.13 → 0.87 of the glass);
- * stageX = 0.42 × 313 = 131.5 (screen x 142.5); the green GATE bar x 136–149.
- *   `in`   IN: the gray DRUM-HIT MODEL hit and the dashed THRESH lines,
- *          inX0 = 6 → inX1 = stageX − 16 = 115.5 (screen 17 → 126.5):
- *          x 0 → 0.33.
- *   `out`  OUT: the blue hit after the gate over the dotted outline of the
- *          hit untouched, outX0 = stageX + 10 = 141.5 → outX1 = w − 6 = 307
- *          (screen 152.5 → 318): x 0.40 → 0.87.
- *   `gr`   the GR ladder (FxLabScreen GrLadder, 0 … 70 dB, hanging from 0):
- *          the GR head x 337–350 y 146, the ticks x 347–357 y 164–268, the
- *          column from x 324: x 0.88 → 0.99, y 0.11 → 0.90.
- *   Checked on screen: at THRESH −20 dB OUT holds only the dotted outline
- *   (nothing gets through); at −50 dB the whole hit and its tail do.
+ * THE SOUND EVENT (1 kHz, 1.3 s, one every 3 s): a loud start (−20 dBFS peak,
+ * 25 ms), a held part (−28 dBFS to 400 ms), a fade (150 ms), then a QUIET PART
+ * (−45 dBFS, 550 to 1300 ms) that stands for the hum or room noise after a
+ * note: something under THRESH for the gate to turn down.
  *
- * GR NUMBERS (gateScreenGuides.ts header, the engine's law re-run sample by
- * sample on the CLICK, both routes): THRESH −35, RLS 100 → GR 0.0 on each hit,
- * up to ~36.6 between; THRESH −20 → never opens (the click's detector peaks
- * ≈ −24.6 dBFS): GR = |RANGE|; THRESH −50, RLS 20 ms CHATTER → GR reaches
- * exactly |RANGE| between hits; HOLD 100 vs 0 → GR < 1 dB for ~160 vs ~60 ms;
- * RLS 500 → GR 0.0 throughout (the detector bottoms near −35.8 dB at 90 BPM;
- * at the slowest tempo, 45 BPM, it bottoms near −47.7 dB, still over −50, so
- * no step here needs the tempo put back).
+ * THE NUMBERS TABLE (rule 45: every value looks different; all on the SOUND
+ * EVENT, the other controls at their opening values):
+ *   THRESH  −50 … −46  too low: gate open for the whole event, quiet part
+ *                      through at −45 dBFS, GR PEAK 0.0
+ *           −45 … −29  right: note through, gate starts to close in the fade
+ *                      (542 ms at −44, 462 at −35, 409 at −29), quiet part
+ *                      out at −85 dBFS, GR PEAK 40.0
+ *           −28 … −21  too high: only the loud start opens it (close starts
+ *                      at 39 ms at −27): held part 32 dB down by 200 ms
+ *           −20        never opens: everything down 40 dB
+ *   RANGE   −20 / −40 / −70 → quiet part out at −65 / −85 / −115 dBFS, GR
+ *           PEAK 20.0 / 40.0 / 70.0 (shown on OUT at 28% / 6% / nothing of
+ *           the box's half-height; the note the same every time)
+ *   HOLD    0 / 100 / 300 ms → close starts at 462 / 562 / 762 ms (the flat
+ *           0 dB stretch on the GR graph grows with it)
+ *   RLS     20 / 100 / 500 ms → within 1 dB of closed 73 / 368 ms after the
+ *           close starts; at 500 never while the event sounds: GR 32.5 dB when
+ *           it ends, so GR PEAK reads 32.5
+ *   PINK NOISE at THRESH −21 dB, RLS 20 ms, RANGE −40 (the drawing's noise,
+ *           3 s of it): HOLD 0 → the gate closes and re-opens 87 times, as
+ *           deep as 39 dB (CHATTER). At THRESH −22: 104 times. At −23 or
+ *           lower it stays open; at −20, closed.
+ *           HOLD 300 → never closes (the noise is never at or under −21 dB
+ *           for longer than 179 ms in an hour of it). HOLD 100 → not in
+ *           those 3 s, but about once every 20 s over a longer watch, so the
+ *           step uses 300 ms: "the graph stays at 0 dB" must hold however
+ *           long the student looks.
+ *   CLICK   (5 ms, sensed about 4.6 dB under its peak): at THRESH −24 dB or
+ *           higher it never opens the gate. Nothing quiet follows a click, so
+ *           no step uses it.
+ *
+ * WHAT THE STEPS NEED. Every NOTICE reads the DRAWING and GR PEAK, which come
+ * from the settings alone (the MODEL): steps 2 to 6 complete with the sound
+ * off, on the web, and with Show me (rule 65). Step 1's DO presses play, so
+ * its done rule has ▶; on the web ▶ is blocked and the card shows NEXT.
+ *
+ * THE DISPLAY'S PARTS are spots the drawing registers by name (fxAnim GateFlow
+ * `gate.wave` · `gate.in` · `gate.out` · `gate.gr`; FxLabScreen `gate.ladder`),
+ * never shares of the glass (rule 41).
+ *
+ * NOT IN THE MODEL, SAID TO THE LEARNER WHERE IT MATTERS: with sound on a
+ * phone, GR is measured from the engine, whose close starts later at a slow
+ * RLS (its level sensor falls at the RLS speed). The lesson's GR entry says the
+ * measured GR can read differently, most at RLS 500 ms. The native change is
+ * on the build queue (must-do E5).
  */
 import { GATE_SCREEN_GUIDES } from '../gateScreenGuides';
 import { controlCard, tourWith } from '../../../features/lab/walkthrough/defaultTour';
@@ -74,72 +87,44 @@ import { stepsWith } from './stepsWith';
 
 /**
  * What the words assume is on screen (walkthrough/requires.ts). While one is
- * not met, a step's NOTICE gives way to its restore line; a Tour card adds the
- * line under its own. A restore line can show at any time, so it writes out
- * every short form it uses.
+ * not met, a NOTICE gives way to its restore line, and a step asks for it
+ * first. A restore line can show at any time, so it writes out every short
+ * form it uses.
  */
 const NEEDS = {
-  /** Every GR number in the steps is measured on the CLICK; PINK NOISE is
-   *  route-dependent (the phone speaker's high-pass moves its level). */
-  click: {
-    rule: { state: 'source', eq: 'click' },
-    restore: 'Tap SOURCE and pick CLICK 90. These GR (GAIN REDUCTION) readings are for the click.',
+  /** Steps 1 to 5 read the SOUND EVENT: its note, its quiet part, its GR PEAK. */
+  event: {
+    rule: { state: 'source', eq: 'burst' },
+    restore: 'To see the note and the quiet part after it, tap SOURCE and pick SOUND EVENT 1 kHz (kilohertz).',
     tap: ['key:src', 'chip:src'],
-  },
-  /** GR is measured live: "— dB" and an empty ladder while stopped. */
-  playing: {
-    rule: { state: 'playing' },
-    restore: 'Tap the play button at the top to play. GR (GAIN REDUCTION) reads only while the sound plays.',
-    tap: ['play'],
-  },
-  /** Step 1's NOTICE: at THRESH −35 dB each click opens the gate. */
-  thresh35: {
-    rule: { param: 'thresh', near: -35, tol: 0.5 },
-    restore: 'Drag the THRESH (THRESHOLD) slider back to −35 dB (decibels), the level this step describes.',
-    tap: ['lane:thresh'],
-  },
-  /** Step 1's NOTICE: "climbs back between hits" — at RLS 500 ms the gate
-   *  barely starts to close before the next hit. */
-  rlsCloses: {
-    rule: { param: 'rls', max: 100 },
-    restore: 'Tap RLS (RELEASE) and pick 20 ms CHATTER or 100 ms (milliseconds). This step watches the gate close between hits.',
-    tap: ['key:rls', 'chip:rls'],
-  },
-  /** Steps 3–5: the gate shut between hits needs THRESH −50 dB … */
-  thresh50: {
-    rule: { param: 'thresh', near: -50, tol: 0.5 },
-    restore: 'Drag the THRESH (THRESHOLD) slider back down to −50 dB (decibels), the level this step describes.',
-    tap: ['lane:thresh'],
-  },
-  /** … and, for steps 3 and 4, the fast close. */
-  rls20: {
-    rule: { param: 'rls', eq: 20 },
-    restore: 'Tap RLS (RELEASE) and pick 20 ms CHATTER (milliseconds), the setting this step uses.',
-    tap: ['key:rls', 'chip:rls'],
   },
 } satisfies Record<string, Requirement>;
 
-/** The "First, …" line while stopped (a `keep`: asked only while unmet).
- *  Short on purpose: the NOTICE's restore line (NEEDS.playing) says why, and
- *  both show together on the web, where ▶ is grayed. */
-const PLAY_FIRST = { rule: { state: 'playing' }, hint: 'First, tap the play button at the top to play.' } as const;
-
-/** The display card's words (hits, the dotted outline, the gap) are about the
- *  CLICK: PINK NOISE draws a steady band ("NOISE · PEAKS ≈ −20 dBFS"). */
-const CLICK_ON_GLASS: Requirement = {
-  rule: { state: 'source', eq: 'click' },
-  restore: 'This source is a steady noise, not single hits. Tap SOURCE and pick CLICK 90 to see each hit and what the gate turns down.',
+/** The Tour's display lines describe the SOUND EVENT (a CLICK has no quiet
+ *  part; PINK NOISE is a steady band). */
+const EVENT_ON_GLASS: Requirement = {
+  rule: { state: 'source', eq: 'burst' },
+  restore: 'These words are about the SOUND EVENT. Tap SOURCE and pick SOUND EVENT 1 kHz (kilohertz) to see its note and its quiet part.',
   tap: ['key:src', 'chip:src'],
 };
 
+/** The opening values a step's NOTICE counts on, asked for only while one is
+ *  off (a `keep`), in dock order. */
+const KEEP = {
+  thresh35: { rule: { param: 'thresh', near: -35, tol: 0.5 }, hint: 'First, drag the THRESH slider to −35 dB.' },
+  range40: { rule: { param: 'range', eq: -40 }, hint: 'First, tap RANGE and pick −40 dB.' },
+  hold0: { rule: { param: 'hold', eq: 0 }, hint: 'First, tap HOLD and pick 0 ms.' },
+  rls100: { rule: { param: 'rls', eq: 100 }, hint: 'First, tap RLS and pick 100 ms.' },
+} as const;
+
 export const GATE_WALK: Walk | undefined = {
   id: 'gate.explore',
-  version: 1,
+  version: 2,
   title: 'GATE LAB',
   intro: GATE_SCREEN_GUIDES.explore.intro,
   // The opening card (rulebook 2): calm, no controls named.
   walkIntro: {
-    learn: 'How a gate turns quiet sound down and lets loud sound through untouched.',
+    learn: 'How a gate lets the loud parts through and turns the quiet parts down.',
     next: 'You’ll set the gate yourself and see each change as it happens.',
   },
   // The end card's "run this guide again" line: the big button, then the header ⓘ.
@@ -150,70 +135,119 @@ export const GATE_WALK: Walk | undefined = {
     GR: 'GAIN REDUCTION',
     RLS: 'RELEASE',
     dB: 'decibels',
+    dBFS: 'decibels relative to full scale',
     ms: 'milliseconds',
-    BPM: 'beats per minute',
+    kHz: 'kilohertz',
   },
-  tour: tourWith({
-    display: {
-      line: 'On the display, each hit enters at IN, where dashed lines mark THRESH (THRESHOLD). It passes the green GATE stage and leaves at OUT. There, a dotted outline shows the hit untouched.',
-      introduces: ['display'],
-      requires: [CLICK_ON_GLASS],
+  tour: [
+    ...tourWith({
+      display: {
+        line: 'On the display, each sound event (a note and a quiet part) goes IN, through GATE and OUT. Sound over the dashed THRESH (THRESHOLD) line opens the gate and gets through. Sound under it is turned down.',
+        introduces: ['display'],
+        requires: [EVENT_ON_GLASS],
+      },
+    })
+      .slice(0, 1)
+      // Rule 40: only the wave box is lit; the GR graph is covered until its
+      // own card explains it.
+      .map((c) => ({ ...c, anchor: 'gate.wave' as const, hide: ['gate.gr' as const] })),
+    // The sound event's two parts, lit on IN, where it is still as it was made.
+    {
+      id: 'event',
+      anchor: 'gate.in',
+      hide: ['gate.gr'],
+      title: 'THE SOUND EVENT',
+      line: 'Each sound event has two parts. First comes a note, loud and shown tall; its short start is even louder. Then comes a quiet part, shown smaller. It stands for the hum or room noise left after a note.',
+      requires: [EVENT_ON_GLASS],
     },
-    readouts: {
-      line: 'The readouts show THRESH, RANGE and GR (GAIN REDUCTION). GR is how far the gate turns the sound down right now. Long-press one for its lesson.',
-      introduces: ['bezel:thresh', 'bezel:range', 'bezel:gr'],
-      // About the readouts, true whatever the source: assumes nothing.
+    // OPEN and CLOSED, the two words the GR graph (next card) needs (rule 55:
+    // the reference point before the change).
+    {
+      id: 'open',
+      anchor: 'gate.wave',
+      hide: ['gate.gr'],
+      title: 'OPEN AND CLOSED',
+      line: 'The note is over the dashed line, so the gate opens: on OUT the note is as tall as on IN. The quiet part is under the line, so the gate closes: on OUT it is lower in volume, shown smaller.',
+      requires: [EVENT_ON_GLASS],
+    },
+    {
+      id: 'gr',
+      anchor: ['gate.gr', 'gate.ladder'],
+      title: 'THE GR GRAPH',
+      line: 'The GR (GAIN REDUCTION) graph and the GR meter show how much the gate turns the sound down. At 0 dB (decibels) the gate is open: nothing is turned down. The deeper they go, the more is turned down.',
       requires: [],
     },
-  }).concat([
-    // ONE card for THRESH (Delay's "TIME twice" lesson): the key and its own
-    // slider are one control, already on the slider when the page opens.
+    {
+      id: 'rest',
+      anchor: ['gate.gr', 'gate.ladder', 'gate.out'],
+      title: 'CLOSED UNTIL A NOTE COMES',
+      line: 'Between sound events the gate is closed, so the GR graph and the GR meter stay down. A note opens the gate, and they go up to 0 dB. After the note they go back down.',
+      requires: [EVENT_ON_GLASS],
+    },
+    // A new fact gets its own card (rule 64). It also says why the readout prints
+    // 40.0 while the graph's scale says −40: the same thing, written two ways.
+    {
+      id: 'peak',
+      anchor: 'gate.gr',
+      title: 'GR PEAK',
+      line: 'GR PEAK shows the most a sound event is turned down. It reads 40.0 dB when the GR graph goes down to −40 dB: the sound is turned down by 40 dB.',
+      requires: [],
+    },
+    ...tourWith({
+      readouts: {
+        line: 'The readouts show THRESH, RANGE and GR: the level that opens the gate, how far the gate turns the sound down when closed, and how much it is turned down right now. Long-press one for its lesson.',
+        introduces: ['bezel:thresh', 'bezel:range', 'bezel:gr'],
+        // About the readouts, true whatever the settings: assumes nothing.
+        requires: [],
+      },
+    }).slice(1),
+    // ONE card for THRESH: the key and its own slider are one control, already
+    // on the slider when the page opens.
     {
       id: 'thresh',
-      anchor: ['lane:thresh', 'key:thresh', 'bezel:thresh', 'glass:in', 'glass:out'],
+      anchor: ['lane:thresh', 'key:thresh', 'bezel:thresh', 'gate.wave', 'gate.gr'],
       title: 'THRESH',
-      line: 'THRESH is the level a hit must rise above to open the gate. Drag the slider (or tap − or +) from −50 to −20 dB (decibels). Watch how much of each hit gets through on the OUT side.',
+      line: 'THRESH is the level a sound must go over to open the gate. Drag the slider: it goes from −50 to −20 dB. Set too low, the quiet part gets through too. Set too high, the note is cut off.',
       introduces: ['lane:thresh', 'key:thresh'],
       tapTargets: ['lane:thresh'],
-      requires: [CLICK_ON_GLASS],
+      requires: [EVENT_ON_GLASS],
+      // Rule 57: RANGE, HOLD and RLS show on the quiet part, which only a
+      // THRESH between it and the note turns down.
+      nextRequires: [{ rule: { param: 'thresh', near: -35, tol: 0.5 }, restore: 'Before NEXT, drag THRESH back to −35 dB, so the note opens the gate and the quiet part is turned down.', tap: ['lane:thresh'] }],
     },
-    // RANGE, HOLD and RLS: with sound off on the CLICK their keys read "with
-    // sound" and open no tray (gateConfig ignoredBy; a tap prints why), so
-    // each card says when the row opens: while the sound plays (▶ turns sound on).
-    // About the key itself, true on every source: they assume nothing.
     controlCard(
       'range',
       'key:range',
       'RANGE',
-      'RANGE sets how far down the gate turns the sound when it closes. While the sound plays, tap RANGE and a row of settings opens. Pick −20 dB GENTLE, −40 dB or −70 dB SILENCE, and watch GR.',
-      ['bezel:range', 'bezel:gr', 'glass:gr'],
+      'RANGE sets how far the closed gate turns the sound down. Tap RANGE. A row of settings opens. Pick −20 dB GENTLE, −40 dB or −70 dB SILENCE. Watch the quiet part on OUT and how deep the GR graph goes.',
+      ['bezel:range', 'gate.out', 'gate.gr'],
       ['key:range'],
-      [],
+      [EVENT_ON_GLASS],
     ),
     controlCard(
       'hold',
       'key:hold',
       'HOLD',
-      'HOLD sets how long the gate waits before it starts to close. While the sound plays, tap HOLD and a row of settings opens. Pick 0 ms, 10 ms or 100 ms (milliseconds), and watch GR.',
-      ['bezel:gr', 'glass:gr', 'glass:out'],
+      'HOLD sets how long the gate stays open after the sound falls under THRESH. Tap HOLD. A row of settings opens. Pick 0, 100 or 300 ms (milliseconds). A longer HOLD keeps the GR graph at 0 dB for longer.',
+      ['gate.gr', 'gate.out'],
       ['key:hold'],
-      [],
+      [EVENT_ON_GLASS],
     ),
     controlCard(
       'rls',
       'key:rls',
       'RLS (RELEASE)',
-      'RLS (RELEASE) sets how fast the gate closes once HOLD runs out. While the sound plays, tap RLS and a row of settings opens. Pick 20 ms CHATTER, 100 ms or 500 ms, and watch how fast GR goes up.',
-      ['bezel:gr', 'glass:gr', 'glass:out'],
+      'RLS (RELEASE) sets how fast the gate closes after HOLD. Tap RLS. A row of settings opens. Pick 20 ms CHATTER, 100 ms or 500 ms. At 20 ms the GR graph drops fast. The last step shows what CHATTER is.',
+      ['gate.gr', 'gate.out'],
       ['key:rls'],
-      [],
+      [EVENT_ON_GLASS],
     ),
     controlCard(
       'src',
       'key:src',
       'SOURCE',
-      'Tap SOURCE. A row of settings opens. Pick CLICK 90 or PINK NOISE. Watch the sound enter at IN. With CLICK picked, the slider sets how fast it clicks, in BPM (beats per minute).',
-      ['glass:in'],
+      'SOURCE picks the sound sent IN. Tap SOURCE. A row of settings opens. Pick SOUND EVENT 1 kHz (kilohertz), CLICK 90 or PINK NOISE. At IN, each is loudest near −20 dBFS (decibels relative to full scale).',
+      ['gate.in', 'gate.gr'],
       ['key:src'],
       [],
     ),
@@ -221,124 +255,143 @@ export const GATE_WALK: Walk | undefined = {
       'play',
       'play',
       'PLAY',
-      'Tap the play button at the top to play the source, and tap it again to stop it. The display moves either way, sound on or off. GR and its ladder read only while it plays.',
-      ['bezel:gr', 'glass:gr'],
+      'Tap the play button at the top to hear the gate; tap it again to stop. While it plays, the GR readout and GR meter measure the real sound. When stopped, they show MODEL: worked out from the settings.',
+      ['bezel:gr', 'gate.ladder', 'gate.in', 'gate.out'],
       ['play'],
       [],
     ),
-  ]),
+  ],
   steps: stepsWith('gate', [
-    // 1 · "Tap SOURCE and pick CLICK 90 from its row of settings. Then tap ▶
-    //     at the top to play it." (Delay step-1 pattern.) The task: CLICK and ▶;
-    //     its NOTICE needs THRESH −35 (a whole dB: the fader snaps with
-    //     Math.round), asked for only while it is off (keep).
+    // 1 · "Tap SOURCE and pick SOUND EVENT 1 kHz from its row of settings.
+    // Then tap the play button at the top to play it." The four opening values
+    // (the tour may have moved them) are keeps: asked for only while one is
+    // off, and part of the done rule. The NOTICE reads the drawing and GR PEAK
+    // (the MODEL), so after NEXT on the web it still shows.
     {
-      id: 'gate.open',
-      doneLine: 'You played CLICK 90 with THRESH at −35 dB.',
-      done: { all: [{ state: 'source', eq: 'click' }, { param: 'thresh', near: -35, tol: 0.5 }, { state: 'playing' }] },
-      keep: [{ rule: { param: 'thresh', near: -35, tol: 0.5 }, hint: 'First, drag the THRESH slider to −35 dB.' }],
-      requires: [NEEDS.click, NEEDS.playing, NEEDS.thresh35, NEEDS.rlsCloses],
-      tapTargets: ['lane:thresh', 'key:src', 'chip:src', 'play'],
-      anchor: ['play', 'key:src', 'glass:in'],
-      noticeAnchor: ['bezel:gr', 'glass:gr'],
+      id: 'gate.play',
+      doneLine: 'You picked SOUND EVENT 1 kHz and pressed play.',
+      done: {
+        all: [
+          { state: 'source', eq: 'burst' },
+          KEEP.thresh35.rule,
+          KEEP.range40.rule,
+          KEEP.hold0.rule,
+          KEEP.rls100.rule,
+          { state: 'playing' },
+        ],
+      },
+      keep: [KEEP.thresh35, KEEP.range40, KEEP.hold0, KEEP.rls100],
+      requires: [NEEDS.event],
+      tapTargets: ['lane:thresh', 'key:range', 'chip:range', 'key:hold', 'chip:hold', 'key:rls', 'chip:rls', 'key:src', 'chip:src', 'play'],
+      anchor: ['key:src', 'play', 'gate.in'],
+      // The NOTICE compares OUT with IN, so the whole wave box is lit (rule 65).
+      noticeAnchor: ['gate.wave', 'gate.gr'],
     },
-    // 2 · "Drag the THRESH slider all the way up, to −20 dB." (the fader's top;
-    //     only −20 lies in ±0.5).
+    // 2 · "Drag the THRESH slider up to −25 dB. Watch one sound event. Then
+    // drag it down to −50 dB." (Two lines on the hand-off card.) TOO HIGH is any of
+    // −28 … −22 dB (only the loud start is over THRESH; Show me sets −25),
+    // TOO LOW is −50 dB (GR PEAK 0.0 holds from −50 to −46; the DO names the
+    // slider's end). HOLD 0 and RLS 100 are keeps: with HOLD 300 the held part
+    // would get through for 0.3 s more; at RLS 500 it is turned down slowly.
     {
-      id: 'gate.shut',
-      doneLine: 'You raised THRESH to −20 dB.',
-      done: { all: [{ param: 'thresh', near: -20, tol: 0.5 }, { state: 'playing' }] },
-      keep: [PLAY_FIRST],
-      requires: [NEEDS.click, NEEDS.playing],
-      tapTargets: ['play', 'lane:thresh'],
-      anchor: ['lane:thresh', 'bezel:thresh', 'glass:in', 'glass:out'],
-      noticeAnchor: ['bezel:gr', 'glass:gr'],
+      id: 'gate.threshold',
+      doneLine: 'You moved THRESH to −25 dB, then to −50 dB.',
+      done: {
+        all: [
+          KEEP.range40.rule,
+          KEEP.hold0.rule,
+          KEEP.rls100.rule,
+          { seq: [{ param: 'thresh', min: -28, max: -22, show: -25 }, { param: 'thresh', near: -50, tol: 0.5 }] },
+        ],
+      },
+      keep: [KEEP.range40, KEEP.hold0, KEEP.rls100],
+      requires: [NEEDS.event],
+      tapTargets: ['key:range', 'chip:range', 'key:hold', 'chip:hold', 'key:rls', 'chip:rls', 'lane:thresh'],
+      anchor: ['lane:thresh', 'bezel:thresh', 'gate.wave', 'gate.gr'],
+      noticeAnchor: ['gate.out', 'gate.gr'],
     },
-    // 3 · "Drag the THRESH slider all the way down, to −50 dB. Tap RLS and
-    //     pick 20 ms CHATTER. Then tap RANGE and pick −20 dB GENTLE, −40 dB,
-    //     then −70 dB SILENCE." The NOTICE's order (20.0, 40.0, then 70.0 dB):
-    //     RANGE −20 → −40 → −70 (it opens at −40), while THRESH and RLS hold.
+    // 3 · "Drag THRESH back to −35 dB. Tap RANGE and pick −20 dB GENTLE,
+    // −70 dB SILENCE, then −40 dB." (Two lines, so the card that hands step 2
+    // over shows its NOTICE whole at 375 x 812.) The DO asks for −35
+    // itself (step 2 leaves THRESH at −50), so no THRESH keep. GR PEAK 20.0
+    // and 70.0 need the gate to close all the way while the event sounds:
+    // HOLD 0 and RLS 100 (RLS 500: 16.3 and 56.9). It ends on −40, the value
+    // the next steps count on.
     {
       id: 'gate.range',
-      doneLine: 'You tried RANGE at −20, −40 and −70 dB.',
+      doneLine: 'You tried RANGE at −20, −70 and −40 dB.',
       done: {
         all: [
-          { param: 'thresh', near: -50, tol: 0.5 },
-          { param: 'rls', eq: 20 },
-          { state: 'playing' },
-          { seq: [{ param: 'range', eq: -20 }, { param: 'range', eq: -40 }, { param: 'range', eq: -70 }] },
+          KEEP.thresh35.rule,
+          KEEP.hold0.rule,
+          KEEP.rls100.rule,
+          { seq: [{ param: 'range', eq: -20 }, { param: 'range', eq: -70 }, { param: 'range', eq: -40 }] },
         ],
       },
-      keep: [PLAY_FIRST],
-      requires: [NEEDS.click, NEEDS.playing, NEEDS.thresh50, NEEDS.rls20],
-      tapTargets: ['play', 'lane:thresh', 'key:rls', 'chip:rls', 'key:range', 'chip:range'],
-      anchor: ['lane:thresh', 'bezel:thresh', 'key:rls', 'key:range', 'bezel:range', 'bezel:gr', 'glass:gr'],
-      noticeAnchor: ['bezel:gr', 'glass:gr'],
+      keep: [KEEP.hold0, KEEP.rls100],
+      requires: [NEEDS.event],
+      tapTargets: ['key:hold', 'chip:hold', 'key:rls', 'chip:rls', 'lane:thresh', 'key:range', 'chip:range'],
+      anchor: ['lane:thresh', 'key:range', 'bezel:range', 'gate.out', 'gate.gr'],
+      noticeAnchor: ['gate.out', 'gate.gr'],
     },
-    // 4 · "Keep THRESH at −50 dB and RLS at 20 ms CHATTER. Tap HOLD and pick
-    //     0 ms, then 100 ms." HOLD opens at 10 ms: 0 then 100, while the two hold.
+    // 4 · "Tap HOLD and pick 300 ms. Watch one sound event go through. Then
+    // pick 0 ms." At 300 ms the gate starts to close 762 ms after the event
+    // starts: the first 212 ms of the quiet part get through untouched. It
+    // ends on 0 ms, where the RLS step and the chatter step start.
     {
       id: 'gate.hold',
-      doneLine: 'You compared HOLD 0 ms and 100 ms.',
-      // "Keep …" shows only while both (and ▶) hold; otherwise the keep hints
-      // lead and the DO starts at "Tap HOLD …" (never "keep" a value not there).
-      given: 'Keep THRESH at −50 dB and RLS at 20 ms CHATTER.',
+      doneLine: 'You picked HOLD 300 ms, then 0 ms.',
       done: {
-        all: [
-          { param: 'thresh', near: -50, tol: 0.5 },
-          { param: 'rls', eq: 20 },
-          { state: 'playing' },
-          { seq: [{ param: 'hold', eq: 0 }, { param: 'hold', eq: 100 }] },
-        ],
+        all: [KEEP.thresh35.rule, KEEP.range40.rule, KEEP.rls100.rule, { seq: [{ param: 'hold', eq: 300 }, { param: 'hold', eq: 0 }] }],
       },
-      keep: [
-        PLAY_FIRST,
-        { rule: { param: 'thresh', near: -50, tol: 0.5 }, hint: 'First, drag the THRESH slider to −50 dB.' },
-        { rule: { param: 'rls', eq: 20 }, hint: 'First, tap RLS and pick 20 ms CHATTER.' },
-      ],
-      requires: [NEEDS.click, NEEDS.playing, NEEDS.thresh50, NEEDS.rls20],
-      tapTargets: ['play', 'lane:thresh', 'key:rls', 'chip:rls', 'key:hold', 'chip:hold'],
-      // THRESH and RLS light (with their pulse) only while their keep hints show.
-      anchor: ['key:hold', 'bezel:gr', 'glass:gr'],
-      noticeAnchor: ['bezel:gr', 'glass:gr'],
+      keep: [KEEP.thresh35, KEEP.range40, KEEP.rls100],
+      requires: [NEEDS.event],
+      tapTargets: ['lane:thresh', 'key:range', 'chip:range', 'key:rls', 'chip:rls', 'key:hold', 'chip:hold'],
+      anchor: ['key:hold', 'gate.gr', 'gate.out'],
+      // Its NOTICE says 'as tall as on IN': IN and OUT are both lit.
+      noticeAnchor: ['gate.gr', 'gate.wave'],
     },
-    // 5 · "Keep THRESH at −50 dB. Tap RLS and pick 500 ms."
+    // 5 · "Tap RLS and pick 20 ms CHATTER. Watch one sound event go through.
+    // Then pick 500 ms." GR PEAK 32.5 at 500 ms holds at THRESH −35, RANGE
+    // −40, HOLD 0 (keeps).
     {
-      id: 'gate.slow',
-      doneLine: 'You set RLS to 500 ms.',
-      // "Keep …" only while THRESH (and ▶) hold; otherwise the keep hints lead.
-      given: 'Keep THRESH at −50 dB.',
-      done: { all: [{ param: 'thresh', near: -50, tol: 0.5 }, { state: 'playing' }, { param: 'rls', eq: 500 }] },
-      keep: [PLAY_FIRST, { rule: { param: 'thresh', near: -50, tol: 0.5 }, hint: 'First, drag the THRESH slider to −50 dB.' }],
-      requires: [NEEDS.click, NEEDS.playing, NEEDS.thresh50],
-      tapTargets: ['play', 'lane:thresh', 'key:rls', 'chip:rls'],
-      anchor: ['key:rls', 'bezel:gr', 'glass:gr', 'glass:out'],
-      noticeAnchor: ['bezel:gr', 'glass:gr'],
+      id: 'gate.release',
+      doneLine: 'You picked RLS 20 ms CHATTER, then 500 ms.',
+      done: {
+        all: [KEEP.thresh35.rule, KEEP.range40.rule, KEEP.hold0.rule, { seq: [{ param: 'rls', eq: 20 }, { param: 'rls', eq: 500 }] }],
+      },
+      keep: [KEEP.thresh35, KEEP.range40, KEEP.hold0],
+      requires: [NEEDS.event],
+      tapTargets: ['lane:thresh', 'key:range', 'chip:range', 'key:hold', 'chip:hold', 'key:rls', 'chip:rls'],
+      anchor: ['key:rls', 'gate.gr', 'gate.out'],
+      noticeAnchor: ['gate.gr', 'gate.out'],
     },
-    // 6 · "Tap SOURCE and pick PINK NOISE, tap RLS and pick 20 ms CHATTER, then
-    //     drag the THRESH slider slowly up toward −20 dB." A NEEDS
-    //     SOUND step (heard):
-    //     done once PINK NOISE plays at RLS 20 ms with THRESH brought up from
-    //     step 5's −50 dB to −30 dB or more (the noise's drawn peaks sit near
-    //     −20 dBFS); then NEXT.
+    // 6 · "Tap SOURCE and pick PINK NOISE. Tap RLS and pick 20 ms CHATTER.
+    // Drag the THRESH slider up to −21 dB. Then tap HOLD and pick 0 ms, then
+    // 300 ms." CHATTER shows at THRESH −22 or −21 dB (the drawing's noise
+    // wanders from −23 to −20 dBFS); Show me sets −21. The source is in the DO
+    // and the done rule, so nothing is restored: `requires` is empty.
     {
       id: 'gate.chatter',
-      doneLine: 'You moved THRESH up on PINK NOISE at RLS 20 ms CHATTER.',
-      done: { all: [{ state: 'source', eq: 'pink' }, { param: 'rls', eq: 20 }, { state: 'playing' }, { param: 'thresh', min: -30, show: -25 }] },
-      keep: [PLAY_FIRST],
-      // Heard, not drawn: nothing on screen to restore.
+      doneLine: 'You saw chatter, then stopped it with HOLD 300 ms.',
+      done: {
+        all: [
+          { state: 'source', eq: 'pink' },
+          { param: 'rls', eq: 20 },
+          { param: 'thresh', min: -22, max: -21, show: -21 },
+          { seq: [{ param: 'hold', eq: 0 }, { param: 'hold', eq: 300 }] },
+        ],
+      },
       requires: [],
-      tapTargets: ['play', 'key:src', 'chip:src', 'key:rls', 'chip:rls', 'lane:thresh'],
-      anchor: ['key:src', 'key:rls', 'lane:thresh', 'bezel:thresh', 'glass:in', 'glass:out'],
-      noticeAnchor: ['glass:out'],
+      tapTargets: ['key:src', 'chip:src', 'key:rls', 'chip:rls', 'lane:thresh', 'key:hold', 'chip:hold'],
+      anchor: ['key:src', 'key:rls', 'lane:thresh', 'bezel:thresh', 'key:hold', 'gate.out', 'gate.gr'],
+      noticeAnchor: ['gate.out', 'gate.gr'],
     },
   ]),
   freePlay: 'You’ve tried every control. Play freely.',
-  glass: {
-    in: { x: 0, y: 0.12, w: 0.33, h: 0.76 },
-    out: { x: 0.4, y: 0.12, w: 0.47, h: 0.76 },
-    gr: { x: 0.88, y: 0.11, w: 0.11, h: 0.79 },
-  },
+  // Owner 2026-12-04 (Compression): the guide must not end by dropping the
+  // learner on the starting screen; say where to go now, by an on-screen name.
+  endNext: 'Next: the CHECK tab has four questions on what you learned.',
   paramControls: { source: 'src', playing: 'play', tempo: 'src' },
   labels: { thresh: 'THRESH', range: 'RANGE', hold: 'HOLD', rls: 'RLS', src: 'SOURCE' },
   introduces: ['display', 'bezel:thresh', 'bezel:range', 'bezel:gr', 'lane:thresh', 'key:thresh', 'key:range', 'key:hold', 'key:rls', 'key:src', 'play'],

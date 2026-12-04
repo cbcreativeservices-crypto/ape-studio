@@ -319,14 +319,15 @@ describe('guided steps: a NEEDS SOUND tag on listening-only steps', async () => 
     assert.deepEqual(marked('eq'), [2, 3, 4]);
     assert.deepEqual(marked('delay'), [6]);
     assert.deepEqual(marked('chorus'), [3, 4]);
-    assert.deepEqual(marked('gate'), [6]);
+    // 2026-12-04 (Gate guide): step 6 is chatter, SEEN on the GR graph with the sound off; none is listening-only.
+    assert.deepEqual(marked('gate'), []);
     assert.deepEqual(marked('distortion'), [4]);
     assert.deepEqual(marked('binaural'), [1, 5]);
     assert.deepEqual(marked('fm'), [5]);
     // Phase 5 and 6: the comb is heard, not drawn (wave 1 walkthrough, coordinator-approved 2026-11-30).
     assert.deepEqual(marked('phase'), [5, 6]);
     const all = Object.keys(LAB_LESSONS).reduce((n, lab) => n + marked(lab).length, 0);
-    assert.equal(all, 13);
+    assert.equal(all, 12); // 13 until 2026-12-04, when the Gate's listening-only step went
   });
   it('the type carries the optional marker and the sheet draws the tag inside the step', () => {
     assert.match(code('src/features/lab/guidedLessons/types.ts'), /needsSound\?: true;/);

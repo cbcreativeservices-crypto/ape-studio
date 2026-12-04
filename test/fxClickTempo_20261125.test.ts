@@ -22,7 +22,14 @@
  *      windows scale with the tempo; the drawn hit starts with the heard click;
  *   4. the Delay caption follows the live tempo (90 and 120 BPM);
  *   5. the extremes of each lab's range, from the drawings' own numbers, and
- *      the Gate's top tempo re-run on the drawing's gate model.
+ *      the Gate's CLICK at every tempo of its range, on the display's own model.
+ *
+ * 2026-12-04 (Gate guide, to the Compression standard): the Gate's display is
+ * GateFlow now. It draws the REAL 5 ms click through gateEventGr.ts, the one
+ * model behind its GR graph, GR meter and GR PEAK. The 105 BPM cap was there
+ * only because the old drawing's 90 ms drum-hit model could hold its gate open
+ * between hits while the real gate closed; with that model gone, the cap is
+ * gone, and the Gate's range is the house 45 to 180 BPM.
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -52,6 +59,7 @@ const flow = (from: string, to: string) => ANIM.slice(ANIM.indexOf(from), ANIM.i
 const ECHO = flow('function EchoFlow(', 'const REV_WIN_MS');
 const REV = flow('function ReverbFlow(', 'function SpectrumFlow(');
 const DYN = flow('function DynamicsFlow(', 'const DIST_TAB_N');
+const GATE = flow('function GateFlow(', 'export function FxAnimHero(');
 
 /** Lift plain functions out of a source file and run them (types stripped). */
 function lift<R>(file: string, names: string[], prelude: string, ret: string): R {
@@ -71,7 +79,7 @@ const CLICK_LABS: Record<string, { config: string; preset: number; range: [numbe
   delay: { config: 'delayConfig', preset: 120, range: [60, 240], base: 3250 },
   reverb: { config: 'reverbConfig', preset: 60, range: [30, 120], base: 1500 },
   compression: { config: 'compConfig', preset: 120, range: [60, 240], base: 900 },
-  gate: { config: 'gateConfig', preset: 90, range: [45, 105], base: 900 },
+  gate: { config: 'gateConfig', preset: 90, range: [45, 180], base: 900 },
   limiter: { config: 'limiterConfig', preset: 120, range: [60, 240], base: 900 },
 };
 const NO_CLICK_LABS: Record<string, string> = {
@@ -358,7 +366,7 @@ describe('2. the labs: which have a CLICK; each opens at its own tempo and range
   it('every CLICK in the effect labs names its tempo (so the fader always has a home)', () => {
     assert.match(CFG, /const srcClick = \(bpm: number\) => \(\{ label: `CLICK \$\{bpm\}`, short: `\$\{bpm\} BPM`, gen: \{ mode: GEN_MODES\.click, clickBpm: bpm \}/);
     assert.equal((CFG.match(/mode: GEN_MODES\.click/g) ?? []).length, 1, 'only srcClick builds a CLICK');
-    assert.equal((CFG.match(/clickTempoMax:/g) ?? []).length, 1, 'only the Gate caps its range');
+    assert.equal((CFG.match(/clickTempoMax:/g) ?? []).length, 0, 'no lab caps its range (the Gate did until 2026-12-04)');
   });
 });
 
@@ -442,7 +450,9 @@ describe('3. ratchets: one source of truth, the house fader, the window in beats
     assert.doesNotMatch(ANIM, /\(clock\.value \/ PI2\) \* 1000 - (g|grid\.value)\[1\]/);
     assert.match(ANIM, /<FlowBody model=\{model\} w=\{glassUnitsW\} active=\{active\} grDb=\{grDb\} clickAnchor=\{clickAnchor\} grLive=\{grLive\} \/>/);
     // 5: the compressor's own flow (CompFlow, owner review 2026-12-01) is routed too.
-    assert.equal((ANIM.match(/clickAnchor=\{clickAnchor\}/g) ?? []).length, 5);
+    // 6: and the gate's own flow (GateFlow, 2026-12-04).
+    assert.equal((ANIM.match(/clickAnchor=\{clickAnchor\}/g) ?? []).length, 6);
+    assert.match(GATE, /const grid = useHitGrid\(clock, periodMs, event \|\| click \? clickAnchor : undefined\);/);
     assert.match(ANIM, /const grid = useHitGrid\(clock, periodMs, signal\?\.kind === 'hits' \? clickAnchor : undefined\);[\s\S]*function CompFlow\([\s\S]*const grid = useHitGrid\(clock, periodMs, signal\?\.kind === 'hits' \|\| burst \? clickAnchor : undefined\);/);
   });
   it('every drawing, readout and caption is fed the live source', () => {
@@ -547,60 +557,39 @@ describe('5. the extremes of each lab’s range', () => {
       for (let i = 1; i < v.length; i++) assert.ok(v[i] >= v[i - 1] - 1e-9);
     }
   });
-  it('the Gate stops at 105 BPM: up to there the DRAWN gate closes to within 1 dB of RANGE, as the engine does', (t) => {
-    // The drawing's gate, as fxAnim DynamicsFlow outPath runs it (drum-hit model, peak detector, hold, close).
-    assert.match(DYN, /if \(env > thrLin\) \{\s*holdLeft = holdV;\s*gG \+= aAtk \* \(1 - gG\);/);
-    assert.match(DYN, /gG \+= aRel \* \(floorG - gG\);/);
-    assert.match(block('gateConfig'), /attackMs: 1,/);
-    const dbPerMs = 20 / (Math.LN10 * num(ANIM, 'DYN_DECAY_MS'));
-    assert.ok(Math.abs(dbPerMs - 0.0965) < 0.001);
-    const minGainDb = (bpm: number, range: number, dt: number, hold = 10) => {
-      const P = 60000 / bpm;
-      const peakLin = 0.1, floorLin = 10 ** (-52 / 20), floorG = 10 ** (range / 20), thrLin = 10 ** (-50 / 20);
-      const aA = 1 - Math.exp(-dt / 1), aR = 1 - Math.exp(-dt / 20);
-      let env = 0, gG = floorG, holdLeft = 0, tb = 0, min = 1;
-      const N = Math.ceil((P * 12) / dt);
-      for (let k = 0; k < N; k++) {
-        const xd = peakLin * Math.exp(-tb / 90);
-        const x = xd > floorLin ? xd : floorLin;
-        env += (x > env ? aA : aR) * (x - env);
-        if (env > thrLin) {
-          holdLeft = hold;
-          gG += aA * (1 - gG);
-        } else if (holdLeft > 0) holdLeft -= dt;
-        else gG += aR * (floorG - gG);
-        if (k > N / 2 && gG < min) min = gG;
-        tb += dt;
-        if (tb >= P) tb -= P;
-      }
-      return 20 * Math.log10(min);
-    };
-    const cap = capOf(block('gateConfig'));
-    assert.equal(cap, 105);
-    for (const range of [-20, -40, -70]) {
-      for (const dt of [1, 1.25]) {
-        let top = 0;
-        for (let b = 45; b <= 240; b++) if (minGainDb(b, range, dt) <= range + 1) top = b;
-        t.diagnostic(`RANGE ${range} dB, step ${dt} ms: the drawn gate closes to within 1 dB up to ${top} BPM; at 180 BPM it reaches ${minGainDb(180, range, dt).toFixed(1)} dB`);
-        assert.ok(top >= cap!, `RANGE ${range}: closes only to ${top} BPM`);
-        for (let b = 45; b <= cap!; b++) assert.ok(minGainDb(b, range, dt) <= range + 1, `RANGE ${range} at ${b} BPM`);
+  it('the Gate has no cap: its drawing runs the real 5 ms CLICK through the display’s one gate model at every tempo', async (t) => {
+    const G = await import('../src/screens/lab/gateEventGr.ts');
+    const cfg = block('gateConfig');
+    assert.equal(capOf(cfg), undefined);
+    assert.match(ANIM, /if \(model\.mode === 'gate'\) \{\s*return \(\s*<GateFlow/);
+    // the click the gate's model walks is the generator's 5 ms ping, not a drum-hit model
+    assert.doesNotMatch(GATE, /DYN_DECAY_MS|DRUM/);
+    assert.match(GATE, /click \? gateClickGrProfile\(thrG\.value, rngG\.value, holdG\.value, rlsG\.value, periodMs\)/);
+    // the stopped GR readout follows the LIVE tempo, on the same model
+    assert.match(cfg, /gateClickGrPeakDb\(v\[P\.thresholdDb\], v\[P\.rangeDb\], v\[P\.holdMs\], v\[P\.releaseMs\], clickPeriodMs\(src\.gen\.clickBpm\)\)/);
+    assert.match(cfg, /attackMs: 1,/);
+    const peak = (bpm: number, thr: number, range: number, hold: number, rls: number) => G.gateClickGrPeakDb(thr, range, hold, rls, 60000 / bpm);
+    for (let b = 45; b <= 180; b++) {
+      for (const range of [-20, -40, -70]) {
+        // RLS 20 ms: the gate is fully closed again before the next click, at every tempo and both short HOLDs
+        for (const hold of [0, 100]) assert.ok(Math.abs(peak(b, -35, range, hold, 20) - -range) < 0.05, `${b} BPM, RANGE ${range}, HOLD ${hold}`);
+        // THRESH over what the gate senses of the click (−24.6 dBFS): it never opens
+        assert.ok(Math.abs(peak(b, -24, range, 0, 100) - -range) < 0.05, `${b} BPM, RANGE ${range}: never opens`);
+        // never an impossible reading
+        for (const hold of [0, 100, 300]) for (const rls of [20, 100, 500]) {
+          const g = peak(b, -35, range, hold, rls);
+          assert.ok(Number.isFinite(g) && g >= 0 && g <= -range + 1e-6, `${b} BPM ${range}/${hold}/${rls}: ${g}`);
+        }
       }
     }
-    // HOLD 100 ms (third pass, item 7): within 1 dB up to 105 at −40 and only ~94 at −70,
-    // where 105 BPM draws the floor at about −58 dB — far under 1 px on OUT (the tail is −52 dBFS).
-    const top = (range: number) => {
-      let b0 = 0;
-      for (let b = 45; b <= 240; b++) if (minGainDb(b, range, 1.1, 100) <= range + 1) b0 = b;
-      return b0;
-    };
-    const h = { m20: top(-20), m40: top(-40), m70: top(-70), at105: minGainDb(105, -70, 1.1, 100) };
-    t.diagnostic(`HOLD 100 ms: within 1 dB up to ${h.m20} (−20) / ${h.m40} (−40) / ${h.m70} (−70) BPM; RANGE −70 at 105 BPM: ${h.at105.toFixed(1)} dB`);
-    assert.ok(h.m40 >= 104 && h.m40 <= 106 && h.m70 >= 92 && h.m70 <= 96 && h.at105 < -55 && h.at105 > -61);
-    // linear height of OUT between hits at that gain: the −52 dBFS tail × gain, on a panel whose edge is −14 dBFS
-    const halfPx = 118 / 2 - 5;
-    assert.ok(halfPx * 10 ** ((-52 + h.at105 - -14) / 20) < 0.01, 'far under 1 px');
-    // the words say only what holds: "can keep", not "would keep"
-    assert.match(block('gateConfig'), /why: 'The fader stops at 105 BPM: faster, the drawing’s longer drum hit can keep its gate open between hits while the real gate closes\.'/);
+    // A slow close with a long HOLD has less time between faster clicks: GR PEAK falls as the tempo rises,
+    // on the drawing as in a real gate (nothing is held open by a longer drawn hit).
+    const slow = [45, 60, 90, 105, 120, 150, 180].map((b) => peak(b, -35, -70, 300, 500));
+    t.diagnostic(`THRESH −35, RANGE −70, HOLD 300, RLS 500: GR PEAK ${slow.map((x) => x.toFixed(1)).join(' / ')} dB at 45 / 60 / 90 / 105 / 120 / 150 / 180 BPM`);
+    for (let i = 1; i < slow.length; i++) assert.ok(slow[i] < slow[i - 1]);
+    assert.ok(Math.abs(slow[0] - 61.4) < 0.2 && Math.abs(slow[slow.length - 1] - 6.1) < 0.2);
+    // at the opening settings (−35, −40, HOLD 0, RLS 100) the gate closes to within 1.5 dB at every tempo
+    for (let b = 45; b <= 180; b++) assert.ok(peak(b, -35, -40, 0, 100) > 38.5, `${b} BPM`);
   });
 });
 

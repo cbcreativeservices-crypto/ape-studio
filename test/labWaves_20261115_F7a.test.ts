@@ -299,50 +299,44 @@ describe('Sweeps · SH-64 / SH-76 / SH-26 in F7a labs', () => {
   });
 });
 
-// ── GATE-02 · the CLICK caption says where RANGE, HOLD and RELEASE show ───────
-describe('GATE-02 · the Gate caption points to where the three keys show, not that they are dead', () => {
-  it('names the drawn tail (HOLD, RELEASE) and GR between hits (RANGE); PINK NOISE to hear them', () => {
-    const CFG = code('src/screens/lab/fxLabConfigs.tsx');
-    const GATE = CFG.slice(CFG.indexOf('const gateConfig'), CFG.indexOf('export const GateLabScreen'));
-    assert.match(GATE, /On OUT, HOLD and RELEASE set how soon each hit’s tail is cut; ' \+\s*'RANGE shows on GR between the hits\. To hear those three, choose PINK NOISE\./);
+// ── GATE-02 · RANGE, HOLD and RELEASE show on the display ─────────────────────
+// 2026-12-04 (Gate guide, to the Compression standard): GATE-02 said WHERE the three keys showed on the 5 ms
+// CLICK (the drawn tail, GR between hits) and locked them "with sound" while the sound was off, because nothing
+// on the picture moved. The Gate's display (fxAnim GateFlow) now draws a GR graph from the gate's model with the
+// sound off, on every source, and the lab opens on SOUND EVENT 1 kHz, whose quiet part each of the three changes.
+describe('GATE-02 · the Gate display shows what RANGE, HOLD and RELEASE do, on every source', () => {
+  const CFG = code('src/screens/lab/fxLabConfigs.tsx');
+  const GATE = CFG.slice(CFG.indexOf('const gateConfig'), CFG.indexOf('export const GateLabScreen'));
+  it('the caption says where: the GR graph under OUT; and the CLICK line names the source that shows all three', () => {
+    assert.match(GATE, /Under OUT, the GR graph shows how far the gate turns the sound down: at 0 dB the gate is open, and RANGE sets how far down it goes when closed\. ' \+\s*'HOLD and RLS \(RELEASE\) set when and how fast it closes\.'/);
+    assert.match(GATE, /Choose SOUND EVENT 1 kHz to see RANGE, HOLD and RLS work\./);
     assert.doesNotMatch(GATE, /barely change/);
-    // the drawing really uses HOLD and RELEASE on the gate's hit tail (fxAnim DynamicsFlow)
+  });
+  it('the drawing really uses RANGE, HOLD and RELEASE: one model, three arguments, on each source', async () => {
     const anim = code('src/screens/lab/fxAnim.tsx');
-    assert.match(anim, /holdLeft = holdV;/);
-    assert.match(anim, /gG \+= aRel \* \(floorG - gG\);/);
+    const flow = anim.slice(anim.indexOf('function GateFlow('), anim.indexOf('export function FxAnimHero('));
+    assert.match(flow, /gateEventGrProfile\(thrG\.value, rngG\.value, holdG\.value, rlsG\.value, tapeMs\)/);
+    assert.match(flow, /gateClickGrProfile\(thrG\.value, rngG\.value, holdG\.value, rlsG\.value, periodMs\)/);
+    assert.match(flow, /gateNoiseGrRun\(thrG\.value, rngG\.value, holdG\.value, rlsG\.value,/);
+    // and each one moves the model's reading on the SOUND EVENT (THRESH −35 dB)
+    const G = await import('../src/screens/lab/gateEventGr.ts');
+    assert.deepEqual([-20, -40, -70].map((r) => G.gateEventGrPeakDb(-35, r, 0, 100).toFixed(1)), ['20.0', '40.0', '70.0']);
+    const close = [0, 100, 300].map((h) => G.gateEventCloseStartMs(-35, -40, h, 100));
+    assert.ok(close[1] - close[0] === 100 && close[2] - close[0] === 300, close.join(' / '));
+    assert.deepEqual([20, 100, 500].map((r) => G.gateEventGrPeakDb(-35, -40, 0, r).toFixed(1)), ['40.0', '40.0', '32.5']);
   });
 });
 
 // ── Checker fixes (2026-11-15) ────────────────────────────────────────────────
-describe('Checker fixes · GATE-02 keys read "with sound" on the click with sound off; DES wording', () => {
+describe('Checker fixes · GATE-02 keys are live with the sound off; DES wording', () => {
   const CFG = code('src/screens/lab/fxLabConfigs.tsx');
   const GATE = CFG.slice(CFG.indexOf('const gateConfig'), CFG.indexOf('export const GateLabScreen'));
-  const m = GATE.match(/ignoredBy: \(paramId, _v, ctx\) =>\s*([\s\S]*?)\s*: undefined,/);
-  const P = { rangeDb: 1, holdMs: 2, releaseMs: 3, thresholdDb: 4 };
-  const GEN_MODES = { click: 'click', pink: 'pink' };
-  // eslint-disable-next-line no-new-func
-  const fn = new Function('P', 'GEN_MODES', 'GATE_QUIET_WHY', `return (paramId, _v, ctx) => ${m![1]} : undefined;`)(P, GEN_MODES, () => 'WHY') as (
-    id: number, v: object, ctx: { soundOff: boolean; source?: { gen: { mode: string } } }) => { why: string; value: string } | undefined;
-  const click = { gen: { mode: 'click' } };
-  const pink = { gen: { mode: 'pink' } };
-  it('sound off + CLICK: RANGE, HOLD and RELEASE read "with sound" with the true reason; THRESH stays live', () => {
-    for (const id of [1, 2, 3]) assert.deepEqual(fn(id, {}, { soundOff: true, source: click }), { why: 'WHY', value: 'with sound' });
-    assert.equal(fn(4, {}, { soundOff: true, source: click }), undefined);
+  it('the Gate locks no key "with sound" any more: the display shows each one with the sound off', () => {
+    assert.doesNotMatch(GATE, /ignoredBy:/);
+    assert.doesNotMatch(CFG, /GATE_QUIET_WHY/);
+    assert.doesNotMatch(GATE, /with sound'/);
   });
-  it('sound on, or PINK NOISE: all live', () => {
-    for (const id of [1, 2, 3]) {
-      assert.equal(fn(id, {}, { soundOff: false, source: click }), undefined);
-      assert.equal(fn(id, {}, { soundOff: true, source: pink }), undefined);
-    }
-  });
-  it('the reason says what is true (never "ignored"), and the frame shows it as "not yet", keeping the bezel value', () => {
-    const whys = [...CFG.slice(CFG.indexOf('const GATE_QUIET_WHY'), CFG.indexOf('const gateConfig')).matchAll(/'([^']+)'/g)].map((x) => x[1]);
-    assert.equal(whys.length, 2);
-    for (const w of whys) {
-      assert.match(w, /shows on GR, with sound on/);
-      assert.doesNotMatch(w, /ignor/i);
-    }
-    assert.match(whys[0], /PINK NOISE and set THRESH to −20 dB/, 'RANGE: seen thinning the OUT band on PINK NOISE at 390');
+  it('a quiet key still reads "not yet" and keeps its bezel value, for any lab that has one', () => {
     const fx = code('src/screens/lab/FxLabScreen.tsx');
     assert.match(fx, /locked: ignored\(p\.paramId\) \?\? quiet\(p\.paramId\)\?\.why,\s*lockedValue: quiet\(p\.paramId\)\?\.value,/);
     assert.match(fx, /return i && !i\.value \? i\.why : undefined;/, 'a quiet key keeps its bezel value');

@@ -68,6 +68,7 @@ import { compressionScreenGuide } from './compressionScreenGuides';
 import { compSineGrDb } from './compSineGr';
 import { COMP_SOURCE_PEAK_DB, compBurstGrPeakDb, compNoteSchedule } from './compBurstGr';
 import { gateScreenGuide } from './gateScreenGuides';
+import { GATE_EVENT_PEAK_DB, gateClickGrPeakDb, gateEventGrPeakDb, gateEventSchedule, gateNoiseStats } from './gateEventGr';
 import { limiterScreenGuide } from './limiterScreenGuides';
 import { distortionScreenGuide } from './distortionScreenGuides';
 import { phaseScreenGuide } from './phaseScreenGuides';
@@ -1482,49 +1483,60 @@ const compConfig: FxLabConfig = {
 export const CompressionLabScreen = () => <FxLabScreen config={compConfig} />;
 
 // ───────────────────────────────────────────────────────── LAB 8 · Gate ──
-/** GATE-02: why RANGE, HOLD and RELEASE read "with sound" on the CLICK with
- *  sound off. Seen at 390 (checker fix): on PINK NOISE at THRESH −20 dB the OUT
- *  band visibly thins with RANGE; HOLD and RELEASE only nudge each click's tail. */
-const GATE_QUIET_WHY = (paramId: number) =>
-  paramId === P.rangeDb
-    ? 'on the click this shows on GR, with sound on. Or choose PINK NOISE and set THRESH to −20 dB to see it on OUT'
-    : 'on the click this shows on GR, with sound on. On OUT it only nudges the tail of each hit';
+/** THE GATE'S SOUND EVENT (2026-12-04, to the Compression standard): one
+ *  1 kHz note FOLLOWED BY A QUIET PART, 1.3 s long, one every 3 s. A gate
+ *  needs a loud part to let through and a quiet part to turn down; the 5 ms
+ *  CLICK has only silence after it, so RANGE, HOLD and RLS showed nowhere
+ *  (they were locked "with sound"). FxLabScreen paces it and writes its level
+ *  in 15 ms steps (paceMs, paceOnMs, paceEnv); the shape and every number are
+ *  gateEventGr.ts, the one the display draws. Its `walkKey` is 'burst', the
+ *  SOUND EVENT's own key in the source help and in the walks. */
+const GATE_EVENT_ENV = gateEventSchedule();
+const SRC_GATE_EVENT = {
+  label: 'SOUND EVENT 1 kHz',
+  short: 'EVENT',
+  gen: { mode: GEN_MODES.sine, frequency: 1000, levelDb: GATE_EVENT_PEAK_DB + GATE_EVENT_ENV.startDb },
+  paceMs: 3000,
+  paceOnMs: GATE_EVENT_ENV.offMs,
+  paceEnv: GATE_EVENT_ENV,
+  walkKey: 'burst',
+  blurb: 'One 1 kHz note followed by a quiet part, once every 3 seconds, with silence between. The note is the sound a gate should let through. The quiet part stands for the hum or room noise left after a note: the sound a gate should turn down.',
+};
+// The CLICK and the PINK NOISE in the gate's own words: the shared lines speak of echoes, tails and "a tone
+// change", which are not this lab's subject (found reading the SOURCE row on screen, 2026-12-04).
+const GATE_CLICK_BLURB = 'A 5 ms click with silence after it, so nothing quiet follows for the gate to turn down.';
+const GATE_PINK_BLURB = 'A steady hiss whose level keeps moving a little. Set THRESH right at that level and the gate opens and closes over and over: chatter.';
 const gateConfig: FxLabConfig = {
   labId: 'gate',
   guide: gateScreenGuide,
   accuracy: false,
   // Phase 2 (S3 silent path): the lab’s own line says what to watch with sound off.
-  soundOffLine: 'Sound off? The drawing shows what you would hear: drag THRESH and watch how much of each hit gets through on OUT. The live GR readout needs sound.',
+  soundOffLine: 'Sound off? The drawing shows what you would hear: watch each sound event go in at IN and come out at OUT, and the GR graph under OUT show how far the gate turns it down. GR shows the MODEL value.',
   fxId: FX.gate,
   title: 'GATE LAB',
-  subtitle: 'Threshold · Hold · Release · Chatter',
+  subtitle: 'Threshold · Range · Hold · Release',
   intro:
-    'A gate turns down what falls BELOW the threshold — the cliff in the curve below. With the ' +
-    'click source you hear it open on every hit and close in the silence between.',
-  // NEW COPY 2026-10-16 (grading fix) — owner review.
+    'A gate turns down the sound that is UNDER the threshold and lets the sound that is over it through. ' +
+    'The SOUND EVENT is a note followed by a quiet part: a well-set gate lets the note through and turns the quiet part down.',
+  // 2026-12-04: one caption true on every source, then a line for the source chosen.
   exploreCaption:
-    // GATE-02 (owner 2026-11-15: "build waves 1 thru 3", D62): say WHERE the three
-    // keys show on the click (the drawn tail, GR between hits) instead of saying
-    // they change almost nothing. Same length; PINK NOISE stays the way to hear them.
-    // "to start" (owner 2026-11-25, click tempo): the student can move it.
-    'CLICK source (90 BPM to start): the gate opens on each hit. On OUT, HOLD and RELEASE set how soon each hit’s tail is cut; ' +
-    'RANGE shows on GR between the hits. To hear those three, choose PINK NOISE. The sound flows ' +
-    'left → right, so a hit’s start leads and its tail trails; the dotted outline is the hit untouched, the gap is what the gate took.',
-  exploreCaptionBySource: {
-    'PINK NOISE': 'PINK NOISE source: a steady hiss. Set THRESH above its level and the gate shuts; below it, the gate stays open.',
-  },
-  // Audit decision 2 (2026-11-05): the words that make PINK NOISE worth choosing.
+    'The sound travels left to right: in at IN, through GATE, out at OUT. THRESH is the dashed line: the gate opens when the sound goes over it. ' +
+    'Under OUT, the GR graph shows how far the gate turns the sound down: at 0 dB the gate is open, and RANGE sets how far down it goes when closed. ' +
+    'HOLD and RLS (RELEASE) set when and how fast it closes.',
   captionExtra: (_v, src) =>
-    src.label === 'PINK NOISE'
-      ? 'Set THRESH near its level and the gate should flutter (chatter): hear RANGE, HOLD and RELEASE there.'
-      : '',
-  sources: [srcClick(90), SRC_PINK],
+    src.walkKey === 'burst'
+      ? 'SOUND EVENT 1 kHz: a note followed by a quiet part, once every 3 seconds.'
+      : src.gen.mode === GEN_MODES.click
+        ? 'CLICK: 5 ms long with silence after it, so there is nothing quiet to turn down. The click is so short that the gate is still opening as it passes, so it comes out quieter. Choose SOUND EVENT 1 kHz to see RANGE, HOLD and RLS work.'
+        : 'PINK NOISE: a steady hiss whose level moves a little. With THRESH at −21 dB, RLS at 20 ms and HOLD at 0 ms the gate opens and closes over and over (chatter); HOLD 300 ms stops it.',
+  // THE SOUND EVENT FIRST (2026-12-04): the source that shows every control.
+  sources: [SRC_GATE_EVENT, { ...srcClick(90), blurb: GATE_CLICK_BLURB }, { ...SRC_PINK, blurb: GATE_PINK_BLURB }],
   // The gate's ATTACK is written, not inherited (D41 fix 2026-11-01). The
   // engine default (Effects.hpp DynamicsEffect `attackMs_{10.0}`) is slower
   // than the lab's 5 ms click: its detector peaked at only −37.6 dBFS, so at
-  // the default THRESH −35 the gate never opened (GR sat at |RANGE|) while the
-  // intro, the caption and the drawing all said it opens on every hit. At
-  // 1 ms the detector reaches ≈ −24.6 dBFS and the gate opens on each hit.
+  // the default THRESH −35 the gate never opened on the click. At 1 ms the
+  // detector reaches ≈ −24.6 dBFS and the gate opens on each click. The
+  // display's model uses the same 1 ms (gateEventGr.ts GATE_ATTACK_MS).
   fixed: [{ paramId: P.attackMs, value: 1 }],
   params: [
     {
@@ -1532,23 +1544,29 @@ const gateConfig: FxLabConfig = {
       // Same minus sign as RANGE beside it on the bezel.
       choices: [-50, -35, -20].map((t) => ({ label: `−${Math.abs(t)} dB`, value: t })),
       initial: -35,
-      // The teaching fader: sweep the cliff past the clicks and hear the gate
-      // start opening/closing — GR live on the bezel.
+      // The teaching fader: on the SOUND EVENT, −50 to −46 dB is under the quiet
+      // part (too low), −45 to −29 dB between it and the note (right), −28 to
+      // −21 dB over the held part (too high), −20 dB over everything.
       fader: { min: -50, max: -20, snap: Math.round, format: (v) => `−${Math.abs(Math.round(v))} dB` },
     },
     {
       label: 'RANGE (FLOOR)', short: 'RANGE', paramId: P.rangeDb, lessonKey: 'range',
       choices: [
-        { label: '−20 dB GENTLE', value: -20, blurb: 'Closed = 20 dB quieter, not silent — leakage ducks instead of vanishing. Natural on drums.' },
-        { label: '−40 dB', value: -40, blurb: 'Deep attenuation — the gate is clearly audible opening and closing.' },
-        { label: '−70 dB SILENCE', value: -70, blurb: 'Closed = gone. Maximum isolation, and maximum chatter risk near the threshold.' },
+        { label: '−20 dB GENTLE', value: -20, blurb: 'Closed = 20 dB quieter, not silent: the quiet part is still heard, turned down. Natural on drums.' },
+        { label: '−40 dB', value: -40, blurb: 'Closed = 40 dB quieter: the quiet part is very faint.' },
+        { label: '−70 dB SILENCE', value: -70, blurb: 'Closed = gone. The most isolation, and the most obvious chatter if the gate flutters.' },
       ],
       initial: -40,
     },
     {
+      // 0 / 100 / 300 ms (2026-12-04; was 0 / 10 / 100, opening at 10): every
+      // value must look different (rule 45). On a display that shows the whole
+      // 1.3 s sound event, 10 ms is one seventh of a unit: the same picture as
+      // 0. 100 ms and 300 ms each move the close visibly, and 0 ms opens the
+      // lab so the first HOLD step has a plain "before".
       label: 'HOLD', paramId: P.holdMs, lessonKey: 'hold',
-      choices: [0, 10, 100].map((ms) => ({ label: `${ms} ms`, value: ms })),
-      initial: 10,
+      choices: [0, 100, 300].map((ms) => ({ label: `${ms} ms`, value: ms })),
+      initial: 0,
     },
     {
       label: 'RELEASE', short: 'RLS', paramId: P.releaseMs, lessonKey: 'release',
@@ -1564,26 +1582,9 @@ const gateConfig: FxLabConfig = {
     { k: 'THRESH', paramId: P.thresholdDb, caption: 'opens above' },
     { k: 'RANGE', paramId: P.rangeDb, caption: 'how far down' },
   ],
-  // GATE-02 (owner 2026-11-15: "build waves 1 thru 3", D62; checker fix): with
-  // sound off on the 5 ms CLICK, RANGE, HOLD and RELEASE show nowhere you can
-  // see (GR reads "— dB"; the drawn tail moves a few pixels), so their keys read
-  // "with sound" and a tap says the true reason. They WORK (the engine and GR
-  // use them), so the words never say "ignored". With sound on, or on PINK
-  // NOISE (its drawn level sits by THRESH −20 dB, so the gate visibly ducks and
-  // flutters), they are live as before.
-  ignoredBy: (paramId, _v, ctx) =>
-    ctx.soundOff &&
-    ctx.source?.gen.mode === GEN_MODES.click &&
-    (paramId === P.rangeDb || paramId === P.holdMs || paramId === P.releaseMs)
-      ? { why: GATE_QUIET_WHY(paramId), value: 'with sound' }
-      : undefined,
   Hero: (v) => (
-    // NO sourcePeakDb. A gate acts on what a hit DECAYS TO, which a peak
-    // marker cannot express: with the source peak at -20 and this lab's
-    // thresholds at -50/-35/-20, `dbIn < thresholdDb` is false everywhere the
-    // fader can reach, so the marker sat permanently inert while asserting
-    // "your source is above the threshold, nothing happens" — the opposite of
-    // what the live ladder reads on every burst.
+    // NO sourcePeakDb. A gate acts on what a sound falls to, which a peak
+    // marker cannot express.
     <TransferCurveGraph mode="gate" thresholdDb={v[P.thresholdDb]} rangeDb={v[P.rangeDb]} />
   ),
   anim: (v, src) => ({
@@ -1596,39 +1597,30 @@ const gateConfig: FxLabConfig = {
     makeupDb: 0,
     // The gate attack the engine RUNS: this lab exposes no ATTACK control,
     // but `fixed` above writes param 3 = 1 ms on every start (D41 fix
-    // 2026-11-01). Before that the engine's 10 ms default stood and the drawing
-    // said 10 to match it. Keep the two in lockstep: the drawing depicts the
-    // engine, so change the `fixed` value and this one together.
+    // 2026-11-01). The display's model uses the same 1 ms.
     attackMs: 1,
     releaseMs: v[P.releaseMs],
     holdMs: v[P.holdMs],
-    signal: dynSignalOf(src),
+    // The SOUND EVENT, the real 5 ms CLICK, or the noise (fxAnim GateFlow).
+    signal: dynSignalOf(src, true),
   }),
-  heroBadge: 'TRANSFER CURVE — CALCULATED · GR METER — LIVE',
+  heroBadge: 'TRANSFER CURVE — CALCULATED · GR METER — LIVE WHILE PLAYING',
   // Phase 3 (owner's decision 3): plain sentences instead of all-caps badges.
-  modelNote: 'This picture is a model of the gate, from the audio’s math. GR is measured live.',
-  curveNote: 'This curve is worked out from your settings; the GR meter above measures the live audio.',
+  modelNote: 'This picture is a model of the gate, from your settings. GR is live while the sound plays.',
+  curveNote: 'This curve is worked out from your settings; the GR meter above is live only while the sound plays.',
   heroCaption: (v) =>
-    `Below −${Math.abs(v[P.thresholdDb])} dB the output drops ${Math.abs(v[P.rangeDb])} dB toward the floor. ` +
+    `Below −${Math.abs(v[P.thresholdDb])} dB the closed gate turns the output down by ${Math.abs(v[P.rangeDb])} dB. ` +
     (v[P.rangeDb] <= -70 ? 'Full silence is abrupt — a partial floor usually sounds more natural.' : 'A partial floor keeps a little ambience.'),
   pollGr: 'gate',
-  // The drawing's CLICK is the 90 ms DRUM-HIT MODEL, not the real 5 ms click
-  // (checker 2026-11-25, item 2). At THRESH −50 dB and RLS 20 ms CHATTER the
-  // engine's gate closes fully between hits, but the drawn hit needs ~311 ms
-  // to fall below −50 dB, then HOLD, then the close. The drawn gain reaches
-  // within 1 dB of the RANGE floor (test/fxClickTempo_20261125 re-runs it at
-  // the drawing's 1–1.25 ms step):
-  //   HOLD 10 ms:  up to 139–140 BPM (−20 dB), 125–126 (−40), 109–110 (−70);
-  //   HOLD 100 ms: up to 115 (−20), 105 (−40), 94 (−70) — at 105 BPM the −70
-  //   floor is drawn at about −58 dB, both far under 1 px on OUT.
-  // So the drawn OUT shows the gate shut, as the real one is, up to 105 BPM at
-  // these settings; above it, the drawn gate starts to stay open between hits
-  // at some settings (all the way open, 0.0 dB, by 180 BPM) while the real one
-  // closes.
-  clickTempoMax: {
-    bpm: 105,
-    why: 'The fader stops at 105 BPM: faster, the drawing’s longer drum hit can keep its gate open between hits while the real gate closes.',
-  },
+  // With nothing measured, the GR the settings are designed to give, marked
+  // MODEL: the display's own GR PEAK (fxAnim GateFlow shows the same number),
+  // on every source.
+  grModel: (v, src) =>
+    src.walkKey === 'burst'
+      ? gateEventGrPeakDb(v[P.thresholdDb], v[P.rangeDb], v[P.holdMs], v[P.releaseMs])
+      : src.gen.mode === GEN_MODES.click
+        ? gateClickGrPeakDb(v[P.thresholdDb], v[P.rangeDb], v[P.holdMs], v[P.releaseMs], clickPeriodMs(src.gen.clickBpm))
+        : gateNoiseStats(v[P.thresholdDb], v[P.rangeDb], v[P.holdMs], v[P.releaseMs]).deepestDb,
   checks: [
     {
       question: 'A gate and a compressor both use a threshold. What\u2019s the difference?',
@@ -1662,7 +1654,7 @@ const gateConfig: FxLabConfig = {
         1: 'More RANGE only makes each close deeper, so the flicker gets louder, not calmer.',
         2: 'A higher threshold closes the gate sooner on the tail: the note is cut short and the flicker stays.',
       },
-      wrongHint: 'Chatter is a level hovering at the threshold. With the CLICK at its opening 90 BPM and THRESH at −50 dB, compare RLS 20 ms CHATTER with 500 ms: which keeps the gate from closing between hits?',
+      wrongHint: 'Chatter is a level hovering at the threshold. Choose PINK NOISE, set THRESH to −21 dB and RLS to 20 ms CHATTER, then compare HOLD 0 ms with HOLD 300 ms on the GR graph.',
     },
   ],
 };

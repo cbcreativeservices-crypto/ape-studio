@@ -6,11 +6,13 @@ import { describe, it } from 'node:test';
 const read = (p: string) => readFileSync(new URL(`../src/screens/lab/${p}`, import.meta.url), 'utf8').replace(/\r\n/g, '\n');
 
 describe('owner decisions 2026-11-05', () => {
-  it('Gate lab: Pink Noise has its own caption, CLICK keeps its words', () => {
+  it('Gate lab: Pink Noise has its own caption line, and so does the CLICK', () => {
     const c = read('fxLabConfigs.tsx');
-    assert.match(c, /'PINK NOISE': 'PINK NOISE source: a steady hiss\. Set THRESH above its level and the gate shuts; below it, the gate stays open\.'/);
-    // owner 2026-11-25, click tempo: the student can move the CLICK's tempo, so 90 BPM is where it starts.
-    assert.match(c, /CLICK source \(90 BPM to start\): the gate opens on each hit/);
+    // 2026-12-04 (Gate guide): the lab has three sources now, so each one's line is picked in captionExtra
+    // (by what the source IS), after one caption that is true on all three. Pink Noise still has its own words.
+    assert.match(c, /: 'PINK NOISE: a steady hiss whose level moves a little\. With THRESH at −21 dB, RLS at 20 ms and HOLD at 0 ms the gate opens and closes over and over \(chatter\); HOLD 300 ms stops it\.',/);
+    assert.match(c, /\? 'CLICK: 5 ms long with silence after it, so there is nothing quiet to turn down\. The click is so short that the gate is still opening as it passes, so it comes out quieter\. Choose SOUND EVENT 1 kHz to see RANGE, HOLD and RLS work\.'/);
+    // the per-source caption is still there for any lab that wants one
     assert.match(read('FxLabScreen.tsx'), /config\.exploreCaptionBySource\?\.\[sources\[sourceIdx\]\?\.label\] \?\? config\.exploreCaption/);
   });
   for (const f of ['micsRf.ts', 'speakers.ts', 'speakersAdv.ts']) {

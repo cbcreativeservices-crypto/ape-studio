@@ -68,6 +68,24 @@ import { StageGlassUnitsH, useStageTextScale } from './rack/stageAspect';
 import { compSineGrDb } from './compSineGr';
 import { LOUDNESS_STOPS, WAVE_LEVEL_STOPS, levelColor } from '../../features/tools/levelColor';
 import { compGrLevelFrac } from './compBurstGr';
+import {
+  GATE_EVENT_MS,
+  GATE_EVENT_PERIOD_MS,
+  GATE_GR_MAX_DB,
+  gateClickGrPeakDb,
+  gateClickGrProfile,
+  gateClickOutPeak,
+  gateEventAmp,
+  gateEventGrPeakDb,
+  gateEventGrProfile,
+  gateGrAt,
+  gateGrLevelFrac,
+  gateGrMin,
+  gateLevelFrac,
+  gateNoiseGrRun,
+  gateNoiseLevelDb,
+  gateNoiseStats,
+} from './gateEventGr';
 import { colors, fonts } from '../../theme/tokens';
 import { fitValue } from '../../theme/legibility';
 import { ECHO_SPAN_MS, echoSpacingFrac } from '../../features/lab/sliderMaps';
@@ -3900,6 +3918,23 @@ function FlowBody({ model, w, active, grDb, clickAnchor, grLive }: { model: FxAn
           />
         );
       }
+      // The gate draws its own display too (2026-12-04, to the Compression standard).
+      if (model.mode === 'gate') {
+        return (
+          <GateFlow
+            w={w}
+            active={active}
+            label={label}
+            thresholdDb={model.thresholdDb}
+            rangeDb={model.rangeDb}
+            holdMs={model.holdMs}
+            releaseMs={model.releaseMs}
+            signal={model.signal}
+            clickAnchor={clickAnchor}
+            grLive={grLive}
+          />
+        );
+      }
       return (
         <DynamicsFlow
           w={w}
@@ -3942,6 +3977,461 @@ function FlowBody({ model, w, active, grDb, clickAnchor, grLive }: { model: FxAn
       );
   }
 }
+
+// ─────────────────────────────────────────────────────────── gate flow ──
+/* THE GATE'S DISPLAY (2026-12-04, to the Compression standard the owner signed
+ * off that day; rulebook 43 to 65). It replaces the gate's share of
+ * DynamicsFlow: a gray DRUM-HIT MODEL that was never played, RANGE, HOLD and
+ * RLS locked "with sound", a GR that showed only as a live number.
+ *
+ *  - THE SOUND EVENT (gateEventGr.ts: a note, then a quiet part) TRAVELS IN,
+ *    through GATE and OUT, once every 3 s, in the level colors; the CLICK and
+ *    the PINK NOISE travel the same way. Nothing stands still under a moving
+ *    sound: no NOW bars, no sweep (rule 65).
+ *  - ONE dashed THRESH line across IN and OUT, at one level (rule 47).
+ *  - The wave box is in dB (gateLevelFrac: −90 dBFS at the center line, 0 dBFS
+ *    at the edge), so the quiet part is seen on IN and what each RANGE leaves
+ *    of it is seen on OUT (rule 50).
+ *  - THE GR GRAPH under OUT, 0 to −70 dB, moves with the sound above it: each
+ *    column is the gate's GR on the sound right above. It comes from ONE model
+ *    (gateEventGr.ts), the same one that turns the sound down on OUT, sets the
+ *    GR readout and drives the GR meter beside the display (rule 63): the gate
+ *    opens at ATTACK when the sound goes over THRESH, stays open for HOLD after
+ *    it falls under, then closes at RLS toward RANGE.
+ *  - At rest the gate is CLOSED: the graph and the meter sit at the RANGE
+ *    amount, and climb to 0 dB when the sound reaches GATE (rule 51).
+ * The layout (wave box, gap, GR strip; tall on the M glass, compact on a
+ * short phone) is the Compression display's, constant for constant. */
+/** OUT's time span on the SOUND EVENT: the 1.3 s event plus the longest close
+ *  that still shows (as the Compression display's 2.2 s). */
+const GATE_SPAN_MS = 2200;
+/** OUT's time span on PINK NOISE: short enough to see the gate chatter. */
+const GATE_NOISE_SPAN_MS = 900;
+/** The GR graph's colors, 0 dB at the top to −70 dB at its floor (rule 53):
+ *  each depth in the color of the level the sound's peak leaves at. */
+const GATE_GR_STOPS = Array.from({ length: 9 }, (_, k) => ({ offset: k / 8, color: levelColor(gateGrLevelFrac((k / 8) * GATE_GR_MAX_DB)) }));
+const GATE_GR_ZERO_COLOR = GATE_GR_STOPS[0].color;
+
+/** Where the travelling sound event's FRONT is, in px along the path IN then
+ *  OUT (GATE's gap left out), u ms after it sounded. It takes the whole 3 s
+ *  to cross and leave, so the next one comes in as this one's end goes out:
+ *  the picture never stands empty or still. */
+function gateTripFront(u: number, pathPx: number, sPx: number): number {
+  'worklet';
+  return (u / GATE_EVENT_PERIOD_MS) * (pathPx + GATE_EVENT_MS * sPx);
+}
+/** One half of the wave box for the travelling SOUND EVENT: a column per unit
+ *  at path position seg0 + x; the event's time there is (front − position) ÷
+ *  sPx. The column's LOUDEST moment; on OUT turned down by the GR right then
+ *  (`prof`, null on IN). */
+function gateEventTape(p: SkPathT, x0: number, x1: number, seg0: number, front: number, sPx: number, A: number, mid: number, prof: number[] | null): void {
+  'worklet';
+  const cols = Math.max(2, Math.floor(x1 - x0));
+  const cw = (x1 - x0) / cols;
+  const msPerCol = cw / sPx;
+  for (let c = 0; c < cols; c++) {
+    const u0 = (front - (seg0 + (c + 1) * cw)) / sPx;
+    if (u0 + msPerCol <= 0 || u0 >= GATE_EVENT_MS) continue;
+    const m0 = u0 < 0 ? 0 : Math.floor(u0);
+    const m1 = u0 + msPerCol >= GATE_EVENT_MS ? GATE_EVENT_MS - 1 : Math.floor(u0 + msPerCol);
+    let a = 0;
+    // Every ms through the loud start (it is 25 ms long); every 3 ms after it.
+    for (let m = m0; m <= m1; m += m < 60 ? 1 : 3) {
+      let v = gateEventAmp(m + 0.5);
+      if (prof !== null) v *= Math.pow(10, -prof[m] / 20);
+      if (v > a) a = v;
+    }
+    const y = A * gateLevelFrac(a);
+    if (y < 0.4) continue;
+    const x = x0 + (c + 0.5) * cw;
+    p.moveTo(x, mid - y);
+    p.lineTo(x, mid + y);
+  }
+}
+/** The same for the travelling CLICK (the generator's real 5 ms click): the
+ *  time at path position P is now − P × msPerPx; a click is drawn in the
+ *  column that holds a beat, as tall as its peak `pk`. */
+function gateClickTape(p: SkPathT, x0: number, x1: number, seg0: number, now: number, msPerPx: number, pk: number, periodMs: number, A: number, mid: number): void {
+  'worklet';
+  const cols = Math.max(2, Math.floor(x1 - x0));
+  const cw = (x1 - x0) / cols;
+  const msPerCol = cw * msPerPx;
+  const y = A * gateLevelFrac(pk);
+  if (y < 0.4) return;
+  for (let c = 0; c < cols; c++) {
+    const t = now - (seg0 + (c + 0.5) * cw) * msPerPx;
+    const u = t - Math.round(t / periodMs) * periodMs; // ms from the nearest beat
+    if (u < -msPerCol / 2 || u >= msPerCol / 2) continue;
+    const x = x0 + (c + 0.5) * cw;
+    p.moveTo(x, mid - y);
+    p.lineTo(x, mid + y);
+  }
+}
+/** The same for the travelling PINK NOISE: each column at the noise's level
+ *  at its time; on OUT turned down by the gate's GR in that column (`run`,
+ *  oldest first, the newest at OUT's left edge; null on IN). */
+function gateNoiseTape(p: SkPathT, x0: number, x1: number, seg0: number, now: number, msPerPx: number, A: number, mid: number, run: number[] | null): void {
+  'worklet';
+  const cols = Math.max(2, Math.floor(x1 - x0));
+  const cw = (x1 - x0) / cols;
+  for (let c = 0; c < cols; c++) {
+    let db = gateNoiseLevelDb(now - (seg0 + (c + 0.5) * cw) * msPerPx);
+    if (run !== null) {
+      const i = run.length - 1 - c;
+      db -= i >= 0 ? run[i] : 0;
+    }
+    const y = A * gateLevelFrac(Math.pow(10, db / 20));
+    if (y < 0.4) continue;
+    const x = x0 + (c + 0.5) * cw;
+    p.moveTo(x, mid - y);
+    p.lineTo(x, mid + y);
+  }
+}
+
+function GateFlow({
+  w,
+  active,
+  label,
+  thresholdDb,
+  rangeDb,
+  holdMs,
+  releaseMs,
+  signal,
+  clickAnchor,
+  grLive,
+}: {
+  w: number;
+  active: boolean;
+  label: string;
+  thresholdDb: number;
+  rangeDb: number;
+  holdMs: number;
+  releaseMs: number;
+  signal?: DynSignal;
+  clickAnchor?: ClickAnchor;
+  /** The drawing writes the GR at GATE here, in time with the sound, for the
+   *  GR meter beside the display. */
+  grLive?: SharedValue<number>;
+}) {
+  const ts = useStageTextScale();
+  // The Compression display's layout, constant for constant: tall where the
+  // glass has the room (the M glass), compact on a short phone's S glass, and
+  // a taller glass (a tablet, a desktop window) is filled.
+  const glassH = useContext(StageGlassUnitsH);
+  const tall = glassH >= COMP_FLOW_TALL_H - 1;
+  const fillH = tall ? Math.max(COMP_FLOW_TALL_H, Math.floor(glassH)) : COMP_FLOW_H;
+  const hw = tall ? Math.round((fillH - COMP_GR_GAP) * (COMP_WAVE_TALL_H / (COMP_WAVE_TALL_H + COMP_GR_TALL_H))) : COMP_WAVE_H;
+  const grH = tall ? fillH - COMP_GR_GAP - hw : COMP_GR_H;
+  const plotH = tall ? grH - (COMP_GR_TALL_H - COMP_GR_PLOT_TALL_H) : COMP_GR_PLOT_H;
+  const stageX = w * STAGE_FRAC;
+  const clock = usePhaseClock(active, 1);
+  const thrG = useGlide(thresholdDb);
+  const rngG = useGlide(rangeDb);
+  const holdG = useGlide(holdMs);
+  const rlsG = useGlide(releaseMs);
+  /** 3 the SOUND EVENT · 0 the CLICK · 2 PINK NOISE (this lab has no steady tone). */
+  const sigKind = signal?.kind === 'burst' ? 3 : signal?.kind === 'hits' ? 0 : 2;
+  const event = sigKind === 3;
+  const click = sigKind === 0;
+  const periodMs = signal?.kind === 'hits' ? Math.max(100, signal.periodMs) : GATE_EVENT_PERIOD_MS;
+  // The CLICK and the paced SOUND EVENT (FxLabScreen) keep time with the sound.
+  const grid = useHitGrid(clock, periodMs, event || click ? clickAnchor : undefined);
+
+  const inX0 = 6;
+  const inX1 = stageX - 16;
+  const outX0 = stageX + 10;
+  const outX1 = w - 6;
+  /** The waves' own line, between the top row and the bottom row. */
+  const mid = (COMP_TOP_ROW + hw - COMP_BOT_ROW) / 2;
+  /** Their half-height: 0 dBFS (gateLevelFrac = 1). */
+  const A = (hw - COMP_TOP_ROW - COMP_BOT_ROW) / 2;
+  const inLen = inX1 - inX0;
+  const outLen = outX1 - outX0;
+  const pathPx = inLen + outLen;
+  /** The time OUT shows, and with it the scale of the whole path. */
+  const winMs = event ? GATE_SPAN_MS : click ? COMP_GR_BEATS * periodMs : GATE_NOISE_SPAN_MS;
+  const msPerPx = winMs / Math.max(1, outLen);
+  /** px per ms of the sound event. */
+  const sPx = outLen / GATE_SPAN_MS;
+  /** On the travelling picture the next event follows this far behind, in ms
+   *  of drawn time (gateEventGrProfile `periodMs`). */
+  const tapeMs = Math.round(pathPx / sPx + GATE_EVENT_MS);
+  const divMs = compBurstDivMs(winMs);
+  const gx0 = outX0;
+  const gx1 = outX1;
+  const outCols = Math.max(2, Math.floor(outLen));
+  const pxPerDb = plotH / GATE_GR_MAX_DB;
+
+  /** The gate's GR on the SOUND EVENT, ms by ms (worked out again only while
+   *  a setting glides). */
+  const evProf = useDerivedValue(
+    () => (event ? gateEventGrProfile(thrG.value, rngG.value, holdG.value, rlsG.value, tapeMs) : [0]),
+    [event, thrG, rngG, holdG, rlsG, tapeMs],
+  );
+  /** …on the CLICK, one beat of it (the click's peak on OUT rides at its end). */
+  const clickProf = useDerivedValue(
+    () => (click ? gateClickGrProfile(thrG.value, rngG.value, holdG.value, rlsG.value, periodMs) : [0, 0, 0]),
+    [click, thrG, rngG, holdG, rlsG, periodMs],
+  );
+  /** …on the NOISE: the GR in each column under OUT, oldest first, walked
+   *  forward to the sound that is leaving GATE right now. */
+  const noiseRun = useDerivedValue(() => {
+    if (sigKind !== 2) return [0];
+    const now = hitNowMs(clock.value, grid.value);
+    return gateNoiseGrRun(thrG.value, rngG.value, holdG.value, rlsG.value, now - inLen * msPerPx, outCols, (outLen / outCols) * msPerPx);
+  }, [sigKind, clock, grid, thrG, rngG, holdG, rlsG, inLen, msPerPx, outCols, outLen]);
+
+  /** IN: the sound as it arrives. */
+  const inPath = useDerivedValue(() => {
+    const p = Skia.Path.Make();
+    const now = hitNowMs(clock.value, grid.value);
+    if (event) {
+      const u = ((now % GATE_EVENT_PERIOD_MS) + GATE_EVENT_PERIOD_MS) % GATE_EVENT_PERIOD_MS;
+      gateEventTape(p, inX0, inX1, 0, gateTripFront(u, pathPx, sPx), sPx, A, mid, null);
+    } else if (click) {
+      gateClickTape(p, inX0, inX1, 0, now, msPerPx, PING_PEAK, periodMs, A, mid);
+    } else {
+      gateNoiseTape(p, inX0, inX1, 0, now, msPerPx, A, mid, null);
+    }
+    return p;
+  }, [clock, grid, event, click, inX0, inX1, pathPx, sPx, msPerPx, periodMs, A, mid]);
+
+  /** OUT: the same sound after the gate. */
+  const outPath = useDerivedValue(() => {
+    const p = Skia.Path.Make();
+    const now = hitNowMs(clock.value, grid.value);
+    if (event) {
+      const u = ((now % GATE_EVENT_PERIOD_MS) + GATE_EVENT_PERIOD_MS) % GATE_EVENT_PERIOD_MS;
+      gateEventTape(p, outX0, outX1, inLen, gateTripFront(u, pathPx, sPx), sPx, A, mid, evProf.value);
+    } else if (click) {
+      gateClickTape(p, outX0, outX1, inLen, now, msPerPx, gateClickOutPeak(clickProf.value), periodMs, A, mid);
+    } else {
+      gateNoiseTape(p, outX0, outX1, inLen, now, msPerPx, A, mid, noiseRun.value);
+    }
+    return p;
+  }, [clock, grid, event, click, outX0, outX1, inLen, pathPx, sPx, msPerPx, periodMs, A, mid, evProf, clickProf, noiseRun]);
+
+  /** The dashed THRESH line: ONE line across IN and OUT, at one level. */
+  const guidePath = useDerivedValue(() => {
+    const p = Skia.Path.Make();
+    const yOff = A * gateLevelFrac(Math.pow(10, thrG.value / 20));
+    p.moveTo(inX0, mid - yOff);
+    p.lineTo(outX1, mid - yOff);
+    p.moveTo(inX0, mid + yOff);
+    p.lineTo(outX1, mid + yOff);
+    return p;
+  }, [thrG, inX0, outX1, mid, A]);
+
+  /** The wave box's faint time divisions, as the GR graph's. */
+  const zoomGrid = useMemo(() => {
+    const p = Skia.Path.Make();
+    for (const [x0, x1] of [[inX0, inX1], [outX0, outX1]]) {
+      for (let x = x0; x <= x1 + 0.5; x += divMs / msPerPx) {
+        p.moveTo(x, COMP_TOP_ROW);
+        p.lineTo(x, hw - COMP_BOT_ROW);
+      }
+    }
+    return p;
+  }, [msPerPx, divMs, inX0, inX1, outX0, outX1, hw]);
+
+  // ── the GR graph: under OUT, moving with the sound above it ──
+  const grPath = useDerivedValue(() => {
+    const p = Skia.Path.Make();
+    const now = hitNowMs(clock.value, grid.value);
+    const cw = (gx1 - gx0) / outCols;
+    const colMs = cw * msPerPx;
+    p.moveTo(gx0, COMP_GR_Y0);
+    if (event) {
+      const prof = evProf.value;
+      const u = ((now % GATE_EVENT_PERIOD_MS) + GATE_EVENT_PERIOD_MS) % GATE_EVENT_PERIOD_MS;
+      const front = gateTripFront(u, pathPx, sPx);
+      for (let c = 0; c < outCols; c++) {
+        // The event's time in this column; the gate at its most open there.
+        const b0 = (front - (inLen + (c + 1) * cw)) / sPx;
+        const d = gateGrMin(prof, prof.length, b0, b0 + colMs);
+        p.lineTo(gx0 + (c + 0.5) * cw, COMP_GR_Y0 + (d > GATE_GR_MAX_DB ? GATE_GR_MAX_DB : d) * pxPerDb);
+      }
+    } else if (click) {
+      const prof = clickProf.value;
+      const n = prof.length - 2;
+      for (let c = 0; c < outCols; c++) {
+        const t0 = now - (inLen + (c + 1) * cw) * msPerPx;
+        const tt = (((t0 % periodMs) + periodMs) % periodMs) * (n / periodMs);
+        const d = gateGrMin(prof, n, tt, tt + colMs);
+        p.lineTo(gx0 + (c + 0.5) * cw, COMP_GR_Y0 + (d > GATE_GR_MAX_DB ? GATE_GR_MAX_DB : d) * pxPerDb);
+      }
+    } else {
+      const run = noiseRun.value;
+      for (let c = 0; c < outCols; c++) {
+        const i = run.length - 1 - c;
+        const d = i >= 0 ? run[i] : 0;
+        p.lineTo(gx0 + (c + 0.5) * cw, COMP_GR_Y0 + (d > GATE_GR_MAX_DB ? GATE_GR_MAX_DB : d) * pxPerDb);
+      }
+    }
+    p.lineTo(gx1, COMP_GR_Y0);
+    p.close();
+    return p;
+  }, [clock, grid, event, click, evProf, clickProf, noiseRun, gx0, gx1, outCols, msPerPx, sPx, inLen, pathPx, periodMs, pxPerDb]);
+
+  /** THE GR AT GATE, NOW, for the GR meter beside the display: the GR on the
+   *  sound that is crossing from GATE into OUT right now. At rest the gate is
+   *  closed (the RANGE amount); it opens when the sound gets here. */
+  const grAtGate = useDerivedValue(() => {
+    const now = hitNowMs(clock.value, grid.value);
+    if (event) {
+      const u = ((now % GATE_EVENT_PERIOD_MS) + GATE_EVENT_PERIOD_MS) % GATE_EVENT_PERIOD_MS;
+      return gateGrAt(evProf.value, (gateTripFront(u, pathPx, sPx) - inLen) / sPx);
+    }
+    if (click) {
+      const prof = clickProf.value;
+      const n = prof.length - 2;
+      const t = now - inLen * msPerPx;
+      const i = Math.floor((((t % periodMs) + periodMs) % periodMs) * (n / periodMs));
+      return prof[i >= n ? n - 1 : i];
+    }
+    const run = noiseRun.value;
+    return run[run.length - 1];
+  }, [clock, grid, event, click, evProf, clickProf, noiseRun, pathPx, sPx, inLen, msPerPx, periodMs]);
+  useAnimatedReaction(
+    () => grAtGate.value,
+    (v) => {
+      if (grLive) grLive.value = v;
+    },
+    [grLive],
+  );
+
+  /** The GR graph's grid: a line every 10 dB, a division every divMs. */
+  const grGrid = useMemo(() => {
+    const p = Skia.Path.Make();
+    for (let db = 10; db <= GATE_GR_MAX_DB; db += 10) {
+      p.moveTo(gx0, COMP_GR_Y0 + db * pxPerDb);
+      p.lineTo(gx1, COMP_GR_Y0 + db * pxPerDb);
+    }
+    for (let x = gx0; x <= gx1 + 0.5; x += divMs / msPerPx) {
+      p.moveTo(x, COMP_GR_Y0);
+      p.lineTo(x, COMP_GR_Y0 + plotH);
+    }
+    return p;
+  }, [gx0, gx1, pxPerDb, msPerPx, divMs, plotH]);
+
+  /** The GR graph's readout, the same number as the GR readout above the
+   *  display and the GR meter's MODEL (gateConfig grModel): the most the sound
+   *  is turned down. */
+  const grPeakDb = useMemo(
+    () =>
+      event
+        ? gateEventGrPeakDb(thresholdDb, rangeDb, holdMs, releaseMs)
+        : click
+          ? gateClickGrPeakDb(thresholdDb, rangeDb, holdMs, releaseMs, periodMs)
+          : gateNoiseStats(thresholdDb, rangeDb, holdMs, releaseMs).deepestDb,
+    [event, click, thresholdDb, rangeDb, holdMs, releaseMs, periodMs],
+  );
+  /** The GATE stage never flashes (owner 2026-12-02, Compression). */
+  const glow = useSharedValue(0);
+  const grReadout = `GR PEAK ${grPeakDb.toFixed(1)} dB`;
+  const grSpan = `${(winMs / 1000).toFixed(1)} s`;
+
+  // The walk lights the gate's parts by name, so the spots stay right at
+  // every size (rule 41).
+  const waveRef = useRef<View>(null);
+  const inRef = useRef<View>(null);
+  const outRef = useRef<View>(null);
+  const grRef = useRef<View>(null);
+  useGuideRegion('gate.wave', waveRef);
+  useGuideRegion('gate.in', inRef);
+  useGuideRegion('gate.out', outRef);
+  useGuideRegion('gate.gr', grRef);
+  const thrText = `THRESH −${Math.abs(Math.round(thresholdDb))} dB`;
+  const note = event ? '1.3 s SOUND EVENT' : click ? `5 ms CLICK · ${Math.round(60000 / periodMs)} BPM` : 'PINK NOISE';
+
+  const gut = gx0 - 6;
+  const lbl = (left: number, top: number, width: number, align: 'left' | 'right' | 'center') => ({
+    left: left * ts, top: top * ts, width: width * ts, textAlign: align, fontSize: 9 * ts,
+  });
+  const grFloorY = COMP_GR_Y0 + plotH;
+  return (
+    <View>
+      <View ref={waveRef} collapsable={false}>
+        <FlowScene
+          w={w}
+          h={hw}
+          label={label}
+          glow={glow}
+          zeroY={mid}
+          overlay={
+            <>
+              {/* The one line on the wave box is named on it (rule 39), in the
+                  top row beside the IN chip, on a dark chip. */}
+              <View style={[flowStyles.keyRow, flowStyles.noteChip, { left: 44 * ts, top: 7 * ts, maxWidth: Math.max(0, inX1 - 42) * ts, gap: 3 * ts, paddingHorizontal: 2 * ts, borderRadius: 3 * ts }]}>
+                <LineSample ts={ts} color={THR_LINE} dash={4} gap={3} />
+                <Text style={[flowStyles.keyTxt, { fontSize: 9 * ts, color: THR_LINE }]} {...fitValue(9 * ts)}>
+                  {thrText}
+                </Text>
+              </View>
+              {/* The box's scale is named on it (rule 39): height is level in dB. */}
+              <Text style={[flowStyles.note, flowStyles.noteChip, { fontSize: 9 * ts, right: (w - outX1 + 2) * ts, bottom: 2 * ts, color: DIM, paddingHorizontal: 2 * ts, borderRadius: 3 * ts }]} {...fitValue(9 * ts)}>
+                HEIGHT = LEVEL IN dB
+              </Text>
+              <Text style={[flowStyles.note, flowStyles.noteChip, { fontSize: 10 * ts, left: 6 * ts, bottom: 2 * ts, color: DIM, paddingHorizontal: 2 * ts, borderRadius: 3 * ts }]} {...fitValue(10 * ts)}>
+                {note}
+              </Text>
+            </>
+          }
+        >
+          <Path path={zoomGrid} color={FRAME} style="stroke" strokeWidth={1} opacity={0.9} />
+          <Path path={guidePath} color={THR_LINE} style="stroke" strokeWidth={1}>
+            <DashPathEffect intervals={[4, 3]} />
+          </Path>
+          {/* LEVEL IN THE LEVEL COLORS (rule 43): IN and OUT are colored by
+              their height, blue at the center line to red at the box edge. */}
+          <Path path={inPath} style="stroke" strokeWidth={2} opacity={0.9}>
+            <WaveMidiGradient h={hw} y0={mid - A} y1={mid + A} />
+          </Path>
+          <FlowGlow path={outPath} width={2} gradH={hw} gradY={[mid - A, mid + A]} />
+        </FlowScene>
+        <View ref={inRef} collapsable={false} pointerEvents="none" style={{ position: 'absolute', left: 0, top: 0, width: (stageX - 8) * ts, height: hw * ts }} />
+        <View ref={outRef} collapsable={false} pointerEvents="none" style={{ position: 'absolute', left: (stageX + 8) * ts, top: 0, width: (w - stageX - 8) * ts, height: hw * ts }} />
+      </View>
+      <View ref={grRef} collapsable={false} style={{ width: w * ts, height: grH * ts, marginTop: COMP_GR_GAP * ts }}>
+        <Canvas style={{ position: 'absolute', width: w * ts, height: grH * ts }}>
+          <Group transform={[{ scale: ts }]}>
+            <RoundedRect x={0} y={0} width={w} height={grH} r={6} color={BG} />
+            <Path path={grGrid} color={FRAME} style="stroke" strokeWidth={1} />
+            {/* The 0 dB line in the sound's own peak color (rule 53). */}
+            <SkLine p1={{ x: gx0, y: COMP_GR_Y0 }} p2={{ x: gx1, y: COMP_GR_Y0 }} color={GATE_GR_ZERO_COLOR} strokeWidth={1} opacity={0.9} />
+            {/* The GR graph in the level colors: each depth in the color of the
+                level that leaves. */}
+            <Path path={grPath} opacity={0.45}>
+              <LinearGradient start={vec(0, COMP_GR_Y0)} end={vec(0, COMP_GR_Y0 + plotH)} colors={GATE_GR_STOPS.map((st) => st.color)} positions={GATE_GR_STOPS.map((st) => st.offset)} />
+            </Path>
+            <Path path={grPath} style="stroke" strokeWidth={1.3} strokeJoin="round">
+              <LinearGradient start={vec(0, COMP_GR_Y0)} end={vec(0, COMP_GR_Y0 + plotH)} colors={GATE_GR_STOPS.map((st) => st.color)} positions={GATE_GR_STOPS.map((st) => st.offset)} />
+            </Path>
+            <RoundedRect x={0.5} y={0.5} width={w - 1} height={grH - 1} r={5.5} color={FRAME} style="stroke" strokeWidth={1} />
+          </Group>
+        </Canvas>
+        <Text style={[flowStyles.note, { fontSize: 10 * ts, left: 6 * ts, top: 1 * ts, color: AMBER }]}>GR (GAIN REDUCTION)</Text>
+        <Text {...fitValue(10 * ts)} style={[flowStyles.tag, { fontSize: 10 * ts, letterSpacing: 0.5 * ts, left: 6 * ts, top: 14 * ts, width: (gut - 40) * ts, color: AMBER }]}>
+          {grReadout}
+        </Text>
+        <Text style={[flowStyles.stripDim, lbl(6, 28, gut - 40, 'left')]}>MODEL, NOT MEASURED</Text>
+        <Text style={[flowStyles.stripDim, lbl(6, 40, gut - 40, 'left')]}>{`${divMs} ms / DIV`}</Text>
+        {/* What the top of this graph means on a gate, said on the graph
+            (rule 62): at 0 dB nothing is turned down, the gate is open. */}
+        <Text style={[flowStyles.stripDim, lbl(6, 52, gut - 40, 'left')]}>0 dB = GATE OPEN</Text>
+        <Text style={[flowStyles.stripTxt, lbl(gut - 34, COMP_GR_Y0 - 6, 32, 'right')]}>0 dB</Text>
+        {/* Written with the minus and dB on every step (owner 2026-12-03,
+            Compression): the graph shows the level being taken away. */}
+        {[20, 40].map((db) => (
+          <Text key={db} style={[flowStyles.stripTxt, lbl(gut - 40, COMP_GR_Y0 + db * pxPerDb - 6, 38, 'right')]}>{`−${db} dB`}</Text>
+        ))}
+        <Text style={[flowStyles.stripTxt, lbl(gut - 40, grFloorY - 6, 38, 'right')]}>{`−${GATE_GR_MAX_DB} dB`}</Text>
+        <Text style={[flowStyles.stripDim, lbl(gx1 - 50, grFloorY + 1, 50, 'right')]}>{grSpan}</Text>
+      </View>
+    </View>
+  );
+}
+
 
 /** The shared animated hero. `active` gates ALL per-frame work (pass screen
  *  focus); a collapsed DISPLAY section unmounts it entirely. `grDb` is the

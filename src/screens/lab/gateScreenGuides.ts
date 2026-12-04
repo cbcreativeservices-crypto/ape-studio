@@ -1,47 +1,41 @@
 /**
  * Gate / Expander Lab — "explain this screen" content (Screen Guide rollout,
  * 2026-10-31; standard = wave/waveScreenGuides.ts, LabShell pattern =
- * chainScreenGuides.ts).
+ * chainScreenGuides.ts). Rewritten 2026-12-04 with the lab's new display and
+ * step-by-step guide (walks/gateWalk.ts).
  *
  * The lab is ONE LabShell screen (FxLabScreen + fxLabConfigs gateConfig) with
  * three tabs, keyed by the shell's tab id:
- *   explore — the rack: the animated flow display (IN ▸ GATE ▸ OUT) with the GR
- *             ladder, the THRESH / RANGE / GR readouts, the THRESH fader and
- *             the RANGE / HOLD / RLS / SOURCE keys, LAB NOTES;
+ *   explore — the rack: the display (each SOUND EVENT goes IN, through GATE,
+ *             and OUT; the GR graph under it; the GR meter beside it), the
+ *             THRESH / RANGE / GR readouts, the THRESH slider and the RANGE /
+ *             HOLD / RLS / SOURCE keys, LAB NOTES;
  *   learn   — the guided lesson as one reading page;
  *   check   — CHECK YOUR UNDERSTANDING (understandingChecks.ts GATE).
  *
  * Every name is the on-screen name (fxLabConfigs gateConfig, FxLabScreen,
- * fxAnim DynamicsFlow, fxViz). Every GR number in TRY THIS was worked out from
- * the engine (Effects.hpp DynamicsEffect GateMode: a peak detector — the gate
- * attack is 1 ms, written by gateConfig `fixed` (D41 fix 2026-11-01; the
- * engine's own 10 ms default was too slow for the 5 ms click); the gate gain
- * opens at that rate above the threshold, holds for HOLD, then closes toward
- * the RANGE floor at the RELEASE rate, and RELEASE also sets how fast the
- * detector falls) on the lab's CLICK 90 at −20 dBFS peak, on BOTH routes
- * (headphones, and the phone speaker's 150 Hz high-pass), re-run sample by
- * sample in the test:
- *   THRESH −35 (the default), RLS 100 → the detector peaks ≈ −24.6 dBFS, the
- *     gate opens on every hit: GR 0.0 for ~140 ms, then up to ~36.6 between
- *     hits; the hit itself comes out ≈ −23.5 dBFS (the 1 ms opening ramp);
- *   THRESH −20                       → never opens (−24.6 < −20): GR = |RANGE|;
- *   THRESH −50, RLS 100 ms           → GR swings from 0.0 to ~29 and back;
- *   THRESH −50, RLS 20 ms CHATTER    → shut for most of each gap: GR reaches
- *     exactly |RANGE| — 20.0 / 40.0 / 70.0 — before the next hit;
- *   THRESH −50, RLS 500 ms           → GR 0.0 throughout (never closes: the
- *     detector falls at RLS speed too, bottoms near −35.8 dB > −50, so the
- *     close branch never runs — the guide gives THAT reason);
- *   THRESH −50, HOLD 100 vs 0 (RLS 20) → GR < 1 dB for ~160 ms vs ~60 ms per hit.
- * Before the D41 fix the engine's 10 ms attack let the detector reach only
- * −37.6 dBFS on the click, so at the default −35 the gate never opened while
- * the intro, caption and drawing said it did; the drawing now uses the same
- * 1 ms (gateConfig anim attackMs). The CLICK drawing is still called a model.
- * PINK NOISE is route-dependent (the speaker's high-pass drops its level about
- * 3 dB, enough to flip the gate at −35) — so no step quotes a number on it.
- * RANGE, HOLD and RLS show on GR on the CLICK, but the sound is only 5 ms long,
- * so they are barely HEARD there: the SOURCE line and the screen's caption send
- * the ear to PINK NOISE (audit decision 2, 2026-11-05; not yet heard on a phone).
- * Change a label, a default or the source level → update this file;
+ * fxAnim GateFlow, fxViz). Every number in TRY THIS comes from the lab's own
+ * model, gateEventGr.ts (ONE model for the GR graph, the GR meter, GR PEAK and
+ * the sound drawn on OUT), re-run in test/screenGuide_gate_20261031.test.ts.
+ * On the SOUND EVENT (1 kHz, 1.3 s: a note peaking at −20 dBFS and held at
+ * −28 dBFS, then a quiet part at −45 dBFS), with HOLD 0 ms and RLS 100 ms
+ * unless said:
+ *   THRESH −35 (the start): the note opens the gate, the quiet part does not;
+ *     GR PEAK = the RANGE amount: 20.0 / 40.0 / 70.0;
+ *   THRESH −50: the quiet part is over THRESH too: GR PEAK 0.0;
+ *   THRESH −20: nothing is over THRESH (the peak is exactly −20 dBFS): the
+ *     gate never opens, GR PEAK = the RANGE amount;
+ *   RLS 500 ms (THRESH −35, RANGE −40): GR PEAK 32.5 (not fully closed when
+ *     the event ends); RLS 20 ms: within 1 dB of closed 73 ms after the close
+ *     starts;
+ *   PINK NOISE (the drawing's noise), THRESH −21, RLS 20 ms, RANGE −40:
+ *     HOLD 0 → the gate closes and re-opens 87 times in 3 s (chatter);
+ *     HOLD 300 → never closes (HOLD 100 still closes about once in 20 s).
+ * GR PEAK and the GR graph are the MODEL (they show with the sound off). With
+ * sound on a phone, the GR readout and the GR meter are measured from the
+ * engine, whose close starts later at a slow RLS (must-do E5): no line here
+ * quotes a measured number.
+ * Change a label, a default or the sound event → update this file;
  * test/screenGuide_gate_20261031.test.ts pins names + numbers.
  *
  * STEPPED: each section fits SCREEN_GUIDE_BUDGET (types.ts).
@@ -58,35 +52,34 @@ export const GATE_SCREEN_GUIDES: Record<GateScreenId, ScreenGuide> = {
   // ── EXPLORE — the rack ────────────────────────────────────────────────────
   explore: {
     intro: {
-      learning: 'How a gate turns down sound that falls below the threshold, and how RANGE, HOLD and release decide how deep and how smoothly it closes.',
-      start: 'Drag THRESH up to −20 dB and back down to −50 dB, and watch how much of each hit gets through on OUT. Then tap ▶ to play CLICK 90 and watch GR drop toward 0 on each hit.',
+      learning: 'How a gate lets sound over the threshold through and turns down what is under it, and how RANGE, HOLD and release set how far and how fast it closes.',
+      start: 'Drag THRESH up to −20 dB and back down to −50 dB, and watch how much of each sound event gets through on OUT. Then tap ▶ to hear SOUND EVENT 1 kHz go through the gate.',
     },
     seeing: [
-      'Sound flows IN ▸, through the green GATE bar, ▸ OUT. Dashed lines on IN mark the threshold; the dotted outline is the sound untouched.',
-      'The GR ladder (0 to 70 dB) grows down as the gate closes.',
-      'THRESH and RANGE show your settings. GR, measured live, is how far the gate turns down (— dB when stopped).',
-      'The drawing is a model: CLICK is drawn as a longer DRUM-HIT MODEL, but GR measures the real click.',
+      'Each sound event goes IN, through GATE, and OUT. A note opens the gate and gets through; the quiet part after it comes out smaller. The dashed line is THRESH.',
+      'The GR graph (0 to −70 dB) shows how much the gate turns the sound down: 0 dB is open. Between sound events it rests at the RANGE amount: closed.',
+      'GR is gain reduction (MODEL if stopped). The SOUND EVENT is a model: a note, then a quiet part like hum.',
     ],
     control: [
-      'Tap ▶ in the header, or tap the display, to play the SOURCE through the gate; ■ stops it. Drag the THRESH fader from −50 to −20 dB.',
-      'RANGE: −20 dB GENTLE, −40 dB or −70 dB SILENCE. HOLD: 0, 10 or 100 ms. RLS (release): 20 ms CHATTER, 100 ms or 500 ms.',
-      'SOURCE: CLICK or PINK NOISE. The click lasts only 5 ms, so RANGE, HOLD and RLS show on GR but you barely hear them. To hear them, use PINK NOISE with THRESH near its level.',
-      'Long-press any key or readout for its lesson entry. Below, in LAB NOTES, read the intro, the GATE ATTENUATION meter and the DESIGNED RESPONSE curve, open THE AUDIO PATH, answer two CHECK YOURSELF questions or open the GUIDED LESSON.',
+      'Tap ▶ in the header or the display to play the SOURCE through the gate; ■ stops it. Drag the THRESH slider from −50 to −20 dB.',
+      'RANGE: −20 dB GENTLE, −40 dB or −70 dB SILENCE. HOLD: 0, 100 or 300 ms. RLS (release): 20 ms CHATTER, 100 ms or 500 ms.',
+      'SOURCE: SOUND EVENT 1 kHz, CLICK 90 or PINK NOISE. GR PEAK, on the GR graph, shows the most a sound event is turned down.',
+      'Long-press any key or readout for its lesson entry. Below, LAB NOTES holds the GATE ATTENUATION meter, the DESIGNED RESPONSE curve, THE AUDIO PATH, two CHECK YOURSELF questions and the GUIDED LESSON.',
     ],
     changes: [
-      'Above the threshold the gate opens (GR near 0); below, it closes toward the RANGE floor (−40 dB = 40 dB quieter).',
-      'HOLD keeps the gate open a set time once the level falls. RLS sets how fast it then closes, and how fast its sensed level falls. A level wobbling at THRESH with a fast RLS makes the gate chatter.',
-      'At the starting THRESH −35 dB each click opens the gate; at −20 dB the short click never reaches it.',
+      'Over the threshold the gate is open (GR 0 dB); under it, the gate turns the sound down by the RANGE amount (−40 dB = 40 dB quieter).',
+      'HOLD keeps the gate open for a set time after the sound falls under THRESH; RLS sets how fast it then closes.',
+      'At the starting THRESH −35 dB the note opens the gate and the quiet part does not. At −50 dB both do; at −20 dB nothing does.',
     ],
     teaches: [
-      'Downward expansion: a gate works on the other side of the threshold from a compressor. Quiet sound is turned down; loud sound is let through.',
-      'Range sets how deep the gate closes; hold and release set how it closes. A release too fast for a wobbling level causes chatter.',
+      'A gate works on the other side of the threshold from a compressor: quiet sound is turned down; loud sound is let through.',
+      'Range sets how far the gate closes; hold and release set when and how fast. A fast release with no hold, on a level that moves around the threshold, causes chatter.',
       'In real work, a gate turns down what lies between the notes or hits: bleed, hum or spill.',
     ],
     tryThis: [
-      'Play CLICK 90 and raise THRESH to −20 dB: GR stays at the RANGE floor, as the short click never opens the gate. Pull it down to −50 dB: GR drops toward 0 on each hit and climbs back between them.',
-      'Still at −50 dB, set RLS to 20 ms CHATTER and step RANGE: between hits GR reaches 20.0, 40.0, then 70.0 dB. The click is a clean hit, so this shows depth, not chatter.',
-      'Now set RLS to 500 ms: GR stays at 0.0. The sensed level falls so slowly it never drops below −50 dB before the next hit, so the gate never starts to close.',
+      'On SOUND EVENT 1 kHz with THRESH −35 dB, HOLD 0 ms and RLS 100 ms, try RANGE at −20, −40 and −70 dB: GR PEAK reads 20.0, 40.0, then 70.0 dB. The quiet part on OUT gets smaller each time.',
+      'With RANGE at −40 dB, drag THRESH down to −50 dB: GR PEAK falls to 0.0, because the quiet part is now over the threshold too. Drag it up to −20 dB: nothing opens the gate, and GR PEAK reads 40.0.',
+      'With THRESH −35 dB, RANGE −40 dB and HOLD 0 ms, set RLS to 500 ms: GR PEAK reads 32.5 dB, because the gate is not fully closed when the sound event ends.',
     ],
   },
 
@@ -94,11 +87,11 @@ export const GATE_SCREEN_GUIDES: Record<GateScreenId, ScreenGuide> = {
   learn: {
     intro: {
       learning: 'The language of gating (threshold, range, hold, release, hysteresis, key filter, chatter) and why a partial range often sounds more natural than full silence.',
-      start: 'Open COMMON MISTAKES and read the line on release. Then switch to EXPLORE, play CLICK 90 at THRESH −50 dB, and compare RLS 20 ms CHATTER with 500 ms.',
+      start: 'Open CONTROLS and read the RLS entry. Then switch to EXPLORE, pick SOUND EVENT 1 kHz, and compare RLS 20 ms CHATTER with 500 ms on the GR graph.',
     },
     seeing: [
-      'This is the Gate / Expander guided lesson as one page to read. Nothing on it moves, but ▶ in the header still plays the sound.',
-      'It starts with what a gate is. Then CONTROLS: THRESH, Attack (fixed at 1 ms here), HOLD, RLS, RANGE and the GR meter. The last row, On real gates (for later), sums up Hysteresis, Lookahead, sidechain and key filter.',
+      'This is the Gate guided lesson as one page to read. Nothing on it moves, but ▶ in the header still plays the sound.',
+      'It starts with what a gate is. Then CONTROLS: THRESH, Attack (fixed here), HOLD, RLS, RANGE and GR. The last row, On real gates (for later), sums up Hysteresis, Lookahead, sidechain and key filter.',
       'It ends with COMMON MISTAKES, PRO TIPS and FORMULA / CONCEPT.',
     ],
     control: [
@@ -106,18 +99,18 @@ export const GATE_SCREEN_GUIDES: Record<GateScreenId, ScreenGuide> = {
       'On EXPLORE, long-press any key or readout to open just its entry as a sheet. ⓘ GUIDED LESSON at the end of LAB NOTES opens this whole lesson.',
     ],
     changes: [
-      'Read this page beside EXPLORE: THRESH, HOLD, RLS and RANGE each match a fader or key you can try there.',
+      'Read this page beside EXPLORE: THRESH, HOLD, RLS and RANGE each match a slider or key you can try there.',
       'FORMULA / CONCEPT: below the threshold, gain falls toward the RANGE floor; above it, the gate is open at 0 dB.',
-      'Most COMMON MISTAKES come in pairs: threshold too high chops tails, too low lets bleed through; a release too fast chatters.',
+      'Two COMMON MISTAKES are a pair: a threshold set too high cuts off the fading ends of notes; set too low, it lets bleed through. A third explains chatter.',
     ],
     teaches: [
       'The words of gating: threshold, range (floor), hold, release, hysteresis (separate open and close levels), key filter (a filter on what the gate listens to), chatter.',
       'Why a partial range often sounds more natural than full silence: leakage is turned down instead of vanishing.',
-      'How hold and a slower release keep a gate from chattering on a note that fades across the threshold.',
+      'How hold stops chatter when the level moves around the threshold, and how a slower release softens the chatter that is left.',
     ],
     tryThis: [
-      'Open COMMON MISTAKES and read the line on release, then on EXPLORE play CLICK 90 at THRESH −50 dB: at RLS 20 ms CHATTER GR reaches the RANGE floor between hits; at 500 ms it stays at 0.0.',
-      'Read the mistake on full silence, then on EXPLORE (CLICK 90, THRESH −50 dB, RLS 20 ms CHATTER) step RANGE: between hits GR reaches 70.0 at −70 dB SILENCE, 20.0 at −20 dB GENTLE.',
+      'Read the COMMON MISTAKES line on release. Then on EXPLORE pick PINK NOISE, THRESH −21 dB and RLS 20 ms CHATTER: the GR graph jumps up and down at HOLD 0 ms and stays at 0 dB at HOLD 300 ms.',
+      'Read the mistake on full silence. Then on EXPLORE (SOUND EVENT 1 kHz, THRESH −35 dB, HOLD 0 ms, RLS 100 ms) try RANGE at −70 dB SILENCE, then −20 dB GENTLE: GR PEAK reads 70.0 dB, then 20.0 dB.',
     ],
   },
 
@@ -136,7 +129,7 @@ export const GATE_SCREEN_GUIDES: Record<GateScreenId, ScreenGuide> = {
       'Nothing is scored. Use the tabs to switch to LEARN or EXPLORE at any time to look up a gate setting.',
     ],
     changes: [
-      'A wrong pick about range or hold gets its own reason, never the answer, so you still work it out.',
+      'The first wrong pick gets its own reason, not the answer, so you can still work it out.',
       'Below the questions, FINISH · SEE WHAT’S LEFT › opens Where you are: what is left in this lab.',
       'Get all four right and the check is passed. A pass is kept: you never need to take the check twice.',
     ],
@@ -145,7 +138,7 @@ export const GATE_SCREEN_GUIDES: Record<GateScreenId, ScreenGuide> = {
       'Where chatter comes from, and which settings calm a gate on a note that fades across the threshold.',
     ],
     tryThis: [
-      'Unsure about RANGE? On EXPLORE, play CLICK 90 at THRESH −50 dB with RLS 20 ms CHATTER and RANGE −40 dB: GR tops out at 40.0 dB. What does that floor mean for the sound?',
+      'Unsure about RANGE? On EXPLORE, pick SOUND EVENT 1 kHz, THRESH −35 dB, RANGE −40 dB, HOLD 0 ms, RLS 100 ms: GR PEAK reads 40.0 dB. What does that mean for the quiet part on OUT?',
       'Unsure about HOLD? Open CONTROLS on LEARN and read the HOLD entry, or long-press the HOLD key on EXPLORE to open its lesson entry.',
     ],
   },
