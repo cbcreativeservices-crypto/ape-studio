@@ -89,19 +89,20 @@ const NEW_CARDS: Record<string, string> = {
   fullgr: 'The dashed FULL GR line shows how much THRESH and RATIO say to turn the loud start down. SPEED, the next control, sets how fast the GR graph dips toward that line and how fast it climbs back to 0 dB.',
 };
 
-/** Steps 3 to 5 are unchanged since his review (OWNER). Steps 1 and 2 follow the note he chose that afternoon (NEW). */
+/** The THRESH, RATIO and MAKEUP steps (now 4 to 6) are unchanged since his review (OWNER). Steps 1 and 2 follow the
+ *  note he chose that afternoon (NEW). Step 3, RELEASE, was added on his word that evening ("Yes, add it"): NEW. */
 const OWNER_STEPS: Record<number, { do: string; notice: string; why: string }> = {
-  3: {
+  4: {
     do: 'Tap SPEED and, under ATTACK, pick 5 ms. Then set SOURCE to SINE 440 Hz, the RATIO slider to 4:1 and THRESH to −30 dB. Then drag THRESH up to −20 dB.',
     notice: 'At −30 dB, GR stays at about 6 dB. At −20 dB it falls to 0.0.',
     why: 'The tone’s loudest moments are near −20 dBFS. With THRESH at −20 dB, nothing goes over it, so the compressor turns nothing down.',
   },
-  4: {
+  5: {
     do: 'Drag THRESH back down to −30 dB. Then drag the RATIO slider to 2:1, 4:1, 8:1, then 20:1, stopping at each one.',
     notice: 'GR reads about 4, 6, 7, then 8 dB. It never passes 10 dB, the amount the tone goes over THRESH.',
     why: 'A higher RATIO turns down more of the part that goes over THRESH. But it can only turn down that part, so GR never passes 10 dB.',
   },
-  5: {
+  6: {
     do: 'Drag the MAKEUP slider up to +6 dB.',
     notice: 'The sound comes out louder, shown bigger on OUT, but GR stays the same.',
     why: 'MAKEUP turns the sound up after the compressor. It changes how loud you hear it, not how much is turned down.',
@@ -110,6 +111,12 @@ const OWNER_STEPS: Record<number, { do: string; notice: string; why: string }> =
 const OWNER_DO = {
   1: 'Tap SOURCE and pick SOUND EVENT 1 kHz from its row of settings. Then tap the play button at the top to play it.',
   2: 'Tap SPEED and, under ATTACK, pick 25 ms PUNCH, then 0.5 ms FAST.',
+};
+/** The RELEASE step: every line of it is NEW (the owner asked for the step; he has not read its words). */
+const NEW_RELEASE_STEP = {
+  do: 'Tap SPEED and, under RELEASE, pick 500 ms. Watch one sound event go through. Then pick 30 ms.',
+  notice: 'At 500 ms, the GR graph climbs back slowly: it is not yet at 0 dB when the sound event ends. The held part comes out lower in volume than at 30 ms, shown smaller. At 30 ms, the graph climbs back fast.',
+  why: 'RELEASE sets how fast the compressor lets go: how fast it stops turning the sound down when the sound gets quieter. At 500 ms it lets go slowly, so the held part is turned down more than its own 9 dB: GR is left over from the loud start.',
 };
 const NEW_STEPS: Record<number, { notice: string; why: string }> = {
   1: {
@@ -133,7 +140,7 @@ describe('1. the cards the owner corrected or passed read exactly as he left the
     assert.equal(walk.walkIntro!.next, 'You’ll set the compressor yourself and see each change as it happens.');
     assert.equal(walk.freePlay, 'You’ve tried every control. Play freely.');
   });
-  it('OWNER · steps 3, 4 and 5, and the DO of steps 1 and 2', () => {
+  it('OWNER · steps 4, 5 and 6 (THRESH, RATIO, MAKEUP), and the DO of steps 1 and 2', () => {
     for (const [n, s] of Object.entries(OWNER_STEPS)) assert.deepEqual(steps[Number(n) - 1], s, `step ${n}`);
     for (const [n, d] of Object.entries(OWNER_DO)) assert.equal(steps[Number(n) - 1].do, d, `step ${n} DO`);
   });
@@ -152,7 +159,11 @@ describe('2. the lines written after his last review are listed as NEW, so a cha
   it('every card of the guide is on one list or the other: a new card cannot arrive unlisted', () => {
     const listed = [...Object.keys(OWNER_CARDS), ...Object.keys(NEW_CARDS)].sort();
     assert.deepEqual(walk.tour.map((c) => c.id).sort(), listed);
-    assert.equal(steps.length, 5);
+    assert.equal(steps.length, 6);
+  });
+  it('NEW · step 3, RELEASE (owner 2026-12-03: "Yes, add it"): its DO, NOTICE and WHY', () => {
+    assert.deepEqual(steps[2], NEW_RELEASE_STEP);
+    assert.match(steps[2].notice, /lower in volume than at 30 ms, shown smaller/, 'quieter is said with its picture, and "than what"');
   });
 });
 

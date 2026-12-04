@@ -155,14 +155,15 @@ describe('1. content', () => {
   const valid = validAnchors();
   it('the Try steps are content.ts’s Compression steps, word for word, each with a unique id', () => {
     const src = LAB_LESSONS.compression.steps ?? [];
-    assert.equal(walk.steps.length, 5);
+    // 2026-12-03 evening (owner: "Yes, add it"): a hands-on RELEASE step, right after the ATTACK step.
+    assert.equal(walk.steps.length, 6);
     walk.steps.forEach((s: Step, i: number) => {
       assert.equal(s.do, src[i].walkDo ?? src[i].do);
       assert.equal(s.notice, src[i].notice);
       assert.equal(s.why, src[i].why);
     });
     const ids = walk.steps.map((s: Step) => s.id);
-    assert.deepEqual(ids, ['compression.play', 'compression.attack', 'compression.threshold', 'compression.ratio', 'compression.makeup']);
+    assert.deepEqual(ids, ['compression.play', 'compression.attack', 'compression.release', 'compression.threshold', 'compression.ratio', 'compression.makeup']);
     assert.equal(new Set(ids).size, ids.length);
   });
   it('every anchor names a real key, readout or spot on this page', () => {
@@ -397,6 +398,7 @@ describe('4. tap targets: named, registered, in word order', () => {
     for (const c of walk.tour.filter((x) => !['display', 'event', 'peak', 'gr', 'readouts', 'knee', 'fullgr'].includes(x.id))) assert.deepEqual(c.tapTargets, (c.introduces ?? []).slice(0, 1), c.id);
     assert.deepEqual(step('compression.play').tapTargets, ['lane:thresh', 'key:env', 'chip:attack', 'key:src', 'chip:src', 'play']);
     assert.deepEqual(step('compression.attack').tapTargets, ['lane:thresh', 'key:env', 'chip:attack']);
+    assert.deepEqual(step('compression.release').tapTargets, ['lane:thresh', 'key:env', 'chip:attack', 'chip:release']);
     assert.deepEqual(step('compression.threshold').tapTargets, ['play', 'key:env', 'chip:attack', 'key:src', 'chip:src', 'lane:ratio', 'lane:thresh']);
     assert.deepEqual(step('compression.ratio').tapTargets, ['play', 'lane:thresh', 'lane:ratio']);
     assert.deepEqual(step('compression.makeup').tapTargets, ['play', 'lane:makeup']);
@@ -460,7 +462,7 @@ describe('5. the text is always true for what is on screen', () => {
     const v1 = { kind: 'do', at: 0, step: walk.steps[1], n: 2, notice: { step: walk.steps[0], n: 1, done: false } } as View;
     assert.equal(RQ.viewRestore(v1, START), null);
     // Stopped after step 3 (▶ not blocked): the NOTICE quotes a live GR that is not measured, so it gives way to the restore line.
-    const v3 = { kind: 'do', at: 0, step: walk.steps[3], n: 4, notice: { step: walk.steps[2], n: 3, done: false } } as View;
+    const v3 = { kind: 'do', at: 0, step: step('compression.ratio'), n: 5, notice: { step: step('compression.threshold'), n: 4, done: false } } as View;
     assert.deepEqual(RQ.viewRestore(v3, { ...START, source: 'sine', thresh: -20 })?.lines, ['Tap the play button at the top. GR (GAIN REDUCTION) is measured only while the sound plays.']);
   });
   it('step 1’s NOTICE numbers (GR PEAK 12.7 dB, back at 0 dB, drawn smaller on OUT) need THRESH −40, the BURST, RATIO 4:1, RELEASE 30 ms and MAKEUP 0 dB', () => {
@@ -480,12 +482,11 @@ describe('5. the text is always true for what is on screen', () => {
       'Then tap SPEED and, under ATTACK, pick 0.5 ms FAST.',
     ]);
   });
-  it('step 2’s NOTICE (GR PEAK 8.1 then 14.6 dB) needs the BURST, RATIO 4:1, RELEASE 30 ms and MAKEUP 0 dB; THRESH −40 is a keep', () => {
+  it('step 2’s NOTICE needs the BURST, RATIO 4:1 and MAKEUP 0 dB; THRESH −40 is a keep; no RELEASE requirement (the RELEASE step, next, changes it)', () => {
     const s2 = step('compression.attack');
     assert.deepEqual((s2.requires ?? []).map((r) => JSON.stringify(r.rule)).sort(), [
       { param: 'makeup', near: 0, tol: 0.25 },
       { param: 'ratio', near: 4, tol: 0.25 },
-      { param: 'release', eq: 30 },
       { state: 'source', eq: 'burst' },
     ].map((x) => JSON.stringify(x)).sort());
     assert.deepEqual(s2.keep!.map((k) => k.rule), [{ param: 'thresh', eq: -40 }]);
@@ -503,8 +504,9 @@ describe('5. the text is always true for what is on screen', () => {
     for (let i = 0; i + 1 < walk.steps.length; i++) {
       for (const r of walk.steps[i].requires ?? []) {
         if (!RQ.nextTaskBreaks(r, walk.steps[i + 1])) continue;
-        // The one exception: step 2's BURST (a requirement, not a keep, so Show me can do step 2).
-        assert.deepEqual([walk.steps[i].id, r.rule], ['compression.attack', { state: 'source', eq: 'burst' }], `${walk.steps[i].id}: ${JSON.stringify(r.rule)} vs ${walk.steps[i + 1].id}`);
+        // The one exception: the RELEASE step's BURST (a requirement, not a keep, so Show me can do the step);
+        // the step after it picks SINE.
+        assert.deepEqual([walk.steps[i].id, r.rule], ['compression.release', { state: 'source', eq: 'burst' }], `${walk.steps[i].id}: ${JSON.stringify(r.rule)} vs ${walk.steps[i + 1].id}`);
         const v = { kind: 'do', at: 0, step: walk.steps[i + 1], n: i + 2, notice: { step: walk.steps[i], n: i + 1, done: true } } as View;
         assert.ok(!RQ.noticeRequires(v).includes(r), 'the rolled-in NOTICE is not judged on it');
       }
@@ -552,24 +554,31 @@ describe('6. the whole walk, done as a student does it, from the start settings'
     go({ attack: 25 });
     go({ attack: 0.5 });
     assert.equal(n(), 3);
+    // 3 · RELEASE: 500 ms, then back to 30 ms (the order its DO asks; 30 is where the lab opens)
+    go({ release: 120 });
+    assert.equal(n(), 3, '120 ms is not the task');
+    go({ release: 500 });
+    assert.equal(n(), 3, '500 ms alone is half the task');
+    go({ release: 30 });
+    assert.equal(n(), 4);
     go({ attack: 5 });
     go({ source: 'sine' });
     go({ thresh: -30 });
-    assert.equal(n(), 3);
+    assert.equal(n(), 4);
     go({ thresh: -25 });
     go({ thresh: -20 });
-    assert.equal(n(), 4);
+    assert.equal(n(), 5);
     go({ thresh: -30 });
     go({ ratio: 2 });
     go({ ratio: 4 });
     go({ ratio: 8 });
-    assert.equal(n(), 4);
-    go({ ratio: 20 });
     assert.equal(n(), 5);
+    go({ ratio: 20 });
+    assert.equal(n(), 6);
     go({ makeup: 6 });
     assert.equal((r.view() as V).kind, 'free');
   });
-  it('step 2 completes with the sound stopped (GR PEAK is drawn); a live-GR step (5) holds until ▶ plays', () => {
+  it('steps 2 and 3 complete with the sound stopped (the note is drawn); a live-GR step (6) holds until ▶ plays', () => {
     const at2 = items.findIndex((it: { kind: string; step?: { id: string } }) => it.kind === 'step' && it.step?.id === 'compression.attack');
     let s: Record<string, number | string | boolean> = { ...START, playing: false };
     const r = F.createWalkRunner(walk, s, at2);
@@ -578,17 +587,22 @@ describe('6. the whole walk, done as a student does it, from the start settings'
     s = { ...s, attack: 0.5 };
     r.setState(s);
     assert.equal((r.view() as V).n, 3, 'stopped: step 2 is done');
+    s = { ...s, release: 500 };
+    r.setState(s);
+    s = { ...s, release: 30 };
+    r.setState(s);
+    assert.equal((r.view() as V).n, 4, 'stopped: step 3 (RELEASE) is done');
     const at5 = items.findIndex((it: { kind: string; step?: { id: string } }) => it.kind === 'step' && it.step?.id === 'compression.makeup');
     let t: Record<string, number | string | boolean> = { ...START, source: 'sine', thresh: -30, ratio: 20, playing: false };
     const r5 = F.createWalkRunner(walk, t, at5);
     t = { ...t, makeup: 6 };
     r5.setState(t);
-    assert.equal((r5.view() as V).n, 5, 'stopped: MAKEUP alone does not count');
+    assert.equal((r5.view() as V).n, 6, 'stopped: MAKEUP alone does not count');
     t = { ...t, playing: true };
     r5.setState(t);
     assert.equal((r5.view() as V).kind, 'free');
   });
-  it('step 3: the slider is judged on release, then the 1 s beat', () => {
+  it('step 4 (THRESH): the slider is judged when the finger lifts, then the 1 s beat', () => {
     const at3 = items.findIndex((it: { kind: string; step?: { id: string } }) => it.kind === 'step' && it.step?.id === 'compression.threshold');
     // Step 3's DO sets ATTACK 5 ms for the SINE (the lab opens at 0.5 ms FAST since 2026-12-03).
     let s: Record<string, number | string | boolean> = { ...START, playing: true, source: 'sine', attack: 5 };
@@ -604,11 +618,16 @@ describe('6. the whole walk, done as a student does it, from the start settings'
     assert.equal(feed({}, false, 30), 'done');
     assert.equal(g.tick(1029), false);
     assert.equal(g.tick(1030), true);
-    assert.equal((r.view() as V).n, 4);
+    assert.equal((r.view() as V).n, 5);
   });
-  it('Show me: step 2 (ATTACK through SPEED, no sound needed); the ▶ steps never (only the student presses ▶)', () => {
+  it('Show me: steps 2 and 3 (ATTACK and RELEASE through SPEED, no sound needed); the ▶ steps never (only the student presses ▶)', () => {
     const setters = Object.fromEntries([...PARAMS.map((p) => p.name), 'source'].map((n) => [n, { set: () => {} }]));
-    assert.deepEqual(walk.steps.filter((s) => s.done && E.ruleShowable(s.done, setters)).map((s) => s.id), ['compression.attack']);
+    assert.deepEqual(walk.steps.filter((s) => s.done && E.ruleShowable(s.done, setters)).map((s) => s.id), ['compression.attack', 'compression.release']);
+    assert.deepEqual(E.showMePlan(step('compression.release').done as Rule, { ...START, attack: 25 }), [
+      { param: 'attack', value: 0.5 },
+      { param: 'release', value: 500 },
+      { param: 'release', value: 30 },
+    ]);
     assert.deepEqual(E.showMePlan(step('compression.attack').done as Rule, { ...START, thresh: -35 }), [
       { param: 'thresh', value: -40 },
       { param: 'attack', value: 25 },
@@ -754,6 +773,7 @@ describe('8. the opening card, abbreviations, done lines', () => {
     assert.deepEqual(walk.steps.map((s) => s.doneLine), [
       'You picked SOUND EVENT 1 kHz and pressed play.',
       'You picked ATTACK 25 ms PUNCH, then 0.5 ms FAST.',
+      'You picked RELEASE 500 ms, then 30 ms.',
       'You moved THRESH from −30 dB up to −20 dB.',
       'You moved RATIO from 2:1 up to 20:1.',
       'You set MAKEUP to +6 dB.',
@@ -763,10 +783,12 @@ describe('8. the opening card, abbreviations, done lines', () => {
 
 describe('9. the lab’s CURRENT words, pinned: a content.ts change re-checks this wiring (report section 2)', () => {
   const src = LAB_LESSONS.compression.steps ?? [];
-  it('the five DOs as content.ts has them today', () => {
+  it('the six DOs as content.ts has them today', () => {
     assert.deepEqual(src.map((s: { do: string }) => s.do), [
       'Tap SOURCE and pick SOUND EVENT 1 kHz from its row of settings. Then tap the play button at the top to play it.',
       'Tap SPEED and, under ATTACK, pick 25 ms PUNCH, then 0.5 ms FAST.',
+      // Owner 2026-12-03 evening ("Yes, add it"): the RELEASE step.
+      'Tap SPEED and, under RELEASE, pick 500 ms. Watch one sound event go through. Then pick 30 ms.',
       // Owner 2026-12-02 ("add the sliders"): RATIO and MAKEUP are dragged.
       'Tap SPEED and, under ATTACK, pick 5 ms. Then set SOURCE to SINE 440 Hz, the RATIO slider to 4:1 and THRESH to −30 dB. Then drag THRESH up to −20 dB.',
       'Drag THRESH back down to −30 dB. Then drag the RATIO slider to 2:1, 4:1, 8:1, then 20:1, stopping at each one.',
@@ -784,6 +806,7 @@ describe('9. the lab’s CURRENT words, pinned: a content.ts change re-checks th
       // (owner: "that way the 25 ms PUNCH setting shows the transient pass above and then compress the signal after it").
       'GR PEAK reads 15.0 dB: the GR graph dips deepest at the loud start. On the held part it stays about 9 dB down, then climbs back to 0 dB. On OUT, the sound is lower in volume, shown smaller than on IN.',
       'At 25 ms PUNCH, the first moments of the loud start get through: on OUT they come out louder than at FAST, shown taller. Then the held part is turned down. At 0.5 ms FAST, they are turned down too.',
+      'At 500 ms, the GR graph climbs back slowly: it is not yet at 0 dB when the sound event ends. The held part comes out lower in volume than at 30 ms, shown smaller. At 30 ms, the graph climbs back fast.',
       'At −30 dB, GR stays at about 6 dB. At −20 dB it falls to 0.0.',
       'GR reads about 4, 6, 7, then 8 dB. It never passes 10 dB, the amount the tone goes over THRESH.',
       'The sound comes out louder, shown bigger on OUT, but GR stays the same.',
@@ -793,6 +816,7 @@ describe('9. the lab’s CURRENT words, pinned: a content.ts change re-checks th
     assert.deepEqual(src.map((s: { why: string }) => s.why), [
       'At RATIO 4:1, every 4 dB over THRESH comes out as 1 dB over. The loud start is 20 dB over and is turned down 15 dB. The held part is 12 dB over and is turned down 9 dB. Loud and quiet parts come out closer together.',
       'The ATTACK time begins when the sound goes over THRESH. It sets how fast the compressor turns the sound down. At 25 ms, the first moments of the loud start get through before being turned down. On a drum, that strong start is called punch.',
+      'RELEASE sets how fast the compressor lets go: how fast it stops turning the sound down when the sound gets quieter. At 500 ms it lets go slowly, so the held part is turned down more than its own 9 dB: GR is left over from the loud start.',
       'The tone’s loudest moments are near −20 dBFS. With THRESH at −20 dB, nothing goes over it, so the compressor turns nothing down.',
       'A higher RATIO turns down more of the part that goes over THRESH. But it can only turn down that part, so GR never passes 10 dB.',
       'MAKEUP turns the sound up after the compressor. It changes how loud you hear it, not how much is turned down.',

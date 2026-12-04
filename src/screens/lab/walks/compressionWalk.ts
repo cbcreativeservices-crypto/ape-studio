@@ -386,12 +386,36 @@ export const COMPRESSION_WALK: Walk | undefined = {
       doneLine: 'You picked ATTACK 25 ms PUNCH, then 0.5 ms FAST.',
       done: { all: [{ param: 'thresh', eq: -40 }, { seq: [{ param: 'attack', eq: 25 }, { param: 'attack', eq: 0.5 }] }] },
       keep: [{ rule: { param: 'thresh', eq: -40 }, hint: 'First, drag the THRESH slider to −40 dB.' }],
-      requires: [NEEDS.burst, NEEDS.ratio4, NEEDS.release30, NEEDS.makeup0],
+      // No RELEASE requirement (2026-12-03 evening): this NOTICE holds at every RELEASE (it no longer quotes
+      // "about 9 dB"), and the RELEASE step, next, changes RELEASE while this NOTICE is still on its card.
+      requires: [NEEDS.burst, NEEDS.ratio4, NEEDS.makeup0],
       tapTargets: ['lane:thresh', 'key:env', 'chip:attack'],
       anchor: ['key:env', 'comp.gr', 'comp.out'],
       noticeAnchor: ['comp.gr', 'comp.out'],
     },
-    // 3 · "Tap SPEED and, under ATTACK, pick 5 ms. Then set SOURCE to SINE
+    // 3 · RELEASE (owner 2026-12-03 evening: "Yes, add it"): "Tap SPEED and, under RELEASE, pick 500 ms.
+    // Watch one sound event go through. Then pick 30 ms." The guide had a step for every control but RELEASE, though its opening card promises "how
+    // fast it grabs and lets go". Like the ATTACK step it reads the drawn note: no sound needed, so it completes
+    // stopped and on the web, and Show me can do it. It ends on 30 ms, the opening value the SINE steps quote.
+    // ATTACK 0.5 ms (where the ATTACK step ends) and THRESH −40 are keeps: the NOTICE's "lower in volume than at
+    // 30 ms" is the held part still turned down by what the loud start needed (GR 11.4 dB against 9.0 at the
+    // end of the held part; 6.8 dB left when the note ends, back under 0.5 dB only 2.1 s after it began). The
+    // next step picks SINE and ATTACK 5 ms while this NOTICE is still on its card: the BURST requirement is
+    // handed off there (noticeRequires), and keeps are never judged for a NOTICE.
+    {
+      id: 'compression.release',
+      doneLine: 'You picked RELEASE 500 ms, then 30 ms.',
+      done: { all: [{ param: 'thresh', eq: -40 }, { param: 'attack', eq: 0.5 }, { seq: [{ param: 'release', eq: 500 }, { param: 'release', eq: 30 }] }] },
+      keep: [
+        { rule: { param: 'thresh', eq: -40 }, hint: 'First, drag the THRESH slider to −40 dB.' },
+        { rule: { param: 'attack', eq: 0.5 }, hint: 'First, tap SPEED and, under ATTACK, pick 0.5 ms FAST.' },
+      ],
+      requires: [NEEDS.burst, NEEDS.ratio4, NEEDS.makeup0],
+      tapTargets: ['lane:thresh', 'key:env', 'chip:attack', 'chip:release'],
+      anchor: ['key:env', 'comp.gr', 'comp.out'],
+      noticeAnchor: ['comp.gr', 'comp.out'],
+    },
+    // 4 · "Tap SPEED and, under ATTACK, pick 5 ms. Then set SOURCE to SINE
     // 440 Hz, RATIO to 4:1 MEDIUM and THRESH to −30 dB. Then drag THRESH up to
     // −20 dB." Live GR on the tone: ▶ first. THRESH moves in whole
     // dB: tol 0.5 accepts exactly −30, then −20 (the NOTICE's numbers: −29
@@ -414,7 +438,7 @@ export const COMPRESSION_WALK: Walk | undefined = {
       anchor: ['lane:thresh', 'bezel:thresh', 'bezel:gr', 'comp.out', 'comp.gr'],
       noticeAnchor: ['bezel:gr', 'comp.ladder', 'comp.gr'],
     },
-    // 4 · "Drag THRESH back down to −30 dB. Then tap RATIO and pick 2:1
+    // 5 · "Drag THRESH back down to −30 dB. Then tap RATIO and pick 2:1
     // GENTLE, 4:1 MEDIUM, 8:1 STRONG and 20:1 ALMOST A WALL, in that order."
     // The DO asks for −30 itself (step 3 leaves THRESH at −20), so no THRESH
     // keep. At −31 the tone goes 11 dB over, so "never past 10 dB" needs
@@ -435,7 +459,7 @@ export const COMPRESSION_WALK: Walk | undefined = {
       anchor: ['lane:thresh', 'bezel:thresh', 'lane:ratio', 'bezel:ratio', 'bezel:gr', 'comp.gr'],
       noticeAnchor: ['bezel:gr', 'comp.ladder', 'comp.gr'],
     },
-    // 5 · "Tap MAKEUP and pick +6 dB from its row of settings." OUT grows on
+    // 6 · "Tap MAKEUP and pick +6 dB from its row of settings." OUT grows on
     // any source; "GR stays the same" is the live readout: ▶ first.
     {
       id: 'compression.makeup',

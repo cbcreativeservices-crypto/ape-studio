@@ -728,6 +728,12 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-12-03 22:16 · ccode · 848858d2
+changed: Compression guide: the owner's cards restored word for word and locked; each new fact on its own card; rulebook 64 (owner 2026-12-03)
+affects other side: nothing (learner text, one rulebook rule and tests only; JS). Also covers 721908f8 (card 1 back to the owner's wording).
+needs: nothing.
+
+
 ### 2026-12-03 17:18 · ccode · 577e5edd
 changed: EQ: the display fills a taller glass (tablet and desktop width); the ten compact effect labs have no tall glass to fill (owner 2026-12-03: "Yes, fill them")
 affects other side: nothing (one drawing's layout; JS and tests only). Also covers 2db718cf (HARD KNEE label on the Compression GR graph).
