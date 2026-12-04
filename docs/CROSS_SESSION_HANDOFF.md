@@ -728,6 +728,12 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-12-04 15:04 · ccode · de1faf1d
+changed: Gate guide after the owner's four checks: step 6 (chatter) reordered so every action shows a change (PINK NOISE, THRESH −21 dB, RLS 20 ms FAST, then HOLD 300 ms); the RLS key reads "20 ms FAST" (was "20 ms CHATTER", owner's pick); on CLICK the GR PEAK readout shows how much quieter the click comes out, so it follows THRESH and tempo; a clarity reread of every learner line
+affects other side: nothing (JS, learner text and tests; no server, no native code). Nothing is published. Not heard on a phone.
+needs: nothing.
+
+
 ### 2026-12-04 12:31 · ccode · d03cd84a
 changed: Gate guide: a SOUND EVENT (a note, then a quiet part) as the test sound, a GR graph in time with it, and the step-by-step guide rewritten to the Compression standard
 affects other side: nothing (JS, learner text and tests; no server, no native code). The Gate's HOLD keys are now 0 / 100 / 300 ms (were 0 / 10 / 100) and it opens at 0 ms. On a phone the measured GR can read differently from the drawing at RLS 500 ms (the engine's level sensor; must-do E5).

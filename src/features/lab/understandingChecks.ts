@@ -101,11 +101,11 @@ const GATE: readonly Q[] = [
       'Compresses it by a set ratio, such as 4:1',
     ],
     correct: 'Turns it down toward the RANGE (floor) setting',
-    explanation: 'A gate works on the other side of the threshold from a compressor: loud sound above the threshold passes untouched, and quiet sound below it (bleed, hum, room noise) is turned down toward the floor.',
+    explanation: 'A gate works on the other side of the threshold from a compressor: loud sound above the threshold passes untouched, and quiet sound below it (bleed, hum, room noise) is turned down by up to the RANGE amount.',
     // Lab fix round 2026-11-14, phase 2 (S2): why each wrong option is not right — never the answer.
     why: {
       'Lets it through unchanged, exactly as it came in': 'That is what a gate does to sound ABOVE its threshold. Watch the quiet part after the note on OUT.',
-      'Turns it up so the quiet parts are easier to hear': 'A gate never adds level. Watch the quiet part after the note on OUT: does it grow or shrink?',
+      'Turns it up so the quiet parts are easier to hear': 'A gate never adds level. On OUT, is the quiet part after the note shown taller (louder) or smaller (quieter) than on IN?',
       'Compresses it by a set ratio, such as 4:1': 'Compressing squeezes sound above the threshold. Below it, this gate turns sound down by a set amount, not by a ratio: look at what RANGE does.',
     },
   },
@@ -119,7 +119,7 @@ const GATE: readonly Q[] = [
       'The gate stops opening at all, even on the loud hits',
     ],
     correct: 'The signal drops by 20 dB but stays faintly audible',
-    explanation: 'Range sets how far the gate turns down when closed. A partial floor turns leakage down instead of removing it, which often sounds more natural than full silence.',
+    explanation: 'RANGE sets how far the closed gate turns the sound down. A partial RANGE turns bleed down instead of removing it, which often sounds more natural than full silence.',
     // Lab fix round 2026-11-14, phase 2 (S2): why each wrong option is not right — never the answer.
     why: {
       'The signal is cut to complete silence until the next hit': 'That is RANGE at −70 dB SILENCE. Read the line under −20 dB GENTLE in the RANGE key.',
@@ -139,10 +139,10 @@ const GATE: readonly Q[] = [
     correct: 'Add some HOLD or lengthen the RELEASE',
     // Lab fix round 2026-11-14 (F7 via the coordinator): the old text stated Q4's answer word for word
     // ("HOLD keeps the gate open for a minimum time"); this keeps the idea without naming it.
-    explanation: 'Chatter is the level wobbling around the threshold. The fix is to stop the gate from closing the instant the level dips. More time before it may close, or a slower close, carries the gate through each wobble.',
+    explanation: 'Chatter is the gate flickering open and shut while the level wobbles around the threshold. A HOLD longer than the wobbles keeps the gate open through them. A slower release does not stop the flicker, but makes each close shallower.',
     // Lab fix round 2026-11-14 (S2): why each wrong option is not right — never the answer.
     why: {
-      'Shorten the RELEASE as far as it goes': 'A faster release closes the gate on every wobble, so the flicker gets worse. Try RLS 20 ms FAST on PINK NOISE with THRESH at −21 dB.',
+      'Shorten the RELEASE as far as it goes': 'A faster release closes the gate deeper on every wobble, so the flicker gets worse. Try PINK NOISE, THRESH −21 dB, HOLD 0 ms and RLS 20 ms FAST.',
       'Set the RANGE to full silence': 'A deeper floor makes each flicker MORE obvious. Read the line under −70 dB SILENCE in the RANGE key.',
       'Remove the HOLD entirely': 'Taking HOLD away removes a control that steadies the gate, so the flicker gets worse, not better.',
     },
@@ -157,7 +157,7 @@ const GATE: readonly Q[] = [
       'Sets how loud the signal is once the gate has opened again',
     ],
     correct: 'Keeps the gate open a minimum time after the signal falls below the threshold',
-    explanation: 'Hold is a minimum open time before the release begins: a main cure for chatter. Range is the depth, and threshold is the opening level.',
+    explanation: 'HOLD keeps the gate open for a set time before the release begins. It is the main fix for chatter. RANGE is how far the gate turns the sound down, and THRESH is the level that opens it.',
     // Lab fix round 2026-11-14, phase 2 (S2): why each wrong option is not right — never the answer.
     why: {
       'Sets how far the gate turns the signal down once it has closed': 'That is RANGE (FLOOR): the depth of the cut when the gate is closed.',

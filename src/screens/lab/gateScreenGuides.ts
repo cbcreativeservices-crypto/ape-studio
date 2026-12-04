@@ -77,7 +77,7 @@ export const GATE_SCREEN_GUIDES: Record<GateScreenId, ScreenGuide> = {
       'In real work, a gate turns down what lies between the notes or hits: bleed, hum or room noise.',
     ],
     tryThis: [
-      'On SOUND EVENT 1 kHz with THRESH −35 dB, HOLD 0 ms and RLS 100 ms, try RANGE at −20, −40 and −70 dB: GR PEAK reads 20.0, 40.0, then 70.0 dB. The quiet part on OUT gets smaller each time.',
+      'On SOUND EVENT 1 kHz with THRESH −35 dB, HOLD 0 ms and RLS 100 ms, try RANGE at −20, −40 and −70 dB: GR PEAK reads 20.0, 40.0, then 70.0 dB. The quiet part on OUT is quieter, shown smaller, each time.',
       'With RANGE at −40 dB, drag THRESH down to −50 dB: GR PEAK falls to 0.0, because the quiet part is now over the threshold too. Drag it up to −20 dB: nothing opens the gate, and GR PEAK reads 40.0.',
       'With THRESH −35 dB, RANGE −40 dB and HOLD 0 ms, set RLS to 500 ms: GR PEAK reads 32.5 dB, because the gate is not fully closed when the sound event ends.',
     ],
@@ -100,8 +100,8 @@ export const GATE_SCREEN_GUIDES: Record<GateScreenId, ScreenGuide> = {
     ],
     changes: [
       'Read this page beside EXPLORE: THRESH, HOLD, RLS and RANGE each match a slider or key you can try there.',
-      'FORMULA / CONCEPT: below the threshold, the gate turns the sound down toward the RANGE amount; above it, the gate is open at 0 dB.',
-      'Two COMMON MISTAKES are a pair: a threshold set too high cuts off the fading ends of notes; set too low, it lets bleed through. A third explains chatter.',
+      'FORMULA / CONCEPT: below the threshold, the gate turns the sound down by up to the RANGE amount; above it, the gate is open at 0 dB.',
+      'Two COMMON MISTAKES are a pair: a threshold set too high cuts off the fading ends of notes; one set too low lets bleed through. A third explains chatter.',
     ],
     teaches: [
       'The words of gating: threshold, range (floor), hold, release, hysteresis (separate open and close levels), key filter (a filter on what the gate listens to), chatter.',
@@ -109,7 +109,7 @@ export const GATE_SCREEN_GUIDES: Record<GateScreenId, ScreenGuide> = {
       'How hold stops chatter when the level moves around the threshold, and how a slower release softens the chatter that is left.',
     ],
     tryThis: [
-      'Read the COMMON MISTAKES line on release. Then on EXPLORE set PINK NOISE, THRESH −21 dB and RLS 20 ms FAST: the GR graph jumps up and down at HOLD 0 ms and stays at 0 dB at HOLD 300 ms.',
+      'Read the COMMON MISTAKES line about a fast RLS. Then on EXPLORE set PINK NOISE, THRESH −21 dB and RLS 20 ms FAST: the GR graph jumps up and down at HOLD 0 ms and stays at 0 dB at HOLD 300 ms.',
       'Read the mistake on full silence. Then on EXPLORE (SOUND EVENT 1 kHz, THRESH −35 dB, HOLD 0 ms, RLS 100 ms) try RANGE at −70 dB SILENCE, then −20 dB GENTLE: GR PEAK reads 70.0 dB, then 20.0 dB.',
     ],
   },
@@ -129,7 +129,7 @@ export const GATE_SCREEN_GUIDES: Record<GateScreenId, ScreenGuide> = {
       'Nothing is scored. Use the tabs to switch to LEARN or EXPLORE at any time to look up a gate setting.',
     ],
     changes: [
-      'The first wrong pick gets its own reason, not the answer, so you can still work it out.',
+      'A first wrong pick gets a hint about why it is wrong, not the answer, so you can still work it out.',
       'Below the questions, FINISH · SEE WHAT’S LEFT › opens Where you are: what is left in this lab.',
       'Get all four right and the check is passed. A pass is kept: you never need to take the check twice.',
     ],

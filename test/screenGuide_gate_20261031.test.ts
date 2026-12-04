@@ -291,13 +291,13 @@ describe('4. the TRY THIS numbers follow from the lab and its model', () => {
   }
   it('the guide states exactly those readings', () => {
     const t = GUIDES.explore.tryThis;
-    assert.equal(t[0], 'On SOUND EVENT 1 kHz with THRESH −35 dB, HOLD 0 ms and RLS 100 ms, try RANGE at −20, −40 and −70 dB: GR PEAK reads 20.0, 40.0, then 70.0 dB. The quiet part on OUT gets smaller each time.');
+    assert.equal(t[0], 'On SOUND EVENT 1 kHz with THRESH −35 dB, HOLD 0 ms and RLS 100 ms, try RANGE at −20, −40 and −70 dB: GR PEAK reads 20.0, 40.0, then 70.0 dB. The quiet part on OUT is quieter, shown smaller, each time.');
     assert.equal(t[1], 'With RANGE at −40 dB, drag THRESH down to −50 dB: GR PEAK falls to 0.0, because the quiet part is now over the threshold too. Drag it up to −20 dB: nothing opens the gate, and GR PEAK reads 40.0.');
     assert.equal(t[2], 'With THRESH −35 dB, RANGE −40 dB and HOLD 0 ms, set RLS to 500 ms: GR PEAK reads 32.5 dB, because the gate is not fully closed when the sound event ends.');
     // the opening state
     assert.match(GUIDES.explore.changes.join(' '), /At the starting THRESH −35 dB the note opens the gate and the quiet part does not\. At −50 dB both do; at −20 dB nothing does\./);
     for (const gd of allGuides.map(([, g]) => g)) for (const k of SECTION_KEYS) assert.doesNotMatch(gd[k].join(' '), /never registers/);
-    assert.equal(GUIDES.learn.tryThis[0], 'Read the COMMON MISTAKES line on release. Then on EXPLORE set PINK NOISE, THRESH −21 dB and RLS 20 ms FAST: the GR graph jumps up and down at HOLD 0 ms and stays at 0 dB at HOLD 300 ms.');
+    assert.equal(GUIDES.learn.tryThis[0], 'Read the COMMON MISTAKES line about a fast RLS. Then on EXPLORE set PINK NOISE, THRESH −21 dB and RLS 20 ms FAST: the GR graph jumps up and down at HOLD 0 ms and stays at 0 dB at HOLD 300 ms.');
     assert.equal(GUIDES.learn.tryThis[1], 'Read the mistake on full silence. Then on EXPLORE (SOUND EVENT 1 kHz, THRESH −35 dB, HOLD 0 ms, RLS 100 ms) try RANGE at −70 dB SILENCE, then −20 dB GENTLE: GR PEAK reads 70.0 dB, then 20.0 dB.');
     // CHECK (decision 6, 2026-11-08): HOLD is the hold-meaning answer itself, so the line points to where it is taught
     // owner 2026-11-21: 'Build all 40' (collapsed-sections proposal): the LEARN block starts closed, so the guide says open it.

@@ -105,7 +105,7 @@ describe('0. the page, read from the source', () => {
     assert.match(GATE, /sources: \[SRC_GATE_EVENT, \{ \.\.\.srcClick\(90\), blurb: GATE_CLICK_BLURB \}, \{ \.\.\.SRC_PINK, blurb: GATE_PINK_BLURB \}\]/);
     // the CLICK and the PINK NOISE are described in the gate's own words, not the shared lines' (echoes, tails, "a tone change")
     assert.match(CONFIGS, /const GATE_CLICK_BLURB = 'A 5 ms click with silence after it, so nothing quiet follows for the gate to turn down\.';/);
-    assert.match(CONFIGS, /const GATE_PINK_BLURB = 'A steady hiss whose level keeps moving a little\. Set THRESH right at that level and the gate opens and closes over and over: chatter\.';/);
+    assert.match(CONFIGS, /const GATE_PINK_BLURB = 'A hiss whose level keeps moving a little\. Set THRESH right at that level, with HOLD at 0 ms, and the gate opens and closes over and over: chatter\.';/);
     assert.match(CONFIGS, /const SRC_GATE_EVENT = \{\s*label: 'SOUND EVENT 1 kHz',[\s\S]*?paceMs: 3000,[\s\S]*?walkKey: 'burst',/);
     assert.match(CONFIGS, /const srcClick = \(bpm: number\) => \(\{ label: `CLICK \$\{bpm\}`/);
     assert.match(CONFIGS, /const SRC_PINK = \{ label: 'PINK NOISE'/);
@@ -821,16 +821,16 @@ describe('9. the lab’s CURRENT words, pinned: a content.ts change re-checks th
       'Drag THRESH back to −35 dB. Tap RANGE and pick −20 dB GENTLE, −70 dB SILENCE, then −40 dB.',
       'Tap HOLD and pick 300 ms. Watch one sound event go through. Then pick 0 ms.',
       'Tap RLS and pick 20 ms FAST. Watch one sound event go through. Then pick 500 ms.',
-      'Tap SOURCE and pick PINK NOISE. Drag the THRESH slider to −21 dB. Tap RLS and pick 20 ms FAST. Then tap HOLD and pick 300 ms.',
+      'Tap SOURCE and pick PINK NOISE. Drag the THRESH slider to −21 dB. Tap RLS and pick 20 ms FAST. Watch the GR graph. Then tap HOLD and pick 300 ms.',
     ]);
   });
   it('the NOTICEs as content.ts has them', () => {
     assert.deepEqual(src.map((s: { notice: string }) => s.notice), [
-      'On OUT, the note comes out as tall as on IN, and the quiet part after it comes out much smaller. GR PEAK reads 40.0 dB: after the note, the GR graph goes down to −40 dB.',
-      'At −25 dB, only the loud start gets through: the rest of the note comes out much smaller. At −50 dB, the whole sound event gets through, the quiet part too, and GR PEAK reads 0.0 dB.',
-      'At −20 dB GENTLE, the quiet part still comes out, smaller, and GR PEAK reads 20.0 dB. At −70 dB SILENCE, it is gone from OUT and GR PEAK reads 70.0 dB. The note comes out the same every time.',
-      'At 300 ms, the GR graph stays at 0 dB for longer after the note: the start of the quiet part gets through, as tall as on IN, before the gate closes. At 0 ms, the gate starts to close sooner.',
-      'At 20 ms, the GR graph drops straight down. At 500 ms, it goes down slowly: the quiet part fades away on OUT, and GR PEAK reads 32.5 dB.',
+      'On OUT, the note comes out as tall as on IN, and the quiet part after it comes out lower in volume, shown much smaller. GR PEAK reads 40.0 dB: after the note, the GR graph goes down to −40 dB.',
+      'At −25 dB, only the loud start gets through: the rest of the note comes out lower in volume, shown smaller. At −50 dB, the whole sound event gets through, the quiet part too, and GR PEAK reads 0.0 dB.',
+      'At −20 dB GENTLE, the quiet part comes out lower in volume, shown smaller: GR PEAK reads 20.0 dB. At −70 dB SILENCE, it is gone from OUT: GR PEAK reads 70.0 dB. The note comes out the same every time.',
+      'At 300 ms, the GR graph stays at 0 dB for longer after the note: the start of the quiet part gets through, as tall as on IN, before the gate closes. At 0 ms, the GR graph goes down sooner.',
+      'At 20 ms, the GR graph drops fast. At 500 ms, it goes down slowly: the quiet part fades away on OUT, and GR PEAK reads 32.5 dB.',
       'At RLS 20 ms, the GR graph jumps up and down. This is called chatter. HOLD 300 ms keeps it at 0 dB.',
     ]);
   });
@@ -913,7 +913,7 @@ describe('10. the truth sheet: what a gate does, and every number the words quot
     assert.deepEqual([-20, -40, -70].map((r) => peak(-35, r)), [20, 40, 70]);
     assert.deepEqual([-20, -40, -70].map((r) => Math.round(outDb(1290, -35, r))), [-65, -85, -115]);
     for (const r of [-20, -40, -70]) assert.ok(Math.abs(outDb(200, -35, r) + 28) < 0.1 && closeAt(-35, r) === 462, `RANGE ${r} does not change the note or when the gate starts to close`);
-    // "still comes out, smaller" at −20; "gone from OUT" at −70: under the drawing's −90 dBFS floor.
+    // "comes out lower in volume, shown smaller" at −20; "gone from OUT" at −70: under the drawing's −90 dBFS floor.
     assert.ok(G.gateLevelFrac(10 ** (-65 / 20)) > 0.25 && G.gateLevelFrac(10 ** (-115 / 20)) === 0);
     // Why the step keeps RLS 100 and HOLD 0: at RLS 500 GR PEAK would not read the RANGE amount.
     assert.ok(peak(-35, -20, 0, 500) < 19 && peak(-35, -70, 0, 500) < 69);
@@ -1043,7 +1043,7 @@ describe('12. every action a step asks for shows a change (owner 2026-12-04: "al
     // Pick HOLD 300 ms: flat at 0 dB
     assert.ok(d(-21, 300, 20) < 0.05);
     // The words ask for them in that order, and for nothing that is already set.
-    assert.equal(step('gate.chatter').do, 'Tap SOURCE and pick PINK NOISE. Drag the THRESH slider to −21 dB. Tap RLS and pick 20 ms FAST. Then tap HOLD and pick 300 ms.');
+    assert.equal(step('gate.chatter').do, 'Tap SOURCE and pick PINK NOISE. Drag the THRESH slider to −21 dB. Tap RLS and pick 20 ms FAST. Watch the GR graph. Then tap HOLD and pick 300 ms.');
     assert.doesNotMatch(step('gate.chatter').do, /pick 0 ms/);
   });
 });
