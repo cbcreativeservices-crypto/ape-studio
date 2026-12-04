@@ -728,6 +728,11 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-12-04 08:10 · ccode · ef1f3264
+changed: Compression guide: the HARD KNEE card says what the compressor aims for, not a promise about every moment (final check before the owner's review; one line)
+affects other side: nothing (one learner line and tests; JS).
+needs: nothing.
+
 ### 2026-12-03 22:58 · ccode · 2733dfbc
 changed: Compression guide: a hands-on RELEASE step, after the ATTACK step (owner 2026-12-03: "Yes, add it")
 affects other side: nothing (one new guide step, learner text and tests only; JS).

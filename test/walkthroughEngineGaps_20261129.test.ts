@@ -418,10 +418,11 @@ describe('A. the card never covers a tap target or the tray it names — precond
   it('wired: the host lists the tap targets through cardTapTargets, makes a named tray HARD, and never places a card from another card’s layout', () => {
     const host = code('src/features/lab/walkthrough/WalkthroughHost.tsx');
     assert.match(host, /const tapKey = view \? cardTapTargets\(walk, view, state, blocked\)\.join\('\|'\) : '';/);
-    assert.match(host, /const trayOwn = view \? ownTray\(walk, view, trayOpen, \[\.\.\.tapList, \.\.\.keepNames\.map/);
-    assert.match(host, /if \(trayOpen && \(trayOwn \|\| out\.some\(\(r\) => r\.touch && r\.keyName === trayOpen\)\)\) out\.push\(\{ key: 'tray', region: 'tray', hard: true \}\);/);
+    // 2026-12-04: …except while a finished step's NOTICE, or the end card, is up (the tray gives way).
+    assert.match(host, /const trayOwn = view && !trayGivesWay \? ownTray\(walk, view, trayOpen, \[\.\.\.tapList, \.\.\.keepNames\.map/);
+    assert.match(host, /if \(trayOpen && !trayGivesWay && \(trayOwn \|\| out\.some\(\(r\) => r\.touch && r\.keyName === trayOpen\)\)\) out\.push\(\{ key: 'tray', region: 'tray', hard: true \}\);/);
     assert.match(host, /trayNamed: trayOwn,/);
-    assert.match(host, /taps: L\.taps\.map\(\(t\) => t\.rect\),/, 'every measured tap target goes to the HARD tier');
+    assert.match(host, /taps: L\.taps\.filter\(\(t\) => !\(noticeUp && t\.key\.startsWith\('chip:'\)\) && !\(view\.kind === 'free' && t\.key === 'guideMe'\)\)\.map\(\(t\) => t\.rect\),/, 'every measured tap target goes to the HARD tier (less the two a NOTICE or the end card may cover)');
     // A layout carries the card it was measured for; until then the card is laid out unseen.
     assert.match(host, /forKey: cardKey \};/);
     assert.match(host, /if \(a\.forKey !== b\.forKey\) return false;/);
@@ -456,7 +457,8 @@ describe('R1. a Tour card about the slider says how to get the slider back (rule
   it('wired: the host takes its lane hint from laneHintFor (DO and Tour alike)', () => {
     const host = code('src/features/lab/walkthrough/WalkthroughHost.tsx');
     assert.match(host, /const laneHint = laneHintFor\(walk, view, lane, state\);/);
-    assert.match(host, /laneHint \? WALK_TEXT\.laneHint\(label\(laneHint\)\) : null,/);
+    // 2026-12-04: not while the next task's own words are still hidden (the hand-off).
+    assert.match(host, /laneHint && !\(view\.kind === 'do' && view\.notice != null && !nextTaskLit\(\{ flipAt: flipAtRef\.current, now: Date\.now\(\), touchedNext \}\)\)\s*\? WALK_TEXT\.laneHint\(label\(laneHint\)\)\s*: null,/);
   });
 });
 
@@ -521,7 +523,7 @@ describe('R4. a squeezed card never clips its foot: Skip this step › / Show me
   it('wired: the foot is its own group outside every scroll; when the room is under the fixed part, the words scroll above it', () => {
     const host = code('src/features/lab/walkthrough/WalkthroughHost.tsx');
     assert.match(host, /const squeezed = !compact && maxHeight != null && fixedH > 0 && maxHeight < fixedH - 1;/);
-    assert.match(host, /<ScrollView ref=\{squeezeRef\} style=\{styles\.squeezeScroll\}[^>]*>\s*\{topEl\}\s*\{hasScroll \? scrollInner : null\}\s*\{wordsEl\}\s*<\/ScrollView>/);
+    assert.match(host, /<ScrollView ref=\{squeezeRef\} style=\{styles\.squeezeScroll\}[^>]*>\s*\{topEl\}\s*\{hasScroll && !whyFolded \? scrollInner : null\}\s*\{wordsEl\}\s*<\/ScrollView>/);
     assert.match(host, /\)\}\s*\{ctlEl\}\s*<\/View>\s*\);\s*\}/, 'the foot comes last, outside both layouts');
     const ctl = host.slice(host.indexOf('const ctlEl = ('), host.indexOf('return (', host.indexOf('const ctlEl = (')));
     assert.match(ctl, /WALK_TEXT\.skipStep/);
@@ -870,7 +872,7 @@ describe('L1 + L6. a squeezed card keeps the next task (and the end card’s wor
   it('wired: two squeeze levels — words and foot fixed while the scroll keeps a usable window; all words scroll only below that', () => {
     const host = code('src/features/lab/walkthrough/WalkthroughHost.tsx');
     assert.match(host, /const keepWords = squeezed && maxHeight != null && maxHeight - \(CARD_PAD \+ CARD_BORDER \+ botH \+ \(ctlH > 0 \? ctlH \+ CARD_GAP_IN : 0\) \+ 2 \* CARD_GAP_IN\) >= SQUEEZE_WINDOW;/);
-    assert.match(host, /\{squeezed && keepWords \? \(\s*<>\s*<ScrollView ref=\{squeezeRef\}[^>]*>\s*\{topEl\}\s*\{hasScroll \? scrollInner : null\}\s*<\/ScrollView>\s*\{wordsEl\}\s*<\/>/);
+    assert.match(host, /\{squeezed && keepWords \? \(\s*<>\s*<ScrollView ref=\{squeezeRef\}[^>]*>\s*\{topEl\}\s*\{hasScroll && !whyFolded \? scrollInner : null\}\s*<\/ScrollView>\s*\{wordsEl\}\s*<\/>/);
     // The next task's DO and the end card's lines live in wordsEl, never in topEl.
     const words = host.slice(host.indexOf('const wordsEl = ('), host.indexOf('const ctlEl = ('));
     assert.match(words, /<Text style=\{styles\.doText\}>\{doNow\?\.text \?\? view\.step\.do\}<\/Text>/);

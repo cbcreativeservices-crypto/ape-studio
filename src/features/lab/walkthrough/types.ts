@@ -217,6 +217,9 @@ export type Walk = {
   steps: WalkStep[];
   /** The Free play card's line. */
   freePlay: string;
+  /** The end card's "what next" line, after `freePlay` (owner 2026-12-04: the guide ended with "the user ...
+   *  being dropped off on the starting screen again"): where to go now, by an on-screen name. */
+  endNext?: string;
   /** Boxes inside the display drawing (`glass:<name>` anchors). */
   glass?: Record<string, GlassBox>;
   /** The on-screen names of the page's controls by walk name (`src` →

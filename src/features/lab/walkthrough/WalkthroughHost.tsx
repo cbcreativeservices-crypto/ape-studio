@@ -99,10 +99,13 @@ export const WALK_TEXT = {
   notice: 'NOTICE',
   why: 'WHY',
   needsSound: 'NEEDS SOUND',
-  freePlay: 'FREE PLAY',
+  /** The end card (owner 2026-12-04: "there is no conclusion to the walk through stating it is complete"). */
+  freePlay: '✓ GUIDE COMPLETE',
   displayHidden: 'The display is hidden: tap ▾ SHOW DISPLAY under the readouts to see it.',
   /** `lane:<name>` while the lane drives something else. */
-  laneHint: (label: string) => `Tap ${label} first to put it on the slider.`,
+  /** No "first" here (owner 2026-12-04: "THERE CAN ONLY BE ONE FIRST TIME!! in the instructions"): a card's
+   *  lead line may already open with "First, …". */
+  laneHint: (label: string) => `Tap ${label} to put it on the slider.`,
   nextHint: 'Tap NEXT › to go on.',
   /** Another key's tray covers a control this step needs (never auto-closed). */
   trayCovers: (label: string) => `Close the ${label} tray (its ✕) to reach this step’s control.`,
@@ -628,7 +631,17 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
   const keepKey = keepNames.join('|');
   /** The open tray is this card's own (tapTargets.ts ownTray): HARD keep-out. */
   //  (A broken `keep` asks for its control too: "First, MIX needs to read …".)
-  const trayOwn = view ? ownTray(walk, view, trayOpen, [...tapList, ...keepNames.map((n) => `key:${n}` as AnchorId)], state) : false;
+  // WHILE A FINISHED STEP'S NOTICE IS UP, THE OPEN TRAY GIVES WAY (owner 2026-12-04, on "✓ STEP 2 DONE" at
+  // phone size: "The text in the container is cutoff and does not scroll down to read it"). The card was
+  // squeezed into the gap between the display (the NOTICE's spots, never covered) and the open SPEED tray (the
+  // next task's own tray, never covered), and its NOTICE was cut. The NOTICE is what is read now and the
+  // display is what it points at; the tray is not needed until the next task is started. So while the NOTICE
+  // is on the card the tray is not the card's own (the give-up-first tier) and the card has room for the
+  // whole NOTICE. NEXT TASK › folds the NOTICE away and the tray is clear again.
+  const noticeUp = view?.kind === 'do' && view.notice != null;
+  /** …and the same on the end card: nothing in a tray is needed once the guide is over. */
+  const trayGivesWay = noticeUp || view?.kind === 'free';
+  const trayOwn = view && !trayGivesWay ? ownTray(walk, view, trayOpen, [...tapList, ...keepNames.map((n) => `key:${n}` as AnchorId)], state) : false;
   const resolved = useMemo(() => {
     const keep = keepKey ? keepKey.split('|').flatMap((n) => touchSpots(walk, n)) : [];
     const own = [...new Set([...anchors, ...keep])];
@@ -643,9 +656,11 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
     // tap target, a precondition, a restore: tapTargets.ts trayNamed), is lit
     // with it and is HARD keep-out (its chips are what the student taps next).
     // A key just touched opens its tray: kept clear while the touch lasts.
-    if (trayOpen && (trayOwn || out.some((r) => r.touch && r.keyName === trayOpen))) out.push({ key: 'tray', region: 'tray', hard: true });
+    // (Not while a NOTICE or the end card is up: a tray kept clear only for the moment its key's touch light
+    // lasts made the card land over the display and then jump down a second later.)
+    if (trayOpen && !trayGivesWay && (trayOwn || out.some((r) => r.touch && r.keyName === trayOpen))) out.push({ key: 'tray', region: 'tray', hard: true });
     return out;
-  }, [anchors, lane, walk, trayOpen, touched, keepKey, trayOwn]);
+  }, [anchors, lane, walk, trayOpen, touched, keepKey, trayOwn, trayGivesWay]);
   // What lights when the controls this card names are touched (touch.ts): the
   // card keeps off those readout / display parts too (KEEP-OUT, below).
   const watchKey = useMemo(() => {
@@ -660,8 +675,19 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
   // The slider this card or step is about is already on the lane when it
   // opens (owner 2026-12-01: "It should not require an extra click to open up
   // the slider"). Asked once per card; the rack waits for a lifted finger.
+  // A LEAD LINE'S SLIDER COMES FIRST (owner 2026-12-04: a card read "First, drag the THRESH slider …" and,
+  // under the DO, "Tap THRESH first to put it on the slider": two firsts, and the slider was not there). The
+  // slider the card's first unmet ask needs (a precondition's lane, or a broken keep on a slider the step
+  // names) is put on the lane; once that ask holds, the step's own slider follows.
+  const leadLane =
+    view?.kind === 'do'
+      ? laneOf([
+          ...(doNow?.tap ?? []),
+          ...keepNames.filter((n) => (view.step.tapTargets ?? []).includes(`lane:${n}` as AnchorId)).map((n) => `lane:${n}`),
+        ])
+      : null;
   const laneWanted =
-    view?.kind === 'tour' ? laneOf(list(view.card.anchor)) : view?.kind === 'do' || view?.kind === 'listen' ? laneOf(list(view.step.anchor)) : null;
+    leadLane ?? (view?.kind === 'tour' ? laneOf(list(view.card.anchor)) : view?.kind === 'do' || view?.kind === 'listen' ? laneOf(list(view.step.anchor)) : null);
   useEffect(() => {
     if (laneWanted) requestLane(laneWanted);
   }, [cardKey, laneWanted]);
@@ -901,7 +927,11 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
   const hints = [
     needsDisplay && L?.displayMissing ? WALK_TEXT.displayHidden : null,
     L?.coveredBy ? WALK_TEXT.trayCovers(label(L.coveredBy)) : null,
-    laneHint ? WALK_TEXT.laneHint(label(laneHint)) : null,
+    // …never while the next task's own words are still hidden (the hand-off): a hint about its slider alone,
+    // under a finished step's NOTICE, pointed at nothing.
+    laneHint && !(view.kind === 'do' && view.notice != null && !nextTaskLit({ flipAt: flipAtRef.current, now: Date.now(), touchedNext }))
+      ? WALK_TEXT.laneHint(label(laneHint))
+      : null,
     blockedNow ? (restHolds ? `${blockedNow} ${WALK_TEXT.nextHint}` : blockedNow) : null,
   ];
   // A blocked step offers NEXT only once the rest of its rule holds, so the
@@ -933,8 +963,15 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
   const keepOut = L
     ? cardKeepOut({
         lit: readOnly ? [] : placeLit,
-        taps: L.taps.map((t) => t.rect),
-        blocks: L.blocks,
+        // …and the next task's chips inside that tray are not kept clear either, until the NOTICE is folded.
+        // THE END CARD IS NEVER SQUEEZED BY THE BUTTON IT NAMES (2026-12-04): its conclusion (GUIDE COMPLETE, the
+        // closing line, what to do next) was scrolled out of sight at phone size because the card kept clear of
+        // ▶ GUIDE ME STEP BY STEP in the reading area, which its last line only mentions.
+        taps: L.taps.filter((t) => !(noticeUp && t.key.startsWith('chip:')) && !(view.kind === 'free' && t.key === 'guideMe')).map((t) => t.rect),
+        // THE END CARD MAY COVER THE SLIDER (2026-12-04): the guide is over, nothing is left to drag, and at
+        // phone size the room down to the slider was a line short, so the last NOTICE was cut. Only the dock
+        // (the lowest block) is kept clear there.
+        blocks: view.kind === 'free' && L.blocks.length > 1 ? [L.blocks.reduce((a, b) => (b.y > a.y ? b : a))] : L.blocks,
         watch: readOnly ? [] : L.watch,
         avoid: L.avoid,
         // The open tray is the card's own when the card names it (tapTargets.ts trayNamed).
@@ -1009,7 +1046,15 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
         .map((a) => L.taps.find((x) => x.key === a))
         .filter((t): t is Lit => t != null)
     : [];
-  const holes = L ? [...litShown.map((l) => l.rect), ...tapNow.map((t) => t.rect)] : [];
+  // EVERY CONTROL THE STEP NAMES IS LIT (owner 2026-12-04: "It asks to tap SPEED, but speed is not highlighted
+  // below - it is grayed out. If the instruction asks user to tap or change something at a step, that function
+  // must be available and readily found - and not hidden/darkened out"). On a DO card each key or slider its
+  // words name is cut out of the dim for the whole step, done or not; only ONE of them pulses (tapNow).
+  const namedNow =
+    L && placed && view.kind === 'do' && !nextHeld
+      ? L.taps.filter((t) => /^(key|lane):/.test(t.key) && !(cardBox && overlaps(t.rect, cardBox)))
+      : [];
+  const holes = L ? [...litShown.map((l) => l.rect), ...tapNow.map((t) => t.rect), ...namedNow.map((t) => t.rect)] : [];
   const panes = L && dimmed && !lowLight ? dimPanes(holes, L.W, L.H) : [];
 
   const next = () => {
@@ -1036,12 +1081,16 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
       walkIntro={walk.walkIntro}
       term={term}
       freePlay={walk.freePlay}
+      endNext={walk.endNext}
       hints={hints}
       primaryLabel={view.kind === 'intro' && walk.walkIntro ? WALK_TEXT.startOnExplore : undefined}
       restore={restore}
       doNow={doNow}
       nextHidden={nextHeld}
       onRevealNext={() => setTouchedNext(true)}
+      onDropNotice={() => {
+        if (runnerRef.current?.dropNotice()) bump();
+      }}
       nextLocked={tourNextLocked}
       doneGreen={motionOk ? flashOn : true}
       allDone={view.kind === 'free' && (view.notice ? view.notice.done : listenDoneRef.current)}
@@ -1351,6 +1400,7 @@ function WalkCard({
   intro,
   term,
   freePlay,
+  endNext,
   hints,
   showNext,
   idle,
@@ -1371,6 +1421,7 @@ function WalkCard({
   nextHidden = false,
   nextLocked = false,
   onRevealNext,
+  onDropNotice,
   doneGreen = false,
   allDone: allDoneProp = false,
   expanded = false,
@@ -1391,6 +1442,8 @@ function WalkCard({
   /** NEXT is locked until the card's nextRequires hold (rule 57). */
   nextLocked?: boolean;
   onRevealNext?: () => void;
+  /** NEXT TASK › once the next task shows: fold the finished step's NOTICE away (the card becomes the next DO). */
+  onDropNotice?: () => void;
   /** What the card says instead of the NOTICE (or under the Tour line) while
    *  the screen does not show what its words describe (requires.ts). */
   restore?: { where: 'notice' | 'tour'; lines: string[] } | null;
@@ -1407,6 +1460,8 @@ function WalkCard({
   walkIntro?: { learn: string; next: string };
   term: CarriedLabTerm | null;
   freePlay: string;
+  /** The end card's "what next" line (Walk.endNext). */
+  endNext?: string;
   hints: (string | null)[];
   showNext: boolean;
   idle: boolean;
@@ -1452,6 +1507,10 @@ function WalkCard({
    * NOTICE are never cut, folded or hidden behind ▾ MORE. Only the WHY (and
    * the intro card's reading) sits in the scroll that may fold. The card
    * reports its FIXED height so placement gives it at least that room.
+   * 2026-12-04 (owner: "The text in the container is cutoff and does not scroll
+   * down to read it"): only the NOTICE's first sentence was fixed; the rest sat
+   * in the fold and showed cut mid-line. Now the WHOLE NOTICE is fixed, and a
+   * folded WHY is hidden whole behind ▾ READ MORE, never shown as a cut line.
    */
   const hasWhy = noticeOf != null && restore?.where !== 'notice';
   const hasScroll = view.kind === 'intro' || hasWhy;
@@ -1523,6 +1582,8 @@ function WalkCard({
     if (squeezed && hasScroll) setFolded(true);
   }, [squeezed, hasScroll]);
   const moreBtn = hasScroll && onToggleMore != null && (expanded || overflows || folded);
+  /** The WHY does not fit: hidden whole until READ MORE (never a cut line). The intro card's reading still scrolls. */
+  const whyFolded = hasWhy && view.kind !== 'intro' && folded && !expanded;
   if (compact && view.kind === 'do') {
     return (
       <View
@@ -1543,7 +1604,7 @@ function WalkCard({
       </View>
     );
   }
-  // TOP (fixed): head, the Tour line, DONE, the NOTICE's first sentence.
+  // TOP (fixed): head, the Tour line, DONE, the whole NOTICE.
   const topEl = (
       <View style={styles.group} onLayout={(e) => setTopH(e.nativeEvent.layout.height)}>
       <View style={styles.cardHead}>
@@ -1586,6 +1647,7 @@ function WalkCard({
         <View style={styles.part}>
           <Text style={styles.label}>{WALK_TEXT.notice}</Text>
           <Text style={styles.text}>{firstSentence(noticeOf.step.notice)[0]}</Text>
+          {firstSentence(noticeOf.step.notice)[1] ? <Text style={styles.text}>{firstSentence(noticeOf.step.notice)[1]}</Text> : null}
         </View>
       ) : null}
       </View>
@@ -1622,9 +1684,6 @@ function WalkCard({
               </>
             ) : null}
           </>
-        ) : null}
-        {hasWhy && noticeOf && firstSentence(noticeOf.step.notice)[1] ? (
-          <Text style={styles.text}>{firstSentence(noticeOf.step.notice)[1]}</Text>
         ) : null}
         {hasWhy && noticeOf ? (
           <View style={styles.part}>
@@ -1665,13 +1724,15 @@ function WalkCard({
               ))}
               <Text style={styles.doText}>{doNow?.text ?? view.step.do}</Text>
             </View>
-            {view.notice && nextHidden ? (
+            {/* NEXT TASK › stays for as long as the NOTICE is up (2026-12-04): first it shows the next task,
+                then it folds the NOTICE away, so a card that covers an open tray always has a way on. */}
+            {view.notice && (nextHidden || (onDropNotice != null && !showNext)) ? (
               <Pressable
-                onPress={onRevealNext}
+                onPress={nextHidden ? onRevealNext : onDropNotice}
                 hitSlop={8}
-                style={styles.revealNext}
+                style={nextHidden ? styles.revealNext : styles.goNext}
                 accessibilityRole="button"
-                accessibilityLabel="Show the next task"
+                accessibilityLabel={nextHidden ? 'Show the next task' : 'Go to the next task'}
               >
                 <Text style={styles.revealNextText}>{SEGUE_TEXT.nextTaskButton}</Text>
               </Pressable>
@@ -1680,8 +1741,9 @@ function WalkCard({
         ) : null}
         {view.kind === 'free' ? (
           <View style={[styles.part, view.notice ? styles.nextDo : null]}>
-            {view.notice || allDone ? <Text style={styles.label}>{SEGUE_TEXT.freePlay}</Text> : null}
+            {view.notice || allDone ? <Text style={[styles.label, styles.labelDone]}>{SEGUE_TEXT.freePlay}</Text> : null}
             <Text style={styles.doText}>{freePlay}</Text>
+            {endNext ? <Text style={styles.doText}>{endNext}</Text> : null}
             {/* Names GUIDE ME (owner 2026-11-29): run it again from the big button or the ⓘ. */}
             <Text style={styles.note}>{SCREEN_INTRO_WALK_NOTE}</Text>
           </View>
@@ -1747,14 +1809,14 @@ function WalkCard({
         <>
           <ScrollView ref={squeezeRef} style={styles.squeezeScroll} contentContainerStyle={styles.squeezeBody} showsVerticalScrollIndicator>
             {topEl}
-            {hasScroll ? scrollInner : null}
+            {hasScroll && !whyFolded ? scrollInner : null}
           </ScrollView>
           {wordsEl}
         </>
       ) : squeezed ? (
         <ScrollView ref={squeezeRef} style={styles.squeezeScroll} contentContainerStyle={styles.squeezeBody} showsVerticalScrollIndicator>
           {topEl}
-          {hasScroll ? scrollInner : null}
+          {hasScroll && !whyFolded ? scrollInner : null}
           {wordsEl}
         </ScrollView>
       ) : (
@@ -1763,7 +1825,7 @@ function WalkCard({
           {hasScroll ? (
       <ScrollView
         ref={scrollRef}
-        style={styles.bodyScroll}
+        style={[styles.bodyScroll, whyFolded ? styles.bodyFolded : null]}
         contentContainerStyle={styles.body}
         showsVerticalScrollIndicator
         onLayout={(e) => setViewH(e.nativeEvent.layout.height)}
@@ -1844,6 +1906,8 @@ const styles = StyleSheet.create({
   nextDo: { borderTopWidth: 1.5, borderTopColor: 'rgba(255,198,77,.35)', paddingTop: 8, marginTop: 2 },
   nextWaiting: { opacity: 0 },
   revealNext: { position: 'absolute', left: 0, bottom: 0, minHeight: 34, justifyContent: 'center' },
+  // …and once the next task's words show, the same button sits under them, in the flow (never on top of a line).
+  goNext: { alignSelf: 'flex-end', minHeight: 30, justifyContent: 'center' },
   revealNextText: { fontFamily: fonts.barlowSemiBold, fontSize: 14, color: colors.amber },
   tick: { position: 'absolute', borderWidth: 2.5, borderColor: colors.green, borderRadius: 10 },
   tickMark: { position: 'absolute', top: -11, right: -7, fontFamily: fonts.barlowSemiBold, fontSize: 16, lineHeight: 18, color: colors.green },
@@ -1851,6 +1915,9 @@ const styles = StyleSheet.create({
   keepLead: { fontFamily: fonts.barlowSemiBold, fontSize: 13.5, lineHeight: 18, color: colors.amber },
   // DONE: green head, the line saying what was done, the green border.
   headDone: { color: colors.green },
+  labelDone: { color: colors.green },
+  // The WHY, folded: hidden whole (never a line cut in half); READ MORE opens the card.
+  bodyFolded: { height: 0, flexGrow: 0, flexShrink: 0 },
   doneLine: { fontFamily: fonts.barlowSemiBold, fontSize: 14, lineHeight: 19, color: colors.green },
   cardDone: { borderColor: colors.green },
   label: { fontFamily: fonts.oswaldSemiBold, fontSize: 11, letterSpacing: 1.2, color: colors.amber },

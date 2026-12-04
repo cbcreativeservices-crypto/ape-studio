@@ -15,7 +15,9 @@
  *                TASK appears too soon"); its controls light and pulse only
  *                once it shows. Its room is kept while it waits, so the card
  *                never grows or moves for it.
- * Never "N of total". Free play: "✓ ALL TASKS DONE", then FREE PLAY.
+ * Never "N of total". The end: "✓ ALL TASKS DONE", then "✓ GUIDE COMPLETE" (owner 2026-12-04: "there is
+ * no conclusion to the walk through stating it is complete"), the walk's own closing line, what to do next
+ * (Walk.endNext) and how to run the guide again.
  *
  * THE BEAT (owner 2026-11-29: "when I dragged the slider down to 80 it
  * instantly jumped away … I didn't get to see my change or any
@@ -43,7 +45,7 @@ export const SEGUE_TEXT = {
   nextTask: 'NEXT TASK',
   nextTaskButton: 'NEXT TASK ›',
   allDone: '✓ ALL TASKS DONE',
-  freePlay: 'FREE PLAY',
+  freePlay: '✓ GUIDE COMPLETE',
 } as const;
 
 /** "NEXT TASK · STEP 3" — the step's number, never "N of total". */

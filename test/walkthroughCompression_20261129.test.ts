@@ -278,9 +278,12 @@ describe('3. tour: one card per thing on screen, in screen order', () => {
     assert.deepEqual(cards.map((c) => controlOf((c.introduces ?? [])[0])), ['thresh', 'ratio', 'env', 'makeup', 'src', 'play']);
     // 2026-12-03: 'peak' (the dotted ORIGINAL PEAK line) has its own card, before the GR graph it leads to.
     // 2026-12-03 evening: one fact per card. The note's three parts ('event'), the HARD KNEE ('knee', after RATIO,
-    // which it needs) and FULL GR ('fullgr', leading into SPEED) each have a card, so that no owner-worded card
+    // which it needs) each have a card, so that no owner-worded card
     // had to be rewritten into fragments to make room for them.
-    assert.deepEqual(walk.tour.map((c) => c.id), ['display', 'event', 'peak', 'gr', 'readouts', 'thresh', 'ratio', 'knee', 'fullgr', 'env', 'makeup', 'src', 'play']);
+    assert.deepEqual(walk.tour.map((c) => c.id), ['display', 'event', 'peak', 'gr', 'readouts', 'thresh', 'ratio', 'knee', 'env', 'makeup', 'src', 'play']);
+    // 2026-12-04: no FULL GR card (owner: "this is not usual on compressors and should not get an explanation like
+    // it matters ... it is only explaining the screen"); the line itself is gone from the drawing (section 19).
+    assert.ok(!walk.tour.some((c) => /FULL GR/.test(c.line) || c.id === 'fullgr'));
     for (const c of walk.tour) assert.ok(!asList(c.anchor).includes('dock'), c.id);
   });
   it('RATCHET: THRESH’s key and slider are ONE card that pulses the slider; no two cards in a row ask for the same action', () => {
@@ -358,9 +361,8 @@ describe('3b. one thing at a time (rule 40), as EQ', () => {
     assert.match(tour('knee').line, /the compressor aims to turn nothing down\. Just over THRESH, it aims for the full RATIO\./);
     assert.doesNotMatch(tour('knee').line, /already gets|not turned down at all/);
     assert.ok(walk.tour.findIndex((c) => c.id === 'knee') > walk.tour.findIndex((c) => c.id === 'ratio'), 'the knee card needs RATIO');
-    // FULL GR: how much, set by THRESH and RATIO; SPEED sets how fast the graph dips TOWARD it (a slow ATTACK may not reach it).
-    assert.equal(tour('fullgr').line, 'The dashed FULL GR line shows how much THRESH and RATIO say to turn the loud start down. SPEED, the next control, sets how fast the GR graph dips toward that line and how fast it climbs back to 0 dB.');
-    assert.equal(walk.tour[walk.tour.findIndex((c) => c.id === 'fullgr') + 1].id, 'env', 'FULL GR leads into SPEED');
+    // No FULL GR card (owner 2026-12-04): the knee card leads straight into SPEED.
+    assert.equal(walk.tour[walk.tour.findIndex((c) => c.id === 'knee') + 1].id, 'env');
   });
 });
 
@@ -398,19 +400,20 @@ describe('4. tap targets: named, registered, in word order', () => {
     }
   });
   it('the tour cards pulse their own key; the steps pulse key → chip → next key', () => {
-    for (const c of walk.tour.filter((x) => !['display', 'event', 'peak', 'gr', 'readouts', 'knee', 'fullgr'].includes(x.id))) assert.deepEqual(c.tapTargets, (c.introduces ?? []).slice(0, 1), c.id);
+    for (const c of walk.tour.filter((x) => !['display', 'event', 'peak', 'gr', 'readouts', 'knee'].includes(x.id))) assert.deepEqual(c.tapTargets, (c.introduces ?? []).slice(0, 1), c.id);
     assert.deepEqual(step('compression.play').tapTargets, ['lane:thresh', 'key:env', 'chip:attack', 'key:src', 'chip:src', 'play']);
     assert.deepEqual(step('compression.attack').tapTargets, ['lane:thresh', 'key:env', 'chip:attack']);
     assert.deepEqual(step('compression.release').tapTargets, ['lane:thresh', 'key:env', 'chip:attack', 'chip:release']);
-    assert.deepEqual(step('compression.threshold').tapTargets, ['play', 'key:env', 'chip:attack', 'key:src', 'chip:src', 'lane:ratio', 'lane:thresh']);
-    assert.deepEqual(step('compression.ratio').tapTargets, ['play', 'lane:thresh', 'lane:ratio']);
-    assert.deepEqual(step('compression.makeup').tapTargets, ['play', 'lane:makeup']);
+    // Steps 4 to 6 no longer ask for the play button (owner 2026-12-04, below).
+    assert.deepEqual(step('compression.threshold').tapTargets, ['key:env', 'chip:attack', 'key:src', 'chip:src', 'lane:ratio', 'lane:thresh']);
+    assert.deepEqual(step('compression.ratio').tapTargets, ['lane:thresh', 'lane:ratio']);
+    assert.deepEqual(step('compression.makeup').tapTargets, ['lane:makeup']);
   });
   const now = (id: string, st: Record<string, unknown>, tray: string | null = null, blocked?: Record<string, string>) => {
     const s = step(id);
     return TT.pulseTargets(s.tapTargets!, { walk, rule: s.done, keep: (s.keep ?? []).map((k) => k.rule), state: { ...START, ...st }, used: new Set<string>(), tray, blocked }, () => true);
   };
-  it('the pulse walks the DO one target at a time: SOURCE → its BURST chip → ▶; SPEED → its ATTACK row; ▶ first on the live-GR steps', () => {
+  it('the pulse walks the DO one target at a time: SOURCE → its BURST chip → ▶; SPEED → its ATTACK row; the slider a step needs next', () => {
     // Step 1 from the start: BURST is already picked, so ▶ alone pulses.
     assert.deepEqual(now('compression.play', {}), ['play']);
     assert.deepEqual(now('compression.play', { source: 'sine' }), ['key:src']);
@@ -421,10 +424,10 @@ describe('4. tap targets: named, registered, in word order', () => {
     assert.deepEqual(now('compression.attack', {}), ['key:env']);
     assert.deepEqual(now('compression.attack', {}, 'env'), ['chip:attack']);
     assert.deepEqual(now('compression.attack', { thresh: -35 }), ['lane:thresh'], 'THRESH back to −40 first');
-    // Step 4 after step 3 (THRESH at −20): ▶ while stopped, then THRESH back, then RATIO.
-    assert.deepEqual(now('compression.ratio', { source: 'sine', thresh: -20 }), ['play']);
+    // The RATIO step after the THRESH step (THRESH at −20): THRESH back, then RATIO; stopped or playing alike.
+    assert.deepEqual(now('compression.ratio', { source: 'sine', thresh: -20 }), ['lane:thresh']);
     assert.deepEqual(now('compression.ratio', { source: 'sine', thresh: -20, playing: true }), ['lane:thresh']);
-    assert.deepEqual(now('compression.ratio', { source: 'sine', thresh: -30, playing: true }), ['lane:ratio']);
+    assert.deepEqual(now('compression.ratio', { source: 'sine', thresh: -30 }), ['lane:ratio']);
     // On the web ▶ is blocked: it never pulses.
     assert.deepEqual(now('compression.makeup', {}, null, { playing: 'web' }), ['lane:makeup']);
   });
@@ -437,21 +440,19 @@ describe('5. the text is always true for what is on screen', () => {
   });
   /** A NOTICE that quotes the LIVE GR readout (not GR PEAK, not the drawn GR graph, not "With sound on, GR …"). */
   const quotesLiveGr = (n: string) => /\bGR\b(?! PEAK| graph)/.test(n.replace(/With sound on, GR[^.]*\./g, '').replace(/\bFULL GR\b|GR reaches/g, ''));
-  it('RATCHET (GR is live): a NOTICE that quotes the GR readout counts only with ▶ playing, needs it, and asks for ▶ first while stopped; GR PEAK needs no sound', () => {
-    const live = walk.steps.filter((s) => quotesLiveGr(s.notice)).map((s) => s.id);
-    assert.deepEqual(live, ['compression.threshold', 'compression.ratio', 'compression.makeup']);
-    const hasPlaying = (s: Step) => E.ruleLeaves(s.done as Rule).some((r: Rule) => 'state' in r && r.state === 'playing');
-    for (const s of walk.steps) {
-      if (!live.includes(s.id)) continue;
-      assert.ok(hasPlaying(s), `${s.id}: ▶ in the done rule`);
-      assert.ok((s.requires ?? []).some((r) => JSON.stringify(r.rule) === JSON.stringify({ state: 'playing' })), `${s.id}: its NOTICE quotes GR`);
-      const lead = RQ.stepDoNow(s, { ...START, source: 'sine', thresh: -30 }).lead;
-      assert.deepEqual(lead, ['First, tap the play button at the top. GR is measured only while the sound plays.'], s.id);
-    }
-    // Step 1 counts with ▶ because its DO asks for it; step 2 needs no sound at all.
-    assert.ok(hasPlaying(step('compression.play')));
-    assert.ok(!E.ruleParams(F.stepRule(step('compression.attack')) as Rule).includes('playing'), 'step 2 works stopped');
-    for (const id of ['compression.play', 'compression.attack']) assert.ok(!(step(id).requires ?? []).some((r) => E.ruleParams(r.rule).includes('playing')), id);
+  it('RATCHET (owner 2026-12-04): the steps whose NOTICE quotes the GR readout complete with the sound STOPPED; only step 1, whose DO says to press play, needs ▶', () => {
+    // "I did all steps in STEP 4 and there was no confirmation or a green text (success...) type message - same for
+    // step 5, 6". They counted only while the sound played, because GR was measured only then. Since 2026-12-03 the
+    // GR readout shows the MODEL value while stopped, the very numbers their NOTICEs quote, so they complete on
+    // their settings alone: with the sound off, and on the web.
+    const quote = walk.steps.filter((s) => quotesLiveGr(s.notice)).map((s) => s.id);
+    assert.deepEqual(quote, ['compression.threshold', 'compression.ratio', 'compression.makeup']);
+    const hasPlaying = (s: Step) => E.ruleLeaves(F.stepRule(s) as Rule).some((r: Rule) => 'state' in r && r.state === 'playing');
+    for (const s of walk.steps) assert.equal(hasPlaying(s), s.id === 'compression.play', `${s.id}: ▶ only where the DO asks for it`);
+    for (const s of walk.steps) assert.ok(!(s.requires ?? []).some((r) => E.ruleParams(r.rule).includes('playing')), `${s.id}: no ▶ requirement`);
+    for (const s of walk.steps) assert.ok(!(s.keep ?? []).some((k) => /play button/.test(k.hint)), `${s.id}: no "First, tap the play button" line`);
+    // …and the numbers those NOTICEs quote are the MODEL the stopped readout shows (compSineGr: 6.4, then 0.0; 4.2 / 6.4 / 7.4 / 8.1).
+    assert.match(read('src/screens/lab/fxLabConfigs.tsx'), /On SOUND EVENT 1 kHz and SINE 440 Hz, GR shows the MODEL value\./);
   });
   it('RATCHET: the ▶ hint and the GR restore never both lead (the requirement is the done rule’s own, so it is not a precondition)', () => {
     for (const s of walk.steps) {
@@ -460,13 +461,13 @@ describe('5. the text is always true for what is on screen', () => {
     }
   });
   it('▶ in the done rule only where the DO or a live-GR NOTICE needs it (the host offers NEXT there when ▶ is blocked); step 2 completes without sound', () => {
-    assert.deepEqual(walk.steps.filter((s) => E.ruleParams(s.done as Rule).includes('playing')).map((s) => s.id), ['compression.play', 'compression.threshold', 'compression.ratio', 'compression.makeup']);
+    assert.deepEqual(walk.steps.filter((s) => E.ruleParams(s.done as Rule).includes('playing')).map((s) => s.id), ['compression.play']);
     // After NEXT on step 1 the NOTICE (GR PEAK, drawn) shows on the web: nothing about ▶ is judged.
     const v1 = { kind: 'do', at: 0, step: walk.steps[1], n: 2, notice: { step: walk.steps[0], n: 1, done: false } } as View;
     assert.equal(RQ.viewRestore(v1, START), null);
-    // Stopped after step 3 (▶ not blocked): the NOTICE quotes a live GR that is not measured, so it gives way to the restore line.
+    // Stopped after the THRESH step: its NOTICE reads the MODEL on the GR readout, so it shows as it is (no "tap play" line).
     const v3 = { kind: 'do', at: 0, step: step('compression.ratio'), n: 5, notice: { step: step('compression.threshold'), n: 4, done: false } } as View;
-    assert.deepEqual(RQ.viewRestore(v3, { ...START, source: 'sine', thresh: -20 })?.lines, ['Tap the play button at the top. GR (GAIN REDUCTION) is measured only while the sound plays.']);
+    assert.equal(RQ.viewRestore(v3, { ...START, source: 'sine', thresh: -20 }), null);
   });
   it('step 1’s NOTICE numbers (GR PEAK 12.7 dB, back at 0 dB, drawn smaller on OUT) need THRESH −40, the BURST, RATIO 4:1, RELEASE 30 ms and MAKEUP 0 dB', () => {
     const need = (step('compression.play').requires ?? []).map((r) => JSON.stringify(r.rule)).sort();
@@ -581,7 +582,7 @@ describe('6. the whole walk, done as a student does it, from the start settings'
     go({ makeup: 6 });
     assert.equal((r.view() as V).kind, 'free');
   });
-  it('steps 2 and 3 complete with the sound stopped (the note is drawn); a live-GR step (6) holds until ▶ plays', () => {
+  it('steps 2 and 3 complete with the sound stopped (the note is drawn); so does the MAKEUP step (owner 2026-12-04)', () => {
     const at2 = items.findIndex((it: { kind: string; step?: { id: string } }) => it.kind === 'step' && it.step?.id === 'compression.attack');
     let s: Record<string, number | string | boolean> = { ...START, playing: false };
     const r = F.createWalkRunner(walk, s, at2);
@@ -600,10 +601,7 @@ describe('6. the whole walk, done as a student does it, from the start settings'
     const r5 = F.createWalkRunner(walk, t, at5);
     t = { ...t, makeup: 6 };
     r5.setState(t);
-    assert.equal((r5.view() as V).n, 6, 'stopped: MAKEUP alone does not count');
-    t = { ...t, playing: true };
-    r5.setState(t);
-    assert.equal((r5.view() as V).kind, 'free');
+    assert.equal((r5.view() as V).kind, 'free', 'stopped: MAKEUP at +6 dB completes the step and the guide');
   });
   it('step 4 (THRESH): the slider is judged when the finger lifts, then the 1 s beat', () => {
     const at3 = items.findIndex((it: { kind: string; step?: { id: string } }) => it.kind === 'step' && it.step?.id === 'compression.threshold');
@@ -623,9 +621,9 @@ describe('6. the whole walk, done as a student does it, from the start settings'
     assert.equal(g.tick(1030), true);
     assert.equal((r.view() as V).n, 5);
   });
-  it('Show me: steps 2 and 3 (ATTACK and RELEASE through SPEED, no sound needed); the ▶ steps never (only the student presses ▶)', () => {
+  it('Show me: every step but the first (only the student presses ▶)', () => {
     const setters = Object.fromEntries([...PARAMS.map((p) => p.name), 'source'].map((n) => [n, { set: () => {} }]));
-    assert.deepEqual(walk.steps.filter((s) => s.done && E.ruleShowable(s.done, setters)).map((s) => s.id), ['compression.attack', 'compression.release']);
+    assert.deepEqual(walk.steps.filter((s) => s.done && E.ruleShowable(s.done, setters)).map((s) => s.id), ['compression.attack', 'compression.release', 'compression.threshold', 'compression.ratio', 'compression.makeup']);
     assert.deepEqual(E.showMePlan(step('compression.release').done as Rule, { ...START, attack: 25 }), [
       { param: 'attack', value: 0.5 },
       { param: 'release', value: 500 },
@@ -892,7 +890,7 @@ describe('10. the display, pre-review and owner review 2026-12-01 (rules 36–39
     // Owner 2026-12-02: OUT's bar is the level let through now (GR now + MAKEUP), IN's the source.
     assert.match(dyn, /const outLin = inLin \* Math\.pow\(10, \(mkG\.value - \(db > 0 \? db : 0\)\) \/ 20\);/);
     // Owner 2026-12-02 ("get rid of this blue dot"): the BURST's still close-up has no NOW bars.
-    assert.match(dyn, /if \(burst\) return p;/, 'no bars on the BURST');
+    assert.match(dyn, /if \(burst \|\| ping\) return p;/, 'no bars on the BURST, nor on the CLICK (owner 2026-12-04: it travels)');
     assert.doesNotMatch(dyn, /DEEPER THAN/, 'nothing can pass the floor: the scale holds the deepest GR (section 12)');
     for (const m of dyn.matchAll(/fontSize: ([\d.]+) \* ts/g)) assert.ok(Number(m[1]) >= 9, m[0]);
     for (const m of dyn.matchAll(/<GlassText [^>]*size=\{([\d.]+)\}/g)) assert.ok(Number(m[1]) >= 9, m[0]);
@@ -1288,13 +1286,16 @@ describe('18. one fixed time span: every RELEASE tail fits, and 30, 120 and 500 
 
 // Owner 2026-12-03: "why does attack time change GR?" → "Yes, do that": the FULL GR line on the GR graph is the depth
 // THRESH and RATIO call for; ATTACK never moves it — ATTACK is how fast GR gets there (rule 59 truth sheet).
-describe('19. FULL GR: set by THRESH and RATIO, never moved by ATTACK', () => {
-  it('drawn from THRESH and RATIO only, dashed, named with its depth', () => {
-    assert.match(ANIM, /const fullGrDb = Math\.max\(0, \(DYN_PEAK_DB - thresholdDb\) \* \(1 - 1 \/ Math\.max\(ratio, 1\)\)\);/);
-    assert.match(ANIM, /\}, \[thrG, ratG, gx0, gx1, pxPerDb\]\);/);
-    assert.match(ANIM, /`FULL GR −\$\{fullGrDb\.toFixed\(1\)\} dB`/);
-    const dyn = ANIM.slice(ANIM.indexOf('const fullGrPath'), ANIM.indexOf('const grGrid'));
-    assert.doesNotMatch(dyn, /atk|attack/i, 'ATTACK never moves FULL GR');
+describe('19. the GR graph has no FULL GR line; ATTACK is a speed', () => {
+  it('NO FULL GR LINE on the GR graph, and no card for it (owner 2026-12-04: RATIO moved "the threshold line"; "Remove the line")', () => {
+    // It was a dashed line in THRESH's own color and dashes at the depth THRESH and RATIO call for: it read as a
+    // threshold on the GR graph, and its card explained the screen as if it were a compressor concept.
+    assert.doesNotMatch(ANIM, /fullGrPath|fullGrDb|fullGrY/);
+    assert.doesNotMatch(code('src/screens/lab/fxAnim.tsx'), /FULL GR/);
+    for (const f of ['src/screens/lab/walks/compressionWalk.ts', 'src/screens/lab/fxLabConfigs.tsx', 'src/screens/lab/compressionScreenGuides.ts']) assert.doesNotMatch(code(f), /FULL GR/, f);
+    assert.doesNotMatch(JSON.stringify(LAB_LESSONS.compression), /FULL GR/);
+    // What is left is a compressor's GR display: the 0 dB line, the dB scale, the dip.
+    assert.match(ANIM, /<SkLine p1=\{\{ x: gx0, y: COMP_GR_Y0 \}\} p2=\{\{ x: gx1, y: COMP_GR_Y0 \}\} color=\{GR_ZERO_COLOR\}/);
   });
   it('the words say ATTACK begins once the sound is over THRESH and is a speed; at 25 ms PUNCH the loud start gets through', () => {
     // "most of it gets through" was false (the loud start lasts 40 ms, longer than the 25 ms ATTACK): it gets

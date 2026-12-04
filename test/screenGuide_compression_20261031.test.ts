@@ -739,7 +739,7 @@ describe('8. one burst a second, held still: the pace, the close-up, RELEASE 30'
     // by the end of its trip the whole 0.8 s note has left the 300-unit path
     assert.ok(front(1350, 300, 1) > 150 && front(2699, 300, 1) > 1090 && front(2699, 300, 1) < 1100);
     assert.ok(front(2800, 300, 1) < -1e8, 'nothing drawn between trips');
-    assert.match(ANIM, /const p = Skia\.Path\.Make\(\);\s*(?:\/\/[^\n]*\n\s*)*if \(burst\) return p;\s*const now = hitNowMs/, 'no NOW bars on the burst');
+    assert.match(ANIM, /const p = Skia\.Path\.Make\(\);\s*(?:\/\/[^\n]*\n\s*)*if \(burst \|\| ping\) return p;\s*const now = hitNowMs/, 'no NOW bars on the burst, nor on the CLICK');
     assert.match(ANIM, /const glow = useDerivedValue\(\(\) => \(burst \|\| ping \? 0 :/, 'COMP never flashes: dark on the BURST and the CLICK');
     assert.doesNotMatch(ANIM, /beatEnv/);
     assert.match(ANIM, /return \{ area: p, bar, dbNow: 0 \};/, 'the GR graph has no NOW bar on the burst');

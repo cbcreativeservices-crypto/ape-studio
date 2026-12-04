@@ -155,8 +155,6 @@ const NEEDS = {
   burst: { rule: { state: 'source', eq: 'burst' }, restore: 'To see each sound event and how far it is turned down, tap SOURCE and pick SOUND EVENT 1 kHz (kilohertz).', tap: ['key:src', 'chip:src'] },
   /** Steps 3–4 quote the steady tone's GR. */
   sine: { rule: { state: 'source', eq: 'sine' }, restore: 'Tap SOURCE and pick SINE 440 Hz (hertz), the steady tone.', tap: ['key:src', 'chip:src'] },
-  /** GR is measured only while the sound plays ("— dB" stopped). */
-  playing: { rule: { state: 'playing' }, restore: 'Tap the play button at the top. GR (GAIN REDUCTION) is measured only while the sound plays.', tap: ['play'] },
   /** "3–5 dB" and "about 1 dB lower" hold at −40 only (−35: 1.7 dB, −45: 9.2 dB). */
   thresh40: { rule: { param: 'thresh', eq: -40 }, restore: 'Drag the THRESH (THRESHOLD) slider back to −40 dB (decibels), the level this step uses.', tap: ['lane:thresh'] },
   /** GR PEAK 15.0 and "about 9 dB on the held part" hold at 4:1 only (2:1: 10.0 and 6.0, 8:1: 17.5 and 10.5). */
@@ -169,8 +167,13 @@ const NEEDS = {
   makeup0: { rule: { param: 'makeup', near: 0, tol: 0.25 }, restore: 'Drag the MAKEUP slider back to 0 dB (decibels), the setting this step uses.', tap: ['lane:makeup'] },
 } satisfies Record<string, Requirement>;
 
-/** "First, …" while ▶ is stopped (shown only while unmet; part of the done rule). */
-const KEEP_PLAYING = { rule: { state: 'playing' }, hint: 'First, tap the play button at the top. GR is measured only while the sound plays.' } as const;
+/**
+ * STEPS 4 TO 6 DO NOT NEED THE PLAY BUTTON (owner 2026-12-04: "I did all steps in STEP 4 and there was no
+ * confirmation or a green text (success...) type message - same for step 5, 6"). They used to count only while
+ * the sound played, because GR was measured only then. Since 2026-12-03 the GR readout shows the MODEL value
+ * while the sound is stopped (6.4 dB, then 0.0; 4.2 / 6.4 / 7.4 / 8.1; unchanged by MAKEUP: the numbers their
+ * NOTICEs quote), so each step completes on its settings alone: with the sound off, and on the web.
+ */
 
 /** The Tour's display lines describe the BURST, and the GR graph dipping on
  *  each one (SINE draws one steady GR, PINK NOISE a wandering one). */
@@ -269,7 +272,7 @@ export const COMPRESSION_WALK: Walk | undefined = {
     {
       id: 'thresh',
       // The whole wave box is lit (was the IN half only): THRESH's line runs across IN and OUT, and what it
-      // changes is seen on OUT. The owner's reviewed wording; FULL GR has a card of its own after RATIO.
+      // changes is seen on OUT. The owner's reviewed wording.
       anchor: ['lane:thresh', 'key:thresh', 'bezel:thresh', 'comp.wave', 'comp.gr'],
       title: 'THRESH',
       line: 'THRESH is the level where the compressor starts turning loud parts down. Drag the slider from −50 to −10 dB. The lower the dashed line, the more is turned down: the GR graph dips deeper.',
@@ -306,16 +309,10 @@ export const COMPRESSION_WALK: Walk | undefined = {
       line: 'HARD KNEE means there is no in-between. Just under THRESH, the compressor aims to turn nothing down. Just over THRESH, it aims for the full RATIO.',
       requires: [BURST_ON_GLASS],
     },
-    // FULL GR, a line on the graph from the first card, named once both controls that set it have been
-    // tried, and just before SPEED: THRESH and RATIO set how far, SPEED sets how fast (owner 2026-12-03:
-    // "The attack should change the SLOPE of the GR AND NOT the amount of GR").
-    {
-      id: 'fullgr',
-      anchor: 'comp.gr',
-      title: 'FULL GR',
-      line: 'The dashed FULL GR line shows how much THRESH and RATIO say to turn the loud start down. SPEED, the next control, sets how fast the GR graph dips toward that line and how fast it climbs back to 0 dB.',
-      requires: [BURST_ON_GLASS],
-    },
+    // NO FULL GR CARD (owner 2026-12-04: "this is not usual on compressors and should not get an explanation
+    // like it matters ... it is only explaining the screen"; RATIO moved "the threshold line" in the GR graph).
+    // The FULL GR line and its label are gone from the drawing (his pick: "Remove the line"), so there is
+    // nothing here to explain: the GR graph is the 0 dB line, the scale and the dip, as on a real compressor.
     controlCard(
       'env',
       'key:env',
@@ -420,7 +417,7 @@ export const COMPRESSION_WALK: Walk | undefined = {
     },
     // 4 · "Tap SPEED and, under ATTACK, pick 5 ms. Then set SOURCE to SINE
     // 440 Hz, RATIO to 4:1 MEDIUM and THRESH to −30 dB. Then drag THRESH up to
-    // −20 dB." Live GR on the tone: ▶ first. THRESH moves in whole
+    // −20 dB." The GR readout on the tone (the MODEL while stopped): no ▶ needed. THRESH moves in whole
     // dB: tol 0.5 accepts exactly −30, then −20 (the NOTICE's numbers: −29
     // reads 6.8, −31 8.3; at −20 the tone no longer crosses).
     {
@@ -431,13 +428,11 @@ export const COMPRESSION_WALK: Walk | undefined = {
           { param: 'attack', eq: 5 },
           { state: 'source', eq: 'sine' },
           { param: 'ratio', near: 4, tol: 0.25 },
-          { state: 'playing' },
           { seq: [{ param: 'thresh', near: -30, tol: 0.5 }, { param: 'thresh', near: -20, tol: 0.5 }] },
         ],
       },
-      keep: [KEEP_PLAYING],
-      requires: [NEEDS.playing, NEEDS.sine],
-      tapTargets: ['play', 'key:env', 'chip:attack', 'key:src', 'chip:src', 'lane:ratio', 'lane:thresh'],
+      requires: [NEEDS.sine],
+      tapTargets: ['key:env', 'chip:attack', 'key:src', 'chip:src', 'lane:ratio', 'lane:thresh'],
       anchor: ['lane:thresh', 'bezel:thresh', 'bezel:gr', 'comp.out', 'comp.gr'],
       noticeAnchor: ['bezel:gr', 'comp.ladder', 'comp.gr'],
     },
@@ -445,37 +440,36 @@ export const COMPRESSION_WALK: Walk | undefined = {
     // GENTLE, 4:1 MEDIUM, 8:1 STRONG and 20:1 ALMOST A WALL, in that order."
     // The DO asks for −30 itself (step 3 leaves THRESH at −20), so no THRESH
     // keep. At −31 the tone goes 11 dB over, so "never past 10 dB" needs
-    // exactly −30. Live GR: ▶ first.
+    // exactly −30. No ▶ needed (the readout shows the MODEL while stopped).
     {
       id: 'compression.ratio',
       doneLine: 'You moved RATIO from 2:1 up to 20:1.',
       done: {
         all: [
           { param: 'thresh', near: -30, tol: 0.5 },
-          { state: 'playing' },
           { seq: [{ param: 'ratio', near: 2, tol: 0.25 }, { param: 'ratio', near: 4, tol: 0.25 }, { param: 'ratio', near: 8, tol: 0.25 }, { param: 'ratio', near: 20, tol: 0.5 }] },
         ],
       },
-      keep: [KEEP_PLAYING],
-      requires: [NEEDS.playing, NEEDS.sine],
-      tapTargets: ['play', 'lane:thresh', 'lane:ratio'],
+      requires: [NEEDS.sine],
+      tapTargets: ['lane:thresh', 'lane:ratio'],
       anchor: ['lane:thresh', 'bezel:thresh', 'lane:ratio', 'bezel:ratio', 'bezel:gr', 'comp.gr'],
       noticeAnchor: ['bezel:gr', 'comp.ladder', 'comp.gr'],
     },
     // 6 · "Tap MAKEUP and pick +6 dB from its row of settings." OUT grows on
-    // any source; "GR stays the same" is the live readout: ▶ first.
+    // any source; "GR stays the same" reads on the GR readout, playing or stopped (the MODEL): no ▶ needed.
     {
       id: 'compression.makeup',
       doneLine: 'You set MAKEUP to +6 dB.',
-      done: { all: [{ param: 'makeup', near: 6, tol: 0.25 }, { state: 'playing' }] },
-      keep: [KEEP_PLAYING],
-      requires: [NEEDS.playing],
-      tapTargets: ['play', 'lane:makeup'],
+      done: { param: 'makeup', near: 6, tol: 0.25 },
+      requires: [],
+      tapTargets: ['lane:makeup'],
       anchor: ['lane:makeup', 'bezel:gr', 'comp.out'],
       noticeAnchor: ['comp.out', 'bezel:gr', 'comp.gr'],
     },
   ]),
   freePlay: 'You’ve tried every control. Play freely.',
+  // Owner 2026-12-04: the guide ended with "the user ... being dropped off on the starting screen again".
+  endNext: 'Next: the CHECK tab has four questions on what you learned.',
   // ATTACK and RELEASE live in the SPEED tray; ▶, the source and its tempo have keys of their own.
   paramControls: { attack: 'env', release: 'env', source: 'src', playing: 'play', tempo: 'src' },
   labels: { thresh: 'THRESH', ratio: 'RATIO', env: 'SPEED', attack: 'ATTACK', release: 'RELEASE', makeup: 'MAKEUP', src: 'SOURCE' },

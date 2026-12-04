@@ -436,7 +436,9 @@ describe('3. ratchets: one source of truth, the house fader, the window in beats
     // +3 (owner 2026-12-01, "Same time base"): IN and OUT on the GR graph's sweep, and the COMP glow on the beat.
     // +2 (owner 2026-12-02, "The burst travels through"): the travelling BURST on IN and on OUT;
     // −1 (owner 2026-12-02, "get rid of this ... flashing compressor pulse"): no beat glow on COMP.
-    assert.equal((DYN.match(/hitNowMs\(clock\.value, g\)/g) ?? []).length, 8);
+    // +2 (owner 2026-12-04, "there should be not static bars up top while moving bars ... moves by on top of the
+    // static ones"): the travelling CLICK on IN and on OUT (compClickTape), on the same wall clock.
+    assert.equal((DYN.match(/hitNowMs\(clock\.value, g\)/g) ?? []).length, 10);
     assert.doesNotMatch(ANIM, /\(clock\.value \/ PI2\) \* 1000 - (g|grid\.value)\[1\]/);
     assert.match(ANIM, /<FlowBody model=\{model\} w=\{glassUnitsW\} active=\{active\} grDb=\{grDb\} clickAnchor=\{clickAnchor\} grLive=\{grLive\} \/>/);
     // 5: the compressor's own flow (CompFlow, owner review 2026-12-01) is routed too.

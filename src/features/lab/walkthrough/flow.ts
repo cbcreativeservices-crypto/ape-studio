@@ -211,5 +211,5 @@ export function walkItemLabel(it: WalkItem): string {
   if (it.kind === 'intro') return 'WHAT YOU’RE LEARNING';
   if (it.kind === 'tour') return it.card.title;
   if (it.kind === 'step') return `${it.n} · ${it.step.do}`;
-  return 'FREE PLAY';
+  return 'GUIDE COMPLETE';
 }

@@ -1269,10 +1269,10 @@ const compConfig: FxLabConfig = {
   exploreCaption:
     'The compressor turns down only the part of the sound that goes over THRESH. Drag THRESH lower: the sound goes further over it, so more is turned down. ' +
     'The sound flows from left to right: IN, through COMP, and OUT. ' +
-    'With SOUND EVENT 1 kHz, one note plays every 3 seconds. It has three parts: a short loud start, a quieter held part, and a fade at the end. With the other sources, a NOW bar sweeps across. ' +
+    'With SOUND EVENT 1 kHz, one note plays every 3 seconds. It has three parts: a short loud start, a quieter held part, and a fade at the end. The CLICK travels the same way. With SINE 440 Hz and PINK NOISE, a NOW bar sweeps across. ' +
     'Height shows level in dB. The dashed THRESH line is at the same level on IN and OUT. The dotted ORIGINAL PEAK line on OUT shows how high the loud start reached going in. ' +
     'The GR graph stays at 0 dB, where nothing is turned down, until the sound goes over THRESH (a hard knee). Then the ATTACK time begins and the graph dips. ' +
-    'THRESH and RATIO set how deep it aims: the dashed FULL GR line. ATTACK sets how fast it gets there: at 25 ms PUNCH the loud start gets through and the held part after it is turned down. RELEASE sets how fast it climbs back.',
+    'THRESH and RATIO set how deep it dips. ATTACK sets how fast it gets there: at 25 ms PUNCH the loud start gets through and the held part after it is turned down. RELEASE sets how fast it climbs back.',
   // A steady source holds GR still, so the SPEED tray has nothing to show.
   exploreCaptionBySource: {
     // "the CLICK", not "CLICK 120" (owner 2026-11-25, click tempo): its label

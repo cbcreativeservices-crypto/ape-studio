@@ -86,7 +86,6 @@ const NEW_CARDS: Record<string, string> = {
   event: 'Each sound event is one note. On IN, before the compressor, it has three parts: a short loud start at the front, then a quieter held part, shown smaller, then a fade at the end.',
   peak: 'The dotted ORIGINAL PEAK line shows how high the loud start reached on IN. On OUT it is lower in volume, shown smaller. The gap between them is how much its loudest moment was turned down.',
   knee: 'HARD KNEE means there is no in-between. Just under THRESH, the compressor aims to turn nothing down. Just over THRESH, it aims for the full RATIO.',
-  fullgr: 'The dashed FULL GR line shows how much THRESH and RATIO say to turn the loud start down. SPEED, the next control, sets how fast the GR graph dips toward that line and how fast it climbs back to 0 dB.',
 };
 
 /** The THRESH, RATIO and MAKEUP steps (now 4 to 6) are unchanged since his review (OWNER). Steps 1 and 2 follow the
@@ -147,7 +146,7 @@ describe('1. the cards the owner corrected or passed read exactly as he left the
 });
 
 describe('2. the lines written after his last review are listed as NEW, so a change to one is seen and reported', () => {
-  it('NEW · the four cards he has not read yet', () => {
+  it('NEW · the three cards he has not read yet (the FULL GR card was removed on his word, 2026-12-04)', () => {
     for (const [id, line] of Object.entries(NEW_CARDS)) assert.equal(card(id), line, id);
   });
   it('NEW · the NOTICE and WHY of steps 1 and 2 (the note he chose: "Real ADSR, true GR")', () => {

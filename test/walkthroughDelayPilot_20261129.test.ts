@@ -719,8 +719,10 @@ describe('13. tap targets pulse (owner 2026-11-29: "at every stage where it says
     // Placement keeps off EVERY tap target on screen (a static set: section 14),
     // never off the one pulsing now — so the turns never move the card.
     assert.doesNotMatch(host.slice(kept, taps), /tapNow|turn\b/);
-    assert.match(host.slice(kept, placed), /taps: L\.taps\.map\(\(t\) => t\.rect\),/);
-    assert.match(host, /const holes = L \? \[\.\.\.litShown\.map\(\(l\) => l\.rect\), \.\.\.tapNow\.map\(\(t\) => t\.rect\)\] : \[\];/);
+    // 2026-12-04: every measured tap target, less the next task's chips while a finished step's NOTICE is up and
+    // the GUIDE ME button on the end card (the card may cover those; see walkthroughEngineGaps section 2026-12-04).
+    assert.match(host.slice(kept, placed), /taps: L\.taps\.filter\(\(t\) => !\(noticeUp && t\.key\.startsWith\('chip:'\)\) && !\(view\.kind === 'free' && t\.key === 'guideMe'\)\)\.map\(\(t\) => t\.rect\),/);
+    assert.match(host, /const holes = L \? \[\.\.\.litShown\.map\(\(l\) => l\.rect\), \.\.\.tapNow\.map\(\(t\) => t\.rect\), \.\.\.namedNow\.map\(\(t\) => t\.rect\)\] : \[\];/);
     assert.match(host, /return !!t && !\(cardBox && overlaps\(t\.rect, cardBox\)\);/, 'never under the card');
   });
   it('the words agree with the pulse: "Tap TIME first…" only while TIME still needs moving', () => {
@@ -1418,7 +1420,9 @@ describe('21. the change in view, then the next task (owner 2026-11-29: "when I 
     assert.match(host, /style=\{\[styles\.part, view\.notice && nextHidden \? styles\.nextWaiting : null\]\}/);
     assert.match(host, /nextWaiting: \{ opacity: 0 \},/, 'hidden, its room kept: the card never grows or moves');
     assert.match(host, /importantForAccessibility=\{view\.notice && nextHidden \? 'no-hide-descendants' : 'auto'\}/, 'a screen reader does not read it early');
-    assert.match(host, /\{view\.notice && nextHidden \? \(\s*<Pressable\s*onPress=\{onRevealNext\}/);
+    // 2026-12-04: the button stays while the NOTICE is up; hidden-phase tap = show the next task (as before),
+    // after that = fold the NOTICE away.
+    assert.match(host, /\{view\.notice && \(nextHidden \|\| \(onDropNotice != null && !showNext\)\) \? \(\s*<Pressable\s*onPress=\{nextHidden \? onRevealNext : onDropNotice\}/);
     assert.match(host, /<Text style=\{styles\.revealNextText\}>\{SEGUE_TEXT\.nextTaskButton\}<\/Text>/);
     assert.match(host, /\? \[\.\.\.list\(view\.step\.anchor\), \.\.\.\(doNow\?\.tap \?\? \[\]\)\]\.filter/, 'a precondition’s controls wait with the block');
   });

@@ -769,6 +769,30 @@ function compBurstTape(
     p.lineTo(x, mid + y);
   }
 }
+/**
+ * One half of the wave box for the travelling CLICK (owner 2026-12-04: "there should be not static bars up top
+ * while moving bars (sound image) moves by on top of the static ones... this is confusing"). The clicks used to
+ * be drawn where they landed while a level-colored NOW bar swept over them, so a bar that looked like a click
+ * moved across clicks that stood still. Now each click travels left to right, IN then OUT, exactly as the sound
+ * event does, and nothing stands still: the time at path position P (px from IN's left edge, COMP's gap left
+ * out) is now − P × msPerPx, and a click is drawn in the column that holds a beat.
+ */
+function compClickTape(p: SkPathT, x0: number, x1: number, seg0: number, now: number, msPerPx: number, pk: number, periodMs: number, A: number, mid: number): void {
+  'worklet';
+  const cols = Math.max(2, Math.floor(x1 - x0));
+  const cw = (x1 - x0) / cols;
+  const msPerCol = cw * msPerPx;
+  const y = A * compLevelFrac(pk);
+  if (y <= 0) return;
+  for (let c = 0; c < cols; c++) {
+    const t = now - (seg0 + (c + 0.5) * cw) * msPerPx;
+    const u = t - Math.round(t / periodMs) * periodMs; // ms from the nearest beat
+    if (u < -msPerCol / 2 || u >= msPerCol / 2) continue;
+    const x = x0 + (c + 0.5) * cw;
+    p.moveTo(x, mid - y);
+    p.lineTo(x, mid + y);
+  }
+}
 /** One half of the compressor's wave box on the sweep: a column per unit, the
  *  loudest sample in it drawn as a line through the center (how a DAW draws a
  *  short hit at this zoom), only behind the NOW line. Each column keeps the
@@ -2971,9 +2995,14 @@ function CompFlow({
       compBurstTape(p, inX0, inX1, 0, compTripFront(u, pathPx, sPx), sPx, A, mid, topLin, null, 0);
       return p;
     }
+    if (ping) {
+      // THE CLICK TRAVELS (owner 2026-12-04): in at IN's left edge, moving right.
+      compClickTape(p, inX0, inX1, 0, hitNowMs(clock.value, g), grMsPerPx, PING_PEAK, periodMs, A, mid);
+      return p;
+    }
     compSweepHalf(p, inX0, inX1, hitNowMs(clock.value, g), grWinMs, PING_PEAK, sigKind, periodMs, A, mid, topLin, null, 0);
     return p;
-  }, [clock, grid, inX0, inX1, grWinMs, sigKind, periodMs, A, mid, topLin, burst, pathPx, sPx]);
+  }, [clock, grid, inX0, inX1, grWinMs, sigKind, periodMs, A, mid, topLin, burst, pathPx, sPx, ping, grMsPerPx]);
 
   /** OUT: the same, after the compressor (amber), on the same sweep. */
   const outPath = useDerivedValue(() => {
@@ -2984,9 +3013,14 @@ function CompFlow({
       compBurstTape(p, outX0, outX1, inLen, compTripFront(u, pathPx, sPx), sPx, A, mid, topLin, burstProf.value, mkG.value);
       return p;
     }
+    if (ping) {
+      // …and on through OUT, each click as loud as it comes out (its settled peak, MAKEUP included).
+      compClickTape(p, outX0, outX1, inLen, hitNowMs(clock.value, g), grMsPerPx, outPk.value, periodMs, A, mid);
+      return p;
+    }
     compSweepHalf(p, outX0, outX1, hitNowMs(clock.value, g), grWinMs, outPk.value, sigKind, periodMs, A, mid, topLin, null, mkG.value);
     return p;
-  }, [clock, grid, outX0, outX1, grWinMs, outPk, sigKind, periodMs, A, mid, topLin, burst, burstProf, mkG, inLen, pathPx, sPx]);
+  }, [clock, grid, outX0, outX1, grWinMs, outPk, sigKind, periodMs, A, mid, topLin, burst, burstProf, mkG, inLen, pathPx, sPx, ping, grMsPerPx]);
 
   /** The dotted ORIGINAL PEAK line on OUT (owner 2026-12-03: "No Compression label is confusing"; was NO COMPRESSION): how loud the source would come
    *  out untouched (its loudest sample, no makeup). */
@@ -3043,7 +3077,10 @@ function CompFlow({
     const thr = thrG.value;
     // The OLDEST time on the graph is its left edge; the detector is causal,
     // so it walks forward from before it (pre-roll) to NOW, one column a step.
-    const tOld = now - (gx1 - gx0) * grMsPerPx;
+    // THE CLICK TRAVELS (owner 2026-12-04): the sound at OUT's left edge went in inLen px ago, so the graph
+    // under OUT ends at that time, and each column shows the GR on the click that is above it.
+    const nowAtComp = ping ? now - inLen * grMsPerPx : now;
+    const tOld = nowAtComp - (gx1 - gx0) * grMsPerPx;
     let env = 0;
     const depth: number[] = [];
     for (let c = 0; c < cols; c++) depth.push(0);
@@ -3095,6 +3132,18 @@ function CompFlow({
         }
         if (k >= pre) depth[k - pre] = dynGrDb(top, thr, ratV);
       }
+    }
+    if (ping) {
+      // The newest sound is at the left (it has just left COMP); a click's dip drops under the click and its
+      // RELEASE climb trails behind it, to the left, as under the sound event. No NOW bar.
+      p.moveTo(gx0, COMP_GR_Y0);
+      for (let c = 0; c < cols; c++) {
+        const d = depth[cols - 1 - c];
+        p.lineTo(gx0 + (c + 0.5) * cw, COMP_GR_Y0 + (d > COMP_GR_MAX_DB ? COMP_GR_MAX_DB : d) * pxPerDb);
+      }
+      p.lineTo(gx1, COMP_GR_Y0);
+      p.close();
+      return { area: p, bar, dbNow: depth[cols - 1] };
     }
     // A LEFT-TO-RIGHT SWEEP (owner 2026-12-01: the scrolling graph "looks like
     // it is going the wrong direction. it does not make sense going right to
@@ -3181,8 +3230,9 @@ function CompFlow({
   const waveCursor = useDerivedValue(() => {
     const p = Skia.Path.Make();
     // The BURST's close-up is still: no NOW bars (owner 2026-12-02: "get rid
-    // of this blue dot").
-    if (burst) return p;
+    // of this blue dot"). The CLICK travels too (owner 2026-12-04): no bar
+    // sweeping over it. Only the steady sources (SINE, NOISE) keep a NOW bar.
+    if (burst || ping) return p;
     const now = hitNowMs(clock.value, grid.value);
     const fNow = compSweepFrac(now, grWinMs);
     const db = grBoth.value.dbNow;
@@ -3201,28 +3251,12 @@ function CompFlow({
       p.lineTo(x, mid + y);
     }
     return p;
-  }, [clock, grid, grWinMs, grBoth, mkG, inX0, inX1, outX0, outX1, A, mid, topLin, burst, periodMs]);
+  }, [clock, grid, grWinMs, grBoth, mkG, inX0, inX1, outX0, outX1, A, mid, topLin, burst, periodMs, ping]);
   /** The GR graph's grid: 5 dB lines, and a division every COMP_GR_DIV_MS back from NOW. */
-  /** THE FULL GR LINE (owner 2026-12-03: "why does attack time change GR?";
-   *  then "Yes, do that"): the depth THRESH and RATIO call for on the sound's
-   *  peak, (peak − THRESH) × (1 − 1/RATIO). ATTACK does not change it: ATTACK
-   *  is how fast GR gets there (the slope of the drop). On the note the loud
-   *  start is short, so a slow ATTACK does not reach this line before it is
-   *  over (GR PEAK, the deepest the GR gets, then reads less than FULL GR). */
-  const fullGrDb = Math.max(0, (DYN_PEAK_DB - thresholdDb) * (1 - 1 / Math.max(ratio, 1)));
-  /** Where the FULL GR line is; its label sits above it, or under it when the
-   *  line is too near the top of the graph for the words to fit. */
-  const fullGrY = COMP_GR_Y0 + Math.min(fullGrDb, COMP_GR_MAX_DB) * pxPerDb;
-  const fullGrPath = useDerivedValue(() => {
-    const p = Skia.Path.Make();
-    const over = DYN_PEAK_DB - thrG.value;
-    const d = over > 0 ? over * (1 - 1 / Math.max(ratG.value, 1)) : 0;
-    if (d <= 0.05) return p;
-    const y = COMP_GR_Y0 + (d > COMP_GR_MAX_DB ? COMP_GR_MAX_DB : d) * pxPerDb;
-    p.moveTo(gx0, y);
-    p.lineTo(gx1, y);
-    return p;
-  }, [thrG, ratG, gx0, gx1, pxPerDb]);
+  /** NO FULL GR LINE (owner 2026-12-04: RATIO moved "the threshold line" in the GR graph; "this is not usual on
+   *  compressors and should not get an explanation like it matters"; his pick: "Remove the line"). It was a
+   *  dashed line at the depth THRESH and RATIO call for, in THRESH's own color and dashes, so it read as a
+   *  threshold. The graph is now what a compressor's GR display is: the 0 dB line, the dB scale and the dip. */
   const grGrid = useMemo(() => {
     const p = Skia.Path.Make();
     for (let db = 5; db <= COMP_GR_MAX_DB; db += 5) {
@@ -3348,10 +3382,6 @@ function CompFlow({
             {/* The 0 dB line in the source peak's colour, as ORIGINAL PEAK on OUT
                 (owner 2026-12-03). */}
             <SkLine p1={{ x: gx0, y: COMP_GR_Y0 }} p2={{ x: gx1, y: COMP_GR_Y0 }} color={GR_ZERO_COLOR} strokeWidth={1} opacity={0.9} />
-            {/* FULL GR: the depth THRESH and RATIO call for (dashed). */}
-            <Path path={fullGrPath} color={THR_LINE} style="stroke" strokeWidth={1} opacity={0.8}>
-              <DashPathEffect intervals={[4, 3]} />
-            </Path>
             {/* The GR graph in the level colors: each depth in the colour of the
                 level that leaves (owner 2026-12-03, rule 53). */}
             <Path path={grPath} opacity={0.45}>
@@ -3385,9 +3415,6 @@ function CompFlow({
             and in this model: the GR stays at 0 dB until the sound is over
             THRESH. The GR GRAPH card says so the first time the graph is lit. */}
         <Text style={[flowStyles.stripDim, lbl(6, 52, gut - 40, 'left')]}>HARD KNEE</Text>
-        {fullGrDb > 0.05 ? (
-          <Text style={[flowStyles.stripDim, lbl(gx1 - 120, fullGrY < 14 ? fullGrY + 1 : fullGrY - 11, 116, 'right')]}>{`FULL GR −${fullGrDb.toFixed(1)} dB`}</Text>
-        ) : null}
         <Text style={[flowStyles.stripTxt, lbl(gut - 34, COMP_GR_Y0 - 6, 32, 'right')]}>0 dB</Text>
         {/* Written with the minus and dB on every step (owner 2026-12-03: "Make
             sure it is written with the negative: -5dB -10dB -15dB"): the
@@ -3398,7 +3425,7 @@ function CompFlow({
           <Text key={db} style={[flowStyles.stripTxt, lbl(gut - 40, COMP_GR_Y0 + db * pxPerDb - 6, 38, 'right')]}>{`−${db} dB`}</Text>
         ))}
         <Text style={[flowStyles.stripTxt, lbl(gut - 40, grFloorY - 6, 38, 'right')]}>{`−${COMP_GR_MAX_DB} dB`}</Text>
-        {burst ? null : (
+        {burst || ping ? null : (
           <>
             <Text style={[flowStyles.stripDim, lbl(gx0, grFloorY + 1, 40, 'left')]}>0 s</Text>
             <Text style={[flowStyles.stripDim, lbl((gx0 + gx1) / 2 - 60, grFloorY + 1, 120, 'center')]}>BAR = NOW</Text>
