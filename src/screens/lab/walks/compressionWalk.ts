@@ -295,12 +295,15 @@ export const COMPRESSION_WALK: Walk | undefined = {
     // The knee (the HARD KNEE label, owner 2026-12-03: "Yes, add it"). A knee is about LEVEL, not time: the
     // full RATIO applies as soon as the level is over THRESH. A first draft called it a "sharp start", which
     // on a time graph reads as ATTACK (both independent readers caught it). So it comes after RATIO, which
-    // it needs, and it is true at every ATTACK setting.
+    // it needs. It is said as what the compressor AIMS for (2026-12-04): "a sound just over it already gets
+    // the full RATIO" and "just under THRESH is not turned down at all" were promises about every moment,
+    // and the ATTACK and RELEASE steps show both broken (the first moments over THRESH get through at 25 ms;
+    // the fade under THRESH is still turned down 10 dB at RELEASE 500). Both independent readers caught it.
     {
       id: 'knee',
       anchor: ['comp.gr', 'comp.wave'],
       title: 'HARD KNEE',
-      line: 'HARD KNEE means there is no in-between: a sound just under THRESH is not turned down at all, and a sound just over it already gets the full RATIO.',
+      line: 'HARD KNEE means there is no in-between. Just under THRESH, the compressor aims to turn nothing down. Just over THRESH, it aims for the full RATIO.',
       requires: [BURST_ON_GLASS],
     },
     // FULL GR, a line on the graph from the first card, named once both controls that set it have been

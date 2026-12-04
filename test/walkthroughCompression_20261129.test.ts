@@ -352,8 +352,11 @@ describe('3b. one thing at a time (rule 40), as EQ', () => {
     assert.equal(tour('gr').line, 'The GR (GAIN REDUCTION) graph and the GR meter start at 0 dB (decibels): nothing turned down. The deeper they dip, the more the sound is turned down. GR PEAK is the deepest dip.');
     for (const c of walk.tour.slice(3)) assert.equal(c.hide, undefined, `${c.id}: hides nothing`);
     // The knee is about LEVEL, not time: true at every ATTACK setting. Never a "sharp start" (that reads as ATTACK).
-    assert.equal(tour('knee').line, 'HARD KNEE means there is no in-between: a sound just under THRESH is not turned down at all, and a sound just over it already gets the full RATIO.');
+    assert.equal(tour('knee').line, 'HARD KNEE means there is no in-between. Just under THRESH, the compressor aims to turn nothing down. Just over THRESH, it aims for the full RATIO.');
     assert.doesNotMatch(tour('knee').line, /sharp|at once|fast|slow/i);
+    // …and it is the compressor's AIM, never a promise about every moment: ATTACK and RELEASE decide the moments.
+    assert.match(tour('knee').line, /the compressor aims to turn nothing down\. Just over THRESH, it aims for the full RATIO\./);
+    assert.doesNotMatch(tour('knee').line, /already gets|not turned down at all/);
     assert.ok(walk.tour.findIndex((c) => c.id === 'knee') > walk.tour.findIndex((c) => c.id === 'ratio'), 'the knee card needs RATIO');
     // FULL GR: how much, set by THRESH and RATIO; SPEED sets how fast the graph dips TOWARD it (a slow ATTACK may not reach it).
     assert.equal(tour('fullgr').line, 'The dashed FULL GR line shows how much THRESH and RATIO say to turn the loud start down. SPEED, the next control, sets how fast the GR graph dips toward that line and how fast it climbs back to 0 dB.');

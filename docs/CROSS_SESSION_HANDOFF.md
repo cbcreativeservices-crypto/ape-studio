@@ -728,6 +728,11 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-12-03 22:58 · ccode · 2733dfbc
+changed: Compression guide: a hands-on RELEASE step, after the ATTACK step (owner 2026-12-03: "Yes, add it")
+affects other side: nothing (one new guide step, learner text and tests only; JS).
+needs: nothing.
+
 ### 2026-12-03 22:16 · ccode · 848858d2
 changed: Compression guide: the owner's cards restored word for word and locked; each new fact on its own card; rulebook 64 (owner 2026-12-03)
 affects other side: nothing (learner text, one rulebook rule and tests only; JS). Also covers 721908f8 (card 1 back to the owner's wording).

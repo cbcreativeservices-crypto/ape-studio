@@ -85,7 +85,7 @@ const OWNER_CARDS: Record<string, { line: string; owner: string }> = {
 const NEW_CARDS: Record<string, string> = {
   event: 'Each sound event is one note. On IN, before the compressor, it has three parts: a short loud start at the front, then a quieter held part, shown smaller, then a fade at the end.',
   peak: 'The dotted ORIGINAL PEAK line shows how high the loud start reached on IN. On OUT it is lower in volume, shown smaller. The gap between them is how much its loudest moment was turned down.',
-  knee: 'HARD KNEE means there is no in-between: a sound just under THRESH is not turned down at all, and a sound just over it already gets the full RATIO.',
+  knee: 'HARD KNEE means there is no in-between. Just under THRESH, the compressor aims to turn nothing down. Just over THRESH, it aims for the full RATIO.',
   fullgr: 'The dashed FULL GR line shows how much THRESH and RATIO say to turn the loud start down. SPEED, the next control, sets how fast the GR graph dips toward that line and how fast it climbs back to 0 dB.',
 };
 
