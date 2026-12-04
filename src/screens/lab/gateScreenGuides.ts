@@ -56,7 +56,7 @@ export const GATE_SCREEN_GUIDES: Record<GateScreenId, ScreenGuide> = {
       start: 'Drag THRESH up to −20 dB and back down to −50 dB, and watch how much of each sound event gets through on OUT. Then tap ▶ to hear SOUND EVENT 1 kHz go through the gate.',
     },
     seeing: [
-      'Each sound event goes IN, through GATE, and OUT. A note opens the gate and gets through; the quiet part after it comes out smaller. The dashed line is THRESH.',
+      'Sound goes IN, through GATE, and OUT. A note opens the gate and gets through; the quiet part after it is quieter, shown smaller. The dashed line is THRESH.',
       'The GR graph (0 to −70 dB) shows how much the gate turns the sound down: 0 dB is open. Between sound events it rests at the RANGE amount: closed.',
       'GR is gain reduction (MODEL if stopped). The SOUND EVENT is a model: a note, then a quiet part like hum.',
     ],
