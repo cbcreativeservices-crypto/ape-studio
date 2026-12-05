@@ -257,21 +257,25 @@ export const LIMITER_WALK: Walk | undefined = {
     ),
   ],
   steps: stepsWith('limiter', [
-    // 1 · "Tap SOURCE and pick SOUND EVENT 1 kHz from its row of settings.
-    // Then tap the play button at the top to play it." The two opening values
+    // 1 · "Tap the play button at the top to play the sound event." (As Gate,
+    // 2026-12-05: it began "Tap SOURCE and pick SOUND EVENT 1 kHz", which
+    // changed nothing on a fresh lab, where it is already picked. A SOURCE left
+    // elsewhere is asked for first by NEEDS.event.) The two opening values
     // (the tour may have moved them) are keeps: asked for only while one is
     // off, and part of the done rule. The NOTICE reads the drawing and GR PEAK
     // (the MODEL), so after NEXT on the web it still shows.
     {
       id: 'limiter.play',
-      doneLine: 'You picked SOUND EVENT 1 kHz and pressed play.',
+      doneLine: 'You played the sound event.',
+      // The SOURCE is not in the done rule: there it would never be asked for
+      // first (requires.ts), and NEEDS.event is part of the step's rule anyway.
       done: {
-        all: [{ state: 'source', eq: 'burst' }, KEEP.ceil25.rule, KEEP.rls30.rule, { state: 'playing' }],
+        all: [KEEP.ceil25.rule, KEEP.rls30.rule, { state: 'playing' }],
       },
       keep: [KEEP.ceil25, KEEP.rls30],
       requires: [NEEDS.event],
-      tapTargets: ['lane:ceiling', 'key:rls', 'chip:rls', 'key:src', 'chip:src', 'play'],
-      anchor: ['key:src', 'play', 'limit.in'],
+      tapTargets: ['lane:ceiling', 'key:rls', 'chip:rls', 'play'],
+      anchor: ['play', 'limit.in'],
       // The NOTICE compares OUT with IN, so the whole wave box is lit (rule 65).
       noticeAnchor: ['limit.wave', 'limit.gr'],
     },

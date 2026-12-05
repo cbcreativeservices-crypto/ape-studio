@@ -184,7 +184,8 @@ describe('1. content', () => {
     const asked = (id: string) => E.ruleParams(step(id).done as Rule);
     for (const id of ['limiter.lower', 'limiter.raise', 'limiter.release', 'limiter.clicks']) assert.ok(asked(id).includes('ceiling'), id);
     for (const id of ['limiter.release', 'limiter.clicks', 'limiter.lookahead']) assert.ok(asked(id).includes('rls'), id);
-    assert.ok(asked('limiter.play').includes('source') && asked('limiter.clicks').includes('source'));
+    // Step 1's SOURCE is asked for first by its requires (NEEDS.event), not in its done rule (2026-12-05, as Gate).
+    assert.ok(step('limiter.play').requires!.some((r) => JSON.stringify(r.rule) === JSON.stringify({ state: 'source', eq: 'burst' })) && asked('limiter.clicks').includes('source'));
   });
   it('every anchor names a real key, readout or spot on this page', () => {
     for (const s of walk.steps) for (const a of [...asList(s.anchor), ...asList(s.noticeAnchor)]) assert.ok(valid.has(a), `${s.id}: ${a}`);
@@ -431,7 +432,8 @@ describe('4. tap targets: named, registered, in word order', () => {
   });
   it('the tour cards pulse their own key; the steps pulse key → chip → next key, the kept values first', () => {
     for (const c of walk.tour.filter((x) => ['ceiling', 'rls', 'src', 'play'].includes(x.id))) assert.deepEqual(c.tapTargets, (c.introduces ?? []).slice(0, 1), c.id);
-    assert.deepEqual(step('limiter.play').tapTargets, ['lane:ceiling', 'key:rls', 'chip:rls', 'key:src', 'chip:src', 'play']);
+    // The SOURCE comes from the step's requires (NEEDS.event), asked for first; the host adds its taps (2026-12-05).
+    assert.deepEqual(step('limiter.play').tapTargets, ['lane:ceiling', 'key:rls', 'chip:rls', 'play']);
     assert.deepEqual(step('limiter.lower').tapTargets, ['key:rls', 'chip:rls', 'lane:ceiling']);
     assert.deepEqual(step('limiter.raise').tapTargets, ['lane:ceiling']);
     assert.deepEqual(step('limiter.release').tapTargets, ['lane:ceiling', 'key:rls', 'chip:rls']);
@@ -440,8 +442,12 @@ describe('4. tap targets: named, registered, in word order', () => {
     assert.deepEqual(step('limiter.lookahead').tapTargets, ['key:ceiling', 'lane:ceiling', 'key:rls', 'chip:rls']);
   });
   const now = (id: string, st: State, tray: string | null = null, blocked?: Record<string, string>) => {
+    // As the host: the card's own asks (the step's requires, unmet) come first, with their rules kept.
     const s = step(id);
-    return TT.pulseTargets(s.tapTargets!, { walk, rule: s.done, keep: (s.keep ?? []).map((k) => k.rule), state: { ...START, ...st }, used: new Set<string>(), tray, blocked }, () => true);
+    const state = { ...START, ...st };
+    const ask = RQ.stepDoNow(s, state);
+    const list = [...new Set([...ask.tap, ...s.tapTargets!])];
+    return TT.pulseTargets(list, { walk, rule: s.done, keep: [...(s.keep ?? []).map((k) => k.rule), ...ask.rules], state, used: new Set<string>(), tray, blocked }, () => true);
   };
   it('the pulse walks the DO one target at a time; a blocked play button (the web) never pulses', () => {
     // Step 1 from the start settings: the SOUND EVENT is already picked, so play alone pulses.
@@ -567,9 +573,10 @@ describe('5. the text is always true for what is on screen', () => {
   });
   it('the "First, …" lines: the source, then each kept value, in dock order; with all met, the DO alone; later steps say "Next, …" (owner 2026-12-04)', () => {
     assert.deepEqual(RQ.stepDoNow(step('limiter.play'), START).lead, []);
-    // Step 1's DO picks the source itself, so the source never leads it; a moved value does.
+    // Step 1 only plays (2026-12-05, as Gate): a wrong source leads, then the moved values.
     const one = RQ.stepDoNow(step('limiter.play'), { ...START, source: 'pink', ceiling: -40, rls: 500 });
-    assert.deepEqual(one.lead, ['First, drag the CEILING slider to −25 dB.', 'Then tap RLS and pick 30 ms.']);
+    assert.deepEqual(one.lead, ['First, to see the loud start and the held part, tap SOURCE and pick SOUND EVENT 1 kHz (kilohertz).', 'Then drag the CEILING slider to −25 dB.', 'Then tap RLS and pick 30 ms.']);
+    assert.deepEqual(RQ.stepDoNow(step('limiter.play'), { ...START, source: 'click' }).tap, ['key:src', 'chip:src']);
     // On a later step the wrong source leads, then the kept values.
     const two = RQ.stepDoNow(step('limiter.lower'), { ...START, source: 'pink', rls: 500 });
     assert.deepEqual(two.lead, ['First, to see the loud start and the held part, tap SOURCE and pick SOUND EVENT 1 kHz (kilohertz).', 'Then tap RLS and pick 30 ms.']);
@@ -845,7 +852,7 @@ describe('8. the opening card, abbreviations, done lines', () => {
       assert.match(s.doneLine!, /^You /, s.id);
     }
     assert.deepEqual(walk.steps.map((s) => s.doneLine), [
-      'You picked SOUND EVENT 1 kHz and pressed play.',
+      'You played the sound event.',
       'You lowered CEILING to −45 dB.',
       'You raised CEILING to −15 dB.',
       'You picked RLS 500 ms, then 30 ms.',
@@ -859,7 +866,7 @@ describe('9. the lab’s CURRENT words, pinned: a content.ts change re-checks th
   const src = LAB_LESSONS.limiter.steps ?? [];
   it('the six DOs as content.ts has them', () => {
     assert.deepEqual(src.map((s: { do: string }) => s.do), [
-      'Tap SOURCE and pick SOUND EVENT 1 kHz from its row of settings. Then tap the play button at the top to play it.',
+      'Tap the play button at the top to play the sound event.',
       'Drag the CEILING slider all the way down, to −45 dB.',
       'Drag the CEILING slider all the way up, to −15 dB.',
       'Drag the CEILING slider to −30 dB. Tap RLS and pick 500 ms. Watch one sound event go through. Then pick 30 ms.',
