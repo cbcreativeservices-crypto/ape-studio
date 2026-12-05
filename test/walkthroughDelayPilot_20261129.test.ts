@@ -1006,14 +1006,59 @@ describe('15. the guide never says what the screen does not show (owner 2026-11-
   it('the Delay NOTICEs, checked word by word', () => {
     const need = (id: string) => (step(id).requires ?? []).map((r) => JSON.stringify(r.rule)).sort();
     const CLICK = JSON.stringify({ state: 'source', eq: 'click' });
-    assert.deepEqual(need('delay.play'), [CLICK]);
-    assert.deepEqual(need('delay.slapback'), [JSON.stringify({ param: 'pingpong', eq: 0 }), CLICK].sort(), 'one blue echo close behind each gray click: one lane');
-    assert.deepEqual(need('delay.quarter'), [JSON.stringify({ param: 'tempo', eq: 120 }), CLICK].sort(), 'lands on the next click: 120 BPM');
+    const MIX50 = JSON.stringify({ param: 'mix', eq: 0.5 });
+    // (checklist walk 2026-12-05: the gray click on the OUT side needs MIX below 100% WET and no echo landing on it)
+    assert.deepEqual(need('delay.play'), [CLICK, MIX50, JSON.stringify({ param: 'fdbk', lt: 0.75 }), JSON.stringify({ param: 'time', max: 400 })].sort(), 'the gray click leaves at OUT');
+    assert.deepEqual(need('delay.slapback'), [JSON.stringify({ param: 'pingpong', eq: 0 }), CLICK, MIX50].sort(), 'one blue echo close behind each gray click: one lane, and a click to stand behind');
+    assert.deepEqual(need('delay.quarter'), [JSON.stringify({ param: 'tempo', eq: 120 }), CLICK, MIX50].sort(), 'lands on the next click and covers it: 120 BPM, MIX 50%');
     assert.deepEqual(need('delay.feedback'), [JSON.stringify({ param: 'tempo', eq: 120 }), CLICK].sort());
     assert.deepEqual(need('delay.pingpong'), [JSON.stringify({ param: 'pingpong', eq: 1 }), CLICK].sort());
     assert.deepEqual(need('delay.damping'), [], 'duller repeats, easiest on PINK NOISE: any source');
     assert.equal(walk.paramControls?.tempo, 'src', 'the click tempo lives on the SOURCE key');
     assert.match(code('src/screens/lab/FxLabScreen.tsx'), /source: sources\[sourceIdx\]\.walkKey \?\? sourceKeyForGen\(sources\[sourceIdx\]\.gen\), tempo: labClickBpm \?\? 0 \};/);
+  });
+
+  // Checklist walk on screen, 2026-12-05 (the owner's rule of this section, on settings the Tour invites
+  // and on a second run of the guide, which starts over MIX 100% WET, FDBK 75% and PING-PONG ON).
+  const OPEN = { playing: false, source: 'click', tempo: 120, time: 250, fdbk: 0, mix: 0.5, pingpong: 0, repeatdamping: 6000 };
+  it('MIX left at 100% WET: steps 1 to 3 ask for 50% first, and a finished card asks for it back; at the opening settings nothing is asked', () => {
+    for (const id of ['delay.play', 'delay.slapback', 'delay.quarter']) {
+      assert.deepEqual(RQ.stepDoNow(step(id), OPEN).lead, [], `${id}: the opening settings`);
+      const wet = RQ.stepDoNow(step(id), { ...OPEN, mix: 1 });
+      assert.deepEqual(wet.lead, ['First, tap MIX and pick 50%.'], id);
+      assert.deepEqual(wet.tap, ['key:mix', 'chip:mix'], `${id}: MIX lights and pulses`);
+    }
+    const done2 = { kind: 'do' as const, at: 20, step: step('delay.quarter'), n: 3, notice: { step: step('delay.slapback'), n: 2, done: true } };
+    assert.deepEqual(RQ.viewRestore(done2, { ...OPEN, time: 80, mix: 1 })!.lines, ['Tap MIX and pick 50%.']);
+  });
+  it('step 1 with an echo landing on the click (FDBK 75%, or TIME 500 ms): the card asks first, so the gray click is there to see at OUT', () => {
+    const s1 = step('delay.play');
+    assert.deepEqual(RQ.stepDoNow(s1, { ...OPEN, fdbk: 0.75 }).lead, ['First, tap FDBK (FEEDBACK) and pick 0%, 25% or 50%.']);
+    assert.deepEqual(RQ.stepDoNow(s1, { ...OPEN, time: 500 }).lead, ['First, tap TIME and drag the slider down to 250 ms (milliseconds).']);
+    assert.deepEqual(RQ.stepDoNow(s1, { ...OPEN, time: 500 }).tap, ['key:time', 'lane:time']);
+    // The end of a first run: MIX first, then FDBK. PING-PONG is step 2's to ask.
+    assert.deepEqual(RQ.stepDoNow(s1, { ...OPEN, mix: 1, fdbk: 0.75, pingpong: 1 }).lead, ['First, tap MIX and pick 50%.', 'Then tap FDBK (FEEDBACK) and pick 0%, 25% or 50%.']);
+    // None of the three is named in the step's own finish rule, so the engine does ask for them first.
+    assert.deepEqual(s1.done, { all: [{ state: 'source', eq: 'click' }, { state: 'playing' }] });
+  });
+  it('a second run starts over MIX 100% WET, FDBK 75% and PING-PONG ON: the Tour cards carry no extra lines for it (three of them made THE DISPLAY card cover the display), the steps ask', () => {
+    const END = { ...OPEN, mix: 1, fdbk: 0.75, pingpong: 1, repeatdamping: 2000 };
+    for (const c of walk.tour) assert.equal(RQ.viewRestore({ kind: 'tour', at: 1, card: c, first: false }, END), null, c.id);
+    for (const c of walk.tour) assert.ok((c.requires ?? []).length <= 1, `${c.id}: one line at most under a Tour card`);
+    assert.deepEqual(RQ.stepDoNow(step('delay.play'), END).lead.length, 2);
+    assert.deepEqual(RQ.stepDoNow(step('delay.slapback'), END).lead, ['First, tap COLOR and pick OFF under PING-PONG.', 'Then tap MIX and pick 50%.']);
+  });
+  it('the three lines that said what the screen does not show (old words gone, new words there)', () => {
+    // FDBK card: at TIME 250 ms the later echoes land on lines already drawn, so no new line appears on OUT.
+    const fdbk = walk.tour.find((c) => c.id === 'fdbk')!.line;
+    assert.match(fdbk, /More FDBK means more echoes after each click\. Watch the OUT side\.$/);
+    assert.doesNotMatch(fdbk, /more echoes after each click on the OUT side/);
+    // Step 3: no gray click is in view on OUT once each echo lands on one.
+    assert.match(step('delay.quarter').notice, /each echo now lines up with the next click\. At 120 BPM \(beats per minute\), that is one beat \(a quarter note\)\. Each blue echo now covers a gray click\.$/);
+    // Step 4: DESIGNED RESPONSE draws the click's own line too (4 lines, then 7): the count is of echo lines.
+    assert.match(step('delay.feedback').notice, /DESIGNED RESPONSE in LAB NOTES shows 3 echo lines, then 6\.$/);
+    for (const st of walk.steps) assert.ok(st.notice.length <= T.WALK_BUDGET.notice, st.id);
+    for (const c of walk.tour) assert.ok(c.line.length <= T.WALK_BUDGET.tourLine, c.id);
   });
 
   // ✓ STEP 2 DONE, rolled into step 3 (the owner's screenshot).
@@ -1085,6 +1130,16 @@ describe('16. done, then the next task (owner 2026-11-29: "each task/assignment 
     assert.equal(SG.SEGUE_TEXT.allDone, '✓ ALL TASKS DONE');
     assert.equal(SG.SEGUE_TEXT.nextTaskButton, 'NEXT TASK ›');
     assert.equal(SG.doneAnnouncement(walk.steps[1]), `Done. ${walk.steps[1].doneLine}`);
+  });
+  it('a needs-sound step that is the LAST step: its button reads FINISH ›, since no task follows (checklist walk 2026-12-05, Delay step 6)', () => {
+    const last = walk.steps[walk.steps.length - 1];
+    assert.equal(last.id, 'delay.damping');
+    assert.equal(last.needsSound, true);
+    assert.deepEqual(SG.listenButton(walk.steps.length, walk.steps.length), { text: 'FINISH ›', label: 'Finish' });
+    assert.deepEqual(SG.listenButton(1, walk.steps.length), { text: 'NEXT TASK ›', label: 'Next task' });
+    const host = code('src/features/lab/walkthrough/WalkthroughHost.tsx');
+    assert.match(host, /listen=\{view\.kind === 'listen' \? listenButton\(view\.n, walk\.steps\.length\) : null\}/);
+    assert.match(host, /\{primaryLabel \?\? \(view\.kind === 'listen' \? \(listen\?\.text \?\? SEGUE_TEXT\.nextTaskButton\) : WALK_TEXT\.next\)\}<\/Text>/);
   });
   it('RATCHET (pure timing): the next task lights after the NOTICE has had its moment, or at once on a touch of its control', () => {
     // 3 s since owner 2026-11-29 ("NEXT TASK appears too soon"; section 21).

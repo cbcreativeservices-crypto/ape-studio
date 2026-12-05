@@ -44,9 +44,19 @@ export const DONE_LINE_MAX = 60;
 export const SEGUE_TEXT = {
   nextTask: 'NEXT TASK',
   nextTaskButton: 'NEXT TASK ›',
+  finishButton: 'FINISH ›',
   allDone: '✓ ALL TASKS DONE',
   freePlay: '✓ GUIDE COMPLETE',
 } as const;
+
+/**
+ * The button of a needs-sound step (the card waits on it, since no change on the
+ * screen can end the step). "NEXT TASK ›" while a task follows; "FINISH ›" on the
+ * walk's last step, where none does (Delay step 6, checklist walk 2026-12-05).
+ */
+export function listenButton(n: number, total: number): { text: string; label: string } {
+  return n >= total ? { text: SEGUE_TEXT.finishButton, label: 'Finish' } : { text: SEGUE_TEXT.nextTaskButton, label: 'Next task' };
+}
 
 /** "NEXT TASK · STEP 3" — the step's number, never "N of total". */
 export function nextTaskLabel(n: number): string {

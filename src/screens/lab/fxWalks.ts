@@ -111,7 +111,7 @@ export const DELAY_WALK: Walk = {
       tapTargets: ['lane:time'],
       requires: [CLICK_ON_GLASS],
     },
-    controlCard('fdbk', 'key:fdbk', 'FDBK (FEEDBACK)', 'Tap FDBK. A row of settings opens. Pick 0%, 25%, 50% or 75%. FDBK sends each echo back into the delay to make the next one. More FDBK means more echoes after each click on the OUT side.', ['bezel:fdbk', 'glass:out'], ['key:fdbk'], [CLICK_ON_GLASS]),
+    controlCard('fdbk', 'key:fdbk', 'FDBK (FEEDBACK)', 'Tap FDBK. A row of settings opens. Pick 0%, 25%, 50% or 75%. FDBK sends each echo back into the delay to make the next one. More FDBK means more echoes after each click. Watch the OUT side.', ['bezel:fdbk', 'glass:out'], ['key:fdbk'], [CLICK_ON_GLASS]),
     controlCard('mix', 'key:mix', 'MIX', 'Tap MIX. A row of settings opens. Pick 25%, 50% or 100% WET. MIX sets how loud the echoes are compared with the click. Watch the OUT side.', ['bezel:mix', 'glass:out'], ['key:mix'], [CLICK_ON_GLASS]),
     controlCard('color', 'key:color', 'COLOR', 'Tap COLOR. Two rows of settings open. Pick PING-PONG OFF or ON (L↔︎R). Pick REPEAT DAMPING DARK 2k, TAPE 6k or OFF 20k (k = 1,000 hertz). ON splits OUT into L and R lanes. DARK makes echoes duller.', ['glass:out'], ['key:color'], [CLICK_ON_GLASS]),
     controlCard('src', 'key:src', 'SOURCE', 'Tap SOURCE. A row of settings opens. Pick CLICK 120, PINK NOISE or SINE 220 Hz (hertz). Watch the sound come in at IN.', ['glass:in'], ['key:src'], []),

@@ -57,7 +57,7 @@ import { controlName, paramControl, touchSpots, watchSpots, TOUCH_HOLD_MS } from
 import { cardTapTargets, laneHintFor, ownTray, pulseTargets, usedName, type TapContext } from './tapTargets';
 import { focusKeys, list, resolveAnchor, viewAnchors, type Resolved } from './spots';
 import { cardAsks, noticeRequires, noticeStepOf, stepBlockedReason, stepUnblockedHolds, unmetRequires } from './requires';
-import { createDoneGate, DONE_FLASH_MS, doneAnnouncement, NEXT_TASK_LIGHT_MS, nextTaskLabel, nextTaskLit, SEGUE_TEXT, type DoneGate } from './segue';
+import { createDoneGate, DONE_FLASH_MS, doneAnnouncement, listenButton, NEXT_TASK_LIGHT_MS, nextTaskLabel, nextTaskLit, SEGUE_TEXT, type DoneGate } from './segue';
 import * as Haptics from 'expo-haptics';
 import { hapticsEnabled } from '../../settings/store';
 import { ATTENTION_PULSE_MS, usePulseStyle } from '../attentionPulse';
@@ -1090,6 +1090,7 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
       endNext={walk.endNext}
       hints={hints}
       primaryLabel={view.kind === 'intro' && walk.walkIntro ? WALK_TEXT.startOnExplore : undefined}
+      listen={view.kind === 'listen' ? listenButton(view.n, walk.steps.length) : null}
       restore={restore}
       doNow={doNow}
       nextHidden={nextHeld}
@@ -1420,6 +1421,7 @@ function WalkCard({
   maxHeight,
   onHeight,
   primaryLabel,
+  listen = null,
   walkIntro,
   compact = false,
   restore = null,
@@ -1455,6 +1457,8 @@ function WalkCard({
   restore?: { where: 'notice' | 'tour'; lines: string[] } | null;
   /** The intro card's primary button words (the LEARN opener: START ON EXPLORE ›). */
   primaryLabel?: string;
+  /** A needs-sound step's button: NEXT TASK ›, or FINISH › on the last step (segue.ts listenButton). */
+  listen?: { text: string; label: string } | null;
   /** The one-line DO card (layout.ts CARD_COMPACT_H): STEP n, its DO, ✕. */
   compact?: boolean;
   cardRef: RefObject<View | null>;
@@ -1861,9 +1865,9 @@ function WalkCard({
               style={[styles.navBtn, styles.primary, nextLocked ? { opacity: 0.35 } : null]}
               accessibilityRole="button"
               accessibilityState={{ disabled: nextLocked }}
-              accessibilityLabel={primaryLabel ?? (view.kind === 'listen' ? 'Next task' : 'Next')}
+              accessibilityLabel={primaryLabel ?? (view.kind === 'listen' ? (listen?.label ?? 'Next task') : 'Next')}
             >
-              <Text style={[styles.navText, styles.primaryText]}>{primaryLabel ?? (view.kind === 'listen' ? SEGUE_TEXT.nextTaskButton : WALK_TEXT.next)}</Text>
+              <Text style={[styles.navText, styles.primaryText]}>{primaryLabel ?? (view.kind === 'listen' ? (listen?.text ?? SEGUE_TEXT.nextTaskButton) : WALK_TEXT.next)}</Text>
             </Pressable>
           )}
         </View>
