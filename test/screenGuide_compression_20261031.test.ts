@@ -711,7 +711,12 @@ describe('8. one burst a second, held still: the pace, the close-up, RELEASE 30'
   it('the screen paces the burst: re-armed every paceMs, OFF once played, and no stale timer outlives a stop or a source pick', () => {
     assert.match(SCREEN, /export const PACE_OFF_MS = 70;/);
     assert.match(SCREEN, /const sound = \(\) => \{\s*ApeDsp\.genSet\(paceEnv \? \{ mode: paceMode, levelDb: GEN_LEVEL_DB \+ paceEnv\.startDb \} : \{ mode: paceMode \}\);\s*shapeNote\(\);\s*silenceSoon\(\);\s*\};/);
-    assert.match(SCREEN, /const id = setInterval\(\(\) => \{\s*if \(paceRef\.current !== token\) return;\s*if \(paceDry\) \{\s*ApeDsp\.fxSet\(config\.fxId, paceDry\.paramId, paceDry\.value\);\s*dryRef\.current = true;\s*\}\s*sound\(\);\s*soundAgain\(\);\s*\}, paceMs\);/);
+    // ONE CLOCK (owner 2026-12-05: "slowly the sound and the display shift sync"): every note from the anchor t0, never a repeating timer
+    assert.match(SCREEN, /const t0 = performance\.now\(\);\s*setPaceAnchor\(anchorAtStart\(paceMs, t0\)\);/);
+    assert.match(SCREEN, /const at = t0 \+ k \* paceMs;\s*id = setTimeout\(\(\) => \{\s*if \(paceRef\.current !== token\) return;\s*if \(paceDry\) \{\s*ApeDsp\.fxSet\(config\.fxId, paceDry\.paramId, paceDry\.value\);\s*dryRef\.current = true;\s*\}\s*sound\(\);\s*soundAgain\(at\);\s*nextCycle\(\);\s*\}, Math\.max\(0, at - performance\.now\(\)\)\);/);
+    assert.match(SCREEN, /\}, Math\.max\(0, cycleAt \+ paceDry\.againAtMs - performance\.now\(\)\)\);/, 'the compressed note from the same clock');
+    const paceEffect = SCREEN.slice(SCREEN.indexOf('const t0 = performance.now();'), SCREEN.indexOf('paceEnv, paceDry, config.fxId]);'));
+    assert.doesNotMatch(paceEffect, /setInterval/, 'no repeating timer: it drifts');
     assert.match(SCREEN, /if \(paceRef\.current === token\) ApeDsp\.genSet\(\{ mode: GEN_MODES\.off \}\);/);
     assert.match(SCREEN, /genRef\.current\+\+;\s*wantRef\.current = false;\s*paceRef\.current\+\+;/, 'stop');
     assert.match(SCREEN, /if \(i === sourceIdx\) return;\s*paceRef\.current\+\+;/, 'source pick');
@@ -744,7 +749,7 @@ describe('8. one burst a second, held still: the pace, the close-up, RELEASE 30'
     assert.match(ANIM, /compBurstTape\(p, outX0, outX1, inLen, compOutFront\(u, inLen, sPx\), sPx, A, mid, topLin, burstProf\.value, mkG\.value\);/);
     assert.match(ANIM, /const b0 = \(front - \(inLen \+ \(c \+ 1\) \* cw\)\) \/ sPx;/, 'the GR graph on the same path as OUT');
     assert.match(ANIM, /useHitGrid\(clock, periodMs, signal\?\.kind === 'hits' \|\| burst \? clickAnchor : undefined\)/, 'in time with the sound');
-    assert.match(SCREEN, /setPaceAnchor\(anchorAtStart\(paceMs, performance\.now\(\)\)\);/);
+    assert.match(SCREEN, /setPaceAnchor\(anchorAtStart\(paceMs, t0\)\);/);
     assert.match(SCREEN, /clickAnchor=\{paceMs \? \(running \? paceAnchor : undefined\) :/);
     const lead = 1500;
     const inFront = new Function(`const COMP_DRY_LEAD_MS = ${lead}, BURST_ON_MS = 800;\n${lift('compInFront')}\nreturn compInFront;`)() as (u: number, L: number) => number;

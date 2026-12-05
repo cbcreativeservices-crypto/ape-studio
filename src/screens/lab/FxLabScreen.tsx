@@ -883,7 +883,11 @@ export function FxLabScreen({ config }: { config: FxLabConfig }) {
   useEffect(() => {
     if (!running || !paceMs || paceMode == null) return;
     const token = ++paceRef.current;
-    setPaceAnchor(anchorAtStart(paceMs, performance.now()));
+    // ONE CLOCK (owner 2026-12-05: "slowly the sound and the display shift sync"): the drawing runs from this
+    // anchor, and every note is now timed from it too (t0 + k × paceMs). A repeating timer fired a little late
+    // each time and the lateness added up; scheduled from the anchor, a late note never makes the next one late.
+    const t0 = performance.now();
+    setPaceAnchor(anchorAtStart(paceMs, t0));
     let off: ReturnType<typeof setTimeout> | undefined;
     // The note's level writes (paceEnv), all timed from the note's start: by
     // the next note every one has fired, so the list is simply replaced.
@@ -910,32 +914,40 @@ export function FxLabScreen({ config }: { config: FxLabConfig }) {
     // DRY, THEN THROUGH THE EFFECT (paceDry): the same note again at
     // `againAtMs`, at the student's own setting.
     let again: ReturnType<typeof setTimeout> | undefined;
-    const soundAgain = () => {
+    const soundAgain = (cycleAt: number) => {
       if (!paceDry) return;
       again = setTimeout(() => {
         if (paceRef.current !== token) return;
         ApeDsp.fxSet(config.fxId, paceDry.paramId, latestRef.current.values[paceDry.paramId]);
         dryRef.current = false;
         sound();
-      }, paceDry.againAtMs);
+      }, Math.max(0, cycleAt + paceDry.againAtMs - performance.now()));
     };
     // ▶ or the source pick has just started the first note at its start level
     // (the source's own gen.levelDb), dry if paceDry: shape it from here.
     shapeNote();
     silenceSoon();
-    soundAgain();
-    const id = setInterval(() => {
-      if (paceRef.current !== token) return;
-      if (paceDry) {
-        ApeDsp.fxSet(config.fxId, paceDry.paramId, paceDry.value);
-        dryRef.current = true;
-      }
-      sound();
-      soundAgain();
-    }, paceMs);
+    soundAgain(t0);
+    let k = 0;
+    let id: ReturnType<typeof setTimeout> | undefined;
+    const nextCycle = () => {
+      k += 1;
+      const at = t0 + k * paceMs;
+      id = setTimeout(() => {
+        if (paceRef.current !== token) return;
+        if (paceDry) {
+          ApeDsp.fxSet(config.fxId, paceDry.paramId, paceDry.value);
+          dryRef.current = true;
+        }
+        sound();
+        soundAgain(at);
+        nextCycle();
+      }, Math.max(0, at - performance.now()));
+    };
+    nextCycle();
     return () => {
       paceRef.current++;
-      clearInterval(id);
+      if (id) clearTimeout(id);
       if (off) clearTimeout(off);
       if (again) clearTimeout(again);
       // A dry note cut short gives the effect back the student's setting.
