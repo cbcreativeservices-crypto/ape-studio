@@ -72,6 +72,8 @@ import {
   noteAudioActivity,
   setIdleBypass,
   setOutputSoundingProbe,
+  outputLostAction,
+  ROUTE_SETTLE_MS,
 } from './audioOutputStore';
 import { panicMuteAudio, stopAllSound } from './panicMute';
 import { flushPendingRelease } from '../tools/engine/micSession';
@@ -237,7 +239,37 @@ export function AudioOutputGate({ children }: { children: React.ReactNode }) {
   // screen's transport to STOPPED (useStopWhenSilenced) instead of RUN over
   // silence, and a restart asks for output again — never straight to the
   // loudspeaker. Builds without the event never fire it.
-  useEffect(() => onOutputLost(() => panicMuteAudio()), []);
+  // HEADPHONES PUT ON (owner 2026-12-05, Bluetooth on the Pixel): a stream
+  // lost because the sound MOVED to a private output only stops the sound;
+  // output stays on and the next ▶ plays on the headphones, with no new ask
+  // (audioOutputStore.ts, outputLostAction). The route is read once it has settled.
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout> | null = null;
+    const off = onOutputLost((e) => {
+      const reason = e?.reason;
+      if (outputLostAction(reason, 'Headphones') === 'mute') {
+        // Headphones gone (or an unknown loss): mute at once, as before.
+        panicMuteAudio();
+        return;
+      }
+      stopAllSound();
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(() => {
+        timer = null;
+        let route: string | undefined;
+        try {
+          route = ApeDsp.getInfo()?.outputRoute;
+        } catch {
+          route = undefined;
+        }
+        if (outputLostAction(reason, route) === 'mute') panicMuteAudio();
+      }, ROUTE_SETTLE_MS);
+    });
+    return () => {
+      off();
+      if (timer) clearTimeout(timer);
+    };
+  }, []);
 
   // A native voice that is SOUNDING is the learner using audio: the idle
   // auto-mute re-arms instead of firing while one runs (owner 2026-09-30,

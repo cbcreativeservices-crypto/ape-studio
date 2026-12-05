@@ -36,6 +36,11 @@ test('Android: removal of a private output stops voices then emits', () => {
 });
 
 test('JS: the gate mutes on onOutputLost', () => {
-  assert.match(readFileSync('src/features/audio/AudioOutputGate.tsx', 'utf8'), /useEffect\(\(\) => onOutputLost\(\(\) => panicMuteAudio\(\)\), \[\]\);/);
-  assert.match(readFileSync('modules/ape-dsp/index.ts', 'utf8'), /export function onOutputLost\(cb: \(\) => void\): \(\) => void/);
+  // 2026-12-05: a sound that only MOVED to headphones stops without muting
+  // (audioOutputStore.ts, outputLostAction); every other loss still mutes.
+  const gate = readFileSync('src/features/audio/AudioOutputGate.tsx', 'utf8');
+  assert.match(gate, /onOutputLost\(\(e\) => \{/);
+  assert.match(gate, /Headphones gone[^\n]*\n\s*panicMuteAudio\(\);\s*return;/);
+  assert.match(gate, /if \(outputLostAction\(reason, route\) === 'mute'\) panicMuteAudio\(\);/);
+  assert.match(readFileSync('modules/ape-dsp/index.ts', 'utf8'), /export function onOutputLost\(cb: \(e\?: \{ reason\?: string \}\) => void\): \(\) => void/);
 });

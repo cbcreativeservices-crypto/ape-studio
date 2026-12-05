@@ -308,3 +308,51 @@ export function setBeforeSoundStart(gate: (() => Promise<boolean>) | null): void
 export function askBeforeSoundStart(): Promise<boolean> {
   return beforeStart ? beforeStart() : Promise.resolve(true);
 }
+
+/**
+ * WHAT A LOST SOUND OUTPUT MEANS (kept here, a module already in the start
+ * graph, so the fix adds nothing to app start) (owner 2026-12-05, on the Pixel: "the signal
+ * mutes after compression rather than being compressed and turned down", then
+ * "i cannot hear or confirm with connected bluetooth headphones").
+ *
+ * The native engine reports `onOutputLost` with a reason. Two different events
+ * arrive that way:
+ *   • a PRIVATE output went away (headphones unplugged, Bluetooth dropped):
+ *     the next sound would come from the loudspeaker, so the app MUTES and a
+ *     restart asks for output again (safety, unchanged);
+ *   • the sound simply MOVED to another device (Bluetooth headphones just
+ *     connected): Android closes the engine's stream ('stream-error'), iOS
+ *     rebuilds its graph ('config-change'). Muting here punished the learner
+ *     for putting headphones ON: the sound stopped, audio output went off, and
+ *     the next ▶ asked to turn sound on again (on the Pixel 2026-12-05 the
+ *     OneOdio A70 connected at 09:54:38 and the lab fell silent).
+ *
+ * So a stream lost while a private output is STILL the route only stops the
+ * sound (output stays on; the next ▶ reopens on the headphones). Anything else
+ * mutes, as before. The route is read a moment after the event (ROUTE_SETTLE_MS)
+ * so a removal's route update has landed first.
+ */
+
+/** Reasons that can mean "the sound moved", never "the headphones went away". */
+const MOVED_REASONS = new Set(['stream-error', 'config-change']);
+
+/** Routes that are NOT private (the loudspeaker, the earpiece) or not known. */
+const PUBLIC_OR_UNKNOWN = ['', 'unknown', 'speaker', 'receiver', 'builtinspeaker', 'builtinreceiver', 'earpiece'];
+
+/** Wait this long before reading the route (a removal updates it first). */
+export const ROUTE_SETTLE_MS = 300;
+
+/** True when the output route names a private device (headphones, Bluetooth,
+ *  USB, line out, …). Unknown or the loudspeaker = false. */
+export function isPrivateRoute(route: string | null | undefined): boolean {
+  const r = (route ?? '').trim().toLowerCase();
+  if (PUBLIC_OR_UNKNOWN.includes(r)) return false;
+  if (r.includes('speaker') || r.includes('receiver')) return false;
+  return true;
+}
+
+/** 'stop' = stop every sound, keep audio output on; 'mute' = the panic mute. */
+export function outputLostAction(reason: string | null | undefined, route: string | null | undefined): 'stop' | 'mute' {
+  if (!reason || !MOVED_REASONS.has(reason)) return 'mute';
+  return isPrivateRoute(route) ? 'stop' : 'mute';
+}

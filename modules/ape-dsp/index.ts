@@ -387,7 +387,7 @@ let cachedEngineVersion: number | null = null;
  * screen's useStopWhenSilenced shows STOPPED). Builds without the event simply
  * never call it. Returns an unsubscribe.
  */
-export function onOutputLost(cb: () => void): () => void {
+export function onOutputLost(cb: (e?: { reason?: string }) => void): () => void {
   const emitter = native as unknown as { addListener?: (e: string, f: () => void) => { remove(): void } } | null;
   if (!emitter?.addListener) return () => {};
   try {
