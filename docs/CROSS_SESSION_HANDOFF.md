@@ -728,6 +728,12 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-12-05 08:51 · ccode · 612b98f4
+changed: Gate lab, the owner's four checks of 2026-12-05 08:17 (controls + readouts, all text, a visible change on every step after the tour, the pictures against how a gate works). (1) Step 1 asked to pick SOUND EVENT, already picked on a fresh lab: now it only plays, and asks for the source first when another is on. (2) Step 6: its card sat on the GR graph it asks to watch, and at THRESH −21 dB the phone's gate never opens (the engine senses its pink noise ~9 dB lower than the drawing): the drawing's noise moved to the engine's level (gateEventGr GATE_NOISE_TOP_DB −29), chatter taught at −30 dB, PINK NOISE asked for first, shorter DO, two-line pink blurb. A test runs the engine's own gate + generator math on the pink noise. (3) Show me also applies a step's requires (WalkthroughHost, shared; no drawing change). (4) 29 learner lines changed (old/new in the report). Suite 27,666 / 0.
+affects other side: nothing (JS, learner text and tests; no server, no native code). Nothing published.
+needs: [MD:D91] owner's review of the report; 10 HOLD rows (engine's slow gate release = native E5; drawing 0.9 s behind the sound; GR PEAK's three meanings; GATE ATTENUATION name; Compression + Limiter step 1 have the same no-change fault).
+
+
 ### 2026-12-05 04:41 · ccode · 8b323c18
 changed: Delay guide (step by step), the builder checklist on the owner's approved guide of 2026-11-29; only what said something the screen does not show was changed. (1) Engine: a needs-sound step that is the walk's LAST step ends on FINISH, not NEXT TASK (segue.ts listenButton, WalkthroughHost; only Delay has such a step). (2) Three learner lines: the tour's FDBK card ends "More FDBK means more echoes after each click. Watch the OUT side."; step 3 NOTICE gains "Each blue echo now covers a gray click."; step 4 NOTICE says "3 echo lines, then 6". (3) Conditions (content.ts DELAY_NEEDS mix50, fdbkUnder75, timeOffTheClick): steps 1 to 3 ask for MIX 50% first when it is not there; step 1 also asks when FDBK is 75% or TIME above 400 ms (an echo then covers the gray click the NOTICE names). (4) Tests: walkthroughDelayPilot, five new tests and three pins moved. No display change. Suite 27,665 / 0.
 affects other side: nothing (JS, learner text and tests; no server, no native code). Nothing published.
