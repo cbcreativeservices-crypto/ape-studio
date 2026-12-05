@@ -730,8 +730,8 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ### 2026-12-05 12:09 · ccode · 6874e342
 changed: Compression opens at RATIO 4:1, THRESH stays -30 (owner 2026-12-05: 'increase ratio now to 4;1') [MD:D91]
-affects other side: <FILL — what A (backend) must re-read or adjust, or "nothing">
-needs: <FILL — what you need from A, or "nothing">
+affects other side: nothing (JS only: Compression opens at RATIO 4:1, THRESH −30; guide/help numbers). Suite 27,673 / 0. Not published; reopened on the Pixel for the owner.
+needs: nothing
 
 
 ### 2026-12-05 11:55 · ccode · f10bf9d1
