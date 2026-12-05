@@ -728,6 +728,12 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-12-05 04:41 · ccode · 8b323c18
+changed: Delay guide (step by step), the builder checklist on the owner's approved guide of 2026-11-29; only what said something the screen does not show was changed. (1) Engine: a needs-sound step that is the walk's LAST step ends on FINISH, not NEXT TASK (segue.ts listenButton, WalkthroughHost; only Delay has such a step). (2) Three learner lines: the tour's FDBK card ends "More FDBK means more echoes after each click. Watch the OUT side."; step 3 NOTICE gains "Each blue echo now covers a gray click."; step 4 NOTICE says "3 echo lines, then 6". (3) Conditions (content.ts DELAY_NEEDS mix50, fdbkUnder75, timeOffTheClick): steps 1 to 3 ask for MIX 50% first when it is not there; step 1 also asks when FDBK is 75% or TIME above 400 ms (an echo then covers the gray click the NOTICE names). (4) Tests: walkthroughDelayPilot, five new tests and three pins moved. No display change. Suite 27,665 / 0.
+affects other side: nothing (JS, learner text and tests; no server, no native code). Nothing published.
+needs: [MD:D91] owner's review of the report; his picks on its 10 HOLD rows (a second run of the guide starts over the first run's end settings; the display hides a click under an echo that lands on it; FDBK is taught at TIME 500 ms where only the line height changes).
+
+
 ### 2026-12-05 04:03 · ccode · (this commit, after 6e536e7b)
 changed: Stereo guide, step 1: with SOURCE left on PINK NOISE · MONO the card asked for nothing about the source and the step could not be finished (the walk engine never asks first for a value a step's own done rule names, requires.ts preconditionsUnmet). The source is out of step 1's done rule; its requirement now leads the card ("First, tap SOURCE if its settings are closed, and pick PINK NOISE · STEREO. …"). One new test pins it. Every step of the twelve effect labs was checked by script for the same trap: no other. Suite 27,660 / 0.
 affects other side: nothing (JS and one test). Nothing published.
