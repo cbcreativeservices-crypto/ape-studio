@@ -728,6 +728,12 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-12-05 12:09 · ccode · 6874e342
+changed: Compression opens at RATIO 4:1, THRESH stays -30 (owner 2026-12-05: 'increase ratio now to 4;1') [MD:D91]
+affects other side: <FILL — what A (backend) must re-read or adjust, or "nothing">
+needs: <FILL — what you need from A, or "nothing">
+
+
 ### 2026-12-05 11:55 · ccode · f10bf9d1
 changed: Paced labs: every note timed from the drawing's clock, so sound and display no longer drift apart (owner 2026-12-05: 'slowly the sound and the display shift sync') [MD:D91]
 affects other side: nothing (JS only: FxLabScreen schedules each paced note from the drawing's anchor, no setInterval). Suite 27,673 / 0. Not published; not yet heard by the owner. A fixed Bluetooth output delay cannot be measured by the engine today (native item).
