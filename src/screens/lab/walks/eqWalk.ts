@@ -31,12 +31,31 @@
  *   Page values in real units. The page opens on PEAK (BELL), 1000 Hz, +6 dB,
  *   Q 1.4, PINK NOISE.
  *
- * THE DISPLAY (fxAnim.tsx EqFlow): a MODEL that ignores SOURCE. On top, one
- * steady 1 kHz test tone goes IN, through the green EQ stage, and comes OUT
- * louder or quieter by the band's gain at 1 kHz (its wave bigger or smaller).
- * Under it, the FREQUENCY GRAPH (20 Hz to 20 kHz, LOUDER / NO CHANGE /
- * QUIETER); its DOT is the band's CENTER FREQUENCY ("cutoff frequency" on a
- * pass filter), and a pass filter's line runs down off the graph's floor.
+ * THE DISPLAY (fxAnim.tsx EqFlow): a MODEL of the chosen SOURCE (owner
+ * 2026-12-01: "with different source the top display signal does not
+ * reflect"). On top the source goes IN, through the green EQ stage, and comes
+ * OUT: a SINE as that sine times the band’s gain at its frequency; PINK or
+ * WHITE NOISE as 40 whole-cycle parts, 125 Hz to 5 kHz, each times the band’s
+ * gain at its own frequency. Under it, the FREQUENCY GRAPH (20 Hz to 20 kHz,
+ * LOUDER / NO CHANGE / QUIETER, ±12 dB); its DOT is the band’s CENTER FREQUENCY
+ * ("cutoff frequency" on a pass filter), and a pass filter’s line runs down
+ * off the graph’s floor.
+ *
+ * NUMBERS (rule 59; re-run in test/walkthroughEq_20261129.test.ts from the
+ * drawing’s own math). The noise parts stop at 5 kHz, so OUT is honest for
+ * PINK NOISE while the band sits at 2 kHz or lower, and under-drawn above:
+ *   HIGH-PASS, OUT against IN, the height of the drawn wave: 0.96 at 100 Hz,
+ *   0.73 at 1 kHz (0.79 … 0.71 over 700 Hz … 1.4 kHz), 0.57 at 2 kHz, 0.30 at
+ *   4 kHz, 0.10 at 8 kHz (a flat line; real pink noise keeps about 0.4 there).
+ *   The same by power (rms, which no phase changes; this is what the test
+ *   re-runs): 0.96, 0.62, 0.47, 0.27, 0.09.
+ *   HIGH-PASS on the graph: 3 dB down at the dot, 12.3 dB down an octave
+ *   below it, 24.1 dB down two octaves below: off the −12 dB floor from one
+ *   octave under the dot.
+ * So step 5 picks HIGH-PASS with FREQ near 1 kHz (2026-12-05): the cutoff
+ * sits mid-graph, the line right of the dot is level and the line left of it
+ * runs off the bottom, and OUT keeps its fast swings. Before, step 3 left
+ * FREQ at 8 kHz, and the guide ended on a flat OUT.
  * The drawing REGISTERS its own spots by name (spots.ts free-form dotted ids),
  * so they stay right at every screen size:
  *   'eq.wave'   the whole IN to OUT wave box;
@@ -47,12 +66,15 @@
  *               moves with FREQ).
  *
  * TOUR (as Reverb and Flanger): the display (the wave only, the graph HIDDEN,
- * owner 2026-12-01), the FREQUENCY GRAPH, the readouts, then ONE card per
+ * owner 2026-12-01), the FREQUENCY GRAPH, its Hz numbers (rule 62: Hz, k and
+ * MIDS are on the graph one card before FREQ spells them out; 2026-12-05), the
+ * readouts, then ONE card per
  * control in dock order — FREQ, TYPE, GAIN, Q (each slider key and its slider
  * are one control), SOURCE — and the header play button.
  *
  * THE STEPS are the lab's GUIDED STEPS (content.ts eq), word for word; this
- * file adds only their wiring (stepsWith), by position.
+ * file adds only their wiring (stepsWith), by position, and the lines that ask
+ * for a setting a step needs ("First, …").
  */
 import { EQUALIZER_SCREEN_GUIDES } from '../eq/equalizerScreenGuides';
 import { controlCard, tourWith } from '../../../features/lab/walkthrough/defaultTour';
@@ -96,6 +118,12 @@ const NEEDS = {
  */
 const KEEP_BELL = { rule: { param: 'type', eq: PEAK }, hint: 'First, tap TYPE and pick PEAK (BELL).' };
 const KEEP_BOOST = { rule: { param: 'gain', min: 6 }, hint: 'First, tap GAIN and drag its slider up to +6 dB (decibels) or more.' };
+/** Step 5: FREQ near 1 kHz (700 Hz to 1.4 kHz, half an octave either side)
+ *  before HIGH-PASS is picked: the cutoff sits mid-graph, where the drawing of
+ *  OUT is honest (the header’s NUMBERS). Step 3 ends with FREQ at the top, so
+ *  this line shows for every student who did it. A keep, not a requirement:
+ *  the NOTICE is true at any FREQ, so nothing is asked again after the step. */
+const KEEP_MID = { rule: { param: 'freq', min: 700, max: 1400, show: 1000 }, hint: 'First, tap FREQ and drag its slider to about 1 kHz.' };
 
 /** GAIN works only on a bell or a shelf: a pass filter locks it. */
 const GAIN_OPENS: Requirement = {
@@ -106,7 +134,7 @@ const GAIN_OPENS: Requirement = {
 
 export const EQ_WALK: Walk | undefined = {
   id: 'eq.explore',
-  version: 1,
+  version: 2,
   title: 'EQUALIZER LAB',
   intro: EQUALIZER_SCREEN_GUIDES.explore.intro,
   // The opening card (rulebook 2): calm, no controls named.
@@ -131,8 +159,8 @@ export const EQ_WALK: Walk | undefined = {
       display: {
         line: 'The display: the SOURCE sound goes IN, through the green EQ (EQUALIZER) stage, to OUT. Frequencies turned up (a boost) make the wave on OUT bigger. Turned down (a cut), smaller.',
         introduces: ['display'],
-        // A model: the same test wave whatever SOURCE plays, and the line is
-        // true at every setting (at 0 dB nothing is turned up or down).
+        // A model of whichever SOURCE is picked; the line is true at every
+        // setting (at 0 dB nothing is turned up or down).
         requires: [],
       },
     })
@@ -146,6 +174,16 @@ export const EQ_WALK: Walk | undefined = {
       anchor: 'eq.graph',
       title: 'THE FREQUENCY GRAPH',
       line: 'The FREQUENCY GRAPH shows how much each frequency is turned up or down, low at the left, high at the right. On the NO CHANGE line, nothing changes. The dot is the center frequency, the band’s middle.',
+      requires: [],
+    },
+    // Rule 62 (2026-12-05): the graph prints Hz, 20 … 20k and MIDS one card
+    // before FREQ spells out hertz and k. A new fact, so a card of its own; the
+    // graph card above is the owner’s, untouched.
+    {
+      id: 'hz',
+      anchor: 'eq.graph',
+      title: 'THE FREQUENCY NUMBERS',
+      line: 'The numbers under the graph are frequencies in Hz (hertz). The k means thousand, so 1k is one thousand (1,000 hertz). Low numbers are bass, high numbers are treble, and MIDS are in between.',
       requires: [],
     },
     ...tourWith({
@@ -167,15 +205,23 @@ export const EQ_WALK: Walk | undefined = {
       tapTargets: ['lane:freq'],
       requires: [],
     },
-    controlCard(
-      'type',
-      'key:type',
-      'TYPE',
-      'Tap TYPE. A row of settings opens. Pick PEAK (BELL), LOW SHELF, HIGH SHELF, HIGH-PASS or LOW-PASS. That picks the band’s shape, its EQ curve. Watch the line on the FREQUENCY GRAPH change shape.',
-      ['bezel:type', 'eq.graph'],
-      ['key:type'],
-      [],
-    ),
+    // TYPE's row of settings is the tallest on the page (two rows of keys and a
+    // description). Open, it left the card no room under the FREQUENCY GRAPH at
+    // phone size, and the card sat on the graph's lower half, where a pass
+    // filter's line falls (seen 2026-12-05 at 375 x 812). The graph comes first:
+    // the card shrinks and scrolls instead (shrinkBeforeDisplay).
+    {
+      ...controlCard(
+        'type',
+        'key:type',
+        'TYPE',
+        'Tap TYPE. A row of settings opens. Pick PEAK (BELL), LOW SHELF, HIGH SHELF, HIGH-PASS or LOW-PASS. That picks the band’s shape, its EQ curve. Watch the line on the FREQUENCY GRAPH change shape.',
+        ['bezel:type', 'eq.graph'],
+        ['key:type'],
+        [],
+      ),
+      shrinkBeforeDisplay: true as const,
+    },
     // GAIN and Q: while the lane holds another slider, the card adds "Tap GAIN
     // first to put it on the slider." (tapTargets laneHintFor), so the line
     // itself starts at the drag and never says the tap twice.
@@ -270,16 +316,19 @@ export const EQ_WALK: Walk | undefined = {
       anchor: ['lane:gain', 'bezel:gain', 'eq.graph'],
       noticeAnchor: ['eq.graph', 'lane:gain'],
     },
-    // 5 · "Tap TYPE and pick HIGH-PASS from its row of settings." The NOTICE's
+    // 5 · "Tap TYPE and pick HIGH-PASS from its row of settings." The NOTICE’s
     // "GAIN and Q now read LOCKED" and "the line left of the dot drops off the
-    // bottom" are the high-pass itself (ignoredBy; EqFlow runs a pass filter's
-    // line off the floor), so its own task is all it needs.
+    // bottom" are the high-pass itself (ignoredBy; EqFlow runs a pass filter’s
+    // line off the floor). FREQ is asked to about 1 kHz first (KEEP_MID, part of
+    // the done rule): step 3 leaves it at 8 kHz, where the cutoff hugs the
+    // graph’s right edge and the drawn OUT is a flat line (header NUMBERS). FREQ
+    // lights and pulses only while that line shows.
     {
       id: 'eq.highpass',
       doneLine: 'You picked HIGH-PASS. GAIN and Q are now locked.',
-      done: { param: 'type', eq: HIGH_PASS },
-      requires: [],
-      tapTargets: ['key:type', 'chip:type'],
+      done: { all: [KEEP_MID.rule, { param: 'type', eq: HIGH_PASS }] },
+      keep: [KEEP_MID],
+      tapTargets: ['lane:freq', 'key:type', 'chip:type'],
       anchor: ['key:type', 'bezel:type', 'eq.graph'],
       noticeAnchor: ['eq.graph', 'key:gain', 'key:q'],
     },

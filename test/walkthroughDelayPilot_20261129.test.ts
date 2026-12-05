@@ -923,7 +923,10 @@ describe('14. the card never covers what it points at (owner 2026-11-29: "time b
     assert.match(host, /<Text style=\{\[styles\.doText, styles\.compactText\]\}>/, 'the compact card shows the whole DO');
     assert.match(host, /<Text style=\{styles\.text\}>\{firstSentence\(noticeOf\.step\.notice\)\[0\]\}<\/Text>/);
     assert.match(host, /const hasScroll = view\.kind === 'intro' \|\| hasWhy;/);
-    assert.match(host, /minH: cardFixedH,/);
+    // The fixed part is the floor of every card. One opt-in exception (2026-12-05, EQ's TYPE
+    // card): a Tour card that sets shrinkBeforeDisplay gives it up while its OWN row of
+    // settings is open, so it scrolls beside the display part it names instead of on it.
+    assert.match(host, /minH: view\.kind === 'tour' && view\.card\.shrinkBeforeDisplay && trayOwn \? 0 : cardFixedH,/);
   });
   it('RATCHET (ready, owner 2026-11-29: "the slider is not undimmed and in a ready state"): no dim over anything a card lights or names, the lane included while a tray is open; no walkDim on its keys', () => {
     const shrink = (r: Rect): Rect => ({ x: r.x + 1, y: r.y + 1, w: r.w - 2, h: r.h - 2 });

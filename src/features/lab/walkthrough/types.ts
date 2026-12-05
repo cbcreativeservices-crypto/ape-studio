@@ -165,6 +165,14 @@ export type TourCard = {
    *  While one is unmet, its restore line shows under the card's line, its
    *  controls light and pulse, and NEXT is locked. */
   nextRequires?: Requirement[];
+  /** THE DISPLAY PART COMES FIRST (EQ's TYPE card, 2026-12-05; rule 10: the
+   *  card never covers what it talks about). With this card's own row of
+   *  settings open and no room for the whole card beside the display part it
+   *  names, the card shrinks and its words scroll inside (▾ SCROLL FOR MORE)
+   *  rather than sit on that part: the student has read the card to open the
+   *  row, and now watches the display while picking. Opt-in: set only on a
+   *  card whose row of settings is tall enough to need it. */
+  shrinkBeforeDisplay?: true;
 };
 
 /** A box inside the display drawing, as shares (0–1) of the glass's width and

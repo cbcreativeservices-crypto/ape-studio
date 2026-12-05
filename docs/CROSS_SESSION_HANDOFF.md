@@ -728,6 +728,11 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-12-05 00:12 · ccode · 01a7e38a
+changed: Reverb guide (step by step) to the Compression standard. The display (fxAnim ReverbFlow, the tall M glass for Reverb): the dashed level lines are named 0 dB, −30 dB, −60 dB; the wash is drawn in the level colors (was amber); a second panel, THE GAP, ENLARGED, draws the first 200 ms after a click with PRE-DLY, REFLECTION 31 ms and GAP as bars and numbers, and the wash's four first reflections one by one (revColFine: 31.2, 39.4, 49.6, 59.0 ms, the engine's four lines). walks/reverbWalk.ts version 2 (17 tour cards, six steps; steps 5 and 6 pick a setting to compare with first); content.ts reverb block, reverbScreenGuides.ts, the caption and three CHECK replies agree with the new display ("amber wash" is gone; RT60 is "how long the decay takes to fall 60 dB from where it starts"). The owner approved the first form on 2026-11-30: the report lists each changed line, old next to new. Report: Downloads/2026-12-04_REVERB_GUIDE_EVERY_LINE_GRADED.html. Not published; not heard on a phone.
+affects other side: nothing (JS, learner text and tests; no server, no native code).
+needs: [MD:D91] owner's review of the report; his picks on its HOLD 1 to 12.
+
 ### 2026-12-04 22:36 · ccode · ebebbf38
 changed: Distortion guide (step by step) to the Compression standard: under the wave the display has a FREQUENCY GRAPH of the sound at OUT (100 Hz to 20 kHz; the white NOTE, the amber HARMONICS, the purple ALIASES, with their counts), from the new model distScope.ts (the engine's law); a change of a setting travels from the DRIVE stage across OUT; walks/distortionWalk.ts version 2 (17 tour cards, five steps, none needing the sound: OVERSAMPLING is now SEEN on SINE 5 kHz, ALIASES 7 with OFF and 3 with ON); content.ts distortion block, distortionScreenGuides.ts, the captions and the CHECK reply agree with it; the readout under MIX reads "bent part". Three older tests that held "OVERSAMPLING is not drawn" are turned round with a dated note. Report: Downloads/2026-12-04_DISTORTION_GUIDE_EVERY_LINE_GRADED.html. Not published; not heard on a phone.
 affects other side: nothing (JS, learner text and tests; no server, no native code).

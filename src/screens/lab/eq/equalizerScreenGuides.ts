@@ -42,7 +42,7 @@ export const EQUALIZER_SCREEN_GUIDES: Record<EqualizerScreenId, ScreenGuide> = {
       start: 'Drag the FREQ slider and watch the band and its dot move on the FREQUENCY GRAPH. The wave on OUT changes with it. Tap Q and drag its slider. Then tap ▶ with PINK NOISE.',
     },
     seeing: [
-      'The moving picture is a model, not the SOURCE you hear: the SOURCE sound goes IN, through the green EQ, and OUT. Turned up (a boost), it is louder and its wave bigger. Turned down (a cut), smaller.',
+      'The moving picture is a model, not a meter: the SOURCE sound goes IN, through the green EQ, and OUT. Turned up (a boost), it is louder and its wave bigger. Turned down (a cut), smaller.',
       'Under it, the FREQUENCY GRAPH runs from 20 Hz to 20 kHz. Above NO CHANGE is louder, below is quieter. Its dot is the band’s center frequency.',
       'The frame shows the band’s TYPE, FREQ, GAIN and Q.',
     ],

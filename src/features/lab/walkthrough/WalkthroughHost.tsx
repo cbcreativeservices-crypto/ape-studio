@@ -998,7 +998,10 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
           readouts: expanded ? [] : keepOut.readouts,
           primary: readOnly ? null : (placeLit[0]?.rect ?? null),
           cardH,
-          minH: cardFixedH,
+          // A card that asks for it gives way to the display part it names while its own
+          // row of settings is open (types.ts TourCard.shrinkBeforeDisplay): no fixed floor,
+          // so placement takes the room beside that part and the card scrolls inside.
+          minH: view.kind === 'tour' && view.card.shrinkBeforeDisplay && trayOwn ? 0 : cardFixedH,
           compactH: view.kind === 'do' ? compactHeight(view.step.do) : undefined,
           compactOk: compactOk && !expanded,
         })

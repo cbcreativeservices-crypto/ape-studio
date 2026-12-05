@@ -175,7 +175,10 @@ describe('3. each guide quotes its screen’s real names', () => {
     assert.ok(GUIDES.explore.seeing.join(' ').includes('from 20 Hz to 20 kHz'));
     // The hero draws the SOURCE (owner 2026-12-01: a sine as that sine, noise as noise).
     assert.match(EQ_CFG, /anim: \(v, src\) => \(\{ kind: 'eq', bands: \[eqBandOf\(v\)\], src: fxSrcOf\(src\) \}\)/);
-    assert.ok(GUIDES.explore.seeing[0].includes('not the SOURCE you hear'));
+    // 2026-12-05: "a model, not the SOURCE you hear" was left from the 1 kHz test-tone drawing;
+    // the drawing now IS the picked SOURCE (the line above), so the help says what it is not: a meter.
+    assert.ok(GUIDES.explore.seeing[0].includes('a model, not a meter'));
+    assert.ok(!GUIDES.explore.seeing.join(' ').includes('not the SOURCE you hear'));
   });
   it('explore: the dock — FREQ, GAIN and Q sliders (100 Hz–8 kHz; −12…+12 dB; Q 0.7 WIDE…8.0 NARROW); three sources; the display toggles play', () => {
     assert.match(EQ_CFG, /min: 100, max: 8000, log: true/);
