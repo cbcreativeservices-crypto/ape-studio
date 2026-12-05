@@ -728,6 +728,11 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-12-04 19:10 · ccode · 4d6fe2cc
+changed: Chorus guide (step by step) to the Compression standard: the scope names its lines (ORIGINAL, COPY, MIX) and has a COPY DELAY graph under it (last 4 s, shortest and longest delay, PITCH BEND PEAK in cents); nothing is slowed any more (RATE at true speed; fast, deep settings draw the copy as faint lines; the old slowed-LFO code is gone); the RATE slider rests on 0.50 Hz from 0.48 to 0.52; walks/chorusWalk.ts version 2 (15 tour cards incl. STEREO, six steps, none needing sound); content.ts chorus block, chorusScreenGuides.ts and the chorus captions agree with it. Limiter: one reminder line shortened. Tests rewritten/updated; suite gate GREEN 27365 / 0. Report Downloads/2026-12-04_CHORUS_GUIDE_EVERY_LINE_GRADED.md/.html (3 HOLD points for the owner). Nothing published; not heard on a phone.
+affects other side: nothing now (JS, learner text and tests; no server, no native code). If the owner picks HOLD 1 option A (one swing for both ears in the Chorus lab at MIX 100%), that is a native change for the next store build.
+needs: [MD:D91] owner's review of the report; his picks on its HOLD 1 to 3.
+
 ### 2026-12-04 18:04 · ccode · d6d61ab6
 changed: Limiter guide (step by step) to the Compression standard: its own display (fxAnim.tsx LimitFlow: IN, LIMIT, OUT with the dashed CEILING line and a GR graph that follows RLS), its own model (new src/screens/lab/limiterEventGr.ts, the engine’s own law), an 11-card tour and six steps, EXPLORE help page rewritten; SOUND EVENT 1 kHz is the first SOURCE (revises LIM-05 of 2026-11-15) and RLS opens at 30 ms (was 120); walkthroughLimiter test rewritten
 affects other side: nothing (JS, learner text and tests; no server, no native code). Compression’s and Gate’s drawings and learner text are not changed. Nothing is published. Not heard on a phone.

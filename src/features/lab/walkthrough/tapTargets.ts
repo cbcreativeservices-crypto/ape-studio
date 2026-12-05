@@ -184,7 +184,11 @@ export function tapTargetDone(a: AnchorId, ctx: TapContext): boolean {
     // Its tray is open: the pick inside it is the next thing to tap.
     return a.startsWith('key:') && ctx.tray === name;
   }
-  return ctx.used.has(name);
+  // A card the student reads: a key is done once it was used, and also while
+  // its tray is already open (left open by the card before): a second tap
+  // would close the row of settings the card is about (2026-12-04, Flanger's
+  // DEPTH card: "tap SWEEP if they are closed").
+  return ctx.used.has(name) || (a.startsWith('key:') && ctx.tray === name);
 }
 
 /**

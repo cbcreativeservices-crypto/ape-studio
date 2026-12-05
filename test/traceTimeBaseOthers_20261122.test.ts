@@ -138,7 +138,8 @@ describe('Tools hub · generator preview NOISE: one signal sliding, never morphi
 describe('Chorus lab · a standing (triggered) scope: nothing drawn earlier can change', () => {
   const F = 440;
   const ANIM = code('src/screens/lab/fxAnim.tsx');
-  const MOD = ANIM.slice(ANIM.indexOf('function ModFlow('), ANIM.indexOf('function DynamicsFlow('));
+  // ModFlow ends where the Flanger's own drawing begins (2026-12-04: FlangerFlow follows it in fxAnim).
+  const MOD = ANIM.slice(ANIM.indexOf('function ModFlow('), ANIM.indexOf('function flangerCombPath('));
   const GLASS_W = 340; // a phone's glass width, glass units ≈ pt
   const msPerPx = C.scopeWindowMs(F) / GLASS_W;
   const ts = [-0.1, 0, 0.37, 1.1, 2.5, 4.04, 6.8];

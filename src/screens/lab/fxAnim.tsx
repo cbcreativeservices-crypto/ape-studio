@@ -70,6 +70,22 @@ import {
   scopeOut,
   scopeWindowMs,
 } from './chorusScope';
+import {
+  FLANGER_DB_FLOOR,
+  FLANGER_DB_GRID,
+  FLANGER_DB_TOP,
+  FLANGER_F_MAX,
+  FLANGER_GRAPH_DIV_MS,
+  FLANGER_GRAPH_MAX_MS,
+  FLANGER_GRAPH_MIN_MS,
+  FLANGER_GRAPH_SAMPLES,
+  FLANGER_GRAPH_SPAN_MS,
+  flangerDelayMs,
+  flangerDipsText,
+  flangerHasNoDips,
+  flangerMag,
+  flangerRangeText,
+} from './flangerScope';
 import { StageGlassUnitsH, useStageTextScale } from './rack/stageAspect';
 import { compSineGrDb } from './compSineGr';
 import { LOUDNESS_STOPS, WAVE_LEVEL_STOPS, levelColor } from '../../features/tools/levelColor';
@@ -2777,6 +2793,390 @@ function ModFlow({
   );
 }
 
+// ──────────────────────────────────────────────────── flanger comb flow ──
+/* The Flanger's own display (2026-12-04, to the standard the owner signed off
+ * for Compression that day; the Phaser keeps SpectrumFlow above).
+ *
+ * TWO FREQUENCY GRAPHS, IN and OUT, on a STRAIGHT frequency scale (0 Hz at
+ * the left edge to FLANGER_F_MAX at the right, in even steps). A flanger's
+ * dips are evenly spaced in Hz: on a straight scale they LOOK evenly spaced,
+ * like the teeth of a comb, and the sweep stretches and squeezes the whole
+ * comb. (The older drawing used an octave scale, on which the same dips crowd
+ * toward the right, and every text had to explain the scale: a drawing aid,
+ * not the flanger. Rule 65.) The dotted line on OUT is the level of the sound
+ * going in, named IN LEVEL on the drawing; the bold line is OUT.
+ *
+ * THE COPY DELAY GRAPH under them is the Chorus lab's own strip chart: how
+ * late the copy is over the last FLANGER_GRAPH_SPAN_MS, NOW at its right
+ * edge, on a fixed 0 to 9 ms scale, at the TRUE RATE. CENTER sets its height,
+ * DEPTH how far it swings, RATE how often. Its history is RECORDED, so a
+ * stretch that has been drawn never changes shape when a control moves (the
+ * owner's 2026-11-22 rule). Beside it: the delay's range, and how far apart
+ * the dips are over that range (1000 ÷ the delay in ms).
+ *
+ * The level line is the engine's own law (flangerScope.ts flangerMag; the
+ * same H(f) the Phaser's SpectrumFlow draws for mode 0). A column of the
+ * drawing takes the true highest and lowest level across its width, with the
+ * exact tops and dips that fall inside it, so a dip never goes missing
+ * between two columns. */
+function flangerCombPath(
+  kind: number,
+  x0: number,
+  x1: number,
+  y0: number,
+  yTop: number,
+  yBot: number,
+  pxPerDb: number,
+  white: number,
+  tau: number,
+  mix: number,
+  fb: number,
+): SkPathT {
+  'worklet';
+  const p = Skia.Path.Make();
+  const cols = Math.max(2, Math.floor(x1 - x0));
+  const cw = (x1 - x0) / cols;
+  const hiY: number[] = [];
+  const loY: number[] = [];
+  // Where the copy lines up with the original (a top) and where it is opposite (a dip).
+  const even = Math.abs(1 - mix + mix / (1 - fb));
+  const odd = Math.abs(1 - mix - mix / (1 + fb));
+  for (let c = 0; c < cols; c++) {
+    const fA = (FLANGER_F_MAX * c) / cols;
+    const fB = (FLANGER_F_MAX * (c + 1)) / cols;
+    const fm = Math.max(20, (fA + fB) / 2);
+    const tilt = white > 0.5 ? 10 * Math.log10(fm / 1000) : 0;
+    let mx = 1;
+    let mn = 1;
+    if (tau >= 0) {
+      const a = flangerMag(fA, tau, mix, fb);
+      const b = flangerMag(fB, tau, mix, fb);
+      mx = a > b ? a : b;
+      mn = a > b ? b : a;
+      // The level turns round where 2·f·τ is a whole number: even = a top, odd = a dip.
+      const kA = Math.ceil((2 * fA * tau) / 1000);
+      const kB = Math.floor((2 * fB * tau) / 1000);
+      for (let k = kA; k <= kB && k <= kA + 1; k++) {
+        const v = k % 2 === 0 ? even : odd;
+        if (v > mx) mx = v;
+        if (v < mn) mn = v;
+      }
+    }
+    const yH = y0 - (20 * Math.log10(Math.max(mx, 1e-5)) + tilt) * pxPerDb;
+    const yL = y0 - (20 * Math.log10(Math.max(mn, 1e-5)) + tilt) * pxPerDb;
+    hiY.push(Math.max(yTop, Math.min(yBot, yH)));
+    loY.push(Math.max(yTop, Math.min(yBot, yL)));
+  }
+  if (kind === 0) {
+    p.moveTo(x0, yBot);
+    for (let c = 0; c < cols; c++) p.lineTo(x0 + (c + 0.5) * cw, hiY[c]);
+    p.lineTo(x1, yBot);
+    p.close();
+  } else if (kind === 1) {
+    for (let c = 0; c < cols; c++) {
+      if (c === 0) p.moveTo(x0 + 0.5 * cw, hiY[c]);
+      else p.lineTo(x0 + (c + 0.5) * cw, hiY[c]);
+    }
+    for (let c = cols - 1; c >= 0; c--) p.lineTo(x0 + (c + 0.5) * cw, loY[c] + 0.6);
+    p.close();
+  } else {
+    for (let c = 0; c < cols; c++) {
+      if (c === 0) p.moveTo(x0 + 0.5 * cw, hiY[c]);
+      else p.lineTo(x0 + (c + 0.5) * cw, hiY[c]);
+    }
+  }
+  return p;
+}
+
+function FlangerFlow({
+  w,
+  active,
+  label,
+  rateHz,
+  depth,
+  center,
+  mix,
+  feedback,
+  white,
+}: {
+  w: number;
+  active: boolean;
+  label: string;
+  rateHz: number;
+  depth: number;
+  /** CENTER, the delay in the middle of the sweep, ms. */
+  center: number;
+  mix: number;
+  feedback: number;
+  white: boolean;
+}) {
+  const ts = useStageTextScale();
+  // The Compression display's layout, constant for constant: tall where the
+  // glass has the room (the M glass), compact on a short phone's S glass.
+  const glassH = useContext(StageGlassUnitsH);
+  const tall = glassH >= COMP_FLOW_TALL_H - 1;
+  const fillH = tall ? Math.max(COMP_FLOW_TALL_H, Math.floor(glassH)) : COMP_FLOW_H;
+  const hw = tall ? Math.round((fillH - COMP_GR_GAP) * (COMP_WAVE_TALL_H / (COMP_WAVE_TALL_H + COMP_GR_TALL_H))) : COMP_WAVE_H;
+  const grH = tall ? fillH - COMP_GR_GAP - hw : COMP_GR_H;
+  const plotH = tall ? grH - (COMP_GR_TALL_H - COMP_GR_PLOT_TALL_H) : COMP_GR_PLOT_H;
+  const stageX = w * STAGE_FRAC;
+  /** The LFO at the TRUE rate (phase-continuous through a RATE change). */
+  const lfo = usePhaseClock(active, rateHz);
+  /** Seconds × 2π: the strip chart's time base. */
+  const clock = usePhaseClock(active, 1);
+  const depthG = useGlide(depth);
+  const ctrG = useGlide(center);
+  const mixG = useGlide(mix);
+  const fbG = useGlide(feedback);
+  const wh = white ? 1 : 0;
+
+  const inX0 = 8;
+  const inX1 = stageX - 18;
+  const outX0 = stageX + 14;
+  const outX1 = w - 8;
+  const yTop = COMP_TOP_ROW;
+  const yBot = hw - COMP_BOT_ROW;
+  /** One level scale for both graphs: FLANGER_DB_TOP at the top row, FLANGER_DB_FLOOR at the floor. */
+  const pxPerDb = (yBot - yTop) / (FLANGER_DB_TOP - FLANGER_DB_FLOOR);
+  /** 0 dB: the level of the sound going in. */
+  const y0 = yTop + FLANGER_DB_TOP * pxPerDb;
+  const yDb = (db: number) => y0 - db * pxPerDb;
+
+  const inArea = useMemo(() => flangerCombPath(0, inX0, inX1, y0, yTop, yBot, pxPerDb, wh, -1, 0, 0), [inX0, inX1, y0, yTop, yBot, pxPerDb, wh]);
+  const inLine = useMemo(() => flangerCombPath(2, inX0, inX1, y0, yTop, yBot, pxPerDb, wh, -1, 0, 0), [inX0, inX1, y0, yTop, yBot, pxPerDb, wh]);
+  const refLine = useMemo(() => flangerCombPath(2, outX0, outX1, y0, yTop, yBot, pxPerDb, wh, -1, 0, 0), [outX0, outX1, y0, yTop, yBot, pxPerDb, wh]);
+  const outArea = useDerivedValue(
+    () => flangerCombPath(0, outX0, outX1, y0, yTop, yBot, pxPerDb, wh, flangerDelayMs(ctrG.value, depthG.value, lfo.value), mixG.value, fbG.value),
+    [lfo, ctrG, depthG, mixG, fbG, outX0, outX1, y0, yTop, yBot, pxPerDb, wh],
+  );
+  const outBand = useDerivedValue(
+    () => flangerCombPath(1, outX0, outX1, y0, yTop, yBot, pxPerDb, wh, flangerDelayMs(ctrG.value, depthG.value, lfo.value), mixG.value, fbG.value),
+    [lfo, ctrG, depthG, mixG, fbG, outX0, outX1, y0, yTop, yBot, pxPerDb, wh],
+  );
+
+  const legendLine = useMemo(() => {
+    const p = Skia.Path.Make();
+    p.moveTo(outX0 + 2, yTop + 4.5);
+    p.lineTo(outX0 + 16, yTop + 4.5);
+    return p;
+  }, [outX0, yTop]);
+  // The scales: a tick at every 1000 Hz under each graph, a faint line at FLANGER_DB_GRID.
+  const scale = useMemo(() => {
+    const p = Skia.Path.Make();
+    const g = Skia.Path.Make();
+    const marks: { x: number; t: string }[] = [];
+    for (const [a, b] of [
+      [inX0, inX1],
+      [outX0, outX1],
+    ]) {
+      for (let f = 1000; f < FLANGER_F_MAX; f += 1000) {
+        const x = a + ((b - a) * f) / FLANGER_F_MAX;
+        p.moveTo(x, yBot + 1);
+        p.lineTo(x, yBot + 4);
+        marks.push({ x, t: `${f / 1000}k` });
+      }
+      g.moveTo(a, y0 - FLANGER_DB_GRID * pxPerDb);
+      g.lineTo(b, y0 - FLANGER_DB_GRID * pxPerDb);
+    }
+    return { p, g, marks };
+  }, [inX0, inX1, outX0, outX1, yBot, y0, pxPerDb]);
+
+  // ── the COPY DELAY graph ──
+  const gx0 = outX0;
+  const gx1 = outX1;
+  const gLen = gx1 - gx0;
+  const stepMs = FLANGER_GRAPH_SPAN_MS / FLANGER_GRAPH_SAMPLES;
+  const stepPx = gLen / FLANGER_GRAPH_SAMPLES;
+  const msSpan = FLANGER_GRAPH_MAX_MS - FLANGER_GRAPH_MIN_MS;
+  /** The recorded delays, oldest first, one every stepMs. */
+  const hist = useSharedValue<number[]>([]);
+  /** The clock time of the newest recorded sample, ms. */
+  const histT = useSharedValue(0);
+  useAnimatedReaction(
+    () => clock.value,
+    (c) => {
+      const nowMs = (c / (2 * Math.PI)) * 1000;
+      const turn = (2 * Math.PI * rateHz) / 1000; // LFO radians per ms
+      const a = hist.value;
+      if (a.length !== FLANGER_GRAPH_SAMPLES || nowMs - histT.value > FLANGER_GRAPH_SPAN_MS || nowMs < histT.value) {
+        // The first frame (or a long pause): the LFO was running all along,
+        // so the chart starts with what it had drawn by now.
+        const seed: number[] = [];
+        for (let i = 0; i < FLANGER_GRAPH_SAMPLES; i++) {
+          seed.push(flangerDelayMs(ctrG.value, depthG.value, lfo.value - turn * (FLANGER_GRAPH_SAMPLES - 1 - i) * stepMs));
+        }
+        hist.value = seed;
+        histT.value = nowMs;
+        return;
+      }
+      if (nowMs - histT.value < stepMs) return;
+      const next = a.slice();
+      let t = histT.value;
+      while (nowMs - t >= stepMs) {
+        t += stepMs;
+        next.push(flangerDelayMs(ctrG.value, depthG.value, lfo.value - turn * (nowMs - t)));
+        next.shift();
+      }
+      hist.value = next;
+      histT.value = t;
+    },
+    [rateHz, stepMs],
+  );
+  const delayPath = useDerivedValue(() => {
+    const p = Skia.Path.Make();
+    const a = hist.value;
+    const n = a.length;
+    const nowMs = (clock.value / (2 * Math.PI)) * 1000;
+    const yOf = (tau: number) => {
+      const f = (FLANGER_GRAPH_MAX_MS - tau) / msSpan;
+      return COMP_GR_Y0 + plotH * (f < 0 ? 0 : f > 1 ? 1 : f);
+    };
+    const lead = Math.min(1, Math.max(0, (nowMs - histT.value) / stepMs));
+    let started = false;
+    for (let i = 0; i < n; i++) {
+      const x = gx1 - (n - 1 - i + lead) * stepPx;
+      if (x < gx0) continue;
+      if (!started) {
+        p.moveTo(x, yOf(a[i]));
+        started = true;
+      } else p.lineTo(x, yOf(a[i]));
+    }
+    // …and NOW, at the right edge: the delay the OUT graph above is drawing.
+    const yNow = yOf(flangerDelayMs(ctrG.value, depthG.value, lfo.value));
+    if (started) p.lineTo(gx1, yNow);
+    else p.moveTo(gx1, yNow);
+    return p;
+  }, [clock, hist, histT, lfo, ctrG, depthG, gx0, gx1, stepPx, stepMs, plotH, msSpan]);
+
+  /** The graph's grid: a line every 2 ms of delay, a division every second. */
+  const graphGrid = useMemo(() => {
+    const p = Skia.Path.Make();
+    for (let ms = 2; ms <= 8; ms += 2) {
+      const y = COMP_GR_Y0 + (plotH * (FLANGER_GRAPH_MAX_MS - ms)) / msSpan;
+      p.moveTo(gx0, y);
+      p.lineTo(gx1, y);
+    }
+    const divPx = (gLen * FLANGER_GRAPH_DIV_MS) / FLANGER_GRAPH_SPAN_MS;
+    for (let x = gx1; x >= gx0 - 0.5; x -= divPx) {
+      p.moveTo(x, COMP_GR_Y0);
+      p.lineTo(x, COMP_GR_Y0 + plotH);
+    }
+    return p;
+  }, [gx0, gx1, gLen, plotH, msSpan]);
+
+  const rangeText = flangerRangeText(center, depth);
+  // The copy alone with no feedback has no dips: the readout says so in words,
+  // never a spacing for dips that are not there.
+  const noDips = flangerHasNoDips(mix, feedback);
+  const dipsText = noDips ? 'NONE' : flangerDipsText(center, depth);
+
+  // The walk lights the flanger's parts by name, so the spots stay right at
+  // every size (rule 41).
+  const waveRef = useRef<View>(null);
+  const inRef = useRef<View>(null);
+  const outRef = useRef<View>(null);
+  const graphRef = useRef<View>(null);
+  const dipsRef = useRef<View>(null);
+  useGuideRegion('flanger.wave', waveRef);
+  useGuideRegion('flanger.in', inRef);
+  useGuideRegion('flanger.out', outRef);
+  useGuideRegion('flanger.graph', graphRef);
+  useGuideRegion('flanger.dips', dipsRef);
+
+  const gut = gx0 - 6;
+  const lbl = (left: number, top: number, width: number, align: 'left' | 'right' | 'center') => ({
+    left: left * ts, top: top * ts, width: width * ts, textAlign: align, fontSize: 9 * ts,
+  });
+  const floorY = COMP_GR_Y0 + plotH;
+  const yMs = (ms: number) => COMP_GR_Y0 + (plotH * (FLANGER_GRAPH_MAX_MS - ms)) / msSpan;
+  return (
+    <View>
+      <View ref={waveRef} collapsable={false}>
+        <FlowScene
+          w={w}
+          h={hw}
+          label={label}
+          zeroY={null}
+          overlay={
+            <>
+              {scale.marks.map((m, i) => (
+                <GlassText key={i} x={m.x} y={yBot + 3} text={m.t} w={22} size={9} />
+              ))}
+              <GlassText x={inX1} y={yBot + 3} align="right" text="Hz" w={16} size={9} />
+              <GlassText x={outX1} y={yBot + 3} align="right" text="Hz" w={16} size={9} />
+              {/* The level scale, on IN (both graphs share it). Each label sits
+                  under its own line at the right end, where neither source's
+                  line runs: PINK NOISE is level with 0 dB, WHITE NOISE is above it there. */}
+              <GlassText x={inX1 - 2} y={yDb(0) + 1} align="right" text="0 dB" w={40} size={9} />
+              <GlassText x={inX1 - 2} y={yDb(FLANGER_DB_GRID) + 1} align="right" text={`−${-FLANGER_DB_GRID} dB`} w={44} size={9} />
+              <GlassText x={52} y={6} align="left" w={90} text={white ? 'WHITE NOISE' : 'PINK NOISE'} />
+              {/* The OUT title names what its dips ARE (owner 2026-11-15, D62 item FL-04). */}
+              <GlassText x={outX0} y={6} align="left" w={112} text="DIPS = CANCELED HERE" />
+              {/* The dotted line, named on the drawing (rule 39): a legend in the
+                  top of the graph, which no setting's peaks reach, so nothing
+                  that moves ever passes behind the words (rule 65). */}
+              <GlassText x={outX0 + 19} y={yTop - 2} align="left" text="IN LEVEL" w={56} size={9} />
+            </>
+          }
+        >
+          <Path path={scale.g} color={FRAME} style="stroke" strokeWidth={1} opacity={0.9} />
+          <SkLine p1={vec(inX0, y0)} p2={vec(inX1, y0)} color={ZERO} strokeWidth={1} />
+          <SkLine p1={vec(outX0, y0)} p2={vec(outX1, y0)} color={ZERO} strokeWidth={1} />
+          <SkLine p1={vec(inX0, yBot)} p2={vec(inX1, yBot)} color={FRAME} strokeWidth={1} />
+          <SkLine p1={vec(outX0, yBot)} p2={vec(outX1, yBot)} color={FRAME} strokeWidth={1} />
+          <Path path={scale.p} color={DIM} style="stroke" strokeWidth={1} opacity={0.7} />
+          <Path path={inArea}>
+            <LinearGradient start={vec(0, yTop)} end={vec(0, yBot)} colors={['rgba(154,156,168,0.32)', 'rgba(154,156,168,0.04)']} />
+          </Path>
+          <Path path={inLine} color={DIM} style="stroke" strokeWidth={1.4} opacity={0.9} />
+          <Path path={outArea}>
+            <LinearGradient start={vec(0, yTop)} end={vec(0, yBot)} colors={['rgba(255,198,77,0.34)', 'rgba(255,198,77,0.04)']} />
+          </Path>
+          <Path path={outBand} color={AMBER} opacity={0.95} />
+          <FlowGlow path={outBand} width={1.2} />
+          <Path path={refLine} color={DIM} style="stroke" strokeWidth={1} opacity={0.75}>
+            <DashPathEffect intervals={[2, 3]} />
+          </Path>
+          {/* The legend's sample of that dotted line. */}
+          <Path path={legendLine} color={DIM} style="stroke" strokeWidth={1} opacity={0.9}>
+            <DashPathEffect intervals={[2, 3]} />
+          </Path>
+        </FlowScene>
+        <View ref={inRef} collapsable={false} pointerEvents="none" style={{ position: 'absolute', left: 0, top: 0, width: (stageX - 8) * ts, height: hw * ts }} />
+        <View ref={outRef} collapsable={false} pointerEvents="none" style={{ position: 'absolute', left: (stageX + 8) * ts, top: 0, width: (w - stageX - 8) * ts, height: hw * ts }} />
+      </View>
+      <View ref={graphRef} collapsable={false} style={{ width: w * ts, height: grH * ts, marginTop: COMP_GR_GAP * ts }}>
+        <Canvas style={{ position: 'absolute', width: w * ts, height: grH * ts }}>
+          <Group transform={[{ scale: ts }]}>
+            <RoundedRect x={0} y={0} width={w} height={grH} r={6} color={BG} />
+            <Path path={graphGrid} color={FRAME} style="stroke" strokeWidth={1} />
+            {/* The copy's delay, in the Chorus lab's color for it (one quantity, one color). */}
+            <Path path={delayPath} color={BLUE} style="stroke" strokeWidth={1.5} strokeJoin="round" />
+            <RoundedRect x={0.5} y={0.5} width={w - 1} height={grH - 1} r={5.5} color={FRAME} style="stroke" strokeWidth={1} />
+          </Group>
+        </Canvas>
+        <Text style={[flowStyles.note, { fontSize: 10 * ts, left: 6 * ts, top: 1 * ts, color: BLUE }]}>COPY DELAY</Text>
+        <Text {...fitValue(10 * ts)} style={[flowStyles.tag, { fontSize: 10 * ts, letterSpacing: 0.5 * ts, left: 6 * ts, top: 14 * ts, width: (gut - 40) * ts, color: BLUE }]}>
+          {rangeText}
+        </Text>
+        <View ref={dipsRef} collapsable={false} pointerEvents="none" style={{ position: 'absolute', left: 4 * ts, top: 27 * ts, width: (gut - 40) * ts, height: 25 * ts }} />
+        <Text style={[flowStyles.stripDim, lbl(6, 28, gut - 40, 'left'), { color: AMBER }]}>{noDips ? 'DIPS' : 'DIPS EVERY'}</Text>
+        <Text {...fitValue(10 * ts)} style={[flowStyles.tag, { fontSize: 10 * ts, letterSpacing: 0.5 * ts, left: 6 * ts, top: 39 * ts, width: (gut - 40) * ts, color: AMBER }]}>
+          {dipsText}
+        </Text>
+        {/* A cropped display drops a label, never a number: the short glass has
+            no room for this line. The line under the display says it is a model. */}
+        {tall ? <Text style={[flowStyles.stripDim, lbl(6, 53, gut - 40, 'left')]}>MODEL, NOT MEASURED</Text> : null}
+        {(tall ? [8, 6, 4, 2] : [8, 4]).map((ms) => (
+          <Text key={ms} style={[flowStyles.stripTxt, lbl(gut - 40, yMs(ms) - 6, 38, 'right')]}>{`${ms} ms`}</Text>
+        ))}
+        <Text style={[flowStyles.stripDim, lbl(gx0, floorY + 1, 60, 'left')]}>{`${FLANGER_GRAPH_SPAN_MS / 1000} s AGO`}</Text>
+        <Text style={[flowStyles.stripDim, lbl(gx1 - 50, floorY + 1, 50, 'right')]}>NOW</Text>
+      </View>
+    </View>
+  );
+}
+
 // ──────────────────────────────────────────────── comp/gate/limiter flow ──
 // The SOURCE's signal travels in on one real time base (see the time-domain
 // note above); past the stage it carries the transfer law applied THROUGH the
@@ -4094,18 +4494,15 @@ function FlowBody({ model, w, active, grDb, clickAnchor, grLive }: { model: FxAn
     case 'mod':
       if (model.flavor === 'flanger') {
         return (
-          <SpectrumFlow
+          <FlangerFlow
             w={w}
-            h={h}
             active={active}
             label={label}
-            mode="flanger"
             rateHz={model.rateHz}
             depth={model.depth}
             center={model.centerMs}
             mix={model.mix}
             feedback={model.feedback}
-            stages={0}
             white={model.spectrum === 'white'}
           />
         );

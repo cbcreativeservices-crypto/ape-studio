@@ -131,9 +131,16 @@ describe('F7-4 · Binaural: a drag lands on whole degrees, AZ has one-degree ste
 describe('F7-5 · Flanger: "evenly spaced" says in Hz, and why the octave axis bunches them', () => {
   const cfg = read('src/screens/lab/fxLabConfigs.tsx');
   const fl = cfg.slice(cfg.indexOf('const flangerConfig'), cfg.indexOf('export const FlangerLabScreen'));
-  it('every "evenly spaced" claim on the rack says "in Hz"', () => {
+  it('every "evenly spaced" claim on the rack says "in Hz", or sits on the display’s straight Hz scale', () => {
     assert.match(fl, /comb notches evenly spaced in Hz/);
-    assert.match(fl, /evenly spaced in Hz, but the scale runs in octaves \(100 · 1k · 10k\), so they crowd together toward the right/);
+    // 2026-12-04: the display (fxAnim FlangerFlow) draws a STRAIGHT scale, 0 to 4000 Hz in even
+    // steps, so its dips that are even in Hz look even; the caption under it says so plainly.
+    assert.match(fl, /The dips are evenly spaced, and they squeeze together and ' \+\s*'stretch apart as the copy’s delay swings: that movement is the jet\./);
+    assert.doesNotMatch(fl, /scale runs in octaves \(100 · 1k · 10k\)/);
+    const anim = read('src/screens/lab/fxAnim.tsx');
+    assert.match(anim, /const fA = \(FLANGER_F_MAX \* c\) \/ cols;/);
+    assert.match(read('src/screens/lab/flangerScope.ts'), /export const FLANGER_F_MAX = 4000;/);
+    // LAB NOTES' DESIGNED RESPONSE curve still runs in octaves: its caption keeps the octave words.
     assert.match(fl, /'Evenly spaced in Hz — on this octave scale the gaps look smaller toward the right\. Compare with the phaser\.'/);
     // Phase 2 shortened this option (balanced lengths); it still says "in Hz".
     assert.match(fl, /notches are evenly spaced in Hz'/);

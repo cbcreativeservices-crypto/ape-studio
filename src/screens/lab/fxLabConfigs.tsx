@@ -932,21 +932,21 @@ const flangerConfig: FxLabConfig = {
   guide: flangerScreenGuide,
   accuracy: false,
   // Phase 2 (S3 silent path): the lab’s own line says what to watch with sound off.
-  soundOffLine: 'Sound off? OUT shows the notches you would hear: drag CENTER and watch them spread apart or crowd together.',
+  soundOffLine: 'Sound off? OUT shows the dips you would hear: drag the CENTER slider and watch them spread apart or pack together.',
   fxId: FX.mod,
   title: 'FLANGER LAB',
   subtitle: 'Sweeping comb · The jet',
   intro:
-    // "Evenly spaced IN HZ" (lab fix round 2026-11-14, report §7 Flanger): the
-    // display's axis runs in octaves, so even gaps crowd toward the right —
-    // the words now say which scale they are even on.
+    // "Evenly spaced IN HZ" (lab fix round 2026-11-14, report §7 Flanger). Since
+    // 2026-12-04 the display's own frequency scale is straight (FlangerFlow), so
+    // even gaps look even there; LAB NOTES' curve still runs in octaves.
     'A flanger is a SHORT delay summed with the dry signal: comb notches evenly spaced in Hz, ' +
     'spacing = 1/delay. The LFO moves the delay, so every notch sweeps together — the jet.',
   // NEW COPY 2026-10-16 (art fix wave) — owner review: says what the display is.
   exploreCaption:
-    'Display: two spectrum analyzers — the noise going in, and coming out with the flanger’s notches ' +
-    'sweeping as the LFO moves the delay (that sweep is the jet). Dotted line = the input, for comparison. The notches ' +
-    'are evenly spaced in Hz, but the scale runs in octaves (100 · 1k · 10k), so they crowd together toward the right.',
+    'Display: two frequency graphs. IN is the noise going in; OUT is the noise coming out. The dotted line on OUT is IN LEVEL, ' +
+    'for comparison. Each dip is a frequency the late copy cancels. The dips are evenly spaced, and they squeeze together and ' +
+    'stretch apart as the copy’s delay swings: that movement is the jet. The COPY DELAY graph shows the delay over the last 10 seconds.',
   sources: [SRC_PINK, SRC_WHITE],
   fixed: [{ paramId: P.modMode, value: 1 }],
   params: [
@@ -960,7 +960,17 @@ const flangerConfig: FxLabConfig = {
         { label: '5 ms', value: 5 },
       ],
       initial: 2,
-      fader: { min: 0.5, max: 5, log: true, snap: snap2sig, format: (v) => `${fmt2sig(v)} ms` },
+      // 1.9 … 2.1 ms rest on 2.0 ms (2026-12-04): the guide's third step sends
+      // the slider back to 2.0 and quotes the delay's range there (0.47 to
+      // 3.53 ms, 1.49 to 2.51 ms), so 2.0 has to be easy to land on by hand.
+      fader: {
+        min: 0.5, max: 5, log: true,
+        snap: (v) => {
+          const r = snap2sig(v);
+          return Math.abs(r - 2) < 0.15 ? 2 : r;
+        },
+        format: (v) => `${fmt2sig(v)} ms`,
+      },
     },
     {
       label: 'RATE', paramId: P.rateHz, lessonKey: 'rate',
@@ -1071,9 +1081,9 @@ const flangerConfig: FxLabConfig = {
       // A reason per wrong option (phase 2, F5's `why`): names the mix-up, never the answer.
       why: {
         0: 'Sweep speed belongs to RATE in the SWEEP tray; FDBK leaves it alone.',
-        2: 'FDBK feeds the copy back in, which adds energy rather than taking it away. Compare OUT with the dotted input line.',
+        2: 'FDBK feeds the copy back in, which adds energy rather than taking it away. Compare OUT with the dotted IN LEVEL line.',
       },
-      wrongHint: 'Step FDBK from 0% to 70% METALLIC and watch the peaks between the notches on OUT rise above the dotted input line.',
+      wrongHint: 'Step FDBK from 0% to 70% METALLIC and watch the peaks between the notches on OUT rise above the dotted IN LEVEL line.',
     },
   ],
 };

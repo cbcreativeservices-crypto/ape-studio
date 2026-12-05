@@ -108,9 +108,9 @@ describe('2. every step fits its no-scroll budget', () => {
 describe('3. each guide quotes its screen’s real names', () => {
   const NAMES: Record<string, string[]> = {
     explore: [
-      // the two analyzers (fxAnim SpectrumFlow / FlowScene)
+      // the two frequency graphs and the COPY DELAY graph (fxAnim FlangerFlow / FlowScene, 2026-12-04)
       // owner 2026-11-15: "build waves 1 thru 3" (D62 adoption plan, item FL-04): the flanger's OUT title names its dips.
-      'FLANGER', 'IN ▸', '▸ OUT', 'DIPS = CANCELED HERE', 'PINK NOISE', 'WHITE NOISE', '100', '1k', '10k',
+      'FLANGER', 'IN ▸', '▸ OUT', 'DIPS = CANCELED HERE', 'PINK NOISE', 'WHITE NOISE', 'IN LEVEL', 'COPY DELAY', 'DIPS EVERY',
       // bezel + dock + tray choices (config labels / shorts)
       'CENTER', 'RATE', 'FDBK', 'FEEDBACK', 'SWEEP', 'DEPTH', 'MIX', 'SOURCE',
       '0.2 Hz JET', '5 Hz WARBLE', '70% METALLIC', '−70% HOLLOW', '50% EVEN', '90%',
@@ -144,11 +144,14 @@ describe('3. each guide quotes its screen’s real names', () => {
     assert.deepEqual([...CFG.matchAll(/\{ k: '([A-Z]+)', paramId/g)].map((m) => m[1]), ['CENTER', 'SWEEP', 'FDBK']);
     assert.match(CFG, /sources: \[SRC_PINK, SRC_WHITE\]/);
     assert.match(code(FX_SCREEN), /label: 'SOURCE'/);
-    // the analyzers' labels: the source name on IN, SPECTRUM (dB) on OUT
-    assert.match(ANIM, /text=\{white \? 'WHITE NOISE' : 'PINK NOISE'\}/);
-    // owner 2026-11-15: "build waves 1 thru 3" (D62 adoption plan, item FL-04): DIPS = CANCELED HERE on the flanger, SPECTRUM (dB) kept on the phaser.
-    assert.match(ANIM, /text=\{mode === 'flanger' \? 'DIPS = CANCELED HERE' : 'SPECTRUM \(dB\)'\}/);
-    assert.match(ANIM, /\[100, '100'\],\s*\[1000, '1k'\],\s*\[10000, '10k'\]/);
+    // The flanger's own drawing (2026-12-04, fxAnim FlangerFlow): the source name on IN, DIPS = CANCELED HERE on OUT
+    // (owner 2026-11-15, D62 item FL-04), the dotted line's name IN LEVEL, and a straight scale ticked 1k, 2k, 3k.
+    const flow = ANIM.slice(ANIM.indexOf('function FlangerFlow('), ANIM.indexOf('function DynamicsFlow('));
+    assert.match(ANIM, /if \(model\.flavor === 'flanger'\) \{\s*return \(\s*<FlangerFlow/);
+    assert.match(flow, /text=\{white \? 'WHITE NOISE' : 'PINK NOISE'\}/);
+    assert.match(flow, /text="DIPS = CANCELED HERE"/);
+    assert.match(flow, /text="IN LEVEL"/);
+    assert.match(flow, /for \(let f = 1000; f < FLANGER_F_MAX; f \+= 1000\) \{[\s\S]*?marks\.push\(\{ x, t: `\$\{f \/ 1000\}k` \}\);/);
     assert.match(ANIM, /case 'mod': return model\.flavor === 'chorus' \? 'CHORUS' : 'FLANGER';/);
   });
   it('the LEARN page folds the three controls the guide says are not in this dock into ONE entry', () => {
@@ -170,7 +173,7 @@ describe('3. each guide quotes its screen’s real names', () => {
     assert.doesNotMatch(all, /evenly spaced|uneven|taller and narrower|metallic/i);
     // the new line tests the same law on a different delay: 5.0 ms (the fader top) → 200 Hz
     assert.equal(Math.round(1 / (5 / 1000)), 200);
-    assert.match(CFG, /fader: \{ min: 0\.5, max: 5,/);
+    assert.match(CFG, /fader: \{\s*min: 0\.5, max: 5,/);
     assert.match(ck.tryThis[0], /with MIX on 50% EVEN, slide CENTER to the top, 5\.0 ms\. The caption under DESIGNED RESPONSE reads notches every 200 Hz/);
     // the spacing caption only shows below 100% MIX
     assert.match(CFG, /heroCaption: \(v\) =>\s*v\[P\.modMix\] >= 1\s*\? 'At 100% MIX/);
@@ -223,7 +226,8 @@ describe('4. the TRY THIS numbers follow from the config and the engine', () => 
   });
   it('CENTER fader: 0.50–5.0 ms, starts at 2.0 ms (fmt2sig)', () => {
     assert.match(code('src/features/lab/sliderMaps.ts'), /export const fmt2sig = \(v: number\): string => \(v < 1 \? v\.toFixed\(2\) : v\.toFixed\(1\)\);/);
-    assert.match(CFG, /initial: 2,\s*fader: \{ min: 0\.5, max: 5, log: true, snap: snap2sig, format: \(v\) => `\$\{fmt2sig\(v\)\} ms` \}/);
+    // 2026-12-04: two significant figures, and 1.9 … 2.1 ms rest on 2.0 ms (the walk's third step goes back to 2.0).
+    assert.match(CFG, /initial: 2,\s*fader: \{\s*min: 0\.5, max: 5, log: true,\s*snap: \(v\) => \{\s*const r = snap2sig\(v\);\s*return Math\.abs\(r - 2\) < 0\.15 \? 2 : r;\s*\},\s*format: \(v\) => `\$\{fmt2sig\(v\)\} ms`,\s*\},/);
     assert.ok(textOf(GUIDES.explore).includes(`CENTER fader (${fmt2sig(0.5)}–${fmt2sig(5)} ms, starts at ${fmt2sig(2)} ms)`));
   });
   it('the caption’s spacing = round(1 / delay): 0.50 → 2000, 2.0 → 500, 5.0 → 200 Hz', () => {
@@ -243,9 +247,12 @@ describe('4. the TRY THIS numbers follow from the config and the engine', () => 
     assert.ok(Math.abs(p0) < 0.05, `fb 0 peak ${p0}`);
     assert.ok(Math.abs(p4 - 2.5) < 0.1, `fb 40% peak ${p4}`);
     assert.ok(Math.abs(p7 - 6.7) < 0.1, `fb 70% peak ${p7}`);
-    // the analyzer draws 1.9 px per dB: +6.7 dB is ~13 px over the dotted line
-    assert.match(ANIM, /const SPEC_PX_PER_DB = 1\.9;/);
-    assert.ok(p7 * 1.9 > 12);
+    // FlangerFlow (2026-12-04) draws +20 … −20 dB between its top row and its floor: 1.875 units a dB
+    // on the tall glass (110-unit box), 1.375 on the compact one (90): +6.7 dB is 9 to 13 units over the dotted line.
+    assert.match(ANIM, /const pxPerDb = \(yBot - yTop\) \/ \(FLANGER_DB_TOP - FLANGER_DB_FLOOR\);/);
+    assert.match(read('src/screens/lab/flangerScope.ts'), /export const FLANGER_DB_TOP = 20;\s*export const FLANGER_DB_FLOOR = -20;/);
+    assert.ok(p7 * ((90 - 13 - 22) / 40) > 9);
+    assert.ok(p7 * ((110 - 13 - 22) / 40) > 12);
   });
   it('MIX 100% (FDBK 40%): only shallow ripples — the deep notches vanish', () => {
     const { lo, hi } = extremes(2, 1, 0.4);
@@ -310,7 +317,8 @@ describe('7. −70% HOLLOW is hollow only at full wet (screen + lesson copy, 202
     assert.ok(CFG.includes('at −70% that is the hollow, through-a-tube tone'));
     assert.doesNotMatch(CFG, /gentle ripples/);
     assert.doesNotMatch(CFG, /Math\.abs\(v\[P\.modFeedback\]\) >= 0\.7/);
-    assert.ok(CFG.includes("wrongHint: 'Step FDBK from 0% to 70% METALLIC and watch the peaks between the notches on OUT rise above the dotted input line.'"));
+    // 2026-12-04: the dotted line is named IN LEVEL on the drawing, and the hint says so.
+    assert.ok(CFG.includes("wrongHint: 'Step FDBK from 0% to 70% METALLIC and watch the peaks between the notches on OUT rise above the dotted IN LEVEL line.'"));
     // the card's answer/reveal follow the maths: peaks grow (0 → +2.5 → +6.7 dB), notches get SHALLOWER
     // Phase 2, lab fix round (owner 2026-11-14: "Begin fixing all bugs found and do obvious ... fixes", check card row 4: balanced option lengths): shorter option, same maths (the peaks grow).
     assert.ok(CFG.includes("'Tall, narrow peaks ring between the notches'"));

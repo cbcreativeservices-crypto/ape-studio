@@ -227,6 +227,11 @@ describe('FL-02 · Flanger LEARN: first paragraph + CENTER drag; three missing c
 
 describe('FL-04 · the flanger’s dips are named on the picture', () => {
   it('OUT title, US spelling, phaser unchanged', () => {
+    // 2026-12-04: the flanger draws its own display (FlangerFlow), which keeps the title on OUT.
+    const flow = ANIM.slice(ANIM.indexOf('function FlangerFlow('), ANIM.indexOf('function DynamicsFlow('));
+    assert.match(flow, /<GlassText x=\{outX0\} y=\{6\} align="left" w=\{112\} text="DIPS = CANCELED HERE" \/>/);
+    assert.match(ANIM, /if \(model\.flavor === 'flanger'\) \{\s*return \(\s*<FlangerFlow/);
+    // SpectrumFlow, which now draws only the phaser, keeps SPECTRUM (dB).
     assert.match(ANIM, /text=\{mode === 'flanger' \? 'DIPS = CANCELED HERE' : 'SPECTRUM \(dB\)'\}/);
     assert.doesNotMatch(ANIM, /CANCELLED/);
   });

@@ -74,7 +74,8 @@ const CONFIGS = code('src/screens/lab/fxLabConfigs.tsx');
 const CHO = CONFIGS.slice(CONFIGS.indexOf('const chorusConfig: FxLabConfig = {'), CONFIGS.indexOf('export const ChorusLabScreen'));
 const SCREEN = code('src/screens/lab/FxLabScreen.tsx');
 const ANIM = code('src/screens/lab/fxAnim.tsx');
-const FLOW = ANIM.slice(ANIM.indexOf('function ModFlow('), ANIM.indexOf('function DynamicsFlow('));
+// ModFlow ends where the Flanger's own drawing begins (2026-12-04: FlangerFlow follows it in fxAnim).
+const FLOW = ANIM.slice(ANIM.indexOf('function ModFlow('), ANIM.indexOf('function flangerCombPath('));
 const SCOPE = code('src/screens/lab/chorusScope.ts');
 const CONTENT = code('src/features/lab/guidedLessons/content.ts');
 const CHORUS_LESSON = CONTENT.slice(CONTENT.indexOf('  chorus: {'), CONTENT.indexOf('  flanger: {'));

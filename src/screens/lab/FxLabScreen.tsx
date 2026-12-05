@@ -1321,6 +1321,8 @@ export function FxLabScreen({ config }: { config: FxLabConfig }) {
           ...(config.pollGr === 'limiter' ? { size: 'M' as const } : {}),
           // …and the Chorus's: the scope, and under it the COPY DELAY graph (2026-12-04).
           ...(config.labId === 'chorus' ? { size: 'M' as const } : {}),
+          // …and the Flanger's: the two frequency graphs, and under them the COPY DELAY graph (2026-12-04).
+          ...(config.labId === 'flanger' ? { size: 'M' as const } : {}),
           // Honesty badge verbatim (§1.7). The strip may ellipsize the long
           // animated-model badge — its full text prints in the well below.
           badge: animOnStage ? ANIM_BADGE : heroBadgeText,

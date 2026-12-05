@@ -5,8 +5,8 @@
  * The lab is ONE LabShell screen (FxLabScreen + flangerConfig in
  * fxLabConfigs.tsx) with three tabs, so the guides are keyed by the shell's
  * tab id:
- *   explore — the rack: two animated spectrum analyzers (fxAnim SpectrumFlow,
- *             flanger), the bezel (CENTER · SWEEP (its RATE) · FDBK), the dock (CENTER
+ *   explore — the rack: two frequency graphs and the COPY DELAY graph (fxAnim
+ *             FlangerFlow), the bezel (CENTER · SWEEP (its RATE) · FDBK), the dock (CENTER
  *             fader · SWEEP tray = RATE + DEPTH · FDBK · MIX · SOURCE), the
  *             header ▶, LAB NOTES (DESIGNED RESPONSE, THE AUDIO PATH, two
  *             CHECK YOURSELF cards, ⓘ GUIDED LESSON);
@@ -20,8 +20,8 @@
  * the DESIGNED RESPONSE curve draw the same H(f)):
  *   • heroCaption spacing = round(1 / (CENTER s)): 0.50 ms → 2000 Hz,
  *     2.0 ms → 500 Hz, 5.0 ms → 200 Hz;
- *   • MIX 50%, peaks between notches: FDBK 0% → 0 dB (on the dotted input
- *     line), 40% → +2.5 dB, 70% → +6.7 dB (well above it);
+ *   • MIX 50%, peaks between notches: FDBK 0% → 0 dB (on the dotted IN
+ *     LEVEL line), 40% → +2.5 dB, 70% → +6.7 dB (well above it);
  *   • MIX 100%, FDBK 40%: only −2.9 / +4.4 dB ripples — no deep notches;
  *   • MIX 100%, FDBK −70%: +10.5 / −4.6 dB — the resonant, hollow comb. The
  *     third EXPLORE step says it is hollow ONLY at 100%: at MIX 50% the same
@@ -51,20 +51,20 @@ export const FLANGER_SCREEN_GUIDES: Record<FlangerScreenId, ScreenGuide> = {
       start: 'Drag CENTER from 2.0 ms down to 0.50 ms and see the notches on OUT spread apart. Then tap ▶ to play PINK NOISE and hear them sweep: the jet.',
     },
     seeing: [
-      'Left of the green FLANGER bar (IN ▸) is your source: PINK NOISE draws flat, WHITE NOISE rises to the right. Right of it, under DIPS = CANCELED HERE, ▸ OUT shows the noise after the flanger.',
-      'On OUT, the amber trace is what you hear: watch its notches sweep. The dotted line is the input, to compare. Ticks mark 100, 1k and 10k Hz.',
-      'CENTER, SWEEP (its RATE) and FDBK on the frame show your settings.',
+      'Left of the green FLANGER bar (IN ▸) is the noise going in, as a frequency graph: low frequencies left, high right. On ▸ OUT, under DIPS = CANCELED HERE, the bold line is the noise coming out.',
+      'The dotted line is IN LEVEL. The COPY DELAY graph draws how late the copy is over the last 10 seconds, with DIPS EVERY in Hz.',
+      'CENTER, SWEEP and FDBK on the frame show the settings. It is a model, not a measurement.',
     ],
     control: [
       'Tap ▶ at the top right, or the display, to play the noise through the flanger; ■ stops it.',
       'Drag the CENTER fader (0.50–5.0 ms, starts at 2.0 ms) to set the delay the sweep moves around. Named for tape: a thumb on a reel’s flange (rim) slowed one of two copies.',
       'In SWEEP, RATE (0.1 Hz, 0.2 Hz JET, 1 Hz or 5 Hz WARBLE) sets how fast the notches move; DEPTH (30%, 50% or 90%) how far.',
-      'FDBK (FEEDBACK: 0%, 40%, 70% METALLIC or −70% HOLLOW) feeds output back in. MIX: 50% EVEN (dry and delayed copy equal) or 100%. SOURCE: PINK NOISE or WHITE NOISE.',
+      'FDBK (FEEDBACK: 0%, 40%, 70% METALLIC or −70% HOLLOW) feeds the copy back in. MIX: 50% EVEN (dry and delayed copy equal) or 100%. SOURCE: PINK NOISE or WHITE NOISE.',
       'Long-press a key or readout for its lesson entry. Below: HIDE DISPLAY, FULL SCREEN, and LAB NOTES with the response curve and two quick questions.',
     ],
     changes: [
       'The flanger mixes in a copy of your sound 0.5–5 ms late. Where it lands half a cycle late, it cancels the dry sound: a notch. Notches repeat every 1 ÷ delay: every 500 Hz at 2.0 ms.',
-      'The Hz scale runs in octaves, so notches evenly spaced in Hz crowd right, up high.',
+      'On OUT the notches are evenly spaced in Hz, like the teeth of a comb: a comb filter.',
       'The LFO (a slow wobble) moves the delay, so every notch slides at once: the jet. Positive FDBK lifts tall, narrow peaks between them.',
     ],
     teaches: [
@@ -74,7 +74,7 @@ export const FLANGER_SCREEN_GUIDES: Record<FlangerScreenId, ScreenGuide> = {
     ],
     tryThis: [
       'Open LAB NOTES and drag CENTER from 2.0 ms to 0.50 ms: the caption under DESIGNED RESPONSE goes from notches every 500 Hz to every 2000 Hz, and the notches on OUT spread apart.',
-      'Step FDBK from 0% to 70% METALLIC: on OUT the peaks between the notches rise well above the dotted input line and narrow. Listen for the comb starting to ring.',
+      'Step FDBK from 0% to 70% METALLIC: on OUT the peaks between the notches rise well above the dotted IN LEVEL line and narrow. Listen for the comb starting to ring.',
       'Set MIX to 100%: the deep notches vanish, with no dry sound left to cancel. Add FDBK −70% HOLLOW: it sounds hollow only at MIX 100%. At 50% EVEN the same setting draws a nearly flat trace.',
     ],
   },

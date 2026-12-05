@@ -196,7 +196,18 @@ describe('E6 — RT60 / CENTER snaps keep two significant figures', () => {
   });
   test('both faders use it', () => {
     const src = read('screens/lab/fxLabConfigs.tsx');
-    assert.equal((src.match(/snap: snap2sig/g) ?? []).length, 2);
+    // RT60 uses it as is; CENTER (2026-12-04) runs it first, then lets 1.9 … 2.1 ms rest on 2.0 ms.
+    assert.equal((src.match(/snap: snap2sig/g) ?? []).length, 1);
+    assert.match(src, /snap: \(v\) => \{\s*const r = snap2sig\(v\);\s*return Math\.abs\(r - 2\) < 0\.15 \? 2 : r;\s*\},/);
+    const centerSnap = (v: number) => {
+      const r = snap2sig(v);
+      return Math.abs(r - 2) < 0.15 ? 2 : r;
+    };
+    for (let v = 0.5; v <= 5; v += 0.013) {
+      const s = centerSnap(v);
+      assert.ok(fmt2sig(s).replace('.', '').replace(/^0+/, '').length >= 2, `${fmt2sig(s)} keeps 2 s.f.`);
+    }
+    assert.deepEqual([1.8, 1.9, 2.1, 2.2].map(centerSnap), [1.8, 2, 2, 2.2]);
   });
 });
 

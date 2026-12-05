@@ -1,223 +1,445 @@
 /**
  * Every walk follows docs/walkthrough/CALLOUT_RULEBOOK.md
  *
- * FLANGER · EXPLORE walkthrough (wave 1, owner go 2026-11-29). Built to the
- * builder guide (Downloads/2026-11-29_WALKTHROUGH_LESSONS_AND_BUILDER_GUIDE.md,
- * Part 2) and the rulebook. The Try steps are the lab's own GUIDED STEPS
- * (content.ts flanger.steps), word for word; this file adds only their wiring.
+ * FLANGER · EXPLORE walkthrough, rebuilt 2026-12-04 to the standard the owner
+ * signed off for the Compression lab that day, as the Gate, Limiter and Chorus
+ * labs were (builder guide START HERE rows 2 to 9: the truth sheet, the
+ * numbers table, the display finished BEFORE the words, then the words;
+ * rulebook 43 to 71). The Try steps are the lab's own GUIDED STEPS (content.ts
+ * flanger.steps), word for word; this file adds only their wiring. Pure data
+ * (no React): test/walkthroughFlanger_20261129.test.ts imports it.
  *
- * Names (FxLabScreen fxWalkName: the dock label in lower case, letters and
- * digits only): CENTER DELAY (short CENTER) → center, the one fader, so the
- * lane is `lane:center`; RATE → rate and DEPTH → depth, both inside the SWEEP
- * group key → `key:sweep`, their chips `chip:rate` / `chip:depth`; FEEDBACK
- * (short FDBK) → fdbk; MIX → mix; SOURCE → src (values 'pink' / 'white').
- * Readouts (BezelReadouts cellName): CENTER → bezel:center, SWEEP (it shows
- * RATE) → bezel:sweep, FDBK → bezel:fdbk. MIX has no readout cell: its value
- * shows on the MIX key itself.
+ * THE PAGE (fxLabConfigs.tsx flangerConfig, FxLabScreen fxWalkName):
+ *   dock, in order: CENTER (the `CENTER DELAY` param, short label CENTER: the
+ *   teaching slider, on the lane when the page opens: 0.50 … 5.0 ms, two
+ *   figures, resting on 2.0 from 1.9 to 2.1; opens at 2.0) · SWEEP (one key,
+ *   two rows: RATE 0.1 / 0.2 Hz JET / 1 / 5 Hz WARBLE, opens on 0.2; DEPTH
+ *   30% 0.3 / 50% 0.5 / 90% 0.9, opens on 50%) · FDBK (the `FEEDBACK` param:
+ *   0% / 40% 0.4 / 70% METALLIC 0.7 / −70% HOLLOW −0.7; opens on 40%) · MIX
+ *   (50% EVEN 0.5 / 100% 1.0; opens on 50% EVEN) · SOURCE (PINK NOISE / WHITE
+ *   NOISE; opens on PINK). Walk names center · sweep (chips `chip:rate`,
+ *   `chip:depth`) · fdbk · mix · src; source 'pink' / 'white'. Readouts:
+ *   `bezel:center`, `bezel:sweep` (it shows RATE), `bezel:fdbk`.
  *
- * Exact chip values (fxLabConfigs.tsx flangerConfig) every done rule uses:
- *   CENTER fader 0.5–5 ms, log, snap2sig (0.50 … 0.99, then 1.0 … 5.0);
- *   RATE 0.1 · 0.2 (0.2 Hz JET) · 1 · 5 (5 Hz WARBLE);
- *   DEPTH 0.3 · 0.5 · 0.9;
- *   FDBK 0 · 0.4 · 0.7 (70% METALLIC) · -0.7 (−70% HOLLOW);
- *   MIX 0.5 (50% EVEN) · 1.0 (100%).
+ * THE TRUTH SHEET (rule 59; the full sheet is in the report
+ * Downloads/2026-12-04_FLANGER_GUIDE_EVERY_LINE_GRADED; the model is
+ * flangerScope.ts; test/walkthroughFlanger re-runs every number):
+ *   A flanger adds to the original sound a COPY that is a few ms late. At a
+ *   frequency where the copy is half a wave late it is exactly opposite the
+ *   original: the two cancel, and the level dips. Those frequencies are
+ *   0.5/τ, 1.5/τ, 2.5/τ …, so the dips are 1/τ apart: 1000 ÷ the delay in ms,
+ *   in Hz, evenly spaced (a comb). The delay never rests: it swings around
+ *   CENTER, RATE times each second, by 0.85 × DEPTH × CENTER each way (the
+ *   engine's law, Effects.hpp ModEffect: τ = CENTER + DEPTH·0.85·CENTER·
+ *   sin(2π·RATE·t)), so the whole comb squeezes together and stretches apart.
+ *   FDBK sends the copy around again (wet = x(t−τ) + FDBK·wet(t−τ)): at the
+ *   frequencies between the dips each trip lines up with the last, so the
+ *   tops grow taller and narrower. A negative FDBK flips the copy each trip:
+ *   at MIX 100% tall tops then stand where the dips were; at MIX 50% EVEN
+ *   shallow dips sit where the tops were. OUT = (1 − MIX)·original +
+ *   MIX·copy: equal amounts cancel completely at FDBK 0% (with FDBK 40% a
+ *   full cancel would need MIX 58%); the copy alone has nothing to cancel
+ *   against.
+ *   STEREO: the engine runs the right channel's swing a quarter of a swing
+ *   ahead of the left's. The display draws the left channel. At MIX 100% with
+ *   FDBK 0% each ear gets one late copy and nothing dips, but wherever the two
+ *   channels mix (a phone's speakers, in the air) the two copies cancel each
+ *   other in places: step 4 says so. The two delays are equal twice in each
+ *   swing, so the STEREO card says "mostly".
  *
- * DISPLAY GEOMETRY (fxAnim.tsx SpectrumFlow inside FlowScene): the scene is
- * FLOW_H = 118 pt tall in the 160 pt 'S' glass; the green FLANGER stage stands
- * at STAGE_FRAC = 0.42 of the width. IN (the noise going in) runs from
- * inX0 = 8 to inX1 = stage − 18; OUT (DIPS = CANCELED HERE, the amber trace
- * over the dotted input line) from outX0 = stage + 14 to w − 8. So, as on
- * Delay, `glass:in` = x 0 → 0.40 and `glass:out` = x 0.43 → 1.0, over the
- * scene's height (≈ 0.12 → 0.88 of the glass).
+ * THE NUMBERS TABLE (rule 45: every value looks different):
+ *   COPY DELAY (shortest to longest) and DIPS EVERY (closest to farthest):
+ *     CENTER 0.50: 30% 0.37–0.63 ms · 1594–2685 Hz
+ *                  50% 0.29–0.71 ms · 1404–3478 Hz
+ *                  90% 0.12–0.88 ms · 1133–8511 Hz
+ *     CENTER 2.0:  30% 1.49–2.51 ms ·  398–671 Hz
+ *                  50% 1.15–2.85 ms ·  351–870 Hz
+ *                  90% 0.47–3.53 ms ·  283–2128 Hz
+ *     CENTER 5.0:  30% 3.73–6.28 ms ·  159–268 Hz
+ *                  50% 2.88–7.13 ms ·  140–348 Hz
+ *                  90% 1.18–8.83 ms ·  113–851 Hz
+ *   Tops / dips against IN LEVEL, dB:
+ *     MIX 50% EVEN: FDBK 0% 0 / a full cancel · 40% +2.5 / −16.9 ·
+ *                   70% METALLIC +6.7 / −13.7 · −70% HOLLOW +1.3 / −2.0
+ *     MIX 100%:     FDBK 0% flat on IN LEVEL (no dips: DIPS reads NONE) ·
+ *                   40% +4.4 / −2.9 · ±70% +10.5 / −4.6
+ *   The OUT graph: 0 to 4000 Hz in even steps; +20 dB at its top, −20 dB at
+ *   its floor (a full cancel runs off the floor).
+ *   The COPY DELAY graph: the last 10 s on a 0 to 9 ms scale: 2 swings at
+ *   0.2 Hz JET (one takes 5 s), 50 at 5 Hz WARBLE.
  *
- * WHAT THE DISPLAY SHOWS (flangerScreenGuides.ts header, the engine's own law):
- * at MIX 50% EVEN the notches cut deep below the dotted line for FDBK 0%, 40%
- * and 70% METALLIC; at FDBK −70% HOLLOW with MIX 50% EVEN the trace is nearly
- * flat; at MIX 100% only ripples (FDBK 40%) or the hollow comb (FDBK −70%).
- * So every line that says "notches" needs MIX on 50% EVEN and FDBK not on
- * −70% HOLLOW (NOTCHES_SHOW below).
+ * WHAT THE STEPS NEED. Every NOTICE reads the DRAWING and the numbers beside
+ * the COPY DELAY graph, which come from the settings alone: steps 2 to 6
+ * complete with the sound off, on the web, and with Show me (rule 65). Step
+ * 1's DO presses play, so its done rule has ▶; on the web ▶ is blocked and
+ * the card shows NEXT. No step sends the learner to LAB NOTES.
+ *
+ * THE DISPLAY'S PARTS are spots the drawing registers by name (fxAnim
+ * FlangerFlow `flanger.wave` · `flanger.in` · `flanger.out` · `flanger.graph`
+ * · `flanger.dips`), never shares of the glass (rule 41).
  */
 import { FLANGER_SCREEN_GUIDES } from '../flangerScreenGuides';
 import { controlCard, tourWith } from '../../../features/lab/walkthrough/defaultTour';
 import type { Requirement, Walk } from '../../../features/lab/walkthrough/types';
 import { stepsWith } from './stepsWith';
 
-/** The deep notches on the OUT side need the dry sound at an even balance … */
-const MIX_EVEN: Requirement = {
-  rule: { param: 'mix', eq: 0.5 },
-  restore: 'Tap MIX and pick 50% EVEN.',
-  tap: ['key:mix', 'chip:mix'],
-};
-/** … and FDBK (FEEDBACK) off −70% HOLLOW, which at 50% EVEN draws a nearly flat trace. */
-const FDBK_NOT_HOLLOW: Requirement = {
-  rule: { param: 'fdbk', min: 0 },
-  restore: 'Tap FDBK (FEEDBACK) and pick 0%, 40% or 70% METALLIC.',
-  tap: ['key:fdbk', 'chip:fdbk'],
-};
-const NOTCHES_SHOW: Requirement[] = [MIX_EVEN, FDBK_NOT_HOLLOW];
+/**
+ * What the words assume is on screen (walkthrough/requires.ts). While one is
+ * not met, a card gives way to its restore line. A restore line can show at
+ * any time, so it writes out every short form it uses.
+ */
+export const FLANGER_NEEDS = {
+  /** Deep dips need equal amounts of the original sound and the copy … */
+  mixEven: {
+    rule: { param: 'mix', eq: 0.5 },
+    restore: 'To see the dips, tap MIX and pick 50% EVEN.',
+    tap: ['key:mix', 'chip:mix'],
+  },
+  /** … and FDBK off −70% HOLLOW, which at 50% EVEN draws an almost flat line. */
+  fdbkNotHollow: {
+    rule: { param: 'fdbk', min: 0, show: 0.4 },
+    restore: 'To see the dips, tap FDBK (FEEDBACK) and pick 40%.',
+    tap: ['key:fdbk', 'chip:fdbk'],
+  },
+  /** "Level with 0 dB on IN" is PINK NOISE's flat line; WHITE NOISE rises to the right. */
+  pink: {
+    rule: { state: 'source', eq: 'pink' },
+    restore: 'To see a flat line on IN, tap SOURCE and pick PINK NOISE.',
+    tap: ['key:src', 'chip:src'],
+  },
+} satisfies Record<string, Requirement>;
+
+const DIPS_SHOW: Requirement[] = [FLANGER_NEEDS.mixEven, FLANGER_NEEDS.fdbkNotHollow];
+
+/** The values a step's NOTICE counts on, asked for only while one is off (a
+ *  `keep`), in dock order. CENTER rests on 2.0 ms from 1.9 to 2.1. A tap on a
+ *  key whose settings are already open closes them, so the SWEEP hints say
+ *  "if its settings are closed". */
+const KEEP = {
+  center2: { rule: { param: 'center', near: 2, tol: 0.01 }, hint: 'First, drag the CENTER slider to 2.0 ms.' },
+  rateJet: { rule: { param: 'rate', eq: 0.2 }, hint: 'First, tap SWEEP if its settings are closed, and under RATE pick 0.2 Hz JET.' },
+  depth50: { rule: { param: 'depth', eq: 0.5 }, hint: 'First, tap SWEEP if its settings are closed, and under DEPTH pick 50%.' },
+  fdbk40: { rule: { param: 'fdbk', eq: 0.4 }, hint: 'First, tap FDBK and pick 40%.' },
+  mix50: { rule: { param: 'mix', eq: 0.5 }, hint: 'First, tap MIX and pick 50% EVEN.' },
+  // "The dips no longer reach the bottom" (step 5) is PINK NOISE: on WHITE NOISE
+  // the line is lower at the left, and the lowest dip still runs off the floor.
+  pink: { rule: { state: 'source', eq: 'pink' }, hint: 'First, tap SOURCE and pick PINK NOISE.' },
+} as const;
 
 export const FLANGER_WALK: Walk = {
   id: 'flanger.explore',
-  version: 1,
+  version: 2,
   title: 'FLANGER LAB',
   intro: FLANGER_SCREEN_GUIDES.explore.intro,
-  // The opening card: calm, no controls named (rule 2).
+  // The opening card (rule 2): calm, no controls or screen parts named.
   walkIntro: {
-    learn: 'How a very short delay makes quiet gaps in a sound, and how moving them sounds like a jet.',
-    next: 'You’ll set the sweep yourself and see each change as it happens.',
+    learn: 'How a very short delay makes quiet dips in a sound, and how moving them sounds like a jet.',
+    next: 'You’ll set how the delay moves yourself, and see each change as it happens.',
   },
   // The end card's "run this guide again" line: the big button, then the header ⓘ.
   freeTapTargets: ['guideMe', 'info'],
   // Rule 27: written out the first time each appears.
-  abbreviations: { FDBK: 'FEEDBACK', ms: 'milliseconds', Hz: 'hertz' },
-  tour: tourWith({
-    display: {
-      line: 'The display: noise enters at IN, passes the green FLANGER stage and leaves at OUT. At OUT the amber line dips below the dotted input line. Each dip (a notch) is a frequency a late copy cancels.',
-      introduces: ['display'],
-      requires: NOTCHES_SHOW,
+  abbreviations: { FDBK: 'FEEDBACK', ms: 'milliseconds', Hz: 'hertz', dB: 'decibels' },
+  tour: [
+    ...tourWith({
+      display: {
+        line: 'On the display, noise (a steady hiss) goes IN, through the FLANGER and OUT. IN and OUT are each a frequency graph: low (deep) frequencies at the left, high (bright) ones at the right.',
+        introduces: ['display'],
+        // True on either source and at every setting: assumes nothing.
+        requires: [],
+      },
+    })
+      .slice(0, 1)
+      // Rule 40: only the two frequency graphs are lit; the COPY DELAY graph
+      // is covered until its own card explains it.
+      .map((c) => ({ ...c, anchor: 'flanger.wave' as const, hide: ['flanger.graph' as const] })),
+    // A new fact gets its own card (rule 64): the two scales, each with the
+    // unit written out and explained (rule 62: clear at first sight).
+    {
+      id: 'scales',
+      anchor: 'flanger.wave',
+      hide: ['flanger.graph'],
+      title: 'THE SCALES',
+      line: '1k is 1000 Hz (hertz: vibrations each second). Height is how loud a frequency is: 0 dB (decibels) is the loudness going in, and −10 dB is quieter.',
+      // "0 dB is the loudness going in" is PINK NOISE's flat line; WHITE NOISE crosses 0 dB.
+      requires: [FLANGER_NEEDS.pink],
     },
-    readouts: {
-      line: 'The readouts show CENTER, SWEEP and FDBK (FEEDBACK). They give the delay time, how fast the notches move, and how much sound is sent back in. Long-press one for its lesson.',
-      introduces: ['bezel:center', 'bezel:sweep', 'bezel:fdbk'],
-      // About the readouts, true whatever the settings: assumes nothing.
+    {
+      id: 'copy',
+      anchor: 'flanger.out',
+      hide: ['flanger.graph'],
+      title: 'THE COPY',
+      line: 'The flanger makes a copy of the sound and plays it a tiny bit late: a few ms (milliseconds: thousandths of a second). The bold line on OUT shows the original sound and the copy added together.',
       requires: [],
     },
-  }).concat([
-    // ONE card for CENTER: its key and its slider are one control to the
-    // student (rule 16); CENTER is on the slider when the page opens.
+    // The dotted line, by its name on the drawing, before the dips are read
+    // against it.
+    {
+      id: 'inlevel',
+      // It names the 0 dB mark on IN, so IN is lit too (rule 65).
+      anchor: ['flanger.out', 'flanger.in'],
+      hide: ['flanger.graph'],
+      title: 'IN LEVEL',
+      line: 'The dotted line on OUT is IN LEVEL: how loud the noise was going in, level with 0 dB on IN. Where the bold line is under it, the flanger made that frequency quieter. Above it, louder.',
+      requires: [FLANGER_NEEDS.pink],
+    },
+    {
+      id: 'dips',
+      anchor: 'flanger.out',
+      hide: ['flanger.graph'],
+      title: 'THE DIPS',
+      line: 'At some frequencies the late copy is exactly opposite the original sound: one pushes as the other pulls. There the two cancel, and the bold line on OUT dips. Engineers call each dip a notch.',
+      requires: DIPS_SHOW,
+    },
+    {
+      id: 'comb',
+      anchor: 'flanger.out',
+      hide: ['flanger.graph'],
+      title: 'THE COMB',
+      line: 'The dips are evenly spaced: the same number of Hz from each dip to the next, like the teeth of a comb. Engineers call this pattern a comb filter (a filter makes some frequencies quieter).',
+      requires: DIPS_SHOW,
+    },
+    {
+      id: 'graph',
+      anchor: 'flanger.graph',
+      title: 'THE COPY DELAY GRAPH',
+      line: 'The COPY DELAY graph shows how late the copy is, in ms, over the last 10 seconds. Higher means later. The delay never rests: it swings up and down. NOW is at the right edge.',
+      requires: [],
+    },
+    {
+      id: 'range',
+      anchor: 'flanger.graph',
+      title: 'SHORTEST AND LONGEST',
+      line: 'The two blue numbers, such as 1.15 to 2.85 ms, are the shortest and the longest delay the copy gets. The line on the COPY DELAY graph turns around at those two values.',
+      requires: [],
+    },
+    {
+      id: 'dipsevery',
+      anchor: ['flanger.dips', 'flanger.out'],
+      title: 'DIPS EVERY',
+      line: 'DIPS EVERY shows how far apart the dips are, in Hz: 1000 divided by the delay in ms. At 2 ms that is 500 Hz. The longest delay gives the smaller number, the shortest delay the bigger one.',
+      requires: DIPS_SHOW,
+    },
+    // A new fact gets its own card (rule 64): the movement, after the number
+    // that measures it.
+    {
+      id: 'moves',
+      anchor: ['flanger.out', 'flanger.graph'],
+      title: 'THE COMB MOVES',
+      line: 'As the delay swings, the dips move: a longer delay pulls them closer together, a shorter one spreads them apart. So the whole comb on OUT squeezes and stretches, again and again.',
+      requires: DIPS_SHOW,
+    },
+    // The engine's flanger is stereo (Effects.hpp ModEffect: the right
+    // channel's LFO is a quarter of a swing ahead); the display draws the left
+    // channel's law. The two delays are equal twice in each swing, so
+    // "mostly"; the copy alone with FDBK 0% has no dips, so DIPS_SHOW.
+    {
+      id: 'stereo',
+      anchor: 'flanger.out',
+      title: 'STEREO',
+      line: 'This flanger is stereo: each ear gets its own copy, and the two delays swing at different moments. So the two ears’ dips are mostly at different frequencies. The display draws the left ear’s sound.',
+      requires: DIPS_SHOW,
+    },
+    ...tourWith({
+      readouts: {
+        line: 'The readouts show CENTER, SWEEP and FDBK (FEEDBACK): the delay at the middle of the swing, how often the delay swings, and how much of the copy is fed back in. Long-press one for its lesson.',
+        introduces: ['bezel:center', 'bezel:sweep', 'bezel:fdbk'],
+        // About the readouts, true whatever the settings: assumes nothing.
+        requires: [],
+      },
+    }).slice(1),
+    // ONE card for CENTER: the key and its own slider are one control (rule
+    // 16), already on the slider when the page opens.
     {
       id: 'center',
-      anchor: ['lane:center', 'key:center', 'bezel:center', 'glass:out'],
+      anchor: ['lane:center', 'key:center', 'bezel:center', 'flanger.graph'],
       title: 'CENTER',
-      line: 'CENTER sets the delay time in the middle of the sweep. Drag the slider (or tap − or +) from 0.50 to 5.0 ms (milliseconds). Watch the notches on the OUT side spread apart or move closer together.',
+      line: 'CENTER sets how late the copy is at the middle of its swing: 0.50 to 5.0 ms. Drag the CENTER slider, or tap − and +. A longer delay moves the COPY DELAY line higher and puts the dips closer together.',
       introduces: ['lane:center', 'key:center'],
       tapTargets: ['lane:center'],
-      requires: NOTCHES_SHOW,
+      requires: [],
     },
+    // SWEEP is one key with two rows. Each row's fact has its own card (rule 64).
     controlCard(
       'sweep',
       'key:sweep',
-      'SWEEP',
-      'Tap SWEEP. Two rows of settings open. Pick RATE 0.1 Hz (hertz), 0.2 Hz JET, 1 Hz or 5 Hz WARBLE, and DEPTH 30%, 50% or 90%. RATE sets how fast the notches on the OUT side move. DEPTH sets how far.',
-      ['bezel:sweep', 'glass:out'],
+      'SWEEP: RATE',
+      'Tap SWEEP. Two rows of settings open. RATE sets how many times a second the delay swings. Pick 0.1 Hz, 0.2 Hz JET, 1 Hz or 5 Hz WARBLE. At a higher RATE the graph’s swings are closer together.',
+      ['bezel:sweep', 'flanger.graph'],
       ['key:sweep'],
-      NOTCHES_SHOW,
+      [],
     ),
+    {
+      id: 'depth',
+      anchor: ['key:sweep', 'flanger.graph'],
+      title: 'SWEEP: DEPTH',
+      line: 'DEPTH is in the SWEEP settings too (tap SWEEP if they are closed). It sets how far the delay swings. Pick 30%, 50% or 90%. On 90% the COPY DELAY line swings farthest.',
+      tapTargets: ['key:sweep'],
+      requires: [],
+    },
     controlCard(
       'fdbk',
       'key:fdbk',
       'FDBK (FEEDBACK)',
-      'Tap FDBK. A row of settings opens. Pick 0%, 40%, 70% METALLIC or −70% HOLLOW. FDBK sends the copy back in. At 70% METALLIC the peaks between the notches on the OUT side rise above the dotted line.',
-      ['bezel:fdbk', 'glass:out'],
+      'Tap FDBK (FEEDBACK). A row of settings opens. Pick 0%, 40%, 70% METALLIC or −70% HOLLOW. FDBK sends the copy through the delay again. On 40% and 70%, the tops between the dips get taller and narrower.',
+      ['bezel:fdbk', 'flanger.out'],
       ['key:fdbk'],
-      [MIX_EVEN],
+      [FLANGER_NEEDS.mixEven],
     ),
+    // "The dips are deepest" on 50% EVEN holds with FDBK at 0% or above; on
+    // −70% HOLLOW the 100% setting has the deeper dips (−4.6 against −2.0 dB).
     controlCard(
       'mix',
       'key:mix',
       'MIX',
-      'Tap MIX. A row of settings opens. Pick 50% EVEN or 100%. 50% EVEN mixes equal amounts of the original sound (the dry sound) and the copy. That makes the notches on the OUT side deep.',
-      ['glass:out'],
+      'MIX sets the balance of the original sound (the dry sound) and the copy. Tap MIX. A row of settings opens. Pick 50% EVEN (equal amounts of both: the dips are deepest) or 100% (the copy alone).',
+      ['flanger.out'],
       ['key:mix'],
-      [FDBK_NOT_HOLLOW],
+      [FLANGER_NEEDS.fdbkNotHollow],
     ),
+    // A new fact gets its own card (rule 64): what the fourth FDBK setting
+    // does. It names both MIX settings, so it comes after the MIX card.
+    {
+      id: 'hollow',
+      anchor: ['key:fdbk', 'bezel:fdbk', 'flanger.out'],
+      title: 'FDBK: −70% HOLLOW',
+      line: '−70% HOLLOW flips the copy upside down each trip through the delay. On MIX 50% EVEN the bold line is almost flat: shallow dips sit where the tops were. On MIX 100% tall tops stand where the dips were.',
+      requires: [],
+    },
     controlCard(
       'src',
       'key:src',
       'SOURCE',
-      'Tap SOURCE. A row of settings opens. Pick PINK NOISE or WHITE NOISE. Watch the noise at IN. PINK NOISE draws a flat line, and WHITE NOISE rises to the right.',
-      ['glass:in'],
+      'Tap SOURCE. A row of settings opens. Pick PINK NOISE (a flat line on IN) or WHITE NOISE (brighter: its line rises to the right). Noise has every frequency, so the whole comb shows.',
+      ['flanger.in'],
       ['key:src'],
       [],
     ),
-    controlCard('play', 'play', 'PLAY', 'Tap the play button at the top to play the noise through the flanger, and tap it again to stop it. The display moves either way, sound on or off.', ['glass:in', 'glass:out'], ['play'], []),
-  ]),
-  // The lab's six GUIDED STEPS (content.ts), wired by position.
+    controlCard(
+      'play',
+      'play',
+      'PLAY',
+      'Tap the play button at the top to hear the flanger; tap it again to stop. The display is a model: it is worked out from the settings, not measured, so it moves with the sound on or off.',
+      ['flanger.in', 'flanger.out'],
+      ['play'],
+      [],
+    ),
+  ],
+  // One wiring entry per guided step, in content.ts order.
   steps: stepsWith('flanger', [
-    // 1 · "Set SOURCE to PINK NOISE and tap ▶ at the start settings."
+    // 1 · "Tap SOURCE if its settings are closed, and pick PINK NOISE. Then tap
+    // the play button at the top to play it." The tour's SOURCE card leaves
+    // the SOURCE settings open, and a second tap would close them: so "if its
+    // settings are closed". The five opening values (the tour may have moved
+    // them) are keeps: asked for only while one is off, and part of the done
+    // rule. The NOTICE reads the drawing (the MODEL), so after NEXT on the web
+    // it still shows.
     {
       id: 'flanger.play',
       doneLine: 'You picked PINK NOISE and pressed play.',
-      done: { all: [{ state: 'source', eq: 'pink' }, { state: 'playing' }] },
-      requires: NOTCHES_SHOW,
-      tapTargets: ['key:src', 'chip:src', 'play'],
-      anchor: ['key:src', 'play', 'glass:in'],
-      noticeAnchor: 'glass:out',
+      done: {
+        all: [
+          { state: 'source', eq: 'pink' },
+          KEEP.center2.rule,
+          KEEP.rateJet.rule,
+          KEEP.depth50.rule,
+          KEEP.fdbk40.rule,
+          KEEP.mix50.rule,
+          { state: 'playing' },
+        ],
+      },
+      keep: [KEEP.center2, KEEP.rateJet, KEEP.depth50, KEEP.fdbk40, KEEP.mix50],
+      requires: [],
+      tapTargets: ['lane:center', 'key:sweep', 'chip:rate', 'chip:depth', 'key:fdbk', 'chip:fdbk', 'key:mix', 'chip:mix', 'key:src', 'chip:src', 'play'],
+      anchor: ['key:src', 'play', 'flanger.in'],
+      noticeAnchor: ['flanger.out'],
     },
-    // 2 · "Drag CENTER down to 0.50 ms, then up to 5.0 ms." The caption rounds
-    // 1 ÷ CENTER: only 0.50 ms reads 2000 Hz and only 5.0 ms reads 200 Hz
-    // (snap2sig: 0.51 → 1961 Hz, 4.9 → 204 Hz), so the ends are exact.
+    // 2 · "Drag the CENTER slider to its lowest setting, 0.50 ms. Watch OUT and
+    // DIPS EVERY. Then drag it to its highest, 5.0 ms." The slider's two ends.
+    // The DIPS EVERY numbers quoted (1404 to 3478, 140 to 348) hold on DEPTH
+    // 50%; the dips show at MIX 50% EVEN with FDBK 40%: all keeps.
     {
       id: 'flanger.spacing',
       doneLine: 'You moved CENTER from 0.50 ms to 5.0 ms.',
-      done: { seq: [{ param: 'center', max: 0.505, show: 0.5 }, { param: 'center', min: 4.95, show: 5 }] },
-      // The caption's "notches every … Hz" shows only below MIX 100%.
-      requires: NOTCHES_SHOW,
-      tapTargets: ['lane:center'],
-      anchor: ['lane:center', 'bezel:center', 'glass:out'],
-      noticeAnchor: ['bezel:center', 'glass:out', 'well:responseCaption'],
-    },
-    // 3 · "Set CENTER back to 2.0 ms and step FDBK from 0% to 70% METALLIC."
-    // ±4 % of 2.0 ms takes only 2.0 (snap2sig: 1.9 and 2.1 lie outside).
-    {
-      id: 'flanger.feedback',
-      doneLine: 'You moved FDBK from 0% to 70% METALLIC.',
-      // MIX 50% EVEN is a `keep` (asked only while it is off) and part of the
-      // done rule, never a `requires`: step 4 sets MIX to 100% while this
-      // NOTICE is still on its card, and a requirement would ask it back.
-      done: { all: [{ param: 'mix', eq: 0.5 }, { param: 'center', near: 2 }, { seq: [{ param: 'fdbk', eq: 0 }, { param: 'fdbk', eq: 0.7 }] }] },
-      keep: [{ rule: { param: 'mix', eq: 0.5 }, hint: 'First, tap MIX and pick 50% EVEN.' }],
+      done: {
+        all: [
+          KEEP.depth50.rule,
+          KEEP.fdbk40.rule,
+          KEEP.mix50.rule,
+          { seq: [{ param: 'center', max: 0.505, show: 0.5 }, { param: 'center', min: 4.95, show: 5 }] },
+        ],
+      },
+      keep: [KEEP.depth50, KEEP.fdbk40, KEEP.mix50],
       requires: [],
-      tapTargets: ['key:mix', 'chip:mix', 'lane:center', 'key:fdbk', 'chip:fdbk'],
-      // MIX lights (with its pulse) only while its keep hint shows: the host
-      // lights a kept value's control then; lit all the time it would point
-      // at a key the DO does not name.
-      anchor: ['lane:center', 'bezel:center', 'key:fdbk', 'bezel:fdbk', 'glass:out'],
-      noticeAnchor: ['bezel:fdbk', 'glass:out'],
+      tapTargets: ['key:sweep', 'chip:depth', 'key:fdbk', 'chip:fdbk', 'key:mix', 'chip:mix', 'lane:center'],
+      anchor: ['lane:center', 'bezel:center', 'flanger.out', 'flanger.dips'],
+      noticeAnchor: ['flanger.out', 'flanger.dips'],
     },
-    // 4 · "Set MIX to 100% with FDBK on 40%." Its own task is all its NOTICE
-    // needs; step 5 moves FDBK on, so no requirement here either.
+    // 3 · "Drag the CENTER slider back to 2.0 ms. Then tap SWEEP and, under
+    // DEPTH, pick 30%. Watch the COPY DELAY graph. Then pick 90%." The ranges
+    // quoted (1.49 to 2.51, 0.47 to 3.53) hold at CENTER 2.0, where the slider
+    // rests from 1.9 to 2.1. Small first, then large: the step leaves DEPTH on
+    // 90%, so the fast swings of step 6 are tall enough to read. No later
+    // NOTICE quotes a range.
+    {
+      id: 'flanger.depth',
+      doneLine: 'You picked DEPTH 30%, then 90%.',
+      done: {
+        all: [KEEP.fdbk40.rule, KEEP.mix50.rule, KEEP.center2.rule, { seq: [{ param: 'depth', eq: 0.3 }, { param: 'depth', eq: 0.9 }] }],
+      },
+      keep: [KEEP.fdbk40, KEEP.mix50],
+      requires: [],
+      tapTargets: ['key:fdbk', 'chip:fdbk', 'key:mix', 'chip:mix', 'lane:center', 'key:sweep', 'chip:depth'],
+      anchor: ['lane:center', 'bezel:center', 'key:sweep', 'flanger.graph'],
+      noticeAnchor: ['flanger.graph', 'flanger.out'],
+    },
+    // 4 · "Tap FDBK and pick 0% from its row of settings. Then tap MIX and pick
+    // 100%. Watch OUT. Then pick 50% EVEN." MIX 100% counts only once FDBK
+    // reads 0% (the seq runs while the rule beside it holds): only then is the
+    // line flat.
     {
       id: 'flanger.wet',
-      doneLine: 'You set MIX to 100% and FDBK to 40%.',
-      done: { all: [{ param: 'mix', eq: 1 }, { param: 'fdbk', eq: 0.4 }] },
-      requires: [],
-      tapTargets: ['key:mix', 'chip:mix', 'key:fdbk', 'chip:fdbk'],
-      anchor: ['key:mix', 'key:fdbk', 'bezel:fdbk', 'glass:out'],
-      noticeAnchor: 'glass:out',
-    },
-    // 5 · "Still at MIX 100%, set FDBK to −70% HOLLOW, then switch MIX to 50% EVEN."
-    // MIX 100% counts only once FDBK reads −70% (the seq runs while the rule
-    // beside it holds), then MIX 50% EVEN finishes it.
-    {
-      id: 'flanger.hollow',
-      doneLine: 'You set FDBK to −70% HOLLOW, then MIX to 50% EVEN.',
-      done: { all: [{ param: 'fdbk', eq: -0.7 }, { seq: [{ param: 'mix', eq: 1 }, { param: 'mix', eq: 0.5 }] }] },
-      // Nothing beyond its own task: step 6 sets FDBK to 40% while this NOTICE
-      // is still on its card, so a requirement on FDBK would ask it back.
+      doneLine: 'You set MIX to 100%, then back to 50% EVEN.',
+      done: { all: [{ param: 'fdbk', eq: 0 }, { seq: [{ param: 'mix', eq: 1 }, { param: 'mix', eq: 0.5 }] }] },
       requires: [],
       tapTargets: ['key:fdbk', 'chip:fdbk', 'key:mix', 'chip:mix'],
-      anchor: ['key:fdbk', 'bezel:fdbk', 'key:mix', 'glass:out'],
-      noticeAnchor: 'glass:out',
+      anchor: ['key:fdbk', 'bezel:fdbk', 'key:mix', 'flanger.out'],
+      noticeAnchor: ['flanger.out', 'flanger.dips'],
     },
-    // 6 · "Set FDBK to 40%, then switch RATE from 0.2 Hz JET to 5 Hz WARBLE."
-    // RATE sits in the SWEEP tray (key:sweep → chip:rate).
+    // 5 · "Tap FDBK and pick 70% METALLIC from its row of settings. Watch OUT.
+    // Then pick 40%." Step 4 leaves FDBK on 0%, so the change shows: dips to
+    // the floor with tops on IN LEVEL become narrow tops 6.7 dB above it, then
+    // lower, wider ones (2.5 dB) on 40%. MIX 50% EVEN and PINK NOISE are keeps.
+    {
+      id: 'flanger.feedback',
+      doneLine: 'You picked FDBK 70% METALLIC, then 40%.',
+      done: { all: [KEEP.mix50.rule, KEEP.pink.rule, { seq: [{ param: 'fdbk', eq: 0.7 }, { param: 'fdbk', eq: 0.4 }] }] },
+      keep: [KEEP.mix50, KEEP.pink],
+      requires: [],
+      tapTargets: ['key:mix', 'chip:mix', 'key:src', 'chip:src', 'key:fdbk', 'chip:fdbk'],
+      anchor: ['key:fdbk', 'bezel:fdbk', 'flanger.out'],
+      noticeAnchor: ['bezel:fdbk', 'flanger.out'],
+    },
+    // 6 · "Tap SWEEP and, under RATE, pick 5 Hz WARBLE. Watch the COPY DELAY
+    // graph. Then pick 0.2 Hz JET." RATE sits in the SWEEP settings (key:sweep
+    // → chip:rate). Step 5 leaves FDBK on 40%, the classic flange; it and MIX
+    // 50% EVEN are keeps, so the comb the NOTICE names is on OUT.
     {
       id: 'flanger.rate',
-      doneLine: 'You switched RATE from 0.2 Hz JET to 5 Hz WARBLE.',
-      done: { all: [{ param: 'fdbk', eq: 0.4 }, { seq: [{ param: 'rate', eq: 0.2 }, { param: 'rate', eq: 5 }] }] },
-      requires: [MIX_EVEN],
-      tapTargets: ['key:fdbk', 'chip:fdbk', 'key:sweep', 'chip:rate'],
-      anchor: ['key:fdbk', 'bezel:fdbk', 'key:sweep', 'bezel:sweep', 'glass:out'],
-      noticeAnchor: ['bezel:sweep', 'glass:out'],
+      doneLine: 'You picked RATE 5 Hz WARBLE, then 0.2 Hz JET.',
+      done: { all: [KEEP.fdbk40.rule, KEEP.mix50.rule, { seq: [{ param: 'rate', eq: 5 }, { param: 'rate', eq: 0.2 }] }] },
+      keep: [KEEP.fdbk40, KEEP.mix50],
+      requires: [],
+      tapTargets: ['key:fdbk', 'chip:fdbk', 'key:mix', 'chip:mix', 'key:sweep', 'chip:rate'],
+      anchor: ['key:sweep', 'bezel:sweep', 'flanger.graph'],
+      noticeAnchor: ['flanger.graph', 'flanger.out'],
     },
   ]),
   freePlay: 'You’ve tried every control. Play freely.',
-  glass: {
-    out: { x: 0.43, y: 0.1, w: 0.57, h: 0.8 },
-    in: { x: 0, y: 0.1, w: 0.4, h: 0.8 },
-  },
-  // RATE and DEPTH live in the SWEEP tray; ▶ and the source have keys of their own.
+  // Owner 2026-12-04 (Compression): the guide must not end by dropping the
+  // learner on the starting screen; say where to go now, by an on-screen name.
+  endNext: 'Next: the CHECK tab has four questions on what you learned.',
+  // RATE and DEPTH live in the SWEEP settings; ▶ and the source have keys of their own.
   paramControls: { rate: 'sweep', depth: 'sweep', source: 'src', playing: 'play' },
   labels: { center: 'CENTER', sweep: 'SWEEP', rate: 'RATE', depth: 'DEPTH', fdbk: 'FDBK', mix: 'MIX', src: 'SOURCE' },
   introduces: ['display', 'bezel:center', 'bezel:sweep', 'bezel:fdbk', 'lane:center', 'key:center', 'key:sweep', 'key:fdbk', 'key:mix', 'key:src', 'play'],
