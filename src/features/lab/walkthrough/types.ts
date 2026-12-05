@@ -229,6 +229,10 @@ export type Walk = {
    *  name (`pingpong` → `color`, the group key that holds it; `playing` →
    *  `play`). Touch lights (touch.ts) use it for a change made in a tray. */
   paramControls?: Record<string, string>;
+  /** Page values set on their control's SLIDER, never by one of its chips
+   *  (the CLICK's `tempo` on SOURCE; Reverb, 2026-12-04): a chip never pulses
+   *  for a rule about one of them (tapTargets.ts leafIsFor). */
+  laneParams?: readonly string[];
   /** Everything new on this page that must get its own callout (H7): every
    *  dock key, every readout and the display. A test checks each one is
    *  named by a Tour card or a step on this page. */

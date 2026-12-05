@@ -1921,6 +1921,41 @@ function revCol(tMid: number, colMs: number, sk: number, P: number, pre: number,
   return [dry, wet];
 }
 
+/** The tank's four first arrivals (Effects.hpp ReverbEffect kBase = 1499 /
+ *  1889 / 2381 / 2833 samples at 48 kHz), in ms after the pre-delay. */
+const REV_TAPS_MS = [31.2, 39.4, 49.6, 59.0];
+/** Each first arrival is a copy of the 5 ms click (Generator.hpp). */
+const REV_PING_MS = 5;
+/** After the fourth arrival the engine is near silent again (its port: 67 to
+ *  77 ms), so the dense wash is drawn from 72 ms on and the fourth block
+ *  stands apart like the other three: four blocks to count. */
+const REV_AFTER_MS = 8;
+
+/** revCol for THE GAP, ENLARGED (under 1 ms a column, 2026-12-04, the
+ *  engineer reader's point): the same model, but a click's four first
+ *  arrivals are drawn one by one, as the engine gives them out (four 5 ms
+ *  copies of the click at 31.2, 39.4, 49.6 and 59.0 ms, each about −12 dB,
+ *  with only the earlier clicks' fading wash between them), where the 1.5 s
+ *  sweep, about 6 ms a column, shows one block. From 72 ms on it is revCol's
+ *  dense tail (the engine is still sparse until about 120 ms: a model). */
+function revColFine(tMid: number, colMs: number, sk: number, P: number, pre: number, decDbS: number, mix: number): number[] {
+  'worklet';
+  const v = revCol(tMid, colMs, sk, P, pre, decDbS, mix);
+  if (sk !== 0) return v;
+  const k = Math.floor((tMid - pre - 31) / P);
+  const tau = tMid - k * P - pre;
+  if (tau < 31 || tau >= REV_TAPS_MS[3] + REV_PING_MS + REV_AFTER_MS) return v;
+  let inPing = false;
+  for (let i = 0; i < 4; i++) {
+    if (tau + colMs / 2 >= REV_TAPS_MS[i] && tau - colMs / 2 < REV_TAPS_MS[i] + REV_PING_MS) inPing = true;
+  }
+  // Inside an arrival: revCol's first-arrival level (read where revCol holds
+  // it, 45 ms in). Between two: only the earlier clicks' wash (read just
+  // before this click's first arrival, and faded by the time since).
+  if (inPing) return [v[0], revCol(tMid - (tau - 45), colMs, sk, P, pre, decDbS, mix)[1]];
+  return [v[0], revCol(tMid - (tau - 30), colMs, sk, P, pre, decDbS, mix)[1] - (decDbS * (tau - 30)) / 1000];
+}
+
 /** The reverb hero's OUT side for one frame — a TRIGGERED SWEEP: x is the
  *  time since the trigger (a click reaching the stage), left → right like a
  *  decay analyser or a DAW, so the decay FALLS to the right. The sweep head
@@ -1928,7 +1963,8 @@ function revCol(tMid: number, colMs: number, sk: number, P: number, pre: number,
  *  except where that would be signal that has not happened yet (blank).
  *  kind 0 = the wet area (closed, from the baseline), 1 = this sweep's top
  *  contour, 2 = the dry part, 3 = the previous sweep's top contour,
- *  4 = the sweep head. */
+ *  4 = the sweep head. `fine` (THE GAP, ENLARGED): the first arrivals one
+ *  by one (revColFine). */
 function revOutPath(
   kind: number,
   now: number,
@@ -1943,6 +1979,7 @@ function revOutPath(
   msPerPx: number,
   top: number,
   base: number,
+  fine?: number,
 ): SkPathT {
   'worklet';
   const p = Skia.Path.Make();
@@ -1976,7 +2013,7 @@ function revOutPath(
       else started = false;
       continue;
     }
-    const v = revCol(T, colMs, sk, P, pre, dec, mix);
+    const v = fine ? revColFine(T, colMs, sk, P, pre, dec, mix) : revCol(T, colMs, sk, P, pre, dec, mix);
     const db = kind === 2 ? v[0] : v[1];
     const hgt = Math.max(0, Math.min(1, (db + REV_RANGE_DB) / REV_RANGE_DB)) * (base - top);
     if (kind === 0) {
@@ -2016,9 +2053,30 @@ function revSweepMs(sk: number, P: number): number {
   return sk === 2 ? REV_WIN_MS : sk === 0 ? P : P * Math.max(1, Math.round(1000 / P));
 }
 
+/** The enlarged view of the GAP under the reverb's sweep spans this long. */
+const REV_GAP_WIN_MS = 200;
+/** The tank's shortest line: the first reflection comes back this long after
+ *  the pre-delay (Effects.hpp kBase[0] = 1499 samples at 48 kHz = 31.2 ms; revCol). */
+const REV_FIRST_MS = 31;
+/** The labeled level lines, dB under the click's own level (the top line). */
+const REV_DB_LINES = [0, 30, 60];
+/** The left gutter that holds their labels. */
+const REV_DB_GUTTER = 40;
+/** The level colors on a dB view whose top is the source's −20 dBFS peak
+ *  (rule 43): red would be 0 dBFS, 20 dB above the top; blue from −60 dBFS down. */
+function RevLevelGradient({ top, pxPerDb }: { top: number; pxPerDb: number }) {
+  return (
+    <LinearGradient
+      start={vec(0, top - 20 * pxPerDb)}
+      end={vec(0, top + 40 * pxPerDb)}
+      colors={LOUDNESS_STOPS.map((st) => st.color)}
+      positions={LOUDNESS_STOPS.map((st) => st.pos)}
+    />
+  );
+}
+
 function ReverbFlow({
   w,
-  h,
   active,
   label,
   rt60,
@@ -2029,7 +2087,6 @@ function ReverbFlow({
   clickAnchor,
 }: {
   w: number;
-  h: number;
   active: boolean;
   label: string;
   rt60: number;
@@ -2040,9 +2097,21 @@ function ReverbFlow({
   /** The heard CLICK train (FxLabScreen), wall-clock ms. */
   clickAnchor?: ClickAnchor;
 }) {
+  const ts = useStageTextScale();
+  // The Compression display's layout, constant for constant: tall where the
+  // glass has the room (the M glass), compact on a short phone's S glass.
+  const glassH = useContext(StageGlassUnitsH);
+  const tall = glassH >= COMP_FLOW_TALL_H - 1;
+  const fillH = tall ? Math.max(COMP_FLOW_TALL_H, Math.floor(glassH)) : COMP_FLOW_H;
+  const hw = tall ? Math.round((fillH - COMP_GR_GAP) * (COMP_WAVE_TALL_H / (COMP_WAVE_TALL_H + COMP_GR_TALL_H))) : COMP_WAVE_H;
+  const grH = tall ? fillH - COMP_GR_GAP - hw : COMP_GR_H;
+  const h = hw;
   const stageX = w * STAGE_FRAC;
   const clock = usePhaseClock(active, 1); // real seconds
-  const inX0 = 6;
+  // The level labels have a gutter of their own at the left edge: the clicks
+  // on IN start right of it, so nothing that moves passes behind the words
+  // (rule 65).
+  const inX0 = REV_DB_GUTTER;
   const inX1 = stageX - 16;
   const outX0 = stageX + 10;
   const outX1 = w - 6;
@@ -2051,7 +2120,7 @@ function ReverbFlow({
    *  At 30 BPM it spans 3 s, the whole 2 s between clicks and more. */
   const winScale = src.kind === 'click' ? (src.windowScale ?? 1) : 1;
   const msPerPx = (REV_WIN_MS * winScale) / (outX1 - outX0);
-  const top = 24;
+  const top = 28;
   const base = h - 20;
   const pxPerDb = (base - top) / REV_RANGE_DB;
   const sk = src.kind === 'click' ? 0 : src.kind === 'burst' ? 1 : 2;
@@ -2123,13 +2192,15 @@ function ReverbFlow({
     }
     // dB guides: the source peak (top) and every 30 dB below it.
     const g = Skia.Path.Make();
-    for (let d = 30; d < REV_RANGE_DB; d += 30) {
+    for (const d of REV_DB_LINES) {
       const y = top + d * pxPerDb;
+      g.moveTo(inX0, y);
+      g.lineTo(inX1, y);
       g.moveTo(outX0, y);
       g.lineTo(outX1, y);
     }
     return { p, marks, g };
-  }, [stageX, msPerPx, outX0, outX1, base, top, pxPerDb, tickMs, labelMs]);
+  }, [stageX, msPerPx, inX0, inX1, outX0, outX1, base, top, pxPerDb, tickMs, labelMs]);
 
   // THE GAP, MARKED (owner 2026-11-15: "build waves 1 thru 3", D62 item
   // RV-03): 0 → 60 ms of PRE-DELAY moved the wash only a few pixels, so a
@@ -2150,45 +2221,188 @@ function ReverbFlow({
   }, [preG, sk, outX0, msPerPx, gapY]);
   const note = sk === 0 ? 'CLICK · dB VIEW' : sk === 1 ? 'SOUND EVENTS · dB VIEW' : 'STEADY NOISE · TRY CLICK';
 
+
+  // ── THE GAP, ENLARGED ──
+  // On the sweep, 1.5 s wide, PRE-DLY 0 → 60 ms moves the wash by a few points
+  // only. The lower panel draws the first REV_GAP_WIN_MS of the same sweep on
+  // a wider time scale, so 0, 20 and 60 ms look different (builder guide, row
+  // 3), with the three numbers that make the gap: PRE-DLY, the 31 ms the
+  // first reflection takes (the tank's shortest line) and their sum.
+  const gut = 96;
+  const gx0 = gut + 8;
+  const gx1 = w - 8;
+  const gLen = gx1 - gx0;
+  const gMsPerPx = REV_GAP_WIN_MS / gLen;
+  const gTop = tall ? 30 : 26;
+  const gBase = grH - 15;
+  const gWetArea = useDerivedValue(() => revOutPath(0, hitNowMs(clock.value, grid.value), sk, grid.value[0], revSweepMs(sk, grid.value[0]), preG.value, decG.value, mixG.value, gx0, gx1, gMsPerPx, gTop, gBase, 1), [clock, grid, sk, preG, decG, mixG, gx0, gx1, gMsPerPx, gTop, gBase]);
+  const gWetTop = useDerivedValue(() => revOutPath(1, hitNowMs(clock.value, grid.value), sk, grid.value[0], revSweepMs(sk, grid.value[0]), preG.value, decG.value, mixG.value, gx0, gx1, gMsPerPx, gTop, gBase, 1), [clock, grid, sk, preG, decG, mixG, gx0, gx1, gMsPerPx, gTop, gBase]);
+  const gWetOld = useDerivedValue(() => revOutPath(3, hitNowMs(clock.value, grid.value), sk, grid.value[0], revSweepMs(sk, grid.value[0]), preG.value, decG.value, mixG.value, gx0, gx1, gMsPerPx, gTop, gBase, 1), [clock, grid, sk, preG, decG, mixG, gx0, gx1, gMsPerPx, gTop, gBase]);
+  const gDry = useDerivedValue(() => revOutPath(2, hitNowMs(clock.value, grid.value), sk, grid.value[0], revSweepMs(sk, grid.value[0]), preG.value, decG.value, mixG.value, gx0, gx1, gMsPerPx, gTop, gBase, 1), [clock, grid, sk, preG, decG, mixG, gx0, gx1, gMsPerPx, gTop, gBase]);
+  const gHead = useDerivedValue(() => revOutPath(4, hitNowMs(clock.value, grid.value), sk, grid.value[0], revSweepMs(sk, grid.value[0]), preG.value, decG.value, mixG.value, gx0, gx1, gMsPerPx, gTop, gBase, 1), [clock, grid, sk, preG, decG, mixG, gx0, gx1, gMsPerPx, gTop, gBase]);
+  // The three spans over the enlarged start: PRE-DLY (the control's amber),
+  // then the 31 ms to the first reflection (gray), and the white GAP bracket
+  // over both. They glide with the wash.
+  const gBarY = gTop - 6;
+  const gPreBar = useDerivedValue(() => {
+    const p = Skia.Path.Make();
+    if (preG.value > 0.5) {
+      p.moveTo(gx0, gBarY);
+      p.lineTo(gx0 + preG.value / gMsPerPx, gBarY);
+    }
+    return p;
+  }, [preG, gx0, gMsPerPx, gBarY]);
+  const gFirstBar = useDerivedValue(() => {
+    const p = Skia.Path.Make();
+    p.moveTo(gx0 + preG.value / gMsPerPx, gBarY);
+    p.lineTo(gx0 + (preG.value + REV_FIRST_MS) / gMsPerPx, gBarY);
+    return p;
+  }, [preG, gx0, gMsPerPx, gBarY]);
+  const gBracket = useDerivedValue(() => {
+    const p = Skia.Path.Make();
+    const x1 = gx0 + (preG.value + REV_FIRST_MS) / gMsPerPx;
+    p.moveTo(gx0, gBarY - 3);
+    p.lineTo(gx0, gBarY - 8);
+    p.lineTo(x1, gBarY - 8);
+    p.lineTo(x1, gBarY - 3);
+    return p;
+  }, [preG, gx0, gMsPerPx, gBarY]);
+  const gRuler = useMemo(() => {
+    const p = Skia.Path.Make();
+    p.moveTo(gx0, gBase);
+    p.lineTo(gx1, gBase);
+    for (let ms = 0; ms < REV_GAP_WIN_MS; ms += 10) {
+      const x = gx0 + ms / gMsPerPx;
+      p.moveTo(x, gBase);
+      p.lineTo(x, gBase + (ms % 50 === 0 ? 4 : 2));
+    }
+    return p;
+  }, [gx0, gx1, gBase, gMsPerPx]);
+
+  // The walk lights the display's parts by name, so the spots stay right at
+  // every size (rule 41).
+  const waveRef = useRef<View>(null);
+  const inRef = useRef<View>(null);
+  const outRef = useRef<View>(null);
+  const gapRef = useRef<View>(null);
+  const countsRef = useRef<View>(null);
+  useGuideRegion('reverb.wave', waveRef);
+  useGuideRegion('reverb.in', inRef);
+  useGuideRegion('reverb.out', outRef);
+  useGuideRegion('reverb.gap', gapRef);
+  useGuideRegion('reverb.counts', countsRef);
+
+  const lbl = (left: number, topY: number, width: number, align: 'left' | 'right' | 'center') => ({
+    left: left * ts, top: topY * ts, width: width * ts, textAlign: align, fontSize: 9 * ts,
+  });
+  const rowY = tall ? [18, 32, 46] : [15, 27, 39];
+  const keyW = gut - 8;
+  const rows: { k: string; v: string; color: string }[] = [
+    { k: 'PRE-DLY', v: `${Math.round(preDelayMs)} ms`, color: AMBER },
+    { k: 'REFLECTION', v: `${REV_FIRST_MS} ms`, color: DIM },
+    { k: 'GAP', v: `${Math.round(preDelayMs) + REV_FIRST_MS} ms`, color: colors.textPrimary },
+  ];
   return (
-    <FlowScene
-      w={w}
-      h={h}
-      label={label}
-      note={note}
-      noteColor={DIM}
-      zeroY={base}
-      overlay={
-        <>
-      {ruler.marks.map((m) => (
-          <GlassText key={m.s} x={m.x} y={base + 5} text={m.s} w={34} />
+    <View>
+      <View ref={waveRef} collapsable={false}>
+        <FlowScene
+          w={w}
+          h={hw}
+          label={label}
+          note={note}
+          noteColor={DIM}
+          zeroY={base}
+          overlay={
+            <>
+              {ruler.marks.map((m) => (
+                <GlassText key={m.s} x={m.x} y={base + 5} text={m.s} w={34} />
+              ))}
+              {REV_DB_LINES.map((d) => (
+                <GlassText key={d} x={4} y={top + d * pxPerDb - 6} text={d === 0 ? '0 dB' : `−${d} dB`} align="left" w={REV_DB_GUTTER - 4} color={colors.textPrimary} size={9} />
+              ))}
+              {sk === 0 ? <GlassText x={outX0 + (preDelayMs + 31) / msPerPx + 3} y={gapY - 8} text="GAP" align="left" w={30} color={colors.textPrimary} /> : null}
+            </>
+          }
+        >
+          <Path path={gapPath} color={colors.textPrimary} style="stroke" strokeWidth={1.2} opacity={0.85} />
+          <Path path={ruler.g} color={DIM} style="stroke" strokeWidth={0.8} opacity={0.7}>
+            <DashPathEffect intervals={[3, 3]} />
+          </Path>
+          <Path path={ruler.p} color={DIM} style="stroke" strokeWidth={1} opacity={0.7} />
+          {sk === 0 ? (
+            <Path path={inPath} color={DIM} style="stroke" strokeWidth={2} strokeCap="round" opacity={0.9} />
+          ) : (
+            <Path path={inPath} color={DIM} style="stroke" strokeWidth={1.4} strokeJoin="round" opacity={0.9} />
+          )}
+          {/* The wash in the level colors (rule 43): its color is its level. */}
+          <Path path={wetArea} opacity={0.26}>
+            <RevLevelGradient top={top} pxPerDb={pxPerDb} />
+          </Path>
+          <Path path={wetOld} style="stroke" strokeWidth={1.2} opacity={0.45}>
+            <RevLevelGradient top={top} pxPerDb={pxPerDb} />
+          </Path>
+          <Path path={wetTop} style="stroke" strokeWidth={1.8} strokeJoin="round">
+            <RevLevelGradient top={top} pxPerDb={pxPerDb} />
+          </Path>
+          <Path path={head} color={colors.textPrimary} style="stroke" strokeWidth={1} opacity={0.35} />
+          {sk === 0 ? (
+            <Path path={dryOut} color={DIM} style="stroke" strokeWidth={2} strokeCap="round" opacity={0.9} />
+          ) : (
+            <Path path={dryOut} color={DIM} style="stroke" strokeWidth={1.2} strokeJoin="round" opacity={0.8} />
+          )}
+        </FlowScene>
+        <View ref={inRef} collapsable={false} pointerEvents="none" style={{ position: 'absolute', left: 0, top: 0, width: (stageX - 8) * ts, height: hw * ts }} />
+        <View ref={outRef} collapsable={false} pointerEvents="none" style={{ position: 'absolute', left: (stageX + 8) * ts, top: 0, width: (w - stageX - 8) * ts, height: hw * ts }} />
+      </View>
+      <View ref={gapRef} collapsable={false} style={{ width: w * ts, height: grH * ts, marginTop: COMP_GR_GAP * ts }}>
+        <Canvas style={{ position: 'absolute', width: w * ts, height: grH * ts }}>
+          <Group transform={[{ scale: ts }]}>
+            <RoundedRect x={0} y={0} width={w} height={grH} r={6} color={BG} />
+            <Path path={gRuler} color={DIM} style="stroke" strokeWidth={1} opacity={0.7} />
+            {sk === 0 ? (
+              <>
+                <Path path={gWetArea} opacity={0.26}>
+                  <RevLevelGradient top={gTop} pxPerDb={(gBase - gTop) / REV_RANGE_DB} />
+                </Path>
+                <Path path={gWetOld} style="stroke" strokeWidth={1.2} opacity={0.45}>
+                  <RevLevelGradient top={gTop} pxPerDb={(gBase - gTop) / REV_RANGE_DB} />
+                </Path>
+                <Path path={gWetTop} style="stroke" strokeWidth={1.8} strokeJoin="round">
+                  <RevLevelGradient top={gTop} pxPerDb={(gBase - gTop) / REV_RANGE_DB} />
+                </Path>
+                <Path path={gHead} color={colors.textPrimary} style="stroke" strokeWidth={1} opacity={0.35} />
+                <Path path={gDry} color={DIM} style="stroke" strokeWidth={2} strokeCap="round" opacity={0.9} />
+                <Path path={gFirstBar} color={DIM} style="stroke" strokeWidth={3} />
+                <Path path={gPreBar} color={AMBER} style="stroke" strokeWidth={3} />
+                <Path path={gBracket} color={colors.textPrimary} style="stroke" strokeWidth={1.2} opacity={0.9} />
+              </>
+            ) : null}
+            <RoundedRect x={0.5} y={0.5} width={w - 1} height={grH - 1} r={5.5} color={FRAME} style="stroke" strokeWidth={1} />
+          </Group>
+        </Canvas>
+        <Text style={[flowStyles.note, { fontSize: 9 * ts, left: 6 * ts, top: 2 * ts, color: colors.textPrimary }]}>THE GAP, ENLARGED</Text>
+        <View ref={countsRef} collapsable={false} pointerEvents="none" style={{ position: 'absolute', left: 4 * ts, top: (rowY[0] - 1) * ts, width: (keyW + 4) * ts, height: (rowY[2] - rowY[0] + 14) * ts }} />
+        {rows.map((r, i) => (
+          <Text key={r.k} style={[flowStyles.stripDim, lbl(6, rowY[i], keyW, 'left'), { color: r.color }]}>{r.k}</Text>
         ))}
-        {sk === 0 ? <GlassText x={outX0 + (preDelayMs + 31) / msPerPx + 3} y={gapY - 8} text="GAP" align="left" w={30} color={colors.textPrimary} /> : null}
-        </>
-      }
-    >
-      <Path path={gapPath} color={colors.textPrimary} style="stroke" strokeWidth={1.2} opacity={0.85} />
-      <Path path={ruler.g} color={ZERO} style="stroke" strokeWidth={0.8} opacity={0.6}>
-        <DashPathEffect intervals={[2, 4]} />
-      </Path>
-      <Path path={ruler.p} color={DIM} style="stroke" strokeWidth={1} opacity={0.7} />
-      {sk === 0 ? (
-        <Path path={inPath} color={DIM} style="stroke" strokeWidth={2} strokeCap="round" opacity={0.9} />
-      ) : (
-        <Path path={inPath} color={DIM} style="stroke" strokeWidth={1.4} strokeJoin="round" opacity={0.9} />
-      )}
-      <Path path={wetArea}>
-        <LinearGradient start={vec(0, top)} end={vec(0, base)} colors={['rgba(255,198,77,0.42)', 'rgba(255,198,77,0.06)']} />
-      </Path>
-      <Path path={wetOld} color={AMBER} style="stroke" strokeWidth={1.2} opacity={0.45} />
-      <FlowGlow path={wetTop} width={1.6} />
-      <Path path={head} color={colors.textPrimary} style="stroke" strokeWidth={1} opacity={0.35} />
-      {sk === 0 ? (
-        <Path path={dryOut} color={DIM} style="stroke" strokeWidth={2} strokeCap="round" opacity={0.9} />
-      ) : (
-        <Path path={dryOut} color={DIM} style="stroke" strokeWidth={1.2} strokeJoin="round" opacity={0.8} />
-      )}
-    </FlowScene>
+        {rows.map((r, i) => (
+          <Text key={`${r.k}v`} {...fitValue(10 * ts)} style={[flowStyles.tag, { fontSize: 10 * ts, letterSpacing: 0.5 * ts, left: 6 * ts, top: (rowY[i] - 1) * ts, width: keyW * ts, textAlign: 'right', color: r.color }]}>
+            {r.v}
+          </Text>
+        ))}
+        {/* Only single clicks have a gap to see: the other sources say so in
+            words (never an empty box). */}
+        {sk === 0 ? null : (
+          <>
+            <Text style={[flowStyles.stripDim, lbl(gx0, (gTop + gBase) / 2 - 13, gLen, 'center')]}>THE GAP IS DRAWN FOR CLICKS</Text>
+            <Text style={[flowStyles.stripDim, lbl(gx0, (gTop + gBase) / 2, gLen, 'center')]}>PICK THE CLICK SOURCE TO SEE IT</Text>
+          </>
+        )}
+        {[50, 100, 150].map((ms) => (
+          <Text key={ms} style={[flowStyles.stripDim, lbl(gx0 + ms / gMsPerPx - 22, gBase + 3, 44, 'center')]}>{`${ms} ms`}</Text>
+        ))}
+      </View>
+    </View>
   );
 }
 
@@ -5137,7 +5351,6 @@ function FlowBody({ model, w, active, grDb, clickAnchor, grLive }: { model: FxAn
       return (
         <ReverbFlow
           w={w}
-          h={h}
           active={active}
           label={label}
           rt60={model.rt60}

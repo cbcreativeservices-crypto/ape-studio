@@ -413,7 +413,7 @@ const REVERB: readonly Q[] = [
       'The room is 60 meters long',
     ],
     correct: 'The reverb tail takes 2 seconds to fall by 60 dB',
-    explanation: 'RT60 is a TIME — where the decay slope crosses −60 dB. How loud the reverb is belongs to MIX, and when it starts belongs to PRE-DELAY.',
+    explanation: 'RT60 is a TIME: how long the decay takes to fall 60 dB from where it starts. How loud the reverb is belongs to MIX, and when it starts belongs to PRE-DELAY.',
     // Lab fix round 2026-11-14, phase 2 (S2): why each wrong option is not right — never the answer.
     why: {
       'The reverb is twice as loud as the dry sound': 'How loud the reverb is belongs to MIX. RT60 is measured in seconds, so it describes a time.',
@@ -447,9 +447,9 @@ const REVERB: readonly Q[] = [
     explanation: 'Soft surfaces absorb high frequencies first, so the tail darkens as it decays. Less damping gives a bright, live space.',
     // Lab fix round 2026-11-14, phase 2 (S2): why each wrong option is not right — never the answer.
     why: {
-      'Brighter and more live, like a tiled bathroom': 'Damping takes highs away from the tail. Compare HF DAMPING at DARK 2k and BRIGHT 12k and watch the tail’s color.',
+      'Brighter and more live, like a tiled bathroom': 'Damping takes highs away from the tail. Compare HF DAMPING at DARK 2k and BRIGHT 12k and watch how soon the wash falls.',
       'Larger, as if the walls had moved farther apart': 'Size mostly comes from RT60, how long the tail lasts. HF DAMPING changes its tone more than its length.',
-      'Closer to the listener, as if the source moved in': 'Distance is mostly MIX: less reverb against the dry sound brings a source forward. Damping changes the tail’s color.',
+      'Closer to the listener, as if the source moved in': 'Distance is mostly MIX: less reverb against the dry sound brings a source forward. Damping changes how bright the tail sounds.',
     },
   },
   {

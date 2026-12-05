@@ -150,7 +150,11 @@ function leafIsFor(walk: Walk, a: string, leaf: DoneRule): boolean {
   const n = leafName(leaf);
   if (n == null) return false;
   const name = tapName(a);
-  if (a.startsWith('chip:')) return n === name || paramControl(walk, n) === name;
+  if (a.startsWith('chip:')) {
+    // A value set on the control's slider, never by a chip (Walk.laneParams).
+    if (walk.laneParams?.includes(n)) return false;
+    return n === name || paramControl(walk, n) === name;
+  }
   return paramControl(walk, n) === name;
 }
 

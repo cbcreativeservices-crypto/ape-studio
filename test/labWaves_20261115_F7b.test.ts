@@ -122,7 +122,10 @@ describe('RV-04 · Reverb’s first pointer speaks of rooms, with the shared RT6
   it('the start', () => {
     const s = RG.explore.intro.start;
     // checker fix 2026-11-15: RT60 opens at 1.5 s (HALL), so the step goes down first, then up.
-    assert.ok(s.startsWith(`Drag ${termWithShort('rt60')} down to a small room, then up toward a big hall, and watch the amber wash on OUT last longer.`), s);
+    // Turned round (2026-12-04, Reverb guide version 2): the wash is drawn in the level colors now, so the pointer
+    // no longer calls it amber (before: "watch the amber wash on OUT last longer").
+    assert.ok(s.startsWith(`Drag ${termWithShort('rt60')} down to a small room, then up toward a big hall, and watch the wash on OUT last longer.`), s);
+    assert.doesNotMatch(s, /amber/);
     assert.match(REVERB, /paramId: P\.rt60[\s\S]*?initial: 1\.5,/);
     assert.doesNotMatch(s, /slope/);
     assert.match(read('src/screens/lab/reverbScreenGuides.ts'), /import \{ termWithShort \} from '\.\.\/\.\.\/features\/lab\/plainTerms\.ts';/);
@@ -161,8 +164,11 @@ describe('RV-03 · a GAP bracket marks pre-delay on the glass', () => {
     assert.doesNotMatch(rev, /BPM · dB VIEW/);
   });
   it('the step and TRY THIS point at the GAP', () => {
-    assert.match(lesson('reverb', 'chorus'), /the GAP bracket over OUT/);
-    assert.match((RG.explore as unknown as { tryThis: string[] }).tryThis[1], /the GAP bracket over OUT stretches/);
+    // Moved (2026-12-04, Reverb guide version 2): the GAP is read as a number in THE GAP, ENLARGED, under the
+    // sweep (before: "the GAP bracket over OUT stretches …"). The bracket on OUT stays (pinned above).
+    assert.match(lesson('reverb', 'chorus'), /At 60 ms, GAP reads 91 ms: the 60 ms you set plus the 31 ms REFLECTION\./);
+    assert.match((RG.explore as unknown as { tryThis: string[] }).tryThis[1], /in THE GAP, ENLARGED, GAP reads 91 ms/);
+    assert.doesNotMatch(lesson('reverb', 'chorus') + (RG.explore as unknown as { tryThis: string[] }).tryThis[1], /the GAP bracket over OUT/);
   });
 });
 

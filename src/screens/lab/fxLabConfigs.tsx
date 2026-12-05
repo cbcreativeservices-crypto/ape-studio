@@ -623,8 +623,8 @@ const reverbConfig: FxLabConfig = {
     'decay: RT60 is WHERE the slope crosses −60 dB — a time, not an amount.',
   // NEW COPY 2026-10-16 (art fix wave) — owner review: says what the display is.
   exploreCaption:
-    'Display: level in decibels (dashed guides 30 dB apart), so a decay is a straight slope. Each click (gray) crosses the stage; after the ' +
-    'pre-delay gap the reverb (amber) arrives and falls 60 dB in RT60 or sooner: HF DAMPING dulls the tail on every trip around ' +
+    'Display: level in decibels (dashed lines at 0, −30 and −60 dB), so a decay is a straight slope. Each click (gray) crosses the stage; after the ' +
+    'GAP (the pre-delay plus 31 ms, drawn larger in THE GAP, ENLARGED) the reverb arrives, colored by its level, and falls 60 dB in RT60 or sooner: HF DAMPING dulls the tail on every trip around ' +
     'the reverb, so this 1 kHz click fades fastest with DARK. A longer RT60 is a gentler slope, and the ' +
     // True at every tempo the lab allows (owner 2026-11-25, click tempo): the
     // sweep window is 1.5 beats and re-triggers on EVERY click (fxAnim

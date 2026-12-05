@@ -6,7 +6,10 @@
  * with three tabs, so the guides are keyed by the shell's tab id:
  *   explore — the Rack Unit: the animated decay on the glass (fxAnim
  *             ReverbFlow: IN ▸ · the green REVERB stage · ▸ OUT as a
- *             triggered sweep in a dB view over a seconds ruler), the RT60 /
+ *             triggered sweep in a dB view over a seconds ruler, its lines
+ *             labeled 0 / −30 / −60 dB and the wash in the level colors
+ *             since 2026-12-04; under it THE GAP, ENLARGED: the first 200 ms
+ *             with PRE-DLY, REFLECTION 31 ms and GAP), the RT60 /
  *             PRE / MIX readouts, the RT60 fader and the PRE-DLY / DAMP /
  *             MIX / SOURCE keys, the header ▶, LAB NOTES;
  *   learn   — the reading page (the guided lesson in full, content.ts reverb);
@@ -64,11 +67,11 @@ export const REVERB_SCREEN_GUIDES: Record<ReverbScreenId, ScreenGuide> = {
       // Rooms a beginner knows (owner 2026-11-15: "build waves 1 thru 3", D62
       // item RV-04); the words for RT60 are the shared ones (plainTerms.ts).
       // RT60 opens at 1.5 s, the HALL (checker 2026-11-15): down first, then up.
-      start: `Drag ${termWithShort('rt60')} down to a small room, then up toward a big hall, and watch the amber wash on OUT last longer. Then tap ▶ with SOURCE on CLICK 60 to hear the room grow.`,
+      start: `Drag ${termWithShort('rt60')} down to a small room, then up toward a big hall, and watch the wash on OUT last longer. Then tap ▶ with SOURCE on CLICK 60 to hear the room grow.`,
     },
     seeing: [
       'The glass is a dB VIEW (level in dB). Gray clicks enter at IN ▸ and pass the green REVERB stage. ▸ OUT redraws at each click; its ruler counts seconds since the click.',
-      'On OUT: the gray dry click, then the amber wash (reverb) falling as a straight slope. Dashed guides sit 30 dB apart; the dim line is the previous sweep.',
+      'On OUT: the gray click, then the wash (reverb), colored by level, falling as a straight slope. Lines: 0, −30, −60 dB. THE GAP, ENLARGED: the first 200 ms.',
       'DECAY TIME (RT60), PRE-DLY, MIX: your settings. The line below: the picture is a model.',
     ],
     control: [
@@ -78,8 +81,8 @@ export const REVERB_SCREEN_GUIDES: Record<ReverbScreenId, ScreenGuide> = {
       '▴ HIDE DISPLAY and ⤢ FULL SCREEN sit under the glass. See LAB NOTES for DESIGNED RESPONSE (the decay line and its RT60 marker), THE AUDIO PATH, two CHECK YOURSELF questions and ⓘ GUIDED LESSON.',
     ],
     changes: [
-      'RT60 is how long the wash takes to fall 60 dB: two guide gaps. A longer RT60 means a gentler slope, so tails overlap.',
-      'PRE-DELAY holds the wash back after the dry click, on top of about 31 ms the reverb needs for its first echo.',
+      'RT60 is how long the wash takes to fall 60 dB. A longer RT60 means a gentler slope, so tails overlap.',
+      'PRE-DELAY holds the wash back after the dry click, on top of the 31 ms the reverb needs for its first reflection (REFLECTION).',
       'HF DAMPING dulls the wash on every trip around the reverb, so highs fade sooner than RT60 says: DARK is a soft room, BRIGHT a hard one.',
       'At MIX 100% WET, only the wash is left.',
     ],
@@ -90,7 +93,7 @@ export const REVERB_SCREEN_GUIDES: Record<ReverbScreenId, ScreenGuide> = {
     ],
     tryThis: [
       'With SOURCE on CLICK 60, slide RT60 down to 0.40 s: on OUT the wash sinks to the bottom near the 0.5 s mark. At 6.0 s it falls only a little before the next click, and the tails pile up.',
-      'Open PRE-DLY and pick 60 ms: the GAP bracket over OUT stretches to nearly one 100 ms tick mark after the gray click (60 ms plus the reverb’s 31 ms). At 0 ms it shrinks to about a third of a tick.',
+      'Open PRE-DLY and pick 60 ms: in THE GAP, ENLARGED, GAP reads 91 ms (60 ms plus the reverb’s 31 ms) and the wash starts just before the 100 ms mark. At 0 ms, GAP reads 31 ms.',
       'Bring RT60 to about 1.5 s, open DAMP and pick DARK 2k: the wash nearly reaches the bottom within about 1 s. DESIGNED RESPONSE stays put, because it draws RT60 alone.',
     ],
   },
@@ -156,7 +159,7 @@ export const REVERB_SCREEN_GUIDES: Record<ReverbScreenId, ScreenGuide> = {
       'The same ideas carry into mixing: placing a sound near or far.',
     ],
     tryThis: [
-      'Before you start: two questions offer controls as answers. Try each of those controls on EXPLORE with SOURCE on CLICK 60, and watch the gray click and the amber wash on OUT.',
+      'Before you start: two questions offer controls as answers. Try each of those controls on EXPLORE with SOURCE on CLICK 60, and watch the gray click and the wash on OUT.',
       'For the RT60 question, open FORMULA / CONCEPT on LEARN, then come back.',
     ],
   },

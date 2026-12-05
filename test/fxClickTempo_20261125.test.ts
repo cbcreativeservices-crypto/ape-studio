@@ -440,7 +440,8 @@ describe('3. ratchets: one source of truth, the house fader, the window in beats
     assert.match(DYN, /const grid = useHitGrid\(clock, periodMs, signal\?\.kind === 'hits' \? clickAnchor : undefined\);/);
     assert.match(ANIM, /return \(g\[2\] === 1 \? performance\.now\(\) : c\) - g\[1\];/);
     assert.equal((ECHO.match(/hitNowMs\(clock\.value, (g|grid\.value)\)/g) ?? []).length, 4);
-    assert.equal((REV.match(/hitNowMs\(clock\.value, (g|grid\.value)\)/g) ?? []).length, 6);
+    // +5 (2026-12-04, Reverb guide version 2): THE GAP, ENLARGED's five paths (gWetArea, gWetTop, gWetOld, gDry, gHead) on the same wall clock.
+    assert.equal((REV.match(/hitNowMs\(clock\.value, (g|grid\.value)\)/g) ?? []).length, 11);
     // +3 (owner 2026-12-01, "Same time base"): IN and OUT on the GR graph's sweep, and the COMP glow on the beat.
     // +2 (owner 2026-12-02, "The burst travels through"): the travelling BURST on IN and on OUT;
     // −1 (owner 2026-12-02, "get rid of this ... flashing compressor pulse"): no beat glow on COMP.
@@ -611,11 +612,21 @@ describe('6. words that name ruler marks or the key (third pass, items 5 and 6)'
   const CONTENT = read('src/features/lab/guidedLessons/content.ts');
   const RG = read('src/screens/lab/reverbScreenGuides.ts');
   const HELP = read('src/features/lab/guidedLessons/sourceHelp.ts');
-  it('the reverb steps name the time, not a mark that a tempo can take away', () => {
-    // Age-13 English (rule 34, owner 2026-11-30): plain words, the same times.
-    assert.match(CONTENT, /notice: "At 0\.40 s, the wash drops to the bottom by about 0\.5 s\. At 6\.0 s, it drops only a little before the next click\. So each new wash starts on top of the last one\."/);
-    // Wave 1 walkthrough (owner approved Reverb 2026-11-30): the NOTICE points at the RT60 slider, which is visible, not at DESIGNED RESPONSE under the card.
-    assert.match(CONTENT, /notice: "The wash nearly reaches the bottom within about 1 s, while the RT60 slider still reads about 1.5 s."/);
+  it('the reverb steps name a ruler mark only where the guide keeps the tempo that draws it', () => {
+    // Turned round (2026-12-04, Reverb guide version 2): steps 2, 3 and 5 now name the 0.5 s and 1 s marks, and the
+    // walk KEEPS CLICK TEMPO 60 on each of them (reverbWalk.ts KEEP.tempo60), so no tempo can take the mark away.
+    // Before: "the wash drops to the bottom by about 0.5 s" / "nearly reaches the bottom within about 1 s".
+    assert.match(CONTENT, /notice: "At 0\.40 s, the wash reaches the bottom of OUT near the 0\.5 s mark\. At 6\.0 s, it is still above the −60 dB line at the 1 s mark, where the next click comes\. Each new wash starts on top of the last one\."/);
+    // The NOTICE still points at the RT60 slider, which is visible, not at DESIGNED RESPONSE under the card.
+    assert.match(CONTENT, /notice: "With BRIGHT 12k, the wash meets the −60 dB line a tick or two before the 1 s mark\. With DARK 2k, the wash meets that line sooner, about one tick past the 0\.5 s mark\. RT60 still reads about 1\.5 s\."/);
+    // (Read as text: this file has no .ts resolve hook for the walk's own imports.)
+    const WALK = read('src/screens/lab/walks/reverbWalk.ts');
+    assert.match(WALK, /tempo60: \{ rule: \{ param: 'tempo', eq: 60 \}, hint: 'First, tap SOURCE/);
+    for (const id of ['reverb.range', 'reverb.clock', 'reverb.damping']) {
+      const at = WALK.indexOf(`id: '${id}',`);
+      const block = WALK.slice(at, WALK.indexOf('noticeAnchor:', at));
+      assert.ok(at > 0 && /keep: \[[^\]]*KEEP\.tempo60\]/.test(block), `${id} names a mark but does not keep CLICK TEMPO 60`);
+    }
     assert.match(RG, /the wash nearly reaches the bottom within about 1 s\. DESIGNED RESPONSE stays put/);
     assert.doesNotMatch(CONTENT + RG, /by the 1 s mark/);
   });

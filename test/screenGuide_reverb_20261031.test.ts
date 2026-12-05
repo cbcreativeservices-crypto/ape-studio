@@ -189,8 +189,11 @@ describe('3. each guide quotes its screen’s real names', () => {
     assert.match(ANIM, /const labelMs = Math\.max\(500, rulerStepMs\(500, winScale\)\);\s*const tickMs = 100;/);
     assert.match(ANIM, /for \(let ms = tickMs; ms < 20000; ms \+= tickMs\)/);
     assert.match(ANIM, /marks\.push\(\{ x, s: fmtSeconds\(ms\) \}\)/);
-    assert.match(ANIM, /for \(let d = 30; d < REV_RANGE_DB; d \+= 30\)/);
-    assert.match(ANIM, /<DashPathEffect intervals=\{\[2, 4\]\} \/>/);
+    // Moved (2026-12-04, Reverb guide version 2): the dashed lines are now 0, −30 and −60 dB, each labeled in a
+    // gutter of its own (before: `for (let d = 30; d < REV_RANGE_DB; d += 30)`, dashes [2, 4], unlabeled).
+    assert.match(ANIM, /const REV_DB_LINES = \[0, 30, 60\];/);
+    assert.match(ANIM, /for \(const d of REV_DB_LINES\) \{/);
+    assert.match(ANIM, /<DashPathEffect intervals=\{\[3, 3\]\} \/>/);
   });
 });
 
@@ -266,13 +269,18 @@ describe('4. the TRY THIS numbers are what the screen draws', () => {
     assert.ok(start - end < 22, `6.0 s falls ${(start - end).toFixed(1)} dB of a 90 dB panel`);
     assert.match(REVERB_SCREEN_GUIDES.explore.tryThis[0], /slide RT60 down to 0\.40 s: on OUT the wash sinks to the bottom near the 0\.5 s mark\. At 6\.0 s it falls only a little before the next click, and the tails pile up/);
   });
-  it('EXPLORE 2: PRE-DLY 60 ms → the new wash jumps up ~91 ms after the click (nearly one 100 ms tick); 0 ms → ~31 ms (about a third)', () => {
+  it('EXPLORE 2: PRE-DLY 60 ms → GAP reads 91 ms and the new wash jumps up just before the 100 ms mark of THE GAP, ENLARGED; 0 ms → GAP reads 31 ms', () => {
     const g60 = onsetAt(60);
     const g0 = onsetAt(0);
-    assert.ok(g60 >= 88 && g60 <= 95, `60 ms gap = ${g60}`);
+    assert.ok(g60 >= 88 && g60 < 100, `60 ms gap = ${g60}: just before the 100 ms mark`);
     assert.ok(g0 >= 28 && g0 <= 36, `0 ms gap = ${g0}`);
     // owner 2026-11-15: "build waves 1 thru 3" (D62 adoption plan, item RV-03): the GAP bracket marks it on the glass.
-    assert.match(REVERB_SCREEN_GUIDES.explore.tryThis[1], /the GAP bracket over OUT stretches to nearly one 100 ms tick mark after the gray click \(60 ms plus the reverb’s 31 ms\)\. At 0 ms it shrinks to about a third of a tick/);
+    // Moved (2026-12-04, Reverb guide version 2): the step reads the GAP number in THE GAP, ENLARGED (its ruler has a
+    // 100 ms mark) instead of the bracket over OUT (before: "stretches to nearly one 100 ms tick mark … about a third of a tick").
+    assert.equal(REVERB_SCREEN_GUIDES.explore.tryThis[1], 'Open PRE-DLY and pick 60 ms: in THE GAP, ENLARGED, GAP reads 91 ms (60 ms plus the reverb’s 31 ms) and the wash starts just before the 100 ms mark. At 0 ms, GAP reads 31 ms.');
+    assert.match(ANIM, /\{ k: 'GAP', v: `\$\{Math\.round\(preDelayMs\) \+ REV_FIRST_MS\} ms`/);
+    assert.match(ANIM, /\{\[50, 100, 150\]\.map\(\(ms\) => \(/);
+    assert.deepEqual([60, 0].map((p) => p + 31), [91, 31]);
   });
   it('EXPLORE 3: RT60 ≈ 1.5 s with DARK 2k → nearly at the floor by the 1 s mark (NATURAL stays well up); DESIGNED RESPONSE ignores damping', () => {
     for (const rt of [1.4, 1.5, 1.6]) {
@@ -342,7 +350,8 @@ describe('4. the TRY THIS numbers are what the screen draws', () => {
     assert.match(ANIM, /const ldry = mix >= 0\.999 \? -200 : 20 \* Math\.log10\(1 - mix\);/);
     assert.equal(lib.revCol(50000, COL, 0, 1000, 20, decay(1.5, 5500), 1)[0], -200);
     assert.match(REVERB_SCREEN_GUIDES.explore.changes.join(' '), /At MIX 100% WET, only the wash is left/);
-    assert.match(REVERB_SCREEN_GUIDES.explore.changes.join(' '), /about 31 ms the reverb needs for its first echo/);
+    // Moved (2026-12-04, Reverb guide version 2): the 31 ms is named as on the glass, REFLECTION (before: "about 31 ms the reverb needs for its first echo").
+    assert.match(REVERB_SCREEN_GUIDES.explore.changes.join(' '), /the 31 ms the reverb needs for its first reflection \(REFLECTION\)/);
   });
 });
 
@@ -352,7 +361,8 @@ type Pt = [number, number];
 function liftOut(): (kind: number, now: number, sk: number, P: number, TP: number, pre: number, dec: number, mix: number, x0: number, x1: number, msPerPx: number, top: number, base: number) => Pt[][] {
   const m = ANIM_RAW.match(/function revOutPath\([\s\S]*?\n\}\n/);
   assert.ok(m, 'fxAnim.revOutPath not found');
-  const src = m[0].replace(/\): SkPathT \{/, ') {').replace(/:\s*number/g, '');
+  // 2026-12-04, Reverb guide version 2: revOutPath takes an optional last `fine` (THE GAP, ENLARGED only); OUT never passes it.
+  const src = m[0].replace(/\): SkPathT \{/, ') {').replace(/:\s*number/g, '').replace(/\bfine\?/, 'fine');
   const Skia = {
     Path: {
       Make: () => {
@@ -367,7 +377,8 @@ function liftOut(): (kind: number, now: number, sk: number, P: number, TP: numbe
     },
   };
   // eslint-disable-next-line @typescript-eslint/no-implied-eval
-  const f = new Function('Skia', 'revCol', 'REV_RANGE_DB', `${src}\nreturn revOutPath;`)(Skia, lib.revCol, RANGE) as (...a: number[]) => { subs: Pt[][] };
+  const revColFine = () => assert.fail('OUT drew with revColFine');
+  const f = new Function('Skia', 'revCol', 'revColFine', 'REV_RANGE_DB', `${src}\nreturn revOutPath;`)(Skia, lib.revCol, revColFine, RANGE) as (...a: number[]) => { subs: Pt[][] };
   return (...a: number[]) => f(...a).subs;
 }
 describe('4b. OUT draws only what has already happened', () => {

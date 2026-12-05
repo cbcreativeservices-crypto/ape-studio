@@ -728,6 +728,11 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-12-04 22:36 · ccode · ebebbf38
+changed: Distortion guide (step by step) to the Compression standard: under the wave the display has a FREQUENCY GRAPH of the sound at OUT (100 Hz to 20 kHz; the white NOTE, the amber HARMONICS, the purple ALIASES, with their counts), from the new model distScope.ts (the engine's law); a change of a setting travels from the DRIVE stage across OUT; walks/distortionWalk.ts version 2 (17 tour cards, five steps, none needing the sound: OVERSAMPLING is now SEEN on SINE 5 kHz, ALIASES 7 with OFF and 3 with ON); content.ts distortion block, distortionScreenGuides.ts, the captions and the CHECK reply agree with it; the readout under MIX reads "bent part". Three older tests that held "OVERSAMPLING is not drawn" are turned round with a dated note. Report: Downloads/2026-12-04_DISTORTION_GUIDE_EVERY_LINE_GRADED.html. Not published; not heard on a phone.
+affects other side: nothing (JS, learner text and tests; no server, no native code).
+needs: [MD:D91] owner's review of the report; his picks on its HOLD 1 to 9.
+
 ### 2026-12-04 21:35 · ccode · c4c3cf9d
 changed: Phaser guide (step by step) to the Compression standard: the Phaser has its own drawing (PhaserFlow, phaserScope.ts, the engine's law): IN and OUT as frequency graphs (20 Hz to 20 kHz, 0 dB and −10 dB marks, a dotted IN LEVEL line on OUT), and under them a SWEEP graph (the frequency the dips are grouped around over the last 10 s, its range in Hz, the DIPS count); the owner's title DIPS = CANCELED HERE and his sound-off line stay; walks/phaserWalk.ts (17 tour cards, six steps, none needing the sound); content.ts phaser block, phaserScreenGuides.ts and the phaser captions agree with it; the CENTER slider rests on 1000 Hz from 950 to 1050. In the Flanger and Chorus guides, reminder and DO lines now say "if its settings are closed" for a key whose row may be open, and name the row ("in the RATE row"). Report: Downloads/2026-12-04_PHASER_GUIDE_EVERY_LINE_GRADED.html. Not published; not heard on a phone.
 affects other side: nothing (JS, learner text and tests; no server, no native code).
