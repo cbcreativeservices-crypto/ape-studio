@@ -730,8 +730,8 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ### 2026-12-05 15:42 · ccode · b714fc5c
 changed: Compression: the white NOW line stays on screen, IN -> COMP -> OUT, then waits at the right (owner 2026-12-05) [MD:D91]
-affects other side: <FILL — what A (backend) must re-read or adjust, or "nothing">
-needs: <FILL — what you need from A, or "nothing">
+affects other side: nothing (lab drawing only; no server, no learner text)
+needs: nothing
 
 
 ### 2026-12-05 15:42 · ccode · 7e2374d6
