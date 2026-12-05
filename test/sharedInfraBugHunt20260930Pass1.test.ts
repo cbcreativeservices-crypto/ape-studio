@@ -47,7 +47,7 @@ describe('P1 — a dialog over the audio gate popup is drawn inside it', () => {
   test('every gate popup is a host as the gate publisher, skipped by the gate itself', () => {
     assert.match(gate, /const hostOpen = useModalHostOpen\('gate'\)/);
     const roots = [...gate.matchAll(/<Modal[\s\S]*?>/g)].map((m) => m[0]);
-    assert.equal(roots.length, 2);
+    assert.equal(roots.length, 3); // explain + onPurpose (2026-12-05) + hold
     for (const r of roots) {
       assert.match(r, /overlayPublisher="gate"/);
       assert.doesNotMatch(r, /hostsOverlays=\{false\}/);

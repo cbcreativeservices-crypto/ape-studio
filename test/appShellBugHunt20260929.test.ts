@@ -112,7 +112,8 @@ describe('A2 — gate popups are hosted inside an open Modal', () => {
   // count skips — see sharedInfraBugHunt20260930Pass1.
   test('the gate\'s own root Modals show only when no host is open, as the gate publisher', () => {
     const roots = [...gate.matchAll(/<Modal[\s\S]*?>/g)].map((m) => m[0]);
-    assert.equal(roots.length, 2, 'expected the explain + hold root Modals');
+    // + the one-time 'onPurpose' card (owner 2026-12-05, audioOnPurposeIntro_20261205).
+    assert.equal(roots.length, 3, 'expected the explain + onPurpose + hold root Modals');
     for (const r of roots) {
       assert.match(r, /overlayPublisher="gate"/);
       assert.match(r, /&& rootShown\}/);

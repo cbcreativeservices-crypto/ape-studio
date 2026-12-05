@@ -51,6 +51,15 @@ import { soundSafetyFullText } from './soundSafetyText';
 import { isAcknowledged, loadSoundSafetyAck, noteSoundSafetyDeclined, recordSoundSafetyAck } from './soundSafetyAck';
 import { optionalModule } from '../tools/capture/optionalModule';
 
+/** The one-time "professionals take sound seriously" card (owner 2026-12-05),
+ *  loaded on the first PROCEED only: the app-start graph is capped at 260
+ *  modules (perfStartTrim_20261004), so nothing is added to app start. */
+type OnPurposeModule = typeof import('./audioOnPurposeIntro');
+function onPurposeModule(): OnPurposeModule {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  return require('./audioOnPurposeIntro') as OnPurposeModule;
+}
+
 /** The running build's version, for the acknowledgment record.
  *
  *  Behind `optionalModule` in the house idiom: expo-application ships in builds
@@ -98,7 +107,9 @@ export function useAudioOutputGate(): GateApi {
  * the per-session explain → hold. Declining it leaves the app muted exactly as
  * declining any other step does.
  */
-type Phase = 'closed' | 'safety' | 'explain' | 'hold';
+// 'onPurpose' (owner 2026-12-05) is the ONE-TIME teaching card shown the
+// first time ever, right before the hold (audioOnPurposeIntro.ts).
+type Phase = 'closed' | 'safety' | 'explain' | 'onPurpose' | 'hold';
 
 export function AudioOutputGate({ children }: { children: React.ReactNode }) {
   const [phase, setPhase] = useState<Phase>('closed');
@@ -447,6 +458,35 @@ export function AudioOutputGate({ children }: { children: React.ReactNode }) {
     })();
   };
 
+  /** PROCEED → the hold, through the one-time teaching card the first time
+   *  ever (owner 2026-12-05). A read that failed or stalled skips the card,
+   *  never the hold. Fenced like acceptSafety: a CLOSE meanwhile wins. */
+  const toHold = () => {
+    const gen = requestGen.current;
+    let owedCheck: Promise<boolean>;
+    try {
+      owedCheck = onPurposeModule().isAudioOnPurposeOwed();
+    } catch {
+      owedCheck = Promise.resolve(false);
+    }
+    void owedCheck.then(
+      (owed) => {
+        if (requestGen.current !== gen) return;
+        setPhase(owed ? 'onPurpose' : 'hold');
+      },
+      () => {
+        if (requestGen.current === gen) setPhase('hold');
+      },
+    );
+  };
+
+  /** I UNDERSTAND: never again on this device (a refused write is told by the
+   *  shared save notice, and the card simply shows again next time). */
+  const understandOnPurpose = () => {
+    void onPurposeModule().markAudioOnPurposeSeen();
+    setPhase('hold');
+  };
+
   /* POPUP 1 — explain the setting. */
   const explainBody = (
     <View style={styles.backdrop} accessibilityViewIsModal>
@@ -463,7 +503,7 @@ export function AudioOutputGate({ children }: { children: React.ReactNode }) {
         </Text>
         <Pressable
           style={styles.btn}
-          onPress={() => setPhase('hold')}
+          onPress={toHold}
           accessibilityRole="button"
           accessibilityLabel="Proceed to enable audio output"
         >
@@ -476,6 +516,39 @@ export function AudioOutputGate({ children }: { children: React.ReactNode }) {
           accessibilityLabel="Close, keep muted"
         >
           <Text style={styles.btnSecondaryText}>CLOSE</Text>
+        </Pressable>
+      </View>
+    </View>
+  );
+
+  /* POPUP 1b — ONE TIME EVER: professionals turn sound on on purpose
+     (owner 2026-12-05). One button; the scrim and BACK close without sound
+     and without marking it seen, so it comes back next time. */
+  const onPurpose = phase === 'onPurpose' ? onPurposeModule() : null;
+  const onPurposeBody = onPurpose && (
+    <View style={styles.backdrop} accessibilityViewIsModal>
+      <Pressable
+        style={StyleSheet.absoluteFill}
+        onPress={() => settle(false)}
+        accessibilityRole="button"
+        accessibilityLabel="Close, keep muted"
+      />
+      <View style={styles.card}>
+        <Text style={styles.title} accessibilityRole="header">
+          {onPurpose.AUDIO_ON_PURPOSE_TITLE}
+        </Text>
+        {onPurpose.AUDIO_ON_PURPOSE_PARAGRAPHS.map((p) => (
+          <Text key={p} style={styles.body}>
+            {p}
+          </Text>
+        ))}
+        <Pressable
+          style={styles.btn}
+          onPress={understandOnPurpose}
+          accessibilityRole="button"
+          accessibilityLabel="I understand, continue to enable audio output"
+        >
+          <Text style={styles.btnText}>{onPurpose.AUDIO_ON_PURPOSE_BUTTON}</Text>
         </Pressable>
       </View>
     </View>
@@ -596,7 +669,9 @@ export function AudioOutputGate({ children }: { children: React.ReactNode }) {
       )
       : phase === 'explain'
         ? explainBody
-        : holdBody;
+        : phase === 'onPurpose'
+          ? onPurposeBody
+          : holdBody;
   // Android BACK on the HOSTED Sound Safety sheet reaches the host, not the
   // sheet: it is KEEP SOUND OFF all the same, honoured for the session
   // (owner 2026-11-14, "Once per session (Recommended)").
@@ -643,6 +718,18 @@ export function AudioOutputGate({ children }: { children: React.ReactNode }) {
         onRequestClose={() => settle(false)}
       >
         {explainBody}
+      </Modal>
+
+      {/* POPUP 1b — one time ever, before the first hold. */}
+      <Modal accessibilityViewIsModal
+        overlayPublisher="gate"
+        visible={phase === 'onPurpose' && rootShown}
+        transparent
+        animationType="fade"
+        statusBarTranslucent
+        onRequestClose={() => settle(false)}
+      >
+        {onPurposeBody}
       </Modal>
 
       {/* POPUP 2 — the 5-second hold to enable. */}
