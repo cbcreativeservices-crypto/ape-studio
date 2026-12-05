@@ -1361,7 +1361,9 @@ const compConfig: FxLabConfig = {
         { label: '8:1 STRONG', value: 8, blurb: 'Strong: the level barely rises past the threshold. You can hear this one working.' },
         { label: '20:1 ALMOST A WALL', value: 20, blurb: 'Almost a wall: very little gets past the threshold. Here a compressor acts like a limiter.' },
       ],
-      initial: 2, // owner 2026-12-05: "lower the default ratio to 2:1"
+      // Owner 2026-12-05: "lower the default ratio to 2:1", then later the same day
+      // "increase ratio now to 4:1" (THRESH stays −30): GR PEAK 7.5, held part 1.5 dB.
+      initial: 4,
       // Its own slider (owner 2026-12-02): 1:1 (no change) to 20:1, log taper (D75).
       fader: {
         min: 1, max: 20, log: true, snap: compRatioSnap,

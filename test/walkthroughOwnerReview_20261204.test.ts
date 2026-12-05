@@ -46,7 +46,7 @@ const SG = await import('../src/features/lab/walkthrough/segue.ts');
 const F = await import('../src/features/lab/walkthrough/flow.ts');
 const RQ = await import('../src/features/lab/walkthrough/requires.ts');
 const walk = COMPRESSION_WALK!;
-const START = { thresh: -30, ratio: 2, attack: 0.5, release: 30, makeup: 0, source: 'burst', playing: false, tempo: 120 } as Record<string, number | string | boolean>;
+const START = { thresh: -30, ratio: 4, attack: 0.5, release: 30, makeup: 0, source: 'burst', playing: false, tempo: 120 } as Record<string, number | string | boolean>;
 
 describe('2. the CLICK travels: no static bars with a moving bar over them', () => {
   const comp = ANIM.slice(ANIM.indexOf('function CompFlow('), ANIM.indexOf('// A clean sine travels in'));

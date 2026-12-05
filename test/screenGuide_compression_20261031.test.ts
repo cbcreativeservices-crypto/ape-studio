@@ -234,7 +234,7 @@ describe('4. the TRY THIS numbers follow from the lab and the engine', () => {
     const fx = code('modules/ape-dsp/ios/core/Effects.hpp');
     assert.match(code('src/screens/lab/FxLabScreen.tsx'), /const GEN_LEVEL_DB = -20;/);
     assert.match(code('src/screens/lab/FxLabScreen.tsx'), /const GR_POLL_MS = 50;/);
-    assert.match(COMP, /label: 'RATIO', paramId: P\.ratio[\s\S]*?initial: 2, \/\/ owner 2026-12-05/);
+    assert.match(COMP, /label: 'RATIO', paramId: P\.ratio[\s\S]*?initial: 4,/);
     assert.match(COMP, /label: 'ATTACK', paramId: P\.attackMs[\s\S]*?initial: 0\.5,/);
     assert.match(COMP, /label: 'RELEASE', paramId: P\.releaseMs[\s\S]*?initial: 30,/);
     assert.match(fx, /if \(x > env_\) env_ \+= aA \* \(x - env_\);\s*else env_ \+= aR \* \(x - env_\);/);
@@ -246,10 +246,10 @@ describe('4. the TRY THIS numbers follow from the lab and the engine', () => {
   });
   for (const speaker of [false, true]) {
     const route = speaker ? 'phone speaker' : 'headphones';
-    it(`EXPLORE 1 on ${route}: SINE 440 at −30 dB (RELEASE 30, the opening 2:1) holds about 5 dB; −20 dB and above read 0.0`, () => {
-      // at the opening since owner 2026-12-05: RATIO 2:1, ATTACK 0.5 ms
-      const a = run(sine(440), -30, 2, 0.5, 30, speaker);
-      assert.equal(Math.round(a.mn), 5); assert.equal(Math.round(a.mx), 5);
+    it(`EXPLORE 1 on ${route}: SINE 440 at −30 dB (RELEASE 30, the opening 4:1) holds about 7 dB; −20 dB and above read 0.0`, () => {
+      // at the opening (owner 2026-12-05, "increase ratio now to 4:1"): RATIO 4:1, ATTACK 0.5 ms
+      const a = run(sine(440), -30, 4, 0.5, 30, speaker);
+      assert.equal(Math.round(a.mn), 7); assert.equal(Math.round(a.mx), 7); // 7.2 (6 at ATTACK 5, step 4)
       assert.ok(a.mx - a.mn < 0.1, 'it HOLDS (steady tone)');
       for (const thr of [-20, -15, -10]) assert.equal(+run(sine(440), thr, 4, 5, 120, speaker).mx.toFixed(1), 0, `THRESH ${thr}`);
     });
@@ -282,24 +282,24 @@ describe('4. the TRY THIS numbers follow from the lab and the engine', () => {
   it('the guide states exactly those readings', async () => {
     const G = await import('../src/screens/lab/compBurstGr.ts');
     const t = GUIDES.explore.tryThis;
-    assert.match(t[0], /THRESH at −30 dB: GR holds at about 5 dB\. Drag THRESH up to −20 dB: GR falls to 0\.0/);
+    assert.match(t[0], /THRESH at −30 dB: GR holds at about 7 dB\. Drag THRESH up to −20 dB: GR falls to 0\.0/);
     // RATIO is a slider since owner 2026-12-02.
     assert.match(t[1], /drag RATIO: 2:1 about 4 dB, 4:1 about 6, 8:1 about 7, 20:1 about 8/);
     assert.match(COMP, /fader: \{\s*min: 1, max: 20, log: true, snap: compRatioSnap,/);
     assert.match(COMP, /fader: \{ min: 0, max: 12, snap: \(v\) => Math\.round\(v \* 2\) \/ 2, format: compMakeupText, home: 0 \}/);
     // Owner 2026-12-03 ("The attack should change the SLOPE of the GR AND NOT the amount of GR"): no GR PEAK per ATTACK.
-    assert.match(t[2], /On SOUND EVENT 1 kHz at THRESH −30 dB, step ATTACK from 0\.5 ms FAST to 25 ms PUNCH: the loud start comes out about 4 dB louder and GR PEAK falls from 5\.0 to 3\.1 dB\. The held part stays turned down\./);
-    // …and those numbers are the model's, at the opening since owner 2026-12-05 (−30 dB, 2:1)
-    assert.equal(G.compBurstGrPeakDb(-30, 2, 0.5, 30).toFixed(1), '5.0');
-    assert.equal(G.compBurstGrPeakDb(-30, 2, 25, 30).toFixed(1), '3.1');
-    assert.equal(Math.round(G.compBurstOutPeakDb(-30, 2, 25, 30) - G.compBurstOutPeakDb(-30, 2, 0.5, 30)), 4);
+    assert.match(t[2], /On SOUND EVENT 1 kHz at THRESH −30 dB, step ATTACK from 0\.5 ms FAST to 25 ms PUNCH: the loud start comes out about 6 dB louder and GR PEAK falls from 7\.5 to 4\.6 dB\. The held part stays turned down\./);
+    // …and those numbers are the model's, at the opening (owner 2026-12-05: −30 dB, then 4:1)
+    assert.equal(G.compBurstGrPeakDb(-30, 4, 0.5, 30).toFixed(1), '7.5');
+    assert.equal(G.compBurstGrPeakDb(-30, 4, 25, 30).toFixed(1), '4.6');
+    assert.equal((G.compBurstOutPeakDb(-30, 4, 25, 30) - G.compBurstOutPeakDb(-30, 4, 0.5, 30)).toFixed(1), '6.1'); // "about 6 dB louder"
     assert.match(GUIDES.learn.tryThis[0], /12 × \(1 − 1\/4\) = 9 dB of gain reduction, so the output sits 3 dB over the threshold/);
     // …the same kind of sum as the check's first question (8 dB over at 4:1 →
     // '2 dB'), with other numbers, so no guide step hands over that answer
     assert.match(CHECKS, /input rises 8 dB above the threshold[\s\S]*?correct: '2 dB'/);
     for (const gd of Object.values(GUIDES)) assert.doesNotMatch(textOf(gd), /8 ÷ 4|8 dB over at 4:1|8 dB over leaves 2/);
     assert.match(GUIDES.check.tryThis[0], /SINE 440 Hz at THRESH −30 dB and drag RATIO from 2:1 to 20:1: GR grows from about 4 to 8 dB/);
-    assert.match(GUIDES.explore.changes.join(' '), /At the start \(ATTACK 0\.5 ms FAST, RELEASE 30 ms\) GR PEAK reads 5\.0 dB\./);
+    assert.match(GUIDES.explore.changes.join(' '), /At the start \(ATTACK 0\.5 ms FAST, RELEASE 30 ms\) GR PEAK reads 7\.5 dB\./);
     assert.doesNotMatch(textOf(GUIDES.explore), /at the start GR reads 0\.0/);
     assert.match(COMP, /label: 'THRESHOLD', short: 'THRESH'[\s\S]*?initial: -30,/);
     assert.match(COMP, /sources: \[SRC_BURST_1K, srcClick\(120\)/);
@@ -666,7 +666,7 @@ describe('7. the BURST: every SPEED setting shows, and the drawing matches the e
     assert.deepEqual(eng, ENGINE_ON_NOTE);
   });
   it('the guides say it that way: GR PEAK 15.0 dB at the loud start, about 9 dB on the held part; at 25 ms PUNCH the loud start gets through', () => {
-    assert.match(LESSON, /GR PEAK reads 5\.0 dB: the GR graph dips deepest at the loud start\. On the held part it stays about 1 dB down, then climbs back to 0 dB\. On OUT, the sound is lower in volume, shown smaller than on IN\./);
+    assert.match(LESSON, /GR PEAK reads 7\.5 dB: the GR graph dips deepest at the loud start\. On the held part it stays 1\.5 dB down, then climbs back to 0 dB\. On OUT, the sound is lower in volume, shown smaller than on IN\./);
     assert.match(LESSON, /At 25 ms PUNCH, the first moments of the loud start get through: on OUT they come out louder than at FAST, shown taller\. Then the held part is turned down\. At 0\.5 ms FAST, they are turned down too\./);
     // the trigger, in words (owner 2026-12-03: "attack time BEGINS then, once the threshold is passed")
     assert.match(LESSON, /The ATTACK time begins when the sound goes over THRESH\./);
@@ -676,7 +676,7 @@ describe('7. the BURST: every SPEED setting shows, and the drawing matches the e
     assert.doesNotMatch(LESSON.slice(LESSON.indexOf('compression: {'), LESSON.indexOf('gate: {')), /14\.6|12\.7|8\.1 dB|slow motion/);
     assert.match(GUIDES.learn.tryThis[1], /ATTACK 0\.5 ms FAST turns the whole sound event down; 25 ms PUNCH lets its start through/);
     assert.match(GUIDES.explore.seeing.join(' '), /The 0\.8 s SOUND EVENT is a model: a note, loud at first, then fading\. THRESH is one line across IN and OUT\./);
-    assert.match(GUIDES.explore.tryThis[2], /the loud start comes out about 4 dB louder and GR PEAK falls from 5\.0 to 3\.1 dB\. The held part stays turned down\./);
+    assert.match(GUIDES.explore.tryThis[2], /the loud start comes out about 6 dB louder and GR PEAK falls from 7\.5 to 4\.6 dB\. The held part stays turned down\./);
   });
   it('the live GR moves on the BURST: a 50 ms poll reads more than one value', () => {
     const polls = run(burst, -40, 4, 5, 120, false).polls.map((p) => +p.toFixed(1));

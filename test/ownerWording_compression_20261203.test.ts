@@ -92,8 +92,8 @@ const NEW_CARDS: Record<string, string> = {
  *  note he chose that afternoon (NEW). Step 3, RELEASE, was added on his word that evening ("Yes, add it"): NEW. */
 const OWNER_STEPS: Record<number, { do: string; notice: string; why: string }> = {
   4: {
-    do: 'Tap SPEED and, under ATTACK, pick 5 ms. Then set SOURCE to SINE 440 Hz, the RATIO slider to 2:1 and THRESH to −30 dB. Then drag THRESH up to −20 dB.',
-    notice: 'At −30 dB, GR stays at about 4 dB. At −20 dB it falls to 0.0.',
+    do: 'Tap SPEED and, under ATTACK, pick 5 ms. Then set SOURCE to SINE 440 Hz, the RATIO slider to 4:1 and THRESH to −30 dB. Then drag THRESH up to −20 dB.',
+    notice: 'At −30 dB, GR stays at about 6 dB. At −20 dB it falls to 0.0.',
     why: 'The tone’s loudest moments are near −20 dBFS. With THRESH at −20 dB, nothing goes over it, so the compressor turns nothing down.',
   },
   5: {
@@ -116,12 +116,12 @@ const OWNER_DO = {
 const NEW_RELEASE_STEP = {
   do: 'Tap SPEED and, under RELEASE, pick 500 ms. Watch one sound event go through. Then pick 30 ms.',
   notice: 'At 500 ms, the GR graph climbs back slowly: it is not yet at 0 dB when the sound event ends. The held part comes out lower in volume than at 30 ms, shown smaller. At 30 ms, the graph climbs back fast.',
-  why: 'RELEASE sets how fast the compressor lets go: how fast it stops turning the sound down when the sound gets quieter. At 500 ms it lets go slowly, so the held part is turned down more than its own 1 dB: GR is left over from the loud start.',
+  why: 'RELEASE sets how fast the compressor lets go: how fast it stops turning the sound down when the sound gets quieter. At 500 ms it lets go slowly, so the held part is turned down more than its own 1.5 dB: GR is left over from the loud start.',
 };
 const NEW_STEPS: Record<number, { notice: string; why: string }> = {
   1: {
-    notice: 'GR PEAK reads 5.0 dB: the GR graph dips deepest at the loud start. On the held part it stays about 1 dB down, then climbs back to 0 dB. On OUT, the sound is lower in volume, shown smaller than on IN.',
-    why: 'At RATIO 2:1, every 2 dB over THRESH comes out as 1 dB over. The loud start is 10 dB over and is turned down 5 dB. The held part is 2 dB over and is turned down 1 dB. Loud and quiet parts come out closer together.',
+    notice: 'GR PEAK reads 7.5 dB: the GR graph dips deepest at the loud start. On the held part it stays 1.5 dB down, then climbs back to 0 dB. On OUT, the sound is lower in volume, shown smaller than on IN.',
+    why: 'At RATIO 4:1, every 4 dB over THRESH comes out as 1 dB over. The loud start is 10 dB over and is turned down 7.5 dB. The held part is 2 dB over and is turned down 1.5 dB. Loud and quiet parts come out closer together.',
   },
   2: {
     notice: 'At 25 ms PUNCH, the first moments of the loud start get through: on OUT they come out louder than at FAST, shown taller. Then the held part is turned down. At 0.5 ms FAST, they are turned down too.',

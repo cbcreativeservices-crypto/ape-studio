@@ -90,7 +90,7 @@ export const COMPRESSION_SCREEN_GUIDES: Record<CompressionScreenId, ScreenGuide>
     ],
     changes: [
       'Only level over the threshold is turned down: at 4:1, every 4 dB over comes out as 1 dB over (12 dB over comes out as 3).',
-      'ATTACK is how fast it grabs, RELEASE how fast it lets go. At the start (ATTACK 0.5 ms FAST, RELEASE 30 ms) GR PEAK reads 5.0 dB.',
+      'ATTACK is how fast it grabs, RELEASE how fast it lets go. At the start (ATTACK 0.5 ms FAST, RELEASE 30 ms) GR PEAK reads 7.5 dB.',
       'MAKEUP raises the output; GR stays the same.',
       'Every SOURCE peaks near −20 dBFS, so a THRESH at −20 dB or higher does nothing.',
     ],
@@ -100,9 +100,9 @@ export const COMPRESSION_SCREEN_GUIDES: Record<CompressionScreenId, ScreenGuide>
       'A gate or expander works on the other side of the threshold, below it. A limiter is compression with the ratio turned all the way up.',
     ],
     tryThis: [
-      'Set SOURCE to SINE 440 Hz, tap ▶ and put THRESH at −30 dB: GR holds at about 5 dB. Drag THRESH up to −20 dB: GR falls to 0.0, because the tone no longer crosses the threshold.',
+      'Set SOURCE to SINE 440 Hz, tap ▶ and put THRESH at −30 dB: GR holds at about 7 dB. Drag THRESH up to −20 dB: GR falls to 0.0, because the tone no longer crosses the threshold.',
       'Back at −30 dB, drag RATIO: 2:1 about 4 dB, 4:1 about 6, 8:1 about 7, 20:1 about 8 — never past the 10 dB the tone peaks over the threshold.',
-      'On SOUND EVENT 1 kHz at THRESH −30 dB, step ATTACK from 0.5 ms FAST to 25 ms PUNCH: the loud start comes out about 4 dB louder and GR PEAK falls from 5.0 to 3.1 dB. The held part stays turned down.',
+      'On SOUND EVENT 1 kHz at THRESH −30 dB, step ATTACK from 0.5 ms FAST to 25 ms PUNCH: the loud start comes out about 6 dB louder and GR PEAK falls from 7.5 to 4.6 dB. The held part stays turned down.',
     ],
   },
 
