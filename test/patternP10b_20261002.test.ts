@@ -203,6 +203,7 @@ const LESSON_DISPLAY: Record<string, string> = {
 /** Repeating work that animates nothing (or runs once): clocks, engine polls,
  *  audio keepalives, single frames, finite steps. Shrink-only. */
 const NOT_ANIMATION: Record<string, string> = {
+  'src/features/audio/AudioOutputGate.tsx': 'a 250 ms sample of whether the tone generator is sounding, so headphones put on mid-sound can carry it on (2026-12-05); no motion',
   'src/components/detailSwipe.tsx': 'one-frame recentre',
   'src/screens/lab/HarmonicStems.tsx': 'rAF throttle for drag updates — one frame per queued value',
   'src/screens/lab/roomdesign/modules/modExplore.tsx': 'TRACE pulse — finite (TRACE_MS), pressed by the learner',

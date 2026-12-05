@@ -72,6 +72,7 @@ import {
   noteAudioActivity,
   setIdleBypass,
   setOutputSoundingProbe,
+  GEN_SAMPLE_MS,
   outputLostAction,
   ROUTE_SETTLE_MS,
 } from './audioOutputStore';
@@ -239,11 +240,28 @@ export function AudioOutputGate({ children }: { children: React.ReactNode }) {
   // screen's transport to STOPPED (useStopWhenSilenced) instead of RUN over
   // silence, and a restart asks for output again — never straight to the
   // loudspeaker. Builds without the event never fire it.
-  // HEADPHONES PUT ON (owner 2026-12-05, Bluetooth on the Pixel): a stream
-  // lost because the sound MOVED to a private output only stops the sound;
-  // output stays on and the next ▶ plays on the headphones, with no new ask
-  // (audioOutputStore.ts, outputLostAction). The route is read once it has settled.
+  // HEADPHONES PUT ON (owner 2026-12-05, Bluetooth on the Pixel: "our users
+  // need to connect with headphones MUCH easier and consistent"): a stream
+  // lost because the sound MOVED to a private output is not a mute. Once the
+  // route has settled (audioOutputStore.ts, outputLostAction):
+  //   • the tone generator was sounding: it starts again at once, on the
+  //     headphones, with the same source and effect (the engine keeps both);
+  //     the screen never stops, like any music app;
+  //   • nothing to restart (or the restart fails): every sound stops, output
+  //     stays on, and the next ▶ plays on the headphones with no new ask;
+  //   • the route is the loudspeaker, or the headphones went away: the mute,
+  //     as before (never straight to the loudspeaker).
+  // The generator's last sounding moment is sampled here, because the engine
+  // has already stopped it when the event arrives.
   useEffect(() => {
+    let genSoundingAt = 0;
+    const sample = setInterval(() => {
+      try {
+        if (isAudioOutputEnabled() && ApeDsp.genStatus()?.running === true) genSoundingAt = Date.now();
+      } catch {
+        /* no engine: nothing to sample */
+      }
+    }, GEN_SAMPLE_MS);
     let timer: ReturnType<typeof setTimeout> | null = null;
     const off = onOutputLost((e) => {
       const reason = e?.reason;
@@ -252,7 +270,7 @@ export function AudioOutputGate({ children }: { children: React.ReactNode }) {
         panicMuteAudio();
         return;
       }
-      stopAllSound();
+      const wasSounding = Date.now() - genSoundingAt <= GEN_SAMPLE_MS * 3;
       if (timer) clearTimeout(timer);
       timer = setTimeout(() => {
         timer = null;
@@ -262,11 +280,26 @@ export function AudioOutputGate({ children }: { children: React.ReactNode }) {
         } catch {
           route = undefined;
         }
-        if (outputLostAction(reason, route) === 'mute') panicMuteAudio();
+        if (outputLostAction(reason, route) === 'mute') {
+          panicMuteAudio();
+          return;
+        }
+        if (!wasSounding || !isAudioOutputEnabled()) {
+          stopAllSound();
+          return;
+        }
+        // Loaded only now (headphoneRestart.ts): nothing added to app start.
+        // eslint-disable-next-line @typescript-eslint/no-require-imports
+        const { restartGenOnHeadphones } = require('./headphoneRestart') as typeof import('./headphoneRestart');
+        void restartGenOnHeadphones().then((ok) => {
+          if (ok) noteAudioActivity();
+          else stopAllSound();
+        });
       }, ROUTE_SETTLE_MS);
     });
     return () => {
       off();
+      clearInterval(sample);
       if (timer) clearTimeout(timer);
     };
   }, []);

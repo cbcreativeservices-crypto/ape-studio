@@ -342,6 +342,10 @@ const PUBLIC_OR_UNKNOWN = ['', 'unknown', 'speaker', 'receiver', 'builtinspeaker
 /** Wait this long before reading the route (a removal updates it first). */
 export const ROUTE_SETTLE_MS = 300;
 
+/** How often the gate notes that the tone generator is sounding (it is already
+ *  stopped when the event arrives); sounding within 3 samples = restart it. */
+export const GEN_SAMPLE_MS = 250;
+
 /** True when the output route names a private device (headphones, Bluetooth,
  *  USB, line out, …). Unknown or the loudspeaker = false. */
 export function isPrivateRoute(route: string | null | undefined): boolean {

@@ -41,6 +41,10 @@ test('JS: the gate mutes on onOutputLost', () => {
   const gate = readFileSync('src/features/audio/AudioOutputGate.tsx', 'utf8');
   assert.match(gate, /onOutputLost\(\(e\) => \{/);
   assert.match(gate, /Headphones gone[^\n]*\n\s*panicMuteAudio\(\);\s*return;/);
-  assert.match(gate, /if \(outputLostAction\(reason, route\) === 'mute'\) panicMuteAudio\(\);/);
+  assert.match(gate, /if \(outputLostAction\(reason, route\) === 'mute'\) \{\s*panicMuteAudio\(\);\s*return;/);
+  // …and a generator that was sounding starts again on the headphones, through the fence.
+  assert.match(gate, /require\('\.\/headphoneRestart'\)/); // lazy: nothing added to app start
+  assert.match(readFileSync('src/features/audio/headphoneRestart.ts', 'utf8'), /startFenced\(\{\s*start: \(\) => ApeDsp\.genStart\(\),\s*stop: \(\) => void ApeDsp\.genStop\(\),/);
+  assert.match(gate, /if \(!wasSounding \|\| !isAudioOutputEnabled\(\)\) \{\s*stopAllSound\(\);/);
   assert.match(readFileSync('modules/ape-dsp/index.ts', 'utf8'), /export function onOutputLost\(cb: \(e\?: \{ reason\?: string \}\) => void\): \(\) => void/);
 });
