@@ -1325,6 +1325,8 @@ export function FxLabScreen({ config }: { config: FxLabConfig }) {
           ...(config.labId === 'flanger' ? { size: 'M' as const } : {}),
           // …and the Phaser's: the two frequency graphs, and under them the SWEEP graph (2026-12-04).
           ...(config.labId === 'phaser' ? { size: 'M' as const } : {}),
+          // …and the Distortion's: the wave, and under it the FREQUENCY GRAPH (2026-12-04).
+          ...(config.labId === 'distortion' ? { size: 'M' as const } : {}),
           // Honesty badge verbatim (§1.7). The strip may ellipsize the long
           // animated-model badge — its full text prints in the well below.
           badge: animOnStage ? ANIM_BADGE : heroBadgeText,

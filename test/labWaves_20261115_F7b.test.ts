@@ -283,10 +283,13 @@ describe('DS-03 · plain choices and key: HARD (FLAT TOPS), SOFT (ROUNDED), TUBE
   });
 });
 
-describe('DS-05 · the oversampling reply says the picture stays, the sound changes', () => {
+// REVERSED 2026-12-04 (Distortion guide): the display's FREQUENCY GRAPH now draws OVERSAMPLING (the purple
+// ALIASES lines on SINE 5 kHz), so the reply can no longer say "the picture stays the same".
+describe('DS-05 · the oversampling reply says the sound changes, and where the display shows it', () => {
   it('why', () => {
     const c = checks('DISTORTION', 'PHASE');
-    assert.match(c, /'Nothing — oversampling only changes how smoothly the display is drawn': 'The picture stays the same with OVERSAMPLING, but the sound changes, so this step needs your ears: play SINE 5 kHz at high DRIVE and compare ON with OFF\.'/);
+    assert.doesNotMatch(c, /The picture stays the same with OVERSAMPLING/);
+    assert.match(c, /'Nothing — oversampling only changes how smoothly the display is drawn': 'OVERSAMPLING changes the sound itself\. On SINE 5 kHz at DRIVE \+24 dB, compare ON with OFF: the FREQUENCY GRAPH draws fewer purple ALIASES lines with ON\.'/);
     assert.doesNotMatch(c, /Switch it at a high DRIVE and compare OUT/);
   });
   it('EXPLORE WHERE TO START is silent first (SH-11)', () => {

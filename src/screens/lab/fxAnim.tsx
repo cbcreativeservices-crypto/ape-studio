@@ -105,6 +105,18 @@ import {
   phaserMag,
   phaserRangeText,
 } from './phaserScope';
+import {
+  DIST_DB_FLOOR,
+  DIST_DB_LINES,
+  DIST_DB_TOP,
+  DIST_F_MAX,
+  DIST_F_MIN,
+  DIST_HZ_MARKS,
+  distAliasCount,
+  distHarmonicCount,
+  distNoteText,
+  distPartsCached,
+} from './distScope';
 import { StageGlassUnitsH, useStageTextScale } from './rack/stageAspect';
 import { compSineGrDb } from './compSineGr';
 import { LOUDNESS_STOPS, WAVE_LEVEL_STOPS, levelColor } from '../../features/tools/levelColor';
@@ -260,7 +272,7 @@ export type FxAnimModel =
     }
   // srcIsNoise (2026-10-31): the source is noise. The drawing stays a sine
   // (label only), so the IN note must not call the noise a sine / a tone.
-  | { kind: 'distortion'; type: 'hard' | 'soft' | 'tube'; driveDb: number; mix: number; srcIsNoise?: boolean }
+  | { kind: 'distortion'; type: 'hard' | 'soft' | 'tube'; driveDb: number; mix: number; srcHz?: number; oversampling?: boolean; srcIsNoise?: boolean }
   // bassMonoHz (2026-11-05): the width lab's BASS-MONO crossover, 0 = off. The
   // drawn tone is 440 Hz, above any crossover, so the traces cannot change: the
   // stage names the setting in words instead of pretending a change.
@@ -4533,6 +4545,14 @@ function CompFlow({
 // makes it, unclamped), the input is the lab's real −20 dBFS sine,
 // and a dashed ghost shows the DRIVEN wave before the ceiling, so the learner
 // sees exactly what drive pushes into the clipper and what the clipper cuts.
+//
+// 2026-12-04 (the guide to the Compression standard): the display is taller,
+// as the Phaser's is. Under the wave a FREQUENCY GRAPH (distScope.ts, the
+// engine's own law) draws each frequency of the sound at OUT as an upright
+// line: the NOTE, its HARMONICS and the ALIASES, with their counts. So
+// OVERSAMPLING shows with the sound off. And a setting change now enters at
+// the DRIVE stage and travels across OUT with the wave (owner 2026-11-22: a
+// wave that has happened does not turn into another one later).
 const DIST_TAB_N = 96;
 /** The lab sine's peak (fxLabConfigs SOURCE_PEAK_DB = −20 dBFS). */
 export const DIST_IN_PEAK = Math.pow(10, -20 / 20);
@@ -4552,50 +4572,93 @@ export function distCycle(type: 'hard' | 'soft' | 'tube', driveDb: number, n = D
   return out.map((y) => y - mean);
 }
 
+/** How many setting changes the OUT wave can show travelling at once (a slow
+ *  DRIVE drag makes one per dB). */
+const DIST_SEG_MAX = 40;
+/** One stretch of the OUT wave: the clock when it began to leave the stage,
+ *  the DRIVEN wave's peak (full-scale units) and one cycle of OUT. */
+type DistSeg = { pc: number; g: number; tab: number[] };
+/** The FREQUENCY GRAPH's upright lines, glass units: the note, its harmonics, the aliases. */
+type DistLines = { nx: number[]; ny: number[]; hx: number[]; hy: number[]; ax: number[]; ay: number[] };
+/** The NOTE line and the ALIASES: colors outside the level colors (blue to
+ *  red), so neither is read as a level. */
+const DIST_NOTE = colors.textPrimary;
+const DIST_ALIAS = colors.purple;
+
+/** One cycle of OUT in full-scale units: MIX of the shaped cycle and the
+ *  clean, un-driven sine (Effects.hpp inL·(1 − mix)) — exported for the test. */
+export function distOutCycle(type: 'hard' | 'soft' | 'tube', driveDb: number, mix: number, n = DIST_TAB_N): number[] {
+  return distCycle(type, driveDb, n).map((y, i) => mix * y + (1 - mix) * DIST_IN_PEAK * Math.sin((PI2 * i) / n));
+}
+
+/** Upright lines from the floor up to each level. */
+function distLinesPath(xs: number[], ys: number[], floorY: number): SkPathT {
+  'worklet';
+  const p = Skia.Path.Make();
+  for (let i = 0; i < xs.length; i++) {
+    p.moveTo(xs[i], floorY);
+    p.lineTo(xs[i], ys[i]);
+  }
+  return p;
+}
+
 function DistFlow({
   w,
-  h,
   active,
   label,
   type,
   driveDb,
   mix,
+  srcHz = 220,
+  oversampling = true,
   srcIsNoise = false,
 }: {
   w: number;
-  h: number;
   active: boolean;
   label: string;
   type: 'hard' | 'soft' | 'tube';
   driveDb: number;
   mix: number;
+  /** The sine's own frequency, Hz (the FREQUENCY GRAPH's NOTE). */
+  srcHz?: number;
+  /** OVERSAMPLING ON (CLEAN). */
+  oversampling?: boolean;
   /** PINK NOISE is playing: the trace is still the −20 dBFS sine model. */
   srcIsNoise?: boolean;
 }) {
+  const ts = useStageTextScale();
+  // The Compression display's layout, constant for constant: tall where the
+  // glass has the room (the M glass), compact on a short phone's S glass.
+  const glassH = useContext(StageGlassUnitsH);
+  const tall = glassH >= COMP_FLOW_TALL_H - 1;
+  const fillH = tall ? Math.max(COMP_FLOW_TALL_H, Math.floor(glassH)) : COMP_FLOW_H;
+  const hw = tall ? Math.round((fillH - COMP_GR_GAP) * (COMP_WAVE_TALL_H / (COMP_WAVE_TALL_H + COMP_GR_TALL_H))) : COMP_WAVE_H;
+  const grH = tall ? fillH - COMP_GR_GAP - hw : COMP_GR_H;
+  const plotH = tall ? grH - (COMP_GR_TALL_H - COMP_GR_PLOT_TALL_H) : COMP_GR_PLOT_H;
   const stageX = w * STAGE_FRAC;
   const carrier = usePhaseClock(active, 0.5);
-  const mixG = useGlide(mix);
-  const driveG = useGlide(Math.pow(10, driveDb / 20));
   const kc = (PI2 * 3.2) / w;
-  const A = h / 2 - DIST_CEIL_INSET; // px per full scale (the ceiling)
+  const cy = hw / 2;
+  const A = hw / 2 - DIST_CEIL_INSET; // px per full scale (the ceiling)
 
-  const table = useMemo(() => distCycle(type, driveDb), [type, driveDb]);
-
-  // Crossfade old table → new so TYPE/DRIVE chip presses glide, never snap.
-  const prevTab = useSharedValue<number[]>(table);
-  const curTab = useSharedValue<number[]>(table);
-  const blend = useSharedValue(1);
-  const firstRef = useRef(true);
+  // ── the wave ──
+  // A change of DRIVE, TYPE or MIX starts at the stage and travels across OUT
+  // with the wave: what has already left the stage keeps the shape it left
+  // with (owner 2026-11-22). Each change opens a new stretch at the clock's
+  // value then; a point of the wave belongs to the stretch that was open when
+  // it left the stage.
+  const outTab = useMemo(() => distOutCycle(type, driveDb, mix), [type, driveDb, mix]);
+  const drivenPeak = DIST_IN_PEAK * Math.pow(10, driveDb / 20);
+  const segs = useSharedValue<DistSeg[]>([{ pc: -1e9, g: drivenPeak, tab: outTab }]);
+  const firstSeg = useRef(true);
   useEffect(() => {
-    if (firstRef.current) {
-      firstRef.current = false;
+    if (firstSeg.current) {
+      firstSeg.current = false;
       return;
     }
-    prevTab.value = curTab.value;
-    curTab.value = table;
-    blend.value = 0;
-    blend.value = withTiming(1, { duration: 300, easing: Easing.out(Easing.cubic) });
-  }, [table, prevTab, curTab, blend]);
+    const next = segs.value.concat([{ pc: carrier.value, g: drivenPeak, tab: outTab }]);
+    segs.value = next.length > DIST_SEG_MAX ? next.slice(next.length - DIST_SEG_MAX) : next;
+  }, [outTab, drivenPeak, segs, carrier]);
 
   const inPath = useDerivedValue(() => {
     const pc = carrier.value;
@@ -4603,82 +4666,257 @@ function DistFlow({
     const N = 60;
     for (let i = 0; i <= N; i++) {
       const x = 6 + ((stageX - 16) * i) / N;
-      const y = h / 2 - A * DIST_IN_PEAK * Math.sin(kc * x - pc);
+      const y = cy - A * DIST_IN_PEAK * Math.sin(kc * x - pc);
       if (i === 0) p.moveTo(x, y);
       else p.lineTo(x, y);
     }
     return p;
-  }, [carrier, stageX, h, kc, A]);
+  }, [carrier, stageX, cy, kc, A]);
 
-  // The driven wave BEFORE the shaper (input × drive), held inside the panel.
+  // The driven wave BEFORE the shaper (input × drive). It runs off the top
+  // and the bottom of the panel when DRIVE is high; it is drawn only in the
+  // free part of the panel, never behind the OUT chip or the legend row
+  // (rule 65: nothing that moves passes behind the words), and it ends there
+  // rather than running flat along an edge (a flat line would read as a clip).
   const drivenPath = useDerivedValue(() => {
     const pc = carrier.value;
-    const g = DIST_IN_PEAK * driveG.value;
+    const sg = segs.value;
     const p = Skia.Path.Make();
-    const N = 96;
-    const lim = h / 2 - 3;
+    const N = 160;
+    const chipX = w - 58; // the "▸ OUT" chip
+    const yBot = hw - 17; // the legend row
+    let px = 0;
+    let py = 0;
+    let pen = false;
     for (let i = 0; i <= N; i++) {
       const x = stageX + 10 + ((w - 6 - (stageX + 10)) * i) / N;
-      const d = A * g * Math.sin(kc * x - pc);
-      const y = h / 2 - (d > lim ? lim : d < -lim ? -lim : d);
-      if (i === 0) p.moveTo(x, y);
-      else p.lineTo(x, y);
+      // The clock when this point of the wave left the stage.
+      const left = pc - kc * (x - stageX);
+      let j = sg.length - 1;
+      while (j > 0 && sg[j].pc > left) j--;
+      const y = cy - A * sg[j].g * Math.sin(kc * x - pc);
+      if (i > 0) {
+        const lo = (px + x) / 2 >= chipX ? 24 : 3;
+        const dy = y - py;
+        let t0 = 0;
+        let t1 = 1;
+        if (dy === 0) {
+          if (py < lo || py > yBot) t0 = 2;
+        } else {
+          const ta = (lo - py) / dy;
+          const tb = (yBot - py) / dy;
+          t0 = Math.max(0, Math.min(ta, tb));
+          t1 = Math.min(1, Math.max(ta, tb));
+        }
+        if (t0 <= t1) {
+          if (!pen || t0 > 0) p.moveTo(px + (x - px) * t0, py + dy * t0);
+          p.lineTo(px + (x - px) * t1, py + dy * t1);
+          pen = t1 >= 1;
+        } else pen = false;
+      }
+      px = x;
+      py = y;
     }
     return p;
-  }, [carrier, driveG, stageX, w, h, kc, A]);
+  }, [carrier, segs, stageX, w, hw, cy, kc, A]);
 
   const outPath = useDerivedValue(() => {
     const pc = carrier.value;
-    const b = blend.value;
-    const prev = prevTab.value;
-    const cur = curTab.value;
-    const mixV = mixG.value;
+    const sg = segs.value;
     const p = Skia.Path.Make();
-    const N = 96;
+    const N = 110;
     for (let i = 0; i <= N; i++) {
       const x = stageX + 10 + ((w - 6 - (stageX + 10)) * i) / N;
-      const u = (kc * x - pc) / PI2;
-      const shaped = tabAt(prev, u) * (1 - b) + tabAt(cur, u) * b;
-      const y = h / 2 - A * (mixV * shaped + (1 - mixV) * DIST_IN_PEAK * Math.sin(kc * x - pc));
+      const left = pc - kc * (x - stageX);
+      let j = sg.length - 1;
+      while (j > 0 && sg[j].pc > left) j--;
+      const y = cy - A * tabAt(sg[j].tab, (kc * x - pc) / PI2);
       if (i === 0) p.moveTo(x, y);
       else p.lineTo(x, y);
     }
     return p;
-  }, [carrier, blend, prevTab, curTab, mixG, stageX, w, h, kc, A]);
+  }, [carrier, segs, stageX, w, cy, kc, A]);
 
   const ceil = useMemo(() => {
     const p = Skia.Path.Make();
-    p.moveTo(4, h / 2 - A);
-    p.lineTo(w - 4, h / 2 - A);
-    p.moveTo(4, h / 2 + A);
-    p.lineTo(w - 4, h / 2 + A);
+    p.moveTo(4, cy - A);
+    p.lineTo(w - 4, cy - A);
+    p.moveTo(4, cy + A);
+    p.lineTo(w - 4, cy + A);
     return p;
-  }, [w, h, A]);
+  }, [w, cy, A]);
 
+  // ── the FREQUENCY GRAPH: each frequency of the sound at OUT, as an upright line ──
+  const gx0 = stageX + 14;
+  const gx1 = w - 8;
+  const gLen = gx1 - gx0;
+  const floorY = COMP_GR_Y0 + plotH;
+  const pxDb = plotH / (DIST_DB_TOP - DIST_DB_FLOOR);
+  const lnF = Math.log(DIST_F_MAX / DIST_F_MIN);
+  const xHz = (hz: number) => gx0 + (gLen * Math.log(hz / DIST_F_MIN)) / lnF;
+  const yDb = (db: number) => COMP_GR_Y0 + (DIST_DB_TOP - Math.min(db, DIST_DB_TOP)) * pxDb;
+  const noLines = srcIsNoise || !(srcHz > 0);
+  const parts = useMemo(
+    () => (noLines ? [] : distPartsCached(srcHz, driveDb, type, oversampling, mix)),
+    [noLines, srcHz, driveDb, type, oversampling, mix],
+  );
+  const lines = useMemo<DistLines>(() => {
+    const o: DistLines = { nx: [], ny: [], hx: [], hy: [], ax: [], ay: [] };
+    for (const q of parts) {
+      const x = gx0 + (gLen * Math.log(q.hz / DIST_F_MIN)) / lnF;
+      const y = COMP_GR_Y0 + (DIST_DB_TOP - Math.min(q.db, DIST_DB_TOP)) * pxDb;
+      if (q.kind === 'note') {
+        o.nx.push(x);
+        o.ny.push(y);
+      } else if (q.kind === 'harmonic') {
+        o.hx.push(x);
+        o.hy.push(y);
+      } else {
+        o.ax.push(x);
+        o.ay.push(y);
+      }
+    }
+    return o;
+  }, [parts, gx0, gLen, lnF, pxDb]);
+  // A reading, not a wave: the old lines fade out as the new ones fade in.
+  const linesPrev = useSharedValue<DistLines>(lines);
+  const linesCur = useSharedValue<DistLines>(lines);
+  const fade = useSharedValue(1);
+  const firstLines = useRef(true);
+  useEffect(() => {
+    if (firstLines.current) {
+      firstLines.current = false;
+      return;
+    }
+    linesPrev.value = linesCur.value;
+    linesCur.value = lines;
+    fade.value = 0;
+    fade.value = withTiming(1, { duration: 220, easing: Easing.out(Easing.cubic) });
+  }, [lines, linesPrev, linesCur, fade]);
+  const fadeOut = useDerivedValue(() => 1 - fade.value, [fade]);
+  const notePrev = useDerivedValue(() => distLinesPath(linesPrev.value.nx, linesPrev.value.ny, floorY), [linesPrev, floorY]);
+  const harmPrev = useDerivedValue(() => distLinesPath(linesPrev.value.hx, linesPrev.value.hy, floorY), [linesPrev, floorY]);
+  const aliasPrev = useDerivedValue(() => distLinesPath(linesPrev.value.ax, linesPrev.value.ay, floorY), [linesPrev, floorY]);
+  const noteCur = useDerivedValue(() => distLinesPath(linesCur.value.nx, linesCur.value.ny, floorY), [linesCur, floorY]);
+  const harmCur = useDerivedValue(() => distLinesPath(linesCur.value.hx, linesCur.value.hy, floorY), [linesCur, floorY]);
+  const aliasCur = useDerivedValue(() => distLinesPath(linesCur.value.ax, linesCur.value.ay, floorY), [linesCur, floorY]);
+
+  /** The graph's grid: a line at every labeled level, a line at every frequency mark. */
+  const graphGrid = useMemo(() => {
+    const p = Skia.Path.Make();
+    for (const db of DIST_DB_LINES) {
+      const y = COMP_GR_Y0 + (DIST_DB_TOP - db) * pxDb;
+      p.moveTo(gx0, y);
+      p.lineTo(gx1, y);
+    }
+    for (const [hz] of DIST_HZ_MARKS) {
+      const x = gx0 + (gLen * Math.log(hz / DIST_F_MIN)) / lnF;
+      p.moveTo(x, COMP_GR_Y0);
+      p.lineTo(x, COMP_GR_Y0 + plotH + 3);
+    }
+    return p;
+  }, [gx0, gx1, gLen, lnF, pxDb, plotH]);
+
+  // The walk lights the display's parts by name, so the spots stay right at
+  // every size (rule 41).
+  const waveRef = useRef<View>(null);
+  const inRef = useRef<View>(null);
+  const outRef = useRef<View>(null);
+  const graphRef = useRef<View>(null);
+  const countsRef = useRef<View>(null);
+  useGuideRegion('distortion.wave', waveRef);
+  useGuideRegion('distortion.in', inRef);
+  useGuideRegion('distortion.out', outRef);
+  useGuideRegion('distortion.graph', graphRef);
+  useGuideRegion('distortion.counts', countsRef);
+
+  const gut = gx0 - 6;
+  const keyW = gut - 56;
+  const lbl = (left: number, top: number, width: number, align: 'left' | 'right' | 'center') => ({
+    left: left * ts, top: top * ts, width: width * ts, textAlign: align, fontSize: 9 * ts,
+  });
+  const rowY = tall ? [16, 29, 42] : [14, 26, 38];
+  const rows: { k: string; v: string; color: string }[] = [
+    { k: 'NOTE', v: distNoteText(srcHz), color: DIST_NOTE },
+    { k: 'HARMONICS', v: `${distHarmonicCount(parts)}`, color: AMBER },
+    { k: 'ALIASES', v: `${distAliasCount(parts)}`, color: DIST_ALIAS },
+  ];
   return (
-    <FlowScene
-      w={w}
-      h={h}
-      label={label}
-      // A clipped sine is NOT one part of clipped noise (noise also makes
-      // intermodulation), so the noise note says only what is drawn. Same
-      // length as the sine note: it must clear the legend at the right.
-      note={srcIsNoise ? 'NOISE · SINE DRAWN' : 'IN = −20 dBFS sine'}
-      noteColor={DIM}
-      legend={[
-        { label: 'DRIVEN (before clip)', color: DIM },
-        { label: '0 dBFS', color: CEIL_RED },
-      ]}
-    >
-      <Path path={ceil} color={CEIL_RED} style="stroke" strokeWidth={1} opacity={0.6}>
-        <DashPathEffect intervals={[5, 4]} />
-      </Path>
-      <Path path={drivenPath} color={DIM} style="stroke" strokeWidth={1} opacity={0.55}>
-        <DashPathEffect intervals={[3, 3]} />
-      </Path>
-      <Path path={inPath} color={DIM} style="stroke" strokeWidth={1.4} opacity={0.9} />
-      <FlowGlow path={outPath} width={2} gradH={h} gradY={[h / 2 - A, h / 2 + A]} />
-    </FlowScene>
+    <View>
+      <View ref={waveRef} collapsable={false}>
+        <FlowScene
+          w={w}
+          h={hw}
+          label={label}
+          // A clipped sine is NOT one part of clipped noise (noise also makes
+          // intermodulation), so the noise note says only what is drawn. Same
+          // length as the sine note: it must clear the legend at the right.
+          note={srcIsNoise ? 'NOISE · SINE DRAWN' : 'IN = −20 dBFS sine'}
+          noteColor={DIM}
+          legend={[
+            { label: 'DRIVEN (before clip)', color: DIM },
+            { label: '0 dBFS', color: CEIL_RED },
+          ]}
+        >
+          <Path path={ceil} color={CEIL_RED} style="stroke" strokeWidth={1} opacity={0.6}>
+            <DashPathEffect intervals={[5, 4]} />
+          </Path>
+          <Path path={drivenPath} color={DIM} style="stroke" strokeWidth={1} opacity={0.55}>
+            <DashPathEffect intervals={[3, 3]} />
+          </Path>
+          <Path path={inPath} color={DIM} style="stroke" strokeWidth={1.4} opacity={0.9} />
+          <FlowGlow path={outPath} width={2} gradH={hw} gradY={[cy - A, cy + A]} />
+        </FlowScene>
+        <View ref={inRef} collapsable={false} pointerEvents="none" style={{ position: 'absolute', left: 0, top: 0, width: (stageX - 8) * ts, height: hw * ts }} />
+        <View ref={outRef} collapsable={false} pointerEvents="none" style={{ position: 'absolute', left: (stageX + 8) * ts, top: 0, width: (w - stageX - 8) * ts, height: hw * ts }} />
+      </View>
+      <View ref={graphRef} collapsable={false} style={{ width: w * ts, height: grH * ts, marginTop: COMP_GR_GAP * ts }}>
+        <Canvas style={{ position: 'absolute', width: w * ts, height: grH * ts }}>
+          <Group transform={[{ scale: ts }]}>
+            <RoundedRect x={0} y={0} width={w} height={grH} r={6} color={BG} />
+            <Path path={graphGrid} color={FRAME} style="stroke" strokeWidth={1} />
+            <Path path={harmPrev} color={AMBER} style="stroke" strokeWidth={1.6} opacity={fadeOut} />
+            <Path path={aliasPrev} color={DIST_ALIAS} style="stroke" strokeWidth={1.8} opacity={fadeOut} />
+            <Path path={notePrev} color={DIST_NOTE} style="stroke" strokeWidth={2} opacity={fadeOut} />
+            <Path path={harmCur} color={AMBER} style="stroke" strokeWidth={1.6} opacity={fade} />
+            <Path path={aliasCur} color={DIST_ALIAS} style="stroke" strokeWidth={1.8} opacity={fade} />
+            <Path path={noteCur} color={DIST_NOTE} style="stroke" strokeWidth={2} opacity={fade} />
+            <RoundedRect x={0.5} y={0.5} width={w - 1} height={grH - 1} r={5.5} color={FRAME} style="stroke" strokeWidth={1} />
+          </Group>
+        </Canvas>
+        <Text style={[flowStyles.note, { fontSize: 9 * ts, left: 6 * ts, top: 2 * ts, color: colors.textPrimary }]}>FREQUENCY GRAPH</Text>
+        <View ref={countsRef} collapsable={false} pointerEvents="none" style={{ position: 'absolute', left: 4 * ts, top: (rowY[0] - 1) * ts, width: (keyW + 4) * ts, height: (rowY[2] - rowY[0] + 14) * ts }} />
+        {noLines ? null : (
+          <>
+            {rows.map((r, i) => (
+              <Text key={r.k} style={[flowStyles.stripDim, lbl(6, rowY[i], keyW, 'left'), { color: r.color }]}>{r.k}</Text>
+            ))}
+            {rows.map((r, i) => (
+              <Text key={`${r.k}v`} {...fitValue(10 * ts)} style={[flowStyles.tag, { fontSize: 10 * ts, letterSpacing: 0.5 * ts, left: 6 * ts, top: (rowY[i] - 1) * ts, width: keyW * ts, textAlign: 'right', color: r.color }]}>
+                {r.v}
+              </Text>
+            ))}
+          </>
+        )}
+        {/* Noise holds every frequency at once: there are no separate lines to
+            draw, and the graph says so in words (never an empty box). */}
+        {noLines ? (
+          <>
+            <Text style={[flowStyles.stripDim, lbl(gx0, COMP_GR_Y0 + plotH / 2 - 13, gLen, 'center')]}>PINK NOISE HAS EVERY FREQUENCY</Text>
+            <Text style={[flowStyles.stripDim, lbl(gx0, COMP_GR_Y0 + plotH / 2, gLen, 'center')]}>NO SEPARATE LINES TO DRAW</Text>
+          </>
+        ) : null}
+        {/* A cropped display drops a label, never a number: the short glass has
+            no room for this line. The line under the display says it is a model. */}
+        {tall ? <Text style={[flowStyles.stripDim, lbl(6, 57, keyW, 'left')]}>MODEL, NOT MEASURED</Text> : null}
+        {DIST_DB_LINES.map((db) => (
+          <Text key={db} style={[flowStyles.stripTxt, lbl(gut - 48, yDb(db) - 6, 46, 'right')]}>{`${db === 0 ? '0' : `−${-db}`} dBFS`}</Text>
+        ))}
+        {DIST_HZ_MARKS.map(([hz, t], i) => (
+          <Text key={hz} style={[flowStyles.stripDim, i === 0 ? lbl(xHz(hz), floorY + 1, 44, 'left') : lbl(xHz(hz) - 20, floorY + 1, 40, 'center')]}>{i === 0 ? `${t} Hz` : t}</Text>
+        ))}
+      </View>
+    </View>
   );
 }
 
@@ -5029,7 +5267,7 @@ function FlowBody({ model, w, active, grDb, clickAnchor, grLive }: { model: FxAn
         />
       );
     case 'distortion':
-      return <DistFlow w={w} h={h} active={active} label={label} type={model.type} driveDb={model.driveDb} mix={model.mix} srcIsNoise={model.srcIsNoise} />;
+      return <DistFlow w={w} active={active} label={label} type={model.type} driveDb={model.driveDb} mix={model.mix} srcHz={model.srcHz} oversampling={model.oversampling} srcIsNoise={model.srcIsNoise} />;
     case 'stereo':
       return (
         <StereoFlow

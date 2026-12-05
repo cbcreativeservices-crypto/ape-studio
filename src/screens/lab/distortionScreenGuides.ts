@@ -32,9 +32,10 @@
  *     level drops 5.3 dB but THD only falls 17.1 % → 15.7 %: nearly as gritty,
  *     no clean tone to hear (review 2026-10-31). The OUT wave is coloured by
  *     level (FlowGlow gradH), not amber — amber is the LAB NOTES waveshape.
- * OVERSAMPLING changes only the audio (neither the flow nor the static graph
- * takes it), so no TRY THIS asks the learner to SEE it; the caption under the
- * rack (fxLabConfigs distOsCaption) says which source reveals it. With the
+ * OVERSAMPLING: until 2026-12-04 no drawing took it. Since then the display's
+ * FREQUENCY GRAPH (fxAnim DistFlow, distScope.ts) draws the note, its harmonics
+ * and the aliases, so it is SEEN on SINE 5 kHz; the caption under the rack
+ * (fxLabConfigs distOsCaption) says which source reveals it. With the
  * 220 Hz sine only HARD (FLAT TOPS) aliases at all (tanh harmonics die out long before
  * Nyquist), and its folded partials sit ≈ −71 dBFS in total at +24 dB,
  * ≈ −57 dBFS at +36 dB, under a ≈ −1 dBFS fundamental (verified 2026-10-31;
@@ -73,15 +74,15 @@ export const DISTORTION_SCREEN_GUIDES: Record<DistortionScreenId, ScreenGuide> =
       start: 'Drag DRIVE from +12 dB to +36 dB on HARD (FLAT TOPS) and watch the wave flatten at the red lines. Then set TYPE to TUBE (LOPSIDED). Tap ▶ with SINE 220 Hz to hear both.',
     },
     seeing: [
-      'A sine enters at IN ▸ (IN = −20 dBFS sine), passes the green DRIVE stage and leaves at ▸ OUT as the bright wave you hear.',
-      'Color shows level: blue near the middle, red at the 0 dBFS lines. On PINK NOISE a sine is drawn instead, labeled NOISE · SINE DRAWN.',
-      'Dashed red lines: 0 dBFS, which HARD and SOFT never pass. Faint dashed wave: DRIVEN (before clip), unclipped.',
-      'TYPE, DRIVE and MIX show your settings.',
+      'A sine enters at IN ▸ (IN = −20 dBFS sine), passes the green DRIVE stage and leaves at ▸ OUT as the bright wave.',
+      'Color shows level: blue near the middle, red at the 0 dBFS lines. PINK NOISE is drawn as a sine (NOISE · SINE DRAWN).',
+      'Dashed red lines: 0 dBFS; HARD and SOFT stop at them. Dashed wave: DRIVEN (before clip).',
+      'FREQUENCY GRAPH: a line per frequency at OUT. White NOTE, amber HARMONICS, purple ALIASES.',
     ],
     control: [
       'Tap ▶ in the header, or the display, to play; ■ stops. It plays at −20 dBFS, a digital level; DRIVE raises it.',
       'Drag the DRIVE fader (+6 to +36 dB) to set how hard the sine is pushed into the DRIVE stage.',
-      'TYPE picks HARD (FLAT TOPS), SOFT (ROUNDED) or TUBE (LOPSIDED). OVERSAMPLING: ON (CLEAN) or OFF (ALIASING), heard on SINE 5 kHz, not drawn. MIX: 100% or 50% PARALLEL.',
+      'TYPE picks HARD (FLAT TOPS), SOFT (ROUNDED) or TUBE (LOPSIDED). OVERSAMPLING: ON (CLEAN) or OFF (ALIASING), seen and heard on SINE 5 kHz. MIX: 100% or 50% PARALLEL.',
       'SOURCE picks SINE 220 Hz, 5 kHz or PINK NOISE. Long-press a key or readout for its lesson entry; the ⓘ after the readouts explains this display. DESIGNED RESPONSE in LAB NOTES draws one still, captioned cycle.',
       'LAB NOTES also holds two CHECK YOURSELF questions; ▴ HIDE DISPLAY gives them room. ⤢ FULL SCREEN enlarges the display.',
     ],

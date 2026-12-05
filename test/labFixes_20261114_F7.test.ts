@@ -187,8 +187,9 @@ describe('F7-7 · plain bugs', () => {
     assert.match(g, /Then read GUIDED STEPS 2 and 3, on odd and even harmonics/);
     // …and those steps really are the odd/even ones.
     const c = read('src/features/lab/guidedLessons/content.ts');
-    assert.match(c, /Among them are 660 Hz and 1100 Hz, three and five times 220 Hz/);
-    assert.match(c, /An uneven bend adds tones at two and four times the note, 440 Hz and 880 Hz \(even harmonics\)/);
+    // 2026-12-04 (Distortion guide): the same two steps, reworded ("harmonics", never "tones").
+    assert.match(c, /such as 660 Hz and 1100 Hz: three and five times 220 Hz/);
+    assert.match(c, /An uneven bend adds even harmonics, at two, four and six times the note \(440, 880 and 1320 Hz\), beside odd ones/);
   });
   it('Delay at FDBK 0% names the one repeat, not "each repeat is 0% of the last"', () => {
     const s = read('src/screens/lab/fxLabConfigs.tsx');

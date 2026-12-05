@@ -70,7 +70,10 @@ test('Distortion: one true level scale — real −20 dBFS input, ±0 dBFS ceili
   const dist = block(anim, 'function DistFlow(', '// ─────────────────────────────────────────────────── phase/stereo flow ──');
   assert.doesNotMatch(dist, /peak/);
   assert.match(anim, /export const DIST_IN_PEAK = Math\.pow\(10, -20 \/ 20\);/);
-  assert.match(dist, /<FlowGlow path=\{outPath\} width=\{2\} gradH=\{h\} gradY=\{\[h \/ 2 - A, h \/ 2 \+ A\]\} \/>/);
+  // 2026-12-04: the wave's own height (hw) on the M glass; the ±0 dBFS lines at cy ± A.
+  assert.match(dist, /<FlowGlow path=\{outPath\} width=\{2\} gradH=\{hw\} gradY=\{\[cy - A, cy \+ A\]\} \/>/);
+  assert.match(dist, /const cy = hw \/ 2;/);
+  assert.match(dist, /const A = hw \/ 2 - DIST_CEIL_INSET;/);
   const viz = read('features/lab/fxViz.tsx');
   const ws = block(viz, 'export function WaveshapeGraph(', '// ──────────────────────────────────────────────────── EchoTimelineGraph ──');
   assert.doesNotMatch(ws, /\/ peak/);

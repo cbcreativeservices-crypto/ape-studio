@@ -731,7 +731,7 @@ const DISTORTION: readonly Q[] = [
     why: {
       'A cleaner, smoother distortion, because fewer samples need processing': 'Processing fewer samples saves work but cannot make the sound cleaner. Compare ON (CLEAN) with OFF on the OVERSAMPLING key.',
       'Only a drop in volume, because the signal is processed at a lower rate': 'The sample rate does not set the level. What changes is which frequencies the processor can represent.',
-      'Nothing — oversampling only changes how smoothly the display is drawn': 'The picture stays the same with OVERSAMPLING, but the sound changes, so this step needs your ears: play SINE 5 kHz at high DRIVE and compare ON with OFF.',
+      'Nothing — oversampling only changes how smoothly the display is drawn': 'OVERSAMPLING changes the sound itself. On SINE 5 kHz at DRIVE +24 dB, compare ON with OFF: the FREQUENCY GRAPH draws fewer purple ALIASES lines with ON.',
     },
   },
   {

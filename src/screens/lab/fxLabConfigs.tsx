@@ -1866,10 +1866,11 @@ const SRC_SINE_5K = {
   blurb: 'A high tone: its harmonics soon pass the top of the audio range, so OVERSAMPLING can be heard on it.',
 };
 
-/** Under the rack: the only place the OVERSAMPLING key shows, since neither drawing
- *  takes it. Which source reveals it, and what OFF should do. */
+/** Under the rack: which source reveals the OVERSAMPLING key, and what OFF should
+ *  do. Since 2026-12-04 the display's FREQUENCY GRAPH draws it too (the purple
+ *  ALIASES lines), so the first line says "see and hear". */
 function distOsCaption(v: Record<number, number>, src: FxSourceSpec): string {
-  if (src.gen.frequency !== DIST_OS_HZ) return 'OVERSAMPLING barely shows on this source: choose SINE 5 kHz to hear it.';
+  if (src.gen.frequency !== DIST_OS_HZ) return 'OVERSAMPLING barely shows on this source: choose SINE 5 kHz to see and hear it.';
   return v[P.oversample] > 0.5
     ? 'OVERSAMPLING ON (CLEAN): most harmonics past the top of the audio range are filtered out. Now try OFF (ALIASING) on HARD (FLAT TOPS) at DRIVE +36 dB.'
     : 'OVERSAMPLING OFF (ALIASING): harmonics past the top of the audio range fold back as new tones that are not harmonics of 5 kHz, so this should sound rougher than ON (CLEAN) once DRIVE clips the wave.';
@@ -1880,7 +1881,7 @@ const distConfig: FxLabConfig = {
   guide: distortionScreenGuide,
   accuracy: false,
   // Phase 2 (S3 silent path): the lab’s own line says what to watch with sound off.
-  soundOffLine: 'Sound off? The wave on OUT shows what you would hear: drag DRIVE and watch the tops flatten. Only the OVERSAMPLING step needs your ears.',
+  soundOffLine: 'Sound off? The display shows what you would hear: drag DRIVE and watch the tops flatten and the HARMONICS lines appear. No step needs sound.',
   fxId: FX.dist,
   title: 'DISTORTION LAB',
   subtitle: 'Clipping · Odd vs Even · Aliasing',
@@ -1932,7 +1933,7 @@ const distConfig: FxLabConfig = {
   bezel: [
     { k: 'TYPE', paramId: P.distType, caption: 'clip shape' },
     { k: 'DRIVE', paramId: P.driveDb, caption: 'how hard' },
-    { k: 'MIX', paramId: P.distMix, caption: 'dirty part' },
+    { k: 'MIX', paramId: P.distMix, caption: 'bent part' },
   ],
   Hero: (v) => (
     <WaveshapeGraph
@@ -1946,6 +1947,9 @@ const distConfig: FxLabConfig = {
     type: v[P.distType] === 0 ? 'hard' : v[P.distType] === 1 ? 'soft' : 'tube',
     driveDb: v[P.driveDb],
     mix: v[P.distMix],
+    // The FREQUENCY GRAPH draws the note's own frequency, and OVERSAMPLING (2026-12-04).
+    srcHz: src?.gen.frequency ?? 220,
+    oversampling: v[P.oversample] > 0.5,
     srcIsNoise: isNoiseSrc(src),
   }),
   heroBadge: 'WAVESHAPE — TRUE LEVEL: input −20 dBFS (dim) · input × drive before the clip (dashed) · output (amber) · dashed bounds = 0 dBFS',

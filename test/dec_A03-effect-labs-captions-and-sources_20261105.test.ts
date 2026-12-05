@@ -160,9 +160,14 @@ describe('decision 4: OVERSAMPLING has a source that reveals it', () => {
     // 2026-11-08 (Comp B rewrite): same facts, the guide's new words ("it isn’t drawn" = sound only).
     assert.match(g, /SOURCE picks SINE 220 Hz, 5 kHz or PINK NOISE\./);
     // owner 2026-11-15: "build waves 1 thru 3" (D62 adoption plan, item DS-03): the key reads OVERSAMPLING, not OS.
-    assert.match(g, /OVERSAMPLING: ON \(CLEAN\) or OFF \(ALIASING\), heard on SINE 5 kHz,/);
-    assert.match(g, /OVERSAMPLING: [^.]*, not drawn\./);
-    assert.match(g, /takes it\), so no TRY THIS asks the learner to SEE it/);
+    // REVERSED 2026-12-04: the display's FREQUENCY GRAPH now draws OVERSAMPLING (the purple ALIASES lines,
+    // fxAnim DistFlow from distScope.ts), so the guide says "seen and heard", never "not drawn".
+    assert.match(g, /OVERSAMPLING: ON \(CLEAN\) or OFF \(ALIASING\), seen and heard on SINE 5 kHz\./);
+    assert.doesNotMatch(g, /OVERSAMPLING: [^.]*, not drawn\./);
+    assert.match(g, /so it is SEEN on SINE 5 kHz;/);
+    assert.match(flow, /distPartsCached\(srcHz, driveDb, type, oversampling, mix\)/, 'the drawing takes OVERSAMPLING');
+    assert.match(CFG, /oversampling: v\[P\.oversample\] > 0\.5,/, 'the page hands it to the drawing');
+    assert.match(CFG, /'OVERSAMPLING barely shows on this source: choose SINE 5 kHz to see and hear it\.'/);
   });
 });
 

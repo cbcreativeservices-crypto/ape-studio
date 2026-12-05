@@ -205,11 +205,20 @@ describe('3. each guide quotes its screen’s real names', () => {
     // the noise note must clear the legend: no longer than the sine note
     assert.ok('NOISE · SINE DRAWN'.length <= 'IN = −20 dBFS sine'.length);
     assert.match(ANIM, /srcIsNoise=\{model\.srcIsNoise\} \/>;/);
-    assert.match(DISTORTION_SCREEN_GUIDES.explore.seeing.join(' '), /On PINK NOISE a sine is drawn instead, labeled NOISE · SINE DRAWN\./);
-    // OVERSAMPLING reaches neither drawing — the guide says it changes the sound only
-    assert.doesNotMatch(DIST.slice(DIST.indexOf('Hero:'), DIST.indexOf('heroBadge')), /oversample/);
+    // 2026-12-04: the guide's shorter words for the same fact.
+    assert.match(DISTORTION_SCREEN_GUIDES.explore.seeing.join(' '), /PINK NOISE is drawn as a sine \(NOISE · SINE DRAWN\)\./);
+    // The LAB NOTES drawing (Hero) still does not take OVERSAMPLING…
+    // (read up to `anim:`, which now sits between Hero and heroBadge and does take it)
+    assert.ok(DIST.indexOf('Hero:') < DIST.indexOf('anim:') && DIST.indexOf('anim:') < DIST.indexOf('heroBadge'));
+    assert.doesNotMatch(DIST.slice(DIST.indexOf('Hero:'), DIST.indexOf('anim:')), /oversample/);
+    // …but REVERSED 2026-12-04: the display does. Its FREQUENCY GRAPH draws the purple ALIASES lines from
+    // OVERSAMPLING (fxAnim DistFlow, distScope.ts), so the guide says "seen and heard", never "not drawn".
+    assert.match(DIST, /oversampling: v\[P\.oversample\] > 0\.5,/);
+    assert.match(distFlow, /distPartsCached\(srcHz, driveDb, type, oversampling, mix\)/);
     // owner 2026-11-15: "build waves 1 thru 3" (D62 adoption plan, item DS-03)
-    assert.match(DISTORTION_SCREEN_GUIDES.explore.control.join(' '), /OVERSAMPLING: ON \(CLEAN\) or OFF \(ALIASING\), heard on SINE 5 kHz, not drawn/);
+    assert.match(DISTORTION_SCREEN_GUIDES.explore.control.join(' '), /OVERSAMPLING: ON \(CLEAN\) or OFF \(ALIASING\), seen and heard on SINE 5 kHz\./);
+    assert.doesNotMatch(DISTORTION_SCREEN_GUIDES.explore.control.join(' '), /not drawn/);
+    assert.match(DISTORTION_SCREEN_GUIDES.explore.seeing.join(' '), /FREQUENCY GRAPH: a line per frequency at OUT\. White NOTE, amber HARMONICS, purple ALIASES\./);
   });
   it('the OS copy promises only what a 220 Hz sine can show (verified 2026-10-31: aliasing is faint, HARD CLIP only; no FFT, no high sine)', () => {
     // 24000 / 220 = 109.1 and 22050 / 220 = 100.2: the first folded harmonic is past the 100th
@@ -290,7 +299,8 @@ describe('4. the numbers follow from the lab’s own math', () => {
       assert.ok(Math.max(...cycle('soft', d).map(Math.abs)) <= 1 + 1e-12);
     }
     assert.match(DISTORTION_SCREEN_GUIDES.explore.tryThis[1], /bottom, which edges just past 0 dBFS/);
-    assert.match(DISTORTION_SCREEN_GUIDES.explore.seeing[2], /0 dBFS, which HARD and SOFT never pass/);
+    // 2026-12-04: "stop at them" (the same fact: HARD and SOFT reach the lines and go no further).
+    assert.match(DISTORTION_SCREEN_GUIDES.explore.seeing[2], /0 dBFS; HARD and SOFT stop at them\./);
     assert.doesNotMatch(DISTORTION_SCREEN_GUIDES.explore.seeing.join(' '), /the ceiling/);
   });
   it('EXPLORE TRY THIS 3: HARD CLIP +24 dB at 50% PARALLEL peaks near 0.55 — about half the 0 dBFS height', () => {
@@ -323,9 +333,15 @@ describe('4. the numbers follow from the lab’s own math', () => {
     assert.match(LESSON, /In this lab the dry is about 20 dB below the clipped signal at \+24 dB|at DRIVE \+24 dB the clean copy is about 20 dB quieter than the distorted one/);
     assert.doesNotMatch(textOf(DISTORTION_SCREEN_GUIDES.check), /keeps the clean body/);
     // the OUT wave's crisp stroke is the level gradient (red at ±full scale), not amber
-    assert.match(ANIM, /<FlowGlow path=\{outPath\} width=\{2\} gradH=\{h\} gradY=\{\[h \/ 2 - A, h \/ 2 \+ A\]\} \/>/);
+    // 2026-12-04: the wave's own height (hw) on the M glass, the 0 dBFS lines at cy ± A.
+    assert.match(ANIM, /<FlowGlow path=\{outPath\} width=\{2\} gradH=\{hw\} gradY=\{\[cy - A, cy \+ A\]\} \/>/);
+    assert.match(ANIM, /const cy = hw \/ 2;/);
+    assert.match(ANIM, /const A = hw \/ 2 - DIST_CEIL_INSET;/);
     assert.match(ANIM, /<Path path=\{path\} color=\{gradH != null \? undefined : color\}/);
-    assert.doesNotMatch(DISTORTION_SCREEN_GUIDES.explore.seeing.join(' ') + DISTORTION_SCREEN_GUIDES.explore.tryThis.join(' '), /amber/i);
+    // The only amber the guide names is the FREQUENCY GRAPH's HARMONICS lines (2026-12-04), never the OUT wave.
+    const seen = DISTORTION_SCREEN_GUIDES.explore.seeing.join(' ') + DISTORTION_SCREEN_GUIDES.explore.tryThis.join(' ');
+    assert.deepEqual([...seen.matchAll(/amber(?! HARMONICS)/gi)].map((m) => m.index), []);
+    assert.match(seen, /amber HARMONICS/);
   });
   it('EXPLORE changes (review 2026-10-31): "just gain" holds only on HARD CLIP — SOFT and TUBE already bend at +12 dB', () => {
     assert.ok(thd(cycle('hard', 12)) < 1e-6, 'HARD +12: a pure sine');
@@ -350,7 +366,10 @@ describe('4. the numbers follow from the lab’s own math', () => {
     assert.match(entry, /IN[\s\S]*passes the green DRIVE stage and leaves at OUT/);
     for (const name of ['IN ▸', '▸ OUT', "'IN = −20 dBFS sine'", "label: 'DRIVEN (before clip)'", "label: '0 dBFS'", "case 'distortion': return 'DRIVE';"]) assert.ok(ANIM.includes(name), `fxAnim: ${name}`);
     assert.match(entry, /DRIVEN \(before clip\)/);
-    assert.doesNotMatch(entry, /curve|amber/i, 'not a transfer curve; the OUT wave is the level gradient, not amber');
+    assert.doesNotMatch(entry, /curve/i, 'not a transfer curve');
+    // 2026-12-04: the entry names the FREQUENCY GRAPH's three line colors; amber is its HARMONICS, never the OUT wave.
+    assert.doesNotMatch(entry, /amber(?! HARMONICS)/i, 'the OUT wave is the level gradient, not amber');
+    assert.match(entry, /the FREQUENCY GRAPH draws each frequency at OUT as an upright line: the white NOTE, the amber HARMONICS and the purple ALIASES\./);
     // The guide no longer says the ⓘ entry covers the LAB NOTES drawing (the Part A entry does not):
     // the ⓘ explains the moving display; DESIGNED RESPONSE is named as its own LAB NOTES item.
     assert.match(DISTORTION_SCREEN_GUIDES.explore.control.join(' '), /the ⓘ after the readouts explains this display\. DESIGNED RESPONSE in LAB NOTES draws one still, captioned cycle/);
