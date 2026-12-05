@@ -96,7 +96,7 @@ const REACH: Record<string, { min: number; max: number } | number[]> = {
   tempo: { min: 60, max: 240 },
 };
 /** The values the page opens with. */
-const START = { thresh: -30, ratio: 4, attack: 0.5, release: 30, makeup: 0, source: 'burst', playing: false, tempo: 120 } as Record<string, number | string | boolean>;
+const START = { thresh: -40, ratio: 4, attack: 0.5, release: 30, makeup: 0, source: 'burst', playing: false, tempo: 120 } as Record<string, number | string | boolean>;
 
 describe('0. the page, read from the source', () => {
   it('the Compression controls by name, the SPEED group, the readouts (GR live), the sources, the opening values', () => {
@@ -114,7 +114,7 @@ describe('0. the page, read from the source', () => {
     assert.match(COMP, /\{ label: '0 dB', value: 0 \},\s*\{ label: '\+6 dB', value: 6 \}/);
     // Owner 2026-12-02 ("Yes, use BURST"): the BURST opens the lab.
     assert.match(COMP, /sources: \[SRC_BURST_1K, srcClick\(120\), srcSine\(440\), SRC_PINK\]/);
-    for (const [k, v] of [['initial: -30,', 'thresh'], ['initial: 4,', 'ratio'], ['initial: 0.5,', 'attack'], ['initial: 30,', 'release'], ['initial: 0,', 'makeup']]) assert.ok(COMP.includes(k), `${v} default`);
+    for (const [k, v] of [['initial: -40,', 'thresh'], ['initial: 4,', 'ratio'], ['initial: 0.5,', 'attack'], ['initial: 30,', 'release'], ['initial: 0,', 'makeup']]) assert.ok(COMP.includes(k), `${v} default`);
   });
   it('the walk is registered for the Compression lab', () => {
     assert.equal(fxWalkFor('compression'), walk);
@@ -199,8 +199,8 @@ describe('1. content', () => {
     const grid = [...Array(41).keys()].map((i) => -50 + i);
     const accepts = (r: Rule) => grid.filter((v) => E.leafHolds(r, { thresh: v }));
     const threshLeaves = (id: string) => E.ruleLeaves(step(id).done as Rule).filter((r: Rule) => 'param' in r && r.param === 'thresh');
-    assert.deepEqual(threshLeaves('compression.play').map(accepts), [[-30]]);
-    assert.deepEqual(threshLeaves('compression.attack').map(accepts), [[-30]]);
+    assert.deepEqual(threshLeaves('compression.play').map(accepts), [[-40]]);
+    assert.deepEqual(threshLeaves('compression.attack').map(accepts), [[-40]]);
     assert.deepEqual(threshLeaves('compression.threshold').map(accepts), [[-30], [-20]]);
     assert.deepEqual(threshLeaves('compression.ratio').map(accepts), [[-30]]);
   });
@@ -474,13 +474,13 @@ describe('5. the text is always true for what is on screen', () => {
     const v3 = { kind: 'do', at: 0, step: step('compression.ratio'), n: 5, notice: { step: step('compression.threshold'), n: 4, done: false } } as View;
     assert.equal(RQ.viewRestore(v3, { ...START, source: 'sine', thresh: -20 }), null);
   });
-  it('step 1’s NOTICE numbers (GR PEAK 12.7 dB, back at 0 dB, drawn smaller on OUT) need THRESH −30, the BURST, RATIO 4:1 (the opening again, owner 2026-12-05), RELEASE 30 ms and MAKEUP 0 dB', () => {
+  it('step 1’s NOTICE numbers (GR PEAK 12.7 dB, back at 0 dB, drawn smaller on OUT) need THRESH −40 (back to it, owner 2026-12-05: "it sounds no different in volume" at −30), the BURST, RATIO 4:1, RELEASE 30 ms and MAKEUP 0 dB', () => {
     const need = (step('compression.play').requires ?? []).map((r) => JSON.stringify(r.rule)).sort();
     assert.deepEqual(need, [
       { param: 'makeup', near: 0, tol: 0.25 },
       { param: 'ratio', near: 4, tol: 0.25 },
       { param: 'release', eq: 30 },
-      { param: 'thresh', eq: -30 },
+      { param: 'thresh', eq: -40 },
       { state: 'source', eq: 'burst' },
     ].map((x) => JSON.stringify(x)).sort());
     // The start values: none of them leads.
@@ -492,14 +492,14 @@ describe('5. the text is always true for what is on screen', () => {
       'Then tap SPEED and, under ATTACK, pick 0.5 ms FAST.',
     ]);
   });
-  it('step 2’s NOTICE needs the BURST, RATIO 4:1 and MAKEUP 0 dB; THRESH −30 is a keep; no RELEASE requirement (the RELEASE step, next, changes it)', () => {
+  it('step 2’s NOTICE needs the BURST, RATIO 4:1 and MAKEUP 0 dB; THRESH −40 is a keep; no RELEASE requirement (the RELEASE step, next, changes it)', () => {
     const s2 = step('compression.attack');
     assert.deepEqual((s2.requires ?? []).map((r) => JSON.stringify(r.rule)).sort(), [
       { param: 'makeup', near: 0, tol: 0.25 },
       { param: 'ratio', near: 4, tol: 0.25 },
       { state: 'source', eq: 'burst' },
     ].map((x) => JSON.stringify(x)).sort());
-    assert.deepEqual(s2.keep!.map((k) => k.rule), [{ param: 'thresh', eq: -30 }]);
+    assert.deepEqual(s2.keep!.map((k) => k.rule), [{ param: 'thresh', eq: -40 }]);
     for (const k of s2.keep!) assert.ok(JSON.stringify(s2.done).includes(JSON.stringify(k.rule)), 'what a keep asks for, the step needs');
     assert.deepEqual(RQ.stepDoNow(s2, { ...START, source: 'sine' }).lead, ['First, to see each sound event and how far it is turned down, tap SOURCE and pick SOUND EVENT 1 kHz (kilohertz).']);
   });
@@ -636,7 +636,7 @@ describe('6. the whole walk, done as a student does it, from the start settings'
       { param: 'release', value: 30 },
     ]);
     assert.deepEqual(E.showMePlan(step('compression.attack').done as Rule, { ...START, thresh: -35 }), [
-      { param: 'thresh', value: -30 },
+      { param: 'thresh', value: -40 },
       { param: 'attack', value: 25 },
       { param: 'attack', value: 0.5 },
     ]);
@@ -811,7 +811,7 @@ describe('9. the lab’s CURRENT words, pinned: a content.ts change re-checks th
       // Owner 2026-12-03 ("a real ADSR shape"; picked "Real ADSR, true GR"): the note's loud start reads 15.0 dB, its
       // held part about 9; at 25 ms PUNCH the loud start gets through and the held part after it is turned down
       // (owner: "that way the 25 ms PUNCH setting shows the transient pass above and then compress the signal after it").
-      'GR PEAK reads 7.5 dB: the GR graph dips deepest at the loud start. On the held part it stays 1.5 dB down, then climbs back to 0 dB. On OUT, the sound is lower in volume, shown smaller than on IN.',
+      'GR PEAK reads 15.0 dB: the GR graph dips deepest at the loud start. On the held part it stays about 9 dB down, then climbs back to 0 dB. On OUT, the sound is lower in volume, shown smaller than on IN.',
       'At 25 ms PUNCH, the first moments of the loud start get through: on OUT they come out louder than at FAST, shown taller. Then the held part is turned down. At 0.5 ms FAST, they are turned down too.',
       'At 500 ms, the GR graph climbs back slowly: it is not yet at 0 dB when the sound event ends. The held part comes out lower in volume than at 30 ms, shown smaller. At 30 ms, the graph climbs back fast.',
       'At −30 dB, GR stays at about 6 dB. At −20 dB it falls to 0.0.',
@@ -821,9 +821,9 @@ describe('9. the lab’s CURRENT words, pinned: a content.ts change re-checks th
   });
   it('the WHYs as content.ts has them (age-13 pass, rule 34): ATTACK, RELEASE, THRESH, RATIO and MAKEUP in everyday words', () => {
     assert.deepEqual(src.map((s: { why: string }) => s.why), [
-      'At RATIO 4:1, every 4 dB over THRESH comes out as 1 dB over. The loud start is 10 dB over and is turned down 7.5 dB. The held part is 2 dB over and is turned down 1.5 dB. Loud and quiet parts come out closer together.',
+      'At RATIO 4:1, every 4 dB over THRESH comes out as 1 dB over. The loud start is 20 dB over and is turned down 15 dB. The held part is 12 dB over and is turned down 9 dB. Loud and quiet parts come out closer together.',
       'The ATTACK time begins when the sound goes over THRESH. It sets how fast the compressor turns the sound down. At 25 ms, the first moments of the loud start get through before being turned down. On a drum, that strong start is called punch.',
-      'RELEASE sets how fast the compressor lets go: how fast it stops turning the sound down when the sound gets quieter. At 500 ms it lets go slowly, so the held part is turned down more than its own 1.5 dB: GR is left over from the loud start.',
+      'RELEASE sets how fast the compressor lets go: how fast it stops turning the sound down when the sound gets quieter. At 500 ms it lets go slowly, so the held part is turned down more than its own 9 dB: GR is left over from the loud start.',
       'The tone’s loudest moments are near −20 dBFS. With THRESH at −20 dB, nothing goes over it, so the compressor turns nothing down.',
       'A higher RATIO turns down more of the part that goes over THRESH. But it can only turn down that part, so GR never passes 10 dB.',
       'MAKEUP turns the sound up after the compressor. It changes how loud you hear it, not how much is turned down.',
@@ -1173,14 +1173,14 @@ describe('14. NO COMPRESSION on OUT matches the GR graph’s 0 dB line', () => {
 describe('16. NEXT waits for the setting the next card needs', async () => {
   const RQ2 = await import('../src/features/lab/walkthrough/requires.ts');
   const HOST = code('src/features/lab/walkthrough/WalkthroughHost.tsx');
-  it('THRESH holds NEXT until −30 dB or lower; RATIO until 4:1 or higher (the opening again, owner 2026-12-05)', () => {
-    assert.deepEqual(tour('thresh').nextRequires!.map((r) => r.rule), [{ param: 'thresh', max: -30 }]);
+  it('THRESH holds NEXT until −40 dB or lower (the opening again, owner 2026-12-05); RATIO until 4:1 or higher', () => {
+    assert.deepEqual(tour('thresh').nextRequires!.map((r) => r.rule), [{ param: 'thresh', max: -40 }]);
     assert.deepEqual(tour('ratio').nextRequires!.map((r) => r.rule), [{ param: 'ratio', min: 4 }]);
-    assert.match(tour('thresh').nextRequires![0].restore, /^Before NEXT, drag THRESH back down to −30 dB or lower/);
+    assert.match(tour('thresh').nextRequires![0].restore, /^Before NEXT, drag THRESH back down to −40 dB or lower/);
   });
   it('the engine shows the ask, lights its control and locks NEXT while it is unmet', () => {
     const v = { kind: 'tour', card: tour('thresh') } as never;
-    assert.ok(RQ2.noticeRequires(v).some((r: { rule: unknown }) => JSON.stringify(r.rule) === JSON.stringify({ param: 'thresh', max: -30 })));
+    assert.ok(RQ2.noticeRequires(v).some((r: { rule: unknown }) => JSON.stringify(r.rule) === JSON.stringify({ param: 'thresh', max: -40 })));
     assert.match(HOST, /const tourNextLocked = view\?\.kind === 'tour' && unmetRequires\(view\.card\.nextRequires, state\)\.length > 0;/);
     assert.match(HOST, /onPress=\{nextLocked \? undefined : onNext\}\s*disabled=\{nextLocked\}/);
   });

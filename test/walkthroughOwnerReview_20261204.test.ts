@@ -46,7 +46,7 @@ const SG = await import('../src/features/lab/walkthrough/segue.ts');
 const F = await import('../src/features/lab/walkthrough/flow.ts');
 const RQ = await import('../src/features/lab/walkthrough/requires.ts');
 const walk = COMPRESSION_WALK!;
-const START = { thresh: -30, ratio: 4, attack: 0.5, release: 30, makeup: 0, source: 'burst', playing: false, tempo: 120 } as Record<string, number | string | boolean>;
+const START = { thresh: -40, ratio: 4, attack: 0.5, release: 30, makeup: 0, source: 'burst', playing: false, tempo: 120 } as Record<string, number | string | boolean>;
 
 describe('2. the CLICK travels: no static bars with a moving bar over them', () => {
   const comp = ANIM.slice(ANIM.indexOf('function CompFlow('), ANIM.indexOf('// A clean sine travels in'));
@@ -77,9 +77,9 @@ describe('3. only one "First": on a card, and in the whole guide', () => {
   it('step 1 leads with "First"; steps 2 and 3, with THRESH still wrong, lead with "Next" and the same words after it', () => {
     const wrong = { ...START, thresh: -50 };
     const leadOf = (i: number) => RQ.cardAsks({ kind: 'do', at: i, step: walk.steps[i], n: i + 1 } as never, wrong).doNow?.lead ?? [];
-    assert.deepEqual(leadOf(0), ['First, drag the THRESH slider to −30 dB.']);
-    assert.deepEqual(leadOf(1), ['Next, drag the THRESH slider to −30 dB.']);
-    assert.deepEqual(leadOf(2), ['Next, drag the THRESH slider to −30 dB.']);
+    assert.deepEqual(leadOf(0), ['First, drag the THRESH slider to −40 dB.']);
+    assert.deepEqual(leadOf(1), ['Next, drag the THRESH slider to −40 dB.']);
+    assert.deepEqual(leadOf(2), ['Next, drag the THRESH slider to −40 dB.']);
   });
   it('only the cue word changes: the engine swaps "First, " for "Next, " and touches nothing else', () => {
     assert.deepEqual(RQ.leadForStep(['First, do A.', 'Then do B.'], 1), ['First, do A.', 'Then do B.']);

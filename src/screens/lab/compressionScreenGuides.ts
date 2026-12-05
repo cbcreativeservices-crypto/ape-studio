@@ -90,7 +90,7 @@ export const COMPRESSION_SCREEN_GUIDES: Record<CompressionScreenId, ScreenGuide>
     ],
     changes: [
       'Only level over the threshold is turned down: at 4:1, every 4 dB over comes out as 1 dB over (12 dB over comes out as 3).',
-      'ATTACK is how fast it grabs, RELEASE how fast it lets go. At the start (ATTACK 0.5 ms FAST, RELEASE 30 ms) GR PEAK reads 7.5 dB.',
+      'ATTACK is how fast it grabs, RELEASE how fast it lets go. At the start (ATTACK 0.5 ms FAST, RELEASE 30 ms) GR PEAK reads 15.0 dB.',
       'MAKEUP raises the output; GR stays the same.',
       'Every SOURCE peaks near −20 dBFS, so a THRESH at −20 dB or higher does nothing.',
     ],
@@ -102,7 +102,7 @@ export const COMPRESSION_SCREEN_GUIDES: Record<CompressionScreenId, ScreenGuide>
     tryThis: [
       'Set SOURCE to SINE 440 Hz, tap ▶ and put THRESH at −30 dB: GR holds at about 7 dB. Drag THRESH up to −20 dB: GR falls to 0.0, because the tone no longer crosses the threshold.',
       'Back at −30 dB, drag RATIO: 2:1 about 4 dB, 4:1 about 6, 8:1 about 7, 20:1 about 8 — never past the 10 dB the tone peaks over the threshold.',
-      'On SOUND EVENT 1 kHz at THRESH −30 dB, step ATTACK from 0.5 ms FAST to 25 ms PUNCH: the loud start comes out about 6 dB louder and GR PEAK falls from 7.5 to 4.6 dB. The held part stays turned down.',
+      'On SOUND EVENT 1 kHz at THRESH −40 dB, step ATTACK from 0.5 ms FAST to 25 ms PUNCH: the loud start comes out about 11 dB louder and GR PEAK falls from 15.0 to 10.2 dB. The held part stays turned down.',
     ],
   },
 
@@ -133,7 +133,7 @@ export const COMPRESSION_SCREEN_GUIDES: Record<CompressionScreenId, ScreenGuide>
     ],
     tryThis: [
       'Work the formula: 12 dB over at 4:1 → 12 × (1 − 1/4) = 9 dB of gain reduction, so the output sits 3 dB over the threshold. CHECK asks the same kind of sum.',
-      'Open COMMON MISTAKES and read the line on attack, then on EXPLORE play SOUND EVENT 1 kHz at THRESH −30 dB: ATTACK 0.5 ms FAST turns the whole sound event down; 25 ms PUNCH lets its start through.',
+      'Open COMMON MISTAKES and read the line on attack, then on EXPLORE play SOUND EVENT 1 kHz at THRESH −40 dB: ATTACK 0.5 ms FAST turns the whole sound event down; 25 ms PUNCH lets its start through.',
     ],
   },
 

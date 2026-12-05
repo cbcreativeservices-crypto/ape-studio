@@ -1344,10 +1344,10 @@ const compConfig: FxLabConfig = {
       // of what the click default above exists for. At −40 GR kicks ~5.5 dB
       // on each hit and falls back to 0.0 (Effects.hpp DynamicsEffect,
       // re-run sample by sample in test/screenGuide_compression_20261031).
-      // Owner 2026-12-05 ("raise the threshold and lower the default ratio to 2:1";
-      // picked −30 dB): the note's loud start goes 10 dB over, the held part 2 dB.
-      // (The CLICK note above was at ATTACK 5 ms; the opening ATTACK is 0.5 ms.)
-      initial: -30,
+      // Owner 2026-12-05: −30 for a while, then back to −40 ("it sounds no different in volume before
+      // and after compression": at −30 the held part was only 2 dB over and dropped 1.5 dB). At −40 / 4:1
+      // the loud start goes 20 dB over (turned down 15), the held part 12 dB over (turned down 9).
+      initial: -40,
       // The teaching fader: ride the threshold through the −20 dBFS source and
       // watch measured GR appear on the bezel the moment you cross it.
       // The fader spans the chips, so its floor moves with them.
@@ -1364,7 +1364,7 @@ const compConfig: FxLabConfig = {
         { label: '20:1 ALMOST A WALL', value: 20, blurb: 'Almost a wall: very little gets past the threshold. Here a compressor acts like a limiter.' },
       ],
       // Owner 2026-12-05: "lower the default ratio to 2:1", then later the same day
-      // "increase ratio now to 4:1" (THRESH stays −30): GR PEAK 7.5, held part 1.5 dB.
+      // "increase ratio now to 4:1"; THRESH back to −40: GR PEAK 15.0, held part 9 dB.
       initial: 4,
       // Its own slider (owner 2026-12-02): 1:1 (no change) to 20:1, log taper (D75).
       fader: {
