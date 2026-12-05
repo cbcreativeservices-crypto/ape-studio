@@ -728,6 +728,12 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-12-05 14:52 · ccode · 68bbfc91
+changed: Compression opens at THRESH -40 / RATIO 4:1 again: the compressed note is clearly quieter (owner 2026-12-05) [MD:D91]
+affects other side: nothing (JS only: Compression opens at THRESH −40 / 4:1 again; held part turned down 9 dB, loud start 15). Suite 27,674 / 0. Not published; reopened on the Pixel.
+needs: nothing
+
+
 ### 2026-12-05 13:09 · ccode · 9135635d
 changed: Compression: each note drawn whole with a white NOW line at the moment heard (owner 2026-12-05) [MD:D91]
 affects other side: nothing (JS only: Compression note drawn whole, white NOW line sweeps IN then OUT and the GR graph; 6 learner lines). Suite 27,674 / 0. Not published. Bluetooth 0.25 s wait HELD: needs a native route/latency report (store build).
