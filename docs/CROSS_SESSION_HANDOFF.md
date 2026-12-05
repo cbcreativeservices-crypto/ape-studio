@@ -728,6 +728,12 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-12-05 11:47 · ccode · fa8e954e
+changed: Compression: each note heard dry at IN, then compressed at COMP; opens at THRESH -30, RATIO 2:1, no MAKEUP (owner 2026-12-05) [MD:D91]
+affects other side: nothing (JS only: FxLabScreen paceDry, fxAnim timing, Compression opening THRESH −30 / RATIO 2:1, MAKEUP +12 undone). Suite 27,673 / 0. Not published; not yet heard by the owner.
+needs: nothing.
+
+
 ### 2026-12-05 11:40 · ccode · 4a4823af
 changed: Compression lab opens at MAKEUP +12 dB, so it sounds compressed, not muted (owner pick) [MD:D91]
 affects other side: nothing (JS only: fxLabConfigs, compressionWalk, guidedLessons content; guide lines changed only where +12 made them untrue). Suite 27,673 / 0. Not published; seen on the Pixel at +12, not yet heard by the owner.
