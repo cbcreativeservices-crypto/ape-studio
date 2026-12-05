@@ -728,6 +728,24 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-12-05 10:16 · ccode · 2df8df5c
+changed: Audio: putting headphones ON no longer mutes the app [MD:D91]
+affects other side: nothing (JS only: AudioOutputGate + audioOutputStore; a stream lost while headphones/Bluetooth are still the route stops the sound without muting; headphones going away still mutes). Suite 27,670 / 0. Not published.
+needs: nothing. Not yet heard on the Pixel with the headphones (owner testing now).
+
+
+### 2026-12-05 09:34 · ccode · 548cc9de
+changed: Compression step 1 only plays; SOUND EVENT is asked for first when another source is on (owner 2026-12-05, "fix the Compression step 1 too") [MD:D91]
+affects other side: nothing (JS, learner text and tests; step 1 DO changed on the owner's word). Suite 27,666 / 0. Not published.
+needs: nothing.
+
+
+### 2026-12-05 09:26 · ccode · 418a25b6
+changed: Limiter step 1 only plays; SOUND EVENT is asked for first when another source is on (as Gate, owner 2026-12-05) [MD:D91]
+affects other side: nothing (JS, learner text and tests). Suite 27,666 / 0. Not published.
+needs: nothing.
+
+
 ### 2026-12-05 08:51 · ccode · 612b98f4
 changed: Gate lab, the owner's four checks of 2026-12-05 08:17 (controls + readouts, all text, a visible change on every step after the tour, the pictures against how a gate works). (1) Step 1 asked to pick SOUND EVENT, already picked on a fresh lab: now it only plays, and asks for the source first when another is on. (2) Step 6: its card sat on the GR graph it asks to watch, and at THRESH −21 dB the phone's gate never opens (the engine senses its pink noise ~9 dB lower than the drawing): the drawing's noise moved to the engine's level (gateEventGr GATE_NOISE_TOP_DB −29), chatter taught at −30 dB, PINK NOISE asked for first, shorter DO, two-line pink blurb. A test runs the engine's own gate + generator math on the pink noise. (3) Show me also applies a step's requires (WalkthroughHost, shared; no drawing change). (4) 29 learner lines changed (old/new in the report). Suite 27,666 / 0.
 affects other side: nothing (JS, learner text and tests; no server, no native code). Nothing published.
