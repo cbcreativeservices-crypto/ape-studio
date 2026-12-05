@@ -1330,6 +1330,8 @@ export function FxLabScreen({ config }: { config: FxLabConfig }) {
           ...(config.labId === 'reverb' ? { size: 'M' as const } : {}),
           // …and the Phase lab's: the L and R waves, and under them the frequency graph of the mono sum (2026-12-05).
           ...(config.labId === 'phase' ? { size: 'M' as const } : {}),
+          // …and the Stereo lab's: the L and R waves, and under them the frequency graph of the SIDE (2026-12-05).
+          ...(config.labId === 'stereo' ? { size: 'M' as const } : {}),
           // Honesty badge verbatim (§1.7). The strip may ellipsize the long
           // animated-model badge — its full text prints in the well below.
           badge: animOnStage ? ANIM_BADGE : heroBadgeText,

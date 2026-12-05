@@ -728,6 +728,11 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-12-05 02:20 · ccode · 84f59073
+changed: Phase guide (step by step) to the Compression standard. (1) New display, PhaseFlow in fxAnim.tsx on a new model file src/screens/lab/phaseScope.ts: IN and OUT draw the picked SOURCE (SINE 440 Hz or PINK NOISE as 16 sines), L amber and R blue at OUT, and a graph under it, IN MONO (L+R): HOW MUCH OF EACH FREQUENCY IS KEPT, 0 Hz to 4k, with a white dot and a reading for 440 Hz ("440 Hz: 5% KEPT"). The gaps a delay makes and what a flip does to them are drawn, where the old display drew one 440 Hz wave whatever the SOURCE. Named guide regions phase.*. (2) phaseWalk.ts v2: 13 tour cards, 6 steps (same six tasks), every DO / NOTICE / WHY rewritten to what the display shows; restore and keep lines name the reading to reach. (3) Display word KEPT, not LEFT (L is left in this lab). Tests: walkthroughPhase 56. Suite 27,608 / 0. Report: Downloads/2026-12-05_PHASE_GUIDE_EVERY_LINE_GRADED.html.
+affects other side: nothing (JS, learner text and tests; no server, no native code). StereoFlow still holds dead phase branches; they go with the Stereo guide.
+needs: [MD:D91] owner's review of the report; his picks on its 8 HOLD rows.
+
 ### 2026-12-05 01:01 · ccode · 1ba6eff5
 changed: EQ guide (step by step): the builder checklist on the guide the owner approved on 2026-12-01, only what it found. No approved card or step reworded. (1) The TYPE Tour card no longer sits on the FREQUENCY GRAPH while its own row of settings is open: new opt-in TourCard.shrinkBeforeDisplay (types.ts, one line in WalkthroughHost placeCard), set only on that card; the card sits under the graph and its words scroll. (2) Step 5 first asks for FREQ near 1 kHz (a keep, 700 Hz to 1.4 kHz, shown only while it is not there): step 3 left FREQ at 8 kHz, where the drawn OUT was an almost flat line. (3) A new Tour card THE FREQUENCY NUMBERS after the graph card (Hz, k, MIDS). (4) HELP line: "a model, not a meter". Tests: walkthroughEq 67 (today’s measured page with the TYPE row open joins the placement ratchet). Suite 27,606 / 0. Report: Downloads/2026-12-05_EQ_GUIDE_CHECKLIST_AND_CHANGES.html.
 affects other side: nothing (JS, learner text and tests; no server, no native code).

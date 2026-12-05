@@ -6,7 +6,7 @@
  * fxLabConfigs.tsx) with three tabs, so the guides are keyed by the shell's
  * tab id:
  *   explore — the rack: the animated signal-flow display (IN ▸ · M/S WIDTH ·
- *             ▸ OUT), the WIDTH / PAN / BASS / MONO CHECK readouts, the WIDTH fader and the
+ *             ▸ OUT, and under it the graph of the SIDE), the WIDTH / PAN / BASS / MONO CHECK readouts, the WIDTH fader and the
  *             PAN / BASS / MONO CHECK / SOURCE keys, LAB NOTES (DESIGNED RESPONSE:
  *             goniometer + CORRELATION, THE AUDIO PATH, two CHECK YOURSELF);
  *   learn   — the reading page (the guided lesson 'stereo' in full);
@@ -29,8 +29,8 @@
  * Deliberately NOT claimed (screen-code notes for the auditors): the
  * DESIGNED RESPONSE goniometer is drawn from WIDTH and SOURCE only (PAN and
  * MONO-FOLD do not reach LissajousGraph), so no step reads the goniometer
- * after a fold or a pan; and the flow display folds AFTER the pan while the
- * engine folds BEFORE it, so no step combines MONO CHECK with PAN L or R.
+ * after a fold or a pan. The flow display (StereoFlow, 2026-12-05) adds L and R
+ * BEFORE the pan, as the engine does.
  *
  * STEPPED: each section must fit SCREEN_GUIDE_BUDGET (types.ts).
  * Copy rules: plain language, short sentences; KNOWLEDGE, never skills; no
@@ -52,10 +52,11 @@ export const STEREO_SCREEN_GUIDES: Record<StereoScreenId, ScreenGuide> = {
       start: 'Drag WIDTH from 0% to 200% and watch the OUT traces pull apart. Then turn MONO CHECK on: that is how a phone speaker hears your mix, and the two traces merge into one line.',
     },
     seeing: [
-      'Signal flow: IN ▸, the green M/S WIDTH stage, ▸ OUT. MID is what L and R share; SIDE is what differs. Amber: L. Blue: R.',
-      'IN shows a test tone, not your source: STEREO TEST TONE · L ≠ R (R lags L); with SOURCE MONO, SAME TONE IN L AND R.',
+      'Signal flow: IN ▸, the M/S WIDTH stage, ▸ OUT. MID is what L and R share; SIDE is what differs. Amber: L. Blue: R.',
+      'IN draws your SOURCE and a note, STEREO: L AND R DIFFER or MONO: SAME NOISE IN L AND R.',
+      'The graph shows the SIDE at each frequency.',
       'Readouts: WIDTH, PAN, BASS and MONO CHECK (OFF or ON).',
-      'LAB NOTES, DESIGNED RESPONSE: a goniometer, L plotted against R (M up, S across), and a CORRELATION meter, −1 to +1.',
+      'LAB NOTES, DESIGNED RESPONSE: a goniometer, L plotted against R (M up, S across), and a CORRELATION meter.',
     ],
     control: [
       'Slide WIDTH (0–200%) to scale the SIDE against the MID. 100% is the image as recorded; double-tap the lane to return there.',

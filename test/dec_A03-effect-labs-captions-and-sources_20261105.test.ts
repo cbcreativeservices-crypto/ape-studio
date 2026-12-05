@@ -153,7 +153,7 @@ describe('decision 4: OVERSAMPLING has a source that reveals it', () => {
     assert.match(SCREEN, /exploreCaption=\{captionExtra \? `\$\{sourceCaption\} \$\{captionExtra\}` : sourceCaption\}/);
   });
   it('the drawing stays the sine it says it is, and the guide stays true', () => {
-    const flow = ANIM.slice(ANIM.indexOf('function DistFlow'), ANIM.indexOf('const STEREO_A'));
+    const flow = ANIM.slice(ANIM.indexOf('function DistFlow'), ANIM.indexOf('// ─────────────────────────────────────────────────────────── stereo flow ──'));
     assert.match(flow, /'IN = −20 dBFS sine'/);
     assert.doesNotMatch(flow, /\bsrc\b/);
     const g = guide('distortionScreenGuides.ts');

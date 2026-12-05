@@ -86,8 +86,8 @@ const DIST = CONFIGS.slice(CONFIGS.indexOf('const distConfig: FxLabConfig = {'),
 const SCREEN = code('src/screens/lab/FxLabScreen.tsx');
 const ANIM = code('src/screens/lab/fxAnim.tsx');
 /** DistFlow and the helpers it draws with (distCycle, distOutCycle, distLinesPath). */
-const DIST_ALL = ANIM.slice(ANIM.indexOf('const DIST_TAB_N = 96;'), ANIM.indexOf('function StereoFlow('));
-const FLOW = ANIM.slice(ANIM.indexOf('function DistFlow('), ANIM.indexOf('function StereoFlow('));
+const DIST_ALL = ANIM.slice(ANIM.indexOf('const DIST_TAB_N = 96;'), ANIM.indexOf('const STEREO_WAVE_TALL_H'));
+const FLOW = ANIM.slice(ANIM.indexOf('function DistFlow('), ANIM.indexOf('const STEREO_WAVE_TALL_H'));
 const CONTENT = code('src/features/lab/guidedLessons/content.ts');
 const DIST_LESSON = CONTENT.slice(CONTENT.indexOf('  distortion: {'), CONTENT.indexOf('  noise: {'));
 const ENGINE = code('modules/ape-dsp/ios/core/Effects.hpp');

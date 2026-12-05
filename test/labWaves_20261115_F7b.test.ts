@@ -340,10 +340,18 @@ describe('PH-05 · the flat line is named on the picture; the first step is sile
     assert.match(s, /^Set FLIP R to FLIPPED Ø, then LISTEN to MONO \(L\+R\): OUT goes flat, silence, as the two sides erase each other\./);
     assert.ok(s.indexOf('▶') > s.indexOf('drag DELAY R'));
   });
-  it('the glass says SILENCE only at the exact cancel, where the L / R key steps aside', () => {
-    assert.match(ANIM, /const cancelled = flavor === 'phase' && invertR && monoFold && delayRms === 0;/);
-    assert.match(ANIM, /text="SILENCE: THE TWO SIDES ERASED EACH OTHER"/);
-    assert.match(ANIM, /legend=\{cancelled \? undefined : \[/);
+  it('the glass says SILENCE only at the exact cancel (PhaseFlow, the Phase lab’s own display)', () => {
+    // 2026-12-05: the Stereo rebuild took the old phase branch out of StereoFlow. The Phase lab
+    // draws with PhaseFlow: the words sit on the flat line in two rows, and while MONO is on
+    // the key reads L+R ADDED (it no longer steps aside).
+    const pf = ANIM.slice(ANIM.indexOf('function PhaseFlow('), ANIM.indexOf('const GATE_SPAN_MS'));
+    assert.match(pf, /const cancelled = invertR && monoFold && delayRms === 0;/);
+    assert.match(pf, /cancelled \? \(\s*<GlassText [^>]*text=\{'SILENCE: THE TWO SIDES\\nERASED EACH OTHER'\}/);
+    assert.match(pf, /legend=\{monoFold \? \[\{ label: 'L\+R ADDED', color: AMBER \}\] : \[\{ label: 'L', color: AMBER \}, \{ label: 'R', color: BLUE \}\]\}/);
+    // the Stereo lab's display has no SILENCE line and no phase branch
+    const s0 = ANIM.indexOf('function StereoFlow(');
+    const sf = ANIM.slice(s0, ANIM.slice(s0 + 1).search(/\n(export )?function /) + s0 + 1);
+    assert.doesNotMatch(sf, /SILENCE|cancelled|invertR/);
   });
 });
 

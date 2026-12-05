@@ -199,7 +199,7 @@ describe('3. each guide quotes its screen’s real names', () => {
     // note (2026-10-31: the note had said "−20 dBFS sine" with PINK playing)
     assert.match(DIST, /anim: \(v, src\) => \(\{\s*kind: 'distortion',[\s\S]*?srcIsNoise: isNoiseSrc\(src\),\s*\}\),/);
     assert.match(CONFIGS, /function isNoiseSrc\(src\?: FxSourceSpec\): boolean \{\s*const m = src\?\.gen\?\.mode;\s*return m === GEN_MODES\.pink \|\| m === GEN_MODES\.white;/);
-    const distFlow = ANIM.slice(ANIM.indexOf('function DistFlow'), ANIM.indexOf('const STEREO_A'));
+    const distFlow = ANIM.slice(ANIM.indexOf('function DistFlow'), ANIM.indexOf('const STEREO_WAVE_TALL_H'));
     assert.doesNotMatch(distFlow, /\bsrc\b/);
     assert.match(distFlow, /note=\{srcIsNoise \? 'NOISE · SINE DRAWN' : 'IN = −20 dBFS sine'\}/);
     // the noise note must clear the legend: no longer than the sine note

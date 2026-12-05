@@ -78,14 +78,19 @@ test('#11 the Stereo lab: stereo sources on v10+, the old list below, a mono com
   assert.match(cfg, /gen: \{ mode: GEN_MODES\.sine, frequency: 440, stereoSpreadRad: STEREO_TEST_LR_RAD \}/);
   assert.match(cfg, /const SRC_PINK_MONO = \{[\s\S]*?monoCompare: true,/);
   assert.match(stereo, /inputLrRad=\{src\?\.monoCompare \? 0 : STEREO_TEST_LR_RAD\}/);
-  assert.match(stereo, /monoIn: src\?\.monoCompare === true,/);
+  // 2026-12-05: a source with no stereo spread (the older builds' list) is drawn as mono too.
+  assert.match(stereo, /monoIn: src\?\.monoCompare === true \|\| !\(src\?\.gen\?\.stereoSpreadRad\),/);
   // The PHASE lab stays mono (Ø + MONO-FOLD = silence needs L = R).
   const phase = cfg.slice(cfg.indexOf('const phaseConfig: FxLabConfig'), cfg.indexOf('const stereoConfig: FxLabConfig'));
   assert.doesNotMatch(phase, /stereoSources|stereoSpreadRad/);
   const anim = read('src/screens/lab/fxAnim.tsx');
-  // The bass-mono flag sits between these two lines since 2026-11-05 (the
-  // "TONE 440 Hz: NO CHANGE" caption); the L/R offset still follows stereoIn.
-  assert.match(anim, /const stereoIn = flavor === 'width' && !monoIn;\n\s*const bassOn = flavor === 'width' && bassMonoHz > 0;\n\s*const d0 = stereoIn \? STEREO_TEST_LR_RAD : 0;/);
+  // 2026-12-05 (Stereo rebuild): StereoFlow picks the source it draws (stereoScope.ts). A mono
+  // input is one shared line; the stereo ones put R STEREO_LR_RAD behind L, the same 1.1 rad
+  // the engine plays (fxViz.tsx STEREO_TEST_LR_RAD).
+  assert.match(anim, /const src: StereoSrc = monoIn \? \(srcIsNoise \? 'mono' : 'monoSine'\) : srcIsNoise \? 'pink' : 'sine';/);
+  assert.match(anim, /const bassOn = bassMonoHz > 0;/);
+  assert.match(read('src/screens/lab/stereoScope.ts'), /export const STEREO_LR_RAD = 1\.1;/);
+  assert.match(read('src/features/lab/fxViz.tsx'), /export const STEREO_TEST_LR_RAD = 1\.1;/);
   assert.match(anim, /monoIn=\{model\.monoIn\}/);
 });
 

@@ -267,9 +267,10 @@ describe('3. each guide quotes its screen’s real names', () => {
     assert.equal(PS.phaseParts(true).length, 16);
     assert.match(PH, /anim: \(v, src\) => \(\{\s*kind: 'stereo',\s*flavor: 'phase',[\s\S]*?srcIsNoise: isNoiseSrc\(src\),\s*\}\),/);
     assert.match(FLOW, /note=\{srcIsNoise \? 'SAME NOISE IN L AND R' : 'SAME TONE IN L AND R'\}/);
-    // the width lab passes no srcIsNoise, so its notes are unchanged
-    const width = CONFIGS.slice(CONFIGS.indexOf("flavor: 'width'"), CONFIGS.indexOf('heroCaption', CONFIGS.indexOf("flavor: 'width'")));
-    assert.doesNotMatch(width, /srcIsNoise/);
+    // the Stereo lab (flavor 'width') draws with its own StereoFlow since 2026-12-05, so these
+    // notes are the Phase lab's alone: only flavor 'phase' reaches PhaseFlow
+    assert.match(ANIM, /if \(model\.flavor === 'phase'\) \{\s*return <PhaseFlow /);
+    assert.equal((ANIM.match(/<PhaseFlow /g) ?? []).length, 1);
     assert.match(PHASE_SCREEN_GUIDES.explore.seeing.join(' '), /as SAME TONE IN L AND R \(or SAME NOISE\)\./);
     assert.match(PHASE_SCREEN_GUIDES.explore.seeing.join(' '), /The graph under it shows what is kept of each frequency IN MONO \(L\+R\)\./);
     // the scope takes no FOLD: it shows the channels before the sum

@@ -75,8 +75,11 @@ describe('2 + 5. Stereo Imaging Lab: BASS-MONO and PAN are said and shown', () =
   });
   it('BASS-MONO on tells the truth about what can change', () => {
     const c = caption(vals(100, 0, 120, 0));
-    assert.match(c, /only content below 120 Hz changes/);
-    assert.match(c, /nothing changes on the 440 Hz tone/);
+    // 2026-12-05 (Stereo guide): the high-pass also shifts the SIDE's timing a little above 120 Hz, so the
+    // 440 Hz tone does change (its L and R come out about 3 dB apart; test/walkthroughStereo re-runs it).
+    assert.match(c, /BASS-MONO 120 Hz: the SIDE is taken out below 120 Hz, more the lower it goes\./);
+    assert.match(c, /The filter also shifts the timing of the SIDE a little above 120 Hz, so on the 440 Hz tone L and R come out about 3 dB apart\./);
+    assert.doesNotMatch(c, /nothing changes on the 440 Hz tone|only content below/);
     assert.match(c, /PINK NOISE · STEREO on headphones/);
     assert.match(c, /a phone speaker will not reproduce it/);
   });
@@ -97,9 +100,14 @@ describe('2 + 5. Stereo Imaging Lab: BASS-MONO and PAN are said and shown', () =
     assert.match(c, /\{ k: 'BASS', paramId: P\.bassMonoHz(?:, caption: '[^']*')? \}/);
     assert.match(c, /bassMonoHz: v\[P\.bassMonoHz\],/);
     assert.match(ANIM, /bassMonoHz=\{model\.bassMonoHz\}/);
-    assert.match(ANIM, /const bassOn = flavor === 'width' && bassMonoHz > 0;/);
-    assert.match(ANIM, /note=\{bassOn \? 'TONE 440 Hz: NO CHANGE'/);
-    assert.match(ANIM, /text=\{`BASS-MONO \$\{bassMonoHz\} Hz`\}/);
+    // 2026-12-05: the stage SHOWS it (StereoFlow; numbers from stereoScope.ts). The graph's line is drawn
+    // with BASS, its 120 mark lights while BASS is on, and both OUT traces take the SIDE through the
+    // high-pass. The old words on the stage (BASS-MONO 120 Hz, TONE 440 Hz: NO CHANGE) are gone.
+    assert.match(ANIM, /const bassOn = bassMonoHz > 0;/);
+    assert.match(ANIM, /const pts = stereoCurve\(src, widthPct, monoFold, bassMonoHz, /);
+    assert.match(ANIM, /f === STEREO_BASS_HZ && bassOn && !noSide \? flowStyles\.stripTxt : flowStyles\.stripDim/);
+    assert.equal((ANIM.match(/const bg = bassG\.value;/g) ?? []).length, 2, 'both OUT traces');
+    assert.doesNotMatch(ANIM, /TONE 440 Hz: NO CHANGE|text=\{`BASS-MONO \$\{bassMonoHz\} Hz`\}/);
   });
 });
 

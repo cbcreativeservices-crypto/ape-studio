@@ -67,7 +67,7 @@ test('Match the Curve names the colours the lines really have', () => {
 });
 
 test('Distortion: one true level scale — real −20 dBFS input, ±0 dBFS ceiling, no peak normalising', () => {
-  const dist = block(anim, 'function DistFlow(', '// ─────────────────────────────────────────────────── phase/stereo flow ──');
+  const dist = block(anim, 'function DistFlow(', '// ─────────────────────────────────────────────────────────── stereo flow ──');
   assert.doesNotMatch(dist, /peak/);
   assert.match(anim, /export const DIST_IN_PEAK = Math\.pow\(10, -20 \/ 20\);/);
   // 2026-12-04: the wave's own height (hw) on the M glass; the ±0 dBFS lines at cy ± A.

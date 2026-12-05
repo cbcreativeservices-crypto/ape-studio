@@ -13,7 +13,8 @@
  *      LabShell / RackUnit / LabUnderstandingCheck);
  *   4. the TRY THIS numbers are what the screen draws: LissajousGraph's
  *      correlation for the width lab's test tone, re-run sample by sample,
- *      and the constant-power pan law shared by the engine and the display;
+ *      and the engine's law (pan, MONO CHECK, BASS) that the flow display
+ *      runs since 2026-12-05 (stereoScope.ts, re-run here by number);
  *   5. wiring — PENDING a shared-file change: the lab is a config inside the
  *      shared fxLabConfigs.tsx and renders through the shared FxLabScreen,
  *      which does not forward `guide` / `accuracy` to LabShell yet. Once it
@@ -43,7 +44,11 @@ const CFG = CONFIGS.slice(CONFIGS.indexOf('const stereoConfig: FxLabConfig = {')
 const SOURCES = CONFIGS.slice(CONFIGS.indexOf('const SRC_PINK = '), CONFIGS.indexOf('const srcClick'));
 const FX = code('src/screens/lab/FxLabScreen.tsx');
 const ANIM = code('src/screens/lab/fxAnim.tsx');
+// The Stereo lab's own display since 2026-12-05 (StereoFlow; its numbers come from stereoScope.ts).
+// The Phase lab has its own (PhaseFlow; test/screenGuide_phase pins it).
 const STEREO_FLOW = ANIM.slice(ANIM.indexOf('function StereoFlow('), ANIM.indexOf('function FlowBody('));
+const MODEL = code('src/screens/lab/stereoScope.ts');
+const SS = await import('../src/screens/lab/stereoScope.ts');
 const VIZ = code('src/features/lab/fxViz.tsx');
 const LISSA = VIZ.slice(VIZ.indexOf('export function LissajousGraph('), VIZ.indexOf('export function GrMeter('));
 const CONTENT = code('src/features/lab/guidedLessons/content.ts');
@@ -121,7 +126,8 @@ describe('3. each guide quotes the screen’s real names', () => {
     explore: {
       in: [CFG, SOURCES, FX, STEREO_FLOW, ANIM, LISSA, SHELL].join('\n'),
       names: [
-        'IN ▸', '▸ OUT', 'M/S WIDTH', 'STEREO TEST TONE · L ≠ R', 'SAME TONE IN L AND R',
+        // the notes under IN (FlowScene, StereoFlow since 2026-12-05): which SOURCE is drawn
+        'IN ▸', '▸ OUT', 'M/S WIDTH', 'STEREO: L AND R DIFFER', 'MONO: SAME NOISE IN L AND R',
         'WIDTH', 'PAN', 'STEREO', 'MONO', 'MONO CHECK', 'ON', 'CENTER', 'BASS', '120 Hz', 'OFF', 'SOURCE',
         'PINK NOISE · STEREO', 'SINE 440 Hz · STEREO', 'PINK NOISE · MONO', 'PINK NOISE', 'SINE 440 Hz',
         'DESIGNED RESPONSE', 'CORRELATION', 'LAB NOTES', 'CHECK YOURSELF', 'ⓘ GUIDED LESSON',
@@ -176,10 +182,23 @@ describe('3. each guide quotes the screen’s real names', () => {
     // owner 2026-11-15: "build waves 1 thru 3" (D62 adoption plan, item PH-01): the Phase lab's stage label in words.
     assert.match(ANIM, /case 'stereo': return model\.flavor === 'phase' \? 'FLIP · DELAY' : 'M\/S WIDTH';/);
     assert.match(CFG, /kind: 'stereo',\s*flavor: 'width',/);
-    // owner 2026-11-15: "build waves 1 thru 3" (D62 adoption plan, item PH-05): the key steps aside only in the
-    // Phase lab's flip + mono silence (\`cancelled\` needs flavor 'phase'); the width lab always keeps it.
-    assert.match(STEREO_FLOW, /legend=\{cancelled \? undefined : \[\{ label: 'L', color: AMBER \}, \{ label: 'R', color: BLUE \}\]\}/);
-    assert.match(STEREO_FLOW, /const cancelled = flavor === 'phase' && invertR && monoFold && delayRms === 0;/);
+    // 2026-12-05: the Phase lab's flip + mono silence (PH-05, where the key stepped aside) is drawn by
+    // PhaseFlow now; StereoFlow has no Phase branch and always keeps the L / R key.
+    assert.ok(STEREO_FLOW.length > 2000, 'StereoFlow found');
+    assert.match(STEREO_FLOW, /legend=\{\[\{ label: 'L', color: AMBER \}, \{ label: 'R', color: BLUE \}\]\}/);
+    assert.doesNotMatch(STEREO_FLOW, /\bcancelled\b|\bflavor\b|\binvertR\b|\bdelayRms\b/);
+    assert.match(ANIM, /if \(model\.flavor === 'phase'\) \{\s*return <PhaseFlow [^\n]*\/>;\s*\}\s*return \(\s*<StereoFlow\s+w=\{w\}\s+active=\{active\}\s+label=\{label\}\s+widthPct=\{model\.widthPct\}\s+pan=\{model\.pan\}\s+monoFold=\{model\.monoFold\}\s+monoIn=\{model\.monoIn\}\s+srcIsNoise=\{model\.srcIsNoise\}\s+bassMonoHz=\{model\.bassMonoHz\}\s*\/>/);
+    // IN draws the picked SOURCE, and its note says which (the guide's second seeing line).
+    assert.match(STEREO_FLOW, /const src: StereoSrc = monoIn \? \(srcIsNoise \? 'mono' : 'monoSine'\) : srcIsNoise \? 'pink' : 'sine';/);
+    assert.match(STEREO_FLOW, /const parts = useMemo\(\(\) => stereoParts\(src\), \[src\]\);/);
+    assert.match(STEREO_FLOW, /note=\{stereoSrcIsMono\(src\) \? \(srcIsNoise \? 'MONO: SAME NOISE IN L AND R' : 'MONO: SAME TONE IN L AND R'\) : 'STEREO: L AND R DIFFER'\}/);
+    assert.match(CFG, /monoIn: src\?\.monoCompare === true \|\| !\(src\?\.gen\?\.stereoSpreadRad\),\s*srcIsNoise: isNoiseSrc\(src\),/);
+    assert.match(GUIDES.explore.seeing.join(' '), /IN draws your SOURCE and a note, STEREO: L AND R DIFFER or MONO: SAME NOISE IN L AND R\./);
+    // the graph under the waves: its printed title, and the guide's words for it (100% as it came in)
+    assert.ok(STEREO_FLOW.includes('THE SIDE AFTER THE GREEN STAGE, AT EACH FREQUENCY'));
+    assert.match(GUIDES.explore.seeing.join(' '), /The graph shows the SIDE at each frequency\./);
+    assert.equal(SS.stereoSideShare(1000, 'pink', 100, false, 0), 1, '100% is the SIDE as it came in');
+    assert.equal(SS.stereoSideShare(1000, 'pink', 0, false, 0), 0, '0% is none');
     // the goniometer's graticule labels M (top), S (right), L and R (top corners)
     for (const l of ['M', 'S', 'L', 'R']) assert.match(LISSA, new RegExp(`fontFamily=\\{fonts\\.oswaldSemiBold\\}>${l}</SvgText>`));
     for (const t of ['−1', '0', '+1']) assert.ok(LISSA.includes(`<Text style={lissaStyles.corrTick}>${t}</Text>`));
@@ -202,7 +221,10 @@ describe('3. each guide quotes the screen’s real names', () => {
         if (/goniometer|CORRELATION/.test(line)) assert.doesNotMatch(line, /FOLD|MONO CHECK|PAN/, `${id}: reads the goniometer after a fold/pan — it does not show them`);
       }
     }
-    // …and never combines MONO CHECK with PAN L/R (the flow folds after the pan, the engine before).
+    // …and no TRY THIS combines MONO CHECK with PAN L/R. This was kept out while the flow folded after
+    // the pan and the engine before it. Since 2026-12-05 the flow adds L and R BEFORE the pan, as the
+    // engine does (stereoScope.ts stereoOutAt, re-run in section 4), so such a line would now be drawn
+    // right; none is written yet, and a new one would come with its own check.
     for (const [id, gd] of allGuides) for (const line of gd.tryThis) assert.ok(!(/MONO CHECK/.test(line) && /PAN to [LR]\b/.test(line)), `${id}: combines fold and pan`);
   });
   it('the CHECK guide names the four questions the check asks; right answers survive a tab switch (D41)', () => {
@@ -296,6 +318,16 @@ describe('4. the numbers in the guide are the numbers the screen draws', () => {
     assert.match(hpp, /const double panR = std::sin\(\(pan \+ 1\.0\) \* fx::kPi \/ 4\.0\);/);
     assert.match(hpp, /R\[i\] = static_cast<float>\(r \* panR \* 1\.41421356\);/);
     assert.match(STEREO_FLOW, /const gR = Math\.sin\(\(\(panG\.value \+ 1\) \* Math\.PI\) \/ 4\) \* Math\.SQRT2;/);
+    assert.match(STEREO_FLOW, /const gL = Math\.cos\(\(\(panG\.value \+ 1\) \* Math\.PI\) \/ 4\) \* Math\.SQRT2;/);
+    assert.match(MODEL, /const gL = Math\.cos\(\(\(pan \+ 1\) \* Math\.PI\) \/ 4\) \* Math\.SQRT2;\s*const gR = Math\.sin\(\(\(pan \+ 1\) \* Math\.PI\) \/ 4\) \* Math\.SQRT2;/);
+    // …re-run by number on the drawn source: PAN L leaves R at 0 and L × √2, at every moment.
+    const parts = SS.stereoParts('sine');
+    for (let i = 0; i < 40; i++) {
+      const t = i * 0.0001;
+      const [l0] = SS.stereoOutAt(parts, t, 100, 0, false, false);
+      const [l, r] = SS.stereoOutAt(parts, t, 100, -1, false, false);
+      assert.ok(Math.abs(r) < 1e-12 && Math.abs(l - l0 * Math.SQRT2) < 1e-12, `${t}`);
+    }
     const gL = Math.cos(0) * Math.SQRT2;
     const gR = Math.sin(0) * Math.SQRT2;
     assert.equal(gR, 0);
@@ -311,7 +343,21 @@ describe('4. the numbers in the guide are the numbers the screen draws', () => {
     for (const [id, gd] of allGuides) assert.doesNotMatch(textOf(gd), /moves the whole image|everything moves to the/, `${id}: PAN does not move the image`);
   });
   it('MONO CHECK: both OUT traces land on one line (the flow display), as the engine sums L and R', () => {
-    assert.match(STEREO_FLOW, /const mono = \(lp \+ rp\) \/ 2;/);
+    // Since 2026-12-05 the flow draws OUT as MID ± SIDE × WIDTH, and MONO CHECK takes the SIDE away
+    // (both traces: L + R over two is the MID), before PAN, in the engine's order (stereoScope.ts).
+    assert.equal((STEREO_FLOW.match(/const wd = widthG\.value \* \(1 - foldG\.value\);/g) ?? []).length, 2, 'both OUT traces');
+    assert.match(STEREO_FLOW, /const y = mid - A \* \(m \+ sd \* wd\) \* gL;/);
+    assert.match(STEREO_FLOW, /const y = mid - A \* \(m - sd \* wd\) \* gR;/);
+    assert.match(MODEL, /if \(monoFold\) l = r = m;/);
+    for (const src of ['sine', 'pink'] as const) {
+      const parts = SS.stereoParts(src);
+      for (let i = 0; i < 40; i++) {
+        const t = i * 0.0001;
+        const [l, r] = SS.stereoOutAt(parts, t, 200, 0, true, false);
+        const [li, ri] = SS.stereoInAt(parts, t);
+        assert.ok(Math.abs(l - r) < 1e-12 && Math.abs(l - (li + ri) / 2) < 1e-9, `${src} ${t}`);
+      }
+    }
     assert.match(read('modules/ape-dsp/ios/core/Effects.hpp'), /if \(fold\) \{ l = r = 0\.5 \* \(l \+ r\); \}/);
     assert.match(GUIDES.explore.tryThis.join(' '), /At WIDTH 200%, turn MONO CHECK on: the two OUT traces glide onto one line/);
   });
@@ -319,6 +365,13 @@ describe('4. the numbers in the guide are the numbers the screen draws', () => {
     const hpp = read('modules/ape-dsp/ios/core/Effects.hpp');
     assert.match(hpp, /if \(bassHz > 0\.0\) sSig = static_cast<double>\(sHp_\.process\(static_cast<float>\(sSig\)\)\);/);
     assert.match(GUIDES.explore.control.join(' '), /the SIDE is filtered out below about 120 Hz, so the lows go mono/);
+    // Since 2026-12-05 the flow draws it: the SIDE (only) through the 120 Hz high-pass, the MID as it is.
+    assert.equal((STEREO_FLOW.match(/m \+= mRe\[j\] \* sn \+ mIm\[j\] \* cs;/g) ?? []).length, 2, 'the MID, both OUT traces');
+    assert.equal((STEREO_FLOW.match(/sd \+= \(sRe\[j\] \+ bg \* \(sbRe\[j\] - sRe\[j\]\)\) \* sn \+ \(sIm\[j\] \+ bg \* \(sbIm\[j\] - sIm\[j\]\)\) \* cs;/g) ?? []).length, 2, 'the SIDE through BASS, both OUT traces');
+    // The low end goes mono, more the lower it goes; the frequencies above it keep their SIDE.
+    assert.ok(Math.abs(SS.stereoBassGain(120, 120) - Math.SQRT1_2) < 1e-12);
+    assert.ok(SS.stereoBassGain(55, 120) < 0.25);
+    assert.ok(SS.stereoBassGain(1000, 120) > 0.999);
   });
 });
 

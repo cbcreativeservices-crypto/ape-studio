@@ -90,21 +90,23 @@ const srcSine = (hz: number) => ({ label: `SINE ${hz} Hz`, short: `${hz} Hz`, ge
 // Stereo Imaging lab, engine 10 (stereo spread): two-channel versions of the
 // lab sources whose L/R correlation matches the scope's model input (cos 1.1 =
 // +0.45), plus the mono comparison. Labels + blurbs: NEW COPY — owner review.
+// Blurbs are two lines on a phone (2026-12-05): a third line pushed the open
+// SOURCE settings up until a guide card had no room left beside the graph.
 const SRC_PINK_STEREO = {
   label: 'PINK NOISE · STEREO', short: 'ST PINK',
   gen: { mode: GEN_MODES.pink, stereoSpreadRad: STEREO_TEST_LR_RAD },
-  blurb: 'Pink noise that differs between left and right — a real SIDE signal, so WIDTH has something to widen.',
+  blurb: 'A noise that differs between left and right. It has a SIDE, so WIDTH can widen it.',
 };
 const SRC_SINE_STEREO = {
   label: 'SINE 440 Hz · STEREO', short: 'ST 440',
   gen: { mode: GEN_MODES.sine, frequency: 440, stereoSpreadRad: STEREO_TEST_LR_RAD },
-  blurb: 'The tone the scope draws: right lags left, so the channels differ and WIDTH moves the trace.',
+  blurb: 'One steady frequency. Right runs a little later than left, so it has a SIDE too.',
 };
 const SRC_PINK_MONO = {
   label: 'PINK NOISE · MONO', short: 'MONO',
   gen: { mode: GEN_MODES.pink },
   monoCompare: true,
-  blurb: 'The same noise in both channels: the SIDE is zero, so WIDTH has nothing to widen. Compare it with the stereo sources.',
+  blurb: 'The same noise in left and right. It has no SIDE, so WIDTH has nothing to widen.',
 };
 // `bpm` is the lab's OPENING tempo: the student moves it on the SOURCE fader
 // (owner 2026-11-25, click tempo, D85; FxLabScreen + fxClickTempo), and the
@@ -2159,15 +2161,16 @@ const phaseConfig: FxLabConfig = {
 export const PhaseLabScreen = () => <FxLabScreen config={phaseConfig} />;
 
 /** The Stereo Imaging caption's second half: what BASS-MONO really does (the
- *  engine high-passes the SIDE at the crossover, so only content below it
- *  changes, and only while a SIDE exists), then PAN (LissajousGraph takes no
+ *  engine high-passes the SIDE at the crossover: the SIDE below it goes, and
+ *  the filter shifts the SIDE's timing a little above it, so the 440 Hz tone's
+ *  L and R come out about 3 dB apart; only while a SIDE exists), then PAN (LissajousGraph takes no
  *  pan: it draws the width stage alone). Empty when both are at rest. */
 function stereoCaptionExtras(v: Record<number, number>): string {
   const bass = !(v[P.bassMonoHz] > 0)
     ? ''
     : v[P.monoFold] > 0.5 || v[P.widthPct] === 0
       ? ' BASS-MONO changes nothing here: the SIDE is already gone.'
-      : ` BASS-MONO ${v[P.bassMonoHz]} Hz: only content below ${v[P.bassMonoHz]} Hz changes, so nothing changes on the 440 Hz tone. Use PINK NOISE · STEREO on headphones; a phone speaker will not reproduce it.`;
+      : ` BASS-MONO ${v[P.bassMonoHz]} Hz: the SIDE is taken out below ${v[P.bassMonoHz]} Hz, more the lower it goes. The filter also shifts the timing of the SIDE a little above ${v[P.bassMonoHz]} Hz, so on the 440 Hz tone L and R come out about 3 dB apart. Use PINK NOISE · STEREO on headphones; a phone speaker will not reproduce it.`;
   const pan = v[P.pan] !== 0 ? ' The goniometer above shows WIDTH only, not PAN; watch the stage for PAN.' : '';
   return bass + pan;
 }
@@ -2274,7 +2277,10 @@ const stereoConfig: FxLabConfig = {
     invertR: false,
     delayRms: 0,
     monoFold: v[P.monoFold] > 0.5,
-    monoIn: src?.monoCompare === true,
+    // A source with no stereo spread is the same in L and R, and is drawn so
+    // (PINK NOISE · MONO; on a build before engine 10, every source).
+    monoIn: src?.monoCompare === true || !(src?.gen?.stereoSpreadRad),
+    srcIsNoise: isNoiseSrc(src),
     bassMonoHz: v[P.bassMonoHz],
   }),
   heroBadge: 'GONIOMETER + CORRELATION — 440 Hz STEREO TEST TONE (model)',
