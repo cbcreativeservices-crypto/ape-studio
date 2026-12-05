@@ -351,8 +351,11 @@ export const COMPRESSION_WALK: Walk | undefined = {
     ),
   ],
   steps: stepsWith('compression', [
-    // 1 · "Tap SOURCE and pick BURST 1 kHz from its row of settings. Then tap
-    // ▶ at the top to play it." THRESH −40 and ATTACK 5 (the opening values the
+    // 1 · "Tap the play button at the top to play the sound event." (Owner
+    // 2026-12-05, "fix the Compression step 1 too", as Gate and Limiter: it
+    // began "Tap SOURCE and pick SOUND EVENT 1 kHz", which changed nothing on
+    // a fresh lab, where it is already picked. A SOURCE left elsewhere is
+    // asked for first by NEEDS.burst.) THRESH −40 and ATTACK 5 (the opening values the
     // tour may have moved) are keeps: "First, …" only while one is off, and
     // part of the done rule. RATIO, RELEASE and MAKEUP are
     // what the NOTICE's numbers need (preconditions). ATTACK is a keep, never a
@@ -362,15 +365,17 @@ export const COMPRESSION_WALK: Walk | undefined = {
     // the web it still shows.
     {
       id: 'compression.play',
-      doneLine: 'You picked SOUND EVENT 1 kHz and pressed play.',
-      done: { all: [{ state: 'source', eq: 'burst' }, { param: 'thresh', eq: -40 }, { param: 'attack', eq: 0.5 }, { state: 'playing' }] },
+      doneLine: 'You played the sound event.',
+      // The SOURCE is not in the done rule: there it would never be asked for
+      // first (requires.ts), and NEEDS.burst is part of the step's rule anyway.
+      done: { all: [{ param: 'thresh', eq: -40 }, { param: 'attack', eq: 0.5 }, { state: 'playing' }] },
       keep: [
         { rule: { param: 'thresh', eq: -40 }, hint: 'First, drag the THRESH slider to −40 dB.' },
         { rule: { param: 'attack', eq: 0.5 }, hint: 'First, tap SPEED and, under ATTACK, pick 0.5 ms FAST.' },
       ],
       requires: [NEEDS.burst, NEEDS.thresh40, NEEDS.ratio4, NEEDS.release30, NEEDS.makeup0],
-      tapTargets: ['lane:thresh', 'key:env', 'chip:attack', 'key:src', 'chip:src', 'play'],
-      anchor: ['key:src', 'play', 'comp.in'],
+      tapTargets: ['lane:thresh', 'key:env', 'chip:attack', 'play'],
+      anchor: ['play', 'comp.in'],
       noticeAnchor: ['comp.gr', 'comp.out', 'bezel:gr'],
     },
     // 2 · "Tap SPEED and, under ATTACK, pick 25 ms PUNCH, then 0.5 ms FAST."

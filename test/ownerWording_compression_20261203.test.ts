@@ -108,7 +108,8 @@ const OWNER_STEPS: Record<number, { do: string; notice: string; why: string }> =
   },
 };
 const OWNER_DO = {
-  1: 'Tap SOURCE and pick SOUND EVENT 1 kHz from its row of settings. Then tap the play button at the top to play it.',
+  // Changed on his word 2026-12-05 ("fix the Compression step 1 too"). Was: 'Tap SOURCE and pick SOUND EVENT 1 kHz from its row of settings. Then tap the play button at the top to play it.'
+  1: 'Tap the play button at the top to play the sound event.',
   2: 'Tap SPEED and, under ATTACK, pick 25 ms PUNCH, then 0.5 ms FAST.',
 };
 /** The RELEASE step: every line of it is NEW (the owner asked for the step; he has not read its words). */

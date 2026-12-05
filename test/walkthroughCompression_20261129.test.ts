@@ -401,7 +401,8 @@ describe('4. tap targets: named, registered, in word order', () => {
   });
   it('the tour cards pulse their own key; the steps pulse key → chip → next key', () => {
     for (const c of walk.tour.filter((x) => !['display', 'event', 'peak', 'gr', 'readouts', 'knee'].includes(x.id))) assert.deepEqual(c.tapTargets, (c.introduces ?? []).slice(0, 1), c.id);
-    assert.deepEqual(step('compression.play').tapTargets, ['lane:thresh', 'key:env', 'chip:attack', 'key:src', 'chip:src', 'play']);
+    // The SOURCE comes from the step's requires (NEEDS.burst), asked for first; the host adds its taps (2026-12-05).
+    assert.deepEqual(step('compression.play').tapTargets, ['lane:thresh', 'key:env', 'chip:attack', 'play']);
     assert.deepEqual(step('compression.attack').tapTargets, ['lane:thresh', 'key:env', 'chip:attack']);
     assert.deepEqual(step('compression.release').tapTargets, ['lane:thresh', 'key:env', 'chip:attack', 'chip:release']);
     // Steps 4 to 6 no longer ask for the play button (owner 2026-12-04, below).
@@ -410,8 +411,12 @@ describe('4. tap targets: named, registered, in word order', () => {
     assert.deepEqual(step('compression.makeup').tapTargets, ['lane:makeup']);
   });
   const now = (id: string, st: Record<string, unknown>, tray: string | null = null, blocked?: Record<string, string>) => {
+    // As the host: the card's own asks (the step's requires, unmet) come first, with their rules kept.
     const s = step(id);
-    return TT.pulseTargets(s.tapTargets!, { walk, rule: s.done, keep: (s.keep ?? []).map((k) => k.rule), state: { ...START, ...st }, used: new Set<string>(), tray, blocked }, () => true);
+    const state = { ...START, ...st };
+    const ask = RQ.stepDoNow(s, state as never);
+    const list = [...new Set([...ask.tap, ...s.tapTargets!])];
+    return TT.pulseTargets(list, { walk, rule: s.done, keep: [...(s.keep ?? []).map((k) => k.rule), ...ask.rules], state, used: new Set<string>(), tray, blocked }, () => true);
   };
   it('the pulse walks the DO one target at a time: SOURCE → its BURST chip → ▶; SPEED → its ATTACK row; the slider a step needs next', () => {
     // Step 1 from the start: BURST is already picked, so ▶ alone pulses.
@@ -480,9 +485,10 @@ describe('5. the text is always true for what is on screen', () => {
     ].map((x) => JSON.stringify(x)).sort());
     // The start values: none of them leads.
     assert.deepEqual(RQ.stepDoNow(step('compression.play'), START).lead, []);
-    // Changed in the tour: the preconditions lead, then the keeps, in order; the DO asks for the BURST itself.
+    // Changed in the tour: the preconditions lead (the source first: since 2026-12-05 the DO only plays), then the keeps.
     assert.deepEqual(RQ.stepDoNow(step('compression.play'), { ...START, release: 500, source: 'sine', attack: 25 }).lead, [
-      'First, tap SPEED and, under RELEASE, pick 30 ms (milliseconds), the setting this step uses.',
+      'First, to see each sound event and how far it is turned down, tap SOURCE and pick SOUND EVENT 1 kHz (kilohertz).',
+      'Then tap SPEED and, under RELEASE, pick 30 ms (milliseconds), the setting this step uses.',
       'Then tap SPEED and, under ATTACK, pick 0.5 ms FAST.',
     ]);
   });
@@ -772,7 +778,7 @@ describe('8. the opening card, abbreviations, done lines', () => {
       assert.match(s.doneLine!, /^You /, s.id);
     }
     assert.deepEqual(walk.steps.map((s) => s.doneLine), [
-      'You picked SOUND EVENT 1 kHz and pressed play.',
+      'You played the sound event.',
       'You picked ATTACK 25 ms PUNCH, then 0.5 ms FAST.',
       'You picked RELEASE 500 ms, then 30 ms.',
       'You moved THRESH from −30 dB up to −20 dB.',
@@ -786,7 +792,7 @@ describe('9. the lab’s CURRENT words, pinned: a content.ts change re-checks th
   const src = LAB_LESSONS.compression.steps ?? [];
   it('the six DOs as content.ts has them today', () => {
     assert.deepEqual(src.map((s: { do: string }) => s.do), [
-      'Tap SOURCE and pick SOUND EVENT 1 kHz from its row of settings. Then tap the play button at the top to play it.',
+      'Tap the play button at the top to play the sound event.',
       'Tap SPEED and, under ATTACK, pick 25 ms PUNCH, then 0.5 ms FAST.',
       // Owner 2026-12-03 evening ("Yes, add it"): the RELEASE step.
       'Tap SPEED and, under RELEASE, pick 500 ms. Watch one sound event go through. Then pick 30 ms.',
