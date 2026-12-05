@@ -742,7 +742,9 @@ describe('7. words: every instruction names what to tap, what opens, what to pic
     // the last step shows it and names it.
     for (const c of walk.tour) assert.doesNotMatch(c.line, /chatter/i, c.id);
     assert.equal(tour('rls').line, 'RLS (RELEASE) sets how fast the gate closes after HOLD. Tap RLS. A row of settings opens. Pick 20 ms FAST, 100 ms or 500 ms. At 20 ms the GR graph drops fast.');
-    assert.match(step('gate.chatter').notice, /This is called chatter\./);
+    // 'This is chatter.' (not 'This is called chatter.') since 2026-12-04: with 'keeps the graph at 0 dB' the
+    // longer line wrapped to a third line at 375 pt wide and the end card no longer fitted at 375 x 812.
+    assert.match(step('gate.chatter').notice, /This is chatter\. HOLD 300 ms keeps the graph at 0 dB\.$/);
   });
   it('the PLAY card says what is measured and what is the MODEL', () => {
     assert.equal(tour('play').line, 'Tap the play button at the top to hear the gate; tap it again to stop. While the sound plays, the GR readout and GR meter measure it. When it stops, they show MODEL: worked out from the settings.');
@@ -831,7 +833,7 @@ describe('9. the lab’s CURRENT words, pinned: a content.ts change re-checks th
       'At −20 dB GENTLE, the quiet part is turned down by 20 dB, shown smaller than on IN: GR PEAK reads 20.0 dB. At −70 dB SILENCE, it is gone from OUT: GR PEAK reads 70.0 dB. The note stays the same.',
       'At 300 ms, the GR graph stays at 0 dB for longer after the note: the start of the quiet part gets through, as tall as on IN, before the gate closes. At 0 ms, the GR graph goes down sooner.',
       'At 20 ms, the GR graph drops fast. At 500 ms, it goes down slowly: the quiet part fades away on OUT, and GR PEAK reads 32.5 dB.',
-      'At RLS 20 ms, the GR graph jumps up and down. This is called chatter. HOLD 300 ms keeps the graph at 0 dB.',
+      'At RLS 20 ms, the GR graph jumps up and down. This is chatter. HOLD 300 ms keeps the graph at 0 dB.',
     ]);
   });
   it('the WHYs as content.ts has them', () => {

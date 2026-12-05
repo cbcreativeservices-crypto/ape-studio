@@ -522,7 +522,7 @@ describe('R3. when a part of the display must be given up, the card covers the l
 describe('R4. a squeezed card never clips its foot: Skip this step › / Show me / NEXT › stay whole (rules 14, 21)', () => {
   it('wired: the foot is its own group outside every scroll; when the room is under the fixed part, the words scroll above it', () => {
     const host = code('src/features/lab/walkthrough/WalkthroughHost.tsx');
-    // 2026-12-04: "tight" is the measure; "squeezed" holds it for the card (test/walkthroughAlwaysReadable_20261204).
+    // 2026-12-04: "tight" is the measure; "sqHeld" is only a net against a flicker (test/walkthroughAlwaysReadable_20261204, 4b).
     assert.match(host, /const tight = !compact && maxHeight != null && fixedH > 0 && maxHeight < fixedH - 1;/);
     assert.match(host, /const squeezed = tight \|\| sqHeld;/);
     assert.match(host, /<ScrollView ref=\{squeezeRef\} style=\{styles\.squeezeScroll\}[^>]*>\s*\{topEl\}\s*\{hasScroll && !whyFolded \? scrollInner : null\}\s*\{wordsEl\}\s*<\/ScrollView>/);
@@ -907,7 +907,9 @@ describe('L1 + L6. a squeezed card keeps the next task (and the end card’s wor
     assert.match(words, /<Text style=\{styles\.doText\}>\{doNow\?\.text \?\? view\.step\.do\}<\/Text>/);
     assert.match(words, /<Text style=\{styles\.note\}>\{SCREEN_INTRO_WALK_NOTE\}<\/Text>/);
     // The card's border counts in the fixed height (the 2 pt that cut the end card's last line).
-    assert.match(host, /Math\.round\(CARD_PAD \+ CARD_BORDER \+ topH \+ botH/);
+    // "botNeed" since 2026-12-04: the words under the scroll, with READ MORE's row whenever it is owed
+    // (test/walkthroughAlwaysReadable_20261204, 4b).
+    assert.match(host, /Math\.round\(CARD_PAD \+ CARD_BORDER \+ topH \+ botNeed/);
   });
 });
 

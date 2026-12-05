@@ -1504,6 +1504,10 @@ function WalkCard({
   const [layH, setLayH] = useState(0);
   const [viewH, setViewH] = useState(0);
   const [contentH, setContentH] = useState(0);
+  /** Which card the two heights above were measured on: a height left from the card before is never trusted. */
+  const cardKey = `${view.kind}:${view.at}`;
+  const [viewAt, setViewAt] = useState('');
+  const [contentAt, setContentAt] = useState('');
   /**
    * NOTHING TRUNCATED (owner 2026-11-29: "the current truncated version is not
    * clear enough"): the instruction (a Tour line, a DO), the done line and the
@@ -1525,10 +1529,50 @@ function WalkCard({
   const CARD_GAP_IN = 6;
   /** The card's 1 pt border, top and bottom. */
   const CARD_BORDER = 2;
+  const nav = view.kind === 'tour' || view.kind === 'free' || view.kind === 'intro' || showNext;
+  // More words than room: the scroll bar shows for a moment (phones hide it).
+  const scrollRef = useRef<ScrollView>(null);
+  // A WHY WITH NO ROOM AT ALL DOES NOT FIT EITHER (2026-12-04, seen at 375 x 812 on step 1's NOTICE card, Gate
+  // and Compression): the test was "viewH > 0", so a scroll squeezed to 0 pt never counted, and the card showed
+  // neither the WHY nor READ MORE. "Measured on this card" is the guard now (the scroll is a new one per card).
+  const overflows = viewAt === cardKey && contentAt === cardKey && contentH > viewH + 2;
+  const [scrollY, setScrollY] = useState(0);
+  useEffect(() => {
+    setScrollY(0);
+  }, [view.at, view.kind]);
+  useEffect(() => {
+    if (overflows) scrollRef.current?.flashScrollIndicators?.();
+  }, [overflows, view.at, view.kind]);
+  /** Words that do not fit: a READ MORE button opens the card (never a
+   *  scroll the student has to work); SHOW LESS while it is open. */
+  void scrollY;
+  // LATCHED for the card: the button's own room changes the fit, so it would
+  // blink on and off; once words were folded it stays until the next card.
+  const [folded, setFolded] = useState(false);
+  useEffect(() => {
+    setFolded(false);
+  }, [view.at, view.kind]);
+  useEffect(() => {
+    if (overflows) setFolded(true);
+  }, [overflows]);
+  /**
+   * READ MORE'S OWN ROOM IS COUNTED WHETHER OR NOT IT IS DRAWN (2026-12-04, seen at 375 x 812): a squeezed card
+   * draws no READ MORE, so its fixed part got shorter, the card fitted again, the button came back, and so on.
+   * A hold on the first tight frame cured the flicker but took READ MORE away from a phone that has room for it
+   * (the one frame before placement answers the button's new room is tight too). Now the row is counted
+   * whenever it is OWED (the WHY did not fit), so both layouts report the same fixed height and the card
+   * settles on its own: READ MORE where its row fits, the one scroll where it does not.
+   */
+  const [botHadMore, setBotHadMore] = useState(false);
+  const [moreRowH, setMoreRowH] = useState(0);
+  const moreOwed = hasScroll && onToggleMore != null && (expanded || overflows || folded);
+  /** The words under the scroll without the READ MORE row (styles.group's gap is CARD_GAP_IN too). */
+  const botBase = botHadMore ? Math.max(0, botH - moreRowH - (botH > moreRowH + 0.5 ? CARD_GAP_IN : 0)) : botH;
+  const botNeed = moreOwed ? botBase + moreRowH + (botBase > 0 && moreRowH > 0 ? CARD_GAP_IN : 0) : botBase;
   const fixedH = compact
     ? Math.round(layH)
     : topH > 0
-      ? Math.round(CARD_PAD + CARD_BORDER + topH + botH + (botH > 0 ? CARD_GAP_IN : 0) + (ctlH > 0 ? ctlH + CARD_GAP_IN : 0) + (hasScroll ? CARD_GAP_IN : 0))
+      ? Math.round(CARD_PAD + CARD_BORDER + topH + botNeed + (botNeed > 0 ? CARD_GAP_IN : 0) + (ctlH > 0 ? ctlH + CARD_GAP_IN : 0) + (hasScroll ? CARD_GAP_IN : 0))
       : 0;
   /**
    * SQUEEZED (Reverb builder 2026-11-29: "Skip this step ›" / "Show me" cut
@@ -1539,16 +1583,21 @@ function WalkCard({
    */
   const tight = !compact && maxHeight != null && fixedH > 0 && maxHeight < fixedH - 1;
   /**
-   * HELD for the card (2026-12-04): a squeezed card draws no READ MORE (every word is in its scroll), and
-   * without the button's room the card may fit again, which would bring the button back, and so on. Once a
-   * card was tight it keeps the one-scroll layout until the next card (or until READ MORE / SHOW LESS).
+   * HELD only as a net against a flicker (2026-12-04): the fixed height above is the same in both layouts, so
+   * a card settles on its own. Should it still go tight a 4th time on one card, it keeps the one-scroll
+   * layout until the next card (or READ MORE / SHOW LESS). A single tight frame never holds: that frame is
+   * normal while placement answers a card that grew (READ MORE appearing, the next task showing).
    */
   const [sqHeld, setSqHeld] = useState(false);
+  const tightTimes = useRef(0);
   useEffect(() => {
+    tightTimes.current = 0;
     setSqHeld(false);
   }, [view.at, view.kind, expanded]);
   useEffect(() => {
-    if (tight) setSqHeld(true);
+    if (!tight) return;
+    tightTimes.current += 1;
+    if (tightTimes.current >= 4) setSqHeld(true);
   }, [tight, view.at, view.kind, expanded]);
   const squeezed = tight || sqHeld;
   /**
@@ -1591,29 +1640,6 @@ function WalkCard({
   useEffect(() => {
     if (natural > 0) onHeight(natural, fixedH);
   }, [natural, fixedH, onHeight]);
-  const nav = view.kind === 'tour' || view.kind === 'free' || view.kind === 'intro' || showNext;
-  // More words than room: the scroll bar shows for a moment (phones hide it).
-  const scrollRef = useRef<ScrollView>(null);
-  const overflows = contentH > viewH + 2 && viewH > 0;
-  const [scrollY, setScrollY] = useState(0);
-  useEffect(() => {
-    setScrollY(0);
-  }, [view.at, view.kind]);
-  useEffect(() => {
-    if (overflows) scrollRef.current?.flashScrollIndicators?.();
-  }, [overflows, view.at, view.kind]);
-  /** Words that do not fit: a READ MORE button opens the card (never a
-   *  scroll the student has to work); SHOW LESS while it is open. */
-  void scrollY;
-  // LATCHED for the card: the button's own room changes the fit, so it would
-  // blink on and off; once words were folded it stays until the next card.
-  const [folded, setFolded] = useState(false);
-  useEffect(() => {
-    setFolded(false);
-  }, [view.at, view.kind]);
-  useEffect(() => {
-    if (overflows) setFolded(true);
-  }, [overflows]);
   // A squeezed card draws no READ MORE (owner 2026-12-04: "the full guided should always be available to
   // read. make it scroll if necessary."): every word, the WHY too, is already in its one scroll, so the
   // button would have nothing more to show. ▴ SHOW LESS stays while the card is open.
@@ -1732,10 +1758,17 @@ function WalkCard({
   );
   // BOTTOM (fixed): ▾ MORE, the next task's DO, hints.
   const wordsEl = (
-      <View style={styles.group} onLayout={(e) => setBotH(e.nativeEvent.layout.height)}>
+      <View
+        style={styles.group}
+        onLayout={(e) => {
+          setBotH(e.nativeEvent.layout.height);
+          setBotHadMore(!!moreBtn);
+        }}
+      >
       {moreBtn ? (
         <Pressable
           onPress={onToggleMore}
+          onLayout={(e) => setMoreRowH(e.nativeEvent.layout.height)}
           hitSlop={8}
           style={styles.moreBtn}
           accessibilityRole="button"
@@ -1879,11 +1912,18 @@ function WalkCard({
           {hasScroll ? (
       <ScrollView
         ref={scrollRef}
+        key={`body:${cardKey}`}
         style={[styles.bodyScroll, whyFolded ? styles.bodyFolded : null]}
         contentContainerStyle={styles.body}
         showsVerticalScrollIndicator
-        onLayout={(e) => setViewH(e.nativeEvent.layout.height)}
-        onContentSizeChange={(_w, h) => setContentH(h)}
+        onLayout={(e) => {
+          setViewH(e.nativeEvent.layout.height);
+          setViewAt(cardKey);
+        }}
+        onContentSizeChange={(_w, h) => {
+          setContentH(h);
+          setContentAt(cardKey);
+        }}
         onScroll={(e) => setScrollY(e.nativeEvent.contentOffset.y)}
         scrollEventThrottle={64}
       >
