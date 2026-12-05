@@ -108,8 +108,9 @@ describe('2. every step fits its no-scroll budget', () => {
 describe('3. each guide quotes its screen’s real names', () => {
   const NAMES: Record<string, string[]> = {
     explore: [
-      // the two analyzers (fxAnim SpectrumFlow / FlowScene)
-      'PHASER', 'IN ▸', '▸ OUT', 'SPECTRUM (dB)', 'PINK NOISE', 'WHITE NOISE', '100', '1k', '10k',
+      // the two frequency graphs and the SWEEP graph (fxAnim PhaserFlow / FlowScene, 2026-12-04: the
+      // OUT title is DIPS = CANCELED HERE, the dotted line IN LEVEL; the guide no longer quotes the Hz marks)
+      'PHASER', 'IN ▸', '▸ OUT', 'DIPS = CANCELED HERE', 'IN LEVEL', 'DIPS', 'PINK NOISE', 'WHITE NOISE',
       // bezel + dock + tray choices (config labels / shorts)
       'CENTER', 'STAGES', 'RES', 'RESONANCE', 'SWEEP', 'RATE', 'DEPTH (SWEEP)', 'STATIC', 'SOURCE', '60%',
       // the header transport, the rack's own controls, the well
@@ -143,10 +144,15 @@ describe('3. each guide quotes its screen’s real names', () => {
     assert.match(code(FX_SCREEN), /label: 'SOURCE'/);
     assert.match(CFG, /choices: \[2, 4, 6, 8\]\.map\(\(s\) => \(\{ label: `\$\{s\}`, value: s \}\)\)/);
     assert.match(ANIM, /text=\{white \? 'WHITE NOISE' : 'PINK NOISE'\}/);
-    // owner 2026-11-15: "build waves 1 thru 3" (D62 adoption plan, item FL-04): the flanger's OUT title changed; the phaser keeps SPECTRUM (dB).
-    assert.match(ANIM, /text=\{mode === 'flanger' \? 'DIPS = CANCELED HERE' : 'SPECTRUM \(dB\)'\}/);
+    // owner 2026-11-15: "build waves 1 thru 3" (D62 adoption plan, item FL-04): the OUT title says what the dips are.
+    // 2026-12-04: the phaser draws in its own PhaserFlow (MIX 0.5 is phaserScope's PHASER_MIX), and its OUT title is the Flanger's.
+    const flow = ANIM.slice(ANIM.indexOf('function PhaserFlow('), ANIM.indexOf('function DynamicsFlow('));
+    assert.ok(flow.includes('text="DIPS = CANCELED HERE"'));
+    assert.match(flow, /text=\{white \? 'WHITE NOISE' : 'PINK NOISE'\}/);
     assert.match(ANIM, /case 'phaser': return 'PHASER';/);
-    assert.match(ANIM, /mode="phaser"[\s\S]*?mix=\{0\.5\}/);
+    assert.match(ANIM, /case 'phaser':\s*return \(\s*<PhaserFlow\b/);
+    assert.doesNotMatch(ANIM, /<SpectrumFlow[^>]*mode="phaser"/);
+    assert.match(read('src/screens/lab/phaserScope.ts'), /export const PHASER_MIX = 0\.5;/);
   });
   it('the LEARN page lists the controls the guide says are not in this dock', () => {
     const c = code('src/features/lab/guidedLessons/content.ts');
@@ -209,8 +215,11 @@ describe('4. the TRY THIS numbers follow from the config and the engine', () => 
     assert.match(CFG, /phaserResDb\(v\[P\.centerHz\] \* Math\.pow\(2, -2 \* v\[P\.depth\]\)/);
   });
   it('CENTER fader: 400–2000 Hz, starts at 1000 Hz', () => {
-    assert.match(CFG, /initial: 1000,\s*fader: \{ min: 400, max: 2000, log: true, snap: Math\.round, format: \(v\) => `\$\{Math\.round\(v\)\} Hz` \}/);
-    assert.ok(textOf(GUIDES.explore).includes('CENTER fader (400–2000 Hz, starts at 1000 Hz)'));
+    // 2026-12-04: whole hertz, resting on 1000 Hz from 950 to 1050.
+    // (a comment now sits between `initial` and `fader`: skip at most 300 chars.)
+    assert.match(CFG, /initial: 1000,[\s\S]{0,300}?fader: \{ min: 400, max: 2000, log: true, snap: \(v\) => \(v >= 950 && v <= 1050 \? 1000 : Math\.round\(v\)\), format: \(v\) => `\$\{Math\.round\(v\)\} Hz` \}/);
+    // 2026-12-04 (readers' pass): the guide now says "the CENTER slider".
+    assert.ok(textOf(GUIDES.explore).includes('CENTER slider (400–2000 Hz, starts at 1000 Hz)'));
   });
   it('STAGES 2 · 4 · 6 · 8: the caption says floor(N/2) = 1 · 2 · 3 · 4 notches, and OUT draws exactly that many dips — every CENTER, every sweep corner, every RES', () => {
     assert.match(CFG, /`\$\{v\[P\.stages\]\} stages ≈ \$\{Math\.floor\(v\[P\.stages\] \/ 2\)\} notches, UNEVENLY spaced/);
@@ -232,13 +241,16 @@ describe('4. the TRY THIS numbers follow from the config and the engine', () => 
     }
     assert.match(CFG, /\{ label: 'STATIC', value: 0 \}/);
   });
-  it('RES 0% → 60%: the peaks between the dips go from the dotted line (0 dB) to above it (+4.9 dB)', () => {
+  it('RES 0% → 60%: the peaks between the dips go from the dotted IN LEVEL line (0 dB) to above it (+4.9 dB)', () => {
     assert.match(CFG, /\{ label: '60%', value: 0\.6 \}/);
     const p0 = peak(1000, 4, 0), p6 = peak(1000, 4, 0.6);
     assert.ok(Math.abs(p0) < 0.05, `res 0 peak ${p0}`);
     assert.ok(Math.abs(p6 - 4.9) < 0.15, `res 60% peak ${p6}`);
-    assert.match(ANIM, /const SPEC_PX_PER_DB = 1\.9;/);
-    assert.ok(p6 * 1.9 > 8, 'about 9 px over the dotted line');
+    // 2026-12-04: PhaserFlow draws +20 … −20 dB over its graph (phaserScope), so +4.9 dB is an eighth of the graph above the line.
+    const flow = ANIM.slice(ANIM.indexOf('function PhaserFlow('), ANIM.indexOf('function DynamicsFlow('));
+    assert.match(flow, /const pxPerDb = \(yBot - yTop\) \/ \(PHASER_DB_TOP - PHASER_DB_FLOOR\);/);
+    assert.match(read('src/screens/lab/phaserScope.ts'), /export const PHASER_DB_TOP = 20;\s*export const PHASER_DB_FLOOR = -20;/);
+    assert.ok(p6 / 40 > 0.1, 'a tenth of the graph or more over the dotted line');
   });
   it('no guide line claims RES deepens the dips (it makes them shallower)', () => {
     const depth = (fb: number) => Math.min(...dips(1000, 4, fb).map((f) => phaserDb(1000, 4, fb, f)));

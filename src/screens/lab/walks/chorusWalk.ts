@@ -82,13 +82,13 @@ export const CHORUS_NEEDS = {
    *  in the mix; at 100% = VIBRATO it follows the copy alone. */
   mixUnder100: {
     rule: { param: 'mix', lt: 1, show: 0.5 },
-    restore: 'To see the bold line get taller and shorter, tap MIX and pick 50%.',
+    restore: 'To see the bold line get taller and shorter, tap MIX if its settings are closed, and pick 50%.',
     tap: ['key:mix', 'chip:mix'],
   },
   /** Step 3's WHY speaks of "a steady tone like this one". */
   sine: {
     rule: { state: 'source', eq: 'sine' },
-    restore: 'To see the steady tone, tap SOURCE and pick SINE 440 Hz (hertz).',
+    restore: 'To see the steady tone, tap SOURCE if its settings are closed, and pick SINE 440 Hz (hertz).',
     tap: ['key:src', 'chip:src'],
   },
 } satisfies Record<string, Requirement>;
@@ -109,10 +109,10 @@ const KEEP = {
     rule: { param: 'rate', near: 0.5, tol: 0.004 },
     hint: 'First, drag the RATE slider to 0.50 Hz.',
   },
-  depthClassic: { rule: { param: 'depth', eq: 0.5 }, hint: 'First, tap DEPTH and pick CLASSIC.' },
-  depthDeep: { rule: { param: 'depth', eq: 1 }, hint: 'First, tap DEPTH and pick DEEP.' },
-  delay20: { rule: { param: 'delay', eq: 20 }, hint: 'First, tap DELAY and pick 20 ms.' },
-  mix50: { rule: { param: 'mix', eq: 0.5 }, hint: 'First, tap MIX and pick 50%.' },
+  depthClassic: { rule: { param: 'depth', eq: 0.5 }, hint: 'First, tap DEPTH if its settings are closed, and pick CLASSIC.' },
+  depthDeep: { rule: { param: 'depth', eq: 1 }, hint: 'First, tap DEPTH if its settings are closed, and pick DEEP.' },
+  delay20: { rule: { param: 'delay', eq: 20 }, hint: 'First, tap DELAY if its settings are closed, and pick 20 ms.' },
+  mix50: { rule: { param: 'mix', eq: 0.5 }, hint: 'First, tap MIX if its settings are closed, and pick 50%.' },
 } as const;
 
 export const CHORUS_WALK: Walk = {

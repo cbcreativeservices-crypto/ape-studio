@@ -92,19 +92,19 @@ export const FLANGER_NEEDS = {
   /** Deep dips need equal amounts of the original sound and the copy … */
   mixEven: {
     rule: { param: 'mix', eq: 0.5 },
-    restore: 'To see the dips, tap MIX and pick 50% EVEN.',
+    restore: 'To see the dips, tap MIX if its settings are closed, and pick 50% EVEN.',
     tap: ['key:mix', 'chip:mix'],
   },
   /** … and FDBK off −70% HOLLOW, which at 50% EVEN draws an almost flat line. */
   fdbkNotHollow: {
     rule: { param: 'fdbk', min: 0, show: 0.4 },
-    restore: 'To see the dips, tap FDBK (FEEDBACK) and pick 40%.',
+    restore: 'To see the dips, tap FDBK (FEEDBACK) if its settings are closed, and pick 40%.',
     tap: ['key:fdbk', 'chip:fdbk'],
   },
   /** "Level with 0 dB on IN" is PINK NOISE's flat line; WHITE NOISE rises to the right. */
   pink: {
     rule: { state: 'source', eq: 'pink' },
-    restore: 'To see a flat line on IN, tap SOURCE and pick PINK NOISE.',
+    restore: 'To see a flat line on IN, tap SOURCE if its settings are closed, and pick PINK NOISE.',
     tap: ['key:src', 'chip:src'],
   },
 } satisfies Record<string, Requirement>;
@@ -117,13 +117,13 @@ const DIPS_SHOW: Requirement[] = [FLANGER_NEEDS.mixEven, FLANGER_NEEDS.fdbkNotHo
  *  "if its settings are closed". */
 const KEEP = {
   center2: { rule: { param: 'center', near: 2, tol: 0.01 }, hint: 'First, drag the CENTER slider to 2.0 ms.' },
-  rateJet: { rule: { param: 'rate', eq: 0.2 }, hint: 'First, tap SWEEP if its settings are closed, and under RATE pick 0.2 Hz JET.' },
-  depth50: { rule: { param: 'depth', eq: 0.5 }, hint: 'First, tap SWEEP if its settings are closed, and under DEPTH pick 50%.' },
-  fdbk40: { rule: { param: 'fdbk', eq: 0.4 }, hint: 'First, tap FDBK and pick 40%.' },
-  mix50: { rule: { param: 'mix', eq: 0.5 }, hint: 'First, tap MIX and pick 50% EVEN.' },
+  rateJet: { rule: { param: 'rate', eq: 0.2 }, hint: 'First, tap SWEEP if its settings are closed, and in the RATE row pick 0.2 Hz JET.' },
+  depth50: { rule: { param: 'depth', eq: 0.5 }, hint: 'First, tap SWEEP if its settings are closed, and in the DEPTH row pick 50%.' },
+  fdbk40: { rule: { param: 'fdbk', eq: 0.4 }, hint: 'First, tap FDBK if its settings are closed, and pick 40%.' },
+  mix50: { rule: { param: 'mix', eq: 0.5 }, hint: 'First, tap MIX if its settings are closed, and pick 50% EVEN.' },
   // "The dips no longer reach the bottom" (step 5) is PINK NOISE: on WHITE NOISE
   // the line is lower at the left, and the lowest dip still runs off the floor.
-  pink: { rule: { state: 'source', eq: 'pink' }, hint: 'First, tap SOURCE and pick PINK NOISE.' },
+  pink: { rule: { state: 'source', eq: 'pink' }, hint: 'First, tap SOURCE if its settings are closed, and pick PINK NOISE.' },
 } as const;
 
 export const FLANGER_WALK: Walk = {
@@ -420,7 +420,7 @@ export const FLANGER_WALK: Walk = {
       anchor: ['key:fdbk', 'bezel:fdbk', 'flanger.out'],
       noticeAnchor: ['bezel:fdbk', 'flanger.out'],
     },
-    // 6 · "Tap SWEEP and, under RATE, pick 5 Hz WARBLE. Watch the COPY DELAY
+    // 6 · "Tap SWEEP if its settings are closed, and in the RATE row pick 5 Hz WARBLE. Watch the COPY DELAY
     // graph. Then pick 0.2 Hz JET." RATE sits in the SWEEP settings (key:sweep
     // → chip:rate). Step 5 leaves FDBK on 40%, the classic flange; it and MIX
     // 50% EVEN are keeps, so the comb the NOTICE names is on OUT.

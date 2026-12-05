@@ -932,7 +932,7 @@ const flangerConfig: FxLabConfig = {
   guide: flangerScreenGuide,
   accuracy: false,
   // Phase 2 (S3 silent path): the lab’s own line says what to watch with sound off.
-  soundOffLine: 'Sound off? OUT shows the dips you would hear: drag the CENTER slider and watch them spread apart or pack together.',
+  soundOffLine: 'Sound off? OUT shows the dips you would hear: drag the CENTER slider and watch them spread apart or move closer together.',
   fxId: FX.mod,
   title: 'FLANGER LAB',
   subtitle: 'Sweeping comb · The jet',
@@ -1124,8 +1124,9 @@ const phaserConfig: FxLabConfig = {
     '(filters that shift phase without changing level) cancel the dry sound at those dips. If you met the flanger: its short delay makes an even comb instead.',
   // NEW COPY 2026-10-16 (art fix wave) — owner review: says what the display is.
   exploreCaption:
-    'Display: the noise’s spectrum going in and coming out — a few UNEVEN notches (≈ stages ÷ 2) sweep as the LFO ' +
-    'moves the all-pass corner; RES feeds the output back, lifting resonant peaks between the notches. For a pure manual sweep, set DEPTH to STATIC and drag CENTER yourself.',
+    'Display: two frequency graphs. IN is the noise going in; OUT is the noise coming out. The dotted line on OUT is IN LEVEL, ' +
+    'for comparison. Each dip is a frequency the phaser’s shifted copy cancels. There are only a few dips, one for every two stages, ' +
+    'and they all move together: that movement is the sound of a phaser. The SWEEP graph shows the frequency the dips are grouped around, over the last 10 seconds.',
   sources: [SRC_PINK, SRC_WHITE],
   // EVERY PARAM OF A SHARED NODE MUST BE DECLARED HERE. `EffectChain::reset()`
   // only sets param 0 (enabled) to 0 — every other atomic keeps its last
@@ -1153,7 +1154,9 @@ const phaserConfig: FxLabConfig = {
         { label: '2 kHz', value: 2000 },
       ],
       initial: 1000,
-      fader: { min: 400, max: 2000, log: true, snap: Math.round, format: (v) => `${Math.round(v)} Hz` },
+      // The slider rests on 1000 Hz from 950 to 1050 (2026-12-04): the guide
+      // quotes the SWEEP ranges at exactly 1000 Hz (500 to 2000, 250 to 4000).
+      fader: { min: 400, max: 2000, log: true, snap: (v) => (v >= 950 && v <= 1050 ? 1000 : Math.round(v)), format: (v) => `${Math.round(v)} Hz` },
     },
     {
       label: 'STAGES', paramId: P.stages, lessonKey: 'stages',

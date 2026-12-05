@@ -81,7 +81,7 @@ const CONFIGS = code('src/screens/lab/fxLabConfigs.tsx');
 const FL = CONFIGS.slice(CONFIGS.indexOf('const flangerConfig: FxLabConfig = {'), CONFIGS.indexOf('export const FlangerLabScreen'));
 const SCREEN = code('src/screens/lab/FxLabScreen.tsx');
 const ANIM = code('src/screens/lab/fxAnim.tsx');
-const FLOW = ANIM.slice(ANIM.indexOf('function FlangerFlow('), ANIM.indexOf('function DynamicsFlow('));
+const FLOW = ANIM.slice(ANIM.indexOf('function FlangerFlow('), ANIM.indexOf('function phaserDipsPath('));
 const COMB = ANIM.slice(ANIM.indexOf('function flangerCombPath('), ANIM.indexOf('function FlangerFlow('));
 const CONTENT = code('src/features/lab/guidedLessons/content.ts');
 const FLANGER_LESSON = CONTENT.slice(CONTENT.indexOf('  flanger: {'), CONTENT.indexOf('  phaser: {'));
@@ -172,12 +172,12 @@ describe('0. the page, read from the source', () => {
     assert.match(FL, /anim: \(v, src\) => \(\{\s*kind: 'mod',\s*flavor: 'flanger',\s*rateHz: v\[P\.rateHz\],\s*depth: v\[P\.depth\],\s*centerMs: v\[P\.centerMs\],\s*mix: v\[P\.modMix\],\s*feedback: v\[P\.modFeedback\],\s*spectrum: src\?\.gen\.mode === GEN_MODES\.white \? 'white' : 'pink',/);
     assert.match(SCREEN, /\.\.\.\(config\.labId === 'flanger' \? \{ size: 'M' as const \} : \{\}\),/);
     assert.match(ANIM, /if \(model\.flavor === 'flanger'\) \{\s*return \(\s*<FlangerFlow\s*w=\{w\}\s*active=\{active\}\s*label=\{label\}\s*rateHz=\{model\.rateHz\}\s*depth=\{model\.depth\}\s*center=\{model\.centerMs\}\s*mix=\{model\.mix\}\s*feedback=\{model\.feedback\}\s*white=\{model\.spectrum === 'white'\}\s*\/>/);
-    assert.doesNotMatch(ANIM, /<SpectrumFlow[^>]*mode="flanger"/, 'SpectrumFlow draws only the Phaser now');
+    assert.doesNotMatch(ANIM, /<SpectrumFlow[^>]*mode="flanger"/, 'SpectrumFlow draws neither the Flanger nor the Phaser now (each has its own flow)');
     assert.doesNotMatch(FLOW, /\bh=\{h\}/, 'FlangerFlow lays itself out from the glass');
     assert.doesNotMatch(FL, /pollGr/, 'nothing measured on this page');
   });
   it('the page’s own lines that changed with the display (soundOffLine, the caption, the CHECK YOURSELF hints)', () => {
-    assert.match(FL, /soundOffLine: 'Sound off\? OUT shows the dips you would hear: drag the CENTER slider and watch them spread apart or pack together\.',/);
+    assert.match(FL, /soundOffLine: 'Sound off\? OUT shows the dips you would hear: drag the CENTER slider and watch them spread apart or move closer together\.',/);
     assert.match(FL, /exploreCaption:\s*'Display: two frequency graphs\. IN is the noise going in; OUT is the noise coming out\. The dotted line on OUT is IN LEVEL, ' \+\s*'for comparison\. Each dip is a frequency the late copy cancels\. The dips are evenly spaced, and they squeeze together and ' \+\s*'stretch apart as the copy’s delay swings: that movement is the jet\. The COPY DELAY graph shows the delay over the last 10 seconds\.',/);
     assert.match(FL, /2: 'FDBK feeds the copy back in, which adds energy rather than taking it away\. Compare OUT with the dotted IN LEVEL line\.',/);
     assert.match(FL, /wrongHint: 'Step FDBK from 0% to 70% METALLIC and watch the peaks between the notches on OUT rise above the dotted IN LEVEL line\.',/);
@@ -727,9 +727,9 @@ describe('5. the text is always true for what is on screen', () => {
     assert.equal(RQ.viewRestore(v('mix'), { ...START, mix: 1 }), null, 'the MIX card is about MIX: either setting');
     for (const c of walk.tour.filter((x) => ![...DIPS_CARDS, ...PINK_CARDS, 'fdbk', 'mix'].includes(x.id))) assert.deepEqual(c.requires, [], c.id);
     for (const c of walk.tour) assert.equal(c.nextRequires, undefined, c.id);
-    assert.equal(FLANGER_NEEDS.mixEven.restore, 'To see the dips, tap MIX and pick 50% EVEN.');
-    assert.equal(FLANGER_NEEDS.fdbkNotHollow.restore, 'To see the dips, tap FDBK (FEEDBACK) and pick 40%.');
-    assert.equal(FLANGER_NEEDS.pink.restore, 'To see a flat line on IN, tap SOURCE and pick PINK NOISE.');
+    assert.equal(FLANGER_NEEDS.mixEven.restore, 'To see the dips, tap MIX if its settings are closed, and pick 50% EVEN.');
+    assert.equal(FLANGER_NEEDS.fdbkNotHollow.restore, 'To see the dips, tap FDBK (FEEDBACK) if its settings are closed, and pick 40%.');
+    assert.equal(FLANGER_NEEDS.pink.restore, 'To see a flat line on IN, tap SOURCE if its settings are closed, and pick PINK NOISE.');
   });
   it('the dip cards’ need is the drawing’s truth: at MIX 50% EVEN the dips are real for FDBK 0%, 40% and 70%, and almost gone at −70% HOLLOW; at MIX 100% with FDBK 0% there are none (so the STEREO card needs them too)', () => {
     for (const fb of [0, 0.4, 0.7]) assert.ok(dipDb(0.5, fb) < -13, `FDBK ${fb}`);
@@ -748,21 +748,21 @@ describe('5. the text is always true for what is on screen', () => {
     const one = RQ.stepDoNow(step('flanger.play'), { ...START, source: 'white', center: 5, rate: 1, depth: 0.9, fdbk: 0, mix: 1 });
     assert.deepEqual(one.lead, [
       'First, drag the CENTER slider to 2.0 ms.',
-      'Then tap SWEEP if its settings are closed, and under RATE pick 0.2 Hz JET.',
-      'Then tap SWEEP if its settings are closed, and under DEPTH pick 50%.',
-      'Then tap FDBK and pick 40%.',
-      'Then tap MIX and pick 50% EVEN.',
+      'Then tap SWEEP if its settings are closed, and in the RATE row pick 0.2 Hz JET.',
+      'Then tap SWEEP if its settings are closed, and in the DEPTH row pick 50%.',
+      'Then tap FDBK if its settings are closed, and pick 40%.',
+      'Then tap MIX if its settings are closed, and pick 50% EVEN.',
     ]);
     assert.equal(one.text, step('flanger.play').do);
     const two = RQ.stepDoNow(step('flanger.spacing'), { ...START, depth: 0.9 });
-    assert.deepEqual(two.lead, ['First, tap SWEEP if its settings are closed, and under DEPTH pick 50%.']);
-    assert.deepEqual(RQ.leadForStep(two.lead, 2), ['Next, tap SWEEP if its settings are closed, and under DEPTH pick 50%.']);
+    assert.deepEqual(two.lead, ['First, tap SWEEP if its settings are closed, and in the DEPTH row pick 50%.']);
+    assert.deepEqual(RQ.leadForStep(two.lead, 2), ['Next, tap SWEEP if its settings are closed, and in the DEPTH row pick 50%.']);
     const five = RQ.stepDoNow(step('flanger.feedback'), { ...START, fdbk: 0, mix: 1, source: 'white' });
-    assert.deepEqual(five.lead, ['First, tap MIX and pick 50% EVEN.', 'Then tap SOURCE and pick PINK NOISE.']);
-    assert.deepEqual(RQ.leadForStep(five.lead, 5)[0], 'Next, tap MIX and pick 50% EVEN.');
-    assert.deepEqual(RQ.stepDoNow(step('flanger.feedback'), { ...START, fdbk: 0, source: 'white' }).lead, ['First, tap SOURCE and pick PINK NOISE.']);
+    assert.deepEqual(five.lead, ['First, tap MIX if its settings are closed, and pick 50% EVEN.', 'Then tap SOURCE if its settings are closed, and pick PINK NOISE.']);
+    assert.deepEqual(RQ.leadForStep(five.lead, 5)[0], 'Next, tap MIX if its settings are closed, and pick 50% EVEN.');
+    assert.deepEqual(RQ.stepDoNow(step('flanger.feedback'), { ...START, fdbk: 0, source: 'white' }).lead, ['First, tap SOURCE if its settings are closed, and pick PINK NOISE.']);
     const six = RQ.stepDoNow(step('flanger.rate'), { ...START, fdbk: 0.7 });
-    assert.deepEqual(six.lead, ['First, tap FDBK and pick 40%.']);
+    assert.deepEqual(six.lead, ['First, tap FDBK if its settings are closed, and pick 40%.']);
     assert.equal(RQ.leadForStep(one.lead, 1)[0].slice(0, 7), 'First, ');
     for (const s of walk.steps) for (const k of s.keep ?? []) assert.match(k.hint, /^First, /, `${s.id}: authored as "First, …" (the engine says "Next, …" after step 1)`);
     // Each "First, …" line is ONE instruction that says what to tap or drag.
@@ -770,8 +770,11 @@ describe('5. the text is always true for what is on screen', () => {
       assert.equal(k.hint.split(/(?<=[.!?])\s+/).length, 1, `${s.id}: "${k.hint}" is not one instruction`);
       assert.match(k.hint, /\b(tap|drag|pick)\b/i, `${s.id}: "${k.hint}"`);
     }
-    // A tap on a key whose settings are open closes them: the SWEEP lines say "if its settings are closed".
-    for (const s of walk.steps) for (const k of s.keep ?? []) if (/\bSWEEP\b/.test(k.hint)) assert.match(k.hint, /tap SWEEP if its settings are closed, and under (RATE|DEPTH) pick /, k.hint);
+    // A tap on a key whose settings are open closes them: every "tap KEY" line says "if its settings are closed"
+    // (2026-12-04 readers' pass: every key, not only SWEEP), and SWEEP's names the row ("in the RATE row", never "under RATE").
+    for (const s of walk.steps) for (const k of s.keep ?? []) if (/\bSWEEP\b/.test(k.hint)) assert.match(k.hint, /tap SWEEP if its settings are closed, and in the (RATE|DEPTH) row pick /, k.hint);
+    for (const s of walk.steps) for (const k of s.keep ?? []) if (/\btap [A-Z]/.test(k.hint)) assert.match(k.hint, /\btap [A-Z]+( \([A-Z]+\))? if its settings are closed, and /, k.hint);
+    for (const n of Object.values(FLANGER_NEEDS)) if (/\btap [A-Z]/.test(n.restore)) assert.match(n.restore, /\btap [A-Z]+( \([A-Z]+\))? if its settings are closed, and /, n.restore);
   });
   it('RATCHET: every step counts only with its requirements met (flow.ts stepRule)', () => {
     for (const s of walk.steps) {
@@ -860,7 +863,7 @@ describe('6. the whole walk, done as a student does it, from the start settings'
     two.go({ center: 0.5 });
     two.go({ center: 5 });
     assert.equal(two.n(), 2);
-    assert.deepEqual(RQ.stepDoNow(step('flanger.spacing'), two.state()).lead, ['First, tap SWEEP if its settings are closed, and under DEPTH pick 50%.']);
+    assert.deepEqual(RQ.stepDoNow(step('flanger.spacing'), two.state()).lead, ['First, tap SWEEP if its settings are closed, and in the DEPTH row pick 50%.']);
     two.go({ depth: 0.5 });
     two.go({ center: 0.5 });
     two.go({ center: 5 });
@@ -880,7 +883,7 @@ describe('6. the whole walk, done as a student does it, from the start settings'
     five.go({ fdbk: 0.7 });
     five.go({ fdbk: 0.4 });
     assert.equal(five.n(), 5);
-    assert.deepEqual(RQ.stepDoNow(step('flanger.feedback'), five.state()).lead, ['First, tap SOURCE and pick PINK NOISE.']);
+    assert.deepEqual(RQ.stepDoNow(step('flanger.feedback'), five.state()).lead, ['First, tap SOURCE if its settings are closed, and pick PINK NOISE.']);
     five.go({ source: 'pink' });
     five.go({ fdbk: 0.7 });
     five.go({ fdbk: 0.4 });
@@ -1109,10 +1112,10 @@ describe('9. the lab’s CURRENT words, pinned: a content.ts change re-checks th
     assert.deepEqual(src.map((s: { do: string }) => s.do), [
       'Tap SOURCE if its settings are closed, and pick PINK NOISE. Then tap the play button at the top to play it.',
       'Drag the CENTER slider to its lowest setting, 0.50 ms. Watch OUT and DIPS EVERY. Then drag it to its highest, 5.0 ms.',
-      'Drag the CENTER slider back to 2.0 ms. Then tap SWEEP and, under DEPTH, pick 30%. Watch the COPY DELAY graph. Then pick 90%.',
+      'Drag the CENTER slider back to 2.0 ms. Then tap SWEEP if its settings are closed, and in the DEPTH row pick 30%. Watch the COPY DELAY graph. Then pick 90%.',
       'Tap FDBK and pick 0% from its row of settings. Then tap MIX and pick 100%. Watch OUT. Then pick 50% EVEN.',
       'Tap FDBK and pick 70% METALLIC from its row of settings. Watch OUT. Then pick 40%.',
-      'Tap SWEEP and, under RATE, pick 5 Hz WARBLE. Watch the COPY DELAY graph. Then pick 0.2 Hz JET.',
+      'Tap SWEEP if its settings are closed, and in the RATE row pick 5 Hz WARBLE. Watch the COPY DELAY graph. Then pick 0.2 Hz JET.',
     ]);
   });
   it('the NOTICEs as content.ts has them', () => {

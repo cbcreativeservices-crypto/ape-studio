@@ -69,7 +69,7 @@ export const CHORUS_SCREEN_GUIDES: Record<ChorusScreenId, ScreenGuide> = {
     ],
     tryThis: [
       'Play SINE 440 Hz at the start settings: the bold line swells and thins as the blue copy slides. Set MIX to 100% = VIBRATO: the bold line follows the copy alone and stops swelling.',
-      'Pick DEPTH DEEP, then drag RATE up to 3.00 Hz: the swings on the COPY DELAY graph pack together, and PITCH BEND PEAK climbs from 33 to 208 cents, far out of tune.',
+      'Pick DEPTH DEEP, then drag RATE up to 3.00 Hz: the swings on the COPY DELAY graph are close together, and PITCH BEND PEAK climbs from 33 to 208 cents, far out of tune.',
       'Pick DELAY 15, then 20, then 35 ms: the line on the COPY DELAY graph moves up with the same swing. With MIX on 50%, DESIGNED RESPONSE in LAB NOTES shows notches every 67, 50, then 29 Hz.',
     ],
   },

@@ -1,54 +1,68 @@
 /**
  * Every walk follows docs/walkthrough/CALLOUT_RULEBOOK.md
  *
- * PHASER · EXPLORE walkthrough (wave 1 batch B, owner go 2026-11-29). Built
- * to the builder guide (Downloads/2026-11-29_WALKTHROUGH_LESSONS_AND_BUILDER_GUIDE.md,
- * Part 2), its batch-B addendum and the rulebook, on the approved Reverb and
- * Flanger walks. The Try steps are the lab's own GUIDED STEPS (content.ts
- * phaser.steps), word for word; this file adds only their wiring.
+ * PHASER · EXPLORE guide, version 2 (2026-12-04): rebuilt to the standard the
+ * owner signed off for Compression that day, on the Flanger guide of the same
+ * day (walks/flangerWalk.ts). The display was finished first (fxAnim.tsx
+ * PhaserFlow, phaserScope.ts); the words were written to it.
  *
- * THE PAGE (fxLabConfigs.tsx phaserConfig, FxLabScreen fxWalkName):
- *   dock, in order — CENTER (the one fader, 400–2000 Hz, log, whole hertz;
- *   on the slider when the page opens) · STAGES (2 / 4 / 6 / 8) · SWEEP (the
- *   group key holding RATE 0.1 / 0.3 / 1 / 3 Hz and DEPTH (SWEEP) STATIC /
- *   50% / 100%) · RES (RESONANCE: 0% / 30% / 60%) · SOURCE (PINK NOISE /
- *   WHITE NOISE). There is no MIX key: the config fixes MIX at 50%.
- *   Walk names: center · stages · rate and depthsweep (chips `chip:rate`,
- *   `chip:depthsweep` in the SWEEP tray, key `key:sweep`) · res · src.
- *   Readouts (the bezel, in screen order): STAGES → bezel:stages, CENTER →
- *   bezel:center, RES → bezel:res. SWEEP has no readout cell.
- *   Defaults: CENTER 1000 Hz, STAGES 4, RATE 0.3 Hz, DEPTH 50%, RES 30%,
- *   PINK NOISE. At DEPTH STATIC the RATE row grays ("nothing moves at
- *   STATIC") but its chips still answer a tap.
+ * TRUTH SHEET (the engine's own law: modules/ape-dsp Effects.hpp ModEffect,
+ * phaser; recomputed by phaserScope.ts, which the tests re-run)
+ *   The sound is copied. The copy goes through a row of N all-pass stages
+ *   (STAGES: 2, 4, 6 or 8), all tuned to one frequency, the corner. A stage
+ *   passes every frequency at full level and only turns its phase: from 0 at
+ *   the low end to half a cycle at the high end, a quarter cycle at the
+ *   corner. (That is also a delay, a different one at each frequency: 3 ms at
+ *   100 Hz through 4 stages tuned to 400 Hz. The words never say "no delay";
+ *   they say each frequency is shifted by a different amount.) The row's output is added to the original sound in equal amounts
+ *   (the lab fixes MIX at 50%; there is no MIX key).
+ *   Where the row turns the copy an odd number of half cycles, the copy is
+ *   opposite the original and the two cancel: a dip. N stages do that at
+ *   N ÷ 2 frequencies, so every two stages make one dip.
+ *   The corner swings: corner = CENTER × 2^(2 × DEPTH × sin), so 50% reaches
+ *   half and double CENTER, 100% a quarter and four times, STATIC stands
+ *   still. RATE is how many swings a second. ONE swing for both ears: this
+ *   phaser is not stereo (the chorus and the flanger are).
+ *   RES feeds the row's own output (one sample late) back into the row.
+ *   Between and beside the dips the fed-back sound lines up and builds; at
+ *   the dips it works against itself, so the dips get shallower.
  *
- * THE DISPLAY (fxAnim.tsx SpectrumFlow, mode 'phaser' — the Flanger's
- * drawing, measured the same way): the scene is FLOW_H = 118 pt in the
- * 160 pt glass; the green PHASER stage stands at STAGE_FRAC = 0.42 of the
- * width. IN (the noise going in) runs from inX0 = 8 to inX1 = stage − 18;
- * OUT (titled SPECTRUM (dB): the amber trace over the dotted input line)
- * from outX0 = stage + 14 to w − 8. So `glass:in` = x 0 → 0.40 and
- * `glass:out` = x 0.43 → 1.0, over the scene's height (≈ 0.12 → 0.88).
+ * NUMBERS (each is on the display or follows from it)
+ *   Dips with RES 0%, as multiples of the corner: 2 stages 1×; 4 stages
+ *   0.41× and 2.4×; 6 stages 0.27×, 1×, 3.7×; 8 stages 0.20×, 0.67×, 1.5×,
+ *   4.9×. The corner is the middle of the group on the octave scale.
+ *   SWEEP readout at CENTER 1000 Hz: STATIC "1000 Hz"; 50% "500 to 2000 Hz";
+ *   100% "250 to 4000 Hz". At CENTER 400: 100% is 100 to 1600 Hz; at 2000:
+ *   500 to 8000 Hz (the graph's scale, 80 Hz to 10 kHz, holds them all).
+ *   RES at CENTER 400, 4 stages: 0% → the top between the dips on the dotted
+ *   line (0 dB), both dips full cancels (off the −20 dB floor); 30% → top
+ *   +1.7 dB, dips −18.8 dB; 60% → top +4.9 dB, dips −14.5 dB. At CENTER
+ *   2000 Hz the upper dip stays near the floor even on 60% (−18.6 dB: the
+ *   one-sample delay in the feedback loop), so step 4 keeps CENTER at 400 Hz,
+ *   where step 2 leaves it.
+ *   RATE on the 10-second graph: 0.1 Hz one swing, 0.3 Hz three, 1 Hz ten,
+ *   3 Hz thirty.
  *
- * WHAT THE DISPLAY SHOWS (the engine's own law, recomputed for this walk
- * with fxLabConfigs phaserResDb, dips = minima below −6 dB, 20 Hz–20 kHz):
- *   • STAGES 2 / 4 / 6 / 8 → 1 / 2 / 3 / 4 dips at every CENTER 400–2000 Hz,
- *     at STATIC and across the 50% sweep (500–2000 Hz at CENTER 1000), for
- *     every RES. (At 100% with CENTER 400 the 8-stage low dip can slip
- *     under 20 Hz: the tour says "every two stages add one dip", never a
- *     count for every setting.)
- *   • 4 stages at RES 30%: the dips sit at ≈ 0.42× and 2.5× CENTER (418 Hz
- *     and 2.5 kHz at 1000 Hz; 845 Hz and 5.1 kHz at 2000 Hz): one either side
- *     of CENTER, the same distance apart on OUT's octave scale.
- *   • The peaks between the dips: RES 0% → 0 dB (on the dotted line),
- *     30% → +1.7 dB, 60% → +4.9 dB; the dips get SHALLOWER (−60 → −19 →
- *     −15 dB; the drawing's floor is about −24 dB, so at 0% they touch it).
- *   • DEPTH: the corner swings ×/÷ 2^(2·DEPTH): one octave each way at 50%,
- *     two at 100%, none at STATIC.
+ * THE PAGE (fxLabConfigs.tsx phaserConfig): dock, in order: CENTER (the one
+ * slider, 400–2000 Hz, whole hertz, resting on 1000 Hz from 950 to 1050) ·
+ * STAGES (2 / 4 / 6 / 8) · SWEEP (one key, two rows: RATE 0.1 / 0.3 / 1 /
+ * 3 Hz and DEPTH (SWEEP) STATIC / 50% / 100%) · RES (RESONANCE: 0% / 30% /
+ * 60%) · SOURCE (PINK NOISE / WHITE NOISE). Walk names: center · stages ·
+ * rate and depthsweep (chips `chip:rate`, `chip:depthsweep`, key `key:sweep`)
+ * · res · src. Readouts: bezel:stages, bezel:center, bezel:res.
+ * Opening values: CENTER 1000 Hz, STAGES 4, RATE 0.3 Hz, DEPTH 50%, RES 30%,
+ * PINK NOISE. At STATIC the RATE row grays but its chips still answer.
  *
- * TOUR (as Flanger): the display, the readouts, then ONE card per control in
- * dock order — CENTER (its key and its own slider are one control: one card,
- * pulsing the slider), STAGES, SWEEP, RES, SOURCE — and the header ▶. Each
- * lights its control, its readout and OUT (SOURCE: IN).
+ * THE DISPLAY (fxAnim.tsx PhaserFlow): IN and OUT are frequency graphs on an
+ * octave scale, 20 Hz to 20 kHz (marks 100, 1k, 10k), level +20 to −20 dB
+ * (0 dB and −10 dB marked on IN); on OUT the bold line over the dotted IN
+ * LEVEL line, titled DIPS = CANCELED HERE. Under them the SWEEP graph: where
+ * the corner is (the frequency the dips are grouped around: their middle on
+ * the octave scale within 0.1 octave up to a 2 kHz corner, up to half an octave
+ * above it at 8 kHz with 8 stages) from 10 s AGO to NOW;
+ * beside it the blue SWEEP range and the amber DIPS count. Regions:
+ * phaser.wave (both graphs) · phaser.in · phaser.out · phaser.graph ·
+ * phaser.dips.
  */
 import { PHASER_SCREEN_GUIDES } from '../phaserScreenGuides';
 import { controlCard, tourWith } from '../../../features/lab/walkthrough/defaultTour';
@@ -56,74 +70,159 @@ import type { Requirement, Walk } from '../../../features/lab/walkthrough/types'
 import { stepsWith } from './stepsWith';
 
 /**
- * What the lab's words assume is on screen (walkthrough/requires.ts). Each
- * line can show at any time, so it writes out every short form it uses.
- *   sweeping — "sweeping" needs DEPTH (SWEEP) off STATIC;
- *   twoDips  — "two dips" is STAGES 4 (2 → one dip, 6 → three, 8 → four);
- *   pink     — "IN is flat" is PINK NOISE (WHITE NOISE rises to the right);
- *   still    — counting the dips (step 3) needs them held still (the lab's
- *              own rule PS-03: a moving dip is counted twice or missed).
- * (Step 5's NOTICE, "one octave up and down … two octaves", is true at every
- * CENTER: the corner swings ×/÷ 2^(2·DEPTH) and the dips move with it.)
+ * What the words assume is on screen (walkthrough/requires.ts). While one is
+ * not met, a card gives way to its restore line. A restore line can show at
+ * any time, so it writes out every short form it uses.
  */
-const NEEDS = {
+export const PHASER_NEEDS = {
+  /** "The line swings", "the dips move": DEPTH (SWEEP) off STATIC. */
   sweeping: {
-    rule: { param: 'depthsweep', min: 0.5 },
-    restore: 'Tap SWEEP and, under DEPTH (SWEEP), pick 50% or 100%.',
+    rule: { param: 'depthsweep', min: 0.5, show: 0.5 },
+    restore: 'To see the dips move, tap SWEEP if its settings are closed, and in the DEPTH (SWEEP) row pick 50%.',
     tap: ['key:sweep', 'chip:depthsweep'],
   },
-  twoDips: {
-    rule: { param: 'stages', eq: 4 },
-    restore: 'Tap STAGES and pick 4.',
-    tap: ['key:stages', 'chip:stages'],
-  },
+  /** "Level with 0 dB on IN" is PINK NOISE's flat line; WHITE NOISE rises to the right. */
   pink: {
     rule: { state: 'source', eq: 'pink' },
-    restore: 'Tap SOURCE and pick PINK NOISE.',
+    restore: 'To see a flat line on IN, tap SOURCE if its settings are closed, and pick PINK NOISE.',
     tap: ['key:src', 'chip:src'],
-  },
-  still: {
-    rule: { param: 'depthsweep', eq: 0 },
-    restore: 'Tap SWEEP and, under DEPTH (SWEEP), pick STATIC.',
-    tap: ['key:sweep', 'chip:depthsweep'],
   },
 } satisfies Record<string, Requirement>;
 
+/** The values a step's NOTICE counts on, asked for only while one is off (a
+ *  `keep`), in dock order. CENTER rests on 1000 Hz from 950 to 1050. A tap on
+ *  a key whose settings are already open closes them, and a row of settings
+ *  stays open after a pick, so every hint says "if its settings are closed".
+ *  A row is named by its name ("in the RATE row"), never by where it sits. */
+const KEEP = {
+  center1000: { rule: { param: 'center', near: 1000, tol: 0.5 }, hint: 'First, drag the CENTER slider to 1000 Hz.' },
+  // Step 4's "the dips no longer reach the bottom" holds at the low end of
+  // CENTER, where step 2 leaves the slider (see NUMBERS above).
+  center400: { rule: { param: 'center', max: 404, show: 400 }, hint: 'First, drag the CENTER slider to its lowest setting, 400 Hz.' },
+  stages4: { rule: { param: 'stages', eq: 4 }, hint: 'First, tap STAGES if its settings are closed, and pick 4.' },
+  rate03: { rule: { param: 'rate', eq: 0.3 }, hint: 'First, tap SWEEP if its settings are closed, and in the RATE row pick 0.3 Hz.' },
+  depth50: { rule: { param: 'depthsweep', eq: 0.5 }, hint: 'First, tap SWEEP if its settings are closed, and in the DEPTH (SWEEP) row pick 50%.' },
+  // Counting needs the dips held still (the lab's own rule PS-03).
+  still: { rule: { param: 'depthsweep', eq: 0 }, hint: 'First, tap SWEEP if its settings are closed, and in the DEPTH (SWEEP) row pick STATIC.' },
+  // Step 6 watches the swings: DEPTH off STATIC (step 5 leaves 100%).
+  sweeping: { rule: { param: 'depthsweep', min: 0.5, show: 1 }, hint: 'First, tap SWEEP if its settings are closed, and in the DEPTH (SWEEP) row pick 100%.' },
+  res30: { rule: { param: 'res', eq: 0.3 }, hint: 'First, tap RES if its settings are closed, and pick 30%.' },
+  // Step 4: on WHITE NOISE the low dip still runs off the bottom at RES 60% (−22.4 dB; the bottom is −20 dB).
+  pink: { rule: { state: 'source', eq: 'pink' }, hint: 'First, tap SOURCE if its settings are closed, and pick PINK NOISE.' },
+} as const;
+
 export const PHASER_WALK: Walk | undefined = {
   id: 'phaser.explore',
-  version: 1,
+  version: 2,
   title: 'PHASER LAB',
   intro: PHASER_SCREEN_GUIDES.explore.intro,
-  // The opening card (rule 2): calm, no controls named.
+  // The opening card (rule 2): calm, no controls or screen parts named.
   walkIntro: {
-    learn: 'How a phaser makes a few dips in a sound, and how those dips move.',
-    next: 'You’ll set the sweep yourself and see each change as it happens.',
+    learn: 'How a phaser makes a few frequencies of a sound quieter, and what moving them does.',
+    next: 'You’ll change the settings yourself, and see each change as it happens.',
   },
   // The end card's "run this guide again" line: the big button, then the header ⓘ.
   freeTapTargets: ['guideMe', 'info'],
   // Rule 27: written out the first time each appears.
-  abbreviations: { dB: 'decibels', RES: 'RESONANCE', Hz: 'hertz', LFO: 'low-frequency oscillator' },
-  tour: tourWith({
-    display: {
-      line: 'The display: noise enters at IN, passes the green PHASER stage and leaves at OUT. At OUT the amber line dips below the dotted input line. There the shifted sound cancels the original (dry) sound.',
-      introduces: ['display'],
-      // True at every setting: every STAGES value draws at least one dip,
-      // and MIX is fixed at 50% (the lab has no MIX key).
+  abbreviations: { RES: 'RESONANCE', Hz: 'hertz', dB: 'decibels' },
+  tour: [
+    ...tourWith({
+      display: {
+        line: 'On the display, noise (a steady hiss) goes IN, through the PHASER and OUT. IN and OUT are each a frequency graph: low (deep) frequencies at the left, high (bright) ones at the right.',
+        introduces: ['display'],
+        // True on either source and at every setting: assumes nothing.
+        requires: [],
+      },
+    })
+      .slice(0, 1)
+      // Rule 40: only the two frequency graphs are lit; the SWEEP graph is
+      // covered until its own card explains it.
+      .map((c) => ({ ...c, anchor: 'phaser.wave' as const, hide: ['phaser.graph' as const] })),
+    // A new fact gets its own card (rule 64): the two scales, each with the
+    // unit written out and explained (rule 62: clear at first sight).
+    {
+      id: 'scales',
+      anchor: 'phaser.wave',
+      hide: ['phaser.graph'],
+      title: 'THE SCALES',
+      line: 'The frequency marks are 100, 1k (1000) and 10k (10,000) Hz (hertz: vibrations each second). Height is how loud a frequency is: 0 dB (decibels) is the loudness going in, and −10 dB is quieter.',
+      // "0 dB is the loudness going in" is PINK NOISE's flat line; WHITE NOISE crosses 0 dB.
+      requires: [PHASER_NEEDS.pink],
+    },
+    {
+      id: 'copy',
+      anchor: 'phaser.out',
+      hide: ['phaser.graph'],
+      title: 'THE COPY',
+      line: 'A copy of the sound goes through the phaser’s row of stages. Each stage shifts the copy’s waves by a different amount at each frequency. The bold line on OUT is the original sound plus that copy.',
       requires: [],
     },
-    readouts: {
-      line: 'The readouts show STAGES, CENTER and RES (RESONANCE). Every two stages make one dip. CENTER is where the dips sit, and RES is how much sound is sent back in. Long-press one for its lesson.',
-      introduces: ['bezel:stages', 'bezel:center', 'bezel:res'],
+    // The dotted line, by its name on the drawing, before the dips are read
+    // against it.
+    {
+      id: 'inlevel',
+      // It names the 0 dB mark on IN, so IN is lit too (rule 65).
+      anchor: ['phaser.out', 'phaser.in'],
+      hide: ['phaser.graph'],
+      title: 'IN LEVEL',
+      line: 'The dotted line on OUT is IN LEVEL: how loud the noise was going in, level with 0 dB on IN. Where the bold line is under it, the phaser made that frequency quieter. Above it, louder.',
+      requires: [PHASER_NEEDS.pink],
+    },
+    // True at every setting: every STAGES value makes at least one dip, and
+    // the lab fixes MIX at 50%.
+    {
+      id: 'dips',
+      anchor: 'phaser.out',
+      hide: ['phaser.graph'],
+      title: 'THE DIPS',
+      line: 'At a few frequencies the shifted copy is exactly opposite the original sound: one pushes as the other pulls. There the two cancel, and the bold line on OUT dips. Engineers call each dip a notch.',
       requires: [],
     },
-  }).concat([
-    // ONE card for CENTER (Delay's "TIME twice" lesson): the key and its own
-    // slider are one control, on the slider when the page opens.
+    {
+      id: 'graph',
+      anchor: 'phaser.graph',
+      title: 'THE SWEEP GRAPH',
+      line: 'The SWEEP graph shows the frequency the dips are grouped around, in Hz, from 10 s AGO (10 seconds ago) to NOW. Higher on the graph means a higher frequency. The line swings up and down.',
+      requires: [PHASER_NEEDS.sweeping],
+    },
+    {
+      id: 'range',
+      anchor: 'phaser.graph',
+      title: 'LOWEST AND HIGHEST',
+      line: 'The blue SWEEP numbers, such as 500 to 2000 Hz, are the lowest and the highest frequency the SWEEP line reaches. The line turns around at those two values. On STATIC there is one number.',
+      requires: [PHASER_NEEDS.sweeping],
+    },
+    {
+      id: 'dipscount',
+      anchor: ['phaser.dips', 'phaser.out'],
+      title: 'DIPS',
+      line: 'DIPS shows how many dips OUT has. A phaser makes only a few: one for every two stages in its row.',
+      requires: [],
+    },
+    // A new fact gets its own card (rule 64): the movement, after the graph
+    // that measures it.
+    {
+      id: 'moves',
+      anchor: ['phaser.out', 'phaser.graph'],
+      title: 'THE DIPS MOVE',
+      line: 'As the SWEEP line goes up, all the dips on OUT move together toward the high frequencies. As it comes down, they move toward the low ones.',
+      requires: [PHASER_NEEDS.sweeping],
+    },
+    ...tourWith({
+      readouts: {
+        line: 'The readouts show STAGES, CENTER and RES (RESONANCE): how many stages are in the row, the frequency at the middle of the swing, and how much of the copy is sent back in. Long-press one for its lesson.',
+        introduces: ['bezel:stages', 'bezel:center', 'bezel:res'],
+        // About the readouts, true whatever the settings: assumes nothing.
+        requires: [],
+      },
+    }).slice(1),
+    // ONE card for CENTER: the key and its own slider are one control (rule
+    // 16), already on the slider when the page opens.
     {
       id: 'center',
-      anchor: ['lane:center', 'key:center', 'bezel:center', 'glass:out'],
+      anchor: ['lane:center', 'key:center', 'bezel:center', 'phaser.graph', 'phaser.out'],
       title: 'CENTER',
-      line: 'CENTER sets where the dips sit. Drag the slider (or tap − or +) from 400 to 2000 Hz (hertz). Watch the dips on the OUT side move down or up together.',
+      line: 'CENTER sets the frequency at the middle of the swing: 400 to 2000 Hz. Drag the CENTER slider, or tap − and +. A higher CENTER moves the SWEEP line higher and all the dips toward the high frequencies.',
       introduces: ['lane:center', 'key:center'],
       tapTargets: ['lane:center'],
       requires: [],
@@ -132,26 +231,36 @@ export const PHASER_WALK: Walk | undefined = {
       'stages',
       'key:stages',
       'STAGES',
-      'Tap STAGES. A row of settings opens. Pick 2, 4, 6 or 8. Every two stages add one dip. So you see more dips on the OUT side as you pick higher numbers.',
-      ['bezel:stages', 'glass:out'],
+      'Tap STAGES. A row of settings opens. Pick 2, 4, 6 or 8. Every two stages make one dip, so OUT shows 1, 2, 3 or 4 dips, and DIPS reads the same number.',
+      ['bezel:stages', 'phaser.out', 'phaser.dips'],
       ['key:stages'],
       [],
     ),
+    // SWEEP is one key with two rows. Each row's fact has its own card (rule
+    // 64). DEPTH first: the RATE card's words need the dips moving.
     controlCard(
       'sweep',
       'key:sweep',
-      'SWEEP',
-      'Tap SWEEP. Two rows of settings open. Pick RATE 0.1, 0.3, 1 or 3 Hz (speed), and DEPTH (SWEEP) STATIC, 50% or 100% (how far). A slow wobble, the LFO (low-frequency oscillator), moves the dips at OUT.',
-      ['glass:out'],
+      'SWEEP: DEPTH',
+      'Tap SWEEP. Two rows of settings open. The DEPTH (SWEEP) row sets how far the dips swing. Pick STATIC (the dips stand still), 50% or 100%. On 100% the SWEEP line swings farthest.',
+      ['phaser.graph'],
       ['key:sweep'],
       [],
     ),
+    {
+      id: 'rate',
+      anchor: ['key:sweep', 'phaser.graph'],
+      title: 'SWEEP: RATE',
+      line: 'RATE, also in the SWEEP settings (tap SWEEP if they are closed), sets how many times a second the dips swing. Pick 0.1 Hz, 0.3 Hz, 1 Hz or 3 Hz. At a higher RATE the line’s swings are closer together.',
+      tapTargets: ['key:sweep'],
+      requires: [PHASER_NEEDS.sweeping],
+    },
     controlCard(
       'res',
       'key:res',
       'RES (RESONANCE)',
-      'Tap RES. A row of settings opens. Pick 0%, 30% or 60%. RES sends the output back in. At 0% the peaks between the dips at OUT sit on the dotted line. At 60% they are about 5 dB (decibels) above it.',
-      ['bezel:res', 'glass:out'],
+      'Tap RES (RESONANCE). A row of settings opens. Pick 0%, 30% or 60%. RES sends part of the copy back into the stages: the bold line rises above IN LEVEL beside the dips, and the dips get shallower.',
+      ['bezel:res', 'phaser.out'],
       ['key:res'],
       [],
     ),
@@ -159,106 +268,136 @@ export const PHASER_WALK: Walk | undefined = {
       'src',
       'key:src',
       'SOURCE',
-      'Tap SOURCE. A row of settings opens. Pick PINK NOISE or WHITE NOISE. Watch the noise at IN. PINK NOISE draws a flat line, and WHITE NOISE rises to the right.',
-      ['glass:in'],
+      'Tap SOURCE. A row of settings opens. Pick PINK NOISE (a flat line on IN) or WHITE NOISE (brighter: its line rises to the right). Noise has every frequency, so every dip shows.',
+      ['phaser.in'],
       ['key:src'],
       [],
     ),
-    controlCard('play', 'play', 'PLAY', 'Tap the play button at the top to play the noise through the phaser, and tap it again to stop it. The display moves either way, sound on or off.', ['glass:in', 'glass:out'], ['play'], []),
-  ]),
-  // The lab's five GUIDED STEPS (content.ts), wired by position.
+    controlCard(
+      'play',
+      'play',
+      'PLAY',
+      'Tap the play button at the top to hear the phaser; tap it again to stop. The display is a model: it is worked out from the settings, not measured, so it moves with the sound on or off.',
+      ['phaser.in', 'phaser.out'],
+      ['play'],
+      [],
+    ),
+  ],
+  // One wiring entry per guided step, in content.ts order.
   steps: stepsWith('phaser', [
-    // 1 · "Tap SOURCE and pick PINK NOISE … Then tap ▶ …" NOTICE: IN flat (PINK
-    // NOISE, in the task), two dips (STAGES 4), sweeping (DEPTH off STATIC).
-    // Step 2 sets DEPTH to STATIC: the engine stops judging that one while
-    // this NOTICE rides on step 2's card (noticeRequires).
+    // 1 · "Tap SOURCE if its settings are closed, and pick PINK NOISE. Then tap
+    // the play button at the top to play it." The tour's SOURCE card leaves
+    // the SOURCE settings open. The five opening values (the tour may have
+    // moved them) are keeps: asked for only while one is off, and part of the
+    // done rule. The NOTICE reads the drawing (the MODEL), so after NEXT on
+    // the web it still shows.
     {
       id: 'phaser.play',
       doneLine: 'You picked PINK NOISE and pressed play.',
-      done: { all: [{ state: 'source', eq: 'pink' }, { state: 'playing' }] },
-      requires: [NEEDS.pink, NEEDS.twoDips, NEEDS.sweeping],
-      tapTargets: ['key:src', 'chip:src', 'play'],
-      anchor: ['key:src', 'play', 'glass:in'],
-      noticeAnchor: ['glass:in', 'glass:out'],
-    },
-    // 2 · "Tap STAGES and pick 4. Tap SWEEP and, under DEPTH (SWEEP), pick
-    // STATIC. Tap RES and pick 30%. Then drag CENTER from 400 Hz to 2000 Hz." The drag counts
-    // only once the three settings hold (the seq runs while the rules beside
-    // it hold), so "then" means then. The ends: the fader lands on whole
-    // hertz (Math.round), so 400 and 2000 are exact; a hair inside (≤ 404,
-    // ≥ 1980) lets a finger reach them.
-    {
-      id: 'phaser.center',
-      doneLine: 'You moved CENTER from 400 Hz to 2000 Hz.',
       done: {
         all: [
-          { param: 'stages', eq: 4 },
-          { param: 'depthsweep', eq: 0 },
-          { param: 'res', eq: 0.3 },
-          { seq: [{ param: 'center', max: 404, show: 400 }, { param: 'center', min: 1980, show: 2000 }] },
+          { state: 'source', eq: 'pink' },
+          KEEP.center1000.rule,
+          KEEP.stages4.rule,
+          KEEP.depth50.rule,
+          KEEP.rate03.rule,
+          KEEP.res30.rule,
+          { state: 'playing' },
         ],
       },
-      // Its own task is all its NOTICE needs (STAGES 4, STATIC, RES 30%).
+      keep: [KEEP.center1000, KEEP.stages4, KEEP.depth50, KEEP.rate03, KEEP.res30],
       requires: [],
-      tapTargets: ['key:stages', 'chip:stages', 'key:sweep', 'chip:depthsweep', 'key:res', 'chip:res', 'lane:center'],
-      anchor: ['key:stages', 'key:sweep', 'key:res', 'lane:center', 'bezel:center', 'glass:out'],
-      noticeAnchor: ['bezel:center', 'glass:out'],
+      tapTargets: ['lane:center', 'key:stages', 'chip:stages', 'key:sweep', 'chip:depthsweep', 'chip:rate', 'key:res', 'chip:res', 'key:src', 'chip:src', 'play'],
+      anchor: ['key:src', 'play', 'phaser.in'],
+      noticeAnchor: ['phaser.out'],
     },
-    // 3 · "Tap STAGES and pick 2, then 4, 6 and 8." The dips must hold still to be
-    // counted (STATIC, set by step 2): a requirement, so it leads as
-    // "First, …" while unmet. Step 4 leaves DEPTH alone, so it stays judged
-    // while this NOTICE rides on step 4's card.
+    // 2 · "Tap SWEEP if its settings are closed, and in the DEPTH (SWEEP) row
+    // pick STATIC. Drag the CENTER slider to its highest setting, 2000 Hz.
+    // Watch OUT. Then drag it to its lowest, 400 Hz." The drag counts only once STATIC holds (the seq runs
+    // while the rules beside it hold). The slider lands on whole hertz; a
+    // hair inside each end (≥ 1980, ≤ 404) lets a finger reach it. Highest
+    // first: the step leaves CENTER at 400 Hz, where steps 3 and 4 read best.
+    // "Two dips" is STAGES 4; "0.4 and 2.5 times" is RES 30%: both keeps.
+    {
+      id: 'phaser.center',
+      doneLine: 'You moved CENTER from 2000 Hz to 400 Hz.',
+      done: {
+        all: [
+          KEEP.stages4.rule,
+          KEEP.res30.rule,
+          { param: 'depthsweep', eq: 0 },
+          { seq: [{ param: 'center', min: 1980, show: 2000 }, { param: 'center', max: 404, show: 400 }] },
+        ],
+      },
+      keep: [KEEP.stages4, KEEP.res30],
+      requires: [],
+      tapTargets: ['key:stages', 'chip:stages', 'key:res', 'chip:res', 'key:sweep', 'chip:depthsweep', 'lane:center'],
+      anchor: ['key:sweep', 'lane:center', 'bezel:center', 'phaser.out', 'phaser.graph'],
+      noticeAnchor: ['lane:center', 'bezel:center', 'phaser.out'],
+    },
+    // 3 · "Tap STAGES and pick 2. Count the dips on OUT. Then pick 4, 6 and 8."
+    // The dips must hold still to be counted (STATIC, set by step 2): a keep.
+    // Step 2 leaves STAGES on 4, so the first pick (2) changes the picture.
     {
       id: 'phaser.stages',
       doneLine: 'You picked STAGES 2, 4, 6 and 8 in turn.',
-      done: { seq: [{ param: 'stages', eq: 2 }, { param: 'stages', eq: 4 }, { param: 'stages', eq: 6 }, { param: 'stages', eq: 8 }] },
-      requires: [NEEDS.still],
-      tapTargets: ['key:stages', 'chip:stages'],
-      anchor: ['key:stages', 'bezel:stages', 'glass:out'],
-      // Never the DESIGNED RESPONSE caption (under the card): OUT's dips and the readout.
-      noticeAnchor: ['bezel:stages', 'glass:out'],
+      done: { all: [KEEP.still.rule, { seq: [{ param: 'stages', eq: 2 }, { param: 'stages', eq: 4 }, { param: 'stages', eq: 6 }, { param: 'stages', eq: 8 }] }] },
+      keep: [KEEP.still],
+      requires: [],
+      tapTargets: ['key:sweep', 'chip:depthsweep', 'key:stages', 'chip:stages'],
+      anchor: ['key:stages', 'bezel:stages', 'phaser.out', 'phaser.dips'],
+      noticeAnchor: ['bezel:stages', 'phaser.out', 'phaser.dips'],
     },
-    // 4 · "Tap STAGES and pick 4. Then tap RES and pick 0%, then 30%, then 60%." RES opens at 30%
-    // (step 2 set it): the seq starts at 0%.
+    // 4 · "Tap STAGES if its settings are closed, and pick 4. Then tap RES and
+    // pick 0%. Watch OUT. Then pick 60%." Step 3 leaves STAGES on 8 and its row
+    // of settings open (a second tap on STAGES would close it). The two RES picks count only once
+    // STAGES reads 4. CENTER at its lowest (where step 2 left it) and PINK NOISE
+    // are keeps.
     {
       id: 'phaser.res',
-      doneLine: 'You picked RES 0%, then 30%, then 60%.',
-      done: { all: [{ param: 'stages', eq: 4 }, { seq: [{ param: 'res', eq: 0 }, { param: 'res', eq: 0.3 }, { param: 'res', eq: 0.6 }] }] },
+      doneLine: 'You picked RES 0%, then 60%.',
+      done: { all: [KEEP.center400.rule, KEEP.pink.rule, { param: 'stages', eq: 4 }, { seq: [{ param: 'res', eq: 0 }, { param: 'res', eq: 0.6 }] }] },
+      keep: [KEEP.center400, KEEP.pink],
       requires: [],
-      tapTargets: ['key:stages', 'chip:stages', 'key:res', 'chip:res'],
-      anchor: ['key:stages', 'key:res', 'bezel:res', 'glass:out'],
-      noticeAnchor: ['bezel:res', 'glass:out'],
+      tapTargets: ['lane:center', 'key:src', 'chip:src', 'key:stages', 'chip:stages', 'key:res', 'chip:res'],
+      anchor: ['key:stages', 'key:res', 'bezel:res', 'phaser.out'],
+      noticeAnchor: ['bezel:res', 'phaser.out'],
     },
-    // 5 · "Drag CENTER to 1000 Hz. Then tap SWEEP and, under DEPTH (SWEEP), pick
-    // 50%, then 100%; under RATE, pick 0.1, 0.3, 1 and 3 Hz in turn." CENTER first (a plain rule: the rest counts only while it
-    // holds), then DEPTH 50% → 100%, and every RATE in chip order while the
-    // dips sweep (DEPTH off STATIC: at STATIC the RATE row grays, nothing moves).
+    // 5 · "Drag the CENTER slider to 1000 Hz. Then tap SWEEP if its settings
+    // are closed, and in the DEPTH (SWEEP) row pick 50%. Watch the SWEEP graph.
+    // Then pick 100%." The ranges
+    // quoted (500 to 2000, 250 to 4000) hold at CENTER 1000, where the slider
+    // rests from 950 to 1050. Small first, then large: the step leaves DEPTH
+    // on 100%, so the fast swings of step 6 are tall enough to read.
     {
-      id: 'phaser.sweep',
-      doneLine: 'You set DEPTH to 50%, then 100%, and tried each RATE.',
-      done: {
-        all: [
-          { param: 'center', near: 1000 },
-          // `show: 0.5`: Show me can set it (50% is the DO's first pick).
-          { param: 'depthsweep', min: 0.5, show: 0.5 },
-          { seq: [{ param: 'depthsweep', eq: 0.5 }, { param: 'depthsweep', eq: 1 }] },
-          { seq: [{ param: 'rate', eq: 0.1 }, { param: 'rate', eq: 0.3 }, { param: 'rate', eq: 1 }, { param: 'rate', eq: 3 }] },
-        ],
-      },
-      // "One octave up and down … two octaves" holds at every CENTER, and its
-      // own task sets DEPTH: the NOTICE needs nothing more.
+      id: 'phaser.depth',
+      doneLine: 'You picked DEPTH (SWEEP) 50%, then 100%.',
+      done: { all: [KEEP.center1000.rule, { seq: [{ param: 'depthsweep', eq: 0.5 }, { param: 'depthsweep', eq: 1 }] }] },
       requires: [],
-      tapTargets: ['lane:center', 'key:sweep', 'chip:depthsweep', 'chip:rate'],
-      anchor: ['lane:center', 'bezel:center', 'key:sweep', 'glass:out'],
-      noticeAnchor: 'glass:out',
+      tapTargets: ['lane:center', 'key:sweep', 'chip:depthsweep'],
+      anchor: ['lane:center', 'bezel:center', 'key:sweep', 'phaser.graph'],
+      noticeAnchor: ['phaser.graph', 'phaser.out'],
+    },
+    // 6 · "Tap SWEEP if its settings are closed, and in the RATE row pick 3 Hz.
+    // Watch the SWEEP graph. Then pick 0.3 Hz." Step 5 leaves the SWEEP settings
+    // open. RATE sits in the SWEEP settings (key:sweep → chip:rate).
+    // The swings show only off STATIC: a keep (step 5 leaves 100%).
+    {
+      id: 'phaser.rate',
+      doneLine: 'You picked RATE 3 Hz, then 0.3 Hz.',
+      done: { all: [KEEP.sweeping.rule, { seq: [{ param: 'rate', eq: 3 }, { param: 'rate', eq: 0.3 }] }] },
+      keep: [KEEP.sweeping],
+      requires: [],
+      tapTargets: ['key:sweep', 'chip:depthsweep', 'chip:rate'],
+      anchor: ['key:sweep', 'phaser.graph'],
+      noticeAnchor: ['phaser.graph', 'phaser.out'],
     },
   ]),
   freePlay: 'You’ve tried every control. Play freely.',
-  glass: {
-    out: { x: 0.43, y: 0.1, w: 0.57, h: 0.8 },
-    in: { x: 0, y: 0.1, w: 0.4, h: 0.8 },
-  },
-  // RATE and DEPTH (SWEEP) live in the SWEEP tray; ▶ and the source have keys of their own.
+  // Owner 2026-12-04 (Compression): the guide must not end by dropping the
+  // learner on the starting screen; say where to go now, by an on-screen name.
+  endNext: 'Next: the CHECK tab has four questions on what you learned.',
+  // RATE and DEPTH (SWEEP) live in the SWEEP settings; ▶ and the source have keys of their own.
   paramControls: { rate: 'sweep', depthsweep: 'sweep', source: 'src', playing: 'play' },
   labels: { center: 'CENTER', stages: 'STAGES', sweep: 'SWEEP', rate: 'RATE', depthsweep: 'DEPTH (SWEEP)', res: 'RES', src: 'SOURCE' },
   introduces: ['display', 'bezel:stages', 'bezel:center', 'bezel:res', 'lane:center', 'key:center', 'key:stages', 'key:sweep', 'key:res', 'key:src', 'play'],

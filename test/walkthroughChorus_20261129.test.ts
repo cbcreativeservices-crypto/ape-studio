@@ -627,13 +627,13 @@ describe('5. the text is always true for what is on screen', () => {
     assert.deepEqual(RQ.stepDoNow(step('chorus.play'), START).lead, []);
     // Step 1's DO picks the source itself, so the source never leads it; a moved value does.
     const one = RQ.stepDoNow(step('chorus.play'), { ...START, source: 'pink', rate: 1, depth: 1, delay: 35, mix: 1 });
-    assert.deepEqual(one.lead, ['First, drag the RATE slider to 0.50 Hz.', 'Then tap DEPTH and pick CLASSIC.', 'Then tap DELAY and pick 20 ms.', 'Then tap MIX and pick 50%.']);
+    assert.deepEqual(one.lead, ['First, drag the RATE slider to 0.50 Hz.', 'Then tap DEPTH if its settings are closed, and pick CLASSIC.', 'Then tap DELAY if its settings are closed, and pick 20 ms.', 'Then tap MIX if its settings are closed, and pick 50%.']);
     assert.equal(one.text, step('chorus.play').do);
     const two = RQ.stepDoNow(step('chorus.vibrato'), { ...START, rate: 1 });
     assert.deepEqual(two.lead, ['First, drag the RATE slider to 0.50 Hz.']);
     assert.deepEqual(RQ.leadForStep(two.lead, 2), ['Next, drag the RATE slider to 0.50 Hz.']);
     const five = RQ.stepDoNow(step('chorus.fast'), { ...START, depth: 0.5 });
-    assert.deepEqual(RQ.leadForStep(five.lead, 5), ['Next, tap DEPTH and pick DEEP.']);
+    assert.deepEqual(RQ.leadForStep(five.lead, 5), ['Next, tap DEPTH if its settings are closed, and pick DEEP.']);
     assert.equal(RQ.leadForStep(one.lead, 1)[0].slice(0, 7), 'First, ');
     for (const s of walk.steps) for (const k of s.keep ?? []) assert.match(k.hint, /^First, /, `${s.id}: authored as "First, …" (the engine says "Next, …" after step 1)`);
     // Step 3 on the wrong source: the SINE leads, its own controls pulse first.
@@ -924,7 +924,7 @@ describe('9. the lab’s CURRENT words, pinned: a content.ts change re-checks th
       'Tap DELAY and pick 35 ms from its row of settings. Watch the COPY DELAY graph. Then pick 15 ms.',
       'Tap DEPTH and pick SUBTLE from its row of settings. Watch the COPY DELAY graph. Then pick DEEP.',
       'Drag the RATE slider all the way up, to 3.00 Hz.',
-      'Drag the RATE slider back down to 0.50 Hz. Then tap DEPTH and pick CLASSIC.',
+      'Drag the RATE slider back down to 0.50 Hz. Then tap DEPTH if its settings are closed, and pick CLASSIC.',
     ]);
   });
   it('the NOTICEs as content.ts has them', () => {
@@ -933,7 +933,7 @@ describe('9. the lab’s CURRENT words, pinned: a content.ts change re-checks th
       'At 100%, the bold line follows the blue copy and keeps one height. At 50%, it gets taller and shorter again.',
       'At 35 ms, the line swings between 32.0 and 38.0 ms. At 15 ms, it swings between 12.0 and 18.0 ms: lower on the graph, but still 3 ms each way. PITCH BEND PEAK stays at 16 cents.',
       'On SUBTLE, the line swings only 1.2 ms each way, and PITCH BEND PEAK reads 7 cents. On DEEP, it swings 6 ms each way, and PITCH BEND PEAK reads 33 cents.',
-      'On the COPY DELAY graph, the swings are packed close together, and PITCH BEND PEAK reads 208 cents. On OUT, the copy slides too fast to follow: it shows mostly as several faint lines.',
+      'On the COPY DELAY graph, the swings are close together, and PITCH BEND PEAK reads 208 cents. On OUT, the copy slides too fast to follow: it shows mostly as several faint lines.',
       'PITCH BEND PEAK reads 16 cents again. On OUT, the blue copy slides slowly enough to follow, and the bold line gets taller and shorter.',
     ]);
   });
@@ -1210,6 +1210,6 @@ describe('12. every action a step asks for shows a change (owner 2026-12-04: "al
   });
   it('step 6, from where step 5 leaves the lab (DEEP, 3.00 Hz): 0.50 Hz then CLASSIC: 208 → 33 → 16 cents', () => {
     assert.deepEqual([C.chorusPitchText(3, 1), C.chorusPitchText(0.5, 1), C.chorusPitchText(0.5, 0.5)], ['208 cents', '33 cents', '16 cents']);
-    assert.equal(step('chorus.back').do, 'Drag the RATE slider back down to 0.50 Hz. Then tap DEPTH and pick CLASSIC.');
+    assert.equal(step('chorus.back').do, 'Drag the RATE slider back down to 0.50 Hz. Then tap DEPTH if its settings are closed, and pick CLASSIC.');
   });
 });

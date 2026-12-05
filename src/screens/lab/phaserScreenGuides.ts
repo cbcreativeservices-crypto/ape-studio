@@ -27,7 +27,7 @@
  *     CENTER at RES 30%) — e.g. 418 Hz and 2.5 kHz at 1000 Hz;
  *   • peaks between dips: RES 0% → 0 dB (on the dotted input line),
  *     30% → +1.7 dB, 60% → +4.9 dB. RES also makes the dips SHALLOWER
- *     (−58 → −19 → −15 dB at 4 stages), so no line here says "deeper".
+ *     (a full cancel → −19 → −15 dB at 4 stages), so no line here says "deeper".
  * test/screenGuide_phaser_20261031.test.ts pins the names and recomputes the
  * numbers. Change a label, range or default → update this file.
  *
@@ -46,16 +46,16 @@ export const PHASER_SCREEN_GUIDES: Record<PhaserScreenId, ScreenGuide> = {
   explore: {
     intro: {
       learning: 'How a phaser makes its swirl: all-pass stages shift phase without any delay, and mixing that with the dry sound cancels a few unevenly spaced dips.',
-      start: 'Open SWEEP, set DEPTH (SWEEP) to STATIC, and drag CENTER to move the amber dips on OUT by hand. Then tap ▶ to hear them sweep.',
+      start: 'Open SWEEP, set DEPTH (SWEEP) to STATIC, and drag CENTER to move the dips on OUT by hand. Then set DEPTH (SWEEP) to 50% and tap ▶ to hear them sweep.',
     },
     seeing: [
-      'Left (IN ▸) is your source on a spectrum analyzer: PINK NOISE draws flat, WHITE NOISE rises to the right. Right, past the green PHASER bar (SPECTRUM (dB), to ▸ OUT), is the same noise after the phaser.',
-      'On OUT, look for a few dips in the amber trace, unevenly spaced and sweeping. The dotted line is the input. Marks show 100, 1k and 10k Hz.',
-      'STAGES, CENTER and RES on the frame show your settings.',
+      'Left of the green PHASER bar (IN ▸) is the noise going in, as a frequency graph: low frequencies left, high right. On ▸ OUT (DIPS = CANCELED HERE) the bold line is the noise coming out.',
+      'The dotted line is IN LEVEL. The SWEEP graph draws the frequency the dips are grouped around over the last 10 seconds; DIPS counts them.',
+      'STAGES, CENTER and RES on the frame show the settings. It is a model, not measured.',
     ],
     control: [
       'Tap ▶ at the top right, or tap the display, to play the noise through the phaser; ■ stops it.',
-      'Drag the CENTER fader (400–2000 Hz, starts at 1000 Hz) to set where the dips sit. Set DEPTH (SWEEP) to STATIC to move them only by hand.',
+      'Drag the CENTER slider (400–2000 Hz, starts at 1000 Hz) to set where the dips sit. Set DEPTH (SWEEP) to STATIC to move them only by hand.',
       'STAGES sets 2, 4, 6 or 8 all-pass stages (filters that shift phase). SWEEP holds RATE (0.1, 0.3, 1 or 3 Hz) and DEPTH (SWEEP): STATIC, 50% or 100%.',
       'RES (RESONANCE) feeds 0%, 30% or 60% of the output back in. SOURCE picks PINK NOISE or WHITE NOISE. There is no MIX key: this lab always mixes half and half.',
       'Long-press a key or readout for its lesson entry. Below: HIDE DISPLAY, FULL SCREEN, and LAB NOTES with the response curve and two quick questions.',
@@ -71,9 +71,9 @@ export const PHASER_SCREEN_GUIDES: Record<PhaserScreenId, ScreenGuide> = {
       'Feedback (RES) raises peaks between the dips, so the sweep starts to ring rather than just whoosh.',
     ],
     tryThis: [
-      'Open SWEEP and set DEPTH (SWEEP) to STATIC. Drag CENTER from 400 Hz to 2000 Hz: the two dips slide up OUT together, one on either side of CENTER.',
+      'Open SWEEP and set DEPTH (SWEEP) to STATIC. With STAGES on 4, drag CENTER from 400 Hz to 2000 Hz: the two dips on OUT move together toward the high frequencies.',
       'With DEPTH (SWEEP) still on STATIC, tap STAGES through 2, 4, 6 and 8: the caption under DESIGNED RESPONSE says 1, 2, 3, then 4 notches, and OUT shows that many dips.',
-      'Step RES from 0% to 60%: the peaks between the dips rise above the dotted input line — listen for the sweep starting to ring.',
+      'Step RES from 0% to 60%: the peaks between the dips rise above the dotted IN LEVEL line. Listen for the sweep starting to ring.',
     ],
   },
 
