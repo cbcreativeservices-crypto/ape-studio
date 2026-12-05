@@ -728,6 +728,18 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-12-05 15:42 · ccode · b714fc5c
+changed: Compression: the white NOW line stays on screen, IN -> COMP -> OUT, then waits at the right (owner 2026-12-05) [MD:D91]
+affects other side: <FILL — what A (backend) must re-read or adjust, or "nothing">
+needs: <FILL — what you need from A, or "nothing">
+
+
+### 2026-12-05 15:42 · ccode · 7e2374d6
+changed: One-time "Professionals take sound seriously" card before the first Enable audio output hold (owner 2026-12-05) [MD:D92]
+affects other side: nothing (JS only: one-time teaching card before the first Enable audio output hold; device flag ape:intro:audioOnPurpose, no server). Suite 27,695 / 0. Not published; reaches the Pixel via Metro on reload.
+needs: nothing
+
+
 ### 2026-12-05 14:52 · ccode · 68bbfc91
 changed: Compression opens at THRESH -40 / RATIO 4:1 again: the compressed note is clearly quieter (owner 2026-12-05) [MD:D91]
 affects other side: nothing (JS only: Compression opens at THRESH −40 / 4:1 again; held part turned down 9 dB, loud start 15). Suite 27,674 / 0. Not published; reopened on the Pixel.
