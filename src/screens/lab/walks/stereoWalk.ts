@@ -266,10 +266,15 @@ export const STEREO_WALK: Walk | undefined = {
     // source (each writes its own words). Step 2 moves only WIDTH, so all
     // three are requirements. BASS OFF is asked here too: step 2 needs it, and
     // this step's WIDTH 0% locks the BASS key.
+    // The source is NOT in the done rule (2026-12-05, second walk on screen):
+    // the engine never asks first for a value a step's own done rule names
+    // (requires.ts preconditionsUnmet), so with PINK NOISE · MONO left on the
+    // card asked for nothing and the step could not be finished. As a
+    // requirement only, it leads the card ("First, tap SOURCE …").
     {
       id: 'stereo.mono',
       doneLine: 'You pressed play and set WIDTH to 0%.',
-      done: { all: [{ param: 'monoSource', eq: false }, { state: 'playing' }, { param: 'width', near: 0, tol: 2 }] },
+      done: { all: [{ state: 'playing' }, { param: 'width', near: 0, tol: 2 }] },
       requires: [STEREO_NEEDS.panCenter, STEREO_NEEDS.monoOff, STEREO_NEEDS.stereoSrc, STEREO_NEEDS.bassOff],
       tapTargets: ['play', 'lane:width'],
       anchor: ['play', 'lane:width', 'bezel:width', 'stereo.out', 'stereo.graph'],

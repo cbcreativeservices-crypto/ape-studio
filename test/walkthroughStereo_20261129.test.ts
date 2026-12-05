@@ -1137,6 +1137,20 @@ describe('7. the text is always true for what is on screen', () => {
     assert.deepEqual(lead.lead, ['First, tap SOURCE if its settings are closed, and pick PINK NOISE · STEREO. PINK NOISE · MONO has no SIDE, so WIDTH has nothing to widen.']);
     assert.deepEqual(lead.tap, ['key:src', 'chip:src']);
   });
+  it('step 1 with PINK NOISE · MONO left on: the card asks for a stereo source first, and the step does not count until it is picked (2026-12-05, second walk on screen)', () => {
+    const s1 = step('stereo.mono');
+    // The engine never asks first for a value the step's own done rule names: the source is a requirement only.
+    assert.deepEqual(s1.done, { all: [{ state: 'playing' }, { param: 'width', near: 0, tol: 2 }] });
+    assert.ok((s1.requires ?? []).includes(STEREO_NEEDS.stereoSrc));
+    const lead = RQ.stepDoNow(s1, { ...START, ...MONO, width: 160 });
+    assert.deepEqual(lead.lead, ['First, tap SOURCE if its settings are closed, and pick PINK NOISE · STEREO. PINK NOISE · MONO has no SIDE, so WIDTH has nothing to widen.']);
+    assert.deepEqual(lead.tap, ['key:src', 'chip:src']);
+    assert.equal(lead.text, s1.do);
+    const rule = F.stepRule(s1) as Rule;
+    assert.equal(holdsAll([rule], { ...START, ...MONO, playing: true, width: 0 }), false, 'not done on the mono source');
+    assert.equal(holdsAll([rule], { ...START, ...ST_PINK, playing: true, width: 0 }), true);
+    assert.equal(holdsAll([rule], { ...START, ...ST_SINE, playing: true, width: 0 }), true, 'the sine is a stereo source too');
+  });
   it('step 6 asks for BASS OFF, then 120 Hz (engineer reader 2026-12-05): with BASS already on, picking the source alone would pass a bend that was never seen happen', () => {
     assert.deepEqual(step('stereo.bassmono').done, {
       all: [
