@@ -5,7 +5,7 @@
  * The lab is ONE LabShell screen (FxLabScreen + chorusConfig in
  * fxLabConfigs.tsx) with three tabs, so the guides are keyed by the shell's
  * tab id:
- *   explore — the rack: the animated scope (fxAnim ModFlow, chorus), the bezel
+ *   explore — the rack: the scope and the COPY DELAY graph (fxAnim ModFlow), the bezel
  *             (RATE · DEPTH · MIX), the dock (RATE fader · DEPTH · DELAY ·
  *             MIX · SOURCE), the header ▶, LAB NOTES (DESIGNED RESPONSE, THE
  *             AUDIO PATH, two CHECK YOURSELF cards, ⓘ GUIDED LESSON);
@@ -20,9 +20,9 @@
  * screen prints at that setting:
  *   • heroCaption notch spacing = round(1000 / VOICE DELAY ms):
  *       15 ms → 67 Hz · 20 ms → 50 Hz · 35 ms → 29 Hz;
- *   • the scope note turns to "440 Hz · LFO SLOWED" once RATE passes
- *       45 / (2π·440·0.006·depth·2π) Hz — CLASSIC (0.5): 0.864 Hz, so the
- *       first 0.01-Hz fader step that shows it is 0.87 Hz;
+ *   • PITCH BEND PEAK (chorusScope chorusPitchText, whole cents): DEEP at
+ *       RATE 0.50 Hz → 33 cents, DEEP at 3.00 Hz → 208 cents; nothing on the
+ *       drawing is slowed (the old "LFO SLOWED" note is gone, 2026-12-04);
  *   • at MIX 100% the drawn output IS the copy (feedback is fixed at 0), so the
  *       bold line stops swelling.
  * test/screenGuide_chorus_20261031.test.ts pins the names and recomputes the
@@ -46,9 +46,9 @@ export const CHORUS_SCREEN_GUIDES: Record<ChorusScreenId, ScreenGuide> = {
       start: 'Watch the bold line on OUT for a few seconds: it swells and thins. Set MIX to 100% = VIBRATO and see the swelling stop. Then tap ▶ with SINE 440 Hz to hear both.',
     },
     seeing: [
-      'Left of the green CHORUS bar (IN ▸) is your sound, in gray. Right of it, to ▸ OUT: your sound again (faint gray), the delayed copy (blue) and what you hear: the two mixed (bold glowing line).',
-      'The note at bottom left names the tone drawn: SCOPE · 440 Hz TONE, or 440 Hz PART OF THE NOISE with PINK NOISE.',
-      'RATE, DEPTH and MIX on the frame show your settings. The scope draws the idea; it is not a measurement.',
+      'Left of the green CHORUS bar (IN ▸) is the original sound, in gray. On ▸ OUT: the original again (faint), the COPY (blue) and the MIX, what you hear (bold glowing line).',
+      'Under it, the COPY DELAY graph draws how late the copy is over the last 4 seconds, up to NOW, with PITCH BEND PEAK in cents.',
+      'The small label reads SCOPE · 440 Hz TONE, or 440 Hz PART OF THE NOISE. It is a model, not a measurement.',
     ],
     control: [
       'Tap ▶ at the top right, or tap the display, to play the source through the chorus; ■ stops it.',
@@ -69,8 +69,8 @@ export const CHORUS_SCREEN_GUIDES: Record<ChorusScreenId, ScreenGuide> = {
     ],
     tryThis: [
       'Play SINE 440 Hz at the start settings: the bold line swells and thins as the blue copy slides. Set MIX to 100% = VIBRATO: the bold line follows the copy alone and stops swelling.',
-      'Drag RATE up: the copy slides faster. From 0.87 Hz (DEPTH on CLASSIC) the note reads 440 Hz · LFO SLOWED. The picture slows so you can follow it; the sound keeps the full rate.',
-      'With MIX back on 50%, open LAB NOTES and step DELAY 15 → 20 → 35 ms: the caption under DESIGNED RESPONSE gives notches every 67, 50, then 29 Hz — a longer delay packs them closer.',
+      'Pick DEPTH DEEP, then drag RATE up to 3.00 Hz: the swings on the COPY DELAY graph pack together, and PITCH BEND PEAK climbs from 33 to 208 cents, far out of tune.',
+      'Pick DELAY 15, then 20, then 35 ms: the line on the COPY DELAY graph moves up with the same swing. With MIX on 50%, DESIGNED RESPONSE in LAB NOTES shows notches every 67, 50, then 29 Hz.',
     ],
   },
 

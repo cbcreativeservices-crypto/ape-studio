@@ -1,24 +1,26 @@
 /**
- * Guided walkthrough — WAVE 1: the CHORUS lab's EXPLORE walk
- * (src/screens/lab/walks/chorusWalk.ts), pinned to the builder guide's Part 2H
- * and docs/walkthrough/CALLOUT_RULEBOOK.md (rules cited inline).
+ * Guided walkthrough: the CHORUS lab's EXPLORE walk
+ * (src/screens/lab/walks/chorusWalk.ts), rebuilt 2026-12-04 to the standard the
+ * owner signed off for the Compression lab that day, as the Gate and Limiter
+ * labs were (builder guide START HERE rows 2 to 9), and pinned to
+ * docs/walkthrough/CALLOUT_RULEBOOK.md. The Limiter's test
+ * (test/walkthroughLimiter_20261129.test.ts) is the model: the same sections,
+ * the same numbering.
  *
- *   0. the page, read from the source (fxLabConfigs.tsx chorusConfig);
- *   1. content: the Try steps are content.ts's, word for word; anchors are
- *      real; every done value is a real chip value or inside the fader;
- *   2. budgets and wording; the effect described accurately (rule 26);
- *   3. one Tour card per dock control, in dock order; RATE's key and slider
- *      are ONE card; no two cards in a row ask the same thing (rule 16);
- *   4. control → readout → display connection (rules 5–7);
- *   5. tap targets in word order, real anchors; the pulse order (rule 20);
- *   6. the card never covers a control, tap target or the lane at 375x667
- *      and 375x812 (measured in the preview, 2026-11-29) (rule 10);
- *   7. NOTICE requirements, preconditions first, keep only while needed
- *      (rules 15, 29, 31);
- *   8. done lines, the opening card, abbreviations (rules 2, 19, 27).
- *
- * The Chorus steps' content.ts wording was brought to rules 3, 12, 13 and 15
- * on 2026-11-29 (WAVE1_CHORUS_REPORT.md §2, coordinator-approved); section 9 pins it.
+ * What is special to this lab:
+ *   • the display is the lab's own (fxAnim ModFlow): a standing scope (the
+ *     original in gray, the COPY in blue, the MIX bold) and under it the COPY
+ *     DELAY graph, a strip chart of the copy's delay over the last 4 s, with
+ *     the delay's range and the PITCH BEND PEAK printed beside it;
+ *   • ONE model (chorusScope.ts) is the engine's law (Effects.hpp ModEffect,
+ *     chorus: τ = DELAY + DEPTH·6 ms·sin(2π·RATE·t)); nothing on the display
+ *     is slowed any more (the old "LFO SLOWED" drawing is gone): at fast, deep
+ *     settings the scope draws a trail of the copy's positions instead;
+ *   • every NOTICE reads the drawing and the numbers beside the graph, which
+ *     come from the settings alone, so steps 2 to 6 complete with the sound
+ *     off; only step 1, whose DO says to press play, needs ▶;
+ *   • RATE is the page's only slider and holds the lane from the start;
+ *   • section 10 re-runs the truth sheet: every number the words quote.
  */
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -39,12 +41,13 @@ registerHooks({
 
 const ROOT = process.cwd();
 const read = (p: string) => readFileSync(join(ROOT, p), 'utf8').replace(/\r\n/g, '\n');
-/** Source with comments stripped — a name in a comment proves nothing. */
+/** Source with comments stripped: a name in a comment proves nothing. */
 const code = (p: string) => read(p).replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '').replace(/\{\/\*[\s\S]*?\*\/\}/g, '');
 
 const { CHORUS_WALK, CHORUS_NEEDS } = await import('../src/screens/lab/walks/chorusWalk.ts');
 const { fxWalkFor } = await import('../src/screens/lab/fxWalks.ts');
 const { LAB_LESSONS } = await import('../src/features/lab/guidedLessons/content.ts');
+const C = await import('../src/screens/lab/chorusScope.ts');
 const E = await import('../src/features/lab/walkthrough/evaluate.ts');
 const F = await import('../src/features/lab/walkthrough/flow.ts');
 const T = await import('../src/features/lab/walkthrough/types.ts');
@@ -52,620 +55,811 @@ const RQ = await import('../src/features/lab/walkthrough/requires.ts');
 const TT = await import('../src/features/lab/walkthrough/tapTargets.ts');
 const TO = await import('../src/features/lab/walkthrough/touch.ts');
 const SG = await import('../src/features/lab/walkthrough/segue.ts');
-const LY = await import('../src/features/lab/walkthrough/layout.ts');
-const SP = await import('../src/features/lab/walkthrough/spots.ts');
 const ST = await import('../src/features/lab/screenGuide/types.ts');
+const LS = await import('../src/screens/lab/rack/laneStep.ts');
 const { CHORUS_SCREEN_GUIDES } = await import('../src/screens/lab/chorusScreenGuides.ts');
 
+const walk = CHORUS_WALK!;
 type Walk = NonNullable<typeof CHORUS_WALK>;
 type Step = Walk['steps'][number];
 type Rule = NonNullable<Step['done']>;
-const walk = CHORUS_WALK as Walk;
+type State = Record<string, number | string | boolean>;
+type View = Parameters<typeof RQ.viewRestore>[0];
 const lower = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '');
 const asList = <X,>(a: X | X[] | undefined): X[] => (a == null ? [] : Array.isArray(a) ? a : [a]);
 const step = (id: string) => walk.steps.find((s) => s.id === id)!;
+const tour = (id: string) => walk.tour.find((c) => c.id === id)!;
 
 const CONFIGS = code('src/screens/lab/fxLabConfigs.tsx');
-const CHORUS = CONFIGS.slice(CONFIGS.indexOf('const chorusConfig: FxLabConfig = {'), CONFIGS.indexOf('export const ChorusLabScreen'));
+const CHO = CONFIGS.slice(CONFIGS.indexOf('const chorusConfig: FxLabConfig = {'), CONFIGS.indexOf('export const ChorusLabScreen'));
+const SCREEN = code('src/screens/lab/FxLabScreen.tsx');
+const ANIM = code('src/screens/lab/fxAnim.tsx');
+const FLOW = ANIM.slice(ANIM.indexOf('function ModFlow('), ANIM.indexOf('function DynamicsFlow('));
+const SCOPE = code('src/screens/lab/chorusScope.ts');
+const CONTENT = code('src/features/lab/guidedLessons/content.ts');
+const CHORUS_LESSON = CONTENT.slice(CONTENT.indexOf('  chorus: {'), CONTENT.indexOf('  flanger: {'));
+/** The spots the chorus drawing registers by name (fxAnim ModFlow). */
+const CHORUS_SPOTS = [...FLOW.matchAll(/useGuideRegion\('(chorus\.[a-z]+)', [a-z]+Ref\)/g)].map((m) => m[1]);
 
 /** The page's controls by walk name (FxLabScreen fxWalkName: short ?? label). */
-const PARAMS = [...CHORUS.matchAll(/label: '([^']+)'(?:, short: '([^']+)')?, paramId: P\.(\w+)/g)].map((m) => ({ name: lower(m[2] ?? m[1]), id: m[3] }));
-const BEZEL = [...CHORUS.matchAll(/\{ k: '([A-Z]+)', paramId: P\.\w+/g)].map((m) => lower(m[1]));
-/** What each control can reach, read from the source and pinned in section 0. */
+const PARAMS = [...CHO.matchAll(/label: '([^']+)'(?:, short: '([^']+)')?, paramId: P\.(\w+)/g)].map((m) => ({ name: lower(m[2] ?? m[1]), id: m[3] }));
+const BEZEL = [...CHO.matchAll(/\{ k: '([A-Z]+)', paramId: P\.\w+/g)].map((m) => lower(m[1]));
+/** What each control can reach, read from the source and pinned here. */
 const REACH: Record<string, { min: number; max: number } | number[]> = {
   rate: { min: 0.1, max: 3 },
-  depth: [0.2, 0.5, 1.0],
+  depth: [0.2, 0.5, 1],
   delay: [15, 20, 35],
-  mix: [0.3, 0.5, 1.0],
+  mix: [0.3, 0.5, 1],
 };
-/** Every option label the page draws (chips and SOURCE), exactly. */
-const CHIP_LABELS = ['SUBTLE', 'CLASSIC', 'DEEP', '15 ms', '20 ms', '35 ms', '30%', '50%', '100% = VIBRATO', 'SINE 440 Hz', 'PINK NOISE'];
-/** The default page state (chorusConfig `initial`, the first source). */
-const START = { playing: false, source: 'sine', tempo: 0, rate: 0.5, depth: 0.5, delay: 20, mix: 0.5 };
+/** The values the page opens with. */
+const START: State = { rate: 0.5, depth: 0.5, delay: 20, mix: 0.5, source: 'sine', playing: false, tempo: 0 };
+/** The RATE fader: log 0.10 … 3.00 Hz, snapped to 0.01 Hz, and 0.48 … 0.52 rest on 0.50 (fxLabConfigs chorusConfig). */
+const rateSnap = (v: number) => {
+  const r = Math.round(v * 100) / 100;
+  return Math.abs(r - 0.5) < 0.025 ? 0.5 : r;
+};
+const rateAt = (pos: number) => rateSnap(0.1 * Math.pow(30, Math.max(0, Math.min(1, pos))));
+const posOf = (v: number) => Math.log(v / 0.1) / Math.log(30);
+/** Every value the RATE slider can land on. */
+const RATE_GRID = [...new Set([...Array(4001).keys()].map((i) => rateAt(i / 4000)))].sort((a, b) => a - b);
+const STEP_IDS = ['chorus.play', 'chorus.vibrato', 'chorus.delay', 'chorus.depth', 'chorus.fast', 'chorus.back'];
+const TOUR_IDS = ['display', 'copy', 'mixline', 'stereo', 'graph', 'range', 'pitch', 'cents', 'readouts', 'rate', 'depth', 'delay', 'mix', 'src', 'play'];
+const DEPTHS = [0.2, 0.5, 1];
+const DELAYS = [15, 20, 35];
+/** The scope's one-crisp-line limit: thousandths of a cycle the copy may move between two frames (fxAnim CHORUS_TRAIL_FROM). */
+const TRAIL_FROM = 200;
+/** fxAnim ModFlow's own test, frame by frame at 60 frames a second: the most |Δτ| ms × Hz over the LFO. */
+const frameSlide = (rate: number, depth: number, hz = 440) => {
+  const step60 = (2 * Math.PI * rate) / 60;
+  let worst = 0;
+  for (let k = 0; k < 720; k++) {
+    const ph = (k / 720) * 2 * Math.PI;
+    worst = Math.max(worst, Math.abs(C.chorusDelayMs(20, depth, ph) - C.chorusDelayMs(20, depth, ph - step60)) * hz);
+  }
+  return worst;
+};
 
 describe('0. the page, read from the source', () => {
-  it('the Chorus controls by name, their readouts, their values, its sources', () => {
+  it('the Chorus controls by name, their chips, opening values, readouts and sources', () => {
     assert.deepEqual(PARAMS.map((p) => p.name), ['rate', 'depth', 'delay', 'mix']);
-    assert.deepEqual(BEZEL, ['rate', 'depth', 'mix'], 'no DELAY readout: DELAY lights OUT and its own key');
-    assert.doesNotMatch(CHORUS, /groups:/, 'no group keys: every control has its own dock key');
-    assert.match(CHORUS, /label: 'VOICE DELAY', short: 'DELAY', paramId: P\.centerMs/, 'the key and its tray read DELAY');
-    assert.match(CHORUS, /fader: \{\s*min: 0\.1, max: 3, log: true/);
-    assert.match(CHORUS, /\{ label: 'SUBTLE', value: 0\.2,[^}]*\},\s*\{ label: 'CLASSIC', value: 0\.5,[^}]*\},\s*\{ label: 'DEEP', value: 1\.0,/);
-    assert.match(CHORUS, /choices: \[15, 20, 35\]\.map\(\(ms\) => \(\{\s*label: `\$\{ms\} ms`, value: ms,/);
-    assert.match(CHORUS, /\{ label: '30%', value: 0\.3 \},\s*\{ label: '50%', value: 0\.5 \},\s*\{ label: '100% = VIBRATO', value: 1\.0 \}/);
-    assert.match(CHORUS, /sources: \[srcSine\(440\), SRC_PINK\]/);
+    assert.deepEqual(BEZEL, ['rate', 'depth', 'mix'], 'no DELAY readout: the COPY DELAY graph shows it');
+    assert.doesNotMatch(CHO, /groups:/, 'every control has its own dock key');
+    // RATE: the teaching slider, 0.10 … 3.00 Hz, opening at 0.50; 0.48 … 0.52 rest on 0.50 (2026-12-04).
+    assert.match(CHO, /initial: 0\.5,\s*fader: \{\s*min: 0\.1, max: 3, log: true,\s*snap: \(v\) => \{\s*const r = Math\.round\(v \* 100\) \/ 100;\s*return Math\.abs\(r - 0\.5\) < 0\.025 \? 0\.5 : r;\s*\},\s*format: \(v\) => `\$\{v\.toFixed\(2\)\} Hz`/);
+    assert.deepEqual([0.48, 0.49, 0.5, 0.51, 0.52].map(rateSnap), [0.5, 0.5, 0.5, 0.5, 0.5]);
+    assert.deepEqual([0.47, 0.53, 0.1, 3].map(rateSnap), [0.47, 0.53, 0.1, 3]);
+    assert.match(CHO, /label: 'DEPTH', paramId: P\.depth, lessonKey: 'depth',[\s\S]*?\{ label: 'SUBTLE', value: 0\.2,[^}]*\},\s*\{ label: 'CLASSIC', value: 0\.5,[^}]*\},\s*\{ label: 'DEEP', value: 1\.0,[^}]*\},\s*\],\s*initial: 0\.5,/);
+    assert.match(CHO, /label: 'VOICE DELAY', short: 'DELAY', paramId: P\.centerMs, lessonKey: 'delay',[\s\S]*?choices: \[15, 20, 35\]\.map\(\(ms\) => \(\{\s*label: `\$\{ms\} ms`, value: ms,[\s\S]*?\}\)\),\s*initial: 20,/);
+    assert.match(CHO, /label: 'MIX', paramId: P\.modMix, lessonKey: 'mix',\s*choices: \[\s*\{ label: '30%', value: 0\.3 \},\s*\{ label: '50%', value: 0\.5 \},\s*\{ label: '100% = VIBRATO', value: 1\.0 \},\s*\],\s*initial: 0\.5,/);
+    assert.match(CHO, /bezel: \[\s*\{ k: 'RATE', paramId: P\.rateHz,[^}]*\},\s*\{ k: 'DEPTH', paramId: P\.depth,[^}]*\},\s*\{ k: 'MIX', paramId: P\.modMix,[^}]*\},\s*\],/);
+    assert.match(CHO, /sources: \[srcSine\(440\), SRC_PINK\]/);
     assert.match(CONFIGS, /const srcSine = \(hz: number\) => \(\{ label: `SINE \$\{hz\} Hz`/);
     assert.match(CONFIGS, /const SRC_PINK = \{ label: 'PINK NOISE'/);
-    // The start values the steps' words assume.
-    assert.match(CHORUS, /label: 'RATE'[\s\S]*?initial: 0\.5,/);
-    assert.match(CHORUS, /label: 'DEPTH'[\s\S]*?initial: 0\.5,/);
-    assert.match(CHORUS, /label: 'VOICE DELAY'[\s\S]*?initial: 20,/);
-    assert.match(CHORUS, /label: 'MIX'[\s\S]*?initial: 0\.5,/);
+    // Feedback fixed at 0: OUT is (1 − MIX)·original + MIX·copy.
+    assert.match(CHO, /fixed: \[\s*\{ paramId: P\.modMode, value: 0 \},\s*\{ paramId: P\.modFeedback, value: 0 \},\s*\]/);
+    // On PINK NOISE the drawing shows its 440 Hz part.
+    assert.match(CONFIGS, /return \{ srcHz: 440, srcIsNoise: true \};/);
+  });
+  it('the display: the lab’s own drawing (ModFlow), on the M glass like the dynamics labs', () => {
+    assert.match(CHO, /anim: \(v, src\) => \(\{\s*kind: 'mod',\s*flavor: 'chorus',\s*rateHz: v\[P\.rateHz\],\s*depth: v\[P\.depth\],\s*centerMs: v\[P\.centerMs\],\s*mix: v\[P\.modMix\],\s*feedback: 0,/);
+    assert.match(SCREEN, /\.\.\.\(config\.labId === 'chorus' \? \{ size: 'M' as const \} : \{\}\),/);
+    assert.match(ANIM, /<ModFlow\s*w=\{w\}\s*active=\{active\}/);
+    assert.doesNotMatch(ANIM, /<ModFlow[^>]*\bh=\{/, 'ModFlow lays itself out from the glass: no h prop');
+    assert.doesNotMatch(CHO, /pollGr/, 'nothing measured on this page');
   });
   it('the walk is registered for the Chorus lab', () => {
-    assert.ok(CHORUS_WALK, 'the walk is defined');
-    assert.equal(fxWalkFor('chorus'), CHORUS_WALK);
+    assert.equal(fxWalkFor('chorus'), walk);
     assert.equal(walk.id, 'chorus.explore');
     assert.equal(walk.title, 'CHORUS LAB');
+    assert.equal(walk.version, 2);
+    assert.equal(walk.intro, CHORUS_SCREEN_GUIDES.explore.intro, 'the ⓘ guide keeps its own words');
   });
 });
 
-/** Every anchor this page registers (Rack Unit spots, keys, lanes, readouts, glass boxes, well spots, tray chips). */
+/** Every anchor this page has. */
 function validAnchors(): Set<string> {
-  const s = new Set<string>(['display', 'readouts', 'dock', 'lane', 'tray', 'play', 'guideMe', 'info']);
-  for (const p of PARAMS) {
-    s.add(`key:${p.name}`);
-    s.add(`chip:${p.name}`);
-  }
-  // Only RATE has a fader: its lane.
+  const s = new Set<string>(['display', 'readouts', 'dock', 'lane', 'tray', 'play']);
+  for (const p of PARAMS) s.add(`key:${p.name}`);
+  // Only RATE has a slider: its lane.
   s.add('lane:rate');
   s.add('key:src');
-  s.add('chip:src');
   for (const b of BEZEL) s.add(`bezel:${b}`);
-  for (const g of Object.keys(walk.glass ?? {})) s.add(`glass:${g}`);
-  const screen = code('src/screens/lab/FxLabScreen.tsx');
-  for (const m of screen.matchAll(/<WalkAnchor id="(well:[A-Za-z]+)"/g)) s.add(m[1]);
+  for (const g of CHORUS_SPOTS) s.add(g);
+  return s;
+}
+/** …plus what a tap target may name: each options key's chips, the source chips, GUIDE ME, the ⓘ. */
+function tapAnchors(): Set<string> {
+  const s = validAnchors();
+  for (const p of PARAMS.filter((x) => x.name !== 'rate')) s.add(`chip:${p.name}`);
+  s.add('chip:src');
+  s.add('guideMe');
+  s.add('info');
   return s;
 }
 
 describe('1. content', () => {
   const valid = validAnchors();
-  it('the Try steps are content.ts’s Chorus steps, word for word, each with a stable unique id', () => {
+  it('the Try steps are content.ts’s Chorus steps, word for word, each with a unique id', () => {
     const src = LAB_LESSONS.chorus.steps ?? [];
-    assert.equal(walk.steps.length, src.length);
+    assert.equal(src.length, 6);
+    assert.equal(walk.steps.length, 6, 'stepsWith: one wiring entry per content step');
     walk.steps.forEach((s: Step, i: number) => {
       assert.equal(s.do, src[i].walkDo ?? src[i].do);
       assert.equal(s.notice, src[i].notice);
       assert.equal(s.why, src[i].why);
-      assert.equal(!!s.needsSound, !!src[i].needsSound);
     });
-    assert.deepEqual(walk.steps.map((s: Step) => s.id), ['chorus.play', 'chorus.vibrato', 'chorus.rate', 'chorus.seasick', 'chorus.notches']);
+    assert.deepEqual(walk.steps.map((s: Step) => s.id), STEP_IDS);
   });
-  it('every anchor names a real key, readout or spot on this page', () => {
+  it('every control the opening cards promise has a step: RATE, DEPTH, DELAY, MIX and the SOURCE', () => {
+    const task = (id: string) => {
+      const keep = new Set((step(id).keep ?? []).map((k) => JSON.stringify(k.rule)));
+      return E.ruleLeaves(step(id).done as Rule).filter((r: Rule) => !keep.has(JSON.stringify(r))).flatMap((r: Rule) => E.ruleParams(r));
+    };
+    assert.ok(task('chorus.play').includes('source'));
+    assert.ok(task('chorus.vibrato').includes('mix'));
+    assert.ok(task('chorus.delay').includes('delay'));
+    assert.ok(task('chorus.depth').includes('depth'));
+    assert.ok(task('chorus.fast').includes('rate'));
+    assert.ok(task('chorus.back').includes('rate') && task('chorus.back').includes('depth'));
+  });
+  it('every anchor, hide and introduce names a real key, readout or spot on this page', () => {
     for (const s of walk.steps) for (const a of [...asList(s.anchor), ...asList(s.noticeAnchor)]) assert.ok(valid.has(a), `${s.id}: ${a}`);
-    for (const c of walk.tour) for (const a of [...asList(c.anchor), ...(c.introduces ?? [])]) assert.ok(valid.has(a), `${c.id}: ${a}`);
+    for (const c of walk.tour) for (const a of [...asList(c.anchor), ...(c.introduces ?? []), ...(c.hide ?? [])]) assert.ok(valid.has(a), `${c.id}: ${a}`);
     for (const a of walk.introduces) assert.ok(valid.has(a), a);
     assert.ok(!valid.has('lane:depth') && !valid.has('bezel:delay'), 'no lane for a choice key, no DELAY readout');
   });
-  it('every DO step has a done rule; every target can really be reached (exact on chips, inside the fader)', () => {
+  it('every DO step has a done rule; every value equals a real chip value exactly, or sits in the slider’s range', () => {
     for (const s of walk.steps) {
       assert.ok(s.done, `${s.id}: a DO with no done rule`);
       for (const r of E.ruleLeaves(s.done as Rule)) {
         if ('state' in r) {
           assert.ok(['playing', 'source'].includes(r.state), `${s.id}: ${r.state}`);
-          if (r.state === 'source') assert.equal(r.eq, 'sine');
+          if (r.state === 'source') assert.equal(String(r.eq), 'sine', `${s.id}: source ${r.eq}`);
           continue;
         }
         assert.ok('param' in r, `${s.id}: unknown rule`);
         const reach = REACH[r.param];
         assert.ok(reach, `${s.id}: ${r.param} is not a control on this page`);
-        const vals = ['eq', 'near', 'min', 'show'].map((k) => (r as Record<string, unknown>)[k]).filter((v): v is number => typeof v === 'number');
-        for (const v of vals) {
-          if (Array.isArray(reach)) assert.ok(reach.includes(v), `${s.id}: ${r.param} ${v} is not a choice`);
-          else assert.ok(v >= reach.min && v <= reach.max, `${s.id}: ${r.param} ${v} outside ${reach.min}–${reach.max}`);
+        if (Array.isArray(reach)) {
+          assert.ok('eq' in r, `${s.id}: ${r.param} is a choice key: exact (eq) only (H4)`);
+          assert.ok(reach.includes(r.eq as number), `${s.id}: ${r.param} ${r.eq} is not a chip value`);
+        } else {
+          for (const v of ['near', 'min', 'max', 'show'].map((k) => (r as Record<string, unknown>)[k]).filter((v): v is number => typeof v === 'number')) {
+            assert.ok(v >= reach.min && v <= reach.max, `${s.id}: ${r.param} ${v} outside ${reach.min}–${reach.max}`);
+          }
         }
-        if ('near' in r) assert.ok(!Array.isArray(reach), `${s.id}: "near" is for a slider; a choice key is exact (rule 18)`);
       }
     }
   });
-  it('step 3 "From 0.87 Hz": RATE ≥ 0.87 with DEPTH on CLASSIC is past the LFO SLOWED cap (chorusScope), so the NOTICE is true at done', async () => {
-    const CS = await import('../src/screens/lab/chorusScope.ts');
-    const leaf = E.ruleLeaves(step('chorus.rate').done as Rule).find((r: Rule) => 'param' in r && r.param === 'rate') as { min: number };
-    assert.equal(leaf.min, 0.87);
-    assert.equal(CS.chorusLfoSlowed(0.87, 0.5, 440), true);
-    assert.equal(CS.chorusLfoSlowed(0.86, 0.5, 440), false, '0.87 is the first 0.01 Hz step that shows it');
-    // On PINK NOISE the drawn part is 440 Hz too, so the mark is the same.
-    assert.match(CONFIGS, /return \{ srcHz: 440, srcIsNoise: true \};/);
+  it('RATE: each target accepts exactly the slider values the words name (0.50 Hz; 3.00 Hz, the slider’s end)', () => {
+    const accepts = (r: Rule) => RATE_GRID.filter((v) => E.leafHolds(r, { rate: v }));
+    const leaves = (id: string) => E.ruleLeaves(step(id).done as Rule).filter((r: Rule) => 'param' in r && r.param === 'rate') as Rule[];
+    assert.deepEqual(STEP_IDS.map((id) => leaves(id).map((l) => accepts(l))), [[[0.5]], [[0.5]], [[0.5]], [[0.5]], [[3]], [[0.5]]]);
+    // The band is near 0.50 Hz with tol 0.004: 0.496 … 0.504.
+    assert.deepEqual(E.nearBand({ near: 0.5, tol: 0.004 }), [0.496, 0.504]);
   });
-  it('step 5 "about 0.50 Hz" is the normal ± 4 %, and RATE’s − / + reach it from either end (the lane formats its argument, laneStep walks the readout)', async () => {
-    const LS = await import('../src/screens/lab/rack/laneStep.ts');
-    assert.match(code('src/screens/lab/FxLabScreen.tsx'), /format: \(pos\) => s\.format\(faderVal\(s, pos\)\),/);
-    const leaf = E.ruleLeaves(step('chorus.notches').done as Rule).find((r: Rule) => 'param' in r && r.param === 'rate') as { near: number; tol?: number; tolPct?: number };
-    assert.equal(leaf.near, 0.5);
-    assert.equal(leaf.tol, undefined, 'no special band');
-    assert.equal(leaf.tolPct, undefined);
-    const [lo, hi] = E.nearBand(leaf);
-    // The RATE fader: log 0.10–3.00 Hz, snapped to 0.01 Hz, its readout "0.50 Hz".
-    const val = (pos: number) => Math.round(0.1 * Math.pow(30, pos) * 100) / 100;
-    const posOf = (v: number) => Math.log(v / 0.1) / Math.log(30);
-    const fmt = (pos: number) => `${val(pos).toFixed(2)} Hz`;
-    for (const [start, dir] of [[3, -1], [0.1, 1], [0.98, -1]] as const) {
-      let p = posOf(start);
-      const stops: number[] = [];
-      for (let i = 0; i < 80; i++) {
-        p = posOf(val(LS.laneStepValue(p, dir, fmt)));
-        stops.push(val(p));
-        if (dir < 0 ? p <= 0 : p >= 1) break;
-      }
-      assert.ok(stops.some((v) => v >= lo - 1e-9 && v <= hi + 1e-9), `from ${start} Hz: no stop in ${lo}–${hi}: ${stops.join(' ')}`);
-    }
-  });
-  it('step 5: OUT draws the same at DELAY 15, 20 and 35 ms (the LFO swing covers more than a whole 440 Hz cycle), so the NOTICE says so instead of inventing a change', async () => {
-    const CS = await import('../src/screens/lab/chorusScope.ts');
-    // The copy's delay swings ± 6 ms × DEPTH; at 440 Hz one cycle is 2.27 ms.
-    assert.equal(CS.CHORUS_SWING_MS, 6);
-    for (const depth of [0.2, 0.5, 1.0]) assert.ok(2 * CS.CHORUS_SWING_MS * depth > 1000 / 440, `DEPTH ${depth}: the swing covers a whole cycle`);
-    assert.match(step('chorus.notches').notice, /^The DELAY key reads 15, 20, then 35 ms, yet OUT looks the same/);
-    assert.deepEqual(asList(step('chorus.notches').noticeAnchor), ['key:delay', 'glass:out']);
-  });
-  it('NEEDS SOUND steps wait on NEXT; the others roll on by themselves', () => {
-    walk.steps.forEach((s: Step) => {
-      const r = F.createWalkRunner(walk, { ...START }, F.walkItems(walk).findIndex((it: { kind: string; step?: { id: string } }) => it.kind === 'step' && it.step?.id === s.id));
-      r.next();
-      assert.equal(r.view().kind === 'listen', !!s.needsSound, s.id);
-    });
-    assert.deepEqual(walk.steps.filter((s: Step) => s.needsSound).map((s: Step) => s.id), ['chorus.rate', 'chorus.seasick']);
+  it('no step waits on NEXT on a phone: every NOTICE is on the display (no needsSound)', () => {
+    assert.deepEqual(walk.steps.filter((s) => s.needsSound).map((s) => s.id), []);
+    assert.deepEqual((LAB_LESSONS.chorus.steps ?? []).filter((s: { needsSound?: boolean }) => s.needsSound).length, 0);
   });
 });
+
+/** Everything the walk can put on a card. */
+const allTexts = (): { id: string; text: string }[] => [
+  { id: 'walkIntro', text: `${walk.walkIntro!.learn} ${walk.walkIntro!.next}` },
+  ...walk.tour.flatMap((c) => [
+    { id: `tour.${c.id}`, text: c.line },
+    ...(c.requires ?? []).map((r) => ({ id: `tour.${c.id}.restore`, text: r.restore })),
+    ...(c.nextRequires ?? []).map((r) => ({ id: `tour.${c.id}.next`, text: r.restore })),
+  ]),
+  ...walk.steps.flatMap((s) => [
+    { id: `${s.id}.do`, text: s.do },
+    { id: `${s.id}.notice`, text: s.notice },
+    { id: `${s.id}.why`, text: s.why },
+    { id: `${s.id}.doneLine`, text: s.doneLine ?? '' },
+    ...(s.keep ?? []).map((k, i) => ({ id: `${s.id}.keep${i}`, text: k.hint })),
+    ...(s.requires ?? []).map((r, i) => ({ id: `${s.id}.restore${i}`, text: r.restore })),
+  ]),
+  { id: 'freePlay', text: walk.freePlay },
+  { id: 'endNext', text: walk.endNext ?? '' },
+];
 
 describe('2. budgets and wording', () => {
-  it('Tour lines ≤ 200 (WALK_BUDGET.tourLine); DO / NOTICE / WHY within budget; doneLine ≤ 60', () => {
-    for (const c of walk.tour) assert.ok(c.line.length <= T.WALK_BUDGET.tourLine, `${c.id} ${c.line.length}`);
+  it('DO / NOTICE / WHY and every Tour line fit the budgets; the end card too', () => {
     for (const s of walk.steps) {
-      assert.ok(s.do.length <= T.WALK_BUDGET.do, `${s.id} DO`);
-      assert.ok(s.notice.length <= T.WALK_BUDGET.notice, `${s.id} NOTICE`);
-      assert.ok(s.why.length <= T.WALK_BUDGET.why, `${s.id} WHY`);
-      assert.ok(s.doneLine && s.doneLine.length <= SG.DONE_LINE_MAX, `${s.id} doneLine`);
-      assert.match(s.doneLine!, /^You /, `${s.id}: the student's own words`);
+      assert.ok(s.do.length <= T.WALK_BUDGET.do, `${s.id} DO ${s.do.length}`);
+      assert.ok(s.notice.length <= T.WALK_BUDGET.notice, `${s.id} NOTICE ${s.notice.length}`);
+      assert.ok(s.why.length <= T.WALK_BUDGET.why, `${s.id} WHY ${s.why.length}`);
     }
+    for (const c of walk.tour) assert.ok(c.line.length <= T.WALK_BUDGET.tourLine, `${c.id} ${c.line.length}`);
     assert.ok(walk.freePlay.length <= T.WALK_BUDGET.tourLine);
+    assert.deepEqual(T.WALK_BUDGET, { do: 200, notice: 200, why: 240, tourLine: 200 });
   });
-  /** Every line the walk itself writes (not the content.ts steps, pinned in the report). */
-  const ownTexts = (): { id: string; text: string }[] => [
-    { id: 'walkIntro', text: `${walk.walkIntro!.learn} ${walk.walkIntro!.next}` },
-    ...walk.tour.flatMap((c) => [{ id: `tour.${c.id}`, text: c.line }, ...(c.requires ?? []).map((r) => ({ id: `tour.${c.id}.restore`, text: r.restore }))]),
-    ...walk.steps.flatMap((s) => [
-      { id: `${s.id}.doneLine`, text: s.doneLine ?? '' },
-      ...(s.keep ?? []).map((k, i) => ({ id: `${s.id}.keep${i}`, text: k.hint })),
-      ...(s.requires ?? []).map((r, i) => ({ id: `${s.id}.restore${i}`, text: r.restore })),
-    ]),
-    { id: 'freePlay', text: walk.freePlay },
-  ];
-  it('house copy: no "N of total", American spelling, "suggest" not "recommend", no "your …" (rule 3)', () => {
-    for (const t of ownTexts()) {
+  it('house copy: no "N of total", no "your" for what is not met, no "recommend", American spelling, no fix-it "if it does not"', () => {
+    const CONDITIONAL = /\bif (it|they|that|this|the \w+) (does|do|is|are|reads?|shows?)( not|n[’']t)\b|\bif not\b|\botherwise\b|\bunless\b/i;
+    for (const t of allTexts()) {
       assert.doesNotMatch(t.text, /\b\d+ of \d+\b/, t.id);
-      assert.doesNotMatch(t.text, /\bcolour|\bgrey\b|\bbehaviour|\bcentre|\bmetre\b/i, t.id);
       assert.doesNotMatch(t.text, /\brecommend/i, t.id);
-      assert.doesNotMatch(t.text, /\byour\b/i, `${t.id}: "${t.text}"`);
+      assert.doesNotMatch(t.text, /\bcolour|\bgrey\b|\bbehaviour|\bcentre\b|\bmetre\b/i, t.id);
+      assert.doesNotMatch(t.text, CONDITIONAL, `${t.id}: ${t.text}`);
+    }
+    for (const t of allTexts().filter((x) => !/\.(do|notice|why)$/.test(x.id))) assert.doesNotMatch(t.text, /\byour\b/i, t.id);
+  });
+  it('every minus sign is the page’s (U+2212), never a hyphen before a number', () => {
+    for (const t of allTexts()) assert.doesNotMatch(t.text, /(^|[\s(])-\d/, `${t.id}: ${t.text}`);
+  });
+  it('rule 58: plain words, never slang for what the chorus does; no arrows; whole sentences', () => {
+    for (const t of allTexts()) {
+      assert.doesNotMatch(t.text, /\bburst\b/i, t.id);
+      assert.doesNotMatch(t.text, /\b(hit|hits|tail|duck|ducks|clamp|clamps|slam|squash|squashes|chop|chops|kill|kills|crush|crushes|smash|brickwall|pump|pumps|seasick|warble|warbles)\b/i, `${t.id}: ${t.text}`);
+      assert.doesNotMatch(t.text, /[▸▶→←↑↓]/, t.id);
+      if (t.text) assert.match(t.text.trim(), /[.!?]$/, `${t.id}: not a whole sentence: ${t.text}`);
     }
   });
-  it('the effect described accurately (rule 26): a copy whose delay time keeps wobbling, which bends its pitch a little', () => {
-    const tour = (id: string) => walk.tour.find((c) => c.id === id)!.line;
-    assert.match(tour('display'), /a blue copy runs a little late\. The bold line is the two mixed\./);
-    assert.match(tour('rate'), /the copy’s delay time wobbles/);
-    assert.match(tour('depth'), /how far the delay time swings/);
-    assert.match(tour('depth'), /its pitch goes up and down more/);
-    assert.match(tour('mix'), /At 100% only the copy is left/);
-    // Never the Delay lab's "comes back" idea, never "echo".
-    for (const t of ownTexts()) assert.doesNotMatch(t.text, /comes back|\becho/i, t.id);
+  it('rule 56: no location words for a part the card lights ("on the right", "at the top of the graph", "below")', () => {
+    const WHERE = /\b(on the (left|right)|at the (top|bottom)|above|below|underneath)\b/i;
+    for (const c of walk.tour) assert.doesNotMatch(c.line.replace(/the play button at the top/g, ''), WHERE, c.id);
+    for (const s of walk.steps) for (const t of [s.do, s.notice]) assert.doesNotMatch(t.replace(/the play button at the top/g, ''), WHERE, s.id);
   });
-  it('glass boxes sit inside the display (0–1); the note box is the bottom-left scope note', () => {
-    for (const [k, b] of Object.entries(walk.glass ?? {}) as [string, { x: number; y: number; w: number; h: number }][]) {
-      assert.ok(b.x >= 0 && b.y >= 0 && b.w > 0 && b.h > 0 && b.x + b.w <= 1.0001 && b.y + b.h <= 1.0001, k);
+  it('the walk’s own lines never point at a LAB NOTES part (it sits under the card)', () => {
+    for (const t of allTexts()) assert.doesNotMatch(t.text, /LAB NOTES|DESIGNED RESPONSE|caption|notch/i, t.id);
+  });
+  it('nothing on the display is slowed any more: no "LFO SLOWED", no slowed LFO, anywhere the chorus speaks or draws', () => {
+    for (const t of allTexts()) assert.doesNotMatch(t.text, /slowed|LFO/i, t.id);
+    const sources: [string, string][] = [
+      ['src/screens/lab/fxAnim.tsx', read('src/screens/lab/fxAnim.tsx')],
+      ['src/screens/lab/chorusScope.ts', read('src/screens/lab/chorusScope.ts')],
+      ['src/screens/lab/walks/chorusWalk.ts', code('src/screens/lab/walks/chorusWalk.ts')],
+      ['src/screens/lab/chorusScreenGuides.ts', code('src/screens/lab/chorusScreenGuides.ts')],
+      ['content.ts chorus block', CHORUS_LESSON],
+    ];
+    for (const [name, text] of sources) {
+      assert.doesNotMatch(text, /chorusLfoVisHz|chorusLfoSlowed|chorusPeakSlideMsPerS|CHORUS_SLIP_CAP|lfoSlowed|lfoVisHz/, name);
+      assert.doesNotMatch(text.replace(/the old "LFO SLOWED" note is gone|said LFO SLOWED, so RATE stopped showing|the old "LFO SLOWED" slowed/g, ''), /LFO SLOWED/, name);
     }
-    assert.deepEqual(Object.keys(walk.glass ?? {}).sort(), ['in', 'note', 'out']);
-    // fxAnim FlowScene: the note at left 8, bottom 3; the stage at 0.42.
-    const anim = code('src/screens/lab/fxAnim.tsx');
-    assert.match(anim, /const STAGE_FRAC = 0\.42;/);
-    assert.match(anim, /\{ fontSize: 10 \* ts, left: 8 \* ts, bottom: 3 \* ts \}/);
-    assert.match(anim, /const note = lfoSlowed \? `\$\{srcHz\} Hz · LFO SLOWED` : srcIsNoise \? `\$\{srcHz\} Hz PART OF THE NOISE` : `SCOPE · \$\{srcHz\} Hz TONE`;/);
+  });
+  it('RATCHET (rule 41): the walk lights the drawing’s own named spots, never glass fractions', () => {
+    assert.equal(walk.glass, undefined, 'no glass boxes: they drift on other screen sizes');
+    assert.deepEqual(CHORUS_SPOTS, ['chorus.wave', 'chorus.in', 'chorus.out', 'chorus.graph', 'chorus.pitch', 'chorus.note']);
+    const all = [...walk.tour.flatMap((c) => [...asList(c.anchor), ...(c.hide ?? [])]), ...walk.steps.flatMap((s) => [...asList(s.anchor), ...asList(s.noticeAnchor)])];
+    for (const a of all) assert.doesNotMatch(a, /^glass:/, a);
+    for (const a of all.filter((x) => /^chorus\./.test(x))) assert.ok(CHORUS_SPOTS.includes(a), `${a} is not registered`);
+    // Each spot is a View the drawing measures (a ref on a real box).
+    for (const r of ['waveRef', 'inRef', 'outRef', 'graphRef', 'pitchRef', 'noteRef']) assert.match(FLOW, new RegExp(`<View ref=\\{${r}\\} collapsable=\\{false\\}`), r);
   });
 });
 
-describe('3. one card per control, in dock order (rule 16)', () => {
+describe('3. tour: one card per thing on screen, in screen order', () => {
   const controlOf = (a: string) => (a === 'play' ? 'play' : a.replace(/^(key|lane|chip):/, ''));
-  const LABEL: Record<string, string> = { rate: 'RATE', depth: 'DEPTH', delay: 'DELAY', mix: 'MIX', src: 'SOURCE' };
-  const word = (a: string) => (a === 'display' ? /display/i : a === 'play' ? /play button/ : new RegExp(LABEL[a.slice(a.indexOf(':') + 1)] ?? a.slice(a.indexOf(':') + 1)));
-  it('every dock key, every readout, the RATE slider, ▶ and the display are introduced, each by a card that names it', () => {
-    const need = ['display', 'play', 'lane:rate', ...BEZEL.map((b) => `bezel:${b}`), 'key:src', ...PARAMS.map((p) => `key:${p.name}`)];
+  const LABEL: Record<string, RegExp> = { rate: /RATE/, depth: /DEPTH/, delay: /DELAY/, mix: /MIX/, src: /SOURCE/, play: /play button/, display: /display/i };
+  const word = (a: string) => LABEL[a === 'display' ? 'display' : controlOf(a.replace(/^bezel:/, ''))] ?? /$^/;
+  it('every dock key, every readout and the display is introduced, each by a card that names it', () => {
+    const need = ['display', 'play', 'lane:rate', 'key:rate', 'key:depth', 'key:delay', 'key:mix', 'key:src', ...BEZEL.map((b) => `bezel:${b}`)];
     assert.deepEqual([...walk.introduces].sort(), [...need].sort());
     for (const a of walk.introduces) {
-      const byTour = walk.tour.some((c) => (c.introduces ?? []).includes(a) && word(a).test(c.line));
-      assert.ok(byTour, `${a}: no card names it`);
+      const ok = walk.tour.some((c) => (c.introduces ?? []).includes(a) && word(a).test(c.line));
+      assert.ok(ok, `${a}: no card names it`);
     }
   });
-  it('the Tour: the display, the readouts, then RATE, DEPTH, DELAY, MIX, SOURCE and ▶, one each', () => {
-    assert.deepEqual(walk.tour.map((c) => c.id), ['display', 'readouts', 'rate', 'depth', 'delay', 'mix', 'src', 'play']);
+  it('screen order: the scope and its lines, the COPY DELAY graph and its numbers, the readouts, then one card per dock control in dock order, then play', () => {
+    assert.deepEqual(walk.tour.map((c) => c.id), TOUR_IDS);
     const cards = walk.tour.filter((c) => (c.introduces ?? []).some((a) => /^(key:|lane:|play$)/.test(a)));
     assert.deepEqual(cards.map((c) => controlOf((c.introduces ?? [])[0])), ['rate', 'depth', 'delay', 'mix', 'src', 'play']);
     for (const c of walk.tour) {
-      assert.ok(!asList(c.anchor).includes('dock'), `${c.id}: one card for the whole dock`);
+      assert.ok(!asList(c.anchor).includes('dock'), c.id);
       const controls = [...new Set((c.introduces ?? []).filter((a) => /^(key:|lane:|chip:|play$)/.test(a)).map(controlOf))];
       assert.ok(controls.length <= 1, `${c.id} introduces ${controls.length} controls`);
     }
   });
   it('RATCHET: RATE’s key and slider are ONE card that pulses the slider; no two cards in a row ask for the same action', () => {
-    const rate = walk.tour.filter((c) => (c.introduces ?? []).some((a) => controlOf(a) === 'rate'));
-    assert.equal(rate.length, 1);
-    assert.deepEqual([...(rate[0].introduces ?? [])].sort(), ['key:rate', 'lane:rate']);
-    assert.deepEqual(rate[0].tapTargets, ['lane:rate']);
-    assert.doesNotMatch(rate[0].line, /Tap RATE/, 'RATE is already on the slider when the page opens');
-    assert.match(code('src/screens/lab/FxLabScreen.tsx'), /initialParam: faderParam \? String\(faderParam\.paramId\) : '',/);
+    const ra = walk.tour.filter((c) => (c.introduces ?? []).some((a) => controlOf(a) === 'rate'));
+    assert.equal(ra.length, 1);
+    assert.deepEqual([...(ra[0].introduces ?? [])].sort(), ['key:rate', 'lane:rate']);
+    assert.deepEqual(ra[0].tapTargets, ['lane:rate']);
+    assert.doesNotMatch(ra[0].line, /Tap RATE/, 'RATE is already on the slider');
+    assert.match(SCREEN, /initialParam: faderParam \? String\(faderParam\.paramId\) : '',/);
     const action = (c: (typeof walk.tour)[number]) => [...new Set((c.tapTargets ?? []).map(controlOf))].sort().join('|');
     for (let i = 1; i < walk.tour.length; i++) {
       const a = action(walk.tour[i - 1]);
       if (a) assert.notEqual(action(walk.tour[i]), a, `${walk.tour[i - 1].id} → ${walk.tour[i].id}`);
     }
-    // The Try steps: no two in a row with the same whole task.
-    for (let i = 1; i < walk.steps.length; i++) assert.notDeepEqual(walk.steps[i].done, walk.steps[i - 1].done);
   });
-});
-
-describe('4. control → readout → display (rules 5–7)', () => {
-  const isControl = (a: string) => /^(key:|lane:|chip:)/.test(a) || a === 'play';
-  const isWatch = (a: string) => /^(glass:|bezel:)/.test(a) || a === 'display' || a === 'readouts';
-  it('every card or step that points at a control lights a readout or the part of the display that changes', () => {
-    for (const c of walk.tour) if (asList(c.anchor).some(isControl)) assert.ok(asList(c.anchor).some(isWatch), `tour ${c.id}`);
-    for (const s of walk.steps) if (asList(s.anchor).some(isControl)) assert.ok(asList(s.anchor).some((x) => /^glass:/.test(x) || x === 'display'), `${s.id}`);
+  it('the connection: each control card lights its readout (where it has one) and the part of the display it changes', () => {
+    const lit = (id: string) => asList(tour(id).anchor) as string[];
+    assert.ok(lit('rate').includes('bezel:rate') && lit('rate').includes('chorus.graph'), 'RATE → RATE and the COPY DELAY graph');
+    assert.ok(lit('depth').includes('bezel:depth') && lit('depth').includes('chorus.graph'), 'DEPTH → DEPTH and the graph');
+    assert.ok(lit('delay').includes('chorus.graph'), 'DELAY → the graph (it has no readout)');
+    assert.ok(lit('mix').includes('bezel:mix') && lit('mix').includes('chorus.out'), 'MIX → MIX and OUT');
+    assert.ok(lit('src').includes('chorus.in') && lit('src').includes('chorus.note'), 'SOURCE → IN and the note');
+    assert.ok(lit('play').includes('chorus.in') && lit('play').includes('chorus.out'), 'PLAY → IN and OUT');
+    for (const s of walk.steps) assert.ok(asList(s.anchor).some((a) => /^chorus\./.test(a)), `${s.id}: no part of the display`);
   });
-  it('each control card lights its own readout where it has one, and OUT; SOURCE lights IN and the note', () => {
-    const anchorOf = (id: string) => asList(walk.tour.find((c) => c.id === id)!.anchor);
-    for (const [id, cell] of [['rate', 'bezel:rate'], ['depth', 'bezel:depth'], ['mix', 'bezel:mix']]) {
-      assert.ok(anchorOf(id).includes(cell as never), `${id} → ${cell}`);
-      assert.ok(anchorOf(id).includes('glass:out' as never), `${id} → OUT`);
-    }
-    assert.ok(anchorOf('delay').includes('glass:out' as never), 'DELAY → OUT (it has no readout)');
-    assert.deepEqual(anchorOf('src').slice(1), ['glass:in', 'glass:note']);
+  it('RATCHET (rule 65): every control or part a line names is lit with it', () => {
+    const NAMED: [RegExp, string[]][] = [
+      [/\bCOPY DELAY\b/, ['chorus.graph']],
+      [/\bblue numbers\b/, ['chorus.graph']],
+      [/\bPITCH BEND PEAK\b/, ['chorus.pitch', 'chorus.graph']],
+      [/\bbold line\b/, ['chorus.out', 'chorus.wave']],
+      [/\bblue (line|copy)\b/, ['chorus.out', 'chorus.wave']],
+      [/\bgray line\b/, ['chorus.wave', 'chorus.in', 'chorus.out']],
+      [/\bon OUT\b|\bOn OUT\b/, ['chorus.out', 'chorus.wave']],
+      [/\bits label\b|\bnote reads\b/, ['chorus.note']],
+    ];
+    const check = (id: string, text: string, lit: string[]) => {
+      for (const [re, any] of NAMED) if (re.test(text)) assert.ok(any.some((a) => lit.includes(a)), `${id}: names ${re} but lights ${lit.join(', ')}`);
+    };
+    for (const c of walk.tour.filter((x) => x.id !== 'readouts')) check(`tour.${c.id}`, c.line, asList(c.anchor) as string[]);
+    for (const s of walk.steps) check(`${s.id}.notice`, s.notice, asList(s.noticeAnchor ?? s.anchor) as string[]);
   });
-  it('every NOTICE points at something on screen: the display, a readout or a key', () => {
+  it('a NOTICE lights only the drawing, and a setting readout where it names one (nothing here is measured)', () => {
     for (const s of walk.steps) {
-      const n = asList(s.noticeAnchor ?? s.anchor);
-      assert.ok(n.some((x) => isWatch(x) || /^key:/.test(x)), `${s.id}: ${n.join(', ')}`);
+      const n = asList(s.noticeAnchor ?? s.anchor) as string[];
+      assert.ok(n.some((a) => /^chorus\./.test(a)), `${s.id}: no part of the drawing`);
+      assert.ok(n.every((a) => /^chorus\.(wave|in|out|graph|pitch|note)$|^bezel:(rate|depth|mix)$/.test(a)), `${s.id}: ${n.join(', ')}`);
     }
-    assert.deepEqual(asList(step('chorus.rate').noticeAnchor), ['glass:out', 'glass:note'], 'the LFO SLOWED note is lit');
   });
-  it('touch lights: every dock control (and ▶) has watch spots; DEPTH → its readout and OUT', () => {
-    for (const n of ['rate', 'depth', 'delay', 'mix', 'src', 'play']) assert.ok(TO.watchSpots(walk, n).length > 0, n);
-    assert.deepEqual(TO.watchSpots(walk, 'key:depth'), ['bezel:depth', 'glass:out']);
+  it('touch lights: play and the source light their own key and what they change; every control lights the display', () => {
     assert.equal(TO.paramControl(walk, 'source'), 'src');
     assert.equal(TO.paramControl(walk, 'playing'), 'play');
+    for (const c of ['lane:rate', 'key:rate', 'key:depth', 'key:delay', 'key:mix', 'key:src', 'play']) {
+      assert.ok(TO.watchSpots(walk, c).some((a: string) => /^chorus\./.test(a)), `${c}: no watch spot on the display`);
+    }
+    assert.deepEqual(TO.watchSpots(walk, 'key:depth'), ['bezel:depth', 'chorus.graph']);
   });
 });
 
-describe('5. tap targets (rule 20)', () => {
-  const valid = validAnchors();
+describe('3b. one thing at a time (rule 40), each new thing explained the first time it is seen (rule 62)', () => {
+  it('the scope cards light only the scope and hide the COPY DELAY graph, until the graph’s own card', () => {
+    assert.equal(tour('display').anchor, 'chorus.wave');
+    assert.equal(tour('copy').anchor, 'chorus.out');
+    assert.equal(tour('mixline').anchor, 'chorus.out');
+    assert.equal(tour('stereo').anchor, 'chorus.out');
+    for (const id of ['display', 'copy', 'mixline', 'stereo']) assert.deepEqual(tour(id).hide, ['chorus.graph'], id);
+    assert.equal(tour('graph').anchor, 'chorus.graph');
+    for (const c of walk.tour.slice(4)) assert.equal(c.hide, undefined, `${c.id}: hides nothing`);
+  });
+  it('rule 55: the reference point before the change: the original before the copy, the copy before the mix, the delay before its range, the bend before its unit', () => {
+    const at = (id: string) => walk.tour.findIndex((c) => c.id === id);
+    for (let i = 1; i < 8; i++) assert.ok(at(TOUR_IDS[i - 1]) < at(TOUR_IDS[i]));
+    assert.match(tour('display').line, /The gray line is the original sound\. It is drawn again, fainter, on OUT, so you can compare it with the two new lines there\./);
+    assert.match(tour('graph').line, /in ms \(milliseconds: thousandths of a second\), over the last 4 seconds\. Higher means later\./);
+  });
+  it('rule 54: the cards say the sound AND the picture', () => {
+    assert.match(tour('mixline').line, /When the copy lines up with the gray line, the MIX gets taller\. When one is up as the other is down, it gets shorter\./);
+    assert.match(tour('pitch').line, /While the delay gets shorter, the copy sounds higher; while it gets longer, lower\./);
+    assert.match(tour('cents').line, /With the original, a small bend sounds like a second player\. A big bend sounds out of tune\./);
+    assert.match(tour('stereo').line, /the two copies swing at different moments\. That difference between the two ears is what sounds wide\./);
+  });
+  it('each new thing is explained the first time it is seen: the COPY, the MIX, cents and the semitone', () => {
+    const firstWith = (re: RegExp) => walk.tour.find((c) => re.test(c.line))!;
+    assert.match(firstWith(/\bCOPY\b/).line, /The blue line is the COPY\./);
+    assert.match(firstWith(/\bMIX\b/).line, /The bold line is the MIX:/);
+    assert.match(firstWith(/\bcents\b/).line, /100 cents is one semitone: the step from one piano key to the next one\./);
+    assert.equal(firstWith(/\bcents\b/).id, 'cents');
+  });
+});
+
+describe('4. tap targets: named, registered, in word order', () => {
+  const ok = tapAnchors();
   const texts = (): { id: string; text: string; taps: string[] }[] => [
     { id: 'intro', text: `${walk.walkIntro!.learn} ${walk.walkIntro!.next}`, taps: walk.introTapTargets ?? [] },
     ...walk.tour.map((c) => ({ id: `tour.${c.id}`, text: c.line, taps: c.tapTargets ?? [] })),
-    ...walk.steps.map((s) => ({ id: s.id, text: s.do, taps: s.tapTargets ?? [] })),
+    ...walk.steps.map((s) => ({ id: s.id, text: [...(s.keep ?? []).map((k) => k.hint), s.do].join(' '), taps: s.tapTargets ?? [] })),
     { id: 'free', text: `${walk.freePlay} ${ST.SCREEN_INTRO_WALK_NOTE}`, taps: walk.freeTapTargets ?? [] },
   ];
-  it('RATCHET: every text that says tap / press / open / pick / switch / slide / drag declares tap targets, each a real anchor', () => {
+  /** The words a target goes by on screen. */
+  const WORDS: Record<string, RegExp> = {
+    rate: /RATE/, depth: /DEPTH/, delay: /DELAY/, mix: /MIX/,
+    src: /SOURCE|SINE 440 Hz|PINK NOISE/, play: /play button|\bPlay\b/, guideMe: /GUIDE ME/, info: /ⓘ/,
+  };
+  it('RATCHET: every text that says tap / pick / open / switch / slide / drag declares tap targets; each is a registered anchor', () => {
     for (const t of texts()) {
-      if (TT.TAP_WORDS.test(t.text)) assert.ok(t.taps.length > 0, `${t.id}: "${t.text}" has no tapTargets`);
-      for (const a of t.taps) assert.ok(valid.has(a), `${t.id}: ${a} is not a registered anchor`);
+      if (TT.TAP_WORDS.test(t.text)) assert.ok(t.taps.length > 0, `${t.id}: no tapTargets`);
+      for (const a of t.taps) assert.ok(ok.has(a), `${t.id}: ${a} is not a registered anchor`);
     }
-    for (const r of [...walk.steps.flatMap((s) => s.requires ?? []), ...walk.tour.flatMap((c) => c.requires ?? [])]) for (const a of r.tap ?? []) assert.ok(valid.has(a), a);
+    assert.equal(walk.introTapTargets, undefined, 'the calm opening card names no control');
+    assert.deepEqual(walk.freeTapTargets, ['guideMe', 'info']);
   });
-  it('each tap target names a control the words mention, in the order the words name them', () => {
-    const LABEL: Record<string, string> = { rate: 'RATE', depth: 'DEPTH', delay: 'DELAY', mix: 'MIX', src: 'SOURCE', play: 'play button', guideMe: 'GUIDE ME', info: 'ⓘ' };
+  it('RATCHET: every tap target is a control the words name, in the order they name them', () => {
     for (const t of texts()) {
       let at = -1;
       for (const a of t.taps) {
-        const name = TT.tapName(a);
-        const pos = t.text.indexOf(LABEL[name] ?? '\u0000');
-        const slider = a.startsWith('lane:') && /\bthe slider\b/.test(t.text);
-        assert.ok(pos >= 0 || slider, `${t.id}: ${a} is not named`);
-        if (!a.startsWith('chip:')) {
-          assert.ok(pos >= at || slider, `${t.id}: ${a} out of word order`);
-          at = Math.max(at, pos);
-        }
+        const re = WORDS[TT.tapName(a)];
+        assert.ok(re, `${t.id}: ${a} has no word`);
+        const m = re.exec(t.text.slice(Math.max(0, at)));
+        assert.ok(m, `${t.id}: ${a} is not named (after position ${at})`);
+        at = Math.max(0, at) + m.index;
       }
     }
   });
-  it('the lists, as pinned', () => {
-    assert.equal(walk.introTapTargets, undefined, 'the calm opening card names no control');
-    assert.deepEqual(walk.freeTapTargets, ['guideMe', 'info']);
-    for (const c of walk.tour.filter((x) => x.id !== 'display' && x.id !== 'readouts')) assert.deepEqual(c.tapTargets, (c.introduces ?? []).slice(0, 1), c.id);
-    assert.deepEqual(step('chorus.play').tapTargets, ['key:src', 'chip:src', 'play']);
-    assert.deepEqual(step('chorus.vibrato').tapTargets, ['key:mix', 'chip:mix']);
-    assert.deepEqual(step('chorus.rate').tapTargets, ['key:depth', 'chip:depth', 'lane:rate']);
-    assert.deepEqual(step('chorus.seasick').tapTargets, ['key:depth', 'chip:depth', 'lane:rate']);
-    assert.deepEqual(step('chorus.notches').tapTargets, ['lane:rate', 'key:delay', 'chip:delay']);
+  it('RATE holds the slider lane from the start (the page’s only slider): a step pulses the slider itself, never RATE’s key first', () => {
+    // RATE's key has no row of settings, so a pulse on it would stay until the value is right, and the
+    // slider the words name ("drag the RATE slider") would never pulse. The Limiter and Gate do the same
+    // with their slider (lane:ceiling, lane:thresh).
+    for (const s of walk.steps) assert.ok(!(s.tapTargets ?? []).includes('key:rate'), `${s.id}: key:rate pulses instead of the RATE slider`);
+    for (const r of [...walk.steps.flatMap((s) => s.requires ?? []), ...walk.tour.flatMap((c) => c.requires ?? [])]) assert.ok(!(r.tap ?? []).includes('key:rate'), `restore "${r.restore}": key:rate`);
+    for (const s of walk.steps) assert.equal(TT.laneHintFor(walk, { kind: 'do', at: 0, step: s, n: 1 } as Parameters<typeof TT.laneHintFor>[1], 'rate', { ...START, rate: 1 }), null, s.id);
   });
-  const now = (id: string, st: Record<string, unknown>, tray: string | null = null, blocked?: Record<string, string>) => {
+  it('the tour cards pulse their own key; the steps pulse key → chip → next key, the kept values first', () => {
+    for (const c of walk.tour.filter((x) => ['rate', 'depth', 'delay', 'mix', 'src', 'play'].includes(x.id))) assert.deepEqual(c.tapTargets, (c.introduces ?? []).slice(0, 1), c.id);
+    for (const c of walk.tour.filter((x) => !['rate', 'depth', 'delay', 'mix', 'src', 'play'].includes(x.id))) assert.equal(c.tapTargets, undefined, c.id);
+    assert.deepEqual(step('chorus.play').tapTargets, ['lane:rate', 'key:depth', 'chip:depth', 'key:delay', 'chip:delay', 'key:mix', 'chip:mix', 'key:src', 'chip:src', 'play']);
+    assert.deepEqual(step('chorus.vibrato').tapTargets, ['lane:rate', 'key:mix', 'chip:mix']);
+    assert.deepEqual(step('chorus.delay').tapTargets, ['lane:rate', 'key:depth', 'chip:depth', 'key:delay', 'chip:delay']);
+    assert.deepEqual(step('chorus.depth').tapTargets, ['lane:rate', 'key:depth', 'chip:depth']);
+    assert.deepEqual(step('chorus.fast').tapTargets, ['key:depth', 'chip:depth', 'lane:rate']);
+    assert.deepEqual(step('chorus.back').tapTargets, ['lane:rate', 'key:depth', 'chip:depth']);
+  });
+  const now = (id: string, st: State, tray: string | null = null, blocked?: Record<string, string>) => {
     const s = step(id);
     return TT.pulseTargets(s.tapTargets!, { walk, rule: s.done, keep: (s.keep ?? []).map((k) => k.rule), state: { ...START, ...st }, used: new Set<string>(), tray, blocked }, () => true);
   };
-  it('a DO step pulses one target at a time, in order; one already set is skipped', () => {
+  it('the pulse walks the DO one target at a time; a blocked play button (the web) never pulses', () => {
+    // Step 1 from the start settings: SINE 440 Hz is already picked, so play alone pulses.
+    assert.deepEqual(now('chorus.play', {}), ['play']);
     assert.deepEqual(now('chorus.play', { source: 'pink' }), ['key:src']);
-    assert.deepEqual(now('chorus.play', { source: 'pink' }, 'src'), ['chip:src'], 'its tray open: the pick inside it');
-    assert.deepEqual(now('chorus.play', { source: 'sine' }), ['play']);
-    assert.deepEqual(now('chorus.play', { source: 'sine' }, null, { playing: 'grayed' }), [], '▶ grayed on the web: nothing pulses, the card says why');
-    // Step 3: DEPTH only while it is not on CLASSIC; then the RATE slider.
-    assert.deepEqual(now('chorus.rate', { depth: 1 }), ['key:depth']);
-    assert.deepEqual(now('chorus.rate', { depth: 0.5 }), ['lane:rate']);
-    // Step 4: DEPTH → DEEP, then RATE to the top.
-    assert.deepEqual(now('chorus.seasick', { depth: 0.5, rate: 1 }), ['key:depth']);
-    assert.deepEqual(now('chorus.seasick', { depth: 1, rate: 1 }), ['lane:rate']);
-    // Step 5: RATE back to 0.50 Hz first, then DELAY.
-    assert.deepEqual(now('chorus.notches', { rate: 3 }), ['lane:rate']);
-    assert.deepEqual(now('chorus.notches', { rate: 0.5 }), ['key:delay']);
-    assert.deepEqual(now('chorus.notches', { rate: 0.5 }, 'delay'), ['chip:delay']);
+    assert.deepEqual(now('chorus.play', { source: 'pink' }, 'src'), ['chip:src']);
+    assert.deepEqual(now('chorus.play', { rate: 1 }), ['lane:rate'], 'a moved RATE pulses its slider first');
+    assert.deepEqual(now('chorus.play', { depth: 1 }), ['key:depth']);
+    assert.deepEqual(now('chorus.play', { depth: 1 }, 'depth'), ['chip:depth']);
+    assert.deepEqual(now('chorus.play', { delay: 35 }), ['key:delay']);
+    assert.deepEqual(now('chorus.play', { mix: 1 }), ['key:mix']);
+    // Step 2 after step 1: MIX; with RATE moved, the slider first (its keep).
+    assert.deepEqual(now('chorus.vibrato', {}), ['key:mix']);
+    assert.deepEqual(now('chorus.vibrato', {}, 'mix'), ['chip:mix']);
+    assert.deepEqual(now('chorus.vibrato', { rate: 1 }), ['lane:rate']);
+    // Step 3 after step 2: DELAY and its row; DEPTH first while it is off CLASSIC.
+    assert.deepEqual(now('chorus.delay', {}), ['key:delay']);
+    assert.deepEqual(now('chorus.delay', {}, 'delay'), ['chip:delay']);
+    assert.deepEqual(now('chorus.delay', { depth: 1 }), ['key:depth']);
+    // Step 4 after step 3 (DELAY 15): DEPTH.
+    assert.deepEqual(now('chorus.depth', { delay: 15 }), ['key:depth']);
+    // Step 5 after step 4 (DEEP): the RATE slider; with DEPTH moved, DEPTH first (its keep).
+    assert.deepEqual(now('chorus.fast', { delay: 15, depth: 1 }), ['lane:rate']);
+    assert.deepEqual(now('chorus.fast', { delay: 15, depth: 0.5 }), ['key:depth']);
+    // Step 6 after step 5 (DEEP, 3.00 Hz): the slider, then DEPTH.
+    assert.deepEqual(now('chorus.back', { delay: 15, depth: 1, rate: 3 }), ['lane:rate']);
+    assert.deepEqual(now('chorus.back', { delay: 15, depth: 1, rate: 0.5 }), ['key:depth']);
+    assert.deepEqual(now('chorus.play', { rate: 1 }, null, { playing: 'web' }), ['lane:rate']);
+    assert.deepEqual(now('chorus.play', {}, null, { playing: 'web' }), []);
   });
 });
 
-describe('6. the card never covers a control, a tap target or the lane (rule 10)', () => {
-  type R4 = [number, number, number, number];
-  type Rect = { x: number; y: number; w: number; h: number };
-  const R = ([x, y, w, h]: R4): Rect => ({ x, y, w, h });
-  /**
-   * The Chorus EXPLORE page as measured in the preview (2026-11-29, tab
-   * #labpreview/ChorusLab at 375x667, getBoundingClientRect of each labeled
-   * element): the rack is the Delay rack (same glass, bezel, lane and dock);
-   * the well starts lower (the model note and the "Sound off?" line), so
-   * GUIDE ME is at y 499. At 812 the well is 145 pt taller.
-   */
-  const at = (dy: number): Record<string, R4> => ({
-    tabs: [0, 59, 375, 41],
-    display: [11, 111, 353, 158],
-    readouts: [11, 270, 353, 43],
-    well: [0, 425, 375, 117 + dy],
-    stageToggle: [10, 383, 355, 34],
-    play: [323, 12, 38, 38],
-    info: [274, 17, 31, 27],
-    guideMe: [12, 499, 351, 59],
-    lane: [8, 550 + dy, 359, 48],
-    dock: [0, 542 + dy, 375, 125],
-    'key:rate': [8, 605 + dy, 67, 53],
-    'key:depth': [81, 605 + dy, 67, 53],
-    'key:delay': [154, 605 + dy, 67, 53],
-    'key:mix': [227, 605 + dy, 67, 53],
-    'key:src': [300, 605 + dy, 67, 53],
-    'bezel:rate': [11, 270, 106, 43],
-    'bezel:depth': [117, 270, 107, 43],
-    'bezel:mix': [223, 270, 107, 43],
-    'well:designedResponse': [25, 856, 325, 340],
-    'well:responseCaption': [25, 1094, 325, 102],
-  });
-  const SIZES: { name: string; W: number; H: number; geo: Record<string, R4>; tray?: { key: string; tray: R4; chips: Record<string, R4> } }[] = [
-    { name: '375x667', W: 375, H: 667, geo: at(0) },
-    { name: '375x812', W: 375, H: 812, geo: at(145) },
-    // The MIX tray open (measured: the tray at y 440, its row of chips at y 481).
-    { name: '375x667, MIX tray open', W: 375, H: 667, geo: at(0), tray: { key: 'mix', tray: [8, 440, 359, 96], chips: { 'chip:mix': [19, 481, 337, 44] } } },
-    // The DELAY tray open (measured: two rows, its blurb under the chips; the tray at y 368).
-    { name: '375x667, DELAY tray open', W: 375, H: 667, geo: at(0), tray: { key: 'delay', tray: [8, 368, 359, 168], chips: { 'chip:delay': [19, 409, 337, 44] } } },
-  ];
-  const steps = walk.steps;
-  const LINE = LY.CHARS_PER_LINE;
-  const ln = (t: string) => Math.max(1, Math.ceil(t.length / LINE));
-  const fixedOf = (v: Parameters<typeof SP.viewAnchors>[0]): number => {
-    let h = 16 + 30;
-    if (v.kind === 'intro') return h + 6 + 36 + 60;
-    if (v.kind === 'tour') return h + 6 + ln(v.card.line) * 19 + 6 + 36;
-    if (v.kind === 'do') {
-      if (v.notice) h += 6 + ln(v.notice.step.doneLine ?? '') * 19 + 6 + 15 + ln(LY.firstSentence(v.notice.step.notice)[0]) * 18 + 6 + 25;
-      h += 6 + ln(v.step.do) * 19;
-    }
-    return h;
-  };
-  const views: { id: string; view: Parameters<typeof SP.viewAnchors>[0]; cardH: number }[] = [
-    { id: 'intro', view: { kind: 'intro', at: 0 }, cardH: 330 },
-    ...walk.tour.map((card, i) => ({ id: `tour.${card.id}`, view: { kind: 'tour' as const, at: i + 1, card, first: i === 0 }, cardH: 150 })),
-    ...steps.map((s, i) => ({ id: s.id, view: { kind: 'do' as const, at: 20 + i, step: s, n: i + 1 }, cardH: 130 })),
-    // A NOTICE rolls in above the next DO only after a step that is not NEEDS SOUND
-    // (a listening step's NOTICE waits on NEXT and is gone when the next DO shows: flow.ts).
-    ...steps.slice(1).flatMap((s, i) => (steps[i].needsSound ? [] : [{ id: `${s.id} (NOTICE of ${steps[i].id} rolled in)`, view: { kind: 'do' as const, at: 40 + i, step: s, n: i + 2, notice: { step: steps[i], n: i + 1, done: true } }, cardH: 260 }])),
-  ];
-  function place(size: (typeof SIZES)[number], v: (typeof views)[number]) {
-    const geo: Record<string, Rect | undefined> = Object.fromEntries(Object.entries(size.geo).map(([k, r]) => [k, R(r)]));
-    if (size.tray) {
-      geo.tray = R(size.tray.tray);
-      for (const [k, r] of Object.entries(size.tray.chips)) geo[k] = R(r);
-    }
-    const trayOpen = size.tray?.key ?? null;
-    const lane = 'rate';
-    const rectOf = (r: { region: string; box?: Rect }): Rect | null => {
-      const m = geo[r.region];
-      if (!m) return null;
-      const g = r.box ? LY.glassRect(m, r.box) : m;
-      if (r.region.startsWith('well:') || r.region === 'guideMe') return LY.clipRect({ x: g.x, y: Math.max(g.y, geo.well!.y), w: g.w, h: Math.min(g.y + g.h, geo.well!.y + geo.well!.h) - Math.max(g.y, geo.well!.y) }, size.W, size.H);
-      return g;
-    };
-    const resolved = SP.viewAnchors(v.view).map((a) => SP.resolveAnchor(a, lane, walk.glass)).filter((r): r is NonNullable<typeof r> => r != null);
-    if (trayOpen && resolved.some((r) => r.keyName === trayOpen)) resolved.push({ key: 'tray', region: 'tray', hard: true });
-    const lit = resolved.flatMap((r) => {
-      const m = rectOf(r);
-      return m ? [{ rect: LY.padRect(m), hard: r.hard, key: r.key }] : [];
-    });
-    const tapList = TT.viewTapTargets(walk, v.view);
-    const taps = tapList.flatMap((a) => {
-      const r = SP.resolveAnchor(a, lane, walk.glass);
-      const m = r ? rectOf(r) : null;
-      return m ? [{ key: a, rect: LY.padRect(m, LY.TAP_PAD) }] : [];
-    });
-    const names = new Set<string>([...resolved.filter((r) => r.keyName).map((r) => r.keyName!), ...tapList.map((a) => TO.controlName(a)).filter((n): n is string => n != null)]);
-    const own = new Set(resolved.map((r) => r.key));
-    const watch = [...new Set([...names].flatMap((n) => TO.watchSpots(walk, n)))]
-      .filter((a) => !own.has(a))
-      .flatMap((a) => {
-        const r = SP.resolveAnchor(a, lane, walk.glass);
-        const m = r ? rectOf(r) : null;
-        return m ? [LY.padRect(m, LY.TAP_PAD)] : [];
-      });
-    const blocks = [geo.dock!, geo.lane!].map((r) => LY.padRect(r));
-    const readOnly = v.view.kind === 'intro' || !lit.length;
-    const rolling = v.view.kind === 'do' && v.view.notice != null;
-    const noticeKeys = new Set<string>(rolling && v.view.kind === 'do' && v.view.notice ? asList(v.view.notice.step.noticeAnchor ?? v.view.notice.step.anchor) : []);
-    const avoid = trayOpen && !lit.some((l) => l.key === 'tray') ? LY.padRect(geo.tray!) : null;
-    const k = LY.cardKeepOut({ lit: readOnly ? [] : lit, taps: taps.map((t) => t.rect), blocks, watch: readOnly ? [] : watch, avoid, rolling, noticeKeys });
-    const minH = fixedOf(v.view);
-    const cardH = Math.max(v.cardH, minH);
-    const base = { W: size.W, H: size.H, topLimit: geo.tabs!.y + geo.tabs!.h, bottomLimit: size.H, hard: k.hard, may: k.may, primary: readOnly ? null : (lit[0]?.rect ?? null), cardH, minH };
-    const slot = LY.placeCard({ ...base, soft: k.soft, readouts: k.readouts });
-    const roomClear = LY.placeCard({ ...base, hard: [...k.hard, ...k.soft, ...k.readouts], soft: [], readouts: [], may: [] }).maxHeight;
-    const roomOverReadouts = LY.placeCard({ ...base, hard: [...k.hard, ...k.soft], soft: [], readouts: [], may: [] }).maxHeight;
-    const h = Math.min(cardH, slot.maxHeight);
-    const card: Rect = { x: 0, y: slot.top != null ? slot.top : size.H - (slot.bottom ?? 0) - h, w: size.W, h };
-    return { card, slot, lit, taps, blocks, minH, readoutsNeeded: roomClear < minH, displayNeeded: roomOverReadouts < minH };
-  }
-  /** Known exceptions by size (none since the 2026-11-29 step 5 rewording; the
-   *  DELAY tray is two rows tall, its chips then the picked chip's blurb). */
-  const KNOWN: Record<string, string[]> = {};
-  for (const size of SIZES) {
-    it(`RATCHET ${size.name}: every card and step clears the lane + dock, every tap target and every focus spot`, () => {
-      const bad: string[] = [];
-      for (const v of views) {
-        const { card, slot, lit, taps, blocks, readoutsNeeded, displayNeeded } = place(size, v);
-        if (slot.maxHeight < 100) bad.push(`${v.id}: only ${slot.maxHeight} pt of room`);
-        for (const b of blocks) if (LY.overlaps(card, b)) bad.push(`${v.id}: over the lane / dock`);
-        for (const t of taps) if (LY.overlaps(card, t.rect)) bad.push(`${v.id}: over tap target ${t.key}`);
-        for (const l of lit) {
-          if (l.key.startsWith('well:') || !LY.overlaps(card, l.rect)) continue;
-          if ((l.key === 'readouts' || l.key.startsWith('bezel:')) && readoutsNeeded) continue;
-          if (size.tray && displayNeeded && !l.hard) continue;
-          bad.push(`${v.id}: over focus spot ${l.key}`);
-        }
-      }
-      assert.deepEqual(bad, KNOWN[size.name] ?? []);
-    });
-  }
-  it('RATCHET (nothing truncated): at 375x667 every card and step gets room for its whole instruction and its NOTICE’s first sentence', () => {
-    const bad: string[] = [];
-    for (const v of views) {
-      const { slot, minH } = place(SIZES[0], v);
-      if (slot.maxHeight < minH) bad.push(`${v.id}: ${slot.maxHeight} pt for ${minH} pt of words`);
-    }
-    assert.deepEqual(bad, []);
-  });
-});
-
-describe('7. the words are true for the screen (rules 15, 29, 31)', () => {
-  const need = (id: string) => (step(id).requires ?? []).map((r) => JSON.stringify(r.rule)).sort();
-  const MIX = JSON.stringify({ param: 'mix', lt: 1 });
-  it('each NOTICE declares what it needs, checked word by word', () => {
-    assert.deepEqual(need('chorus.play'), [MIX], 'the bold line swells and thins only with the dry sound in');
-    assert.deepEqual(need('chorus.vibrato'), [], 'MIX is the task itself');
-    assert.deepEqual(need('chorus.rate'), [JSON.stringify({ param: 'depth', eq: 0.5 })], '"From 0.87 Hz" holds at CLASSIC');
-    assert.deepEqual(need('chorus.seasick'), [JSON.stringify({ state: 'source', eq: 'sine' })], 'a pitch wobble is clearest on the tone');
-    assert.deepEqual(need('chorus.notches'), [MIX], 'the caption names notches only below 100%');
+describe('5. the text is always true for what is on screen', () => {
+  it('every step and card declares what its words need (an empty list = checked, needs nothing)', () => {
     for (const s of walk.steps) assert.ok(Array.isArray(s.requires), s.id);
-    // The display card says the bold line swells: it needs the dry sound in too.
-    assert.deepEqual((walk.tour.find((c) => c.id === 'display')!.requires ?? []).map((r) => JSON.stringify(r.rule)), [MIX]);
-    assert.match(CHORUS, /heroCaption: \(v\) =>\s*v\[P\.modMix\] >= 1\s*\? '100% wet removes the dry voice/);
+    for (const c of walk.tour) assert.ok(Array.isArray(c.requires), c.id);
+  });
+  const has = (s: Step, rule: object) => (s.requires ?? []).some((r) => JSON.stringify(r.rule) === JSON.stringify(rule));
+  const kept = (s: Step) => (s.keep ?? []).map((k) => JSON.stringify(k.rule));
+  const K = {
+    rate050: JSON.stringify({ param: 'rate', near: 0.5, tol: 0.004 }),
+    classic: JSON.stringify({ param: 'depth', eq: 0.5 }),
+    deep: JSON.stringify({ param: 'depth', eq: 1 }),
+    delay20: JSON.stringify({ param: 'delay', eq: 20 }),
+    mix50: JSON.stringify({ param: 'mix', eq: 0.5 }),
+  };
+  it('RATCHET (owner 2026-12-04): only step 1, whose DO says to press play, needs it; no step asks for it with a "First, …" line', () => {
+    const hasPlaying = (s: Step) => E.ruleLeaves(F.stepRule(s) as Rule).some((r: Rule) => 'state' in r && r.state === 'playing');
+    for (const s of walk.steps) assert.equal(hasPlaying(s), s.id === 'chorus.play', `${s.id}: play only where the DO asks for it`);
+    for (const s of walk.steps) assert.ok(!(s.requires ?? []).some((r) => E.ruleParams(r.rule).includes('playing')), `${s.id}: no play requirement`);
+    for (const s of walk.steps) assert.ok(!(s.keep ?? []).some((k) => /play button/.test(k.hint)), `${s.id}: no "First, tap the play button" line`);
+  });
+  it('step 1 picks the SINE itself; step 3’s WHY ("a steady tone like this one") needs it; no other step depends on the source', () => {
+    assert.ok(E.ruleLeaves(step('chorus.play').done as Rule).some((r: Rule) => 'state' in r && r.state === 'source' && r.eq === 'sine'));
+    assert.ok(has(step('chorus.delay'), { state: 'source', eq: 'sine' }));
+    for (const id of ['chorus.vibrato', 'chorus.depth', 'chorus.fast', 'chorus.back']) {
+      assert.ok(!E.ruleLeaves(F.stepRule(step(id)) as Rule).some((r: Rule) => 'state' in r && r.state === 'source'), id);
+    }
+    assert.match(step('chorus.delay').why, /On a steady tone like this one/);
+  });
+  it('each NOTICE’s numbers hold only at the other controls’ values: kept (asked for only while off) and part of the done rule', () => {
+    // Step 1: 17.0 to 23.0 ms holds at DELAY 20 and CLASSIC; the copy is followed by eye at 0.50 Hz; the bold line moves at MIX 50%.
+    assert.deepEqual(kept(step('chorus.play')), [K.rate050, K.classic, K.delay20, K.mix50]);
+    // Step 2: the bold line's height can be followed while the copy is one crisp line.
+    assert.deepEqual(kept(step('chorus.vibrato')), [K.rate050]);
+    // Step 3: 32.0–38.0 and 12.0–18.0 hold on CLASSIC, 16 cents at 0.50 Hz.
+    assert.deepEqual(kept(step('chorus.delay')), [K.rate050, K.classic]);
+    // Step 4: 7 and 33 cents hold at 0.50 Hz.
+    assert.deepEqual(kept(step('chorus.depth')), [K.rate050]);
+    // Step 5: 208 cents holds on DEEP.
+    assert.deepEqual(kept(step('chorus.fast')), [K.deep]);
+    // Step 6 asks for both its values in its DO.
+    assert.equal(step('chorus.back').keep, undefined);
+    for (const s of walk.steps) {
+      const done = JSON.stringify(s.done);
+      for (const k of kept(s)) assert.ok(done.includes(k), `${s.id}: ${k} is kept but not judged`);
+    }
+    // Step 6's NOTICE ("the bold line gets taller and shorter") needs the original in the mix.
+    assert.deepEqual(step('chorus.back').requires!.map((r) => r.rule), [CHORUS_NEEDS.mixUnder100.rule]);
+  });
+  it('RATCHET: no step asks for a pick that is already set when the step before it ends (from the opening values; step 1’s source is its own pick)', () => {
+    let s: State = { ...START, playing: true };
+    for (const id of STEP_IDS.slice(1)) {
+      const st = step(id);
+      const keep = new Set(kept(st));
+      const task = E.ruleLeaves(st.done as Rule).filter((r: Rule) => 'param' in r && !keep.has(JSON.stringify(r))) as (Rule & { param: string })[];
+      const seen = new Set<string>();
+      for (const leaf of task) {
+        if (seen.has(leaf.param)) continue;
+        seen.add(leaf.param);
+        assert.ok(!E.leafHolds(leaf, s), `${id}: asks for ${leaf.param} ${JSON.stringify(leaf)}, already set`);
+      }
+      for (const leaf of task) {
+        const l = leaf as unknown as Record<string, number>;
+        s = { ...s, [leaf.param]: l.eq ?? l.near ?? l.show };
+      }
+    }
+    assert.deepEqual(s, { ...START, playing: true, rate: 0.5, depth: 0.5, delay: 15, mix: 0.5 });
+  });
+  it('RATCHET: a step’s `requires` never names a value the NEXT step’s card asks to change, unless the engine drops it in the hand-off', () => {
+    for (let i = 0; i + 1 < walk.steps.length; i++) {
+      const s = walk.steps[i];
+      const nx = walk.steps[i + 1];
+      for (const r of s.requires ?? []) {
+        const breaks = RQ.nextTaskBreaks(r, nx);
+        const view = { kind: 'do', at: 0, step: nx, n: i + 2, notice: { step: s, n: i + 1, done: true } } as View;
+        if (breaks) assert.ok(!RQ.noticeRequires(view).includes(r), `${s.id}: ${r.restore}`);
+      }
+    }
+  });
+  it('the Tour: the COPY and MIX cards need a slow RATE (one crisp copy); the MIX card needs MIX under 100%; every other card needs nothing', () => {
+    const v = (id: string) => ({ kind: 'tour', at: 2, card: tour(id), first: false }) as View;
+    const slow = 'To follow the copy by eye, drag the RATE slider to 0.50 Hz (hertz).';
+    for (const id of ['copy', 'mixline']) {
+      for (const rate of [0.1, 0.5, 0.7]) assert.equal(RQ.viewRestore(v(id), { ...START, rate }), null, `${id} at ${rate} Hz`);
+      for (const rate of [0.71, 1, 3]) {
+        const r = RQ.viewRestore(v(id), { ...START, rate });
+        assert.ok(r, `${id} at ${rate} Hz`);
+        assert.deepEqual(r.lines, [slow], id);
+      }
+      // PINK NOISE draws its 440 Hz part the same way: the cards hold there too.
+      assert.equal(RQ.viewRestore(v(id), { ...START, source: 'pink' }), null, id);
+    }
+    assert.equal(RQ.viewRestore(v('copy'), { ...START, mix: 1 }), null, 'the copy slides at any MIX');
+    assert.deepEqual(RQ.viewRestore(v('mixline'), { ...START, mix: 1 })!.lines, [CHORUS_NEEDS.mixUnder100.restore]);
+    assert.deepEqual(RQ.viewRestore(v('mixline'), { ...START, mix: 1 })!.tap, ['key:mix', 'chip:mix']);
+    for (const c of walk.tour.filter((x) => !['copy', 'mixline'].includes(x.id))) assert.deepEqual(c.requires, [], c.id);
+    for (const c of walk.tour) assert.equal(c.nextRequires, undefined, c.id);
+  });
+  it('the "First, …" lines: each kept value, in dock order; with all met, the DO alone; later steps say "Next, …" (owner 2026-12-04)', () => {
+    assert.deepEqual(RQ.stepDoNow(step('chorus.play'), START).lead, []);
+    // Step 1's DO picks the source itself, so the source never leads it; a moved value does.
+    const one = RQ.stepDoNow(step('chorus.play'), { ...START, source: 'pink', rate: 1, depth: 1, delay: 35, mix: 1 });
+    assert.deepEqual(one.lead, ['First, drag the RATE slider to 0.50 Hz.', 'Then tap DEPTH and pick CLASSIC.', 'Then tap DELAY and pick 20 ms.', 'Then tap MIX and pick 50%.']);
+    assert.equal(one.text, step('chorus.play').do);
+    const two = RQ.stepDoNow(step('chorus.vibrato'), { ...START, rate: 1 });
+    assert.deepEqual(two.lead, ['First, drag the RATE slider to 0.50 Hz.']);
+    assert.deepEqual(RQ.leadForStep(two.lead, 2), ['Next, drag the RATE slider to 0.50 Hz.']);
+    const five = RQ.stepDoNow(step('chorus.fast'), { ...START, depth: 0.5 });
+    assert.deepEqual(RQ.leadForStep(five.lead, 5), ['Next, tap DEPTH and pick DEEP.']);
+    assert.equal(RQ.leadForStep(one.lead, 1)[0].slice(0, 7), 'First, ');
+    for (const s of walk.steps) for (const k of s.keep ?? []) assert.match(k.hint, /^First, /, `${s.id}: authored as "First, …" (the engine says "Next, …" after step 1)`);
+    // Step 3 on the wrong source: the SINE leads, its own controls pulse first.
+    const three = RQ.stepDoNow(step('chorus.delay'), { ...START, source: 'pink' });
+    assert.equal(three.lead.length, 1);
+    assert.deepEqual(three.tap, ['key:src', 'chip:src']);
+  });
+  it('a step’s precondition leads its DO as ONE instruction: "First, …" is one sentence that says what to tap (as the Limiter’s "First, to see …, tap SOURCE and pick …")', () => {
+    for (const s of walk.steps) {
+      for (const r of s.requires ?? []) {
+        const line = RQ.stepDoNow(s, { ...START, ...Object.fromEntries(E.ruleLeaves(r.rule).map((l: Rule) => ('state' in l ? [l.state, 'pink'] : [(l as { param: string }).param, 1]))) }).lead[0];
+        assert.ok(line, `${s.id}: ${r.restore} never leads`);
+        assert.equal(line.split(/(?<=[.!?])\s+/).length, 1, `${s.id}: "${line}" is not one instruction`);
+        assert.match(line, /\b(tap|drag|pick)\b/i, `${s.id}: "${line}"`);
+      }
+    }
   });
   it('RATCHET: every step counts only with its requirements met (flow.ts stepRule)', () => {
     for (const s of walk.steps) {
       const rule = JSON.stringify(F.stepRule(s));
-      for (const r of s.requires ?? []) assert.ok(rule.includes(JSON.stringify(r.rule)), `${s.id}: ${JSON.stringify(r.rule)} not in its rule`);
-      // A keep rule is part of the done rule too (flow.ts counts `done` + `requires` only).
-      for (const k of s.keep ?? []) assert.ok(JSON.stringify(s.done).includes(JSON.stringify(k.rule)), `${s.id}: keep ${JSON.stringify(k.rule)} not in done`);
+      for (const r of s.requires ?? []) assert.ok(rule.includes(JSON.stringify(r.rule)), `${s.id}: ${JSON.stringify(r.rule)}`);
     }
   });
-  it('an unmet precondition leads the DO as "First, …", its control pulsing first (rule 29)', () => {
-    const s1 = RQ.stepDoNow(step('chorus.play'), { ...START, mix: 1 });
-    assert.deepEqual(s1.lead, ['First, tap MIX and pick 30% or 50%.']);
-    assert.deepEqual(s1.tap, ['key:mix', 'chip:mix']);
-    assert.deepEqual(RQ.stepDoNow(step('chorus.play'), START).lead, []);
-    const s4 = RQ.stepDoNow(step('chorus.seasick'), { ...START, source: 'pink' });
-    assert.deepEqual(s4.lead, ['First, tap SOURCE and pick SINE 440 Hz (hertz).']);
-    const s5 = RQ.stepDoNow(step('chorus.notches'), { ...START, mix: 1, rate: 3 });
-    assert.equal(s5.lead.length, 1);
-    assert.equal(s5.text, step('chorus.notches').do);
-    // Step 1's SOURCE and step 3's DEPTH are the task (or a keep), never a "First, set …" restore line.
-    assert.deepEqual(RQ.stepDoNow(step('chorus.play'), { ...START, source: 'pink' }).lead, []);
-  });
-  it('step 3 asks for DEPTH only while it is not on CLASSIC (a keep), never as an "if it does not" line (rule 31)', () => {
-    const s3 = step('chorus.rate');
-    assert.deepEqual(RQ.stepDoNow(s3, START).lead, []);
-    assert.deepEqual(RQ.stepDoNow(s3, { ...START, depth: 1 }).lead, ['First, tap DEPTH and pick CLASSIC.']);
-    assert.equal(s3.given, undefined, 'no "already" sentence');
+  it('every restore control is a real anchor', () => {
+    const ok = tapAnchors();
+    for (const r of [...walk.steps.flatMap((s) => s.requires ?? []), ...walk.tour.flatMap((c) => [...(c.requires ?? []), ...(c.nextRequires ?? [])])]) for (const a of r.tap ?? []) assert.ok(ok.has(a), a);
   });
   it('the restore line replaces a NOTICE that is no longer true, then the NOTICE comes back', () => {
-    // Step 1's NOTICE rolled in above step 2: step 2's task IS MIX 100%, so the
-    // hand-off (requires.ts noticeRequires) never asks to undo it.
-    const rolled = { kind: 'do' as const, at: 20, step: step('chorus.vibrato'), n: 2, notice: { step: step('chorus.play'), n: 1, done: true } };
-    assert.equal(RQ.viewRestore(rolled, START), null);
-    assert.equal(RQ.viewRestore(rolled, { ...START, mix: 1 }), null, 'the next task owns MIX');
-    // Step 5's NOTICE on the end card: MIX moved to 100% afterwards gets the restore line.
-    const free = { kind: 'free' as const, at: 40, notice: { step: step('chorus.notches'), n: 5, done: true } };
-    assert.equal(RQ.viewRestore(free, { ...START, delay: 35 }), null);
-    const r = RQ.viewRestore(free, { ...START, delay: 35, mix: 1 });
+    // Step 6's NOTICE on the end card: MIX moved to 100% afterwards gets the restore line.
+    const free = { kind: 'free' as const, at: 40, notice: { step: step('chorus.back'), n: 6, done: true } } as View;
+    assert.equal(RQ.viewRestore(free, { ...START }), null);
+    const r = RQ.viewRestore(free, { ...START, mix: 1 });
     assert.ok(r);
     assert.equal(r.where, 'notice');
     assert.deepEqual(r.lines, [CHORUS_NEEDS.mixUnder100.restore]);
     assert.deepEqual(r.tap, ['key:mix', 'chip:mix']);
-    const listen = { kind: 'listen' as const, at: 30, step: step('chorus.rate'), n: 3, done: true };
-    assert.equal(RQ.viewRestore(listen, { ...START, rate: 1 }), null);
-    assert.deepEqual(RQ.viewRestore(listen, { ...START, rate: 1, depth: 1 })!.lines, [CHORUS_NEEDS.depthClassic.restore]);
-    // The display card keeps its line and adds what is showing instead at 100%.
-    const display = walk.tour.find((c) => c.id === 'display')!;
-    assert.match(RQ.viewRestore({ kind: 'tour', at: 1, card: display, first: false }, { ...START, mix: 1 })!.lines[0], /only the copy is left, so the bold line holds still/);
-    assert.equal(RQ.viewRestore({ kind: 'tour', at: 1, card: display, first: false }, { ...START, source: 'pink' }), null, 'PINK NOISE still draws its 440 Hz part');
-  });
-  it('the done rules play out: a seq means then; a step done before its precondition holds does not count', () => {
-    // Step 2: 100% then 50%.
-    const at2 = F.walkItems(walk).findIndex((it: { kind: string; step?: { id: string } }) => it.kind === 'step' && it.step?.id === 'chorus.vibrato');
-    const r2 = F.createWalkRunner(walk, { ...START }, at2);
-    assert.equal(r2.setState({ ...START, mix: 0.3 }), false);
-    assert.equal(r2.setState({ ...START, mix: 1 }), false);
-    assert.equal(r2.setState({ ...START, mix: 0.5 }), true);
-    // Step 5: RATE near 0.50 Hz, then DELAY 15 → 20 → 35, with MIX under 100%.
-    const at5 = F.walkItems(walk).findIndex((it: { kind: string; step?: { id: string } }) => it.kind === 'step' && it.step?.id === 'chorus.notches');
-    const r5 = F.createWalkRunner(walk, { ...START, rate: 3 }, at5);
-    assert.equal(r5.setState({ ...START, rate: 3, delay: 15 }), false, 'RATE first');
-    assert.equal(r5.setState({ ...START, rate: 0.5, delay: 15 }), false);
-    assert.equal(r5.setState({ ...START, rate: 0.5, delay: 20 }), false);
-    assert.equal(r5.setState({ ...START, rate: 0.5, delay: 35, mix: 1 }), false, 'not while MIX is at 100%');
-    assert.equal(r5.setState({ ...START, rate: 0.5, delay: 35 }), true);
-    // Step 3: RATE past 0.87 counts only on CLASSIC.
-    const at3 = F.walkItems(walk).findIndex((it: { kind: string; step?: { id: string } }) => it.kind === 'step' && it.step?.id === 'chorus.rate');
-    const r3 = F.createWalkRunner(walk, { ...START, depth: 1 }, at3);
-    assert.equal(r3.setState({ ...START, depth: 1, rate: 1 }), false);
-    assert.equal(r3.setState({ ...START, depth: 0.5, rate: 1 }), true);
-  });
-  it('no card text carries a conditional fix-it line or an unchecked "already"', () => {
-    const CONDITIONAL = /\bif (it|they|that|this|the \w+) (does|do|is|are|reads?|shows?)( not|n[’']t)\b|\bif not\b|\botherwise\b|\bunless\b/i;
-    for (const s of walk.steps) {
-      for (const t of [s.do, ...(s.keep ?? []).map((k) => k.hint), ...(s.requires ?? []).map((r) => r.restore)]) assert.doesNotMatch(t, CONDITIONAL, s.id);
-      assert.doesNotMatch(s.do, /\balready\b/, s.id);
-    }
   });
 });
 
-describe('8. the opening card, done lines, abbreviations (rules 2, 19, 27)', () => {
-  it('the calm opening card: learn ≤ 90 characters, two sentences at most, no control or screen-part names', () => {
-    const PARTS = /[▸▶ⓘ■]|\b(IN|OUT|RATE|DEPTH|DELAY|MIX|SOURCE|SINE|PINK NOISE|CLASSIC|SUBTLE|DEEP|VIBRATO|LFO|CHORUS|GUIDE ME|LAB NOTES|DESIGNED RESPONSE)\b/;
+describe('6. the whole walk, done as a student does it, from the start settings', () => {
+  const items = F.walkItems(walk);
+  const first = items.findIndex((it: { kind: string }) => it.kind === 'step');
+  const at = (id: string) => items.findIndex((it: { kind: string; step?: { id: string } }) => it.kind === 'step' && it.step?.id === id);
+  type V = { kind: string; n?: number };
+  const runner = (id: string | null, s0: State) => {
+    let s: State = { ...s0 };
+    const r = F.createWalkRunner(walk, s, id ? at(id) : first);
+    const go = (o: State) => {
+      s = { ...s, ...o };
+      r.setState(s);
+    };
+    return { r, go, n: () => (r.view() as V).n, kind: () => (r.view() as V).kind, state: () => s };
+  };
+  it('WAY 1: each step completes from where the one before leaves it, in order, then Free play', () => {
+    const { go, n, kind } = runner(null, START);
+    assert.equal(n(), 1);
+    go({ playing: true });
+    assert.equal(n(), 2, 'SINE 440 Hz at the opening values is the start: play alone does step 1');
+    go({ playing: false });
+    // 2 · MIX 100% = VIBRATO, then 50%
+    go({ mix: 1 });
+    assert.equal(n(), 2, '100% alone is not the task');
+    go({ mix: 0.5 });
+    assert.equal(n(), 3);
+    // 3 · DELAY 35, then 15
+    go({ delay: 35 });
+    assert.equal(n(), 3);
+    go({ delay: 15 });
+    assert.equal(n(), 4);
+    // 4 · DEPTH SUBTLE, then DEEP
+    go({ depth: 0.2 });
+    assert.equal(n(), 4);
+    go({ depth: 1 });
+    assert.equal(n(), 5);
+    // 5 · RATE all the way up
+    go({ rate: 2 });
+    assert.equal(n(), 5, '2.00 Hz is not the end of the slider');
+    go({ rate: 3 });
+    assert.equal(n(), 6);
+    // 6 · RATE back to 0.50 Hz, then CLASSIC
+    go({ rate: 0.5 });
+    assert.equal(n(), 6, 'RATE alone is not the task');
+    go({ depth: 0.5 });
+    assert.equal(kind(), 'free');
+  });
+  it('steps 2 to 6 complete with the sound STOPPED (rule 65: without the play button)', () => {
+    const { go, n, kind } = runner('chorus.vibrato', { ...START, playing: false });
+    for (const o of [{ mix: 1 }, { mix: 0.5 }, { delay: 35 }, { delay: 15 }, { depth: 0.2 }, { depth: 1 }] as State[]) go(o);
+    assert.equal(n(), 5);
+    for (const o of [{ rate: 3 }, { rate: 0.5 }, { depth: 0.5 }] as State[]) go(o);
+    assert.equal(kind(), 'free');
+  });
+  it('WAY 2: controls left wrong. Each step asks for what its NOTICE needs first, and does not count until it holds', () => {
+    // Step 2 entered with RATE moved: MIX 100% then 50% does not count at 1.00 Hz.
+    const two = runner('chorus.vibrato', { ...START, rate: 1 });
+    two.go({ mix: 1 });
+    two.go({ mix: 0.5 });
+    assert.equal(two.n(), 2, 'not done: at 1.00 Hz the copy is not one crisp line');
+    assert.deepEqual(RQ.stepDoNow(step('chorus.vibrato'), two.state()).lead, ['First, drag the RATE slider to 0.50 Hz.']);
+    two.go({ rate: 0.5 });
+    two.go({ mix: 1 });
+    two.go({ mix: 0.5 });
+    assert.equal(two.n(), 3);
+    // Step 3 entered on PINK NOISE: the DELAY steps count only on the SINE.
+    const three = runner('chorus.delay', { ...START, source: 'pink' });
+    three.go({ delay: 35 });
+    three.go({ delay: 15 });
+    assert.equal(three.n(), 3, 'not done: its WHY is about the steady tone');
+    three.go({ source: 'sine' });
+    three.go({ delay: 35 });
+    three.go({ delay: 15 });
+    assert.equal(three.n(), 4);
+    // Step 5 entered with DEPTH on CLASSIC: 3.00 Hz alone is not enough (208 cents is DEEP's).
+    const five = runner('chorus.fast', { ...START, depth: 0.5 });
+    five.go({ rate: 3 });
+    assert.equal(five.n(), 5);
+    five.go({ depth: 1 });
+    assert.equal(five.n(), 6);
+    // Step 6 entered with MIX at 100%: the bold line keeps one height, so it does not count until MIX is under 100%.
+    const six = runner('chorus.back', { ...START, depth: 1, rate: 3, mix: 1 });
+    six.go({ rate: 0.5 });
+    six.go({ depth: 0.5 });
+    assert.equal(six.n(), 6);
+    six.go({ mix: 0.5 });
+    assert.equal(six.kind(), 'free');
+  });
+  it('step 5 (RATE): the slider is judged when the finger lifts, then the 1 s beat', () => {
+    let s: State = { ...START, delay: 15, depth: 1 };
+    const r = F.createWalkRunner(walk, s, at('chorus.fast'), { deferDone: true });
+    const g = SG.createDoneGate(() => r);
+    const feed = (o: State, dragging: boolean, t: number) => {
+      s = { ...s, ...o };
+      return g.change(s, dragging, t);
+    };
+    assert.equal(feed({ rate: 3 }, true, 0), 'held', 'never mid-drag');
+    assert.equal(feed({}, false, 10), 'done');
+    assert.equal(g.tick(1009), false);
+    assert.equal(g.tick(1010), true);
+    assert.equal((r.view() as V).n, 6);
+  });
+  it('the web (play blocked): only step 1 has a blocked reason, so NEXT stands in there and nowhere else', () => {
+    const blocked = { playing: 'The effect audio can’t play on the web.' };
+    assert.deepEqual(walk.steps.filter((s) => RQ.stepBlockedReason(s, blocked)).map((s) => s.id), ['chorus.play']);
+  });
+  it('Show me: every step but the first (only the student presses play), each in the order of its words', () => {
+    const setters = Object.fromEntries([...PARAMS.map((p) => p.name), 'source'].map((n) => [n, { set: () => {} }]));
+    assert.deepEqual(walk.steps.filter((s) => s.done && E.ruleShowable(s.done, setters)).map((s) => s.id), STEP_IDS.slice(1));
+    assert.deepEqual(E.showMePlan(step('chorus.vibrato').done as Rule, START), [{ param: 'mix', value: 1 }, { param: 'mix', value: 0.5 }]);
+    assert.deepEqual(E.showMePlan(step('chorus.delay').done as Rule, START), [{ param: 'delay', value: 35 }, { param: 'delay', value: 15 }]);
+    assert.deepEqual(E.showMePlan(step('chorus.depth').done as Rule, { ...START, delay: 15 }), [{ param: 'depth', value: 0.2 }, { param: 'depth', value: 1 }]);
+    assert.deepEqual(E.showMePlan(step('chorus.fast').done as Rule, { ...START, delay: 15, depth: 1 }), [{ param: 'rate', value: 3 }]);
+    assert.deepEqual(E.showMePlan(step('chorus.back').done as Rule, { ...START, delay: 15, depth: 1, rate: 3 }), [{ param: 'rate', value: 0.5 }, { param: 'depth', value: 0.5 }]);
+  });
+  it('the guide ends by saying where to go next, by an on-screen name (owner 2026-12-04)', () => {
+    assert.equal(walk.endNext, 'Next: the CHECK tab has four questions on what you learned.');
+    const checks = code('src/features/lab/understandingChecks.ts');
+    const cho = checks.slice(checks.indexOf('const CHORUS: readonly Q[]'), checks.indexOf('const FLANGER: readonly Q[]'));
+    assert.equal((cho.match(/^\s{4}id: '/gm) ?? []).length, 4);
+  });
+});
+
+describe('7. words: every instruction names what to tap, what opens, what to pick, exactly as drawn', () => {
+  /** Every option label the Chorus page draws. */
+  const LABELS = new Set<string>([...CHO.matchAll(/\{ label: '([^']+)', value:/g)].map((m) => m[1]));
+  for (const l of ['15 ms', '20 ms', '35 ms', 'SINE 440 Hz', 'PINK NOISE']) LABELS.add(l);
+  /** Option-like words in an instruction. */
+  const quoted = (t: string): string[] => [...t.matchAll(/100% = VIBRATO|\b\d+%|\b(?:15|20|35) ms\b|SUBTLE|CLASSIC|DEEP|SINE \d+ Hz|PINK NOISE/g)].map((m) => m[0]);
+  const texts = () => [
+    ...walk.tour.map((c) => ({ id: `tour.${c.id}`, text: c.line, tray: ['depth', 'delay', 'mix', 'src'].includes(c.id) })),
+    ...walk.tour.flatMap((c) => (c.requires ?? []).map((r) => ({ id: `tour.${c.id}.restore`, text: r.restore, tray: false }))),
+    ...walk.steps.map((s) => ({ id: s.id, text: [...(s.keep ?? []).map((k) => k.hint), s.do].join(' '), tray: false })),
+    ...walk.steps.flatMap((s) => (s.requires ?? []).map((r) => ({ id: `${s.id}.restore`, text: r.restore, tray: false }))),
+  ];
+  it('RATCHET: a tour card that opens a row says so, and says what to pick, every chip of the key', () => {
+    for (const t of texts().filter((x) => x.tray)) {
+      assert.match(t.text, /\bA row of settings opens\b/, `${t.id}: does not say what opens`);
+      assert.match(t.text, /\bPick\b/, `${t.id}: does not say what to pick`);
+    }
+    assert.match(tour('depth').line, /Tap DEPTH\. A row of settings opens\. Pick SUBTLE, CLASSIC or DEEP: 1\.2, 3 or 6 ms each way from the middle\./);
+    assert.match(tour('delay').line, /Tap DELAY\. A row of settings opens\. Pick 15 ms, 20 ms or 35 ms\./);
+    assert.match(tour('mix').line, /Tap MIX\. A row of settings opens\. Pick 30%, 50% or 100% = VIBRATO: the copy alone, its pitch going up and down\./);
+    assert.match(tour('src').line, /Tap SOURCE\. A row of settings opens\. Pick the sound sent IN: SINE 440 Hz \(a pure, steady tone\) or PINK NOISE \(a steady hiss\)\./);
+  });
+  it('RATCHET: every option label quoted is drawn on the page, character for character (a bare "100%" names the 100% = VIBRATO chip)', () => {
+    for (const t of texts()) for (const q of quoted(t.text)) assert.ok(LABELS.has(q) || [...LABELS].some((l) => l.startsWith(`${q} `)), `${t.id}: "${q}" is not a label on the page`);
+    for (const l of ['SUBTLE', 'CLASSIC', 'DEEP', '30%', '50%', '100% = VIBRATO', '15 ms', '20 ms', '35 ms']) assert.ok(LABELS.has(l), l);
+  });
+  it('action → result: the instruction, then (its own sentence) what changes and where to look', () => {
+    for (const c of walk.tour.filter((x) => ['rate', 'depth', 'delay', 'mix', 'src'].includes(x.id))) {
+      assert.ok(c.line.split(/(?<=\.)\s+/).length >= 2, `${c.id}: the result is its own sentence`);
+    }
+    assert.match(tour('rate').line, /^RATE sets how many times each second the delay swings: 0\.10 to 3\.00 Hz \(hertz\)\. Drag the RATE slider, or tap − and \+\. At a higher RATE the swings on the COPY DELAY graph are closer together\.$/);
+    assert.match(tour('depth').line, /On DEEP the COPY DELAY line swings farthest\.$/);
+    assert.match(tour('delay').line, /A longer DELAY moves the line on the COPY DELAY graph higher\.$/);
+    assert.match(tour('mix').line, /The bold line then follows the blue line\.$/);
+    assert.match(tour('src').line, /With PINK NOISE the display draws only its 440 Hz part, as its label says\.$/);
+  });
+  it('the effect described accurately: a copy that runs late, whose delay keeps swinging, which bends its pitch; never an echo', () => {
+    assert.equal(walk.walkIntro!.learn, 'How chorus makes one sound seem like two players, and when it goes too far.');
+    assert.equal(tour('display').line, 'On the display, the sound goes IN, through CHORUS and OUT. The gray line is the original sound. It is drawn again, fainter, on OUT, so you can compare it with the two new lines there.');
+    assert.equal(tour('copy').line, 'The blue line is the COPY. The chorus makes it from the original sound and plays it a little late. How late it is (its delay) keeps changing, so the copy moves back and forth against the gray line.');
+    assert.match(tour('pitch').line, /^A changing delay bends the copy’s pitch \(how high or low it sounds\)\./);
+    assert.equal(tour('stereo').line, 'This chorus is stereo: each ear gets its own copy, and the two copies swing at different moments. That difference between the two ears is what sounds wide. The display draws the left ear’s sound.');
+    for (const t of allTexts()) assert.doesNotMatch(t.text, /comes back|\becho/i, `${t.id}: a chorus is not a delay that repeats`);
+  });
+  it('the PLAY card says the display is the MODEL: worked out from the settings, so it moves with the sound on or off', () => {
+    assert.equal(tour('play').line, 'Tap the play button at the top to hear the chorus; tap it again to stop. The display is worked out from the settings, so it moves with the sound on or off.');
+    assert.match(FLOW, />MODEL, NOT MEASURED</);
+    // The drawing runs while the page has focus, with the sound on or off.
+    assert.match(SCREEN, /<AnimHero model=\{config\.anim!\(values, sources\[sourceIdx\]\)\} active=\{focused\}/);
+  });
+});
+
+describe('8. the opening card, abbreviations, done lines', () => {
+  const PARTS = /[▸▶ⓘ■]|\b(IN|OUT|RATE|DEPTH|DELAY|MIX|SOURCE|SINE|PINK NOISE|CLASSIC|SUBTLE|DEEP|VIBRATO|LFO|CHORUS|COPY|PITCH BEND|GUIDE ME|LAB NOTES|DESIGNED RESPONSE)\b/;
+  it('RATCHET: the opening card calms: learn ≤ 90 characters, two sentences, no control or screen-part names', () => {
     const { learn, next } = walk.walkIntro!;
     assert.ok(learn.length <= 90, `${learn.length}`);
     assert.equal(`${learn} ${next}`.split(/(?<=[.!?])\s+/).filter((x) => x.trim()).length, 2);
     assert.doesNotMatch(`${learn} ${next}`, PARTS);
-    assert.equal(learn, 'How chorus makes one sound seem like two players, and when it goes too far.');
-    assert.equal(next, 'You’ll set the wobble yourself and see each change as it happens.');
-    assert.equal(walk.intro, CHORUS_SCREEN_GUIDES.explore.intro, 'the ⓘ guide keeps its own words');
-  });
-  it('each done line names what the student did', () => {
-    assert.deepEqual(walk.steps.map((s: Step) => s.doneLine), [
-      'You picked SINE 440 Hz and pressed play.',
-      'You set MIX to 100% = VIBRATO, then back to 50%.',
-      'You took RATE past 0.87 Hz with DEPTH on CLASSIC.',
-      'You set DEPTH to DEEP and RATE to 3.00 Hz.',
-      'You set DELAY to 15, then 20, then 35 ms.',
-    ]);
+    assert.doesNotMatch(`${learn} ${next}`, /\byour\b/i);
+    assert.match(next, /^You’ll set how fast and how far it moves/);
   });
   const map = walk.abbreviations ?? {};
-  const TOKEN: Record<string, RegExp> = { LFO: /\bLFO\b/, Hz: /\bHz\b/, ms: /\d\s?ms\b/ };
-  const explained = (t: string, abbr: string) => t.includes(`(${map[abbr]})`);
+  // "ms" counts wherever it stands ("in ms (milliseconds)" on the graph card is its first use).
+  const TOKEN: Record<string, RegExp> = { Hz: /\bHz\b/, ms: /\bms\b/ };
+  const explained = (t: string, abbr: string) => t.includes(`(${map[abbr]})`) || t.includes(`(${map[abbr]}:`) || t.includes(`= ${map[abbr]}`);
   const inOrder = (): { id: string; text: string }[] => [
     { id: 'opening', text: `${walk.walkIntro!.learn} ${walk.walkIntro!.next}` },
     ...walk.tour.map((c) => ({ id: `tour.${c.id}`, text: c.line })),
@@ -678,75 +872,343 @@ describe('8. the opening card, done lines, abbreviations (rules 2, 19, 27)', () 
     ]),
     { id: 'free', text: `${walk.freePlay} ${ST.SCREEN_INTRO_WALK_NOTE}` },
   ];
-  const anyTime = () => [
+  /** Lines that can show at any time (a restore line). */
+  const restores = () => [
     ...walk.tour.flatMap((c) => (c.requires ?? []).map((r) => ({ id: `tour.${c.id}.restore`, text: r.restore }))),
     ...walk.steps.flatMap((s) => (s.requires ?? []).map((r) => ({ id: `${s.id}.restore`, text: r.restore }))),
   ];
-  it('the map: LFO (low-frequency oscillator), Hz (hertz), ms (milliseconds)', () => {
-    assert.deepEqual(map, { LFO: 'low-frequency oscillator', Hz: 'hertz', ms: 'milliseconds' });
+  it('the map: Hz, ms (no LFO: the walk never says it)', () => {
+    assert.deepEqual(map, { Hz: 'hertz', ms: 'milliseconds' });
   });
-  it('RATCHET: walking the cards in order, the first that uses each short form writes it out; a restore line always does', () => {
+  it('RATCHET: the first card that uses each short form writes it out; a restore line, which can show at any time, writes out every short form it uses', () => {
     for (const abbr of Object.keys(map)) {
       const first = inOrder().find((t) => TOKEN[abbr].test(t.text));
-      assert.ok(first, `${abbr} is never used`);
+      assert.ok(first, `${abbr} is in the map but never used`);
       assert.ok(explained(first.text, abbr), `${abbr} first appears on ${first.id} without (${map[abbr]})`);
     }
-    for (const t of anyTime()) for (const abbr of Object.keys(map)) if (TOKEN[abbr].test(t.text)) assert.ok(explained(t.text, abbr), `${t.id}: ${abbr} not written out`);
-    assert.match(walk.tour.find((c) => c.id === 'rate')!.line, /LFO \(low-frequency oscillator\)/);
+    for (const t of restores()) for (const abbr of Object.keys(map)) if (TOKEN[abbr].test(t.text)) assert.ok(explained(t.text, abbr), `${t.id}: ${abbr} not written out: ${t.text}`);
   });
-  it('RATCHET: every ALL-CAPS short word (2–5 letters) is a plain word, an on-screen label, or in the map', () => {
-    const KNOWN = new Set(['RATE', 'DEPTH', 'DELAY', 'MIX', 'SINE', 'PINK', 'NOISE', 'DEEP', 'IN', 'OUT', 'LAB', 'NOTES', 'GUIDE', 'ME', 'STEP', 'BY', 'PLAY']);
+  it('RATCHET: every ALL-CAPS short word (2–5 letters) is a plain word or an on-screen label, or it is in the map', () => {
+    // COPY, MIX: the drawing's key; COPY DELAY, PITCH BEND PEAK: the graph's labels; PART OF THE: the note's
+    // "440 Hz PART OF THE NOISE"; CHECK: the tab; GUIDE ME STEP BY: the big button.
+    const KNOWN = new Set(['IN', 'OUT', 'COPY', 'MIX', 'RATE', 'DEPTH', 'DELAY', 'DEEP', 'SINE', 'PINK', 'NOISE', 'PITCH', 'BEND', 'PEAK', 'PART', 'OF', 'THE', 'NEXT', 'CHECK', 'GUIDE', 'ME', 'STEP', 'BY']);
     const unknown = new Set<string>();
-    for (const t of [...inOrder(), ...anyTime()]) for (const m of t.text.matchAll(/\b[A-Z]{2,5}\b/g)) if (!KNOWN.has(m[0]) && !(m[0] in map)) unknown.add(m[0]);
+    for (const t of [...inOrder(), ...restores(), { id: 'end', text: walk.endNext ?? '' }]) for (const m of t.text.matchAll(/\b[A-Z]{2,5}\b/g)) if (!KNOWN.has(m[0]) && !(m[0] in map)) unknown.add(m[0]);
     assert.deepEqual([...unknown], []);
+    for (const l of ['COPY', 'MIX', 'COPY DELAY', 'PITCH BEND PEAK', 'ORIGINAL']) assert.ok(FLOW.includes(l), l);
+  });
+  it('RATCHET: every step says what the student did: ≤ 60 characters, "You …", the exact labels', () => {
+    for (const s of walk.steps) {
+      assert.ok(s.doneLine && s.doneLine.length <= SG.DONE_LINE_MAX, `${s.id}: ${s.doneLine?.length}`);
+      assert.match(s.doneLine!, /^You /, s.id);
+    }
+    assert.ok(SG.DONE_LINE_MAX <= 60);
+    assert.deepEqual(walk.steps.map((s) => s.doneLine), [
+      'You picked SINE 440 Hz and pressed play.',
+      'You set MIX to 100% = VIBRATO, then back to 50%.',
+      'You picked DELAY 35 ms, then 15 ms.',
+      'You picked DEPTH SUBTLE, then DEEP.',
+      'You raised RATE to 3.00 Hz with DEPTH on DEEP.',
+      'You set RATE back to 0.50 Hz and DEPTH to CLASSIC.',
+    ]);
   });
 });
 
-describe('9. every option label quoted is drawn on the page, exactly (rule 13)', () => {
-  const quoted = (t: string): string[] => [...t.matchAll(/100% = VIBRATO|\d+%|\d+ ms|SUBTLE|CLASSIC|DEEP|SINE 440 Hz|PINK NOISE/g)].map((m) => m[0]);
-  it('the Tour cards that open a row of settings say so, say what to pick, and quote real labels', () => {
-    for (const c of walk.tour.filter((x) => ['depth', 'delay', 'mix', 'src'].includes(x.id))) {
-      assert.match(c.line, /^Tap [A-Z]+\. A row of settings opens\. Pick /, c.id);
-      assert.ok(c.line.split(/(?<=\.)\s+/).length >= 2, `${c.id}: the result is its own sentence`);
-      assert.match(c.line, /OUT|IN/, `${c.id}: says where to look`);
-      // A bare "100%" names the 100% = VIBRATO chip by its value ("At 100% only the copy is left").
-      for (const q of quoted(c.line)) assert.ok(CHIP_LABELS.some((l) => l === q || l.startsWith(`${q} `)), `${c.id}: "${q}"`);
-    }
-    assert.match(walk.tour.find((c) => c.id === 'depth')!.line, /Pick SUBTLE, CLASSIC or DEEP/);
-    assert.match(walk.tour.find((c) => c.id === 'delay')!.line, /Pick 15 ms, 20 ms or 35 ms/);
-    assert.match(walk.tour.find((c) => c.id === 'mix')!.line, /Pick 30%, 50% or 100% = VIBRATO/);
-    assert.match(walk.tour.find((c) => c.id === 'src')!.line, /Pick SINE 440 Hz or PINK NOISE/);
-  });
-  it('every label a step, keep hint or restore line quotes is drawn on the page', () => {
-    for (const s of walk.steps) for (const t of [s.do, ...(s.keep ?? []).map((k) => k.hint), ...(s.requires ?? []).map((r) => r.restore)]) for (const q of quoted(t)) {
-      if (/^\d+%$/.test(q) && !['30%', '50%'].includes(q)) continue; // "100% = VIBRATO" is matched whole
-      assert.ok(CHIP_LABELS.includes(q) || /^\d+ ms$/.test(q), `${s.id}: "${q}"`);
-    }
-  });
-  it('every step DO that opens a row of settings says "Tap X … pick …"; no unchecked state claims; no "your" in the steps (rules 3, 12, 13, 15; applied 2026-11-29)', () => {
-    for (const s of walk.steps) {
-      if (!(s.tapTargets ?? []).some((a) => a.startsWith('chip:'))) continue;
-      // A keep hint is part of the instruction: it leads the DO while needed (step 3's DEPTH).
-      assert.match([...(s.keep ?? []).map((k) => k.hint), s.do].join(' '), /\b[Tt]ap [A-Z]+\b[^.]*\bpick\b/, `${s.id}: "${s.do}"`);
-    }
-    assert.doesNotMatch(step('chorus.play').do, /at the start settings/, 'an unchecked state claim');
-    assert.doesNotMatch(step('chorus.rate').do, /from 0\.50 Hz/, 'RATE may have moved in the tour');
-    assert.match(step('chorus.rate').do, /past 0\.87 Hz/, 'the words name what the done rule needs');
-    assert.doesNotMatch(step('chorus.notches').do, /open LAB NOTES/, 'the walk cannot light or open LAB NOTES');
-    // Step 5's NOTICE points at what is visible with the card up; the caption is only its second sentence (batch rule).
-    assert.equal(step('chorus.notches').notice, 'The DELAY key reads 15, 20, then 35 ms, yet OUT looks the same. The copy and the bold line keep moving as before. The caption under DESIGNED RESPONSE reads notches every 67, 50, then 29 Hz.');
-    for (const st of walk.steps) {
-      const first = st.notice.split(/(?<=\.)\s+/)[0];
-      assert.doesNotMatch(first, /LAB NOTES|DESIGNED RESPONSE|caption/, `${st.id}: the NOTICE's first sentence points under the card`);
-      for (const a of asList(st.noticeAnchor)) assert.doesNotMatch(a, /^well:/, `${st.id}: a LAB NOTES spot as the thing to watch`);
-    }
-    for (const s of walk.steps) for (const t of [s.do, s.notice, s.why]) assert.doesNotMatch(t, /\byour (gray|sound|dry)\b/, `${s.id}: "your" (rule 3)`);
-    assert.deepEqual(walk.steps.map((s: Step) => s.do), [
+describe('9. the lab’s CURRENT words, pinned: a content.ts change re-checks this wiring', () => {
+  const src = LAB_LESSONS.chorus.steps ?? [];
+  it('the six DOs as content.ts has them', () => {
+    assert.deepEqual(src.map((s: { do: string }) => s.do), [
       'Tap SOURCE and pick SINE 440 Hz from its row of settings. Then tap the play button at the top to play it.',
-      'Tap MIX and pick 100% = VIBRATO from its row of settings, then pick 50%.',
-      'With DEPTH on CLASSIC, drag the RATE slider up, past 0.87 Hz.',
-      'Tap DEPTH and pick DEEP from its row of settings. Then drag the RATE slider all the way up, to 3.00 Hz.',
-      'Drag the RATE slider back to about 0.50 Hz. Then tap DELAY and pick 15 ms, then 20 ms, then 35 ms.',
+      'Tap MIX and pick 100% = VIBRATO from its row of settings. Watch the bold line on OUT. Then pick 50%.',
+      'Tap DELAY and pick 35 ms from its row of settings. Watch the COPY DELAY graph. Then pick 15 ms.',
+      'Tap DEPTH and pick SUBTLE from its row of settings. Watch the COPY DELAY graph. Then pick DEEP.',
+      'Drag the RATE slider all the way up, to 3.00 Hz.',
+      'Drag the RATE slider back down to 0.50 Hz. Then tap DEPTH and pick CLASSIC.',
     ]);
+  });
+  it('the NOTICEs as content.ts has them', () => {
+    assert.deepEqual(src.map((s: { notice: string }) => s.notice), [
+      'On OUT, the blue copy slides back and forth against the gray line, and the bold line gets taller and shorter. On the COPY DELAY graph, the line swings between 17.0 and 23.0 ms.',
+      'At 100%, the bold line follows the blue copy and keeps one height. At 50%, it gets taller and shorter again.',
+      'At 35 ms, the line swings between 32.0 and 38.0 ms. At 15 ms, it swings between 12.0 and 18.0 ms: lower on the graph, but still 3 ms each way. PITCH BEND PEAK stays at 16 cents.',
+      'On SUBTLE, the line swings only 1.2 ms each way, and PITCH BEND PEAK reads 7 cents. On DEEP, it swings 6 ms each way, and PITCH BEND PEAK reads 33 cents.',
+      'On the COPY DELAY graph, the swings are packed close together, and PITCH BEND PEAK reads 208 cents. On OUT, the copy slides too fast to follow: it shows mostly as several faint lines.',
+      'PITCH BEND PEAK reads 16 cents again. On OUT, the blue copy slides slowly enough to follow, and the bold line gets taller and shorter.',
+    ]);
+  });
+  it('the WHYs as content.ts has them', () => {
+    assert.deepEqual(src.map((s: { why: string }) => s.why), [
+      'When the copy lines up with the original sound, the two add together and get louder. When they are opposite, they cancel out. This rise and fall (beating) is the chorus shimmer.',
+      'Beating needs two sounds. At 100% each ear gets only its own copy: one sound alone, with its pitch going up and down, called vibrato. Headphones show it best: one speaker mixes the two ears’ copies, and they beat.',
+      'DELAY sets how late the copy is. It does not change how far or how fast the delay swings, so the copy’s pitch bends just as much. On a steady tone like this one, the three DELAY settings sound almost the same.',
+      'DEPTH sets how far the delay swings. A wider swing in the same time means the delay changes faster, so the copy’s pitch bends more. On OUT, the blue copy slides farther past the gray line.',
+      'RATE sets how often the delay swings. The same swing in less time bends the pitch more. 208 cents is over two semitones: the copy goes far out of tune, up and down three times every second.',
+      'A slow RATE and a middle DEPTH keep the pitch bend small. The copy then sounds like a second player next to the original sound: full and thick, not out of tune.',
+    ]);
+  });
+  it('no step needs sound, none sends the learner to LAB NOTES', () => {
+    for (const s of src as { needsSound?: boolean; do: string; notice: string; why: string }[]) {
+      assert.equal(s.needsSound, undefined);
+      assert.doesNotMatch(`${s.do} ${s.notice} ${s.why}`, /LAB NOTES|DESIGNED RESPONSE/);
+    }
+  });
+  it('the lesson rows that changed with the display: the display entry names the COPY DELAY graph, its numbers, cents, and the MODEL', () => {
+    const rows = Object.fromEntries((LAB_LESSONS.chorus.controls ?? []).map((c: { key: string }) => [c.key, c])) as Record<string, { range?: string; definition: string; practical?: string }>;
+    assert.deepEqual(Object.keys(rows), ['display', 'rate', 'depth', 'delay', 'mix']);
+    assert.match(rows.display.definition, /The gray line is the original sound\. The blue line is the COPY: it runs late, and it slides back and forth because its delay keeps changing\. The bold line is the MIX: the two added together\./);
+    assert.match(rows.display.practical!, /^The COPY DELAY graph shows how late the copy is over the last 4 seconds\. The two blue numbers are the shortest and the longest delay\./);
+    assert.match(rows.display.practical!, /The waves cover only 7 ms, far less than the copy’s delay, so read the delay on the graph, not on the waves\. This chorus is stereo; the display draws the left ear’s sound\./);
+    assert.match(rows.display.practical!, /PITCH BEND PEAK shows the most the copy’s pitch is bent, in cents: 100 cents is one semitone/);
+    assert.match(rows.display.practical!, /All of it is worked out from the settings, so it shows with the sound off\.$/);
+    assert.equal(rows.rate.range, '0.10–3.00 Hz · starts at 0.50 Hz');
+    assert.doesNotMatch(JSON.stringify(LAB_LESSONS.chorus), /LFO SLOWED|slowed/i);
+  });
+});
+
+// RULE 59: the processor truth sheet. Every number the words quote, re-run from the lab's one model
+// (chorusScope.ts), control by control; and the model held to the engine. The sheet itself is in
+// Downloads/2026-12-04_CHORUS_GUIDE_EVERY_LINE_GRADED.
+describe('10. the truth sheet: what a chorus does, and every number the words quote', () => {
+  const rng = (ctr: number, d: number) => C.chorusRangeText(ctr, d);
+  const cents = (rate: number, d: number) => C.chorusPitchText(rate, d);
+  it('the model is the engine’s law: τ = DELAY + DEPTH·6 ms·sin(2π·RATE·t); OUT = (1 − MIX)·original + MIX·copy', () => {
+    const eng = code('modules/ape-dsp/ios/core/Effects.hpp');
+    assert.match(eng, /const double sweepMs = \(mode == Flanger\) \? baseMs \* 0\.85 : 6\.0;/);
+    assert.match(eng, /const double dMsL = fx::clampd\(baseMs \+ depth \* sweepMs \* sL, 0\.05, 50\.0\);/);
+    assert.match(eng, /lfo_ \+= rate \/ fs_;/);
+    assert.equal(C.CHORUS_SWING_MS, 6);
+    for (const ctr of DELAYS) for (const d of DEPTHS) for (const ph of [0, 0.7, Math.PI / 2, 3, 4.71]) {
+      assert.ok(Math.abs(C.chorusDelayMs(ctr, d, ph) - (ctr + 6 * d * Math.sin(ph))) < 1e-12);
+    }
+    for (const t of [0, 0.4, 1.3, 4.1]) for (const tau of [17, 20, 23]) for (const mix of [0.3, 0.5, 1]) {
+      assert.ok(Math.abs(C.scopeOut(t, 440, tau, mix, 0) - ((1 - mix) * C.scopeDry(t, 440) + mix * C.scopeCopy(t, 440, tau))) < 1e-12);
+    }
+    // The engine never clamps a delay this lab reaches (0.05 … 50 ms).
+    for (const ctr of DELAYS) for (const d of DEPTHS) for (const v of C.chorusDelayRangeMs(ctr, d)) assert.ok(v > 0.05 && v < 50);
+  });
+  it('DEPTH: the swing each way is 1.2 / 3 / 6 ms (SUBTLE / CLASSIC / DEEP), as the DEPTH card and steps 3 and 4 say', () => {
+    assert.deepEqual(DEPTHS.map((d) => Math.round(C.chorusSwingMs(d) * 1000) / 1000), [1.2, 3, 6]);
+    assert.match(tour('depth').line, /1\.2, 3 or 6 ms each way/);
+    assert.match(step('chorus.delay').notice, new RegExp(`still ${C.chorusSwingMs(0.5)} ms each way`));
+    const each = (d: number) => String(Math.round(C.chorusSwingMs(d) * 1000) / 1000);
+    assert.match(step('chorus.depth').notice, new RegExp(`only ${each(0.2)} ms each way[\\s\\S]*swings ${each(1)} ms each way`));
+  });
+  it('the range, every DELAY and DEPTH: the numbers table', () => {
+    assert.deepEqual(DELAYS.map((ctr) => DEPTHS.map((d) => rng(ctr, d))), [
+      ['13.8 to 16.2 ms', '12.0 to 18.0 ms', '9.0 to 21.0 ms'],
+      ['18.8 to 21.2 ms', '17.0 to 23.0 ms', '14.0 to 26.0 ms'],
+      ['33.8 to 36.2 ms', '32.0 to 38.0 ms', '29.0 to 41.0 ms'],
+    ]);
+  });
+  it('the ranges the words quote: 17.0 and 23.0 (step 1, the RANGE card), 32.0–38.0 and 12.0–18.0 (step 3), all at CLASSIC', () => {
+    const between = (ctr: number, d: number) => {
+      const [lo, hi] = C.chorusDelayRangeMs(ctr, d);
+      return `between ${lo.toFixed(1)} and ${hi.toFixed(1)} ms`;
+    };
+    assert.match(step('chorus.play').notice, new RegExp(between(20, 0.5)));
+    assert.equal(between(20, 0.5), 'between 17.0 and 23.0 ms');
+    assert.match(tour('range').line, new RegExp(`such as ${rng(20, 0.5)}`), 'the example is the page’s opening values');
+    assert.match(step('chorus.delay').notice, new RegExp(`At 35 ms, the line swings ${between(35, 0.5)}\\. At 15 ms, it swings ${between(15, 0.5)}`));
+  });
+  it('PITCH BEND PEAK: 7 / 16 / 33 cents at 0.50 Hz, 101 / 208 at 3.00 Hz; the formula re-run from the delay’s slope', () => {
+    assert.deepEqual(DEPTHS.map((d) => cents(0.5, d)), ['7 cents', '16 cents', '33 cents']);
+    assert.deepEqual([cents(3, 0.5), cents(3, 1)], ['101 cents', '208 cents']);
+    // Independently: the copy plays at (1 − dτ/dt) of its pitch; the most it bends, either way, over one LFO cycle.
+    const direct = (rate: number, d: number) => {
+      let most = 0;
+      for (let k = 0; k < 4000; k++) {
+        const slope = 2 * Math.PI * rate * (6 * d / 1000) * Math.cos((k / 4000) * 2 * Math.PI);
+        most = Math.max(most, Math.abs(1200 * Math.log2(1 - slope)));
+      }
+      return most;
+    };
+    for (const rate of [0.1, 0.5, 1, 3]) for (const d of DEPTHS) assert.ok(Math.abs(direct(rate, d) - C.chorusPitchBendCents(rate, d)) < 0.01, `${rate} Hz, ${d}`);
+    // "over two semitones": 208 > 200; "three times every second": RATE 3.00 Hz.
+    assert.ok(C.chorusPitchBendCents(3, 1) > 200);
+    assert.match(step('chorus.fast').why, /208 cents is over two semitones: the copy goes far out of tune, up and down three times every second\./);
+  });
+  it('the cents each step quotes: 16 (steps 3 and 6), 7 and 33 (step 4), 208 (step 5)', () => {
+    assert.match(step('chorus.delay').notice, new RegExp(`PITCH BEND PEAK stays at ${cents(0.5, 0.5)}\\.`));
+    assert.match(step('chorus.depth').notice, new RegExp(`PITCH BEND PEAK reads ${cents(0.5, 0.2)}\\.[\\s\\S]*PITCH BEND PEAK reads ${cents(0.5, 1)}\\.`));
+    assert.match(step('chorus.fast').notice, new RegExp(`PITCH BEND PEAK reads ${cents(3, 1)}\\.`));
+    assert.match(step('chorus.back').notice, new RegExp(`^PITCH BEND PEAK reads ${cents(0.5, 0.5)} again\\.`));
+  });
+  it('DELAY does not change the cents (step 3: "stays at 16 cents"): the bend depends on RATE and DEPTH alone', () => {
+    assert.equal(C.chorusPitchBendCents.length, 2);
+    assert.equal(C.chorusPitchText.length, 2);
+    assert.match(FLOW, /const pitchText = chorusPitchText\(rateHz, depth\);/);
+    // And it is the slope that bends, not the delay: the same swing at any DELAY has the same slope.
+    for (const d of DEPTHS) {
+      const slope = (ctr: number) => (C.chorusDelayMs(ctr, d, 1e-6) - C.chorusDelayMs(ctr, d, 0)) / 1e-6;
+      assert.ok(Math.abs(slope(15) - slope(35)) < 1e-6);
+    }
+  });
+  it('why RATE is held at exactly 0.50 Hz: 0.49 and 0.51 Hz would print other cents, and the KEEP band admits only the 0.50 step', () => {
+    assert.notEqual(cents(0.49, 0.2), cents(0.5, 0.2));
+    assert.notEqual(cents(0.49, 1), cents(0.5, 1));
+    assert.notEqual(cents(0.51, 0.5), cents(0.5, 0.5));
+    assert.deepEqual([cents(0.49, 0.2), cents(0.49, 1), cents(0.51, 0.5)], ['6 cents', '32 cents', '17 cents']);
+    const [lo, hi] = E.nearBand({ near: 0.5, tol: 0.004 });
+    assert.deepEqual(RATE_GRID.filter((v) => v >= lo && v <= hi), [0.5]);
+    assert.ok(!RATE_GRID.includes(0.49) && !RATE_GRID.includes(0.51), 'the slider rests on 0.50 for 0.48 … 0.52');
+  });
+  it('RATE’s − / + reach 0.50 Hz exactly from either end and from close by (the lane formats its argument, laneStep walks the readout)', () => {
+    assert.match(SCREEN, /format: \(pos\) => s\.format\(faderVal\(s, pos\)\),/);
+    assert.match(SCREEN, /return s\.snap \? s\.snap\(v\) : v;/);
+    const fmt = (pos: number) => `${rateAt(pos).toFixed(2)} Hz`;
+    for (const [start, dir] of [[3, -1], [0.1, 1], [0.98, -1], [0.47, 1], [0.53, -1], [0.6, -1], [0.4, 1]] as const) {
+      let p = posOf(start);
+      const stops: number[] = [];
+      for (let i = 0; i < 120; i++) {
+        p = posOf(rateAt(LS.laneStepValue(p, dir, fmt)));
+        stops.push(rateAt(p));
+        if (dir < 0 ? p <= 0 : p >= 1) break;
+      }
+      assert.ok(stops.includes(0.5), `from ${start} Hz: no stop on 0.50: ${stops.join(' ')}`);
+    }
+  });
+  it('SLOW_ENOUGH (the COPY and MIX cards, 0.70 Hz): the copy stays one crisp line at every DEPTH up to 0.70 Hz; past it on DEEP it does not', () => {
+    const slow = tour('copy').requires![0];
+    assert.deepEqual(slow.rule, { param: 'rate', max: 0.7, show: 0.5 });
+    assert.ok(C.chorusSlideCyclesPerFrame(0.7, 1, 440) < TRAIL_FROM / 1000);
+    assert.ok(C.chorusSlideCyclesPerFrame(0.8, 1, 440) > TRAIL_FROM / 1000);
+    for (const r of RATE_GRID.filter((v) => v <= 0.7)) for (const d of DEPTHS) {
+      assert.ok(C.chorusSlideCyclesPerFrame(r, d, 440) < TRAIL_FROM / 1000, `${r} Hz, ${d}`);
+      assert.ok(frameSlide(r, d) < TRAIL_FROM, `${r} Hz, ${d}: the drawing's own frame test`);
+    }
+    assert.ok(frameSlide(0.8, 1) > TRAIL_FROM);
+    // The threshold is the drawing's: one crisp line below CHORUS_TRAIL_FROM thousandths of a cycle.
+    assert.match(ANIM, /const CHORUS_TRAIL_FROM = 200;/);
+  });
+  it('the steps’ "follow" and "too fast" are the drawing’s: one line at 0.50 Hz (steps 1, 2, 6); a trail at 3.00 Hz on DEEP (step 5)', () => {
+    for (const d of DEPTHS) assert.ok(frameSlide(0.5, d) < TRAIL_FROM, `0.50 Hz, ${d}`);
+    assert.ok(frameSlide(3, 1) > TRAIL_FROM, '3.00 Hz on DEEP: several faint lines');
+    assert.ok(C.chorusSlideCyclesPerFrame(3, 1, 440) > TRAIL_FROM / 1000);
+  });
+  it('the COPY DELAY graph: a 5 … 45 ms scale that holds every delay the lab reaches (9 … 41 ms), whatever the controls', () => {
+    assert.deepEqual([C.CHORUS_GRAPH_MIN_MS, C.CHORUS_GRAPH_MAX_MS], [5, 45]);
+    let lo = Infinity;
+    let hi = -Infinity;
+    for (const ctr of DELAYS) for (const d of DEPTHS) {
+      const [a, b] = C.chorusDelayRangeMs(ctr, d);
+      lo = Math.min(lo, a);
+      hi = Math.max(hi, b);
+    }
+    assert.deepEqual([lo, hi], [9, 41]);
+    assert.ok(lo > C.CHORUS_GRAPH_MIN_MS && hi < C.CHORUS_GRAPH_MAX_MS);
+  });
+  it('the last 4 s: 2 swings at 0.50 Hz and 12 at 3.00 Hz; at 3.00 Hz each swing still has ≥ 16 recorded samples', () => {
+    assert.deepEqual([C.CHORUS_GRAPH_SPAN_MS, C.CHORUS_GRAPH_DIV_MS, C.CHORUS_GRAPH_SAMPLES], [4000, 1000, 200]);
+    assert.equal((C.CHORUS_GRAPH_SPAN_MS / 1000) * 0.5, 2);
+    assert.equal((C.CHORUS_GRAPH_SPAN_MS / 1000) * 3, 12);
+    assert.match(tour('graph').line, new RegExp(`over the last ${C.CHORUS_GRAPH_SPAN_MS / 1000} seconds`));
+    assert.ok(C.CHORUS_GRAPH_SAMPLES / ((C.CHORUS_GRAPH_SPAN_MS / 1000) * 3) >= 16);
+  });
+  it('the scope: 3 cycles of the 440 Hz tone (6.8 ms), 1 ms a division; "the waves cover only 7 ms", less than any delay the copy gets (9 ms and up)', () => {
+    assert.equal(C.SCOPE_CYCLES, 3);
+    assert.ok(Math.abs(C.scopeWindowMs(440) - 6.818) < 0.001);
+    assert.equal(C.SCOPE_DIV_MS, 1);
+    assert.equal(Math.round(C.scopeWindowMs(440)), 7);
+    assert.match(tour('graph').line, new RegExp(`The waves cover only ${Math.round(C.scopeWindowMs(440))} ms: too short to show it\\.`));
+    for (const ctr of DELAYS) for (const d of DEPTHS) assert.ok(C.chorusDelayRangeMs(ctr, d)[0] > C.scopeWindowMs(440));
+  });
+  it('STEREO (the STEREO card, step 2’s WHY): each ear’s copy swings a quarter of a swing apart (the engine’s right LFO is lfo + 0.25); the display draws the left ear', () => {
+    const eng = code('modules/ape-dsp/ios/core/Effects.hpp');
+    assert.match(eng, /const double sL = std::sin\(2\.0 \* fx::kPi \* lfo_\);\s*const double sR = std::sin\(2\.0 \* fx::kPi \* \(lfo_ \+ 0\.25\)\);/);
+    assert.match(eng, /L\[i\] = static_cast<float>\(L\[i\] \* \(1\.0 - mix\) \+ wetL \* mix\);\s*R\[i\] = static_cast<float>\(R\[i\] \* \(1\.0 - mix\) \+ wetR \* mix\);/);
+    // The display's delay is the LEFT law: τ = DELAY + DEPTH·6 ms·sin(LFO).
+    assert.ok(Math.abs(C.chorusDelayMs(20, 0.5, Math.PI / 2) - 23) < 1e-12);
+    // "the two copies swing at different moments": the ears' delays agree only twice a cycle.
+    const tauL = (ph: number) => C.chorusDelayMs(20, 0.5, ph);
+    const tauR = (ph: number) => C.chorusDelayMs(20, 0.5, ph + Math.PI / 2);
+    let same = 0;
+    for (let k = 0; k < 3600; k++) if (Math.abs(tauL((k / 3600) * 2 * Math.PI) - tauR((k / 3600) * 2 * Math.PI)) < 0.01) same++;
+    assert.ok(same / 3600 < 0.01, `${same}`);
+    // Step 2's WHY: at MIX 100% one speaker adds the two ears' copies, and they beat (the sum's height swings through 0 at CLASSIC).
+    let lo = Infinity;
+    let hi = 0;
+    for (let k = 0; k < 720; k++) {
+      const ph = (k / 720) * 2 * Math.PI;
+      const h = 2 * Math.abs(Math.cos((Math.PI * 440 * (tauL(ph) - tauR(ph))) / 1000));
+      lo = Math.min(lo, h);
+      hi = Math.max(hi, h);
+    }
+    assert.ok(lo < 0.05 && hi > 1.95, `${lo} … ${hi}`);
+    assert.match(step('chorus.vibrato').why, /At 100% each ear gets only its own copy/);
+  });
+});
+
+describe('11. the display: one model draws the scope, the COPY DELAY graph and its numbers', () => {
+  it('the chorus draws in its own flow (ModFlow): the LFO at the TRUE rate, nothing slowed', () => {
+    assert.match(FLOW, /const lfo = usePhaseClock\(active, rateHz\);/);
+    assert.match(FLOW, /const clock = usePhaseClock\(active, 1\);/);
+    assert.equal((FLOW.match(/usePhaseClock\(/g) ?? []).length, 2);
+    assert.doesNotMatch(FLOW, /Math\.min\(rateHz|CHORUS_SLIP_CAP|lfoVisHz|lfoSlowed|SLOWED/);
+  });
+  it('the scope: the copy and OUT at the engine’s delay of this instant; a trail of CHORUS_TRAIL positions past CHORUS_TRAIL_FROM', () => {
+    assert.match(ANIM, /const CHORUS_TRAIL = 6;/);
+    assert.match(ANIM, /const CHORUS_TRAIL_FROM = 200;/);
+    assert.equal((FLOW.match(/const trail = Math\.abs\(tauNow - tauWas\) \* srcHz < CHORUS_TRAIL_FROM \? 1 : CHORUS_TRAIL;/g) ?? []).length, 2, 'the copy and OUT alike');
+    assert.match(FLOW, /const lfoStep = \(2 \* Math\.PI \* rateHz\) \/ 60;/);
+    assert.match(FLOW, /scopeCopy\(\(x - x0\) \* msPerPx, srcHz, tau\)/);
+    assert.match(FLOW, /scopeOut\(\(x - x0\) \* msPerPx, srcHz, tau, mixV, fbV\)/);
+  });
+  it('the COPY DELAY graph is RECORDED: a drawn stretch never changes when a control moves; NOW is the scope’s delay', () => {
+    assert.match(FLOW, /const hist = useSharedValue<number\[\]>\(\[\]\);/);
+    assert.match(FLOW, /next\.push\(chorusDelayMs\(ctrG\.value, depthG\.value, lfo\.value - turn \* \(nowMs - t\)\)\);\s*next\.shift\(\);/);
+    assert.match(FLOW, /const yNow = yOf\(chorusDelayMs\(ctrG\.value, depthG\.value, lfo\.value\)\);/);
+    assert.match(FLOW, /const f = \(CHORUS_GRAPH_MAX_MS - tau\) \/ msSpan;/);
+    assert.match(FLOW, /const msSpan = CHORUS_GRAPH_MAX_MS - CHORUS_GRAPH_MIN_MS;/);
+  });
+  it('the numbers beside the graph are the model’s: the range and the PITCH BEND PEAK', () => {
+    assert.match(FLOW, /const rangeText = chorusRangeText\(center, depth\);/);
+    assert.match(FLOW, /const pitchText = chorusPitchText\(rateHz, depth\);/);
+    assert.match(FLOW, /\{rangeText\}/);
+    assert.match(FLOW, /\{pitchText\}/);
+  });
+  it('rule 39: every line, scale and graph is named on the drawing, every label at least 9 pt', () => {
+    for (const l of ['ORIGINAL', 'COPY', 'MIX', 'COPY DELAY', 'PITCH BEND PEAK', 'MODEL, NOT MEASURED', 'NOW']) assert.ok(FLOW.includes(l), l);
+    assert.match(FLOW, /\{`\$\{CHORUS_GRAPH_SPAN_MS \/ 1000\} s AGO`\}/);
+    assert.match(FLOW, /\{`\$\{SCOPE_DIV_MS\} ms \/ DIV`\}/);
+    assert.match(FLOW, /\{`\$\{ms\} ms`\}/);
+    assert.match(FLOW, /const note = srcIsNoise \? `\$\{srcHz\} Hz PART OF THE NOISE` : `SCOPE · \$\{srcHz\} Hz TONE`;/);
+    for (const m of FLOW.matchAll(/fontSize: ([0-9.]+) \* ts/g)) assert.ok(Number(m[1]) >= 9, `a ${m[1]} pt label`);
+  });
+});
+
+describe('12. every action a step asks for shows a change (owner 2026-12-04: "always witness something changing")', () => {
+  /** The tallest OUT reaches over one cycle of the tone, at one delay. */
+  const outPeak = (tau: number, mix: number) => {
+    let m = 0;
+    for (let k = 0; k < 200; k++) m = Math.max(m, Math.abs(C.scopeOut((k / 200) * (1000 / 440), 440, tau, mix, 0)));
+    return m;
+  };
+  /** How much the bold line's height changes across the swing (CLASSIC, DELAY 20). */
+  const heightSwing = (mix: number) => {
+    const hs = [...Array(61).keys()].map((i) => outPeak(17 + (6 * i) / 60, mix));
+    return Math.max(...hs) - Math.min(...hs);
+  };
+  it('step 1: at the opening values the bold line gets taller and shorter, the line swings 17.0 to 23.0 ms', () => {
+    assert.ok(heightSwing(0.5) > 0.9, `${heightSwing(0.5)}`);
+    assert.equal(C.chorusRangeText(20, 0.5), '17.0 to 23.0 ms');
+  });
+  it('step 2: MIX 50% → 100% = VIBRATO: the bold line stops changing height; back to 50%: it moves again', () => {
+    assert.ok(heightSwing(1) < 1e-3, 'one height at 100% (to the sampling)');
+    assert.ok(heightSwing(0.5) > 0.9);
+  });
+  it('step 3, from where step 2 leaves the lab (DELAY 20): 35 ms and then 15 ms each move the line on the graph', () => {
+    assert.deepEqual([20, 35, 15].map((ctr) => C.chorusRangeText(ctr, 0.5)), ['17.0 to 23.0 ms', '32.0 to 38.0 ms', '12.0 to 18.0 ms']);
+  });
+  it('step 4, from where step 3 leaves the lab (CLASSIC, DELAY 15): SUBTLE and then DEEP each change the swing and the cents', () => {
+    assert.deepEqual([0.5, 0.2, 1].map((d) => C.chorusRangeText(15, d)), ['12.0 to 18.0 ms', '13.8 to 16.2 ms', '9.0 to 21.0 ms']);
+    assert.deepEqual([0.5, 0.2, 1].map((d) => C.chorusPitchText(0.5, d)), ['16 cents', '7 cents', '33 cents']);
+  });
+  it('step 5, from where step 4 leaves the lab (DEEP, 0.50 Hz): 3.00 Hz packs the waves (2 → 12 in 4 s) and the cents 33 → 208', () => {
+    assert.deepEqual([C.chorusPitchText(0.5, 1), C.chorusPitchText(3, 1)], ['33 cents', '208 cents']);
+    assert.deepEqual([0.5, 3].map((r) => (C.CHORUS_GRAPH_SPAN_MS / 1000) * r), [2, 12]);
+  });
+  it('step 6, from where step 5 leaves the lab (DEEP, 3.00 Hz): 0.50 Hz then CLASSIC: 208 → 33 → 16 cents', () => {
+    assert.deepEqual([C.chorusPitchText(3, 1), C.chorusPitchText(0.5, 1), C.chorusPitchText(0.5, 0.5)], ['208 cents', '33 cents', '16 cents']);
+    assert.equal(step('chorus.back').do, 'Drag the RATE slider back down to 0.50 Hz. Then tap DEPTH and pick CLASSIC.');
   });
 });

@@ -770,7 +770,7 @@ const chorusConfig: FxLabConfig = {
   guide: chorusScreenGuide,
   accuracy: false,
   // Phase 2 (S3 silent path): the lab’s own line says what to watch with sound off.
-  soundOffLine: 'Sound off? The bold line on OUT is what you would hear: watch it swell and thin, then set MIX to 100% and watch it hold.',
+  soundOffLine: 'Sound off? The bold line on OUT is what you would hear: watch it swell and thin, then set MIX to 100% and watch it keep one height.',
   fxId: FX.mod,
   title: 'CHORUS LAB',
   subtitle: 'Detuned voices · Thickening',
@@ -784,9 +784,10 @@ const chorusConfig: FxLabConfig = {
   // the comb graph, not the display above it, and named a CENTER control this
   // lab does not have (its delay key is DELAY).
   exploreCaption:
-    'Display: gray = your voice, blue = the delayed copy, the bold glowing line = what you hear (the two mixed; ' +
-    'its color shows its level). As the slow wobble (the LFO) drifts the delay, the copy slides and the sum swells ' +
-    'and thins — that movement is the chorus. Compare VOICE DELAY on PINK NOISE: on a sine, each setting should sound the same.',
+    'Display: gray = the original sound, blue = the COPY, the bold glowing line = the MIX, what you hear (the two added; ' +
+    'its color shows how loud it is). The copy’s delay keeps swinging, so the copy slides and the mix swells ' +
+    'and thins — that movement is the chorus. The COPY DELAY graph shows the delay over the last 4 seconds. ' +
+    'Compare DELAY on PINK NOISE: on SINE 440 Hz, each setting sounds almost the same.',
   sources: [srcSine(440), SRC_PINK],
   // EVERY PARAM OF A SHARED NODE MUST BE DECLARED HERE. `EffectChain::reset()`
   // only sets param 0 (enabled) to 0 — every other atomic keeps its last
@@ -812,11 +813,19 @@ const chorusConfig: FxLabConfig = {
       ],
       // 0.5 Hz (CH-02, owner 2026-11-15, "build waves 1 thru 3"): at 0.25 Hz one
       // wobble took 4 s, so a quick look saw a still wave; at 0.5 Hz it moves
-      // within 2 s and is still a gentle chorus (under the 0.87 Hz SLOWED cap).
+      // within 2 s and is still a gentle chorus (16 cents of pitch bend on CLASSIC).
       initial: 0.5,
       // The teaching fader: lazy shimmer → seasick on one log sweep.
+      // 0.48 … 0.52 Hz rest on 0.50 Hz (2026-12-04): the guide's steps quote
+      // the PITCH BEND PEAK at 0.50 Hz (7, 16 and 33 cents), and the − / +
+      // keys stepped from 0.51 straight to 0.48, so 0.50 could not be set
+      // again by hand once the slider had moved (walked at 375 x 812).
       fader: {
-        min: 0.1, max: 3, log: true, snap: (v) => Math.round(v * 100) / 100,
+        min: 0.1, max: 3, log: true,
+        snap: (v) => {
+          const r = Math.round(v * 100) / 100;
+          return Math.abs(r - 0.5) < 0.025 ? 0.5 : r;
+        },
         format: (v) => `${v.toFixed(2)} Hz`, formatShort: (v) => `${v.toFixed(2)}Hz`,
       },
     },

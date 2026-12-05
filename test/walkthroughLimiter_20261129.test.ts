@@ -539,7 +539,7 @@ describe('5. the text is always true for what is on screen', () => {
     }
   });
   it('the Tour on another source: the cards about the SOUND EVENT show their restore line; the GR graph, GR PEAK, readouts, SOURCE and PLAY cards need nothing', () => {
-    const line = 'These words are about the SOUND EVENT. Tap SOURCE and pick SOUND EVENT 1 kHz (kilohertz) to see its loud start and its held part.';
+    const line = 'These words are about the SOUND EVENT. Tap SOURCE and pick SOUND EVENT 1 kHz (kilohertz).';
     for (const id of ['display', 'event', 'over', 'rest', 'ceiling', 'rls']) {
       assert.equal(RQ.viewRestore({ kind: 'tour', at: 1, card: tour(id), first: false } as View, START), null, id);
       const r = RQ.viewRestore({ kind: 'tour', at: 1, card: tour(id), first: false } as View, { ...START, source: 'pink' });

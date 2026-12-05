@@ -104,7 +104,7 @@ const NEEDS = {
  *  part; the SINE and the PINK NOISE have no loud start). */
 const EVENT_ON_GLASS: Requirement = {
   rule: { state: 'source', eq: 'burst' },
-  restore: 'These words are about the SOUND EVENT. Tap SOURCE and pick SOUND EVENT 1 kHz (kilohertz) to see its loud start and its held part.',
+  restore: 'These words are about the SOUND EVENT. Tap SOURCE and pick SOUND EVENT 1 kHz (kilohertz).',
   tap: ['key:src', 'chip:src'],
 };
 /** "The loud start is over the line, the held part is under it" holds from

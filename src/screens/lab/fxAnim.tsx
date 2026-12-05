@@ -55,10 +55,16 @@ import { useGuideRegion } from '../../features/lab/screenGuide/guideRegions';
 import { eqBandMarkHz, eqCurvePoints, eqCurveX, eqCurveY } from './fxEqCurve';
 import { usePhaseClock } from './foundations/viz';
 import {
+  CHORUS_GRAPH_DIV_MS,
+  CHORUS_GRAPH_MAX_MS,
+  CHORUS_GRAPH_MIN_MS,
+  CHORUS_GRAPH_SAMPLES,
+  CHORUS_GRAPH_SPAN_MS,
   SCOPE_DIV_MS,
   chorusDelayMs,
-  chorusLfoSlowed,
-  chorusLfoVisHz,
+  chorusPitchText,
+  chorusRangeText,
+  chorusSlideCyclesPerFrame,
   scopeCopy,
   scopeDry,
   scopeOut,
@@ -2411,30 +2417,51 @@ function SpectrumFlow({
 // ──────────────────────────────────────────────────── chorus scope flow ──
 /* A STANDING SCOPE (owner 2026-11-23, "Yes, standing scope", after
  * 2026-11-22: "Once a wave form has happend, it should not become some other
- * waveform later in time...."). The maths lives in ./chorusScope.ts.
+ * waveform later in time...."), and under OUT the COPY DELAY graph
+ * (2026-12-04, to the standard the owner signed off for Compression that
+ * day). The maths lives in ./chorusScope.ts.
  *
- * The glass is a triggered oscilloscope: SCOPE_CYCLES true cycles of the
- * source tone (3 × 440 Hz = 6.8 ms of real signal), time running left to
- * right from the trigger at the left edge, faint divisions every 1 ms. The
- * dry tone (gray, IN and again faint past the stage) is triggered on its own
- * rising zero crossing and stands still. The copy (blue) is that tone τ later
- * — the delay the engine runs at THIS instant (Effects.hpp ModEffect, chorus:
- * τ = centerMs + depth·6 ms·sin(LFO)) — so its crests sit to the RIGHT of the
- * dry crests (later in time). OUT (amber) is the engine's mix of the two at
- * this instant. As the LFO moves τ, the copy slides against the still dry
- * tone and OUT swells and thins in place. Nothing scrolls, so there is no
- * drawn history that could change.
+ * THE SCOPE (the top box) is a triggered oscilloscope: SCOPE_CYCLES true
+ * cycles of the source tone (3 × 440 Hz = 6.8 ms of real signal), time
+ * running left to right from the trigger at the left edge, faint divisions
+ * every 1 ms. The original (gray, IN and again faint past the stage) is
+ * triggered on its own rising zero crossing and stands still. The copy (blue)
+ * is that tone τ later — the delay the engine runs at THIS instant
+ * (Effects.hpp ModEffect, chorus: τ = centerMs + depth·6 ms·sin(LFO)) — so
+ * its crests sit to the RIGHT of the original's (later in time). The mix
+ * (bold, colored by its level) is the engine's mix of the two at this
+ * instant. As the LFO moves τ the copy slides against the still original and
+ * the mix gets taller and shorter in place. Each line is named on the drawing
+ * (rule 39: ORIGINAL, COPY, MIX).
+ *
+ * NOTHING IS SLOWED (2026-12-04; the old picture capped the drawn LFO and
+ * said LFO SLOWED, so RATE stopped showing above 0.87 Hz). The LFO on the
+ * glass is the true RATE. At fast, deep settings the copy slides a large part
+ * of a cycle between two frames; a single line would strobe. So each frame
+ * draws the positions the copy passed through since the last frame, as a real
+ * scope's screen does: at gentle settings they lie on one crisp line, at
+ * RATE 3 Hz on DEEP they fan out into a blur.
+ *
+ * THE COPY DELAY GRAPH (under OUT, as the dynamics labs draw GR under OUT) is
+ * a strip chart of τ: NOW at its right edge, CHORUS_GRAPH_SPAN_MS of history
+ * to the left, on a fixed 5 to 45 ms scale. DELAY sets its height, DEPTH how
+ * far it swings, RATE how often: every control of the lab shows on the
+ * display (rule 38). Its history is RECORDED, sample by sample, so a stretch
+ * that has been drawn never changes shape when a control moves (the owner's
+ * 2026-11-22 rule). Beside it: the delay's range, and the most the copy's
+ * pitch is bent, in cents (chorusPitchBendCents).
  *
  * Grading fix 2026-10-16 (Chorus 5.0 D) still holds: the lag is the TRUE
  * φ = 2π·f·τ — for 440 Hz and 20 ms, 8.8 cycles, 0.8 of a cycle on screen;
- * at CLASSIC depth the LFO sweeps it ±1.32 cycles (the beating you hear).
- * At fast, deep settings the copy would slide 2π·f·(depth·6 ms)·2π·rate rad/s
- * at peak — at 440 Hz, depth 1, 3 Hz, ~0.8 of a cycle per frame, which strobes
- * and can seem to run backwards. The DRAWN LFO is capped so the slide stays
- * readable (≤ 45 rad/s, chorusLfoVisHz), and the glass says LFO SLOWED. */
+ * at CLASSIC depth the LFO sweeps it ±1.32 cycles (the beating you hear). */
+/** Positions of the copy drawn per frame (the scope's persistence). */
+const CHORUS_TRAIL = 6;
+/** The trail is drawn once the copy moves more than a fifth of a cycle of the
+ *  tone between two frames (Δτ in ms × Hz = thousandths of a cycle): below
+ *  that one crisp line reads better. */
+const CHORUS_TRAIL_FROM = 200;
 function ModFlow({
   w,
-  h,
   active,
   label,
   rateHz,
@@ -2446,7 +2473,6 @@ function ModFlow({
   srcIsNoise,
 }: {
   w: number;
-  h: number;
   active: boolean;
   label: string;
   rateHz: number;
@@ -2460,10 +2486,20 @@ function ModFlow({
   srcHz: number;
   srcIsNoise?: boolean;
 }) {
+  const ts = useStageTextScale();
+  // The Compression display's layout, constant for constant: tall where the
+  // glass has the room (the M glass), compact on a short phone's S glass.
+  const glassH = useContext(StageGlassUnitsH);
+  const tall = glassH >= COMP_FLOW_TALL_H - 1;
+  const fillH = tall ? Math.max(COMP_FLOW_TALL_H, Math.floor(glassH)) : COMP_FLOW_H;
+  const hw = tall ? Math.round((fillH - COMP_GR_GAP) * (COMP_WAVE_TALL_H / (COMP_WAVE_TALL_H + COMP_GR_TALL_H))) : COMP_WAVE_H;
+  const grH = tall ? fillH - COMP_GR_GAP - hw : COMP_GR_H;
+  const plotH = tall ? grH - (COMP_GR_TALL_H - COMP_GR_PLOT_TALL_H) : COMP_GR_PLOT_H;
   const stageX = w * STAGE_FRAC;
-  const lfoVisHz = chorusLfoVisHz(rateHz, depth, srcHz);
-  const lfoSlowed = chorusLfoSlowed(rateHz, depth, srcHz);
-  const lfo = usePhaseClock(active, lfoVisHz); // the drawn LFO (capped, see above)
+  /** The LFO at the TRUE rate (phase-continuous through a RATE drag). */
+  const lfo = usePhaseClock(active, rateHz);
+  /** Seconds × 2π: the strip chart's time base. */
+  const clock = usePhaseClock(active, 1);
   const depthG = useGlide(depth);
   const ctrG = useGlide(center);
   const mixG = useGlide(mix);
@@ -2471,83 +2507,273 @@ function ModFlow({
   /** The trigger: t = 0 at the left edge of IN. */
   const x0 = 6;
   const msPerPx = scopeWindowMs(srcHz) / w;
-  const A = h * 0.32;
+  /** The waves' own line, between the top row and the bottom row. */
+  const mid = (COMP_TOP_ROW + hw - COMP_BOT_ROW) / 2;
+  const A = ((hw - COMP_TOP_ROW - COMP_BOT_ROW) / 2) * 0.94;
   const inX1 = stageX - 10;
   const outX0 = stageX + 10;
   const outX1 = w - 6;
 
-  // The triggered dry tone: built once per layout — it never moves.
+  // The triggered original: built once per layout — it never moves.
   const { inPath, dryOutPath } = useMemo(() => {
     const line = (xa: number, xb: number) => {
       const p = Skia.Path.Make();
       const N = 52;
       for (let i = 0; i <= N; i++) {
         const x = xa + ((xb - xa) * i) / N;
-        const y = h / 2 - A * scopeDry((x - x0) * msPerPx, srcHz);
+        const y = mid - A * scopeDry((x - x0) * msPerPx, srcHz);
         if (i === 0) p.moveTo(x, y);
         else p.lineTo(x, y);
       }
       return p;
     };
     return { inPath: line(x0, inX1), dryOutPath: line(outX0, outX1) };
-  }, [h, A, msPerPx, srcHz, inX1, outX0, outX1]);
+  }, [mid, A, msPerPx, srcHz, inX1, outX0, outX1]);
 
   // The graticule: one faint division per millisecond from the trigger.
   const grid = useMemo(() => {
     const p = Skia.Path.Make();
     const divPx = SCOPE_DIV_MS / msPerPx;
     for (let x = x0; x <= w - 4; x += divPx) {
-      p.moveTo(x, 22);
-      p.lineTo(x, h - 18);
+      p.moveTo(x, COMP_TOP_ROW);
+      p.lineTo(x, hw - COMP_BOT_ROW);
     }
     return p;
-  }, [msPerPx, w, h]);
+  }, [msPerPx, w, hw]);
+
+  /** How far the LFO turns between two frames (60 a second), radians. */
+  const lfoStep = (2 * Math.PI * rateHz) / 60;
+  /** The copy's fastest slide between two frames, in cycles of the tone. */
+  const slide = chorusSlideCyclesPerFrame(rateHz, depth, srcHz);
+  /** A fanned-out line is drawn fainter, as a blur is. */
+  const blur = Math.min(1, slide / 0.4);
 
   const copyPath = useDerivedValue(() => {
-    const tau = chorusDelayMs(ctrG.value, depthG.value, lfo.value);
     const p = Skia.Path.Make();
-    const N = 52;
-    for (let i = 0; i <= N; i++) {
-      const x = outX0 + ((outX1 - outX0) * i) / N;
-      const y = h / 2 - A * scopeCopy((x - x0) * msPerPx, srcHz, tau);
-      if (i === 0) p.moveTo(x, y);
-      else p.lineTo(x, y);
+    const N = 44;
+    const tauNow = chorusDelayMs(ctrG.value, depthG.value, lfo.value);
+    const tauWas = chorusDelayMs(ctrG.value, depthG.value, lfo.value - lfoStep);
+    // One crisp line while the copy moves less than a fifth of a cycle between frames.
+    const trail = Math.abs(tauNow - tauWas) * srcHz < CHORUS_TRAIL_FROM ? 1 : CHORUS_TRAIL;
+    for (let k = 0; k < trail; k++) {
+      const tau = chorusDelayMs(ctrG.value, depthG.value, lfo.value - (lfoStep * k) / trail);
+      for (let i = 0; i <= N; i++) {
+        const x = outX0 + ((outX1 - outX0) * i) / N;
+        const y = mid - A * scopeCopy((x - x0) * msPerPx, srcHz, tau);
+        if (i === 0) p.moveTo(x, y);
+        else p.lineTo(x, y);
+      }
     }
     return p;
-  }, [lfo, depthG, ctrG, outX0, outX1, h, A, msPerPx, srcHz]);
+  }, [lfo, depthG, ctrG, outX0, outX1, mid, A, msPerPx, srcHz, lfoStep]);
 
   const outPath = useDerivedValue(() => {
-    const tau = chorusDelayMs(ctrG.value, depthG.value, lfo.value);
     const mixV = mixG.value;
     const fbV = fbG.value;
     const p = Skia.Path.Make();
-    const N = 52;
-    for (let i = 0; i <= N; i++) {
-      const x = outX0 + ((outX1 - outX0) * i) / N;
-      const y = h / 2 - A * scopeOut((x - x0) * msPerPx, srcHz, tau, mixV, fbV);
-      if (i === 0) p.moveTo(x, y);
-      else p.lineTo(x, y);
+    const N = 44;
+    const tauNow = chorusDelayMs(ctrG.value, depthG.value, lfo.value);
+    const tauWas = chorusDelayMs(ctrG.value, depthG.value, lfo.value - lfoStep);
+    const trail = Math.abs(tauNow - tauWas) * srcHz < CHORUS_TRAIL_FROM ? 1 : CHORUS_TRAIL;
+    for (let k = 0; k < trail; k++) {
+      const tau = chorusDelayMs(ctrG.value, depthG.value, lfo.value - (lfoStep * k) / trail);
+      for (let i = 0; i <= N; i++) {
+        const x = outX0 + ((outX1 - outX0) * i) / N;
+        const y = mid - A * scopeOut((x - x0) * msPerPx, srcHz, tau, mixV, fbV);
+        if (i === 0) p.moveTo(x, y);
+        else p.lineTo(x, y);
+      }
     }
     return p;
-  }, [lfo, depthG, ctrG, mixG, fbG, outX0, outX1, h, A, msPerPx, srcHz]);
+  }, [lfo, depthG, ctrG, mixG, fbG, outX0, outX1, mid, A, msPerPx, srcHz, lfoStep]);
 
-  const note = lfoSlowed ? `${srcHz} Hz · LFO SLOWED` : srcIsNoise ? `${srcHz} Hz PART OF THE NOISE` : `SCOPE · ${srcHz} Hz TONE`;
+  // ── the COPY DELAY graph ──
+  const gx0 = outX0;
+  const gx1 = outX1;
+  const gLen = gx1 - gx0;
+  const stepMs = CHORUS_GRAPH_SPAN_MS / CHORUS_GRAPH_SAMPLES;
+  const stepPx = gLen / CHORUS_GRAPH_SAMPLES;
+  const msSpan = CHORUS_GRAPH_MAX_MS - CHORUS_GRAPH_MIN_MS;
+  /** The recorded delays, oldest first, one every stepMs. */
+  const hist = useSharedValue<number[]>([]);
+  /** The clock time of the newest recorded sample, ms. */
+  const histT = useSharedValue(0);
+  useAnimatedReaction(
+    () => clock.value,
+    (c) => {
+      const nowMs = (c / (2 * Math.PI)) * 1000;
+      const turn = (2 * Math.PI * rateHz) / 1000; // LFO radians per ms
+      const a = hist.value;
+      if (a.length !== CHORUS_GRAPH_SAMPLES || nowMs - histT.value > CHORUS_GRAPH_SPAN_MS || nowMs < histT.value) {
+        // The first frame (or a long pause): the LFO was running all along,
+        // so the chart starts with what it had drawn by now.
+        const seed: number[] = [];
+        for (let i = 0; i < CHORUS_GRAPH_SAMPLES; i++) {
+          seed.push(chorusDelayMs(ctrG.value, depthG.value, lfo.value - turn * (CHORUS_GRAPH_SAMPLES - 1 - i) * stepMs));
+        }
+        hist.value = seed;
+        histT.value = nowMs;
+        return;
+      }
+      if (nowMs - histT.value < stepMs) return;
+      const next = a.slice();
+      let t = histT.value;
+      while (nowMs - t >= stepMs) {
+        t += stepMs;
+        next.push(chorusDelayMs(ctrG.value, depthG.value, lfo.value - turn * (nowMs - t)));
+        next.shift();
+      }
+      hist.value = next;
+      histT.value = t;
+    },
+    [rateHz, stepMs],
+  );
+  const delayPath = useDerivedValue(() => {
+    const p = Skia.Path.Make();
+    const a = hist.value;
+    const n = a.length;
+    const nowMs = (clock.value / (2 * Math.PI)) * 1000;
+    const yOf = (tau: number) => {
+      const f = (CHORUS_GRAPH_MAX_MS - tau) / msSpan;
+      return COMP_GR_Y0 + plotH * (f < 0 ? 0 : f > 1 ? 1 : f);
+    };
+    const lead = Math.min(1, Math.max(0, (nowMs - histT.value) / stepMs));
+    let started = false;
+    for (let i = 0; i < n; i++) {
+      const x = gx1 - (n - 1 - i + lead) * stepPx;
+      if (x < gx0) continue;
+      if (!started) {
+        p.moveTo(x, yOf(a[i]));
+        started = true;
+      } else p.lineTo(x, yOf(a[i]));
+    }
+    // …and NOW, at the right edge: the delay the scope above is drawing.
+    const yNow = yOf(chorusDelayMs(ctrG.value, depthG.value, lfo.value));
+    if (started) p.lineTo(gx1, yNow);
+    else p.moveTo(gx1, yNow);
+    return p;
+  }, [clock, hist, histT, lfo, ctrG, depthG, gx0, gx1, stepPx, stepMs, plotH, msSpan]);
 
+  /** The graph's grid: a line every 10 ms of delay, a division every second. */
+  const graphGrid = useMemo(() => {
+    const p = Skia.Path.Make();
+    for (let ms = 10; ms <= 40; ms += 10) {
+      const y = COMP_GR_Y0 + (plotH * (CHORUS_GRAPH_MAX_MS - ms)) / msSpan;
+      p.moveTo(gx0, y);
+      p.lineTo(gx1, y);
+    }
+    const divPx = (gLen * CHORUS_GRAPH_DIV_MS) / CHORUS_GRAPH_SPAN_MS;
+    for (let x = gx1; x >= gx0 - 0.5; x -= divPx) {
+      p.moveTo(x, COMP_GR_Y0);
+      p.lineTo(x, COMP_GR_Y0 + plotH);
+    }
+    return p;
+  }, [gx0, gx1, gLen, plotH, msSpan]);
+
+  const note = srcIsNoise ? `${srcHz} Hz PART OF THE NOISE` : `SCOPE · ${srcHz} Hz TONE`;
+  const rangeText = chorusRangeText(center, depth);
+  const pitchText = chorusPitchText(rateHz, depth);
+
+  // The walk lights the chorus's parts by name, so the spots stay right at
+  // every size (rule 41).
+  const waveRef = useRef<View>(null);
+  const inRef = useRef<View>(null);
+  const outRef = useRef<View>(null);
+  const graphRef = useRef<View>(null);
+  const pitchRef = useRef<View>(null);
+  const noteRef = useRef<View>(null);
+  useGuideRegion('chorus.wave', waveRef);
+  useGuideRegion('chorus.in', inRef);
+  useGuideRegion('chorus.out', outRef);
+  useGuideRegion('chorus.graph', graphRef);
+  useGuideRegion('chorus.pitch', pitchRef);
+  useGuideRegion('chorus.note', noteRef);
+
+  const gut = gx0 - 6;
+  const lbl = (left: number, top: number, width: number, align: 'left' | 'right' | 'center') => ({
+    left: left * ts, top: top * ts, width: width * ts, textAlign: align, fontSize: 9 * ts,
+  });
+  const floorY = COMP_GR_Y0 + plotH;
+  const yMs = (ms: number) => COMP_GR_Y0 + (plotH * (CHORUS_GRAPH_MAX_MS - ms)) / msSpan;
+  const keyLine = (color: string, thick: number) => <View style={{ width: 10 * ts, height: thick * ts, backgroundColor: color, borderRadius: thick * ts }} />;
   return (
-    <FlowScene
-      w={w}
-      h={h}
-      label={label}
-      note={note}
-      noteColor={DIM}
-      overlay={<GlassText x={w - 8} y={h - 16} align="right" size={10} w={80} text={`${SCOPE_DIV_MS} ms / DIV`} />}
-    >
-      <Path path={grid} color={FRAME} style="stroke" strokeWidth={1} opacity={0.9} />
-      <Path path={inPath} color={DIM} style="stroke" strokeWidth={1.4} opacity={0.85} />
-      <Path path={dryOutPath} color={DIM} style="stroke" strokeWidth={1.1} opacity={0.5} />
-      <Path path={copyPath} color={BLUE} style="stroke" strokeWidth={1.2} opacity={0.8} />
-      <FlowGlow path={outPath} gradH={h} />
-    </FlowScene>
+    <View>
+      <View ref={waveRef} collapsable={false}>
+        <FlowScene
+          w={w}
+          h={hw}
+          label={label}
+          zeroY={mid}
+          overlay={
+            <>
+              {/* Each line is named on the drawing (rule 39): the original on
+                  IN, the copy and the mix on OUT, in the top row. */}
+              <View style={[flowStyles.keyRow, flowStyles.noteChip, { left: 44 * ts, top: 7 * ts, maxWidth: Math.max(0, inX1 - 42) * ts, gap: 3 * ts, paddingHorizontal: 2 * ts, borderRadius: 3 * ts }]}>
+                {keyLine(DIM, 1.4)}
+                <Text style={[flowStyles.keyTxt, { fontSize: 9 * ts, color: DIM }]} {...fitValue(9 * ts)}>
+                  ORIGINAL
+                </Text>
+              </View>
+              <View style={[flowStyles.keyRow, flowStyles.noteChip, { left: (outX0 + 2) * ts, top: 7 * ts, maxWidth: Math.max(0, outX1 - outX0 - 50) * ts, gap: 3 * ts, paddingHorizontal: 2 * ts, borderRadius: 3 * ts }]}>
+                {keyLine(BLUE, 1.4)}
+                <Text style={[flowStyles.keyTxt, { fontSize: 9 * ts, color: BLUE }]} {...fitValue(9 * ts)}>
+                  COPY
+                </Text>
+                <View style={{ width: 3 * ts }} />
+                {keyLine(AMBER, 2.4)}
+                <Text style={[flowStyles.keyTxt, { fontSize: 9 * ts, color: AMBER }]} {...fitValue(9 * ts)}>
+                  MIX
+                </Text>
+              </View>
+              <Text style={[flowStyles.note, flowStyles.noteChip, { fontSize: 9 * ts, right: (w - outX1 + 2) * ts, bottom: 2 * ts, color: DIM, paddingHorizontal: 2 * ts, borderRadius: 3 * ts }]} {...fitValue(9 * ts)}>
+                {`${SCOPE_DIV_MS} ms / DIV`}
+              </Text>
+              <Text style={[flowStyles.note, flowStyles.noteChip, { fontSize: 10 * ts, left: 6 * ts, bottom: 2 * ts, color: DIM, paddingHorizontal: 2 * ts, borderRadius: 3 * ts }]} {...fitValue(10 * ts)}>
+                {note}
+              </Text>
+            </>
+          }
+        >
+          <Path path={grid} color={FRAME} style="stroke" strokeWidth={1} opacity={0.9} />
+          <Path path={inPath} color={DIM} style="stroke" strokeWidth={1.4} opacity={0.85} />
+          <Path path={dryOutPath} color={DIM} style="stroke" strokeWidth={1.1} opacity={0.5} />
+          <Path path={copyPath} color={BLUE} style="stroke" strokeWidth={1.2} opacity={0.8 - 0.4 * blur} />
+          <FlowGlow path={outPath} gradH={hw} gradY={[mid - A, mid + A]} opacity={1 - 0.45 * blur} />
+        </FlowScene>
+        <View ref={inRef} collapsable={false} pointerEvents="none" style={{ position: 'absolute', left: 0, top: 0, width: (stageX - 8) * ts, height: hw * ts }} />
+        <View ref={outRef} collapsable={false} pointerEvents="none" style={{ position: 'absolute', left: (stageX + 8) * ts, top: 0, width: (w - stageX - 8) * ts, height: hw * ts }} />
+        <View ref={noteRef} collapsable={false} pointerEvents="none" style={{ position: 'absolute', left: 2 * ts, top: (hw - COMP_BOT_ROW - 2) * ts, width: (stageX - 10) * ts, height: (COMP_BOT_ROW + 2) * ts }} />
+      </View>
+      <View ref={graphRef} collapsable={false} style={{ width: w * ts, height: grH * ts, marginTop: COMP_GR_GAP * ts }}>
+        <Canvas style={{ position: 'absolute', width: w * ts, height: grH * ts }}>
+          <Group transform={[{ scale: ts }]}>
+            <RoundedRect x={0} y={0} width={w} height={grH} r={6} color={BG} />
+            <Path path={graphGrid} color={FRAME} style="stroke" strokeWidth={1} />
+            {/* The copy's delay, in the copy's own color (one quantity, one color). */}
+            <Path path={delayPath} color={BLUE} style="stroke" strokeWidth={1.5} strokeJoin="round" />
+            <RoundedRect x={0.5} y={0.5} width={w - 1} height={grH - 1} r={5.5} color={FRAME} style="stroke" strokeWidth={1} />
+          </Group>
+        </Canvas>
+        <Text style={[flowStyles.note, { fontSize: 10 * ts, left: 6 * ts, top: 1 * ts, color: BLUE }]}>COPY DELAY</Text>
+        <Text {...fitValue(10 * ts)} style={[flowStyles.tag, { fontSize: 10 * ts, letterSpacing: 0.5 * ts, left: 6 * ts, top: 14 * ts, width: (gut - 40) * ts, color: BLUE }]}>
+          {rangeText}
+        </Text>
+        <View ref={pitchRef} collapsable={false} pointerEvents="none" style={{ position: 'absolute', left: 4 * ts, top: 27 * ts, width: (gut - 40) * ts, height: 25 * ts }} />
+        <Text style={[flowStyles.stripDim, lbl(6, 28, gut - 40, 'left'), { color: AMBER }]}>PITCH BEND PEAK</Text>
+        <Text {...fitValue(10 * ts)} style={[flowStyles.tag, { fontSize: 10 * ts, letterSpacing: 0.5 * ts, left: 6 * ts, top: 39 * ts, width: (gut - 40) * ts, color: AMBER }]}>
+          {pitchText}
+        </Text>
+        {/* The short glass has no room for this line under the cents (walked at
+            375 x 667, 2026-12-04): a cropped display drops a label, never a
+            number. The line under the display says it is a model. */}
+        {tall ? <Text style={[flowStyles.stripDim, lbl(6, 53, gut - 40, 'left')]}>MODEL, NOT MEASURED</Text> : null}
+        {(tall ? [40, 30, 20, 10] : [40, 20]).map((ms) => (
+          <Text key={ms} style={[flowStyles.stripTxt, lbl(gut - 40, yMs(ms) - 6, 38, 'right')]}>{`${ms} ms`}</Text>
+        ))}
+        <Text style={[flowStyles.stripDim, lbl(gx0, floorY + 1, 60, 'left')]}>{`${CHORUS_GRAPH_SPAN_MS / 1000} s AGO`}</Text>
+        <Text style={[flowStyles.stripDim, lbl(gx1 - 50, floorY + 1, 50, 'right')]}>NOW</Text>
+      </View>
+    </View>
   );
 }
 
@@ -3887,7 +4113,6 @@ function FlowBody({ model, w, active, grDb, clickAnchor, grLive }: { model: FxAn
       return (
         <ModFlow
           w={w}
-          h={h}
           active={active}
           label={label}
           rateHz={model.rateHz}

@@ -244,7 +244,8 @@ describe('decision 20: RATIO and THRESH show on the compressor’s CLICK', () =>
 
 describe('decision 21: chorus VOICE DELAY points at PINK NOISE', () => {
   it('the caption and the guide say so, and only as far as is known', () => {
-    assert.match(configOf('chorusConfig'), /Compare VOICE DELAY on PINK NOISE: on a sine, each setting should sound the same\./);
+    // 2026-12-04 (Chorus guide): the caption names the key DELAY and the sine SINE 440 Hz; still hedged ("almost").
+    assert.match(configOf('chorusConfig'), /Compare DELAY on PINK NOISE: on SINE 440 Hz, each setting sounds almost the same\./);
     assert.match(guide('chorusScreenGuides.ts'), /Compare DELAY on PINK NOISE: on a sine, each setting should sound the same\./);
     assert.match(configOf('chorusConfig'), /sources: \[srcSine\(440\), SRC_PINK\]/);
   });

@@ -728,6 +728,12 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-12-04 18:04 · ccode · d6d61ab6
+changed: Limiter guide (step by step) to the Compression standard: its own display (fxAnim.tsx LimitFlow: IN, LIMIT, OUT with the dashed CEILING line and a GR graph that follows RLS), its own model (new src/screens/lab/limiterEventGr.ts, the engine’s own law), an 11-card tour and six steps, EXPLORE help page rewritten; SOUND EVENT 1 kHz is the first SOURCE (revises LIM-05 of 2026-11-15) and RLS opens at 30 ms (was 120); walkthroughLimiter test rewritten
+affects other side: nothing (JS, learner text and tests; no server, no native code). Compression’s and Gate’s drawings and learner text are not changed. Nothing is published. Not heard on a phone.
+needs: nothing.
+
+
 ### 2026-12-04 17:05 · ccode · 15ffa7a8
 changed: Guide cards: READ MORE keeps its place where a phone has room; a WHY with no room at all is reachable (every lab); Gate step 6 NOTICE back on two lines
 affects other side: nothing (the guide card's layout in JS, one Gate learner line, tests; no server, no native code). Nothing is published. Not heard on a phone.

@@ -23,8 +23,10 @@
  * 440 Hz tone: the dry tone stands still, the copy is the tone delayed by the
  * engine's delay at this instant (behind it in time), OUT is the engine's mix
  * at this instant. Nothing scrolls, so nothing drawn earlier can change; the
- * copy slides and OUT swells in place at the (drawn) LFO rate. The maths is
- * imported from src/screens/lab/chorusScope.ts, which ModFlow runs.
+ * copy slides and OUT swells in place at the TRUE LFO rate (2026-12-04:
+ * nothing on the display is slowed; a copy that moves too far between two
+ * frames is drawn as a trail of positions, the blur a real scope shows). The
+ * maths is imported from src/screens/lab/chorusScope.ts, which ModFlow runs.
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -146,7 +148,9 @@ describe('Chorus lab · a standing (triggered) scope: nothing drawn earlier can 
     assert.ok(Math.abs(C.scopeWindowMs(F) - 6.82) < 0.01);
     assert.equal(C.SCOPE_DIV_MS, 1);
     assert.match(MOD, /const divPx = SCOPE_DIV_MS \/ msPerPx;/);
-    assert.match(MOD, /<GlassText x=\{w - 8\} y=\{h - 16\} align="right" size=\{10\} w=\{80\} text=\{`\$\{SCOPE_DIV_MS\} ms \/ DIV`\} \/>/);
+    // The division label: one Text on the glass, 9 pt × the glass scale (never below 9 pt).
+    assert.match(MOD, /\{ fontSize: 9 \* ts,[^}]*\}\]\} \{\.\.\.fitValue\(9 \* ts\)\}>\s*\{`\$\{SCOPE_DIV_MS\} ms \/ DIV`\}\s*<\/Text>/);
+    assert.equal((MOD.match(/ms \/ DIV/g) ?? []).length, 1, 'labelled once');
   });
 
   it('the dry tone is triggered on its rising zero crossing and is the same on every frame', () => {
@@ -192,37 +196,84 @@ describe('Chorus lab · a standing (triggered) scope: nothing drawn earlier can 
   });
 
   it('RATE sets how fast the copy slides (proportionally), DEPTH how far (proportionally)', () => {
+    // Across the WHOLE RATE range (0.1–3 Hz): nothing is capped, so the slide
+    // is linear in RATE everywhere.
     for (const depth of [0.2, 0.5, 1]) {
       const r1 = 0.1;
-      for (const r2 of [0.2, 0.3, 0.4]) {
-        assert.ok(!C.chorusLfoSlowed(r2, depth, F), 'below the cap');
-        const k = C.chorusPeakSlideMsPerS(r2, depth, F) / C.chorusPeakSlideMsPerS(r1, depth, F);
+      for (const r2 of [0.2, 0.5, 1, 2, 3]) {
+        const k = C.chorusSlideCyclesPerFrame(r2, depth, F) / C.chorusSlideCyclesPerFrame(r1, depth, F);
         assert.ok(near(k, r2 / r1, 1e-9), `depth ${depth}: ${r2} vs ${r1} Hz`);
       }
     }
     const swing = (d: number) => C.chorusDelayMs(20, d, Math.PI / 2) - 20;
     assert.ok(near(swing(0.2), 1.2) && near(swing(0.5), 3) && near(swing(1), 6));
-    assert.ok(near(C.chorusPeakSlideMsPerS(0.3, 1, F) / C.chorusPeakSlideMsPerS(0.3, 0.5, F), 2, 1e-9));
+    // Linear in DEPTH, at any RATE.
+    for (const rate of [0.1, 0.5, 3]) {
+      assert.ok(near(C.chorusSlideCyclesPerFrame(rate, 1, F) / C.chorusSlideCyclesPerFrame(rate, 0.5, F), 2, 1e-9));
+      assert.ok(near(C.chorusSlideCyclesPerFrame(rate, 1, F) / C.chorusSlideCyclesPerFrame(rate, 0.2, F), 5, 1e-9));
+    }
+    // The slide is the steepest change of the engine's law, per 60th of a second, in cycles:
+    // dτ/dt max = 2π·RATE·swing → × F Hz / 1000 / 60.
+    const direct = (rate: number, depth: number) => (2 * Math.PI * rate * 6 * depth * F) / 1000 / 60;
+    for (const [rate, depth] of [[0.5, 0.5], [3, 1], [0.1, 0.2]] as const) {
+      assert.ok(near(C.chorusSlideCyclesPerFrame(rate, depth, F), direct(rate, depth), 1e-9), `${rate} Hz depth ${depth}`);
+    }
+    // The drawing turns the LFO by RATE per frame, not by a slowed rate.
+    assert.match(MOD, /const lfoStep = \(2 \* Math\.PI \* rateHz\) \/ 60;/);
+    assert.match(MOD, /const slide = chorusSlideCyclesPerFrame\(rateHz, depth, srcHz\);/);
   });
 
-  it('the drawn slide never strobes (≤ 45 rad/s), and LFO SLOWED shows exactly when the cap bites (0.864 Hz at CLASSIC)', () => {
+  it('the drawn slide never strobes: a copy that jumps more than a fifth of a cycle per frame is drawn as a 6-position trail, and nothing is slowed', () => {
+    // The strobe protection is the trail, not a slowed LFO.
+    assert.match(ANIM, /^const CHORUS_TRAIL = 6;$/m);
+    assert.match(ANIM, /^const CHORUS_TRAIL_FROM = 200;$/m);
+    const TRAIL = 6;
+    const FROM = 200; // Δτ ms × Hz = thousandths of a cycle → 0.2 cycle
+    // The rule, on both the COPY and OUT traces, and each trail position steps the LFO back evenly.
+    const rule = /const trail = Math\.abs\(tauNow - tauWas\) \* srcHz < CHORUS_TRAIL_FROM \? 1 : CHORUS_TRAIL;/g;
+    assert.equal((MOD.match(rule) ?? []).length, 2, 'the trail rule on COPY and on OUT');
+    assert.equal(
+      (MOD.match(/const tau = chorusDelayMs\(ctrG\.value, depthG\.value, lfo\.value - \(lfoStep \* k\) \/ trail\);/g) ?? []).length,
+      2,
+    );
+    assert.equal((MOD.match(/const tauWas = chorusDelayMs\(ctrG\.value, depthG\.value, lfo\.value - lfoStep\);/g) ?? []).length, 2);
+    // Model the drawing: at every RATE, DEPTH and LFO phase, the step between two drawn
+    // positions of the copy (one per frame, or one per trail position) is under 0.2 cycle.
+    const lfoStep = (rate: number) => (2 * Math.PI * rate) / 60;
+    let trailSeen = false;
+    let crispSeen = false;
     for (const depth of [0.2, 0.5, 1]) {
-      for (const rate of [0.1, 0.5, 1, 3]) {
-        const radPerS = (2 * Math.PI * F * C.chorusPeakSlideMsPerS(rate, depth, F)) / 1000;
-        assert.ok(radPerS <= 45 + 1e-9, `${rate} Hz depth ${depth}: ${radPerS}`);
-        assert.equal(C.chorusLfoSlowed(rate, depth, F), C.chorusLfoVisHz(rate, depth, F) < rate - 1e-6);
+      for (const rate of [0.1, 0.5, 1, 2, 3]) {
+        for (let s = 0; s < 64; s++) {
+          const ph = (s / 64) * 2 * Math.PI;
+          const tauNow = C.chorusDelayMs(20, depth, ph);
+          const tauWas = C.chorusDelayMs(20, depth, ph - lfoStep(rate));
+          const trail = Math.abs(tauNow - tauWas) * F < FROM ? 1 : TRAIL;
+          if (trail > 1) trailSeen = true;
+          else crispSeen = true;
+          const each = (Math.abs(tauNow - tauWas) * F) / 1000 / trail; // cycles between drawn positions
+          assert.ok(each < 0.2, `${rate} Hz depth ${depth} phase ${s}: ${each.toFixed(3)} cycle`);
+        }
       }
     }
-    const cap = 45 / C.chorusSlipPerHz(F, 0.5);
-    assert.ok(Math.abs(cap - 0.864) < 0.001);
-    assert.ok(!C.chorusLfoSlowed(0.5, 0.5, F), 'the start setting is not slowed');
-    assert.ok(C.chorusLfoSlowed(0.87, 0.5, F));
+    assert.ok(trailSeen && crispSeen, 'both faces occur across the controls');
+    // At the start setting (0.50 Hz, CLASSIC) the copy is one crisp line everywhere.
+    assert.ok(C.chorusSlideCyclesPerFrame(0.5, 0.5, F) * 1000 < FROM, 'the start setting draws one crisp line');
+    // At 3 Hz on DEEP the copy jumps about 0.83 cycle per frame at its fastest; the trail splits that into steps under 0.2.
+    const fast = C.chorusSlideCyclesPerFrame(3, 1, F);
+    assert.ok(Math.abs(fast - 0.829) < 0.001, `${fast}`);
+    assert.ok(fast * 1000 >= FROM && fast / TRAIL < 0.2);
+    // No slowed rate exists anywhere.
+    assert.doesNotMatch(ANIM, /chorusLfoVisHz|chorusLfoSlowed|chorusPeakSlideMsPerS|lfoVisHz|LFO SLOWED/);
+    for (const gone of ['chorusLfoVisHz', 'chorusLfoSlowed', 'chorusPeakSlideMsPerS']) {
+      assert.equal((C as Record<string, unknown>)[gone], undefined, `${gone} is gone from chorusScope`);
+    }
   });
 
   it('CH-02 stays solved: at every RATE and DEPTH the copy visibly moves within 2 s, wherever you start looking', () => {
     for (const depth of [0.2, 0.5, 1]) {
       for (const rate of [0.1, 0.25, 0.5, 1, 3]) {
-        const vis = C.chorusLfoVisHz(rate, depth, F);
+        const vis = rate; // the drawn LFO is the true RATE (nothing slowed)
         let worst = Infinity;
         for (let s = 0; s < 64; s++) {
           const ph0 = (s / 64) * 2 * Math.PI;
@@ -240,12 +291,28 @@ describe('Chorus lab · a standing (triggered) scope: nothing drawn earlier can 
     }
   });
 
-  it('no term depends on a scroll clock: one LFO clock, the dead flanger/phaser/fixed-carrier branches gone', () => {
+  it('no term of the scope depends on a scroll clock: the LFO at the true RATE drives the copy, the 1 Hz clock only times the recorded graph', () => {
     assert.doesNotMatch(MOD, /carrier|usePhaseClock\(active, 0\.5\)|kc \* x - pc|lamPx|flavor|stages|trueLag/);
-    assert.equal((MOD.match(/usePhaseClock\(/g) ?? []).length, 1);
-    assert.match(MOD, /const lfo = usePhaseClock\(active, lfoVisHz\);/);
-    assert.match(MOD, /const tau = chorusDelayMs\(ctrG\.value, depthG\.value, lfo\.value\);/);
+    // Two clocks: the LFO (true RATE, no cap) and the strip chart's time base.
+    assert.equal((MOD.match(/usePhaseClock\(/g) ?? []).length, 2);
+    assert.match(MOD, /const lfo = usePhaseClock\(active, rateHz\);/);
+    assert.match(MOD, /const clock = usePhaseClock\(active, 1\);/);
+    // The scope traces (COPY and OUT) read the LFO only, never the strip-chart clock.
+    const copyPath = MOD.slice(MOD.indexOf('const copyPath = useDerivedValue('), MOD.indexOf('const outPath = useDerivedValue('));
+    const outPath = MOD.slice(MOD.indexOf('const outPath = useDerivedValue('));
+    const outBody = outPath.slice(0, outPath.indexOf('}, ['));
+    assert.ok(copyPath.length > 0 && outBody.length > 0);
+    for (const [name, body] of [['COPY', copyPath], ['OUT', outBody]] as const) {
+      assert.doesNotMatch(body, /\bclock\b/, `${name} never reads the strip-chart clock`);
+      assert.match(body, /lfo\.value/, `${name} reads the LFO`);
+    }
+    assert.match(MOD, /const tauNow = chorusDelayMs\(ctrG\.value, depthG\.value, lfo\.value\);/);
     assert.match(MOD, /scopeCopy\(\(x - x0\) \* msPerPx, srcHz, tau\)/);
+    // The COPY DELAY graph is RECORDED: each sample is written once and only shifts left, so
+    // what has been drawn never changes shape when a control moves.
+    assert.match(MOD, /const hist = useSharedValue<number\[\]>\(\[\]\);/);
+    assert.match(MOD, /useAnimatedReaction\(\s*\(\) => clock\.value,/);
+    assert.match(MOD, /next\.push\(chorusDelayMs\(ctrG\.value, depthG\.value, lfo\.value - turn \* \(nowMs - t\)\)\);\s*next\.shift\(\);/);
     assert.match(ANIM, /srcHz=\{model\.srcHz \?\? 440\}/);
   });
 });

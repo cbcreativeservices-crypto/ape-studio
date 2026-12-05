@@ -110,8 +110,9 @@ describe('2. every step fits its no-scroll budget', () => {
 describe('3. each guide quotes its screen’s real names', () => {
   const NAMES: Record<string, string[]> = {
     explore: [
-      // the scope (fxAnim ModFlow / FlowScene) and its notes
-      'CHORUS', 'IN ▸', '▸ OUT', 'SCOPE · ', 'Hz TONE', 'PART OF THE NOISE', 'Hz · LFO SLOWED',
+      // the scope (fxAnim ModFlow / FlowScene) and its notes; under it the COPY DELAY graph (2026-12-04:
+      // the old "Hz · LFO SLOWED" note is gone, nothing on the drawing is slowed)
+      'CHORUS', 'IN ▸', '▸ OUT', 'SCOPE · ', 'Hz TONE', 'PART OF THE NOISE', 'COPY DELAY', 'PITCH BEND PEAK', 'NOW',
       // bezel + dock + tray choices (config labels / shorts), the sources
       'RATE', 'DEPTH', 'MIX', 'SUBTLE', 'CLASSIC', 'DEEP', 'VOICE DELAY', 'DELAY', '100% = VIBRATO', 'PINK NOISE', 'SOURCE',
       // the header transport, the rack's own controls, the well
@@ -173,29 +174,25 @@ describe('4. the TRY THIS numbers follow from the config and the scope', () => {
     assert.ok(textOf(GUIDES.explore).includes(`every ${sp[0]}, ${sp[1]}, then ${sp[2]} Hz`));
     assert.ok(textOf(GUIDES.explore).includes(`every ${sp[1]} Hz at 20 ms`));
   });
-  it('LFO SLOWED: first shown at 0.87 Hz with DEPTH on CLASSIC (fxAnim cap 45 rad/s)', () => {
-    // Owner 2026-11-22: "Once a wave form has happend, it should not become some
-    // other waveform later in time" — and his choice on 2026-11-23, "Yes, standing
-    // scope". The chorus display is now a triggered scope; its maths moved to
-    // chorusScope.ts. The cap (45 rad/s) and the 0.864 Hz it gives are unchanged:
-    // a standing picture still strobes if the copy slides too fast.
-    assert.match(SCOPE, /return TAU \* srcHz \* \(CHORUS_SWING_MS \/ 1000\) \* Math\.max\(depth, 0\.01\) \* TAU;/);
+  it('PITCH BEND PEAK on DEEP: 33 cents at 0.50 Hz, 208 cents at 3.00 Hz (chorusScope chorusPitchText, the number the graph prints)', async () => {
+    // 2026-12-04: the chorus display no longer slows its LFO (the old "LFO SLOWED"
+    // note and its 0.87 Hz threshold are gone); the COPY DELAY graph prints the
+    // most the copy's pitch is bent, from the settings alone.
+    const C = await import('../src/screens/lab/chorusScope.ts');
     assert.match(SCOPE, /export const CHORUS_SWING_MS = 6;/);
-    assert.match(SCOPE, /export const CHORUS_SLIP_CAP = 45;/);
-    assert.match(SCOPE, /return Math\.min\(rateHz, CHORUS_SLIP_CAP \/ chorusSlipPerHz\(srcHz, depth\)\);/);
-    assert.match(SCOPE, /return chorusLfoVisHz\(rateHz, depth, srcHz\) < rateHz - 1e-6;/);
-    assert.match(ANIM, /const lfoSlowed = chorusLfoSlowed\(rateHz, depth, srcHz\);/);
-    assert.match(ANIM, /const note = lfoSlowed \? `\$\{srcHz\} Hz · LFO SLOWED`/);
+    assert.match(ANIM, /const pitchText = chorusPitchText\(rateHz, depth\);/);
+    assert.match(ANIM, /const lfo = usePhaseClock\(active, rateHz\);/, 'the drawn LFO is the true RATE');
     // owner 2026-11-15: "build waves 1 thru 3" (D62 adoption plan, item SH-76): tray choices may carry a one-line blurb.
-    assert.match(CFG, /\{ label: 'CLASSIC', value: 0\.5(?:, blurb: '[^']*')? \}/);
-    const cap = 45 / (2 * Math.PI * 440 * 0.006 * 0.5 * 2 * Math.PI);
-    assert.ok(Math.abs(cap - 0.864) < 0.001, `cap ${cap}`);
-    // The fader snaps to 0.01 Hz: the first value past the cap.
-    const first = Math.ceil(cap * 100 + 1e-9) / 100;
-    assert.equal(first.toFixed(2), '0.87');
-    assert.ok(textOf(GUIDES.explore).includes(`From ${first.toFixed(2)} Hz (DEPTH on CLASSIC)`));
-    // The start setting (0.50 Hz) is not slowed — step 1 is honest.
-    assert.ok(0.5 < cap);
+    assert.match(CFG, /\{ label: 'DEEP', value: 1\.0(?:, blurb: '[^']*')? \}/);
+    assert.match(CFG, /fader: \{\s*min: 0\.1, max: 3, log: true/);
+    const from = C.chorusPitchText(0.5, 1);
+    const to = C.chorusPitchText(3, 1);
+    assert.deepEqual([from, to], ['33 cents', '208 cents']);
+    assert.ok(textOf(GUIDES.explore).includes(`PITCH BEND PEAK climbs from ${from.replace(' cents', '')} to ${to}`));
+    // Nothing on the drawing or in the guide says it is slowed.
+    assert.doesNotMatch(ANIM, /LFO SLOWED|chorusLfoVisHz|chorusLfoSlowed/);
+    assert.doesNotMatch(SCOPE, /CHORUS_SLIP_CAP|chorusLfoVisHz|chorusLfoSlowed/);
+    for (const [id, gd] of allGuides) assert.doesNotMatch(textOf(gd), /SLOWED|slowed/, id);
   });
   it('MIX 100%: feedback is fixed at 0, so the drawn output IS the copy (no swelling)', () => {
     assert.match(CFG, /fixed: \[\s*\{ paramId: P\.modMode, value: 0 \},\s*\{ paramId: P\.modFeedback, value: 0 \},\s*\]/);
@@ -237,7 +234,10 @@ describe('6. guide review fixes (2026-10-31, each re-checked against the code)',
   it('TRY THIS step 3 sets MIX back to 50% first: at MIX 100% the caption shows no spacing numbers', () => {
     assert.match(CFG, /v\[P\.modMix\] >= 1\s*\? '100% wet removes the dry voice/);
     assert.ok(GUIDES.explore.tryThis[0].includes('100% = VIBRATO'));
-    assert.ok(GUIDES.explore.tryThis[2].startsWith('With MIX back on 50%'));
+    // 2026-12-04 rewording: the line names MIX on 50% before it quotes the notch spacing.
+    const t3 = GUIDES.explore.tryThis[2];
+    assert.ok(t3.includes('With MIX on 50%,'), t3);
+    assert.ok(t3.indexOf('MIX on 50%') < t3.indexOf('notches every'), t3);
   });
   it('CHECK points to where the delay is taught (the CHECK tab has no DELAY key)', () => {
     assert.doesNotMatch(textOf(GUIDES.check), /DELAY here/);
