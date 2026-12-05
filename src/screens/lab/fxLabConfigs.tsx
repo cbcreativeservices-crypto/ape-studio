@@ -1394,7 +1394,10 @@ const compConfig: FxLabConfig = {
         { label: '0 dB', value: 0 },
         { label: '+6 dB', value: 6 },
       ],
-      initial: 0,
+      // Owner 2026-12-05 (picked "Open with MAKEUP +12"): at 0 dB the 15 dB the
+      // opening settings take off the note sounded like a mute. +12 dB gives it
+      // back: the loud start −23 dBFS, the held part −25 (IN −20 and −28).
+      initial: 12,
       // Its own slider (owner 2026-12-02): 0 to +12 dB in half steps; 0 dB is
       // its honest home (nothing added).
       fader: { min: 0, max: 12, snap: (v) => Math.round(v * 2) / 2, format: compMakeupText, home: 0 },

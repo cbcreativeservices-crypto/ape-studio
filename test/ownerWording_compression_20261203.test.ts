@@ -44,7 +44,7 @@ const card = (id: string) => walk.tour.find((c) => c.id === id)!.line;
 /** OWNER: his own correction (the quote), or a line he read and passed on 2026-12-03 (commit 6b291eea). */
 const OWNER_CARDS: Record<string, { line: string; owner: string }> = {
   display: {
-    line: 'On the display, each sound event goes IN, through COMP, and OUT. Over the dashed THRESH (THRESHOLD) line it is turned down: lower in volume, shown smaller on OUT.',
+    line: 'On the display, each sound event goes IN, through COMP, and OUT. Over the dashed THRESH (THRESHOLD) line it is turned down: its loud start comes out lower in volume, shown smaller on OUT.',
     owner: '"NOTHING is slowing down. it is being turned down in level." · "so it comes out lower in volume, shown smaller in the display" · "sound event", never "burst"',
   },
   gr: {
@@ -68,7 +68,7 @@ const OWNER_CARDS: Record<string, { line: string; owner: string }> = {
     owner: 'unchanged since his 2026-12-03 review',
   },
   makeup: {
-    line: 'MAKEUP turns the sound up after the compressor. At 0 dB (decibels) it adds nothing. Drag the MAKEUP slider to +12 dB. The sound event comes out louder, shown bigger, but the GR graph stays the same.',
+    line: 'MAKEUP turns the sound up after the compressor. At 0 dB (decibels) it adds nothing. Drag the MAKEUP slider to 0 dB. The sound event comes out quieter, shown smaller, but the GR graph stays the same.',
     owner: 'unchanged since his 2026-12-03 review',
   },
   src: {
@@ -102,8 +102,8 @@ const OWNER_STEPS: Record<number, { do: string; notice: string; why: string }> =
     why: 'A higher RATIO turns down more of the part that goes over THRESH. But it can only turn down that part, so GR never passes 10 dB.',
   },
   6: {
-    do: 'Drag the MAKEUP slider up to +6 dB.',
-    notice: 'The sound comes out louder, shown bigger on OUT, but GR stays the same.',
+    do: 'Drag the MAKEUP slider down to +6 dB.',
+    notice: 'The sound comes out quieter, shown smaller on OUT, but GR stays the same.',
     why: 'MAKEUP turns the sound up after the compressor. It changes how loud you hear it, not how much is turned down.',
   },
 };
@@ -120,7 +120,7 @@ const NEW_RELEASE_STEP = {
 };
 const NEW_STEPS: Record<number, { notice: string; why: string }> = {
   1: {
-    notice: 'GR PEAK reads 15.0 dB: the GR graph dips deepest at the loud start. On the held part it stays about 9 dB down, then climbs back to 0 dB. On OUT, the sound is lower in volume, shown smaller than on IN.',
+    notice: 'GR PEAK reads 15.0 dB: the GR graph dips deepest at the loud start. On the held part it stays about 9 dB down, then climbs back to 0 dB. On OUT, the start is lower in volume, shown smaller than on IN.',
     why: 'At RATIO 4:1, every 4 dB over THRESH comes out as 1 dB over. The loud start is 20 dB over and is turned down 15 dB. The held part is 12 dB over and is turned down 9 dB. Loud and quiet parts come out closer together.',
   },
   2: {
@@ -195,7 +195,7 @@ describe('3. his corrections stay corrected, in every card and step', () => {
     assert.match(card('display'), /lower in volume, shown smaller on OUT/);
     assert.match(card('peak'), /lower in volume, shown smaller/);
     assert.match(steps[0].notice, /lower in volume, shown smaller than on IN/);
-    assert.match(card('makeup'), /louder, shown bigger/);
+    assert.match(card('makeup'), /quieter, shown smaller/); // 2026-12-05: the lab opens at MAKEUP +12, the card goes to 0 dB
     assert.match(steps[1].notice, /on OUT they come out louder than at FAST, shown taller/);
   });
   it('no card is a string of fragments: every sentence of a tour card has a verb-length body, no "LABEL: fragment."', () => {
