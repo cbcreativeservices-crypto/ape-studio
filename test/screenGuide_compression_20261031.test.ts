@@ -752,7 +752,7 @@ describe('8. one burst a second, held still: the pace, the close-up, RELEASE 30'
     assert.match(ANIM, /useHitGrid\(clock, periodMs, signal\?\.kind === 'hits' \|\| burst \? clickAnchor : undefined\)/, 'in time with the sound');
     assert.match(SCREEN, /setPaceAnchor\(anchorAtStart\(paceMs, t0\)\);/);
     assert.match(SCREEN, /clickAnchor=\{paceMs \? \(running \? paceAnchor : undefined\) :/);
-    assert.match(ANIM, /const x = tIn >= 0 \? inX0 \+ tIn \* sPx : tOut >= 0 \? outX0 \+ tOut \* sPx : -1;/);
+    assert.match(ANIM, /const x = compNowX\(u, inX0, outX0, sPx, burstWinMs\);\s*p\.moveTo\(x, COMP_TOP_ROW\);/);
     assert.match(ANIM, /<Path path=\{burstNow\} color=\{NOW_LINE\} style="stroke" strokeWidth=\{2\} \/>/);
     assert.match(ANIM, /<Path path=\{burstNowGr\} color=\{NOW_LINE\}/);
     assert.match(ANIM, /const NOW_LINE = '#ffffff';/);
@@ -775,6 +775,23 @@ describe('8. one burst a second, held still: the pace, the close-up, RELEASE 30'
     assert.match(ANIM, /const p = Skia\.Path\.Make\(\);\s*(?:\/\/[^\n]*\n\s*)*if \(burst \|\| ping\) return p;\s*const now = hitNowMs/, 'no level NOW bars on the burst (its own white line), nor on the CLICK');
     assert.match(ANIM, /const glow = useDerivedValue\(\(\) => \(burst \|\| ping \? 0 :/, 'COMP never flashes: dark on the BURST and the CLICK');
     assert.doesNotMatch(ANIM, /beatEnv|compBurstTape|compInFront|compOutFront/);
+  });
+  it('the white NOW line never leaves the screen: IN, across COMP in the silence, OUT, then it waits at the right (owner 2026-12-05)', () => {
+    const lead = 1500;
+    const x = new Function(`const BURST_ON_MS = 800, COMP_DRY_LEAD_MS = ${lead};\n${lift('compNowIn')}\n${lift('compNowOut')}\n${lift('compNowX')}\nreturn compNowX;`)() as (u: number, i: number, o: number, s: number, w: number) => number;
+    const inX0 = 0, outX0 = 600, sPx = 0.25, win = 2200; // the dry note is 200 px on IN; OUT is 550 px
+    const at = (u: number) => x(u, inX0, outX0, sPx, win);
+    assert.equal(at(0), 0);
+    assert.equal(at(400), 100, 'IN in real time while the dry note plays');
+    assert.equal(at(800), 200, 'the silence starts where the note ends');
+    assert.equal(at(1150), 400, 'across the rest of IN and through COMP, steadily');
+    assert.equal(at(lead), outX0, 'at OUT the moment the note plays again');
+    assert.equal(at(lead + 1100), outX0 + 275, 'OUT in real time');
+    assert.equal(at(lead + win), outX0 + 550, 'then it waits at the right edge…');
+    assert.equal(at(4499), outX0 + 550, '…until the next note');
+    for (let u = 1; u < 4500; u += 1) assert.ok(at(u) >= at(u - 1) && at(u) >= 0, `always shown, never back: ${u}`);
+    // the GR graph's line: always drawn too
+    assert.match(ANIM, /const x = gx0 \+ \(t >= 0 \? t : u < COMP_DRY_LEAD_MS \? 0 : burstWinMs\) \* sPx;\s*p\.moveTo\(x, COMP_GR_Y0\);/);
   });
   it('the still note is drawn left to right in time: the loud start first, then the held part, then the fade', () => {
     const untype = (src: string) => src.replace(/: SkPathT/g, '').replace(/: number\[\] \| null/g, '').replace(/: number(?=[,\n)])/g, '').replace(/\): void \{/, ') {');

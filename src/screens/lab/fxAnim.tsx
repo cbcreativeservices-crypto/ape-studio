@@ -828,6 +828,22 @@ function compNowOut(u: number, winMs: number): number {
   const t = u - COMP_DRY_LEAD_MS;
   return t >= 0 && t < winMs ? t : -1;
 }
+/** THE NOW LINE NEVER LEAVES THE SCREEN (owner 2026-12-05: "makes sure moving white bar line continues all the
+ *  way across screen left to right.. currently it disappears after in and then reappears after compression.. It
+ *  should stay shown"). Its x at u ms into the cycle: on IN in real time while the dry note plays; through the
+ *  silence it carries on, steadily, across the rest of IN and through COMP, to reach OUT's left edge as the note
+ *  plays again through the compressor; on OUT in real time; then it waits at OUT's right edge for the next note. */
+function compNowX(u: number, inX0: number, outX0: number, sPx: number, winMs: number): number {
+  'worklet';
+  const tIn = compNowIn(u);
+  if (tIn >= 0) return inX0 + tIn * sPx;
+  if (u < COMP_DRY_LEAD_MS) {
+    const from = inX0 + BURST_ON_MS * sPx;
+    return from + ((outX0 - from) * (u - BURST_ON_MS)) / (COMP_DRY_LEAD_MS - BURST_ON_MS);
+  }
+  const tOut = compNowOut(u, winMs);
+  return outX0 + (tOut >= 0 ? tOut : winMs) * sPx;
+}
 /** The whole note, still, from x0 (its start) to the right, sPx px per ms: each column at its loudest moment;
  *  with `prof`, turned down by the GR right then, plus MAKEUP (rule 59). */
 function compNoteStill(
@@ -4573,30 +4589,27 @@ function CompFlow({
   /** THE NOW LINE on the SOUND EVENT (owner 2026-12-05: "the sound has an immediate fade, but the image shows a
    *  sustain portion before starting the release stage"; picked "NOW bar sweeps the note"): a white full-height
    *  line at the moment you hear, on the whole note — on IN while it plays as it is, then on OUT while it plays
-   *  through the compressor, on across the RELEASE climb under it. Nothing between the two plays. */
+   *  through the compressor, on across the RELEASE climb under it. Between the two plays it carries on across
+   *  IN and COMP, and after OUT it waits at the right edge: it is always on screen (compNowX). */
   const burstNow = useDerivedValue(() => {
     const p = Skia.Path.Make();
     if (!burst) return p;
     const u = ((hitNowMs(clock.value, grid.value) % BURST_PERIOD_MS) + BURST_PERIOD_MS) % BURST_PERIOD_MS;
-    const tIn = compNowIn(u);
-    const tOut = compNowOut(u, burstWinMs);
-    const x = tIn >= 0 ? inX0 + tIn * sPx : tOut >= 0 ? outX0 + tOut * sPx : -1;
-    if (x >= 0) {
-      p.moveTo(x, COMP_TOP_ROW);
-      p.lineTo(x, hw - COMP_BOT_ROW);
-    }
+    const x = compNowX(u, inX0, outX0, sPx, burstWinMs);
+    p.moveTo(x, COMP_TOP_ROW);
+    p.lineTo(x, hw - COMP_BOT_ROW);
     return p;
   }, [burst, clock, grid, burstWinMs, inX0, outX0, sPx, hw]);
-  /** …and the same moment through the GR graph, while the note plays through the compressor. */
+  /** …and the same moment through the GR graph, while the note plays through the compressor; always shown,
+   *  waiting at the graph's left edge before (the GR graph is under OUT), at its right edge after. */
   const burstNowGr = useDerivedValue(() => {
     const p = Skia.Path.Make();
     if (!burst) return p;
     const u = ((hitNowMs(clock.value, grid.value) % BURST_PERIOD_MS) + BURST_PERIOD_MS) % BURST_PERIOD_MS;
     const t = compNowOut(u, burstWinMs);
-    if (t >= 0) {
-      p.moveTo(gx0 + t * sPx, COMP_GR_Y0);
-      p.lineTo(gx0 + t * sPx, COMP_GR_Y0 + plotH);
-    }
+    const x = gx0 + (t >= 0 ? t : u < COMP_DRY_LEAD_MS ? 0 : burstWinMs) * sPx;
+    p.moveTo(x, COMP_GR_Y0);
+    p.lineTo(x, COMP_GR_Y0 + plotH);
     return p;
   }, [burst, clock, grid, burstWinMs, gx0, sPx, plotH]);
   /** The GR graph's grid: 5 dB lines, and a division every COMP_GR_DIV_MS back from NOW. */
