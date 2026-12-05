@@ -242,7 +242,7 @@ describe('decision 20: RATIO and THRESH show on the compressor’s CLICK', () =>
     assert.match(flow, /if \(ping\) \{\s*const aAtk = 1 - Math\.exp\(-PING_DT \/ atk\);/);
     assert.match(flow, /\{\.\.\.fitValue\(10 \* ts\)\}/);
     assert.match(flow, /`GR PEAK \$\{grPeakDb\.toFixed\(1\)\} dB`/);
-    assert.match(guide('compressionScreenGuides.ts'), /The GR graph moves with the sound event: THRESH and RATIO change how deep it dips/);
+    assert.match(guide('compressionScreenGuides.ts'), /The GR graph follows the sound event on OUT: THRESH and RATIO change how deep it dips/);
     assert.match(configOf('compConfig'), /THRESH and RATIO set how deep it dips\. ATTACK sets how fast it gets there: at 25 ms PUNCH the loud start gets through and the held part after it is turned down\./);
   });
 });

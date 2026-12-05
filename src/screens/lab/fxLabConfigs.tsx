@@ -143,13 +143,15 @@ const SRC_BURST_1K = {
   gen: { mode: GEN_MODES.sine, frequency: 1000, levelDb: COMP_SOURCE_PEAK_DB + COMP_NOTE_ENV.startDb },
   // Owner 2026-12-05: "the note should start at screen left, then repeat
   // again as it crosses the compressor bar": DRY first (THRESH held at 0 dB,
-  // over every note), then through the compressor as it reaches COMP.
+  // over every note), then through the compressor. The display draws each note
+  // whole with a white NOW line at the moment heard (owner 2026-12-05, "NOW bar
+  // sweeps the note").
   paceMs: COMP_CYCLE_MS,
   paceOnMs: COMP_NOTE_ENV.offMs,
   paceEnv: COMP_NOTE_ENV,
   paceDry: { paramId: P.thresholdDb, value: 0, againAtMs: COMP_DRY_LEAD_MS },
   walkKey: 'burst',
-  blurb: 'One 1 kHz note, heard twice: first as it is, as it starts at the left of IN, then again through the compressor as it reaches COMP. It has a short loud start, a quieter held part and a fade at the end, like a real note. The loud start is short, so it shows what each ATTACK setting catches.',
+  blurb: 'One 1 kHz note, heard twice: first as it is, shown on IN, then again through the compressor, shown on OUT. A white NOW line marks the moment you hear. It has a short loud start, a quieter held part and a fade at the end, like a real note. The loud start is short, so it shows what each ATTACK setting catches.',
 };
 const srcClick = (bpm: number) => ({ label: `CLICK ${bpm}`, short: `${bpm} BPM`, gen: { mode: GEN_MODES.click, clickBpm: bpm }, blurb: 'A dry click with silence between hits — echoes, tails and pumping have nowhere to hide.' });
 
@@ -1299,7 +1301,7 @@ const compConfig: FxLabConfig = {
   exploreCaption:
     'The compressor turns down only the part of the sound that goes over THRESH. Drag THRESH lower: the sound goes further over it, so more is turned down. ' +
     'The sound flows from left to right: IN, through COMP, and OUT. ' +
-    'With SOUND EVENT 1 kHz, each note plays twice: first as it is, as it starts at the left of IN, then again through the compressor as it reaches COMP. It has three parts: a short loud start, a quieter held part, and a fade at the end. The CLICK travels the same way. With SINE 440 Hz and PINK NOISE, a NOW bar sweeps across. ' +
+    'With SOUND EVENT 1 kHz, each note plays twice: first as it is, while a white NOW line sweeps it on IN, then again through the compressor, while the NOW line sweeps it on OUT. It has three parts: a short loud start, a quieter held part, and a fade at the end. The CLICK travels through, left to right. With SINE 440 Hz and PINK NOISE, a NOW bar sweeps across. ' +
     'Height shows level in dB. The dashed THRESH line is at the same level on IN and OUT. The dotted ORIGINAL PEAK line on OUT shows how high the loud start reached going in. ' +
     'The GR graph stays at 0 dB, where nothing is turned down, until the sound goes over THRESH (a hard knee). Then the ATTACK time begins and the graph dips. ' +
     'THRESH and RATIO set how deep it dips. ATTACK sets how fast it gets there: at 25 ms PUNCH the loud start gets through and the held part after it is turned down. RELEASE sets how fast it climbs back.',

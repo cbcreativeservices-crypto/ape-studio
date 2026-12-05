@@ -741,34 +741,55 @@ describe('8. one burst a second, held still: the pace, the close-up, RELEASE 30'
   // …then (owner 2026-12-02: the still close-up read as "an alternate view of
   // the amber version"; picked "The burst travels through"): each sound event
   // slides IN, through COMP, OUT, in time with the sound.
-  it('the burst travels through: IN then OUT on one path, its GR moving with it; no NOW bars, no flashing COMP', () => {
-    // Owner 2026-12-05 ("the note should start at screen left, then repeat again as it crosses the compressor
-    // bar"): IN has its own scale (its width over the 1.5 s lead); OUT moves in real time from COMP.
+  // …then (owner 2026-12-05: "the sound has an immediate fade, but the image shows a sustain portion before
+  // starting the release stage"; picked "NOW bar sweeps the note"): each note is drawn WHOLE and still, on IN as it
+  // is and on OUT as it comes out, on one time scale, and a white NOW line sweeps it in time with the sound.
+  it('the whole note, still, with a white NOW line at the moment heard: IN on the dry play, OUT and the GR graph on the compressed play', () => {
     assert.match(ANIM, /const BURST_PERIOD_MS = COMP_CYCLE_MS;/);
-    assert.match(ANIM, /compBurstTape\(p, inX0, inX1, 0, compInFront\(u, inLen\), inLen \/ COMP_DRY_LEAD_MS, A, mid, topLin, null, 0\);/);
-    assert.match(ANIM, /compBurstTape\(p, outX0, outX1, inLen, compOutFront\(u, inLen, sPx\), sPx, A, mid, topLin, burstProf\.value, mkG\.value\);/);
-    assert.match(ANIM, /const b0 = \(front - \(inLen \+ \(c \+ 1\) \* cw\)\) \/ sPx;/, 'the GR graph on the same path as OUT');
+    assert.match(ANIM, /compNoteStill\(p, inX0, inX1, sPx, A, mid, null, 0\);/, 'IN: the note as it is');
+    assert.match(ANIM, /compNoteStill\(p, outX0, outX1, sPx, A, mid, burstProf\.value, mkG\.value\);/, 'OUT: as it comes out, same scale');
+    assert.match(ANIM, /const b0 = \(c \* cw\) \/ sPx;\s*const d = burstGrAt\(prof, b0, b0 \+ cw \/ sPx\);/, 'the GR graph: the whole GR under OUT');
     assert.match(ANIM, /useHitGrid\(clock, periodMs, signal\?\.kind === 'hits' \|\| burst \? clickAnchor : undefined\)/, 'in time with the sound');
     assert.match(SCREEN, /setPaceAnchor\(anchorAtStart\(paceMs, t0\)\);/);
     assert.match(SCREEN, /clickAnchor=\{paceMs \? \(running \? paceAnchor : undefined\) :/);
+    assert.match(ANIM, /const x = tIn >= 0 \? inX0 \+ tIn \* sPx : tOut >= 0 \? outX0 \+ tOut \* sPx : -1;/);
+    assert.match(ANIM, /<Path path=\{burstNow\} color=\{NOW_LINE\} style="stroke" strokeWidth=\{2\} \/>/);
+    assert.match(ANIM, /<Path path=\{burstNowGr\} color=\{NOW_LINE\}/);
+    assert.match(ANIM, /const NOW_LINE = '#ffffff';/);
     const lead = 1500;
-    const inFront = new Function(`const COMP_DRY_LEAD_MS = ${lead}, BURST_ON_MS = 800;\n${lift('compInFront')}\nreturn compInFront;`)() as (u: number, L: number) => number;
-    const outFront = new Function(`const COMP_DRY_LEAD_MS = ${lead};\n${lift('compOutFront')}\nreturn compOutFront;`)() as (u: number, L: number, s: number) => number;
-    // the DRY note starts at IN's left edge, and its front reaches COMP as the note sounds again
-    assert.equal(inFront(0, 300), 0);
-    assert.equal(inFront(lead, 300), 300);
-    assert.ok(inFront(lead + 800, 300) < -1e8, 'gone from IN once its tail has crossed');
-    // OUT: nothing before COMP, then real time (1 px per ms here)
-    assert.ok(outFront(lead - 1, 300, 1) < -1e8);
-    assert.equal(outFront(lead, 300, 1), 300);
-    assert.equal(outFront(lead + 2200, 300, 1), 2500);
+    const nowIn = new Function(`const BURST_ON_MS = 800;\n${lift('compNowIn')}\nreturn compNowIn;`)() as (u: number) => number;
+    const nowOut = new Function(`const COMP_DRY_LEAD_MS = ${lead};\n${lift('compNowOut')}\nreturn compNowOut;`)() as (u: number, w: number) => number;
+    // IN: the dry play, 0 to 0.8 s of the cycle, exactly as the sound (FxLabScreen starts it at the cycle's start)
+    assert.equal(nowIn(0), 0);
+    assert.equal(nowIn(500), 500);
+    assert.equal(nowIn(800), -1, 'no NOW on IN once the dry note has ended');
+    // OUT: the play through the compressor, from COMP_DRY_LEAD_MS (FxLabScreen's paceDry.againAtMs), across the window
+    assert.equal(nowOut(lead - 1, 2200), -1);
+    assert.equal(nowOut(lead, 2200), 0);
+    assert.equal(nowOut(lead + 500, 2200), 500);
+    assert.equal(nowOut(lead + 2200, 2200), -1);
+    assert.match(read('src/screens/lab/fxLabConfigs.tsx'), /paceDry: \{ paramId: P\.thresholdDb, value: 0, againAtMs: COMP_DRY_LEAD_MS \}/);
     // the cycle: the lead, OUT's 2.2 s, the 0.8 s note
     const G = read('src/screens/lab/compBurstGr.ts');
     assert.match(G, /export const COMP_DRY_LEAD_MS = 1500;\s*export const COMP_CYCLE_MS = 4500;/);
-    assert.match(ANIM, /const p = Skia\.Path\.Make\(\);\s*(?:\/\/[^\n]*\n\s*)*if \(burst \|\| ping\) return p;\s*const now = hitNowMs/, 'no NOW bars on the burst, nor on the CLICK');
+    assert.match(ANIM, /const p = Skia\.Path\.Make\(\);\s*(?:\/\/[^\n]*\n\s*)*if \(burst \|\| ping\) return p;\s*const now = hitNowMs/, 'no level NOW bars on the burst (its own white line), nor on the CLICK');
     assert.match(ANIM, /const glow = useDerivedValue\(\(\) => \(burst \|\| ping \? 0 :/, 'COMP never flashes: dark on the BURST and the CLICK');
-    assert.doesNotMatch(ANIM, /beatEnv/);
-    assert.match(ANIM, /return \{ area: p, bar, dbNow: 0 \};/, 'the GR graph has no NOW bar on the burst');
+    assert.doesNotMatch(ANIM, /beatEnv|compBurstTape|compInFront|compOutFront/);
+  });
+  it('the still note is drawn left to right in time: the loud start first, then the held part, then the fade', () => {
+    const untype = (src: string) => src.replace(/: SkPathT/g, '').replace(/: number\[\] \| null/g, '').replace(/: number(?=[,\n)])/g, '').replace(/\): void \{/, ') {');
+    const still = new Function('burstEnv', 'compLevelFrac', `const BURST_ON_MS = 800;\n${untype(lift('compNoteStill'))}\nreturn compNoteStill;`)(
+      (u: number) => (u < 40 ? 0.1 : u < 500 ? 0.04 : u < 800 ? 0.04 * (1 - (u - 500) / 300) : 0),
+      (a: number) => a,
+    ) as (p: unknown, x0: number, x1: number, s: number, A: number, mid: number, prof: number[] | null, mk: number) => void;
+    const cols: [number, number][] = [];
+    let x = 0;
+    const p = { moveTo: (px: number, py: number) => { x = px; void py; }, lineTo: (_px: number, py: number) => cols.push([x, py]) };
+    still(p, 0, 400, 0.25, 1, 0, null, 0); // 0.25 px per ms: the 0.8 s note is 200 px
+    const at = (px: number) => cols.find(([cx]) => Math.abs(cx - px) < 0.6)![1];
+    assert.ok(at(5.5) > at(50.5), 'loud start (left) taller than the held part');
+    assert.ok(at(150.5) > at(195.5), 'the fade at the right');
+    assert.ok(Math.max(...cols.map(([cx]) => cx)) < 200, 'nothing after the note');
   });
   // The display said "SLOW MOTION" while 2.2 s of time crossed OUT in under 2 s: not true, so the words are gone
   // (2026-12-03). The label names the sound event and its real length.

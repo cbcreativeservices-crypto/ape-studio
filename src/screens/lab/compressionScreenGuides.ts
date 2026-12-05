@@ -84,7 +84,7 @@ export const COMPRESSION_SCREEN_GUIDES: Record<CompressionScreenId, ScreenGuide>
     control: [
       'Tap ▶ in the header or the display to play the SOURCE through the compressor; ■ stops it. Drag the THRESH slider from −50 to −10 dB.',
       'RATIO: drag from 1:1 to 20:1. SPEED: ATTACK, how fast it grabs (0.5 ms FAST to 100 ms); RELEASE, how fast it lets go.',
-      'The GR graph moves with the sound event: THRESH and RATIO change how deep it dips (how much is turned down). GR PEAK shows the deepest point.',
+      'The GR graph follows the sound event on OUT: THRESH and RATIO change how deep it dips (how much is turned down). GR PEAK shows the deepest point.',
       'Drag MAKEUP from 0 to +12 dB. Tap SOURCE for SOUND EVENT 1 kHz, CLICK 120, SINE 440 Hz or PINK NOISE.',
       'Long-press any key or readout for its lesson entry. Below, LAB NOTES holds the GAIN REDUCTION meter, the DESIGNED RESPONSE curve, THE AUDIO PATH, two CHECK YOURSELF questions and the GUIDED LESSON.',
     ],

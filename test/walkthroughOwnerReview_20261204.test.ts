@@ -59,13 +59,14 @@ describe('2. the CLICK travels: no static bars with a moving bar over them', () 
   });
   it('no NOW bar sweeps over it, on the wave box or the GR graph; only the steady sources keep one', () => {
     assert.match(comp, /if \(burst \|\| ping\) return p;/);
-    assert.match(comp, /\{burst \|\| ping \? null : \(\s*<>\s*<Text[^>]*>0 s<\/Text>\s*<Text[^>]*>BAR = NOW<\/Text>/);
+    // (the SOUND EVENT has its own white NOW line since owner 2026-12-05, "NOW bar sweeps the note"; not the CLICK)
+    assert.match(comp, /\{burst \? \(\s*<Text[^>]*>WHITE LINE = NOW<\/Text>\s*\) : ping \? null : \(\s*<>\s*<Text[^>]*>0 s<\/Text>\s*<Text[^>]*>BAR = NOW<\/Text>/);
     // the GR under OUT travels with the clicks: the graph ends at the time the sound at OUT's left edge went in
     assert.match(comp, /const nowAtComp = ping \? now - inLen \* grMsPerPx : now;/);
     assert.match(comp, /if \(ping\) \{[\s\S]{0,420}?const d = depth\[cols - 1 - c\];[\s\S]{0,260}?return \{ area: p, bar, dbNow: depth\[cols - 1\] \};\s*\}/);
   });
   it('the lab says so: the CLICK travels, SINE and PINK NOISE have the NOW bar', () => {
-    assert.match(read('src/screens/lab/fxLabConfigs.tsx'), /The CLICK travels the same way\. With SINE 440 Hz and PINK NOISE, a NOW bar sweeps across\. /);
+    assert.match(read('src/screens/lab/fxLabConfigs.tsx'), /The CLICK travels through, left to right\. With SINE 440 Hz and PINK NOISE, a NOW bar sweeps across\. /);
   });
 });
 

@@ -473,6 +473,8 @@ const NOTE_FADE_STEP_DB = -1.7;
  *  `paceMs`, `paceOnMs` and `paceEnv`): it starts the tone every period,
  *  writes its level in 15 ms steps to give it the note's shape, and turns the
  *  generator OFF after 800 ms. */
+/** The SOUND EVENT's NOW line (owner 2026-12-05): white, apart from every level color. */
+const NOW_LINE = '#ffffff';
 const BURST_PERIOD_MS = COMP_CYCLE_MS;
 /** THE BURST TRAVELS THROUGH (owner 2026-12-02: the still close-up read as
  *  "an alternate view of the amber version"; picked "The burst travels
@@ -810,40 +812,31 @@ function compSweepFrac(now: number, winMs: number): number {
   const t = now + winMs * 0.25;
   return (((t % winMs) + winMs) % winMs) / winMs;
 }
-/** Where the note's FRONT is on IN, in px from IN's left edge, u ms into the
- *  cycle (owner 2026-12-05: "the note should start at screen left, then
- *  repeat again as it crosses the compressor bar"). It starts at the left
- *  edge as the DRY note sounds and reaches COMP at COMP_DRY_LEAD_MS, as the
- *  same note sounds again through the compressor. IN's scale is its width ÷
- *  that lead (pass `inLen / COMP_DRY_LEAD_MS` as the tape's px per ms); far
- *  away (nothing drawn) once the note has left IN. */
-function compInFront(u: number, inLen: number): number {
+/** WHERE THE SOUND IS NOW (owner 2026-12-05: "the sound has an immediate fade, but the image shows a sustain
+ *  portion before starting the release stage"; picked "NOW bar sweeps the note"). Each note is drawn WHOLE and
+ *  still: on IN as it is, on OUT as it comes out of the compressor, both on OUT's time scale (time runs left to
+ *  right), and a white NOW line sweeps through it in time with the sound. u is ms into the cycle. On IN, the DRY
+ *  play: the ms into the note, or −1 when it is not playing. */
+function compNowIn(u: number): number {
   'worklet';
-  if (u < 0 || u >= COMP_DRY_LEAD_MS + BURST_ON_MS) return -1e9;
-  return (u * inLen) / COMP_DRY_LEAD_MS;
+  return u >= 0 && u < BURST_ON_MS ? u : -1;
 }
-/** …and on OUT, in px along the path (IN's width, then OUT; COMP's gap left
- *  out): nothing before the note reaches COMP, then real time, sPx px per ms,
- *  so what OUT shows passes as you hear it. */
-function compOutFront(u: number, inLen: number, sPx: number): number {
+/** …on OUT and the GR graph, the play through the compressor (COMP_DRY_LEAD_MS later): the ms into it, across
+ *  the whole window (the note, then the RELEASE climb on the GR graph), or −1. */
+function compNowOut(u: number, winMs: number): number {
   'worklet';
-  if (u < COMP_DRY_LEAD_MS) return -1e9;
-  return inLen + (u - COMP_DRY_LEAD_MS) * sPx;
+  const t = u - COMP_DRY_LEAD_MS;
+  return t >= 0 && t < winMs ? t : -1;
 }
-/** One half of the wave box for the travelling BURST: a column per unit at
- *  path position seg0 + x; the burst's time there is (front − position) ÷
- *  sPx. Its envelope at its loudest moment in the column; on OUT turned down
- *  by the GR right then, plus MAKEUP. */
-function compBurstTape(
+/** The whole note, still, from x0 (its start) to the right, sPx px per ms: each column at its loudest moment;
+ *  with `prof`, turned down by the GR right then, plus MAKEUP (rule 59). */
+function compNoteStill(
   p: SkPathT,
   x0: number,
   x1: number,
-  seg0: number,
-  front: number,
   sPx: number,
   A: number,
   mid: number,
-  topLin: number,
   prof: number[] | null,
   mkDb: number,
 ): void {
@@ -852,13 +845,9 @@ function compBurstTape(
   const cw = (x1 - x0) / cols;
   const msPerCol = cw / sPx;
   for (let c = 0; c < cols; c++) {
-    const u0 = (front - (seg0 + (c + 1) * cw)) / sPx;
-    if (u0 + msPerCol <= 0 || u0 >= BURST_ON_MS) continue;
-    // The column's LOUDEST moment, ms by ms: on OUT the level right then,
-    // turned down by the GR right then, plus MAKEUP. So the start of the
-    // sound that a slow ATTACK lets through is drawn as tall as it comes out
-    // (rule 59), not hidden behind the column's deepest GR.
-    const m0 = u0 < 0 ? 0 : Math.floor(u0);
+    const u0 = c * msPerCol;
+    if (u0 >= BURST_ON_MS) break;
+    const m0 = Math.floor(u0);
     const m1 = u0 + msPerCol >= BURST_ON_MS ? BURST_ON_MS - 1 : Math.floor(u0 + msPerCol);
     let a = 0;
     for (let m = m0; m <= m1; m++) {
@@ -4313,8 +4302,8 @@ function CompFlow({
     const p = Skia.Path.Make();
     const g = grid.value;
     if (burst) {
-      const u = ((hitNowMs(clock.value, g) % BURST_PERIOD_MS) + BURST_PERIOD_MS) % BURST_PERIOD_MS;
-      compBurstTape(p, inX0, inX1, 0, compInFront(u, inLen), inLen / COMP_DRY_LEAD_MS, A, mid, topLin, null, 0);
+      // THE WHOLE NOTE, STILL (owner 2026-12-05, "NOW bar sweeps the note"): as it is, from IN's left edge.
+      compNoteStill(p, inX0, inX1, sPx, A, mid, null, 0);
       return p;
     }
     if (ping) {
@@ -4331,8 +4320,8 @@ function CompFlow({
     const p = Skia.Path.Make();
     const g = grid.value;
     if (burst) {
-      const u = ((hitNowMs(clock.value, g) % BURST_PERIOD_MS) + BURST_PERIOD_MS) % BURST_PERIOD_MS;
-      compBurstTape(p, outX0, outX1, inLen, compOutFront(u, inLen, sPx), sPx, A, mid, topLin, burstProf.value, mkG.value);
+      // …and as it comes out of the compressor, from OUT's left edge, on the same scale.
+      compNoteStill(p, outX0, outX1, sPx, A, mid, burstProf.value, mkG.value);
       return p;
     }
     if (ping) {
@@ -4374,14 +4363,15 @@ function CompFlow({
   const zoomGrid = useMemo(() => {
     const p = Skia.Path.Make();
     for (const [x0, x1] of [[inX0, inX1], [outX0, outX1]]) {
-      const step = (divMs / grWinMs) * (x1 - x0);
+      // On the SOUND EVENT, IN is on OUT's scale (the whole note, still), so its divisions are too.
+      const step = burst ? divMs * ((outX1 - outX0) / grWinMs) : (divMs / grWinMs) * (x1 - x0);
       for (let x = x0; x <= x1 + 0.5; x += step) {
         p.moveTo(x, COMP_TOP_ROW);
         p.lineTo(x, hw - COMP_BOT_ROW);
       }
     }
     return p;
-  }, [grWinMs, divMs, inX0, inX1, outX0, outX1, hw]);
+  }, [grWinMs, divMs, inX0, inX1, outX0, outX1, hw, burst]);
 
   // ── the GR graph: under OUT, on the same sweep ──
   const grBoth = useDerivedValue(() => {
@@ -4420,20 +4410,26 @@ function CompFlow({
         if (k >= pre) depth[k - pre] = dynGrDb(r[1], thr, ratV);
       }
     } else if (sigKind === 3) {
-      // THE TRAVELLING BURST: the GR under OUT moves with it — at each column,
-      // the GR at the burst's time there (0 ahead of it). No NOW bar.
+      // THE WHOLE GR, STILL, under the note on OUT (owner 2026-12-05, "NOW bar sweeps the note"): each
+      // column the GR at that time of the note. The GR bar stands at NOW while the note plays through COMP.
       const prof = burstProf.value;
-      const u = ((now % BURST_PERIOD_MS) + BURST_PERIOD_MS) % BURST_PERIOD_MS;
-      const front = compOutFront(u, inLen, sPx);
       p.moveTo(gx0, COMP_GR_Y0);
       for (let c = 0; c < cols; c++) {
-        const b0 = (front - (inLen + (c + 1) * cw)) / sPx;
-        const d = b0 + dt <= 0 ? 0 : burstGrAt(prof, b0 < 0 ? 0 : b0, b0 + dt);
+        const b0 = (c * cw) / sPx;
+        const d = burstGrAt(prof, b0, b0 + cw / sPx);
         p.lineTo(gx0 + (c + 0.5) * cw, COMP_GR_Y0 + (d > COMP_GR_MAX_DB ? COMP_GR_MAX_DB : d) * pxPerDb);
       }
       p.lineTo(gx1, COMP_GR_Y0);
       p.close();
-      return { area: p, bar, dbNow: 0 };
+      const u = ((now % BURST_PERIOD_MS) + BURST_PERIOD_MS) % BURST_PERIOD_MS;
+      const t = compNowOut(u, grWinMs);
+      const dNow = t < 0 ? 0 : burstGrAt(prof, t, t + 1);
+      if (dNow > 0.05) {
+        const bx = gx0 + t * sPx;
+        bar.moveTo(bx, COMP_GR_Y0);
+        bar.lineTo(bx, COMP_GR_Y0 + (dNow > COMP_GR_MAX_DB ? COMP_GR_MAX_DB : dNow) * pxPerDb);
+      }
+      return { area: p, bar, dbNow: dNow };
     } else if (sigKind === 1) {
       // A SINE holds one GR: the engine's, on the real sine (steadyGrDb).
       for (let c = 0; c < cols; c++) depth[c] = holdGrG.value;
@@ -4528,11 +4524,11 @@ function CompFlow({
   const grAtComp = useDerivedValue(() => {
     if (burst) {
       const u = ((hitNowMs(clock.value, grid.value) % BURST_PERIOD_MS) + BURST_PERIOD_MS) % BURST_PERIOD_MS;
-      const b = (compOutFront(u, inLen, sPx) - inLen) / sPx;
-      return b < 0 ? 0 : burstGrAt(burstProf.value, b, b + 1);
+      const t = compNowOut(u, burstWinMs);
+      return t < 0 ? 0 : burstGrAt(burstProf.value, t, t + 1);
     }
     return sigKind === 1 ? holdGrG.value : grBoth.value.dbNow;
-  }, [burst, clock, grid, pathPx, sPx, inLen, burstProf, sigKind, holdGrG, grBoth]);
+  }, [burst, clock, grid, burstWinMs, burstProf, sigKind, holdGrG, grBoth]);
   useAnimatedReaction(
     () => grAtComp.value,
     (v) => {
@@ -4574,6 +4570,35 @@ function CompFlow({
     }
     return p;
   }, [clock, grid, grWinMs, grBoth, mkG, inX0, inX1, outX0, outX1, A, mid, topLin, burst, periodMs, ping]);
+  /** THE NOW LINE on the SOUND EVENT (owner 2026-12-05: "the sound has an immediate fade, but the image shows a
+   *  sustain portion before starting the release stage"; picked "NOW bar sweeps the note"): a white full-height
+   *  line at the moment you hear, on the whole note — on IN while it plays as it is, then on OUT while it plays
+   *  through the compressor, on across the RELEASE climb under it. Nothing between the two plays. */
+  const burstNow = useDerivedValue(() => {
+    const p = Skia.Path.Make();
+    if (!burst) return p;
+    const u = ((hitNowMs(clock.value, grid.value) % BURST_PERIOD_MS) + BURST_PERIOD_MS) % BURST_PERIOD_MS;
+    const tIn = compNowIn(u);
+    const tOut = compNowOut(u, burstWinMs);
+    const x = tIn >= 0 ? inX0 + tIn * sPx : tOut >= 0 ? outX0 + tOut * sPx : -1;
+    if (x >= 0) {
+      p.moveTo(x, COMP_TOP_ROW);
+      p.lineTo(x, hw - COMP_BOT_ROW);
+    }
+    return p;
+  }, [burst, clock, grid, burstWinMs, inX0, outX0, sPx, hw]);
+  /** …and the same moment through the GR graph, while the note plays through the compressor. */
+  const burstNowGr = useDerivedValue(() => {
+    const p = Skia.Path.Make();
+    if (!burst) return p;
+    const u = ((hitNowMs(clock.value, grid.value) % BURST_PERIOD_MS) + BURST_PERIOD_MS) % BURST_PERIOD_MS;
+    const t = compNowOut(u, burstWinMs);
+    if (t >= 0) {
+      p.moveTo(gx0 + t * sPx, COMP_GR_Y0);
+      p.lineTo(gx0 + t * sPx, COMP_GR_Y0 + plotH);
+    }
+    return p;
+  }, [burst, clock, grid, burstWinMs, gx0, sPx, plotH]);
   /** The GR graph's grid: 5 dB lines, and a division every COMP_GR_DIV_MS back from NOW. */
   /** NO FULL GR LINE (owner 2026-12-04: RATIO moved "the threshold line" in the GR graph; "this is not usual on
    *  compressors and should not get an explanation like it matters"; his pick: "Remove the line"). It was a
@@ -4692,6 +4717,7 @@ function CompFlow({
           <Path path={waveCursor} style="stroke" strokeWidth={3} strokeCap="round">
             <WaveMidiGradient h={hw} y0={mid - A} y1={mid + A} />
           </Path>
+          <Path path={burstNow} color={NOW_LINE} style="stroke" strokeWidth={2} />
         </FlowScene>
         <View ref={inRef} collapsable={false} pointerEvents="none" style={{ position: 'absolute', left: 0, top: 0, width: (stageX - 8) * ts, height: hw * ts }} />
         <View ref={outRef} collapsable={false} pointerEvents="none" style={{ position: 'absolute', left: (stageX + 8) * ts, top: 0, width: (w - stageX - 8) * ts, height: hw * ts }} />
@@ -4722,6 +4748,7 @@ function CompFlow({
                 positions={GR_BAR_STOPS.map((st) => st.offset)}
               />
             </Path>
+            <Path path={burstNowGr} color={NOW_LINE} style="stroke" strokeWidth={2} opacity={0.9} />
             <RoundedRect x={0.5} y={0.5} width={w - 1} height={grH - 1} r={5.5} color={FRAME} style="stroke" strokeWidth={1} />
           </Group>
         </Canvas>
@@ -4747,7 +4774,9 @@ function CompFlow({
           <Text key={db} style={[flowStyles.stripTxt, lbl(gut - 40, COMP_GR_Y0 + db * pxPerDb - 6, 38, 'right')]}>{`−${db} dB`}</Text>
         ))}
         <Text style={[flowStyles.stripTxt, lbl(gut - 40, grFloorY - 6, 38, 'right')]}>{`−${COMP_GR_MAX_DB} dB`}</Text>
-        {burst || ping ? null : (
+        {burst ? (
+          <Text style={[flowStyles.stripDim, lbl((gx0 + gx1) / 2 - 70, grFloorY + 1, 140, 'center')]}>WHITE LINE = NOW</Text>
+        ) : ping ? null : (
           <>
             <Text style={[flowStyles.stripDim, lbl(gx0, grFloorY + 1, 40, 'left')]}>0 s</Text>
             <Text style={[flowStyles.stripDim, lbl((gx0 + gx1) / 2 - 60, grFloorY + 1, 120, 'center')]}>BAR = NOW</Text>

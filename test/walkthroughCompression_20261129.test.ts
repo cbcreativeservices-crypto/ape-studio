@@ -337,7 +337,7 @@ describe('3b. one thing at a time (rule 40), as EQ', () => {
     assert.equal(walk.tour[1].id, 'event');
     assert.equal(tour('event').anchor, 'comp.in');
     assert.deepEqual(tour('event').hide, ['comp.gr']);
-    assert.equal(tour('event').line, 'Each sound event is one note. On IN, before the compressor, it has three parts: a short loud start at the front, then a quieter held part, shown smaller, then a fade at the end.');
+    assert.equal(tour('event').line, 'Each sound event is one note. On IN, before the compressor, it has three parts: a short loud start first, then a quieter held part, shown smaller, then a fade at the end.');
     assert.doesNotMatch(tour('event').line, /drops|fades|starts loud/);
     // The gap is the loud start's (on the held part the gap to the line is 17 dB while GR is 9), and the card
     // compares IN with OUT, so the whole wave box is lit.
@@ -1135,8 +1135,8 @@ describe('13. the GR meter and the GR graph: shown at the start, in time, in the
     assert.match(VIZ, /const CAPTION_H = 14;\s*const colH = \(height - \(captionRoom \? CAPTION_H : 0\)\) \* s;/);
     assert.match(VIZ, /\{captionRoom && !model \? <View style=\{\{ height: \(CAPTION_H - 3\) \* s \}\} \/> : null\}/);
   });
-  it('the meter lights only once the burst reaches COMP, from the drawing’s own clock', () => {
-    assert.match(ANIM, /const b = \(compOutFront\(u, inLen, sPx\) - inLen\) \/ sPx;\s*return b < 0 \? 0 : burstGrAt\(burstProf\.value, b, b \+ 1\);/);
+  it('the meter lights only while the burst plays through the compressor, from the drawing’s own clock', () => {
+    assert.match(ANIM, /const t = compNowOut\(u, burstWinMs\);\s*return t < 0 \? 0 : burstGrAt\(burstProf\.value, t, t \+ 1\);/);
     assert.match(ANIM, /if \(grLive\) grLive\.value = v;/);
     assert.match(SCREEN, /liveDb=\{!running && grModel != null \? grLive : undefined\}/);
     assert.match(VIZ, /function LiveSeg\(/);
@@ -1367,9 +1367,9 @@ describe('20. the GR display follows ATTACK and RELEASE (rule 63)', () => {
   });
   it('ONE profile draws the GR graph, the GR meter and OUT, so all three follow the same two settings', () => {
     assert.match(ANIM, /compBurstGrProfile\(thrG\.value, ratG\.value, atkG\.value, relG\.value\)/);
-    assert.match(ANIM, /const d = b0 \+ dt <= 0 \? 0 : burstGrAt\(prof, b0 < 0 \? 0 : b0, b0 \+ dt\);/, 'the GR graph');
-    assert.match(ANIM, /return b < 0 \? 0 : burstGrAt\(burstProf\.value, b, b \+ 1\);/, 'the GR meter');
-    assert.match(ANIM, /compBurstTape\(p, outX0, outX1, inLen, compOutFront\(u, inLen, sPx\), sPx, A, mid, topLin, burstProf\.value, mkG\.value\);/, 'OUT');
+    assert.match(ANIM, /const d = burstGrAt\(prof, b0, b0 \+ cw \/ sPx\);/, 'the GR graph');
+    assert.match(ANIM, /return t < 0 \? 0 : burstGrAt\(burstProf\.value, t, t \+ 1\);/, 'the GR meter');
+    assert.match(ANIM, /compNoteStill\(p, outX0, outX1, sPx, A, mid, burstProf\.value, mkG\.value\);/, 'OUT');
     assert.match(read('docs/walkthrough/CALLOUT_RULEBOOK.md'), /63\. \*\*The GR display always follows the ATTACK, HOLD \(if any\) and RELEASE settings\.\*\*/);
   });
 });

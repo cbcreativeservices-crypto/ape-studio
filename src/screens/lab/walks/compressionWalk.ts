@@ -235,7 +235,7 @@ export const COMPRESSION_WALK: Walk | undefined = {
       anchor: 'comp.in',
       hide: ['comp.gr'],
       title: 'THE SOUND EVENT',
-      line: 'Each sound event is one note. On IN, before the compressor, it has three parts: a short loud start at the front, then a quieter held part, shown smaller, then a fade at the end.',
+      line: 'Each sound event is one note. On IN, before the compressor, it has three parts: a short loud start first, then a quieter held part, shown smaller, then a fade at the end.',
       requires: [BURST_ON_GLASS],
     },
     // The dotted ORIGINAL PEAK line gets its own card before the GR graph (owner

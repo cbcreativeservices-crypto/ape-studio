@@ -83,7 +83,7 @@ const OWNER_CARDS: Record<string, { line: string; owner: string }> = {
 
 /** NEW: written after his last review. Not yet read by the owner. A change here is reported to him, old next to new. */
 const NEW_CARDS: Record<string, string> = {
-  event: 'Each sound event is one note. On IN, before the compressor, it has three parts: a short loud start at the front, then a quieter held part, shown smaller, then a fade at the end.',
+  event: 'Each sound event is one note. On IN, before the compressor, it has three parts: a short loud start first, then a quieter held part, shown smaller, then a fade at the end.',
   peak: 'The dotted ORIGINAL PEAK line shows how high the loud start reached on IN. On OUT it is lower in volume, shown smaller. The gap between them is how much its loudest moment was turned down.',
   knee: 'HARD KNEE means there is no in-between. Just under THRESH, the compressor aims to turn nothing down. Just over THRESH, it aims for the full RATIO.',
 };
