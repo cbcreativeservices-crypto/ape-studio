@@ -1,11 +1,12 @@
 /**
  * Every walk follows docs/walkthrough/CALLOUT_RULEBOOK.md
  *
- * PHASE · EXPLORE walkthrough (wave 1 batch B, owner go 2026-11-29). Built to
- * the builder guide (Downloads/2026-11-29_WALKTHROUGH_LESSONS_AND_BUILDER_GUIDE.md,
- * Part 2), the rulebook and the batch B addendum, on the approved Reverb and
- * Flanger walks. Pure data (no React): test/walkthroughPhase_20261129.test.ts
- * imports it.
+ * PHASE · EXPLORE walkthrough, version 2 (2026-12-05; its words went past
+ * two independent readers, a beginner and an audio engineer): brought to the
+ * standard the owner signed off for Compression on 2026-12-04, on the
+ * Distortion walk's plan (the display finished BEFORE the words: builder
+ * guide, START HERE). Version 1 was wave 1 batch B of 2026-11-29. Pure data
+ * (no React): test/walkthroughPhase_20261129.test.ts imports it.
  *
  * THE PAGE (fxLabConfigs.tsx phaseConfig, FxLabScreen fxWalkName):
  *   dock, in order — DELAY R (the teaching slider, on the lane when the page
@@ -19,135 +20,208 @@
  *
  * POLARITY IS NOT PHASE (the lab's own law, phaseScreenGuides.ts header):
  * FLIP R multiplies R by −1, every frequency at once; DELAY R makes R late,
- * which turns each frequency by its own angle (2π·f·τ). The display draws
- * ONE tone, 440 Hz (fxAnim StereoFlow STEREO_TONE_HZ; with PINK NOISE "the
- * 440 Hz part of the noise", its note reads PART OF THE NOISE · L = R), so on
- * the drawing 1.1 ms (174° of that one tone) looks almost like a flip. The
- * cards therefore say what each control does in words true at every
- * frequency, and say what the display draws for the one tone.
+ * which turns each frequency by its own angle (2π·f·τ). No card says a flip
+ * delays or shifts, or that a delay flips.
  *
- * THE DISPLAY (fxAnim.tsx StereoFlow inside FlowScene): the scene is FLOW_H =
- * 118 pt in the 160 pt glass (y 0.13 → 0.87); the green FLIP · DELAY stage
- * stands at STAGE_FRAC = 0.42 of the width. IN (the gray L line with a faint
- * blue R on it) runs x = 6 → stage − 10; OUT (amber L, blue R, a thin blue
- * R line on top, so matching channels draw as one line with a blue core)
- * from stage + 10 → w − 6. The note (SAME TONE IN L AND R) sits bottom-left
- * on the IN side, the — L / — R key bottom-right on the OUT side. So
- * `glass:in` = x 0 → 0.40 and `glass:out` = x 0.44 → 1.0.
+ * THE DISPLAY (fxAnim.tsx PhaseFlow, the tall M glass; model = phaseScope.ts,
+ * the engine's own law, modules/ape-dsp Effects.hpp StereoEffect):
+ *   on top, the wave box: the SOURCE as it is (SINE 440 Hz, or PINK NOISE as
+ *   sixteen sines a third of an octave apart) enters at IN, the same in L and
+ *   R (its note reads SAME TONE IN L AND R or SAME NOISE IN L AND R); only R
+ *   passes the green FLIP · DELAY stage; at OUT, L is amber and R is blue
+ *   (matching channels draw as one line with a blue core). In MONO (L+R)
+ *   both draw their sum, (L + R) / 2, and the key reads L+R ADDED. With R
+ *   flipped, no delay and MONO (L+R), the line is flat and reads SILENCE: THE
+ *   TWO SIDES ERASED EACH OTHER.
+ *   Under it, the frequency graph, titled IN MONO (L+R): HOW MUCH OF EACH
+ *   FREQUENCY IS KEPT: 0 Hz to 4 kHz on a straight scale (marks 0, 1k, 2k,
+ *   3k, 4k Hz), 0% to 100%. It is drawn in STEREO too: what adding L and R
+ *   WOULD leave. With SINE 440 Hz a white dot rides the line at 440 Hz (its
+ *   mark under the graph reads 440) and the reading beside the title says
+ *   "440 Hz: N% KEPT"; with PINK NOISE the area under the line is filled.
+ *   Regions: phase.wave · phase.in · phase.out · phase.graph · phase.tone
+ *   (the dot's column) · phase.reading.
  *
- * WHAT OUT SHOWS, by setting (the worklet's own law, checked on every
- * option): STEREO draws L and R apart (R turned over by FLIPPED Ø, slid along
- * by DELAY R); MONO (L+R) draws BOTH traces on their sum, (L+R)/2, so they
- * are always one line there: full height at 0 ms NORMAL, flat at 0 ms
- * FLIPPED Ø (with SILENCE: THE TWO SIDES ERASED EACH OTHER and no L / R key),
- * |cos(π·440·τ)| ≈ 5 % at 1.1 ms NORMAL, about full at 1.1 ms FLIPPED Ø.
- * So the FLIP R and DELAY R Tour cards, which say what R does against L on
- * OUT, need STEREO (APART below).
+ * NUMBERS the words count on (phaseScope.ts; the test re-runs every one):
+ *   0 ms NORMAL: 100% at every frequency. 0 ms FLIPPED Ø: 0% at every one.
+ *   1.1 ms NORMAL: 440 Hz is 5% left (|cos(π·440·0.0011)| = 0.050); gaps at
+ *   455, 1364, 2273 and 3182 Hz, 909 Hz apart, so the dot sits in the first.
+ *   1.1 ms FLIPPED Ø: 440 Hz is 100% left (0.9987); gaps at 0, 909, 1818,
+ *   2727 and 3636 Hz, where NORMAL's tops were.
+ *   2 ms: gaps 500 Hz apart (8 on the graph); 10 ms: 100 Hz apart (40).
+ *   PINK NOISE in MONO (L+R) at 1.1 ms: the drawn sum never equals IN on
+ *   either FLIP R (each of its sixteen sines is left at its own share); at
+ *   0 ms NORMAL it equals IN exactly.
  *
  * THE STEPS are the lab's GUIDED STEPS (content.ts phase), word for word;
- * this file adds only their wiring (stepsWith), by position.
+ * this file adds only their wiring (stepsWith), by position. No step needs
+ * sound: each NOTICE reads the display (version 1's last two were heard).
  */
 import { PHASE_SCREEN_GUIDES } from '../phaseScreenGuides';
 import { controlCard, tourWith } from '../../../features/lab/walkthrough/defaultTour';
 import type { DoneRule, Requirement, Walk } from '../../../features/lab/walkthrough/types';
 import { stepsWith } from './stepsWith';
 
-/** L and R drawn apart on the OUT side: in MONO (L+R) both traces are their sum. */
-const APART: Requirement = {
-  rule: { param: 'listen', eq: 0 },
-  restore: 'Tap LISTEN and pick STEREO. MONO (L+R) draws L (left) and R (right) added together, as one line.',
-  tap: ['key:listen', 'chip:listen'],
-};
-/** "The tone": SINE 440 Hz (PINK NOISE has no tone to vanish or come back). */
-const SINE: Requirement = {
-  rule: { state: 'source', eq: 'sine' },
-  restore: 'Tap SOURCE and pick SINE 440 Hz (hertz).',
-  tap: ['key:src', 'chip:src'],
-};
-/** "The noise sounds hollow / full": PINK NOISE. */
-const PINK: Requirement = {
-  rule: { state: 'source', eq: 'pink' },
-  restore: 'Tap SOURCE and pick PINK NOISE.',
-  tap: ['key:src', 'chip:src'],
-};
-/** The comb is a MONO effect: L and R must be added. */
-const MONO: Requirement = {
-  rule: { param: 'listen', eq: 1 },
-  restore: 'Tap LISTEN and pick MONO (L+R). The hollow sound needs L (left) and R (right) added together.',
-  tap: ['key:listen', 'chip:listen'],
-};
+/**
+ * What the words assume is on screen (walkthrough/requires.ts). While one is
+ * not met, a card gives way to its restore line. A restore line can show at
+ * any time, so it writes out every short form it uses. A tap on a key whose
+ * settings are already open closes them, so each says "if its settings are
+ * closed".
+ */
+export const PHASE_NEEDS = {
+  /** L and R drawn apart at OUT: in MONO (L+R) both traces are their sum. */
+  apart: {
+    rule: { param: 'listen', eq: 0 },
+    restore: 'To see both L (left) and R (right) at OUT, tap LISTEN if its settings are closed, and pick STEREO.',
+    tap: ['key:listen', 'chip:listen'],
+  },
+  /** The dot at 440 Hz and its reading: PINK NOISE draws neither. */
+  sine: {
+    rule: { state: 'source', eq: 'sine' },
+    restore: 'To see the dot at 440 Hz (hertz), tap SOURCE if its settings are closed, and pick SINE 440 Hz.',
+    tap: ['key:src', 'chip:src'],
+  },
+  /** "The noise at OUT", "the graph is filled in": PINK NOISE. */
+  pink: {
+    rule: { state: 'source', eq: 'pink' },
+    restore: 'To see the noise, tap SOURCE if its settings are closed, and pick PINK NOISE.',
+    tap: ['key:src', 'chip:src'],
+  },
+  /** "At OUT the noise changes shape": the sum is drawn in MONO (L+R). */
+  mono: {
+    rule: { param: 'listen', eq: 1 },
+    restore: 'To see L (left) and R (right) added at OUT, tap LISTEN if its settings are closed, and pick MONO (L+R).',
+    tap: ['key:listen', 'chip:listen'],
+  },
+  /** "A delay makes gaps": at 0 ms the graph's line is flat. From 2 ms the
+   *  gaps are 500 Hz apart or closer: eight or more on the graph. */
+  delayed: {
+    rule: { param: 'delayr', min: 2, show: 2 },
+    restore: 'To see the gaps, drag the DELAY R slider to 2 ms (milliseconds) or more.',
+    tap: ['lane:delayr'],
+  },
+} satisfies Record<string, Requirement>;
 
 /** Values an earlier step set that a later DO relies on (shown only while unmet). */
 const R_NORMAL: DoneRule = { param: 'flipr', eq: 0 };
 const R_FLIPPED: DoneRule = { param: 'flipr', eq: 1 };
 const IN_MONO: DoneRule = { param: 'listen', eq: 1 };
+const IN_STEREO: DoneRule = { param: 'listen', eq: 0 };
 /** 0 ms: the fader snaps to 0.1 ms and double-tap lands on 0 exactly. */
 const NO_DELAY: DoneRule = { param: 'delayr', max: 0, show: 0 };
 /** 1.1 ms: ±4 % (±0.044 ms) on a 0.1 ms grid accepts only 1.1, the value the
- *  NOTICE's −0.99 / +0.99 are worked out for. */
+ *  NOTICE's 5% and 100% are worked out for. */
 const DELAY_11: DoneRule = { param: 'delayr', near: 1.1 };
 const KEEP = {
-  normal: { rule: R_NORMAL, hint: 'First, tap FLIP R and pick NORMAL.' },
+  stereo: { rule: IN_STEREO, hint: 'First, tap LISTEN if its settings are closed, and pick STEREO.' },
+  normal: { rule: R_NORMAL, hint: 'First, tap FLIP R if its settings are closed, and pick NORMAL.' },
   noDelay: { rule: NO_DELAY, hint: 'First, double-tap the DELAY R slider to set 0 ms.' },
-  mono: { rule: IN_MONO, hint: 'First, tap LISTEN and pick MONO (L+R).' },
-  delay11: { rule: DELAY_11, hint: 'First, drag the DELAY R slider, or tap − or +, to 1.1 ms.' },
-  sine: { rule: { state: 'source', eq: 'sine' } as DoneRule, hint: 'First, tap SOURCE and pick SINE 440 Hz.' },
+  mono: { rule: IN_MONO, hint: 'First, tap LISTEN if its settings are closed, and pick MONO (L+R).' },
+  delay11: { rule: DELAY_11, hint: 'First, drag the DELAY R slider, or tap − or +, until DELAY R reads 1.1 ms.' },
+  sine: { rule: { state: 'source', eq: 'sine' } as DoneRule, hint: 'First, tap SOURCE if its settings are closed, and pick SINE 440 Hz.' },
 };
 
 export const PHASE_WALK: Walk | undefined = {
   id: 'phase.explore',
-  version: 1,
+  version: 2,
   title: 'PHASE LAB',
   intro: PHASE_SCREEN_GUIDES.explore.intro,
   // The opening card (rulebook 2): calm, no controls or screen parts named.
   walkIntro: {
     learn: 'Why flipping a sound upside down is not the same as delaying it, and what cancels out.',
-    next: 'You’ll flip and delay one side yourself and see each change as it happens.',
+    next: 'You’ll flip and delay one side of a stereo sound yourself and see each change as it happens.',
   },
   // The end card's "run this guide again" line: the big button, then the header ⓘ.
   freeTapTargets: ['guideMe', 'info'],
   // Rule 27: written out the first time each appears.
   abbreviations: { L: 'left', R: 'right', ms: 'milliseconds', Hz: 'hertz' },
-  tour: tourWith({
-    display: {
-      line: 'On the display, the same tone enters L (left) and R (right) at IN. Only R goes through the green FLIP · DELAY stage. At OUT, L is amber and R is blue. When they match, they draw as one line.',
-      introduces: ['display'],
-      // True on every setting: in MONO (L+R) both traces draw their sum.
+  tour: [
+    ...tourWith({
+      display: {
+        line: 'The display shows a stereo sound. It has two channels, L (left) and R (right). The same sound enters both at IN. Only R goes through the green FLIP · DELAY stage. Both channels leave at OUT.',
+        introduces: ['display'],
+        // True on every setting and on either source.
+        requires: [],
+      },
+    })
+      .slice(0, 1)
+      // Rule 40: only the waves are lit; the graph is covered until its own
+      // card explains it.
+      .map((c) => ({ ...c, anchor: 'phase.wave' as const, hide: ['phase.graph' as const] })),
+    // A new fact gets its own card (rule 64): the two lines, by color.
+    {
+      id: 'lr',
+      anchor: 'phase.out',
+      hide: ['phase.graph'],
+      title: 'L AND R',
+      line: 'At OUT, L is the amber line and R is the blue line. Each line is the sound’s wave, rising and falling. When they match, they draw as one line, amber with blue inside. A change to R pulls them apart.',
+      // "pulls the blue line away": in MONO (L+R) both lines are the sum.
+      requires: [PHASE_NEEDS.apart],
+    },
+    {
+      id: 'graph',
+      anchor: 'phase.graph',
+      title: 'THE GRAPH',
+      line: 'The graph shows what happens when L and R are added into one. That is called MONO (L+R). A single speaker plays a stereo sound that way. Adding can cancel parts of the sound. The graph shows which.',
       requires: [],
     },
-    readouts: {
-      line: 'The readouts show FLIP R, DELAY R and LISTEN. They tell you if R is upside down, how late R arrives, and if L and R are added into one. Long-press one for its lesson.',
-      introduces: ['bezel:flipr', 'bezel:delayr', 'bezel:listen'],
-      // About the readouts, true whatever the settings: assumes nothing.
+    {
+      id: 'scale',
+      anchor: 'phase.graph',
+      title: 'HOW TO READ IT',
+      line: 'A frequency is how fast a sound vibrates, in Hz (hertz). Low, deep ones start at 0 Hz. High, bright ones go up to 4k (4,000 Hz). The line shows how much of each is kept. 100% is all of it. 0% is none.',
       requires: [],
     },
-  }).concat([
+    {
+      id: 'tone',
+      anchor: ['phase.tone', 'phase.reading'],
+      title: 'THE DOT',
+      line: 'The sound going in, the SOURCE, is SINE 440 Hz. It is a smooth wave with one frequency, 440 Hz. The white dot marks it on the graph. The reading that starts with 440 Hz says how much of it is kept.',
+      requires: [PHASE_NEEDS.sine],
+    },
+    ...tourWith({
+      readouts: {
+        line: 'The readouts show FLIP R, DELAY R and LISTEN. They tell you if R is flipped upside down, how late R arrives, and if L and R are added into one. Long-press one for its lesson.',
+        introduces: ['bezel:flipr', 'bezel:delayr', 'bezel:listen'],
+        // About the readouts, true whatever the settings: assumes nothing.
+        requires: [],
+      },
+    }).slice(1),
     // ONE card for DELAY R (Delay's "TIME twice" lesson): the key and its own
     // slider are one control, already on the slider when the page opens.
     {
       id: 'delayr',
-      anchor: ['lane:delayr', 'key:delayr', 'bezel:delayr', 'glass:out'],
+      anchor: ['lane:delayr', 'key:delayr', 'bezel:delayr', 'phase.out'],
       title: 'DELAY R',
-      line: 'DELAY R makes R arrive later than L. Drag the slider, or tap − or +, from 0 to 10 ms (milliseconds). At OUT, the blue R slides sideways while the amber L stays still.',
+      line: 'DELAY R makes R arrive later than L, by 0 to 10 ms (milliseconds). A millisecond is a thousandth of a second. Drag the slider, or tap − or +. At OUT, the blue R slides sideways, away from the amber L.',
       introduces: ['lane:delayr', 'key:delayr'],
       tapTargets: ['lane:delayr'],
-      requires: [APART],
+      requires: [PHASE_NEEDS.apart],
+    },
+    // A new fact gets its own card (rule 64): what a delay does to the graph.
+    {
+      id: 'gaps',
+      anchor: 'phase.graph',
+      title: 'THE GAPS',
+      line: 'A delay makes gaps in the graph. At a gap the line dips to 0%. That frequency is gone when L and R are added. The gaps are evenly spaced, like a comb’s teeth. A longer delay puts them closer together.',
+      requires: [PHASE_NEEDS.delayed],
     },
     controlCard(
       'flipr',
       'key:flipr',
       'FLIP R',
-      'Tap FLIP R. A row of settings opens. Pick NORMAL or FLIPPED Ø (Ø means flipped upside down). FLIPPED Ø turns R upside down (a polarity flip). At OUT, only the blue R flips over, not the amber L.',
-      ['bezel:flipr', 'glass:out'],
+      'Tap FLIP R. A row of settings opens. Pick NORMAL or FLIPPED Ø. FLIPPED Ø turns R upside down, so its wave goes down where it went up. This is a polarity flip. At OUT, only the blue R flips over.',
+      ['bezel:flipr', 'phase.out'],
       ['key:flipr'],
-      [APART],
+      [PHASE_NEEDS.apart],
     ),
     controlCard(
       'listen',
       'key:listen',
       'LISTEN',
-      'Tap LISTEN. A row of settings opens. Pick STEREO or MONO (L+R). MONO (L+R) adds L and R into one, as a single speaker plays them. OUT then draws them added together, as one line.',
-      ['bezel:listen', 'glass:out'],
+      'Tap LISTEN. A row of settings opens. Pick STEREO or MONO (L+R). MONO (L+R) adds L and R into one, as a single speaker plays them. OUT then draws one line, named L+R ADDED.',
+      ['bezel:listen', 'phase.out'],
       ['key:listen'],
       [],
     ),
@@ -155,35 +229,59 @@ export const PHASE_WALK: Walk | undefined = {
       'src',
       'key:src',
       'SOURCE',
-      'Tap SOURCE. A row of settings opens. Pick SINE 440 Hz (hertz) or PINK NOISE (a hiss). Watch IN. With PINK NOISE the display draws the 440 Hz part of the noise, PART OF THE NOISE · L = R.',
-      ['glass:in'],
+      'Tap SOURCE. A row of settings opens. Pick SINE 440 Hz or PINK NOISE (a steady hiss). The sound at IN changes to the one you pick, the same in L and R.',
+      ['phase.in'],
       ['key:src'],
       [],
     ),
-    controlCard('play', 'play', 'PLAY', 'Tap the play button at the top to hear the sound, and tap it again to stop. The display moves whether the sound is on or off.', ['glass:in', 'glass:out'], ['play'], []),
-  ]),
+    // A new fact gets its own card (rule 64): what PINK NOISE does to the two
+    // drawings. "The dot is gone" is only seen on PINK NOISE (the SOURCE card
+    // lets the learner leave SINE on), so it asks for it.
+    {
+      id: 'noise',
+      anchor: ['phase.in', 'phase.graph'],
+      title: 'PINK NOISE',
+      line: 'PINK NOISE has every frequency at once. The graph fills in under its line, and the dot is gone, since noise has no single frequency. The waves at IN and OUT turn jagged. They are many waves added up.',
+      requires: [PHASE_NEEDS.pink],
+    },
+    controlCard(
+      'play',
+      'play',
+      'PLAY',
+      'Tap the play button at the top to hear the sound, and tap it again to stop. The display is a model. It is worked out from the settings, not measured, so it moves with the sound on or off.',
+      ['phase.in', 'phase.out'],
+      ['play'],
+      [],
+    ),
+  ],
+  // One wiring entry per guided step, in content.ts order. No step needs
+  // sound: each NOTICE reads the display (the MODEL), playing or stopped.
   steps: stepsWith('phase', [
-    // 1 · "Tap SOURCE and pick SINE 440 Hz … Then tap ▶ …" (Delay step-1
-    // pattern, 2026-11-30). The one-line NOTICE needs FLIP R on NORMAL and
-    // DELAY R at 0 ms: kept (asked only while off, "First, …") and part of the
-    // done rule; step 2 flips R and step 3 delays it, so neither can be a
-    // requirement of this NOTICE.
+    // 1 · "Tap SOURCE if its settings are closed, and pick SINE 440 Hz. Then
+    // tap the play button at the top to play it." The NOTICE (the amber L and
+    // the blue R as one line at OUT, the graph flat at 100%) needs LISTEN on
+    // STEREO (the tour's LISTEN card invites MONO, where OUT draws the sum,
+    // named L+R ADDED: seen on the walk of 2026-12-05), FLIP R on NORMAL and
+    // DELAY R at 0 ms: kept (asked only while off, "First, …") and part of
+    // the done rule; step 2 switches LISTEN and flips R and step 3 delays it,
+    // so none can be a requirement.
     {
       id: 'phase.play',
       doneLine: 'You picked SINE 440 Hz and pressed play.',
-      done: { all: [{ state: 'source', eq: 'sine' }, { state: 'playing' }, R_NORMAL, NO_DELAY] },
-      keep: [KEEP.normal, KEEP.noDelay],
-      // "the amber L and the blue R draw as one line": true on any source and in either LISTEN.
+      done: { all: [{ state: 'source', eq: 'sine' }, { state: 'playing' }, IN_STEREO, R_NORMAL, NO_DELAY] },
+      keep: [KEEP.stereo, KEEP.normal, KEEP.noDelay],
+      // The source is the DO's own pick; the rest is kept.
       requires: [],
-      tapTargets: ['key:flipr', 'chip:flipr', 'lane:delayr', 'key:src', 'chip:src', 'play'],
-      anchor: ['key:src', 'play', 'glass:in', 'glass:out'],
-      noticeAnchor: 'glass:out',
+      tapTargets: ['key:listen', 'chip:listen', 'key:flipr', 'chip:flipr', 'lane:delayr', 'key:src', 'chip:src', 'play'],
+      anchor: ['key:src', 'play', 'phase.in', 'phase.out'],
+      noticeAnchor: ['phase.out', 'phase.graph'],
     },
-    // 2 · "Set FLIP R to FLIPPED Ø, then set LISTEN to MONO (L+R)." The flat
-    // line (and its SILENCE label) needs DELAY R at 0 ms: kept, since step 3
-    // sets 1.1 ms. A plain `all`, not a seq: a seq advances one rule per
-    // change, so flipping R while LISTEN already reads MONO would wait for a
-    // further change; the NOTICE describes the end state either way.
+    // 2 · "Tap FLIP R if its settings are closed, and pick FLIPPED Ø. Watch
+    // what the graph does. Then tap LISTEN and pick MONO (L+R)." The flat line (and its
+    // SILENCE label) needs DELAY R at 0 ms: kept, since step 3 sets 1.1 ms. A
+    // plain `all`, not a seq: a seq advances one rule per change, so flipping
+    // R while LISTEN already reads MONO would wait for a further change; the
+    // NOTICE describes the end state either way.
     {
       id: 'phase.flip',
       doneLine: 'You flipped R and switched LISTEN to MONO (L+R).',
@@ -191,24 +289,27 @@ export const PHASE_WALK: Walk | undefined = {
       keep: [KEEP.noDelay],
       requires: [],
       tapTargets: ['lane:delayr', 'key:flipr', 'chip:flipr', 'key:listen', 'chip:listen'],
-      anchor: ['key:flipr', 'bezel:flipr', 'key:listen', 'bezel:listen', 'glass:out'],
-      noticeAnchor: 'glass:out',
+      anchor: ['key:flipr', 'bezel:flipr', 'key:listen', 'bezel:listen', 'phase.out', 'phase.graph'],
+      noticeAnchor: ['phase.out', 'phase.graph'],
     },
-    // 3 · "Set FLIP R back to NORMAL, keep MONO (L+R), and set DELAY R to
-    // 1.1 ms." "The trace … nearly flat … the tone nearly vanishes" needs SINE
-    // 440 Hz (step 4 keeps it); the trace is |cos(π·440·τ)| ≈ 5 % high.
+    // 3 · "Tap FLIP R if its settings are closed, and pick NORMAL. Then drag
+    // the DELAY R slider, or tap − or +, until DELAY R reads 1.1 ms." MONO
+    // (L+R) is kept. The dot, "440 Hz: 5% KEPT" and the nearly flat line need
+    // SINE 440 Hz (step 4
+    // keeps it): the line is |cos(π·440·τ)| = 5% high.
     {
       id: 'phase.delay',
       doneLine: 'You set FLIP R to NORMAL and DELAY R to 1.1 ms.',
       done: { all: [IN_MONO, R_NORMAL, DELAY_11] },
       keep: [KEEP.mono],
-      requires: [SINE],
+      requires: [PHASE_NEEDS.sine],
       tapTargets: ['key:listen', 'chip:listen', 'key:flipr', 'chip:flipr', 'lane:delayr'],
-      anchor: ['key:flipr', 'bezel:flipr', 'lane:delayr', 'bezel:delayr', 'glass:out'],
-      noticeAnchor: 'glass:out',
+      anchor: ['key:flipr', 'bezel:flipr', 'lane:delayr', 'bezel:delayr', 'phase.out', 'phase.graph'],
+      noticeAnchor: ['phase.out', 'phase.tone', 'phase.reading'],
     },
-    // 4 · "Now set FLIP R to FLIPPED Ø." Everything else stays where step 3
-    // left it: kept (step 5 changes the source and switches FLIP R).
+    // 4 · "Tap FLIP R if its settings are closed, and pick FLIPPED Ø."
+    // Everything else stays where step 3 left it: kept (step 5 changes the
+    // source and switches FLIP R).
     {
       id: 'phase.undo',
       doneLine: 'You flipped R with the 1.1 ms delay still on.',
@@ -216,42 +317,39 @@ export const PHASE_WALK: Walk | undefined = {
       keep: [KEEP.mono, KEEP.delay11, KEEP.sine],
       requires: [],
       tapTargets: ['key:listen', 'chip:listen', 'lane:delayr', 'key:src', 'chip:src', 'key:flipr', 'chip:flipr'],
-      anchor: ['key:flipr', 'bezel:flipr', 'glass:out'],
-      noticeAnchor: 'glass:out',
+      anchor: ['key:flipr', 'bezel:flipr', 'phase.out', 'phase.graph'],
+      noticeAnchor: ['phase.out', 'phase.graph', 'phase.reading'],
     },
-    // 5 · "Keep MONO (L+R) and DELAY R at 1.1 ms. Tap SOURCE and pick PINK
-    // NOISE, then tap FLIP R and switch it back and forth." Back and forth =
-    // NORMAL, then FLIPPED Ø (it starts FLIPPED from step 4), counted only on
-    // PINK NOISE in MONO at 1.1 ms. A NEEDS SOUND step (content.ts): its NOTICE
-    // waits on NEXT, with its requirements judged while it shows.
+    // 5 · "Tap SOURCE if its settings are closed, and pick PINK NOISE. Then
+    // tap FLIP R and pick NORMAL, then FLIPPED Ø." It starts FLIPPED from
+    // step 4: NORMAL, then FLIPPED Ø, counted only on PINK NOISE in MONO at
+    // 1.1 ms. Seen on the graph and on OUT, so no sound is needed (version 1
+    // was a NEEDS SOUND step).
     {
       id: 'phase.noise',
       doneLine: 'You picked PINK NOISE and switched FLIP R both ways.',
       done: { all: [IN_MONO, DELAY_11, { state: 'source', eq: 'pink' }, { seq: [R_NORMAL, R_FLIPPED] }] },
       keep: [KEEP.mono, KEEP.delay11],
       // Step 6 changes neither the source nor LISTEN: both stay judged.
-      requires: [PINK, MONO],
+      requires: [PHASE_NEEDS.pink, PHASE_NEEDS.mono],
       tapTargets: ['key:listen', 'chip:listen', 'lane:delayr', 'key:src', 'chip:src', 'key:flipr', 'chip:flipr'],
-      anchor: ['key:src', 'glass:in', 'key:flipr', 'bezel:flipr', 'glass:out'],
-      noticeAnchor: 'glass:out',
+      anchor: ['key:src', 'phase.in', 'key:flipr', 'bezel:flipr', 'phase.out', 'phase.graph'],
+      noticeAnchor: ['phase.out', 'phase.graph'],
     },
-    // 6 · "Set FLIP R to NORMAL and double-tap the DELAY R slider to return to
-    // 0 ms." NEEDS SOUND too: its NOTICE waits on NEXT, then the end card.
+    // 6 · "Tap FLIP R if its settings are closed, and pick NORMAL. Then
+    // double-tap the DELAY R slider to set it back to 0 ms."
     {
       id: 'phase.clear',
       doneLine: 'You set FLIP R to NORMAL and DELAY R to 0 ms.',
       done: { all: [R_NORMAL, NO_DELAY] },
-      requires: [PINK, MONO],
+      requires: [PHASE_NEEDS.pink, PHASE_NEEDS.mono],
       tapTargets: ['key:flipr', 'chip:flipr', 'lane:delayr'],
-      anchor: ['key:flipr', 'bezel:flipr', 'lane:delayr', 'bezel:delayr', 'glass:out'],
-      noticeAnchor: 'glass:out',
+      anchor: ['key:flipr', 'bezel:flipr', 'lane:delayr', 'bezel:delayr', 'phase.out', 'phase.graph'],
+      noticeAnchor: ['phase.in', 'phase.out', 'phase.graph'],
     },
   ]),
   freePlay: 'You’ve tried every control. Play freely.',
-  glass: {
-    in: { x: 0, y: 0.1, w: 0.4, h: 0.8 },
-    out: { x: 0.44, y: 0.1, w: 0.56, h: 0.8 },
-  },
+  endNext: 'Next: the CHECK tab has four questions on what you learned.',
   // ▶ and the source have keys of their own.
   paramControls: { source: 'src', playing: 'play' },
   labels: { delayr: 'DELAY R', flipr: 'FLIP R', listen: 'LISTEN', src: 'SOURCE' },

@@ -14,7 +14,7 @@
  *   check   — CHECK YOUR UNDERSTANDING (understandingChecks.ts PHASE).
  *
  * Every name is the on-screen name in fxLabConfigs.tsx / FxLabScreen.tsx /
- * fxAnim.tsx (StereoFlow) / fxViz.tsx (LissajousGraph) / LabShell.tsx /
+ * fxAnim.tsx (PhaseFlow) / fxViz.tsx (LissajousGraph) / LabShell.tsx /
  * rack/*. Every CORRELATION number is what LissajousGraph prints (toneHz 440,
  * width 100 %): corr = cos(2π·440·τ), negated when FLIP R is FLIPPED Ø.
  *   DELAY R 0 ms   → +1.00 "mono / in phase"; FLIPPED Ø → −1.00 "ANTI-PHASE";
@@ -26,11 +26,12 @@
  * it returns to within 0.1 dB. PINK NOISE in MONO with a delay combs; a flip
  * moves the notches (odd multiples of 1/2τ → multiples of 1/τ) but cannot
  * remove them.
- * The flow display draws the same 440 Hz tone (fxAnim StereoFlow
- * STEREO_TONE_HZ: one drawn cycle = 1/440 s ≈ 2.27 ms; D41 fix 2026-11-01 —
- * it used to draw 12 ms as one cycle, an 83 Hz tone that contradicted the
- * scope and the sound). So at DELAY R 1.1 ms in MONO its OUT trace shrinks to
- * |cos(π·440·τ)| ≈ 5 % of full height, as the tone nearly vanishes. The TRY
+ * The flow display (fxAnim PhaseFlow, 2026-12-05; model phaseScope.ts) draws
+ * the SOURCE: SINE 440 Hz (one drawn cycle = 1/440 s ≈ 2.27 ms; D41 fix
+ * 2026-11-01) or PINK NOISE as sixteen sines, and under it the graph of what
+ * adding L and R leaves of each frequency. So at DELAY R 1.1 ms in MONO its
+ * OUT trace shrinks to |cos(π·440·τ)| ≈ 5 % of full height, as the tone nearly
+ * vanishes, and the graph's reading says 440 Hz: 5% KEPT. The TRY
  * THIS steps still quote CORRELATION and the sound, never an angle read off
  * the flow.
  * test/screenGuide_phase_20261031.test.ts pins the names and re-runs every
@@ -65,8 +66,8 @@ export const PHASE_SCREEN_GUIDES: Record<PhaseScreenId, ScreenGuide> = {
       start: 'Set FLIP R to FLIPPED Ø, then LISTEN to MONO (L+R): OUT goes flat, silence, as the two sides erase each other. Then set FLIP R back to NORMAL and drag DELAY R. Tap ▶ to hear it.',
     },
     seeing: [
-      'Your tone enters at IN ▸ as SAME TONE IN L AND R. Only R passes the green FLIP · DELAY stage. At ▸ OUT, L is amber and R is blue; matching channels draw as one line.',
-      'With PINK NOISE the label reads PART OF THE NOISE · L = R. FLIP R, DELAY R and LISTEN show your settings.',
+      'Your sound enters at IN ▸ as SAME TONE IN L AND R (or SAME NOISE). Only R passes the FLIP · DELAY stage. At ▸ OUT, L is amber and R is blue; equal channels draw as one line.',
+      'The graph under it shows what is kept of each frequency IN MONO (L+R). The readouts show your settings.',
       'In LAB NOTES, DESIGNED RESPONSE holds a 440 Hz phase scope: M (mid, L+R) up, S (side, L−R) across. Its CORRELATION reads +1 to −1.',
     ],
     control: [
@@ -90,7 +91,7 @@ export const PHASE_SCREEN_GUIDES: Record<PhaseScreenId, ScreenGuide> = {
     tryThis: [
       'Play SINE 440 Hz and set FLIP R to FLIPPED Ø. CORRELATION (LAB NOTES, under DESIGNED RESPONSE) reads −1.00, ANTI-PHASE. Now set LISTEN to MONO (L+R): silence, and the OUT trace goes flat.',
       'In MONO with FLIP R on NORMAL, set DELAY R to 1.1 ms. CORRELATION reads −0.99; the tone and the OUT trace nearly vanish. Set FLIP R to FLIPPED Ø: +0.99, the tone is back, for this one frequency.',
-      'Keep MONO and 1.1 ms and pick PINK NOISE: it sounds hollow. Flip R: the notches move but stay, as no flip fixes a delay at every frequency. With FLIP R on NORMAL, DELAY R back to 0 ms clears them.',
+      'Keep MONO and 1.1 ms and pick PINK NOISE: it sounds hollow. Flip R: the graph’s gaps move but stay, as no flip fixes a delay at every frequency. With FLIP R on NORMAL, DELAY R at 0 ms clears them.',
     ],
   },
 

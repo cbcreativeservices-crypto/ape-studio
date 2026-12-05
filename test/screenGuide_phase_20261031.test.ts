@@ -40,7 +40,11 @@ const CONFIGS = code('src/screens/lab/fxLabConfigs.tsx');
 const PH = CONFIGS.slice(CONFIGS.indexOf('const PHASE_INV = P.invertR;'), CONFIGS.indexOf('export const PhaseLabScreen'));
 const FXSCREEN = code('src/screens/lab/FxLabScreen.tsx');
 const ANIM = code('src/screens/lab/fxAnim.tsx');
-const FLOW = ANIM.slice(ANIM.indexOf('function StereoFlow'), ANIM.indexOf('function FlowBody'));
+// The Phase lab's own display since 2026-12-05 (PhaseFlow; its numbers come from phaseScope.ts).
+// StereoFlow is the Stereo lab's (test/screenGuide_stereo pins it).
+const FLOW = ANIM.slice(ANIM.indexOf('function PhaseFlow('), ANIM.indexOf('const GATE_SPAN_MS'));
+const MODEL = code('src/screens/lab/phaseScope.ts');
+const PS = await import('../src/screens/lab/phaseScope.ts');
 const VIZ = code('src/features/lab/fxViz.tsx');
 const SCOPE = VIZ.slice(VIZ.indexOf('export function LissajousGraph'), VIZ.indexOf('export function GrMeter'));
 const SHELL = code('src/screens/lab/LabShell.tsx');
@@ -70,8 +74,10 @@ describe('1. every Phase screen has a complete guide', () => {
     assert.match(PHASE_SCREEN_GUIDES.check.teaches.join(' '), /a 2 ms delay/);
   });
   it('where things are (review 2026-10-31): IN draws L dim, colours appear after the stage; CORRELATION is located; the ⓘ opens the lesson display entry', () => {
-    // IN: L is DIM (grey) on the phase flavor, R faint blue; OUT: L amber, R blue
-    assert.match(FLOW, /<Path path=\{inL\} color=\{flavor === 'width' \? AMBER : DIM\}/);
+    // IN: one line, DIM (grey) over a faint blue; OUT: L amber, R blue
+    assert.ok(FLOW.length > 2000, 'PhaseFlow found');
+    assert.match(ANIM, /if \(model\.flavor === 'phase'\) \{\s*return <PhaseFlow w=\{w\} active=\{active\} label=\{label\} invertR=\{model\.invertR\} delayRms=\{model\.delayRms\} monoFold=\{model\.monoFold\} srcIsNoise=\{model\.srcIsNoise\} \/>;/);
+    assert.match(FLOW, /<Path path=\{inPath\} color=\{DIM\} style="stroke"/);
     assert.match(FLOW, /<FlowGlow path=\{outR\} color=\{BLUE\}/);
     assert.match(FLOW, /<FlowGlow path=\{outL\} width=\{1\.8\} \/>/);
     assert.match(PHASE_SCREEN_GUIDES.explore.seeing[0], /At ▸ OUT, L is amber and R is blue/);
@@ -82,7 +88,7 @@ describe('1. every Phase screen has a complete guide', () => {
     // the first TRY THIS says where CORRELATION is
     assert.match(PHASE_SCREEN_GUIDES.explore.tryThis[0], /CORRELATION \(LAB NOTES, under DESIGNED RESPONSE\)/);
     // the readouts' ⓘ opens the lesson 'display' entry. Fix 2026-10-31 (two verifiers): the ⓘ
-    // sits beside the animated StereoFlow, so the entry leads with the L/R traces; the
+    // sits beside the animated flow display, so the entry leads with the L/R traces; the
     // goniometer (the LAB NOTES scope) is the closing line.
     assert.match(FXSCREEN, /onGuide: \(\) => openLesson\('display'\)/);
     // 2026-11-08: the entry is read up to the next control so it holds for the old lesson and the
@@ -95,8 +101,8 @@ describe('1. every Phase screen has a complete guide', () => {
     assert.match(entry, /the same (tone|sound) enters L and R at IN[\s\S]*FLIP · DELAY stage[\s\S]*L \(amber\) and R \(blue\)/i);
     // owner 2026-11-15: "build waves 1 thru 3" (D62 adoption plan, item PH-01): the stage label in words.
     for (const name of ['IN ▸', '▸ OUT', "'SAME TONE IN L AND R'", "'FLIP · DELAY'", "{ label: 'L', color: AMBER }, { label: 'R', color: BLUE }"]) assert.ok(ANIM.includes(name), `fxAnim: ${name}`);
-    // FOLD pulls both traces onto (L+R)/2; INVERTED Ø + MONO is a flat line
-    assert.match(FLOW, /const mono = \(lp \+ rp\) \/ 2;/);
+    // MONO (L+R) pulls both traces onto (L+R)/2; FLIPPED Ø + MONO is a flat line
+    assert.equal((FLOW.match(/\(\(l \+ r\) \/ 2\) \* pg/g) ?? []).length, 2, 'both OUT traces');
     assert.doesNotMatch(entry, /DLY R slides R later/, 'the drawn shift direction is not claimed');
     // The guide no longer says the ⓘ entry covers the LAB NOTES scope (the Part A entry does not):
     // the ⓘ explains the moving display; the scope is located on its own (LAB NOTES, DESIGNED RESPONSE).
@@ -147,11 +153,11 @@ describe('1. every Phase screen has a complete guide', () => {
     // One drawn cycle (lamPx) = 1/440 s: DLY R turns R by 2π·440·τ, the same
     // phase the scope's correlation and the engine's delay produce. (It used
     // to be lamPx / 12 — 12 ms a cycle, an 83 Hz tone.)
-    assert.match(ANIM, /^const STEREO_TONE_HZ = 440;$/m);
-    assert.equal((FLOW.match(/const dxp = dlyG\.value \* 0\.001 \* STEREO_TONE_HZ \* lamPx;/g) ?? []).length, 2, 'both OUT traces');
+    assert.match(MODEL, /^export const PHASE_TONE_HZ = 440;$/m);
+    assert.equal((FLOW.match(/const dxp = dlyG\.value \* 0\.001 \* PHASE_TONE_HZ \* lamPx;/g) ?? []).length, 2, 'both OUT traces');
     assert.doesNotMatch(FLOW, /lamPx \/ 12/);
-    assert.match(FLOW, /const lamPx = w \/ 3\.0;/);
-    assert.match(FLOW, /const kc = \(PI2 \* 3\.0\) \/ w;/);
+    assert.match(FLOW, /const lamPx = w \/ 3;/);
+    assert.match(FLOW, /const kc = PI2 \/ lamPx;/);
     // …the same tone as the scope hero and its badge
     assert.match(PH, /<LissajousGraph widthPct=\{100\} invertR=\{v\[PHASE_INV\] > 0\.5\} delayRms=\{v\[PHASE_DLY\]\} toneHz=\{440\} \/>/);
     assert.match(PH, /heroBadge: 'LISSAJOUS \+ CORRELATION — CALCULATED \(440 Hz model\)'/);
@@ -186,9 +192,11 @@ describe('3. each guide quotes its screen’s real names', () => {
   // [token in the screen source, that source, the words the guide uses (default: the token)]
   const NAMES: Record<string, [string, string, string?][]> = {
     explore: [
-      // the flow display (fxAnim StereoFlow + FlowScene)
+      // the flow display (fxAnim PhaseFlow + FlowScene)
       // owner 2026-11-15: "build waves 1 thru 3" (D62 adoption plan, item PH-01): the stage label and the keys in words.
-      ['IN ▸', ANIM], ['▸ OUT', ANIM], ["'FLIP · DELAY'", ANIM, 'FLIP · DELAY'], ['SAME TONE IN L AND R', FLOW, 'as SAME TONE IN L AND R'],
+      ['IN ▸', ANIM], ['▸ OUT', ANIM], ["'FLIP · DELAY'", ANIM, 'FLIP · DELAY'], ['SAME TONE IN L AND R', FLOW, 'as SAME TONE IN L AND R'], ['SAME NOISE IN L AND R', FLOW, 'SAME NOISE'],
+      // the graph under the waves (2026-12-05): its printed title, and what the guide calls it
+      ['IN MONO (L+R): HOW MUCH OF EACH FREQUENCY IS KEPT', FLOW, 'what is kept of each frequency IN MONO (L+R)'],
       ["{ label: 'L', color: AMBER }, { label: 'R', color: BLUE }", FLOW, 'L is amber and R is blue'],
       // the readouts, the dock keys and their choices
       ["k: 'FLIP R'", PH, 'FLIP R'], ["k: 'DELAY R'", PH, 'DELAY R'], ["k: 'LISTEN'", PH, 'LISTEN'],
@@ -251,15 +259,19 @@ describe('3. each guide quotes its screen’s real names', () => {
     // owner 2026-11-15: "build waves 1 thru 3" (D62 adoption plan, item PH-01).
     assert.deepEqual([...PH.matchAll(/^\s{6}label: '([^']+)', short: '([^']+)', paramId:/gm)].map((m) => m[2]), ['DELAY R', 'FLIP R', 'LISTEN']);
     assert.deepEqual([...PH.matchAll(/\{ k: '([A-Z ]+)', paramId:/g)].map((m) => m[1]), ['FLIP R', 'DELAY R', 'LISTEN']);
-    // the flow always draws a tone; the source only switches its IN note
-    // (2026-10-31: it had said "SAME TONE" with PINK playing)
-    assert.doesNotMatch(FLOW, /\bsrc\b/);
+    // 2026-12-05: the flow draws the picked SOURCE (owner 2026-12-01, EQ: "with different source the
+    // top display signal does not reflect"): SINE 440 Hz as one sine, PINK NOISE as sixteen
+    // (phaseScope.ts), and its IN note says which.
+    assert.match(FLOW, /const parts = useMemo\(\(\) => phaseParts\(srcIsNoise\), \[srcIsNoise\]\);/);
+    assert.equal(PS.phaseParts(false).length, 1);
+    assert.equal(PS.phaseParts(true).length, 16);
     assert.match(PH, /anim: \(v, src\) => \(\{\s*kind: 'stereo',\s*flavor: 'phase',[\s\S]*?srcIsNoise: isNoiseSrc\(src\),\s*\}\),/);
-    assert.match(FLOW, /flavor === 'phase' && srcIsNoise \? 'PART OF THE NOISE · L = R' : 'SAME TONE IN L AND R'/);
+    assert.match(FLOW, /note=\{srcIsNoise \? 'SAME NOISE IN L AND R' : 'SAME TONE IN L AND R'\}/);
     // the width lab passes no srcIsNoise, so its notes are unchanged
     const width = CONFIGS.slice(CONFIGS.indexOf("flavor: 'width'"), CONFIGS.indexOf('heroCaption', CONFIGS.indexOf("flavor: 'width'")));
     assert.doesNotMatch(width, /srcIsNoise/);
-    assert.match(PHASE_SCREEN_GUIDES.explore.seeing.join(' '), /With PINK NOISE the label reads PART OF THE NOISE · L = R\./);
+    assert.match(PHASE_SCREEN_GUIDES.explore.seeing.join(' '), /as SAME TONE IN L AND R \(or SAME NOISE\)\./);
+    assert.match(PHASE_SCREEN_GUIDES.explore.seeing.join(' '), /The graph under it shows what is kept of each frequency IN MONO \(L\+R\)\./);
     // the scope takes no FOLD: it shows the channels before the sum
     assert.match(PH, /Hero: \(v\) => <LissajousGraph widthPct=\{100\} invertR=\{v\[PHASE_INV\] > 0\.5\} delayRms=\{v\[PHASE_DLY\]\} toneHz=\{440\} \/>,/);
     assert.match(PHASE_SCREEN_GUIDES.explore.changes.join(' '), /The scope shows L and R before LISTEN\./);
@@ -305,8 +317,10 @@ describe('4. the numbers: what the scope prints, and what the engine plays', () 
     assert.equal(shown(corr(0, true)), '-1.00');
     assert.equal(hint(corr(0, true)), 'ANTI-PHASE — cancels in mono');
     for (const fs of [48000, 44100]) assert.ok(monoDb(0, true, fs) < -150, 'exact cancellation');
-    // the flow folds both traces onto (L+R)/2 — with R = −L that is zero
-    assert.match(FLOW, /const mono = \(lp \+ rp\) \/ 2;/);
+    // the flow folds both traces onto (L+R)/2 — with R = −L that is zero; the graph is at 0% everywhere
+    assert.equal((FLOW.match(/\(\(l \+ r\) \/ 2\) \* pg/g) ?? []).length, 2);
+    assert.equal(PS.phaseAllGone(0, true), true);
+    for (const f of [100, 440, 1000, 3999]) assert.equal(PS.phaseMonoLeft(f, 0, true), 0);
     assert.match(PHASE_SCREEN_GUIDES.explore.tryThis[0], /−1\.00, ANTI-PHASE/);
     assert.match(PHASE_SCREEN_GUIDES.explore.tryThis[0], /silence, and the OUT trace goes flat/);
   });
@@ -347,14 +361,19 @@ describe('4. the numbers: what the scope prints, and what the engine plays', () 
     // the pink generator plays the same noise in both channels (no spread)
     assert.match(CONFIGS, /const SRC_PINK = \{ label: 'PINK NOISE', short: 'PINK', gen: \{ mode: GEN_MODES\.pink \},/);
     assert.match(FXSCREEN, /return \{ levelDb: GEN_LEVEL_DB, stereoSpreadRad: 0, \.\.\.src\.gen \};/);
-    assert.match(PHASE_SCREEN_GUIDES.explore.tryThis[2], /the notches move but stay/);
+    assert.match(PHASE_SCREEN_GUIDES.explore.tryThis[2], /the graph’s gaps move but stay/);
+    // …and the graph draws them (phaseScope.ts, the ideal delay): 455 Hz apart from 455 on NORMAL,
+    // 909 Hz apart from 0 on FLIPPED Ø; never the same set, never none.
+    assert.deepEqual(PS.phaseGapsHz(1.1, false).map(Math.round), [455, 1364, 2273, 3182]);
+    assert.deepEqual(PS.phaseGapsHz(1.1, true).map(Math.round), [0, 909, 1818, 2727, 3636]);
+    assert.deepEqual(PS.phaseGapsHz(0, false), []);
     // Review 2026-10-31: 0 ms clears the comb only with POL NORMAL — INVERTED Ø
     // + MONO + 0 ms is (L − L)/2 = silence (TRY THIS 1), so the step says so.
     for (const fs of [48000, 44100]) {
       assert.ok(monoDb(0, false, fs) > -1e-9, 'NORMAL + 0 ms: the tone at full level');
       assert.ok(monoDb(0, true, fs) < -150, 'INVERTED + 0 ms: silence, not "cleared"');
     }
-    assert.match(PHASE_SCREEN_GUIDES.explore.tryThis[2], /With FLIP R on NORMAL, DELAY R back to 0 ms clears them\./);
+    assert.match(PHASE_SCREEN_GUIDES.explore.tryThis[2], /With FLIP R on NORMAL, DELAY R at 0 ms clears them\./);
   });
   it('LEARN TRY THIS 1: DLY R 2.3 ms reads +1.00 again — one whole 440 Hz cycle (2.27 ms)', () => {
     assert.equal(shown(corr(2.3, false)), '+1.00');

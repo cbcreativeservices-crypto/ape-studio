@@ -117,6 +117,7 @@ import {
   distNoteText,
   distPartsCached,
 } from './distScope';
+import { PHASE_F_MAX, PHASE_HZ_ROW, PHASE_TONE_HZ, phaseCurve, phaseMonoLeft, phaseParts, phasePeak, phaseToneText } from './phaseScope';
 import { StageGlassUnitsH, useStageTextScale } from './rack/stageAspect';
 import { compSineGrDb } from './compSineGr';
 import { LOUDNESS_STOPS, WAVE_LEVEL_STOPS, levelColor } from '../../features/tools/levelColor';
@@ -5482,6 +5483,10 @@ function FlowBody({ model, w, active, grDb, clickAnchor, grLive }: { model: FxAn
     case 'distortion':
       return <DistFlow w={w} active={active} label={label} type={model.type} driveDb={model.driveDb} mix={model.mix} srcHz={model.srcHz} oversampling={model.oversampling} srcIsNoise={model.srcIsNoise} />;
     case 'stereo':
+      // The phase lab has its own display (PhaseFlow, 2026-12-05); StereoFlow is the Stereo lab's.
+      if (model.flavor === 'phase') {
+        return <PhaseFlow w={w} active={active} label={label} invertR={model.invertR} delayRms={model.delayRms} monoFold={model.monoFold} srcIsNoise={model.srcIsNoise} />;
+      }
       return (
         <StereoFlow
           w={w}
@@ -5500,6 +5505,278 @@ function FlowBody({ model, w, active, grDb, clickAnchor, grLive }: { model: FxAn
         />
       );
   }
+}
+
+// ─────────────────────────────────────────────────────────── phase flow ──
+/* THE PHASE LAB'S OWN DISPLAY (2026-12-05, to the standard the owner signed
+ * off for Compression on 2026-12-04; rulebook 38, 39, 41, 50, 59 to 65). It
+ * replaces the phase lab's share of StereoFlow, which drew a 440 Hz sine
+ * whatever the SOURCE (PINK NOISE read "PART OF THE NOISE · L = R": the
+ * owner's 2026-12-01 EQ ruling, "with different source the top display signal
+ * does not reflect"), and could not show the comb the lab's last two steps
+ * are about (their NOTICE said so in words).
+ *
+ *  - THE WAVE BOX draws the SOURCE: SINE 440 Hz (three cycles across the
+ *    glass, as before), or PINK NOISE as sixteen sines a third of an octave
+ *    apart (phaseScope.ts PHASE_NOISE_HZ). The same sound goes IN on L and R;
+ *    only R passes the green FLIP · DELAY stage. A delay slides the whole of R
+ *    sideways, whatever it is made of (one drawn 440 Hz cycle is 2.27 ms); a
+ *    flip turns it over; MONO (L+R) draws the sum, (L + R) / 2, as one line.
+ *  - THE FREQUENCY GRAPH under it answers what the wave of a noise cannot:
+ *    with L and R added, how much of EACH frequency is left, 0 Hz to 4 kHz on
+ *    a straight scale, 0% to 100% (phaseScope.ts phaseMonoLeft). No delay on
+ *    NORMAL: a flat line at 100%. A delay: evenly spaced gaps, 1/τ apart. A
+ *    flip: the gaps move to where the tops were. It is drawn in STEREO too
+ *    (its title says IN MONO), as the scope in LAB NOTES warns before the
+ *    fold. With SINE 440 Hz a dot rides the line at 440 Hz and its share is
+ *    printed (5% at 1.1 ms NORMAL: the height of the wave above in MONO);
+ *    with PINK NOISE the area under the line is filled, since noise has every
+ *    frequency.
+ *
+ * The Compression display's layout, constant for constant: tall on the M
+ * glass, compact on a short phone's S glass, a taller glass filled. */
+/** The graph's left gutter (its % marks), and its two word rows, glass units. */
+const PHASE_GUT = 36;
+const PHASE_TITLE_ROW = 18;
+const PHASE_HZ_ROW_H = 13;
+function PhaseFlow({
+  w,
+  active,
+  label,
+  invertR,
+  delayRms,
+  monoFold,
+  srcIsNoise = false,
+}: {
+  w: number;
+  active: boolean;
+  label: string;
+  invertR: boolean;
+  delayRms: number;
+  monoFold: boolean;
+  srcIsNoise?: boolean;
+}) {
+  const ts = useStageTextScale();
+  const glassH = useContext(StageGlassUnitsH);
+  const tall = glassH >= COMP_FLOW_TALL_H - 1;
+  const fillH = tall ? Math.max(COMP_FLOW_TALL_H, Math.floor(glassH)) : COMP_FLOW_H;
+  const hw = tall ? Math.round((fillH - COMP_GR_GAP) * (COMP_WAVE_TALL_H / (COMP_WAVE_TALL_H + COMP_GR_TALL_H))) : COMP_WAVE_H;
+  const grH = tall ? fillH - COMP_GR_GAP - hw : COMP_GR_H;
+  const stageX = w * STAGE_FRAC;
+  const carrier = usePhaseClock(active, 0.5);
+  const invG = useGlide(invertR ? 1 : 0);
+  const dlyG = useGlide(delayRms);
+  const foldG = useGlide(monoFold ? 1 : 0);
+  /** The waves' own line, between the top row and the bottom row. */
+  const mid = (COMP_TOP_ROW + hw - COMP_BOT_ROW) / 2;
+  /** One drawn 440 Hz cycle, glass units: three across the glass. */
+  const lamPx = w / 3;
+  const kc = PI2 / lamPx;
+  // The sines the SOURCE is drawn from, scaled so its peak is the SINE's height.
+  const parts = useMemo(() => phaseParts(srcIsNoise), [srcIsNoise]);
+  const ks = useMemo(() => parts.map((pt) => (kc * pt.f) / PHASE_TONE_HZ), [parts, kc]);
+  const phs = useMemo(() => parts.map((pt) => pt.ph), [parts]);
+  const A = useMemo(() => (((hw - COMP_TOP_ROW - COMP_BOT_ROW) / 2) * 0.94) / phasePeak(parts), [parts, hw]);
+  const inX0 = 6;
+  const inX1 = stageX - 10;
+  const outX0 = stageX + 10;
+  const outX1 = w - 6;
+
+  const inPath = useDerivedValue(() => {
+    const s = carrier.value / kc; // the travel, glass units
+    const p = Skia.Path.Make();
+    const N = Math.ceil((inX1 - inX0) / 1.5);
+    for (let i = 0; i <= N; i++) {
+      const x = inX0 + ((inX1 - inX0) * i) / N;
+      let v = 0;
+      for (let j = 0; j < ks.length; j++) v += Math.sin(ks[j] * (x - s) + phs[j]);
+      const y = mid - A * v;
+      if (i === 0) p.moveTo(x, y);
+      else p.lineTo(x, y);
+    }
+    return p;
+  }, [carrier, kc, ks, phs, A, mid, inX1]);
+
+  // OUT, L: the source untouched; in MONO (L+R) the sum of L and R.
+  const outL = useDerivedValue(() => {
+    const s = carrier.value / kc;
+    const pg = foldG.value;
+    const sgn = 1 - 2 * invG.value; // glides through 0: the flip is seen turning over
+    const dxp = dlyG.value * 0.001 * PHASE_TONE_HZ * lamPx; // ms → cycles of 440 Hz → glass units
+    const p = Skia.Path.Make();
+    const N = Math.ceil((outX1 - outX0) / 1.5);
+    for (let i = 0; i <= N; i++) {
+      const x = outX0 + ((outX1 - outX0) * i) / N;
+      let l = 0;
+      let r = 0;
+      for (let j = 0; j < ks.length; j++) l += Math.sin(ks[j] * (x - s) + phs[j]);
+      if (pg > 0.001) {
+        for (let j = 0; j < ks.length; j++) r += Math.sin(ks[j] * (x - s - dxp) + phs[j]);
+        r *= sgn;
+      }
+      const y = mid - A * (l * (1 - pg) + ((l + r) / 2) * pg);
+      if (i === 0) p.moveTo(x, y);
+      else p.lineTo(x, y);
+    }
+    return p;
+  }, [carrier, foldG, invG, dlyG, kc, lamPx, ks, phs, A, mid, outX0, outX1]);
+
+  // OUT, R: the source turned over by a flip and slid along by the delay; in
+  // MONO (L+R) the same sum as L, so the two draw as one line.
+  const outR = useDerivedValue(() => {
+    const s = carrier.value / kc;
+    const pg = foldG.value;
+    const sgn = 1 - 2 * invG.value;
+    const dxp = dlyG.value * 0.001 * PHASE_TONE_HZ * lamPx;
+    const p = Skia.Path.Make();
+    const N = Math.ceil((outX1 - outX0) / 1.5);
+    for (let i = 0; i <= N; i++) {
+      const x = outX0 + ((outX1 - outX0) * i) / N;
+      let l = 0;
+      let r = 0;
+      for (let j = 0; j < ks.length; j++) r += Math.sin(ks[j] * (x - s - dxp) + phs[j]);
+      r *= sgn;
+      if (pg > 0.001) for (let j = 0; j < ks.length; j++) l += Math.sin(ks[j] * (x - s) + phs[j]);
+      const y = mid - A * (r * (1 - pg) + ((l + r) / 2) * pg);
+      if (i === 0) p.moveTo(x, y);
+      else p.lineTo(x, y);
+    }
+    return p;
+  }, [carrier, foldG, invG, dlyG, kc, lamPx, ks, phs, A, mid, outX0, outX1]);
+
+  // THE FREQUENCY GRAPH: what adding L and R leaves of each frequency.
+  const gx0 = PHASE_GUT;
+  const gx1 = w - 12;
+  const gy0 = PHASE_TITLE_ROW;
+  const gy1 = grH - PHASE_HZ_ROW_H;
+  const xHz = (f: number) => gx0 + ((gx1 - gx0) * f) / PHASE_F_MAX;
+  const toneX = xHz(PHASE_TONE_HZ);
+  const graph = useMemo(() => {
+    const pts = phaseCurve(delayRms, invertR, PHASE_F_MAX / Math.max(1, gx1 - gx0));
+    const line = Skia.Path.Make();
+    pts.forEach(([f, v], i) => {
+      const x = gx0 + ((gx1 - gx0) * f) / PHASE_F_MAX;
+      const y = gy1 - (gy1 - gy0) * v;
+      if (i === 0) line.moveTo(x, y);
+      else line.lineTo(x, y);
+    });
+    const area = line.copy();
+    area.lineTo(gx1, gy1);
+    area.lineTo(gx0, gy1);
+    area.close();
+    const grid = Skia.Path.Make();
+    for (const [f] of PHASE_HZ_ROW) {
+      const x = gx0 + ((gx1 - gx0) * f) / PHASE_F_MAX;
+      grid.moveTo(x, gy0);
+      grid.lineTo(x, gy1 + 2);
+    }
+    for (const v of [0, 0.5, 1]) {
+      const y = gy1 - (gy1 - gy0) * v;
+      grid.moveTo(gx0, y);
+      grid.lineTo(gx1, y);
+    }
+    // Where 440 Hz is: a short dashed line the dot rides.
+    const mark = Skia.Path.Make();
+    const mx = gx0 + ((gx1 - gx0) * PHASE_TONE_HZ) / PHASE_F_MAX;
+    for (let y = gy0; y < gy1; y += 6) {
+      mark.moveTo(mx, y);
+      mark.lineTo(mx, Math.min(gy1, y + 3));
+    }
+    const dot = Skia.Path.Make();
+    dot.addCircle(mx, gy1 - (gy1 - gy0) * phaseMonoLeft(PHASE_TONE_HZ, delayRms, invertR), 3.4);
+    return { line, area, grid, mark, dot };
+  }, [delayRms, invertR, gx0, gx1, gy0, gy1]);
+
+  // The flip + mono moment named ON the flat line (owner 2026-11-15, D62 item
+  // PH-05). Only while it is exact: R flipped, no delay, L and R added.
+  const cancelled = invertR && monoFold && delayRms === 0;
+
+  // The walk lights the display's parts by name, so the spots stay right at
+  // every size (rule 41).
+  const waveRef = useRef<View>(null);
+  const inRef = useRef<View>(null);
+  const outRef = useRef<View>(null);
+  const graphRef = useRef<View>(null);
+  const toneRef = useRef<View>(null);
+  const readingRef = useRef<View>(null);
+  useGuideRegion('phase.wave', waveRef);
+  useGuideRegion('phase.in', inRef);
+  useGuideRegion('phase.out', outRef);
+  useGuideRegion('phase.graph', graphRef);
+  useGuideRegion('phase.tone', toneRef);
+  useGuideRegion('phase.reading', readingRef);
+
+  const lbl = (left: number, top: number, width: number, align: 'left' | 'right' | 'center') => ({
+    left: left * ts, top: top * ts, width: width * ts, textAlign: align, fontSize: 9 * ts,
+  });
+  const toneText = phaseToneText(delayRms, invertR);
+  /** The room the title has: up to the share of 440 Hz on its right. */
+  const toneW = 92;
+  return (
+    <View>
+      <View ref={waveRef} collapsable={false}>
+        <FlowScene
+          w={w}
+          h={hw}
+          label={label}
+          zeroY={mid}
+          note={srcIsNoise ? 'SAME NOISE IN L AND R' : 'SAME TONE IN L AND R'}
+          noteColor={colors.textSub}
+          legend={monoFold ? [{ label: 'L+R ADDED', color: AMBER }] : [{ label: 'L', color: AMBER }, { label: 'R', color: BLUE }]}
+          overlay={
+            cancelled ? (
+              <GlassText x={(outX0 + outX1) / 2} y={mid - (tall ? 32 : 27)} text={'SILENCE: THE TWO SIDES\nERASED EACH OTHER'} w={w - stageX - 22} size={10} color={colors.textPrimary} />
+            ) : undefined
+          }
+        >
+          <Path path={inPath} color={BLUE} style="stroke" strokeWidth={1.2} opacity={0.4} />
+          <Path path={inPath} color={DIM} style="stroke" strokeWidth={1.4} opacity={0.85} />
+          <FlowGlow path={outR} color={BLUE} width={1.8} opacity={0.9} />
+          <FlowGlow path={outL} width={1.8} />
+          {/* L = R until the stage acts, so the R trace would hide under L. A
+              thin R line drawn on TOP keeps both channels visible: one line
+              with a blue core when they agree, two lines when a flip or the
+              delay pulls R away (art grading 2026-10-16). */}
+          <Path path={outR} color={BLUE} style="stroke" strokeWidth={1.1} opacity={0.95} />
+        </FlowScene>
+        <View ref={inRef} collapsable={false} pointerEvents="none" style={{ position: 'absolute', left: 0, top: 0, width: (stageX - 8) * ts, height: hw * ts }} />
+        <View ref={outRef} collapsable={false} pointerEvents="none" style={{ position: 'absolute', left: (stageX + 8) * ts, top: 0, width: (w - stageX - 8) * ts, height: hw * ts }} />
+      </View>
+      <View ref={graphRef} collapsable={false} style={{ width: w * ts, height: grH * ts, marginTop: COMP_GR_GAP * ts }}>
+        <Canvas style={{ position: 'absolute', width: w * ts, height: grH * ts }}>
+          <Group transform={[{ scale: ts }]}>
+            <RoundedRect x={0} y={0} width={w} height={grH} r={6} color={BG} />
+            <Path path={graph.grid} color={FRAME} style="stroke" strokeWidth={1} />
+            {srcIsNoise ? <Path path={graph.area} color={AMBER} opacity={0.16} /> : <Path path={graph.mark} color={colors.textPrimary} style="stroke" strokeWidth={1.2} opacity={0.6} />}
+            <Path path={graph.line} color={AMBER} style="stroke" strokeWidth={1.6} strokeJoin="round" opacity={0.95} />
+            {srcIsNoise ? null : <Path path={graph.dot} color={colors.textPrimary} />}
+            <RoundedRect x={0.5} y={0.5} width={w - 1} height={grH - 1} r={5.5} color={FRAME} style="stroke" strokeWidth={1} />
+          </Group>
+        </Canvas>
+        <Text {...fitValue(10 * ts)} style={[flowStyles.note, { fontSize: 10 * ts, left: 6 * ts, top: 1 * ts, width: (w - 12 - (srcIsNoise ? 0 : toneW)) * ts, color: AMBER }]}>
+          IN MONO (L+R): HOW MUCH OF EACH FREQUENCY IS KEPT
+        </Text>
+        {srcIsNoise ? null : (
+          <>
+            <View ref={toneRef} collapsable={false} pointerEvents="none" style={{ position: 'absolute', left: (toneX - 11) * ts, top: PHASE_TITLE_ROW * ts, width: 22 * ts, height: (grH - PHASE_TITLE_ROW) * ts }} />
+            <View ref={readingRef} collapsable={false} pointerEvents="none" style={{ position: 'absolute', left: (w - 8 - toneW) * ts, top: 0, width: (toneW + 4) * ts, height: (PHASE_TITLE_ROW - 3) * ts }} />
+            <Text {...fitValue(10 * ts)} style={[flowStyles.tag, { fontSize: 10 * ts, letterSpacing: 0.5 * ts, left: (w - 6 - toneW) * ts, top: 1 * ts, width: toneW * ts, textAlign: 'right', color: colors.textPrimary }]}>
+              {toneText}
+            </Text>
+            <Text style={[flowStyles.stripTxt, lbl(toneX - 14, gy1 + 1, 28, 'center')]}>440</Text>
+          </>
+        )}
+        <Text style={[flowStyles.stripTxt, lbl(2, gy0 - 5, PHASE_GUT - 5, 'right')]}>100%</Text>
+        {tall ? <Text style={[flowStyles.stripDim, lbl(2, (gy0 + gy1) / 2 - 6, PHASE_GUT - 5, 'right')]}>50%</Text> : null}
+        <Text style={[flowStyles.stripTxt, lbl(2, gy1 - 8, PHASE_GUT - 5, 'right')]}>0%</Text>
+        {PHASE_HZ_ROW.map(([f, t], i) => (
+          <Text key={f} style={[flowStyles.stripDim, i === PHASE_HZ_ROW.length - 1 ? lbl(xHz(f) - 34, gy1 + 1, 40, 'right') : i === 0 ? lbl(xHz(f) - 3, gy1 + 1, 16, 'left') : lbl(xHz(f) - 15, gy1 + 1, 30, 'center')]}>
+            {t}
+          </Text>
+        ))}
+      </View>
+    </View>
+  );
 }
 
 // ─────────────────────────────────────────────────────────── gate flow ──
