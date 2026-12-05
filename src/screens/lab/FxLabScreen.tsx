@@ -85,6 +85,7 @@ import { levelColor } from '../../features/tools/levelColor';
 import { useSharedValue, type SharedValue } from 'react-native-reanimated';
 import { compGrLevelFrac } from './compBurstGr';
 import { gateGrLevelFrac } from './gateEventGr';
+import { limitGrLevelFrac } from './limiterEventGr';
 import { useStopWhenSilenced } from '../../features/audio/useStopWhenSilenced';
 import { useStopOnClose } from '../../features/audio/useStopOnBlur';
 import {
@@ -167,6 +168,8 @@ function grMeterCaption(
 ): string {
   // A gate opens and closes; "grabs" is a compressor's word (two readers, 2026-12-04).
   if (running && kind === 'gate') return 'Measured from the live audio: watch how fast the gate opens and how it closes.';
+  // A limiter's two things to watch, in its own words (2026-12-04).
+  if (running && kind === 'limiter') return 'Measured from the live audio: watch how far the limiter turns each loud moment down and how fast it lets go.';
   if (running) return 'Measured from the live audio — watch how fast it grabs and how it lets go.';
   // The compressor shows its MODEL whenever nothing is measured (owner
   // 2026-12-03): the GR readout and the GR meter say the same number.
@@ -177,7 +180,7 @@ function grMeterCaption(
   // The gate the same way (2026-12-04), in its own words: its MODEL is the
   // display's GR PEAK on every source, and GR PEAK is the most a sound event
   // is turned down, which at RLS 500 ms is not the graph's deepest point.
-  if (kind === 'gate' && modelShown) {
+  if ((kind === 'gate' || kind === 'limiter') && modelShown) {
     const hear = fxReady ? ' Tap ▶ to measure the real one.' : Platform.OS === 'web' ? ' In the phone app, with sound on, ▶ measures the real one.' : '';
     return `Nothing is measured while the sound is stopped, so the GR readout and the GR meter show MODEL, worked out from your settings: the readout shows GR PEAK, and the meter moves with the GR graph.${hear}`;
   }
@@ -571,11 +574,13 @@ function FxStage({
   const gh = h / ts;
   // The Compression walk lights the GR ladder by name (rule 41, pre-review
   // 2026-12-01): a measured spot, not a share of the glass, which drifts on
-  // wide screens. The gate and limiter walks still use their glass boxes.
+  // wide screens.
   const ladderRef = useRef<View>(null);
   useGuideRegion(pollGr === 'comp' ? 'comp.ladder' : null, ladderRef);
   // The gate's GR meter, by its own name (walks/gateWalk.ts). One of the two is always off.
   useGuideRegion(pollGr === 'gate' ? 'gate.ladder' : null, ladderRef);
+  // The limiter's, the same way (walks/limiterWalk.ts). Only one of the three is ever on.
+  useGuideRegion(pollGr === 'limiter' ? 'limit.ladder' : null, ladderRef);
   return (
     // Tapping the display toggles play/stop (owner 2026-07-31).
     <Pressable
@@ -626,6 +631,13 @@ function FxStage({
             {...(pollGr === 'gate'
               ? {
                   segColor: (d: number) => levelColor(gateGrLevelFrac(d)),
+                  height: Math.max(60, Math.min(gh - 26, (gh >= FX_COMP_FLOW_TALL_H - 1 ? Math.max(FX_COMP_FLOW_TALL_H, Math.floor(gh)) : FX_COMP_FLOW_H) - 20)),
+                }
+              : {})}
+            // The Limiter's display too (fxAnim LimitFlow, 2026-12-04), on its 0 to 30 dB scale.
+            {...(pollGr === 'limiter'
+              ? {
+                  segColor: (d: number) => levelColor(limitGrLevelFrac(d)),
                   height: Math.max(60, Math.min(gh - 26, (gh >= FX_COMP_FLOW_TALL_H - 1 ? Math.max(FX_COMP_FLOW_TALL_H, Math.floor(gh)) : FX_COMP_FLOW_H) - 20)),
                 }
               : {})}
@@ -1008,6 +1020,8 @@ export function FxLabScreen({ config }: { config: FxLabConfig }) {
             ...(!running && config.pollGr === 'comp' && grModelDb != null ? { sub: 'MODEL' } : {}),
             // The Gate the same way (2026-12-04): stopped, the display's own GR PEAK, marked MODEL.
             ...(!running && config.pollGr === 'gate' && grModelDb != null ? { v: `${grModelDb.toFixed(1)} dB`, sub: 'MODEL' } : {}),
+            // …and the Limiter (2026-12-04).
+            ...(!running && config.pollGr === 'limiter' && grModelDb != null ? { v: `${grModelDb.toFixed(1)} dB`, sub: 'MODEL' } : {}),
             helpKey: 'gain_reduction',
             // First visit: what the code means (phase 2, S3 bezel captions).
             caption: 'turned down',
@@ -1303,6 +1317,8 @@ export function FxLabScreen({ config }: { config: FxLabConfig }) {
           size: animOnStage && config.labId !== 'eq' && config.pollGr !== 'comp' ? 'S' : 'M',
           // The Gate's display is the compressor's layout, so it asks for the same glass (2026-12-04).
           ...(config.pollGr === 'gate' ? { size: 'M' as const } : {}),
+          // …and so does the Limiter's (2026-12-04).
+          ...(config.pollGr === 'limiter' ? { size: 'M' as const } : {}),
           // Honesty badge verbatim (§1.7). The strip may ellipsize the long
           // animated-model badge — its full text prints in the well below.
           badge: animOnStage ? ANIM_BADGE : heroBadgeText,
@@ -1327,7 +1343,7 @@ export function FxLabScreen({ config }: { config: FxLabConfig }) {
               running={running}
               pollGr={config.pollGr}
               grDb={grDb}
-              grModel={config.pollGr === 'comp' || config.pollGr === 'gate' ? grModelDb : undefined}
+              grModel={config.pollGr === 'comp' || config.pollGr === 'gate' || config.pollGr === 'limiter' ? grModelDb : undefined}
               grLive={grLive}
               anim={AnimHero ? <AnimHero model={config.anim!(values, sources[sourceIdx])} active={focused} grDb={running ? grDb : 0} clickAnchor={paceMs ? (running ? paceAnchor : undefined) : labClickIdx >= 0 ? clickAnchor : undefined} grLive={grLive} /> : null}
               staticHero={AnimHero ? null : config.Hero(values, sources[sourceIdx])}

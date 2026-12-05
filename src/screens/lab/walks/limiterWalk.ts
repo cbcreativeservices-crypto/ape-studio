@@ -1,70 +1,78 @@
 /**
  * Every walk follows docs/walkthrough/CALLOUT_RULEBOOK.md
  *
- * LIMITER · EXPLORE walkthrough (wave 1 batch B, owner go 2026-11-29). Built
- * to the builder guide (Downloads/2026-11-29_WALKTHROUGH_LESSONS_AND_BUILDER_GUIDE.md,
- * Part 2) and its batch-B addendum, on the approved Delay pilot and the
- * approved Reverb / Flanger walks, beside the Gate and Compression walks (the
- * same DynamicsFlow display and GR ladder). The Try steps are the lab's own
- * GUIDED STEPS (content.ts limiter.steps), word for word; this file adds only
- * their wiring. Pure data (no React): test/walkthroughLimiter_20261129.test.ts
- * imports it.
+ * LIMITER · EXPLORE walkthrough, rebuilt 2026-12-04 to the standard the owner
+ * signed off for the Compression lab that day, as the Gate lab was (builder
+ * guide START HERE rows 2 to 9: the truth sheet, the numbers table, the
+ * display finished BEFORE the words, then the words; rulebook 43 to 71). The
+ * Try steps are the lab's own GUIDED STEPS (content.ts limiter.steps), word
+ * for word; this file adds only their wiring. Pure data (no React):
+ * test/walkthroughLimiter_20261129.test.ts imports it.
  *
  * THE PAGE (fxLabConfigs.tsx limiterConfig, FxLabScreen fxWalkName):
- *   dock, in order — CEILING (the teaching slider, on the lane when the page
- *   opens: −45 … −15 dB, Math.round, so whole dB; − / + = 1 dB; opens at
- *   −25) · RLS (RELEASE: 30 ms / 120 ms / 500 ms, opens at 120) · SOURCE
- *   (CLICK 120 / SINE 440 Hz / PINK NOISE; the lab opens on CLICK 120; with
- *   CLICK picked the key reads TEMPO 120 and the lane sets the click's tempo,
- *   60–240 BPM); walk names ceiling · rls · src. Readouts: CEIL →
- *   `bezel:ceil`, RLS → `bezel:rls`, GR → `bezel:gr`. Page values in real
- *   units: ceiling in dB, rls in ms, `tempo` = the CLICK's BPM.
+ *   dock, in order: CEILING (the teaching slider, on the lane when the page
+ *   opens: −45 … −15 dB, whole dB; − / + = 1 dB; opens at −25) · RLS
+ *   (RELEASE: 30 ms / 120 ms / 500 ms; opens at 30) · SOURCE (SOUND EVENT
+ *   1 kHz / CLICK 120 / SINE 440 Hz / PINK NOISE; opens on the SOUND EVENT;
+ *   with CLICK picked the lane sets the click's tempo, 60 to 240 BPM). Walk
+ *   names ceiling · rls · src; source 'burst' = the SOUND EVENT, 'click',
+ *   'sine', 'pink'. Readouts: `bezel:ceil`, `bezel:rls`, `bezel:gr` (measured
+ *   while it plays; the MODEL while stopped).
  *
- * GR (what every NOTICE reads) IS MEASURED LIVE while the sound plays: "— dB" while
- * stopped (FxLabScreen `running ? grDb : '— dB'`), and the GR ladder empty
- * (`running ? grDb : 0`). Unlike the Gate, the limiter has a grModel: with the
- * app's sound OFF on SINE 440 Hz the GR cell shows the designed value marked
- * MODEL (BezelItem.silent). The walk state cannot see the sound switch (no
- * `soundOff` in walkRaw), and with sound ON a stopped GR reads "— dB", so every
- * GR NOTICE needs ▶ (`playing`). Wiring, using the engine's G1 / G2:
- *   • step 1's DO says "tap ▶", so ▶ is part of its done rule;
- *   • steps 2–5 put ▶ in `requires` only: while stopped it LEADS the DO as a
- *     "First, tap ▶ …" line (requires.ts preconditionsUnmet), the step does
- *     not count until it holds (flow.ts stepRule), a ■ while the NOTICE is up
- *     swaps it for the restore line, and on the web, where ▶ is grayed, the
- *     card says why and shows NEXT (requires.ts stepBlockedReason reads done
- *     + requires). The done rules name only settable controls, so "Show me"
- *     (rule 21) works on steps 2–5.
- * No key here is a "not yet" key: limiterConfig has no ignoredBy, so the RLS
- * and SOURCE trays open with sound on or off.
+ * THE TRUTH SHEET (rule 59; the full sheet is in the report
+ * Downloads/2026-12-04_LIMITER_GUIDE_EVERY_LINE_GRADED; the model is
+ * limiterEventGr.ts; test/walkthroughLimiter re-runs every number):
+ *   A limiter turns DOWN what is OVER CEILING, down to CEILING, and lets what
+ *   is UNDER it through untouched. At rest GR is 0 dB. When the sound goes
+ *   over CEILING the limiter turns it down at once (ATTACK fixed, 0.1 ms);
+ *   GR = how far the sound is over CEILING. When the sound gets quieter the
+ *   limiter lets go at RLS: its level sensor falls toward the sound's level,
+ *   63% of the way after one RLS time, so GR can be left over on sound that
+ *   is itself under CEILING.
+ *   THE LAB'S MODEL IS THE ENGINE'S OWN LAW (Effects.hpp DynamicsEffect
+ *   LimiterMode: the sensor falls in level, not in dB), so no native change
+ *   is queued for this lab; the test holds the model to a sample-by-sample
+ *   run of the engine within 0.6 dB.
  *
- * THE DISPLAY (fxAnim.tsx DynamicsFlow in FlowScene, mode 'limiter', the
- * stage label LIMIT; the same geometry as the Gate's, measured in the preview
- * at 375x667: glass [10,126,355,160]; the flow canvas [11,147,313,118] —
- * narrower than the glass, the GR ladder stands to its right): the scene is
- * FLOW_H = 118 pt (y 0.13 → 0.87 of the glass); stageX = 0.42 × 313.
- *   `in`   IN: the gray DRUM-HIT MODEL hit (CLICK) or the steady band
- *          (SINE "TONE · TRY CLICK", PINK "NOISE · TRY CLICK"): inX0 = 6 →
- *          inX1 = stageX − 16: x 0 → 0.33.
- *   `out`  OUT: the blue output over the dotted outline of the signal
- *          before the limiter, under the amber dashed CEILING lines (the
- *          guide path runs outX0 → outX1 at ±A·dynLin(ceiling)):
- *          outX0 = stageX + 10 → outX1 = w − 6: x 0.40 → 0.87.
- *   `gr`   the GR ladder (FxLabScreen GrLadder, 0 … 30 dB, hanging from 0):
- *          x 0.88 → 0.99, y 0.11 → 0.90.
+ * THE SOUND EVENT (1 kHz, 0.8 s, one every 3 s): a loud start (−20 dBFS peak,
+ * 25 ms), a held part (−32 dBFS to 500 ms), then a fade (to −46 dBFS at
+ * 785 ms). The loud start is the peak a limiter is there to turn down.
  *
- * GR NUMBERS (the engine's law, Effects.hpp DynamicsEffect LimiterMode: a peak
- * detector, attack forced to 0.1 ms, GR = detector − ceiling; re-run sample by
- * sample for this walk on BOTH routes, headphones and the phone speaker's
- * 150 Hz high-pass; limiterScreenGuides.ts and its test pin the same law):
- *   SINE 440 at −20 dBFS: CEILING −35 → 14.7–15.0 ("about 15"); −45 →
- *   24.7–25.0 ("about 25"); −15 (anything from −20 up) → 0.0; at −45, RLS 30
- *   / 120 / 500 → 24.8 / 24.9 / 25.0 ("barely changes").
- *   CLICK at CEILING −45, at EVERY tempo the lane reaches (60–240 BPM):
- *   RLS 30 → a 24.4 dB flick, then 0.0 (75–95 % of 50 ms polls read 0.0);
- *   RLS 500 → never back to 0.0 (lowest 7.1 dB at 60 BPM, 15.8 at 120). At
- *   −35 and 60 BPM RLS 500 does reach 0.0, so step 5 needs exactly −45.
- *   CEILING snaps to whole dB, so −35, −45 and −15 are `near` ±0.5: one value.
+ * THE NUMBERS TABLE (rule 45: every value looks different; on the SOUND
+ * EVENT unless said):
+ *   CEILING −15 … −20  over the whole note: nothing turned down, GR PEAK 0.0
+ *           −21 … −31  between the loud start and the held part: only the
+ *                      loud start is turned down; GR PEAK = −20 − CEILING
+ *                      (5.0 at −25, 10.0 at −30)
+ *           −33 … −45  the held part is over it too: at −45 the whole note
+ *                      comes out at −45 dBFS (the loud start 25 dB down, the
+ *                      held part 13 dB down), GR PEAK 25.0
+ *   RLS at CEILING −25: GR back under 0.5 dB 49 / 108 / 357 ms after the
+ *           event starts at 30 / 120 / 500 ms.
+ *   RLS at CEILING −30: 76 / 217 / 714 ms. At 500 ms the held part is still
+ *           9.0 dB down at 100 ms, 6.2 at 300 ms, 3.8 at 495 ms: it comes out
+ *           visibly smaller than on IN. At 30 ms it is untouched from 76 ms.
+ *   CLICK (5 ms) at CEILING −45: GR PEAK 24.4 at every tempo. RLS 30 ms: GR
+ *           back at 0.0 between clicks at 60, 120 and 240 BPM. RLS 500 ms:
+ *           never back to 0 dB (lowest 7.1 dB at 60 BPM, 15.8 at 120, 20.1 at
+ *           240), so each click after the first comes out 3 dB quieter at
+ *           120 BPM (−43.0 dBFS, not −40.0).
+ *           NO LOOKAHEAD: the click's first moment gets out before the 0.1 ms
+ *           sensor has caught it: at RLS 30 ms each click comes out at
+ *           −40.0 dBFS, 5 dB over a −45 dB CEILING. The display draws it so,
+ *           and step 6 says why.
+ *   SINE 440 Hz (steady, −20 dBFS): GR = −20 − CEILING and never moves, so
+ *           RLS shows nothing on it: no step uses it.
+ *   PINK NOISE: GR PEAK = −20 − CEILING (the drawing's noise peaks at −20).
+ *
+ * WHAT THE STEPS NEED. Every NOTICE reads the DRAWING and GR PEAK, which come
+ * from the settings alone (the MODEL): steps 2 to 6 complete with the sound
+ * off, on the web, and with Show me (rule 65). Step 1's DO presses play, so
+ * its done rule has ▶; on the web ▶ is blocked and the card shows NEXT.
+ *
+ * THE DISPLAY'S PARTS are spots the drawing registers by name (fxAnim
+ * LimitFlow `limit.wave` · `limit.in` · `limit.out` · `limit.gr`; FxLabScreen
+ * `limit.ladder`), never shares of the glass (rule 41).
  */
 import { LIMITER_SCREEN_GUIDES } from '../limiterScreenGuides';
 import { controlCard, tourWith } from '../../../features/lab/walkthrough/defaultTour';
@@ -73,55 +81,57 @@ import { stepsWith } from './stepsWith';
 
 /**
  * What the words assume is on screen (walkthrough/requires.ts). While one is
- * not met, a step's NOTICE gives way to its restore line; a precondition (a
- * requirement the step's DO does not set) leads the DO as "First, …" while
- * unmet. A restore line can show at any time, so it writes out every short
- * form it uses, and it reads well after "First, ".
+ * not met, a NOTICE gives way to its restore line, and a step asks for it
+ * first. A restore line can show at any time, so it writes out every short
+ * form it uses.
  */
 const NEEDS = {
-  /** Steps 1–4 quote the steady tone's GR (the sum −20 − CEILING). */
-  sine: {
-    rule: { state: 'source', eq: 'sine' },
-    restore: 'Tap SOURCE and pick SINE 440 Hz (hertz). These GR (GAIN REDUCTION) numbers are for the steady tone.',
+  /** Steps 1 to 4 read the SOUND EVENT: its loud start and its held part. */
+  event: {
+    rule: { state: 'source', eq: 'burst' },
+    restore: 'To see the loud start and the held part, tap SOURCE and pick SOUND EVENT 1 kHz (kilohertz).',
     tap: ['key:src', 'chip:src'],
   },
-  /** Step 5 watches GR recover between hits. */
+  /** Step 6 reads single clicks on OUT. */
   click: {
     rule: { state: 'source', eq: 'click' },
-    restore: 'Tap SOURCE and pick CLICK 120. This step watches GR (GAIN REDUCTION) fall back between hits.',
+    restore: 'To see single clicks, tap SOURCE and pick CLICK 120.',
     tap: ['key:src', 'chip:src'],
-  },
-  /** GR is measured only while the sound plays ("— dB" stopped, with sound on). */
-  playing: {
-    rule: { state: 'playing' },
-    restore: 'Tap the play button at the top to play. GR (GAIN REDUCTION) is measured only while the sound plays.',
-    tap: ['play'],
-  },
-  /** Step 1's "about 15 dB" holds at −35 only (−34 reads 14, −36 16). */
-  ceil35: {
-    rule: { param: 'ceiling', near: -35, tol: 0.5 },
-    restore: 'Drag the CEILING slider back to −35 dB (decibels), the level this step describes.',
-    tap: ['lane:ceiling'],
-  },
-  /** Steps 4–5: the tone 25 dB over; on the CLICK, RLS 500 never back to 0.0 (at −35 it can be). */
-  ceil45: {
-    rule: { param: 'ceiling', near: -45, tol: 0.5 },
-    restore: 'Drag the CEILING slider back down to −45 dB (decibels), the level this step describes.',
-    tap: ['lane:ceiling'],
   },
 } satisfies Record<string, Requirement>;
 
-/** The display and CEILING cards talk about hits: SINE draws a steady band
- *  ("TONE · TRY CLICK"), PINK NOISE a hiss ("NOISE · TRY CLICK"). */
-const CLICK_ON_GLASS: Requirement = {
-  rule: { state: 'source', eq: 'click' },
-  restore: 'This source is steady, not single hits. Tap SOURCE and pick CLICK 120 to see the top of each hit stop at the ceiling.',
+/** The Tour's display lines describe the SOUND EVENT (a CLICK has no held
+ *  part; the SINE and the PINK NOISE have no loud start). */
+const EVENT_ON_GLASS: Requirement = {
+  rule: { state: 'source', eq: 'burst' },
+  restore: 'These words are about the SOUND EVENT. Tap SOURCE and pick SOUND EVENT 1 kHz (kilohertz) to see its loud start and its held part.',
   tap: ['key:src', 'chip:src'],
 };
+/** "The loud start is over the line, the held part is under it" holds from
+ *  −21 to −31 dB; the page opens at −25. */
+const CEILING_BETWEEN: Requirement = {
+  rule: { param: 'ceiling', min: -31, max: -21, show: -25 },
+  restore: 'These words need CEILING under the loud start and over the held part. Drag the CEILING slider to −25 dB (decibels).',
+  tap: ['lane:ceiling'],
+};
+/** "The held part comes out as tall as on IN" holds at RLS 30 ms. */
+const RLS_FAST: Requirement = {
+  rule: { param: 'rls', eq: 30 },
+  restore: 'These words are about a fast RLS (RELEASE). Tap RLS and pick 30 ms (milliseconds).',
+  tap: ['key:rls', 'chip:rls'],
+};
+
+/** The values a step's NOTICE counts on, asked for only while one is off (a
+ *  `keep`), in dock order. */
+const KEEP = {
+  ceil25: { rule: { param: 'ceiling', near: -25, tol: 0.5 }, hint: 'First, drag the CEILING slider to −25 dB.' },
+  ceil45: { rule: { param: 'ceiling', near: -45, tol: 0.5 }, hint: 'First, tap CEILING and drag its slider to −45 dB.' },
+  rls30: { rule: { param: 'rls', eq: 30 }, hint: 'First, tap RLS and pick 30 ms.' },
+} as const;
 
 export const LIMITER_WALK: Walk | undefined = {
   id: 'limiter.explore',
-  version: 1,
+  version: 2,
   title: 'LIMITER LAB',
   intro: LIMITER_SCREEN_GUIDES.explore.intro,
   // The opening card (rulebook 2): calm, no controls named.
@@ -139,49 +149,100 @@ export const LIMITER_WALK: Walk | undefined = {
     dB: 'decibels',
     dBFS: 'decibels relative to full scale',
     ms: 'milliseconds',
+    kHz: 'kilohertz',
     Hz: 'hertz',
-    BPM: 'beats per minute',
   },
-  tour: tourWith({
-    display: {
-      line: 'On the display, each hit enters at IN, passes the green LIMIT stage and leaves at OUT. There, amber dashed lines mark the ceiling. A dotted outline shows the hit before the limiter.',
-      introduces: ['display'],
-      requires: [CLICK_ON_GLASS],
+  tour: [
+    ...tourWith({
+      display: {
+        line: 'On the display, each sound event (one note) goes IN, through LIMIT and OUT. The dashed line is the CEILING. Sound over the line is turned down to it. Sound under the line gets through untouched.',
+        introduces: ['display'],
+        requires: [EVENT_ON_GLASS],
+      },
+    })
+      .slice(0, 1)
+      // Rule 40: only the wave box is lit; the GR graph is covered until its
+      // own card explains it.
+      .map((c) => ({ ...c, anchor: 'limit.wave' as const, hide: ['limit.gr' as const] })),
+    // The sound event's parts, lit on IN, where it is still as it was made.
+    {
+      id: 'event',
+      anchor: 'limit.in',
+      hide: ['limit.gr'],
+      title: 'THE SOUND EVENT',
+      line: 'Each sound event is one note. It has a short loud start, shown tall, then a quieter held part, shown smaller, then a fade. The loud start is a peak: a short moment that is louder than the rest.',
+      requires: [EVENT_ON_GLASS],
     },
-    readouts: {
-      line: 'The readouts show CEIL (CEILING), RLS (RELEASE) and GR (GAIN REDUCTION). GR is how far the limiter turns the sound down right now, while the sound plays. Long-press one for its lesson.',
-      introduces: ['bezel:ceil', 'bezel:rls', 'bezel:gr'],
-      // About the readouts, true whatever the settings: assumes nothing.
+    // OVER and UNDER the line, on the picture the page opens with (rule 55:
+    // the reference point before the change).
+    {
+      id: 'over',
+      anchor: 'limit.wave',
+      hide: ['limit.gr'],
+      title: 'OVER AND UNDER',
+      line: 'The loud start is over the dashed line, so the limiter turns it down: on OUT it reaches only to the line. The held part is under the line, so it comes out as tall as on IN.',
+      requires: [EVENT_ON_GLASS, CEILING_BETWEEN, RLS_FAST],
+    },
+    {
+      id: 'gr',
+      anchor: ['limit.gr', 'limit.ladder'],
+      title: 'THE GR GRAPH',
+      line: 'The GR (GAIN REDUCTION) graph and the GR meter show how much the limiter turns the sound down. At 0 dB (decibels) nothing is turned down. The deeper they dip, the more is turned down.',
       requires: [],
     },
-  }).concat([
-    // ONE card for CEILING (Delay's "TIME twice" lesson): the key and its own
-    // slider are one control, already on the slider when the page opens.
+    {
+      id: 'rest',
+      anchor: ['limit.gr', 'limit.ladder', 'limit.out'],
+      title: 'AT 0 dB UNTIL A PEAK COMES',
+      line: 'Between sound events no sound is over the dashed line, so the GR graph and the GR meter stay at 0 dB. The loud start makes them dip. Then they climb back to 0 dB.',
+      requires: [EVENT_ON_GLASS, CEILING_BETWEEN],
+    },
+    // A new fact gets its own card (rule 64). It also says why the readout
+    // prints 5.0 while the graph's scale says −5: the same thing, written two ways.
+    {
+      id: 'peak',
+      anchor: 'limit.gr',
+      title: 'GR PEAK',
+      line: 'GR PEAK shows the most a sound event is turned down. It reads 5.0 dB when the GR graph dips to −5 dB: the sound is turned down by 5 dB.',
+      requires: [],
+    },
+    ...tourWith({
+      readouts: {
+        line: 'The readouts show CEIL (CEILING), RLS (RELEASE) and GR: the level the limiter holds sound down to, how fast it stops turning it down, and how much it turns it down now. Long-press one for its lesson.',
+        introduces: ['bezel:ceil', 'bezel:rls', 'bezel:gr'],
+        // About the readouts, true whatever the settings: assumes nothing.
+        requires: [],
+      },
+    }).slice(1),
+    // ONE card for CEILING: the key and its own slider are one control, already
+    // on the slider when the page opens.
     {
       id: 'ceiling',
-      anchor: ['lane:ceiling', 'key:ceiling', 'bezel:ceil', 'glass:out'],
+      anchor: ['lane:ceiling', 'key:ceiling', 'bezel:ceil', 'limit.wave', 'limit.gr'],
       title: 'CEILING',
-      line: 'CEILING is the level the output must not pass. Drag the slider (or tap − or +) from −45 to −15 dB (decibels). The lower the amber dashed lines on the OUT side, the more of each hit is turned down.',
+      line: 'CEILING is the level the limiter holds the sound down to. Drag the CEILING slider from −45 to −15 dB. A lower CEILING turns more of the note down. A CEILING over the whole note turns nothing down.',
       introduces: ['lane:ceiling', 'key:ceiling'],
       tapTargets: ['lane:ceiling'],
-      requires: [CLICK_ON_GLASS],
+      requires: [EVENT_ON_GLASS],
+      // Rule 57: the RLS card's "climbs back" shows on a loud start that is
+      // over the line with a held part under it.
+      nextRequires: [{ rule: { param: 'ceiling', near: -25, tol: 0.5 }, restore: 'Before NEXT, drag the CEILING slider back to −25 dB, so only the loud start is over the dashed line.', tap: ['lane:ceiling'] }],
     },
     controlCard(
       'rls',
       'key:rls',
       'RLS (RELEASE)',
-      'RLS (RELEASE) sets how fast the limiter lets go after a peak. Tap RLS. A row of settings opens. Pick 30 ms, 120 ms or 500 ms (milliseconds). With the sound playing, watch GR fall back after each hit.',
-      ['bezel:rls', 'bezel:gr', 'glass:gr'],
+      'RLS sets how fast the limiter stops turning the sound down after a peak. Tap RLS. A row of settings opens. Pick 30 ms, 120 ms or 500 ms (milliseconds). At 500 ms the GR graph climbs back slowly.',
+      ['bezel:rls', 'limit.gr', 'limit.out'],
       ['key:rls'],
-      // About the key and the live GR: true on every source.
-      [],
+      [EVENT_ON_GLASS],
     ),
     controlCard(
       'src',
       'key:src',
       'SOURCE',
-      'Tap SOURCE. A row of settings opens. Pick CLICK 120, SINE 440 Hz (hertz) or PINK NOISE. Each enters at IN with its loudest moments near −20 dBFS (decibels relative to full scale).',
-      ['glass:in'],
+      'Tap SOURCE. A row of settings opens. Pick the sound sent IN: SOUND EVENT 1 kHz (kilohertz), CLICK 120, SINE 440 Hz (hertz) or PINK NOISE. Each peaks near −20 dBFS (decibels relative to full scale).',
+      ['limit.in', 'limit.gr'],
       ['key:src'],
       [],
     ),
@@ -189,97 +250,123 @@ export const LIMITER_WALK: Walk | undefined = {
       'play',
       'play',
       'PLAY',
-      'Tap the play button at the top to play the source through the limiter, and tap it again to stop. The display moves either way. GR is measured only while it plays. Stopped, it reads — dB or MODEL.',
-      ['bezel:gr', 'glass:gr'],
+      'Tap the play button at the top to hear the limiter; tap it again to stop. While the sound plays, the GR readout and GR meter measure it. When it stops, they show MODEL: worked out from the settings.',
+      ['bezel:gr', 'limit.ladder', 'limit.in', 'limit.out'],
       ['play'],
       [],
     ),
-  ]),
+  ],
   steps: stepsWith('limiter', [
-    // 1 · "Tap SOURCE and pick SINE 440 Hz from its row of settings. Tap ▶ at
-    //     the top to play it. Then drag the CEILING slider to −35 dB." All
-    //     three are the task (the done rule); the requires keep the NOTICE
-    //     true if one is changed while it is up (the hand-off drops CEILING,
-    //     which step 2 moves).
+    // 1 · "Tap SOURCE and pick SOUND EVENT 1 kHz from its row of settings.
+    // Then tap the play button at the top to play it." The two opening values
+    // (the tour may have moved them) are keeps: asked for only while one is
+    // off, and part of the done rule. The NOTICE reads the drawing and GR PEAK
+    // (the MODEL), so after NEXT on the web it still shows.
     {
-      id: 'limiter.sum',
-      doneLine: 'You played SINE 440 Hz with CEILING at −35 dB.',
-      done: { all: [{ state: 'source', eq: 'sine' }, { state: 'playing' }, { param: 'ceiling', near: -35, tol: 0.5 }] },
-      requires: [NEEDS.sine, NEEDS.playing, NEEDS.ceil35],
-      tapTargets: ['key:src', 'chip:src', 'play', 'lane:ceiling'],
-      anchor: ['key:src', 'play', 'lane:ceiling', 'bezel:ceil', 'glass:in', 'glass:out'],
-      noticeAnchor: ['bezel:gr', 'glass:gr'],
+      id: 'limiter.play',
+      doneLine: 'You picked SOUND EVENT 1 kHz and pressed play.',
+      done: {
+        all: [{ state: 'source', eq: 'burst' }, KEEP.ceil25.rule, KEEP.rls30.rule, { state: 'playing' }],
+      },
+      keep: [KEEP.ceil25, KEEP.rls30],
+      requires: [NEEDS.event],
+      tapTargets: ['lane:ceiling', 'key:rls', 'chip:rls', 'key:src', 'chip:src', 'play'],
+      anchor: ['key:src', 'play', 'limit.in'],
+      // The NOTICE compares OUT with IN, so the whole wave box is lit (rule 65).
+      noticeAnchor: ['limit.wave', 'limit.gr'],
     },
-    // 2 · "Drag the CEILING slider all the way down, to −45 dB." (the fader's bottom; only −45 lies in ±0.5).
-    //     SINE and ▶ are preconditions ("First, …" while unmet).
+    // 2 · "Drag the CEILING slider all the way down, to −45 dB." The slider's
+    // end; only −45 lies in ±0.5. RLS 30 is a keep: at 500 ms the held part
+    // would come out far under the line (GR left over from the loud start).
     {
       id: 'limiter.lower',
       doneLine: 'You lowered CEILING to −45 dB.',
-      done: { param: 'ceiling', near: -45, tol: 0.5 },
-      requires: [NEEDS.sine, NEEDS.playing],
-      tapTargets: ['lane:ceiling'],
-      anchor: ['lane:ceiling', 'bezel:ceil', 'glass:out'],
-      noticeAnchor: ['bezel:gr', 'glass:gr'],
+      done: { all: [KEEP.rls30.rule, { param: 'ceiling', near: -45, tol: 0.5 }] },
+      keep: [KEEP.rls30],
+      requires: [NEEDS.event],
+      tapTargets: ['key:rls', 'chip:rls', 'lane:ceiling'],
+      anchor: ['lane:ceiling', 'bezel:ceil', 'limit.wave', 'limit.gr'],
+      noticeAnchor: ['limit.wave', 'limit.gr'],
     },
-    // 3 · "Drag the CEILING slider all the way up, to −15 dB." (the fader's top). GR 0.0 from −20 up;
-    //     the WHY is about the tone, so SINE stays a requirement.
+    // 3 · "Drag the CEILING slider all the way up, to −15 dB." The slider's
+    // other end. GR PEAK 0.0 holds from −20 up, at every RLS.
     {
       id: 'limiter.raise',
       doneLine: 'You raised CEILING to −15 dB.',
       done: { param: 'ceiling', near: -15, tol: 0.5 },
-      requires: [NEEDS.sine, NEEDS.playing],
+      requires: [NEEDS.event],
       tapTargets: ['lane:ceiling'],
-      anchor: ['lane:ceiling', 'bezel:ceil', 'glass:out'],
-      noticeAnchor: ['bezel:gr', 'glass:gr'],
+      anchor: ['lane:ceiling', 'bezel:ceil', 'limit.wave', 'limit.gr'],
+      // Its NOTICE says 'as tall as on IN': IN and OUT are both lit.
+      noticeAnchor: ['limit.wave', 'limit.gr'],
     },
-    // 4 · "Drag the CEILING slider back down to −45 dB. Then tap RLS and pick
-    //     30 ms, 120 ms, then 500 ms." RLS opens at 120: the sequence
-    //     30 → 120 → 500, in the DO's order,
-    //     while CEILING sits at −45. Step 5 switches to CLICK, so the
-    //     hand-off drops SINE from this NOTICE's requirements.
+    // 4 · "Drag the CEILING slider to −30 dB. Tap RLS and pick 500 ms. Watch
+    // one sound event go through. Then pick 30 ms." At −30 the loud start is
+    // 10 dB over: at 500 ms the held part is still 9.0 dB down at 100 ms and
+    // 3.8 dB down when it ends. It finishes on 30 ms, where step 5 starts.
     {
-      id: 'limiter.steady',
-      doneLine: 'You tried RLS at 30, 120 and 500 ms.',
+      id: 'limiter.release',
+      doneLine: 'You picked RLS 500 ms, then 30 ms.',
       done: {
-        all: [
-          { param: 'ceiling', near: -45, tol: 0.5 },
-          { seq: [{ param: 'rls', eq: 30 }, { param: 'rls', eq: 120 }, { param: 'rls', eq: 500 }] },
-        ],
+        all: [{ param: 'ceiling', near: -30, tol: 0.5 }, { seq: [{ param: 'rls', eq: 500 }, { param: 'rls', eq: 30 }] }],
       },
-      requires: [NEEDS.sine, NEEDS.playing, NEEDS.ceil45],
+      requires: [NEEDS.event],
       tapTargets: ['lane:ceiling', 'key:rls', 'chip:rls'],
-      anchor: ['lane:ceiling', 'bezel:ceil', 'key:rls', 'bezel:rls', 'bezel:gr', 'glass:gr'],
-      noticeAnchor: ['bezel:gr', 'glass:gr'],
+      anchor: ['lane:ceiling', 'bezel:ceil', 'key:rls', 'bezel:rls', 'limit.gr', 'limit.out'],
+      // Its NOTICE says 'than on IN': IN and OUT are both lit.
+      noticeAnchor: ['limit.gr', 'limit.wave'],
     },
-    // 5 · "Keep CEILING at −45 dB. Tap SOURCE and pick CLICK 120, then tap RLS
-    //     and pick 30 ms, then 500 ms." The NOTICE's order: RLS 30, then 500
-    //     (step 4 leaves it at 500). "Keep CEILING …" is the `given`: shown
-    //     only while CEILING reads −45; otherwise the keep hint leads and the
-    //     DO starts at "Tap SOURCE …" (never "keep" a value not there).
+    // 5 · "Drag the CEILING slider all the way down, to −45 dB. Tap SOURCE and
+    // pick CLICK 120. Tap RLS and watch the GR graph at 30 ms. Then pick 500 ms."
+    // It names 30 ms without asking for a pick: RLS already stands there, and
+    // an action that changes nothing is not asked for (owner 2026-12-04).
+    // "Tap RLS" comes BEFORE "watch": the open SOURCE row of settings puts the
+    // guide card over the GR graph at phone size; the RLS row is short and
+    // leaves the graph in view (walked at 375 x 812, 2026-12-04).
+    // CEILING first: with CLICK picked the lane sets the click's tempo. Step 4
+    // leaves RLS at 30 ms, the first half of the `seq`: it counts where RLS
+    // already stands once CLICK and −45 hold, so the clicks at 30 ms have been
+    // on screen before 500 ms completes the step. At −45, RLS 500 never gets
+    // back to 0 dB at any tempo the lane reaches (at −35 and 60 BPM it does).
+    // The source is in the DO and the done rule: `requires` is empty. The done
+    // rule lists its parts in the DO's order (Show me follows that order).
     {
-      id: 'limiter.hits',
+      id: 'limiter.clicks',
       doneLine: 'You compared RLS 30 ms and 500 ms on CLICK 120.',
-      given: 'Keep CEILING at −45 dB.',
       done: {
         all: [
-          { state: 'source', eq: 'click' },
           { param: 'ceiling', near: -45, tol: 0.5 },
+          { state: 'source', eq: 'click' },
           { seq: [{ param: 'rls', eq: 30 }, { param: 'rls', eq: 500 }] },
         ],
       },
-      keep: [{ rule: { param: 'ceiling', near: -45, tol: 0.5 }, hint: 'First, drag the CEILING slider to −45 dB.' }],
-      requires: [NEEDS.click, NEEDS.playing, NEEDS.ceil45],
+      requires: [],
       tapTargets: ['lane:ceiling', 'key:src', 'chip:src', 'key:rls', 'chip:rls'],
-      anchor: ['key:src', 'key:rls', 'bezel:rls', 'glass:in', 'bezel:gr', 'glass:gr'],
-      noticeAnchor: ['bezel:gr', 'glass:gr'],
+      anchor: ['lane:ceiling', 'bezel:ceil', 'key:src', 'key:rls', 'bezel:rls', 'limit.in', 'limit.gr'],
+      noticeAnchor: ['limit.gr', 'limit.out'],
+    },
+    // 6 · "Tap RLS and pick 30 ms. Then compare each click on OUT with the
+    // dashed CEILING line." Step 5 leaves RLS at 500 ms, so 30 ms is a change
+    // the screen shows (each click comes out taller: −40.0 dBFS, not −43.0).
+    // The click over the line has been on screen since step 5; this step says
+    // why (no lookahead). CEILING −45 is a keep: the 5 dB over is quoted there.
+    {
+      id: 'limiter.lookahead',
+      doneLine: 'You picked RLS 30 ms and compared the clicks with the line.',
+      // The source is not in the done rule: NEEDS.click asks for it (a source
+      // in the done rule would read as this DO's own task and never be asked).
+      done: { all: [KEEP.ceil45.rule, { param: 'rls', eq: 30 }] },
+      keep: [KEEP.ceil45],
+      requires: [NEEDS.click],
+      tapTargets: ['key:ceiling', 'lane:ceiling', 'key:rls', 'chip:rls'],
+      anchor: ['key:rls', 'bezel:rls', 'limit.out'],
+      noticeAnchor: ['limit.out'],
     },
   ]),
   freePlay: 'You’ve tried every control. Play freely.',
-  glass: {
-    in: { x: 0, y: 0.12, w: 0.33, h: 0.76 },
-    out: { x: 0.4, y: 0.12, w: 0.47, h: 0.76 },
-    gr: { x: 0.88, y: 0.11, w: 0.11, h: 0.79 },
-  },
+  // Owner 2026-12-04 (Compression): the guide must not end by dropping the
+  // learner on the starting screen; say where to go now, by an on-screen name.
+  endNext: 'Next: the CHECK tab has four questions on what you learned.',
   paramControls: { source: 'src', playing: 'play', tempo: 'src' },
   labels: { ceiling: 'CEILING', rls: 'RLS', src: 'SOURCE' },
   introduces: ['display', 'bezel:ceil', 'bezel:rls', 'bezel:gr', 'lane:ceiling', 'key:ceiling', 'key:rls', 'key:src', 'play'],

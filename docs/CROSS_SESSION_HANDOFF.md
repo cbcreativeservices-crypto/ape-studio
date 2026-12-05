@@ -728,6 +728,18 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-12-04 17:05 · ccode · 15ffa7a8
+changed: Guide cards: READ MORE keeps its place where a phone has room; a WHY with no room at all is reachable (every lab); Gate step 6 NOTICE back on two lines
+affects other side: nothing (the guide card's layout in JS, one Gate learner line, tests; no server, no native code). Nothing is published. Not heard on a phone.
+needs: nothing.
+
+
+### 2026-12-04 16:20 · ccode · 85f70104
+changed: Guide cards are always readable on a short phone, in every lab (owner: "the full guided should always be available to read. make it scroll if necessary."): a card with too little room scrolls all its words in one window, with a SCROLL FOR MORE line under it, and its buttons never scroll. Gate learner text reread for context (owner: "even louder" made no sense): 60 lines corrected; new rulebook 71; new tests ownerWording_gate and walkthroughAlwaysReadable
+affects other side: nothing (JS, learner text and tests; no server, no native code). Nothing is published. Not heard on a phone.
+needs: nothing.
+
+
 ### 2026-12-04 15:33 · ccode · 87b4bf1c
 changed: Gate "explain this screen" page: the quiet part "is quieter, shown smaller" (rulebook 54: the sound and the picture), inside the 410-character block
 affects other side: nothing (one learner line; no server, no native code). Nothing is published. Not heard on a phone.

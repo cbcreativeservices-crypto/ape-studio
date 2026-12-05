@@ -69,6 +69,7 @@ import { compSineGrDb } from './compSineGr';
 import { COMP_SOURCE_PEAK_DB, compBurstGrPeakDb, compNoteSchedule } from './compBurstGr';
 import { gateScreenGuide } from './gateScreenGuides';
 import { GATE_EVENT_PEAK_DB, gateClickGrPeakDb, gateEventGrPeakDb, gateEventSchedule, gateNoiseStats } from './gateEventGr';
+import { LIMIT_EVENT_PEAK_DB, limitClickGrPeakDb, limitEventGrPeakDb, limitEventSchedule, limitNoiseGrPeakDb, limitSteadyGrDb } from './limiterEventGr';
 import { limiterScreenGuide } from './limiterScreenGuides';
 import { distortionScreenGuide } from './distortionScreenGuides';
 import { phaseScreenGuide } from './phaseScreenGuides';
@@ -1661,35 +1662,58 @@ const gateConfig: FxLabConfig = {
 export const GateLabScreen = () => <FxLabScreen config={gateConfig} />;
 
 // ────────────────────────────────────────────────────── LAB 9 · Limiter ──
+/** THE LIMITER'S SOUND EVENT (2026-12-04, to the Compression and Gate
+ *  standard): one 1 kHz note with a LOUD START and a quieter held part, 0.8 s
+ *  long, one every 3 s. A limiter catches the peaks of a sound and leaves the
+ *  rest alone; the 5 ms CLICK is all peak and the SINE has none, so neither
+ *  showed both. FxLabScreen paces it and writes its level in 15 ms steps
+ *  (paceMs, paceOnMs, paceEnv); the shape and every number are
+ *  limiterEventGr.ts, the one the display draws. Its `walkKey` is 'burst', the
+ *  SOUND EVENT's own key in the source help and in the walks. */
+const LIMIT_EVENT_ENV = limitEventSchedule();
+const SRC_LIMIT_EVENT = {
+  label: 'SOUND EVENT 1 kHz',
+  short: 'EVENT',
+  gen: { mode: GEN_MODES.sine, frequency: 1000, levelDb: LIMIT_EVENT_PEAK_DB + LIMIT_EVENT_ENV.startDb },
+  paceMs: 3000,
+  paceOnMs: LIMIT_EVENT_ENV.offMs,
+  paceEnv: LIMIT_EVENT_ENV,
+  walkKey: 'burst',
+  blurb: 'One 1 kHz note, once every 3 seconds, with silence between. It has a short loud start and a quieter held part, like a struck note. The loud start is the kind of peak a limiter is there to turn down.',
+};
+// The other sources in the limiter's own words: the shared lines speak of echoes, tails and "a tone change".
+const LIMIT_CLICK_BLURB = 'A 5 ms click with silence after it: one short peak and nothing else. It is good for watching GR climb back between clicks.';
+const LIMIT_SINE_BLURB = 'A steady tone at one level, −20 dBFS. GR stays at the amount the tone is over the ceiling.';
+const LIMIT_PINK_BLURB = 'A hiss whose level keeps moving a little under −20 dBFS. GR moves with it.';
 const limiterConfig: FxLabConfig = {
   labId: 'limiter',
   guide: limiterScreenGuide,
   accuracy: false,
   // Phase 2 (S3 silent path): the lab’s own line says what to watch with sound off.
-  soundOffLine: 'Sound off? The drawing shows what you would hear: drag CEILING and watch OUT stay under the dashed line. On SINE 440 Hz, GR shows the MODEL value.',
+  soundOffLine: 'Sound off? The drawing shows what you would hear. Watch each sound event go in at IN and come out at OUT. The GR graph under OUT shows how far the limiter turns it down. GR shows the MODEL value.',
   fxId: FX.limiter,
   title: 'LIMITER LAB',
   subtitle: 'Brickwall · Ceiling · GR',
   intro:
-    'A limiter is a compressor with a very high (here infinite) ratio: the ceiling caps the output — the flat ' +
-    'shelf in the curve. The live GR meter shows exactly how hard you are hitting it.',
-  // NEW COPY 2026-10-16 (grading fix) — owner review.
+    'A limiter turns down the sound that goes OVER the ceiling and lets through the sound that is under it. ' +
+    'The SOUND EVENT is a note with a loud start: a well-set limiter turns the loud start down and leaves the rest of the note alone.',
+  // 2026-12-04: one caption true on every source, then a line for the source chosen (as the Gate lab).
   exploreCaption:
-    'The source peaks at −20 dBFS — ceilings below that engage the brickwall. The dotted outline on the display is the ' +
-    'signal before the limiter.',
-  // RLS cannot show on a steady source (see `sources` below). The source order
-  // is a recorded decision, so the words say where to go instead.
-  exploreCaptionBySource: {
-    'SINE 440 Hz': 'The source peaks at −20 dBFS — ceilings below that engage the brickwall. The dotted outline on the display is the signal before the limiter. A steady tone holds GR still, so RLS has nothing to recover from: it only shows on a transient. Choose the CLICK.',
-    'PINK NOISE': 'PINK NOISE source: a steady hiss peaking near −20 dBFS — ceilings below that engage the brickwall. The dotted outline on the display is the signal before the limiter. With no hits, GR hovers around one value, so RLS only shows clearly on a transient: choose the CLICK.',
-  },
-  // CLICK FIRST (LIM-05, owner 2026-11-15: "build waves 1 thru 3", D62; this
-  // replaces the earlier "SINE first" decision): the lab opens on drum hits, so
-  // the tops of the hits visibly flatten at the dashed ceiling and RLS has
-  // something to recover from. The steady tone, which the GR sums and the
-  // "constant gain reduction" steps use, is one tap away and every step that
-  // needs it says "Set SOURCE to SINE 440 Hz".
-  sources: [srcClick(120), srcSine(440), SRC_PINK],
+    'The sound travels left to right: in at IN, through LIMIT, out at OUT. CEILING is the dashed line: sound over it is turned down to it. ' +
+    'Under OUT, the GR graph shows how far the limiter turns the sound down: at 0 dB nothing is turned down. ' +
+    'RLS (RELEASE) sets how fast the graph climbs back to 0 dB after a loud moment.',
+  captionExtra: (_v, src) =>
+    src.walkKey === 'burst'
+      ? 'SOUND EVENT 1 kHz: a note with a loud start, once every 3 seconds.'
+      : src.gen.mode === GEN_MODES.click
+        ? 'CLICK: 5 ms long, with silence after it. This limiter cannot look ahead, so the first moments of a click can come out a few dB over the ceiling before they are turned down.'
+        : src.steadyPeakDb != null
+          ? 'SINE 440 Hz: a steady tone at −20 dBFS. GR stays at the amount the tone is over the ceiling, so RLS has nothing to show. Pick SOUND EVENT 1 kHz to see RLS work.'
+          : 'PINK NOISE: a hiss whose level keeps moving a little under −20 dBFS. GR moves with it.',
+  // THE SOUND EVENT FIRST (2026-12-04; before it CLICK first, LIM-05, owner
+  // 2026-11-15): the source that shows both controls. The CLICK, the steady
+  // tone and the noise are one tap away.
+  sources: [SRC_LIMIT_EVENT, { ...srcClick(120), blurb: LIMIT_CLICK_BLURB }, { ...srcSine(440), blurb: LIMIT_SINE_BLURB }, { ...SRC_PINK, blurb: LIMIT_PINK_BLURB }],
   params: [
     {
       label: 'CEILING', paramId: P.ceilingDb, lessonKey: 'ceiling',
@@ -1711,11 +1735,14 @@ const limiterConfig: FxLabConfig = {
         { label: '120 ms', value: 120 },
         { label: '500 ms', value: 500 },
       ],
-      initial: 120,
+      // 30 ms opens the lab (2026-12-04; was 120): the first picture shows the
+      // limiter's whole idea, the loud start turned down and the rest of the
+      // note untouched; at 120 ms the start of the held part was still held down.
+      initial: 30,
     },
   ],
   bezel: [
-    { k: 'CEIL', paramId: P.ceilingDb, caption: 'never above' },
+    { k: 'CEIL', paramId: P.ceilingDb, caption: 'top level' },
     { k: 'RLS', paramId: P.releaseMs, caption: 'let-go time' },
   ],
   Hero: (v, src) => (
@@ -1737,22 +1764,31 @@ const limiterConfig: FxLabConfig = {
     attackMs: 0.1,
     releaseMs: v[P.releaseMs],
     holdMs: 0, // a limiter has no hold
-    signal: dynSignalOf(src),
+    // The SOUND EVENT, the real 5 ms CLICK, the steady tone or the noise (fxAnim LimitFlow).
+    signal: dynSignalOf(src, true),
   }),
-  heroBadge: 'TRANSFER CURVE — CALCULATED · GR METER — LIVE',
+  heroBadge: 'TRANSFER CURVE — CALCULATED · GR METER — LIVE WHILE PLAYING',
   // Phase 3 (owner's decision 3): plain sentences instead of all-caps badges.
-  modelNote: 'This picture is a model of the limiter, from the audio’s math. GR is measured live.',
-  curveNote: 'This curve is worked out from your settings; the GR meter above measures the live audio.',
+  modelNote: 'This picture is a model of the limiter, from your settings. GR is live while the sound plays.',
+  curveNote: 'This curve is worked out from your settings; the GR meter above is live only while the sound plays.',
   heroCaption: (v) =>
-    `Peaks are turned down to about ${v[P.ceilingDb]} dB. This limiter cannot look ahead, so a sharp hit can slip a few dB over first, and peaks between samples can poke above too (see ⓘ). Source at −20 dBFS → ${
+    `Peaks are turned down to about ${v[P.ceilingDb]} dB. This limiter cannot look ahead, so a sharp click can slip a few dB over first, and peaks between samples can poke above too (see ⓘ). Source at −20 dBFS → ${
       v[P.ceilingDb] < -20
-        ? `${Math.abs(v[P.ceilingDb] + 20)} dB over: on a steady tone, that much constant gain reduction; on a CLICK, GR jumps on each hit and falls back at the RLS speed (watch the meter)`
+        ? `${Math.abs(v[P.ceilingDb] + 20)} dB over: on a steady tone, that much constant gain reduction; on a CLICK, GR jumps at each click and falls back at the RLS speed (watch the meter)`
         : 'under the ceiling, untouched'
     }.`,
   pollGr: 'limiter',
-  // Sound off: a steady tone over the ceiling is held down by exactly the
-  // overshoot (GR = level − ceiling) — shown marked MODEL.
-  grModel: (v, src) => (src.steadyPeakDb != null ? Math.max(0, src.steadyPeakDb - v[P.ceilingDb]) : undefined),
+  // With nothing measured, the GR the settings are designed to give, marked
+  // MODEL: the display's own GR PEAK (fxAnim LimitFlow shows the same number),
+  // on every source.
+  grModel: (v, src) =>
+    src.walkKey === 'burst'
+      ? limitEventGrPeakDb(v[P.ceilingDb], v[P.releaseMs])
+      : src.gen.mode === GEN_MODES.click
+        ? limitClickGrPeakDb(v[P.ceilingDb], v[P.releaseMs], clickPeriodMs(src.gen.clickBpm))
+        : src.steadyPeakDb != null
+          ? limitSteadyGrDb(v[P.ceilingDb])
+          : limitNoiseGrPeakDb(v[P.ceilingDb], v[P.releaseMs]),
   note: 'True-peak (inter-sample) detection and lookahead are covered in the lesson (ⓘ) — this lab’s limiter is a fast peak limiter.',
   checks: [
     {

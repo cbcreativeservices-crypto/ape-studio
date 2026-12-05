@@ -52,7 +52,7 @@ const CASES: { id: string; file: string; now: string; gone: string }[] = [
   { id: "F087756", file: "src/screens/lab/wave/modules/modWaveB.tsx", now: "Drag the listener: when a late reflection’s gap crosses ~50 ms its verdict flips,\n            while the nearest surface keeps answering within a few milliseconds.", gone: "Drag the listener: the gap to the first reflection crosses ~50 ms and its\n            verdict flips, while the far-wall return changes far less." },
   { id: "F000545", file: "src/screens/lab/foundations/FoundationsCourseScreen.tsx", now: "Sound is a pressure wave, usually in air. Not electricity.", gone: "Sound is moving air. Not electricity." },
   { id: "F000693", file: "src/screens/lab/foundations/FoundationsCourseScreen.tsx", now: "they set the sound’s character while the repeat rate (220 times a second) keeps the pitch.", gone: "they set the sound’s character while the fundamental keeps the pitch." },
-  { id: "F012840", file: "src/screens/lab/fxLabConfigs.tsx", now: "A limiter is a compressor with a very high (here infinite) ratio: the ceiling caps the output — the flat ' +", gone: "A limiter is a compressor with an infinite ratio: NOTHING passes the ceiling — the flat ' +" },
+  { id: "F012840", file: "src/screens/lab/fxLabConfigs.tsx", now: "A limiter turns down the sound that goes OVER the ceiling and lets through the sound that is under it. ' +", gone: "A limiter is a compressor with an infinite ratio: NOTHING passes the ceiling — the flat ' +" },
   { id: "F086414", file: "src/screens/lab/soundsystems/pagesLearnC.tsx", now: "it takes off at the first frequency where the gain around the loop passes unity, in phase.", gone: "it takes off at the one frequency where the gain around the loop passes unity." },
 ];
 

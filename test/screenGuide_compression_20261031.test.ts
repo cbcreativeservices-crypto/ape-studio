@@ -340,14 +340,16 @@ describe('5. wiring + the accuracy-chip decision', () => {
 // silence between pings) and checks it against the engine re-run above.
 describe('6. the compressor drawing and the GR meter run the same click (D41 J4)', () => {
   const ANIM = code('src/screens/lab/fxAnim.tsx');
-  it('source pins: the compressor asks for the ping; the limiter keeps the drum model; the gate has its own flow', () => {
+  it('source pins: the compressor asks for the ping; the gate and the limiter have their own flows', () => {
     assert.match(COMP, /signal: dynSignalOf\(src, true\),/);
     const gate = CFG.slice(CFG.indexOf('const gateConfig'), CFG.indexOf('export const GateLabScreen'));
     const lim = CFG.slice(CFG.indexOf('const limiterConfig'), CFG.indexOf('export const LimiterLabScreen'));
     // 2026-12-04: the gate draws in GateFlow (the real 5 ms click, as the compressor), not in DynamicsFlow.
     assert.match(gate, /signal: dynSignalOf\(src, true\),/);
     assert.match(ANIM, /if \(model\.mode === 'gate'\) \{\s*return \(\s*<GateFlow/);
-    assert.match(lim, /signal: dynSignalOf\(src\),/);
+    // 2026-12-04: the limiter draws in LimitFlow (the real 5 ms click too), not in DynamicsFlow.
+    assert.match(lim, /signal: dynSignalOf\(src, true\),/);
+    assert.match(ANIM, /if \(model\.mode === 'limiter'\) \{\s*return \(\s*<LimitFlow/);
     // Owner review 2026-12-01: the compressor draws in CompFlow (its hits are
     // always the ping); the gate / limiter flow has no ping at all.
     assert.match(ANIM, /if \(model\.mode === 'compressor'\) \{\s*return \(\s*<CompFlow/);

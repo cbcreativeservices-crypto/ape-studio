@@ -226,11 +226,13 @@ describe('CMP-02 · Compression trays: gentle, medium, strong, almost a wall; SP
 // ── LIM-05 / LIM-02 · Limiter opens on the drum hits; Compression first ──────
 describe('LIM-05 / LIM-02 · Limiter: CLICK first, and a pointer to Compression', async () => {
   const { LIMITER_SCREEN_GUIDES } = await import('../src/screens/lab/limiterScreenGuides.ts');
-  it('LIM-05: the first source is CLICK 120', () => {
+  // 2026-12-04 (the Limiter built to the Compression standard): the lab's own SOUND EVENT comes first, the
+  // source that shows both controls; CLICK 120 is next, one tap away.
+  it('LIM-05, revised 2026-12-04: the first source is SOUND EVENT 1 kHz, CLICK 120 is next', () => {
     const CFG = code('src/screens/lab/fxLabConfigs.tsx');
     const LIM = CFG.slice(CFG.indexOf('const limiterConfig'), CFG.indexOf('export const LimiterLabScreen'));
-    assert.match(LIM, /sources: \[srcClick\(120\), srcSine\(440\), SRC_PINK\]/);
-    assert.match(LIMITER_SCREEN_GUIDES.explore.intro!.start, /the tops of the hits flatten at the dashed ceiling/);
+    assert.match(LIM, /sources: \[SRC_LIMIT_EVENT, \{ \.\.\.srcClick\(120\), blurb: LIMIT_CLICK_BLURB \}, \{ \.\.\.srcSine\(440\), blurb: LIMIT_SINE_BLURB \}, \{ \.\.\.SRC_PINK, blurb: LIMIT_PINK_BLURB \}\]/);
+    assert.match(LIMITER_SCREEN_GUIDES.explore.intro!.start, /watch how much of each sound event is turned down on OUT/);
   });
   it('LIM-02: the intro card says to do Compression first, still ≤ 40 words', () => {
     const start = LIMITER_SCREEN_GUIDES.explore.intro!.start;

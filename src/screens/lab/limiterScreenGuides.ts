@@ -5,27 +5,31 @@
  *
  * The lab is ONE LabShell screen (FxLabScreen + fxLabConfigs limiterConfig)
  * with three tabs, keyed by the shell's tab id:
- *   explore — the rack: the animated flow display (IN ▸ LIMIT ▸ OUT) with the
- *             GR ladder, the CEIL / RLS / GR readouts, the CEILING fader and
- *             the RLS / SOURCE keys, LAB NOTES;
+ *   explore — the rack: the display (each SOUND EVENT goes IN, through LIMIT,
+ *             and OUT; the GR graph under it; the GR meter beside it), the
+ *             CEIL / RLS / GR readouts, the CEILING slider and the RLS /
+ *             SOURCE keys, LAB NOTES;
  *   learn   — the guided lesson as one reading page;
  *   check   — CHECK YOUR UNDERSTANDING (understandingChecks.ts LIMITER).
+ * Rewritten 2026-12-04 with the lab's new display and step-by-step guide
+ * (walks/limiterWalk.ts).
  *
  * Every name is the on-screen name (fxLabConfigs limiterConfig, FxLabScreen,
- * fxAnim DynamicsFlow, fxViz). Every GR number in TRY THIS was worked out from
- * the engine (Effects.hpp DynamicsEffect LimiterMode: a peak detector whose
- * attack is forced to 0.1 ms, GR = detector − ceiling) on the lab's SINE 440
- * Hz and CLICK 120 at −20 dBFS peak, on BOTH routes (headphones, and the
- * phone speaker's 150 Hz high-pass), re-run sample by sample in the test:
- *   SINE 440, CEILING −25 → GR 4.9–5.0 "about 5"; −45 → 24.9–25.0 "about 25";
- *   CEILING −20 and above → 0.0;
- *   CLICK 120, CEILING −45: RLS 30 ms → mostly 0.0 with brief flicks;
- *     RLS 500 ms → never back to 0.0 before the next hit (low ~16 dB);
- *   SINE 440, CEILING −35 → GR 14.9–15.0 "about 15" (LEARN's own sum).
- * No lookahead: on the CLICK the first rising cycles outrun the 0.1 ms
- * detector, so OUTPUT SAMPLE peaks pass the ceiling by ~2–5 dB (sine +0.05
- * dB). The guide says so instead of "held at once", and the screen's
- * heroCaption says so too (D42, 2026-11-01).
+ * fxAnim LimitFlow, fxViz). Every GR PEAK number in EXPLORE's TRY THIS comes
+ * from the lab's own model, limiterEventGr.ts (ONE model for the GR graph, the
+ * GR meter, GR PEAK and the sound drawn on OUT; it is the engine's own law,
+ * Effects.hpp DynamicsEffect LimiterMode: a peak sensor whose attack is forced
+ * to 0.1 ms, GR = sensor − ceiling), re-run in the test. On the SOUND EVENT
+ * (1 kHz, 0.8 s: a loud start peaking at −20 dBFS, a held part at −32 dBFS):
+ *   CEILING −25 (the start) → GR PEAK 5.0; −45 → 25.0, the whole note out at
+ *   −45 dBFS; −20 and above → 0.0;
+ *   CLICK 120, CEILING −45: RLS 30 ms → GR back at 0.0 between clicks;
+ *     RLS 500 ms → never back to 0 dB before the next click (low ~16 dB).
+ * LEARN and CHECK work the GR sum on the steady tone, where measured and MODEL
+ * agree: SINE 440, CEILING −35 → 14.9–15.0 "about 15"; −30 → "about 10".
+ * No lookahead: on the CLICK the first moments outrun the 0.1 ms sensor, so
+ * OUTPUT SAMPLE peaks pass the ceiling by ~2–5 dB (sine +0.05 dB). The guide
+ * says so, and the display draws it.
  * Change a label, a default or the source level → update this file;
  * test/screenGuide_limiter_20261031.test.ts pins names + numbers.
  *
@@ -43,39 +47,36 @@ export const LIMITER_SCREEN_GUIDES: Record<LimiterScreenId, ScreenGuide> = {
   // ── EXPLORE — the rack ────────────────────────────────────────────────────
   explore: {
     intro: {
-      learning: 'How a limiter sets a ceiling: peaks over it are pulled down to it, and anything under passes untouched.',
-      // LIM-05 (the lab opens on CLICK 120) + LIM-02 (the Compression pointer);
-      // owner 2026-11-15: "build waves 1 thru 3", D62. The learning line gave up
-      // its GR clause (SEEING says it) for the one new sentence.
-      start: 'Drag CEILING down and watch OUT: the tops of the hits flatten at the dashed ceiling. Then pick SINE 440 Hz, tap ▶ and set CEILING −25 dB: GR reads about 5 dB. New to this? Do Compression first.',
+      learning: 'How a limiter turns down sound that goes over the ceiling and lets through sound under it, and how RLS sets how fast it lets go after a peak.',
+      // LIM-02 (the Compression pointer; owner 2026-11-15, D62) stays.
+      start: 'Drag the CEILING slider down to −45 dB, then up to −15 dB, and watch how much of each sound event is turned down on OUT. Then tap ▶ to hear it. New to this? Do Compression first.',
     },
     seeing: [
-      'Sound flows left → right: IN ▸, through the green LIMIT bar, ▸ OUT. Amber dashed lines on OUT mark the ceiling; the faint gray outline is the signal before limiting.',
-      'The GR (gain reduction) ladder on the right grows down as the level is held down.',
-      'CEIL and RLS show your settings. GR is measured live (— dB while stopped).',
-      'It is a model: CLICK is drawn as a longer DRUM-HIT MODEL; GR measures the real click.',
+      'Sound goes IN, through LIMIT, and OUT. The loud start of each note is over the dashed CEILING line, so it is turned down to the line; the held part under it gets through untouched.',
+      'The GR graph (0 to −30 dB) shows how much the sound is turned down: 0 dB is nothing. It dips at each peak, then climbs back.',
+      'GR is gain reduction; with the sound stopped it shows MODEL. The SOUND EVENT is a model of one note.',
     ],
     control: [
-      'Tap ▶ (header or display) to play the SOURCE through the limiter; ■ stops it. Drag the CEILING fader from −45 to −15 dB: the level nothing should pass.',
-      'RLS (release: 30, 120 or 500 ms): how fast it lets go of peaks. SOURCE picks SINE 440 Hz, CLICK or PINK NOISE.',
-      'With CLICK chosen, close the SOURCE tray with ✕ and drag the fader to set the click’s tempo, 60 to 240 BPM (double-tap: the lab’s own); a slower tempo slows the picture too, so it keeps step with what you hear.',
-      'Long-press a key or readout for its lesson. LAB NOTES below: intro, GAIN REDUCTION meter, DESIGNED RESPONSE curve (the flat shelf), THE AUDIO PATH (ends with a note on true peak), two CHECK YOURSELF questions, GUIDED LESSON.',
+      'Tap ▶ in the header or the display to play the SOURCE through the limiter; ■ stops it. The CEILING slider goes from −45 to −15 dB.',
+      'RLS (release): 30, 120 or 500 ms. SOURCE: SOUND EVENT 1 kHz, CLICK 120, SINE 440 Hz or PINK NOISE. GR PEAK, on the GR graph, shows the most a sound event is turned down.',
+      'With CLICK chosen, close the SOURCE row with ✕ and drag the slider to set the click’s tempo, 60 to 240 BPM; a slower tempo slows the picture too, so it keeps step with what you hear.',
+      'Long-press a key or readout for its lesson. LAB NOTES below: intro, GAIN REDUCTION meter, DESIGNED RESPONSE curve, THE AUDIO PATH (ends with a note on true peak), two CHECK YOURSELF questions, GUIDED LESSON.',
     ],
     changes: [
-      'Over the ceiling, the level is pulled down to it almost at once: the ratio is infinite. Below it, nothing changes. A sharp click can slip a few dB past first, because this limiter can’t look ahead.',
-      'GR is how far the input sits over the ceiling. On a steady tone it holds steady; on a click it jumps, then recovers.',
-      'RLS sets how fast GR recovers after a peak, so it barely changes a steady tone.',
+      'Sound over the ceiling is turned down to it almost at once. Sound under it is left alone once GR is back at 0 dB. A sharp click can get a few dB past: this limiter can’t look ahead.',
+      'GR is how far a peak is over the ceiling: steady on a steady tone; on a sound event it dips at the loud start, then climbs back.',
+      'RLS sets how fast GR goes back to 0 dB. At 500 ms, the sound after each peak is still turned down.',
     ],
     teaches: [
       'A limiter is a compressor with a very high ratio. Its ceiling holds the output down.',
       'It sits last in a chain as the safety net. A GR of 0 is fine: nothing went over.',
-      'Without lookahead, sample peaks can slip past on a sharp hit, and peaks between samples can poke above too.',
+      'Without lookahead, a sharp click can get a few dB over the ceiling, and peaks between samples can go over too.',
       'GR is subtraction: input peak minus ceiling.',
     ],
     tryThis: [
-      'Play SINE 440 Hz and set CEILING to −25 dB: GR holds at about 5 dB, because the −20 dBFS tone sits 5 dB over. Push CEILING to −45 dB: about 25 dB.',
-      'Raise CEILING to −15 dB: GR reads 0.0 — the tone peaks under the ceiling and passes untouched.',
-      'Set SOURCE to CLICK 120 and CEILING to −45 dB. RLS 30 ms: GR flicks up and is gone. RLS 500 ms: it falls back so slowly it never reaches 0.0 before the next hit.',
+      'On SOUND EVENT 1 kHz at RLS 30 ms, set CEILING to −25 dB: GR PEAK reads 5.0 dB, because the loud start (−20 dBFS) is 5 dB over. At −45 dB it reads 25.0 dB, and the whole note comes out at one height.',
+      'Drag CEILING up to −15 dB: GR PEAK reads 0.0 dB. The whole note is under the ceiling and gets through untouched.',
+      'Set SOURCE to CLICK 120 and CEILING to −45 dB. RLS 30 ms: the GR graph dips at each click and is back at 0 dB before the next. RLS 500 ms: it never gets back to 0 dB between clicks.',
     ],
   },
 
@@ -106,7 +107,7 @@ export const LIMITER_SCREEN_GUIDES: Record<LimiterScreenId, ScreenGuide> = {
     ],
     tryThis: [
       'Work the sum: a source peaking at −20 dBFS under a −35 dB ceiling is held down 15 dB. On EXPLORE, play SINE 440 Hz at CEILING −35 dB: GR reads about 15.',
-      'Open COMMON MISTAKES and read the line on release, then on EXPLORE play CLICK 120 at CEILING −45 dB and compare RLS 30 ms with 500 ms on the GR ladder.',
+      'Open COMMON MISTAKES and read the line on release, then on EXPLORE play CLICK 120 at CEILING −45 dB and compare RLS 30 ms with 500 ms on the GR graph.',
     ],
   },
 

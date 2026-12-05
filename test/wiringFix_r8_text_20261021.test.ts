@@ -285,7 +285,7 @@ describe('S3 — FX', () => {
     assert.doesNotMatch(FX, /Output can NEVER exceed/);
     // D42 r2 2026-11-01: "held at" over-claimed — no lookahead, so a sharp hit slips past first.
     assert.doesNotMatch(FX, /Sample peaks are held at/);
-    assert.match(FX, /Peaks are turned down to about \$\{v\[P\.ceilingDb\]\} dB\. This limiter cannot look ahead, so a sharp hit can slip a few dB over first, and peaks between samples can poke above too/);
+    assert.match(FX, /Peaks are turned down to about \$\{v\[P\.ceilingDb\]\} dB\. This limiter cannot look ahead, so a sharp click can slip a few dB over first, and peaks between samples can poke above too/); // 2026-12-04: "click", not "hit" (rule 58)
   });
 
   it('R7-FX-07: the high-pass is a 12 dB/oct slope (Butterworth biquad), not a cliff', () => {

@@ -118,7 +118,7 @@ describe('0. the page, read from the source', () => {
     assert.match(SCREEN, /\.\.\.\(!running && config\.pollGr === 'gate' && grModelDb != null \? \{ v: `\$\{grModelDb\.toFixed\(1\)\} dB`, sub: 'MODEL' \} : \{\}\),/);
     // The display asks for the same glass as the compressor's (the tall layout fits).
     assert.match(SCREEN, /\.\.\.\(config\.pollGr === 'gate' \? \{ size: 'M' as const \} : \{\}\),/);
-    assert.match(SCREEN, /grModel=\{config\.pollGr === 'comp' \|\| config\.pollGr === 'gate' \? grModelDb : undefined\}/);
+    assert.match(SCREEN, /grModel=\{config\.pollGr === 'comp' \|\| config\.pollGr === 'gate' \|\| config\.pollGr === 'limiter' \? grModelDb : undefined\}/);
     assert.match(GATE, /grModel: \(v, src\) =>\s*src\.walkKey === 'burst'\s*\? gateEventGrPeakDb\(v\[P\.thresholdDb\], v\[P\.rangeDb\], v\[P\.holdMs\], v\[P\.releaseMs\]\)/);
     assert.match(GATE, /gateClickGrPeakDb\(v\[P\.thresholdDb\], v\[P\.rangeDb\], v\[P\.holdMs\], v\[P\.releaseMs\], clickPeriodMs\(src\.gen\.clickBpm\)\)/);
     assert.match(GATE, /gateNoiseStats\(v\[P\.thresholdDb\], v\[P\.rangeDb\], v\[P\.holdMs\], v\[P\.releaseMs\]\)\.deepestDb/);

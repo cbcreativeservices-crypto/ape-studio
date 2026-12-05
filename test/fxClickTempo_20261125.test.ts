@@ -451,7 +451,9 @@ describe('3. ratchets: one source of truth, the house fader, the window in beats
     assert.match(ANIM, /<FlowBody model=\{model\} w=\{glassUnitsW\} active=\{active\} grDb=\{grDb\} clickAnchor=\{clickAnchor\} grLive=\{grLive\} \/>/);
     // 5: the compressor's own flow (CompFlow, owner review 2026-12-01) is routed too.
     // 6: and the gate's own flow (GateFlow, 2026-12-04).
-    assert.equal((ANIM.match(/clickAnchor=\{clickAnchor\}/g) ?? []).length, 6);
+    // 7: and the limiter's own flow (LimitFlow, 2026-12-04).
+    assert.equal((ANIM.match(/clickAnchor=\{clickAnchor\}/g) ?? []).length, 7);
+    assert.match(ANIM, /if \(model\.mode === 'limiter'\) \{\s*return \(\s*<LimitFlow/);
     assert.match(GATE, /const grid = useHitGrid\(clock, periodMs, event \|\| click \? clickAnchor : undefined\);/);
     assert.match(ANIM, /const grid = useHitGrid\(clock, periodMs, signal\?\.kind === 'hits' \? clickAnchor : undefined\);[\s\S]*function CompFlow\([\s\S]*const grid = useHitGrid\(clock, periodMs, signal\?\.kind === 'hits' \|\| burst \? clickAnchor : undefined\);/);
   });

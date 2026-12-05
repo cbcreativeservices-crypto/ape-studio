@@ -7,9 +7,11 @@
  *   2. every step fits its no-scroll budget;
  *   3. the guide quotes the screen's REAL names (fxLabConfigs limiterConfig,
  *      FxLabScreen, fxAnim, fxViz, the lesson, the check);
- *   4. the TRY THIS numbers follow from the engine (Effects.hpp DynamicsEffect
- *      LimiterMode, attack forced to 0.1 ms) on the lab's SINE 440 Hz and
- *      CLICK 120 — re-run sample by sample, both routes;
+ *   4. the TRY THIS numbers follow from the lab's model (limiterEventGr.ts: GR
+ *      PEAK on the SOUND EVENT, the GR graph on CLICK 120) and from the engine
+ *      (Effects.hpp DynamicsEffect LimiterMode, attack forced to 0.1 ms) on
+ *      SINE 440 Hz and CLICK 120, re-run sample by sample, both routes
+ *      (EXPLORE rewritten 2026-12-04 with the lab's new display);
  *   5. wiring (TODO until the shared FxLabScreen pass-through lands) + chip.
  */
 import assert from 'node:assert/strict';
@@ -23,6 +25,7 @@ const code = (p: string) => read(p).replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\
 
 const { LIMITER_SCREEN_GUIDES, limiterScreenGuide } = await import('../src/screens/lab/limiterScreenGuides.ts');
 const { SCREEN_GUIDE_SECTIONS, SCREEN_GUIDE_BUDGET } = await import('../src/features/lab/screenGuide/types.ts');
+const LM = await import('../src/screens/lab/limiterEventGr.ts');
 
 type Guide = Record<string, string[]>;
 const SECTION_KEYS = SCREEN_GUIDE_SECTIONS.map((s: { key: string }) => s.key);
@@ -36,7 +39,7 @@ assert.match(CFG, /const srcSine = \(hz: number\) => \(\{ label: `SINE \$\{hz\} 
 assert.match(CFG, /const srcClick = \(bpm: number\) => \(\{ label: `CLICK \$\{bpm\}`/);
 const SRC = [
   LIM,
-  /sources: \[srcSine\(440\), srcClick\(120\), SRC_PINK\]/.test(LIM) ? 'SINE 440 Hz · CLICK 120' : '',
+  /sources: \[SRC_LIMIT_EVENT, \{ \.\.\.srcClick\(120\), blurb: LIMIT_CLICK_BLURB \}, \{ \.\.\.srcSine\(440\), blurb: LIMIT_SINE_BLURB \}, \{ \.\.\.SRC_PINK, blurb: LIMIT_PINK_BLURB \}\]/.test(LIM) ? 'SOUND EVENT 1 kHz · SINE 440 Hz · CLICK 120' : '',
   CFG.slice(0, CFG.indexOf('// Retrieval checks')),
   code('src/screens/lab/FxLabScreen.tsx'),
   code('src/screens/lab/fxAnim.tsx'),
@@ -111,10 +114,12 @@ describe('2. every step fits its no-scroll budget', () => {
 describe('3. each guide quotes its screen’s real names', () => {
   const NAMES: Record<string, string[]> = {
     explore: [
-      'IN ▸', '▸ OUT', 'LIMIT', 'GR', 'CEIL', 'RLS', '— dB', 'CEILING', '30, 120 or 500 ms', 'SOURCE', 'SINE 440 Hz', 'CLICK 120', 'PINK NOISE',
+      'LIMIT', 'GR', 'CEIL', 'RLS', 'CEILING', '30, 120 or 500 ms', 'SOURCE', 'SOUND EVENT 1 kHz', 'SINE 440 Hz', 'CLICK 120', 'PINK NOISE',
+      // 2026-12-04, the new display (fxAnim LimitFlow): the GR graph's own readout, and MODEL for a stopped GR.
+      'GR PEAK', 'MODEL',
       'LAB NOTES', 'GAIN REDUCTION', 'DESIGNED RESPONSE', 'GUIDED LESSON', 'THE AUDIO PATH',
       // Phase 3, lab fix round (owner 2026-11-14, decision 3: a plain one-line model note instead of all-caps badges).
-      'is a model', 'DRUM-HIT MODEL',
+      'is a model',
     ],
     // owner 2026-11-15: "build waves 1 thru 3" (D62 adoption plan, item LIM-06): the
     // off-screen controls (Drive, Attack, Lookahead, True-Peak, …) are now ONE last row,
@@ -137,7 +142,7 @@ describe('3. each guide quotes its screen’s real names', () => {
   it('the dock, bezel and well are exactly what the guide lists', () => {
     assert.match(LIM, /label: 'CEILING', paramId: P\.ceilingDb/);
     assert.match(LIM, /fader: \{ min: -45, max: -15,/);
-    assert.match(GUIDES.explore.control.join(' '), /CEILING fader from −45 to −15 dB/);
+    assert.match(GUIDES.explore.control.join(' '), /CEILING slider goes from −45 to −15 dB/);
     // Phase 2, lab fix round (owner 2026-11-14: "Begin fixing all bugs found and do obvious ... fixes"): a bezel cell may carry its first-visit caption.
     assert.match(LIM, /bezel: \[\s*\{ k: 'CEIL', paramId: P\.ceilingDb(?:, caption: '[^']*')? \},\s*\{ k: 'RLS', paramId: P\.releaseMs(?:, caption: '[^']*')? \},\s*\]/);
     assert.match(LIM, /pollGr: 'limiter'/);
@@ -193,16 +198,16 @@ const run = (src: (i: number) => number, ceil: number, rel: number, speaker: boo
 };
 
 describe('4. the TRY THIS numbers follow from the lab and the engine', () => {
-  it('the inputs: −20 dBFS sources, RLS 120 default, the engine’s 0.1 ms limiter attack and its law', () => {
+  it('the inputs: −20 dBFS sources, RLS 30 ms at the start, the engine’s 0.1 ms limiter attack and its law', () => {
     const fx = code('modules/ape-dsp/ios/core/Effects.hpp');
     assert.match(code('src/screens/lab/FxLabScreen.tsx'), /const GEN_LEVEL_DB = -20;/);
-    assert.match(LIM, /label: 'RELEASE', short: 'RLS'[\s\S]*?initial: 120,/);
+    assert.match(LIM, /label: 'RELEASE', short: 'RLS'[\s\S]*?initial: 30,/);
     assert.match(fx, /fx::onePole\(mode_ == LimiterMode \? 0\.1 : attackMs_\.load\(\), fs_\)/);
     assert.match(fx, /const double over = envDb - ceiling;\s*const double gr = over > 0\.0 \? over : 0\.0;/);
   });
   for (const speaker of [false, true]) {
     const route = speaker ? 'phone speaker' : 'headphones';
-    it(`EXPLORE 1–2 + CHECK 1 on ${route}: SINE 440 — −25 about 5, −45 about 25, −15 (and −20) 0.0`, () => {
+    it(`the GR sum on ${route} (LEARN, CHECK): SINE 440 — −25 about 5, −45 about 25, −15 (and −20) 0.0`, () => {
       const a = run(sine(440), -25, 120, speaker);
       assert.equal(Math.round(a.mn), 5); assert.equal(Math.round(a.mx), 5);
       const b = run(sine(440), -45, 120, speaker);
@@ -244,7 +249,7 @@ describe('4. the TRY THIS numbers follow from the lab and the engine', () => {
       const o = overshoot(click(120), c, r);
       assert.ok(o > 1.5 && o < 6, `CLICK ${c}/${r}: +${o.toFixed(2)} dB`);
     }
-    assert.match(GUIDES.explore.changes[0], /pulled down to it almost at once[\s\S]*A sharp click can slip a few dB past first, because this limiter can’t look ahead/);
+    assert.match(GUIDES.explore.changes[0], /turned down to it almost at once[\s\S]*A sharp click can get a few dB past: this limiter can’t look ahead/);
     assert.doesNotMatch(GUIDES.explore.changes.join(' '), /held down to it at once/);
     assert.match(GUIDES.learn.changes.join(' '), /only if it sees peaks coming early \(lookahead\)\. This lab has none/);
     // case-blind: the Part A lesson rewrite (2026-11-08) prints the label, CEILING
@@ -252,9 +257,23 @@ describe('4. the TRY THIS numbers follow from the lab and the engine', () => {
   });
   it('the guide states exactly those readings', () => {
     const t = GUIDES.explore.tryThis;
-    assert.match(t[0], /CEILING to −25 dB: GR holds at about 5 dB[\s\S]*CEILING to −45 dB: about 25 dB/);
-    assert.match(t[1], /CEILING to −15 dB: GR reads 0\.0/);
-    assert.match(t[2], /CLICK 120 and CEILING to −45 dB\. RLS 30 ms: GR flicks up and is gone\. RLS 500 ms: it falls back so slowly it never reaches 0\.0/);
+    // EXPLORE (2026-12-04): GR PEAK on the SOUND EVENT, from the lab's own model.
+    assert.match(t[0], /On SOUND EVENT 1 kHz at RLS 30 ms, set CEILING to −25 dB: GR PEAK reads 5\.0 dB, because the loud start \(−20 dBFS\) is 5 dB over\. At −45 dB it reads 25\.0 dB, and the whole note comes out at one height/);
+    assert.equal(LM.limitEventGrPeakDb(-25, 30).toFixed(1), '5.0');
+    assert.equal(LM.limitEventGrPeakDb(-45, 30).toFixed(1), '25.0');
+    assert.equal(LM.LIMIT_EVENT_PEAK_DB, -20);
+    // "at one height": at −45 the loud start and the held part both leave at the ceiling
+    for (const ms of [12, 100, 300, 480]) assert.ok(Math.abs(LM.limitEventOutDb(-45, 30, ms) - -45) < 0.3, `out at ${ms} ms: ${LM.limitEventOutDb(-45, 30, ms)}`);
+    assert.match(t[1], /CEILING up to −15 dB: GR PEAK reads 0\.0 dB\. The whole note is under the ceiling/);
+    for (const r of [30, 120, 500]) assert.equal(LM.limitEventGrPeakDb(-15, r), 0);
+    assert.match(t[2], /CLICK 120 and CEILING to −45 dB\. RLS 30 ms: the GR graph dips at each click and is back at 0 dB before the next\. RLS 500 ms: it never gets back to 0 dB between clicks/);
+    assert.ok(LM.limitClickGrPeakDb(-45, 30, 500) > 20);
+    assert.ok(LM.limitClickGrLowDb(-45, 30, 500) < 0.05);
+    assert.ok(LM.limitClickGrLowDb(-45, 500, 500) > 10);
+    // …and what the guide says of the display is the display's own (fxAnim LimitFlow)
+    assert.match(GUIDES.explore.seeing.join(' '), /The GR graph \(0 to −30 dB\)/);
+    assert.equal(LM.LIMIT_GR_MAX_DB, 30);
+    assert.doesNotMatch(textOf(GUIDES.explore), /amber dashed|gray outline|DRUM-HIT|— dB|GR ladder|\bhits?\b/);
     // CHECK (decision 6, owner's own example 2026-11-08): the GR-sum line never walks to the check's
     // −25 dB / 5 dB; it works a DIFFERENT ceiling (−30 → about 10, re-run here on both routes)
     assert.match(GUIDES.check.tryThis[0], /SINE 440 Hz at CEILING −30 dB: GR reads about 10 dB/);

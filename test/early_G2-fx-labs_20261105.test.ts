@@ -122,30 +122,32 @@ describe('3. Compression and Limiter: a steady source points at CLICK', () => {
   });
   it('the words under the display name the transient, keyed on the real source labels', () => {
     // owner 2026-11-15: "build waves 1 thru 3" (D62 adoption plan, item CMP-02): the Compression key is SPEED.
-    for (const [name, control] of [['compConfig', 'SPEED'], ['limiterConfig', 'RLS']] as const) {
+    for (const [name, control] of [['compConfig', 'SPEED']] as const) {
       const c = configOf(name);
       for (const label of ['SINE 440 Hz', 'PINK NOISE']) {
         const line = c.match(new RegExp(`'${label}': '([^']+)'`))?.[1];
         assert.ok(line, `${name} ${label}`);
         assert.ok(line.includes(control), line);
         // Owner 2026-12-02 ("Yes, use BURST"): the compressor points at its 50 ms BURST, the limiter at the CLICK.
-        if (name === 'compConfig') assert.match(line, /a sound that starts and stops: choose the SOUND EVENT\./);
-        else {
-          assert.match(line, /transient/);
-          // owner 2026-11-25, click tempo: "the CLICK" (its label follows the tempo the student sets), not "CLICK 120".
-          assert.match(line, /[Cc]hoose the CLICK\./);
-        }
+        assert.match(line, /a sound that starts and stops: choose the SOUND EVENT\./);
       }
       // `SINE ${hz} Hz` is what the screen looks the caption up by.
       assert.match(c, /sources: \[.*srcSine\(440\)/);
     }
+    // 2026-12-04 (the Limiter built to the Compression standard): the Limiter has its own SOUND EVENT (a loud
+    // start, then a held part), so its steady tone points there, in a line per source (captionExtra), as the Gate's do.
+    const lim = configOf('limiterConfig');
+    assert.match(lim, /'SINE 440 Hz: a steady tone at −20 dBFS\. GR stays at the amount the tone is over the ceiling, so RLS has nothing to show\. Pick SOUND EVENT 1 kHz to see RLS work\.'/);
+    assert.match(lim, /sources: \[.*srcSine\(440\)/);
+    assert.doesNotMatch(lim, /exploreCaptionBySource|transient|dotted outline/);
     assert.match(CFG, /label: `SINE \$\{hz\} Hz`/);
   });
   it('the source orders stay as recorded', () => {
     // Owner 2026-12-02 ("Yes, use BURST"): the Compression lab opens on its 50 ms BURST.
     assert.match(configOf('compConfig'), /sources: \[SRC_BURST_1K, srcClick\(120\), srcSine\(440\), SRC_PINK\]/);
     // owner 2026-11-15: "build waves 1 thru 3" (D62 adoption plan, item LIM-05): the Limiter now opens on CLICK 120.
-    assert.match(configOf('limiterConfig'), /sources: \[srcClick\(120\), srcSine\(440\), SRC_PINK\]/);
+    // 2026-12-04 (the Compression standard): its own SOUND EVENT comes first; CLICK 120 is next, one tap away.
+    assert.match(configOf('limiterConfig'), /sources: \[SRC_LIMIT_EVENT, \{ \.\.\.srcClick\(120\), blurb: LIMIT_CLICK_BLURB \}, \{ \.\.\.srcSine\(440\), blurb: LIMIT_SINE_BLURB \}, \{ \.\.\.SRC_PINK, blurb: LIMIT_PINK_BLURB \}\]/);
   });
 });
 
