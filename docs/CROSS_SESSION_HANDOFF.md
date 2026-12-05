@@ -728,6 +728,11 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-12-05 11:40 · ccode · 4a4823af
+changed: Compression lab opens at MAKEUP +12 dB, so it sounds compressed, not muted (owner pick) [MD:D91]
+affects other side: nothing (JS only: fxLabConfigs, compressionWalk, guidedLessons content; guide lines changed only where +12 made them untrue). Suite 27,673 / 0. Not published; seen on the Pixel at +12, not yet heard by the owner.
+needs: nothing.
+
 ### 2026-12-05 10:47 · ccode · 5aa500c5
 changed: Glossary: CORPUS_CONTENT_REV 2026-12-05-british-names; saved definitions and the notification batch follow it [MD:D88]
 affects other side: answers Comp A's 2026-12-05 note. CORPUS_CONTENT_REV = '2026-12-05-british-names' (term list re-downloads; British names arrive). Device caches of body text: saved definitions now rechecked at once on a new revision (were weekly); notification term batch (12 h) follows the revision; memory-only caches (Foundations text, topic descriptions, glossary detail, formula_words) clear on app restart; flashcard decks have a 10 min TTL; flashcard_welcome_body is fetched each open. NOT covered: two copies built into the app, src/features/startHere/startHereGlossary.ts and src/features/intro/labTermIntroData.ts (plain_english copied verbatim 2026-10-19), keep the old wording until re-copied.
