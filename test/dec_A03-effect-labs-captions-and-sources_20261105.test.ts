@@ -45,7 +45,7 @@ describe('decision 2: the gate has a source that shows RANGE, HOLD and RELEASE',
   it('the caption no longer promises chatter the CLICK cannot play', () => {
     assert.doesNotMatch(gate, /stops chattering/);
     assert.doesNotMatch(gate, /barely change/);
-    assert.match(gate, /RANGE sets how far down it goes when closed\. ' \+\s*'HOLD and RLS \(RELEASE\) set when and how fast it closes\.'/);
+    assert.match(gate, /RANGE sets how far down the graph goes when the gate is closed\. ' \+\s*'HOLD and RLS \(RELEASE\) set when and how fast the gate closes\.'/);
   });
   it('each source has its own line: the CLICK says where the three can be seen, PINK NOISE how to see chatter', () => {
     const body = gate.match(/captionExtra: \(_v, src\) =>\n([\s\S]*?),\n {2}\/\/ THE SOUND EVENT FIRST/)?.[1];
@@ -54,7 +54,7 @@ describe('decision 2: the gate has a source that shows RANGE, HOLD and RELEASE',
     const extra = run<(v: unknown, s: { walkKey?: string; gen: { mode: string } }) => string>(`return (_v, src) => ${body};`, ['GEN_MODES', GEN_MODES]);
     assert.equal(extra({}, { walkKey: 'burst', gen: { mode: 'sine' } }), 'SOUND EVENT 1 kHz: a note followed by a quiet part, once every 3 seconds.');
     assert.equal(extra({}, { gen: { mode: 'click' } }), 'CLICK: 5 ms long with silence after it, so there is nothing quiet to turn down. This gate takes a moment to open, and the click is over before it is fully open, so the click comes out quieter. GR PEAK shows how much quieter. Choose SOUND EVENT 1 kHz to see RANGE, HOLD and RLS work.');
-    assert.equal(extra({}, { gen: { mode: 'pink' } }), 'PINK NOISE: a steady hiss whose level moves a little. With THRESH at −21 dB, RLS at 20 ms and HOLD at 0 ms the gate opens and closes over and over (chatter); HOLD 300 ms stops it.');
+    assert.equal(extra({}, { gen: { mode: 'pink' } }), 'PINK NOISE: a hiss whose level keeps moving a little. With THRESH at −21 dB, RLS at 20 ms and HOLD at 0 ms the gate opens and closes over and over (chatter); HOLD 300 ms stops it.');
   });
   it('the SOUND EVENT comes first, then CLICK and PINK NOISE, and the guide lists the same', () => {
     assert.match(gate, /sources: \[SRC_GATE_EVENT, \{ \.\.\.srcClick\(90\), blurb: GATE_CLICK_BLURB \}, \{ \.\.\.SRC_PINK, blurb: GATE_PINK_BLURB \}\]/);

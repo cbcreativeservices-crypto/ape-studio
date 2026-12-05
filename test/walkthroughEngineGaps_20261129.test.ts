@@ -522,7 +522,9 @@ describe('R3. when a part of the display must be given up, the card covers the l
 describe('R4. a squeezed card never clips its foot: Skip this step › / Show me / NEXT › stay whole (rules 14, 21)', () => {
   it('wired: the foot is its own group outside every scroll; when the room is under the fixed part, the words scroll above it', () => {
     const host = code('src/features/lab/walkthrough/WalkthroughHost.tsx');
-    assert.match(host, /const squeezed = !compact && maxHeight != null && fixedH > 0 && maxHeight < fixedH - 1;/);
+    // 2026-12-04: "tight" is the measure; "squeezed" holds it for the card (test/walkthroughAlwaysReadable_20261204).
+    assert.match(host, /const tight = !compact && maxHeight != null && fixedH > 0 && maxHeight < fixedH - 1;/);
+    assert.match(host, /const squeezed = tight \|\| sqHeld;/);
     assert.match(host, /<ScrollView ref=\{squeezeRef\} style=\{styles\.squeezeScroll\}[^>]*>\s*\{topEl\}\s*\{hasScroll && !whyFolded \? scrollInner : null\}\s*\{wordsEl\}\s*<\/ScrollView>/);
     assert.match(host, /\)\}\s*\{ctlEl\}\s*<\/View>\s*\);\s*\}/, 'the foot comes last, outside both layouts');
     const ctl = host.slice(host.indexOf('const ctlEl = ('), host.indexOf('return (', host.indexOf('const ctlEl = (')));
@@ -533,8 +535,11 @@ describe('R4. a squeezed card never clips its foot: Skip this step › / Show me
     assert.match(host, /group: \{ gap: 6, flexShrink: 0 \},/, 'the foot never shrinks');
     // The foot's height counts in the fixed part placement asks room for.
     assert.match(host, /\(ctlH > 0 \? ctlH \+ CARD_GAP_IN : 0\)/);
-    // READ MORE stays on a squeezed card (rule 32): opening it frees the display's room.
-    assert.match(host, /if \(squeezed && hasScroll\) setFolded\(true\);/);
+    // Until 2026-12-04 READ MORE stayed on a squeezed card (rule 32). The owner that day: "the full guided should
+    // always be available to read. make it scroll if necessary." Now every word of a squeezed card is in its one
+    // scroll, so the button has nothing more to show and is not drawn there.
+    assert.doesNotMatch(host, /if \(squeezed && hasScroll\) setFolded\(true\);/);
+    assert.match(host, /const moreBtn = hasScroll && onToggleMore != null && \(expanded \|\| \(\(overflows \|\| folded\) && !squeezed\)\);/);
   });
 });
 
@@ -896,7 +901,7 @@ describe('L1 + L6. a squeezed card keeps the next task (and the end card’s wor
   it('wired: two squeeze levels — words and foot fixed while the scroll keeps a usable window; all words scroll only below that', () => {
     const host = code('src/features/lab/walkthrough/WalkthroughHost.tsx');
     assert.match(host, /const keepWords = squeezed && maxHeight != null && maxHeight - \(CARD_PAD \+ CARD_BORDER \+ botH \+ \(ctlH > 0 \? ctlH \+ CARD_GAP_IN : 0\) \+ 2 \* CARD_GAP_IN\) >= SQUEEZE_WINDOW;/);
-    assert.match(host, /\{squeezed && keepWords \? \(\s*<>\s*<ScrollView ref=\{squeezeRef\}[^>]*>\s*\{topEl\}\s*\{hasScroll && !whyFolded \? scrollInner : null\}\s*<\/ScrollView>\s*\{wordsEl\}\s*<\/>/);
+    assert.match(host, /\{squeezed && keepWords \? \(\s*<>\s*<ScrollView ref=\{squeezeRef\}[^>]*>\s*\{topEl\}\s*\{hasScroll && !whyFolded \? scrollInner : null\}\s*<\/ScrollView>\s*\{moreCue\}\s*\{wordsEl\}\s*<\/>/);
     // The next task's DO and the end card's lines live in wordsEl, never in topEl.
     const words = host.slice(host.indexOf('const wordsEl = ('), host.indexOf('const ctlEl = ('));
     assert.match(words, /<Text style=\{styles\.doText\}>\{doNow\?\.text \?\? view\.step\.do\}<\/Text>/);

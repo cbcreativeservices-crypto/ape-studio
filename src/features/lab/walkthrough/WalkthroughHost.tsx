@@ -120,6 +120,9 @@ export const WALK_TEXT = {
    *  its full size, never a tiny scroll window; SHOW LESS puts it back. */
   more: '▾ READ MORE',
   less: '▴ SHOW LESS',
+  /** Under a card's scrolling words while there are more below (owner 2026-12-04: "the full guided should
+   *  always be available to read. make it scroll if necessary."). Words, not a button: the student scrolls. */
+  moreBelow: '▾ SCROLL FOR MORE',
 } as const;
 
 /** The step label: its number, never "N of total" (owner rule). `done`:
@@ -1534,7 +1537,20 @@ function WalkCard({
    * give way. The words above them (head, instruction, NOTICE, WHY) scroll
    * together instead, the scroll bar flashing so the student sees there is more.
    */
-  const squeezed = !compact && maxHeight != null && fixedH > 0 && maxHeight < fixedH - 1;
+  const tight = !compact && maxHeight != null && fixedH > 0 && maxHeight < fixedH - 1;
+  /**
+   * HELD for the card (2026-12-04): a squeezed card draws no READ MORE (every word is in its scroll), and
+   * without the button's room the card may fit again, which would bring the button back, and so on. Once a
+   * card was tight it keeps the one-scroll layout until the next card (or until READ MORE / SHOW LESS).
+   */
+  const [sqHeld, setSqHeld] = useState(false);
+  useEffect(() => {
+    setSqHeld(false);
+  }, [view.at, view.kind, expanded]);
+  useEffect(() => {
+    if (tight) setSqHeld(true);
+  }, [tight, view.at, view.kind, expanded]);
+  const squeezed = tight || sqHeld;
   /**
    * THE INSTRUCTION STAYS (rule 14; Limiter gap 1, Distortion, 2026-11-30: on
    * a hand-off card the NEXT TASK's DO scrolled out of sight; the end card's
@@ -1543,12 +1559,34 @@ function WalkCard({
    * the foot stay whole — as long as that leaves the scroll a usable window.
    * Only on a card too small even for that do the words scroll as well.
    */
-  const SQUEEZE_WINDOW = 44;
+  /** 150 since 2026-12-04 (owner: "the full guided should always be available to read. make it scroll if
+   *  necessary."): at 44 a short phone (375 x 667) showed one line of the NOTICE in a slit. Under 150 (the
+   *  MORE BELOW line plus about 120 pt to read in) every word scrolls together in the card's whole height. */
+  const SQUEEZE_WINDOW = 150;
   const keepWords = squeezed && maxHeight != null && maxHeight - (CARD_PAD + CARD_BORDER + botH + (ctlH > 0 ? ctlH + CARD_GAP_IN : 0) + 2 * CARD_GAP_IN) >= SQUEEZE_WINDOW;
   const squeezeRef = useRef<ScrollView>(null);
   useEffect(() => {
     if (squeezed) squeezeRef.current?.flashScrollIndicators?.();
   }, [squeezed, view.at, view.kind]);
+  /**
+   * THE WHOLE CARD CAN BE READ (owner 2026-12-04: "the full guided should always be available to read. make it
+   * scroll if necessary."): squeezed, no word is hidden behind a button. The WHY scrolls with the rest, and a
+   * ▾ SCROLL FOR MORE line under the scroll says there is more (phones hide the scroll bar). The host never
+   * scrolls for the student (rule: the walk never moves the student's view): a new card starts at its top
+   * because its scroll is a new one (sqKey).
+   */
+  const [sqViewH, setSqViewH] = useState(0);
+  const [sqContentH, setSqContentH] = useState(0);
+  const [sqY, setSqY] = useState(0);
+  const onSqLayout = (e: { nativeEvent: { layout: { height: number } } }) => setSqViewH(e.nativeEvent.layout.height);
+  const onSqSize = (_w: number, h: number) => setSqContentH(h);
+  const onSqScroll = (e: { nativeEvent: { contentOffset: { y: number } } }) => setSqY(e.nativeEvent.contentOffset.y);
+  useEffect(() => {
+    setSqY(0);
+  }, [view.at, view.kind]);
+  const sqKey = `sq:${view.kind}:${view.at}`;
+  const sqOverflows = squeezed && sqViewH > 0 && sqContentH > sqViewH + 2;
+  const sqMoreBelow = sqOverflows && sqContentH - (sqY + sqViewH) > 8;
   const natural = fixedH > 0 ? Math.round(fixedH + (hasScroll && !compact ? contentH : 0)) : 0;
   useEffect(() => {
     if (natural > 0) onHeight(natural, fixedH);
@@ -1576,14 +1614,13 @@ function WalkCard({
   useEffect(() => {
     if (overflows) setFolded(true);
   }, [overflows]);
-  // A squeezed card has words folded too: READ MORE stays (rule 32), so the
-  // student can open the card to its full size over the display.
-  useEffect(() => {
-    if (squeezed && hasScroll) setFolded(true);
-  }, [squeezed, hasScroll]);
-  const moreBtn = hasScroll && onToggleMore != null && (expanded || overflows || folded);
-  /** The WHY does not fit: hidden whole until READ MORE (never a cut line). The intro card's reading still scrolls. */
-  const whyFolded = hasWhy && view.kind !== 'intro' && folded && !expanded;
+  // A squeezed card draws no READ MORE (owner 2026-12-04: "the full guided should always be available to
+  // read. make it scroll if necessary."): every word, the WHY too, is already in its one scroll, so the
+  // button would have nothing more to show. ▴ SHOW LESS stays while the card is open.
+  const moreBtn = hasScroll && onToggleMore != null && (expanded || ((overflows || folded) && !squeezed));
+  /** The WHY does not fit: hidden whole until READ MORE (never a cut line). The intro card's reading still scrolls.
+   *  Not on a squeezed card (2026-12-04): there every word, the WHY too, is in the one scroll. */
+  const whyFolded = hasWhy && view.kind !== 'intro' && folded && !expanded && !squeezed;
   if (compact && view.kind === 'do') {
     return (
       <View
@@ -1797,6 +1834,19 @@ function WalkCard({
       ) : null}
       </View>
   );
+  // ▾ SCROLL FOR MORE: its own line under the scroll, never over a word. The line stays while the words
+  // overflow (only its text goes at the end), so reaching the end does not resize the scroll under the finger.
+  const moreCue = sqOverflows ? (
+    <View
+      style={styles.moreBelow}
+      accessibilityElementsHidden={!sqMoreBelow}
+      importantForAccessibility={sqMoreBelow ? 'auto' : 'no-hide-descendants'}
+    >
+      <Text style={styles.moreBelowText} accessibilityLabel="More below: scroll down to read it">
+        {sqMoreBelow ? WALK_TEXT.moreBelow : ' '}
+      </Text>
+    </View>
+  ) : null;
   return (
     <View
       ref={cardRef}
@@ -1807,18 +1857,22 @@ function WalkCard({
     >
       {squeezed && keepWords ? (
         <>
-          <ScrollView ref={squeezeRef} style={styles.squeezeScroll} contentContainerStyle={styles.squeezeBody} showsVerticalScrollIndicator>
+          <ScrollView ref={squeezeRef} style={styles.squeezeScroll} key={sqKey} contentContainerStyle={styles.squeezeBody} showsVerticalScrollIndicator onLayout={onSqLayout} onContentSizeChange={onSqSize} onScroll={onSqScroll} scrollEventThrottle={64}>
             {topEl}
             {hasScroll && !whyFolded ? scrollInner : null}
           </ScrollView>
+          {moreCue}
           {wordsEl}
         </>
       ) : squeezed ? (
-        <ScrollView ref={squeezeRef} style={styles.squeezeScroll} contentContainerStyle={styles.squeezeBody} showsVerticalScrollIndicator>
-          {topEl}
-          {hasScroll && !whyFolded ? scrollInner : null}
-          {wordsEl}
-        </ScrollView>
+        <>
+          <ScrollView ref={squeezeRef} style={styles.squeezeScroll} key={sqKey} contentContainerStyle={styles.squeezeBody} showsVerticalScrollIndicator onLayout={onSqLayout} onContentSizeChange={onSqSize} onScroll={onSqScroll} scrollEventThrottle={64}>
+            {topEl}
+            {hasScroll && !whyFolded ? scrollInner : null}
+            {wordsEl}
+          </ScrollView>
+          {moreCue}
+        </>
       ) : (
         <>
           {topEl}
@@ -1860,7 +1914,11 @@ const styles = StyleSheet.create({
   unplaced: { opacity: 0 },
   // SQUEEZED card: the words scroll together above the foot's controls.
   squeezeScroll: { flexShrink: 1, flexGrow: 0 },
-  squeezeBody: { gap: 6 },
+  // paddingRight: the words (and NEXT TASK ›) keep clear of the scroll bar.
+  squeezeBody: { gap: 6, paddingRight: 8 },
+  // ▾ SCROLL FOR MORE: a line of its own under the scroll (11.5 pt, 22 pt tall).
+  moreBelow: { alignSelf: 'center', minHeight: 22, justifyContent: 'center', paddingHorizontal: 14, flexShrink: 0 },
+  moreBelowText: { fontFamily: fonts.oswaldSemiBold, fontSize: 11.5, letterSpacing: 1, color: colors.amber },
   card: {
     width: '100%',
     maxWidth: 480,

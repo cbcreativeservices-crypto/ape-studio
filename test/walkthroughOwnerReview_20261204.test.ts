@@ -112,7 +112,10 @@ describe('4. a NOTICE is never cut off', () => {
     assert.match(scroll, /WALK_TEXT\.why/);
   });
   it('a folded WHY is hidden whole behind READ MORE, never shown as a line cut in half', () => {
-    assert.match(HOST, /const whyFolded = hasWhy && view\.kind !== 'intro' && folded && !expanded;/);
+    // "&& !squeezed" since the same evening (owner: "the full guided should always be available to read. make it
+    // scroll if necessary."): a card with too little room folds nothing, its WHY scrolls with the rest
+    // (test/walkthroughAlwaysReadable_20261204).
+    assert.match(HOST, /const whyFolded = hasWhy && view\.kind !== 'intro' && folded && !expanded && !squeezed;/);
     assert.match(HOST, /style=\{\[styles\.bodyScroll, whyFolded \? styles\.bodyFolded : null\]\}/);
     assert.match(HOST, /bodyFolded: \{ height: 0, flexGrow: 0, flexShrink: 0 \},/);
   });

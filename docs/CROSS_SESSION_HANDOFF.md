@@ -728,6 +728,18 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-12-04 15:33 · ccode · 87b4bf1c
+changed: Gate "explain this screen" page: the quiet part "is quieter, shown smaller" (rulebook 54: the sound and the picture), inside the 410-character block
+affects other side: nothing (one learner line; no server, no native code). Nothing is published. Not heard on a phone.
+needs: nothing.
+
+
+### 2026-12-04 15:20 · ccode · 1a84df63
+changed: Gate guide, round 2 of the two independent readers and rulebook 54: chatter is described as the gate flickering, with HOLD named as its fix (CHECK explanation, CHECK YOURSELF reveal and hint); the step cards say "lower in volume, shown smaller"; the chatter step says "Watch the GR graph"; plain words for floor, leakage and signal
+affects other side: nothing (learner text and tests; no server, no native code). Nothing is published. Not heard on a phone.
+needs: nothing.
+
+
 ### 2026-12-04 15:04 · ccode · de1faf1d
 changed: Gate guide after the owner's four checks: step 6 (chatter) reordered so every action shows a change (PINK NOISE, THRESH −21 dB, RLS 20 ms FAST, then HOLD 300 ms); the RLS key reads "20 ms FAST" (was "20 ms CHATTER", owner's pick); on CLICK the GR PEAK readout shows how much quieter the click comes out, so it follows THRESH and tempo; a clarity reread of every learner line
 affects other side: nothing (JS, learner text and tests; no server, no native code). Nothing is published. Not heard on a phone.

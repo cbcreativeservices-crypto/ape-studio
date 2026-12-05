@@ -159,7 +159,7 @@ export const GATE_WALK: Walk | undefined = {
       anchor: 'gate.in',
       hide: ['gate.gr'],
       title: 'THE SOUND EVENT',
-      line: 'Each sound event has two parts. First comes a note, loud and shown tall; its short start is even louder. Then comes a quiet part, shown smaller. It stands for the hum or room noise left after a note.',
+      line: 'Each sound event has two parts. First comes a note, loud and shown tall. Its short start is loudest. Then comes a quiet part, shown smaller. It stands for the hum or room noise left after a note.',
       requires: [EVENT_ON_GLASS],
     },
     // OPEN and CLOSED, the two words the GR graph (next card) needs (rule 55:
@@ -197,7 +197,7 @@ export const GATE_WALK: Walk | undefined = {
     },
     ...tourWith({
       readouts: {
-        line: 'The readouts show THRESH, RANGE and GR: the level that opens the gate, how far the gate turns the sound down when closed, and how much it is turned down right now. Long-press one for its lesson.',
+        line: 'The readouts show THRESH, RANGE and GR: the level that opens the gate, how far the closed gate turns the sound down, and how much the sound is turned down right now. Long-press one for its lesson.',
         introduces: ['bezel:thresh', 'bezel:range', 'bezel:gr'],
         // About the readouts, true whatever the settings: assumes nothing.
         requires: [],
@@ -209,7 +209,7 @@ export const GATE_WALK: Walk | undefined = {
       id: 'thresh',
       anchor: ['lane:thresh', 'key:thresh', 'bezel:thresh', 'gate.wave', 'gate.gr'],
       title: 'THRESH',
-      line: 'THRESH is the level a sound must go over to open the gate. Drag the slider: it goes from −50 to −20 dB. Set too low, the quiet part gets through too. Set too high, the note is cut off.',
+      line: 'THRESH is the level a sound must go over to open the gate. Drag the slider: it goes from −50 to −20 dB. If THRESH is too low, the quiet part also gets through. If it is too high, the note is cut off.',
       introduces: ['lane:thresh', 'key:thresh'],
       tapTargets: ['lane:thresh'],
       requires: [EVENT_ON_GLASS],
@@ -248,7 +248,7 @@ export const GATE_WALK: Walk | undefined = {
       'src',
       'key:src',
       'SOURCE',
-      'SOURCE picks the sound sent IN. Tap SOURCE. A row of settings opens. Pick SOUND EVENT 1 kHz (kilohertz), CLICK 90 or PINK NOISE. At IN, each is loudest near −20 dBFS (decibels relative to full scale).',
+      'SOURCE sets the sound sent IN. Tap SOURCE. A row of settings opens. Pick SOUND EVENT 1 kHz (kilohertz), CLICK 90 or PINK NOISE. At IN, each peaks near −20 dBFS (decibels relative to full scale).',
       ['gate.in', 'gate.gr'],
       ['key:src'],
       [],
@@ -257,7 +257,7 @@ export const GATE_WALK: Walk | undefined = {
       'play',
       'play',
       'PLAY',
-      'Tap the play button at the top to hear the gate; tap it again to stop. While it plays, the GR readout and GR meter measure the real sound. When stopped, they show MODEL: worked out from the settings.',
+      'Tap the play button at the top to hear the gate; tap it again to stop. While the sound plays, the GR readout and GR meter measure it. When it stops, they show MODEL: worked out from the settings.',
       ['bezel:gr', 'gate.ladder', 'gate.in', 'gate.out'],
       ['play'],
       [],
@@ -290,7 +290,7 @@ export const GATE_WALK: Walk | undefined = {
       noticeAnchor: ['gate.wave', 'gate.gr'],
     },
     // 2 · "Drag the THRESH slider up to −25 dB. Watch one sound event. Then
-    // drag it down to −50 dB." (Two lines on the hand-off card.) TOO HIGH is any of
+    // drag the slider down to −50 dB." (Two lines on the hand-off card.) TOO HIGH is any of
     // −28 … −22 dB (only the loud start is over THRESH; Show me sets −25),
     // TOO LOW is −50 dB (GR PEAK 0.0 holds from −50 to −46; the DO names the
     // slider's end). HOLD 0 and RLS 100 are keeps: with HOLD 300 the held part
@@ -334,7 +334,8 @@ export const GATE_WALK: Walk | undefined = {
       requires: [NEEDS.event],
       tapTargets: ['key:hold', 'chip:hold', 'key:rls', 'chip:rls', 'lane:thresh', 'key:range', 'chip:range'],
       anchor: ['lane:thresh', 'key:range', 'bezel:range', 'gate.out', 'gate.gr'],
-      noticeAnchor: ['gate.out', 'gate.gr'],
+      // Its NOTICE says 'smaller than on IN': IN and OUT are both lit (rule 65).
+      noticeAnchor: ['gate.wave', 'gate.gr'],
     },
     // 4 · "Tap HOLD and pick 300 ms. Watch one sound event go through. Then
     // pick 0 ms." At 300 ms the gate starts to close 762 ms after the event

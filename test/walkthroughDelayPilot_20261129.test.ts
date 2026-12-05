@@ -1475,7 +1475,9 @@ describe('READ MORE opens the card to its full size (rule 32)', () => {
     assert.match(host, /moreBtn: \{[^}]*minHeight: 32/);
     // Latched per card: the button's own room changes the fit, so it would blink.
     assert.match(host, /if \(overflows\) setFolded\(true\);/);
-    assert.match(host, /const moreBtn = hasScroll && onToggleMore != null && \(expanded \|\| overflows \|\| folded\);/);
+    // "&& !squeezed" since 2026-12-04: a card with too little room scrolls every word instead
+    // (owner: "the full guided should always be available to read. make it scroll if necessary.").
+    assert.match(host, /const moreBtn = hasScroll && onToggleMore != null && \(expanded \|\| \(\(overflows \|\| folded\) && !squeezed\)\);/);
   });
   it('open, the card keeps clear of the controls only, and closes on every new card', () => {
     assert.match(host, /soft: expanded \? \[\] : keepOut\.soft,/);

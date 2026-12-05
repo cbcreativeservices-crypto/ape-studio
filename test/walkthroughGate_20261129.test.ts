@@ -725,7 +725,7 @@ describe('7. words: every instruction names what to tap, what opens, what to pic
     for (const c of walk.tour.filter((x) => ['thresh', 'range', 'hold', 'rls', 'src'].includes(x.id))) {
       assert.ok(c.line.split(/(?<=\.)\s+/).length >= 2, `${c.id}: the result is its own sentence`);
     }
-    assert.match(tour('thresh').line, /Drag the slider: it goes from −50 to −20 dB\. Set too low, the quiet part gets through too\. Set too high, the note is cut off\./);
+    assert.match(tour('thresh').line, /Drag the slider: it goes from −50 to −20 dB\. If THRESH is too low, the quiet part also gets through\. If it is too high, the note is cut off\./);
     assert.match(tour('range').line, /Watch the quiet part on OUT and how deep the GR graph goes\./);
     assert.match(tour('hold').line, /A longer HOLD keeps the GR graph at 0 dB for longer\./);
     assert.match(tour('rls').line, /At 20 ms the GR graph drops fast\./);
@@ -745,7 +745,7 @@ describe('7. words: every instruction names what to tap, what opens, what to pic
     assert.match(step('gate.chatter').notice, /This is called chatter\./);
   });
   it('the PLAY card says what is measured and what is the MODEL', () => {
-    assert.equal(tour('play').line, 'Tap the play button at the top to hear the gate; tap it again to stop. While it plays, the GR readout and GR meter measure the real sound. When stopped, they show MODEL: worked out from the settings.');
+    assert.equal(tour('play').line, 'Tap the play button at the top to hear the gate; tap it again to stop. While the sound plays, the GR readout and GR meter measure it. When it stops, they show MODEL: worked out from the settings.');
     assert.match(FLOW, />MODEL, NOT MEASURED</);
   });
 });
@@ -817,7 +817,7 @@ describe('9. the lab’s CURRENT words, pinned: a content.ts change re-checks th
   it('the six DOs as content.ts has them', () => {
     assert.deepEqual(src.map((s: { do: string }) => s.do), [
       'Tap SOURCE and pick SOUND EVENT 1 kHz from its row of settings. Then tap the play button at the top to play it.',
-      'Drag the THRESH slider up to −25 dB. Watch one sound event. Then drag it down to −50 dB.',
+      'Drag the THRESH slider up to −25 dB. Watch one sound event. Then drag the slider down to −50 dB.',
       'Drag THRESH back to −35 dB. Tap RANGE and pick −20 dB GENTLE, −70 dB SILENCE, then −40 dB.',
       'Tap HOLD and pick 300 ms. Watch one sound event go through. Then pick 0 ms.',
       'Tap RLS and pick 20 ms FAST. Watch one sound event go through. Then pick 500 ms.',
@@ -828,10 +828,10 @@ describe('9. the lab’s CURRENT words, pinned: a content.ts change re-checks th
     assert.deepEqual(src.map((s: { notice: string }) => s.notice), [
       'On OUT, the note comes out as tall as on IN, and the quiet part after it comes out lower in volume, shown much smaller. GR PEAK reads 40.0 dB: after the note, the GR graph goes down to −40 dB.',
       'At −25 dB, only the loud start gets through: the rest of the note comes out lower in volume, shown smaller. At −50 dB, the whole sound event gets through, the quiet part too, and GR PEAK reads 0.0 dB.',
-      'At −20 dB GENTLE, the quiet part comes out lower in volume, shown smaller: GR PEAK reads 20.0 dB. At −70 dB SILENCE, it is gone from OUT: GR PEAK reads 70.0 dB. The note comes out the same every time.',
+      'At −20 dB GENTLE, the quiet part is turned down by 20 dB, shown smaller than on IN: GR PEAK reads 20.0 dB. At −70 dB SILENCE, it is gone from OUT: GR PEAK reads 70.0 dB. The note stays the same.',
       'At 300 ms, the GR graph stays at 0 dB for longer after the note: the start of the quiet part gets through, as tall as on IN, before the gate closes. At 0 ms, the GR graph goes down sooner.',
       'At 20 ms, the GR graph drops fast. At 500 ms, it goes down slowly: the quiet part fades away on OUT, and GR PEAK reads 32.5 dB.',
-      'At RLS 20 ms, the GR graph jumps up and down. This is called chatter. HOLD 300 ms keeps it at 0 dB.',
+      'At RLS 20 ms, the GR graph jumps up and down. This is called chatter. HOLD 300 ms keeps the graph at 0 dB.',
     ]);
   });
   it('the WHYs as content.ts has them', () => {
@@ -839,17 +839,17 @@ describe('9. the lab’s CURRENT words, pinned: a content.ts change re-checks th
       'The note is over THRESH, so it opens the gate and gets through untouched. The quiet part is under THRESH, so the gate closes and turns it down by the RANGE amount, 40 dB.',
       'At −25 dB, only the loud start is over THRESH, so the gate closes on the rest of the note. At −50 dB, the quiet part is over THRESH too, so the gate stays open. A good THRESH is under the note and over the quiet part.',
       'RANGE sets how far the closed gate turns the sound down. It changes only what is under THRESH. The note is over THRESH, so the open gate lets it through the same at every RANGE.',
-      'HOLD keeps the gate open for a set time after the sound falls under THRESH. It keeps a gate from closing in the middle of a sound that gets quieter for a moment.',
+      'HOLD keeps the gate open for a set time after the sound falls under THRESH. This stops the gate from closing in the middle of a sound that gets quieter for a moment.',
       'RLS sets how fast the gate closes. A fast RLS cuts the sound off sharply. A slow RLS lets it fade: at 500 ms the gate is not fully closed when the sound event ends, so GR PEAK reads less than 40 dB.',
-      'The level of the noise keeps moving just over and just under THRESH. A fast RLS with no HOLD lets the gate close on every small dip, which leaves gaps on OUT. A HOLD longer than the dips keeps it open through them.',
+      'The level of the noise keeps moving just over and just under THRESH. A fast RLS with no HOLD lets the gate close on every small dip, which leaves gaps on OUT. A HOLD longer than the dips keeps the gate open through them.',
     ]);
   });
   it('the lesson rows that changed with the display: HOLD’s values, the fixed attack, GR as MODEL when stopped', () => {
     const rows = Object.fromEntries((LAB_LESSONS.gate.controls ?? []).map((c: { key: string }) => [c.key, c])) as Record<string, { range?: string; definition: string; practical?: string }>;
     assert.equal(rows.hold.range, '0, 100, 300 ms · starts at 0 · many gates 0–500 ms');
-    assert.match(rows.attack.definition, /this gate is open within about 4 ms/);
-    assert.match(rows.gain_reduction.definition, /Stopped, the GR readout and the GR meter show MODEL/);
-    assert.match(rows.gain_reduction.practical!, /are measured from the sound, and can read differently from the graph\. The difference is biggest at RLS 500 ms\./);
+    assert.match(rows.attack.definition, /this gate opens within about 4 ms/);
+    assert.match(rows.gain_reduction.definition, /While the sound is stopped, the GR readout and the GR meter show MODEL/);
+    assert.match(rows.gain_reduction.practical!, /measure the real sound, and can read differently from the graph\. The difference is biggest at RLS 500 ms\./);
     assert.match(rows.release.definition, /about two thirds of the way closed after one RLS time/);
     assert.match(rows.display.definition, /a note with a short loud start, then a quiet part that stands for the hum or room noise left after a note/);
     const all = JSON.stringify(LAB_LESSONS.gate);

@@ -95,12 +95,12 @@ const GATE: readonly Q[] = [
     id: 'which-side',
     prompt: 'What does a gate do to sound that falls BELOW its threshold?',
     options: [
-      'Turns it down toward the RANGE (floor) setting',
+      'Turns it down by up to the RANGE (floor) amount',
       'Lets it through unchanged, exactly as it came in',
       'Turns it up so the quiet parts are easier to hear',
       'Compresses it by a set ratio, such as 4:1',
     ],
-    correct: 'Turns it down toward the RANGE (floor) setting',
+    correct: 'Turns it down by up to the RANGE (floor) amount',
     explanation: 'A gate works on the other side of the threshold from a compressor: loud sound above the threshold passes untouched, and quiet sound below it (bleed, hum, room noise) is turned down by up to the RANGE amount.',
     // Lab fix round 2026-11-14, phase 2 (S2): why each wrong option is not right — never the answer.
     why: {
@@ -113,23 +113,23 @@ const GATE: readonly Q[] = [
     id: 'range-partial',
     prompt: 'The gate’s RANGE is set to −20 dB instead of full silence. What happens when the gate closes?',
     options: [
-      'The signal drops by 20 dB but stays faintly audible',
-      'The signal is cut to complete silence until the next hit',
-      'The signal gets 20 dB louder while the gate is closed',
+      'The sound drops by 20 dB but stays faintly audible',
+      'The sound is cut to complete silence until the next hit',
+      'The sound gets 20 dB louder while the gate is closed',
       'The gate stops opening at all, even on the loud hits',
     ],
-    correct: 'The signal drops by 20 dB but stays faintly audible',
+    correct: 'The sound drops by 20 dB but stays faintly audible',
     explanation: 'RANGE sets how far the closed gate turns the sound down. A partial RANGE turns bleed down instead of removing it, which often sounds more natural than full silence.',
     // Lab fix round 2026-11-14, phase 2 (S2): why each wrong option is not right — never the answer.
     why: {
-      'The signal is cut to complete silence until the next hit': 'That is RANGE at −70 dB SILENCE. Read the line under −20 dB GENTLE in the RANGE key.',
-      'The signal gets 20 dB louder while the gate is closed': 'Mind the minus sign: −20 dB is a cut. A closed gate turns sound down, never up.',
+      'The sound is cut to complete silence until the next hit': 'That is RANGE at −70 dB SILENCE. Read the line under −20 dB GENTLE in the RANGE key.',
+      'The sound gets 20 dB louder while the gate is closed': 'Mind the minus sign: −20 dB is a cut. A closed gate turns sound down, never up.',
       'The gate stops opening at all, even on the loud hits': 'RANGE does not decide WHEN the gate opens; THRESH does. RANGE only sets how deep the cut goes.',
     },
   },
   {
     id: 'chatter',
-    prompt: 'A fading note hovers right at the threshold and the gate flickers open and shut (chatter). What is a sensible first fix?',
+    prompt: 'A fading note hovers right at the threshold and the gate flickers open and shut (chatter). What calms it?',
     options: [
       'Add some HOLD or lengthen the RELEASE',
       'Shorten the RELEASE as far as it goes',
@@ -139,30 +139,30 @@ const GATE: readonly Q[] = [
     correct: 'Add some HOLD or lengthen the RELEASE',
     // Lab fix round 2026-11-14 (F7 via the coordinator): the old text stated Q4's answer word for word
     // ("HOLD keeps the gate open for a minimum time"); this keeps the idea without naming it.
-    explanation: 'Chatter is the gate flickering open and shut while the level wobbles around the threshold. A HOLD longer than the wobbles keeps the gate open through them. A slower release does not stop the flicker, but makes each close shallower.',
+    explanation: 'Chatter is the gate flickering open and shut while the level wobbles around the threshold. A HOLD longer than the wobbles keeps the gate open through them. A longer release does not stop the flicker, but makes each close shallower.',
     // Lab fix round 2026-11-14 (S2): why each wrong option is not right — never the answer.
     why: {
       'Shorten the RELEASE as far as it goes': 'A faster release closes the gate deeper on every wobble, so the flicker gets worse. Try PINK NOISE, THRESH −21 dB, HOLD 0 ms and RLS 20 ms FAST.',
       'Set the RANGE to full silence': 'A deeper floor makes each flicker MORE obvious. Read the line under −70 dB SILENCE in the RANGE key.',
-      'Remove the HOLD entirely': 'Taking HOLD away removes a control that steadies the gate, so the flicker gets worse, not better.',
+      'Remove the HOLD entirely': 'HOLD is what steadies the gate, so without it the flicker gets worse, not better.',
     },
   },
   {
     id: 'hold-meaning',
     prompt: 'What does the HOLD control do?',
     options: [
-      'Keeps the gate open a minimum time after the signal falls below the threshold',
-      'Sets how far the gate turns the signal down once it has closed',
-      'Sets the level the signal must reach before the gate will open',
-      'Sets how loud the signal is once the gate has opened again',
+      'Keeps the gate open for a set time after the sound falls below the threshold',
+      'Sets how far the gate turns the sound down once it has closed',
+      'Sets the level the sound must reach before the gate will open',
+      'Sets how loud the sound is once the gate is open',
     ],
-    correct: 'Keeps the gate open a minimum time after the signal falls below the threshold',
+    correct: 'Keeps the gate open for a set time after the sound falls below the threshold',
     explanation: 'HOLD keeps the gate open for a set time before the release begins. It is the main fix for chatter. RANGE is how far the gate turns the sound down, and THRESH is the level that opens it.',
     // Lab fix round 2026-11-14, phase 2 (S2): why each wrong option is not right — never the answer.
     why: {
-      'Sets how far the gate turns the signal down once it has closed': 'That is RANGE (FLOOR): the depth of the cut when the gate is closed.',
-      'Sets the level the signal must reach before the gate will open': 'That is THRESHOLD (THRESH): the level that opens the gate.',
-      'Sets how loud the signal is once the gate has opened again': 'An open gate passes sound unchanged, so no gate control sets that level. HOLD is about time, not level.',
+      'Sets how far the gate turns the sound down once it has closed': 'That is RANGE (FLOOR): the depth of the cut when the gate is closed.',
+      'Sets the level the sound must reach before the gate will open': 'That is THRESHOLD (THRESH): the level that opens the gate.',
+      'Sets how loud the sound is once the gate is open': 'An open gate passes sound unchanged, so no gate control sets that level. HOLD is about time, not level.',
     },
   },
 ];

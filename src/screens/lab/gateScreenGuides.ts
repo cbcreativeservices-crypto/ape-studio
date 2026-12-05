@@ -52,11 +52,11 @@ export const GATE_SCREEN_GUIDES: Record<GateScreenId, ScreenGuide> = {
   // ── EXPLORE — the rack ────────────────────────────────────────────────────
   explore: {
     intro: {
-      learning: 'How a gate lets sound over the threshold through and turns down what is under it, and how RANGE, HOLD and release set how far and how fast it closes.',
-      start: 'Drag THRESH up to −20 dB and back down to −50 dB, and watch how much of each sound event gets through on OUT. Then tap ▶ to hear SOUND EVENT 1 kHz go through the gate.',
+      learning: 'How a gate lets through sound over the threshold and turns down sound under it, and how RANGE, HOLD and RLS set how far, when and how fast it closes.',
+      start: 'Drag THRESH up to −20 dB, then down to −50 dB, and watch how much of each sound event gets through on OUT. Then tap ▶ to hear SOUND EVENT 1 kHz go through the gate.',
     },
     seeing: [
-      'Sound goes IN, through GATE, and OUT. A note opens the gate and gets through; the quiet part after it is quieter, shown smaller. The dashed line is THRESH.',
+      'Sound goes IN, through GATE, and OUT. A note opens the gate and gets through; the quiet part after it is turned down, shown smaller. The dashed line is THRESH.',
       'The GR graph (0 to −70 dB) shows how much the gate turns the sound down: 0 dB is open. Between sound events it rests at the RANGE amount: closed.',
       'GR is gain reduction (MODEL if stopped). The SOUND EVENT is a model: a note, then a quiet part like hum.',
     ],
@@ -67,17 +67,17 @@ export const GATE_SCREEN_GUIDES: Record<GateScreenId, ScreenGuide> = {
       'Long-press any key or readout for its lesson entry. Below, LAB NOTES holds the GATE ATTENUATION meter, the DESIGNED RESPONSE curve, THE AUDIO PATH, two CHECK YOURSELF questions and the GUIDED LESSON.',
     ],
     changes: [
-      'Over the threshold the gate is open (GR 0 dB); under it, the gate turns the sound down by the RANGE amount (−40 dB = 40 dB quieter).',
+      'Sound over the threshold opens the gate (GR 0 dB); sound under it is turned down by the RANGE amount (−40 dB = 40 dB quieter).',
       'HOLD keeps the gate open for a set time after the sound falls under THRESH; RLS sets how fast it then closes.',
-      'At the starting THRESH −35 dB the note opens the gate and the quiet part does not. At −50 dB both do; at −20 dB nothing does.',
+      'At THRESH −35 dB, where it starts, the note opens the gate and the quiet part does not. At −50 dB both do; at −20 dB nothing does.',
     ],
     teaches: [
       'A gate works on the other side of the threshold from a compressor: quiet sound is turned down; loud sound is let through.',
-      'Range sets how far the gate closes; hold and release set when and how fast. A fast release with no hold, on a level that moves around the threshold, causes chatter.',
+      'Range sets how far the gate closes; hold and release set when and how fast. A fast release with no hold, on a level that moves around the threshold, makes the gate flicker: chatter.',
       'In real work, a gate turns down what lies between the notes or hits: bleed, hum or room noise.',
     ],
     tryThis: [
-      'On SOUND EVENT 1 kHz with THRESH −35 dB, HOLD 0 ms and RLS 100 ms, try RANGE at −20, −40 and −70 dB: GR PEAK reads 20.0, 40.0, then 70.0 dB. The quiet part on OUT is quieter, shown smaller, each time.',
+      'On SOUND EVENT 1 kHz with THRESH −35 dB, HOLD 0 ms and RLS 100 ms, try RANGE at −20, −40 and −70 dB: GR PEAK reads 20.0, 40.0, then 70.0 dB, and the quiet part on OUT gets quieter, shown smaller.',
       'With RANGE at −40 dB, drag THRESH down to −50 dB: GR PEAK falls to 0.0, because the quiet part is now over the threshold too. Drag it up to −20 dB: nothing opens the gate, and GR PEAK reads 40.0.',
       'With THRESH −35 dB, RANGE −40 dB and HOLD 0 ms, set RLS to 500 ms: GR PEAK reads 32.5 dB, because the gate is not fully closed when the sound event ends.',
     ],
@@ -105,8 +105,8 @@ export const GATE_SCREEN_GUIDES: Record<GateScreenId, ScreenGuide> = {
     ],
     teaches: [
       'The words of gating: threshold, range (floor), hold, release, hysteresis (separate open and close levels), key filter (a filter on what the gate listens to), chatter.',
-      'Why a partial range often sounds more natural than full silence: leakage is turned down instead of vanishing.',
-      'How hold stops chatter when the level moves around the threshold, and how a slower release softens the chatter that is left.',
+      'Why a partial range often sounds more natural than full silence: bleed is turned down instead of vanishing.',
+      'How hold stops chatter when the level moves around the threshold, and why a slower release only makes it shallower.',
     ],
     tryThis: [
       'Read the COMMON MISTAKES line about a fast RLS. Then on EXPLORE set PINK NOISE, THRESH −21 dB and RLS 20 ms FAST: the GR graph jumps up and down at HOLD 0 ms and stays at 0 dB at HOLD 300 ms.',
@@ -134,11 +134,11 @@ export const GATE_SCREEN_GUIDES: Record<GateScreenId, ScreenGuide> = {
       'Get all four right and the check is passed. A pass is kept: you never need to take the check twice.',
     ],
     teaches: [
-      'What a gate does to sound on each side of the threshold, and how RANGE changes what you hear when it closes.',
+      'What a gate does to sound on each side of the threshold, and how RANGE changes what you hear when the gate closes.',
       'Where chatter comes from, and which settings calm a gate on a note that fades across the threshold.',
     ],
     tryThis: [
-      'Unsure about RANGE? On EXPLORE, pick SOUND EVENT 1 kHz, THRESH −35 dB, RANGE −40 dB, HOLD 0 ms, RLS 100 ms: GR PEAK reads 40.0 dB. What does that mean for the quiet part on OUT?',
+      'Unsure about RANGE? On EXPLORE, set SOUND EVENT 1 kHz, THRESH −35 dB, RANGE −40 dB, HOLD 0 ms, RLS 100 ms: GR PEAK reads 40.0 dB. What does that mean for the quiet part on OUT?',
       'Unsure about HOLD? Open CONTROLS on LEARN and read the HOLD entry, or long-press the HOLD key on EXPLORE to open its lesson entry.',
     ],
   },

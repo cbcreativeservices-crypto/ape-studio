@@ -1516,19 +1516,19 @@ const gateConfig: FxLabConfig = {
   title: 'GATE LAB',
   subtitle: 'Threshold · Range · Hold · Release',
   intro:
-    'A gate turns down the sound that is UNDER the threshold and lets the sound that is over it through. ' +
+    'A gate turns down the sound that is UNDER the threshold and lets through the sound that is over it. ' +
     'The SOUND EVENT is a note followed by a quiet part: a well-set gate lets the note through and turns the quiet part down.',
   // 2026-12-04: one caption true on every source, then a line for the source chosen.
   exploreCaption:
     'The sound travels left to right: in at IN, through GATE, out at OUT. THRESH is the dashed line: the gate opens when the sound goes over it. ' +
-    'Under OUT, the GR graph shows how far the gate turns the sound down: at 0 dB the gate is open, and RANGE sets how far down it goes when closed. ' +
-    'HOLD and RLS (RELEASE) set when and how fast it closes.',
+    'Under OUT, the GR graph shows how far the gate turns the sound down: at 0 dB the gate is open, and RANGE sets how far down the graph goes when the gate is closed. ' +
+    'HOLD and RLS (RELEASE) set when and how fast the gate closes.',
   captionExtra: (_v, src) =>
     src.walkKey === 'burst'
       ? 'SOUND EVENT 1 kHz: a note followed by a quiet part, once every 3 seconds.'
       : src.gen.mode === GEN_MODES.click
         ? 'CLICK: 5 ms long with silence after it, so there is nothing quiet to turn down. This gate takes a moment to open, and the click is over before it is fully open, so the click comes out quieter. GR PEAK shows how much quieter. Choose SOUND EVENT 1 kHz to see RANGE, HOLD and RLS work.'
-        : 'PINK NOISE: a steady hiss whose level moves a little. With THRESH at −21 dB, RLS at 20 ms and HOLD at 0 ms the gate opens and closes over and over (chatter); HOLD 300 ms stops it.',
+        : 'PINK NOISE: a hiss whose level keeps moving a little. With THRESH at −21 dB, RLS at 20 ms and HOLD at 0 ms the gate opens and closes over and over (chatter); HOLD 300 ms stops it.',
   // THE SOUND EVENT FIRST (2026-12-04): the source that shows every control.
   sources: [SRC_GATE_EVENT, { ...srcClick(90), blurb: GATE_CLICK_BLURB }, { ...SRC_PINK, blurb: GATE_PINK_BLURB }],
   // The gate's ATTACK is written, not inherited (D41 fix 2026-11-01). The
@@ -1625,13 +1625,13 @@ const gateConfig: FxLabConfig = {
     {
       question: 'A gate and a compressor both use a threshold. What\u2019s the difference?',
       options: [
-        'A gate works BELOW the threshold, a compressor ABOVE',
+        'A gate works BELOW the threshold; a compressor works ABOVE it',
         'A gate is just a faster kind of compressor',
         'A compressor mutes sound; a gate squashes it',
       ],
       correctIdx: 0,
       reveal:
-        'Opposite sides of the line: the compressor turns loud sound down; the gate turns quiet sound down (bleed, hum, room noise) and lets loud sound through untouched.',
+        'Opposite sides of the threshold: the compressor turns loud sound down; the gate turns quiet sound down (bleed, hum, room noise) and lets loud sound through untouched.',
       // A reason per wrong option (phase 2, F5's `why`): names the mix-up, never the answer.
       why: {
         1: 'Speed is not the difference: both have attack and release. Look at which side of the threshold each one works on.',
@@ -1640,7 +1640,7 @@ const gateConfig: FxLabConfig = {
       wrongHint: 'Open DESIGNED RESPONSE in LAB NOTES. On which side of the threshold does the gate change the sound?',
     },
     {
-      question: 'The gate opens and closes rapidly on a fading note: chatter. What fixes it?',
+      question: 'The gate opens and closes rapidly on a fading note: chatter. What calms it?',
       options: [
         'A longer RELEASE, or some HOLD',
         'More RANGE, so it closes deeper',
@@ -1651,7 +1651,7 @@ const gateConfig: FxLabConfig = {
         'Chatter is the gate flickering open and shut while the sound hovers at the threshold. HOLD keeps the gate open for a set time; a longer release makes each close gentler.',
       // A reason per wrong option (phase 2, F5's `why`): names the mix-up, never the answer.
       why: {
-        1: 'More RANGE only makes each close deeper, so the flicker gets louder, not calmer.',
+        1: 'More RANGE only makes each close deeper, so the flicker gets worse, not better.',
         2: 'A higher threshold closes the gate sooner on the fading end of the note: the note is cut short and the flicker stays.',
       },
       wrongHint: 'Chatter is the gate flickering while the level hovers at the threshold. Choose PINK NOISE, set THRESH to −21 dB and RLS to 20 ms FAST, then compare HOLD 0 ms with HOLD 300 ms on the GR graph.',

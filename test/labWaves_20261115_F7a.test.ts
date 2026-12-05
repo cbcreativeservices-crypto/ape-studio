@@ -308,7 +308,7 @@ describe('GATE-02 · the Gate display shows what RANGE, HOLD and RELEASE do, on 
   const CFG = code('src/screens/lab/fxLabConfigs.tsx');
   const GATE = CFG.slice(CFG.indexOf('const gateConfig'), CFG.indexOf('export const GateLabScreen'));
   it('the caption says where: the GR graph under OUT; and the CLICK line names the source that shows all three', () => {
-    assert.match(GATE, /Under OUT, the GR graph shows how far the gate turns the sound down: at 0 dB the gate is open, and RANGE sets how far down it goes when closed\. ' \+\s*'HOLD and RLS \(RELEASE\) set when and how fast it closes\.'/);
+    assert.match(GATE, /Under OUT, the GR graph shows how far the gate turns the sound down: at 0 dB the gate is open, and RANGE sets how far down the graph goes when the gate is closed\. ' \+\s*'HOLD and RLS \(RELEASE\) set when and how fast the gate closes\.'/);
     assert.match(GATE, /Choose SOUND EVENT 1 kHz to see RANGE, HOLD and RLS work\./);
     assert.doesNotMatch(GATE, /barely change/);
   });

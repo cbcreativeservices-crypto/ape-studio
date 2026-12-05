@@ -291,11 +291,11 @@ describe('4. the TRY THIS numbers follow from the lab and its model', () => {
   }
   it('the guide states exactly those readings', () => {
     const t = GUIDES.explore.tryThis;
-    assert.equal(t[0], 'On SOUND EVENT 1 kHz with THRESH −35 dB, HOLD 0 ms and RLS 100 ms, try RANGE at −20, −40 and −70 dB: GR PEAK reads 20.0, 40.0, then 70.0 dB. The quiet part on OUT is quieter, shown smaller, each time.');
+    assert.equal(t[0], 'On SOUND EVENT 1 kHz with THRESH −35 dB, HOLD 0 ms and RLS 100 ms, try RANGE at −20, −40 and −70 dB: GR PEAK reads 20.0, 40.0, then 70.0 dB, and the quiet part on OUT gets quieter, shown smaller.');
     assert.equal(t[1], 'With RANGE at −40 dB, drag THRESH down to −50 dB: GR PEAK falls to 0.0, because the quiet part is now over the threshold too. Drag it up to −20 dB: nothing opens the gate, and GR PEAK reads 40.0.');
     assert.equal(t[2], 'With THRESH −35 dB, RANGE −40 dB and HOLD 0 ms, set RLS to 500 ms: GR PEAK reads 32.5 dB, because the gate is not fully closed when the sound event ends.');
     // the opening state
-    assert.match(GUIDES.explore.changes.join(' '), /At the starting THRESH −35 dB the note opens the gate and the quiet part does not\. At −50 dB both do; at −20 dB nothing does\./);
+    assert.match(GUIDES.explore.changes.join(' '), /At THRESH −35 dB, where it starts, the note opens the gate and the quiet part does not\. At −50 dB both do; at −20 dB nothing does\./);
     for (const gd of allGuides.map(([, g]) => g)) for (const k of SECTION_KEYS) assert.doesNotMatch(gd[k].join(' '), /never registers/);
     assert.equal(GUIDES.learn.tryThis[0], 'Read the COMMON MISTAKES line about a fast RLS. Then on EXPLORE set PINK NOISE, THRESH −21 dB and RLS 20 ms FAST: the GR graph jumps up and down at HOLD 0 ms and stays at 0 dB at HOLD 300 ms.');
     assert.equal(GUIDES.learn.tryThis[1], 'Read the mistake on full silence. Then on EXPLORE (SOUND EVENT 1 kHz, THRESH −35 dB, HOLD 0 ms, RLS 100 ms) try RANGE at −70 dB SILENCE, then −20 dB GENTLE: GR PEAK reads 70.0 dB, then 20.0 dB.');
@@ -305,7 +305,7 @@ describe('4. the TRY THIS numbers follow from the lab and its model', () => {
     assert.match(GATE, /label: 'HOLD', paramId: P\.holdMs, lessonKey: 'hold',/);
     assert.doesNotMatch(GUIDES.check.tryThis[1], /HOLD 0 ms|100 ms|300 ms|minimum|stays open|GR (rests|stays)/);
     // CHECK RANGE line: a DIFFERENT floor than the range-partial question (−20 dB), re-run above (−40 → 40.0)
-    assert.equal(GUIDES.check.tryThis[0], 'Unsure about RANGE? On EXPLORE, pick SOUND EVENT 1 kHz, THRESH −35 dB, RANGE −40 dB, HOLD 0 ms, RLS 100 ms: GR PEAK reads 40.0 dB. What does that mean for the quiet part on OUT?');
+    assert.equal(GUIDES.check.tryThis[0], 'Unsure about RANGE? On EXPLORE, set SOUND EVENT 1 kHz, THRESH −35 dB, RANGE −40 dB, HOLD 0 ms, RLS 100 ms: GR PEAK reads 40.0 dB. What does that mean for the quiet part on OUT?');
     const checkText = [...SECTION_KEYS.map((k: string) => GUIDES.check[k].join(' ')), JSON.stringify((GUIDES.check as unknown as { intro: unknown }).intro)].join(' ');
     assert.doesNotMatch(checkText, /−20 dB GENTLE|20\.0 dB|faintly audible|quieter, not silent|minimum (open )?time|lengthen the RELEASE/);
     // No MEASURED number is quoted: every reading is GR PEAK or the GR graph, the model, which shows with the
