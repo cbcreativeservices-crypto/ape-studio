@@ -105,7 +105,7 @@ describe('0. the page, read from the source', () => {
     assert.match(GATE, /sources: \[SRC_GATE_EVENT, \{ \.\.\.srcClick\(90\), blurb: GATE_CLICK_BLURB \}, \{ \.\.\.SRC_PINK, blurb: GATE_PINK_BLURB \}\]/);
     // the CLICK and the PINK NOISE are described in the gate's own words, not the shared lines' (echoes, tails, "a tone change")
     assert.match(CONFIGS, /const GATE_CLICK_BLURB = 'A 5 ms click with silence after it, so nothing quiet follows for the gate to turn down\.';/);
-    assert.match(CONFIGS, /const GATE_PINK_BLURB = 'A hiss whose level keeps moving a little\. Set THRESH right at that level, with HOLD at 0 ms, and the gate opens and closes over and over: chatter\.';/);
+    assert.match(CONFIGS, /const GATE_PINK_BLURB = 'A hiss near −30 dB whose level keeps moving, so the gate can open and close over and over\.';/);
     assert.match(CONFIGS, /const SRC_GATE_EVENT = \{\s*label: 'SOUND EVENT 1 kHz',[\s\S]*?paceMs: 3000,[\s\S]*?walkKey: 'burst',/);
     assert.match(CONFIGS, /const srcClick = \(bpm: number\) => \(\{ label: `CLICK \$\{bpm\}`/);
     assert.match(CONFIGS, /const SRC_PINK = \{ label: 'PINK NOISE'/);
@@ -172,7 +172,8 @@ describe('1. content', () => {
     assert.ok(asked('gate.range').includes('range'));
     assert.ok(asked('gate.hold').includes('hold'));
     assert.ok(asked('gate.release').includes('rls'));
-    assert.ok(asked('gate.chatter').includes('source') && asked('gate.chatter').includes('hold'));
+    // Step 6 asks for PINK NOISE first (its `requires`), then THRESH, RLS and HOLD (four checks 2026-12-05).
+    assert.ok(asked('gate.chatter').includes('hold') && step('gate.chatter').requires!.some((q: { rule: Rule }) => JSON.stringify(q.rule) === JSON.stringify({ state: 'source', eq: 'pink' })));
   });
   it('every anchor names a real key, readout or spot on this page', () => {
     for (const s of walk.steps) for (const a of [...asList(s.anchor), ...asList(s.noticeAnchor)]) assert.ok(valid.has(a), `${s.id}: ${a}`);
@@ -209,8 +210,9 @@ describe('1. content', () => {
     // Step 2: TOO HIGH is any THRESH only the loud start goes over (−28 … −22; the DO says −25), then the slider's low end.
     assert.deepEqual(leaves('gate.threshold').map(accepts), [[-28, -27, -26, -25, -24, -23, -22], [-50]]);
     for (const id of ['gate.range', 'gate.hold', 'gate.release']) assert.deepEqual(accepts(leaves(id)[0]), [-35], id);
-    // Step 6: chatter shows where the drawing's noise keeps crossing THRESH.
-    assert.deepEqual(accepts(leaves('gate.chatter')[0]), [-22, -21]);
+    // Step 6: chatter shows where the drawing's noise keeps crossing THRESH (−32 … −29 dBFS, where the engine
+    // senses the phone's pink noise: four checks 2026-12-05).
+    assert.deepEqual(accepts(leaves('gate.chatter')[0]), [-31, -30]);
   });
   it('no step waits on NEXT on a phone: every NOTICE is on the display', () => {
     assert.deepEqual(walk.steps.filter((s) => s.needsSound).map((s) => s.id), []);
@@ -417,16 +419,22 @@ describe('4. tap targets: named, registered, in word order', () => {
   });
   it('the tour cards pulse their own key; the steps pulse key → chip → next key, the kept values first', () => {
     for (const c of walk.tour.filter((x) => ['thresh', 'range', 'hold', 'rls', 'src', 'play'].includes(x.id))) assert.deepEqual(c.tapTargets, (c.introduces ?? []).slice(0, 1), c.id);
-    assert.deepEqual(step('gate.play').tapTargets, ['lane:thresh', 'key:range', 'chip:range', 'key:hold', 'chip:hold', 'key:rls', 'chip:rls', 'key:src', 'chip:src', 'play']);
+    // The SOURCE comes from the step's requires (NEEDS.event), asked for first; the host adds its taps (2026-12-05).
+    assert.deepEqual(step('gate.play').tapTargets, ['lane:thresh', 'key:range', 'chip:range', 'key:hold', 'chip:hold', 'key:rls', 'chip:rls', 'play']);
     assert.deepEqual(step('gate.threshold').tapTargets, ['key:range', 'chip:range', 'key:hold', 'chip:hold', 'key:rls', 'chip:rls', 'lane:thresh']);
     assert.deepEqual(step('gate.range').tapTargets, ['key:hold', 'chip:hold', 'key:rls', 'chip:rls', 'lane:thresh', 'key:range', 'chip:range']);
     assert.deepEqual(step('gate.hold').tapTargets, ['lane:thresh', 'key:range', 'chip:range', 'key:rls', 'chip:rls', 'key:hold', 'chip:hold']);
     assert.deepEqual(step('gate.release').tapTargets, ['lane:thresh', 'key:range', 'chip:range', 'key:hold', 'chip:hold', 'key:rls', 'chip:rls']);
-    assert.deepEqual(step('gate.chatter').tapTargets, ['key:src', 'chip:src', 'lane:thresh', 'key:rls', 'chip:rls', 'key:hold', 'chip:hold']);
+    // The SOURCE comes from the step's requires (NEEDS.pink), asked for first; the host adds its taps (2026-12-05).
+    assert.deepEqual(step('gate.chatter').tapTargets, ['lane:thresh', 'key:rls', 'chip:rls', 'key:hold', 'chip:hold']);
   });
   const now = (id: string, st: State, tray: string | null = null, blocked?: Record<string, string>) => {
+    // As the host: the card's own asks (the step's requires, unmet) come first, with their rules kept.
     const s = step(id);
-    return TT.pulseTargets(s.tapTargets!, { walk, rule: s.done, keep: (s.keep ?? []).map((k) => k.rule), state: { ...START, ...st }, used: new Set<string>(), tray, blocked }, () => true);
+    const state = { ...START, ...st };
+    const ask = RQ.stepDoNow(s, state);
+    const list = [...new Set([...ask.tap, ...s.tapTargets!])];
+    return TT.pulseTargets(list, { walk, rule: s.done, keep: [...(s.keep ?? []).map((k) => k.rule), ...ask.rules], state, used: new Set<string>(), tray, blocked }, () => true);
   };
   it('the pulse walks the DO one target at a time; a blocked play button (the web) never pulses', () => {
     // Step 1 from the start settings: the SOUND EVENT is already picked, so play alone pulses.
@@ -442,8 +450,8 @@ describe('4. tap targets: named, registered, in word order', () => {
     // Step 6, in the order of its words: SOURCE, then THRESH, then RLS, then HOLD, sound stopped or not.
     assert.deepEqual(now('gate.chatter', { rls: 500 }), ['key:src']);
     assert.deepEqual(now('gate.chatter', { rls: 500, source: 'pink' }), ['lane:thresh']);
-    assert.deepEqual(now('gate.chatter', { rls: 500, source: 'pink', thresh: -21 }), ['key:rls']);
-    assert.deepEqual(now('gate.chatter', { rls: 20, source: 'pink', thresh: -21 }), ['key:hold']);
+    assert.deepEqual(now('gate.chatter', { rls: 500, source: 'pink', thresh: -30 }), ['key:rls']);
+    assert.deepEqual(now('gate.chatter', { rls: 20, source: 'pink', thresh: -30 }), ['key:hold']);
     assert.deepEqual(now('gate.play', { thresh: -40 }, null, { playing: 'web' }), ['lane:thresh']);
   });
 });
@@ -469,8 +477,10 @@ describe('5. the text is always true for what is on screen', () => {
   });
   it('steps 1 to 5 read the SOUND EVENT (its note, its quiet part, its GR PEAK); step 6 picks its own source', () => {
     for (const id of STEP_IDS.slice(0, 5)) assert.ok(has(step(id), { state: 'source', eq: 'burst' }), id);
-    assert.deepEqual(step('gate.chatter').requires, []);
-    assert.ok(E.ruleLeaves(step('gate.chatter').done as Rule).some((r: Rule) => 'state' in r && r.state === 'source' && r.eq === 'pink'));
+    // Step 6 asks for PINK NOISE first, as steps 1 to 5 ask for the SOUND EVENT: a source in the done rule is never
+    // asked for first (requires.ts), and step 6's DO must stay short (four checks 2026-12-05).
+    assert.deepEqual(step('gate.chatter').requires!.map((q: { rule: Rule }) => q.rule), [{ state: 'source', eq: 'pink' }]);
+    for (const s of walk.steps) assert.ok(!E.ruleLeaves(s.done as Rule).some((r: Rule) => 'state' in r && r.state === 'source'), s.id);
   });
   it('each NOTICE’s numbers hold only at the other controls’ opening values: kept (asked for only while off) and part of the done rule', () => {
     assert.deepEqual(kept(step('gate.play')), [K.thresh35, K.range40, K.hold0, K.rls100]);
@@ -502,7 +512,7 @@ describe('5. the text is always true for what is on screen', () => {
     }
   });
   it('the Tour on another source: the cards about the SOUND EVENT show their restore line; the GR graph, GR PEAK, readouts, SOURCE and PLAY cards need nothing', () => {
-    const line = 'These words are about the SOUND EVENT. Tap SOURCE and pick SOUND EVENT 1 kHz (kilohertz) to see its note and its quiet part.';
+    const line = 'This card is about the SOUND EVENT. Tap SOURCE and pick SOUND EVENT 1 kHz (kilohertz) to see its note and its quiet part.';
     for (const id of ['display', 'event', 'open', 'rest', 'thresh', 'range', 'hold', 'rls']) {
       assert.equal(RQ.viewRestore({ kind: 'tour', at: 1, card: tour(id), first: false } as View, START), null, id);
       const r = RQ.viewRestore({ kind: 'tour', at: 1, card: tour(id), first: false } as View, { ...START, source: 'pink' });
@@ -514,9 +524,19 @@ describe('5. the text is always true for what is on screen', () => {
   });
   it('the "First, …" lines: the source, then each kept value, in dock order; with all met, the DO alone; later steps say "Next, …" (owner 2026-12-04)', () => {
     assert.deepEqual(RQ.stepDoNow(step('gate.play'), START).lead, []);
-    // Step 1's DO picks the source itself, so the source never leads it; a moved value does.
+    // Step 1's DO is the play button alone (four checks 2026-12-05: picking the SOUND EVENT, already picked on a
+    // fresh lab, changed nothing). A source left elsewhere leads it, then the moved values.
     const one = RQ.stepDoNow(step('gate.play'), { ...START, source: 'click', thresh: -40, rls: 500 });
-    assert.deepEqual(one.lead, ['First, drag the THRESH slider to −35 dB.', 'Then tap RLS and pick 100 ms.']);
+    assert.deepEqual(one.lead, [
+      'First, to see the note and the quiet part after it, tap SOURCE and pick SOUND EVENT 1 kHz (kilohertz).',
+      'Then drag the THRESH slider to −35 dB.',
+      'Then tap RLS and pick 100 ms.',
+    ]);
+    assert.deepEqual(RQ.stepDoNow(step('gate.play'), { ...START, source: 'click' }).tap, ['key:src', 'chip:src']);
+    // Step 6 asks for PINK NOISE first ("Next, " on screen: a later step), so its DO is short enough for its card
+    // to sit under the GR graph while the SOURCE row is open.
+    assert.deepEqual(RQ.stepDoNow(step('gate.chatter'), { ...START, rls: 500 }).lead, ['First, tap SOURCE and pick PINK NOISE.']);
+    assert.ok(step('gate.chatter').do.length <= 118, `${step('gate.chatter').do.length}`);
     // On a later step the wrong source leads, then the kept values.
     const two = RQ.stepDoNow(step('gate.threshold'), { ...START, source: 'click', rls: 500 });
     assert.deepEqual(two.lead, [
@@ -597,14 +617,14 @@ describe('6. the whole walk, done as a student does it, from the start settings'
     go({ rls: 20 });
     go({ rls: 500 });
     assert.equal(n(), 6);
-    // 6 · PINK NOISE, THRESH −21, RLS 20, HOLD 0 (where it stands) then 300
+    // 6 · PINK NOISE, THRESH −30, RLS 20, HOLD 0 (where it stands) then 300
     go({ source: 'pink' });
-    go({ thresh: -20 });
+    go({ thresh: -29 });
     go({ rls: 20 });
     go({ hold: 300 });
-    assert.equal(n(), 6, 'THRESH −20 dB is over the noise: no chatter to see');
+    assert.equal(n(), 6, 'THRESH −29 dB is over the noise: no chatter to see');
     go({ hold: 0 });
-    go({ thresh: -21 });
+    go({ thresh: -30 });
     assert.equal(n(), 6, 'HOLD 0 ms is seen first');
     go({ hold: 100 });
     assert.equal(n(), 6, '100 ms is not the task: the noise can still close the gate there');
@@ -621,7 +641,7 @@ describe('6. the whole walk, done as a student does it, from the start settings'
     };
     for (const o of [{ thresh: -25 }, { thresh: -50 }, { thresh: -35 }, { range: -20 }, { range: -70 }, { range: -40 }, { hold: 300 }, { hold: 0 }, { rls: 20 }, { rls: 500 }] as State[]) go(o);
     assert.equal((r.view() as V).n, 6);
-    for (const o of [{ source: 'pink' }, { rls: 20 }, { thresh: -21 }, { hold: 300 }] as State[]) go(o);
+    for (const o of [{ source: 'pink' }, { rls: 20 }, { thresh: -30 }, { hold: 300 }] as State[]) go(o);
     assert.equal((r.view() as V).kind, 'free');
   });
   it('WAY 2: controls left wrong. Each step asks for what its NOTICE needs first, and does not count until it holds', () => {
@@ -677,9 +697,12 @@ describe('6. the whole walk, done as a student does it, from the start settings'
       { param: 'range', value: -70 },
       { param: 'range', value: -40 },
     ]);
-    assert.deepEqual(E.showMePlan(step('gate.chatter').done as Rule, { ...START, rls: 500 }), [
+    // Show me plays what the step asks for first, then its task (WalkthroughHost showMe, 2026-12-05).
+    const six = step('gate.chatter');
+    const sixRule = { all: [...(six.requires ?? []).map((q: { rule: Rule }) => q.rule), six.done] } as Rule;
+    assert.deepEqual(E.showMePlan(sixRule, { ...START, rls: 500 }), [
       { param: 'source', value: 'pink' },
-      { param: 'thresh', value: -21 },
+      { param: 'thresh', value: -30 },
       { param: 'rls', value: 20 },
       { param: 'hold', value: 0 },
       { param: 'hold', value: 300 },
@@ -744,10 +767,10 @@ describe('7. words: every instruction names what to tap, what opens, what to pic
     assert.equal(tour('rls').line, 'RLS (RELEASE) sets how fast the gate closes after HOLD. Tap RLS. A row of settings opens. Pick 20 ms FAST, 100 ms or 500 ms. At 20 ms the GR graph drops fast.');
     // 'This is chatter.' (not 'This is called chatter.') since 2026-12-04: with 'keeps the graph at 0 dB' the
     // longer line wrapped to a third line at 375 pt wide and the end card no longer fitted at 375 x 812.
-    assert.match(step('gate.chatter').notice, /This is chatter\. HOLD 300 ms keeps the graph at 0 dB\.$/);
+    assert.match(step('gate.chatter').notice, /That is chatter\. HOLD 300 ms keeps the graph at 0 dB\.$/);
   });
   it('the PLAY card says what is measured and what is the MODEL', () => {
-    assert.equal(tour('play').line, 'Tap the play button at the top to hear the gate; tap it again to stop. While the sound plays, the GR readout and GR meter measure it. When it stops, they show MODEL: worked out from the settings.');
+    assert.equal(tour('play').line, 'Tap the play button at the top to hear the gate. Tap it again to stop. While it plays, the GR readout and GR meter measure the gate. When it stops, they show MODEL: worked out from the settings.');
     assert.match(FLOW, />MODEL, NOT MEASURED</);
   });
 });
@@ -763,7 +786,7 @@ describe('8. the opening card, abbreviations, done lines', () => {
     assert.match(next, /^You’ll set the gate yourself/);
   });
   const map = walk.abbreviations ?? {};
-  const TOKEN: Record<string, RegExp> = { THRESH: /\bTHRESH\b/, GR: /\bGR\b/, RLS: /\bRLS\b/, dB: /\bdB\b/, dBFS: /\bdBFS\b/, ms: /\d\s?ms\b/, kHz: /\bkHz\b/ };
+  const TOKEN: Record<string, RegExp> = { THRESH: /\bTHRESH\b/, GR: /\bGR\b/, RLS: /\bRLS\b/, dB: /\bdB\b/, ms: /\d\s?ms\b/, kHz: /\bkHz\b/ };
   const explained = (t: string, abbr: string) => t.includes(`(${map[abbr]})`) || t.includes(`= ${map[abbr]}`);
   const inOrder = (): { id: string; text: string }[] => [
     { id: 'opening', text: `${walk.walkIntro!.learn} ${walk.walkIntro!.next}` },
@@ -781,8 +804,8 @@ describe('8. the opening card, abbreviations, done lines', () => {
     ...walk.tour.flatMap((c) => [...(c.requires ?? []), ...(c.nextRequires ?? [])].map((r) => ({ id: `tour.${c.id}.restore`, text: r.restore }))),
     ...walk.steps.flatMap((s) => (s.requires ?? []).map((r) => ({ id: `${s.id}.restore`, text: r.restore }))),
   ];
-  it('the map: THRESH, GR, RLS, dB, dBFS, ms, kHz', () => {
-    assert.deepEqual(map, { THRESH: 'THRESHOLD', GR: 'GAIN REDUCTION', RLS: 'RELEASE', dB: 'decibels', dBFS: 'decibels relative to full scale', ms: 'milliseconds', kHz: 'kilohertz' });
+  it('the map: THRESH, GR, RLS, dB, ms, kHz (dBFS left the learner text 2026-12-05)', () => {
+    assert.deepEqual(map, { THRESH: 'THRESHOLD', GR: 'GAIN REDUCTION', RLS: 'RELEASE', dB: 'decibels', ms: 'milliseconds', kHz: 'kilohertz' });
   });
   it('RATCHET: the first card that uses each short form writes it out; a restore line about the source, which can show at any time, does too', () => {
     for (const abbr of Object.keys(map)) {
@@ -804,7 +827,7 @@ describe('8. the opening card, abbreviations, done lines', () => {
       assert.match(s.doneLine!, /^You /, s.id);
     }
     assert.deepEqual(walk.steps.map((s) => s.doneLine), [
-      'You picked SOUND EVENT 1 kHz and pressed play.',
+      'You played the sound event.',
       'You moved THRESH to −25 dB, then to −50 dB.',
       'You tried RANGE at −20, −70 and −40 dB.',
       'You picked HOLD 300 ms, then 0 ms.',
@@ -818,28 +841,28 @@ describe('9. the lab’s CURRENT words, pinned: a content.ts change re-checks th
   const src = LAB_LESSONS.gate.steps ?? [];
   it('the six DOs as content.ts has them', () => {
     assert.deepEqual(src.map((s: { do: string }) => s.do), [
-      'Tap SOURCE and pick SOUND EVENT 1 kHz from its row of settings. Then tap the play button at the top to play it.',
+      'Tap the play button at the top to play the sound event.',
       'Drag the THRESH slider up to −25 dB. Watch one sound event. Then drag the slider down to −50 dB.',
       'Drag THRESH back to −35 dB. Tap RANGE and pick −20 dB GENTLE, −70 dB SILENCE, then −40 dB.',
       'Tap HOLD and pick 300 ms. Watch one sound event go through. Then pick 0 ms.',
       'Tap RLS and pick 20 ms FAST. Watch one sound event go through. Then pick 500 ms.',
-      'Tap SOURCE and pick PINK NOISE. Drag the THRESH slider to −21 dB. Tap RLS and pick 20 ms FAST. Watch the GR graph. Then tap HOLD and pick 300 ms.',
+      'Drag the THRESH slider to −30 dB. Tap RLS and pick 20 ms FAST. Watch the GR graph. Then tap HOLD and pick 300 ms.',
     ]);
   });
   it('the NOTICEs as content.ts has them', () => {
     assert.deepEqual(src.map((s: { notice: string }) => s.notice), [
       'On OUT, the note comes out as tall as on IN, and the quiet part after it comes out lower in volume, shown much smaller. GR PEAK reads 40.0 dB: after the note, the GR graph goes down to −40 dB.',
-      'At −25 dB, only the loud start gets through: the rest of the note comes out lower in volume, shown smaller. At −50 dB, the whole sound event gets through, the quiet part too, and GR PEAK reads 0.0 dB.',
-      'At −20 dB GENTLE, the quiet part is turned down by 20 dB, shown smaller than on IN: GR PEAK reads 20.0 dB. At −70 dB SILENCE, it is gone from OUT: GR PEAK reads 70.0 dB. The note stays the same.',
-      'At 300 ms, the GR graph stays at 0 dB for longer after the note: the start of the quiet part gets through, as tall as on IN, before the gate closes. At 0 ms, the GR graph goes down sooner.',
-      'At 20 ms, the GR graph drops fast. At 500 ms, it goes down slowly: the quiet part fades away on OUT, and GR PEAK reads 32.5 dB.',
-      'At RLS 20 ms, the GR graph jumps up and down. This is chatter. HOLD 300 ms keeps the graph at 0 dB.',
+      'At −25 dB, only the loud start gets through: the rest of the note is turned down, shown smaller. At −50 dB, the GR graph stays at 0 dB while the whole sound event passes: GR PEAK reads 0.0 dB.',
+      'At −20 dB GENTLE, the quiet part is turned down by 20 dB, shown smaller than on IN: GR PEAK reads 20.0 dB. At −70 dB SILENCE, it is gone from OUT: GR PEAK reads 70.0 dB. The note is as tall as on IN.',
+      'At 300 ms, the GR graph stays at 0 dB into the quiet part: its start gets through, as tall as on IN. At 0 ms, the GR graph goes down before the quiet part begins.',
+      'At 20 ms, the GR graph drops fast: on OUT the quiet part is cut off sharply. At 500 ms, it goes down slowly: the quiet part fades away on OUT, and GR PEAK reads 32.5 dB.',
+      'At RLS 20 ms, the GR graph jumps up and down: the gate keeps opening and closing. That is chatter. HOLD 300 ms keeps the graph at 0 dB.',
     ]);
   });
   it('the WHYs as content.ts has them', () => {
     assert.deepEqual(src.map((s: { why: string }) => s.why), [
       'The note is over THRESH, so it opens the gate and gets through untouched. The quiet part is under THRESH, so the gate closes and turns it down by the RANGE amount, 40 dB.',
-      'At −25 dB, only the loud start is over THRESH, so the gate closes on the rest of the note. At −50 dB, the quiet part is over THRESH too, so the gate stays open. A good THRESH is under the note and over the quiet part.',
+      'At −25 dB, only the loud start is over THRESH, so the gate closes on the rest of the note. At −50 dB, the quiet part is over THRESH too, so the gate stays open. A good THRESH is under all of the note and over the quiet part.',
       'RANGE sets how far the closed gate turns the sound down. It changes only what is under THRESH. The note is over THRESH, so the open gate lets it through the same at every RANGE.',
       'HOLD keeps the gate open for a set time after the sound falls under THRESH. This stops the gate from closing in the middle of a sound that gets quieter for a moment.',
       'RLS sets how fast the gate closes. A fast RLS cuts the sound off sharply. A slow RLS lets it fade: at 500 ms the gate is not fully closed when the sound event ends, so GR PEAK reads less than 40 dB.',
@@ -935,15 +958,15 @@ describe('10. the truth sheet: what a gate does, and every number the words quot
     // "the end of the note is cut short" at 20 ms: the fade's last steps come out far lower than at 100 ms.
     assert.ok(outDb(540, -35, -40, 0, 20) < outDb(540, -35, -40, 0, 100) - 15);
   });
-  it('PINK NOISE (step 6): chatter at THRESH −22 or −21 dB with RLS 20 ms and HOLD 0 ms; HOLD 300 ms stops it, however long the student looks', (t) => {
+  it('PINK NOISE (step 6): chatter at THRESH −31 or −30 dB with RLS 20 ms and HOLD 0 ms; HOLD 300 ms stops it, however long the student looks', (t) => {
     const st = (thr: number, hold: number, rls = 20) => G.gateNoiseStats(thr, -40, hold, rls);
-    for (const thr of [-22, -21]) {
+    for (const thr of [-31, -30]) {
       assert.ok(st(thr, 0).closes > 50 && st(thr, 0).deepestDb > 25, `THRESH ${thr}: ${st(thr, 0).closes} closes, as deep as ${st(thr, 0).deepestDb.toFixed(1)} dB`);
       assert.deepEqual([st(thr, 300).closes, r1(st(thr, 300).deepestDb)], [0, 0], `THRESH ${thr}, HOLD 300: the graph stays at 0 dB`);
     }
     // "The graph stays at 0 dB" must hold on a LONG watch, at any time on the drawing's wall clock: ten minutes of
     // the noise from four starting times. HOLD 300 ms never lets the gate start to close. HOLD 100 ms does, about
-    // once every 20 s at THRESH −21 dB (found 2026-12-04, re-running the numbers), so the step does not use it.
+    // once every 20 s at THRESH −30 dB (−21 before the noise moved down 9 dB; found 2026-12-04, re-running the numbers), so the step does not use it.
     const long = (thr: number, hold: number, t0: number) => {
       const run = G.gateNoiseGrRun(thr, -40, hold, 20, t0 + 600_000, 600_000, 1);
       let closes = 0, shut = false, deepest = 0;
@@ -954,23 +977,64 @@ describe('10. the truth sheet: what a gate does, and every number the words quot
       return { closes, deepest: r1(deepest) };
     };
     for (const t0 of [0, 60_000, 3_600_000, 36_000_000]) {
-      for (const thr of [-22, -21]) assert.deepEqual(long(thr, 300, t0), { closes: 0, deepest: 0 }, `THRESH ${thr}, HOLD 300, from ${t0} ms`);
-      const h100 = long(-21, 100, t0);
-      t.diagnostic(`from ${t0} ms: THRESH −21, HOLD 100 → ${h100.closes} closes in ten minutes, as deep as ${h100.deepest.toFixed(1)} dB`);
+      for (const thr of [-31, -30]) assert.deepEqual(long(thr, 300, t0), { closes: 0, deepest: 0 }, `THRESH ${thr}, HOLD 300, from ${t0} ms`);
+      const h100 = long(-30, 100, t0);
+      t.diagnostic(`from ${t0} ms: THRESH −30, HOLD 100 → ${h100.closes} closes in ten minutes, as deep as ${h100.deepest.toFixed(1)} dB`);
       assert.ok(h100.closes >= 10, 'HOLD 100 ms does not hold the gate open through every dip');
     }
-    // why: the longest the noise stays at or under −21 dB (ten minutes of it) is over 100 ms and far under 300 ms
+    // why: the longest the noise stays at or under −30 dB (ten minutes of it) is over 100 ms and far under 300 ms
     let longest = 0, cur = 0;
     for (let ms = 0; ms < 600_000; ms++) {
-      if (G.gateNoiseLevelDb(ms) > -21) cur = 0;
+      if (G.gateNoiseLevelDb(ms) > -30) cur = 0;
       else if (++cur > longest) longest = cur;
     }
     assert.ok(longest > 100 && longest < 200, `${longest} ms`);
-    assert.equal(st(-21, 0).closes, 87);
-    assert.equal(st(-23, 0).closes, 0, 'at −23 dB or lower the noise is always over THRESH');
-    assert.ok(st(-20, 0).deepestDb > 39, 'at −20 dB the gate never opens');
+    assert.equal(st(-30, 0).closes, 87);
+    assert.equal(st(-32, 0).closes, 0, 'at −32 dB or lower the noise is always over THRESH');
+    assert.ok(st(-29, 0).deepestDb > 39, 'at −29 dB the gate never opens');
     // A slow RLS hides chatter, it does not stop it (the lesson's COMMON MISTAKES).
-    assert.ok(st(-21, 0, 500).closes > 0 && st(-21, 0, 500).deepestDb < 8);
+    assert.ok(st(-30, 0, 500).closes > 0 && st(-30, 0, 500).deepestDb < 8);
+  });
+  it('the PHONE: its own pink noise through the engine’s own gate chatters at THRESH −30 dB (RLS 20 ms, HOLD 0 ms), and HOLD 300 ms stops it; at the old −21 dB it never opened (four checks 2026-12-05)', () => {
+    // A copy of modules/ape-dsp/ios/core/Generator.hpp (xorshift32 white, Kellet pink() × 0.11, the lab's −20 dB
+    // level) and of Effects.hpp DynamicsEffect gate mode (peak sensor: 1 ms up, RLS down; HOLD; gain toward RANGE).
+    const eng = read('modules/ape-dsp/ios/core/Effects.hpp');
+    assert.match(eng, /if \(envDb > thr\) \{\s*holdLeft_ = holdSamples;\s*gGate_ \+= aA \* \(1\.0 - gGate_\);/);
+    assert.match(read('modules/ape-dsp/ios/core/Generator.hpp'), /return p \* 0\.11;/);
+    const fs = 48000, N = fs * 6;
+    let x = 2463534242 >>> 0;
+    const white = () => { x ^= x << 13; x >>>= 0; x ^= x >>> 17; x ^= x << 5; x >>>= 0; return x / 2147483648 - 1; };
+    let p0 = 0, p1 = 0, p2 = 0, p3 = 0, p4 = 0, p5 = 0, p6 = 0;
+    const sig = new Float64Array(N);
+    for (let i = 0; i < N; i++) {
+      const w = white();
+      p0 = 0.99886 * p0 + w * 0.0555179; p1 = 0.99332 * p1 + w * 0.0750759; p2 = 0.969 * p2 + w * 0.153852;
+      p3 = 0.8665 * p3 + w * 0.3104856; p4 = 0.55 * p4 + w * 0.5329522; p5 = -0.7616 * p5 - w * 0.016898;
+      const pk = p0 + p1 + p2 + p3 + p4 + p5 + p6 + w * 0.5362; p6 = w * 0.115926;
+      sig[i] = pk * 0.11 * 0.1;
+    }
+    const onePole = (ms: number) => 1 - Math.exp(-1 / (ms * 0.001 * fs));
+    const gate = (thr: number, hold: number, rls: number) => {
+      const aA = onePole(1), aR = onePole(rls), hs = Math.floor(hold * 0.001 * fs), fl = Math.pow(10, -40 / 20);
+      let env = 0, g = 1, hl = 0, closes = 0, open = true, deepest = 0;
+      for (let i = 0; i < N; i++) {
+        const a = Math.abs(sig[i]);
+        env += (a > env ? aA : aR) * (a - env);
+        if (20 * Math.log10(env + 1e-9) > thr) { hl = hs; g += aA * (1 - g); } else if (hl > 0) hl--; else g += aR * (fl - g);
+        if (i < fs) continue;
+        const gr = -20 * Math.log10(g + 1e-9);
+        if (open && gr > 6) { closes++; open = false; } else if (!open && gr < 1) open = true;
+        if (gr > deepest) deepest = gr;
+      }
+      return { closes, deepest };
+    };
+    const chat = gate(-30, 0, 20);
+    assert.ok(chat.closes > 20 && chat.deepest > 35, `THRESH −30, HOLD 0, RLS 20: ${chat.closes} closes, ${chat.deepest.toFixed(1)} dB`);
+    assert.equal(gate(-30, 300, 20).closes, 0, 'HOLD 300 ms keeps the gate open');
+    assert.ok(gate(-30, 0, 500).deepest < 3, 'RLS 500 ms: no chatter on the phone');
+    assert.ok(gate(-21, 0, 20).deepest > 39 && gate(-21, 0, 20).closes <= 1, 'THRESH −21: the gate stays shut');
+    // The drawing's noise sits where that sensor reads it.
+    assert.equal(G.GATE_NOISE_TOP_DB, -29);
   });
   it('the CLICK: sensed about 4.6 dB under its peak, so at THRESH −24 dB or higher it never opens the gate; no step uses it', () => {
     const p = G.gateClickGrProfile(-35, -40, 0, 100, 60000 / 90);
@@ -1038,14 +1102,14 @@ describe('12. every action a step asks for shows a change (owner 2026-12-04: "al
     const d = (thr: number, hold: number, rls: number) => G.gateNoiseStats(thr, -40, hold, rls).deepestDb;
     // PINK NOISE at THRESH −35: the gate is open on the whole noise (the sound on the display changes from the event to the noise)
     assert.equal(d(-35, 0, 500), 0);
-    // Drag THRESH to −21: the GR graph starts to ripple
-    assert.ok(d(-21, 0, 500) > 3 && d(-21, 0, 500) < 8, `${d(-21, 0, 500)}`);
+    // Drag THRESH to −30: the GR graph starts to ripple
+    assert.ok(d(-30, 0, 500) > 3 && d(-30, 0, 500) < 8, `${d(-30, 0, 500)}`);
     // Pick RLS 20 ms FAST: the ripple becomes chatter
-    assert.ok(d(-21, 0, 20) > 35, `${d(-21, 0, 20)}`);
+    assert.ok(d(-30, 0, 20) > 35, `${d(-30, 0, 20)}`);
     // Pick HOLD 300 ms: flat at 0 dB
-    assert.ok(d(-21, 300, 20) < 0.05);
+    assert.ok(d(-30, 300, 20) < 0.05);
     // The words ask for them in that order, and for nothing that is already set.
-    assert.equal(step('gate.chatter').do, 'Tap SOURCE and pick PINK NOISE. Drag the THRESH slider to −21 dB. Tap RLS and pick 20 ms FAST. Watch the GR graph. Then tap HOLD and pick 300 ms.');
+    assert.equal(step('gate.chatter').do, 'Drag the THRESH slider to −30 dB. Tap RLS and pick 20 ms FAST. Watch the GR graph. Then tap HOLD and pick 300 ms.');
     assert.doesNotMatch(step('gate.chatter').do, /pick 0 ms/);
   });
 });

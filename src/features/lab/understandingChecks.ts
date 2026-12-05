@@ -142,7 +142,7 @@ const GATE: readonly Q[] = [
     explanation: 'Chatter is the gate flickering open and shut while the level wobbles around the threshold. A HOLD longer than the wobbles keeps the gate open through them. A longer release does not stop the flicker, but makes each close shallower.',
     // Lab fix round 2026-11-14 (S2): why each wrong option is not right — never the answer.
     why: {
-      'Shorten the RELEASE as far as it goes': 'A faster release closes the gate deeper on every wobble, so the flicker gets worse. Try PINK NOISE, THRESH −21 dB, HOLD 0 ms and RLS 20 ms FAST.',
+      'Shorten the RELEASE as far as it goes': 'A faster release closes the gate deeper on every wobble, so the flicker gets worse. Try PINK NOISE, THRESH −30 dB, HOLD 0 ms and RLS 20 ms FAST.',
       'Set the RANGE to full silence': 'A deeper floor makes each flicker MORE obvious. Read the line under −70 dB SILENCE in the RANGE key.',
       'Remove the HOLD entirely': 'HOLD is what steadies the gate, so without it the flicker gets worse, not better.',
     },

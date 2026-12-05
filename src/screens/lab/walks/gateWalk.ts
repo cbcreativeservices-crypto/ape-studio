@@ -52,11 +52,13 @@
  *   RLS     20 / 100 / 500 ms → within 1 dB of closed 73 / 368 ms after the
  *           close starts; at 500 never while the event sounds: GR 32.5 dB when
  *           it ends, so GR PEAK reads 32.5
- *   PINK NOISE at THRESH −21 dB, RLS 20 ms, RANGE −40 (the drawing's noise,
- *           3 s of it): HOLD 0 → the gate closes and re-opens 87 times, as
- *           deep as 39 dB (CHATTER; at RLS 500 ms only a ripple, 5.6 dB deep). At THRESH −22: 104 times. At −23 or
- *           lower it stays open; at −20, closed.
- *           HOLD 300 → never closes (the noise is never at or under −21 dB
+ *   PINK NOISE at THRESH −30 dB, RLS 20 ms, RANGE −40 (the drawing's noise,
+ *           −29 … −32 dBFS, where the engine senses the phone's pink noise;
+ *           gateEventGr GATE_NOISE_TOP_DB; 3 s of it): HOLD 0 → the gate
+ *           closes and re-opens 87 times, as deep as 39 dB (CHATTER; at RLS
+ *           500 ms only a ripple, 5.6 dB deep). At THRESH −31: 104 times. At
+ *           −32 or lower it stays open; at −29, closed.
+ *           HOLD 300 → never closes (the noise is never at or under −30 dB
  *           for longer than 179 ms in an hour of it). HOLD 100 → not in
  *           those 3 s, but about once every 20 s over a longer watch, so the
  *           step uses 300 ms: "the graph stays at 0 dB" must hold however
@@ -94,6 +96,12 @@ import { stepsWith } from './stepsWith';
  * form it uses.
  */
 const NEEDS = {
+  /** Step 6 reads the chatter on PINK NOISE. */
+  pink: {
+    rule: { state: 'source', eq: 'pink' },
+    restore: 'Tap SOURCE and pick PINK NOISE.',
+    tap: ['key:src', 'chip:src'],
+  },
   /** Steps 1 to 5 read the SOUND EVENT: its note, its quiet part, its GR PEAK. */
   event: {
     rule: { state: 'source', eq: 'burst' },
@@ -106,7 +114,7 @@ const NEEDS = {
  *  part; PINK NOISE is a steady band). */
 const EVENT_ON_GLASS: Requirement = {
   rule: { state: 'source', eq: 'burst' },
-  restore: 'These words are about the SOUND EVENT. Tap SOURCE and pick SOUND EVENT 1 kHz (kilohertz) to see its note and its quiet part.',
+  restore: 'This card is about the SOUND EVENT. Tap SOURCE and pick SOUND EVENT 1 kHz (kilohertz) to see its note and its quiet part.',
   tap: ['key:src', 'chip:src'],
 };
 
@@ -137,14 +145,13 @@ export const GATE_WALK: Walk | undefined = {
     GR: 'GAIN REDUCTION',
     RLS: 'RELEASE',
     dB: 'decibels',
-    dBFS: 'decibels relative to full scale',
     ms: 'milliseconds',
     kHz: 'kilohertz',
   },
   tour: [
     ...tourWith({
       display: {
-        line: 'On the display, each sound event (a note and a quiet part) goes IN, through GATE and OUT. Sound over the dashed THRESH (THRESHOLD) line opens the gate and gets through. Sound under it is turned down.',
+        line: 'On the display, each sound event goes in at IN, through GATE, and out at OUT. Sound over the dashed THRESH (THRESHOLD) line opens the gate and gets through. Sound under it is turned down.',
         introduces: ['display'],
         requires: [EVENT_ON_GLASS],
       },
@@ -169,7 +176,7 @@ export const GATE_WALK: Walk | undefined = {
       anchor: 'gate.wave',
       hide: ['gate.gr'],
       title: 'OPEN AND CLOSED',
-      line: 'The note is over the dashed line, so the gate opens: on OUT the note is as tall as on IN. The quiet part is under the line, so the gate closes: on OUT it is lower in volume, shown smaller.',
+      line: 'The note is over the line, so the gate opens: on OUT it is as tall as on IN. The quiet part is under the line, so the gate closes: on OUT it is lower in volume, shown smaller than on IN.',
       requires: [EVENT_ON_GLASS],
     },
     {
@@ -248,7 +255,7 @@ export const GATE_WALK: Walk | undefined = {
       'src',
       'key:src',
       'SOURCE',
-      'SOURCE sets the sound sent IN. Tap SOURCE. A row of settings opens. Pick SOUND EVENT 1 kHz (kilohertz), CLICK 90 or PINK NOISE. At IN, each peaks near −20 dBFS (decibels relative to full scale).',
+      'SOURCE sets the sound sent IN. Tap SOURCE. A row of settings opens. Pick SOUND EVENT 1 kHz (kilohertz), CLICK 90 or PINK NOISE. CLICK 90 is 90 clicks a minute. PINK NOISE is a hiss.',
       ['gate.in', 'gate.gr'],
       ['key:src'],
       [],
@@ -257,24 +264,27 @@ export const GATE_WALK: Walk | undefined = {
       'play',
       'play',
       'PLAY',
-      'Tap the play button at the top to hear the gate; tap it again to stop. While the sound plays, the GR readout and GR meter measure it. When it stops, they show MODEL: worked out from the settings.',
+      'Tap the play button at the top to hear the gate. Tap it again to stop. While it plays, the GR readout and GR meter measure the gate. When it stops, they show MODEL: worked out from the settings.',
       ['bezel:gr', 'gate.ladder', 'gate.in', 'gate.out'],
       ['play'],
       [],
     ),
   ],
   steps: stepsWith('gate', [
-    // 1 · "Tap SOURCE and pick SOUND EVENT 1 kHz from its row of settings.
-    // Then tap the play button at the top to play it." The four opening values
+    // 1 · "Tap the play button at the top to play the sound event." (Four
+    // checks 2026-12-05: it began "Tap SOURCE and pick SOUND EVENT 1 kHz", which
+    // changed nothing on a fresh lab, where it is already picked. A SOURCE left
+    // elsewhere is asked for first by NEEDS.event.) The four opening values
     // (the tour may have moved them) are keeps: asked for only while one is
     // off, and part of the done rule. The NOTICE reads the drawing and GR PEAK
     // (the MODEL), so after NEXT on the web it still shows.
     {
       id: 'gate.play',
-      doneLine: 'You picked SOUND EVENT 1 kHz and pressed play.',
+      doneLine: 'You played the sound event.',
+      // The SOURCE is not in the done rule: there it would never be asked for
+      // first (requires.ts), and NEEDS.event is part of the step's rule anyway.
       done: {
         all: [
-          { state: 'source', eq: 'burst' },
           KEEP.thresh35.rule,
           KEEP.range40.rule,
           KEEP.hold0.rule,
@@ -284,8 +294,8 @@ export const GATE_WALK: Walk | undefined = {
       },
       keep: [KEEP.thresh35, KEEP.range40, KEEP.hold0, KEEP.rls100],
       requires: [NEEDS.event],
-      tapTargets: ['lane:thresh', 'key:range', 'chip:range', 'key:hold', 'chip:hold', 'key:rls', 'chip:rls', 'key:src', 'chip:src', 'play'],
-      anchor: ['key:src', 'play', 'gate.in'],
+      tapTargets: ['lane:thresh', 'key:range', 'chip:range', 'key:hold', 'chip:hold', 'key:rls', 'chip:rls', 'play'],
+      anchor: ['play', 'gate.in'],
       // The NOTICE compares OUT with IN, so the whole wave box is lit (rule 65).
       noticeAnchor: ['gate.wave', 'gate.gr'],
     },
@@ -369,14 +379,17 @@ export const GATE_WALK: Walk | undefined = {
       anchor: ['key:rls', 'gate.gr', 'gate.out'],
       noticeAnchor: ['gate.gr', 'gate.out'],
     },
-    // 6 · "Tap SOURCE and pick PINK NOISE. Drag the THRESH slider to −21 dB.
-    // Tap RLS and pick 20 ms FAST. Then tap HOLD and pick 300 ms." CHATTER
-    // shows at THRESH −22 or −21 dB (the drawing's noise wanders from −23 to
-    // −20 dBFS); Show me sets −21. The source is in the DO and the done rule,
-    // so nothing is restored: `requires` is empty.
+    // 6 · "Drag the THRESH slider to −30 dB. Tap RLS and pick 20 ms FAST. Watch
+    // the GR graph. Then tap HOLD and pick 300 ms." PINK NOISE is asked for
+    // first (NEEDS.pink). CHATTER shows at THRESH −31 or −30 dB (the drawing's
+    // noise wanders from −32 to −29 dBFS, where the engine senses the phone's
+    // pink noise); Show me sets −30. Four checks 2026-12-05: the DO named the
+    // SOURCE too, and at 150 characters its card could not fit between the GR
+    // graph and the open SOURCE row, so it sat on the GR graph it asks the
+    // learner to watch; at THRESH −21 the phone's gate never opened.
     // THE ORDER (owner 2026-12-04: every action must show a change). Step 5
     // leaves RLS at 500 ms and HOLD at 0 ms. PINK NOISE: the sound on the
-    // display changes. THRESH −21: the GR graph starts to ripple (up to 5.6 dB
+    // display changes. THRESH −30: the GR graph starts to ripple (up to 5.6 dB
     // at RLS 500). RLS 20 ms FAST: the ripple becomes chatter (to 39 dB).
     // HOLD 300 ms: flat at 0 dB. (Before: RLS was picked while the gate was
     // wide open, and "pick 0 ms" asked for the value HOLD already had: neither
@@ -388,15 +401,14 @@ export const GATE_WALK: Walk | undefined = {
       doneLine: 'You saw chatter, then stopped it with HOLD 300 ms.',
       done: {
         all: [
-          { state: 'source', eq: 'pink' },
-          { param: 'thresh', min: -22, max: -21, show: -21 },
+          { param: 'thresh', min: -31, max: -30, show: -30 },
           { param: 'rls', eq: 20 },
           { seq: [{ param: 'hold', eq: 0 }, { param: 'hold', eq: 300 }] },
         ],
       },
-      requires: [],
-      tapTargets: ['key:src', 'chip:src', 'lane:thresh', 'key:rls', 'chip:rls', 'key:hold', 'chip:hold'],
-      anchor: ['key:src', 'lane:thresh', 'bezel:thresh', 'key:rls', 'key:hold', 'gate.out', 'gate.gr'],
+      requires: [NEEDS.pink],
+      tapTargets: ['lane:thresh', 'key:rls', 'chip:rls', 'key:hold', 'chip:hold'],
+      anchor: ['lane:thresh', 'key:rls', 'key:hold', 'gate.out', 'gate.gr'],
       noticeAnchor: ['gate.out', 'gate.gr'],
     },
   ]),

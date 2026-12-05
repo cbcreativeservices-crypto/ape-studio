@@ -397,9 +397,19 @@ function gateHash(n: number): number {
   const s = Math.sin(n) * 43758.5453123;
   return s - Math.floor(s);
 }
-/** The noise's level (dBFS) at time tMs: it wanders up to 3 dB under its
- *  −20 dBFS peaks, smooth over about 6 ms (fxAnim dynLevelDb, kind 2: the same
- *  numbers). Not a measurement of the phone's pink noise. */
+/** The top of the noise's level on the display (dBFS). Four checks, 2026-12-05:
+ *  the phone's PINK NOISE (Generator.hpp pink() at −20 dB: −34 dBFS RMS, peaks
+ *  near −21) is sensed by the engine's gate (1 ms attack) between about −27 and
+ *  −33 dBFS. At THRESH −21 the engine's gate never opened, so the old step 6
+ *  (THRESH −21, the drawing's noise at −20 … −23) showed chatter the learner
+ *  could not hear. Engine, simulated (scratchpad pinksim.mjs, 10 s): THRESH −30,
+ *  RLS 20, HOLD 0 → 144 closes, 40 dB deep; HOLD 300 → none; RLS 500 → none.
+ *  The drawing's noise keeps its shape and moves down 9 dB, so every number
+ *  of the old table holds 9 dB lower (THRESH −30 now plays −21's part). */
+export const GATE_NOISE_TOP_DB = -29;
+/** The noise's level (dBFS) at time tMs: it wanders up to 3 dB under
+ *  GATE_NOISE_TOP_DB, smooth over about 6 ms (the shape of fxAnim dynLevelDb,
+ *  kind 2, and of the Limiter's noise, 9 dB lower). */
 export function gateNoiseLevelDb(tMs: number): number {
   'worklet';
   const u = tMs / 6;
@@ -407,7 +417,7 @@ export function gateNoiseLevelDb(tMs: number): number {
   const f = u - i;
   const a = gateHash(i * 1.37 + 3.1);
   const b = gateHash((i + 1) * 1.37 + 3.1);
-  return GATE_EVENT_PEAK_DB - 3 * (a + (b - a) * f);
+  return GATE_NOISE_TOP_DB - 3 * (a + (b - a) * f);
 }
 /** THE GATE ON THE NOISE across `n` steps of `dt` ms ending at time `tEnd`
  *  (the newest step last), after a pre-roll long enough to settle: the GR in

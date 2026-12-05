@@ -77,8 +77,9 @@ describe('2. a word that compares or continues has its reference (rulebook 71)',
     // reader had just seen it smaller still at −40 dB, so the words described a change that did not happen).
     assert.equal(
       steps[2].notice,
-      'At −20 dB GENTLE, the quiet part is turned down by 20 dB, shown smaller than on IN: GR PEAK reads 20.0 dB. At −70 dB SILENCE, it is gone from OUT: GR PEAK reads 70.0 dB. The note stays the same.',
+      'At −20 dB GENTLE, the quiet part is turned down by 20 dB, shown smaller than on IN: GR PEAK reads 20.0 dB. At −70 dB SILENCE, it is gone from OUT: GR PEAK reads 70.0 dB. The note is as tall as on IN.',
     );
+    // 2026-12-05 (four checks): "stays the same" had nothing said to compare with; the note is named against IN.
     // IN is lit with OUT while that NOTICE is up (rule 65).
     const s3 = walk.steps.find((s) => s.id === 'gate.range')!;
     assert.deepEqual(s3.noticeAnchor, ['gate.wave', 'gate.gr']);
@@ -120,7 +121,7 @@ describe('3. a line read on its own leans on nothing outside it', () => {
   it('the lesson does not assume another lab was done first', () => {
     // Was: "In Compression you saw a compressor turn down sound above its threshold; ..."
     for (const t of ALL) assert.doesNotMatch(t, /\bIn (Compression|the Compression lab) you (saw|learned|heard)\b/i, t);
-    assert.match(lesson.whatItIs, /A compressor turns down sound above its threshold\. A gate works on the other side of the threshold: on sound below THRESH,/);
+    assert.match(lesson.whatItIs, /A compressor turns down sound above its threshold\. A gate works on the other side of the threshold \(THRESH\): on sound below THRESH,/);
   });
   it('a quiz that says "threshold" does not answer with "the line"', () => {
     assert.match(GATE_CFG, /Opposite sides of the threshold: the compressor turns loud sound down;/);
@@ -149,7 +150,7 @@ describe('4. "it" and "this" have one owner', () => {
     assert.match(steps[5].why, /A HOLD longer than the dips keeps the gate open through them\.$/);
     assert.match(steps[3].why, /This stops the gate from closing in the middle of a sound that gets quieter for a moment\.$/);
     assert.match(card('readouts'), /how far the closed gate turns the sound down, and how much the sound is turned down right now\./);
-    assert.match(card('play'), /While the sound plays, the GR readout and GR meter measure it\. When it stops, they show MODEL: worked out from the settings\.$/);
+    assert.match(card('play'), /While it plays, the GR readout and GR meter measure the gate\. When it stops, they show MODEL: worked out from the settings\.$/);
     assert.match(GATE_CFG, /RANGE sets how far down the graph goes when the gate is closed\./);
     assert.match(GATE_SCREEN_GUIDES.check.teaches.join(' '), /how RANGE changes what you hear when the gate closes\./);
   });

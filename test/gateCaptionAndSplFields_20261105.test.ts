@@ -10,8 +10,8 @@ describe('owner decisions 2026-11-05', () => {
     const c = read('fxLabConfigs.tsx');
     // 2026-12-04 (Gate guide): the lab has three sources now, so each one's line is picked in captionExtra
     // (by what the source IS), after one caption that is true on all three. Pink Noise still has its own words.
-    assert.match(c, /: 'PINK NOISE: a hiss whose level keeps moving a little\. With THRESH at −21 dB, RLS at 20 ms and HOLD at 0 ms the gate opens and closes over and over \(chatter\); HOLD 300 ms stops it\.',/);
-    assert.match(c, /\? 'CLICK: 5 ms long with silence after it, so there is nothing quiet to turn down\. This gate takes a moment to open, and the click is over before it is fully open, so the click comes out quieter\. GR PEAK shows how much quieter\. Choose SOUND EVENT 1 kHz to see RANGE, HOLD and RLS work\.'/);
+    assert.match(c, /: 'PINK NOISE: a hiss whose level keeps moving a little\. With THRESH at −30 dB, RLS at 20 ms and HOLD at 0 ms the gate opens and closes over and over \(chatter\)\. HOLD 300 ms stops it\.',/);
+    assert.match(c, /\? 'CLICK: 5 ms long with silence after it, so there is nothing quiet to turn down\. This gate takes a moment to open, and the click is over before it is fully open, so the click comes out quieter\. At THRESH −24 dB or higher, the click ends before the gate opens at all\. GR PEAK shows how much quieter\. Choose SOUND EVENT 1 kHz to see RANGE, HOLD and RLS work\.'/);
     // the per-source caption is still there for any lab that wants one
     assert.match(read('FxLabScreen.tsx'), /config\.exploreCaptionBySource\?\.\[sources\[sourceIdx\]\?\.label\] \?\? config\.exploreCaption/);
   });

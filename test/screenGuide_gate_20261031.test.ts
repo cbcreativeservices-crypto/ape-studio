@@ -267,11 +267,11 @@ describe('4. the TRY THIS numbers follow from the lab and its model', () => {
     assert.ok(Math.abs(G.gateEventGrAtMs(-35, -40, 0, 500, G.GATE_EVENT_MS - 1) - 32.5) < 0.1, 'GR PEAK is the GR as the event ends');
     assert.ok(G.gateEventClosedMs(-35, -40, 0, 100) > 0 && G.gateEventClosedMs(-35, -40, 0, 100) < G.GATE_EVENT_MS, 'at 100 ms it does close while the event sounds');
   });
-  it('LEARN 1: PINK NOISE, THRESH −21, RLS 20 → the GR graph jumps up and down at HOLD 0 ms and stays at 0 dB at HOLD 300 ms', () => {
-    const at0 = G.gateNoiseStats(-21, -40, 0, 20);
+  it('LEARN 1: PINK NOISE, THRESH −30, RLS 20 → the GR graph jumps up and down at HOLD 0 ms and stays at 0 dB at HOLD 300 ms', () => {
+    const at0 = G.gateNoiseStats(-30, -40, 0, 20);
     assert.ok(at0.closes > 50 && at0.deepestDb > 25, `${at0.closes} closes in 3 s, as deep as ${at0.deepestDb.toFixed(1)} dB`);
     // ten minutes of the drawing's noise: HOLD 300 ms never lets the gate start to close (HOLD 100 ms does, about once in 20 s)
-    const run = G.gateNoiseGrRun(-21, -40, 300, 20, 600_000, 600_000, 1);
+    const run = G.gateNoiseGrRun(-30, -40, 300, 20, 600_000, 600_000, 1);
     assert.equal(r1(run.reduce((m, g) => (g > m ? g : m), 0)), 0);
   });
   for (const speaker of [false, true]) {
@@ -292,12 +292,12 @@ describe('4. the TRY THIS numbers follow from the lab and its model', () => {
   it('the guide states exactly those readings', () => {
     const t = GUIDES.explore.tryThis;
     assert.equal(t[0], 'On SOUND EVENT 1 kHz with THRESH −35 dB, HOLD 0 ms and RLS 100 ms, try RANGE at −20, −40 and −70 dB: GR PEAK reads 20.0, 40.0, then 70.0 dB, and the quiet part on OUT gets quieter, shown smaller.');
-    assert.equal(t[1], 'With RANGE at −40 dB, drag THRESH down to −50 dB: GR PEAK falls to 0.0, because the quiet part is now over the threshold too. Drag it up to −20 dB: nothing opens the gate, and GR PEAK reads 40.0.');
+    assert.equal(t[1], 'With RANGE at −40 dB, drag THRESH down to −50 dB: GR PEAK falls to 0.0 dB, because the quiet part is now over THRESH too. Drag it up to −20 dB: nothing opens the gate, and GR PEAK reads 40.0 dB.');
     assert.equal(t[2], 'With THRESH −35 dB, RANGE −40 dB and HOLD 0 ms, set RLS to 500 ms: GR PEAK reads 32.5 dB, because the gate is not fully closed when the sound event ends.');
     // the opening state
     assert.match(GUIDES.explore.changes.join(' '), /At THRESH −35 dB, where it starts, the note opens the gate and the quiet part does not\. At −50 dB both do; at −20 dB nothing does\./);
     for (const gd of allGuides.map(([, g]) => g)) for (const k of SECTION_KEYS) assert.doesNotMatch(gd[k].join(' '), /never registers/);
-    assert.equal(GUIDES.learn.tryThis[0], 'Read the COMMON MISTAKES line about a fast RLS. Then on EXPLORE set PINK NOISE, THRESH −21 dB and RLS 20 ms FAST: the GR graph jumps up and down at HOLD 0 ms and stays at 0 dB at HOLD 300 ms.');
+    assert.equal(GUIDES.learn.tryThis[0], 'Read the COMMON MISTAKES line about a fast RLS. Then on EXPLORE set PINK NOISE, THRESH −30 dB and RLS 20 ms FAST: the GR graph jumps up and down at HOLD 0 ms and stays at 0 dB at HOLD 300 ms.');
     assert.equal(GUIDES.learn.tryThis[1], 'Read the mistake on full silence. Then on EXPLORE (SOUND EVENT 1 kHz, THRESH −35 dB, HOLD 0 ms, RLS 100 ms) try RANGE at −70 dB SILENCE, then −20 dB GENTLE: GR PEAK reads 70.0 dB, then 20.0 dB.');
     // CHECK (decision 6, 2026-11-08): HOLD is the hold-meaning answer itself, so the line points to where it is taught
     // owner 2026-11-21: 'Build all 40' (collapsed-sections proposal): the LEARN block starts closed, so the guide says open it.

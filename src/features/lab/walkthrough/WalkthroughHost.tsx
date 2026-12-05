@@ -823,7 +823,11 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
     (step: WalkStep) => {
       if (!step.done) return;
       clearShow();
-      const plan = showMePlan(step.done, stateRef.current);
+      // What the step asks for first (its `requires`, such as the SOURCE),
+      // then its own task: Gate step 6 asks for PINK NOISE first (four checks,
+      // 2026-12-05), and Show me must not drag THRESH on the wrong sound.
+      const reqs = (step.requires ?? []).map((r) => r.rule);
+      const plan = showMePlan(reqs.length ? { all: [...reqs, step.done] } : step.done, stateRef.current);
       let t0 = 0;
       for (const mv of plan) {
         const setter = setters[mv.param];

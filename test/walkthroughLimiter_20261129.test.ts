@@ -1119,7 +1119,9 @@ describe('10. the truth sheet: what a limiter does, and every number the words q
   it('PINK NOISE: GR PEAK = −20 − CEILING (25.0 at −45, 5.0 at −25, 0.0 at −20); the same noise as the Gate lab draws', () => {
     for (const rls of [30, 500]) assert.deepEqual([-45, -25, -20].map((c) => r1(L.limitNoiseGrPeakDb(c, rls))), [25, 5, 0], `RLS ${rls}`);
     for (const c of [-40, -33, -22, -18]) assert.ok(Math.abs(L.limitNoiseGrPeakDb(c, 120) - Math.max(0, -20 - c)) < 0.05, `CEILING ${c}`);
-    for (let t = 0; t < 200_000; t += 37.3) assert.equal(L.limitNoiseLevelDb(t), G.gateNoiseLevelDb(t), `${t} ms`);
+    // The same shape; the Gate's sits 9 dB lower, where the engine's gate senses the phone's pink noise (Gate four
+    // checks, 2026-12-05).
+    for (let t = 0; t < 200_000; t += 37.3) assert.ok(Math.abs(L.limitNoiseLevelDb(t) - (G.gateNoiseLevelDb(t) + (-20 - G.GATE_NOISE_TOP_DB))) < 1e-9, `${t} ms`);
   });
 });
 
