@@ -62,6 +62,11 @@ const MAX_PASSES = 140;
 export const RECHECK_MS = 7 * 24 * 60 * 60 * 1000;
 const checkedKey = (table: string) => `defs_checked:${table}`;
 const cursorKey = (table: string) => `defs_check_cursor:${table}`;
+/** The CORPUS_CONTENT_REV the saved definitions were last rechecked for
+ *  (2026-12-05, Comp A's R5B rewrite of 11,262 sentences): a new revision
+ *  rechecks at once instead of waiting out RECHECK_MS. `pending:<rev>` = that
+ *  recheck has started; a resumed run keeps its cursor. */
+const defsRevKey = (table: string) => `defs_rev:${table}`;
 /** Let the launch finish before competing with it for the network. */
 const SETTLE_MS = 8000;
 
@@ -156,11 +161,21 @@ export async function prefetchGlossary(table: CorpusTable = 'glossary_browse_v')
     // is rechecked at once.
     if (cancelled()) return;
     const last = Number(await getMeta(checkedKey(table))) || 0;
+    const defsRev = await getMeta(defsRevKey(table));
     if (downloaded && !last) {
       await setMeta(checkedKey(table), String(Date.now()));
+      await setMeta(defsRevKey(table), CORPUS_CONTENT_REV);
       return;
     }
-    if (Date.now() - last < RECHECK_MS) return;
+    const revMoved = defsRev !== CORPUS_CONTENT_REV;
+    if (!revMoved && Date.now() - last < RECHECK_MS) return;
+    // A new content revision rechecks every saved definition from the top,
+    // once: a weekly recheck already part-way through started before the
+    // server's rewrite, so its cursor is dropped.
+    if (revMoved && defsRev !== `pending:${CORPUS_CONTENT_REV}`) {
+      await setMeta(cursorKey(table), '');
+      await setMeta(defsRevKey(table), `pending:${CORPUS_CONTENT_REV}`);
+    }
     let cursor = (await getMeta(cursorKey(table))) ?? '';
     for (let pass = 0; pass < MAX_PASSES; pass += 1) {
       if (cancelled()) return;
@@ -168,6 +183,7 @@ export async function prefetchGlossary(table: CorpusTable = 'glossary_browse_v')
       if (!ids.length) {
         await setMeta(checkedKey(table), String(Date.now()));
         await setMeta(cursorKey(table), '');
+        await setMeta(defsRevKey(table), CORPUS_CONTENT_REV);
         return;
       }
       const rows = await fetchDefinitionsFor(table, ids);

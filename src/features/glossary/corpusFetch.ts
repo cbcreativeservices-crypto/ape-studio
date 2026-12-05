@@ -111,8 +111,14 @@ export async function fetchDefinitionsFor(
  *
  * ⛔ Raise this string whenever the server changes the corpus in a way that
  * keeps the term count (renamed headwords, alias-only edits, achievement moves).
+ * Raising it also starts the saved-definitions recheck at once
+ * (offlinePrefetch.ts), so rewritten definitions do not wait out the week.
+ *
+ * 2026-12-05 (Comp A, owner GO): 130 British names added to `also_called` on
+ * 110 cards (count unchanged at 30,534; searchable total 35,230) and 11,262
+ * body sentences rewritten (R5B wording).
  */
-export const CORPUS_CONTENT_REV = '2026-11-26-also-called';
+export const CORPUS_CONTENT_REV = '2026-12-05-british-names';
 export const corpusRevKey = (table: string) => `corpus_rev:${table}`;
 
 /**

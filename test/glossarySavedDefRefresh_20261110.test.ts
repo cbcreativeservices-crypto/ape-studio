@@ -42,8 +42,16 @@ describe('the weekly recheck in the background save', () => {
     assert.match(PREFETCH, /await saveDefinitions\(table, rows\);\n\s*cursor = ids\[ids\.length - 1\]/);
   });
   it('a store filled from nothing starts its clock; an older store is rechecked at once', () => {
-    assert.match(PREFETCH, /if \(downloaded && !last\) \{\n\s*await setMeta\(checkedKey\(table\), String\(Date\.now\(\)\)\);\n\s*return;/);
+    assert.match(PREFETCH, /if \(downloaded && !last\) \{\n\s*await setMeta\(checkedKey\(table\), String\(Date\.now\(\)\)\);\n\s*await setMeta\(defsRevKey\(table\), CORPUS_CONTENT_REV\);\n\s*return;/);
     assert.match(PREFETCH, /if \(!ids\.length\) break; \/\/ complete/);
+  });
+  // 2026-12-05 (Comp A: 11,262 body sentences rewritten): a new
+  // CORPUS_CONTENT_REV rechecks the saved definitions at once, from the top,
+  // once; a resumed run keeps its cursor; the finished pass records the rev.
+  it('a new content revision rechecks at once, from the top, once', () => {
+    assert.match(PREFETCH, /const revMoved = defsRev !== CORPUS_CONTENT_REV;\s*if \(!revMoved && Date\.now\(\) - last < RECHECK_MS\) return;/);
+    assert.match(PREFETCH, /if \(revMoved && defsRev !== `pending:\$\{CORPUS_CONTENT_REV\}`\) \{\s*await setMeta\(cursorKey\(table\), ''\);\s*await setMeta\(defsRevKey\(table\), `pending:\$\{CORPUS_CONTENT_REV\}`\);/);
+    assert.match(PREFETCH, /await setMeta\(cursorKey\(table\), ''\);\s*await setMeta\(defsRevKey\(table\), CORPUS_CONTENT_REV\);\s*return;/);
   });
   it('each finished pass resets the cursor and stamps the time', () => {
     assert.match(PREFETCH, /setMeta\(checkedKey\(table\), String\(Date\.now\(\)\)\);\n\s*await setMeta\(cursorKey\(table\), ''\);/);

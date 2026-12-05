@@ -174,6 +174,11 @@ const K_TERM_BATCH = 'ape:notif:termBatch';
 const K_PENDING_NEW_TERMS = 'ape:notif:pendingNewTerms';
 
 const TERM_BATCH_TTL_MS = 12 * 60 * 60 * 1000;
+/** ⛔ Equal to CORPUS_CONTENT_REV (glossary/corpusFetch.ts; a test keeps them
+ *  equal). A saved batch from another revision is fetched again, so a server
+ *  rewrite of definitions (Comp A 2026-12-05, R5B) never waits out the 12 h.
+ *  Kept as a copy so this module does not pull the glossary fetcher in. */
+export const TERM_BATCH_REV = '2026-12-05-british-names';
 /** Foreground re-syncs this close together are skipped (the only thing that
  *  would change is the idle one-shot, whose threshold is measured in days). */
 const FOREGROUND_THROTTLE_MS = 5 * 60 * 1000;
@@ -221,8 +226,8 @@ async function getTermBatch(): Promise<TermRow[] | null> {
   try {
     const raw = await AsyncStorage.getItem(K_TERM_BATCH);
     if (raw) {
-      const cached = JSON.parse(raw) as { at: number; items: TermRow[] };
-      if (Date.now() - cached.at < TERM_BATCH_TTL_MS && cached.items?.length >= 14) {
+      const cached = JSON.parse(raw) as { at: number; rev?: string; items: TermRow[] };
+      if (cached.rev === TERM_BATCH_REV && Date.now() - cached.at < TERM_BATCH_TTL_MS && cached.items?.length >= 14) {
         return cached.items;
       }
     }
@@ -245,7 +250,7 @@ async function getTermBatch(): Promise<TermRow[] | null> {
       .range(off, off + 39);
     if (error || !data?.length) return null;
     const items = shuffle(data as TermRow[]).slice(0, 14);
-    await AsyncStorage.setItem(K_TERM_BATCH, JSON.stringify({ at: Date.now(), items }));
+    await AsyncStorage.setItem(K_TERM_BATCH, JSON.stringify({ at: Date.now(), rev: TERM_BATCH_REV, items }));
     return items;
   } catch {
     return null;
