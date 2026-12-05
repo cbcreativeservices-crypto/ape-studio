@@ -122,7 +122,7 @@ import { STEREO_BASS_HZ, STEREO_HZ_ROW, STEREO_SHARE_MAX, STEREO_TONE_HZ, stereo
 import { StageGlassUnitsH, useStageTextScale } from './rack/stageAspect';
 import { compSineGrDb } from './compSineGr';
 import { LOUDNESS_STOPS, WAVE_LEVEL_STOPS, levelColor } from '../../features/tools/levelColor';
-import { compGrLevelFrac } from './compBurstGr';
+import { COMP_CYCLE_MS, COMP_DRY_LEAD_MS, compGrLevelFrac } from './compBurstGr';
 import {
   GATE_EVENT_MS,
   GATE_EVENT_PERIOD_MS,
@@ -473,7 +473,7 @@ const NOTE_FADE_STEP_DB = -1.7;
  *  `paceMs`, `paceOnMs` and `paceEnv`): it starts the tone every period,
  *  writes its level in 15 ms steps to give it the note's shape, and turns the
  *  generator OFF after 800 ms. */
-const BURST_PERIOD_MS = 3000;
+const BURST_PERIOD_MS = COMP_CYCLE_MS;
 /** THE BURST TRAVELS THROUGH (owner 2026-12-02: the still close-up read as
  *  "an alternate view of the amber version"; picked "The burst travels
  *  through"). Every 3 s, as the burst sounds, it slides IN from the left,
@@ -484,7 +484,6 @@ const BURST_PERIOD_MS = 3000;
  *  clock, so the words were not true). OUT is
  *  COMP_BURST_SPAN_MS of time wide, and IN uses the same scale. No NOW bar,
  *  no flashing COMP. */
-const COMP_TRIP_MS = 2700;
 const COMP_BURST_WIN_MS = 200;
 const COMP_BURST_DIV_MS = 25;
 /** OUT's time span on the SOUND EVENT: ONE fixed span for every RELEASE
@@ -811,13 +810,25 @@ function compSweepFrac(now: number, winMs: number): number {
   const t = now + winMs * 0.25;
   return (((t % winMs) + winMs) % winMs) / winMs;
 }
-/** Where the travelling burst's FRONT is, in px along the path IN then OUT
- *  (COMP's gap left out), u ms after it sounded; far behind the start (so
- *  nothing is drawn) once its trip is over. */
-function compTripFront(u: number, pathPx: number, sPx: number): number {
+/** Where the note's FRONT is on IN, in px from IN's left edge, u ms into the
+ *  cycle (owner 2026-12-05: "the note should start at screen left, then
+ *  repeat again as it crosses the compressor bar"). It starts at the left
+ *  edge as the DRY note sounds and reaches COMP at COMP_DRY_LEAD_MS, as the
+ *  same note sounds again through the compressor. IN's scale is its width ÷
+ *  that lead (pass `inLen / COMP_DRY_LEAD_MS` as the tape's px per ms); far
+ *  away (nothing drawn) once the note has left IN. */
+function compInFront(u: number, inLen: number): number {
   'worklet';
-  if (u < 0 || u >= COMP_TRIP_MS) return -1e9;
-  return (u / COMP_TRIP_MS) * (pathPx + BURST_ON_MS * sPx);
+  if (u < 0 || u >= COMP_DRY_LEAD_MS + BURST_ON_MS) return -1e9;
+  return (u * inLen) / COMP_DRY_LEAD_MS;
+}
+/** …and on OUT, in px along the path (IN's width, then OUT; COMP's gap left
+ *  out): nothing before the note reaches COMP, then real time, sPx px per ms,
+ *  so what OUT shows passes as you hear it. */
+function compOutFront(u: number, inLen: number, sPx: number): number {
+  'worklet';
+  if (u < COMP_DRY_LEAD_MS) return -1e9;
+  return inLen + (u - COMP_DRY_LEAD_MS) * sPx;
 }
 /** One half of the wave box for the travelling BURST: a column per unit at
  *  path position seg0 + x; the burst's time there is (front − position) ÷
@@ -4303,7 +4314,7 @@ function CompFlow({
     const g = grid.value;
     if (burst) {
       const u = ((hitNowMs(clock.value, g) % BURST_PERIOD_MS) + BURST_PERIOD_MS) % BURST_PERIOD_MS;
-      compBurstTape(p, inX0, inX1, 0, compTripFront(u, pathPx, sPx), sPx, A, mid, topLin, null, 0);
+      compBurstTape(p, inX0, inX1, 0, compInFront(u, inLen), inLen / COMP_DRY_LEAD_MS, A, mid, topLin, null, 0);
       return p;
     }
     if (ping) {
@@ -4313,7 +4324,7 @@ function CompFlow({
     }
     compSweepHalf(p, inX0, inX1, hitNowMs(clock.value, g), grWinMs, PING_PEAK, sigKind, periodMs, A, mid, topLin, null, 0);
     return p;
-  }, [clock, grid, inX0, inX1, grWinMs, sigKind, periodMs, A, mid, topLin, burst, pathPx, sPx, ping, grMsPerPx]);
+  }, [clock, grid, inX0, inX1, grWinMs, sigKind, periodMs, A, mid, topLin, burst, pathPx, sPx, ping, grMsPerPx, inLen]);
 
   /** OUT: the same, after the compressor (amber), on the same sweep. */
   const outPath = useDerivedValue(() => {
@@ -4321,7 +4332,7 @@ function CompFlow({
     const g = grid.value;
     if (burst) {
       const u = ((hitNowMs(clock.value, g) % BURST_PERIOD_MS) + BURST_PERIOD_MS) % BURST_PERIOD_MS;
-      compBurstTape(p, outX0, outX1, inLen, compTripFront(u, pathPx, sPx), sPx, A, mid, topLin, burstProf.value, mkG.value);
+      compBurstTape(p, outX0, outX1, inLen, compOutFront(u, inLen, sPx), sPx, A, mid, topLin, burstProf.value, mkG.value);
       return p;
     }
     if (ping) {
@@ -4413,7 +4424,7 @@ function CompFlow({
       // the GR at the burst's time there (0 ahead of it). No NOW bar.
       const prof = burstProf.value;
       const u = ((now % BURST_PERIOD_MS) + BURST_PERIOD_MS) % BURST_PERIOD_MS;
-      const front = compTripFront(u, pathPx, sPx);
+      const front = compOutFront(u, inLen, sPx);
       p.moveTo(gx0, COMP_GR_Y0);
       for (let c = 0; c < cols; c++) {
         const b0 = (front - (inLen + (c + 1) * cw)) / sPx;
@@ -4517,7 +4528,7 @@ function CompFlow({
   const grAtComp = useDerivedValue(() => {
     if (burst) {
       const u = ((hitNowMs(clock.value, grid.value) % BURST_PERIOD_MS) + BURST_PERIOD_MS) % BURST_PERIOD_MS;
-      const b = (compTripFront(u, pathPx, sPx) - inLen) / sPx;
+      const b = (compOutFront(u, inLen, sPx) - inLen) / sPx;
       return b < 0 ? 0 : burstGrAt(burstProf.value, b, b + 1);
     }
     return sigKind === 1 ? holdGrG.value : grBoth.value.dbNow;

@@ -73,7 +73,15 @@ export const COMP_NOTE_START_DB = COMP_NOTE_PEAK_DB;
 export const COMP_NOTE_RISE_STEP_DB = 0;
 export const COMP_NOTE_DROP_STEP_DB = (COMP_NOTE_HELD_DB - COMP_NOTE_PEAK_DB) / (COMP_NOTE_DECAY_MS / COMP_NOTE_STEP_MS);
 export const COMP_NOTE_FADE_STEP_DB = -1.7;
-const BURST_PERIOD_MS = 3000;
+/** ONE CYCLE OF THE SOUND EVENT (owner 2026-12-05: "the note should start at
+ *  screen left, then repeat again as it crosses the compressor bar"): the
+ *  note plays DRY as it starts at IN's left edge, then again, through the
+ *  compressor, COMP_DRY_LEAD_MS later, as the drawn note crosses into COMP.
+ *  It then crosses OUT (2.2 s wide) in real time, so the cycle is the lead
+ *  plus OUT's span plus the note: 1.5 + 2.2 + 0.8 = 4.5 s. */
+export const COMP_DRY_LEAD_MS = 1500;
+export const COMP_CYCLE_MS = 4500;
+const BURST_PERIOD_MS = COMP_CYCLE_MS;
 const PEAK = Math.pow(10, COMP_NOTE_PEAK_DB / 20);
 const DROP_AT = COMP_NOTE_ATTACK_MS;
 const HOLD_AT = COMP_NOTE_ATTACK_MS + COMP_NOTE_DECAY_MS;

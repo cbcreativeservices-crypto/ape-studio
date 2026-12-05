@@ -66,7 +66,7 @@ import { flangerScreenGuide } from './flangerScreenGuides';
 import { phaserScreenGuide } from './phaserScreenGuides';
 import { compressionScreenGuide } from './compressionScreenGuides';
 import { compSineGrDb } from './compSineGr';
-import { COMP_SOURCE_PEAK_DB, compBurstGrPeakDb, compNoteSchedule } from './compBurstGr';
+import { COMP_CYCLE_MS, COMP_DRY_LEAD_MS, COMP_SOURCE_PEAK_DB, compBurstGrPeakDb, compNoteSchedule } from './compBurstGr';
 import { gateScreenGuide } from './gateScreenGuides';
 import { GATE_EVENT_PEAK_DB, gateClickGrPeakDb, gateEventGrPeakDb, gateEventSchedule, gateNoiseStats } from './gateEventGr';
 import { LIMIT_EVENT_PEAK_DB, limitClickGrPeakDb, limitEventGrPeakDb, limitEventSchedule, limitNoiseGrPeakDb, limitSteadyGrDb } from './limiterEventGr';
@@ -141,11 +141,15 @@ const SRC_BURST_1K = {
   label: 'SOUND EVENT 1 kHz',
   short: 'EVENT',
   gen: { mode: GEN_MODES.sine, frequency: 1000, levelDb: COMP_SOURCE_PEAK_DB + COMP_NOTE_ENV.startDb },
-  paceMs: 3000,
+  // Owner 2026-12-05: "the note should start at screen left, then repeat
+  // again as it crosses the compressor bar": DRY first (THRESH held at 0 dB,
+  // over every note), then through the compressor as it reaches COMP.
+  paceMs: COMP_CYCLE_MS,
   paceOnMs: COMP_NOTE_ENV.offMs,
   paceEnv: COMP_NOTE_ENV,
+  paceDry: { paramId: P.thresholdDb, value: 0, againAtMs: COMP_DRY_LEAD_MS },
   walkKey: 'burst',
-  blurb: 'One 1 kHz note, once every 3 seconds, with silence between. It has a short loud start, a quieter held part and a fade at the end, like a real note. The loud start is short, so it shows what each ATTACK setting catches.',
+  blurb: 'One 1 kHz note, heard twice: first as it is, as it starts at the left of IN, then again through the compressor as it reaches COMP. It has a short loud start, a quieter held part and a fade at the end, like a real note. The loud start is short, so it shows what each ATTACK setting catches.',
 };
 const srcClick = (bpm: number) => ({ label: `CLICK ${bpm}`, short: `${bpm} BPM`, gen: { mode: GEN_MODES.click, clickBpm: bpm }, blurb: 'A dry click with silence between hits — echoes, tails and pumping have nowhere to hide.' });
 
@@ -1295,7 +1299,7 @@ const compConfig: FxLabConfig = {
   exploreCaption:
     'The compressor turns down only the part of the sound that goes over THRESH. Drag THRESH lower: the sound goes further over it, so more is turned down. ' +
     'The sound flows from left to right: IN, through COMP, and OUT. ' +
-    'With SOUND EVENT 1 kHz, one note plays every 3 seconds. It has three parts: a short loud start, a quieter held part, and a fade at the end. The CLICK travels the same way. With SINE 440 Hz and PINK NOISE, a NOW bar sweeps across. ' +
+    'With SOUND EVENT 1 kHz, each note plays twice: first as it is, as it starts at the left of IN, then again through the compressor as it reaches COMP. It has three parts: a short loud start, a quieter held part, and a fade at the end. The CLICK travels the same way. With SINE 440 Hz and PINK NOISE, a NOW bar sweeps across. ' +
     'Height shows level in dB. The dashed THRESH line is at the same level on IN and OUT. The dotted ORIGINAL PEAK line on OUT shows how high the loud start reached going in. ' +
     'The GR graph stays at 0 dB, where nothing is turned down, until the sound goes over THRESH (a hard knee). Then the ATTACK time begins and the graph dips. ' +
     'THRESH and RATIO set how deep it dips. ATTACK sets how fast it gets there: at 25 ms PUNCH the loud start gets through and the held part after it is turned down. RELEASE sets how fast it climbs back.',
@@ -1338,7 +1342,10 @@ const compConfig: FxLabConfig = {
       // of what the click default above exists for. At −40 GR kicks ~5.5 dB
       // on each hit and falls back to 0.0 (Effects.hpp DynamicsEffect,
       // re-run sample by sample in test/screenGuide_compression_20261031).
-      initial: -40,
+      // Owner 2026-12-05 ("raise the threshold and lower the default ratio to 2:1";
+      // picked −30 dB): the note's loud start goes 10 dB over, the held part 2 dB.
+      // (The CLICK note above was at ATTACK 5 ms; the opening ATTACK is 0.5 ms.)
+      initial: -30,
       // The teaching fader: ride the threshold through the −20 dBFS source and
       // watch measured GR appear on the bezel the moment you cross it.
       // The fader spans the chips, so its floor moves with them.
@@ -1354,7 +1361,7 @@ const compConfig: FxLabConfig = {
         { label: '8:1 STRONG', value: 8, blurb: 'Strong: the level barely rises past the threshold. You can hear this one working.' },
         { label: '20:1 ALMOST A WALL', value: 20, blurb: 'Almost a wall: very little gets past the threshold. Here a compressor acts like a limiter.' },
       ],
-      initial: 4,
+      initial: 2, // owner 2026-12-05: "lower the default ratio to 2:1"
       // Its own slider (owner 2026-12-02): 1:1 (no change) to 20:1, log taper (D75).
       fader: {
         min: 1, max: 20, log: true, snap: compRatioSnap,
@@ -1394,10 +1401,7 @@ const compConfig: FxLabConfig = {
         { label: '0 dB', value: 0 },
         { label: '+6 dB', value: 6 },
       ],
-      // Owner 2026-12-05 (picked "Open with MAKEUP +12"): at 0 dB the 15 dB the
-      // opening settings take off the note sounded like a mute. +12 dB gives it
-      // back: the loud start −23 dBFS, the held part −25 (IN −20 and −28).
-      initial: 12,
+      initial: 0,
       // Its own slider (owner 2026-12-02): 0 to +12 dB in half steps; 0 dB is
       // its honest home (nothing added).
       fader: { min: 0, max: 12, snap: (v) => Math.round(v * 2) / 2, format: compMakeupText, home: 0 },

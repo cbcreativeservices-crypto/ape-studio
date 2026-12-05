@@ -328,6 +328,15 @@ export type FxSourceSpec = {
    *  rise, drop and fade (compBurstGr.ts compNoteSchedule). JS only, so
    *  OTA-safe. */
   paceEnv?: { startDb: number; steps: readonly (readonly [number, number])[] };
+  /** DRY, THEN THROUGH THE EFFECT (owner 2026-12-05, Compression: "the note
+   *  should start at screen left, then repeat again as it crosses the
+   *  compressor bar"). Each period the note plays twice: first DRY, as the
+   *  drawing's note starts at IN's left edge (`paramId` held at `value`, a
+   *  setting where the effect does nothing), then again at `againAtMs`,
+   *  through the effect at the student's own setting, as the drawn note
+   *  crosses into COMP. A slider moved during the dry note is kept and sent
+   *  when the second note starts. */
+  paceDry?: { paramId: number; value: number; againAtMs: number };
   /** The source's name for the guide and its help entry when the generator
    *  mode alone cannot tell it apart (the SOUND EVENT is a sine). */
   walkKey?: string;
@@ -741,6 +750,8 @@ export function FxLabScreen({ config }: { config: FxLabConfig }) {
   // disabled the effect the newer start had just enabled.
   const wantRef = useRef(false);
   const latestRef = useRef({ sourceIdx, values });
+  /** True while a DRY note plays (paceDry): its setting is held at the dry value. */
+  const dryRef = useRef(false);
   latestRef.current = { sourceIdx, values };
   /** The live sources, for a CLICK tempo moved while a start is in flight. */
   const sourcesRef = useRef(sources);
@@ -769,6 +780,12 @@ export function FxLabScreen({ config }: { config: FxLabConfig }) {
     setGenError('');
     ApeDsp.genSet(genParamsFor(sources[sourceIdx]));
     pushAllParams(values);
+    const dryAt = sources[sourceIdx].paceDry;
+    if (dryAt) {
+      // The first note plays DRY (paceDry): set before the start, so none of it is compressed.
+      ApeDsp.fxSet(config.fxId, dryAt.paramId, dryAt.value);
+      dryRef.current = true;
+    }
     try {
       // The fence (startFenced): a mute, a stop, or a stop-all that lands
       // while the native start is in flight wins — this start never sounds on.
@@ -862,6 +879,7 @@ export function FxLabScreen({ config }: { config: FxLabConfig }) {
   const paceMode = sources[sourceIdx]?.gen.mode;
   const paceOnMs = sources[sourceIdx]?.paceOnMs ?? PACE_OFF_MS;
   const paceEnv = sources[sourceIdx]?.paceEnv;
+  const paceDry = sources[sourceIdx]?.paceDry;
   useEffect(() => {
     if (!running || !paceMs || paceMode == null) return;
     const token = ++paceRef.current;
@@ -884,26 +902,53 @@ export function FxLabScreen({ config }: { config: FxLabConfig }) {
         if (paceRef.current === token) ApeDsp.genSet({ mode: GEN_MODES.off });
       }, paceOnMs);
     };
-    // ▶ or the source pick has just started the first note at its start level
-    // (the source's own gen.levelDb): shape it from here.
-    shapeNote();
-    silenceSoon();
-    const id = setInterval(() => {
-      if (paceRef.current !== token) return;
+    const sound = () => {
       ApeDsp.genSet(paceEnv ? { mode: paceMode, levelDb: GEN_LEVEL_DB + paceEnv.startDb } : { mode: paceMode });
       shapeNote();
       silenceSoon();
+    };
+    // DRY, THEN THROUGH THE EFFECT (paceDry): the same note again at
+    // `againAtMs`, at the student's own setting.
+    let again: ReturnType<typeof setTimeout> | undefined;
+    const soundAgain = () => {
+      if (!paceDry) return;
+      again = setTimeout(() => {
+        if (paceRef.current !== token) return;
+        ApeDsp.fxSet(config.fxId, paceDry.paramId, latestRef.current.values[paceDry.paramId]);
+        dryRef.current = false;
+        sound();
+      }, paceDry.againAtMs);
+    };
+    // ▶ or the source pick has just started the first note at its start level
+    // (the source's own gen.levelDb), dry if paceDry: shape it from here.
+    shapeNote();
+    silenceSoon();
+    soundAgain();
+    const id = setInterval(() => {
+      if (paceRef.current !== token) return;
+      if (paceDry) {
+        ApeDsp.fxSet(config.fxId, paceDry.paramId, paceDry.value);
+        dryRef.current = true;
+      }
+      sound();
+      soundAgain();
     }, paceMs);
     return () => {
       paceRef.current++;
       clearInterval(id);
       if (off) clearTimeout(off);
+      if (again) clearTimeout(again);
+      // A dry note cut short gives the effect back the student's setting.
+      if (paceDry && dryRef.current) {
+        dryRef.current = false;
+        ApeDsp.fxSet(config.fxId, paceDry.paramId, latestRef.current.values[paceDry.paramId]);
+      }
       for (const t of shape) clearTimeout(t);
       // The generator keeps its level natively: a note stopped mid-fade must
       // not leave the next source (or the next lab) quiet.
       if (paceEnv) ApeDsp.genSet({ levelDb: GEN_LEVEL_DB });
     };
-  }, [running, paceMs, paceMode, paceOnMs, paceEnv]);
+  }, [running, paceMs, paceMode, paceOnMs, paceEnv, paceDry, config.fxId]);
 
   // Live GR polling — the REAL measured gain reduction (honest bezel cell).
   useEffect(() => {
@@ -924,7 +969,9 @@ export function FxLabScreen({ config }: { config: FxLabConfig }) {
   const setParam = (paramId: number, v: number) => {
     setValues((prev) => {
       const next = { ...prev, [paramId]: v };
-      if (running) {
+      // During a DRY note (paceDry) the setting waits for the second note.
+      const heldDry = dryRef.current && sources[sourceIdx]?.paceDry?.paramId === paramId;
+      if (running && !heldDry) {
         ApeDsp.fxSet(config.fxId, paramId, v);
         noteAudioActivity();
       }
@@ -939,6 +986,16 @@ export function FxLabScreen({ config }: { config: FxLabConfig }) {
     paceRef.current++; // a queued paced-burst timer never writes over the new source
     setSourceIdx(i);
     if (running) {
+      // The new source's first note is DRY if it has paceDry; leaving such a source gives the setting back.
+      const was = sources[sourceIdx].paceDry;
+      const dry = sources[i].paceDry;
+      if (dry) {
+        ApeDsp.fxSet(config.fxId, dry.paramId, dry.value);
+        dryRef.current = true;
+      } else if (was && dryRef.current) {
+        ApeDsp.fxSet(config.fxId, was.paramId, values[was.paramId]);
+        dryRef.current = false;
+      }
       ApeDsp.genSet(genParamsFor(sources[i]));
       noteAudioActivity();
       // The new mode restarts the click after the 10 ms dip: anchor it there.

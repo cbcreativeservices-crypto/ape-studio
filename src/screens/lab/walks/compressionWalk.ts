@@ -20,9 +20,12 @@
  *   Readouts (BezelReadouts cellName): THRESH → bezel:thresh, RATIO →
  *   bezel:ratio, GR → bezel:gr (LIVE: fxGrStatus while the sound plays; "— dB"
  *   stopped; on SINE with the app's sound off, a MODEL value).
- *   Opening values: thresh −40, ratio 4, attack 0.5, release 30, makeup +12
- *   (owner 2026-12-05, picked "Open with MAKEUP +12": at 0 dB the 15 dB of GR
- *   sounded like a mute, "demonstrating currently a mute, and not compression"),
+ *   Opening values (owner 2026-12-05: "raise the threshold and lower the default ratio to 2:1"):
+ *   thresh −30, ratio 2, attack 0.5, release 30, makeup 0 (no MAKEUP: "it will not convey visually
+ *   the compressed signal getting smaller"). At −30 / 2:1: GR PEAK 5.0 / 4.9 / 3.1 / 1.2 dB at ATTACK
+ *   0.5 / 5 / 25 / 100; OUT's loudest moment −25.0 / −23.0 / −20.9 / −20.2 dBFS; the held part 1.0 dB
+ *   (RELEASE 120: 1.1, 500: 2.6; GR back under 0.5 dB 0.53 / 0.60 / 1.32 s after the note starts).
+ *   The table below is at the old opening, −40 / 4:1.
  *   source 'burst' (the SOUND EVENT; owner 2026-12-02, "Yes, use BURST"), tempo 120.
  *
  * THE NUMBERS TABLE (2026-12-03, the ADSR note; every number the words quote
@@ -62,11 +65,7 @@
  *     the fade, 9.0 / 9.1 / 11.4 dB (a slow RELEASE keeps it turned down more
  *     than its own level calls for); GR back under 0.5 dB about 0.7 / 0.9 /
  *     2.1 s after the note starts; OUT's fixed span is 2.2 s.
- *   MAKEUP: OUT louder by exactly MAKEUP; GR unchanged. The numbers above are
- *     at MAKEUP 0; the lab opens at +12 (2026-12-05), so OUT's loudest moment
- *     reads −22.9 / −18.2 / −11.6 / −9.0 dBFS there, and at ATTACK 0.5 the loud
- *     start comes out at −23 dBFS (IN −20) and the held part at −25 (IN −28):
- *     flattened, the start held down and the body brought up.
+ *   MAKEUP: OUT louder by exactly MAKEUP; GR unchanged.
  *   The phone's engine today (Effects.hpp smooths the LEVEL, not the GR) reads
  *     a little differently at slow ATTACK: the native change is on the build
  *     queue (must-do E5).
@@ -161,17 +160,17 @@ const NEEDS = {
   burst: { rule: { state: 'source', eq: 'burst' }, restore: 'To see each sound event and how far it is turned down, tap SOURCE and pick SOUND EVENT 1 kHz (kilohertz).', tap: ['key:src', 'chip:src'] },
   /** Steps 3–4 quote the steady tone's GR. */
   sine: { rule: { state: 'source', eq: 'sine' }, restore: 'Tap SOURCE and pick SINE 440 Hz (hertz), the steady tone.', tap: ['key:src', 'chip:src'] },
-  /** "3–5 dB" and "about 1 dB lower" hold at −40 only (−35: 1.7 dB, −45: 9.2 dB). */
-  thresh40: { rule: { param: 'thresh', eq: -40 }, restore: 'Drag the THRESH (THRESHOLD) slider back to −40 dB (decibels), the level this step uses.', tap: ['lane:thresh'] },
-  /** GR PEAK 15.0 and "about 9 dB on the held part" hold at 4:1 only (2:1: 10.0 and 6.0, 8:1: 17.5 and 10.5). */
-  ratio4: { rule: { param: 'ratio', near: 4, tol: 0.25 }, restore: 'Drag the RATIO slider back to 4:1, the setting this step uses.', tap: ['lane:ratio'] },
+  /** Owner 2026-12-05 ("raise the threshold and lower the default ratio to 2:1"; picked −30 dB):
+   *  GR PEAK 5.0 and "about 1 dB on the held part" hold at THRESH −30 only (−35: 7.5 and 3.5, −25: 2.5 and 0). */
+  thresh30: { rule: { param: 'thresh', eq: -30 }, restore: 'Drag the THRESH (THRESHOLD) slider back to −30 dB (decibels), the level this step uses.', tap: ['lane:thresh'] },
+  /** …and at 2:1 only (4:1: 7.5 and 1.5, 8:1: 8.8 and 1.8). */
+  ratio2: { rule: { param: 'ratio', near: 2, tol: 0.25 }, restore: 'Drag the RATIO slider back to 2:1, the setting this step uses.', tap: ['lane:ratio'] },
   /** "About 9 dB on the held part" holds at RELEASE 30 ms only (120 ms: 9.1,
    *  500 ms: 11.4). The SINE steps quote the opening RELEASE 30 (as they
    *  always quoted the opening value). */
   release30: { rule: { param: 'release', eq: 30 }, restore: 'Tap SPEED and, under RELEASE, pick 30 ms (milliseconds), the setting this step uses.', tap: ['key:env', 'chip:release'] },
-  /** The opening +12 dB (2026-12-05): step 1's "the loud start is lower in volume, shown smaller than on IN"
-   *  (−23 dBFS against −20 at ATTACK 0.5) holds there; above about +15 dB it would not. */
-  makeup12: { rule: { param: 'makeup', near: 12, tol: 0.25 }, restore: 'Drag the MAKEUP slider back to +12 dB (decibels), the setting this step uses.', tap: ['lane:makeup'] },
+  /** +6 dB draws the burst bigger on OUT ("drawn smaller than on IN" holds at 0 dB). */
+  makeup0: { rule: { param: 'makeup', near: 0, tol: 0.25 }, restore: 'Drag the MAKEUP slider back to 0 dB (decibels), the setting this step uses.', tap: ['lane:makeup'] },
 } satisfies Record<string, Requirement>;
 
 /**
@@ -219,7 +218,7 @@ export const COMPRESSION_WALK: Walk | undefined = {
         // ("so it comes out lower in volume, shown smaller in the display"). The same afternoon it was rewritten
         // to describe the note's shape and his words were dropped; he caught it ("I fixed this text before - it
         // read correct"). Do not reword it. A new fact goes on another card, or is put to the owner first.
-        line: 'On the display, each sound event goes IN, through COMP, and OUT. Over the dashed THRESH (THRESHOLD) line it is turned down: its loud start comes out lower in volume, shown smaller on OUT.',
+        line: 'On the display, each sound event goes IN, through COMP, and OUT. Over the dashed THRESH (THRESHOLD) line it is turned down: lower in volume, shown smaller on OUT.',
         introduces: ['display'],
         requires: [BURST_ON_GLASS],
       },
@@ -287,7 +286,7 @@ export const COMPRESSION_WALK: Walk | undefined = {
       tapTargets: ['lane:thresh'],
       requires: [BURST_ON_GLASS],
       // Rule 57 (owner 2026-12-03): RATIO shows nothing with THRESH high.
-      nextRequires: [{ rule: { param: 'thresh', max: -40 }, restore: 'Before NEXT, drag THRESH back down to −40 dB or lower, so the sound event goes over it and RATIO has something to turn down.', tap: ['lane:thresh'] }],
+      nextRequires: [{ rule: { param: 'thresh', max: -30 }, restore: 'Before NEXT, drag THRESH back down to −30 dB or lower, so the sound event goes over it and RATIO has something to turn down.', tap: ['lane:thresh'] }],
     },
     // RATIO and MAKEUP are sliders (owner 2026-12-02): like THRESH, the card
     // puts its slider on the lane (rule 42) and lights the parts it moves.
@@ -300,7 +299,7 @@ export const COMPRESSION_WALK: Walk | undefined = {
       tapTargets: ['lane:ratio'],
       requires: [BURST_ON_GLASS],
       // Rule 57: at 1:1 nothing is turned down, so SPEED would show nothing.
-      nextRequires: [{ rule: { param: 'ratio', min: 4 }, restore: 'Before NEXT, drag RATIO back up to 4:1 or higher, so the sound is turned down and the SPEED settings can be seen on the GR graph.', tap: ['lane:ratio'] }],
+      nextRequires: [{ rule: { param: 'ratio', min: 2 }, restore: 'Before NEXT, drag RATIO back up to 2:1 or higher, so the sound is turned down and the SPEED settings can be seen on the GR graph.', tap: ['lane:ratio'] }],
     },
     // The knee (the HARD KNEE label, owner 2026-12-03: "Yes, add it"). A knee is about LEVEL, not time: the
     // full RATIO applies as soon as the level is over THRESH. A first draft called it a "sharp start", which
@@ -333,7 +332,7 @@ export const COMPRESSION_WALK: Walk | undefined = {
       id: 'makeup',
       anchor: ['lane:makeup', 'key:makeup', 'comp.out', 'comp.gr'],
       title: 'MAKEUP',
-      line: 'MAKEUP turns the sound up after the compressor. At 0 dB (decibels) it adds nothing. Drag the MAKEUP slider to 0 dB. The sound event comes out quieter, shown smaller, but the GR graph stays the same.',
+      line: 'MAKEUP turns the sound up after the compressor. At 0 dB (decibels) it adds nothing. Drag the MAKEUP slider to +12 dB. The sound event comes out louder, shown bigger, but the GR graph stays the same.',
       introduces: ['lane:makeup', 'key:makeup'],
       tapTargets: ['lane:makeup'],
       requires: [],
@@ -375,12 +374,12 @@ export const COMPRESSION_WALK: Walk | undefined = {
       doneLine: 'You played the sound event.',
       // The SOURCE is not in the done rule: there it would never be asked for
       // first (requires.ts), and NEEDS.burst is part of the step's rule anyway.
-      done: { all: [{ param: 'thresh', eq: -40 }, { param: 'attack', eq: 0.5 }, { state: 'playing' }] },
+      done: { all: [{ param: 'thresh', eq: -30 }, { param: 'attack', eq: 0.5 }, { state: 'playing' }] },
       keep: [
-        { rule: { param: 'thresh', eq: -40 }, hint: 'First, drag the THRESH slider to −40 dB.' },
+        { rule: { param: 'thresh', eq: -30 }, hint: 'First, drag the THRESH slider to −30 dB.' },
         { rule: { param: 'attack', eq: 0.5 }, hint: 'First, tap SPEED and, under ATTACK, pick 0.5 ms FAST.' },
       ],
-      requires: [NEEDS.burst, NEEDS.thresh40, NEEDS.ratio4, NEEDS.release30, NEEDS.makeup12],
+      requires: [NEEDS.burst, NEEDS.thresh30, NEEDS.ratio2, NEEDS.release30, NEEDS.makeup0],
       tapTargets: ['lane:thresh', 'key:env', 'chip:attack', 'play'],
       anchor: ['play', 'comp.in'],
       noticeAnchor: ['comp.gr', 'comp.out', 'bezel:gr'],
@@ -396,11 +395,11 @@ export const COMPRESSION_WALK: Walk | undefined = {
     {
       id: 'compression.attack',
       doneLine: 'You picked ATTACK 25 ms PUNCH, then 0.5 ms FAST.',
-      done: { all: [{ param: 'thresh', eq: -40 }, { seq: [{ param: 'attack', eq: 25 }, { param: 'attack', eq: 0.5 }] }] },
-      keep: [{ rule: { param: 'thresh', eq: -40 }, hint: 'First, drag the THRESH slider to −40 dB.' }],
+      done: { all: [{ param: 'thresh', eq: -30 }, { seq: [{ param: 'attack', eq: 25 }, { param: 'attack', eq: 0.5 }] }] },
+      keep: [{ rule: { param: 'thresh', eq: -30 }, hint: 'First, drag the THRESH slider to −30 dB.' }],
       // No RELEASE requirement (2026-12-03 evening): this NOTICE holds at every RELEASE (it no longer quotes
       // "about 9 dB"), and the RELEASE step, next, changes RELEASE while this NOTICE is still on its card.
-      requires: [NEEDS.burst, NEEDS.ratio4, NEEDS.makeup12],
+      requires: [NEEDS.burst, NEEDS.ratio2, NEEDS.makeup0],
       tapTargets: ['lane:thresh', 'key:env', 'chip:attack'],
       anchor: ['key:env', 'comp.gr', 'comp.out'],
       noticeAnchor: ['comp.gr', 'comp.out'],
@@ -417,18 +416,18 @@ export const COMPRESSION_WALK: Walk | undefined = {
     {
       id: 'compression.release',
       doneLine: 'You picked RELEASE 500 ms, then 30 ms.',
-      done: { all: [{ param: 'thresh', eq: -40 }, { param: 'attack', eq: 0.5 }, { seq: [{ param: 'release', eq: 500 }, { param: 'release', eq: 30 }] }] },
+      done: { all: [{ param: 'thresh', eq: -30 }, { param: 'attack', eq: 0.5 }, { seq: [{ param: 'release', eq: 500 }, { param: 'release', eq: 30 }] }] },
       keep: [
-        { rule: { param: 'thresh', eq: -40 }, hint: 'First, drag the THRESH slider to −40 dB.' },
+        { rule: { param: 'thresh', eq: -30 }, hint: 'First, drag the THRESH slider to −30 dB.' },
         { rule: { param: 'attack', eq: 0.5 }, hint: 'First, tap SPEED and, under ATTACK, pick 0.5 ms FAST.' },
       ],
-      requires: [NEEDS.burst, NEEDS.ratio4, NEEDS.makeup12],
+      requires: [NEEDS.burst, NEEDS.ratio2, NEEDS.makeup0],
       tapTargets: ['lane:thresh', 'key:env', 'chip:attack', 'chip:release'],
       anchor: ['key:env', 'comp.gr', 'comp.out'],
       noticeAnchor: ['comp.gr', 'comp.out'],
     },
     // 4 · "Tap SPEED and, under ATTACK, pick 5 ms. Then set SOURCE to SINE
-    // 440 Hz, RATIO to 4:1 MEDIUM and THRESH to −30 dB. Then drag THRESH up to
+    // 440 Hz, RATIO to 2:1 (4:1 before 2026-12-05, the old opening) and THRESH to −30 dB. Then drag THRESH up to
     // −20 dB." The GR readout on the tone (the MODEL while stopped): no ▶ needed. THRESH moves in whole
     // dB: tol 0.5 accepts exactly −30, then −20 (the NOTICE's numbers: −29
     // reads 6.8, −31 8.3; at −20 the tone no longer crosses).
@@ -439,7 +438,7 @@ export const COMPRESSION_WALK: Walk | undefined = {
         all: [
           { param: 'attack', eq: 5 },
           { state: 'source', eq: 'sine' },
-          { param: 'ratio', near: 4, tol: 0.25 },
+          { param: 'ratio', near: 2, tol: 0.25 },
           { seq: [{ param: 'thresh', near: -30, tol: 0.5 }, { param: 'thresh', near: -20, tol: 0.5 }] },
         ],
       },
@@ -467,8 +466,7 @@ export const COMPRESSION_WALK: Walk | undefined = {
       anchor: ['lane:thresh', 'bezel:thresh', 'lane:ratio', 'bezel:ratio', 'bezel:gr', 'comp.gr'],
       noticeAnchor: ['bezel:gr', 'comp.ladder', 'comp.gr'],
     },
-    // 6 · "Drag the MAKEUP slider down to +6 dB." (2026-12-05: the lab opens at +12, so the step
-    // goes down; it was "up to +6 dB" from 0.) OUT shrinks on
+    // 6 · "Tap MAKEUP and pick +6 dB from its row of settings." OUT grows on
     // any source; "GR stays the same" reads on the GR readout, playing or stopped (the MODEL): no ▶ needed.
     {
       id: 'compression.makeup',
