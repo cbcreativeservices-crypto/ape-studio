@@ -20,7 +20,7 @@ import { useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { labProbe } from '../../features/lab/labProbe';
 import { Animated, Easing, LayoutAnimation, Platform, Pressable, ScrollView, StyleSheet, Text, View, type GestureResponderEvent } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { useNavigation } from '@react-navigation/native';
+import { NavigationRouteContext, useNavigation } from '@react-navigation/native';
 import { useAudioOutputGate } from '../../features/audio/AudioOutputGate';
 import { markSoundAsk } from '../../features/audio/soundSafetyAck';
 import { rootModalHoldMs } from '../../components/DimModal';
@@ -606,7 +606,14 @@ export function LabShell({
   // ONE first-visit surface (owner 2026-11-29): on LEARN the walk's opening
   // card takes the intro card's slot; START ON EXPLORE › hands the walk over.
   const walkOpenerOn = !!walk && !!rack && mode === 'learn';
-  const [walkSession] = useState(() => `${Date.now()}:${Math.random()}`);
+  // THE VISIT = THIS SCREEN ON THE STACK (owner 2026-12-05: "having to agree to turn on sound lost my spot
+  // in the guide. it did not return to the step i was on"): the guide's hand-over is keyed by the screen's
+  // route key, so the step survives anything that remounts the lab while the learner stays on it (a gate
+  // above the lab re-rendering it, a hold page for a beat). A per-mount id was lost with the mount, the one
+  // resume had been used, and the guide was gone. Leaving and coming back is a new route key: a new visit.
+  const routeKey = useContext(NavigationRouteContext)?.key;
+  const [mountSession] = useState(() => `${Date.now()}:${Math.random()}`);
+  const walkSession = routeKey ? `route:${routeKey}` : mountSession;
   /**
    * Already passed on an earlier visit?
    *

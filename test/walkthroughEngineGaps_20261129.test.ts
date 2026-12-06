@@ -828,8 +828,19 @@ describe('G4. a walk survives its host remounting within the same lab visit', ()
     const host = code('src/features/lab/walkthrough/WalkthroughHost.tsx');
     assert.match(host, /if \(r && visit != null && r\.view\(\)\.kind !== 'free'\) setWalkHandoff\(\{ walkId: walkIdRef\.current, session: visit, at: r\.at\(\) \}\);\s*endRef\.current\('left'\);/);
     assert.match(host, /const \[handoffAt\] = useState\(\(\) => takeWalkHandoff\(walk\.id, session\)\);/);
-    // A new visit has a new session (LabShell's walkSession), so it takes nothing.
-    assert.match(code('src/screens/lab/LabShell.tsx'), /const \[walkSession\] = useState\(\(\) => `\$\{Date\.now\(\)\}:\$\{Math\.random\(\)\}`\);/);
+    // A new visit has a new session (LabShell's walkSession = the screen's route key), so it takes nothing.
+    const shell = code('src/screens/lab/LabShell.tsx');
+    assert.match(shell, /const routeKey = useContext\(NavigationRouteContext\)\?\.key;/);
+    assert.match(shell, /const walkSession = routeKey \? `route:\$\{routeKey\}` : mountSession;/);
+  });
+  it('LOST SPOT (owner 2026-12-05, "having to agree to turn on sound lost my spot in the guide"): the lab itself remounting on the same screen keeps the step', () => {
+    // The hand-over is keyed by the screen (route key), never by one mount of the lab: a remounted
+    // LabShell on the same screen carries on at the same step; leaving the screen is a new key.
+    const shell = code('src/screens/lab/LabShell.tsx');
+    assert.doesNotMatch(shell, /const \[walkSession\] = useState/);
+    assert.match(shell, /import \{ NavigationRouteContext, useNavigation \} from '@react-navigation\/native';/);
+    const WF = code('src/features/lab/walkthrough/walkFocus.ts');
+    assert.match(WF, /if \(!h \|\| h\.walkId !== walkId \|\| h\.session !== session\) return null;/);
   });
 });
 
