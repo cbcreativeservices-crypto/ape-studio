@@ -728,6 +728,12 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-12-06 09:02 · ccode · 2a30ee11
+changed: docs: next store build gains a 'phone volume at 0' warning (owner 2026-12-06); must-do E5 [MD:E5]
+affects other side: nothing (docs only; a native item queued for the next store build)
+needs: nothing
+
+
 ### 2026-12-05 18:02 · ccode · f54c02f0
 changed: Guides keep the learner's step when the lab page remounts: hand-over keyed by the screen's route key (owner 2026-12-05, lost spot after the sound ask) [MD:D91]
 affects other side: nothing (app JS only; guide hand-over keyed by the screen route key)

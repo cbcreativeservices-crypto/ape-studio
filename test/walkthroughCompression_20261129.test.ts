@@ -817,8 +817,8 @@ describe('9. the lab’s CURRENT words, pinned: a content.ts change re-checks th
       // held part about 9; at 50 ms PUNCH the loud start gets through and the held part after it is turned down
       // (owner: "that way the 50 ms PUNCH setting shows the transient pass above and then compress the signal after it").
       'GR PEAK reads 15.0 dB: the GR graph dips deepest at the loud start. On the held part it stays about 9 dB down, then climbs back to 0 dB. On OUT, the sound is lower in volume, shown smaller than on IN.',
-      'At 50 ms PUNCH, the first moments of the loud start get through: on OUT they come out louder than at FAST, shown taller. Then the held part is turned down. At 0.5 ms FAST, they are turned down too.',
-      'At 500 ms, the GR graph climbs back slowly: it is not yet at 0 dB when the sound event ends. The held part comes out lower in volume than at 30 ms, shown smaller. At 30 ms, the graph climbs back fast.',
+      'At ATTACK 50 ms PUNCH, the loud start gets through before it is turned down: on OUT it is shown tall. At ATTACK 0.5 ms FAST, the loud start is turned down right away: on OUT it is shown short.',
+      'At RELEASE 500 ms, the GR graph climbs back slowly. The held part comes out lower in volume than at RELEASE 30 ms, shown smaller on OUT. At RELEASE 30 ms, the GR graph climbs back fast.',
       'At −30 dB, GR stays at about 6 dB. At −20 dB it falls to 0.0.',
       'GR reads about 4, 6, 7, then 8 dB. It never passes 10 dB, the amount the tone goes over THRESH.',
       'The sound comes out louder, shown bigger on OUT, but GR stays the same.',
@@ -827,8 +827,8 @@ describe('9. the lab’s CURRENT words, pinned: a content.ts change re-checks th
   it('the WHYs as content.ts has them (age-13 pass, rule 34): ATTACK, RELEASE, THRESH, RATIO and MAKEUP in everyday words', () => {
     assert.deepEqual(src.map((s: { why: string }) => s.why), [
       'At RATIO 4:1, every 4 dB over THRESH comes out as 1 dB over. The loud start is 20 dB over and is turned down 15 dB. The held part is 12 dB over and is turned down 9 dB. Loud and quiet parts come out closer together.',
-      'The ATTACK time begins when the sound goes over THRESH. It sets how fast the compressor turns the sound down. At 50 ms, the first moments of the loud start get through before being turned down. On a drum, that strong start is called punch.',
-      'RELEASE sets how fast the compressor lets go: how fast it stops turning the sound down when the sound gets quieter. At 500 ms it lets go slowly, so the held part is turned down more than its own 9 dB: GR is left over from the loud start.',
+      'The ATTACK time begins when the sound goes over THRESH. It sets how fast the compressor turns the sound down. At ATTACK 50 ms, the loud start gets through before it is turned down. On a drum, that strong start is called punch.',
+      'RELEASE sets how fast the compressor stops turning the sound down. At RELEASE 500 ms, the GR from the loud start is still there when the held part comes, so the held part is turned down more than the 9 dB it gets at RELEASE 30 ms.',
       'The tone’s loudest moments are near −20 dBFS. With THRESH at −20 dB, nothing goes over it, so the compressor turns nothing down.',
       'A higher RATIO turns down more of the part that goes over THRESH. But it can only turn down that part, so GR never passes 10 dB.',
       'MAKEUP turns the sound up after the compressor. It changes how loud you hear it, not how much is turned down.',
@@ -1332,9 +1332,9 @@ describe('19. the GR graph has no FULL GR line; ATTACK is a speed', () => {
   it('the words say ATTACK begins once the sound is over THRESH and is a speed; at 50 ms PUNCH the loud start gets through', () => {
     // "most of it gets through" was false (the loud start lasts 40 ms, longer than the 25 ms ATTACK): it gets
     // through before it is FULLY turned down. The owner's words: "attack time BEGINS then".
-    assert.equal(step('compression.attack').why, 'The ATTACK time begins when the sound goes over THRESH. It sets how fast the compressor turns the sound down. At 50 ms, the first moments of the loud start get through before being turned down. On a drum, that strong start is called punch.');
+    assert.equal(step('compression.attack').why, 'The ATTACK time begins when the sound goes over THRESH. It sets how fast the compressor turns the sound down. At ATTACK 50 ms, the loud start gets through before it is turned down. On a drum, that strong start is called punch.');
     assert.doesNotMatch(step('compression.attack').why, /most of it/);
-    assert.equal(step('compression.attack').notice, 'At 50 ms PUNCH, the first moments of the loud start get through: on OUT they come out louder than at FAST, shown taller. Then the held part is turned down. At 0.5 ms FAST, they are turned down too.');
+    assert.equal(step('compression.attack').notice, 'At ATTACK 50 ms PUNCH, the loud start gets through before it is turned down: on OUT it is shown tall. At ATTACK 0.5 ms FAST, the loud start is turned down right away: on OUT it is shown short.');
     // the numbers of the old 50 ms burst are gone from every learner line
     for (const t of [...walk.tour.map((c) => c.line), ...(LAB_LESSONS.compression.steps ?? []).flatMap((s: { do: string; notice: string; why: string }) => [s.do, s.notice, s.why])]) assert.doesNotMatch(t, /14\.6|12\.7|8\.1/, t);
   });

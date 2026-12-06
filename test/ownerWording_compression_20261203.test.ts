@@ -116,8 +116,8 @@ const OWNER_DO = {
 /** The RELEASE step: every line of it is NEW (the owner asked for the step; he has not read its words). */
 const NEW_RELEASE_STEP = {
   do: 'Tap SPEED and, under RELEASE, pick 500 ms. Watch one sound event go through. Then pick 30 ms.',
-  notice: 'At 500 ms, the GR graph climbs back slowly: it is not yet at 0 dB when the sound event ends. The held part comes out lower in volume than at 30 ms, shown smaller. At 30 ms, the graph climbs back fast.',
-  why: 'RELEASE sets how fast the compressor lets go: how fast it stops turning the sound down when the sound gets quieter. At 500 ms it lets go slowly, so the held part is turned down more than its own 9 dB: GR is left over from the loud start.',
+  notice: 'At RELEASE 500 ms, the GR graph climbs back slowly. The held part comes out lower in volume than at RELEASE 30 ms, shown smaller on OUT. At RELEASE 30 ms, the GR graph climbs back fast.',
+  why: 'RELEASE sets how fast the compressor stops turning the sound down. At RELEASE 500 ms, the GR from the loud start is still there when the held part comes, so the held part is turned down more than the 9 dB it gets at RELEASE 30 ms.',
 };
 const NEW_STEPS: Record<number, { notice: string; why: string }> = {
   1: {
@@ -125,8 +125,8 @@ const NEW_STEPS: Record<number, { notice: string; why: string }> = {
     why: 'At RATIO 4:1, every 4 dB over THRESH comes out as 1 dB over. The loud start is 20 dB over and is turned down 15 dB. The held part is 12 dB over and is turned down 9 dB. Loud and quiet parts come out closer together.',
   },
   2: {
-    notice: 'At 50 ms PUNCH, the first moments of the loud start get through: on OUT they come out louder than at FAST, shown taller. Then the held part is turned down. At 0.5 ms FAST, they are turned down too.',
-    why: 'The ATTACK time begins when the sound goes over THRESH. It sets how fast the compressor turns the sound down. At 50 ms, the first moments of the loud start get through before being turned down. On a drum, that strong start is called punch.',
+    notice: 'At ATTACK 50 ms PUNCH, the loud start gets through before it is turned down: on OUT it is shown tall. At ATTACK 0.5 ms FAST, the loud start is turned down right away: on OUT it is shown short.',
+    why: 'The ATTACK time begins when the sound goes over THRESH. It sets how fast the compressor turns the sound down. At ATTACK 50 ms, the loud start gets through before it is turned down. On a drum, that strong start is called punch.',
   },
 };
 
@@ -164,7 +164,7 @@ describe('2. the lines written after his last review are listed as NEW, so a cha
   });
   it('NEW · step 3, RELEASE (owner 2026-12-03: "Yes, add it"): its DO, NOTICE and WHY', () => {
     assert.deepEqual(steps[2], NEW_RELEASE_STEP);
-    assert.match(steps[2].notice, /lower in volume than at 30 ms, shown smaller/, 'quieter is said with its picture, and "than what"');
+    assert.match(steps[2].notice, /lower in volume than at RELEASE 30 ms, shown smaller on OUT/, 'quieter is said with its picture, and "than what"');
   });
 });
 
@@ -197,7 +197,7 @@ describe('3. his corrections stay corrected, in every card and step', () => {
     assert.match(card('peak'), /lower in volume, shown smaller/);
     assert.match(steps[0].notice, /lower in volume, shown smaller than on IN/);
     assert.match(card('makeup'), /louder, shown bigger/);
-    assert.match(steps[1].notice, /on OUT they come out louder than at FAST, shown taller/);
+    assert.match(steps[1].notice, /At ATTACK 0\.5 ms FAST, the loud start is turned down right away: on OUT it is shown short/);
   });
   it('no card is a string of fragments: every sentence of a tour card has a verb-length body, no "LABEL: fragment."', () => {
     for (const c of walk.tour) {
