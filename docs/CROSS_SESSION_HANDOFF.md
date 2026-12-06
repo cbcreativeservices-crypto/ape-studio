@@ -728,6 +728,12 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-12-05 17:02 · ccode · 22afd153
+changed: Compression: no vibration tick on guide steps, MAKEUP held at 0 on the dry note, PUNCH 50 ms, rule 72 no compressor hold [MD:D91]
+affects other side: nothing (JS and learner text only; the guide-step vibration tick is gone in every lab's guide)
+needs: nothing
+
+
 ### 2026-12-05 16:04 · ccode · c40569a2
 changed: Compression: the white NOW line crosses IN, COMP and OUT at one steady speed (owner 2026-12-05) [MD:D91]
 affects other side: nothing (lab drawing and note timing; no server, no learner text)
