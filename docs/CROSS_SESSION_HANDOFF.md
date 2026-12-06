@@ -728,6 +728,11 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-12-06 10:25 · ccode · 9da60e81
+changed: Guides: ‹ BACK on step cards, listen cards and the end card (all labs, shared engine); Compression step 1-3 NOTICE + ORIGINAL PEAK card say what is HEARD, not only what is shown; rulebook rule 74 [MD:D91]
+affects other side: nothing (JS and learner text only; not published)
+needs: owner review on the phone; HOLD: his locked RATIO card + step 4/5 NOTICE proposals; then sweep the other labs (rules 73 + 74) [MD:D91]
+
 ### 2026-12-06 09:40 · ccode · e766512e
 changed: Compression guide steps 2-3 NOTICE/WHY name every setting in full, no unclear it/they (owner 2026-12-06: "than at FAST" hard to follow); rulebook rule 73 no shorthand references [MD:D91]
 affects other side: nothing (learner text only; not published; phone shows it after a reload)
