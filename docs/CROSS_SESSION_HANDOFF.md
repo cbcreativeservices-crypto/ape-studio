@@ -728,6 +728,12 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-12-06 15:20 · ccode · eece06d4
+changed: Lab guides sweep, rules 73 + 74: 158 lines in 11 guides name the full setting and say what is heard (owner 2026-12-06: "Sweep other labs") [MD:D91]
+affects other side: nothing (learner text only; not published)
+needs: nothing from A; the owner reviews the sweep and its HOLDs [MD:D91] (Downloads/2026-12-06_LAB_GUIDES_SWEEP_RULES_73_74.md)
+
+
 ### 2026-12-06 10:50 · ccode · b47bd8e4
 changed: Compression guide: the owner's locked RATIO card and step 4/5 NOTICE now say what is heard (owner 2026-12-06: "Yes, apply them", rule 74) [MD:D91]
 affects other side: nothing (learner text only; not published)
