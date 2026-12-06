@@ -728,6 +728,12 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-12-05 16:04 · ccode · c40569a2
+changed: Compression: the white NOW line crosses IN, COMP and OUT at one steady speed (owner 2026-12-05) [MD:D91]
+affects other side: nothing (lab drawing and note timing; no server, no learner text)
+needs: nothing
+
+
 ### 2026-12-05 15:42 · ccode · b714fc5c
 changed: Compression: the white NOW line stays on screen, IN -> COMP -> OUT, then waits at the right (owner 2026-12-05) [MD:D91]
 affects other side: nothing (lab drawing only; no server, no learner text)
