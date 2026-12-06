@@ -100,7 +100,7 @@ export const COMPRESSION_SCREEN_GUIDES: Record<CompressionScreenId, ScreenGuide>
       'A gate or expander works on the other side of the threshold, below it. A limiter is compression with the ratio turned all the way up.',
     ],
     tryThis: [
-      'Set SOURCE to SINE 440 Hz, tap ▶ and put THRESH at −30 dB: GR holds at about 7 dB. Drag THRESH up to −20 dB: GR falls to 0.0, because the tone no longer crosses the threshold.',
+      'Set SOURCE to SINE 440 Hz, tap ▶ and put THRESH at −30 dB: GR stays at about 7 dB. Drag THRESH up to −20 dB: GR falls to 0.0, because the tone no longer crosses the threshold.',
       'Back at −30 dB, drag RATIO: 2:1 about 4 dB, 4:1 about 6, 8:1 about 7, 20:1 about 8 — never past the 10 dB the tone peaks over the threshold.',
       'On SOUND EVENT 1 kHz at THRESH −40 dB, step ATTACK from 0.5 ms FAST to 50 ms PUNCH: the loud start comes out about 13 dB louder and GR PEAK falls from 15.0 to 9.0 dB. The held part stays turned down.',
     ],

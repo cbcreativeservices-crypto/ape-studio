@@ -282,7 +282,7 @@ describe('4. the TRY THIS numbers follow from the lab and the engine', () => {
   it('the guide states exactly those readings', async () => {
     const G = await import('../src/screens/lab/compBurstGr.ts');
     const t = GUIDES.explore.tryThis;
-    assert.match(t[0], /THRESH at −30 dB: GR holds at about 7 dB\. Drag THRESH up to −20 dB: GR falls to 0\.0/);
+    assert.match(t[0], /THRESH at −30 dB: GR stays at about 7 dB\. Drag THRESH up to −20 dB: GR falls to 0\.0/);
     // RATIO is a slider since owner 2026-12-02.
     assert.match(t[1], /drag RATIO: 2:1 about 4 dB, 4:1 about 6, 8:1 about 7, 20:1 about 8/);
     assert.match(COMP, /fader: \{\s*min: 1, max: 20, log: true, snap: compRatioSnap,/);
