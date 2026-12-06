@@ -728,6 +728,18 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-12-05 18:02 · ccode · f54c02f0
+changed: Guides keep the learner's step when the lab page remounts: hand-over keyed by the screen's route key (owner 2026-12-05, lost spot after the sound ask) [MD:D91]
+affects other side: nothing (app JS only; guide hand-over keyed by the screen route key)
+needs: nothing; owner to check on the phone: accept sound mid-guide, the step stays
+
+
+### 2026-12-05 17:39 · ccode · 10714d9c
+changed: Guides: one "First" per step even as the card rewrites itself; Compression HARD KNEE card hides RATIO; hidden parts take no touches [MD:D91]
+affects other side: nothing (app JS only; shared guide engine + Compression walk)
+needs: nothing
+
+
 ### 2026-12-05 17:17 · ccode · 3d34fda7
 changed: Compression EXPLORE: "GR holds at about 7 dB" -> "GR stays at about 7 dB" (rule 72, a compressor has no hold) [MD:D91]
 affects other side: nothing (one learner line)
