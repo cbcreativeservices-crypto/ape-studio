@@ -60,8 +60,8 @@ const OWNER_CARDS: Record<string, { line: string; owner: string }> = {
     owner: 'read and passed 2026-12-03',
   },
   ratio: {
-    line: 'RATIO sets how hard the compressor turns down what goes over THRESH. 1:1 turns nothing down. Drag the RATIO slider from 1:1 to 20:1. At 20:1 the sound comes out near the dashed THRESH line.',
-    owner: '"at 20:1 setting, the waveform up top should not be going past the threshold level" · read and passed 2026-12-03',
+    line: 'RATIO sets how hard the compressor turns down what goes over THRESH. 1:1 turns nothing down. Drag the RATIO slider from 1:1 to 20:1. At 20:1 the loud parts sound just over THRESH, shown near its line.',
+    owner: '"at 20:1 setting, the waveform up top should not be going past the threshold level" · read and passed 2026-12-03 · last sentence changed on his word 2026-12-06 ("Yes, apply them", rule 74: say what is heard). Was: "At 20:1 the sound comes out near the dashed THRESH line."',
   },
   env: {
     line: 'Tap SPEED. Two rows of settings open. Pick ATTACK 0.5 ms FAST, 5 ms, 50 ms PUNCH or 100 ms (milliseconds). Pick RELEASE 30, 120 or 500 ms. They set how fast the volume drops and returns (GR graph).',
@@ -88,17 +88,19 @@ const NEW_CARDS: Record<string, string> = {
   knee: 'HARD KNEE means there is no in-between. Just under THRESH, the compressor aims to turn nothing down. Just over THRESH, it aims for the full RATIO.',
 };
 
-/** The THRESH, RATIO and MAKEUP steps (now 4 to 6) are unchanged since his review (OWNER). Steps 1 and 2 follow the
+/** The THRESH, RATIO and MAKEUP steps (now 4 to 6) are unchanged since his review (OWNER), except the NOTICE of steps 4 and 5,
+ *  changed on his word 2026-12-06 ("Yes, apply them", rule 74). Was: 'At −30 dB, GR stays at about 6 dB. At −20 dB it falls to 0.0.'
+ *  and 'GR reads about 4, 6, 7, then 8 dB. It never passes 10 dB, the amount the tone goes over THRESH.' Steps 1 and 2 follow the
  *  note he chose that afternoon (NEW). Step 3, RELEASE, was added on his word that evening ("Yes, add it"): NEW. */
 const OWNER_STEPS: Record<number, { do: string; notice: string; why: string }> = {
   4: {
     do: 'Tap SPEED and, under ATTACK, pick 5 ms. Then set SOURCE to SINE 440 Hz, the RATIO slider to 4:1 and THRESH to −30 dB. Then drag THRESH up to −20 dB.',
-    notice: 'At −30 dB, GR stays at about 6 dB. At −20 dB it falls to 0.0.',
+    notice: 'At THRESH −30 dB, GR stays at about 6 dB: the tone is heard about 6 dB quieter. At THRESH −20 dB, GR falls to 0.0: the tone is heard at full volume, not turned down.',
     why: 'The tone’s loudest moments are near −20 dBFS. With THRESH at −20 dB, nothing goes over it, so the compressor turns nothing down.',
   },
   5: {
     do: 'Drag THRESH back down to −30 dB. Then drag the RATIO slider to 2:1, 4:1, 8:1, then 20:1, stopping at each one.',
-    notice: 'GR reads about 4, 6, 7, then 8 dB. It never passes 10 dB, the amount the tone goes over THRESH.',
+    notice: 'GR reads about 4, 6, 7, then 8 dB: at each higher RATIO the tone is heard a little quieter. GR never passes 10 dB, the amount the tone goes over THRESH.',
     why: 'A higher RATIO turns down more of the part that goes over THRESH. But it can only turn down that part, so GR never passes 10 dB.',
   },
   6: {

@@ -713,7 +713,7 @@ describe('7. words: every instruction names what to tap, what opens, what to pic
     assert.ok([tour('makeup').anchor].flat().includes('comp.out' as never));
     assert.doesNotMatch(tour('gr').line, /under OUT|at the right/);
     assert.doesNotMatch(tour('play').line, /at the right/);
-    assert.match(tour('ratio').line, /1:1 turns nothing down\. Drag the RATIO slider from 1:1 to 20:1\. At 20:1 the sound comes out near the dashed THRESH line\./, 'the GR graph the card before it places under OUT');
+    assert.match(tour('ratio').line, /1:1 turns nothing down\. Drag the RATIO slider from 1:1 to 20:1\. At 20:1 the loud parts sound just over THRESH, shown near its line\./, 'the GR graph the card before it places under OUT');
     assert.match(tour('src').line, /IN/);
   });
   it('the effect described accurately, true for every option: MAKEUP turns the sound up, not its GR; the strip goes deeper with RATIO only "over THRESH"', () => {
@@ -819,8 +819,8 @@ describe('9. the lab’s CURRENT words, pinned: a content.ts change re-checks th
       'GR PEAK reads 15.0 dB: the GR graph dips deepest at the loud start, so the loud start is turned down the most. On OUT, the whole sound event is heard lower in volume, shown smaller than on IN.',
       'At ATTACK 50 ms PUNCH, the loud start is shown tall on OUT: it sounds loud before compression begins. At ATTACK 0.5 ms FAST, the loud start is shown small on OUT: it is compressed almost immediately.',
       'At RELEASE 500 ms, the GR graph climbs back slowly: the compressor keeps turning the sound down for longer. So the held part is heard lower in volume than at RELEASE 30 ms, shown smaller on OUT.',
-      'At −30 dB, GR stays at about 6 dB. At −20 dB it falls to 0.0.',
-      'GR reads about 4, 6, 7, then 8 dB. It never passes 10 dB, the amount the tone goes over THRESH.',
+      'At THRESH −30 dB, GR stays at about 6 dB: the tone is heard about 6 dB quieter. At THRESH −20 dB, GR falls to 0.0: the tone is heard at full volume, not turned down.',
+      'GR reads about 4, 6, 7, then 8 dB: at each higher RATIO the tone is heard a little quieter. GR never passes 10 dB, the amount the tone goes over THRESH.',
       'The sound comes out louder, shown bigger on OUT, but GR stays the same.',
     ]);
   });

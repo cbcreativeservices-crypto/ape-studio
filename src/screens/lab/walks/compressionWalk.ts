@@ -296,7 +296,7 @@ export const COMPRESSION_WALK: Walk | undefined = {
       id: 'ratio',
       anchor: ['lane:ratio', 'key:ratio', 'bezel:ratio', 'comp.out', 'comp.gr'],
       title: 'RATIO',
-      line: 'RATIO sets how hard the compressor turns down what goes over THRESH. 1:1 turns nothing down. Drag the RATIO slider from 1:1 to 20:1. At 20:1 the sound comes out near the dashed THRESH line.',
+      line: 'RATIO sets how hard the compressor turns down what goes over THRESH. 1:1 turns nothing down. Drag the RATIO slider from 1:1 to 20:1. At 20:1 the loud parts sound just over THRESH, shown near its line.',
       introduces: ['lane:ratio', 'key:ratio'],
       tapTargets: ['lane:ratio'],
       requires: [BURST_ON_GLASS],
