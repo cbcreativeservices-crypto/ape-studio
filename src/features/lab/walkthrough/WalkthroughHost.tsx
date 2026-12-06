@@ -56,7 +56,7 @@ import { leafHolds, ruleLeaves, ruleParams, ruleShowable, showMePlan } from './e
 import { controlName, paramControl, touchSpots, watchSpots, TOUCH_HOLD_MS } from './touch';
 import { cardTapTargets, laneHintFor, ownTray, pulseTargets, usedName, type TapContext } from './tapTargets';
 import { focusKeys, list, resolveAnchor, viewAnchors, type Resolved } from './spots';
-import { cardAsks, noticeRequires, noticeStepOf, stepBlockedReason, stepUnblockedHolds, unmetRequires } from './requires';
+import { cardAsks, leadAfterFirst, noticeRequires, noticeStepOf, stepBlockedReason, stepUnblockedHolds, unmetRequires } from './requires';
 import { createDoneGate, DONE_FLASH_MS, doneAnnouncement, listenButton, NEXT_TASK_LIGHT_MS, nextTaskLabel, nextTaskLit, SEGUE_TEXT, type DoneGate } from './segue';
 import { ATTENTION_PULSE_MS, usePulseStyle } from '../attentionPulse';
 import { createWalkRunner, walkItems, type WalkRunner, type WalkView } from './flow';
@@ -610,7 +610,16 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
   const restore = asks?.restore ?? null;
   // PRECONDITIONS (requires.ts stepDoNow): an unmet one leads the DO, and its
   // controls light and pulse first.
-  const doNow = asks?.doNow ?? null;
+  // ONE "FIRST" PER STEP, EVEN AS THE CARD REWRITES ITSELF (requires.ts leadAfterFirst; owner 2026-12-05):
+  // the line that led when the step opened is its one "First"; once the lead changes, it reads "Next, ".
+  const rawDoNow = asks?.doNow ?? null;
+  const stepKey = view?.kind === 'do' ? `${walk.id}:${at}` : '';
+  const firstLeadRef = useRef<{ key: string; first: string | null; done: boolean }>({ key: '', first: null, done: false });
+  const leadNow = rawDoNow?.lead[0] ?? null;
+  if (firstLeadRef.current.key !== stepKey) firstLeadRef.current = { key: stepKey, first: leadNow, done: false };
+  else if (!firstLeadRef.current.done && leadNow !== firstLeadRef.current.first) firstLeadRef.current.done = true;
+  const firstDone = firstLeadRef.current.done;
+  const doNow = useMemo(() => (rawDoNow ? { ...rawDoNow, lead: leadAfterFirst(rawDoNow.lead, firstDone) } : null), [rawDoNow, firstDone]);
   const restoreKey = [...new Set([...(restore?.tap ?? []), ...(doNow?.tap ?? [])])].join('|');
   const anchors = useMemo(
     () => (view ? [...new Set([...viewAnchors(view), ...(restoreKey ? (restoreKey.split('|') as AnchorId[]) : [])])] : []),
@@ -1137,7 +1146,8 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
         ))}
         {L && L.forKey === cardKey
           ? L.hidden.map((h, i) => (
-              <View key={`hide${i}`} pointerEvents="none" style={[styles.hidePane, { left: h.x, top: h.y, width: h.w, height: h.h }]} />
+              // A hidden part takes no touches (owner 2026-12-05: a hidden RATIO slider "is still available").
+              <View key={`hide${i}`} pointerEvents="auto" onStartShouldSetResponder={() => true} style={[styles.hidePane, { left: h.x, top: h.y, width: h.w, height: h.h }]} />
             ))
           : null}
         {dimmed && L

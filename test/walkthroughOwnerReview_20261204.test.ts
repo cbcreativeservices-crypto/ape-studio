@@ -86,6 +86,33 @@ describe('3. only one "First": on a card, and in the whole guide', () => {
     assert.deepEqual(RQ.leadForStep(['First, do A.', 'Then do B.'], 4), ['Next, do A.', 'Then do B.']);
     assert.deepEqual(RQ.leadForStep(['Tap SOURCE.'], 4), ['Tap SOURCE.']);
   });
+  // Owner 2026-12-05, three phone shots of STEP 1 rewriting itself ("First, drag the MAKEUP slider …", then
+  // "First, drag the THRESH slider …", then "First, tap SPEED …"): "each step becomes 'first' ONLY THE VERY
+  // FIRST instruction can be first. all of the following are NEXT".
+  it('STEP 1 as the student works through it: "First" once, then "Next" as each ask is done', () => {
+    const at0 = { ...START, makeup: 3.5, thresh: -49, attack: 100 };
+    const lead = (s: typeof START) => RQ.cardAsks({ kind: 'do', at: 0, step: walk.steps[0], n: 1 } as never, s).doNow?.lead ?? [];
+    const shown: string[][] = [];
+    let first: string | null = null;
+    let done = false;
+    for (const s of [at0, { ...at0, makeup: 0 }, { ...at0, makeup: 0, thresh: -40 }]) {
+      const raw = lead(s);
+      if (first === null && !shown.length) first = raw[0] ?? null;
+      else if (!done && (raw[0] ?? null) !== first) done = true;
+      shown.push(RQ.leadAfterFirst(raw, done));
+    }
+    assert.match(shown[0][0], /^First, drag the MAKEUP slider back to 0 dB/);
+    assert.equal(shown[1][0], 'Next, drag the THRESH slider to −40 dB.');
+    assert.equal(shown[2][0], 'Next, tap SPEED and, under ATTACK, pick 0.5 ms FAST.');
+    assert.equal(shown.flat().filter((l) => /\bFirst\b/.test(l)).length, 1, JSON.stringify(shown));
+  });
+  it('the host keeps that record per step: the line that led when the step opened is its one "First"', () => {
+    assert.match(HOST, /const firstLeadRef = useRef<\{ key: string; first: string \| null; done: boolean \}>/);
+    assert.match(HOST, /else if \(!firstLeadRef\.current\.done && leadNow !== firstLeadRef\.current\.first\) firstLeadRef\.current\.done = true;/);
+    assert.match(HOST, /lead: leadAfterFirst\(rawDoNow\.lead, firstDone\)/);
+    assert.deepEqual(RQ.leadAfterFirst(['First, do A.', 'Then do B.'], false), ['First, do A.', 'Then do B.']);
+    assert.deepEqual(RQ.leadAfterFirst(['First, do B.'], true), ['Next, do B.']);
+  });
   it('the slider hint has no "first" of its own', () => {
     assert.match(HOST, /laneHint: \(label: string\) => `Tap \$\{label\} to put it on the slider\.`,/);
     assert.doesNotMatch(HOST, /first to put it on the slider\.`/);

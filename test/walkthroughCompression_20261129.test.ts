@@ -353,7 +353,12 @@ describe('3b. one thing at a time (rule 40), as EQ', () => {
     // OWNER'S WORDING, LOCKED (test/ownerWording_compression_20261203): the reference point first, then "the more the
     // sound is turned down". The HARD KNEE has its own card after RATIO (owner: "Yes, add it").
     assert.equal(tour('gr').line, 'The GR (GAIN REDUCTION) graph and the GR meter start at 0 dB (decibels): nothing turned down. The deeper they dip, the more the sound is turned down. GR PEAK is the deepest dip.');
-    for (const c of walk.tour.slice(3)) assert.equal(c.hide, undefined, `${c.id}: hides nothing`);
+    // Owner 2026-12-05: "Har knee guide step should hide ratio - it is confusing that it is still available". The
+    // RATIO card leaves its slider in the lane, so the HARD KNEE card covers the RATIO slider and key; nothing else.
+    assert.deepEqual(tour('knee').hide, ['lane:ratio', 'key:ratio']);
+    // …and a covered part takes no touches: a hidden RATIO slider cannot be dragged
+    assert.match(read('src/features/lab/walkthrough/WalkthroughHost.tsx'), /<View key=\{`hide\$\{i\}`\} pointerEvents="auto" onStartShouldSetResponder=\{\(\) => true\} style=\{\[styles\.hidePane/);
+    for (const c of walk.tour.slice(3)) if (c.id !== 'knee') assert.equal(c.hide, undefined, `${c.id}: hides nothing`);
     // The knee is about LEVEL, not time: true at every ATTACK setting. Never a "sharp start" (that reads as ATTACK).
     assert.equal(tour('knee').line, 'HARD KNEE means there is no in-between. Just under THRESH, the compressor aims to turn nothing down. Just over THRESH, it aims for the full RATIO.');
     assert.doesNotMatch(tour('knee').line, /sharp|at once|fast|slow/i);

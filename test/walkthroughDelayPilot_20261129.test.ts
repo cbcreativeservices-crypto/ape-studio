@@ -1257,7 +1257,7 @@ describe('18. no card text asserts a value the screen contradicts (owner 2026-11
     }
     const host = code('src/features/lab/walkthrough/WalkthroughHost.tsx');
     // (2026-11-30, G2: requires.ts cardAsks runs stepDoNow for a DO, minus asks the card already makes)
-    assert.match(host, /const doNow = asks\?\.doNow \?\? null;/);
+    assert.match(host, /const rawDoNow = asks\?\.doNow \?\? null;/); // one First per step: the host then applies leadAfterFirst (owner 2026-12-05)
     assert.match(code('src/features/lab/walkthrough/requires.ts'), /const doNow = v\.kind === 'do' \? stepDoNow\(v\.step, state, \{ asked: restore\?\.where === 'notice' \? restore\.rules : \[\], blocked \}\) : null;/);
     assert.match(host, /\{\(doNow\?\.lead \?\? \[\]\)\.map\(\(l\) => \(/, 'the keep lines lead the DO');
     assert.doesNotMatch(host, /\.\.\.keepHints,/, 'no longer trailing the DO');

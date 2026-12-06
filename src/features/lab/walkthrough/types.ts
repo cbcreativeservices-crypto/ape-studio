@@ -157,7 +157,10 @@ export type TourCard = {
   requires?: Requirement[];
   /** Parts covered completely (not just dimmed) while this card is up, so the
    *  student sees only what the card explains (owner 2026-12-01: "hide the eq
-   *  curve when explaining the 1kHz tone call out"). Never a control. */
+   *  curve when explaining the 1kHz tone call out"). A control is hidden only
+   *  when the card is not about it and a card before left it on screen (owner
+   *  2026-12-05, Compression's HARD KNEE card: "should hide ratio - it is
+   *  confusing that it is still available"); a hidden part takes no touches. */
   hide?: AnchorId[];
   /** THE SETTING THE NEXT CARD NEEDS (owner 2026-12-03, rule 57: "When the
    *  next step in the guide needs a previous setting ... have user set

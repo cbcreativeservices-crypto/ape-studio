@@ -213,6 +213,18 @@ export function leadForStep(lead: readonly string[], n: number): string[] {
 }
 
 /**
+ * …AND ONE "FIRST" ON A CARD THAT REWRITES ITSELF (owner 2026-12-05, three phone shots of STEP 1: "each step
+ * becomes 'first' ONLY THE VERY FIRST instruction can be first. all of the following are NEXT"). STEP 1 opened
+ * with "First, drag the MAKEUP slider …"; once that was done the card rewrote itself to "First, drag the
+ * THRESH slider …", then to "First, tap SPEED …". The first line a step shows is its one "First". Once the
+ * line leading it changes (the student did it, or a new ask arrived), whatever leads opens with "Next, ",
+ * for the rest of that step. `firstDone` is the host's record of that (WalkthroughHost, firstLeadRef).
+ */
+export function leadAfterFirst(lead: readonly string[], firstDone: boolean): string[] {
+  return firstDone ? leadForStep(lead, 2) : [...lead];
+}
+
+/**
  * Everything one card asks for right now, each ask ONCE (G2): the waiting
  * NOTICE's restore lines, then the DO's preconditions and keep hints without
  * the ones the restore already asks, and nothing the page says cannot be done

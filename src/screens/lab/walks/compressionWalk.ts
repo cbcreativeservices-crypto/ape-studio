@@ -313,6 +313,9 @@ export const COMPRESSION_WALK: Walk | undefined = {
     {
       id: 'knee',
       anchor: ['comp.gr', 'comp.wave'],
+      // The RATIO slider and key are covered on this card (owner 2026-12-05: "Har knee guide step should hide
+      // ratio - it is confusing that it is still available"): the RATIO card left its slider in the lane.
+      hide: ['lane:ratio', 'key:ratio'],
       title: 'HARD KNEE',
       line: 'HARD KNEE means there is no in-between. Just under THRESH, the compressor aims to turn nothing down. Just over THRESH, it aims for the full RATIO.',
       requires: [BURST_ON_GLASS],
