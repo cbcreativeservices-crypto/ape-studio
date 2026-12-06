@@ -300,19 +300,19 @@ describe('2. content', () => {
       'Tap FLIP R if its settings are closed, and pick NORMAL. Then double-tap the DELAY R slider to set it back to 0 ms.',
     ]);
     assert.deepEqual(s.map((x) => x.notice), [
-      'At OUT the amber L and the blue R draw as one line, so the two channels match. The graph is a flat line at 100%. Adding L and R would leave every frequency whole.',
+      'At OUT the amber L and the blue R draw as one line, so the two channels match: both speakers play the same tone. The graph is a flat line at 100%. Adding L and R would leave every frequency whole.',
       'The line at OUT is flat and reads SILENCE: THE TWO SIDES ERASED EACH OTHER. The graph is at 0% for every frequency. Nothing is left of the sound.',
-      'The line at OUT shrinks until it is nearly flat. On the graph, gaps appear, and the white dot at 440 Hz sits in the first gap. The reading says 440 Hz: 5% KEPT.',
-      'The line at OUT grows back to full height, and the reading says 440 Hz: 100% KEPT. On the graph, the gaps are still there. They now sit where the line was at 100% before.',
-      'PINK NOISE has every frequency, so the graph is filled in under the line. Each flip moves the gaps, but there are always gaps. At OUT the noise changes shape, and it never looks like the noise at IN.',
-      'The gaps are gone. The graph is a flat line at 100% again, and the noise at OUT matches the noise at IN.',
+      'The line at OUT shrinks until it is nearly flat: the tone nearly vanishes. On the graph, gaps appear, and the white dot at 440 Hz sits in the first gap. The reading says 440 Hz: 5% KEPT.',
+      'The line at OUT grows back to full height: the tone is heard at full volume. The reading says 440 Hz: 100% KEPT. The graph still has gaps. They now sit where its line was at 100% at FLIP R NORMAL.',
+      'PINK NOISE has every frequency, so the graph is filled in under the line. Each flip moves the gaps, but there are always gaps. At OUT the noise changes shape and sounds hollow, unlike the noise at IN.',
+      'The gaps are gone. The graph is a flat line at 100% again, and the noise at OUT matches the noise at IN: the noise no longer sounds hollow.',
     ]);
     assert.deepEqual(s.map((x) => x.why), [
       'Two channels that rise and fall together are in phase. Added together, they give the whole sound back. Nothing is lost.',
       'The flip makes R the exact opposite of L at every moment. Whenever L goes up, R goes down. Added together, they cancel out to zero, at every frequency.',
-      'At 440 Hz, one wave (one rise and fall) lasts about 2.3 ms. So 1.1 ms puts R almost half a wave behind L. Then R goes down whenever L goes up, so they cancel. How far behind, in parts of one wave, is called phase.',
+      'At 440 Hz, one wave (one rise and fall) lasts about 2.3 ms. So DELAY R 1.1 ms puts R almost half a wave behind L. Then R goes down whenever L goes up, so they cancel. How far behind, in parts of one wave, is called phase.',
       'At 440 Hz the flip undid the cancellation, but R is still 1.1 ms late. Most sounds have many frequencies at once, and the graph shows that others are now gone. A flip moves the gaps. It cannot close them.',
-      'The same delay is a different part of a wave for each frequency (a different phase). Some frequencies cancel and others add, like the teeth of a comb. This is comb filtering, and it sounds hollow. No flip lines them all up.',
+      'The same delay is a different part of a wave for each frequency (a different phase). Some frequencies cancel and others add, like the teeth of a comb. This is comb filtering, and it sounds hollow. No flip lines all the frequencies up.',
       'With no delay between L and R, every frequency lines up again. A flip fixes only a channel that is upside down. A delay is fixed by lining the two channels up in time.',
     ]);
     // RATCHET (addendum): no NOTICE or DO points at a LAB NOTES part, which sits under the card.
@@ -363,7 +363,8 @@ describe('2. content', () => {
   });
   it('no step waits on sound: every NOTICE is seen on the display, playing or stopped (version 1’s steps 5 and 6 were heard, while the display drew one 440 Hz tone)', () => {
     assert.deepEqual(walk.steps.filter((s) => s.needsSound).map((s) => s.id), []);
-    for (const s of walk.steps) assert.doesNotMatch(s.notice, /\b(hear|sounds? (hollow|full|thin))\b/i, s.id);
+    // No ban on sound words (hear, sounds hollow …) any more: rule 74 (owner 2026-12-06, "what that means to the AUDIO!")
+    // asks every picture line to say what is heard. The step still completes without sound (needsSound unset, above).
   });
 });
 
@@ -862,5 +863,30 @@ describe('9. the opening card, abbreviations, done lines', () => {
     }
     assert.equal(step('phase.play').doneLine, 'You picked SINE 440 Hz and pressed play.');
     assert.equal(step('phase.delay').doneLine, 'You set FLIP R to NORMAL and DELAY R to 1.1 ms.');
+  });
+});
+
+describe('rule 74 (owner 2026-12-06: "what that means to the AUDIO!"): picture lines also say what is heard', () => {
+  const tour = (id: string) => walk.tour.find((c) => c.id === id)!.line;
+  it('every tour line or step NOTICE that says what is shown also says what is heard', () => {
+    const all = [...walk.tour.map((c) => c.line), ...walk.steps.map((s) => s.notice)];
+    for (const t of all) {
+      if (!/\bshown\b/.test(t)) continue;
+      assert.match(t, /\b(heard|hear|sounds?|speakers?|vanishes|quieter|louder|mono|hiss)\b/i, `a picture with no sound: ${t}`);
+    }
+  });
+  it('every step NOTICE names what is heard, with the true sound of its setting (phaseScreenGuides header: 1.1 ms in MONO nearly vanishes, FLIPPED Ø returns, PINK NOISE combs)', () => {
+    for (const s of walk.steps) assert.match(s.notice, /\b(heard|hear|sounds?|speakers?|vanishes|quieter|louder|mono|hiss)\b/i, s.id);
+    assert.match(step('phase.play').notice, /both speakers play the same tone/);
+    assert.match(step('phase.delay').notice, /nearly flat: the tone nearly vanishes/);
+    assert.match(step('phase.undo').notice, /full height: the tone is heard at full volume/);
+    assert.match(step('phase.noise').notice, /sounds hollow/);
+    assert.match(step('phase.clear').notice, /no longer sounds hollow/);
+  });
+  it('the tour lines that still show a picture with no sound are the known HOLDs (L AND R, FLIP R), no more', () => {
+    // HOLD (sweep 2026-12-06): "lr" is at its 200-character budget; "flipr" has no true STEREO sound claim in the
+    // truth sheet, and its MONO claim needs the word "delay", which the POLARITY IS NOT PHASE test bans here.
+    assert.match(tour('noise'), /as a hiss is many waves added up/);
+    for (const id of ['lr', 'flipr']) assert.doesNotMatch(tour(id), /(heard|hear|speakers?|silence)/i, `${id}: fixed? then drop it from this HOLD list`);
   });
 });

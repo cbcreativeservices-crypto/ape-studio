@@ -128,7 +128,7 @@ const KEEP_MID = { rule: { param: 'freq', min: 700, max: 1400, show: 1000 }, hin
 /** GAIN works only on a bell or a shelf: a pass filter locks it. */
 const GAIN_OPENS: Requirement = {
   rule: { param: 'type', min: PEAK, max: HIGH_SHELF },
-  restore: 'HIGH-PASS and LOW-PASS have no gain, so GAIN reads LOCKED. Tap TYPE and pick PEAK (BELL), LOW SHELF or HIGH SHELF to use it.',
+  restore: 'HIGH-PASS and LOW-PASS have no gain, so GAIN reads LOCKED. Tap TYPE and pick PEAK (BELL), LOW SHELF or HIGH SHELF to use GAIN.',
   tap: ['key:type', 'chip:type'],
 };
 
@@ -157,7 +157,7 @@ export const EQ_WALK: Walk | undefined = {
   tour: [
     ...tourWith({
       display: {
-        line: 'The display: the SOURCE sound goes IN, through the green EQ (EQUALIZER) stage, to OUT. Frequencies turned up (a boost) make the wave on OUT bigger. Turned down (a cut), smaller.',
+        line: 'The display: the SOURCE sound goes IN, through the green EQ (EQUALIZER) stage, to OUT. Frequencies turned up (a boost) sound louder, shown bigger on OUT. Turned down (a cut), quieter, shown smaller.',
         introduces: ['display'],
         // A model of whichever SOURCE is picked; the line is true at every
         // setting (at 0 dB nothing is turned up or down).
@@ -200,7 +200,7 @@ export const EQ_WALK: Walk | undefined = {
       id: 'freq',
       anchor: ['lane:freq', 'key:freq', 'bezel:freq', 'eq.graph'],
       title: 'FREQ',
-      line: 'FREQ sets the center frequency, the middle of the band. The band is the group of frequencies the EQ changes. Drag the slider from 100 Hz (hertz) to 8 kHz (k = 1,000 hertz). Watch it move on the graph.',
+      line: 'FREQ sets the center frequency, the middle of the band. The band is the group of frequencies the EQ changes. Drag the slider from 100 Hz (hertz) to 8 kHz (k = 1,000 hertz). The dot moves on the graph.',
       introduces: ['lane:freq', 'key:freq'],
       tapTargets: ['lane:freq'],
       requires: [],
@@ -229,7 +229,7 @@ export const EQ_WALK: Walk | undefined = {
       id: 'gain',
       anchor: ['lane:gain', 'key:gain', 'bezel:gain', 'eq.graph'],
       title: 'GAIN',
-      line: 'GAIN sets how much the band is turned up or down. Drag the GAIN slider from -12 dB to +12 dB (decibels). Watch the band rise above NO CHANGE or dip below it on the FREQUENCY GRAPH.',
+      line: 'GAIN sets how much louder or quieter the band sounds. Drag the GAIN slider from -12 dB to +12 dB (decibels). Watch the band rise above NO CHANGE or dip below it on the FREQUENCY GRAPH.',
       introduces: ['lane:gain', 'key:gain'],
       tapTargets: ['lane:gain'],
       requires: [GAIN_OPENS],
@@ -238,7 +238,7 @@ export const EQ_WALK: Walk | undefined = {
       id: 'q',
       anchor: ['lane:q', 'key:q', 'bezel:q', 'eq.graph'],
       title: 'Q',
-      line: 'Q sets how wide the band is. Drag the Q slider from Q 0.7 WIDE to Q 8.0 NARROW. Watch the band around the dot get wider or thinner on the FREQUENCY GRAPH.',
+      line: 'Q sets how wide the band is. Drag the Q slider from Q 0.7 WIDE to Q 8.0 NARROW. Watch the band around the dot get wider or thinner on the FREQUENCY GRAPH. More or fewer frequencies sound different.',
       introduces: ['lane:q', 'key:q'],
       tapTargets: ['lane:q'],
       requires: [NEEDS.bell],
@@ -252,7 +252,7 @@ export const EQ_WALK: Walk | undefined = {
       ['key:src'],
       [],
     ),
-    controlCard('play', 'play', 'PLAY', 'Tap the play button at the top to play the sound through the EQ, and tap it again to stop it. The display moves either way, sound on or off.', ['eq.in', 'eq.out'], ['play'], []),
+    controlCard('play', 'play', 'PLAY', 'Tap the play button at the top to play the sound through the EQ, and tap it again to stop the sound. The display moves either way, sound on or off.', ['eq.in', 'eq.out'], ['play'], []),
   ],
   // The lab's five GUIDED STEPS (content.ts eq), wired by position.
   steps: stepsWith('eq', [

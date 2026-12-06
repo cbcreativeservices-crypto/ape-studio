@@ -155,7 +155,7 @@ export const DISTORTION_WALK: Walk | undefined = {
       anchor: 'distortion.out',
       hide: ['distortion.graph'],
       title: 'DRIVEN',
-      line: 'The faint dashed wave at OUT is DRIVEN (before clip): the sine after DRIVE made it louder, and so taller. Its tops reach past the red lines. To clip is to cut off the part past the lines.',
+      line: 'The faint dashed wave at OUT is DRIVEN (before clip): the sine after DRIVE made it louder, and so taller. Its tops pass the red lines: too loud to hold. To clip is to cut off the part past the lines.',
       // "Its tops reach past the red lines": DRIVE past +20 dB. "The sine": not PINK NOISE.
       requires: [DISTORTION_NEEDS.sine, DISTORTION_NEEDS.drive24],
     },
@@ -187,7 +187,7 @@ export const DISTORTION_WALK: Walk | undefined = {
       id: 'note',
       anchor: ['distortion.counts', 'distortion.graph'],
       title: 'NOTE',
-      line: 'The white line is the NOTE: the frequency of the sine going in. NOTE reads 220 Hz now: 220 vibrations a second. A sine that is not bent has that one frequency and no other.',
+      line: 'The white line is the NOTE: the frequency of the sine going in. NOTE reads 220 Hz now: the pitch you hear, 220 vibrations a second. A sine that is not bent has that one frequency and no other.',
       requires: [DISTORTION_NEEDS.sine220],
     },
     {
@@ -246,7 +246,7 @@ export const DISTORTION_WALK: Walk | undefined = {
       'mix',
       'key:mix',
       'MIX',
-      'Tap MIX. A row of settings opens. Pick 100% or 50% PARALLEL. PARALLEL plays two copies at once: half the bent sound and half the quiet, clean sound from IN. The colored wave at OUT gets smaller.',
+      'Tap MIX. A row of settings opens. Pick 100% or 50% PARALLEL. PARALLEL plays two copies at once: half the bent sound and half the quiet, clean sound from IN. OUT gets quieter, shown smaller.',
       ['bezel:mix', 'distortion.out'],
       ['key:mix'],
       [],
@@ -255,7 +255,7 @@ export const DISTORTION_WALK: Walk | undefined = {
       'src',
       'key:src',
       'SOURCE',
-      'Tap SOURCE. A row of settings opens. Pick the sound going in: SINE 220 Hz, SINE 5 kHz (5,000 hertz) or PINK NOISE (a hiss). On a sine, the white NOTE line moves to its frequency.',
+      'Tap SOURCE. A row of settings opens. Pick the sound going in: SINE 220 Hz, SINE 5 kHz (5,000 hertz) or PINK NOISE (a hiss). On a sine, the white NOTE line moves to its frequency, the pitch you hear.',
       ['distortion.in', 'distortion.graph'],
       ['key:src'],
       [],
@@ -266,7 +266,7 @@ export const DISTORTION_WALK: Walk | undefined = {
       id: 'noise',
       anchor: ['distortion.in', 'distortion.graph'],
       title: 'PINK NOISE',
-      line: 'PINK NOISE has every frequency at once, so the FREQUENCY GRAPH draws no lines for it. The wave is still drawn as a sine, labeled NOISE · SINE DRAWN, so you can see the bend.',
+      line: 'PINK NOISE has every frequency at once, so the FREQUENCY GRAPH draws no lines for it. The wave is still drawn as a sine, labeled NOISE · SINE DRAWN, so you can see the bend, and hear it in the hiss.',
       requires: [],
     },
     controlCard(
@@ -303,7 +303,7 @@ export const DISTORTION_WALK: Walk | undefined = {
     // OVERSAMPLING ON (OFF: 34), MIX 100% (50%: 24) on SINE 220 Hz: keeps.
     {
       id: 'distortion.clip',
-      doneLine: 'You turned DRIVE up to +36 dB. The wave is cut flat.',
+      doneLine: 'You turned DRIVE up to +36 dB and clipped the sine.',
       done: { all: [KEEP.hard.rule, KEEP.osOn.rule, KEEP.mix100.rule, KEEP.sine220.rule, { param: 'drive', min: 35.5, show: 36 }] },
       keep: [KEEP.hard, KEEP.osOn, KEEP.mix100, KEEP.sine220],
       requires: [],

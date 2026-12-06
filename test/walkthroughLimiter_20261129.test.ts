@@ -382,15 +382,15 @@ describe('3b. one thing at a time (rule 40), each new thing explained the first 
     assert.ok(at('event') < at('over') && at('over') < at('gr') && at('gr') < at('rest') && at('rest') < at('peak'));
     assert.match(tour('gr').line, /At 0 dB \(decibels\) nothing is turned down\. The deeper they dip, the more is turned down\./);
     // The limiter's graph rests at 0 dB and dips (the gate's rests down): said in so many words.
-    assert.match(tour('rest').line, /^Between sound events no sound is over the dashed line, so the GR graph and the GR meter stay at 0 dB\. The loud start makes them dip\. Then they climb back to 0 dB\.$/);
+    assert.match(tour('rest').line, /^Between sound events no sound is over the dashed CEILING line, so nothing is turned down: the GR graph and the GR meter stay at 0 dB\. The loud start is turned down: they dip\. Then they climb back\.$/);
     // The readout prints the amount (5.0) while the scale says −5: one card ties the two.
     assert.equal(tour('peak').line, 'GR PEAK shows the most a sound event is turned down. It reads 5.0 dB when the GR graph dips to −5 dB: the sound is turned down by 5 dB.');
   });
   it('rule 54: the cards say the sound AND the picture ("loud start, shown tall"; "quieter held part, shown smaller")', () => {
     assert.match(tour('event').line, /a short loud start, shown tall, then a quieter held part, shown smaller, then a fade/);
     assert.match(tour('over').line, /on OUT it reaches only to the line/);
-    assert.match(tour('over').line, /it comes out as tall as on IN/);
-    assert.match(step('limiter.play').notice, /it comes out lower in volume, shown smaller than on IN/);
+    assert.match(tour('over').line, /it is heard untouched, as tall as on IN/);
+    assert.match(step('limiter.play').notice, /it is 5 dB lower in volume, shown smaller than on IN/);
   });
   it('the loud start is explained the first time it is seen: what a peak is', () => {
     assert.match(tour('event').line, /The loud start is a peak: a short moment that is louder than the rest\./);
@@ -604,7 +604,7 @@ describe('5. the text is always true for what is on screen', () => {
   });
   it('rule 57: the CEILING card holds NEXT until CEILING is back at −25 dB, where the RLS card’s "climbs back" shows', () => {
     assert.deepEqual(tour('ceiling').nextRequires!.map((r) => r.rule), [{ param: 'ceiling', near: -25, tol: 0.5 }]);
-    assert.equal(tour('ceiling').nextRequires![0].restore, 'Before NEXT, drag the CEILING slider back to −25 dB, so only the loud start is over the dashed line.');
+    assert.equal(tour('ceiling').nextRequires![0].restore, 'Before NEXT, drag the CEILING slider back to −25 dB, so only the loud start is over the dashed CEILING line.');
     for (const c of walk.tour.filter((x) => x.id !== 'ceiling')) assert.equal(c.nextRequires, undefined, c.id);
     const v = { kind: 'tour', card: tour('ceiling') } as never;
     assert.ok(RQ.noticeRequires(v).some((r: { rule: unknown }) => JSON.stringify(r.rule) === JSON.stringify({ param: 'ceiling', near: -25, tol: 0.5 })));
@@ -777,7 +777,7 @@ describe('7. words: every instruction names what to tap, what opens, what to pic
       assert.ok(c.line.split(/(?<=\.)\s+/).length >= 2, `${c.id}: the result is its own sentence`);
     }
     assert.match(tour('ceiling').line, /Drag the CEILING slider from −45 to −15 dB\. A lower CEILING turns more of the note down\. A CEILING over the whole note turns nothing down\./);
-    assert.match(tour('rls').line, /At 500 ms the GR graph climbs back slowly\./);
+    assert.match(tour('rls').line, /At RLS 500 ms the GR graph climbs back slowly\./);
     assert.match(tour('src').line, /Each peaks near −20 dBFS \(decibels relative to full scale\)\./);
   });
   it('the effect described accurately: a limiter turns DOWN what is OVER CEILING, down to it, and lets what is under it through untouched', () => {
@@ -857,7 +857,7 @@ describe('8. the opening card, abbreviations, done lines', () => {
       'You raised CEILING to −15 dB.',
       'You picked RLS 500 ms, then 30 ms.',
       'You compared RLS 30 ms and 500 ms on CLICK 120.',
-      'You picked RLS 30 ms and compared the clicks with the line.',
+      'You picked RLS 30 ms and compared the clicks with CEILING.',
     ]);
   });
 });
@@ -876,21 +876,21 @@ describe('9. the lab’s CURRENT words, pinned: a content.ts change re-checks th
   });
   it('the NOTICEs as content.ts has them', () => {
     assert.deepEqual(src.map((s: { notice: string }) => s.notice), [
-      'On OUT, the loud start reaches only to the dashed CEILING line: it comes out lower in volume, shown smaller than on IN. The held part comes out as tall as on IN. GR PEAK reads 5.0 dB.',
-      'On OUT, the whole note reaches only to the dashed line: the loud start and the held part come out at the same height, with a short dip between them. GR PEAK reads 25.0 dB.',
-      'On OUT, the sound event is as tall as on IN. The GR graph stays at 0 dB, and GR PEAK reads 0.0 dB.',
-      'At 500 ms, the GR graph climbs back slowly: the held part comes out lower in volume than on IN, shown smaller. At 30 ms, it climbs back fast: nearly all of the held part is as tall as on IN.',
-      'At 30 ms, the GR graph dips at each click and is back at 0 dB before the next one. At 500 ms, it never gets back to 0 dB between clicks.',
-      'On OUT, each click comes out a little over the dashed line. The limiter turns it down, but not all the way to CEILING.',
+      'On OUT, the loud start reaches only to the dashed CEILING line: it is 5 dB lower in volume, shown smaller than on IN, and GR PEAK reads 5.0 dB. The held part is heard untouched, as tall as on IN.',
+      'On OUT, the whole note reaches only to the dashed CEILING line: the loud start and the held part sound equally loud, shown at the same height, with a short dip between them. GR PEAK reads 25.0 dB.',
+      'On OUT, the sound event is heard untouched, as tall as on IN. The GR graph stays at 0 dB, and GR PEAK reads 0.0 dB: nothing is turned down.',
+      'At RLS 500 ms, the GR graph climbs back slowly: the held part comes out lower in volume than on IN, shown smaller. At RLS 30 ms, the graph climbs back fast: the held part is heard nearly untouched.',
+      'At RLS 30 ms, each click is turned down, and the GR graph is back at 0 dB before the next one. At RLS 500 ms, the GR graph never gets back to 0 dB, so later clicks sound quieter than at RLS 30 ms.',
+      'On OUT, each click comes out a little over the dashed CEILING line: it is heard about 5 dB louder than CEILING −45 dB. The limiter turns each click down, but not all the way to CEILING.',
     ]);
   });
   it('the WHYs as content.ts has them', () => {
     assert.deepEqual(src.map((s: { why: string }) => s.why), [
       'The loud start is at −20 dBFS, 5 dB over the −25 dB CEILING, so the limiter turns it down by 5 dB: the GR graph dips to −5 dB. The held part is under CEILING, so it gets through untouched.',
-      'At −45 dB the held part is over CEILING too, so the limiter turns it down as well. Loud and quiet parts come out at the same level: heavy limiting takes away the difference between them.',
+      'At CEILING −45 dB the held part is over CEILING too, so the limiter turns it down as well. Loud and quiet parts come out at the same level: heavy limiting takes away the difference between them.',
       'The whole sound event is under CEILING now, so the limiter turns nothing down. A limiter that shows no GR is not broken: no sound is loud enough to need it.',
-      'RLS sets how fast the limiter stops turning the sound down after a peak. The held part is under CEILING, but at 500 ms it is still turned down: GR is left over from the loud start. A slow RLS makes the sound after each peak quieter.',
-      'A slow RLS keeps the limiter turning the sound down long after a peak has passed. When peaks come close together, GR never gets back to 0 dB, so each click comes out a little quieter on OUT than at 30 ms.',
+      'RLS sets how fast the limiter stops turning the sound down after a peak. The held part is under CEILING, but at RLS 500 ms it is still turned down: GR is left over from the loud start. A slow RLS makes the sound after each peak quieter.',
+      'A slow RLS keeps the limiter turning the sound down long after a peak has passed. When peaks come close together, GR never gets back to 0 dB, so each click comes out a little quieter on OUT than at RLS 30 ms.',
       'A click rises very fast. This limiter needs 0.1 ms to react and cannot look ahead, so the start of each click gets out. Limiters that must stop every peak use lookahead: they hold the sound back a moment, so they see each peak coming.',
     ]);
   });
@@ -900,7 +900,7 @@ describe('9. the lab’s CURRENT words, pinned: a content.ts change re-checks th
     assert.match(rows.ceiling.range!, /^This lab −45 … −15 dB/);
     assert.match(rows.display.definition, /each sound event is one note: a short loud start, a quieter held part, then a fade/);
     assert.match(rows.display.practical!, /Between sound events it rests at 0 dB\. The graph is worked out from the settings, so it shows with the sound off\./);
-    assert.match(rows.display.practical!, /On CLICK, each click comes out a little over the line, because this limiter cannot look ahead\./);
+    assert.match(rows.display.practical!, /On CLICK, each click comes out a little louder than CEILING, shown a little over the CEILING line, because this limiter cannot look ahead\./);
     assert.match(rows.gain_reduction.definition, /While the sound is stopped, the GR readout and the GR meter show MODEL/);
     assert.equal(rows.gain_reduction.range, '0 to −30 dB on the graph · the GR meter and GR PEAK read the amount: 0 to 30 dB');
     const all = JSON.stringify(LAB_LESSONS.limiter);

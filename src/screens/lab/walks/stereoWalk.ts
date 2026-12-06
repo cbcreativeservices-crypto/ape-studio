@@ -64,19 +64,19 @@ export const STEREO_NEEDS = {
   /** "The two lines become one / pull apart": at PAN L or R one line is flat. */
   panCenter: {
     rule: PAN_CENTER,
-    restore: 'Tap PAN if its settings are closed, and pick CENTER. At L (left) or R (right) one channel is turned off, and its line at OUT stays flat.',
+    restore: 'Tap PAN if its settings are closed, and pick CENTER. At PAN L (left) or R (right) one channel is turned off, and its line at OUT stays flat.',
     tap: ['key:pan', 'chip:pan'],
   },
   /** With MONO CHECK ON both lines are the MID at every WIDTH. */
   monoOff: {
     rule: MONO_OFF,
-    restore: 'Tap MONO CHECK if its settings are closed, and pick OFF. ON draws L (left) and R (right) as one line.',
+    restore: 'Tap MONO CHECK if its settings are closed, and pick OFF. ON draws L (left) and R (right) as one line: the sound turns mono.',
     tap: ['key:monocheck', 'chip:monocheck'],
   },
   /** At WIDTH 0% the two lines are already one: MONO CHECK has nothing to add. */
   widthUp: {
     rule: { param: 'width', min: 5 },
-    restore: 'Drag the WIDTH slider above 0%. At 0% the two lines are already one.',
+    restore: 'Drag the WIDTH slider above 0%. At WIDTH 0% the two lines at OUT are already one: the sound is mono.',
     tap: ['lane:width'],
   },
   /** The same two rules in BASS's words: its key reads LOCKED and its readout "—". */
@@ -96,7 +96,7 @@ export const STEREO_NEEDS = {
    *  OFF too, before its own WIDTH 0% locks the key. */
   bassOff: {
     rule: { param: 'bass', eq: 0 },
-    restore: 'Tap BASS if its settings are closed, and pick OFF. On 120 Hz (hertz) the graph’s line bends. While BASS reads LOCKED, drag the WIDTH slider above 0% to unlock it.',
+    restore: 'Tap BASS if its settings are closed, and pick OFF. On BASS 120 Hz (hertz) the graph’s line bends: the deep sounds turn mono. While BASS reads LOCKED, drag the WIDTH slider above 0% to unlock it.',
     tap: ['key:bass', 'chip:bass', 'lane:width'],
   },
   /** PINK NOISE · MONO has no SIDE: nothing joins, pulls apart or bends. */
@@ -113,7 +113,7 @@ export const STEREO_NEEDS = {
   },
   fillWidthUp: {
     rule: { param: 'width', min: 5 },
-    restore: 'Drag the WIDTH slider above 0%. At 0% no SIDE is left, so the graph has nothing to fill in.',
+    restore: 'Drag the WIDTH slider above 0%. At WIDTH 0% no SIDE is left, so the sound is mono and the graph has nothing to fill in.',
     tap: ['lane:width'],
   },
   /** BASS on the noise: the sine has no deep sound, and with the 120 Hz
@@ -127,7 +127,7 @@ export const STEREO_NEEDS = {
   /** PINK NOISE · MONO in MONO CHECK's words. */
   monoStereoSrc: {
     rule: { param: 'monoSource', eq: false },
-    restore: 'Tap SOURCE if its settings are closed, and pick PINK NOISE · STEREO. PINK NOISE · MONO has no SIDE, so its two lines are already one.',
+    restore: 'Tap SOURCE if its settings are closed, and pick PINK NOISE · STEREO. PINK NOISE · MONO has no SIDE, so its two lines are already one: the noise is mono.',
     tap: ['key:src', 'chip:src'],
   },
   /** "The waves are jagged", "the graph is filled in": PINK NOISE · STEREO. */
@@ -236,7 +236,7 @@ export const STEREO_WALK: Walk | undefined = {
       id: 'width',
       anchor: ['lane:width', 'key:width', 'bezel:width', 'stereo.out', 'stereo.graph'],
       title: 'WIDTH',
-      line: 'WIDTH turns the SIDE up or down. The MID stays the same. Drag the slider, or tap − or +, from 0% to 200%. More SIDE pulls the two lines at OUT apart and raises the graph’s line. Less does the reverse.',
+      line: 'WIDTH turns the SIDE up or down. The MID stays the same. Drag the slider from 0% to 200%. More SIDE sounds wider, pulls the two lines at OUT apart and raises the graph’s line. Less does the reverse.',
       introduces: ['lane:width', 'key:width'],
       tapTargets: ['lane:width'],
       requires: [STEREO_NEEDS.panCenter, STEREO_NEEDS.monoOff, STEREO_NEEDS.stereoSrc],
@@ -244,7 +244,7 @@ export const STEREO_WALK: Walk | undefined = {
     // True at every WIDTH, source and MONO CHECK: the engine adds L and R
     // before PAN, so one line still goes flat.
     controlCard('pan', 'key:pan', 'PAN', 'Tap PAN. A row of settings opens. Pick L, CENTER or R. L turns the right channel off, and R the left. At OUT, one line goes flat and the other grows. The graph shows the SIDE before PAN, so it stays.', ['bezel:pan', 'stereo.out', 'stereo.graph'], ['key:pan'], []),
-    controlCard('bass', 'key:bass', 'BASS', 'Tap BASS. A row of settings opens. Pick OFF or 120 Hz (hertz). 120 Hz takes the SIDE out of the bass, the deep sounds. The lower the sound, the more it takes. The graph’s line bends down toward 20 Hz.', ['bezel:bass', 'stereo.low'], ['key:bass'], [STEREO_NEEDS.bassMonoOff, STEREO_NEEDS.bassWidthUp, STEREO_NEEDS.bassNoise]),
+    controlCard('bass', 'key:bass', 'BASS', 'Tap BASS. A row of settings opens. Pick OFF or 120 Hz (hertz). 120 Hz takes the SIDE out of the bass, the deep sounds, so they turn mono. The graph’s line bends down toward 20 Hz.', ['bezel:bass', 'stereo.low'], ['key:bass'], [STEREO_NEEDS.bassMonoOff, STEREO_NEEDS.bassWidthUp, STEREO_NEEDS.bassNoise]),
     controlCard('monocheck', 'key:monocheck', 'MONO CHECK', 'Tap MONO CHECK. A row of settings opens. Pick OFF or ON. ON adds L and R into one, called mono, as a single phone speaker does. At OUT, the two lines become one. On the graph, the line drops to 0%.', ['bezel:monocheck', 'stereo.out', 'stereo.graph'], ['key:monocheck'], [STEREO_NEEDS.widthUp, STEREO_NEEDS.monoStereoSrc, STEREO_NEEDS.panCenter]),
     controlCard('src', 'key:src', 'SOURCE', 'Tap SOURCE. A row of settings opens. Pick PINK NOISE · STEREO, SINE 440 Hz · STEREO or PINK NOISE · MONO. IN shows the one you pick. PINK NOISE · MONO is the same in L and R, so it has no SIDE.', ['stereo.in'], ['key:src'], []),
     // A new fact gets its own card (rule 64): what the sine adds to the graph.

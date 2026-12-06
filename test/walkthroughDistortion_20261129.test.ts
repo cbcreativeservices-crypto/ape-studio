@@ -505,7 +505,7 @@ describe('3b. one thing at a time (rule 40), each new thing explained the first 
     assert.equal(tour('zero').title, 'THE RED LINES');
   });
   it('rule 54: the cards say the sound AND the picture', () => {
-    assert.equal(tour('driven').line, 'The faint dashed wave at OUT is DRIVEN (before clip): the sine after DRIVE made it louder, and so taller. Its tops reach past the red lines. To clip is to cut off the part past the lines.');
+    assert.equal(tour('driven').line, 'The faint dashed wave at OUT is DRIVEN (before clip): the sine after DRIVE made it louder, and so taller. Its tops pass the red lines: too loud to hold. To clip is to cut off the part past the lines.');
     assert.equal(tour('colors').line, 'The colored wave at OUT is the sound that comes out. Its color shows its level: blue near the middle line, where it is quiet, then green, yellow and orange, up to red at the 0 dBFS lines.');
     assert.equal(tour('graph').line, 'The FREQUENCY GRAPH draws each frequency at OUT, from 100 to 20,000 Hz (hertz), as an upright line: low (deep) at the left, high (bright) at the right. Marks: 100 Hz, 1k (1,000), 10k (10,000).');
     assert.equal(tour('height').line, 'A taller line is a louder frequency. A line that reaches 0 dBFS is as loud as a sine that touches the red lines. −20, −40 and −60 dBFS are each quieter than that. Under −60 dBFS, no line is drawn.');
@@ -523,7 +523,7 @@ describe('3b. one thing at a time (rule 40), each new thing explained the first 
     assert.match(firstWith(/\bclip\b/).line, /To clip is to cut off the part past the lines\.$/);
     assert.equal(firstWith(/\bFREQUENCY GRAPH\b/).id, 'graph');
     assert.equal(firstWith(/\bNOTE\b/).id, 'note');
-    assert.match(firstWith(/\bNOTE\b/).line, /^The white line is the NOTE: the frequency of the sine going in\. NOTE reads 220 Hz now: 220 vibrations a second\./);
+    assert.match(firstWith(/\bNOTE\b/).line, /^The white line is the NOTE: the frequency of the sine going in\. NOTE reads 220 Hz now: the pitch you hear, 220 vibrations a second\./);
     assert.equal(firstWith(/\bPINK NOISE\b/).id, 'src');
     assert.match(firstWith(/\bPINK NOISE\b/).line, /PINK NOISE \(a hiss\)/);
     assert.equal(firstWith(/\bHARMONICS\b/).id, 'harmonics');
@@ -807,13 +807,13 @@ describe('5b. every claim, swept over every setting its rules still allow', () =
       assert.deepEqual(partsAt(s).map((x) => x.kind), ['note'], `${desc(s)}: one line, the NOTE`);
       assert.equal(harmonics(s), 0, desc(s));
     }
-    assert.match(step('distortion.gain').notice, /^At OUT the wave is round and inside the red 0 dBFS lines: DRIVE turns the sine up only to −8 dBFS\. The FREQUENCY GRAPH draws one line, the white NOTE, and HARMONICS reads 0\.$/);
-    // Each keep is needed, and the WHY's "SOFT and TUBE start to bend it sooner": they already add harmonics at +12 dB;
+    assert.match(step('distortion.gain').notice, /^At OUT the wave is round and inside the red 0 dBFS lines: DRIVE turns the sine up only to −8 dBFS\. The FREQUENCY GRAPH draws one line, the white NOTE, and HARMONICS reads 0: you hear the note alone\.$/);
+    // Each keep is needed, and the WHY's "SOFT and TUBE start to bend it at a lower DRIVE": they already add harmonics at +12 dB;
     // at MIX 50% OUT is about −12 dBFS, not −8.
     assert.equal(harmonics({ ...START, drive: 12, type: 1 }), 1);
     assert.equal(harmonics({ ...START, drive: 12, type: 2 }), 2);
     assert.equal(Math.round(dbfs(peak(outCycle('hard', 12, 0.5)))), -12);
-    assert.match(step('distortion.gain').why, /^On HARD, a wave inside the red lines is only made louder: it keeps its shape, so no new frequencies \(harmonics\) are added\. SOFT and TUBE start to bend it sooner\.$/);
+    assert.match(step('distortion.gain').why, /^On HARD \(FLAT TOPS\), a wave inside the red lines is only made louder: it keeps its shape, so no new frequencies \(harmonics\) are added\. SOFT \(ROUNDED\) and TUBE \(LOPSIDED\) start to bend it at a lower DRIVE\.$/);
   });
   it('step 2 (+36 dB): cut flat at the red lines (the flat parts red); amber lines beside the NOTE; HARMONICS reads 30; 660 and 1100 Hz among them', () => {
     const states = allowed(stepRules(step('distortion.clip')));
@@ -824,7 +824,7 @@ describe('5b. every claim, swept over every setting its rules still allow', () =
     assert.ok(flat > 0.8, `${flat}: most of each cycle on the lines`);
     assert.equal(harmonics(s), 30);
     for (const hz of [660, 1100]) assert.equal(lineAt(s, hz)?.kind, 'harmonic', `${hz} Hz`);
-    assert.match(step('distortion.clip').notice, /HARMONICS reads 30\.$/);
+    assert.match(step('distortion.clip').notice, /HARMONICS reads 30: you hear new frequencies\.$/);
     // The WHY: the −20 dBFS sine reaches the lines (0 dBFS) at +20 dB, and passes them above it.
     assert.match(step('distortion.clip').why, /^The sine starts at −20 dBFS, so a DRIVE above \+20 dB pushes it past the red lines/);
     assert.ok(0.1 * Math.pow(10, 20 / 20) <= 1 && 0.1 * Math.pow(10, 21 / 20) > 1);
@@ -904,7 +904,7 @@ describe('5b. every claim, swept over every setting its rules still allow', () =
       assert.equal(gone.length, 5);
       for (const p of gone) assert.ok(p.db - 20 * Math.log10(2) <= C.DIST_DB_FLOOR, `${p.hz} Hz under −60 dBFS`);
     }
-    assert.match(step('distortion.parallel').notice, /^The colored wave drops to about half the height of the red lines\. Every line on the FREQUENCY GRAPH gets shorter\. HARMONICS falls from 15 to 10: five are now under −60 dBFS, so they are not drawn\.$/);
+    assert.match(step('distortion.parallel').notice, /^The sound gets quieter: the colored wave drops to about half the height of the red lines\. Every line on the FREQUENCY GRAPH gets shorter\. HARMONICS falls from 15 to 10: five are too quiet to draw\.$/);
     // The WHY: the clean copy (0.1) is about 20 dB under the bent one (its peak, 1.0, on the lines).
     assert.equal(Math.round(dbfs(1 / 0.1)), 20);
     assert.match(step('distortion.parallel').why, /^Here the clean copy is about 20 dB quieter than the bent one/);
@@ -978,8 +978,8 @@ describe('5b. every claim, swept over every setting its rules still allow', () =
   it('THE SOURCE and PINK NOISE cards: on a sine the white NOTE line stands at its frequency; PINK NOISE draws no lines, and the wave is labeled NOISE · SINE DRAWN', () => {
     for (const hz of [220, 5000]) for (const s of GRID.filter((x) => x.srcHz === hz)) assert.equal(lineAt(s, hz)?.kind, 'note', desc(s));
     for (const s of GRID.filter((x) => x.source === 'pink')) assert.deepEqual(partsAt(s), [], desc(s));
-    assert.match(tour('src').line, /On a sine, the white NOTE line moves to its frequency\.$/);
-    assert.equal(tour('noise').line, 'PINK NOISE has every frequency at once, so the FREQUENCY GRAPH draws no lines for it. The wave is still drawn as a sine, labeled NOISE · SINE DRAWN, so you can see the bend.');
+    assert.match(tour('src').line, /On a sine, the white NOTE line moves to its frequency, the pitch you hear\.$/);
+    assert.equal(tour('noise').line, 'PINK NOISE has every frequency at once, so the FREQUENCY GRAPH draws no lines for it. The wave is still drawn as a sine, labeled NOISE · SINE DRAWN, so you can see the bend, and hear it in the hiss.');
     assert.match(FLOW, /note=\{srcIsNoise \? 'NOISE · SINE DRAWN' : 'IN = −20 dBFS sine'\}/);
   });
   it('THE DRIVE card: +12 dB takes the −20 dBFS sine to −8 dBFS', () => {
@@ -1160,8 +1160,8 @@ describe('7. words: every instruction names what to tap, what opens, what to pic
     }
     assert.equal(tour('drive').line, 'DRIVE turns the sound up before the stage bends it, by +6 to +36 dB (decibels): +12 dB raises −20 dBFS to −8 dBFS. Drag the slider, or tap − or +. Each change travels from the stage across OUT.');
     assert.equal(tour('type').line, 'Tap TYPE. A row of settings opens. Pick HARD (FLAT TOPS), SOFT (ROUNDED) or TUBE (LOPSIDED). At OUT the wave is cut flat, rounded off or bent more on top than below, as a tube amplifier does.');
-    assert.equal(tour('mix').line, 'Tap MIX. A row of settings opens. Pick 100% or 50% PARALLEL. PARALLEL plays two copies at once: half the bent sound and half the quiet, clean sound from IN. The colored wave at OUT gets smaller.');
-    assert.equal(tour('src').line, 'Tap SOURCE. A row of settings opens. Pick the sound going in: SINE 220 Hz, SINE 5 kHz (5,000 hertz) or PINK NOISE (a hiss). On a sine, the white NOTE line moves to its frequency.');
+    assert.equal(tour('mix').line, 'Tap MIX. A row of settings opens. Pick 100% or 50% PARALLEL. PARALLEL plays two copies at once: half the bent sound and half the quiet, clean sound from IN. OUT gets quieter, shown smaller.');
+    assert.equal(tour('src').line, 'Tap SOURCE. A row of settings opens. Pick the sound going in: SINE 220 Hz, SINE 5 kHz (5,000 hertz) or PINK NOISE (a hiss). On a sine, the white NOTE line moves to its frequency, the pitch you hear.');
   });
   it('the effect described accurately: the bend adds harmonics; OVERSAMPLING is SEEN on the graph; MIX blends the clean sound in, never "louder" or "more harmonics"', () => {
     assert.equal(walk.walkIntro!.learn, 'How bending a wave adds new frequencies (harmonics), and how the bend decides which.');
@@ -1243,7 +1243,7 @@ describe('8. the opening card, abbreviations, done lines', () => {
     assert.ok(SG.DONE_LINE_MAX <= 60);
     assert.deepEqual(walk.steps.map((s) => s.doneLine), [
       'You set DRIVE to +12 dB on HARD and pressed play.',
-      'You turned DRIVE up to +36 dB. The wave is cut flat.',
+      'You turned DRIVE up to +36 dB and clipped the sine.',
       'You switched TYPE to TUBE (LOPSIDED), then to HARD.',
       'You switched OVERSAMPLING to OFF, then back to ON.',
       'You set MIX to 50% PARALLEL at DRIVE +24 dB.',
@@ -1270,16 +1270,16 @@ describe('9. the lab’s CURRENT words, pinned: a content.ts change re-checks th
   });
   it('the NOTICEs as content.ts has them', () => {
     assert.deepEqual(src.map((s: { notice: string }) => s.notice), [
-      'At OUT the wave is round and inside the red 0 dBFS lines: DRIVE turns the sine up only to −8 dBFS. The FREQUENCY GRAPH draws one line, the white NOTE, and HARMONICS reads 0.',
-      'At OUT the wave is cut flat at the red 0 dBFS lines, and the flat parts are red. On the FREQUENCY GRAPH, amber lines stand beside the white NOTE, and HARMONICS reads 30.',
+      'At OUT the wave is round and inside the red 0 dBFS lines: DRIVE turns the sine up only to −8 dBFS. The FREQUENCY GRAPH draws one line, the white NOTE, and HARMONICS reads 0: you hear the note alone.',
+      'At OUT the wave is cut flat at the red 0 dBFS lines, and the flat parts are red. On the FREQUENCY GRAPH, amber lines stand beside the white NOTE, and HARMONICS reads 30: you hear new frequencies.',
       'On TUBE the top goes flat under its red line, but the bottom reaches its own. An amber line stands next to the white NOTE, at 440 Hz. On HARD, top and bottom are cut the same, and that line is gone.',
       'With OFF, ALIASES reads 7: purple lines stand on both sides of the white NOTE, and the tallest passes the −40 dBFS line. With ON, ALIASES reads 3, and every purple line ends under −40 dBFS.',
-      'The colored wave drops to about half the height of the red lines. Every line on the FREQUENCY GRAPH gets shorter. HARMONICS falls from 15 to 10: five are now under −60 dBFS, so they are not drawn.',
+      'The sound gets quieter: the colored wave drops to about half the height of the red lines. Every line on the FREQUENCY GRAPH gets shorter. HARMONICS falls from 15 to 10: five are too quiet to draw.',
     ]);
   });
   it('the WHYs as content.ts has them', () => {
     assert.deepEqual(src.map((s: { why: string }) => s.why), [
-      'On HARD, a wave inside the red lines is only made louder: it keeps its shape, so no new frequencies (harmonics) are added. SOFT and TUBE start to bend it sooner.',
+      'On HARD (FLAT TOPS), a wave inside the red lines is only made louder: it keeps its shape, so no new frequencies (harmonics) are added. SOFT (ROUNDED) and TUBE (LOPSIDED) start to bend it at a lower DRIVE.',
       'The sine starts at −20 dBFS, so a DRIVE above +20 dB pushes it past the red lines, and its top and bottom are cut off flat (clipping). The new shape contains new frequencies, such as 660 Hz and 1100 Hz: three and five times 220 Hz.',
       'An uneven bend adds even harmonics, at two, four and six times the note (440, 880 and 1320 Hz), beside odd ones. HARD cuts top and bottom the same, so it makes only odd ones (three, five, seven times). The uneven sound is often called warm.',
       'A 5 kHz note’s harmonics are at 15, 25 and 35 kHz and higher. Digital audio here holds nothing above about 24 kHz, so from 25 kHz up they come out at wrong frequencies instead (aliasing). OVERSAMPLING ON removes most of them first.',
@@ -1295,7 +1295,7 @@ describe('9. the lab’s CURRENT words, pinned: a content.ts change re-checks th
   it('the lesson rows that changed with the display: the display entry (the FREQUENCY GRAPH, its three colors) and OVERSAMPLING (seen on SINE 5 kHz)', () => {
     const rows = Object.fromEntries((LAB_LESSONS.distortion.controls ?? []).map((c: { key: string }) => [c.key, c])) as Record<string, { range?: string; definition: string; practical?: string }>;
     assert.equal(rows.display.definition, 'The sine enters at IN, passes the green DRIVE stage and leaves at OUT as the bright wave; the faint dashed wave is DRIVEN (before clip). Wherever the stage bends the wave (cut flat on HARD, rounded on SOFT, lopsided on TUBE), new harmonics appear. Under the wave, the FREQUENCY GRAPH draws each frequency at OUT as an upright line: the white NOTE, the amber HARMONICS and the purple ALIASES.');
-    assert.equal(rows.oversampling.practical, 'Keep it on when you distort high notes or bright sounds, where harmonics pass half the sample rate soonest. On SINE 5 kHz at DRIVE +24 dB or more, the FREQUENCY GRAPH shows it: ON (CLEAN) leaves fewer and shorter purple ALIASES lines.');
+    assert.equal(rows.oversampling.practical, 'Keep it on when you distort high notes or bright sounds, where harmonics pass half the sample rate soonest. On SINE 5 kHz at DRIVE +24 dB or more, the FREQUENCY GRAPH shows it: ON (CLEAN) leaves fewer and shorter purple ALIASES lines, so fewer and quieter off-key tones are heard.');
     assert.doesNotMatch(DIST_LESSON, /The display doesn’t change with OVERSAMPLING/);
     assert.equal(rows.saturation.range, '+6 … +36 dB');
     // "On SINE 5 kHz at DRIVE +24 dB or more, … ON (CLEAN) leaves fewer and shorter purple ALIASES lines": at every TYPE and MIX.

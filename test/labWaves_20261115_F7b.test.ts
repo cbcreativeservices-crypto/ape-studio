@@ -166,7 +166,8 @@ describe('RV-03 · a GAP bracket marks pre-delay on the glass', () => {
   it('the step and TRY THIS point at the GAP', () => {
     // Moved (2026-12-04, Reverb guide version 2): the GAP is read as a number in THE GAP, ENLARGED, under the
     // sweep (before: "the GAP bracket over OUT stretches …"). The bracket on OUT stays (pinned above).
-    assert.match(lesson('reverb', 'chorus'), /At 60 ms, GAP reads 91 ms: the 60 ms you set plus the 31 ms REFLECTION\./);
+    // Rule 73 (owner 2026-12-06): the setting is named, "At PRE-DLY 60 ms".
+    assert.match(lesson('reverb', 'chorus'), /At PRE-DLY 60 ms, GAP reads 91 ms: the 60 ms you set plus the 31 ms REFLECTION\./);
     assert.match((RG.explore as unknown as { tryThis: string[] }).tryThis[1], /in THE GAP, ENLARGED, GAP reads 91 ms/);
     assert.doesNotMatch(lesson('reverb', 'chorus') + (RG.explore as unknown as { tryThis: string[] }).tryThis[1], /the GAP bracket over OUT/);
   });
@@ -440,7 +441,8 @@ describe('checker fixes · words that stay true at the new defaults', () => {
     // Same values, owner 2026-11-29 wording (tap what, pick what).
     assert.match(lesson('delay', 'reverb'), /\{ do: "Drag the TIME slider to 250 ms\. Tap FDBK and pick 75%, then tap MIX and pick 100% WET\. Then tap COLOR and pick ON \(L↔︎R\) under PING-PONG\."/);
     // Age-13 English (rule 34, owner 2026-11-30): the same claim in plain words.
-    assert.match(lesson('delay', 'reverb'), /100% WET takes out the original click in the middle\. At 250 ms, echoes that arrive together are on the same side, so the bounce is easy to hear\./);
+    // Rule 73 (owner 2026-12-06): the setting is named, "At TIME 250 ms".
+    assert.match(lesson('delay', 'reverb'), /100% WET takes out the original click in the middle\. At TIME 250 ms, echoes that arrive together are on the same side, so the bounce is easy to hear\./);
   });
   it('the Phaser in-notes wrong-answer hint sets STATIC before the count', () => {
     assert.match(PHASER, /wrongHint: 'Set the sweep to STATIC, then tap through STAGES and count the dips in the curve\.'/);

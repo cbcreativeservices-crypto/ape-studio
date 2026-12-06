@@ -50,7 +50,7 @@ export const GLOSSARY_HIDDEN_LAB_MISTAKES: Readonly<Partial<Record<LabId, readon
   distortion: [
     '“More drive just means more distortion.” Drive also raises level, and louder often sounds better. At DRIVE +12 dB on HARD (FLAT TOPS) the wave is just louder and still round. Match levels, then judge.',
     '“Oversampling is a setting you can ignore.” Distortion can create harmonics past half the sample rate (Nyquist). This lab’s 220 Hz sine reaches Nyquist only near its 109th harmonic, so its aliasing is faint.',
-    '“Bitcrushing and lowering the sample rate are the same.” Fewer bits makes coarser level steps: quantization noise. A lower sample rate brings aliasing. You met both in Digital Audio Systems.',
+    '“Bitcrushing and lowering the sample rate are the same.” Fewer bits makes coarser level steps: quantization noise. A lower sample rate brings aliasing. The Digital Audio Systems lab covers both.',
     '“An uneven bend is harmless.” Asymmetric TUBE (LOPSIDED) shaping shifts the wave off center (DC offset). It wastes headroom, the space left before clipping, and can click; a high-pass after the shaper removes it.',
   ],
   noise: [
@@ -59,7 +59,7 @@ export const GLOSSARY_HIDDEN_LAB_MISTAKES: Readonly<Partial<Record<LabId, readon
     '“If it sounds clean, there’s no noise.” Every system has a noise floor: the hiss left when nothing plays. SNR (signal-to-noise ratio) is how far your signal sits above it, as in Gain Staging.',
   ],
   phase: [
-    '“Upright and flat lines mean the same on any scope.” On this scope, turned 45°, upright is in phase (+1), flat is anti-phase (−1), a ball is wide. A plain X-Y scope uses the diagonals.',
+    '“Upright and flat lines mean the same on any scope.” On this scope, turned 45°, upright is in phase (+1), safe in mono; flat is anti-phase (−1), canceling in mono; a ball is wide. A plain X-Y scope uses the diagonals.',
   ],
   harmonic: [
     '“You can read the timbre from the wave’s shape.” The shape can mislead: the outline depends on where each harmonic starts in its cycle, which your ear barely follows. Judge tone color by the bands.',

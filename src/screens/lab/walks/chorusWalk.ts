@@ -123,7 +123,7 @@ export const CHORUS_WALK: Walk = {
   // The opening card (rule 2): calm, no controls or screen parts named.
   walkIntro: {
     learn: 'How chorus makes one sound seem like two players, and when it goes too far.',
-    next: 'You’ll set how fast and how far it moves, and see each change as it happens.',
+    next: 'You’ll set how fast and how far the chorus moves, and see each change as it happens.',
   },
   // The end card's "run this guide again" line: the big button, then the header ⓘ.
   freeTapTargets: ['guideMe', 'info'],
@@ -132,7 +132,7 @@ export const CHORUS_WALK: Walk = {
   tour: [
     ...tourWith({
       display: {
-        line: 'On the display, the sound goes IN, through CHORUS and OUT. The gray line is the original sound. It is drawn again, fainter, on OUT, so you can compare it with the two new lines there.',
+        line: 'On the display, the sound goes IN, through CHORUS and OUT. The gray line is the original sound. The original sound is drawn again, fainter, on OUT, so you can compare it with the two new lines there.',
         introduces: ['display'],
         // True on either source and at every setting: assumes nothing.
         requires: [],
@@ -147,7 +147,7 @@ export const CHORUS_WALK: Walk = {
       anchor: 'chorus.out',
       hide: ['chorus.graph'],
       title: 'THE COPY',
-      line: 'The blue line is the COPY. The chorus makes it from the original sound and plays it a little late. How late it is (its delay) keeps changing, so the copy moves back and forth against the gray line.',
+      line: 'The blue line is the COPY: the original sound played a little late. The copy’s delay keeps changing, so the copy moves back and forth against the gray line, heard never quite together with it.',
       requires: [SLOW_ENOUGH],
     },
     {
@@ -155,7 +155,7 @@ export const CHORUS_WALK: Walk = {
       anchor: 'chorus.out',
       hide: ['chorus.graph'],
       title: 'THE MIX',
-      line: 'The bold line is the MIX: the original and the copy added together. When the copy lines up with the gray line, the MIX gets taller. When one is up as the other is down, it gets shorter.',
+      line: 'The bold line is the MIX: the original and the copy added together. The MIX gets taller and louder when the copy lines up with the gray line, and shorter and quieter when the two are opposite.',
       requires: [CHORUS_NEEDS.mixUnder100, SLOW_ENOUGH],
     },
     // A new fact gets its own card (rule 64). The engine's chorus is stereo
@@ -173,7 +173,7 @@ export const CHORUS_WALK: Walk = {
       id: 'graph',
       anchor: 'chorus.graph',
       title: 'THE COPY DELAY GRAPH',
-      line: 'The COPY DELAY graph shows how late the copy is, in ms (milliseconds: thousandths of a second), over the last 4 seconds. Higher means later. The waves cover only 7 ms: too short to show it.',
+      line: 'The COPY DELAY graph shows how late the copy is, in ms (milliseconds: thousandths of a second), over the last 4 seconds. Higher is later. The waves cover only 7 ms: too short to show the copy’s delay.',
       requires: [],
     },
     // A new fact gets its own card (rule 64): how to read the two numbers.
@@ -181,14 +181,14 @@ export const CHORUS_WALK: Walk = {
       id: 'range',
       anchor: 'chorus.graph',
       title: 'SHORTEST AND LONGEST',
-      line: 'The two blue numbers, such as 17.0 to 23.0 ms, are the shortest and the longest delay the copy gets. Its delay swings from one to the other and back, again and again.',
+      line: 'The two blue numbers, such as 17.0 to 23.0 ms, are the shortest and the longest delay the copy gets. The copy’s delay swings from the shortest to the longest and back, again and again.',
       requires: [],
     },
     {
       id: 'pitch',
       anchor: ['chorus.pitch', 'chorus.graph'],
       title: 'PITCH BEND',
-      line: 'A changing delay bends the copy’s pitch (how high or low it sounds). While the delay gets shorter, the copy sounds higher; while it gets longer, lower. PITCH BEND PEAK shows the most it bends.',
+      line: 'A changing delay bends the copy’s pitch (how high or low it sounds). While the delay gets shorter, the copy sounds higher; while it gets longer, lower. PITCH BEND PEAK shows the largest bend.',
       requires: [],
     },
     {
@@ -212,7 +212,7 @@ export const CHORUS_WALK: Walk = {
       id: 'rate',
       anchor: ['lane:rate', 'key:rate', 'bezel:rate', 'chorus.graph'],
       title: 'RATE',
-      line: 'RATE sets how many times each second the delay swings: 0.10 to 3.00 Hz (hertz). Drag the RATE slider, or tap − and +. At a higher RATE the swings on the COPY DELAY graph are closer together.',
+      line: 'RATE sets how many times a second the copy’s pitch goes up and down: 0.10 to 3.00 Hz (hertz). Drag the RATE slider, or tap − and +. At a higher RATE the COPY DELAY graph’s swings are closer together.',
       introduces: ['lane:rate', 'key:rate'],
       tapTargets: ['lane:rate'],
       requires: [],
@@ -221,7 +221,7 @@ export const CHORUS_WALK: Walk = {
       'depth',
       'key:depth',
       'DEPTH',
-      'DEPTH sets how far the delay swings. Tap DEPTH. A row of settings opens. Pick SUBTLE, CLASSIC or DEEP: 1.2, 3 or 6 ms each way from the middle. On DEEP the COPY DELAY line swings farthest.',
+      'DEPTH sets how far the delay swings. Tap DEPTH. A row of settings opens. Pick SUBTLE, CLASSIC or DEEP: 1.2, 3 or 6 ms each way. DEEP bends the copy’s pitch most: the COPY DELAY line swings farthest.',
       ['bezel:depth', 'chorus.graph'],
       ['key:depth'],
       [],
@@ -230,7 +230,7 @@ export const CHORUS_WALK: Walk = {
       'delay',
       'key:delay',
       'DELAY',
-      'DELAY sets how late the copy is at the middle of its swing. Tap DELAY. A row of settings opens. Pick 15 ms, 20 ms or 35 ms. A longer DELAY moves the line on the COPY DELAY graph higher.',
+      'DELAY sets how late the copy is at the middle of its swing. Tap DELAY. A row of settings opens. Pick 15 ms, 20 ms or 35 ms. A longer DELAY raises the COPY DELAY line; the pitch bend sounds the same.',
       ['chorus.graph'],
       ['key:delay'],
       [],
@@ -239,7 +239,7 @@ export const CHORUS_WALK: Walk = {
       'mix',
       'key:mix',
       'MIX',
-      'MIX sets the balance of original and copy. Tap MIX. A row of settings opens. Pick 30%, 50% or 100% = VIBRATO: the copy alone, its pitch going up and down. The bold line then follows the blue line.',
+      'MIX sets the balance of original and copy. Tap MIX. A row of settings opens. Pick 30%, 50% or 100% = VIBRATO: the copy alone, its pitch going up and down. At 100% the bold line follows the blue line.',
       ['bezel:mix', 'chorus.out'],
       ['key:mix'],
       [],
@@ -248,7 +248,7 @@ export const CHORUS_WALK: Walk = {
       'src',
       'key:src',
       'SOURCE',
-      'Tap SOURCE. A row of settings opens. Pick the sound sent IN: SINE 440 Hz (a pure, steady tone) or PINK NOISE (a steady hiss). With PINK NOISE the display draws only its 440 Hz part, as its label says.',
+      'Tap SOURCE. A row of settings opens. Pick the sound sent IN: SINE 440 Hz (a pure, steady tone) or PINK NOISE (a steady hiss). With PINK NOISE the display draws only the 440 Hz part of what you hear.',
       ['chorus.in', 'chorus.note'],
       ['key:src'],
       [],

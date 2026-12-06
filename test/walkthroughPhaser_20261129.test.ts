@@ -299,7 +299,7 @@ describe('1. content', () => {
     assert.deepEqual(CENTER_GRID.filter((v) => v > 950 && v < 1050), [1000], 'the slider rests on 1000 for 950 … 1050');
     assert.ok(CENTER_GRID.includes(949) && CENTER_GRID.includes(1051));
     // Step 2's "its highest setting, 2000 Hz" and "its lowest, 400 Hz" are the slider's two ends.
-    assert.match(step('phaser.center').do, /to its highest setting, 2000 Hz\. Watch OUT\. Then drag it to its lowest, 400 Hz\.$/);
+    assert.match(step('phaser.center').do, /to its highest setting, 2000 Hz\. Watch OUT\. Then drag the CENTER slider to its lowest, 400 Hz\.$/);
   });
   it('CENTER’s − / + reach 1000 Hz exactly from either side, and both ends (the lane formats its argument, laneStep walks the readout)', () => {
     assert.match(SCREEN, /format: \(pos\) => s\.format\(faderVal\(s, pos\)\),/);
@@ -382,6 +382,14 @@ describe('2. budgets and wording', () => {
       assert.doesNotMatch(t.text, /[▸▶→←↑↓]/, t.id);
       if (t.text) assert.match(t.text.trim(), /[.!?]$/, `${t.id}: not a whole sentence: ${t.text}`);
     }
+  });
+  it('rule 74 (owner 2026-12-06: "what that means to the AUDIO!"): every line that says what is shown also says what is heard', () => {
+    for (const t of allTexts()) {
+      if (!/shown/.test(t.text)) continue;
+      assert.match(t.text, /heard|sounds?|lower in volume|louder|quieter/, `${t.id}: a picture with no sound: ${t.text}`);
+    }
+    assert.match(tour('src').line, /Noise has every frequency, so every dip is heard and shown\.$/);
+    assert.match(tour('sweep').line, /On 100% the SWEEP line and the sound sweep farthest\.$/);
   });
   it('rule 56: no location words for a part the card lights ("on the right", "at the top of the graph", "below"); a level against the dotted IN LEVEL line is not a location', () => {
     const WHERE = /\b(on the (left|right)|at the (top|bottom)|above|below|underneath)\b/i;
@@ -552,8 +560,8 @@ describe('3b. one thing at a time (rule 40), each new thing explained the first 
   it('rule 54: the cards say the sound AND the picture', () => {
     assert.match(tour('copy').line, /The bold line on OUT is the original sound plus that copy\./);
     assert.match(tour('dips').line, /At a few frequencies the shifted copy is exactly opposite the original sound: one pushes as the other pulls\. There the two cancel, and the bold line on OUT dips\./);
-    assert.match(tour('inlevel').line, /Where the bold line is under it, the phaser made that frequency quieter\. Above it, louder\./);
-    assert.equal(tour('moves').line, 'As the SWEEP line goes up, all the dips on OUT move together toward the high frequencies. As it comes down, they move toward the low ones.');
+    assert.match(tour('inlevel').line, /Where the bold line is under IN LEVEL, the phaser made that frequency quieter\. Above IN LEVEL, louder\./);
+    assert.equal(tour('moves').line, 'As the SWEEP line goes up, all the dips on OUT move together toward the high frequencies, and you hear the sound sweep up. As the SWEEP line comes down, the dips and the sound sweep down.');
   });
   it('each new thing is explained the first time it is seen: the copy and its stages, Hz and dB, IN LEVEL, the notch, the SWEEP graph, DIPS', () => {
     const firstWith = (re: RegExp) => walk.tour.find((c) => re.test(c.line))!;
@@ -1050,11 +1058,11 @@ describe('7. words: every instruction names what to tap, what opens, what to pic
       assert.ok(c.line.split(/(?<=\.)\s+/).length >= 2, `${c.id}: the result is its own sentence`);
     }
     assert.equal(tour('center').line, 'CENTER sets the frequency at the middle of the swing: 400 to 2000 Hz. Drag the CENTER slider, or tap − and +. A higher CENTER moves the SWEEP line higher and all the dips toward the high frequencies.');
-    assert.equal(tour('stages').line, 'Tap STAGES. A row of settings opens. Pick 2, 4, 6 or 8. Every two stages make one dip, so OUT shows 1, 2, 3 or 4 dips, and DIPS reads the same number.');
-    assert.match(tour('sweep').line, /On 100% the SWEEP line swings farthest\.$/);
+    assert.equal(tour('stages').line, 'Tap STAGES. A row of settings opens. Pick 2, 4, 6 or 8. Every two stages make one dip, so OUT shows 1, 2, 3 or 4 dips, and DIPS reads the same number. More dips cancel more of the sound.');
+    assert.match(tour('sweep').line, /On 100% the SWEEP line and the sound sweep farthest\.$/);
     assert.match(tour('rate').line, /At a higher RATE the line’s swings are closer together\.$/);
     assert.match(tour('res').line, /RES sends part of the copy back into the stages: the bold line rises above IN LEVEL beside the dips, and the dips get shallower\.$/);
-    assert.match(tour('src').line, /Noise has every frequency, so every dip shows\.$/);
+    assert.match(tour('src').line, /Noise has every frequency, so every dip is heard and shown\.$/);
   });
   it('the effect described accurately: a copy shifted by a row of stages, added to the original; the dips are where the two cancel; never a delay or an echo', () => {
     assert.equal(walk.walkIntro!.learn, 'How a phaser makes a few frequencies of a sound quieter, and what moving them does.');
@@ -1154,7 +1162,7 @@ describe('9. the lab’s CURRENT words, pinned: a content.ts change re-checks th
   it('the six DOs as content.ts has them', () => {
     assert.deepEqual(src.map((s: { do: string }) => s.do), [
       'Tap SOURCE if its settings are closed, and pick PINK NOISE. Then tap the play button at the top to play it.',
-      'Tap SWEEP if its settings are closed, and in the DEPTH (SWEEP) row pick STATIC. Drag the CENTER slider to its highest setting, 2000 Hz. Watch OUT. Then drag it to its lowest, 400 Hz.',
+      'Tap SWEEP if its settings are closed, and in the DEPTH (SWEEP) row pick STATIC. Drag the CENTER slider to its highest setting, 2000 Hz. Watch OUT. Then drag the CENTER slider to its lowest, 400 Hz.',
       'Tap STAGES and pick 2. Count the dips on OUT. Then pick 4, 6 and 8.',
       'Tap STAGES if its settings are closed, and pick 4. Then tap RES and pick 0%. Watch OUT. Then pick 60%.',
       'Drag the CENTER slider to 1000 Hz. Then tap SWEEP if its settings are closed, and in the DEPTH (SWEEP) row pick 50%. Watch the SWEEP graph. Then pick 100%.',
@@ -1163,12 +1171,12 @@ describe('9. the lab’s CURRENT words, pinned: a content.ts change re-checks th
   });
   it('the NOTICEs as content.ts has them', () => {
     assert.deepEqual(src.map((s: { notice: string }) => s.notice), [
-      'On OUT, the bold line has two dips far below the dotted IN LEVEL line. The two dips slowly move toward the low frequencies and back toward the high ones, together.',
-      'On STATIC, the dips move only when you drag CENTER. At 2000 Hz, the two dips sit toward the high frequencies. At 400 Hz, both have moved toward the low frequencies, the same distance apart.',
-      'OUT shows 1 dip, then 2, 3 and 4. DIPS reads the same number each time: one more dip for every two stages.',
-      'On 0%, the top (the peak) between the two dips touches the dotted IN LEVEL line, and both dips reach the bottom. On 60%, that top is clearly above the line, and the dips no longer reach the bottom.',
-      'On 50%, SWEEP reads 500 to 2000 Hz, and the SWEEP line swings between those two levels. On 100%, SWEEP reads 250 to 4000 Hz: the line swings higher and lower, and the dips on OUT move farther.',
-      'At 3 Hz, the swings on the SWEEP graph are close together, and the dips on OUT move too fast to follow. At 0.3 Hz, one slow swing takes a little over 3 seconds: three fit across the graph.',
+      'On OUT, the bold line has two dips far below the dotted IN LEVEL line. The two dips slowly move toward the low frequencies and back toward the high ones, together, and the sound sweeps down and up.',
+      'On STATIC, the dips move only when you drag CENTER. At CENTER 2000 Hz, the two dips sit toward the high frequencies. At CENTER 400 Hz, the dips sit toward the low frequencies, the same distance apart.',
+      'At STAGES 2, OUT shows 1 dip; at STAGES 4, 6 and 8, OUT shows 2, 3 and 4 dips. DIPS reads the same number each time: one more dip, and one more frequency canceled, for every two stages.',
+      'On RES 0%, the top (the peak) between the two dips touches the dotted IN LEVEL line, and both dips reach the bottom. On RES 60%, that top is clearly above the line, and neither dip reaches the bottom.',
+      'On DEPTH (SWEEP) 50%, SWEEP reads 500 to 2000 Hz. On DEPTH (SWEEP) 100%, SWEEP reads 250 to 4000 Hz: the SWEEP line swings higher and lower, the dips on OUT move farther, and the sound sweeps wider.',
+      'At RATE 3 Hz, the swings on the SWEEP graph are close together, and the dips on OUT move too fast to follow: the sound wavers quickly. At RATE 0.3 Hz, one slow swing takes a little over 3 seconds.',
     ]);
   });
   it('the WHYs as content.ts has them', () => {
@@ -1176,8 +1184,8 @@ describe('9. the lab’s CURRENT words, pinned: a content.ts change re-checks th
       'Each dip is a frequency where the shifted copy is exactly opposite the original sound, so the two cancel. The phaser keeps moving the dips, and that steady movement is the sound a phaser is known for.',
       'All the stages are set to the CENTER frequency. With 4 stages, the dips always sit at about 0.4 times and 2.5 times CENTER, one on each side of it. So moving CENTER moves the whole group of dips.',
       'Each stage shifts the copy’s waves by a different amount at each frequency. Every two stages add enough shift for the copy to be exactly opposite the original sound at one more frequency, so one more frequency cancels.',
-      'RES (RESONANCE) sends part of the copy back into the stages. Beside the dips, the returned sound lines up with the sound coming in and adds to it, so the line rises. At the dips it is opposite, so the copy gets weaker and cancels less.',
-      'DEPTH (SWEEP) sets how far the dips travel from CENTER. On 50% the SWEEP line goes down to half of CENTER and up to double it. On 100% it goes down to a quarter and up to four times CENTER.',
+      'RES (RESONANCE) sends part of the copy back into the stages. Beside the dips, the returned sound adds to the sound coming in, so the line rises. At the dips the returned sound is opposite, so the copy gets weaker and cancels less.',
+      'DEPTH (SWEEP) sets how far the dips travel from CENTER. On DEPTH (SWEEP) 50% the SWEEP line goes down to half of CENTER and up to double it. On DEPTH (SWEEP) 100% the SWEEP line goes down to a quarter and up to four times CENTER.',
       'RATE sets how many times each second the dips swing down and up: 3 Hz is three swings a second, and 0.3 Hz is one swing in a little over 3 seconds. Slow swings move the dips smoothly. Fast swings make the sound waver quickly.',
     ]);
   });
@@ -1352,7 +1360,7 @@ describe('10. the truth sheet: what a phaser does, and every number the words qu
     assert.deepEqual([0.3, 0.6].map((fb) => C.phaserExtremesDb(400, 4, fb).map(r1)), [[1.7, -18.8], [4.9, -14.5]]);
     assert.equal(Math.round(C.phaserExtremesDb(400, 4, 0.6)[0]), 5);
     assert.ok(deepest(400, 4, 0.6) > C.PHASER_DB_FLOOR, '"the dips no longer reach the bottom"');
-    assert.match(step('phaser.res').notice, /On 60%, that top is clearly above the line, and the dips no longer reach the bottom\.$/);
+    assert.match(step('phaser.res').notice, /On RES 60%, that top is clearly above the line, and neither dip reaches the bottom\.$/);
   });
   it('the dB scale: +20 at the top, −20 at the floor, a grid line at −10; the tallest top any setting makes (+4.9 dB) stays clear of the top 6 dB', () => {
     assert.deepEqual([C.PHASER_DB_TOP, C.PHASER_DB_FLOOR, C.PHASER_DB_GRID], [20, -20, -10]);
@@ -1368,7 +1376,7 @@ describe('10. the truth sheet: what a phaser does, and every number the words qu
   });
   it('DEPTH (SWEEP) (step 5, the RANGE card): at CENTER 1000, 50% reaches 500 to 2000 Hz, 100% 250 to 4000 Hz; STATIC stays on 1000 Hz', () => {
     assert.deepEqual([0, 0.5, 1].map((d) => C.phaserRangeText(1000, d)), ['1000 Hz', '500 to 2000 Hz', '250 to 4000 Hz']);
-    assert.match(step('phaser.depth').notice, new RegExp(`^On 50%, SWEEP reads ${C.phaserRangeText(1000, 0.5)}, and the SWEEP line swings between those two levels\\. On 100%, SWEEP reads ${C.phaserRangeText(1000, 1)}: `));
+    assert.match(step('phaser.depth').notice, new RegExp(`^On DEPTH \\(SWEEP\\) 50%, SWEEP reads ${C.phaserRangeText(1000, 0.5)}\\. On DEPTH \\(SWEEP\\) 100%, SWEEP reads ${C.phaserRangeText(1000, 1)}: `));
     assert.match(tour('range').line, new RegExp(`such as ${C.phaserRangeText(START.center as number, START.depthsweep as number)}, are the lowest and the highest`));
     // Step 5's WHY: half and double, a quarter and four times.
     assert.deepEqual(C.phaserCornerRangeHz(1000, 0.5), [500, 2000]);
@@ -1387,7 +1395,8 @@ describe('10. the truth sheet: what a phaser does, and every number the words qu
   it('RATE (step 6, the RATE card): one swing takes 1 ÷ RATE: a little over 3 seconds at 0.3 Hz, so three fit across the 10 s graph; 1 / 3 / 10 / 30 swings', () => {
     assert.ok(1 / 0.3 > 3 && 1 / 0.3 < 3.5);
     assert.ok(Math.abs((C.PHASER_GRAPH_SPAN_MS / 1000) * 0.3 - 3) < 1e-9);
-    assert.match(step('phaser.rate').notice, /At 0\.3 Hz, one slow swing takes a little over 3 seconds: three fit across the graph\.$/);
+    // rule 73 (owner 2026-12-06): the setting is named in full ("At RATE 0.3 Hz"); the three-swings arithmetic above still holds for the graph.
+    assert.match(step('phaser.rate').notice, /At RATE 0\.3 Hz, one slow swing takes a little over 3 seconds\.$/);
     assert.deepEqual([0.1, 0.3, 1, 3].map((r) => Math.round((C.PHASER_GRAPH_SPAN_MS / 1000) * r)), [1, 3, 10, 30]);
     assert.match(tour('graph').line, new RegExp(`from ${C.PHASER_GRAPH_SPAN_MS / 1000} s AGO [(]${C.PHASER_GRAPH_SPAN_MS / 1000} seconds ago[)] to NOW`));
     // At 3 Hz each swing still has more than 16 recorded points (one every 20 ms).

@@ -180,7 +180,7 @@ export const LIMITER_WALK: Walk | undefined = {
       anchor: 'limit.wave',
       hide: ['limit.gr'],
       title: 'OVER AND UNDER',
-      line: 'The loud start is over the dashed line, so the limiter turns it down: on OUT it reaches only to the line. The held part is under the line, so it comes out as tall as on IN.',
+      line: 'The loud start is over the dashed CEILING line, so the limiter turns it down: on OUT it reaches only to the line. The held part is under the line, so it is heard untouched, as tall as on IN.',
       requires: [EVENT_ON_GLASS, CEILING_BETWEEN, RLS_FAST],
     },
     {
@@ -194,7 +194,7 @@ export const LIMITER_WALK: Walk | undefined = {
       id: 'rest',
       anchor: ['limit.gr', 'limit.ladder', 'limit.out'],
       title: 'AT 0 dB UNTIL A PEAK COMES',
-      line: 'Between sound events no sound is over the dashed line, so the GR graph and the GR meter stay at 0 dB. The loud start makes them dip. Then they climb back to 0 dB.',
+      line: 'Between sound events no sound is over the dashed CEILING line, so nothing is turned down: the GR graph and the GR meter stay at 0 dB. The loud start is turned down: they dip. Then they climb back.',
       requires: [EVENT_ON_GLASS, CEILING_BETWEEN],
     },
     // A new fact gets its own card (rule 64). It also says why the readout
@@ -226,13 +226,13 @@ export const LIMITER_WALK: Walk | undefined = {
       requires: [EVENT_ON_GLASS],
       // Rule 57: the RLS card's "climbs back" shows on a loud start that is
       // over the line with a held part under it.
-      nextRequires: [{ rule: { param: 'ceiling', near: -25, tol: 0.5 }, restore: 'Before NEXT, drag the CEILING slider back to −25 dB, so only the loud start is over the dashed line.', tap: ['lane:ceiling'] }],
+      nextRequires: [{ rule: { param: 'ceiling', near: -25, tol: 0.5 }, restore: 'Before NEXT, drag the CEILING slider back to −25 dB, so only the loud start is over the dashed CEILING line.', tap: ['lane:ceiling'] }],
     },
     controlCard(
       'rls',
       'key:rls',
       'RLS (RELEASE)',
-      'RLS sets how fast the limiter stops turning the sound down after a peak. Tap RLS. A row of settings opens. Pick 30 ms, 120 ms or 500 ms (milliseconds). At 500 ms the GR graph climbs back slowly.',
+      'RLS sets how fast the limiter stops turning the sound down after a peak. Tap RLS. A row of settings opens. Pick 30 ms, 120 ms or 500 ms (milliseconds). At RLS 500 ms the GR graph climbs back slowly.',
       ['bezel:rls', 'limit.gr', 'limit.out'],
       ['key:rls'],
       [EVENT_ON_GLASS],
@@ -356,7 +356,7 @@ export const LIMITER_WALK: Walk | undefined = {
     // why (no lookahead). CEILING −45 is a keep: the 5 dB over is quoted there.
     {
       id: 'limiter.lookahead',
-      doneLine: 'You picked RLS 30 ms and compared the clicks with the line.',
+      doneLine: 'You picked RLS 30 ms and compared the clicks with CEILING.',
       // The source is not in the done rule: NEEDS.click asks for it (a source
       // in the done rule would read as this DO's own task and never be asked).
       done: { all: [KEEP.ceil45.rule, { param: 'rls', eq: 30 }] },

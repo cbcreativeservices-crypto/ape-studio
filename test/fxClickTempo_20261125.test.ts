@@ -618,9 +618,11 @@ describe('6. words that name ruler marks or the key (third pass, items 5 and 6)'
     // Turned round (2026-12-04, Reverb guide version 2): steps 2, 3 and 5 now name the 0.5 s and 1 s marks, and the
     // walk KEEPS CLICK TEMPO 60 on each of them (reverbWalk.ts KEEP.tempo60), so no tempo can take the mark away.
     // Before: "the wash drops to the bottom by about 0.5 s" / "nearly reaches the bottom within about 1 s".
-    assert.match(CONTENT, /notice: "At 0\.40 s, the wash reaches the bottom of OUT near the 0\.5 s mark\. At 6\.0 s, it is still above the −60 dB line at the 1 s mark, where the next click comes\. Each new wash starts on top of the last one\."/);
+    // Rules 73 + 74 (owner 2026-12-06): RT60 named on both values, and what is heard; the 0.5 s mark is still named.
+    assert.match(CONTENT, /notice: "At RT60 0\.40 s, the wash reaches the bottom of OUT near the 0\.5 s mark: the reverb is gone\. At RT60 6\.0 s, the wash is still above the −60 dB line when the next click comes: the reverbs pile up\."/);
     // The NOTICE still points at the RT60 slider, which is visible, not at DESIGNED RESPONSE under the card.
-    assert.match(CONTENT, /notice: "With BRIGHT 12k, the wash meets the −60 dB line a tick or two before the 1 s mark\. With DARK 2k, the wash meets that line sooner, about one tick past the 0\.5 s mark\. RT60 still reads about 1\.5 s\."/);
+    // Rules 73 + 74: DAMP named; "a tick or two before" stays (RT60 1.4 s crosses at 0.82 s, so "just before" is untrue).
+    assert.match(CONTENT, /notice: "At DAMP BRIGHT 12k, the wash meets the −60 dB line a tick or two before the 1 s mark\. At DAMP DARK 2k, it meets that line a tick past the 0\.5 s mark: the reverb dies sooner\. RT60 is still about 1\.5 s\."/);
     // (Read as text: this file has no .ts resolve hook for the walk's own imports.)
     const WALK = read('src/screens/lab/walks/reverbWalk.ts');
     assert.match(WALK, /tempo60: \{ rule: \{ param: 'tempo', eq: 60 \}, hint: 'First, tap SOURCE/);

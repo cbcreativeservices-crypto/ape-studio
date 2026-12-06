@@ -672,7 +672,7 @@ describe('8. rules 15, 29, 31: the words are always true for what is on screen',
     for (const type of [TYPE.highPass, TYPE.lowPass]) {
       const r = RQ.viewRestore({ kind: 'tour', at: 7, card: gain, first: false }, { ...START, type });
       assert.ok(r, String(type));
-      assert.deepEqual(r.lines, ['HIGH-PASS and LOW-PASS have no gain, so GAIN reads LOCKED. Tap TYPE and pick PEAK (BELL), LOW SHELF or HIGH SHELF to use it.']);
+      assert.deepEqual(r.lines, ['HIGH-PASS and LOW-PASS have no gain, so GAIN reads LOCKED. Tap TYPE and pick PEAK (BELL), LOW SHELF or HIGH SHELF to use GAIN.']);
       assert.deepEqual(r.tap, ['key:type', 'chip:type']);
     }
     for (const type of [TYPE.peak, TYPE.lowShelf, TYPE.highShelf]) assert.equal(RQ.viewRestore({ kind: 'tour', at: 7, card: gain, first: false }, { ...START, type }), null);
@@ -1080,7 +1080,7 @@ describe('12. the owner-approved rewrites (2026-11-30; rule 35 and the GAIN / Q 
   it('step 1: the Q slider all the way up; the NOTICE on the band round the center-frequency dot and the Q slider, never LAB NOTES', () => {
     const s1 = step('eq.narrow');
     assert.equal(s1.do, 'Drag the Q slider all the way up, to Q 8.0 NARROW.');
-    assert.equal(s1.notice, 'The band around the dot gets thin. On the FREQUENCY GRAPH, only the frequencies close to the center frequency are turned up.');
+    assert.equal(s1.notice, 'The band around the dot gets thin. On the FREQUENCY GRAPH, only the frequencies close to the center frequency are turned up, so only they sound louder.');
     assert.deepEqual(s1.noticeAnchor, ['eq.center', 'lane:q']);
     for (const s of walk.steps) assert.doesNotMatch(`${s.do} ${s.notice} ${s.doneLine}`, /LAB NOTES|DESIGNED RESPONSE|caption/, `${s.id}: names LAB NOTES, which sits under the card`);
   });
@@ -1126,7 +1126,8 @@ describe('13. the opening card calms (rule 2)', () => {
   it('the display card says what the drawing shows, true at every setting: three model test tones, one per lane (owner 2026-11-30: one summed wave did not look real), a tone turned up is louder and its wave bigger, one turned down smaller (owner 2026-12-01: a sound gets louder, never taller) (age-13 words, owner 2026-11-30)', () => {
     const display = walk.tour.find((c) => c.id === 'display')!;
     assert.match(display.line, /the SOURCE sound goes IN, through the green EQ \(EQUALIZER\) stage, to OUT/);
-    assert.match(display.line, /Frequencies turned up \(a boost\) make the wave on OUT bigger\. Turned down \(a cut\), smaller\./);
+    // Rule 74 (owner 2026-12-06): the picture says what is heard: louder and bigger, quieter and smaller.
+    assert.match(display.line, /Frequencies turned up \(a boost\) sound louder, shown bigger on OUT\. Turned down \(a cut\), quieter, shown smaller\./);
     // Rule 34: everyday words first, the term in brackets after; never "lifts" or a bare "cuts".
     assert.doesNotMatch(display.line, /\blifts?\b|\bcuts\b/);
     // RATCHET (rule 34): "lift" never comes back anywhere the student reads.
@@ -1191,5 +1192,20 @@ describe('14. the builder checklist of 2026-12-05 on the approved guide: only wh
     const HEAD = read('src/screens/lab/walks/eqWalk.ts');
     assert.match(HEAD, /re-runs\): 0\.96, 0\.62, 0\.47, 0\.27, 0\.09\./);
     assert.match(HEAD, /3 dB down at the dot, 12\.3 dB down an octave/);
+  });
+});
+
+// Rule 74 (owner 2026-12-06: "what that means to the AUDIO!"), as test/ownerWording_compression_20261203.test.ts has it:
+// every Tour line and step NOTICE that says what the picture does also says, in the same line, what is heard.
+describe('rule 74: every picture line also says what is heard', () => {
+  const PICTURE = /\bshown\b|\bwave on OUT\b|\brise above\b|\bwider or thinner\b|\bgets thin\b|\bbump up\b|\bdot moves\b|\bchange shape\b|\bdrops off the bottom\b/;
+  const HEARD = /\bheard\b|\bhear\b|\bsounds?\b|\blouder\b|\bquieter\b/;
+  /** HOLD (budget, 2026-12-06): the sound does not fit these lines' 200 characters; the owner picks words or a second card.
+   *  This list may only shrink. */
+  const HOLD = ['tour.freq', 'tour.type', 'eq.highpass.notice'];
+  it('Tour lines and NOTICEs (the HOLD list may only shrink)', () => {
+    const lines = [...walk.tour.map((c) => ({ id: `tour.${c.id}`, text: c.line })), ...walk.steps.map((s) => ({ id: `${s.id}.notice`, text: s.notice }))];
+    const bad = lines.filter((t) => PICTURE.test(t.text) && !HEARD.test(t.text)).map((t) => t.id);
+    for (const id of bad) assert.ok(HOLD.includes(id), `${id}: a picture with no sound`);
   });
 });

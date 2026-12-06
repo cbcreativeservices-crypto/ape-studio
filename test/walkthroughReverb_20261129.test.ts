@@ -625,12 +625,12 @@ describe('3b. one thing at a time (rule 40), each new thing explained the first 
     assert.equal(tour('levels').title, 'THE LEVEL LINES');
   });
   it('rule 54: the cards say the sound AND the picture', () => {
-    assert.equal(tour('colors').line, 'The color of the wash shows its level as well: green where it is loudest, then blue as it gets quieter.');
+    assert.equal(tour('colors').line, 'The color of the wash shows its level, as its height does: green where it is loudest, then blue as it gets quieter.');
     assert.equal(tour('ruler').line, 'The ruler along OUT counts the time since the click: a tick every 100 ms (milliseconds, thousandths of a second), with marks at 0.5 s and 1 s (seconds). OUT is drawn again at each click.');
     assert.equal(tour('sweep').line, 'The upright line that moves across OUT is the present moment. To its left is the wash of the newest click. To its right, dimmer, is the wash of the click before, still fading.');
-    assert.equal(tour('gap').line, 'The white bracket labeled GAP marks the wait between a click and the start of its wash. It is a short time, so THE GAP, ENLARGED draws it larger.');
-    assert.equal(tour('enlarged').line, 'THE GAP, ENLARGED draws the first 200 ms after a click, stretched wide. Its ruler has a tick every 10 ms, with marks at 50 ms, 100 ms and 150 ms. The new wash jumps up where the white bracket ends.');
-    assert.equal(tour('counts').line, 'PRE-DLY (PRE-DELAY), the amber bar, is a wait you set. REFLECTION, the gray bar, is the 31 ms the first reflection takes to come back. GAP is the two added: 20 + 31 = 51 ms now.');
+    assert.equal(tour('gap').line, 'The white bracket labeled GAP marks the wait between a click and the start of its wash: during the GAP, no reverb is heard yet. The GAP is a short time, so THE GAP, ENLARGED draws it larger.');
+    assert.equal(tour('enlarged').line, 'THE GAP, ENLARGED draws the first 200 ms after a click, stretched wide. Its ruler ticks every 10 ms, marked at 50, 100 and 150 ms. The wash jumps up where the white bracket ends: the reverb starts.');
+    assert.equal(tour('counts').line, 'PRE-DLY (PRE-DELAY), the amber bar, is a wait you set. REFLECTION, the gray bar, is the 31 ms the first reflection takes to come back. GAP is the two added: at PRE-DLY 20 ms, 20 + 31 = 51 ms.');
     // A new fact, its own card (rule 64): the four first arrivals THE GAP, ENLARGED draws one by one.
     assert.equal(tour('first').title, 'THE FIRST REFLECTIONS');
     assert.deepEqual(tour('first').anchor, 'reverb.gap');
@@ -647,7 +647,8 @@ describe('3b. one thing at a time (rule 40), each new thing explained the first 
     assert.equal(firstWith(/\bruler\b/).id, 'ruler');
     assert.equal(firstWith(/\bupright line\b/).id, 'sweep');
     assert.equal(firstWith(/\bGAP\b/).id, 'gap');
-    assert.match(firstWith(/\bGAP\b/).line, /marks the wait between a click and the start of its wash\./);
+    // Rule 74 (owner 2026-12-06): the GAP card also says what is heard during the GAP.
+    assert.match(firstWith(/\bGAP\b/).line, /marks the wait between a click and the start of its wash: during the GAP, no reverb is heard yet\./);
     assert.equal(firstWith(/\bREFLECTION\b/).id, 'counts');
     assert.match(firstWith(/\bREFLECTION\b/).line, /REFLECTION, the gray bar, is the 31 ms the first reflection takes to come back\./);
     assert.equal(firstWith(/\bRT60\b/).id, 'readouts');
@@ -971,7 +972,8 @@ describe('5b. every claim, swept over every setting its rules still allow', () =
       }
     }
     assert.deepEqual(bad.slice(0, 10), [], `${bad.length} settings`);
-    assert.match(step('reverb.play').notice, /^On OUT, the gray click comes first\. After the GAP, the wash jumps up between the 0 dB and −30 dB lines\. Then it falls in a straight line, turning from green toward blue\.$/);
+    // Rule 74 (owner 2026-12-06): "the reverb starts, then fades" is the jump and the fall checked above, heard.
+    assert.match(step('reverb.play').notice, /^On OUT, the gray click comes first\. After the GAP, the wash jumps up between the 0 dB and −30 dB lines, then falls in a straight line, turning from green toward blue: the reverb starts, then fades\.$/);
   });
   it('step 1: "turning from green toward blue": green where the wash starts, and bluer (at least 6 dB lower) by the time the next click’s wash starts, at every allowed setting; blue at the opening settings', () => {
     const bad: string[] = [];
@@ -1005,8 +1007,10 @@ describe('5b. every claim, swept over every setting its rules still allow', () =
       if (!(drawn(periodOf(s) + onset(s) - 1, s) > -RANGE_DB + 10)) bad.push(`${desc(s)}: the old wash is gone`);
     }
     assert.deepEqual(bad, []);
-    assert.match(step('reverb.range').notice, /^At 0\.40 s, the wash reaches the bottom of OUT near the 0\.5 s mark\. At 6\.0 s, it is still above the −60 dB line at the 1 s mark, where the next click comes\. Each new wash starts on top of the last one\.$/);
-    // "at the 1 s mark, where the next click comes": one click a second puts the next click on the 1 s mark.
+    // Rules 73 + 74 (owner 2026-12-06): RT60 named on both values; "the reverb is gone" is the floor reached above,
+    // "the reverbs pile up" is the old wash still drawn under the new one (checked above).
+    assert.match(step('reverb.range').notice, /^At RT60 0\.40 s, the wash reaches the bottom of OUT near the 0\.5 s mark: the reverb is gone\. At RT60 6\.0 s, the wash is still above the −60 dB line when the next click comes: the reverbs pile up\.$/);
+    // "when the next click comes": one click a second puts the next click on the 1 s mark.
     assert.equal(CT.clickPeriodMs(60), 1000);
     // The 0.5 s mark is drawn at one click a second (section 11 pins the ruler).
     assert.equal(CT.rulerStepMs(500, CT.clickWindowScale(60, 60)), 500);
@@ -1026,7 +1030,8 @@ describe('5b. every claim, swept over every setting its rules still allow', () =
       if (!nearMark(b, 600)) bad.push(`${desc(s)}: −60 dB at ${b} ms`);
     }
     assert.deepEqual(bad, []);
-    assert.match(step('reverb.clock').notice, /^The wash meets the −30 dB line soon after it starts\. It meets the −60 dB line about half a second later, one tick past the 0\.5 s mark\. 30 dB in half a second is 60 dB in 1\.0 s\.$/);
+    // Rule 74 (owner 2026-12-06): the arithmetic now says it is the reverb that fades.
+    assert.match(step('reverb.clock').notice, /^The wash meets the −30 dB line soon after it starts\. It meets the −60 dB line about half a second later, one tick past the 0\.5 s mark: the reverb fades 30 dB in half a second, so 60 dB in 1\.0 s\.$/);
     assert.equal((30 / 0.5) * 1.0, 60);
   });
   it('step 4 (CLICK): GAP reads 91 ms at 60 ms and 31 ms at 0 ms; the wash in THE GAP, ENLARGED starts 60 ms sooner', () => {
@@ -1037,7 +1042,8 @@ describe('5b. every claim, swept over every setting its rules still allow', () =
       assert.ok(colAt(onset(s) - 0.5, s)[1] < colAt(onset(s) + 0.5, s)[1] - 10, desc(s));
     }
     assert.match(FLOW, /\{ k: 'GAP', v: `\$\{Math\.round\(preDelayMs\) \+ REV_FIRST_MS\} ms`, color: colors\.textPrimary \},/);
-    assert.match(step('reverb.predelay').notice, /^At 60 ms, GAP reads 91 ms: the 60 ms you set plus the 31 ms REFLECTION\. At 0 ms, GAP reads 31 ms, and the wash in THE GAP, ENLARGED starts sooner\.$/);
+    // Rules 73 + 74 (owner 2026-12-06): PRE-DLY named on both values; "heard 31 ms after the click" is the onset checked above.
+    assert.match(step('reverb.predelay').notice, /^At PRE-DLY 60 ms, GAP reads 91 ms: the 60 ms you set plus the 31 ms REFLECTION\. At PRE-DLY 0 ms, GAP reads 31 ms: the wash in THE GAP, ENLARGED starts, and the reverb is heard, 31 ms after the click\.$/);
     // The enlarged view holds both: 91 ms is inside its 200 ms.
     assert.ok(60 + FIRST_MS < GAP_WIN_MS);
   });
@@ -1062,7 +1068,9 @@ describe('5b. every claim, swept over every setting its rules still allow', () =
     // The drawn edge at PRE-DLY 0 / 20 ms: RT60 1.4 s 0.82 / 0.84 s, 1.5 s 0.88 / 0.90 s, 1.6 s 0.93 / 0.95 s
     // (the smooth line, section 10: about 0.02 s later). The words were "just before the 1 s mark"; RT60 1.4 s gives 0.82 s, so they are "a tick or two before" (2026-12-04).
     assert.ok(Math.min(...bright) >= 750 && Math.max(...bright) <= 950, `BRIGHT ${Math.min(...bright)} … ${Math.max(...bright)} ms`);
-    assert.match(step('reverb.damping').notice, /^With BRIGHT 12k, the wash meets the −60 dB line a tick or two before the 1 s mark\. With DARK 2k, the wash meets that line sooner, about one tick past the 0\.5 s mark\. RT60 still reads about 1\.5 s\.$/);
+    // Rules 73 + 74 (owner 2026-12-06): DAMP named on both values; "the reverb dies sooner" is DARK's earlier
+    // crossing checked above. "A tick or two before" stays: RT60 1.4 s crosses at 0.82 s, so "just before" is untrue.
+    assert.match(step('reverb.damping').notice, /^At DAMP BRIGHT 12k, the wash meets the −60 dB line a tick or two before the 1 s mark\. At DAMP DARK 2k, it meets that line a tick past the 0\.5 s mark: the reverb dies sooner\. RT60 is still about 1\.5 s\.$/);
   });
   it('step 6 (CLICK): at 70% the wash stands taller than at 35% and the gray click is shorter; at 100% WET the gray click is gone from OUT, at every RT60, PRE-DLY, DAMP and tempo', () => {
     assert.equal(dryOf(1), null);
@@ -1072,7 +1080,8 @@ describe('5b. every claim, swept over every setting its rules still allow', () =
       assert.ok(peakOf(s) > peakOf({ ...s, mix: 0.35 }) + 5, desc(s));
       assert.ok(peakOf({ ...s, mix: 1 }) > peakOf(s), desc(s));
     }
-    assert.match(step('reverb.mix').notice, /^At 70%, the wash stands taller than at 35% and the gray click is shorter\. At 100% WET, the gray click is gone from OUT\. Only the wash is left\.$/);
+    // Rules 73 + 74 (owner 2026-12-06): MIX named on every value; louder / quieter / only the reverb are the levels checked above.
+    assert.match(step('reverb.mix').notice, /^At MIX 70%, the wash stands taller than at MIX 35% and the gray click is shorter: the reverb is louder, the click quieter\. At MIX 100% WET, the gray click is gone from OUT: only the reverb is heard\.$/);
     // "taller than at 35%": the walk's step 5 leaves MIX on 35%.
     assert.ok(step('reverb.damping').keep!.some((k) => JSON.stringify(k.rule) === JSON.stringify({ param: 'mix', eq: 0.35 })));
   });
@@ -1426,12 +1435,12 @@ describe('7. words: every instruction names what to tap, what opens, what to pic
     for (const c of walk.tour.filter((x) => ['rt60', 'predly', 'damp', 'mix', 'src'].includes(x.id))) {
       assert.ok(c.line.split(/(?<=\.)\s+/).length >= 2, `${c.id}: the result is its own sentence`);
     }
-    assert.equal(tour('rt60').line, 'RT60 is the time the wash takes to get 60 dB quieter. Drag the slider, or tap − or +, to set 0.40 to 6.0 s. A shorter time makes the wash on OUT fall more steeply.');
-    assert.equal(tour('predly').line, 'Tap PRE-DLY. A row of settings opens. Pick 0 ms, 20 ms or 60 ms. PRE-DLY adds a wait before the wash starts. In THE GAP, ENLARGED, the amber bar gets longer or shorter and GAP shows the new total.');
-    assert.equal(tour('damp').line, 'Tap DAMP (DAMPING). A row of settings opens. Pick DARK 2k, NATURAL 5.5k or BRIGHT 12k (k = 1,000 hertz). DARK makes high sounds fade fastest, this click among them, so the wash on OUT falls sooner.');
+    assert.equal(tour('rt60').line, 'RT60 is the time the wash takes to get 60 dB quieter. Drag the slider, or tap − or +, to set 0.40 to 6.0 s. A shorter time makes the wash on OUT fall more steeply: the reverb dies away sooner.');
+    assert.equal(tour('predly').line, 'Tap PRE-DLY. A row of settings opens. Pick 0 ms, 20 ms or 60 ms. PRE-DLY adds a wait before the reverb is heard. In THE GAP, ENLARGED, the amber bar gets longer or shorter and GAP shows the new total.');
+    assert.equal(tour('damp').line, 'Tap DAMP (DAMPING). A row of settings opens. Pick DARK 2k, NATURAL 5.5k or BRIGHT 12k (k = 1,000 hertz). DARK makes high sounds fade fastest, this click among them, so the reverb dies away soonest.');
     assert.equal(tour('mix').line, 'Tap MIX. A row of settings opens. Pick 35%, 70% or 100% WET (reverb only). More MIX turns the reverb up and the original sound down: the wash on OUT is taller and the gray click is shorter.');
     assert.equal(tour('src').line, 'Tap SOURCE. A row of settings opens. Pick the sound going in: CLICK 60, SOUND EVENT 1 kHz (1,000 hertz) or PINK NOISE (a steady hiss). With CLICK, the slider sets how many clicks play each minute.');
-    assert.equal(tour('others').line, 'THE GAP, ENLARGED is drawn for clicks only. With SOUND EVENT 1 kHz or PINK NOISE, it reads PICK THE CLICK SOURCE TO SEE IT.');
+    assert.equal(tour('others').line, 'THE GAP, ENLARGED is drawn for clicks only. With SOUND EVENT 1 kHz or PINK NOISE, THE GAP, ENLARGED reads PICK THE CLICK SOURCE TO SEE IT.');
   });
   it('the effect described accurately: many reflections heard as one fade; RT60 a time, not an amount', () => {
     assert.equal(walk.walkIntro!.learn, 'How sound bouncing around a room turns into one fading sound, and how to change it.');
@@ -1546,12 +1555,12 @@ describe('9. the lab’s CURRENT words, pinned: a content.ts change re-checks th
   });
   it('the NOTICEs as content.ts has them', () => {
     assert.deepEqual(src.map((s: { notice: string }) => s.notice), [
-      'On OUT, the gray click comes first. After the GAP, the wash jumps up between the 0 dB and −30 dB lines. Then it falls in a straight line, turning from green toward blue.',
-      'At 0.40 s, the wash reaches the bottom of OUT near the 0.5 s mark. At 6.0 s, it is still above the −60 dB line at the 1 s mark, where the next click comes. Each new wash starts on top of the last one.',
-      'The wash meets the −30 dB line soon after it starts. It meets the −60 dB line about half a second later, one tick past the 0.5 s mark. 30 dB in half a second is 60 dB in 1.0 s.',
-      'At 60 ms, GAP reads 91 ms: the 60 ms you set plus the 31 ms REFLECTION. At 0 ms, GAP reads 31 ms, and the wash in THE GAP, ENLARGED starts sooner.',
-      'With BRIGHT 12k, the wash meets the −60 dB line a tick or two before the 1 s mark. With DARK 2k, the wash meets that line sooner, about one tick past the 0.5 s mark. RT60 still reads about 1.5 s.',
-      'At 70%, the wash stands taller than at 35% and the gray click is shorter. At 100% WET, the gray click is gone from OUT. Only the wash is left.',
+      'On OUT, the gray click comes first. After the GAP, the wash jumps up between the 0 dB and −30 dB lines, then falls in a straight line, turning from green toward blue: the reverb starts, then fades.',
+      'At RT60 0.40 s, the wash reaches the bottom of OUT near the 0.5 s mark: the reverb is gone. At RT60 6.0 s, the wash is still above the −60 dB line when the next click comes: the reverbs pile up.',
+      'The wash meets the −30 dB line soon after it starts. It meets the −60 dB line about half a second later, one tick past the 0.5 s mark: the reverb fades 30 dB in half a second, so 60 dB in 1.0 s.',
+      'At PRE-DLY 60 ms, GAP reads 91 ms: the 60 ms you set plus the 31 ms REFLECTION. At PRE-DLY 0 ms, GAP reads 31 ms: the wash in THE GAP, ENLARGED starts, and the reverb is heard, 31 ms after the click.',
+      'At DAMP BRIGHT 12k, the wash meets the −60 dB line a tick or two before the 1 s mark. At DAMP DARK 2k, it meets that line a tick past the 0.5 s mark: the reverb dies sooner. RT60 is still about 1.5 s.',
+      'At MIX 70%, the wash stands taller than at MIX 35% and the gray click is shorter: the reverb is louder, the click quieter. At MIX 100% WET, the gray click is gone from OUT: only the reverb is heard.',
     ]);
   });
   it('the WHYs as content.ts has them (step 3 gained its last sentence in version 2)', () => {
@@ -1754,5 +1763,22 @@ describe('12. every action a step asks for shows a change (owner 2026-12-04: "al
     assert.equal(Math.round(peakOf({ ...s0, mix: 0.7 }) - peakOf(s0)), 6);
     assert.equal(Math.round(dryOf(0.35)! - dryOf(0.7)!), 7);
     assert.ok(dryOf(1) == null);
+  });
+});
+
+// Rule 74 (owner 2026-12-06: "what that means to the AUDIO!"), as test/ownerWording_compression_20261203.test.ts has it:
+// every Tour line and step NOTICE that says what the picture does also says, in the same line, what is heard.
+describe('rule 74: every picture line also says what is heard', () => {
+  const PICTURE = /\bshown\b|\bjumps up\b|\bfalls? (?:in a straight line|more steeply)\b|\bmeets the\b|\breaches the bottom\b|\bstands taller\b|\bgone from OUT\b|\bbar gets longer\b/;
+  // The wash is drawn; "the reverb" is the sound itself (the display card: "its wash, the reverb").
+  const HEARD = /\bheard\b|\bhear\b|\bsounds?\b|\blouder\b|\bquieter\b|\bloudest\b|\bfades?\b|\bdies\b|\bthe reverb (?:starts|is gone)\b|\breverbs pile up\b/;
+  it('Tour lines and NOTICEs', () => {
+    const lines = [...walk.tour.map((c) => ({ id: `tour.${c.id}`, text: c.line })), ...walk.steps.map((s) => ({ id: `${s.id}.notice`, text: s.notice }))];
+    const bad = lines.filter((t) => PICTURE.test(t.text) && !HEARD.test(t.text)).map((t) => `${t.id}: ${t.text}`);
+    assert.deepEqual(bad, []);
+    // The lines this rule changed (2026-12-06) keep their sound.
+    assert.match(tour('gap').line, /during the GAP, no reverb is heard yet/);
+    assert.match(tour('enlarged').line, /where the white bracket ends: the reverb starts\./);
+    assert.match(step('reverb.play').notice, /: the reverb starts, then fades\.$/);
   });
 });

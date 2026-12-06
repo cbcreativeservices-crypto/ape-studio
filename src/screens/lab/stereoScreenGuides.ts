@@ -49,7 +49,7 @@ export const STEREO_SCREEN_GUIDES: Record<StereoScreenId, ScreenGuide> = {
       learning: 'How stereo splits into MID (what L and R share) and SIDE (what differs), why widening turns up the SIDE, and why the SIDE cancels in mono.',
       // ST-04 + SH-11 (owner 2026-11-15: "build waves 1 thru 3", D62): a silent first move on
       // WIDTH, then MONO CHECK named for what it is: how a phone speaker hears the mix.
-      start: 'Drag WIDTH from 0% to 200% and watch the OUT traces pull apart. Then turn MONO CHECK on: that is how a phone speaker hears your mix, and the two traces merge into one line.',
+      start: 'Drag WIDTH from 0% to 200% and watch the OUT traces pull apart as the sound grows wider. Then turn MONO CHECK on: that is how a phone speaker hears your mix, and the two traces merge into one line.',
     },
     seeing: [
       'Signal flow: IN ▸, the M/S WIDTH stage, ▸ OUT. MID is what L and R share; SIDE is what differs. Amber: L. Blue: R.',

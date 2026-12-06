@@ -297,6 +297,13 @@ describe('2. budgets and wording', () => {
       if (t.text) assert.match(t.text.trim(), /[.!?]$/, `${t.id}: not a whole sentence: ${t.text}`);
     }
   });
+  it('rule 74 (owner 2026-12-06: "what that means to the AUDIO!"): every line that says what is shown also says what is heard', () => {
+    for (const t of allTexts()) {
+      if (!/shown/.test(t.text)) continue;
+      assert.match(t.text, /heard|sounds?|lower in volume|louder|quieter/, `${t.id}: a picture with no sound: ${t.text}`);
+    }
+    assert.match(step('chorus.fast').notice, /PITCH BEND PEAK reads \d+ cents: the copy sounds far out of tune\. On OUT, the copy slides too fast to follow, shown as several faint lines\./);
+  });
   it('rule 56: no location words for a part the card lights ("on the right", "at the top of the graph", "below")', () => {
     const WHERE = /\b(on the (left|right)|at the (top|bottom)|above|below|underneath)\b/i;
     for (const c of walk.tour) assert.doesNotMatch(c.line.replace(/the play button at the top/g, ''), WHERE, c.id);
@@ -422,18 +429,18 @@ describe('3b. one thing at a time (rule 40), each new thing explained the first 
   it('rule 55: the reference point before the change: the original before the copy, the copy before the mix, the delay before its range, the bend before its unit', () => {
     const at = (id: string) => walk.tour.findIndex((c) => c.id === id);
     for (let i = 1; i < 8; i++) assert.ok(at(TOUR_IDS[i - 1]) < at(TOUR_IDS[i]));
-    assert.match(tour('display').line, /The gray line is the original sound\. It is drawn again, fainter, on OUT, so you can compare it with the two new lines there\./);
-    assert.match(tour('graph').line, /in ms \(milliseconds: thousandths of a second\), over the last 4 seconds\. Higher means later\./);
+    assert.match(tour('display').line, /The gray line is the original sound\. The original sound is drawn again, fainter, on OUT, so you can compare it with the two new lines there\./);
+    assert.match(tour('graph').line, /in ms \(milliseconds: thousandths of a second\), over the last 4 seconds\. Higher is later\./);
   });
   it('rule 54: the cards say the sound AND the picture', () => {
-    assert.match(tour('mixline').line, /When the copy lines up with the gray line, the MIX gets taller\. When one is up as the other is down, it gets shorter\./);
+    assert.match(tour('mixline').line, /The MIX gets taller and louder when the copy lines up with the gray line, and shorter and quieter when the two are opposite\./);
     assert.match(tour('pitch').line, /While the delay gets shorter, the copy sounds higher; while it gets longer, lower\./);
     assert.match(tour('cents').line, /With the original, a small bend sounds like a second player\. A big bend sounds out of tune\./);
     assert.match(tour('stereo').line, /the two copies swing at different moments\. That difference between the two ears is what sounds wide\./);
   });
   it('each new thing is explained the first time it is seen: the COPY, the MIX, cents and the semitone', () => {
     const firstWith = (re: RegExp) => walk.tour.find((c) => re.test(c.line))!;
-    assert.match(firstWith(/\bCOPY\b/).line, /The blue line is the COPY\./);
+    assert.match(firstWith(/\bCOPY\b/).line, /The blue line is the COPY: the original sound played a little late\./);
     assert.match(firstWith(/\bMIX\b/).line, /The bold line is the MIX:/);
     assert.match(firstWith(/\bcents\b/).line, /100 cents is one semitone: the step from one piano key to the next one\./);
     assert.equal(firstWith(/\bcents\b/).id, 'cents');
@@ -812,7 +819,7 @@ describe('7. words: every instruction names what to tap, what opens, what to pic
       assert.match(t.text, /\bA row of settings opens\b/, `${t.id}: does not say what opens`);
       assert.match(t.text, /\bPick\b/, `${t.id}: does not say what to pick`);
     }
-    assert.match(tour('depth').line, /Tap DEPTH\. A row of settings opens\. Pick SUBTLE, CLASSIC or DEEP: 1\.2, 3 or 6 ms each way from the middle\./);
+    assert.match(tour('depth').line, /Tap DEPTH\. A row of settings opens\. Pick SUBTLE, CLASSIC or DEEP: 1\.2, 3 or 6 ms each way\./);
     assert.match(tour('delay').line, /Tap DELAY\. A row of settings opens\. Pick 15 ms, 20 ms or 35 ms\./);
     assert.match(tour('mix').line, /Tap MIX\. A row of settings opens\. Pick 30%, 50% or 100% = VIBRATO: the copy alone, its pitch going up and down\./);
     assert.match(tour('src').line, /Tap SOURCE\. A row of settings opens\. Pick the sound sent IN: SINE 440 Hz \(a pure, steady tone\) or PINK NOISE \(a steady hiss\)\./);
@@ -825,16 +832,16 @@ describe('7. words: every instruction names what to tap, what opens, what to pic
     for (const c of walk.tour.filter((x) => ['rate', 'depth', 'delay', 'mix', 'src'].includes(x.id))) {
       assert.ok(c.line.split(/(?<=\.)\s+/).length >= 2, `${c.id}: the result is its own sentence`);
     }
-    assert.match(tour('rate').line, /^RATE sets how many times each second the delay swings: 0\.10 to 3\.00 Hz \(hertz\)\. Drag the RATE slider, or tap − and \+\. At a higher RATE the swings on the COPY DELAY graph are closer together\.$/);
-    assert.match(tour('depth').line, /On DEEP the COPY DELAY line swings farthest\.$/);
-    assert.match(tour('delay').line, /A longer DELAY moves the line on the COPY DELAY graph higher\.$/);
-    assert.match(tour('mix').line, /The bold line then follows the blue line\.$/);
-    assert.match(tour('src').line, /With PINK NOISE the display draws only its 440 Hz part, as its label says\.$/);
+    assert.match(tour('rate').line, /^RATE sets how many times a second the copy’s pitch goes up and down: 0\.10 to 3\.00 Hz \(hertz\)\. Drag the RATE slider, or tap − and \+\. At a higher RATE the COPY DELAY graph’s swings are closer together\.$/);
+    assert.match(tour('depth').line, /DEEP bends the copy’s pitch most: the COPY DELAY line swings farthest\.$/);
+    assert.match(tour('delay').line, /A longer DELAY raises the COPY DELAY line; the pitch bend sounds the same\.$/);
+    assert.match(tour('mix').line, /At 100% the bold line follows the blue line\.$/);
+    assert.match(tour('src').line, /With PINK NOISE the display draws only the 440 Hz part of what you hear\.$/);
   });
   it('the effect described accurately: a copy that runs late, whose delay keeps swinging, which bends its pitch; never an echo', () => {
     assert.equal(walk.walkIntro!.learn, 'How chorus makes one sound seem like two players, and when it goes too far.');
-    assert.equal(tour('display').line, 'On the display, the sound goes IN, through CHORUS and OUT. The gray line is the original sound. It is drawn again, fainter, on OUT, so you can compare it with the two new lines there.');
-    assert.equal(tour('copy').line, 'The blue line is the COPY. The chorus makes it from the original sound and plays it a little late. How late it is (its delay) keeps changing, so the copy moves back and forth against the gray line.');
+    assert.equal(tour('display').line, 'On the display, the sound goes IN, through CHORUS and OUT. The gray line is the original sound. The original sound is drawn again, fainter, on OUT, so you can compare it with the two new lines there.');
+    assert.equal(tour('copy').line, 'The blue line is the COPY: the original sound played a little late. The copy’s delay keeps changing, so the copy moves back and forth against the gray line, heard never quite together with it.');
     assert.match(tour('pitch').line, /^A changing delay bends the copy’s pitch \(how high or low it sounds\)\./);
     assert.equal(tour('stereo').line, 'This chorus is stereo: each ear gets its own copy, and the two copies swing at different moments. That difference between the two ears is what sounds wide. The display draws the left ear’s sound.');
     for (const t of allTexts()) assert.doesNotMatch(t.text, /comes back|\becho/i, `${t.id}: a chorus is not a delay that repeats`);
@@ -855,7 +862,7 @@ describe('8. the opening card, abbreviations, done lines', () => {
     assert.equal(`${learn} ${next}`.split(/(?<=[.!?])\s+/).filter((x) => x.trim()).length, 2);
     assert.doesNotMatch(`${learn} ${next}`, PARTS);
     assert.doesNotMatch(`${learn} ${next}`, /\byour\b/i);
-    assert.match(next, /^You’ll set how fast and how far it moves/);
+    assert.match(next, /^You’ll set how fast and how far the chorus moves/);
   });
   const map = walk.abbreviations ?? {};
   // "ms" counts wherever it stands ("in ms (milliseconds)" on the graph card is its first use).
@@ -929,22 +936,22 @@ describe('9. the lab’s CURRENT words, pinned: a content.ts change re-checks th
   });
   it('the NOTICEs as content.ts has them', () => {
     assert.deepEqual(src.map((s: { notice: string }) => s.notice), [
-      'On OUT, the blue copy slides back and forth against the gray line, and the bold line gets taller and shorter. On the COPY DELAY graph, the line swings between 17.0 and 23.0 ms.',
-      'At 100%, the bold line follows the blue copy and keeps one height. At 50%, it gets taller and shorter again.',
-      'At 35 ms, the line swings between 32.0 and 38.0 ms. At 15 ms, it swings between 12.0 and 18.0 ms: lower on the graph, but still 3 ms each way. PITCH BEND PEAK stays at 16 cents.',
-      'On SUBTLE, the line swings only 1.2 ms each way, and PITCH BEND PEAK reads 7 cents. On DEEP, it swings 6 ms each way, and PITCH BEND PEAK reads 33 cents.',
-      'On the COPY DELAY graph, the swings are close together, and PITCH BEND PEAK reads 208 cents. On OUT, the copy slides too fast to follow: it shows mostly as several faint lines.',
-      'PITCH BEND PEAK reads 16 cents again. On OUT, the blue copy slides slowly enough to follow, and the bold line gets taller and shorter.',
+      'On OUT, the blue copy slides back and forth against the gray line, and the bold line gets taller and shorter: the sound gets louder and quieter. The COPY DELAY line swings between 17.0 and 23.0 ms.',
+      'At MIX 100% = VIBRATO, the bold line follows the copy and keeps one height: on headphones, the loudness stays steady. At MIX 50%, the bold line gets taller and shorter: the sound swells and thins.',
+      'At DELAY 35 ms, the line swings between 32.0 and 38.0 ms; at DELAY 15 ms, between 12.0 and 18.0 ms: lower, but still 3 ms each way. PITCH BEND PEAK stays at 16 cents: the tone sounds almost the same.',
+      'On DEPTH SUBTLE, the line swings 1.2 ms each way and PITCH BEND PEAK reads 7 cents: a slight bend. On DEPTH DEEP, the line swings 6 ms each way and PITCH BEND PEAK reads 33 cents: a bend easy to hear.',
+      'On the COPY DELAY graph, the swings are close together, and PITCH BEND PEAK reads 208 cents: the copy sounds far out of tune. On OUT, the copy slides too fast to follow, shown as several faint lines.',
+      'PITCH BEND PEAK reads 16 cents: the copy sounds like a second player. On OUT, the copy slides slowly enough to follow, and the bold line gets taller and shorter: the sound swells and thins.',
     ]);
   });
   it('the WHYs as content.ts has them', () => {
     assert.deepEqual(src.map((s: { why: string }) => s.why), [
-      'When the copy lines up with the original sound, the two add together and get louder. When they are opposite, they cancel out. This rise and fall (beating) is the chorus shimmer.',
-      'Beating needs two sounds. At 100% each ear gets only its own copy: one sound alone, with its pitch going up and down, called vibrato. Headphones show it best: one speaker mixes the two ears’ copies, and they beat.',
-      'DELAY sets how late the copy is. It does not change how far or how fast the delay swings, so the copy’s pitch bends just as much. On a steady tone like this one, the three DELAY settings sound almost the same.',
-      'DEPTH sets how far the delay swings. A wider swing in the same time means the delay changes faster, so the copy’s pitch bends more. On OUT, the blue copy slides farther past the gray line.',
+      'When the copy lines up with the original sound, the two add together and get louder. When the copy and the original sound are opposite, they cancel out. This rise and fall (beating) is the chorus shimmer.',
+      'Beating needs two sounds. At MIX 100% = VIBRATO each ear gets only its own copy: one sound alone, with its pitch going up and down, called vibrato. Vibrato is heard best on headphones: one speaker mixes the two ears’ copies, and they beat.',
+      'DELAY sets how late the copy is. DELAY does not change how far or how fast the delay swings, so the copy’s pitch bends the same at every DELAY setting. On a steady tone like this one, the three DELAY settings sound almost the same.',
+      'DEPTH sets how far the delay swings. A wider swing in the same time means the delay changes faster, so the copy’s pitch bends more. On DEPTH DEEP, the blue copy on OUT slides farther past the gray line than on DEPTH SUBTLE.',
       'RATE sets how often the delay swings. The same swing in less time bends the pitch more. 208 cents is over two semitones: the copy goes far out of tune, up and down three times every second.',
-      'A slow RATE and a middle DEPTH keep the pitch bend small. The copy then sounds like a second player next to the original sound: full and thick, not out of tune.',
+      'RATE 0.50 Hz and DEPTH CLASSIC keep the pitch bend small. The copy then sounds like a second player next to the original sound: full and thick, not out of tune.',
     ]);
   });
   it('no step needs sound, none sends the learner to LAB NOTES', () => {
@@ -992,7 +999,7 @@ describe('10. the truth sheet: what a chorus does, and every number the words qu
     assert.match(tour('depth').line, /1\.2, 3 or 6 ms each way/);
     assert.match(step('chorus.delay').notice, new RegExp(`still ${C.chorusSwingMs(0.5)} ms each way`));
     const each = (d: number) => String(Math.round(C.chorusSwingMs(d) * 1000) / 1000);
-    assert.match(step('chorus.depth').notice, new RegExp(`only ${each(0.2)} ms each way[\\s\\S]*swings ${each(1)} ms each way`));
+    assert.match(step('chorus.depth').notice, new RegExp(`swings ${each(0.2)} ms each way[\\s\\S]*swings ${each(1)} ms each way`));
   });
   it('the range, every DELAY and DEPTH: the numbers table', () => {
     assert.deepEqual(DELAYS.map((ctr) => DEPTHS.map((d) => rng(ctr, d))), [
@@ -1009,7 +1016,7 @@ describe('10. the truth sheet: what a chorus does, and every number the words qu
     assert.match(step('chorus.play').notice, new RegExp(between(20, 0.5)));
     assert.equal(between(20, 0.5), 'between 17.0 and 23.0 ms');
     assert.match(tour('range').line, new RegExp(`such as ${rng(20, 0.5)}`), 'the example is the page’s opening values');
-    assert.match(step('chorus.delay').notice, new RegExp(`At 35 ms, the line swings ${between(35, 0.5)}\\. At 15 ms, it swings ${between(15, 0.5)}`));
+    assert.match(step('chorus.delay').notice, new RegExp(`At DELAY 35 ms, the line swings ${between(35, 0.5)}; at DELAY 15 ms, ${between(15, 0.5)}`));
   });
   it('PITCH BEND PEAK: 7 / 16 / 33 cents at 0.50 Hz, 101 / 208 at 3.00 Hz; the formula re-run from the delay’s slope', () => {
     assert.deepEqual(DEPTHS.map((d) => cents(0.5, d)), ['7 cents', '16 cents', '33 cents']);
@@ -1029,10 +1036,10 @@ describe('10. the truth sheet: what a chorus does, and every number the words qu
     assert.match(step('chorus.fast').why, /208 cents is over two semitones: the copy goes far out of tune, up and down three times every second\./);
   });
   it('the cents each step quotes: 16 (steps 3 and 6), 7 and 33 (step 4), 208 (step 5)', () => {
-    assert.match(step('chorus.delay').notice, new RegExp(`PITCH BEND PEAK stays at ${cents(0.5, 0.5)}\\.`));
-    assert.match(step('chorus.depth').notice, new RegExp(`PITCH BEND PEAK reads ${cents(0.5, 0.2)}\\.[\\s\\S]*PITCH BEND PEAK reads ${cents(0.5, 1)}\\.`));
-    assert.match(step('chorus.fast').notice, new RegExp(`PITCH BEND PEAK reads ${cents(3, 1)}\\.`));
-    assert.match(step('chorus.back').notice, new RegExp(`^PITCH BEND PEAK reads ${cents(0.5, 0.5)} again\\.`));
+    assert.match(step('chorus.delay').notice, new RegExp(`PITCH BEND PEAK stays at ${cents(0.5, 0.5)}: the tone sounds almost the same\\.`));
+    assert.match(step('chorus.depth').notice, new RegExp(`PITCH BEND PEAK reads ${cents(0.5, 0.2)}: [\\s\\S]*PITCH BEND PEAK reads ${cents(0.5, 1)}: `));
+    assert.match(step('chorus.fast').notice, new RegExp(`PITCH BEND PEAK reads ${cents(3, 1)}: the copy sounds far out of tune\\.`));
+    assert.match(step('chorus.back').notice, new RegExp(`^PITCH BEND PEAK reads ${cents(0.5, 0.5)}: the copy sounds like a second player\\.`));
   });
   it('DELAY does not change the cents (step 3: "stays at 16 cents"): the bend depends on RATE and DEPTH alone', () => {
     assert.equal(C.chorusPitchBendCents.length, 2);
@@ -1110,7 +1117,7 @@ describe('10. the truth sheet: what a chorus does, and every number the words qu
     assert.ok(Math.abs(C.scopeWindowMs(440) - 6.818) < 0.001);
     assert.equal(C.SCOPE_DIV_MS, 1);
     assert.equal(Math.round(C.scopeWindowMs(440)), 7);
-    assert.match(tour('graph').line, new RegExp(`The waves cover only ${Math.round(C.scopeWindowMs(440))} ms: too short to show it\\.`));
+    assert.match(tour('graph').line, new RegExp(`The waves cover only ${Math.round(C.scopeWindowMs(440))} ms: too short to show the copy’s delay\\.`));
     for (const ctr of DELAYS) for (const d of DEPTHS) assert.ok(C.chorusDelayRangeMs(ctr, d)[0] > C.scopeWindowMs(440));
   });
   it('STEREO (the STEREO card, step 2’s WHY): each ear’s copy swings a quarter of a swing apart (the engine’s right LFO is lfo + 0.25); the display draws the left ear', () => {
@@ -1135,7 +1142,7 @@ describe('10. the truth sheet: what a chorus does, and every number the words qu
       hi = Math.max(hi, h);
     }
     assert.ok(lo < 0.05 && hi > 1.95, `${lo} … ${hi}`);
-    assert.match(step('chorus.vibrato').why, /At 100% each ear gets only its own copy/);
+    assert.match(step('chorus.vibrato').why, /At MIX 100% = VIBRATO each ear gets only its own copy/);
   });
 });
 

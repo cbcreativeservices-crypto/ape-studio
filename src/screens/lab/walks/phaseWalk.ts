@@ -241,7 +241,7 @@ export const PHASE_WALK: Walk | undefined = {
       id: 'noise',
       anchor: ['phase.in', 'phase.graph'],
       title: 'PINK NOISE',
-      line: 'PINK NOISE has every frequency at once. The graph fills in under its line, and the dot is gone, since noise has no single frequency. The waves at IN and OUT turn jagged. They are many waves added up.',
+      line: 'PINK NOISE has every frequency. The graph fills in under its line, and the dot is gone, since noise has no single frequency. The waves at IN and OUT turn jagged, as a hiss is many waves added up.',
       requires: [PHASE_NEEDS.pink],
     },
     controlCard(
@@ -312,7 +312,7 @@ export const PHASE_WALK: Walk | undefined = {
     // source and switches FLIP R).
     {
       id: 'phase.undo',
-      doneLine: 'You flipped R with the 1.1 ms delay still on.',
+      doneLine: 'You flipped R with DELAY R still at 1.1 ms.',
       done: { all: [IN_MONO, DELAY_11, { state: 'source', eq: 'sine' }, R_FLIPPED] },
       keep: [KEEP.mono, KEEP.delay11, KEEP.sine],
       requires: [],

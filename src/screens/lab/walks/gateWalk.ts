@@ -151,7 +151,7 @@ export const GATE_WALK: Walk | undefined = {
   tour: [
     ...tourWith({
       display: {
-        line: 'On the display, each sound event goes in at IN, through GATE, and out at OUT. Sound over the dashed THRESH (THRESHOLD) line opens the gate and gets through. Sound under it is turned down.',
+        line: 'On the display, each sound event goes in at IN, through GATE, and out at OUT. Sound over the dashed THRESH (THRESHOLD) line opens the gate and gets through. Sound under the line is turned down.',
         introduces: ['display'],
         requires: [EVENT_ON_GLASS],
       },
@@ -176,7 +176,7 @@ export const GATE_WALK: Walk | undefined = {
       anchor: 'gate.wave',
       hide: ['gate.gr'],
       title: 'OPEN AND CLOSED',
-      line: 'The note is over the line, so the gate opens: on OUT it is as tall as on IN. The quiet part is under the line, so the gate closes: on OUT it is lower in volume, shown smaller than on IN.',
+      line: 'The note is over the line, so the gate opens: on OUT it is as loud, and as tall, as on IN. The quiet part is under the line, so the gate closes: on OUT it is lower in volume, shown smaller than on IN.',
       requires: [EVENT_ON_GLASS],
     },
     {
@@ -190,7 +190,7 @@ export const GATE_WALK: Walk | undefined = {
       id: 'rest',
       anchor: ['gate.gr', 'gate.ladder', 'gate.out'],
       title: 'CLOSED UNTIL A NOTE COMES',
-      line: 'Between sound events the gate is closed, so the GR graph and the GR meter stay down. A note opens the gate, and they go up to 0 dB. After the note they go back down.',
+      line: 'Between sound events the gate is closed, so the GR graph and the GR meter stay down: sound is turned down. A note opens the gate: they go up to 0 dB, and the note gets through. Then they go down.',
       requires: [EVENT_ON_GLASS],
     },
     // A new fact gets its own card (rule 64). It also says why the readout prints
@@ -228,7 +228,7 @@ export const GATE_WALK: Walk | undefined = {
       'range',
       'key:range',
       'RANGE',
-      'RANGE sets how far the closed gate turns the sound down. Tap RANGE. A row of settings opens. Pick −20 dB GENTLE, −40 dB or −70 dB SILENCE. Watch the quiet part on OUT and how deep the GR graph goes.',
+      'RANGE sets how far the closed gate turns the sound down. Tap RANGE. A row of settings opens. Pick −20 dB GENTLE, −40 dB or −70 dB SILENCE. The deeper the GR graph, the quieter the quiet part sounds.',
       ['bezel:range', 'gate.out', 'gate.gr'],
       ['key:range'],
       [EVENT_ON_GLASS],
@@ -246,7 +246,7 @@ export const GATE_WALK: Walk | undefined = {
       'rls',
       'key:rls',
       'RLS (RELEASE)',
-      'RLS (RELEASE) sets how fast the gate closes after HOLD. Tap RLS. A row of settings opens. Pick 20 ms FAST, 100 ms or 500 ms. At 20 ms the GR graph drops fast.',
+      'RLS (RELEASE) sets how fast the gate closes after HOLD. Tap RLS. A row of settings opens. Pick 20 ms FAST, 100 ms or 500 ms. At RLS 20 ms FAST the GR graph drops fast: the sound is cut off quickly.',
       ['gate.gr', 'gate.out'],
       ['key:rls'],
       [EVENT_ON_GLASS],

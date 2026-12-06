@@ -358,10 +358,20 @@ describe('2. budgets and wording', () => {
       if (t.text) assert.match(t.text.trim(), /[.!?]$/, `${t.id}: not a whole sentence: ${t.text}`);
     }
   });
+  it('rule 74 (owner 2026-12-06: "what that means to the AUDIO!"): every line that says what is shown also says what is heard', () => {
+    for (const t of allTexts()) {
+      if (!/shown/.test(t.text)) continue;
+      assert.match(t.text, /heard|sounds?|lower in volume|louder|quieter/, `${t.id}: a picture with no sound: ${t.text}`);
+    }
+    assert.match(tour('src').line, /Noise has every frequency, so the whole comb is heard and shown\.$/);
+    assert.match(tour('depth').line, /On 90% the COPY DELAY line swings farthest, and the sweep sounds biggest\.$/);
+    assert.match(step('flanger.rate').notice, /At RATE 0\.2 Hz JET, one swing takes 5 seconds: heard as a long whoosh\.$/);
+  });
   it('rule 56: no location words for a part the card lights ("on the right", "at the top of the graph", "below"); a level against the dotted line is not a location', () => {
     const WHERE = /\b(on the (left|right)|at the (top|bottom)|above|below|underneath)\b/i;
-    // "above / under / below it" and "… the dotted IN LEVEL line" compare a LEVEL with IN LEVEL (louder, quieter).
-    const LEVEL = /\b(above|under|below) (it|the dotted IN LEVEL line)\b/gi;
+    // "above / under / below it", "… IN LEVEL" and "… the dotted IN LEVEL line" compare a LEVEL with IN LEVEL (louder, quieter).
+    // (rule 73, owner 2026-12-06: "it" is now spelled out as "IN LEVEL", still a level, not a location)
+    const LEVEL = /\b(above|under|below) (it|IN LEVEL|the dotted IN LEVEL line)\b/gi;
     const clean = (t: string) => t.replace(/the play button at the top/g, '').replace(LEVEL, '');
     for (const c of walk.tour) assert.doesNotMatch(clean(c.line), WHERE, c.id);
     for (const s of walk.steps) for (const t of [s.do, s.notice]) assert.doesNotMatch(clean(t), WHERE, s.id);
@@ -512,9 +522,9 @@ describe('3b. one thing at a time (rule 40), each new thing explained the first 
   it('rule 54: the cards say the sound AND the picture', () => {
     assert.match(tour('copy').line, /The bold line on OUT shows the original sound and the copy added together\./);
     assert.match(tour('dips').line, /At some frequencies the late copy is exactly opposite the original sound: one pushes as the other pulls\. There the two cancel, and the bold line on OUT dips\./);
-    assert.match(tour('inlevel').line, /Where the bold line is under it, the flanger made that frequency quieter\. Above it, louder\./);
+    assert.match(tour('inlevel').line, /Where the bold line is under IN LEVEL, the flanger made that frequency quieter\. Above IN LEVEL, louder\./);
     assert.match(tour('stereo').line, /the two delays swing at different moments\. So the two ears’ dips are mostly at different frequencies\./);
-    assert.equal(tour('moves').line, 'As the delay swings, the dips move: a longer delay pulls them closer together, a shorter one spreads them apart. So the whole comb on OUT squeezes and stretches, again and again.');
+    assert.equal(tour('moves').line, 'As the delay swings, the dips move: a longer delay pulls them closer together, a shorter one spreads them apart. So the whole comb on OUT squeezes and stretches again and again, and the sound sweeps.');
   });
   it('each new thing is explained the first time it is seen: the copy, Hz and dB, IN LEVEL, the notch, the comb and a filter, the COPY DELAY graph, DIPS EVERY', () => {
     const firstWith = (re: RegExp) => walk.tour.find((c) => re.test(c.line))!;
@@ -1001,10 +1011,10 @@ describe('7. words: every instruction names what to tap, what opens, what to pic
     }
     assert.equal(tour('center').line, 'CENTER sets how late the copy is at the middle of its swing: 0.50 to 5.0 ms. Drag the CENTER slider, or tap − and +. A longer delay moves the COPY DELAY line higher and puts the dips closer together.');
     assert.match(tour('sweep').line, /At a higher RATE the graph’s swings are closer together\.$/);
-    assert.match(tour('depth').line, /On 90% the COPY DELAY line swings farthest\.$/);
+    assert.match(tour('depth').line, /On 90% the COPY DELAY line swings farthest, and the sweep sounds biggest\.$/);
     assert.match(tour('fdbk').line, /FDBK sends the copy through the delay again\. On 40% and 70%, the tops between the dips get taller and narrower\.$/);
     assert.match(tour('mix').line, /the dips are deepest\) or 100% \(the copy alone\)\.$/);
-    assert.match(tour('src').line, /Noise has every frequency, so the whole comb shows\.$/);
+    assert.match(tour('src').line, /Noise has every frequency, so the whole comb is heard and shown\.$/);
   });
   it('the effect described accurately: a copy a few ms late, added to the original; the dips are where the two cancel; never an echo', () => {
     assert.equal(walk.walkIntro!.learn, 'How a very short delay makes quiet dips in a sound, and how moving them sounds like a jet.');
@@ -1111,7 +1121,7 @@ describe('9. the lab’s CURRENT words, pinned: a content.ts change re-checks th
   it('the six DOs as content.ts has them', () => {
     assert.deepEqual(src.map((s: { do: string }) => s.do), [
       'Tap SOURCE if its settings are closed, and pick PINK NOISE. Then tap the play button at the top to play it.',
-      'Drag the CENTER slider to its lowest setting, 0.50 ms. Watch OUT and DIPS EVERY. Then drag it to its highest, 5.0 ms.',
+      'Drag the CENTER slider to its lowest setting, 0.50 ms. Watch OUT and DIPS EVERY. Then drag the CENTER slider to its highest, 5.0 ms.',
       'Drag the CENTER slider back to 2.0 ms. Then tap SWEEP if its settings are closed, and in the DEPTH row pick 30%. Watch the COPY DELAY graph. Then pick 90%.',
       'Tap FDBK and pick 0% from its row of settings. Then tap MIX and pick 100%. Watch OUT. Then pick 50% EVEN.',
       'Tap FDBK and pick 70% METALLIC from its row of settings. Watch OUT. Then pick 40%.',
@@ -1120,20 +1130,20 @@ describe('9. the lab’s CURRENT words, pinned: a content.ts change re-checks th
   });
   it('the NOTICEs as content.ts has them', () => {
     assert.deepEqual(src.map((s: { notice: string }) => s.notice), [
-      'On OUT, the bold line dips far below the dotted IN LEVEL line, at evenly spaced frequencies. The whole row of dips slowly squeezes together and stretches apart.',
-      'At 0.50 ms, only one to three wide dips fit on OUT, and DIPS EVERY reads 1404 to 3478 Hz. At 5.0 ms, the dips are close together, and DIPS EVERY reads 140 to 348 Hz.',
-      'On 30%, the delay swings only between 1.49 and 2.51 ms, and the comb moves just a little. On 90%, it swings between 0.47 and 3.53 ms, and the comb squeezes and stretches a long way.',
-      'At 100%, the bold line lies right on the dotted IN LEVEL line: there are no dips at all. At 50% EVEN, the dips are back, and each one reaches the bottom of the graph.',
-      'On 70% METALLIC, the tops (the peaks) between the dips rise above the dotted IN LEVEL line and get narrow, like spikes. The dips no longer reach the bottom. On 40%, the tops are lower and wider.',
-      'At 5 Hz WARBLE, the swings on the COPY DELAY graph are close together, and the comb on OUT moves too fast to follow. At 0.2 Hz JET, one slow swing takes 5 seconds: two fit across the graph.',
+      'On OUT, the bold line dips far below the dotted IN LEVEL line, at evenly spaced frequencies. The whole row of dips slowly squeezes together and stretches apart: you hear a slow whoosh.',
+      'At CENTER 0.50 ms, only one to three wide dips fit on OUT, and DIPS EVERY reads 1404 to 3478 Hz. At CENTER 5.0 ms, the dips are close together, and DIPS EVERY reads 140 to 348 Hz.',
+      'On DEPTH 30%, the delay swings from 1.49 to 2.51 ms: the comb and the sound change only a little. On DEPTH 90%, the delay swings from 0.47 to 3.53 ms: the comb moves far, and the jet sounds bigger.',
+      'At MIX 100%, the bold line lies on the dotted IN LEVEL line: on headphones, nothing is canceled. At MIX 50% EVEN, the dips are back, and each dip reaches the bottom: those frequencies cancel fully.',
+      'On FDBK 70% METALLIC, the tops between the dips rise above the dotted IN LEVEL line, narrow like spikes, and ring like metal. No dip reaches the bottom. On FDBK 40%, the tops are lower and wider.',
+      'At RATE 5 Hz WARBLE, the COPY DELAY swings are close together, and the comb on OUT moves too fast to follow: heard as a wobble. At RATE 0.2 Hz JET, one swing takes 5 seconds: heard as a long whoosh.',
     ]);
   });
   it('the WHYs as content.ts has them', () => {
     assert.deepEqual(src.map((s: { why: string }) => s.why), [
       'Each dip is a frequency where the late copy is exactly opposite the original sound, so the two cancel. The copy’s delay keeps changing, so the dips keep moving. That slow whoosh is called the jet.',
-      'In Hz, the dips are 1000 ÷ the delay in ms apart. A short delay spreads them far apart. A long delay puts them close together. CENTER sets the delay that the swing moves around.',
+      'In Hz, the dips are 1000 ÷ the delay in ms apart. A short delay spreads the dips far apart. A long delay puts the dips close together. CENTER sets the delay that the swing moves around.',
       'DEPTH sets how far the delay swings each way from CENTER. A wider swing moves every dip farther, so the jet sounds bigger. A small swing changes the sound only gently: the dips barely move.',
-      'A dip is the copy canceling the original sound. At 100% each ear gets only the copy, with nothing to cancel: hear it on headphones. Phone speakers mix the two ears’ copies, and those cancel each other in places.',
+      'A dip is the copy canceling the original sound. At MIX 100% each ear gets only the copy, with nothing to cancel: hear the copy alone on headphones. Phone speakers mix the two ears’ copies, and those cancel each other in places.',
       'FDBK (FEEDBACK) sends the copy around again and again. At the frequencies between the dips, each trip lines up with the one before and adds to it. Those frequencies build up, and the sound rings like struck metal.',
       'RATE sets how many times each second the delay swings. A slow swing moves the dips slowly through the sound, and the ear hears a long whoosh: the jet. A fast swing is heard as a wobble: a warble.',
     ]);
@@ -1208,7 +1218,7 @@ describe('10. the truth sheet: what a flanger does, and every number the words q
     }
     // The DIPS EVERY card: "At 2 ms that is 500 Hz."
     assert.equal(C.flangerDipSpacingHz(2), 500);
-    assert.match(tour('dipsevery').line, new RegExp(`1000 divided by the delay in ms\\. At 2 ms that is ${C.flangerDipSpacingHz(2)} Hz\\.`));
+    assert.match(tour('dipsevery').line, new RegExp(`1000 divided by the delay in ms\\. At a 2 ms delay that is ${C.flangerDipSpacingHz(2)} Hz\\.`));
     // Step 2's WHY: "In Hz, the dips are 1000 ÷ the delay in ms apart."
     assert.match(step('flanger.spacing').why, /^In Hz, the dips are 1000 ÷ the delay in ms apart\./);
   });
@@ -1234,11 +1244,13 @@ describe('10. the truth sheet: what a flanger does, and every number the words q
   it('the ranges the words quote: 1.15 to 2.85 ms (the RANGE card: the opening values), 1.49 and 2.51, then 0.47 and 3.53 (step 3, at CENTER 2.0, small then large)', () => {
     assert.match(tour('range').line, new RegExp(`such as ${C.flangerRangeText(2, 0.5)}, are the shortest and the longest delay`));
     assert.equal(C.flangerRangeText(START.center as number, START.depth as number), '1.15 to 2.85 ms', 'the example is the page’s opening values');
-    assert.match(step('flanger.depth').notice, new RegExp(`^On 30%, the delay swings only between ${between(2, 0.3)}, and the comb moves just a little\\. On 90%, it swings between ${between(2, 0.9)}, and the comb squeezes and stretches a long way\\.$`));
+    // rules 73/74 (owner 2026-12-06): each setting named in full ("On DEPTH 30%"), and each half says what is heard.
+    assert.match(step('flanger.depth').notice, new RegExp(`^On DEPTH 30%, the delay swings from ${C.flangerRangeText(2, 0.3)}: the comb and the sound change only a little\\. On DEPTH 90%, the delay swings from ${C.flangerRangeText(2, 0.9)}: the comb moves far, and the jet sounds bigger\\.$`));
     assert.deepEqual([between(2, 0.3), between(2, 0.9)], ['1.49 and 2.51 ms', '0.47 and 3.53 ms']);
+    assert.deepEqual([C.flangerRangeText(2, 0.3), C.flangerRangeText(2, 0.9)], ['1.49 to 2.51 ms', '0.47 to 3.53 ms']);
   });
   it('DIPS EVERY the words quote: 1404 to 3478 Hz at 0.50 ms, 140 to 348 Hz at 5.0 ms (step 2, DEPTH 50%); "only one to three wide dips" against "close together"', () => {
-    assert.match(step('flanger.spacing').notice, new RegExp(`At 0\\.50 ms, only one to three wide dips fit on OUT, and DIPS EVERY reads ${C.flangerDipsText(0.5, 0.5)}\\. At 5\\.0 ms, the dips are close together, and DIPS EVERY reads ${C.flangerDipsText(5, 0.5)}\\.`));
+    assert.match(step('flanger.spacing').notice, new RegExp(`At CENTER 0\\.50 ms, only one to three wide dips fit on OUT, and DIPS EVERY reads ${C.flangerDipsText(0.5, 0.5)}\\. At CENTER 5\\.0 ms, the dips are close together, and DIPS EVERY reads ${C.flangerDipsText(5, 0.5)}\\.`));
     assert.deepEqual([C.flangerDipsText(0.5, 0.5), C.flangerDipsText(5, 0.5)], ['1404 to 3478 Hz', '140 to 348 Hz']);
     /** How many dips ((k + 0.5) / τ) fall inside the 0 … 4000 Hz graph for a copy τ late. */
     const count = (tau: number) => {
@@ -1292,7 +1304,7 @@ describe('10. the truth sheet: what a flanger does, and every number the words q
     assert.deepEqual(C.flangerExtremesDb(1, 0).map((v: number) => Math.abs(v) < 1e-9), [true, true], 'right on IN LEVEL');
     assert.equal(C.flangerHasNoDips(1, 0), true);
     for (const [mix, fb] of [[0.5, 0], [1, 0.4], [1, -0.7], [0.5, -0.7]]) assert.equal(C.flangerHasNoDips(mix, fb), false, `${mix}, ${fb}`);
-    assert.match(step('flanger.wet').notice, /^At 100%, the bold line lies right on the dotted IN LEVEL line: there are no dips at all\. At 50% EVEN, the dips are back, and each one reaches the bottom of the graph\.$/);
+    assert.match(step('flanger.wet').notice, /^At MIX 100%, the bold line lies on the dotted IN LEVEL line: on headphones, nothing is canceled\. At MIX 50% EVEN, the dips are back, and each dip reaches the bottom: those frequencies cancel fully\.$/);
   });
   it('step 5 on PINK NOISE, MIX 50% EVEN: 70% METALLIC tops +6.7 dB "rise above the dotted IN LEVEL line" and get narrow; dips −13.7 dB "no longer reach the bottom"; 40% tops "lower and wider" (+2.5 dB)', () => {
     const [top7, dip7] = C.flangerExtremesDb(0.5, 0.7);
@@ -1301,7 +1313,7 @@ describe('10. the truth sheet: what a flanger does, and every number the words q
     const top4 = C.flangerExtremesDb(0.5, 0.4)[0];
     assert.ok(top4 > 0 && top4 < top7, `40%: ${top4} lower than 70%: ${top7}, still above IN LEVEL`);
     assert.ok(topWidth(0.7) < topWidth(0.4) && topWidth(0.4) < topWidth(0), `${topWidth(0)} → ${topWidth(0.4)} → ${topWidth(0.7)}`);
-    assert.match(step('flanger.feedback').notice, /^On 70% METALLIC, the tops \(the peaks\) between the dips rise above the dotted IN LEVEL line and get narrow, like spikes\. The dips no longer reach the bottom\. On 40%, the tops are lower and wider\.$/);
+    assert.match(step('flanger.feedback').notice, /^On FDBK 70% METALLIC, the tops between the dips rise above the dotted IN LEVEL line, narrow like spikes, and ring like metal\. No dip reaches the bottom\. On FDBK 40%, the tops are lower and wider\.$/);
   });
   it('−70% HOLLOW (its own card): on MIX 50% EVEN almost flat, shallow dips (−2.0 dB) where the tops were; on MIX 100% tall tops (+10.5 dB) where the dips were', () => {
     // The tops at positive FDBK stand at k/τ, the dips at (k + 0.5)/τ.
@@ -1325,7 +1337,8 @@ describe('10. the truth sheet: what a flanger does, and every number the words q
   it('RATE (step 6, the SWEEP card): one swing takes 1 ÷ RATE: 5 seconds at 0.2 Hz JET, so two fit across the 10 s graph; 1 / 2 / 10 / 50 swings', () => {
     assert.equal(1 / 0.2, 5);
     assert.equal(C.FLANGER_GRAPH_SPAN_MS / 1000 / (1 / 0.2), 2);
-    assert.match(step('flanger.rate').notice, new RegExp(`At 0\\.2 Hz JET, one slow swing takes ${1 / 0.2} seconds: two fit across the graph\\.$`));
+    // rule 74 (owner 2026-12-06): the NOTICE now says what is heard ("a long whoosh"); the two-swings arithmetic above still holds for the graph.
+    assert.match(step('flanger.rate').notice, new RegExp(`At RATE 0\\.2 Hz JET, one swing takes ${1 / 0.2} seconds: heard as a long whoosh\\.$`));
     assert.deepEqual([0.1, 0.2, 1, 5].map((r) => (C.FLANGER_GRAPH_SPAN_MS / 1000) * r), [1, 2, 10, 50]);
     assert.match(tour('graph').line, new RegExp(`over the last ${C.FLANGER_GRAPH_SPAN_MS / 1000} seconds`));
     // At 5 Hz WARBLE each swing still has 10 recorded points (one every 20 ms).

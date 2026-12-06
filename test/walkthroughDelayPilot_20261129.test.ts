@@ -1054,9 +1054,11 @@ describe('15. the guide never says what the screen does not show (owner 2026-11-
     assert.match(fdbk, /More FDBK means more echoes after each click\. Watch the OUT side\.$/);
     assert.doesNotMatch(fdbk, /more echoes after each click on the OUT side/);
     // Step 3: no gray click is in view on OUT once each echo lands on one.
-    assert.match(step('delay.quarter').notice, /each echo now lines up with the next click\. At 120 BPM \(beats per minute\), that is one beat \(a quarter note\)\. Each blue echo now covers a gray click\.$/);
+    // Rules 73 + 74 (owner 2026-12-06): the echo covers the click, said as heard; "500 ms is one beat" names what "that" meant.
+    assert.match(step('delay.quarter').notice, /each blue echo now covers the next gray click: the echo is heard with that click\. At 120 BPM \(beats per minute\), 500 ms is one beat \(a quarter note\)\.$/);
     // Step 4: DESIGNED RESPONSE draws the click's own line too (4 lines, then 7): the count is of echo lines.
-    assert.match(step('delay.feedback').notice, /DESIGNED RESPONSE in LAB NOTES shows 3 echo lines, then 6\.$/);
+    // Rules 73 + 74 (owner 2026-12-06): the heard claim names FDBK 75% and FDBK 25%; the counts stay 6 and 3.
+    assert.match(step('delay.feedback').notice, /^At FDBK 75%, more echoes are heard than at FDBK 25%: DESIGNED RESPONSE in LAB NOTES shows 6 echo lines, not 3\./);
     for (const st of walk.steps) assert.ok(st.notice.length <= T.WALK_BUDGET.notice, st.id);
     for (const c of walk.tour) assert.ok(c.line.length <= T.WALK_BUDGET.tourLine, c.id);
   });
@@ -1556,5 +1558,17 @@ describe('READ MORE opens the card to its full size (rule 32)', () => {
   });
   it('the rulebook in the repo carries rule 32', () => {
     assert.match(read('docs/walkthrough/CALLOUT_RULEBOOK.md'), /32\. \*\*READ MORE opens the card\.\*\*/);
+  });
+});
+
+// Rule 74 (owner 2026-12-06: "what that means to the AUDIO!"), as test/ownerWording_compression_20261203.test.ts has it:
+// every Tour line and step NOTICE that says what the picture does also says, in the same line, what is heard.
+describe('rule 74: every picture line also says what is heard', () => {
+  const PICTURE = /\bshown\b|\bgap change\b|\bfollow it in blue\b|\becho close behind\b|\bcovers the next gray click\b|\blined up with the clicks\b|\bsplits (?:OUT|into)\b/;
+  const HEARD = /\bheard\b|\bhear\b|\bheadphones\b|\bsounds?\b|\blouder\b|\bquieter\b|\bbounce\b|\bduller\b/;
+  it('Tour lines and NOTICEs', () => {
+    const lines = [...DELAY_WALK.tour.map((c) => ({ id: `tour.${c.id}`, text: c.line })), ...DELAY_WALK.steps.map((s) => ({ id: `${s.id}.notice`, text: s.notice }))];
+    const bad = lines.filter((t) => PICTURE.test(t.text) && !HEARD.test(t.text)).map((t) => `${t.id}: ${t.text}`);
+    assert.deepEqual(bad, []);
   });
 });
