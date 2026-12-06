@@ -122,7 +122,7 @@ import { STEREO_BASS_HZ, STEREO_HZ_ROW, STEREO_SHARE_MAX, STEREO_TONE_HZ, stereo
 import { StageGlassUnitsH, useStageTextScale } from './rack/stageAspect';
 import { compSineGrDb } from './compSineGr';
 import { LOUDNESS_STOPS, WAVE_LEVEL_STOPS, levelColor } from '../../features/tools/levelColor';
-import { COMP_CYCLE_MS, COMP_DRY_LEAD_MS, compGrLevelFrac } from './compBurstGr';
+import { COMP_CYCLE_MS, COMP_DRY_LEAD_MS, COMP_OUT_SPAN_MS, compGrLevelFrac } from './compBurstGr';
 import {
   GATE_EVENT_MS,
   GATE_EVENT_PERIOD_MS,
@@ -496,7 +496,16 @@ const COMP_BURST_DIV_MS = 25;
  *  under 0.5 dB about 2.0 s after the note starts), so a short RELEASE ends
  *  early and a long one stretches across. The argument is kept so a future
  *  lab can pass its own longest RELEASE. */
-const COMP_BURST_SPAN_MS = 2200;
+const COMP_BURST_SPAN_MS = COMP_OUT_SPAN_MS;
+/** WHERE THE COMP BAR STANDS ON THE SOUND EVENT (owner 2026-12-05: "make sure the line never speeds up or slows
+ *  down and is consitent speed across screen"): the white NOW line crosses the whole box at OUT's speed, so IN's
+ *  left edge to OUT's left edge is COMP_DRY_LEAD_MS of it, and the note heard through the compressor starts just
+ *  as the line reaches OUT. With IN from x 6, OUT from the bar + 10 to w − 6: (s + 4) = a·(w − 16 − s),
+ *  a = lead / OUT's span. On a phone this is within a few units of STAGE_FRAC. */
+function compBurstStageX(w: number): number {
+  const a = COMP_DRY_LEAD_MS / COMP_BURST_SPAN_MS;
+  return (a * (w - 16) - 4) / (1 + a);
+}
 function compBurstWinMs(_releaseMs: number): number {
   return COMP_BURST_SPAN_MS;
 }
@@ -829,20 +838,17 @@ function compNowOut(u: number, winMs: number): number {
   return t >= 0 && t < winMs ? t : -1;
 }
 /** THE NOW LINE NEVER LEAVES THE SCREEN (owner 2026-12-05: "makes sure moving white bar line continues all the
- *  way across screen left to right.. currently it disappears after in and then reappears after compression.. It
- *  should stay shown"). Its x at u ms into the cycle: on IN in real time while the dry note plays; through the
- *  silence it carries on, steadily, across the rest of IN and through COMP, to reach OUT's left edge as the note
- *  plays again through the compressor; on OUT in real time; then it waits at OUT's right edge for the next note. */
+ *  way across screen left to right.. It should stay shown") AND NEVER CHANGES SPEED ("make sure the line never
+ *  speeds up or slows down and is consitent speed across screen"). Its x at u ms into the cycle: one straight
+ *  sweep from IN's left edge to OUT's right edge. The COMP bar stands where the line is COMP_DRY_LEAD_MS in
+ *  (compBurstStageX), so IN to OUT's left edge is crossed at OUT's own speed (sPx): the line is on the dry note
+ *  while it plays, reaches OUT as the note plays through the compressor, and reaches OUT's right edge as the
+ *  cycle ends and the next note starts at the left. */
 function compNowX(u: number, inX0: number, outX0: number, sPx: number, winMs: number): number {
   'worklet';
-  const tIn = compNowIn(u);
-  if (tIn >= 0) return inX0 + tIn * sPx;
-  if (u < COMP_DRY_LEAD_MS) {
-    const from = inX0 + BURST_ON_MS * sPx;
-    return from + ((outX0 - from) * (u - BURST_ON_MS)) / (COMP_DRY_LEAD_MS - BURST_ON_MS);
-  }
-  const tOut = compNowOut(u, winMs);
-  return outX0 + (tOut >= 0 ? tOut : winMs) * sPx;
+  if (u < COMP_DRY_LEAD_MS) return inX0 + ((outX0 - inX0) * (u < 0 ? 0 : u)) / COMP_DRY_LEAD_MS;
+  const t = u - COMP_DRY_LEAD_MS;
+  return outX0 + (t < winMs ? t : winMs) * sPx;
 }
 /** The whole note, still, from x0 (its start) to the right, sPx px per ms: each column at its loudest moment;
  *  with `prof`, turned down by the GR right then, plus MAKEUP (rule 59). */
@@ -1056,12 +1062,15 @@ function FlowScene({
   legend,
   zeroY,
   overlay,
+  stageAt,
   children,
 }: {
   w: number;
   h: number;
   label: string;
   glow?: SharedValue<number>;
+  /** Where the stage bar stands (glass units); default w × STAGE_FRAC. */
+  stageAt?: number;
   /** A small key at the bottom-left naming what an overlay is (the EQ
    *  curve) or what the IN signal is. RN text over Skia: its points grow by
    *  ts like IN/OUT. Green by default (it names the stage's curve). */
@@ -1077,7 +1086,7 @@ function FlowScene({
   overlay?: ReactNode;
   children: ReactNode;
 }) {
-  const stageX = w * STAGE_FRAC;
+  const stageX = stageAt ?? w * STAGE_FRAC;
   // (w, h) are GLASS units; the box on screen is (w, h) × ts — see FLOW_H.
   const ts = useStageTextScale();
   const glowOp = useDerivedValue(
@@ -4225,7 +4234,8 @@ function CompFlow({
   const hw = tall ? Math.round((fillH - COMP_GR_GAP) * (COMP_WAVE_TALL_H / (COMP_WAVE_TALL_H + COMP_GR_TALL_H))) : COMP_WAVE_H;
   const grH = tall ? fillH - COMP_GR_GAP - hw : COMP_GR_H;
   const plotH = tall ? grH - (COMP_GR_TALL_H - COMP_GR_PLOT_TALL_H) : COMP_GR_PLOT_H;
-  const stageX = w * STAGE_FRAC;
+  const isBurst = signal?.kind === 'burst';
+  const stageX = isBurst ? compBurstStageX(w) : w * STAGE_FRAC;
   // ONE clock in real seconds (as DynamicsFlow): the GR graph scrolls at the
   // true speed of the signal, its kicks at the click's real tempo.
   const clock = usePhaseClock(active, 1);
@@ -4684,6 +4694,7 @@ function CompFlow({
           label={label}
           glow={glow}
           zeroY={mid}
+          stageAt={stageX}
           overlay={
             <>
               {/* Every line on the wave box is named on it (rule 39), in the

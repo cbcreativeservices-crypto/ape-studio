@@ -735,7 +735,8 @@ describe('8. one burst a second, held still: the pace, the close-up, RELEASE 30'
     // …and it keeps the HELD PART turned down more than its own level calls for (9 dB): 9.0 / 9.1 / 11.4 dB
     assert.deepEqual([30, 120, 500].map((r) => +B.prof(-40, 4, 0.5, r)[495].toFixed(1)), [9, 9.1, 11.4]);
     // …and the slowest one is back under 0.5 dB inside the drawing's fixed span (rule 60)
-    const span = Number(ANIM.match(/const COMP_BURST_SPAN_MS = (\d+);/)?.[1]);
+    assert.match(ANIM, /const COMP_BURST_SPAN_MS = COMP_OUT_SPAN_MS;/);
+    const span = Number(read('src/screens/lab/compBurstGr.ts').match(/export const COMP_OUT_SPAN_MS = (\d+);/)?.[1]);
     assert.ok(B.prof(-40, 4, 0.5, 500)[span - 1] < 0.5, String(span));
   });
   // …then (owner 2026-12-02: the still close-up read as "an alternate view of
@@ -756,7 +757,7 @@ describe('8. one burst a second, held still: the pace, the close-up, RELEASE 30'
     assert.match(ANIM, /<Path path=\{burstNow\} color=\{NOW_LINE\} style="stroke" strokeWidth=\{2\} \/>/);
     assert.match(ANIM, /<Path path=\{burstNowGr\} color=\{NOW_LINE\}/);
     assert.match(ANIM, /const NOW_LINE = '#ffffff';/);
-    const lead = 1500;
+    const lead = 1800;
     const nowIn = new Function(`const BURST_ON_MS = 800;\n${lift('compNowIn')}\nreturn compNowIn;`)() as (u: number) => number;
     const nowOut = new Function(`const COMP_DRY_LEAD_MS = ${lead};\n${lift('compNowOut')}\nreturn compNowOut;`)() as (u: number, w: number) => number;
     // IN: the dry play, 0 to 0.8 s of the cycle, exactly as the sound (FxLabScreen starts it at the cycle's start)
@@ -769,29 +770,39 @@ describe('8. one burst a second, held still: the pace, the close-up, RELEASE 30'
     assert.equal(nowOut(lead + 500, 2200), 500);
     assert.equal(nowOut(lead + 2200, 2200), -1);
     assert.match(read('src/screens/lab/fxLabConfigs.tsx'), /paceDry: \{ paramId: P\.thresholdDb, value: 0, againAtMs: COMP_DRY_LEAD_MS \}/);
-    // the cycle: the lead, OUT's 2.2 s, the 0.8 s note
+    // the cycle (owner 2026-12-05, one steady speed): the lead, then OUT's 2.2 s; the next note as the line ends
     const G = read('src/screens/lab/compBurstGr.ts');
-    assert.match(G, /export const COMP_DRY_LEAD_MS = 1500;\s*export const COMP_CYCLE_MS = 4500;/);
+    assert.match(G, /export const COMP_DRY_LEAD_MS = 1800;\s*export const COMP_OUT_SPAN_MS = 2200;\s*export const COMP_CYCLE_MS = COMP_DRY_LEAD_MS \+ COMP_OUT_SPAN_MS;/);
     assert.match(ANIM, /const p = Skia\.Path\.Make\(\);\s*(?:\/\/[^\n]*\n\s*)*if \(burst \|\| ping\) return p;\s*const now = hitNowMs/, 'no level NOW bars on the burst (its own white line), nor on the CLICK');
     assert.match(ANIM, /const glow = useDerivedValue\(\(\) => \(burst \|\| ping \? 0 :/, 'COMP never flashes: dark on the BURST and the CLICK');
     assert.doesNotMatch(ANIM, /beatEnv|compBurstTape|compInFront|compOutFront/);
   });
-  it('the white NOW line never leaves the screen: IN, across COMP in the silence, OUT, then it waits at the right (owner 2026-12-05)', () => {
-    const lead = 1500;
-    const x = new Function(`const BURST_ON_MS = 800, COMP_DRY_LEAD_MS = ${lead};\n${lift('compNowIn')}\n${lift('compNowOut')}\n${lift('compNowX')}\nreturn compNowX;`)() as (u: number, i: number, o: number, s: number, w: number) => number;
-    const inX0 = 0, outX0 = 600, sPx = 0.25, win = 2200; // the dry note is 200 px on IN; OUT is 550 px
-    const at = (u: number) => x(u, inX0, outX0, sPx, win);
-    assert.equal(at(0), 0);
-    assert.equal(at(400), 100, 'IN in real time while the dry note plays');
-    assert.equal(at(800), 200, 'the silence starts where the note ends');
-    assert.equal(at(1150), 400, 'across the rest of IN and through COMP, steadily');
-    assert.equal(at(lead), outX0, 'at OUT the moment the note plays again');
-    assert.equal(at(lead + 1100), outX0 + 275, 'OUT in real time');
-    assert.equal(at(lead + win), outX0 + 550, 'then it waits at the right edge…');
-    assert.equal(at(4499), outX0 + 550, '…until the next note');
-    for (let u = 1; u < 4500; u += 1) assert.ok(at(u) >= at(u - 1) && at(u) >= 0, `always shown, never back: ${u}`);
+  it('the white NOW line never leaves the screen and never changes speed: one sweep, IN to COMP to OUT (owner 2026-12-05)', () => {
+    // "make sure the line never speeds up or slows down and is consitent speed across screen"
+    const lead = 1800, win = 2200, cycle = lead + win;
+    const x = new Function(`const COMP_DRY_LEAD_MS = ${lead};
+${lift('compNowX')}
+return compNowX;`)() as (u: number, i: number, o: number, s: number, w: number) => number;
+    const stage = new Function(`const COMP_DRY_LEAD_MS = ${lead}, COMP_BURST_SPAN_MS = ${win};
+${lift('compBurstStageX')}
+return compBurstStageX;`)() as (w: number) => number;
+    for (const w of [300, 360, 390, 430, 600, 800]) {
+      // the display's own layout on the SOUND EVENT: IN from 6, OUT from the COMP bar + 10 to w − 6
+      const st = stage(w);
+      const inX0 = 6, outX0 = st + 10, outX1 = w - 6, sPx = (outX1 - outX0) / win;
+      const at = (u: number) => x(u, inX0, outX0, sPx, win);
+      assert.ok(Math.abs(st - w * 0.42) < w * 0.04, `the COMP bar stays about where it was (${w})`);
+      assert.equal(at(0), inX0, "starts at IN's left edge with the dry note");
+      assert.ok(Math.abs(at(lead) - outX0) < 1e-9, 'at OUT the moment the note plays through the compressor');
+      assert.ok(Math.abs(at(cycle - 1e-6) - outX1) < 1e-3, "at OUT's right edge as the next note starts");
+      // one speed everywhere: every 10 ms step moves the same distance, on IN, over COMP, on OUT
+      for (let u = 10; u < cycle; u += 10) assert.ok(Math.abs(at(u) - at(u - 10) - 10 * sPx) < 1e-9, `steady at ${u} ms (${w})`);
+    }
     // the GR graph's line: always drawn too
     assert.match(ANIM, /const x = gx0 \+ \(t >= 0 \? t : u < COMP_DRY_LEAD_MS \? 0 : burstWinMs\) \* sPx;\s*p\.moveTo\(x, COMP_GR_Y0\);/);
+    assert.match(ANIM, /const stageX = isBurst \? compBurstStageX\(w\) : w \* STAGE_FRAC;/);
+    assert.match(ANIM, /stageAt=\{stageX\}/);
+    assert.match(ANIM, /const stageX = stageAt \?\? w \* STAGE_FRAC;/);
   });
   it('the still note is drawn left to right in time: the loud start first, then the held part, then the fade', () => {
     const untype = (src: string) => src.replace(/: SkPathT/g, '').replace(/: number\[\] \| null/g, '').replace(/: number(?=[,\n)])/g, '').replace(/\): void \{/, ') {');

@@ -1268,7 +1268,8 @@ describe('18. one fixed time span: every RELEASE tail fits, and 30, 120 and 500 
   // Owner 2026-12-03: "On long releases, the tail end still must be shown"; then "there is no visual difference between
   // the length of 120 ms and 500 ms RELEASE" (a span that followed RELEASE hid the difference; rule 60).
   const { compBurstGrPeakDb: _g } = await import('../src/screens/lab/compBurstGr.ts');
-  const span = Number(ANIM.match(/const COMP_BURST_SPAN_MS = (\d+);/)?.[1]);
+  // the span now lives in compBurstGr.ts (COMP_OUT_SPAN_MS), shared with the sound's cycle (owner 2026-12-05, one steady speed)
+  const span = /const COMP_BURST_SPAN_MS = COMP_OUT_SPAN_MS;/.test(ANIM) ? Number(readFileSync('src/screens/lab/compBurstGr.ts', 'utf8').match(/export const COMP_OUT_SPAN_MS = (\d+);/)?.[1]) : NaN;
   it('the span is fixed and fits the 0.8 s note and its 500 ms RELEASE tail; the note is well under half of OUT', async () => {
     const { compBurstGrBackMs: back, COMP_NOTE_MS } = await import('../src/screens/lab/compBurstGr.ts');
     assert.match(ANIM, /function compBurstWinMs\(_releaseMs: number\): number \{\s*return COMP_BURST_SPAN_MS;/);

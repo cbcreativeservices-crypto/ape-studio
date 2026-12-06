@@ -77,10 +77,17 @@ export const COMP_NOTE_FADE_STEP_DB = -1.7;
  *  screen left, then repeat again as it crosses the compressor bar"): the
  *  note plays DRY as it starts at IN's left edge, then again, through the
  *  compressor, COMP_DRY_LEAD_MS later, as the drawn note crosses into COMP.
- *  It then crosses OUT (2.2 s wide) in real time, so the cycle is the lead
- *  plus OUT's span plus the note: 1.5 + 2.2 + 0.8 = 4.5 s. */
-export const COMP_DRY_LEAD_MS = 1500;
-export const COMP_CYCLE_MS = 4500;
+ *  It then crosses OUT (2.2 s wide) in real time.
+ *  ONE STEADY SPEED (owner 2026-12-05: "make sure the line never speeds up or
+ *  slows down and is consitent speed across screen"): the whole display is one
+ *  time line, so the white NOW line crosses IN, COMP and OUT at OUT's own
+ *  speed and the next note starts as it reaches the right edge. The lead is
+ *  the time it takes from IN's left edge to OUT's (the COMP bar is placed for
+ *  it, compBurstStageX), and the cycle is the lead plus OUT's span:
+ *  1.8 + 2.2 = 4.0 s. */
+export const COMP_DRY_LEAD_MS = 1800;
+export const COMP_OUT_SPAN_MS = 2200;
+export const COMP_CYCLE_MS = COMP_DRY_LEAD_MS + COMP_OUT_SPAN_MS;
 const BURST_PERIOD_MS = COMP_CYCLE_MS;
 const PEAK = Math.pow(10, COMP_NOTE_PEAK_DB / 20);
 const DROP_AT = COMP_NOTE_ATTACK_MS;
