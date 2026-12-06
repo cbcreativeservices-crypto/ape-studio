@@ -344,7 +344,7 @@ describe('3b. one thing at a time (rule 40), as EQ', () => {
     assert.equal(walk.tour[2].id, 'peak');
     assert.equal(tour('peak').anchor, 'comp.wave');
     assert.deepEqual(tour('peak').hide, ['comp.gr']);
-    assert.equal(tour('peak').line, 'The dotted ORIGINAL PEAK line shows how high the loud start reached on IN. On OUT it is lower in volume, shown smaller. The gap between them is how much its loudest moment was turned down.');
+    assert.equal(tour('peak').line, 'The dotted ORIGINAL PEAK line shows how high the loud start reached on IN. On OUT the loud start is lower in volume, shown smaller. The gap between the two is how much quieter the loud start is heard.');
     assert.equal(walk.tour[3].id, 'gr');
     assert.deepEqual(tour('gr').anchor, ['comp.gr', 'comp.ladder']);
     // Owner 2026-12-02: the card names the gray bands the graph now dips under.
@@ -816,9 +816,9 @@ describe('9. the lab’s CURRENT words, pinned: a content.ts change re-checks th
       // Owner 2026-12-03 ("a real ADSR shape"; picked "Real ADSR, true GR"): the note's loud start reads 15.0 dB, its
       // held part about 9; at 50 ms PUNCH the loud start gets through and the held part after it is turned down
       // (owner: "that way the 50 ms PUNCH setting shows the transient pass above and then compress the signal after it").
-      'GR PEAK reads 15.0 dB: the GR graph dips deepest at the loud start. On the held part it stays about 9 dB down, then climbs back to 0 dB. On OUT, the sound is lower in volume, shown smaller than on IN.',
-      'At ATTACK 50 ms PUNCH, the loud start gets through before it is turned down: on OUT it is shown tall. At ATTACK 0.5 ms FAST, the loud start is turned down right away: on OUT it is shown short.',
-      'At RELEASE 500 ms, the GR graph climbs back slowly. The held part comes out lower in volume than at RELEASE 30 ms, shown smaller on OUT. At RELEASE 30 ms, the GR graph climbs back fast.',
+      'GR PEAK reads 15.0 dB: the GR graph dips deepest at the loud start, so the loud start is turned down the most. On OUT, the whole sound event is heard lower in volume, shown smaller than on IN.',
+      'At ATTACK 50 ms PUNCH, the loud start is shown tall on OUT: it sounds loud before compression begins. At ATTACK 0.5 ms FAST, the loud start is shown small on OUT: it is compressed almost immediately.',
+      'At RELEASE 500 ms, the GR graph climbs back slowly: the compressor keeps turning the sound down for longer. So the held part is heard lower in volume than at RELEASE 30 ms, shown smaller on OUT.',
       'At −30 dB, GR stays at about 6 dB. At −20 dB it falls to 0.0.',
       'GR reads about 4, 6, 7, then 8 dB. It never passes 10 dB, the amount the tone goes over THRESH.',
       'The sound comes out louder, shown bigger on OUT, but GR stays the same.',
@@ -1334,7 +1334,7 @@ describe('19. the GR graph has no FULL GR line; ATTACK is a speed', () => {
     // through before it is FULLY turned down. The owner's words: "attack time BEGINS then".
     assert.equal(step('compression.attack').why, 'The ATTACK time begins when the sound goes over THRESH. It sets how fast the compressor turns the sound down. At ATTACK 50 ms, the loud start gets through before it is turned down. On a drum, that strong start is called punch.');
     assert.doesNotMatch(step('compression.attack').why, /most of it/);
-    assert.equal(step('compression.attack').notice, 'At ATTACK 50 ms PUNCH, the loud start gets through before it is turned down: on OUT it is shown tall. At ATTACK 0.5 ms FAST, the loud start is turned down right away: on OUT it is shown short.');
+    assert.equal(step('compression.attack').notice, 'At ATTACK 50 ms PUNCH, the loud start is shown tall on OUT: it sounds loud before compression begins. At ATTACK 0.5 ms FAST, the loud start is shown small on OUT: it is compressed almost immediately.');
     // the numbers of the old 50 ms burst are gone from every learner line
     for (const t of [...walk.tour.map((c) => c.line), ...(LAB_LESSONS.compression.steps ?? []).flatMap((s: { do: string; notice: string; why: string }) => [s.do, s.notice, s.why])]) assert.doesNotMatch(t, /14\.6|12\.7|8\.1/, t);
   });

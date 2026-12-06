@@ -84,7 +84,7 @@ const OWNER_CARDS: Record<string, { line: string; owner: string }> = {
 /** NEW: written after his last review. Not yet read by the owner. A change here is reported to him, old next to new. */
 const NEW_CARDS: Record<string, string> = {
   event: 'Each sound event is one note. On IN, before the compressor, it has three parts: a short loud start first, then a quieter held part, shown smaller, then a fade at the end.',
-  peak: 'The dotted ORIGINAL PEAK line shows how high the loud start reached on IN. On OUT it is lower in volume, shown smaller. The gap between them is how much its loudest moment was turned down.',
+  peak: 'The dotted ORIGINAL PEAK line shows how high the loud start reached on IN. On OUT the loud start is lower in volume, shown smaller. The gap between the two is how much quieter the loud start is heard.',
   knee: 'HARD KNEE means there is no in-between. Just under THRESH, the compressor aims to turn nothing down. Just over THRESH, it aims for the full RATIO.',
 };
 
@@ -116,16 +116,16 @@ const OWNER_DO = {
 /** The RELEASE step: every line of it is NEW (the owner asked for the step; he has not read its words). */
 const NEW_RELEASE_STEP = {
   do: 'Tap SPEED and, under RELEASE, pick 500 ms. Watch one sound event go through. Then pick 30 ms.',
-  notice: 'At RELEASE 500 ms, the GR graph climbs back slowly. The held part comes out lower in volume than at RELEASE 30 ms, shown smaller on OUT. At RELEASE 30 ms, the GR graph climbs back fast.',
+  notice: 'At RELEASE 500 ms, the GR graph climbs back slowly: the compressor keeps turning the sound down for longer. So the held part is heard lower in volume than at RELEASE 30 ms, shown smaller on OUT.',
   why: 'RELEASE sets how fast the compressor stops turning the sound down. At RELEASE 500 ms, the GR from the loud start is still there when the held part comes, so the held part is turned down more than the 9 dB it gets at RELEASE 30 ms.',
 };
 const NEW_STEPS: Record<number, { notice: string; why: string }> = {
   1: {
-    notice: 'GR PEAK reads 15.0 dB: the GR graph dips deepest at the loud start. On the held part it stays about 9 dB down, then climbs back to 0 dB. On OUT, the sound is lower in volume, shown smaller than on IN.',
+    notice: 'GR PEAK reads 15.0 dB: the GR graph dips deepest at the loud start, so the loud start is turned down the most. On OUT, the whole sound event is heard lower in volume, shown smaller than on IN.',
     why: 'At RATIO 4:1, every 4 dB over THRESH comes out as 1 dB over. The loud start is 20 dB over and is turned down 15 dB. The held part is 12 dB over and is turned down 9 dB. Loud and quiet parts come out closer together.',
   },
   2: {
-    notice: 'At ATTACK 50 ms PUNCH, the loud start gets through before it is turned down: on OUT it is shown tall. At ATTACK 0.5 ms FAST, the loud start is turned down right away: on OUT it is shown short.',
+    notice: 'At ATTACK 50 ms PUNCH, the loud start is shown tall on OUT: it sounds loud before compression begins. At ATTACK 0.5 ms FAST, the loud start is shown small on OUT: it is compressed almost immediately.',
     why: 'The ATTACK time begins when the sound goes over THRESH. It sets how fast the compressor turns the sound down. At ATTACK 50 ms, the loud start gets through before it is turned down. On a drum, that strong start is called punch.',
   },
 };
@@ -189,6 +189,14 @@ describe('3. his corrections stay corrected, in every card and step', () => {
     [/stands tall|flattened|sharp start/i, 'the fragments and loose words of the 2026-12-03 afternoon rewrite'],
     [/[→←↑↓]/, 'rule 33: no arrows in a sentence'],
   ];
+  it('rule 74 (owner 2026-12-06: "what that means to the AUDIO!"): every line that says what is shown also says what is heard', () => {
+    for (const t of all) {
+      if (!/shown/.test(t)) continue;
+      assert.match(t, /heard|sounds?|lower in volume|louder|quieter/, `a picture with no sound: ${t}`);
+    }
+    assert.match(steps[1].notice, /shown tall on OUT: it sounds loud before compression begins/);
+    assert.match(steps[1].notice, /shown small on OUT: it is compressed almost immediately/);
+  });
   it('none of the wordings he threw out is back', () => {
     for (const t of all) for (const [re, why] of never) assert.doesNotMatch(t, re, `${why}\n  in: ${t}`);
   });
@@ -197,7 +205,7 @@ describe('3. his corrections stay corrected, in every card and step', () => {
     assert.match(card('peak'), /lower in volume, shown smaller/);
     assert.match(steps[0].notice, /lower in volume, shown smaller than on IN/);
     assert.match(card('makeup'), /louder, shown bigger/);
-    assert.match(steps[1].notice, /At ATTACK 0\.5 ms FAST, the loud start is turned down right away: on OUT it is shown short/);
+    assert.match(steps[1].notice, /At ATTACK 0\.5 ms FAST, the loud start is shown small on OUT: it is compressed almost immediately/);
   });
   it('no card is a string of fragments: every sentence of a tour card has a verb-length body, no "LABEL: fragment."', () => {
     for (const c of walk.tour) {

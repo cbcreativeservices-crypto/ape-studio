@@ -250,7 +250,7 @@ export const COMPRESSION_WALK: Walk | undefined = {
       anchor: 'comp.wave',
       hide: ['comp.gr'],
       title: 'ORIGINAL PEAK',
-      line: 'The dotted ORIGINAL PEAK line shows how high the loud start reached on IN. On OUT it is lower in volume, shown smaller. The gap between them is how much its loudest moment was turned down.',
+      line: 'The dotted ORIGINAL PEAK line shows how high the loud start reached on IN. On OUT the loud start is lower in volume, shown smaller. The gap between the two is how much quieter the loud start is heard.',
       requires: [BURST_ON_GLASS],
     },
     {

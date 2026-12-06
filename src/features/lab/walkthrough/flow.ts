@@ -57,7 +57,9 @@ export type WalkRunner = {
   finish: () => boolean;
   /** NEXT: a Tour card, a NEEDS SOUND notice, or the DO fallback (counts as done). */
   next: () => void;
-  /** ‹ BACK on a Tour card. */
+  /** ‹ BACK (owner 2026-12-06: "create a way to go backwards in guide steps"): on a Tour card, the card
+   *  before; on a step's DO, the step before (or the last Tour card), from its DO, so it can be done again;
+   *  on a NEEDS SOUND step's NOTICE, that same step's DO; on the end card, the last step. */
   back: () => void;
   /** "Skip this step ›" (H9): on to the next step's DO, nothing marked. */
   skipStep: () => void;
@@ -176,9 +178,16 @@ export function createWalkRunner(walk: Walk, initial: WalkState, startAt = 0, op
     },
     back: () => {
       const it = items[at];
-      if ((it.kind === 'tour' || it.kind === 'intro') && at > 0) {
+      if (it.kind === 'step' && listening) {
+        listening = false;
+        noticeOf = null;
+        arm();
+        return;
+      }
+      if (at > 0) {
         at -= 1;
         noticeOf = null;
+        listening = false;
         arm();
       }
     },

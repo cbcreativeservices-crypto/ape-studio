@@ -666,8 +666,9 @@ describe('7. the BURST: every SPEED setting shows, and the drawing matches the e
     assert.deepEqual(eng, ENGINE_ON_NOTE);
   });
   it('the guides say it that way: GR PEAK 15.0 dB at the loud start, about 9 dB on the held part; at 50 ms PUNCH the loud start gets through', () => {
-    assert.match(LESSON, /GR PEAK reads 15\.0 dB: the GR graph dips deepest at the loud start\. On the held part it stays about 9 dB down, then climbs back to 0 dB\. On OUT, the sound is lower in volume, shown smaller than on IN\./);
-    assert.match(LESSON, /At ATTACK 50 ms PUNCH, the loud start gets through before it is turned down: on OUT it is shown tall\. At ATTACK 0\.5 ms FAST, the loud start is turned down right away: on OUT it is shown short\./);
+    assert.match(LESSON, /GR PEAK reads 15\.0 dB: the GR graph dips deepest at the loud start, so the loud start is turned down the most\. On OUT, the whole sound event is heard lower in volume, shown smaller than on IN\./);
+    assert.match(LESSON, /The held part is 12 dB over and is turned down 9 dB\./);
+    assert.match(LESSON, /At ATTACK 50 ms PUNCH, the loud start is shown tall on OUT: it sounds loud before compression begins\. At ATTACK 0\.5 ms FAST, the loud start is shown small on OUT: it is compressed almost immediately\./);
     // the trigger, in words (owner 2026-12-03: "attack time BEGINS then, once the threshold is passed")
     assert.match(LESSON, /The ATTACK time begins when the sound goes over THRESH\./);
     assert.match(LESSON, /The ATTACK time begins when the sound goes over the threshold, never before\./);

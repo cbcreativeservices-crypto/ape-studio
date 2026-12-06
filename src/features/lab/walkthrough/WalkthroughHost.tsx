@@ -1548,7 +1548,11 @@ function WalkCard({
   const CARD_GAP_IN = 6;
   /** The card's 1 pt border, top and bottom. */
   const CARD_BORDER = 2;
-  const nav = view.kind === 'tour' || view.kind === 'free' || view.kind === 'intro' || showNext;
+  // ‹ BACK on every card that has one before it (owner 2026-12-06: "I cannot go backwards and I want to").
+  const canBack = view.kind === 'tour' || ((view.kind === 'do' || view.kind === 'listen' || view.kind === 'free') && view.at > 0);
+  /** NEXT › (or DONE): unchanged; BACK alone never brings NEXT onto a DO the student must do. */
+  const fwd = view.kind === 'tour' || view.kind === 'free' || view.kind === 'intro' || showNext;
+  const nav = fwd || canBack;
   // More words than room: the scroll bar shows for a moment (phones hide it).
   const scrollRef = useRef<ScrollView>(null);
   // A WHY WITH NO ROOM AT ALL DOES NOT FIT EITHER (2026-12-04, seen at 375 x 812 on step 1's NOTICE card, Gate
@@ -1861,12 +1865,12 @@ function WalkCard({
       ) : null}
       {nav ? (
         <View style={styles.navRow}>
-          {view.kind === 'tour' ? (
-            <Pressable onPress={onBack} style={styles.navBtn} accessibilityRole="button" accessibilityLabel="Back">
+          {canBack ? (
+            <Pressable onPress={onBack} style={[styles.navBtn, fwd ? null : styles.backAlone]} accessibilityRole="button" accessibilityLabel="Back: the card before">
               <Text style={styles.navText}>{WALK_TEXT.back}</Text>
             </Pressable>
           ) : null}
-          {view.kind === 'free' ? (
+          {!fwd ? null : view.kind === 'free' ? (
             <Pressable onPress={onDone} style={[styles.navBtn, styles.primary]} accessibilityRole="button" accessibilityLabel="Done">
               <Text style={[styles.navText, styles.primaryText]}>{WALK_TEXT.done}</Text>
             </Pressable>
@@ -2055,6 +2059,8 @@ const styles = StyleSheet.create({
   linkText: { fontFamily: fonts.barlowSemiBold, fontSize: 13, color: colors.textSecondary },
   showBtn: { flex: 0, minWidth: 104, paddingHorizontal: 16 },
   navRow: { flexDirection: 'row', gap: 8 },
+  /** ‹ BACK with no NEXT beside it: a small key at the left, never a full-width bar over the task. */
+  backAlone: { flex: 0, alignSelf: 'flex-start', paddingHorizontal: 18 },
   navBtn: { flex: 1, minHeight: 36, borderRadius: 8, borderWidth: 1, borderColor: '#2a2a31', alignItems: 'center', justifyContent: 'center' },
   primary: { borderColor: 'rgba(255,198,77,.5)', backgroundColor: 'rgba(255,198,77,.12)' },
   navText: { fontFamily: fonts.oswaldSemiBold, fontSize: 12, letterSpacing: 1.1, color: colors.textSecondary },

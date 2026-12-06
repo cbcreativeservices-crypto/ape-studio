@@ -1059,3 +1059,50 @@ describe('P2. a sequence advances ONE rule per change: "A then B" means B after 
     });
   }
 });
+
+// ── BACK on every card (owner 2026-12-06: "create a way to go backwards in guide steps. I cannot go backwards and I want to") ──
+describe('BACK: the student can go back from any card, steps too', () => {
+  const card = { id: 'c', title: 'C', line: 'l' } as unknown as Walk['tour'][number];
+  const s1: Step = { id: 'b.one', do: 'Tap D and pick 1.', notice: 'n1', why: 'w1', done: { param: 'd', eq: 1 } };
+  const s2: Step = { id: 'b.two', do: 'Tap R and pick 1.', notice: 'n2', why: 'w2', done: { param: 'r', eq: 1 }, needsSound: true } as Step;
+  const w = { ...BAD, id: 'back.walk', intro: undefined, tour: [card], steps: [s1, s2] } as unknown as Walk;
+  it('a step’s DO goes back to the step before, from its DO; step 1 goes back to the last tour card', () => {
+    const r = F.createWalkRunner(w, { d: 0, r: 0 }, 1);
+    assert.equal(r.view().kind, 'do');
+    r.setState({ d: 1, r: 0 });
+    const v = r.view();
+    assert.ok(v.kind === 'do' && v.n === 2 && v.notice?.n === 1, 'step 1 done: NOTICE rolled over step 2');
+    r.back();
+    const b = r.view();
+    assert.ok(b.kind === 'do' && b.n === 1 && !b.notice, 'BACK: step 1 again, from its DO');
+    r.setState({ d: 0, r: 0 });
+    r.setState({ d: 1, r: 0 });
+    assert.equal((r.view() as { n?: number }).n, 2, 'step 1 can be done again');
+    r.back();
+    r.back();
+    assert.equal(r.view().kind, 'tour', 'step 1 goes back to the last tour card');
+    r.back();
+    assert.equal(r.view().kind, 'tour', 'the first card: BACK does nothing');
+  });
+  it('a NEEDS SOUND NOTICE goes back to its own DO; the end card goes back to the last step', () => {
+    const r = F.createWalkRunner(w, { d: 1, r: 0 }, 2);
+    r.setState({ d: 1, r: 1 });
+    assert.equal(r.view().kind, 'listen');
+    r.back();
+    const v = r.view();
+    assert.ok(v.kind === 'do' && v.n === 2, 'its own DO again');
+    r.setState({ d: 1, r: 0 });
+    r.setState({ d: 1, r: 1 });
+    r.next();
+    assert.equal(r.view().kind, 'free');
+    r.back();
+    const e = r.view();
+    assert.ok(e.kind === 'do' && e.n === 2, 'the end card goes back to the last step');
+  });
+  it('the card shows ‹ BACK on steps and on the end card, and BACK alone never brings NEXT onto a DO', () => {
+    const src = readFileSync(fileURLToPath(new URL('../src/features/lab/walkthrough/WalkthroughHost.tsx', import.meta.url)), 'utf8');
+    assert.match(src, /const canBack = view\.kind === 'tour' \|\| \(\(view\.kind === 'do' \|\| view\.kind === 'listen' \|\| view\.kind === 'free'\) && view\.at > 0\);/);
+    assert.match(src, /\{canBack \? \(\s*<Pressable onPress=\{onBack\} style=\{\[styles\.navBtn, fwd \? null : styles\.backAlone\]\}/);
+    assert.match(src, /\{!fwd \? null : view\.kind === 'free' \?/);
+  });
+});
