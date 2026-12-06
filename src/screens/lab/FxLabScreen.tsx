@@ -331,12 +331,14 @@ export type FxSourceSpec = {
   /** DRY, THEN THROUGH THE EFFECT (owner 2026-12-05, Compression: "the note
    *  should start at screen left, then repeat again as it crosses the
    *  compressor bar"). Each period the note plays twice: first DRY, as the
-   *  drawing's note starts at IN's left edge (`paramId` held at `value`, a
-   *  setting where the effect does nothing), then again at `againAtMs`,
-   *  through the effect at the student's own setting, as the drawn note
-   *  crosses into COMP. A slider moved during the dry note is kept and sent
-   *  when the second note starts. */
-  paceDry?: { paramId: number; value: number; againAtMs: number };
+   *  drawing's note starts at IN's left edge (each of `set` held at its
+   *  `value`, settings where the effect does nothing), then again at
+   *  `againAtMs`, through the effect at the student's own setting, as the
+   *  drawn note crosses into COMP. A slider moved during the dry note is kept
+   *  and sent when the second note starts. MAKEUP is one of them (owner
+   *  2026-12-05: "Make up gain is affecting incoming signal. should only
+   *  affect outgoing post compressor signal for user comparisson"). */
+  paceDry?: { set: readonly { paramId: number; value: number }[]; againAtMs: number };
   /** The source's name for the guide and its help entry when the generator
    *  mode alone cannot tell it apart (the SOUND EVENT is a sine). */
   walkKey?: string;
@@ -471,6 +473,14 @@ export type FxLabConfig = {
 /** A control's walkthrough name: its dock label in lower case, letters and
  *  digits only (TIME → time, PING-PONG → pingpong). fxWalks.ts names keys,
  *  readouts and done rules with it; a test checks every name is real. */
+/** The dry note's settings on (paceDry): the effect does nothing to it. */
+function dryOn(fxId: number, dry: NonNullable<FxSourceSpec['paceDry']>): void {
+  for (const d of dry.set) ApeDsp.fxSet(fxId, d.paramId, d.value);
+}
+/** …and the student's own settings back, for the note through the effect. */
+function dryOff(fxId: number, dry: NonNullable<FxSourceSpec['paceDry']>, vals: Record<number, number>): void {
+  for (const d of dry.set) ApeDsp.fxSet(fxId, d.paramId, vals[d.paramId]);
+}
 export function fxWalkName(p: Pick<FxParamSpec, 'short' | 'label'>): string {
   return walkName(p.short ?? p.label);
 }
@@ -783,7 +793,7 @@ export function FxLabScreen({ config }: { config: FxLabConfig }) {
     const dryAt = sources[sourceIdx].paceDry;
     if (dryAt) {
       // The first note plays DRY (paceDry): set before the start, so none of it is compressed.
-      ApeDsp.fxSet(config.fxId, dryAt.paramId, dryAt.value);
+      dryOn(config.fxId, dryAt);
       dryRef.current = true;
     }
     try {
@@ -918,7 +928,7 @@ export function FxLabScreen({ config }: { config: FxLabConfig }) {
       if (!paceDry) return;
       again = setTimeout(() => {
         if (paceRef.current !== token) return;
-        ApeDsp.fxSet(config.fxId, paceDry.paramId, latestRef.current.values[paceDry.paramId]);
+        dryOff(config.fxId, paceDry, latestRef.current.values);
         dryRef.current = false;
         sound();
       }, Math.max(0, cycleAt + paceDry.againAtMs - performance.now()));
@@ -936,7 +946,7 @@ export function FxLabScreen({ config }: { config: FxLabConfig }) {
       id = setTimeout(() => {
         if (paceRef.current !== token) return;
         if (paceDry) {
-          ApeDsp.fxSet(config.fxId, paceDry.paramId, paceDry.value);
+          dryOn(config.fxId, paceDry);
           dryRef.current = true;
         }
         sound();
@@ -953,7 +963,7 @@ export function FxLabScreen({ config }: { config: FxLabConfig }) {
       // A dry note cut short gives the effect back the student's setting.
       if (paceDry && dryRef.current) {
         dryRef.current = false;
-        ApeDsp.fxSet(config.fxId, paceDry.paramId, latestRef.current.values[paceDry.paramId]);
+        dryOff(config.fxId, paceDry, latestRef.current.values);
       }
       for (const t of shape) clearTimeout(t);
       // The generator keeps its level natively: a note stopped mid-fade must
@@ -982,7 +992,7 @@ export function FxLabScreen({ config }: { config: FxLabConfig }) {
     setValues((prev) => {
       const next = { ...prev, [paramId]: v };
       // During a DRY note (paceDry) the setting waits for the second note.
-      const heldDry = dryRef.current && sources[sourceIdx]?.paceDry?.paramId === paramId;
+      const heldDry = dryRef.current && !!sources[sourceIdx]?.paceDry?.set.some((d) => d.paramId === paramId);
       if (running && !heldDry) {
         ApeDsp.fxSet(config.fxId, paramId, v);
         noteAudioActivity();
@@ -1002,10 +1012,10 @@ export function FxLabScreen({ config }: { config: FxLabConfig }) {
       const was = sources[sourceIdx].paceDry;
       const dry = sources[i].paceDry;
       if (dry) {
-        ApeDsp.fxSet(config.fxId, dry.paramId, dry.value);
+        dryOn(config.fxId, dry);
         dryRef.current = true;
       } else if (was && dryRef.current) {
-        ApeDsp.fxSet(config.fxId, was.paramId, values[was.paramId]);
+        dryOff(config.fxId, was, values);
         dryRef.current = false;
       }
       ApeDsp.genSet(genParamsFor(sources[i]));

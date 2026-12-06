@@ -145,11 +145,12 @@ const SRC_BURST_1K = {
   // again as it crosses the compressor bar": DRY first (THRESH held at 0 dB,
   // over every note), then through the compressor. The display draws each note
   // whole with a white NOW line at the moment heard (owner 2026-12-05, "NOW bar
-  // sweeps the note").
+  // sweeps the note"). MAKEUP is held at 0 dB for the dry note too (owner 2026-12-05: "Make up gain is
+  // affecting incoming signal. should only affect outgoing post compressor signal for user comparisson").
   paceMs: COMP_CYCLE_MS,
   paceOnMs: COMP_NOTE_ENV.offMs,
   paceEnv: COMP_NOTE_ENV,
-  paceDry: { paramId: P.thresholdDb, value: 0, againAtMs: COMP_DRY_LEAD_MS },
+  paceDry: { set: [{ paramId: P.thresholdDb, value: 0 }, { paramId: P.makeupDb, value: 0 }], againAtMs: COMP_DRY_LEAD_MS },
   walkKey: 'burst',
   blurb: 'One 1 kHz note, heard twice: first as it is, shown on IN, then again through the compressor, shown on OUT. A white NOW line marks the moment you hear. It has a short loud start, a quieter held part and a fade at the end, like a real note. The loud start is short, so it shows what each ATTACK setting catches.',
 };
@@ -1304,7 +1305,7 @@ const compConfig: FxLabConfig = {
     'With SOUND EVENT 1 kHz, each note plays twice: first as it is, while a white NOW line sweeps it on IN, then again through the compressor, while the NOW line sweeps it on OUT. It has three parts: a short loud start, a quieter held part, and a fade at the end. The CLICK travels through, left to right. With SINE 440 Hz and PINK NOISE, a NOW bar sweeps across. ' +
     'Height shows level in dB. The dashed THRESH line is at the same level on IN and OUT. The dotted ORIGINAL PEAK line on OUT shows how high the loud start reached going in. ' +
     'The GR graph stays at 0 dB, where nothing is turned down, until the sound goes over THRESH (a hard knee). Then the ATTACK time begins and the graph dips. ' +
-    'THRESH and RATIO set how deep it dips. ATTACK sets how fast it gets there: at 25 ms PUNCH the loud start gets through and the held part after it is turned down. RELEASE sets how fast it climbs back.',
+    'THRESH and RATIO set how deep it dips. ATTACK sets how fast it gets there: at 50 ms PUNCH the loud start gets through and the held part after it is turned down. RELEASE sets how fast it climbs back.',
   // A steady source holds GR still, so the SPEED tray has nothing to show.
   exploreCaptionBySource: {
     // "the CLICK", not "CLICK 120" (owner 2026-11-25, click tempo): its label
@@ -1378,7 +1379,7 @@ const compConfig: FxLabConfig = {
       choices: [
         { label: '0.5 ms FAST', value: 0.5, blurb: 'Turns the sound down almost at once, even the loud start of a note. A drum hit can sound duller.' },
         { label: '5 ms', value: 5, blurb: 'Quick, but not instant: a little of the loud start gets through first.' },
-        { label: '25 ms PUNCH', value: 25, blurb: 'Slower: part of the loud start gets through before it is fully turned down, so a hit keeps its punch.' },
+        { label: '50 ms PUNCH', value: 50, blurb: 'Slower: part of the loud start gets through before it is fully turned down, so a hit keeps its punch.' },
         { label: '100 ms', value: 100, blurb: 'Slow: the loud start gets through, and the held part comes out loud at first. Then it is turned down little by little, over about 0.2 seconds.' },
       ],
       // Opens at 0.5 ms FAST (owner 2026-12-03, rule 50: "at 20:1 ... the
@@ -1501,18 +1502,18 @@ const compConfig: FxLabConfig = {
       question: 'You want the drum\u2019s HIT to survive but its ring controlled. Which attack?',
       options: [
         '0.5 ms FAST, to turn everything down at once',
-        '25 ms PUNCH, to let the hit through first',
+        '50 ms PUNCH, to let the hit through first',
         'Any attack: attack doesn\u2019t affect the hit',
       ],
       correctIdx: 1,
       reveal:
-        'Attack sets how fast the compressor turns the sound down. It is a speed, not a wait: at 25 ms the gain reduction builds slowly, so most of the hit gets through (the punch), while the ring after it is turned down. A fast attack dulls the hit itself.',
+        'Attack sets how fast the compressor turns the sound down. It is a speed, not a wait: at 50 ms the gain reduction builds slowly, so most of the hit gets through (the punch), while the ring after it is turned down. A fast attack dulls the hit itself.',
       // A reason per wrong option (phase 2, F5's `why`): names the mix-up, never the answer.
       why: {
         0: 'The fastest attack turns down the very first instant too, so the hit itself gets dulled.',
         2: 'Attack is exactly the control that decides what happens to the start of each hit.',
       },
-      wrongHint: 'Open the SPEED tray and compare 0.5 ms FAST with 25 ms PUNCH on SOUND EVENT 1 kHz.',
+      wrongHint: 'Open the SPEED tray and compare 0.5 ms FAST with 50 ms PUNCH on SOUND EVENT 1 kHz.',
     },
   ],
 };

@@ -3,8 +3,8 @@
  * clear 'done and then next task' segue"). Within H1 (no NEXT tap after a DO),
  * the rolling card now reads in three parts, in this order:
  *   1. DONE    — a green "✓ STEP n DONE" head, a brief green border flash
- *                (static green with motion off), a haptic tick where haptics
- *                are on, and one plain line saying what the student did
+ *                (static green with motion off; no vibration tick, owner
+ *                2026-12-05), and one plain line saying what the student did
  *                (`doneLine`, data on each step); the screen reader hears
  *                "Done." and that line;
  *   2. LEARN   — NOTICE and WHY, labeled;

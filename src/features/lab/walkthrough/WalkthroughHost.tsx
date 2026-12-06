@@ -58,8 +58,6 @@ import { cardTapTargets, laneHintFor, ownTray, pulseTargets, usedName, type TapC
 import { focusKeys, list, resolveAnchor, viewAnchors, type Resolved } from './spots';
 import { cardAsks, noticeRequires, noticeStepOf, stepBlockedReason, stepUnblockedHolds, unmetRequires } from './requires';
 import { createDoneGate, DONE_FLASH_MS, doneAnnouncement, listenButton, NEXT_TASK_LIGHT_MS, nextTaskLabel, nextTaskLit, SEGUE_TEXT, type DoneGate } from './segue';
-import * as Haptics from 'expo-haptics';
-import { hapticsEnabled } from '../../settings/store';
 import { ATTENTION_PULSE_MS, usePulseStyle } from '../attentionPulse';
 import { createWalkRunner, walkItems, type WalkRunner, type WalkView } from './flow';
 import { CARD_GAP, CARD_MIN_H, cardKeepOut, clipRect, compactHeight, dimPanes, firstSentence, glassRect, overlaps, padRect, placeCard, TAP_PAD, type CardSlot, type Rect } from './layout';
@@ -484,13 +482,13 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
     // SEQ PROGRESS moved (a seq passed one more value): the pulse moves on now.
     if (r.passed().length !== passedBefore) bump();
     if (res === 'done') {
-      // THE BEAT: the change stays in view, lit, its readout with a green ✓;
-      // a haptic tick where haptics are on (never on the web). Then the card changes.
+      // THE BEAT: the change stays in view, lit, its readout with a green ✓. Then the card changes.
+      // NO VIBRATION TICK (owner 2026-12-05: "each guide step creates and audibe deep click sound"; heard with
+      // sound off too: the motor's thump on every finished step).
       const params = was.kind === 'do' && was.step.done ? ruleParams(was.step.done) : [];
       const names = [...new Set(params.map((p) => paramControl(walk, p)))];
       lightTouch(names);
       setBeat(names.map((n) => `bezel:${n}`));
-      if (Platform.OS !== 'web' && hapticsEnabled()) void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
       if (beatTimer.current) clearTimeout(beatTimer.current);
       beatTimer.current = setTimeout(endBeat, Math.max(0, (g.due() ?? Date.now()) - Date.now()));
     } else if (res === 'none' && !noticeHeldRef.current && Date.now() - flipAtRef.current >= NOTICE_KEEP_CHANGE_MS && r.dropNotice()) {

@@ -26,7 +26,7 @@
  * over in 40 ms and the body stays 12 dB over THRESH −40 dB:
  *   - ATTACK 0.5 ms FAST catches the transient (peak control: the hit is
  *     dulled, OUT is nearly flat);
- *   - ATTACK 25 ms PUNCH lets the transient through and turns the body down
+ *   - ATTACK 50 ms PUNCH (25 ms until owner 2026-12-05) lets the transient through and turns the body down
  *     after it (punch);
  *   - THRESH between the two levels turns only the transient down;
  *   - a slow RELEASE keeps the GR down into the fade.

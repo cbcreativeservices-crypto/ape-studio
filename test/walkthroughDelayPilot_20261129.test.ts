@@ -1159,12 +1159,12 @@ describe('16. done, then the next task (owner 2026-11-29: "each task/assignment 
     assert.ok(placed > 0 && host.indexOf('const nextHeld =') > placed, 'placement is decided before (and without) the hold');
     assert.match(host, /if \(name && nextNamesRef\.current\.has\(usedName\(name\)\)\) setTouchedNext\(true\);/);
   });
-  it('RATCHET: no flash without useDecorativeMotion (steady green with motion off); the haptic tick only where haptics are on', () => {
+  it('RATCHET: no flash without useDecorativeMotion (steady green with motion off); no vibration tick on a finished step (owner 2026-12-05, "each guide step creates and audibe deep click sound")', () => {
     const host = code('src/features/lab/walkthrough/WalkthroughHost.tsx');
     assert.match(host, /const motionOk = useDecorativeMotion\(\);/);
     assert.match(host, /if \(!doneFlash \|\| !motionOk\) return undefined;\s*setFlashOn\(true\);/);
     assert.match(host, /doneGreen=\{motionOk \? flashOn : true\}/);
-    assert.match(host, /if \(Platform\.OS !== 'web' && hapticsEnabled\(\)\) void Haptics\.notificationAsync\(/);
+    assert.doesNotMatch(host, /Haptics|hapticsEnabled/);
     assert.match(host, /AccessibilityInfo\.announceForAccessibility\(unmet\.length \? `\$\{doneAnnouncement\(n\.step\)\} /);
   });
 });

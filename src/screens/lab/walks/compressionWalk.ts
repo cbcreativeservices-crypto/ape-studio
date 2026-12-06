@@ -12,7 +12,7 @@
  *   the page opens: −50 … −10 dB, whole dB) · RATIO (a slider since owner
  *   2026-12-02, 1:1 … 20:1, the old chips
  *   8:1 STRONG / 20:1 ALMOST A WALL) · SPEED (the group key `env`: ATTACK
- *   0.5 ms FAST / 5 ms / 25 ms PUNCH / 100 ms and RELEASE 30 / 120 / 500 ms,
+ *   0.5 ms FAST / 5 ms / 50 ms PUNCH / 100 ms and RELEASE 30 / 120 / 500 ms,
  *   chips `chip:attack` / `chip:release`) · MAKEUP (0 dB / +6 dB) · SOURCE
  *   (BURST 1 kHz / CLICK 120 / SINE 440 Hz / PINK NOISE; with CLICK picked
  *   the key reads TEMPO 120 and the lane sets the clicks' tempo); walk names thresh · ratio
@@ -114,7 +114,7 @@
  * RATIO 4:1, RELEASE 120 the GR PEAK is 5.5 dB; the zoomed click's first
  * 2 ms pass whole, its end is turned down 4–5.5 dB, and its loudest moment
  * sits 1.2 dB under its outline; RATIO 2:1 / 8:1 / 20:1 → 3.6 / 6.4 / 6.9 dB;
- * ATTACK 25 ms PUNCH → 0.0 (the click passes untouched), 0.5 ms FAST →
+ * ATTACK 50 ms PUNCH → 0.0 (the click passes untouched), 0.5 ms FAST →
  * 13.0 dB with only the click's first millisecond whole and the rest about
  * 10 dB lower (8:1 10.5, 20:1 10.8, but 2:1 only 7.7); RELEASE 500 ms → GR
  * never back to 0.0 before the next click, so the click is turned down
@@ -325,7 +325,7 @@ export const COMPRESSION_WALK: Walk | undefined = {
       'env',
       'key:env',
       'SPEED',
-      'Tap SPEED. Two rows of settings open. Pick ATTACK 0.5 ms FAST, 5 ms, 25 ms PUNCH or 100 ms (milliseconds). Pick RELEASE 30, 120 or 500 ms. They set how fast the volume drops and returns (GR graph).',
+      'Tap SPEED. Two rows of settings open. Pick ATTACK 0.5 ms FAST, 5 ms, 50 ms PUNCH or 100 ms (milliseconds). Pick RELEASE 30, 120 or 500 ms. They set how fast the volume drops and returns (GR graph).',
       ['comp.gr', 'comp.out'],
       ['key:env'],
       [BURST_ON_GLASS],
@@ -386,7 +386,7 @@ export const COMPRESSION_WALK: Walk | undefined = {
       anchor: ['play', 'comp.in'],
       noticeAnchor: ['comp.gr', 'comp.out', 'bezel:gr'],
     },
-    // 2 · "Tap SPEED and, under ATTACK, pick 25 ms PUNCH, then 0.5 ms FAST."
+    // 2 · "Tap SPEED and, under ATTACK, pick 50 ms PUNCH, then 0.5 ms FAST." (PUNCH was 25 ms until owner 2026-12-05: "25ms is not letting tranisetn pass")
     // Its NOTICE reads the drawn note (the loud start through at PUNCH, flattened at FAST): no
     // sound needed, so it completes stopped and on the web, and Show me can do
     // it. THRESH −40 is a keep (in the done rule, a param Show me can set). The
@@ -396,8 +396,8 @@ export const COMPRESSION_WALK: Walk | undefined = {
     // judging the BURST there.
     {
       id: 'compression.attack',
-      doneLine: 'You picked ATTACK 25 ms PUNCH, then 0.5 ms FAST.',
-      done: { all: [{ param: 'thresh', eq: -40 }, { seq: [{ param: 'attack', eq: 25 }, { param: 'attack', eq: 0.5 }] }] },
+      doneLine: 'You picked ATTACK 50 ms PUNCH, then 0.5 ms FAST.',
+      done: { all: [{ param: 'thresh', eq: -40 }, { seq: [{ param: 'attack', eq: 50 }, { param: 'attack', eq: 0.5 }] }] },
       keep: [{ rule: { param: 'thresh', eq: -40 }, hint: 'First, drag the THRESH slider to −40 dB.' }],
       // No RELEASE requirement (2026-12-03 evening): this NOTICE holds at every RELEASE (it no longer quotes
       // "about 9 dB"), and the RELEASE step, next, changes RELEASE while this NOTICE is still on its card.

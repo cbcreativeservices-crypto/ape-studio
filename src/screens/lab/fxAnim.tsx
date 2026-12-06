@@ -779,7 +779,7 @@ function burstEnv(u: number): number {
  *  back. NOTHING HAPPENS UNTIL THE LEVEL GOES OVER THRESH (a hard knee), and
  *  the ATTACK time begins there (owner 2026-12-03: "attack time BEGINS then,
  *  once the threshold is passed"). The note's loud start is over in 40 ms, so
- *  at 25 ms PUNCH it gets through and the held part after it is turned down
+ *  at 50 ms PUNCH it gets through and the held part after it is turned down
  *  (the punch technique); at 0.5 ms FAST it is caught and flattened (peak
  *  control). RELEASE sets how fast the GR climbs back, after the loud start
  *  and after the note's end. (The engine's level

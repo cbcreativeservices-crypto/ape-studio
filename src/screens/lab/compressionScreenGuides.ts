@@ -27,7 +27,7 @@
  *     ATTACK 5 ms                         → kicks to ~5.5 dB, back to 0.0;
  *                                            the 50 ms poll catches it 2.8–5.5
  *                                            dB after the peak → "about 3–5"
- *   … ATTACK 25 ms PUNCH                  → 0.0 (the 5 ms click is over before
+ *   … ATTACK 50 ms PUNCH                  → 0.0 (the 5 ms click is over before
  *                                            the detector reaches −40)
  *   CLICK 120 at THRESH −30 / ATTACK 5 ms → 0.0 (the detector peaks at
  *     −32.7 dBFS) — why the lab no longer opens at −30: GR never moved on
@@ -38,7 +38,7 @@
  * kicked ~5.5). So the drawn detector peaks where GR does (5.5 dB at the
  * start), and the drawn click is the engine's real output: about 1 dB under
  * the dotted outline at ATTACK 5 ms (GR peaks at the end of the ping, after
- * its loudest moment), about 10 dB at 0.5 ms FAST, untouched at 25 ms PUNCH.
+ * its loudest moment), about 10 dB at 0.5 ms FAST, untouched at 50 ms PUNCH.
  * Owner review 2026-12-01: the display ZOOMS IN on one click (fxAnim
  * CompFlow, 1 ms a division), so that shape is seen sample by sample, and
  * the GR graph under it (0–15 dB) scrolls with NOW at its right.
@@ -52,7 +52,7 @@
  * COMP, to OUT, in slow motion, its GR dip travelling under it.
  * 2026-12-03: THE SOUND EVENT IS NOW ONE NOTE WITH A REAL ADSR SHAPE (owner:
  * "Real ADSR, true GR"), a short loud start and a held part: GR PEAK 15.0 /
- * 14.8 / 10.2 / 9.0 dB at ATTACK 0.5 / 5 / 25 / 100 ms; at 25 ms PUNCH the loud
+ * 14.8 / 9.0 / 9.0 dB at ATTACK 0.5 / 5 / 50 / 100 ms; at 50 ms PUNCH (owner 2026-12-05) the loud
  * start gets through and the held part after it is turned down. The
  * numbers table is in walks/compressionWalk.ts; the numbers above are history.
  * The bezel prints GR as "x.x dB" (FxLabScreen), the meter in LAB NOTES as
@@ -102,7 +102,7 @@ export const COMPRESSION_SCREEN_GUIDES: Record<CompressionScreenId, ScreenGuide>
     tryThis: [
       'Set SOURCE to SINE 440 Hz, tap ▶ and put THRESH at −30 dB: GR holds at about 7 dB. Drag THRESH up to −20 dB: GR falls to 0.0, because the tone no longer crosses the threshold.',
       'Back at −30 dB, drag RATIO: 2:1 about 4 dB, 4:1 about 6, 8:1 about 7, 20:1 about 8 — never past the 10 dB the tone peaks over the threshold.',
-      'On SOUND EVENT 1 kHz at THRESH −40 dB, step ATTACK from 0.5 ms FAST to 25 ms PUNCH: the loud start comes out about 11 dB louder and GR PEAK falls from 15.0 to 10.2 dB. The held part stays turned down.',
+      'On SOUND EVENT 1 kHz at THRESH −40 dB, step ATTACK from 0.5 ms FAST to 50 ms PUNCH: the loud start comes out about 13 dB louder and GR PEAK falls from 15.0 to 9.0 dB. The held part stays turned down.',
     ],
   },
 
@@ -133,7 +133,7 @@ export const COMPRESSION_SCREEN_GUIDES: Record<CompressionScreenId, ScreenGuide>
     ],
     tryThis: [
       'Work the formula: 12 dB over at 4:1 → 12 × (1 − 1/4) = 9 dB of gain reduction, so the output sits 3 dB over the threshold. CHECK asks the same kind of sum.',
-      'Open COMMON MISTAKES and read the line on attack, then on EXPLORE play SOUND EVENT 1 kHz at THRESH −40 dB: ATTACK 0.5 ms FAST turns the whole sound event down; 25 ms PUNCH lets its start through.',
+      'Open COMMON MISTAKES and read the line on attack, then on EXPLORE play SOUND EVENT 1 kHz at THRESH −40 dB: ATTACK 0.5 ms FAST turns the whole sound event down; 50 ms PUNCH lets its start through.',
     ],
   },
 

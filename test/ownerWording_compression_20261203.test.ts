@@ -64,8 +64,8 @@ const OWNER_CARDS: Record<string, { line: string; owner: string }> = {
     owner: '"at 20:1 setting, the waveform up top should not be going past the threshold level" · read and passed 2026-12-03',
   },
   env: {
-    line: 'Tap SPEED. Two rows of settings open. Pick ATTACK 0.5 ms FAST, 5 ms, 25 ms PUNCH or 100 ms (milliseconds). Pick RELEASE 30, 120 or 500 ms. They set how fast the volume drops and returns (GR graph).',
-    owner: 'unchanged since his 2026-12-03 review',
+    line: 'Tap SPEED. Two rows of settings open. Pick ATTACK 0.5 ms FAST, 5 ms, 50 ms PUNCH or 100 ms (milliseconds). Pick RELEASE 30, 120 or 500 ms. They set how fast the volume drops and returns (GR graph).',
+    owner: 'unchanged since his 2026-12-03 review, except 25 ms PUNCH became 50 ms PUNCH on his word (owner 2026-12-05: "25ms is not letting tranisetn pass", picked "PUNCH = 50 ms")',
   },
   makeup: {
     line: 'MAKEUP turns the sound up after the compressor. At 0 dB (decibels) it adds nothing. Drag the MAKEUP slider to +12 dB. The sound event comes out louder, shown bigger, but the GR graph stays the same.',
@@ -110,7 +110,8 @@ const OWNER_STEPS: Record<number, { do: string; notice: string; why: string }> =
 const OWNER_DO = {
   // Changed on his word 2026-12-05 ("fix the Compression step 1 too"). Was: 'Tap SOURCE and pick SOUND EVENT 1 kHz from its row of settings. Then tap the play button at the top to play it.'
   1: 'Tap the play button at the top to play the sound event.',
-  2: 'Tap SPEED and, under ATTACK, pick 25 ms PUNCH, then 0.5 ms FAST.',
+  // 2026-12-05 on his word (owner 2026-12-05: "25ms is not letting tranisetn pass", picked "PUNCH = 50 ms"). Was: '... pick 25 ms PUNCH, then 0.5 ms FAST.'
+  2: 'Tap SPEED and, under ATTACK, pick 50 ms PUNCH, then 0.5 ms FAST.',
 };
 /** The RELEASE step: every line of it is NEW (the owner asked for the step; he has not read its words). */
 const NEW_RELEASE_STEP = {
@@ -124,8 +125,8 @@ const NEW_STEPS: Record<number, { notice: string; why: string }> = {
     why: 'At RATIO 4:1, every 4 dB over THRESH comes out as 1 dB over. The loud start is 20 dB over and is turned down 15 dB. The held part is 12 dB over and is turned down 9 dB. Loud and quiet parts come out closer together.',
   },
   2: {
-    notice: 'At 25 ms PUNCH, the first moments of the loud start get through: on OUT they come out louder than at FAST, shown taller. Then the held part is turned down. At 0.5 ms FAST, they are turned down too.',
-    why: 'The ATTACK time begins when the sound goes over THRESH. It sets how fast the compressor turns the sound down. At 25 ms, the first moments of the loud start get through before being turned down. On a drum, that strong start is called punch.',
+    notice: 'At 50 ms PUNCH, the first moments of the loud start get through: on OUT they come out louder than at FAST, shown taller. Then the held part is turned down. At 0.5 ms FAST, they are turned down too.',
+    why: 'The ATTACK time begins when the sound goes over THRESH. It sets how fast the compressor turns the sound down. At 50 ms, the first moments of the loud start get through before being turned down. On a drum, that strong start is called punch.',
   },
 };
 
