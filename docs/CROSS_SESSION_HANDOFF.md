@@ -733,11 +733,6 @@ changed: Compression guide: the owner's locked RATIO card and step 4/5 NOTICE no
 affects other side: nothing (learner text only; not published)
 needs: owner review on the phone [MD:D91]
 
-### 2026-12-06 10:27 · ccode · b47bd8e4
-changed: Compression guide: owner's RATIO card and steps 4-5 NOTICE say what is heard (owner 2026-12-06: "Yes, apply them", rule 74) [MD:D91]
-affects other side: <FILL — what A (backend) must re-read or adjust, or "nothing">
-needs: <FILL — what you need from A, or "nothing">
-
 
 ### 2026-12-06 10:25 · ccode · 9da60e81
 changed: Guides: ‹ BACK on step cards, listen cards and the end card (all labs, shared engine); Compression step 1-3 NOTICE + ORIGINAL PEAK card say what is HEARD, not only what is shown; rulebook rule 74 [MD:D91]
