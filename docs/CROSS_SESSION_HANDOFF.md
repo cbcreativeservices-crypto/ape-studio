@@ -728,6 +728,12 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-12-05 17:17 · ccode · 3d34fda7
+changed: Compression EXPLORE: "GR holds at about 7 dB" -> "GR stays at about 7 dB" (rule 72, a compressor has no hold) [MD:D91]
+affects other side: nothing (one learner line)
+needs: nothing
+
+
 ### 2026-12-05 17:02 · ccode · 22afd153
 changed: Compression: no vibration tick on guide steps, MAKEUP held at 0 on the dry note, PUNCH 50 ms, rule 72 no compressor hold [MD:D91]
 affects other side: nothing (JS and learner text only; the guide-step vibration tick is gone in every lab's guide)
