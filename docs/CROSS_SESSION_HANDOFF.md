@@ -728,6 +728,11 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-12-06 09:40 · ccode · e766512e
+changed: Compression guide steps 2-3 NOTICE/WHY name every setting in full, no unclear it/they (owner 2026-12-06: "than at FAST" hard to follow); rulebook rule 73 no shorthand references [MD:D91]
+affects other side: nothing (learner text only; not published; phone shows it after a reload)
+needs: owner review on the phone; HOLD: sweep the other labs' guides for the same shorthand
+
 ### 2026-12-06 09:02 · ccode · 2a30ee11
 changed: docs: next store build gains a 'phone volume at 0' warning (owner 2026-12-06); must-do E5 [MD:E5]
 affects other side: nothing (docs only; a native item queued for the next store build)
