@@ -441,6 +441,9 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
   /** The NOTICE on the card is replaced by its restore line (requires.ts). */
   const noticeHeldRef = useRef(false);
   const [doneFlash, setDoneFlash] = useState(0);
+  /** ▶ ALREADY ON (flow.ts doneOnArrival): bumped when a DO reached forward is already done with the sound
+   *  playing, so the effect below judges it at once (with the beat), as if the student had just tapped ▶. */
+  const [arrival, setArrival] = useState(0);
   /** Inside the beat: the readouts that get the green ✓ (bezel anchors). */
   const [beat, setBeat] = useState<readonly string[] | null>(null);
   const beatTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -505,7 +508,7 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
     if (held || noticeHeldRef.current) flipAtRef.current = Date.now();
     noticeHeldRef.current = held;
     // `dragging`: the finger lifting is a change to judge.
-  }, [state, dragging, poke, bump, lightTouch, noteUsed, walk, endBeat]);
+  }, [state, dragging, arrival, poke, bump, lightTouch, noteUsed, walk, endBeat]);
 
   // H9: idle on a DO step → "Skip this step ›" (+ "Show me").
   useEffect(() => {
@@ -517,6 +520,9 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
     setIdle(false);
     lastActRef.current = Date.now();
     setUsed(new Set());
+    // ▶ ALREADY ON (owner 2026-12-06): the step asks for ▶ and the sound is already playing: it counts now,
+    // instead of the student's tap stopping the sound and a second tap starting it again.
+    if (runnerRef.current?.doneOnArrival()) setArrival((n) => n + 1);
   }, [at, view?.kind]);
   // ── THE SEGUE (segue.ts) ──
   // DONE: a brief green border flash (motion on) or a steady green border

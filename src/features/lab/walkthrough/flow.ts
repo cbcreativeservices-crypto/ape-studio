@@ -14,7 +14,7 @@
  * Pure, no React: the host drives it and the Delay pilot test runs it with
  * scripted values.
  */
-import { createDoneCheck, type DoneCheck } from './evaluate';
+import { createDoneCheck, leafHolds, type DoneCheck } from './evaluate';
 import type { DoneRule, TourCard, Walk, WalkState, WalkStep } from './types';
 
 export type WalkItem =
@@ -73,7 +73,33 @@ export type WalkRunner = {
   /** The student has moved on to the next DO: the step just done's NOTICE
    *  folds away, so the card is the DO alone. True when one was showing. */
   dropNotice: () => boolean;
+  /** ▶ ALREADY ON (owner 2026-12-06: "tapping the play button (asked) when already playing makes user hit play
+   *  button 2 more times to make work again.... this is awkward"). True on a DO reached FORWARD (a step done,
+   *  or NEXT) whose rule asks for ▶ and already holds, the sound playing: the play the step asks for is
+   *  already done, so the host counts it at once (with the beat) instead of making the student stop the
+   *  sound and start it again. Never after ‹ BACK, a jump or a resume: those take the student to a step on
+   *  purpose, to do it. */
+  doneOnArrival: () => boolean;
 };
+
+/** Does the rule ask for ▶ (a `playing` leaf that must be true), with no `seq` in it? */
+function asksForPlay(rule: DoneRule): boolean {
+  let play = false;
+  const scan = (r: DoneRule): boolean => {
+    if ('all' in r) return r.all.every(scan);
+    if ('seq' in r) return false;
+    if ('state' in r && r.state === 'playing' && (r.eq === undefined || r.eq === true)) play = true;
+    return true;
+  };
+  return scan(rule) && play;
+}
+
+/** Does a rule with no `seq` hold right now? */
+function holdsNow(rule: DoneRule, s: WalkState): boolean {
+  if ('all' in rule) return rule.all.every((r) => holdsNow(r, s));
+  if ('seq' in rule) return false;
+  return leafHolds(rule, s);
+}
 
 /**
  * A step counts as done only when its DO is met AND what its NOTICE needs is
@@ -96,6 +122,8 @@ export function createWalkRunner(walk: Walk, initial: WalkState, startAt = 0, op
   let noticeDone = true;
   let check: DoneCheck | null = null;
   let pending = false;
+  /** The DO showing was reached forward (a step done, NEXT): see doneOnArrival. */
+  let forward = false;
 
   const arm = () => {
     const it = items[at];
@@ -103,6 +131,7 @@ export function createWalkRunner(walk: Walk, initial: WalkState, startAt = 0, op
     check = rule ? createDoneCheck(rule) : null;
     check?.prime(state);
     pending = false;
+    forward = false;
   };
   arm();
 
@@ -125,6 +154,7 @@ export function createWalkRunner(walk: Walk, initial: WalkState, startAt = 0, op
     listening = false;
     at = Math.min(items.length - 1, at + 1);
     arm();
+    forward = true;
   };
 
   const view = (): WalkView => {
@@ -166,6 +196,7 @@ export function createWalkRunner(walk: Walk, initial: WalkState, startAt = 0, op
           noticeOf = null;
           at = Math.min(items.length - 1, at + 1);
           arm();
+          forward = true;
         } else {
           done(false);
         }
@@ -175,6 +206,7 @@ export function createWalkRunner(walk: Walk, initial: WalkState, startAt = 0, op
       noticeOf = null;
       at = Math.min(items.length - 1, at + 1);
       arm();
+      forward = true;
     },
     back: () => {
       const it = items[at];
@@ -210,6 +242,12 @@ export function createWalkRunner(walk: Walk, initial: WalkState, startAt = 0, op
       if (noticeOf == null || listening || items[at].kind !== 'step') return false;
       noticeOf = null;
       return true;
+    },
+    doneOnArrival: () => {
+      const it = items[at];
+      if (!forward || listening || pending || !check || it.kind !== 'step') return false;
+      const rule = stepRule(it.step);
+      return !!rule && state.playing === true && asksForPlay(rule) && holdsNow(rule, state);
     },
   };
 }

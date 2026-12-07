@@ -1423,7 +1423,7 @@ describe('21. the change in view, then the next task (owner 2026-11-29: "when I 
     const host = code('src/features/lab/walkthrough/WalkthroughHost.tsx');
     assert.equal((host.match(/createWalkRunner\([^)]*\{ deferDone: true \}\)/g) ?? []).length, 2, 'both runners defer');
     assert.match(host, /const res = g\.change\(state, draggingRef\.current, Date\.now\(\)\);/);
-    assert.match(host, /\}, \[state, dragging, poke, bump, lightTouch, noteUsed, walk, endBeat\]\);/, 'the lift is a change to judge');
+    assert.match(host, /\}, \[state, dragging, arrival, poke, bump, lightTouch, noteUsed, walk, endBeat\]\);/, 'the lift is a change to judge (and a ▶-already-on arrival, walkPlayAlreadyOn_20261206)');
     assert.match(host, /beatTimer\.current = setTimeout\(endBeat, Math\.max\(0, \(g\.due\(\) \?\? Date\.now\(\)\) - Date\.now\(\)\)\);/);
     assert.match(host, /if \(gateRef\.current\?\.tick\(Date\.now\(\)\)\) \{\s*flipAtRef\.current = Date\.now\(\);\s*setDoneFlash/);
     assert.match(host, /lightTouch\(names\);\s*setBeat\(names\.map\(\(n\) => `bezel:\$\{n\}`\)\);/, 'the readout and display part stay lit');
