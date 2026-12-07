@@ -933,7 +933,9 @@ function compSweepHalf(
   const cw = (x1 - x0) / cols;
   const fNow = compSweepFrac(now, winMs);
   const start = now - fNow * winMs; // when this sweep began
-  const gap = Math.max(2, Math.round(cols * 0.03));
+  // NO GAP ON A SINE (owner 2026-12-06, "fix the sine gap"): a sine is one steady tone, so a blank strip ahead
+  // of the NOW bar read as a break in the sound. The CLICK and NOISE keep the scope's short gap.
+  const gap = kind === 1 ? 0 : Math.max(2, Math.round(cols * 0.03));
   const msPerCol = winMs / cols;
   for (let c = 0; c < cols; c++) {
     const fc = (c + 0.5) / cols;
@@ -4497,7 +4499,8 @@ function CompFlow({
     // depth[i] is the GR i columns after tOld (the newest is depth[cols - 1]).
     const fNow = compSweepFrac(now, grWinMs);
     const cNow = fNow * cols;
-    const gap = Math.max(2, Math.round(cols * 0.03));
+    // No gap on a SINE (owner 2026-12-06, "fix the sine gap"): its GR is one steady depth, unbroken.
+    const gap = sigKind === 1 ? 0 : Math.max(2, Math.round(cols * 0.03));
     let open = false;
     let lastX = gx0;
     for (let c = 0; c < cols; c++) {
