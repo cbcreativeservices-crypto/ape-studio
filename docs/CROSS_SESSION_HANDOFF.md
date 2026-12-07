@@ -728,6 +728,12 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-12-06 17:56 · ccode · eee66691
+changed: Lab guides: a step that asks for play counts at once when the sound is already playing (owner 2026-12-06: "tapping the play button (asked) when already playing makes user hit play button 2 more times") [MD:D91]
+affects other side: nothing (guide engine on the phone only; not published)
+needs: nothing from A; the owner checks it on the Pixel with sound on [MD:D91]
+
+
 ### 2026-12-06 15:20 · ccode · eece06d4
 changed: Lab guides sweep, rules 73 + 74: 158 lines in 11 guides name the full setting and say what is heard (owner 2026-12-06: "Sweep other labs") [MD:D91]
 affects other side: nothing (learner text only; not published)
