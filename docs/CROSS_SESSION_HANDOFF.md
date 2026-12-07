@@ -728,6 +728,12 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-12-06 21:33 · ccode · d5d3bf00
+changed: Compression display: no blank strip ahead of the NOW bar on SINE (owner 2026-12-06, "fix the sine gap") [MD:D91]
+affects other side: nothing (lab drawing on the phone only; not published)
+needs: nothing from A; checked on the Pixel on SINE 440 Hz [MD:D91]
+
+
 ### 2026-12-06 17:56 · ccode · eee66691
 changed: Lab guides: a step that asks for play counts at once when the sound is already playing (owner 2026-12-06: "tapping the play button (asked) when already playing makes user hit play button 2 more times") [MD:D91]
 affects other side: nothing (guide engine on the phone only; not published)
