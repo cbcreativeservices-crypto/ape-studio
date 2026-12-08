@@ -62,7 +62,7 @@ import { ATTENTION_PULSE_MS, usePulseStyle } from '../attentionPulse';
 import { createWalkRunner, walkItems, type WalkRunner, type WalkView } from './flow';
 import { CARD_GAP, CARD_MIN_H, cardKeepOut, clipRect, compactHeight, dimPanes, firstSentence, glassRect, overlaps, padRect, placeCard, settleHeight, TAP_PAD, type CardSlot, type Rect } from './layout';
 import { GuideMeMenu } from './GuideMeKey';
-import { onWalkStartRequest, onWalkUse, setWalkFocus, setWalkHandoff, setWalkUp, takeWalkHandoff, useLockedTaps, useRackDrag, useRackFull, useRackLane, useRackTray } from './walkFocus';
+import { onWalkStartRequest, onWalkUse, requestRackTrayClose, setWalkFocus, setWalkHandoff, setWalkUp, takeWalkHandoff, useLockedTaps, useRackDrag, useRackFull, useRackLane, useRackTray } from './walkFocus';
 import { autoStartFrom, markWalkAt, markWalkEnded, useWalkEntry } from './walkthroughStore';
 import { WALK_IDLE_MS, type AnchorId, type DoneRule, type WalkBinding, type WalkStep } from './types';
 import { laneOf, requestLane } from './laneRequest';
@@ -665,6 +665,19 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
   /** …and the same on the end card: nothing in a tray is needed once the guide is over. */
   const trayGivesWay = noticeUp || view?.kind === 'free';
   const trayOwn = view && !trayGivesWay ? ownTray(walk, view, trayOpen, [...tapList, ...keepNames.map((n) => `key:${n}` as AnchorId)], state) : false;
+  // A STEP SHOWS ONLY WHAT IT USES (owner 2026-12-08, Compression step 6): a row of settings left open that the
+  // new step never names (its anchor, taps or keeps; a keep counts even when it already holds) is closed once,
+  // as the step starts. The student may open it again.
+  const trayCheckedFor = useRef('');
+  useEffect(() => {
+    if (!shown || !view || (view.kind !== 'do' && view.kind !== 'listen')) return;
+    const key = `${view.kind}:${view.at}`;
+    if (trayCheckedFor.current === key) return;
+    trayCheckedFor.current = key;
+    if (trayOpen && !ownTray(walk, view, trayOpen, [...tapList, ...keepNames.map((n) => `key:${n}` as AnchorId)])) requestRackTrayClose(trayOpen);
+    // Only at the step's start: a tray opened later by the student stays open.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [shown, view?.kind, view?.at]);
   const resolved = useMemo(() => {
     const keep = keepKey ? keepKey.split('|').flatMap((n) => touchSpots(walk, n)) : [];
     const own = [...new Set([...anchors, ...keep])];
@@ -717,6 +730,7 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
   // TourCard.hide (owner 2026-12-01): parts covered completely while this card is up.
   const hideKey = view?.kind === 'tour' ? (view.card.hide ?? []).join('|') : '';
   const hideList = useMemo(() => (hideKey ? (hideKey.split('|') as AnchorId[]) : []), [hideKey]);
+  const lowLight = useLowLight();
   // The dock keys this card explains keep their normal look.
   useEffect(() => {
     if (!shown || !view) {
@@ -727,8 +741,11 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
       setWalkFocus(false);
       return;
     }
-    setWalkFocus(true, focusKeys(resolved, [...anchors, ...tapList]));
-  }, [shown, view, anchors, resolved, tapList]);
+    // VEILED (owner 2026-12-08, Compression step 4: MAKEUP "nearly black"): the guide's grey layer already dims
+    // every key it does not light, so the dock adds no fade of its own on top (dimmed ONCE). Low-Light draws no
+    // grey layer, so there the dock's own fade is the only one.
+    setWalkFocus(true, focusKeys(resolved, [...anchors, ...tapList]), !lowLight);
+  }, [shown, view, anchors, resolved, tapList, lowLight]);
   useEffect(() => () => setWalkFocus(false), []);
 
   const rootRef = useRef<View>(null);
@@ -894,7 +911,6 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
     return () => clearTimeout(t);
   }, [shown, at, view?.kind]);
 
-  const lowLight = useLowLight();
   const insets = useSafeAreaInsets();
   const [cardH, setCardH] = useState(0);
   /** The card's part that never scrolls (the instruction, the NOTICE): placement gives it at least this. */

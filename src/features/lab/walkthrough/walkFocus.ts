@@ -36,20 +36,20 @@ function signal<T>(initial: T) {
 }
 
 // ── FOCUS ────────────────────────────────────────────────────────────────────
-export type WalkFocus = { active: boolean; keys: ReadonlySet<string> };
+export type WalkFocus = { active: boolean; keys: ReadonlySet<string>; veiled?: boolean };
 const NO_FOCUS: WalkFocus = { active: false, keys: new Set() };
 const focus = signal<WalkFocus>(NO_FOCUS);
 
 /** The walk card now on screen lights these dock keys (by anchor name);
  *  `active` false = no walk, every key as normal. */
-export function setWalkFocus(active: boolean, keys: readonly string[] = []): void {
+export function setWalkFocus(active: boolean, keys: readonly string[] = [], veiled = false): void {
   const cur = focus.get();
   if (!active) {
     if (cur.active) focus.set(NO_FOCUS);
     return;
   }
-  if (cur.active && cur.keys.size === keys.length && keys.every((k) => cur.keys.has(k))) return;
-  focus.set({ active: true, keys: new Set(keys) });
+  if (cur.active && cur.veiled === veiled && cur.keys.size === keys.length && keys.every((k) => cur.keys.has(k))) return;
+  focus.set({ active: true, keys: new Set(keys), veiled });
 }
 export function getWalkFocus(): WalkFocus {
   return focus.get();
@@ -57,9 +57,10 @@ export function getWalkFocus(): WalkFocus {
 export function useWalkFocus(): WalkFocus {
   return useSyncExternalStore(focus.subscribe, focus.get, focus.get);
 }
-/** The `walkDim` rule for one key: a walk is up and this key is not lit. */
+/** The `walkDim` rule for one key: a walk is up, this key is not lit, and the guide draws no grey layer over
+ *  the dock itself (`veiled`, owner 2026-12-08: an unused key is dimmed ONCE, never twice to near black). */
 export function walkDims(f: WalkFocus, name: string): boolean {
-  return f.active && !f.keys.has(name);
+  return f.active && !f.veiled && !f.keys.has(name);
 }
 
 // ── RACK ─────────────────────────────────────────────────────────────────────
@@ -145,6 +146,24 @@ export function setWalkUp(on: boolean): void {
 }
 export function useWalkUp(): boolean {
   return useSyncExternalStore(up.subscribe, up.get, up.get);
+}
+
+// ── CLOSE TRAY (walk → dock) ────────────────────────────────────────────────
+// A STEP SHOWS ONLY WHAT IT USES (owner 2026-12-08, Compression step 6: the SOURCE row left open from step 4
+// stood empty over the step, its choices under the guide card): when a step starts with a row of settings open
+// that the step never names, the walk asks the rack to close it. Once, at the step's start; the student may
+// open any row again.
+type TrayCloseListener = (name: string) => void;
+const trayCloses = new Set<TrayCloseListener>();
+/** Close the open tray of this key (by anchor name), if it is still the open one. */
+export function requestRackTrayClose(name: string): void {
+  for (const l of Array.from(trayCloses)) l(name);
+}
+export function onRackTrayCloseRequest(l: TrayCloseListener): () => void {
+  trayCloses.add(l);
+  return () => {
+    trayCloses.delete(l);
+  };
 }
 
 // ── START ────────────────────────────────────────────────────────────────────

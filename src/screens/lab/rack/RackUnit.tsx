@@ -49,7 +49,7 @@ import { useGuideRegion } from '../../../features/lab/screenGuide/guideRegions';
 // key register as named spots; the rack tells the walk which key the lane is
 // bound to and whether FULL SCREEN is open; a walk card dims the keys it is
 // not explaining (a look only, never `locked`). Leaf module, React only.
-import { noteWalkUse, reportRackDrag, reportRackFull, reportRackLane, reportRackTray, useWalkFocus, useWalkUp, walkDims } from '../../../features/lab/walkthrough/walkFocus';
+import { noteWalkUse, onRackTrayCloseRequest, reportRackDrag, reportRackFull, reportRackLane, reportRackTray, useWalkFocus, useWalkUp, walkDims } from '../../../features/lab/walkthrough/walkFocus';
 // …and the first-visit intro card never rises over a tray or a drag already
 // under way (held frame item 2, 2026-11-13): leaf context, nothing else.
 import { useScreenGuideWork } from '../../../features/lab/screenGuide/introHold';
@@ -330,6 +330,16 @@ export function RackUnit({
     reportRackTray(openAnchor);
     return () => reportRackTray(null);
   }, [active, openAnchor]);
+  // The walk closes a row of settings its new step never names (walkFocus requestRackTrayClose).
+  const openAnchorRef = useRef(openAnchor);
+  openAnchorRef.current = openAnchor;
+  const trayCloser = useRef<() => void>(() => {});
+  useEffect(() => {
+    if (!active) return undefined;
+    return onRackTrayCloseRequest((name) => {
+      if (name === openAnchorRef.current) trayCloser.current();
+    });
+  }, [active]);
 
   // A fader with a `chooser` presents as an options tray. Choosing closes it
   // and BINDS the lane, so one key does chooser-then-slider (owner 2026-08-30).
@@ -855,6 +865,7 @@ export function RackUnit({
     if (chooserTray) setBoundId(chooserTray.id);
     setOpenTrayId(null);
   };
+  trayCloser.current = closeTray;
   // The inline tray layer already stops at the dock's top edge, so the card
   // needs no safe-area inset of its own.
   // …and the card may use ALL of that room (6 dp margins): on a 667 pt phone

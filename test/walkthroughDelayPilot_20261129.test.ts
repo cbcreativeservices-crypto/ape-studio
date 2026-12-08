@@ -954,7 +954,7 @@ describe('14. the card never covers what it points at (owner 2026-11-29: "time b
     }
     const host = code('src/features/lab/walkthrough/WalkthroughHost.tsx');
     assert.match(host, /tap: \{ position: 'absolute', borderWidth: 3, borderColor: colors\.amber, borderRadius: 12 \},/, 'the pulse ring is an outline: nothing drawn over the control');
-    assert.match(host, /setWalkFocus\(true, focusKeys\(resolved, \[\.\.\.anchors, \.\.\.tapList\]\)\);/);
+    assert.match(host, /setWalkFocus\(true, focusKeys\(resolved, \[\.\.\.anchors, \.\.\.tapList\]\), !lowLight\);/);
     assert.doesNotMatch(code('src/screens/lab/rack/RackUnit.tsx'), /laneRow[^\n]*opacity/, 'the lane itself is never faded');
   });
   it('the keep-out tiers: controls, tap targets, the dock and the lane are HARD; a display part is SOFT; the reading area is given up first', () => {
