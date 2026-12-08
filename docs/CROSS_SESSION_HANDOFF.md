@@ -728,6 +728,12 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-12-08 10:34 · ccode · 18700b16
+changed: Compression: the tone's PEAKS go 10 dB over; GR stops near 8 dB at ATTACK 5 ms (owner 2026-12-08, "Yes, fix both") [MD:D91]
+affects other side: nothing (lab wording on the phone only; not published)
+needs: nothing from A
+
+
 ### 2026-12-08 09:11 · ccode · d9dcda2e
 changed: Sound is always reachable: ▶ offers sound again after KEEP SOUND OFF (owner 2026-12-08) [MD:D91]
 affects other side: nothing (app sound gate on the phone only; not published)
