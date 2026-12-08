@@ -530,7 +530,7 @@ describe('5. the text is always true for what is on screen', () => {
   it('the Tour: the display, GR graph, THRESH, RATIO and SPEED cards describe the BURST (SINE draws one steady GR, PINK NOISE a wandering one)', () => {
     for (const id of ['display', 'gr', 'thresh', 'ratio', 'env']) {
       const c = tour(id);
-      assert.deepEqual((c.requires ?? []).map((r) => r.rule), [{ state: 'source', eq: 'burst' }], id);
+      assert.deepEqual((c.requires ?? []).map((r) => r.rule).filter((r) => !('param' in r && r.param === 'makeup')), [{ state: 'source', eq: 'burst' }], id); // + MAKEUP 0 on display/ratio (2026-12-08, test/compressionHintsMakeup_20261208)
       const r = RQ.viewRestore({ kind: 'tour', at: 1, card: c, first: false }, { ...START, source: 'sine' });
       assert.deepEqual(r?.lines, ['These words are about the SOUND EVENT. Tap SOURCE and pick SOUND EVENT 1 kHz (kilohertz) to see each sound event turned down.']);
       assert.equal(RQ.viewRestore({ kind: 'tour', at: 1, card: c, first: false }, START), null);

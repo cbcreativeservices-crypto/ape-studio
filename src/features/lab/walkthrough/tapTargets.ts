@@ -122,13 +122,20 @@ export function laneHintFor(walk: Walk, v: WalkView, lane: string | null, state:
   if (v.kind !== 'do' && v.kind !== 'tour') return null;
   const anchors = v.kind === 'do' ? v.step.anchor : v.card.anchor;
   const named = [...(anchors == null ? [] : Array.isArray(anchors) ? anchors : [anchors]), ...viewTapTargets(walk, v)];
+  if (v.kind === 'do') {
+    // IN THE ORDER THE CARD ASKS (owner 2026-12-08, Compression steps 1 and 5: "Drag THRESH back down…"
+    // with "Tap RATIO to put it on the slider" under it): a restore line first, then a "First, …" line,
+    // then the step's own controls. The hint names the FIRST slider still needed; when the slider already
+    // holds it, no hint (the next one is asked for once the first is done).
+    const { restore, doNow } = cardAsks(v, state);
+    const asked = [...(restore?.tap ?? []), ...(doNow?.tap ?? [])].filter((a) => a.startsWith('lane:')).map((a) => a.slice(5));
+    const own = [...viewTapTargets(walk, v), ...named].filter((a) => a.startsWith('lane:')).map((a) => a.slice(5)).filter((n) => !tapTargetDone(`lane:${n}`, { walk, rule: v.step.done, keep: (v.step.keep ?? []).map((k) => k.rule), state, used: new Set(), tray: null }));
+    const first = [...asked, ...own][0];
+    return first == null || first === lane ? null : first;
+  }
   const lanes = [...new Set(named.filter((a) => a.startsWith('lane:')).map((a) => a.slice(5)))];
   for (const n of lanes) {
     if (n === lane) continue;
-    if (v.kind === 'do') {
-      const set = tapTargetDone(`lane:${n}`, { walk, rule: v.step.done, keep: (v.step.keep ?? []).map((k) => k.rule), state, used: new Set(), tray: null });
-      if (set) continue;
-    }
     return n;
   }
   return null;

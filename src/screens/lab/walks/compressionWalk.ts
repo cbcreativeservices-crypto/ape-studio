@@ -191,6 +191,16 @@ const BURST_ON_GLASS: Requirement = {
   tap: ['key:src', 'chip:src'],
 };
 
+/** The Tour cards that say how OUT is drawn ("lower in volume, shown smaller on OUT"; "at 20:1 the loud
+ *  parts … shown near its line") hold at MAKEUP 0 dB only: +6 dB left from an earlier run draws the loud
+ *  start on OUT at its ORIGINAL PEAK (owner 2026-12-08, finding 5). The tour had put THRESH and RATIO back,
+ *  never MAKEUP. A restore line under the card, never a change to the owner's locked words. */
+const MAKEUP_AT_0: Requirement = {
+  rule: { param: 'makeup', near: 0, tol: 0.25 },
+  restore: 'These words are about MAKEUP at 0 dB (decibels), adding nothing. Tap MAKEUP and drag its slider back to 0 dB.',
+  tap: ['key:makeup', 'lane:makeup'],
+};
+
 export const COMPRESSION_WALK: Walk | undefined = {
   id: 'compression.explore',
   version: 1,
@@ -222,7 +232,7 @@ export const COMPRESSION_WALK: Walk | undefined = {
         // read correct"). Do not reword it. A new fact goes on another card, or is put to the owner first.
         line: 'On the display, each sound event goes IN, through COMP, and OUT. Over the dashed THRESH (THRESHOLD) line it is turned down: lower in volume, shown smaller on OUT.',
         introduces: ['display'],
-        requires: [BURST_ON_GLASS],
+        requires: [BURST_ON_GLASS, MAKEUP_AT_0],
       },
     })
       .slice(0, 1)
@@ -251,7 +261,7 @@ export const COMPRESSION_WALK: Walk | undefined = {
       hide: ['comp.gr'],
       title: 'ORIGINAL PEAK',
       line: 'The dotted ORIGINAL PEAK line shows how high the loud start reached on IN. On OUT the loud start is lower in volume, shown smaller. The gap between the two is how much quieter the loud start is heard.',
-      requires: [BURST_ON_GLASS],
+      requires: [BURST_ON_GLASS, MAKEUP_AT_0],
     },
     {
       id: 'gr',
@@ -299,7 +309,7 @@ export const COMPRESSION_WALK: Walk | undefined = {
       line: 'RATIO sets how hard the compressor turns down what goes over THRESH. 1:1 turns nothing down. Drag the RATIO slider from 1:1 to 20:1. At 20:1 the loud parts sound just over THRESH, shown near its line.',
       introduces: ['lane:ratio', 'key:ratio'],
       tapTargets: ['lane:ratio'],
-      requires: [BURST_ON_GLASS],
+      requires: [BURST_ON_GLASS, MAKEUP_AT_0],
       // Rule 57: at 1:1 nothing is turned down, so SPEED would show nothing.
       nextRequires: [{ rule: { param: 'ratio', min: 4 }, restore: 'Before NEXT, drag RATIO back up to 4:1 or higher, so the sound is turned down and the SPEED settings can be seen on the GR graph.', tap: ['lane:ratio'] }],
     },
