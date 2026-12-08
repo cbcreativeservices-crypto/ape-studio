@@ -566,13 +566,21 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
   if (view?.kind === 'listen') listenDoneRef.current = view.done;
   else if (view && view.kind !== 'free') listenDoneRef.current = false;
   const isDo = view?.kind === 'do';
+  // NO "Show me" UNDER NEXT TASK › (owner 2026-12-08, "Yes, fix it"): while a DONE card's NOTICE is up, the
+  // student is reading, not stuck. The idle row ("Skip this step ›" + "Show me") waited only for the clock, so it
+  // came up on the DONE card, pushed NEXT TASK › up and put "Show me" where NEXT TASK › had been: one tap did
+  // the next step for the student. The idle clock now starts when the NOTICE folds away.
+  const noticeUp = view?.kind === 'do' && view.notice != null;
   useEffect(() => {
-    if (!isDo || idle) return undefined;
+    if (!noticeUp) lastActRef.current = Date.now();
+  }, [noticeUp]);
+  useEffect(() => {
+    if (!isDo || idle || noticeUp) return undefined;
     const t = setInterval(() => {
       if (Date.now() - lastActRef.current >= WALK_IDLE_MS) setIdle(true);
     }, 1000);
     return () => clearInterval(t);
-  }, [isDo, idle, at]);
+  }, [isDo, idle, at, noticeUp]);
 
   // Screen reader on: every DO also shows NEXT (plan 4.8). The web answers
   // "on" always, so it is not asked there.
@@ -653,8 +661,7 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
   // next task's own tray, never covered), and its NOTICE was cut. The NOTICE is what is read now and the
   // display is what it points at; the tray is not needed until the next task is started. So while the NOTICE
   // is on the card the tray is not the card's own (the give-up-first tier) and the card has room for the
-  // whole NOTICE. NEXT TASK › folds the NOTICE away and the tray is clear again.
-  const noticeUp = view?.kind === 'do' && view.notice != null;
+  // whole NOTICE. NEXT TASK › folds the NOTICE away and the tray is clear again. (`noticeUp` is set above.)
   /** …and the same on the end card: nothing in a tray is needed once the guide is over. */
   const trayGivesWay = noticeUp || view?.kind === 'free';
   const trayOwn = view && !trayGivesWay ? ownTray(walk, view, trayOpen, [...tapList, ...keepNames.map((n) => `key:${n}` as AnchorId)], state) : false;
@@ -1120,7 +1127,7 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
       allDone={view.kind === 'free' && (view.notice ? view.notice.done : listenDoneRef.current)}
       showNext={showNext}
       compact={slot?.compact === true}
-      idle={idle && view.kind === 'do'}
+      idle={idle && view.kind === 'do' && view.notice == null}
       canShow={canShow}
       onShow={() => step && showMe(step)}
       onSkipStep={() => {
