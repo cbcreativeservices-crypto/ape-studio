@@ -111,8 +111,8 @@ export function AudioOutputRow() {
           // safety warning, and it is the only thing entitled to enable sound.
           // This 5-second hold is the DELIBERATE "turn sound on" act: it still
           // asks after a KEEP SOUND OFF earlier this session (owner 2026-11-14,
-          // "Once per session (Recommended)": every other request is answered
-          // "sound off" until the app is closed).
+          // "Once per session (Recommended)"; since 2026-12-08 a ▶ asks again too, and only
+          // a lab's arrival stays quiet: sound is always reachable).
           markSoundAsk('deliberate');
           void requestAudioOutput().then((ok) => {
             if (ok) noteAudioActivity();

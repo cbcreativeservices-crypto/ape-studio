@@ -83,7 +83,7 @@ export const SOUND_SAFETY_ACCEPT = 'I UNDERSTAND — ENABLE SOUND';
  * owner allowed: an acceptance is recorded once and never asked again.
  */
 export const SOUND_SAFETY_FOOTNOTE =
-  'This warning appears once each time you open the app, until you enable sound. The Pro Audio Safety topic covers hearing protection in full.';
+  'This warning appears each time you ask for sound, until you enable sound. The Pro Audio Safety topic covers hearing protection in full.';
 
 /**
  * The full warning as one string, for the acknowledgment record and for Help to

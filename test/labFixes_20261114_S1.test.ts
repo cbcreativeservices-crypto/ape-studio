@@ -74,23 +74,22 @@ const block = (s: string, start: string) => {
 // ───────────────────────────────────────────────────────── Sound Safety (row 2) ──
 
 describe('Sound Safety: once per session (owner 2026-11-14, "Once per session (Recommended)")', () => {
-  it('the switch holds the owner’s choice: after KEEP SOUND OFF only a deliberate "turn sound on" may ask', () => {
-    assert.deepEqual([...ack.SOUND_SAFETY_ASK_AFTER_DECLINE], ['deliberate']);
+  it('the switch holds the owner’s choice: after KEEP SOUND OFF a tap for sound always asks (owner 2026-12-08); an arrival does not', () => {
+    assert.deepEqual([...ack.SOUND_SAFETY_ASK_AFTER_DECLINE], ['play', 'deliberate']);
     // Before any decline: the first sound lab of a session asks, whatever the kind.
     for (const k of ['auto', 'play', 'deliberate'] as const) assert.equal(ack.soundSafetyMayAsk(k, false), true, k);
     // After a decline: honoured until the app is closed.
     assert.equal(ack.soundSafetyMayAsk('auto', true), false);
-    assert.equal(ack.soundSafetyMayAsk('play', true), false);
+    assert.equal(ack.soundSafetyMayAsk('play', true), true, 'SOUND IS ALWAYS REACHABLE: ▶ asks again');
     assert.equal(ack.soundSafetyMayAsk('deliberate', true), true);
-    // The other answer is one word in the list: ▶ re-asks.
-    assert.equal(ack.soundSafetyMayAsk('play', true, ['deliberate', 'play']), true);
   });
 
   it('decision: refused without a sheet after a decline; an arrival ask over work or a card is dropped, not refused', () => {
     const d = (o: Partial<Parameters<typeof ack.soundSafetyDecision>[0]>) =>
       ack.soundSafetyDecision({ kind: 'play', declined: false, workUnderway: false, cardOwed: false, ...o });
     assert.equal(d({}), 'show');
-    assert.equal(d({ declined: true }), 'refuse');
+    assert.equal(d({ declined: true }), 'show', 'a ▶ after KEEP SOUND OFF offers sound again');
+    assert.equal(d({ declined: true, kind: 'auto' }), 'refuse', 'an arrival ask stays quiet after a decline');
     assert.equal(d({ declined: true, kind: 'deliberate' }), 'show');
     assert.equal(d({ kind: 'auto', workUnderway: true }), 'drop', 'never over an open tray');
     assert.equal(d({ kind: 'auto', cardOwed: true }), 'drop', 'never over an intro card');
@@ -106,7 +105,10 @@ describe('Sound Safety: once per session (owner 2026-11-14, "Once per session (R
     assert.equal(ack.decideSoundSafetyOpen({ workUnderway: true, cardOwed: true }), 'show');
     ack.noteSoundSafetyDeclined();
     assert.equal(ack.isSoundSafetyDeclinedThisSession(), true);
-    assert.equal(ack.decideSoundSafetyOpen(env), 'refuse', 'the next lab does not ask again');
+    assert.equal(ack.decideSoundSafetyOpen(env), 'show', 'a ▶ after KEEP SOUND OFF asks again (owner 2026-12-08)');
+    ack.clearSoundAsk();
+    ack.markSoundAsk('auto');
+    assert.equal(ack.decideSoundSafetyOpen(env), 'refuse', 'an arrival in the next lab does not ask again');
     ack.clearSoundAsk();
     ack.markSoundAsk('deliberate');
     assert.equal(ack.decideSoundSafetyOpen(env), 'show', 'Profile › AUDIO OUTPUT still asks');
@@ -129,7 +131,7 @@ describe('Sound Safety: once per session (owner 2026-11-14, "Once per session (R
   });
 
   it('the footnote says when it really appears, and is not part of the agreed text (no version bump)', () => {
-    assert.match(text.SOUND_SAFETY_FOOTNOTE, /appears once each time you open the app/);
+    assert.match(text.SOUND_SAFETY_FOOTNOTE, /appears each time you ask for sound, until you enable sound/);
     assert.doesNotMatch(text.SOUND_SAFETY_FOOTNOTE, /^This warning appears once\./);
     assert.ok(!text.soundSafetyFullText().includes(text.SOUND_SAFETY_FOOTNOTE));
     const w = code('features/audio/SoundSafetyWarning.tsx');
@@ -144,7 +146,9 @@ describe('Sound Safety: once per session (owner 2026-11-14, "Once per session (R
     // …and that mark really does reopen the sheet after a decline.
     ack.clearSoundSafetySession();
     ack.noteSoundSafetyDeclined();
+    ack.markSoundAsk('auto');
     assert.equal(ack.decideSoundSafetyOpen({ workUnderway: false, cardOwed: false }), 'refuse');
+    ack.clearSoundAsk();
     ack.markSoundAsk('deliberate');
     assert.equal(ack.decideSoundSafetyOpen({ workUnderway: false, cardOwed: false }), 'show');
     ack.clearSoundSafetySession();

@@ -9,8 +9,9 @@
  *     every launch after       →  explain  →  hold 5s  →  sound
  *
  * WHEN IT IS ASKED (owner 2026-11-14, "Once per session (Recommended)"): on
- * the first sound lab of a session. KEEP SOUND OFF is honoured until the app
- * is closed; a new launch asks again (soundSafetyAck.ts, the switch
+ * the first sound lab of a session. After KEEP SOUND OFF a lab's arrival does
+ * not ask again, but any tap for sound (▶) does: sound is always reachable
+ * (owner 2026-12-08). A new launch asks again (soundSafetyAck.ts, the switch
  * SOUND_SAFETY_ASK_AFTER_DECLINE). An acceptance is recorded once, ever.
  *
  * ── THE RULES THIS SCREEN OBEYS, AND WHY EACH ONE MATTERS ────────────────────

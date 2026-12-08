@@ -275,12 +275,15 @@ export function resetSoundSafetyAck(): void {
 //   'auto'       — an ask nobody tapped for (a lab's arrival ask);
 //   'play'       — a ▶ or any sound a tap started (every unmarked request);
 //   'deliberate' — an explicit "turn sound on" act (Profile › AUDIO OUTPUT).
-// Owner's choice = deliberate only. To make ▶ re-ask after a decline, add
-// 'play'. To restore the old "every request asks", list all three.
+// ⛔ SOUND IS ALWAYS REACHABLE (owner 2026-12-08, "This policy IS WRONG … SOUND MUST ALWAYS BE ACCESSABLE TO
+// THE USER!!!"): after a KEEP SOUND OFF a ▶ (or any tap for sound) gave no popup and no sound, so the only way
+// back was Profile › AUDIO OUTPUT, which nothing on the lab said. A tap for sound now always offers it: 'play'
+// and 'deliberate' re-ask. Only an ARRIVAL ask nobody tapped for ('auto') stays quiet after a decline, so a
+// learner who chose KEEP SOUND OFF is not asked again just for opening the next lab.
 
 export type SoundAskKind = 'auto' | 'play' | 'deliberate';
 
-export const SOUND_SAFETY_ASK_AFTER_DECLINE: readonly SoundAskKind[] = ['deliberate'];
+export const SOUND_SAFETY_ASK_AFTER_DECLINE: readonly SoundAskKind[] = ['play', 'deliberate'];
 
 const ASK_RANK: Record<SoundAskKind, number> = { auto: 0, play: 1, deliberate: 2 };
 /**
