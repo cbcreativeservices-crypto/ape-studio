@@ -820,7 +820,7 @@ describe('9. the lab’s CURRENT words, pinned: a content.ts change re-checks th
       'At ATTACK 50 ms PUNCH, the loud start is shown tall on OUT: it sounds loud before compression begins. At ATTACK 0.5 ms FAST, the loud start is shown small on OUT: it is compressed almost immediately.',
       'At RELEASE 500 ms, the GR graph climbs back slowly: the compressor keeps turning the sound down for longer. So the held part is heard lower in volume than at RELEASE 30 ms, shown smaller on OUT.',
       'At THRESH −30 dB, GR stays at about 6 dB: the tone is heard about 6 dB quieter. At THRESH −20 dB, GR falls to 0.0: the tone is heard at full volume, not turned down.',
-      'GR reads about 4, 6, 7, then 8 dB: at each higher RATIO the tone is heard a little quieter. GR never passes 10 dB, the amount the tone goes over THRESH.',
+      'GR reads about 4, 6, 7, then 8 dB: at each higher RATIO the tone is heard a little quieter. GR never passes 10 dB, the amount the tone’s peaks go over THRESH.',
       'The sound comes out louder, shown bigger on OUT, but GR stays the same.',
     ]);
   });
@@ -830,7 +830,7 @@ describe('9. the lab’s CURRENT words, pinned: a content.ts change re-checks th
       'The ATTACK time begins when the sound goes over THRESH. It sets how fast the compressor turns the sound down. At ATTACK 50 ms, the loud start gets through before it is turned down. On a drum, that strong start is called punch.',
       'RELEASE sets how fast the compressor stops turning the sound down. At RELEASE 500 ms, the GR from the loud start is still there when the held part comes, so the held part is turned down more than the 9 dB it gets at RELEASE 30 ms.',
       'The tone’s loudest moments are near −20 dBFS. With THRESH at −20 dB, nothing goes over it, so the compressor turns nothing down.',
-      'A higher RATIO turns down more of the part that goes over THRESH. But it can only turn down that part, so GR never passes 10 dB.',
+      'A higher RATIO turns down more of the part that goes over THRESH. But it can only turn down that part, so GR never passes 10 dB. At ATTACK 5 ms it stops near 8 dB, because the compressor reads the tone’s level a little under its peaks.',
       'MAKEUP turns the sound up after the compressor. It changes how loud you hear it, not how much is turned down.',
     ]);
   });

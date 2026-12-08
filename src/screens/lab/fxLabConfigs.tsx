@@ -1310,7 +1310,7 @@ const compConfig: FxLabConfig = {
   exploreCaptionBySource: {
     // "the CLICK", not "CLICK 120" (owner 2026-11-25, click tempo): its label
     // follows the tempo the student sets.
-    'SINE 440 Hz': 'SINE 440 Hz source: a steady tone at −20 dBFS. Push it over the threshold and GR settles at one value and stays there, flat on the GR graph; the dotted ORIGINAL PEAK line is how high the signal peaked going in, before anything was turned down. SPEED only shows clearly on a sound that starts and stops: choose the SOUND EVENT.',
+    'SINE 440 Hz': 'SINE 440 Hz source: a steady tone with peaks at −20 dBFS. Push it over the threshold and GR settles at one value and stays there, flat on the GR graph; the dotted ORIGINAL PEAK line is how high the signal peaked going in, before anything was turned down. SPEED only shows clearly on a sound that starts and stops: choose the SOUND EVENT.',
     'PINK NOISE': 'PINK NOISE source: a steady hiss peaking near −20 dBFS, with no hits, so GR hovers around one value; the dotted ORIGINAL PEAK line is how high the signal peaked going in, before anything was turned down. SPEED only shows clearly on a sound that starts and stops: choose the SOUND EVENT.',
   },
   // CLICK FIRST (owner 2026-09-11). A steady 440 Hz sine against a fixed

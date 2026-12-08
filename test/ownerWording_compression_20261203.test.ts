@@ -100,8 +100,8 @@ const OWNER_STEPS: Record<number, { do: string; notice: string; why: string }> =
   },
   5: {
     do: 'Drag THRESH back down to −30 dB. Then drag the RATIO slider to 2:1, 4:1, 8:1, then 20:1, stopping at each one.',
-    notice: 'GR reads about 4, 6, 7, then 8 dB: at each higher RATIO the tone is heard a little quieter. GR never passes 10 dB, the amount the tone goes over THRESH.',
-    why: 'A higher RATIO turns down more of the part that goes over THRESH. But it can only turn down that part, so GR never passes 10 dB.',
+    notice: 'GR reads about 4, 6, 7, then 8 dB: at each higher RATIO the tone is heard a little quieter. GR never passes 10 dB, the amount the tone’s peaks go over THRESH.',
+    why: 'A higher RATIO turns down more of the part that goes over THRESH. But it can only turn down that part, so GR never passes 10 dB. At ATTACK 5 ms it stops near 8 dB, because the compressor reads the tone’s level a little under its peaks.',
   },
   6: {
     do: 'Drag the MAKEUP slider up to +6 dB.',
