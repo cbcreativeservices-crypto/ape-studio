@@ -933,14 +933,11 @@ function compSweepHalf(
   const cw = (x1 - x0) / cols;
   const fNow = compSweepFrac(now, winMs);
   const start = now - fNow * winMs; // when this sweep began
-  // NO GAP ON A SINE (owner 2026-12-06, "fix the sine gap"): a sine is one steady tone, so a blank strip ahead
-  // of the NOW bar read as a break in the sound. The CLICK and NOISE keep the scope's short gap.
-  const gap = kind === 1 ? 0 : Math.max(2, Math.round(cols * 0.03));
+  // NO GAP AHEAD OF THE NOW BAR (owner 2026-12-06, "fix the sine gap", then "Remove it on NOISE"): a blank strip
+  // ahead of the NOW bar read as a break in a steady sound. The SINE and NOISE sweep unbroken.
   const msPerCol = winMs / cols;
   for (let c = 0; c < cols; c++) {
     const fc = (c + 0.5) / cols;
-    const age = (fNow - fc + 1) % 1;
-    if (age * cols >= cols - gap) continue;
     const t = fc <= fNow ? start + fc * winMs : start - winMs + fc * winMs;
     let a = pk;
     if (kind === 0) {
@@ -4494,26 +4491,17 @@ function CompFlow({
     // A LEFT-TO-RIGHT SWEEP (owner 2026-12-01: the scrolling graph "looks like
     // it is going the wrong direction. it does not make sense going right to
     // left"). Like a scope trace: the NOW line moves left to right and writes
-    // the GR behind it; ahead of it is the last sweep, with a short gap. So a
+    // the GR behind it; ahead of it is the last sweep, unbroken. So a
     // dip reads as it happens: a fast drop, then the climb back, to the right.
     // depth[i] is the GR i columns after tOld (the newest is depth[cols - 1]).
     const fNow = compSweepFrac(now, grWinMs);
     const cNow = fNow * cols;
-    // No gap on a SINE (owner 2026-12-06, "fix the sine gap"): its GR is one steady depth, unbroken.
-    const gap = sigKind === 1 ? 0 : Math.max(2, Math.round(cols * 0.03));
+    // No gap ahead of the NOW bar (owner 2026-12-06, SINE then NOISE): the GR graph sweeps unbroken.
     let open = false;
     let lastX = gx0;
     for (let c = 0; c < cols; c++) {
       const age = (cNow - c + cols) % cols; // columns since this one was written
       const x = gx0 + (c + 0.5) * cw;
-      if (age >= cols - gap) {
-        if (open) {
-          p.lineTo(lastX, COMP_GR_Y0);
-          p.close();
-          open = false;
-        }
-        continue;
-      }
       const i = cols - 1 - Math.floor(age);
       const d = depth[i < 0 ? 0 : i];
       const db = d > COMP_GR_MAX_DB ? COMP_GR_MAX_DB : d;
