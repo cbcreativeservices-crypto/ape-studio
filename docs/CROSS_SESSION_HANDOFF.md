@@ -730,8 +730,8 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ### 2026-12-08 08:30 · ccode · 160079ae
 changed: Guide: no "Show me" under NEXT TASK › on a DONE card (owner 2026-12-08, "Yes, fix it") [MD:D91]
-affects other side: <FILL — what A (backend) must re-read or adjust, or "nothing">
-needs: <FILL — what you need from A, or "nothing">
+affects other side: nothing (lab guide on the phone only; not published)
+needs: nothing from A
 
 
 ### 2026-12-07 22:15 · ccode · 1c3a2e3d
