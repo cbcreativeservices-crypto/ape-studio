@@ -728,6 +728,12 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-12-08 09:11 · ccode · d9dcda2e
+changed: Sound is always reachable: ▶ offers sound again after KEEP SOUND OFF (owner 2026-12-08) [MD:D91]
+affects other side: nothing (app sound gate on the phone only; not published)
+needs: nothing from A
+
+
 ### 2026-12-08 08:30 · ccode · 160079ae
 changed: Guide: no "Show me" under NEXT TASK › on a DONE card (owner 2026-12-08, "Yes, fix it") [MD:D91]
 affects other side: nothing (lab guide on the phone only; not published)
