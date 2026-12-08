@@ -17,6 +17,17 @@ export const TAP_PAD = 7;
 export const CARD_GAP = 8;
 /** Below this the card scrolls inside a slot rather than shrink further. */
 export const CARD_MIN_H = 160;
+/**
+ * A CARD HEIGHT THAT WOBBLES BY A PIXEL IS NOT A NEW HEIGHT (owner 2026-12-08, "Fix the card loop": Compression
+ * SPEED card with its row of settings open, "Maximum update depth exceeded"). The card's fixed height is a sum
+ * of measured parts; placement trims the card to it, the card moves by 1 pt, the phone's pixel snapping shifts
+ * those parts by a fraction, the sum rounds the other way (172 / 173 / 172 …) and placement answers again,
+ * forever. A change of 1 pt or less keeps the height already in use; a real change always comes through.
+ */
+export const CARD_H_WOBBLE = 1;
+export function settleHeight(prev: number, next: number): number {
+  return prev > 0 && next > 0 && Math.abs(next - prev) <= CARD_H_WOBBLE ? prev : next;
+}
 
 export function padRect(r: Rect, p = SPOT_PAD): Rect {
   return { x: r.x - p, y: r.y - p, w: r.w + 2 * p, h: r.h + 2 * p };

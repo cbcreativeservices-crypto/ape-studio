@@ -60,7 +60,7 @@ import { cardAsks, leadAfterFirst, noticeRequires, noticeStepOf, stepBlockedReas
 import { createDoneGate, DONE_FLASH_MS, doneAnnouncement, listenButton, NEXT_TASK_LIGHT_MS, nextTaskLabel, nextTaskLit, SEGUE_TEXT, type DoneGate } from './segue';
 import { ATTENTION_PULSE_MS, usePulseStyle } from '../attentionPulse';
 import { createWalkRunner, walkItems, type WalkRunner, type WalkView } from './flow';
-import { CARD_GAP, CARD_MIN_H, cardKeepOut, clipRect, compactHeight, dimPanes, firstSentence, glassRect, overlaps, padRect, placeCard, TAP_PAD, type CardSlot, type Rect } from './layout';
+import { CARD_GAP, CARD_MIN_H, cardKeepOut, clipRect, compactHeight, dimPanes, firstSentence, glassRect, overlaps, padRect, placeCard, settleHeight, TAP_PAD, type CardSlot, type Rect } from './layout';
 import { GuideMeMenu } from './GuideMeKey';
 import { onWalkStartRequest, onWalkUse, setWalkFocus, setWalkHandoff, setWalkUp, takeWalkHandoff, useLockedTaps, useRackDrag, useRackFull, useRackLane, useRackTray } from './walkFocus';
 import { autoStartFrom, markWalkAt, markWalkEnded, useWalkEntry } from './walkthroughStore';
@@ -1145,8 +1145,9 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
       expanded={expanded}
       onToggleMore={() => setExpanded((e) => !e)}
       onHeight={(h, f) => {
-        setCardH(h);
-        setCardFixedH(f);
+        // A 1 pt wobble is not a new height (layout.ts settleHeight): it fed a render loop.
+        setCardH((p) => settleHeight(p, h));
+        setCardFixedH((p) => settleHeight(p, f));
       }}
     />
   );
