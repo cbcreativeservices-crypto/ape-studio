@@ -728,6 +728,12 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-12-08 13:28 · ccode · cc91b300
+changed: Lab guides: the slider hint names what the card asks for first; Compression Tour asks for MAKEUP 0 dB [MD:D91]
+affects other side: nothing (app JS only, rides the next OTA)
+needs: nothing
+
+
 ### 2026-12-08 13:03 · ccode · b6c06406
 changed: Lab guides: an unused key is dimmed once; a step closes a row of settings it never names [MD:D91]
 affects other side: nothing (app JS only, rides the next OTA)
