@@ -728,6 +728,12 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-12-08 08:30 · ccode · 160079ae
+changed: Guide: no "Show me" under NEXT TASK › on a DONE card (owner 2026-12-08, "Yes, fix it") [MD:D91]
+affects other side: <FILL — what A (backend) must re-read or adjust, or "nothing">
+needs: <FILL — what you need from A, or "nothing">
+
+
 ### 2026-12-07 22:15 · ccode · 1c3a2e3d
 changed: Compression display: no blank strip ahead of the NOW bar on PINK NOISE either (owner 2026-12-06, "Remove it on NOISE") [MD:D91]
 affects other side: nothing (lab drawing on the phone only; not published)
