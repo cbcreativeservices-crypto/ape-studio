@@ -730,8 +730,8 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ### 2026-12-08 12:16 · ccode · 69aafa97
 changed: Lab guides: the card no longer re-renders without end when its height wobbles by 1 pt [MD:D91]
-affects other side: <FILL — what A (backend) must re-read or adjust, or "nothing">
-needs: <FILL — what you need from A, or "nothing">
+affects other side: nothing (app JS only, rides the next OTA)
+needs: nothing
 
 
 ### 2026-12-08 10:34 · ccode · 18700b16
