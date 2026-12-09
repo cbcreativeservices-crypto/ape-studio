@@ -14,7 +14,6 @@ import { ScreenErrorBoundary } from '../components/ScreenErrorBoundary';
 import { NAV_FADE, NAV_PUSH, NAV_PUSH_REDUCED, useReduceMotionNav } from './reduceMotionNav';
 import { useNavOrientation } from './navOrientation'; // bug hunt 2026-09-29 — see that file
 import { SplashScreen } from '../screens/SplashScreen';
-import { AuthScreen } from '../screens/auth/AuthScreen';
 import { withMembershipPreview } from '../features/lab/withMembershipPreview';
 import { MainTabs } from './MainTabs';
 import type { RootStackParamList } from './types';
@@ -24,8 +23,11 @@ import { lazyScreen, type ScreenComponent } from './lazyScreen';
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
 // ── LAZY SCREENS (perf decision B, 2026-10-04) ────────────────────────────────
-// Only Splash, Auth and Main (the tab shell) are imported above: they are first
-// paint. Every other route is registered with `getComponent` and a
+// Only Splash and Main (the tab shell) are imported above: they are first
+// paint. Auth (the sign-in screen) is lazy since 2026-12-09 (owner-approved
+// startup fixes): it is never the first frame — Splash always paints first
+// and holds while the session is read — so loading it on the hand-off costs
+// nothing visible and frees the app-start module cap. Every other route is registered with `getComponent` and a
 // `lazyScreen` loader, so its module is evaluated the first time the route is
 // visited instead of before the first frame. Each loader runs ONCE and caches
 // the component it built — React Navigation calls getComponent on every render,
@@ -101,7 +103,8 @@ const Gated = {
 // Every other route that is not part of first paint, loaded on first visit.
 // Plain screens (no wrapper); the gated ones are in Gated / MemberGated.
 const Lazy = {
-  Results: lazyScreen(() => require('../screens/results/ResultsScreen').ResultsScreen),
+  Auth: lazyScreen(() => require('../screens/auth/AuthScreen').AuthScreen),
+  Results:lazyScreen(() => require('../screens/results/ResultsScreen').ResultsScreen),
   Trophy: lazyScreen(() => require('../screens/results/TrophyScreen').TrophyScreen),
   Celebration: lazyScreen(() => require('../screens/results/CelebrationScreen').CelebrationScreen),
   AwardProgress: lazyScreen(() => require('../screens/awards/AwardProgressScreen').AwardProgressScreen),
@@ -422,7 +425,7 @@ export function RootNavigator() {
     >
       {/* App-entry area switches — fade-through, never a push. */}
       <Stack.Screen name="Splash" component={SplashScreen} options={NAV_FADE} />
-      <Stack.Screen name="Auth" component={AuthScreen} options={NAV_FADE} />
+      <Stack.Screen name="Auth" getComponent={Lazy.Auth} options={NAV_FADE} />
       <Stack.Screen name="Main" component={MainTabs} options={NAV_FADE} />
       {/* Reward loop — exits are explicit buttons/auto-advance, never a back gesture. */}
       <Stack.Screen name="Results" getComponent={Lazy.Results} options={{ gestureEnabled: false }} />

@@ -48,8 +48,9 @@ export const linking: LinkingOptions<RootStackParamList> = {
   config: {
     initialRouteName: 'Splash',
     screens: {
-      // The Home tab is the app's landing, and `/topics/<slug>` opens the
-      // Study tab's Dashboard fronted on that topic.
+      // The Home tab is the app's landing, `/topics/<slug>` opens the
+      // Study tab's Dashboard fronted on that topic, and a bare `/topics`
+      // opens the Dashboard.
       //
       // ⛔ `exact: true` IS WHAT MAKES THIS ABSOLUTE. React Navigation 7 strips
       // a leading `/` and joins a nested path onto its parents', so the old
@@ -60,7 +61,10 @@ export const linking: LinkingOptions<RootStackParamList> = {
       Main: {
         path: 'get',
         screens: {
-          Study: { screens: { Dashboard: { path: 'topics/:topicSlug', exact: true } } },
+          // `:topicSlug?` (owner-approved 2026-12-09): a bare `/topics` used to
+          // match no screen and left the user on Home with no message; it now
+          // opens the Study Dashboard itself, with no topic fronted.
+          Study: { screens: { Dashboard: { path: 'topics/:topicSlug?', exact: true } } },
         },
       },
       // Measurement & Analysis

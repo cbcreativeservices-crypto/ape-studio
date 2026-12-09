@@ -17,7 +17,8 @@ import { withTabEdgeSwipeBack } from './TabEdgeSwipeBack';
 const Tab = createBottomTabNavigator<MainTabParamList>();
 
 // Lazy tabs (perf decision B, 2026-10-04): Home is the first paint and Study
-// holds the Dashboard, so both stay imported. Achievements and Profile load the
+// holds the Dashboard, so both stay imported (the Dashboard SCREEN itself loads
+// lazily inside StudyStack since 2026-12-09). Achievements and Profile load the
 // first time their tab is opened. One cached component each — see lazyScreen.ts.
 /* eslint-disable @typescript-eslint/no-var-requires */
 const LazyTab = {

@@ -41,6 +41,35 @@ export type SplashSessionRead = {
   storedAccount?: boolean;
 };
 
+/**
+ * ⏱ HOW LONG THE SPLASH HOLDS (owner-approved 2026-12-09, startup fixes).
+ *
+ * A TRUE COLD START keeps the owner's intro exactly: 2.5 s (Booth 2026-07-11).
+ * A WARM START — Splash has already handed off once in THIS JS process — skips
+ * most of the hold. That is the app process still alive (Android BACK out of
+ * Home and back in: the activity is rebuilt but the JS runtime and its module
+ * state survive) and every in-app return to Splash (Settings "Sign in / create
+ * account", sign-out, a device-limit sign-out, account deletion). The session is
+ * then already in the auth client's memory, so the read answers at once and the
+ * full intro would only be waiting for itself. The hand-off still awaits the
+ * session read and the launch checks exactly as before; only the intro's
+ * minimum length changes. A fresh process always starts cold (module state is
+ * new), so the first open of the app always shows the whole intro.
+ */
+export const SPLASH_HOLD_COLD_MS = 2500;
+export const SPLASH_HOLD_WARM_MS = 500;
+let splashHandedOff = false;
+
+/** The intro hold for this mount: the owner's 2.5 s on a cold start. */
+export function splashHoldMs(): number {
+  return splashHandedOff ? SPLASH_HOLD_WARM_MS : SPLASH_HOLD_COLD_MS;
+}
+
+/** Called by Splash once it has handed off; later mounts in this process are warm. */
+export function markSplashHandedOff(): void {
+  splashHandedOff = true;
+}
+
 /** The base route under whatever was pushed over Splash. */
 export function splashBase(read: SplashSessionRead): 'Main' | 'Auth' {
   if (isRealAccount(read.result.data.session)) return 'Main';

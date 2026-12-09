@@ -177,6 +177,9 @@ test('[R2] Splash starts the Home art warm-up once the session read says Main', 
   const splash = strip(read('src/screens/SplashScreen.tsx'));
   assert.match(splash, /import \{ warmCardArt \} from '\.\/courses\/CourseSelectionScreen';/);
   assert.match(splash, /if \(!cancelled && splashBase\(read\) === 'Main'\) warmCardArt\(\);/);
-  // The 2.5 s hold itself is the owner's and is unchanged.
-  assert.match(splash, /\}, 2500\);/);
+  // The 2.5 s hold itself is the owner's and is unchanged on a cold start;
+  // since 2026-12-09 the timer reads it from splashRoute (a warm start is
+  // shorter — test/startupFixes_20261209).
+  assert.match(splash, /\}, holdMs\);/);
+  assert.match(read('src/navigation/splashRoute.ts'), /export const SPLASH_HOLD_COLD_MS = 2500;/);
 });

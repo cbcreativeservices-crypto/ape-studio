@@ -7,17 +7,20 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { ScreenErrorBoundary } from '../components/ScreenErrorBoundary';
 import { NAV_PUSH, NAV_PUSH_REDUCED, useReduceMotionNav } from './reduceMotionNav';
 import { useNavOrientation } from './navOrientation'; // bug hunt 2026-09-29 — see that file
-import { DashboardScreen } from '../screens/dashboard/DashboardScreen';
 import type { StudyStackParamList } from './types';
 import { lazyScreen } from './lazyScreen';
 
 const Stack = createNativeStackNavigator<StudyStackParamList>();
 
-// Lazy screens (perf decision B, 2026-10-04): the Dashboard is the tab's first
-// paint and stays imported; each study method loads on first visit. One cached
-// component per route — see lazyScreen.ts.
+// Lazy screens (perf decision B, 2026-10-04): each study method loads on first
+// visit. One cached component per route — see lazyScreen.ts.
+// The Dashboard is lazy too (owner-approved 2026-12-09, startup fixes): the
+// app opens on the Home tab and the bottom tabs mount the Study tab only when it
+// is first opened, so the Dashboard was never first paint — importing it here
+// only spent the app-start module cap (test/perfStartTrim_20261004).
 /* eslint-disable @typescript-eslint/no-var-requires */
 const Lazy = {
+  Dashboard: lazyScreen(() => require('../screens/dashboard/DashboardScreen').DashboardScreen),
   Flashcards: lazyScreen(() => require('../screens/study/FlashcardsScreen').FlashcardsScreen),
   FillInBlank: lazyScreen(() => require('../screens/study/FillInBlankScreen').FillInBlankScreen),
   Matching: lazyScreen(() => require('../screens/study/MatchingScreen').MatchingScreen),
@@ -53,7 +56,7 @@ export function StudyStack() {
         </ScreenErrorBoundary>
       )}
     >
-      <Stack.Screen name="Dashboard" component={DashboardScreen} />
+      <Stack.Screen name="Dashboard" getComponent={Lazy.Dashboard} />
       <Stack.Screen name="Flashcards" getComponent={Lazy.Flashcards} />
       <Stack.Screen name="FillInBlank" getComponent={Lazy.FillInBlank} />
       <Stack.Screen name="Matching" getComponent={Lazy.Matching} />

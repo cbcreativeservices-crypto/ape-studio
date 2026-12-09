@@ -203,12 +203,10 @@ export function isClaimedPath(path: string): boolean {
       );
     case 'glossary':
     case 'topics':
-      // ⚠️ Bare `/topics` is claimed ON PURPOSE (pinned by test/linkPaths),
-      // but linking.ts declares only `/topics/:topicSlug`, so it resolves to
-      // no screen and the user lands on Home with no explanation. Claiming it
-      // is the deliberate half; the missing half is a route. Flagged for the
-      // owner 2026-09-20 rather than silently unclaimed — where `/topics`
-      // should land (Study tab? curriculum browse?) is a product call.
+      // Bare `/topics` is claimed ON PURPOSE (pinned by test/linkPaths), and
+      // linking.ts declares `/topics/:topicSlug?`, so it opens the Study
+      // Dashboard (owner-approved 2026-12-09; it used to resolve to no screen
+      // and leave the user on Home with no explanation).
       return more.length === 0;
     case 'awards':
       return more.length === 0 && AWARD_PAGES.includes(second ?? '');

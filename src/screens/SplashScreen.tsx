@@ -14,7 +14,7 @@ import { BRAND_MAX_FONT_SCALE, colors, fonts } from '../theme/tokens';
 import { supabase } from '../lib/supabase';
 import type { RootStackParamList } from '../navigation/types';
 import { clearPendingLink } from '../navigation/pendingLink';
-import { splashBase } from '../navigation/splashRoute';
+import { markSplashHandedOff, splashBase, splashHoldMs } from '../navigation/splashRoute';
 import { safeSessionResult } from '../lib/getSessionSafe';
 import { warmCardArt } from './courses/CourseSelectionScreen';
 import { softDeadline } from '../lib/boundedCall';
@@ -45,6 +45,9 @@ export function SplashScreen({ navigation }: Props) {
     Animated.timing(textOpacity, { toValue: 1, duration: 1600, useNativeDriver: true }).start();
 
     let cancelled = false;
+    // The intro hold: the owner's 2.5 s on a true cold start, short on a warm
+    // one (this JS process has already handed off once) — see splashRoute.ts.
+    const holdMs = splashHoldMs();
     // Kick the session read off IMMEDIATELY so it resolves DURING the 2.5 s intro
     // hold instead of adding its latency AFTER it (load-audit 2026-09-09). Routing
     // at the timer is then instant on a warm session; the intentional hold is kept.
@@ -167,6 +170,8 @@ export function SplashScreen({ navigation }: Props) {
         index: above.length,
         routes: [baseRoute, ...above],
       });
+      // From here on a return to Splash in this process is a warm start.
+      markSplashHandedOff();
       if (notice) notify('Signed out', notice);
       // CONFIRM A STALLED LAUNCH ONCE IT IS IN (wake report 2026-10-27). A
       // refresh token found dead while Splash still showed emitted SIGNED_OUT
@@ -183,8 +188,9 @@ export function SplashScreen({ navigation }: Props) {
           })
           .catch(() => {});
       }
-      // Hold the intro ~2.5s before advancing (Booth 2026-07-11).
-    }, 2500);
+      // Hold the intro ~2.5s before advancing (Booth 2026-07-11) on a cold
+      // start; a warm start holds SPLASH_HOLD_WARM_MS (owner-approved 2026-12-09).
+    }, holdMs);
 
     return () => {
       cancelled = true;

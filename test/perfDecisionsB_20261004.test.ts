@@ -107,17 +107,19 @@ describe('lazyScreen — one component per route, forever', () => {
 describe('RootNavigator — only first paint is imported', () => {
   const nav = code(NAV);
 
-  it('imports no screen at the top of the file except Splash and Auth', () => {
+  // Auth went lazy 2026-12-09 (owner-approved startup fixes,
+  // test/startupFixes_20261209): only Splash is imported now.
+  it('imports no screen at the top of the file except Splash', () => {
     const screenImports = [...nav.matchAll(/^import \{([^}]+)\} from '\.\.\/screens\/([^']+)';$/gm)].map((m) => m[2]);
-    assert.deepEqual(screenImports.sort(), ['SplashScreen', 'auth/AuthScreen']);
+    assert.deepEqual(screenImports.sort(), ['SplashScreen']);
     assert.doesNotMatch(nav, /^import [^;]*withAmplitudeOrientation/m, 'the orientation HOC (Skia) loads with the first gated screen');
   });
 
-  it('every route except Splash / Auth / Main registers through getComponent', () => {
+  it('every route except Splash / Main registers through getComponent', () => {
     const regs = [...nav.matchAll(/<Stack\.Screen\s+name="(\w+)"([\s\S]*?)\/>/g)];
     assert.ok(regs.length > 120, `expected the full registry, got ${regs.length}`);
     const eager = regs.filter(([, , attrs]) => /\bcomponent=\{/.test(attrs)).map(([, n]) => n);
-    assert.deepEqual(eager, ['Splash', 'Auth', 'Main']);
+    assert.deepEqual(eager, ['Splash', 'Main']);
     for (const [, name, attrs] of regs) {
       if (eager.includes(name)) continue;
       assert.match(attrs, /getComponent=\{(Lazy|Gated|MemberGated)\.\w+\}/, `${name} is not lazy`);
@@ -176,11 +178,13 @@ describe('MainTabs / StudyStack — first tab screens eager, the rest lazy', () 
     assert.doesNotMatch(tabs, /^import [^;]*(ProfileScreen|AchievementsStack)/m);
   });
 
-  it('the Dashboard stays imported; every study method is lazy', () => {
+  // The Dashboard went lazy 2026-12-09 (owner-approved startup fixes,
+  // test/startupFixes_20261209): StudyStack imports no screen at all now.
+  it('the Dashboard and every study method are lazy', () => {
     const study = code('src/navigation/StudyStack.tsx');
     const screenImports = [...study.matchAll(/^import \{([^}]+)\} from '\.\.\/screens\/([^']+)';$/gm)].map((m) => m[2]);
-    assert.deepEqual(screenImports, ['dashboard/DashboardScreen']);
-    for (const r of ['Flashcards', 'FillInBlank', 'Matching', 'Quiz', 'Glossary', 'Scenarios']) {
+    assert.deepEqual(screenImports, []);
+    for (const r of ['Dashboard', 'Flashcards','FillInBlank', 'Matching', 'Quiz', 'Glossary', 'Scenarios']) {
       assert.match(study, new RegExp(`<Stack\\.Screen name="${r}" getComponent=\\{Lazy\\.${r}\\} />`), r);
     }
   });
