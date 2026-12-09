@@ -163,6 +163,44 @@ let hubMountCount = 0;
  *  wakes its tiles anyway (useHubPreviewEngine, FOCUS, SETTLED). */
 export const HUB_WAKE_FALLBACK_MS = 500;
 
+/** Gap between two tiles' live displays waking after BACK (useTileWake). */
+export const HUB_TILE_WAKE_STEP_MS = 90;
+
+/** How long tile `index` (reading order) waits before its live display wakes
+ *  again after BACK: the top tiles first, one tile per step. */
+export function hubTileWakeDelayMs(index: number): number {
+  return Math.max(0, Math.floor(index)) * HUB_TILE_WAKE_STEP_MS;
+}
+
+/**
+ * ONE TILE AT A TIME (owner 2026-12-09, "the hub is busy for a second after
+ * BACK"). When the hub woke after the slide back (FOCUS, SETTLED below), all
+ * four live displays mounted in ONE React update (measured 1.0-1.2 s on the
+ * Pixel), so a tap in that second felt dead. A tile's live display now wakes
+ * in its own macrotask, hubTileWakeDelayMs(index) after the hub does, so a
+ * tap is handled between two tiles. Turning off is never deferred (the hub
+ * leaving, the mic going away), and the FIRST time a tile goes live it does
+ * so at once, exactly as before: only a re-wake is spread out.
+ */
+export function useTileWake(on: boolean, index: number): boolean {
+  const [woken, setWoken] = useState(false);
+  const hadOnRef = useRef(false);
+  useEffect(() => {
+    if (!on) {
+      setWoken(false);
+      return undefined;
+    }
+    if (!hadOnRef.current) {
+      hadOnRef.current = true;
+      setWoken(true);
+      return undefined;
+    }
+    const t = setTimeout(() => setWoken(true), hubTileWakeDelayMs(index));
+    return () => clearTimeout(t);
+  }, [on, index]);
+  return on && (woken || !hadOnRef.current);
+}
+
 export function useHubPreviewEngine(): HubPreview {
   // FOCUS, SETTLED (owner 2026-12-08, "BACK from a tool takes over a second"):
   // `useIsFocused()` turns true inside the SAME React update that starts the

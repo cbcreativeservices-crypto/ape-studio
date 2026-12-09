@@ -60,7 +60,7 @@ import { HUB_LIGHT, STRIP_ASPECT, TILE_GAP, TILE_STRIP_PAD, TILE_TITLE_H, tileLa
 // session + tick (hubPreviewEngine); five tiles redraw their strip artwork from
 // live frames, three run labeled scripted demos. All react-native-svg — the
 // hub stays Skia-free and web-previewable.
-import { useHubPreviewEngine } from './hubPreviewEngine';
+import { useHubPreviewEngine, useTileWake } from './hubPreviewEngine';
 import { HUB_LIVE_MINIS, HUB_SKIN_MINIS } from './hubPreviewsLive';
 import { animationsAllowed } from '../../features/settings/a11y';
 import { useDecorativeMotion } from '../../features/settings/decorativeMotion';
@@ -320,8 +320,19 @@ const STRIP_LABEL: Record<ToolKey, string> = {
  *  looks like when the mini is NOT drawing.
  *
  *  Absent/spike/denied engines rest — never a frozen frame (no fake meters, §1.7). */
-function ToolStrip({ tool, live, active, visible, ready, index, micOff = false }: { tool: ToolKey; live: boolean; active: boolean; visible: boolean; ready: boolean; index: number; micOff?: boolean }) {
+/** A tile's still artwork, MEMOISED (owner 2026-12-09, "busy after BACK"):
+ *  it never changes, but it re-rendered with every ToolStrip render, and the
+ *  spectrogram strip alone is ~4,800 SVG elements (the MultiMeter's ~1,400).
+ *  Every hub wake / engine-live flip re-built them all for the same picture. */
+const StaticStrip = memo(function StaticStrip({ tool }: { tool: ToolKey }) {
   const Strip = TOOL_STRIP[tool];
+  return <Strip width="100%" height="100%" accessibilityRole="image" accessibilityLabel={STRIP_LABEL[tool]} />;
+});
+
+function ToolStrip({ tool, live: liveNow, active, visible, ready, index, micOff = false }: { tool: ToolKey; live: boolean; active: boolean; visible: boolean; ready: boolean; index: number; micOff?: boolean }) {
+  // ONE TILE AT A TIME after BACK (useTileWake): the live display re-mounts
+  // in its own macrotask, top tiles first; off is immediate, first open as before.
+  const live = useTileWake(liveNow, index);
   const Sim = HUB_SIM_MINIS[tool];
   const Live = HUB_LIVE_MINIS[tool];
   // Always-on skinned display (SPL): its own photoreal face replaces the static
@@ -417,12 +428,7 @@ function ToolStrip({ tool, live, active, visible, ready, index, micOff = false }
               </View>
             ) : (
               <>
-                <Strip
-                  width="100%"
-                  height="100%"
-                  accessibilityRole="image"
-                  accessibilityLabel={STRIP_LABEL[tool]}
-                />
+                <StaticStrip tool={tool} />
                 {/* Stays MOUNTED while scrolled away (paused), so scrolling
                     back never replays the power-up fade. */}
                 {live && Live ? <Live paused={!visible} /> : null}

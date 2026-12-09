@@ -631,7 +631,8 @@ describe('5. wiring and the accuracy-chip decision', () => {
       assert.match(code(`src/screens/lab/calc/${n}.tsx`), /<ScreenGuideHost regions=\{false\}/, n);
     }
     const W = code('src/screens/lab/calc/CalcWorkspaceScreen.tsx');
-    assert.match(W, /<ScreenGuideHost resetKey=\{ws\.id\}>/);
+    // (2026-12-09: the intro card is held until the calculator has painted — calcIntroHold.ts.)
+    assert.match(W, /<ScreenGuideHost resetKey=\{ws\.id\} hold=\{introHold\}>/);
     assert.match(W, /useGuideRegion\('display', stageRef\);/);
     // No strip, no dock: never-attached refs top those stacks, so a lab page
     // underneath (Sound Systems Σ links push this screen) is never measured.

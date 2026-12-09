@@ -46,6 +46,7 @@ import { shareText as shareTextSheet } from '../../../lib/shareSheet';
 // stays (calculators keep AccuracyNote variant "calc") and the key sits beside it.
 import { ScreenGuideHintAnchor, ScreenGuideHost, ScreenGuideKey, useGuideRegion } from '../../../features/lab/screenGuide';
 import { calcSendReach, calcSendTarget, calcWorkspaceGuide, calcWorkspaceGuideTitle, type CalcGuideExample } from './calcScreenGuides';
+import { useCalcIntroHold } from './calcIntroHold';
 
 const SIGS = [3, 4, 5] as const;
 
@@ -53,6 +54,8 @@ export function CalcWorkspaceScreen() {
   const insets = useSafeAreaInsets();
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const route = useRoute<RouteProp<RootStackParamList, 'CalcWorkspace'>>();
+  // The calculator paints first, then its first-visit intro card (calcIntroHold.ts).
+  const introHold = useCalcIntroHold(navigation);
   // The pinned stage's result body scrolls inside a capped height: with a long
   // table (a noise-dose schedule, a note table) or WORKED STEPS open it grew
   // without bound, squeezed the input well below to nothing and pushed SHARE /
@@ -425,7 +428,7 @@ export function CalcWorkspaceScreen() {
 
   return (
     <View style={[styles.root, { paddingTop: insets.top + 10 }]}>
-      <ScreenGuideHost resetKey={ws.id}>
+      <ScreenGuideHost resetKey={ws.id} hold={introHold}>
       <ScreenGuideHintAnchor>
       <View style={styles.header}>
         <Pressable onPress={() => safeGoBack(navigation)} hitSlop={BACK_HIT_SLOP} accessibilityRole="button" accessibilityLabel="Back">
