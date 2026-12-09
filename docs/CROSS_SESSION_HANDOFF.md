@@ -728,6 +728,18 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-12-08 22:51 · ccode · dedaef7d
+changed: Code audit + toddler fixes: paywall TRY AGAIN listeners, quiz offline retry, guide beat re-arm, calc future window, guest forum heading [MD:D91]
+affects other side: nothing (app JS only, rides the next OTA)
+needs: nothing
+
+
+### 2026-12-08 22:51 · ccode · 5a93a7df
+changed: Finding 2: live GR readout and meter keep up with the drawing (only the GR readouts re-render per reading) [MD:D91]
+affects other side: nothing (app JS only, rides the next OTA)
+needs: nothing
+
+
 ### 2026-12-08 13:28 · ccode · cc91b300
 changed: Lab guides: the slider hint names what the card asks for first; Compression Tour asks for MAKEUP 0 dB [MD:D91]
 affects other side: nothing (app JS only, rides the next OTA)
