@@ -313,63 +313,63 @@ export function AnalogChainView({
   // ── Static geometry (illustrated objects — gradients, organic silhouettes) ──
   const magnetPath = useMemo(() => {
     // steel back plate (3.5) · ferrite ring (8.5, a touch smaller across) · steel top plate (4)
-    const back = Skia.Path.Make();
+    const back = Skia.PathBuilder.Make();
     back.addRRect(Skia.RRectXY(Skia.XYWHRect(magX, midY - magH / 2, 3.5 * k, magH), 1 * k, 1 * k));
-    const ring = Skia.Path.Make();
+    const ring = Skia.PathBuilder.Make();
     ring.addRRect(Skia.RRectXY(Skia.XYWHRect(magX + 3.5 * k, midY - magH / 2 + 1 * k, 8.5 * k, magH - 2 * k), 1.6 * k, 1.6 * k));
-    const top = Skia.Path.Make();
+    const top = Skia.PathBuilder.Make();
     top.addRRect(Skia.RRectXY(Skia.XYWHRect(magX + 12 * k, midY - magH / 2, 4 * k, magH), 1 * k, 1 * k));
     // cast basket arms from the top plate out to the mounting flange
-    const arms = Skia.Path.Make();
+    const arms = Skia.PathBuilder.Make();
     for (const sg of [-1, 1]) {
       arms.moveTo(magX + magW, midY + sg * (magH / 2 - 2 * k));
       arms.lineTo(mouthX - 1 * k, midY + sg * (mouthHalf + 3 * k));
     }
-    return { back, ring, top, arms };
+    return { back: back.build(), ring: ring.build(), top: top.build(), arms: arms.build() };
   }, [magX, magW, magH, midY, k, mouthX, mouthHalf]);
 
   const conePath = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     // Curved cone silhouette (quads, not a rect stack), base → mouth.
     p.moveTo(coneBaseX, midY - 8 * k);
     p.quadTo(coneBaseX + (mouthX - coneBaseX) * 0.45, midY - mouthHalf * 0.4, mouthX, midY - mouthHalf + 2 * k);
     p.lineTo(mouthX, midY + mouthHalf - 2 * k);
     p.quadTo(coneBaseX + (mouthX - coneBaseX) * 0.45, midY + mouthHalf * 0.4, coneBaseX, midY + 8 * k);
     p.close();
-    return p;
+    return p.build();
   }, [coneBaseX, mouthX, mouthHalf, midY, k]);
 
   const flangePath = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     p.addRRect(
       Skia.RRectXY(Skia.XYWHRect(mouthX - 1.4 * k, midY - mouthHalf - 5 * k, 3 * k, (mouthHalf + 5 * k) * 2), 1.5 * k, 1.5 * k),
     );
-    return p;
+    return p.build();
   }, [mouthX, mouthHalf, midY, k]);
 
   // Voice-coil former at the cone throat + its copper windings (owner
   // 2026-08-05: show the voice coil actually moving back and forth). Rides the
   // same coneShift as the cone.
   const coilFormer = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     p.addRRect(Skia.RRectXY(Skia.XYWHRect(coneBaseX - 3 * k, midY - 9 * k, 12 * k, 18 * k), 1.5 * k, 1.5 * k));
-    return p;
+    return p.build();
   }, [coneBaseX, midY, k]);
   const coilTurns = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     for (const t of [-6, -3, 0, 3, 6]) {
       p.moveTo(coneBaseX - 2.5 * k, midY + t * k);
       p.lineTo(coneBaseX + 8.5 * k, midY + t * k);
     }
-    return p;
+    return p.build();
   }, [coneBaseX, midY, k]);
   // Flexible surround (membrane) rolls at the cone mouth — move with the cone
   // against the fixed flange, so they visibly flex as the cone travels.
   const surroundPath = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     p.addCircle(mouthX, midY - mouthHalf + 1 * k, 3 * k);
     p.addCircle(mouthX, midY + mouthHalf - 1 * k, 3 * k);
-    return p;
+    return p.build();
   }, [mouthX, mouthHalf, midY, k]);
 
   // Amplitude → MIDI loudness color (blue quiet → red full scale), used to tint
@@ -385,21 +385,21 @@ export function AnalogChainView({
   const micR = 3.5 * k;
   const grillePath = useMemo(() => {
     // Grille cap facing the speaker (rounded on the sound-facing end).
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     p.addRRect(Skia.RRectXY(Skia.XYWHRect(micX - 9 * k, midY - micR, 10 * k, micR * 2), micR, micR));
-    return p;
+    return p.build();
   }, [micX, midY, k, micR]);
 
   const diaphragmPath = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     p.addRRect(Skia.RRectXY(Skia.XYWHRect(micX - 4.4 * k, midY - micR + 0.9 * k, 1.5 * k, micR * 2 - 1.8 * k), 0.7 * k, 0.7 * k));
-    return p;
+    return p.build();
   }, [micX, midY, k, micR]);
 
   const micBodyPath = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     p.addRRect(Skia.RRectXY(Skia.XYWHRect(micX + 1 * k, midY - micR, micLen, micR * 2), 1.8 * k, 1.8 * k));
-    return p;
+    return p.build();
   }, [micX, micLen, midY, k, micR]);
 
   const floorY = h - 10;
@@ -407,13 +407,13 @@ export function AnalogChainView({
   // weighted base seen edge-on, standing on the floor line.
   const standX = micX + 12 * k;
   const micStand = useMemo(() => {
-    const clip = Skia.Path.Make();
+    const clip = Skia.PathBuilder.Make();
     clip.addRRect(Skia.RRectXY(Skia.XYWHRect(standX - 4 * k, midY + micR - 0.5 * k, 8 * k, 4 * k), 1.2 * k, 1.2 * k));
-    const pole = Skia.Path.Make();
+    const pole = Skia.PathBuilder.Make();
     pole.addRect(Skia.XYWHRect(standX - 1.1 * k, midY + micR + 3.5 * k, 2.2 * k, floorY - 3 * k - (midY + micR + 3.5 * k)));
-    const base = Skia.Path.Make();
+    const base = Skia.PathBuilder.Make();
     base.addRRect(Skia.RRectXY(Skia.XYWHRect(standX - 11 * k, floorY - 3 * k, 22 * k, 3 * k), 1.5 * k, 1.5 * k));
-    return { clip, pole, base };
+    return { clip: clip.build(), pole: pole.build(), base: base.build() };
   }, [standX, midY, micR, floorY, k]);
 
   /* THE LOUDSPEAKER'S BOX ("the speaker floats with no mount"). The driver is
@@ -425,9 +425,9 @@ export function AnalogChainView({
   const cabB = midY + mouthHalf + 15 * k;
   const board = 4 * k;
   const cabinet = useMemo(() => {
-    const inner = Skia.Path.Make();
+    const inner = Skia.PathBuilder.Make();
     inner.addRect(Skia.XYWHRect(cabX0, cabT, mouthX + 2.6 * k - cabX0, cabB - cabT));
-    const panels = Skia.Path.Make();
+    const panels = Skia.PathBuilder.Make();
     panels.addRect(Skia.XYWHRect(cabX0, cabT, board, cabB - cabT)); // back
     panels.addRect(Skia.XYWHRect(cabX0, cabT, mouthX + 2.6 * k - cabX0, board)); // top
     panels.addRect(Skia.XYWHRect(cabX0, cabB - board, mouthX + 2.6 * k - cabX0, board)); // bottom
@@ -436,20 +436,20 @@ export function AnalogChainView({
     panels.addRect(Skia.XYWHRect(mouthX - 1.4 * k, cabT, board, holeT - cabT)); // baffle above the cut-out
     panels.addRect(Skia.XYWHRect(mouthX - 1.4 * k, holeB, board, cabB - holeB)); // baffle below
     const cx = (cabX0 + mouthX + 2.6 * k) / 2;
-    const stand = Skia.Path.Make();
+    const stand = Skia.PathBuilder.Make();
     stand.addRect(Skia.XYWHRect(cx - 12 * k, cabB, 24 * k, 2 * k)); // top plate
     stand.addRect(Skia.XYWHRect(cx - 2.5 * k, cabB + 2 * k, 5 * k, floorY - 3 * k - (cabB + 2 * k))); // column
     stand.addRRect(Skia.RRectXY(Skia.XYWHRect(cx - 16 * k, floorY - 3 * k, 32 * k, 3 * k), 1 * k, 1 * k)); // base
-    return { inner, panels, stand };
+    return { inner: inner.build(), panels: panels.build(), stand: stand.build() };
   }, [cabT, cabB, board, mouthX, mouthHalf, midY, floorY, k]);
 
   const wirePath = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     // The mic lead hangs: a short sag between the mic's tail and the trace
     // it feeds (cables sag under their own weight — never a ruler line).
     p.moveTo(micX + micLen + 1 * k, midY);
     p.quadTo((micX + micLen + gx0) / 2, midY + 9 * k, gx0, midY);
-    return p;
+    return p.build();
   }, [micX, micLen, gx0, midY, k]);
 
   const bandClip = useMemo(
@@ -484,14 +484,14 @@ export function AnalogChainView({
       if (noise) v += NOISE_FUZZ * (hashIndex(j * 31.7 + 5.3) - 0.5) * 2;
       return v;
     });
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     for (let i = 0; i < pts.length; i += 2) {
       const x = gx0 + pts[i] * gw;
       const y = midY - pts[i + 1] * ampPx;
       if (i === 0) p.moveTo(x, y);
       else p.lineTo(x, y);
     }
-    return p;
+    return p.build();
   }, [phase, wave, amp, distortion, polarity, noise, traceSpan, gx0, gw, midY, ampPx]);
 
   const traceFill = useDerivedValue(() => {
@@ -700,9 +700,9 @@ export function SamplingView({
   const geo = useMemo(() => {
     const xOfT = (t: number) => pad + (t / T) * gw;
     const yOfV = (v: number) => midY - v * A;
-    const input = Skia.Path.Make();
-    const ghost = Skia.Path.Make();
-    const recon = Skia.Path.Make();
+    const input = Skia.PathBuilder.Make();
+    const ghost = Skia.PathBuilder.Make();
+    const recon = Skia.PathBuilder.Make();
     const N = Math.min(1100, Math.max(140, Math.ceil(cyclesShown * 26)));
     for (let i = 0; i <= N; i++) {
       const t = (i / N) * T;
@@ -723,8 +723,8 @@ export function SamplingView({
         recon.lineTo(x, yr);
       }
     }
-    const sticks = Skia.Path.Make();
-    const dots = Skia.Path.Make();
+    const sticks = Skia.PathBuilder.Make();
+    const dots = Skia.PathBuilder.Make();
     const nS = Math.floor(T * sampleRate);
     const dotR = (nS > 240 ? 1.4 : nS > 130 ? 2 : nS > 60 ? 2.6 : 3.3) * k;
     for (let n = 0; n <= nS; n++) {
@@ -734,26 +734,26 @@ export function SamplingView({
       sticks.lineTo(x, topPad + plotH);
       dots.addCircle(x, yOfV(gainIn * Math.sin(2 * Math.PI * freqHz * tn + PHI0)), dotR);
     }
-    return { input, ghost, recon, sticks, dots };
+    return { input: input.build(), ghost: ghost.build(), recon: recon.build(), sticks: sticks.build(), dots: dots.build() };
   }, [T, gw, midY, A, cyclesShown, gainIn, freqHz, fFold, sampleRate, k, plotH, topPad, pad]);
 
   // Sample-clock cursor sweeping the window (per-frame worklets only).
   const cursorLine = useDerivedValue(() => {
     const fr = (phase.value / (2 * Math.PI)) % 1;
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const x = pad + fr * gw;
     p.moveTo(x, topPad);
     p.lineTo(x, topPad + plotH);
-    return p;
+    return p.build();
   }, [phase, gw, topPad, plotH, pad]);
 
   const cursorDot = useDerivedValue(() => {
     const fr = (phase.value / (2 * Math.PI)) % 1;
     const n = Math.floor(fr * T * sampleRate + 1e-9);
     const tn = n / sampleRate;
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     p.addCircle(pad + (tn / T) * gw, midY - gainIn * Math.sin(2 * Math.PI * freqHz * tn + PHI0) * A, 5 * k);
-    return p;
+    return p.build();
   }, [phase, T, sampleRate, gw, midY, gainIn, freqHz, A, k, pad]);
 
   const reconVisible = showRecon || aliasVisible;
@@ -855,7 +855,7 @@ export function FoldView({
   const yOf = (ff: number) => axisY - (ff / nyq) * plotH;
 
   const geo = useMemo(() => {
-    const zig = Skia.Path.Make();
+    const zig = Skia.PathBuilder.Make();
     zig.moveTo(xOf(0), yOf(0));
     let f = 0;
     let up = true;
@@ -866,19 +866,19 @@ export function FoldView({
       f = next;
       up = !up;
     }
-    const marks = Skia.Path.Make();
+    const marks = Skia.PathBuilder.Make();
     for (let m = 1; m * nyq < fMax + 1; m++) {
       marks.moveTo(xOf(m * nyq), plotTop - 2);
       marks.lineTo(xOf(m * nyq), axisY);
     }
-    const zone = Skia.Path.Make();
+    const zone = Skia.PathBuilder.Make();
     zone.addRect(Skia.XYWHRect(xOf(nyq), plotTop - 2, w - pad - xOf(nyq), plotH + 2));
-    const marker = Skia.Path.Make();
+    const marker = Skia.PathBuilder.Make();
     marker.addCircle(xOf(Math.min(freqHz, fMax)), yOf(folded), 4 * k);
-    const guide = Skia.Path.Make();
+    const guide = Skia.PathBuilder.Make();
     guide.moveTo(pad, yOf(folded));
     guide.lineTo(xOf(Math.min(freqHz, fMax)), yOf(folded));
-    return { zig, marks, zone, marker, guide };
+    return { zig: zig.build(), marks: marks.build(), zone: zone.build(), marker: marker.build(), guide: guide.build() };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [w, h, nyq, fMax, freqHz, folded, k]);
 
@@ -945,8 +945,8 @@ export function AAFilterView({
   const attenDb = -20 * Math.log10(Math.max(gainAtInput, 1e-6));
 
   const geo = useMemo(() => {
-    const resp = Skia.Path.Make();
-    const fill = Skia.Path.Make();
+    const resp = Skia.PathBuilder.Make();
+    const fill = Skia.PathBuilder.Make();
     const N = 140;
     const order = slopeDbOct / 6;
     for (let i = 0; i <= N; i++) {
@@ -965,16 +965,16 @@ export function AAFilterView({
     fill.lineTo(xOf(fMax), axisY);
     fill.lineTo(xOf(0), axisY);
     fill.close();
-    const zone = Skia.Path.Make();
+    const zone = Skia.PathBuilder.Make();
     zone.addRect(Skia.XYWHRect(xOf(nyq), plotTop, w - padR - xOf(nyq), plotH));
-    const marker = Skia.Path.Make();
+    const marker = Skia.PathBuilder.Make();
     const fIn = Math.min(freqHz, fMax);
     marker.moveTo(xOf(fIn), plotTop);
     marker.lineTo(xOf(fIn), axisY);
-    const dot = Skia.Path.Make();
+    const dot = Skia.PathBuilder.Make();
     const dbIn = filterOn ? -10 * Math.log10(1 + Math.pow(fIn / cutoffHz, 2 * order)) : 0;
     dot.addCircle(xOf(fIn), yOf(dbIn), 3.6 * k);
-    return { resp, fill, zone, marker, dot };
+    return { resp: resp.build(), fill: fill.build(), zone: zone.build(), marker: marker.build(), dot: dot.build() };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [w, h, nyq, fMax, cutoffHz, slopeDbOct, filterOn, freqHz, k]);
 

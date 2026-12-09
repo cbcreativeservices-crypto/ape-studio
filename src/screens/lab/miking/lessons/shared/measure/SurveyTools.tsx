@@ -102,7 +102,7 @@ function HistoryGraph({ w, h, levels, mins, d, showMean, label }: { w: number; h
   const xOf = (s: number) => L + ((R - L) * s) / total;
   const yOf = (db: number) => T + ((B - T) * (DB_HI - Math.max(DB_LO, Math.min(DB_HI, db)))) / (DB_HI - DB_LO);
   const trace = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     // One point per quarter-second (every 2nd sample) keeps the path light; the max of each pair keeps the peaks.
     for (let i = 0; i < levels.length; i += 2) {
       const v = Math.max(levels[i], levels[i + 1] ?? levels[i]);
@@ -110,11 +110,11 @@ function HistoryGraph({ w, h, levels, mins, d, showMean, label }: { w: number; h
       if (i === 0) p.moveTo(x, yOf(v));
       else p.lineTo(x, yOf(v));
     }
-    return p;
+    return p.build();
   }, [levels, w, h, k]); // eslint-disable-line react-hooks/exhaustive-deps
   const stops = useMemo(pinnedStops, []);
   const grid = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     for (let db = DB_LO; db <= DB_HI; db += 10) {
       p.moveTo(L, yOf(db));
       p.lineTo(R, yOf(db));
@@ -123,7 +123,7 @@ function HistoryGraph({ w, h, levels, mins, d, showMean, label }: { w: number; h
       p.moveTo(xOf(m * 60), T);
       p.lineTo(xOf(m * 60), B);
     }
-    return p;
+    return p.build();
   }, [w, h, k]); // eslint-disable-line react-hooks/exhaustive-deps
   const wx = xOf(mins * 60);
   const iMax = useMemo(() => {
@@ -263,7 +263,7 @@ function ThreeMeters({ w, h, total, bg, source, limit, label }: { w: number; h: 
                 <LinearGradient start={vec(0, T)} end={vec(0, B)} colors={stops.colors} positions={stops.positions} />
               </Rect>
             ) : (
-              <Path path={Skia.Path.Make().addRect(Skia.XYWHRect(b.x - bw / 2, T, bw, B - T))} style="stroke" strokeWidth={2} color="#ff6b5e">
+              <Path path={Skia.PathBuilder.Make().addRect(Skia.XYWHRect(b.x - bw / 2, T, bw, B - T)).build()} style="stroke" strokeWidth={2} color="#ff6b5e">
                 <DashPathEffect intervals={[6, 5]} />
               </Path>
             )}

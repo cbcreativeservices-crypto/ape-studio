@@ -29,7 +29,7 @@ type P2 = readonly [number, number];
 
 /** A smooth closed outline through points (Catmull-Rom as cubics). */
 function closed(points: readonly P2[], tension = 0.5): SkPath {
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   const n = points.length;
   const at = (i: number) => points[(i + n) % n];
   p.moveTo(points[0][0], points[0][1]);
@@ -42,12 +42,12 @@ function closed(points: readonly P2[], tension = 0.5): SkPath {
     p.cubicTo(p1[0] + (p2[0] - p0[0]) * k, p1[1] + (p2[1] - p0[1]) * k, p2[0] - (p3[0] - p1[0]) * k, p2[1] - (p3[1] - p1[1]) * k, p2[0], p2[1]);
   }
   p.close();
-  return p;
+  return p.build();
 }
 
 /** An open smooth stroke through points. */
 function open(points: readonly P2[]): SkPath {
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   const n = points.length;
   const at = (i: number) => points[Math.max(0, Math.min(n - 1, i))];
   p.moveTo(points[0][0], points[0][1]);
@@ -58,7 +58,7 @@ function open(points: readonly P2[]): SkPath {
     const p3 = at(i + 2);
     p.cubicTo(p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6, p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6, p2[0], p2[1]);
   }
-  return p;
+  return p.build();
 }
 
 /* ── the outside: head and neck, shirt, the far arm ── */
@@ -132,29 +132,29 @@ const FALSE_BACK: readonly P2[] = [[-86, 81], [-80, 84.5], [-86, 88]];
 const spineX = (y: number) => -131 - 0.00028 * (y - 90) ** 2;
 
 function poly(pts: readonly P2[]): SkPath {
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   p.moveTo(pts[0][0], pts[0][1]);
   for (const q of pts.slice(1)) p.lineTo(q[0], q[1]);
   p.close();
-  return p;
+  return p.build();
 }
 
 function cutawayPaths() {
   const head = closed(CUT_HEAD, 0.5);
   const shirt = closed(SHIRT, 0.5);
-  const vertebrae = Skia.Path.Make();
+  const vertebrae = Skia.PathBuilder.Make();
   for (let y = -12; y < 620; y += 23) {
     const x = spineX(y + 8);
     vertebrae.addRRect(Skia.RRectXY(Skia.XYWHRect(x - 13, y, 26, 16), 4, 4));
   }
-  const rings = Skia.Path.Make();
+  const rings = Skia.PathBuilder.Make();
   for (let y = 128; y < 370; y += 12) {
     const t = (y - 122) / (372 - 122);
     rings.addCircle(-60 - 15 * t * t - 1, y, 2.6);
   }
   const oesophagus = open([[-99, 110], [-102, 170], [-108, 250], [-114, 340], [-120, 620]]);
-  const hyoid = Skia.Path.Make();
-  hyoid.addOval(Skia.XYWHRect(-71, 64, 18, 7));
+  const hyoid = Skia.PathBuilder.Make();
+  hyoid.addOval(Skia.XYWHRect(-71, 64, 18, 7), false, 1);
   return {
     head,
     shirt,
@@ -189,10 +189,10 @@ function cutawayPaths() {
       p.addPath(poly(FALSE_BACK));
       return p;
     })(),
-    vertebrae,
-    rings,
+    vertebrae: vertebrae.build(),
+    rings: rings.build(),
     oesophagus,
-    hyoid,
+    hyoid: hyoid.build(),
     brow: open([[-28, -76], [-17, -80], [-5, -78]]),
     lidUp: open([[-29, -62], [-21, -66], [-11, -62]]),
     lidLo: open([[-28, -61], [-19, -57.5], [-11, -61]]),
@@ -218,7 +218,7 @@ export type CutawayTint = { pipe: string | null; tract: string | null; nasal: st
 /** The hair as a layer OUTSIDE the skull's contour (crown, back of the head) and, by style, what is
  *  gathered behind (a ponytail, a bun) or falls past the ear (a bob). Nothing inside the section moves. */
 function castHair(style: CastMember['head']['hair']): SkPath {
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   // the layer: from the hairline over the crown down the back of the head, ≈ 9 mm thick (a crop ≈ 5)
   const t = style === 'crop' ? 5 : style === 'bob' ? 14 : 9;
   const c: P2 = [-100, -80];
@@ -234,7 +234,7 @@ function castHair(style: CastMember['head']['hair']): SkPath {
   if (style === 'pony') p.addPath(closed([[-196, -62], [-210, -56], [-220, -20], [-222, 30], [-214, 82], [-204, 98], [-198, 84], [-202, 36], [-202, -12], [-194, -48]], 0.5));
   if (style === 'bun') p.addPath(closed([[-196, -70], [-214, -76], [-228, -60], [-230, -36], [-218, -20], [-200, -22], [-192, -40]], 0.5));
   if (style === 'bob') p.addPath(closed([[-189, -40], [-200, -20], [-196, 20], [-184, 44], [-170, 50], [-176, 20], [-182, -10]], 0.5));
-  return p;
+  return p.build();
 }
 
 /** The cutaway; `tint` lights the airway in the order the steps name it. `who`: drawn as that cast

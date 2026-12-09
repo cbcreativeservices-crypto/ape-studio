@@ -108,7 +108,7 @@ function KeepAwayScene({ w, h, speaker, mic, O, ring, clear, box, label, reflect
   const px = 1 / xf.s;
   const pose = useMemo(() => operatorTop(O.x + 120, O.z + 120, -1), [O.x, O.z]);
   const floor = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     for (let x = Math.ceil(box.u0 / 600) * 600; x < box.u1; x += 600) {
       p.moveTo(x, box.v0);
       p.lineTo(x, box.v1);
@@ -117,7 +117,7 @@ function KeepAwayScene({ w, h, speaker, mic, O, ring, clear, box, label, reflect
       p.moveTo(box.u0, z);
       p.lineTo(box.u1, z);
     }
-    return p;
+    return p.build();
   }, [box]);
   const labels: StaticLabel[] = [
     { id: 'direct', text: 'DIRECT', u: mic.x / 2, v: -90, align: 'center', tone: 'amber' },

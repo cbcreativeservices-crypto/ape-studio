@@ -102,12 +102,12 @@ function DecayGraph({ w, h, samples, floorDb, fits, focus, label }: { w: number;
   const xOf = (t: number) => L + ((R - L) * t) / TMAX;
   const yOf = (db: number) => T + ((B - T) * Math.min(65, Math.max(0, -db))) / 65;
   const curve = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     samples.forEach((s, i) => (i ? p.lineTo(xOf(s.t), yOf(s.db)) : p.moveTo(xOf(s.t), yOf(s.db))));
-    return p;
+    return p.build();
   }, [samples, w, h, k]); // eslint-disable-line react-hooks/exhaustive-deps
   const grid = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     for (let d = 0; d <= 60; d += 10) {
       p.moveTo(L, yOf(-d));
       p.lineTo(R, yOf(-d));
@@ -116,7 +116,7 @@ function DecayGraph({ w, h, samples, floorDb, fits, focus, label }: { w: number;
       p.moveTo(xOf(t), T);
       p.lineTo(xOf(t), B);
     }
-    return p;
+    return p.build();
   }, [w, h, k]); // eslint-disable-line react-hooks/exhaustive-deps
   const range = METRIC_RANGE[focus];
   const fitLine = (m: DecayMetric): ReactElement | null => {

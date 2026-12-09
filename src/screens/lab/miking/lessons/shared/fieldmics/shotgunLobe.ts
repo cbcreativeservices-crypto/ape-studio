@@ -15,7 +15,7 @@ export { shotgunLobe, tubeTransitionHz, SHOTGUN_TUBE_MM, HIGH_POWER, C_SOUND, ha
  *  axis toward `axisDeg` (0° = +u), `radius` mm on axis; band 'low' (the
  *  supercardioid base) or 'high' (the narrower lobe above the upper mids). */
 export function shotgunLobePath(cu: number, cv: number, axisDeg: number, radius: number, band: 'low' | 'high') {
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   const a0 = (axisDeg * Math.PI) / 180;
   for (let i = 0; i <= 120; i++) {
     const t = (i / 120) * 360;
@@ -27,5 +27,5 @@ export function shotgunLobePath(cu: number, cv: number, axisDeg: number, radius:
     else p.lineTo(u, v);
   }
   p.close();
-  return p;
+  return p.build();
 }

@@ -59,7 +59,7 @@ type SkPath = ReturnType<typeof Skia.Path.Make>;
 /** The plate's outline displaced by bend and ring (mm, +y down), rocked. */
 function platePath(bend: number, ring: number, rockDeg: number): SkPath {
   'worklet';
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   const a = (rockDeg * Math.PI) / 180;
   const ca = Math.cos(a);
   const sa = Math.sin(a);
@@ -78,16 +78,16 @@ function platePath(bend: number, ring: number, rockDeg: number): SkPath {
     p.lineTo(q.x, q.y);
   }
   p.close();
-  return p;
+  return p.build();
 }
 
 function restOutline(): SkPath {
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   for (let i = 0; i <= N; i++) {
     if (i === 0) p.moveTo(XS[i], TOP[i]);
     else p.lineTo(XS[i], TOP[i]);
   }
-  return p;
+  return p.build();
 }
 
 const clamp01 = (v: number) => {
@@ -111,7 +111,7 @@ export function CymbalStrike({ w, h, reveal, shown, accessibilityLabel }: Cymbal
     // The stick: from the upper left, its tip on the bow at the strike.
     const tipY = -surfaceHeight(SPEC, STRIKE_X);
     // ③ curved arrows at the edges: the plate rocks on its felts.
-    const rock = Skia.Path.Make();
+    const rock = Skia.PathBuilder.Make();
     for (const s of [-1, 1]) {
       const x = s * (R + 24);
       rock.moveTo(x, -34);
@@ -121,14 +121,14 @@ export function CymbalStrike({ w, h, reveal, shown, accessibilityLabel }: Cymbal
       rock.lineTo(x + s * 8, 24);
     }
     // ④ radiation arcs above and below the plate.
-    const up = Skia.Path.Make();
-    const down = Skia.Path.Make();
+    const up = Skia.PathBuilder.Make();
+    const down = Skia.PathBuilder.Make();
     for (const k of [1, 2, 3]) {
       const r = R * (0.32 + 0.2 * k);
       up.addArc(Skia.XYWHRect(-r, -r - 30, 2 * r, 2 * r), 215, 110);
       down.addArc(Skia.XYWHRect(-r, -r + 40, 2 * r, 2 * r), 35, 110);
     }
-    return { rest, rock, up, down, tipY };
+    return { rest, rock: rock.build(), up: up.build(), down: down.build(), tipY };
   }, []);
   const plate = useDerivedValue(() => {
     const v = reveal.value;

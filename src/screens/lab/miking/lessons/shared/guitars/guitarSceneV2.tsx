@@ -70,12 +70,13 @@ function FlatPick({ sc, view }: { sc: GuitarScene; view: ViewId }) {
   const a = q(h.pick.a);
   const b = q(h.pick.b);
   const t = q(h.pick.tip);
-  const p = Skia.Path.Make();
-  p.moveTo(a.u, a.v);
-  p.quadTo((a.u + b.u) / 2 - (t.u - (a.u + b.u) / 2) * 0.35, (a.v + b.v) / 2 - (t.v - (a.v + b.v) / 2) * 0.35, b.u, b.v);
-  p.quadTo((b.u + t.u) / 2 + (t.v - b.v) * 0.1, (b.v + t.v) / 2 - (t.u - b.u) * 0.1, t.u, t.v);
-  p.quadTo((a.u + t.u) / 2 - (t.v - a.v) * 0.1, (a.v + t.v) / 2 + (t.u - a.u) * 0.1, a.u, a.v);
-  p.close();
+  const pB = Skia.PathBuilder.Make();
+  pB.moveTo(a.u, a.v);
+  pB.quadTo((a.u + b.u) / 2 - (t.u - (a.u + b.u) / 2) * 0.35, (a.v + b.v) / 2 - (t.v - (a.v + b.v) / 2) * 0.35, b.u, b.v);
+  pB.quadTo((b.u + t.u) / 2 + (t.v - b.v) * 0.1, (b.v + t.v) / 2 - (t.u - b.u) * 0.1, t.u, t.v);
+  pB.quadTo((a.u + t.u) / 2 - (t.v - a.v) * 0.1, (a.v + t.v) / 2 + (t.u - a.u) * 0.1, a.u, a.v);
+  pB.close();
+  const p = pB.build();
   return (
     <Group>
       <Path path={p}>
@@ -104,9 +105,10 @@ function FingerPicks({ sc, view }: { sc: GuitarScene; view: ViewId }) {
         const c = P(a.u + (b.u - a.u) * t, a.v + (b.v - a.v) * t);
         const ang = Math.atan2(b.v - a.v, b.u - a.u);
         const r = d.r[d.r.length - 1] + 1.2;
-        const band = Skia.Path.Make();
-        band.addRRect(Skia.RRectXY(Skia.XYWHRect(-3.5, -r, 7, 2 * r), 2, 2));
-        if (i === 0) band.addRRect(Skia.RRectXY(Skia.XYWHRect(2, -r * 0.55, 12, r * 1.1), 4, 4));
+        const bandB = Skia.PathBuilder.Make();
+        bandB.addRRect(Skia.RRectXY(Skia.XYWHRect(-3.5, -r, 7, 2 * r), 2, 2));
+        if (i === 0) bandB.addRRect(Skia.RRectXY(Skia.XYWHRect(2, -r * 0.55, 12, r * 1.1), 4, 4));
+        const band = bandB.build();
         return (
           <Group key={i} transform={[{ translateX: c.u }, { translateY: c.v }, { rotate: ang }]}>
             <Path path={band}>
@@ -133,8 +135,9 @@ function SteelBar({ sc, view }: { sc: GuitarScene; view: ViewId }) {
   const ang = Math.atan2(c.v - a.v, c.u - a.u);
   const len = Math.hypot(c.u - a.u, c.v - a.v);
   const r = b.r;
-  const p = Skia.Path.Make();
-  p.addRRect(Skia.RRectXY(Skia.XYWHRect(0, -r, Math.max(len, 2 * r), 2 * r), r, r));
+  const pB = Skia.PathBuilder.Make();
+  pB.addRRect(Skia.RRectXY(Skia.XYWHRect(0, -r, Math.max(len, 2 * r), 2 * r), r, r));
+  const p = pB.build();
   return (
     <Group transform={[{ translateX: a.u }, { translateY: a.v }, { rotate: ang }]}>
       <Path path={p}>
@@ -152,9 +155,10 @@ function Strap({ sc }: { sc: GuitarScene }) {
   const s = pose.shoulderL;
   const a = pose.strapTo;
   const top = P(s.u - 34, s.v - 10);
-  const p = Skia.Path.Make();
-  p.moveTo(a.u, a.v);
-  p.quadTo((a.u + top.u) / 2 + 30, (a.v + top.v) / 2, top.u, top.v);
+  const pB = Skia.PathBuilder.Make();
+  pB.moveTo(a.u, a.v);
+  pB.quadTo((a.u + top.u) / 2 + 30, (a.v + top.v) / 2, top.u, top.v);
+  const p = pB.build();
   return (
     <Group>
       <Path path={p} style="stroke" strokeWidth={40} strokeCap="round" color="#141519" opacity={0.95} />

@@ -216,7 +216,7 @@ function NavePlan({ w, h, variant, sel, onTap, label }: { w: number; h: number; 
   const xf = useMemo(() => fitXform('top', PLAN_BOX, w, h, 6), [w, h]);
   const items = PLAN_ITEMS.filter((i) => !i.service || variant === 'service');
   const hi = items.find((i) => i.id === sel);
-  const hiPath = hi ? (() => { const p = Skia.Path.Make(); p.addRRect(Skia.RRectXY(Skia.XYWHRect(hi.box.u0, hi.box.v0, hi.box.u1 - hi.box.u0, hi.box.v1 - hi.box.v0), 300, 300)); return p; })() : null;
+  const hiPath = hi ? (() => { const p = Skia.PathBuilder.Make(); p.addRRect(Skia.RRectXY(Skia.XYWHRect(hi.box.u0, hi.box.v0, hi.box.u1 - hi.box.u0, hi.box.v1 - hi.box.v0), 300, 300)); return p.build(); })() : null;
   const labels: StaticLabel[] = items.map((i) => ({ id: i.id, text: i.id === 'case' ? 'ORGAN' : i.id === 'gallery' ? 'GALLERY · ANTIPHONAL' : i.id === 'exits' ? 'PASSAGE · EXITS' : i.id.toUpperCase(), short: i.id === 'gallery' ? 'GALLERY' : undefined, u: i.label.u, v: i.label.v, align: 'center', tone: i.id === sel ? 'amber' : 'muted' }));
   const press = (e: { nativeEvent: { locationX: number; locationY: number } }) => {
     const { u, v } = unproject(xf, e.nativeEvent.locationX, e.nativeEvent.locationY);

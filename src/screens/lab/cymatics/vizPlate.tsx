@@ -778,7 +778,7 @@ export function PlateView(p: PlateViewProps) {
 
 /** A hexagonal nut outline (across-corners radius r), flats top and bottom. */
 function hexNut(cx: number, cy: number, r: number) {
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   for (let k = 0; k < 6; k++) {
     const a = (Math.PI / 3) * k;
     const x = cx + r * Math.cos(a);
@@ -787,7 +787,7 @@ function hexNut(cx: number, cy: number, r: number) {
     else p.lineTo(x, y);
   }
   p.close();
-  return p;
+  return p.build();
 }
 
 /** Intro strip: a pressure wave travelling as compressions / rarefactions of

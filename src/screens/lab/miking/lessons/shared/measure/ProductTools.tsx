@@ -105,16 +105,16 @@ function CycleStrip({ w, h, levels, start, len, label }: { w: number; h: number;
   const xOf = (t: number) => Lx + ((R - Lx) * t) / CYCLE.seconds;
   const yOf = (db: number) => T + ((B - T) * (DB_HI - Math.max(DB_LO, Math.min(DB_HI, db)))) / (DB_HI - DB_LO);
   const trace = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     levels.forEach((v, i) => {
       const x = xOf(i / CYCLE_HZ);
       if (i === 0) p.moveTo(x, yOf(v));
       else p.lineTo(x, yOf(v));
     });
-    return p;
+    return p.build();
   }, [levels, w, h, k]); // eslint-disable-line react-hooks/exhaustive-deps
   const grid = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     for (let db = 0; db <= 20; db += 10) {
       p.moveTo(Lx, yOf(db));
       p.lineTo(R, yOf(db));
@@ -123,7 +123,7 @@ function CycleStrip({ w, h, levels, start, len, label }: { w: number; h: number;
       p.moveTo(xOf(t), T);
       p.lineTo(xOf(t), B);
     }
-    return p;
+    return p.build();
   }, [w, h, k]); // eslint-disable-line react-hooks/exhaustive-deps
   const marks: [number, string][] = [
     [CYCLE.on, 'START'],

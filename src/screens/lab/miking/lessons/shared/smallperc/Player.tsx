@@ -178,7 +178,7 @@ function Arm2DOld({ s, e, w, opacity = 1 }: { s: Pt; e: Pt; w: Pt; opacity?: num
     const hem = len * k;
     // The sleeve: deltoid cap, then straight sides to a square hem.
     const cap = fromD(smoothPathD([A(-50, 0), A(-36, 46), A(8, 56), A(hem * 0.6, 52), A(hem + 30, 50), A(hem + 30, -50), A(hem * 0.6, -52), A(8, -56), A(-36, -48)]));
-    const cut = Skia.Path.Make();
+    const cut = Skia.PathBuilder.Make();
     const c0 = A(hem, -200);
     const c1 = A(hem, 200);
     const c2 = A(hem + 400, 200);
@@ -188,13 +188,13 @@ function Arm2DOld({ s, e, w, opacity = 1 }: { s: Pt; e: Pt; w: Pt; opacity?: num
     cut.lineTo(c2[0], c2[1]);
     cut.lineTo(c3[0], c3[1]);
     cut.close();
-    const sleeve = Skia.Path.MakeFromOp(cap, cut, PathOp.Difference) ?? cap;
+    const sleeve = Skia.Path.MakeFromOp(cap, cut.build(), PathOp.Difference) ?? cap;
     // The bare arm: the shared anatomical outline (owner 2026-10-10) — the
     // elbow's point and crook, the forearm's swell, the narrow wrist.
     const skin = armPath(pt(s[0], s[1]), pt(e[0], e[1]), pt(w[0], w[1]), BARE_ARM);
     // The hem's shadow on the arm just below it.
     const hemShade = Skia.Path.MakeFromOp(skin, (() => {
-      const q = Skia.Path.Make();
+      const q = Skia.PathBuilder.Make();
       const h0 = A(hem - 4, -120);
       const h1 = A(hem - 4, 120);
       const h2 = A(hem + 26, 120);
@@ -204,7 +204,7 @@ function Arm2DOld({ s, e, w, opacity = 1 }: { s: Pt; e: Pt; w: Pt; opacity?: num
       q.lineTo(h2[0], h2[1]);
       q.lineTo(h3[0], h3[1]);
       q.close();
-      return q;
+      return q.build();
     })(), PathOp.Intersect);
     const all = Skia.Path.MakeFromOp(skin, sleeve, PathOp.Union) ?? skin;
     // The sleeve's ROOT melts into the shirt body (owner 2026-10-15: "plug and
@@ -212,7 +212,7 @@ function Arm2DOld({ s, e, w, opacity = 1 }: { s: Pt; e: Pt; w: Pt; opacity?: num
     // the shirt's own outline is the shoulder line — and the cloth lit by the
     // torso's gradient. `root` is where the contour stops (a disc over the
     // shoulder joint, the cap's depth).
-    const root = Skia.Path.Make();
+    const root = Skia.PathBuilder.Make();
     root.addCircle(s[0] + Math.cos(ax) * 6, s[1] + Math.sin(ax) * 6, 62);
     // The view: a side view's shoulder is ≈ 1400 mm up (y < 0); a top view's
     // z is within a metre of the midline.
@@ -227,8 +227,8 @@ function Arm2DOld({ s, e, w, opacity = 1 }: { s: Pt; e: Pt; w: Pt; opacity?: num
     // where the cloth gathers under the arm (side view).
     const own = Math.abs(s[0] - PLAYER.shoulderX) < 1 && (sideView ? Math.abs(s[1] + PLAYER.shoulderH) < 1 : Math.abs(Math.abs(s[1]) - PLAYER.shoulderZ) < 1);
     const shirt = own ? fromD(smoothPathD(sideView ? SIDE_TORSO : TOP_SHOULDERS)) : null;
-    const seam = Skia.Path.Make();
-    const folds = Skia.Path.Make();
+    const seam = Skia.PathBuilder.Make();
+    const folds = Skia.PathBuilder.Make();
     if (shirt) {
       const arc = fromD(smoothPathD([A(30, -47), A(-6, -40), A(-26, -22), A(-31, 0), A(-26, 22), A(-6, 40), A(30, 47)], false));
       seam.addPath(arc); // painted inside the sleeve only
@@ -239,7 +239,7 @@ function Arm2DOld({ s, e, w, opacity = 1 }: { s: Pt; e: Pt; w: Pt; opacity?: num
         folds.addPath(fromD(smoothPathD([A(52, -50 * f), A(hem * 0.6, -38 * f)], false)));
       }
     }
-    return { skin, sleeve, hemShade, all, root, cloth, shirt, seam, folds };
+    return { skin, sleeve, hemShade, all, root: root.build(), cloth, shirt, seam: seam.build(), folds: folds.build() };
   }, [s, e, w]);
   const shade = Math.min(0.6, (1 - Math.max(0, Math.min(1, opacity))) * 1.6);
   return (

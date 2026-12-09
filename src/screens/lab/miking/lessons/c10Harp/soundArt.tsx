@@ -98,7 +98,7 @@ function build(lever: boolean): Built {
  *  −1: the faint opposite extreme it swings to. */
 function stringPath(x: number, y0: number, y1: number, r: number, sign: number, fp: number): SkPath {
   'worklet';
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   const n = 32;
   const pulled = r < 2 ? 1 : 0;
   const env = r < 2 ? 0 : r < 4.5 ? Math.min(1, (r - 2) * 3) : Math.max(0, 1 - (r - 4.5) * 2);
@@ -113,11 +113,11 @@ function stringPath(x: number, y0: number, y1: number, r: number, sign: number, 
     if (j === 0) p.moveTo(x + dx, y);
     else p.lineTo(x + dx, y);
   }
-  return p;
+  return p.build();
 }
 function boardPath(b0: [number, number], b1: [number, number], n: [number, number], a: number): SkPath {
   'worklet';
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   const m = 24;
   for (let j = 0; j <= m; j++) {
     const f = j / m;
@@ -127,7 +127,7 @@ function boardPath(b0: [number, number], b1: [number, number], n: [number, numbe
     if (j === 0) p.moveTo(x, y);
     else p.lineTo(x, y);
   }
-  return p;
+  return p.build();
 }
 
 export function HarpPluckSequence({ w, h, variant, reveal, shown, accessibilityLabel }: { w: number; h: number; variant: VariantId; reveal: SharedValue<number>; shown: number; accessibilityLabel: string }) {

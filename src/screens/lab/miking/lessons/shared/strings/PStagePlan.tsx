@@ -93,18 +93,18 @@ function glyphPaths(g: PlanGlyph, half?: { u: number; v: number }): Record<strin
   if (hit) return hit;
   const o: Record<string, SkPath> = {};
   const rr = (x: number, y: number, w: number, h: number, r: number) => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     p.addRRect(Skia.RRectXY(Skia.XYWHRect(x, y, w, h), r, r));
-    return p;
+    return p.build();
   };
   const tripod = (r: number, a0: number, x = 0) => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     for (let k = 0; k < 3; k++) {
       const a = (k * 2 * Math.PI) / 3 + a0;
       p.moveTo(x, 0);
       p.lineTo(x + Math.cos(a) * r, Math.sin(a) * r);
     }
-    return p;
+    return p.build();
   };
   if (g === 'singer' || g === 'chair') {
     const S = GLYPH.singer;
@@ -269,7 +269,7 @@ function Glyph({ spot, lit, v2 = false, who }: { spot: PlanSpot; lit: boolean; /
 
 /** The stage's downstage edge: a dashed line across the plan. */
 function StageLip({ box, lip }: { box: ViewBox; lip: { axis: 'u' | 'v'; at: number } }) {
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   if (lip.axis === 'u') {
     p.moveTo(lip.at, box.v0 + 40);
     p.lineTo(lip.at, box.v1 - 40);
@@ -278,7 +278,7 @@ function StageLip({ box, lip }: { box: ViewBox; lip: { axis: 'u' | 'v'; at: numb
     p.lineTo(box.u1 - 40, lip.at);
   }
   return (
-    <Path path={p} style="stroke" strokeWidth={10} color="#5d616c">
+    <Path path={p.build()} style="stroke" strokeWidth={10} color="#5d616c">
       <DashPathEffect intervals={[40, 26]} />
     </Path>
   );

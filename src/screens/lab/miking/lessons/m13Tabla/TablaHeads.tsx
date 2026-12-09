@@ -59,12 +59,12 @@ function Head({ d, focus }: { d: TablaDrum; focus: boolean }) {
 }
 
 function cross(u: number, v: number, s: number) {
-  const q = Skia.Path.Make();
+  const q = Skia.PathBuilder.Make();
   q.moveTo(u - s, v);
   q.lineTo(u + s, v);
   q.moveTo(u, v - s);
   q.lineTo(u, v + s);
-  return q;
+  return q.build();
 }
 
 export function TablaHeads({ w, h, focus, press, accessibilityLabel }: { w: number; h: number; focus: 'dayan' | 'bayan'; press: number; accessibilityLabel: string }) {
@@ -75,16 +75,16 @@ export function TablaHeads({ w, h, focus, press, accessibilityLabel }: { w: numb
   // The heel of the hand on the bayan, on the player's side; pressing slides
   // it a little toward the patch (drawing default).
   const heel = useMemo(() => {
-    const q = Skia.Path.Make();
+    const q = Skia.PathBuilder.Make();
     const cv = b.v + BAYAN.headR * (0.78 - 0.18 * press);
     q.addRRect(Skia.RRectXY(Skia.XYWHRect(b.u - 70, cv - 40, 140, 80), 40, 40));
-    return q;
+    return q.build();
   }, [press, b.u, b.v]);
   const ripple = useMemo(() => {
-    const q = Skia.Path.Make();
+    const q = Skia.PathBuilder.Make();
     q.addCircle(b.u, b.v, BAYAN.headR * 0.62);
     q.addCircle(b.u, b.v, BAYAN.headR * 0.84);
-    return q;
+    return q.build();
   }, [b.u, b.v]);
   const labels: StaticLabel[] = [
     { id: 'dayan', text: 'DAYAN · CENTERED', short: 'DAYAN', u: POS.dayan.u, v: -BAYAN.headR - 40, align: 'center', tone: focus === 'dayan' ? undefined : 'muted' },

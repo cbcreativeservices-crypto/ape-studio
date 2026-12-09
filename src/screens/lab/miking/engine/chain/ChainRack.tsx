@@ -81,9 +81,9 @@ export function ChainDisplay({ w, h, spec, picks, check, drawPart, label, access
     return { ok, bad };
   }, [spec, picks, check, n, rowH, iconW, iconH]);
   const frames = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     for (let i = 0; i < n; i++) p.addRRect(Skia.RRectXY(Skia.XYWHRect(ix, top + i * rowH + rowH / 2 - iconH / 2, iconW, iconH), 8, 8));
-    return p;
+    return p.build();
   }, [n, rowH, iconW, iconH]);
   return (
     <View style={{ width: w, height: h }}>
@@ -105,7 +105,7 @@ export function ChainDisplay({ w, h, spec, picks, check, drawPart, label, access
             <Group key={s.id}>
               {part ? drawPart(s.id, part, { x: ix + 4, y: y + 3, w: iconW - 8, h: iconH - 6 }) : null}
               {red.has(s.id) || misfit.has(s.id) ? (
-                <Path path={Skia.Path.Make().addRRect(Skia.RRectXY(Skia.XYWHRect(ix - 2, y - 2, iconW + 4, iconH + 4), 9, 9))} style="stroke" strokeWidth={2} color={red.has(s.id) ? RED : AMBER} />
+                <Path path={Skia.PathBuilder.Make().addRRect(Skia.RRectXY(Skia.XYWHRect(ix - 2, y - 2, iconW + 4, iconH + 4), 9, 9)).build()} style="stroke" strokeWidth={2} color={red.has(s.id) ? RED : AMBER} />
               ) : null}
             </Group>
           );

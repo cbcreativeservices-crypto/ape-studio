@@ -172,13 +172,13 @@ export function cajonLegRegions(plan: SidePlan): { leg: SkPath; nearHide: SkPath
     const L0 = Math.hypot(dl.u - dp.u, dl.v - dp.v) || 1;
     const d = { u: (dl.u - dp.u) / L0, v: (dl.v - dp.v) / L0 };
     const n = { u: -d.v, v: d.u };
-    const past = Skia.Path.Make();
+    const past = Skia.PathBuilder.Make();
     past.moveTo(o.u + n.u * 2000, o.v + n.v * 2000);
     past.lineTo(o.u - n.u * 2000, o.v - n.v * 2000);
     past.lineTo(o.u - n.u * 2000 + d.u * 3000, o.v - n.v * 2000 + d.v * 3000);
     past.lineTo(o.u + n.u * 2000 + d.u * 3000, o.v + n.v * 2000 + d.v * 3000);
     past.close();
-    r = { leg, nearHide: op(leg, past, PathOp.Intersect), beforeFar: unionOf(P.shirt, P.trousersNear) };
+    r = { leg, nearHide: op(leg, past.build(), PathOp.Intersect), beforeFar: unionOf(P.shirt, P.trousersNear) };
     legCache.set(plan, r);
   }
   return r;

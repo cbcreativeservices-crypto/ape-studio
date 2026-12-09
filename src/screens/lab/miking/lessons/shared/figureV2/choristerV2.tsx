@@ -175,10 +175,10 @@ export function choristerPlan(view: ChoirView, facing: 1 | -1 = 1): ChoirPlan {
 
 const COVER: Material = { form: ['#3a3b40', '#26272b', '#1a1b1e', '#0e0f11', '#141518'], pos: [0, 0.2, 0.52, 0.8, 1], rim: '#6e7078', edge: '#050506', deep: '#050506' };
 function flat(pts: Pt[]): SkPath {
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   pts.forEach((q, i) => (i ? p.lineTo(q.u, q.v) : p.moveTo(q.u, q.v)));
   p.close();
-  return p;
+  return p.build();
 }
 const quadCache = new WeakMap<object, SkPath>();
 const quadPath = (f: { quad: Pt[] }) => {
@@ -205,12 +205,12 @@ function Folder({ plan }: { plan: ChoirPlan }) {
                 </Path>
                 <Group clip={p}>
                   {[0.3, 0.5, 0.7].map((t) => {
-                    const l = Skia.Path.Make();
+                    const l = Skia.PathBuilder.Make();
                     const s0 = lerp(a, f.quad[3], t);
                     const s1 = lerp(b, c, t);
                     l.moveTo(s0.u, s0.v);
                     l.lineTo(s1.u, s1.v);
-                    return <Path key={t} path={l} style="stroke" strokeWidth={6} color="#8f8878" opacity={0.25} />;
+                    return <Path key={t} path={l.build()} style="stroke" strokeWidth={6} color="#8f8878" opacity={0.25} />;
                   })}
                 </Group>
               </Group>
@@ -231,9 +231,9 @@ const armCache = new WeakMap<ChoirArm, { sleeve: SkPath; cuff: SkPath; folds: Sk
 function armPathsOf(a: ChoirArm) {
   const hit = armCache.get(a);
   if (hit) return hit;
-  const folds = Skia.Path.Make();
+  const folds = Skia.PathBuilder.Make();
   for (const f of a.folds) folds.addPath(smoothClosed(f, 0.5));
-  const out = { sleeve: smoothClosed(a.sleeve, 0.45), cuff: smoothClosed(a.cuff, 0.3), folds };
+  const out = { sleeve: smoothClosed(a.sleeve, 0.45), cuff: smoothClosed(a.cuff, 0.3), folds: folds.build() };
   armCache.set(a, out);
   return out;
 }
@@ -277,15 +277,16 @@ function rootCut(a: ChoirArm, body: SkPath) {
   const n = P(-du.v, du.u);
   const far = 5000;
   const o = sub(s, mul(du, 6));
-  const half = Skia.Path.Make();
+  const half = Skia.PathBuilder.Make();
   half.moveTo(o.u + n.u * far, o.v + n.v * far);
   half.lineTo(o.u + n.u * far + du.u * far, o.v + n.v * far + du.v * far);
   half.lineTo(o.u - n.u * far + du.u * far, o.v - n.v * far + du.v * far);
   half.lineTo(o.u - n.u * far, o.v - n.v * far);
   half.close();
-  const plane = Skia.Path.Make();
-  plane.addRect(Skia.XYWHRect(s.u - far, s.v - far, 2 * far, 2 * far));
-  const behind = Skia.Path.MakeFromOp(plane, half, PathOp.Difference) ?? Skia.Path.Make();
+  const planeB = Skia.PathBuilder.Make();
+  planeB.addRect(Skia.XYWHRect(s.u - far, s.v - far, 2 * far, 2 * far));
+  const plane = planeB.build();
+  const behind = Skia.Path.MakeFromOp(plane, half.build(), PathOp.Difference) ?? Skia.Path.Make();
   const out = { behindOff: Skia.Path.MakeFromOp(behind, body, PathOp.Difference) ?? behind, plane, from: sub(o, mul(du, 10)), to: add(o, mul(du, 40)) };
   m.set(body, out);
   return out;

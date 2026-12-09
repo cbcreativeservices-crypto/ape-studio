@@ -302,7 +302,7 @@ export function cabPartMark(kind: CabKind, back: Back, view: CabExplorerView, id
 }
 
 function markPath(m: CabMark) {
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   p.setFillType(FillType.EvenOdd);
   for (const sh of m.shapes) {
     if (sh.kind === 'disc') p.addCircle(sh.u, sh.v, sh.r);
@@ -312,7 +312,7 @@ function markPath(m: CabMark) {
       p.close();
     }
   }
-  return p;
+  return p.build();
 }
 
 /** The three lateral spots, in words (centre → dust-cap edge → edge). */

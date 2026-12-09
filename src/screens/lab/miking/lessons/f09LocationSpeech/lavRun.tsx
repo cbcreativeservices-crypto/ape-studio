@@ -16,8 +16,8 @@ import { BODY_DIMS, CHEST_X, NECK_Y } from '../shared/broadcast/bodyWorn.ts';
 
 export function LavRun({ view, from, pack }: { view: ViewId; from: Vec3; pack: Vec3 }) {
   const p = useMemo(() => {
-    const out = Skia.Path.Make();
-    const under = Skia.Path.Make();
+    const out = Skia.PathBuilder.Make();
+    const under = Skia.PathBuilder.Make();
     const X = CHEST_X;
     const belt = NECK_Y + 520;
     const packTop = pack.y - BODY_DIMS.packH.mm / 2 - 7;
@@ -43,7 +43,7 @@ export function LavRun({ view, from, pack }: { view: ViewId; from: Vec3; pack: V
       under.cubicTo(X - 10, -190, -120, -236, pack.x + 30, pack.z - 30);
       under.lineTo(pack.x + 4, pack.z);
     }
-    return { out, under };
+    return { out: out.build(), under: under.build() };
   }, [view, from, pack]);
   return (
     <Group>

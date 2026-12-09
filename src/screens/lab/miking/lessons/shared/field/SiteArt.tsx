@@ -217,7 +217,7 @@ function Tree({ f, view, seed }: { f: Extract<SiteFeature, { kind: 'tree' }>; vi
   return (
     <Group>
       {/* The trunk's shadow on the ground. */}
-      <Path path={Skia.Path.Make().addOval(Skia.XYWHRect(cx - T * 3.2, -T * 0.25, T * 6.4, T * 0.6))} color="#000000" opacity={0.35} />
+      <Path path={Skia.PathBuilder.Make().addOval(Skia.XYWHRect(cx - T * 3.2, -T * 0.25, T * 6.4, T * 0.6), false, 1).build()} color="#000000" opacity={0.35} />
       <Path path={elev.limbs}>
         <LinearGradient start={vec(cx - R, 0)} end={vec(cx + R, 0)} colors={['#5e4a37', '#3b2d21', '#241a12']} />
       </Path>

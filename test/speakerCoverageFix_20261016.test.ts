@@ -74,13 +74,14 @@ test('the colour ramp: about 20 dB from red to black (the legend says so)', () =
 
 test('side view: the field, wavefronts and beam rays are painted inside the room AIR (no ray through the floor)', () => {
   const s = body('SideCoverageView');
-  assert.match(s, /Skia\.Path\.MakeFromOp\(airBox, solids, PathOp\.Difference\)/);
+  // 2026-12-09: paths are built with Skia.PathBuilder, so `solids` is a builder until .build().
+  assert.match(s, /Skia\.Path\.MakeFromOp\(airBox, solids(?:\.build\(\))?, PathOp\.Difference\)/);
   const clip = s.slice(s.indexOf('<Group clip={geo.air}>'), s.indexOf('</Group>', s.indexOf('<Group clip={geo.air}>')));
   for (const part of ['heat.map', '<WavefrontRings', 'geo.wedgeFill', 'geo.axisLine', 'geo.boxBeams', 'geo.delayWedge', 'geo.rearWedge', '<AlignmentOverlay'])
     assert.ok(clip.includes(part), `${part} inside the air clip`);
   assert.match(s, /<Group clip=\{roomClip\}>/, 'nothing drawn past the room');
   // sloped seating stands on solid risers (no floating chairs)
-  assert.match(s, /riser\.lineTo\(s\.x - hw, s\.y\)/);
+  assert.match(s, /riserB?\.lineTo\(s\.x - hw, s\.y\)/);
 });
 
 test('top view: wavefronts and aim cues stay in the house; the band is house plan figures at true size', () => {

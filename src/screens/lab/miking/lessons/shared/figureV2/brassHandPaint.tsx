@@ -62,9 +62,9 @@ export type BrassHandArt = {
 };
 
 const many = (ps: SkPath[]): SkPath => {
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   for (const q of ps) p.addPath(q);
-  return p;
+  return p.build();
 };
 
 /** A nail's outline: a rounded oblong (superellipse). */
@@ -128,13 +128,13 @@ function handSide(fore: Pt, L = 500): SkPath {
   const s = P(-f.v, f.u);
   const W = 34;
   const sleeve = [P(s.u * W, s.v * W), P(s.u * W - f.u * L, s.v * W - f.v * L), P(-s.u * W - f.u * L, -s.v * W - f.v * L), P(-s.u * W, -s.v * W)];
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   p.moveTo(sleeve[0].u, sleeve[0].v);
   for (let i = 1; i < 4; i++) p.lineTo(sleeve[i].u, sleeve[i].v);
   p.close();
-  const all = Skia.Path.Make();
+  const all = Skia.PathBuilder.Make();
   all.addRect(Skia.XYWHRect(-600, -600, 1200, 1200));
-  return op(all, p, PathOp.Difference);
+  return op(all.build(), p.build(), PathOp.Difference);
 }
 
 /** The lit edge of a mass for the light L. */

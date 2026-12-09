@@ -86,11 +86,11 @@ function PluckSequenceCanvas({ sc, w, h, reveal, pickMm, label }: { sc: GuitarSc
     const y0 = g.stringYs(0)[k];
     const yN = g.stringYs(g.L)[k];
     const yAt = (x: number) => y0 + ((yN - y0) * x) / g.L;
-    const pulled = Skia.Path.Make();
+    const pulled = Skia.PathBuilder.Make();
     pulled.moveTo(0, yAt(0));
     pulled.lineTo(pickMm, yAt(pickMm) + A);
     pulled.lineTo(g.L, yAt(g.L));
-    const env = Skia.Path.Make();
+    const env = Skia.PathBuilder.Make();
     for (const s of [-1, 1]) {
       for (let i = 0; i <= 60; i++) {
         const x = (g.L * i) / 60;
@@ -99,21 +99,21 @@ function PluckSequenceCanvas({ sc, w, h, reveal, pickMm, label }: { sc: GuitarSc
         else env.lineTo(x, y);
       }
     }
-    const rest = Skia.Path.Make();
+    const rest = Skia.PathBuilder.Make();
     rest.moveTo(0, yAt(0));
     rest.lineTo(g.L, yAt(g.L));
     // The radiating rings: round the top's moving region and the opening.
-    const ringsTop = Skia.Path.Make();
+    const ringsTop = Skia.PathBuilder.Make();
     const topC = sp.body.pot ? { x: sp.body.pot.cx.mm, y: 0 } : sp.cone ? { x: sp.cone.x.mm, y: 0 } : { x: sp.body.xLower.mm + 20, y: 0 };
     const topR = sp.body.pot ? sp.body.pot.d.mm / 2 : sp.cone ? sp.cone.d.mm / 2 : g.lowerH * 0.72;
-    for (const kk of [1.08, 1.24, 1.42]) ringsTop.addOval(Skia.XYWHRect(topC.x - topR * kk, -topR * kk * 0.92, topR * 2 * kk, topR * 2 * kk * 0.92));
-    const ringsHole = Skia.Path.Make();
-    if (sp.opening.kind === 'round' || sp.opening.kind === 'oval') for (const kk of [1.5, 2.1]) ringsHole.addOval(Skia.XYWHRect(g.hole.x - g.hole.r * kk, -g.hole.r2 * kk, g.hole.r * 2 * kk, g.hole.r2 * 2 * kk));
+    for (const kk of [1.08, 1.24, 1.42]) ringsTop.addOval(Skia.XYWHRect(topC.x - topR * kk, -topR * kk * 0.92, topR * 2 * kk, topR * 2 * kk * 0.92), false, 1);
+    const ringsHole = Skia.PathBuilder.Make();
+    if (sp.opening.kind === 'round' || sp.opening.kind === 'oval') for (const kk of [1.5, 2.1]) ringsHole.addOval(Skia.XYWHRect(g.hole.x - g.hole.r * kk, -g.hole.r2 * kk, g.hole.r * 2 * kk, g.hole.r2 * 2 * kk), false, 1);
     if (sp.opening.kind === 'coverplate' && sp.opening.ports) for (const s of [-1, 1]) ringsHole.addCircle(sp.opening.ports.x.mm, s * sp.opening.ports.y.mm, sp.opening.ports.d.mm * 0.8);
-    if (sp.opening.kind === 'fholes') for (const s of [-1, 1]) ringsHole.addOval(Skia.XYWHRect(sp.opening.x.mm - 70, s * (sp.opening.d2?.mm ?? 60) - 22, 140, 44));
-    const front = Skia.Path.Make();
-    front.addOval(Skia.XYWHRect(topC.x - topR, -topR * 0.92, topR * 2, topR * 2 * 0.92));
-    return { pulled, env, rest, ringsTop, ringsHole, topC, topR, front, y0: yAt(pickMm) };
+    if (sp.opening.kind === 'fholes') for (const s of [-1, 1]) ringsHole.addOval(Skia.XYWHRect(sp.opening.x.mm - 70, s * (sp.opening.d2?.mm ?? 60) - 22, 140, 44), false, 1);
+    const front = Skia.PathBuilder.Make();
+    front.addOval(Skia.XYWHRect(topC.x - topR, -topR * 0.92, topR * 2, topR * 2 * 0.92), false, 1);
+    return { pulled: pulled.build(), env: env.build(), rest: rest.build(), ringsTop: ringsTop.build(), ringsHole: ringsHole.build(), topC, topR, front: front.build(), y0: yAt(pickMm) };
   }, [sc, k, pickMm, A]); // eslint-disable-line react-hooks/exhaustive-deps
   // Each event fades in as the reveal reaches it (and stays once shown).
   const o2 = useDerivedValue(() => Math.max(0, Math.min(1, reveal.value - 1)));
@@ -144,14 +144,14 @@ function PluckSequenceCanvas({ sc, w, h, reveal, pickMm, label }: { sc: GuitarSc
   const liveString = useDerivedValue(() => {
     const t = ring.value;
     const amp = A * Math.exp(-2.4 * t) * Math.cos(2 * Math.PI * 7 * t);
-    const q = Skia.Path.Make();
+    const q = Skia.PathBuilder.Make();
     for (let i = 0; i <= 48; i++) {
       const x = (LL * i) / 48;
       const y = sy0 + ((syN - sy0) * x) / LL + amp * Math.sin((Math.PI * x) / LL);
       if (i === 0) q.moveTo(x, y);
       else q.lineTo(x, y);
     }
-    return q;
+    return q.build();
   });
   const liveO = useDerivedValue(() => (ring.value < 1 ? o2.value : 0));
   // ④ SOUND LEAVES as fronts moving OUT from the driven top (three, then
@@ -227,17 +227,17 @@ function PluckSequenceCanvas({ sc, w, h, reveal, pickMm, label }: { sc: GuitarSc
 }
 
 function tri(x: number, y: number) {
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   p.moveTo(x, y);
   p.lineTo(x - 11, y + 24);
   p.lineTo(x + 11, y + 24);
   p.close();
-  return p;
+  return p.build();
 }
 function brk(x: number, w: number) {
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   p.addRRect(Skia.RRectXY(Skia.XYWHRect(x - 14, -w / 2 - 6, 28, w + 12), 6, 6));
-  return p;
+  return p.build();
 }
 
 /* ── one ideal string, shape n ── */
@@ -248,17 +248,17 @@ export function StringShapesCanvas({ w, h, n, swing, pFrac, label, endWords, pic
   const xf = useMemo(() => fitXform('side', box, w, h, 6), [w, h]); // eslint-disable-line react-hooks/exhaustive-deps
   const textScale = useStageTextScale();
   const curve = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     for (let i = 0; i <= 160; i++) {
       const s = i / 160;
       const y = -A * swing * modeShape(n, s);
       if (i === 0) p.moveTo(s * L, y);
       else p.lineTo(s * L, y);
     }
-    return p;
+    return p.build();
   }, [n, swing]);
   const ghost = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     for (const sg of [-1, 1]) {
       for (let i = 0; i <= 160; i++) {
         const s = i / 160;
@@ -267,7 +267,7 @@ export function StringShapesCanvas({ w, h, n, swing, pFrac, label, endWords, pic
         else p.lineTo(s * L, y);
       }
     }
-    return p;
+    return p.build();
   }, [n]);
   const still = stillPoints(n);
   const pickY = -A * swing * modeShape(n, pFrac);
@@ -306,9 +306,9 @@ export function StringShapesCanvas({ w, h, n, swing, pFrac, label, endWords, pic
   );
 }
 function endPost(x: number) {
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   p.addRRect(Skia.RRectXY(Skia.XYWHRect(x - 12, -34, 24, 68), 6, 6));
-  return p;
+  return p.build();
 }
 
 /**
@@ -341,10 +341,10 @@ function BanjoSection({ sc, headZ }: { sc: GuitarScene; headZ: (x: number) => nu
   const p = useMemo(() => {
     const T = 16; // rim thickness
     const TR = 14; // tone ring height
-    const rim = Skia.Path.Make();
-    const ring = Skia.Path.Make();
-    const hoop = Skia.Path.Make();
-    const hooks = Skia.Path.Make();
+    const rim = Skia.PathBuilder.Make();
+    const ring = Skia.PathBuilder.Make();
+    const hoop = Skia.PathBuilder.Make();
+    const hooks = Skia.PathBuilder.Make();
     for (const s of [-1, 1]) {
       const xo = cx + s * R; // the rim's outer face
       const xi = cx + s * (R - T);
@@ -358,7 +358,7 @@ function BanjoSection({ sc, headZ }: { sc: GuitarScene; headZ: (x: number) => nu
       hooks.lineTo(xo + s * 5, reso ? -D * 0.42 : -D * 0.3);
     }
     // The head: over the tone ring, its skirt turned down inside the hoop.
-    const skirt = Skia.Path.Make();
+    const skirt = Skia.PathBuilder.Make();
     for (const s of [-1, 1]) {
       const xo = cx + s * R;
       skirt.moveTo(xo - s * 8, 0);
@@ -388,24 +388,24 @@ function BanjoSection({ sc, headZ }: { sc: GuitarScene; headZ: (x: number) => nu
       bowl.close();
     }
     // The dowel stick through the pot, from the neck heel to the tail side.
-    const dowel = Skia.Path.Make();
+    const dowel = Skia.PathBuilder.Make();
     dowel.addRRect(Skia.RRectXY(Skia.XYWHRect(cx - R - 14, -D * 0.6, 2 * R + 28, 12), 4, 4));
-    const heel = Skia.Path.Make();
+    const heel = Skia.PathBuilder.Make();
     heel.moveTo(cx + R, -6);
     heel.lineTo(cx + R + 60, 8);
     heel.lineTo(cx + R + 60, 22);
     heel.lineTo(cx + R, 22);
     heel.close();
-    return { rim, ring, hoop, hooks, skirt, flange, bowl, dowel, heel };
+    return { rim: rim.build(), ring: ring.build(), hoop: hoop.build(), hooks: hooks.build(), skirt: skirt.build(), flange, bowl, dowel: dowel.build(), heel: heel.build() };
   }, [cx, R, D, reso]);
   const zb = headZ(0);
-  const bridge = Skia.Path.Make();
+  const bridge = Skia.PathBuilder.Make();
   bridge.moveTo(-5, zb);
   bridge.lineTo(5, zb);
   bridge.lineTo(1.5, zb + 16);
   bridge.lineTo(-1.5, zb + 16);
   bridge.close();
-  const strings = Skia.Path.Make();
+  const strings = Skia.PathBuilder.Make();
   strings.moveTo(cx - R + 60, 10);
   strings.lineTo(0, zb + 16);
   strings.lineTo(cx + R + 60, 22);
@@ -426,8 +426,8 @@ function BanjoSection({ sc, headZ }: { sc: GuitarScene; headZ: (x: number) => nu
       <Path path={p.hoop} color="#d9dce3" />
       <Path path={p.skirt} style="stroke" strokeWidth={3} color="#e9e2cf" />
       <Path path={p.heel} color="#5d2e15" />
-      <Path path={strings} style="stroke" strokeWidth={1.6} color="#e4e8ef" />
-      <Path path={bridge} color="#e7c48a" />
+      <Path path={strings.build()} style="stroke" strokeWidth={1.6} color="#e4e8ef" />
+      <Path path={bridge.build()} color="#e7c48a" />
     </Group>
   );
 }
@@ -449,7 +449,7 @@ function WhereCanvas({ sc, w, h, regionId, swing, label }: { sc: GuitarScene; w:
   // The section: the top's lowest motion as a smooth bulge round the bridge
   // (a simplified picture), the back still, the opening as a gap.
   const section = useMemo(() => {
-    const top = Skia.Path.Make();
+    const top = Skia.PathBuilder.Make();
     const A = 26 * swing;
     for (let i = 0; i <= 120; i++) {
       const x = g.tail + ((g.edge - g.tail) * i) / 120;
@@ -459,14 +459,14 @@ function WhereCanvas({ sc, w, h, regionId, swing, label }: { sc: GuitarScene; w:
       if (i === 0) top.moveTo(x, z);
       else top.lineTo(x, z);
     }
-    const back = Skia.Path.Make();
+    const back = Skia.PathBuilder.Make();
     back.moveTo(g.tail, -D);
     back.lineTo(g.edge, -D);
     back.moveTo(g.tail, -D);
     back.lineTo(g.tail, 0);
     back.moveTo(g.edge, -D);
     back.lineTo(g.edge, 0);
-    return { top, back };
+    return { top: top.build(), back: back.build() };
   }, [sc, swing, topC, spread]); // eslint-disable-line react-hooks/exhaustive-deps
   const regions = sc.variant ? (sp.opening.kind === 'head' ? ['head', 'strings'] : ['top', 'hole', 'strings']) : [];
   const lit = regionId.split('.').pop() ?? regionId;
@@ -532,11 +532,11 @@ function WhereCanvas({ sc, w, h, regionId, swing, label }: { sc: GuitarScene; w:
 }
 function stringsBand(sc: GuitarScene) {
   const g = sc.g;
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   const x0 = g.fret12 - 90;
   const x1 = Math.min(g.L, g.fret12 + 160);
   p.addRRect(Skia.RRectXY(Skia.XYWHRect(x0, -g.boardHalf(x0) - 14, x1 - x0, g.boardHalf(x0) * 2 + 28), 14, 14));
-  return p;
+  return p.build();
 }
 
 /* ═══════════════════════════════ the page ═══════════════════════════════ */

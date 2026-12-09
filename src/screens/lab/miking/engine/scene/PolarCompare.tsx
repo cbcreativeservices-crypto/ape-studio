@@ -45,13 +45,13 @@ export function PolarCompare({ w, h, typeId, pattern, angle, label }: { w: numbe
     return p;
   }, [pattern, cx, cy, R]);
   const ring = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     for (const f of [0.25, 0.5, 0.75, 1]) p.addCircle(cx, cy, R * f);
-    return p;
+    return p.build();
   }, [cx, cy, R]);
   const nulls = isModelled(pattern) ? nullAngles(pattern) : [];
   const nullPath = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     for (const n of nulls) {
       for (const s of [1, -1]) {
         const a = ((n * Math.PI) / 180) * s;
@@ -59,7 +59,7 @@ export function PolarCompare({ w, h, typeId, pattern, angle, label }: { w: numbe
         p.lineTo(cx + R * 1.08 * Math.cos(a), cy - R * 1.08 * Math.sin(a));
       }
     }
-    return p;
+    return p.build();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [nulls.join(','), cx, cy, R]);
   const a = (angle * Math.PI) / 180;

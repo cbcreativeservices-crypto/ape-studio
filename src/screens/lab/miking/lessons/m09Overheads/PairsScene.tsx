@@ -53,7 +53,7 @@ function micXf(view: ViewId, c: Capsule) {
 }
 
 function lobe(view: ViewId, c: Capsule) {
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   const aim = aimVec(c.pose.az, c.pose.el);
   const cu = c.pose.p.x;
   const cv = vOf(view, c.pose.p);
@@ -67,7 +67,7 @@ function lobe(view: ViewId, c: Capsule) {
     else p.lineTo(u, v);
   }
   p.close();
-  return p;
+  return p.build();
 }
 
 export function PairsScene({ w, h, view, box, pair, typeId, source, accessibilityLabel, labels = [] }: { w: number; h: number; view: ViewId; box: ViewBox; pair: Pair; typeId: string; source: Vec3; accessibilityLabel: string; labels?: StaticLabel[] }) {

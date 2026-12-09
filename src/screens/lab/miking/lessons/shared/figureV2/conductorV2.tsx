@@ -388,15 +388,16 @@ function rootOf(a: CondArm, body: SkPath) {
   const n = P(-du.v, du.u);
   const far = 5000;
   const o = sub(s, mul(du, 6));
-  const half = Skia.Path.Make();
+  const half = Skia.PathBuilder.Make();
   half.moveTo(o.u + n.u * far, o.v + n.v * far);
   half.lineTo(o.u + n.u * far + du.u * far, o.v + n.v * far + du.v * far);
   half.lineTo(o.u - n.u * far + du.u * far, o.v - n.v * far + du.v * far);
   half.lineTo(o.u - n.u * far, o.v - n.v * far);
   half.close();
-  const plane = Skia.Path.Make();
-  plane.addRect(Skia.XYWHRect(s.u - far, s.v - far, 2 * far, 2 * far));
-  const behind = Skia.Path.MakeFromOp(plane, half, PathOp.Difference) ?? Skia.Path.Make();
+  const planeB = Skia.PathBuilder.Make();
+  planeB.addRect(Skia.XYWHRect(s.u - far, s.v - far, 2 * far, 2 * far));
+  const plane = planeB.build();
+  const behind = Skia.Path.MakeFromOp(plane, half.build(), PathOp.Difference) ?? Skia.Path.Make();
   const out = { behindOff: Skia.Path.MakeFromOp(behind, body, PathOp.Difference) ?? behind, plane, from: sub(o, mul(du, 20)), to: add(o, mul(du, 64)) };
   rootCache.set(a, out);
   return out;
@@ -488,17 +489,18 @@ const underCache = new WeakMap<CondPlan, SkPath>();
 function underArms(plan: CondPlan): SkPath {
   const hit = underCache.get(plan);
   if (hit) return hit;
-  const p = Skia.Path.Make();
+  const pB = Skia.PathBuilder.Make();
   for (const a of [plan.arms.R, plan.arms.L]) {
     const s = Math.sign(a.elbow.u - a.shoulder.u) || 1;
     const A = add(a.shoulder, P(-s * 28, 70));
     const B = add(a.elbow, P(-s * 36, 0));
     // (down to just below the armpit, the cut's lower end easing back out to the back's own side line)
     const pts = [A, B, P(B.u + s * 400, B.v), P(B.u + s * 400, A.v + 120), P(A.u + s * 14, A.v + 120), P(A.u + s * 2, A.v + 60)];
-    p.moveTo(pts[0].u, pts[0].v);
-    for (const q of pts.slice(1)) p.lineTo(q.u, q.v);
-    p.close();
+    pB.moveTo(pts[0].u, pts[0].v);
+    for (const q of pts.slice(1)) pB.lineTo(q.u, q.v);
+    pB.close();
   }
+  const p = pB.build();
   underCache.set(plan, p);
   return p;
 }

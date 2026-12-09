@@ -325,16 +325,16 @@ const BOOM_LIT = '#d4d8e0';
 const BOOM_LIT_OFF = P(-1.5, -2);
 
 const many = (ps: SkPath[]): SkPath => {
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   for (const q of ps) p.addPath(q);
-  return p;
+  return p.build();
 };
 const polyPath = (q: Poly): SkPath => {
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   p.moveTo(q[0].u, q[0].v);
   for (let i = 1; i < q.length; i++) p.lineTo(q[i].u, q[i].v);
   p.close();
-  return p;
+  return p.build();
 };
 
 /** The pole's straight band from `a0` to `a1` mm along its axis (+ toward the viewer), half-width `h`: no ends. */
@@ -355,12 +355,12 @@ function tubeSides(a0: number, a1: number): SkPath {
   const c0 = poleEndLittleBackAxisAt(a0);
   const c1 = poleEndLittleBackAxisAt(a1);
   const n = ACROSS;
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   for (const s of [1, -1]) {
     p.moveTo(c0.u + n.u * POLE_R * s, c0.v + n.v * POLE_R * s);
     p.lineTo(c1.u + n.u * POLE_R * s, c1.v + n.v * POLE_R * s);
   }
-  return p;
+  return p.build();
 }
 
 const IDENTITY: LightMap = { a: 1, b: 0, c: 0, d: 1 };
@@ -402,9 +402,9 @@ function build(a: PoleHandEndLittleBackArt, a0: number, a1: number, M: LightMap,
   const all = unionOf(body, fingers);
   const sec = POLE_END_LITTLE_BACK_SECTION;
   // (without its own sleeve, the lines stop at the cuff's rim)
-  const big = Skia.Path.Make();
+  const big = Skia.PathBuilder.Make();
   big.addRect(Skia.XYWHRect(-400, -400, 800, 800));
-  const noSleeve = sleeveOn ? null : op(big, cut, PathOp.Difference);
+  const noSleeve = sleeveOn ? null : op(big.build(), cut, PathOp.Difference);
   // (the scene pole's lit band, carried into the drawing's frame — the scene offsets it on the PAGE)
   const litOff = mv(M, BOOM_LIT_OFF.u, BOOM_LIT_OFF.v);
   const near = tube(0, a1, POLE_R);

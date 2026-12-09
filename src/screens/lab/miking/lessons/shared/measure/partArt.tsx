@@ -100,13 +100,13 @@ function NoMark({ b }: { b: Box }) {
   const r = Math.min(b.w, b.h) * 0.4;
   const cx = b.x + b.w / 2;
   const cy = b.y + b.h / 2;
-  const slash = Skia.Path.Make();
+  const slash = Skia.PathBuilder.Make();
   slash.moveTo(cx - r * 0.7, cy - r * 0.7);
   slash.lineTo(cx + r * 0.7, cy + r * 0.7);
   return (
     <Group>
       <Circle cx={cx} cy={cy} r={r} style="stroke" strokeWidth={3} color="#ff6b5e" />
-      <Path path={slash} style="stroke" strokeWidth={3} color="#ff6b5e" />
+      <Path path={slash.build()} style="stroke" strokeWidth={3} color="#ff6b5e" />
     </Group>
   );
 }

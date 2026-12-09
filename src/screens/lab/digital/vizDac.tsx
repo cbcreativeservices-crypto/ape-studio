@@ -158,7 +158,7 @@ export function ReconstructionView({
   // ③/④ — the continuous band-limited curve (exact for sine content).
   const recon = useDerivedValue(() => {
     const ph = phase.value;
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const N = 150;
     for (let i = 0; i <= N; i++) {
       const u = i / N;
@@ -166,14 +166,14 @@ export function ReconstructionView({
       if (i === 0) p.moveTo(x0 + u * pw, y);
       else p.lineTo(x0 + u * pw, y);
     }
-    return p;
+    return p.build();
   }, [phase, pw, mid, amp]);
 
   // ② — zero-order hold: each value HELD until the next clock edge. Corners
   // deliberately square; the smooth curve visibly never touches them.
   const zoh = useDerivedValue(() => {
     const segs = heldSegments(phase.value, SPAN, -1, DT, (_k, th) => Math.sin(th), 0);
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     let prevY = mid;
     for (let i = 0; i < segs.length; i += 4) {
       const xa = x0 + segs[i] * pw;
@@ -186,47 +186,47 @@ export function ReconstructionView({
       p.lineTo(x0 + segs[i + 1] * pw, y);
       prevY = y;
     }
-    return p;
+    return p.build();
   }, [phase, pw, mid, amp]);
 
   // ① — stems + dots (two paths: stroke vs fill), one per sample instant.
   const stems = useDerivedValue(() => {
     const s = sampleInstants(phase.value, SPAN, -1, DT);
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     for (let i = 0; i < s.length; i += 3) {
       const x = x0 + s[i] * pw;
       p.moveTo(x, mid);
       p.lineTo(x, mid - amp * Math.sin(s[i + 1]));
     }
-    return p;
+    return p.build();
   }, [phase, pw, mid, amp]);
   const dots = useDerivedValue(() => {
     const s = sampleInstants(phase.value, SPAN, -1, DT);
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     for (let i = 0; i < s.length; i += 3) p.addCircle(x0 + s[i] * pw, mid - amp * Math.sin(s[i + 1]), 3.4);
-    return p;
+    return p.build();
   }, [phase, pw, mid, amp]);
 
   // X-ray chrome: the DAC clock ticks (they mark the sample instants, so they
   // travel with them) + the filter-response inset (static).
   const clockTicks = useDerivedValue(() => {
     const s = sampleInstants(phase.value, SPAN, -1, DT);
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     for (let i = 0; i < s.length; i += 3) {
       const x = x0 + s[i] * pw;
       p.moveTo(x, h - 10);
       p.lineTo(x, h - 4);
     }
-    return p;
+    return p.build();
   }, [phase, pw, h]);
   const inset = useMemo(() => {
     const bx = w - 88;
     const by = 6;
     const bw = 80;
     const bh = 34;
-    const box = Skia.Path.Make();
+    const box = Skia.PathBuilder.Make();
     box.addRRect(Skia.RRectXY(Skia.XYWHRect(bx, by, bw, bh), 4, 4));
-    const curve = Skia.Path.Make();
+    const curve = Skia.PathBuilder.Make();
     // Lowpass response: flat passband, then the analog rolloff.
     const N = 40;
     for (let i = 0; i <= N; i++) {
@@ -237,7 +237,7 @@ export function ReconstructionView({
       if (i === 0) curve.moveTo(x, y);
       else curve.lineTo(x, y);
     }
-    return { box, curve };
+    return { box: box.build(), curve: curve.build() };
   }, [w]);
 
   return (
@@ -300,8 +300,8 @@ export function DacChainStrip({ width, running, height = 76 }: { width: number; 
   const bx = (i: number) => pad + i * (bw + gap);
 
   const chrome = useMemo(() => {
-    const boxes = Skia.Path.Make();
-    const arrows = Skia.Path.Make();
+    const boxes = Skia.PathBuilder.Make();
+    const arrows = Skia.PathBuilder.Make();
     for (let i = 0; i < 6; i++) {
       boxes.addRRect(Skia.RRectXY(Skia.XYWHRect(bx(i), by, bw, bh), 5, 5));
       if (i < 5) {
@@ -313,7 +313,7 @@ export function DacChainStrip({ width, running, height = 76 }: { width: number; 
         arrows.lineTo(ax + gap - 3.5, cy + 2.5);
       }
     }
-    return { boxes, arrows };
+    return { boxes: boxes.build(), arrows: arrows.build() };
   }, [w, h]);
 
   // Static glyphs (all inside useMemo — nothing per-frame).
@@ -341,8 +341,8 @@ export function DacChainStrip({ width, running, height = 76 }: { width: number; 
     }
 
     // 1 · CLOCKED VALUES — lollipop samples on a clock baseline.
-    const clocked = Skia.Path.Make();
-    const clockedDots = Skia.Path.Make();
+    const clocked = Skia.PathBuilder.Make();
+    const clockedDots = Skia.PathBuilder.Make();
     clocked.moveTo(gx(1), gBot);
     clocked.lineTo(gx(1) + gw, gBot);
     for (let n = 0; n < 5; n++) {
@@ -354,14 +354,14 @@ export function DacChainStrip({ width, running, height = 76 }: { width: number; 
     }
 
     // 2 · DAC ELEMENT — the converter triangle.
-    const dac = Skia.Path.Make();
+    const dac = Skia.PathBuilder.Make();
     dac.moveTo(gx(2), gTop + 1);
     dac.lineTo(gx(2) + gw, gMid);
     dac.lineTo(gx(2), gBot - 1);
     dac.close();
 
     // 3 · STEPPED INTERMEDIATE — the mini ZOH staircase.
-    const step = Skia.Path.Make();
+    const step = Skia.PathBuilder.Make();
     for (let n = 0; n < 6; n++) {
       const xA = gx(3) + (n / 6) * gw;
       const xB = gx(3) + ((n + 1) / 6) * gw;
@@ -373,8 +373,8 @@ export function DacChainStrip({ width, running, height = 76 }: { width: number; 
 
     // 4 · RECONSTRUCTION FILTER — the step→smooth transition happens HERE:
     // stepped on the way in, continuous on the way out.
-    const filtIn = Skia.Path.Make();
-    const filtOut = Skia.Path.Make();
+    const filtIn = Skia.PathBuilder.Make();
+    const filtOut = Skia.PathBuilder.Make();
     const half = gw / 2;
     for (let n = 0; n < 3; n++) {
       const xA = gx(4) + (n / 3) * half;
@@ -393,7 +393,7 @@ export function DacChainStrip({ width, running, height = 76 }: { width: number; 
     }
 
     // 5 · ANALOG OUT — the continuous waveform.
-    const out = Skia.Path.Make();
+    const out = Skia.PathBuilder.Make();
     for (let i = 0; i <= 30; i++) {
       const t = i / 30;
       const x = gx(5) + t * gw;
@@ -401,7 +401,7 @@ export function DacChainStrip({ width, running, height = 76 }: { width: number; 
       if (i === 0) out.moveTo(x, y);
       else out.lineTo(x, y);
     }
-    return { bits1, bits0, clocked, clockedDots, dac, step, filtIn, filtOut, out };
+    return { bits1, bits0, clocked: clocked.build(), clockedDots: clockedDots.build(), dac: dac.build(), step: step.build(), filtIn: filtIn.build(), filtOut: filtOut.build(), out: out.build() };
   }, [w, h]);
 
   // The traveling signal pulse — one pass per phase revolution, eased.
@@ -475,25 +475,26 @@ export function ImagesView({ width, os, height = 158 }: { width: number; os: 1 |
 
   const paths = useMemo(() => {
     // Baseband hump (0..B) — fill + stroke.
-    const base = Skia.Path.Make();
-    base.moveTo(xOf(0), baseY - humpH * ampAt(0));
+    const baseB = Skia.PathBuilder.Make();
+    baseB.moveTo(xOf(0), baseY - humpH * ampAt(0));
     const NB = 50;
     for (let i = 1; i <= NB; i++) {
       const f = (i / NB) * IMG_B;
-      base.lineTo(xOf(f), baseY - humpH * ampAt(f / IMG_B));
+      baseB.lineTo(xOf(f), baseY - humpH * ampAt(f / IMG_B));
     }
+    const base = baseB.build();
     const baseFill = base.copy();
     baseFill.lineTo(xOf(IMG_B), baseY);
     baseFill.lineTo(xOf(0), baseY);
     baseFill.close();
 
     // Spectral images around os·fs and 2·os·fs (the sampled signal's mirrors).
-    const images = Skia.Path.Make();
-    const imagesFill = Skia.Path.Make();
+    const images = Skia.PathBuilder.Make();
+    const imagesFill = Skia.PathBuilder.Make();
     for (const m of [1, 2]) {
       const c = m * os;
       if (c - IMG_B > IMG_FMAX) continue;
-      const fill = Skia.Path.Make();
+      const fill = Skia.PathBuilder.Make();
       let started = false;
       const N = 60;
       for (let i = 0; i <= N; i++) {
@@ -512,13 +513,13 @@ export function ImagesView({ width, os, height = 158 }: { width: number; os: 1 |
       }
       fill.lineTo(xOf(Math.min(IMG_FMAX, c + IMG_B)), baseY);
       fill.close();
-      imagesFill.addPath(fill);
+      imagesFill.addPath(fill.build());
     }
 
     // Reconstruction filter response: unity through the audio band, down to
     // zero by the first image's lower edge (os·fs − B). At 1× that is a
     // cliff; at 8× a long gentle slope — the whole argument.
-    const filter = Skia.Path.Make();
+    const filter = Skia.PathBuilder.Make();
     const roll0 = IMG_B;
     const roll1 = Math.max(IMG_B + 0.06, os - IMG_B);
     const NF = 130;
@@ -533,7 +534,7 @@ export function ImagesView({ width, os, height = 158 }: { width: number; os: 1 |
     }
 
     // Axis + ticks at 0, band edge, os·fs, 2·os·fs.
-    const axis = Skia.Path.Make();
+    const axis = Skia.PathBuilder.Make();
     axis.moveTo(0, baseY);
     axis.lineTo(w, baseY);
     for (const f of [0, IMG_B, os, 2 * os]) {
@@ -541,7 +542,7 @@ export function ImagesView({ width, os, height = 158 }: { width: number; os: 1 |
       axis.moveTo(xOf(f), baseY);
       axis.lineTo(xOf(f), baseY + 5);
     }
-    return { base, baseFill, images, imagesFill, filter, axis };
+    return { base, baseFill, images: images.build(), imagesFill: imagesFill.build(), filter: filter.build(), axis: axis.build() };
   }, [w, h, os]);
 
   return (
@@ -614,8 +615,8 @@ export function IspView({
     const gain = target / Math.max(1e-6, maxSin); // sine amplitude in FS units
     const A = yFS * gain;
 
-    const curve = Skia.Path.Make();
-    const over = Skia.Path.Make(); // the arcs beyond ±0 dBFS
+    const curve = Skia.PathBuilder.Make();
+    const over = Skia.PathBuilder.Make(); // the arcs beyond ±0 dBFS
     let overOpen = false;
     let peakX = x0;
     let peakV = 0;
@@ -638,8 +639,8 @@ export function IspView({
       }
     }
 
-    const stems = Skia.Path.Make();
-    const dots = Skia.Path.Make();
+    const stems = Skia.PathBuilder.Make();
+    const dots = Skia.PathBuilder.Make();
     for (let n = 0; n < NS; n++) {
       const x = x0 + n * sp;
       const y = mid - A * Math.sin(2 * Math.PI * ratio * n + phi);
@@ -647,7 +648,7 @@ export function IspView({
       stems.lineTo(x, y);
       dots.addCircle(x, y, 3);
     }
-    return { curve, over, stems, dots, peakX, peakY: mid - yFS * peakV, clip: gain > 1 };
+    return { curve: curve.build(), over: over.build(), stems: stems.build(), dots: dots.build(), peakX, peakY: mid - yFS * peakV, clip: gain > 1 };
   }, [w, h, ratio, phaseDeg, mid, yFS, sp]);
 
   // Breathing marker on the true peak — red when it exceeds 0 dBFS. Capture
@@ -655,9 +656,9 @@ export function IspView({
   const peakX = geo.peakX;
   const peakY = geo.peakY;
   const marker = useDerivedValue(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     p.addCircle(peakX, peakY, 4.4 + 1.5 * Math.sin(pulse.value));
-    return p;
+    return p.build();
   }, [pulse, peakX, peakY]);
 
   return (
@@ -733,38 +734,38 @@ export function JitterView({
   // slid under them, so each sample was re-measured on every frame.
   const idealTicks = useDerivedValue(() => {
     const s = sampleInstants(phase.value, SPAN, -1, DT);
-    const ideal = Skia.Path.Make();
+    const ideal = Skia.PathBuilder.Make();
     for (let i = 0; i < s.length; i += 3) {
       const x = x0 + s[i] * pw;
       ideal.moveTo(x, yIdeal - 6);
       ideal.lineTo(x, yIdeal + 6);
     }
-    return ideal;
+    return ideal.build();
   }, [phase, pw, periodic, dPx]);
   const jitTicks = useDerivedValue(() => {
     const s = sampleInstants(phase.value, SPAN, -1, DT);
-    const jit = Skia.Path.Make();
+    const jit = Skia.PathBuilder.Make();
     for (let i = 0; i < s.length; i += 3) {
       const xj = x0 + s[i] * pw + jitterOf(s[i + 2], periodic) * dPx;
       jit.moveTo(xj, yJit - 6);
       jit.lineTo(xj, yJit + 6);
     }
-    return jit;
+    return jit.build();
   }, [phase, pw, periodic, dPx]);
   const drift = useDerivedValue(() => {
     const s = sampleInstants(phase.value, SPAN, -1, DT);
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     for (let i = 0; i < s.length; i += 3) {
       const x = x0 + s[i] * pw;
       p.moveTo(x, yIdeal + 6);
       p.lineTo(x + jitterOf(s[i + 2], periodic) * dPx, yJit - 6);
     }
-    return p;
+    return p.build();
   }, [phase, pw, periodic, dPx]);
 
   const wave = useDerivedValue(() => {
     const ph = phase.value;
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const N = 150;
     for (let i = 0; i <= N; i++) {
       const u = i / N;
@@ -772,7 +773,7 @@ export function JitterView({
       if (i === 0) p.moveTo(x0 + u * pw, y);
       else p.lineTo(x0 + u * pw, y);
     }
-    return p;
+    return p.build();
   }, [phase, pw, mid, amp]);
 
   // Amplitude-error whiskers: value read at the WRONG instant vs the right
@@ -781,7 +782,7 @@ export function JitterView({
   // the wave at θ − d·SPAN/pw.
   const whiskers = useDerivedValue(() => {
     const s = sampleInstants(phase.value, SPAN, -1, DT);
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     for (let i = 0; i < s.length; i += 3) {
       const x = x0 + s[i] * pw;
       const th = s[i + 1];
@@ -791,13 +792,13 @@ export function JitterView({
       p.lineTo(x, yJ);
       p.addCircle(x, yJ, 2.5);
     }
-    return p;
+    return p.build();
   }, [phase, pw, periodic, dPx, mid, amp]);
   const idealDots = useDerivedValue(() => {
     const s = sampleInstants(phase.value, SPAN, -1, DT);
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     for (let i = 0; i < s.length; i += 3) p.addCircle(x0 + s[i] * pw, mid - amp * Math.sin(s[i + 1]), 2);
-    return p;
+    return p.build();
   }, [phase, pw, mid, amp]);
 
   return (

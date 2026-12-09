@@ -29,14 +29,14 @@ export function PairComb({ w, h, dtMs, gA, gB, sEff, label }: { w: number; h: nu
   const xOf = (f: number) => padL + (Math.log10(f / F0) / Math.log10(F1 / F0)) * gw;
   const yOf = (d: number) => padT + ((TOP - d) / (TOP - COMB_FLOOR_DB)) * gh;
   const { curve, ticks, grid } = useMemo(() => {
-    const c = Skia.Path.Make();
+    const c = Skia.PathBuilder.Make();
     for (let i = 0; i < 256; i++) {
       const f = F0 * Math.pow(F1 / F0, i / 255);
       const d = combDb(f, dtMs, gA, gB, sEff);
       if (i === 0) c.moveTo(padL + (i / 255) * gw, yOf(d));
       else c.lineTo(padL + (i / 255) * gw, yOf(d));
     }
-    const t = Skia.Path.Make();
+    const t = Skia.PathBuilder.Make();
     if (Math.abs(dtMs) * C20 >= EQUAL_PATH_MM) {
       for (const f of notchesHz(dtMs, sEff, F1, 64)) {
         if (f < F0) continue;
@@ -44,7 +44,7 @@ export function PairComb({ w, h, dtMs, gA, gB, sEff, label }: { w: number; h: nu
         t.lineTo(xOf(f), padT + gh);
       }
     }
-    const g = Skia.Path.Make();
+    const g = Skia.PathBuilder.Make();
     for (const f of [100, 1000, 10000]) {
       g.moveTo(xOf(f), padT);
       g.lineTo(xOf(f), padT + gh);
@@ -53,7 +53,7 @@ export function PairComb({ w, h, dtMs, gA, gB, sEff, label }: { w: number; h: nu
       g.moveTo(padL, yOf(d));
       g.lineTo(padL + gw, yOf(d));
     }
-    return { curve: c, ticks: t, grid: g };
+    return { curve: c.build(), ticks: t.build(), grid: g.build() };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dtMs, gA, gB, sEff, w, h]);
   const fill = useMemo(() => {

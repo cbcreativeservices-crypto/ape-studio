@@ -78,9 +78,9 @@ const toneOf = (t?: Tube['tone']) => (t === 'nickel' ? NICKEL : t === 'dark' ? D
 
 /** A stroke-only item from a polyline (screen mm). */
 const strokeItem = (pts: P2[], color: string, w: number, opacity = 1): Item => {
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   pts.forEach(([u, v], i) => (i === 0 ? p.moveTo(u, v) : p.lineTo(u, v)));
-  return { path: p, stroke: { color, w, opacity }, box: bbox(pts) };
+  return { path: p.build(), stroke: { color, w, opacity }, box: bbox(pts) };
 };
 
 /** A length of tube: outline, metal, lower shade, upper-left highlight. */
@@ -105,13 +105,14 @@ function bellItems(P: HornPose, pr: Proj): Item[] {
     }
     return out;
   };
-  const body = Skia.Path.Make();
+  const bodyB = Skia.PathBuilder.Make();
   const all: P2[] = [];
   for (let i = 0; i < prof.length - 1; i++) {
     const h = hull([...ring(prof[i][0], prof[i][1]), ...ring(prof[i + 1][0], prof[i + 1][1])]);
-    body.addPath(polyPath(h));
+    bodyB.addPath(polyPath(h));
     all.push(...h);
   }
+  const body = bodyB.build();
   const box = bbox(all);
   const out: Item[] = [];
   out.push({ path: body, stroke: { color: OUTLINE, w: 2.4 }, box });

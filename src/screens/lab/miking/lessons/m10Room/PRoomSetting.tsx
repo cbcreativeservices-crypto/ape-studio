@@ -90,12 +90,12 @@ const LABEL_AT: Record<string, Partial<Record<ViewId, { u: number; v: number; al
 };
 
 function markPath(ms: Mark[]) {
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   for (const m of ms) {
     if (m.kind === 'rect') p.addRRect(Skia.RRectXY(Skia.XYWHRect(m.u0, m.v0, m.u1 - m.u0, m.v1 - m.v0), 60, 60));
     else p.addCircle(m.u, m.v, m.r);
   }
-  return p;
+  return p.build();
 }
 
 function hit(ms: Mark[], u: number, v: number, tol: number): boolean {
@@ -119,9 +119,9 @@ function FloorWedge({ view, at, faces }: { view: ViewId; at: { x: number; y: num
 /** The wedge's side profile (the elevation views). */
 function FloorWedgeSide({ view, at, faces }: { view: ViewId; at: { x: number; y: number; z: number }; faces: { x: number; z: number } }) {
   const parts = useMemo(() => {
-    const cab = Skia.Path.Make();
-    const grille = Skia.Path.Make();
-    const holes = Skia.Path.Make();
+    const cab = Skia.PathBuilder.Make();
+    const grille = Skia.PathBuilder.Make();
+    const holes = Skia.PathBuilder.Make();
     if (view === 'top') {
       cab.addRRect(Skia.RRectXY(Skia.XYWHRect(-150, -280, 300, 560), 18, 18));
       grille.addRRect(Skia.RRectXY(Skia.XYWHRect(-40, -258, 176, 516), 14, 14));
@@ -136,7 +136,7 @@ function FloorWedgeSide({ view, at, faces }: { view: ViewId; at: { x: number; y:
       grille.moveTo(160, -128);
       grille.lineTo(-52, -318);
     }
-    return { cab, grille, holes };
+    return { cab: cab.build(), grille: grille.build(), holes: holes.build() };
   }, [view]);
   const ang = Math.atan2(faces.z, faces.x);
   const v = view === 'top' ? at.z : at.y;

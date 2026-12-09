@@ -153,9 +153,9 @@ export function KeysPlan({ w, h, rig, scene, wedges, highlight, onTap, shortOf, 
   const cablePaths = useMemo(
     () =>
       cables.map((k) => {
-        const p = Skia.Path.Make();
+        const p = Skia.PathBuilder.Make();
         k.pts.forEach((q, i) => (i ? p.lineTo(q.u, q.v) : p.moveTo(q.u, q.v)));
-        return { k, p };
+        return { k, p: p.build() };
       }),
     [cables],
   );

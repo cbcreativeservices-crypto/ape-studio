@@ -71,39 +71,42 @@ function buildHandheldMic(gr: number, len: number) {
   const topW = gr * 0.74; // handle half-width under the ring (Ø 37 on a Ø 51 ball)
   const botW = gr * 0.47; // handle half-width at the tail (Ø 24)
   const tailTop = y1 - gr * 0.5; // the XLR end collar begins
-  const grille = Skia.Path.Make();
-  grille.moveTo(-skirtX, skirtTop);
-  grille.arcToOval(Skia.XYWHRect(-gr, -gr, gr * 2, gr * 2), 150, 240, false);
-  grille.lineTo(gr * 0.84, ringTop);
-  grille.lineTo(-gr * 0.84, ringTop);
-  grille.close();
-  const ring = Skia.Path.Make();
+  const grilleB = Skia.PathBuilder.Make();
+  grilleB.moveTo(-skirtX, skirtTop);
+  grilleB.arcToOval(Skia.XYWHRect(-gr, -gr, gr * 2, gr * 2), 150, 240, false);
+  grilleB.lineTo(gr * 0.84, ringTop);
+  grilleB.lineTo(-gr * 0.84, ringTop);
+  grilleB.close();
+  const grille = grilleB.build();
+  const ring = Skia.PathBuilder.Make();
   ring.addRRect(Skia.RRectXY(Skia.XYWHRect(-gr * 0.86, ringTop - gr * 0.02, gr * 1.72, ringBot - ringTop + gr * 0.02), gr * 0.05, gr * 0.05));
   // The handle: concave taper (quick at the top, then nearly straight).
-  const body = Skia.Path.Make();
+  const bodyB = Skia.PathBuilder.Make();
   const hl = tailTop - ringBot;
-  body.moveTo(-topW, ringBot);
-  body.cubicTo(-topW * 0.93, ringBot + hl * 0.28, -botW * 1.08, ringBot + hl * 0.55, -botW, tailTop);
-  body.lineTo(botW, tailTop);
-  body.cubicTo(botW * 1.08, ringBot + hl * 0.55, topW * 0.93, ringBot + hl * 0.28, topW, ringBot);
-  body.close();
+  bodyB.moveTo(-topW, ringBot);
+  bodyB.cubicTo(-topW * 0.93, ringBot + hl * 0.28, -botW * 1.08, ringBot + hl * 0.55, -botW, tailTop);
+  bodyB.lineTo(botW, tailTop);
+  bodyB.cubicTo(botW * 1.08, ringBot + hl * 0.55, topW * 0.93, ringBot + hl * 0.28, topW, ringBot);
+  bodyB.close();
+  const body = bodyB.build();
   // The XLR end collar: a hair narrower, a parting groove, a rounded end.
-  const tail = Skia.Path.Make();
-  tail.addRRect(Skia.RRectXY(Skia.XYWHRect(-botW * 0.96, tailTop, botW * 1.92, y1 - tailTop), gr * 0.1, gr * 0.1));
-  const grooves = Skia.Path.Make();
+  const tailB = Skia.PathBuilder.Make();
+  tailB.addRRect(Skia.RRectXY(Skia.XYWHRect(-botW * 0.96, tailTop, botW * 1.92, y1 - tailTop), gr * 0.1, gr * 0.1));
+  const tail = tailB.build();
+  const grooves = Skia.PathBuilder.Make();
   grooves.moveTo(-botW * 0.95, tailTop + (y1 - tailTop) * 0.32);
   grooves.lineTo(botW * 0.95, tailTop + (y1 - tailTop) * 0.32);
   // Woven-wire mesh: a fine diagonal weave, clipped to the grille.
   const mesh = crossHatch(-gr, -gr, gr, ringTop, Math.max(0.9, gr * 0.115));
   // The skirt's top edge (where the ball's dome meets its straight wall).
-  const seam = Skia.Path.Make();
+  const seam = Skia.PathBuilder.Make();
   seam.moveTo(-skirtX * 0.99, skirtTop);
   seam.quadTo(0, skirtTop + gr * 0.12, skirtX * 0.99, skirtTop);
-  const shadow = Skia.Path.Make();
+  const shadow = Skia.PathBuilder.Make();
   shadow.addPath(grille);
   shadow.addPath(body);
   shadow.addPath(tail);
-  return { grille, ring, body, tail, grooves, mesh, seam, shadow, y0, y1, ringTop };
+  return { grille, ring: ring.build(), body, tail, grooves: grooves.build(), mesh, seam: seam.build(), shadow: shadow.build(), y0, y1, ringTop };
 }
 
 /** Total drawn length of a handheld, front tip → tail (layout helper). */
@@ -190,49 +193,55 @@ function buildCondenserMic(hr: number, bodyLen: number) {
   const bodyTop = headBot - hr * 0.06;
   const bodyBot = bodyTop + bodyLen;
 
-  const head: SkPathT = Skia.Path.Make();
-  head.addRRect(Skia.RRectXY(Skia.XYWHRect(-hr, headTop, hr * 2, headH), hr * 0.62, hr * 0.62));
+  const headB = Skia.PathBuilder.Make();
+  headB.addRRect(Skia.RRectXY(Skia.XYWHRect(-hr, headTop, hr * 2, headH), hr * 0.62, hr * 0.62));
+  const head: SkPathT = headB.build();
 
   // Dual-layer wire mesh: verticals + horizontals, clipped to the basket by
   // drawing them only within the rounded-rect's inset.
-  const mesh: SkPathT = Skia.Path.Make();
+  const meshB = Skia.PathBuilder.Make();
   const mx = hr * 0.84;
   const myTop = headTop + hr * 0.2;
   const myBot = headBot - hr * 0.2;
   for (let i = -3; i <= 3; i++) {
     const px = (i / 3.4) * mx;
     const shrink = Math.sqrt(Math.max(0, 1 - Math.pow(px / (hr * 1.02), 2)));
-    mesh.moveTo(px, myTop + hr * 0.12 * (1 - shrink));
-    mesh.lineTo(px, myBot - hr * 0.12 * (1 - shrink));
+    meshB.moveTo(px, myTop + hr * 0.12 * (1 - shrink));
+    meshB.lineTo(px, myBot - hr * 0.12 * (1 - shrink));
   }
   for (let i = -4; i <= 4; i++) {
     const py = (i / 4.6) * (headH / 2 - hr * 0.16);
     const hw = mx * Math.sqrt(Math.max(0, 1 - Math.pow(py / (headH / 2), 2) * 0.35));
-    mesh.moveTo(-hw, py);
-    mesh.lineTo(hw, py);
+    meshB.moveTo(-hw, py);
+    meshB.lineTo(hw, py);
   }
+  const mesh: SkPathT = meshB.build();
 
   // Body: a stadium with a squared shoulder under the basket.
-  const body: SkPathT = Skia.Path.Make();
-  body.addRRect(
+  const bodyB = Skia.PathBuilder.Make();
+  bodyB.addRRect(
     Skia.RRectXY(Skia.XYWHRect(-bodyW, bodyTop, bodyW * 2, bodyLen), bodyW * 0.34, bodyW * 0.34),
   );
+  const body: SkPathT = bodyB.build();
   // Shoulder collar where basket meets body.
-  const collar: SkPathT = Skia.Path.Make();
-  collar.addRRect(
+  const collarB = Skia.PathBuilder.Make();
+  collarB.addRRect(
     Skia.RRectXY(Skia.XYWHRect(-hr * 0.94, headBot - hr * 0.1, hr * 1.88, hr * 0.3), hr * 0.1, hr * 0.1),
   );
+  const collar: SkPathT = collarB.build();
   // Badge band + the two small pad / roll-off switch dots below it.
-  const badge: SkPathT = Skia.Path.Make();
+  const badgeB = Skia.PathBuilder.Make();
   const badgeY = bodyTop + bodyLen * 0.34;
-  badge.addRRect(
+  badgeB.addRRect(
     Skia.RRectXY(Skia.XYWHRect(-bodyW * 0.52, badgeY, bodyW * 1.04, hr * 0.2), hr * 0.06, hr * 0.06),
   );
+  const badge: SkPathT = badgeB.build();
   // XLR base collar at the tail.
-  const base: SkPathT = Skia.Path.Make();
-  base.addRRect(
+  const baseB = Skia.PathBuilder.Make();
+  baseB.addRRect(
     Skia.RRectXY(Skia.XYWHRect(-bodyW * 0.82, bodyBot - hr * 0.34, bodyW * 1.64, hr * 0.34), hr * 0.08, hr * 0.08),
   );
+  const base: SkPathT = baseB.build();
   return {
     head,
     mesh,
@@ -350,15 +359,16 @@ export function CondenserMic({
 const LIT = (r: number) => ({ start: vec(r, 0), end: vec(-r, 0) });
 
 function crossHatch(x0: number, y0: number, x1: number, y1: number, step: number): SkPathT {
-  const p: SkPathT = Skia.Path.Make();
+  const pB = Skia.PathBuilder.Make();
   const w = x1 - x0;
   const h = y1 - y0;
   for (let d = -h; d < w; d += step) {
-    p.moveTo(x0 + d, y0);
-    p.lineTo(x0 + d + h, y1);
-    p.moveTo(x0 + d + h, y0);
-    p.lineTo(x0 + d, y1);
+    pB.moveTo(x0 + d, y0);
+    pB.lineTo(x0 + d + h, y1);
+    pB.moveTo(x0 + d + h, y0);
+    pB.lineTo(x0 + d, y1);
   }
+  const p: SkPathT = pB.build();
   return p;
 }
 
@@ -367,39 +377,46 @@ function buildKickDynamic(r: number, len: number) {
   // short body tapering to the XLR tail with a stand-adapter collar.
   const gl = len * 0.47;
   const sh = Math.min(gl * 0.7, r * 0.55); // where the dome meets the straight basket
-  const grille: SkPathT = Skia.Path.Make();
-  grille.moveTo(-r * 0.97, gl);
-  grille.lineTo(-r, sh);
-  grille.cubicTo(-r, sh * 0.32, -r * 0.6, 0, 0, 0);
-  grille.cubicTo(r * 0.6, 0, r, sh * 0.32, r, sh);
-  grille.lineTo(r * 0.97, gl);
-  grille.close();
+  const grilleB = Skia.PathBuilder.Make();
+  grilleB.moveTo(-r * 0.97, gl);
+  grilleB.lineTo(-r, sh);
+  grilleB.cubicTo(-r, sh * 0.32, -r * 0.6, 0, 0, 0);
+  grilleB.cubicTo(r * 0.6, 0, r, sh * 0.32, r, sh);
+  grilleB.lineTo(r * 0.97, gl);
+  grilleB.close();
+  const grille: SkPathT = grilleB.build();
   const mesh = crossHatch(-r, 0, r, gl, Math.max(1.2, r * 0.13));
-  const ring: SkPathT = Skia.Path.Make();
-  ring.addRRect(Skia.RRectXY(Skia.XYWHRect(-r, gl - r * 0.04, r * 2, r * 0.16), r * 0.05, r * 0.05));
+  const ringB = Skia.PathBuilder.Make();
+  ringB.addRRect(Skia.RRectXY(Skia.XYWHRect(-r, gl - r * 0.04, r * 2, r * 0.16), r * 0.05, r * 0.05));
+  const ring: SkPathT = ringB.build();
   const b0 = gl + r * 0.12;
   const tailTop = len - r * 0.3;
-  const body: SkPathT = Skia.Path.Make();
-  body.moveTo(-r * 0.94, b0);
-  body.cubicTo(-r * 0.92, b0 + (tailTop - b0) * 0.55, -r * 0.66, tailTop - r * 0.06, -r * 0.5, tailTop);
-  body.lineTo(r * 0.5, tailTop);
-  body.cubicTo(r * 0.66, tailTop - r * 0.06, r * 0.92, b0 + (tailTop - b0) * 0.55, r * 0.94, b0);
-  body.close();
-  const collar: SkPathT = Skia.Path.Make();
+  const bodyB = Skia.PathBuilder.Make();
+  bodyB.moveTo(-r * 0.94, b0);
+  bodyB.cubicTo(-r * 0.92, b0 + (tailTop - b0) * 0.55, -r * 0.66, tailTop - r * 0.06, -r * 0.5, tailTop);
+  bodyB.lineTo(r * 0.5, tailTop);
+  bodyB.cubicTo(r * 0.66, tailTop - r * 0.06, r * 0.92, b0 + (tailTop - b0) * 0.55, r * 0.94, b0);
+  bodyB.close();
+  const body: SkPathT = bodyB.build();
+  const collarB = Skia.PathBuilder.Make();
   const cy = b0 + (tailTop - b0) * 0.42;
-  collar.addRRect(Skia.RRectXY(Skia.XYWHRect(-r * 0.86, cy, r * 1.72, r * 0.15), r * 0.04, r * 0.04));
-  const tail: SkPathT = Skia.Path.Make();
-  tail.addRRect(Skia.RRectXY(Skia.XYWHRect(-r * 0.4, tailTop - r * 0.02, r * 0.8, len - tailTop + r * 0.02), r * 0.09, r * 0.09));
-  const grooves: SkPathT = Skia.Path.Make();
+  collarB.addRRect(Skia.RRectXY(Skia.XYWHRect(-r * 0.86, cy, r * 1.72, r * 0.15), r * 0.04, r * 0.04));
+  const collar: SkPathT = collarB.build();
+  const tailB = Skia.PathBuilder.Make();
+  tailB.addRRect(Skia.RRectXY(Skia.XYWHRect(-r * 0.4, tailTop - r * 0.02, r * 0.8, len - tailTop + r * 0.02), r * 0.09, r * 0.09));
+  const tail: SkPathT = tailB.build();
+  const groovesB = Skia.PathBuilder.Make();
   for (const t of [0.35, 0.65]) {
     const y = tailTop + (len - tailTop) * t;
-    grooves.moveTo(-r * 0.38, y);
-    grooves.lineTo(r * 0.38, y);
+    groovesB.moveTo(-r * 0.38, y);
+    groovesB.lineTo(r * 0.38, y);
   }
-  const shadow: SkPathT = Skia.Path.Make();
-  shadow.addPath(grille);
-  shadow.addPath(body);
-  shadow.addPath(tail);
+  const grooves: SkPathT = groovesB.build();
+  const shadowB = Skia.PathBuilder.Make();
+  shadowB.addPath(grille);
+  shadowB.addPath(body);
+  shadowB.addPath(tail);
+  const shadow: SkPathT = shadowB.build();
   return { grille, mesh, ring, body, collar, tail, grooves, shadow, gl, sh, b0, tailTop };
 }
 
@@ -458,28 +475,35 @@ function buildSdc(r: number, len: number) {
   // ≈ 12 % from the tail. The capsule end is the origin, the XLR end +y.
   const gl = len * 0.18;
   const vl = len * 0.065;
-  const grille: SkPathT = Skia.Path.Make();
-  grille.addRRect(Skia.RRectXY(Skia.XYWHRect(-r * 0.97, 0, r * 1.94, gl), r * 0.3, r * 0.3));
+  const grilleB = Skia.PathBuilder.Make();
+  grilleB.addRRect(Skia.RRectXY(Skia.XYWHRect(-r * 0.97, 0, r * 1.94, gl), r * 0.3, r * 0.3));
+  const grille: SkPathT = grilleB.build();
   const mesh = crossHatch(-r, 0, r, gl, Math.max(0.8, r * 0.17));
   // The vent band and its slots (seen on the near side: 3 across).
-  const vent: SkPathT = Skia.Path.Make();
-  vent.addRect(Skia.XYWHRect(-r * 0.97, gl, r * 1.94, vl));
-  const slots: SkPathT = Skia.Path.Make();
-  for (const k of [-0.6, -0.2, 0.2, 0.6]) slots.addRRect(Skia.RRectXY(Skia.XYWHRect(r * k - r * 0.1, gl + vl * 0.22, r * 0.2, vl * 0.56), r * 0.08, r * 0.08));
-  const ring: SkPathT = Skia.Path.Make();
-  ring.addRect(Skia.XYWHRect(-r, gl + vl - len * 0.004, r * 2, len * 0.012));
+  const ventB = Skia.PathBuilder.Make();
+  ventB.addRect(Skia.XYWHRect(-r * 0.97, gl, r * 1.94, vl));
+  const vent: SkPathT = ventB.build();
+  const slotsB = Skia.PathBuilder.Make();
+  for (const k of [-0.6, -0.2, 0.2, 0.6]) slotsB.addRRect(Skia.RRectXY(Skia.XYWHRect(r * k - r * 0.1, gl + vl * 0.22, r * 0.2, vl * 0.56), r * 0.08, r * 0.08));
+  const slots: SkPathT = slotsB.build();
+  const ringB = Skia.PathBuilder.Make();
+  ringB.addRect(Skia.XYWHRect(-r, gl + vl - len * 0.004, r * 2, len * 0.012));
+  const ring: SkPathT = ringB.build();
   const b0 = gl + vl + len * 0.008;
-  const body: SkPathT = Skia.Path.Make();
-  body.addRRect(Skia.RRectXY(Skia.XYWHRect(-r, b0, r * 2, len - b0), r * 0.16, r * 0.16));
-  const grooves: SkPathT = Skia.Path.Make();
+  const bodyB = Skia.PathBuilder.Make();
+  bodyB.addRRect(Skia.RRectXY(Skia.XYWHRect(-r, b0, r * 2, len - b0), r * 0.16, r * 0.16));
+  const body: SkPathT = bodyB.build();
+  const groovesB = Skia.PathBuilder.Make();
   for (const t of [0.88]) {
-    grooves.moveTo(-r * 0.98, len * t);
-    grooves.lineTo(r * 0.98, len * t);
+    groovesB.moveTo(-r * 0.98, len * t);
+    groovesB.lineTo(r * 0.98, len * t);
   }
-  const shadow: SkPathT = Skia.Path.Make();
-  shadow.addPath(grille);
-  shadow.addPath(body);
-  shadow.addPath(vent);
+  const grooves: SkPathT = groovesB.build();
+  const shadowB = Skia.PathBuilder.Make();
+  shadowB.addPath(grille);
+  shadowB.addPath(body);
+  shadowB.addPath(vent);
+  const shadow: SkPathT = shadowB.build();
   return { grille, mesh, vent, slots, ring, body, grooves, shadow, gl };
 }
 
@@ -520,49 +544,54 @@ export function SdcMic({ r, len, x = 0, y = 0, angleDeg = 0, tint }: { r: number
 }
 
 function buildBoundary(len: number, cross: number) {
-  const plate: SkPathT = Skia.Path.Make();
+  const plateB = Skia.PathBuilder.Make();
   const profile = cross <= 40; // seen edge-on (the side view): a low wedge
   if (profile) {
     // Local +x is the plate's TOP face (away from the surface it rests on):
     // a low nose at the element end, a flat top, a sloped rear to the cable.
     const lo = -cross / 2;
     const hi = cross / 2;
-    plate.moveTo(lo, 0);
-    plate.lineTo(lo + cross * 0.35, 0);
-    plate.cubicTo(hi - cross * 0.1, len * 0.04, hi, len * 0.12, hi, len * 0.2);
-    plate.lineTo(hi, len * 0.8);
-    plate.cubicTo(hi, len * 0.9, lo + cross * 0.55, len, lo + cross * 0.35, len);
-    plate.lineTo(lo, len);
-    plate.close();
+    plateB.moveTo(lo, 0);
+    plateB.lineTo(lo + cross * 0.35, 0);
+    plateB.cubicTo(hi - cross * 0.1, len * 0.04, hi, len * 0.12, hi, len * 0.2);
+    plateB.lineTo(hi, len * 0.8);
+    plateB.cubicTo(hi, len * 0.9, lo + cross * 0.55, len, lo + cross * 0.35, len);
+    plateB.lineTo(lo, len);
+    plateB.close();
   } else {
-    plate.addRRect(Skia.RRectXY(Skia.XYWHRect(-cross / 2, 0, cross, len), Math.min(cross, len) * 0.2, Math.min(cross, len) * 0.2));
+    plateB.addRRect(Skia.RRectXY(Skia.XYWHRect(-cross / 2, 0, cross, len), Math.min(cross, len) * 0.2, Math.min(cross, len) * 0.2));
   }
+  const plate: SkPathT = plateB.build();
   // The grille field near the element end; a perforated pattern in plan,
   // a perforated edge band in profile.
-  const grille: SkPathT = Skia.Path.Make();
-  const holes: SkPathT = Skia.Path.Make();
+  const grilleB = Skia.PathBuilder.Make();
+  const holesB = Skia.PathBuilder.Make();
   if (profile) {
-    grille.addRect(Skia.XYWHRect(cross / 2 - cross * 0.16, len * 0.2, cross * 0.16, len * 0.32));
-    for (let yy = len * 0.22; yy < len * 0.5; yy += Math.max(1.6, len * 0.025)) holes.addCircle(cross / 2 - cross * 0.08, yy, Math.max(0.35, cross * 0.03));
+    grilleB.addRect(Skia.XYWHRect(cross / 2 - cross * 0.16, len * 0.2, cross * 0.16, len * 0.32));
+    for (let yy = len * 0.22; yy < len * 0.5; yy += Math.max(1.6, len * 0.025)) holesB.addCircle(cross / 2 - cross * 0.08, yy, Math.max(0.35, cross * 0.03));
   } else {
-    grille.addRRect(Skia.RRectXY(Skia.XYWHRect(-cross * 0.36, len * 0.07, cross * 0.72, len * 0.4), cross * 0.1, cross * 0.1));
+    grilleB.addRRect(Skia.RRectXY(Skia.XYWHRect(-cross * 0.36, len * 0.07, cross * 0.72, len * 0.4), cross * 0.1, cross * 0.1));
     const step = Math.max(2, cross * 0.06);
     for (let yy = len * 0.07 + step * 0.7; yy < len * 0.47 - step * 0.4; yy += step) {
-      for (let xx = -cross * 0.36 + step * 0.7; xx < cross * 0.36 - step * 0.4; xx += step) holes.addCircle(xx, yy, Math.max(0.35, step * 0.24));
+      for (let xx = -cross * 0.36 + step * 0.7; xx < cross * 0.36 - step * 0.4; xx += step) holesB.addCircle(xx, yy, Math.max(0.35, step * 0.24));
     }
   }
+  const holes: SkPathT = holesB.build();
+  const grille: SkPathT = grilleB.build();
   // The connector boss and a cable leaving the rear (ILLUSTRATIVE run).
-  const boss: SkPathT = Skia.Path.Make();
-  const cable: SkPathT = Skia.Path.Make();
+  const bossB = Skia.PathBuilder.Make();
+  const cableB = Skia.PathBuilder.Make();
   if (profile) {
-    boss.addRRect(Skia.RRectXY(Skia.XYWHRect(-cross / 2, len * 0.9, cross * 0.45, len * 0.1), cross * 0.08, cross * 0.08));
-    cable.moveTo(-cross / 2 + cross * 0.22, len);
-    cable.cubicTo(-cross / 2 + cross * 0.22, len + len * 0.12, -cross / 2 + cross * 0.05, len + len * 0.16, -cross / 2 + cross * 0.05, len + len * 0.3);
+    bossB.addRRect(Skia.RRectXY(Skia.XYWHRect(-cross / 2, len * 0.9, cross * 0.45, len * 0.1), cross * 0.08, cross * 0.08));
+    cableB.moveTo(-cross / 2 + cross * 0.22, len);
+    cableB.cubicTo(-cross / 2 + cross * 0.22, len + len * 0.12, -cross / 2 + cross * 0.05, len + len * 0.16, -cross / 2 + cross * 0.05, len + len * 0.3);
   } else {
-    boss.addRRect(Skia.RRectXY(Skia.XYWHRect(-cross * 0.14, len * 0.88, cross * 0.28, len * 0.12), cross * 0.04, cross * 0.04));
-    cable.moveTo(0, len);
-    cable.cubicTo(0, len + len * 0.1, cross * 0.08, len + len * 0.16, cross * 0.08, len + len * 0.3);
+    bossB.addRRect(Skia.RRectXY(Skia.XYWHRect(-cross * 0.14, len * 0.88, cross * 0.28, len * 0.12), cross * 0.04, cross * 0.04));
+    cableB.moveTo(0, len);
+    cableB.cubicTo(0, len + len * 0.1, cross * 0.08, len + len * 0.16, cross * 0.08, len + len * 0.3);
   }
+  const cable: SkPathT = cableB.build();
+  const boss: SkPathT = bossB.build();
   return { plate, grille, holes, boss, cable, profile };
 }
 
@@ -607,37 +636,43 @@ function buildSmallDynamic(r: number, len: number) {
   // the tail's (the sourced size set: 157 long, Ø 32 front, Ø 23 tail).
   const gl = len * 0.22;
   const nose = r * 0.42;
-  const grille: SkPathT = Skia.Path.Make();
-  grille.moveTo(-r * 0.96, gl);
-  grille.lineTo(-r, nose);
-  grille.cubicTo(-r, nose * 0.25, -r * 0.7, 0, 0, 0);
-  grille.cubicTo(r * 0.7, 0, r, nose * 0.25, r, nose);
-  grille.lineTo(r * 0.96, gl);
-  grille.close();
+  const grilleB = Skia.PathBuilder.Make();
+  grilleB.moveTo(-r * 0.96, gl);
+  grilleB.lineTo(-r, nose);
+  grilleB.cubicTo(-r, nose * 0.25, -r * 0.7, 0, 0, 0);
+  grilleB.cubicTo(r * 0.7, 0, r, nose * 0.25, r, nose);
+  grilleB.lineTo(r * 0.96, gl);
+  grilleB.close();
+  const grille: SkPathT = grilleB.build();
   const mesh = crossHatch(-r, 0, r, gl, Math.max(1, r * 0.18));
-  const ring: SkPathT = Skia.Path.Make();
-  ring.addRRect(Skia.RRectXY(Skia.XYWHRect(-r, gl - r * 0.05, r * 2, r * 0.22), r * 0.06, r * 0.06));
+  const ringB = Skia.PathBuilder.Make();
+  ringB.addRRect(Skia.RRectXY(Skia.XYWHRect(-r, gl - r * 0.05, r * 2, r * 0.22), r * 0.06, r * 0.06));
+  const ring: SkPathT = ringB.build();
   const b0 = gl + r * 0.17;
   const tailR = r * 0.72;
   const tailTop = len - r * 0.55;
-  const body: SkPathT = Skia.Path.Make();
-  body.moveTo(-r * 0.97, b0);
-  body.lineTo(-tailR, tailTop);
-  body.lineTo(tailR, tailTop);
-  body.lineTo(r * 0.97, b0);
-  body.close();
-  const tail: SkPathT = Skia.Path.Make();
-  tail.addRRect(Skia.RRectXY(Skia.XYWHRect(-tailR * 0.94, tailTop, tailR * 1.88, len - tailTop), r * 0.1, r * 0.1));
-  const grooves: SkPathT = Skia.Path.Make();
+  const bodyB = Skia.PathBuilder.Make();
+  bodyB.moveTo(-r * 0.97, b0);
+  bodyB.lineTo(-tailR, tailTop);
+  bodyB.lineTo(tailR, tailTop);
+  bodyB.lineTo(r * 0.97, b0);
+  bodyB.close();
+  const body: SkPathT = bodyB.build();
+  const tailB = Skia.PathBuilder.Make();
+  tailB.addRRect(Skia.RRectXY(Skia.XYWHRect(-tailR * 0.94, tailTop, tailR * 1.88, len - tailTop), r * 0.1, r * 0.1));
+  const tail: SkPathT = tailB.build();
+  const groovesB = Skia.PathBuilder.Make();
   for (const t of [0.3, 0.7]) {
     const y = tailTop + (len - tailTop) * t;
-    grooves.moveTo(-tailR * 0.9, y);
-    grooves.lineTo(tailR * 0.9, y);
+    groovesB.moveTo(-tailR * 0.9, y);
+    groovesB.lineTo(tailR * 0.9, y);
   }
-  const shadow: SkPathT = Skia.Path.Make();
-  shadow.addPath(grille);
-  shadow.addPath(body);
-  shadow.addPath(tail);
+  const grooves: SkPathT = groovesB.build();
+  const shadowB = Skia.PathBuilder.Make();
+  shadowB.addPath(grille);
+  shadowB.addPath(body);
+  shadowB.addPath(tail);
+  const shadow: SkPathT = shadowB.build();
   return { grille, mesh, ring, body, tail, grooves, shadow };
 }
 
@@ -685,27 +720,32 @@ function buildClipDynamic(r: number, len: number) {
   // s9 (2026-10-10): the rear connector shell at the tail (the clamp itself
   // is the scene's).
   const gl = len * 0.45;
-  const grille: SkPathT = Skia.Path.Make();
-  grille.moveTo(-r * 0.97, gl);
-  grille.lineTo(-r, r * 0.5);
-  grille.cubicTo(-r, r * 0.12, -r * 0.62, 0, 0, 0);
-  grille.cubicTo(r * 0.62, 0, r, r * 0.12, r, r * 0.5);
-  grille.lineTo(r * 0.97, gl);
-  grille.close();
+  const grilleB = Skia.PathBuilder.Make();
+  grilleB.moveTo(-r * 0.97, gl);
+  grilleB.lineTo(-r, r * 0.5);
+  grilleB.cubicTo(-r, r * 0.12, -r * 0.62, 0, 0, 0);
+  grilleB.cubicTo(r * 0.62, 0, r, r * 0.12, r, r * 0.5);
+  grilleB.lineTo(r * 0.97, gl);
+  grilleB.close();
+  const grille: SkPathT = grilleB.build();
   const mesh = crossHatch(-r, 0, r, gl, Math.max(1, r * 0.16));
-  const ring: SkPathT = Skia.Path.Make();
-  ring.addRRect(Skia.RRectXY(Skia.XYWHRect(-r, gl - r * 0.04, r * 2, r * 0.14), r * 0.05, r * 0.05));
-  const body: SkPathT = Skia.Path.Make();
-  body.moveTo(-r * 0.96, gl + r * 0.1);
-  body.lineTo(-r * 0.78, len);
-  body.lineTo(r * 0.78, len);
-  body.lineTo(r * 0.96, gl + r * 0.1);
-  body.close();
-  const rear: SkPathT = Skia.Path.Make();
-  rear.addRect(Skia.XYWHRect(-r * 0.8, len - len * 0.12, r * 1.6, len * 0.12));
-  const shadow: SkPathT = Skia.Path.Make();
-  shadow.addPath(grille);
-  shadow.addPath(body);
+  const ringB = Skia.PathBuilder.Make();
+  ringB.addRRect(Skia.RRectXY(Skia.XYWHRect(-r, gl - r * 0.04, r * 2, r * 0.14), r * 0.05, r * 0.05));
+  const ring: SkPathT = ringB.build();
+  const bodyB = Skia.PathBuilder.Make();
+  bodyB.moveTo(-r * 0.96, gl + r * 0.1);
+  bodyB.lineTo(-r * 0.78, len);
+  bodyB.lineTo(r * 0.78, len);
+  bodyB.lineTo(r * 0.96, gl + r * 0.1);
+  bodyB.close();
+  const body: SkPathT = bodyB.build();
+  const rearB = Skia.PathBuilder.Make();
+  rearB.addRect(Skia.XYWHRect(-r * 0.8, len - len * 0.12, r * 1.6, len * 0.12));
+  const rear: SkPathT = rearB.build();
+  const shadowB = Skia.PathBuilder.Make();
+  shadowB.addPath(grille);
+  shadowB.addPath(body);
+  const shadow: SkPathT = shadowB.build();
   return { grille, mesh, ring, body, rear, shadow };
 }
 
@@ -755,36 +795,43 @@ function buildGooseneck(r: number, len: number) {
   const head = len * 0.84;
   const gw = r * 0.43; // the gooseneck's half-width
   const gl = head * 0.4;
-  const grille: SkPathT = Skia.Path.Make();
-  grille.addRRect(Skia.RRectXY(Skia.XYWHRect(-r, 0, r * 2, gl), r * 0.55, r * 0.55));
+  const grilleB = Skia.PathBuilder.Make();
+  grilleB.addRRect(Skia.RRectXY(Skia.XYWHRect(-r, 0, r * 2, gl), r * 0.55, r * 0.55));
+  const grille: SkPathT = grilleB.build();
   const mesh = crossHatch(-r, 0, r, gl, Math.max(0.6, r * 0.24));
-  const body: SkPathT = Skia.Path.Make();
+  const bodyB = Skia.PathBuilder.Make();
   const b0 = gl - r * 0.08;
   const fer0 = head - Math.min(head * 0.18, r * 0.9);
-  body.addRRect(Skia.RRectXY(Skia.XYWHRect(-r * 0.97, b0, r * 1.94, fer0 - b0 + r * 0.1), r * 0.18, r * 0.18));
-  const collar: SkPathT = Skia.Path.Make();
-  collar.moveTo(-r * 0.96, gl + (fer0 - gl) * 0.5);
-  collar.lineTo(r * 0.96, gl + (fer0 - gl) * 0.5);
+  bodyB.addRRect(Skia.RRectXY(Skia.XYWHRect(-r * 0.97, b0, r * 1.94, fer0 - b0 + r * 0.1), r * 0.18, r * 0.18));
+  const body: SkPathT = bodyB.build();
+  const collarB = Skia.PathBuilder.Make();
+  collarB.moveTo(-r * 0.96, gl + (fer0 - gl) * 0.5);
+  collarB.lineTo(r * 0.96, gl + (fer0 - gl) * 0.5);
+  const collar: SkPathT = collarB.build();
   // The ferrule: from the body down to the neck's width.
-  const ferrule: SkPathT = Skia.Path.Make();
-  ferrule.moveTo(-r * 0.9, fer0);
-  ferrule.lineTo(r * 0.9, fer0);
-  ferrule.lineTo(gw * 1.25, head);
-  ferrule.lineTo(-gw * 1.25, head);
-  ferrule.close();
+  const ferruleB = Skia.PathBuilder.Make();
+  ferruleB.moveTo(-r * 0.9, fer0);
+  ferruleB.lineTo(r * 0.9, fer0);
+  ferruleB.lineTo(gw * 1.25, head);
+  ferruleB.lineTo(-gw * 1.25, head);
+  ferruleB.close();
+  const ferrule: SkPathT = ferruleB.build();
   // The gooseneck's first turns: a round tube, its winding as slanted ribs.
-  const neck: SkPathT = Skia.Path.Make();
-  neck.addRect(Skia.XYWHRect(-gw, head, gw * 2, len - head));
-  const ribs: SkPathT = Skia.Path.Make();
+  const neckB = Skia.PathBuilder.Make();
+  neckB.addRect(Skia.XYWHRect(-gw, head, gw * 2, len - head));
+  const neck: SkPathT = neckB.build();
+  const ribsB = Skia.PathBuilder.Make();
   const pitch = Math.max(0.6, gw * 0.55);
   for (let yy = head + pitch * 0.5; yy < len; yy += pitch) {
-    ribs.moveTo(-gw, yy);
-    ribs.lineTo(gw, yy - pitch * 0.35);
+    ribsB.moveTo(-gw, yy);
+    ribsB.lineTo(gw, yy - pitch * 0.35);
   }
-  const shadow: SkPathT = Skia.Path.Make();
-  shadow.addPath(grille);
-  shadow.addPath(body);
-  shadow.addPath(neck);
+  const ribs: SkPathT = ribsB.build();
+  const shadowB = Skia.PathBuilder.Make();
+  shadowB.addPath(grille);
+  shadowB.addPath(body);
+  shadowB.addPath(neck);
+  const shadow: SkPathT = shadowB.build();
   return { grille, mesh, body, collar, ferrule, neck, ribs, shadow };
 }
 
@@ -840,31 +887,38 @@ function buildInstrumentDynamic(r: number, len: number) {
   // groove and its rounded end. Every outline inside width 2r and `len`.
   const gl = len * 0.255;
   const tailR = r * 0.72;
-  const grille: SkPathT = Skia.Path.Make();
-  grille.addRRect(Skia.RRectXY(Skia.XYWHRect(-r, 0, r * 2, gl), r * 0.24, r * 0.24));
+  const grilleB = Skia.PathBuilder.Make();
+  grilleB.addRRect(Skia.RRectXY(Skia.XYWHRect(-r, 0, r * 2, gl), r * 0.24, r * 0.24));
+  const grille: SkPathT = grilleB.build();
   const mesh = crossHatch(-r, 0, r, gl, Math.max(0.8, r * 0.15));
   // The front rim: the grille's flat face seen edge-on.
-  const rim: SkPathT = Skia.Path.Make();
-  rim.addRRect(Skia.RRectXY(Skia.XYWHRect(-r * 0.97, 0, r * 1.94, len * 0.016), r * 0.2, r * 0.08));
-  const ring: SkPathT = Skia.Path.Make();
-  ring.addRRect(Skia.RRectXY(Skia.XYWHRect(-r * 0.95, gl - len * 0.004, r * 1.9, len * 0.03), r * 0.05, r * 0.05));
+  const rimB = Skia.PathBuilder.Make();
+  rimB.addRRect(Skia.RRectXY(Skia.XYWHRect(-r * 0.97, 0, r * 1.94, len * 0.016), r * 0.2, r * 0.08));
+  const rim: SkPathT = rimB.build();
+  const ringB = Skia.PathBuilder.Make();
+  ringB.addRRect(Skia.RRectXY(Skia.XYWHRect(-r * 0.95, gl - len * 0.004, r * 1.9, len * 0.03), r * 0.05, r * 0.05));
+  const ring: SkPathT = ringB.build();
   const b0 = gl + len * 0.024;
   const xlr0 = len * 0.92;
-  const body: SkPathT = Skia.Path.Make();
-  body.moveTo(-r * 0.93, b0);
-  body.cubicTo(-r * 0.9, b0 + (xlr0 - b0) * 0.3, -tailR * 1.02, xlr0 - (xlr0 - b0) * 0.25, -tailR, xlr0);
-  body.lineTo(tailR, xlr0);
-  body.cubicTo(tailR * 1.02, xlr0 - (xlr0 - b0) * 0.25, r * 0.9, b0 + (xlr0 - b0) * 0.3, r * 0.93, b0);
-  body.close();
-  const tail: SkPathT = Skia.Path.Make();
-  tail.addRRect(Skia.RRectXY(Skia.XYWHRect(-tailR * 0.97, xlr0 - len * 0.003, tailR * 1.94, len - xlr0 + len * 0.003), r * 0.12, r * 0.12));
-  const grooves: SkPathT = Skia.Path.Make();
-  grooves.moveTo(-tailR * 0.95, xlr0 + (len - xlr0) * 0.4);
-  grooves.lineTo(tailR * 0.95, xlr0 + (len - xlr0) * 0.4);
-  const shadow: SkPathT = Skia.Path.Make();
-  shadow.addPath(grille);
-  shadow.addPath(body);
-  shadow.addPath(tail);
+  const bodyB = Skia.PathBuilder.Make();
+  bodyB.moveTo(-r * 0.93, b0);
+  bodyB.cubicTo(-r * 0.9, b0 + (xlr0 - b0) * 0.3, -tailR * 1.02, xlr0 - (xlr0 - b0) * 0.25, -tailR, xlr0);
+  bodyB.lineTo(tailR, xlr0);
+  bodyB.cubicTo(tailR * 1.02, xlr0 - (xlr0 - b0) * 0.25, r * 0.9, b0 + (xlr0 - b0) * 0.3, r * 0.93, b0);
+  bodyB.close();
+  const body: SkPathT = bodyB.build();
+  const tailB = Skia.PathBuilder.Make();
+  tailB.addRRect(Skia.RRectXY(Skia.XYWHRect(-tailR * 0.97, xlr0 - len * 0.003, tailR * 1.94, len - xlr0 + len * 0.003), r * 0.12, r * 0.12));
+  const tail: SkPathT = tailB.build();
+  const groovesB = Skia.PathBuilder.Make();
+  groovesB.moveTo(-tailR * 0.95, xlr0 + (len - xlr0) * 0.4);
+  groovesB.lineTo(tailR * 0.95, xlr0 + (len - xlr0) * 0.4);
+  const grooves: SkPathT = groovesB.build();
+  const shadowB = Skia.PathBuilder.Make();
+  shadowB.addPath(grille);
+  shadowB.addPath(body);
+  shadowB.addPath(tail);
+  const shadow: SkPathT = shadowB.build();
   return { grille, mesh, rim, ring, body, tail, grooves, shadow, gl };
 }
 
@@ -1188,44 +1242,55 @@ function buildMeasMic(r: number, len: number) {
   // black CONNECTOR BOOT ≈ 18 long at the tail with two grip rings (the
   // 7-pin / coaxial end). Every outline inside width 2r and `len`.
   const g = Math.max(r * 1.6, len * 0.065);
-  const grid: SkPathT = Skia.Path.Make();
-  grid.addRRect(Skia.RRectXY(Skia.XYWHRect(-r, 0, r * 2, g), r * 0.18, r * 0.18));
+  const gridB = Skia.PathBuilder.Make();
+  gridB.addRRect(Skia.RRectXY(Skia.XYWHRect(-r, 0, r * 2, g), r * 0.18, r * 0.18));
+  const grid: SkPathT = gridB.build();
   // The grid's long side slots (three on the near side) and its front face.
-  const slots: SkPathT = Skia.Path.Make();
-  for (const k of [-0.56, 0, 0.56]) slots.addRRect(Skia.RRectXY(Skia.XYWHRect(r * k - r * 0.13, g * 0.16, r * 0.26, g * 0.56), r * 0.1, r * 0.1));
-  const face: SkPathT = Skia.Path.Make();
-  face.addRect(Skia.XYWHRect(-r * 0.96, 0, r * 1.92, Math.max(0.4, g * 0.07)));
+  const slotsB = Skia.PathBuilder.Make();
+  for (const k of [-0.56, 0, 0.56]) slotsB.addRRect(Skia.RRectXY(Skia.XYWHRect(r * k - r * 0.13, g * 0.16, r * 0.26, g * 0.56), r * 0.1, r * 0.1));
+  const slots: SkPathT = slotsB.build();
+  const faceB = Skia.PathBuilder.Make();
+  faceB.addRect(Skia.XYWHRect(-r * 0.96, 0, r * 1.92, Math.max(0.4, g * 0.07)));
+  const face: SkPathT = faceB.build();
   // The knurled rim at the grid's rear (it threads onto the capsule).
   const knurl0 = g * 0.78;
-  const knurl: SkPathT = Skia.Path.Make();
-  knurl.addRect(Skia.XYWHRect(-r, knurl0, r * 2, g - knurl0));
-  const ridges: SkPathT = Skia.Path.Make();
+  const knurlB = Skia.PathBuilder.Make();
+  knurlB.addRect(Skia.XYWHRect(-r, knurl0, r * 2, g - knurl0));
+  const knurl: SkPathT = knurlB.build();
+  const ridgesB = Skia.PathBuilder.Make();
   for (let x = -r * 0.85; x < r * 0.9; x += Math.max(0.35, r * 0.22)) {
-    ridges.moveTo(x, knurl0 + (g - knurl0) * 0.12);
-    ridges.lineTo(x, g - (g - knurl0) * 0.12);
+    ridgesB.moveTo(x, knurl0 + (g - knurl0) * 0.12);
+    ridgesB.lineTo(x, g - (g - knurl0) * 0.12);
   }
+  const ridges: SkPathT = ridgesB.build();
   const capL = Math.max(r * 1.2, len * 0.05);
-  const capsule: SkPathT = Skia.Path.Make();
-  capsule.addRect(Skia.XYWHRect(-r * 0.97, g, r * 1.94, capL));
+  const capsuleB = Skia.PathBuilder.Make();
+  capsuleB.addRect(Skia.XYWHRect(-r * 0.97, g, r * 1.94, capL));
+  const capsule: SkPathT = capsuleB.build();
   const bootL = Math.max(r * 2, len * 0.1);
   const b0 = g + capL;
-  const body: SkPathT = Skia.Path.Make();
-  body.addRect(Skia.XYWHRect(-r * 0.97, b0, r * 1.94, len - bootL - b0 + r * 0.1));
-  const boot: SkPathT = Skia.Path.Make();
-  boot.addRRect(Skia.RRectXY(Skia.XYWHRect(-r * 0.92, len - bootL, r * 1.84, bootL), r * 0.25, r * 0.25));
-  const grips: SkPathT = Skia.Path.Make();
+  const bodyB = Skia.PathBuilder.Make();
+  bodyB.addRect(Skia.XYWHRect(-r * 0.97, b0, r * 1.94, len - bootL - b0 + r * 0.1));
+  const body: SkPathT = bodyB.build();
+  const bootB = Skia.PathBuilder.Make();
+  bootB.addRRect(Skia.RRectXY(Skia.XYWHRect(-r * 0.92, len - bootL, r * 1.84, bootL), r * 0.25, r * 0.25));
+  const boot: SkPathT = bootB.build();
+  const gripsB = Skia.PathBuilder.Make();
   for (const t of [0.35, 0.6]) {
-    grips.moveTo(-r * 0.9, len - bootL + bootL * t);
-    grips.lineTo(r * 0.9, len - bootL + bootL * t);
+    gripsB.moveTo(-r * 0.9, len - bootL + bootL * t);
+    gripsB.lineTo(r * 0.9, len - bootL + bootL * t);
   }
+  const grips: SkPathT = gripsB.build();
   // The thin joints: capsule / preamp, preamp / boot.
-  const joint: SkPathT = Skia.Path.Make();
-  joint.moveTo(-r * 0.97, b0);
-  joint.lineTo(r * 0.97, b0);
-  const shadow: SkPathT = Skia.Path.Make();
-  shadow.addPath(grid);
-  shadow.addPath(body);
-  shadow.addPath(boot);
+  const jointB = Skia.PathBuilder.Make();
+  jointB.moveTo(-r * 0.97, b0);
+  jointB.lineTo(r * 0.97, b0);
+  const joint: SkPathT = jointB.build();
+  const shadowB = Skia.PathBuilder.Make();
+  shadowB.addPath(grid);
+  shadowB.addPath(body);
+  shadowB.addPath(boot);
+  const shadow: SkPathT = shadowB.build();
   return { grid, slots, face, knurl, ridges, capsule, body, boot, grips, joint, shadow };
 }
 
@@ -1278,59 +1343,67 @@ function buildSlm(r: number, len: number) {
   const cr = r / 5.8;
   const neck0 = cr * 2.4;
   const body0 = len * 0.3;
-  const capsule: SkPathT = Skia.Path.Make();
-  capsule.addRRect(Skia.RRectXY(Skia.XYWHRect(-cr, 0, cr * 2, neck0), cr * 0.3, cr * 0.3));
-  const neck: SkPathT = Skia.Path.Make();
-  neck.moveTo(-cr * 1.05, neck0);
-  neck.lineTo(cr * 1.05, neck0);
-  neck.cubicTo(cr * 1.2, body0 * 0.7, r * 0.55, body0 * 0.85, r * 0.62, body0);
-  neck.lineTo(-r * 0.62, body0);
-  neck.cubicTo(-r * 0.55, body0 * 0.85, -cr * 1.2, body0 * 0.7, -cr * 1.05, neck0);
-  neck.close();
-  const body: SkPathT = Skia.Path.Make();
-  body.moveTo(-r * 0.62, body0);
-  body.lineTo(r * 0.62, body0);
-  body.cubicTo(r, body0 + r * 0.2, r, body0 + r * 0.3, r, body0 + r * 0.5);
-  body.lineTo(r * 0.82, len - r * 0.3);
-  body.cubicTo(r * 0.8, len, -r * 0.8, len, -r * 0.82, len - r * 0.3);
-  body.lineTo(-r, body0 + r * 0.5);
-  body.cubicTo(-r, body0 + r * 0.3, -r, body0 + r * 0.2, -r * 0.62, body0);
-  body.close();
-  const screen: SkPathT = Skia.Path.Make();
-  screen.addRRect(Skia.RRectXY(Skia.XYWHRect(-r * 0.62, body0 + r * 0.55, r * 1.24, r * 0.95), r * 0.08, r * 0.08));
+  const capsuleB = Skia.PathBuilder.Make();
+  capsuleB.addRRect(Skia.RRectXY(Skia.XYWHRect(-cr, 0, cr * 2, neck0), cr * 0.3, cr * 0.3));
+  const capsule: SkPathT = capsuleB.build();
+  const neckB = Skia.PathBuilder.Make();
+  neckB.moveTo(-cr * 1.05, neck0);
+  neckB.lineTo(cr * 1.05, neck0);
+  neckB.cubicTo(cr * 1.2, body0 * 0.7, r * 0.55, body0 * 0.85, r * 0.62, body0);
+  neckB.lineTo(-r * 0.62, body0);
+  neckB.cubicTo(-r * 0.55, body0 * 0.85, -cr * 1.2, body0 * 0.7, -cr * 1.05, neck0);
+  neckB.close();
+  const neck: SkPathT = neckB.build();
+  const bodyB = Skia.PathBuilder.Make();
+  bodyB.moveTo(-r * 0.62, body0);
+  bodyB.lineTo(r * 0.62, body0);
+  bodyB.cubicTo(r, body0 + r * 0.2, r, body0 + r * 0.3, r, body0 + r * 0.5);
+  bodyB.lineTo(r * 0.82, len - r * 0.3);
+  bodyB.cubicTo(r * 0.8, len, -r * 0.8, len, -r * 0.82, len - r * 0.3);
+  bodyB.lineTo(-r, body0 + r * 0.5);
+  bodyB.cubicTo(-r, body0 + r * 0.3, -r, body0 + r * 0.2, -r * 0.62, body0);
+  bodyB.close();
+  const body: SkPathT = bodyB.build();
+  const screenB = Skia.PathBuilder.Make();
+  screenB.addRRect(Skia.RRectXY(Skia.XYWHRect(-r * 0.62, body0 + r * 0.55, r * 1.24, r * 0.95), r * 0.08, r * 0.08));
+  const screen: SkPathT = screenB.build();
   // The display's digits as segment strokes (no number is claimed).
-  const segs: SkPathT = Skia.Path.Make();
+  const segsB = Skia.PathBuilder.Make();
   const sy = body0 + r * 0.8;
   for (const sx of [-0.4, -0.12, 0.16]) {
-    segs.addRect(Skia.XYWHRect(r * sx, sy, r * 0.18, r * 0.04));
-    segs.addRect(Skia.XYWHRect(r * sx, sy + r * 0.2, r * 0.18, r * 0.04));
-    segs.addRect(Skia.XYWHRect(r * sx, sy + r * 0.4, r * 0.18, r * 0.04));
-    segs.addRect(Skia.XYWHRect(r * (sx + 0.15), sy, r * 0.04, r * 0.44));
+    segsB.addRect(Skia.XYWHRect(r * sx, sy, r * 0.18, r * 0.04));
+    segsB.addRect(Skia.XYWHRect(r * sx, sy + r * 0.2, r * 0.18, r * 0.04));
+    segsB.addRect(Skia.XYWHRect(r * sx, sy + r * 0.4, r * 0.18, r * 0.04));
+    segsB.addRect(Skia.XYWHRect(r * (sx + 0.15), sy, r * 0.04, r * 0.44));
     // s9: the left verticals too, so each digit reads as a blank "8" (all
     // segments), not a "3".
-    segs.addRect(Skia.XYWHRect(r * (sx - 0.01), sy, r * 0.04, r * 0.44));
+    segsB.addRect(Skia.XYWHRect(r * (sx - 0.01), sy, r * 0.04, r * 0.44));
   }
   // The decimal point before the last digit.
-  segs.addRect(Skia.XYWHRect(r * 0.11, sy + r * 0.4, r * 0.04, r * 0.04));
-  const keys: SkPathT = Skia.Path.Make();
-  for (let i = 0; i < 3; i++) for (const kx of [-0.45, 0.05]) keys.addRRect(Skia.RRectXY(Skia.XYWHRect(r * kx, body0 + r * (1.8 + i * 0.5), r * 0.4, r * 0.26), r * 0.08, r * 0.08));
+  segsB.addRect(Skia.XYWHRect(r * 0.11, sy + r * 0.4, r * 0.04, r * 0.04));
+  const segs: SkPathT = segsB.build();
+  const keysB = Skia.PathBuilder.Make();
+  for (let i = 0; i < 3; i++) for (const kx of [-0.45, 0.05]) keysB.addRRect(Skia.RRectXY(Skia.XYWHRect(r * kx, body0 + r * (1.8 + i * 0.5), r * 0.4, r * 0.26), r * 0.08, r * 0.08));
+  const keys: SkPathT = keysB.build();
   // The foam windscreen ball round the capsule.
-  const ball = Skia.Path.Make();
+  const ball = Skia.PathBuilder.Make();
   const br = r * 1.2;
   ball.addCircle(0, cr * 1.2, br);
   // Its open-cell texture as a few short arcs (one Path, not a dot per cell).
-  const foam: SkPathT = Skia.Path.Make();
+  const foamB = Skia.PathBuilder.Make();
   for (let i = 0; i < 14; i++) {
     const a = i * 2.39996;
     const rr = br * (0.25 + 0.65 * ((i * 0.618) % 1));
     const cx = Math.cos(a) * rr;
     const cy = cr * 1.2 + Math.sin(a) * rr;
-    foam.addCircle(cx, cy, br * 0.06);
+    foamB.addCircle(cx, cy, br * 0.06);
   }
-  const shadow: SkPathT = Skia.Path.Make();
-  shadow.addPath(neck);
-  shadow.addPath(body);
-  return { capsule, neck, body, screen, segs, keys, ball, foam, shadow, br, cr };
+  const foam: SkPathT = foamB.build();
+  const shadowB = Skia.PathBuilder.Make();
+  shadowB.addPath(neck);
+  shadowB.addPath(body);
+  const shadow: SkPathT = shadowB.build();
+  return { capsule, neck, body, screen, segs, keys, ball: ball.build(), foam, shadow, br, cr };
 }
 
 /** SOUND LEVEL METER with its windscreen: `r` = half the body width, `len` front to base. */
@@ -1380,44 +1453,54 @@ export function SoundLevelMeter({ r, len, tint }: { r: number; len: number; tint
  * Sizes: a common short shotgun's Ø 19 × 250 mm, the capsule 200 mm behind
  * the grille (drawing defaults). */
 function buildShotgun(r: number, len: number, fore: number) {
-  const tube: SkPathT = Skia.Path.Make();
-  tube.addRRect(Skia.RRectXY(Skia.XYWHRect(-r, -fore, 2 * r, fore + len * 0.25), r * 0.35, r * 0.35));
-  const body: SkPathT = Skia.Path.Make();
-  body.addRRect(Skia.RRectXY(Skia.XYWHRect(-r, -r * 0.2, 2 * r, len + r * 0.2), r * 0.45, r * 0.45));
+  const tubeB = Skia.PathBuilder.Make();
+  tubeB.addRRect(Skia.RRectXY(Skia.XYWHRect(-r, -fore, 2 * r, fore + len * 0.25), r * 0.35, r * 0.35));
+  const tube: SkPathT = tubeB.build();
+  const bodyB = Skia.PathBuilder.Make();
+  bodyB.addRRect(Skia.RRectXY(Skia.XYWHRect(-r, -r * 0.2, 2 * r, len + r * 0.2), r * 0.45, r * 0.45));
+  const body: SkPathT = bodyB.build();
   // The slots of the interference tube (s9 2026-10-10): long narrow slots
   // ALONG the tube, in staggered pairs (two rows on the near side), each
   // ≈ 1.5 Ø long — not cross-cut pills.
-  const slots: SkPathT = Skia.Path.Make();
+  const slotsB = Skia.PathBuilder.Make();
   const sl = Math.max(r * 1.2, Math.min(r * 1.9, fore / 7));
   const sw = r * 0.26;
   let k = 0;
   for (let y = -fore + fore * 0.07; y + sl <= -r * 1.2; y += sl * 0.68, k++) {
     const x = k % 2 ? r * 0.36 : -r * 0.36;
-    slots.addRRect(Skia.RRectXY(Skia.XYWHRect(x - sw / 2, y, sw, sl), sw * 0.5, sw * 0.5));
+    slotsB.addRRect(Skia.RRectXY(Skia.XYWHRect(x - sw / 2, y, sw, sl), sw * 0.5, sw * 0.5));
   }
-  const cap: SkPathT = Skia.Path.Make();
-  cap.addRRect(Skia.RRectXY(Skia.XYWHRect(-r * 1.04, -fore - r * 0.1, r * 2.08, r * 1.2), r * 0.5, r * 0.5));
-  const seam: SkPathT = Skia.Path.Make();
-  seam.addRect(Skia.XYWHRect(-r * 1.06, -r * 0.35, r * 2.12, r * 0.5));
-  const xlr: SkPathT = Skia.Path.Make();
-  xlr.addRRect(Skia.RRectXY(Skia.XYWHRect(-r * 0.8, len - r * 0.25, r * 1.6, r * 0.55), r * 0.2, r * 0.2));
+  const slots: SkPathT = slotsB.build();
+  const capB = Skia.PathBuilder.Make();
+  capB.addRRect(Skia.RRectXY(Skia.XYWHRect(-r * 1.04, -fore - r * 0.1, r * 2.08, r * 1.2), r * 0.5, r * 0.5));
+  const cap: SkPathT = capB.build();
+  const seamB = Skia.PathBuilder.Make();
+  seamB.addRect(Skia.XYWHRect(-r * 1.06, -r * 0.35, r * 2.12, r * 0.5));
+  const seam: SkPathT = seamB.build();
+  const xlrB = Skia.PathBuilder.Make();
+  xlrB.addRRect(Skia.RRectXY(Skia.XYWHRect(-r * 0.8, len - r * 0.25, r * 1.6, r * 0.55), r * 0.2, r * 0.2));
+  const xlr: SkPathT = xlrB.build();
   // The shock mount: an inner ring round the body, an outer frame, the cords.
   const cy = len * 0.45;
   const outer = r * 2.7;
-  const frame: SkPathT = Skia.Path.Make();
-  frame.addRRect(Skia.RRectXY(Skia.XYWHRect(-outer, cy - r * 0.55, 2 * outer, r * 1.1), r * 0.5, r * 0.5));
-  frame.addRRect(Skia.RRectXY(Skia.XYWHRect(-r * 0.45, cy + r * 0.4, r * 0.9, len * 0.6 + r * 1.2), r * 0.3, r * 0.3));
-  const cords: SkPathT = Skia.Path.Make();
+  const frameB = Skia.PathBuilder.Make();
+  frameB.addRRect(Skia.RRectXY(Skia.XYWHRect(-outer, cy - r * 0.55, 2 * outer, r * 1.1), r * 0.5, r * 0.5));
+  frameB.addRRect(Skia.RRectXY(Skia.XYWHRect(-r * 0.45, cy + r * 0.4, r * 0.9, len * 0.6 + r * 1.2), r * 0.3, r * 0.3));
+  const frame: SkPathT = frameB.build();
+  const cordsB = Skia.PathBuilder.Make();
   for (const sgn of [-1, 1]) {
-    cords.moveTo(sgn * r * 1.02, cy - r * 0.9);
-    cords.lineTo(sgn * outer * 0.92, cy - r * 0.15);
-    cords.moveTo(sgn * r * 1.02, cy + r * 0.9);
-    cords.lineTo(sgn * outer * 0.92, cy + r * 0.15);
+    cordsB.moveTo(sgn * r * 1.02, cy - r * 0.9);
+    cordsB.lineTo(sgn * outer * 0.92, cy - r * 0.15);
+    cordsB.moveTo(sgn * r * 1.02, cy + r * 0.9);
+    cordsB.lineTo(sgn * outer * 0.92, cy + r * 0.15);
   }
-  const band: SkPathT = Skia.Path.Make();
-  band.addRect(Skia.XYWHRect(-r * 1.12, cy - r * 0.32, r * 2.24, r * 0.64));
-  const shadow: SkPathT = Skia.Path.Make();
-  shadow.addRRect(Skia.RRectXY(Skia.XYWHRect(-r, -fore, 2 * r, fore + len), r * 0.4, r * 0.4));
+  const cords: SkPathT = cordsB.build();
+  const bandB = Skia.PathBuilder.Make();
+  bandB.addRect(Skia.XYWHRect(-r * 1.12, cy - r * 0.32, r * 2.24, r * 0.64));
+  const band: SkPathT = bandB.build();
+  const shadowB = Skia.PathBuilder.Make();
+  shadowB.addRRect(Skia.RRectXY(Skia.XYWHRect(-r, -fore, 2 * r, fore + len), r * 0.4, r * 0.4));
+  const shadow: SkPathT = shadowB.build();
   return { tube, body, slots, cap, seam, xlr, frame, cords, band, shadow };
 }
 

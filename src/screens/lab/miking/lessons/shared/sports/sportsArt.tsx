@@ -16,17 +16,17 @@ import { planUV, type VenueScene } from './venuePlan.ts';
 export function venueLessonArt(scene: VenueScene, partOf: (id: string) => string, pages: LessonArt['pages'], stepCounts: Partial<Record<SourcePageId, number>>): LessonArt {
   function Instrument({ view }: { view: ViewId; variant: VariantId }) {
     if (view === 'top') return <VenuePlan scene={scene} px={60} />;
-    const ground = Skia.Path.Make();
+    const ground = Skia.PathBuilder.Make();
     ground.addRect(Skia.XYWHRect(scene.frame.x0 * 1000 - 5000, 0, (scene.frame.x1 - scene.frame.x0) * 1000 + 10000, 300));
-    const posts = Skia.Path.Make();
+    const posts = Skia.PathBuilder.Make();
     for (const t of scene.targets) {
       posts.moveTo(t.p.x * 1000, 0);
       posts.lineTo(t.p.x * 1000, -t.h * 1000);
     }
     return (
       <Group>
-        <Path path={ground} color="#2f4a28" />
-        <Path path={posts} style="stroke" strokeWidth={40} color="#ffc64d" opacity={0.6} />
+        <Path path={ground.build()} color="#2f4a28" />
+        <Path path={posts.build()} style="stroke" strokeWidth={40} color="#ffc64d" opacity={0.6} />
       </Group>
     );
   }

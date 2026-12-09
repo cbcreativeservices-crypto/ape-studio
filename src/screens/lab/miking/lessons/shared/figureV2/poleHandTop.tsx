@@ -259,21 +259,21 @@ const POLE_STOPS = ['#25282d', '#5d636c', '#b0b6bf', '#7b818a', '#555a62', '#3b3
 const POLE_POS = [0, 0.1, 0.22, 0.38, 0.62, 0.86, 1];
 
 const many = (ps: SkPath[]): SkPath => {
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   for (const q of ps) p.addPath(q);
-  return p;
+  return p.build();
 };
 const polyPath = (q: Poly): SkPath => {
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   p.moveTo(q[0].u, q[0].v);
   for (let i = 1; i < q.length; i++) p.lineTo(q[i].u, q[i].v);
   p.close();
-  return p;
+  return p.build();
 };
 const rect = (x: number, y: number, w: number, h: number): SkPath => {
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   p.addRect(Skia.XYWHRect(x, y, w, h));
-  return p;
+  return p.build();
 };
 
 /* ── (options, 2026-11-24 "Boom top") the light kept at the page's upper left when the art is turned or mirrored, as
@@ -308,7 +308,7 @@ function build(a: PoleHandTopArt, x0: number, x1: number, sleeveOn: boolean, M: 
   const body = smoothClosed(a.body);
   const group = smoothClosed(a.group, 0.45);
   const pole = rect(x0, -POLE_R, x1 - x0, POLE_R * 2);
-  const poleEdges = Skia.Path.Make();
+  const poleEdges = Skia.PathBuilder.Make();
   poleEdges.moveTo(x0, -POLE_R);
   poleEdges.lineTo(x1, -POLE_R);
   poleEdges.moveTo(x0, POLE_R);
@@ -347,7 +347,7 @@ function build(a: PoleHandTopArt, x0: number, x1: number, sleeveOn: boolean, M: 
     pole,
     /** (poleLook 'boom') the scene pole's rim, tube and lit band, along the art's pole axis. */
     poleBoom: [15.5, 13.5, 3].map((h) => rect(x0, -h, x1 - x0, 2 * h)) as [SkPath, SkPath, SkPath],
-    poleEdges,
+    poleEdges: poleEdges.build(),
     sleeveOn,
     sleeve,
     opening,

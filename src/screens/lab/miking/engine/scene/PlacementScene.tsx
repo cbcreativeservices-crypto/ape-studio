@@ -613,13 +613,13 @@ function addPointer(path: ReturnType<typeof Skia.Path.Make>, q: MarkPointer, s: 
 }
 
 function hatch(box: ViewBox): ReturnType<typeof Skia.Path.Make> {
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   const span = box.u1 - box.u0 + (box.v1 - box.v0);
   for (let d = 0; d < span; d += 26) {
     p.moveTo(box.u0 + d, box.v0);
     p.lineTo(box.u0 + d - (box.v1 - box.v0), box.v1);
   }
-  return p;
+  return p.build();
 }
 
 /** A zone's projection into a view: the distance band × the radial band. */
@@ -776,18 +776,18 @@ function PopHoop({ pop }: { pop: NonNullable<ReturnType<typeof micType>['pop']> 
   const R = pop.r.mm;
   const ry = Math.max(7, R * Math.sin((pop.tilt.mm * Math.PI) / 180));
   const hoop = useMemo(() => {
-    const p = Skia.Path.Make();
-    p.addOval(Skia.XYWHRect(-R, -g - ry, 2 * R, 2 * ry));
-    return p;
+    const p = Skia.PathBuilder.Make();
+    p.addOval(Skia.XYWHRect(-R, -g - ry, 2 * R, 2 * ry), false, 1);
+    return p.build();
   }, [g, R, ry]);
   const mesh = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     for (let x = -R + 9; x < R; x += 9) {
       const h = ry * Math.sqrt(Math.max(0, 1 - (x / R) * (x / R)));
       p.moveTo(x, -g - h);
       p.lineTo(x, -g + h);
     }
-    return p;
+    return p.build();
   }, [g, R, ry]);
   return (
     <Group>
@@ -808,12 +808,12 @@ function PopGooseneck({ pop, len, flip }: { pop: NonNullable<ReturnType<typeof m
   const g = pop.gap.mm;
   const R = pop.r.mm;
   const neck = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     // From the hoop's rim (local −x) round the side of the mic to a clamp on
     // the boom, just behind the tail.
     p.moveTo(-R * 0.92, -g + 3);
     p.cubicTo(-R * 1.25, -g * 0.35, -R * 1.05, len * 0.55, -14, len + 26);
-    return p;
+    return p.build();
   }, [g, R, len]);
   return (
     <Group transform={flip}>
@@ -1238,10 +1238,10 @@ function PoleMount({ rig, slot, pose, view, Operator, hk = 1, over = false }: { 
     return { ax: 0, av: 0, bx: 0, bv: 0, ux: 1, uz: 0 };
   });
   const path = useDerivedValue(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     p.moveTo(geo.value.ax, geo.value.av);
     p.lineTo(geo.value.bx, geo.value.bv);
-    return p;
+    return p.build();
   });
   // The operator: side view — feet on the floor under the hands, mirrored to
   // face the mic; plan — at the hands, turned along the pole.
@@ -1459,20 +1459,20 @@ function ClampArm({ rig, slot, pose, view, v2held = false }: { rig: Rig; slot: M
         }
       }
       // Frame bar on the outside of the rings, from the thread mount at the tail.
-      const fb = Skia.Path.Make();
+      const fb = Skia.PathBuilder.Make();
       fb.moveTo(T.u + pu * (R + 12) - xu * 10, T.v + pv * (R + 12) - xv * 10);
       fb.lineTo(T.u + pu * (R + 12) + xu * Lb * 0.66 * al, T.v + pv * (R + 12) + xv * Lb * 0.66 * al);
       fb.moveTo(T.u - pu * (R + 12) - xu * 10, T.v - pv * (R + 12) - xv * 10);
       fb.lineTo(T.u - pu * (R + 12) + xu * Lb * 0.66 * al, T.v - pv * (R + 12) + xv * Lb * 0.66 * al);
-      elastic.addPath(fb);
+      elastic.addPath(fb.build());
       // The cradle rings, edge-on, square to the mic's axis.
       for (const f of [0.25, 0.6]) {
         const cu = T.u + xu * Lb * f * al;
         const cv = T.v + xv * Lb * f * al;
-        const ring = Skia.Path.Make();
+        const ring = Skia.PathBuilder.Make();
         ring.addRRect(Skia.RRectXY(Skia.XYWHRect(-6, -R, 12, 2 * R), 5, 5));
         ring.transform(Skia.Matrix().translate(cu, cv).rotate(Math.atan2(xv, xu)));
-        frame.addPath(ring);
+        frame.addPath(ring.build());
       }
     }
     return out;
@@ -1527,8 +1527,8 @@ function ClampArm({ rig, slot, pose, view, v2held = false }: { rig: Rig; slot: M
         <Path path={path} style="stroke" strokeWidth={30} strokeCap="round" strokeJoin="round" color="#ff6b5e" opacity={red} />
         {/* The swivel on the riser post at the grip. */}
         <Group transform={jaw}>
-          <Path path={Skia.Path.Make().addRRect(Skia.RRectXY(Skia.XYWHRect(-20, -14, 40, 34), 6, 6))} color="#16171b" />
-          <Path path={Skia.Path.Make().addRRect(Skia.RRectXY(Skia.XYWHRect(-20, -14, 40, 34), 6, 6))} style="stroke" strokeWidth={2} color="#6c717c" />
+          <Path path={Skia.PathBuilder.Make().addRRect(Skia.RRectXY(Skia.XYWHRect(-20, -14, 40, 34), 6, 6)).build()} color="#16171b" />
+          <Path path={Skia.PathBuilder.Make().addRRect(Skia.RRectXY(Skia.XYWHRect(-20, -14, 40, 34), 6, 6)).build()} style="stroke" strokeWidth={2} color="#6c717c" />
           <Circle cx={0} cy={-2} r={7} color="#3d4049" />
           <Circle cx={0} cy={-2} r={3} color="#d4d8e0" />
         </Group>
@@ -1820,12 +1820,12 @@ function PathsOverlay({ rig, view, from }: { rig: Rig; view: ViewId; from: Vec3 
   const a = rig.pose.A;
   const b = rig.pose.B;
   const path = useDerivedValue(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     p.moveTo(from.x, vOf(view, from));
     p.lineTo(a.value.p.x, vOf(view, a.value.p));
     p.moveTo(from.x, vOf(view, from));
     p.lineTo(b.value.p.x, vOf(view, b.value.p));
-    return p;
+    return p.build();
   });
   return (
     <>
@@ -1849,15 +1849,15 @@ function SetupGuide({ g, view, xf, dashMm, drawDim }: { g: Guide; view: ViewId; 
   const t = { u: g.foot.x, v: vOf(view, g.foot) };
   const e = { u: g.aimEnd.x, v: vOf(view, g.aimEnd) };
   const aimPath = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     p.moveTo(f.u, f.v);
     p.lineTo(e.u, e.v);
-    return p;
+    return p.build();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [f.u, f.v, e.u, e.v]);
   const marks = useDerivedValue(() => {
     const s = xf.value.s;
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     // The arrowhead at the aim's end (10 px).
     const au = e.u - f.u;
     const av = e.v - f.v;
@@ -1871,7 +1871,7 @@ function SetupGuide({ g, view, xf, dashMm, drawDim }: { g: Guide; view: ViewId; 
       p.moveTo(e.u, e.v);
       p.lineTo(e.u - ux * k + uy * k * 0.55, e.v - uy * k - ux * k * 0.55);
     }
-    return p;
+    return p.build();
   });
   const dim = useDerivedValue(() => {
     const s = xf.value.s;
@@ -2008,7 +2008,7 @@ function LeaderLines({ labels, xf, scale, maxX, color = colors.amberLabel, yield
   const items = useMemo(() => labels.filter((l) => l.leader).map((l) => ({ u: l.u, v: l.v, align: l.align, W: labelWidth(l.text, scale, maxX), au: l.leader!.u, av: l.leader!.v })), [labels, scale, maxX]);
   const H = 9.5 * scale * 1.25;
   const path = useDerivedValue(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const c = xf.value;
     for (const it of items) {
       const x = c.ox + it.u * c.s;
@@ -2024,7 +2024,7 @@ function LeaderLines({ labels, xf, scale, maxX, color = colors.amberLabel, yield
       p.lineTo((ex - c.ox) / c.s, (ey - c.oy) / c.s);
       p.addCircle(it.au, it.av, 2.4 / c.s);
     }
-    return p;
+    return p.build();
   }, [items, yieldTo]);
   const halo = useDerivedValue(() => 3 / xf.value.s);
   const line = useDerivedValue(() => 1.1 / xf.value.s);
@@ -2780,7 +2780,7 @@ function SceneBody({ rig, art, view, w, h, interactive = true, mini = false, bas
     if (!mark) return null;
     const glass = { u0: -base.ox / base.s, u1: (w - base.ox) / base.s, v0: (reserveTop - base.oy) / base.s, v1: (h - base.oy) / base.s };
     const drawn = markOnGlass(mark, view, base.s, glass);
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     for (const sh of mark.shapes) {
       const o = shapeOutline(sh, view);
       if (o) p.addPath(o);
@@ -2806,7 +2806,7 @@ function SceneBody({ rig, art, view, w, h, interactive = true, mini = false, bas
       const push = (MARK_POINTER_PX + 6) / base.s;
       tags.push({ id: `edge:${highlight}`, u: side ? q.u - q.du * push : q.u, v: side ? q.v : q.v - Math.sign(q.dv || 1) * push, text: name, align: !side ? 'center' : q.du > 0 ? 'right' : 'left' });
     });
-    return { path: p, toward, tags };
+    return { path: p.build(), toward, tags };
   }, [highlight, model, art, view, variant, box, base, w, h, reserveTop, mini, avoid?.x0, avoid?.y0, avoid?.x1, avoid?.y1]);
 
   const micsShown = rig.mics.filter((m) => live.includes(m.slot) && m.on);
@@ -2968,7 +2968,7 @@ function WedgeSide({ at, view, faces }: { at: Vec3; view: ViewId; faces: Vec3 })
   const ang = Math.atan2(faces.z, faces.x);
   const flip = view === 'side' && faces.x < 0 ? -1 : 1;
   const cab = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     if (view === 'top') {
       p.addRRect(Skia.RRectXY(Skia.XYWHRect(-150, -280, 300, 560), 18, 18));
     } else {
@@ -2979,17 +2979,17 @@ function WedgeSide({ at, view, faces }: { at: Vec3; view: ViewId; faces: Vec3 })
       p.lineTo(-170, -330);
       p.close();
     }
-    return p;
+    return p.build();
   }, [view]);
   // Seen from above, a floor wedge shows its short top panel (back, −x) and
   // its large sloped baffle (front, +x, facing the mic) behind a perforated
   // grille; a hand recess in the top. Generic: no brand, no claimed size.
   const parts = useMemo(() => {
-    const grille = Skia.Path.Make();
-    const holes = Skia.Path.Make();
-    const recess = Skia.Path.Make();
-    const corners = Skia.Path.Make();
-    const driver = Skia.Path.Make();
+    const grille = Skia.PathBuilder.Make();
+    const holes = Skia.PathBuilder.Make();
+    const recess = Skia.PathBuilder.Make();
+    const corners = Skia.PathBuilder.Make();
+    const driver = Skia.PathBuilder.Make();
     if (view === 'top') {
       grille.addRRect(Skia.RRectXY(Skia.XYWHRect(-40, -258, 176, 516), 14, 14));
       for (let x = -26; x < 128; x += 20) for (let z = -244; z < 250; z += 20) holes.addCircle(x, z, 4.2);
@@ -3006,7 +3006,7 @@ function WedgeSide({ at, view, faces }: { at: Vec3; view: ViewId; faces: Vec3 })
       grille.moveTo(160, -128);
       grille.lineTo(-52, -318);
     }
-    return { grille, holes, recess, corners, driver };
+    return { grille: grille.build(), holes: holes.build(), recess: recess.build(), corners: corners.build(), driver: driver.build() };
   }, [view]);
   return (
     <Group transform={[{ translateX: u }, { translateY: v }, { rotate: view === 'top' ? ang : 0 }, { scaleX: flip }]}>

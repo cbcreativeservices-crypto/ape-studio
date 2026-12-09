@@ -30,21 +30,21 @@ const BOOTH = liveBooth(F05_FLOOR);
 /** The marked path in plan: spike tape at both ends and the middle, a dashed line, arrows. */
 export function PathMarks() {
   const g = useMemo(() => {
-    const tape = Skia.Path.Make();
+    const tape = Skia.PathBuilder.Make();
     for (const z of [HALF_PATH, 0, -HALF_PATH]) {
       tape.moveTo(-120, z);
       tape.lineTo(120, z);
     }
-    const line = Skia.Path.Make();
+    const line = Skia.PathBuilder.Make();
     line.moveTo(0, HALF_PATH);
     line.lineTo(0, -HALF_PATH);
-    const arrows = Skia.Path.Make();
+    const arrows = Skia.PathBuilder.Make();
     for (const z of [HALF_PATH * 0.55, -HALF_PATH * 0.45]) {
       arrows.moveTo(-60, z + 70);
       arrows.lineTo(0, z - 30);
       arrows.lineTo(60, z + 70);
     }
-    return { tape, line, arrows };
+    return { tape: tape.build(), line: line.build(), arrows: arrows.build() };
   }, []);
   return (
     <Group>

@@ -112,12 +112,12 @@ function Part({ p, lit, within, full }: { p: PartPaths; lit: Lit; within: SkPath
   const r0 = q.root;
   const d = unitOf(q.axis[1].u - q.axis[0].u, q.axis[1].v - q.axis[0].v);
   const L = q.rootLen * 0.6 + q.w * 0.25;
-  const zone = Skia.Path.Make();
+  const zone = Skia.PathBuilder.Make();
   zone.addCircle(r0.u, r0.v, L + q.w);
   return (
     <Group layer={<Paint />}>
       {own}
-      <Path path={zone} blendMode="dstOut">
+      <Path path={zone.build()} blendMode="dstOut">
         <LinearGradient start={vec(r0.u - d.u * 2, r0.v - d.v * 2)} end={vec(r0.u + d.u * L, r0.v + d.v * L)} colors={['black', 'rgba(0,0,0,0)']} />
       </Path>
     </Group>

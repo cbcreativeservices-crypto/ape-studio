@@ -194,17 +194,17 @@ export function micCloseUp(m: SportMic, at: FieldInset['at'] = { x: 0.6, y: 0.02
       <Group>
         <Path
           path={(() => {
-            const p = Skia.Path.Make();
+            const p = Skia.PathBuilder.Make();
             p.addRect(Skia.XYWHRect(-2000, -H - 2000, 5000, H + 2000));
-            return p;
+            return p.build();
           })()}
           color="#4b5b6d"
         />
         <Path
           path={(() => {
-            const p = Skia.Path.Make();
+            const p = Skia.PathBuilder.Make();
             p.addRect(Skia.XYWHRect(-2000, 0, 5000, 300));
-            return p;
+            return p.build();
           })()}
           color="#2f4a28"
         />
@@ -232,23 +232,23 @@ function MicStandSide({ x, top, px }: { x: number; top: number; px: number }) {
   const g = useMemo(() => {
     const hub = -260;
     const clutch = Math.max(top + 120, -Math.min(-top - 300, 950));
-    const legs = Skia.Path.Make();
+    const legs = Skia.PathBuilder.Make();
     for (const fx of [-285, 285, 0]) {
       legs.moveTo(x, hub);
       legs.lineTo(x + fx, -6);
     }
-    const lower = Skia.Path.Make();
+    const lower = Skia.PathBuilder.Make();
     lower.moveTo(x, hub);
     lower.lineTo(x, clutch);
-    const upper = Skia.Path.Make();
+    const upper = Skia.PathBuilder.Make();
     upper.moveTo(x, clutch);
     upper.lineTo(x, top + 18);
-    const fittings = Skia.Path.Make();
+    const fittings = Skia.PathBuilder.Make();
     fittings.addRRect(Skia.RRectXY(Skia.XYWHRect(x - 22, hub - 20, 44, 40), 6, 6));
     fittings.addRRect(Skia.RRectXY(Skia.XYWHRect(x - 20, clutch - 22, 40, 44), 6, 6));
     fittings.addRRect(Skia.RRectXY(Skia.XYWHRect(x + 18, clutch - 8, 16, 16), 4, 4));
     fittings.addRRect(Skia.RRectXY(Skia.XYWHRect(x - 12, top, 24, 26), 4, 4));
-    return { legs, lower, upper, fittings };
+    return { legs: legs.build(), lower: lower.build(), upper: upper.build(), fittings: fittings.build() };
   }, [x, top]);
   const w = (mm: number) => Math.max(mm, 1.6 * px);
   return (
@@ -269,21 +269,21 @@ function MicStandSide({ x, top, px }: { x: number; top: number; px: number }) {
   );
 }
 function PlanAimSide({ from, ang, px }: { from: { u: number; v: number }; ang: number; px: number }) {
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   // Starts past the mic's front (a short shotgun's tube is 200 mm), so the line never hides the mic.
   p.moveTo(from.u + Math.cos(ang) * 280, from.v + Math.sin(ang) * 280);
   p.lineTo(from.u + Math.cos(ang) * 900, from.v + Math.sin(ang) * 900);
-  return <Path path={p} style="stroke" strokeWidth={2 * px} color={AMBER} opacity={0.9} />;
+  return <Path path={p.build()} style="stroke" strokeWidth={2 * px} color={AMBER} opacity={0.9} />;
 }
 export function DimSide({ a, b, px }: { a: { u: number; v: number }; b: { u: number; v: number }; px: number }) {
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   p.moveTo(a.u, a.v);
   p.lineTo(b.u, b.v);
   for (const q of [a, b]) {
     p.moveTo(q.u - 7 * px, q.v);
     p.lineTo(q.u + 7 * px, q.v);
   }
-  return <Path path={p} style="stroke" strokeWidth={2 * px} color="#f2f4f8" />;
+  return <Path path={p.build()} style="stroke" strokeWidth={2 * px} color="#f2f4f8" />;
 }
 
 /** The scene's variant dock key (the lessons each have one practice scene, so
@@ -960,8 +960,9 @@ export function usePlacementStep({ p, scene, zones, starts, box, ranges, arc: ar
       .map((z) => {
         const r = rectUV(z.rect);
         const on = zone?.id === z.id;
-        const path = Skia.Path.Make();
-        path.addRRect(Skia.RRectXY(Skia.XYWHRect(r.u0, r.v0, r.u1 - r.u0, r.v1 - r.v0), 3 * px, 3 * px));
+        const pathB = Skia.PathBuilder.Make();
+        pathB.addRRect(Skia.RRectXY(Skia.XYWHRect(r.u0, r.v0, r.u1 - r.u0, r.v1 - r.v0), 3 * px, 3 * px));
+        const path = pathB.build();
         return (
           <Group key={z.id}>
             <Path path={path} color={BLUE} opacity={on ? 0.28 : 0.12} />
@@ -1210,20 +1211,22 @@ function combInset(dtMs: number, gA: number, gB: number, pol: 1 | -1): FieldInse
   const H = 520;
   const xOf = (f: number) => (Math.log10(f / 20) / 3) * W;
   const yOf = (db: number) => (Math.max(COMB_FLOOR_DB, Math.min(6, db)) / (6 - COMB_FLOOR_DB)) * H - (6 / (6 - COMB_FLOOR_DB)) * H;
-  const path = Skia.Path.Make();
+  const pathB = Skia.PathBuilder.Make();
   for (let i = 0; i <= N; i++) {
     const f = 20 * Math.pow(1000, i / N);
     const y = yOf(combDb(f, dtMs, gA, gB, pol));
-    if (i === 0) path.moveTo(xOf(f), y);
-    else path.lineTo(xOf(f), y);
+    if (i === 0) pathB.moveTo(xOf(f), y);
+    else pathB.lineTo(xOf(f), y);
   }
-  const grid = Skia.Path.Make();
+  const path = pathB.build();
+  const gridB = Skia.PathBuilder.Make();
   for (const f of [100, 1000, 10000]) {
-    grid.moveTo(xOf(f), -H);
-    grid.lineTo(xOf(f), 0);
+    gridB.moveTo(xOf(f), -H);
+    gridB.lineTo(xOf(f), 0);
   }
-  grid.moveTo(0, yOf(0));
-  grid.lineTo(W, yOf(0));
+  gridB.moveTo(0, yOf(0));
+  gridB.lineTo(W, yOf(0));
+  const grid = gridB.build();
   return {
     view: 'top',
     box: { u0: -40, u1: W + 40, v0: -H - 140, v1: 120 },

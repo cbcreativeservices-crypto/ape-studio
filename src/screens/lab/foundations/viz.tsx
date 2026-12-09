@@ -156,9 +156,9 @@ function GlowStroke({
  *  (Copied from micspeaker/viz.tsx — house scene-depth idiom.) */
 function Vignette({ w, h }: { w: number; h: number }) {
   const rect = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     p.addRect(Skia.XYWHRect(0, 0, w, h));
-    return p;
+    return p.build();
   }, [w, h]);
   return (
     <Path path={rect}>
@@ -432,8 +432,8 @@ function pickTracers(
  * the swing is wide enough to hold them.
  */
 function tracerMarks(tr: Tracer[], swing: number, s: number): { ticks: SkPathT; brackets: SkPathT } {
-  const ticks = Skia.Path.Make();
-  const brackets = Skia.Path.Make();
+  const ticks = Skia.PathBuilder.Make();
+  const brackets = Skia.PathBuilder.Make();
   for (const { x, y } of tr) {
     ticks.moveTo(x, y + 3.6 * s);
     ticks.lineTo(x, y + 11 * s);
@@ -451,7 +451,7 @@ function tracerMarks(tr: Tracer[], swing: number, s: number): { ticks: SkPathT; 
       brackets.lineTo(x + swing - ah, by + 2.2 * s);
     }
   }
-  return { ticks, brackets };
+  return { ticks: ticks.build(), brackets: brackets.build() };
 }
 
 /**
@@ -587,13 +587,13 @@ export function AirParticlesView({
     const t = clock.value;
     const k = (2 * Math.PI) / lambda;
     const om = 2 * Math.PI * visHz;
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     for (let i = 0; i < xs.length; i++) {
       if (i === skipA || i === skipB) continue; // drawn as a tracer instead
       // Longitudinal ONLY — along the travel axis. That IS the lesson.
       p.addCircle(xs[i] + airDx(mode, amp, dispMax, om, k, t, xs[i], phasePx, i), ys[i], 2.2 * ts);
     }
-    return p;
+    return p.build();
   }, [clock, xs, ys, visHz, amp, mode, lambda, dispMax, phasePx, ts, skipA, skipB]);
 
   // The tracer molecules: the SAME law (`airDx`) at their own rest x.
@@ -601,11 +601,11 @@ export function AirParticlesView({
     const t = clock.value;
     const k = (2 * Math.PI) / lambda;
     const om = 2 * Math.PI * visHz;
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     for (let j = 0; j < trX.length; j++) {
       p.addCircle(trX[j] + airDx(mode, amp, dispMax, om, k, t, trX[j], phasePx, trIdx[j]), trY[j], 2.9 * ts);
     }
-    return p;
+    return p.build();
   }, [clock, trX, trY, trIdx, visHz, amp, mode, lambda, dispMax, phasePx, ts]);
 
   // Compression/rarefaction ZONE SHADING — pressure p ∝ cos(ωt − kx), the SAME
@@ -614,7 +614,7 @@ export function AirParticlesView({
   // band is one thick blurred vertical stroke; only positions move per frame.
   const bandW = lambda * 0.36;
   const warmBands = useDerivedValue(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     if (mode === 'wave') {
       const t = clock.value;
       const k = (2 * Math.PI) / lambda;
@@ -626,10 +626,10 @@ export function AirParticlesView({
         p.lineTo(x, h - 3);
       }
     }
-    return p;
+    return p.build();
   }, [clock, visHz, mode, lambda, w, h, phasePx]);
   const coolBands = useDerivedValue(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     if (mode === 'wave') {
       const t = clock.value;
       const k = (2 * Math.PI) / lambda;
@@ -641,7 +641,7 @@ export function AirParticlesView({
         p.lineTo(x, h - 3);
       }
     }
-    return p;
+    return p.build();
   }, [clock, visHz, mode, lambda, w, h, phasePx]);
 
   // The EAR — a recognizable illustrated ear at the receiving end (standards
@@ -650,7 +650,7 @@ export function AirParticlesView({
   const ear = useMemo(() => {
     const cx = w - earW / 2; // centred in the reserved ear zone
     const cy = h / 2;
-    const outline = Skia.Path.Make();
+    const outline = Skia.PathBuilder.Make();
     outline.moveTo(cx - 4, cy - 13);
     outline.cubicTo(cx + 5, cy - 16, cx + 11, cy - 9, cx + 10, cy - 1);
     outline.cubicTo(cx + 9.4, cy + 6, cx + 5, cy + 12, cx - 1, cy + 14.5);
@@ -659,7 +659,7 @@ export function AirParticlesView({
     outline.cubicTo(cx - 6.4, cy - 3, cx - 8.5, cy - 6, cx - 8, cy - 9);
     outline.cubicTo(cx - 7.6, cy - 11.6, cx - 6.4, cy - 12.6, cx - 4, cy - 13);
     outline.close();
-    const ridges = Skia.Path.Make();
+    const ridges = Skia.PathBuilder.Make();
     // Antihelix ridge just inside the rim.
     ridges.moveTo(cx - 3, cy - 9.5);
     ridges.cubicTo(cx + 3, cy - 11.5, cx + 7, cy - 6.5, cx + 6.2, cy - 0.5);
@@ -667,7 +667,7 @@ export function AirParticlesView({
     // Tragus flap over the canal.
     ridges.moveTo(cx - 4.6, cy - 2);
     ridges.quadTo(cx - 1.6, cy - 0.5, cx - 2.2, cy + 3.5);
-    return { outline, ridges, cx, cy };
+    return { outline: outline.build(), ridges: ridges.build(), cx, cy };
   }, [w, h, earW]);
 
   return (
@@ -808,12 +808,12 @@ export function SpeakerConeView({
     const ringW = magW * 0.42;
     const poleW = magW * 0.28;
     // Basket cage arms out to the FRONT frame edge (OUTSIDE the cone mouth).
-    const struts = Skia.Path.Make();
+    const struts = Skia.PathBuilder.Make();
     for (const sgn of [-1, 1]) {
       struts.moveTo(3 + magW, cy + sgn * h * 0.16);
       struts.lineTo(rimX, cy + sgn * frameHalf);
     }
-    return { backW, ringW, poleW, struts };
+    return { backW, ringW, poleW, struts: struts.build() };
   }, [magW, cy, h, rimX, frameHalf]);
 
   // Moving assembly (rest coordinates): shallow CONCAVE cone flare, long
@@ -824,25 +824,25 @@ export function SpeakerConeView({
     // Concave flare: control points pulled toward the axis so the profile
     // curves like a real cone, not a straight trapezoid.
     const ctrl = apexHalf + (mh - apexHalf) * 0.32;
-    const cone = Skia.Path.Make();
+    const cone = Skia.PathBuilder.Make();
     cone.moveTo(apexX, cy - apexHalf);
     cone.quadTo(midX, cy - ctrl, mouthX, cy - mh);
     cone.lineTo(mouthX, cy + mh);
     cone.quadTo(midX, cy + ctrl, apexX, cy + apexHalf);
     cone.close();
-    const topEdge = Skia.Path.Make();
+    const topEdge = Skia.PathBuilder.Make();
     topEdge.moveTo(apexX, cy - apexHalf);
     topEdge.quadTo(midX, cy - ctrl, mouthX, cy - mh);
     // The cone's two section walls only (art pass 2026-10-10): the mouth is
     // open air, so no edge is stroked across it.
-    const walls = Skia.Path.Make();
+    const walls = Skia.PathBuilder.Make();
     walls.moveTo(apexX, cy - apexHalf);
     walls.quadTo(midX, cy - ctrl, mouthX, cy - mh);
     walls.moveTo(apexX, cy + apexHalf);
     walls.quadTo(midX, cy + ctrl, mouthX, cy + mh);
     // Dust cap: a dome glued over the apex on the cone's FRONT, bulging
     // forward (it was a full disc reaching back into the coil former).
-    const cap = Skia.Path.Make();
+    const cap = Skia.PathBuilder.Make();
     cap.moveTo(apexX + 1, cy - apexHalf - 2);
     cap.cubicTo(apexX + 5, cy - apexHalf - 2, apexX + 8, cy - 4, apexX + 8, cy);
     cap.cubicTo(apexX + 8, cy + 4, apexX + 5, cy + apexHalf + 2, apexX + 1, cy + apexHalf + 2);
@@ -850,18 +850,18 @@ export function SpeakerConeView({
     // Voice-coil former = the bobbin walls that ride OUTSIDE the centre pole:
     // a TOP wall and a BOTTOM wall, with the static pole showing between them
     // (owner 2026-08-05 — the coil wraps the pole, it is not under it).
-    const former = Skia.Path.Make();
+    const former = Skia.PathBuilder.Make();
     former.addRRect(Skia.RRectXY(Skia.XYWHRect(gapX, cy - coilOuter, coilLen, coilOuter - poleHalf), 1.2, 1.2));
     former.addRRect(Skia.RRectXY(Skia.XYWHRect(gapX, cy + poleHalf, coilLen, coilOuter - poleHalf), 1.2, 1.2));
     // Copper turns — tight vertical striations on BOTH walls (edge-on).
-    const windings = Skia.Path.Make();
+    const windings = Skia.PathBuilder.Make();
     for (let x = gapX + 2; x <= gapX + coilLen - 2; x += 2.1) {
       windings.moveTo(x, cy - coilOuter + 1);
       windings.lineTo(x, cy - poleHalf - 1);
       windings.moveTo(x, cy + poleHalf + 1);
       windings.lineTo(x, cy + coilOuter - 1);
     }
-    return { cone, topEdge, walls, cap, former, windings };
+    return { cone: cone.build(), topEdge: topEdge.build(), walls: walls.build(), cap: cap.build(), former: former.build(), windings: windings.build() };
   }, [apexX, coneDepth, mouthX, cy, mh, gapX, coilLen, apexHalf, coilOuter, poleHalf]);
 
   // CORRUGATED SPIDER (reference: the yellow accordion suspension) — links the
@@ -875,7 +875,7 @@ export function SpeakerConeView({
       const tq = Math.floor(t * 22);
       off = amp * excMax * 0.8 * (hash(tq * 97.7) - 0.5) * 2;
     }
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const N = 4; // corrugation folds
     for (const sgn of [-1, 1]) {
       const x0 = formerFront + off - 3; // moving inner edge
@@ -889,7 +889,7 @@ export function SpeakerConeView({
         p.lineTo(x0 + (x1 - x0) * f + zig, y0 + (y1 - y0) * f);
       }
     }
-    return p;
+    return p.build();
   }, [clock, visHz, amp, mode, formerFront, cy, coilOuter, h]);
 
   // FLEXING SURROUND (the membrane) — bridges the MOVING cone mouth edge to the
@@ -909,12 +909,12 @@ export function SpeakerConeView({
     // rim (both at the mouth height) — its peak never reaches the frame rail at
     // cy±frameHalf, so the surround can't exceed the basket (owner 2026-08-05).
     const bulge = 2 + Math.abs(off) * 0.15;
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     p.moveTo(innerX, cy - mh);
     p.quadTo((innerX + rimX) / 2, cy - mh - bulge, rimX, cy - mh);
     p.moveTo(innerX, cy + mh);
     p.quadTo((innerX + rimX) / 2, cy + mh + bulge, rimX, cy + mh);
-    return p;
+    return p.build();
   }, [clock, visHz, amp, mode, mouthX, rimX, cy, mh]);
 
   return (
@@ -1070,7 +1070,7 @@ export function PressureGraphView({
     const t = clock.value;
     const k = (2 * Math.PI) / lambda;
     const om = 2 * Math.PI * visHz;
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const mid = h / 2;
     const a = amp * (h * 0.36);
     for (let i = 0; i <= N; i++) {
@@ -1095,7 +1095,7 @@ export function PressureGraphView({
       if (i === 0) p.moveTo(x, y);
       else p.lineTo(x, y);
     }
-    return p;
+    return p.build();
   }, [clock, visHz, amp, mode, w, h, lambda, originX, plotFrom]);
 
   // Gradient underfill: the SAME p ∝ cos(ωt − kx) samples, closed back to the
@@ -1104,7 +1104,7 @@ export function PressureGraphView({
     const t = clock.value;
     const k = (2 * Math.PI) / lambda;
     const om = 2 * Math.PI * visHz;
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const mid = h / 2;
     const a = amp * (h * 0.36);
     p.moveTo(plotFrom, mid);
@@ -1125,18 +1125,18 @@ export function PressureGraphView({
     }
     p.lineTo(w, mid);
     p.close();
-    return p;
+    return p.build();
   }, [clock, visHz, amp, mode, w, h, lambda, originX, plotFrom]);
 
   // Styled axis ticks along the zero line (static chrome).
   const ticks = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     for (let i = 1; i < 8; i++) {
       const x = (i / 8) * w;
       p.moveTo(x, h / 2 - 3 * ts);
       p.lineTo(x, h / 2 + 3 * ts);
     }
-    return p;
+    return p.build();
   }, [w, h, ts]);
 
   return (
@@ -1378,8 +1378,8 @@ export function AnalyticWaveformView({
   const paths = useDerivedValue(() => {
     const t = clock ? clock.value : 0;
     const om = 2 * Math.PI * visHz;
-    const p = Skia.Path.Make();
-    const u = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
+    const u = Skia.PathBuilder.Make();
     const mid = h / 2;
     const a = level * h * 0.4;
     const N = 160;
@@ -1441,7 +1441,7 @@ export function AnalyticWaveformView({
     }
     u.lineTo(w, mid);
     u.close();
-    return { path: p, under: u };
+    return { path: p.build(), under: u.build() };
     // `eqWeights` rather than `gainDbAt`: the function must never be captured
     // by this worklet again.
   }, [clock, w, h, amps, phasesDeg, level, noise, f0, eqWeights, visHz, cycles]);
@@ -1666,7 +1666,7 @@ export function RateComparatorView({
       const ph = phase.value;
       const lambda = colW / 1.7;
       const k = (2 * Math.PI) / lambda;
-      const p = Skia.Path.Make();
+      const p = Skia.PathBuilder.Make();
       for (let i = 0; i < gxs.length; i++) {
         const dx = amp * 6 * Math.sin(ph - k * gxs[i]);
         p.addCircle(x0 + gxs[i] + dx, gys[i], 2);
@@ -1675,17 +1675,17 @@ export function RateComparatorView({
       const ocx = x0 + colW - 22;
       const ocy = 17;
       p.addCircle(ocx + 10 * Math.cos(ph - Math.PI / 2), ocy + 10 * Math.sin(ph - Math.PI / 2), 3);
-      return p;
+      return p.build();
     }, [phase, x0, gxs, gys, amp, colW]);
     // eslint-disable-next-line react-hooks/rules-of-hooks
     const stroke = useDerivedValue(() => {
       const ph = phase.value;
-      const p = Skia.Path.Make();
+      const p = Skia.PathBuilder.Make();
       // Piston (the source): a vertical bar oscillating along the travel axis.
       const px = x0 + 12 + amp * 7 * Math.sin(ph);
       p.moveTo(px, 34);
       p.lineTo(px, h - 14);
-      return p;
+      return p.build();
     }, [phase, x0, amp, h]);
     return { fill, stroke };
   };
@@ -1696,18 +1696,18 @@ export function RateComparatorView({
   // Static chrome, styled: divider, the two orbit dials, and a 12-o'clock lap
   // tick on each dial (one lap = one cycle — the tick marks the lap start).
   const chrome = useMemo(() => {
-    const divider = Skia.Path.Make();
+    const divider = Skia.PathBuilder.Make();
     divider.moveTo(colW + 7, 8);
     divider.lineTo(colW + 7, h - 8);
-    const rings = Skia.Path.Make();
+    const rings = Skia.PathBuilder.Make();
     rings.addCircle(colW - 22, 17, 10);
     rings.addCircle(colW + 14 + colW - 22, 17, 10);
-    const lapTicks = Skia.Path.Make();
+    const lapTicks = Skia.PathBuilder.Make();
     for (const ocx of [colW - 22, colW + 14 + colW - 22]) {
       lapTicks.moveTo(ocx, 3.5);
       lapTicks.lineTo(ocx, 9);
     }
-    return { divider, rings, lapTicks };
+    return { divider: divider.build(), rings: rings.build(), lapTicks: lapTicks.build() };
   }, [colW, h]);
 
   return (
@@ -1859,21 +1859,21 @@ export function WavelengthRulerView({
     // promises "horizontal scale is real"). The tiny floor only guards math
     // pathology; it never engages within the module's 55–880 Hz range.
     const k = (2 * Math.PI) / Math.max(10, lambdaPx);
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     for (let i = 0; i < gxs.length; i++) {
       if (i === skipA || i === skipB) continue; // drawn as a tracer instead
       p.addCircle(gxs[i] + airDx('wave', amp, disp, 1, k, ph, gxs[i], 0, i), gys[i], 1.9);
     }
-    return p;
+    return p.build();
   }, [phase, lambdaPx, gxs, gys, amp, disp, skipA, skipB]);
   const tracerDots = useDerivedValue(() => {
     const ph = phase.value;
     const k = (2 * Math.PI) / Math.max(10, lambdaPx);
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     for (let j = 0; j < trX.length; j++) {
       p.addCircle(trX[j] + airDx('wave', amp, disp, 1, k, ph, trX[j], 0, trIdx[j]), trY[j], 2.6);
     }
-    return p;
+    return p.build();
   }, [phase, lambdaPx, trX, trY, trIdx, amp, disp]);
 
   // Compression-zone tint bands — pressure crests (cos(φ − kx) = 1) at the
@@ -1884,19 +1884,19 @@ export function WavelengthRulerView({
     const ph = phase.value;
     const lam = Math.max(10, lambdaPx);
     const k = (2 * Math.PI) / lam;
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const x0 = (((ph / k) % lam) + lam) % lam;
     for (let x = x0 - lam; x < w + lam; x += lam) {
       p.moveTo(x, 4);
       p.lineTo(x, floorY - 34);
     }
-    return p;
+    return p.build();
   }, [phase, lambdaPx, w, floorY]);
 
   // λ bracket (static per freq): measures ONE wavelength of spacing — the
   // moving bands flow through it.
   const bracket = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const y = floorY - 22;
     const x0 = 8;
     const x1 = Math.min(w - 8, x0 + lambdaPx);
@@ -1906,18 +1906,18 @@ export function WavelengthRulerView({
     p.lineTo(x1, y);
     p.moveTo(x1, y - 5);
     p.lineTo(x1, y + 5);
-    return p;
+    return p.build();
   }, [w, floorY, lambdaPx]);
 
   // 1 m ticks (static; the floor itself is a gradient strip below).
   const room = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     for (let m = 0; m <= RULER_ROOM_M; m++) {
       const x = (m / RULER_ROOM_M) * w;
       p.moveTo(x, floorY);
       p.lineTo(x, floorY + (m % 2 === 0 ? 8 : 5));
     }
-    return p;
+    return p.build();
   }, [w, floorY]);
 
   // Human scale figure (figure polish 2026-10-10 — it was a line-art stick
@@ -1996,7 +1996,7 @@ const DD_CON = 26; // cable-connector strip height
 function FrostCorner({ s = 1 }: { s?: number }) {
   const S = 40 * s;
   const shards = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     // main diagonal shard + two edge shards, all rooted at the corner
     p.moveTo(0, 0);
     p.lineTo(24, 7);
@@ -2010,10 +2010,10 @@ function FrostCorner({ s = 1 }: { s?: number }) {
     p.lineTo(17, 17);
     p.lineTo(6, 6);
     p.close();
-    return p;
+    return p.build();
   }, []);
   const flake = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const cx = 22;
     const cy = 22;
     for (let i = 0; i < 3; i++) {
@@ -2021,7 +2021,7 @@ function FrostCorner({ s = 1 }: { s?: number }) {
       p.moveTo(cx - 5 * Math.cos(a), cy - 5 * Math.sin(a));
       p.lineTo(cx + 5 * Math.cos(a), cy + 5 * Math.sin(a));
     }
-    return p;
+    return p.build();
   }, []);
   return (
     <Canvas style={{ width: S, height: S }}>
@@ -2046,7 +2046,7 @@ export function WavyLineView({ width, height = 54 }: { width: number; height?: n
   const w = width;
   const h = height;
   const trace = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const mid = h / 2;
     const a = h * 0.36;
     const N = 80;
@@ -2058,7 +2058,7 @@ export function WavyLineView({ width, height = 54 }: { width: number; height?: n
       if (i === 0) p.moveTo(x, y);
       else p.lineTo(x, y);
     }
-    return p;
+    return p.build();
   }, [w, h]);
   return (
     <Canvas style={{ width: w, height: h }}>
@@ -2147,7 +2147,7 @@ export function DualDomainView({
   // lockstep (owner 2026-08-27 — opposite motion was the confusion).
   const roomTrace = useDerivedValue(() => {
     const ph = phase.value;
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const N = 96;
     for (let i = 0; i <= N; i++) {
       const x = 6 + (i / N) * (w - 36);
@@ -2155,30 +2155,30 @@ export function DualDomainView({
       if (i === 0) p.moveTo(x, y);
       else p.lineTo(x, y);
     }
-    return p;
+    return p.build();
   }, [phase, w]);
   // Compression banding — bars fatten where the air is squeezed right now.
   const roomBands = useDerivedValue(() => {
     const ph = phase.value;
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     for (let x = 8; x < w - 30; x += 8) {
       const c = Math.max(0, Math.cos(ph + PPX * (x - MICX)));
       const hw = 0.8 + 2.6 * c;
       p.addRect(Skia.XYWHRect(x - hw, 14, hw * 2, 60));
     }
-    return p;
+    return p.build();
   }, [phase, w]);
   const roomProbeDot = useDerivedValue(() => {
     const ph = phase.value;
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     p.addCircle(probeX, roomMid - roomAmp * Math.cos(ph - PPX * off), 4.5);
-    return p;
+    return p.build();
   }, [phase, probeX, off]);
 
   // ── THE MIC'S OUTPUT: r(τ ago) — the SAME mic's history, NOW at NOWX. ──
   const scopeTrace = useDerivedValue(() => {
     const ph = phase.value;
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const N = 96;
     for (let i = 0; i <= N; i++) {
       const x = 4 + (i / N) * (NOWX - 4);
@@ -2186,92 +2186,92 @@ export function DualDomainView({
       if (i === 0) p.moveTo(x, y);
       else p.lineTo(x, y);
     }
-    return p;
+    return p.build();
   }, [phase, w]);
   const scopePen = useDerivedValue(() => {
     const ph = phase.value;
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     p.addCircle(NOWX, scopeMid - scopeAmp * Math.cos(ph), 4.5);
-    return p;
+    return p.build();
   }, [phase, w]);
   const scopeProbeDot = useDerivedValue(() => {
     const ph = phase.value;
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     p.addCircle(probeX, scopeMid - scopeAmp * Math.cos(ph - PPX * off), 4.5);
-    return p;
+    return p.build();
   }, [phase, probeX, off]);
   // NOTHING right of NOW (owner 2026-08-28): the future hasn't been recorded —
   // the scope stays empty past the playhead.
 
   // ONE probe line, reused by both panels (same x!) + its strip segment.
   const probeLine = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     p.moveTo(probeX, 10);
     p.lineTo(probeX, 78);
-    return p;
+    return p.build();
   }, [probeX]);
   const probeStripLine = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     p.moveTo(probeX, 0);
     p.lineTo(probeX, DD_CON);
-    return p;
+    return p.build();
   }, [probeX]);
 
   // ── Illustrated hardware (icon-quality rule — never stick glyphs). ──
   const micMesh = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const gr = 8.4;
     for (const t of [-0.55, 0, 0.55]) {
       const hw = gr * Math.sqrt(1 - t * t);
-      p.addOval(Skia.XYWHRect(MICX - hw, 25 + gr * t - 1.4, hw * 2, 2.8));
+      p.addOval(Skia.XYWHRect(MICX - hw, 25 + gr * t - 1.4, hw * 2, 2.8), false, 1);
     }
     for (const t of [-0.5, 0.5]) {
       const hh = gr * Math.sqrt(1 - t * t);
-      p.addOval(Skia.XYWHRect(MICX + gr * t - 1.4, 25 - hh, 2.8, hh * 2));
+      p.addOval(Skia.XYWHRect(MICX + gr * t - 1.4, 25 - hh, 2.8, hh * 2), false, 1);
     }
-    return p;
+    return p.build();
   }, [MICX]);
   const micBody = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     p.moveTo(MICX - 6, 36);
     p.lineTo(MICX + 6, 36);
     p.lineTo(MICX + 4, 57);
     p.lineTo(MICX - 4, 57);
     p.close();
-    return p;
+    return p.build();
   }, [MICX]);
   const micStand = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     p.moveTo(MICX, 71);
     p.lineTo(MICX - 8, 79);
     p.moveTo(MICX, 71);
     p.lineTo(MICX + 8, 79);
     p.moveTo(MICX, 71);
     p.lineTo(MICX, 79);
-    return p;
+    return p.build();
   }, [MICX]);
   const micRing = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     p.addCircle(MICX, 27, 13.5);
-    return p;
+    return p.build();
   }, [MICX]);
   // The mic's cable — drops STRAIGHT down into the scope's MIC INPUT
   // (mic and input share the same x — that alignment IS the lesson).
   const cablePath = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     p.moveTo(MICX, 0);
     p.lineTo(NOWX, DD_CON);
-    return p;
+    return p.build();
   }, [MICX, NOWX]);
 
   // DAW-style playhead cap riding the ruler at NOW.
   const playheadCap = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     p.moveTo(NOWX - 5, 86);
     p.lineTo(NOWX + 5, 86);
     p.lineTo(NOWX, 77);
     p.close();
-    return p;
+    return p.build();
   }, [NOWX]);
 
   // Rulers — ALIGNED tick-for-tick (owner 2026-08-27: "same width, different
@@ -2290,17 +2290,17 @@ export function DualDomainView({
     return out;
   }, [MICX, pxPerM]);
   const roomRuler = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     p.moveTo(6, 80);
     p.lineTo(w - 6, 80);
     for (const t of roomTicks) {
       p.moveTo(t.x, 77);
       p.lineTo(t.x, 83);
     }
-    return p;
+    return p.build();
   }, [roomTicks, w]);
   const scopeRuler = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     p.moveTo(6, 80);
     p.lineTo(w - 6, 80);
     for (const t of scopeTicks) {
@@ -2309,15 +2309,15 @@ export function DualDomainView({
     }
     p.moveTo(NOWX, 77);
     p.lineTo(NOWX, 83);
-    return p;
+    return p.build();
   }, [scopeTicks, NOWX, w]);
   const scopeGrid = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     for (const t of scopeTicks) {
       p.moveTo(t.x, 10);
       p.lineTo(t.x, 76);
     }
-    return p;
+    return p.build();
   }, [scopeTicks]);
 
   return (
@@ -2622,7 +2622,7 @@ export function OctaveSpiralView({
   const angOf = (o: number) => -Math.PI / 2 + o * 2 * Math.PI;
 
   const spiralParts = useMemo(() => {
-    const curve = Skia.Path.Make();
+    const curve = Skia.PathBuilder.Make();
     for (let i = 0; i <= 320; i++) {
       const o = (i / 320) * (SPIRAL_OCTAVES + 0.15);
       const x = cx + rOf(o) * Math.cos(angOf(o));
@@ -2631,11 +2631,11 @@ export function OctaveSpiralView({
       else curve.lineTo(x, y);
     }
     // Octave markers — every crossing of the 12-o'clock ray is a DOUBLING.
-    const octDots = Skia.Path.Make();
+    const octDots = Skia.PathBuilder.Make();
     for (let o = 0; o <= SPIRAL_OCTAVES; o++) {
       octDots.addCircle(cx + rOf(o) * Math.cos(angOf(o)), cy + rOf(o) * Math.sin(angOf(o)), 4 * ts);
     }
-    return { curve, octDots };
+    return { curve: curve.build(), octDots: octDots.build() };
   }, [cx, cy, rMax, r0, ts]);
 
   // Marker position — plain numbers, computed in JS so the worklet below
@@ -2645,20 +2645,20 @@ export function OctaveSpiralView({
   const my = cy + rOf(oF) * Math.sin(angOf(oF));
 
   const markerLine = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     p.moveTo(cx, cy);
     p.lineTo(mx, my);
     p.addCircle(mx, my, 8.5 * ts);
-    return p;
+    return p.build();
   }, [cx, cy, mx, my, ts]);
 
   // The living part: a pulsing core + a satellite lapping ONCE PER CYCLE.
   const markerAnim = useDerivedValue(() => {
     const ph = phase.value;
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     p.addCircle(mx + 13 * ts * Math.cos(ph - Math.PI / 2), my + 13 * ts * Math.sin(ph - Math.PI / 2), 3 * ts);
     p.addCircle(mx, my, (4.6 + 1.2 * Math.sin(ph)) * ts);
-    return p;
+    return p.build();
   }, [phase, mx, my, ts]);
 
   return (
@@ -2779,8 +2779,8 @@ export function EqualLoudnessView({
   // ramp (owner 2026-08-28: the curve now carries the colour schema keyed to
   // the left scale); `loss` shades the gap the ear takes away.
   const { curve, loss, stops, sendLine } = useMemo(() => {
-    const c = Skia.Path.Make();
-    const lo = Skia.Path.Make();
+    const c = Skia.PathBuilder.Make();
+    const lo = Skia.PathBuilder.Make();
     const N = 90;
     lo.moveTo(AX, ySend);
     for (let i = 0; i <= N; i++) {
@@ -2795,19 +2795,19 @@ export function EqualLoudnessView({
     lo.close();
     const st: string[] = [];
     for (let i = 0; i <= 12; i++) st.push(levelColor(p01(heard(fLo * Math.pow(fHi / fLo, i / 12)))));
-    const s = Skia.Path.Make();
+    const s = Skia.PathBuilder.Make();
     s.moveTo(AX, ySend);
     s.lineTo(w - 6, ySend);
-    return { curve: c, loss: lo, stops: st, sendLine: s };
+    return { curve: c.build(), loss: lo.build(), stops: st, sendLine: s.build() };
   }, [w, gh, levelDb]);
 
   const grid = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     for (const f of [100, 1000, 10000]) {
       p.moveTo(xOf(f), 8);
       p.lineTo(xOf(f), gh - 2);
     }
-    return p;
+    return p.build();
   }, [w, gh]);
 
   // Plain numbers for the worklet (earSensDb is a JS function — never call
@@ -2820,10 +2820,10 @@ export function EqualLoudnessView({
   const earCut = roundDb(earSensDb(fC));
   // The ear's cut AT the tone — a dashed drop from SEND to HEARD.
   const drop = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     p.moveTo(dotX, ySend);
     p.lineTo(dotX, dotY);
-    return p;
+    return p.build();
   }, [dotX, ySend, dotY]);
   // The strip's drawn spatial frequency follows pitch (visual hint only).
   const stripCyc = 2 + 4 * (Math.log(fC / fLo) / Math.log(fHi / fLo));
@@ -2831,10 +2831,10 @@ export function EqualLoudnessView({
 
   const anim = useDerivedValue(() => {
     const ph = phase.value;
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     // Pulsing dot riding the sensitivity curve at the tone's frequency.
     p.addCircle(dotX, dotY, 5.2 + 1.4 * Math.sin(ph));
-    return p;
+    return p.build();
   }, [phase, dotX, dotY]);
 
   // The inset wave shows WHAT YOU HEAR (owner 2026-08-28): its drawn amplitude
@@ -2844,7 +2844,7 @@ export function EqualLoudnessView({
   const stripAmp = 2 + 12 * p01(heardAtDot);
   const strip = useDerivedValue(() => {
     const ph = phase.value;
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const N = 64;
     const x0 = SBx0 + 4;
     const x1 = SBx1 - 4;
@@ -2855,7 +2855,7 @@ export function EqualLoudnessView({
       if (i === 0) p.moveTo(x, y);
       else p.lineTo(x, y);
     }
-    return p;
+    return p.build();
   }, [phase, w, stripCyc, stripMid, stripAmp, SBx0, SBx1]);
 
   return (
@@ -3010,7 +3010,7 @@ export function PhaseOverlayView({
   const pathA = useDerivedValue(() => {
     const t = clock.value;
     const om = 2 * Math.PI * visHz;
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const N = 130;
     for (let i = 0; i <= N; i++) {
       const x = (i / N) * w;
@@ -3019,13 +3019,13 @@ export function PhaseOverlayView({
       if (i === 0) p.moveTo(x, y);
       else p.lineTo(x, y);
     }
-    return p;
+    return p.build();
   }, [clock, w, midTop, unit, visHz]);
 
   const pathB = useDerivedValue(() => {
     const t = clock.value;
     const om = 2 * Math.PI * visHz;
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const N = 130;
     for (let i = 0; i <= N; i++) {
       const x = (i / N) * w;
@@ -3034,13 +3034,13 @@ export function PhaseOverlayView({
       if (i === 0) p.moveTo(x, y);
       else p.lineTo(x, y);
     }
-    return p;
+    return p.build();
   }, [clock, w, midTop, unit, phi, visHz]);
 
   const pathS = useDerivedValue(() => {
     const t = clock.value;
     const om = 2 * Math.PI * visHz;
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const N = 130;
     for (let i = 0; i <= N; i++) {
       const x = (i / N) * w;
@@ -3049,7 +3049,7 @@ export function PhaseOverlayView({
       if (i === 0) p.moveTo(x, y);
       else p.lineTo(x, y);
     }
-    return p;
+    return p.build();
   }, [clock, w, midBot, unit, phi, visHz]);
 
   // Sum underfill — the SAME exact sum at the SAME shared unit scale, closed
@@ -3057,7 +3057,7 @@ export function PhaseOverlayView({
   const sumUnder = useDerivedValue(() => {
     const t = clock.value;
     const om = 2 * Math.PI * visHz;
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const N = 130;
     p.moveTo(0, midBot);
     for (let i = 0; i <= N; i++) {
@@ -3067,7 +3067,7 @@ export function PhaseOverlayView({
     }
     p.lineTo(w, midBot);
     p.close();
-    return p;
+    return p.build();
   }, [clock, w, midBot, unit, phi, visHz]);
 
   return (
@@ -3158,7 +3158,7 @@ function HStackRow({
     const t = clock.value;
     const om = 2 * Math.PI * visHz;
     const a = amp * (HSTACK_ROW_H * 0.42); // drawn amplitude tracks the level
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const N = 140;
     for (let i = 0; i <= N; i++) {
       const x = (i / N) * width;
@@ -3166,7 +3166,7 @@ function HStackRow({
       if (i === 0) p.moveTo(x, y);
       else p.lineTo(x, y);
     }
-    return p;
+    return p.build();
   }, [clock, width, mid, n, amp, visHz]);
   const on = amp > 0.02;
   // Fixed-scale symmetric ramp over the row's ±full-scale (blue at the mid line →
@@ -3220,7 +3220,7 @@ export function HarmonicStackerView({
   const sum = useDerivedValue(() => {
     const t = clock.value;
     const om = 2 * Math.PI * visHz;
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const N = 140;
     let wsum = 0;
     for (let n = 1; n <= HSTACK_ROWS; n++) wsum += a6[n - 1] ?? 0;
@@ -3233,13 +3233,13 @@ export function HarmonicStackerView({
       if (i === 0) p.moveTo(x, y);
       else p.lineTo(x, y);
     }
-    return p;
+    return p.build();
   }, [clock, w, a6, visHz]);
 
   const sumUnder = useDerivedValue(() => {
     const t = clock.value;
     const om = 2 * Math.PI * visHz;
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const N = 140;
     let wsum = 0;
     for (let n = 1; n <= HSTACK_ROWS; n++) wsum += a6[n - 1] ?? 0;
@@ -3253,7 +3253,7 @@ export function HarmonicStackerView({
     }
     p.lineTo(w, HSTACK_MIDS);
     p.close();
-    return p;
+    return p.build();
   }, [clock, w, a6, visHz]);
 
   return (
@@ -3329,7 +3329,7 @@ export function FourierLensView({
   const sum = useDerivedValue(() => {
     const t = clock.value;
     const om = 2 * Math.PI * visHz;
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const N = 140;
     let wsum = 0;
     for (let n = 0; n < amps.length; n++) wsum += amps[n];
@@ -3345,7 +3345,7 @@ export function FourierLensView({
       if (i === 0) p.moveTo(x, y);
       else p.lineTo(x, y);
     }
-    return p;
+    return p.build();
   }, [clock, w, h, amps, centerY, visHz]);
 
   // The components — sliding from the sum's center line to their own rows,
@@ -3353,7 +3353,7 @@ export function FourierLensView({
   const comps = useDerivedValue(() => {
     const t = clock.value;
     const om = 2 * Math.PI * visHz;
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const N = 140;
     let rows = 0;
     for (let n = 0; n < amps.length; n++) if (amps[n] > 0) rows++;
@@ -3372,20 +3372,20 @@ export function FourierLensView({
         else p.lineTo(x, y);
       }
     }
-    return p;
+    return p.build();
   }, [clock, w, h, amps, m, centerY, visHz]);
 
   // The spectrum "recipe card" (bottom) — static: time passes, the recipe
   // doesn't. That stillness IS the lesson of the spectrum view.
   const bars = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     for (let n = 0; n < amps.length; n++) {
       if (amps[n] <= 0) continue;
       const x = ((n + 1) / 13) * w;
       p.moveTo(x, specBase);
       p.lineTo(x, specBase - Math.max(6, 30 * amps[n]));
     }
-    return p;
+    return p.build();
   }, [w, amps, specBase]);
 
   const sumO = Math.max(0.08, 1 - m);
@@ -3459,7 +3459,7 @@ export function SignalPathView({
     const om = 2 * Math.PI * visHz;
     const span = waveX1 - waveX0;
     const k = (2 * Math.PI * 2.2) / span;
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const N = 80;
     for (let i = 0; i <= N; i++) {
       const x = waveX0 + (i / N) * span;
@@ -3467,7 +3467,7 @@ export function SignalPathView({
       if (i === 0) p.moveTo(x, y);
       else p.lineTo(x, y);
     }
-    return p;
+    return p.build();
   }, [clock, mid, h, visHz, waveX0, waveX1]);
 
   // The mic — its diaphragm rides the arriving pressure (Module 3's promise).
@@ -3475,35 +3475,35 @@ export function SignalPathView({
     const t = clock.value;
     const om = 2 * Math.PI * visHz;
     const arr = Math.cos(om * t - 2 * Math.PI * 2.2);
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const x = micX - 3 + 3 * arr;
     p.moveTo(x, mid - 7);
     p.lineTo(x, mid + 7);
-    return p;
+    return p.build();
   }, [clock, mid, micX, visHz]);
 
   const micHandle = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     p.moveTo(micX + 6, mid - 9.9);
     p.lineTo(barrelRight + 6, mid - 5.4);
     p.lineTo(barrelRight + 6, mid + 5.4);
     p.lineTo(micX + 6, mid + 9.9);
     p.close();
-    return p;
+    return p.build();
   }, [micX, mid, barrelRight]);
   // Wire-mesh grille crosshatch (micspeaker handheld-mic idiom, scaled down).
   const micMesh = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const gr = 11;
     for (const t of [-0.6, -0.2, 0.2, 0.6]) {
       const hw = gr * Math.sqrt(1 - t * t);
-      p.addOval(Skia.XYWHRect(micX - hw, mid + gr * t - 1.5, hw * 2, 3));
+      p.addOval(Skia.XYWHRect(micX - hw, mid + gr * t - 1.5, hw * 2, 3), false, 1);
     }
     for (const t of [-0.5, 0, 0.5]) {
       const hh = gr * Math.sqrt(1 - t * t);
-      p.addOval(Skia.XYWHRect(micX + gr * t - 1.5, mid - hh, 3, hh * 2));
+      p.addOval(Skia.XYWHRect(micX + gr * t - 1.5, mid - hh, 3, hh * 2), false, 1);
     }
-    return p;
+    return p.build();
   }, [micX, mid]);
 
   return (

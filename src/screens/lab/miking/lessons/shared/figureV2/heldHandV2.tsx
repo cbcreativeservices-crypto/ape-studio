@@ -28,7 +28,7 @@ function gripPaths(h: PlacedGrip): GripPaths {
   if (hit) return hit;
   const parts = new Map<GripPart, PartPaths>();
   for (const q of h.parts) {
-    const gaps = Skia.Path.Make();
+    const gaps = Skia.PathBuilder.Make();
     // (a gap is a plain thin wedge: straight sides, so its fine end never balls up into a dot)
     for (const g of q.gaps) {
       g.forEach((pt, i) => (i ? gaps.lineTo(pt.u, pt.v) : gaps.moveTo(pt.u, pt.v)));
@@ -38,7 +38,7 @@ function gripPaths(h: PlacedGrip): GripPaths {
       src: q,
       path: unionOf(...q.pieces.map((p) => smoothClosed(p, q.kind === 'digit' ? 0.5 : 0.45))),
       edge: q.edge ? smoothOpen(q.edge) : null,
-      gaps,
+      gaps: gaps.build(),
       lights: q.lights.map(ellipsePath),
       darks: q.darks.map(ellipsePath),
       nails: q.nails.map((n) => smoothClosed(n, 0.5)),

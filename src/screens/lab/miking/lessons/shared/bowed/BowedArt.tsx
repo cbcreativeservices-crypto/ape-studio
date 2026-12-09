@@ -45,10 +45,10 @@ export const depthOf = (view: ViewId, p: Vec3) => (view === 'side' ? p.z : -p.y)
 const TO_VIEWER: Record<ViewId, Vec3> = { side: { x: 0, y: 0, z: 1 }, top: { x: 0, y: -1, z: 0 } };
 
 export function polyPath(pts: P2[], close = true): SkPath {
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   pts.forEach(([u, v], i) => (i === 0 ? p.moveTo(u, v) : p.lineTo(u, v)));
   if (close) p.close();
-  return p;
+  return p.build();
 }
 export function hull(pts: P2[]): P2[] {
   const s = [...pts].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
@@ -162,7 +162,7 @@ function instrumentItems(P: InstPose, view: ViewId): Item[] {
   out.back.push(item(archB, BACK, { color: OUTLINE, w: 1.2 * k }));
   // The neck heel and the endpin collar, behind the top.
   // RIBS: quads between the top rim and the back rim.
-  const ribPath = Skia.Path.Make();
+  const ribPath = Skia.PathBuilder.Make();
   for (let i = 0; i < ol.length - 1; i++) {
     // Every quad wound the same way, so the band fills as one (the two
     // sides of the outline would otherwise cancel under non-zero winding).
@@ -174,7 +174,7 @@ function instrumentItems(P: InstPose, view: ViewId): Item[] {
     for (let j = 1; j < 4; j++) ribPath.lineTo(o[j][0], o[j][1]);
     ribPath.close();
   }
-  out.ribs.push({ path: ribPath, fill: RIB, box: bbox([...top, ...back]) });
+  out.ribs.push({ path: ribPath.build(), fill: RIB, box: bbox([...top, ...back]) });
   // TOP: its arch on the center line (seen edge-on), the plate, grain,
   // purfling, f-holes and a rim light.
   const archT: P2[] = [];
@@ -187,7 +187,7 @@ function instrumentItems(P: InstPose, view: ViewId): Item[] {
   const plate = item(top, VARNISH, { color: OUTLINE, w: 1.8 * k }, true, 1.2 * k);
   out.top.push(plate);
   // Spruce grain along the plate, faint.
-  const grain = Skia.Path.Make();
+  const grain = Skia.PathBuilder.Make();
   const W = spec.lower.mm / 2;
   for (let j = -6; j <= 6; j++) {
     const y = (j / 6.5) * W;
@@ -204,7 +204,7 @@ function instrumentItems(P: InstPose, view: ViewId): Item[] {
       started = true;
     }
   }
-  if (facing > 0.15) out.top.push({ path: grain, stroke: { color: '#3a1604', w: 0.7 * k, opacity: 0.35 }, box: plate.box, clip: plate.path });
+  if (facing > 0.15) out.top.push({ path: grain.build(), stroke: { color: '#3a1604', w: 0.7 * k, opacity: 0.35 }, box: plate.box, clip: plate.path });
   // Purfling: an inlaid line ≈ 4 mm (violin) inside the edge.
   const inset = 4 * k;
   const purf: P2[] = ol.map(([x, y]) => {
@@ -384,7 +384,7 @@ function instrumentItems(P: InstPose, view: ViewId): Item[] {
   out.above.push(item(pbSide, RIB, { color: OUTLINE, w: 1 * k }));
   const vSide: P2[] = circlePts([sx1 - scrollR, zn - scrollR], scrollR, 22).map(([x, z]) => B({ x, y: 0, z }));
   out.above.push(item(vSide, RIB, { color: OUTLINE, w: 1.1 * k }, true, 0.9 * k));
-  const spiral = Skia.Path.Make();
+  const spiral = Skia.PathBuilder.Make();
   for (let i = 0; i <= 40; i++) {
     const a = (i / 40) * Math.PI * 3.2;
     const r = scrollR * (0.85 - (0.7 * i) / 40);
@@ -392,7 +392,7 @@ function instrumentItems(P: InstPose, view: ViewId): Item[] {
     if (i === 0) spiral.moveTo(q[0], q[1]);
     else spiral.lineTo(q[0], q[1]);
   }
-  out.above.push({ path: spiral, stroke: { color: '#1c0a02', w: 1.2 * k, opacity: 0.8 }, box: bbox(vSide) });
+  out.above.push({ path: spiral.build(), stroke: { color: '#1c0a02', w: 1.2 * k, opacity: 0.8 }, box: bbox(vSide) });
   // Fingerboard: its top and its edge.
   const fb: P2[] = [];
   const fbE: P2[] = [];
@@ -526,9 +526,9 @@ export function sweepPaths(P: Posture, view: ViewId): { bow: SkPath; hand: SkPat
       return hull(ps);
     });
   const toPath = (polys: P2[][]) => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     for (const poly of polys) p.addPath(polyPath(poly));
-    return p;
+    return p.build();
   };
   const bowP = toPath(pts(bow.contact, ax.y, R, st.contactHalf + 10, 25, [1, -1]));
   const hc = add(add(bow.contact, scale(ax.x, 40)), scale(ax.z, 60));
@@ -547,7 +547,7 @@ export function pluckPath(P: Posture, view: ViewId): SkPath {
 /* ── the player ── */
 /** A smooth closed outline through view points (Catmull-Rom as cubics). */
 function smoothClosedP2(pts: P2[]): SkPath {
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   const n = pts.length;
   const at = (i: number) => pts[(i + n) % n];
   p.moveTo(pts[0][0], pts[0][1]);
@@ -560,7 +560,7 @@ function smoothClosedP2(pts: P2[]): SkPath {
     p.cubicTo(p1[0] + (p2[0] - p0[0]) * k, p1[1] + (p2[1] - p0[1]) * k, p2[0] - (p3[0] - p1[0]) * k, p2[1] - (p3[1] - p1[1]) * k, p2[0], p2[1]);
   }
   p.close();
-  return p;
+  return p.build();
 }
 /** The player figure (shared: the brass family draws its players with it). */
 /**
@@ -628,9 +628,9 @@ const boxOfPath = (p: SkPath): Box => {
   return { u0: r.x, v0: r.y, u1: r.x + r.width, v1: r.y + r.height };
 };
 function disc(c: P2, r: number): SkPath {
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   p.addCircle(c[0], c[1], r);
-  return p;
+  return p.build();
 }
 /** The half-plane through c on the side d points to. */
 function halfPlane(c: P2, d: P2): SkPath {
@@ -1278,13 +1278,13 @@ export function BowedScene({ P, view, bow = true, sweep = true, hatch }: { P: Po
 
 /** Diagonal hatching across a box (mm). */
 export function hatchFor(box: { u0: number; u1: number; v0: number; v1: number }): SkPath {
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   const span = box.u1 - box.u0 + (box.v1 - box.v0);
   for (let d = 0; d < span; d += 26) {
     p.moveTo(box.u0 + d, box.v0);
     p.lineTo(box.u0 + d - (box.v1 - box.v0), box.v1);
   }
-  return p;
+  return p.build();
 }
 
 /* ── labels and taps ── */

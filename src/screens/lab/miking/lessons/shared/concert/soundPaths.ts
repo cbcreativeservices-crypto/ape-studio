@@ -29,14 +29,14 @@ export const PROFILE_11: number[] = Array.from({ length: N + 1 }, (_, i) => {
 /** A flat head's outline, displaced by `amp` (mm, +y down) in `profile`. */
 export function flatHead(cu: number, y0: number, R: number, amp: number, profile: number[]): ReturnType<typeof Skia.Path.Make> {
   'worklet';
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   for (let i = 0; i <= N; i++) {
     const u = cu - R + (2 * R * i) / N;
     const y = y0 + amp * profile[i];
     if (i === 0) p.moveTo(u, y);
     else p.lineTo(u, y);
   }
-  return p;
+  return p.build();
 }
 /** The sliver between a flat head's rest line and its displaced outline. */
 export function flatFill(cu: number, y0: number, R: number, amp: number, profile: number[]): ReturnType<typeof Skia.Path.Make> {
@@ -50,14 +50,14 @@ export function flatFill(cu: number, y0: number, R: number, amp: number, profile
 /** An upright head's outline (rest line x = x0), displaced along +x. */
 export function uprightHead(x0: number, cv: number, R: number, amp: number, profile: number[]): ReturnType<typeof Skia.Path.Make> {
   'worklet';
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   for (let i = 0; i <= N; i++) {
     const v = cv - R + (2 * R * i) / N;
     const x = x0 + amp * profile[i];
     if (i === 0) p.moveTo(x, v);
     else p.lineTo(x, v);
   }
-  return p;
+  return p.build();
 }
 export function uprightFill(x0: number, cv: number, R: number, amp: number, profile: number[]): ReturnType<typeof Skia.Path.Make> {
   'worklet';

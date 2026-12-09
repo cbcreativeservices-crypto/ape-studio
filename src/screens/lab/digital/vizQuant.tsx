@@ -141,7 +141,7 @@ export function QuantView({
     const xOf = (t: number) => padX + t * innerW; // t 0..1
 
     // Level grid — the REAL code lines (only when they can be drawn apart).
-    const levelLines = Skia.Path.Make();
+    const levelLines = Skia.PathBuilder.Make();
     if (gridMode === 'lines') {
       for (const v of quantLevelValues(bits)) {
         const y = yOf(v);
@@ -150,7 +150,7 @@ export function QuantView({
       }
     }
     // Full scale: ±1, where the axis ends (the top code sits a step below it).
-    const fsRails = Skia.Path.Make();
+    const fsRails = Skia.PathBuilder.Make();
     for (const v of [1, -1]) {
       fsRails.moveTo(padX, yOf(v));
       fsRails.lineTo(width - padX, yOf(v));
@@ -158,7 +158,7 @@ export function QuantView({
 
     // Continuous original signal (dense).
     const M = 256;
-    const sigPath = Skia.Path.Make();
+    const sigPath = Skia.PathBuilder.Make();
     for (let i = 0; i <= M; i++) {
       const t = i / M;
       const y = yOf(quantSine(t, levelDb));
@@ -169,7 +169,7 @@ export function QuantView({
     // GREEN: the original rounded to the levels at every instant — flat runs
     // ON the level lines, a one-level riser exactly where the original crosses
     // a decision threshold. Amplitude rounding only, never a hold in time.
-    const stored = Skia.Path.Make();
+    const stored = Skia.PathBuilder.Make();
     quantStaircase(bits, levelDb).forEach((r, i) => {
       const yq = yOf(r.q);
       if (i === 0) stored.moveTo(xOf(r.t0), yq);
@@ -180,9 +180,9 @@ export function QuantView({
     // Samples (blue) → each one's stored level (green dot, ON the green
     // trace) → the rounding error between them (red whisker).
     const samples = quantSamples(bits, levelDb);
-    const origDots = Skia.Path.Make();
-    const quantDots = Skia.Path.Make();
-    const whiskers = Skia.Path.Make();
+    const origDots = Skia.PathBuilder.Make();
+    const quantDots = Skia.PathBuilder.Make();
+    const whiskers = Skia.PathBuilder.Make();
     for (const s of samples) {
       const x = xOf(s.t);
       const yv = yOf(s.v);
@@ -200,8 +200,8 @@ export function QuantView({
     // code) is clamped to the frame — the host caption owns the zoom honesty.
     const eScale = ampPx / (quantStep(bits) / 2);
     const eY = (e: number) => midY - Math.max(-ampPx, Math.min(ampPx, e * eScale));
-    const errPath = Skia.Path.Make();
-    const errFill = Skia.Path.Make();
+    const errPath = Skia.PathBuilder.Make();
+    const errFill = Skia.PathBuilder.Make();
     errFill.moveTo(xOf(0), midY);
     for (let i = 0; i <= M; i++) {
       const t = i / M;
@@ -213,10 +213,10 @@ export function QuantView({
     }
     errFill.lineTo(xOf(1), midY);
     errFill.close();
-    const errDots = Skia.Path.Make();
+    const errDots = Skia.PathBuilder.Make();
     for (const s of samples) errDots.addCircle(xOf(s.t), eY(s.v - s.q), 2.4);
 
-    return { levelLines, fsRails, sigPath, origDots, quantDots, whiskers, stored, errPath, errFill, errDots };
+    return { levelLines: levelLines.build(), fsRails: fsRails.build(), sigPath: sigPath.build(), origDots: origDots.build(), quantDots: quantDots.build(), whiskers: whiskers.build(), stored: stored.build(), errPath: errPath.build(), errFill: errFill.build(), errDots: errDots.build() };
   }, [width, bits, levelDb, gridMode, midY, ampPx]);
 
   const { levelLines, fsRails, sigPath, origDots, quantDots, whiskers, stored, errPath, errFill, errDots } = geo;
@@ -372,8 +372,8 @@ export function DitherView({ width, mode, height }: { width: number; mode: Dithe
     const wMid = HW / 2;
     const wScale = (HW / 2 - 6) / (3 * D_STEP);
     const yW = (v: number) => wMid - v * wScale;
-    const orig = Skia.Path.Make();
-    const quant = Skia.Path.Make();
+    const orig = Skia.PathBuilder.Make();
+    const quant = Skia.PathBuilder.Make();
     for (let i = 0; i < D_N; i++) {
       const xo = xOf(i);
       if (i === 0) {
@@ -385,7 +385,7 @@ export function DitherView({ width, mode, height }: { width: number; mode: Dithe
         quant.lineTo(xo, yW(yOut[i]));
       }
     }
-    const codeLines = Skia.Path.Make();
+    const codeLines = Skia.PathBuilder.Make();
     for (let k = -3; k <= 3; k++) {
       if (k === 0) continue;
       codeLines.moveTo(padX, yW(k * D_STEP));
@@ -395,7 +395,7 @@ export function DitherView({ width, mode, height }: { width: number; mode: Dithe
     // Error strip: range ±1.6Δ.
     const eMid = HE / 2;
     const eScale = (HE / 2 - 4) / (1.6 * D_STEP);
-    const errP = Skia.Path.Make();
+    const errP = Skia.PathBuilder.Make();
     for (let i = 0; i < D_N; i++) {
       const y = eMid - Math.max(-(HE / 2 - 3), Math.min(HE / 2 - 3, err[i] * eScale));
       if (i === 0) errP.moveTo(xOf(i), y);
@@ -410,7 +410,7 @@ export function DitherView({ width, mode, height }: { width: number; mode: Dithe
       counts[b] += 1;
     }
     const cMax = Math.max(1, ...counts);
-    const hist = Skia.Path.Make();
+    const hist = Skia.PathBuilder.Make();
     const barW = innerW / BINS;
     for (let b = 0; b < BINS; b++) {
       const h = (counts[b] / cMax) * (HH - 8);
@@ -421,9 +421,9 @@ export function DitherView({ width, mode, height }: { width: number; mode: Dithe
     // signal spike at the left; error content per mode: harmonic spikes
     // (undithered), flat floor (RPDF/TPDF), rising first-order-shaped floor.
     const specBase = HS - 4;
-    const spikes = Skia.Path.Make();
-    const floor = Skia.Path.Make();
-    const floorFill = Skia.Path.Make();
+    const spikes = Skia.PathBuilder.Make();
+    const floor = Skia.PathBuilder.Make();
+    const floorFill = Skia.PathBuilder.Make();
     const sigX = padX + innerW * 0.07;
     if (mode === 'none') {
       for (let k = 0; k < 6; k++) {
@@ -454,7 +454,7 @@ export function DitherView({ width, mode, height }: { width: number; mode: Dithe
       floorFill.close();
     }
 
-    return { padX, wMid, orig, quant, codeLines, eMid, errP, hist, spikes, floor, floorFill, sigX, specBase };
+    return { padX, wMid, orig: orig.build(), quant: quant.build(), codeLines: codeLines.build(), eMid, errP: errP.build(), hist: hist.build(), spikes: spikes.build(), floor: floor.build(), floorFill: floorFill.build(), sigX, specBase };
   }, [width, mode, HW, HE, HH, HS]);
 
   const g = geo;
@@ -569,8 +569,8 @@ export function InspectStripView({
     const ampPx = h / 2 - 14;
     const xs: number[] = [];
     const ys: number[] = [];
-    const stems = Skia.Path.Make();
-    const dots = Skia.Path.Make();
+    const stems = Skia.PathBuilder.Make();
+    const dots = Skia.PathBuilder.Make();
     for (let i = 0; i < n; i++) {
       const x = INS_PAD + i * dx;
       const y = midY - (values[i] / 32768) * ampPx;
@@ -581,7 +581,7 @@ export function InspectStripView({
       dots.addCircle(x, y, 2.6);
     }
     const trace = smoothThrough(xs, ys);
-    return { midY, xs, ys, stems, dots, trace };
+    return { midY, xs, ys, stems: stems.build(), dots: dots.build(), trace };
   }, [width, values, n, dx, h]);
 
   const selX = geo.xs[selected] ?? INS_PAD;
@@ -639,7 +639,7 @@ export function BitDotStrip({ width, value }: { width: number; value: number }) 
   const stemP2 = useDerivedValue(() => ({ x: dotX, y: y.value }));
 
   const rails = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const padX = 10;
     for (const ry of [midY - ampPx, midY + ampPx]) {
       for (let x = padX; x < width - padX; x += 9) {
@@ -647,7 +647,7 @@ export function BitDotStrip({ width, value }: { width: number; value: number }) 
         p.lineTo(x + 4.5, ry);
       }
     }
-    return p;
+    return p.build();
   }, [width, midY, ampPx]);
 
   return (

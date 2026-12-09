@@ -200,14 +200,14 @@ function PluckCanvas({ sc, w, h, reveal, pickMm, label }: { sc: LuteScene; w: nu
   const liveString = useDerivedValue(() => {
     const t = ring.value;
     const a = amp * Math.exp(-2.4 * t) * Math.cos(2 * Math.PI * 7 * t);
-    const q = Skia.Path.Make();
+    const q = Skia.PathBuilder.Make();
     for (let i = 0; i < sBase.length; i += 3) {
       const x = sBase[i] + sDir[0] * a * sBase[i + 2];
       const y = sBase[i + 1] + sDir[1] * a * sBase[i + 2];
       if (i === 0) q.moveTo(x, y);
       else q.lineTo(x, y);
     }
-    return q;
+    return q.build();
   });
   const liveO = useDerivedValue(() => (ring.value < 1 ? o2.value : 0));
   const radiator = sc.kind === 'oud' ? 'FACE' : sc.kind === 'sitar' ? 'BOARD' : 'TOP PLATE';

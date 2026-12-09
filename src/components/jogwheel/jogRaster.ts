@@ -69,14 +69,14 @@ const paint = (): SkPaint => {
 };
 const blur = (sigma: number) => Skia.MaskFilter.MakeBlur(BlurStyle.Normal, sigma, true);
 const circle = (cx: number, cy: number, r: number): SkPath => {
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   p.addCircle(cx, cy, r);
-  return p;
+  return p.build();
 };
 const square = (cx: number, cy: number, half: number): SkPath => {
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   p.addRect(Skia.XYWHRect(cx - half, cy - half, 2 * half, 2 * half));
-  return p;
+  return p.build();
 };
 
 /* ── grain tile ─────────────────────────────────────────────────────────── */
@@ -341,7 +341,7 @@ function buildDishImage(g: JogGeom, dpr: number): SkImage | null {
   // rounded edge into the dish catches the key. Peaks at 60° (= AWAY); the
   // near/upper rim stays dark, defined only by D0/D1.
   {
-    const arc = Skia.Path.Make();
+    const arc = Skia.PathBuilder.Make();
     arc.addArc(Skia.XYWHRect(-1.03 * dR, -1.03 * dR, 2.06 * dR, 2.06 * dR), -10, 140);
     const p = paint();
     p.setStyle(PaintStyle.Stroke);
@@ -352,7 +352,7 @@ function buildDishImage(g: JogGeom, dpr: number): SkImage | null {
     // (owner screenshots, 2026-09-05 17:48) after passing on web.
     p.setShader(Skia.Shader.MakeSweepGradient(0, 0, [w(0), w(0.13), w(0)], [0, 0.5, 1], TileMode.Clamp, undefined, 0, -10, 130));
     p.setMaskFilter(blur(g.lipSigma));
-    cv.drawPath(arc, p);
+    cv.drawPath(arc.build(), p);
   }
 
   surf.flush();

@@ -84,16 +84,16 @@ export type FeedsSpec = {
  *  on air was refused. One labelled image. */
 function PrivateCircuitStrip({ w, h, label, refused }: { w: number; h: number; label: string; refused: boolean }) {
   const p = useMemo(() => {
-    const loop = Skia.Path.Make();
+    const loop = Skia.PathBuilder.Make();
     loop.addRRect(Skia.RRectXY(Skia.XYWHRect(w * 0.12, h * 0.25, w * 0.5, h * 0.5), h * 0.25, h * 0.25));
-    const packs = Skia.Path.Make();
+    const packs = Skia.PathBuilder.Make();
     for (const x of [0.12, 0.62]) packs.addRRect(Skia.RRectXY(Skia.XYWHRect(w * x - 16, h * 0.5 - 20, 32, 40), 6, 6));
-    const shackle = Skia.Path.Make();
+    const shackle = Skia.PathBuilder.Make();
     shackle.moveTo(w * 0.37 - 9, h * 0.25 - 2);
     shackle.lineTo(w * 0.37 - 9, h * 0.25 - 14);
     shackle.cubicTo(w * 0.37 - 9, h * 0.25 - 26, w * 0.37 + 9, h * 0.25 - 26, w * 0.37 + 9, h * 0.25 - 14);
     shackle.lineTo(w * 0.37 + 9, h * 0.25 - 2);
-    return { loop, packs, shackle };
+    return { loop: loop.build(), packs: packs.build(), shackle: shackle.build() };
   }, [w, h]);
   return (
     <View style={{ width: w, height: h }}>
@@ -428,12 +428,12 @@ export function HandoffStrip({ w, h, t }: { w: number; h: number; t: Handoff }) 
   const atGuest = y1 - 2;
   const arrives = t.moveStart + t.moveDur;
   const mic = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     p.moveTo(x(0), atReporter);
     p.lineTo(x(t.moveStart), atReporter);
     p.lineTo(x(arrives), atGuest);
     p.lineTo(x(T), atGuest);
-    return p;
+    return p.build();
   }, [w, t]); // eslint-disable-line react-hooks/exhaustive-deps
   const lost = late > 0 ? `${late.toFixed(1)} s OF THE ANSWER LOST` : early > 0 ? `${early.toFixed(1)} s OF THE QUESTION LOST` : 'NO WORDS LOST';
   return (

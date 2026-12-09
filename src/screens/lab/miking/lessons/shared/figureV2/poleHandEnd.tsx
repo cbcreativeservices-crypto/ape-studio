@@ -314,16 +314,16 @@ const POLE_STOPS = ['#25282d', '#5d636c', '#b0b6bf', '#7b818a', '#555a62', '#3b3
 const POLE_POS = [0, 0.1, 0.22, 0.38, 0.62, 0.86, 1];
 
 const many = (ps: SkPath[]): SkPath => {
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   for (const q of ps) p.addPath(q);
-  return p;
+  return p.build();
 };
 const polyPath = (q: Poly): SkPath => {
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   p.moveTo(q[0].u, q[0].v);
   for (let i = 1; i < q.length; i++) p.lineTo(q[i].u, q[i].v);
   p.close();
-  return p;
+  return p.build();
 };
 
 /** The pole from `a0` to `a1` mm along its axis (+ toward the viewer), half-width `h`: a band with round ends. */
@@ -340,12 +340,12 @@ function tubeSides(a0: number, a1: number): SkPath {
   const c0 = poleEndAxisAt(a0);
   const c1 = poleEndAxisAt(a1);
   const n = ACROSS;
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   for (const s of [1, -1]) {
     p.moveTo(c0.u + n.u * POLE_R * s, c0.v + n.v * POLE_R * s);
     p.lineTo(c1.u + n.u * POLE_R * s, c1.v + n.v * POLE_R * s);
   }
-  return p;
+  return p.build();
 }
 
 const IDENTITY: LightMap = { a: 1, b: 0, c: 0, d: 1 };

@@ -28,9 +28,10 @@ const ox = (s: number, mirror: boolean) => (mirror ? CROP.x1 * s : -CROP.x0 * s)
 function ScenePole({ x, y, s, mirror }: { x: number; y: number; s: number; mirror: boolean }) {
   const ax = { u: POLE_TOP_UNDER_AXIS.u * (mirror ? -1 : 1), v: POLE_TOP_UNDER_AXIS.v };
   const k = 400;
-  const p = Skia.Path.Make();
-  p.moveTo(x - ax.u * k * s, y - ax.v * k * s);
-  p.lineTo(x + ax.u * k * s, y + ax.v * k * s);
+  const pB = Skia.PathBuilder.Make();
+  pB.moveTo(x - ax.u * k * s, y - ax.v * k * s);
+  pB.lineTo(x + ax.u * k * s, y + ax.v * k * s);
+  const p = pB.build();
   return (
     <Group>
       <Path path={p} style="stroke" strokeWidth={31 * s} strokeCap="round" color="#0b0c0f" />

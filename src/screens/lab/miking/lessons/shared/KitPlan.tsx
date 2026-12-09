@@ -71,38 +71,39 @@ export type KitPlanProps = {
 
 /* ── builders (mm) ── */
 function legsPath(c: { u: number; v: number }, r0: number, r1: number, n: number, phase: number): SkPath {
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   for (let k = 0; k < n; k++) {
     const a = phase + (k / n) * 2 * Math.PI;
     p.moveTo(c.u + Math.cos(a) * r0, c.v + Math.sin(a) * r0);
     p.lineTo(c.u + Math.cos(a) * r1, c.v + Math.sin(a) * r1);
   }
-  return p;
+  return p.build();
 }
 function lathe(c: { u: number; v: number }, r: number): SkPath {
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   for (let q = r * 0.3; q < r - 4; q += 11) p.addCircle(c.u, c.v, q);
-  return p;
+  return p.build();
 }
 function poly(pts: readonly { u: number; v: number }[]): SkPath {
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   pts.forEach((q, i) => (i === 0 ? p.moveTo(q.u, q.v) : p.lineTo(q.u, q.v)));
   p.close();
-  return p;
+  return p.build();
 }
 function rr(x: number, y: number, w: number, h: number, r: number): SkPath {
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   p.addRRect(Skia.RRectXY(Skia.XYWHRect(x, y, w, h), r, r));
-  return p;
+  return p.build();
 }
 let hatch: SkPath | null = null;
 function hatchPath(): SkPath {
   if (hatch) return hatch;
-  const p = Skia.Path.Make();
+  const pB = Skia.PathBuilder.Make();
   for (let k = -3000; k < 3000; k += 46) {
-    p.moveTo(k, -1200);
-    p.lineTo(k + 2400, 1200);
+    pB.moveTo(k, -1200);
+    pB.lineTo(k + 2400, 1200);
   }
+  const p = pB.build();
   hatch = p;
   return p;
 }
@@ -117,10 +118,10 @@ function HiHatArt({ hi }: { hi: boolean }) {
   const rings = useMemo(() => lathe(c, r), []); // eslint-disable-line react-hooks/exhaustive-deps
   const pedal = hihatPedalGeom();
   const board = useMemo(() => {
-    const q = Skia.Path.Make();
+    const q = Skia.PathBuilder.Make();
     pedal.corners.forEach((c, i) => (i === 0 ? q.moveTo(c.u, c.v) : q.lineTo(c.u, c.v)));
     q.close();
-    return q;
+    return q.build();
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <Group>
@@ -170,7 +171,7 @@ function ThroneArt({ hi }: { hi: boolean }) {
 function TomMountPlan() {
   const p = useMemo(() => {
     const post = PLAN_HARDWARE.tomPost;
-    const arms = Skia.Path.Make();
+    const arms = Skia.PathBuilder.Make();
     for (const id of ['tom1', 'tom2'] as const) {
       const d = KIT_DRUMS[id];
       const R = d.spec.d.mm / 2;
@@ -180,7 +181,7 @@ function TomMountPlan() {
       arms.moveTo(post.u, post.v);
       arms.lineTo(d.c.x + (dx / l) * (R + 20), d.c.z + (dz / l) * (R + 20));
     }
-    return arms;
+    return arms.build();
   }, []);
   const post = PLAN_HARDWARE.tomPost;
   return (
@@ -228,7 +229,7 @@ export function KitPlan({ w, h, scene, variant, items, own: ownIn, OwnArt, offse
   const cue = scene === 'studio' ? kitCue() : null;
   const rug = useMemo(() => rr(KITPLAN_RUG.u0, KITPLAN_RUG.v0, KITPLAN_RUG.u1 - KITPLAN_RUG.u0, KITPLAN_RUG.v1 - KITPLAN_RUG.v0, 30), []);
   const audience = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const u = KITPLAN_STAGE.audienceU;
     for (const v of [-320, 0, 320]) {
       p.moveTo(u - 170, v);
@@ -237,26 +238,26 @@ export function KitPlan({ w, h, scene, variant, items, own: ownIn, OwnArt, offse
       p.lineTo(u + 40, v);
       p.lineTo(u + 4, v + 34);
     }
-    return p;
+    return p.build();
   }, []);
   const walls = useMemo(() => {
     const r = KITPLAN_ROOM;
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     p.addRect(Skia.XYWHRect(r.u0, r.v0, r.u1 - r.u0, r.v1 - r.v0));
-    return p;
+    return p.build();
   }, []);
   const panels = useMemo(() => {
     const r = KITPLAN_ROOM;
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     for (let u = r.u0 + 220; u < r.u1 - 200; u += 520) {
       p.addRRect(Skia.RRectXY(Skia.XYWHRect(u, r.v0 + 10, 300, 46), 8, 8));
       p.addRRect(Skia.RRectXY(Skia.XYWHRect(u, r.v1 - 56, 300, 46), 8, 8));
     }
-    return p;
+    return p.build();
   }, []);
   const booms = useMemo(() => {
-    const p = Skia.Path.Make();
-    const feet = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
+    const feet = Skia.PathBuilder.Make();
     for (const id of ['crash1', 'crash2', 'ride'] as const) {
       const f = PLAN_HARDWARE.booms[id];
       const c = KIT_CYMBALS[id].c;
@@ -268,7 +269,7 @@ export function KitPlan({ w, h, scene, variant, items, own: ownIn, OwnArt, offse
         feet.lineTo(f.u + Math.cos(a) * 120, f.v + Math.sin(a) * 120);
       }
     }
-    return { p, feet };
+    return { p: p.build(), feet: feet.build() };
   }, []);
 
   // Which plan items are lit: those of the chosen item, and the lesson's own drum.

@@ -233,16 +233,16 @@ function rimL(path: SkPath, w: number, M: LightMap): SkPath {
 }
 
 const many = (ps: SkPath[]): SkPath => {
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   for (const q of ps) p.addPath(q);
-  return p;
+  return p.build();
 };
 const polyPath = (q: Poly): SkPath => {
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   p.moveTo(q[0].u, q[0].v);
   for (let i = 1; i < q.length; i++) p.lineTo(q[i].u, q[i].v);
   p.close();
-  return p;
+  return p.build();
 };
 
 function build(a0: PoleHandBackArt, x0: number, x1: number, M: LightMap = IDENTITY, sleeveOn = true, mirrored = false) {
@@ -253,13 +253,13 @@ function build(a0: PoleHandBackArt, x0: number, x1: number, M: LightMap = IDENTI
   // (no sleeve of its own: the skin ends at the cuff's rim, where the figure's own sleeve takes the wrist)
   const body = sleeveOn ? body0 : op(body0, sleevePath, PathOp.Difference);
   const poleBoom = [15.5, 13.5, 3].map((h) => {
-    const r = Skia.Path.Make();
+    const r = Skia.PathBuilder.Make();
     r.addRect(Skia.XYWHRect(x0, -h, x1 - x0, 2 * h));
-    return r;
+    return r.build();
   }) as [SkPath, SkPath, SkPath];
-  const pole = Skia.Path.Make();
+  const pole = Skia.PathBuilder.Make();
   pole.addRect(Skia.XYWHRect(x0, -POLE_R, x1 - x0, POLE_R * 2));
-  const poleEdges = Skia.Path.Make();
+  const poleEdges = Skia.PathBuilder.Make();
   poleEdges.moveTo(x0, -POLE_R);
   poleEdges.lineTo(x1, -POLE_R);
   poleEdges.moveTo(x0, POLE_R);
@@ -269,8 +269,8 @@ function build(a0: PoleHandBackArt, x0: number, x1: number, M: LightMap = IDENTI
     M,
     sleeveOn,
     poleBoom,
-    pole,
-    poleEdges,
+    pole: pole.build(),
+    poleEdges: poleEdges.build(),
     wedges: many(a.notches.map((t) => polyPath([P(t.u - 2.2, t.v - 4.5), P(t.u + 2.2, t.v - 4.5), P(t.u + 0.3, t.v + 4), P(t.u - 0.3, t.v + 4)]))),
     gaps: many(a.gaps.map(polyPath)),
     sleeve: sleevePath,

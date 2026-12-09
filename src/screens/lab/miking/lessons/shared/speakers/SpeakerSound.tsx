@@ -87,7 +87,7 @@ const OUTLINE: number[][] = (() => {
 /** That outline displaced by `dx` (mm). */
 function movingOutline(dx: number): SkPath {
   'worklet';
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   for (let k = 0; k < OUTLINE.length; k++) {
     const l = OUTLINE[k];
     for (let i = 0; i < l.length; i += 2) {
@@ -95,7 +95,7 @@ function movingOutline(dx: number): SkPath {
       else p.lineTo(l[i] + dx, l[i + 1]);
     }
   }
-  return p;
+  return p.build();
 }
 
 export type ConeSequenceProps = { w: number; h: number; back: Back; reveal: SharedValue<number>; shown: number; accessibilityLabel: string };
@@ -190,7 +190,7 @@ export function BeamDisplay({ w, h, fHz, micDeg, accessibilityLabel }: BeamDispl
   const xf = useMemo(() => fitXform('side', box, w, h, 6), [w, h]); // eslint-disable-line react-hooks/exhaustive-deps
   const ka = kaOf(fHz);
   const lobe = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     for (let i = 0; i <= 180; i++) {
       const th = -90 + i;
       const d = pistonD(ka, th) * 1000;
@@ -200,16 +200,16 @@ export function BeamDisplay({ w, h, fHz, micDeg, accessibilityLabel }: BeamDispl
       else p.lineTo(x, y);
     }
     p.close();
-    return p;
+    return p.build();
   }, [ka]);
   const rings = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     for (const f of [0.25, 0.5, 0.75, 1]) p.addArc(Skia.XYWHRect(-1000 * f, -1000 * f, 2000 * f, 2000 * f), -90, 180);
     for (const a of [-60, -30, 30, 60]) {
       p.moveTo(0, 0);
       p.lineTo(1000 * Math.cos((a * Math.PI) / 180), -1000 * Math.sin((a * Math.PI) / 180));
     }
-    return p;
+    return p.build();
   }, []);
   const a = (micDeg * Math.PI) / 180;
   const dMic = pistonD(ka, micDeg) * 1000;

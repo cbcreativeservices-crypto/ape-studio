@@ -506,11 +506,11 @@ export function RigArt({ view, rig, px, lobes = true }: { view: ViewId; rig: Spa
         const a = uvOf(view, q.p);
         const d = uvOf(view, q.dir);
         const L = def.family === 'surround' ? 360 : 240;
-        const path = Skia.Path.Make();
+        const path = Skia.PathBuilder.Make();
         path.moveTo(a.u, a.v);
         path.lineTo(a.u + d.u * L, a.v + d.v * L);
         return (
-          <Path key={`a${i}`} path={path} style="stroke" strokeWidth={2 * px} color={AMBER} opacity={0.9}>
+          <Path key={`a${i}`} path={path.build()} style="stroke" strokeWidth={2 * px} color={AMBER} opacity={0.9}>
             <DashPathEffect intervals={[8 * px, 6 * px]} />
           </Path>
         );

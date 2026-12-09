@@ -176,7 +176,7 @@ function micXf(view: StageView, p: Vec3, dir: Vec3) {
 }
 
 function lobePath(view: StageView, p: Vec3, dir: Vec3, pattern: PatternId, R: number) {
-  const out = Skia.Path.Make();
+  const out = Skia.PathBuilder.Make();
   const o = uv(view, p);
   for (let i = 0; i <= 72; i++) {
     const phi = (i / 72) * Math.PI * 2;
@@ -187,7 +187,7 @@ function lobePath(view: StageView, p: Vec3, dir: Vec3, pattern: PatternId, R: nu
     else out.lineTo(o.u + g * s.u, o.v + g * s.v);
   }
   out.close();
-  return out;
+  return out.build();
 }
 
 export type EnsembleStageProps = {
@@ -557,7 +557,7 @@ export function EnsembleStage(p: EnsembleStageProps) {
 
   const rad = useMemo(() => {
     if (!radiate || !radiate.length) return null;
-    const out = Skia.Path.Make();
+    const out = Skia.PathBuilder.Make();
     for (const q of seating.seats) {
       if (!radiate.includes(q.section)) continue;
       if (view === 'section' && Math.abs(q.p.x) > slice) continue;
@@ -573,15 +573,15 @@ export function EnsembleStage(p: EnsembleStageProps) {
         }
       }
     }
-    return out;
+    return out.build();
   }, [radiate, seating, view, slice]);
 
   const singlesG = useMemo(
     () =>
       singles.map((m) => {
         const b = boomStand(m);
-        const metal = Skia.Path.Make();
-        const legs = Skia.Path.Make();
+        const metal = Skia.PathBuilder.Make();
+        const legs = Skia.PathBuilder.Make();
         const f = uv(view, b.foot);
         const t = uv(view, b.top);
         const tl = uv(view, b.tail);
@@ -612,7 +612,7 @@ export function EnsembleStage(p: EnsembleStageProps) {
             // its number clear the mic at any zoom.
             const off = 10 * px;
             const tk = 7 * px;
-            const path = Skia.Path.Make();
+            const path = Skia.PathBuilder.Make();
             path.moveTo(a.u + n.u * off, a.v + n.v * off);
             path.lineTo(b.u + n.u * off, b.v + n.v * off);
             for (const q of [a, b]) {
@@ -620,10 +620,10 @@ export function EnsembleStage(p: EnsembleStageProps) {
               path.lineTo(q.u + n.u * (off + tk), q.v + n.v * (off + tk));
             }
             const d3 = Math.hypot(m.p.x - m.dimTo.x, m.p.y - m.dimTo.y, m.p.z - m.dimTo.z);
-            dim = { path, label: { id: `dim:${m.key}`, text: `${Math.round(d3 / 10)} CM`, u: (a.u + b.u) / 2 + n.u * (off + 30 * px), v: (a.v + b.v) / 2 + n.v * (off + 30 * px), align: 'center', tone: 'amber' } };
+            dim = { path: path.build(), label: { id: `dim:${m.key}`, text: `${Math.round(d3 / 10)} CM`, u: (a.u + b.u) / 2 + n.u * (off + 30 * px), v: (a.v + b.v) / 2 + n.v * (off + 30 * px), align: 'center', tone: 'amber' } };
           }
         }
-        return { m, metal, legs, dim, lobe: lobePath(view, m.p, m.dir, m.pattern, m.art === 'vocalDynamic' ? 200 : 300) };
+        return { m, metal: metal.build(), legs: legs.build(), dim, lobe: lobePath(view, m.p, m.dir, m.pattern, m.art === 'vocalDynamic' ? 200 : 300) };
       }),
     [singles, view, px],
   );
@@ -633,9 +633,9 @@ export function EnsembleStage(p: EnsembleStageProps) {
       zones.map((z) => {
         const a = uv(view, z.box.min);
         const b = uv(view, z.box.max);
-        const path = Skia.Path.Make();
+        const path = Skia.PathBuilder.Make();
         path.addRRect(Skia.RRectXY(Skia.XYWHRect(Math.min(a.u, b.u), Math.min(a.v, b.v), Math.abs(b.u - a.u), Math.abs(b.v - a.v)), 80, 80));
-        return { z, path };
+        return { z, path: path.build() };
       }),
     [zones, view],
   );

@@ -33,9 +33,10 @@ void POLE_END_LITTLE_FORE_NEAR;
 function ScenePole({ x, y, s, mirror }: { x: number; y: number; s: number; mirror: boolean }) {
   const ax = { u: POLE_END_LITTLE_FORE_AXIS.u * (mirror ? -1 : 1), v: POLE_END_LITTLE_FORE_AXIS.v };
   const k = POLE_END_LITTLE_FORE_FORESHORTEN;
-  const p = Skia.Path.Make();
-  p.moveTo(x - ax.u * k * 900 * s, y - ax.v * k * 900 * s);
-  p.lineTo(x + ax.u * k * BOOM_POLE[1] * s, y + ax.v * k * BOOM_POLE[1] * s);
+  const pB = Skia.PathBuilder.Make();
+  pB.moveTo(x - ax.u * k * 900 * s, y - ax.v * k * 900 * s);
+  pB.lineTo(x + ax.u * k * BOOM_POLE[1] * s, y + ax.v * k * BOOM_POLE[1] * s);
+  const p = pB.build();
   return (
     <Group>
       <Path path={p} style="stroke" strokeWidth={31 * s} strokeCap="round" color="#0b0c0f" />

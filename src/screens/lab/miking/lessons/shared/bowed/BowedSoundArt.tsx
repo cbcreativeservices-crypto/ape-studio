@@ -88,7 +88,7 @@ export function CrossSection({ w, h, spec, excite, reveal, shown, accessibilityL
   // Screen v = −z (up is negative).
   const stat = useMemo(() => {
     const N = 60;
-    const top = Skia.Path.Make();
+    const top = Skia.PathBuilder.Make();
     // The top plate as a band, with the two f-hole cuts.
     const cuts = [-fy - fw / 2, -fy + fw / 2, fy - fw / 2, fy + fw / 2];
     const segs: [number, number][] = [
@@ -108,7 +108,7 @@ export function CrossSection({ w, h, spec, excite, reveal, shown, accessibilityL
       }
       top.close();
     }
-    const back = Skia.Path.Make();
+    const back = Skia.PathBuilder.Make();
     for (let i = 0; i <= N; i++) {
       const u = -W + (2 * W * i) / N;
       if (i === 0) back.moveTo(u, -backZ(u));
@@ -119,10 +119,10 @@ export function CrossSection({ w, h, spec, excite, reveal, shown, accessibilityL
       back.lineTo(u, -backZ(u) - t);
     }
     back.close();
-    const ribs = Skia.Path.Make();
+    const ribs = Skia.PathBuilder.Make();
     ribs.addRect(Skia.XYWHRect(-W - t, 0, t * 1.6, rib));
     ribs.addRect(Skia.XYWHRect(W - t * 0.6, 0, t * 1.6, rib));
-    const air = Skia.Path.Make();
+    const air = Skia.PathBuilder.Make();
     air.moveTo(-W + t, 0);
     for (let i = 0; i <= N; i++) {
       const u = -W + t + ((2 * W - 2 * t) * i) / N;
@@ -136,11 +136,11 @@ export function CrossSection({ w, h, spec, excite, reveal, shown, accessibilityL
     // Bass bar (under the bass foot, −u) and the soundpost (under the treble foot).
     const bassU = -bw * 0.32;
     const trebU = bw * 0.32;
-    const bar = Skia.Path.Make();
+    const bar = Skia.PathBuilder.Make();
     bar.addRRect(Skia.RRectXY(Skia.XYWHRect(bassU - t * 1.1, -topZ(bassU) + t, t * 2.2, Math.max(6, rib * 0.1)), 2, 2));
-    const post = Skia.Path.Make();
+    const post = Skia.PathBuilder.Make();
     post.addRRect(Skia.RRectXY(Skia.XYWHRect(trebU - t * 0.9, -topZ(trebU) + t, t * 1.8, -backZ(trebU) - t - (-topZ(trebU) + t)), 2, 2));
-    return { top, back, ribs, air, bar, post, bassU, trebU };
+    return { top: top.build(), back: back.build(), ribs: ribs.build(), air: air.build(), bar: bar.build(), post: post.build(), bassU, trebU };
   }, [W, rib, t, topZ, backZ, fy, fw, bw]);
 
   // The bridge's face as plain numbers (u, v), and its pivot — the treble
@@ -202,7 +202,7 @@ export function CrossSection({ w, h, spec, excite, reveal, shown, accessibilityL
     const rock = -0.12 * ev(2) * (1 - 0.4 * ev(4));
     const c = Math.cos(rock);
     const sn = Math.sin(rock);
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     for (let i = 0; i < bridgeU.length; i++) {
       const du = bridgeU[i] - pivotU;
       const dv = bridgeV[i] - pivotV;
@@ -212,18 +212,18 @@ export function CrossSection({ w, h, spec, excite, reveal, shown, accessibilityL
       else p.lineTo(u, v);
     }
     p.close();
-    return p;
+    return p.build();
   });
   const topDip = useDerivedValue(() => ev(3));
   const topMoved = useDerivedValue(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const k = topDip.value;
     for (let i = 0; i < topU.length; i++) {
       const v = topV[i] + k * topK[i];
       if (i === 0) p.moveTo(topU[i], v);
       else p.lineTo(topU[i], v);
     }
-    return p;
+    return p.build();
   });
   const strPos = useDerivedValue(() => vec(strU.value, pv0));
   const leave = useDerivedValue(() => ev(4));
@@ -236,13 +236,13 @@ export function CrossSection({ w, h, spec, excite, reveal, shown, accessibilityL
     arrow(rockA, -bw * 0.45, pv0 - bw * 0.2, -bw * 0.75, pv0 - bw * 0.05, bw * 0.1);
     const footA = Skia.Path.Make();
     arrow(footA, stat.bassU, -topZ(stat.bassU) - bw * 0.55, stat.bassU, -topZ(stat.bassU) - bw * 0.1, bw * 0.1);
-    const up = Skia.Path.Make();
+    const up = Skia.PathBuilder.Make();
     for (const r of [W * 0.55, W * 0.75, W * 0.95]) up.addArc(Skia.XYWHRect(-r, -topZ(0) - r * 0.35 - r, 2 * r, 2 * r), 215, 110);
-    const down = Skia.Path.Make();
+    const down = Skia.PathBuilder.Make();
     for (const r of [W * 0.55, W * 0.75, W * 0.95]) down.addArc(Skia.XYWHRect(-r, rib + r * 0.35 - r, 2 * r, 2 * r), 35, 110);
     const breath = Skia.Path.Make();
     for (const sg of [-1, 1]) arrow(breath, sg * fy, -topZ(sg * fy) + 4, sg * fy * 1.05, -topZ(sg * fy) - bw * 0.55, bw * 0.1);
-    return { dragA, slipA, rockA, footA, up, down, breath };
+    return { dragA, slipA, rockA, footA, up: up.build(), down: down.build(), breath };
   }, [pu0, pv0, amp, bw, W, rib, fy, topZ, stat.bassU]);
 
   // The bow (or the finger), seen end-on across the strings.
@@ -354,7 +354,7 @@ const SY = (y: number) => -y * 220;
 
 function StringEnds() {
   const bridge = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     p.moveTo(-34, 70);
     p.lineTo(-10, 70);
     p.lineTo(-4, 0);
@@ -366,12 +366,12 @@ function StringEnds() {
     p.lineTo(-8, -6);
     p.lineTo(-26, 40);
     p.close();
-    return p;
+    return p.build();
   }, []);
   const board = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     p.addRRect(Skia.RRectXY(Skia.XYWHRect(520, 14, 520, 26), 6, 6));
-    return p;
+    return p.build();
   }, []);
   return (
     <>
@@ -382,7 +382,7 @@ function StringEnds() {
         <LinearGradient start={vec(-34, -6)} end={vec(34, 70)} colors={['#f4e1bb', '#d8b47d', '#a77d47']} />
       </Path>
       <Path path={bridge} style="stroke" strokeWidth={2} color="#3a2a14" />
-      <Path path={(() => { const p = Skia.Path.Make(); p.addRRect(Skia.RRectXY(Skia.XYWHRect(994, -8, 16, 50), 3, 3)); return p; })()} color="#e8e0cf" />
+      <Path path={(() => { const p = Skia.PathBuilder.Make(); p.addRRect(Skia.RRectXY(Skia.XYWHRect(994, -8, 16, 50), 3, 3)); return p.build(); })()} color="#e8e0cf" />
     </>
   );
 }
@@ -393,7 +393,7 @@ export function StringShapes({ w, h, n, swing, at, excite, accessibilityLabel }:
   const textScale = useStageTextScale();
   const xf = useMemo(() => fitXform('side', STRING_BOX, w, h, 6), [w, h]);
   const shape = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const N = 200;
     for (let i = 0; i <= N; i++) {
       const x = i / N;
@@ -401,10 +401,10 @@ export function StringShapes({ w, h, n, swing, at, excite, accessibilityLabel }:
       if (i === 0) p.moveTo(SX(x), y);
       else p.lineTo(SX(x), y);
     }
-    return p;
+    return p.build();
   }, [n, swing]);
   const env = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const N = 200;
     for (const s of [1, -1]) {
       for (let i = 0; i <= N; i++) {
@@ -414,7 +414,7 @@ export function StringShapes({ w, h, n, swing, at, excite, accessibilityLabel }:
         else p.lineTo(SX(x), y);
       }
     }
-    return p;
+    return p.build();
   }, [n]);
   const nodes = nodesOf(n);
   const atY = SY(shapeAt(n, at) * swing * 0.8);
@@ -458,17 +458,17 @@ export function StringMotion({ w, h, phase, at, excite, accessibilityLabel }: Mo
   const xf = useMemo(() => fitXform('side', STRING_BOX, w, h, 6), [w, h]);
   const N = 200;
   const shape = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     for (let i = 0; i <= N; i++) {
       const x = i / N;
       const y = SY((excite === 'bow' ? helmholtzAt(x, phase) : pluckedAt(x, phase, at)) * 0.9);
       if (i === 0) p.moveTo(SX(x), y);
       else p.lineTo(SX(x), y);
     }
-    return p;
+    return p.build();
   }, [phase, at, excite]);
   const guide = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     if (excite === 'bow') {
       // The corner's path: two parabolas, out along one, back along the other.
       for (const s of [1, -1]) {
@@ -485,7 +485,7 @@ export function StringMotion({ w, h, phase, at, excite, accessibilityLabel }: Mo
       p.lineTo(SX(at), SY(0.9));
       p.lineTo(SX(1), 0);
     }
-    return p;
+    return p.build();
   }, [excite, at]);
   const c = helmholtzCorner(phase);
   const atY = SY((excite === 'bow' ? helmholtzAt(at, phase) : pluckedAt(at, phase, at)) * 0.9);

@@ -522,7 +522,7 @@ function FrontElevation({ rig, inside, mics }: { rig: LeslieRig; inside: boolean
   const bellPaths = useDerivedValue(() => {
     const near = Skia.Path.Make();
     const far = Skia.Path.Make();
-    const nearMouth = Skia.Path.Make();
+    const nearMouth = Skia.PathBuilder.Make();
     for (let i = 0; i < 2; i++) {
       const a = hornA.value + i * Math.PI;
       const s = Math.sin(a);
@@ -535,16 +535,16 @@ function FrontElevation({ rig, inside, mics }: { rig: LeslieRig; inside: boolean
       p.lineTo(ut, HORN_Y + BELL_MOUTH / 2);
       p.cubicTo(uh + (ut - uh) * 0.82, HORN_Y + BELL_MOUTH * 0.32, uh + (ut - uh) * 0.55, HORN_Y + BELL_THROAT / 2, uh, HORN_Y + BELL_THROAT / 2);
       p.close();
-      if (c > 0.05) nearMouth.addOval(Skia.XYWHRect(ut - (BELL_MOUTH / 2) * c - 1, HORN_Y - BELL_MOUTH / 2 + 3, BELL_MOUTH * c + 2, BELL_MOUTH - 6));
+      if (c > 0.05) nearMouth.addOval(Skia.XYWHRect(ut - (BELL_MOUTH / 2) * c - 1, HORN_Y - BELL_MOUTH / 2 + 3, BELL_MOUTH * c + 2, BELL_MOUTH - 6), false, 1);
     }
-    return { near, far, nearMouth };
+    return { near, far, nearMouth: nearMouth.build() };
   });
   const nearBell = useDerivedValue(() => bellPaths.value.near);
   const farBell = useDerivedValue(() => bellPaths.value.far);
   const mouth = useDerivedValue(() => bellPaths.value.nearMouth);
   // The drum's opening, seen from the front while it faces this way.
   const scoop = useDerivedValue(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const a = drumA.value;
     const half = (SCOOP_DEG / 2) * (Math.PI / 180);
     // Visible part of the opening: the arc of angles facing the viewer (cos > 0).
@@ -558,7 +558,7 @@ function FrontElevation({ rig, inside, mics }: { rig: LeslieRig; inside: boolean
       hi = Math.max(hi, u);
     }
     if (hi > lo) p.addRRect(Skia.RRectXY(Skia.XYWHRect(lo, DRUM_TOP + 18, hi - lo, DRUM_BOT - DRUM_TOP - 36), 6, 6));
-    return p;
+    return p.build();
   });
   const shaftHi = useDerivedValue(() => 0.5 + 0.5 * Math.cos(hornA.value * 4));
   return (
@@ -985,9 +985,9 @@ export function LeslieDisplay({ w, h, rig, view, mics = [], accessibilityLabel, 
   const hiRect = view !== 'plan' && highlight ? leslieRegions(view).find((g) => g.id === highlight)?.r ?? null : null;
   const hiPath = useMemo(() => {
     if (!hiRect) return null;
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     p.addRRect(Skia.RRectXY(Skia.XYWHRect(hiRect.u0 - 12, hiRect.v0 - 12, hiRect.u1 - hiRect.u0 + 24, hiRect.v1 - hiRect.v0 + 24), 14, 14));
-    return p;
+    return p.build();
   }, [hiRect]);
   const onPress = (x: number, y: number) => {
     if (!onTapPart || view === 'plan') return;

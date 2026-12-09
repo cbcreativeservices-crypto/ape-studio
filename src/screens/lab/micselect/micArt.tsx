@@ -50,11 +50,11 @@ function LdcMic() {
 
 /** A vertical body of revolution from (y, radius) stations: a side silhouette. */
 function lathe(cx: number, stations: readonly (readonly [number, number])[]) {
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   stations.forEach(([y, r], i) => (i ? p.lineTo(cx + r, y) : p.moveTo(cx + r, y)));
   for (let i = stations.length - 1; i >= 0; i--) p.lineTo(cx - stations[i][1], stations[i][0]);
   p.close();
-  return p;
+  return p.build();
 }
 /** Horizontal metal sheen across a vertical body (light from the upper left). */
 function Sheen({ x0, x1, dark = false }: { x0: number; x1: number; dark?: boolean }) {
@@ -62,7 +62,7 @@ function Sheen({ x0, x1, dark = false }: { x0: number; x1: number; dark?: boolea
 }
 /** A fine wire-mesh cross-hatch clipped to a path. */
 function MeshOver({ clip, x0, y0, x1, y1, step = 2.4, color = '#1b1c20', opacity = 0.5 }: { clip: ReturnType<typeof Skia.Path.Make>; x0: number; y0: number; x1: number; y1: number; step?: number; color?: string; opacity?: number }) {
-  const m = Skia.Path.Make();
+  const m = Skia.PathBuilder.Make();
   for (let x = x0 - (y1 - y0); x < x1; x += step) {
     m.moveTo(x, y1);
     m.lineTo(x + (y1 - y0), y0);
@@ -71,7 +71,7 @@ function MeshOver({ clip, x0, y0, x1, y1, step = 2.4, color = '#1b1c20', opacity
   }
   return (
     <Group clip={clip}>
-      <Path path={m} style="stroke" strokeWidth={0.5} color={color} opacity={opacity} />
+      <Path path={m.build()} style="stroke" strokeWidth={0.5} color={color} opacity={opacity} />
     </Group>
   );
 }
@@ -97,12 +97,13 @@ function CondenserMic() {
   const Rh = 21 * k;
   const R = 17 * k;
   const hL = 46 * k;
-  const head = Skia.Path.Make();
-  head.moveTo(cx - Rh, top + hL);
-  head.lineTo(cx - Rh, top + Rh * 0.55);
-  head.cubicTo(cx - Rh, top - 2, cx + Rh, top - 2, cx + Rh, top + Rh * 0.55);
-  head.lineTo(cx + Rh, top + hL);
-  head.close();
+  const headB = Skia.PathBuilder.Make();
+  headB.moveTo(cx - Rh, top + hL);
+  headB.lineTo(cx - Rh, top + Rh * 0.55);
+  headB.cubicTo(cx - Rh, top - 2, cx + Rh, top - 2, cx + Rh, top + Rh * 0.55);
+  headB.lineTo(cx + Rh, top + hL);
+  headB.close();
+  const head = headB.build();
   const body = lathe(cx, [[top + hL, R], [top + hL + 110 * k, R], [top + hL + 120 * k, R * 0.9]]);
   return (
     <>
@@ -132,21 +133,21 @@ function ElectretMic() {
   const R = 4.85 * k;
   const ry = R * 0.42; // the face, seen at an angle
   const h = 4.5 * k;
-  const can = Skia.Path.Make();
+  const can = Skia.PathBuilder.Make();
   can.addRect(Skia.XYWHRect(cx - R, cy, 2 * R, h));
-  const leads = Skia.Path.Make();
+  const leads = Skia.PathBuilder.Make();
   leads.moveTo(cx - 9, cy + h + ry * 0.6);
   leads.cubicTo(cx - 12, cy + h + 30, cx - 22, cy + h + 40, cx - 18, 146);
-  const leads2 = Skia.Path.Make();
+  const leads2 = Skia.PathBuilder.Make();
   leads2.moveTo(cx + 9, cy + h + ry * 0.6);
   leads2.cubicTo(cx + 12, cy + h + 30, cx + 20, cy + h + 42, cx + 14, 146);
   return (
     <>
-      <Path path={leads} style="stroke" strokeWidth={2.4} color="#b03a2e" />
-      <Path path={leads2} style="stroke" strokeWidth={2.4} color="#1c1d22" />
+      <Path path={leads.build()} style="stroke" strokeWidth={2.4} color="#b03a2e" />
+      <Path path={leads2.build()} style="stroke" strokeWidth={2.4} color="#1c1d22" />
       {/* the can's back edge, its side, its rolled front lip and the face */}
       <Oval x={cx - R} y={cy + h - ry} width={2 * R} height={2 * ry} color="#3a3d45" />
-      <Path path={can}>
+      <Path path={can.build()}>
         <Sheen x0={cx - R} x1={cx + R} />
       </Path>
       <Oval x={cx - R} y={cy - ry} width={2 * R} height={2 * ry}>
@@ -170,27 +171,28 @@ function RibbonMic() {
   const W = 64 * k;
   const H = 168 * k;
   const y0 = 8;
-  const body = Skia.Path.Make();
+  const body = Skia.PathBuilder.Make();
   body.addRRect(Skia.RRectXY(Skia.XYWHRect(cx - W / 2, y0, W, H), W / 2, W / 2));
-  const win = Skia.Path.Make();
-  win.addRRect(Skia.RRectXY(Skia.XYWHRect(cx - W / 2 + 5, y0 + 8, W - 10, H - 30), W / 2 - 5, W / 2 - 5));
-  const ribbon = Skia.Path.Make();
+  const winB = Skia.PathBuilder.Make();
+  winB.addRRect(Skia.RRectXY(Skia.XYWHRect(cx - W / 2 + 5, y0 + 8, W - 10, H - 30), W / 2 - 5, W / 2 - 5));
+  const win = winB.build();
+  const ribbon = Skia.PathBuilder.Make();
   for (let y = y0 + 14; y < y0 + H - 28; y += 3) {
     ribbon.moveTo(cx - 2.2, y);
     ribbon.lineTo(cx + 2.2, y + 1.5);
   }
-  const yoke = Skia.Path.Make();
+  const yoke = Skia.PathBuilder.Make();
   yoke.moveTo(cx - W / 2 - 6, y0 + H * 0.5);
   yoke.lineTo(cx - W / 2 - 6, y0 + H + 10);
   yoke.lineTo(cx + W / 2 + 6, y0 + H + 10);
   yoke.lineTo(cx + W / 2 + 6, y0 + H * 0.5);
   return (
     <>
-      <Path path={yoke} style="stroke" strokeWidth={4} strokeJoin="round" color="#2a2c32" />
+      <Path path={yoke.build()} style="stroke" strokeWidth={4} strokeJoin="round" color="#2a2c32" />
       <RoundedRect x={cx - 5} y={y0 + H + 8} width={10} height={20} r={2}>
         <Sheen x0={cx - 5} x1={cx + 5} dark />
       </RoundedRect>
-      <Path path={body}>
+      <Path path={body.build()}>
         <Sheen x0={cx - W / 2} x1={cx + W / 2} dark />
       </Path>
       <Path path={win} color="#0b0b0d" />
@@ -201,7 +203,7 @@ function RibbonMic() {
       <RoundedRect x={cx + 5} y={y0 + 12} width={7} height={H - 38} r={2}>
         <Sheen x0={cx + 5} x1={cx + 12} />
       </RoundedRect>
-      <Path path={ribbon} style="stroke" strokeWidth={0.9} color="#d9c49a" />
+      <Path path={ribbon.build()} style="stroke" strokeWidth={0.9} color="#d9c49a" />
       <MeshOver clip={win} x0={cx - W / 2} y0={y0} x1={cx + W / 2} y1={y0 + H} step={3} color="#8a909b" opacity={0.35} />
       <Path path={win} style="stroke" strokeWidth={1.4} color="#5a5e68" />
       {/* the yoke's locking knobs */}
@@ -222,7 +224,7 @@ function SdcMic() {
   const R = 10.5 * k;
   const head = lathe(cx, [[top, R - 2.5], [top + 2.5, R], [top + 24 * k, R]]);
   const body = lathe(cx, [[top + 24 * k, R], [top + 120 * k, R * 0.96]]);
-  const slots = Skia.Path.Make();
+  const slots = Skia.PathBuilder.Make();
   for (let i = 0; i < 3; i++) slots.addRRect(Skia.RRectXY(Skia.XYWHRect(cx - R * 0.7 + i * R * 0.5, top + 10 * k, R * 0.32, 11 * k), 1.5, 1.5));
   return (
     <>
@@ -232,7 +234,7 @@ function SdcMic() {
       <Path path={head}>
         <Sheen x0={cx - R} x1={cx + R} />
       </Path>
-      <Path path={slots} color="#16171b" />
+      <Path path={slots.build()} color="#16171b" />
       <MeshOver clip={lathe(cx, [[top, R - 2.5], [top + 5, R]])} x0={cx - R} y0={top} x1={cx + R} y1={top + 5} step={1.8} />
       <RoundedRect x={cx - R - 0.5} y={top + 24 * k - 1.5} width={2 * R + 1} height={3} r={1} color="#2a2c32" />
       <Line p1={vec(cx - R * 0.5, top + 30 * k)} p2={vec(cx - R * 0.5, top + 114 * k)} color={RIM} strokeWidth={1} opacity={0.4} />
@@ -249,29 +251,29 @@ function LavMic() {
   const top = 18;
   const R = 2.5 * k;
   const cap = lathe(cx, [[top, R - 1.5], [top + 1.5, R], [top + 12 * k, R]]);
-  const clip = Skia.Path.Make();
+  const clip = Skia.PathBuilder.Make();
   clip.moveTo(cx + R, top + 16);
   clip.lineTo(cx + R + 30, top + 8);
   clip.lineTo(cx + R + 34, top + 14);
   clip.lineTo(cx + R + 6, top + 26);
   clip.close();
-  const jaw = Skia.Path.Make();
+  const jaw = Skia.PathBuilder.Make();
   jaw.moveTo(cx + R, top + 24);
   jaw.lineTo(cx + R + 36, top + 30);
   jaw.lineTo(cx + R + 34, top + 36);
   jaw.lineTo(cx + R, top + 30);
   jaw.close();
-  const cable = Skia.Path.Make();
+  const cable = Skia.PathBuilder.Make();
   cable.moveTo(cx, top + 12 * k);
   cable.cubicTo(cx, top + 70, cx + 26, top + 70, cx + 18, top + 96);
   cable.cubicTo(cx + 12, top + 116, cx - 10, 128, cx - 4, 146);
   return (
     <>
-      <Path path={cable} style="stroke" strokeWidth={2.2} color="#1c1d22" />
-      <Path path={jaw}>
+      <Path path={cable.build()} style="stroke" strokeWidth={2.2} color="#1c1d22" />
+      <Path path={jaw.build()}>
         <LinearGradient start={vec(cx, top + 24)} end={vec(cx + 36, top + 36)} colors={['#4a4e57', '#16171b']} />
       </Path>
-      <Path path={clip}>
+      <Path path={clip.build()}>
         <LinearGradient start={vec(cx, top + 8)} end={vec(cx + 34, top + 26)} colors={['#5a5e68', '#22242a']} />
       </Path>
       <Path path={cap}>
@@ -287,19 +289,21 @@ function LavMic() {
 // curving forward to a Ø 5 mm capsule under a small foam windscreen at the
 // mouth; the cable down from the ear piece. No head drawn. mm = 0.62.
 function HeadwornMic() {
-  const hook = Skia.Path.Make();
-  hook.moveTo(70, 30);
-  hook.cubicTo(88, 26, 92, 60, 82, 82);
-  hook.cubicTo(78, 92, 70, 96, 66, 92);
-  const boom = Skia.Path.Make();
-  boom.moveTo(70, 36);
-  boom.cubicTo(52, 48, 34, 74, 26, 104);
-  const cable = Skia.Path.Make();
+  const hookB = Skia.PathBuilder.Make();
+  hookB.moveTo(70, 30);
+  hookB.cubicTo(88, 26, 92, 60, 82, 82);
+  hookB.cubicTo(78, 92, 70, 96, 66, 92);
+  const hook = hookB.build();
+  const boomB = Skia.PathBuilder.Make();
+  boomB.moveTo(70, 36);
+  boomB.cubicTo(52, 48, 34, 74, 26, 104);
+  const boom = boomB.build();
+  const cable = Skia.PathBuilder.Make();
   cable.moveTo(80, 86);
   cable.cubicTo(84, 110, 74, 126, 78, 146);
   return (
     <>
-      <Path path={cable} style="stroke" strokeWidth={2} color="#1c1d22" />
+      <Path path={cable.build()} style="stroke" strokeWidth={2} color="#1c1d22" />
       <Path path={hook} style="stroke" strokeWidth={5.5} strokeCap="round" color="#2a2c32" />
       <Path path={hook} style="stroke" strokeWidth={1.2} strokeCap="round" color={RIM} opacity={0.45} />
       {/* the ear piece where the boom pivots */}
@@ -326,8 +330,9 @@ function ShotgunMic() {
   const tubeL = 165 * k;
   const tube = lathe(cx, [[top, R - 1], [top + 1.5, R], [top + tubeL, R]]);
   const body = lathe(cx, [[top + tubeL, R], [top + 250 * k, R * 0.96]]);
-  const slots = Skia.Path.Make();
-  for (let i = 0; i < 9; i++) slots.addRRect(Skia.RRectXY(Skia.XYWHRect(cx - R * 0.45, top + 6 + i * (tubeL - 12) / 9, R * 0.9, (tubeL - 12) / 9 - 3), 1.2, 1.2));
+  const slotsB = Skia.PathBuilder.Make();
+  for (let i = 0; i < 9; i++) slotsB.addRRect(Skia.RRectXY(Skia.XYWHRect(cx - R * 0.45, top + 6 + i * (tubeL - 12) / 9, R * 0.9, (tubeL - 12) / 9 - 3), 1.2, 1.2));
+  const slots = slotsB.build();
   return (
     <>
       <Path path={body}>
@@ -349,30 +354,30 @@ function ShotgunMic() {
 // at its front lip, flush with the surface; three-quarter view, its cable out
 // of the back. mm = 0.7.
 function BoundaryMic() {
-  const plate = Skia.Path.Make();
+  const plate = Skia.PathBuilder.Make();
   plate.moveTo(14, 100);
   plate.lineTo(86, 100);
   plate.lineTo(74, 74);
   plate.lineTo(26, 74);
   plate.close();
-  const lip = Skia.Path.Make();
+  const lip = Skia.PathBuilder.Make();
   lip.moveTo(14, 100);
   lip.lineTo(86, 100);
   lip.lineTo(86, 106);
   lip.lineTo(14, 106);
   lip.close();
-  const cable = Skia.Path.Make();
+  const cable = Skia.PathBuilder.Make();
   cable.moveTo(50, 74);
   cable.cubicTo(50, 50, 72, 44, 80, 20);
   return (
     <>
       {/* the surface it rests on */}
       <Oval x={2} y={96} width={96} height={24} color="#1b1c20" opacity={0.8} />
-      <Path path={cable} style="stroke" strokeWidth={2.6} color="#1c1d22" />
-      <Path path={plate}>
+      <Path path={cable.build()} style="stroke" strokeWidth={2.6} color="#1c1d22" />
+      <Path path={plate.build()}>
         <LinearGradient start={vec(26, 74)} end={vec(86, 100)} colors={['#6a6f7a', '#3a3d45', '#1b1c20']} />
       </Path>
-      <Path path={lip}>
+      <Path path={lip.build()}>
         <LinearGradient start={vec(0, 100)} end={vec(0, 106)} colors={['#3a3d45', '#16171b']} />
       </Path>
       {/* the capsule's grille slot at the front lip */}
@@ -422,10 +427,10 @@ function ContactMic() {
   const R = 13.5 * k;
   const r = 10 * k;
   const t = 0.38; // the disc's tilt (ellipse ratio)
-  const red = Skia.Path.Make();
+  const red = Skia.PathBuilder.Make();
   red.moveTo(cx - 6, cy - 2);
   red.cubicTo(cx + 10, cy + 30, cx + 30, cy + 40, cx + 24, 146);
-  const black = Skia.Path.Make();
+  const black = Skia.PathBuilder.Make();
   black.moveTo(cx + R * 0.82, cy + 4);
   black.cubicTo(cx + R + 10, cy + 30, cx + 34, cy + 50, cx + 30, 146);
   return (
@@ -438,8 +443,8 @@ function ContactMic() {
         <LinearGradient start={vec(cx - r, cy - r * t)} end={vec(cx + r, cy + r * t)} colors={['#f4f6fa', '#c3c8d0', '#8a909b']} />
       </Oval>
       <Oval x={cx - r} y={cy - r * t} width={2 * r} height={2 * r * t} style="stroke" strokeWidth={0.8} color="#6a6f7a" />
-      <Path path={red} style="stroke" strokeWidth={2.2} color="#b03a2e" />
-      <Path path={black} style="stroke" strokeWidth={2.2} color="#1c1d22" />
+      <Path path={red.build()} style="stroke" strokeWidth={2.2} color="#b03a2e" />
+      <Path path={black.build()} style="stroke" strokeWidth={2.2} color="#1c1d22" />
       <Circle cx={cx - 6} cy={cy - 2} r={3} color="#c8ccd4" />
       <Circle cx={cx + R * 0.82} cy={cy + 4} r={3} color="#c8ccd4" />
     </>

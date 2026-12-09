@@ -807,20 +807,21 @@ function poleTopArm(o: OperatorFrame, a: BoomArm3, poleDir: V3, vs: ViewSpec, sh
 /** The pole: a dark metal tube (≈ 30 mm), its lit edge. */
 function PoleSeg({ a, b, proj, cap = 'round', endAt }: { a: V3; b: V3; proj: (p: V3) => Pt; cap?: 'round' | 'butt'; /** (the piece coming out of a fist toward the viewer) its start drawn as the pole's round section seen at this
  *  slant — the pole going INTO the fist, never a square-cut end */ endAt?: { dir: V3; toward: V3 } }) {
-  const p = Skia.Path.Make();
+  const pB = Skia.PathBuilder.Make();
   const A = proj(a);
   const B = proj(b);
-  p.moveTo(A.u, A.v);
-  p.lineTo(B.u, B.v);
+  pB.moveTo(A.u, A.v);
+  pB.lineTo(B.u, B.v);
+  const p = pB.build();
   // (the pole's round section at `a`, as the view sees it: across the pole its full width, along it foreshortened)
   const end = (r: number) => {
     if (!endAt) return null;
     const L = Math.hypot(B.u - A.u, B.v - A.v) || 1;
     const k = Math.abs(dot(endAt.dir, endAt.toward));
-    const e = Skia.Path.Make();
-    e.addOval(Skia.XYWHRect(-r, -r * Math.max(0.08, k), 2 * r, 2 * r * Math.max(0.08, k)));
+    const e = Skia.PathBuilder.Make();
+    e.addOval(Skia.XYWHRect(-r, -r * Math.max(0.08, k), 2 * r, 2 * r * Math.max(0.08, k)), false, 1);
     const ang = (Math.atan2(B.v - A.v, B.u - A.u) * 180) / Math.PI;
-    return { e, t: [{ translateX: A.u }, { translateY: A.v }, { rotate: ((ang + 90) * Math.PI) / 180 }] as const, L };
+    return { e: e.build(), t: [{ translateX: A.u }, { translateY: A.v }, { rotate: ((ang + 90) * Math.PI) / 180 }] as const, L };
   };
   const e1 = end(15.5);
   const e2 = end(13.5);
@@ -903,15 +904,16 @@ function BoomArmArt({ ap, torso, poleDir, proj, toward, front = false, frontBody
   // shirt's side at the shoulder, its inner edge from the shoulder's top line.
   if (FRONT_ROOT_CUT && front && ap.arm.elbow.v < ap.arm.shoulder.v) {
     const s = ap.arm.shoulder;
-    const below = Skia.Path.Make();
+    const belowB = Skia.PathBuilder.Make();
     // (the root's corner outside the shirt, below the armpit: the line slants up toward the arm's outer side, so
     // the sleeve's outer edge runs into the shirt's side at the armpit)
     const out = ap.arm.elbow.u < s.u ? -1 : 1;
-    below.moveTo(s.u - out * 40, s.v + 45);
-    below.lineTo(s.u + out * 200, s.v - 115);
-    below.lineTo(s.u + out * 260, s.v + 600);
-    below.lineTo(s.u - out * 60, s.v + 600);
-    below.close();
+    belowB.moveTo(s.u - out * 40, s.v + 45);
+    belowB.lineTo(s.u + out * 200, s.v - 115);
+    belowB.lineTo(s.u + out * 260, s.v + 600);
+    belowB.lineTo(s.u - out * 60, s.v + 600);
+    belowB.close();
+    const below = belowB.build();
     const cut = Skia.Path.MakeFromOp(below, frontBody ?? torso.body, PathOp.Difference) ?? below;
     root.behindOff = Skia.Path.MakeFromOp(root.behindOff, cut, PathOp.Union) ?? root.behindOff;
   }
@@ -1079,14 +1081,16 @@ function shoulderRoot(a: ArmPlan, t: Torso): { clip: SkPath; behindOff: SkPath; 
   const back = 6;
   const far = 5000;
   const o = { u: s.u - du.u * back, v: s.v - du.v * back };
-  const half = Skia.Path.Make();
-  half.moveTo(o.u + n.u * far, o.v + n.v * far);
-  half.lineTo(o.u + n.u * far + du.u * far, o.v + n.v * far + du.v * far);
-  half.lineTo(o.u - n.u * far + du.u * far, o.v - n.v * far + du.v * far);
-  half.lineTo(o.u - n.u * far, o.v - n.v * far);
-  half.close();
-  const plane = Skia.Path.Make();
-  plane.addRect(Skia.XYWHRect(s.u - far, s.v - far, 2 * far, 2 * far));
+  const halfB = Skia.PathBuilder.Make();
+  halfB.moveTo(o.u + n.u * far, o.v + n.v * far);
+  halfB.lineTo(o.u + n.u * far + du.u * far, o.v + n.v * far + du.v * far);
+  halfB.lineTo(o.u - n.u * far + du.u * far, o.v - n.v * far + du.v * far);
+  halfB.lineTo(o.u - n.u * far, o.v - n.v * far);
+  halfB.close();
+  const half = halfB.build();
+  const planeB = Skia.PathBuilder.Make();
+  planeB.addRect(Skia.XYWHRect(s.u - far, s.v - far, 2 * far, 2 * far));
+  const plane = planeB.build();
   const behind = Skia.Path.MakeFromOp(plane, half, PathOp.Difference) ?? Skia.Path.Make();
   return {
     clip: Skia.Path.MakeFromOp(half, t.body, PathOp.Union) ?? half,
@@ -1111,15 +1115,15 @@ function KnuckleRow({ hp }: { hp: BoomHandPlan }) {
   if (Math.abs(v.w) > 0.55) return null;
   const ks = hp.grip.model.knuckles;
   const sil = fistSilhouette(hp.grip, hp.toPage);
-  const swell = Skia.Path.Make();
-  const valley = Skia.Path.Make();
+  const swell = Skia.PathBuilder.Make();
+  const valley = Skia.PathBuilder.Make();
   ks.forEach((k, i) => {
     const c = hp.toPage({ u: k.c.u - 2, w: k.c.w, n: k.c.n + 6 });
-    swell.addOval(Skia.XYWHRect(c.u - 7, c.v - 6, 14, 12));
+    swell.addOval(Skia.XYWHRect(c.u - 7, c.v - 6, 14, 12), false, 1);
     if (i < ks.length - 1) {
       const n = ks[i + 1];
       const m = hp.toPage({ u: (k.c.u + n.c.u) / 2 - 6, w: (k.c.w + n.c.w) / 2, n: (k.c.n + n.c.n) / 2 + 8 });
-      valley.addOval(Skia.XYWHRect(m.u - 2.5, m.v - 5, 5, 10));
+      valley.addOval(Skia.XYWHRect(m.u - 2.5, m.v - 5, 5, 10), false, 1);
     }
   });
   // the shallow creases between neighbouring fingers: along their seam, from the most distal stretch the
@@ -1128,8 +1132,8 @@ function KnuckleRow({ hp }: { hp: BoomHandPlan }) {
   const v3 = hp.grip.view.toward;
   const fs = hp.grip.model.fingers;
   const tilt = hp.grip.model.tilt;
-  const crease = Skia.Path.Make();
-  const creaseTip = Skia.Path.Make();
+  const crease = Skia.PathBuilder.Make();
+  const creaseTip = Skia.PathBuilder.Make();
   for (let i = 0; i < fs.length - 1; i++) {
     const a = fs[i];
     const b = fs[i + 1];
@@ -1166,16 +1170,16 @@ function KnuckleRow({ hp }: { hp: BoomHandPlan }) {
   }
   return (
     <Group clip={sil}>
-      <Path path={swell} color={MAT.skin.rim} opacity={0.26}>
+      <Path path={swell.build()} color={MAT.skin.rim} opacity={0.26}>
         <Blur mm={2.4} />
       </Path>
-      <Path path={valley} color={MAT.skin.deep} opacity={0}>
+      <Path path={valley.build()} color={MAT.skin.deep} opacity={0}>
         <Blur mm={1.6} />
       </Path>
-      <Path path={crease} style="stroke" strokeWidth={1.3} strokeCap="round" strokeJoin="round" color={MAT.skin.deep} opacity={0}>
+      <Path path={crease.build()} style="stroke" strokeWidth={1.3} strokeCap="round" strokeJoin="round" color={MAT.skin.deep} opacity={0}>
         <Blur mm={0.6} />
       </Path>
-      <Path path={creaseTip} style="stroke" strokeWidth={2.2} strokeCap="round" color={MAT.skin.deep} opacity={0}>
+      <Path path={creaseTip.build()} style="stroke" strokeWidth={2.2} strokeCap="round" color={MAT.skin.deep} opacity={0}>
         <Blur mm={0.7} />
       </Path>
     </Group>
@@ -1337,9 +1341,9 @@ export const topDrawings = (B: { arms: readonly BoomArmPlan[] }): TopDrawing[] =
 /** (LessonArt.poleHandsOver, 2026-11-24) a disk round one fist on the page (side: x, y; from above: x, z): a lesson
  *  re-paints only its FRONT fist — the one the engine's pole runs into — over that pole. */
 export function fistDisk(view: string, p: V3, r = 130): SkPath {
-  const q = Skia.Path.Make();
+  const q = Skia.PathBuilder.Make();
   q.addCircle(p.x, view === 'side' ? p.y : p.z, r);
-  return q;
+  return q.build();
 }
 
 /** The drawing each side hand carries (in the plan's arm order): what a moving rig passes back as its `hold`. */
@@ -1389,7 +1393,7 @@ function frontCapsOff(who: CastMember): SkPath {
   const pts = F.shirt;
   const cx = F.axis[1].u;
   const top = F.axis[1].v;
-  const out = Skia.Path.Make();
+  const outB = Skia.PathBuilder.Make();
   for (const s of [-1, 1]) {
     const side = pts.filter((q) => (q.u - cx) * s > 0);
     // (the shoulder's corner: the widest point near the top; the trapezius's end a little above and in; the armpit
@@ -1402,13 +1406,14 @@ function frontCapsOff(who: CastMember): SkPath {
     // arm's cut put outside it: the cap, the sleeve's root)
     const down = side.filter((q) => q.v > corner.v + 55 && q.v < corner.v + 320).sort((a, b) => a.v - b.v);
     if (!down.length) continue;
-    out.moveTo(trap.u, trap.v);
-    for (const q of down) out.lineTo(q.u - s * 1, q.v);
+    outB.moveTo(trap.u, trap.v);
+    for (const q of down) outB.lineTo(q.u - s * 1, q.v);
     const last = down[down.length - 1];
-    out.lineTo(last.u + s * 400, last.v);
-    out.lineTo(trap.u + s * 400, trap.v - 300);
-    out.close();
+    outB.lineTo(last.u + s * 400, last.v);
+    outB.lineTo(trap.u + s * 400, trap.v - 300);
+    outB.close();
   }
+  const out = outB.build();
   capsCache.set(who.id, out);
   return out;
 }
@@ -1468,11 +1473,11 @@ function rayHit(poly: readonly Pt[], c: Pt, n: Pt, near = false): Pt | null {
   return best > 0 ? add2(c, mul2(n, best)) : null;
 }
 const polyPath = (pts: Pt[]) => {
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   p.moveTo(pts[0].u, pts[0].v);
   for (const q of pts.slice(1)) p.lineTo(q.u, q.v);
   p.close();
-  return p;
+  return p.build();
 };
 /**
  * One junction's curve: from A1 (on the first outline, leaving it along `ta`) to B1 (joining the second outline along
@@ -1487,8 +1492,9 @@ function junction(arm: number, A1: Pt, ta: Pt, B1: Pt, tb: Pt, inA: Pt, inB: Pt,
     return P2(s * s * s * A1.u + 3 * s * s * t * c1.u + 3 * s * t * t * c2.u + t * t * t * B1.u, s * s * s * A1.v + 3 * s * s * t * c1.v + 3 * s * t * t * c2.v + t * t * t * B1.v);
   };
   const curve = (p: ReturnType<typeof Skia.Path.Make>) => p.cubicTo(c1.u, c1.v, c2.u, c2.v, B1.u, B1.v);
-  const edge = Skia.Path.Make();
-  edge.moveTo(A1.u, A1.v);
+  const edgeB = Skia.PathBuilder.Make();
+  edgeB.moveTo(A1.u, A1.v);
+  const edge = edgeB.build();
   curve(edge);
   const M = at(0.5);
   const inM = unit2(add2(inA, inB));
@@ -1727,7 +1733,7 @@ export function BoomOperatorV2({ view, rig, who, dim = 0.82, pole = true, assume
         {B.arms.map((a, i) => {
           // (only the hand itself, round its fist: nothing else the hand's painter carries)
           const c = proj(a.hand.arm.fist);
-          const near = Skia.Path.Make();
+          const near = Skia.PathBuilder.Make();
           near.addCircle(c.u, c.v, 120);
           // (2026-11-24, B10: "the fists painted again do not land on her hands") never a Group given `invertClip` with
           // no clip (the near hand's wrapper had its clip undefined and invertClip set false): on this Skia build such a Group
@@ -1736,7 +1742,7 @@ export function BoomOperatorV2({ view, rig, who, dim = 0.82, pole = true, assume
           const art = <BoomHandArt ap={a} poleDir={B.poleDir} proj={proj} toward={B.vs.toward} />;
           const shown = a.far ? <Group layer={dimLayer(FAR_SKIN_DIM)}>{hide ? <Group clip={hide} invertClip>{art}</Group> : art}</Group> : art;
           return (
-            <Group key={i} clip={near}>
+            <Group key={i} clip={near.build()}>
               {shown}
             </Group>
           );
@@ -1787,10 +1793,10 @@ export function BoomOperatorV2({ view, rig, who, dim = 0.82, pole = true, assume
   const dbg = debug
     ? (() => {
         const dot = (p: V3, r: number) => {
-          const q = Skia.Path.Make();
+          const q = Skia.PathBuilder.Make();
           const c = proj(p);
           q.addCircle(c.u, c.v, r);
-          return q;
+          return q.build();
         };
         return (
           <Group>

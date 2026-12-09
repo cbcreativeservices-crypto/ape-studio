@@ -150,10 +150,10 @@ function Rays({ from }: { from: { x: number; y: number }[] }) {
 
 function Cups({ mic = false }: { mic?: boolean }) {
   const boom = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     p.moveTo(HX + 2.5, CY - EAR - 2.2);
     p.quadTo(HX + 11.5, CY - EAR - 1.5, HX + 10.5, CY - 1.2);
-    return p;
+    return p.build();
   }, []);
   return (
     <Group>
@@ -179,14 +179,14 @@ function Cups({ mic = false }: { mic?: boolean }) {
 
 /** Room noise between the listener and the far loudspeakers: a fixed stipple. */
 const NOISE = (() => {
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   let x = 77;
   const r = () => {
     x = (Math.imul(x, 1664525) + 1013904223) >>> 0;
     return x / 4294967296;
   };
   for (let i = 0; i < 46; i++) p.addCircle(50 + r() * 66, 5 + r() * (BH - 10), 0.55 + r() * 0.5);
-  return p;
+  return p.build();
 })();
 
 function SetupPicture({ picture }: { picture: BListening['picture'] }) {

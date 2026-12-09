@@ -156,10 +156,12 @@ export function MicAt({ g, view, endOn }: { g: Pick<HeldGeo, 'front' | 'aim' | '
     // (an upright mic from above: its flag's top face and the grille, end-on)
     const r = g.mic.r;
     const s = r * 2.5;
-    const flag = Skia.Path.Make();
-    flag.addRRect(Skia.RRectXY(Skia.XYWHRect(f.u - s / 2, f.v - s / 2, s, s), r * 0.16, r * 0.16));
-    const grille = Skia.Path.Make();
-    grille.addCircle(f.u, f.v, r);
+    const flagB = Skia.PathBuilder.Make();
+    flagB.addRRect(Skia.RRectXY(Skia.XYWHRect(f.u - s / 2, f.v - s / 2, s, s), r * 0.16, r * 0.16));
+    const flag = flagB.build();
+    const grilleB = Skia.PathBuilder.Make();
+    grilleB.addCircle(f.u, f.v, r);
+    const grille = grilleB.build();
     return (
       <Group>
         {g.mic.art === 'flagHandheld' ? (
@@ -197,10 +199,12 @@ function Sleeve({ g, view, wrist, dir }: { g: HeldGeo; view: 'side' | 'top'; wri
   const jm = JACKET ?? MAT.shirt;
   if (fl < 0.35) {
     // (the forearm toward the viewer: the sleeve's end seen as a ring round the wrist, behind the fist)
-    const ring = Skia.Path.Make();
-    ring.addCircle(J.u, J.v, 40);
-    const cuff = Skia.Path.Make();
-    cuff.addCircle(C.u, C.v, 34);
+    const ringB = Skia.PathBuilder.Make();
+    ringB.addCircle(J.u, J.v, 40);
+    const ring = ringB.build();
+    const cuffB = Skia.PathBuilder.Make();
+    cuffB.addCircle(C.u, C.v, 34);
+    const cuff = cuffB.build();
     return (
       <Group>
         <Path path={ring} color={jm.form[2]} />
@@ -247,13 +251,13 @@ export function HeldStudy({ id, view, arms = false }: { id: HeldCaseId; view: 's
   const dir = h.forearm;
   const wrist = h.wrist;
   const armLine = (e: V3, sh: V3 = g.shoulder) => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const S = proj(view, sh);
     const E = proj(view, e);
     p.moveTo(S.u, S.v);
     p.lineTo(E.u, E.v);
     p.lineTo(F.u, F.v);
-    return p;
+    return p.build();
   };
   return (
     <Group>

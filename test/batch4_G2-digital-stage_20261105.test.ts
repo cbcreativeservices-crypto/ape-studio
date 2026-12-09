@@ -206,7 +206,7 @@ describe('DitherView takes a height', () => {
   const path = (): unknown => new Proxy({}, { get: () => () => path() });
   const { exports, reset } = load('vizQuant.tsx', {
     'react-native': { ...RN, PanResponder: { create: () => ({ panHandlers: {} }) } },
-    '@shopify/react-native-skia': new Proxy({ Skia: { Path: { Make: path } } }, { get: (t, k) => (k === 'Skia' ? t.Skia : stub(String(k))) }),
+    '@shopify/react-native-skia': new Proxy({ Skia: { Path: { Make: path }, PathBuilder: { Make: path } } }, { get: (t, k) => (k === 'Skia' ? t.Skia : stub(String(k))) }),
   });
   const strips = (p: { width: number; mode: string; height?: number }) => {
     reset();

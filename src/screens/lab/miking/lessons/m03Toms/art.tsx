@@ -36,14 +36,14 @@ const FLOOR_Y = KIT.floorY;
 
 function MountSide() {
   const p = useMemo(() => {
-    const s = Skia.Path.Make();
+    const s = Skia.PathBuilder.Make();
     s.moveTo(MOUNT.base.x, MOUNT.base.y);
     s.lineTo(MOUNT.top.x, MOUNT.top.y);
     for (const a of MOUNT.arms) {
       s.moveTo(MOUNT.top.x, MOUNT.top.y);
       s.lineTo(a.x, a.y);
     }
-    return s;
+    return s.build();
   }, []);
   return (
     <Group>
@@ -58,9 +58,9 @@ function MountSide() {
 
 function FloorLine({ u0, u1 }: { u0: number; u1: number }) {
   const p = useMemo(() => {
-    const s = Skia.Path.Make();
+    const s = Skia.PathBuilder.Make();
     s.addRect(Skia.XYWHRect(u0, FLOOR_Y, u1 - u0, 400));
-    return s;
+    return s.build();
   }, [u0, u1]);
   return (
     <Path path={p}>

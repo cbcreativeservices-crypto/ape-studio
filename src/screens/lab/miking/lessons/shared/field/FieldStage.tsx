@@ -60,7 +60,7 @@ export function FieldStage({ w, h, view, box, a11y, labels, children, inset }: {
 /** A white dimension between two points: the line, a tick at each end. */
 export function Dim({ a, b, px, color = '#f2f4f8' }: { a: Pt2; b: Pt2; px: number; color?: string }) {
   const p = useMemo(() => {
-    const path = Skia.Path.Make();
+    const path = Skia.PathBuilder.Make();
     path.moveTo(a.u, a.v);
     path.lineTo(b.u, b.v);
     const dx = b.u - a.u;
@@ -72,7 +72,7 @@ export function Dim({ a, b, px, color = '#f2f4f8' }: { a: Pt2; b: Pt2; px: numbe
       path.moveTo(q.u - nx, q.v - ny);
       path.lineTo(q.u + nx, q.v + ny);
     }
-    return path;
+    return path.build();
   }, [a.u, a.v, b.u, b.v, px]);
   return (
     <Group>
@@ -89,15 +89,15 @@ export function Aim({ from, dir, len, px, color = AMBER }: { from: Pt2; dir: Pt2
     const ux = dir.u / l;
     const uy = dir.v / l;
     const end = { u: from.u + ux * len, v: from.v + uy * len };
-    const line = Skia.Path.Make();
+    const line = Skia.PathBuilder.Make();
     line.moveTo(from.u, from.v);
     line.lineTo(end.u, end.v);
-    const head = Skia.Path.Make();
+    const head = Skia.PathBuilder.Make();
     const hs = 12 * px;
     head.moveTo(end.u - ux * hs - uy * hs * 0.55, end.v - uy * hs + ux * hs * 0.55);
     head.lineTo(end.u, end.v);
     head.lineTo(end.u - ux * hs + uy * hs * 0.55, end.v - uy * hs - ux * hs * 0.55);
-    return { line, head };
+    return { line: line.build(), head: head.build() };
   }, [from.u, from.v, dir.u, dir.v, len, px]);
   return (
     <Group>
@@ -112,10 +112,10 @@ export function Aim({ from, dir, len, px, color = AMBER }: { from: Pt2; dir: Pt2
 /** A straight dashed ray (a sound path, an axis). */
 export function Ray({ a, b, px, color = '#8fbcff', width = 2, dash = [10, 7] }: { a: Pt2; b: Pt2; px: number; color?: string; width?: number; dash?: [number, number] }) {
   const p = useMemo(() => {
-    const path = Skia.Path.Make();
+    const path = Skia.PathBuilder.Make();
     path.moveTo(a.u, a.v);
     path.lineTo(b.u, b.v);
-    return path;
+    return path.build();
   }, [a.u, a.v, b.u, b.v]);
   return (
     <Path path={p} style="stroke" strokeWidth={width * px} color={color} opacity={0.9}>

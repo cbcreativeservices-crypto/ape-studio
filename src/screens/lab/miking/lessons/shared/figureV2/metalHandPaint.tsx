@@ -44,9 +44,9 @@ function relit(es: readonly Ellipse[] | undefined, L: Pt, sign: 1 | -1, k = 0.35
   });
 }
 const many = (ps: SkPath[]): SkPath => {
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   for (const q of ps) p.addPath(q);
-  return p;
+  return p.build();
 };
 function rimL(path: SkPath, w: number, L: Pt): SkPath {
   const q = path.copy();

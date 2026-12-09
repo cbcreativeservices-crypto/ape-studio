@@ -59,9 +59,9 @@ const DESK = { u: 885, v: 280 };
  *  close-up sits, its scale, and its window (the close-up's own mm). */
 const PLAYER = { u: 100, s: 0.56 } as const;
 const PLAYER_CROP = (() => {
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   p.addRRect(Skia.RRectXY(Skia.XYWHRect(-150, -175, 325, 345), 24, 24));
-  return p;
+  return p.build();
 })();
 /** Where the harp mic's own cable ends (Bullet: the cable leaves its back and drops 70 mm). */
 const HARP_CABLE_END: [number, number] = [PLAYER.u + (28 + 2 + 82.6 + 60) * PLAYER.s, ROW2 + 70 * PLAYER.s];

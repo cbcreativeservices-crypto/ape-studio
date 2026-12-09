@@ -419,16 +419,16 @@ const BOOM_LIT = '#d4d8e0';
 const BOOM_LIT_OFF = P(-1.5, -2);
 
 const many = (ps: SkPath[]): SkPath => {
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   for (const q of ps) p.addPath(q);
-  return p;
+  return p.build();
 };
 const polyPath = (q: Poly): SkPath => {
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   p.moveTo(q[0].u, q[0].v);
   for (let i = 1; i < q.length; i++) p.lineTo(q[i].u, q[i].v);
   p.close();
-  return p;
+  return p.build();
 };
 
 /** The pole's straight band from `a0` to `a1` mm along its axis (+ toward the viewer), half-width `h`: no ends. */
@@ -449,12 +449,12 @@ function tubeSides(a0: number, a1: number): SkPath {
   const c0 = poleEndUnderAxisAt(a0);
   const c1 = poleEndUnderAxisAt(a1);
   const n = ACROSS;
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   for (const s of [1, -1]) {
     p.moveTo(c0.u + n.u * POLE_R * s, c0.v + n.v * POLE_R * s);
     p.lineTo(c1.u + n.u * POLE_R * s, c1.v + n.v * POLE_R * s);
   }
-  return p;
+  return p.build();
 }
 
 const IDENTITY: LightMap = { a: 1, b: 0, c: 0, d: 1 };
@@ -492,9 +492,9 @@ function build(a: PoleHandEndUnderArt, a0: number, a1: number, M: LightMap, slee
   const fingers = unionOf(index, middle, ring, little);
   const all = unionOf(body, fingers, thumb);
   const sec = POLE_END_UNDER_SECTION;
-  const big = Skia.Path.Make();
+  const big = Skia.PathBuilder.Make();
   big.addRect(Skia.XYWHRect(-400, -400, 800, 800));
-  const noSleeve = sleeveOn ? null : op(big, cut, PathOp.Difference);
+  const noSleeve = sleeveOn ? null : op(big.build(), cut, PathOp.Difference);
   const litOff = mv(M, BOOM_LIT_OFF.u, BOOM_LIT_OFF.v);
   const near = tube(0, a1, POLE_R);
   // (the hand's outline grown by its drawn edge's half-width, and the section filled: the near pole covers the lines it

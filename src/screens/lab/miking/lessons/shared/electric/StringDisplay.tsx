@@ -58,7 +58,7 @@ export function StringDisplay({ w, h, L, bar, n, swing, pickups, lit, accessibil
   const litQ = pickups.find((p) => p.id === lit)?.fromBridge ?? pickups[0].fromBridge;
   const c = Math.cos(2 * Math.PI * swing);
   const { shape, rest, ticks } = useMemo(() => {
-    const sh = Skia.Path.Make();
+    const sh = Skia.PathBuilder.Make();
     const N = 160;
     for (let i = 0; i <= N; i++) {
       const xFromBridge = (Ls * i) / N;
@@ -67,16 +67,16 @@ export function StringDisplay({ w, h, L, bar, n, swing, pickups, lit, accessibil
       if (i === 0) sh.moveTo(X(u), y);
       else sh.lineTo(X(u), y);
     }
-    const r = Skia.Path.Make();
+    const r = Skia.PathBuilder.Make();
     r.moveTo(X(b), yS);
     r.lineTo(X(L), yS);
-    const t = Skia.Path.Make();
+    const t = Skia.PathBuilder.Make();
     for (let k = 0; k < 8; k++) {
       const u = (L * k) / 8;
       t.moveTo(X(u), yS + amp + 18);
       t.lineTo(X(u), yS + amp + 22);
     }
-    return { shape: sh, rest: r, ticks: t };
+    return { shape: sh.build(), rest: r.build(), ticks: t.build() };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [w, h, L, b, n, c, amp, yS]);
   const nodes = nodesOf(n, Ls).map((xb) => L - xb);

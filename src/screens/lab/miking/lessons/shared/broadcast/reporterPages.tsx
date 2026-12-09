@@ -46,16 +46,17 @@ const db = (d: number) => {
  *  plan direction of `aim` (a first-order pattern; an omni is a circle). */
 function LobeTop({ p, aim, pattern, r, px }: { p: Vec3; aim: Vec3; pattern: PatternId; r: number; px: number }) {
   const a0 = Math.atan2(aim.z, aim.x);
-  const path = Skia.Path.Make();
+  const pathB = Skia.PathBuilder.Make();
   for (let k = 0; k <= 72; k++) {
     const th = (k / 72) * Math.PI * 2;
     const g = Math.abs(gain(pattern, (th * 180) / Math.PI));
     const u = p.x + Math.cos(a0 + th) * g * r;
     const v = p.z + Math.sin(a0 + th) * g * r;
-    if (k === 0) path.moveTo(u, v);
-    else path.lineTo(u, v);
+    if (k === 0) pathB.moveTo(u, v);
+    else pathB.lineTo(u, v);
   }
-  path.close();
+  pathB.close();
+  const path = pathB.build();
   return (
     <Group>
       <Path path={path} color="#e8eef5" opacity={0.08} />

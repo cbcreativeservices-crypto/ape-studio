@@ -148,10 +148,10 @@ const planCache = new Map<string, FamPlan>();
 /** The figure's plan (memoised by key and view). */
 /** A closed polygon's path (straight sides). */
 function polyPath(pts: readonly Pt[]): SkPath {
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   pts.forEach((q, i) => (i ? p.lineTo(q.u, q.v) : p.moveTo(q.u, q.v)));
   p.close();
-  return p;
+  return p.build();
 }
 
 /** (face-on) the upper arm's OUTER edge's normal — the edge that carries on from the trapezius: facing up and out
@@ -654,9 +654,9 @@ function elbowClosed(arm: ArmPlan, P0: ReturnType<typeof armPaths>): ReturnType<
   const d2 = unit(sub(arm.wrist, arm.elbow));
   let out = P0;
   if (d1.u * d2.u + d1.v * d2.v < 0.94) {
-    const disc = Skia.Path.Make();
+    const disc = Skia.PathBuilder.Make();
     disc.addCircle(arm.elbow.u, arm.elbow.v, 34);
-    out = { ...P0, upper: unionOf(P0.upper, disc) };
+    out = { ...P0, upper: unionOf(P0.upper, disc.build()) };
   }
   elbowCache.set(P0, out);
   return out;
@@ -767,19 +767,20 @@ function rootOf(a: ArmPlan, body: SkPath, fade = 52): { clip: SkPath; behindOff:
   const n = P(-du.v, du.u);
   const o = sub(sh, mul(du, 6));
   const far = 5000;
-  const half = Skia.Path.Make();
+  const half = Skia.PathBuilder.Make();
   half.moveTo(o.u + n.u * far, o.v + n.v * far);
   half.lineTo(o.u + n.u * far + du.u * far, o.v + n.v * far + du.v * far);
   half.lineTo(o.u - n.u * far + du.u * far, o.v - n.v * far + du.v * far);
   half.lineTo(o.u - n.u * far, o.v - n.v * far);
   half.close();
-  const disc = Skia.Path.Make();
-  disc.addCircle(sh.u, sh.v, 85);
-  const behind = op(disc, half, PathOp.Difference);
+  const discB = Skia.PathBuilder.Make();
+  discB.addCircle(sh.u, sh.v, 85);
+  const disc = discB.build();
+  const behind = op(disc, half.build(), PathOp.Difference);
   const behindOff = op(behind, body, PathOp.Difference);
-  const all = Skia.Path.Make();
+  const all = Skia.PathBuilder.Make();
   all.addRect(Skia.XYWHRect(sh.u - far, sh.v - far, 2 * far, 2 * far));
-  return { clip: op(all, behindOff, PathOp.Difference), behindOff, near: disc, from: o, to: add(o, mul(du, fade)), body };
+  return { clip: op(all.build(), behindOff, PathOp.Difference), behindOff, near: disc, from: o, to: add(o, mul(du, fade)), body };
 }
 
 /** (face-on) the front figure's own cloth light (FigureV2Front's torso light: across the body's axis, a little
@@ -801,9 +802,9 @@ function FrontCloth({ path, axis, box }: { path: SkPath; axis: [Pt, Pt]; box: { 
 
 /** The page above a height (v < v0). */
 function aboveV(v0: number): SkPath {
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   p.addRect(Skia.XYWHRect(-20000, -20000, 40000, v0 + 20000));
-  return p;
+  return p.build();
 }
 
 /**
@@ -844,9 +845,9 @@ function capAbove(a: FamArmPlan): SkPath {
 
 /** (face-on) the shirt within a hand's breadth of the sleeve's root. */
 function shoulderZone(shirt: SkPath, at: Pt): SkPath {
-  const d = Skia.Path.Make();
+  const d = Skia.PathBuilder.Make();
   d.addCircle(at.u, at.v, 80);
-  return op(shirt, d, PathOp.Intersect);
+  return op(shirt, d.build(), PathOp.Intersect);
 }
 
 /** The whole person (behind the instrument). */
@@ -941,8 +942,9 @@ export const FamilyFigureV2 = memo(function FamilyFigureV2({ fp, assumePtPerMm }
           const hide0 = unionOf(...(a.capHide ?? []).map(polyPath));
           const hide = handSil ? op(hide0, handSil, PathOp.Difference) : hide0;
           const up = op(unionOf(armPaths(a.arm, famProj('front')).upper), hide, PathOp.Difference);
-          const disc = Skia.Path.Make();
-          disc.addCircle(a.f0.u, a.f0.v + 20, 95);
+          const discB = Skia.PathBuilder.Make();
+          discB.addCircle(a.f0.u, a.f0.v + 20, 95);
+          const disc = discB.build();
           const capArea = op(up, disc, PathOp.Intersect);
           return (
             <Group key={a.side}>
@@ -1037,11 +1039,11 @@ function halfAt(a: FamArmPlan, toWrist: boolean): SkPath {
   const n = P(-m.v, m.u);
   const s = toWrist ? 1 : -1;
   const at = (x: number, y: number) => add(E, add(mul(m, x), mul(n, y)));
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   const B = 4000;
   [at(0, -B), at(0, B), at(s * B, B), at(s * B, -B)].forEach((pt, i) => (i ? p.lineTo(pt.u, pt.v) : p.moveTo(pt.u, pt.v)));
   p.close();
-  return p;
+  return p.build();
 }
 
 const regionCache = new WeakMap<FamPlan, Map<string, SkPath | null>>();

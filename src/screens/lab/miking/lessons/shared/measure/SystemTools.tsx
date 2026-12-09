@@ -61,7 +61,7 @@ function ArrivalChart({ w, h, arrivals, maxMs, colorOf, marks, window, label, no
   const xOf = (ms: number) => L + ((R - L) * Math.max(0, Math.min(maxMs, ms))) / maxMs;
   const yOf = (db: number) => B - ((B - T) * (Math.max(-30, Math.min(0, db)) + 30)) / 30;
   const grid = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const step = maxMs > 30 ? 10 : 5;
     for (let ms = 0; ms <= maxMs + 1e-9; ms += step) {
       p.moveTo(xOf(ms), T);
@@ -71,7 +71,7 @@ function ArrivalChart({ w, h, arrivals, maxMs, colorOf, marks, window, label, no
       p.moveTo(L, yOf(db));
       p.lineTo(R, yOf(db));
     }
-    return p;
+    return p.build();
   }, [w, h, k, maxMs]); // eslint-disable-line react-hooks/exhaustive-deps
   const ticks: number[] = [];
   for (let ms = 0; ms < maxMs - 1e-9; ms += maxMs > 30 ? 10 : 5) ticks.push(ms);
@@ -374,7 +374,7 @@ function OverlapScene({ w, h, seat, play, o, label }: { w: number; h: number; se
     for (const x of VENUE.rows.slice(0, 3)) for (const z of VENUE.seatsZ) if (z < 900) at.push({ x, y: z, rotation: chairRowFacingStage(x, z, z)[0].rotation });
     return makeChairsTop(at);
   }, []);
-  const deck = useMemo(() => Skia.Path.Make().addRect(Skia.XYWHRect(box.u0, box.v0, -box.u0, box.v1 - box.v0)), []); // eslint-disable-line react-hooks/exhaustive-deps
+  const deck = useMemo(() => Skia.PathBuilder.Make().addRect(Skia.XYWHRect(box.u0, box.v0, -box.u0, box.v1 - box.v0)).build(), []); // eslint-disable-line react-hooks/exhaustive-deps
   const main = play !== 'fill';
   const fill = play !== 'main';
   return (

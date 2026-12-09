@@ -99,14 +99,14 @@ export function CombStrip({ w, h, dtMs, gA, gB, a11y }: { w: number; h: number; 
   const xOf = (f: number) => padL + (Math.log10(f / F0) / Math.log10(F1 / F0)) * gw;
   const yOf = (db: number) => padT + ((6 - db) / (6 - COMB_FLOOR_DB)) * gh;
   const path = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     for (let i = 0; i <= 220; i++) {
       const f = F0 * Math.pow(F1 / F0, i / 220);
       const d = combDb(f, dtMs, gA, gB, 1);
       if (i === 0) p.moveTo(xOf(f), yOf(d));
       else p.lineTo(xOf(f), yOf(d));
     }
-    return p;
+    return p.build();
   }, [dtMs, gA, gB, w, h]); // eslint-disable-line react-hooks/exhaustive-deps
   const first = Math.abs(dtMs) > 1e-6 ? 1 / (2 * (Math.abs(dtMs) / 1000)) : null;
   return (

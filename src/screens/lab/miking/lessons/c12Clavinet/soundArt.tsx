@@ -115,7 +115,7 @@ function keyRot(r: number) {
 function poly(pts: number[], r: number): SkPath {
   'worklet';
   const { sn, cs } = keyRot(r);
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   for (let i = 0; i < pts.length; i += 2) {
     const dx = pts[i] - PX;
     const dy = pts[i + 1] - PY;
@@ -125,7 +125,7 @@ function poly(pts: number[], r: number): SkPath {
     else p.lineTo(x, y);
   }
   p.close();
-  return p;
+  return p.build();
 }
 /** The key's wooden body (it moves as one piece with the tangent). */
 function keyBodyPath(r: number): SkPath {
@@ -155,17 +155,17 @@ function springPath(r: number): SkPath {
   const { sn, cs } = keyRot(r);
   const top = PY + (SPRING_X - PX) * sn + (KEY_BOT - PY) * cs;
   const bot = KEY_BOT + 22;
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   const n = 7;
   p.moveTo(SPRING_X, bot);
   for (let i = 1; i < n; i++) p.lineTo(SPRING_X + (i % 2 ? -6 : 6), bot + ((top - bot) * i) / n);
   p.lineTo(SPRING_X, top);
-  return p;
+  return p.build();
 }
 
 function stringPath(r: number, sign: number): SkPath {
   'worklet';
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   const yc = SY + pressD(r);
   const s = swingS(r) * sign;
   p.moveTo(PIN, SY);
@@ -177,18 +177,18 @@ function stringPath(r: number, sign: number): SkPath {
     const y = yc + (SY - yc) * f - SWING * s * Math.sin(Math.PI * f);
     p.lineTo(x, y);
   }
-  return p;
+  return p.build();
 }
 /** The yarn woven round the string's short end: it rides with the string. */
 function yarnPath(r: number): SkPath {
   'worklet';
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   const yc = SY + pressD(r);
   for (let x = mm(40); x < mm(95); x += 9) {
     const y = SY + ((yc - SY) * (x + 4 - PIN)) / (ANVIL - PIN);
-    p.addOval(Skia.XYWHRect(x, y - 9, 8, 18));
+    p.addOval(Skia.XYWHRect(x, y - 9, 8, 18), false, 1);
   }
-  return p;
+  return p.build();
 }
 
 type Built = Record<string, SkPath>;

@@ -106,22 +106,25 @@ const VERTS = 26;
 function buildSide() {
   const N = 90;
   const ys = Array.from({ length: N + 1 }, (_, i) => HEAD_Y + 4 + ((0 - HEAD_Y - 4) * i) / N);
-  const body: SkPath = Skia.Path.Make();
-  ys.forEach((y, i) => (i === 0 ? body.moveTo(-drawR(y), y) : body.lineTo(-drawR(y), y)));
-  for (let i = ys.length - 1; i >= 0; i--) body.lineTo(drawR(ys[i]), ys[i]);
-  body.close();
+  const bodyB = Skia.PathBuilder.Make();
+  ys.forEach((y, i) => (i === 0 ? bodyB.moveTo(-drawR(y), y) : bodyB.lineTo(-drawR(y), y)));
+  for (let i = ys.length - 1; i >= 0; i--) bodyB.lineTo(drawR(ys[i]), ys[i]);
+  bodyB.close();
+  const body: SkPath = bodyB.build();
   // Carving: a bead where the bowl meets the stem, and the foot's lip.
-  const bands: SkPath = Skia.Path.Make();
+  const bandsB = Skia.PathBuilder.Make();
   for (const y of [WAIST_Y - 6, WAIST_Y + 6, -22]) {
-    bands.moveTo(-drawR(y) + 2, y);
-    bands.lineTo(drawR(y) - 2, y);
+    bandsB.moveTo(-drawR(y) + 2, y);
+    bandsB.lineTo(drawR(y) - 2, y);
   }
+  const bands: SkPath = bandsB.build();
   // The rope rings (seen edge-on).
-  const rings: SkPath = Skia.Path.Make();
+  const ringsB = Skia.PathBuilder.Make();
   for (const y of [TOP_RING_Y, LOW_RING_Y]) {
     const r = drawR(y) + 5;
-    rings.addRRect(Skia.RRectXY(Skia.XYWHRect(-r, y - 5, 2 * r, 10), 5, 5));
+    ringsB.addRRect(Skia.RRectXY(Skia.XYWHRect(-r, y - 5, 2 * r, 10), 5, 5));
   }
+  const rings: SkPath = ringsB.build();
   // A rope from ring to ring is taut, but it lies ON the bowl where the bowl
   // stands proud of the straight line: r = max(straight, surface).
   const rT = drawR(TOP_RING_Y) + 6;
@@ -156,7 +159,7 @@ function buildSide() {
   }
   // Mali weave: a band of diamonds in the upper verticals (each pair of
   // neighbouring verticals pulled together and crossed).
-  const weave: SkPath = Skia.Path.Make();
+  const weaveB = Skia.PathBuilder.Make();
   const rows = [0.1, 0.24, 0.38, 0.52];
   for (let k = 0; k < VERTS * 2; k++) {
     const a0 = (k / (VERTS * 2)) * 2 * Math.PI;
@@ -168,33 +171,35 @@ function buildSide() {
       const q0 = ropePt(a1, rows[j]);
       const q1 = ropePt(a0, rows[j + 1]);
       if ((k + j) % 2 === 0) {
-        weave.moveTo(p0[0], p0[1]);
-        weave.lineTo(p1[0], p1[1]);
+        weaveB.moveTo(p0[0], p0[1]);
+        weaveB.lineTo(p1[0], p1[1]);
       } else {
-        weave.moveTo(q0[0], q0[1]);
-        weave.lineTo(q1[0], q1[1]);
+        weaveB.moveTo(q0[0], q0[1]);
+        weaveB.lineTo(q1[0], q1[1]);
       }
     }
   }
+  const weave: SkPath = weaveB.build();
   // The skin's fur edge, hanging over the top ring.
-  const fur: SkPath = Skia.Path.Make();
+  const furB = Skia.PathBuilder.Make();
   for (let k = 0; k <= 40; k++) {
     const x = -R - 6 + ((2 * R + 12) * k) / 40;
-    fur.moveTo(x, HEAD_Y + 4);
-    fur.lineTo(x + (k % 2 ? 3 : -2), HEAD_Y + 18 + (k % 3) * 5);
+    furB.moveTo(x, HEAD_Y + 4);
+    furB.lineTo(x + (k % 2 ? 3 : -2), HEAD_Y + 18 + (k % 3) * 5);
   }
-  const head = Skia.Path.Make();
+  const fur: SkPath = furB.build();
+  const head = Skia.PathBuilder.Make();
   head.addRRect(Skia.RRectXY(Skia.XYWHRect(-R - 6, HEAD_Y - 6, 2 * R + 12, 14), 6, 6));
   // The foot's open lower edge, seen edge-on (a dark lip).
-  const lip = Skia.Path.Make();
+  const lip = Skia.PathBuilder.Make();
   lip.addRRect(Skia.RRectXY(Skia.XYWHRect(-R_FOOT, -8, 2 * R_FOOT, 8), 3, 3));
-  return { body, bands, rings, laces, weave, fur, head, lip };
+  return { body, bands, rings, laces, weave, fur, head: head.build(), lip: lip.build() };
 }
 let SIDE: ReturnType<typeof buildSide> | null = null;
 
 function Blocks({ view }: { view: ViewId }) {
   const p = useMemo(() => {
-    const s = Skia.Path.Make();
+    const s = Skia.PathBuilder.Make();
     for (const b of BLOCKS) {
       if (b.kind !== 'box') continue;
       if (view === 'side') {
@@ -202,7 +207,7 @@ function Blocks({ view }: { view: ViewId }) {
         s.addRRect(Skia.RRectXY(Skia.XYWHRect(b.min.x, b.min.y, b.max.x - b.min.x, b.max.y - b.min.y), 6, 6));
       } else s.addRRect(Skia.RRectXY(Skia.XYWHRect(b.min.x, b.min.z, b.max.x - b.min.x, b.max.z - b.min.z), 6, 6));
     }
-    return s;
+    return s.build();
   }, [view]);
   return (
     <>
@@ -259,7 +264,7 @@ export function DjembeArt({ view, variant }: { view: ViewId; variant: VariantId 
     <Group>
       {raised ? <Blocks view="top" /> : null}
       <HeadTop d={DJEMBE} look="goat" lugs={0} seed={23} rimColors={['#f0e6cf', '#b9a780', '#6b5a3a', '#2a2014']} rimWidth={16} />
-      <Path path={(() => { const p = Skia.Path.Make(); for (let k = 0; k < VERTS; k++) { const a = (k / VERTS) * 2 * Math.PI; p.moveTo(Math.cos(a) * (R + 2), Math.sin(a) * (R + 2)); p.lineTo(Math.cos(a + 0.12) * (R + 16), Math.sin(a + 0.12) * (R + 16)); } return p; })()} style="stroke" strokeWidth={3} color={ROPE} opacity={0.9} />
+      <Path path={(() => { const p = Skia.PathBuilder.Make(); for (let k = 0; k < VERTS; k++) { const a = (k / VERTS) * 2 * Math.PI; p.moveTo(Math.cos(a) * (R + 2), Math.sin(a) * (R + 2)); p.lineTo(Math.cos(a + 0.12) * (R + 16), Math.sin(a + 0.12) * (R + 16)); } return p.build(); })()} style="stroke" strokeWidth={3} color={ROPE} opacity={0.9} />
     </Group>
   );
 }
