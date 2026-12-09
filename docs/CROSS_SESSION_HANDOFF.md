@@ -728,6 +728,36 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-12-09 01:00 · ccode · 4096a367
+changed: Account: forced sign-out flushes all four queues; reset never skips hearing-safety steps; scenario queue cap reports not-kept; quiz replay results reach the Dashboard [MD:D91]
+affects other side: nothing (app JS only, rides the next OTA)
+needs: nothing
+
+
+### 2026-12-09 01:00 · ccode · 2fbf0b5b
+changed: Start-up: Dashboard and Sign-in lazy (start graph 260 -> 203); bare /topics opens the Study Dashboard; warm launch splash 0.5 s, cold start unchanged [MD:D91]
+affects other side: nothing (app JS only, rides the next OTA)
+needs: nothing
+
+
+### 2026-12-09 01:00 · ccode · bb630b77
+changed: Tools hub: static tile art memoised, live tiles wake one per 90 ms after BACK; calculator intro waits for the calculator to paint [MD:D91]
+affects other side: nothing (app JS only, rides the next OTA)
+needs: nothing
+
+
+### 2026-12-09 01:00 · ccode · 090c70ae
+changed: Signal Chain lab: GR readings in an external store, only the LED row and GR line redraw (was the whole lab 20x/s) [MD:D91]
+affects other side: nothing (app JS only, rides the next OTA)
+needs: nothing
+
+
+### 2026-12-09 01:00 · ccode · ad71afd0
+changed: Audio notice: date line per owner (no November, early spring 2027); PLAY starts the sound the student asked for, first ▶ no longer lost while the notice opens [MD:D91]
+affects other side: nothing (app JS only, rides the next OTA)
+needs: nothing
+
+
 ### 2026-12-08 23:48 · ccode · b42c59a0
 changed: Audio Tools: BACK from a tool starts in 0.03-0.38 s, not 1.3-1.7 s (the hub wakes after the slide back) [MD:D91]
 affects other side: nothing (app JS only, rides the next OTA)
