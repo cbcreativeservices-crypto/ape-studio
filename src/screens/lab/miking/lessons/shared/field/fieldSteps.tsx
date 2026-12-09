@@ -109,12 +109,12 @@ export function PlanMic({ pose, typeId, px, minPx = 20 }: { pose: MicPose; typeI
 /** The listening point: a small tripod's feet and a ring a few pixels wide. */
 export function ListenMark({ p, px, color = AMBER }: { p: { x: number; z: number }; px: number; color?: string }) {
   const legs = useMemo(() => {
-    const q = make();
+    const q = Skia.PathBuilder.Make();
     for (const a of [90, 210, 330]) {
       q.moveTo(p.x, p.z);
       q.lineTo(p.x + Math.cos(a * DEG) * 380, p.z + Math.sin(a * DEG) * 380);
     }
-    return q;
+    return q.build();
   }, [p.x, p.z]);
   return (
     <Group>
@@ -127,10 +127,10 @@ export function ListenMark({ p, px, color = AMBER }: { p: { x: number; z: number
 /** A dashed sightline between two plan points. */
 export function Sightline({ a, b, px, color, width = 2 }: { a: { x: number; z: number }; b: { x: number; z: number }; px: number; color: string; width?: number }) {
   const p = useMemo(() => {
-    const q = make();
+    const q = Skia.PathBuilder.Make();
     q.moveTo(a.x, a.z);
     q.lineTo(b.x, b.z);
-    return q;
+    return q.build();
   }, [a.x, a.z, b.x, b.z]);
   return (
     <Path path={p} style="stroke" strokeWidth={width * px} strokeCap="round" color={color} opacity={0.9}>
@@ -428,9 +428,9 @@ function ImageBar({ w, h, pos, mono }: { w: number; h: number; pos: number; mono
   const cy = h * 0.42;
   const x = x0 + ((pos + 1) / 2) * (x1 - x0);
   const spk = (cx: number) => {
-    const p = make();
+    const p = Skia.PathBuilder.Make();
     p.addRRect(Skia.RRectXY(Skia.XYWHRect(cx - 9, cy - 13, 18, 26), 3, 3));
-    return p;
+    return p.build();
   };
   const labels: StaticLabel[] = [
     { id: 'l', text: 'L', u: x0, v: h - 9, align: 'center', tone: 'muted' },
@@ -440,7 +440,7 @@ function ImageBar({ w, h, pos, mono }: { w: number; h: number; pos: number; mono
   return (
     <View style={{ width: w, height: h }}>
       <Canvas style={{ width: w, height: h }} accessible accessibilityRole="image" accessibilityLabel={mono ? 'One mic: a mono channel, no left or right.' : `Between the two speakers, the source tends to land ${imageWords(pos)} — a simplified picture.`}>
-        <Path path={(() => { const p = make(); p.moveTo(x0, cy); p.lineTo(x1, cy); return p; })()} style="stroke" strokeWidth={2} color="#3a3d44" />
+        <Path path={(() => { const p = Skia.PathBuilder.Make(); p.moveTo(x0, cy); p.lineTo(x1, cy); return p.build(); })()} style="stroke" strokeWidth={2} color="#3a3d44" />
         {[x0, x1].map((cx) => (
           <Group key={cx}>
             <Path path={spk(cx)}>
@@ -450,7 +450,7 @@ function ImageBar({ w, h, pos, mono }: { w: number; h: number; pos: number; mono
             <Circle cx={cx} cy={cy - 6} r={2.5} color="#0b0b0c" />
           </Group>
         ))}
-        {mono ? <Path path={(() => { const p = make(); p.addRRect(Skia.RRectXY(Skia.XYWHRect(w / 2 - 20, cy - 6, 40, 12), 6, 6)); return p; })()} color={WHITE} opacity={0.6} /> : <Circle cx={x} cy={cy} r={8} color={AMBER} />}
+        {mono ? <Path path={(() => { const p = Skia.PathBuilder.Make(); p.addRRect(Skia.RRectXY(Skia.XYWHRect(w / 2 - 20, cy - 6, 40, 12), 6, 6)); return p.build(); })()} color={WHITE} opacity={0.6} /> : <Circle cx={x} cy={cy} r={8} color={AMBER} />}
       </Canvas>
       <StaticLabels labels={labels} xf={{ view: 'top', s: 1, ox: 0, oy: 0 }} scale={k} w={w} laidOut />
     </View>
@@ -460,9 +460,9 @@ function ImageBar({ w, h, pos, mono }: { w: number; h: number; pos: number; mono
 /** A moving source's path: the line, its envelope, the start and end. */
 export function PathLine({ path, px, envelope = true }: { path: PathDef; px: number; envelope?: boolean }) {
   const g = useMemo(() => {
-    const line = make();
+    const line = Skia.PathBuilder.Make();
     path.points.forEach((p, i) => (i === 0 ? line.moveTo(p.x, p.z) : line.lineTo(p.x, p.z)));
-    return line;
+    return line.build();
   }, [path]);
   return (
     <Group>
@@ -625,8 +625,8 @@ function Strips({ w, h, strip, s, sClosest, pitch = true }: { w: number; h: numb
   const X = (q: number) => pad.l + q * (w - pad.l - pad.r);
   const dbMin = -30;
   const cMax = Math.max(10, Math.ceil(Math.max(...strip.map((p) => Math.abs(p.cents))) * 1.25));
-  const level = make();
-  const pitchP = make();
+  const level = Skia.PathBuilder.Make();
+  const pitchP = Skia.PathBuilder.Make();
   strip.forEach((p, i) => {
     const y1 = 4 + rowH * (Math.max(dbMin, p.totalDb) / dbMin) * 0.86 + rowH * 0.07;
     const y2 = 4 + rowH + rowH / 2 - (p.cents / cMax) * rowH * 0.42;
@@ -638,16 +638,16 @@ function Strips({ w, h, strip, s, sClosest, pitch = true }: { w: number; h: numb
       pitchP.lineTo(X(p.s), y2);
     }
   });
-  const frame = make();
+  const frame = Skia.PathBuilder.Make();
   frame.addRRect(Skia.RRectXY(Skia.XYWHRect(pad.l, 4, w - pad.l - pad.r, rowH - 3), 4, 4));
   if (pitch) frame.addRRect(Skia.RRectXY(Skia.XYWHRect(pad.l, 4 + rowH, w - pad.l - pad.r, rowH - 3), 4, 4));
-  const zero = make();
+  const zero = Skia.PathBuilder.Make();
   zero.moveTo(pad.l, 4 + rowH * 1.5);
   zero.lineTo(w - pad.r, 4 + rowH * 1.5);
-  const now = make();
+  const now = Skia.PathBuilder.Make();
   now.moveTo(X(s), 4);
   now.lineTo(X(s), h - 4);
-  const closest = make();
+  const closest = Skia.PathBuilder.Make();
   closest.moveTo(X(sClosest), 4);
   closest.lineTo(X(sClosest), h - 4);
   const labels: StaticLabel[] = [
@@ -662,15 +662,15 @@ function Strips({ w, h, strip, s, sClosest, pitch = true }: { w: number; h: numb
   return (
     <View style={{ width: w, height: h }}>
       <Canvas style={{ width: w, height: h }} accessible accessibilityRole="image" accessibilityLabel={pitch ? `Two strips along the path: the level rises to its closest point and falls again; the pitch of a steady tone sits above its own while the source approaches and below once it recedes, up to ${cMax} cents on this scale.` : 'A strip along the path: the level rises to its closest point and falls again.'}>
-        <Path path={frame} color="#101114" />
-        <Path path={frame} style="stroke" strokeWidth={1} color="#2c2f36" />
-        {pitch ? <Path path={zero} style="stroke" strokeWidth={1} color="#4a4e57" /> : null}
-        <Path path={closest} style="stroke" strokeWidth={1} color={WHITE} opacity={0.35}>
+        <Path path={frame.build()} color="#101114" />
+        <Path path={frame.build()} style="stroke" strokeWidth={1} color="#2c2f36" />
+        {pitch ? <Path path={zero.build()} style="stroke" strokeWidth={1} color="#4a4e57" /> : null}
+        <Path path={closest.build()} style="stroke" strokeWidth={1} color={WHITE} opacity={0.35}>
           <DashPathEffect intervals={[4, 4]} />
         </Path>
-        <Path path={level} style="stroke" strokeWidth={2.2} strokeJoin="round" color={BLUE} />
-        {pitch ? <Path path={pitchP} style="stroke" strokeWidth={2.2} strokeJoin="round" color={AMBER} /> : null}
-        <Path path={now} style="stroke" strokeWidth={1.6} color={WHITE} />
+        <Path path={level.build()} style="stroke" strokeWidth={2.2} strokeJoin="round" color={BLUE} />
+        {pitch ? <Path path={pitchP.build()} style="stroke" strokeWidth={2.2} strokeJoin="round" color={AMBER} /> : null}
+        <Path path={now.build()} style="stroke" strokeWidth={1.6} color={WHITE} />
       </Canvas>
       <StaticLabels labels={labels} xf={{ view: 'top', s: 1, ox: 0, oy: 0 }} scale={k} w={w} laidOut />
     </View>
@@ -841,9 +841,9 @@ function DishCanvas({ w, h, box, dishId, fHz, labels, label }: { w: number; h: n
   const xf = useMemo(() => fitXform('side', box, w, h, 8), [box, w, h]);
   const dish = DISHES[dishId];
   const clip = useMemo(() => {
-    const p = make();
+    const p = Skia.PathBuilder.Make();
     p.addRect(Skia.XYWHRect(box.u0, box.v0, box.u1 - box.u0, box.v1 - box.v0));
-    return p;
+    return p.build();
   }, [box]);
   return (
     <View style={{ width: w, height: h }}>
@@ -929,14 +929,14 @@ function BeamCanvas({ w, h, aimDeg, label, target }: { w: number; h: number; aim
   const wedges = BEAM_BANDS.map((b, i) => {
     const half = beamHalfDeg(b.hz, dish.D);
     const R = 1900 - i * 120;
-    const p = make();
+    const p = Skia.PathBuilder.Make();
     const a0 = (-90 + aimDeg - half) * DEG;
     const a1 = (-90 + aimDeg + half) * DEG;
     p.moveTo(0, 0);
     p.lineTo(Math.cos(a0) * R, Math.sin(a0) * R);
     p.arcToOval(Skia.XYWHRect(-R, -R, 2 * R, 2 * R), (-90 + aimDeg - half), 2 * half, false);
     p.close();
-    return { p, id: b.id };
+    return { p: p.build(), id: b.id };
   });
   const tColors = { low: '#6fa8ff', mid: '#7fe0c0', high: AMBER } as const;
   const labels: StaticLabel[] = [

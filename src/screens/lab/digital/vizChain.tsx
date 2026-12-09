@@ -937,8 +937,8 @@ export function GainStagingView({
   /** Ghost of the un-clipped signal — what the flattened peaks used to be. */
   const ghostPath = useDerivedValue(() => {
     const g = Math.pow(10, driveDb / 20);
-    const p = Skia.Path.Make();
-    if (driveDb <= GAIN_MODEL.analogClipDb) return p;
+    const p = Skia.PathBuilder.Make();
+    if (driveDb <= GAIN_MODEL.analogClipDb) return p.build();
     const pts = rigidTrace(phase.value, GAIN_SPAN, 1, GRID_DT, (_j, th) => Math.max(-rail * 1.03, Math.min(rail * 1.03, g * gainSignal(th))));
     for (let i = 0; i < pts.length; i += 2) {
       const x = PL + pts[i] * plotW;
@@ -946,7 +946,7 @@ export function GainStagingView({
       if (i === 0) p.moveTo(x, y);
       else p.lineTo(x, y);
     }
-    return p;
+    return p.build();
   }, [phase, driveDb, plotW, mid, half]);
 
   /** Red overlay on the digitally flattened segments (same vertices as the wave). */

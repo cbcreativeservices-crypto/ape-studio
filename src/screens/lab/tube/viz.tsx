@@ -361,8 +361,8 @@ export function TubeCutawayView({
   // shaped by G1 (bunching), G2 (acceleration).
   const electrons = useDerivedValue(() => {
     const ph = phase.value;
-    const p = Skia.Path.Make();
-    if (!electronView || !emitting) return p;
+    const p = Skia.PathBuilder.Make();
+    if (!electronView || !emitting) return p.build();
     const T = ph / (2 * Math.PI);
     const rowY = (i: number) => stackTop + 8 + hashW(i * 13.7) * (stackBot - stackTop - 16);
 
@@ -381,7 +381,7 @@ export function TubeCutawayView({
         const y = stackTop + 10 + hashW(i * 5.1) * (stackBot - stackTop - 20);
         p.addCircle(cx + (hashW(i * 9.7) - 0.5) * 10, y, 1.6);
       }
-      return p;
+      return p.build();
     }
 
     if (toggled && !plateOn) {
@@ -397,7 +397,7 @@ export function TubeCutawayView({
         const y = stackTop + 10 + hashW(i * 5.1) * (stackBot - stackTop - 20);
         p.addCircle(cx + (hashW(i * 9.7) - 0.5) * 14, y, 1.6);
       }
-      return p;
+      return p.build();
     }
 
     // NORMAL TRANSIT — shaped by which grids are in:
@@ -429,7 +429,7 @@ export function TubeCutawayView({
       const y = stackTop + 10 + hashW(i * 5.1) * (stackBot - stackTop - 20);
       p.addCircle(cx + (hashW(i * 9.7) - 0.5) * 10, y, 1.6);
     }
-    return p;
+    return p.build();
   }, [phase, cx, stackTop, stackBot, electronView, emitting, toggled, airInside, plateOn, g1On, g2On, hasScreen]);
 
   // COLD CATHODE (heater hidden, cathode shown): a few dim electrons cling to

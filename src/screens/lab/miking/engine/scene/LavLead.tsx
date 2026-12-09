@@ -25,9 +25,9 @@ export function LavLead({ rig, slot, pose, view, xf }: { rig: Rig; slot: MicSlot
   const body = rig.body[slot];
   const has = body.mount === 'clip' && (scene.rims ?? []).some((r) => r.lead && r.lead.length > 0);
   const paths = useDerivedValue(() => {
-    const out = Skia.Path.Make();
-    const under = Skia.Path.Make();
-    if (!has) return { out, under };
+    const out = Skia.PathBuilder.Make();
+    const under = Skia.PathBuilder.Make();
+    if (!has) return { out: out.build(), under: under.build() };
     const segs = assembly(scene, pose.value, body);
     for (let i = 0; i < segs.length; i++) {
       if (segs[i].piece !== 'arm') continue;
@@ -60,10 +60,10 @@ export function LavLead({ rig, slot, pose, view, xf }: { rig: Rig; slot: MicSlot
             under.lineTo(p.x, V(p));
           }
         }
-        return { out, under };
+        return { out: out.build(), under: under.build() };
       }
     }
-    return { out, under };
+    return { out: out.build(), under: under.build() };
   });
   const dOut = useDerivedValue(() => paths.value.out);
   const dUnder = useDerivedValue(() => paths.value.under);

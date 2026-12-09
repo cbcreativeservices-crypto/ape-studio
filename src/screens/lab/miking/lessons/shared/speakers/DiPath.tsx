@@ -101,7 +101,7 @@ export function DiPath({ w, h, spec, highlight, onTap, shortOf, badPatch = false
   const paths = useMemo(
     () =>
       links.map(({ l, seg, arcs, over, plugs }) => {
-        const p = make();
+        const p = Skia.PathBuilder.Make();
         if (seg?.kind === 'line') {
           p.moveTo(seg.pts[0].x, seg.pts[0].y);
           for (const q of seg.pts.slice(1)) p.lineTo(q.x, q.y);
@@ -109,16 +109,16 @@ export function DiPath({ w, h, spec, highlight, onTap, shortOf, badPatch = false
           p.moveTo(seg.p0.x, seg.p0.y);
           p.cubicTo(seg.c1.x, seg.c1.y, seg.c2.x, seg.c2.y, seg.p3.x, seg.p3.y);
         }
-        return { l, p, seg, arcs, over: !!over, plugs: plugs ?? [] };
+        return { l, p: p.build(), seg, arcs, over: !!over, plugs: plugs ?? [] };
       }),
     [links],
   );
   const bad = useMemo(() => {
-    const p = make();
+    const p = Skia.PathBuilder.Make();
     const b = g.bad;
     p.moveTo(b.p0.x, b.p0.y);
     p.cubicTo(b.c1.x, b.c1.y, b.c2.x, b.c2.y, b.p3.x, b.p3.y);
-    return p;
+    return p.build();
   }, [g.bad]);
   const mid = g.bad.mid;
   const labels: StaticLabel[] = [
@@ -156,9 +156,9 @@ export function DiPath({ w, h, spec, highlight, onTap, shortOf, badPatch = false
                     // Each arc's front stays clear of the mic's grille (the icon sits right of its centre).
                     const r = S * 0.24 + k * S * 0.045;
                     const x = arcs.x0 + ((arcs.x1 - arcs.x0) * (k + 1)) / n - r;
-                    const q = make();
+                    const q = Skia.PathBuilder.Make();
                     q.addArc(Skia.XYWHRect(x - r, arcs.y - r, 2 * r, 2 * r), -40, 80);
-                    return <Path key={k} path={q} style="stroke" strokeWidth={2.4} color={BLUE} opacity={0.9 - k * 0.12} />;
+                    return <Path key={k} path={q.build()} style="stroke" strokeWidth={2.4} color={BLUE} opacity={0.9 - k * 0.12} />;
                   })}
                 </Group>
               );
@@ -178,7 +178,7 @@ export function DiPath({ w, h, spec, highlight, onTap, shortOf, badPatch = false
               <Path path={bad} style="stroke" strokeWidth={4} color={RED} opacity={0.9}>
                 <DashPathEffect intervals={[10, 8]} />
               </Path>
-              <Path path={(() => { const p = make(); const r = S * 0.28; p.moveTo(mid.x - r, mid.y - r); p.lineTo(mid.x + r, mid.y + r); p.moveTo(mid.x + r, mid.y - r); p.lineTo(mid.x - r, mid.y + r); return p; })()} style="stroke" strokeWidth={6} strokeCap="round" color={RED} />
+              <Path path={(() => { const p = Skia.PathBuilder.Make(); const r = S * 0.28; p.moveTo(mid.x - r, mid.y - r); p.lineTo(mid.x + r, mid.y + r); p.moveTo(mid.x + r, mid.y - r); p.lineTo(mid.x - r, mid.y + r); return p.build(); })()} style="stroke" strokeWidth={6} strokeCap="round" color={RED} />
             </Group>
           ) : null}
           {nodes.map((n) => {

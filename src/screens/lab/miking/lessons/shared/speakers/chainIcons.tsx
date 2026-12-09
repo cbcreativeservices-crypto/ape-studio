@@ -77,20 +77,20 @@ const INK = '#08080a';
 const CABLE = '#3a3c44';
 
 function rr(x: number, y: number, w: number, h: number, r: number): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   p.addRRect(Skia.RRectXY(Skia.XYWHRect(x, y, w, h), r, r));
-  return p;
+  return p.build();
 }
 function poly(pts: readonly P2[], close = true): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   pts.forEach(([x, y], i) => (i ? p.lineTo(x, y) : p.moveTo(x, y)));
   if (close) p.close();
-  return p;
+  return p.build();
 }
 function oval(cx: number, cy: number, rx: number, ry: number): SkPath {
-  const p = make();
-  p.addOval(Skia.XYWHRect(cx - rx, cy - ry, 2 * rx, 2 * ry));
-  return p;
+  const p = Skia.PathBuilder.Make();
+  p.addOval(Skia.XYWHRect(cx - rx, cy - ry, 2 * rx, 2 * ry), false, 1);
+  return p.build();
 }
 /** A circle drawn on an oblique face: centre c, radius r, the face's two unit axes (screen). */
 function ovalOn(c: P2, r: number, ax: P2, ay: P2, n = 28): SkPath {
@@ -131,7 +131,7 @@ function ElectricIcon({ s, S, out }: { s: ElectricSpec; S: number; out: 'right' 
   const to = (u: number, v: number): P2 => [cx + k * ((u - uc) * Math.cos(th) - v * Math.sin(th)), cy + k * ((u - uc) * Math.sin(th) + v * Math.cos(th))];
   const j = to(b.jack.u, b.jack.v);
   const end: P2 = out === 'down' ? [0, S / 2] : [S / 2, 0];
-  const cable = make();
+  const cable = Skia.PathBuilder.Make();
   cable.moveTo(j[0], j[1]);
   if (out === 'down') cable.cubicTo(j[0] - 0.06 * S, j[1] + 0.22 * S, end[0] - 0.02 * S, end[1] - 0.2 * S, end[0], end[1]);
   else cable.cubicTo(j[0] - 0.05 * S, j[1] + 0.3 * S, end[0] - 0.2 * S, end[1] + 0.25 * S, end[0], end[1]);
@@ -141,8 +141,8 @@ function ElectricIcon({ s, S, out }: { s: ElectricSpec; S: number; out: 'right' 
         <ElectricFront s={s} px={1 / k} turned />
       </Group>
       {/* The instrument cable: its straight plug seen end-on in the face jack. */}
-      <Path path={cable} style="stroke" strokeWidth={3.4} strokeCap="round" color={INK} />
-      <Path path={cable} style="stroke" strokeWidth={2.4} strokeCap="round" color={CABLE} />
+      <Path path={cable.build()} style="stroke" strokeWidth={3.4} strokeCap="round" color={INK} />
+      <Path path={cable.build()} style="stroke" strokeWidth={2.4} strokeCap="round" color={CABLE} />
       <Circle cx={j[0]} cy={j[1]} r={Math.max(1.2, 10 * k)} color="#141519" />
       <Circle cx={j[0]} cy={j[1]} r={Math.max(1.2, 10 * k)} style="stroke" strokeWidth={0.4} color="#5a5e68" />
     </Group>
@@ -236,12 +236,12 @@ function KeyboardIcon({ S, kind }: { S: number; kind: 'rhodes' | 'wurli' }) {
   const yKeys = y0 + depth - keyD;
   const caseCols = rh ? TOLEX : (['#8e4636', '#5e2a20', '#2e130e'] as const);
   const lid = rh ? rr(x0 + 6, y0, W - 12, depth - keyD - 14, 10) : wurliLidTop(x0, y0, W, depth - keyD - 8);
-  const keys = make();
+  const keys = Skia.PathBuilder.Make();
   for (let i = 1; i < whites; i++) {
     keys.moveTo(x0 + cheek + i * kw, yKeys);
     keys.lineTo(x0 + cheek + i * kw, yKeys + keyD + front * 0.45);
   }
-  const blacks = make();
+  const blacks = Skia.PathBuilder.Make();
   for (let i = 0; i < whites - 1; i++) {
     // A black key follows the white keys C, D, F, G and A (C = 0 … B = 6); the
     // tine piano's lowest key is a C (0: the lesson's 61-key model), the reed piano's an A (5).
@@ -279,8 +279,8 @@ function KeyboardIcon({ S, kind }: { S: number; kind: 'rhodes' | 'wurli' }) {
       <Path path={rr(x0 + cheek, yKeys, kbW, keyD + front * 0.45, 2)}>
         <LinearGradient start={vec(0, yKeys)} end={vec(0, yKeys + keyD + front * 0.45)} colors={['#fbfbf8', '#e6e3dc', '#b9b6ad']} />
       </Path>
-      <Path path={keys} style="stroke" strokeWidth={0.28 / k} color="#7d796f" />
-      <Path path={blacks} color="#0d0d10" />
+      <Path path={keys.build()} style="stroke" strokeWidth={0.28 / k} color="#7d796f" />
+      <Path path={blacks.build()} color="#0d0d10" />
       <Path path={rr(x0 + cheek - 4, yKeys - 10, kbW + 8, 10, 2)} color={rh ? '#121316' : '#2a1410'} />
       <Path path={rr(x0, y0 + depth + front * 0.45, W, front * 0.55, 8)}>
         <LinearGradient start={vec(0, y0 + depth)} end={vec(0, y0 + depth + front)} colors={[...caseCols]} />
@@ -300,13 +300,13 @@ function KeyboardIcon({ S, kind }: { S: number; kind: 'rhodes' | 'wurli' }) {
 }
 /** The reed piano's moulded lid from above: a shallow dome, rounded at the ends. */
 function wurliLidTop(x0: number, y0: number, W: number, d: number): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   p.moveTo(x0 + 30, y0 + d);
   p.cubicTo(x0 + 4, y0 + d, x0 + 4, y0 + 18, x0 + 60, y0 + 8);
   p.cubicTo(x0 + W * 0.3, y0 - 2, x0 + W * 0.7, y0 - 2, x0 + W - 60, y0 + 8);
   p.cubicTo(x0 + W - 4, y0 + 18, x0 + W - 4, y0 + d, x0 + W - 30, y0 + d);
   p.close();
-  return p;
+  return p.build();
 }
 
 /* ── between the instrument and the amp ──────────────────────────────── */
@@ -341,12 +341,12 @@ function PedalsIcon({ S }: { S: number }) {
         const a = xs[i] + pw / 2;
         const b2 = xs[i + 1] - pw / 2;
         const y = 22;
-        const c = make();
+        const c = Skia.PathBuilder.Make();
         c.moveTo(a + 6, y);
         c.cubicTo(a + 14, y + 26, b2 - 14, y + 26, b2 - 6, y);
         return (
           <Group key={i}>
-            <Path path={c} style="stroke" strokeWidth={6} strokeCap="round" color="#121316" />
+            <Path path={c.build()} style="stroke" strokeWidth={6} strokeCap="round" color="#121316" />
             <Path path={rr(a, y - 8, 10, 16, 3)} color="#2a2c32" />
             <Path path={rr(b2 - 10, y - 8, 10, 16, 3)} color="#2a2c32" />
           </Group>
@@ -393,7 +393,7 @@ function VolumeIcon({ S }: { S: number }) {
   const hw = 0.5 / k;
   // The treadle at mid travel: heel hinge at the left, the toe raised.
   const treadle = poly([[-128, -46], [132, -86], [136, -74], [-124, -36]]);
-  const tread = make();
+  const tread = Skia.PathBuilder.Make();
   for (let i = 0; i < 9; i++) {
     const t = 0.1 + i * 0.1;
     const x = -128 + 260 * t;
@@ -422,7 +422,7 @@ function VolumeIcon({ S }: { S: number }) {
         <LinearGradient start={vec(0, -86)} end={vec(0, -36)} colors={['#3d4048', '#1d1e22', '#0f1012']} />
       </Path>
       <Path path={treadle} style="stroke" strokeWidth={hw} color="#7d828c" />
-      <Path path={tread} style="stroke" strokeWidth={Math.max(3, 0.3 / k)} color="#4b4e57" />
+      <Path path={tread.build()} style="stroke" strokeWidth={Math.max(3, 0.3 / k)} color="#4b4e57" />
     </Group>
   );
 }
@@ -556,7 +556,7 @@ function ComboIcon({ S }: { S: number }) {
   const gy = y0 + panel + 10;
   const gw = W - 44;
   const gh = H - panel - 32;
-  const weave = make();
+  const weave = Skia.PathBuilder.Make();
   for (let x = gx - gh; x < gx + gw; x += 9) {
     weave.moveTo(x, gy + gh);
     weave.lineTo(x + gh, gy);
@@ -600,7 +600,7 @@ function ComboIcon({ S }: { S: number }) {
         <LinearGradient start={vec(gx, gy)} end={vec(gx + gw, gy + gh)} colors={['#4a4b50', '#2e2f33', '#1c1d20']} />
       </Path>
       <Group clip={rr(gx, gy, gw, gh, 6)}>
-        <Path path={weave} style="stroke" strokeWidth={Math.max(1.2, 0.22 / k)} color="#6a6c72" opacity={0.45} />
+        <Path path={weave.build()} style="stroke" strokeWidth={Math.max(1.2, 0.22 / k)} color="#6a6c72" opacity={0.45} />
         <Circle cx={spk.x} cy={spk.y} r={152} color="#000" opacity={0.3} />
         <Circle cx={spk.x} cy={spk.y} r={50} color="#000" opacity={0.18} />
       </Group>
@@ -625,14 +625,14 @@ function HeadIcon({ S }: { S: number }) {
   const E: P2[] = [[x0 + W, y0], [x0 + W + dx, y0 + dy], [x0 + W + dx, y0 - H + dy], [x0 + W, y0 - H]];
   const hw = 0.5 / k;
   const on = (u: number, t: number): P2 => [x0 + W * u + dx * t, y0 - H + dy * t];
-  const vents = make();
+  const vents = Skia.PathBuilder.Make();
   for (let i = 0; i < 9; i++) {
     const [ax, ay] = on(0.2 + i * 0.035, 0.3);
     const [bx, by] = on(0.2 + i * 0.035, 0.75);
     vents.moveTo(ax, ay);
     vents.lineTo(bx, by);
   }
-  const strap = make();
+  const strap = Skia.PathBuilder.Make();
   const [h0x, h0y] = on(0.62, 0.5);
   const [h1x, h1y] = on(0.86, 0.5);
   strap.moveTo(h0x, h0y);
@@ -645,7 +645,7 @@ function HeadIcon({ S }: { S: number }) {
       <Path path={poly(T)}>
         <LinearGradient start={vec(x0, y0 - H + dy)} end={vec(x0 + W, y0 - H)} colors={['#4b4e57', '#2a2c32', '#16171b']} />
       </Path>
-      <Path path={vents} style="stroke" strokeWidth={Math.max(5, 0.4 / k)} strokeCap="round" color="#0b0b0d" />
+      <Path path={vents.build()} style="stroke" strokeWidth={Math.max(5, 0.4 / k)} strokeCap="round" color="#0b0b0d" />
       <Path path={poly(E)}>
         <LinearGradient start={vec(x0 + W, 0)} end={vec(x0 + W + dx, 0)} colors={['#2a2b30', '#16171a', '#0b0b0d']} />
       </Path>
@@ -654,8 +654,8 @@ function HeadIcon({ S }: { S: number }) {
         <Path key={i} path={poly(q)} style="stroke" strokeWidth={hw} color="#55585f" />
       ))}
       {/* The strap handle on its two brackets. */}
-      <Path path={strap} style="stroke" strokeWidth={9} strokeCap="round" color="#0b0b0d" />
-      <Path path={strap} style="stroke" strokeWidth={5} strokeCap="round" color="#2e3036" />
+      <Path path={strap.build()} style="stroke" strokeWidth={9} strokeCap="round" color="#0b0b0d" />
+      <Path path={strap.build()} style="stroke" strokeWidth={5} strokeCap="round" color="#2e3036" />
       {/* The brushed front panel: input jack, seven knobs with skirts, the power rocker and its lamp. */}
       <Path path={panel}>
         <LinearGradient start={vec(0, y0 - H + 7)} end={vec(0, y0 - 7)} colors={['#e6e9ee', '#b4b9c3', '#7d828c']} />
@@ -690,7 +690,7 @@ function GuitarHeadIcon({ S }: { S: number }) {
   const x0 = -W / 2;
   const y0 = -(H - 24) / 2;
   const grille = rr(x0 + 18, y0 + 16, W - 36, 96, 5);
-  const weave = make();
+  const weave = Skia.PathBuilder.Make();
   for (let x = x0 + 18 - 96; x < x0 + W - 18; x += 9) {
     weave.moveTo(x, y0 + 112);
     weave.lineTo(x + 96, y0 + 16);
@@ -711,7 +711,7 @@ function GuitarHeadIcon({ S }: { S: number }) {
         <LinearGradient start={vec(0, y0 + 16)} end={vec(0, y0 + 112)} colors={['#4a4b50', '#2e2f33', '#1c1d20']} />
       </Path>
       <Group clip={grille}>
-        <Path path={weave} style="stroke" strokeWidth={Math.max(1.2, 0.22 / k)} color="#6a6c72" opacity={0.45} />
+        <Path path={weave.build()} style="stroke" strokeWidth={Math.max(1.2, 0.22 / k)} color="#6a6c72" opacity={0.45} />
       </Group>
       <Path path={grille} style="stroke" strokeWidth={Math.max(4, 0.5 / k)} color="#c8ccd4" opacity={0.7} />
       {/* The control panel. */}
@@ -755,7 +755,7 @@ function Cab112Icon({ S }: { S: number }) {
   const gy = y0 + 24;
   const gw = W - 48;
   const gh = H - 48;
-  const weave = make();
+  const weave = Skia.PathBuilder.Make();
   for (let x = gx - gh; x < gx + gw; x += 9) {
     weave.moveTo(x, gy + gh);
     weave.lineTo(x + gh, gy);
@@ -773,7 +773,7 @@ function Cab112Icon({ S }: { S: number }) {
         <LinearGradient start={vec(gx, gy)} end={vec(gx + gw, gy + gh)} colors={['#4a4b50', '#2e2f33', '#1c1d20']} />
       </Path>
       <Group clip={rr(gx, gy, gw, gh, 6)}>
-        <Path path={weave} style="stroke" strokeWidth={Math.max(1.2, 0.22 / k)} color="#6a6c72" opacity={0.45} />
+        <Path path={weave.build()} style="stroke" strokeWidth={Math.max(1.2, 0.22 / k)} color="#6a6c72" opacity={0.45} />
         <Circle cx={0} cy={y0 + H / 2} r={154} color="#000" opacity={0.3} />
         <Circle cx={0} cy={y0 + H / 2} r={50} color="#000" opacity={0.18} />
       </Group>
@@ -795,7 +795,7 @@ function Speaker12Icon({ S }: { S: number }) {
   const rCone = 283 / 2;
   const rIn = rCone - 13;
   const hw = 0.5 / k;
-  const ribs = make();
+  const ribs = Skia.PathBuilder.Make();
   for (let r = 70; r < rIn - 6; r += 16) ribs.addCircle(0, 0, r);
   return (
     <Group transform={[{ scale: k }]}>
@@ -820,7 +820,7 @@ function Speaker12Icon({ S }: { S: number }) {
       <Circle cx={0} cy={0} r={rIn}>
         <RadialGradient c={vec(-36, -40)} r={rIn * 1.15} colors={['#4d433a', '#2e2721', '#171310']} />
       </Circle>
-      <Path path={ribs} style="stroke" strokeWidth={Math.max(1.2, 0.18 / k)} color="#000" opacity={0.35} />
+      <Path path={ribs.build()} style="stroke" strokeWidth={Math.max(1.2, 0.18 / k)} color="#000" opacity={0.35} />
       {/* The dust cap: a dome lit from the upper left. */}
       <Circle cx={0} cy={0} r={50}>
         <RadialGradient c={vec(-16, -18)} r={62} colors={['#7a6f64', '#3b342e', '#1d1916']} />
@@ -845,7 +845,7 @@ function BassCabIcon({ S }: { S: number }) {
   const x0 = -W / 2;
   const y0 = -H / 2;
   const r10 = 257 / 2; // 10 in frame
-  const mesh = make();
+  const mesh = Skia.PathBuilder.Make();
   for (let x = x0 + 30; x < x0 + W - 30; x += 14) for (let y = y0 + 30; y < y0 + H - 30; y += 14) mesh.addCircle(x + ((y / 14) % 2) * 7, y, 3.2);
   return (
     <Group transform={[{ scale: k }]}>
@@ -869,7 +869,7 @@ function BassCabIcon({ S }: { S: number }) {
       <Path path={poly([[-33, -183], [-10, -160], [10, -160], [33, -183]], false)} style="stroke" strokeWidth={4} color="#3a3d45" />
       <Path path={poly([[-33, -117], [-10, -140], [10, -140], [33, -117]], false)} style="stroke" strokeWidth={4} color="#3a3d45" />
       <Path path={rr(x0 + 24, y0 + 24, W - 48, H - 48, 4)} color="#2a2c32" opacity={0.35} />
-      <Path path={mesh} color="#0b0b0d" opacity={0.25} />
+      <Path path={mesh.build()} color="#0b0b0d" opacity={0.25} />
       <Path path={rr(x0 + 24, y0 + 24, W - 48, H - 48, 4)} style="stroke" strokeWidth={Math.max(8, 0.6 / k)} color="#4b4e57" />
       <Path path={rr(x0, y0, W, H, 10)} style="stroke" strokeWidth={hw} color="#5a5c64" />
       {/* Metal corners. */}
@@ -947,13 +947,13 @@ function WurliLidIcon({ S }: { S: number }) {
   const x0 = -W / 2;
   const y0 = -(top + H) / 2;
   const ys = y0 + top; // where the top meets the front slope
-  const lidTop = make();
+  const lidTop = Skia.PathBuilder.Make();
   lidTop.moveTo(x0 + 20, ys);
   lidTop.cubicTo(x0 - 4, ys, x0 + 6, y0 + 20, x0 + 70, y0 + 8);
   lidTop.cubicTo(x0 + W * 0.3, y0 - 2, x0 + W * 0.7, y0 - 2, x0 + W - 70, y0 + 8);
   lidTop.cubicTo(x0 + W - 6, y0 + 20, x0 + W + 4, ys, x0 + W - 20, ys);
   lidTop.close();
-  const slope = make();
+  const slope = Skia.PathBuilder.Make();
   slope.moveTo(x0 + 20, ys);
   slope.lineTo(x0 + W - 20, ys);
   slope.cubicTo(x0 + W + 2, ys + 10, x0 + W + 2, ys + H - 10, x0 + W - 12, ys + H);
@@ -963,14 +963,14 @@ function WurliLidIcon({ S }: { S: number }) {
   return (
     <Group transform={[{ scale: k }]}>
       <Shadow x={x0 + 10} y={ys + H - 14} w={W - 20} h={22} k={k} />
-      <Path path={lidTop}>
+      <Path path={lidTop.build()}>
         <LinearGradient start={vec(x0, y0)} end={vec(x0 + W, ys)} colors={['#c0684f', '#8e4636', '#5a281c']} />
       </Path>
-      <Path path={lidTop} style="stroke" strokeWidth={hw} color="#c27a62" opacity={0.7} />
-      <Path path={slope}>
+      <Path path={lidTop.build()} style="stroke" strokeWidth={hw} color="#c27a62" opacity={0.7} />
+      <Path path={slope.build()}>
         <LinearGradient start={vec(0, ys)} end={vec(0, ys + H)} colors={['#a85540', '#7a3a2a', '#3e1a12']} />
       </Path>
-      <Path path={slope} style="stroke" strokeWidth={hw} color={INK} />
+      <Path path={slope.build()} style="stroke" strokeWidth={hw} color={INK} />
       {[-1, 1].map((sd) => {
         const cx = sd * 300;
         const cy = ys + H * 0.52;
@@ -1004,14 +1004,14 @@ function MicIcon({ S }: { S: number }) {
   const hw = 0.5 / k;
   const xF = (0.5 * S) / k - total; // the grille's front face (the plug's boot ends at the box's right edge)
   const yA = 0; // the mic's axis, level with the cable to the desk
-  const body = make();
+  const body = Skia.PathBuilder.Make();
   body.moveTo(xF + 46, yA - 15.5);
   body.cubicTo(xF + 80, yA - 14.5, xF + 110, yA - 12.5, xF + 157, yA - 12.5);
   body.lineTo(xF + 157, yA + 12.5);
   body.cubicTo(xF + 110, yA + 12.5, xF + 80, yA + 14.5, xF + 46, yA + 15.5);
   body.close();
   const grille = rr(xF, yA - 16, 44, 32, 7);
-  const mesh = make();
+  const mesh = Skia.PathBuilder.Make();
   for (let x = xF + 5; x < xF + 42; x += 4.5) {
     mesh.moveTo(x, yA - 15);
     mesh.lineTo(x, yA + 15);
@@ -1021,7 +1021,7 @@ function MicIcon({ S }: { S: number }) {
     mesh.lineTo(xF + 42, y);
   }
   // The cable plug in the tail, its boot, the cable down and out to the desk (right edge).
-  const cable = make();
+  const cable = Skia.PathBuilder.Make();
   cable.moveTo(xF + 216, yA);
   cable.lineTo(S / 2 / k + 1, 0);
   // The clip around the body and the stand below it.
@@ -1038,17 +1038,17 @@ function MicIcon({ S }: { S: number }) {
       {/* The clip: a ring round the body with its swivel. */}
       <Path path={rr(cx - 16, yA - 17, 32, 34, 6)} color="#121316" />
       <Path path={rr(cx - 7, yA + 14, 14, 16, 3)} color="#1b1c20" />
-      <Path path={cable} style="stroke" strokeWidth={3 / k} color={CABLE} />
+      <Path path={cable.build()} style="stroke" strokeWidth={3 / k} color={CABLE} />
       {/* The XLR cable plug: a chrome barrel, then the rubber boot. */}
       <Path path={rr(xF + 150, yA - 9.5, 50, 19, 4)}>
         <LinearGradient start={vec(0, yA - 9.5)} end={vec(0, yA + 9.5)} colors={[...CHROME]} />
       </Path>
       <Path path={poly([[xF + 200, yA - 8], [xF + 222, yA - 4], [xF + 222, yA + 4], [xF + 200, yA + 8]])} color="#121316" />
       {/* The body (dark satin), the band, the grille. */}
-      <Path path={body}>
+      <Path path={body.build()}>
         <LinearGradient start={vec(0, yA - 15)} end={vec(0, yA + 15)} colors={['#5a5e68', '#22242a', '#0b0b0d']} />
       </Path>
-      <Path path={body} style="stroke" strokeWidth={hw} color={INK} />
+      <Path path={body.build()} style="stroke" strokeWidth={hw} color={INK} />
       <Path path={rr(xF + 41, yA - 16.5, 7, 33, 2)}>
         <LinearGradient start={vec(0, yA - 16.5)} end={vec(0, yA + 16.5)} colors={[...CHROME]} />
       </Path>
@@ -1056,7 +1056,7 @@ function MicIcon({ S }: { S: number }) {
         <LinearGradient start={vec(0, yA - 16)} end={vec(0, yA + 16)} colors={['#d0d4dc', '#8a909b', '#3a3d45']} />
       </Path>
       <Group clip={grille}>
-        <Path path={mesh} style="stroke" strokeWidth={Math.max(0.9, 0.16 / k)} color="#2a2c32" opacity={0.55} />
+        <Path path={mesh.build()} style="stroke" strokeWidth={Math.max(0.9, 0.16 / k)} color="#2a2c32" opacity={0.55} />
       </Group>
       <Path path={grille} style="stroke" strokeWidth={hw} color={INK} />
     </Group>

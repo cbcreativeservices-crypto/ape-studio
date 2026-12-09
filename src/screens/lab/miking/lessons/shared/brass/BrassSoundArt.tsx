@@ -105,7 +105,7 @@ export function AirColumn({ w, h, spec, reveal, shown, accessibilityLabel }: { w
   const p = useMemo(() => {
     const { x0, xF, xR, rAt } = g;
     // The tube's walls and the bell (one outline), and the air inside.
-    const wall = make();
+    const wall = Skia.PathBuilder.Make();
     const N = 80;
     const xs = Array.from({ length: N + 1 }, (_, i) => x0 + ((xR - x0) * i) / N);
     xs.forEach((x, i) => (i === 0 ? wall.moveTo(x, -rAt(x) - 16) : wall.lineTo(x, -rAt(x) - 16)));
@@ -114,23 +114,23 @@ export function AirColumn({ w, h, spec, reveal, shown, accessibilityLabel }: { w
     xs.forEach((x, i) => (i === 0 ? wall.moveTo(x, rAt(x) + 16) : wall.lineTo(x, rAt(x) + 16)));
     for (let i = N; i >= 0; i--) wall.lineTo(xs[i], rAt(xs[i]));
     wall.close();
-    const air = make();
+    const air = Skia.PathBuilder.Make();
     xs.forEach((x, i) => (i === 0 ? air.moveTo(x, -rAt(x)) : air.lineTo(x, -rAt(x))));
     for (let i = N; i >= 0; i--) air.lineTo(xs[i], rAt(xs[i]));
     air.close();
-    const rim = make();
+    const rim = Skia.PathBuilder.Make();
     rim.moveTo(xR, -rAt(xR) - 16);
     rim.lineTo(xR, rAt(xR) + 16);
     // The mouthpiece cup and the lips.
-    const cup = make();
+    const cup = Skia.PathBuilder.Make();
     cup.moveTo(x0 - 80, -72);
     cup.cubicTo(x0 - 20, -72, x0 + 8, -44, x0 + 24, -42);
     cup.lineTo(x0 + 24, 42);
     cup.cubicTo(x0 + 8, 44, x0 - 20, 72, x0 - 80, 72);
     cup.close();
-    const lipU = make();
+    const lipU = Skia.PathBuilder.Make();
     lipU.addRRect(Skia.RRectXY(Skia.XYWHRect(x0 - 140, -62, 70, 54), 26, 26));
-    const lipL = make();
+    const lipL = Skia.PathBuilder.Make();
     lipL.addRRect(Skia.RRectXY(Skia.XYWHRect(x0 - 140, 8, 70, 54), 26, 26));
     // ① the buzz: breath arrows and puffs into the cup.
     const buzzA = make();
@@ -139,7 +139,7 @@ export function AirColumn({ w, h, spec, reveal, shown, accessibilityLabel }: { w
       buzzA.addCircle(x0 + 50 + k * 44, 0, 13 - k * 3);
     }
     // ② a pressure pulse travelling down the tube.
-    const pulseP = make();
+    const pulseP = Skia.PathBuilder.Make();
     const px = (x0 + xF) * 0.5;
     pulseP.addRRect(Skia.RRectXY(Skia.XYWHRect(px - 45, -g.tube + 2, 90, 2 * g.tube - 4), 10, 10));
     const pulseA = make();
@@ -147,7 +147,7 @@ export function AirColumn({ w, h, spec, reveal, shown, accessibilityLabel }: { w
     // ③ the standing wave: the pressure swing along the tube (a simplified
     // closed–open pattern: largest at the lips, near nothing at the bell),
     // and the reflection arrow back from the bell.
-    const sw = make();
+    const sw = Skia.PathBuilder.Make();
     const L = xR - x0;
     const n = 4;
     const k = ((2 * n - 1) * Math.PI) / (2 * L);
@@ -166,17 +166,17 @@ export function AirColumn({ w, h, spec, reveal, shown, accessibilityLabel }: { w
     const back = make();
     arrow(back, xF + 20, g.tube + 60, xF - 240, g.tube + 60, 24);
     // ④ sound leaving the bell: wide arcs (the lows) and a forward beam (the highs).
-    const lows = make();
+    const lows = Skia.PathBuilder.Make();
     for (const r of [90, 170, 250]) {
       lows.addArc(Skia.XYWHRect(xR - r, -r, 2 * r, 2 * r), -100, 200);
     }
-    const beam = make();
+    const beam = Skia.PathBuilder.Make();
     beam.moveTo(xR + 16, -60);
     beam.lineTo(xR + 320, -100);
     beam.lineTo(xR + 320, 100);
     beam.lineTo(xR + 16, 60);
     beam.close();
-    return { wall, air, rim, cup, lipU, lipL, buzzA, pulseP, pulseA, sw, back, lows, beam };
+    return { wall: wall.build(), air: air.build(), rim: rim.build(), cup: cup.build(), lipU: lipU.build(), lipL: lipL.build(), buzzA, pulseP: pulseP.build(), pulseA, sw: sw.build(), back, lows: lows.build(), beam: beam.build() };
   }, [g]);
   const labels: StaticLabel[] = [
     { id: 'lips', text: 'LIPS', u: g.x0 - 105, v: -200, align: 'center', at: { u: g.x0 - 105, v: -62 } },
@@ -237,14 +237,14 @@ export function SlideEnvelope({ w, h, P, position, accessibilityLabel }: { w: nu
   const env = useMemo(() => {
     // The swept outer slide and crook, 1st → 7th, shaded; each crook place dashed.
     const crook0 = s.crook.x - s.s;
-    const band = make();
+    const band = Skia.PathBuilder.Make();
     band.addRRect(Skia.RRectXY(Skia.XYWHRect(s.outerFrom.x - s.s - 6, yU - 18, crook0 + SLIDE_POSITIONS[6] + r0 + 24 - (s.outerFrom.x - s.s - 6), yL - yU + 36), 30, 30));
-    const ghosts = make();
+    const ghosts = Skia.PathBuilder.Make();
     SLIDE_POSITIONS.forEach((t) => {
       const cx = crook0 + t;
       ghosts.addArc(Skia.XYWHRect(cx - r0, yU, 2 * r0, 2 * r0), -90, 180);
     });
-    return { band, ghosts, crook0 };
+    return { band: band.build(), ghosts: ghosts.build(), crook0 };
   }, [s, yU, yL, r0]);
   const labels: StaticLabel[] = SLIDE_POSITIONS.map((t, i) => ({ id: `p${i}`, text: `${i + 1}`, u: env.crook0 + t + r0 + 4, v: yL + 60, align: 'center' as const, tone: (i + 1 === position ? 'amber' : 'muted') as StaticLabel['tone'] }));
   labels.push({ id: 'env', text: 'THE SLIDE’S PATH · 1st TO 7th', short: 'SLIDE PATH', u: env.crook0 + SLIDE_POSITIONS[3], v: yU - 120, align: 'center', tone: 'muted', at: { u: env.crook0 + SLIDE_POSITIONS[3], v: yU - 18 } });
@@ -277,17 +277,17 @@ export function ValveTube({ w, h, P, semis, pressed, accessibilityLabel }: { w: 
   const bar = useMemo(() => {
     const x0 = -520;
     const L = 600;
-    const base = make();
+    const base = Skia.PathBuilder.Make();
     base.addRRect(Skia.RRectXY(Skia.XYWHRect(x0, 220, L, 26), 13, 13));
-    const add = make();
+    const add = Skia.PathBuilder.Make();
     if (added > 0) add.addRRect(Skia.RRectXY(Skia.XYWHRect(x0 + L, 220, Math.max(8, L * added), 26), 13, 13));
-    const glow = make();
+    const glow = Skia.PathBuilder.Make();
     // The valve slides each pressed valve brings in.
     const ids: string[] = pressed.map((k) => (k === 1 ? 'slide1' : k === 2 ? 'slide2' : 'slide3'));
     for (const t of P.tubes.filter((tt) => ids.includes(tt.id))) {
       t.pts.forEach((q, i) => (i === 0 ? glow.moveTo(q.x, q.y) : glow.lineTo(q.x, q.y)));
     }
-    return { base, add, glow, x0, L };
+    return { base: base.build(), add: add.build(), glow: glow.build(), x0, L };
   }, [P, added, pressed]);
   const labels: StaticLabel[] = [
     { id: 'open', text: 'THE TUBE, UNWOUND', short: 'TUBE', u: bar.x0 + bar.L / 2, v: 290, align: 'center', tone: 'muted' },
@@ -325,7 +325,7 @@ export function BellRadiation({ w, h, P, band, deg, accessibilityLabel }: { w: n
   const horn = useMemo(() => hornGroups(P, PROJ.top).sort((a, b) => a.depth - b.depth), [P]);
   const shapes = useMemo(() => {
     const path = (b: Band, scaleR: number) => {
-      const p = make();
+      const p = Skia.PathBuilder.Make();
       for (let i = 0; i <= 180; i++) {
         const a = (i / 180) * 2 * Math.PI;
         const r = lobe(b, (a * 180) / Math.PI, d) * scaleR;
@@ -335,22 +335,22 @@ export function BellRadiation({ w, h, P, band, deg, accessibilityLabel }: { w: n
         else p.lineTo(x, y);
       }
       p.close();
-      return p;
+      return p.build();
     };
     return { low: path('low', 520), mid: path('mid', 520), high: path('high', 520) };
   }, [d]);
   const a = (deg * Math.PI) / 180;
   const mic = { x: 600 * Math.cos(a), z: -600 * Math.sin(a) };
   const micP = useMemo(() => {
-    const p = make();
+    const p = Skia.PathBuilder.Make();
     p.moveTo(0, 0);
     p.lineTo(mic.x, mic.z);
-    return p;
+    return p.build();
   }, [mic.x, mic.z]);
   const micBody = useMemo(() => {
-    const p = make();
+    const p = Skia.PathBuilder.Make();
     p.addRRect(Skia.RRectXY(Skia.XYWHRect(-16, -16, 90, 32), 16, 16));
-    return p;
+    return p.build();
   }, []);
   const col = band === 'low' ? BLUE : band === 'mid' ? '#b9a6ff' : AMBER;
   const fill = band === 'low' ? 'rgba(111,168,255,0.22)' : band === 'mid' ? 'rgba(185,166,255,0.22)' : 'rgba(255,198,77,0.25)';
@@ -404,26 +404,26 @@ export function MuteView({ w, h, P, mute, accessibilityLabel }: { w: number; h: 
   // The bell alone, from the side, level (frame H drawn straight: the mute sits on its axis).
   const bell = useMemo(() => {
     const prof = bellProfile(spec, 40);
-    const p = make();
+    const p = Skia.PathBuilder.Make();
     prof.forEach(([x, r], i) => (i === 0 ? p.moveTo(x, -r) : p.lineTo(x, -r)));
     for (let i = prof.length - 1; i >= 0; i--) p.lineTo(prof[i][0], prof[i][1]);
     p.close();
-    const rim = make();
+    const rim = Skia.PathBuilder.Make();
     rim.moveTo(0, -R - 2);
     rim.lineTo(0, R + 2);
-    const throat = make();
+    const throat = Skia.PathBuilder.Make();
     // The inside of the flare seen through the cut half (the near wall removed).
     prof.forEach(([x, r], i) => (i === 0 ? throat.moveTo(x, -r + 3) : throat.lineTo(x, -r + 3)));
     for (let i = prof.length - 1; i >= 0; i--) throat.lineTo(prof[i][0], prof[i][1] - 3);
     throat.close();
-    return { p, rim, throat };
+    return { p: p.build(), rim: rim.build(), throat: throat.build() };
   }, [spec, R]);
   const m = useMemo(() => {
-    const body = make();
-    const extra = make();
-    const corks = make();
-    const hand = make();
-    const shine = make();
+    const body = Skia.PathBuilder.Make();
+    const extra = Skia.PathBuilder.Make();
+    const corks = Skia.PathBuilder.Make();
+    const hand = Skia.PathBuilder.Make();
+    const shine = Skia.PathBuilder.Make();
     const k = R / 61.5; // trumpet = 1
     if (mute === 'straight' || mute === 'cup') {
       // A truncated cone from deep in the bell out past the rim (drawing default).
@@ -472,7 +472,7 @@ export function MuteView({ w, h, P, mute, accessibilityLabel }: { w: number; h: 
       body.close();
       corks.addRect(Skia.XYWHRect(xa - 6, -ra, 12, 2 * ra));
       extra.addRect(Skia.XYWHRect(30 * k, -7 * k, 95 * k, 14 * k));
-      extra.addOval(Skia.XYWHRect(118 * k, -22 * k, 18 * k, 44 * k));
+      extra.addOval(Skia.XYWHRect(118 * k, -22 * k, 18 * k, 44 * k), false, 1);
     } else if (mute === 'plunger') {
       // A rubber cup held in front of the rim by the left hand (drawing default Ø 140 on a trumpet).
       const rc = 70 * k;
@@ -486,7 +486,7 @@ export function MuteView({ w, h, P, mute, accessibilityLabel }: { w: number; h: 
       hand.addRRect(Skia.RRectXY(Skia.XYWHRect(80 * k, -34 * k, 70 * k, 68 * k), 30 * k, 30 * k));
       hand.addRRect(Skia.RRectXY(Skia.XYWHRect(140 * k, -18 * k, 90 * k, 36 * k), 18 * k, 18 * k));
     }
-    return { body, extra, corks, hand, shine };
+    return { body: body.build(), extra: extra.build(), corks: corks.build(), hand: hand.build(), shine: shine.build() };
   }, [mute, spec, F, R]);
   const metal = mute === 'plunger' ? ['#a3362a', '#6e1f17', '#3a0d09'] : ['#f6f8fb', '#b8bec8', '#6b717c'];
   const labels: StaticLabel[] = [

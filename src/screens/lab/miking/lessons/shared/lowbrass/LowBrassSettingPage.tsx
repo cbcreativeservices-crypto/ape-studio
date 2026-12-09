@@ -63,17 +63,17 @@ export type LowBrassSettingConfig = LowBrassPlanLayout & {
 /* ── plan objects ── */
 function MusicStand() {
   const p = useMemo(() => {
-    const desk = make();
+    const desk = Skia.PathBuilder.Make();
     desk.addRRect(Skia.RRectXY(Skia.XYWHRect(-55, -240, 110, 480), 10, 10));
-    const lip = make();
+    const lip = Skia.PathBuilder.Make();
     lip.addRRect(Skia.RRectXY(Skia.XYWHRect(-62, -240, 20, 480), 6, 6));
-    const legs = make();
+    const legs = Skia.PathBuilder.Make();
     for (let k = 0; k < 3; k++) {
       const a = (k * 2 * Math.PI) / 3 + Math.PI / 6;
       legs.moveTo(0, 0);
       legs.lineTo(Math.cos(a) * 250, Math.sin(a) * 250);
     }
-    return { desk, lip, legs };
+    return { desk: desk.build(), lip: lip.build(), legs: legs.build() };
   }, []);
   return (
     <>
@@ -95,7 +95,7 @@ function GrandPiano() {
   const p = useMemo(() => {
     const L = 2100;
     const W = 1500;
-    const c = make();
+    const c = Skia.PathBuilder.Make();
     c.moveTo(0, -W / 2);
     c.lineTo(0, W / 2);
     c.lineTo(L * 0.42, W / 2);
@@ -103,19 +103,19 @@ function GrandPiano() {
     c.cubicTo(L * 0.98, -W * 0.12, L * 1.02, -W * 0.32, L * 0.96, -W * 0.44);
     c.cubicTo(L * 0.9, -W * 0.52, L * 0.5, -W / 2, 0, -W / 2);
     c.close();
-    const keys = make();
+    const keys = Skia.PathBuilder.Make();
     keys.addRect(Skia.XYWHRect(-150, -W / 2 + 20, 150, W - 40));
-    const blacks = make();
+    const blacks = Skia.PathBuilder.Make();
     for (let i = 0; i < 36; i++) blacks.addRect(Skia.XYWHRect(-150, -W / 2 + 40 + i * ((W - 80) / 36), 95, 18));
-    const plate = make();
-    plate.addOval(Skia.XYWHRect(L * 0.12, -W * 0.38, L * 0.55, W * 0.72));
+    const plate = Skia.PathBuilder.Make();
+    plate.addOval(Skia.XYWHRect(L * 0.12, -W * 0.38, L * 0.55, W * 0.72), false, 1);
     // The pianist's bench in front of the keys (≈ 760 × 360, padded top).
     const B = PIANO.bench;
-    const bench = make();
+    const bench = Skia.PathBuilder.Make();
     bench.addRRect(Skia.RRectXY(Skia.XYWHRect(B.x0, -B.z, B.x1 - B.x0, 2 * B.z), 30, 30));
-    const pad = make();
+    const pad = Skia.PathBuilder.Make();
     pad.addRRect(Skia.RRectXY(Skia.XYWHRect(B.x0 + 25, -B.z + 25, B.x1 - B.x0 - 50, 2 * B.z - 50), 22, 22));
-    return { c, keys, blacks, plate, bench, pad };
+    return { c: c.build(), keys: keys.build(), blacks: blacks.build(), plate: plate.build(), bench: bench.build(), pad: pad.build() };
   }, []);
   return (
     <>
@@ -138,21 +138,21 @@ function GrandPiano() {
 /** A main stereo pair on a tall stand, from above. */
 function MainPair() {
   const p = useMemo(() => {
-    const legs = make();
+    const legs = Skia.PathBuilder.Make();
     for (let k = 0; k < 3; k++) {
       const a = (k * 2 * Math.PI) / 3 + Math.PI / 6;
       legs.moveTo(0, 0);
       legs.lineTo(Math.cos(a) * 280, Math.sin(a) * 280);
     }
-    const bar = make();
+    const bar = Skia.PathBuilder.Make();
     bar.moveTo(0, -130);
     bar.lineTo(0, 130);
-    const mics = make();
+    const mics = Skia.PathBuilder.Make();
     for (const s of [-1, 1]) {
       mics.moveTo(-20, s * 110);
       mics.lineTo(-20 - 120 * Math.cos(45 * DEG), s * (110 + 120 * Math.sin(45 * DEG)));
     }
-    return { legs, bar, mics };
+    return { legs: legs.build(), bar: bar.build(), mics: mics.build() };
   }, []);
   return (
     <>
@@ -168,14 +168,14 @@ function MainPair() {
 /** A wall (or a stage shell) seen edge-on from above, hatched behind. */
 function Wall({ len }: { len: number }) {
   const p = useMemo(() => {
-    const face = make();
+    const face = Skia.PathBuilder.Make();
     face.addRect(Skia.XYWHRect(-60, -len / 2, 60, len));
-    const hatch = make();
+    const hatch = Skia.PathBuilder.Make();
     for (let z = -len / 2; z < len / 2; z += 110) {
       hatch.moveTo(-60, z);
       hatch.lineTo(-200, z + 120);
     }
-    return { face, hatch };
+    return { face: face.build(), hatch: hatch.build() };
   }, [len]);
   return (
     <>
@@ -201,13 +201,13 @@ function WedgeTop({ at, faces }: { at: { x: number; z: number }; faces: { x: num
 
 /** Diagonal hatching across a box (mm). */
 function hatchFor(box: ViewBox): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   const span = box.u1 - box.u0 + (box.v1 - box.v0);
   for (let d = 0; d < span; d += 34) {
     p.moveTo(box.u0 + d, box.v0);
     p.lineTo(box.u0 + d - (box.v1 - box.v0), box.v1);
   }
-  return p;
+  return p.build();
 }
 
 /** The player's space in plan (lowBrassPlanModel spaceParts): the legs and
@@ -215,7 +215,7 @@ function hatchFor(box: ViewBox): SkPath {
 function playerSpace(spec: LowBrassPlanLayout['spec'], orient: Orient): SkPath {
   const s = brassScene(spec, orient);
   const cap = (a: { x: number; z: number }, b: { x: number; z: number }, r: number) => {
-    const q = make();
+    const q = Skia.PathBuilder.Make();
     const dx = b.x - a.x;
     const dz = b.z - a.z;
     const L = Math.hypot(dx, dz) || 1;
@@ -227,13 +227,13 @@ function playerSpace(spec: LowBrassPlanLayout['spec'], orient: Orient): SkPath {
     q.lineTo(a.x - nx * r, a.z - nz * r);
     q.arcToOval(Skia.XYWHRect(a.x - r, a.z - r, 2 * r, 2 * r), (Math.atan2(-nz, -nx) * 180) / Math.PI, -180, false);
     q.close();
-    return q;
+    return q.build();
   };
   const parts = spaceParts(s).map((p) => {
     if (p.kind === 'cap') return cap(p.a, p.b, p.r);
-    const q = make();
+    const q = Skia.PathBuilder.Make();
     q.addRRect(Skia.RRectXY(Skia.XYWHRect(p.x0, p.z0, p.x1 - p.x0, p.z1 - p.z0), p.r, p.r));
-    return q;
+    return q.build();
   });
   let out: SkPath | null = null;
   for (const q of parts) out = out ? Skia.Path.MakeFromOp(out, q, PathOp.Union) ?? out : q;
@@ -250,14 +250,14 @@ export function LowBrassPlan({ w, h, cfg, orient, box, scene, wedges, items, hig
   const hatch = useMemo(() => hatchFor(box), [box]);
   const shown = lowBrassShown(cfg, scene);
   const floor = useMemo(() => {
-    const p = make();
+    const p = Skia.PathBuilder.Make();
     p.addRect(Skia.XYWHRect(box.u0, box.v0, box.u1 - box.u0, box.v1 - box.v0));
-    return p;
+    return p.build();
   }, [box]);
   const room = useMemo(() => {
-    const p = make();
+    const p = Skia.PathBuilder.Make();
     p.addRect(Skia.XYWHRect(box.u0 + 60, box.v0 + 60, box.u1 - box.u0 - 120, box.v1 - box.v0 - 120));
-    return p;
+    return p.build();
   }, [box]);
   // Collision pass 2026-10-15: every object's footprint (lowBrassPlanModel)
   // — the words keep clear of them, each name beside its own object (or in
@@ -301,9 +301,9 @@ export function LowBrassPlan({ w, h, cfg, orient, box, scene, wedges, items, hig
     const at = sel ? mid(sel) : wd ? { u: wd.x, v: wd.z } : null;
     const r = sel ? sel.r : 330;
     if (!at) return null;
-    const p = make();
+    const p = Skia.PathBuilder.Make();
     p.addCircle(at.u, at.v, r + 40);
-    return p;
+    return p.build();
   })();
   return (
     <View style={{ width: w, height: h }}>
@@ -318,7 +318,7 @@ export function LowBrassPlan({ w, h, cfg, orient, box, scene, wedges, items, hig
             </Path>
             {scene === 'studio' ? <Path path={room} style="stroke" strokeWidth={60} color="#3a332c" opacity={0.9} /> : null}
             {scene === 'stage' ? (
-              <Path path={(() => { const p = make(); p.moveTo(box.u1 - 220, box.v0); p.lineTo(box.u1 - 220, box.v1); return p; })()} style="stroke" strokeWidth={10} color="#ffc64d" opacity={0.35}>
+              <Path path={(() => { const p = Skia.PathBuilder.Make(); p.moveTo(box.u1 - 220, box.v0); p.lineTo(box.u1 - 220, box.v1); return p.build(); })()} style="stroke" strokeWidth={10} color="#ffc64d" opacity={0.35}>
                 <DashPathEffect intervals={[60, 40]} />
               </Path>
             ) : null}

@@ -28,9 +28,9 @@ const BUS_OUT_MARK = '#6fd3ff'; // the level after the output fader, on the bus 
 const RANGE = 40; // the meter shows the 40 dB below each stage's limit
 
 function rr(x: number, y: number, w: number, h: number, r: number): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   p.addRRect(Skia.RRectXY(Skia.XYWHRect(x, y, w, h), r, r));
-  return p;
+  return p.build();
 }
 
 /** A device icon for a stage, drawn in a box (x, y, w, h). */
@@ -48,10 +48,10 @@ function Device({ id, x, y, w, h, fader }: { id: StageId; x: number; y: number; 
         <Path path={rr(cx - s * 0.24, cy - s * 0.36, s * 0.48, s * 0.22, 2)} color="#4f7a5a" />
         <Path
           path={(() => {
-            const p = make();
+            const p = Skia.PathBuilder.Make();
             p.moveTo(cx + s * 0.22, cy - s * 0.5);
             p.lineTo(cx + s * 0.3, cy - s * 0.98);
-            return p;
+            return p.build();
           })()}
           style="stroke"
           strokeWidth={2}
@@ -76,10 +76,10 @@ function Device({ id, x, y, w, h, fader }: { id: StageId; x: number; y: number; 
           <Path
             key={s}
             path={(() => {
-              const p = make();
+              const p = Skia.PathBuilder.Make();
               p.moveTo(cx + s * bw * 0.4, cy - bh / 2);
               p.lineTo(cx + s * bw * 0.46, cy - bh / 2 - 12);
-              return p;
+              return p.build();
             })()}
             style="stroke"
             strokeWidth={2}
@@ -100,10 +100,10 @@ function Device({ id, x, y, w, h, fader }: { id: StageId; x: number; y: number; 
         </Circle>
         <Path
           path={(() => {
-            const p = make();
+            const p = Skia.PathBuilder.Make();
             p.moveTo(cx, cy);
             p.lineTo(cx + r * 0.6, cy - r * 0.6);
-            return p;
+            return p.build();
           })()}
           style="stroke"
           strokeWidth={2.4}
@@ -159,11 +159,11 @@ export function HeadroomDisplay({ w, h, s, ev, a11y }: { w: number; h: number; s
     return { q, y, t };
   });
   const cable = useMemo(() => {
-    const p = make();
+    const p = Skia.PathBuilder.Make();
     const cx = 10 + iconW / 2;
     p.moveTo(cx, top + rowH * 0.8);
     p.lineTo(cx, top + rowH * (n - 0.8));
-    return p;
+    return p.build();
   }, [iconW, rowH, n]);
   return (
     <View style={{ width: w, height: h }}>
@@ -181,12 +181,12 @@ export function HeadroomDisplay({ w, h, s, ev, a11y }: { w: number; h: number; s
               {q.clippedBefore ? (
                 <Path
                   path={(() => {
-                    const p = make();
+                    const p = Skia.PathBuilder.Make();
                     for (let x = mx; x < mx + mw; x += 8) {
                       p.moveTo(x, y + 6);
                       p.lineTo(x + 8, y - 6);
                     }
-                    return p;
+                    return p.build();
                   })()}
                   style="stroke"
                   strokeWidth={1.2}

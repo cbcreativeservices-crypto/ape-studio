@@ -237,35 +237,35 @@ function KitFront({ face }: { face: number }) {
   const kickY = -KIT_FLOOR_Y;
   const cym = (id: 'crash1' | 'crash2' | 'ride') => KIT_PLACED_CYMBALS[id];
   const stand = (u: number, top: number) => {
-    const p = make();
+    const p = Skia.PathBuilder.Make();
     p.moveTo(u, top);
     p.lineTo(u, -120);
     p.moveTo(u, -160);
     p.lineTo(u - 230, 0);
     p.moveTo(u, -160);
     p.lineTo(u + 230, 0);
-    return p;
+    return p.build();
   };
   const hh = KIT_PLACED_CYMBALS.hihat;
   const drumsBack = (['floor', 'snare'] as const).map((id) => KIT_DRUMS[id]);
   const toms = (['tom1', 'tom2'] as const).map((id) => KIT_DRUMS[id]);
-  const legs = make();
+  const legs = Skia.PathBuilder.Make();
   for (const id of ['crash1', 'crash2', 'ride'] as const) legs.addPath(stand(U(cym(id).c), Y(cym(id).c) + 10));
   legs.addPath(stand(U(hh.c), Y(hh.c) + 10));
   legs.addPath(stand(U(KIT_DRUMS.snare.c), Y(KIT_DRUMS.snare.c) + KIT_DRUMS.snare.spec.depth.mm));
-  const kick = make();
-  kick.addOval(Skia.XYWHRect(kickU - rx - 30, kickY - R - 30, 2 * (rx + 30), 2 * (R + 30)));
-  const head = make();
-  head.addOval(Skia.XYWHRect(kickU - rx, kickY - R, 2 * rx, 2 * R));
+  const kick = Skia.PathBuilder.Make();
+  kick.addOval(Skia.XYWHRect(kickU - rx - 30, kickY - R - 30, 2 * (rx + 30), 2 * (R + 30)), false, 1);
+  const head = Skia.PathBuilder.Make();
+  head.addOval(Skia.XYWHRect(kickU - rx, kickY - R, 2 * rx, 2 * R), false, 1);
   return (
     <Group>
-      <StrokePath path={legs} />
+      <StrokePath path={legs.build()} />
       {drumsBack.map((d) => (
         <Group key={d.spec.id} transform={[{ translateX: U(d.c) }, { translateY: Y(d.c) }]}>
           <DrumExterior spec={d.spec} />
         </Group>
       ))}
-      <KickFace hoop={kick} head={head} cx={kickU} cy={kickY} r={R} />
+      <KickFace hoop={kick.build()} head={head.build()} cx={kickU} cy={kickY} r={R} />
       {toms.map((d) => (
         <Group key={d.spec.id} transform={[{ translateX: U(d.c) }, { translateY: Y(d.c) }]}>
           <DrumExterior spec={d.spec} />

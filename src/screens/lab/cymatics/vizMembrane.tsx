@@ -358,9 +358,9 @@ export function MembraneView(p: MembraneViewProps) {
     sectionYSV.value = p.sectionY;
   }, [p.sectionY, sectionYSV]);
   const sectionPath = useDerivedValue(() => {
-    const path = Skia.Path.Make();
+    const path = Skia.PathBuilder.Make();
     const G = gridSV.value;
-    if (G.length !== N * N) return path;
+    if (G.length !== N * N) return path.build();
     const j = Math.max(0, Math.min(N - 1, Math.round(sectionYSV.value * (N - 1))));
     const t = clock.value;
     const z = Math.sin(t * 2 * Math.PI) * ampSV.value * (0.25 + 0.75 * strengthSV.value);
@@ -380,7 +380,7 @@ export function MembraneView(p: MembraneViewProps) {
         started = true;
       } else path.lineTo(x, y);
     }
-    return path;
+    return path.build();
   }, [ox, oy, D, N]);
 
   // ── LOUDSPEAKER cutaway ──────────────────────────────────────────────────

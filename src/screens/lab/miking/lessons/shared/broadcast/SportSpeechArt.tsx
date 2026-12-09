@@ -44,12 +44,12 @@ const make = () => Skia.Path.Make();
 const AMBER = '#ffc64d';
 
 function mouthPath(): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   p.moveTo(1.5, -2.5);
   p.cubicTo(-4, -4.5, -11, -3.5, -14, 0);
   p.cubicTo(-11, 3.5, -4, 4.5, 1.5, 2.5);
   p.close();
-  return p;
+  return p.build();
 }
 const MOUTH = mouthPath();
 
@@ -156,11 +156,11 @@ export function standingCovers(view: ViewId, t: Stander, u: number, v: number, t
 export function BoothWindow({ view, x, y0, y1, z0, z1, sillY, open = false }: { view: ViewId; x: number; y0: number; y1: number; z0: number; z1: number; sillY: number; open?: boolean }) {
   const p = useMemo(() => {
     const wall = make();
-    const hatchArea = make();
-    const glass = make();
-    const frame = make();
-    const sill = make();
-    const rail = make();
+    const hatchArea = Skia.PathBuilder.Make();
+    const glass = Skia.PathBuilder.Make();
+    const frame = Skia.PathBuilder.Make();
+    const sill = Skia.PathBuilder.Make();
+    const rail = Skia.PathBuilder.Make();
     const T = 120;
     if (view === 'side') {
       if (open) {
@@ -186,13 +186,13 @@ export function BoothWindow({ view, x, y0, y1, z0, z1, sillY, open = false }: { 
       }
       hatchArea.addPath(wall);
     }
-    const b = hatchArea.getBounds();
-    const hatch = make();
+    const b = hatchArea.computeBounds();
+    const hatch = Skia.PathBuilder.Make();
     for (let k = b.x - b.height; k < b.x + b.width; k += 40) {
       hatch.moveTo(k, b.y + b.height);
       hatch.lineTo(k + b.height, b.y);
     }
-    return { wall, hatchArea, hatch, glass, frame, sill, rail };
+    return { wall, hatchArea: hatchArea.build(), hatch: hatch.build(), glass: glass.build(), frame: frame.build(), sill: sill.build(), rail: rail.build() };
   }, [view, x, y0, y1, z0, z1, sillY, open]);
   return (
     <Group>
@@ -226,9 +226,9 @@ export function BoothWindow({ view, x, y0, y1, z0, z1, sillY, open = false }: { 
  *  touchline drawn white. In section: the field's surface. */
 export function PlayAreaHatch({ view, x, depth, z0, z1, floor }: { view: ViewId; x: number; depth: number; z0: number; z1: number; floor: number }) {
   const p = useMemo(() => {
-    const band = make();
-    const hatch = make();
-    const line = make();
+    const band = Skia.PathBuilder.Make();
+    const hatch = Skia.PathBuilder.Make();
+    const line = Skia.PathBuilder.Make();
     const x0 = Math.min(x, x + depth);
     const d = Math.abs(depth);
     if (view === 'top') {
@@ -244,7 +244,7 @@ export function PlayAreaHatch({ view, x, depth, z0, z1, floor }: { view: ViewId;
       line.moveTo(x, floor - 30);
       line.lineTo(x, floor);
     }
-    return { band, hatch, line };
+    return { band: band.build(), hatch: hatch.build(), line: line.build() };
   }, [view, x, depth, z0, z1, floor]);
   return (
     <Group>
@@ -262,8 +262,8 @@ export function PlayAreaHatch({ view, x, depth, z0, z1, floor }: { view: ViewId;
 /** A plain backdrop board on two feet behind a talker (no logos). */
 export function Backdrop({ view, x, z0, z1, h, floor }: { view: ViewId; x: number; z0: number; z1: number; h: number; floor: number }) {
   const p = useMemo(() => {
-    const board = make();
-    const feet = make();
+    const board = Skia.PathBuilder.Make();
+    const feet = Skia.PathBuilder.Make();
     if (view === 'side') {
       board.addRect(Skia.XYWHRect(x - 20, floor - h, 40, h - 40));
       feet.addRRect(Skia.RRectXY(Skia.XYWHRect(x - 220, floor - 40, 440, 40), 10, 10));
@@ -272,7 +272,7 @@ export function Backdrop({ view, x, z0, z1, h, floor }: { view: ViewId; x: numbe
       feet.addRRect(Skia.RRectXY(Skia.XYWHRect(x - 220, z0 + 60, 440, 60), 10, 10));
       feet.addRRect(Skia.RRectXY(Skia.XYWHRect(x - 220, z1 - 120, 440, 60), 10, 10));
     }
-    return { board, feet };
+    return { board: board.build(), feet: feet.build() };
   }, [view, x, z0, z1, h, floor]);
   const b = p.board.getBounds();
   return (
@@ -295,8 +295,8 @@ export function Backdrop({ view, x, z0, z1, h, floor }: { view: ViewId; x: numbe
  *  it is the background. */
 export function CrowdStand({ view, x0, dx, z0, z1, floor, rows = 4 }: { view: ViewId; x0: number; dx: number; z0: number; z1: number; floor: number; rows?: number }) {
   const p = useMemo(() => {
-    const steps = make();
-    const seats = make();
+    const steps = Skia.PathBuilder.Make();
+    const seats = Skia.PathBuilder.Make();
     const sgn = Math.sign(dx) || 1;
     const step = Math.abs(dx) / rows;
     for (let r = 0; r < rows; r++) {
@@ -316,7 +316,7 @@ export function CrowdStand({ view, x0, dx, z0, z1, floor, rows = 4 }: { view: Vi
         seats.addRRect(Skia.RRectXY(Skia.XYWHRect(sx, floor - rise - 120, step * 0.4, 60), 20, 20));
       }
     }
-    return { steps, seats };
+    return { steps: steps.build(), seats: seats.build() };
   }, [view, x0, dx, z0, z1, floor, rows]);
   const b = p.steps.getBounds();
   return (
@@ -353,7 +353,7 @@ export function BodyPack({ u, v, w = 70, h = 96 }: { u: number; v: number; w?: n
  *  pack, the antenna straight down from it. */
 export function BodyChain({ uv, chain, showPack = true }: { uv: (p: Vec3) => { u: number; v: number }; chain: { cable: Vec3[]; loop: Vec3; pack: Vec3; antenna: [Vec3, Vec3] }; showPack?: boolean }) {
   const p = useMemo(() => {
-    const c = make();
+    const c = Skia.PathBuilder.Make();
     const pts = chain.cable.map(uv);
     c.moveTo(pts[0].u, pts[0].v);
     for (let i = 1; i < pts.length; i++) {
@@ -362,14 +362,14 @@ export function BodyChain({ uv, chain, showPack = true }: { uv: (p: Vec3) => { u
       c.quadTo(a.u + (b.u - a.u) * 0.5 + 18, a.v + (b.v - a.v) * 0.5, b.u, b.v);
     }
     const lp = uv(chain.loop);
-    const loop = make();
+    const loop = Skia.PathBuilder.Make();
     loop.addCircle(lp.u, lp.v, 26);
     const a0 = uv(chain.antenna[0]);
     const a1 = uv(chain.antenna[1]);
-    const ant = make();
+    const ant = Skia.PathBuilder.Make();
     ant.moveTo(a0.u, a0.v);
     ant.lineTo(a1.u, a1.v);
-    return { c, loop, ant };
+    return { c: c.build(), loop: loop.build(), ant: ant.build() };
   }, [uv, chain]);
   const pk = uv(chain.pack);
   return (
@@ -387,7 +387,7 @@ export function BodyChain({ uv, chain, showPack = true }: { uv: (p: Vec3) => { u
 /* ── a keep-out region ── */
 
 function regionPath(shape: Shape3, uv: (p: Vec3) => { u: number; v: number }): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   if (shape.kind === 'capsule') {
     const a = uv(shape.a);
     const b = uv(shape.b);
@@ -411,7 +411,7 @@ function regionPath(shape: Shape3, uv: (p: Vec3) => { u: number; v: number }): S
     const v1 = Math.max(...corners.map((c) => c.v));
     p.addRRect(Skia.RRectXY(Skia.XYWHRect(u0, v0, u1 - u0, v1 - v0), 30, 30));
   }
-  return Skia.Path.MakeFromOp(p, make(), PathOp.Union) ?? p;
+  return Skia.Path.MakeFromOp(p.build(), make(), PathOp.Union) ?? p.build();
 }
 
 /** A hatched "never mount here" region, projected by `uv`. */
@@ -419,12 +419,12 @@ export function KeepOutRegion({ shape, uv }: { shape: Shape3; uv: (p: Vec3) => {
   const p = useMemo(() => {
     const region = regionPath(shape, uv);
     const b = region.getBounds();
-    const hatch = make();
+    const hatch = Skia.PathBuilder.Make();
     for (let k = b.x - b.height; k < b.x + b.width; k += 36) {
       hatch.moveTo(k, b.y + b.height);
       hatch.lineTo(k + b.height, b.y);
     }
-    return { region, hatch };
+    return { region, hatch: hatch.build() };
   }, [shape, uv]);
   return (
     <Group>
@@ -446,9 +446,9 @@ export function HeadsetOnHead({ view, ear }: { view: 'front' | 'side'; /** (figu
   const p = useMemo(() => {
     const EAR = ear ? { x: ear.side.x, y: view === 'front' ? ear.front.v : ear.side.y } : EAR0;
     const EAR_HALF = ear ? Math.abs(ear.front.u) : EAR_HALF0;
-    const band = make();
-    const cups = make();
-    const boom = make();
+    const band = Skia.PathBuilder.Make();
+    const cups = Skia.PathBuilder.Make();
+    const boom = Skia.PathBuilder.Make();
     if (view === 'front') {
       band.moveTo(-EAR_HALF - 6, EAR.y - 40);
       band.cubicTo(-EAR_HALF + 10, HEAD_C.y - HEAD_R - 40, EAR_HALF - 10, HEAD_C.y - HEAD_R - 40, EAR_HALF + 6, EAR.y - 40);
@@ -462,7 +462,7 @@ export function HeadsetOnHead({ view, ear }: { view: 'front' | 'side'; /** (figu
       boom.moveTo(EAR.x + 20, EAR.y + 30);
       boom.quadTo(EAR.x + 60, 40, VOICE_DIMS.headsetFwd.mm, 0);
     }
-    return { band, cups, boom };
+    return { band: band.build(), cups: cups.build(), boom: boom.build() };
   }, [view, ear]);
   const tip = view === 'front' ? { u: -VOICE_DIMS.headsetSide.mm, v: 0 } : { u: VOICE_DIMS.headsetFwd.mm, v: 0 };
   return (
@@ -489,14 +489,14 @@ export function HeldArmArt({ view, shoulder, p, aim, len, dim = 1 }: { view: Vie
   const e = heldElbowOf(shoulder, f, HELD_ARM.upper.mm, HELD_ARM.fore.mm);
   const uv = (q: Vec3) => ({ u: q.x, v: view === 'side' ? q.y : q.z });
   const path = useMemo(() => {
-    const q = make();
+    const q = Skia.PathBuilder.Make();
     const a = uv(shoulder);
     const b = uv(e);
     const c = uv(f);
     q.moveTo(a.u, a.v);
     q.lineTo(b.u, b.v);
     q.lineTo(c.u, c.v);
-    return q;
+    return q.build();
   }, [shoulder.x, shoulder.y, shoulder.z, e.x, e.y, e.z, f.x, f.y, f.z, view]); // eslint-disable-line react-hooks/exhaustive-deps
   const fc = uv(f);
   return (
@@ -549,17 +549,17 @@ export function PlaceRing({ u, v, r = 30 }: { u: number; v: number; r?: number }
  *  toward `b`, in the view's own units. */
 export function DirArrow({ a, b, color = '#8fbcff', w = 10 }: { a: { u: number; v: number }; b: { u: number; v: number }; color?: string; w?: number }) {
   const p = useMemo(() => {
-    const q = make();
+    const q = Skia.PathBuilder.Make();
     q.moveTo(a.u, a.v);
     q.lineTo(b.u, b.v);
     const ang = Math.atan2(b.v - a.v, b.u - a.u);
     const hl = w * 5;
-    const head = make();
+    const head = Skia.PathBuilder.Make();
     head.moveTo(b.u + Math.cos(ang) * hl * 0.4, b.v + Math.sin(ang) * hl * 0.4);
     head.lineTo(b.u + Math.cos(ang + 2.5) * hl, b.v + Math.sin(ang + 2.5) * hl);
     head.lineTo(b.u + Math.cos(ang - 2.5) * hl, b.v + Math.sin(ang - 2.5) * hl);
     head.close();
-    return { q, head };
+    return { q: q.build(), head: head.build() };
   }, [a.u, a.v, b.u, b.v, w]);
   return (
     <Group>

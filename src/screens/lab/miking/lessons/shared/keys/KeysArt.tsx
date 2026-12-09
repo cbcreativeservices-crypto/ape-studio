@@ -48,15 +48,15 @@ function rr(p: SkPath, u0: number, v0: number, u1: number, v1: number, r: number
 }
 const R = (q: Rect, r = 0) => rr(make(), q.u0, q.v0, q.u1, q.v1, r);
 function poly(pts: readonly (readonly [number, number])[], close = true): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   pts.forEach(([u, v], i) => (i === 0 ? p.moveTo(u, v) : p.lineTo(u, v)));
   if (close) p.close();
-  return p;
+  return p.build();
 }
 function ellipse(cu: number, cv: number, a: number, b: number): SkPath {
-  const p = make();
-  p.addOval(Skia.XYWHRect(cu - a, cv - b, 2 * a, 2 * b));
-  return p;
+  const p = Skia.PathBuilder.Make();
+  p.addOval(Skia.XYWHRect(cu - a, cv - b, 2 * a, 2 * b), false, 1);
+  return p.build();
 }
 
 /* ── palette (house tokens + material ramps) ── */
@@ -78,7 +78,7 @@ export const KEYS = {
 /* ── keys ── */
 function KeysTop({ k, hi }: { k: KeyRects; hi?: boolean }) {
   const whites = make();
-  const lines = make();
+  const lines = Skia.PathBuilder.Make();
   for (const w of k.whites) {
     rr(whites, w.u0 + 0.5, w.v0, w.u1 - 0.5, w.v1, 1.5);
     lines.moveTo(w.u0, w.v0);
@@ -97,7 +97,7 @@ function KeysTop({ k, hi }: { k: KeyRects; hi?: boolean }) {
       <Path path={whites}>
         <LinearGradient start={vec(0, Math.min(v0, v1))} end={vec(0, Math.max(v0, v1))} colors={[...KEYS.ivory]} />
       </Path>
-      <Path path={lines} style="stroke" strokeWidth={0.8} color="#7d796f" opacity={0.7} />
+      <Path path={lines.build()} style="stroke" strokeWidth={0.8} color="#7d796f" opacity={0.7} />
       <Path path={blacks} color="#000" opacity={0.45}>
         <BlurMask blur={2.5} style="normal" />
       </Path>
@@ -216,7 +216,7 @@ function KeysElevation({ k, face1 }: { k: KeyRects; face1: number }) {
   const RISE = 12;
   const tops = make();
   const faces = make();
-  const gaps = make();
+  const gaps = Skia.PathBuilder.Make();
   for (const w of k.whites) {
     rr(tops, w.u0 + 0.5, back, w.u1 - 0.5, front, 0.6);
     rr(faces, w.u0 + 0.7, front + 0.4, w.u1 - 0.7, face1, 1.8);
@@ -229,7 +229,7 @@ function KeysElevation({ k, face1 }: { k: KeyRects; face1: number }) {
   const bTop = make();
   const bFace = make();
   const bShadow = make();
-  const bLip = make();
+  const bLip = Skia.PathBuilder.Make();
   for (const b of k.blacks) {
     const bf = Math.max(b.v0, b.v1);
     rr(bTop, b.u0, back - RISE, b.u1, bf - RISE + 1, 1);
@@ -246,7 +246,7 @@ function KeysElevation({ k, face1 }: { k: KeyRects; face1: number }) {
       <Path path={faces}>
         <LinearGradient start={vec(0, front)} end={vec(0, face1)} colors={['#fbfaf6', '#e2dfd6', '#aaa69c']} />
       </Path>
-      <Path path={gaps} style="stroke" strokeWidth={1.1} color="#5e5a52" opacity={0.85} />
+      <Path path={gaps.build()} style="stroke" strokeWidth={1.1} color="#5e5a52" opacity={0.85} />
       <Line p1={vec(k.whites[0].u0, front + 0.3)} p2={vec(last.u1, front + 0.3)} color="#ffffff" strokeWidth={0.9} opacity={0.7} />
       <Path path={bShadow} color="#000" opacity={0.35}>
         <BlurMask blur={1.5} style="normal" />
@@ -257,7 +257,7 @@ function KeysElevation({ k, face1 }: { k: KeyRects; face1: number }) {
       <Path path={bFace}>
         <LinearGradient start={vec(0, back)} end={vec(0, front)} colors={['#4a4c54', '#25262b', '#0d0d10']} />
       </Path>
-      <Path path={bLip} style="stroke" strokeWidth={0.9} color="#8a8f9c" opacity={0.7} />
+      <Path path={bLip.build()} style="stroke" strokeWidth={0.9} color="#8a8f9c" opacity={0.7} />
     </Group>
   );
 }
@@ -469,7 +469,7 @@ function rhodesFrontPaths(): RhodesFrontPaths {
   const half = F.half;
   const seam = F.nameRail.v0;
   // the harp cover: rounded at its upper corners, a lit bevel along its front
-  const lid = make();
+  const lid = Skia.PathBuilder.Make();
   lid.moveTo(-half + 4, seam);
   lid.lineTo(-half + 4, F.top + 30);
   lid.quadTo(-half + 4, F.top, -half + 34, F.top);
@@ -478,22 +478,23 @@ function rhodesFrontPaths(): RhodesFrontPaths {
   lid.lineTo(half - 4, seam);
   lid.close();
   const bev = F.top + 30;
-  const lidBevel = make();
+  const lidBevel = Skia.PathBuilder.Make();
   lidBevel.moveTo(-half + 6, seam - 3);
   lidBevel.lineTo(-half + 6, bev);
   lidBevel.lineTo(half - 6, bev);
   lidBevel.lineTo(half - 6, seam - 3);
   lidBevel.close();
   const caseLow = rr(make(), -half, seam + 2, half, F.bottom, 10);
-  const cheekL = make();
-  cheekL.moveTo(-half, F.bottom - 10);
-  cheekL.lineTo(-half, seam + 2);
-  cheekL.lineTo(-half + F.cheek - 14, seam + 2);
-  cheekL.quadTo(-half + F.cheek, seam + 2, -half + F.cheek, seam + 16);
-  cheekL.lineTo(-half + F.cheek, F.slip.v0);
-  cheekL.lineTo(-half + F.cheek, F.bottom);
-  cheekL.lineTo(-half + 10, F.bottom);
-  cheekL.close();
+  const cheekLB = Skia.PathBuilder.Make();
+  cheekLB.moveTo(-half, F.bottom - 10);
+  cheekLB.lineTo(-half, seam + 2);
+  cheekLB.lineTo(-half + F.cheek - 14, seam + 2);
+  cheekLB.quadTo(-half + F.cheek, seam + 2, -half + F.cheek, seam + 16);
+  cheekLB.lineTo(-half + F.cheek, F.slip.v0);
+  cheekLB.lineTo(-half + F.cheek, F.bottom);
+  cheekLB.lineTo(-half + 10, F.bottom);
+  cheekLB.close();
+  const cheekL = cheekLB.build();
   const m = Skia.Matrix();
   m.scale(-1, 1);
   const cheekR = cheekL.copy();
@@ -503,7 +504,7 @@ function rhodesFrontPaths(): RhodesFrontPaths {
   const slip = R(F.slip, 2);
   const trim = rr(make(), F.slip.u0, F.slip.v0, F.slip.u1, F.slip.v0 + 5, 1);
   // chrome corner caps on the case's lower corners
-  const caps = make();
+  const caps = Skia.PathBuilder.Make();
   for (const sg of [-1, 1]) {
     const x = sg * half;
     caps.addPath(
@@ -518,7 +519,7 @@ function rhodesFrontPaths(): RhodesFrontPaths {
       ]),
     );
   }
-  rhFront = { lid, lidBevel, caseLow, cheekL, cheekR, rail, plate, slip, trim, caps };
+  rhFront = { lid: lid.build(), lidBevel: lidBevel.build(), caseLow, cheekL, cheekR, rail, plate, slip, trim, caps: caps.build() };
   return rhFront;
 }
 
@@ -634,7 +635,7 @@ export function RhodesTopArt({ hi }: { hi?: string | null }) {
   const cheeks = make();
   rr(cheeks, -half + 6, T.nameRail.v0, T.keysBox.u0 - 2, T.front - 6, 8);
   rr(cheeks, T.keysBox.u1 + 2, T.nameRail.v0, half - 6, T.front - 6, 8);
-  const corners = make();
+  const corners = Skia.PathBuilder.Make();
   for (const su of [-1, 1])
     for (const sv of [-1, 1]) {
       const cu = su * half;
@@ -700,7 +701,7 @@ export function RhodesTopArt({ hi }: { hi?: string | null }) {
       <Path path={rr(make(), T.keysBox.u0, T.front - 9, T.keysBox.u1, T.front - 4, 1)}>
         <LinearGradient start={vec(0, T.front - 9)} end={vec(0, T.front - 4)} colors={[...KEYS.chrome]} />
       </Path>
-      <Path path={corners}>
+      <Path path={corners.build()}>
         <LinearGradient start={vec(-half, T.back)} end={vec(half, T.front)} colors={[...KEYS.chrome]} />
       </Path>
       <Path path={body} style="stroke" strokeWidth={1.4} color="#08080a" opacity={0.8} />
@@ -753,7 +754,7 @@ function grilleSlots(g: { u: number; v: number; a: number; b: number }, n = 7, o
 }
 /** The lit lower lip of each louvre (light from above). */
 function grilleLips(g: { u: number; v: number; a: number; b: number }, n = 7, open = 0.55): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   for (let i = 0; i < n; i++) {
     const v = g.v - g.b + ((i + 0.5) * 2 * g.b) / n;
     const t = 1 - ((v - g.v) / g.b) ** 2;
@@ -763,7 +764,7 @@ function grilleLips(g: { u: number; v: number; a: number; b: number }, n = 7, op
     p.moveTo(g.u - h, y);
     p.lineTo(g.u + h, y);
   }
-  return p;
+  return p.build();
 }
 
 /*
@@ -785,7 +786,7 @@ export function WurliFrontArt({ hi, mount = 'lid' }: { hi?: string | null; mount
   const pedal = F.pedal;
   const top = F.face.v0;
   // the lid: its top seen foreshortened above the slope, the ends rounded down
-  const lid = make();
+  const lid = Skia.PathBuilder.Make();
   lid.moveTo(-half + 2, F.face.v1);
   lid.lineTo(-half + 2, top + 10);
   lid.cubicTo(-half + 2, top - 10, -half + 18, top - 16, -half + 44, top - 16);
@@ -793,14 +794,14 @@ export function WurliFrontArt({ hi, mount = 'lid' }: { hi?: string | null; mount
   lid.cubicTo(half - 18, top - 16, half - 2, top - 10, half - 2, top + 10);
   lid.lineTo(half - 2, F.face.v1);
   lid.close();
-  const lidTop = make();
+  const lidTop = Skia.PathBuilder.Make();
   lidTop.moveTo(-half + 8, top + 2);
   lidTop.cubicTo(-half + 10, top - 10, -half + 22, top - 14, -half + 44, top - 14);
   lidTop.lineTo(half - 44, top - 14);
   lidTop.cubicTo(half - 22, top - 14, half - 10, top - 10, half - 8, top + 2);
   lidTop.close();
   // the lower case under the keys, and the moulded end blocks beside the keys
-  const body = make();
+  const body = Skia.PathBuilder.Make();
   body.moveTo(-half, F.body.v0 - 4);
   body.lineTo(half, F.body.v0 - 4);
   body.lineTo(half, F.body.v1 - 16);
@@ -808,7 +809,7 @@ export function WurliFrontArt({ hi, mount = 'lid' }: { hi?: string | null; mount
   body.lineTo(-half + 16, F.body.v1);
   body.quadTo(-half, F.body.v1, -half, F.body.v1 - 16);
   body.close();
-  const ends = make();
+  const ends = Skia.PathBuilder.Make();
   for (const sg of [-1, 1]) {
     const o = sg * half;
     const i = sg * F.keyTops.u1;
@@ -841,8 +842,8 @@ export function WurliFrontArt({ hi, mount = 'lid' }: { hi?: string | null; mount
         );
       })}
       {/* the sustain pedal on its cable up to the case */}
-      <Path path={(() => { const p = make(); p.moveTo(pedal.u + 34, -pedal.h + 24); p.cubicTo(pedal.u + 160, -40, pedal.u + 200, F.body.v1 + 60, pedal.u + 210, F.body.v1 + 4); return p; })()} style="stroke" strokeWidth={6} strokeCap="round" color="#08080a" />
-      <Path path={(() => { const p = make(); p.moveTo(pedal.u + 34, -pedal.h + 24); p.cubicTo(pedal.u + 160, -40, pedal.u + 200, F.body.v1 + 60, pedal.u + 210, F.body.v1 + 4); return p; })()} style="stroke" strokeWidth={3.6} strokeCap="round" color="#2e3036" />
+      <Path path={(() => { const p = Skia.PathBuilder.Make(); p.moveTo(pedal.u + 34, -pedal.h + 24); p.cubicTo(pedal.u + 160, -40, pedal.u + 200, F.body.v1 + 60, pedal.u + 210, F.body.v1 + 4); return p.build(); })()} style="stroke" strokeWidth={6} strokeCap="round" color="#08080a" />
+      <Path path={(() => { const p = Skia.PathBuilder.Make(); p.moveTo(pedal.u + 34, -pedal.h + 24); p.cubicTo(pedal.u + 160, -40, pedal.u + 200, F.body.v1 + 60, pedal.u + 210, F.body.v1 + 4); return p.build(); })()} style="stroke" strokeWidth={3.6} strokeCap="round" color="#2e3036" />
       <Path path={rr(make(), pedal.u - pedal.w / 2, -12, pedal.u + pedal.w / 2, 0, 4)}>
         <LinearGradient start={vec(0, -12)} end={vec(0, 0)} colors={['#3a3b41', '#16171b', '#08080a']} />
       </Path>
@@ -854,16 +855,16 @@ export function WurliFrontArt({ hi, mount = 'lid' }: { hi?: string | null; mount
         <Line key={d} p1={vec(pedal.u + d, -pedal.h + 2)} p2={vec(pedal.u + d, -pedal.h + 8)} color="#3a3c44" strokeWidth={1.4} />
       ))}
       {/* the lower case */}
-      <Path path={body}>
+      <Path path={body.build()}>
         <LinearGradient start={vec(-half, F.body.v0)} end={vec(half * 0.5, F.body.v1)} colors={[...KEYS.plastic]} />
       </Path>
       <Line p1={vec(-half + 14, F.body.v1 - 3)} p2={vec(half - 14, F.body.v1 - 3)} color="#000" strokeWidth={3} opacity={0.35} />
-      <Path path={body} style="stroke" strokeWidth={1.4} color="#1a0a06" opacity={0.8} />
+      <Path path={body.build()} style="stroke" strokeWidth={1.4} color="#1a0a06" opacity={0.8} />
       {/* the lid: its top, then its front slope with the two grilles */}
-      <Path path={lid}>
+      <Path path={lid.build()}>
         <LinearGradient start={vec(-half, top)} end={vec(half * 0.4, F.face.v1)} colors={['#a85a46', '#6e3226', '#3a1810']} />
       </Path>
-      <Path path={lidTop}>
+      <Path path={lidTop.build()}>
         <LinearGradient start={vec(-half, top - 14)} end={vec(half * 0.5, top + 2)} colors={['#d08a70', '#a85a46', '#7a3828']} />
       </Path>
       <Line p1={vec(-half + 44, top - 12)} p2={vec(half - 44, top - 12)} color="#ffffff" strokeWidth={2} opacity={0.22} />
@@ -883,12 +884,12 @@ export function WurliFrontArt({ hi, mount = 'lid' }: { hi?: string | null; mount
           <Path path={ellipse(g.u, g.v, g.a, g.b)} style="stroke" strokeWidth={1.4} color="#1a0a06" opacity={0.85} />
         </Group>
       ))}
-      <Path path={lid} style="stroke" strokeWidth={1.4} color="#1a0a06" opacity={0.85} />
+      <Path path={lid.build()} style="stroke" strokeWidth={1.4} color="#1a0a06" opacity={0.85} />
       {/* the end blocks; the controls at the bass end */}
-      <Path path={ends}>
+      <Path path={ends.build()}>
         <LinearGradient start={vec(-half, F.keyTops.v0)} end={vec(-half + 40, F.body.v0)} colors={['#b8664e', '#7a3828', '#4a1e14']} />
       </Path>
-      <Path path={ends} style="stroke" strokeWidth={1.2} color="#1a0a06" opacity={0.8} />
+      <Path path={ends.build()} style="stroke" strokeWidth={1.2} color="#1a0a06" opacity={0.8} />
       <Knob u={-half + 22} v={F.keyTops.v0 - 6} r={10} />
       <Knob u={-half + 22} v={F.keyFace.v1 - 4} r={8} />
       {/* the keys, then the slip rail in front of them */}
@@ -950,10 +951,10 @@ function speakerInSection(at: (d: number, r: number) => [number, number], rCut: 
     const t = Math.max(0, Math.min(1, (r - coil) / (rSur - coil)));
     return dApex + (dEdge - dApex) * (t + 0.18 * t * (1 - t));
   };
-  const frame = make();
-  const cone = make();
-  const surround = make();
-  const dust = make();
+  const frame = Skia.PathBuilder.Make();
+  const cone = Skia.PathBuilder.Make();
+  const surround = Skia.PathBuilder.Make();
+  const dust = Skia.PathBuilder.Make();
   for (const sg of [-1, 1]) {
     // the frame's flange and its basket strut back to the magnet
     frame.addPath(poly([at(dF, sg * (rCut - 2)), at(dF, sg * rFrame), at(dF - 3, sg * rFrame), at(dF - 3, sg * (rCut - 2))]));
@@ -982,13 +983,13 @@ function speakerInSection(at: (d: number, r: number) => [number, number], rCut: 
     else dust.lineTo(u, v);
   }
   const magnet = poly([at(S.dMagnetFront + dOff, -S.rMagnet), at(S.dMagnetFront + dOff, S.rMagnet), at(S.dMagnetBack + dOff, S.rMagnet), at(S.dMagnetBack + dOff, -S.rMagnet)]);
-  return { frame, cone, surround, dust, magnet };
+  return { frame: frame.build(), cone: cone.build(), surround: surround.build(), dust: dust.build(), magnet };
 }
 
 /** A closed outline through `pts`, each corner listed in `round` rounded by
  *  its radius (a quadratic through the corner) — moulded plastic, not boxes. */
 function roundedChain(pts: readonly (readonly [number, number])[], round: Record<number, number>): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   const n = pts.length;
   for (let i = 0; i < n; i++) {
     const [x, y] = pts[i];
@@ -1009,7 +1010,7 @@ function roundedChain(pts: readonly (readonly [number, number])[], round: Record
     p.quadTo(x, y, b[0], b[1]);
   }
   p.close();
-  return p;
+  return p.build();
 }
 
 function buildWurli(view: ViewId, mount: WurliMount): Built {
@@ -1090,11 +1091,11 @@ function buildWurli(view: ViewId, mount: WurliMount): Built {
     rr(rails, -475, -780, -462, W.caseBottomY - 22, 2); // the action bracket at the back
     rr(rails, -462, -738, -446, -726, 2); // the hammer rail
     const reedBar = rr(make(), -478, -806, -418, -780, 3);
-    const reed = make();
+    const reed = Skia.PathBuilder.Make();
     reed.moveTo(-422, -793);
     reed.lineTo(-352, -793);
-    const solder = make();
-    solder.addOval(Skia.XYWHRect(-362, -799, 10, 6));
+    const solder = Skia.PathBuilder.Make();
+    solder.addOval(Skia.XYWHRect(-362, -799, 10, 6), false, 1);
     const comb = rr(make(), -360, -802, -336, -784, 2);
     const combMount = rr(make(), -366, -834, -330, -804, 3);
     // the hammer: flange on the back rail, shank forward and up, felt head under the reed
@@ -1119,7 +1120,7 @@ function buildWurli(view: ViewId, mount: WurliMount): Built {
     const legs = make();
     for (const x of W.legX) rr(legs, x - 13, W.caseBottomY, x + 13, -4, 6);
     const pedal = poly([[P.pedal.x0, -6], [P.pedal.x1, -6], [P.pedal.x1 - 10, -P.pedal.h], [P.pedal.x0 + 12, -P.pedal.h + 8]]);
-    const pedalCable = make();
+    const pedalCable = Skia.PathBuilder.Make();
     pedalCable.moveTo(P.pedal.x0 + 10, -20);
     pedalCable.cubicTo(60, -10, -20, -200, -60, W.caseBottomY + 10);
     // the speaker(s) cut through
@@ -1130,7 +1131,7 @@ function buildWurli(view: ViewId, mount: WurliMount): Built {
     };
     const sp = speakerInSection(at, OV.bCone, OV.bSur, OV.bDust, OV.bFrame, dOff);
     const bracket = mount === 'rail' ? poly([at(OVAL_SECTION.dFlange + dOff - 3, OV.bFrame - 6), at(OVAL_SECTION.dFlange + dOff - 3, OV.bFrame + 4), [-293, -846], [-293, -834]]) : null;
-    const slots = make();
+    const slots = Skia.PathBuilder.Make();
     for (let k = -3; k <= 3; k++) {
       const s0 = k * 13 - 4;
       const [u0, v0] = at(0.5, s0);
@@ -1144,7 +1145,7 @@ function buildWurli(view: ViewId, mount: WurliMount): Built {
     rr(bench, B.x0, WURLI_SEAT_Y, B.x1, WURLI_SEAT_Y + 30, 6);
     rr(bench, B.legs[0], WURLI_SEAT_Y + 30, B.legs[0] + 20, -4, 3);
     rr(bench, B.legs[1], WURLI_SEAT_Y + 30, B.legs[1] + 20, -4, 3);
-    out = { floor: rr(make(), -1500, 0, 900, 40, 0), shell, shellFill, interior, keys, keyTop, caseCut, action, legs, pedal, pedalCable, spk: [{ ...sp, bracket }], slots, bench, act: { board, parts, rails, reedBar, reed, solder, comb, combMount, shank, head: headF, ampRail, keyCap } };
+    out = { floor: rr(make(), -1500, 0, 900, 40, 0), shell, shellFill, interior, keys, keyTop, caseCut, action, legs, pedal, pedalCable: pedalCable.build(), spk: [{ ...sp, bracket }], slots: slots.build(), bench, act: { board, parts, rails, reedBar, reed: reed.build(), solder: solder.build(), comb, combMount, shank, head: headF, ampRail, keyCap } };
   } else {
     // TOP: cut at the speakers' height (y = C_BASS.y): the lid's front panel
     // and back, the ends; both speakers cut along their long axis; the keys
@@ -1159,7 +1160,7 @@ function buildWurli(view: ViewId, mount: WurliMount): Built {
     rr(shell, W.caseBackX, W.halfW - t, fx, W.halfW, 2);
     const interior = rr(make(), W.caseBackX + t, -W.halfW + t, fx - t, W.halfW - t, 4);
     const keys = rr(make(), W.faceFootX, -W.halfW + 40, W.keyFrontX, W.halfW - 40, 2);
-    const keyTop = make();
+    const keyTop = Skia.PathBuilder.Make();
     const n = 38;
     const kw = (2 * (W.halfW - 40)) / n;
     for (let i = 1; i < n; i++) {
@@ -1179,21 +1180,21 @@ function buildWurli(view: ViewId, mount: WurliMount): Built {
     // the pickup comb across their tips, the amplifier rail and its board
     const action = make();
     const pitch = (2 * (W.halfW - 40)) / 64;
-    const reedT = make();
-    const solderT = make();
+    const reedT = Skia.PathBuilder.Make();
+    const solderT = Skia.PathBuilder.Make();
     for (let i = 0; i < 64; i++) {
       const z = -W.halfW + 40 + (i + 0.5) * pitch;
       reedT.moveTo(-420, z);
       reedT.lineTo(-352, z);
-      solderT.addOval(Skia.XYWHRect(-361, z - 2.4, 9, 4.8));
+      solderT.addOval(Skia.XYWHRect(-361, z - 2.4, 9, 4.8), false, 1);
     }
     const actTop = {
       board: rr(make(), -318, -300, -310, 300, 1),
       parts: make(),
       rails: make(),
       reedBar: rr(make(), -478, -W.halfW + 34, -418, W.halfW - 34, 3),
-      reed: reedT,
-      solder: solderT,
+      reed: reedT.build(),
+      solder: solderT.build(),
       comb: rr(make(), -360, -W.halfW + 36, -336, W.halfW - 36, 2),
       combMount: make(),
       shank: make(),
@@ -1204,7 +1205,7 @@ function buildWurli(view: ViewId, mount: WurliMount): Built {
     const caseCut = rr(make(), W.caseBackX, -W.halfW - 2, W.slipX, W.halfW + 2, 12);
     const legs = make();
     const pedal = rr(make(), P.pedal.x0, P.pedal.z0, P.pedal.x1, P.pedal.z1, 10);
-    const pedalCable = make();
+    const pedalCable = Skia.PathBuilder.Make();
     pedalCable.moveTo(P.pedal.x0, (P.pedal.z0 + P.pedal.z1) / 2);
     pedalCable.cubicTo(80, 120, 40, 260, W.slipX, 300);
     const spk = [C_BASS, C_TREBLE].map((c) => {
@@ -1214,14 +1215,14 @@ function buildWurli(view: ViewId, mount: WurliMount): Built {
       };
       return { ...speakerInSection(at, OV.aCone, OV.aSur, OV.aDust, OV.aFrame, dOff), bracket: null };
     });
-    const slots = make();
+    const slots = Skia.PathBuilder.Make();
     for (const c of [C_BASS, C_TREBLE])
       for (let k = -5; k <= 5; k++) {
         slots.moveTo(fx + 1, c.z + k * 16 - 5);
         slots.lineTo(fx + 1, c.z + k * 16 + 5);
       }
     const bench = rr(make(), WURLI_BENCH.x0, -WURLI_BENCH.halfZ, WURLI_BENCH.x1, WURLI_BENCH.halfZ, 14);
-    out = { floor: make(), shell, shellFill, interior, keys, keyTop, caseCut, action, legs, pedal, pedalCable, spk, slots, bench, act: actTop };
+    out = { floor: make(), shell, shellFill, interior, keys, keyTop: keyTop.build(), caseCut, action, legs, pedal, pedalCable: pedalCable.build(), spk, slots: slots.build(), bench, act: actTop };
   }
   builtCache.set(key, out);
   return out;

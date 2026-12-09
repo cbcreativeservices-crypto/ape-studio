@@ -30,10 +30,10 @@ const make = (): SkPath => Skia.Path.Make();
 const DEG = Math.PI / 180;
 
 function polyPath(pts: readonly (readonly [number, number])[], close = true): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   pts.forEach(([a, b], i) => (i === 0 ? p.moveTo(a, b) : p.lineTo(a, b)));
   if (close) p.close();
-  return p;
+  return p.build();
 }
 function rectP(p: SkPath, x0: number, y0: number, x1: number, y1: number, r = 0): SkPath {
   const R = Skia.XYWHRect(Math.min(x0, x1), Math.min(y0, y1), Math.abs(x1 - x0), Math.abs(y1 - y0));
@@ -64,8 +64,9 @@ const RING = '#ff6b5e';
 function unionCircles(circles: readonly [number, number, number][]): SkPath {
   let acc: SkPath | null = null;
   for (const [x, y, r] of circles) {
-    const c = make();
-    c.addCircle(x, y, r);
+    const cB = Skia.PathBuilder.Make();
+    cB.addCircle(x, y, r);
+    const c = cB.build();
     acc = acc ? Skia.Path.MakeFromOp(acc, c, PathOp.Union) ?? acc : c;
   }
   return acc ?? make();
@@ -85,7 +86,7 @@ function canopyPath(cx: number, cz: number, R: number, seed: number): SkPath {
 /** Leaf clumps inside a canopy (lighter dabs, upper-left heavier). */
 function leafDabs(cx: number, cz: number, R: number, seed: number): SkPath {
   const rnd = seeded(seed * 7 + 3);
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   for (let k = 0; k < 22; k++) {
     const a = rnd() * Math.PI * 2;
     const d = Math.sqrt(rnd()) * R * 0.85;
@@ -93,7 +94,7 @@ function leafDabs(cx: number, cz: number, R: number, seed: number): SkPath {
     const z = cz + Math.sin(a) * d;
     p.addCircle(x, z, R * (0.07 + rnd() * 0.06));
   }
-  return p;
+  return p.build();
 }
 
 /** The crown's depth in elevation: a park or woodland broadleaf carries its
@@ -137,7 +138,7 @@ function treeElevation(cx: number, h: number, R: number, trunkR: number, seed: n
   // tops against the shadowed undersides above them).
   clumps.sort((p, q) => p[1] - q[1]);
   const crown = unionCircles(clumps);
-  const dabs = make();
+  const dabs = Skia.PathBuilder.Make();
   for (let k = 0; k < 34; k++) {
     const a = rnd() * Math.PI * 2;
     const d = Math.sqrt(rnd()) * 0.86;
@@ -145,13 +146,13 @@ function treeElevation(cx: number, h: number, R: number, trunkR: number, seed: n
     const y = cy + Math.sin(a) * ry * d;
     // Mostly on the lit (upper-left) side.
     if (x - cx + (y - cy) * (rx / ry) > R * 0.35 && rnd() < 0.7) continue;
-    dabs.addOval(Skia.XYWHRect(x - R * 0.05, y - R * 0.035, R * (0.07 + rnd() * 0.05), R * (0.05 + rnd() * 0.03)));
+    dabs.addOval(Skia.XYWHRect(x - R * 0.05, y - R * 0.035, R * (0.07 + rnd() * 0.05), R * (0.05 + rnd() * 0.03)), false, 1);
   }
   // The trunk: a slight lean, tapering, the root flare at the ground.
   const lean = (rnd() - 0.5) * trunkR * 1.2;
   const tTop = base + D * 0.12;
   const wTop = trunkR * 0.62;
-  const trunk = make();
+  const trunk = Skia.PathBuilder.Make();
   trunk.moveTo(cx - trunkR * 1.9, 0);
   trunk.cubicTo(cx - trunkR * 1.15, -trunkR * 0.25, cx - trunkR * 1.02, -trunkR * 1.1, cx - trunkR, -trunkR * 1.6);
   trunk.cubicTo(cx - trunkR * 0.92, tTop * 0.45, cx + lean - wTop * 1.1, tTop * 0.8, cx + lean - wTop, tTop);
@@ -160,7 +161,7 @@ function treeElevation(cx: number, h: number, R: number, trunkR: number, seed: n
   trunk.cubicTo(cx + trunkR * 1.02, -trunkR * 1.1, cx + trunkR * 1.15, -trunkR * 0.25, cx + trunkR * 1.9, 0);
   trunk.close();
   // Limbs forking from the trunk into the crown (seen where the clumps part).
-  const limbs = make();
+  const limbs = Skia.PathBuilder.Make();
   const fork = base + D * 0.04;
   const limbEnds: [number, number][] = [
     [cx - R * 0.55, cy - ry * 0.15],
@@ -176,7 +177,7 @@ function treeElevation(cx: number, h: number, R: number, trunkR: number, seed: n
     limbs.close();
   }
   // Bark: long, slightly wavy vertical fissures.
-  const bark = make();
+  const bark = Skia.PathBuilder.Make();
   for (let k = 0; k < 4; k++) {
     const o = (k / 3 - 0.5) * trunkR * 1.1;
     let y = -trunkR * 0.8 - rnd() * 200;
@@ -191,7 +192,7 @@ function treeElevation(cx: number, h: number, R: number, trunkR: number, seed: n
       }
     }
   }
-  return { crown, clumps, dabs, trunk, limbs, bark, top, base, cy, ry };
+  return { crown, clumps, dabs: dabs.build(), trunk: trunk.build(), limbs: limbs.build(), bark: bark.build(), top, base, cy, ry };
 }
 
 function Tree({ f, view, seed }: { f: Extract<SiteFeature, { kind: 'tree' }>; view: ViewId; seed: number }) {
@@ -243,7 +244,7 @@ function Stream({ f, view }: { f: Extract<SiteFeature, { kind: 'stream' }>; view
   const g = useMemo(() => {
     const body = polyPath(bandPolygon(f.pts, f.width / 2));
     const bank = polyPath(bandPolygon(f.pts, f.width / 2 + 260));
-    const ripples = make();
+    const ripples = Skia.PathBuilder.Make();
     const rnd = seeded(19);
     for (let i = 1; i < f.pts.length; i++) {
       const [ax, az] = f.pts[i - 1];
@@ -255,30 +256,30 @@ function Stream({ f, view }: { f: Extract<SiteFeature, { kind: 'stream' }>; view
         ripples.quadTo(x, z + 120, x + 260, z - 300);
       }
     }
-    const stones = make();
+    const stones = Skia.PathBuilder.Make();
     for (let k = 0; k < 9; k++) {
       const i = 1 + Math.floor(rnd() * (f.pts.length - 1));
       const [ax, az] = f.pts[i - 1];
       const [bx, bz] = f.pts[i];
       const t = rnd();
       const side = rnd() < 0.5 ? -1 : 1;
-      stones.addOval(Skia.XYWHRect(ax + (bx - ax) * t + side * f.width * 0.42 - 160, az + (bz - az) * t - 110, 320 + rnd() * 200, 220));
+      stones.addOval(Skia.XYWHRect(ax + (bx - ax) * t + side * f.width * 0.42 - 160, az + (bz - az) * t - 110, 320 + rnd() * 200, 220), false, 1);
     }
-    return { body, bank, ripples, stones };
+    return { body, bank, ripples: ripples.build(), stones: stones.build() };
   }, [f]);
   if (view === 'side') {
     // In elevation: the water's surface in its channel, a little below the ground.
     const xs = f.pts.map((p) => p[0]);
     const x0 = Math.min(...xs) - f.width / 2;
     const x1 = Math.max(...xs) + f.width / 2;
-    const ch = make();
+    const ch = Skia.PathBuilder.Make();
     ch.moveTo(x0 - 300, 0);
     ch.quadTo(x0, 450, (x0 + x1) / 2, 520);
     ch.quadTo(x1, 450, x1 + 300, 0);
     ch.close();
     return (
       <Group>
-        <Path path={ch} color={BANK} />
+        <Path path={ch.build()} color={BANK} />
         <Path path={rectP(make(), x0 + 100, 260, x1 - 100, 420)}>
           <LinearGradient start={vec(0, 260)} end={vec(0, 420)} colors={[WATER[0], WATER[2]]} />
         </Path>
@@ -323,15 +324,15 @@ function PathSection({ f }: { f: Extract<SiteFeature, { kind: 'path' }> }) {
       rectP(edges, x0, 0, x0 + 60, 250, 6);
       rectP(edges, x1 - 60, 0, x1, 250, 6);
     }
-    const stones = make();
+    const stones = Skia.PathBuilder.Make();
     const rnd = seeded(77);
     const y0 = paved ? 95 : 15;
     const y1 = paved ? 220 : 90;
     for (let x = x0 + 70; x < x1 - 70; x += 46) {
       const r = 10 + rnd() * 12;
-      stones.addOval(Skia.XYWHRect(x + rnd() * 20, y0 + rnd() * (y1 - y0 - r * 2), r * 2, r * 1.4));
+      stones.addOval(Skia.XYWHRect(x + rnd() * 20, y0 + rnd() * (y1 - y0 - r * 2), r * 2, r * 1.4), false, 1);
     }
-    return { surf, baseP, edges, stones, paved };
+    return { surf, baseP, edges, stones: stones.build(), paved };
   }, [f.surface, x0, x1]);
   return (
     <Group>
@@ -350,7 +351,7 @@ function PathSection({ f }: { f: Extract<SiteFeature, { kind: 'path' }> }) {
 function PathBand({ f, view }: { f: Extract<SiteFeature, { kind: 'path' }>; view: ViewId }) {
   const g = useMemo(() => {
     const band = polyPath(bandPolygon(f.pts, f.width / 2));
-    const tex = make();
+    const tex = Skia.PathBuilder.Make();
     const rnd = seeded(31);
     if (f.surface === 'gravel') {
       for (let i = 1; i < f.pts.length; i++) {
@@ -381,7 +382,7 @@ function PathBand({ f, view }: { f: Extract<SiteFeature, { kind: 'path' }>; view
         }
       }
     }
-    return { band, tex };
+    return { band, tex: tex.build() };
   }, [f]);
   if (view === 'side') return <PathSection f={f} />;
   const c = f.surface === 'gravel' ? GRAVEL : PAVED;
@@ -409,17 +410,17 @@ function Road({ f, view, z0, z1 }: { f: Extract<SiteFeature, { kind: 'road' }>; 
     );
   }
   const w = (f.x1 - f.x0) / f.lanes.length;
-  const lines = make();
+  const lines = Skia.PathBuilder.Make();
   for (let i = 1; i < f.lanes.length; i++) {
     lines.moveTo(f.x0 + i * w, z0);
     lines.lineTo(f.x0 + i * w, z1);
   }
-  const edges = make();
+  const edges = Skia.PathBuilder.Make();
   edges.moveTo(f.x0 + 200, z0);
   edges.lineTo(f.x0 + 200, z1);
   edges.moveTo(f.x1 - 200, z0);
   edges.lineTo(f.x1 - 200, z1);
-  const arrows = make();
+  const arrows = Skia.PathBuilder.Make();
   f.lanes.forEach((dir, i) => {
     const cx = f.x0 + (i + 0.5) * w;
     for (let z = z0 + 4000; z < z1 - 2000; z += 9000) {
@@ -438,18 +439,18 @@ function Road({ f, view, z0, z1 }: { f: Extract<SiteFeature, { kind: 'road' }>; 
       </Path>
       <Path path={rectP(make(), f.x0 - 160, z0, f.x0, z1)} color="#77787d" />
       <Path path={rectP(make(), f.x1, z0, f.x1 + 160, z1)} color="#77787d" />
-      <Path path={edges} style="stroke" strokeWidth={110} color={LANE_WHITE} opacity={0.75} />
-      <Path path={lines} style="stroke" strokeWidth={120} color={f.lanes.length > 1 && f.lanes[0] !== f.lanes[1] ? LANE_YELLOW : LANE_WHITE} opacity={0.85}>
+      <Path path={edges.build()} style="stroke" strokeWidth={110} color={LANE_WHITE} opacity={0.75} />
+      <Path path={lines.build()} style="stroke" strokeWidth={120} color={f.lanes.length > 1 && f.lanes[0] !== f.lanes[1] ? LANE_YELLOW : LANE_WHITE} opacity={0.85}>
         <DashPathEffect intervals={[3000, 2000]} />
       </Path>
-      <Path path={arrows} style="stroke" strokeWidth={150} strokeCap="round" strokeJoin="round" color={LANE_WHITE} opacity={0.55} />
+      <Path path={arrows.build()} style="stroke" strokeWidth={150} strokeCap="round" strokeJoin="round" color={LANE_WHITE} opacity={0.55} />
     </Group>
   );
 }
 
 function Sidewalk({ f, view, z0, z1 }: { f: Extract<SiteFeature, { kind: 'sidewalk' }>; view: ViewId; z0: number; z1: number }) {
   if (view === 'side') return <Path path={rectP(make(), f.x0, -150, f.x1, 60)} color="#6a6964" />;
-  const joints = make();
+  const joints = Skia.PathBuilder.Make();
   for (let z = z0; z < z1; z += 1500) {
     joints.moveTo(f.x0, z);
     joints.lineTo(f.x1, z);
@@ -461,7 +462,7 @@ function Sidewalk({ f, view, z0, z1 }: { f: Extract<SiteFeature, { kind: 'sidewa
       <Path path={rectP(make(), f.x0, z0, f.x1, z1)}>
         <LinearGradient start={vec(f.x0, z0)} end={vec(f.x1, z1)} colors={['#7a7973', '#65645f']} />
       </Path>
-      <Path path={joints} style="stroke" strokeWidth={35} color="#45443f" opacity={0.8} />
+      <Path path={joints.build()} style="stroke" strokeWidth={35} color="#45443f" opacity={0.8} />
     </Group>
   );
 }
@@ -524,14 +525,14 @@ function Cafe({ f, view }: { f: Extract<SiteFeature, { kind: 'cafe' }>; view: Vi
     <Group>
       <Path path={rectP(make(), f.x0, f.z0, f.x1, f.z1, 200)} color="#3c3a35" opacity={0.6} />
       {f.tables.map(([x, z], i) => {
-        const oct = make();
+        const oct = Skia.PathBuilder.Make();
         for (let k = 0; k < 8; k++) {
           const a = (k / 8) * Math.PI * 2 + Math.PI / 8;
           if (k === 0) oct.moveTo(x + Math.cos(a) * R, z + Math.sin(a) * R);
           else oct.lineTo(x + Math.cos(a) * R, z + Math.sin(a) * R);
         }
         oct.close();
-        const ribs = make();
+        const ribs = Skia.PathBuilder.Make();
         for (let k = 0; k < 8; k++) {
           const a = (k / 8) * Math.PI * 2 + Math.PI / 8;
           ribs.moveTo(x, z);
@@ -540,13 +541,13 @@ function Cafe({ f, view }: { f: Extract<SiteFeature, { kind: 'cafe' }>; view: Vi
         return (
           <Group key={i}>
             <Group transform={[{ translateX: 160 }, { translateY: 200 }]}>
-              <Path path={oct} color="#000000" opacity={0.3} />
+              <Path path={oct.build()} color="#000000" opacity={0.3} />
             </Group>
-            <Path path={oct}>
+            <Path path={oct.build()}>
               <RadialGradient c={vec(x - 350, z - 350)} r={R * 1.5} colors={i % 2 ? ['#e0e2e6', '#9da2aa'] : ['#d9564a', '#8f2d25']} />
             </Path>
-            <Path path={ribs} style="stroke" strokeWidth={30} color={INK} opacity={0.35} />
-            <Path path={oct} style="stroke" strokeWidth={35} color={INK} opacity={0.75} />
+            <Path path={ribs.build()} style="stroke" strokeWidth={30} color={INK} opacity={0.35} />
+            <Path path={oct.build()} style="stroke" strokeWidth={35} color={INK} opacity={0.75} />
           </Group>
         );
       })}
@@ -594,7 +595,7 @@ function Bench({ f, view }: { f: Extract<SiteFeature, { kind: 'bench' }>; view: 
     // a park bench of the usual class, seat 450 mm up and 450 deep, its back
     // raked to 820 mm, on a cast end frame (front leg, rear leg rising into
     // the back support, armrest); the slats cut across, facing +x.
-    const frame = make();
+    const frame = Skia.PathBuilder.Make();
     frame.addPath(polyPath([[x + 170, 0], [x + 215, 0], [x + 235, -450], [x + 195, -450]]));
     frame.addPath(polyPath([[x - 215, 0], [x - 170, 0], [x - 200, -450], [x - 270, -830], [x - 305, -825], [x - 245, -450]]));
     frame.addPath(polyPath([[x - 240, -430], [x + 240, -430], [x + 240, -395], [x - 235, -395]]));
@@ -609,8 +610,8 @@ function Bench({ f, view }: { f: Extract<SiteFeature, { kind: 'bench' }>; view: 
     }
     return (
       <Group>
-        <Path path={frame} color="#2b2d31" />
-        <Path path={frame} style="stroke" strokeWidth={10} color={INK} opacity={0.7} />
+        <Path path={frame.build()} color="#2b2d31" />
+        <Path path={frame.build()} style="stroke" strokeWidth={10} color={INK} opacity={0.7} />
         <Path path={slats}>
           <LinearGradient start={vec(x - 250, -850)} end={vec(x + 250, -400)} colors={['#a57b4e', '#6e4d2d']} />
         </Path>
@@ -636,7 +637,7 @@ function Cone({ c, view }: { c: XZ; view: ViewId }) {
     // A 700 mm traffic cone (art pass 2026-10-10): the square base 360 mm
     // across, the tapered body to a rounded tip, two reflective collars.
     const body = polyPath([[x - 140, -40], [x - 34, -680], [x - 20, -700], [x + 20, -700], [x + 34, -680], [x + 140, -40]]);
-    const collars = make();
+    const collars = Skia.PathBuilder.Make();
     collars.addPath(polyPath([[x - 110, -290], [x - 82, -460], [x + 82, -460], [x + 110, -290]]));
     collars.addPath(polyPath([[x - 66, -540], [x - 54, -610], [x + 54, -610], [x + 66, -540]]));
     return (
@@ -645,7 +646,7 @@ function Cone({ c, view }: { c: XZ; view: ViewId }) {
         <Path path={body}>
           <LinearGradient start={vec(x - 140, 0)} end={vec(x + 140, 0)} colors={['#ffb070', '#f07a2c', '#b8501a']} />
         </Path>
-        <Path path={collars}>
+        <Path path={collars.build()}>
           <LinearGradient start={vec(x - 110, 0)} end={vec(x + 110, 0)} colors={['#ffffff', '#e4e2dc', '#a9a7a2']} />
         </Path>
         <Path path={body} style="stroke" strokeWidth={8} color={INK} opacity={0.6} />
@@ -760,7 +761,7 @@ function Car({ c, heading, view, bus = false }: { c: XZ; heading: number; view: 
 function Bird({ c, h, heading, view, span = 1100, calling = false }: { c: XZ; h: number; heading: number; view: ViewId; span?: number; calling?: boolean }) {
   const s = span / 1000;
   const wing = useMemo(() => {
-    const p = make();
+    const p = Skia.PathBuilder.Make();
     // From above: body along +x (head forward), wings out to ±z.
     p.moveTo(420, 0);
     p.quadTo(300, -90, 120, -110);
@@ -774,10 +775,10 @@ function Bird({ c, h, heading, view, span = 1100, calling = false }: { c: XZ; h:
     p.quadTo(-80, 500, 120, 110);
     p.quadTo(300, 90, 420, 0);
     p.close();
-    return p;
+    return p.build();
   }, []);
   const perched = useMemo(() => {
-    const p = make();
+    const p = Skia.PathBuilder.Make();
     // From the side: a perched songbird facing −u (toward the listener at the left).
     p.moveTo(-430, -200);
     p.quadTo(-360, -330, -230, -300);
@@ -787,7 +788,7 @@ function Bird({ c, h, heading, view, span = 1100, calling = false }: { c: XZ; h:
     p.quadTo(40, 120, -160, 60);
     p.quadTo(-330, 0, -380, -120);
     p.close();
-    return p;
+    return p.build();
   }, []);
   const [x, z] = c;
   if (view === 'side') {
@@ -799,7 +800,7 @@ function Bird({ c, h, heading, view, span = 1100, calling = false }: { c: XZ; h:
         <Circle cx={-300} cy={-230} r={28} color="#0d0d0d" />
         <Path path={polyPath([[-430, -215], [-560, -195], [-430, -175]])} color="#e3b04a" />
         <Path path={perched} style="stroke" strokeWidth={22} color={INK} />
-        {calling ? <Path path={(() => { const p = make(); for (const r of [260, 420]) { p.addArc(Skia.XYWHRect(-560 - r, -230 - r, 2 * r, 2 * r), 150, 60); } return p; })()} style="stroke" strokeWidth={40} strokeCap="round" color="#ffc64d" opacity={0.9} /> : null}
+        {calling ? <Path path={(() => { const p = Skia.PathBuilder.Make(); for (const r of [260, 420]) { p.addArc(Skia.XYWHRect(-560 - r, -230 - r, 2 * r, 2 * r), 150, 60); } return p.build(); })()} style="stroke" strokeWidth={40} strokeCap="round" color="#ffc64d" opacity={0.9} /> : null}
       </Group>
     );
   }
@@ -843,45 +844,45 @@ function Flock({ f, view }: { f: Extract<SiteFeature, { kind: 'flock' }>; view: 
 function Bison({ f, view }: { f: Extract<SiteFeature, { kind: 'bison' }>; view: ViewId }) {
   const [x, z] = f.c;
   if (view === 'side') {
-    const body = make();
+    const body = Skia.PathBuilder.Make();
     body.moveTo(x - 1500, -900);
     body.quadTo(x - 1300, -1950, x - 200, -1900);
     body.quadTo(x + 700, -1700, x + 1300, -1100);
     body.lineTo(x + 1250, -500);
     body.lineTo(x - 1450, -500);
     body.close();
-    const head = make();
-    head.addOval(Skia.XYWHRect(x - 2050, -1500, 800, 750));
+    const head = Skia.PathBuilder.Make();
+    head.addOval(Skia.XYWHRect(x - 2050, -1500, 800, 750), false, 1);
     const legs = make();
     for (const lx of [x - 1100, x - 700, x + 600, x + 950]) rectP(legs, lx - 110, -560, lx + 110, 0, 40);
     return (
       <Group>
         <Path path={legs} color="#2a1d12" />
-        <Path path={body}>
+        <Path path={body.build()}>
           <LinearGradient start={vec(x - 1500, -1900)} end={vec(x + 1300, -500)} colors={['#7a5232', '#3d2716']} />
         </Path>
-        <Path path={head} color="#3a2414" />
-        <Path path={body} style="stroke" strokeWidth={40} color={INK} />
+        <Path path={head.build()} color="#3a2414" />
+        <Path path={body.build()} style="stroke" strokeWidth={40} color={INK} />
       </Group>
     );
   }
-  const body = make();
-  body.addOval(Skia.XYWHRect(-1500, -650, 3000, 1300));
-  const hump = make();
-  hump.addOval(Skia.XYWHRect(-900, -620, 1300, 1240));
-  const head = make();
-  head.addOval(Skia.XYWHRect(-2150, -380, 800, 760));
+  const body = Skia.PathBuilder.Make();
+  body.addOval(Skia.XYWHRect(-1500, -650, 3000, 1300), false, 1);
+  const hump = Skia.PathBuilder.Make();
+  hump.addOval(Skia.XYWHRect(-900, -620, 1300, 1240), false, 1);
+  const head = Skia.PathBuilder.Make();
+  head.addOval(Skia.XYWHRect(-2150, -380, 800, 760), false, 1);
   return (
     <Group transform={[{ translateX: x }, { translateY: z }, { rotate: (f.heading + 180) * DEG }]}>
       <Group transform={[{ translateX: 250 }, { translateY: 280 }]}>
-        <Path path={body} color="#000000" opacity={0.35} />
+        <Path path={body.build()} color="#000000" opacity={0.35} />
       </Group>
-      <Path path={body}>
+      <Path path={body.build()}>
         <RadialGradient c={vec(-500, -300)} r={1900} colors={['#8a6040', '#4a301c']} />
       </Path>
-      <Path path={hump} color="#3e2717" opacity={0.85} />
-      <Path path={head} color="#2f1d10" />
-      <Path path={body} style="stroke" strokeWidth={40} color={INK} />
+      <Path path={hump.build()} color="#3e2717" opacity={0.85} />
+      <Path path={head.build()} color="#2f1d10" />
+      <Path path={body.build()} style="stroke" strokeWidth={40} color={INK} />
     </Group>
   );
 }
@@ -953,7 +954,7 @@ function Person({ f, view, v2 = false, k = 0, far = 1, who }: { f: Extract<SiteF
 
 function Ground({ f, view, seed, gaps = [] }: { f: Extract<SiteFeature, { kind: 'ground' }>; view: ViewId; seed: number; gaps?: readonly (readonly [number, number])[] }) {
   const tex = useMemo(() => {
-    const p = make();
+    const p = Skia.PathBuilder.Make();
     const rnd = seeded(seed);
     const area = ((f.x1 - f.x0) * (f.z1 - f.z0)) / 1e6;
     if (f.ground === 'paving') {
@@ -965,24 +966,24 @@ function Ground({ f, view, seed, gaps = [] }: { f: Extract<SiteFeature, { kind: 
         p.moveTo(f.x0, z);
         p.lineTo(f.x1, z);
       }
-      return p;
+      return p.build();
     }
     const n = Math.min(900, Math.floor(area * (f.ground === 'forest' ? 0.9 : 1.2)));
     for (let k = 0; k < n; k++) {
       const x = f.x0 + rnd() * (f.x1 - f.x0);
       const z = f.z0 + rnd() * (f.z1 - f.z0);
-      if (f.ground === 'forest') p.addOval(Skia.XYWHRect(x, z, 180 + rnd() * 160, 90 + rnd() * 80));
+      if (f.ground === 'forest') p.addOval(Skia.XYWHRect(x, z, 180 + rnd() * 160, 90 + rnd() * 80), false, 1);
       else {
         p.moveTo(x, z);
         p.lineTo(x + 120 + rnd() * 120, z - 160 - rnd() * 120);
       }
     }
-    return p;
+    return p.build();
   }, [f, seed]);
   const c = GROUND[f.ground];
   if (view === 'side') {
     const soil = rectP(make(), f.x0, 0, f.x1, 1400);
-    const top = make();
+    const top = Skia.PathBuilder.Make();
     const rnd = seeded(seed + 5);
     if (f.ground === 'forest' || f.ground === 'meadow' || f.ground === 'lawn') {
       for (let x = f.x0; x < f.x1; x += 110) {
@@ -997,7 +998,7 @@ function Ground({ f, view, seed, gaps = [] }: { f: Extract<SiteFeature, { kind: 
         <Path path={soil}>
           <LinearGradient start={vec(0, 0)} end={vec(0, 1400)} colors={f.ground === 'paving' || f.ground === 'asphalt' ? ['#3c3b38', '#222220'] : ['#2f2a20', '#17150f']} />
         </Path>
-        <Path path={top} style="stroke" strokeWidth={26} strokeCap="round" color={c[0]} opacity={0.95} />
+        <Path path={top.build()} style="stroke" strokeWidth={26} strokeCap="round" color={c[0]} opacity={0.95} />
       </Group>
     );
   }

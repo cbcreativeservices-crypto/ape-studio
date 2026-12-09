@@ -1527,8 +1527,8 @@ export function AnalyticSpectrumView({
   const lvlDb = 20 * Math.log10(Math.max(1e-4, Math.min(1, level)));
 
   const { sticks, slope } = useMemo(() => {
-    const stickPath = Skia.Path.Make();
-    const slopePath = Skia.Path.Make();
+    const stickPath = Skia.PathBuilder.Make();
+    const slopePath = Skia.PathBuilder.Make();
     // Margins ride the text scale: the baseline sits above the 9 pt × ts axis
     // labels at every zoom (parity pass 2026-09-26).
     const yOf = (db: number) => {
@@ -1548,7 +1548,7 @@ export function AnalyticSpectrumView({
         if (i === 0) slopePath.moveTo(x, y);
         else slopePath.lineTo(x, y);
       }
-      return { sticks: stickPath, slope: slopePath };
+      return { sticks: stickPath.build(), slope: slopePath.build() };
     }
     let sum = 0;
     for (const v of amps) sum += v;
@@ -1565,7 +1565,7 @@ export function AnalyticSpectrumView({
       stickPath.moveTo(x, h - 14 * ts);
       stickPath.lineTo(x, yOf(db));
     }
-    return { sticks: stickPath, slope: slopePath };
+    return { sticks: stickPath.build(), slope: slopePath.build() };
   }, [w, h, f0, amps, gainDbAt, noise, lvlDb, ts]);
 
   return (

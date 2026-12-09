@@ -27,9 +27,9 @@ const BRONZE_EDGE = '#5e3e12';
 const BELL = ['#fff3cf', '#efc677', '#b6842f', '#6e4914'];
 const make = () => Skia.Path.Make();
 const oval = (cx: number, cy: number, rx: number, ry: number) => {
-  const p = make();
-  p.addOval(Skia.XYWHRect(cx - rx, cy - ry, rx * 2, ry * 2));
-  return p;
+  const p = Skia.PathBuilder.Make();
+  p.addOval(Skia.XYWHRect(cx - rx, cy - ry, rx * 2, ry * 2), false, 1);
+  return p.build();
 };
 
 /* ═════════════ the China ═════════════ */
@@ -62,18 +62,18 @@ function chinaTop(ct: number) {
   const R = CHINA_18.d.mm / 2;
   const A = chinaAreas();
   const disc = oval(0, 0, R * ct, R);
-  const valley = make();
-  valley.addOval(Skia.XYWHRect(-A.lip[0] * ct - 3, -A.lip[0] - 3, (A.lip[0] + 3) * 2 * ct, (A.lip[0] + 3) * 2));
-  const lip = make();
-  lip.addOval(Skia.XYWHRect(-R * ct, -R, 2 * R * ct, 2 * R));
-  lip.addOval(Skia.XYWHRect(-A.lip[0] * ct, -A.lip[0], 2 * A.lip[0] * ct, 2 * A.lip[0]));
+  const valley = Skia.PathBuilder.Make();
+  valley.addOval(Skia.XYWHRect(-A.lip[0] * ct - 3, -A.lip[0] - 3, (A.lip[0] + 3) * 2 * ct, (A.lip[0] + 3) * 2), false, 1);
+  const lip = Skia.PathBuilder.Make();
+  lip.addOval(Skia.XYWHRect(-R * ct, -R, 2 * R * ct, 2 * R), false, 1);
+  lip.addOval(Skia.XYWHRect(-A.lip[0] * ct, -A.lip[0], 2 * A.lip[0] * ct, 2 * A.lip[0]), false, 1);
   lip.setFillType(FillType.EvenOdd);
   const cup = oval(0, 0, A.cup[1] * ct, A.cup[1]);
-  const rings = make();
-  for (let q = A.cup[1] + 6; q < R - 4; q += 6) rings.addOval(Skia.XYWHRect(-q * ct, -q, 2 * q * ct, 2 * q));
-  const cupRings = make();
-  for (let q = 7; q < A.cup[1] - 4; q += 7) cupRings.addOval(Skia.XYWHRect(-q * ct, -q, 2 * q * ct, 2 * q));
-  return { disc, valley, lip, cup, rings, cupRings };
+  const rings = Skia.PathBuilder.Make();
+  for (let q = A.cup[1] + 6; q < R - 4; q += 6) rings.addOval(Skia.XYWHRect(-q * ct, -q, 2 * q * ct, 2 * q), false, 1);
+  const cupRings = Skia.PathBuilder.Make();
+  for (let q = 7; q < A.cup[1] - 4; q += 7) cupRings.addOval(Skia.XYWHRect(-q * ct, -q, 2 * q * ct, 2 * q), false, 1);
+  return { disc, valley: valley.build(), lip: lip.build(), cup, rings: rings.build(), cupRings: cupRings.build() };
 }
 
 /** The China from above: the lathed shoulder, the dark valley ring, the
@@ -116,12 +116,12 @@ export function ChinaTop({ place, highlight = false, dim = 1 }: { place: FxPlace
 function armPath(view: 'side' | 'top'): SkPath {
   const a = splashArmPoints();
   const v = (p: { x: number; y: number; z: number }) => (view === 'side' ? p.y : p.z);
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   p.moveTo(a.clamp.x, v(a.clamp));
   p.lineTo(a.up.x, v(a.up));
   p.lineTo(a.elbow.x, v(a.elbow));
   p.lineTo(a.tilter.x, v(a.tilter));
-  return p;
+  return p.build();
 }
 const armCache: Partial<Record<'side' | 'top', SkPath>> = {};
 
@@ -131,9 +131,9 @@ export function SplashArm({ view, dim = 1 }: { view: 'side' | 'top'; dim?: numbe
   const a = splashArmPoints();
   const cv = view === 'side' ? a.clamp.y : a.clamp.z;
   const clamp = useMemo(() => {
-    const q = make();
+    const q = Skia.PathBuilder.Make();
     q.addRRect(Skia.RRectXY(Skia.XYWHRect(a.clamp.x - 22, cv - 32, 44, 64), 8, 8));
-    return q;
+    return q.build();
   }, [a.clamp.x, cv]);
   return (
     <Group opacity={dim}>
@@ -187,17 +187,17 @@ export function PiggybackSide({ splash, swing = false, dim = 1 }: { splash: FxPl
   const seat = -(r2 - t2);
   const top = -(r2 + gap) + r8 - t8;
   const midFelt = useMemo(() => {
-    const p = make();
+    const p = Skia.PathBuilder.Make();
     const fR = HW.feltD.mm / 2;
     p.addRRect(Skia.RRectXY(Skia.XYWHRect(-fR * 0.8, -(r2 + gap) + r8, fR * 1.6, gap - r8), 2, 2));
-    return p;
+    return p.build();
   }, [r2, gap, r8]);
   const overClip = useMemo(() => oval(0, top - 12, 26, 26), [top]);
   const edge = useMemo(() => {
-    const p = make();
+    const p = Skia.PathBuilder.Make();
     p.moveTo(-SPLASH_8.d.mm / 2, -(r2 + gap));
     p.lineTo(SPLASH_8.d.mm / 2, -(r2 + gap));
-    return p;
+    return p.build();
   }, [r2, gap]);
   return (
     <Group opacity={dim} transform={plateTransform(host.c, host.tiltDeg)}>

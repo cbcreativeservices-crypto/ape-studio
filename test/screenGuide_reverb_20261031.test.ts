@@ -363,19 +363,18 @@ function liftOut(): (kind: number, now: number, sk: number, P: number, TP: numbe
   assert.ok(m, 'fxAnim.revOutPath not found');
   // 2026-12-04, Reverb guide version 2: revOutPath takes an optional last `fine` (THE GAP, ENLARGED only); OUT never passes it.
   const src = m[0].replace(/\): SkPathT \{/, ') {').replace(/:\s*number/g, '').replace(/\bfine\?/, 'fine');
-  const Skia = {
-    Path: {
-      Make: () => {
-        const subs: Pt[][] = [];
-        return {
-          subs,
-          moveTo: (x: number, y: number) => subs.push([[x, y]]),
-          lineTo: (x: number, y: number) => subs[subs.length - 1].push([x, y]),
-          close: () => {},
-        };
-      },
-    },
+  const make = () => {
+    const subs: Pt[][] = [];
+    const p = {
+      subs,
+      moveTo: (x: number, y: number) => subs.push([[x, y]]),
+      lineTo: (x: number, y: number) => subs[subs.length - 1].push([x, y]),
+      close: () => {},
+      build: () => p, // 2026-12-09: Skia.PathBuilder.Make() … .build()
+    };
+    return p;
   };
+  const Skia = { Path: { Make: make }, PathBuilder: { Make: make } };
   // eslint-disable-next-line @typescript-eslint/no-implied-eval
   const revColFine = () => assert.fail('OUT drew with revColFine');
   const f = new Function('Skia', 'revCol', 'revColFine', 'REV_RANGE_DB', `${src}\nreturn revOutPath;`)(Skia, lib.revCol, revColFine, RANGE) as (...a: number[]) => { subs: Pt[][] };

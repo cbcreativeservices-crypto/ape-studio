@@ -229,39 +229,39 @@ function slats(p: SkPath, u0: number, u1: number, v0: number, v1: number, horizo
 }
 function buildAll() {
   // FRONT elevation (u = z, v = y).
-  const body = make();
+  const body = Skia.PathBuilder.Make();
   body.addRRect(Skia.RRectXY(Skia.XYWHRect(-W2, -H + 22, 2 * W2, H - 22 - PLINTH), 6, 6));
-  const cap = make();
+  const cap = Skia.PathBuilder.Make();
   cap.addRRect(Skia.RRectXY(Skia.XYWHRect(-W2 - 9, -H, 2 * W2 + 18, 24), 5, 5));
-  const plinth = make();
+  const plinth = Skia.PathBuilder.Make();
   plinth.addRect(Skia.XYWHRect(-W2 + 16, -PLINTH, 2 * W2 - 32, PLINTH));
   const lu = LESLIE.upperLouvers;
   const lo = LESLIE.lowerOpenings;
-  const upperWin = make();
+  const upperWin = Skia.PathBuilder.Make();
   upperWin.addRRect(Skia.RRectXY(Skia.XYWHRect(-300, lu.y0, 600, lu.y1 - lu.y0), 6, 6));
-  const lowerWin = make();
+  const lowerWin = Skia.PathBuilder.Make();
   lowerWin.addRRect(Skia.RRectXY(Skia.XYWHRect(-300, lo.y0, 600, lo.y1 - lo.y0), 6, 6));
   const upperSlats = slats(make(), -300, 300, lu.y0, lu.y1, true);
   const lowerSlats = slats(make(), -300, 300, lo.y0, lo.y1, true);
-  const panelLine = make();
+  const panelLine = Skia.PathBuilder.Make();
   panelLine.addRRect(Skia.RRectXY(Skia.XYWHRect(-W2 + 34, lu.y1 + 40, 2 * W2 - 68, lo.y0 - lu.y1 - 80), 5, 5));
   // The front's finish (drawing defaults typical of the class): a walnut
   // veneer with its grain running up the face; each louver window in a
   // 10 mm bevelled frame, the slats 9 mm on a 20 mm pitch (lit top edge,
   // shadowed under); the raised centre panel's bevel lit from the upper
   // left; a 24 mm top moulding; a recessed toe-kick with two glides.
-  const grain = make();
+  const grain = Skia.PathBuilder.Make();
   for (let i = 0; i < 26; i++) {
     const u = -W2 + 14 + i * 28 + ((i * 37) % 11) - 5;
     const w = ((i * 53) % 9) - 4;
     grain.moveTo(u, -H + 26);
     grain.cubicTo(u + w * 3, -H * 0.72, u - w * 2, -H * 0.38, u + w, -PLINTH - 2);
   }
-  const frames = make();
+  const frames = Skia.PathBuilder.Make();
   frames.addRRect(Skia.RRectXY(Skia.XYWHRect(-310, lu.y0 - 10, 620, lu.y1 - lu.y0 + 20), 8, 8));
   frames.addRRect(Skia.RRectXY(Skia.XYWHRect(-310, lo.y0 - 10, 620, lo.y1 - lo.y0 + 20), 8, 8));
-  const slatLit = make();
-  const slatShade = make();
+  const slatLit = Skia.PathBuilder.Make();
+  const slatShade = Skia.PathBuilder.Make();
   for (const [v0, v1] of [[lu.y0, lu.y1], [lo.y0, lo.y1]] as const)
     for (let v = v0 + 4; v < v1 - 2; v += 20) {
       slatLit.moveTo(-298, v + 1);
@@ -271,30 +271,30 @@ function buildAll() {
     }
   const pv0 = lu.y1 + 40;
   const pv1 = lo.y0 - 40;
-  const panelLit = make();
+  const panelLit = Skia.PathBuilder.Make();
   panelLit.moveTo(-W2 + 36, pv1 - 2);
   panelLit.lineTo(-W2 + 36, pv0 + 2);
   panelLit.lineTo(W2 - 36, pv0 + 2);
-  const panelShade = make();
+  const panelShade = Skia.PathBuilder.Make();
   panelShade.moveTo(W2 - 36, pv0 + 2);
   panelShade.lineTo(W2 - 36, pv1 - 2);
   panelShade.lineTo(-W2 + 36, pv1 - 2);
-  const capLip = make();
+  const capLip = Skia.PathBuilder.Make();
   capLip.moveTo(-W2 - 6, -H + 22);
   capLip.lineTo(W2 + 6, -H + 22);
-  const glides = make();
+  const glides = Skia.PathBuilder.Make();
   glides.addRRect(Skia.RRectXY(Skia.XYWHRect(-W2 + 30, -12, 46, 12), 3, 3));
   glides.addRRect(Skia.RRectXY(Skia.XYWHRect(W2 - 76, -12, 46, 12), 3, 3));
   // INSIDE (the same elevation, the front taken away in the drawing).
-  const interior = make();
+  const interior = Skia.PathBuilder.Make();
   interior.addRect(Skia.XYWHRect(-W2 + WALL, -H + 24, 2 * W2 - 2 * WALL, H - 24 - PLINTH));
-  const shelves = make();
+  const shelves = Skia.PathBuilder.Make();
   shelves.addRect(Skia.XYWHRect(-W2 + WALL, SHELF_Y, 2 * W2 - 2 * WALL, WALL));
   // The lower compartment's top board, with the woofer's cut-out above the drum.
   const cut = LESLIE.woofer.mm / 2 - 12;
   shelves.addRect(Skia.XYWHRect(-W2 + WALL, LOWER_TOP, W2 - WALL - cut, WALL));
   shelves.addRect(Skia.XYWHRect(cut, LOWER_TOP, W2 - WALL - cut, WALL));
-  const walls = make();
+  const walls = Skia.PathBuilder.Make();
   walls.addRect(Skia.XYWHRect(-W2, -H + 22, WALL, H - 22 - PLINTH));
   walls.addRect(Skia.XYWHRect(W2 - WALL, -H + 22, WALL, H - 22 - PLINTH));
   // INSIDE parts (the inside view: a labelled schematic after the maker's
@@ -312,72 +312,72 @@ function buildAll() {
   //   low rotor — the drum Ø296 × 220 (LESLIE.drumR) open at the top under
   //     the woofer, its window; a pulley Ø230 under it, the shaft in a
   //     bearing on the floor board, belt to the drum motor (Ø70 × 70) hanging shaft-down.
-  const neck = make();
+  const neck = Skia.PathBuilder.Make();
   neck.addRect(Skia.XYWHRect(-12, HORN_Y + 28, 24, 32));
-  const driverFlange = make();
+  const driverFlange = Skia.PathBuilder.Make();
   driverFlange.addRRect(Skia.RRectXY(Skia.XYWHRect(-46, HORN_Y + 60, 92, 12), 3, 3));
-  const driverPot = make();
+  const driverPot = Skia.PathBuilder.Make();
   driverPot.addRRect(Skia.RRectXY(Skia.XYWHRect(-58, HORN_Y + 72, 116, 88), 10, 10));
-  const driverRib = make();
+  const driverRib = Skia.PathBuilder.Make();
   driverRib.moveTo(-58, HORN_Y + 84);
   driverRib.lineTo(58, HORN_Y + 84);
   driverRib.moveTo(-58, HORN_Y + 148);
   driverRib.lineTo(58, HORN_Y + 148);
-  const driverStand = make();
+  const driverStand = Skia.PathBuilder.Make();
   for (const x of [-44, 36]) driverStand.addRect(Skia.XYWHRect(x, HORN_Y + 160, 8, SHELF_Y - (HORN_Y + 160)));
   driverStand.addRect(Skia.XYWHRect(-52, HORN_Y + 160, 104, 6));
   driverStand.addRect(Skia.XYWHRect(-60, SHELF_Y - 6, 120, 6));
-  const terminal = make();
+  const terminal = Skia.PathBuilder.Make();
   terminal.addRRect(Skia.RRectXY(Skia.XYWHRect(-70, HORN_Y + 104, 12, 22), 2, 2));
   // The throat tube from the driver up into the rotor, the manifold, the pulley.
-  const throat = make();
+  const throat = Skia.PathBuilder.Make();
   throat.addRect(Skia.XYWHRect(-12, HORN_Y + 18, 24, 46));
-  const manifold = make();
+  const manifold = Skia.PathBuilder.Make();
   manifold.addRRect(Skia.RRectXY(Skia.XYWHRect(-34, HORN_Y - 28, 68, 56), 10, 10));
   const PULLEY_Y = HORN_Y + 40;
-  const pulley = make();
-  pulley.addOval(Skia.XYWHRect(-60, PULLEY_Y - 7, 120, 14));
+  const pulley = Skia.PathBuilder.Make();
+  pulley.addOval(Skia.XYWHRect(-60, PULLEY_Y - 7, 120, 14), false, 1);
   // The horn motors on the left wall, the belt at the pulley's height.
   const MX = -W2 + WALL + 18;
-  const motors = make();
+  const motors = Skia.PathBuilder.Make();
   motors.addRRect(Skia.RRectXY(Skia.XYWHRect(MX, PULLEY_Y + 14, 70, 60), 8, 8));
   motors.addRRect(Skia.RRectXY(Skia.XYWHRect(MX, PULLEY_Y + 80, 70, 60), 8, 8));
-  const motorBands = make();
+  const motorBands = Skia.PathBuilder.Make();
   for (const y0 of [PULLEY_Y + 14, PULLEY_Y + 80]) {
     motorBands.addRect(Skia.XYWHRect(MX, y0 + 8, 70, 4));
     motorBands.addRect(Skia.XYWHRect(MX, y0 + 48, 70, 4));
   }
-  const motorShaft = make();
+  const motorShaft = Skia.PathBuilder.Make();
   motorShaft.addRect(Skia.XYWHRect(MX + 32, PULLEY_Y - 4, 6, 20));
-  const motorPulley = make();
-  motorPulley.addOval(Skia.XYWHRect(MX + 17, PULLEY_Y - 5, 36, 10));
-  const bracket = make();
+  const motorPulley = Skia.PathBuilder.Make();
+  motorPulley.addOval(Skia.XYWHRect(MX + 17, PULLEY_Y - 5, 36, 10), false, 1);
+  const bracket = Skia.PathBuilder.Make();
   bracket.addRect(Skia.XYWHRect(-W2 + WALL, PULLEY_Y + 140, 96, 6));
   bracket.addRect(Skia.XYWHRect(-W2 + WALL, PULLEY_Y + 74, 18, 72));
-  const belt = make();
+  const belt = Skia.PathBuilder.Make();
   belt.moveTo(MX + 35, PULLEY_Y - 1);
   belt.lineTo(0, PULLEY_Y - 1);
   belt.moveTo(MX + 35, PULLEY_Y + 3);
   belt.lineTo(0, PULLEY_Y + 3);
   // Crossover over the amplifier chassis, both on the left wall.
   const XL = -W2 + WALL + 6;
-  const xoBoard = make();
+  const xoBoard = Skia.PathBuilder.Make();
   xoBoard.addRect(Skia.XYWHRect(XL, SHELF_Y + WALL + 66, 138, 7));
-  const xoCoil = make();
+  const xoCoil = Skia.PathBuilder.Make();
   xoCoil.addRRect(Skia.RRectXY(Skia.XYWHRect(XL + 10, SHELF_Y + WALL + 40, 40, 26), 4, 4));
-  const xoFlanges = make();
+  const xoFlanges = Skia.PathBuilder.Make();
   xoFlanges.addRect(Skia.XYWHRect(XL + 8, SHELF_Y + WALL + 38, 44, 4));
   xoFlanges.addRect(Skia.XYWHRect(XL + 8, SHELF_Y + WALL + 64, 44, 4));
-  const xoCaps = make();
+  const xoCaps = Skia.PathBuilder.Make();
   xoCaps.addRRect(Skia.RRectXY(Skia.XYWHRect(XL + 62, SHELF_Y + WALL + 30, 20, 36), 6, 6));
   xoCaps.addRRect(Skia.RRectXY(Skia.XYWHRect(XL + 92, SHELF_Y + WALL + 36, 30, 30), 8, 8));
   const ampY = SHELF_Y + WALL + 180; // the chassis' bottom
-  const ampBox = make();
+  const ampBox = Skia.PathBuilder.Make();
   ampBox.addRRect(Skia.RRectXY(Skia.XYWHRect(XL, ampY - 34, 138, 34), 3, 3));
-  const ampTrans = make();
+  const ampTrans = Skia.PathBuilder.Make();
   ampTrans.addRRect(Skia.RRectXY(Skia.XYWHRect(XL + 6, ampY - 76, 40, 42), 3, 3));
   ampTrans.addRRect(Skia.RRectXY(Skia.XYWHRect(XL + 102, ampY - 66, 32, 32), 3, 3));
-  const ampTubes = make();
+  const ampTubes = Skia.PathBuilder.Make();
   for (const x of [XL + 60, XL + 84]) {
     ampTubes.moveTo(x - 9, ampY - 36);
     ampTubes.lineTo(x - 9, ampY - 78);
@@ -386,49 +386,49 @@ function buildAll() {
     ampTubes.lineTo(x + 9, ampY - 36);
     ampTubes.close();
   }
-  const ampTubePlates = make();
+  const ampTubePlates = Skia.PathBuilder.Make();
   for (const x of [XL + 60, XL + 84]) ampTubePlates.addRect(Skia.XYWHRect(x - 5, ampY - 70, 10, 24));
-  const wallCleats = make();
+  const wallCleats = Skia.PathBuilder.Make();
   wallCleats.addRect(Skia.XYWHRect(XL - 6, ampY, 40, 8));
   wallCleats.addRect(Skia.XYWHRect(XL - 6, SHELF_Y + WALL + 73, 30, 8));
   // The drum, in elevation: a cylinder open at the top under the woofer.
   const drumTop = DRUM_TOP;
   const drumBot = DRUM_BOT;
-  const drumBody = make();
+  const drumBody = Skia.PathBuilder.Make();
   drumBody.addRect(Skia.XYWHRect(-DRUM_R, drumTop, 2 * DRUM_R, drumBot - drumTop));
   drumBody.addArc(Skia.XYWHRect(-DRUM_R, drumBot - 20, 2 * DRUM_R, 40), 0, 180);
-  const drumTopOval = make();
-  drumTopOval.addOval(Skia.XYWHRect(-DRUM_R, drumTop - 20, 2 * DRUM_R, 40));
-  const drumMouth = make();
-  drumMouth.addOval(Skia.XYWHRect(-DRUM_R + 14, drumTop - 14, 2 * DRUM_R - 28, 28));
-  const drumBotOval = make();
+  const drumTopOval = Skia.PathBuilder.Make();
+  drumTopOval.addOval(Skia.XYWHRect(-DRUM_R, drumTop - 20, 2 * DRUM_R, 40), false, 1);
+  const drumMouth = Skia.PathBuilder.Make();
+  drumMouth.addOval(Skia.XYWHRect(-DRUM_R + 14, drumTop - 14, 2 * DRUM_R - 28, 28), false, 1);
+  const drumBotOval = Skia.PathBuilder.Make();
   drumBotOval.addArc(Skia.XYWHRect(-DRUM_R, drumBot - 20, 2 * DRUM_R, 40), 0, 180);
-  const drumBands = make();
+  const drumBands = Skia.PathBuilder.Make();
   drumBands.addArc(Skia.XYWHRect(-DRUM_R, drumTop + 10 - 20, 2 * DRUM_R, 40), 0, 180);
   drumBands.addArc(Skia.XYWHRect(-DRUM_R, drumBot - 12 - 20, 2 * DRUM_R, 40), 0, 180);
   const DP_Y = drumBot + 34;
-  const drumPulley = make();
-  drumPulley.addOval(Skia.XYWHRect(-115, DP_Y - 8, 230, 16));
-  const spindle = make();
+  const drumPulley = Skia.PathBuilder.Make();
+  drumPulley.addOval(Skia.XYWHRect(-115, DP_Y - 8, 230, 16), false, 1);
+  const spindle = Skia.PathBuilder.Make();
   spindle.addRect(Skia.XYWHRect(-6, drumBot, 12, -PLINTH - drumBot));
-  const bearing = make();
+  const bearing = Skia.PathBuilder.Make();
   bearing.addRRect(Skia.RRectXY(Skia.XYWHRect(-22, -PLINTH - 26, 44, 26), 4, 4));
   bearing.addRect(Skia.XYWHRect(-40, -PLINTH - 6, 80, 6));
   const DMX = 210;
   // The drum motor hangs shaft-down on a bracket beside the drum.
-  const drumMotor = make();
+  const drumMotor = Skia.PathBuilder.Make();
   drumMotor.addRRect(Skia.RRectXY(Skia.XYWHRect(DMX, DP_Y - 84, 70, 70), 8, 8));
-  const drumMotorBands = make();
+  const drumMotorBands = Skia.PathBuilder.Make();
   drumMotorBands.addRect(Skia.XYWHRect(DMX, DP_Y - 76, 70, 4));
   drumMotorBands.addRect(Skia.XYWHRect(DMX, DP_Y - 26, 70, 4));
-  const drumMotorMount = make();
+  const drumMotorMount = Skia.PathBuilder.Make();
   drumMotorMount.addRect(Skia.XYWHRect(DMX + 74, DP_Y - 80, 6, -PLINTH - DP_Y + 80));
   drumMotorMount.addRect(Skia.XYWHRect(DMX + 66, -PLINTH - 6, 40, 6));
   drumMotorMount.addRect(Skia.XYWHRect(DMX + 66, DP_Y - 60, 14, 6));
-  const drumMotorPulley = make();
+  const drumMotorPulley = Skia.PathBuilder.Make();
   drumMotorPulley.addRect(Skia.XYWHRect(DMX + 32, DP_Y - 14, 6, 14));
-  drumMotorPulley.addOval(Skia.XYWHRect(DMX + 17, DP_Y - 5, 36, 10));
-  const drumBelt = make();
+  drumMotorPulley.addOval(Skia.XYWHRect(DMX + 17, DP_Y - 5, 36, 10), false, 1);
+  const drumBelt = Skia.PathBuilder.Make();
   drumBelt.moveTo(0, DP_Y - 2);
   drumBelt.lineTo(DMX + 35, DP_Y - 2);
   drumBelt.moveTo(0, DP_Y + 2);
@@ -436,7 +436,7 @@ function buildAll() {
 
   // PLAN (u = z, v = x; the front at the bottom).
   const planWalls = (which: 'upper' | 'lower') => {
-    const p = make();
+    const p = Skia.PathBuilder.Make();
     const open = which === 'upper' ? { fz: 300, sx: 200 } : { fz: 300, sx: 200 };
     // Solid wall pieces either side of each opening.
     p.addRect(Skia.XYWHRect(-W2, HALF_D - WALL, W2 - open.fz, WALL));
@@ -447,7 +447,7 @@ function buildAll() {
     p.addRect(Skia.XYWHRect(-W2, open.sx, WALL, HALF_D - open.sx));
     p.addRect(Skia.XYWHRect(W2 - WALL, -HALF_D, WALL, HALF_D - open.sx));
     p.addRect(Skia.XYWHRect(W2 - WALL, open.sx, WALL, HALF_D - open.sx));
-    const s = make();
+    const s = Skia.PathBuilder.Make();
     // Louver slats across each opening, seen in section (angled bars).
     for (let u = -open.fz + 6; u < open.fz - 4; u += 20) {
       s.moveTo(u, HALF_D - WALL);
@@ -461,20 +461,21 @@ function buildAll() {
       s.moveTo(W2 - WALL, v);
       s.lineTo(W2, v + 9);
     }
-    return { walls: p, slats: s };
+    return { walls: p.build(), slats: s.build() };
   };
   const planUpper = planWalls('upper');
   const planLower = planWalls('lower');
-  const planFloor = make();
+  const planFloor = Skia.PathBuilder.Make();
   planFloor.addRect(Skia.XYWHRect(-W2 + WALL, -HALF_D + WALL, 2 * W2 - 2 * WALL, 2 * HALF_D - 2 * WALL));
   // One horn bell, local: from the hub toward +v (screen down = the front at θ = 0).
-  const bell = make();
-  bell.moveTo(-BELL_THROAT / 2, HUB_R - 4);
-  bell.cubicTo(-BELL_THROAT / 2, REACH * 0.55, -BELL_MOUTH * 0.32, REACH * 0.82, -BELL_MOUTH / 2, REACH);
-  bell.lineTo(BELL_MOUTH / 2, REACH);
-  bell.cubicTo(BELL_MOUTH * 0.32, REACH * 0.82, BELL_THROAT / 2, REACH * 0.55, BELL_THROAT / 2, HUB_R - 4);
-  bell.close();
-  const bells = make();
+  const bellB = Skia.PathBuilder.Make();
+  bellB.moveTo(-BELL_THROAT / 2, HUB_R - 4);
+  bellB.cubicTo(-BELL_THROAT / 2, REACH * 0.55, -BELL_MOUTH * 0.32, REACH * 0.82, -BELL_MOUTH / 2, REACH);
+  bellB.lineTo(BELL_MOUTH / 2, REACH);
+  bellB.cubicTo(BELL_MOUTH * 0.32, REACH * 0.82, BELL_THROAT / 2, REACH * 0.55, BELL_THROAT / 2, HUB_R - 4);
+  bellB.close();
+  const bell = bellB.build();
+  const bells = Skia.PathBuilder.Make();
   bells.addPath(bell);
   const m = Skia.Matrix();
   m.rotate(Math.PI);
@@ -488,26 +489,26 @@ function buildAll() {
   const lit2 = bellLit.copy();
   lit2.transform(m);
   bellLit.addPath(lit2);
-  const mouths = make();
+  const mouths = Skia.PathBuilder.Make();
   mouths.moveTo(-BELL_MOUTH / 2 + 4, REACH - 2);
   mouths.lineTo(BELL_MOUTH / 2 - 4, REACH - 2);
   // The other bell is the classic cabinet's blocked balance bell: its mouth
   // is drawn capped, not open (review Lab 1 M7).
-  const plug = make();
+  const plug = Skia.PathBuilder.Make();
   plug.addRRect(Skia.RRectXY(Skia.XYWHRect(-BELL_MOUTH / 2 + 2, -REACH, BELL_MOUTH - 4, 12), 4, 4));
   // The drum's scoop: an opening of SCOOP_DEG facing +v at φ = 0, and a
   // curved deflector inside (drawing default).
   const half = (SCOOP_DEG / 2) * (Math.PI / 180);
-  const drumRim = make();
+  const drumRim = Skia.PathBuilder.Make();
   drumRim.addArc(Skia.XYWHRect(-DRUM_R, -DRUM_R, 2 * DRUM_R, 2 * DRUM_R), 90 + SCOOP_DEG / 2, 360 - SCOOP_DEG);
-  const deflector = make();
+  const deflector = Skia.PathBuilder.Make();
   deflector.moveTo(Math.sin(-half) * DRUM_R, Math.cos(half) * DRUM_R);
   deflector.cubicTo(-DRUM_R * 0.55, DRUM_R * 0.1, -DRUM_R * 0.15, -DRUM_R * 0.35, DRUM_R * 0.25, -DRUM_R * 0.2);
   deflector.cubicTo(DRUM_R * 0.55, -DRUM_R * 0.05, DRUM_R * 0.7, DRUM_R * 0.3, Math.sin(half) * DRUM_R, Math.cos(half) * DRUM_R);
-  const scoopMouth = make();
+  const scoopMouth = Skia.PathBuilder.Make();
   scoopMouth.moveTo(Math.sin(-half) * DRUM_R, Math.cos(half) * DRUM_R);
   scoopMouth.lineTo(Math.sin(half) * DRUM_R, Math.cos(half) * DRUM_R);
-  return { body, cap, plinth, upperWin, lowerWin, upperSlats, lowerSlats, panelLine, grain, frames, slatLit, slatShade, panelLit, panelShade, capLip, glides, interior, shelves, walls, neck, driverFlange, driverPot, driverRib, driverStand, terminal, throat, manifold, pulley, MX, motors, motorBands, motorShaft, motorPulley, bracket, belt, XL, xoBoard, xoCoil, xoFlanges, xoCaps, ampY, ampBox, ampTrans, ampTubes, ampTubePlates, wallCleats, drumBody, drumTopOval, drumMouth, drumBotOval, drumBands, drumTop, drumBot, drumPulley, spindle, bearing, drumMotor, drumMotorBands, drumMotorMount, drumMotorPulley, drumBelt, planUpper, planLower, planFloor, bells, bellLit, mouths, plug, drumRim, deflector, scoopMouth };
+  return { body: body.build(), cap: cap.build(), plinth: plinth.build(), upperWin: upperWin.build(), lowerWin: lowerWin.build(), upperSlats, lowerSlats, panelLine: panelLine.build(), grain: grain.build(), frames: frames.build(), slatLit: slatLit.build(), slatShade: slatShade.build(), panelLit: panelLit.build(), panelShade: panelShade.build(), capLip: capLip.build(), glides: glides.build(), interior: interior.build(), shelves: shelves.build(), walls: walls.build(), neck: neck.build(), driverFlange: driverFlange.build(), driverPot: driverPot.build(), driverRib: driverRib.build(), driverStand: driverStand.build(), terminal: terminal.build(), throat: throat.build(), manifold: manifold.build(), pulley: pulley.build(), MX, motors: motors.build(), motorBands: motorBands.build(), motorShaft: motorShaft.build(), motorPulley: motorPulley.build(), bracket: bracket.build(), belt: belt.build(), XL, xoBoard: xoBoard.build(), xoCoil: xoCoil.build(), xoFlanges: xoFlanges.build(), xoCaps: xoCaps.build(), ampY, ampBox: ampBox.build(), ampTrans: ampTrans.build(), ampTubes: ampTubes.build(), ampTubePlates: ampTubePlates.build(), wallCleats: wallCleats.build(), drumBody: drumBody.build(), drumTopOval: drumTopOval.build(), drumMouth: drumMouth.build(), drumBotOval: drumBotOval.build(), drumBands: drumBands.build(), drumTop, drumBot, drumPulley: drumPulley.build(), spindle: spindle.build(), bearing: bearing.build(), drumMotor: drumMotor.build(), drumMotorBands: drumMotorBands.build(), drumMotorMount: drumMotorMount.build(), drumMotorPulley: drumMotorPulley.build(), drumBelt: drumBelt.build(), planUpper, planLower, planFloor: planFloor.build(), bells: bells.build(), bellLit, mouths: mouths.build(), plug: plug.build(), drumRim: drumRim.build(), deflector: deflector.build(), scoopMouth: scoopMouth.build() };
 }
 function getBuilt(): Built {
   return (built ??= buildAll());
@@ -842,20 +843,20 @@ function SpeedStrip({ rig, w, h, x0, y0 }: { rig: LeslieRig; w: number; h: numbe
   const xOf = (s: number) => x0 + padL + (Math.min(STRIP_S, Math.max(0, s)) / STRIP_S) * gw;
   const curves = useMemo(() => {
     const mk = (r: Ramp) => {
-      const p = make();
+      const p = Skia.PathBuilder.Make();
       for (let i = 0; i <= 90; i++) {
         const s = (STRIP_S * i) / 90;
         const rpm = rpmAt(r, r.t0 + s);
         if (i === 0) p.moveTo(xOf(s), yOf(rpm));
         else p.lineTo(xOf(s), yOf(rpm));
       }
-      return p;
+      return p.build();
     };
     return { horn: mk(rig.hornRamp), drum: mk(rig.drumRamp) };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [rig.hornRamp, rig.drumRamp, w, h, x0, y0]);
   const grid = useMemo(() => {
-    const p = make();
+    const p = Skia.PathBuilder.Make();
     for (const rpm of [0, 100, 200, 300, 400]) {
       p.moveTo(x0 + padL, yOf(rpm));
       p.lineTo(x0 + padL + gw, yOf(rpm));
@@ -864,7 +865,7 @@ function SpeedStrip({ rig, w, h, x0, y0 }: { rig: LeslieRig; w: number; h: numbe
       p.moveTo(xOf(s), y0 + 4);
       p.lineTo(xOf(s), y0 + 4 + gh);
     }
-    return p;
+    return p.build();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [w, h, x0, y0]);
   // (Worklet: plain numbers only.)

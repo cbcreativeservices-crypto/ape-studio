@@ -728,6 +728,18 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-12-09 01:40 · ccode · 8cb486f0
+changed: Skia PathBuilder migration, part 2: 147 files, ~3,070 building calls moved to Skia.PathBuilder [MD:D91]
+affects other side: nothing (app JS only; worktree branch skia-pathbuilder-migration, not merged, not published)
+needs: nothing
+
+
+### 2026-12-09 01:40 · ccode · a9a133d9
+changed: Skia PathBuilder migration, part 1: web reclaim watches PathBuilder + codemod script [MD:D91]
+affects other side: nothing (app JS only; worktree branch skia-pathbuilder-migration, not merged, not published)
+needs: nothing
+
+
 ### 2026-12-09 01:00 · ccode · 4096a367
 changed: Account: forced sign-out flushes all four queues; reset never skips hearing-safety steps; scenario queue cap reports not-kept; quiz replay results reach the Dashboard [MD:D91]
 affects other side: nothing (app JS only, rides the next OTA)
@@ -1182,8 +1194,8 @@ needs: nothing blocking (the optional server items are in Downloads/2026-12-02_F
 
 ### 2026-12-02 08:39 · ccode · af0b1155
 changed: Compression display: NOW bars show the level (GR bar from 0 dB in level colors; OUT bar shrinks by the GR) (owner 2026-12-02)
-affects other side: <FILL — what A (backend) must re-read or adjust, or "nothing">
-needs: <FILL — what you need from A, or "nothing">
+affects other side: nothing (app JS only; worktree branch skia-pathbuilder-migration, not merged, not published)
+needs: nothing
 
 
 ### 2026-12-02 01:49 · ccode · 040e9450
@@ -1206,14 +1218,14 @@ needs: nothing
 
 ### 2026-12-01 23:26 · ccode · 6dd2e74f
 changed: Compression display: one time base for IN, OUT and the GR graph, one white NOW line sweeping left to right (owner 2026-12-01)
-affects other side: <FILL — what A (backend) must re-read or adjust, or "nothing">
-needs: <FILL — what you need from A, or "nothing">
+affects other side: nothing (app JS only; worktree branch skia-pathbuilder-migration, not merged, not published)
+needs: nothing
 
 
 ### 2026-12-01 22:15 · ccode · b573ed9f
 changed: Compression lab: pre-review fixes and a display that reacts to every control; rulebook 36-42 (owner 2026-12-01)
-affects other side: <FILL — what A (backend) must re-read or adjust, or "nothing">
-needs: <FILL — what you need from A, or "nothing">
+affects other side: nothing (app JS only; worktree branch skia-pathbuilder-migration, not merged, not published)
+needs: nothing
 
 
 ### 2026-12-01 14:27 · ccode · d6435a5e
@@ -1224,38 +1236,38 @@ needs: nothing
 
 ### 2026-12-01 12:01 · ccode · 99483216
 changed: EQ Lab APPROVED: the display draws the SOURCE; a card's slider is already on the lane (owner 2026-12-01)
-affects other side: <FILL — what A (backend) must re-read or adjust, or "nothing">
-needs: <FILL — what you need from A, or "nothing">
+affects other side: nothing (app JS only; worktree branch skia-pathbuilder-migration, not merged, not published)
+needs: nothing
 
 
 ### 2026-12-01 11:26 · ccode · 0a08af76
 changed: EQ Lab: GAIN and Q sliders, FREQUENCY GRAPH, center-frequency dot, test tone at the center; walk spots from the drawing; no stale highlight after NEXT (owner 2026-12-01)
-affects other side: <FILL — what A (backend) must re-read or adjust, or "nothing">
-needs: <FILL — what you need from A, or "nothing">
+affects other side: nothing (app JS only; worktree branch skia-pathbuilder-migration, not merged, not published)
+needs: nothing
 
 
 ### 2026-12-01 10:00 · ccode · 4c0ceb96
 changed: EQ display: the EQ CURVE strip is labeled, with an RTA-style Hz row (owner 2026-12-01)
-affects other side: <FILL — what A (backend) must re-read or adjust, or "nothing">
-needs: <FILL — what you need from A, or "nothing">
+affects other side: nothing (app JS only; worktree branch skia-pathbuilder-migration, not merged, not published)
+needs: nothing
 
 
 ### 2026-12-01 09:35 · ccode · d01664d9
 changed: Walkthrough: a tour card can fully hide a part; EQ's 1 kHz tone card hides the EQ CURVE (owner 2026-12-01)
-affects other side: <FILL — what A (backend) must re-read or adjust, or "nothing">
-needs: <FILL — what you need from A, or "nothing">
+affects other side: nothing (app JS only; worktree branch skia-pathbuilder-migration, not merged, not published)
+needs: nothing
 
 
 ### 2026-12-01 09:16 · ccode · 007377e2
 changed: EQ display: one steady 1 kHz test tone on one center line (owner pick A, 2026-12-01) - the changes
-affects other side: <FILL — what A (backend) must re-read or adjust, or "nothing">
-needs: <FILL — what you need from A, or "nothing">
+affects other side: nothing (app JS only; worktree branch skia-pathbuilder-migration, not merged, not published)
+needs: nothing
 
 
 ### 2026-12-01 09:15 · ccode · 09d8ca4c
 changed: EQ display: one steady 1 kHz test tone on one center line (owner pick A, 2026-12-01)
-affects other side: <FILL — what A (backend) must re-read or adjust, or "nothing">
-needs: <FILL — what you need from A, or "nothing">
+affects other side: nothing (app JS only; worktree branch skia-pathbuilder-migration, not merged, not published)
+needs: nothing
 
 
 ### 2026-11-30 23:47 · ccode · 971cd77b
@@ -1266,62 +1278,62 @@ needs: nothing
 
 ### 2026-11-30 23:32 · ccode · 873db642
 changed: EQ display: three lanes, one per test tone, each on its own center line (owner 2026-11-30)
-affects other side: <FILL — what A (backend) must re-read or adjust, or "nothing">
-needs: <FILL — what you need from A, or "nothing">
+affects other side: nothing (app JS only; worktree branch skia-pathbuilder-migration, not merged, not published)
+needs: nothing
 
 
 ### 2026-11-30 23:19 · ccode · 1c64f58e
 changed: Walkthrough age-13 follow-up: "canceled" (American English) and two fact pins moved to the new wording
-affects other side: <FILL — what A (backend) must re-read or adjust, or "nothing">
-needs: <FILL — what you need from A, or "nothing">
+affects other side: nothing (app JS only; worktree branch skia-pathbuilder-migration, not merged, not published)
+needs: nothing
 
 
 ### 2026-11-30 23:12 · ccode · 604167c5
 changed: Walkthrough: age-13 English in every callout of all 11 effect labs (owner rule 34, 2026-11-30)
-affects other side: <FILL — what A (backend) must re-read or adjust, or "nothing">
-needs: <FILL — what you need from A, or "nothing">
+affects other side: nothing (app JS only; worktree branch skia-pathbuilder-migration, not merged, not published)
+needs: nothing
 
 
 ### 2026-11-30 22:43 · ccode · 28525409
 changed: Walkthrough: plain words instead of arrows and symbols in every callout (owner 2026-11-30, rule 33); rule 34 age-13 English added
-affects other side: <FILL — what A (backend) must re-read or adjust, or "nothing">
-needs: <FILL — what you need from A, or "nothing">
+affects other side: nothing (app JS only; worktree branch skia-pathbuilder-migration, not merged, not published)
+needs: nothing
 
 
 ### 2026-11-30 01:54 · ccode · 06124b13
 changed: Walkthrough wave 1: guided walks for all 11 effect labs + engine fixes (owner go 2026-11-29; Reverb approved 2026-11-30)
-affects other side: <FILL — what A (backend) must re-read or adjust, or "nothing">
-needs: <FILL — what you need from A, or "nothing">
+affects other side: nothing (app JS only; worktree branch skia-pathbuilder-migration, not merged, not published)
+needs: nothing
 
 
 ### 2026-11-29 22:56 · ccode · 2d220369
 changed: Walkthrough: READ MORE opens the card to its full size instead of a tiny scroll; owner approves Delay (owner 2026-11-29)
-affects other side: <FILL — what A (backend) must re-read or adjust, or "nothing">
-needs: <FILL — what you need from A, or "nothing">
+affects other side: nothing (app JS only; worktree branch skia-pathbuilder-migration, not merged, not published)
+needs: nothing
 
 
 ### 2026-11-29 18:56 · ccode · 2aef52dd
 changed: Walkthrough: a slider task counts on release, then a 1 s beat to see it; preconditions asked first; NEXT TASK waits; no fix-it line already met (owner 2026-11-29)
-affects other side: <FILL — what A (backend) must re-read or adjust, or "nothing">
-needs: <FILL — what you need from A, or "nothing">
+affects other side: nothing (app JS only; worktree branch skia-pathbuilder-migration, not merged, not published)
+needs: nothing
 
 
 ### 2026-11-29 18:37 · ccode · 36e70adf
 changed: Walkthrough: one TIME card, no "your", copies not "comes back", abbreviations written out; callout rulebook in the repo (owner 2026-11-29)
-affects other side: <FILL — what A (backend) must re-read or adjust, or "nothing">
-needs: <FILL — what you need from A, or "nothing">
+affects other side: nothing (app JS only; worktree branch skia-pathbuilder-migration, not merged, not published)
+needs: nothing
 
 
 ### 2026-11-29 17:56 · ccode · 92083b88
 changed: Walkthrough: a calm opening card — what you'll learn, what happens next, START (owner 2026-11-29)
-affects other side: <FILL — what A (backend) must re-read or adjust, or "nothing">
-needs: <FILL — what you need from A, or "nothing">
+affects other side: nothing (app JS only; worktree branch skia-pathbuilder-migration, not merged, not published)
+needs: nothing
 
 
 ### 2026-11-29 17:42 · ccode · 9ea731cc
 changed: Walkthrough: a named control looks ready, and a card never says what is not true (owner 2026-11-29)
-affects other side: <FILL — what A (backend) must re-read or adjust, or "nothing">
-needs: <FILL — what you need from A, or "nothing">
+affects other side: nothing (app JS only; worktree branch skia-pathbuilder-migration, not merged, not published)
+needs: nothing
 
 
 ### 2026-11-29 17:25 · ccode · fc1c9b47
@@ -1332,20 +1344,20 @@ needs: nothing
 
 ### 2026-11-29 17:25 · ccode · 09b4f8ad
 changed: Walkthrough: every instruction says what to tap, what opens and what to pick; nothing truncated (owner 2026-11-29)
-affects other side: <FILL — what A (backend) must re-read or adjust, or "nothing">
-needs: <FILL — what you need from A, or "nothing">
+affects other side: nothing (app JS only; worktree branch skia-pathbuilder-migration, not merged, not published)
+needs: nothing
 
 
 ### 2026-11-29 16:51 · ccode · 005e441c
 changed: Walkthrough: a clear "done, then next task" segue (owner 2026-11-29)
-affects other side: <FILL — what A (backend) must re-read or adjust, or "nothing">
-needs: <FILL — what you need from A, or "nothing">
+affects other side: nothing (app JS only; worktree branch skia-pathbuilder-migration, not merged, not published)
+needs: nothing
 
 
 ### 2026-11-29 16:51 · ccode · 6d9d7609
 changed: Walkthrough: a NOTICE never says what the screen does not show (owner "it says each gray click — but there isn't any shown", 2026-11-29)
-affects other side: <FILL — what A (backend) must re-read or adjust, or "nothing">
-needs: <FILL — what you need from A, or "nothing">
+affects other side: nothing (app JS only; worktree branch skia-pathbuilder-migration, not merged, not published)
+needs: nothing
 
 
 ### 2026-11-29 16:35 · ccode · f43eec18

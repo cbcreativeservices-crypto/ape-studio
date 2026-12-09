@@ -781,7 +781,7 @@ describe('8. one burst a second, held still: the pace, the close-up, RELEASE 30'
     // the cycle (owner 2026-12-05, one steady speed): the lead, then OUT's 2.2 s; the next note as the line ends
     const G = read('src/screens/lab/compBurstGr.ts');
     assert.match(G, /export const COMP_DRY_LEAD_MS = 1800;\s*export const COMP_OUT_SPAN_MS = 2200;\s*export const COMP_CYCLE_MS = COMP_DRY_LEAD_MS \+ COMP_OUT_SPAN_MS;/);
-    assert.match(ANIM, /const p = Skia\.Path\.Make\(\);\s*(?:\/\/[^\n]*\n\s*)*if \(burst \|\| ping\) return p;\s*const now = hitNowMs/, 'no level NOW bars on the burst (its own white line), nor on the CLICK');
+    assert.match(ANIM, /const p = Skia\.Path(?:Builder)?\.Make\(\);\s*(?:\/\/[^\n]*\n\s*)*if \(burst \|\| ping\) return p(?:\.build\(\))?;\s*const now = hitNowMs/, 'no level NOW bars on the burst (its own white line), nor on the CLICK');
     assert.match(ANIM, /const glow = useDerivedValue\(\(\) => \(burst \|\| ping \? 0 :/, 'COMP never flashes: dark on the BURST and the CLICK');
     assert.doesNotMatch(ANIM, /beatEnv|compBurstTape|compInFront|compOutFront/);
   });

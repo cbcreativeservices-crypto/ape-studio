@@ -45,7 +45,7 @@ export const SURFACE_G3: Record<SurfaceG3, { around: [string, string]; play: [st
 /** A smooth closed outline through points (quadratic curves between
  *  midpoints) — the silhouettes' skin. */
 function smoothClosed(pts: readonly { x: number; y: number }[]): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   const n = pts.length;
   const mid = (a: { x: number; y: number }, b: { x: number; y: number }) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
   const m0 = mid(pts[n - 1], pts[0]);
@@ -56,7 +56,7 @@ function smoothClosed(pts: readonly { x: number; y: number }[]): SkPath {
     p.quadTo(c.x, c.y, m.x, m.y);
   }
   p.close();
-  return p;
+  return p.build();
 }
 /** One side of a symmetric outline (x along the body, y = half-width; +x
  *  forward), mirrored into a closed loop. Units: metres. */
@@ -105,23 +105,23 @@ const CAR_HALF: readonly [number, number][] = [
 function tokenPaths(kind: Token['kind']) {
   if (kind === 'horse') {
     const body = smoothClosed(mirrored(HORSE_HALF));
-    const mane = make();
+    const mane = Skia.PathBuilder.Make();
     mane.moveTo(0.5, 0);
     mane.quadTo(0.8, 0.01, 1.04, 0);
-    const tail = make();
+    const tail = Skia.PathBuilder.Make();
     tail.moveTo(-1.04, 0);
     tail.quadTo(-1.24, 0.04, -1.42, 0);
-    const ears = make();
+    const ears = Skia.PathBuilder.Make();
     for (const s of [1, -1]) {
       ears.moveTo(1.02, s * 0.06);
       ears.lineTo(1.16, s * 0.12);
       ears.lineTo(1.03, s * 0.14);
       ears.close();
     }
-    return { body, details: [{ p: mane, w: 0.07, c: '#2a1a10' }, { p: tail, w: 0.09, c: '#24160d' }], fills: [{ p: ears, c: '#4a2e1c' }], colors: ['#a06a3f', '#7a4a28', '#4d2d18'] as const, len: 3.1, minPx: 44 };
+    return { body, details: [{ p: mane.build(), w: 0.07, c: '#2a1a10' }, { p: tail.build(), w: 0.09, c: '#24160d' }], fills: [{ p: ears.build(), c: '#4a2e1c' }], colors: ['#a06a3f', '#7a4a28', '#4d2d18'] as const, len: 3.1, minPx: 44 };
   }
   const body = smoothClosed(mirrored(CAR_HALF));
-  const glass = make();
+  const glass = Skia.PathBuilder.Make();
   glass.moveTo(0.95, 0.72);
   glass.lineTo(0.45, 0.78);
   glass.lineTo(0.45, -0.78);
@@ -132,13 +132,13 @@ function tokenPaths(kind: Token['kind']) {
   glass.lineTo(-1.35, -0.66);
   glass.lineTo(-1.05, -0.7);
   glass.close();
-  const roof = make();
+  const roof = Skia.PathBuilder.Make();
   roof.addRRect(Skia.RRectXY(Skia.XYWHRect(-1.05, -0.74, 1.5, 1.48), 0.12, 0.12));
-  const tyres = make();
+  const tyres = Skia.PathBuilder.Make();
   for (const x of [1.35, -1.4]) for (const y of [0.98, -0.98]) tyres.addRRect(Skia.RRectXY(Skia.XYWHRect(x - 0.33, y - 0.13, 0.66, 0.26), 0.06, 0.06));
-  const wing = make();
+  const wing = Skia.PathBuilder.Make();
   wing.addRect(Skia.XYWHRect(-2.42, -0.9, 0.2, 1.8));
-  return { body, details: [], fills: [{ p: tyres, c: '#111214' }, { p: wing, c: '#202227' }, { p: roof, c: '#d9dde3' }, { p: glass, c: '#1b2a38' }], colors: ['#e2463a', '#b12a22', '#6e1712'] as const, len: 4.8, minPx: 36 };
+  return { body, details: [], fills: [{ p: tyres.build(), c: '#111214' }, { p: wing.build(), c: '#202227' }, { p: roof.build(), c: '#d9dde3' }, { p: glass.build(), c: '#1b2a38' }], colors: ['#e2463a', '#b12a22', '#6e1712'] as const, len: 4.8, minPx: 36 };
 }
 
 function TokenArt({ t, px }: { t: Token; px: number }) {
@@ -213,9 +213,9 @@ export function G3MicGlyph({ at, aimDeg, kind, px, sizePx = 30, tint }: { at: P2
     <Group transform={[{ translateX: o.u }, { translateY: o.v }, { rotate: rot }, { scale: k }]}>
       <Path
         path={(() => {
-          const b = make();
+          const b = Skia.PathBuilder.Make();
           b.addRRect(Skia.RRectXY(Skia.XYWHRect(-84, 44, 168, 9), 3, 3));
-          return b;
+          return b.build();
         })()}
         color="#2b2d33"
       />
@@ -232,18 +232,18 @@ export function G3MicGlyph({ at, aimDeg, kind, px, sizePx = 30, tint }: { at: P2
  *  cable trailing behind. Local front = −y. */
 function HydroGlyph({ u, v, rot, k }: { u: number; v: number; rot: number; k: number }) {
   const g = useMemo(() => {
-    const body = make();
+    const body = Skia.PathBuilder.Make();
     body.addRRect(Skia.RRectXY(Skia.XYWHRect(-16, -40, 32, 62), 15, 15));
-    const boot = make();
+    const boot = Skia.PathBuilder.Make();
     boot.moveTo(-9, 22);
     boot.lineTo(9, 22);
     boot.lineTo(5, 44);
     boot.lineTo(-5, 44);
     boot.close();
-    const cable = make();
+    const cable = Skia.PathBuilder.Make();
     cable.moveTo(0, 44);
     cable.cubicTo(6, 70, -8, 92, 2, 120);
-    return { body, boot, cable };
+    return { body: body.build(), boot: boot.build(), cable: cable.build() };
   }, []);
   return (
     <Group transform={[{ translateX: u }, { translateY: v }, { rotate: rot }, { scale: k }]}>
@@ -278,39 +278,39 @@ export function hydroCloseUp(at: FieldInset['at']): FieldInset {
 
 function HydroSection({ px }: { px: number }) {
   const g = useMemo(() => {
-    const tank = make();
+    const tank = Skia.PathBuilder.Make();
     tank.moveTo(0, -SEC.h);
     tank.lineTo(0, 0);
     tank.lineTo(SEC.w, 0);
     tank.lineTo(SEC.w, -SEC.h);
-    const water = make();
+    const water = Skia.PathBuilder.Make();
     water.addRect(Skia.XYWHRect(SEC.wall / 2, -SEC.water, SEC.w - SEC.wall, SEC.water - SEC.wall / 2));
-    const surf = make();
+    const surf = Skia.PathBuilder.Make();
     surf.moveTo(SEC.wall / 2, -SEC.water);
     surf.lineTo(SEC.w - SEC.wall / 2, -SEC.water);
-    const floor = make();
+    const floor = Skia.PathBuilder.Make();
     floor.addRect(Skia.XYWHRect(-400, 0, 3200, 200));
-    const wall = make();
+    const wall = Skia.PathBuilder.Make();
     wall.addRect(Skia.XYWHRect(-400, -SEC.h - 600, 3200, SEC.h + 600));
     const sensorX = SEC.w * 0.46;
     const sensorV = -SEC.water + SEC.depth;
-    const sensor = make();
+    const sensor = Skia.PathBuilder.Make();
     sensor.addRRect(Skia.RRectXY(Skia.XYWHRect(sensorX - 30, sensorV - 26, 60, 90), 28, 28));
     // The cable: up from the sensor, over the rim, clipped there, down and across to the dry side.
-    const cable = make();
+    const cable = Skia.PathBuilder.Make();
     cable.moveTo(sensorX, sensorV - 26);
     cable.cubicTo(sensorX, -SEC.h - 60, SEC.w * 0.8, -SEC.h - 90, SEC.w, -SEC.h - 30);
     cable.cubicTo(SEC.w + 200, -SEC.h + 40, SEC.w + 220, -40, SEC.w + 380, -26);
     cable.lineTo(SEC.dryU - 40, -26);
-    const clip = make();
+    const clip = Skia.PathBuilder.Make();
     clip.addRRect(Skia.RRectXY(Skia.XYWHRect(SEC.w - 30, -SEC.h - 60, 60, 70), 10, 10));
-    const box = make();
+    const box = Skia.PathBuilder.Make();
     box.addRRect(Skia.RRectXY(Skia.XYWHRect(SEC.dryU, -260, 420, 260), 24, 24));
-    const xlr = make();
+    const xlr = Skia.PathBuilder.Make();
     xlr.addRRect(Skia.RRectXY(Skia.XYWHRect(SEC.dryU - 70, -60, 80, 60), 12, 12));
-    const dry = make();
+    const dry = Skia.PathBuilder.Make();
     dry.addRRect(Skia.RRectXY(Skia.XYWHRect(SEC.dryU - 160, -SEC.h - 60, 640, SEC.h + 60), 30, 30));
-    return { tank, water, surf, floor, wall, sensor, cable, clip, box, xlr, dry, sensorX, sensorV };
+    return { tank: tank.build(), water: water.build(), surf: surf.build(), floor: floor.build(), wall: wall.build(), sensor: sensor.build(), cable: cable.build(), clip: clip.build(), box: box.build(), xlr: xlr.build(), dry: dry.build(), sensorX, sensorV };
   }, []);
   return (
     <Group>

@@ -901,7 +901,7 @@ describe('10. the display, pre-review and owner review 2026-12-01 (rules 36–39
     // Owner 2026-12-02: OUT's bar is the level let through now (GR now + MAKEUP), IN's the source.
     assert.match(dyn, /const outLin = inLin \* Math\.pow\(10, \(mkG\.value - \(db > 0 \? db : 0\)\) \/ 20\);/);
     // Owner 2026-12-02 ("get rid of this blue dot"): the BURST's still close-up has no NOW bars.
-    assert.match(dyn, /if \(burst \|\| ping\) return p;/, 'no bars on the BURST, nor on the CLICK (owner 2026-12-04: it travels)');
+    assert.match(dyn, /if \(burst \|\| ping\) return p(?:\.build\(\))?;/, 'no bars on the BURST, nor on the CLICK (owner 2026-12-04: it travels)');
     assert.doesNotMatch(dyn, /DEEPER THAN/, 'nothing can pass the floor: the scale holds the deepest GR (section 12)');
     for (const m of dyn.matchAll(/fontSize: ([\d.]+) \* ts/g)) assert.ok(Number(m[1]) >= 9, m[0]);
     for (const m of dyn.matchAll(/<GlassText [^>]*size=\{([\d.]+)\}/g)) assert.ok(Number(m[1]) >= 9, m[0]);

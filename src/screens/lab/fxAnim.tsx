@@ -1554,7 +1554,7 @@ function echoOutPath(
   D: number,
 ): SkPathT {
   'worklet';
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   const yL = yc + (lc - yc) * pp;
   const yR = yc + (rc - yc) * pp;
   const hl = half + (halfPP - half) * pp;
@@ -1590,10 +1590,10 @@ function echoOutPath(
         }
       }
     }
-    return p;
+    return p.build();
   }
   // A steady source: one band per lane at the steady output level.
-  if (kind === 0) return p;
+  if (kind === 0) return p.build();
   let G = 1;
   if (sk === 1) {
     // |(1 − m) + m·e^(−jθ)/(1 − g·e^(−jθ))|, θ = 2π·f·D — the comb law.
@@ -1612,7 +1612,7 @@ function echoOutPath(
     // The repeats of noise are uncorrelated: they add in power.
     G = Math.sqrt((1 - mixV) * (1 - mixV) + (mixV * mixV) / Math.max(1 - g * g, 1e-3));
   }
-  if (kind === 2 && !split) return p;
+  if (kind === 2 && !split) return p.build();
   const unit = hl / Math.max(1, G);
   const y0 = kind === 1 ? yL : yR;
   const seed = kind === 1 ? 0 : 7.7;
@@ -1630,7 +1630,7 @@ function echoOutPath(
     p.lineTo(x, y0 + a * unit);
   }
   p.close();
-  return p;
+  return p.build();
 }
 
 // ─────────────────────────────────────────────────────────── delay flow ──
@@ -1725,7 +1725,7 @@ function EchoFlow({
     const g = grid.value;
     const periodMs = g[0];
     const now = hitNowMs(clock.value, g);
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const cols = Math.max(2, Math.floor(inX1 - inX0));
     const cw = (inX1 - inX0) / cols;
     if (sk === 0) {
@@ -1739,7 +1739,7 @@ function EchoFlow({
           p.lineTo(xL + cw / 2, yc + half);
         }
       }
-      return p;
+      return p.build();
     }
     for (let c = 0; c <= cols; c++) {
       const x = inX0 + c * cw;
@@ -1755,7 +1755,7 @@ function EchoFlow({
       p.lineTo(x, yc + a * half);
     }
     p.close();
-    return p;
+    return p.build();
   }, [clock, inX0, inX1, stageX, msPerPx, sk, grid, yc, half]);
 
   // The time each path is drawn at is clock − origin, the period the grid's
@@ -2009,7 +2009,7 @@ function revOutPath(
   fine?: number,
 ): SkPathT {
   'worklet';
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   const tTrig = Math.floor(now / TP) * TP;
   if (kind === 4) {
     const xh = outX0 + (now - tTrig) / msPerPx;
@@ -2017,7 +2017,7 @@ function revOutPath(
       p.moveTo(xh, top - 2);
       p.lineTo(xh, base);
     }
-    return p;
+    return p.build();
   }
   const cols = Math.max(2, Math.floor(outX1 - outX0));
   const cw = (outX1 - outX0) / cols;
@@ -2066,7 +2066,7 @@ function revOutPath(
     p.lineTo(outX1, base);
     p.close();
   }
-  return p;
+  return p.build();
 }
 
 /** The reverb sweep's re-trigger period. CLICK: every click — the window is
@@ -2237,14 +2237,14 @@ function ReverbFlow({
   // SOURCE as CLICK 60): a line in, a line out.
   const gapY = top - 5;
   const gapPath = useDerivedValue(() => {
-    const p = Skia.Path.Make();
-    if (sk !== 0) return p;
+    const p = Skia.PathBuilder.Make();
+    if (sk !== 0) return p.build();
     const x1 = outX0 + (preG.value + 31) / msPerPx;
     p.moveTo(outX0, gapY + 3);
     p.lineTo(outX0, gapY);
     p.lineTo(x1, gapY);
     p.lineTo(x1, gapY + 3);
-    return p;
+    return p.build();
   }, [preG, sk, outX0, msPerPx, gapY]);
   const note = sk === 0 ? 'CLICK · dB VIEW' : sk === 1 ? 'SOUND EVENTS · dB VIEW' : 'STEADY NOISE · TRY CLICK';
 
@@ -4401,8 +4401,8 @@ function CompFlow({
 
   // ── the GR graph: under OUT, on the same sweep ──
   const grBoth = useDerivedValue(() => {
-    const p = Skia.Path.Make();
-    const bar = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
+    const bar = Skia.PathBuilder.Make();
     const g = grid.value;
     const periodMs = g[0];
     const now = hitNowMs(clock.value, g);
@@ -4455,7 +4455,7 @@ function CompFlow({
         bar.moveTo(bx, COMP_GR_Y0);
         bar.lineTo(bx, COMP_GR_Y0 + (dNow > COMP_GR_MAX_DB ? COMP_GR_MAX_DB : dNow) * pxPerDb);
       }
-      return { area: p, bar, dbNow: dNow };
+      return { area: p.build(), bar: bar.build(), dbNow: dNow };
     } else if (sigKind === 1) {
       // A SINE holds one GR: the engine's, on the real sine (steadyGrDb).
       for (let c = 0; c < cols; c++) depth[c] = holdGrG.value;
@@ -4487,7 +4487,7 @@ function CompFlow({
       }
       p.lineTo(gx1, COMP_GR_Y0);
       p.close();
-      return { area: p, bar, dbNow: depth[cols - 1] };
+      return { area: p.build(), bar: bar.build(), dbNow: depth[cols - 1] };
     }
     // A LEFT-TO-RIGHT SWEEP (owner 2026-12-01: the scrolling graph "looks like
     // it is going the wrong direction. it does not make sense going right to
@@ -4530,7 +4530,7 @@ function CompFlow({
       bar.moveTo(bx, COMP_GR_Y0);
       bar.lineTo(bx, COMP_GR_Y0 + dNow * pxPerDb);
     }
-    return { area: p, bar, dbNow: depth[cols - 1] };
+    return { area: p.build(), bar: bar.build(), dbNow: depth[cols - 1] };
   }, [clock, thrG, ratG, atkG, relG, holdGrG, ping, sigKind, gx0, gx1, grMsPerPx, pxPerDb, grid, grWinMs, burstProf, inLen, pathPx, sPx]);
   const grPath = useDerivedValue(() => grBoth.value.area, [grBoth]);
   /** THE GR AT COMP, NOW, for the GR meter beside the display (owner
@@ -4564,11 +4564,11 @@ function CompFlow({
   // comes out RIGHT NOW (GR now, plus MAKEUP). So OUT's bar drops on each
   // click and grows back at the RELEASE speed, with the GR bar under it.
   const waveCursor = useDerivedValue(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     // The BURST's close-up is still: no NOW bars (owner 2026-12-02: "get rid
     // of this blue dot"). The CLICK travels too (owner 2026-12-04): no bar
     // sweeping over it. Only the steady sources (SINE, NOISE) keep a NOW bar.
-    if (burst || ping) return p;
+    if (burst || ping) return p.build();
     const now = hitNowMs(clock.value, grid.value);
     const fNow = compSweepFrac(now, grWinMs);
     const db = grBoth.value.dbNow;
@@ -4586,7 +4586,7 @@ function CompFlow({
       p.moveTo(x, mid - y);
       p.lineTo(x, mid + y);
     }
-    return p;
+    return p.build();
   }, [clock, grid, grWinMs, grBoth, mkG, inX0, inX1, outX0, outX1, A, mid, topLin, burst, periodMs, ping]);
   /** THE NOW LINE on the SOUND EVENT (owner 2026-12-05: "the sound has an immediate fade, but the image shows a
    *  sustain portion before starting the release stage"; picked "NOW bar sweeps the note"): a white full-height
@@ -4594,25 +4594,25 @@ function CompFlow({
    *  through the compressor, on across the RELEASE climb under it. Between the two plays it carries on across
    *  IN and COMP, and after OUT it waits at the right edge: it is always on screen (compNowX). */
   const burstNow = useDerivedValue(() => {
-    const p = Skia.Path.Make();
-    if (!burst) return p;
+    const p = Skia.PathBuilder.Make();
+    if (!burst) return p.build();
     const u = ((hitNowMs(clock.value, grid.value) % BURST_PERIOD_MS) + BURST_PERIOD_MS) % BURST_PERIOD_MS;
     const x = compNowX(u, inX0, outX0, sPx, burstWinMs);
     p.moveTo(x, COMP_TOP_ROW);
     p.lineTo(x, hw - COMP_BOT_ROW);
-    return p;
+    return p.build();
   }, [burst, clock, grid, burstWinMs, inX0, outX0, sPx, hw]);
   /** …and the same moment through the GR graph, while the note plays through the compressor; always shown,
    *  waiting at the graph's left edge before (the GR graph is under OUT), at its right edge after. */
   const burstNowGr = useDerivedValue(() => {
-    const p = Skia.Path.Make();
-    if (!burst) return p;
+    const p = Skia.PathBuilder.Make();
+    if (!burst) return p.build();
     const u = ((hitNowMs(clock.value, grid.value) % BURST_PERIOD_MS) + BURST_PERIOD_MS) % BURST_PERIOD_MS;
     const t = compNowOut(u, burstWinMs);
     const x = gx0 + (t >= 0 ? t : u < COMP_DRY_LEAD_MS ? 0 : burstWinMs) * sPx;
     p.moveTo(x, COMP_GR_Y0);
     p.lineTo(x, COMP_GR_Y0 + plotH);
-    return p;
+    return p.build();
   }, [burst, clock, grid, burstWinMs, gx0, sPx, plotH]);
   /** The GR graph's grid: 5 dB lines, and a division every COMP_GR_DIV_MS back from NOW. */
   /** NO FULL GR LINE (owner 2026-12-04: RATIO moved "the threshold line" in the GR graph; "this is not usual on

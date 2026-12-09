@@ -60,14 +60,14 @@ export function hornBox(row: SaxRow, padL = 140, padR = 160): ViewBox {
 
 /** Concentric radiation arcs round a point, opening along `dir` (2-D). */
 function rings(c: [number, number], dir: [number, number], r0: number, n: number, gap: number, spread = 1.1): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   const a0 = Math.atan2(dir[1], dir[0]);
   for (let i = 0; i < n; i++) {
     const r = r0 + i * gap;
     const rect = Skia.XYWHRect(c[0] - r, c[1] - r, 2 * r, 2 * r);
     p.addArc(rect, ((a0 - spread) * 180) / Math.PI, (2 * spread * 180) / Math.PI);
   }
-  return p;
+  return p.build();
 }
 
 const uv = (p: Vec3): [number, number] => [p.x, p.y];
@@ -75,13 +75,13 @@ const uv = (p: Vec3): [number, number] => [p.x, p.y];
 /** The air column's bracket: a dashed line along the tube, reed → u. */
 function columnPath(row: SaxRow, uEnd: number): SkPath {
   const P = portraitOf(row);
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   for (let u = 0; u <= uEnd; u += 6) {
     const q = onTube(P, u, 180, 20);
     if (u === 0) p.moveTo(q.x, q.y);
     else p.lineTo(q.x, q.y);
   }
-  return p;
+  return p.build();
 }
 
 /** The radiation for a fingering: paths for strong, weaker and faint rings. */
@@ -260,16 +260,16 @@ export function ConeShapes({ w, h, n, swing, accessibilityLabel }: { w: number; 
   const box: ViewBox = { u0: -60, u1: 1060, v0: -260, v1: 330 };
   const xf = useMemo(() => fitXform('side', box, w, h, 6), [w, h]);
   const geo = useMemo(() => {
-    const cone = make();
+    const cone = Skia.PathBuilder.Make();
     cone.moveTo(0, 210);
     cone.lineTo(1000, 130);
     cone.lineTo(1000, 290);
     cone.close();
-    const axis = make();
+    const axis = Skia.PathBuilder.Make();
     axis.moveTo(0, 0);
     axis.lineTo(1000, 0);
-    const curve = make();
-    const fill = make();
+    const curve = Skia.PathBuilder.Make();
+    const fill = Skia.PathBuilder.Make();
     fill.moveTo(0, 0);
     for (let i = 0; i <= 200; i++) {
       const x = i / 200;
@@ -280,7 +280,7 @@ export function ConeShapes({ w, h, n, swing, accessibilityLabel }: { w: number; 
     }
     fill.lineTo(1000, 0);
     fill.close();
-    const env = make();
+    const env = Skia.PathBuilder.Make();
     for (const sgn of [1, -1]) {
       for (let i = 0; i <= 200; i++) {
         const x = i / 200;
@@ -289,7 +289,7 @@ export function ConeShapes({ w, h, n, swing, accessibilityLabel }: { w: number; 
         else env.lineTo(x * 1000, y);
       }
     }
-    return { cone, axis, curve, fill, env };
+    return { cone: cone.build(), axis: axis.build(), curve: curve.build(), fill: fill.build(), env: env.build() };
   }, [n, swing]);
   const nodes = coneNodes(n);
   const vent = n === 2 ? 500 : null;

@@ -814,14 +814,14 @@ function aboveV(v0: number): SkPath {
  */
 function hornZone(a: FamArmPlan, shirt: SkPath): SkPath {
   const F0 = a.f0;
-  const z = Skia.Path.Make();
-  if (!F0) return z;
+  const z = Skia.PathBuilder.Make();
+  if (!F0) return z.build();
   const sg = a.arm.elbow.u >= F0.u ? 1 : -1;
   const u0 = Math.min(F0.u + sg * 6, F0.u - sg * 80);
   const u1 = Math.max(F0.u + sg * 6, F0.u - sg * 80);
   z.addRect(Skia.XYWHRect(u0, F0.v - 110, u1 - u0, 110 + 4));
   const sil = a.handElsewhere ? null : familyHandSilhouette(a.hand);
-  const minus = op(z, shirt, PathOp.Difference);
+  const minus = op(z.build(), shirt, PathOp.Difference);
   return sil ? op(minus, sil, PathOp.Difference) : minus;
 }
 

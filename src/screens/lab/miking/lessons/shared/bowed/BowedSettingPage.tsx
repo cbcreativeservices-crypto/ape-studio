@@ -77,17 +77,17 @@ const make = () => Skia.Path.Make();
 
 export function MusicStand() {
   const p = useMemo(() => {
-    const desk = make();
+    const desk = Skia.PathBuilder.Make();
     desk.addRRect(Skia.RRectXY(Skia.XYWHRect(-60, -250, 120, 500), 10, 10));
-    const lip = make();
+    const lip = Skia.PathBuilder.Make();
     lip.addRRect(Skia.RRectXY(Skia.XYWHRect(42, -250, 22, 500), 6, 6));
-    const legs = make();
+    const legs = Skia.PathBuilder.Make();
     for (let k = 0; k < 3; k++) {
       const a = (k * 2 * Math.PI) / 3 + Math.PI / 6;
       legs.moveTo(0, 0);
       legs.lineTo(Math.cos(a) * 260, Math.sin(a) * 260);
     }
-    return { desk, lip, legs };
+    return { desk: desk.build(), lip: lip.build(), legs: legs.build() };
   }, []);
   return (
     <>
@@ -134,7 +134,7 @@ export function GrandPiano() {
     // The case outline (one side to the other, clockwise from the front
     // bass corner).
     const outline = (sy = 1) => {
-      const c = make();
+      const c = Skia.PathBuilder.Make();
       c.moveTo(0, 0);
       c.lineTo(L * 0.95, 0);
       c.cubicTo(L * 1.0, 0, L * 1.012, Wd * 0.17 * sy, L * 0.975, Wd * 0.29 * sy);
@@ -142,7 +142,7 @@ export function GrandPiano() {
       c.cubicTo(L * 0.53, Wd * 0.69 * sy, L * 0.48, Wd * sy, L * 0.31, Wd * sy);
       c.lineTo(0, Wd * sy);
       c.close();
-      return c;
+      return c.build();
     };
     const caseP = outline();
     // The bentside's x at y (inside the rim), for the strings' far ends.
@@ -153,7 +153,7 @@ export function GrandPiano() {
       return L * 0.31;
     };
     // The soundboard: the case less a 45 mm rim.
-    const board = make();
+    const board = Skia.PathBuilder.Make();
     board.moveTo(60, 45);
     board.lineTo(L * 0.94, 45);
     board.cubicTo(L * 0.975, 45, L * 0.985, Wd * 0.17, L * 0.955, Wd * 0.28);
@@ -163,8 +163,8 @@ export function GrandPiano() {
     board.close();
     // The plate: just inside the board, from the pin block back; its
     // openings over the soundboard (even-odd), between the struts.
-    const plate = make();
-    plate.addPath(board);
+    const plate = Skia.PathBuilder.Make();
+    plate.addPath(board.build());
     const holes: [number, number, number, number][] = [
       [0.3, 0.22, 0.2, 0.15],
       [0.55, 0.2, 0.16, 0.12],
@@ -172,38 +172,38 @@ export function GrandPiano() {
       [0.32, 0.6, 0.13, 0.17],
       [0.5, 0.48, 0.07, 0.07],
     ];
-    for (const [cx, cy, rx, ry] of holes) plate.addOval(Skia.XYWHRect(L * (cx - rx / 2), Wd * (cy - ry / 2), L * rx, Wd * ry));
+    for (const [cx, cy, rx, ry] of holes) plate.addOval(Skia.XYWHRect(L * (cx - rx / 2), Wd * (cy - ry / 2), L * rx, Wd * ry), false, 1);
     plate.setFillType(FillType.EvenOdd);
     // The tuning-pin field across the front (a strip of pins on the plate's
     // pin-block flange).
-    const pins = make();
+    const pins = Skia.PathBuilder.Make();
     for (let i = 0; i < 70; i++) {
       const y = 80 + (i * (Wd - 160)) / 69;
       pins.addCircle(140 + (i % 2) * 18, y, 4.5);
     }
     // The dampers: a row of felt blocks over the strings behind the pins
     // (none on the top treble).
-    const dampers = make();
+    const dampers = Skia.PathBuilder.Make();
     for (let i = 0; i < 46; i++) {
       const y = 90 + (i * (Wd * 0.8 - 90)) / 45;
       dampers.addRRect(Skia.RRectXY(Skia.XYWHRect(255, y - 9, 34, 18), 3, 3));
     }
     // The strings: trebles straight back to the hitch pins inside the
     // bentside; the bass section overstrung, fanned across toward the tail.
-    const treble = make();
+    const treble = Skia.PathBuilder.Make();
     for (let i = 0; i < 44; i++) {
       const y = Wd * 0.3 + (i * (Wd * 0.68 - 80)) / 43;
       treble.moveTo(170, y);
       treble.lineTo(rimX(y) - 95, y);
     }
-    const bass = make();
+    const bass = Skia.PathBuilder.Make();
     for (let i = 0; i < 16; i++) {
       const y0 = 75 + i * 22;
       bass.moveTo(170, y0);
       bass.lineTo(L * 0.9 - i * 12, Wd * 0.08 + i * 26);
     }
     // The bass bridge and the long (treble) bridge on the soundboard.
-    const bridges = make();
+    const bridges = Skia.PathBuilder.Make();
     bridges.moveTo(L * 0.86, Wd * 0.08);
     bridges.cubicTo(L * 0.88, Wd * 0.2, L * 0.86, Wd * 0.33, L * 0.82, Wd * 0.4);
     bridges.moveTo(L * 0.74, Wd * 0.3);
@@ -211,26 +211,26 @@ export function GrandPiano() {
     // The keyboard: 52 naturals from A0, 36 sharps (none after B or E).
     const NAT = 23.5;
     const y0 = (Wd - 52 * NAT) / 2;
-    const naturals = make();
-    const sharps = make();
+    const naturals = Skia.PathBuilder.Make();
+    const sharps = Skia.PathBuilder.Make();
     const names = ['A', 'B', 'C', 'D', 'E', 'F', 'G'];
     for (let i = 0; i < 52; i++) {
       naturals.addRect(Skia.XYWHRect(-150, y0 + i * NAT + 0.6, 150, NAT - 1.2));
       const n = names[i % 7];
       if (i < 51 && n !== 'B' && n !== 'E') sharps.addRRect(Skia.RRectXY(Skia.XYWHRect(-150, y0 + (i + 1) * NAT - 6.8, 95, 13.6), 2, 2));
     }
-    const cheeks = make();
+    const cheeks = Skia.PathBuilder.Make();
     cheeks.addRRect(Skia.RRectXY(Skia.XYWHRect(-160, 0, 170, y0 - 4), 10, 10));
     cheeks.addRRect(Skia.RRectXY(Skia.XYWHRect(-160, y0 + 52 * NAT + 4, 170, Wd - (y0 + 52 * NAT) - 4), 10, 10));
-    const fallboard = make();
+    const fallboard = Skia.PathBuilder.Make();
     fallboard.addRect(Skia.XYWHRect(0, y0 - 4, 60, 52 * NAT + 8));
     // The lid at ~50° on its long prop, hinged on the spine (y = 0): its
     // outline foreshortened across by cos 50°.
     const lid = outline(Math.cos(50 * DEG));
-    const prop = make();
+    const prop = Skia.PathBuilder.Make();
     prop.moveTo(L * 0.6, Wd * 0.64);
     prop.lineTo(L * 0.62, Wd * 0.52);
-    return { caseP, board, plate, pins, dampers, treble, bass, bridges, naturals, sharps, cheeks, fallboard, lid, prop, L, Wd };
+    return { caseP, board: board.build(), plate: plate.build(), pins: pins.build(), dampers: dampers.build(), treble: treble.build(), bass: bass.build(), bridges: bridges.build(), naturals: naturals.build(), sharps: sharps.build(), cheeks: cheeks.build(), fallboard: fallboard.build(), lid, prop: prop.build(), L, Wd };
   }, []);
   return (
     <>
@@ -269,21 +269,21 @@ export function GrandPiano() {
 /** A main stereo pair on a tall stand, from above: tripod, bar, two mics. */
 export function MainPair() {
   const p = useMemo(() => {
-    const legs = make();
+    const legs = Skia.PathBuilder.Make();
     for (let k = 0; k < 3; k++) {
       const a = (k * 2 * Math.PI) / 3 + Math.PI / 6;
       legs.moveTo(0, 0);
       legs.lineTo(Math.cos(a) * 300, Math.sin(a) * 300);
     }
-    const bar = make();
+    const bar = Skia.PathBuilder.Make();
     bar.moveTo(0, -140);
     bar.lineTo(0, 140);
-    const mics = make();
+    const mics = Skia.PathBuilder.Make();
     for (const s of [-1, 1]) {
       mics.moveTo(-20, s * 120);
       mics.lineTo(-20 - 130 * Math.cos(45 * DEG), s * (120 + 130 * Math.sin(45 * DEG)));
     }
-    return { legs, bar, mics };
+    return { legs: legs.build(), bar: bar.build(), mics: mics.build() };
   }, []);
   return (
     <>
@@ -361,14 +361,14 @@ export function BowedPlan({ w, h, cfg, box, scene, wedges, items, highlight, onT
   const hatch = useMemo(() => hatchFor(box), [box]);
   const shown = bowedShown(cfg, scene);
   const floor = useMemo(() => {
-    const p = make();
+    const p = Skia.PathBuilder.Make();
     p.addRect(Skia.XYWHRect(box.u0, box.v0, box.u1 - box.u0, box.v1 - box.v0));
-    return p;
+    return p.build();
   }, [box]);
   const room = useMemo(() => {
-    const p = make();
+    const p = Skia.PathBuilder.Make();
     p.addRect(Skia.XYWHRect(box.u0 + 60, box.v0 + 60, box.u1 - box.u0 - 120, box.v1 - box.v0 - 120));
-    return p;
+    return p.build();
   }, [box]);
   const sel = cfg.objects.find((o) => o.id === highlight) ?? null;
   const selItem = items.find((i) => i.id === highlight);
@@ -415,9 +415,9 @@ export function BowedPlan({ w, h, cfg, box, scene, wedges, items, highlight, onT
     const at = sel ? sel.at : wedges.find((x) => x.id === highlight)?.p;
     const r = sel ? sel.r : 330;
     if (!at) return null;
-    const p = make();
+    const p = Skia.PathBuilder.Make();
     p.addCircle(at.x, 'z' in at ? at.z : 0, r + 40);
-    return p;
+    return p.build();
   })();
   return (
     <View style={{ width: w, height: h }}>
@@ -431,7 +431,7 @@ export function BowedPlan({ w, h, cfg, box, scene, wedges, items, highlight, onT
             <LinearGradient start={vec(box.u0, box.v0)} end={vec(box.u1, box.v1)} colors={scene === 'studio' ? ['#2a2420', '#1a1613'] : ['#1d1e22', '#121316']} />
           </Path>
           {scene === 'studio' ? <Path path={room} style="stroke" strokeWidth={60} color="#3a332c" opacity={0.9} /> : null}
-          {scene === 'stage' ? <Path path={(() => { const p = make(); p.moveTo(box.u1 - 220, box.v0); p.lineTo(box.u1 - 220, box.v1); return p; })()} style="stroke" strokeWidth={audienceLit ? 34 : 10} color="#ffc64d" opacity={audienceLit ? 1 : 0.35}><DashPathEffect intervals={[60, 40]} /></Path> : null}
+          {scene === 'stage' ? <Path path={(() => { const p = Skia.PathBuilder.Make(); p.moveTo(box.u1 - 220, box.v0); p.lineTo(box.u1 - 220, box.v1); return p.build(); })()} style="stroke" strokeWidth={audienceLit ? 34 : 10} color="#ffc64d" opacity={audienceLit ? 1 : 0.35}><DashPathEffect intervals={[60, 40]} /></Path> : null}
           {shown.map((o) => (
             <Group key={o.id} transform={[{ translateX: o.at.x }, { translateY: o.at.z }, { rotate: (o.yaw ?? 0) * DEG }]}>
               {o.kind === 'stand' ? (

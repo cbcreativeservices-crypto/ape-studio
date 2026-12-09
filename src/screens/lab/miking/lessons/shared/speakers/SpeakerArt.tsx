@@ -322,7 +322,7 @@ function buildSection(c: CabDraw, view: 'side' | 'top'): CabSectionBuilt {
   // The bend of an angled front (side view); a plain front has none.
   const bend = view === 'side' ? Math.max(v0 + P, Math.min(v1 - P, c.centre.y)) : 0;
   // Interior seen through the cut (the far half's inner faces).
-  const interior = make();
+  const interior = Skia.PathBuilder.Make();
   const backInner = c.back === 'open' && view === 'top' ? x0 : x0 + P;
   interior.moveTo(backInner, v0 + P);
   interior.lineTo(front(v0 + P) - P, v0 + P);
@@ -332,13 +332,14 @@ function buildSection(c: CabDraw, view: 'side' | 'top'): CabSectionBuilt {
   interior.close();
   // Cut faces: the two panels across the cut, and the back (closed: whole;
   // open: a top and a bottom rail in the side view, nothing at y = 0).
-  const panelsCut = make();
+  const panelsCutB = Skia.PathBuilder.Make();
   const tf = front(v0);
-  panelsCut.moveTo(x0, v0);
-  panelsCut.lineTo(tf, v0);
-  panelsCut.lineTo(front(v0 + P), v0 + P);
-  panelsCut.lineTo(x0, v0 + P);
-  panelsCut.close();
+  panelsCutB.moveTo(x0, v0);
+  panelsCutB.lineTo(tf, v0);
+  panelsCutB.lineTo(front(v0 + P), v0 + P);
+  panelsCutB.lineTo(x0, v0 + P);
+  panelsCutB.close();
+  const panelsCut = panelsCutB.build();
   rect(panelsCut, x0, v1 - P, 0, v1);
   const RAIL = 90;
   if (c.back === 'closed') rect(panelsCut, x0, v0 + P, x0 + P, v1 - P);
@@ -374,11 +375,11 @@ function buildSection(c: CabDraw, view: 'side' | 'top'): CabSectionBuilt {
     if (c.back === 'closed') seg(plyLines, x0 + t, v0 + P, x0 + t, v1 - P);
   }
   // The covering on the outside faces, and protective corners (cosmetic).
-  const covering = make();
+  const covering = Skia.PathBuilder.Make();
   covering.moveTo(x0 - 2, v1 + 2);
   covering.lineTo(x0 - 2, v0 - 2);
   covering.lineTo(tf + 1, v0 - 2);
-  const corners = make();
+  const corners = Skia.PathBuilder.Make();
   for (const [cx, cv, sx, sv] of [
     [x0, v0, 1, 1],
     [x0, v1, 1, -1],
@@ -391,7 +392,7 @@ function buildSection(c: CabDraw, view: 'side' | 'top'): CabSectionBuilt {
     corners.close();
   }
   // The grille cloth: a thin woven band proud of the baffle, on a frame.
-  const cloth = make();
+  const cloth = Skia.PathBuilder.Make();
   cloth.moveTo(front(v0 + P) + gx - 2.5, v0 + P);
   cloth.lineTo(front(v0 + P) + gx, v0 + P);
   cloth.lineTo(gx, bend);
@@ -407,7 +408,7 @@ function buildSection(c: CabDraw, view: 'side' | 'top'): CabSectionBuilt {
   // The speakers in section (the 4×12's upper one tilted with the front).
   const deg = c.spec.angledTop?.mm ?? 0;
   const drivers = cut.map((d) => ({ v: d.v, x: front(d.v), off: d.off, s: d.sec, chord: d.chord, active: d.active, paths: speakerPaths(d.sec, d.chord), tilt: view === 'side' && d.v < c.centre.y && deg ? -deg : 0 }));
-  return { floor, floorEdge, shadow, interior, panelsCut, plyLines, covering, baffle, cloth, clothWeave, corners, drivers, axisEnd: 1000 };
+  return { floor, floorEdge, shadow, interior: interior.build(), panelsCut: panelsCutB.build(), plyLines, covering: covering.build(), baffle, cloth: cloth.build(), clothWeave, corners: corners.build(), drivers, axisEnd: 1000 };
 }
 
 function getSection(kind: CabKind, back: Back, view: 'side' | 'top'): CabSectionBuilt {
@@ -491,14 +492,14 @@ export function CabSection({ kind, back, view, showAxis = true }: { kind: CabKin
 
 function TopHandle({ x0, x1, y }: { x0: number; x1: number; y: number }) {
   const hx = (x0 + x1) / 2;
-  const strap = make();
+  const strap = Skia.PathBuilder.Make();
   strap.moveTo(hx - 92, y - 6);
   strap.cubicTo(hx - 70, y - 26, hx + 70, y - 26, hx + 92, y - 6);
   const caps = [rrect(make(), hx - 108, y - 10, hx - 80, y + 1, 4), rrect(make(), hx + 80, y - 10, hx + 108, y + 1, 4)];
   return (
     <Group>
-      <Path path={strap} style="stroke" strokeWidth={9} strokeCap="round" color="#0d0b0a" />
-      <Path path={strap} style="stroke" strokeWidth={6} strokeCap="round" color="#3a302b" />
+      <Path path={strap.build()} style="stroke" strokeWidth={9} strokeCap="round" color="#0d0b0a" />
+      <Path path={strap.build()} style="stroke" strokeWidth={6} strokeCap="round" color="#3a302b" />
       {caps.map((p, i) => (
         <Path key={i} path={p}>
           <LinearGradient start={vec(0, y - 10)} end={vec(0, y)} colors={[...SPK.corner]} />
@@ -521,7 +522,7 @@ function buildFront(c: CabDraw): FrontBuilt {
   for (let u = z0 + inset + 4; u < z1 - inset; u += 8) seg(weave, u, y0 + inset, u, y1 - inset);
   for (let v = y0 + inset + 4; v < y1 - inset; v += 8) seg(weave, z0 + inset, v, z1 - inset, v);
   const piping = rrect(make(), z0 + inset - 3, y0 + inset - 3, z1 - inset + 3, y1 - inset + 3, 8);
-  const corners = make();
+  const corners = Skia.PathBuilder.Make();
   for (const [cu, cv, su, sv] of [
     [z0, y0, 1, 1],
     [z1, y0, -1, 1],
@@ -536,7 +537,7 @@ function buildFront(c: CabDraw): FrontBuilt {
   const h = c.horn;
   const horn = h ? rrect(make(), h.z - h.w / 2, h.y - h.h / 2, h.z + h.w / 2, h.y + h.h / 2, 6) : null;
   const hornThroat = h ? rrect(make(), h.z - h.w * 0.18, h.y - h.h * 0.18, h.z + h.w * 0.18, h.y + h.h * 0.18, 3) : null;
-  return { box, cloth, weave, piping, corners, horn, hornThroat };
+  return { box, cloth, weave, piping, corners: corners.build(), horn, hornThroat };
 }
 
 /** One speaker face-on (local: centre at 0, 0). */

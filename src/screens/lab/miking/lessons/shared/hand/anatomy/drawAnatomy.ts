@@ -33,12 +33,12 @@ const CUFF_GAP = 16;
 /* ── 2-D primitives ── */
 
 function capsule(a: P2, b: P2, ra: number, rb: number): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   const d = Math.hypot(b.u - a.u, b.v - a.v);
   if (d <= Math.abs(ra - rb) + 0.5) {
     const big = ra >= rb ? { c: a, r: ra } : { c: b, r: rb };
     p.addCircle(big.c.u, big.c.v, big.r);
-    return p;
+    return p.build();
   }
   const th = Math.atan2(b.v - a.v, b.u - a.u);
   const ph = Math.acos((ra - rb) / d);
@@ -52,12 +52,12 @@ function capsule(a: P2, b: P2, ra: number, rb: number): SkPath {
   p.lineTo(a2[0], a2[1]);
   p.arcToOval(Skia.XYWHRect(a.u - ra, a.v - ra, ra * 2, ra * 2), (th - ph) * deg, -(360 - 2 * ph * deg), false);
   p.close();
-  return p;
+  return p.build();
 }
 function circle(c: P2, r: number): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   p.addCircle(c.u, c.v, r);
-  return p;
+  return p.build();
 }
 function boundsHold(outer: SkPath, inner: SkPath): boolean {
   const a = outer.computeTightBounds();
@@ -98,9 +98,9 @@ const inter = (a: SkPath, b: SkPath): SkPath => Skia.Path.MakeFromOp(a, b, PathO
 
 /** A smooth closed outline through points (Catmull–Rom as cubics). */
 function smoothClosed(pts: P2[], tension = 0.5): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   const n = pts.length;
-  if (n < 3) return p;
+  if (n < 3) return p.build();
   const at = (i: number) => pts[(i + n) % n];
   p.moveTo(pts[0].u, pts[0].v);
   for (let i = 0; i < n; i++) {
@@ -112,15 +112,15 @@ function smoothClosed(pts: P2[], tension = 0.5): SkPath {
     p.cubicTo(p1.u + (q.u - p0.u) * k, p1.v + (q.v - p0.v) * k, q.u - (p3.u - p1.u) * k, q.v - (p3.v - p1.v) * k, q.u, q.v);
   }
   p.close();
-  return p;
+  return p.build();
 }
 /** An open smooth stroke (Catmull–Rom, the ends held). */
 function curveOpen(pts: P2[]): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   p.moveTo(pts[0].u, pts[0].v);
   if (pts.length === 2) {
     p.lineTo(pts[1].u, pts[1].v);
-    return p;
+    return p.build();
   }
   const n = pts.length;
   const at = (i: number) => pts[Math.max(0, Math.min(n - 1, i))];
@@ -132,7 +132,7 @@ function curveOpen(pts: P2[]): SkPath {
     const k = 1 / 6;
     p.cubicTo(p1.u + (q.u - p0.u) * k, p1.v + (q.v - p0.v) * k, q.u - (p3.u - p1.u) * k, q.v - (p3.v - p1.v) * k, q.u, q.v);
   }
-  return p;
+  return p.build();
 }
 /** The convex hull of picture points (monotone chain). */
 function hull(points: P2[]): P2[] {
@@ -216,7 +216,7 @@ function trimAtCuff(path: SkPath, w: P2, fore: number): SkPath {
   const s = Math.sin(fore);
   const P = (x: number, y: number) => [w.u + x * c - y * s, w.v + x * s + y * c] as const;
   const back = -CUFF_GAP;
-  const q = make();
+  const q = Skia.PathBuilder.Make();
   const a = P(back, -400);
   const b = P(back, 400);
   const d = P(back - 600, 400);
@@ -226,7 +226,7 @@ function trimAtCuff(path: SkPath, w: P2, fore: number): SkPath {
   q.lineTo(d[0], d[1]);
   q.lineTo(e[0], e[1]);
   q.close();
-  return minus(path, q);
+  return minus(path, q.build());
 }
 
 /**
@@ -311,9 +311,9 @@ export function handLayers(sk: HandSkeleton, view: HandView, opts: DrawOpts = {}
   // Its depth: its centre, brought forward by the palm's half-thickness when
   // a face (back or palm) turns to the viewer.
   const palmDepth = D(pc) + Math.abs(facing(f.z)) * (HAND.thick / 2 + 2);
-  const palmLines = make();
-  const palmGlints = make();
-  const palmSoft = make();
+  const palmLines = Skia.PathBuilder.Make();
+  const palmGlints = Skia.PathBuilder.Make();
+  const palmSoft = Skia.PathBuilder.Make();
   if (facing(f.z) > 0.35 || (opts.v2 && facing(f.z) > -0.2)) {
     // The back of the hand: soft light on each knuckle head, and the soft
     // valleys between the metacarpals running back from between the
@@ -346,9 +346,9 @@ export function handLayers(sk: HandSkeleton, view: HandView, opts: DrawOpts = {}
       path: palmPath,
       depth: palmDepth,
       back: behindOf(pc),
-      lines: palmLines,
-      glints: palmGlints,
-      soft: palmSoft,
+      lines: palmLines.build(),
+      glints: palmGlints.build(),
+      soft: palmSoft.build(),
       nail: null,
     },
   ];
@@ -390,7 +390,7 @@ export function handLayers(sk: HandSkeleton, view: HandView, opts: DrawOpts = {}
         shapes.push(capsule(P(h3.add(a, h3.mul(dir, L * 0.5))), P(tip), (ra + rb) * 0.5, rb * 0.82));
       }
       const path = unionAll(shapes);
-      const lines = make();
+      const lines = Skia.PathBuilder.Make();
       // Creases over a joint whose back faces the viewer: the middle joint's
       // two short folds, the end joint's one (curved round the finger).
       if (k > 0 && !isThumb) {
@@ -447,7 +447,7 @@ export function handLayers(sk: HandSkeleton, view: HandView, opts: DrawOpts = {}
         path,
         depth: D(midD),
         back: behindOf(midD),
-        lines,
+        lines: lines.build(),
         nail,
       });
     }
@@ -462,7 +462,7 @@ export function handLayers(sk: HandSkeleton, view: HandView, opts: DrawOpts = {}
     for (const back of [true, false]) {
       const bs = bones.filter((b) => b.digit === di && b.back === back);
       if (!bs.length) continue;
-      const lines = make();
+      const lines = Skia.PathBuilder.Make();
       let nail: SkPath | null = null;
       for (const b of bs) {
         lines.addPath(b.lines);
@@ -474,7 +474,7 @@ export function handLayers(sk: HandSkeleton, view: HandView, opts: DrawOpts = {}
         path: unionAll(bs.map((b) => b.path)),
         depth: bs.reduce((s2, b) => s2 + b.depth, 0) / bs.length,
         back,
-        lines,
+        lines: lines.build(),
         glints: make(),
         soft: make(),
         nail,
@@ -548,8 +548,8 @@ export function handAsMass(L: HandLayers): {
   lines: SkPath;
   nails: SkPath;
 } {
-  const lines = make();
-  const nails = make();
+  const lines = Skia.PathBuilder.Make();
+  const nails = Skia.PathBuilder.Make();
   for (const back of [true, false]) {
     const group = L.parts.filter((p) => p.back === back);
     for (let i = 0; i < group.length; i++) {
@@ -570,12 +570,12 @@ export function handAsMass(L: HandLayers): {
       }
     }
   }
-  return { path: L.front, behind: L.behind, lines, nails };
+  return { path: L.front, behind: L.behind, lines: lines.build(), nails: nails.build() };
 }
 
 /** Open strokes minus what lies under a covering outline (sampled). */
 function clipStroke(s: SkPath, cover: SkPath): SkPath {
-  const out = make();
+  const out = Skia.PathBuilder.Make();
   const it = Skia.ContourMeasureIter(s, false, 1);
   let guard = 0;
   for (let c = it.next(); c && guard < 256; c = it.next(), guard++) {
@@ -586,7 +586,7 @@ function clipStroke(s: SkPath, cover: SkPath): SkPath {
     for (let i = 0; i <= n; i++) {
       const pt2 = c.getPosTan((i / n) * L);
       const pos = pt2?.[0];
-      if (!pos || typeof pos.x !== 'number') return out;
+      if (!pos || typeof pos.x !== 'number') return out.build();
       const keep = !cover.contains(pos.x, pos.y);
       if (keep && !open) {
         out.moveTo(pos.x, pos.y);
@@ -595,7 +595,7 @@ function clipStroke(s: SkPath, cover: SkPath): SkPath {
       else open = false;
     }
   }
-  return out;
+  return out.build();
 }
 
 /** The light and shade of one part (its lit crescent toward the upper left,

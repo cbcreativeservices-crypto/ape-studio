@@ -58,9 +58,9 @@ export function BroadcastCameraRig({ view, cam, floor }: { view: ViewId; cam: Br
  *  top edge, from `from` mm out). */
 export function FrameWedge({ view, cam, reach, headTop, show = 'all' }: { view: ViewId; cam: BroadcastCamera; reach: number; headTop?: Vec3; show?: 'all' | 'lines' }) {
   const p = useMemo(() => {
-    const edges = make();
-    const area = make();
-    const band = make();
+    const edges = Skia.PathBuilder.Make();
+    const area = Skia.PathBuilder.Make();
+    const band = Skia.PathBuilder.Make();
     const rays = frameEdgeRays(cam, view, reach);
     const L = cam.lens;
     for (const r of rays) {
@@ -95,7 +95,7 @@ export function FrameWedge({ view, cam, reach, headTop, show = 'all' }: { view: 
       band.lineTo(b0.x, b0.y);
       band.close();
     }
-    return { edges, area, band };
+    return { edges: edges.build(), area: area.build(), band: band.build() };
   }, [view, cam, reach, headTop]);
   return (
     <Group>

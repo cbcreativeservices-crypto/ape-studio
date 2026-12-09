@@ -29,7 +29,7 @@ type SkPathT = ReturnType<typeof Skia.Path.Make>;
 const make = () => Skia.Path.Make();
 
 function hatch(x0: number, y0: number, x1: number, y1: number, step: number): SkPathT {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   const w = x1 - x0;
   const h = y1 - y0;
   for (let d = -h; d < w; d += step) {
@@ -38,7 +38,7 @@ function hatch(x0: number, y0: number, x1: number, y1: number, step: number): Sk
     p.moveTo(x0 + d + h, y0);
     p.lineTo(x0 + d, y1);
   }
-  return p;
+  return p.build();
 }
 
 function buildRibbon(r: number, len: number, cross: number) {

@@ -32,7 +32,7 @@ const built: Partial<Record<ViewId, ReturnType<typeof buildSide> | ReturnType<ty
    enough to seat one in front of the PA). */
 function buildSide() {
   const floor = rect(make(), ROOM.back, KIT_FLOOR_Y, ROOM.front, KIT_FLOOR_Y + 40);
-  const boards = make();
+  const boards = Skia.PathBuilder.Make();
   for (let x = ROOM.back + 180; x < ROOM.front; x += 180) {
     boards.moveTo(x, KIT_FLOOR_Y + 2);
     boards.lineTo(x, KIT_FLOOR_Y + 38);
@@ -51,14 +51,14 @@ function buildSide() {
   const door = rect(make(), ROOM.back, yAt(2100), ROOM.back + 50, KIT_FLOOR_Y, 4);
   const pa = make();
   rect(pa, PA.x - PA.d / 2, yAt(PA.h1), PA.x + PA.d / 2, yAt(PA.h0), 12);
-  const paStand = make();
+  const paStand = Skia.PathBuilder.Make();
   paStand.moveTo(PA.x, yAt(PA.h0));
   paStand.lineTo(PA.x, KIT_FLOOR_Y - 120);
   paStand.moveTo(PA.x, KIT_FLOOR_Y - 120);
   paStand.lineTo(PA.x - 260, KIT_FLOOR_Y);
   paStand.moveTo(PA.x, KIT_FLOOR_Y - 120);
   paStand.lineTo(PA.x + 260, KIT_FLOOR_Y);
-  return { kind: 'side' as const, floor, boards, ceiling, walls, front, panels, frontPanels, door, pa, paStand };
+  return { kind: 'side' as const, floor, boards: boards.build(), ceiling, walls, front, panels, frontPanels, door, pa, paStand: paStand.build() };
 }
 
 function buildTop() {
@@ -71,10 +71,10 @@ function buildTop() {
   const front = make();
   rect(front, ROOM.front, ROOM.left - WALL, ROOM.front + WALL, ROOM.right + WALL);
   // LIVE: the stage's downstage edge, and the way to the house beyond it
-  const lip = make();
+  const lip = Skia.PathBuilder.Make();
   lip.moveTo(ROOM.front, ROOM.left - WALL);
   lip.lineTo(ROOM.front, ROOM.right + WALL);
-  const arrows = make();
+  const arrows = Skia.PathBuilder.Make();
   // two arrows, the AUDIENCE word between them (the plan names it there)
   for (const z of [-1500, 1500]) {
     arrows.moveTo(ROOM.front + 120, z);
@@ -84,7 +84,7 @@ function buildTop() {
     arrows.lineTo(ROOM.front + 370, z + 50);
   }
   const floor = rect(make(), ROOM.back, ROOM.left, ROOM.front, ROOM.right);
-  const boards = make();
+  const boards = Skia.PathBuilder.Make();
   for (let z = ROOM.left + 160; z < ROOM.right; z += 160) {
     boards.moveTo(ROOM.back, z);
     boards.lineTo(ROOM.front, z);
@@ -97,14 +97,14 @@ function buildTop() {
   const frontPanels = make();
   for (let z = ROOM.left + 500; z < ROOM.right - 600; z += 1100) rect(frontPanels, ROOM.front - 70, z, ROOM.front, z + 600, 10);
   // The door leaf (open into the room) and its swing.
-  const leaf = make();
+  const leaf = Skia.PathBuilder.Make();
   leaf.moveTo(ROOM.back, ROOM.door.z1);
   leaf.lineTo(ROOM.back + ROOM.door.swing, ROOM.door.z1);
-  const swing = make();
+  const swing = Skia.PathBuilder.Make();
   swing.addArc(Skia.XYWHRect(ROOM.back - ROOM.door.swing, ROOM.door.z1 - ROOM.door.swing, 2 * ROOM.door.swing, 2 * ROOM.door.swing), 270, 90);
   const pa = make();
   for (const s of [-1, 1]) rect(pa, PA.x - PA.d / 2, s * PA.z - PA.w / 2, PA.x + PA.d / 2, s * PA.z + PA.w / 2, 14);
-  return { kind: 'top' as const, walls, front, lip, arrows, floor, boards, panels, frontPanels, leaf, swing, pa };
+  return { kind: 'top' as const, walls, front, lip: lip.build(), arrows: arrows.build(), floor, boards: boards.build(), panels, frontPanels, leaf: leaf.build(), swing: swing.build(), pa };
 }
 
 function sideOf() {

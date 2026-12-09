@@ -41,7 +41,7 @@ const built: Partial<Record<ViewId, Built>> = {};
 
 function buildTop() {
   // The goblet's outline from above: x = ±r(s) along the axis (v = z).
-  const body = make();
+  const body = Skia.PathBuilder.Make();
   const N = 80;
   for (let i = 0; i <= N; i++) {
     const s = (T_LEN * i) / N;
@@ -55,7 +55,7 @@ function buildTop() {
   }
   body.close();
   // Carved rings (decorative grooves, drawing default) across the body.
-  const grooves = make();
+  const grooves = Skia.PathBuilder.Make();
   for (const f of [0.38, 0.41, 0.82, 0.85]) {
     const s = f * T_LEN;
     const r = radiusAt(s);
@@ -63,55 +63,55 @@ function buildTop() {
     grooves.quadTo(0, zOf(s) - 6, r - 3, zOf(s));
   }
   // The head, edge-on but tilted: a thin ellipse at the wide end.
-  const head = make();
-  head.addOval(Skia.XYWHRect(-T_R, T_H0.z - T_R * SIN_T, 2 * T_R, 2 * T_R * SIN_T + 0.01));
-  const lip = make();
-  lip.addOval(Skia.XYWHRect(-T_R - 4, T_H0.z - T_R * SIN_T - 3, 2 * T_R + 8, 2 * T_R * SIN_T + 6));
+  const head = Skia.PathBuilder.Make();
+  head.addOval(Skia.XYWHRect(-T_R, T_H0.z - T_R * SIN_T, 2 * T_R, 2 * T_R * SIN_T + 0.01), false, 1);
+  const lip = Skia.PathBuilder.Make();
+  lip.addOval(Skia.XYWHRect(-T_R - 4, T_H0.z - T_R * SIN_T - 3, 2 * T_R + 8, 2 * T_R * SIN_T + 6), false, 1);
   // The lower opening at the foot (an ellipse seen from above).
   const rf = radiusAt(T_LEN);
-  const opening = make();
-  opening.addOval(Skia.XYWHRect(-rf + 8, zOf(T_LEN) - 10, 2 * rf - 16, 18));
-  const shadow = make();
+  const opening = Skia.PathBuilder.Make();
+  opening.addOval(Skia.XYWHRect(-rf + 8, zOf(T_LEN) - 10, 2 * rf - 16, 18), false, 1);
+  const shadow = Skia.PathBuilder.Make();
   shadow.addRRect(Skia.RRectXY(Skia.XYWHRect(-T_R + 30, zOf(T_LEN) - 10, 2 * T_R, T_LEN * COS_T + 30), 60, 60));
   // (The player is the shared figure — tonbakPose / PlayerFigure. The old
   // line-art player and its circle head were dead code; removed in the head
   // fix 2026-10-08.)
-  return { kind: 'top' as const, body, grooves, head, lip, opening, shadow };
+  return { kind: 'top' as const, body: body.build(), grooves: grooves.build(), head: head.build(), lip: lip.build(), opening: opening.build(), shadow: shadow.build() };
 }
 
 function buildSide() {
   // Seen from the player's right the drum is nearly end-on: the union of the
   // goblet's cross-sections (circles of r(s) round the axis, foreshortened by
   // the tilt) — the bowl, and the foot peeking out below it.
-  const sil = make();
+  const sil = Skia.PathBuilder.Make();
   const N = 40;
   for (let i = 0; i <= N; i++) {
     const s = (T_LEN * i) / N;
     const r = radiusAt(s);
-    sil.addOval(Skia.XYWHRect(-r, yOf(s) - r * COS_T, 2 * r, 2 * r * COS_T));
+    sil.addOval(Skia.XYWHRect(-r, yOf(s) - r * COS_T, 2 * r, 2 * r * COS_T), false, 1);
   }
   // The overlapping cross-sections fill as one shape (non-zero winding); the
   // outline is a wide stroke drawn UNDER the fill, so only the outer edge
   // shows (no path ops: the web backend has no simplify).
-  const silhouette = sil;
-  const head = make();
-  head.addOval(Skia.XYWHRect(-T_R, T_H0.y - T_R * COS_T, 2 * T_R, 2 * T_R * COS_T));
-  const rim = make();
-  rim.addOval(Skia.XYWHRect(-T_R + 10, T_H0.y - (T_R - 10) * COS_T, 2 * (T_R - 10), 2 * (T_R - 10) * COS_T));
-  const floor = make();
+  const silhouette = sil.build();
+  const head = Skia.PathBuilder.Make();
+  head.addOval(Skia.XYWHRect(-T_R, T_H0.y - T_R * COS_T, 2 * T_R, 2 * T_R * COS_T), false, 1);
+  const rim = Skia.PathBuilder.Make();
+  rim.addOval(Skia.XYWHRect(-T_R + 10, T_H0.y - (T_R - 10) * COS_T, 2 * (T_R - 10), 2 * (T_R - 10) * COS_T), false, 1);
+  const floor = Skia.PathBuilder.Make();
   floor.addRect(Skia.XYWHRect(-3000, 0, 6000, 600));
-  const floorEdge = make();
+  const floorEdge = Skia.PathBuilder.Make();
   floorEdge.moveTo(-3000, 0);
   floorEdge.lineTo(3000, 0);
   // The chair the shared figure sits on (the old line-art player and its
   // circle head were dead code; removed in the head fix 2026-10-08).
-  const chair = make();
+  const chair = Skia.PathBuilder.Make();
   chair.addRRect(Skia.RRectXY(Skia.XYWHRect(-640, -560, 380, 40), 10, 10));
   chair.moveTo(-620, -520);
   chair.lineTo(-620, 0);
   chair.moveTo(-290, -520);
   chair.lineTo(-290, 0);
-  return { kind: 'side' as const, silhouette, head, rim, floor, floorEdge, chair };
+  return { kind: 'side' as const, silhouette, head: head.build(), rim: rim.build(), floor: floor.build(), floorEdge: floorEdge.build(), chair: chair.build() };
 }
 
 function getBuilt(view: ViewId): Built {

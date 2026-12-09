@@ -80,12 +80,12 @@ const PICK = ['#7a3a1a', '#4a200c'];
 
 /** A tapered limb: the hull of two circles (a, ra) and (b, rb). */
 function capsule(a: Pt, b: Pt, ra: number, rb: number): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   const d = dist(a, b);
   if (d <= Math.abs(ra - rb) + 0.5) {
     const big = ra >= rb ? { c: a, r: ra } : { c: b, r: rb };
     p.addCircle(big.c.u, big.c.v, big.r);
-    return p;
+    return p.build();
   }
   const th = Math.atan2(b.v - a.v, b.u - a.u);
   const ph = Math.acos((ra - rb) / d);
@@ -100,7 +100,7 @@ function capsule(a: Pt, b: Pt, ra: number, rb: number): SkPath {
   p.lineTo(a2[0], a2[1]);
   p.arcToOval(Skia.XYWHRect(a.u - ra, a.v - ra, ra * 2, ra * 2), (th - ph) * deg, -(360 - 2 * ph * deg), false);
   p.close();
-  return p;
+  return p.build();
 }
 
 /** A chain of tapered segments through joints with radii, as one outline. */
@@ -160,7 +160,7 @@ function union(...ps: (SkPath | null)[]): SkPath {
 
 /** A smooth closed outline through points (Catmull-Rom as cubics). */
 function smooth(points: Pt[], tension = 0.5): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   const n = points.length;
   const at = (i: number) => points[(i + n) % n];
   p.moveTo(points[0].u, points[0].v);
@@ -173,16 +173,16 @@ function smooth(points: Pt[], tension = 0.5): SkPath {
     p.cubicTo(p1.u + (p2.u - p0.u) * k, p1.v + (p2.v - p0.v) * k, p2.u - (p3.u - p1.u) * k, p2.v - (p3.v - p1.v) * k, p2.u, p2.v);
   }
   p.close();
-  return p;
+  return p.build();
 }
 
 /** An open smooth stroke through points (Catmull-Rom, ends held). */
 function curve(points: Pt[]): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   p.moveTo(points[0].u, points[0].v);
   if (points.length === 2) {
     p.lineTo(points[1].u, points[1].v);
-    return p;
+    return p.build();
   }
   const n = points.length;
   const at = (i: number) => points[Math.max(0, Math.min(n - 1, i))];
@@ -194,7 +194,7 @@ function curve(points: Pt[]): SkPath {
     const k = 1 / 6;
     p.cubicTo(p1.u + (p2.u - p0.u) * k, p1.v + (p2.v - p0.v) * k, p2.u - (p3.u - p1.u) * k, p2.v - (p3.v - p1.v) * k, p2.u, p2.v);
   }
-  return p;
+  return p.build();
 }
 
 /** A point in a hand's own frame (x along the hand from the wrist, y across). */
@@ -270,9 +270,9 @@ export function Emerging({ emerge, path, children }: { emerge: Emerge | null; pa
   const outside = useMemo(() => {
     if (!emerge) return null;
     const r = path.getBounds();
-    const q = make();
+    const q = Skia.PathBuilder.Make();
     q.addRect(Skia.XYWHRect(r.x - 80, r.y - 80, r.width + 160, r.height + 160));
-    return Skia.Path.MakeFromOp(q, emerge.from, PathOp.Difference);
+    return Skia.Path.MakeFromOp(q.build(), emerge.from, PathOp.Difference);
   }, [emerge, path]);
   if (!emerge) return <>{children}</>;
   return (
@@ -312,10 +312,10 @@ function FigureMassCore({ path, tone, far = false, contour = 2.2, quiet = null, 
   // figure's silhouette) the contour is the full line.
   const clips = useMemo(() => {
     if (!quiet && !soft) return null;
-    const r = make();
+    const r = Skia.PathBuilder.Make();
     r.addRect(Skia.XYWHRect(own.x - 50, own.y - 50, own.width + 100, own.height + 100));
     const hush = quiet && soft ? union(quiet, soft) : (quiet ?? soft)!;
-    const hard = Skia.Path.MakeFromOp(r, hush, PathOp.Difference) ?? null;
+    const hard = Skia.Path.MakeFromOp(r.build(), hush, PathOp.Difference) ?? null;
     const fold = soft ? (quiet ? Skia.Path.MakeFromOp(soft, quiet, PathOp.Difference) : soft) : null;
     const lit = hard ? Skia.Path.MakeFromOp(path, hard, PathOp.Intersect) : null;
     return { hard, fold, lit };
@@ -388,7 +388,7 @@ export function headFront(c: Pt, r: number, neckV: number): HeadPaths {
   const right = [P(0, -118), P(52, -108), P(77, -70), P(81, -26), P(77, 8), P(71, 42), P(58, 75), P(34, 99), P(0, 108)];
   const outline = [...right, ...right.slice(1, -1).reverse().map((q) => pt(2 * c.u - q.u, q.v))];
   const skull = smooth(outline, 0.55);
-  const line = make();
+  const line = Skia.PathBuilder.Make();
   line.addPath(skull);
   // The neck: a thick, squared column from the jaw to the collar.
   const nb = (neckV - c.v) / k;
@@ -411,7 +411,7 @@ export function headFront(c: Pt, r: number, neckV: number): HeadPaths {
   // neck down into the collar, one outline.
   const ears = [-1, 1].map((s) => smooth([P(s * 70, -10), P(s * 90, -8), P(s * 96, 14), P(s * 88, 40), P(s * 70, 44)], 0.6));
   const fill = union(skull, ...ears, capsule(P(0, 80), P(0, nb - 6), 46 * k, 50 * k));
-  return { line, fill };
+  return { line: line.build(), fill };
 }
 
 /**
@@ -429,7 +429,7 @@ export function headProfile(c: Pt, r: number, neckV: number, facing: number): He
   // closes it).
   const back = [P(58, 96), P(84, 66), P(102, 18), P(100, -36), P(80, -86), P(40, -114), P(-6, -120), P(-46, -106), P(-70, -78)];
   const face = [P(-70, -78), P(-80, -44), P(-83, -30), P(-76, -20), P(-84, -6), P(-94, 10), P(-104, 26), P(-92, 33), P(-83, 34), P(-88, 44), P(-81, 52), P(-87, 60), P(-77, 68), P(-81, 80), P(-70, 92), P(-52, 98), P(-36, 100)];
-  const line = make();
+  const line = Skia.PathBuilder.Make();
   line.addPath(curve(back));
   line.addPath(curve(face));
   // The jaw: from under the chin back and up toward the ear.
@@ -450,7 +450,7 @@ export function headProfile(c: Pt, r: number, neckV: number, facing: number): He
   // The neck leans forward from the collar to the skull and joins it behind
   // the jaw (under the ear), never as a stalk under the chin.
   const fill = union(smooth([...back, ...face.slice(1), P(-4, 96)], 0.5), capsule(P(12, 84), P(18, nb - 6), 50 * k, 52 * k));
-  return { line, fill };
+  return { line: line.build(), fill };
 }
 
 /**
@@ -470,7 +470,7 @@ export function headAbove(c: Pt, r: number): HeadPaths {
   const k = r / 110;
   const P = (x: number, y: number) => pt(c.u + x * k, c.v + y * k);
   const skull = smooth([P(0, -98), P(62, -80), P(80, -10), P(70, 60), P(36, 92), P(0, 98), P(-36, 92), P(-70, 60), P(-80, -10), P(-62, -80)], 0.55);
-  const line = make();
+  const line = Skia.PathBuilder.Make();
   line.addPath(skull);
   for (const s of [-1, 1]) line.addPath(curve([P(s * 76, -12), P(s * 86, -4), P(s * 88, 14), P(s * 78, 24)]));
   line.addPath(curve([P(-12, 92), P(0, 114), P(12, 92)]));
@@ -479,7 +479,7 @@ export function headAbove(c: Pt, r: number): HeadPaths {
   // close to the skull: ≈ 8 mm out, ≈ 35 mm long, angled a little back.
   const ears = [-1, 1].map((s) => smooth([P(s * 72, -14), P(s * 86, -6), P(s * 88, 14), P(s * 76, 24)], 0.6));
   const nose = smooth([P(-12, 88), P(0, 114), P(12, 88)], 0.5);
-  return { line, fill: union(skull, ...ears, nose) };
+  return { line: line.build(), fill: union(skull, ...ears, nose) };
 }
 
 /**
@@ -583,15 +583,15 @@ export function drawHand3(sk: HandSkeleton, view: HandView, opts: { fore?: numbe
   // The knuckle row across the back of the hand, when its back is toward the viewer.
   if (toViewer(f.o, f.z) > 0.3) {
     const row = sk.fingers.map((dg) => P(h3.add(dg.joints[0], h3.add(h3.mul(f.z, 11), h3.mul(f.x, -6)))));
-    const kr = make();
+    const kr = Skia.PathBuilder.Make();
     kr.addPath(curve(row));
-    edgeOver(kr, (q) => front.contains(q.u, q.v), lines);
+    edgeOver(kr.build(), (q) => front.contains(q.u, q.v), lines);
   }
   for (const dg of sk.fingers) {
     if (toViewer(dg.joints[1], dg.dorsal[1]) > 0.35) lines.addPath(crease(P(dg.joints[0]), P(dg.joints[1]), 0.97, dg.r[1] * 0.6, 1.5));
   }
   // The nails: on each digit's last bone, its back toward the viewer.
-  const nails = make();
+  const nailsB = Skia.PathBuilder.Make();
   for (const dg of digits) {
     const n = dg.dorsal[2];
     const facing = toViewer(dg.joints[3], n);
@@ -615,8 +615,9 @@ export function drawHand3(sk: HandSkeleton, view: HandView, opts: { fore?: numbe
       const across = Math.sin(t) * hw * (Math.cos(t) > 0 ? 0.92 : 1);
       ring.push(P(h3.add(c, h3.add(h3.mul(ax, along), h3.mul(acr, across)))));
     }
-    nails.addPath(smooth(ring, 0.5));
+    nailsB.addPath(smooth(ring, 0.5));
   }
+  const nails = nailsB.build();
   const nailsIn = Skia.Path.MakeFromOp(nails, front, PathOp.Intersect) ?? nails;
   return { path: front, behind, lines, nails: nailsIn };
 }
@@ -658,7 +659,7 @@ function pickPath(pick: { a: V3; b: V3; tip: V3 }, view: HandView, hand: SkPath)
     const r = view(q);
     return pt(r.u, r.v);
   };
-  const pk = make();
+  const pk = Skia.PathBuilder.Make();
   const a = P(pick.a);
   const b = P(pick.b);
   const t = P(pick.tip);
@@ -666,15 +667,15 @@ function pickPath(pick: { a: V3; b: V3; tip: V3 }, view: HandView, hand: SkPath)
   pk.quadTo((a.u + b.u) / 2 + (a.u + b.u - 2 * t.u) * 0.15, (a.v + b.v) / 2 + (a.v + b.v - 2 * t.v) * 0.15, b.u, b.v);
   pk.lineTo(t.u, t.v);
   pk.close();
-  return Skia.Path.MakeFromOp(pk, hand, PathOp.Difference) ?? pk;
+  return Skia.Path.MakeFromOp(pk.build(), hand, PathOp.Difference) ?? pk.build();
 }
 
 /** Both hands' nails as one path. */
 function joinedNails(a: HandShape | null, b: HandShape | null): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   if (a?.nails) p.addPath(a.nails);
   if (b?.nails) p.addPath(b.nails);
-  return p;
+  return p.build();
 }
 
 /** The convex hull of picture points (monotone chain). */
@@ -792,7 +793,7 @@ function trimAtCuff(path: SkPath, w: Pt, fore: number): SkPath {
   const s = Math.sin(fore);
   const P = (x: number, y: number) => [w.u + x * c - y * s, w.v + x * s + y * c] as const;
   const back = -ARM.cuffGap;
-  const q = make();
+  const q = Skia.PathBuilder.Make();
   const a = P(back, -400);
   const b = P(back, 400);
   const d = P(back - 600, 400);
@@ -802,7 +803,7 @@ function trimAtCuff(path: SkPath, w: Pt, fore: number): SkPath {
   q.lineTo(d[0], d[1]);
   q.lineTo(e[0], e[1]);
   q.close();
-  return Skia.Path.MakeFromOp(path, q, PathOp.Difference) ?? path;
+  return Skia.Path.MakeFromOp(path, q.build(), PathOp.Difference) ?? path;
 }
 
 /** A wrist bends at most ≈ 70° from the forearm's line (flexion/extension
@@ -843,7 +844,7 @@ export function handShape(h: Hand, fore?: number, foreLen?: number): HandShape {
 
   const L = local(h);
   const W = BODY.handW / 2;
-  const lines = make();
+  const lines = Skia.PathBuilder.Make();
   if (h.kind === 'grip') {
     // A loose FIST seen from its back: the palm, the four proximal phalanges
     // running forward to a row of rounded middle knuckles (the rest of each
@@ -872,7 +873,7 @@ export function handShape(h: Hand, fore?: number, foreLen?: number): HandShape {
     lines.addPath(crease(tj[1], tj[2], 0.92, 9, 2));
     lines.addPath(crease(tj[2], tj[3], 0.62, 6, -1.5));
     const pick: SkPath | null = null;
-    return { path: union(wristOf(L, h, fore), palm, ...folded, ...fist, thumb.path), lines, pick, bar: null, thumbBehind: null };
+    return { path: union(wristOf(L, h, fore), palm, ...folded, ...fist, thumb.path), lines: lines.build(), pick, bar: null, thumbBehind: null };
   }
   if (h.kind === 'fret' && h.board) {
     // Seen from the front: the heel of the palm below the neck, the fingers
@@ -928,7 +929,7 @@ export function handShape(h: Hand, fore?: number, foreLen?: number): HandShape {
     lines.addPath(curve([pt(kLo - 6, knuckleV + 12), pt(cu, knuckleV + 6), pt(kHi + 8, knuckleV + 12)]));
     const tu = (tips[0] + tips[1]) / 2 + 10;
     const thumb = capsule(pt(tu - 8, bd.v - bd.half + 6), pt(tu + 6, bd.v - bd.half - 16), 11.5, 10);
-    return { path: union(wrist, palm, ...fingers), lines, pick: null, bar: null, thumbBehind: thumb };
+    return { path: union(wrist, palm, ...fingers), lines: lines.build(), pick: null, bar: null, thumbBehind: thumb };
   }
   if (h.kind === 'bar' && h.board) {
     // A steel bar across the strings, the hand resting over it, three fingers
@@ -939,9 +940,9 @@ export function handShape(h: Hand, fore?: number, foreLen?: number): HandShape {
       h.board.half > 20
         ? capsule(pt(bu, bv - h.board.half), pt(bu, bv + h.board.half), 11, 11)
         : (() => {
-            const p = make();
+            const p = Skia.PathBuilder.Make();
             p.addCircle(bu, bv, h.board.half);
-            return p;
+            return p.build();
           })();
     const centre = h.board.half > 20 ? pt(bu + 8, bv - 2) : pt(bu, bv - 34);
     const toC = angleOf(h.wrist, centre);
@@ -954,7 +955,7 @@ export function handShape(h: Hand, fore?: number, foreLen?: number): HandShape {
       return limb([a, lerp(a, b, 0.55), b], [10, 9, 7.5]);
     });
     lines.addPath(crease(root, fingersEnd, 0.55, 16, 2));
-    return { path: union(palm, ...fingers), lines, pick: null, bar, thumbBehind: null };
+    return { path: union(palm, ...fingers), lines: lines.build(), pick: null, bar, thumbBehind: null };
   }
   if (h.kind === 'bow') {
     // THE BOW HOLD from the side (owner 2026-10-10: the bow hand read as a flat
@@ -991,7 +992,7 @@ export function handShape(h: Hand, fore?: number, foreLen?: number): HandShape {
     }
     lines.addPath(curve([K(96, -20), K(105, -7), K(101, 8), K(93, 20)]));
     for (const d of ds) lines.addPath(crease(d.joints[1], d.joints[2], 0.12, 5.5, 1.5));
-    return { path: union(wristOf(L, h, fore, 21), palm, ...ds.map((d) => d.path)), lines, pick: null, bar: null, thumbBehind: thumb.path };
+    return { path: union(wristOf(L, h, fore, 21), palm, ...ds.map((d) => d.path)), lines: lines.build(), pick: null, bar: null, thumbBehind: thumb.path };
   }
   if (h.kind === 'keys' || h.kind === 'wrap') {
     // Seen from the side: the back of the hand arched over the keys, the
@@ -1026,9 +1027,9 @@ export function handShape(h: Hand, fore?: number, foreLen?: number): HandShape {
       if (edge) lines.addPath(edge);
     }
     lines.addPath(curve([K(96, -24), K(104, -10)]));
-    if (h.kind === 'wrap') return { path: union(wristOf(L, h, fore, 23.5), palm, ...fingers), lines, pick: null, bar: null, thumbBehind: null };
+    if (h.kind === 'wrap') return { path: union(wristOf(L, h, fore, 23.5), palm, ...fingers), lines: lines.build(), pick: null, bar: null, thumbBehind: null };
     const thumb = digit(K, 18, 10, 0.32, [40, 28, 20], [0, -0.2, 0.25], [14, 12, 10.5, 9]);
-    return { path: union(wristOf(L, h, fore, 23.5), palm, ...fingers, thumb.path), lines, pick: null, bar: null, thumbBehind: null };
+    return { path: union(wristOf(L, h, fore, 23.5), palm, ...fingers, thumb.path), lines: lines.build(), pick: null, bar: null, thumbBehind: null };
   }
   // 'above' / 'rest': the relaxed hand seen from its back — the palm, four
   // fingers lying nearly together (a hair of space between them), slightly
@@ -1044,13 +1045,13 @@ export function handShape(h: Hand, fore?: number, foreLen?: number): HandShape {
   }
   lines.addPath(crease(thumb.joints[2], thumb.joints[3], 0.06, 7, 1.5));
   // Seen from its back, every digit shows its nail (pass 3: suggested at close range).
-  const nails = make();
+  const nails = Skia.PathBuilder.Make();
   for (const d of [...fingers, thumb]) {
     const n = nail2D(d.joints[2], d.joints[3], d === thumb ? 9.6 : FINGERS[fingers.indexOf(d)].r[3]);
     if (n) nails.addPath(n);
   }
   const path = union(wristOf(L, h, fore), palm, ...fingers.map((d) => d.path), thumb.path);
-  return { path, lines, pick: null, bar: null, thumbBehind: null, nails: Skia.Path.MakeFromOp(nails, path, PathOp.Intersect) ?? nails };
+  return { path, lines: lines.build(), pick: null, bar: null, thumbBehind: null, nails: Skia.Path.MakeFromOp(nails.build(), path, PathOp.Intersect) ?? nails.build() };
 }
 
 /** A nail on a digit's last bone seen from its back (a → b toward the tip):
@@ -1091,7 +1092,7 @@ function nail2D(a: Pt, b: Pt, rTip: number): SkPath | null {
  */
 export function neckHand(tips: Pt[], a: Pt, b: Pt, elbow: Pt): { wrist: Pt; dir: number; behind: SkPath; front: SkPath; lines: SkPath } {
   const V = (p: Pt, da: number, db: number) => pt(p.u + a.u * da + b.u * db, p.v + a.v * da + b.v * db);
-  const lines = make();
+  const lines = Skia.PathBuilder.Make();
   const fingers = tips.map((t, i) => {
     const f = FINGERS[i] ?? FINGERS[3];
     const k = V(t, 15, -14); // the knuckle, behind the board's edge, toward the scroll
@@ -1119,7 +1120,7 @@ export function neckHand(tips: Pt[], a: Pt, b: Pt, elbow: Pt): { wrist: Pt; dir:
   // The fingers only from the strings' line out (they rise from behind the board).
   const tm = pt(tips.reduce((q, t) => q + t.u, 0) / tips.length, tips.reduce((q, t) => q + t.v, 0) / tips.length);
   const o = V(tm, 0, -1);
-  const q = make();
+  const q = Skia.PathBuilder.Make();
   const c0 = V(o, -2000, 0);
   const c1 = V(o, 2000, 0);
   const c2 = V(o, 2000, 2000);
@@ -1130,8 +1131,8 @@ export function neckHand(tips: Pt[], a: Pt, b: Pt, elbow: Pt): { wrist: Pt; dir:
   q.lineTo(c3.u, c3.v);
   q.close();
   const all = union(...fingers.map((f) => f.path));
-  const front = Skia.Path.MakeFromOp(all, q, PathOp.Intersect) ?? all;
-  return { wrist: W, dir, behind, front, lines };
+  const front = Skia.Path.MakeFromOp(all, q.build(), PathOp.Intersect) ?? all;
+  return { wrist: W, dir, behind, front, lines: lines.build() };
 }
 
 /* ── the parts ── */
@@ -1168,9 +1169,9 @@ const TROUSER_LIGHT = FIGURE_TONES.trousers.rim;
 
 /** Several open strokes as one path (never a PathOp: those fill). */
 function joined(...ps: SkPath[]): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   for (const q of ps) p.addPath(q);
-  return p;
+  return p.build();
 }
 
 /**
@@ -1338,12 +1339,12 @@ export function splitArm(root: Pt, e: Pt, w: Pt, R: Parameters<typeof armPath>[3
   const half = (s: number) => {
     const B = 4000;
     const at = (a: number, b: number) => pt(e.u + mu * a - mv * b, e.v + mv * a + mu * b);
-    const p = make();
+    const p = Skia.PathBuilder.Make();
     const c = [at(0, -B), at(0, B), at(s * B, B), at(s * B, -B)];
     p.moveTo(c[0].u, c[0].v);
     for (const q of c.slice(1)) p.lineTo(q.u, q.v);
     p.close();
-    return p;
+    return p.build();
   };
   return { path, upperSide: half(-1), foreSide: half(1) };
 }
@@ -1391,9 +1392,9 @@ function emergeAlong(body: SkPath, root: Pt, elbow: Pt): Emerge {
  *  (it is the same cloth turning over the shoulder); further down, an arm in
  *  front of the body keeps its full contour — it really is in front. */
 function atShoulder(shirt: SkPath, sh: Pt): SkPath | null {
-  const d = make();
+  const d = Skia.PathBuilder.Make();
   d.addCircle(sh.u, sh.v, 150);
-  return Skia.Path.MakeFromOp(d, shirt, PathOp.Intersect);
+  return Skia.Path.MakeFromOp(d.build(), shirt, PathOp.Intersect);
 }
 
 /** The bounds of a whole garment (its body and sleeves): FigureMass `box`. */
@@ -1429,10 +1430,10 @@ function cuffSeam(e: Pt, w: Pt): SkPath {
  * (Folds, `SEAM_OPACITY`), clipped to the sleeve.
  */
 function sleeveFolds(s: Pt, e: Pt, w: Pt): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   const L1 = dist(s, e);
   const L2 = dist(e, w);
-  if (L1 < 90) return p; // foreshortened (seen end-on): the cloth's lines would be guesses
+  if (L1 < 90) return p.build(); // foreshortened (seen end-on): the cloth's lines would be guesses
   const d1 = pt((e.u - s.u) / L1, (e.v - s.v) / L1);
   if (L2 > 90) {
     const d2 = pt((w.u - e.u) / L2, (w.v - e.v) / L2);
@@ -1447,7 +1448,7 @@ function sleeveFolds(s: Pt, e: Pt, w: Pt): SkPath {
       p.addPath(curve([pt(e.u + bi.u * 16 - d1.u * 30, e.v + bi.v * 16 - d1.v * 30), pt(e.u + bi.u * 9, e.v + bi.v * 9), pt(e.u + bi.u * 16 + d2.u * 28, e.v + bi.v * 16 + d2.v * 28)]));
     }
   }
-  return p;
+  return p.build();
 }
 /** How strongly the sleeve's seam and creases show (they are cloth, not outlines). */
 const SEAM_OPACITY = 0.5;
@@ -1455,10 +1456,10 @@ const SEAM_OPACITY = 0.5;
 /** Trouser folds for one leg: a soft crease below the knee, a short one down
  *  the shin. */
 function legFolds(_h: Pt, k: Pt, a: Pt): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   p.addPath(crease(k, a, 0.16, BODY.kneeR * 0.45, 6));
   p.addPath(curve([lerp(k, a, 0.34), lerp(k, a, 0.66)]));
-  return p;
+  return p.build();
 }
 
 function buildFront(pose: PlayerPose): Built {
@@ -1527,7 +1528,7 @@ function buildFront(pose: PlayerPose): Built {
     return smooth([pt(f.u - 52, f.v - 4), pt(f.u - 46, f.v - 62), pt(f.u, f.v - 80), pt(f.u + 46, f.v - 62), pt(f.u + 54 + s * 6, f.v - 4)], 0.45);
   });
   // Shirt details: the collar, the placket and its buttons, the cuffs.
-  const lines = make();
+  const lines = Skia.PathBuilder.Make();
   lines.addPath(curve([pt(n.u - 50, n.v - 6), pt(n.u - 20, n.v + 30), pt(n.u, n.v + 44)]));
   lines.addPath(curve([pt(n.u + 50, n.v - 6), pt(n.u + 20, n.v + 30), pt(n.u, n.v + 44)]));
   lines.addPath(curve([pt(n.u, n.v + 44), pt(n.u + 2, waistV), pt(n.u, hipV + 24)]));
@@ -1543,17 +1544,18 @@ function buildFront(pose: PlayerPose): Built {
   void cuff; // no cuff seam stroke (owner 2026-10-10: read as a welt)
   // The belt across the waist (the shirt tucked in), over the hips.
   const beltV = hipV - 38;
-  const beltBand = make();
-  beltBand.addRect(Skia.XYWHRect(pose.hipR.u - 120, beltV - 16, pose.hipL.u - pose.hipR.u + 240, 32));
+  const beltBandB = Skia.PathBuilder.Make();
+  beltBandB.addRect(Skia.XYWHRect(pose.hipR.u - 120, beltV - 16, pose.hipL.u - pose.hipR.u + 240, 32));
+  const beltBand = beltBandB.build();
   const belt = Skia.Path.MakeFromOp(beltBand, torso, PathOp.Intersect) ?? beltBand;
   // The shirt is tucked in: below the belt the trousers show.
-  const below = make();
+  const below = Skia.PathBuilder.Make();
   below.addRect(Skia.XYWHRect(pose.hipR.u - 400, beltV + 12, pose.hipL.u - pose.hipR.u + 800, 600));
-  const shirt = Skia.Path.MakeFromOp(torso, below, PathOp.Difference) ?? torso;
+  const shirt = Skia.Path.MakeFromOp(torso, below.build(), PathOp.Difference) ?? torso;
   const head = intoCollar(headFront(pose.head.c, pose.head.r, n.v), torso);
   const hR = handShape(pose.handR, angleOf(pose.elbowR, pose.handR.wrist), dist(pose.elbowR, pose.handR.wrist));
   const hL = handShape(pose.handL, angleOf(pose.elbowL, pose.handL.wrist), dist(pose.elbowL, pose.handL.wrist));
-  const handLines = make();
+  const handLines = Skia.PathBuilder.Make();
   handLines.addPath(hR.lines);
   handLines.addPath(hL.lines);
   const nails = joinedNails(hR, hL);
@@ -1592,9 +1594,9 @@ function buildFront(pose: PlayerPose): Built {
   const shadow =
     pose.floor !== null
       ? (() => {
-          const p = make();
-          p.addOval(Skia.XYWHRect(n.u - 300, pose.floor! - 22, 600, 44));
-          return p;
+          const p = Skia.PathBuilder.Make();
+          p.addOval(Skia.XYWHRect(n.u - 300, pose.floor! - 22, 600, 44), false, 1);
+          return p.build();
         })()
       : null;
   const foldsBehind = [
@@ -1609,9 +1611,9 @@ function buildFront(pose: PlayerPose): Built {
     shoes: shoes.map((path) => ({ path, tone: 'shoe' as const })),
     foldsBehind,
     foldsFront,
-    handLines,
+    handLines: handLines.build(),
     nails,
-    shirtLines: lines,
+    shirtLines: lines.build(),
     shirtLinesFront: linesFront,
     buttons,
     belt,
@@ -1679,7 +1681,7 @@ function buildAbove(pose: PlayerPose): Built {
   const head = headAbove(pose.head.c, pose.head.r);
   const hR = handShape(pose.handR, angleOf(pose.elbowR, pose.handR.wrist), dist(pose.elbowR, pose.handR.wrist));
   const hL = handShape(pose.handL, angleOf(pose.elbowL, pose.handL.wrist), dist(pose.elbowL, pose.handL.wrist));
-  const handLines = make();
+  const handLines = Skia.PathBuilder.Make();
   handLines.addPath(hR.lines);
   handLines.addPath(hL.lines);
   const nails = joinedNails(hR, hL);
@@ -1697,11 +1699,11 @@ function buildAbove(pose: PlayerPose): Built {
     { path: hL.path, tone: 'skin' },
   ];
   const bars = [hR.bar, hL.bar].filter((b): b is SkPath => !!b).map((b) => ({ path: b, box: boxOf(b) }));
-  const lines = make();
+  const lines = Skia.PathBuilder.Make();
   // The collar seen from above, round the base of the neck; the shoulder
   // seams and the shoulder blades' fold.
   lines.addPath(curve([pt(n.u - 70, n.v - 10), pt(n.u, n.v + 34), pt(n.u + 70, n.v - 10)]));
-  const blades = make();
+  const blades = Skia.PathBuilder.Make();
   blades.addPath(curve([pt(n.u - 120, n.v - 70), pt(n.u - 40, n.v - 96), pt(n.u + 40, n.v - 96), pt(n.u + 120, n.v - 70)]));
   return {
     behind,
@@ -1712,13 +1714,13 @@ function buildAbove(pose: PlayerPose): Built {
     // out past the knees (the foot well clear of the neck, > 260 mm).
     shoes: shoes.filter((_, i) => dist(i === 0 ? pose.footR : pose.footL, n) > 260).map((path) => ({ path, tone: 'shoe' as const })),
     foldsBehind: [
-      { path: blades, light: SHIRT_LIGHT, clip: torso },
+      { path: blades.build(), light: SHIRT_LIGHT, clip: torso },
       { path: sleeveFolds(sL, pose.elbowL, pose.handL.wrist), light: SHIRT_LIGHT, clip: armL },
     ],
     foldsFront: [{ path: sleeveFolds(sR, pose.elbowR, pose.handR.wrist), light: SHIRT_LIGHT }],
-    handLines,
+    handLines: handLines.build(),
     nails,
-    shirtLines: lines,
+    shirtLines: lines.build(),
     shirtLinesFront: make(),
     buttons: [],
     belt: null,
@@ -1824,7 +1826,7 @@ function buildSide(pose: PlayerPose): Built {
   const handLines = hR.lines;
   const nails = joinedNails(hR, null);
   // Details: the collar, the belt at the waist, the cuff of the near arm.
-  const lines = make();
+  const lines = Skia.PathBuilder.Make();
   lines.addPath(curve([along(1.04, -40), along(0.98, 10), along(1.0, 50)]));
   const b0 = along(0.12, 130);
   const b1 = along(0.12, -150);
@@ -1832,17 +1834,17 @@ function buildSide(pose: PlayerPose): Built {
     const th = Math.atan2(b1.v - b0.v, b1.u - b0.u);
     const ox = -Math.sin(th) * 16;
     const oy = Math.cos(th) * 16;
-    const p = make();
+    const p = Skia.PathBuilder.Make();
     p.moveTo(b0.u + ox, b0.v + oy);
     p.lineTo(b1.u + ox, b1.v + oy);
     p.lineTo(b1.u - ox, b1.v - oy);
     p.lineTo(b0.u - ox, b0.v - oy);
     p.close();
-    return Skia.Path.MakeFromOp(p, torso, PathOp.Intersect) ?? p;
+    return Skia.Path.MakeFromOp(p.build(), torso, PathOp.Intersect) ?? p.build();
   })();
   // The shirt is tucked in: nothing of it below the belt.
   const tuck = (() => {
-    const q = make();
+    const q = Skia.PathBuilder.Make();
     const a = along(0.12, 400);
     const b = along(0.12, -400);
     const c = along(-3, -400);
@@ -1852,7 +1854,7 @@ function buildSide(pose: PlayerPose): Built {
     q.lineTo(c.u, c.v);
     q.lineTo(d.u, d.v);
     q.close();
-    return q;
+    return q.build();
   })();
   const shirt = Skia.Path.MakeFromOp(torso, tuck, PathOp.Difference) ?? torso;
   const linesFront = make();
@@ -1861,10 +1863,10 @@ function buildSide(pose: PlayerPose): Built {
   const shadow =
     pose.floor !== null
       ? (() => {
-          const p = make();
+          const p = Skia.PathBuilder.Make();
           const c = lerp(pose.footR, pose.footL, 0.5);
-          p.addOval(Skia.XYWHRect(Math.min(hip.u, c.u) - 160, pose.floor! - 20, Math.abs(c.u - hip.u) + 420, 40));
-          return p;
+          p.addOval(Skia.XYWHRect(Math.min(hip.u, c.u) - 160, pose.floor! - 20, Math.abs(c.u - hip.u) + 420, 40), false, 1);
+          return p.build();
         })()
       : null;
   // ONE SHIRT (figure pass 2, owner 2026-10-15): the body and both sleeves
@@ -1881,9 +1883,9 @@ function buildSide(pose: PlayerPose): Built {
   // (Pass 3: the deltoid's whole region, ≈ 120 mm round the joint — the sleeve's own rim and core shadow fade out
   // there, so its top never reads as a tube's squared end on the shoulder.)
   const shoulderQuiet = (() => {
-    const d = make();
+    const d = Skia.PathBuilder.Make();
     d.addCircle(sh.u, sh.v, 120);
-    return Skia.Path.MakeFromOp(d, torso, PathOp.Intersect);
+    return Skia.Path.MakeFromOp(d.build(), torso, PathOp.Intersect);
   })();
   const front: Mass[] = [
     // Over the shirt body the sleeve's edge is a soft fold, not a part's outline.
@@ -1905,7 +1907,7 @@ function buildSide(pose: PlayerPose): Built {
     foldsFront: [{ path: sleeveFolds(sh, pose.elbowR, pose.handR.wrist), light: SHIRT_LIGHT }],
     handLines,
     nails,
-    shirtLines: lines,
+    shirtLines: lines.build(),
     shirtLinesFront: linesFront,
     buttons: [],
     belt: beltPath,

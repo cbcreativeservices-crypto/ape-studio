@@ -31,8 +31,8 @@ const LIP = 14;
 function bowl(d: Dish): { outer: SkPath; inner: SkPath; shell: SkPath } {
   const R = d.D / 2;
   const n = 40;
-  const inner = make();
-  const outer = make();
+  const inner = Skia.PathBuilder.Make();
+  const outer = Skia.PathBuilder.Make();
   for (let k = 0; k <= n; k++) {
     const r = -R + (2 * R * k) / n;
     const u = profileZ(r, d.f);
@@ -40,7 +40,7 @@ function bowl(d: Dish): { outer: SkPath; inner: SkPath; shell: SkPath } {
     else inner.lineTo(u, r);
   }
   // The shell: the inner curve, the lip, and back along an offset curve.
-  const shell = make();
+  const shell = Skia.PathBuilder.Make();
   for (let k = 0; k <= n; k++) {
     const r = -R + (2 * R * k) / n;
     const u = profileZ(r, d.f);
@@ -63,7 +63,7 @@ function bowl(d: Dish): { outer: SkPath; inner: SkPath; shell: SkPath } {
     if (k === 0) outer.moveTo(u, r);
     else outer.lineTo(u, r);
   }
-  return { outer, inner, shell };
+  return { outer: outer.build(), inner: inner.build(), shell: shell.build() };
 }
 
 export function DishSection({ dish, windscreen = true }: { dish: Dish; windscreen?: boolean }) {
@@ -72,20 +72,20 @@ export function DishSection({ dish, windscreen = true }: { dish: Dish; windscree
     // The capsule's holder: a rod from the vertex along the axis to the capsule.
     // (it passes beside the capsule to a clamp on the capsule's body, just
     // behind the focus — the capsule faces back into the dish).
-    const rod = make();
+    const rod = Skia.PathBuilder.Make();
     rod.addRRect(Skia.RRectXY(Skia.XYWHRect(0, -19, dish.f + 34, 8), 4, 4));
     rod.addRRect(Skia.RRectXY(Skia.XYWHRect(dish.f + 24, -19, 12, 28), 3, 3));
     // The handle behind the vertex, and a pistol grip under it.
-    const handle = make();
+    const handle = Skia.PathBuilder.Make();
     handle.addRRect(Skia.RRectXY(Skia.XYWHRect(-150, -22, 150, 44), 14, 14));
-    const gripP = make();
+    const gripP = Skia.PathBuilder.Make();
     gripP.moveTo(-110, 22);
     gripP.lineTo(-70, 22);
     gripP.lineTo(-58, 170);
     gripP.quadTo(-80, 182, -104, 176);
     gripP.lineTo(-122, 34);
     gripP.close();
-    const fur = make();
+    const fur = Skia.PathBuilder.Make();
     const rnd = seeded(dish.D);
     for (let k = 0; k < 60; k++) {
       const a = rnd() * Math.PI * 2;
@@ -95,9 +95,9 @@ export function DishSection({ dish, windscreen = true }: { dish: Dish; windscree
       fur.moveTo(x, y);
       fur.lineTo(x + Math.cos(a) * (10 + rnd() * 10), y + Math.sin(a) * (10 + rnd() * 10));
     }
-    const furBody = make();
-    furBody.addOval(Skia.XYWHRect(dish.f - 46, -30, 76, 60));
-    return { ...b, rod, handle, gripP, fur, furBody };
+    const furBody = Skia.PathBuilder.Make();
+    furBody.addOval(Skia.XYWHRect(dish.f - 46, -30, 76, 60), false, 1);
+    return { ...b, rod: rod.build(), handle: handle.build(), gripP: gripP.build(), fur: fur.build(), furBody: furBody.build() };
   }, [dish]);
   const R = dish.D / 2;
   return (
@@ -141,14 +141,14 @@ export function DishWaves({ dish, fHz, reach, px }: { dish: Dish; fHz: number; r
   const g = useMemo(() => {
     const R = dish.D / 2;
     const span = R * 1.6;
-    const fronts = make();
+    const fronts = Skia.PathBuilder.Make();
     const uRim = profileZ(R, dish.f);
     // Straight fronts arriving from the right, from the rim's plane out to `reach`.
     for (let u = uRim + lam * 0.35; u < reach; u += lam) {
       fronts.moveTo(u, -span);
       fronts.lineTo(u, span);
     }
-    const rays = make();
+    const rays = Skia.PathBuilder.Make();
     if (helps) {
       for (const r of [-0.85, -0.55, -0.25, 0.25, 0.55, 0.85].map((k) => k * R)) {
         const u = profileZ(r, dish.f);
@@ -157,7 +157,7 @@ export function DishWaves({ dish, fHz, reach, px }: { dish: Dish; fHz: number; r
         rays.lineTo(dish.f, 0);
       }
     }
-    return { fronts, rays };
+    return { fronts: fronts.build(), rays: rays.build() };
   }, [dish, lam, helps, reach]);
   return (
     <Group>

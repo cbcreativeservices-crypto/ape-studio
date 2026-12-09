@@ -1198,8 +1198,8 @@ function OutsideTrain({
     // eslint-disable-next-line react-hooks/rules-of-hooks
     buckets.push(
       useDerivedValue(() => {
-        const p = Skia.Path.Make();
-        if (srcs.length === 0) return p;
+        const p = Skia.PathBuilder.Make();
+        if (srcs.length === 0) return p.build();
         const sp = srcs[0].spacing;
         const f0 = (phase.value / (2 * Math.PI)) % 1;
         const K = Math.min(400, Math.ceil(maxR / sp));
@@ -1219,7 +1219,7 @@ function OutsideTrain({
             p.addCircle(srcs[i].x, srcs[i].y, r);
           }
         }
-        return p;
+        return p.build();
       }, [phase, srcs, pxPerM, maxR, rWallPx, reachM, lvl0]),
     );
   }
@@ -3138,8 +3138,8 @@ export function GradientSceneView(p: {
 
   // Wind arrows (drawn, not text): 2 strokes near the top, length ∝ wind.
   const windPath = useMemo(() => {
-    const path = Skia.Path.Make();
-    if (Math.abs(wind) < 0.04) return path;
+    const path = Skia.PathBuilder.Make();
+    if (Math.abs(wind) < 0.04) return path.build();
     // × ts: the arrows zoom with their WIND label (QA 2026-09-26, D35.4).
     const len = (16 + 30 * Math.abs(wind)) * ts;
     const dir = wind > 0 ? 1 : -1;
@@ -3152,7 +3152,7 @@ export function GradientSceneView(p: {
       path.moveTo(xc + dir * len, yy);
       path.lineTo(xc + dir * (len - 5 * ts), yy + 3.2 * ts);
     }
-    return path;
+    return path.build();
   }, [w, wind, ts]);
 
   // The distant listener — a SMALL STANDING PERSON 150 m out (owner

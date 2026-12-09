@@ -77,8 +77,8 @@ function build() {
   rr(cheeks, 60, -622, 250, -520, 10);
   rr(cheeks, 60, 466, 250, 622, 10);
   const manuals = [rr(make(), 60, -520, 150, -362 + 36 * 23, 2), rr(make(), 150, -520, 250, -362 + 36 * 23, 2)];
-  const keyLines = make();
-  const blackKeys = make();
+  const keyLines = Skia.PathBuilder.Make();
+  const blackKeys = Skia.PathBuilder.Make();
   // Preset keys (−520 … −362), then 61 playing keys = 36 naturals × 23 mm.
   const K0 = -362;
   for (const [k0, k1] of [[60, 150], [150, 250]] as const) {
@@ -94,8 +94,8 @@ function build() {
       }
   }
   const presets = [rr(make(), 62, -518, 148, -362, 2), rr(make(), 152, -518, 248, -362, 2)];
-  const pedalNat = make();
-  const pedalSharp = make();
+  const pedalNat = Skia.PathBuilder.Make();
+  const pedalSharp = Skia.PathBuilder.Make();
   for (let i = 0; i < 15; i++) {
     const v = -462 + i * 66;
     pedalNat.addRRect(Skia.RRectXY(Skia.XYWHRect(250, v - 22, 300, 44), 6, 6));
@@ -112,7 +112,7 @@ function build() {
   const ld = LESLIE_TOP.hu - 9;
   const leslie = rr(make(), -ld - 9, -lw - 9, ld + 9, lw + 9, 14);
   const leslieTop = rr(make(), -ld + 14, -lw + 14, ld - 14, lw - 14, 8);
-  const grain = make();
+  const grain = Skia.PathBuilder.Make();
   for (let i = 0; i < 14; i++) {
     const u = -ld + 30 + i * 36 + ((i * 7) % 5);
     grain.moveTo(u, -lw + 20);
@@ -123,13 +123,13 @@ function build() {
   const chairs = makeChairsTop(chairRowFacingStage(CHAIR_ROW.u, CHAIR_ROW.v0, CHAIR_ROW.v1).filter(inAisle));
   // The studio room's walls.
   const room = rr(make(), ROOM_DRAWN.u0, ROOM_DRAWN.v0, ROOM_DRAWN.u1, ROOM_DRAWN.v1, 40);
-  const playerSpace = make();
+  const playerSpace = Skia.PathBuilder.Make();
   playerSpace.addCircle(POS.player.u, POS.player.v, PLAYER_SPACE_R);
   const organSpace = rr(make(), ORGAN_SPACE.u0, ORGAN_SPACE.v0, ORGAN_SPACE.u1, ORGAN_SPACE.v1, 60);
   const deck = rr(make(), PLAN_BOX.stage.u0, PLAN_BOX.stage.v0, DECK_EDGE_U, PLAN_BOX.stage.v1, 0);
   // the right-angle plug: its head on the panel, the cord leaving toward +v
   const inputPlug = rr(make(), AMP_INPUT.u, AMP_INPUT.v - 12, AMP_INPUT.u + AMP_INPUT.plug, AMP_INPUT.v + 16, 5);
-  return { inputPlug, head, organ, lid, cheeks, manuals, keyLines, blackKeys, presets, pedalNat, pedalSharp, pedalFrame, bench, benchLid, leslie, leslieTop, grain, chairs, room, playerSpace, organSpace, deck };
+  return { inputPlug, head, organ, lid, cheeks, manuals, keyLines: keyLines.build(), blackKeys: blackKeys.build(), presets, pedalNat: pedalNat.build(), pedalSharp: pedalSharp.build(), pedalFrame, bench, benchLid, leslie, leslieTop, grain: grain.build(), chairs, room, playerSpace: playerSpace.build(), organSpace, deck };
 }
 function getBuilt(): Built {
   return (built ??= build());
@@ -160,14 +160,14 @@ export function StagePlan({ w, h, scene, wedges, highlight, onTap, shortOf, acce
   // behind them and in its own lane to the amp's INPUT; the DI's XLR.
   const paths = useMemo(() => {
     const C = guitarCordDrawn(scene);
-    const cord = make();
+    const cord = Skia.PathBuilder.Make();
     cord.moveTo(C.from.u, C.from.v);
     for (const [c1, c2, q] of [C.turn, C.under]) cord.cubicTo(c1.u, c1.v, c2.u, c2.v, q.u, q.v);
     cord.quadTo(C.lane[0].u + 200, C.lane[0].v, C.lane[0].u, C.lane[0].v);
     for (const q of C.lane.slice(1)) cord.lineTo(q.u, q.v);
-    const xlr = make();
+    const xlr = Skia.PathBuilder.Make();
     diXlr(scene).pts.forEach((q, i) => (i ? xlr.lineTo(q.u, q.v) : xlr.moveTo(q.u, q.v)));
-    return { cord, xlr };
+    return { cord: cord.build(), xlr: xlr.build() };
   }, [scene]);
   const guitarPlug = useMemo(() => rr(make(), GUITAR_JACK.u - 9, GUITAR_JACK.v, GUITAR_JACK.u + 9, GUITAR_JACK.v + GUITAR_JACK.plug, 5), []);
   const xlrEnd = diXlrEnd(scene);
@@ -364,25 +364,25 @@ export function SignalChain({ w, h, highlight, onTap, accessibilityLabel }: { w:
   // mic cable, and the amp's direct out (amber dashes) — art pass 2026-10-10:
   // the old drawing coloured every cable as air.
   const links = useMemo(() => {
-    const instrument = make();
+    const instrument = Skia.PathBuilder.Make();
     instrument.moveTo(at.player.u + 85, 0);
     instrument.lineTo(at.amp.u - 85, 0);
-    const speaker = make();
+    const speaker = Skia.PathBuilder.Make();
     speaker.moveTo(at.amp.u + 70, 30);
     speaker.cubicTo(at.amp.u + 110, 40, at.cab.u - 120, 40, at.cab.u - 80, 30);
-    const micCable = make();
+    const micCable = Skia.PathBuilder.Make();
     micCable.moveTo(at.mic.u + 85, 0);
     micCable.lineTo(940 - 85, 0);
-    const waves = make();
+    const waves = Skia.PathBuilder.Make();
     for (const [x, r] of [[560, 30], [600, 42], [640, 54]] as const) waves.addArc(Skia.XYWHRect(x - r, -r, 2 * r, 2 * r), -40, 80);
-    const wire = make();
+    const wire = Skia.PathBuilder.Make();
     wire.moveTo(250, 50);
     wire.lineTo(250, 210);
     wire.lineTo(390, 210);
     wire.moveTo(510, 210);
     wire.lineTo(940, 210);
     wire.lineTo(940, 60);
-    return { instrument, speaker, micCable, waves, wire };
+    return { instrument: instrument.build(), speaker: speaker.build(), micCable: micCable.build(), waves: waves.build(), wire: wire.build() };
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const labels: StaticLabel[] = [
     { id: 'player', text: 'PLAYER', u: at.player.u, v: -125, align: 'center', tone: highlight === 'player' ? 'amber' : 'muted' },

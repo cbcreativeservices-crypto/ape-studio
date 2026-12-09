@@ -67,10 +67,10 @@ export function arcs(p: SkPath, cx: number, cy: number, radii: readonly number[]
 }
 /** A closed polygon from points. */
 export function poly(pts: readonly { x: number; y: number }[]): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   pts.forEach((q, i) => (i === 0 ? p.moveTo(q.x, q.y) : p.lineTo(q.x, q.y)));
   p.close();
-  return p;
+  return p.build();
 }
 /** A tripod's legs from a hub (plan or side), n legs from angle `phase`. */
 export function legs(p: SkPath, cx: number, cy: number, r0: number, r1: number, n: number, phase: number): SkPath {

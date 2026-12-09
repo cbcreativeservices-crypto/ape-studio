@@ -37,9 +37,9 @@ const GOLD = ['#fff0c2', '#e7c26a', '#b48a32', '#6e5218'];
 const PEW = ['#7a4e2c', '#5a361c', '#3a210f'];
 
 function rr(u0: number, v0: number, u1: number, v1: number, r: number): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   p.addRRect(Skia.RRectXY(Skia.XYWHRect(Math.min(u0, u1), Math.min(v0, v1), Math.abs(u1 - u0), Math.abs(v1 - v0)), r, r));
-  return p;
+  return p.build();
 }
 
 /*
@@ -62,7 +62,7 @@ function pipePaths(u: number, w: number, top: number, mouth: number, toe: number
   const mw = 0.68 * w;
   const cut = 0.25 * mw;
   const body = rr(u - w / 2, top, u + w / 2, mouth, w * 0.05);
-  const foot = make();
+  const foot = Skia.PathBuilder.Make();
   foot.moveTo(u - w / 2, mouth);
   foot.lineTo(u + w / 2, mouth);
   foot.cubicTo(u + w * 0.42, mouth + (toe - mouth) * 0.25, u + w * 0.14, toe - (toe - mouth) * 0.2, u + w * 0.1, toe);
@@ -71,28 +71,28 @@ function pipePaths(u: number, w: number, top: number, mouth: number, toe: number
   foot.close();
   // The upper lip: a flatted, pointed (bay-leaf) area over the mouth.
   const m0 = mouth - cut;
-  const upper = make();
+  const upper = Skia.PathBuilder.Make();
   upper.moveTo(u - mw / 2, m0);
   upper.cubicTo(u - mw / 2, m0 - 0.42 * w, u - 0.1 * w, m0 - 0.72 * w, u, m0 - 0.92 * w);
   upper.cubicTo(u + 0.1 * w, m0 - 0.72 * w, u + mw / 2, m0 - 0.42 * w, u + mw / 2, m0);
   upper.close();
-  const mouthP = make();
+  const mouthP = Skia.PathBuilder.Make();
   mouthP.addRect(Skia.XYWHRect(u - mw / 2, m0, mw, cut));
   // The lower lip: a shallower flat on the top of the foot.
-  const lower = make();
+  const lower = Skia.PathBuilder.Make();
   lower.moveTo(u - mw / 2, mouth);
   lower.cubicTo(u - mw / 2, mouth + 0.22 * w, u - 0.12 * w, mouth + 0.38 * w, u, mouth + 0.46 * w);
   lower.cubicTo(u + 0.12 * w, mouth + 0.38 * w, u + mw / 2, mouth + 0.22 * w, u + mw / 2, mouth);
   lower.close();
   // The burnished tin's specular streak, left of center (light upper left).
-  const sheen = make();
+  const sheen = Skia.PathBuilder.Make();
   sheen.addRRect(Skia.RRectXY(Skia.XYWHRect(u - w * 0.3, top + w * 0.25, w * 0.09, m0 - 0.95 * w - top - w * 0.3), w * 0.04, w * 0.04));
-  const topRim = make();
+  const topRim = Skia.PathBuilder.Make();
   topRim.moveTo(u - w / 2 + w * 0.05, top + w * 0.03);
   topRim.lineTo(u + w / 2 - w * 0.05, top + w * 0.03);
-  const toeP = make();
-  toeP.addOval(Skia.XYWHRect(u - w * 0.16, toe - w * 0.05, w * 0.32, w * 0.1));
-  const out = { body, foot, upper, mouth: mouthP, lower, sheen, topRim, toe: toeP };
+  const toeP = Skia.PathBuilder.Make();
+  toeP.addOval(Skia.XYWHRect(u - w * 0.16, toe - w * 0.05, w * 0.32, w * 0.1), false, 1);
+  const out = { body, foot: foot.build(), upper: upper.build(), mouth: mouthP.build(), lower: lower.build(), sheen: sheen.build(), topRim: topRim.build(), toe: toeP.build() };
   pipeCache.set(key, out);
   return out;
 }
@@ -169,7 +169,7 @@ function PipeShade({ z0, z1, n, topMid, topEdge, ceil, w }: { z0: number; z1: nu
   // point between neighbouring pipes (the carver's usual finish).
   const g = w * 0.3;
   const ps = [...pipes].sort((a, b) => a.u - b.u);
-  const shade = make();
+  const shade = Skia.PathBuilder.Make();
   shade.moveTo(ps[0].u - w / 2, ceil);
   shade.lineTo(ps[0].u - w / 2, ps[0].top - g);
   ps.forEach((q, i) => {
@@ -183,25 +183,25 @@ function PipeShade({ z0, z1, n, topMid, topEdge, ceil, w }: { z0: number; z1: nu
   shade.lineTo(last.u + w / 2, ceil);
   shade.close();
   // Piercings: staggered rows of small leaf openings (carved fretwork).
-  const holes = make();
+  const holes = Skia.PathBuilder.Make();
   const lo = Math.max(...pipes.map((q) => q.top));
   let row = 0;
   for (let y = ceil + w * 0.45; y < lo; y += w * 0.62, row++) {
     for (let z = Math.min(z0, z1) - w * 0.5 + (row % 2) * w * 0.32; z <= Math.max(z0, z1) + w * 0.5; z += w * 0.64) {
-      holes.addOval(Skia.XYWHRect(z - w * 0.11, y - w * 0.21, w * 0.22, w * 0.42));
+      holes.addOval(Skia.XYWHRect(z - w * 0.11, y - w * 0.21, w * 0.22, w * 0.42), false, 1);
     }
   }
-  const fret = make();
-  fret.addPath(shade);
-  fret.addPath(holes);
+  const fret = Skia.PathBuilder.Make();
+  fret.addPath(shade.build());
+  fret.addPath(holes.build());
   fret.setFillType(FillType.EvenOdd);
   return (
-    <Group clip={shade}>
-      <Path path={fret}>
+    <Group clip={shade.build()}>
+      <Path path={fret.build()}>
         <LinearGradient start={vec(Math.min(z0, z1), ceil)} end={vec(Math.max(z0, z1), lo)} colors={GILT} />
       </Path>
-      <Path path={holes} style="stroke" strokeWidth={w * 0.04} color="#3a2a0c" opacity={0.7} />
-      <Path path={shade} style="stroke" strokeWidth={w * 0.08} color="#3a2a0c" opacity={0.8} />
+      <Path path={holes.build()} style="stroke" strokeWidth={w * 0.04} color="#3a2a0c" opacity={0.7} />
+      <Path path={shade.build()} style="stroke" strokeWidth={w * 0.08} color="#3a2a0c" opacity={0.8} />
     </Group>
   );
 }
@@ -229,8 +229,8 @@ function OakFrame({ z0, v0, z1, v1, t }: { z0: number; v0: number; z1: number; v
         <LinearGradient start={vec(z0, v0)} end={vec(z1, v1)} colors={['#1c120a', '#120b06', '#080503']} />
       </Path>
       {/* the frame's inner edge: lit on the left stile, shadowed on the right */}
-      <Path path={(() => { const p = make(); p.moveTo(z0 + t, v1); p.lineTo(z0 + t, v0 + t); p.lineTo(z1 - t, v0 + t); return p; })()} style="stroke" strokeWidth={t * 0.12} color="#000" opacity={0.6} />
-      <Path path={(() => { const p = make(); p.moveTo(z0 + t * 0.12, v1); p.lineTo(z0 + t * 0.12, v0 + t * 0.12); return p; })()} style="stroke" strokeWidth={t * 0.08} color="#c8925a" opacity={0.45} />
+      <Path path={(() => { const p = Skia.PathBuilder.Make(); p.moveTo(z0 + t, v1); p.lineTo(z0 + t, v0 + t); p.lineTo(z1 - t, v0 + t); return p.build(); })()} style="stroke" strokeWidth={t * 0.12} color="#000" opacity={0.6} />
+      <Path path={(() => { const p = Skia.PathBuilder.Make(); p.moveTo(z0 + t * 0.12, v1); p.lineTo(z0 + t * 0.12, v0 + t * 0.12); return p.build(); })()} style="stroke" strokeWidth={t * 0.08} color="#c8925a" opacity={0.45} />
     </Group>
   );
 }
@@ -249,15 +249,15 @@ function Cornice({ z0, z1, v }: { z0: number; z1: number; v: number }): ReactEle
       <Path path={rr(z0 - 120, v - 260, z1 + 120, v - 160, 18)}>
         <LinearGradient start={vec(0, v - 260)} end={vec(0, v - 160)} colors={['#a8743f', OAK[1], OAK[3]]} />
       </Path>
-      <Path path={(() => { const p = make(); p.moveTo(z0 - 110, v - 255); p.lineTo(z1 + 110, v - 255); return p; })()} style="stroke" strokeWidth={14} color="#f3d9a0" opacity={0.55} />
+      <Path path={(() => { const p = Skia.PathBuilder.Make(); p.moveTo(z0 - 110, v - 255); p.lineTo(z1 + 110, v - 255); return p.build(); })()} style="stroke" strokeWidth={14} color="#f3d9a0" opacity={0.55} />
     </Group>
   );
 }
 
 /** Raised panels on the case base (frame-and-panel joinery). */
 function BasePanels({ z0, z1, v0, v1, n }: { z0: number; z1: number; v0: number; v1: number; n: number }): ReactElement {
-  const panels = make();
-  const bevel = make();
+  const panels = Skia.PathBuilder.Make();
+  const bevel = Skia.PathBuilder.Make();
   const gap = 90;
   const pw = (z1 - z0 - gap * (n + 1)) / n;
   for (let i = 0; i < n; i++) {
@@ -267,8 +267,8 @@ function BasePanels({ z0, z1, v0, v1, n }: { z0: number; z1: number; v0: number;
   }
   return (
     <Group>
-      <Path path={panels} style="stroke" strokeWidth={16} color="#1e1108" opacity={0.8} />
-      <Path path={bevel} style="stroke" strokeWidth={10} color="#b07a46" opacity={0.4} />
+      <Path path={panels.build()} style="stroke" strokeWidth={16} color="#1e1108" opacity={0.8} />
+      <Path path={bevel.build()} style="stroke" strokeWidth={10} color="#b07a46" opacity={0.4} />
     </Group>
   );
 }
@@ -287,10 +287,10 @@ export function OrganFacade({ hi = null }: { hi?: string | null }): ReactElement
   const Q = DIVISIONS.positive;
   // The Swell's shutters: horizontal louvres, each a board turned a little
   // open (its lit top edge, its face, the dark gap under it), on pivots.
-  const shutters = make();
-  const shutterEdges = make();
-  const gaps = make();
-  const pivots = make();
+  const shutters = Skia.PathBuilder.Make();
+  const shutterEdges = Skia.PathBuilder.Make();
+  const gaps = Skia.PathBuilder.Make();
+  const pivots = Skia.PathBuilder.Make();
   for (let y = S.y0 + 220; y < S.y1 - 140; y += 230) {
     shutters.addRRect(Skia.RRectXY(Skia.XYWHRect(S.z0 + 170, y, S.z1 - S.z0 - 340, 170), 12, 12));
     shutterEdges.moveTo(S.z0 + 180, y + 10);
@@ -310,13 +310,13 @@ export function OrganFacade({ hi = null }: { hi?: string | null }): ReactElement
       </Path>
       {/* the Swell's box above, its shutters */}
       <Oak path={rr(S.z0, S.y0, S.z1, S.y1, 30)} u0={S.z0} v0={S.y0} u1={S.z1} v1={S.y1} />
-      <Path path={gaps} color="#0a0603" />
-      <Path path={shutters}>
+      <Path path={gaps.build()} color="#0a0603" />
+      <Path path={shutters.build()}>
         <LinearGradient start={vec(0, S.y0)} end={vec(0, S.y1)} colors={['#7a5230', '#5a3a1e', '#3a2410']} />
       </Path>
-      <Path path={shutterEdges} style="stroke" strokeWidth={16} color="#d6a66a" opacity={0.45} />
-      <Path path={shutters} style="stroke" strokeWidth={10} color="#1e1108" opacity={0.8} />
-      <Path path={pivots} color="#b48a32" />
+      <Path path={shutterEdges.build()} style="stroke" strokeWidth={16} color="#d6a66a" opacity={0.45} />
+      <Path path={shutters.build()} style="stroke" strokeWidth={10} color="#1e1108" opacity={0.8} />
+      <Path path={pivots.build()} color="#b48a32" />
       {glow('org.swell', rr(S.z0, S.y0, S.z1, S.y1, 30))}
       {/* the case: the panelled base, the towers' and the bay's open frames */}
       <Oak path={rr(-H, -900, H, 0, 20)} u0={-H} v0={-900} u1={H} v1={0} />
@@ -371,7 +371,7 @@ function ConsoleSide({ x0, x1, h }: { x0: number; x1: number; h: number }): Reac
   // The near cheek (the console's side panel), cut back under the keydesk
   // for the knees, its front edge carrying the manuals' key fronts.
   const kd = x1 - 360; // the keydesk's back (manuals between kd and x1)
-  const cheek = make();
+  const cheek = Skia.PathBuilder.Make();
   cheek.moveTo(x0, 0);
   cheek.lineTo(x0, -h);
   cheek.lineTo(kd - 40, -h);
@@ -383,12 +383,12 @@ function ConsoleSide({ x0, x1, h }: { x0: number; x1: number; h: number }): Reac
   cheek.lineTo(kd - 60, 0);
   cheek.close();
   // The three manuals' fronts (natural key lips) at the cheek's front edge.
-  const keys = make();
+  const keys = Skia.PathBuilder.Make();
   for (let i = 0; i < 3; i++) keys.addRRect(Skia.RRectXY(Skia.XYWHRect(x1 - 70 * i - 150, -805 - 65 * i, 150, 22), 4, 4));
-  const sharps = make();
+  const sharps = Skia.PathBuilder.Make();
   for (let i = 0; i < 3; i++) sharps.addRRect(Skia.RRectXY(Skia.XYWHRect(x1 - 70 * i - 150, -823 - 65 * i, 95, 16), 3, 3));
   // The music desk leaning back over the top manual.
-  const desk = make();
+  const desk = Skia.PathBuilder.Make();
   desk.moveTo(kd - 30, -980);
   desk.lineTo(kd + 30, -980);
   desk.lineTo(kd - 30, -1300);
@@ -397,7 +397,7 @@ function ConsoleSide({ x0, x1, h }: { x0: number; x1: number; h: number }): Reac
   // The pedalboard at the floor: its frame, a natural and a sharp in profile
   // rising toward the back (the pedals run back under the keydesk).
   const pedalFrame = rr(kd - 420, -70, x1 + 160, 0, 8);
-  const pedal = make();
+  const pedal = Skia.PathBuilder.Make();
   pedal.moveTo(kd - 380, -70);
   pedal.lineTo(x1 + 140, -96);
   pedal.lineTo(x1 + 140, -120);
@@ -407,30 +407,30 @@ function ConsoleSide({ x0, x1, h }: { x0: number; x1: number; h: number }): Reac
   // The bench, behind the pedalboard: seat, apron and legs.
   const bx = x1 + 260;
   const bench = rr(bx, -660, bx + 380, -600, 10);
-  const benchLegs = make();
+  const benchLegs = Skia.PathBuilder.Make();
   benchLegs.addRect(Skia.XYWHRect(bx + 20, -600, 50, 600));
   benchLegs.addRect(Skia.XYWHRect(bx + 310, -600, 50, 600));
   benchLegs.addRect(Skia.XYWHRect(bx + 20, -600, 340, 70));
   return (
     <Group>
       <Path path={pedalFrame} color="#2a1a0c" />
-      <Path path={pedal}>
+      <Path path={pedal.build()}>
         <LinearGradient start={vec(kd, -120)} end={vec(kd, -70)} colors={['#c7a07a', '#7a5432']} />
       </Path>
       <Path path={sharp} color="#14100c" />
-      <Path path={cheek}>
+      <Path path={cheek.build()}>
         <LinearGradient start={vec(x0, -h)} end={vec(x1, 0)} colors={OAK} />
       </Path>
       {/* a sunk panel on the cheek, and its lit upper-left edge */}
       <Path path={rr(x0 + 90, -h + 110, kd - 160, -260, 16)} style="stroke" strokeWidth={16} color="#1e1108" opacity={0.7} />
-      <Path path={(() => { const p = make(); p.moveTo(x0 + 12, -10); p.lineTo(x0 + 12, -h + 12); p.lineTo(kd - 40, -h + 12); return p; })()} style="stroke" strokeWidth={14} color="#d6a66a" opacity={0.45} />
-      <Path path={keys} color="#f1ede2" />
-      <Path path={sharps} color="#121214" />
-      <Path path={desk}>
+      <Path path={(() => { const p = Skia.PathBuilder.Make(); p.moveTo(x0 + 12, -10); p.lineTo(x0 + 12, -h + 12); p.lineTo(kd - 40, -h + 12); return p.build(); })()} style="stroke" strokeWidth={14} color="#d6a66a" opacity={0.45} />
+      <Path path={keys.build()} color="#f1ede2" />
+      <Path path={sharps.build()} color="#121214" />
+      <Path path={desk.build()}>
         <LinearGradient start={vec(kd - 70, -1300)} end={vec(kd + 30, -980)} colors={[OAK[0], OAK[2]]} />
       </Path>
-      <Path path={cheek} style="stroke" strokeWidth={18} color="#1e1108" />
-      <Path path={benchLegs} color="#3a2410" />
+      <Path path={cheek.build()} style="stroke" strokeWidth={18} color="#1e1108" />
+      <Path path={benchLegs.build()} color="#3a2410" />
       <Path path={bench}>
         <LinearGradient start={vec(bx, -660)} end={vec(bx + 380, -600)} colors={[OAK[0], OAK[2]]} />
       </Path>
@@ -451,11 +451,11 @@ function consoleTop(): ConsoleTopPaths {
   const KW = 846; // 61 notes: 36 naturals × 23.5
   const NW = KW / 36;
   const roof = rr(x0, z0, kd, z1, 40);
-  const jambs = make();
+  const jambs = Skia.PathBuilder.Make();
   jambs.addRRect(Skia.RRectXY(Skia.XYWHRect(kd - 20, z0, x1 - kd + 20, zc - KW / 2 - z0 - 10), 20, 20));
   jambs.addRRect(Skia.RRectXY(Skia.XYWHRect(kd - 20, zc + KW / 2 + 10, x1 - kd + 20, z1 - zc - KW / 2 - 10), 20, 20));
-  const knobs = make();
-  const knobRims = make();
+  const knobs = Skia.PathBuilder.Make();
+  const knobRims = Skia.PathBuilder.Make();
   for (const [a, b] of [[z0 + 30, zc - KW / 2 - 40], [zc + KW / 2 + 40, z1 - 30]] as const) {
     for (let x = kd + 30; x < x1 - 40; x += 62) {
       for (let z = a + 28; z <= b - 28; z += 64) {
@@ -464,9 +464,9 @@ function consoleTop(): ConsoleTopPaths {
       }
     }
   }
-  const naturals = make();
-  const naturalEdges = make();
-  const sharpsK = make();
+  const naturals = Skia.PathBuilder.Make();
+  const naturalEdges = Skia.PathBuilder.Make();
+  const sharpsK = Skia.PathBuilder.Make();
   // Three manuals, the lowest nearest the organist (+x): each shows ≈ 70 mm
   // of its keys past the one above it; the top one its full 140.
   for (let m = 0; m < 3; m++) {
@@ -500,8 +500,8 @@ function consoleTop(): ConsoleTopPaths {
   // ≈ 2.6 m out toward the organist and fan out toward the console, so the
   // feet reach the outer notes; their ends show past the key fronts; 13
   // sharps toward the console end.
-  const pedals = make();
-  const pedalSharps = make();
+  const pedals = Skia.PathBuilder.Make();
+  const pedalSharps = Skia.PathBuilder.Make();
   const PW = 1230;
   const ax = x1 + 2600;
   const xb = x1 - 200;
@@ -510,13 +510,13 @@ function consoleTop(): ConsoleTopPaths {
   for (let i = 0; i < 19; i++) {
     const zb = zc - PW / 2 + (i + 0.5) * (PW / 19);
     const ze = zc + (zb - zc) * k;
-    const p = make();
+    const p = Skia.PathBuilder.Make();
     p.moveTo(xb, zb - 22);
     p.lineTo(xe, ze - 20);
     p.lineTo(xe, ze + 20);
     p.lineTo(xb, zb + 22);
     p.close();
-    pedals.addPath(p);
+    pedals.addPath(p.build());
   }
   for (let i = 0; i < 18; i++) {
     if ([0, 1, 3, 4, 5].includes(i % 7)) {
@@ -525,7 +525,7 @@ function consoleTop(): ConsoleTopPaths {
     }
   }
   const bench = rr(x1 + 260, zc - 650, x1 + 640, zc + 650, 30);
-  consoleTopBuilt = { roof, jambs, knobs, knobRims, naturals, naturalEdges, sharpsK, desk, pedals, pedalSharps, bench };
+  consoleTopBuilt = { roof, jambs: jambs.build(), knobs: knobs.build(), knobRims: knobRims.build(), naturals: naturals.build(), naturalEdges: naturalEdges.build(), sharpsK: sharpsK.build(), desk, pedals: pedals.build(), pedalSharps: pedalSharps.build(), bench };
   return consoleTopBuilt;
 }
 
@@ -573,7 +573,7 @@ function ConsoleTop(): ReactElement {
  *  off the center line, so the cut does not show them.) */
 function CaseSection(): ReactElement {
   const { x0, x1, top } = CASE;
-  const shell = make();
+  const shell = Skia.PathBuilder.Make();
   shell.moveTo(x0, 0);
   shell.lineTo(x0, top);
   shell.lineTo(x1 + 150, top);
@@ -585,32 +585,32 @@ function CaseSection(): ReactElement {
   shell.close();
   const inside = rr(x0 + 120, top + 260, x1 - 20, -1020, 10);
   const swell = rr(-2300, DIVISIONS.swell.y0, -500, DIVISIONS.swell.y1, 20);
-  const louvres = make();
+  const louvres = Skia.PathBuilder.Make();
   for (let y = DIVISIONS.swell.y0 + 200; y < DIVISIONS.swell.y1 - 150; y += 230) {
     louvres.moveTo(-560, y);
     louvres.lineTo(-440, y + 150);
   }
   const chest = rr(-1100, -3050, -20, -2700, 10);
   const posCase = rr(-520, -2900, -10, -900, 16);
-  const panels = make();
+  const panels = Skia.PathBuilder.Make();
   for (let x = x0 + 120; x < x1 - 200; x += 820) panels.addRRect(Skia.RRectXY(Skia.XYWHRect(x, -800, 700, 700), 12, 12));
   return (
     <Group>
-      <Path path={shell}>
+      <Path path={shell.build()}>
         <LinearGradient start={vec(x0, top)} end={vec(x1, 0)} colors={OAK} />
       </Path>
       <Path path={inside}>
         <LinearGradient start={vec(x0, top)} end={vec(x1, 0)} colors={['#1c120a', '#0c0805']} />
       </Path>
       <Oak path={swell} u0={-2300} v0={DIVISIONS.swell.y0} u1={-500} v1={DIVISIONS.swell.y1} />
-      <Path path={louvres} style="stroke" strokeWidth={40} strokeCap="round" color="#7a5230" />
+      <Path path={louvres.build()} style="stroke" strokeWidth={40} strokeCap="round" color="#7a5230" />
       <Path path={chest} color="#3a2410" />
       <PipeSide x={-120} w={190} top={-6600} mouth={-3500} toe={-3050} />
       <PipeSide x={-560} w={150} top={-5900} mouth={-3500} toe={-3050} />
       <Oak path={posCase} u0={-520} v0={-2900} u1={-10} v1={-900} />
       <PipeSide x={-80} w={130} top={-2750} mouth={-1350} toe={-1050} />
-      <Path path={panels} style="stroke" strokeWidth={16} color="#1e1108" opacity={0.7} />
-      <Path path={shell} style="stroke" strokeWidth={30} color="#1e1108" />
+      <Path path={panels.build()} style="stroke" strokeWidth={16} color="#1e1108" opacity={0.7} />
+      <Path path={shell.build()} style="stroke" strokeWidth={30} color="#1e1108" />
     </Group>
   );
 }
@@ -631,30 +631,30 @@ function NaveWall(): ReactElement {
   const x1 = NAVE.x1;
   const wall = rr(x0, NAVE.top, x1, 0, 0);
   // The vault springs from a moulded string course at 11 m.
-  const course = make();
+  const course = Skia.PathBuilder.Make();
   course.moveTo(x0, -11000);
   course.lineTo(x1, -11000);
-  const dado = make();
+  const dado = Skia.PathBuilder.Make();
   dado.moveTo(x0, -1000);
   dado.lineTo(x1, -1000);
-  const pil = make();
-  const caps = make();
-  const wins = make();
-  const leads = make();
+  const pil = Skia.PathBuilder.Make();
+  const caps = Skia.PathBuilder.Make();
+  const wins = Skia.PathBuilder.Make();
+  const leads = Skia.PathBuilder.Make();
   for (let x = 4000; x < x1; x += 5000) {
     pil.addRect(Skia.XYWHRect(x - 250, -11000, 500, 11000));
     caps.addRect(Skia.XYWHRect(x - 330, -9000, 660, 260));
     caps.addRect(Skia.XYWHRect(x - 330, -1000, 660, 160));
   }
   for (let x = 6500; x < x1; x += 5000) {
-    const w = make();
+    const w = Skia.PathBuilder.Make();
     w.moveTo(x - 800, -3200);
     w.lineTo(x - 800, -7600);
     w.cubicTo(x - 800, -8042, x - 442, -8400, x, -8400);
     w.cubicTo(x + 442, -8400, x + 800, -8042, x + 800, -7600);
     w.lineTo(x + 800, -3200);
     w.close();
-    wins.addPath(w);
+    wins.addPath(w.build());
     leads.moveTo(x, -3200);
     leads.lineTo(x, -8400);
     for (let y = -3800; y > -7700; y -= 700) {
@@ -667,15 +667,15 @@ function NaveWall(): ReactElement {
       <Path path={wall}>
         <LinearGradient start={vec(0, NAVE.top)} end={vec(0, 0)} colors={['#121215', '#1d1c20', '#222024']} />
       </Path>
-      <Path path={course} style="stroke" strokeWidth={180} color="#2a282d" />
-      <Path path={pil} color="#26252a" />
-      <Path path={caps} color="#2e2c31" />
-      <Path path={wins}>
+      <Path path={course.build()} style="stroke" strokeWidth={180} color="#2a282d" />
+      <Path path={pil.build()} color="#26252a" />
+      <Path path={caps.build()} color="#2e2c31" />
+      <Path path={wins.build()}>
         <LinearGradient start={vec(0, -8400)} end={vec(0, -3200)} colors={['#2c3442', '#232a36', '#1b2029']} />
       </Path>
-      <Path path={leads} style="stroke" strokeWidth={26} color="#121418" opacity={0.9} />
-      <Path path={wins} style="stroke" strokeWidth={60} color="#121214" />
-      <Path path={dado} style="stroke" strokeWidth={40} color="#2c2a2e" />
+      <Path path={leads.build()} style="stroke" strokeWidth={26} color="#121418" opacity={0.9} />
+      <Path path={wins.build()} style="stroke" strokeWidth={60} color="#121214" />
+      <Path path={dado.build()} style="stroke" strokeWidth={40} color="#2c2a2e" />
     </Group>
   );
 }
@@ -693,12 +693,12 @@ function PedalTowerSide(): ReactElement {
   const x1 = 260;
   const top = DIVISIONS.pedal.y0 - 200;
   const side = rr(x0, top, x1, 0, 12);
-  const panels = make();
+  const panels = Skia.PathBuilder.Make();
   for (const [a, b] of [[-1500, -400], [-6000, -1700], [top + 500, -6300]] as const) panels.addRRect(Skia.RRectXY(Skia.XYWHRect(x0 + 140, a, x1 - x0 - 420, b - a), 14, 14));
   return (
     <Group opacity={0.92}>
       <Oak path={side} u0={x0} v0={top} u1={x1} v1={0} />
-      <Path path={panels} style="stroke" strokeWidth={16} color="#1e1108" opacity={0.75} />
+      <Path path={panels.build()} style="stroke" strokeWidth={16} color="#1e1108" opacity={0.75} />
       <PipeSide x={x1 - 150} w={230} top={DIVISIONS.pedal.y0 + 250} mouth={-2300} toe={-1500} />
       <Cornice z0={x0} z1={x1} v={top} />
     </Group>
@@ -709,29 +709,29 @@ function PedalTowerSide(): ReactElement {
  *  flatted upper lip and the cut-up on the near edge, the conical foot. */
 function PipeSide({ x, w, top, mouth, toe }: { x: number; w: number; top: number; mouth: number; toe: number }): ReactElement {
   const body = rr(x - w / 2, top, x + w / 2, mouth, w * 0.05);
-  const foot = make();
+  const foot = Skia.PathBuilder.Make();
   foot.moveTo(x - w / 2, mouth);
   foot.lineTo(x + w / 2, mouth);
   foot.lineTo(x + w * 0.1, toe);
   foot.lineTo(x - w * 0.1, toe);
   foot.close();
-  const lip = make();
+  const lip = Skia.PathBuilder.Make();
   lip.moveTo(x + w / 2, mouth - 0.17 * w - 0.9 * w);
   lip.lineTo(x + w * 0.36, mouth - 0.17 * w);
   lip.lineTo(x + w / 2, mouth - 0.17 * w);
   lip.close();
-  const cut = make();
+  const cut = Skia.PathBuilder.Make();
   cut.addRect(Skia.XYWHRect(x + w * 0.36, mouth - 0.17 * w, w * 0.14, 0.17 * w));
   return (
     <Group>
-      <Path path={foot}>
+      <Path path={foot.build()}>
         <LinearGradient start={vec(x - w / 2, 0)} end={vec(x + w / 2, 0)} colors={TIN_FOOT} positions={TIN_POS} />
       </Path>
       <Path path={body}>
         <LinearGradient start={vec(x - w / 2, 0)} end={vec(x + w / 2, 0)} colors={TIN_BODY} positions={TIN_POS} />
       </Path>
-      <Path path={lip} color="#8d96a2" />
-      <Path path={cut} color="#07080a" />
+      <Path path={lip.build()} color="#8d96a2" />
+      <Path path={cut.build()} color="#07080a" />
       <Path path={body} style="stroke" strokeWidth={w * 0.03} color="#2c3138" opacity={0.75} />
     </Group>
   );
@@ -750,7 +750,7 @@ function PipeSide({ x, w, top, mouth, toe }: { x: number; w: number; top: number
  *  front edge at x, the sitter facing the organ (−x); the book rack and the
  *  kneeler behind it serve the next row. */
 function pewProfile(x: number): { panel: SkPath; inset: SkPath; rack: SkPath; kneeler: SkPath } {
-  const panel = make();
+  const panel = Skia.PathBuilder.Make();
   panel.moveTo(x - 20, 0);
   panel.lineTo(x - 20, -560);
   panel.cubicTo(x - 20, -640, x + 40, -660, x + 120, -650);
@@ -758,7 +758,7 @@ function pewProfile(x: number): { panel: SkPath; inset: SkPath; rack: SkPath; kn
   panel.cubicTo(x + 500, -930, x + 560, -930, x + 570, -890);
   panel.lineTo(x + 570, 0);
   panel.close();
-  const inset = make();
+  const inset = Skia.PathBuilder.Make();
   inset.moveTo(x + 40, -60);
   inset.lineTo(x + 40, -540);
   inset.lineTo(x + 470, -780);
@@ -767,15 +767,15 @@ function pewProfile(x: number): { panel: SkPath; inset: SkPath; rack: SkPath; kn
   inset.close();
   const rack = rr(x + 570, -800, x + 650, -700, 10);
   const kneeler = rr(x + 600, -170, x + 840, -90, 20);
-  return { panel, inset, rack, kneeler };
+  return { panel: panel.build(), inset: inset.build(), rack, kneeler };
 }
 
 export function OrganSide({ variant, hi = null }: { variant: string; hi?: string | null }): ReactElement {
   const service = variant === 'service';
-  const pews = make();
-  const insets = make();
-  const racks = make();
-  const kneelers = make();
+  const pews = Skia.PathBuilder.Make();
+  const insets = Skia.PathBuilder.Make();
+  const racks = Skia.PathBuilder.Make();
+  const kneelers = Skia.PathBuilder.Make();
   for (const x of pewXs()) {
     const q = pewProfile(x);
     pews.addPath(q.panel);
@@ -783,7 +783,7 @@ export function OrganSide({ variant, hi = null }: { variant: string; hi?: string
     racks.addPath(q.rack);
     kneelers.addPath(q.kneeler);
   }
-  const caseProfile = make();
+  const caseProfile = Skia.PathBuilder.Make();
   caseProfile.moveTo(CASE.x0, 0);
   caseProfile.lineTo(CASE.x0, CASE.top);
   caseProfile.lineTo(CASE.x1 + 150, CASE.top);
@@ -801,15 +801,15 @@ export function OrganSide({ variant, hi = null }: { variant: string; hi?: string
       <PedalTowerSide />
       <CaseSection />
       <Cornice z0={CASE.x0} z1={CASE.x1 + 150} v={CASE.top} />
-      {hi === 'org.case' ? <Path path={caseProfile} style="stroke" strokeWidth={110} color={HIGHLIGHT} opacity={0.8} /> : null}
+      {hi === 'org.case' ? <Path path={caseProfile.build()} style="stroke" strokeWidth={110} color={HIGHLIGHT} opacity={0.8} /> : null}
       <ConsoleSide x0={CONSOLE.x0} x1={CONSOLE.x1} h={CONSOLE.h} />
-      <Path path={pews}>
+      <Path path={pews.build()}>
         <LinearGradient start={vec(0, -950)} end={vec(0, 0)} colors={PEW} />
       </Path>
-      <Path path={pews} style="stroke" strokeWidth={14} color="#1e1108" opacity={0.8} />
-      <Path path={insets} style="stroke" strokeWidth={10} color="#2a170a" opacity={0.6} />
-      <Path path={racks} color="#4a2c15" />
-      <Path path={kneelers} color="#5a2a2a" />
+      <Path path={pews.build()} style="stroke" strokeWidth={14} color="#1e1108" opacity={0.8} />
+      <Path path={insets.build()} style="stroke" strokeWidth={10} color="#2a170a" opacity={0.6} />
+      <Path path={racks.build()} color="#4a2c15" />
+      <Path path={kneelers.build()} color="#5a2a2a" />
       {service ? (
         <Group>
           <Path path={rr(PA.x - 150, -PA.h1, PA.x + 150, -PA.h0, 40)}>
@@ -839,14 +839,14 @@ export function OrganTop({ variant, hi = null, whole = false }: { variant: strin
   for (let i = 0; i < 13; i++) ring(-120, DIVISIONS.great.z0 + 120 + (i * (DIVISIONS.great.z1 - DIVISIONS.great.z0 - 240)) / 12, 190);
   // (The Positive stands below the Great inside the case front: hidden from above.)
   const swellBox = rr(-2300, DIVISIONS.swell.z0, -500, DIVISIONS.swell.z1, 40);
-  const swellRoof = make();
+  const swellRoof = Skia.PathBuilder.Make();
   for (let z = DIVISIONS.swell.z0 + 200; z < DIVISIONS.swell.z1 - 100; z += 300) {
     swellRoof.moveTo(-2200, z);
     swellRoof.lineTo(-600, z);
   }
-  const crowns = make();
+  const crowns = Skia.PathBuilder.Make();
   for (const s of [-1, 1]) crowns.addRRect(Skia.RRectXY(Skia.XYWHRect(-420, Math.min(s * Pd.z0, s * Pd.z1) - 120, 570, Pd.z1 - Pd.z0 + 240), 30, 30));
-  const pews = make();
+  const pews = Skia.PathBuilder.Make();
   const zs: [number, number][] = [
     [-ORGAN.sideZ.mm, -ORGAN.aisleZ1.mm],
     [-ORGAN.aisleZ0.mm, ORGAN.aisleZ0.mm],
@@ -854,8 +854,8 @@ export function OrganTop({ variant, hi = null, whole = false }: { variant: strin
   ];
   // From above: the seat (430 deep), the back rail and book rack behind it,
   // an end panel at each end — empty (owner rule: never people).
-  const backs = make();
-  const ends = make();
+  const backs = Skia.PathBuilder.Make();
+  const ends = Skia.PathBuilder.Make();
   for (const x of pewXs())
     for (const [a, b] of zs) {
       pews.addRRect(Skia.RRectXY(Skia.XYWHRect(x, a + 60, 430, b - a - 120), 20, 20));
@@ -864,28 +864,28 @@ export function OrganTop({ variant, hi = null, whole = false }: { variant: strin
       ends.addRect(Skia.XYWHRect(x - 20, a + 40, 590, 50));
       ends.addRect(Skia.XYWHRect(x - 20, b - 90, 590, 50));
     }
-  const aisles = make();
+  const aisles = Skia.PathBuilder.Make();
   for (const s of [-1, 1]) aisles.addRect(Skia.XYWHRect(6000, Math.min(s * ORGAN.aisleZ0.mm, s * ORGAN.aisleZ1.mm), NAVE.x1 - 6000, ORGAN.aisleZ1.mm - ORGAN.aisleZ0.mm));
-  const passages = make();
+  const passages = Skia.PathBuilder.Make();
   for (const s of [-1, 1]) passages.addRect(Skia.XYWHRect(0, Math.min(s * ORGAN.sideZ.mm, s * NAVE.zHalf), NAVE.x1, NAVE.zHalf - ORGAN.sideZ.mm));
-  const walls = make();
+  const walls = Skia.PathBuilder.Make();
   walls.addRect(Skia.XYWHRect(-3000, -NAVE.zHalf - 300, NAVE.x1 + 3000, 300));
   walls.addRect(Skia.XYWHRect(-3000, NAVE.zHalf, NAVE.x1 + 3000, 300));
   if (whole) walls.addRect(Skia.XYWHRect(NAVE.x1, -NAVE.zHalf - 300, 300, NAVE.zHalf * 2 + 600));
   return (
     <Group>
       <Path path={rr(-3000, -NAVE.zHalf, whole ? NAVE.x1 : NAVE.x1, NAVE.zHalf, 0)} color="#16171b" />
-      <Path path={aisles} color="#24262c" />
-      <Path path={aisles} style="stroke" strokeWidth={40} color="#6fa8ff" opacity={0.35}>
+      <Path path={aisles.build()} color="#24262c" />
+      <Path path={aisles.build()} style="stroke" strokeWidth={40} color="#6fa8ff" opacity={0.35}>
         <DashPathEffect intervals={[300, 200]} />
       </Path>
-      <Path path={passages} color="#24262c" />
-      <Path path={walls} color="#4a4d56" />
-      <Path path={pews}>
+      <Path path={passages.build()} color="#24262c" />
+      <Path path={walls.build()} color="#4a4d56" />
+      <Path path={pews.build()}>
         <LinearGradient start={vec(0, -NAVE.zHalf)} end={vec(0, NAVE.zHalf)} colors={PEW} />
       </Path>
-      <Path path={backs} color="#3a210f" />
-      <Path path={ends} color="#2a170a" />
+      <Path path={backs.build()} color="#3a210f" />
+      <Path path={ends.build()} color="#2a170a" />
       <Path path={caseTop} color="#000" opacity={0.5} transform={[{ translateX: 120 }, { translateY: 160 }]}>
         <BlurMask blur={120} style="normal" />
       </Path>
@@ -895,12 +895,12 @@ export function OrganTop({ variant, hi = null, whole = false }: { variant: strin
       <Path path={swellBox}>
         <LinearGradient start={vec(-2300, DIVISIONS.swell.z0)} end={vec(-500, DIVISIONS.swell.z1)} colors={[OAK[1], OAK[2], OAK[3]]} />
       </Path>
-      <Path path={swellRoof} style="stroke" strokeWidth={24} color="#1e1108" opacity={0.6} />
+      <Path path={swellRoof.build()} style="stroke" strokeWidth={24} color="#1e1108" opacity={0.6} />
       <Path path={swellBox} style="stroke" strokeWidth={24} color="#1e1108" />
-      <Path path={crowns}>
+      <Path path={crowns.build()}>
         <LinearGradient start={vec(-420, -4000)} end={vec(150, 4000)} colors={['#a8743f', OAK[1], OAK[3]]} />
       </Path>
-      <Path path={crowns} style="stroke" strokeWidth={22} color="#e7c26a" opacity={0.6} />
+      <Path path={crowns.build()} style="stroke" strokeWidth={22} color="#e7c26a" opacity={0.6} />
       <Path path={rims}>
         <LinearGradient start={vec(-400, -4000)} end={vec(100, 4000)} colors={TIN} />
       </Path>

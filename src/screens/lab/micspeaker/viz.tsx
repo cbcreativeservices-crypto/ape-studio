@@ -1693,8 +1693,8 @@ export function ProximityApproachView({
 
   // Bass arcs: LF energy swelling at the capsule as the mic closes in.
   const bassArcs = useDerivedValue(() => {
-    const p = Skia.Path.Make();
-    if (warm.value <= 0.2) return p;
+    const p = Skia.PathBuilder.Make();
+    if (warm.value <= 0.2) return p.build();
     const gx = micX.value;
     const pulse = 1 + 0.05 * Math.sin(phase.value * 2);
     // Each arc's leftmost point (gx − GR − 2r) stays in the air in front of
@@ -1705,7 +1705,7 @@ export function ProximityApproachView({
       if (r < 3) continue;
       p.addArc({ x: gx - GR - r, y: mid - r, width: 2 * r, height: 2 * r }, 128, 104);
     }
-    return p;
+    return p.build();
   }, [warm, micX, phase, mid, lipsX]);
   const bassOp = useDerivedValue(() => Math.min(0.55, warm.value * 0.055), [warm]);
   const bassWidth = useDerivedValue(() => 1.4 + warm.value * 0.22, [warm]);
@@ -2254,11 +2254,11 @@ export function ShockMountView({
   // nearly still). Empty for the rigid clip.
   const innerCradle = useDerivedValue(() => {
     'worklet';
-    const p = Skia.Path.Make();
-    if (!shockMount) return p;
+    const p = Skia.PathBuilder.Make();
+    if (!shockMount) return p.build();
     const m = AMP * Math.sin(phase.value * 1.9) * damp;
-    p.addOval(Skia.XYWHRect(cx + m - INNER_RX, RING_CY - INNER_RY, INNER_RX * 2, INNER_RY * 2));
-    return p;
+    p.addOval(Skia.XYWHRect(cx + m - INNER_RX, RING_CY - INNER_RY, INNER_RX * 2, INNER_RY * 2), false, 1);
+    return p.build();
   }, [phase, cx, damp, shockMount]);
 
   // THE ELASTIC: each band runs from an OUTER-RING anchor (moving with the
@@ -2267,8 +2267,8 @@ export function ShockMountView({
   // — the lyre/spider of a real shock mount.
   const bandsPath = useDerivedValue(() => {
     'worklet';
-    const p = Skia.Path.Make();
-    if (!shockMount) return p;
+    const p = Skia.PathBuilder.Make();
+    if (!shockMount) return p.build();
     const o = AMP * Math.sin(phase.value * 1.9);
     const m = o * damp;
     for (const t of [-0.72, -0.28, 0.28, 0.72]) {
@@ -2286,7 +2286,7 @@ export function ShockMountView({
         p.quadTo((ox + ix) / 2, oy + bow, ix, iy);
       }
     }
-    return p;
+    return p.build();
   }, [phase, cx, shockMount, damp]);
 
   // ── The mic itself: basket + body + badge, riding `damp` of the shake ─────
@@ -3842,7 +3842,7 @@ function cabPoint(x: number, y: number, tiltDeg: number, lx: number, ly: number)
  *    legs seen in profile splayed to ±0.45 m, and their struts.
  */
 function rigPath(mode: 'fly' | 'stand', x: number, y: number, tiltDeg: number, s: number, ceilY: number, deckY: number): SkPathT {
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   if (mode === 'fly') {
     const a = cabPoint(x, y, tiltDeg, -4 * s, -9.4 * s);
     const b = cabPoint(x, y, tiltDeg, 2.3 * s, -9.4 * s);
@@ -3852,7 +3852,7 @@ function rigPath(mode: 'fly' | 'stand', x: number, y: number, tiltDeg: number, s
     p.lineTo(b.x, b.y);
     p.moveTo(shackle.x, shackle.y);
     p.lineTo(shackle.x, ceilY);
-    return p;
+    return p.build();
   }
   const cup = cabPoint(x, y, tiltDeg, -0.9 * s, 10.2 * s);
   const collar = deckY - 0.62 * COVER_MPP;
@@ -3865,7 +3865,7 @@ function rigPath(mode: 'fly' | 'stand', x: number, y: number, tiltDeg: number, s
     p.moveTo(cup.x, deckY - 0.3 * COVER_MPP);
     p.lineTo(cup.x + sgn * spread * 0.5, (collar + deckY) / 2);
   }
-  return p;
+  return p.build();
 }
 
 /**
@@ -3947,8 +3947,8 @@ function AlignmentOverlay({
   }, [phase, mainX, targetX, yTop, yBot]);
   const rearPath = useDerivedValue(() => {
     const g = (phase.value / (2 * Math.PI)) % 1;
-    const p = Skia.Path.Make();
-    if (rearTravel <= 0) return p;
+    const p = Skia.PathBuilder.Make();
+    if (rearTravel <= 0) return p.build();
     // aligned → fires late by the stage → rear-speaker travel time.
     const local = (g - rearStart) / rearTravel;
     if (local >= 0 && local <= 1) {
@@ -3956,7 +3956,7 @@ function AlignmentOverlay({
       p.moveTo(x, yTop);
       p.lineTo(x, yBot);
     }
-    return p;
+    return p.build();
   }, [phase, rearX, targetX, yTop, yBot, rearStart, rearTravel]);
   // Both playheads GREEN and identical in look (owner 2026-08-05): the front
   // (main) line and the rear-delay line are the same green sweep. The old green

@@ -73,14 +73,14 @@ type SkPathT = ReturnType<typeof Skia.Path.Make>;
 
 /** Smooth trace through points via quadratics to segment midpoints. */
 function smoothThrough(xs: number[], ys: number[]): SkPathT {
-  const p = Skia.Path.Make();
-  if (xs.length === 0) return p;
+  const p = Skia.PathBuilder.Make();
+  if (xs.length === 0) return p.build();
   p.moveTo(xs[0], ys[0]);
   for (let i = 1; i < xs.length - 1; i++) {
     p.quadTo(xs[i], ys[i], (xs[i] + xs[i + 1]) / 2, (ys[i] + ys[i + 1]) / 2);
   }
   if (xs.length > 1) p.lineTo(xs[xs.length - 1], ys[ys.length - 1]);
-  return p;
+  return p.build();
 }
 
 // ─────────────────────────────────────────────────────────────────────────────

@@ -31,8 +31,8 @@ export function PolarCompare({ w, h, typeId, pattern, angle, label }: { w: numbe
   // The mic points RIGHT (front = +x on screen); its body extends left.
   const k = (R * 0.55) / (t.body.length.mm + (t.body.fore?.mm ?? 0));
   const lobe = useMemo(() => {
-    const p = Skia.Path.Make();
-    if (!isModelled(pattern)) return p;
+    const p = Skia.PathBuilder.Make();
+    if (!isModelled(pattern)) return p.build();
     for (let i = 0; i <= 120; i++) {
       const th = (i / 120) * Math.PI * 2;
       const g = Math.abs(gain(pattern, (th * 180) / Math.PI)) * R;
@@ -42,7 +42,7 @@ export function PolarCompare({ w, h, typeId, pattern, angle, label }: { w: numbe
       else p.lineTo(x, y);
     }
     p.close();
-    return p;
+    return p.build();
   }, [pattern, cx, cy, R]);
   const ring = useMemo(() => {
     const p = Skia.PathBuilder.Make();

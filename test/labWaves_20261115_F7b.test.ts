@@ -155,7 +155,7 @@ describe('RV-03 · a GAP bracket marks pre-delay on the glass', () => {
   const rev = ANIM.slice(ANIM.indexOf('function ReverbFlow'), ANIM.indexOf('const SPEC_F0'));
   it('the bracket spans the click to the wash start (PRE-DELAY + 31 ms), labeled GAP, click source only', () => {
     assert.match(rev, /const x1 = outX0 \+ \(preG\.value \+ 31\) \/ msPerPx;/);
-    assert.match(rev, /if \(sk !== 0\) return p;/);
+    assert.match(rev, /if \(sk !== 0\) return p(?:\.build\(\))?;/);
     assert.match(rev, /text="GAP"/);
     assert.match(rev, /<Path path=\{gapPath\}/);
   });

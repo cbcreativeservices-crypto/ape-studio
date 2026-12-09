@@ -67,9 +67,9 @@ function Stage({ w, h, box, a11y, labels, children }: { w: number; h: number; bo
 
 /** Sound leaving the mouth: arcs centred on the lips, widest ahead. */
 function arcs(cx: number, cy: number, radii: number[], spread: number): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   for (const r of radii) p.addArc(Skia.XYWHRect(cx - r, cy - r, 2 * r, 2 * r), -spread, 2 * spread);
-  return p;
+  return p.build();
 }
 
 export const SEQ_BOX: ViewBox = { u0: -345, u1: 330, v0: -200, v1: 345 };
@@ -82,11 +82,11 @@ export function VoiceSequence({ w, h, shown, accessibilityLabel, who, jacket = f
     return p;
   }, []);
   const buzz = useMemo(() => {
-    const p = make();
+    const p = Skia.PathBuilder.Make();
     p.addCircle(FOLDS.x - 3, FOLDS.y - 16, 5.5);
     p.addCircle(FOLDS.x - 17, FOLDS.y - 30, 4.6);
     p.addCircle(FOLDS.x - 34, FOLDS.y - 46, 3.8);
-    return p;
+    return p.build();
   }, []);
   const out = useMemo(() => arcs(4, 0, [40, 78, 116, 154], 62), []);
   const outNose = useMemo(() => arcs(NOSE.x - 6, NOSE.y + 8, [24, 46], 40), []);
@@ -137,34 +137,34 @@ export function VoiceAir({ w, h, kind, accessibilityLabel, v2 = false }: { w: nu
   const reach = VOICE_DIMS.jetReach.mm;
   const half = (VOICE_DIMS.jetHalfDeg.mm * Math.PI) / 180;
   const p = useMemo(() => {
-    const jet = make();
+    const jet = Skia.PathBuilder.Make();
     jet.moveTo(2, -4);
     jet.lineTo(reach, -Math.tan(half) * reach);
     jet.lineTo(reach, Math.tan(half) * reach);
     jet.lineTo(2, 4);
     jet.close();
-    const hiss = make();
+    const hiss = Skia.PathBuilder.Make();
     const hh = Math.tan((6 * Math.PI) / 180);
     hiss.moveTo(2, 2);
     hiss.lineTo(reach * 0.85, 2 - hh * reach * 0.85);
     hiss.lineTo(reach * 0.85, 2 + hh * reach * 0.85);
     hiss.close();
-    const axis = make();
+    const axis = Skia.PathBuilder.Make();
     axis.moveTo(0, 0);
     axis.lineTo(AIR_BOX.u1 - 20, 0);
-    const puffs = make();
+    const puffs = Skia.PathBuilder.Make();
     for (const [x, r] of [
       [70, 12],
       [140, 18],
       [215, 24],
     ] as const)
       puffs.addCircle(x, 0, r);
-    const hissLines = make();
+    const hissLines = Skia.PathBuilder.Make();
     for (let x = 40; x < reach * 0.8; x += 26) {
       hissLines.moveTo(x, -hh * x * 0.7);
       hissLines.lineTo(x + 12, hh * (x + 12) * 0.7);
     }
-    return { jet, hiss, axis, puffs, hissLines, out: arcs(4, 0, [44, 90, 136, 182], 62) };
+    return { jet: jet.build(), hiss: hiss.build(), axis: axis.build(), puffs: puffs.build(), hissLines: hissLines.build(), out: arcs(4, 0, [44, 90, 136, 182], 62) };
   }, [reach, half]);
   return (
     <Stage

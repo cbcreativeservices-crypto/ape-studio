@@ -64,7 +64,7 @@ describe('one mic shows its pickup shape from above', () => {
 
 describe('the aim line says where a mic points', () => {
   it('a lone omni has no aim line in the rig', () => {
-    assert.match(art, /const aimP = make\(\);\n\s+for \(const q of caps\) \{\n\s+if \(soloOmni\(spec\.id, q\)\) continue;/);
+    assert.match(art, /const aimP = (?:make\(\)|Skia\.PathBuilder\.Make\(\));\n\s+for \(const q of caps\) \{\n\s+if \(soloOmni\(spec\.id, q\)\) continue;/);
     assert.match(art, /const soloOmni = \(id: ArrayPresetId, q: Capsule\) => ARRAYS\[id\]\.family === 'single' && q\.pattern === 'omni';/);
   });
 

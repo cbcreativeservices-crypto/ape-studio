@@ -494,9 +494,9 @@ export function PlateView(p: PlateViewProps) {
     sectionYSV.value = p.sectionY;
   }, [p.sectionY, sectionYSV]);
   const sectionPath = useDerivedValue(() => {
-    const path = Skia.Path.Make();
+    const path = Skia.PathBuilder.Make();
     const G = gridSV.value;
-    if (G.length !== N * N) return path;
+    if (G.length !== N * N) return path.build();
     const j = Math.max(0, Math.min(N - 1, Math.round(sectionYSV.value * (N - 1))));
     const t = clock.value;
     const z = Math.sin(t * 2 * Math.PI) * ampSV.value * (0.25 + 0.75 * strengthSV.value);
@@ -516,7 +516,7 @@ export function PlateView(p: PlateViewProps) {
         started = true;
       } else path.lineTo(x, y);
     }
-    return path;
+    return path.build();
   }, [ox, oy, plateW, plateH, N]);
 
   // ── plate outline + finish ───────────────────────────────────────────────
@@ -544,11 +544,11 @@ export function PlateView(p: PlateViewProps) {
   // Bell plate: the centre post the plate is clamped on (drawn as an object).
   const post = lib?.clampedPatch ? { cx: ox + lib.clampedPatch.x * plateW, cy: oy + (lib.clampedPatch.y / aspect) * plateH, r: Math.max(5, lib.clampedPatch.r * plateW) } : null;
   const finishLines = useMemo(() => {
-    const path = Skia.Path.Make();
+    const path = Skia.PathBuilder.Make();
     const cx = ox + plateW / 2;
     const cy = oy + plateH / 2;
     const ang = mat.texture === 'grain' ? (spec.grainDeg * Math.PI) / 180 : mat.texture === 'brushed' ? 0 : Math.PI / 4;
-    if (mat.texture === 'matte') return path;
+    if (mat.texture === 'matte') return path.build();
     const R = Math.max(plateW, plateH) * 0.8;
     const step = mat.texture === 'grain' ? 7 : 4;
     const ca = Math.cos(ang);
@@ -560,7 +560,7 @@ export function PlateView(p: PlateViewProps) {
       path.moveTo(cx + px - ca * R, cy + py - sa * R);
       path.lineTo(cx + px + ca * R, cy + py + sa * R);
     }
-    return path;
+    return path.build();
   }, [mat.texture, spec.grainDeg, ox, oy, plateW, plateH]);
 
   // Edge condition, drawn (learning pass B4): a clamped plate wears a dark

@@ -93,21 +93,21 @@ function BrassTop({ P, dim, who }: { P: HornPose; dim: number; /** a neighbor: t
  *  circle, never the line-art icon), its nose turned to the mic (+u). */
 function SingerTop() {
   const p = useMemo(() => {
-    const body = make();
-    body.addOval(Skia.XYWHRect(-120, -230, 240, 460));
+    const body = Skia.PathBuilder.Make();
+    body.addOval(Skia.XYWHRect(-120, -230, 240, 460), false, 1);
     const head = headAbove(pt(0, 0), 100).fill;
-    const legs = make();
+    const legs = Skia.PathBuilder.Make();
     for (let k = 0; k < 3; k++) {
       const a = (k * 2 * Math.PI) / 3;
       legs.moveTo(330, 0);
       legs.lineTo(330 + Math.cos(a) * 220, Math.sin(a) * 220);
     }
-    const boom = make();
+    const boom = Skia.PathBuilder.Make();
     boom.moveTo(330, 0);
     boom.lineTo(170, 0);
-    const mic = make();
+    const mic = Skia.PathBuilder.Make();
     mic.addRRect(Skia.RRectXY(Skia.XYWHRect(110, -22, 110, 44), 22, 22));
-    return { body, head, legs, boom, mic };
+    return { body: body.build(), head, legs: legs.build(), boom: boom.build(), mic: mic.build() };
   }, []);
   return (
     <>
@@ -154,22 +154,22 @@ export function BrassPlan({ w, h, cfg, box, scene, wedges, items, highlight, onT
     return planPeople(fixed, near);
   }, [cfg.objects, self]);
   const floor = useMemo(() => {
-    const p = make();
+    const p = Skia.PathBuilder.Make();
     p.addRect(Skia.XYWHRect(box.u0, box.v0, box.u1 - box.u0, box.v1 - box.v0));
-    return p;
+    return p.build();
   }, [box]);
   const room = useMemo(() => {
-    const p = make();
+    const p = Skia.PathBuilder.Make();
     p.addRect(Skia.XYWHRect(box.u0 + 60, box.v0 + 60, box.u1 - box.u0 - 120, box.v1 - box.v0 - 120));
-    return p;
+    return p.build();
   }, [box]);
   // The player's space: for a trombone, the slide's reach to 7th position.
   const reachRect = useMemo(() => slideReach(self), [self]);
   const reach = useMemo(() => {
     if (!reachRect) return null;
-    const p = make();
+    const p = Skia.PathBuilder.Make();
     p.addRRect(Skia.RRectXY(Skia.XYWHRect(reachRect.u0, reachRect.v0, reachRect.u1 - reachRect.u0, reachRect.v1 - reachRect.v0), 60, 60));
-    return p;
+    return p.build();
   }, [reachRect]);
   // Collision pass 2026-10-15: every object's footprint (brassPlanModel) —
   // the words keep clear of them, each name beside its own object (or in
@@ -216,9 +216,9 @@ export function BrassPlan({ w, h, cfg, box, scene, wedges, items, highlight, onT
     const at = sel ? mid(sel) : wd ? { u: wd.x, v: wd.z } : null;
     const r = sel ? sel.r : 330;
     if (!at) return null;
-    const p = make();
+    const p = Skia.PathBuilder.Make();
     p.addCircle(at.u, at.v, r + 40);
-    return p;
+    return p.build();
   })();
   return (
     <View style={{ width: w, height: h }}>
@@ -235,10 +235,10 @@ export function BrassPlan({ w, h, cfg, box, scene, wedges, items, highlight, onT
             {scene === 'stage' ? (
               <Path
                 path={(() => {
-                  const p = make();
+                  const p = Skia.PathBuilder.Make();
                   p.moveTo(box.u1 - 220, box.v0);
                   p.lineTo(box.u1 - 220, box.v1);
-                  return p;
+                  return p.build();
                 })()}
                 style="stroke"
                 strokeWidth={10}

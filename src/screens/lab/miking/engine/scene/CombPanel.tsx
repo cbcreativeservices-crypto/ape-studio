@@ -80,9 +80,9 @@ export function CombPanel({ rig, source, w, h, label, opposite = null }: { rig: 
     return p;
   });
   const ticks = useDerivedValue(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const dt = deltaTms(pathDiffMm(source, a.value.p, b.value.p));
-    if (Math.abs(dt) * C20 < EQUAL_PATH_MM) return p;
+    if (Math.abs(dt) * C20 < EQUAL_PATH_MM) return p.build();
     const ns = notchesHz(dt, gains.value.s, F1, 64);
     for (let i = 0; i < ns.length; i++) {
       if (ns[i] < F0) continue;
@@ -90,7 +90,7 @@ export function CombPanel({ rig, source, w, h, label, opposite = null }: { rig: 
       p.moveTo(x, padT + gh - 7);
       p.lineTo(x, padT + gh);
     }
-    return p;
+    return p.build();
   });
 
   const grid = useMemo(() => {

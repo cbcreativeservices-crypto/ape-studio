@@ -54,9 +54,9 @@ const AIR = '#9fd4ff';
 const AMP_ART = ampLessonArt('combo');
 
 function rr(u0: number, v0: number, u1: number, v1: number, r: number): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   p.addRRect(Skia.RRectXY(Skia.XYWHRect(Math.min(u0, u1), Math.min(v0, v1), Math.abs(u1 - u0), Math.abs(v1 - v0)), r, r));
-  return p;
+  return p.build();
 }
 
 /* ═══════════════ the harmonica ═══════════════ */
@@ -71,7 +71,7 @@ export function HarpProfile({ u, v, hi = false }: { u: number; v: number; hi?: b
   const plateBot = rr(u + 1, v + ch / 2, u + HD - 2, v + ch / 2 + t, 0.6);
   // A cover: a folded sheet over a plate, its back edge turned in.
   const cover = (s: number): SkPath => {
-    const p = make();
+    const p = Skia.PathBuilder.Make();
     const y0 = v + s * (ch / 2 + t);
     const y1 = v + s * (HH / 2);
     p.moveTo(u - 0.5, y0);
@@ -84,7 +84,7 @@ export function HarpProfile({ u, v, hi = false }: { u: number; v: number; hi?: b
     p.lineTo(u + 2, y1 - s * 2.5);
     p.lineTo(u + 2, y0);
     p.close();
-    return p;
+    return p.build();
   };
   return (
     <Group>
@@ -113,7 +113,7 @@ export function HarpProfile({ u, v, hi = false }: { u: number; v: number; hi?: b
 export function HarpTop({ u, z, hi = false }: { u: number; z: number; hi?: boolean }): ReactElement {
   const top = rr(u - 0.5, z - HL / 2, u + HD + 1, z + HL / 2, 3);
   const lip = rr(u - 0.5, z - HL / 2 + 1, u + 3, z + HL / 2 - 1, 1);
-  const crease = make();
+  const crease = Skia.PathBuilder.Make();
   crease.moveTo(u + HD - 7, z - HL / 2 + 4);
   crease.lineTo(u + HD - 7, z + HL / 2 - 4);
   return (
@@ -125,7 +125,7 @@ export function HarpTop({ u, z, hi = false }: { u: number; z: number; hi?: boole
         <LinearGradient start={vec(u, z - HL / 2)} end={vec(u + HD, z + HL / 2)} colors={CHROME} />
       </Path>
       <Path path={lip} color={COMB[1]} />
-      <Path path={crease} style="stroke" strokeWidth={0.8} color="#6a7280" />
+      <Path path={crease.build()} style="stroke" strokeWidth={0.8} color="#6a7280" />
       <Path path={top} style="stroke" strokeWidth={0.7} color="#3a3f48" />
       {hi ? <Path path={rr(u - 6, z - HL / 2 - 6, u + HD + 7, z + HL / 2 + 6, 4)} style="stroke" strokeWidth={4} color={HIGHLIGHT} /> : null}
     </Group>
@@ -160,7 +160,7 @@ const MID_CUT = { p: { x: 0, y: 0, z: 0 }, n: { x: 0, y: 0, z: 1 } };
 export function Bullet({ u, v, scale = 1 }: { u: number; v: number; scale?: number }): ReactElement {
   const R = (BULLET.d.mm / 2) * scale;
   const L = BULLET.l.mm * scale;
-  const body = make();
+  const body = Skia.PathBuilder.Make();
   body.moveTo(u + R * 0.7, v - R);
   body.quadTo(u - R * 0.2, v - R, u - R * 0.15, v);
   body.quadTo(u - R * 0.2, v + R, u + R * 0.7, v + R);
@@ -168,23 +168,23 @@ export function Bullet({ u, v, scale = 1 }: { u: number; v: number; scale?: numb
   body.quadTo(u + L, v + R * 0.5, u + L, v);
   body.quadTo(u + L, v - R * 0.5, u + L - 12 * scale, v - R * 0.62);
   body.close();
-  const grille = make();
+  const grille = Skia.PathBuilder.Make();
   for (let k = 1; k < 6; k++) {
     const x = u + k * R * 0.14 - R * 0.15;
     grille.moveTo(x, v - R * (0.4 + k * 0.1));
     grille.lineTo(x, v + R * (0.4 + k * 0.1));
   }
-  const cable = make();
+  const cable = Skia.PathBuilder.Make();
   cable.moveTo(u + L, v);
   cable.quadTo(u + L + 40 * scale, v + 10 * scale, u + L + 60 * scale, v + 70 * scale);
   return (
     <Group>
-      <Path path={cable} style="stroke" strokeWidth={8 * scale} strokeCap="round" color="#141519" />
-      <Path path={body}>
+      <Path path={cable.build()} style="stroke" strokeWidth={8 * scale} strokeCap="round" color="#141519" />
+      <Path path={body.build()}>
         <LinearGradient start={vec(u, v - R)} end={vec(u + L * 0.6, v + R)} colors={[STEEL[0], STEEL[1], STEEL[3], STEEL[4]]} />
       </Path>
-      <Path path={grille} style="stroke" strokeWidth={1.4 * scale} color="#2b3038" opacity={0.7} />
-      <Path path={body} style="stroke" strokeWidth={1.2 * scale} color="#2b3038" />
+      <Path path={grille.build()} style="stroke" strokeWidth={1.4 * scale} color="#2b3038" opacity={0.7} />
+      <Path path={body.build()} style="stroke" strokeWidth={1.2 * scale} color="#2b3038" />
       <Circle cx={u + L * 0.62} cy={v - R * 0.52} r={6 * scale} color="#1b1c20" />
     </Group>
   );
@@ -231,17 +231,17 @@ function BreathCone({ view }: { view: ViewId }): ReactElement {
   const v0 = view === 'side' ? H0.y : H0.z;
   const a = (BREATH.half * Math.PI) / 180;
   const u0 = H0.x + HD + 4;
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   p.moveTo(u0, v0);
   p.lineTo(u0 + BREATH.len, v0 - BREATH.len * Math.tan(a));
   p.lineTo(u0 + BREATH.len, v0 + BREATH.len * Math.tan(a));
   p.close();
   return (
     <Group>
-      <Path path={p} opacity={0.2}>
+      <Path path={p.build()} opacity={0.2}>
         <LinearGradient start={vec(u0, v0)} end={vec(u0 + BREATH.len, v0)} colors={[AIR, 'rgba(159,212,255,0)']} />
       </Path>
-      <Path path={p} style="stroke" strokeWidth={1.5} color={AIR} opacity={0.35}>
+      <Path path={p.build()} style="stroke" strokeWidth={1.5} color={AIR} opacity={0.35}>
         <DashPathEffect intervals={[8, 6]} />
       </Path>
     </Group>
@@ -301,7 +301,7 @@ function Floor({ u0, u1 }: { u0: number; u1: number }): ReactElement {
       <Path path={p}>
         <LinearGradient start={vec(0, FLOOR_Y)} end={vec(0, FLOOR_Y + 60)} colors={['#2b2d33', '#16171b']} />
       </Path>
-      <Path path={(() => { const q = make(); q.moveTo(u0, FLOOR_Y); q.lineTo(u1, FLOOR_Y); return q; })()} style="stroke" strokeWidth={3} color="#4a4d56" />
+      <Path path={(() => { const q = Skia.PathBuilder.Make(); q.moveTo(u0, FLOOR_Y); q.lineTo(u1, FLOOR_Y); return q.build(); })()} style="stroke" strokeWidth={3} color="#4a4d56" />
     </Group>
   );
 }
@@ -487,24 +487,24 @@ function Layer({ i, hi }: { i: number; hi: string | null }): ReactElement {
   const P = (fu: number, fd: number): [number, number] => [b.u0 + L * fu + b.dx * fd, b.v0 + b.dy * fd];
   /** A quad on the top face from (fu0, fd0) to (fu1, fd1). */
   const quad = (fu0: number, fd0: number, fu1: number, fd1: number): SkPath => {
-    const p = make();
+    const p = Skia.PathBuilder.Make();
     const a = P(fu0, fd0);
     p.moveTo(a[0], a[1]);
     for (const q of [P(fu1, fd0), P(fu1, fd1), P(fu0, fd1)]) p.lineTo(q[0], q[1]);
     p.close();
-    return p;
+    return p.build();
   };
   /** A small ellipse on the top face (a screw head or a hole, foreshortened). */
   const dot = (fu: number, fd: number, r: number): SkPath => {
-    const p = make();
+    const p = Skia.PathBuilder.Make();
     const c = P(fu, fd);
-    p.addOval(Skia.XYWHRect(c[0] - r, c[1] - r * 0.62, r * 2, r * 1.24));
-    return p;
+    p.addOval(Skia.XYWHRect(c[0] - r, c[1] - r * 0.62, r * 2, r * 1.24), false, 1);
+    return p.build();
   };
   const pal = kind === 'cover' ? CHROME : kind === 'plate' ? [BRASS[0], BRASS[1], BRASS[3]] : COMB;
   const front = rr(b.u0, b.v0, b.u1, b.v1, kind === 'cover' ? 2.4 : 1.2);
   const topFace = quad(0, 0, 1, 1);
-  const endFace = make();
+  const endFace = Skia.PathBuilder.Make();
   endFace.moveTo(b.u1, b.v0);
   endFace.lineTo(b.u1 + b.dx, b.v0 + b.dy);
   endFace.lineTo(b.u1 + b.dx, b.v1 + b.dy);
@@ -521,12 +521,12 @@ function Layer({ i, hi }: { i: number; hi: string | null }): ReactElement {
     for (const fu of FIX) {
       detail.push(<Path key={`s${fu}`} path={dot(fu, 0.5, 3.4)} color="#3a3f48" />);
       detail.push(<Path key={`h${fu}`} path={dot(fu - 0.004, 0.46, 2.1)} color="#e8ecf2" />);
-      const slot = make();
+      const slot = Skia.PathBuilder.Make();
       const a = P(fu - 0.012, 0.5);
       const c = P(fu + 0.012, 0.5);
       slot.moveTo(a[0], a[1]);
       slot.lineTo(c[0], c[1]);
-      detail.push(<Path key={`k${fu}`} path={slot} style="stroke" strokeWidth={0.9} color="#3a3f48" />);
+      detail.push(<Path key={`k${fu}`} path={slot.build()} style="stroke" strokeWidth={0.9} color="#3a3f48" />);
     }
   } else if (kind === 'plate') {
     // Ten slots, longest at hole 1; the reed tongue seen in each slot.
@@ -543,34 +543,34 @@ function Layer({ i, hi }: { i: number; hi: string | null }): ReactElement {
   } else {
     // The comb: wood grain along its length; ten channels open on its top
     // face (the reed plates close them), each running back from its hole.
-    const grain = make();
+    const grain = Skia.PathBuilder.Make();
     for (const fd of [0.12, 0.31, 0.47, 0.66, 0.88]) {
       const a = P(0.01, fd);
       const c = P(0.99, fd + 0.03);
       grain.moveTo(a[0], a[1]);
       grain.lineTo(c[0], c[1]);
     }
-    detail.push(<Path key="grain" path={grain} style="stroke" strokeWidth={0.7} color="#a07a52" opacity={0.35} />);
+    detail.push(<Path key="grain" path={grain.build()} style="stroke" strokeWidth={0.7} color="#a07a52" opacity={0.35} />);
     for (let k = 0; k < 10; k++) detail.push(<Path key={`ch${k}`} path={quad(holeU(k), 0, holeU(k) + HOLE_W, 0.86)} color="#140d07" />);
-    const holes = make();
+    const holes = Skia.PathBuilder.Make();
     const fh = b.v1 - b.v0;
     for (let k = 0; k < 10; k++) holes.addRRect(Skia.RRectXY(Skia.XYWHRect(b.u0 + L * holeU(k), b.v0 + fh * 0.16, L * HOLE_W, fh * 0.68), 1.4, 1.4));
     for (const fu of FIX) detail.push(<Path key={`f${fu}`} path={dot(fu, 0.5, 2.6)} color="#140d07" />);
-    detail.push(<Path key="holesFront" path={holes} color="#0b0805" />);
+    detail.push(<Path key="holesFront" path={holes.build()} color="#0b0805" />);
   }
   return (
     <Group>
       <Path path={topFace}>
         <LinearGradient start={vec(b.u0, b.v0 + b.dy)} end={vec(b.u1 + b.dx, b.v0)} colors={[pal[0], pal[1]]} />
       </Path>
-      <Path path={endFace} color={pal[pal.length > 3 ? 3 : 2]} />
+      <Path path={endFace.build()} color={pal[pal.length > 3 ? 3 : 2]} />
       <Path path={front}>
         <LinearGradient start={vec(b.u0, b.v0)} end={vec(b.u0, b.v1)} colors={[pal[1], pal[2]]} />
       </Path>
       {detail}
       <Path path={topFace} style="stroke" strokeWidth={0.8} color="#2b2f36" opacity={0.7} />
       <Path path={front} style="stroke" strokeWidth={0.8} color="#2b2f36" opacity={0.8} />
-      <Path path={endFace} style="stroke" strokeWidth={0.8} color="#2b2f36" opacity={0.6} />
+      <Path path={endFace.build()} style="stroke" strokeWidth={0.8} color="#2b2f36" opacity={0.6} />
       {on ? <Path path={rr(b.u0 - 8, b.v0 + b.dy - 8, b.u1 + b.dx + 8, b.v1 + 8, 6)} style="stroke" strokeWidth={MARK_W} color={HIGHLIGHT} /> : null}
     </Group>
   );
@@ -736,8 +736,8 @@ export function HandChamber({ w, h, state, accessibilityLabel }: { w: number; h:
   const at = { u: 0, v: 0 };
   // The sound's way out: straight out (open), through the gap (partly),
   // round the closed chamber (cupped), into the mic (harp mic).
-  const out = make();
-  const arcs = make();
+  const out = Skia.PathBuilder.Make();
+  const arcs = Skia.PathBuilder.Make();
   if (state === 'open') {
     for (const dv of [-30, 0, 30]) {
       out.moveTo(HD + 6, dv * 0.3);
@@ -769,10 +769,10 @@ export function HandChamber({ w, h, state, accessibilityLabel }: { w: number; h:
       <Canvas style={{ width: w, height: h }} accessible accessibilityLabel={accessibilityLabel}>
         <Group transform={[{ translateX: xf.ox }, { translateY: xf.oy }, { scale: xf.s }]}>
           <PlayerClose at={at} state={state} crop={CH_CROP} />
-          <Path path={out} style="stroke" strokeWidth={3} strokeCap="round" color={AIR} opacity={0.8}>
+          <Path path={out.build()} style="stroke" strokeWidth={3} strokeCap="round" color={AIR} opacity={0.8}>
             <DashPathEffect intervals={[10, 7]} />
           </Path>
-          <Path path={arcs} style="stroke" strokeWidth={2} color="#ffc64d" opacity={0.7} />
+          <Path path={arcs.build()} style="stroke" strokeWidth={2} color="#ffc64d" opacity={0.7} />
         </Group>
       </Canvas>
       <StaticLabels labels={labels} xf={xf} scale={textScale} w={w} />

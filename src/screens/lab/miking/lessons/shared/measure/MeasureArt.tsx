@@ -52,19 +52,19 @@ function buildSpeaker(g: TestSpeakerGeom, view: ViewId) {
   else rectP(baffle, g.front - s * 22, z0 - g.half + 4, g.front, z0 + g.half - 4, 6);
   // The drivers in profile: each cone's surround and dust cap stands proud of
   // the baffle by a few mm (side view); from above, the same across the width.
-  const cones = make();
+  const cones = Skia.PathBuilder.Make();
   const caps = make();
   for (const d of [g.woofer, g.tweeter]) {
     const c = view === 'side' ? d.y : z0;
     const proud = d.r > 40 ? 14 : 8;
-    const p = make();
+    const p = Skia.PathBuilder.Make();
     p.moveTo(g.front, c - d.r);
     p.quadTo(g.front + s * proud * 1.6, c - d.r * 0.85, g.front + s * proud, c - d.r * 0.55);
     p.lineTo(g.front + s * proud * 0.6, c);
     p.lineTo(g.front + s * proud, c + d.r * 0.55);
     p.quadTo(g.front + s * proud * 1.6, c + d.r * 0.85, g.front, c + d.r);
     p.close();
-    cones.addPath(p);
+    cones.addPath(p.build());
     rectP(caps, g.front, c - d.r * 0.32, g.front + s * proud * 1.15, c + d.r * 0.32, d.r * 0.2);
   }
   // A reflex port slot under the woofer (side view) and the stand.
@@ -82,7 +82,7 @@ function buildSpeaker(g: TestSpeakerGeom, view: ViewId) {
     rectP(plate, colX - 190, z0 - 170, colX + 190, z0 + 170, 22);
     stand.addCircle(colX, z0, 28);
   }
-  return { box, baffle, cones, caps, port, stand, plate };
+  return { box, baffle, cones: cones.build(), caps, port, stand, plate };
 }
 
 export function TestSpeaker({ g, view }: { g: TestSpeakerGeom; view: ViewId }) {
@@ -130,9 +130,9 @@ export function TestSpeaker({ g, view }: { g: TestSpeakerGeom; view: ViewId }) {
  *  the floor under its stand. Twelve faces, a driver in each: seen from any
  *  side, a pentagon in the middle ringed by five more and the rim's halves. */
 function buildDodeca(cu: number, cv: number, r: number, floorV: number | null) {
-  const outline = make();
-  const faces = make();
-  const drivers = make();
+  const outline = Skia.PathBuilder.Make();
+  const faces = Skia.PathBuilder.Make();
+  const drivers = Skia.PathBuilder.Make();
   // The silhouette of a regular dodecahedron seen face-on: a decagon.
   for (let i = 0; i < 10; i++) {
     const a = -Math.PI / 2 + (i * Math.PI) / 5;
@@ -178,13 +178,13 @@ function buildDodeca(cu: number, cv: number, r: number, floorV: number | null) {
   } else {
     for (let i = 0; i < 3; i++) {
       const a = Math.PI / 2 + (i * 2 * Math.PI) / 3;
-      const leg = make();
+      const leg = Skia.PathBuilder.Make();
       leg.moveTo(cu, cv);
       leg.lineTo(cu + Math.cos(a) * 420, cv + Math.sin(a) * 420);
-      stand.addPath(leg);
+      stand.addPath(leg.build());
     }
   }
-  return { outline, faces, drivers, stand };
+  return { outline: outline.build(), faces: faces.build(), drivers: drivers.build(), stand };
 }
 
 export function OmniSource({ cu, cv, r, floorV }: { cu: number; cv: number; r: number; floorV: number | null }) {
@@ -438,8 +438,8 @@ export type BoxKind = 'polarization' | 'ccp' | 'phantom' | 'analyzer' | 'recorde
 function buildBox(kind: BoxKind, x: number, y: number, w: number, h: number) {
   const face = make();
   rectP(face, x, y, x + w, y + h, Math.min(w, h) * 0.08);
-  const jacks = make();
-  const knobs = make();
+  const jacks = Skia.PathBuilder.Make();
+  const knobs = Skia.PathBuilder.Make();
   const screen = make();
   const leds: { x: number; y: number }[] = [];
   if (kind === 'analyzer' || kind === 'recorder' || kind === 'meter') {
@@ -450,7 +450,7 @@ function buildBox(kind: BoxKind, x: number, y: number, w: number, h: number) {
     knobs.addCircle(x + w * 0.5, y + h * 0.32, Math.min(w, h) * 0.1);
     leds.push({ x: x + w * 0.16, y: y + h * 0.24 });
   }
-  return { face, jacks, knobs, screen, leds };
+  return { face, jacks: jacks.build(), knobs: knobs.build(), screen, leds };
 }
 
 /** One piece of chain equipment, face-on (the chain rack's display). */

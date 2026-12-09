@@ -60,10 +60,10 @@ const TO_VIEWER: Record<ViewId, Vec3> = { side: { x: 0, y: 0, z: 1 }, top: { x: 
 const pt2 = (q: P2): Pt => ({ u: q[0], v: q[1] });
 
 function polyPath(pts: P2[], close = true): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   pts.forEach(([u, v], i) => (i === 0 ? p.moveTo(u, v) : p.lineTo(u, v)));
   if (close) p.close();
-  return p;
+  return p.build();
 }
 function ellipsePts(c: P2, major: number, minor: number, ang: number, n = 28): P2[] {
   const out: P2[] = [];
@@ -190,8 +190,8 @@ function tubeItems(L: Layout, view: ViewId, s0: number, s1: number, mat: Materia
   const outline = union(...shapes);
   const detail: Item[] = [];
   // The specular line (metal and rubber: crisp; wood: a soft sheen).
-  const spec = make();
-  const grain = make();
+  const spec = Skia.PathBuilder.Make();
+  const grain = Skia.PathBuilder.Make();
   ss.forEach(({ s, f }, i) => {
     const c = prj(view, f.p);
     const n2 = litNormal(nrmAt(f));
@@ -200,7 +200,7 @@ function tubeItems(L: Layout, view: ViewId, s0: number, s1: number, mat: Materia
     if (i === 0) spec.moveTo(a[0], a[1]);
     else spec.lineTo(a[0], a[1]);
   });
-  detail.push({ path: spec, stroke: { color: '#ffffff', w: isMetal(mat) ? 1.3 : 1.1, opacity: isMetal(mat) ? 0.75 : isWood(mat) ? 0.16 : 0.32, cap: 'round' } });
+  detail.push({ path: spec.build(), stroke: { color: '#ffffff', w: isMetal(mat) ? 1.3 : 1.1, opacity: isMetal(mat) ? 0.75 : isWood(mat) ? 0.16 : 0.32, cap: 'round' } });
   if (isWood(mat) && opts.grain !== false) {
     for (const k of [-0.62, -0.18, 0.28, 0.7]) {
       ss.forEach(({ s, f }, i) => {
@@ -212,7 +212,7 @@ function tubeItems(L: Layout, view: ViewId, s0: number, s1: number, mat: Materia
         else grain.lineTo(q[0], q[1]);
       });
     }
-    detail.push({ path: grain, stroke: { color: mat === 'grenadilla' ? '#5b4334' : '#2a1405', w: 0.6, opacity: mat === 'grenadilla' ? 0.55 : 0.32 } });
+    detail.push({ path: grain.build(), stroke: { color: mat === 'grenadilla' ? '#5b4334' : '#2a1405', w: 0.6, opacity: mat === 'grenadilla' ? 0.55 : 0.32 } });
   }
   return { fill, outline, detail };
 }
@@ -313,21 +313,23 @@ function keyItems(L: Layout, view: ViewId): Item[] {
       const m = add(scale(f.n, Math.cos(best * D)), scale(f.b, Math.sin(best * D)));
       return add(f.p, scale(m, r + 3.2));
     };
-    const rod = make();
+    const rodB = Skia.PathBuilder.Make();
     const n = 12;
     for (let i = 0; i <= n; i++) {
       const q = prj(view, rodAt(s0 - 8 + ((s1 - s0 + 16) * i) / n));
-      if (i === 0) rod.moveTo(q[0], q[1]);
-      else rod.lineTo(q[0], q[1]);
+      if (i === 0) rodB.moveTo(q[0], q[1]);
+      else rodB.lineTo(q[0], q[1]);
     }
-    const arms = make();
+    const rod = rodB.build();
+    const armsB = Skia.PathBuilder.Make();
     for (const q of list) {
       const a = prj(view, q.at);
       const b = prj(view, rodAt(q.s));
-      arms.moveTo(a[0], a[1]);
-      arms.lineTo(b[0], b[1]);
+      armsB.moveTo(a[0], a[1]);
+      armsB.lineTo(b[0], b[1]);
     }
-    const posts = make();
+    const arms = armsB.build();
+    const posts = Skia.PathBuilder.Make();
     for (const s of [s0 - 8, s1 + 8]) {
       const q = prj(view, rodAt(s));
       posts.addCircle(q[0], q[1], 2.6);
@@ -335,7 +337,7 @@ function keyItems(L: Layout, view: ViewId): Item[] {
     void pc;
     out.unshift({ path: arms, stroke: { color: '#59606b', w: 2.2, cap: 'round' } }, { path: arms, stroke: { color: '#dfe4ea', w: 1, cap: 'round', opacity: 0.9 } });
     out.unshift({ path: rod, stroke: { color: '#4a5059', w: 2.8, cap: 'round' } }, { path: rod, stroke: { color: '#eef1f5', w: 1.1, cap: 'round', opacity: 0.85 } });
-    out.push({ path: posts, fill: '#d6dbe2', stroke: { color: '#3b4049', w: 0.6 } });
+    out.push({ path: posts.build(), fill: '#d6dbe2', stroke: { color: '#3b4049', w: 0.6 } });
   }
   return out;
 }
@@ -409,7 +411,7 @@ function buildInstrument(L: Layout, view: ViewId): Built {
   front.push(...mouthItems(L, view, endMat));
   if (spec.family === 'edge') front.push(...lipPlateItems(L, view));
   // Shadow under the instrument on whatever lies behind it.
-  const sh = make();
+  const sh = Skia.PathBuilder.Make();
   for (const pc of spec.pieces) {
     const ss = samples(L, pc.s0, pc.s1, 30);
     ss.forEach(({ f }, i) => {
@@ -418,7 +420,7 @@ function buildInstrument(L: Layout, view: ViewId): Built {
       else sh.lineTo(q[0] + 6, q[1] + 9);
     });
   }
-  back.push({ path: sh, stroke: { color: '#000000', w: spec.id === 'bassoon' ? 34 : spec.id === 'bassClarinet' ? 30 : 18, opacity: 0.35, cap: 'round' }, blur: 10 });
+  back.push({ path: sh.build(), stroke: { color: '#000000', w: spec.id === 'bassoon' ? 34 : spec.id === 'bassClarinet' ? 30 : 18, opacity: 0.35, cap: 'round' }, blur: 10 });
   return { back, body, keys: keyItems(L, view), front };
 }
 export function builtFor(L: Layout, view: ViewId): Built {
@@ -494,41 +496,44 @@ function buildExtras(L: Layout, view: ViewId): Extras {
     const back = box2(C.back.min, C.back.max);
     const sb = bbox(seat);
     const bb = bbox(back);
-    const legs = make();
+    const legsB = Skia.PathBuilder.Make();
     for (const [a, b] of C.legs) {
       const p = prj(view, a);
       const q = prj(view, b);
-      legs.moveTo(p[0], p[1]);
-      legs.lineTo(q[0], q[1]);
+      legsB.moveTo(p[0], p[1]);
+      legsB.lineTo(q[0], q[1]);
     }
+    const legs = legsB.build();
     out.chairBack.push({ path: legs, stroke: { color: '#16181c', w: 16, cap: 'round' } }, { path: legs, stroke: { color: '#7d838e', w: 7, cap: 'round', opacity: 0.8 } });
     out.chairBack.push({ path: polyPath(back), fill: { colors: WOOD_CHAIR, a: [bb.u0, bb.v0], b: [bb.u1, bb.v1] }, stroke: { color: '#0e0b08', w: 2 } });
     out.chairBack.push({ path: polyPath(seat), fill: { colors: WOOD_CHAIR, a: [sb.u0, sb.v0], b: [sb.u1, sb.v1] }, stroke: { color: '#0e0b08', w: 2 } });
   }
   if (view === 'side') {
-    const f = make();
+    const f = Skia.PathBuilder.Make();
     f.moveTo(-900, L.body.floorY);
     f.lineTo(900, L.body.floorY);
-    out.floor.push({ path: f, stroke: { color: '#3a3d45', w: 3, opacity: 0.9 } });
+    out.floor.push({ path: f.build(), stroke: { color: '#3a3d45', w: 3, opacity: 0.9 } });
   }
   if (L.peg) {
     const a = prj(view, L.peg.a);
     const b = prj(view, L.peg.b);
-    const p = make();
-    p.moveTo(a[0], a[1]);
-    p.lineTo(b[0], b[1]);
+    const pB = Skia.PathBuilder.Make();
+    pB.moveTo(a[0], a[1]);
+    pB.lineTo(b[0], b[1]);
+    const p = pB.build();
     out.peg.push({ path: p, stroke: { color: '#2b2e34', w: 16, cap: 'round' } }, { path: p, stroke: { color: '#d9dde4', w: 9, cap: 'round' } }, { path: p, stroke: { color: '#ffffff', w: 2.4, cap: 'round', opacity: 0.6 } });
-    const tip = make();
+    const tip = Skia.PathBuilder.Make();
     tip.addCircle(b[0], b[1] - (view === 'side' ? 6 : 0), 9);
-    out.peg.push({ path: tip, fill: '#141416', stroke: { color: '#000', w: 1 } });
+    out.peg.push({ path: tip.build(), fill: '#141416', stroke: { color: '#000', w: 1 } });
   }
   if (L.strap) {
-    const s = make();
+    const sB = Skia.PathBuilder.Make();
     L.strap.forEach((q, i) => {
       const p = prj(view, q);
-      if (i === 0) s.moveTo(p[0], p[1]);
-      else s.lineTo(p[0], p[1]);
+      if (i === 0) sB.moveTo(p[0], p[1]);
+      else sB.lineTo(p[0], p[1]);
     });
+    const s = sB.build();
     out.strap.push({ path: s, stroke: { color: '#0d0907', w: 26, cap: 'round' } }, { path: s, stroke: { color: '#5b3a22', w: 20, cap: 'round' } }, { path: s, stroke: { color: '#8a6040', w: 2, cap: 'round', opacity: 0.7, dash: [8, 7] } });
   }
   if (L.jet) {
@@ -574,12 +579,12 @@ function touchItems(L: Layout, view: ViewId, t: Touch, top: Vec3, m: Vec3): Item
   }
   // The key's arm down to the tube, then its touch (a plate, a spatula's pad, a thumb key).
   const base = sub(top, scale(m, 4));
-  const arm = make();
+  const arm = Skia.PathBuilder.Make();
   const a = prj(view, base);
   arm.moveTo(c[0], c[1]);
   arm.lineTo(a[0] + (c[0] - a[0]) * 0.2, a[1] + (c[1] - a[1]) * 0.2);
   return [
-    { path: arm, stroke: { color: '#59606b', w: 2.4, cap: 'round' } },
+    { path: arm.build(), stroke: { color: '#59606b', w: 2.4, cap: 'round' } },
     { path: polyPath(pts), fill: { radial: [KEY[0], KEY[1], KEY[2], KEY[4]], c: [c[0] - R * 0.35, c[1] - R * 0.35], r: R * 1.35 }, stroke: { color: '#2f343c', w: 0.6, opacity: 0.95 } },
     { path: polyPath(discPts(view, add(top, scale(m, 0.4)), m, R * 0.45).pts), fill: '#ffffff', opacity: 0.35 },
   ];

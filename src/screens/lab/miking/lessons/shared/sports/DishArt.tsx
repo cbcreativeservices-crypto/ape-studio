@@ -39,7 +39,7 @@ export function DishSection({ dish, px, elementOffset = 0, wind = false, cutaway
   const g = useMemo(() => {
     const inner = profile(dish, 48);
     // The shell: the inner curve, then back along the outer curve (offset along −normal).
-    const shell = make();
+    const shell = Skia.PathBuilder.Make();
     inner.forEach((q, i) => (i === 0 ? shell.moveTo(q.x, q.y) : shell.lineTo(q.x, q.y)));
     for (let i = inner.length - 1; i >= 0; i--) {
       const q = inner[i];
@@ -51,37 +51,37 @@ export function DishSection({ dish, px, elementOffset = 0, wind = false, cutaway
     shell.close();
     const R = halfWidthAt(dish, dish.depth);
     // The rolled rim: a small bead at each lip.
-    const rim = make();
+    const rim = Skia.PathBuilder.Make();
     rim.addCircle(dish.depth, -R, 9);
     rim.addCircle(dish.depth, R, 9);
     // The hub at the vertex and the boom along the axis to the element.
-    const hub = make();
+    const hub = Skia.PathBuilder.Make();
     hub.addRRect(Skia.RRectXY(Skia.XYWHRect(-46, -34, 44, 68), 10, 10));
-    const boom = make();
+    const boom = Skia.PathBuilder.Make();
     boom.moveTo(-4, 0);
     boom.lineTo(dish.f + elementOffset + 14, 0);
     // The element at the focus: a small omni capsule body FACING the bowl (−u).
-    const elem = make();
+    const elem = Skia.PathBuilder.Make();
     elem.addRRect(Skia.RRectXY(Skia.XYWHRect(dish.f + elementOffset - 4, -10, 46, 20), 6, 6));
-    const grille = make();
+    const grille = Skia.PathBuilder.Make();
     grille.addRRect(Skia.RRectXY(Skia.XYWHRect(dish.f + elementOffset - 6, -9, 10, 18), 4, 4));
     // A pistol grip under the hub, and a short cable from its base.
-    const grip = make();
+    const grip = Skia.PathBuilder.Make();
     grip.moveTo(-40, 24);
     grip.lineTo(-62, 190);
     grip.lineTo(-24, 196);
     grip.lineTo(-8, 30);
     grip.close();
-    const cable = make();
+    const cable = Skia.PathBuilder.Make();
     cable.moveTo(-44, 196);
     cable.cubicTo(-50, 260, -110, 260, -150, 300);
     // The wind cover across the mouth (a fur rim, drawn as a fuzzy band).
-    const fur = make();
+    const fur = Skia.PathBuilder.Make();
     for (let y = -R; y <= R; y += 14) {
       fur.moveTo(dish.depth + 6, y);
       fur.lineTo(dish.depth + 22 + ((y / 14) % 2 === 0 ? 6 : 0), y + 6);
     }
-    return { shell, rim, hub, boom, elem, grille, grip, cable, fur, R };
+    return { shell: shell.build(), rim: rim.build(), hub: hub.build(), boom: boom.build(), elem: elem.build(), grille: grille.build(), grip: grip.build(), cable: cable.build(), fur: fur.build(), R };
   }, [dish, elementOffset]);
   return (
     <Group>
@@ -115,8 +115,8 @@ export function DishSection({ dish, px, elementOffset = 0, wind = false, cutaway
 export function DishRays({ dish, offDeg, px, low = true, n = 7 }: { dish: Dish; offDeg: number; px: number; low?: boolean; n?: number }) {
   const g = useMemo(() => {
     const rays = raySet(dish, offDeg, n);
-    const inc = make();
-    const ref = make();
+    const inc = Skia.PathBuilder.Make();
+    const ref = Skia.PathBuilder.Make();
     const t = (offDeg * Math.PI) / 180;
     for (const r of rays) {
       const start = { x: r.hit.x + Math.cos(t) * (dish.depth + 520 - r.hit.x), y: r.hit.y + Math.sin(t) * (dish.depth + 520 - r.hit.x) };
@@ -126,10 +126,10 @@ export function DishRays({ dish, offDeg, px, low = true, n = 7 }: { dish: Dish; 
       ref.moveTo(r.hit.x, r.hit.y);
       ref.lineTo(end.x, end.y);
     }
-    const direct = make();
+    const direct = Skia.PathBuilder.Make();
     direct.moveTo(dish.depth + 560, -150);
     direct.lineTo(dish.f + 52, -14);
-    const head = make();
+    const head = Skia.PathBuilder.Make();
     const ux = dish.f + 52 - (dish.depth + 560);
     const uy = -14 - -150;
     const l = Math.hypot(ux, uy);
@@ -139,7 +139,7 @@ export function DishRays({ dish, offDeg, px, low = true, n = 7 }: { dish: Dish; 
     head.moveTo(tip.x - hx * 26 - hy * 14, tip.y - hy * 26 + hx * 14);
     head.lineTo(tip.x, tip.y);
     head.lineTo(tip.x - hx * 26 + hy * 14, tip.y - hy * 26 - hx * 14);
-    return { inc, ref, direct, head };
+    return { inc: inc.build(), ref: ref.build(), direct: direct.build(), head: head.build() };
   }, [dish, offDeg, n]);
   return (
     <Group>
@@ -167,9 +167,9 @@ export const focusWindow = (dish: Dish) => ({ u0: dish.f - 38, u1: dish.f + 66, 
 export function FocusWindowMark({ dish, px }: { dish: Dish; px: number }) {
   const p = useMemo(() => {
     const b = focusWindow(dish);
-    const o = make();
+    const o = Skia.PathBuilder.Make();
     o.addRect(Skia.XYWHRect(b.u0, b.v0, b.u1 - b.u0, b.v1 - b.v0));
-    return o;
+    return o.build();
   }, [dish]);
   return <Path path={p} style="stroke" strokeWidth={1.2 * px} color={AMBER} opacity={0.75} />;
 }
@@ -215,14 +215,14 @@ const OP_PLAYER = topPlayerOfPose(OP_TOP, { R: 'fist', L: 'fist' });
 export function OperatorWithDish({ dish }: { dish: Dish }) {
   const g = useMemo(() => {
     const R = halfWidthAt(dish, dish.depth);
-    const bowl = make();
+    const bowl = Skia.PathBuilder.Make();
     for (let i = 0; i <= 24; i++) {
       const y = -R + (2 * R * i) / 24;
       const x = (y * y) / (4 * dish.f) - 60;
       if (i === 0) bowl.moveTo(x, y);
       else bowl.lineTo(x, y);
     }
-    return { bowl };
+    return { bowl: bowl.build() };
   }, [dish]);
   return (
     <Group>

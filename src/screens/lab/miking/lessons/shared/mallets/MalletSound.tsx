@@ -403,14 +403,14 @@ export function FanValve({ w, h, o, angle, accessibilityLabel }: { w: number; h:
   const shaftY = t ? t.yTop + 9 : 0;
   const R = t ? t.d * 0.45 : 20;
   const disc = useDerivedValue(() => {
-    const p = Skia.Path.Make();
-    if (!t) return p;
+    const p = Skia.PathBuilder.Make();
+    if (!t) return p.build();
     const a = angle.value;
     const dx = Math.cos(a) * R;
     const dy = Math.sin(a) * R;
     p.moveTo(t.z - dx, shaftY - dy);
     p.lineTo(t.z + dx, shaftY + dy);
-    return p;
+    return p.build();
   });
   // How open the mouth is: 1 − |cos a| (flat = closed, edge-on = open).
   const openGlow = useDerivedValue(() => 0.12 + 0.55 * (1 - Math.abs(Math.cos(angle.value))));

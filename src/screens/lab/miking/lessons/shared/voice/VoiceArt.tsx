@@ -49,7 +49,7 @@ export const FOLDS = { x: -68, y: 96 };
 /* ── the open mouth and the headphones ── */
 
 function mouthPath(view: ViewId): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   if (view === 'side') {
     // Between the lips: a small dark lens just behind the lip point.
     p.moveTo(1.5, -2.5);
@@ -57,15 +57,15 @@ function mouthPath(view: ViewId): SkPath {
     p.cubicTo(-11, 3.5, -4, 4.5, 1.5, 2.5);
     p.close();
   }
-  return p;
+  return p.build();
 }
 
 const PHONE_RAMP = ['#4b4f59', '#2a2d34', '#15161a', '#0a0b0d'];
 
 function phonesPaths(view: ViewId) {
-  const cup = make();
-  const band = make();
-  const pad = make();
+  const cup = Skia.PathBuilder.Make();
+  const band = Skia.PathBuilder.Make();
+  const pad = Skia.PathBuilder.Make();
   if (view === 'side') {
     cup.addRRect(Skia.RRectXY(Skia.XYWHRect(EAR.x - 40, EAR.y - 52, 80, 104), 34, 38));
     pad.addRRect(Skia.RRectXY(Skia.XYWHRect(EAR.x - 30, EAR.y - 42, 60, 84), 26, 30));
@@ -80,7 +80,7 @@ function phonesPaths(view: ViewId) {
     band.moveTo(HEAD_C.x - 8, -(EAR_HALF + 14));
     band.cubicTo(HEAD_C.x - 2, -40, HEAD_C.x - 2, 40, HEAD_C.x - 8, EAR_HALF + 14);
   }
-  return { cup, band, pad };
+  return { cup: cup.build(), band: band.build(), pad: pad.build() };
 }
 
 function Headphones({ view }: { view: ViewId }) {
@@ -112,10 +112,10 @@ export function workZonePath(view: ViewId): SkPath {
   const bk = VOICE_DIMS.workBack.mm;
   const ud = view === 'side' ? VOICE_DIMS.workUpDown.mm : 30;
   const r = HEAD_R;
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   const cv = view === 'side' ? HEAD_C.y : 0;
   p.addRRect(Skia.RRectXY(Skia.XYWHRect(HEAD_C.x - bk - r, cv - ud - r, bk + f + 2 * r, 2 * (ud + r)), r, r));
-  return p;
+  return p.build();
 }
 
 function WorkZone({ view }: { view: ViewId }) {

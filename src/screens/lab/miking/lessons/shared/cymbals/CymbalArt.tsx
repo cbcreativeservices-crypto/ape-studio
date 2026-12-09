@@ -87,7 +87,7 @@ function buildSide(spec: CymbalSpec, inverted: boolean) {
   const N = 72;
   // The plate: the top surface across, then the underside back (offset by
   // the drawn thickness; the bell is hollow underneath).
-  const plate = make();
+  const plate = Skia.PathBuilder.Make();
   for (let i = 0; i <= N; i++) {
     const x = -R + (2 * R * i) / N;
     const y = sgn * surfaceHeight(spec, x);
@@ -101,7 +101,7 @@ function buildSide(spec: CymbalSpec, inverted: boolean) {
   plate.close();
   // The upper-left rim light along the top surface (left half), and a fainter
   // sheen across the bell.
-  const rim = make();
+  const rim = Skia.PathBuilder.Make();
   for (let i = 0; i <= N / 2; i++) {
     const x = -R + (R * i) / (N / 2) * 0.96;
     const y = sgn * surfaceHeight(spec, x) + (inverted ? 0.6 : -0.6);
@@ -116,7 +116,7 @@ function buildSide(spec: CymbalSpec, inverted: boolean) {
     const y = sgn * surfaceHeight(spec, x);
     seg(lathe, x, y - sgn * 0.2, x, y - sgn * (T - 0.6));
   }
-  return { plate, rim, lathe, R, rise, T };
+  return { plate: plate.build(), rim: rim.build(), lathe, R, rise, T };
 }
 
 const sideCache = new Map<string, ReturnType<typeof buildSide>>();
@@ -148,7 +148,7 @@ function buildMount(spec: CymbalSpec) {
   // The wing nut: a hub with two rounded wings.
   const w = HW.wingW.mm / 2;
   const wy = bellTop - fT;
-  const wing = make();
+  const wing = Skia.PathBuilder.Make();
   wing.moveTo(-5, wy);
   wing.cubicTo(-w, wy - 2, -w - 2, wy - HW.wingH.mm, -w * 0.55, wy - HW.wingH.mm);
   wing.cubicTo(-w * 0.3, wy - HW.wingH.mm, -6, wy - HW.wingH.mm * 0.45, -5, wy - 6);
@@ -156,7 +156,7 @@ function buildMount(spec: CymbalSpec) {
   wing.cubicTo(6, wy - HW.wingH.mm * 0.45, w * 0.3, wy - HW.wingH.mm, w * 0.55, wy - HW.wingH.mm);
   wing.cubicTo(w + 2, wy - HW.wingH.mm, w, wy - 2, 5, wy);
   wing.close();
-  return { top, bottom, sleeve, rod, tilter, wing, tilterBottom: under + fT + HW.tilterH.mm };
+  return { top, bottom, sleeve, rod, tilter, wing: wing.build(), tilterBottom: under + fT + HW.tilterH.mm };
 }
 const mountCache = new Map<string, ReturnType<typeof buildMount>>();
 
@@ -222,7 +222,7 @@ export function CymbalSide({ spec, cx, cy, tiltDeg, mount = true, plate = true, 
  *  the edge), and a curved double arrow at each rim (local frame). */
 export function swingPaths(R: number, rise: number) {
   const a = Math.atan2(CYMBAL_SWING.mm, R);
-  const ghost = make();
+  const ghost = Skia.PathBuilder.Make();
   for (const s of [-1, 1]) {
     const c = Math.cos(s * a);
     const sn = Math.sin(s * a);
@@ -233,7 +233,7 @@ export function swingPaths(R: number, rise: number) {
     ghost.moveTo(p0[0], p0[1]);
     ghost.quadTo(p1[0], p1[1], p2[0], p2[1]);
   }
-  const arrows = make();
+  const arrows = Skia.PathBuilder.Make();
   const deg = 180 / Math.PI;
   const rr = R + 18;
   for (const side of [-1, 1]) {
@@ -254,7 +254,7 @@ export function swingPaths(R: number, rise: number) {
       arrows.lineTo(x - tx * 13 - nx * 7, y - ty * 13 - ny * 7);
     }
   }
-  return { ghost, arrows, rimAt: (side: number) => ({ x: side * (R + 18), y: 0 }) };
+  return { ghost: ghost.build(), arrows: arrows.build(), rimAt: (side: number) => ({ x: side * (R + 18), y: 0 }) };
 }
 
 /** The swing a struck cymbal makes on its felts (side view): the plate's
@@ -496,7 +496,7 @@ function buildHiHatSide(open: boolean) {
   const pg = hihatPedalGeom();
   const toe = { x: pg.toe.u, y: floorY - pg.toeH };
   const heelEnd = { x: pg.heel.u, y: floorY - pg.heelH };
-  const foot = make();
+  const foot = Skia.PathBuilder.Make();
   foot.moveTo(heelEnd.x, heelEnd.y);
   foot.lineTo(toe.x, toe.y);
   foot.lineTo(toe.x + 6, toe.y + 12);
@@ -505,7 +505,7 @@ function buildHiHatSide(open: boolean) {
   const footEdge = seg(make(), heelEnd.x + 2, heelEnd.y + 1.5, toe.x - 2, toe.y + 1.5);
   const heel = rrect(make(), heelEnd.x - 18, floorY - 14, heelEnd.x + 34, floorY, 4);
   const link = seg(make(), toe.x + 4, toe.y + 4, c.x, floorY - 120);
-  return { legs, lower, upper, rod, seat, clutch, felts, screw, foot, footEdge, heel, link, c, gap, pg };
+  return { legs, lower, upper, rod, seat, clutch, felts, screw, foot: foot.build(), footEdge, heel, link, c, gap, pg };
 }
 const hhSideCache = new Map<string, ReturnType<typeof buildHiHatSide>>();
 
@@ -566,7 +566,7 @@ export function HiHatPedalTop({ dim = 1 }: { dim?: number }) {
   const g = useMemo(() => {
     const pg = hihatPedalGeom();
     const quad = (t0: number, t1: number, w: number) => {
-      const q = make();
+      const q = Skia.PathBuilder.Make();
       const a = pg.at(t0);
       const b = pg.at(t1);
       q.moveTo(a.u + pg.across.u * w, a.v + pg.across.v * w);
@@ -574,7 +574,7 @@ export function HiHatPedalTop({ dim = 1 }: { dim?: number }) {
       q.lineTo(b.u - pg.across.u * w, b.v - pg.across.v * w);
       q.lineTo(a.u - pg.across.u * w, a.v - pg.across.v * w);
       q.close();
-      return q;
+      return q.build();
     };
     const e0 = pg.at(0.02);
     const e1 = pg.at(0.78);
@@ -707,18 +707,18 @@ export function CymbalModeFace({ w, h, spec, shape, strikeMm, swing, accessibili
   const xf = useMemo(() => fitXform('top', box, w, h, 6), [w, h, box.u0, box.u1, box.v0, box.v1]); // eslint-disable-line react-hooks/exhaustive-deps
   const field = useMemo(() => modeBands(shape, R, swing, 0.06), [shape, R, swing]);
   const still = useMemo(() => {
-    const p = make();
+    const p = Skia.PathBuilder.Make();
     for (const a of cymbalStillDiameters(shape)) {
       p.moveTo(-Math.sin(a) * R, Math.cos(a) * R);
       p.lineTo(Math.sin(a) * R, -Math.cos(a) * R);
     }
     for (const r of cymbalStillRings(shape)) p.addCircle(0, 0, r * R);
-    return p;
+    return p.build();
   }, [shape, R]);
   const lathe = useMemo(() => {
-    const p = make();
+    const p = Skia.PathBuilder.Make();
     for (let q = bellR + 4; q < R - 3; q += 6) p.addCircle(0, 0, q);
-    return p;
+    return p.build();
   }, [R, bellR]);
   const signs = useMemo(() => {
     const plus = make();

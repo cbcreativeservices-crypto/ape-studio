@@ -61,13 +61,13 @@ const clamp01 = (x: number) => {
 
 /** A path along projected 3-D points. */
 function along(pts: Vec3[], view: 'side' | 'top'): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   pts.forEach((q, i) => {
     const [u, w] = prj(view, q);
     if (i === 0) p.moveTo(u, w);
     else p.lineTo(u, w);
   });
-  return p;
+  return p.build();
 }
 
 /** The scene's model box for the side view, with room round the bell. */
@@ -116,10 +116,10 @@ export function BuzzSequence({ w, h, s, reveal, shown, n, wall, accessibilityLab
     arcs(out, ru, rv, [b.R + 70, b.R + 150, b.R + 230], deg - 55, deg + 55);
     // ⑤ the wall behind (the horn) and the reflected way to the audience.
     const wallX = box.u0 + 160;
-    const wallP = make();
+    const wallP = Skia.PathBuilder.Make();
     wallP.moveTo(wallX, box.v0 + 60);
     wallP.lineTo(wallX, 0);
-    const hatch = make();
+    const hatch = Skia.PathBuilder.Make();
     for (let y = box.v0 + 80; y < 0; y += 70) {
       hatch.moveTo(wallX, y);
       hatch.lineTo(wallX - 60, y + 50);
@@ -132,7 +132,7 @@ export function BuzzSequence({ w, h, s, reveal, shown, n, wall, accessibilityLab
       arrow(bounce, wallX + 12, hitY, wallX + 560, hitY + 150, 26);
     }
     const marks = [prj('side', lips), prj('side', runPts[Math.floor(runPts.length * 0.5)]), [mid.u + nx * 34, mid.v + ny * 34], [ru + Math.cos(ax) * (b.R + 120), rv + Math.sin(ax) * (b.R + 120)], [wallX + 90, rv - 160]] as [number, number][];
-    return { run, runArrows, turn, out, wallP, hatch, bounce, marks, lipsUV: prj('side', lips) };
+    return { run, runArrows, turn, out, wallP: wallP.build(), hatch: hatch.build(), bounce, marks, lipsUV: prj('side', lips) };
   }, [s, b, box, wall]);
 
   // One fade per event (a fixed number of hooks: five events at most).
@@ -194,9 +194,9 @@ export function BuzzSequence({ w, h, s, reveal, shown, n, wall, accessibilityLab
 
 function Floor({ box }: { box: ViewBox }) {
   const p = useMemo(() => {
-    const q = make();
+    const q = Skia.PathBuilder.Make();
     q.addRect(Skia.XYWHRect(box.u0, 0, box.u1 - box.u0, 40));
-    return q;
+    return q.build();
   }, [box]);
   return (
     <Path path={p}>
@@ -225,18 +225,18 @@ export function AirColumn({ w, h, n, swing, accessibilityLabel }: { w: number; h
       const t = Math.max(0, (x - (TUBE_L - BELL_L)) / BELL_L);
       top.push([x, -(TUBE_R + 150 * Math.pow(t, 3))]);
     }
-    const p = make();
+    const p = Skia.PathBuilder.Make();
     top.forEach(([x, y], i) => (i === 0 ? p.moveTo(x, y) : p.lineTo(x, y)));
     for (let i = top.length - 1; i >= 0; i--) p.lineTo(top[i][0], -top[i][1]);
     p.close();
-    const mouth = make();
+    const mouth = Skia.PathBuilder.Make();
     mouth.addRRect(Skia.RRectXY(Skia.XYWHRect(-70, -TUBE_R - 18, 80, 2 * TUBE_R + 36), 14, 14));
-    return { p, mouth };
+    return { p: p.build(), mouth: mouth.build() };
   }, []);
   const wave = useMemo(() => {
     const pos = make();
     const neg = make();
-    const line = make();
+    const line = Skia.PathBuilder.Make();
     const N = 160;
     const pts: [number, number][] = [];
     for (let i = 0; i <= N; i++) {
@@ -264,7 +264,7 @@ export function AirColumn({ w, h, n, swing, accessibilityLabel }: { w: number; h
     };
     fill(1, pos);
     fill(-1, neg);
-    return { pos, neg, line };
+    return { pos, neg, line: line.build() };
   }, [n, swing]);
   const nodes = stillPoints(n);
   const labels: StaticLabel[] = [
@@ -286,7 +286,7 @@ export function AirColumn({ w, h, n, swing, accessibilityLabel }: { w: number; h
           </Path>
           <Path path={wave.pos} color={AMBER} opacity={0.32} />
           <Path path={wave.neg} color={BLUE} opacity={0.32} />
-          <Path path={(() => { const q = make(); q.moveTo(0, 0); q.lineTo(TUBE_L, 0); return q; })()} style="stroke" strokeWidth={2.5} color="#9aa1ad" opacity={0.7}>
+          <Path path={(() => { const q = Skia.PathBuilder.Make(); q.moveTo(0, 0); q.lineTo(TUBE_L, 0); return q.build(); })()} style="stroke" strokeWidth={2.5} color="#9aa1ad" opacity={0.7}>
             <DashPathEffect intervals={[14, 10]} />
           </Path>
           <Path path={wave.line} style="stroke" strokeWidth={6} color={AMBER} strokeCap="round" />
@@ -326,15 +326,15 @@ export function BellSpread({ w, h, s, register, accessibilityLabel }: { w: numbe
 
 /** Arcs round the rim: all round for LOW, a cone about the axis otherwise. */
 function spreadArcs(b: BrassScene['bell'], register: Register): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   const half = spreadHalfAngle(register);
   const [ru, rv] = prj('side', b.rim);
   const tip = prj('side', add(b.rim, scale(b.axis, 100)));
   const deg = (Math.atan2(tip[1] - rv, tip[0] - ru) * 180) / Math.PI;
   const radii = [b.R + 90, b.R + 190, b.R + 290];
   if (half >= 180) for (const r of radii) p.addCircle(ru, rv, r);
-  else arcs(p, ru, rv, radii, deg - half, deg + half);
-  return p;
+  else arcs(p.build(), ru, rv, radii, deg - half, deg + half);
+  return p.build();
 }
 
 /* ── the horn and the wall: a plan ── */
@@ -350,32 +350,32 @@ export function HornWallPlan({ w, h, s, wallBehind, register, accessibilityLabel
   const r = reflection(b.rim, LISTENER, wallX);
   const paths = useMemo(() => {
     const [bu, bz] = prj('top', b.rim);
-    const direct = make();
+    const direct = Skia.PathBuilder.Make();
     direct.moveTo(bu, bz);
     direct.lineTo(LISTENER.x, LISTENER.z);
-    const refl = make();
+    const refl = Skia.PathBuilder.Make();
     refl.moveTo(bu, bz);
     refl.lineTo(r.hit.x, r.hit.z);
     refl.lineTo(LISTENER.x, LISTENER.z);
     const reflArrow = make();
     arrow(reflArrow, (r.hit.x + LISTENER.x) / 2 - 200, (r.hit.z + LISTENER.z) / 2 - (LISTENER.z - r.hit.z) * 0.05, (r.hit.x + LISTENER.x) / 2, (r.hit.z + LISTENER.z) / 2, 60);
-    const wall = make();
+    const wall = Skia.PathBuilder.Make();
     wall.moveTo(wallX, box.v0 + 120);
     wall.lineTo(wallX, box.v1 - 120);
-    const hatch = make();
+    const hatch = Skia.PathBuilder.Make();
     for (let z = box.v0 + 140; z < box.v1 - 140; z += 120) {
       hatch.moveTo(wallX, z);
       hatch.lineTo(wallX - 110, z + 90);
     }
     // The bell's spread in plan (a picture of where).
-    const spread = make();
+    const spread = Skia.PathBuilder.Make();
     const half = spreadHalfAngle(register);
     const tip = prj('top', add(b.rim, scale(b.axis, 100)));
     const deg = (Math.atan2(tip[1] - bz, tip[0] - bu) * 180) / Math.PI;
     const radii = [b.R + 160, b.R + 360, b.R + 560];
     if (half >= 180) for (const q of radii) spread.addCircle(bu, bz, q);
-    else arcs(spread, bu, bz, radii, deg - half, deg + half);
-    return { direct, refl, reflArrow, wall, hatch, spread };
+    else arcs(spread.build(), bu, bz, radii, deg - half, deg + half);
+    return { direct: direct.build(), refl: refl.build(), reflArrow, wall: wall.build(), hatch: hatch.build(), spread: spread.build() };
   }, [b, r.hit.x, r.hit.z, wallX, box, register]);
   const labels: StaticLabel[] = [
     { id: 'wall', text: `WALL · ${(wallBehind / 1000).toFixed(1)} m BEHIND THE CHAIR`, short: 'WALL', u: wallX + 40, v: box.v0 + 170, align: 'left', tone: 'muted' },
@@ -386,7 +386,7 @@ export function HornWallPlan({ w, h, s, wallBehind, register, accessibilityLabel
     <View style={{ width: w, height: h }}>
       <Canvas style={{ width: w, height: h }} accessible accessibilityRole="image" accessibilityLabel={accessibilityLabel}>
         <Group transform={[{ translateX: xf.ox }, { translateY: xf.oy }, { scale: xf.s }]}>
-          <Path path={(() => { const q = make(); q.addRect(Skia.XYWHRect(box.u0, box.v0, box.u1 - box.u0, box.v1 - box.v0)); return q; })()}>
+          <Path path={(() => { const q = Skia.PathBuilder.Make(); q.addRect(Skia.XYWHRect(box.u0, box.v0, box.u1 - box.u0, box.v1 - box.v0)); return q.build(); })()}>
             <LinearGradient start={vec(box.u0, box.v0)} end={vec(box.u1, box.v1)} colors={['#1d1e22', '#121316']} />
           </Path>
           <Path path={paths.hatch} style="stroke" strokeWidth={8} color="#7d818c" opacity={0.6} />

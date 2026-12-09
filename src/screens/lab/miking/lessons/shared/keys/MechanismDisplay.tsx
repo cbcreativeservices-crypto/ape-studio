@@ -37,10 +37,10 @@ import { REED, TINE, cantileverShape, tipSwing } from './keysSpec.ts';
 type SkPath = ReturnType<typeof Skia.Path.Make>;
 const make = () => Skia.Path.Make();
 function poly(pts: readonly (readonly [number, number])[]): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   pts.forEach(([u, v], i) => (i === 0 ? p.moveTo(u, v) : p.lineTo(u, v)));
   p.close();
-  return p;
+  return p.build();
 }
 function rr(p: SkPath, u0: number, v0: number, u1: number, v1: number, r: number): SkPath {
   p.addRRect(Skia.RRectXY(Skia.XYWHRect(Math.min(u0, u1), Math.min(v0, v1), Math.abs(u1 - u0), Math.abs(v1 - v0)), r, r));
@@ -106,7 +106,7 @@ function hammerTurn(kind: MechKind): number {
 
 /** The bar's centre line at a swing `y` of the tip (the first shape). */
 function barLine(L: number, y: number): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   const n = 24;
   for (let i = 0; i <= n; i++) {
     const s = i / n;
@@ -115,7 +115,7 @@ function barLine(L: number, y: number): SkPath {
     if (i === 0) p.moveTo(u, v);
     else p.lineTo(u, v);
   }
-  return p;
+  return p.build();
 }
 
 export type MechanismDisplayProps = {
@@ -146,14 +146,14 @@ export function MechanismDisplay({ w, h, kind, reveal, shown, swing, tremolo = f
     const block = make();
     const tonebar = make();
     const rail = make();
-    const grain = make();
-    const pickup = make();
+    const grain = Skia.PathBuilder.Make();
+    const pickup = Skia.PathBuilder.Make();
     const coil = make();
     const flange = make();
-    const winding = make();
-    const bracket = make();
+    const winding = Skia.PathBuilder.Make();
+    const bracket = Skia.PathBuilder.Make();
     const screws: { u: number; v: number; r: number }[] = [];
-    const field = make();
+    const field = Skia.PathBuilder.Make();
     const railRects: [number, number, number, number][] = [];
     if (tine) {
       // the tine block (steel), the tine swaged into its face; the tonebar
@@ -186,7 +186,7 @@ export function MechanismDisplay({ w, h, kind, reveal, shown, swing, tremolo = f
       railRects.push([-8, 15, 46, 34]);
       screws.push({ u: 12, v: -13, r: 4.4 });
       const P = (S as typeof MECH.reed).plate;
-      rr(pickup, P.u0, P.v0, P.u1, P.v1, 2);
+      rr(pickup.build(), P.u0, P.v0, P.u1, P.v1, 2);
       rr(coil, P.u0 - 2, P.v0 - 26, P.u1 + 2, P.v0, 3);
       screws.push({ u: (P.u0 + P.u1) / 2, v: P.v0 - 13, r: 3 });
       for (const r of [6, 11, 16]) field.addArc(Skia.XYWHRect(P.u0 - 4 - r, -r, 2 * r, 2 * r), 120, 120);
@@ -201,7 +201,7 @@ export function MechanismDisplay({ w, h, kind, reveal, shown, swing, tremolo = f
       }
     }
     const scope = rr(make(), FR.scope.u0, FR.scope.v0, FR.scope.u1, FR.scope.v1, 6);
-    const grid = make();
+    const grid = Skia.PathBuilder.Make();
     const sc = FR.scope;
     const mid = (sc.v0 + sc.v1) / 2;
     grid.moveTo(sc.u0 + 6, mid);
@@ -211,7 +211,7 @@ export function MechanismDisplay({ w, h, kind, reveal, shown, swing, tremolo = f
       grid.moveTo(u, sc.v0 + 4);
       grid.lineTo(u, sc.v1 - 4);
     }
-    const out = make();
+    const out = Skia.PathBuilder.Make();
     const fu = tine ? (S as typeof MECH.tine).pickupFace - 34 : (S as typeof MECH.reed).plate.u0;
     const fv = tine ? 0 : (S as typeof MECH.reed).plate.v0 - 26;
     out.moveTo(fu, fv);
@@ -222,7 +222,7 @@ export function MechanismDisplay({ w, h, kind, reveal, shown, swing, tremolo = f
     arrow(strikeArrow, S.strikeU + 16, 44, S.strikeU + 16, 10, 7);
     const keyArrow = make();
     arrow(keyArrow, FR.box.u0 + 20, 56, FR.box.u0 + 20, 80, 7);
-    return { block, tonebar, rail, grain, pickup, coil, flange, winding, bracket, screws, field, scope, grid, out, outArrow, strikeArrow, keyArrow };
+    return { block, tonebar, rail, grain: grain.build(), pickup: pickup.build(), coil, flange, winding: winding.build(), bracket: bracket.build(), screws, field: field.build(), scope, grid: grid.build(), out: out.build(), outArrow, strikeArrow, keyArrow };
   }, [kind]); // eslint-disable-line react-hooks/exhaustive-deps
 
   /* the key and the hammer (rotated by the reveal) */
@@ -242,17 +242,17 @@ export function MechanismDisplay({ w, h, kind, reveal, shown, swing, tremolo = f
     [],
   );
   const keyGrain = useMemo(() => {
-    const p = make();
+    const p = Skia.PathBuilder.Make();
     for (const dv of [-4, 1, 5]) {
       p.moveTo(MECH.keyFront + 140, MECH.keyV + dv);
       p.cubicTo(MECH.keyFront + 220, MECH.keyV + dv + 1.2, MECH.keyBack - 120, MECH.keyV + dv - 1.2, MECH.keyBack - 4, MECH.keyV + dv);
     }
-    return p;
+    return p.build();
   }, []);
   const fulcrum = useMemo(() => rr(make(), MECH.fulcrumU - 16, MECH.keyV + 12.5, MECH.fulcrumU + 16, MECH.keyV + 25, 2), []);
   const piv = MECH.hammerPivot;
   const hammer = useMemo(() => {
-    const arm = make();
+    const arm = Skia.PathBuilder.Make();
     // from the pivot to under the strike point, then the tip on top
     arm.moveTo(piv.u + 6, piv.v + 6);
     arm.lineTo(S.strikeU + 8, 28);
@@ -261,7 +261,7 @@ export function MechanismDisplay({ w, h, kind, reveal, shown, swing, tremolo = f
     arm.lineTo(piv.u - 6, piv.v + 10);
     arm.close();
     const tip = rr(make(), S.strikeU - 8, 18 + 1.2, S.strikeU + 8, 18 + 1.2 + TINE.hammerTip.mm + 3, 2.5);
-    return { arm, tip };
+    return { arm: arm.build(), tip };
   }, [kind]); // eslint-disable-line react-hooks/exhaustive-deps
   const turn = hammerTurn(kind);
   const r = reveal;
@@ -291,8 +291,8 @@ export function MechanismDisplay({ w, h, kind, reveal, shown, swing, tremolo = f
   const bar = useMemo(() => barLine(S.L, y), [kind, y]); // eslint-disable-line react-hooks/exhaustive-deps
   // the tine's tuning spring: a small coil slid along the tine (it moves with it)
   const spring = useMemo(() => {
-    const p = make();
-    if (!tine) return p;
+    const p = Skia.PathBuilder.Make();
+    if (!tine) return p.build();
     for (let i = 0; i <= 6; i++) {
       const s = 0.74 + (i * 0.05) / 6;
       const u = -s * S.L;
@@ -300,7 +300,7 @@ export function MechanismDisplay({ w, h, kind, reveal, shown, swing, tremolo = f
       p.moveTo(u + 0.6, v - 2.6);
       p.lineTo(u - 0.6, v + 2.6);
     }
-    return p;
+    return p.build();
   }, [tine, y]); // eslint-disable-line react-hooks/exhaustive-deps
   const ghosts = useMemo(() => {
     const a = barLine(S.L, S.amp);
@@ -311,7 +311,7 @@ export function MechanismDisplay({ w, h, kind, reveal, shown, swing, tremolo = f
     if (!tine) return null;
     // the tonebar swings the opposite way, smaller (the fork's other leg)
     const yb = -0.3 * y;
-    const p = make();
+    const p = Skia.PathBuilder.Make();
     const n = 16;
     const Lb = TINE.tonebarL.mm;
     for (let i = 0; i <= n; i++) {
@@ -321,14 +321,14 @@ export function MechanismDisplay({ w, h, kind, reveal, shown, swing, tremolo = f
       if (i === 0) p.moveTo(u, v);
       else p.lineTo(u, v);
     }
-    return p;
+    return p.build();
   }, [tine, y]);
   /* the scope: the pickup's signal up to this moment */
   const trace = useMemo(() => {
     const sc = FR.scope;
     const mid = (sc.v0 + sc.v1) / 2;
     const half = (sc.v1 - sc.v0) / 2 - 6;
-    const p = make();
+    const p = Skia.PathBuilder.Make();
     const n = 160;
     const end = !vibrating || shown < 4 ? 0 : swing > 0 ? swing : 1;
     for (let i = 0; i <= n; i++) {
@@ -340,7 +340,7 @@ export function MechanismDisplay({ w, h, kind, reveal, shown, swing, tremolo = f
       if (i === 0) p.moveTo(u, v);
       else p.lineTo(u, v);
     }
-    return p;
+    return p.build();
   }, [vibrating, swing, tremolo, shown]);
   const labels: StaticLabel[] = [];
   if (tine) {

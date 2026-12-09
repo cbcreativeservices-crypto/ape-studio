@@ -252,7 +252,7 @@ export function PlateSide({ spec, height, inverted = false, keyId, lip = false }
     const T = spec.drawT.mm;
     const s = inverted ? 1 : -1;
     const N = 96;
-    const plate = make();
+    const plate = Skia.PathBuilder.Make();
     for (let i = 0; i <= N; i++) {
       const x = -R + (2 * R * i) / N;
       const y = s * height(x);
@@ -264,7 +264,7 @@ export function PlateSide({ spec, height, inverted = false, keyId, lip = false }
       plate.lineTo(x, s * (height(x) - T));
     }
     plate.close();
-    const rim = make();
+    const rim = Skia.PathBuilder.Make();
     for (let i = 0; i <= N / 2; i++) {
       const x = -R + ((R * i) / (N / 2)) * 0.96;
       const y = s * height(x) + (inverted ? 0.6 : -0.6);
@@ -278,7 +278,7 @@ export function PlateSide({ spec, height, inverted = false, keyId, lip = false }
       const y = s * height(x);
       seg(lathe, x, y - s * 0.2, x, y - s * (T - 0.6));
     }
-    g = { plate, rim, lathe };
+    g = { plate: plate.build(), rim: rim.build(), lathe };
     plateCache.set(key, g);
   }
   const R = spec.d.mm / 2;
@@ -310,7 +310,7 @@ export function MountStack({ seat, top }: { seat: number; top: number }) {
     const rod = rrect(make(), -HW.rod.mm / 2, top - fT - HW.wingH.mm - 6, HW.rod.mm / 2, seat + fT + HW.tilterH.mm, 1);
     const w = HW.wingW.mm / 2;
     const wy = top - fT;
-    const wing = make();
+    const wing = Skia.PathBuilder.Make();
     wing.moveTo(-5, wy);
     wing.cubicTo(-w, wy - 2, -w - 2, wy - HW.wingH.mm, -w * 0.55, wy - HW.wingH.mm);
     wing.cubicTo(-w * 0.3, wy - HW.wingH.mm, -6, wy - HW.wingH.mm * 0.45, -5, wy - 6);
@@ -318,7 +318,7 @@ export function MountStack({ seat, top }: { seat: number; top: number }) {
     wing.cubicTo(6, wy - HW.wingH.mm * 0.45, w * 0.3, wy - HW.wingH.mm, w * 0.55, wy - HW.wingH.mm);
     wing.cubicTo(w + 2, wy - HW.wingH.mm, w, wy - 2, 5, wy);
     wing.close();
-    return { bottom, tilter, topFelt, sleeve, rod, wing };
+    return { bottom, tilter, topFelt, sleeve, rod, wing: wing.build() };
   }, [seat, top]);
   return (
     <Group>
@@ -371,7 +371,7 @@ export const plateTransform = (c: { x: number; y: number }, tiltDeg: number) => 
  */
 export function AirRing({ view, cx, cy, cz, R, width, above, below }: { view: ViewId; cx: number; cy: number; cz: number; R: number; width: number; above: number; below: number }) {
   const g = useMemo(() => {
-    const q = make();
+    const q = Skia.PathBuilder.Make();
     const arrows = make();
     if (view === 'side') {
       // A soft puff beside each edge (an ellipse in the band), an arrow outward.
@@ -379,7 +379,7 @@ export function AirRing({ view, cx, cy, cz, R, width, above, below }: { view: Vi
       const ry = (above + below) / 2;
       for (const s of [-1, 1]) {
         const x0 = s < 0 ? cx - R - width : cx + R;
-        q.addOval(Skia.XYWHRect(x0, mid - ry, width, 2 * ry));
+        q.addOval(Skia.XYWHRect(x0, mid - ry, width, 2 * ry), false, 1);
         const ax = cx + s * (R + width * 0.2);
         const bx = cx + s * (R + width * 0.85);
         seg(arrows, ax, mid, bx, mid);
@@ -403,7 +403,7 @@ export function AirRing({ view, cx, cy, cz, R, width, above, below }: { view: Vi
         seg(arrows, bx, bz, bx - c * 10 + sn * 7, bz - sn * 10 - c * 7);
       }
     }
-    return { q, arrows };
+    return { q: q.build(), arrows };
   }, [view, cx, cy, cz, R, width, above, below]);
   return (
     <Group>
@@ -422,9 +422,9 @@ export function AirRing({ view, cx, cy, cz, R, width, above, below }: { view: Vi
 export function PlanRing({ cx, cz, R, tiltDeg }: { cx: number; cz: number; R: number; tiltDeg: number }) {
   const ct = Math.cos(tiltDeg * DEG);
   const p = useMemo(() => {
-    const q = make();
-    q.addOval(Skia.XYWHRect(cx - (R + 40) * ct, cz - (R + 40), 2 * (R + 40) * ct, 2 * (R + 40)));
-    return q;
+    const q = Skia.PathBuilder.Make();
+    q.addOval(Skia.XYWHRect(cx - (R + 40) * ct, cz - (R + 40), 2 * (R + 40) * ct, 2 * (R + 40)), false, 1);
+    return q.build();
   }, [cx, cz, R, ct]);
   return <Path path={p} style="stroke" strokeWidth={9} color="#ffc64d" />;
 }
@@ -443,10 +443,10 @@ export function PlanShadow({ cx, cz, R }: { cx: number; cz: number; R: number })
  *  plane, tilted). */
 export function PlateGlow({ c, tiltDeg, R, rise }: { c: { x: number; y: number }; tiltDeg: number; R: number; rise: number }) {
   const p = useMemo(() => {
-    const q = make();
+    const q = Skia.PathBuilder.Make();
     q.moveTo(-R, 0);
     q.quadTo(0, -rise * 1.6, R, 0);
-    return q;
+    return q.build();
   }, [R, rise]);
   return (
     <Group transform={plateTransform(c, tiltDeg)}>

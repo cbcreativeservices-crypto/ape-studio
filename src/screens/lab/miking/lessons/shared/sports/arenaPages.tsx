@@ -77,16 +77,20 @@ function levelInset(c: PassCase, t: number, stops: PassBySpec['stops']): FieldIn
   const ys = Array.from({ length: N + 1 }, (_, i) => pickupDb(c.mics[0], pointAt(c.path, i / N), c.hSrc));
   const peak = Math.max(...ys);
   const yOf = (db: number) => (-Math.max(FLOOR, Math.min(0, db - peak)) / -FLOOR) * H - H;
-  const curve = make();
-  ys.forEach((y, i) => (i === 0 ? curve.moveTo(0, yOf(y)) : curve.lineTo((i / N) * W, yOf(y))));
-  const band = make();
-  band.addRect(Skia.XYWHRect(0, -H, W, H * (6 / -FLOOR)));
-  const now = make();
-  now.moveTo(t * W, -H);
-  now.lineTo(t * W, 0);
-  const axis = make();
-  axis.moveTo(0, 0);
-  axis.lineTo(W, 0);
+  const curveB = Skia.PathBuilder.Make();
+  ys.forEach((y, i) => (i === 0 ? curveB.moveTo(0, yOf(y)) : curveB.lineTo((i / N) * W, yOf(y))));
+  const curve = curveB.build();
+  const bandB = Skia.PathBuilder.Make();
+  bandB.addRect(Skia.XYWHRect(0, -H, W, H * (6 / -FLOOR)));
+  const band = bandB.build();
+  const nowB = Skia.PathBuilder.Make();
+  nowB.moveTo(t * W, -H);
+  nowB.lineTo(t * W, 0);
+  const now = nowB.build();
+  const axisB = Skia.PathBuilder.Make();
+  axisB.moveTo(0, 0);
+  axisB.lineTo(W, 0);
+  const axis = axisB.build();
   return {
     view: 'top',
     box: { u0: -60, u1: W + 60, v0: -H - 130, v1: 110 },
@@ -256,7 +260,7 @@ function CoverageBoard({ w, h, layout, lost, carrier, a11y }: { w: number; h: nu
       {(px) => (
         <Group>
           {cards.map(({ q, u, v }) => {
-            const card = make();
+            const card = Skia.PathBuilder.Make();
             card.addRRect(Skia.RRectXY(Skia.XYWHRect(u, v, CW, 130), 14, 14));
             const off = q.id === lost;
             const on = q.id === carrier;
@@ -264,15 +268,15 @@ function CoverageBoard({ w, h, layout, lost, carrier, a11y }: { w: number; h: nu
             const n = q.channels;
             const many = q.role === 'commentary' || q.role === 'action' ? 1 : 2;
             const arts: { art: (typeof ROLE_ART)[RoleId]['art'] }[] = q.role === 'main' && n === 4 ? [{ art: 'ambiTetra' }] : Array.from({ length: many }, () => ({ art: look.art }));
-            const cross = make();
+            const cross = Skia.PathBuilder.Make();
             cross.moveTo(u + 20, v + 20);
             cross.lineTo(u + CW - 20, v + 110);
             cross.moveTo(u + CW - 20, v + 20);
             cross.lineTo(u + 20, v + 110);
             return (
               <Group key={q.id} opacity={off ? 0.4 : 1}>
-                <Path path={card} color="#1b1d22" />
-                <Path path={card} style="stroke" strokeWidth={(on ? 3 : 1.4) * px} color={on ? AMBER : ROLE_TINT[q.role]} opacity={on ? 1 : 0.8} />
+                <Path path={card.build()} color="#1b1d22" />
+                <Path path={card.build()} style="stroke" strokeWidth={(on ? 3 : 1.4) * px} color={on ? AMBER : ROLE_TINT[q.role]} opacity={on ? 1 : 0.8} />
                 {arts.map((a, i) => {
                   const sc = a.art === 'ambiTetra' ? 0.9 : a.art === 'broadcastDynamic' ? 0.5 : a.art === 'shotgun' ? 0.62 : 0.85;
                   const L = a.art === 'ambiTetra' ? 120 : look.len;
@@ -286,7 +290,7 @@ function CoverageBoard({ w, h, layout, lost, carrier, a11y }: { w: number; h: nu
                 {Array.from({ length: n }, (_, i) => (
                   <Circle key={`d${i}`} cx={u + 18 + i * 16} cy={v + 116} r={5} color={ROLE_TINT[q.role]} />
                 ))}
-                {off ? <Path path={cross} style="stroke" strokeWidth={3 * px} color={RED} /> : null}
+                {off ? <Path path={cross.build()} style="stroke" strokeWidth={3 * px} color={RED} /> : null}
               </Group>
             );
           })}
@@ -380,7 +384,7 @@ export function useCoveragePlanStep({ onInteractive, done, prediction }: { onInt
 export type MsSource = { id: string; label: string; short: string; deg: number };
 
 function polarPath(f: (deg: number) => number, R: number, sign: 1 | -1 | 0 = 0): ReturnType<typeof make> {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   let started = false;
   for (let d = -180; d <= 180; d += 2) {
     const g = f(d);
@@ -396,7 +400,7 @@ function polarPath(f: (deg: number) => number, R: number, sign: 1 | -1 | 0 = 0):
       started = true;
     } else p.lineTo(u, v);
   }
-  return p;
+  return p.build();
 }
 
 /** The widest WIDTH the lane offers (k). */
@@ -443,20 +447,20 @@ export function useMsWidthStep({ sources, onInteractive, done }: { sources: read
       render: (w, h) => (
         <FieldStage w={w} h={h} view="top" box={{ u0: -R - 420, u1: R + 420, v0: -R - 260, v1: R + 180 }} a11y={words} labels={labels}>
           {(px) => {
-            const grid = make();
+            const grid = Skia.PathBuilder.Make();
             grid.addCircle(0, 0, R);
             grid.addCircle(0, 0, R / 2);
             grid.moveTo(-R, 0);
             grid.lineTo(R, 0);
             grid.moveTo(0, -R);
             grid.lineTo(0, R);
-            const ray = make();
+            const ray = Skia.PathBuilder.Make();
             ray.moveTo(0, 0);
             ray.lineTo(-Math.sin((src.deg * Math.PI) / 180) * R, -Math.cos((src.deg * Math.PI) / 180) * R);
             const scale = MS_SCALE;
             return (
               <Group>
-                <Path path={grid} style="stroke" strokeWidth={1 * px} color="#5b5f69" opacity={0.6} />
+                <Path path={grid.build()} style="stroke" strokeWidth={1 * px} color="#5b5f69" opacity={0.6} />
                 <Path path={polarPath((q) => msDecode(q, 0).mono, R * scale)} style="stroke" strokeWidth={1.8 * px} color={WHITE} opacity={0.8}>
                   <DashPathEffect intervals={[6 * px, 5 * px]} />
                 </Path>
@@ -468,7 +472,7 @@ export function useMsWidthStep({ sources, onInteractive, done }: { sources: read
                 <Path path={polarPath((q) => msDecode(q, k).R, R * scale, -1)} style="stroke" strokeWidth={1.6 * px} color={BLUE} opacity={0.6}>
                   <DashPathEffect intervals={[3 * px, 4 * px]} />
                 </Path>
-                <Path path={ray} style="stroke" strokeWidth={1.6 * px} color={AMBER} opacity={0.7} />
+                <Path path={ray.build()} style="stroke" strokeWidth={1.6 * px} color={AMBER} opacity={0.7} />
                 <Group transform={[{ translateX: 115 }, { translateY: 120 }, { rotate: Math.PI / 2 }, { scale: 2.4 }]}>
                   <MikingMicArt art="sideLdc" r={22} len={96} cross={44} />
                 </Group>
@@ -570,16 +574,16 @@ function MeterBoard({ w, h, bars, a11y, title }: { w: number; h: number; bars: r
         <Group>
           {bars.map((b, i) => {
             const u = GAP + i * (BW + GAP);
-            const well = make();
+            const well = Skia.PathBuilder.Make();
             well.addRRect(Skia.RRectXY(Skia.XYWHRect(u, 0, BW, H), 10, 10));
-            const fill = make();
+            const fill = Skia.PathBuilder.Make();
             const top = yOf(b.db);
             if (top < H) fill.addRRect(Skia.RRectXY(Skia.XYWHRect(u + 8, top, BW - 16, H - top - 8), 6, 6));
             return (
               <Group key={b.id}>
-                <Path path={well} color="#15161a" />
-                <Path path={well} style="stroke" strokeWidth={(b.out ? 2.4 : 1.2) * px} color={b.out ? AMBER : '#5b5f69'} />
-                <Path path={fill} color={levelColorForDb(b.db, -36, 12)} />
+                <Path path={well.build()} color="#15161a" />
+                <Path path={well.build()} style="stroke" strokeWidth={(b.out ? 2.4 : 1.2) * px} color={b.out ? AMBER : '#5b5f69'} />
+                <Path path={fill.build()} color={levelColorForDb(b.db, -36, 12)} />
               </Group>
             );
           })}

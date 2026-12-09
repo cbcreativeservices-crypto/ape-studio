@@ -70,10 +70,10 @@ const STRAP = ['#3a3f4a', '#1d2027', '#0d0f13'];
 /* ── path helpers ── */
 const make = () => Skia.Path.Make();
 function poly(pts: readonly P2[], close = true): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   pts.forEach(([u, v], i) => (i === 0 ? p.moveTo(u, v) : p.lineTo(u, v)));
   if (close) p.close();
-  return p;
+  return p.build();
 }
 function bbox(pts: readonly P2[]) {
   let u0 = Infinity;
@@ -342,8 +342,9 @@ export function playerGroups(P: SaxPosture, view: ViewId): { groups: Group3[]; h
   // the deltoid); a saxophonist's near arm lies over the shirt all the way to
   // the wrist in profile, and lower down it keeps its own outline.
   const sh = prj(view, s.shoulderR);
-  const round = make();
-  round.addCircle(sh[0], sh[1], 150);
+  const roundB = Skia.PathBuilder.Make();
+  roundB.addCircle(sh[0], sh[1], 150);
+  const round = roundB.build();
   const nearSoft = (it: FigureItem): FigureItem => (it.soft ? { ...it, soft: Skia.Path.MakeFromOp(it.soft, round, PathOp.Intersect) ?? undefined } : it);
   const groups: Group3[] = figureGroups(figure, view, true, { hands: { L: hold(H.L, true), R: hold(H.R, false) } }).map((g) => ({
     ...g,
