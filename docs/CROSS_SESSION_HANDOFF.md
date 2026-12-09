@@ -728,6 +728,12 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-12-09 01:59 · ccode · a578eb4d
+changed: Headphones: restart again works on Android (tone heard in the last 1.5 s), and ■ in every generator lab blocks it [MD:D91]
+affects other side: nothing (app JS only, rides the next OTA)
+needs: nothing
+
+
 ### 2026-12-09 01:30 · ccode · 31e4010f
 changed: Audio + guides: headphone restart never brings a tone back after a lab stop or leave; Show me picks the source the guide names; Show me moves stop when the guide ends [MD:D91]
 affects other side: nothing (app JS only, rides the next OTA)
