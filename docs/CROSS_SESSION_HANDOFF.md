@@ -728,6 +728,12 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-12-08 23:48 · ccode · b42c59a0
+changed: Audio Tools: BACK from a tool starts in 0.03-0.38 s, not 1.3-1.7 s (the hub wakes after the slide back) [MD:D91]
+affects other side: nothing (app JS only, rides the next OTA)
+needs: nothing
+
+
 ### 2026-12-08 22:51 · ccode · dedaef7d
 changed: Code audit + toddler fixes: paywall TRY AGAIN listeners, quiz offline retry, guide beat re-arm, calc future window, guest forum heading [MD:D91]
 affects other side: nothing (app JS only, rides the next OTA)
