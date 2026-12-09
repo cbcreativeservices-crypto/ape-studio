@@ -27,12 +27,12 @@ import { showAppDialog } from '../../components/AppDialog';
 import { setBeforeSoundStart } from './audioOutputStore';
 import { registerLocalStoreReset } from '../storage/localStoreRegistry';
 
-/** Owner-approved wording (2026-10-28). */
+/** Owner-approved wording (2026-10-28; date line changed by the owner 2026-12-09: no month, "early spring 2027"). */
 export const REPLACEMENT_NOTICE_TITLE = 'We’re updating our audio';
 export const REPLACEMENT_NOTICE_BODY =
-  'As we launch in November 2026, we are replacing many of our audio files with new recordings. ' +
+  'As we launch, we are replacing many of our audio files with new recordings. ' +
   'You can listen to this one now, but it is not our final version. ' +
-  'We expect every audio file to be replaced and updated by January 1, 2027.';
+  'We expect every audio file to be replaced and updated by early spring 2027.';
 export const REPLACEMENT_NOTICE_BUTTON = 'PLAY';
 
 /** Lab area → the brief items that will replace its sounds. */
@@ -213,10 +213,44 @@ function needsNotice(): string | null {
 }
 
 /**
+ * The presses waiting on the notice that is up: they all hear its ONE answer
+ * (2026-12-09, "the first ▶ in a lab is sometimes ignored" + "PLAY on the
+ * audio notice needs two taps", both on the Pixel). The notice's Modal takes
+ * a moment to appear (it waits out a closing popup, then fades in), so a
+ * learner who saw no answer to the first ▶ pressed it again. That second
+ * press used to be REFUSED here ("a notice is already up") — and because a
+ * lab's newer press supersedes its older one (FxLabScreen's genRef), the first
+ * press was now stale too: PLAY closed the notice and nothing sounded, so ▶
+ * had to be pressed again. A press made while the notice is up now JOINS it,
+ * like the output gate's joined tap: PLAY lets every waiting press go on (the
+ * lab's own generation check keeps only the newest), and a close without PLAY
+ * settles every one of them as "no sound".
+ */
+type Waiter = { start: () => void; declined?: () => void };
+let waiters: Waiter[] = [];
+
+/** Settle every press waiting on the notice; one throwing handler never
+ *  strands the rest. */
+function answerWaiters(play: boolean): void {
+  const all = waiters;
+  waiters = [];
+  showing = false;
+  for (const w of all) {
+    try {
+      if (play) w.start();
+      else w.declined?.();
+    } catch (e) {
+      console.warn('[audioReplacement] a waiting start threw:', (e as Error)?.message);
+    }
+  }
+}
+
+/**
  * Run a SYNCHRONOUS sound start, after the notice when this lab still owes
  * recordings and the learner has not seen it this session. Without a notice
  * `start` runs at once, exactly as before. `declined` runs when the notice is
- * closed without PLAY, or when a notice is already up (nothing may sound).
+ * closed without PLAY (nothing may sound). A press made while the notice is
+ * already up waits for the same answer (see `waiters`), never a refusal.
  */
 export function runAfterNotice(start: () => void, declined?: () => void): void {
   const area = needsNotice();
@@ -224,10 +258,8 @@ export function runAfterNotice(start: () => void, declined?: () => void): void {
     start();
     return;
   }
-  if (showing) {
-    declined?.();
-    return;
-  }
+  waiters.push({ start, declined });
+  if (showing) return; // joined: the notice already on its way answers this press too
   showing = true;
   showAppDialog({
     title: REPLACEMENT_NOTICE_TITLE,
@@ -235,23 +267,17 @@ export function runAfterNotice(start: () => void, declined?: () => void): void {
     confirmText: REPLACEMENT_NOTICE_BUTTON,
     hideCancel: true,
     onConfirm: () => {
-      showing = false;
       acknowledged.add(area);
-      start();
+      answerWaiters(true);
     },
-    onCancel: () => {
-      showing = false; // closed without PLAY: nothing sounds, and the next press asks again
-      declined?.();
-    },
+    // Closed without PLAY: nothing sounds, and the next press asks again.
+    onCancel: () => answerWaiters(false),
     // Dropped unanswered by clearAppDialogs (session expired / forced sign-out
     // while it was up): no answer is ever coming. Without this `showing` stayed
     // true — every later press in a listed lab was refused for the rest of the
     // session — and the awaiting start never settled (toddler P1 2026-12-01).
     // Nothing sounds; the next press asks again.
-    onDropped: () => {
-      showing = false;
-      declined?.();
-    },
+    onDropped: () => answerWaiters(false),
   });
 }
 
@@ -273,7 +299,9 @@ export function resetAudioReplacementNotice(): void {
   serverPending = null;
   serverAsked = false;
   acknowledged.clear();
-  showing = false;
+  // A press still waiting on a notice being forgotten (account wipe while it
+  // was up) hears "no sound": none is left awaiting forever.
+  answerWaiters(false);
 }
 // Self-registered with the account wipe (guard G2; keeps this module out of
 // the app-start graph — see clearLocalAccountData resetAllLocalStores).

@@ -69,7 +69,7 @@ describe('the list (engineer brief v2 minus what was uploaded)', () => {
 describe('the notice', () => {
   it('uses the owner-approved wording and one PLAY button', () => {
     assert.equal(ar.REPLACEMENT_NOTICE_BODY,
-      'As we launch in November 2026, we are replacing many of our audio files with new recordings. You can listen to this one now, but it is not our final version. We expect every audio file to be replaced and updated by January 1, 2027.');
+      'As we launch, we are replacing many of our audio files with new recordings. You can listen to this one now, but it is not our final version. We expect every audio file to be replaced and updated by early spring 2027.');
     assert.equal(ar.REPLACEMENT_NOTICE_BUTTON, 'PLAY');
   });
 
