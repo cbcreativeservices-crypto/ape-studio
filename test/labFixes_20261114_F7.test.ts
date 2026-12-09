@@ -50,7 +50,7 @@ describe('F7-1 · EQ Lab mic lessons never open the microphone on arrival', () =
 describe('F7-2 · dynamics labs: the GR meter never prints 0.0 dB beside "— dB"', () => {
   const fx = code('src/screens/lab/FxLabScreen.tsx');
   it('the meter is drawn only while the audio runs', () => {
-    assert.match(fx, /\{running \? \(\s*<GrMeter\s+grDb=\{grDb\}/);
+    assert.match(fx, /\{running \? \(\s*<GrMeterLive\s+store=\{grStore\}/);
     assert.doesNotMatch(fx, /<GrMeter\s+grDb=\{running \? grDb : 0\}/);
   });
   it('stopped, one sentence says which number is measured and which is drawn', () => {

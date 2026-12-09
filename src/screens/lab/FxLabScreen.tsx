@@ -50,7 +50,7 @@
  * are pushed BEFORE the node is enabled (targets-first, mirrors genSet), and
  * stop disables the whole chain (fxReset) so no lab leaks effects into another.
  */
-import { useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useContext, useEffect, useMemo, useRef, useState, type ComponentProps, type ReactNode } from 'react';
 import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useFocusEffect, useIsFocused } from '@react-navigation/native';
 import { ApeDsp, AUDIO_UNAVAILABLE_MESSAGE, GEN_MODES, type GenParams } from '../../../modules/ape-dsp';
@@ -59,6 +59,7 @@ import { noteAudioActivity } from '../../features/audio/audioOutputStore';
 import { startFenced } from '../../features/audio/startFenced';
 import { GuidedLessonSheet, getLabLesson, SOURCE_LESSON, type LabId, type LessonContent } from '../../features/lab/guidedLessons';
 import { GrLadder, GrMeter } from '../../features/lab/fxViz';
+import { createGrStore, useGr, type GrStore } from './grStore';
 import { EngineGate } from '../tools/EngineGate';
 import type { EngineState } from '../../features/tools/engine/useDspEngine';
 import { colors, fonts } from '../../theme/tokens';
@@ -533,6 +534,12 @@ function faderVal(s: FxFaderSpec, pos: number): number {
  *    it reports `fixed()`, and the rack shows no FULL SCREEN key — the
  *    StageBox rule. Every shipping client has Skia, so all 12 labs get it.
  */
+/** The GR meter fed straight from the lab's GR store: only this meter
+ *  re-renders on each reading, never the whole lab (finding 2, 2026-12-08). */
+function GrMeterLive({ store, ...rest }: { store: GrStore } & Omit<ComponentProps<typeof GrMeter>, 'grDb'>) {
+  return <GrMeter grDb={useGr(store)} {...rest} />;
+}
+
 function FxStage({
   w,
   h,
@@ -541,7 +548,7 @@ function FxStage({
   onToggle,
   running,
   pollGr,
-  grDb,
+  grStore,
   grModel,
   grLive,
   anim,
@@ -557,7 +564,9 @@ function FxStage({
   onToggle?: () => void;
   running: boolean;
   pollGr?: 'comp' | 'gate' | 'limiter';
-  grDb: number;
+  /** The live measured GR (grStore.ts): read here, so a reading re-renders
+   *  this stage and the ladder, never the whole lab. */
+  grStore: GrStore;
   /** With nothing measured, the GR the settings are designed to give (the
    *  compressor: GR PEAK on the BURST, the settled GR on the SINE); the ladder
    *  shows it marked MODEL (owner 2026-12-03: "Vertical GR meter on far right
@@ -573,6 +582,7 @@ function FxStage({
   const inFull = useContext(StageInFullScreen);
   const report = useContext(StageAspectReport);
   const hasAnim = anim != null;
+  const grDb = useGr(grStore);
   // The CURRENT glass shape, on purpose: the flow scene is a fixed-height
   // strip that does not grow to fill a taller box, so reporting the upright
   // shape sideways left empty bands above and below it (tried 2026-10-01).
@@ -725,7 +735,11 @@ export function FxLabScreen({ config }: { config: FxLabConfig }) {
   useStopOnAudioMute(setRunning);
 
   const [genError, setGenError] = useState('');
-  const [grDb, setGrDb] = useState(0);
+  // The live GR lives in a small store, not in this screen's state: a reading
+  // every 50 ms re-rendered the WHOLE lab (150-300 ms of JS each), so during a
+  // note the readout fell 170-310 ms behind the drawing (finding 2,
+  // 2026-12-08). Only the GR cell, ladder and meter subscribe.
+  const [grStore] = useState(createGrStore);
   /** The drawing's GR at COMP, written on the UI thread (the GR meter's MODEL). */
   const grLive = useSharedValue(0);
 
@@ -863,8 +877,8 @@ export function FxLabScreen({ config }: { config: FxLabConfig }) {
     // tempo): the generator keeps its tempo natively, like the spread.
     if (clickHomeRef.current != null) ApeDsp.genSet({ clickBpm: clickHomeRef.current });
     setRunning(false);
-    setGrDb(0);
-  }, []);
+    grStore.set(0);
+  }, [grStore]);
   // Shake-to-mute (and the idle/background lock) silences the voices from
   // outside this screen; without this the transport would keep saying it is
   // playing. See useStopWhenSilenced.
@@ -977,15 +991,15 @@ export function FxLabScreen({ config }: { config: FxLabConfig }) {
     if (!running || !config.pollGr) return;
     const id = setInterval(() => {
       const g = ApeDsp.fxGrStatus();
-      // Skip a re-render of this whole lab for a move the meter and the
+      // The store skips a move the meter and the
       // 0.1 dB readout cannot show (perf hunt 2026-10-03).
       if (g) {
         const v = g[config.pollGr!];
-        setGrDb((prev) => (Math.abs(prev - v) < 0.05 ? prev : v));
+        grStore.set(v);
       }
     }, GR_POLL_MS);
     return () => clearInterval(id);
-  }, [running, config.pollGr]);
+  }, [running, config.pollGr, grStore]);
 
   // Param change: update state; push live when sounding.
   const setParam = (paramId: number, v: number) => {
@@ -1095,8 +1109,10 @@ export function FxLabScreen({ config }: { config: FxLabConfig }) {
             k: 'GR',
             // Stopped, the compressor shows its MODEL too, the same number as
             // the GR meter beside the display (owner 2026-12-03).
-            v: running ? `${grDb.toFixed(1)} dB` : config.pollGr === 'comp' && grModelDb != null ? `${grModelDb.toFixed(1)} dB` : '— dB',
+            v: running ? grStore.live.get() : config.pollGr === 'comp' && grModelDb != null ? `${grModelDb.toFixed(1)} dB` : '— dB',
             ...(!running && config.pollGr === 'comp' && grModelDb != null ? { sub: 'MODEL' } : {}),
+            // Playing, the cell reads the GR store itself (BezelReadouts).
+            ...(running ? { live: grStore.live } : {}),
             // The Gate the same way (2026-12-04): stopped, the display's own GR PEAK, marked MODEL.
             ...(!running && config.pollGr === 'gate' && grModelDb != null ? { v: `${grModelDb.toFixed(1)} dB`, sub: 'MODEL' } : {}),
             // …and the Limiter (2026-12-04).
@@ -1434,10 +1450,10 @@ export function FxLabScreen({ config }: { config: FxLabConfig }) {
               onToggle={fxReady ? () => (running ? stop() : void start()) : undefined}
               running={running}
               pollGr={config.pollGr}
-              grDb={grDb}
+              grStore={grStore}
               grModel={config.pollGr === 'comp' || config.pollGr === 'gate' || config.pollGr === 'limiter' ? grModelDb : undefined}
               grLive={grLive}
-              anim={AnimHero ? <AnimHero model={config.anim!(values, sources[sourceIdx])} active={focused} grDb={running ? grDb : 0} clickAnchor={paceMs ? (running ? paceAnchor : undefined) : labClickIdx >= 0 ? clickAnchor : undefined} grLive={grLive} /> : null}
+              anim={AnimHero ? <AnimHero model={config.anim!(values, sources[sourceIdx])} active={focused} clickAnchor={paceMs ? (running ? paceAnchor : undefined) : labClickIdx >= 0 ? clickAnchor : undefined} grLive={grLive} /> : null}
               staticHero={AnimHero ? null : config.Hero(values, sources[sourceIdx])}
             />
           ),
@@ -1474,8 +1490,8 @@ export function FxLabScreen({ config }: { config: FxLabConfig }) {
               numbers for one quantity. Stopped, a sentence says which number
               is which instead. */}
           {running ? (
-            <GrMeter
-              grDb={grDb}
+            <GrMeterLive
+              store={grStore}
               // The gate's range is the outlier — it closes far harder than a
               // compressor reduces, and a 24 dB scale would peg instantly.
               maxDb={config.pollGr === 'gate' ? 70 : 30}

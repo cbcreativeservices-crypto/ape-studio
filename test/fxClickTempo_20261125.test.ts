@@ -421,7 +421,7 @@ describe('3. ratchets: one source of truth, the house fader, the window in beats
     // a drag's many writes compare with the last WRITTEN tempo, not a stale render
     assert.match(set, /const was = writtenTempoRef\.current\[sourceIdx\] \?\? clampClickBpm\(sources\[sourceIdx\]\.gen\.clickBpm\);/);
     // the hero gets it; no per-mount token
-    assert.match(SCREEN, /<AnimHero model=\{config\.anim!\(values, sources\[sourceIdx\]\)\} active=\{focused\} grDb=\{running \? grDb : 0\} clickAnchor=\{paceMs \? \(running \? paceAnchor : undefined\) : labClickIdx >= 0 \? clickAnchor : undefined\} grLive=\{grLive\} \/>/);
+    assert.match(SCREEN, /<AnimHero model=\{config\.anim!\(values, sources\[sourceIdx\]\)\} active=\{focused\} clickAnchor=\{paceMs \? \(running \? paceAnchor : undefined\) : labClickIdx >= 0 \? clickAnchor : undefined\} grLive=\{grLive\} \/>/);
     // Owner 2026-12-02 ("1 burst a second"): a PACED source (the BURST) gets its own anchor, set when the pacing starts.
     assert.doesNotMatch(SCREEN, /playToken/);
   });

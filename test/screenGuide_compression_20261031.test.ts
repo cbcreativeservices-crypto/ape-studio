@@ -242,7 +242,7 @@ describe('4. the TRY THIS numbers follow from the lab and the engine', () => {
     const gen = read('modules/ape-dsp/ios/core/Generator.hpp');
     assert.match(gen, /if \(t < 0\.005\) \{\s*const double win = 0\.5 \* \(1\.0 - std::cos\(2\.0 \* kPi \* t \/ 0\.005\)\);\s*return win \* std::sin\(2\.0 \* kPi \* 1000\.0 \* t\);/);
     // GR prints as "x.x dB" on the bezel (toFixed(1))
-    assert.match(code('src/screens/lab/FxLabScreen.tsx'), /v: running \? `\$\{grDb\.toFixed\(1\)\} dB` : config\.pollGr === 'comp' && grModelDb != null \? `\$\{grModelDb\.toFixed\(1\)\} dB` : '— dB'/);
+    assert.match(code('src/screens/lab/FxLabScreen.tsx'), /v: running \? grStore\.live\.get\(\) : config\.pollGr === 'comp' && grModelDb != null \? `\$\{grModelDb\.toFixed\(1\)\} dB` : '— dB'/);
   });
   for (const speaker of [false, true]) {
     const route = speaker ? 'phone speaker' : 'headphones';

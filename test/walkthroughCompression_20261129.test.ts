@@ -105,7 +105,7 @@ describe('0. the page, read from the source', () => {
     assert.equal(GROUPS[0].members.replace(/\s/g, ''), 'P.attackMs,P.releaseMs');
     assert.match(COMP, /id: 'env', label: 'SPEED'/);
     assert.deepEqual(BEZEL, ['thresh', 'ratio', 'gr']);
-    assert.match(code('src/screens/lab/FxLabScreen.tsx'), /k: 'GR',\s*v: running \? `\$\{grDb\.toFixed\(1\)\} dB` : config\.pollGr === 'comp' && grModelDb != null \? `\$\{grModelDb\.toFixed\(1\)\} dB` : '— dB',/, 'GR reads live only while running; stopped, the compressor shows its MODEL (owner 2026-12-03)');
+    assert.match(code('src/screens/lab/FxLabScreen.tsx'), /k: 'GR',\s*v: running \? grStore\.live\.get\(\) : config\.pollGr === 'comp' && grModelDb != null \? `\$\{grModelDb\.toFixed\(1\)\} dB` : '— dB',/, 'GR reads live only while running; stopped, the compressor shows its MODEL (owner 2026-12-03)');
     assert.match(COMP, /fader: \{ min: -50, max: -10, snap: Math\.round,/);
     assert.match(COMP, /choices: \[-50, -40, -30, -20, -10\]\.map/);
     assert.match(COMP, /\{ label: '2:1 GENTLE', value: 2,[^}]*\},\s*\{ label: '4:1 MEDIUM', value: 4,[^}]*\},\s*\{ label: '8:1 STRONG', value: 8,[^}]*\},\s*\{ label: '20:1 ALMOST A WALL', value: 20,/);

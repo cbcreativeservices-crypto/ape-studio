@@ -26,6 +26,11 @@ export type BezelItem = {
    *  always `k`. */
   kNarrow?: string;
   v: string;
+  /** A value that changes many times a second (the dynamics labs' live GR,
+   *  owner 2026-12-08): the cell reads it itself, so a new value redraws this
+   *  cell only, never the lab that built the strip. `v` is its value when the
+   *  strip was built. Ignored while the cell shows its sound-off words. */
+  live?: { subscribe(listener: () => void): () => void; get(): string };
   /** The value in full for the accessibility label when `v` is a short form
    *  (Miking owner decision X3, 2026-10-08). Defaults to `v`. */
   vA11y?: string;

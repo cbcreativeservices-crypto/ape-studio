@@ -87,8 +87,11 @@ describe('4. GR polls skip invisible moves', () => {
   });
   it('FX lab bails out under 0.05 dB', () => {
     const s = src('src/screens/lab/FxLabScreen.tsx');
-    assert.match(s, /setGrDb\(\(prev\) => \(Math\.abs\(prev - v\) < 0\.05 \? prev : v\)\)/);
-    assert.ok(!/if \(g\) setGrDb\(g\[config\.pollGr!\]\);/.test(s));
+    // 2026-12-08 (finding 2): the readings go to the GR store, which drops a
+    // move under 0.05 dB and re-renders only the GR readouts, never the lab.
+    assert.match(s, /grStore\.set\(v\);/);
+    assert.ok(!/setGrDb/.test(s));
+    assert.match(src('src/screens/lab/grStore.ts'), /export const GR_STORE_MIN_STEP_DB = 0\.05;/);
   });
 });
 

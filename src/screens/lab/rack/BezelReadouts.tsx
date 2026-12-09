@@ -10,7 +10,7 @@
  * long-press, which most beginners never try). New component → fonts at the
  * MIN_FONT 12 floor.
  */
-import { useRef, useState } from 'react';
+import { useRef, useState, useSyncExternalStore } from 'react';
 import { Platform, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { colors, fonts } from '../../../theme/tokens';
 import { fitValue } from '../../../theme/legibility';
@@ -129,7 +129,14 @@ function splitUnit(v: string): [string, string] | null {
   return [m[1].trim(), m[2].trim()];
 }
 
-function Cell({ it, first, onHelp, silent = false, caption }: { it: BezelItem; first: boolean; onHelp?: (helpKey?: string) => void; silent?: boolean; caption?: string }) {
+const NO_LIVE = () => () => {};
+
+function Cell({ it: built, first, onHelp, silent = false, caption }: { it: BezelItem; first: boolean; onHelp?: (helpKey?: string) => void; silent?: boolean; caption?: string }) {
+  // A LIVE VALUE (BezelItem.live, the dynamics labs' GR): read here, so a new
+  // reading redraws this cell alone. Sound-off words win, as before.
+  const live = silent ? undefined : built.live;
+  const liveV = useSyncExternalStore(live?.subscribe ?? NO_LIVE, live?.get ?? (() => built.v));
+  const it: BezelItem = live ? { ...built, v: liveV } : built;
   // ⛔ A CROPPED READOUT IS A WRONG READOUT (owner 2026-09-26: "if they begin
   // to get cropped, then drop the descriptor text and just show the #
   // readout"). Five cells on a 375 phone left "INTEGRAT…" over "-15.9LU…".
