@@ -86,6 +86,7 @@ import {
   ROUTE_SETTLE_MS,
 } from './audioOutputStore';
 import { panicMuteAudio, stopAllSound } from './panicMute';
+import { currentLabOutputOwner, labSoundStopCount } from './labOutputOwner';
 import { flushPendingRelease } from '../tools/engine/micSession';
 import { enableAudioBody, muteOnLeaveEnabled, onLeaveApp, systemSheetMsLeft } from './leaveAppMute';
 import { authEventReMute } from './authReMute';
@@ -264,13 +265,27 @@ export function AudioOutputGate({ children }: { children: React.ReactNode }) {
   //     as before (never straight to the loudspeaker).
   // The generator's last sounding moment is sampled here, because the engine
   // has already stopped it when the event arrives.
+  // Pass 1b audit (2026-12-09): "was sounding" is the LATEST sample only (a
+  // ■ a moment before the headphones connected no longer counts as sounding),
+  // and the sample also notes which lab owned the output and the lab-stop
+  // count (labOutputOwner.ts). The restart goes ahead only while that same
+  // lab still owns the output and no ■ / close happened since, so the tone
+  // never comes back after ■ or over the lab menu after BACK.
   useEffect(() => {
-    let genSoundingAt = 0;
+    let lastSounding = false;
+    let lastSampleAt = 0;
+    let ownerAtSound: string | null = null;
+    let stopsAtSound = 0;
     const sample = setInterval(() => {
+      lastSampleAt = Date.now();
       try {
-        if (isAudioOutputEnabled() && ApeDsp.genStatus()?.running === true) genSoundingAt = Date.now();
+        lastSounding = isAudioOutputEnabled() && ApeDsp.genStatus()?.running === true;
       } catch {
-        /* no engine: nothing to sample */
+        lastSounding = false; /* no engine: nothing to sample */
+      }
+      if (lastSounding) {
+        ownerAtSound = currentLabOutputOwner();
+        stopsAtSound = labSoundStopCount();
       }
     }, GEN_SAMPLE_MS);
     let timer: ReturnType<typeof setTimeout> | null = null;
@@ -281,7 +296,10 @@ export function AudioOutputGate({ children }: { children: React.ReactNode }) {
         panicMuteAudio();
         return;
       }
-      const wasSounding = Date.now() - genSoundingAt <= GEN_SAMPLE_MS * 3;
+      const wasSounding = lastSounding && Date.now() - lastSampleAt <= GEN_SAMPLE_MS * 2;
+      const owner = ownerAtSound;
+      const stops = stopsAtSound;
+      const stillWanted = () => owner != null && currentLabOutputOwner() === owner && labSoundStopCount() === stops;
       if (timer) clearTimeout(timer);
       timer = setTimeout(() => {
         timer = null;
@@ -302,7 +320,7 @@ export function AudioOutputGate({ children }: { children: React.ReactNode }) {
         // Loaded only now (headphoneRestart.ts): nothing added to app start.
         // eslint-disable-next-line @typescript-eslint/no-require-imports
         const { restartGenOnHeadphones } = require('./headphoneRestart') as typeof import('./headphoneRestart');
-        void restartGenOnHeadphones().then((ok) => {
+        void restartGenOnHeadphones(stillWanted).then((ok) => {
           if (ok) noteAudioActivity();
           else stopAllSound();
         });

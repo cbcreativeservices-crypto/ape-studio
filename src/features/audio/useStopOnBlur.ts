@@ -33,7 +33,7 @@
  */
 import { useCallback, useEffect, useRef } from 'react';
 import { useFocusEffect, useRoute } from '@react-navigation/native';
-import { claimLabOutput, mayStopOnClose, registerLabSound } from './labOutputOwner';
+import { claimLabOutput, mayStopOnClose, noteLabSoundStopped, registerLabSound } from './labOutputOwner';
 
 /** Register `stop` under this SCREEN and claim the output on every focus. */
 function useLabOutputClaim(stopRef: { current: () => void }): string {
@@ -51,7 +51,15 @@ export function useStopOnBlur(stop: () => void): void {
   const stopRef = useRef(stop);
   stopRef.current = stop;
   useLabOutputClaim(stopRef);
-  useFocusEffect(useCallback(() => () => stopRef.current(), []));
+  useFocusEffect(
+    useCallback(
+      () => () => {
+        noteLabSoundStopped(); // a pending headphone restart never outlives this stop
+        stopRef.current();
+      },
+      [],
+    ),
+  );
 }
 
 /**
@@ -69,6 +77,7 @@ export function useStopOnClose(stop: () => void): void {
   idRef.current = id;
   useEffect(
     () => () => {
+      noteLabSoundStopped(); // the lab is closing: a pending headphone restart is stale
       if (mayStopOnClose(idRef.current)) stopRef.current();
     },
     [],

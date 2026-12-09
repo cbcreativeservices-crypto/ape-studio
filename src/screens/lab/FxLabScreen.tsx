@@ -89,6 +89,7 @@ import { gateGrLevelFrac } from './gateEventGr';
 import { limitGrLevelFrac } from './limiterEventGr';
 import { useStopWhenSilenced } from '../../features/audio/useStopWhenSilenced';
 import { useStopOnClose } from '../../features/audio/useStopOnBlur';
+import { noteLabSoundStopped } from '../../features/audio/labOutputOwner';
 import {
   clampClickBpm,
   clickTempoBlurb,
@@ -867,6 +868,7 @@ export function FxLabScreen({ config }: { config: FxLabConfig }) {
     genRef.current++;
     wantRef.current = false;
     paceRef.current++; // a queued paced-burst timer never writes after a stop
+    noteLabSoundStopped(); // a headphone restart waiting on the route never undoes this ■
     void ApeDsp.genStop();
     ApeDsp.fxReset(); // leave NOTHING armed for the next lab
     // …including the Stereo lab's stereo spread (engine 10): it persists
@@ -1323,9 +1325,14 @@ export function FxLabScreen({ config }: { config: FxLabConfig }) {
     for (const p of config.params) {
       out[fxWalkName(p)] = { set: (v) => typeof v === 'number' && setParamRef.current(p.paramId, v), slider: !!p.fader };
     }
+    // Show me matches the SAME key the walk state reads (`walkRaw.source`
+    // above): a SOUND EVENT is a sine-mode generator carrying walkKey 'burst',
+    // so matching on the generator alone never found 'burst' and found the
+    // SOUND EVENT for 'sine' (pass 1b audit, 2026-12-09).
+    const walkKeyOf = (s: (typeof sources)[number]) => s.walkKey ?? sourceKeyForGen(s.gen);
     out.source = {
       set: (v) => {
-        const i = sources.findIndex((s) => sourceKeyForGen(s.gen) === v);
+        const i = sources.findIndex((s) => walkKeyOf(s) === v);
         if (i >= 0) pickSourceRef.current(i);
       },
     };

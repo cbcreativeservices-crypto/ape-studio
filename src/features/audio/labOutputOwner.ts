@@ -64,7 +64,27 @@ export function currentLabOutputOwner(): string | null {
   return owner;
 }
 
+/**
+ * Lab sound STOPS (pass 1b audit, 2026-12-09). Headphones put on mid-sound:
+ * AudioOutputGate waits ROUTE_SETTLE_MS, then starts the tone generator again
+ * (headphoneRestart.ts). A ■ or a lab closing inside that wait must win, or
+ * the tone came back with no screen owning it. Each bumps this count; the
+ * restart goes ahead only if the count has not moved, and the same screen
+ * still owns the output, since the generator was last seen sounding.
+ */
+let labStops = 0;
+
+/** A lab's sound was stopped on purpose (■ or the lab closing). */
+export function noteLabSoundStopped(): void {
+  labStops++;
+}
+
+export function labSoundStopCount(): number {
+  return labStops;
+}
+
 export function __resetLabOutputOwnerForTests(): void {
   owner = null;
+  labStops = 0;
   entries.clear();
 }
