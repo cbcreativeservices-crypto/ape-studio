@@ -88,6 +88,7 @@ const STUBS: Record<string, string> = {
   '../../features/audio/levelHearingWarning': mod(`export const playWithHearingWarning = (go) => go();`),
   '../../features/audio/audioOutputStore': mod(`export const noteAudioActivity = () => {};`),
   '../../features/audio/startFenced': mod(`export const startFenced = async ({ start }) => ({ status: 'started', value: await start() });`),
+  '../../features/audio/labOutputOwner': mod(`export const noteLabSoundStopped = () => {};`),
   './EngineGate': mod(name('EngineGate')),
   '../../features/tools/levelColor': mod(`export const MIDLINE_BLUE = ''; export const WAVE_LEVEL_STOPS = []; export const levelColorForDb = () => '';`),
   '../../features/tools/genCapSession': mod(`export const isGenCapUnlockedThisSession = () => false; export const markGenCapUnlockedThisSession = () => {};`),

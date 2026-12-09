@@ -43,6 +43,7 @@ import { ApeDsp, AUDIO_UNAVAILABLE_MESSAGE, GEN_MODES, type GenParams } from '..
 import { useAudioOutputGate } from '../../features/audio/AudioOutputGate';
 import { noteAudioActivity, useAudioOutputEnabled } from '../../features/audio/audioOutputStore';
 import { startFenced } from '../../features/audio/startFenced';
+import { noteLabSoundStopped } from '../../features/audio/labOutputOwner';
 import { guardAdditiveForEngine, speakerGuardDb, SPEAKER_HPF_HZ } from '../../features/audio/speakerSafety';
 import { GuidedLessonSheet, getLabLesson } from '../../features/lab/guidedLessons';
 import { CheckQuestion } from './foundations/bits';
@@ -327,6 +328,7 @@ export function BassLabScreen() {
   const stopNote = useCallback(() => {
     genRef.current++;
     sampleStop();
+    noteLabSoundStopped(); // a headphone restart waiting on the route never undoes this ■
     void ApeDsp.genStop();
     setRunning(false);
     setSource(null);

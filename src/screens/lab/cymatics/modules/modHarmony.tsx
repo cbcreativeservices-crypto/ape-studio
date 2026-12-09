@@ -26,6 +26,7 @@ import { ApeDsp, AUDIO_UNAVAILABLE_MESSAGE, GEN_MODES } from '../../../../../mod
 import { useAudioOutputGate } from '../../../../features/audio/AudioOutputGate';
 import { noteAudioActivity } from '../../../../features/audio/audioOutputStore';
 import { startFenced } from '../../../../features/audio/startFenced';
+import { noteLabSoundStopped } from '../../../../features/audio/labOutputOwner';
 import { guardAdditiveForEngine } from '../../../../features/audio/speakerSafety';
 import { MIDLINE_BLUE, WAVE_LEVEL_STOPS, rampColors } from '../../../../features/tools/levelColor';
 import { formatHz, nearestNote } from '../../../../features/cymatics/music';
@@ -138,6 +139,7 @@ function useRatioTone(f0: number, n1: number, n2: number, detune: number) {
     gen.current++;
     want.current = false;
     sounding.current = false;
+    noteLabSoundStopped(); // a headphone restart waiting on the route never undoes this ■
     void ApeDsp.genStop();
     setRunning(false);
   }, []);

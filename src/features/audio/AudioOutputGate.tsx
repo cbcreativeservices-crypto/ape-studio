@@ -82,6 +82,7 @@ import {
   setIdleBypass,
   setOutputSoundingProbe,
   GEN_SAMPLE_MS,
+  HEADPHONE_SOUNDING_WINDOW_MS,
   outputLostAction,
   ROUTE_SETTLE_MS,
 } from './audioOutputStore';
@@ -273,17 +274,17 @@ export function AudioOutputGate({ children }: { children: React.ReactNode }) {
   // never comes back after ■ or over the lab menu after BACK.
   useEffect(() => {
     let lastSounding = false;
-    let lastSampleAt = 0;
+    let lastSoundingAt = 0;
     let ownerAtSound: string | null = null;
     let stopsAtSound = 0;
     const sample = setInterval(() => {
-      lastSampleAt = Date.now();
       try {
         lastSounding = isAudioOutputEnabled() && ApeDsp.genStatus()?.running === true;
       } catch {
         lastSounding = false; /* no engine: nothing to sample */
       }
       if (lastSounding) {
+        lastSoundingAt = Date.now();
         ownerAtSound = currentLabOutputOwner();
         stopsAtSound = labSoundStopCount();
       }
@@ -296,7 +297,12 @@ export function AudioOutputGate({ children }: { children: React.ReactNode }) {
         panicMuteAudio();
         return;
       }
-      const wasSounding = lastSounding && Date.now() - lastSampleAt <= GEN_SAMPLE_MS * 2;
+      // SEEN SOUNDING RECENTLY, not "sounding in the latest sample" (pass 2,
+      // 2026-12-09): Android silences the generator the moment the route
+      // breaks but reports the loss up to ~1 s later (native poll), so the
+      // latest sample often reads stopped. ■ and leaving still win through
+      // stillWanted() (same owner, no lab stop since it was last heard).
+      const wasSounding = Date.now() - lastSoundingAt <= HEADPHONE_SOUNDING_WINDOW_MS;
       const owner = ownerAtSound;
       const stops = stopsAtSound;
       const stillWanted = () => owner != null && currentLabOutputOwner() === owner && labSoundStopCount() === stops;

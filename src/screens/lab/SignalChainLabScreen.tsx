@@ -32,6 +32,7 @@ import { GEN_STEREO_OFF } from './fxStereoNeutral';
 import { useAudioOutputGate } from '../../features/audio/AudioOutputGate';
 import { noteAudioActivity } from '../../features/audio/audioOutputStore';
 import { startFenced } from '../../features/audio/startFenced';
+import { noteLabSoundStopped } from '../../features/audio/labOutputOwner';
 import { NeedsSoundTag } from './rack/silentPath';
 import { GuidedLessonSheet, getLabLesson, SOURCE_LESSON, type LessonContent } from '../../features/lab/guidedLessons';
 import { LabReviewButton } from '../../features/lab/LabReviewButton';
@@ -410,6 +411,7 @@ export function SignalChainLabScreen() {
   const stop = useCallback(() => {
     genRef.current++;
     wantRef.current = false;
+    noteLabSoundStopped(); // a headphone restart waiting on the route never undoes this ■
     void ApeDsp.genStop();
     ApeDsp.fxReset();
     setRunning(false);

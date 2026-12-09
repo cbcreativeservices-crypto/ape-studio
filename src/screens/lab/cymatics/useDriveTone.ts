@@ -24,6 +24,7 @@ import { GEN_STEREO_OFF } from '../fxStereoNeutral';
 import { useAudioOutputGate } from '../../../features/audio/AudioOutputGate';
 import { noteAudioActivity } from '../../../features/audio/audioOutputStore';
 import { startFenced } from '../../../features/audio/startFenced';
+import { noteLabSoundStopped } from '../../../features/audio/labOutputOwner';
 import { guardAdditiveForEngine } from '../../../features/audio/speakerSafety';
 import type { EngineState } from '../../../features/tools/engine/useDspEngine';
 import { useStopOnAudioMute } from '../../../features/audio/useStopOnAudioMute';
@@ -143,6 +144,7 @@ export function useDriveTone(hzA: number, hzB: number | null, amplitude01: numbe
 
   const stop = useCallback(() => {
     stopGenRef.current = ++genRef.current;
+    noteLabSoundStopped(); // a headphone restart waiting on the route never undoes this ■
     void ApeDsp.genStop();
     setRunning(false);
   }, []);

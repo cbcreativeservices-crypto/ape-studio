@@ -119,6 +119,7 @@ import { ApeDsp, AUDIO_UNAVAILABLE_MESSAGE, GEN_MODES, type EngineConfig, type G
 import { useAudioOutputGate } from '../../features/audio/AudioOutputGate';
 import { isAudioOutputEnabled, isFeedbackAllowed, noteAudioActivity, useFeedbackAllowed } from '../../features/audio/audioOutputStore';
 import { startFenced } from '../../features/audio/startFenced';
+import { noteLabSoundStopped } from '../../features/audio/labOutputOwner';
 import { FeedbackAllowRow } from '../../features/audio/FeedbackAllowRow';
 import { guardToneLevelForEngine, LOW_FREQ_ADVISORY } from '../../features/audio/speakerSafety';
 import { useDspEngine, useReleaseMicOnBackground } from '../../features/tools/engine/useDspEngine';
@@ -1363,6 +1364,7 @@ export function HarmonicsView({
 
   const stopTone = useCallback(() => {
     toneGenRef.current++;
+    noteLabSoundStopped(); // a headphone restart waiting on the route never undoes this ■
     void ApeDsp.genStop();
     setGenRunning(false);
     setSoloN(null); // whatever was soloing is no longer sounding
@@ -1384,6 +1386,7 @@ export function HarmonicsView({
   /** Full stop: tone + capture + history (mode switch / live STOP). */
   const stopAll = useCallback(() => {
     toneGenRef.current++;
+    noteLabSoundStopped(); // a headphone restart waiting on the route never undoes this ■
     void ApeDsp.genStop();
     setGenRunning(false);
     setSoloN(null);

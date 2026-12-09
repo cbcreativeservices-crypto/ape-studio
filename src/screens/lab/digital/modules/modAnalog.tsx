@@ -32,6 +32,7 @@ import { GlassButton } from '../../../../components/GlassButton';
 import { useAudioOutputGate } from '../../../../features/audio/AudioOutputGate';
 import { noteAudioActivity } from '../../../../features/audio/audioOutputStore';
 import { startFenced } from '../../../../features/audio/startFenced';
+import { noteLabSoundStopped } from '../../../../features/audio/labOutputOwner';
 import { NeedsSoundTag } from '../../rack/silentPath';
 import { guardToneLevelForEngine } from '../../../../features/audio/speakerSafety';
 import { DisplayGuideButton } from '../../../../features/lab/guidedLessons';
@@ -507,6 +508,7 @@ function useAliasTone(engineReady: boolean, focused: boolean) {
     genRef.current++;
     wantRef.current = false;
     soundingRef.current = false;
+    noteLabSoundStopped(); // a headphone restart waiting on the route never undoes this ■
     void ApeDsp.genStop();
     setPlaying(null);
   }, []);

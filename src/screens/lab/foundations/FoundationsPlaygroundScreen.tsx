@@ -43,6 +43,7 @@ import { useAudioOutputGate } from '../../../features/audio/AudioOutputGate';
 import { playWithHearingWarning } from '../../../features/audio/levelHearingWarning';
 import { noteAudioActivity } from '../../../features/audio/audioOutputStore';
 import { startFenced } from '../../../features/audio/startFenced';
+import { noteLabSoundStopped } from '../../../features/audio/labOutputOwner';
 import { guardAdditiveForEngine, guardNoiseLevelForEngine, guardToneLevelForEngine } from '../../../features/audio/speakerSafety';
 import { eqResponseDb } from '../../../features/lab/fxViz';
 import { LabReviewButton } from '../../../features/lab/LabReviewButton';
@@ -316,6 +317,7 @@ export function FoundationsPlaygroundScreen() {
 
   const stop = useCallback(() => {
     stopGenRef.current = ++genRef.current;
+    noteLabSoundStopped(); // a headphone restart waiting on the route never undoes this ■
     void ApeDsp.genStop();
     ApeDsp.fxReset(); // no effect leakage into other labs (house rule)
     setPlaying(false);

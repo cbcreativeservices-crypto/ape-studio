@@ -58,12 +58,12 @@ describe('1. the headphone restart never outlives a ■ or a closed lab', () => 
     assert.notEqual(currentLabOutputOwner(), owner);
   });
 
-  it('AudioOutputGate samples owner + stop count, uses the latest sample only, and hands the check to the restart', () => {
+  it('AudioOutputGate samples owner + stop count, uses the last time it was heard (within HEADPHONE_SOUNDING_WINDOW_MS), and hands the check to the restart', () => {
     const g = code('src/features/audio/AudioOutputGate.tsx');
     assert.match(g, /import \{ currentLabOutputOwner, labSoundStopCount \} from '\.\/labOutputOwner';/);
     assert.match(g, /lastSounding = isAudioOutputEnabled\(\) && ApeDsp\.genStatus\(\)\?\.running === true;/);
-    assert.match(g, /if \(lastSounding\) \{\s*ownerAtSound = currentLabOutputOwner\(\);\s*stopsAtSound = labSoundStopCount\(\);/);
-    assert.match(g, /const wasSounding = lastSounding && Date\.now\(\) - lastSampleAt <= GEN_SAMPLE_MS \* 2;/);
+    assert.match(g, /if \(lastSounding\) \{\s*lastSoundingAt = Date\.now\(\);\s*ownerAtSound = currentLabOutputOwner\(\);\s*stopsAtSound = labSoundStopCount\(\);/);
+    assert.match(g, /const wasSounding = Date\.now\(\) - lastSoundingAt <= HEADPHONE_SOUNDING_WINDOW_MS;/);
     assert.doesNotMatch(g, /GEN_SAMPLE_MS \* 3/);
     assert.match(
       g,
