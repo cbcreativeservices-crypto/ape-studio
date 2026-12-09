@@ -1055,7 +1055,10 @@ export function DashboardScreen() {
       // lab, or a live show. Same rule, same lossless wait: the focus reload
       // replays it.
       const replayOk = !popupOpenRef.current && navigation.isFocused() && !areOverlaysSuppressed();
-      const replayed = replayOk ? await replayQuizSubmissions().catch(() => []) : [];
+      // `report: true` (pass-1 code audit 2026-12-09, finding 4): this screen
+      // shows the notice, so it also takes the results of a pass a sign-out
+      // flush started and discarded, or one this load joined.
+      const replayed = replayOk ? await replayQuizSubmissions({ report: true }).catch(() => []) : [];
       for (const { achievementId: quizId, result } of replayed) {
         notify(
           'Offline quiz submitted',

@@ -333,8 +333,21 @@ export function resetAllLocalStores(): void {
   // the NEXT user's session and be credited to the wrong account. Their local
   // progress mirror is already wiped on switch, so dropping the queue is
   // consistent (owner debug audit 2026-08-21).
-  clearQueuedBatches();
-  clearQueuedSubmissions();
+  // GUARDED (pass-1 code audit 2026-12-09, finding 2): both are synchronous
+  // SQLite calls that open the database and run DDL on first use. A locked or
+  // corrupt database, or a full disk, threw here and skipped EVERY reset below
+  // (the hearing-safety acknowledgement and the generator cap among them) and,
+  // on a forced sign-out, the move to the sign-in screen. Each step runs.
+  try {
+    clearQueuedBatches();
+  } catch {
+    // the resets below must still run
+  }
+  try {
+    clearQueuedSubmissions();
+  } catch {
+    // the resets below must still run
+  }
   // Scenarios keeps its own queue (AsyncStorage, different shape) — its rows
   // carry an achievement id but no user, so they MUST not survive a switch.
   void clearScenarioQueue();

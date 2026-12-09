@@ -26,7 +26,7 @@
  * list attempt to the list's own submit.
  */
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { registerLocalStoreReset } from '../storage/localStoreRegistry';
+import { localStoreWipeCount, registerLocalStoreReset } from '../storage/localStoreRegistry';
 import * as Crypto from 'expo-crypto';
 import { supabase } from '../../lib/supabase';
 import { withDeadline } from '../../lib/boundedCall';
@@ -564,16 +564,51 @@ export function enqueueSubmission(args: {
  * it, so the progress it fetches next reflects the finalized attempt — but gets
  * an EMPTY list back: the results belong to the caller that started the pass,
  * and handing them to both would just print the duplicate notice another way.
+ *
+ * ⛔ …AND NO GRADE GOES UNREPORTED (pass-1 code audit 2026-12-09, finding 4).
+ * The sign-out flushes (Settings › Log out, the Dashboard's sign-out, the
+ * forced sign-out) start a pass and DISCARD its results, and a Dashboard load
+ * that joined that pass got the empty list — the row was deleted, so the
+ * learner was never told the queued attempt landed or what it scored. Every
+ * pass now also keeps its results in `unreportedQuizResults`; the screen that
+ * shows the notice asks with `{ report: true }` and TAKES them (read and
+ * clear), whichever caller started the pass. Two reporting callers never get
+ * the same result. A sign-out that goes ahead drops them in the account wipe
+ * (and a pass still running when the wipe lands keeps nothing), so the next
+ * person is never shown the departing learner's score. The default call is
+ * unchanged: the starter gets its pass's results, a joiner gets [].
  */
-let quizReplayInFlight: Promise<{ achievementId: string; result: SubmitResult }[]> | null = null;
+type QuizReplayResult = { achievementId: string; result: SubmitResult };
+let quizReplayInFlight: Promise<QuizReplayResult[]> | null = null;
+let unreportedQuizResults: QuizReplayResult[] = [];
+registerLocalStoreReset(() => {
+  unreportedQuizResults = [];
+});
 
-export function replayQuizSubmissions(): Promise<{ achievementId: string; result: SubmitResult }[]> {
-  if (quizReplayInFlight) return quizReplayInFlight.then(() => [], () => []);
-  const run = replayQuizSubmissionsOnce().finally(() => {
-    quizReplayInFlight = null;
-  });
+function takeUnreportedQuizResults(): QuizReplayResult[] {
+  const out = unreportedQuizResults;
+  unreportedQuizResults = [];
+  return out;
+}
+
+export function replayQuizSubmissions(opts?: { report?: boolean }): Promise<QuizReplayResult[]> {
+  // A joiner: the reporting screen takes what is unreported; anyone else gets [].
+  const joinerShare = (): QuizReplayResult[] => (opts?.report ? takeUnreportedQuizResults() : []);
+  if (quizReplayInFlight) return quizReplayInFlight.then(joinerShare, joinerShare);
+  const wipesAtStart = localStoreWipeCount();
+  const run = replayQuizSubmissionsOnce()
+    .then((results) => {
+      // A wipe while the pass ran: these results belong to the departing account.
+      if (results.length > 0 && localStoreWipeCount() === wipesAtStart) {
+        unreportedQuizResults = [...unreportedQuizResults, ...results];
+      }
+      return results;
+    })
+    .finally(() => {
+      quizReplayInFlight = null;
+    });
   quizReplayInFlight = run;
-  return run;
+  return opts?.report ? run.then(takeUnreportedQuizResults, takeUnreportedQuizResults) : run;
 }
 
 async function replayQuizSubmissionsOnce(): Promise<

@@ -22,6 +22,9 @@ import { markIntentionalSignOut } from '../auth/intentionalSignOut';
 import { signOutThisDevice } from '../auth/api';
 import { softDeadline } from '../../lib/boundedCall';
 import { replayQueue } from '../study/sync';
+import { replayQuizSubmissions } from '../quiz/api';
+import { flushScenarioQueue } from '../study/scenarioHomework';
+import { retryUnsentLabCredit } from '../lab/labCompletion';
 
 /** Foreground displacement-poll interval — now just a BACKSTOP to the realtime
  *  subscription (which carries the instant case), so it runs slowly to reduce RPC
@@ -74,7 +77,19 @@ export function SingleDeviceGuard() {
         // in. One bounded pass while the session is still here; whatever does
         // not go through in 5 s is lost exactly as before. Graded exam work is
         // not at risk: its queue survives the wipe (clearLocalAccountData KEEP).
-        await softDeadline(() => replayQueue(), undefined, 'forced sign-out study flush', 5000);
+        // ALL FOUR QUEUES (pass-1 code audit 2026-12-09, finding 1): the wipe
+        // also drops the topic-quiz queue (rows carry no user), the scenario
+        // queue and the unsent lab credit — only study time was sent, so a
+        // graded quiz taken offline was lost here. Same four sends as
+        // Settings › Log out and the Dashboard's sign-out, still bounded.
+        await softDeadline(
+          async () => {
+            await Promise.allSettled([replayQueue(), replayQuizSubmissions(), flushScenarioQueue(), retryUnsentLabCredit()]);
+          },
+          undefined,
+          'forced sign-out flush',
+          5000,
+        );
         await signOutThisDevice();
         await clearLocalAccountData();
         resetAllLocalStores();

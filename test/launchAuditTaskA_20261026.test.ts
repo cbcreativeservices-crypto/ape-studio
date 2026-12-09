@@ -36,7 +36,10 @@ test('3 · the lab probe is dev-only', () => {
 
 test('4 · forced sign-out flushes the study queue first, bounded', () => {
   const s = read('src/features/account/SingleDeviceGuard.tsx');
-  const flush = s.indexOf("await softDeadline(() => replayQueue(), undefined, 'forced sign-out study flush', 5000);");
+  // Widened 2026-12-09 (pass-1 code audit, finding 1): the study queue now goes
+  // with the quiz, scenario and lab-credit queues, still bounded at 5 s —
+  // test/pass1AuditFixes_20261209.test.ts pins the full flush.
+  const flush = s.search(/await softDeadline\(\s*async \(\) => \{\s*await Promise\.allSettled\(\[replayQueue\(\),[^\]]*\]\);\s*\},\s*undefined,\s*'forced sign-out flush',\s*5000,/);
   const signOut = s.indexOf('await signOutThisDevice();');
   const wipe = s.indexOf('await clearLocalAccountData();');
   assert.ok(flush > 0 && flush < signOut && signOut < wipe, 'flush → sign out → wipe');
