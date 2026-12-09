@@ -23,7 +23,7 @@
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState, PermissionsAndroid, Platform } from 'react-native';
-import { useFocusEffect, useIsFocused } from '@react-navigation/native';
+import { useFocusEffect, useIsFocused, useNavigation } from '@react-navigation/native';
 import {
   ApeDsp,
   type BandsFrame,
@@ -159,8 +159,44 @@ export function micOffState(state: EngineState): boolean {
  *  refcount-free singleton, so two hubs would kill each other's capture). */
 let hubMountCount = 0;
 
+/** Longest the hub waits for the slide back from a tool to finish before it
+ *  wakes its tiles anyway (useHubPreviewEngine, FOCUS, SETTLED). */
+export const HUB_WAKE_FALLBACK_MS = 500;
+
 export function useHubPreviewEngine(): HubPreview {
-  const isFocused = useIsFocused();
+  // FOCUS, SETTLED (owner 2026-12-08, "BACK from a tool takes over a second"):
+  // `useIsFocused()` turns true inside the SAME React update that starts the
+  // slide back from a tool, and every tile's display rebuilt in that update
+  // (measured 720-780 ms on the Pixel), so the slide waited about a second
+  // before it moved. The hub now wakes up when the slide has finished
+  // (transitionEnd), or after HUB_WAKE_FALLBACK_MS if that event never comes;
+  // the tiles rebuild after the student can already see the hub. (One
+  // macrotask later was tried first: still 0.3-0.85 s, the rebuild landed
+  // inside the slide.) Leaving is not deferred: a pushed tool must never share
+  // the mic with a hub that still thinks it is in front. The first open is not
+  // deferred either (the state starts at the focus the hub mounts with).
+  const navigation = useNavigation();
+  const focusedNow = useIsFocused();
+  const [isFocused, setSettledFocus] = useState(focusedNow);
+  useEffect(() => {
+    if (!focusedNow) {
+      setSettledFocus(false);
+      return undefined;
+    }
+    let done = false;
+    const wake = () => {
+      if (done) return;
+      done = true;
+      setSettledFocus(true);
+    };
+    const off = (navigation as unknown as { addListener: (e: 'transitionEnd', cb: () => void) => () => void }).addListener('transitionEnd', wake);
+    const t = setTimeout(wake, HUB_WAKE_FALLBACK_MS);
+    return () => {
+      done = true;
+      off();
+      clearTimeout(t);
+    };
+  }, [focusedNow, navigation]);
   // 'inactive' (iOS permission alert, call banner, app-switcher peek) is NOT
   // backgrounding — treating it as such would tear the session down mid-prompt.
   const [appActive, setAppActive] = useState(AppState.currentState !== 'background');
