@@ -82,8 +82,11 @@ describe('3. Tube Reference: warm the card on touch-down', () => {
 describe('4. GR polls skip invisible moves', () => {
   it('Signal Chain keeps the same state object when nothing moved', () => {
     const s = src('src/screens/lab/SignalChainLabScreen.tsx');
-    assert.match(s, /setGr\(\(prev\) => \(grMoved\(prev, g\) \? g : prev\)\)/);
-    assert.ok(!/if \(g\) setGr\(g\);/.test(s));
+    // 2026-12-09: the readings go to the chain GR store (chainGrStore.ts), which
+    // drops a move under 0.05 dB and re-renders only the GR readouts, never the lab.
+    assert.match(s, /if \(g\) grStore\.set\(g\);/);
+    assert.ok(!/setGr\(/.test(s));
+    assert.match(src('src/screens/lab/chainGrStore.ts'), /export const CHAIN_GR_EPS_DB = 0\.05;/);
   });
   it('FX lab bails out under 0.05 dB', () => {
     const s = src('src/screens/lab/FxLabScreen.tsx');

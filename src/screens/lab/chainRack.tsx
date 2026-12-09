@@ -26,6 +26,7 @@ import { useMemo } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Canvas, Circle, Group, Line, LinearGradient, Path, RoundedRect, Skia, vec } from '@shopify/react-native-skia';
 import { colors, fonts } from '../../theme/tokens';
+import { useChainGr, type ChainGrStore } from './chainGrStore';
 
 export type ChainUnit = {
   id: number;
@@ -54,8 +55,32 @@ function knobPointer(cx: number, cy: number, r: number, v: number) {
   return { x1: cx + Math.sin(a) * r * 0.25, y1: cy - Math.cos(a) * r * 0.25, x2: cx + Math.sin(a) * r * 0.86, y2: cy - Math.cos(a) * r * 0.86 };
 }
 
+/**
+ * A dynamics unit's gain-reduction LED row (measured). The ONLY part of the
+ * panel that reads the live GR, so a reading re-renders these eight LEDs, not
+ * the rack or the lab (chainGrStore.ts, 2026-12-09).
+ */
+function GrLedRow({ store, grKey, grMax, x, y, uw, uh, ear, lightable }: { store: ChainGrStore; grKey: NonNullable<ChainUnit['gr']>; grMax?: number; x: number; y: number; uw: number; uh: number; ear: number; lightable: boolean }) {
+  const grDb = useChainGr(store, grKey);
+  const lit = lightable ? Math.round(Math.min(1, Math.max(0, grDb) / (grMax ?? 24)) * GR_SEGS) : 0;
+  const segW = (uw - ear * 2 - 20) / GR_SEGS;
+  return (
+    <>
+      {Array.from({ length: GR_SEGS }, (_, i) => (
+        <RoundedRect key={i} x={x + ear + 10 + i * segW + 0.6} y={y + uh * 0.76} width={segW - 1.2} height={Math.max(2.4, uh * 0.11)} r={0.8} color={i < lit ? AMBER : '#121317'} />
+      ))}
+    </>
+  );
+}
+
+/** A dynamics unit's "GR −x.x dB" line while it plays — subscribed alone, like the LEDs. */
+function GrLine({ store, grKey, style }: { store: ChainGrStore; grKey: NonNullable<ChainUnit['gr']>; style: object[] }) {
+  const grv = useChainGr(store, grKey);
+  return <Text style={style}>{grv >= 0.05 ? `GR −${grv.toFixed(1)} dB` : 'GR 0.0 dB'}</Text>;
+}
+
 /** One half-rack front panel at (x, y), `uw` × `uh`. */
-function UnitPanel({ x, y, uw, uh, unit, on, live, grDb, hi }: { x: number; y: number; uw: number; uh: number; unit: ChainUnit; on: boolean; live: boolean; grDb: number; hi: boolean }) {
+function UnitPanel({ x, y, uw, uh, unit, on, live, grStore, hi }: { x: number; y: number; uw: number; uh: number; unit: ChainUnit; on: boolean; live: boolean; grStore: ChainGrStore; hi: boolean }) {
   const ear = Math.max(5, uw * 0.07);
   const kR = Math.min(uh * 0.24, (uw - ear * 2 - 16) / (unit.knobs.length * 2.6));
   const ledX = x + ear + 6;
@@ -63,8 +88,6 @@ function UnitPanel({ x, y, uw, uh, unit, on, live, grDb, hi }: { x: number; y: n
   const knobsX0 = x + ear + 14 + kR;
   const knobGap = kR * 2.55;
   const knobY = unit.gr ? y + uh * 0.42 : y + uh * 0.52;
-  const lit = on && live && unit.gr ? Math.round(Math.min(1, Math.max(0, grDb) / (unit.grMax ?? 24)) * GR_SEGS) : 0;
-  const segW = (uw - ear * 2 - 20) / GR_SEGS;
   return (
     <Group opacity={on ? 1 : 0.5}>
       {/* drop shadow */}
@@ -101,11 +124,7 @@ function UnitPanel({ x, y, uw, uh, unit, on, live, grDb, hi }: { x: number; y: n
         );
       })}
       {/* the dynamics units' gain-reduction LED row (measured) */}
-      {unit.gr
-        ? Array.from({ length: GR_SEGS }, (_, i) => (
-            <RoundedRect key={i} x={x + ear + 10 + i * segW + 0.6} y={y + uh * 0.76} width={segW - 1.2} height={Math.max(2.4, uh * 0.11)} r={0.8} color={i < lit ? AMBER : '#121317'} />
-          ))
-        : null}
+      {unit.gr ? <GrLedRow store={grStore} grKey={unit.gr} grMax={unit.grMax} x={x} y={y} uw={uw} uh={uh} ear={ear} lightable={on && live} /> : null}
     </Group>
   );
 }
@@ -116,7 +135,7 @@ export function ChainRack({
   units,
   enabled,
   live,
-  gr,
+  grStore,
   hotPatches,
   onToggle,
   onLongPressUnit,
@@ -126,7 +145,9 @@ export function ChainRack({
   units: readonly ChainUnit[];
   enabled: Record<number, boolean>;
   live: boolean;
-  gr: { comp: number; gate: number; limiter: number };
+  /** The live GR readings (chainGrStore.ts): read only by the GR LEDs and GR
+   *  lines below, so a reading never re-renders the rack or the lab. */
+  grStore: ChainGrStore;
   /** Patches to light (index i = the patch INTO units[i]; units.length = into OUT). */
   hotPatches: readonly number[];
   /** Tap a unit (its panel or the words under it) to put it in the chain or
@@ -203,7 +224,6 @@ export function ChainRack({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [w, h, uw, uh, rowH, colW, units.length]);
 
-  const grOf = (u: ChainUnit) => (u.gr ? gr[u.gr] : 0);
   const lastY = cell(units.length - 1).y + uh / 2;
   const firstY = cell(0).y + uh / 2;
 
@@ -231,7 +251,7 @@ export function ChainRack({
               unit={u}
               on={!!enabled[u.id]}
               live={live}
-              grDb={grOf(u)}
+              grStore={grStore}
               hi={hotPatches.includes(i) || hotPatches.includes(i + 1)}
             />
           );
@@ -255,15 +275,16 @@ export function ChainRack({
         const c = cell(i);
         const on = !!enabled[u.id];
         const showGr = on && live && !!u.gr;
-        const grv = grOf(u);
         return (
           <View key={`l${u.id}`} style={[st.labelRow, { left: g + c.c * colW - 6, top: c.y + uh + 2, width: colW + 12 }]} pointerEvents="none">
             <Text style={[st.name, on && st.nameOn]}>
               {u.label}
             </Text>
-            <Text style={[st.setting, showGr && st.grLive]}>
-              {showGr ? (grv >= 0.05 ? `GR −${grv.toFixed(1)} dB` : 'GR 0.0 dB') : on ? u.setting : (u.plain ?? 'bypassed')}
-            </Text>
+            {showGr && u.gr ? (
+              <GrLine store={grStore} grKey={u.gr} style={[st.setting, st.grLive]} />
+            ) : (
+              <Text style={st.setting}>{on ? u.setting : (u.plain ?? 'bypassed')}</Text>
+            )}
           </View>
         );
       })}

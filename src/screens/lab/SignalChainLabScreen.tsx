@@ -45,6 +45,7 @@ import { useStopOnAudioMute } from '../../features/audio/useStopOnAudioMute';
 import { useStopWhenSilenced } from '../../features/audio/useStopWhenSilenced';
 import { useStopOnClose } from '../../features/audio/useStopOnBlur';
 import { ChainRack, type ChainUnit } from './chainRack';
+import { CHAIN_GR_ZERO, createChainGrStore } from './chainGrStore';
 import { chainScreenGuide } from './chainScreenGuides';
 
 const GEN_LEVEL_DB = -20;
@@ -63,10 +64,9 @@ const ACTIVITY_MS = 500;
 // engine to report peak-since-last-read, which is a native change, not a
 // timer change.
 const GR_POLL_MS = 50;
-/** Below this a GR meter or readout cannot show the change (0.1 dB display). */
-const GR_EPS_DB = 0.05;
-const grMoved = (a: { comp: number; gate: number; limiter: number }, b: { comp: number; gate: number; limiter: number }) =>
-  Math.abs(a.comp - b.comp) >= GR_EPS_DB || Math.abs(a.gate - b.gate) >= GR_EPS_DB || Math.abs(a.limiter - b.limiter) >= GR_EPS_DB;
+// The readings go to a small store (chainGrStore.ts), not this screen's state:
+// it drops a move the 0.1 dB display cannot show (CHAIN_GR_EPS_DB) and only the
+// rack's GR LEDs and GR lines re-render per reading (2026-12-09).
 const P = FX_PARAM;
 
 /** SC-03 (owner 2026-11-15, D62): each unit's `plain` words show under it while it is dark.
@@ -318,7 +318,9 @@ export function SignalChainLabScreen() {
   // do nothing visible (beginner audit 2026-11-14). It now says so on the
   // OUT readout and in a note that gives the GR numbers the meters would show.
   const [silent, setSilent] = useState<null | 'off' | 'device'>(null);
-  const [gr, setGr] = useState({ comp: 0, gate: 0, limiter: 0 });
+  // The live GR readings: a store, NOT state — a reading re-renders only the
+  // GR LEDs and GR lines that show it, never this whole lab (2026-12-09).
+  const [grStore] = useState(createChainGrStore);
 
   const [lessonKey, setLessonKey] = useState<string | undefined>(undefined);
   const [lessonOpen, setLessonOpen] = useState(false);
@@ -411,8 +413,8 @@ export function SignalChainLabScreen() {
     void ApeDsp.genStop();
     ApeDsp.fxReset();
     setRunning(false);
-    setGr({ comp: 0, gate: 0, limiter: 0 });
-  }, []);
+    grStore.set(CHAIN_GR_ZERO);
+  }, [grStore]);
   // Shake-to-mute (and the idle/background lock) silences the voices from
   // outside this screen; without this the transport would keep saying it is
   // playing. See useStopWhenSilenced.
@@ -428,14 +430,13 @@ export function SignalChainLabScreen() {
     if (!running) return;
     const id = setInterval(() => {
       const g = ApeDsp.fxGrStatus();
-      // Keep the SAME state object when nothing moved by a displayable amount
-      // (perf hunt 2026-10-03): fxGrStatus returns a fresh object every poll,
-      // so a quiet chain re-rendered this whole screen 20x a second for
-      // nothing. The meters read 0.1 dB; smaller moves are invisible.
-      if (g) setGr((prev) => (grMoved(prev, g) ? g : prev));
+      // To the store, never to this screen's state (2026-12-09): a reading
+      // used to re-render the whole lab 20 times a second. The store drops a
+      // move under 0.05 dB (perf hunt 2026-10-03) and wakes only the readouts.
+      if (g) grStore.set(g);
     }, GR_POLL_MS);
     return () => clearInterval(id);
-  }, [running]);
+  }, [running, grStore]);
 
   /** Toggle one module (live when sounding). Clears the scenario tag — the
    *  chain is now the student's own. */
@@ -555,7 +556,7 @@ export function SignalChainLabScreen() {
                   units={MODULES}
                   enabled={enabled}
                   live={running}
-                  gr={gr}
+                  grStore={grStore}
                   hotPatches={scenario?.hot ?? []}
                   onToggle={toggleModule}
                   onLongPressUnit={() => openLesson('module_toggle')}

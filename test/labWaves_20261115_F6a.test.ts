@@ -353,7 +353,9 @@ describe('SC-03 · Signal Chain: each dark unit says what it is in plain words',
     for (const [, w] of mods.matchAll(/plain: '([^']+)'/g)) assert.ok(w.length <= 16, w);
   });
   it('the words take the bypassed word’s place under a dark unit (a line in, a line out)', () => {
-    assert.match(R, /: on \? u\.setting : \(u\.plain \?\? 'bypassed'\)\}/);
+    // 2026-12-09: the live GR line is its own subscribed component (chainGrStore), so
+    // the dark/lit words sit in their own Text: `{on ? u.setting : (u.plain ?? 'bypassed')}`.
+    assert.match(R, /[:{]on \? u\.setting : \(u\.plain \?\? 'bypassed'\)\}/);
   });
 });
 
