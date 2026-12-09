@@ -151,7 +151,7 @@ function consumeLocal(provisional: boolean): Promise<CalcUsage> {
     // `allowed` can now be false. A guest's count is the device's own, so it
     // is provisional only when the device read failed.
     const unavailable = provisional || unreadable;
-    if (!cur || now - cur.windowStart >= WEEK_MS) {
+    if (!cur || windowOver(cur.windowStart, now)) {
       const next = { windowStart: now, used: 1 };
       lastKnown = next;
       if (!unreadable) await writeLocal(next);
@@ -168,6 +168,13 @@ function consumeLocal(provisional: boolean): Promise<CalcUsage> {
   });
 }
 
+/** The device window is over after a week, and also when it starts in the
+ *  FUTURE: a clock set back (or a bad stored value) would otherwise hold the
+ *  count for longer than a week, never expiring (code audit 2026-12-08). */
+export function windowOver(windowStart: number, now: number): boolean {
+  return windowStart > now || now - windowStart >= WEEK_MS;
+}
+
 /** Read the device window without spending (an account's offline floor, or
  *  a KNOWN guest's own meter). An unreadable window shows what this run last
  *  knew, never a reset. */
@@ -179,7 +186,7 @@ function statusLocal(provisional: boolean): Promise<CalcUsage> {
     if (!unreadable) lastKnown = read;
     const cur = lastKnown;
     const unavailable = provisional || unreadable;
-    if (!cur || now - cur.windowStart >= WEEK_MS) {
+    if (!cur || windowOver(cur.windowStart, now)) {
       return { used: 0, limit: CALC_WEEKLY_LIMIT, windowStart: null, allowed: true, unavailable };
     }
     return {

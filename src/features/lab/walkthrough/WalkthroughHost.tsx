@@ -447,8 +447,18 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
   /** Inside the beat: the readouts that get the green ✓ (bezel anchors). */
   const [beat, setBeat] = useState<readonly string[] | null>(null);
   const beatTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const endBeatRef = useRef<() => void>(() => {});
   const endBeat = useCallback(() => {
     beatTimer.current = null;
+    // A TIMER THAT FIRES EARLY (code audit 2026-12-08): JS timers can run a
+    // millisecond before the wall-clock target, and tick() refuses before
+    // `due`; with nothing to call it again the card froze in the beat. Re-arm
+    // for what is left instead.
+    const due = gateRef.current?.due();
+    if (due != null && Date.now() < due) {
+      beatTimer.current = setTimeout(() => endBeatRef.current(), due - Date.now() + 1);
+      return;
+    }
     setBeat(null);
     if (gateRef.current?.tick(Date.now())) {
       flipAtRef.current = Date.now();
@@ -456,6 +466,7 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
       bump();
     }
   }, [bump]);
+  endBeatRef.current = endBeat;
   useEffect(
     () => () => {
       if (beatTimer.current) clearTimeout(beatTimer.current);

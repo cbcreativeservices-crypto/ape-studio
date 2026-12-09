@@ -330,7 +330,10 @@ export function ForumUnreadable({
   }
   return (
     <View style={st.face}>
-      <Text style={st.faceHead}>This could not be loaded</Text>
+      {/* A guest's read did not fail: they are not signed in. "This could not
+          be loaded" over a SIGN IN button said otherwise (toddler run
+          2026-12-08); the Directory and My Profile tabs say only the sign-in line. */}
+      {guest ? null : <Text style={st.faceHead}>This could not be loaded</Text>}
       <Text style={st.faceText}>{guest ? FORUM_SIGN_IN_TO_SEE : error}</Text>
       <RetryOrSignIn message={error} onRetry={onRetry} />
     </View>

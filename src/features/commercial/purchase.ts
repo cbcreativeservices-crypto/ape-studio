@@ -274,6 +274,19 @@ export async function initPurchases(h: PurchaseHandlers): Promise<boolean> {
     console.warn('[iap] initConnection failed:', (e as Error).message);
     return false;
   }
+  afterConnect(iap);
+  return true;
+}
+
+/**
+ * Once a store connection is open: register the purchase listeners (once per
+ * process) and load the products. Shared by initPurchases and the paywall's
+ * TRY AGAIN (retryStoreConnection): a first connect that timed out returned
+ * before this ran, so a purchase made after TRY AGAIN had no listener, was
+ * never validated or finished (Google auto-refunds it after 3 days) and left
+ * CONTINUE spinning (code audit 2026-12-08).
+ */
+function afterConnect(iap: NonNullable<ReturnType<typeof getIap>>): void {
   if (listeners.length === 0) {
     listeners.push(
       iap.purchaseUpdatedListener((purchase) => {
@@ -338,7 +351,6 @@ export async function initPurchases(h: PurchaseHandlers): Promise<boolean> {
   }
   connected = true;
   void loadStoreProducts();
-  return true;
 }
 
 /**
@@ -388,13 +400,15 @@ export async function teardownPurchases(): Promise<void> {
 }
 
 /** Re-open the store connection after a failed or timed-out first attempt
- *  (the paywall's TRY AGAIN). The purchase listeners and handlers set up by
- *  initPurchases stay as they are. */
+ *  (the paywall's TRY AGAIN). The handlers set by initPurchases stay; the
+ *  purchase listeners are registered here if that first attempt never got to
+ *  them (afterConnect). */
 export async function retryStoreConnection(): Promise<boolean> {
   const iap = getIap();
   if (!iap) return false;
   try {
     await withDeadline(() => iap.initConnection(), 'iap/initConnection', 15000);
+    afterConnect(iap);
     return true;
   } catch (e) {
     console.warn('[iap] initConnection retry failed:', (e as Error).message);

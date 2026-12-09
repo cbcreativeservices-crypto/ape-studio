@@ -84,7 +84,9 @@ test('R2 both start RPCs time the round trip and both papers count down / stamp 
     assert.match(s, /server_now\?: string;/, f);
   }
   assert.match(quiz, /deviceDeadlineMs\(payload\.started_at, payload\.time_limit_seconds, payload\.clock_offset_ms\)/);
-  assert.match(quiz, /new Date\(toServerMs\(submittedAtMs \?\? Date\.now\(\), payload\.clock_offset_ms\)\)\.toISOString\(\)/);
+  // 2026-12-08 (code audit): the quiz keeps its finish time for the retry loop, like the exam.
+  assert.match(quiz, /const finishMs = submittedAtMs \?\? Date\.now\(\);\n\s*const submittedAt = new Date\(toServerMs\(finishMs, payload\.clock_offset_ms\)\)\.toISOString\(\);/);
+  assert.match(quiz, /setRetryFinishMs\(finishMs\);/);
   const exam = read('src/screens/exam/FinalExamScreen.tsx');
   assert.match(exam, /deviceDeadlineMs\(payload\.started_at, payload\.time_limit_seconds \?\? 600, payload\.clock_offset_ms\)/);
   assert.match(exam, /const finishMs = submittedAtMs \?\? Date\.now\(\);\n\s*const submittedAt = new Date\(toServerMs\(finishMs, payload\.clock_offset_ms\)\)\.toISOString\(\);/);

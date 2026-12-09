@@ -212,6 +212,17 @@ export function QuizScreen({ navigation, route }: Props) {
     [payload],
   );
 
+  /**
+   * Set when a submit failed offline AND could not be queued (port of the
+   * Final Exam's retry, code audit 2026-12-08): while it holds the finish
+   * time, the screen retries every 15 s with that ORIGINAL time. Before, the
+   * learner was told to "try again" on a screen with no Submit control, and
+   * after the 0:00 auto-submit nothing could retry at all.
+   */
+  const [retryFinishMs, setRetryFinishMs] = useState<number | null>(null);
+  const retryFinishMsRef = useRef<number | null>(null);
+  retryFinishMsRef.current = retryFinishMs;
+
   const doSubmit = useCallback(
     async (submittedAtMs?: number) => {
       if (!payload || submitted.current) return;
@@ -227,7 +238,8 @@ export function QuizScreen({ navigation, route }: Props) {
         if (stored) answers.current = { ...(stored.answers as Record<string, AnswerValue>), ...answers.current };
       }
       // Stamped in the SERVER's time (submittedAtMs is a phone-clock moment).
-      const submittedAt = new Date(toServerMs(submittedAtMs ?? Date.now(), payload.clock_offset_ms)).toISOString();
+      const finishMs = submittedAtMs ?? Date.now();
+      const submittedAt = new Date(toServerMs(finishMs, payload.clock_offset_ms)).toISOString();
       const args = {
         attemptId: payload.attempt_id,
         answers: answers.current,
@@ -239,6 +251,8 @@ export function QuizScreen({ navigation, route }: Props) {
       try {
         // My Custom List grades on its own practice RPC (never submit_quiz).
         const result = await (customMode ? submitCustomListQuiz : submitQuiz)(args);
+        retryFinishMsRef.current = null; // a retry loop, if one was running, has done its job
+        if (mountedRef.current) setRetryFinishMs(null);
         // The server has it — drop the local copy so nothing can be restored
         // into a finished attempt.
         // Both clears in ONE storage round trip, not two (perf hunt
@@ -322,6 +336,8 @@ export function QuizScreen({ navigation, route }: Props) {
           // reconnecting loses a FINISHED attempt. Native persists to SQLite and
           // needs no such warning. Say so rather than let it vanish silently.
           if (queued) {
+            retryFinishMsRef.current = null;
+            setRetryFinishMs(null);
             notify(
               'Offline',
               Platform.OS === 'web'
@@ -334,11 +350,17 @@ export function QuizScreen({ navigation, route }: Props) {
             // Release the latch and keep the learner here: their answers are
             // still in memory and retrying is the only way they survive.
             submitted.current = false;
-            notify(
-              'Could not save your answers',
-              'You are offline and this device could not store your finished quiz. Stay on this screen and try again once you are back online.',
-              () => {},
-            );
+            const already = retryFinishMsRef.current != null;
+            retryFinishMsRef.current = finishMs;
+            setRetryFinishMs(finishMs);
+            // Told once: the retry runs every 15 s and `notify` queues.
+            if (!already) {
+              notify(
+                'Could not save your answers',
+                'You are offline and this device could not store your finished quiz. Keep this screen open. It will keep trying and will submit the moment you reconnect. Your finish time is preserved.',
+                () => {},
+              );
+            }
           }
         } else {
           // Port of the exam twin's [31] (2026-09-11): release the
@@ -347,6 +369,9 @@ export function QuizScreen({ navigation, route }: Props) {
           // unmounting the screen. The offline path above stays queued and
           // must keep its latch.
           submitted.current = false;
+          // …and stop a retry loop, or this notify would fire every 15 s.
+          retryFinishMsRef.current = null;
+          setRetryFinishMs(null);
           // ⛔ NOT THE RAW POSTGRES STRING. See QUIZ_SUBMIT_ERROR_COPY —
           //    the codes are shared with the Final Exam, the wording is not.
           //    The retired-content codes are quiz-only and are matched first.
@@ -374,6 +399,17 @@ export function QuizScreen({ navigation, route }: Props) {
     },
     [payload, achievementId, topicName, navigation, customMode, customCount],
   );
+
+  /* ---- the retry loop behind "keep this screen open" (Final Exam twin) ---- */
+  const doSubmitRef = useRef(doSubmit);
+  doSubmitRef.current = doSubmit;
+  useEffect(() => {
+    if (retryFinishMs == null) return;
+    const t = setInterval(() => {
+      void doSubmitRef.current(retryFinishMs);
+    }, 15000);
+    return () => clearInterval(t);
+  }, [retryFinishMs]);
 
   /* ---- countdown (never pauses; force-submit at 0:00) ---- */
   useEffect(() => {
