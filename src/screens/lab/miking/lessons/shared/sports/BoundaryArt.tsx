@@ -34,16 +34,16 @@ const RED = '#ff6b5e';
 /** The floor slab under u0 … u1 (a hardwood court on its subfloor). */
 function Floor({ u0, u1, px }: { u0: number; u1: number; px: number }) {
   const g = useMemo(() => {
-    const slab = make();
+    const slab = Skia.PathBuilder.Make();
     slab.addRect(Skia.XYWHRect(u0, 0, u1 - u0, 90));
-    const boards = make();
+    const boards = Skia.PathBuilder.Make();
     for (let u = u0 + 120; u < u1; u += 380) {
       boards.moveTo(u, 0);
       boards.lineTo(u, 34);
     }
-    const sub = make();
+    const sub = Skia.PathBuilder.Make();
     sub.addRect(Skia.XYWHRect(u0, 34, u1 - u0, 56));
-    return { slab, boards, sub };
+    return { slab: slab.build(), boards: boards.build(), sub: sub.build() };
   }, [u0, u1]);
   return (
     <Group>
@@ -84,17 +84,17 @@ export function BoundarySection({ g, px, u0 = -900, u1, clapper = false }: { g: 
   const end = u1 ?? g.x + 900;
   const b = bouncePoint(g);
   const rays = useMemo(() => {
-    const direct = make();
+    const direct = Skia.PathBuilder.Make();
     direct.moveTo(g.x, -g.hs);
     direct.lineTo(0, -g.h);
-    const refl = make();
+    const refl = Skia.PathBuilder.Make();
     refl.moveTo(g.x, -g.hs);
     refl.lineTo(b, 0);
     refl.lineTo(0, -g.h);
-    const image = make();
+    const image = Skia.PathBuilder.Make();
     image.moveTo(b, 0);
     image.lineTo(g.x, g.hs);
-    return { direct, refl, image };
+    return { direct: direct.build(), refl: refl.build(), image: image.build() };
   }, [g.x, g.h, g.hs, b]);
   const atSurface = g.h <= 0.5;
   return (
@@ -124,12 +124,12 @@ export function BoundarySection({ g, px, u0 = -900, u1, clapper = false }: { g: 
           {/* A low clamp stand rising from the floor to the capsule. */}
           <Path
             path={(() => {
-              const p = make();
+              const p = Skia.PathBuilder.Make();
               p.moveTo(-60, -g.h);
               p.lineTo(-60, 0);
               p.moveTo(-140, 0);
               p.lineTo(20, 0);
-              return p;
+              return p.build();
             })()}
             style="stroke"
             strokeWidth={14}
@@ -148,14 +148,14 @@ export function BoundarySection({ g, px, u0 = -900, u1, clapper = false }: { g: 
 /** A padded support post (a structure), section, standing on the floor at u = 0. */
 export function PlantSection({ mount, px, struck = true }: { mount: PlantMount; px: number; struck?: boolean }) {
   const g = useMemo(() => {
-    const post = make();
+    const post = Skia.PathBuilder.Make();
     post.addRRect(Skia.RRectXY(Skia.XYWHRect(-90, -1800, 180, 1800), 18, 18));
-    const pad = make();
+    const pad = Skia.PathBuilder.Make();
     pad.addRRect(Skia.RRectXY(Skia.XYWHRect(-130, -1350, 260, 900), 60, 60));
-    const base = make();
+    const base = Skia.PathBuilder.Make();
     base.addRect(Skia.XYWHRect(-420, -60, 840, 60));
     // The vibration from an impact high on the post, down the post, as a wave.
-    const wave = make();
+    const wave = Skia.PathBuilder.Make();
     const y0 = -1700;
     const y1 = mount === 'contact' ? -700 : -700;
     for (let i = 0; i <= 40; i++) {
@@ -164,12 +164,12 @@ export function PlantSection({ mount, px, struck = true }: { mount: PlantMount; 
       if (i === 0) wave.moveTo(x, y);
       else wave.lineTo(x, y);
     }
-    const clamp = make();
+    const clamp = Skia.PathBuilder.Make();
     clamp.addRRect(Skia.RRectXY(Skia.XYWHRect(90, -760, 120, 120), 12, 12));
-    const arm = make();
+    const arm = Skia.PathBuilder.Make();
     arm.moveTo(210, -700);
     arm.lineTo(mount === 'isolated' ? 330 : 360, -700);
-    return { post, pad, base, wave, clamp, arm };
+    return { post: post.build(), pad: pad.build(), base: base.build(), wave: wave.build(), clamp: clamp.build(), arm: arm.build() };
   }, [mount]);
   const reaches = mount !== 'isolated';
   return (
@@ -191,18 +191,18 @@ export function PlantSection({ mount, px, struck = true }: { mount: PlantMount; 
         <Group>
           <Path
             path={(() => {
-              const p = make();
+              const p = Skia.PathBuilder.Make();
               p.addRRect(Skia.RRectXY(Skia.XYWHRect(90, -730, 40, 60), 10, 10));
-              return p;
+              return p.build();
             })()}
             color="#c9a24a"
           />
           <Path
             path={(() => {
-              const p = make();
+              const p = Skia.PathBuilder.Make();
               p.moveTo(130, -700);
               p.cubicTo(260, -700, 300, -400, 420, -380);
-              return p;
+              return p.build();
             })()}
             style="stroke"
             strokeWidth={8}
@@ -225,10 +225,10 @@ export function PlantSection({ mount, px, struck = true }: { mount: PlantMount; 
           {/* Where the vibration goes: on into the capsule (rigid) or stopped (isolated). */}
           <Path
             path={(() => {
-              const p = make();
+              const p = Skia.PathBuilder.Make();
               p.moveTo(212, -716);
               p.lineTo(reaches ? 440 : 360, -716);
-              return p;
+              return p.build();
             })()}
             style="stroke"
             strokeWidth={2 * px}

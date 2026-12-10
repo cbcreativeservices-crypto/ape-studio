@@ -142,14 +142,16 @@ function shoulderRoot(a: ArmPlan, body: SkPath): { clip: SkPath; behindOff: SkPa
   const n = P(-du.v, du.u);
   const o = sub(s, mul(du, 6));
   const far = 5000;
-  const half = Skia.Path.Make();
-  half.moveTo(o.u + n.u * far, o.v + n.v * far);
-  half.lineTo(o.u + n.u * far + du.u * far, o.v + n.v * far + du.v * far);
-  half.lineTo(o.u - n.u * far + du.u * far, o.v - n.v * far + du.v * far);
-  half.lineTo(o.u - n.u * far, o.v - n.v * far);
-  half.close();
-  const plane = Skia.Path.Make();
-  plane.addRect(Skia.XYWHRect(s.u - far, s.v - far, 2 * far, 2 * far));
+  const halfB = Skia.PathBuilder.Make();
+  halfB.moveTo(o.u + n.u * far, o.v + n.v * far);
+  halfB.lineTo(o.u + n.u * far + du.u * far, o.v + n.v * far + du.v * far);
+  halfB.lineTo(o.u - n.u * far + du.u * far, o.v - n.v * far + du.v * far);
+  halfB.lineTo(o.u - n.u * far, o.v - n.v * far);
+  halfB.close();
+  const half = halfB.build();
+  const planeB = Skia.PathBuilder.Make();
+  planeB.addRect(Skia.XYWHRect(s.u - far, s.v - far, 2 * far, 2 * far));
+  const plane = planeB.build();
   const behind = op(plane, half, PathOp.Difference);
   return { clip: op(half, body, PathOp.Union), behindOff: op(behind, body, PathOp.Difference), plane, from: o, to: P(o.u + du.u * ROOT_FADE, o.v + du.v * ROOT_FADE) };
 }
@@ -247,9 +249,10 @@ export function metalGripsPlaced(fig: MetalFig, fp: FamPlan): PlacedMetalGrip[] 
 function RodInHand({ g, pr }: { g: PlacedMetalGrip; pr: (p: V3) => { u: number; v: number } }) {
   const A = pr(g.mg.a);
   const B = pr(g.mg.b);
-  const p = Skia.Path.Make();
-  p.moveTo(A.u, A.v);
-  p.lineTo(B.u, B.v);
+  const pB = Skia.PathBuilder.Make();
+  pB.moveTo(A.u, A.v);
+  pB.lineTo(B.u, B.v);
+  const p = pB.build();
   const L = g.mg.look;
   return (
     <Group clip={g.sil}>

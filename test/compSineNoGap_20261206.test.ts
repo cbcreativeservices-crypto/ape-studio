@@ -22,7 +22,10 @@ test('the wave sweep (IN and OUT) leaves no blank strip ahead of the NOW bar', (
 test('the GR graph sweep leaves no blank strip ahead of the NOW bar', () => {
   const i = src.indexOf('// A LEFT-TO-RIGHT SWEEP (owner 2026-12-01');
   assert.ok(i >= 0);
-  const b = src.slice(i, src.indexOf('return { area: p, bar, dbNow: depth[cols - 1] };', i));
+  // 2026-12-09: the paths are built with Skia.PathBuilder, returned as p.build() / bar.build().
+  const end = src.indexOf('return { area: p.build(), bar: bar.build(), dbNow: depth[cols - 1] };', i);
+  assert.ok(end > i, 'the sweep ends where it returns its paths');
+  const b = src.slice(i, end);
   assert.doesNotMatch(b, /cols - gap|const gap =/);
   assert.match(b, /ahead of it is the last sweep, unbroken/);
 });

@@ -178,7 +178,7 @@ type TileLay = StageMeta & { x: number; w: number };
  *  scaled Group so strokes scale with the tile. */
 function buildGlyph(key: AdcBlockKey): { line: SkPathT; accent: SkPathT; fill: SkPathT } {
   const line = Skia.Path.Make();
-  const accent = Skia.Path.Make();
+  const accent = Skia.PathBuilder.Make();
   const fill = Skia.Path.Make();
   const cells = (xs: number[], bits: number[], y: number, sz: number) => {
     xs.forEach((x, i) => {
@@ -319,7 +319,7 @@ function buildGlyph(key: AdcBlockKey): { line: SkPathT; accent: SkPathT; fill: S
       break;
     }
   }
-  return { line, accent, fill };
+  return { line, accent: accent.build(), fill };
 }
 
 /**
@@ -371,7 +371,7 @@ export function AdcChainView({
 
   /** Connector segments between tiles (the signal path). */
   const connectors = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     p.moveTo(2, pathY);
     p.lineTo(tiles[0].x, pathY);
     for (let i = 0; i < tiles.length - 1; i++) {
@@ -380,7 +380,7 @@ export function AdcChainView({
     }
     p.moveTo(tiles[tiles.length - 1].x + tiles[tiles.length - 1].w, pathY);
     p.lineTo(w - 2, pathY);
-    return p;
+    return p.build();
   }, [tiles, w, pathY]);
 
   // ── The per-stage waveform strip (per-frame worklets on the phase clock) ───
@@ -394,7 +394,7 @@ export function AdcChainView({
     // eslint-disable-next-line react-hooks/rules-of-hooks -- called a fixed 3× per render
     return useDerivedValue(() => {
       const ph = phase.value;
-      const p = Skia.Path.Make();
+      const p = Skia.PathBuilder.Make();
       for (const t of tiles) {
         if (!kinds.includes(t.wave)) continue;
         const x0 = t.x + 2;
@@ -441,7 +441,7 @@ export function AdcChainView({
           }
         }
       }
-      return p;
+      return p.build();
     }, [tiles, phase]);
   };
   const waveBlue = buildStrip(['raw', 'amped', 'smooth']);
@@ -451,7 +451,7 @@ export function AdcChainView({
   /** Scrolling PCM cells (filled 1-bits) above the stream stage(s). */
   const streamFill = useDerivedValue(() => {
     const ph = phase.value;
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const scroll = ph * 7;
     for (const t of tiles) {
       if (t.wave !== 'stream') continue;
@@ -467,28 +467,28 @@ export function AdcChainView({
         else p.addRect(Skia.XYWHRect(x + 1.2, stripMid - 1.8, 3.6, 3.6));
       }
     }
-    return p;
+    return p.build();
   }, [tiles, phase]);
 
   /** The energy pulse traveling left→right along the path. */
   const pulse = useDerivedValue(() => {
     const t = fract(phase.value / (2 * Math.PI));
     const x = PAD + t * (w - 2 * PAD);
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     p.addCircle(x, pathY, 3.4 * sw);
     p.moveTo(Math.max(PAD, x - 16 * sw), pathY);
     p.lineTo(x, pathY);
-    return p;
+    return p.build();
   }, [phase, w, pathY, sw]);
 
   // ── X-RAY annotations (static per layout) ──────────────────────────────────
   const xray = useMemo(() => {
     if (mode !== 'xray') return null;
-    const ticks = Skia.Path.Make();
-    const holds = Skia.Path.Make();
-    const rungs = Skia.Path.Make();
-    const frames = Skia.Path.Make();
-    const framesFill = Skia.Path.Make();
+    const ticks = Skia.PathBuilder.Make();
+    const holds = Skia.PathBuilder.Make();
+    const rungs = Skia.PathBuilder.Make();
+    const frames = Skia.PathBuilder.Make();
+    const framesFill = Skia.PathBuilder.Make();
     const sh = tiles.find((t) => t.key === 'sh');
     const q = tiles.find((t) => t.key === 'quant');
     const enc = tiles.find((t) => t.key === 'encoder');
@@ -541,7 +541,7 @@ export function AdcChainView({
       frames.moveTo(x, xrayY + 2);
       frames.lineTo(x, xrayY + 20);
     }
-    return { ticks, holds, rungs, frames, framesFill, shCx, qCx, frCx };
+    return { ticks: ticks.build(), holds: holds.build(), rungs: rungs.build(), frames: frames.build(), framesFill: framesFill.build(), shCx, qCx, frCx };
   }, [mode, tiles, xrayY]);
 
   const tileCy = tileY + tileH / 2;
@@ -684,16 +684,16 @@ export function SampleHoldView({
   // sit at fixed glass positions and jump to a newly measured sine on every
   // tick, so a step already drawn changed value.
   const frame = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     p.moveTo(PL, mid);
     p.lineTo(PL + plotW, mid);
-    return p;
+    return p.build();
   }, [mid, plotW]);
 
   /** The sample clock's ticks (one per sample instant), travelling with the wave. */
   const grid = useDerivedValue(() => {
     const ticks = sampleInstants(phase.value, SH_SPAN, 1, SH_DT);
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     for (let i = 0; i < ticks.length; i += 3) {
       const x = PL + ticks[i] * plotW;
       p.moveTo(x, bot);
@@ -701,13 +701,13 @@ export function SampleHoldView({
       p.moveTo(x, top);
       p.lineTo(x, bot);
     }
-    return p;
+    return p.build();
   }, [phase, plotW, top, bot]);
 
   /** Input: the continuous analog sine, scrolling on the phase clock. */
   const inputPath = useDerivedValue(() => {
     const ph = phase.value;
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const N = 90;
     for (let i = 0; i <= N; i++) {
       const u = i / N;
@@ -715,13 +715,13 @@ export function SampleHoldView({
       if (i === 0) p.moveTo(PL + u * plotW, y);
       else p.lineTo(PL + u * plotW, y);
     }
-    return p;
+    return p.build();
   }, [phase, plotW, mid, amp]);
 
   /** Held: each tick's voltage, frozen until the next tick (staircase). */
   const heldPath = useDerivedValue(() => {
     const segs = heldSegments(phase.value, SH_SPAN, 1, SH_DT, (_k, th) => Math.sin(th), 0);
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     let prevY = mid;
     for (let i = 0; i < segs.length; i += 4) {
       const xa = PL + segs[i] * plotW;
@@ -734,19 +734,19 @@ export function SampleHoldView({
       p.lineTo(PL + segs[i + 1] * plotW, y);
       prevY = y;
     }
-    return p;
+    return p.build();
   }, [phase, plotW, mid, amp]);
 
   /** Code out: that tick's held value rounded to 8 levels, released 0.3 tick later. */
   const codePath = useDerivedValue(() => {
     const segs = heldSegments(phase.value, SH_SPAN, 1, SH_DT, (_k, th) => shCode(Math.sin(th)), SH_RELEASE);
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     for (let i = 0; i < segs.length; i += 4) {
       const y = mid - segs[i + 2] * amp;
       p.moveTo(PL + segs[i] * plotW, y);
       p.lineTo(PL + segs[i + 1] * plotW, y);
     }
-    return p;
+    return p.build();
   }, [phase, plotW, mid, amp]);
 
   /** The switch: closed for an instant as each tick reaches "now" (the right edge). */
@@ -754,7 +754,7 @@ export function SampleHoldView({
     const ph = phase.value;
     const local = fract(ph / SH_DT);
     const closed = local < 0.18;
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const x0 = PL + 6;
     const y0 = 14;
     p.moveTo(x0 - 6, y0);
@@ -766,7 +766,7 @@ export function SampleHoldView({
     p.lineTo(x0 + 19, y0);
     p.addCircle(x0, y0, 1.6);
     p.addCircle(x0 + 13, y0, 1.6);
-    return p;
+    return p.build();
   }, [phase]);
 
   return (
@@ -864,49 +864,49 @@ export function GainStagingView({
   const fsY2 = mid + Math.pow(1 / rail, 0.42) * half;
 
   const frame = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     p.moveTo(PL, top);
     p.lineTo(PL, bot);
     p.lineTo(plotR, bot);
     p.lineTo(plotR, top);
     p.moveTo(PL, mid);
     p.lineTo(plotR, mid);
-    return p;
+    return p.build();
   }, [top, bot, mid, plotR]);
 
   const fsLines = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     p.moveTo(PL, fsY);
     p.lineTo(plotR, fsY);
     p.moveTo(PL, fsY2);
     p.lineTo(plotR, fsY2);
-    return p;
+    return p.build();
   }, [fsY, fsY2, plotR]);
 
   const keyMarks = useMemo(() => {
-    const fs = Skia.Path.Make();
+    const fs = Skia.PathBuilder.Make();
     fs.moveTo(keyX1, keyY);
     fs.lineTo(keyX1 + 13, keyY);
-    const rl = Skia.Path.Make();
+    const rl = Skia.PathBuilder.Make();
     rl.moveTo(keyX2, keyY);
     rl.lineTo(keyX2 + 13, keyY);
-    const nz = Skia.Path.Make();
+    const nz = Skia.PathBuilder.Make();
     for (let i = 0; i <= 6; i++) {
       const x = keyX3 + i * 2.2;
       const y = keyY + (i % 2 === 0 ? -2 : 2) * (i === 3 ? 0.5 : 1);
       if (i === 0) nz.moveTo(x, y);
       else nz.lineTo(x, y);
     }
-    return { fs, rl, nz };
+    return { fs: fs.build(), rl: rl.build(), nz: nz.build() };
   }, [keyX1, keyX2, keyX3]);
 
   const railLines = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     p.moveTo(PL, mid - half);
     p.lineTo(plotR, mid - half);
     p.moveTo(PL, mid + half);
     p.lineTo(plotR, mid + half);
-    return p;
+    return p.build();
   }, [mid, half, plotR]);
 
   // ONE program signal on ONE time base (timeBase.ts): gainSignal(θ), newest
@@ -924,21 +924,21 @@ export function GainStagingView({
   const wavePath = useDerivedValue(() => {
     const g = Math.pow(10, driveDb / 20);
     const pts = rigidTrace(phase.value, GAIN_SPAN, 1, GRID_DT, (_j, th) => Math.max(-1, Math.min(1, gainAnalog(gainSignal(th), g, rail))));
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     for (let i = 0; i < pts.length; i += 2) {
       const x = PL + pts[i] * plotW;
       const y = yOfLin(pts[i + 1]);
       if (i === 0) p.moveTo(x, y);
       else p.lineTo(x, y);
     }
-    return p;
+    return p.build();
   }, [phase, driveDb, plotW, mid, half]);
 
   /** Ghost of the un-clipped signal — what the flattened peaks used to be. */
   const ghostPath = useDerivedValue(() => {
     const g = Math.pow(10, driveDb / 20);
-    const p = Skia.Path.Make();
-    if (driveDb <= GAIN_MODEL.analogClipDb) return p;
+    const p = Skia.PathBuilder.Make();
+    if (driveDb <= GAIN_MODEL.analogClipDb) return p.build();
     const pts = rigidTrace(phase.value, GAIN_SPAN, 1, GRID_DT, (_j, th) => Math.max(-rail * 1.03, Math.min(rail * 1.03, g * gainSignal(th))));
     for (let i = 0; i < pts.length; i += 2) {
       const x = PL + pts[i] * plotW;
@@ -946,14 +946,14 @@ export function GainStagingView({
       if (i === 0) p.moveTo(x, y);
       else p.lineTo(x, y);
     }
-    return p;
+    return p.build();
   }, [phase, driveDb, plotW, mid, half]);
 
   /** Red overlay on the digitally flattened segments (same vertices as the wave). */
   const clipPath = useDerivedValue(() => {
     const g = Math.pow(10, driveDb / 20);
     const pts = rigidTrace(phase.value, GAIN_SPAN, 1, GRID_DT, (_j, th) => gainAnalog(gainSignal(th), g, rail));
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     let inSeg = false;
     for (let i = 0; i < pts.length; i += 2) {
       const ya = pts[i + 1];
@@ -966,21 +966,21 @@ export function GainStagingView({
         } else p.lineTo(x, y);
       } else inSeg = false;
     }
-    return p;
+    return p.build();
   }, [phase, driveDb, plotW, mid, half]);
 
   /** Analog noise floor — drawn (exaggerated) fuzz band around zero; each
    *  grid point keeps its own value as it travels (never re-seeded). */
   const noisePath = useDerivedValue(() => {
     const pts = rigidTrace(phase.value, GAIN_SPAN, 1, GAIN_SPAN / GAIN_NOISE_STEPS, (j) => gainNoise(j));
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     for (let i = 0; i < pts.length; i += 2) {
       const x = PL + pts[i] * plotW;
       const y = mid + pts[i + 1] * 5;
       if (i === 0) p.moveTo(x, y);
       else p.lineTo(x, y);
     }
-    return p;
+    return p.build();
   }, [phase, plotW, mid]);
 
   // ── Meters (static per drive — prop-driven) ───────────────────────────────
@@ -1141,12 +1141,12 @@ export function IntFloatRangeView({ width, height = 148 }: { width: number; heig
   const axisY = rowY(4) + 4;
 
   const staticPaths = useMemo(() => {
-    const ticks = Skia.Path.Make();
+    const ticks = Skia.PathBuilder.Make();
     for (const db of [-200, -150, -100, -50, 0, 50, 100, 150, 200]) {
       ticks.moveTo(xOf(db), axisY);
       ticks.lineTo(xOf(db), axisY + 4);
     }
-    const arrows = Skia.Path.Make();
+    const arrows = Skia.PathBuilder.Make();
     const y = rowY(3) + 5;
     arrows.moveTo(PL - 8, y);
     arrows.lineTo(PL - 2, y - 4);
@@ -1156,7 +1156,7 @@ export function IntFloatRangeView({ width, height = 148 }: { width: number; heig
     arrows.lineTo(w - PR + 2, y - 4);
     arrows.moveTo(w - PR + 8, y);
     arrows.lineTo(w - PR + 2, y + 4);
-    return { ticks, arrows };
+    return { ticks: ticks.build(), arrows: arrows.build() };
   }, [w, axisY]);
 
   return (
@@ -1355,14 +1355,14 @@ export function FloatHeadroomView({
     const gLin = Math.pow(10, gainDb / 20);
     const tLin = Math.pow(10, (-gainDb * trimSv.value) / 20);
     const pts = rigidTrace(phase.value, HEADROOM_SPAN, 1, GRID_DT, (_j, th) => headroomAt(th, gLin, tLin).float);
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     for (let i = 0; i < pts.length; i += 2) {
       const x = x0 + pts[i] * paneW;
       const y = mid - (pts[i + 1] / DISP) * half;
       if (i === 0) p.moveTo(x, y);
       else p.lineTo(x, y);
     }
-    return p;
+    return p.build();
   }, [phase, gainDb, trimSv, paneW, mid, half]);
 
   /** Fixed render: clamped at full scale FIRST, then trimmed — still flat. */
@@ -1370,14 +1370,14 @@ export function FloatHeadroomView({
     const gLin = Math.pow(10, gainDb / 20);
     const tLin = Math.pow(10, (-gainDb * trimSv.value) / 20);
     const pts = rigidTrace(phase.value, HEADROOM_SPAN, 1, GRID_DT, (_j, th) => headroomAt(th, gLin, tLin).fixed);
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     for (let i = 0; i < pts.length; i += 2) {
       const x = x1 + pts[i] * paneW;
       const y = mid - (pts[i + 1] / DISP) * half;
       if (i === 0) p.moveTo(x, y);
       else p.lineTo(x, y);
     }
-    return p;
+    return p.build();
   }, [phase, gainDb, trimSv, paneW, mid, half]);
 
   /** The fixed pane's flattened segments, highlighted red (persist post-trim). */
@@ -1386,7 +1386,7 @@ export function FloatHeadroomView({
     const tLin = Math.pow(10, (-gainDb * trimSv.value) / 20);
     // The untrimmed bus value at each vertex: over full scale = flattened.
     const pts = rigidTrace(phase.value, HEADROOM_SPAN, 1, GRID_DT, (_j, th) => headroomAt(th, gLin, 1).float);
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     let inSeg = false;
     for (let i = 0; i < pts.length; i += 2) {
       const raw = pts[i + 1];
@@ -1399,43 +1399,43 @@ export function FloatHeadroomView({
         } else p.lineTo(x, y);
       } else inSeg = false;
     }
-    return p;
+    return p.build();
   }, [phase, gainDb, trimSv, paneW, mid, half]);
 
   /** Meter fills (animate through the trim). */
   const meterDb = (db: number) => Math.max(0.02, Math.min(1, (db + 24) / 33));
   const floatMeter = useDerivedValue(() => {
     const db = -6 + gainDb * (1 - trimSv.value);
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     p.addRRect(Skia.RRectXY(Skia.XYWHRect(x0, meterY, paneW * Math.max(0.02, Math.min(1, (db + 24) / 33)), meterH), 3, 3));
-    return p;
+    return p.build();
   }, [gainDb, trimSv, paneW, meterY]);
   const fixedMeter = useDerivedValue(() => {
     const db = Math.min(0, -6 + gainDb) - gainDb * trimSv.value;
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     p.addRRect(Skia.RRectXY(Skia.XYWHRect(x1, meterY, paneW * Math.max(0.02, Math.min(1, (db + 24) / 33)), meterH), 3, 3));
-    return p;
+    return p.build();
   }, [gainDb, trimSv, paneW, meterY]);
 
   const statics = useMemo(() => {
-    const fs = Skia.Path.Make();
+    const fs = Skia.PathBuilder.Make();
     for (const px of [x0, x1]) {
       fs.moveTo(px, mid - fsOff);
       fs.lineTo(px + paneW, mid - fsOff);
       fs.moveTo(px, mid + fsOff);
       fs.lineTo(px + paneW, mid + fsOff);
     }
-    const zeroMarks = Skia.Path.Make();
+    const zeroMarks = Skia.PathBuilder.Make();
     for (const px of [x0, x1]) {
       const zx = px + paneW * meterDb(0);
       zeroMarks.moveTo(zx, meterY - 3);
       zeroMarks.lineTo(zx, meterY + meterH + 3);
     }
     // Clip region for the "over full scale" amber highlight (float pane).
-    const overClip = Skia.Path.Make();
+    const overClip = Skia.PathBuilder.Make();
     overClip.addRect(Skia.XYWHRect(x0, top, paneW, mid - fsOff - top));
     overClip.addRect(Skia.XYWHRect(x0, mid + fsOff, paneW, bot - (mid + fsOff)));
-    return { fs, zeroMarks, overClip };
+    return { fs: fs.build(), zeroMarks: zeroMarks.build(), overClip: overClip.build() };
   }, [x0, x1, paneW, mid, fsOff, top, bot, meterY]);
 
   const busDb = -6 + gainDb;

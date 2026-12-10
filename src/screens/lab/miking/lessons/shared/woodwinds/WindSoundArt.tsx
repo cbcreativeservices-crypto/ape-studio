@@ -66,14 +66,14 @@ function at2(L: Layout, s: number, side: 1 | -1): { c: P2; t: P2; n: P2; r: numb
 /** Concentric arcs leaving point c along direction d (2-D), radii r0…: the
  *  sound leaving a hole or an end. */
 function arcs(c: P2, d: P2, r0: number, n = 3, gap = 22, spread = 1): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   const a = Math.atan2(d[1], d[0]);
   for (let i = 0; i < n; i++) {
     const r = r0 + i * gap;
     const rect = Skia.XYWHRect(c[0] - r, c[1] - r, 2 * r, 2 * r);
     p.addArc(rect, ((a - 0.95 * spread) * 180) / Math.PI, (1.9 * spread * 180) / Math.PI);
   }
-  return p;
+  return p.build();
 }
 
 function arrow(p: SkPath, a: P2, b: P2, head: number) {
@@ -88,10 +88,10 @@ function arrow(p: SkPath, a: P2, b: P2, head: number) {
 /** The standing wave beside the tube from s0 to s1: its baseline, its
  *  envelope (±|p|) and the curve at this swing; `gap` off the tube. */
 function ribbon(L: Layout, bore: Bore, n: number, s0: number, s1: number, swing: number, side: 1 | -1, amp: number, gap: number) {
-  const base = make();
+  const base = Skia.PathBuilder.Make();
   const env: P2[] = [];
   const envLo: P2[] = [];
-  const curve = make();
+  const curve = Skia.PathBuilder.Make();
   const ss = samples(L, s0, s1, 6);
   ss.forEach(({ s }, i) => {
     const g = at2(L, s, side);
@@ -109,11 +109,11 @@ function ribbon(L: Layout, bore: Bore, n: number, s0: number, s1: number, swing:
     env.push([b[0] + g.n[0] * amp * Math.abs(p), b[1] + g.n[1] * amp * Math.abs(p)]);
     envLo.push([b[0] - g.n[0] * amp * Math.abs(p), b[1] - g.n[1] * amp * Math.abs(p)]);
   });
-  const band = make();
+  const band = Skia.PathBuilder.Make();
   [...env, ...envLo.reverse()].forEach(([u, v], i) => (i === 0 ? band.moveTo(u, v) : band.lineTo(u, v)));
   band.close();
   // The still points (pressure nodes) on the baseline.
-  const nodes = make();
+  const nodes = Skia.PathBuilder.Make();
   const nodeAt: P2[] = [];
   for (const fx of pressureNodes(bore, n)) {
     const s = s0 + fx * (s1 - s0);
@@ -123,7 +123,7 @@ function ribbon(L: Layout, bore: Bore, n: number, s0: number, s1: number, swing:
     nodes.addCircle(b[0], b[1], 5.5);
     nodeAt.push(b);
   }
-  return { base, band, curve, nodes, nodeAt };
+  return { base: base.build(), band: band.build(), curve: curve.build(), nodes: nodes.build(), nodeAt };
 }
 
 /** The lit band over the sounding part of the bore. */
@@ -136,10 +136,10 @@ function airBand(L: Layout, s0: number, s1: number): SkPath {
     left.push([g.c[0] + g.n[0] * r, g.c[1] + g.n[1] * r]);
     right.push([g.c[0] - g.n[0] * r, g.c[1] - g.n[1] * r]);
   }
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   [...left, ...right.reverse()].forEach(([u, v], i) => (i === 0 ? p.moveTo(u, v) : p.lineTo(u, v)));
   p.close();
-  return p;
+  return p.build();
 }
 
 /** A hole's 2-D place on the tube's face (the portrait's keys face you). */
@@ -175,7 +175,7 @@ export function BreathToSound({ w, h, fig, st, reveal, shown, accessibilityLabel
       arrow(breath, [hc.c[0] - hc.out[0] * 70 - 40, hc.c[1] - hc.out[1] * 70], [hc.c[0] + 10, hc.c[1] - hc.out[1] * 4], 14);
     } else arrow(breath, [p0.c[0] - dirIn[0] * 110, p0.c[1] - dirIn[1] * 110], [p0.c[0] - dirIn[0] * 6, p0.c[1] - dirIn[1] * 6], 14);
     // ② the reed / jet moving: two outlines either side of rest.
-    const motion = make();
+    const motion = Skia.PathBuilder.Make();
     if (edge) {
       const hc = holeLike(L);
       for (const k of [-1, 1]) {
@@ -191,7 +191,7 @@ export function BreathToSound({ w, h, fig, st, reveal, shown, accessibilityLabel
       }
     }
     // Puffs of air entering the bore (dots).
-    const puffs = make();
+    const puffs = Skia.PathBuilder.Make();
     for (const s of [16, 34, 52]) {
       const q = at2(L, edge ? s : s + 10, side);
       puffs.addCircle(q.c[0], q.c[1], 3.4);
@@ -199,8 +199,8 @@ export function BreathToSound({ w, h, fig, st, reveal, shown, accessibilityLabel
     const band = airBand(L, edge ? 0 : 6, st.endS);
     const rib = ribbon(L, L.spec.bore, st.n, 0, st.endS, 1, side, 46, 24);
     // ④ the sound leaving.
-    const out = make();
-    const weak = make();
+    const out = Skia.PathBuilder.Make();
+    const weak = Skia.PathBuilder.Make();
     if (st.hole > 0) {
       const hc = holeAt(L, st.hole);
       out.addPath(arcs(hc.c, [hc.out[0], hc.out[1]], 22, 3, 20, 0.85));
@@ -214,7 +214,7 @@ export function BreathToSound({ w, h, fig, st, reveal, shown, accessibilityLabel
       const hc = holeLike(L);
       out.addPath(arcs(hc.c, [hc.out[0], hc.out[1]], 20, 3, 18, 0.8));
     }
-    return { breath, motion, puffs, band, rib, out, weak };
+    return { breath, motion: motion.build(), puffs: puffs.build(), band, rib, out: out.build(), weak: weak.build() };
   }, [L, side, edge, st]);
   const ev = (i: number) => {
     'worklet';
@@ -319,8 +319,8 @@ export function NoteMap({ w, h, fig, st, swing, accessibilityLabel }: { w: numbe
   const edge = L.spec.family === 'edge';
   const g = useMemo(() => {
     const spec = L.spec;
-    const closed = make();
-    const open = make();
+    const closed = Skia.PathBuilder.Make();
+    const open = Skia.PathBuilder.Make();
     for (const hl of spec.holes) {
       const hc = holeAt(L, hl.k);
       const r = 5.2;
@@ -329,7 +329,7 @@ export function NoteMap({ w, h, fig, st, swing, accessibilityLabel }: { w: numbe
       if (st.hole > 0 && hl.k <= st.hole) open.addCircle(hc.c[0], hc.c[1], r);
       else closed.addCircle(hc.c[0], hc.c[1], r);
     }
-    const ring = make();
+    const ring = Skia.PathBuilder.Make();
     let ringAt: P2 | null = null;
     if (st.hole > 0) {
       const hc = holeAt(L, st.hole);
@@ -338,8 +338,8 @@ export function NoteMap({ w, h, fig, st, swing, accessibilityLabel }: { w: numbe
     }
     const band = airBand(L, edge ? 0 : 6, st.endS);
     const rib = ribbon(L, spec.bore, st.n, 0, st.endS, swing, side, 46, 24);
-    const out = make();
-    const weak = make();
+    const out = Skia.PathBuilder.Make();
+    const weak = Skia.PathBuilder.Make();
     if (st.hole > 0) {
       const hc = holeAt(L, st.hole);
       out.addPath(arcs(hc.c, hc.out, 22, 3, 20, 0.85));
@@ -353,7 +353,7 @@ export function NoteMap({ w, h, fig, st, swing, accessibilityLabel }: { w: numbe
       const hc = holeLike(L);
       out.addPath(arcs(hc.c, hc.out, 20, 3, 18, 0.8));
     }
-    return { closed, open, ring, ringAt, band, rib, out, weak };
+    return { closed: closed.build(), open: open.build(), ring: ring.build(), ringAt, band, rib, out: out.build(), weak: weak.build() };
   }, [L, st, swing, side, edge]);
   const labels: StaticLabel[] = useMemo(() => {
     const out: StaticLabel[] = [labelAt(L, side, 'air', `AIR COLUMN · ${st.n === 1 ? 'LOWEST RESONANCE' : `RESONANCE ${st.n}`}`, 'AIR COLUMN', st.endS * 0.6, 175, 'blue', false)];
@@ -406,26 +406,26 @@ export function PipeModes({ w, h, bore, n, swing, accessibilityLabel, ends }: { 
       top.push([x, -rAt(x)]);
       bot.push([x, rAt(x)]);
     }
-    const inside = make();
+    const inside = Skia.PathBuilder.Make();
     [...top, ...[...bot].reverse()].forEach(([u, v], i) => (i === 0 ? inside.moveTo(u, v) : inside.lineTo(u, v)));
     inside.close();
-    const wallT = make();
-    const wallB = make();
+    const wallT = Skia.PathBuilder.Make();
+    const wallB = Skia.PathBuilder.Make();
     top.forEach(([u, v], i) => (i === 0 ? wallT.moveTo(u, v - 5) : wallT.lineTo(u, v - 5)));
     [...top].reverse().forEach(([u, v]) => wallT.lineTo(u, v));
     wallT.close();
     bot.forEach(([u, v], i) => (i === 0 ? wallB.moveTo(u, v) : wallB.lineTo(u, v)));
     [...bot].reverse().forEach(([u, v]) => wallB.lineTo(u, v + 5));
     wallB.close();
-    const cap = make();
+    const cap = Skia.PathBuilder.Make();
     if (bore === 'closed') cap.addRRect(Skia.RRectXY(Skia.XYWHRect(-12, -rAt(0) - 6, 12, 2 * rAt(0) + 12), 3, 3));
     // The pressure along the pipe, as a graph under it (one scale for every n).
     const G0 = 215;
     const A = 110;
-    const base = make();
+    const base = Skia.PathBuilder.Make();
     base.moveTo(0, G0);
     base.lineTo(PIPE_L, G0);
-    const curve = make();
+    const curve = Skia.PathBuilder.Make();
     const env: P2[] = [];
     const lo: P2[] = [];
     for (let i = 0; i <= 160; i++) {
@@ -436,19 +436,19 @@ export function PipeModes({ w, h, bore, n, swing, accessibilityLabel, ends }: { 
       env.push([x, G0 - A * Math.abs(p)]);
       lo.push([x, G0 + A * Math.abs(p)]);
     }
-    const band = make();
+    const band = Skia.PathBuilder.Make();
     [...env, ...lo.reverse()].forEach(([u, v], i) => (i === 0 ? band.moveTo(u, v) : band.lineTo(u, v)));
     band.close();
-    const nodes = make();
-    const ticks = make();
+    const nodes = Skia.PathBuilder.Make();
+    const ticks = Skia.PathBuilder.Make();
     for (const fx of pressureNodes(bore, n)) {
       nodes.addCircle(fx * PIPE_L, G0, 6);
       ticks.moveTo(fx * PIPE_L, G0 - 2);
       ticks.lineTo(fx * PIPE_L, rAt(fx * PIPE_L) + 8);
     }
     // Inside the pipe: the air pressed (amber) and thinned (blue) at this swing.
-    const press = make();
-    const thin = make();
+    const press = Skia.PathBuilder.Make();
+    const thin = Skia.PathBuilder.Make();
     for (let i = 0; i < 60; i++) {
       const x = (PIPE_L * (i + 0.5)) / 60;
       const p = pressure(bore, n, x, PIPE_L) * swing;
@@ -457,7 +457,7 @@ export function PipeModes({ w, h, bore, n, swing, accessibilityLabel, ends }: { 
       if (p > 0.08) press.addRect(rect);
       else if (p < -0.08) thin.addRect(rect);
     }
-    return { inside, wallT, wallB, cap, base, curve, band, nodes, ticks, press, thin, G0 };
+    return { inside: inside.build(), wallT: wallT.build(), wallB: wallB.build(), cap: cap.build(), base: base.build(), curve: curve.build(), band: band.build(), nodes: nodes.build(), ticks: ticks.build(), press: press.build(), thin: thin.build(), G0 };
   }, [bore, n, swing]); // eslint-disable-line react-hooks/exhaustive-deps
   const labels: StaticLabel[] = [
     { id: 'l', text: ends.left, u: -14, v: -rAt(0) - 26, align: 'left', tone: bore === 'closed' ? 'amber' : 'blue' },

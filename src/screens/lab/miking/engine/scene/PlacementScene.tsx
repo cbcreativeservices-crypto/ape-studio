@@ -188,13 +188,13 @@ const vOf = (view: ViewId, p: Vec3) => {
 /* ── static paths ─────────────────────────────────────────────────────── */
 
 function shapeOutline(shape: Shape3, view: ViewId): ReturnType<typeof Skia.Path.Make> | null {
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   switch (shape.kind) {
     case 'box': {
       const v0 = view === 'side' ? shape.min.y : shape.min.z;
       const v1 = view === 'side' ? shape.max.y : shape.max.z;
       p.addRect(Skia.XYWHRect(shape.min.x, v0, shape.max.x - shape.min.x, v1 - v0));
-      return p;
+      return p.build();
     }
     case 'sweep': {
       if (view === 'top') {
@@ -203,7 +203,7 @@ function shapeOutline(shape: Shape3, view: ViewId): ReturnType<typeof Skia.Path.
         const x0 = Math.min(...xs);
         const x1 = Math.max(...xs);
         p.addRect(Skia.XYWHRect(x0, shape.pivot.z - shape.halfW, x1 - x0, shape.halfW * 2));
-        return p;
+        return p.build();
       }
       const n = 16;
       for (let i = 0; i <= n; i++) {
@@ -218,13 +218,13 @@ function shapeOutline(shape: Shape3, view: ViewId): ReturnType<typeof Skia.Path.
         p.lineTo(shape.pivot.x + shape.r0 * Math.cos(a), shape.pivot.y + shape.r0 * Math.sin(a));
       }
       p.close();
-      return p;
+      return p.build();
     }
     case 'frustum': {
       const pts = frustumOutline(shape, view);
       pts.forEach((q, i) => (i === 0 ? p.moveTo(q.u, q.v) : p.lineTo(q.u, q.v)));
       p.close();
-      return p;
+      return p.build();
     }
     case 'sector': {
       if (view === 'side') {
@@ -237,7 +237,7 @@ function shapeOutline(shape: Shape3, view: ViewId): ReturnType<typeof Skia.Path.
         const x0 = Math.min(...xs);
         const x1 = Math.max(...xs);
         p.addRect(Skia.XYWHRect(x0, shape.y0, x1 - x0, shape.y1 - shape.y0));
-        return p;
+        return p.build();
       }
       const n = 24;
       for (let i = 0; i <= n; i++) {
@@ -252,7 +252,7 @@ function shapeOutline(shape: Shape3, view: ViewId): ReturnType<typeof Skia.Path.
         p.lineTo(shape.c.x + shape.r0 * Math.cos(a), shape.c.z + shape.r0 * Math.sin(a));
       }
       p.close();
-      return p;
+      return p.build();
     }
     case 'cyl': {
       // The cylinder's silhouette in this view: a band of half-width r round
@@ -264,7 +264,7 @@ function shapeOutline(shape: Shape3, view: ViewId): ReturnType<typeof Skia.Path.
       const L = Math.hypot(bu - au, bv - av);
       if (L < 1) {
         p.addCircle(au, av, shape.r);
-        return p;
+        return p.build();
       }
       const nu = (-(bv - av) / L) * shape.r;
       const nv = ((bu - au) / L) * shape.r;
@@ -273,7 +273,7 @@ function shapeOutline(shape: Shape3, view: ViewId): ReturnType<typeof Skia.Path.
       p.lineTo(bu - nu, bv - nv);
       p.lineTo(au - nu, av - nv);
       p.close();
-      return p;
+      return p.build();
     }
     case 'capsule': {
       // A limb, a string, a neck: the band of half-width r round the
@@ -286,7 +286,7 @@ function shapeOutline(shape: Shape3, view: ViewId): ReturnType<typeof Skia.Path.
       const L = Math.hypot(bu - au, bv - av);
       if (L < 1) {
         p.addCircle(au, av, shape.r);
-        return p;
+        return p.build();
       }
       const a0 = Math.atan2(bv - av, bu - au);
       // Round the far end (−90° … +90° about the axis), then the near end.
@@ -301,7 +301,7 @@ function shapeOutline(shape: Shape3, view: ViewId): ReturnType<typeof Skia.Path.
         p.lineTo(au + shape.r * Math.cos(t), av + shape.r * Math.sin(t));
       }
       p.close();
-      return p;
+      return p.build();
     }
     case 'fan': {
       // The fan's silhouette: its rim and pivot, both faces, projected.
@@ -340,7 +340,7 @@ function shapeOutline(shape: Shape3, view: ViewId): ReturnType<typeof Skia.Path.
       const hull = [...lo.slice(0, -1), ...hi.slice(0, -1)];
       hull.forEach((q, i) => (i === 0 ? p.moveTo(q.u, q.v) : p.lineTo(q.u, q.v)));
       p.close();
-      return p;
+      return p.build();
     }
     case 'prism': {
       // Lab 4. No hinge: the plan polygon (top), its x-extent × [y0, y1]
@@ -349,7 +349,7 @@ function shapeOutline(shape: Shape3, view: ViewId): ReturnType<typeof Skia.Path.
       if (!hg && view === 'side') {
         const xs = shape.pts.map((q) => q[0]);
         p.addRect(Skia.XYWHRect(Math.min(...xs), shape.y0, Math.max(...xs) - Math.min(...xs), shape.y1 - shape.y0));
-        return p;
+        return p.build();
       }
       const a = ((hg?.deg ?? 0) * Math.PI) / 180;
       shape.pts.forEach(([x, z], i) => {
@@ -361,7 +361,7 @@ function shapeOutline(shape: Shape3, view: ViewId): ReturnType<typeof Skia.Path.
         else p.lineTo(x, v);
       });
       p.close();
-      return p;
+      return p.build();
     }
     default:
       return null;
@@ -613,13 +613,13 @@ function addPointer(path: ReturnType<typeof Skia.Path.Make>, q: MarkPointer, s: 
 }
 
 function hatch(box: ViewBox): ReturnType<typeof Skia.Path.Make> {
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   const span = box.u1 - box.u0 + (box.v1 - box.v0);
   for (let d = 0; d < span; d += 26) {
     p.moveTo(box.u0 + d, box.v0);
     p.lineTo(box.u0 + d - (box.v1 - box.v0), box.v1);
   }
-  return p;
+  return p.build();
 }
 
 /** A zone's projection into a view: the distance band × the radial band. */
@@ -627,7 +627,7 @@ function hatch(box: ViewBox): ReturnType<typeof Skia.Path.Make> {
  *  sector round a rim), else the kick's head-band projection. */
 function zonePath(z: DocumentedZone, view: ViewId, rig: Rig): ReturnType<typeof Skia.Path.Make> {
   const own = z.drawn?.[view];
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   if (own && 'cu' in own) {
     const n = 32;
     const at = (r: number, a: number) => ({ x: own.cu + r * Math.cos((a * Math.PI) / 180), y: own.cv + r * Math.sin((a * Math.PI) / 180) });
@@ -641,7 +641,7 @@ function zonePath(z: DocumentedZone, view: ViewId, rig: Rig): ReturnType<typeof 
       p.lineTo(q.x, q.y);
     }
     p.close();
-    return p;
+    return p.build();
   }
   // A zone that carries its own polygons (the lesson's geometry computes them
   // from the same numbers): those, not the plane band.
@@ -651,14 +651,14 @@ function zonePath(z: DocumentedZone, view: ViewId, rig: Rig): ReturnType<typeof 
       g.poly.forEach(([u, v], i) => (i === 0 ? p.moveTo(u, v) : p.lineTo(u, v)));
       p.close();
     }
-    return p;
+    return p.build();
   }
   const r = zoneRect(z, view, rig);
   const rect = Skia.XYWHRect(r.u0, r.v0, Math.max(4, r.u1 - r.u0), r.v1 - r.v0);
   // `round`: the ellipse inside the rect (a band over a round head, from above).
-  if (r.round) p.addOval(rect);
+  if (r.round) p.addOval(rect, false, 1);
   else p.addRRect(Skia.RRectXY(rect, 10, 10));
-  return p;
+  return p.build();
 }
 
 function zoneRect(z: DocumentedZone, view: ViewId, rig: Rig): { u0: number; u1: number; v0: number; v1: number; round?: boolean } {
@@ -776,18 +776,18 @@ function PopHoop({ pop }: { pop: NonNullable<ReturnType<typeof micType>['pop']> 
   const R = pop.r.mm;
   const ry = Math.max(7, R * Math.sin((pop.tilt.mm * Math.PI) / 180));
   const hoop = useMemo(() => {
-    const p = Skia.Path.Make();
-    p.addOval(Skia.XYWHRect(-R, -g - ry, 2 * R, 2 * ry));
-    return p;
+    const p = Skia.PathBuilder.Make();
+    p.addOval(Skia.XYWHRect(-R, -g - ry, 2 * R, 2 * ry), false, 1);
+    return p.build();
   }, [g, R, ry]);
   const mesh = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     for (let x = -R + 9; x < R; x += 9) {
       const h = ry * Math.sqrt(Math.max(0, 1 - (x / R) * (x / R)));
       p.moveTo(x, -g - h);
       p.lineTo(x, -g + h);
     }
-    return p;
+    return p.build();
   }, [g, R, ry]);
   return (
     <Group>
@@ -808,12 +808,12 @@ function PopGooseneck({ pop, len, flip }: { pop: NonNullable<ReturnType<typeof m
   const g = pop.gap.mm;
   const R = pop.r.mm;
   const neck = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     // From the hoop's rim (local −x) round the side of the mic to a clamp on
     // the boom, just behind the tail.
     p.moveTo(-R * 0.92, -g + 3);
     p.cubicTo(-R * 1.25, -g * 0.35, -R * 1.05, len * 0.55, -14, len + 26);
-    return p;
+    return p.build();
   }, [g, R, len]);
   return (
     <Group transform={flip}>
@@ -1147,12 +1147,12 @@ function MountPath({ rig, slot, pose, view, hk = 1, others = [] }: { rig: Rig; s
   const tv = useDerivedValue(() => parts.value.tv);
   const tOn = useDerivedValue(() => parts.value.tOn);
   const handle = useDerivedValue(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const g = parts.value;
-    if (!g.jOn) return p;
+    if (!g.jOn) return p.build();
     p.moveTo(g.jx, g.jv);
     p.lineTo(g.jx + 30 * hk, g.jv - 38 * hk);
-    return p;
+    return p.build();
   });
   if (body.mount !== 'stand' && body.mount !== 'boom') return null;
   const tube = (path: SharedValue<ReturnType<typeof Skia.Path.Make>>, w: number) => (
@@ -1238,10 +1238,10 @@ function PoleMount({ rig, slot, pose, view, Operator, hk = 1, over = false }: { 
     return { ax: 0, av: 0, bx: 0, bv: 0, ux: 1, uz: 0 };
   });
   const path = useDerivedValue(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     p.moveTo(geo.value.ax, geo.value.av);
     p.lineTo(geo.value.bx, geo.value.bv);
-    return p;
+    return p.build();
   });
   // The operator: side view — feet on the floor under the hands, mirrored to
   // face the mic; plan — at the hands, turned along the pole.
@@ -1323,8 +1323,8 @@ function ClampArm({ rig, slot, pose, view, v2held = false }: { rig: Rig; slot: M
   const style = body.armStyle;
   const elbow = body.elbow;
   const path = useDerivedValue(() => {
-    const p = Skia.Path.Make();
-    if (!geo.value.on) return p;
+    const p = Skia.PathBuilder.Make();
+    if (!geo.value.on) return p.build();
     if (style === 'deskArm' && elbow) {
       const segs = assembly(scene, pose.value, body);
       for (let i = 0; i < segs.length; i++) {
@@ -1334,7 +1334,7 @@ function ClampArm({ rig, slot, pose, view, v2held = false }: { rig: Rig; slot: M
         p.lineTo(e.x, vOf(view, e));
         p.lineTo(geo.value.ax, geo.value.av);
       }
-      return p;
+      return p.build();
     }
     if (style === 'gooseneck') {
       const segs = assembly(scene, pose.value, body);
@@ -1344,7 +1344,7 @@ function ClampArm({ rig, slot, pose, view, v2held = false }: { rig: Rig; slot: M
         p.moveTo(q[0].x, vOf(view, q[0]));
         p.cubicTo(q[1].x, vOf(view, q[1]), q[2].x, vOf(view, q[2]), q[3].x, vOf(view, q[3]));
       }
-      return p;
+      return p.build();
     }
     // Lab 7b group 1: a HELD mic — the shoulder (the grip) to a lowered
     // elbow to the fist a little up the handle (geometry/arm.ts).
@@ -1366,11 +1366,11 @@ function ClampArm({ rig, slot, pose, view, v2held = false }: { rig: Rig; slot: M
         const cut = fl > 170 ? 85 / fl : 0;
         p.lineTo(fu + (eu - fu) * cut, fv + (ev - fv) * cut);
       }
-      return p;
+      return p.build();
     }
     p.moveTo(geo.value.ax, geo.value.av);
     p.lineTo(geo.value.bx, geo.value.bv);
-    return p;
+    return p.build();
   });
   const jaw = useDerivedValue(() => [{ translateX: geo.value.bx }, { translateY: geo.value.bv }]);
   // Art pass 2026-10-10: a DESK SPRING ARM drawn as the real thing, from the
@@ -1459,20 +1459,20 @@ function ClampArm({ rig, slot, pose, view, v2held = false }: { rig: Rig; slot: M
         }
       }
       // Frame bar on the outside of the rings, from the thread mount at the tail.
-      const fb = Skia.Path.Make();
+      const fb = Skia.PathBuilder.Make();
       fb.moveTo(T.u + pu * (R + 12) - xu * 10, T.v + pv * (R + 12) - xv * 10);
       fb.lineTo(T.u + pu * (R + 12) + xu * Lb * 0.66 * al, T.v + pv * (R + 12) + xv * Lb * 0.66 * al);
       fb.moveTo(T.u - pu * (R + 12) - xu * 10, T.v - pv * (R + 12) - xv * 10);
       fb.lineTo(T.u - pu * (R + 12) + xu * Lb * 0.66 * al, T.v - pv * (R + 12) + xv * Lb * 0.66 * al);
-      elastic.addPath(fb);
+      elastic.addPath(fb.build());
       // The cradle rings, edge-on, square to the mic's axis.
       for (const f of [0.25, 0.6]) {
         const cu = T.u + xu * Lb * f * al;
         const cv = T.v + xv * Lb * f * al;
-        const ring = Skia.Path.Make();
+        const ring = Skia.PathBuilder.Make();
         ring.addRRect(Skia.RRectXY(Skia.XYWHRect(-6, -R, 12, 2 * R), 5, 5));
         ring.transform(Skia.Matrix().translate(cu, cv).rotate(Math.atan2(xv, xu)));
-        frame.addPath(ring);
+        frame.addPath(ring.build());
       }
     }
     return out;
@@ -1527,8 +1527,8 @@ function ClampArm({ rig, slot, pose, view, v2held = false }: { rig: Rig; slot: M
         <Path path={path} style="stroke" strokeWidth={30} strokeCap="round" strokeJoin="round" color="#ff6b5e" opacity={red} />
         {/* The swivel on the riser post at the grip. */}
         <Group transform={jaw}>
-          <Path path={Skia.Path.Make().addRRect(Skia.RRectXY(Skia.XYWHRect(-20, -14, 40, 34), 6, 6))} color="#16171b" />
-          <Path path={Skia.Path.Make().addRRect(Skia.RRectXY(Skia.XYWHRect(-20, -14, 40, 34), 6, 6))} style="stroke" strokeWidth={2} color="#6c717c" />
+          <Path path={Skia.PathBuilder.Make().addRRect(Skia.RRectXY(Skia.XYWHRect(-20, -14, 40, 34), 6, 6)).build()} color="#16171b" />
+          <Path path={Skia.PathBuilder.Make().addRRect(Skia.RRectXY(Skia.XYWHRect(-20, -14, 40, 34), 6, 6)).build()} style="stroke" strokeWidth={2} color="#6c717c" />
           <Circle cx={0} cy={-2} r={7} color="#3d4049" />
           <Circle cx={0} cy={-2} r={3} color="#d4d8e0" />
         </Group>
@@ -1652,8 +1652,8 @@ function PolarSlice({ pose, view, pattern, xf, minPx, shotgun = false, hk = 1 }:
   // transition, and the narrower lobe it tends toward at high frequencies
   // (engine/physics/shotgun.ts): a simplified picture, drawn inside the base.
   const high = useDerivedValue(() => {
-    const p = Skia.Path.Make();
-    if (!shotgun) return p;
+    const p = Skia.PathBuilder.Make();
+    if (!shotgun) return p.build();
     const ps = pose.value;
     const aim = aimVec(ps.az, ps.el);
     const cu = ps.p.x;
@@ -1668,11 +1668,11 @@ function PolarSlice({ pose, view, pattern, xf, minPx, shotgun = false, hk = 1 }:
       else p.lineTo(u, v);
     }
     p.close();
-    return p;
+    return p.build();
   });
   const path = useDerivedValue(() => {
-    const p = Skia.Path.Make();
-    if (!isModelled(pattern)) return p;
+    const p = Skia.PathBuilder.Make();
+    if (!isModelled(pattern)) return p.build();
     const ps = pose.value;
     const aim = aimVec(ps.az, ps.el);
     const cu = ps.p.x;
@@ -1687,7 +1687,7 @@ function PolarSlice({ pose, view, pattern, xf, minPx, shotgun = false, hk = 1 }:
       else p.lineTo(u, v);
     }
     p.close();
-    return p;
+    return p.build();
   });
   if (!isModelled(pattern)) return null;
   // IDEAL, not sourced: drawn in the neutral "ideal model" white, dashed —
@@ -1820,12 +1820,12 @@ function PathsOverlay({ rig, view, from }: { rig: Rig; view: ViewId; from: Vec3 
   const a = rig.pose.A;
   const b = rig.pose.B;
   const path = useDerivedValue(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     p.moveTo(from.x, vOf(view, from));
     p.lineTo(a.value.p.x, vOf(view, a.value.p));
     p.moveTo(from.x, vOf(view, from));
     p.lineTo(b.value.p.x, vOf(view, b.value.p));
-    return p;
+    return p.build();
   });
   return (
     <>
@@ -1849,15 +1849,15 @@ function SetupGuide({ g, view, xf, dashMm, drawDim }: { g: Guide; view: ViewId; 
   const t = { u: g.foot.x, v: vOf(view, g.foot) };
   const e = { u: g.aimEnd.x, v: vOf(view, g.aimEnd) };
   const aimPath = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     p.moveTo(f.u, f.v);
     p.lineTo(e.u, e.v);
-    return p;
+    return p.build();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [f.u, f.v, e.u, e.v]);
   const marks = useDerivedValue(() => {
     const s = xf.value.s;
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     // The arrowhead at the aim's end (10 px).
     const au = e.u - f.u;
     const av = e.v - f.v;
@@ -1871,16 +1871,16 @@ function SetupGuide({ g, view, xf, dashMm, drawDim }: { g: Guide; view: ViewId; 
       p.moveTo(e.u, e.v);
       p.lineTo(e.u - ux * k + uy * k * 0.55, e.v - uy * k - ux * k * 0.55);
     }
-    return p;
+    return p.build();
   });
   const dim = useDerivedValue(() => {
     const s = xf.value.s;
-    const p = Skia.Path.Make();
-    if (!drawDim) return p;
+    const p = Skia.PathBuilder.Make();
+    if (!drawDim) return p.build();
     const du = t.u - f.u;
     const dv = t.v - f.v;
     const l = Math.sqrt(du * du + dv * dv);
-    if (l < 1e-6) return p;
+    if (l < 1e-6) return p.build();
     const nx = -dv / l;
     const ny = du / l;
     const k = 7 / s;
@@ -1890,7 +1890,7 @@ function SetupGuide({ g, view, xf, dashMm, drawDim }: { g: Guide; view: ViewId; 
     p.lineTo(f.u + nx * k, f.v + ny * k);
     p.moveTo(t.u - nx * k, t.v - ny * k);
     p.lineTo(t.u + nx * k, t.v + ny * k);
-    return p;
+    return p.build();
   });
   const w2 = useDerivedValue(() => 2 / xf.value.s);
   const w4 = useDerivedValue(() => 4.5 / xf.value.s);
@@ -2008,7 +2008,7 @@ function LeaderLines({ labels, xf, scale, maxX, color = colors.amberLabel, yield
   const items = useMemo(() => labels.filter((l) => l.leader).map((l) => ({ u: l.u, v: l.v, align: l.align, W: labelWidth(l.text, scale, maxX), au: l.leader!.u, av: l.leader!.v })), [labels, scale, maxX]);
   const H = 9.5 * scale * 1.25;
   const path = useDerivedValue(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const c = xf.value;
     for (const it of items) {
       const x = c.ox + it.u * c.s;
@@ -2024,7 +2024,7 @@ function LeaderLines({ labels, xf, scale, maxX, color = colors.amberLabel, yield
       p.lineTo((ex - c.ox) / c.s, (ey - c.oy) / c.s);
       p.addCircle(it.au, it.av, 2.4 / c.s);
     }
-    return p;
+    return p.build();
   }, [items, yieldTo]);
   const halo = useDerivedValue(() => 3 / xf.value.s);
   const line = useDerivedValue(() => 1.1 / xf.value.s);
@@ -2780,7 +2780,7 @@ function SceneBody({ rig, art, view, w, h, interactive = true, mini = false, bas
     if (!mark) return null;
     const glass = { u0: -base.ox / base.s, u1: (w - base.ox) / base.s, v0: (reserveTop - base.oy) / base.s, v1: (h - base.oy) / base.s };
     const drawn = markOnGlass(mark, view, base.s, glass);
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     for (const sh of mark.shapes) {
       const o = shapeOutline(sh, view);
       if (o) p.addPath(o);
@@ -2806,7 +2806,7 @@ function SceneBody({ rig, art, view, w, h, interactive = true, mini = false, bas
       const push = (MARK_POINTER_PX + 6) / base.s;
       tags.push({ id: `edge:${highlight}`, u: side ? q.u - q.du * push : q.u, v: side ? q.v : q.v - Math.sign(q.dv || 1) * push, text: name, align: !side ? 'center' : q.du > 0 ? 'right' : 'left' });
     });
-    return { path: p, toward, tags };
+    return { path: p.build(), toward, tags };
   }, [highlight, model, art, view, variant, box, base, w, h, reserveTop, mini, avoid?.x0, avoid?.y0, avoid?.x1, avoid?.y1]);
 
   const micsShown = rig.mics.filter((m) => live.includes(m.slot) && m.on);
@@ -2968,7 +2968,7 @@ function WedgeSide({ at, view, faces }: { at: Vec3; view: ViewId; faces: Vec3 })
   const ang = Math.atan2(faces.z, faces.x);
   const flip = view === 'side' && faces.x < 0 ? -1 : 1;
   const cab = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     if (view === 'top') {
       p.addRRect(Skia.RRectXY(Skia.XYWHRect(-150, -280, 300, 560), 18, 18));
     } else {
@@ -2979,17 +2979,17 @@ function WedgeSide({ at, view, faces }: { at: Vec3; view: ViewId; faces: Vec3 })
       p.lineTo(-170, -330);
       p.close();
     }
-    return p;
+    return p.build();
   }, [view]);
   // Seen from above, a floor wedge shows its short top panel (back, −x) and
   // its large sloped baffle (front, +x, facing the mic) behind a perforated
   // grille; a hand recess in the top. Generic: no brand, no claimed size.
   const parts = useMemo(() => {
-    const grille = Skia.Path.Make();
-    const holes = Skia.Path.Make();
-    const recess = Skia.Path.Make();
-    const corners = Skia.Path.Make();
-    const driver = Skia.Path.Make();
+    const grille = Skia.PathBuilder.Make();
+    const holes = Skia.PathBuilder.Make();
+    const recess = Skia.PathBuilder.Make();
+    const corners = Skia.PathBuilder.Make();
+    const driver = Skia.PathBuilder.Make();
     if (view === 'top') {
       grille.addRRect(Skia.RRectXY(Skia.XYWHRect(-40, -258, 176, 516), 14, 14));
       for (let x = -26; x < 128; x += 20) for (let z = -244; z < 250; z += 20) holes.addCircle(x, z, 4.2);
@@ -3006,7 +3006,7 @@ function WedgeSide({ at, view, faces }: { at: Vec3; view: ViewId; faces: Vec3 })
       grille.moveTo(160, -128);
       grille.lineTo(-52, -318);
     }
-    return { grille, holes, recess, corners, driver };
+    return { grille: grille.build(), holes: holes.build(), recess: recess.build(), corners: corners.build(), driver: driver.build() };
   }, [view]);
   return (
     <Group transform={[{ translateX: u }, { translateY: v }, { rotate: view === 'top' ? ang : 0 }, { scaleX: flip }]}>

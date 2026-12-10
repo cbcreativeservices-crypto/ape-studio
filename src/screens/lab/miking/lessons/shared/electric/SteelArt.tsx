@@ -27,9 +27,9 @@ const make = () => Skia.Path.Make();
 const AMBER = '#ffc64d';
 const GREY = '#8a8f9c';
 function rr(u0: number, v0: number, u1: number, v1: number, r: number): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   p.addRRect(Skia.RRectXY(Skia.XYWHRect(Math.min(u0, u1), Math.min(v0, v1), Math.abs(u1 - u0), Math.abs(v1 - v0)), r, r));
-  return p;
+  return p.build();
 }
 
 export type SteelView = 'side' | 'top' | 'lap';
@@ -81,11 +81,11 @@ function SteelSide({ hi }: { hi: string | null }) {
   const BOT = TOP + BH;
   const body = rr(14, TOP, LEN - 14, BOT, 6);
   const top = rr(14, TOP, LEN - 14, TOP + 12, 3);
-  const apronLine = make();
+  const apronLine = Skia.PathBuilder.Make();
   apronLine.moveTo(20, BOT - 30);
   apronLine.lineTo(LEN - 20, BOT - 30);
   const fretboard = rr(STEEL.nutU, TOP - 6, STEEL.changerU - 20, TOP, 1.5);
-  const strings = make();
+  const strings = Skia.PathBuilder.Make();
   strings.moveTo(30, TOP - 14);
   strings.lineTo(STEEL.nutU - 7, TOP - 14);
   strings.moveTo(STEEL.nutU - 7, TOP - 9);
@@ -95,7 +95,7 @@ function SteelSide({ hi }: { hi: string | null }) {
   const nutRoller = rr(STEEL.nutU - 14, TOP - 18, STEEL.nutU, TOP - 4, 7);
   const keys: SkPath[] = [];
   for (const [v, d] of [[TOP + 4, 0], [TOP + 24, 10], [TOP + 44, 0]] as const) keys.push(rr(-52 - d, v - 6, -30, v + 6, 5));
-  const keyShafts = make();
+  const keyShafts = Skia.PathBuilder.Make();
   for (const [v] of [[TOP + 4], [TOP + 24], [TOP + 44]] as const) {
     keyShafts.moveTo(-40, v);
     keyShafts.lineTo(-30, v);
@@ -105,7 +105,7 @@ function SteelSide({ hi }: { hi: string | null }) {
   // (raise and lower), the string riding over its top.
   const cx = STEEL.changerU;
   const cyA = TOP - 6;
-  const finger = make();
+  const finger = Skia.PathBuilder.Make();
   finger.moveTo(cx - 14, cyA - 4);
   finger.quadTo(cx - 14, cyA - 18, cx, cyA - 18);
   finger.quadTo(cx + 13, cyA - 18, cx + 14, cyA - 6);
@@ -127,15 +127,15 @@ function SteelSide({ hi }: { hi: string | null }) {
   const bar = rr(STEEL.legsU[0], -100, STEEL.legsU[1], -80, 9);
   const barClamps = STEEL.legsU.map((u) => rr(u - 16, -106, u + 16, -74, 4));
   const pedals = STEEL.pedalsU.map((u) => rr(u - 23, -80, u + 23, -22, 7));
-  const treads = make();
+  const treads = Skia.PathBuilder.Make();
   for (const u of STEEL.pedalsU)
     for (let v = -70; v < -28; v += 8) {
       treads.moveTo(u - 17, v);
       treads.lineTo(u + 17, v);
     }
   const hinges = STEEL.pedalsU.map((u) => rr(u - 8, -98, u + 8, -78, 3));
-  const rods = make();
-  const cranks = make();
+  const rods = Skia.PathBuilder.Make();
+  const cranks = Skia.PathBuilder.Make();
   for (const u of STEEL.pedalsU) {
     const ut = u + (u - 450) * 0.08;
     rods.moveTo(u, -96);
@@ -150,14 +150,14 @@ function SteelSide({ hi }: { hi: string | null }) {
   // The volume pedal on the floor, in profile: base, hinged treadle, jack.
   const [v0, v1] = STEEL.volumeU;
   const volBase = rr(v0, -18, v1, 0, 4);
-  const volTread = make();
+  const volTread = Skia.PathBuilder.Make();
   volTread.moveTo(v0 + 4, -20);
   volTread.lineTo(v0 + 10, -76);
   volTread.quadTo(v0 + 12, -84, v0 + 22, -82);
   volTread.lineTo(v1 - 4, -40);
   volTread.lineTo(v1 - 4, -20);
   volTread.close();
-  const volGrip = make();
+  const volGrip = Skia.PathBuilder.Make();
   for (let i = 0; i < 6; i++) {
     const t = 0.15 + i * 0.13;
     volGrip.moveTo(v0 + 14 + (v1 - v0 - 20) * t, -80 + 40 * t);
@@ -191,9 +191,9 @@ function SteelSide({ hi }: { hi: string | null }) {
         </Group>
       ))}
       {/* Pull rods and bellcranks; the pedal bar, its clamps and pedals. */}
-      <Path path={rods} style="stroke" strokeWidth={6} color="#2a2c32" />
-      <Path path={rods} style="stroke" strokeWidth={3} color="#c8ccd4" opacity={0.85} />
-      <Path path={cranks} color="#5d616c" />
+      <Path path={rods.build()} style="stroke" strokeWidth={6} color="#2a2c32" />
+      <Path path={rods.build()} style="stroke" strokeWidth={3} color="#c8ccd4" opacity={0.85} />
+      <Path path={cranks.build()} color="#5d616c" />
       <Path path={bar}>
         <LinearGradient start={vec(0, -100)} end={vec(0, -80)} colors={['#f2f4f8', '#9aa0ab', '#3a3d45']} />
       </Path>
@@ -212,14 +212,14 @@ function SteelSide({ hi }: { hi: string | null }) {
           <Path path={p} style="stroke" strokeWidth={0.8} color={EL.ink} />
         </Group>
       ))}
-      <Path path={treads} style="stroke" strokeWidth={3} strokeCap="round" color="#141518" opacity={0.85} />
+      <Path path={treads.build()} style="stroke" strokeWidth={3} strokeCap="round" color="#141518" opacity={0.85} />
       {/* The volume pedal. */}
       <Path path={volBase} color="#1d1e22" />
-      <Path path={volTread}>
+      <Path path={volTread.build()}>
         <LinearGradient start={vec(v0, -84)} end={vec(v1, 0)} colors={['#4a4e57', '#24262c', '#101114']} />
       </Path>
-      <Path path={volTread} style="stroke" strokeWidth={1} color="#7a7f8a" />
-      <Path path={volGrip} style="stroke" strokeWidth={2.4} strokeCap="round" color="#08080a" />
+      <Path path={volTread.build()} style="stroke" strokeWidth={1} color="#7a7f8a" />
+      <Path path={volGrip.build()} style="stroke" strokeWidth={2.4} strokeCap="round" color="#08080a" />
       <Path path={volJack} color="#9aa0ab" />
       {/* Knee levers. */}
       {STEEL.kneeU.map((u, i) => (
@@ -239,12 +239,12 @@ function SteelSide({ hi }: { hi: string | null }) {
       <Path path={top}>
         <LinearGradient start={vec(0, TOP)} end={vec(0, TOP + 12)} colors={['#e2b679', '#c98b4a']} />
       </Path>
-      <Path path={apronLine} style="stroke" strokeWidth={1.2} color="#2b1708" opacity={0.45} />
+      <Path path={apronLine.build()} style="stroke" strokeWidth={1.2} color="#2b1708" opacity={0.45} />
       <Path path={body} style="stroke" strokeWidth={1.2} color={EL.ink} />
       <Path path={fretboard} color="#16171a" />
       <Path path={fretboard} style="stroke" strokeWidth={0.6} color="#9aa0ab" opacity={0.6} />
       {/* Keyhead (left): the casting, nut roller and the tuning keys out of its end. */}
-      <Path path={keyShafts} style="stroke" strokeWidth={4} color="#9aa0ab" />
+      <Path path={keyShafts.build()} style="stroke" strokeWidth={4} color="#9aa0ab" />
       {keys.map((p, i) => (
         <Group key={`kk${i}`}>
           <Path path={p}>
@@ -265,14 +265,14 @@ function SteelSide({ hi }: { hi: string | null }) {
         <LinearGradient start={vec(LEN - 60, TOP - 26)} end={vec(LEN + 24, TOP + BH)} colors={[...EL.chrome]} />
       </Path>
       <Path path={changer} style="stroke" strokeWidth={1} color={EL.ink} />
-      <Path path={finger}>
+      <Path path={finger.build()}>
         <LinearGradient start={vec(cx - 20, cyA - 18)} end={vec(cx + 14, cyA + 40)} colors={['#e3e6ec', '#8a8f99', '#4a4e57']} />
       </Path>
-      <Path path={finger} style="stroke" strokeWidth={0.9} color={EL.ink} />
+      <Path path={finger.build()} style="stroke" strokeWidth={0.9} color={EL.ink} />
       <Circle cx={axle.x} cy={axle.y} r={5} color="#2a2c32" />
       <Circle cx={axle.x} cy={axle.y} r={5} style="stroke" strokeWidth={1} color="#c8ccd4" />
       <Path path={ballEnds} color="#b9a98a" />
-      <Path path={strings} style="stroke" strokeWidth={1.6} color={EL.string} />
+      <Path path={strings.build()} style="stroke" strokeWidth={1.6} color={EL.string} />
       {mark ? <HiMarker path={hiPath(mark)} mm={hiMm(steelBox('side'))} /> : null}
     </Group>
   );
@@ -298,7 +298,7 @@ const about = (turned: boolean, c: { u: number; v: number }, mid: { u: number; v
 export function SteelBodyTop({ barAt = null, turned = false }: { barAt?: number | null; turned?: boolean }) {
   const body = rr(0, -DEPTH / 2, LEN, DEPTH / 2, 14);
   const board = rr(STEEL.nutU - 6, -78, STEEL.changerU - 30, 78, 4);
-  const markers = make();
+  const markers = Skia.PathBuilder.Make();
   for (let n = 1; n <= PEDAL_STEEL.frets; n++) {
     const u = STEEL.nutU + fretU(n, L);
     markers.moveTo(u, -76);
@@ -306,7 +306,7 @@ export function SteelBodyTop({ barAt = null, turned = false }: { barAt?: number 
   }
   const dots = [3, 5, 7, 9, 12, 15, 17, 19, 21, 24].map((n) => ({ u: STEEL.nutU + (fretU(n - 1, L) + fretU(n, L)) / 2, dbl: n === 12 || n === 24 }));
   const posts = Array.from({ length: PEDAL_STEEL.strings }, (_, i) => ({ u: -6 + (i % 2) * 18, v: STEEL.stringV(i) * 0.8 }));
-  const strings = make();
+  const strings = Skia.PathBuilder.Make();
   for (let i = 0; i < PEDAL_STEEL.strings; i++) {
     const v = STEEL.stringV(i);
     strings.moveTo(posts[i].u, posts[i].v);
@@ -317,7 +317,7 @@ export function SteelBodyTop({ barAt = null, turned = false }: { barAt?: number 
   const pickup = rr(STEEL.pickupU - 13, -82, STEEL.pickupU + 13, 82, 6);
   const poles = Array.from({ length: PEDAL_STEEL.strings }, (_, i) => STEEL.stringV(i));
   const changer = rr(LEN - 60, -96, LEN + 24, 96, 10);
-  const fingers = make();
+  const fingers = Skia.PathBuilder.Make();
   for (let i = 0; i < PEDAL_STEEL.strings; i++) fingers.addRRect(Skia.RRectXY(Skia.XYWHRect(STEEL.changerU - 12, STEEL.stringV(i) - 4.5, 24, 9), 3, 3));
   const keyhead = rr(-30, -92, 40, 92, 10);
   const keys = Array.from({ length: PEDAL_STEEL.strings }, (_, i) => ({ u: -44 - (i % 2) * 12, v: -76 + i * 17 }));
@@ -336,7 +336,7 @@ export function SteelBodyTop({ barAt = null, turned = false }: { barAt?: number 
       <Path path={board}>
         <LinearGradient {...lin(turned, vec(0, -78), vec(0, 78))} colors={['#2a2b30', '#16171a', '#0b0b0d']} />
       </Path>
-      <Path path={markers} style="stroke" strokeWidth={1.4} color="#d6d9df" opacity={0.75} />
+      <Path path={markers.build()} style="stroke" strokeWidth={1.4} color="#d6d9df" opacity={0.75} />
       {dots.map((d, i) =>
         d.dbl ? (
           <Group key={`d${i}`}>
@@ -377,9 +377,9 @@ export function SteelBodyTop({ barAt = null, turned = false }: { barAt?: number 
         <LinearGradient {...lin(turned, vec(LEN - 60, -96), vec(LEN + 24, 96))} colors={[...EL.chrome]} />
       </Path>
       <Path path={changer} style="stroke" strokeWidth={1} color={EL.ink} />
-      <Path path={fingers} color="#5d616c" />
-      <Path path={fingers} style="stroke" strokeWidth={0.6} color={EL.ink} />
-      <Path path={strings} style="stroke" strokeWidth={1.3} color={EL.string} />
+      <Path path={fingers.build()} color="#5d616c" />
+      <Path path={fingers.build()} style="stroke" strokeWidth={0.6} color={EL.ink} />
+      <Path path={strings.build()} style="stroke" strokeWidth={1.3} color={EL.string} />
       {bar ? (
         <>
           <Path path={turned ? rr((barAt ?? 0) - 15, -104, (barAt ?? 0) + 9, 96, 12) : rr((barAt ?? 0) - 9, -96, (barAt ?? 0) + 15, 104, 12)} color="#000" opacity={0.35}>
@@ -443,7 +443,7 @@ function LapTop({ hi, turned = false }: { hi: string | null; turned?: boolean })
   const W = s.bodyHalfW;
   const nutU = 40;
   const brU = nutU + Ls;
-  const body = make();
+  const body = Skia.PathBuilder.Make();
   body.moveTo(-30, -48);
   body.lineTo(nutU - 6, -48);
   body.cubicTo(nutU + 30, -48, nutU + 50, -W, nutU + 110, -W);
@@ -459,7 +459,7 @@ function LapTop({ hi, turned = false }: { hi: string | null; turned?: boolean })
   body.quadTo(-44, -48, -30, -48);
   body.close();
   const board = rr(nutU, -34, brU - 70, 34, 3);
-  const markers = make();
+  const markers = Skia.PathBuilder.Make();
   for (let n = 1; n <= s.frets; n++) {
     const u = nutU + fretU(n, Ls);
     if (u > brU - 72) break;
@@ -471,7 +471,7 @@ function LapTop({ hi, turned = false }: { hi: string | null; turned?: boolean })
     { u: -26 + i * 22, v: -48, side: -1 },
     { u: -26 + i * 22, v: 48, side: 1 },
   ]);
-  const strings = make();
+  const strings = Skia.PathBuilder.Make();
   for (let i = 0; i < 6; i++) {
     const v = -22 + i * 8.8;
     const t = tuners[i < 3 ? i * 2 : (i - 3) * 2 + 1];
@@ -499,7 +499,7 @@ function LapTop({ hi, turned = false }: { hi: string | null; turned?: boolean })
         </Path>
       ))}
       <Group transform={[{ translateX: turned ? -10 : 10 }, { translateY: turned ? -14 : 14 }]}>
-        <Path path={body} color="#000" opacity={0.5}>
+        <Path path={body.build()} color="#000" opacity={0.5}>
           <BlurMask blur={12} style="normal" />
         </Path>
       </Group>
@@ -512,18 +512,18 @@ function LapTop({ hi, turned = false }: { hi: string | null; turned?: boolean })
           </Path>
         </Group>
       ))}
-      <Path path={body}>
+      <Path path={body.build()}>
         <RadialGradient c={about(turned, { u: len * 0.3, v: -W }, { u: (len - 44) / 2, v: 0 })} r={len * 0.9} colors={[...EL.body]} />
       </Path>
-      <Path path={body} style="stroke" strokeWidth={2.4} color={EL.rim} opacity={0.22} />
-      <Path path={body} style="stroke" strokeWidth={1.2} color={EL.ink} />
+      <Path path={body.build()} style="stroke" strokeWidth={2.4} color={EL.rim} opacity={0.22} />
+      <Path path={body.build()} style="stroke" strokeWidth={1.2} color={EL.ink} />
       {tuners.map((t, i) => (
         <Circle key={`tp${i}`} cx={t.u} cy={t.side * 30} r={4.5} color="#c8ccd4" />
       ))}
       <Path path={board}>
         <LinearGradient {...lin(turned, vec(0, -34), vec(0, 34))} colors={['#2a2b30', '#16171a', '#0b0b0d']} />
       </Path>
-      <Path path={markers} style="stroke" strokeWidth={1.4} color="#d6d9df" opacity={0.7} />
+      <Path path={markers.build()} style="stroke" strokeWidth={1.4} color="#d6d9df" opacity={0.7} />
       {dots.map((u, i) => (
         <Circle key={`d${i}`} cx={u} cy={0} r={3.4} color={EL.inlay} opacity={0.85} />
       ))}
@@ -547,7 +547,7 @@ function LapTop({ hi, turned = false }: { hi: string | null; turned?: boolean })
           <Line p1={vec(k.u, k.v)} p2={vec(k.u - 4, k.v - 9)} color="#2a2420" strokeWidth={1.6} />
         </Group>
       ))}
-      <Path path={strings} style="stroke" strokeWidth={1.3} color={EL.string} />
+      <Path path={strings.build()} style="stroke" strokeWidth={1.3} color={EL.string} />
       <Path path={turned ? rr(nutU + fretU(7, Ls) - 15, -50, nutU + fretU(7, Ls) + 9, 42, 12) : rr(nutU + fretU(7, Ls) - 9, -42, nutU + fretU(7, Ls) + 15, 50, 12)} color="#000" opacity={0.35}>
         <BlurMask blur={5} style="normal" />
       </Path>
@@ -555,7 +555,7 @@ function LapTop({ hi, turned = false }: { hi: string | null; turned?: boolean })
         <LinearGradient {...lin(turned, vec(nutU + fretU(7, Ls) - 11, 0), vec(nutU + fretU(7, Ls) + 11, 0))} colors={['#4a4e57', '#f2f4f8', '#9aa0ab', '#3a3d45']} positions={[0, 0.3, 0.65, 1]} />
       </Path>
       <Path path={bar} style="stroke" strokeWidth={0.8} color={EL.ink} />
-      {hi === 'ls.body' ? <HiMarker path={body} mm={hiMm(steelBox('lap'))} fill={false} /> : null}
+      {hi === 'ls.body' ? <HiMarker path={body.build()} mm={hiMm(steelBox('lap'))} fill={false} /> : null}
     </Group>
   );
 }

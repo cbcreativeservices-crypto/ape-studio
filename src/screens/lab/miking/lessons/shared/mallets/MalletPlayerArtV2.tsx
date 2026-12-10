@@ -90,11 +90,12 @@ export function malletGripPlans(L: Layout, yF: number, poses: MalletPair, who: C
 
 /** A mallet's shaft (a light wooden dowel, ≈ 10 mm) from `a` to `b` (world). */
 function Shaft({ a, b, proj, color }: { a: V3; b: V3; proj: (p: V3) => Pt; color: string }) {
-  const p = Skia.Path.Make();
+  const pB = Skia.PathBuilder.Make();
   const A = proj(a);
   const B = proj(b);
-  p.moveTo(A.u, A.v);
-  p.lineTo(B.u, B.v);
+  pB.moveTo(A.u, A.v);
+  pB.lineTo(B.u, B.v);
+  const p = pB.build();
   return (
     <Group>
       <Path path={p} style="stroke" strokeWidth={10} strokeCap="round" color="#3b2a17" opacity={0.85} />
@@ -165,16 +166,18 @@ function sleeveRoot(a: ArmPlan, t: Torso, back = 6): { clip: SkPath; behindOff: 
   const C = { u: edgeU, v: o.v + n.v * tC };
   const P1 = { u: C.u - n.u * DELTOID_R, v: C.v - n.v * DELTOID_R };
   const P2 = { u: C.u, v: C.v + DELTOID_R * 1.3 };
-  const half = Skia.Path.Make();
-  half.moveTo(o.u - n.u * far, o.v - n.v * far);
-  half.lineTo(P1.u, P1.v);
-  half.quadTo(C.u, C.v, P2.u, P2.v);
-  half.lineTo(P2.u + out * far, P2.v);
-  half.lineTo(P2.u + out * far, P2.v + far);
-  half.lineTo(o.u - n.u * far, P2.v + far);
-  half.close();
-  const plane = Skia.Path.Make();
-  plane.addRect(Skia.XYWHRect(s.u - far, s.v - far, 2 * far, 2 * far));
+  const halfB = Skia.PathBuilder.Make();
+  halfB.moveTo(o.u - n.u * far, o.v - n.v * far);
+  halfB.lineTo(P1.u, P1.v);
+  halfB.quadTo(C.u, C.v, P2.u, P2.v);
+  halfB.lineTo(P2.u + out * far, P2.v);
+  halfB.lineTo(P2.u + out * far, P2.v + far);
+  halfB.lineTo(o.u - n.u * far, P2.v + far);
+  halfB.close();
+  const half = halfB.build();
+  const planeB = Skia.PathBuilder.Make();
+  planeB.addRect(Skia.XYWHRect(s.u - far, s.v - far, 2 * far, 2 * far));
+  const plane = planeB.build();
   const behind = Skia.Path.MakeFromOp(plane, half, PathOp.Difference) ?? Skia.Path.Make();
   return {
     clip: Skia.Path.MakeFromOp(half, t.body, PathOp.Union) ?? half,

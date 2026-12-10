@@ -31,7 +31,7 @@ export function Mallet({ kind, grip, head, opacity = 1 }: { kind: MalletKind; gr
     const l = Math.hypot(dx, dy);
     const a = Math.atan2(dy, dx);
     // In the beater's own frame: x along the shaft (0 at the grip), y across.
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     if (kind === 'stick') {
       // A tapered stick: full at the butt, narrowing to the shoulder, then the tip.
       p.moveTo(0, -sz.shaftR);
@@ -44,10 +44,10 @@ export function Mallet({ kind, grip, head, opacity = 1 }: { kind: MalletKind; gr
     } else {
       p.addRRect(Skia.RRectXY(Skia.XYWHRect(0, -sz.shaftR, l - sz.headR * 0.6, sz.shaftR * 2), sz.shaftR, sz.shaftR));
     }
-    const h = Skia.Path.Make();
+    const h = Skia.PathBuilder.Make();
     h.moveTo(sz.shaftR * 2, -sz.shaftR * 0.45);
     h.lineTo(l * 0.8, -sz.shaftR * 0.45);
-    return { shaft: p, hi: h, ang: a, len: l };
+    return { shaft: p.build(), hi: h.build(), ang: a, len: l };
   }, [grip.x, grip.y, head.x, head.y, kind, sz.headR, sz.shaftR]);
   const r = sz.headR;
   return (

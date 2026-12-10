@@ -73,7 +73,7 @@ const PEAKS: number[] = [0, 1, 2].map((n) => barPeak(n));
 /** The bar's centre line bent in shape n by `amp` mm (+ = middle down). */
 const bentBar = (b: Bar, n: number, amp: number): SkPath => {
   'worklet';
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   const peak = PEAKS[n];
   const top: number[] = [];
   for (let i = 0; i <= N; i++) top.push(-amp * (SHAPES[n][i] / peak));
@@ -87,7 +87,7 @@ const bentBar = (b: Bar, n: number, amp: number): SkPath => {
     p.lineTo(u, b.yTop + b.t + top[i]);
   }
   p.close();
-  return p;
+  return p.build();
 };
 
 function arrow(p: SkPath, x0: number, y0: number, x1: number, y1: number, head: number) {
@@ -106,18 +106,18 @@ function Hardware({ o, damperUp }: { o: OneBar; damperUp: boolean }) {
   const t = o.tube;
   const look = LOOK[o.inst];
   const parts = useMemo(() => {
-    const tube = Skia.Path.Make();
-    const hi = Skia.Path.Make();
-    const cap = Skia.Path.Make();
+    const tube = Skia.PathBuilder.Make();
+    const hi = Skia.PathBuilder.Make();
+    const cap = Skia.PathBuilder.Make();
     if (t) {
       const r = t.kind === 'helmholtz' ? (t.depth ?? 150) / 2 : t.d / 2;
       tube.addRRect(Skia.RRectXY(Skia.XYWHRect(t.z - r, t.yTop, 2 * r, t.yBot - t.yTop), 6, 6));
       hi.addRect(Skia.XYWHRect(t.z - r * 0.62, t.yTop + 3, r * 0.4, t.yBot - t.yTop - 6));
       cap.addRect(Skia.XYWHRect(t.z - r, t.yBot - 9, 2 * r, 9));
     }
-    const box = Skia.Path.Make();
+    const box = Skia.PathBuilder.Make();
     if (o.caseBox) box.addRRect(Skia.RRectXY(Skia.XYWHRect(b.z - b.L / 2 - 40, b.yTop + b.t + 4, b.L + 80, 70), 6, 6));
-    return { tube, hi, cap, box };
+    return { tube: tube.build(), hi: hi.build(), cap: cap.build(), box: box.build() };
   }, [t, o.caseBox, b]);
   const cords = [NODE_FRAC, 1 - NODE_FRAC].map((f) => b.z - b.L / 2 + f * b.L);
   const dz = b.z - b.L / 2 + b.L * 0.93;
@@ -144,12 +144,12 @@ function Hardware({ o, damperUp }: { o: OneBar; damperUp: boolean }) {
       {/* Posts under the cords (the bar rests on the cord through its still points). */}
       {cords.map((u) => (
         <Group key={`c${u}`}>
-          <Path path={(() => { const p = Skia.Path.Make(); p.addRRect(Skia.RRectXY(Skia.XYWHRect(u - 3, b.yTop + b.t + 2, 6, 26), 2, 2)); return p; })()} color="#9aa0ab" />
+          <Path path={(() => { const p = Skia.PathBuilder.Make(); p.addRRect(Skia.RRectXY(Skia.XYWHRect(u - 3, b.yTop + b.t + 2, 6, 26), 2, 2)); return p.build(); })()} color="#9aa0ab" />
           <Circle cx={u} cy={b.yTop + b.t / 2} r={Math.max(2.2, b.t * 0.22)} color="#d8c9a8" />
         </Group>
       ))}
       {o.damper ? (
-        <Path path={(() => { const p = Skia.Path.Make(); p.addRRect(Skia.RRectXY(Skia.XYWHRect(dz - 18, b.yTop + b.t + (damperUp ? 0 : 16), 36, 22), 5, 5)); return p; })()}>
+        <Path path={(() => { const p = Skia.PathBuilder.Make(); p.addRRect(Skia.RRectXY(Skia.XYWHRect(dz - 18, b.yTop + b.t + (damperUp ? 0 : 16), 36, 22), 5, 5)); return p.build(); })()}>
           <LinearGradient start={vec(0, b.yTop)} end={vec(0, b.yTop + 40)} colors={FELT} />
         </Path>
       ) : null}
@@ -199,7 +199,7 @@ export function BarStrike({ w, h, o, reveal, shown, damperUp, accessibilityLabel
   const o3 = useDerivedValue(() => clamp01(reveal.value - 2));
   const o4 = useDerivedValue(() => clamp01(reveal.value - 3));
   const paths = useMemo(() => {
-    const mallet = Skia.Path.Make();
+    const mallet = Skia.PathBuilder.Make();
     const hx = b.z;
     const hy = b.yTop - headR;
     // From the player's side at the keyboards' stroke angle, its real length
@@ -210,7 +210,7 @@ export function BarStrike({ w, h, o, reveal, shown, damperUp, accessibilityLabel
     mallet.lineTo(hx, hy);
     const strike = Skia.Path.Make();
     arrow(strike, hx - 70, hy - 120, hx - 12, hy - 22, 18);
-    const nodes = Skia.Path.Make();
+    const nodes = Skia.PathBuilder.Make();
     for (const f of [NODE_FRAC, 1 - NODE_FRAC]) {
       const u = b.z - b.L / 2 + f * b.L;
       nodes.moveTo(u, b.yTop - 60);
@@ -223,15 +223,15 @@ export function BarStrike({ w, h, o, reveal, shown, damperUp, accessibilityLabel
       arrow(air, t.z - r * 0.5, t.yTop + 44, t.z - r * 0.5, t.yTop + 12, 10);
       arrow(air, t.z + r * 0.5, t.yTop + 44, t.z + r * 0.5, t.yTop + 12, 10);
     }
-    const out = Skia.Path.Make();
+    const out = Skia.PathBuilder.Make();
     for (const r of [70, 115, 160]) out.addArc(Skia.XYWHRect(b.z - r, b.yTop - r, 2 * r, 2 * r), 205, 130);
     if (t) for (const r of [50, 85]) out.addArc(Skia.XYWHRect(t.z - r - 40, t.yTop - r * 0.4, 2 * r, 2 * r), 120, 60);
-    const press = Skia.Path.Make();
+    const press = Skia.PathBuilder.Make();
     if (t) {
       const r = t.kind === 'helmholtz' ? (t.depth ?? 150) / 2 : t.d / 2;
       press.addRect(Skia.XYWHRect(t.z - r + 3, t.yTop + 3, 2 * r - 6, t.yBot - t.yTop - 6));
     }
-    return { mallet, strike, nodes, air, out, press, hx, hy };
+    return { mallet: mallet.build(), strike, nodes: nodes.build(), air, out: out.build(), press: press.build(), hx, hy };
   }, [b, t, headR]);
 
   const labels: StaticLabel[] = [];
@@ -302,7 +302,7 @@ export function BarShapes({ w, h, o, shape, swing, strike, accessibilityLabel }:
   const path = useMemo(() => bentBar(b, shape, amp), [b, shape, amp]);
   const rest = useMemo(() => bentBar(b, shape, 0), [b, shape]);
   const nodes = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const s = SHAPES[shape];
     for (let i = 1; i <= N; i++) {
       if (s[i - 1] * s[i] < 0) {
@@ -312,7 +312,7 @@ export function BarShapes({ w, h, o, shape, swing, strike, accessibilityLabel }:
         p.lineTo(u, box.v1 - 20);
       }
     }
-    return p;
+    return p.build();
   }, [b, shape, box]);
   const su = b.z - b.L / 2 + strike * b.L;
   const labels: StaticLabel[] = [
@@ -379,7 +379,7 @@ export function TubeAir({ w, h, o, swing, accessibilityLabel }: { w: number; h: 
         <Group transform={[{ translateX: xf.ox }, { translateY: xf.oy }, { scale: xf.s }]}>
           <Hardware o={o} damperUp={false} />
           {t ? (
-            <Path path={(() => { const p = Skia.Path.Make(); const r = t.kind === 'helmholtz' ? (t.depth ?? 150) / 2 : t.d / 2; p.addRect(Skia.XYWHRect(t.z - r + 3, t.yTop + 3, 2 * r - 6, t.yBot - t.yTop - 6)); return p; })()}>
+            <Path path={(() => { const p = Skia.PathBuilder.Make(); const r = t.kind === 'helmholtz' ? (t.depth ?? 150) / 2 : t.d / 2; p.addRect(Skia.XYWHRect(t.z - r + 3, t.yTop + 3, 2 * r - 6, t.yBot - t.yTop - 6)); return p.build(); })()}>
               <LinearGradient start={vec(0, t.yTop)} end={vec(0, t.yBot)} colors={['rgba(111,168,255,0.0)', `rgba(111,168,255,${(0.08 + 0.4 * tint).toFixed(3)})`]} />
             </Path>
           ) : null}
@@ -403,14 +403,14 @@ export function FanValve({ w, h, o, angle, accessibilityLabel }: { w: number; h:
   const shaftY = t ? t.yTop + 9 : 0;
   const R = t ? t.d * 0.45 : 20;
   const disc = useDerivedValue(() => {
-    const p = Skia.Path.Make();
-    if (!t) return p;
+    const p = Skia.PathBuilder.Make();
+    if (!t) return p.build();
     const a = angle.value;
     const dx = Math.cos(a) * R;
     const dy = Math.sin(a) * R;
     p.moveTo(t.z - dx, shaftY - dy);
     p.lineTo(t.z + dx, shaftY + dy);
-    return p;
+    return p.build();
   });
   // How open the mouth is: 1 − |cos a| (flat = closed, edge-on = open).
   const openGlow = useDerivedValue(() => 0.12 + 0.55 * (1 - Math.abs(Math.cos(angle.value))));
@@ -426,12 +426,12 @@ export function FanValve({ w, h, o, angle, accessibilityLabel }: { w: number; h:
         <Group transform={[{ translateX: xf.ox }, { translateY: xf.oy }, { scale: xf.s }]}>
           {t ? (
             <>
-              <Path path={(() => { const p = Skia.Path.Make(); p.addRect(Skia.XYWHRect(t.z - t.d / 2, t.yTop, t.d, box.v1 - t.yTop + 20)); return p; })()}>
+              <Path path={(() => { const p = Skia.PathBuilder.Make(); p.addRect(Skia.XYWHRect(t.z - t.d / 2, t.yTop, t.d, box.v1 - t.yTop + 20)); return p.build(); })()}>
                 <LinearGradient start={vec(t.z - t.d / 2, 0)} end={vec(t.z + t.d / 2, 0)} colors={[look.tube[1], look.tube[0], look.tube[1], look.tube[2]]} />
               </Path>
               {/* The mouth glows as the disc turns edge-on (open). */}
               <Group opacity={openGlow}>
-                <Path path={(() => { const p = Skia.Path.Make(); p.addOval(Skia.XYWHRect(t.z - t.d * 0.6, t.yTop - 40, t.d * 1.2, 80)); return p; })()} color={AIR}>
+                <Path path={(() => { const p = Skia.PathBuilder.Make(); p.addOval(Skia.XYWHRect(t.z - t.d * 0.6, t.yTop - 40, t.d * 1.2, 80), false, 1); return p.build(); })()} color={AIR}>
                   <BlurMask blur={14} style="normal" />
                 </Path>
               </Group>

@@ -24,12 +24,12 @@ import { standPoses, type Stander } from './standing.ts';
 import { SEAT_Y, type Talker } from './talkerPose.ts';
 
 function mouthPath() {
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   p.moveTo(1.5, -2.5);
   p.cubicTo(-4, -4.5, -11, -3.5, -14, 0);
   p.cubicTo(-11, 3.5, -4, 4.5, 1.5, 2.5);
   p.close();
-  return p;
+  return p.build();
 }
 const MOUTH = mouthPath();
 

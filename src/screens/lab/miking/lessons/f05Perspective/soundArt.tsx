@@ -42,7 +42,7 @@ export function NearFarKeys({ w, h, mode, swing, accessibilityLabel }: { w: numb
   const room = pose('f05.room').p;
   const g = useMemo(() => {
     const mic = near ? close : room;
-    const direct = Skia.Path.Make();
+    const direct = Skia.PathBuilder.Make();
     direct.moveTo(0, kz);
     direct.lineTo(mic.x, mic.z);
     // Reflections: the image of the keys in each wall, the straight line from
@@ -58,12 +58,12 @@ export function NearFarKeys({ w, h, mode, swing, accessibilityLabel }: { w: numb
     };
     via({ x: 2 * BACK_X, z: kz }, 'x');
     via({ x: 0, z: 2 * SIDE_Z - kz }, 'z');
-    const walls = Skia.Path.Make();
+    const walls = Skia.PathBuilder.Make();
     walls.moveTo(BACK_X, BOX.v0);
     walls.lineTo(BACK_X, BOX.v1);
     walls.moveTo(BOX.u0, SIDE_Z);
     walls.lineTo(BOX.u1, SIDE_Z);
-    return { direct, refl, walls };
+    return { direct: direct.build(), refl, walls: walls.build() };
   }, [near, kz, close, room]);
   const micRot = (p: { x: number; z: number }) => Math.atan2(-(kz - p.z), -(0 - p.x)) - Math.PI / 2;
   const labels: StaticLabel[] = [

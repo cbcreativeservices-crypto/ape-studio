@@ -91,16 +91,16 @@ function KitTop() {
  *  nested louvre rings and the dark core (a 600 mm module, in mm). */
 function DiffuserTop() {
   const p = useMemo(() => {
-    const rings = Skia.Path.Make();
+    const rings = Skia.PathBuilder.Make();
     for (const s of [250, 190, 130]) rings.addRRect(Skia.RRectXY(Skia.XYWHRect(-s, -s, s * 2, s * 2), 14, 14));
-    const frame = Skia.Path.Make();
+    const frame = Skia.PathBuilder.Make();
     frame.addRRect(Skia.RRectXY(Skia.XYWHRect(-300, -300, 600, 600), 24, 24));
-    const diag = Skia.Path.Make();
+    const diag = Skia.PathBuilder.Make();
     for (const [x, y] of [[-1, -1], [1, -1], [1, 1], [-1, 1]] as const) {
       diag.moveTo(x * 70, y * 70);
       diag.lineTo(x * 250, y * 250);
     }
-    return { rings, frame, diag };
+    return { rings: rings.build(), frame: frame.build(), diag: diag.build() };
   }, []);
   return (
     <Group>
@@ -119,14 +119,14 @@ function DiffuserTop() {
  *  face toward +y: the cut poché with its hatch. In mm. */
 function WallTop() {
   const p = useMemo(() => {
-    const body = Skia.Path.Make();
+    const body = Skia.PathBuilder.Make();
     body.addRect(Skia.XYWHRect(-700, -120, 1400, 240));
-    const hatch = Skia.Path.Make();
+    const hatch = Skia.PathBuilder.Make();
     for (let x = -940; x < 700; x += 70) {
       hatch.moveTo(x, 120);
       hatch.lineTo(x + 240, -120);
     }
-    return { body, hatch };
+    return { body: body.build(), hatch: hatch.build() };
   }, []);
   return (
     <Group>
@@ -157,7 +157,7 @@ export function PolarStage({ w, h, pattern, verdictFor }: { w: number; h: number
   const R = Math.max(54, Math.min(76, (w / 2 - 50) / 1.74));
 
   const patternPath = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const N = 180;
     for (let i = 0; i <= N; i++) {
       const th = (i / N) * Math.PI * 2;
@@ -168,7 +168,7 @@ export function PolarStage({ w, h, pattern, verdictFor }: { w: number; h: number
       else p.lineTo(x, y);
     }
     p.close();
-    return p;
+    return p.build();
   }, [pattern, R, cx, cy]);
 
   const places = STAGE_SOURCES.map((s) => {

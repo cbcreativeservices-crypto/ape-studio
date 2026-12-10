@@ -68,7 +68,7 @@ export type SaxSettingConfig = SaxPlanLayout & {
 function swingPlan(P: SaxPosture) {
   const s = swingShape(P);
   if (s.kind !== 'sector') return make();
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   const n = 24;
   for (let i = 0; i <= n; i++) {
     const a = s.a0 + ((s.a1 - s.a0) * i) / n;
@@ -82,7 +82,7 @@ function swingPlan(P: SaxPosture) {
     p.lineTo(s.c.x + s.r0 * Math.cos(a), s.c.z + s.r0 * Math.sin(a));
   }
   p.close();
-  return p;
+  return p.build();
 }
 
 export function SaxPlan({ w, h, cfg, box, scene, wedges, items, highlight, onTap, accessibilityLabel }: { w: number; h: number; cfg: SaxSettingConfig; box: ViewBox; scene: 'kit' | 'stage' | 'studio'; wedges: readonly Wedge[]; items: readonly SettingItem[]; highlight: string | null; onTap: (id: string) => void; accessibilityLabel: string }) {
@@ -94,13 +94,13 @@ export function SaxPlan({ w, h, cfg, box, scene, wedges, items, highlight, onTap
   const sweep = useMemo(() => swingPlan(self), [self]);
   // A plan is drawn small: the hatch's lines are spaced and weighted for it.
   const hatch = useMemo(() => {
-    const p = make();
+    const p = Skia.PathBuilder.Make();
     const span = box.u1 - box.u0 + (box.v1 - box.v0);
     for (let d = 0; d < span; d += 70) {
       p.moveTo(box.u0 + d, box.v0);
       p.lineTo(box.u0 + d - (box.v1 - box.v0), box.v1);
     }
-    return p;
+    return p.build();
   }, [box]);
   const shown = saxShown(cfg, scene);
   // (cast figures 2026-11-26) the plan's neighbors: never a person already on the plan — the kit's drummer, the
@@ -112,20 +112,20 @@ export function SaxPlan({ w, h, cfg, box, scene, wedges, items, highlight, onTap
     return planPeople(fixed, near);
   }, [cfg.objects, self]);
   const floor = useMemo(() => {
-    const p = make();
+    const p = Skia.PathBuilder.Make();
     p.addRect(Skia.XYWHRect(box.u0, box.v0, box.u1 - box.u0, box.v1 - box.v0));
-    return p;
+    return p.build();
   }, [box]);
   const room = useMemo(() => {
-    const p = make();
+    const p = Skia.PathBuilder.Make();
     p.addRect(Skia.XYWHRect(box.u0 + 60, box.v0 + 60, box.u1 - box.u0 - 120, box.v1 - box.v0 - 120));
-    return p;
+    return p.build();
   }, [box]);
   const edge = useMemo(() => {
-    const p = make();
+    const p = Skia.PathBuilder.Make();
     p.moveTo(box.u1 - 220, box.v0);
     p.lineTo(box.u1 - 220, box.v1);
-    return p;
+    return p.build();
   }, [box]);
   // Collision pass 2026-10-15: every object's footprint (saxPlanModel) —
   // the words keep clear of them, each name beside its own object (or in
@@ -168,9 +168,9 @@ export function SaxPlan({ w, h, cfg, box, scene, wedges, items, highlight, onTap
     const at = sel ? mid(sel) : wd ? { u: wd.x, v: wd.z } : null;
     const r = sel ? sel.r : 330;
     if (!at) return null;
-    const p = make();
+    const p = Skia.PathBuilder.Make();
     p.addCircle(at.u, at.v, r + 40);
-    return p;
+    return p.build();
   })();
   return (
     <View style={{ width: w, height: h }}>

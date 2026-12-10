@@ -318,7 +318,7 @@ export function Basin({ view, splash = true }: { view: ViewId; splash?: boolean 
       <Path path={g.water}>
         {view === 'top' ? <RadialGradient c={vec(-40, -40)} r={R} colors={['#9fd2f0', '#4c8fb8', '#235a7e']} /> : <LinearGradient start={vec(0, 0)} end={vec(0, w)} colors={['#9fd2f0', '#4c8fb8', '#235a7e']} />}
       </Path>
-      {view === 'side' ? <Path path={Skia.Path.Make().moveTo(-R + 14, 0).lineTo(R - 14, 0)} style="stroke" strokeWidth={3} color="#d9f0ff" opacity={0.9} /> : null}
+      {view === 'side' ? <Path path={Skia.PathBuilder.Make().moveTo(-R + 14, 0).lineTo(R - 14, 0).build()} style="stroke" strokeWidth={3} color="#d9f0ff" opacity={0.9} /> : null}
       {view === 'top' && splash ? (
         <Path path={g.env} style="stroke" strokeWidth={6} color="#6fa8ff" opacity={0.8}>
           <DashPathEffect intervals={[16, 12]} />

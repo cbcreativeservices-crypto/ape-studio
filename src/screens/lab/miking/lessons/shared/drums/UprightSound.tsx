@@ -51,14 +51,14 @@ const PROFILE: number[] = Array.from({ length: N + 1 }, (_, i) => lowestProfile(
 /** A flat head's outline at plane y0, displaced by `amp` mm (down = +). */
 function headPath(R: number, y0: number, amp: number): SkPath {
   'worklet';
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   for (let i = 0; i <= N; i++) {
     const x = -R + (2 * R * i) / N;
     const y = y0 + amp * PROFILE[i];
     if (i === 0) p.moveTo(x, y);
     else p.lineTo(x, y);
   }
-  return p;
+  return p.build();
 }
 function headFill(R: number, y0: number, amp: number): SkPath {
   'worklet';
@@ -71,7 +71,7 @@ function headFill(R: number, y0: number, amp: number): SkPath {
 /** The wire set, a band following the head's shape at `amp` (its length L). */
 function wiresPath(L: number, R: number, y0: number, amp: number): SkPath {
   'worklet';
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   const n = 24;
   for (let i = 0; i <= n; i++) {
     const x = -L / 2 + (L * i) / n;
@@ -80,7 +80,7 @@ function wiresPath(L: number, R: number, y0: number, amp: number): SkPath {
     if (i === 0) p.moveTo(x, y);
     else p.lineTo(x, y);
   }
-  return p;
+  return p.build();
 }
 
 function arrow(p: SkPath, x0: number, y0: number, x1: number, y1: number, head = 16) {

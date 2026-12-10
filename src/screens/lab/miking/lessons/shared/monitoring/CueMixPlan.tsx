@@ -27,14 +27,14 @@ export const CUE_FEED_COLOR = '#5fb3d9';
 const PHONES_COLOR = '#c3c7cf';
 
 function rr(x0: number, y0: number, x1: number, y1: number, r: number): SkPath {
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   p.addRRect(Skia.RRectXY(Skia.XYWHRect(Math.min(x0, x1), Math.min(y0, y1), Math.abs(x1 - x0), Math.abs(y1 - y0)), r, r));
-  return p;
+  return p.build();
 }
 function polyline(pts: readonly PlanPt[]): SkPath {
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   pts.forEach((q, i) => (i === 0 ? p.moveTo(q.u, q.v) : p.lineTo(q.u, q.v)));
-  return p;
+  return p.build();
 }
 
 /** One personal mixer in its local frame (front = +x, toward the performer). */
@@ -98,12 +98,12 @@ function StandBase({ at }: { at: PlanPt }) {
 function PhonesTop({ s }: { s: CueStation }) {
   const g = useMemo(() => {
     const [a, b] = cueCups(s);
-    const band = Skia.Path.Make();
+    const band = Skia.PathBuilder.Make();
     const bu = -Math.cos(s.facing) * 30;
     const bv = -Math.sin(s.facing) * 30;
     band.moveTo(a.u, a.v);
     band.quadTo(s.head.u + bu, s.head.v + bv, b.u, b.v);
-    return { a, b, band };
+    return { a, b, band: band.build() };
   }, [s]);
   const deg = s.facing;
   const cup = (c: PlanPt, k: number) => (
@@ -132,10 +132,10 @@ function PhonesTop({ s }: { s: CueStation }) {
 function PhonesFront({ at }: { at: PlanPt }) {
   const g = useMemo(() => {
     const F = PHONES_FRONT;
-    const band = Skia.Path.Make();
+    const band = Skia.PathBuilder.Make();
     band.moveTo(-F.cupU, F.cupTop - 18);
     band.cubicTo(-F.cupU, F.bandTop - 4, F.cupU, F.bandTop - 4, F.cupU, F.cupTop - 18);
-    const pad = Skia.Path.Make();
+    const pad = Skia.PathBuilder.Make();
     pad.moveTo(-F.cupU * 0.62, F.bandTop + 26);
     pad.cubicTo(-F.cupU * 0.4, F.bandTop + 8, F.cupU * 0.4, F.bandTop + 8, F.cupU * 0.62, F.bandTop + 26);
     const cups = [-1, 1].map((k) => {
@@ -146,7 +146,7 @@ function PhonesFront({ at }: { at: PlanPt }) {
       const slider = rr(cx - 6, F.cupTop - 24, cx + 6, F.cupTop + 4, 4);
       return { shell, cushion, slider, cx };
     });
-    return { band, pad, cups, F };
+    return { band: band.build(), pad: pad.build(), cups, F };
   }, []);
   return (
     <Group transform={[{ translateX: at.u }, { translateY: at.v }]}>
@@ -201,10 +201,10 @@ export function CueMixPlan({ rig }: { rig: CueRig }) {
   const cords = useMemo(
     () =>
       rig.stations.flatMap(cueStationPhones).map((c) => {
-        const p = Skia.Path.Make();
+        const p = Skia.PathBuilder.Make();
         p.moveTo(c.pts[0].u, c.pts[0].v);
         p.quadTo(c.pts[1].u, c.pts[1].v, c.pts[2].u, c.pts[2].v);
-        return p;
+        return p.build();
       }),
     [rig],
   );

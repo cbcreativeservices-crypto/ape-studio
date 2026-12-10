@@ -100,7 +100,7 @@ function headDisc(cx: number, cy: number, r: number, coated = true) {
   );
 }
 function cymbal(cx: number, cy: number, r: number) {
-  const lathe = make();
+  const lathe = Skia.PathBuilder.Make();
   for (let q = r * 0.3; q < r - 4; q += 10) lathe.addCircle(cx, cy, q);
   return (
     <Group key={`c${cx}:${cy}`}>
@@ -110,7 +110,7 @@ function cymbal(cx: number, cy: number, r: number) {
       <Circle cx={cx} cy={cy} r={r}>
         <RadialGradient c={vec(cx - r * 0.4, cy - r * 0.45)} r={r * 1.7} colors={['#ffe9a8', '#d6a84a', '#8a6420', '#3d2a08']} />
       </Circle>
-      <Path path={lathe} style="stroke" strokeWidth={1} color="#5a4010" opacity={0.35} />
+      <Path path={lathe.build()} style="stroke" strokeWidth={1} color="#5a4010" opacity={0.35} />
       <Circle cx={cx} cy={cy} r={r * 0.2} color="#b58a34" />
       <Circle cx={cx} cy={cy} r={6} color="#2a2c32" />
     </Group>
@@ -119,16 +119,16 @@ function cymbal(cx: number, cy: number, r: number) {
 function cabinet(cx: number, cy: number, w: number, d: number, face: number, grille = true) {
   return (
     <Group key={`k${cx}:${cy}`} transform={[{ translateX: cx }, { translateY: cy }, { rotate: face }]}>
-      <Path path={(() => { const p = make(); p.addRRect(Skia.RRectXY(Skia.XYWHRect(-d / 2 + 12, -w / 2 + 16, d, w), 14, 14)); return p; })()} color="#000" opacity={0.55}>
+      <Path path={(() => { const p = Skia.PathBuilder.Make(); p.addRRect(Skia.RRectXY(Skia.XYWHRect(-d / 2 + 12, -w / 2 + 16, d, w), 14, 14)); return p.build(); })()} color="#000" opacity={0.55}>
         <BlurMask blur={14} style="normal" />
       </Path>
-      <Path path={(() => { const p = make(); p.addRRect(Skia.RRectXY(Skia.XYWHRect(-d / 2, -w / 2, d, w), 14, 14)); return p; })()}>
+      <Path path={(() => { const p = Skia.PathBuilder.Make(); p.addRRect(Skia.RRectXY(Skia.XYWHRect(-d / 2, -w / 2, d, w), 14, 14)); return p.build(); })()}>
         <LinearGradient start={vec(-d / 2, -w / 2)} end={vec(d / 2, w / 2)} colors={['#3b3e46', '#24262c', '#15161a']} />
       </Path>
       {grille ? (
-        <Path path={(() => { const p = make(); p.addRRect(Skia.RRectXY(Skia.XYWHRect(d / 2 - 26, -w / 2 + 14, 18, w - 28), 6, 6)); return p; })()} color="#0c0d10" />
+        <Path path={(() => { const p = Skia.PathBuilder.Make(); p.addRRect(Skia.RRectXY(Skia.XYWHRect(d / 2 - 26, -w / 2 + 14, 18, w - 28), 6, 6)); return p.build(); })()} color="#0c0d10" />
       ) : null}
-      <Path path={(() => { const p = make(); p.addRRect(Skia.RRectXY(Skia.XYWHRect(-d / 2, -w / 2, d, w), 14, 14)); return p; })()} style="stroke" strokeWidth={3} color="#70747f" />
+      <Path path={(() => { const p = Skia.PathBuilder.Make(); p.addRRect(Skia.RRectXY(Skia.XYWHRect(-d / 2, -w / 2, d, w), 14, 14)); return p.build(); })()} style="stroke" strokeWidth={3} color="#70747f" />
     </Group>
   );
 }
@@ -187,21 +187,21 @@ function Thing({ t, Drums, variant, box, turnDrums, v2 = false, who, ptPerMm }: 
         return <PlayerTopV2 player={handDrumPlayer(t.u, t.v)} who={who ?? castFor('plan.handDrums')} />;
       // A player seen from above: shoulders, arms reaching forward, head.
       const P = PLAYER_TOP;
-      const sh = make();
-      sh.addOval(Skia.XYWHRect(t.u - P.back, t.v - P.half, 2 * P.back, 2 * P.half));
-      const arms = make();
+      const sh = Skia.PathBuilder.Make();
+      sh.addOval(Skia.XYWHRect(t.u - P.back, t.v - P.half, 2 * P.back, 2 * P.half), false, 1);
+      const arms = Skia.PathBuilder.Make();
       arms.moveTo(t.u + P.arm.u0, t.v - P.arm.v);
       arms.quadTo(t.u + 190, t.v - 200, t.u + P.arm.u1, t.v - 150);
       arms.moveTo(t.u + P.arm.u0, t.v + P.arm.v);
       arms.quadTo(t.u + 190, t.v + 200, t.u + P.arm.u1, t.v + 150);
       return (
         <Group>
-          <Path path={sh} color="#000" opacity={0.5}>
+          <Path path={sh.build()} color="#000" opacity={0.5}>
             <BlurMask blur={14} style="normal" />
           </Path>
-          <Path path={arms} style="stroke" strokeWidth={P.arm.w} strokeCap="round" color="#2d3a52" />
-          <Path path={arms} style="stroke" strokeWidth={P.arm.w - 16} strokeCap="round" color="#3f5276" />
-          <Path path={sh}>
+          <Path path={arms.build()} style="stroke" strokeWidth={P.arm.w} strokeCap="round" color="#2d3a52" />
+          <Path path={arms.build()} style="stroke" strokeWidth={P.arm.w - 16} strokeCap="round" color="#3f5276" />
+          <Path path={sh.build()}>
             <LinearGradient start={vec(t.u - P.back, t.v - P.half)} end={vec(t.u + P.back, t.v + P.half)} colors={['#5a6e96', '#3f5276', '#26324a']} />
           </Path>
           {/* The head: the figure's own skin silhouette from above (head fix
@@ -235,39 +235,39 @@ function Thing({ t, Drums, variant, box, turnDrums, v2 = false, who, ptPerMm }: 
       );
     case 'keys': {
       const K = KEYS_TOP;
-      const keys = make();
+      const keys = Skia.PathBuilder.Make();
       for (let k = 0; k < K.keys; k++) keys.addRect(Skia.XYWHRect(t.u - (K.keys * K.keyW) / 2 + k * K.keyW, t.v - 60, K.keyW - 5, 120));
       // The player's bench (no figure: the headphones rest on it in a studio).
       const b = keysBench(t);
-      const bench = make();
+      const bench = Skia.PathBuilder.Make();
       bench.addRRect(Skia.RRectXY(Skia.XYWHRect(b.u - K.bench.w / 2, b.v - K.bench.d / 2, K.bench.w, K.bench.d), 40, 40));
       return (
         <Group>
           {cabinet(t.u, t.v, K.w, K.d, Math.PI / 2, false)}
-          <Path path={keys} color="#eceef2" />
-          <Path path={bench}>
+          <Path path={keys.build()} color="#eceef2" />
+          <Path path={bench.build()}>
             <LinearGradient start={vec(b.u - K.bench.w / 2, b.v - K.bench.d / 2)} end={vec(b.u + K.bench.w / 2, b.v + K.bench.d / 2)} colors={['#3b2f2a', '#241c19', '#130f0d']} />
           </Path>
-          <Path path={bench} style="stroke" strokeWidth={4} color="#5a4a40" />
+          <Path path={bench.build()} style="stroke" strokeWidth={4} color="#5a4a40" />
         </Group>
       );
     }
     case 'micstand': {
       const M = MICSTAND_TOP;
-      const legs = make();
+      const legs = Skia.PathBuilder.Make();
       for (const a of micLegAngles()) {
         legs.moveTo(t.u, t.v);
         legs.lineTo(t.u + Math.cos(a) * M.leg, t.v + Math.sin(a) * M.leg);
       }
-      const boom = make();
+      const boom = Skia.PathBuilder.Make();
       boom.moveTo(t.u, t.v);
       boom.lineTo(t.u - M.boom, t.v);
       const mu = t.u - M.boom - 20;
       return (
         <Group>
-          <Path path={legs} style="stroke" strokeWidth={M.legW} strokeCap="round" color={INK} />
-          <Path path={legs} style="stroke" strokeWidth={M.legW - 7} strokeCap="round" color="#5b5f69" />
-          <Path path={boom} style="stroke" strokeWidth={16} strokeCap="round" color="#4d515b" />
+          <Path path={legs.build()} style="stroke" strokeWidth={M.legW} strokeCap="round" color={INK} />
+          <Path path={legs.build()} style="stroke" strokeWidth={M.legW - 7} strokeCap="round" color="#5b5f69" />
+          <Path path={boom.build()} style="stroke" strokeWidth={16} strokeCap="round" color="#4d515b" />
           <Circle cx={mu} cy={t.v} r={M.mic}>
             <RadialGradient c={vec(mu - 12, t.v - 12)} r={M.mic + 12} colors={['#9ba1ac', '#4c515b', '#1b1d22']} />
           </Circle>
@@ -279,7 +279,7 @@ function Thing({ t, Drums, variant, box, turnDrums, v2 = false, who, ptPerMm }: 
       return (
         <Group>
           {P.heads.map((h) => headDisc(t.u + h.u, t.v + h.v, h.r, false))}
-          <Path path={(() => { const p = make(); P.bell.forEach((b, i) => (i ? p.lineTo(t.u + b.u, t.v + b.v) : p.moveTo(t.u + b.u, t.v + b.v))); p.close(); return p; })()}>
+          <Path path={(() => { const p = Skia.PathBuilder.Make(); P.bell.forEach((b, i) => (i ? p.lineTo(t.u + b.u, t.v + b.v) : p.moveTo(t.u + b.u, t.v + b.v))); p.close(); return p.build(); })()}>
             <LinearGradient start={vec(t.u + 110, t.v - 120)} end={vec(t.u + 240, t.v - 20)} colors={['#6b707b', '#2a2c32', '#121317']} />
           </Path>
         </Group>
@@ -289,10 +289,10 @@ function Thing({ t, Drums, variant, box, turnDrums, v2 = false, who, ptPerMm }: 
       // The deck's downstage edge (dashed) and the way to the house beyond it
       // (owner 2026-10-15: the audience is an off-plan DIRECTION here — a
       // half-metre strip past the lip is no audience floor).
-      const lip = make();
+      const lip = Skia.PathBuilder.Make();
       lip.moveTo(t.u, box.v0 + 40);
       lip.lineTo(t.u, box.v1 - 40);
-      const arrows = make();
+      const arrows = Skia.PathBuilder.Make();
       const H = box.v1 - box.v0;
       for (const v of [box.v0 + H * 0.22, box.v1 - H * 0.22]) {
         arrows.moveTo(t.u + 90, v);
@@ -303,10 +303,10 @@ function Thing({ t, Drums, variant, box, turnDrums, v2 = false, who, ptPerMm }: 
       }
       return (
         <Group>
-          <Path path={lip} style="stroke" strokeWidth={8} color="#5d616c">
+          <Path path={lip.build()} style="stroke" strokeWidth={8} color="#5d616c">
             <DashPathEffect intervals={[40, 26]} />
           </Path>
-          <Path path={arrows} style="stroke" strokeWidth={14} color="#aab0bd" strokeCap="round" strokeJoin="round" />
+          <Path path={arrows.build()} style="stroke" strokeWidth={14} color="#aab0bd" strokeCap="round" strokeJoin="round" />
           {/* The PA stacks on the deck's downstage corners, facing the audience. */}
           {paStacks(t, box).map((p) => cabinet(p.u, p.v, PA_TOP.w, PA_TOP.d, 0))}
         </Group>
@@ -353,11 +353,13 @@ export function HandPlan({ w, h, scene, variant, Drums, turnDrums, things, box, 
   // inset by ROOM_INSET), so nothing in the room stands on it.
   const walls = useMemo(() => {
     const r = planRoom(box);
-    const outer: SkPath = make();
-    outer.addRect(Skia.XYWHRect(r.u0 - ROOM_WALL / 2, r.v0 - ROOM_WALL / 2, r.u1 - r.u0 + ROOM_WALL, r.v1 - r.v0 + ROOM_WALL));
-    const inner: SkPath = make();
-    inner.addRect(Skia.XYWHRect(r.u0 - 4, r.v0 - 4, r.u1 - r.u0 + 8, r.v1 - r.v0 + 8));
-    return { outer, inner };
+    const outerB = Skia.PathBuilder.Make();
+    outerB.addRect(Skia.XYWHRect(r.u0 - ROOM_WALL / 2, r.v0 - ROOM_WALL / 2, r.u1 - r.u0 + ROOM_WALL, r.v1 - r.v0 + ROOM_WALL));
+    const outer: SkPath = outerB.build();
+    const innerB = Skia.PathBuilder.Make();
+    innerB.addRect(Skia.XYWHRect(r.u0 - 4, r.v0 - 4, r.u1 - r.u0 + 8, r.v1 - r.v0 + 8));
+    const inner: SkPath = innerB.build();
+    return { outer: outerB.build(), inner: innerB.build() };
   }, [box]);
   // Collision pass 2026-10-15: the studio's headphone mix; the words kept
   // clear of every object (and of the studio's walls), each pointing back at

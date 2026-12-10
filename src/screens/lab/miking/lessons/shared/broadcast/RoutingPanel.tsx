@@ -310,12 +310,12 @@ function Device({ id, x, y, lit, bad }: { id: DestId | 'laptop' | 'talkback' | '
  *  strips (gain and EQ knobs over a long-throw fader), the master section. */
 function Console({ h }: { h: number }) {
   const p = useMemo(() => {
-    const body = make();
-    const bridge = make();
-    const knobs = make();
-    const caps = make();
-    const slots = make();
-    const leds = make();
+    const body = Skia.PathBuilder.Make();
+    const bridge = Skia.PathBuilder.Make();
+    const knobs = Skia.PathBuilder.Make();
+    const caps = Skia.PathBuilder.Make();
+    const slots = Skia.PathBuilder.Make();
+    const leds = Skia.PathBuilder.Make();
     const y0 = h * 0.18;
     const y1 = h * 0.82;
     body.addRRect(Skia.RRectXY(Skia.XYWHRect(MIX.x0, y0, MIX.x1 - MIX.x0, y1 - y0), 10, 10));
@@ -328,7 +328,7 @@ function Console({ h }: { h: number }) {
       slots.lineTo(x, y1 - 16);
       caps.addRRect(Skia.RRectXY(Skia.XYWHRect(x - 9, y0 + 126 + (y1 - y0 - 160) * (0.35 + (k % 3) * 0.12), 18, 24), 3, 3));
     }
-    return { body, bridge, knobs, caps, slots, leds };
+    return { body: body.build(), bridge: bridge.build(), knobs: knobs.build(), caps: caps.build(), slots: slots.build(), leds: leds.build() };
   }, [h]);
   const b = p.body.getBounds();
   return (

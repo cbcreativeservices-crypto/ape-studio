@@ -189,7 +189,7 @@ function shellParts(view: ViewId) {
 
 function pillowSide(): SkPath {
   const { x0, x1, top, bottom } = G.pillow;
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   // A cushion inside the model's box: soft ends, a gently uneven top.
   p.moveTo(x0 + 12, bottom);
   p.cubicTo(x0 + 2, bottom - 8, x0 + 2, top + 34, x0 + 20, top + 14);
@@ -197,7 +197,7 @@ function pillowSide(): SkPath {
   p.cubicTo(x1 - 100, top + 1, x1 - 46, top + 4, x1 - 16, top + 16);
   p.cubicTo(x1 - 2, top + 32, x1 - 2, bottom - 10, x1 - 12, bottom);
   p.close();
-  return p;
+  return p.build();
 }
 
 /*
@@ -225,7 +225,7 @@ function pedalSideParts() {
   const hoopFace = G.hoopX.batter[0];
   // Base plate from the heel to the hoop clamp.
   const base = rrect(make(), x0 - 6, yF - 7, hoopFace - 1, yF, 2);
-  const board = make();
+  const board = Skia.PathBuilder.Make();
   board.moveTo(x0 + 2, yF - 9);
   board.lineTo(x1 - 32, top);
   board.quadTo(x1 - 22, top - 2, x1 - 18, top + 8);
@@ -244,20 +244,20 @@ function pedalSideParts() {
     seg(ribs, px - uy * 1.5, py + ux * 1.5, px + uy * 7, py - ux * 7);
   }
   // The cast frame upright, tapering to the bearing, and its window.
-  const frame = make();
+  const frame = Skia.PathBuilder.Make();
   frame.moveTo(ax - 17, yF - 7);
   frame.lineTo(ax - 11, ay + 6);
   frame.quadTo(ax, ay - 4, ax + 11, ay + 6);
   frame.lineTo(ax + 17, yF - 7);
   frame.close();
-  const frameWindow = make();
+  const frameWindow = Skia.PathBuilder.Make();
   frameWindow.moveTo(ax - 8, yF - 22);
   frameWindow.lineTo(ax - 5, ay + 34);
   frameWindow.quadTo(ax, ay + 28, ax + 5, ay + 34);
   frameWindow.lineTo(ax + 8, yF - 22);
   frameWindow.close();
   // The return spring on the player's side, and its crank from the axle.
-  const spring = make();
+  const spring = Skia.PathBuilder.Make();
   const sx = ax - 27;
   const sTop = ay + 30;
   const sBot = yF - 26;
@@ -268,7 +268,7 @@ function pedalSideParts() {
   const crank = seg(make(), ax, ay, sx, sTop - 8);
   // The sprocket on the axle, the chain from the toe over its top.
   const sprocket = oval(make(), ax, ay, 20, 20);
-  const chain = make();
+  const chain = Skia.PathBuilder.Make();
   chain.moveTo(x1 - 24, top + 4);
   chain.lineTo(ax + 20, ay);
   chain.addArc(Skia.XYWHRect(ax - 20, ay - 20, 40, 40), 0, -100);
@@ -288,9 +288,9 @@ function pedalSideParts() {
   const tEnter = R / Math.max(1e-6, ay - head.y);
   const ferrule = { x: head.x + (ax - head.x) * tEnter, y: head.y + R };
   // The swing: the beater's path from rest to the strike, about the axle.
-  const swing = make();
+  const swing = Skia.PathBuilder.Make();
   swing.addArc(Skia.XYWHRect(ax - b.len, ay - b.len, 2 * b.len, 2 * b.len), (b.restAngle * 180) / Math.PI, ((b.strikeAngle - b.restAngle) * 180) / Math.PI);
-  return { head, rest, base, board, ribs, frame, frameWindow, spring, springRod, crank, sprocket, chain, clamp, clampScrew, clampKnob, shaft, shaftRest, collar, beater, beaterLit, ferrule, swing };
+  return { head, rest, base, board: board.build(), ribs, frame: frame.build(), frameWindow: frameWindow.build(), spring: spring.build(), springRod, crank, sprocket, chain: chain.build(), clamp, clampScrew, clampKnob, shaft, shaftRest, collar, beater, beaterLit, ferrule, swing: swing.build() };
 }
 
 function buildSide() {
@@ -304,7 +304,7 @@ function buildSide() {
 
 function buildTop() {
   const { x0, x1, halfW } = G.pillow;
-  const pillow = make();
+  const pillow = Skia.PathBuilder.Make();
   // Seen from above (it lies below the cut): a cushion with rounded corners.
   pillow.moveTo(x0 + 26, -halfW + 4);
   pillow.cubicTo((x0 + x1) / 2, -halfW - 0, (x0 + x1) / 2, -halfW + 2, x1 - 24, -halfW + 6);
@@ -332,7 +332,7 @@ function buildTop() {
   const axleBar = seg(make(), ax, -54, ax, 54);
   const shaft = seg(make(), ax, 0, -2 * G.beater.headR, 0);
   const beaterHead = rrect(make(), -2 * G.beater.headR, -G.beater.headR, 0, G.beater.headR, 9);
-  return { kind: 'top' as const, pillow, pillowSeam, shadow, spurLegs, spurBrackets, spurFeet, board, ribs, axleBar, shaft, beaterHead, ...shellParts('top') };
+  return { kind: 'top' as const, pillow: pillow.build(), pillowSeam, shadow, spurLegs, spurBrackets, spurFeet, board, ribs, axleBar, shaft, beaterHead, ...shellParts('top') };
 }
 
 function getBuilt(view: ViewId): Built {

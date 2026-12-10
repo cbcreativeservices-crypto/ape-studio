@@ -66,7 +66,7 @@ export function ArrivalsScene({
   // at the scale a whole kit is drawn at.
   const px = 1 / xf.s;
   const cross = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const u = point.p.x;
     const v = vOf(view, point.p);
     const k = 9 * px;
@@ -74,7 +74,7 @@ export function ArrivalsScene({
     p.lineTo(u + k, v);
     p.moveTo(u, v - k);
     p.lineTo(u, v + k);
-    return p;
+    return p.build();
   }, [point, view, px]);
   const labels: StaticLabel[] = [
     { id: 'pt', text: point.label, u: point.p.x + 12 * px, v: vOf(view, point.p) - 8 * px, align: 'left', tone: 'amber' },

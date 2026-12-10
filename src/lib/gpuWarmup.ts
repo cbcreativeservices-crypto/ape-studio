@@ -79,27 +79,29 @@ export function warmGpuShaders(): void {
     step(() => c.drawRRect(Skia.RRectXY(Skia.XYWHRect(70, 90, 60, 30), 8, 8), thick));
     // Convex path (AAConvexPathOp) and a curved, concave one (flattening / tessellated).
     step(() => {
-      const tri = Skia.Path.Make();
-      tri.moveTo(150, 90);
-      tri.lineTo(200, 90);
-      tri.lineTo(175, 130);
-      tri.close();
+      const triB = Skia.PathBuilder.Make();
+      triB.moveTo(150, 90);
+      triB.lineTo(200, 90);
+      triB.lineTo(175, 130);
+      triB.close();
+      const tri = triB.build();
       c.drawPath(tri, fill);
       c.drawPath(tri, stroke);
     });
     step(() => {
-      const wave = Skia.Path.Make();
-      wave.moveTo(10, 180);
-      for (let x = 10; x <= 246; x += 6) wave.lineTo(x, 180 + Math.sin(x / 12) * 18);
+      const waveB = Skia.PathBuilder.Make();
+      waveB.moveTo(10, 180);
+      for (let x = 10; x <= 246; x += 6) waveB.lineTo(x, 180 + Math.sin(x / 12) * 18);
+      const wave = waveB.build();
       c.drawPath(wave, stroke);
       c.drawPath(wave, thick);
-      const blob = Skia.Path.Make();
+      const blob = Skia.PathBuilder.Make();
       blob.moveTo(200, 150);
       blob.cubicTo(250, 140, 250, 210, 210, 200);
       blob.quadTo(170, 230, 180, 180);
       blob.lineTo(215, 175);
       blob.close();
-      c.drawPath(blob, fill);
+      c.drawPath(blob.build(), fill);
     });
     // Lines.
     step(() => c.drawLine(10, 240, 240, 240, stroke));

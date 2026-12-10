@@ -153,9 +153,9 @@ function CalScene({ w, h, sc, seat, label, a11y }: { w: number; h: number; sc: C
   const depth = seat === 'loose' ? 6 : 16;
   const adapter = q && seat !== 'noAdapter';
   const gap = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     if (seat === 'loose') p.addRect(Skia.XYWHRect(-depth - 2, -r - 6, 4, 2 * r + 12));
-    return p;
+    return p.build();
   }, [seat, r, depth]);
   return (
     <View style={{ width: w, height: h }}>

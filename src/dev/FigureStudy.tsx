@@ -192,7 +192,7 @@ function HandAlone({ which, w, mm = 230, on }: { which: 'near' | 'far'; w: numbe
   const h = a.hold!;
   const [near, far] = kitSceneSticks('side');
   const st = which === 'near' ? near : far;
-  const line = Skia.Path.Make();
+  const line = Skia.PathBuilder.Make();
   line.moveTo(st.butt.x, st.butt.y);
   line.lineTo(st.to.x, st.to.y);
   // (close-ups: centred on the cuff's opening, or on the drawn hand)
@@ -205,7 +205,7 @@ function HandAlone({ which, w, mm = 230, on }: { which: 'near' | 'far'; w: numbe
       <Rect x={0} y={0} width={w} height={w} color={STAGE} />
       <Group transform={[{ translateX: w / 2 - cu * s }, { translateY: w / 2 - cv * s }, { scale: s }]}>
         <FigureScale ptPerMm={s}>
-          <FigureV2HandAlone plan={plan} which={which} stick={<Sticks path={line} />} />
+          <FigureV2HandAlone plan={plan} which={which} stick={<Sticks path={line.build()} />} />
         </FigureScale>
       </Group>
     </Canvas>

@@ -55,9 +55,9 @@ const CHROME = ['#f2f4f8', '#9aa0ab', '#3a3d45'];
 const INSTR = { color: '#2a2c32', w: 16, edge: '#5a5f69' } as const;
 const XLR = { color: '#666b75', w: 22, stripe: '#c3c7cf' } as const;
 function rr(u0: number, v0: number, u1: number, v1: number, r: number): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   p.addRRect(Skia.RRectXY(Skia.XYWHRect(Math.min(u0, u1), Math.min(v0, v1), Math.abs(u1 - u0), Math.abs(v1 - v0)), r, r));
-  return p;
+  return p.build();
 }
 
 /* ── top-view objects (u toward the audience, v across; mm) ── */
@@ -69,7 +69,7 @@ export function PlanAmpTop({ u0, u1, v0, v1, handle = true }: { u0: number; u1: 
   const g = useMemo(() => {
     const body = rr(u0, v0, u1, v1, 14);
     const front = rr(u1 - 16, v0 + 18, u1, v1 - 18, 3);
-    const corners = make();
+    const corners = Skia.PathBuilder.Make();
     for (const [cu, cv, su, sv] of [
       [u0, v0, 1, 1],
       [u1, v0, -1, 1],
@@ -85,7 +85,7 @@ export function PlanAmpTop({ u0, u1, v0, v1, handle = true }: { u0: number; u1: 
     const vc = (v0 + v1) / 2;
     const strap = rr(uc - 15, vc - 100, uc + 15, vc + 100, 12);
     const caps = [rr(uc - 18, vc - 118, uc + 18, vc - 88, 6), rr(uc - 18, vc + 88, uc + 18, vc + 118, 6)];
-    return { body, front, corners, strap, caps };
+    return { body, front, corners: corners.build(), strap, caps };
   }, [u0, u1, v0, v1]);
   return (
     <Group>
@@ -127,11 +127,11 @@ export function PlanAmpTop({ u0, u1, v0, v1, handle = true }: { u0: number; u1: 
 export function PlanHeadTop({ u0, u1, v0, v1 }: { u0: number; u1: number; v0: number; v1: number }) {
   const g = useMemo(() => {
     const body = rr(u0, v0, u1, v1, 8);
-    const vents = make();
+    const vents = Skia.PathBuilder.Make();
     for (let v = v0 + 40; v < v1 - 40; v += 22) vents.addRRect(Skia.RRectXY(Skia.XYWHRect(u0 + 50, v, u1 - u0 - 110, 8), 4, 4));
-    const knobs = make();
+    const knobs = Skia.PathBuilder.Make();
     for (let i = 0; i < 6; i++) knobs.addRRect(Skia.RRectXY(Skia.XYWHRect(u1, v0 + 90 + i * 34 - 10, 18, 20), 4, 4));
-    return { body, vents, knobs };
+    return { body, vents: vents.build(), knobs: knobs.build() };
   }, [u0, u1, v0, v1]);
   return (
     <Group>
@@ -216,14 +216,14 @@ export function PlanInstrumentEdge({ bass }: { bass: boolean }) {
     const headV1 = bass ? -810 : -663;
     const body = rr(118, bodyV0, 163, bodyV1, 16);
     const top = rr(158, bodyV0 + 6, 163, bodyV1 - 6, 2);
-    const neck = make();
+    const neck = Skia.PathBuilder.Make();
     neck.moveTo(138, bodyV0 + 10);
     neck.lineTo(140, neckV1);
     neck.lineTo(162, neckV1);
     neck.lineTo(162, bodyV0 + 10);
     neck.close();
     const board = rr(156, neckV1, 162, bodyV0 + 10, 1);
-    const head = make();
+    const head = Skia.PathBuilder.Make();
     head.moveTo(140, neckV1);
     head.lineTo(132, headV1);
     head.lineTo(148, headV1);
@@ -231,7 +231,7 @@ export function PlanInstrumentEdge({ bass }: { bass: boolean }) {
     head.close();
     const n = bass ? 4 : 6;
     const posts = Array.from({ length: n }, (_, i) => neckV1 - 14 - (i * (neckV1 - 14 - (headV1 + 10))) / (n - 1));
-    return { body, top, neck, board, head, posts };
+    return { body, top, neck: neck.build(), board, head: head.build(), posts };
   }, [bass]);
   const finish = bass ? ['#35507a', '#1a2a4a', '#0a101e'] : ['#a0281f', '#5e120e', '#2a0806'];
   return (
@@ -263,15 +263,15 @@ export function PlanInstrumentEdge({ bass }: { bass: boolean }) {
 export function PlanPedalboard() {
   const g = useMemo(() => {
     const board = rr(-165, -250, 165, 250, 14);
-    const rails = make();
+    const rails = Skia.PathBuilder.Make();
     for (let u = -140; u < 150; u += 36) rails.addRect(Skia.XYWHRect(u, -244, 14, 488));
     const pedals = [-180, -60, 60, 180].map((v) => rr(-75, v - 33, 50, v + 33, 8));
-    const cables = make();
+    const cables = Skia.PathBuilder.Make();
     for (const v of [-120, 0, 120]) {
       cables.moveTo(10, v - 27);
       cables.quadTo(30, v, 10, v + 27);
     }
-    return { board, rails, pedals, cables };
+    return { board, rails: rails.build(), pedals, cables: cables.build() };
   }, []);
   const tones = [['#8a5a2a', '#55361a', '#2a1a0c'], ['#3d8a5a', '#1f5236', '#0f2a1c'], ['#c9a54a', '#8a6a20', '#4a3a10'], ['#3d6fa8', '#1f3d6a', '#0f1f3a']];
   return (
@@ -326,7 +326,7 @@ export function PlanDiBox() {
 export function PlanPaStack() {
   const g = useMemo(() => {
     const sub = rr(-350, -280, 350, 280, 16);
-    const top = make();
+    const top = Skia.PathBuilder.Make();
     top.moveTo(-190, -170);
     top.lineTo(230, -220);
     top.lineTo(230, 220);
@@ -334,9 +334,9 @@ export function PlanPaStack() {
     top.close();
     const grille = rr(214, -206, 230, 206, 3);
     const handles = [rr(-40, -270, 40, -252, 6), rr(-40, 252, 40, 270, 6)];
-    const socket = make();
+    const socket = Skia.PathBuilder.Make();
     socket.addCircle(10, 0, 22);
-    return { sub, top, grille, handles, socket };
+    return { sub, top: top.build(), grille, handles, socket: socket.build() };
   }, []);
   return (
     <Group>
@@ -431,9 +431,9 @@ export function BacklinePlan({ w, h, who, scene, wedges, highlight, onTap, short
   const cablePaths = useMemo(
     () =>
       cables.map((k) => {
-        const p = make();
+        const p = Skia.PathBuilder.Make();
         k.pts.forEach((q, i) => (i ? p.lineTo(q.u, q.v) : p.moveTo(q.u, q.v)));
-        return { k, p };
+        return { k, p: p.build() };
       }),
     [cables],
   );

@@ -735,9 +735,9 @@ function F10Microphone(p: PageProps) {
 function InEarHead({ px }: { px: number }) {
   const head = useMemo(() => headAbove(pt(0, 0), 114), []);
   const g = useMemo(() => {
-    const body = Skia.Path.Make();
-    const grille = Skia.Path.Make();
-    const cable = Skia.Path.Make();
+    const body = Skia.PathBuilder.Make();
+    const grille = Skia.PathBuilder.Make();
+    const cable = Skia.PathBuilder.Make();
     for (const s of [-1, 1]) {
       // The capsule housing (16 × 10 mm) seated in the ear opening at z = ±80,
       // standing 9 mm out of it; its grille facing out.
@@ -747,7 +747,7 @@ function InEarHead({ px }: { px: number }) {
       cable.moveTo(-13, s * 86);
       cable.cubicTo(-30, s * 88, -46, s * 86, -58, s * 80);
     }
-    return { body, grille, cable };
+    return { body: body.build(), grille: grille.build(), cable: cable.build() };
   }, []);
   return (
     <Group>
@@ -782,7 +782,7 @@ function InEarHead({ px }: { px: number }) {
 function CompactUnit({ px }: { px: number }) {
   const caps = [0, 40, -40, 140, -140];
   const g = useMemo(() => {
-    const shell = Skia.Path.Make();
+    const shell = Skia.PathBuilder.Make();
     // An egg: a fuller back (−x), a narrower nose (+x).
     shell.moveTo(95, 0);
     shell.cubicTo(95, 48, 52, 75, 0, 75);
@@ -790,12 +790,12 @@ function CompactUnit({ px }: { px: number }) {
     shell.cubicTo(-95, -50, -58, -75, 0, -75);
     shell.cubicTo(52, -75, 95, -48, 95, 0);
     shell.close();
-    const seam = Skia.Path.Make();
+    const seam = Skia.PathBuilder.Make();
     seam.moveTo(-60, -58);
     seam.cubicTo(-20, -30, -20, 30, -60, 58);
-    const mark = Skia.Path.Make();
+    const mark = Skia.PathBuilder.Make();
     mark.addRRect(Skia.RRectXY(Skia.XYWHRect(80, -5, 10, 10), 3, 3));
-    return { shell, seam, mark };
+    return { shell: shell.build(), seam: seam.build(), mark: mark.build() };
   }, []);
   // Where each port sits on the shell (its outline at the port's angle).
   const port = (deg: number) => {
@@ -816,7 +816,7 @@ function CompactUnit({ px }: { px: number }) {
       <Path path={g.seam} style="stroke" strokeWidth={Math.max(1, 0.5 * px)} color="#0e0f12" opacity={0.6} />
       {caps.map((a) => {
         const q = port(a);
-        const path = Skia.Path.Make();
+        const path = Skia.PathBuilder.Make();
         path.moveTo(q.x + Math.cos(q.r) * 18, q.z + Math.sin(q.r) * 18);
         path.lineTo(q.x + Math.cos(q.r) * 170, q.z + Math.sin(q.r) * 170);
         return (
@@ -824,7 +824,7 @@ function CompactUnit({ px }: { px: number }) {
             <Circle cx={q.x} cy={q.z} r={11} color="#121317" />
             <Circle cx={q.x} cy={q.z} r={7} color="#2a2c32" />
             <Circle cx={q.x} cy={q.z} r={11} style="stroke" strokeWidth={Math.max(1.2, 0.7 * px)} color="#b9912f" />
-            <Path path={path} style="stroke" strokeWidth={2 * px} color={AMBER}>
+            <Path path={path.build()} style="stroke" strokeWidth={2 * px} color={AMBER}>
               <DashPathEffect intervals={[8 * px, 6 * px]} />
             </Path>
           </Group>
@@ -1179,7 +1179,7 @@ function DrillArt({ s, sel, src, px }: { s: DrillState; sel: number; src: { az: 
   const pos = (d: { az: number; el: number }) => ({ x: cx - Math.sin((d.az * Math.PI) / 180) * R * Math.cos((d.el * Math.PI) / 180), y: cy - Math.cos((d.az * Math.PI) / 180) * R * Math.cos((d.el * Math.PI) / 180) });
   const want = pos(src);
   const now = pos(got);
-  const link = Skia.Path.Make();
+  const link = Skia.PathBuilder.Make();
   if (s.linked) {
     link.moveTo(70, 500);
     link.lineTo(40 + 3 * 135 + 85, 500);
@@ -1187,7 +1187,7 @@ function DrillArt({ s, sel, src, px }: { s: DrillState; sel: number; src: { az: 
   return (
     <Group>
       {[0, 1, 2, 3].map(strip)}
-      <Path path={link} style="stroke" strokeWidth={7} strokeCap="round" color={AMBER} opacity={0.85} />
+      <Path path={link.build()} style="stroke" strokeWidth={7} strokeCap="round" color={AMBER} opacity={0.85} />
       {/* The field: a listener seen from above, the front up. */}
       <Circle cx={cx} cy={cy} r={R} color="#101114" />
       <Circle cx={cx} cy={cy} r={R} style="stroke" strokeWidth={2 * px} color="#5b5f69" />

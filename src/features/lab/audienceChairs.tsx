@@ -26,8 +26,8 @@ const rrect = (p: SkPath, x0: number, y0: number, x1: number, y1: number, r: num
  * is on the −y side.
  */
 export function makeChairsTop(at: readonly { x: number; y: number; rotation: number }[]): { seats: SkPath; backs: SkPath } {
-  const seats = Skia.Path.Make();
-  const backs = Skia.Path.Make();
+  const seats = Skia.PathBuilder.Make();
+  const backs = Skia.PathBuilder.Make();
   const { w, seatD, backD } = CHAIR_MM;
   for (const a of at) {
     const seat = Skia.Path.Make();
@@ -42,7 +42,7 @@ export function makeChairsTop(at: readonly { x: number; y: number; rotation: num
     seats.addPath(seat);
     backs.addPath(back);
   }
-  return { seats, backs };
+  return { seats: seats.build(), backs: backs.build() };
 }
 
 /** Draw makeChairsTop output: a dark seat with a light rim, the backrest solid. */
@@ -62,7 +62,7 @@ export function ChairsTop({ seats, backs, color, strokeWidth = 10, opacity = 1 }
  * Line art: front leg, seat, rear leg rising into the backrest.
  */
 export function makeChairsSide(at: readonly { x: number; y: number }[], mpp: number): SkPath {
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   const k = mpp / 1000; // px per mm
   const half = (CHAIR_MM.seatD / 2) * k;
   const seat = CHAIR_MM.seatH * k;
@@ -79,7 +79,7 @@ export function makeChairsSide(at: readonly { x: number; y: number }[], mpp: num
     p.lineTo(x + half, y - seat + 0.04 * seat);
     p.lineTo(x + half + 0.12 * half, y - back);
   }
-  return p;
+  return p.build();
 }
 
 /** Draw makeChairsSide output. */

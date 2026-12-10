@@ -316,16 +316,16 @@ type Built = {
 };
 
 const many = (ps: SkPath[]): SkPath => {
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   for (const q of ps) p.addPath(q);
-  return p;
+  return p.build();
 };
 const polyPath = (q: Poly): SkPath => {
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   p.moveTo(q[0].u, q[0].v);
   for (let i = 1; i < q.length; i++) p.lineTo(q[i].u, q[i].v);
   p.close();
-  return p;
+  return p.build();
 };
 
 /**
@@ -403,18 +403,19 @@ function build(a0: PoleHandArt, x0: number, x1: number, M: LightMap = IDENTITY, 
   const body = sleeveOn ? body0 : op(body0, sleevePath, PathOp.Difference);
   const group = smoothClosed(a.group, 0.45);
   const thumb = smoothClosed(a.thumb);
-  const pole = Skia.Path.Make();
-  pole.addRect(Skia.XYWHRect(x0, -POLE_R, x1 - x0, POLE_R * 2));
-  const poleEdges = Skia.Path.Make();
+  const poleB = Skia.PathBuilder.Make();
+  poleB.addRect(Skia.XYWHRect(x0, -POLE_R, x1 - x0, POLE_R * 2));
+  const pole = poleB.build();
+  const poleEdges = Skia.PathBuilder.Make();
   poleEdges.moveTo(x0, -POLE_R);
   poleEdges.lineTo(x1, -POLE_R);
   poleEdges.moveTo(x0, POLE_R);
   poleEdges.lineTo(x1, POLE_R);
   const bandX = [-60, ...a.notches.map(([t]) => t.u), 60];
   const bands = bandX.slice(0, -1).map((l, i) => {
-    const r = Skia.Path.Make();
+    const r = Skia.PathBuilder.Make();
     r.addRect(Skia.XYWHRect(l, -40, bandX[i + 1] - l, 80));
-    return op(group, r, PathOp.Intersect);
+    return op(group, r.build(), PathOp.Intersect);
   });
   // the dark wedge where two bends meet, and the hairline crease down to the tips
   const wedges = many(a.notches.map(([t]) => polyPath([P(t.u - 2.6, t.v - 4.5), P(t.u + 2.6, t.v - 4.5), P(t.u + 0.3, t.v + 4.5), P(t.u - 0.3, t.v + 4.5)])));
@@ -430,9 +431,9 @@ function build(a0: PoleHandArt, x0: number, x1: number, M: LightMap = IDENTITY, 
     sleeve,
     all: unionOf(body, group, thumb),
     poleBoom: [15.5, 13.5, 3].map((h) => {
-      const r = Skia.Path.Make();
+      const r = Skia.PathBuilder.Make();
       r.addRect(Skia.XYWHRect(x0, -h, x1 - x0, 2 * h));
-      return r;
+      return r.build();
     }) as [SkPath, SkPath, SkPath],
     M,
     sleeveOn,
@@ -449,7 +450,7 @@ function build(a0: PoleHandArt, x0: number, x1: number, M: LightMap = IDENTITY, 
     creases: many(a.creases.map(smoothOpen)),
     cuffSeam: smoothOpen(a.cuffSeam),
     cuffRim,
-    poleEdges,
+    poleEdges: poleEdges.build(),
     lights: relit(a.lights, M, 1, ref).map(ellipsePath),
     darks: relit(a.darks, M, -1, ref).map(ellipsePath),
     contact: many(a.contact.map(ellipsePath)),

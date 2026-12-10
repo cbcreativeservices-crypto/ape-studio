@@ -51,10 +51,10 @@ export function oval(p: SkPath, cx: number, cy: number, rx: number, ry: number):
 }
 /** A closed polygon. */
 export function poly(pts: readonly (readonly [number, number])[]): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   pts.forEach(([x, y], i) => (i === 0 ? p.moveTo(x, y) : p.lineTo(x, y)));
   p.close();
-  return p;
+  return p.build();
 }
 
 /** A tiny deterministic generator (the skin's mottling is the same every render). */
@@ -69,9 +69,9 @@ function rng(seed: number) {
 /* ── FLOOR (side view) ── */
 export function FloorSide({ y, u0, u1 }: { y: number; u0: number; u1: number }) {
   const p = useMemo(() => {
-    const slab = make();
+    const slab = Skia.PathBuilder.Make();
     slab.addRect(Skia.XYWHRect(u0 - 2000, y, u1 - u0 + 4000, 800));
-    return { slab, edge: seg(make(), u0 - 2000, y, u1 + 2000, y) };
+    return { slab: slab.build(), edge: seg(make(), u0 - 2000, y, u1 + 2000, y) };
   }, [y, u0, u1]);
   return (
     <>
@@ -161,7 +161,7 @@ function buildShellSide(p: ShellSideProps) {
   ys.forEach((y) => pts.push([d.c.x - rAt(y), y]));
   for (let i = ys.length - 1; i >= 0; i--) pts.push([d.c.x + rAt(ys[i]), ys[i]]);
   const shell = poly(pts);
-  const seams = make();
+  const seams = Skia.PathBuilder.Make();
   const n = p.staves ?? 0;
   for (let j = 0; j < n; j++) {
     const a = (j + 0.5) * ((2 * Math.PI) / n);
@@ -220,7 +220,7 @@ function buildShellSide(p: ShellSideProps) {
   // The head, edge-on, just visible inside the rim's top.
   const headLine = seg(make(), d.c.x - d.R + 4, top + 5, d.c.x + d.R - 4, top + 5);
   const rMax = Math.max(...ys.map(rAt));
-  return { shell, seams, rim, rimLip, plates, rods, hooks, nuts, bolts, foot, headLine, yS, top, rimDepth, rMax };
+  return { shell, seams: seams.build(), rim, rimLip, plates, rods, hooks, nuts, bolts, foot, headLine, yS, top, rimDepth, rMax };
 }
 
 export function ShellSide(props: ShellSideProps) {
@@ -294,8 +294,8 @@ export function HeadTop({ d, look, lugs = 0, seed = 7, rimColors = CHROME, rimWi
       const z = cz + Math.sin(a) * q;
       seg(fibres, x - Math.cos(t) * l / 2, z - Math.sin(t) * l / 2, x + Math.cos(t) * l / 2, z + Math.sin(t) * l / 2);
     }
-    const tabs = make();
-    const hooks = make();
+    const tabs = Skia.PathBuilder.Make();
+    const hooks = Skia.PathBuilder.Make();
     for (let k = 0; k < lugs; k++) {
       const a = (phaseDeg * Math.PI) / 180 + (k * 2 * Math.PI) / lugs;
       const c = Math.cos(a);
@@ -310,7 +310,7 @@ export function HeadTop({ d, look, lugs = 0, seed = 7, rimColors = CHROME, rimWi
       for (const z of t.slice(1)) tabs.lineTo(z[0], z[1]);
       tabs.close();
     }
-    return { cx, cz, rr, mottle, fibres, tabs, hooks };
+    return { cx, cz, rr, mottle, fibres, tabs: tabs.build(), hooks: hooks.build() };
   }, [d, look, lugs, seed, rimWidth, phaseDeg]);
   const skin = look === 'rawhide' ? RAWHIDE : look === 'goat' ? GOAT : FILM;
   return (
@@ -400,25 +400,27 @@ export function RefDash({ u0, v0, u1, v1 }: { u0: number; v0: number; u1: number
  *  hooks (count: drawing default) or the ropes over it, and the skin. */
 export function faceLook(d: HandDrum, kind: 'crown' | 'rope', lugs: number, head: 'rawhide' | 'goat' | 'film') {
   const rr = d.R + Math.max(6, d.rim.t);
-  const hooks = make();
+  const hooksB = Skia.PathBuilder.Make();
   for (let k = 0; k < lugs; k++) {
     const a = Math.PI / 2 + (k * 2 * Math.PI) / lugs;
     const c = Math.cos(a);
     const s = Math.sin(a);
     const pt = (rad: number, w: number) => [c * rad - s * w, s * rad + c * w] as const;
     const q = [pt(d.R - 5, -7), pt(rr + 22, -7), pt(rr + 22, 7), pt(d.R - 5, 7)];
-    hooks.moveTo(q[0][0], q[0][1]);
-    for (const z of q.slice(1)) hooks.lineTo(z[0], z[1]);
-    hooks.close();
+    hooksB.moveTo(q[0][0], q[0][1]);
+    for (const z of q.slice(1)) hooksB.lineTo(z[0], z[1]);
+    hooksB.close();
   }
-  const ropes = make();
+  const hooks = hooksB.build();
+  const ropesB = Skia.PathBuilder.Make();
   if (kind === 'rope') {
     for (let k = 0; k < 24; k++) {
       const a = (k * 2 * Math.PI) / 24;
-      ropes.moveTo(Math.cos(a) * (d.R + 2), Math.sin(a) * (d.R + 2));
-      ropes.lineTo(Math.cos(a + 0.13) * (rr + 16), Math.sin(a + 0.13) * (rr + 16));
+      ropesB.moveTo(Math.cos(a) * (d.R + 2), Math.sin(a) * (d.R + 2));
+      ropesB.lineTo(Math.cos(a + 0.13) * (rr + 16), Math.sin(a + 0.13) * (rr + 16));
     }
   }
+  const ropes = ropesB.build();
   const under = (
     <Group>
       <Circle cx={10} cy={14} r={rr + 14} color="#000" opacity={0.55}>

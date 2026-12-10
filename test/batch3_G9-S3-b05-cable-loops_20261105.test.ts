@@ -35,7 +35,12 @@ const body = (() => {
   assert.ok(m, 'LavCable path code found');
   return m[1];
 })();
-const FAKE_SKIA = { XYWHRect: (x: number, y: number, w: number, h: number) => ({ x, y, w, h }), RRectXY: (r: unknown) => r };
+// 2026-12-09: the art builds with Skia.PathBuilder.Make() … .build(); the fake builder's build() is itself.
+const FAKE_SKIA = {
+  XYWHRect: (x: number, y: number, w: number, h: number) => ({ x, y, w, h }),
+  RRectXY: (r: unknown) => r,
+  PathBuilder: { Make: () => { const r = recorder(); return Object.assign(r, { build: () => r }); } },
+};
 function draw(loops: { broadcast: boolean; secondary: boolean }, taut = false): Record<string, Rec> {
   const from = { x: CHEST_X + 5, y: NECK_Y + 104, z: 0 };
   const run = new Function('make', 'Skia', 'CHEST_X', 'NECK_Y', 'BODY_DIMS', 'view', 'from', 'pack', 'loops', 'taut', 'tug', 'standing', body);

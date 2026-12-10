@@ -47,8 +47,8 @@ const AMBER = '#ffc64d';
 let furniture: { stands: SkPath; standLegs: SkPath; podium: SkPath; deck: SkPath; house: SkPath; walls: SkPath; floor: SkPath; mainBar: SkPath; mainMics: SkPath; mainLegs: SkPath; chairs: { seats: SkPath; backs: SkPath } } | null = null;
 function furnitureOf() {
   if (furniture) return furniture;
-  const stands = make();
-  const standLegs = make();
+  const stands = Skia.PathBuilder.Make();
+  const standLegs = Skia.PathBuilder.Make();
   for (const s of STANDS) {
     // The desk, tilted toward the players (seen from above as a shallow
     // trapezoid), and the tripod's three feet.
@@ -65,29 +65,29 @@ function furnitureOf() {
     }
   }
   const P = STAGE.podium;
-  const podium = make();
+  const podium = Skia.PathBuilder.Make();
   podium.addRRect(Skia.RRectXY(Skia.XYWHRect(P.u0, P.v0, P.u1 - P.u0, P.v1 - P.v0), 30, 30));
   const H = STAGE.hall;
   // The stage deck to its downstage edge; the audience's floor beyond.
-  const deck = make();
+  const deck = Skia.PathBuilder.Make();
   deck.addRect(Skia.XYWHRect(H.u0, H.v0, H.u1 - H.u0, STAGE.deckEdge - H.v0));
-  const house = make();
+  const house = Skia.PathBuilder.Make();
   house.addRect(Skia.XYWHRect(H.u0, STAGE.deckEdge, H.u1 - H.u0, H.v1 - STAGE.deckEdge));
   // The studio: the floor inside the walls, the walls 70 thick outside it.
   const R = STUDIO_ROOM;
-  const floor = make();
+  const floor = Skia.PathBuilder.Make();
   floor.addRect(Skia.XYWHRect(R.u0, R.v0, R.u1 - R.u0, R.v1 - R.v0));
-  const walls = make();
+  const walls = Skia.PathBuilder.Make();
   walls.addRect(Skia.XYWHRect(R.u0 - 35, R.v0 - 35, R.u1 - R.u0 + 70, R.v1 - R.v0 + 70));
   const m = STAGE.main;
-  const mainBar = make();
+  const mainBar = Skia.PathBuilder.Make();
   mainBar.moveTo(m.u - 160, m.v);
   mainBar.lineTo(m.u + 160, m.v);
-  const mainMics = make();
+  const mainMics = Skia.PathBuilder.Make();
   for (const s of [-1, 1]) {
     mainMics.addRRect(Skia.RRectXY(Skia.XYWHRect(m.u + s * 130 - 11, m.v - 110, 22, 104), 9, 9));
   }
-  const mainLegs = make();
+  const mainLegs = Skia.PathBuilder.Make();
   for (const a of STAND_LEG_ANGLES) {
     mainLegs.moveTo(m.u, m.v + 30);
     mainLegs.lineTo(m.u + Math.cos(a) * MAIN_LEG, m.v + 30 + Math.sin(a) * MAIN_LEG);
@@ -95,7 +95,7 @@ function furnitureOf() {
   // The audience: one row of true-size empty chairs facing the stage — an
   // audience is its chairs, never heads (owner 2026-10-10).
   const chairs = makeChairsTop(windChairs());
-  furniture = { stands, standLegs, podium, deck, house, walls, floor, mainBar, mainMics, mainLegs, chairs };
+  furniture = { stands: stands.build(), standLegs: standLegs.build(), podium: podium.build(), deck: deck.build(), house: house.build(), walls: walls.build(), floor: floor.build(), mainBar: mainBar.build(), mainMics: mainMics.build(), mainLegs: mainLegs.build(), chairs };
   return furniture;
 }
 

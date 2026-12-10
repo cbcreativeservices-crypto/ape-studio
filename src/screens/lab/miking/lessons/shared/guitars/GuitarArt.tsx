@@ -62,20 +62,20 @@ const faceCache = new Map<string, Paths>();
 const edgeCache = new Map<string, ReturnType<typeof buildEdge>>();
 
 function polyPath(pts: [number, number][], close = true): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   pts.forEach(([x, y], i) => (i === 0 ? p.moveTo(x, y) : p.lineTo(x, y)));
   if (close) p.close();
-  return p;
+  return p.build();
 }
 function rr(x0: number, y0: number, x1: number, y1: number, r: number): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   p.addRRect(Skia.RRectXY(Skia.XYWHRect(Math.min(x0, x1), Math.min(y0, y1), Math.abs(x1 - x0), Math.abs(y1 - y0)), r, r));
-  return p;
+  return p.build();
 }
 function oval(cx: number, cy: number, rx: number, ry: number): SkPath {
-  const p = make();
-  p.addOval(Skia.XYWHRect(cx - rx, cy - ry, rx * 2, ry * 2));
-  return p;
+  const p = Skia.PathBuilder.Make();
+  p.addOval(Skia.XYWHRect(cx - rx, cy - ry, rx * 2, ry * 2), false, 1);
+  return p.build();
 }
 
 /** The headstock's half-width (drawing default, as buildFace draws it). */
@@ -145,7 +145,7 @@ function mandoFOrnaments(g: GuitarGeom): { solids: SkPath[]; spiral: SkPath; eye
   // (radius 25) beside the upper body, and back onto the body at the heel.
   const vc = { x: g.edge - 42, y: -hb(g.edge - 70) - 22 };
   const R = 25;
-  const sc = make();
+  const sc = Skia.PathBuilder.Make();
   sc.moveTo(g.edge - 125, -hb(g.edge - 125) + 2);
   sc.cubicTo(g.edge - 100, -hb(g.edge - 100) - 18, vc.x - R * 1.2, vc.y - R * 1.05, vc.x, vc.y - R);
   sc.cubicTo(vc.x + R * 0.6, vc.y - R, vc.x + R, vc.y - R * 0.55, vc.x + R, vc.y);
@@ -153,8 +153,8 @@ function mandoFOrnaments(g: GuitarGeom): { solids: SkPath[]; spiral: SkPath; eye
   sc.lineTo(g.edge - 6, -hb(g.edge - 6) + 1);
   sc.lineTo(g.edge - 140, -hb(g.edge - 140) + 14);
   sc.close();
-  solids.push(sc);
-  const spiral = make();
+  solids.push(sc.build());
+  const spiral = Skia.PathBuilder.Make();
   for (let i = 0; i <= 40; i++) {
     const a = -Math.PI / 2 + (i / 40) * Math.PI * 2.6;
     const r = R * (0.82 - (0.62 * i) / 40);
@@ -169,18 +169,18 @@ function mandoFOrnaments(g: GuitarGeom): { solids: SkPath[]; spiral: SkPath; eye
   // Each point swells off the rim and sweeps to its tip (a carved horn, not a thorn).
   const spike = (x: number, side: -1 | 1, dx: number, out: number) => {
     const h = side < 0 ? hb : ht;
-    const p = make();
+    const p = Skia.PathBuilder.Make();
     const tip = { x: x + dx, y: side * (h(x) + out) };
     p.moveTo(x - 34, side * (h(x - 34) - 4));
     p.cubicTo(x - 14, side * (h(x - 14) + out * 0.55), tip.x - dx * 0.35, tip.y - side * out * 0.05, tip.x, tip.y);
     p.cubicTo(tip.x - dx * 0.25, tip.y - side * out * 0.55, x + 8, side * (h(x + 8) + 2), x + 18, side * (h(x + 18) - 4));
     p.close();
-    return p;
+    return p.build();
   };
   solids.push(spike(g.edge - 72, 1, 40, 16));
   solids.push(spike(g.tail + 92, -1, 26, 15));
   solids.push(spike(g.tail + 92, 1, 26, 15));
-  return { solids, spiral, eye };
+  return { solids, spiral: spiral.build(), eye };
 }
 
 function buildFace(sc: GuitarScene) {
@@ -204,7 +204,7 @@ function buildFace(sc: GuitarScene) {
   ]);
   // A round hole cuts the board's end into an arc.
   const boardEndArc = make();
-  const frets = make();
+  const frets = Skia.PathBuilder.Make();
   for (let n = 1; n <= sp.frets; n++) {
     const x = fretX(g.L, n);
     if (x < bx0 + 2) break;
@@ -256,7 +256,7 @@ function buildFace(sc: GuitarScene) {
           [H0 + hl * 0.12, headW],
           [H0, nutH],
         ]);
-  const slots = make();
+  const slots = Skia.PathBuilder.Make();
   if (sp.neck.head === 'slotted') {
     slots.addRRect(Skia.RRectXY(Skia.XYWHRect(H0 + hl * 0.16, -headW * 0.45, hl * 0.72, headW * 0.32), 10, 10));
     slots.addRRect(Skia.RRectXY(Skia.XYWHRect(H0 + hl * 0.16, headW * 0.13, hl * 0.72, headW * 0.32), 10, 10));
@@ -275,7 +275,7 @@ function buildFace(sc: GuitarScene) {
   const strings: { path: SkPath; w: number; color: string }[] = [];
   const nStr = ys0.length;
   for (let k = 0; k < nStr; k++) {
-    const p = make();
+    const p = Skia.PathBuilder.Make();
     const course = sp.strings.perCourse === 2 ? Math.floor(k / 2) : k;
     // A five-string banjo's short fifth string (course 0) runs to its own
     // peg on the neck (drawn below), not to the peghead.
@@ -296,17 +296,17 @@ function buildFace(sc: GuitarScene) {
     const post = posts.filter((q) => q.side === (bassSide ? -1 : 1))[Math.min(perSide - 1, idx)] ?? posts[0];
     p.lineTo(post.x, post.y * 0.72);
     const w = sp.strings.nylon ? (wound ? 1.1 : 0.95) : wound ? 1.05 : 0.7;
-    strings.push({ path: p, w: sp.id === 'bass' ? w * 1.8 : sp.strings.perCourse === 2 ? w * 0.8 : w, color: sp.strings.nylon ? (wound ? STEEL_STR : NYLON_STR) : wound ? BRONZE_STR : STEEL_STR });
+    strings.push({ path: p.build(), w: sp.id === 'bass' ? w * 1.8 : sp.strings.perCourse === 2 ? w * 0.8 : w, color: sp.strings.nylon ? (wound ? STEEL_STR : NYLON_STR) : wound ? BRONZE_STR : STEEL_STR });
   }
   // A banjo's short fifth string, from its peg.
   if (sp.fifth) {
-    const p = make();
+    const p = Skia.PathBuilder.Make();
     const y = g.stringYs(0)[0];
     p.moveTo(startX, y * 0.6);
     p.lineTo(0, y);
     p.lineTo(sp.fifth.mm, -g.boardHalf(sp.fifth.mm) + 3);
     p.lineTo(sp.fifth.mm + 6, -g.boardHalf(sp.fifth.mm) - 12);
-    strings.push({ path: p, w: 0.7, color: STEEL_STR });
+    strings.push({ path: p.build(), w: 0.7, color: STEEL_STR });
   }
   // The fifth string's geared peg, out of the neck's bass side at its fret.
   const fifthPeg = sp.fifth ? { x: sp.fifth.mm + 6, y: -g.boardHalf(sp.fifth.mm) - 16 } : null;
@@ -333,34 +333,34 @@ function buildFace(sc: GuitarScene) {
     const r = g.hole.r;
     const cx = g.hole.x - r * 0.3;
     const cy = r + 30;
-    const p = make();
+    const p = Skia.PathBuilder.Make();
     p.moveTo(cx + r * 0.9, r * 0.7);
     p.cubicTo(cx + r * 0.9, cy + r * 0.7, cx - r * 0.3, cy + r * 1.3, cx - r * 1.35, cy + r * 0.5);
     p.cubicTo(cx - r * 1.9, cy - r * 0.2, cx - r * 1.2, r * 0.55, cx - r * 0.55, r * 0.95);
     p.close();
-    guard = p;
+    guard = p.build();
   }
   // Rosette rings and the opening.
-  const ros = make();
+  const ros = Skia.PathBuilder.Make();
   let hole: SkPath | null = null;
   let fholes: SkPath | null = null;
   if (op.kind === 'round') {
     hole = oval(g.hole.x, 0, g.hole.r, g.hole.r);
-    for (const k of [1.12, 1.18, 1.3]) ros.addOval(Skia.XYWHRect(g.hole.x - g.hole.r * k, -g.hole.r * k, g.hole.r * 2 * k, g.hole.r * 2 * k));
+    for (const k of [1.12, 1.18, 1.3]) ros.addOval(Skia.XYWHRect(g.hole.x - g.hole.r * k, -g.hole.r * k, g.hole.r * 2 * k, g.hole.r * 2 * k), false, 1);
   } else if (op.kind === 'oval') {
     hole = oval(g.hole.x, 0, g.hole.r, g.hole.r2);
-    for (const k of [1.12, 1.24]) ros.addOval(Skia.XYWHRect(g.hole.x - g.hole.r * k, -g.hole.r2 * k, g.hole.r * 2 * k, g.hole.r2 * 2 * k));
+    for (const k of [1.12, 1.24]) ros.addOval(Skia.XYWHRect(g.hole.x - g.hole.r * k, -g.hole.r2 * k, g.hole.r * 2 * k, g.hole.r2 * 2 * k), false, 1);
   } else if (op.kind === 'fholes') {
     // Two carved f-holes, mirrored about the center line (drawing default
     // place), cut as the violin family's are: an S stem flaring into wings,
     // the small eye toward the neck and nearer the centre, the larger eye
     // toward the tail and farther out.
-    const f = make();
+    const f = Skia.PathBuilder.Make();
     const cx = op.x.mm;
     const len = op.d.mm;
     const off = op.d2 ? op.d2.mm : 60;
     for (const s of [-1, 1]) f.addPath(fHolePath(cx, s * off, len, s));
-    fholes = f;
+    fholes = f.build();
   }
   // A resonator: the coverplate (a perforated disc), its palm plate, ports.
   let cover: { disc: SkPath; holes: SkPath; palm: SkPath; ports: SkPath; mesh: SkPath } | null = null;
@@ -370,7 +370,7 @@ function buildFace(sc: GuitarScene) {
     // The coverplate's sound wells: nine groups round the plate, each a fan
     // of small holes (the classic "sieve"), between a plain rim and the palm
     // plate over the bridge (art pass 2026-10-10).
-    const holes = make();
+    const holes = Skia.PathBuilder.Make();
     for (let k = 0; k < 9; k++) {
       const a0 = (k / 9) * Math.PI * 2 + Math.PI / 9;
       for (const [rr0, n, dd] of [[0.84, 3, 3.6], [0.73, 3, 3.6], [0.62, 2, 3.4]] as const) {
@@ -381,8 +381,8 @@ function buildFace(sc: GuitarScene) {
       }
     }
     const palm = rr(cx - 30, -r * 0.5, cx + 30, r * 0.5, 22);
-    const ports = make();
-    const mesh = make();
+    const ports = Skia.PathBuilder.Make();
+    const mesh = Skia.PathBuilder.Make();
     if (op.ports) {
       for (const s of [-1, 1]) {
         const px = op.ports.x.mm;
@@ -398,7 +398,7 @@ function buildFace(sc: GuitarScene) {
         }
       }
     }
-    cover = { disc: oval(cx, 0, r, r), holes, palm, ports, mesh };
+    cover = { disc: oval(cx, 0, r, r), holes: holes.build(), palm, ports: ports.build(), mesh: mesh.build() };
   }
   // A banjo: the head on its tension hoop, the hooks, the tailpiece, an armrest.
   let banjo: { head: SkPath; hoop: SkPath; hooks: SkPath; flange: SkPath | null; tail: SkPath; arm: SkPath } | null = null;
@@ -406,7 +406,7 @@ function buildFace(sc: GuitarScene) {
     const cx = sp.body.pot.cx.mm;
     const r = sp.body.pot.d.mm / 2;
     const n = sp.hooks?.mm ?? 24;
-    const hooks = make();
+    const hooks = Skia.PathBuilder.Make();
     for (let k = 0; k < n; k++) {
       const a = (k / n) * Math.PI * 2;
       hooks.addRRect(Skia.RRectXY(Skia.XYWHRect(cx + (r + 3) * Math.cos(a) - 4, (r + 3) * Math.sin(a) - 4, 8, 8), 2, 2));
@@ -422,9 +422,9 @@ function buildFace(sc: GuitarScene) {
       [tp + 52, 10],
       [tp - 6, 14],
     ]);
-    const arm = make();
+    const arm = Skia.PathBuilder.Make();
     arm.addArc(Skia.XYWHRect(cx - r - 10, -r - 10, (r + 10) * 2, (r + 10) * 2), 200, 60);
-    banjo = { head: oval(cx, 0, r - 6, r - 6), hoop: oval(cx, 0, r, r), hooks, flange: fl > r ? oval(cx, 0, fl, fl) : null, tail, arm };
+    banjo = { head: oval(cx, 0, r - 6, r - 6), hoop: oval(cx, 0, r, r), hooks: hooks.build(), flange: fl > r ? oval(cx, 0, fl, fl) : null, tail, arm: arm.build() };
   }
   // A mandolin's tailpiece (its strings anchor at the tail): a stamped
   // cover ~85 mm long, 26 mm wide at the end pin flaring to 46 mm at its
@@ -461,7 +461,7 @@ function buildFace(sc: GuitarScene) {
   let saddle: SkPath | null = null;
   const pins: { x: number; y: number }[] = [];
   if (b.kind === 'pin') {
-    const p = make();
+    const p = Skia.PathBuilder.Make();
     const w = b.w.mm / 2;
     const l = b.l.mm / 2;
     const bxc = b.x.mm;
@@ -470,7 +470,7 @@ function buildFace(sc: GuitarScene) {
     p.lineTo(bxc + l, w);
     p.cubicTo(bxc + l * 0.6, w * 0.5, bxc + l * 0.6, -w * 0.5, bxc + l, -w);
     p.close();
-    bridge = p;
+    bridge = p.build();
     const sy = g.stringYs(0);
     saddle = rr(-1.6, sy[0] - 6, 1.6, sy[sy.length - 1] + 6, 1);
     const pinX = bxc - l * 0.45;
@@ -509,12 +509,12 @@ function buildFace(sc: GuitarScene) {
     bridge = rr(b.x.mm - b.l.mm / 2, -b.w.mm / 2, b.x.mm + b.l.mm / 2, b.w.mm / 2, 3);
   }
   // Grain on the top: faint lines along x.
-  const grain = make();
+  const grain = Skia.PathBuilder.Make();
   for (let y = -g.lowerH; y <= g.lowerH; y += 9) {
     grain.moveTo(g.tail, y);
     grain.lineTo(g.edge, y);
   }
-  return { outline, board, boardEndArc, frets, marks, headPath, slots, posts, strings, guard, ros, hole, fholes, cover, banjo, mandoTail, scroll, scrollEye, bridge, saddle, pins, grain, fifthPeg };
+  return { outline, board, boardEndArc, frets: frets.build(), marks, headPath, slots: slots.build(), posts, strings, guard, ros: ros.build(), hole, fholes, cover, banjo, mandoTail, scroll, scrollEye, bridge, saddle, pins, grain: grain.build(), fifthPeg };
 }
 
 export function GuitarFace({ sc, dim = 1 }: { sc: GuitarScene; dim?: number }) {
@@ -723,7 +723,7 @@ export function GuitarFace({ sc, dim = 1 }: { sc: GuitarScene; dim?: number }) {
  *  the top; the top at z = 0, the back at −depth): the tapered rim with a
  *  domed back, or a carved body's arched top and back. */
 function rimPath(tail: number, edge: number, D: number, carved: boolean): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   const L = edge - tail;
   const r = 9;
   if (carved) {
@@ -734,7 +734,7 @@ function rimPath(tail: number, edge: number, D: number, carved: boolean): SkPath
     p.lineTo(edge, -arch - rim + arch * 0.4);
     p.cubicTo(tail + L * 0.62, -D - arch * 0.2, tail + L * 0.18, -D - arch * 0.1, tail, -arch - rim);
     p.close();
-    return p;
+    return p.build();
   }
   const Dn = D * 0.82;
   p.moveTo(tail + r, 0);
@@ -748,7 +748,7 @@ function rimPath(tail: number, edge: number, D: number, carved: boolean): SkPath
   p.lineTo(tail, -r);
   p.quadTo(tail, 0, tail + r, 0);
   p.close();
-  return p;
+  return p.build();
 }
 
 function buildEdge(sc: GuitarScene) {
@@ -765,7 +765,7 @@ function buildEdge(sc: GuitarScene) {
   const carved = sp.id.startsWith('mando');
   const sides = sp.body.pot ? rr(g.tail, -D, g.edge, 0, 8) : rimPath(g.tail, g.edge, D, carved);
   const back = sp.resonatorBack ? rr(sp.body.pot!.cx.mm - sp.resonatorBack.d.mm / 2, -D - sp.resonatorBack.depth.mm, sp.body.pot!.cx.mm + sp.resonatorBack.d.mm / 2, -D + 4, 26) : null;
-  const neck = make();
+  const neck = Skia.PathBuilder.Make();
   // Fingerboard on top of the neck shaft, the heel at the body.
   const hE = g.h(g.edge);
   // The neck shaft under the fingerboard: ~21 mm deep at the nut, ~25 mm
@@ -794,21 +794,21 @@ function buildEdge(sc: GuitarScene) {
     [hx, hz - 15],
     [g.L, bTop - 17],
   ]);
-  const strings = make();
+  const strings = Skia.PathBuilder.Make();
   const bz = sp.opening.kind === 'coverplate' ? 18 : 11;
   strings.moveTo(sp.bridge.x.mm, bz);
   strings.lineTo(g.L, bTop + 1.5);
   strings.lineTo(g.L + hl * 0.5 * Math.cos(tilt), bTop + 1 - hl * 0.5 * Math.sin(tilt));
   const bridge = rr(sp.bridge.x.mm - sp.bridge.l.mm / 2, 0, sp.bridge.x.mm + sp.bridge.l.mm / 2, bz - 2, 2);
   const cover = sp.opening.kind === 'coverplate' ? rr(sp.opening.x.mm - sp.opening.d.mm / 2, 0, sp.opening.x.mm + sp.opening.d.mm / 2, 7, 3) : null;
-  const tuners = make();
+  const tuners = Skia.PathBuilder.Make();
   for (let k = 0; k < sp.neck.tuners; k++) {
     const x = g.L + hl * (0.22 + (0.66 * (k + 0.5)) / sp.neck.tuners) * Math.cos(tilt);
     // The gear housings on the back of the headstock.
     const z = bTop - (x - g.L) * Math.tan(tilt) - 15;
     tuners.addRRect(Skia.RRectXY(Skia.XYWHRect(x - 6, z - 12, 12, 12), 3, 3));
   }
-  return { sides, back, neck, board, head, strings, bridge, cover, tuners, hE };
+  return { sides, back, neck: neck.build(), board, head, strings: strings.build(), bridge, cover, tuners: tuners.build(), hE };
 }
 
 export function GuitarEdge({ sc, dim = 1 }: { sc: GuitarScene; dim?: number }) {

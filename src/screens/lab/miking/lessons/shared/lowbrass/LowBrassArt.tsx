@@ -58,10 +58,10 @@ const CHAIR = ['#3a3c43', '#1d1e22', '#0c0c0e'];
 
 /* ── 2-D helpers ── */
 function poly(pts: P2[], close = true): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   pts.forEach(([u, w], i) => (i === 0 ? p.moveTo(u, w) : p.lineTo(u, w)));
   if (close) p.close();
-  return p;
+  return p.build();
 }
 function hull(pts: P2[]): P2[] {
   const s = [...pts].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
@@ -191,12 +191,12 @@ function coneItems(t: Tube, view: ViewId, tone: typeof BRASS): Item[] {
     const mid3 = t.pts[im];
     const a: P2 = [c[0] + n2[0] * r, c[1] + n2[1] * r];
     const b: P2 = [c[0] - n2[0] * r, c[1] - n2[1] * r];
-    const spec0 = make();
-    const spec1 = make();
-    const shade = make();
+    const spec0 = Skia.PathBuilder.Make();
+    const spec1 = Skia.PathBuilder.Make();
+    const shade = Skia.PathBuilder.Make();
     // The contour: the two long sides only (a seam line across the joints
     // between pieces would read as a ring that is not on the metal).
-    const sides = make();
+    const sides = Skia.PathBuilder.Make();
     L.slice(i0, i1 + 1).forEach((q, j) => (j === 0 ? sides.moveTo(q[0], q[1]) : sides.lineTo(q[0], q[1])));
     R.slice(i0, i1 + 1).forEach((q, j) => (j === 0 ? sides.moveTo(q[0], q[1]) : sides.lineTo(q[0], q[1])));
     // One lit side for the whole piece (a per-point flip at a bend drew a
@@ -227,11 +227,11 @@ function coneItems(t: Tube, view: ViewId, tone: typeof BRASS): Item[] {
             <LinearGradient start={vec(a[0], a[1])} end={vec(b[0], b[1])} colors={[tone.light, tone.hi, tone.mid, tone.low, tone.dark, tone.low]} positions={[0, 0.16, 0.42, 0.74, 0.93, 1]} />
           </Path>
           <Group clip={body}>
-            <Path path={shade} style="stroke" strokeWidth={Math.max(1.5, r * 0.34)} color={tone.dark} opacity={0.32} strokeCap="round" strokeJoin="round" />
-            <Path path={spec0} style="stroke" strokeWidth={Math.max(1.2, r * 0.16)} color={tone.light} opacity={0.85} strokeCap="round" strokeJoin="round" />
-            <Path path={spec1} style="stroke" strokeWidth={Math.max(0.8, r * 0.06)} color="#ffffff" opacity={0.55} strokeCap="round" strokeJoin="round" />
+            <Path path={shade.build()} style="stroke" strokeWidth={Math.max(1.5, r * 0.34)} color={tone.dark} opacity={0.32} strokeCap="round" strokeJoin="round" />
+            <Path path={spec0.build()} style="stroke" strokeWidth={Math.max(1.2, r * 0.16)} color={tone.light} opacity={0.85} strokeCap="round" strokeJoin="round" />
+            <Path path={spec1.build()} style="stroke" strokeWidth={Math.max(0.8, r * 0.06)} color="#ffffff" opacity={0.55} strokeCap="round" strokeJoin="round" />
           </Group>
-          <Path path={sides} style="stroke" strokeWidth={2.2} color={tone.edge} strokeJoin="round" strokeCap="round" />
+          <Path path={sides.build()} style="stroke" strokeWidth={2.2} color={tone.edge} strokeJoin="round" strokeCap="round" />
         </Group>
       ),
     });
@@ -279,7 +279,7 @@ function mouthpieceItems(t: Tube, view: ViewId, rimR: number): Item[] {
   const gb: P2 = [c[0] - lit[0] * rimR, c[1] - lit[1] * rimR];
   // The rim's edge: a bright band across the lip end.
   const rimBand = poly([L[0], L[2], R[R.length - 3], R[R.length - 1]]);
-  const spec = make();
+  const spec = Skia.PathBuilder.Make();
   P.forEach((q, i) => {
     const s: P2 = [q[0] + lit[0] * radii[i] * 0.5, q[1] + lit[1] * radii[i] * 0.5];
     if (i === 0) spec.moveTo(s[0], s[1]);
@@ -295,7 +295,7 @@ function mouthpieceItems(t: Tube, view: ViewId, rimR: number): Item[] {
             <LinearGradient start={vec(ga[0], ga[1])} end={vec(gb[0], gb[1])} colors={[SILVER.light, SILVER.hi, SILVER.mid, SILVER.low, SILVER.dark]} positions={[0, 0.2, 0.5, 0.8, 1]} />
           </Path>
           <Path path={rimBand} color="#ffffff" opacity={0.35} />
-          <Path path={spec} style="stroke" strokeWidth={Math.max(0.8, rimR * 0.12)} color="#ffffff" opacity={0.85} strokeCap="round" />
+          <Path path={spec.build()} style="stroke" strokeWidth={Math.max(0.8, rimR * 0.12)} color="#ffffff" opacity={0.85} strokeCap="round" />
           <Path path={outline} style="stroke" strokeWidth={1.4} color={SILVER.edge} strokeJoin="round" />
         </Group>
       ),
@@ -501,7 +501,7 @@ function valveItems(vl: Valve, view: ViewId, i: number): Item[] {
 
 /** An open smooth stroke through points. */
 function smoothOpen(pts: P2[]): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   const n = pts.length;
   const at = (i: number) => pts[Math.max(0, Math.min(n - 1, i))];
   p.moveTo(pts[0][0], pts[0][1]);
@@ -513,7 +513,7 @@ function smoothOpen(pts: P2[]): SkPath {
     const k = 1 / 6;
     p.cubicTo(p1[0] + (p2[0] - p0[0]) * k, p1[1] + (p2[1] - p0[1]) * k, p2[0] - (p3[0] - p1[0]) * k, p2[1] - (p3[1] - p1[1]) * k, p2[0], p2[1]);
   }
-  return p;
+  return p.build();
 }
 
 /** The joints a profile body is drawn from (the view's mm). N = the near
@@ -644,9 +644,9 @@ function profileBody(j: ProfileJoints): ProfileBody {
   // `shoulderQuiet`); within ≈ 150 mm its edge over the shirt is only a soft
   // fold (the same cloth turning over the shoulder — the house `atShoulder`).
   const disc = (r: number) => {
-    const d = make();
+    const d = Skia.PathBuilder.Make();
     d.addCircle(sh[0], sh[1], r);
-    return d;
+    return d.build();
   };
   const quiet = Skia.Path.MakeFromOp(disc(120), torso, PathOp.Intersect);
   const soft = Skia.Path.MakeFromOp(disc(150), shirt, PathOp.Intersect);
@@ -691,9 +691,9 @@ function boundsOf(ps: SkPath[]): GarmentBox {
 /** Where a sleeve leaves the shirt body (FigureMass `soft`): the shirt within
  *  ≈ 150 mm of the shoulder joint — there its edge is only a soft fold. */
 function shoulderSoft(shirt: SkPath, sh: P2): SkPath | null {
-  const d = make();
+  const d = Skia.PathBuilder.Make();
   d.addCircle(sh[0], sh[1], 150);
-  return Skia.Path.MakeFromOp(d, shirt, PathOp.Intersect);
+  return Skia.Path.MakeFromOp(d.build(), shirt, PathOp.Intersect);
 }
 
 /**
@@ -949,7 +949,7 @@ function playerItems(s: BrassScene, view: ViewId): Item[] {
 }
 
 function smoothClosed(pts: P2[]): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   const n = pts.length;
   const at = (i: number) => pts[(i + n) % n];
   p.moveTo(pts[0][0], pts[0][1]);
@@ -962,7 +962,7 @@ function smoothClosed(pts: P2[]): SkPath {
     p.cubicTo(p1[0] + (p2[0] - p0[0]) * k, p1[1] + (p2[1] - p0[1]) * k, p2[0] - (p3[0] - p1[0]) * k, p2[1] - (p3[1] - p1[1]) * k, p2[0], p2[1]);
   }
   p.close();
-  return p;
+  return p.build();
 }
 
 /** Every item of the scene for a view, far to near. */
@@ -1083,9 +1083,9 @@ export function makeLowBrassPortrait(spec: LowBrassSpec, orient: Orient, box: { 
     const xf = useMemo(() => fitXform('side', box, w, h, 8), [w, h]);
     const s = brassScene(spec, orient);
     const floor = useMemo(() => {
-      const p = make();
+      const p = Skia.PathBuilder.Make();
       p.addRect(Skia.XYWHRect(box.u0, 0, box.u1 - box.u0, 40));
-      return p;
+      return p.build();
     }, []);
     return (
       <View style={{ width: w, height: h }}>

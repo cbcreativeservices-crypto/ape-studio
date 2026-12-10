@@ -54,11 +54,13 @@ function buildShotgun(r: number, len: number, capAt?: number) {
   // `capAt` (optional): where the capsule sits from the front (a shotgun read
   // to its capsule) — the tube ends there; else at the class's ≈ 62 %.
   const tube = capAt !== undefined && capAt > r * 4 && capAt < len - r * 2 ? capAt - Math.max(r * 0.35, len * 0.022) : len * 0.62;
-  const body: SkPathT = make();
-  body.addRRect(Skia.RRectXY(Skia.XYWHRect(-r, 0, r * 2, len), r * 0.4, r * 0.4));
-  const cap: SkPathT = make();
-  cap.addRRect(Skia.RRectXY(Skia.XYWHRect(-r * 1.02, 0, r * 2.04, Math.max(r * 0.5, len * 0.03)), r * 0.4, r * 0.25));
-  const slots: SkPathT = make();
+  const bodyB = Skia.PathBuilder.Make();
+  bodyB.addRRect(Skia.RRectXY(Skia.XYWHRect(-r, 0, r * 2, len), r * 0.4, r * 0.4));
+  const body: SkPathT = bodyB.build();
+  const capB = Skia.PathBuilder.Make();
+  capB.addRRect(Skia.RRectXY(Skia.XYWHRect(-r * 1.02, 0, r * 2.04, Math.max(r * 0.5, len * 0.03)), r * 0.4, r * 0.25));
+  const cap: SkPathT = capB.build();
+  const slotsB = Skia.PathBuilder.Make();
   const s0 = len * 0.06;
   const sl = Math.max(r * 1.2, Math.min(r * 1.9, (tube - s0) / 6));
   const pitch = sl * 1.35;
@@ -66,38 +68,45 @@ function buildShotgun(r: number, len: number, capAt?: number) {
   let k = 0;
   for (let y = s0; y + sl <= tube - r * 0.3; y += pitch * 0.5, k++) {
     const x = k % 2 ? r * 0.36 : -r * 0.36;
-    slots.addRRect(Skia.RRectXY(Skia.XYWHRect(x - sw / 2, y, sw, sl), sw * 0.5, sw * 0.5));
+    slotsB.addRRect(Skia.RRectXY(Skia.XYWHRect(x - sw / 2, y, sw, sl), sw * 0.5, sw * 0.5));
   }
-  const band: SkPathT = make();
-  band.addRect(Skia.XYWHRect(-r * 1.03, tube, r * 2.06, Math.max(r * 0.35, len * 0.022)));
+  const slots: SkPathT = slotsB.build();
+  const bandB = Skia.PathBuilder.Make();
+  bandB.addRect(Skia.XYWHRect(-r * 1.03, tube, r * 2.06, Math.max(r * 0.35, len * 0.022)));
+  const band: SkPathT = bandB.build();
   const xlr0 = len - Math.max(r * 1.1, len * 0.06);
-  const xlr: SkPathT = make();
-  xlr.addRRect(Skia.RRectXY(Skia.XYWHRect(-r * 0.96, xlr0, r * 1.92, len - xlr0), r * 0.3, r * 0.3));
-  const knurl: SkPathT = make();
+  const xlrB = Skia.PathBuilder.Make();
+  xlrB.addRRect(Skia.RRectXY(Skia.XYWHRect(-r * 0.96, xlr0, r * 1.92, len - xlr0), r * 0.3, r * 0.3));
+  const xlr: SkPathT = xlrB.build();
+  const knurlB = Skia.PathBuilder.Make();
   for (let x = -r * 0.8; x < r * 0.85; x += Math.max(0.6, r * 0.22)) {
-    knurl.moveTo(x, xlr0 + (len - xlr0) * 0.2);
-    knurl.lineTo(x, len - (len - xlr0) * 0.2);
+    knurlB.moveTo(x, xlr0 + (len - xlr0) * 0.2);
+    knurlB.lineTo(x, len - (len - xlr0) * 0.2);
   }
+  const knurl: SkPathT = knurlB.build();
   // The suspension: two cradle rings round the body, the elastic between.
-  const rings: SkPathT = make();
+  const ringsB = Skia.PathBuilder.Make();
   const ringR = r * 2.3;
   const bandEnd = tube + Math.max(r * 0.35, len * 0.022);
   const ringYs = [bandEnd + (xlr0 - bandEnd) * 0.22, bandEnd + (xlr0 - bandEnd) * 0.8];
-  for (const y of ringYs) rings.addOval(Skia.XYWHRect(-ringR, y - r * 0.4, ringR * 2, r * 0.8));
-  const elastic: SkPathT = make();
+  for (const y of ringYs) ringsB.addOval(Skia.XYWHRect(-ringR, y - r * 0.4, ringR * 2, r * 0.8), false, 1);
+  const rings: SkPathT = ringsB.build();
+  const elasticB = Skia.PathBuilder.Make();
   for (const y of ringYs) {
     for (const s of [-1, 1]) {
-      elastic.moveTo(s * ringR, y - r * 0.1);
-      elastic.lineTo(s * r, y - r * 0.5);
-      elastic.moveTo(s * ringR, y + r * 0.1);
-      elastic.lineTo(s * r, y + r * 0.5);
+      elasticB.moveTo(s * ringR, y - r * 0.1);
+      elasticB.lineTo(s * r, y - r * 0.5);
+      elasticB.moveTo(s * ringR, y + r * 0.1);
+      elasticB.lineTo(s * r, y + r * 0.5);
     }
   }
-  const cradle: SkPathT = make();
-  cradle.moveTo(ringR, ringYs[0]);
-  cradle.lineTo(ringR * 1.1, (ringYs[0] + ringYs[1]) / 2);
-  cradle.lineTo(ringR, ringYs[1]);
-  return { body, cap, slots, band, xlr, knurl, rings, elastic, cradle, tube };
+  const elastic: SkPathT = elasticB.build();
+  const cradleB = Skia.PathBuilder.Make();
+  cradleB.moveTo(ringR, ringYs[0]);
+  cradleB.lineTo(ringR * 1.1, (ringYs[0] + ringYs[1]) / 2);
+  cradleB.lineTo(ringR, ringYs[1]);
+  const cradle: SkPathT = cradleB.build();
+  return { body: bodyB.build(), cap: capB.build(), slots: slotsB.build(), band: bandB.build(), xlr: xlrB.build(), knurl: knurlB.build(), rings: ringsB.build(), elastic: elasticB.build(), cradle: cradleB.build(), tube };
 }
 
 export function ShotgunMic({ r, len, tint, capAt }: { r: number; len: number; tint?: string; capAt?: number }) {
@@ -144,17 +153,18 @@ export function ShotgunMic({ r, len, tint, capAt }: { r: number; len: number; ti
 /* ── BLIMP (basket windshield + fur) ── */
 
 function buildBlimp(r: number, len: number) {
-  const body: SkPathT = make();
-  body.addRRect(Skia.RRectXY(Skia.XYWHRect(-r, 0, r * 2, len), r * 0.95, r * 0.95));
+  const bodyB = Skia.PathBuilder.Make();
+  bodyB.addRRect(Skia.RRectXY(Skia.XYWHRect(-r, 0, r * 2, len), r * 0.95, r * 0.95));
+  const body: SkPathT = bodyB.build();
   // Long fibres: short strokes leaning back (−y to +y), all round the edge,
   // and a few lying across the body (the cover's nap).
-  const fur: SkPathT = make();
+  const furB = Skia.PathBuilder.Make();
   const step = Math.max(2.5, r * 0.12);
   for (let y = r * 0.2; y < len - r * 0.2; y += step) {
     for (const s of [-1, 1]) {
       const x0 = s * r * 0.88;
-      fur.moveTo(x0, y);
-      fur.lineTo(s * (r * 1.12 + ((y * 7) % 5)), y + step * 2.2);
+      furB.moveTo(x0, y);
+      furB.lineTo(s * (r * 1.12 + ((y * 7) % 5)), y + step * 2.2);
     }
   }
   for (let a = 0; a <= Math.PI; a += 0.22) {
@@ -164,19 +174,22 @@ function buildBlimp(r: number, len: number) {
     ] as const) {
       const x = Math.cos(a) * r * 0.9;
       const y = cy + sgn * Math.sin(a) * r * 0.9;
-      fur.moveTo(x, y);
-      fur.lineTo(x * 1.22, y + sgn * r * 0.22);
+      furB.moveTo(x, y);
+      furB.lineTo(x * 1.22, y + sgn * r * 0.22);
     }
   }
-  const nap: SkPathT = make();
+  const fur: SkPathT = furB.build();
+  const napB = Skia.PathBuilder.Make();
   for (let y = r * 0.6; y < len - r * 0.6; y += step * 1.7) {
-    nap.moveTo(-r * 0.6, y);
-    nap.quadTo(0, y + step * 1.3, r * 0.62, y + step * 0.3);
+    napB.moveTo(-r * 0.6, y);
+    napB.quadTo(0, y + step * 1.3, r * 0.62, y + step * 0.3);
   }
+  const nap: SkPathT = napB.build();
   // The pistol grip's clamp ring at the tail (the pole fits here).
-  const clamp: SkPathT = make();
-  clamp.addRRect(Skia.RRectXY(Skia.XYWHRect(-r * 0.32, len - r * 0.1, r * 0.64, r * 0.32), r * 0.1, r * 0.1));
-  return { body, fur, nap, clamp };
+  const clampB = Skia.PathBuilder.Make();
+  clampB.addRRect(Skia.RRectXY(Skia.XYWHRect(-r * 0.32, len - r * 0.1, r * 0.64, r * 0.32), r * 0.1, r * 0.1));
+  const clamp: SkPathT = clampB.build();
+  return { body: bodyB.build(), fur: furB.build(), nap: napB.build(), clamp: clampB.build() };
 }
 
 export function BlimpMic({ r, len, tint }: { r: number; len: number; tint?: string }) {
@@ -218,11 +231,11 @@ export function BlimpMic({ r, len, tint }: { r: number; len: number; tint?: stri
 // its sprung jaw lying along the cable). Matte black: the lit edge only.
 export function LavalierMic({ r, len, tint }: { r: number; len: number; tint?: string }) {
   const p = useMemo(() => {
-    const body = make();
+    const body = Skia.PathBuilder.Make();
     body.addRRect(Skia.RRectXY(Skia.XYWHRect(-r, 0, r * 2, len), r * 0.45, r * 0.45));
-    const cap = make();
+    const cap = Skia.PathBuilder.Make();
     cap.addRRect(Skia.RRectXY(Skia.XYWHRect(-r * 0.98, 0, r * 1.96, len * 0.3), r * 0.5, r * 0.4));
-    const mesh = make();
+    const mesh = Skia.PathBuilder.Make();
     const st = Math.max(0.3, r * 0.32);
     for (let d = -len * 0.3; d < r * 2; d += st) {
       mesh.moveTo(-r + d, 0);
@@ -230,24 +243,24 @@ export function LavalierMic({ r, len, tint }: { r: number; len: number; tint?: s
       mesh.moveTo(-r + d + len * 0.3, 0);
       mesh.lineTo(-r + d, len * 0.3);
     }
-    const ringLine = make();
+    const ringLine = Skia.PathBuilder.Make();
     ringLine.moveTo(-r * 0.98, len * 0.3);
     ringLine.lineTo(r * 0.98, len * 0.3);
-    const boot = make();
+    const boot = Skia.PathBuilder.Make();
     boot.moveTo(-r * 0.7, len);
     boot.lineTo(r * 0.7, len);
     boot.lineTo(r * 0.32, len + r * 1.6);
     boot.lineTo(-r * 0.32, len + r * 1.6);
     boot.close();
-    const cable = make();
+    const cable = Skia.PathBuilder.Make();
     cable.moveTo(0, len + r * 1.5);
     cable.cubicTo(r * 0.6, len + r * 4, -r * 1.5, len + r * 6, -r * 0.6, len + r * 10);
     // The clip: a cradle round the barrel's rear half, the jaw along the cable.
-    const clip = make();
+    const clip = Skia.PathBuilder.Make();
     clip.addRRect(Skia.RRectXY(Skia.XYWHRect(-r * 1.3, len * 0.42, r * 2.6, len * 0.42), r * 0.3, r * 0.3));
-    const jaw = make();
+    const jaw = Skia.PathBuilder.Make();
     jaw.addRRect(Skia.RRectXY(Skia.XYWHRect(r * 0.55, len * 0.62, r * 0.9, len * 0.95), r * 0.35, r * 0.35));
-    return { body, cap, mesh, ringLine, boot, cable, clip, jaw };
+    return { body: body.build(), cap: cap.build(), mesh: mesh.build(), ringLine: ringLine.build(), boot: boot.build(), cable: cable.build(), clip: clip.build(), jaw: jaw.build() };
   }, [r, len]);
   const hair = Math.max(0.2, r * 0.1);
   return (
@@ -445,14 +458,14 @@ export function DummyHeadMic({ r, len, cross, tint }: { r: number; len: number; 
 export function AmbiTetraMic({ r, len, cross, tint }: { r: number; len: number; cross: number; tint?: string }) {
   const side = cross > r * 2 + 1;
   const p = useMemo(() => {
-    const head = make();
+    const head = Skia.PathBuilder.Make();
     head.addCircle(0, len, r);
-    const caps = make();
-    const body = make();
-    const neck = make();
-    const mark = make();
-    const xlr = make();
-    const mesh = make();
+    const caps = Skia.PathBuilder.Make();
+    const body = Skia.PathBuilder.Make();
+    const neck = Skia.PathBuilder.Make();
+    const mark = Skia.PathBuilder.Make();
+    const xlr = Skia.PathBuilder.Make();
+    const mesh = Skia.PathBuilder.Make();
     const st = Math.max(0.8, r * 0.16);
     for (let d = -2 * r; d < 2 * r; d += st) {
       mesh.moveTo(-r + d, len - r);
@@ -482,7 +495,7 @@ export function AmbiTetraMic({ r, len, cross, tint }: { r: number; len: number; 
         caps.addCircle(x * r, len + y * r, r * 0.28);
       mark.addRRect(Skia.RRectXY(Skia.XYWHRect(-r * 0.12, len - r * 1.18, r * 0.24, r * 0.3), r * 0.08, r * 0.08));
     }
-    return { head, caps, body, neck, mark, xlr, mesh };
+    return { head: head.build(), caps: caps.build(), body: body.build(), neck: neck.build(), mark: mark.build(), xlr: xlr.build(), mesh: mesh.build() };
   }, [r, len, side, cross]);
   const hair = Math.max(0.35, r * 0.05);
   return (
@@ -525,18 +538,18 @@ export function DmsClusterMic({ r, len, cross, tint }: { r: number; len: number;
   const p = useMemo(() => {
     const pr = r * 0.42; // a pencil capsule's radius
     const pl = r * 2.6; // its length
-    const front = make();
+    const front = Skia.PathBuilder.Make();
     front.addRRect(Skia.RRectXY(Skia.XYWHRect(-pr, len - pl - r * 0.2, pr * 2, pl), pr * 0.5, pr * 0.5));
-    const rear = make();
+    const rear = Skia.PathBuilder.Make();
     rear.addRRect(Skia.RRectXY(Skia.XYWHRect(-pr, len + r * 0.2, pr * 2, pl), pr * 0.5, pr * 0.5));
-    const grilles = make();
+    const grilles = Skia.PathBuilder.Make();
     grilles.addRRect(Skia.RRectXY(Skia.XYWHRect(-pr, len - pl - r * 0.2, pr * 2, pl * 0.26), pr * 0.5, pr * 0.5));
     grilles.addRRect(Skia.RRectXY(Skia.XYWHRect(-pr, len + r * 0.2 + pl * 0.74, pr * 2, pl * 0.26), pr * 0.5, pr * 0.5));
     // The figure-8: a side-address body between them (seen edge-on from
     // above; its broad face from the side), the "+" on its positive side.
-    const eight = make();
-    const mount = make();
-    const plus = make();
+    const eight = Skia.PathBuilder.Make();
+    const mount = Skia.PathBuilder.Make();
+    const plus = Skia.PathBuilder.Make();
     if (side) {
       eight.addRRect(Skia.RRectXY(Skia.XYWHRect(-r * 0.9, len - r * 0.55, r * 1.8, r * 1.1), r * 0.4, r * 0.4));
       mount.addRRect(Skia.RRectXY(Skia.XYWHRect(r * 0.9, len - r * 0.2, Math.max(r, cross - r * 0.9), r * 0.4), r * 0.15, r * 0.15));
@@ -549,7 +562,7 @@ export function DmsClusterMic({ r, len, cross, tint }: { r: number; len: number;
       plus.moveTo(cx, len - r * 0.22);
       plus.lineTo(cx, len + r * 0.22);
     }
-    return { front, rear, grilles, eight, mount, plus };
+    return { front: front.build(), rear: rear.build(), grilles: grilles.build(), eight: eight.build(), mount: mount.build(), plus: plus.build() };
   }, [r, len, side, cross]);
   const hair = Math.max(0.3, r * 0.05);
   return (

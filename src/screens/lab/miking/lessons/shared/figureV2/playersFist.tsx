@@ -135,8 +135,8 @@ function cuesOf(h: PlacedGrip) {
   if (m) return m;
   m = new Map();
   for (const q of h.parts) {
-    const gapsTip = Skia.Path.Make();
-    const gapsRun = Skia.Path.Make();
+    const gapsTip = Skia.PathBuilder.Make();
+    const gapsRun = Skia.PathBuilder.Make();
     // (a gap wedge: [inner end, …, the tip's two corners and its end, …]: its centre line from the inner end to the
     // tip; the half toward the tip again, darker — the crease opens at the tip and runs out toward the knuckles)
     for (const g of q.gaps) {
@@ -151,8 +151,8 @@ function cuesOf(h: PlacedGrip) {
     }
     m.set(q, {
       path: unionOf(...q.pieces.map((p) => smoothClosed(p, q.kind === 'digit' ? 0.5 : 0.45))),
-      gapsTip,
-      gapsRun,
+      gapsTip: gapsTip.build(),
+      gapsRun: gapsRun.build(),
       edge: q.edge ? smoothOpen(q.edge) : null,
     });
   }
@@ -239,14 +239,14 @@ function Knuckles({ g, toPage }: { g: PlacedGrip; toPage: (l: L3) => Pt }) {
   if (v.n < 0.15 || Math.abs(v.w) > 0.55) return null;
   const ks = g.model.knuckles;
   const sil = fistForms(g, toPage).all;
-  const swell = Skia.Path.Make();
+  const swell = Skia.PathBuilder.Make();
   ks.forEach((k) => {
     const c = toPage({ u: k.c.u - 4, w: k.c.w, n: k.c.n + 6 });
-    swell.addOval(Skia.XYWHRect(c.u - 8, c.v - 7, 16, 14));
+    swell.addOval(Skia.XYWHRect(c.u - 8, c.v - 7, 16, 14), false, 1);
   });
   return (
     <Group clip={sil}>
-      <Path path={swell} color={MAT.skin.rim} opacity={0.3}>
+      <Path path={swell.build()} color={MAT.skin.rim} opacity={0.3}>
         <Blur mm={2.6} />
       </Path>
     </Group>

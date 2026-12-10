@@ -56,10 +56,10 @@ export const INK = '#5a5f6a';
 
 /** A polyline as a path. */
 export function polyPath(pts: readonly (readonly [number, number])[], close = false): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   pts.forEach(([u, v], i) => (i === 0 ? p.moveTo(u, v) : p.lineTo(u, v)));
   if (close) p.close();
-  return p;
+  return p.build();
 }
 
 /**
@@ -89,17 +89,17 @@ export function Rod({ path, d, pal, shadow = true }: { path: SkPath; d: number; 
 
 /** A floor band (side and front views): the floor at v = 0, below it dark. */
 export function Floor({ u0, u1 }: { u0: number; u1: number }): ReactElement {
-  const floor = make();
+  const floor = Skia.PathBuilder.Make();
   floor.addRect(Skia.XYWHRect(u0, 0, u1 - u0, 900));
-  const edge = make();
+  const edge = Skia.PathBuilder.Make();
   edge.moveTo(u0, 0);
   edge.lineTo(u1, 0);
   return (
     <Group>
-      <Path path={floor}>
+      <Path path={floor.build()}>
         <LinearGradient start={vec(0, 0)} end={vec(0, 80)} colors={['#202128', '#141519', '#0b0b0e']} />
       </Path>
-      <Path path={edge} style="stroke" strokeWidth={2.5} color="#4a4c58" />
+      <Path path={edge.build()} style="stroke" strokeWidth={2.5} color="#4a4c58" />
     </Group>
   );
 }
@@ -114,7 +114,7 @@ export function Floor({ u0, u1 }: { u0: number; u1: number }): ReactElement {
  * `arms` adds the forearms reaching forward to two hand points.
  */
 export function playerSide(hands: readonly (readonly [number, number])[] = []): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   p.moveTo(-420, -1555);
   p.cubicTo(-470, -1400, -470, -1150, -440, -950); // back
   p.lineTo(-430, -500);
@@ -136,8 +136,8 @@ export function playerSide(hands: readonly (readonly [number, number])[] = []): 
     p.lineTo(eu, ev);
     p.lineTo(hx, hy);
   }
-  POSE_OF.set(p, poseFor('side', hands));
-  return p;
+  POSE_OF.set(p.build(), poseFor('side', hands));
+  return p.build();
 }
 
 /** The line-art player's shoulder joint in profile (frame H). */
@@ -175,19 +175,19 @@ export function elbow2D(sh: readonly [number, number], hand: readonly [number, n
 }
 
 export function playerTop(hands: readonly (readonly [number, number])[] = []): SkPath {
-  const p = make();
-  p.addOval(Skia.XYWHRect(-470, -240, 230, 480));
+  const p = Skia.PathBuilder.Make();
+  p.addOval(Skia.XYWHRect(-470, -240, 230, 480), false, 1);
   for (const [hx, hz] of hands) {
     const sz = hz >= 0 ? 200 : -200;
     p.moveTo(-330, sz);
     p.cubicTo(-250, sz * 1.05, (hx - 250) / 2, (hz + sz) / 2, hx, hz);
   }
-  POSE_OF.set(p, poseFor('top', hands));
-  return p;
+  POSE_OF.set(p.build(), poseFor('top', hands));
+  return p.build();
 }
 
 export function playerFront(hands: readonly (readonly [number, number])[] = []): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   p.moveTo(-210, -1460);
   p.cubicTo(-120, -1500, 120, -1500, 210, -1460); // shoulders
   p.moveTo(-190, -1440);
@@ -203,8 +203,8 @@ export function playerFront(hands: readonly (readonly [number, number])[] = []):
     p.moveTo(su, -1450);
     p.cubicTo(su * 1.15, -1250, (su + hu) / 2, hv + 120, hu, hv);
   }
-  POSE_OF.set(p, poseFor('front', hands));
-  return p;
+  POSE_OF.set(p.build(), poseFor('front', hands));
+  return p.build();
 }
 
 /** Which head the line-art player wears: the view it is drawn in. */
@@ -267,7 +267,7 @@ export function PlayerInk({ path, faint = false, head, headAt }: { path: SkPath;
  */
 export function handPinch(u: number, v: number, flip = false): SkPath {
   const s = flip ? -1 : 1;
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   // the back of the hand and the wrist, coming down from the arm
   p.moveTo(u + s * 95, v - 70);
   p.cubicTo(u + s * 70, v - 60, u + s * 40, v - 48, u + s * 18, v - 30);
@@ -278,7 +278,7 @@ export function handPinch(u: number, v: number, flip = false): SkPath {
   p.moveTo(u + s * 6, v + 6);
   p.cubicTo(u + s * 20, v + 18, u + s * 48, v + 10, u + s * 70, v - 12);
   p.lineTo(u + s * 100, v - 30);
-  return p;
+  return p.build();
 }
 
 /** A hand's line art: a little stronger than the body's, still quiet. */

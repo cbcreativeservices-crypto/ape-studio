@@ -101,9 +101,9 @@ export function backPaths(B: BackPlan): BackPaths {
   const midU = B.legs.length === 2 ? (B.legs[0].axis[0].u + B.legs[1].axis[0].u) / 2 : B.axis[0].u;
   const legsUp = legs.map((l, i) => {
     const side = Math.sign((B.legs[i]?.axis[0].u ?? midU) - midU) || 1;
-    const half = Skia.Path.Make();
+    const half = Skia.PathBuilder.Make();
     half.addRect(Skia.XYWHRect(side > 0 ? midU : midU - 4000, -8000, 4000, 16000));
-    return unionOf(l, op(seat, half, PathOp.Intersect));
+    return unionOf(l, op(seat, half.build(), PathOp.Intersect));
   });
   const out: BackPaths = {
     skull,
@@ -213,9 +213,9 @@ const useJacket = (): Material => useLook().JACKET ?? JACKET_DEFAULT;
 
 /** The page below a height (v ≥ v0). */
 function belowV(v0: number): SkPath {
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   p.addRect(Skia.XYWHRect(-20000, v0, 40000, 40000));
-  return p;
+  return p.build();
 }
 
 /* ── the head from behind ── */

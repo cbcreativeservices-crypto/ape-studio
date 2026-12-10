@@ -57,7 +57,7 @@ export function CombPanel({ rig, source, w, h, label, opposite = null }: { rig: 
     return { gA: Math.abs(gA), gB: Math.abs(gB), s: (effectivePolarity(pol, gA, gB) * side) as 1 | -1 };
   });
   const curve = useDerivedValue(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const pa = a.value;
     const pb = b.value;
     const g = gains.value;
@@ -70,7 +70,7 @@ export function CombPanel({ rig, source, w, h, label, opposite = null }: { rig: 
       if (i === 0) p.moveTo(x, y);
       else p.lineTo(x, y);
     }
-    return p;
+    return p.build();
   });
   const fill = useDerivedValue(() => {
     const p = curve.value.copy();
@@ -80,9 +80,9 @@ export function CombPanel({ rig, source, w, h, label, opposite = null }: { rig: 
     return p;
   });
   const ticks = useDerivedValue(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const dt = deltaTms(pathDiffMm(source, a.value.p, b.value.p));
-    if (Math.abs(dt) * C20 < EQUAL_PATH_MM) return p;
+    if (Math.abs(dt) * C20 < EQUAL_PATH_MM) return p.build();
     const ns = notchesHz(dt, gains.value.s, F1, 64);
     for (let i = 0; i < ns.length; i++) {
       if (ns[i] < F0) continue;
@@ -90,11 +90,11 @@ export function CombPanel({ rig, source, w, h, label, opposite = null }: { rig: 
       p.moveTo(x, padT + gh - 7);
       p.lineTo(x, padT + gh);
     }
-    return p;
+    return p.build();
   });
 
   const grid = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     for (const f of [50, 100, 200, 500, 1000, 2000, 5000, 10000]) {
       p.moveTo(xOf(f), padT);
       p.lineTo(xOf(f), padT + gh);
@@ -103,7 +103,7 @@ export function CombPanel({ rig, source, w, h, label, opposite = null }: { rig: 
       p.moveTo(padL, yOf(db));
       p.lineTo(padL + gw, yOf(db));
     }
-    return p;
+    return p.build();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [w, h]);
 

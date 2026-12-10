@@ -51,36 +51,36 @@ function reedLine(tip: number, mode = 0): { u: number; v: number }[] {
 
 /** A thin tongue along a line: its outline, `t` thick. */
 function tongue(line: { u: number; v: number }[], t: number): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   const top = line.map((q) => [q.u, q.v - t / 2] as const);
   const bot = line.map((q) => [q.u, q.v + t / 2] as const).reverse();
   p.moveTo(top[0][0], top[0][1]);
   for (const [u, v] of top.slice(1)) p.lineTo(u, v);
   for (const [u, v] of bot) p.lineTo(u, v);
   p.close();
-  return p;
+  return p.build();
 }
 
 function arrow(u0: number, v0: number, u1: number, v1: number, head = 7): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   p.moveTo(u0, v0);
   p.lineTo(u1, v1);
   const a = Math.atan2(v1 - v0, u1 - u0);
   p.moveTo(u1 - head * Math.cos(a - 0.45), v1 - head * Math.sin(a - 0.45));
   p.lineTo(u1, v1);
   p.lineTo(u1 - head * Math.cos(a + 0.45), v1 - head * Math.sin(a + 0.45));
-  return p;
+  return p.build();
 }
 
 /** The plate with its slot cut through (two bars either side of the slot). */
 function PlateArt() {
-  const left = make();
+  const left = Skia.PathBuilder.Make();
   left.addRRect(Skia.RRectXY(Skia.XYWHRect(PLATE.u0, PLATE.v0, SLOT.u0 - PLATE.u0, PLATE.v1 - PLATE.v0), 1.5, 1.5));
-  const right = make();
+  const right = Skia.PathBuilder.Make();
   right.addRRect(Skia.RRectXY(Skia.XYWHRect(SLOT.u1, PLATE.v0, PLATE.u1 - SLOT.u1, PLATE.v1 - PLATE.v0), 1.5, 1.5));
   return (
     <Group>
-      {[left, right].map((p, i) => (
+      {[left.build(), right.build()].map((p, i) => (
         <Group key={i}>
           <Path path={p}>
             <LinearGradient start={vec(0, PLATE.v0)} end={vec(0, PLATE.v1)} colors={[BRASS[0], BRASS[2], BRASS[4]]} />
@@ -94,19 +94,19 @@ function PlateArt() {
 
 /** The chamber above the plate (a comb channel or a reed cell), cut open. */
 function ChamberArt({ voice }: { voice: 'harmonica' | 'accordion' }) {
-  const wall = make();
+  const wall = Skia.PathBuilder.Make();
   // The roof and the back wall of the chamber; the inlet open at the left.
   wall.addRRect(Skia.RRectXY(Skia.XYWHRect(30, 18, 212, 10), 3, 3));
   wall.addRRect(Skia.RRectXY(Skia.XYWHRect(232, 18, 10, 62), 3, 3));
-  const fill = make();
+  const fill = Skia.PathBuilder.Make();
   fill.addRect(Skia.XYWHRect(8, 28, 224, 52));
   return (
     <Group>
-      <Path path={fill} color="#0d1016" />
-      <Path path={wall}>
+      <Path path={fill.build()} color="#0d1016" />
+      <Path path={wall.build()}>
         <LinearGradient start={vec(30, 18)} end={vec(242, 80)} colors={voice === 'harmonica' ? ['#7c6a55', '#4a3c2c', '#2a2118'] : ['#5b4f45', '#3a312a', '#211b16']} />
       </Path>
-      <Path path={wall} style="stroke" strokeWidth={0.8} color="#16120d" />
+      <Path path={wall.build()} style="stroke" strokeWidth={0.8} color="#16120d" />
     </Group>
   );
 }
@@ -118,14 +118,14 @@ export function ReedSequence({ w, h, shown, voice, accessibilityLabel }: { w: nu
   const st = PUFF_STEPS[k - 1];
   const reed = tongue(reedLine(st.tip), 5);
   const ghostA = k === 4 ? tongue(reedLine(-0.8), 5) : null;
-  const rest = make();
+  const rest = Skia.PathBuilder.Make();
   rest.moveTo(RIVET, (PLATE.v0 + PLATE.v1) / 2 - 1);
   rest.lineTo(TIP, (PLATE.v0 + PLATE.v1) / 2 - 1);
   const airIn = [arrow(4, 44, 54, 44), arrow(4, 60, 54, 60)];
   const press = [arrow(110, 36, 110, 66), arrow(150, 36, 150, 66)];
   // Puffs below the slot, drifting down and out (blurred blobs).
   const puffs = Array.from({ length: st.puffs }, (_, i) => ({ u: 168 - i * 24 + (i % 2) * 8, v: 112 + i * 9, r: 9 + i * 1.5, o: 0.55 - i * 0.09 }));
-  const arcs = make();
+  const arcs = Skia.PathBuilder.Make();
   if (st.sound) for (let i = 0; i < 3; i++) arcs.addArc(Skia.XYWHRect(150 - 30 - i * 22, 118 - 22 - i * 16, 60 + i * 44, 44 + i * 32), 20, 140);
   const labels: StaticLabel[] = [
     { id: 'air', text: voice === 'harmonica' ? 'BREATH IN' : 'AIR FROM THE BELLOWS', short: 'AIR', u: 10, v: 34, align: 'left', tone: 'blue' },
@@ -144,7 +144,7 @@ export function ReedSequence({ w, h, shown, voice, accessibilityLabel }: { w: nu
           ))}
           {k === 1 ? press.map((p, i) => <Path key={`pr${i}`} path={p} style="stroke" strokeWidth={2} strokeCap="round" color={AIR} opacity={0.6} />) : null}
           <PlateArt />
-          <Path path={rest} style="stroke" strokeWidth={1} color="#cfd4dc" opacity={0.5}>
+          <Path path={rest.build()} style="stroke" strokeWidth={1} color="#cfd4dc" opacity={0.5}>
             <DashPathEffect intervals={[4, 3]} />
           </Path>
           {ghostA ? <Path path={ghostA} color={BRASS[1]} opacity={0.28} /> : null}
@@ -163,7 +163,7 @@ export function ReedSequence({ w, h, shown, voice, accessibilityLabel }: { w: nu
               <BlurMask blur={3.5} style="normal" />
             </Circle>
           ))}
-          {st.sound ? <Path path={arcs} style="stroke" strokeWidth={1.6} color={AMBER} opacity={0.75} /> : null}
+          {st.sound ? <Path path={arcs.build()} style="stroke" strokeWidth={1.6} color={AMBER} opacity={0.75} /> : null}
         </Group>
       </Canvas>
       <StaticLabels labels={labels} xf={xf} scale={textScale} w={w} />
@@ -184,19 +184,19 @@ export function ReedShapes({ w, h, mode, swing, accessibilityLabel }: { w: numbe
   const segs: { path: SkPath; up: boolean }[] = [];
   for (let i = 0; i < line.length - 1; i++) {
     const s = reedShape(mode, (i + 0.5) / (line.length - 1));
-    const p = make();
+    const p = Skia.PathBuilder.Make();
     p.moveTo(line[i].u, line[i].v);
     p.lineTo(line[i + 1].u, line[i + 1].v);
-    segs.push({ path: p, up: s * amp < 0 });
+    segs.push({ path: p.build(), up: s * amp < 0 });
   }
   const ghost = reedLine(-amp, mode);
-  const gp = make();
+  const gp = Skia.PathBuilder.Make();
   gp.moveTo(ghost[0].u, ghost[0].v);
   for (const q of ghost.slice(1)) gp.lineTo(q.u, q.v);
-  const rest = make();
+  const rest = Skia.PathBuilder.Make();
   rest.moveTo(RIVET, mid);
   rest.lineTo(TIP, mid);
-  const block = make();
+  const block = Skia.PathBuilder.Make();
   block.addRRect(Skia.RRectXY(Skia.XYWHRect(14, mid - 18, 46, 36), 4, 4));
   const labels: StaticLabel[] = [
     { id: 'clamp', text: 'HELD (RIVETED)', short: 'HELD', u: 37, v: mid + 34, align: 'center', tone: 'muted' },
@@ -208,13 +208,13 @@ export function ReedShapes({ w, h, mode, swing, accessibilityLabel }: { w: numbe
     <View style={{ width: w, height: h }} accessible accessibilityRole="image" accessibilityLabel={accessibilityLabel}>
       <Canvas style={{ width: w, height: h }} accessible accessibilityLabel={accessibilityLabel}>
         <Group transform={[{ translateX: xf.ox }, { translateY: xf.oy }, { scale: xf.s }]}>
-          <Path path={block}>
+          <Path path={block.build()}>
             <LinearGradient start={vec(14, mid - 18)} end={vec(60, mid + 18)} colors={[BRASS[1], BRASS[2], BRASS[4]]} />
           </Path>
-          <Path path={rest} style="stroke" strokeWidth={1.2} color="#cfd4dc" opacity={0.55}>
+          <Path path={rest.build()} style="stroke" strokeWidth={1.2} color="#cfd4dc" opacity={0.55}>
             <DashPathEffect intervals={[4, 3]} />
           </Path>
-          <Path path={gp} style="stroke" strokeWidth={3.2} strokeCap="round" color="#cfd4dc" opacity={0.18} />
+          <Path path={gp.build()} style="stroke" strokeWidth={3.2} strokeCap="round" color="#cfd4dc" opacity={0.18} />
           {segs.map((s, i) => (
             <Path key={i} path={s.path} style="stroke" strokeWidth={4.2} strokeCap="round" color={Math.abs(amp) < 0.02 ? BRASS[1] : s.up ? BLUE : AMBER} />
           ))}
@@ -222,7 +222,7 @@ export function ReedShapes({ w, h, mode, swing, accessibilityLabel }: { w: numbe
             <RadialGradient c={vec(RIVET - 1.5, mid - 1.5)} r={6} colors={[BRASS[0], BRASS[2], BRASS[4]]} />
           </Circle>
           {nodes.map((x, i) => (
-            <Path key={`nd${i}`} path={(() => { const p = make(); const u = RIVET + x * (TIP - RIVET); p.moveTo(u, mid - 18); p.lineTo(u, mid + 18); return p; })()} style="stroke" strokeWidth={1.6} color="#ffffff" opacity={0.85}>
+            <Path key={`nd${i}`} path={(() => { const p = Skia.PathBuilder.Make(); const u = RIVET + x * (TIP - RIVET); p.moveTo(u, mid - 18); p.lineTo(u, mid + 18); return p.build(); })()} style="stroke" strokeWidth={1.6} color="#ffffff" opacity={0.85}>
               <DashPathEffect intervals={[3, 3]} />
             </Path>
           ))}

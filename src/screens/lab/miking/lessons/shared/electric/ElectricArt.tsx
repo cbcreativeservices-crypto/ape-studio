@@ -74,11 +74,11 @@ export function hiRect(u0: number, v0: number, u1: number, v1: number, mm: numbe
 }
 /** A mark as one path; `shape` is the drawn outline when the mark asks for it. */
 export function hiPath(m: HiMark, shape?: SkPath | null): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   if (m.outline && shape) p.addPath(shape);
   for (const b of m.rects) p.addRRect(Skia.RRectXY(Skia.XYWHRect(b.u0, b.v0, b.u1 - b.u0, b.v1 - b.v0), 10, 10));
   for (const r of m.rings) p.addCircle(r.u, r.v, r.r);
-  return p;
+  return p.build();
 }
 /** The marker itself: `mm` from hiMm of the drawing's box. */
 export function HiMarker({ path, mm, fill = true }: { path: SkPath; mm: number; fill?: boolean }) {
@@ -154,7 +154,7 @@ function toUV(s: ElectricSpec, x: number, y: number): { u: number; v: number } {
 function smoothClosed(s: ElectricSpec, pts: readonly (readonly [number, number])[]): SkPath {
   const P = pts.map(([x, y]) => toUV(s, x, y));
   const n = P.length;
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   p.moveTo(P[0].u, P[0].v);
   for (let i = 0; i < n; i++) {
     const p0 = P[(i - 1 + n) % n];
@@ -164,7 +164,7 @@ function smoothClosed(s: ElectricSpec, pts: readonly (readonly [number, number])
     p.cubicTo(p1.u + (p2.u - p0.u) / 6, p1.v + (p2.v - p0.v) / 6, p2.u - (p3.u - p1.u) / 6, p2.v - (p3.v - p1.v) / 6, p2.u, p2.v);
   }
   p.close();
-  return p;
+  return p.build();
 }
 const bodyPath = (s: ElectricSpec) => smoothClosed(s, BODY_PTS);
 const guardPath = (s: ElectricSpec) => smoothClosed(s, s.id === 'bass' ? BASS_GUARD_PTS : GUARD_PTS);
@@ -178,7 +178,7 @@ function headPath(s: ElectricSpec): SkPath {
   const bass = s.id === 'bass';
   const tw = bass ? 34 : 24; // the treble lobe's extra width at the tip
   const bw = bass ? 18 : 15; // the bass edge's offset from the nut's corner
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   p.moveTo(0, -h0);
   p.cubicTo(-0.28 * H, -h0, -0.55 * H, -h0 - 2, -0.7 * H, -h0 - 8);
   p.cubicTo(-0.8 * H, -h0 - 13, -0.84 * H, -h0 - tw, -0.92 * H, -h0 - tw);
@@ -187,7 +187,7 @@ function headPath(s: ElectricSpec): SkPath {
   p.lineTo(-0.2 * H, h0 + bw);
   p.cubicTo(-0.1 * H, h0 + bw, -0.07 * H, h0, 0, h0);
   p.close();
-  return p;
+  return p.build();
 }
 
 export type ElectricBuilt = {
@@ -247,20 +247,20 @@ export function buildElectric(s: ElectricSpec, fretless = false): ElectricBuilt 
   // The neck ends where the fretboard does (its heel sits in the body's pocket, under the board's end).
   const joint = fretU(s.frets, L) + 12;
   const halfAt = (u: number) => h0 + ((h1 - h0) * Math.max(0, Math.min(u, joint))) / joint;
-  const neck = make();
+  const neck = Skia.PathBuilder.Make();
   neck.moveTo(-6, -h0 - 1);
   neck.lineTo(joint, -halfAt(joint) - 1);
   neck.lineTo(joint, halfAt(joint) + 1);
   neck.lineTo(-6, h0 + 1);
   neck.close();
   const boardEnd = fretU(s.frets, L) + 10;
-  const board = make();
+  const board = Skia.PathBuilder.Make();
   board.moveTo(0, -h0);
   board.lineTo(boardEnd, -halfAt(boardEnd));
   board.cubicTo(boardEnd + 4, -halfAt(boardEnd) * 0.4, boardEnd + 4, halfAt(boardEnd) * 0.4, boardEnd, halfAt(boardEnd));
   board.lineTo(0, h0);
   board.close();
-  const frets = make();
+  const frets = Skia.PathBuilder.Make();
   const inlays: { u: number; v: number }[] = [];
   for (let n = 1; n <= s.frets; n++) {
     const u = fretU(n, L);
@@ -281,8 +281,8 @@ export function buildElectric(s: ElectricSpec, fretless = false): ElectricBuilt 
   const postV = bass ? h0 + 2 : h0 - 2;
   const tuners = Array.from({ length: nTun }, (_, i) => ({ u: -first - i * pitch, v: postV }));
   const edgeV = h0 + (bass ? 18 : 15);
-  const buttons = make();
-  const shafts = make();
+  const buttons = Skia.PathBuilder.Make();
+  const shafts = Skia.PathBuilder.Make();
   for (const t of tuners) {
     const bw = bass ? 26 : 12;
     const bl = bass ? 26 : 18;
@@ -293,7 +293,7 @@ export function buildElectric(s: ElectricSpec, fretless = false): ElectricBuilt 
     } else buttons.addRRect(Skia.RRectXY(Skia.XYWHRect(t.u - bw / 2, edgeV + 4, bw, bl), 5, 5));
   }
   const tree = bass ? null : { u: -(first + 3.5 * pitch), v: -4 };
-  const nut = make();
+  const nut = Skia.PathBuilder.Make();
   nut.addRect(Skia.XYWHRect(-5, -h0 - 1, 5, 2 * h0 + 2));
   const sv = stringVOf(s);
   // Pickups: single coils with a pole under each string (two per string on the bass).
@@ -301,11 +301,11 @@ export function buildElectric(s: ElectricSpec, fretless = false): ElectricBuilt 
     const u = L - pk.fromBridge;
     const w = bass ? 20 : 18;
     const hw = bass ? 47 : 42;
-    const path = make();
+    const path = Skia.PathBuilder.Make();
     path.addRRect(Skia.RRectXY(Skia.XYWHRect(u - w / 2, -hw, w, 2 * hw), w / 2, w / 2));
     // The guitar's bridge pickup is slanted: its treble end nearer the bridge.
     const slant = !bass && n === s.pickups.length - 1 ? (-9 * Math.PI) / 180 : 0;
-    if (slant) rot(path, u, 0, slant);
+    if (slant) rot(path.build(), u, 0, slant);
     const poles: { u: number; v: number }[] = [];
     for (let i = 0; i < s.strings; i++) {
       const v0 = sv(i, u);
@@ -315,14 +315,14 @@ export function buildElectric(s: ElectricSpec, fretless = false): ElectricBuilt 
         poles.push({ u: u + vv * Math.tan(-slant), v: vv });
       }
     }
-    return { id: pk.id, path, poles };
+    return { id: pk.id, path: path.build(), poles };
   });
   // Bridge plate and saddles.
-  const bridge = make();
+  const bridge = Skia.PathBuilder.Make();
   const bw = bass ? 70 : 42;
   const bh = bass ? 37 : 29;
   bridge.addRRect(Skia.RRectXY(Skia.XYWHRect(L - 10, -bh, bw, 2 * bh), bass ? 4 : 3, bass ? 4 : 3));
-  const saddles = make();
+  const saddles = Skia.PathBuilder.Make();
   const sw = bass ? 22 : 15;
   const sh = bass ? 13 : 8.4;
   for (let i = 0; i < s.strings; i++) {
@@ -334,7 +334,7 @@ export function buildElectric(s: ElectricSpec, fretless = false): ElectricBuilt 
   const bridgeScrews = bass ? [] : Array.from({ length: 6 }, (_, i) => ({ u: L - 6, v: -bh + 6 + (i * (2 * bh - 12)) / 5 }));
   const tunerTop = (t: { u: number; v: number }) => ({ u: t.u, v: t.v });
   const strings = Array.from({ length: s.strings }, (_, i) => {
-    const p = make();
+    const p = Skia.PathBuilder.Make();
     p.moveTo(0, sv(i, 0));
     p.lineTo(L + 2, sv(i, L));
     // Behind the nut, to its tuner post (under the tree for the top two).
@@ -344,7 +344,7 @@ export function buildElectric(s: ElectricSpec, fretless = false): ElectricBuilt 
       p.lineTo(tree.u, tree.v + (i - (s.strings - 2)) * 1.6 - 1);
       p.lineTo(t.u, t.v - 3);
     } else p.lineTo(t.u, t.v - (bass ? 6 : 3));
-    return { path: p, wound: bass || i < 3 };
+    return { path: p.build(), wound: bass || i < 3 };
   });
   // Controls on the treble side behind the bridge (body frame → u, v).
   const at = (x: number, y: number) => toUV(s, x, y);
@@ -368,7 +368,7 @@ export function buildElectric(s: ElectricSpec, fretless = false): ElectricBuilt 
     ? [at(100, -122), at(186, -92), at(196, 0), at(196, 84), at(120, 122), at(40, 100), at(70, -88)]
     : [at(100, -126), at(205, -104), at(300, -124), at(366, -116), at(320, -48), at(282, 52), at(230, 100), at(120, 122), at(42, 98), at(72, -88)]
   );
-  const built: ElectricBuilt = { body: bodyPath(s), guard: guardPath(s), neck, board, frets: fretless ? make() : frets, inlays, head, tuners, buttons, shafts, tree, nut, pickups, bridge, saddles, bridgeScrews, strings, knobs, plate, selector, jack, guardScrews, stringV: sv };
+  const built: ElectricBuilt = { body: bodyPath(s), guard: guardPath(s), neck: neck.build(), board: board.build(), frets: fretless ? make() : frets.build(), inlays, head, tuners, buttons: buttons.build(), shafts: shafts.build(), tree, nut: nut.build(), pickups, bridge: bridge.build(), saddles: saddles.build(), bridgeScrews, strings, knobs, plate, selector, jack, guardScrews, stringV: sv };
   cache.set(key, built);
   return built;
 }
@@ -523,28 +523,28 @@ export function ElectricFront({ s, fretless = false, highlight, pickupLit, px = 
 
 /** The guitar's five-way selector: a slot in the plate, the lever with its tip. */
 function Selector({ at, lw }: { at: { u: number; v: number; ang: number }; lw: (mm: number, minPx: number) => number }) {
-  const slot = make();
+  const slot = Skia.PathBuilder.Make();
   slot.addRRect(Skia.RRectXY(Skia.XYWHRect(at.u - 16, at.v - 2.5, 32, 5), 2.5, 2.5));
-  rot(slot, at.u, at.v, at.ang);
-  const tip = make();
+  rot(slot.build(), at.u, at.v, at.ang);
+  const tip = Skia.PathBuilder.Make();
   tip.addRRect(Skia.RRectXY(Skia.XYWHRect(at.u - 6, at.v - 5, 12, 10), 4, 4));
-  rot(tip, at.u, at.v, at.ang);
+  rot(tip.build(), at.u, at.v, at.ang);
   return (
     <Group>
-      <Path path={slot} color="#1a1a1c" />
-      <Path path={tip}>
+      <Path path={slot.build()} color="#1a1a1c" />
+      <Path path={tip.build()}>
         <LinearGradient start={vec(at.u - 6, at.v - 5)} end={vec(at.u + 6, at.v + 5)} colors={['#fbf8f0', '#d8d0bf', '#8f8775']} />
       </Path>
-      <Path path={tip} style="stroke" strokeWidth={lw(0.6, 0.2)} color={EL.ink} />
+      <Path path={tip.build()} style="stroke" strokeWidth={lw(0.6, 0.2)} color={EL.ink} />
     </Group>
   );
 }
 
 /** The guitar's recessed jack cup: an oval plate on the face. */
 function jackCup(u: number, v: number): SkPath {
-  const p = make();
-  p.addOval(Skia.XYWHRect(u - 16, v - 12, 32, 24));
-  return rot(p, u, v, (-30 * Math.PI) / 180);
+  const p = Skia.PathBuilder.Make();
+  p.addOval(Skia.XYWHRect(u - 16, v - 12, 32, 24), false, 1);
+  return rot(p.build(), u, v, (-30 * Math.PI) / 180);
 }
 
 /** The parts a learner can tap, in order. */

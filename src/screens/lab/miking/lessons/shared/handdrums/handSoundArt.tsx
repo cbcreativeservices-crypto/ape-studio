@@ -80,14 +80,14 @@ function rAt(profile: Profile, y: number): number {
 /** The head's line displaced by `amp` mm DOWN (into the drum) in its lowest shape. */
 function headLine(cx: number, R: number, y0: number, amp: number): SkPath {
   'worklet';
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   for (let i = 0; i <= N; i++) {
     const x = cx - R + (2 * R * i) / N;
     const y = y0 + amp * PROF[i];
     if (i === 0) p.moveTo(x, y);
     else p.lineTo(x, y);
   }
-  return p;
+  return p.build();
 }
 function headFill(cx: number, R: number, y0: number, amp: number): SkPath {
   'worklet';
@@ -300,9 +300,9 @@ export function TopStrokeHand({ pose, sx, R }: { pose: TopPose; sx: number; R: n
   const t = useMemo(() => topHandFor(pose, sx, R), [pose, sx, R]);
   const pads = useMemo(() => {
     if (!t.pads.length) return null;
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     for (const q of t.pads) p.addCircle(q[0], q[1], 7);
-    return p;
+    return p.build();
   }, [t]);
   return (
     <Group>
@@ -337,7 +337,7 @@ export function buildSection(s: SectionSpec) {
     for (let i = ys.length - 1; i >= 0; i--) path.lineTo(cx + sg * (rAt(s.profile, ys[i]) - s.wall), map(ys[i]));
     path.close();
   }
-  const cavity = Skia.Path.Make();
+  const cavity = Skia.PathBuilder.Make();
   ys.forEach((y, i) => (i === 0 ? cavity.moveTo(cx - rAt(s.profile, y) + s.wall, map(y)) : cavity.lineTo(cx - rAt(s.profile, y) + s.wall, map(y))));
   for (let i = ys.length - 1; i >= 0; i--) cavity.lineTo(cx + rAt(s.profile, ys[i]) - s.wall, map(ys[i]));
   cavity.close();
@@ -369,7 +369,7 @@ export function buildSection(s: SectionSpec) {
       firstPt = false;
     }
   }
-  const rimL = Skia.Path.Make();
+  const rimL = Skia.PathBuilder.Make();
   rimL.addRRect(Skia.RRectXY(Skia.XYWHRect(cx - d.R - d.rim.t, d.headY - d.rim.rise, d.rim.t + s.wall + 4, d.rim.rise + 22), 3, 3));
   rimL.addRRect(Skia.RRectXY(Skia.XYWHRect(cx + d.R - s.wall - 4, d.headY - d.rim.rise, d.rim.t + s.wall + 4, d.rim.rise + 22), 3, 3));
   // ① the strike: where it lands, and the tool's approach.
@@ -406,13 +406,13 @@ export function buildSection(s: SectionSpec) {
     arcs(fromBottom, cx, bot, [rBot * 1.25, rBot * 1.7], -55, -5);
   }
   const fy = map(s.floorY);
-  const floor = Skia.Path.Make();
+  const floor = Skia.PathBuilder.Make();
   floor.addRect(Skia.XYWHRect(cx - 3000, fy, 6000, 600));
-  const floorEdge = Skia.Path.Make();
+  const floorEdge = Skia.PathBuilder.Make();
   floorEdge.moveTo(cx - 3000, fy);
   floorEdge.lineTo(cx + 3000, fy);
   const midY = s.shorten ? (map(s.shorten.y0) + map(s.shorten.y1)) / 2 : (top + bot) / 2;
-  return { cx, top, bot, rBot, midY, rMid: rAt(s.profile, s.shorten ? s.shorten.y0 : (top + botM) / 2), floorY: fy, wallL, wallR, cavity, brk, brkEdge, rimL, sx, approach, air, outBottom, fromHead, fromBottom, floor, floorEdge };
+  return { cx, top, bot, rBot, midY, rMid: rAt(s.profile, s.shorten ? s.shorten.y0 : (top + botM) / 2), floorY: fy, wallL, wallR, cavity: cavity.build(), brk, brkEdge, rimL: rimL.build(), sx, approach, air, outBottom, fromHead, fromBottom, floor: floor.build(), floorEdge: floorEdge.build() };
 }
 
 /** The shortened view (a drafting convention): the shell between y0 and y1

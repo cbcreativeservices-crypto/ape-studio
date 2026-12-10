@@ -70,13 +70,13 @@ const minus = (a: SkPath, b: SkPath) => Skia.Path.MakeFromOp(a, b, PathOp.Differ
  *  no longer than half its segment, so a long side meeting a round tip never
  *  flicks past it) — the approved figure's own smoothing. */
 function smoothClosed(raw: readonly Pt[], tension = 0.5): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   const pts = raw.filter((q, i) => {
     const r = raw[(i + raw.length - 1) % raw.length];
     return Math.hypot(q[0] - r[0], q[1] - r[1]) > 0.05;
   });
   const n = pts.length;
-  if (n < 3) return p;
+  if (n < 3) return p.build();
   const at = (i: number) => pts[(i + n) % n];
   const k = tension / 3;
   const handle = (du: number, dv: number, seg: number) => {
@@ -95,14 +95,14 @@ function smoothClosed(raw: readonly Pt[], tension = 0.5): SkPath {
     p.cubicTo(p1[0] + (p2[0] - p0[0]) * k * a, p1[1] + (p2[1] - p0[1]) * k * a, p2[0] - (p3[0] - p1[0]) * k * b, p2[1] - (p3[1] - p1[1]) * k * b, p2[0], p2[1]);
   }
   p.close();
-  return p;
+  return p.build();
 }
 
 /** An open smooth curve through points (ends held). */
 function smoothOpen(pts: readonly Pt[]): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   const n = pts.length;
-  if (n < 2) return p;
+  if (n < 2) return p.build();
   const at = (i: number) => pts[Math.max(0, Math.min(n - 1, i))];
   p.moveTo(pts[0][0], pts[0][1]);
   for (let i = 0; i < n - 1; i++) {
@@ -112,7 +112,7 @@ function smoothOpen(pts: readonly Pt[]): SkPath {
     const p3 = at(i + 2);
     p.cubicTo(p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6, p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6, p2[0], p2[1]);
   }
-  return p;
+  return p.build();
 }
 
 /** The lit edge of a form: the form less itself moved away from the light. */
@@ -123,13 +123,13 @@ function rimOf(path: SkPath, w: number): SkPath {
 }
 
 function ellipse(c: Pt, rx: number, ry: number, rotDeg: number): SkPath {
-  const p = make();
-  p.addOval(Skia.XYWHRect(-rx, -ry, rx * 2, ry * 2));
+  const p = Skia.PathBuilder.Make();
+  p.addOval(Skia.XYWHRect(-rx, -ry, rx * 2, ry * 2), false, 1);
   const m = Skia.Matrix();
   m.translate(c[0], c[1]);
   m.rotate((rotDeg * Math.PI) / 180);
   p.transform(m);
-  return p;
+  return p.build();
 }
 
 /** The ends of a gradient ACROSS the axis a→b, `w` each side, from the side
@@ -219,9 +219,9 @@ function forearmSkin(F: HandForm, pl: Placement, forearm: Forearm) {
 function rootOf(fade: [Pt, Pt] | null): { root: SkPath | null; rootBlur: number } {
   if (!fade) return { root: null, rootBlur: 0 };
   const r = Math.hypot(fade[1][0] - fade[0][0], fade[1][1] - fade[0][1]);
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   p.addCircle(fade[0][0], fade[0][1], r * 0.85);
-  return { root: p, rootBlur: Math.max(1, r * 0.55) };
+  return { root: p.build(), rootBlur: Math.max(1, r * 0.55) };
 }
 
 /** The half of the picture past a line across a finger (`d` mm beyond its
@@ -230,12 +230,12 @@ function bandAt(pl: Placement) {
   return (a: Pt, dir: Pt, d: number): SkPath => {
     const n: Pt = [-dir[1], dir[0]];
     const q = (u: number, v: number) => placePt([a[0] + dir[0] * u + n[0] * v, a[1] + dir[1] * u + n[1] * v], pl);
-    const p = make();
+    const p = Skia.PathBuilder.Make();
     const c = [q(d, -40), q(d + 260, -40), q(d + 260, 40), q(d, 40)];
     p.moveTo(c[0][0], c[0][1]);
     for (const k of c.slice(1)) p.lineTo(k[0], k[1]);
     p.close();
-    return p;
+    return p.build();
   };
 }
 
@@ -286,16 +286,16 @@ function build(g: HandGeo, pl: Placement, forearm: Forearm | undefined, sleevePa
   for (const p of parts.slice(1)) hand = union(hand, p.path);
   // The lights, darks and warm spots (one path each: one blur each).
   const rot = (deg: number) => pl.angle + (pl.mirror ? -deg : deg);
-  const lights = make();
+  const lights = Skia.PathBuilder.Make();
   for (const l of F.lights) lights.addPath(ellipse(at(l.c), l.rx * s, l.ry * s, rot((l.rot * 180) / Math.PI)));
-  const darks = make();
+  const darks = Skia.PathBuilder.Make();
   for (const l of F.darks) darks.addPath(ellipse(at(l.c), l.rx * s, l.ry * s, rot((l.rot * 180) / Math.PI)));
-  const warm = make();
+  const warm = Skia.PathBuilder.Make();
   for (const w of F.warm) {
     const c = at(w.c);
     warm.addCircle(c[0], c[1], w.r * s);
   }
-  const tendons = make();
+  const tendons = Skia.PathBuilder.Make();
   for (const t of F.tendons) tendons.addPath(smoothOpen(t.map(at)));
 
   // THE SLEEVE: given (the figure's arm, shoulder to cuff), or a sleeve tube
@@ -345,7 +345,7 @@ function build(g: HandGeo, pl: Placement, forearm: Forearm | undefined, sleevePa
     }
   }
   const b = hand.getBounds();
-  return { form: F, parts, hand, box: { x: b.x, y: b.y, width: b.width, height: b.height }, lights, darks, warm, tendons, sleeve, s };
+  return { form: F, parts, hand, box: { x: b.x, y: b.y, width: b.width, height: b.height }, lights: lights.build(), darks: darks.build(), warm: warm.build(), tendons: tendons.build(), sleeve, s };
 }
 
 export type HandProps = {

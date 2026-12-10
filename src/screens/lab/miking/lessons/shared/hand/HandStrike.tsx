@@ -55,7 +55,7 @@ export function HandStrike({ w, h, art, variant, spec, shown, accessibilityLabel
   const Instrument = art.Instrument;
   const headOf = (id: string) => spec.heads.find((q) => q.id === id) ?? spec.heads[0];
   const g = useMemo(() => {
-    const strokes = make();
+    const strokes = Skia.PathBuilder.Make();
     const strokeHeads = make();
     for (const s of spec.strokes) {
       const hd = headOf(s.head);
@@ -69,8 +69,8 @@ export function HandStrike({ w, h, art, variant, spec, shown, accessibilityLabel
       arrowHead(strokeHeads, tip, [(tip[0] - from[0]) / d, (tip[1] - from[1]) / d], 26);
     }
     // The head bowed inward (motion drawn much larger), over its rest line.
-    const rest = make();
-    const bowed = make();
+    const rest = Skia.PathBuilder.Make();
+    const bowed = Skia.PathBuilder.Make();
     for (const hd of spec.heads) {
       const t = tOf(hd.n);
       const a: UV = [hd.c[0] - t[0] * hd.r, hd.c[1] - t[1] * hd.r];
@@ -82,7 +82,7 @@ export function HandStrike({ w, h, art, variant, spec, shown, accessibilityLabel
       bowed.quadTo(hd.c[0] - hd.n[0] * k, hd.c[1] - hd.n[1] * k, b[0], b[1]);
     }
     // Step 3: the air path, or the press.
-    const air = make();
+    const air = Skia.PathBuilder.Make();
     const airHeads = make();
     if (spec.air) {
       const pts = spec.air.path;
@@ -93,8 +93,8 @@ export function HandStrike({ w, h, art, variant, spec, shown, accessibilityLabel
       const d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
       arrowHead(airHeads, b, [(b[0] - a[0]) / d, (b[1] - a[1]) / d], 30);
     }
-    const press = make();
-    const pressArrow = make();
+    const press = Skia.PathBuilder.Make();
+    const pressArrow = Skia.PathBuilder.Make();
     if (spec.press) {
       const hd = headOf(spec.press.head);
       const t = tOf(hd.n);
@@ -107,7 +107,7 @@ export function HandStrike({ w, h, art, variant, spec, shown, accessibilityLabel
       const tip: UV = [c[0] + hd.n[0] * 34, c[1] + hd.n[1] * 34];
       pressArrow.moveTo(from[0], from[1]);
       pressArrow.lineTo(tip[0], tip[1]);
-      arrowHead(pressArrow, tip, [-hd.n[0], -hd.n[1]], 24);
+      arrowHead(pressArrow.build(), tip, [-hd.n[0], -hd.n[1]], 24);
     }
     // Step 4: wavefronts leaving each head (and the opening, fainter).
     const waves = make();
@@ -125,7 +125,7 @@ export function HandStrike({ w, h, art, variant, spec, shown, accessibilityLabel
     };
     for (const hd of spec.heads) for (const k of [1.25, 1.75, 2.25]) arc(waves, hd.c, hd.n, hd.r * k, 0.95);
     if (spec.opening) for (const k of [1.3, 2.0]) arc(wavesFaint, spec.opening.c, spec.opening.n, spec.opening.r * k + 20, 0.9);
-    return { strokes, strokeHeads, rest, bowed, air, airHeads, press, pressArrow, waves, wavesFaint };
+    return { strokes: strokes.build(), strokeHeads, rest: rest.build(), bowed: bowed.build(), air: air.build(), airHeads, press: press.build(), pressArrow: pressArrow.build(), waves, wavesFaint };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [spec]);
   const labels: StaticLabel[] = [];

@@ -49,16 +49,16 @@ const MID_Y = (TREBLE.y0 + TREBLE.y1) / 2;
 const MID_X = (TREBLE.x0 + TREBLE.x1) / 2;
 
 function rr(u0: number, v0: number, u1: number, v1: number, r: number): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   p.addRRect(Skia.RRectXY(Skia.XYWHRect(Math.min(u0, u1), Math.min(v0, v1), Math.abs(u1 - u0), Math.abs(v1 - v0)), r, r));
-  return p;
+  return p.build();
 }
 function poly(pts: readonly (readonly [number, number])[]): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   p.moveTo(pts[0][0], pts[0][1]);
   for (const q of pts.slice(1)) p.lineTo(q[0], q[1]);
   p.close();
-  return p;
+  return p.build();
 }
 function Lacquer({ path, box, hi = false }: { path: SkPath; box: { u0: number; v0: number; u1: number; v1: number }; hi?: boolean }): ReactElement {
   return (
@@ -98,13 +98,13 @@ function Bellows({ top, bottom, view }: { top: number; bottom: number; view: 'fr
     else folds.push({ a: [TREBLE.x0 + 6, zt], b: [TREBLE.x1 - 6, zt] });
   }
   const body = view === 'front' ? poly([[-TREBLE.z0, TREBLE.y0 + 4], [-b.it.z, b.it.y + 4], [-b.ib.z, b.ib.y - 4], [-TREBLE.z0, TREBLE.y1 - 4]]) : poly([[TREBLE.x0 + 4, TREBLE.z0], [TREBLE.x1 - 4, TREBLE.z0], [TREBLE.x1 - 4, b.it.z], [TREBLE.x0 + 4, b.it.z]]);
-  const lines = make();
+  const lines = Skia.PathBuilder.Make();
   folds.forEach((f, i) => {
     if (i === 0 || i === N) return;
     lines.moveTo(f.a[0], f.a[1]);
     lines.lineTo(f.b[0], f.b[1]);
   });
-  const guards = make();
+  const guards = Skia.PathBuilder.Make();
   if (view === 'front') {
     // Steel corner protectors on every ridge, top and bottom (an L-shaped
     // corner seen square-on: a small plate with a turned edge).
@@ -137,9 +137,9 @@ function Bellows({ top, bottom, view }: { top: number; bottom: number; view: 'fr
         <Path path={lit} color="#6a6e7a" opacity={0.7} />
         <Path path={shade} color="#050506" opacity={0.7} />
       </Group>
-      <Path path={lines} style="stroke" strokeWidth={2.2} color="#5c606a" opacity={0.85} />
-      <Path path={lines} style="stroke" strokeWidth={0.9} color="#c9d0da" opacity={0.45} />
-      {view === 'front' ? <Path path={guards} color="#c9d0da" opacity={0.9} /> : null}
+      <Path path={lines.build()} style="stroke" strokeWidth={2.2} color="#5c606a" opacity={0.85} />
+      <Path path={lines.build()} style="stroke" strokeWidth={0.9} color="#c9d0da" opacity={0.45} />
+      {view === 'front' ? <Path path={guards.build()} color="#c9d0da" opacity={0.9} /> : null}
       <Path path={body} style="stroke" strokeWidth={2} color="#0b0b0d" />
     </Group>
   );
@@ -154,7 +154,7 @@ function TrebleFront({ hi }: { hi: string | null }): ReactElement {
   const grille = rr(-GRILLE.z1, GRILLE.y0, -GRILLE.z0, GRILLE.y1, 10);
   // The grille's fretwork: a pierced chrome plate, a lattice of diamond
   // openings in staggered rows (dark cloth behind), inside a plain border.
-  const fret = make();
+  const fret = Skia.PathBuilder.Make();
   let row = 0;
   for (let y = GRILLE.y0 + 20; y < GRILLE.y1 - 16; y += 15, row++) {
     for (let x = -GRILLE.z1 + 14 + (row % 2) * 7; x < -GRILLE.z0 - 12; x += 14) {
@@ -171,10 +171,10 @@ function TrebleFront({ hi }: { hi: string | null }): ReactElement {
   // standing about 8 mm proud of them, lowest at the top). Each white key's
   // rounded front end in relief, a dark gap between keys; each black key a
   // raised block with its own lit top edge.
-  const keyEdge = make();
-  const keyLit = make();
-  const blackEdge = make();
-  const blackLit = make();
+  const keyEdge = Skia.PathBuilder.Make();
+  const keyLit = Skia.PathBuilder.Make();
+  const blackEdge = Skia.PathBuilder.Make();
+  const blackLit = Skia.PathBuilder.Make();
   const pitch = (KEYS.y1 - KEYS.y0) / 24;
   const WHITE = ['F', 'G', 'A', 'B', 'C', 'D', 'E'];
   for (let k = 0; k < 24; k++) {
@@ -188,28 +188,28 @@ function TrebleFront({ hi }: { hi: string | null }): ReactElement {
       blackLit.addRRect(Skia.RRectXY(Skia.XYWHRect(u0 - 12, y + pitch - 4.6, 20, 3), 1.2, 1.2));
     }
   }
-  const tabs = make();
+  const tabs = Skia.PathBuilder.Make();
   for (let k = 0; k < 7; k++) tabs.addRRect(Skia.RRectXY(Skia.XYWHRect(u0 + 30 + k * 22, TREBLE.y0 - 14, 16, 18), 3, 3));
   return (
     <Group>
       <Lacquer path={face} box={{ u0, v0: TREBLE.y0, u1, v1: TREBLE.y1 }} hi={hi === 'ac.treble'} />
-      <Path path={keyEdge}>
+      <Path path={keyEdge.build()}>
         <LinearGradient start={vec(u0 - 4, 0)} end={vec(u0 + 24, 0)} colors={['#ffffff', '#f3f1ea', '#cfcabc']} />
       </Path>
-      <Path path={keyLit} color="#ffffff" opacity={0.7} />
-      <Path path={keyEdge} style="stroke" strokeWidth={1.4} color="#2a2c31" />
-      <Path path={blackEdge} color="#000000" opacity={0.45} transform={[{ translateX: 2 }, { translateY: 2 }]} />
-      <Path path={blackEdge}>
+      <Path path={keyLit.build()} color="#ffffff" opacity={0.7} />
+      <Path path={keyEdge.build()} style="stroke" strokeWidth={1.4} color="#2a2c31" />
+      <Path path={blackEdge.build()} color="#000000" opacity={0.45} transform={[{ translateX: 2 }, { translateY: 2 }]} />
+      <Path path={blackEdge.build()}>
         <LinearGradient start={vec(u0 - 13, 0)} end={vec(u0 + 9, 0)} colors={['#55575e', '#1c1d20', '#060607']} />
       </Path>
-      <Path path={blackLit} color="#9aa0aa" opacity={0.8} />
+      <Path path={blackLit.build()} color="#9aa0aa" opacity={0.8} />
       <Path path={grille}>
         <LinearGradient start={vec(-GRILLE.z1, GRILLE.y0)} end={vec(-GRILLE.z0, GRILLE.y1)} colors={CHROME} />
       </Path>
-      <Path path={fret} color="#141519" />
-      <Path path={fret} style="stroke" strokeWidth={0.8} color="#ffffff" opacity={0.35} />
+      <Path path={fret.build()} color="#141519" />
+      <Path path={fret.build()} style="stroke" strokeWidth={0.8} color="#ffffff" opacity={0.35} />
       <Path path={grille} style="stroke" strokeWidth={2} color="#3a3d45" />
-      <Path path={tabs}>
+      <Path path={tabs.build()}>
         <LinearGradient start={vec(u0, TREBLE.y0 - 14)} end={vec(u0, TREBLE.y0 + 4)} colors={['#ffffff', '#c9d0da', '#6a7280']} />
       </Path>
       {hi === 'ac.grille' ? <Path path={rr(-GRILLE.z1 - 10, GRILLE.y0 - 10, -GRILLE.z0 + 10, GRILLE.y1 + 10, 14)} style="stroke" strokeWidth={MARK_W} color={HIGHLIGHT} /> : null}
@@ -250,22 +250,22 @@ function BassFront({ top, bottom, hi, part = 'box' }: { top: number; bottom: num
   // buttons, the strap across the back of the wrist behind them).
   const [g0, g1] = BASS_HAND.buttons;
   const board = poly([at(0.06, g0 - 0.03), at(0.94, g0 - 0.03), at(0.94, g1 + 0.04), at(0.06, g1 + 0.04)]);
-  const buttons = make();
+  const buttons = Skia.PathBuilder.Make();
   for (let r = 0; r < 20; r++) {
     for (let c = 0; c < 6; c++) {
       const q = at(0.1 + (r / 19) * 0.8, g0 + 0.02 + (c / 5) * (g1 - g0 - 0.04));
-      buttons.addOval(Skia.XYWHRect(q[0] - 2.8, q[1] - 3.6, 5.6, 7.2));
+      buttons.addOval(Skia.XYWHRect(q[0] - 2.8, q[1] - 3.6, 5.6, 7.2), false, 1);
     }
   }
   // The strap over the back part of the end face (across the back of the
   // left wrist), its stitching and buckle.
   const SG = BASS_HAND.strapG;
-  const strap = make();
+  const strap = Skia.PathBuilder.Make();
   const s0 = at(0.16, SG);
   const s1 = at(0.9, SG);
   strap.moveTo(s0[0], s0[1]);
   strap.lineTo(s1[0], s1[1]);
-  const stitch = make();
+  const stitch = Skia.PathBuilder.Make();
   for (const g of [SG - 0.1, SG + 0.1]) {
     const q0 = at(0.17, g);
     const q1 = at(0.89, g);
@@ -278,11 +278,11 @@ function BassFront({ top, bottom, hi, part = 'box' }: { top: number; bottom: num
   if (part === 'strap') {
     return (
       <Group>
-        <Path path={strap} style="stroke" strokeWidth={30} strokeCap="butt" color="#120c07" />
-        <Path path={strap} style="stroke" strokeWidth={26} strokeCap="butt">
+        <Path path={strap.build()} style="stroke" strokeWidth={30} strokeCap="butt" color="#120c07" />
+        <Path path={strap.build()} style="stroke" strokeWidth={26} strokeCap="butt">
           <LinearGradient start={vec(s0[0], s0[1])} end={vec(s1[0], s1[1])} colors={['#7a5634', '#4a2f18', '#2c1b0d']} />
         </Path>
-        <Path path={stitch} style="stroke" strokeWidth={1.2} color="#c9a36e" opacity={0.75}>
+        <Path path={stitch.build()} style="stroke" strokeWidth={1.2} color="#c9a36e" opacity={0.75}>
           <DashPathEffect intervals={[5, 4]} />
         </Path>
         <Path path={buckle} style="stroke" strokeWidth={3.2} color="#d9dde4" />
@@ -295,7 +295,7 @@ function BassFront({ top, bottom, hi, part = 'box' }: { top: number; bottom: num
         <LinearGradient start={vec(eb.x, eb.y)} end={vec(eb.x + eb.width, eb.y + eb.height)} colors={['#7a1d23', '#561519', '#2c0a0c', '#1a0607']} />
       </Path>
       <Path path={board} color="#141416" />
-      <Path path={buttons}>
+      <Path path={buttons.build()}>
         <LinearGradient start={vec(eb.x, eb.y)} end={vec(eb.x + eb.width, eb.y + eb.height)} colors={['#ffffff', '#d9dbe0', '#9aa0aa']} />
       </Path>
       <Path path={endFace} style="stroke" strokeWidth={2} color="#e1e4ea" opacity={0.55} />
@@ -398,10 +398,10 @@ function frontPose(top: number, bottom: number): PlayerPose {
  */
 const STRAP_TOP = TREBLE.y0 + 30;
 function bandPath(from: Pt, to: Pt, bow: number): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   p.moveTo(from.u, from.v);
   p.quadTo((from.u + to.u) / 2 + bow, (from.v + to.v) / 2, to.u, to.v);
-  return p;
+  return p.build();
 }
 /** Each strap, from its bracket on the treble side to the top of its shoulder. */
 function strapsOf<T>(pose: PlayerPose, strapBand: (from: Pt, to: Pt, bow: number) => T): T[] {
@@ -467,11 +467,11 @@ export function AccordionFront({ top, bottom, hi = null, sound = 0 }: { top: num
   const pose = poseFor(top, bottom);
   const b = bassBoxAt(top, bottom);
   // Sound leaving the two sides: arcs off the grille (toward the viewer) and off the bass end.
-  const arcs = make();
+  const arcs = Skia.PathBuilder.Make();
   if (sound) {
     for (let i = 0; i < 3; i++) arcs.addCircle(0, 0, 70 + i * 50);
   }
-  const bassArcs = make();
+  const bassArcs = Skia.PathBuilder.Make();
   if (sound) for (let i = 0; i < 3; i++) bassArcs.addArc(Skia.XYWHRect(-b.outlets.z - 30 - i * 40, b.outlets.y - 70 - i * 40, 60 + i * 80, 140 + i * 80), -60, 120);
   return (
     <Group>
@@ -496,10 +496,10 @@ export function AccordionFront({ top, bottom, hi = null, sound = 0 }: { top: num
       <PartMark top={top} bottom={bottom} hi={hi} />
       {sound ? (
         <Group>
-          <Path path={arcs} style="stroke" strokeWidth={4} color={AIR} opacity={0.55}>
+          <Path path={arcs.build()} style="stroke" strokeWidth={4} color={AIR} opacity={0.55}>
             <DashPathEffect intervals={[16, 10]} />
           </Path>
-          <Path path={bassArcs} style="stroke" strokeWidth={4} color="#ffc64d" opacity={0.6} />
+          <Path path={bassArcs.build()} style="stroke" strokeWidth={4} color="#ffc64d" opacity={0.6} />
         </Group>
       ) : null}
     </Group>
@@ -556,8 +556,8 @@ const PROFILE: ProfilePose = {
 /** The treble side's outer face, the keyboard face-on (side view). */
 function TrebleSide({ hi }: { hi: string | null }): ReactElement {
   const face = rr(TREBLE.x0, TREBLE.y0, TREBLE.x1, TREBLE.y1, 12);
-  const whites = make();
-  const blacks = make();
+  const whites = Skia.PathBuilder.Make();
+  const blacks = Skia.PathBuilder.Make();
   const n = 24;
   const kh = (KEYS.y1 - KEYS.y0) / n;
   for (let i = 0; i < n; i++) whites.addRRect(Skia.RRectXY(Skia.XYWHRect(KEYS.x0, KEYS.y0 + i * kh + 0.8, KEYS.x1 - KEYS.x0, kh - 1.6), 2, 2));
@@ -568,11 +568,11 @@ function TrebleSide({ hi }: { hi: string | null }): ReactElement {
   return (
     <Group>
       <Lacquer path={face} box={{ u0: TREBLE.x0, v0: TREBLE.y0, u1: TREBLE.x1, v1: TREBLE.y1 }} hi={hi === 'ac.treble'} />
-      <Path path={whites}>
+      <Path path={whites.build()}>
         <LinearGradient start={vec(KEYS.x0, 0)} end={vec(KEYS.x1, 0)} colors={['#d9d6cc', '#f6f4ee', '#ffffff']} />
       </Path>
-      <Path path={whites} style="stroke" strokeWidth={0.8} color="#8a8d95" />
-      <Path path={blacks}>
+      <Path path={whites.build()} style="stroke" strokeWidth={0.8} color="#8a8d95" />
+      <Path path={blacks.build()}>
         <LinearGradient start={vec(KEYS.x0, 0)} end={vec(KEYS.x1, 0)} colors={['#0b0b0d', '#2a2b30', '#141519']} />
       </Path>
       <Path path={grilleEdge}>
@@ -661,7 +661,7 @@ function SceneTop({ variant, hi }: { variant: VariantId; hi: string | null }): R
   const b = bassBoxAt(s.top, s.bottom);
   const treble = rr(TREBLE.x0, TREBLE.z0, TREBLE.x1, TREBLE.z1, 10);
   const keyStrip = rr(KEYS.x0, TREBLE.z1 - 26, KEYS.x1, TREBLE.z1 - 2, 4);
-  const keyLines = make();
+  const keyLines = Skia.PathBuilder.Make();
   for (let x = KEYS.x0 + 10; x < KEYS.x1; x += 22) {
     keyLines.moveTo(x, TREBLE.z1 - 26);
     keyLines.lineTo(x, TREBLE.z1 - 2);
@@ -692,7 +692,7 @@ function SceneTop({ variant, hi }: { variant: VariantId; hi: string | null }): R
       <Lacquer path={bassTop} box={{ u0: TREBLE.x0, v0: b.ot.z, u1: TREBLE.x1, v1: b.it.z }} hi={hi === 'ac.bassSide'} />
       <Lacquer path={treble} box={{ u0: TREBLE.x0, v0: TREBLE.z0, u1: TREBLE.x1, v1: TREBLE.z1 }} hi={hi === 'ac.treble'} />
       <Path path={keyStrip} color="#f3f1ea" />
-      <Path path={keyLines} style="stroke" strokeWidth={1.2} color="#5c606a" />
+      <Path path={keyLines.build()} style="stroke" strokeWidth={1.2} color="#5c606a" />
       <Path path={rr(TREBLE.x1 - 4, GRILLE.z0, TREBLE.x1 + 3, GRILLE.z1, 2)}>
         <LinearGradient start={vec(0, GRILLE.z0)} end={vec(0, GRILLE.z1)} colors={CHROME} />
       </Path>
@@ -797,7 +797,7 @@ export function BellowsCycle({ w, h, t, push, mic, accessibilityLabel }: { w: nu
   const bottom = 100 + (600 - 100) * t;
   const b = bassBoxAt(top, bottom);
   // The air's way through the bellows (push: out of the bellows through the reeds; pull: in).
-  const air = make();
+  const air = Skia.PathBuilder.Make();
   const mz = (TREBLE.z0 + b.ib.z) / 2;
   for (const dy of [-120, 40, 200]) {
     const y = MID_Y + dy;
@@ -813,10 +813,10 @@ export function BellowsCycle({ w, h, t, push, mic, accessibilityLabel }: { w: nu
     }
   }
   const out = { u: -b.outlets.z, v: b.outlets.y };
-  const line = make();
+  const line = Skia.PathBuilder.Make();
   line.moveTo(mic.u, mic.v);
   line.lineTo(out.u, out.v);
-  const micGlyph = make();
+  const micGlyph = Skia.PathBuilder.Make();
   micGlyph.addCircle(mic.u, mic.v, 22);
   const labels: StaticLabel[] = [
     { id: 'dir', text: push ? 'PUSH · AIR OUT THROUGH THE REEDS' : 'PULL · AIR IN THROUGH THE REEDS', short: push ? 'PUSH' : 'PULL', u: (SOUND_BOX.u0 + SOUND_BOX.u1) / 2, v: -600, align: 'center', tone: 'blue' },
@@ -829,11 +829,11 @@ export function BellowsCycle({ w, h, t, push, mic, accessibilityLabel }: { w: nu
       <Canvas style={{ width: w, height: h }} accessible accessibilityLabel={accessibilityLabel}>
         <Group transform={[{ translateX: xf.ox }, { translateY: xf.oy }, { scale: xf.s }]}>
           <AccordionFront top={top} bottom={bottom} sound={2} />
-          <Path path={air} style="stroke" strokeWidth={6} strokeCap="round" color={AIR} opacity={0.8} />
-          <Path path={line} style="stroke" strokeWidth={3} color="#ffc64d" opacity={0.85}>
+          <Path path={air.build()} style="stroke" strokeWidth={6} strokeCap="round" color={AIR} opacity={0.8} />
+          <Path path={line.build()} style="stroke" strokeWidth={3} color="#ffc64d" opacity={0.85}>
             <DashPathEffect intervals={[14, 10]} />
           </Path>
-          <Path path={micGlyph}>
+          <Path path={micGlyph.build()}>
             <LinearGradient start={vec(mic.u - 22, mic.v - 22)} end={vec(mic.u + 22, mic.v + 22)} colors={['#f2f4f8', '#9aa0ab', '#3a3d45']} />
           </Path>
           <Circle cx={mic.u} cy={mic.v} r={22} style="stroke" strokeWidth={2} color="#1b1c20" />

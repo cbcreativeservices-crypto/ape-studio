@@ -547,7 +547,7 @@ export function ZipTie({
   const bandLit = useMemo(() => mk(lightRibbon(loop, strap * 0.2, strap * 0.22)), [loop, strap]);
   const teeth = useMemo(() => {
     // Ladder teeth on the strap — short ticks across its width.
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const n = 46;
     for (let i = 0; i < n; i++) {
       const t = (i / n) * Math.PI * 2 - Math.PI / 2;
@@ -562,7 +562,7 @@ export function ZipTie({
       p.moveTo(px - (nx / l) * (strap * 0.38), py - (ny / l) * (strap * 0.38));
       p.lineTo(px + (nx / l) * (strap * 0.38), py + (ny / l) * (strap * 0.38));
     }
-    return p;
+    return p.build();
   }, [cx, cy, rx, ry, strap]);
 
   // A real tie head is a chunky block — clearly wider and deeper than the strap
@@ -681,7 +681,7 @@ export function ZipTieSide({
   const band = useMemo(() => mk(ribbon(arc, strap / 2)), [arc, strap]);
   const bandLit = useMemo(() => mk(lightRibbon(arc, strap * 0.19, strap * 0.2)), [arc, strap]);
   const teeth = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const n = Math.max(4, Math.round((halfH * 2) / (strap * 0.62)));
     for (let i = 1; i < n; i++) {
       const t = i / n;
@@ -690,7 +690,7 @@ export function ZipTieSide({
       p.moveTo(x - strap * 0.42, y);
       p.lineTo(x + strap * 0.42, y);
     }
-    return p;
+    return p.build();
   }, [cx, cy, halfH, strap, bow]);
 
   // HEAD PROPORTIONS (from reference photography, 2026-08-25): the head is a
@@ -718,7 +718,7 @@ export function ZipTieSide({
   );
   const tailBand = useMemo(() => mk(ribbon(tailPoly, strap * 0.4)), [tailPoly, strap]);
   const tailTeeth = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const nn = normals(tailPoly);
     for (let i = 3; i < tailPoly.length - 2; i += 3) {
       const q = tailPoly[i];
@@ -726,7 +726,7 @@ export function ZipTieSide({
       p.moveTo(q.x - n.x * strap * 0.3, q.y - n.y * strap * 0.3);
       p.lineTo(q.x + n.x * strap * 0.3, q.y + n.y * strap * 0.3);
     }
-    return p;
+    return p.build();
   }, [tailPoly, strap]);
 
   return (
@@ -810,7 +810,7 @@ export function VelcroWrap({ cx, cy, rx, ry, band = 6, color = '#39566e' }: { cx
   }, [cx, cy, rx, ry]);
   const outer = useMemo(() => mk(ribbon(loop, band / 2)), [loop, band]);
   const nap = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     for (let i = 0; i < 40; i++) {
       const t = (i / 40) * Math.PI * 2;
       const px = cx + Math.cos(t) * rx;
@@ -818,7 +818,7 @@ export function VelcroWrap({ cx, cy, rx, ry, band = 6, color = '#39566e' }: { cx
       p.moveTo(px - 0.6, py - 0.6);
       p.lineTo(px + 0.6, py + 0.6);
     }
-    return p;
+    return p.build();
   }, [cx, cy, rx, ry]);
   return (
     <Group>

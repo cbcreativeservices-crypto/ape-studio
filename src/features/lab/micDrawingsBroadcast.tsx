@@ -26,46 +26,56 @@ const LIT = (r: number) => ({ start: vec(r, 0), end: vec(-r, 0) });
 function buildBroadcastDynamic(r: number, len: number) {
   const fw = len * 0.36; // the foam windscreen's length
   const br = r * 0.84; // the body's radius
-  const foam: SkPathT = make();
-  foam.addRRect(Skia.RRectXY(Skia.XYWHRect(-r, 0, r * 2, fw), r * 0.72, r * 0.6));
+  const foamB = Skia.PathBuilder.Make();
+  foamB.addRRect(Skia.RRectXY(Skia.XYWHRect(-r, 0, r * 2, fw), r * 0.72, r * 0.6));
+  const foam: SkPathT = foamB.build();
   // Open-cell foam: a field of small pores (one path).
-  const pores: SkPathT = make();
+  const poresB = Skia.PathBuilder.Make();
   const step = Math.max(1.4, r * 0.16);
   let row = 0;
   for (let y = step * 0.6; y < fw - step * 0.3; y += step * 0.86, row++) {
     for (let x = -r + step * (row % 2 ? 0.5 : 1); x < r - step * 0.4; x += step) {
       const q = Math.max(0.25, r * 0.035);
-      pores.addOval(Skia.XYWHRect(x - q, y - q, q * 2, q * 2));
+      poresB.addOval(Skia.XYWHRect(x - q, y - q, q * 2, q * 2), false, 1);
     }
   }
-  const body: SkPathT = make();
-  body.addRRect(Skia.RRectXY(Skia.XYWHRect(-br, fw - r * 0.2, br * 2, len - fw + r * 0.2 - r * 0.02), br * 0.28, br * 0.28));
-  const ring: SkPathT = make();
-  ring.addRRect(Skia.RRectXY(Skia.XYWHRect(-br * 1.04, fw - r * 0.08, br * 2.08, r * 0.2), r * 0.06, r * 0.06));
+  const pores: SkPathT = poresB.build();
+  const bodyB = Skia.PathBuilder.Make();
+  bodyB.addRRect(Skia.RRectXY(Skia.XYWHRect(-br, fw - r * 0.2, br * 2, len - fw + r * 0.2 - r * 0.02), br * 0.28, br * 0.28));
+  const body: SkPathT = bodyB.build();
+  const ringB = Skia.PathBuilder.Make();
+  ringB.addRRect(Skia.RRectXY(Skia.XYWHRect(-br * 1.04, fw - r * 0.08, br * 2.08, r * 0.2), r * 0.06, r * 0.06));
+  const ring: SkPathT = ringB.build();
   // The yoke's side plate along the body, and its pivot knob.
   const y0 = len * 0.47;
   const y1 = len * 0.83;
-  const yoke: SkPathT = make();
-  yoke.addRRect(Skia.RRectXY(Skia.XYWHRect(-br * 0.42, y0, br * 0.84, y1 - y0), br * 0.3, br * 0.3));
+  const yokeB = Skia.PathBuilder.Make();
+  yokeB.addRRect(Skia.RRectXY(Skia.XYWHRect(-br * 0.42, y0, br * 0.84, y1 - y0), br * 0.3, br * 0.3));
+  const yoke: SkPathT = yokeB.build();
   const knobY = len * 0.64;
   const knob = { cx: 0, cy: knobY, r: br * 0.5 };
-  const knurl: SkPathT = make();
+  const knurlB = Skia.PathBuilder.Make();
   for (let k = 0; k < 16; k++) {
     const a = (k / 16) * Math.PI * 2;
-    knurl.moveTo(Math.cos(a) * knob.r * 0.72, knobY + Math.sin(a) * knob.r * 0.72);
-    knurl.lineTo(Math.cos(a) * knob.r, knobY + Math.sin(a) * knob.r);
+    knurlB.moveTo(Math.cos(a) * knob.r * 0.72, knobY + Math.sin(a) * knob.r * 0.72);
+    knurlB.lineTo(Math.cos(a) * knob.r, knobY + Math.sin(a) * knob.r);
   }
+  const knurl: SkPathT = knurlB.build();
   // The rear cap: a slightly darker band, the connector recess, two switches.
-  const cap: SkPathT = make();
-  cap.addRRect(Skia.RRectXY(Skia.XYWHRect(-br * 0.98, len - r * 0.55, br * 1.96, r * 0.53), br * 0.24, br * 0.24));
-  const recess: SkPathT = make();
-  recess.addRRect(Skia.RRectXY(Skia.XYWHRect(-br * 0.36, len - r * 0.2, br * 0.72, r * 0.18), r * 0.05, r * 0.05));
-  const switches: SkPathT = make();
-  for (const s of [-1, 1]) switches.addRRect(Skia.RRectXY(Skia.XYWHRect(s * br * 0.52 - br * 0.12, len - r * 0.48, br * 0.24, r * 0.16), r * 0.03, r * 0.03));
-  const shadow: SkPathT = make();
-  shadow.addPath(foam);
-  shadow.addPath(body);
-  return { foam, pores, body, ring, yoke, knob, knurl, cap, recess, switches, shadow, fw, br };
+  const capB = Skia.PathBuilder.Make();
+  capB.addRRect(Skia.RRectXY(Skia.XYWHRect(-br * 0.98, len - r * 0.55, br * 1.96, r * 0.53), br * 0.24, br * 0.24));
+  const cap: SkPathT = capB.build();
+  const recessB = Skia.PathBuilder.Make();
+  recessB.addRRect(Skia.RRectXY(Skia.XYWHRect(-br * 0.36, len - r * 0.2, br * 0.72, r * 0.18), r * 0.05, r * 0.05));
+  const recess: SkPathT = recessB.build();
+  const switchesB = Skia.PathBuilder.Make();
+  for (const s of [-1, 1]) switchesB.addRRect(Skia.RRectXY(Skia.XYWHRect(s * br * 0.52 - br * 0.12, len - r * 0.48, br * 0.24, r * 0.16), r * 0.03, r * 0.03));
+  const switches: SkPathT = switchesB.build();
+  const shadowB = Skia.PathBuilder.Make();
+  shadowB.addPath(foam);
+  shadowB.addPath(body);
+  const shadow: SkPathT = shadowB.build();
+  return { foam: foamB.build(), pores: poresB.build(), body: bodyB.build(), ring: ringB.build(), yoke: yokeB.build(), knob, knurl: knurlB.build(), cap: capB.build(), recess: recessB.build(), switches: switchesB.build(), shadow: shadowB.build(), fw, br };
 }
 
 /** END-ADDRESS BROADCAST DYNAMIC: radius `r` (the windscreen's), overall

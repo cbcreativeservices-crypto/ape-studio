@@ -14,14 +14,14 @@ const make = () => Skia.Path.Make();
 
 /** A smooth closed outline through control points (Catmull-Rom as cubics). */
 export function smoothClosed(raw: readonly Pt[], tension = 0.5): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   // Repeated points (a joint met from both sides) would kink the curve.
   const points = raw.filter((q, i) => {
     const r = raw[(i + raw.length - 1) % raw.length];
     return Math.hypot(q.u - r.u, q.v - r.v) > 0.05;
   });
   const n = points.length;
-  if (n < 3) return p;
+  if (n < 3) return p.build();
   const at = (i: number) => points[(i + n) % n];
   p.moveTo(points[0].u, points[0].v);
   const k = tension / 3;
@@ -43,14 +43,14 @@ export function smoothClosed(raw: readonly Pt[], tension = 0.5): SkPath {
     p.cubicTo(p1.u + (p2.u - p0.u) * k * a, p1.v + (p2.v - p0.v) * k * a, p2.u - (p3.u - p1.u) * k * b, p2.v - (p3.v - p1.v) * k * b, p2.u, p2.v);
   }
   p.close();
-  return p;
+  return p.build();
 }
 
 /** An open smooth curve through points (ends held). */
 export function smoothOpen(points: readonly Pt[]): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   const n = points.length;
-  if (!n) return p;
+  if (!n) return p.build();
   p.moveTo(points[0].u, points[0].v);
   const at = (i: number) => points[Math.max(0, Math.min(n - 1, i))];
   for (let i = 0; i < n - 1; i++) {
@@ -60,17 +60,17 @@ export function smoothOpen(points: readonly Pt[]): SkPath {
     const p3 = at(i + 2);
     p.cubicTo(p1.u + (p2.u - p0.u) / 6, p1.v + (p2.v - p0.v) / 6, p2.u - (p3.u - p1.u) / 6, p2.v - (p3.v - p1.v) / 6, p2.u, p2.v);
   }
-  return p;
+  return p.build();
 }
 
 export function ellipsePath(e: Ellipse): SkPath {
-  const p = make();
-  p.addOval(Skia.XYWHRect(-e.rx, -e.ry, e.rx * 2, e.ry * 2));
+  const p = Skia.PathBuilder.Make();
+  p.addOval(Skia.XYWHRect(-e.rx, -e.ry, e.rx * 2, e.ry * 2), false, 1);
   const m = Skia.Matrix();
   m.translate(e.c.u, e.c.v);
   m.rotate(e.rot);
   p.transform(m);
-  return p;
+  return p.build();
 }
 
 export const op = (a: SkPath, b: SkPath, o: PathOp): SkPath => Skia.Path.MakeFromOp(a, b, o) ?? a;
@@ -141,7 +141,7 @@ export type HandBuilt = {
  *  above the knuckles' palm side): a quad from each knuckle to ≈ 40 % along
  *  each proximal bone. */
 function webbing(sk: HandSkeleton, P: (q: V3) => Pt): SkPath {
-  const out = make();
+  const out = Skia.PathBuilder.Make();
   for (let i = 0; i < 3; i++) {
     const a = sk.fingers[i].joints;
     const b = sk.fingers[i + 1].joints;
@@ -151,7 +151,7 @@ function webbing(sk: HandSkeleton, P: (q: V3) => Pt): SkPath {
     for (const r of q.slice(1)) out.lineTo(r.u, r.v);
     out.close();
   }
-  return out;
+  return out.build();
 }
 
 function handBuilt(sk: HandSkeleton, view: HandView, fore: number, fulcrum: V3, dir: V3): HandBuilt {
@@ -183,7 +183,7 @@ function handBuilt(sk: HandSkeleton, view: HandView, fore: number, fulcrum: V3, 
   const mass = handAsMass(L2);
   // Warm spots: the knuckle heads (the back of the hand), the middle joints, the fingertips.
   const warm = (keep: (q: V3) => boolean) => {
-    const w = make();
+    const w = Skia.PathBuilder.Make();
     for (const f of sk.fingers) {
       const j = f.joints;
       for (const [q, r] of [
@@ -199,19 +199,19 @@ function handBuilt(sk: HandSkeleton, view: HandView, fore: number, fulcrum: V3, 
     const t = sk.thumb.joints;
     const c = P(t[3]);
     w.addCircle(c.u, c.v, sk.thumb.r[3] * 0.9);
-    return w;
+    return w.build();
   };
   const cutN = !endOn ? { x: toward.x - dir.x * k, y: toward.y - dir.y * k, z: toward.z - dir.z * k } : null;
   const isBack = (q: V3) => (cutN ? (q.x - fulcrum.x) * cutN.x + (q.y - fulcrum.y) * cutN.y + (q.z - fulcrum.z) * cutN.z < 0 : false);
   const a = P({ x: fulcrum.x - dir.x * 116, y: fulcrum.y - dir.y * 116, z: fulcrum.z - dir.z * 116 });
   const b = P({ x: fulcrum.x + dir.x * 290, y: fulcrum.y + dir.y * 290, z: fulcrum.z + dir.z * 290 });
-  const stickLine = make();
+  const stickLine = Skia.PathBuilder.Make();
   stickLine.moveTo(a.u, a.v);
   stickLine.lineTo(b.u, b.v);
   const sl = Math.hypot(b.u - a.u, b.v - a.v) || 1;
   const nx = (-(b.v - a.v) / sl) * 7;
   const ny = ((b.u - a.u) / sl) * 7;
-  const stickBody = make();
+  const stickBody = Skia.PathBuilder.Make();
   stickBody.moveTo(a.u + nx, a.v + ny);
   stickBody.lineTo(b.u + nx, b.v + ny);
   stickBody.lineTo(b.u - nx, b.v - ny);
@@ -227,13 +227,13 @@ function handBuilt(sk: HandSkeleton, view: HandView, fore: number, fulcrum: V3, 
     const dl = Math.hypot(du, dv) || 1;
     const ux = du / dl;
     const uy = dv / dl;
-    const half = make();
+    const half = Skia.PathBuilder.Make();
     half.moveTo(f.u - uy * 600, f.v + ux * 600);
     half.lineTo(f.u + uy * 600, f.v - ux * 600);
     half.lineTo(f.u + uy * 600 + ux * 600, f.v - ux * 600 + uy * 600);
     half.lineTo(f.u - uy * 600 + ux * 600, f.v + ux * 600 + uy * 600);
     half.close();
-    buttShow = op(half, formBack ? unionOf(formFront, formBack) : formFront, PathOp.Difference);
+    buttShow = op(half.build(), formBack ? unionOf(formFront, formBack) : formFront, PathOp.Difference);
   }
   // THE HAND'S OWN FORMS (hand frame: x along the hand from the wrist crease,
   // y toward the little finger, z out of the back), each drawn where it faces
@@ -273,7 +273,7 @@ function handBuilt(sk: HandSkeleton, view: HandView, fore: number, fulcrum: V3, 
     const lit = !F.hollow && d3(nW, l3) > 0.05;
     (lit ? formsLight : formsDark).addCircle(c.u, c.v, F.r);
   }
-  const tendons = make();
+  const tendons = Skia.PathBuilder.Make();
   if (d3(dirF(0, 0, 1), cam) > 0.22) {
     // The back of the hand: the extensor tendons fanning from the wrist to each knuckle.
     for (const g of sk.fingers) {
@@ -301,7 +301,7 @@ function handBuilt(sk: HandSkeleton, view: HandView, fore: number, fulcrum: V3, 
     crease([[80, -36], [66, -14], [52, 10]]);
   }
   const palmAxis = { a: P(inF(50, 4, HAND.thick / 2 + 6)), b: P(inF(50, 4, -HAND.thick / 2 - 6)) };
-  return { L: L2, endOn, buttShow, formFront, formBack, formsLight, formsDark, tendons, palmLines, palmAxis, creases: mass.lines, warmFront: warm((q) => !isBack(q)), warmBack: warm(isBack), stickLine, stickBody };
+  return { L: L2, endOn, buttShow, formFront, formBack, formsLight, formsDark, tendons: tendons.build(), palmLines, palmAxis, creases: mass.lines, warmFront: warm((q) => !isBack(q)), warmBack: warm(isBack), stickLine: stickLine.build(), stickBody: stickBody.build() };
 }
 
 /** An authored hand (authoredHands.ts), as paths: each part's outline (far
@@ -339,13 +339,13 @@ function bar(a: Pt, b: Pt, r: number): SkPath {
   const l = Math.hypot(b.u - a.u, b.v - a.v) || 1;
   const nx = (-(b.v - a.v) / l) * r;
   const ny = ((b.u - a.u) / l) * r;
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   p.moveTo(a.u + nx, a.v + ny);
   p.lineTo(b.u + nx, b.v + ny);
   p.lineTo(b.u - nx, b.v - ny);
   p.lineTo(a.u - nx, a.v - ny);
   p.close();
-  return p;
+  return p.build();
 }
 
 export function artPaths(h: NonNullable<SidePlan['arms']['near']['placed']>, wrist: { poly: Poly; axis: [Pt, Pt]; bones: Ellipse[] } | null): ArtPaths {
@@ -357,17 +357,17 @@ export function artPaths(h: NonNullable<SidePlan['arms']['near']['placed']>, wri
   const parts = [...wristPart, ...h.parts.map((q) => ({ path: smoothClosed(q.placed, q.kind === 'palm' ? 0.45 : 0.5), axis: q.placedAxis, layer: q.layer, kind: q.kind, name: q.name, edge: q.placedEdge ? smoothOpen(q.placedEdge) : null, shade: q.placedShade }))];
   const edgeList = parts.map((q) => ('edge' in q ? q.edge : null)).filter((e): e is SkPath => !!e);
   const edges = edgeList.length ? (() => {
-    const e = make();
+    const e = Skia.PathBuilder.Make();
     for (const q of edgeList) e.addPath(q);
-    return e;
+    return e.build();
   })() : null;
   const backs = parts.filter((q) => q.layer === 'back').map((q) => q.path);
   const fronts = parts.filter((q) => q.layer === 'front').map((q) => q.path);
   const back = backs.length ? unionOf(...backs) : null;
   const front = fronts.length ? unionOf(...fronts) : make();
-  const warm = make();
+  const warm = Skia.PathBuilder.Make();
   for (const w of h.warm) warm.addCircle(w.c.u, w.c.v, w.r);
-  const stickLine = make();
+  const stickLine = Skia.PathBuilder.Make();
   stickLine.moveTo(h.butt.u, h.butt.v);
   stickLine.lineTo(h.bead.u, h.bead.v);
   const endOn = h.art.view === 'fistEdge';
@@ -376,9 +376,9 @@ export function artPaths(h: NonNullable<SidePlan['arms']['near']['placed']>, wri
   if (endOn) {
     // The shaft from where it leaves the fist to its end: one round-ended form (a capsule),
     // the end itself a disc (the stick points almost at the viewer).
-    const endA = make();
+    const endA = Skia.PathBuilder.Make();
     endA.addCircle(h.stubEnd.u, h.stubEnd.v, 7);
-    stub = unionOf(bar(h.butt, h.stubEnd, 7), endA);
+    stub = unionOf(bar(h.butt, h.stubEnd, 7), endA.build());
     stubCap = make();
     stubCap.addCircle(h.butt.u, h.butt.v, 7);
     stub = unionOf(stub, stubCap);
@@ -391,11 +391,11 @@ export function artPaths(h: NonNullable<SidePlan['arms']['near']['placed']>, wri
     all: back ? unionOf(back, front) : front,
     creases: many(h.creases, false),
     nails: h.nails.map((n) => smoothClosed(n, 0.5)),
-    warm,
+    warm: warm.build(),
     lights: [...h.lights, ...(wrist ? wrist.bones : [])].map(ellipsePath),
     darks: h.darks.map(ellipsePath),
     stickBody: bar(h.butt, h.bead, 7),
-    stickLine,
+    stickLine: stickLine.build(),
     stub,
     stubCap,
     endOn,
@@ -403,9 +403,9 @@ export function artPaths(h: NonNullable<SidePlan['arms']['near']['placed']>, wri
     rest: h.art.view === 'restSide' || h.art.view === 'restFlat' || h.art.view === 'restFlatThumb' || h.art.view === 'restTop',
     gaps: h.gaps && h.gaps.length ? many(h.gaps) : null,
     contact: h.contact && h.contact.length ? (() => {
-      const c = make();
+      const c = Skia.PathBuilder.Make();
       for (const e of h.contact) c.addPath(ellipsePath(e));
-      return c;
+      return c.build();
     })() : null,
   };
 }
@@ -495,9 +495,9 @@ export type SidePaths = {
 };
 
 const many = (ps: readonly Poly[], closed = true): SkPath => {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   for (const q of ps) p.addPath(closed ? smoothClosed(q) : smoothOpen(q));
-  return p;
+  return p.build();
 };
 
 const FLAT_VIEWS = new Set(['restFlat', 'restFlatThumb', 'restTop']);
@@ -518,14 +518,14 @@ export function armPaths(a: SidePlan['arms']['near'], view: HandView): ArmPaths 
       ? (() => {
           const { p, n } = a.mouth;
           const t = { u: -n.v, v: n.u };
-          const q = make();
+          const q = Skia.PathBuilder.Make();
           q.moveTo(p.u + t.u * 900, p.v + t.v * 900);
           q.lineTo(p.u - t.u * 900, p.v - t.v * 900);
           q.lineTo(p.u - t.u * 900 - n.u * 900, p.v - t.v * 900 - n.v * 900);
           q.lineTo(p.u + t.u * 900 - n.u * 900, p.v + t.v * 900 - n.v * 900);
           q.close();
           // the sleeve's mouth is an ellipse seen at the forearm's angle: its lip bulges toward the hand
-          return op(q, ellipsePath(a.opening.e), PathOp.Union);
+          return op(q.build(), ellipsePath(a.opening.e), PathOp.Union);
         })()
       : null,
     upper: smoothClosed(a.upper),
@@ -542,12 +542,12 @@ export function armPaths(a: SidePlan['arms']['near'], view: HandView): ArmPaths 
 }
 
 function shoePaths(s: SidePlan['shoes']['near']): ShoePaths {
-  const laces = make();
+  const laces = Skia.PathBuilder.Make();
   for (const l of s.laces) {
     laces.moveTo(l[0].u, l[0].v);
     laces.lineTo(l[1].u, l[1].v);
   }
-  return { upper: smoothClosed(s.upper, 0.35), sole: smoothClosed(s.sole, 0.2), laces, contact: ellipsePath(s.contact) };
+  return { upper: smoothClosed(s.upper, 0.35), sole: smoothClosed(s.sole, 0.2), laces: laces.build(), contact: ellipsePath(s.contact) };
 }
 
 const pathCache = new WeakMap<SidePlan, SidePaths>();

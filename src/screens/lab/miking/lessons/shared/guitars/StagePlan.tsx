@@ -60,9 +60,9 @@ export type StagePlanSpec = {
 };
 
 const rr = (x0: number, z0: number, x1: number, z1: number, r: number): SkPath => {
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   p.addRRect(Skia.RRectXY(Skia.XYWHRect(Math.min(x0, x1), Math.min(z0, z1), Math.abs(x1 - x0), Math.abs(z1 - z0)), r, r));
-  return p;
+  return p.build();
 };
 
 function Halo({ path, on }: { path: SkPath; on: boolean }) {
@@ -73,9 +73,9 @@ function Halo({ path, on }: { path: SkPath; on: boolean }) {
 function VocalPlan({ o, hi }: { o: PlanObject; hi: boolean }) {
   const base = o.faces ?? { x: o.at.x, z: o.at.z + 380 };
   const ring = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     p.addCircle(base.x, base.z, SIZES.vocalBase);
-    return p;
+    return p.build();
   }, [base.x, base.z]);
   const mic = rr(o.at.x - 26, o.at.z - 70, o.at.x + 26, o.at.z + 70, 26);
   return (
@@ -116,17 +116,17 @@ function DiPlan({ o, hi, from, xlr }: { o: PlanObject; hi: boolean; from: XZ; xl
   const { hu, hv } = SIZES.di;
   const box = rr(o.at.x - hu, o.at.z - hv, o.at.x + hu, o.at.z + hv, 12);
   const cable = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     // R3-MK-06: the model's own curve (stagePlanModel diCord / diCable).
     const c = diCord(from, o.at);
     p.moveTo(c.p0.u, c.p0.v);
     p.cubicTo(c.c1.u, c.c1.v, c.c2.u, c.c2.v, c.p3.u, c.p3.v);
-    return p;
+    return p.build();
   }, [from, o.at]);
   const xlrPath = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     xlr.forEach((q, i) => (i ? p.lineTo(q.u, q.v) : p.moveTo(q.u, q.v)));
-    return p;
+    return p.build();
   }, [xlr]);
   return (
     <Group>
@@ -167,9 +167,9 @@ function KitFromAbove({ o, hi }: { o: PlanObject; hi: boolean }) {
   // the shared five-piece kit at true size, its drummer facing the audience
   const at = kitOriginAt(o.at);
   const outline = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     p.addRRect(Skia.RRectXY(Skia.XYWHRect(o.at.x - 960, o.at.z - 960, 1920, 1920), 160, 160));
-    return p;
+    return p.build();
   }, [o.at.x, o.at.z]);
   return (
     <Group>
@@ -184,13 +184,13 @@ function KitFromAbove({ o, hi }: { o: PlanObject; hi: boolean }) {
 function PaPlan({ o, hi }: { o: PlanObject; hi: boolean }) {
   const { top, bottom, hv } = SIZES.pa;
   const p = useMemo(() => {
-    const q = Skia.Path.Make();
+    const q = Skia.PathBuilder.Make();
     q.moveTo(o.at.x - top, o.at.z - hv);
     q.lineTo(o.at.x + top, o.at.z - hv);
     q.lineTo(o.at.x + bottom, o.at.z + hv);
     q.lineTo(o.at.x - bottom, o.at.z + hv);
     q.close();
-    return q;
+    return q.build();
   }, [o.at.x, o.at.z, top, bottom, hv]);
   return (
     <Group>
@@ -206,9 +206,9 @@ function PaPlan({ o, hi }: { o: PlanObject; hi: boolean }) {
 /** One shared vocal-and-instrument mic for a bluegrass band (a large stand mic). */
 function SharedMicPlan({ o, hi }: { o: PlanObject; hi: boolean }) {
   const ring = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     p.addCircle(o.at.x, o.at.z, SIZES.sharedBase);
-    return p;
+    return p.build();
   }, [o.at.x, o.at.z]);
   return (
     <Group>
@@ -248,12 +248,12 @@ export function makeStagePlanPage(built: BuiltGuitarModel, spec: StagePlanSpec) 
     const lit = new Set<string>(chosen ? planIdsOf(chosen) : []);
     const space = useMemo(() => rr(F.space.u0, F.space.v0, F.space.u1, F.space.v1, 60), [F.space.u0, F.space.v0, F.space.u1, F.space.v1]);
     const hatch = useMemo(() => {
-      const p = Skia.Path.Make();
+      const p = Skia.PathBuilder.Make();
       for (let d = -3000; d < 3000; d += 60) {
         p.moveTo(d, -3000);
         p.lineTo(d + 3000, 3000);
       }
-      return p;
+      return p.build();
     }, []);
     const stageWedges = scene === 'stage' ? wedges.filter((wd) => wd.glyph !== 'none') : [];
     const walls = rr(wide.u0 + WALL.inset, wide.v0 + WALL.inset, wide.u1 - WALL.inset, wide.v1 - WALL.inset, 30);

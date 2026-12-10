@@ -38,17 +38,17 @@ export type CameraSpec = { box: { min: Vec3; max: Vec3 }; lens: Vec3; floor: num
 
 function buildCamera(view: ViewId, c: CameraSpec) {
   const { min, max } = c.box;
-  const body = make();
-  const lens = make();
-  const glass = make();
-  const finder = make();
-  const handle = make();
-  const legs = make();
-  const lower = make();
-  const clamps = make();
-  const spreader = make();
-  const pan = make();
-  const head = make();
+  const body = Skia.PathBuilder.Make();
+  const lens = Skia.PathBuilder.Make();
+  const glass = Skia.PathBuilder.Make();
+  const finder = Skia.PathBuilder.Make();
+  const handle = Skia.PathBuilder.Make();
+  const legs = Skia.PathBuilder.Make();
+  const lower = Skia.PathBuilder.Make();
+  const clamps = Skia.PathBuilder.Make();
+  const spreader = Skia.PathBuilder.Make();
+  const pan = Skia.PathBuilder.Make();
+  const head = Skia.PathBuilder.Make();
   const vMin = view === 'side' ? min.y : min.z;
   const vMax = view === 'side' ? max.y : max.z;
   const lensEnd = min.x;
@@ -57,7 +57,7 @@ function buildCamera(view: ViewId, c: CameraSpec) {
   const lr = Math.min(48, (vMax - vMin) * 0.34);
   const lc = view === 'side' ? c.lens.y : c.lens.z;
   lens.addRRect(Skia.RRectXY(Skia.XYWHRect(lensEnd, lc - lr, bodyX0 - lensEnd + 6, lr * 2), 8, 8));
-  glass.addOval(Skia.XYWHRect(lensEnd - 4, lc - lr * 0.86, 10, lr * 1.72));
+  glass.addOval(Skia.XYWHRect(lensEnd - 4, lc - lr * 0.86, 10, lr * 1.72), false, 1);
   if (view === 'side') {
     finder.addRRect(Skia.RRectXY(Skia.XYWHRect(max.x - 70, vMin - 4, 90, 44), 8, 8));
     handle.moveTo(bodyX0 + 30, vMin + 20);
@@ -106,7 +106,7 @@ function buildCamera(view: ViewId, c: CameraSpec) {
       legs.lineTo(hx + Math.cos(a) * c.spread, hz + Math.sin(a) * c.spread);
     }
   }
-  return { body, lens, glass, finder, handle, legs, lower, clamps, spreader, pan, head };
+  return { body: body.build(), lens: lens.build(), glass: glass.build(), finder: finder.build(), handle: handle.build(), legs: legs.build(), lower: lower.build(), clamps: clamps.build(), spreader: spreader.build(), pan: pan.build(), head: head.build() };
 }
 
 export function CameraRig({ view, spec }: { view: ViewId; spec: CameraSpec }) {
@@ -159,9 +159,9 @@ export function CameraRig({ view, spec }: { view: ViewId; spec: CameraSpec }) {
 export function FrameLines({ view, frame, farX, headTopY, show = 'all' }: { view: ViewId; frame: CameraFrame; farX: number; headTopY: number; show?: 'all' | 'lines' }) {
   const p = useMemo(() => {
     const L = frame.lens;
-    const edges = make();
-    const area = make();
-    const band = make();
+    const edges = Skia.PathBuilder.Make();
+    const area = Skia.PathBuilder.Make();
+    const band = Skia.PathBuilder.Make();
     if (view === 'side') {
       edges.moveTo(L.x, L.y);
       edges.lineTo(farX, frameTopY(frame, farX));
@@ -188,7 +188,7 @@ export function FrameLines({ view, frame, farX, headTopY, show = 'all' }: { view
       area.lineTo(farX, L.z + frameHalfWidthAt(frame, farX));
       area.close();
     }
-    return { edges, area, band };
+    return { edges: edges.build(), area: area.build(), band: band.build() };
   }, [view, frame, farX, headTopY]);
   return (
     <Group>
@@ -326,12 +326,12 @@ export function operatorPoses(feet: Vec3, grip: Vec3, opts: { rear?: Vec3; low?:
 export function BoomOperator({ view, poses, dim = 0.82, stub, hands = true, low = false }: { view: ViewId; poses: { side: PlayerPose; top: PlayerPose }; dim?: number; stub?: { a: Vec3; b: Vec3 }; hands?: boolean; low?: boolean }) {
   const pose = view === 'side' ? poses.side : poses.top;
   const pole = useMemo(() => {
-    const p = make();
+    const p = Skia.PathBuilder.Make();
     if (stub) {
       p.moveTo(stub.a.x, view === 'side' ? stub.a.y : stub.a.z);
       p.lineTo(stub.b.x, view === 'side' ? stub.b.y : stub.b.z);
     }
-    return p;
+    return p.build();
   }, [stub, view]);
   // The whole operator is faded as ONE layer (clash sweep 2026-10-10: each
   // part faded on its own let the far arm and the torso show through the
@@ -359,12 +359,12 @@ export function BoomOperator({ view, poses, dim = 0.82, stub, hands = true, low 
 
 export function Counter({ view, box, keys, jar }: { view: ViewId; box: { min: Vec3; max: Vec3 }; keys: Vec3; jar: Vec3 }) {
   const p = useMemo(() => {
-    const top = make();
-    const cab = make();
-    const doors = make();
-    const keyP = make();
-    const ring = make();
-    const jarP = make();
+    const top = Skia.PathBuilder.Make();
+    const cab = Skia.PathBuilder.Make();
+    const doors = Skia.PathBuilder.Make();
+    const keyP = Skia.PathBuilder.Make();
+    const ring = Skia.PathBuilder.Make();
+    const jarP = Skia.PathBuilder.Make();
     if (view === 'side') {
       top.addRRect(Skia.RRectXY(Skia.XYWHRect(box.min.x - 20, box.min.y, box.max.x - box.min.x + 40, 40), 6, 6));
       cab.addRect(Skia.XYWHRect(box.min.x, box.min.y + 40, box.max.x - box.min.x, box.max.y - box.min.y - 40 - 80));
@@ -377,7 +377,7 @@ export function Counter({ view, box, keys, jar }: { view: ViewId; box: { min: Ve
       doors.moveTo(mid + 40, box.min.y + 300);
       doors.lineTo(mid + 40, box.min.y + 380);
       // The keys lying on the worktop: the ring and two keys.
-      ring.addOval(Skia.XYWHRect(keys.x - 26, keys.y - 4, 34, 8));
+      ring.addOval(Skia.XYWHRect(keys.x - 26, keys.y - 4, 34, 8), false, 1);
       keyP.addRRect(Skia.RRectXY(Skia.XYWHRect(keys.x + 4, keys.y - 5, 56, 6), 2, 2));
       keyP.addRRect(Skia.RRectXY(Skia.XYWHRect(keys.x - 70, keys.y - 4, 48, 5), 2, 2));
       // The jar beside the planted mic (it hides the mic from the camera).
@@ -393,7 +393,7 @@ export function Counter({ view, box, keys, jar }: { view: ViewId; box: { min: Ve
       keyP.addRRect(Skia.RRectXY(Skia.XYWHRect(keys.x - 30, keys.z + 12, 14, 52), 4, 4));
       jarP.addCircle(jar.x, jar.z, 46);
     }
-    return { top, cab, doors, keyP, ring, jarP };
+    return { top: top.build(), cab: cab.build(), doors: doors.build(), keyP: keyP.build(), ring: ring.build(), jarP: jarP.build() };
   }, [view, box, keys, jar]);
   const b = p.top.getBounds();
   return (
@@ -431,9 +431,9 @@ export function Counter({ view, box, keys, jar }: { view: ViewId; box: { min: Ve
 
 export function PowerLineArt({ view, line, box }: { view: ViewId; line: OverheadLine; box: { u0: number; u1: number; v0: number; v1: number } }) {
   const p = useMemo(() => {
-    const keep = make();
-    const wires = make();
-    const pole = make();
+    const keep = Skia.PathBuilder.Make();
+    const wires = Skia.PathBuilder.Make();
+    const pole = Skia.PathBuilder.Make();
     const R = POWER_LINE_CLEARANCE.mm;
     if (view === 'side') {
       // The conductors run across the view (along z): seen end-on, above the
@@ -449,7 +449,7 @@ export function PowerLineArt({ view, line, box }: { view: ViewId; line: Overhead
       pole.addCircle(line.a.x, pz, 70);
       pole.addRRect(Skia.RRectXY(Skia.XYWHRect(line.a.x - 380, pz - 22, 760, 44), 8, 8));
     }
-    return { keep, wires, pole };
+    return { keep: keep.build(), wires: wires.build(), pole: pole.build() };
   }, [view, line, box]);
   return (
     <Group>

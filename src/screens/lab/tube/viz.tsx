@@ -108,7 +108,7 @@ export type TubePart = 'envelope' | 'heater' | 'cathode' | 'grid' | 'screen' | '
 
 /** Smooth glass-bottle silhouette: straight sides, organic dome, closed fill. */
 function makeBottlePath(cx: number, topY: number, baseY: number, hw: number, domeH: number) {
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   const shoulder = topY + domeH;
   p.moveTo(cx - hw, baseY);
   p.lineTo(cx - hw, shoulder);
@@ -116,17 +116,17 @@ function makeBottlePath(cx: number, topY: number, baseY: number, hw: number, dom
   p.cubicTo(cx + hw * 0.6, topY, cx + hw, topY + domeH * 0.38, cx + hw, shoulder);
   p.lineTo(cx + hw, baseY);
   p.close();
-  return p;
+  return p.build();
 }
 
 /** Specular streak hugging the inner-left of a bottle (upper-left light). */
 function makeStreakPath(cx: number, topY: number, baseY: number, hw: number, domeH: number) {
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   const x = cx - hw + Math.max(6, hw * 0.16);
   p.moveTo(x, baseY - 10);
   p.lineTo(x, topY + domeH + 4);
   p.cubicTo(x + 1, topY + domeH * 0.55, cx - hw * 0.45, topY + 6, cx - hw * 0.12, topY + 4);
-  return p;
+  return p.build();
 }
 
 /** Vertical metal panel with a left-lit sheen. */
@@ -277,24 +277,24 @@ export function TubeCutawayView({
     const streak = makeStreakPath(cx, topY, baseY, 58, 34);
 
     // Faint inner reflection down the right side of the glass.
-    const innerRefl = Skia.Path.Make();
+    const innerRefl = Skia.PathBuilder.Make();
     innerRefl.moveTo(cx + 49, baseY - 14);
     innerRefl.lineTo(cx + 49, topY + 40);
     innerRefl.cubicTo(cx + 49, topY + 26, cx + 38, topY + 12, cx + 22, topY + 8);
 
     // Evacuation tip nub on the dome.
-    const nub = Skia.Path.Make();
+    const nub = Skia.PathBuilder.Make();
     nub.addRRect(Skia.RRectXY(Skia.XYWHRect(cx - 2.4, topY - 7, 4.8, 9), 2.2, 2.2));
 
     // Silver getter flash coating the inside of the dome (the mirror-like
     // patch every real tube carries — drawn on all the reference cards).
-    const getterFlash = Skia.Path.Make();
+    const getterFlash = Skia.PathBuilder.Make();
     getterFlash.moveTo(cx - 44, topY + 22);
     getterFlash.cubicTo(cx - 30, topY + 3, cx + 30, topY + 3, cx + 44, topY + 22);
     getterFlash.cubicTo(cx + 26, topY + 15, cx - 26, topY + 15, cx - 44, topY + 22);
     getterFlash.close();
 
-    const heater = Skia.Path.Make();
+    const heater = Skia.PathBuilder.Make();
     // Zigzag filament inside the cathode sleeve.
     const zn = 8;
     for (let i = 0; i <= zn; i++) {
@@ -308,14 +308,14 @@ export function TubeCutawayView({
     // turns (the winding cut by the section plane), not dots — G1 wound
     // tightest, G2 coarser, G3 coarsest (true to construction and the cards).
     const rungs = (dx: number, step: number) => {
-      const p = Skia.Path.Make();
+      const p = Skia.PathBuilder.Make();
       for (const sgn of [-1, 1]) {
         for (let y = stackTop + 8; y <= stackBot - 8; y += step) {
           p.moveTo(cx + sgn * dx - 4.5, y);
           p.lineTo(cx + sgn * dx + 4.5, y);
         }
       }
-      return p;
+      return p.build();
     };
     const gridP = rungs(19, 7);
     const screenP = hasScreen ? rungs(31, 10) : Skia.Path.Make();
@@ -324,20 +324,20 @@ export function TubeCutawayView({
     // Slim support rods behind each grid-wire column — one path per grid type
     // so each grid's rods show/hide with it (owner 2026-08-10).
     const rodPair = (dx: number) => {
-      const p = Skia.Path.Make();
+      const p = Skia.PathBuilder.Make();
       for (const sgn of [-1, 1]) {
         p.moveTo(cx + sgn * dx, stackTop + 4);
         p.lineTo(cx + sgn * dx, stackBot - 4);
       }
-      return p;
+      return p.build();
     };
     const rodsG = rodPair(19);
     const rodsS = rodPair(31);
     const rodsX = rodPair(43);
 
-    const vacuum = Skia.Path.Make();
+    const vacuum = Skia.PathBuilder.Make();
     vacuum.addRRect(Skia.RRectXY(Skia.XYWHRect(cx - 56, topY + 6, 112, baseY - topY - 10), 26, 26));
-    return { bottle, streak, innerRefl, nub, getterFlash, heater, gridP, screenP, suppP, rodsG, rodsS, rodsX, vacuum };
+    return { bottle, streak, innerRefl: innerRefl.build(), nub: nub.build(), getterFlash: getterFlash.build(), heater: heater.build(), gridP, screenP, suppP, rodsG, rodsS, rodsX, vacuum: vacuum.build() };
   }, [cx, topY, baseY, stackTop, stackBot, hasScreen, hasSuppressor]);
 
   // Physical view: the filament glow breathes (same radius law as ever).
@@ -361,8 +361,8 @@ export function TubeCutawayView({
   // shaped by G1 (bunching), G2 (acceleration).
   const electrons = useDerivedValue(() => {
     const ph = phase.value;
-    const p = Skia.Path.Make();
-    if (!electronView || !emitting) return p;
+    const p = Skia.PathBuilder.Make();
+    if (!electronView || !emitting) return p.build();
     const T = ph / (2 * Math.PI);
     const rowY = (i: number) => stackTop + 8 + hashW(i * 13.7) * (stackBot - stackTop - 16);
 
@@ -381,7 +381,7 @@ export function TubeCutawayView({
         const y = stackTop + 10 + hashW(i * 5.1) * (stackBot - stackTop - 20);
         p.addCircle(cx + (hashW(i * 9.7) - 0.5) * 10, y, 1.6);
       }
-      return p;
+      return p.build();
     }
 
     if (toggled && !plateOn) {
@@ -397,7 +397,7 @@ export function TubeCutawayView({
         const y = stackTop + 10 + hashW(i * 5.1) * (stackBot - stackTop - 20);
         p.addCircle(cx + (hashW(i * 9.7) - 0.5) * 14, y, 1.6);
       }
-      return p;
+      return p.build();
     }
 
     // NORMAL TRANSIT — shaped by which grids are in:
@@ -429,28 +429,28 @@ export function TubeCutawayView({
       const y = stackTop + 10 + hashW(i * 5.1) * (stackBot - stackTop - 20);
       p.addCircle(cx + (hashW(i * 9.7) - 0.5) * 10, y, 1.6);
     }
-    return p;
+    return p.build();
   }, [phase, cx, stackTop, stackBot, electronView, emitting, toggled, airInside, plateOn, g1On, g2On, hasScreen]);
 
   // COLD CATHODE (heater hidden, cathode shown): a few dim electrons cling to
   // the sleeve and tremble — not enough heat to escape the metal.
   const coldDots = useDerivedValue(() => {
     const ph = phase.value;
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     if (electronView && toggled && cathodeOn && !heaterOn) {
       for (let i = 0; i < 7; i++) {
         const y = stackTop + 12 + hashW(i * 6.3) * (stackBot - stackTop - 24);
         p.addCircle(cx + (i % 2 === 0 ? 8.5 : -8.5) + 0.8 * Math.sin(ph * 3 + i * 2.1), y, 1.5);
       }
     }
-    return p;
+    return p.build();
   }, [phase, cx, stackTop, stackBot, electronView, toggled, cathodeOn, heaterOn]);
 
   // AIR (glass hidden): gray molecules drift through the whole envelope — the
   // vacuum is GONE, and the drawing says so at a glance.
   const airDots = useDerivedValue(() => {
     const ph = phase.value;
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     if (toggled && airInside) {
       for (let i = 0; i < 22; i++) {
         const x = cx - 52 + hashW(i * 3.7) * 104 + 4 * Math.sin(ph * 0.8 + i * 1.7);
@@ -458,12 +458,12 @@ export function TubeCutawayView({
         p.addCircle(x, y, 1.3);
       }
     }
-    return p;
+    return p.build();
   }, [phase, cx, topY, baseY, toggled, airInside]);
 
   const secondaries = useDerivedValue(() => {
     const ph = phase.value;
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     // Secondary emission: electrons knocked BACK off the plate.
     //  · Types screen (showSecondary): tetrode problem vs pentode fix, as ever.
     //  · Inside screen (toggled): hiding G3 UNLEASHES the problem — red
@@ -489,7 +489,7 @@ export function TubeCutawayView({
         p.addCircle(cx + sgn * (51 - travel), y, 1.9);
       }
     }
-    return p;
+    return p.build();
   }, [phase, cx, stackTop, stackBot, electronView, showSecondary, hasScreen, hasSuppressor, emitting, toggled, g2On, g3On, airInside, plateOn]);
 
   // Unsuppressed bombardment: the whole PLATE pulses red — an element-scale cue
@@ -731,7 +731,7 @@ export function ElectronFlowView({
 
   // Heater zigzag behind the cathode sleeve (same geometry as ever).
   const heaterZig = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const zn = 7;
     for (let i = 0; i <= zn; i++) {
       const y = top + 6 + ((bot - top - 12) * i) / zn;
@@ -739,19 +739,19 @@ export function ElectronFlowView({
       if (i === 0) p.moveTo(x, y);
       else p.lineTo(x, y);
     }
-    return p;
+    return p.build();
   }, [cathX, top, bot]);
 
   // Brass "+" badge marking the plate's positive terminal.
   const plusMark = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const px = plateX + 15;
     const py = top + 16;
     p.moveTo(px - 4, py);
     p.lineTo(px + 4, py);
     p.moveTo(px, py - 4);
     p.lineTo(px, py + 4);
-    return p;
+    return p.build();
   }, [plateX, top]);
 
   // Heater glow ramps first (radius law unchanged; zero below the threshold).
@@ -769,7 +769,7 @@ export function ElectronFlowView({
 
   const electrons = useDerivedValue(() => {
     const ph = phase.value;
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     // Emission begins ~0.3; the cloud thickens; drift to the plate above ~0.7.
     const emit = Math.max(0, (heat01 - 0.3) / 0.7);
     const drifting = heat01 > 0.7;
@@ -788,7 +788,7 @@ export function ElectronFlowView({
         p.addCircle(cathX + 6 + hashW(i * 29.1) * 22 + jitter, y, 1.7);
       }
     }
-    return p;
+    return p.build();
   }, [phase, cathX, plateX, top, bot, heat01]);
 
   return (
@@ -869,16 +869,16 @@ export function GridControlView({
   const bot = h - 24;
 
   const gridDots = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     for (let i = 0; i < 6; i++) {
       p.addCircle(gridX, top + 10 + ((bot - top - 20) * i) / 5, 2.4);
     }
-    return p;
+    return p.build();
   }, [gridX, top, bot]);
 
   // Field lines (electron view): the grid's negative field pushing back.
   const field = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     if (electronView) {
       const strength = 1 - cond;
       const len = 8 + strength * 16;
@@ -892,12 +892,12 @@ export function GridControlView({
         p.lineTo(gridX - 2 - len, y + 3);
       }
     }
-    return p;
+    return p.build();
   }, [gridX, top, bot, cond, electronView]);
 
   const electrons = useDerivedValue(() => {
     const ph = phase.value;
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     for (let i = 0; i < 26; i++) {
       const y = top + 8 + hashW(i * 23.3) * (bot - top - 16);
       const passes = hashW(i * 7.7) < passFrac;
@@ -912,7 +912,7 @@ export function GridControlView({
         p.addCircle(cathX + 8 + tri * (gridX - cathX - 22), y + 1.5 * Math.sin(ph * 2 + i), 1.7);
       }
     }
-    return p;
+    return p.build();
   }, [phase, cathX, gridX, plateX, top, bot, passFrac]);
 
   return (
@@ -992,24 +992,24 @@ export function AmplifyView({
     // INPUT lead → THE GRID (owner 2026-08-10: the grid is visibly the target).
     // Drawn in the grid's blue ink, ending in an arrowhead at the glass, with a
     // faint dashed continuation to the grid dots inside.
-    const leadIn = Skia.Path.Make();
+    const leadIn = Skia.PathBuilder.Make();
     leadIn.moveTo(inX1, mid);
     leadIn.lineTo(tcx - hw - 2, mid);
-    const leadInArrow = Skia.Path.Make();
+    const leadInArrow = Skia.PathBuilder.Make();
     leadInArrow.moveTo(tcx - hw + 1, mid);
     leadInArrow.lineTo(tcx - hw - 6, mid - 4.5);
     leadInArrow.lineTo(tcx - hw - 6, mid + 4.5);
     leadInArrow.close();
-    const leadInDash = Skia.Path.Make();
+    const leadInDash = Skia.PathBuilder.Make();
     leadInDash.moveTo(tcx - hw + 2, mid);
     leadInDash.lineTo(tcx - 5, mid);
     // OUTPUT lead ← THE PLATE (amber): leaves from the plate bar at the top,
     // then drops to the output wave's midline.
-    const leadOut = Skia.Path.Make();
+    const leadOut = Skia.PathBuilder.Make();
     leadOut.moveTo(tcx + hw * 0.6, mid - 31);
     leadOut.lineTo(outX0 - 12, mid - 31);
     leadOut.lineTo(outX0, mid);
-    return { bottle, streak, leadIn, leadInArrow, leadInDash, leadOut };
+    return { bottle, streak, leadIn: leadIn.build(), leadInArrow: leadInArrow.build(), leadInDash: leadInDash.build(), leadOut: leadOut.build() };
   }, [tcx, tTop, tBase, hw, mid, inX1, outX0]);
 
   // The little filament breathes.
@@ -1019,10 +1019,10 @@ export function AmplifyView({
   // and glow in time with the wave — the wiggle lands HERE.
   const gridDots = useDerivedValue(() => {
     const ph = phase.value;
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const g = 0.5 + 0.5 * Math.sin(-ph); // the input's instantaneous swing
     for (let i = 0; i < 4; i++) p.addCircle(tcx, mid - 18 + i * 12, 1.7 + 1.5 * g);
-    return p;
+    return p.build();
   }, [phase, tcx, mid]);
 
   // THE MUCH LARGER PLATE STREAM, gated by the grid: electrons rise cathode →
@@ -1030,7 +1030,7 @@ export function AmplifyView({
   // input down, stream chokes. The "small wiggle, big valve" picture itself.
   const stream = useDerivedValue(() => {
     const ph = phase.value;
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const g = 0.5 + 0.5 * Math.sin(-ph);
     for (let i = 0; i < 16; i++) {
       if (hashW(i * 3.1) > 0.25 + 0.75 * g) continue; // density gated by the grid
@@ -1038,13 +1038,13 @@ export function AmplifyView({
       const x = tcx + (hashW(i * 5.3) - 0.5) * hw * 0.8;
       p.addCircle(x, mid + 20 - f * 48, 1.6);
     }
-    return p;
+    return p.build();
   }, [phase, tcx, hw, mid]);
 
   const waves = useDerivedValue(() => {
     const ph = phase.value;
-    const pIn = Skia.Path.Make();
-    const pOut = Skia.Path.Make();
+    const pIn = Skia.PathBuilder.Make();
+    const pOut = Skia.PathBuilder.Make();
     const N = 60;
     for (let i = 0; i <= N; i++) {
       const t = i / N;
@@ -1062,16 +1062,16 @@ export function AmplifyView({
         pOut.lineTo(xo, yo);
       }
     }
-    const both = Skia.Path.Make();
-    both.addPath(pIn);
-    both.addPath(pOut);
-    return both;
+    const both = Skia.PathBuilder.Make();
+    both.addPath(pIn.build());
+    both.addPath(pOut.build());
+    return both.build();
   }, [phase, mid, inX0, inX1, outX0, outX1]);
 
   // Soft gradient underfill: same waves, closed back to the midline.
   const waveFill = useDerivedValue(() => {
     const ph = phase.value;
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const N = 60;
     p.moveTo(inX0, mid);
     for (let i = 0; i <= N; i++) {
@@ -1089,7 +1089,7 @@ export function AmplifyView({
     }
     p.lineTo(outX1, mid);
     p.close();
-    return p;
+    return p.build();
   }, [phase, mid, inX0, inX1, outX0, outX1]);
 
   return (
@@ -1206,16 +1206,16 @@ export function HighVoltageView({
 
   // Supply wire from the battery stack to the plate.
   const wire = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     p.moveTo(bx + cells * 14, h - 22);
     p.lineTo(plateX, h - 22);
     p.lineTo(plateX, bot);
-    return p;
+    return p.build();
   }, [bx, cells, plateX, bot, h]);
 
   const electrons = useDerivedValue(() => {
     const ph = phase.value;
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const n = highB ? 26 : 8;
     const speed = highB ? 1 : 0.4;
     for (let i = 0; i < n; i++) {
@@ -1224,12 +1224,12 @@ export function HighVoltageView({
       const bend = Math.sin(f * Math.PI) * 4 * (hashW(i * 2.9) - 0.5);
       p.addCircle(cathX + 8 + f * (plateX - cathX - 14), y + bend, 1.9);
     }
-    return p;
+    return p.build();
   }, [phase, cathX, plateX, top, bot, highB]);
 
   // Attraction arrows at the plate — longer when B+ is high (same length law).
   const arrows = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const len = highB ? 18 : 7;
     for (let i = 0; i < 3; i++) {
       const y = top + 20 + ((bot - top - 40) * i) / 2;
@@ -1239,7 +1239,7 @@ export function HighVoltageView({
       p.lineTo(plateX - 8, y + 4);
       p.close();
     }
-    return p;
+    return p.build();
   }, [plateX, top, bot, highB]);
 
   return (
@@ -1321,20 +1321,21 @@ export function BiasView({
   const yOfI = (ip: number) => cy0 + (1 - ip) * chh;
 
   const curves = useMemo(() => {
-    const stroke = Skia.Path.Make();
+    const strokeB = Skia.PathBuilder.Make();
     for (let i = 0; i <= 80; i++) {
       const v = i / 80;
       const y = yOfI(plateCurrent01(v));
-      if (i === 0) stroke.moveTo(xOfV(v), y);
-      else stroke.lineTo(xOfV(v), y);
+      if (i === 0) strokeB.moveTo(xOfV(v), y);
+      else strokeB.lineTo(xOfV(v), y);
     }
+    const stroke = strokeB.build();
     // Gradient underfill: same curve closed down to the bottom axis.
     const fill = stroke.copy();
     fill.lineTo(xOfV(1), cy0 + chh);
     fill.lineTo(xOfV(0), cy0 + chh);
     fill.close();
     // Axis ticks along the bottom (grid drive) and left (plate current).
-    const ticks = Skia.Path.Make();
+    const ticks = Skia.PathBuilder.Make();
     for (let i = 0; i <= 4; i++) {
       const x = cx0 + ((cw - 20) * i) / 4;
       ticks.moveTo(x, cy0 + chh);
@@ -1343,7 +1344,7 @@ export function BiasView({
       ticks.moveTo(cx0, y);
       ticks.lineTo(cx0 + 5, y);
     }
-    return { stroke, fill, ticks };
+    return { stroke, fill, ticks: ticks.build() };
   }, [w, h]);
 
   // Operating point + drive extremes (plain JS — captured by the worklet).
@@ -1355,7 +1356,7 @@ export function BiasView({
 
   const dyn = useDerivedValue(() => {
     const ph = phase.value;
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     // The input drive swings the grid around the operating point…
     const vNow = bias01 + DRIVE * Math.sin(ph * 2);
     const vC = vNow < 0 ? 0 : vNow > 1 ? 1 : vNow;
@@ -1373,7 +1374,7 @@ export function BiasView({
       if (i === 0) p.moveTo(x, y);
       else p.lineTo(x, y);
     }
-    return p;
+    return p.build();
   }, [phase, bias01, cx0, cw, cy0, chh, ox0, ow]);
 
   // Axis words (TB-02, owner 2026-11-15: "build waves 1 thru 3"): the graph said
@@ -1457,26 +1458,27 @@ export function SaturationView({
   const drive = 0.15 + drive01 * 0.85;
 
   const curves = useMemo(() => {
-    const stroke = Skia.Path.Make();
+    const strokeB = Skia.PathBuilder.Make();
     const K = Math.tanh(2.6);
     for (let i = 0; i <= 70; i++) {
       const x = -1 + (2 * i) / 70;
       const y = Math.tanh(2.6 * x) / K;
       const px = cx0 + ((x + 1) / 2) * cs;
       const py = cy0 + (1 - (y + 1) / 2) * cs;
-      if (i === 0) stroke.moveTo(px, py);
-      else stroke.lineTo(px, py);
+      if (i === 0) strokeB.moveTo(px, py);
+      else strokeB.lineTo(px, py);
     }
+    const stroke = strokeB.build();
     // Gradient underfill below the transfer curve.
     const fill = stroke.copy();
     fill.lineTo(cx0 + cs, cy0 + cs);
     fill.lineTo(cx0, cy0 + cs);
     fill.close();
     // Unity reference (the straight line it USED to be) — dashed & faint.
-    const unity = Skia.Path.Make();
+    const unity = Skia.PathBuilder.Make();
     unity.moveTo(cx0, cy0 + cs);
     unity.lineTo(cx0 + cs, cy0);
-    return { stroke, fill, unity };
+    return { stroke, fill, unity: unity.build() };
   }, [cx0, cy0, cs]);
 
   // Full-scale amplitude of each wave (drawn); used to key the velocity ramp so
@@ -1484,7 +1486,7 @@ export function SaturationView({
   const ampMax = cs * 0.2;
   const waveIn = useDerivedValue(() => {
     const ph = phase.value;
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const N = 70;
     for (let i = 0; i <= N; i++) {
       const t = i / N;
@@ -1494,11 +1496,11 @@ export function SaturationView({
       if (i === 0) p.moveTo(x, yi);
       else p.lineTo(x, yi);
     }
-    return p;
+    return p.build();
   }, [phase, wx0, ww, midIn, ampMax, drive]);
   const waveOut = useDerivedValue(() => {
     const ph = phase.value;
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const K = Math.tanh(2.6);
     const N = 70;
     for (let i = 0; i <= N; i++) {
@@ -1510,7 +1512,7 @@ export function SaturationView({
       if (i === 0) p.moveTo(x, yo);
       else p.lineTo(x, yo);
     }
-    return p;
+    return p.build();
   }, [phase, wx0, ww, midOut, ampMax, drive]);
 
   // Axis words (TB-02, owner 2026-11-15: "build waves 1 thru 3"): the graph said
@@ -1643,7 +1645,7 @@ export function TubeVsTransistorView({
     const bottle = makeBottlePath(tcx, top, bot - 4, 34, 22);
     const streak = makeStreakPath(tcx, top, bot - 4, 34, 22);
     // Blue control-grid rungs between cathode and plate (cutaway style).
-    const grid = Skia.Path.Make();
+    const grid = Skia.PathBuilder.Make();
     for (const sgn of [-1, 1]) {
       for (let y = stackT + 6; y <= stackB - 6; y += 8) {
         grid.moveTo(tcx + sgn * 14 - 3.5, y);
@@ -1651,7 +1653,7 @@ export function TubeVsTransistorView({
       }
     }
     // Tiny orange heater zigzag inside the cathode.
-    const heater = Skia.Path.Make();
+    const heater = Skia.PathBuilder.Make();
     for (let i = 0; i <= 5; i++) {
       const y = stackT + 8 + ((stackB - stackT - 16) * i) / 5;
       const x = tcx + (i % 2 === 0 ? -2 : 2);
@@ -1660,7 +1662,7 @@ export function TubeVsTransistorView({
     }
 
     // RIGHT — a TO-92 transistor package: D-shaped body, flat face, 3 legs.
-    const body = Skia.Path.Make();
+    const body = Skia.PathBuilder.Make();
     const bw2 = 32;
     const bTop = top + 6;
     const bBot = bTop + 2 * bw2 * (5 / 4.8); // the TO-92 body: 4.8 wide x 5 mm tall
@@ -1673,24 +1675,24 @@ export function TubeVsTransistorView({
 
     // Emitter + collector legs (outer two); the BASE leg is drawn separately in
     // blue — the control electrode, same ink as the tube's grid.
-    const legs = Skia.Path.Make();
+    const legs = Skia.PathBuilder.Make();
     for (const dx of [-16, 16]) {
       legs.moveTo(rx + dx, bBot);
       legs.lineTo(rx + dx, bot);
     }
-    const baseLeg = Skia.Path.Make();
+    const baseLeg = Skia.PathBuilder.Make();
     baseLeg.moveTo(rx, bot);
     baseLeg.lineTo(rx, bBot);
     // …and its continuation INSIDE the package, dashed, up to the blue base
     // layer (owner 2026-08-10: the control signal's route must be connected —
     // nothing gates the flow from thin air).
-    const baseLegIn = Skia.Path.Make();
+    const baseLegIn = Skia.PathBuilder.Make();
     baseLegIn.moveTo(rx, bBot);
     baseLegIn.lineTo(rx, jY + 1);
 
     // The conduit guide the carriers ride (drawn faintly, so the CONFINED path
     // is visible — the whole point of the comparison).
-    const conduit = Skia.Path.Make();
+    const conduit = Skia.PathBuilder.Make();
     conduit.moveTo(rx - 16, bot);
     conduit.lineTo(rx - 16, jY + 12);
     conduit.lineTo(rx, jY + 8);
@@ -1699,7 +1701,7 @@ export function TubeVsTransistorView({
     conduit.lineTo(rx + 16, bot);
 
     // The TRUE-SIZE TO-92 beside the bottle: a black D-body on three legs.
-    const tBody = Skia.Path.Make();
+    const tBody = Skia.PathBuilder.Make();
     const tw = 2.4 * MM;
     tBody.moveTo(tsx - tw, tsLegTop);
     tBody.lineTo(tsx - tw, tsBodyTop + tw * 0.8);
@@ -1707,19 +1709,19 @@ export function TubeVsTransistorView({
     tBody.cubicTo(tsx + tw * 0.5, tsBodyTop, tsx + tw, tsBodyTop + 0.5, tsx + tw, tsBodyTop + tw * 0.8);
     tBody.lineTo(tsx + tw, tsLegTop);
     tBody.close();
-    const tLegs = Skia.Path.Make();
+    const tLegs = Skia.PathBuilder.Make();
     for (const dx of [-1.27, 0, 1.27]) {
       tLegs.moveTo(tsx + dx * MM, tsLegTop);
       tLegs.lineTo(tsx + dx * MM, tsBase);
     }
     // Leaders from the true-size part to the enlarged inset's frame.
-    const leaders = Skia.Path.Make();
+    const leaders = Skia.PathBuilder.Make();
     leaders.moveTo(tsx + tw + 1, tsBodyTop);
     leaders.lineTo(insetCx - 40, insetTop);
     leaders.moveTo(tsx + tw + 1, tsLegTop);
     leaders.lineTo(insetCx - 40, insetBot);
 
-    return { bottle, streak, grid, heater, body, legs, baseLeg, baseLegIn, conduit, bTop, bBot, bw2, tBody, tLegs, leaders };
+    return { bottle, streak, grid: grid.build(), heater: heater.build(), body: body.build(), legs: legs.build(), baseLeg: baseLeg.build(), baseLegIn: baseLegIn.build(), conduit: conduit.build(), bTop, bBot, bw2, tBody: tBody.build(), tLegs: tLegs.build(), leaders: leaders.build() };
   }, [tcx, rx, top, bot, stackT, stackB, jY, MM, tsx, tsBase, tsLegTop, tsBodyTop, insetCx, insetTop, insetBot]);
 
   // The mini tube's heater glow breathes at the cathode centre.
@@ -1732,7 +1734,7 @@ export function TubeVsTransistorView({
   // controlling signal is visibly CONNECTED, not implied.
   const basePulses = useDerivedValue(() => {
     const ph = phase.value;
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const y0 = bot - 1;
     const y1 = jY + 2;
     for (let k = 0; k < 3; k++) {
@@ -1740,7 +1742,7 @@ export function TubeVsTransistorView({
       // Swell slightly as each pulse arrives at the base layer.
       p.addCircle(rx, y0 - f * (y0 - y1), 1.5 + 0.8 * f);
     }
-    return p;
+    return p.build();
   }, [phase, rx, bot, jY]);
 
   const condXs = condPts.xs;
@@ -1749,7 +1751,7 @@ export function TubeVsTransistorView({
   const condTotal = condPts.total;
   const carriers = useDerivedValue(() => {
     const ph = phase.value;
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     // TUBE: electrons fly OUTWARD from the central cathode across open vacuum
     // to the plate walls — the same picture the cutaway teaches.
     for (let i = 0; i < 12; i++) {
@@ -1763,13 +1765,13 @@ export function TubeVsTransistorView({
       const y = stackT + 8 + hashW(i * 5.7) * (stackB - stackT - 16);
       p.addCircle(tcx + (hashW(i * 9.1) - 0.5) * 7, y, 1.4);
     }
-    return p;
+    return p.build();
   }, [phase, tcx, stackT, stackB]);
   // TRANSISTOR: carriers in single file ALONG the conduit, evenly spaced
   // beads walking the path, never leaving it (drawn inside the inset).
   const tCarriers = useDerivedValue(() => {
     const ph = phase.value;
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     for (let i = 0; i < 10; i++) {
       const f = ((ph / (2 * Math.PI)) * 0.5 + i / 10) % 1;
       const s = f * condTotal;
@@ -1785,7 +1787,7 @@ export function TubeVsTransistorView({
         }
       }
     }
-    return p;
+    return p.build();
   }, [phase, condXs, condYs, condCum, condTotal]);
 
   const faceX = rx - art.bw2 + 6;

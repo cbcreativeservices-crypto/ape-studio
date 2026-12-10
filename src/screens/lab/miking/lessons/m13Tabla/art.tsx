@@ -94,7 +94,7 @@ function sideParts(d: TablaDrum) {
   const px = -uy; // perpendicular in the x–y plane (cos t, sin t)
   const py = ux;
   const at = (s: number, k: number) => [d.B.x + ux * s + px * k, d.B.y + uy * s + py * k] as const;
-  const body = make();
+  const body = Skia.PathBuilder.Make();
   const N = 40;
   for (let i = 0; i <= N; i++) {
     const s = (d.height * i) / N;
@@ -109,7 +109,7 @@ function sideParts(d: TablaDrum) {
   }
   body.close();
   // Lacing: straps from the braided rim down to the base (their chords).
-  const straps = make();
+  const straps = Skia.PathBuilder.Make();
   for (const f of [-0.75, -0.4, 0, 0.4, 0.75]) {
     const [x0, y0] = at(d.height - 6, f * profile(d, d.height));
     const [x1, y1] = at(d.id === 'dayan' ? 8 : d.height * 0.12, f * profile(d, d.id === 'dayan' ? 8 : d.height * 0.12));
@@ -117,7 +117,7 @@ function sideParts(d: TablaDrum) {
     straps.lineTo(x1, y1);
   }
   // Tuning blocks on the dayan's straps; a binding ring low on the bayan.
-  const blocks = make();
+  const blocks = Skia.PathBuilder.Make();
   if (d.id === 'dayan') {
     for (const f of [-0.75, -0.4, 0, 0.4, 0.75]) {
       const s = d.height * 0.3;
@@ -133,45 +133,45 @@ function sideParts(d: TablaDrum) {
   // The head, edge-on, and its braided rim.
   const [hx0, hy0] = at(d.height, -d.headR);
   const [hx1, hy1] = at(d.height, d.headR);
-  const head = make();
+  const head = Skia.PathBuilder.Make();
   head.moveTo(hx0, hy0);
   head.lineTo(hx1, hy1);
-  const rim = make();
+  const rim = Skia.PathBuilder.Make();
   const [rx0, ry0] = at(d.height + 2, -d.headR - 8);
   const [rx1, ry1] = at(d.height + 2, d.headR + 8);
   rim.moveTo(rx0, ry0);
   rim.lineTo(rx1, ry1);
   // The cloth ring it sits in.
-  const ring = make();
-  ring.addOval(Skia.XYWHRect(d.B.x - profile(d, 0) - 30, d.B.y - 22, 2 * profile(d, 0) + 60, 64));
+  const ring = Skia.PathBuilder.Make();
+  ring.addOval(Skia.XYWHRect(d.B.x - profile(d, 0) - 30, d.B.y - 22, 2 * profile(d, 0) + 60, 64), false, 1);
   const [gx, gy] = at(d.height * 0.55, -profile(d, d.height * 0.55));
-  return { body, straps, blocks, head, rim, ring, glow: [gx, gy] as const };
+  return { body: body.build(), straps: straps.build(), blocks: blocks.build(), head: head.build(), rim: rim.build(), ring: ring.build(), glow: [gx, gy] as const };
 }
 
 /* ── top view (x, z) ── */
 function topParts(d: TablaDrum) {
   const ct = -d.u.y; // cos(tilt): how much an x-extent is foreshortened
-  const body = make();
+  const body = Skia.PathBuilder.Make();
   const N = 24;
   for (let i = 0; i <= N; i++) {
     const s = (d.height * i) / N;
     const r = profile(d, s);
     const cx = d.B.x + d.u.x * s;
-    body.addOval(Skia.XYWHRect(cx - r * ct, d.B.z - r, 2 * r * ct, 2 * r));
+    body.addOval(Skia.XYWHRect(cx - r * ct, d.B.z - r, 2 * r * ct, 2 * r), false, 1);
   }
   // One shape by non-zero fill; the outline is a wide stroke drawn UNDER it
   // (no path ops: the web backend has no simplify).
-  const head = make();
-  head.addOval(Skia.XYWHRect(d.H.x - d.headR * ct, d.H.z - d.headR, 2 * d.headR * ct, 2 * d.headR));
-  const rim = make();
-  rim.addOval(Skia.XYWHRect(d.H.x - (d.headR + 8) * ct, d.H.z - d.headR - 8, 2 * (d.headR + 8) * ct, 2 * (d.headR + 8)));
+  const head = Skia.PathBuilder.Make();
+  head.addOval(Skia.XYWHRect(d.H.x - d.headR * ct, d.H.z - d.headR, 2 * d.headR * ct, 2 * d.headR), false, 1);
+  const rim = Skia.PathBuilder.Make();
+  rim.addOval(Skia.XYWHRect(d.H.x - (d.headR + 8) * ct, d.H.z - d.headR - 8, 2 * (d.headR + 8) * ct, 2 * (d.headR + 8)), false, 1);
   // The outer ring of skin (the second layer at the edge): a thin band.
-  const edge = make();
-  edge.addOval(Skia.XYWHRect(d.H.x - (d.headR - 11) * ct, d.H.z - d.headR + 11, 2 * (d.headR - 11) * ct, 2 * (d.headR - 11)));
-  const patch = make();
-  patch.addOval(Skia.XYWHRect(d.patchC.x - d.patchR * ct, d.patchC.z - d.patchR, 2 * d.patchR * ct, 2 * d.patchR));
+  const edge = Skia.PathBuilder.Make();
+  edge.addOval(Skia.XYWHRect(d.H.x - (d.headR - 11) * ct, d.H.z - d.headR + 11, 2 * (d.headR - 11) * ct, 2 * (d.headR - 11)), false, 1);
+  const patch = Skia.PathBuilder.Make();
+  patch.addOval(Skia.XYWHRect(d.patchC.x - d.patchR * ct, d.patchC.z - d.patchR, 2 * d.patchR * ct, 2 * d.patchR), false, 1);
   // Straps fanning out from the braided rim to the body's widest girth.
-  const straps = make();
+  const straps = Skia.PathBuilder.Make();
   const M = d.id === 'dayan' ? 16 : 14;
   const rMax = d.maxR;
   const cMax = d.B.x + d.u.x * d.height * (d.id === 'dayan' ? 0.3 : 0.45);
@@ -180,14 +180,14 @@ function topParts(d: TablaDrum) {
     straps.moveTo(d.H.x + Math.cos(a) * (d.headR + 8) * ct, d.H.z + Math.sin(a) * (d.headR + 8));
     straps.lineTo(cMax + Math.cos(a) * rMax * ct, d.B.z + Math.sin(a) * rMax);
   }
-  return { body, head, rim, edge, patch, straps };
+  return { body: body.build(), head: head.build(), rim: rim.build(), edge: edge.build(), patch: patch.build(), straps: straps.build() };
 }
 
 type Built = { side: ReturnType<typeof sideParts>[]; top: ReturnType<typeof topParts>[]; person: { side: SkPath; top: SkPath; topLegs: SkPath }; floor: SkPath };
 let built: Built | null = null;
 function getBuilt(): Built {
   if (built) return built;
-  const pSide = make();
+  const pSide = Skia.PathBuilder.Make();
   // Seated on the floor, cross-legged, facing the audience: line art.
   pSide.addCircle(-560, -1000, 90);
   pSide.moveTo(-600, -905);
@@ -198,19 +198,19 @@ function getBuilt(): Built {
   pSide.cubicTo(-500, -180, -300, -120, -170, -110);
   pSide.moveTo(-500, -820);
   pSide.cubicTo(-380, -700, -220, -560, -80, -460);
-  const pTop = make();
-  pTop.addOval(Skia.XYWHRect(-720, -250, 300, 500));
+  const pTop = Skia.PathBuilder.Make();
+  pTop.addOval(Skia.XYWHRect(-720, -250, 300, 500), false, 1);
   pTop.addCircle(-570, 0, 92);
   pTop.moveTo(-520, 190);
   pTop.cubicTo(-380, 260, -150, 230, -20, 160);
   pTop.moveTo(-520, -190);
   pTop.cubicTo(-380, -260, -160, -230, -40, -170);
-  const legs = make();
-  legs.addOval(Skia.XYWHRect(-520, -470, 360, 300));
-  legs.addOval(Skia.XYWHRect(-520, 170, 360, 300));
-  const floor = make();
+  const legs = Skia.PathBuilder.Make();
+  legs.addOval(Skia.XYWHRect(-520, -470, 360, 300), false, 1);
+  legs.addOval(Skia.XYWHRect(-520, 170, 360, 300), false, 1);
+  const floor = Skia.PathBuilder.Make();
   floor.addRect(Skia.XYWHRect(-3000, 0, 6000, 600));
-  built = { side: [sideParts(BAYAN), sideParts(DAYAN)], top: [topParts(BAYAN), topParts(DAYAN)], person: { side: pSide, top: pTop, topLegs: legs }, floor };
+  built = { side: [sideParts(BAYAN), sideParts(DAYAN)], top: [topParts(BAYAN), topParts(DAYAN)], person: { side: pSide.build(), top: pTop.build(), topLegs: legs.build() }, floor: floor.build() };
   return built;
 }
 

@@ -124,17 +124,17 @@ export function MembraneFace({ w, h, diameterMm, rods, shape, strikeMm, swing, a
   const xf = useMemo(() => fitXform('top', box, w, h, 6), [w, h, box.u0, box.u1, box.v0, box.v1]); // eslint-disable-line react-hooks/exhaustive-deps
   const field = useMemo(() => bands(shape, R, swing), [shape, R, swing]);
   const still = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     for (const a of stillDiameters(shape)) {
       p.moveTo(Math.sin(a) * R, -Math.cos(a) * R);
       p.lineTo(-Math.sin(a) * R, Math.cos(a) * R);
     }
     for (const r of stillRings(shape)) p.addCircle(0, 0, r * R);
-    return p;
+    return p.build();
   }, [shape, R]);
   const hw = useMemo(() => {
-    const claws = Skia.Path.Make();
-    const rodsP = Skia.Path.Make();
+    const claws = Skia.PathBuilder.Make();
+    const rodsP = Skia.PathBuilder.Make();
     for (let k = 0; k < rods; k++) {
       const a = (k / rods) * 2 * Math.PI + Math.PI / rods;
       const c = Math.cos(a);
@@ -154,7 +154,7 @@ export function MembraneFace({ w, h, diameterMm, rods, shape, strikeMm, swing, a
       rodsP.moveTo(e0.x, e0.y);
       rodsP.lineTo(e1.x, e1.y);
     }
-    return { claws, rodsP };
+    return { claws: claws.build(), rodsP: rodsP.build() };
   }, [rods, hoopIn, hoopOut]);
   const marks = useMemo(() => regionMarks(shape), [shape]);
   const labels: StaticLabel[] = [{ id: 'beater', text: look?.strikeLabel ?? strikeWord ?? striker, u: -30, v: -strikeMm, align: 'right', tone: 'amber' }];

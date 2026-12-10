@@ -135,7 +135,7 @@ function fistPaths(wrist: FPt, dir: number, m: number, head: FPt): MalletFist {
   const sn = Math.sin(dir);
   const P = (x: number, y: number): FPt => ({ u: wrist.u + x * c - m * y * sn, v: wrist.v + x * sn + m * y * c });
   const smoothP = (pts: FPt[], closed = true) => {
-    const q = make();
+    const q = Skia.PathBuilder.Make();
     const n = pts.length;
     const at = (i: number) => pts[closed ? (i + n) % n : Math.max(0, Math.min(n - 1, i))];
     q.moveTo(pts[0].u, pts[0].v);
@@ -147,7 +147,7 @@ function fistPaths(wrist: FPt, dir: number, m: number, head: FPt): MalletFist {
       q.cubicTo(p1.u + (p2.u - p0.u) / 6, p1.v + (p2.v - p0.v) / 6, p2.u - (p3.u - p1.u) / 6, p2.v - (p3.v - p1.v) / 6, p2.u, p2.v);
     }
     if (closed) q.close();
-    return q;
+    return q.build();
   };
   // A tapered digit: the hull of circles along its joints (radius r0 → r1).
   const tube = (pts: [number, number][], r0: number, r1: number) => {
@@ -160,18 +160,19 @@ function fistPaths(wrist: FPt, dir: number, m: number, head: FPt): MalletFist {
       const d = Math.hypot(b.u - a.u, b.v - a.v) || 1;
       const nx = -(b.v - a.v) / d;
       const ny = (b.u - a.u) / d;
-      const q = make();
-      q.moveTo(a.u + nx * ra, a.v + ny * ra);
-      q.lineTo(b.u + nx * rb, b.v + ny * rb);
-      q.lineTo(b.u - nx * rb, b.v - ny * rb);
-      q.lineTo(a.u - nx * ra, a.v - ny * ra);
-      q.close();
-      const ca = make();
+      const qB = Skia.PathBuilder.Make();
+      qB.moveTo(a.u + nx * ra, a.v + ny * ra);
+      qB.lineTo(b.u + nx * rb, b.v + ny * rb);
+      qB.lineTo(b.u - nx * rb, b.v - ny * rb);
+      qB.lineTo(a.u - nx * ra, a.v - ny * ra);
+      qB.close();
+      const q = qB.build();
+      const ca = Skia.PathBuilder.Make();
       ca.addCircle(a.u, a.v, ra);
-      const cb = make();
+      const cb = Skia.PathBuilder.Make();
       cb.addCircle(b.u, b.v, rb);
-      let sq = Skia.Path.MakeFromOp(q, ca, PathOp.Union) ?? q;
-      sq = Skia.Path.MakeFromOp(sq, cb, PathOp.Union) ?? sq;
+      let sq = Skia.Path.MakeFromOp(q, ca.build(), PathOp.Union) ?? q;
+      sq = Skia.Path.MakeFromOp(sq, cb.build(), PathOp.Union) ?? sq;
       out = out ? Skia.Path.MakeFromOp(out, sq, PathOp.Union) ?? out : sq;
     }
     return out ?? make();
@@ -219,15 +220,15 @@ function fistPaths(wrist: FPt, dir: number, m: number, head: FPt): MalletFist {
   // The shaft: the butt end under the heel (painted before the hand), the
   // length from inside the fist to the head (painted over the curled index,
   // under the thumb).
-  const butt = make();
+  const butt = Skia.PathBuilder.Make();
   const b0 = P(2, fLineY(2));
   const b1 = P(84, fLineY(84));
   butt.moveTo(b0.u, b0.v);
   butt.lineTo(b1.u, b1.v);
-  const front = make();
+  const front = Skia.PathBuilder.Make();
   front.moveTo(b1.u, b1.v);
   front.lineTo(head.u, head.v);
-  return { body, thumb, nail, lines, butt, front, wrist, dir };
+  return { body, thumb, nail, lines, butt: butt.build(), front: front.build(), wrist, dir };
 }
 
 /** The back of the hand (local −y) for mirror m at direction dir. */
@@ -495,7 +496,7 @@ function buildSide(G: MalletGeom, v: VariantId): SideBuilt {
   // from the audience: the stroke's comes down toward us onto its bar, the
   // raised one stands up out of its fist.
   const [mA, mB] = malletPoses(L);
-  const arms = make();
+  const arms = Skia.PathBuilder.Make();
   arms.moveTo(-200, yHead + 170);
   arms.quadTo(-300, mA.hand.y - 100, mA.hand.x, mA.hand.y);
   arms.moveTo(200, yHead + 170);
@@ -546,7 +547,7 @@ function buildSide(G: MalletGeom, v: VariantId): SideBuilt {
     // with stroked arms, the mallets starting in mid-air): a standing adult
     // seen from the audience, each hand CLOSED on its mallet's handle end.
     // (Frame: the floor at v = 0; drawn shifted down to yF.)
-    player: { head: { x: 0, y: yHead }, body, arms, pose: frontPose },
+    player: { head: { x: 0, y: yHead }, body, arms: arms.build(), pose: frontPose },
     mallets: { shafts: shaftsM, heads: [hA, hB], fists: frontFists },
     yFloor: yF,
     barTop: L.yAcc,
@@ -611,7 +612,7 @@ function barsTop(bars: readonly Bar[], lift: number, wood: boolean): BarsTop {
 /** The cords through the still points, one line per row and side, and the
  *  posts between neighbouring bars. */
 function cordsTop(bars: readonly Bar[]): { cords: SkPath; posts: { x: number; z: number }[] } {
-  const cords = make();
+  const cords = Skia.PathBuilder.Make();
   const posts: { x: number; z: number }[] = [];
   const s = [...bars].sort((a, b) => b.x - a.x);
   for (const zf of [NODE_FRAC, 1 - NODE_FRAC]) {
@@ -624,7 +625,7 @@ function cordsTop(bars: readonly Bar[]): { cords: SkPath; posts: { x: number; z:
       if (!n) cords.lineTo(b.x - b.w / 2 - 14, z);
     });
   }
-  return { cords, posts };
+  return { cords: cords.build(), posts };
 }
 
 type TopBuilt = {
@@ -653,8 +654,8 @@ function buildTop(G: MalletGeom, v: VariantId): TopBuilt {
   const L = G.layouts[v];
   const row = L.row;
   const wood = row.inst === 'marimba' || row.inst === 'xylo';
-  const frameShadow = make();
-  const rails = make();
+  const frameShadow = Skia.PathBuilder.Make();
+  const rails = Skia.PathBuilder.Make();
   const railsHi = make();
   const endBoards = make();
   const casters = make();
@@ -691,7 +692,7 @@ function buildTop(G: MalletGeom, v: VariantId): TopBuilt {
   const acc = barsTop(L.accidentals, 10, wood);
   const cN = cordsTop(L.naturals);
   const cA = cordsTop(L.accidentals);
-  const cords = make();
+  const cords = Skia.PathBuilder.Make();
   cords.addPath(cN.cords);
   cords.addPath(cA.cords);
   let caseOuter: SkPath | null = null;
@@ -710,7 +711,7 @@ function buildTop(G: MalletGeom, v: VariantId): TopBuilt {
   const [mA, mB] = malletPoses(L);
   const handA = { x: mA.hand.x, z: mA.hand.z };
   const handB = { x: mB.hand.x, z: mB.hand.z };
-  const arms = make();
+  const arms = Skia.PathBuilder.Make();
   arms.moveTo(-190, zP + 30);
   arms.quadTo(-230, zP + 170, handA.x, handA.z);
   arms.moveTo(190, zP + 30);
@@ -725,8 +726,8 @@ function buildTop(G: MalletGeom, v: VariantId): TopBuilt {
   const fists = [fistAtGrip({ u: handA.x, v: handA.z }, { u: hA.x, v: hA.z }, { u: -1, v: 0 }), fistAtGrip({ u: handB.x, v: handB.z }, { u: hB.x, v: hB.z }, { u: 1, v: 0 })];
   return {
     kind: 'top',
-    frameShadow,
-    rails,
+    frameShadow: frameShadow.build(),
+    rails: rails.build(),
     railsHi,
     endBoards,
     casters,
@@ -735,13 +736,13 @@ function buildTop(G: MalletGeom, v: VariantId): TopBuilt {
     motor,
     nat,
     acc,
-    cords,
+    cords: cords.build(),
     posts: [...cN.posts, ...cA.posts],
     caseOuter,
     caseFelt,
     lid,
     table,
-    player: { shoulders, arms, head: { x: 0, z: zP }, pose: topPlayer(zP, fists) },
+    player: { shoulders, arms: arms.build(), head: { x: 0, z: zP }, pose: topPlayer(zP, fists) },
     mallets: { shafts, heads: [hA, hB], fists },
   };
 }

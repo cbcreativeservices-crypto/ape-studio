@@ -58,9 +58,9 @@ const GREY = '#8a8f9c';
 const INSTR = { color: '#2a2c32', w: 16, edge: '#5a5f69' } as const;
 const XLR = { color: '#666b75', w: 22, stripe: '#c3c7cf' } as const;
 function rr(u0: number, v0: number, u1: number, v1: number, r: number): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   p.addRRect(Skia.RRectXY(Skia.XYWHRect(Math.min(u0, u1), Math.min(v0, v1), Math.abs(u1 - u0), Math.abs(v1 - v0)), r, r));
-  return p;
+  return p.build();
 }
 
 export type { KeysRig, KeysScene } from './keysPlanModel.ts';
@@ -73,9 +73,9 @@ function keyboardTop(cu: number, cv: number, width: number, depth: number, keyDe
   // From above with the player at −u: the case, a dark lid, the keys on the −u edge.
   const body = rr(cu - depth / 2, cv - width / 2, cu + depth / 2, cv + width / 2, 40);
   const lid = rr(cu - depth / 2 + keyDepth + 40, cv - width / 2 + 30, cu + depth / 2 - 24, cv + width / 2 - 30, 30);
-  const whites = make();
-  const lines = make();
-  const blacks = make();
+  const whites = Skia.PathBuilder.Make();
+  const lines = Skia.PathBuilder.Make();
+  const blacks = Skia.PathBuilder.Make();
   const k0 = cv - width / 2 + 70;
   const kw = (width - 140) / nWhite;
   const u0 = cu - depth / 2 + 14;
@@ -87,7 +87,7 @@ function keyboardTop(cu: number, cv: number, width: number, depth: number, keyDe
     lines.lineTo(u1, k0 + i * kw);
     if (pat[(i - 1) % 7]) blacks.addRRect(Skia.RRectXY(Skia.XYWHRect(u0 + keyDepth * 0.38, k0 + i * kw - kw * 0.3, keyDepth * 0.62, kw * 0.6), 4, 4));
   }
-  return { body, lid, whites, lines, blacks };
+  return { body, lid, whites: whites.build(), lines: lines.build(), blacks: blacks.build() };
 }
 
 function build(rig: KeysRig) {
@@ -98,12 +98,12 @@ function build(rig: KeysRig) {
   const k = keyboardDims(rig);
   const kb = keyboardTop(k.cu, k.cv, k.width, k.depth, k.keyDepth, k.nWhite);
   // the reed piano's two speakers seen from above, facing the player (−u)
-  const ovals = make();
+  const ovals = Skia.PathBuilder.Make();
   if (rig === 'wurli')
     for (const c2 of [C_BASS, C_TREBLE]) ovals.addRRect(Skia.RRectXY(Skia.XYWHRect(-c2.x - 4, c2.z - 102, 30, 204), 10, 10));
   // the player from above (minimal line art), facing the audience (+u)
-  const shoulders = make();
-  shoulders.addOval(Skia.XYWHRect(-SHOULDERS.hu, -SHOULDERS.hv, 2 * SHOULDERS.hu, 2 * SHOULDERS.hv));
+  const shoulders = Skia.PathBuilder.Make();
+  shoulders.addOval(Skia.XYWHRect(-SHOULDERS.hu, -SHOULDERS.hv, 2 * SHOULDERS.hu, 2 * SHOULDERS.hv), false, 1);
   // The player's head from above is the figure's own (head fix 2026-10-08: a
   // head ON A BODY is PlayerFigure's skin silhouette, never a circle); its
   // nose points +v, turned below to face +u.
@@ -120,7 +120,7 @@ function build(rig: KeysRig) {
   const deck = rr(B.stage.u0, B.stage.v0, DECK_EDGE_U, B.stage.v1, 0);
   const R = keysRoomDrawn(rig);
   const room = rr(R.u0, R.v0, R.u1, R.v1, 40);
-  return { amp, ampFront, handle, kb, ovals, shoulders, headTop, bench, keep, pedal, chairs, deck, room };
+  return { amp, ampFront, handle, kb, ovals: ovals.build(), shoulders: shoulders.build(), headTop, bench, keep, pedal, chairs, deck, room };
 }
 
 export function KeysPlan({ w, h, rig, scene, wedges, highlight, onTap, shortOf, accessibilityLabel, v2 = false, player }: { w: number; h: number; rig: KeysRig; scene: KeysScene; wedges: readonly Wedge[]; highlight: string | null; onTap: (id: string) => void; shortOf: (id: string) => string; accessibilityLabel: string; /** (figure V2, wave 6) the player in the approved look, as `player` — OFF by default: the lesson switches it with its own player */ v2?: boolean; player?: CastMember }) {
@@ -153,9 +153,9 @@ export function KeysPlan({ w, h, rig, scene, wedges, highlight, onTap, shortOf, 
   const cablePaths = useMemo(
     () =>
       cables.map((k) => {
-        const p = Skia.Path.Make();
+        const p = Skia.PathBuilder.Make();
         k.pts.forEach((q, i) => (i ? p.lineTo(q.u, q.v) : p.moveTo(q.u, q.v)));
-        return { k, p };
+        return { k, p: p.build() };
       }),
     [cables],
   );

@@ -29,9 +29,9 @@ const RODS = D.lugs.mm;
 
 function Block({ view }: { view: ViewId }) {
   const p = useMemo(() => {
-    const s = Skia.Path.Make();
+    const s = Skia.PathBuilder.Make();
     if (view === 'top') s.addRRect(Skia.RRectXY(Skia.XYWHRect(-42, MACHO.c.z + MACHO.R - 4, 84, HEMBRA.c.z - HEMBRA.R - (MACHO.c.z + MACHO.R) + 8), 6, 6));
-    return s;
+    return s.build();
   }, [view]);
   if (view !== 'top') return null;
   return (
@@ -117,7 +117,7 @@ function Legs({ view, which, phantom = false, v2 = V2 }: { view: ViewId; which: 
 
 /** A smooth closed outline through points. */
 function smoothPath(points: { u: number; v: number }[]) {
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   const n = points.length;
   const at = (i: number) => points[(i + n) % n];
   p.moveTo(points[0].u, points[0].v);
@@ -130,7 +130,7 @@ function smoothPath(points: { u: number; v: number }[]) {
     p.cubicTo(p1.u + (p2.u - p0.u) * k, p1.v + (p2.v - p0.v) * k, p2.u - (p3.u - p1.u) * k, p2.v - (p3.v - p1.v) * k, p2.u, p2.v);
   }
   p.close();
-  return p;
+  return p.build();
 }
 
 export function BongoArt({ view, variant }: { view: ViewId; variant: VariantId }) {

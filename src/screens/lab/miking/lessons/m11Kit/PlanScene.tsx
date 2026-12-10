@@ -38,7 +38,7 @@ export function PlanScene({ w, h, view, box, ids, highlight = null, accessibilit
   const xf = useMemo(() => fitXform(view, box, w, h, 6), [view, box, w, h]);
   const px = 1 / xf.s;
   const mounts = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     for (const id of ids) {
       const c = CHANNELS[id];
       const segs = assembly(SCENE, c.pose, micBodyOf(micType(c.typeId)));
@@ -48,7 +48,7 @@ export function PlanScene({ w, h, view, box, ids, highlight = null, accessibilit
         p.lineTo(sg.b.x, vOf(view, sg.b));
       }
     }
-    return p;
+    return p.build();
   }, [ids, view]);
   const labels: StaticLabel[] = ids.map((id) => {
     const c = CHANNELS[id];

@@ -132,7 +132,7 @@ const HELD_TOP_PLAN = () => (heldTopPlan ??= headOverNeck(personTopPlan(HELD_TOP
 function Gather({ ap, view }: { ap: BoomArmPlan; view: 'side' | 'top' }) {
   const f = ap.hand.arm.fist;
   const at = view === 'side' ? { x: f.x, y: f.y } : { x: f.x, y: f.z };
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   if (view === 'side') {
     p.moveTo(at.x - 15, at.y - 90);
     p.cubicTo(at.x - 22, at.y - 30, at.x - 21, at.y + 30, at.x - 16, at.y + 90);
@@ -142,11 +142,11 @@ function Gather({ ap, view }: { ap: BoomArmPlan; view: 'side' | 'top' }) {
   } else {
     // (from above: the gathered shoulder seen end-on inside the fist — its end only; round it the jacket's
     // cloth bunches, drawn on the jacket (Bunch))
-    p.addOval(Skia.XYWHRect(at.x - 16, at.y - 12, 32, 24));
+    p.addOval(Skia.XYWHRect(at.x - 16, at.y - 12, 32, 24), false, 1);
   }
   return (
     <Group clip={gripSilhouette(ap.hand.grip)}>
-      <Path path={p}>
+      <Path path={p.build()}>
         <LinearGradient start={vec(at.x - 20, at.y - 20)} end={vec(at.x + 22, at.y + 20)} colors={['#7a4c2c', '#56331c', '#2e190b']} />
       </Path>
     </Group>
@@ -155,9 +155,9 @@ function Gather({ ap, view }: { ap: BoomArmPlan; view: 'side' | 'top' }) {
 
 /** The held jacket's outline from above, about (art.tsx HeldJacket's top body): the bunching stays on it. */
 const JACKET_TOP_CLIP = (() => {
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   p.addRRect(Skia.RRectXY(Skia.XYWHRect(-78, -JACKET.across - 15, 148, 2 * JACKET.across + 30), 70, 70));
-  return p;
+  return p.build();
 })();
 
 /** From above: the jacket's leather bunched where a fist closes on it — a soft shadow under the hand and a few
@@ -165,9 +165,9 @@ const JACKET_TOP_CLIP = (() => {
 function Bunch({ ap }: { ap: BoomArmPlan }) {
   const f = ap.hand.arm.fist;
   const s = f.z > 0 ? -1 : 1;
-  const shade = Skia.Path.Make();
-  shade.addOval(Skia.XYWHRect(f.x - 70, f.z - 55, 140, 110));
-  const folds = Skia.Path.Make();
+  const shade = Skia.PathBuilder.Make();
+  shade.addOval(Skia.XYWHRect(f.x - 70, f.z - 55, 140, 110), false, 1);
+  const folds = Skia.PathBuilder.Make();
   for (const [dx, dz] of [
     [-50, 70],
     [-8, 95],
@@ -178,10 +178,10 @@ function Bunch({ ap }: { ap: BoomArmPlan }) {
   }
   return (
     <Group>
-      <Path path={shade} color="#1c0f06" opacity={0.45}>
+      <Path path={shade.build()} color="#1c0f06" opacity={0.45}>
         <Blur mm={14} />
       </Path>
-      <Path path={folds} style="stroke" strokeWidth={9} strokeCap="round" color="#1f1006" opacity={0.35}>
+      <Path path={folds.build()} style="stroke" strokeWidth={9} strokeCap="round" color="#1f1006" opacity={0.35}>
         <Blur mm={3} />
       </Path>
     </Group>

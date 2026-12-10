@@ -59,9 +59,9 @@ const DESK = { u: 885, v: 280 };
  *  close-up sits, its scale, and its window (the close-up's own mm). */
 const PLAYER = { u: 100, s: 0.56 } as const;
 const PLAYER_CROP = (() => {
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   p.addRRect(Skia.RRectXY(Skia.XYWHRect(-150, -175, 325, 345), 24, 24));
-  return p;
+  return p.build();
 })();
 /** Where the harp mic's own cable ends (Bullet: the cable leaves its back and drops 70 mm). */
 const HARP_CABLE_END: [number, number] = [PLAYER.u + (28 + 2 + 82.6 + 60) * PLAYER.s, ROW2 + 70 * PLAYER.s];
@@ -77,20 +77,20 @@ function PlayerRow({ v, state }: { v: number; state: 'open' | 'mic' }): ReactEle
 }
 
 function StandMic({ u, v, faces = -1 }: { u: number; v: number; faces?: 1 | -1 }): ReactElement {
-  const pole = make();
+  const pole = Skia.PathBuilder.Make();
   pole.moveTo(u + faces * -30, v + 20);
   pole.lineTo(u + faces * -30, v + 110);
-  const base = make();
+  const base = Skia.PathBuilder.Make();
   base.moveTo(u + faces * -30 - 34, v + 116);
   base.lineTo(u + faces * -30, v + 104);
   base.lineTo(u + faces * -30 + 34, v + 116);
-  const body = make();
+  const body = Skia.PathBuilder.Make();
   body.addRRect(Skia.RRectXY(Skia.XYWHRect(u - (faces < 0 ? 0 : 50), v - 9, 50, 18), 7, 7));
   return (
     <Group>
-      <Path path={pole} style="stroke" strokeWidth={5} strokeCap="round" color="#5d6572" />
-      <Path path={base} style="stroke" strokeWidth={5} strokeCap="round" strokeJoin="round" color="#5d6572" />
-      <Path path={body}>
+      <Path path={pole.build()} style="stroke" strokeWidth={5} strokeCap="round" color="#5d6572" />
+      <Path path={base.build()} style="stroke" strokeWidth={5} strokeCap="round" strokeJoin="round" color="#5d6572" />
+      <Path path={body.build()}>
         <LinearGradient start={vec(u - 50, v - 9)} end={vec(u + 50, v + 9)} colors={['#4b4e57', '#1b1c20', '#0b0b0d']} />
       </Path>
       <Circle cx={u + (faces < 0 ? 0 : 0)} cy={v} r={11}>
@@ -101,7 +101,7 @@ function StandMic({ u, v, faces = -1 }: { u: number; v: number; faces?: 1 | -1 }
 }
 
 function Desk({ u, v }: { u: number; v: number }): ReactElement {
-  const top = make();
+  const top = Skia.PathBuilder.Make();
   top.moveTo(u - 80, v - 30);
   top.lineTo(u + 80, v - 30);
   top.lineTo(u + 96, v + 40);
@@ -109,10 +109,10 @@ function Desk({ u, v }: { u: number; v: number }): ReactElement {
   top.close();
   return (
     <Group>
-      <Path path={top} color="#000" opacity={0.45} transform={[{ translateX: 4 }, { translateY: 8 }]}>
+      <Path path={top.build()} color="#000" opacity={0.45} transform={[{ translateX: 4 }, { translateY: 8 }]}>
         <BlurMask blur={8} style="normal" />
       </Path>
-      <Path path={top}>
+      <Path path={top.build()}>
         <LinearGradient start={vec(u - 96, v - 30)} end={vec(u + 96, v + 40)} colors={['#4b4e57', '#26282d', '#121316']} />
       </Path>
       {Array.from({ length: 6 }, (_, i) => u - 62 + i * 25).map((x, i) => (
@@ -138,16 +138,16 @@ function Amp({ u, v }: { u: number; v: number }): ReactElement {
 }
 
 function link(a: [number, number], b: [number, number], bend = 0): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   p.moveTo(a[0], a[1]);
   p.quadTo((a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + bend, b[0], b[1]);
-  return p;
+  return p.build();
 }
 
 function airWaves(u: number, v: number): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   for (let i = 0; i < 3; i++) p.addArc(Skia.XYWHRect(u - 16 + i * 16, v - 22 - i * 4, 22, 44 + i * 8), -60, 120);
-  return p;
+  return p.build();
 }
 
 export function HarpPaths({ w, h, patch, accessibilityLabel }: { w: number; h: number; patch: HarpPatch; accessibilityLabel: string }) {
@@ -162,7 +162,7 @@ export function HarpPaths({ w, h, patch, accessibilityLabel }: { w: number; h: n
   // The checked patch, drawn over (amber / red).
   const chosen =
     patch === 'harpToAmp' ? hiZ : patch === 'harpToDesk' ? link(HARP_CABLE_END, [DESK.u - 90, DESK.v + 30], 120) : patch === 'spkToDesk' ? link([470, ROW2 + 20], [DESK.u - 90, DESK.v + 30], 60) : micCable1;
-  const strike = make();
+  const strike = Skia.PathBuilder.Make();
   if (verdict === 'stop') {
     const m = [(470 + DESK.u - 90) / 2, (ROW2 + 20 + DESK.v + 30) / 2 + 30];
     strike.moveTo(m[0] - 26, m[1] - 26);
@@ -200,7 +200,7 @@ export function HarpPaths({ w, h, patch, accessibilityLabel }: { w: number; h: n
           <Path path={chosen} style="stroke" strokeWidth={9} strokeCap="round" color={tint} opacity={0.85}>
             {verdict === 'ok' ? null : <DashPathEffect intervals={[22, 12]} />}
           </Path>
-          {verdict === 'stop' ? <Path path={strike} style="stroke" strokeWidth={10} strokeCap="round" color={RED} /> : null}
+          {verdict === 'stop' ? <Path path={strike.build()} style="stroke" strokeWidth={10} strokeCap="round" color={RED} /> : null}
         </Group>
       </Canvas>
       <StaticLabels labels={labels} xf={xf} scale={textScale} w={w} />

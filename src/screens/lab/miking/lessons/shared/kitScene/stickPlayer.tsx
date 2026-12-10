@@ -49,7 +49,7 @@ function stickPaths(s: Stick2) {
     // bead — from its butt (under the heel of the hand) to the bead, the
     // 406 mm stick as this view sees it.
     const len = Math.max(30, Math.hypot(s.to.x - s.butt.x, s.to.y - s.butt.y));
-    const body = make();
+    const body = Skia.PathBuilder.Make();
     body.moveTo(0, -7);
     body.lineTo(len * 0.78, -6);
     body.quadTo(len * 0.93, -3.2, len - 9, -2.6);
@@ -57,9 +57,9 @@ function stickPaths(s: Stick2) {
     body.quadTo(len * 0.93, 3.2, len * 0.78, 6);
     body.lineTo(0, 7);
     body.close();
-    const bead = make();
-    bead.addOval(Skia.XYWHRect(len - 11, -4.4, 12, 8.8));
-    g = { body, bead, len, ang: Math.atan2(s.to.y - s.butt.y, s.to.x - s.butt.x) };
+    const bead = Skia.PathBuilder.Make();
+    bead.addOval(Skia.XYWHRect(len - 11, -4.4, 12, 8.8), false, 1);
+    g = { body: body.build(), bead: bead.build(), len, ang: Math.atan2(s.to.y - s.butt.y, s.to.x - s.butt.x) };
     stickCache.set(key, g);
   }
   return g;
@@ -242,9 +242,9 @@ export function Dowel({ s }: { s: Stick2 }) {
   let g = dowelCache.get(key);
   if (!g) {
     const len = Math.max(30, Math.hypot(s.to.x - s.butt.x, s.to.y - s.butt.y));
-    const body = make();
+    const body = Skia.PathBuilder.Make();
     body.addRRect(Skia.RRectXY(Skia.XYWHRect(0, -5.5, len, 11), 5.5, 5.5));
-    g = { body, len, ang: Math.atan2(s.to.y - s.butt.y, s.to.x - s.butt.x) };
+    g = { body: body.build(), len, ang: Math.atan2(s.to.y - s.butt.y, s.to.x - s.butt.x) };
     dowelCache.set(key, g);
   }
   return (

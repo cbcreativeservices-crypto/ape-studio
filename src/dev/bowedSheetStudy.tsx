@@ -70,8 +70,9 @@ function artBox(art: BowedHandArt): Box {
 /** A short sleeve stub out of the drawing's cuff (the sheet only). */
 function Sleeve({ who }: { who: ReturnType<typeof bowedPlayer> }) {
   const sh = who.look.MAT.shirt;
-  const p = Skia.Path.Make();
-  p.addRRect(Skia.RRectXY(Skia.XYWHRect(-70, -32.5, 72, 65), 4, 4));
+  const pB = Skia.PathBuilder.Make();
+  pB.addRRect(Skia.RRectXY(Skia.XYWHRect(-70, -32.5, 72, 65), 4, 4));
+  const p = pB.build();
   return (
     <Group>
       <Path path={p}>
@@ -100,7 +101,7 @@ function Skeleton({ e, pl }: { e: BowedHandEntry; pl: BowedHandPlaced }) {
   return (
     <Group>
       {[ph.sk.thumb, ...ph.sk.fingers].map((d, i) => {
-        const path = Skia.Path.Make();
+        const path = Skia.PathBuilder.Make();
         d.joints.forEach((j, k) => {
           const q = loc(pr(j));
           if (k) path.lineTo(q.u, q.v);
@@ -108,7 +109,7 @@ function Skeleton({ e, pl }: { e: BowedHandEntry; pl: BowedHandPlaced }) {
         });
         return (
           <Group key={i}>
-            <Path path={path} style="stroke" strokeWidth={0.8} color={cols[i]} opacity={0.9} />
+            <Path path={path.build()} style="stroke" strokeWidth={0.8} color={cols[i]} opacity={0.9} />
             {d.joints.map((j, k) => {
               const q = loc(pr(j));
               return <Circle key={k} cx={q.u} cy={q.v} r={1.2} color={cols[i]} />;
@@ -220,10 +221,10 @@ function OneCanvas({ width, top, left, right, topNode, sceneNode }: { width: num
   const pic = (s: Slot, x: number, y: number, node: ReactNode, key: string) => {
     const k = s.w / (s.box.u1 - s.box.u0);
     const h = hOf(s);
-    const clip = Skia.Path.Make();
+    const clip = Skia.PathBuilder.Make();
     clip.addRect(Skia.XYWHRect(x, y, s.w, h));
     return (
-      <Group key={key} clip={clip}>
+      <Group key={key} clip={clip.build()}>
         <Rect x={x} y={y} width={s.w} height={h} color={STAGE} />
         <Group transform={[{ translateX: x - s.box.u0 * k }, { translateY: y - s.box.v0 * k }, { scale: k }]}>
           <FigureScale ptPerMm={k}>{node}</FigureScale>

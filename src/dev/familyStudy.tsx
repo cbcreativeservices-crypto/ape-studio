@@ -275,10 +275,10 @@ function HandDebug({ fp, side }: { fp: FamPlan; side: 'L' | 'R' }) {
         <FamilyHandV2 h={a.hand} />
       </FigureLook>
       {a.hand.parts.map((p, i) => {
-        const path = Skia.Path.Make();
+        const path = Skia.PathBuilder.Make();
         p.form.forEach((q, j) => (j ? path.lineTo(q.u, q.v) : path.moveTo(q.u, q.v)));
         path.close();
-        return <Path key={i} path={path} style="stroke" strokeWidth={0.8} color={DBG[i % DBG.length]} opacity={p.layer === 'behind' ? 0.5 : 1} />;
+        return <Path key={i} path={path.build()} style="stroke" strokeWidth={0.8} color={DBG[i % DBG.length]} opacity={p.layer === 'behind' ? 0.5 : 1} />;
       })}
     </Group>
   );

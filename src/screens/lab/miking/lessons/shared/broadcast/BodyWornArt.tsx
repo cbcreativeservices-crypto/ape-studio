@@ -55,13 +55,13 @@ const vOf = (view: ViewId, p: Vec3) => (view === 'side' ? p.y : p.z);
 /* ── the jacket and the tie ── */
 
 function jacketPaths(view: ViewId, standing: boolean, tie: boolean) {
-  const body = make();
-  const roll = make();
-  const tieP = make();
-  const collar = make();
-  const notch = make();
-  const button = make();
-  const welt = make();
+  const body = Skia.PathBuilder.Make();
+  const roll = Skia.PathBuilder.Make();
+  const tieP = Skia.PathBuilder.Make();
+  const collar = Skia.PathBuilder.Make();
+  const notch = Skia.PathBuilder.Make();
+  const button = Skia.PathBuilder.Make();
+  const welt = Skia.PathBuilder.Make();
   const X = CHEST_X;
   const hem = NECK_Y + (standing ? 600 : 470);
   if (view === 'side') {
@@ -118,7 +118,7 @@ function jacketPaths(view: ViewId, standing: boolean, tie: boolean) {
     collar.addRRect(Skia.RRectXY(Skia.XYWHRect(X - 46, -36, 34, 72), 12, 12));
     if (tie) tieP.addRRect(Skia.RRectXY(Skia.XYWHRect(X - 4, -18, 10, 36), 4, 4));
   }
-  return { body, roll, tieP, collar, notch, button, welt };
+  return { body: body.build(), roll: roll.build(), tieP: tieP.build(), collar: collar.build(), notch: notch.build(), button: button.build(), welt: welt.build() };
 }
 
 /** A jacket (and a tie) over the shared figure's shirt, on its chest. */
@@ -163,15 +163,15 @@ export function Jacket({ view, standing = true, tie = false }: { view: ViewId; s
  *  above: a small block on the chest). */
 export function LavClip({ view, grip }: { view: ViewId; grip: Vec3 }) {
   const p = useMemo(() => {
-    const body = make();
-    const jaw = make();
+    const body = Skia.PathBuilder.Make();
+    const jaw = Skia.PathBuilder.Make();
     const u = grip.x;
     const v = vOf(view, grip);
     body.addRRect(Skia.RRectXY(Skia.XYWHRect(u - 3, v - 10, 7, 20), 2, 2));
     jaw.moveTo(u - 3, v - 10);
     jaw.lineTo(u - 6, v - 4);
     jaw.lineTo(u - 3, v + 2);
-    return { body, jaw };
+    return { body: body.build(), jaw: jaw.build() };
   }, [view, grip]);
   return (
     <Group>
@@ -193,11 +193,11 @@ export function LavClip({ view, grip }: { view: ViewId; grip: Vec3 }) {
  */
 export function LavCable({ view, from, pack, loops, taut = false, tug = false, standing = true, dx = 0 }: { view: ViewId; from: Vec3; pack: Vec3; loops: { broadcast: boolean; secondary: boolean; spent?: boolean }; taut?: boolean; tug?: boolean; standing?: boolean; /** (figure V2) the shirt's front this far from the old figure's: the cable runs down it */ dx?: number }) {
   const p = useMemo(() => {
-    const out = make();
-    const under = make();
-    const secondary = make();
-    const tape = make();
-    const pull = make();
+    const out = Skia.PathBuilder.Make();
+    const under = Skia.PathBuilder.Make();
+    const secondary = Skia.PathBuilder.Make();
+    const tape = Skia.PathBuilder.Make();
+    const pull = Skia.PathBuilder.Make();
     // (the path code is also read on its own by the cable tests, where `dx` is not in scope: 0 there)
     const X = CHEST_X + 3 + (typeof dx === 'number' ? dx : 0);
     const belt = NECK_Y + (standing ? 520 : 470);
@@ -259,7 +259,7 @@ export function LavCable({ view, from, pack, loops, taut = false, tug = false, s
       under.moveTo(from.x - 4, from.z + 4);
       under.cubicTo(CHEST_X - 40, -180, pack.x + 60, -220, pack.x, pack.z);
     }
-    return { out, under, secondary, tape, pull };
+    return { out: out.build(), under: under.build(), secondary: secondary.build(), tape: tape.build(), pull: pull.build() };
   }, [view, from, pack, loops.broadcast, loops.secondary, loops.spent, taut, tug, standing, dx]);
   return (
     <Group>
@@ -310,10 +310,10 @@ export function packOnTop(at: Vec3, pose: PlayerPose, who: CastMember, opts: Per
 export function BeltPack({ view, at: at0, on }: { view: ViewId; at: Vec3; /** (from above) the person it is worn by: the pack drawn on their belt (packOnTop) */ on?: { pose: PlayerPose; who: CastMember; opts?: PersonTopOpts } }) {
   const at = useMemo(() => (view === 'top' && on ? packOnTop(at0, on.pose, on.who, on.opts) : at0), [view, at0, on]);
   const p = useMemo(() => {
-    const box = make();
-    const ant = make();
-    const clip = make();
-    const jack = make();
+    const box = Skia.PathBuilder.Make();
+    const ant = Skia.PathBuilder.Make();
+    const clip = Skia.PathBuilder.Make();
+    const jack = Skia.PathBuilder.Make();
     const W = BODY_DIMS.packW.mm;
     const H = BODY_DIMS.packH.mm;
     const D = BODY_DIMS.packD.mm;
@@ -331,7 +331,7 @@ export function BeltPack({ view, at: at0, on }: { view: ViewId; at: Vec3; /** (f
       jack.addCircle(at.x + 2, at.z + W * 0.22, 4.5);
       ant.addCircle(at.x - D / 2 + 5, at.z - W * 0.3, 3);
     }
-    return { box, ant, clip, jack };
+    return { box: box.build(), ant: ant.build(), clip: clip.build(), jack: jack.build() };
   }, [view, at]);
   const b = p.box.getBounds();
   return (
@@ -362,8 +362,8 @@ export function BeltPack({ view, at: at0, on }: { view: ViewId; at: Vec3; /** (f
 /** One layer of shirt over a concealed capsule at `at` (side view). */
 export function FabricOver({ view, at }: { view: ViewId; at: Vec3 }) {
   const p = useMemo(() => {
-    const panel = make();
-    const seam = make();
+    const panel = Skia.PathBuilder.Make();
+    const seam = Skia.PathBuilder.Make();
     if (view === 'side') {
       panel.addRRect(Skia.RRectXY(Skia.XYWHRect(at.x - 6, at.y - 34, 16, 70), 6, 6));
       seam.moveTo(at.x + 8, at.y - 30);
@@ -371,7 +371,7 @@ export function FabricOver({ view, at }: { view: ViewId; at: Vec3 }) {
     } else {
       panel.addRRect(Skia.RRectXY(Skia.XYWHRect(at.x - 6, at.z - 30, 16, 60), 6, 6));
     }
-    return { panel, seam };
+    return { panel: panel.build(), seam: seam.build() };
   }, [view, at]);
   const b = p.panel.getBounds();
   return (
@@ -395,8 +395,8 @@ export function HeadsetFrame({ view, capsule, ear }: { view: ViewId; capsule: Ve
   const p = useMemo(() => {
     const EAR = ear ? { x: view === 'side' ? ear.side.x : ear.top.x, y: ear.side.y } : EAR0;
     const EAR_HALF = ear ? ear.top.z : EAR_HALF0;
-    const hook = make();
-    const boom = make();
+    const hook = Skia.PathBuilder.Make();
+    const boom = Skia.PathBuilder.Make();
     if (view === 'side') {
       // The hook curls over and behind the ear.
       hook.moveTo(EAR.x + 18, EAR.y - 30);
@@ -406,11 +406,11 @@ export function HeadsetFrame({ view, capsule, ear }: { view: ViewId; capsule: Ve
       boom.moveTo(EAR.x + 18, EAR.y - 30);
       boom.cubicTo(EAR.x + 60, EAR.y - 10, capsule.x - 70, capsule.y + 10, capsule.x - 8, capsule.y);
     } else {
-      hook.addOval(Skia.XYWHRect(EAR.x - 30, EAR_HALF - 10, 52, 24));
+      hook.addOval(Skia.XYWHRect(EAR.x - 30, EAR_HALF - 10, 52, 24), false, 1);
       boom.moveTo(EAR.x + 18, EAR_HALF + 6);
       boom.cubicTo(HEAD_C.x + 60, EAR_HALF + 4, capsule.x - 30, capsule.z + 22, capsule.x - 8, capsule.z);
     }
-    return { hook, boom };
+    return { hook: hook.build(), boom: boom.build() };
   }, [view, capsule, ear]);
   return (
     <Group>
@@ -431,8 +431,8 @@ export function HeadsetFrame({ view, capsule, ear }: { view: ViewId; capsule: Ve
  *  half-angle and reach (a simplified picture), faint amber, dashed edges. */
 export function BreathJet({ view, hit = false }: { view: ViewId; hit?: boolean }) {
   const p = useMemo(() => {
-    const cone = make();
-    const edges = make();
+    const cone = Skia.PathBuilder.Make();
+    const edges = Skia.PathBuilder.Make();
     const a = BREATH_JET.halfDeg * DEG;
     const r = BREATH_JET.reach;
     cone.moveTo(0, 0);
@@ -444,7 +444,7 @@ export function BreathJet({ view, hit = false }: { view: ViewId; hit?: boolean }
     edges.lineTo(0, 0);
     edges.lineTo(r * Math.cos(a), r * Math.sin(a));
     void view;
-    return { cone, edges };
+    return { cone: cone.build(), edges: edges.build() };
   }, [view]);
   return (
     <Group>
@@ -506,12 +506,12 @@ const PRESENTER_OPTS = { lip: { u: 0, v: 0 }, rest: 'restSide' as const, jacket:
 const PRESENTER_TOP_OPTS: PersonTopOpts = { jacket: true };
 /** Between the lips (side): the small dark lens the standing figure has. */
 const PRESENTER_MOUTH = (() => {
-  const q = make();
+  const q = Skia.PathBuilder.Make();
   q.moveTo(1.5, -2.5);
   q.cubicTo(-4, -4.5, -11, -3.5, -14, 0);
   q.cubicTo(-11, 3.5, -4, 4.5, 1.5, 2.5);
   q.close();
-  return q;
+  return q.build();
 })();
 
 /* ── the wearer in each move ── */
@@ -527,13 +527,13 @@ function WaistTurn() {
     const end = 150 * DEG;
     const tip = { u: cx + rx * Math.cos(end), v: cy + ry * Math.sin(end) };
     const th = Math.atan2(ry * Math.cos(end), -rx * Math.sin(end));
-    const band = make();
+    const band = Skia.PathBuilder.Make();
     band.addArc(Skia.XYWHRect(cx - rx, cy - ry, rx * 2, ry * 2), 20, 130);
-    const head = make();
+    const head = Skia.PathBuilder.Make();
     head.moveTo(tip.u - 36 * Math.cos(th - 0.5), tip.v - 36 * Math.sin(th - 0.5));
     head.lineTo(tip.u, tip.v);
     head.lineTo(tip.u - 36 * Math.cos(th + 0.5), tip.v - 36 * Math.sin(th + 0.5));
-    return { band, head };
+    return { band: band.build(), head: head.build() };
   }, []);
   return (
     <Group>
@@ -568,12 +568,12 @@ function MovePresenterOld({ move }: { move: MoveId }) {
   const seated = pose.posture === 'seated';
   const mouth = useMemo(() => {
     // Between the lips: the small dark lens the standing figure has (VoiceFigure).
-    const q = make();
+    const q = Skia.PathBuilder.Make();
     q.moveTo(1.5, -2.5);
     q.cubicTo(-4, -4.5, -11, -3.5, -14, 0);
     q.cubicTo(-11, 3.5, -4, 4.5, 1.5, 2.5);
     q.close();
-    return q;
+    return q.build();
   }, []);
   return (
     <Group>

@@ -131,7 +131,7 @@ function micXf(view: StageView, q: Capsule) {
 
 /** A capsule's pattern slice in a view (white dashed: the shape, not a range). */
 function lobePath(view: StageView, q: Capsule, R: number): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   const o = uv(view, q.p);
   for (let i = 0; i <= 72; i++) {
     const phi = (i / 72) * Math.PI * 2;
@@ -144,7 +144,7 @@ function lobePath(view: StageView, q: Capsule, R: number): SkPath {
     else p.lineTo(u, v);
   }
   p.close();
-  return p;
+  return p.build();
 }
 
 /** A lone omni has no front, so it has no aim to draw: its circle says so. An
@@ -159,10 +159,10 @@ export function ArrayRig({ spec, view, px, lobes = false, aims = false, wedge = 
   const caps = useMemo(() => arrayCapsules(spec.id, spec.params, spec.place), [spec]);
   const g = useMemo(() => {
     const h = rigHardware(spec, caps);
-    const metal = make();
-    const mastLow = make();
+    const metal = Skia.PathBuilder.Make();
+    const mastLow = Skia.PathBuilder.Make();
     const legs = make();
-    const bar = make();
+    const bar = Skia.PathBuilder.Make();
     const parts = make();
     // The main stand: the tripod on the floor; the mast in three telescoping
     // stages (Ø 35 / 28 / 22 mm) with a clutch at each joint; a boom through
@@ -200,13 +200,13 @@ export function ArrayRig({ spec, view, px, lobes = false, aims = false, wedge = 
       metal.moveTo(t0.u, t0.v);
       metal.lineTo(rear.u, rear.v);
       const w0 = { u: t0.u - du * 360, v: t0.v - dv * 360 };
-      const w = make();
+      const w = Skia.PathBuilder.Make();
       w.moveTo(w0.u - dv * 45, w0.v + du * 45);
       w.lineTo(rear.u - dv * 45, rear.v + du * 45);
       w.lineTo(rear.u + dv * 45, rear.v - du * 45);
       w.lineTo(w0.u + dv * 45, w0.v - du * 45);
       w.close();
-      parts.addPath(w);
+      parts.addPath(w.build());
       parts.addCircle(t0.u, t0.v, 48); // the boom clutch
     }
     // group 2: a large-diaphragm mount — a short cradle under each body (two
@@ -252,7 +252,7 @@ export function ArrayRig({ spec, view, px, lobes = false, aims = false, wedge = 
       metal.lineTo(tail.u, tail.v);
     }
     const lobesP = caps.map((q) => lobePath(view, q, q.pattern === 'omni' ? 260 : 340));
-    const aimP = make();
+    const aimP = Skia.PathBuilder.Make();
     for (const q of caps) {
       if (soloOmni(spec.id, q)) continue;
       const a = uv(view, q.p);
@@ -275,7 +275,7 @@ export function ArrayRig({ spec, view, px, lobes = false, aims = false, wedge = 
       }
       wedgeP.close();
     }
-    return { metal, mastLow, legs, bar, parts, lobesP, aimP, wedgeP };
+    return { metal: metal.build(), mastLow: mastLow.build(), legs, bar: bar.build(), parts, lobesP, aimP: aimP.build(), wedgeP };
   }, [spec, caps, view, aimLen]);
   return (
     <Group opacity={lit ? 1 : 0.55}>
@@ -386,9 +386,9 @@ export function ArrayDetail({ w, h, id, params = {}, accessibilityLabel }: { w: 
   const xf: ViewXform = { view: 'top', s, ox: -box.u0 * s, oy: -box.v0 * s };
   const px = 1 / s;
   const g = useMemo(() => {
-    const dims = make();
-    const arcs = make();
-    const wedge = make();
+    const dims = Skia.PathBuilder.Make();
+    const arcs = Skia.PathBuilder.Make();
+    const wedge = Skia.PathBuilder.Make();
     const L = caps.find((q) => q.id === 'L' || q.id === 'M');
     const R = caps.find((q) => q.id === 'R' || q.id === 'S');
     const C = caps.find((q) => q.id === 'C');
@@ -435,7 +435,7 @@ export function ArrayDetail({ w, h, id, params = {}, accessibilityLabel }: { w: 
       wedge.close();
     }
     // The bar the capsules hang from.
-    const bar = make();
+    const bar = Skia.PathBuilder.Make();
     const main = caps.filter((q) => q.id !== 'OL' && q.id !== 'OR');
     if (main.length >= 2 && d.family !== 'coincident') {
       // The bar runs under the mics' tails (each mic hangs from it by its clip).
@@ -451,7 +451,7 @@ export function ArrayDetail({ w, h, id, params = {}, accessibilityLabel }: { w: 
     // A coincident pair is its patterns (the capsules share a point): each
     // capsule's pickup shape, so M/S reads as a cardioid and a figure-8.
     const lobes = d.family === 'coincident' || d.family === 'single' ? caps.map((q) => lobePath('plan', q, 230)) : [];
-    return { dims, arcs, wedge, bar, lobes };
+    return { dims: dims.build(), arcs: arcs.build(), wedge: wedge.build(), bar: bar.build(), lobes };
   }, [caps, d, id, px]);
   const labels: StaticLabel[] = useMemo(() => {
     const out: StaticLabel[] = [];

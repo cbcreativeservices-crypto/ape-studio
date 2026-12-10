@@ -39,7 +39,7 @@ const LEN = MEAS_DIMS.bodyHalf.mm;
 
 /** Parallel wavefronts across the box, travelling along `dir` (unit, the way the sound goes). */
 function planeFronts(dirDeg: number, lambda: number, reach: number): ReturnType<typeof Skia.Path.Make> {
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   const a = (dirDeg * Math.PI) / 180;
   // Travelling toward the capsule at the origin FROM the direction dirDeg.
   const ux = -Math.cos(a);
@@ -54,12 +54,12 @@ function planeFronts(dirDeg: number, lambda: number, reach: number): ReturnType<
     p.moveTo(cx - nx * reach, cy - ny * reach);
     p.lineTo(cx + nx * reach, cy + ny * reach);
   }
-  return p;
+  return p.build();
 }
 
 /** Short wavefront arcs arriving from eight directions (a diffuse-ish field). */
 function randomFronts(lambda: number): ReturnType<typeof Skia.Path.Make> {
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   for (let i = 0; i < 8; i++) {
     const a = (i * Math.PI) / 4 + 0.3;
     for (let k = 1; k <= 3; k++) {
@@ -72,12 +72,12 @@ function randomFronts(lambda: number): ReturnType<typeof Skia.Path.Make> {
       p.lineTo(cx + tx, cy + ty);
     }
   }
-  return p;
+  return p.build();
 }
 
 /** Arrowheads pointing in toward the capsule along `deg` (where the sound comes from). */
 function arrows(degs: readonly number[], at: number): ReturnType<typeof Skia.Path.Make> {
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   for (const deg of degs) {
     const a = (deg * Math.PI) / 180;
     const ux = Math.cos(a);
@@ -93,7 +93,7 @@ function arrows(degs: readonly number[], at: number): ReturnType<typeof Skia.Pat
     p.moveTo(tip.x, tip.y);
     p.lineTo(tip.x - hx - -uy * 8, tip.y - hy - ux * 8);
   }
-  return p;
+  return p.build();
 }
 
 export function FieldScene({ w, h, field, angleDeg, freqHz, accessibilityLabel }: { w: number; h: number; field: FieldType; angleDeg: number; freqHz: number; accessibilityLabel: string }) {
@@ -103,7 +103,7 @@ export function FieldScene({ w, h, field, angleDeg, freqHz, accessibilityLabel }
   // The mic points LEFT (−u): its front (the grid) at the origin, the body to the right.
   const fronts = useMemo(() => (field === 'freeField' ? planeFronts(180 - angleDeg, lambda, 900) : field === 'random' ? randomFronts(lambda) : null), [field, angleDeg, lambda]);
   const arr = useMemo(() => (field === 'freeField' ? arrows([180 - angleDeg], 70) : field === 'random' ? arrows([20, 65, 110, 155, 200, 245, 290, 335], 70) : null), [field, angleDeg]);
-  const clip = useMemo(() => Skia.Path.Make().addRect(Skia.XYWHRect(BOX.u0, BOX.v0, BOX.u1 - BOX.u0, BOX.v1 - BOX.v0)), []);
+  const clip = useMemo(() => Skia.PathBuilder.Make().addRect(Skia.XYWHRect(BOX.u0, BOX.v0, BOX.u1 - BOX.u0, BOX.v1 - BOX.v0)).build(), []);
   const px = 1 / xf.s;
   const labels: StaticLabel[] =
     field === 'pressure'
@@ -132,11 +132,11 @@ export function FieldScene({ w, h, field, angleDeg, freqHz, accessibilityLabel }
               <Group transform={[{ scale: -1 }]}>
                 <Calibrator x0={-14} cy={0} len={210} dia={110} adapter={false} lit levelDb={94} />
               </Group>
-              <Path path={Skia.Path.Make().addRect(Skia.XYWHRect(-30, -R * 0.9, 30, R * 1.8))} color="#6fa8ff" opacity={0.35} />
+              <Path path={Skia.PathBuilder.Make().addRect(Skia.XYWHRect(-30, -R * 0.9, 30, R * 1.8)).build()} color="#6fa8ff" opacity={0.35} />
             </Group>
           ) : null}
           {field === 'freeField' ? (
-            <Path path={Skia.Path.Make().addCircle(0, 0, 60)} style="stroke" strokeWidth={1.2 * px} color="#ffc64d" opacity={0.35}>
+            <Path path={Skia.PathBuilder.Make().addCircle(0, 0, 60).build()} style="stroke" strokeWidth={1.2 * px} color="#ffc64d" opacity={0.35}>
               <DashPathEffect intervals={[4 * px, 4 * px]} />
             </Path>
           ) : null}

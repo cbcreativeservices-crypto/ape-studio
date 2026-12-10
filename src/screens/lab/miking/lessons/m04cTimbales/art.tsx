@@ -22,7 +22,7 @@ const BELL_DARK = ['#5a5f69', '#2b2e35', '#15161a', '#08080a'];
 /** A cowbell: a tapered box, mouth toward the player, in side or top view. */
 function Cowbell({ view }: { view: ViewId }) {
   const g = useMemo(() => {
-    const body = Skia.Path.Make();
+    const body = Skia.PathBuilder.Make();
     const v = view === 'side' ? BELL.y : BELL.z;
     // Mouth (−x, wider) to the closed end (+x, narrower): 150 mm long.
     body.moveTo(BELL.x - 110, v - 38);
@@ -30,13 +30,13 @@ function Cowbell({ view }: { view: ViewId }) {
     body.lineTo(BELL.x + 40, v + 24);
     body.lineTo(BELL.x - 110, v + 38);
     body.close();
-    const mouth = Skia.Path.Make();
+    const mouth = Skia.PathBuilder.Make();
     mouth.moveTo(BELL.x - 110, v - 38);
     mouth.lineTo(BELL.x - 110, v + 38);
-    const edge = Skia.Path.Make();
+    const edge = Skia.PathBuilder.Make();
     edge.moveTo(BELL.x - 100, v - 30);
     edge.lineTo(BELL.x + 34, v - 19);
-    return { body, mouth, edge, v };
+    return { body: body.build(), mouth: mouth.build(), edge: edge.build(), v };
   }, [view]);
   return (
     <Group>
@@ -57,12 +57,12 @@ function Cowbell({ view }: { view: ViewId }) {
 
 function Bracket({ view }: { view: ViewId }) {
   const p = useMemo(() => {
-    const s = Skia.Path.Make();
+    const s = Skia.PathBuilder.Make();
     const a = STAND.bracket.a;
     const b = STAND.bracket.b;
     s.moveTo(a.x, view === 'side' ? a.y : a.z);
     s.lineTo(b.x, view === 'side' ? b.y : b.z);
-    return s;
+    return s.build();
   }, [view]);
   return (
     <>

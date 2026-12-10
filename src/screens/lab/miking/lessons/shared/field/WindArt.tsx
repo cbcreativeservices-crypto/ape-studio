@@ -38,14 +38,14 @@ const TAIL_U = CAP_U - SG.len;
 const BASKET = { u0: -175, u1: 235, r: 48 };
 
 function capsuleShape(u0: number, u1: number, r: number): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   p.addRRect(Skia.RRectXY(Skia.XYWHRect(u0, -r, u1 - u0, 2 * r), r, r));
-  return p;
+  return p.build();
 }
 
 function furStrands(u0: number, u1: number, r: number, seed: number, len: number): SkPath {
   const rnd = seeded(seed);
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   const n = Math.round((u1 - u0) / 3.2);
   for (let k = 0; k < n; k++) {
     const u = u0 + r * 0.4 + rnd() * (u1 - u0 - r * 0.8);
@@ -65,75 +65,75 @@ function furStrands(u0: number, u1: number, r: number, seed: number, len: number
       p.lineTo(x + dir * Math.cos(a) * len * 0.8, y + Math.sin(a) * len * 0.8);
     }
   }
-  return p;
+  return p.build();
 }
 
 function foamCells(u0: number, u1: number, r: number): SkPath {
   const rnd = seeded(5);
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   for (let k = 0; k < 140; k++) {
     const u = u0 + 6 + rnd() * (u1 - u0 - 12);
     const v = (rnd() * 2 - 1) * r * 0.85;
     p.addCircle(u, v, 1.1 + rnd() * 1.4);
   }
-  return p;
+  return p.build();
 }
 
 function basketMesh(): { cage: SkPath; rings: SkPath; mesh: SkPath; caps: SkPath } {
   const cage = capsuleShape(BASKET.u0, BASKET.u1, BASKET.r);
-  const rings = make();
+  const rings = Skia.PathBuilder.Make();
   for (let u = BASKET.u0 + BASKET.r + 30; u < BASKET.u1 - BASKET.r; u += 70) {
     rings.moveTo(u, -BASKET.r);
     rings.lineTo(u, BASKET.r);
   }
-  const mesh = make();
+  const mesh = Skia.PathBuilder.Make();
   for (let v = -BASKET.r + 8; v < BASKET.r; v += 8) {
     mesh.moveTo(BASKET.u0 + BASKET.r * 0.6, v);
     mesh.lineTo(BASKET.u1 - BASKET.r * 0.6, v);
   }
-  const caps = make();
+  const caps = Skia.PathBuilder.Make();
   caps.addArc(Skia.XYWHRect(BASKET.u0, -BASKET.r, BASKET.r * 2, BASKET.r * 2), 90, 180);
   caps.addArc(Skia.XYWHRect(BASKET.u1 - BASKET.r * 2, -BASKET.r, BASKET.r * 2, BASKET.r * 2), -90, 180);
-  return { cage, rings, mesh, caps };
+  return { cage, rings: rings.build(), mesh: mesh.build(), caps: caps.build() };
 }
 
 function grip(): { grip: SkPath; arm: SkPath } {
-  const g = make();
+  const g = Skia.PathBuilder.Make();
   g.moveTo(-40, BASKET.r + 14);
   g.lineTo(-10, BASKET.r + 14);
   g.lineTo(6, 240);
   g.quadTo(-12, 252, -34, 246);
   g.lineTo(-52, BASKET.r + 30);
   g.close();
-  const arm = make();
+  const arm = Skia.PathBuilder.Make();
   arm.addRRect(Skia.RRectXY(Skia.XYWHRect(-70, BASKET.r - 4, 90, 20), 6, 6));
-  return { grip: g, arm };
+  return { grip: g.build(), arm: arm.build() };
 }
 
 /** Streamlines from the left, bending round the outermost layer (radius R). */
 function streamlines(R: number): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   for (const v0 of [-110, -80, 80, 110]) {
     const bend = Math.sign(v0) * Math.max(0, R + 22 - Math.abs(v0));
     p.moveTo(-250, v0);
     p.cubicTo(-120, v0, -60, v0 + bend, 60, v0 + bend);
     p.cubicTo(160, v0 + bend, 210, v0, 270, v0);
   }
-  return p;
+  return p.build();
 }
 function arrowHeads(): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   for (const v0 of [-110, -80, 80, 110]) {
     p.moveTo(-212, v0 - 7);
     p.lineTo(-200, v0);
     p.lineTo(-212, v0 + 7);
   }
-  return p;
+  return p.build();
 }
 
 /** The "wind on the capsule" curls: n small spirals at the capsule (illustrative). */
 function curls(n: number): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   const spots: [number, number][] = [
     [CAP_U - 6, -26],
     [CAP_U + 26, 22],
@@ -147,7 +147,7 @@ function curls(n: number): SkPath {
       p.lineTo(cx + Math.cos(t) * r, cy + Math.sin(t) * r);
     }
   }
-  return p;
+  return p.build();
 }
 
 export function WindLayerArt({ layer, exposure }: { layer: WindLayerId; exposure: ExposureId }) {
@@ -182,7 +182,7 @@ export function WindLayerArt({ layer, exposure }: { layer: WindLayerId; exposure
       {inBasket ? (
         <Group>
           {/* the suspension: two cradles on elastic cords, inside the cage */}
-          <Path path={(() => { const p = make(); for (const u of [CAP_U - 30, CAP_U + 90]) { p.moveTo(u, -SG.r - 2); p.lineTo(u - 14, -BASKET.r + 6); p.moveTo(u, SG.r + 2); p.lineTo(u - 14, BASKET.r - 6); } return p; })()} style="stroke" strokeWidth={2.2} strokeCap="round" color="#c9a24a" />
+          <Path path={(() => { const p = Skia.PathBuilder.Make(); for (const u of [CAP_U - 30, CAP_U + 90]) { p.moveTo(u, -SG.r - 2); p.lineTo(u - 14, -BASKET.r + 6); p.moveTo(u, SG.r + 2); p.lineTo(u - 14, BASKET.r - 6); } return p.build(); })()} style="stroke" strokeWidth={2.2} strokeCap="round" color="#c9a24a" />
         </Group>
       ) : null}
       {layer === 'foam' || layer === 'softie' ? (
@@ -235,19 +235,19 @@ export function WindLayerArt({ layer, exposure }: { layer: WindLayerId; exposure
 const BACK = { u0: -1400, u1: 1400, v0: -900, v1: 900, ground: 128 };
 
 function area(u0: number, v0: number, u1: number, v1: number): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   p.addRect(Skia.XYWHRect(u0, v0, u1 - u0, v1 - v0));
-  return p;
+  return p.build();
 }
 
 /** Inside a forest: tree trunks crowd in, the canopy closes overhead. */
 function ForestBack() {
   const g = useMemo(() => {
     const rnd = seeded(23);
-    const far = make();
-    const near = make();
-    const canopy = make();
-    const litter = make();
+    const far = Skia.PathBuilder.Make();
+    const near = Skia.PathBuilder.Make();
+    const canopy = Skia.PathBuilder.Make();
+    const litter = Skia.PathBuilder.Make();
     for (let u = BACK.u0; u < BACK.u1; u += 58) far.addRect(Skia.XYWHRect(u + rnd() * 26, BACK.v0, 9 + rnd() * 8, BACK.ground + 8 - BACK.v0));
     for (let u = BACK.u0; u < BACK.u1; u += 150) {
       const x = u + rnd() * 70;
@@ -266,7 +266,7 @@ function ForestBack() {
       litter.moveTo(u, v);
       litter.lineTo(u + 7 + rnd() * 9, v + rnd() * 3);
     }
-    return { all: area(BACK.u0, BACK.v0, BACK.u1, BACK.v1), floor: area(BACK.u0, BACK.ground, BACK.u1, BACK.v1), far, near, canopy, litter };
+    return { all: area(BACK.u0, BACK.v0, BACK.u1, BACK.v1), floor: area(BACK.u0, BACK.ground, BACK.u1, BACK.v1), far: far.build(), near: near.build(), canopy: canopy.build(), litter: litter.build() };
   }, []);
   return (
     <Group>
@@ -288,14 +288,14 @@ function ForestBack() {
 function OpenBack() {
   const g = useMemo(() => {
     const rnd = seeded(31);
-    const rise = make();
+    const rise = Skia.PathBuilder.Make();
     rise.moveTo(BACK.u0, BACK.ground + 4);
     rise.lineTo(BACK.u0, BACK.ground - 16);
     rise.cubicTo(-420, BACK.ground - 62, -120, BACK.ground - 8, 110, BACK.ground - 24);
     rise.cubicTo(300, BACK.ground - 40, 560, BACK.ground - 44, BACK.u1, BACK.ground - 10);
     rise.lineTo(BACK.u1, BACK.ground + 4);
     rise.close();
-    const tufts = make();
+    const tufts = Skia.PathBuilder.Make();
     for (let k = 0; k < 520; k++) {
       const u = BACK.u0 + rnd() * (BACK.u1 - BACK.u0);
       const depth = rnd();
@@ -306,7 +306,7 @@ function OpenBack() {
         tufts.quadTo(u + lean * 0.3, v - tall * 0.7, u + lean, v - tall);
       }
     }
-    return { sky: area(BACK.u0, BACK.v0, BACK.u1, BACK.ground + 1), grass: area(BACK.u0, BACK.ground, BACK.u1, BACK.v1), rise, tufts };
+    return { sky: area(BACK.u0, BACK.v0, BACK.u1, BACK.ground + 1), grass: area(BACK.u0, BACK.ground, BACK.u1, BACK.v1), rise: rise.build(), tufts: tufts.build() };
   }, []);
   return (
     <Group>
@@ -343,7 +343,7 @@ function PlazaBack() {
       }
       u += w;
     }
-    const joints = make();
+    const joints = Skia.PathBuilder.Make();
     for (let x = -3000; x <= 3000; x += 170) {
       joints.moveTo(x * 0.14, FOOT);
       joints.lineTo(x, BACK.v1);
@@ -352,7 +352,7 @@ function PlazaBack() {
       joints.moveTo(BACK.u0, v);
       joints.lineTo(BACK.u1, v);
     }
-    return { sky: area(BACK.u0, BACK.v0, BACK.u1, FOOT), paving: area(BACK.u0, FOOT, BACK.u1, BACK.v1), blocks, panes, lit, joints, foot: FOOT };
+    return { sky: area(BACK.u0, BACK.v0, BACK.u1, FOOT), paving: area(BACK.u0, FOOT, BACK.u1, BACK.v1), blocks, panes, lit, joints: joints.build(), foot: FOOT };
   }, []);
   return (
     <Group>

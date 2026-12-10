@@ -858,7 +858,7 @@ describe('figure pass 3 (owner 2026-10-15): hands on instruments — one hand mo
     assert.match(src, /if \(h\.posed\) \{\s*const d = drawHand3\(h\.posed\.sk, h\.posed\.view/);
     assert.match(src, /export function drawHand3\(sk: HandSkeleton, view: HandView/);
     assert.match(src, /<Nails path=\{b\.nails\} \/>/);
-    assert.match(src, /return Skia\.Path\.MakeFromOp\(pk, hand, PathOp\.Difference\) \?\? pk;/);
+    assert.match(src, /return Skia\.Path\.MakeFromOp\(pk(?:\.build\(\))?, hand, PathOp\.Difference\) \?\? pk(?:\.build\(\))?;/);
     // A robust union: a wrong boolean result is retried, never silently dropping a part (a whole sleeve once came back as its cap).
     assert.match(src, /function unite\(a: SkPath, b: SkPath\): SkPath \{/);
   });

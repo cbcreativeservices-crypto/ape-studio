@@ -31,7 +31,7 @@ export function StringShapes({ w, h, n, swing, point, pointWord, ends, accessibi
   const textScale = useStageTextScale();
   const xf = useMemo(() => fitXform('side', BOX, w, h, 6), [w, h]);
   const paths = useMemo(() => {
-    const line = Skia.Path.Make();
+    const line = Skia.PathBuilder.Make();
     const plus = Skia.Path.Make();
     const minus = Skia.Path.Make();
     const N = 160;
@@ -43,7 +43,7 @@ export function StringShapes({ w, h, n, swing, point, pointWord, ends, accessibi
     }
     // The halves: a fill between the rest line and the shape, per lobe.
     for (let k = 0; k < n; k++) {
-      const p = Skia.Path.Make();
+      const p = Skia.PathBuilder.Make();
       const s0 = k / n;
       const s1 = (k + 1) / n;
       p.moveTo(s0 * LEN, 0);
@@ -55,22 +55,22 @@ export function StringShapes({ w, h, n, swing, point, pointWord, ends, accessibi
       p.close();
       // + = up (toward the viewer's top) at this moment.
       const up = swing * shapeAtFrac(n, (s0 + s1) / 2) > 0;
-      (up ? plus : minus).addPath(p);
+      (up ? plus : minus).addPath(p.build());
     }
-    const rest = Skia.Path.Make();
+    const rest = Skia.PathBuilder.Make();
     rest.moveTo(0, 0);
     rest.lineTo(LEN, 0);
     // The ends as real parts: a pin through a block (left), a bridge with
     // its pin (right). Drawn, not measured.
-    const leftBlock = Skia.Path.Make();
+    const leftBlock = Skia.PathBuilder.Make();
     leftBlock.addRRect(Skia.RRectXY(Skia.XYWHRect(-70, -26, 70, 52), 8, 8));
-    const rightBlock = Skia.Path.Make();
+    const rightBlock = Skia.PathBuilder.Make();
     rightBlock.moveTo(LEN, -14);
     rightBlock.lineTo(LEN + 70, -6);
     rightBlock.lineTo(LEN + 74, 60);
     rightBlock.lineTo(LEN - 6, 60);
     rightBlock.close();
-    return { line, plus, minus, rest, leftBlock, rightBlock };
+    return { line: line.build(), plus, minus, rest: rest.build(), leftBlock: leftBlock.build(), rightBlock: rightBlock.build() };
   }, [n, swing]);
   const still = stillPoints(n);
   const px = point * LEN;

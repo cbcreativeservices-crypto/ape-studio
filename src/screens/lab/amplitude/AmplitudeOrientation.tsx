@@ -315,7 +315,7 @@ function OscilloscopeCard() {
   const plotW = w > 0 ? w - ARROW_GUTTER : 0; // leave the left gutter for the arrow
   const path = useMemo(() => {
     if (plotW <= 0) return null;
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const mid = VIZ_H / 2;
     const half = VIZ_H / 2 - 3;
     for (let i = 0; i <= 120; i++) {
@@ -324,7 +324,7 @@ function OscilloscopeCard() {
       if (i === 0) p.moveTo(x, y);
       else p.lineTo(x, y);
     }
-    return p;
+    return p.build();
   }, [plotW]);
   return (
     <View style={styles.vizFill} onLayout={(e) => onW(Math.round(e.nativeEvent.layout.width))}>
@@ -559,8 +559,8 @@ function AmplitudeArrow({
     const cy = h / 2;
     const head = 12;
     const wing = 6.5;
-    const shaft = Skia.Path.Make();
-    const tri = Skia.Path.Make();
+    const shaft = Skia.PathBuilder.Make();
+    const tri = Skia.PathBuilder.Make();
     if (dir === 'left') {
       shaft.moveTo(w, cy);
       shaft.lineTo(head, cy);
@@ -575,10 +575,10 @@ function AmplitudeArrow({
       tri.lineTo(w - head, cy + wing);
     }
     tri.close();
-    return { shaft, tri };
+    return { shaft: shaft.build(), tri: tri.build() };
   }, [w, h, dir, dotted]);
   const path = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const head = 12; // arrowhead length
     const shaft = 3; // shaft half-thickness
     const wing = 6.5; // arrowhead half-height
@@ -612,7 +612,7 @@ function AmplitudeArrow({
       p.lineTo(0, cy + shaft);
     }
     p.close();
-    return p;
+    return p.build();
   }, [w, h, dir]);
   if (w <= 0 || h <= 0) return null;
   // Gradient runs low→high along the arrow (blue at the low end, red at the tip).

@@ -358,9 +358,9 @@ export function MembraneView(p: MembraneViewProps) {
     sectionYSV.value = p.sectionY;
   }, [p.sectionY, sectionYSV]);
   const sectionPath = useDerivedValue(() => {
-    const path = Skia.Path.Make();
+    const path = Skia.PathBuilder.Make();
     const G = gridSV.value;
-    if (G.length !== N * N) return path;
+    if (G.length !== N * N) return path.build();
     const j = Math.max(0, Math.min(N - 1, Math.round(sectionYSV.value * (N - 1))));
     const t = clock.value;
     const z = Math.sin(t * 2 * Math.PI) * ampSV.value * (0.25 + 0.75 * strengthSV.value);
@@ -380,7 +380,7 @@ export function MembraneView(p: MembraneViewProps) {
         started = true;
       } else path.lineTo(x, y);
     }
-    return path;
+    return path.build();
   }, [ox, oy, D, N]);
 
   // ── LOUDSPEAKER cutaway ──────────────────────────────────────────────────
@@ -428,7 +428,7 @@ export function MembraneView(p: MembraneViewProps) {
   const coneN = 40; // finer than the head grid so the masked disc edge does not stair-step
   /** The cone's far-side inner surface (cone profile closed at the mouth). */
   const conePath = useDerivedValue(() => {
-    const path = Skia.Path.Make();
+    const path = Skia.PathBuilder.Make();
     const t = clock.value;
     const z = Math.sin(t * 2 * Math.PI);
     const exc = coneExcSV.value * ampSV.value;
@@ -448,7 +448,7 @@ export function MembraneView(p: MembraneViewProps) {
       path.lineTo(q.x, q.y);
     }
     path.close();
-    return path;
+    return path.build();
   }, [spk]);
   /** The moving parts as section lines — the two cone walls, the dust cap,
    *  the surround roll, the coil former + windings and the spider — each its
@@ -458,7 +458,7 @@ export function MembraneView(p: MembraneViewProps) {
     const t = clock.value;
     const travel = Math.sin(t * 2 * Math.PI) * coneExcSV.value * ampSV.value * spk.depth * 0.32;
     const mode = coneModeSV.value;
-    const walls = Skia.Path.Make();
+    const walls = Skia.PathBuilder.Make();
     for (const sign of [-1, 1]) {
       for (let k = 0; k <= 18; k++) {
         const q = coneProfile(k / 18, sign, t, mode, travel, spk.coilX, spk.mouthX, spk.cyL, spk.coneH / 2);
@@ -466,7 +466,7 @@ export function MembraneView(p: MembraneViewProps) {
         else walls.lineTo(q.x, q.y);
       }
     }
-    return walls;
+    return walls.build();
   }, [spk]);
   // dust cap: a dome glued to the cone's front at r = 18 mm, 9 mm high
   const capPath = useDerivedValue(() => {
@@ -478,11 +478,11 @@ export function MembraneView(p: MembraneViewProps) {
     const capS = Math.max(0, (18 * u - half * 0.18) / (half - half * 0.18));
     const a = coneProfile(capS, -1, t, mode, travel, spk.coilX, spk.mouthX, cyL, half);
     const b = coneProfile(capS, 1, t, mode, travel, spk.coilX, spk.mouthX, cyL, half);
-    const cap = Skia.Path.Make();
+    const cap = Skia.PathBuilder.Make();
     cap.moveTo(a.x, a.y);
     cap.cubicTo(a.x + 6 * u, a.y, a.x + 9 * u, cyL - 9 * u, a.x + 9 * u, cyL);
     cap.cubicTo(a.x + 9 * u, cyL + 9 * u, b.x + 6 * u, b.y, b.x, b.y);
-    return cap;
+    return cap.build();
   }, [spk]);
   // surround: a half-roll from the moving cone edge to the fixed flange
   const rollPath = useDerivedValue(() => {
@@ -494,12 +494,12 @@ export function MembraneView(p: MembraneViewProps) {
     const top = coneProfile(1, -1, t, mode, travel, spk.coilX, spk.mouthX, cyL, half);
     const bot = coneProfile(1, 1, t, mode, travel, spk.coilX, spk.mouthX, cyL, half);
     const fixX = spk.mouthX + 1.5 * u;
-    const roll = Skia.Path.Make();
+    const roll = Skia.PathBuilder.Make();
     roll.moveTo(top.x, top.y);
     roll.cubicTo(top.x + 7 * u, top.y, fixX + 7 * u, cyL - 93 * u, fixX, cyL - 93 * u);
     roll.moveTo(bot.x, bot.y);
     roll.cubicTo(bot.x + 7 * u, bot.y, fixX + 7 * u, cyL + 93 * u, fixX, cyL + 93 * u);
-    return roll;
+    return roll.build();
   }, [spk]);
   // voice-coil former (moving tube, r 12.2–13 mm) from the gap to the neck
   const formerPath = useDerivedValue(() => {
@@ -507,26 +507,26 @@ export function MembraneView(p: MembraneViewProps) {
     const { u, cyL } = spk;
     const x0 = spk.gapC - 7 * u + travel;
     const len = spk.coilX - spk.gapC + 7 * u;
-    const f = Skia.Path.Make();
+    const f = Skia.PathBuilder.Make();
     f.addRect(Skia.XYWHRect(x0, cyL - 13 * u, len, 0.8 * u + 0.4));
     f.addRect(Skia.XYWHRect(x0, cyL + 12.2 * u - 0.4, len, 0.8 * u + 0.4));
-    return f;
+    return f.build();
   }, [spk]);
   // the copper windings, 12 mm long, sitting in the gap at rest
   const windPath = useDerivedValue(() => {
     const travel = Math.sin(clock.value * 2 * Math.PI) * coneExcSV.value * ampSV.value * spk.depth * 0.32;
     const { u, cyL } = spk;
-    const w = Skia.Path.Make();
+    const w = Skia.PathBuilder.Make();
     w.addRect(Skia.XYWHRect(spk.gapC - 6 * u + travel, cyL - 15.2 * u, 12 * u, 2.2 * u));
     w.addRect(Skia.XYWHRect(spk.gapC - 6 * u + travel, cyL + 13 * u, 12 * u, 2.2 * u));
-    return w;
+    return w.build();
   }, [spk]);
   // spider: corrugated, inner edge on the former (moving), outer on the basket seat
   const spiderPath = useDerivedValue(() => {
     const travel = Math.sin(clock.value * 2 * Math.PI) * coneExcSV.value * ampSV.value * spk.depth * 0.32;
     const { u, cyL } = spk;
     const sx = spk.coilX - 9 * u;
-    const sp = Skia.Path.Make();
+    const sp = Skia.PathBuilder.Make();
     for (const sign of [-1, 1]) {
       for (let i = 0; i <= 6; i++) {
         const f = i / 6;
@@ -536,13 +536,13 @@ export function MembraneView(p: MembraneViewProps) {
         else sp.lineTo(x, y);
       }
     }
-    return sp;
+    return sp.build();
   }, [spk]);
   /** The static half-section: ferrite motor stack, cast basket, flange. */
   const motorArt = useMemo(() => {
     const { cyL, u, gapC, coilX, mouthX } = spk;
     const rect = (x: number, y: number, w: number, h: number) => Skia.XYWHRect(x, y, w, h);
-    const steel = Skia.Path.Make();
+    const steel = Skia.PathBuilder.Make();
     const topPlateX = gapC - 4 * u;
     // top plate: r 15.8 → 50, 8 thick (centred on the gap)
     steel.addRect(rect(topPlateX, cyL - 50 * u, 8 * u, (50 - 15.8) * u));
@@ -551,25 +551,25 @@ export function MembraneView(p: MembraneViewProps) {
     const backX = topPlateX - 17 * u - 7 * u;
     steel.addRect(rect(backX, cyL - 50 * u, 7 * u, 100 * u));
     steel.addRect(rect(backX + 7 * u, cyL - 11.5 * u, gapC + 4 * u - (backX + 7 * u), 23 * u));
-    const magnet = Skia.Path.Make();
+    const magnet = Skia.PathBuilder.Make();
     magnet.addRect(rect(topPlateX - 17 * u, cyL - 50 * u, 17 * u, 26 * u));
     magnet.addRect(rect(topPlateX - 17 * u, cyL + 24 * u, 17 * u, 26 * u));
-    const vent = Skia.Path.Make();
+    const vent = Skia.PathBuilder.Make();
     vent.addRect(rect(backX, cyL - 3 * u, gapC + 4 * u - backX, 6 * u));
     // basket arms: top-plate rim → spider seat → flange
-    const basket = Skia.Path.Make();
+    const basket = Skia.PathBuilder.Make();
     for (const sign of [-1, 1]) {
       basket.moveTo(topPlateX + 8 * u, cyL + sign * 48 * u);
       basket.lineTo(coilX - 9 * u, cyL + sign * 58 * u);
       basket.lineTo(mouthX - 2 * u, cyL + sign * 94 * u);
     }
-    const flange = Skia.Path.Make();
+    const flange = Skia.PathBuilder.Make();
     flange.addRect(rect(mouthX - 2 * u, cyL - 102.5 * u, 6 * u, 9.5 * u));
     flange.addRect(rect(mouthX - 2 * u, cyL + 93 * u, 6 * u, 9.5 * u));
-    const seat = Skia.Path.Make();
+    const seat = Skia.PathBuilder.Make();
     seat.addRect(rect(coilX - 10.5 * u, cyL - 60 * u, 3 * u, 5 * u));
     seat.addRect(rect(coilX - 10.5 * u, cyL + 55 * u, 3 * u, 5 * u));
-    return { steel, magnet, vent, basket, flange, seat, backX };
+    return { steel: steel.build(), magnet: magnet.build(), vent: vent.build(), basket: basket.build(), flange: flange.build(), seat: seat.build(), backX };
   }, [spk]);
   /** The 25 mm dome tweeter in section (template mm, faceplate Ø100 mapped to
    *  the frame's 205): faceplate, dome + roll surround, coil, neodymium motor
@@ -580,20 +580,20 @@ export function MembraneView(p: MembraneViewProps) {
     const k = (205 / 100) * u; // px per tweeter-mm
     const fx0 = spk.cxL + 6 * k; // faceplate front face
     const rect = (x: number, y: number, w: number, h: number) => Skia.XYWHRect(x, y, w, h);
-    const face = Skia.Path.Make();
+    const face = Skia.PathBuilder.Make();
     face.addRect(rect(fx0 - 4 * k, cyL - 50 * k, 4 * k, (50 - 15.5) * k));
     face.addRect(rect(fx0 - 4 * k, cyL + 15.5 * k, 4 * k, (50 - 15.5) * k));
-    const steel = Skia.Path.Make();
+    const steel = Skia.PathBuilder.Make();
     steel.addRect(rect(fx0 - 8 * k, cyL - 30 * k, 4 * k, (30 - 13.8) * k)); // top plate
     steel.addRect(rect(fx0 - 8 * k, cyL + 13.8 * k, 4 * k, (30 - 13.8) * k));
     steel.addRect(rect(fx0 - 20 * k, cyL - 30 * k, 4 * k, 60 * k)); // back plate
     steel.addRect(rect(fx0 - 16 * k, cyL - 12 * k, 12 * k, 24 * k)); // pole
-    const magnet = Skia.Path.Make();
+    const magnet = Skia.PathBuilder.Make();
     magnet.addRect(rect(fx0 - 16 * k, cyL - 30 * k, 8 * k, 16 * k));
     magnet.addRect(rect(fx0 - 16 * k, cyL + 14 * k, 8 * k, 16 * k));
-    const chamber = Skia.Path.Make();
+    const chamber = Skia.PathBuilder.Make();
     chamber.addRRect(Skia.RRectXY(rect(fx0 - 32 * k, cyL - 22 * k, 12 * k, 44 * k), 4 * k, 4 * k));
-    return { face, steel, magnet, chamber, fx0, k };
+    return { face: face.build(), steel: steel.build(), magnet: magnet.build(), chamber: chamber.build(), fx0, k };
   }, [spk]);
   const domeFx0 = domeArt.fx0;
   const domeK = domeArt.k;
@@ -601,29 +601,29 @@ export function MembraneView(p: MembraneViewProps) {
     const travel = Math.sin(clock.value * 2 * Math.PI) * coneExcSV.value * ampSV.value * domeK * 1.6; // ≤ ±1.6 mm, strobed
     const cyL = spk.cyL;
     const x = domeFx0 + travel;
-    const d = Skia.Path.Make();
+    const d = Skia.PathBuilder.Make();
     d.moveTo(x, cyL - 12.8 * domeK);
     d.cubicTo(x + 5 * domeK, cyL - 12.8 * domeK, x + 7.5 * domeK, cyL - 6 * domeK, x + 7.5 * domeK, cyL);
     d.cubicTo(x + 7.5 * domeK, cyL + 6 * domeK, x + 5 * domeK, cyL + 12.8 * domeK, x, cyL + 12.8 * domeK);
-    return d;
+    return d.build();
   }, [spk, domeFx0, domeK]);
   const domeRoll = useDerivedValue(() => {
     const travel = Math.sin(clock.value * 2 * Math.PI) * coneExcSV.value * ampSV.value * domeK * 1.6;
     const cyL = spk.cyL;
-    const r = Skia.Path.Make();
+    const r = Skia.PathBuilder.Make();
     for (const sign of [-1, 1]) {
       r.moveTo(domeFx0 + travel, cyL + sign * 12.8 * domeK);
       r.cubicTo(domeFx0 + 1.8 * domeK + travel, cyL + sign * 13.2 * domeK, domeFx0 + 1.8 * domeK, cyL + sign * 15.4 * domeK, domeFx0, cyL + sign * 15.6 * domeK);
     }
-    return r;
+    return r.build();
   }, [spk, domeFx0, domeK]);
   const domeCoil = useDerivedValue(() => {
     const travel = Math.sin(clock.value * 2 * Math.PI) * coneExcSV.value * ampSV.value * domeK * 1.6;
     const cyL = spk.cyL;
-    const c = Skia.Path.Make();
+    const c = Skia.PathBuilder.Make();
     c.addRect(Skia.XYWHRect(domeFx0 - 6 * domeK + travel, cyL - 13.5 * domeK, 6 * domeK, 1.2 * domeK));
     c.addRect(Skia.XYWHRect(domeFx0 - 6 * domeK + travel, cyL + 12.3 * domeK, 6 * domeK, 1.2 * domeK));
-    return c;
+    return c.build();
   }, [spk, domeFx0, domeK]);
   // Keyed on the cone's grid and excursion, not the `cone` prop object (a new
   // object every render), and the colours apart from the geometry (checker Y4).
@@ -702,9 +702,9 @@ export function MembraneView(p: MembraneViewProps) {
   const strikeY = cy + spec.strike.r * R * Math.sin((spec.strike.thetaDeg * Math.PI) / 180);
   const lugs = 8;
   const hoopPath = useMemo(() => {
-    const path = Skia.Path.Make();
+    const path = Skia.PathBuilder.Make();
     path.addCircle(cx, cy, R);
-    return path;
+    return path.build();
   }, [cx, cy, R]);
   const showMesh = mesh != null && (view === 'heat' || view === 'phase' || view === 'nodes' || view === 'section');
   // The RN labels: a glass-sized layer scaled about its centre into the box.

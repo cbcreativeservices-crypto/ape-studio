@@ -170,9 +170,10 @@ function PoleCase({ slope, H, v2, flip = false, view = 'side' }: { slope: number
   const hands = { u: 0, v: view === 'side' ? -H : 0 };
   const run = Math.cos(t) * POLE_LEN;
   const tail = { u: -s * run, v: view === 'side' ? -H - Math.sin(t) * POLE_LEN : 0 };
-  const p = Skia.Path.Make();
-  p.moveTo(tail.u, tail.v);
-  p.lineTo(hands.u, hands.v);
+  const pB = Skia.PathBuilder.Make();
+  pB.moveTo(tail.u, tail.v);
+  pB.lineTo(hands.u, hands.v);
+  const p = pB.build();
   const pole = (
     <Group>
       <Path path={p} style="stroke" strokeWidth={POLE_RADIUS * 2 + 4} strokeCap="round" color="#060608" />

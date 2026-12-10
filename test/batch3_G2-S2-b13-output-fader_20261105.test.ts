@@ -35,6 +35,8 @@ function draw(s: ChainSettings, ev: EventId) {
     XYWHRect: (x: number, y: number, w: number, h: number) => ({ x, y, w, h }),
     RRectXY: (r: Rect) => r,
     Path: { Make: () => ({ rect: null as Rect | null, addRRect(r: Rect) { this.rect = r; }, moveTo() {}, lineTo() {} }) },
+    // 2026-12-09: Skia.PathBuilder.Make() … .build(); the fake builder's build() is itself.
+    PathBuilder: { Make: () => ({ rect: null as Rect | null, addRRect(r: Rect) { this.rect = r; }, moveTo() {}, lineTo() {}, build() { return this; } }) },
   };
   const Path = (p: { path: { rect: Rect | null }; color?: string; children?: React.ReactElement<{ colors?: string[] }> }) => {
     drawn.push({ rect: p.path.rect, color: p.color, gradient: p.children?.props?.colors });

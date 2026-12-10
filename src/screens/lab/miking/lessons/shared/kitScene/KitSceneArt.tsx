@@ -104,7 +104,7 @@ function buildKickSide() {
   // head — its felt in the gap between the floor tom and the kick's hoop,
   // inside the swing M01 draws (at full rest the nearer floor tom hid it).
   const ped = G.pedal;
-  const board = make();
+  const board = Skia.PathBuilder.Make();
   board.moveTo(ped.x0, G.yFloor - 8);
   board.lineTo(ped.x1 - 60, ped.top + 6);
   board.lineTo(ped.x1 - 48, ped.top + 18);
@@ -118,7 +118,7 @@ function buildKickSide() {
   const rest = { x: ax.x + G.beater.len * Math.cos(playA), y: ax.y + G.beater.len * Math.sin(playA) };
   seg(shaft, ax.x, ax.y, rest.x, rest.y);
   const shadow = rrect(make(), 0, G.yFloor - 10, G.L, G.yFloor + 6, 8);
-  return { shell, hoops, lugs, lugHi, rods, spur, board, frame, shaft, rest, shadow };
+  return { shell, hoops, lugs, lugHi, rods, spur, board: board.build(), frame, shaft, rest, shadow };
 }
 let kickSide: ReturnType<typeof buildKickSide> | null = null;
 
@@ -401,7 +401,7 @@ const DrummerTop = memo(function DrummerTop({ part, v2 = figureV2On('kitDrummer'
 /* ── the drummer's keep-outs ── */
 
 function stadium(a: { u: number; v: number }, b: { u: number; v: number }, r: number): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   const dx = b.u - a.u;
   const dv = b.v - a.v;
   const L = Math.hypot(dx, dv) || 1e-6;
@@ -414,7 +414,7 @@ function stadium(a: { u: number; v: number }, b: { u: number; v: number }, r: nu
   p.lineTo(a.u - nx * r, a.v - nv * r);
   p.arcToOval(Skia.XYWHRect(a.u - r, a.v - r, 2 * r, 2 * r), ang - 90, -180, false);
   p.close();
-  return p;
+  return p.build();
 }
 
 const keepCache = new Map<ViewId, { body: SkPath; reach: SkPath }>();
@@ -426,9 +426,9 @@ function keepOutPaths(view: ViewId) {
     const v = (p: { x: number; y: number; z: number }) => ({ u: p.x, v: view === 'side' ? p.y : p.z });
     const body = stadium(v(seatC), v(headC), DRUMMER.bodyR);
     const sh = v(DRUMMER.shoulderR);
-    const reach = make();
+    const reach = Skia.PathBuilder.Make();
     reach.addCircle(sh.u, sh.v, DRUMMER.reach);
-    k = { body, reach };
+    k = { body, reach: reach.build() };
     keepCache.set(view, k);
   }
   return k;

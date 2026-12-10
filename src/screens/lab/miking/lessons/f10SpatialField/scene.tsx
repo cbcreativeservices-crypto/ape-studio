@@ -204,12 +204,12 @@ function Person({ view, poses, dim = 0.92 }: { view: ViewId; poses: { side: Play
 /* ── the places ── */
 
 function buildPlaza(view: ViewId) {
-  const ground = make();
-  const path = make();
-  const kerbs = make();
-  const pavers = make();
-  const wall = make();
-  const windows = make();
+  const ground = Skia.PathBuilder.Make();
+  const path = Skia.PathBuilder.Make();
+  const kerbs = Skia.PathBuilder.Make();
+  const pavers = Skia.PathBuilder.Make();
+  const wall = Skia.PathBuilder.Make();
+  const windows = Skia.PathBuilder.Make();
   if (view === 'side') {
     ground.addRect(Skia.XYWHRect(-9000, 0, 20000, 260));
     wall.addRect(Skia.XYWHRect(PLAZA.wallX - 400, -6500, 400, 6500));
@@ -231,7 +231,7 @@ function buildPlaza(view: ViewId) {
     kerbs.lineTo(PLAZA.path.x1, 9000);
     wall.addRect(Skia.XYWHRect(PLAZA.wallX - 400, -9000, 400, 18000));
   }
-  return { ground, path, kerbs, pavers, wall, windows };
+  return { ground: ground.build(), path: path.build(), kerbs: kerbs.build(), pavers: pavers.build(), wall: wall.build(), windows: windows.build() };
 }
 
 function Plaza({ view }: { view: ViewId }) {
@@ -262,12 +262,12 @@ function Plaza({ view }: { view: ViewId }) {
 }
 
 function buildEvent(view: ViewId) {
-  const ground = make();
-  const stage = make();
-  const skirt = make();
-  const poles = make();
-  const cabs = make();
-  const faces = make();
+  const ground = Skia.PathBuilder.Make();
+  const stage = Skia.PathBuilder.Make();
+  const skirt = Skia.PathBuilder.Make();
+  const poles = Skia.PathBuilder.Make();
+  const cabs = Skia.PathBuilder.Make();
+  const faces = Skia.PathBuilder.Make();
   const { min, max } = EVENT.stage;
   if (view === 'side') {
     ground.addRect(Skia.XYWHRect(-9000, 0, 20000, 260));
@@ -293,7 +293,7 @@ function buildEvent(view: ViewId) {
       faces.addRect(Skia.XYWHRect(b.min.x - 20, b.min.z + 40, 40, b.max.z - b.min.z - 80));
     }
   }
-  return { ground, stage, skirt, poles, cabs, faces };
+  return { ground: ground.build(), stage: stage.build(), skirt: skirt.build(), poles: poles.build(), cabs: cabs.build(), faces: faces.build() };
 }
 
 function Event({ view }: { view: ViewId }) {
@@ -325,8 +325,8 @@ function Event({ view }: { view: ViewId }) {
  *  above, a listener standing there (`figure`) and the scene-front arrow. */
 function ListenerMark({ view, h = -LISTENER.y, figure = true, v2 = V2 }: { view: ViewId; h?: number; figure?: boolean; v2?: boolean }) {
   const p = useMemo(() => {
-    const line = make();
-    const arrow = make();
+    const line = Skia.PathBuilder.Make();
+    const arrow = Skia.PathBuilder.Make();
     if (view === 'side') {
       line.moveTo(0, 0);
       line.lineTo(0, -h);
@@ -337,7 +337,7 @@ function ListenerMark({ view, h = -LISTENER.y, figure = true, v2 = V2 }: { view:
       arrow.lineTo(1500, 0);
       arrow.lineTo(1360, 110);
     }
-    return { line, arrow };
+    return { line: line.build(), arrow: arrow.build() };
   }, [view, h]);
   return (
     <Group>
@@ -400,11 +400,11 @@ export function rigCapsules(r: SpatialRig): Capsule[] {
 
 /** A capsule's pattern as a plan outline (a shape, not a range). */
 function lobe(view: ViewId, q: Capsule, R: number): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   const o = uvOf(view, q.p);
   const d = uvOf(view, q.dir);
   const dl = Math.hypot(d.u, d.v);
-  if (dl < 0.2) return p;
+  if (dl < 0.2) return p.build();
   for (let i = 0; i <= 72; i++) {
     const phi = (i / 72) * Math.PI * 2;
     const a = Math.acos(Math.max(-1, Math.min(1, (Math.cos(phi) * d.u + Math.sin(phi) * d.v) / dl))) * (180 / Math.PI);
@@ -415,7 +415,7 @@ function lobe(view: ViewId, q: Capsule, R: number): SkPath {
     else p.lineTo(u, v);
   }
   p.close();
-  return p;
+  return p.build();
 }
 
 /** One rig on its stand(s), its capsules' aims and (opt.) pattern shapes. */
@@ -425,8 +425,8 @@ export function RigArt({ view, rig, px, lobes = true }: { view: ViewId; rig: Spa
   const c = rig.c;
   const front = v3(Math.cos(((rig.face ?? 0) * Math.PI) / 180), 0, Math.sin(((rig.face ?? 0) * Math.PI) / 180));
   const hw = useMemo(() => {
-    const stands = make();
-    const bars = make();
+    const stands = Skia.PathBuilder.Make();
+    const bars = Skia.PathBuilder.Make();
     // From above, each stand is a tripod (fix pass 2026-10-16: was a dot):
     // three legs at 120° to feet 480 mm out (a full-height stand's spread,
     // a drawing default), one straight back from the rig's front.
@@ -474,7 +474,7 @@ export function RigArt({ view, rig, px, lobes = true }: { view: ViewId; rig: Spa
         }
       }
     }
-    return { stands, bars, legs };
+    return { stands: stands.build(), bars: bars.build(), legs };
   }, [view, caps, c, def.family, rig.id, front.x, front.z]);
   const lobePaths = useMemo(() => (lobes && view === 'top' && def.family !== 'binaural' && def.family !== 'ambisonic' ? caps.map((q) => lobe(view, q, def.family === 'surround' ? 260 : 200)) : []), [lobes, view, caps, def.family]);
   const special = def.family === 'binaural' ? 'dummyHead' : def.family === 'ambisonic' ? 'ambiTetra' : rig.id === 'dms' ? 'dmsCluster' : null;
@@ -506,11 +506,11 @@ export function RigArt({ view, rig, px, lobes = true }: { view: ViewId; rig: Spa
         const a = uvOf(view, q.p);
         const d = uvOf(view, q.dir);
         const L = def.family === 'surround' ? 360 : 240;
-        const path = Skia.Path.Make();
+        const path = Skia.PathBuilder.Make();
         path.moveTo(a.u, a.v);
         path.lineTo(a.u + d.u * L, a.v + d.v * L);
         return (
-          <Path key={`a${i}`} path={path} style="stroke" strokeWidth={2 * px} color={AMBER} opacity={0.9}>
+          <Path key={`a${i}`} path={path.build()} style="stroke" strokeWidth={2 * px} color={AMBER} opacity={0.9}>
             <DashPathEffect intervals={[8 * px, 6 * px]} />
           </Path>
         );

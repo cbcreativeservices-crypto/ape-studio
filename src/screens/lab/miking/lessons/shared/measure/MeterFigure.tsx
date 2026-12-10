@@ -25,9 +25,9 @@ export function MeterOnTripod({ w, h, label }: { w: number; h: number; label: st
   const len = MEAS_DIMS.slmLength.mm;
   const r = MEAS_DIMS.slmWidth.mm / 2;
   const p = useMemo(() => {
-    const ground = Skia.Path.Make();
+    const ground = Skia.PathBuilder.Make();
     ground.addRect(Skia.XYWHRect(BOX.u0 - 100, 0, BOX.u1 - BOX.u0 + 200, 130));
-    const grass = Skia.Path.Make();
+    const grass = Skia.PathBuilder.Make();
     for (let x = BOX.u0; x < BOX.u1; x += 40) {
       grass.moveTo(x, 0);
       grass.lineTo(x + 10, -30 - ((x * 7) % 25));
@@ -43,8 +43,8 @@ export function MeterOnTripod({ w, h, label }: { w: number; h: number; label: st
     const head = -H + len;
     const APEX = -1000;
     const legs = Skia.Path.Make();
-    const locks = Skia.Path.Make();
-    const feet = Skia.Path.Make();
+    const locks = Skia.PathBuilder.Make();
+    const feet = Skia.PathBuilder.Make();
     const tube = (x0: number, y0: number, x1: number, y1: number, r0: number, r1: number) => {
       const L = Math.hypot(x1 - x0, y1 - y0) || 1;
       const nx = -(y1 - y0) / L;
@@ -84,17 +84,17 @@ export function MeterOnTripod({ w, h, label }: { w: number; h: number; label: st
     locks.addRRect(Skia.RRectXY(Skia.XYWHRect(-26, APEX - 70, 52, 40), 6, 6));
     locks.addRRect(Skia.RRectXY(Skia.XYWHRect(-34, head + 20, 68, 52), 10, 10));
     locks.addRRect(Skia.RRectXY(Skia.XYWHRect(-44, head, 88, 20), 4, 4));
-    const dim = Skia.Path.Make();
+    const dim = Skia.PathBuilder.Make();
     dim.moveTo(-700, 0);
     dim.lineTo(-700, -H);
     dim.moveTo(-760, 0);
     dim.lineTo(-640, 0);
     dim.moveTo(-760, -H);
     dim.lineTo(-640, -H);
-    const lead = Skia.Path.Make();
+    const lead = Skia.PathBuilder.Make();
     lead.moveTo(-640, -H);
     lead.lineTo(-90, -H);
-    return { ground, grass, legs, locks, feet, dim, lead, head };
+    return { ground: ground.build(), grass: grass.build(), legs, locks: locks.build(), feet: feet.build(), dim: dim.build(), lead: lead.build(), head };
   }, [len]);
   const labels: StaticLabel[] = [
     { id: 'ws', text: 'FOAM WINDSCREEN · CAPSULE INSIDE', short: 'WINDSCREEN', u: 120, v: -H - 200, align: 'left', tone: 'amber', at: { u: 60, v: -H - 60 } },

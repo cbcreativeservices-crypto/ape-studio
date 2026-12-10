@@ -68,11 +68,11 @@ function TwoRecorders({ b }: { b: Box }) {
 
 function SensorIcon({ b, warn }: { b: Box; warn: boolean }) {
   const s = b.h * 0.7;
-  const surface = Skia.Path.Make();
+  const surface = Skia.PathBuilder.Make();
   surface.addRect(Skia.XYWHRect(b.x + b.w * 0.1, b.y + b.h * 0.86, b.w * 0.8, b.h * 0.1));
   return (
     <Group>
-      <Path path={surface} color="#4a4e57" />
+      <Path path={surface.build()} color="#4a4e57" />
       <ContactSensor x={b.x + b.w * 0.4} y={b.y + b.h * 0.86} s={s} warn={warn} />
     </Group>
   );

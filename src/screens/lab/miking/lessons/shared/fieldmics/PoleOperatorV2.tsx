@@ -114,9 +114,10 @@ function Collar({ rig, proj }: { rig: PoleRig; proj: (p: V3) => Pt }) {
   const { at, dir } = rig.collar;
   const A = proj(add(at, mul(dir, -18)));
   const B = proj(add(at, mul(dir, 22)));
-  const p = Skia.Path.Make();
-  p.moveTo(A.u, A.v);
-  p.lineTo(B.u, B.v);
+  const pB = Skia.PathBuilder.Make();
+  pB.moveTo(A.u, A.v);
+  pB.lineTo(B.u, B.v);
+  const p = pB.build();
   return (
     <Group>
       <Path path={p} style="stroke" strokeWidth={39} strokeCap="butt" color="#08090b" />

@@ -39,9 +39,9 @@ function arrow(p: SkPath, x0: number, y0: number, x1: number, y1: number, head =
   p.lineTo(x1 - head * Math.cos(a + 0.45), y1 - head * Math.sin(a + 0.45));
 }
 const rr = (x0: number, y0: number, x1: number, y1: number, r: number) => {
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   p.addRRect(Skia.RRectXY(Skia.XYWHRect(Math.min(x0, x1), Math.min(y0, y1), Math.abs(x1 - x0), Math.abs(y1 - y0)), r, r));
-  return p;
+  return p.build();
 };
 
 type EndPaths = {
@@ -113,38 +113,38 @@ function endPaths(g: GrandGeom, lid: LidState): EndPaths {
    * the inner rim's liner, ribs under it; NO bottom — a grand is open
    * underneath, braced by beams; the plate's bars and the strings above the
    * board, the bridges between; legs ≈ 600 with brass casters. */
-  const body = Skia.Path.Make();
+  const body = Skia.PathBuilder.Make();
   body.addRRect(Skia.RRectXY(Skia.XYWHRect(zb, g.rimTop, t, g.caseBottom - g.rimTop), 8, 8));
   body.addRRect(Skia.RRectXY(Skia.XYWHRect(zt - t, g.rimTop, t, g.caseBottom - g.rimTop), 8, 8));
   const inside = rr(zb + t, g.rimTop + 2, zt - t, GRAND_DIMS.soundboardY.mm, 4);
   const sbY = GRAND_DIMS.soundboardY.mm;
-  const liner = Skia.Path.Make();
+  const liner = Skia.PathBuilder.Make();
   liner.addRect(Skia.XYWHRect(zb + t, sbY + 9, 40, 70));
   liner.addRect(Skia.XYWHRect(zt - t - 40, sbY + 9, 40, 70));
-  const beams = Skia.Path.Make();
+  const beams = Skia.PathBuilder.Make();
   for (const f of [0.22, 0.5, 0.78]) beams.addRRect(Skia.RRectXY(Skia.XYWHRect(zb + (zt - zb) * f - 45, g.caseBottom - 110, 90, 110), 6, 6));
   const board = rr(zb + t, sbY, zt - t, sbY + 9, 2);
-  const ribs = Skia.Path.Make();
+  const ribs = Skia.PathBuilder.Make();
   for (let z = zb + t + 90; z < zt - t - 60; z += 150) ribs.addRRect(Skia.RRectXY(Skia.XYWHRect(z, sbY + 9, 24, 24), 5, 5));
-  const plate = Skia.Path.Make();
+  const plate = Skia.PathBuilder.Make();
   // The plate's bars in section: its flange along each rim and two struts.
   plate.addRRect(Skia.RRectXY(Skia.XYWHRect(zb + t + 4, -30, 70, 56), 6, 6));
   plate.addRRect(Skia.RRectXY(Skia.XYWHRect(zt - t - 74, -30, 70, 56), 6, 6));
   for (const f of [0.33, 0.62]) plate.addRRect(Skia.RRectXY(Skia.XYWHRect(zb + (zt - zb) * f - 30, -24, 60, 50), 6, 6));
-  const bridges = Skia.Path.Make();
+  const bridges = Skia.PathBuilder.Make();
   const lbz = crossZ(g.longBridge, xm);
   const bbz = crossZ(g.bassBridge, xm);
   if (lbz != null) bridges.addRRect(Skia.RRectXY(Skia.XYWHRect(lbz - 22, 2, 44, sbY - 2), 4, 4));
   if (bbz != null) bridges.addRRect(Skia.RRectXY(Skia.XYWHRect(bbz - 26, -18, 52, sbY + 18), 4, 4));
   // The strings in section: steel (paired) below, the copper bass higher,
   // crossing over them on the bass side.
-  const strings = Skia.Path.Make();
-  const bass = Skia.Path.Make();
+  const strings = Skia.PathBuilder.Make();
+  const bass = Skia.PathBuilder.Make();
   for (let z = zb + t + 60; z < zt - t - 40; z += 22) strings.addCircle(z, -2, 4.2);
   for (let z = zb + t + 50; z < zb + (zt - zb) * 0.32; z += 30) bass.addCircle(z, -22, 7);
-  const legs = Skia.Path.Make();
-  const ferrules = Skia.Path.Make();
-  const casters = Skia.Path.Make();
+  const legs = Skia.PathBuilder.Make();
+  const ferrules = Skia.PathBuilder.Make();
+  const casters = Skia.PathBuilder.Make();
   // In a true section the front legs and the lyre stand in front of the
   // cut (removed); beyond it, only the tail leg shows, under the bass side.
   for (const z of [g.legs[2].z]) {
@@ -157,7 +157,7 @@ function endPaths(g: GrandGeom, lid: LidState): EndPaths {
     ferrules.addRRect(Skia.RRectXY(Skia.XYWHRect(z - 46, FLOOR_Y - 114, 92, 32), 6, 6));
     casters.addCircle(z, FLOOR_Y - 27, 27);
   }
-  const hinge = Skia.Path.Make();
+  const hinge = Skia.PathBuilder.Make();
   hinge.addCircle(zb + 6, g.rimTop - 6, 16);
   const deg = LID_DEG[lid];
   const a = (deg * Math.PI) / 180;
@@ -224,10 +224,10 @@ function endPaths(g: GrandGeom, lid: LidState): EndPaths {
     }
   }
   for (const dz of [-260, 0, 260]) arrow(down, mid + dz, g.caseBottom + 30, mid + dz * 1.3, FLOOR_Y - 90, 24);
-  const floor = Skia.Path.Make();
+  const floor = Skia.PathBuilder.Make();
   floor.moveTo(GRAND_END_BOX.u0, FLOOR_Y);
   floor.lineTo(GRAND_END_BOX.u1, FLOOR_Y);
-  const out = { body, inside, liner, beams, board, ribs, plate, bridges, strings, bass, legs, ferrules, casters, hinge, lid: lidP, stick, up, reflect, down, leak, floor };
+  const out = { body: body.build(), inside, liner: liner.build(), beams: beams.build(), board, ribs: ribs.build(), plate: plate.build(), bridges: bridges.build(), strings: strings.build(), bass: bass.build(), legs: legs.build(), ferrules: ferrules.build(), casters: casters.build(), hinge: hinge.build(), lid: lidP, stick, up, reflect, down, leak, floor: floor.build() };
   endCache.set(key, out);
   return out;
 }

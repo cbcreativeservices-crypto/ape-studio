@@ -49,14 +49,14 @@ const WHITE = '#eef1f5';
 
 const uv = planUV;
 function polyPath(pts: readonly P2[], close = true): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   pts.forEach((q, i) => {
     const o = uv(q);
     if (i === 0) p.moveTo(o.u, o.v);
     else p.lineTo(o.u, o.v);
   });
   if (close && pts.length > 2) p.close();
-  return p;
+  return p.build();
 }
 function bounds(pts: readonly P2[]): { u0: number; u1: number; v0: number; v1: number } {
   let u0 = Infinity;
@@ -74,13 +74,13 @@ function bounds(pts: readonly P2[]): { u0: number; u1: number; v0: number; v1: n
 }
 /** Diagonal hatching over a box, `gap` mm apart. */
 function hatch(b: { u0: number; u1: number; v0: number; v1: number }, gap: number): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   const h = b.v1 - b.v0;
   for (let u = b.u0 - h; u < b.u1; u += gap) {
     p.moveTo(u, b.v1);
     p.lineTo(u + h, b.v0);
   }
-  return p;
+  return p.build();
 }
 
 /* ── the ground and the surface ── */
@@ -101,12 +101,12 @@ function Surface({ scene, px }: { scene: VenueScene; px: number }) {
   const s = SURFACE[kind];
   const g = useMemo(() => {
     const fr = scene.frame;
-    const around = make();
+    const around = Skia.PathBuilder.Make();
     around.addRect(Skia.XYWHRect(fr.x0 * 1000 - 50000, -fr.y1 * 1000 - 50000, (fr.x1 - fr.x0) * 1000 + 100000, (fr.y1 - fr.y0) * 1000 + 100000));
     const play = polyPath(scene.setting?.poly ?? scene.play);
     const b = bounds(scene.setting?.poly ?? scene.play);
     // Mowing stripes (grass) or boards (a court): bands across x.
-    const stripes = make();
+    const stripes = Skia.PathBuilder.Make();
     if (kind === 'grass' || kind === 'diamond') {
       // Bands across x, 5 m from the left edge by default; a football field is
       // mown on its 5-yard lines (scene.mowing), so the bands meet the lines.
@@ -121,7 +121,7 @@ function Surface({ scene, px }: { scene: VenueScene; px: number }) {
       }
     }
     // A diamond's infield dirt round the bases.
-    const dirt = make();
+    const dirt = Skia.PathBuilder.Make();
     if (scene.surface === 'diamond') {
       // The base square (markings[0]): the dirt round it, the infield grass inside it.
       // The infield dirt: an arc about the pitcher's plate (baseball: 95 ft
@@ -130,8 +130,8 @@ function Surface({ scene, px }: { scene: VenueScene; px: number }) {
       // circle round home plate (Ø 26 ft) — baseball; softball's circle is a
       // marking, its infield all dirt.
       const sq = scene.markings[0]?.pts ?? [];
-      const grass = make();
-      const mound = make();
+      const grass = Skia.PathBuilder.Make();
+      const mound = Skia.PathBuilder.Make();
       if (sq.length === 4) {
         const path = Math.hypot(sq[1].x - sq[0].x, sq[1].y - sq[0].y);
         const ball = scene.id === 'baseball';
@@ -147,9 +147,9 @@ function Surface({ scene, px }: { scene: VenueScene; px: number }) {
           mound.addCircle(o.u, o.v, 9 * 0.3048 * 1000);
         }
       }
-      return { around, play, stripes, dirt, grass, mound, b };
+      return { around: around.build(), play, stripes: stripes.build(), dirt: dirt.build(), grass: grass.build(), mound: mound.build(), b };
     }
-    return { around, play, stripes, dirt, grass: make(), mound: make(), b };
+    return { around: around.build(), play, stripes: stripes.build(), dirt: dirt.build(), grass: make(), mound: make(), b };
   }, [scene]);
   return (
     <Group>
@@ -186,15 +186,15 @@ function Surface({ scene, px }: { scene: VenueScene; px: number }) {
  *  logo-free. */
 function ZonesArt({ scene }: { scene: VenueScene }) {
   const g = useMemo(() => {
-    const fill = make();
-    const stripes = make();
+    const fill = Skia.PathBuilder.Make();
+    const stripes = Skia.PathBuilder.Make();
     for (const z of scene.zones ?? []) {
       const p = polyPath(z.pts);
       fill.addPath(p);
       const b = bounds(z.pts);
       const gap = 2 * 914.4;
       const h = b.v1 - b.v0;
-      const band = make();
+      const band = Skia.PathBuilder.Make();
       for (let u = b.u0 - h; u < b.u1; u += 2 * gap) {
         band.moveTo(u, b.v1);
         band.lineTo(u + gap, b.v1);
@@ -202,9 +202,9 @@ function ZonesArt({ scene }: { scene: VenueScene }) {
         band.lineTo(u + h, b.v0);
         band.close();
       }
-      stripes.addPath(band);
+      stripes.addPath(band.build());
     }
-    return { fill, stripes, b: bounds((scene.zones ?? []).flatMap((z) => z.pts)) };
+    return { fill: fill.build(), stripes: stripes.build(), b: bounds((scene.zones ?? []).flatMap((z) => z.pts)) };
   }, [scene]);
   if (!scene.zones?.length) return null;
   return (
@@ -234,8 +234,8 @@ const DIGIT: Record<string, readonly (readonly [number, number])[][]> = {
 };
 function NumeralsArt({ scene }: { scene: VenueScene }) {
   const g = useMemo(() => {
-    const strokes = make();
-    const arrows = make();
+    const strokes = Skia.PathBuilder.Make();
+    const arrows = Skia.PathBuilder.Make();
     const FT_MM = 304.8;
     for (const n of scene.numerals ?? []) {
       // Local frame in feet: X along the yard line's normal (the field's x
@@ -268,7 +268,7 @@ function NumeralsArt({ scene }: { scene: VenueScene }) {
         arrows.close();
       }
     }
-    return { strokes, arrows, w: FT_MM };
+    return { strokes: strokes.build(), arrows: arrows.build(), w: FT_MM };
   }, [scene]);
   if (!scene.numerals?.length) return null;
   return (
@@ -365,12 +365,12 @@ function FootprintsArt({ scene, px, active }: { scene: VenueScene; px: number; a
         const o = uv({ x: f.rect.x0, y: f.rect.y1 });
         const w = (f.rect.x1 - f.rect.x0) * 1000;
         const h = (f.rect.y1 - f.rect.y0) * 1000;
-        const p = make();
+        const p = Skia.PathBuilder.Make();
         p.addRRect(Skia.RRectXY(Skia.XYWHRect(o.u, o.v, w, h), 2 * px, 2 * px));
         return (
           <Group key={f.id}>
-            <Path path={p} color={GREEN} opacity={active === f.id ? 0.18 : 0.08} />
-            <Path path={p} style="stroke" strokeWidth={(active === f.id ? 2.4 : 1.6) * px} color={GREEN} opacity={0.85} />
+            <Path path={p.build()} color={GREEN} opacity={active === f.id ? 0.18 : 0.08} />
+            <Path path={p.build()} style="stroke" strokeWidth={(active === f.id ? 2.4 : 1.6) * px} color={GREEN} opacity={0.85} />
           </Group>
         );
       })}
@@ -398,7 +398,7 @@ function BarriersArt({ scene, px }: { scene: VenueScene; px: number }) {
 export function CameraArt({ p, dirDeg, halfDeg, reach, px }: { p: P2; dirDeg: number; halfDeg: number; reach: number; px: number }) {
   const o = uv(p);
   const g = useMemo(() => {
-    const cone = make();
+    const cone = Skia.PathBuilder.Make();
     const a = dirFromDeg(dirDeg - halfDeg);
     const b = dirFromDeg(dirDeg + halfDeg);
     const A = uv({ x: p.x + a.x * reach, y: p.y + a.y * reach });
@@ -407,7 +407,7 @@ export function CameraArt({ p, dirDeg, halfDeg, reach, px }: { p: P2; dirDeg: nu
     cone.lineTo(A.u, A.v);
     cone.lineTo(B.u, B.v);
     cone.close();
-    return { cone };
+    return { cone: cone.build() };
   }, [p.x, p.y, dirDeg, halfDeg, reach]); // eslint-disable-line react-hooks/exhaustive-deps
   // The body: drawn at a fixed screen size, turned to its direction (screen angle).
   const d = dirFromDeg(dirDeg);
@@ -446,24 +446,24 @@ export function CameraArt({ p, dirDeg, halfDeg, reach, px }: { p: P2; dirDeg: nu
  */
 function camGlyph(s: number) {
   const k = s / 200;
-  const body = make();
+  const body = Skia.PathBuilder.Make();
   body.addRRect(Skia.RRectXY(Skia.XYWHRect(-350 * k, -65 * k, 350 * k, 130 * k), 18 * k, 18 * k));
-  const lens = make();
+  const lens = Skia.PathBuilder.Make();
   lens.addRRect(Skia.RRectXY(Skia.XYWHRect(0, -47 * k, 230 * k, 94 * k), 8 * k, 8 * k));
-  const hood = make();
+  const hood = Skia.PathBuilder.Make();
   hood.moveTo(225 * k, -47 * k);
   hood.lineTo(300 * k, -70 * k);
   hood.lineTo(300 * k, 70 * k);
   hood.lineTo(225 * k, 47 * k);
   hood.close();
-  const front = make();
+  const front = Skia.PathBuilder.Make();
   front.addRect(Skia.XYWHRect(292 * k, -64 * k, 8 * k, 128 * k));
-  const vf = make();
+  const vf = Skia.PathBuilder.Make();
   vf.addRRect(Skia.RRectXY(Skia.XYWHRect(-150 * k, -118 * k, 150 * k, 60 * k), 10 * k, 10 * k));
-  const handle = make();
+  const handle = Skia.PathBuilder.Make();
   handle.moveTo(-300 * k, 0);
   handle.lineTo(-40 * k, 0);
-  return { body, lens, hood, front, vf, handle };
+  return { body: body.build(), lens: lens.build(), hood: hood.build(), front: front.build(), vf: vf.build(), handle: handle.build() };
 }
 
 function SectorsArt({ scene, px }: { scene: VenueScene; px: number }) {
@@ -478,7 +478,7 @@ function Stand({ poly, px, empty = false }: { poly: readonly P2[]; px: number; e
   const g = useMemo(() => {
     const area = polyPath(poly);
     const b = bounds(poly);
-    const rows = make();
+    const rows = Skia.PathBuilder.Make();
     const across = b.u1 - b.u0 >= b.v1 - b.v0;
     const step = 800;
     if (across) for (let v = b.v0 + step / 2; v < b.v1; v += step) { rows.moveTo(b.u0, v); rows.lineTo(b.u1, v); }
@@ -492,10 +492,10 @@ function Stand({ poly, px, empty = false }: { poly: readonly P2[]; px: number; e
     const pan = (u: number, v: number, du: number, dv: number) => pans.addRRect(Skia.RRectXY(Skia.XYWHRect(u - du / 2, v - dv / 2, du, dv), 60, 60));
     if (across) for (let v = b.v0 + step / 2; v < b.v1; v += step) for (let u = b.u0 + 250; u < b.u1 - 150; u += 500) pan(u, v - 200, 380, 260);
     else for (let u = b.u0 + step / 2; u < b.u1; u += step) for (let v = b.v0 + 250; v < b.v1 - 150; v += 500) pan(u - 200, v, 260, 380);
-    const seats = make();
+    const seats = Skia.PathBuilder.Make();
     if (across) for (let v = b.v0 + step / 2; v < b.v1; v += step) for (let u = b.u0 + 300; u < b.u1 - 150; u += 550) { seats.moveTo(u, v - 150); seats.lineTo(u + 300, v - 150); }
     else for (let u = b.u0 + step / 2; u < b.u1; u += step) for (let v = b.v0 + 300; v < b.v1 - 150; v += 550) { seats.moveTo(u - 150, v); seats.lineTo(u - 150, v + 300); }
-    return { area, rows, pans, seats, b };
+    return { area, rows: rows.build(), pans, seats: seats.build(), b };
   }, [poly]);
   return (
     <Group>
@@ -521,18 +521,18 @@ function PaBox({ c, px }: { c: P2; px: number }) {
   const W = 1100 * k;
   const D = 500 * k;
   const g = useMemo(() => {
-    const cab = make();
+    const cab = Skia.PathBuilder.Make();
     cab.addRRect(Skia.RRectXY(Skia.XYWHRect(o.u - W / 2, o.v - D / 2, W, D), 40 * k, 40 * k));
-    const grille = make();
+    const grille = Skia.PathBuilder.Make();
     grille.addRRect(Skia.RRectXY(Skia.XYWHRect(o.u - W / 2 + 30 * k, o.v + D / 2 - 90 * k, W - 60 * k, 70 * k), 16 * k, 16 * k));
-    const frame = make();
+    const frame = Skia.PathBuilder.Make();
     frame.moveTo(o.u - W / 2 - 60 * k, o.v - 60 * k);
     frame.lineTo(o.u + W / 2 + 60 * k, o.v - 60 * k);
     frame.moveTo(o.u - W / 2 - 60 * k, o.v + 60 * k);
     frame.lineTo(o.u + W / 2 + 60 * k, o.v + 60 * k);
-    const picks = make();
+    const picks = Skia.PathBuilder.Make();
     for (const x of [-W * 0.3, W * 0.3]) picks.addCircle(o.u + x, o.v, 45 * k);
-    return { cab, grille, frame, picks };
+    return { cab: cab.build(), grille: grille.build(), frame: frame.build(), picks: picks.build() };
   }, [o.u, o.v, W, D, k]);
   return (
     <Group>
@@ -554,7 +554,7 @@ function BadgesArt({ scene, px }: { scene: VenueScene; px: number }) {
       {scene.badges.map((b) => {
         const o = uv(b.p);
         const s = 6 * px;
-        const p = make();
+        const p = Skia.PathBuilder.Make();
         p.moveTo(o.u, o.v - s);
         p.lineTo(o.u + s, o.v);
         p.lineTo(o.u, o.v + s);
@@ -563,15 +563,15 @@ function BadgesArt({ scene, px }: { scene: VenueScene; px: number }) {
         const tint = b.kind === 'liveBall' ? AMBER : RED;
         return (
           <Group key={b.id}>
-            <Path path={p} color="#0b0c0f" opacity={0.85} />
-            <Path path={p} style="stroke" strokeWidth={1.8 * px} color={tint} />
+            <Path path={p.build()} color="#0b0c0f" opacity={0.85} />
+            <Path path={p.build()} style="stroke" strokeWidth={1.8 * px} color={tint} />
             {b.kind === 'noAttach' || b.kind === 'noHardware' ? (
               <Path
                 path={(() => {
-                  const x = make();
+                  const x = Skia.PathBuilder.Make();
                   x.moveTo(o.u - s * 0.45, o.v - s * 0.45);
                   x.lineTo(o.u + s * 0.45, o.v + s * 0.45);
-                  return x;
+                  return x.build();
                 })()}
                 style="stroke"
                 strokeWidth={1.6 * px}
@@ -603,7 +603,7 @@ export function TargetRing({ p, px, active = false }: { p: P2; px: number; activ
 export function MarkCross({ p, px, tint = '#e9e3cf', dashed = false }: { p: P2; px: number; tint?: string; dashed?: boolean }) {
   const o = uv(p);
   const g = useMemo(() => {
-    const tape = make();
+    const tape = Skia.PathBuilder.Make();
     const L = 7 * px;
     const W = 1.5 * px;
     for (const a of [Math.PI / 4, -Math.PI / 4]) {
@@ -616,7 +616,7 @@ export function MarkCross({ p, px, tint = '#e9e3cf', dashed = false }: { p: P2; 
       for (const [x, y] of pts.slice(1)) tape.lineTo(x, y);
       tape.close();
     }
-    return tape;
+    return tape.build();
   }, [o.u, o.v, px]);
   return (
     <Group opacity={dashed ? 0.62 : 1}>
@@ -728,10 +728,10 @@ export function PlanMic(props: { at: P2; aimDeg: number; kind: PlanMicKind; px: 
 function ShotgunHalo({ at, d, L, px }: { at: P2; d: P2; L: number; px: number }) {
   const a = uv({ x: at.x - (d.x * 0.2 * L) / 1000, y: at.y - (d.y * 0.2 * L) / 1000 });
   const b = uv({ x: at.x + (d.x * 0.8 * L) / 1000, y: at.y + (d.y * 0.8 * L) / 1000 });
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   p.moveTo(a.u, a.v);
   p.lineTo(b.u, b.v);
-  return <Path path={p} style="stroke" strokeWidth={4.2 * px} strokeCap="round" color="#e8eef5" opacity={0.42} />;
+  return <Path path={p.build()} style="stroke" strokeWidth={4.2 * px} strokeCap="round" color="#e8eef5" opacity={0.42} />;
 }
 /*
  * A compact tripod mic stand from above (the class MicStandSide draws from
@@ -741,14 +741,14 @@ function ShotgunHalo({ at, d, L, px }: { at: P2; d: P2; L: number; px: number })
  */
 function TripodAbove({ u, v, back, r, px }: { u: number; v: number; back: number; r: number; px: number }) {
   const g = useMemo(() => {
-    const legs = make();
-    const feet = make();
+    const legs = Skia.PathBuilder.Make();
+    const feet = Skia.PathBuilder.Make();
     for (const a of [back, back + (2 * Math.PI) / 3, back - (2 * Math.PI) / 3]) {
       legs.moveTo(u + Math.cos(a) * r * 0.08, v + Math.sin(a) * r * 0.08);
       legs.lineTo(u + Math.cos(a) * r, v + Math.sin(a) * r);
       feet.addCircle(u + Math.cos(a) * r, v + Math.sin(a) * r, r * 0.055);
     }
-    return { legs, feet };
+    return { legs: legs.build(), feet: feet.build() };
   }, [u, v, back, r]);
   const w = Math.max(r * 0.04, 1.4 * px);
   return (
@@ -825,20 +825,20 @@ export function DishPlanGlyph({ at, aimDeg, px, sizePx = 26 }: { at: P2; aimDeg:
   const k = (sizePx * px) / 660;
   const g = useMemo(() => {
     // Frame D from above: the bowl's outline x = y²/4f, rim at x = 224 (the large preset).
-    const bowl = make();
+    const bowl = Skia.PathBuilder.Make();
     for (let i = 0; i <= 24; i++) {
       const y = -330 + (660 * i) / 24;
       const x = (y * y) / (4 * 122);
       if (i === 0) bowl.moveTo(x, y);
       else bowl.lineTo(x, y);
     }
-    const handle = make();
+    const handle = Skia.PathBuilder.Make();
     handle.moveTo(-10, 0);
     handle.lineTo(-170, 0);
-    const boom = make();
+    const boom = Skia.PathBuilder.Make();
     boom.moveTo(0, 0);
     boom.lineTo(122, 0);
-    return { bowl, handle, boom };
+    return { bowl: bowl.build(), handle: handle.build(), boom: boom.build() };
   }, []);
   return (
     <Group transform={[{ translateX: o.u }, { translateY: o.v }, { rotate: screen }, { scale: k }]}>
@@ -859,7 +859,7 @@ export function DishPlanGlyph({ at, aimDeg, px, sizePx = 26 }: { at: P2; aimDeg:
 export function PlanLobe({ at, aimDeg, px, rPx = 40, pattern }: { at: P2; aimDeg: number; px: number; rPx?: number; pattern: 'shotgun' | 'supercardioid' | 'cardioid' }) {
   const o = uv(at);
   const p = useMemo(() => {
-    const path = make();
+    const path = Skia.PathBuilder.Make();
     const R = rPx * px;
     const d = dirFromDeg(aimDeg);
     const base = Math.atan2(-d.y, d.x);
@@ -873,7 +873,7 @@ export function PlanLobe({ at, aimDeg, px, rPx = 40, pattern }: { at: P2; aimDeg
       else path.lineTo(u, v);
     }
     path.close();
-    return path;
+    return path.build();
   }, [o.u, o.v, aimDeg, px, rPx, pattern]);
   return (
     <Group>
@@ -890,10 +890,10 @@ export function PlanAim({ from, to, px, color = AMBER, head = true }: { from: P2
   const a = uv(from);
   const b = uv(to);
   const g = useMemo(() => {
-    const line = make();
+    const line = Skia.PathBuilder.Make();
     line.moveTo(a.u, a.v);
     line.lineTo(b.u, b.v);
-    const h = make();
+    const h = Skia.PathBuilder.Make();
     const l = Math.hypot(b.u - a.u, b.v - a.v) || 1;
     const ux = (b.u - a.u) / l;
     const uy = (b.v - a.v) / l;
@@ -901,7 +901,7 @@ export function PlanAim({ from, to, px, color = AMBER, head = true }: { from: P2
     h.moveTo(b.u - ux * s - uy * s * 0.55, b.v - uy * s + ux * s * 0.55);
     h.lineTo(b.u, b.v);
     h.lineTo(b.u - ux * s + uy * s * 0.55, b.v - uy * s - ux * s * 0.55);
-    return { line, h };
+    return { line: line.build(), h: h.build() };
   }, [a.u, a.v, b.u, b.v, px]);
   return (
     <Group>
@@ -916,17 +916,17 @@ export function PlanAim({ from, to, px, color = AMBER, head = true }: { from: P2
 export function PlanPath({ a, b, px, color = BLUE, width = 2 }: { a: P2; b: P2; px: number; color?: string; width?: number }) {
   const A = uv(a);
   const B = uv(b);
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   p.moveTo(A.u, A.v);
   p.lineTo(B.u, B.v);
-  return <Path path={p} style="stroke" strokeWidth={width * px} color={color} opacity={0.85} />;
+  return <Path path={p.build()} style="stroke" strokeWidth={width * px} color={color} opacity={0.85} />;
 }
 
 /** An operator's turn arc (amber wedge, dashed edges). */
 export function ArcArt({ arc, px, out = false }: { arc: TurnArc; px: number; out?: boolean }) {
   const o = uv(arc.at);
   const p = useMemo(() => {
-    const path = make();
+    const path = Skia.PathBuilder.Make();
     path.moveTo(o.u, o.v);
     for (let i = 0; i <= 24; i++) {
       const d = dirFromDeg(arc.fromDeg + ((arc.toDeg - arc.fromDeg) * i) / 24);
@@ -934,7 +934,7 @@ export function ArcArt({ arc, px, out = false }: { arc: TurnArc; px: number; out
       path.lineTo(q.u, q.v);
     }
     path.close();
-    return path;
+    return path.build();
   }, [arc, o.u, o.v]);
   return (
     <Group>
@@ -955,7 +955,7 @@ export function CoverageArt({ zones, px, active }: { zones: readonly CoverageZon
         const o = uv(z.c);
         const r = z.r * 1000;
         const tint = z.tag === 'detail' ? GREEN : z.tag === 'ambience' ? BLUE : RED;
-        const cross = make();
+        const cross = Skia.PathBuilder.Make();
         if (z.tag === 'unavailable') {
           const s = r * 0.62;
           cross.moveTo(o.u - s, o.v - s);
@@ -969,7 +969,7 @@ export function CoverageArt({ zones, px, active }: { zones: readonly CoverageZon
             <Circle cx={o.u} cy={o.v} r={r} style="stroke" strokeWidth={(active === z.id ? 3 : 2) * px} color={tint}>
               {z.tag === 'ambience' ? <DashPathEffect intervals={[7 * px, 5 * px]} /> : null}
             </Circle>
-            {z.tag === 'unavailable' ? <Path path={cross} style="stroke" strokeWidth={2 * px} color={tint} opacity={0.8} /> : null}
+            {z.tag === 'unavailable' ? <Path path={cross.build()} style="stroke" strokeWidth={2 * px} color={tint} opacity={0.8} /> : null}
           </Group>
         );
       })}

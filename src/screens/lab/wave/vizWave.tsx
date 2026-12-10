@@ -219,9 +219,9 @@ function GlowStroke({
 /** Floor strip: gradient ground + edge line (copied from micspeaker/viz). */
 function Floor({ w, y, h }: { w: number; y: number; h: number }) {
   const rect = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     p.addRect(Skia.XYWHRect(0, y, w, h));
-    return p;
+    return p.build();
   }, [w, y, h]);
   return (
     <>
@@ -266,16 +266,16 @@ function StandingHead({ x, gy, u }: { x: number; gy: number; u: number }) {
  *  to `angle` (rad). Body 18 × 5 units, grille ⌀ 9 — a real object, not a dot. */
 function MicTopGlyph({ x, y, angle, s }: { x: number; y: number; angle: number; s: number }) {
   const parts = useMemo(() => {
-    const body = Skia.Path.Make();
+    const body = Skia.PathBuilder.Make();
     body.addRRect(Skia.RRectXY(Skia.XYWHRect(-19 * s, -2.5 * s, 16 * s, 5 * s), 2.2 * s, 2.2 * s));
-    const mesh = Skia.Path.Make();
+    const mesh = Skia.PathBuilder.Make();
     for (const d of [-2.4, 0, 2.4]) {
       mesh.moveTo(d * s, -4 * s);
       mesh.lineTo(d * s, 4 * s);
       mesh.moveTo(-4 * s, d * s);
       mesh.lineTo(4 * s, d * s);
     }
-    return { body, mesh };
+    return { body: body.build(), mesh: mesh.build() };
   }, [s]);
   return (
     <Group transform={[{ translateX: x }, { translateY: y }, { rotate: angle }]}>
@@ -586,14 +586,14 @@ function buildWalls(
     // (t along the wall, d depth from the room face) → canvas px.
     const P = (t: number, d: number): [number, number] => [sx + ax * t + nx * d, sy + ay * t + ny * d];
     const poly = (pts: [number, number][]) => {
-      const path = Skia.Path.Make();
+      const path = Skia.PathBuilder.Make();
       pts.forEach(([t, d], i) => {
         const [px, py] = P(t, d);
         if (i === 0) path.moveTo(px, py);
         else path.lineTo(px, py);
       });
       path.close();
-      return path;
+      return path.build();
     };
     const band = (d0: number, d1: number) => poly([[0, d0], [len, d0], [len, d1], [0, d1]]);
     const seg = (path: SkPathT, t0: number, d0: number, t1: number, d1: number) => {
@@ -605,10 +605,10 @@ function buildWalls(
 
     if (mat === 'open') {
       // Opening: no strip at all — a dashed gap along the boundary.
-      const dashP = Skia.Path.Make();
+      const dashP = Skia.PathBuilder.Make();
       dashP.moveTo(sx, sy);
       dashP.lineTo(sx + ax * len, sy + ay * len);
-      pieces.push({ path: dashP, color: '#7d828f', width: 1.6 * u, opacity: 0.8, dash: [8 * u, 7 * u] });
+      pieces.push({ path: dashP.build(), color: '#7d828f', width: 1.6 * u, opacity: 0.8, dash: [8 * u, 7 * u] });
       continue;
     }
 
@@ -622,7 +622,7 @@ function buildWalls(
       fill(band(D, T), WALL_BACKING);
       fill(band(0, D), '#0c0d10');
       const ww = Math.max(4 * u, len / 42);
-      const wood = Skia.Path.Make();
+      const wood = Skia.PathBuilder.Make();
       const fins = Skia.Path.Make();
       let n = 0;
       for (let t = 0; t < len - 0.5; t += ww, n++) {
@@ -632,7 +632,7 @@ function buildWalls(
         seg(fins, t, 0, t, D);
       }
       seg(fins, len, 0, len, D);
-      fill(wood, '#7a5534');
+      fill(wood.build(), '#7a5534');
       stroke(fins, '#b0824f', 0.9 * u, 1);
     } else if (mat === 'concrete') {
       // Poured slab: grey with aggregate stones.
@@ -665,9 +665,9 @@ function buildWalls(
       fill(band(0.8 * T, T), '#a8a49a', 0.7);
       const S = Math.max(10 * u, 0.4 * pxPerM);
       const sw = Math.max(1.5 * u, 0.1 * S);
-      const studs = Skia.Path.Make();
+      const studs = Skia.PathBuilder.Make();
       for (let t = S / 2; t < len - sw; t += S) studs.addPath(poly([[t, 0.26 * T], [t + sw, 0.26 * T], [t + sw, 0.8 * T], [t, 0.8 * T]]));
-      fill(studs, '#7a5a3a');
+      fill(studs.build(), '#7a5a3a');
     } else if (mat === 'wood') {
       // Panelling: planks with seams and running grain.
       fill(band(0, T), '#6b4a2c');
@@ -675,7 +675,7 @@ function buildWalls(
       let k = 0;
       for (let t = 14 * u; t < len - 4 * u; t += (14 + 6 * wallNoise(k++, b, 4)) * u) seg(seams, t, 0, t, T);
       stroke(seams, '#3e2a18', 0.9 * u, 0.9);
-      const grain = Skia.Path.Make();
+      const grain = Skia.PathBuilder.Make();
       [0.25, 0.5, 0.75].forEach((dd, g) => {
         for (let t = 0; t <= len; t += 2 * u) {
           const [gx, gy] = P(t, dd * T + 0.07 * T * Math.sin(t / (6 * u) + g * 1.9));
@@ -683,13 +683,13 @@ function buildWalls(
           else grain.lineTo(gx, gy);
         }
       });
-      stroke(grain, '#95693e', 0.7 * u, 0.7);
+      stroke(grain.build(), '#95693e', 0.7 * u, 0.7);
     } else if (mat === 'curtain') {
       // Heavy drape hung off the wall: pleated fabric, an air gap, the wall.
       fill(band(0, T), '#101116');
       if (!standalone) fill(band(0.8 * T, T), WALL_BACKING);
-      const pleat = Skia.Path.Make();
-      const hi = Skia.Path.Make();
+      const pleat = Skia.PathBuilder.Make();
+      const hi = Skia.PathBuilder.Make();
       const Pd = 9 * u;
       for (let t = 0; t <= len; t += 0.8 * u) {
         const d = 0.4 * T + 0.26 * T * Math.sin((2 * Math.PI * t) / Pd);
@@ -703,8 +703,8 @@ function buildWalls(
           hi.lineTo(hx, hy);
         }
       }
-      stroke(pleat, '#7a68ad', Math.max(1.4 * u, 0.14 * T), 1);
-      stroke(hi, '#bfb0ea', 0.5 * u, 0.5);
+      stroke(pleat.build(), '#7a68ad', Math.max(1.4 * u, 0.14 * T), 1);
+      stroke(hi.build(), '#bfb0ea', 0.5 * u, 0.5);
     } else if (mat === 'carpet') {
       // Backing + underlay, then a dense pile facing the room.
       fill(band(0, T), '#241a13');
@@ -724,7 +724,7 @@ function buildWalls(
       if (!standalone) fill(band(0.82 * T, T), WALL_BACKING);
       const Pw = Math.max(6 * u, 0.8 * T);
       const body: [number, number][] = [[0, 0.82 * T], [0, 0.5 * T]];
-      const lit = Skia.Path.Make();
+      const lit = Skia.PathBuilder.Make();
       for (let t = 0; t < len; t += Pw) {
         const tip = Math.min(len, t + Pw / 2);
         const end = Math.min(len, t + Pw);
@@ -733,7 +733,7 @@ function buildWalls(
       }
       body.push([len, 0.82 * T]);
       fill(poly(body), '#353a44');
-      fill(lit, '#4c5360', 0.95);
+      fill(lit.build(), '#4c5360', 0.95);
     } else if (mat === 'fiberglass') {
       // Fabric-wrapped rigid panel on stand-offs: fibrous core, air gap, wall.
       fill(band(0, T), '#101116');
@@ -796,10 +796,10 @@ function buildWalls(
     // the wells behind it (owner 2026-09-26).
     if (panel && panel.wall === b) continue;
     const a = alphaAt(mat, freq);
-    const edge = Skia.Path.Make();
+    const edge = Skia.PathBuilder.Make();
     edge.moveTo(sx, sy);
     edge.lineTo(sx + ax * len, sy + ay * len);
-    pieces.push({ path: edge, color: '#ffffff', width: 1.2 * u, opacity: 0.08 + 0.5 * (1 - a) });
+    pieces.push({ path: edge.build(), color: '#ffffff', width: 1.2 * u, opacity: 0.08 + 0.5 * (1 - a) });
   }
   // Corner posts where two strips meet (skipped where both sides are open).
   const bd = scene.boundary;
@@ -844,7 +844,7 @@ function SpeakerGlyph({
   const halfDeg = useMemo(() => speakerHalfDeg(src, freq), [src, freq]);
   const parts = useMemo(() => {
     const s = 0.78;
-    const box = Skia.Path.Make();
+    const box = Skia.PathBuilder.Make();
     const bw = 7.5 * s;
     const fw = 11.5 * s;
     const d = 17 * s;
@@ -853,16 +853,16 @@ function SpeakerGlyph({
     box.lineTo(fw, 0);
     box.lineTo(-fw, 0);
     box.close();
-    const horn = Skia.Path.Make();
+    const horn = Skia.PathBuilder.Make();
     horn.addRRect(Skia.RRectXY(Skia.XYWHRect(-6.5 * s, -4.2 * s, 13 * s, 2.6 * s), 1.2 * s, 1.2 * s));
     // Coverage wedge hint: a pie opening toward local +y (the front).
-    const wedge = Skia.Path.Make();
+    const wedge = Skia.PathBuilder.Make();
     const r = wedgeR;
     const a0 = 90 - halfDeg;
     wedge.moveTo(0, 0);
     wedge.arcToOval(Skia.XYWHRect(-r, -r, 2 * r, 2 * r), a0, halfDeg * 2, false);
     wedge.close();
-    return { box, horn, wedge };
+    return { box: box.build(), horn: horn.build(), wedge: wedge.build() };
   }, [halfDeg, wedgeR]);
   return (
     <Group transform={[{ translateX: x }, { translateY: y }, { rotate: (-aim * Math.PI) / 180 }]} opacity={dim ? 0.35 : 1}>
@@ -891,19 +891,19 @@ function speakerHalfDeg(src: WaveSource, freq: number): number {
  *  rings (subs are omni at these sizes). */
 function SubGlyph({ x, y, dim }: { x: number; y: number; dim: boolean }) {
   const parts = useMemo(() => {
-    const box = Skia.Path.Make();
+    const box = Skia.PathBuilder.Make();
     box.addRRect(Skia.RRectXY(Skia.XYWHRect(-9, -6.5, 18, 13), 2, 2));
     // Seen from ABOVE, a sub shows its top panel: the ports are on the front
     // and invisible from here (art grading 2026-10-16: two round "ports" on
     // the top read as a front view). The top carries the two side handle
     // recesses a real cabinet has.
-    const port = Skia.Path.Make();
+    const port = Skia.PathBuilder.Make();
     port.addRRect(Skia.RRectXY(Skia.XYWHRect(-7.4, -2.6, 1.6, 5.2), 0.7, 0.7));
     port.addRRect(Skia.RRectXY(Skia.XYWHRect(5.8, -2.6, 1.6, 5.2), 0.7, 0.7));
-    const rings = Skia.Path.Make();
+    const rings = Skia.PathBuilder.Make();
     rings.addCircle(0, 0, 13);
     rings.addCircle(0, 0, 19);
-    return { box, port, rings };
+    return { box: box.build(), port: port.build(), rings: rings.build() };
   }, []);
   return (
     <Group transform={[{ translateX: x }, { translateY: y }]} opacity={dim ? 0.35 : 1}>
@@ -971,7 +971,7 @@ function RoomRing({
 }) {
   const path = useDerivedValue(() => {
     const f = ringTrainFrac((phase.value / (2 * Math.PI)) % 1, off);
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     for (let k = 0; k < srcs.length; k++) {
       const s = srcs[k];
       const r = (f + i) * s.spacing;
@@ -986,7 +986,7 @@ function RoomRing({
         p.addArc(box, s.dirDeg - s.spreadDeg / 4, s.spreadDeg / 2);
       }
     }
-    return p;
+    return p.build();
   }, [phase, srcs, i, count, off]);
   // The fade follows THIS train's ring radius, so a late train's rings fade
   // where they are, never on the on-time train's clock (no pop at the wrap).
@@ -1074,14 +1074,14 @@ function PulseNodes({
 }) {
   // A soft bloom under every node so they read over the heat field.
   const glow = useDerivedValue(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const front = pulseFront(t.value, paceLen); // each ball subtracts its source's delay
     const env = pulseTimeEnv(t.value);
     for (let k = 0; k < traces.length; k++) {
       const n = nodeState(traces[k], front, minLen, env);
       p.addCircle(n.x, n.y, n.r * 1.5 * scale);
     }
-    return p;
+    return p.build();
   }, [t, traces, paceLen, minLen, scale]);
   // One colour path per loudness bucket (fixed count → stable hook order).
   const buckets: SharedValue<SkPathT>[] = [];
@@ -1089,14 +1089,14 @@ function PulseNodes({
     // eslint-disable-next-line react-hooks/rules-of-hooks
     buckets.push(
       useDerivedValue(() => {
-        const p = Skia.Path.Make();
+        const p = Skia.PathBuilder.Make();
         const front = pulseFront(t.value, paceLen);
         const env = pulseTimeEnv(t.value);
         for (let k = 0; k < traces.length; k++) {
           const n = nodeState(traces[k], front, minLen, env);
           if (Math.round(n.amp * (NODE_BUCKETS - 1)) === b) p.addCircle(n.x, n.y, n.r * scale);
         }
-        return p;
+        return p.build();
       }, [t, traces, paceLen, minLen, scale]),
     );
   }
@@ -1126,13 +1126,13 @@ function PulseRing({
   paceLen: number;
 }) {
   const path = useDerivedValue(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const front = pulseFront(t.value, paceLen);
     for (let i = 0; i < origins.length; i++) {
       const r = pulseRingRadius(front, origins[i].delayPx);
       if (r > 1.5) p.addCircle(origins[i].x, origins[i].y, r);
     }
-    return p;
+    return p.build();
   }, [t, origins, paceLen]);
   const op = useDerivedValue(() => 0.5 * (1 - t.value) * (1 - t.value), [t]);
   const glowOp = useDerivedValue(() => 0.24 * (1 - t.value) * (1 - t.value), [t]);
@@ -1198,8 +1198,8 @@ function OutsideTrain({
     // eslint-disable-next-line react-hooks/rules-of-hooks
     buckets.push(
       useDerivedValue(() => {
-        const p = Skia.Path.Make();
-        if (srcs.length === 0) return p;
+        const p = Skia.PathBuilder.Make();
+        if (srcs.length === 0) return p.build();
         const sp = srcs[0].spacing;
         const f0 = (phase.value / (2 * Math.PI)) % 1;
         const K = Math.min(400, Math.ceil(maxR / sp));
@@ -1219,7 +1219,7 @@ function OutsideTrain({
             p.addCircle(srcs[i].x, srcs[i].y, r);
           }
         }
-        return p;
+        return p.build();
       }, [phase, srcs, pxPerM, maxR, rWallPx, reachM, lvl0]),
     );
   }
@@ -1461,12 +1461,12 @@ export function RoomSceneView(p: RoomSceneProps) {
 
   // ── Static room dressing: interior, 1 m floor grid, wall strips ────────────
   const interior = useMemo(() => {
-    const path = Skia.Path.Make();
+    const path = Skia.PathBuilder.Make();
     path.addRect(Skia.XYWHRect(geo.x0, geo.y0, geo.wPx, geo.hPx));
-    return path;
+    return path.build();
   }, [geo]);
   const gridPath = useMemo(() => {
-    const path = Skia.Path.Make();
+    const path = Skia.PathBuilder.Make();
     for (let gx = 1; gx < scene.w - 1e-6; gx++) {
       path.moveTo(geo.x0 + gx * geo.pxPerM, geo.y0);
       path.lineTo(geo.x0 + gx * geo.pxPerM, geo.y1);
@@ -1475,7 +1475,7 @@ export function RoomSceneView(p: RoomSceneProps) {
       path.moveTo(geo.x0, geo.y0 + gy * geo.pxPerM);
       path.lineTo(geo.x1, geo.y0 + gy * geo.pxPerM);
     }
-    return path;
+    return path.build();
   }, [scene.w, scene.h, geo]);
   const panelWall = p.diffuserPanel?.wall ?? -1;
   const panelDepth = p.diffuserPanel?.depthM ?? 0;
@@ -1508,7 +1508,7 @@ export function RoomSceneView(p: RoomSceneProps) {
      * image-source reflections, so a diffuser that does not change THEM
      * changes nothing on screen with PRESSURE off.
      */
-    const scatter = Skia.Path.Make();
+    const scatter = Skia.PathBuilder.Make();
     const SCATTER_FAN = 11; // rays drawn in place of the one specular bounce
     const SCATTER_ARC = (110 * Math.PI) / 180; // total fan angle
     const X = (mx: number) => geo.x0 + mx * geo.pxPerM;
@@ -1818,7 +1818,7 @@ export function RoomSceneView(p: RoomSceneProps) {
         }
       }
     }
-    return { byOrder, arrows, traces, scatter, energy: orderEnergies(bouncedOff, freq) };
+    return { byOrder, arrows, traces, scatter: scatter.build(), energy: orderEnergies(bouncedOff, freq) };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key, freq, geo, p.layers.rays || p.layers.pressure, scatterWall]);
 
@@ -1969,14 +1969,14 @@ export function RoomSceneView(p: RoomSceneProps) {
   const hp = p.highlightPath;
   const highlightPathPx = useMemo(() => {
     if (!hp || hp.length < 2) return null;
-    const path = Skia.Path.Make();
+    const path = Skia.PathBuilder.Make();
     hp.forEach((pt, i) => {
       const x = geo.x0 + pt.x * geo.pxPerM;
       const y = geo.y0 + pt.y * geo.pxPerM;
       if (i === 0) path.moveTo(x, y);
       else path.lineTo(x, y);
     });
-    return path;
+    return path.build();
   }, [hp, geo]);
   // Outside bands [top, right, bottom, left] beyond each wall strip, to the
   // canvas edge; corners go to the top/bottom bands.
@@ -1985,9 +1985,9 @@ export function RoomSceneView(p: RoomSceneProps) {
     if (!outsideCfg || outsideCfg.marginM <= 0) return null;
     const T = wallPx;
     const rect = (x: number, y: number, rw: number, rh: number) => {
-      const path = Skia.Path.Make();
+      const path = Skia.PathBuilder.Make();
       path.addRect(Skia.XYWHRect(x, y, Math.max(0, rw), Math.max(0, rh)));
-      return path;
+      return path.build();
     };
     // EACH source → the wall's OUTER face per band, px (fix-first 15, W2: it
     // was source 1's distance for every source): a ring's reach counts from
@@ -2014,7 +2014,7 @@ export function RoomSceneView(p: RoomSceneProps) {
     if (!db || db.bars.length === 0) return null;
     const maxMs = Math.max(...db.bars.map((b) => b.ms));
     if (maxMs <= 0) return null;
-    const path = Skia.Path.Make();
+    const path = Skia.PathBuilder.Make();
     const bw = Math.max(3 * ts, 0.35 * geo.pxPerM);
     for (const b of db.bars) {
       if (b.ms <= 0) continue;
@@ -2023,20 +2023,20 @@ export function RoomSceneView(p: RoomSceneProps) {
       const top = geo.y0 + (b.y - 0.55) * geo.pxPerM;
       path.addRRect(Skia.RRectXY(Skia.XYWHRect(cx - bw / 2, top - len, bw, len), 1.5 * ts, 1.5 * ts));
     }
-    return path;
+    return path.build();
   }, [db, geo, ts]);
   // Coverage edges: aim ± half from the source to the room boundary.
   const ce = p.coverageEdges;
   const coverageEdgePaths = useMemo(() => {
     if (!ce || ce.halfDeg >= 179) return null;
-    const path = Skia.Path.Make();
+    const path = Skia.PathBuilder.Make();
     for (const sgn of [-1, 1]) {
       const a = ((ce.aimDeg + sgn * ce.halfDeg) * Math.PI) / 180;
       const hit = marchWall(ce.x, ce.y, Math.sin(a), Math.cos(a), scene.w, scene.h);
       path.moveTo(geo.x0 + ce.x * geo.pxPerM, geo.y0 + ce.y * geo.pxPerM);
       path.lineTo(geo.x0 + hit.x * geo.pxPerM, geo.y0 + hit.y * geo.pxPerM);
     }
-    return path;
+    return path.build();
   }, [ce?.x, ce?.y, ce?.aimDeg, ce?.halfDeg, scene.w, scene.h, geo]); // eslint-disable-line react-hooks/exhaustive-deps
   // Listener head icon box at real size (≈0.2 m head), floored for findability.
   const headPx = Math.max(FLOOR_HEAD_PX * ts, REAL_HEAD_ICON_M * geo.pxPerM);
@@ -2632,12 +2632,12 @@ function WaveTrain({
 }) {
   const path = useDerivedValue(() => {
     const f = (phase.value / (2 * Math.PI)) % 1;
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     for (let k = 0; k < count; k++) {
       const r = (f + k) * spacing;
       if (r >= 2.5 && r <= maxR) p.addCircle(x, y, r);
     }
-    return p;
+    return p.build();
   }, [phase, x, y, spacing, count, maxR]);
   return (
     <>
@@ -2675,12 +2675,12 @@ function DiffractedTrain({
 }) {
   const path = useDerivedValue(() => {
     const f = (phase.value / (2 * Math.PI)) % 1;
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     for (let k = 0; k < count; k++) {
       const r = (f + k) * spacing;
       if (r >= 3 && r <= maxR) p.addArc({ x: cx - r, y: cy - r, width: 2 * r, height: 2 * r }, a0, sweep);
     }
-    return p;
+    return p.build();
   }, [phase, cx, cy, spacing, count, a0, sweep, maxR]);
   // Bright enough to SEE the wrap (walkthrough 2026-09-26: it was drawn but
   // too faint to read); `amp` is still the real Maekawa level per band.
@@ -2704,13 +2704,13 @@ function TopPointSpeakerGlyph({ x, y, widthPx, angle }: { x: number; y: number; 
     const W = 0.45 * u;
     const D = 0.33 * u;
     // Local frame: front toward +x; (0, 0) = the acoustic centre on the face.
-    const top = Skia.Path.Make();
+    const top = Skia.PathBuilder.Make();
     top.addRRect(Skia.RRectXY(Skia.XYWHRect(-D, -W / 2, D, W), 0.03 * u, 0.03 * u));
-    const grille = Skia.Path.Make();
+    const grille = Skia.PathBuilder.Make();
     grille.addRRect(Skia.RRectXY(Skia.XYWHRect(-0.035 * u, -W / 2 + 0.01 * u, 0.035 * u, W - 0.02 * u), 0.01 * u, 0.01 * u));
-    const handle = Skia.Path.Make();
+    const handle = Skia.PathBuilder.Make();
     handle.addRRect(Skia.RRectXY(Skia.XYWHRect(-D * 0.62, -0.07 * u, 0.05 * u, 0.14 * u), 0.02 * u, 0.02 * u));
-    return { top, grille, handle, D };
+    return { top: top.build(), grille: grille.build(), handle: handle.build(), D };
   }, [u]);
   return (
     <Group transform={[{ translateX: x }, { translateY: y }, { rotate: angle }]}>
@@ -2732,19 +2732,19 @@ function TopPointSpeakerGlyph({ x, y, widthPx, angle }: { x: number; y: number; 
  *  in a side view was the wrong projection. (x, y) = the acoustic centre. */
 function SideElevationSpeakerGlyph({ x, y, s }: { x: number; y: number; s: number }) {
   const parts = useMemo(() => {
-    const side = Skia.Path.Make();
+    const side = Skia.PathBuilder.Make();
     side.addRRect(Skia.RRectXY(Skia.XYWHRect(-8.65 * s, -8 * s, 9.3 * s, 16 * s), 1.2 * s, 1.2 * s));
-    const grille = Skia.Path.Make();
+    const grille = Skia.PathBuilder.Make();
     grille.addRRect(Skia.RRectXY(Skia.XYWHRect(-0.25 * s, -7.6 * s, 1.0 * s, 15.2 * s), 0.4 * s, 0.4 * s));
-    const handle = Skia.Path.Make();
+    const handle = Skia.PathBuilder.Make();
     handle.addRRect(Skia.RRectXY(Skia.XYWHRect(-6.1 * s, -5.4 * s, 4.2 * s, 1.5 * s), 0.7 * s, 0.7 * s));
-    const cup = Skia.Path.Make();
+    const cup = Skia.PathBuilder.Make();
     cup.moveTo(-5 * s, 8 * s);
     cup.lineTo(-3 * s, 8 * s);
     cup.lineTo(-3.3 * s, 9.6 * s);
     cup.lineTo(-4.7 * s, 9.6 * s);
     cup.close();
-    return { side, grille, handle, cup };
+    return { side: side.build(), grille: grille.build(), handle: handle.build(), cup: cup.build() };
   }, [s]);
   return (
     <Group transform={[{ translateX: x }, { translateY: y }]}>
@@ -2878,7 +2878,7 @@ export function BarrierSceneView(p: {
   // leaves the shadow to the diffracted train alone — the wrap is then the
   // only sound in there, so it reads (walkthrough 2026-09-26).
   const lit = useMemo(() => {
-    const path = Skia.Path.Make();
+    const path = Skia.PathBuilder.Make();
     const slope = (eY - sy) / (bx - sx); // up-to-the-right (barrier > source)
     const yAtW = eY + slope * (w - bx);
     path.moveTo(0, 0);
@@ -2892,27 +2892,27 @@ export function BarrierSceneView(p: {
     path.lineTo(bx, groundY);
     path.lineTo(0, groundY);
     path.close();
-    return path;
+    return path.build();
   }, [w, bx, eY, sx, sy, groundY]);
   const barrier = useMemo(() => {
-    const path = Skia.Path.Make();
+    const path = Skia.PathBuilder.Make();
     const t = Math.max(3, 0.25 * ppm); // a 25 cm wall
     path.addRect(Skia.XYWHRect(bx - t / 2, eY, t, groundY - eY));
-    return path;
+    return path.build();
   }, [bx, eY, groundY, ppm]);
   const barrierT = Math.max(3, 0.25 * ppm);
   // Speaker: a 0.6 m cabinet centred at 1.5 m on a stand (glyph box = 16 s).
   const spkS = (PA_CAB_M * ppm) / 16;
   const stand = useMemo(() => {
-    const path = Skia.Path.Make();
+    const path = Skia.PathBuilder.Make();
     path.moveTo(sx - 4 * spkS, sy + 8 * spkS);
     path.lineTo(sx - 4 * spkS, groundY);
-    return path;
+    return path.build();
   }, [sx, sy, spkS, groundY]);
   const sky = useMemo(() => {
-    const path = Skia.Path.Make();
+    const path = Skia.PathBuilder.Make();
     path.addRect(Skia.XYWHRect(0, 0, w, groundY));
-    return path;
+    return path.build();
   }, [w, groundY]);
   const bust = useMemo(() => {
     const path = Skia.Path.Make();
@@ -3043,7 +3043,7 @@ function GradientFront({
     const f = (phase.value / (2 * Math.PI)) % 1;
     const u = (f + i) / RING_N;
     const x = u * maxXm;
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     let pen = false;
     for (let k = 0; k < GRAD_SLOPES.length; k++) {
       // Real height (m): launch slope is the drawn slope ÷ the exaggeration.
@@ -3054,7 +3054,7 @@ function GradientFront({
       if (py < 4) { pen = false; continue; }
       if (!pen) { p.moveTo(px, py); pen = true; } else p.lineTo(px, py);
     }
-    return p;
+    return p.build();
   }, [phase, i, h0, kCurv, ppm, groundY, x0px, maxXm]);
   const op = useDerivedValue(() => {
     const f = (phase.value / (2 * Math.PI)) % 1;
@@ -3126,20 +3126,20 @@ export function GradientSceneView(p: {
   const topCol = mixRgb(COOL, WARM, (p.gradient01 + 1) / 2);
   const botCol = mixRgb(COOL, WARM, (1 - p.gradient01) / 2);
   const sky = useMemo(() => {
-    const path = Skia.Path.Make();
+    const path = Skia.PathBuilder.Make();
     path.addRect(Skia.XYWHRect(0, 0, w, groundY));
-    return path;
+    return path.build();
   }, [w, groundY]);
   const thermo = useMemo(() => {
-    const path = Skia.Path.Make();
+    const path = Skia.PathBuilder.Make();
     path.addRect(Skia.XYWHRect(4 * ts, 8, 4 * ts, groundY - 16));
-    return path;
+    return path.build();
   }, [groundY, ts]);
 
   // Wind arrows (drawn, not text): 2 strokes near the top, length ∝ wind.
   const windPath = useMemo(() => {
-    const path = Skia.Path.Make();
-    if (Math.abs(wind) < 0.04) return path;
+    const path = Skia.PathBuilder.Make();
+    if (Math.abs(wind) < 0.04) return path.build();
     // × ts: the arrows zoom with their WIND label (QA 2026-09-26, D35.4).
     const len = (16 + 30 * Math.abs(wind)) * ts;
     const dir = wind > 0 ? 1 : -1;
@@ -3152,7 +3152,7 @@ export function GradientSceneView(p: {
       path.moveTo(xc + dir * len, yy);
       path.lineTo(xc + dir * (len - 5 * ts), yy + 3.2 * ts);
     }
-    return path;
+    return path.build();
   }, [w, wind, ts]);
 
   // The distant listener — a SMALL STANDING PERSON 150 m out (owner

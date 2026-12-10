@@ -107,14 +107,14 @@ function LadderDisplay({ w, h, ladder, reach, need, beyond, claimShort, label }:
   const rw = Math.min(70, w * 0.18);
   const yOf = (i: number) => bot - ((bot - top) * (i + 0.5)) / n;
   const p = useMemo(() => {
-    const rails = Skia.Path.Make();
+    const rails = Skia.PathBuilder.Make();
     rails.addRRect(Skia.RRectXY(Skia.XYWHRect(lx - 5, top - 10, 9, bot - top + 10), 3, 3));
     rails.addRRect(Skia.RRectXY(Skia.XYWHRect(lx + rw - 4, top - 10, 9, bot - top + 10), 3, 3));
-    const rungs = Skia.Path.Make();
+    const rungs = Skia.PathBuilder.Make();
     for (let i = 0; i < n; i++) rungs.addRRect(Skia.RRectXY(Skia.XYWHRect(lx, yOf(i) - 4, rw, 8), 3, 3));
-    const lit = Skia.Path.Make();
+    const lit = Skia.PathBuilder.Make();
     for (let i = 0; i <= reach; i++) lit.addRRect(Skia.RRectXY(Skia.XYWHRect(lx, yOf(i) - 4, rw, 8), 3, 3));
-    return { rails, rungs, lit };
+    return { rails: rails.build(), rungs: rungs.build(), lit: lit.build() };
   }, [w, h, k, n, reach]); // eslint-disable-line react-hooks/exhaustive-deps
   const markY = beyond ? top - 18 * k : yOf(need);
   const ok = !beyond && need <= reach;

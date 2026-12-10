@@ -50,13 +50,13 @@ const GILT = ['#f6dd95', '#c9a24a', '#7c5a18'];
 const isLever = (v: VariantId) => v === 'lever';
 
 function poly(pts: readonly Pt[], close = true): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   pts.forEach(([x, y], i) => (i === 0 ? p.moveTo(x, y) : p.lineTo(x, y)));
   if (close) p.close();
-  return p;
+  return p.build();
 }
 export function smooth(pts: readonly Pt[]): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   p.moveTo(pts[0][0], pts[0][1]);
   for (let i = 1; i < pts.length - 1; i++) {
     const mx = (pts[i][0] + pts[i + 1][0]) / 2;
@@ -65,7 +65,7 @@ export function smooth(pts: readonly Pt[]): SkPath {
   }
   const l = pts[pts.length - 1];
   p.lineTo(l[0], l[1]);
-  return p;
+  return p.build();
 }
 
 type SidePaths = Record<string, SkPath>;
@@ -338,7 +338,7 @@ function nearLegClip(lever: boolean): SkPath | null {
   const g = harpGeom(lever);
   const o = sidePaths(g, key);
   const parts = figureParts(harpistPose('side', lever));
-  const leg = make();
+  const leg = Skia.PathBuilder.Make();
   for (const m of parts.behind) if (m.tone === 'trousers' && !m.far) leg.addPath(m.path);
   for (const m of parts.shoes) if (!m.far) leg.addPath(m.path);
   // The harp's whole painted area there: the soundbox and its holes (they
@@ -348,7 +348,7 @@ function nearLegClip(lever: boolean): SkPath | null {
   for (const q of [o.box, o.holes, o.base, o.pedals, o.feet]) harp = Skia.Path.MakeFromOp(harp, q, PathOp.Union) ?? harp;
   const edge = harp.copy().stroke({ width: 10 });
   if (edge) harp = Skia.Path.MakeFromOp(harp, edge, PathOp.Union) ?? harp;
-  const clip = Skia.Path.MakeFromOp(leg, harp, PathOp.Intersect);
+  const clip = Skia.Path.MakeFromOp(leg.build(), harp, PathOp.Intersect);
   nearLegClips.set(key, clip);
   return clip;
 }

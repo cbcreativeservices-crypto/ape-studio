@@ -73,7 +73,7 @@ function sample(spec: CymbalSpec, profile: 'bow' | 'china', inverted: boolean, r
 /** The plate displaced by bend and ring (mm, +y down), rocked. */
 function platePath(xs: number[], top: number[], bendF: number[], ringF: number[], T: number, bend: number, ring: number, rockDeg: number, dy: number): SkPath {
   'worklet';
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   const a = (rockDeg * Math.PI) / 180;
   const ca = Math.cos(a);
   const sa = Math.sin(a);
@@ -91,7 +91,7 @@ function platePath(xs: number[], top: number[], bendF: number[], ringF: number[]
     p.lineTo(x * ca - y * sa, x * sa + y * ca + dy);
   }
   p.close();
-  return p;
+  return p.build();
 }
 
 export function CymbalStrikeFx({ w, h, spec, profile, inverted, pairGap, rFrac, ringScale, reveal, shown, marks, accessibilityLabel }: StrikeFxProps) {
@@ -107,11 +107,11 @@ export function CymbalStrikeFx({ w, h, spec, profile, inverted, pairGap, rFrac, 
   const ROCK = 4 * ringScale;
   const pair = pairGap != null;
   const statics = useMemo(() => {
-    const rest = Skia.Path.Make();
+    const rest = Skia.PathBuilder.Make();
     S.xs.forEach((x, i) => (i === 0 ? rest.moveTo(x, S.top[i]) : rest.lineTo(x, S.top[i])));
     // (The stick is the drummer's StrikeArm below; the old unused 58° stick
     // path was removed in the stick technique fix of 2026-11-22.)
-    const rock = Skia.Path.Make();
+    const rock = Skia.PathBuilder.Make();
     for (const s of [-1, 1]) {
       const x = s * (R + 24);
       rock.moveTo(x, -34);
@@ -120,9 +120,9 @@ export function CymbalStrikeFx({ w, h, spec, profile, inverted, pairGap, rFrac, 
       rock.lineTo(x, 34);
       rock.lineTo(x + s * 8, 24);
     }
-    const up = Skia.Path.Make();
-    const down = Skia.Path.Make();
-    const side = Skia.Path.Make();
+    const up = Skia.PathBuilder.Make();
+    const down = Skia.PathBuilder.Make();
+    const side = Skia.PathBuilder.Make();
     for (const k of [1, 2, 3]) {
       const r = R * (0.32 + 0.2 * k);
       up.addArc(Skia.XYWHRect(-r, -r - 30, 2 * r, 2 * r), 215, 110);
@@ -134,7 +134,7 @@ export function CymbalStrikeFx({ w, h, spec, profile, inverted, pairGap, rFrac, 
       }
     }
     // The hi-hats' bottom cymbal (inverted, still on the seat).
-    const bottom = Skia.Path.Make();
+    const bottom = Skia.PathBuilder.Make();
     if (pair) {
       S.xs.forEach((x, i) => {
         const y = (pairGap ?? 0) + surfaceHeight(spec, x);
@@ -145,8 +145,8 @@ export function CymbalStrikeFx({ w, h, spec, profile, inverted, pairGap, rFrac, 
       bottom.close();
     }
     // The hi-hats' pull rod and clutch (the family's drawing defaults).
-    const rod = Skia.Path.Make();
-    const clutch = Skia.Path.Make();
+    const rod = Skia.PathBuilder.Make();
+    const clutch = Skia.PathBuilder.Make();
     if (pair) {
       const top = S.top[N / 2];
       rod.moveTo(0, top - 120);
@@ -155,7 +155,7 @@ export function CymbalStrikeFx({ w, h, spec, profile, inverted, pairGap, rFrac, 
       clutch.addRRect(Skia.RRectXY(Skia.XYWHRect(-19, top - 12, 38, 10), 2, 2));
       clutch.addRRect(Skia.RRectXY(Skia.XYWHRect(-22, (pairGap ?? 0) + spec.rise.mm, 44, 26), 6, 6));
     }
-    return { rest, rock, up, down, side, bottom, rod, clutch };
+    return { rest: rest.build(), rock: rock.build(), up: up.build(), down: down.build(), side: side.build(), bottom: bottom.build(), rod: rod.build(), clutch: clutch.build() };
   }, [S, R, pairGap, pair, spec, T]);
   const plate = useDerivedValue(() => {
     const v = reveal.value;

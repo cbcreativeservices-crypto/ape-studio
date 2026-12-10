@@ -97,7 +97,12 @@ describe('the tape stays drawn while the words talk about it', () => {
     };
   }
   const body = /export function LavCable[\s\S]*?const p = useMemo\(\(\) => \{([\s\S]*?)\n {2}\}, \[view, from, pack/.exec(ART)![1];
-  const FAKE = { XYWHRect: (x: number, y: number, w: number, h: number) => ({ x, y, w, h }), RRectXY: (r: unknown) => r };
+  // 2026-12-09: the art builds with Skia.PathBuilder.Make() … .build(); the fake builder's build() is itself.
+  const FAKE = {
+    XYWHRect: (x: number, y: number, w: number, h: number) => ({ x, y, w, h }),
+    RRectXY: (r: unknown) => r,
+    PathBuilder: { Make: () => { const r = recorder(); return Object.assign(r, { build: () => r }); } },
+  };
   const draw = (loops: { broadcast: boolean; secondary: boolean; spent?: boolean }) =>
     new Function('make', 'Skia', 'CHEST_X', 'NECK_Y', 'BODY_DIMS', 'view', 'from', 'pack', 'loops', 'taut', 'tug', 'standing', body)(recorder, FAKE, CHEST_X, NECK_Y, BODY_DIMS, 'side', { x: CHEST_X + 5, y: NECK_Y + 104, z: 0 }, packAt(true), loops, false, false, true) as Record<string, ReturnType<typeof recorder>>;
 

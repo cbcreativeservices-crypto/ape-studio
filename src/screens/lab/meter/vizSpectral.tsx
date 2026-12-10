@@ -233,9 +233,9 @@ export function SpectrumPatternView(p: {
 
   // Instrument grid: decade gridlines, minor log ticks, dB rules, frame.
   const axes = useMemo(() => {
-    const grid = Skia.Path.Make();
-    const ticks = Skia.Path.Make();
-    const frame = Skia.Path.Make();
+    const grid = Skia.PathBuilder.Make();
+    const ticks = Skia.PathBuilder.Make();
+    const frame = Skia.PathBuilder.Make();
     for (const f of [100, 1000, 10000]) {
       const x = xOf(f);
       grid.moveTo(x, PAD_T);
@@ -264,14 +264,14 @@ export function SpectrumPatternView(p: {
     frame.moveTo(PAD_L, PAD_T);
     frame.lineTo(PAD_L, baseY);
     frame.lineTo(PAD_L + plotW, baseY);
-    return { grid, ticks, frame };
+    return { grid: grid.build(), ticks: ticks.build(), frame: frame.build() };
   }, [w, h, ts]);
 
   // RTA bars — geometry memoized; each bar reads the MAX of 5 sub-samples
   // across its band (band peak-hold, how a real RTA renders narrow lines —
   // otherwise the 96-bar comb would step over the feedback/hum needles).
   const bars = useMemo(() => {
-    const body = Skia.Path.Make();
+    const body = Skia.PathBuilder.Make();
     const xs: number[] = [];
     const ws: number[] = [];
     const tipBase: number[] = [];
@@ -297,14 +297,14 @@ export function SpectrumPatternView(p: {
       spd.push(1.2 + 2.2 * hashN(i * 1.71 + 3));
       phs.push(TAU * hashN(i * 9.13 + 11));
     }
-    return { body, xs, ws, tipBase, dbs, spd, phs };
+    return { body: body.build(), xs, ws, tipBase, dbs, spd, phs };
   }, [p.pattern, w, h, ts]);
   const { xs: barXs, ws: barWs, tipBase: barTipBase, dbs: barDbs, spd: barSpd, phs: barPhs } = bars;
 
   // Per-frame: ONLY the bar tips (≤96 tiny rects) jitter ±1.5 dB on the phase
   // clock — the live-analyzer feel; everything else above is frozen.
   const tips = useDerivedValue(() => {
-    const path = Skia.Path.Make();
+    const path = Skia.PathBuilder.Make();
     const ph = phase.value;
     for (let i = 0; i < barXs.length; i++) {
       const dbV = barDbs[i];
@@ -314,7 +314,7 @@ export function SpectrumPatternView(p: {
       const yTop = PAD_T + ((SPEC_DB_TOP - dbTip) / SPEC_DB_SPAN) * plotH;
       path.addRect(Skia.XYWHRect(barXs[i], yTop, barWs[i], Math.max(0.4, barTipBase[i] - yTop + 0.4)));
     }
-    return path;
+    return path.build();
   }, [phase, bars]);
 
   // Envelope + underfill + peak-of-pattern marker. Dense log sampling PLUS
@@ -326,8 +326,8 @@ export function SpectrumPatternView(p: {
     for (let i = 0; i <= N; i++) freqs.push(F_LO * Math.pow(F_HI / F_LO, i / N));
     for (const f of SPEC_FEATURES) if (f > F_LO && f < F_HI) freqs.push(f);
     freqs.sort((a, b) => a - b);
-    const curve = Skia.Path.Make();
-    const under = Skia.Path.Make();
+    const curve = Skia.PathBuilder.Make();
+    const under = Skia.PathBuilder.Make();
     let peakF = F_LO;
     let peakDb = -999;
     for (let i = 0; i < freqs.length; i++) {
@@ -353,7 +353,7 @@ export function SpectrumPatternView(p: {
     // The marker sits on the SAME peak the PEAK readout prints (meterEngine.spectrumPeak).
     ({ f: peakF, db: peakDb } = spectrumPeak(p.pattern));
     // Peak annotation: thin marker line up into the label row + a tip wedge.
-    const marker = Skia.Path.Make();
+    const marker = Skia.PathBuilder.Make();
     const px = xOf(peakF);
     const py = yOf(peakDb);
     marker.moveTo(px, py - 3 * ts);
@@ -362,7 +362,7 @@ export function SpectrumPatternView(p: {
     marker.lineTo(px, py + 0.5 * ts);
     marker.lineTo(px + 2.6 * ts, py - 3 * ts);
     marker.close();
-    return { curve, under, marker, peakF, px };
+    return { curve: curve.build(), under: under.build(), marker: marker.build(), peakF, px };
   }, [p.pattern, w, h, ts]);
 
   const markerColor = p.pattern === 'feedback' ? ACCENT_RED : WAVE;
@@ -500,9 +500,9 @@ export function SpectrogramPatternView(p: {
   }, [p.pattern, w, h, ts]);
 
   const frame = useMemo(() => {
-    const path = Skia.Path.Make();
+    const path = Skia.PathBuilder.Make();
     path.addRect(Skia.XYWHRect(plotX, plotY, plotW, plotH));
-    return path;
+    return path.build();
   }, [w, h, ts]);
   const plotRect = useMemo(() => Skia.XYWHRect(plotX, plotY, plotW, plotH), [w, h]);
 
@@ -519,34 +519,34 @@ export function SpectrogramPatternView(p: {
   }, [phase, w, h, ts]);
   // Fixed NOW marker at the right edge (scroll mode).
   const nowLine = useMemo(() => {
-    const path = Skia.Path.Make();
+    const path = Skia.PathBuilder.Make();
     path.moveTo(plotX + plotW - ts, plotY);
     path.lineTo(plotX + plotW - ts, plotY + plotH);
-    return path;
+    return path.build();
   }, [w, h, ts]);
 
   const legend = useMemo(() => {
-    const path = Skia.Path.Make();
+    const path = Skia.PathBuilder.Make();
     path.addRect(Skia.XYWHRect(w - LEG_W + 2 * ts, plotY + 8 * ts, 7 * ts, plotH - 16 * ts));
-    return path;
+    return path.build();
   }, [w, h, ts]);
 
   // Per-frame: ONLY the scanning cursor — a snapped live-column highlight
   // band + the sweep line, both on the phase clock.
   const cursorBand = useDerivedValue(() => {
-    const path = Skia.Path.Make();
+    const path = Skia.PathBuilder.Make();
     const u = ((phase.value / TAU) % 1 + 1) % 1;
     const col = Math.min(SG_COLS - 1, Math.floor(u * SG_COLS));
     path.addRect(Skia.XYWHRect(plotX + col * cellW, plotY, cellW, plotH));
-    return path;
+    return path.build();
   }, [phase, w, h, ts]);
   const cursorLine = useDerivedValue(() => {
-    const path = Skia.Path.Make();
+    const path = Skia.PathBuilder.Make();
     const u = ((phase.value / TAU) % 1 + 1) % 1;
     const x = plotX + u * plotW;
     path.moveTo(x, plotY);
     path.lineTo(x, plotY + plotH);
-    return path;
+    return path.build();
   }, [phase, w, h, ts]);
 
   return (
@@ -992,8 +992,8 @@ export function WaterfallView(p: {
       // tall front wall. So depth cum=1 (back) is t=0 and cum=0 (front) is
       // the oldest, most-decayed slice.
       const t = (1 - i / (WF_SLICES - 1)) * tMax;
-      const stroke = Skia.Path.Make();
-      const fill = Skia.Path.Make();
+      const stroke = Skia.PathBuilder.Make();
+      const fill = Skia.PathBuilder.Make();
       fill.moveTo(ox, oy);
       for (let k = 0; k < WF_FREQS.length; k++) {
         const dbV = spec[k] - (60 * t) / rt[k]; // = waterfallSliceDb(o, f, t)
@@ -1016,8 +1016,8 @@ export function WaterfallView(p: {
       // whole lesson — stopped being readable exactly where the decay is.
       const dim = 0.28 * age;
       slices.push({
-        fill,
-        stroke,
+        fill: fill.build(),
+        stroke: stroke.build(),
         // The ridge line rides the SAME ramp as the fill (lifted toward white
         // so the crest still reads as a bright edge). It used to be one fixed
         // white-hot colour, which is what made the whole display look amber
@@ -1080,14 +1080,14 @@ export function WaterfallView(p: {
     // and the recession has to be inferred from the ridges alone. Built from
     // the SAME four corners the slices use — front edge at baseY, back edge
     // shrunk by the per-slice width taper — so it can't disagree with them.
-    const floor = Skia.Path.Make();
+    const floor = Skia.PathBuilder.Make();
     floor.moveTo(geo.xL0, geo.baseY);
     floor.lineTo(geo.xL0 + geo.frontW, geo.baseY);
     floor.lineTo(geo.xL0 + geo.dxTot + geo.frontW * 0.8, geo.baseY - geo.dyTot);
     floor.lineTo(geo.xL0 + geo.dxTot, geo.baseY - geo.dyTot);
     floor.close();
-    const ticks = Skia.Path.Make();
-    const depthGuides = Skia.Path.Make();
+    const ticks = Skia.PathBuilder.Make();
+    const depthGuides = Skia.PathBuilder.Make();
     for (const { f } of WF_FRONT_LABELS) {
       const x = geo.xL0 + lgFrac(f) * geo.frontW;
       ticks.moveTo(x, geo.baseY + 2 * ts);
@@ -1112,7 +1112,7 @@ export function WaterfallView(p: {
     ticks.moveTo(geo.xL0, geo.baseY);
     ticks.lineTo(geo.xL0 + geo.frontW, geo.baseY);
     // 1-second division lines across the floor (labels are RN text below).
-    const timeLines = Skia.Path.Make();
+    const timeLines = Skia.PathBuilder.Make();
     for (const m of geo.timeMarks) {
       timeLines.moveTo(m.x0, m.y);
       timeLines.lineTo(m.x1, m.y);
@@ -1134,7 +1134,7 @@ export function WaterfallView(p: {
     const ay1 = ay0 - geo.dyTot * 0.9;
     // Time now increases TOWARD the viewer (t=0 at the back), so the arrow
     // points down-forward: tail at the back corner, head at the front.
-    const arrow = Skia.Path.Make();
+    const arrow = Skia.PathBuilder.Make();
     arrow.moveTo(ax1, ay1);
     arrow.lineTo(ax0, ay0);
     const angA = Math.atan2(ay0 - ay1, ax0 - ax1);
@@ -1163,7 +1163,7 @@ export function WaterfallView(p: {
     const keyW = 7 * ts;
     const keyX = geo.xL0 - keyW;
     const keyTop = geo.baseY - geo.ampH;
-    const ref = Skia.Path.Make();
+    const ref = Skia.PathBuilder.Make();
     ref.addRect(Skia.XYWHRect(keyX, keyTop, keyW, geo.ampH));
     const dbTickYs: { dbV: number; y: number }[] = [];
     for (const dbV of [0, -20, -40, WF_DB_FLOOR]) {
@@ -1172,13 +1172,13 @@ export function WaterfallView(p: {
     }
     // The ringing frequency's own guide, so the eye can follow the mode from
     // its label at the front edge back to where it starts.
-    const ringGuide = Skia.Path.Make();
+    const ringGuide = Skia.PathBuilder.Make();
     if (geo.ringF != null) {
       const rx0 = geo.xL0 + lgFrac(geo.ringF) * geo.frontW;
       ringGuide.moveTo(rx0, geo.baseY);
       ringGuide.lineTo(geo.xL0 + geo.dxTot + lgFrac(geo.ringF) * geo.frontW * 0.8, geo.baseY - geo.dyTot);
     }
-    return { floor, ticks, depthGuides, ringGuide, timeLines, arrow, ref, keyX, keyW, keyTop, ax0, ay0, ax1, ay1, dbTickYs };
+    return { floor: floor.build(), ticks: ticks.build(), depthGuides: depthGuides.build(), ringGuide: ringGuide.build(), timeLines: timeLines.build(), arrow: arrow.build(), ref: ref.build(), keyX, keyW, keyTop, ax0, ay0, ax1, ay1, dbTickYs };
   }, [geo, ts]);
 
   // Impulse flash: the front slice flares white as each build cycle begins.

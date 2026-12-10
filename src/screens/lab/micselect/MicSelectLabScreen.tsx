@@ -469,7 +469,7 @@ function CurvesStep() {
     if (w <= 0) return null;
     const yOf = (db: number) => 12 + ((8 - db) / 22) * (H - 24);
     const pts = c.pts.map(([x, db]) => [10 + x * (w - 20), yOf(db)] as const);
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     p.moveTo(pts[0][0], pts[0][1]);
     for (let i = 1; i < pts.length - 1; i++) {
       const mx = (pts[i][0] + pts[i + 1][0]) / 2;
@@ -477,7 +477,7 @@ function CurvesStep() {
       p.quadTo(pts[i][0], pts[i][1], mx, my);
     }
     p.lineTo(pts[pts.length - 1][0], pts[pts.length - 1][1]);
-    return p;
+    return p.build();
   }, [w, c]);
 
   const zeroY = 12 + (8 / 22) * (H - 24);

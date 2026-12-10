@@ -75,12 +75,12 @@ const dist = (a: Pt, b: Pt) => Math.hypot(b.u - a.u, b.v - a.v);
 
 /** A tapered limb segment: the hull of two circles. */
 export function capsule(a: Pt, b: Pt, ra: number, rb: number): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   const d = dist(a, b);
   if (d <= Math.abs(ra - rb) + 0.5) {
     const big = ra >= rb ? { c: a, r: ra } : { c: b, r: rb };
     p.addCircle(big.c.u, big.c.v, big.r);
-    return p;
+    return p.build();
   }
   const th = Math.atan2(b.v - a.v, b.u - a.u);
   const ph = Math.acos((ra - rb) / d);
@@ -95,7 +95,7 @@ export function capsule(a: Pt, b: Pt, ra: number, rb: number): SkPath {
   p.lineTo(a2[0], a2[1]);
   p.arcToOval(Skia.XYWHRect(a.u - ra, a.v - ra, ra * 2, ra * 2), (th - ph) * deg, -(360 - 2 * ph * deg), false);
   p.close();
-  return p;
+  return p.build();
 }
 
 export function union(...ps: (SkPath | null)[]): SkPath {
@@ -119,7 +119,7 @@ export function limb(pts: Pt[], rs: number[]): SkPath {
 
 /** A smooth closed outline through points (Catmull-Rom as cubics). */
 export function smooth(points: Pt[], tension = 0.5): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   const n = points.length;
   const at = (i: number) => points[(i + n) % n];
   p.moveTo(points[0].u, points[0].v);
@@ -132,23 +132,23 @@ export function smooth(points: Pt[], tension = 0.5): SkPath {
     p.cubicTo(p1.u + (p2.u - p0.u) * k, p1.v + (p2.v - p0.v) * k, p2.u - (p3.u - p1.u) * k, p2.v - (p3.v - p1.v) * k, p2.u, p2.v);
   }
   p.close();
-  return p;
+  return p.build();
 }
 
 /** An open smooth stroke through points. */
 export function curve(points: Pt[]): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   p.moveTo(points[0].u, points[0].v);
   if (points.length === 2) {
     p.lineTo(points[1].u, points[1].v);
-    return p;
+    return p.build();
   }
   for (let i = 1; i < points.length - 1; i++) {
     const nx = points[i + 1];
     const m = i === points.length - 2 ? nx : pt((points[i].u + nx.u) / 2, (points[i].v + nx.v) / 2);
     p.quadTo(points[i].u, points[i].v, m.u, m.v);
   }
-  return p;
+  return p.build();
 }
 
 type Box = { u0: number; v0: number; u1: number; v1: number };
@@ -204,9 +204,9 @@ function build(p: ProfilePose): Built {
   const deltoid = capsule(pt(s.u - 6, s.v - 10), pt(s.u + 4, s.v + 40), 58, 52);
   // The near sleeve's root melts into the shirt: no contour over the deltoid
   // (the shirt body's outline is the shoulder line), and the body's light.
-  const root = make();
+  const root = Skia.PathBuilder.Make();
   root.addCircle(s.u, s.v + 18, 66);
-  const lines = make();
+  const lines = Skia.PathBuilder.Make();
   // The collar and the placket, a cuff on each arm.
   lines.addPath(curve([pt(n.u - 40, n.v - 4), pt(n.u + 6, n.v + 20), pt(n.u + 40, n.v - 2)]));
   lines.addPath(curve([pt(n.u + 60, n.v + 40), pt(n.u + 88, n.v + 160), pt(n.u + 78, n.v + 300)]));
@@ -218,8 +218,8 @@ function build(p: ProfilePose): Built {
     return curve([pt(c.u - Math.cos(a) * r, c.v - Math.sin(a) * r), pt(c.u + Math.cos(a) * r, c.v + Math.sin(a) * r)]);
   };
   void cuff; // no cuff seam stroke (owner 2026-10-10: a line across the sleeve read as a welt)
-  const shadow = make();
-  shadow.addOval(Skia.XYWHRect(h.u - 260, p.floor - 20, 600, 40));
+  const shadow = Skia.PathBuilder.Make();
+  shadow.addOval(Skia.XYWHRect(h.u - 260, p.floor - 20, 600, 40), false, 1);
   // The shoulder strap (an accordion's, figure pass 2 2026-10-15): from the
   // instrument's top corner UP the front of the chest, OVER the top of the
   // shoulder (lying on the trapezius, not floating above it) and DOWN the
@@ -233,17 +233,17 @@ function build(p: ProfilePose): Built {
   return {
     far: [mass(legFar, TROUSER, TROUSER_RIM), mass(armFar, SHIRT_FAR, SHIRT_RIM)],
     body: [mass(union(pelvis, legNear), TROUSER, TROUSER_RIM), mass(union(torso, deltoid), SHIRT, SHIRT_RIM)],
-    near: [{ ...mass(armNear, SHIRT, SHIRT_RIM), light: boxOf(union(torso, deltoid)), root, soft: torso, seam: sewnIn(s, p.elbowNear) }],
+    near: [{ ...mass(armNear, SHIRT, SHIRT_RIM), light: boxOf(union(torso, deltoid)), root: root.build(), soft: torso, seam: sewnIn(s, p.elbowNear) }],
     shoes: [
       { path: shoe(p.ankleFar, p.floor), far: true },
       { path: shoe(p.ankleNear, p.floor), far: false },
     ],
-    lines,
+    lines: lines.build(),
     // The head joined to the collar by its neck: the SHARED figure head
     // (PlayerFigure headProfile, facing +u), one skin silhouette.
     // …and stopped at the shirt's outline, so the neck goes into the collar (pass 2026-10-15).
     head: intoCollar(figureHeadProfile(p.head.c, p.head.r, p.neck.v - 10, 1), torso),
-    shadow,
+    shadow: shadow.build(),
     strap,
   };
 }
@@ -259,13 +259,13 @@ function build(p: ProfilePose): Built {
 function sewnIn(s: Pt, e: Pt): SkPath {
   const ax = Math.atan2(e.v - s.v, e.u - s.u);
   const A = (al: number, ac: number) => pt(s.u + Math.cos(ax) * al - Math.sin(ax) * ac, s.v + Math.sin(ax) * al + Math.cos(ax) * ac);
-  const out = make();
+  const out = Skia.PathBuilder.Make();
   out.addPath(curve([A(34, -50), A(-4, -46), A(-30, -24), A(-36, 0), A(-30, 24), A(-4, 46), A(34, 50)]));
   // The folds: on the side of the arm toward the chest (+u, the way the figure faces).
   const f = -Math.sin(ax) >= 0 ? 1 : -1;
   out.addPath(curve([A(40, 46 * f), A(90, 34 * f), A(140, 26 * f)]));
   out.addPath(curve([A(64, 50 * f), A(120, 42 * f)]));
-  return out;
+  return out.build();
 }
 
 const cache = new WeakMap<ProfilePose, Built>();

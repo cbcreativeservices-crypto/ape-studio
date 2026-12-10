@@ -37,9 +37,9 @@ const make = (): SkPath => Skia.Path.Make();
  *  height below the pavement. */
 export function Roadway({ view, x0, x1, z0, z1, floor }: { view: ViewId; x0: number; x1: number; z0: number; z1: number; floor: number }) {
   const p = useMemo(() => {
-    const road = make();
-    const kerb = make();
-    const lane = make();
+    const road = Skia.PathBuilder.Make();
+    const kerb = Skia.PathBuilder.Make();
+    const lane = Skia.PathBuilder.Make();
     if (view === 'top') {
       road.addRect(Skia.XYWHRect(x0, z0, x1 - x0, z1 - z0));
       kerb.addRect(Skia.XYWHRect(x1 - 150, z0, 150, z1 - z0));
@@ -52,7 +52,7 @@ export function Roadway({ view, x0, x1, z0, z1, floor }: { view: ViewId; x0: num
       road.addRect(Skia.XYWHRect(x0, floor + 150, x1 - x0, 260));
       kerb.addRect(Skia.XYWHRect(x1 - 150, floor, 150, 410));
     }
-    return { road, kerb, lane };
+    return { road: road.build(), kerb: kerb.build(), lane: lane.build() };
   }, [view, x0, x1, z0, z1, floor]);
   const b = p.road.getBounds();
   return (
@@ -95,23 +95,23 @@ const FUR_R = 58;
 const HEAD_U = -MIC.r;
 
 function ball(r: number): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   p.addCircle(HEAD_U + 6, 0, r);
-  return p;
+  return p.build();
 }
 function foamCells(r: number): SkPath {
   const rnd = seeded(41);
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   for (let k = 0; k < 90; k++) {
     const a = rnd() * Math.PI * 2;
     const q = Math.sqrt(rnd()) * (r - 4);
     p.addCircle(HEAD_U + 6 + Math.cos(a) * q, Math.sin(a) * q, 1.2 + rnd() * 1.6);
   }
-  return p;
+  return p.build();
 }
 function furStrands(r: number): SkPath {
   const rnd = seeded(17);
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   for (let k = 0; k < 150; k++) {
     const a = rnd() * Math.PI * 2;
     const r0 = r * (0.62 + rnd() * 0.2);
@@ -122,11 +122,11 @@ function furStrands(r: number): SkPath {
     p.moveTo(x0, y0);
     p.quadTo(x0 + Math.cos(a) * l * 0.6 + 6, y0 + Math.sin(a) * l * 0.6, x0 + Math.cos(a) * l + 10 + rnd() * 6, y0 + Math.sin(a) * l);
   }
-  return p;
+  return p.build();
 }
 /** Streamlines from the left, bending round a body of radius `r`. */
 function streamlines(r: number): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   for (const v of [-118, -82, -46, 46, 82, 118]) {
     const s = Math.sign(v);
     const near = Math.abs(v) < r + 30;
@@ -136,20 +136,20 @@ function streamlines(r: number): SkPath {
     else p.lineTo(HEAD_U + r + 70, v);
     p.lineTo(262, v);
   }
-  return p;
+  return p.build();
 }
 function arrowHeads(): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   for (const v of [-118, -46, 46, 118]) {
     p.moveTo(-262, v - 9);
     p.lineTo(-250, v);
     p.lineTo(-262, v + 9);
   }
-  return p;
+  return p.build();
 }
 /** The illustrative curls at the capsule (0–3): never a level. */
 function curls(n: number): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   const at = [
     [HEAD_U - 10, -12],
     [HEAD_U + 14, 16],
@@ -160,7 +160,7 @@ function curls(n: number): SkPath {
     p.addArc(Skia.XYWHRect(cx - 9, cy - 9, 18, 18), 0, 300);
     p.addArc(Skia.XYWHRect(cx - 4, cy - 4, 8, 8), 60, 260);
   }
-  return p;
+  return p.build();
 }
 
 export function HandheldWindArt({ cover, site }: { cover: ReporterCover; site: ReporterSite }) {
@@ -206,9 +206,9 @@ export function HandheldWindArt({ cover, site }: { cover: ReporterCover; site: R
 const BACK = { u0: -1400, u1: 1400, v0: -900, v1: 900 };
 
 function area(u0: number, v0: number, u1: number, v1: number): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   p.addRect(Skia.XYWHRect(u0, v0, u1 - u0, v1 - v0));
-  return p;
+  return p.build();
 }
 
 /** An open street: a row of plain fronts, the pavement, the kerb, a lane line. */
@@ -232,13 +232,13 @@ function StreetBack() {
       }
       u += w;
     }
-    const lane = make();
+    const lane = Skia.PathBuilder.Make();
     for (let x = BACK.u0; x < BACK.u1; x += 150) lane.addRect(Skia.XYWHRect(x, 196, 90, 9));
-    const lamp = make();
+    const lamp = Skia.PathBuilder.Make();
     lamp.addRect(Skia.XYWHRect(-247, -300, 7, PAVE + 300));
     lamp.addRect(Skia.XYWHRect(-247, -300, 62, 6));
     lamp.addRect(Skia.XYWHRect(-197, -298, 20, 11));
-    return { sky: area(BACK.u0, BACK.v0, BACK.u1, PAVE), pave: area(BACK.u0, PAVE, BACK.u1, KERB), kerb: area(BACK.u0, KERB, BACK.u1, KERB + 9), road: area(BACK.u0, KERB + 9, BACK.u1, BACK.v1), fronts, panes, lit, lane, lamp, roadTop: KERB + 9 };
+    return { sky: area(BACK.u0, BACK.v0, BACK.u1, PAVE), pave: area(BACK.u0, PAVE, BACK.u1, KERB), kerb: area(BACK.u0, KERB, BACK.u1, KERB + 9), road: area(BACK.u0, KERB + 9, BACK.u1, BACK.v1), fronts, panes, lit, lane: lane.build(), lamp: lamp.build(), roadTop: KERB + 9 };
   }, []);
   return (
     <Group>
@@ -264,7 +264,7 @@ function StreetBack() {
 function DoorwayBack() {
   const g = useMemo(() => {
     const DOOR = { u0: -215, u1: 95, top: -188, foot: 160 };
-    const courses = make();
+    const courses = Skia.PathBuilder.Make();
     for (let v = BACK.v0, row = 0; v < DOOR.foot; v += 30, row++) {
       courses.moveTo(BACK.u0, v);
       courses.lineTo(BACK.u1, v);
@@ -275,12 +275,12 @@ function DoorwayBack() {
     }
     const frame = area(DOOR.u0 - 18, DOOR.top - 6, DOOR.u1 + 18, DOOR.foot);
     const door = area(DOOR.u0, DOOR.top, DOOR.u1, DOOR.foot);
-    const panels = make();
+    const panels = Skia.PathBuilder.Make();
     for (const [u0, u1] of [[DOOR.u0 + 26, DOOR.u0 + 142], [DOOR.u0 + 168, DOOR.u1 - 26]] as const) {
       panels.addRect(Skia.XYWHRect(u0, DOOR.top + 30, u1 - u0, 120));
       panels.addRect(Skia.XYWHRect(u0, DOOR.top + 176, u1 - u0, 148));
     }
-    return { wall: area(BACK.u0, BACK.v0, BACK.u1, DOOR.foot), courses, frame, door, panels, lintel: area(DOOR.u0 - 44, DOOR.top - 44, DOOR.u1 + 44, DOOR.top - 6), step: area(DOOR.u0 - 44, DOOR.foot, DOOR.u1 + 44, DOOR.foot + 24), ground: area(BACK.u0, DOOR.foot + 24, BACK.u1, BACK.v1), walk: area(BACK.u0, DOOR.foot, BACK.u1, DOOR.foot + 24) };
+    return { wall: area(BACK.u0, BACK.v0, BACK.u1, DOOR.foot), courses: courses.build(), frame, door, panels: panels.build(), lintel: area(DOOR.u0 - 44, DOOR.top - 44, DOOR.u1 + 44, DOOR.top - 6), step: area(DOOR.u0 - 44, DOOR.foot, DOOR.u1 + 44, DOOR.foot + 24), ground: area(BACK.u0, DOOR.foot + 24, BACK.u1, BACK.v1), walk: area(BACK.u0, DOOR.foot, BACK.u1, DOOR.foot + 24) };
   }, []);
   return (
     <Group>
@@ -303,7 +303,7 @@ function WaterfrontBack() {
     const rnd = seeded(61);
     const HORIZON = 34;
     const DECK = 214;
-    const waves = make();
+    const waves = Skia.PathBuilder.Make();
     for (let k = 0; k < 230; k++) {
       const u = BACK.u0 + rnd() * (BACK.u1 - BACK.u0);
       const d = rnd();
@@ -312,16 +312,16 @@ function WaterfrontBack() {
       waves.moveTo(u - half, v);
       waves.quadTo(u, v - 3 - d * 3, u + half, v);
     }
-    const rail = make();
+    const rail = Skia.PathBuilder.Make();
     rail.addRect(Skia.XYWHRect(BACK.u0, 160, BACK.u1 - BACK.u0, 8));
     rail.addRect(Skia.XYWHRect(BACK.u0, 186, BACK.u1 - BACK.u0, 5));
     for (let u = BACK.u0; u < BACK.u1; u += 130) rail.addRect(Skia.XYWHRect(u, 160, 8, DECK - 160));
-    const planks = make();
+    const planks = Skia.PathBuilder.Make();
     for (const v of [DECK + 14, DECK + 34, DECK + 62, DECK + 100]) {
       planks.moveTo(BACK.u0, v);
       planks.lineTo(BACK.u1, v);
     }
-    return { sky: area(BACK.u0, BACK.v0, BACK.u1, HORIZON + 1), water: area(BACK.u0, HORIZON, BACK.u1, DECK), deck: area(BACK.u0, DECK, BACK.u1, BACK.v1), waves, rail, planks, horizon: HORIZON, deckTop: DECK };
+    return { sky: area(BACK.u0, BACK.v0, BACK.u1, HORIZON + 1), water: area(BACK.u0, HORIZON, BACK.u1, DECK), deck: area(BACK.u0, DECK, BACK.u1, BACK.v1), waves: waves.build(), rail: rail.build(), planks: planks.build(), horizon: HORIZON, deckTop: DECK };
   }, []);
   return (
     <Group>

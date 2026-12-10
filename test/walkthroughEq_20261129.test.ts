@@ -1108,7 +1108,7 @@ describe('12. the owner-approved rewrites (2026-11-30; rule 35 and the GAIN / Q 
     // HIGH-PASS locks both (ignoredBy), and its line runs off the graph's floor (fxAnim, owner 2026-12-01).
     assert.match(EQ, /if \(id === EQ_GAIN && pass\) return/);
     assert.match(EQ, /if \(id === EQ_Q && v\[EQ_TYPE\] === EQ_BAND_TYPES\.highPass\) return/);
-    assert.match(ANIM, /if \(pen\) line\.lineTo\(pt\.x, pb\);/);
+    assert.match(ANIM, /if \(pen\) lineB?\.lineTo\(pt\.x, pb\);/);
   });
 });
 

@@ -25,14 +25,14 @@ export function ep(view: ViewId, e: Vec3): Pt {
 }
 
 export function poly(pts: Pt[], close = true): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   pts.forEach(([x, y], i) => (i === 0 ? p.moveTo(x, y) : p.lineTo(x, y)));
   if (close) p.close();
-  return p;
+  return p.build();
 }
 /** A smooth closed curve through the points (quadratic midpoints). */
 export function smooth(pts: Pt[]): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   const n = pts.length;
   const mid = (i: number): Pt => [(pts[i][0] + pts[(i + 1) % n][0]) / 2, (pts[i][1] + pts[(i + 1) % n][1]) / 2];
   const m0 = mid(n - 1);
@@ -42,36 +42,36 @@ export function smooth(pts: Pt[]): SkPath {
     p.quadTo(pts[i][0], pts[i][1], m[0], m[1]);
   }
   p.close();
-  return p;
+  return p.build();
 }
 /** A smooth OPEN curve through the points. */
 export function curve(pts: Pt[]): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   p.moveTo(pts[0][0], pts[0][1]);
   if (pts.length === 2) {
     p.lineTo(pts[1][0], pts[1][1]);
-    return p;
+    return p.build();
   }
   for (let i = 1; i < pts.length - 1; i++) {
     const m: Pt = i === pts.length - 2 ? pts[i + 1] : [(pts[i][0] + pts[i + 1][0]) / 2, (pts[i][1] + pts[i + 1][1]) / 2];
     p.quadTo(pts[i][0], pts[i][1], m[0], m[1]);
   }
-  return p;
+  return p.build();
 }
 export function rr(x0: number, y0: number, x1: number, y1: number, r: number): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   p.addRRect(Skia.RRectXY(Skia.XYWHRect(Math.min(x0, x1), Math.min(y0, y1), Math.abs(x1 - x0), Math.abs(y1 - y0)), r, r));
-  return p;
+  return p.build();
 }
 export function oval(cx: number, cy: number, rx: number, ry: number): SkPath {
-  const p = make();
-  p.addOval(Skia.XYWHRect(cx - rx, cy - ry, rx * 2, ry * 2));
-  return p;
+  const p = Skia.PathBuilder.Make();
+  p.addOval(Skia.XYWHRect(cx - rx, cy - ry, rx * 2, ry * 2), false, 1);
+  return p.build();
 }
 export function circ(cx: number, cy: number, r: number): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   p.addCircle(cx, cy, r);
-  return p;
+  return p.build();
 }
 
 /** Convex hull (monotone chain), counter-clockwise. */

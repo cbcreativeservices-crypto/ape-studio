@@ -36,6 +36,7 @@ type Wrapper = { ref?: Deletable | null };
 type Maker = (...args: unknown[]) => unknown;
 type SkiaLike = {
   Path?: Record<string, unknown>;
+  PathBuilder?: Record<string, unknown>;
   Paint?: Maker;
   __apeReclaim?: boolean;
 };
@@ -126,6 +127,46 @@ export function installSkiaWebReclaim(skia: unknown, Registry?: RegistryCtor): b
         releaseSkiaRef(sample?.ref);
       } catch {
         // no sample path: copies stay untracked, the makers are still covered
+      }
+    }
+    did = true;
+  }
+
+  // PATH BUILDERS (2026-12-09, [MD:D91]): the labs now build their paths with
+  // `Skia.PathBuilder.Make() … .build()` (react-native-skia 2.6 deprecates the
+  // mutating SkPath methods). A builder owns a CanvasKit PathBuilder, and every
+  // `build()` / `detach()` hands out a new path that owns another one: both are
+  // watched, exactly as the paths above.
+  const builders = api.PathBuilder;
+  if (builders && typeof builders === 'object') {
+    const names = new Set<string>(Object.keys(builders));
+    const proto = Object.getPrototypeOf(builders) as object | null;
+    if (proto && proto !== Object.prototype) for (const n of Object.getOwnPropertyNames(proto)) names.add(n);
+    names.delete('constructor');
+    const make = typeof builders.Make === 'function' ? (builders.Make as Maker) : null;
+    for (const name of names) {
+      const fn = builders[name];
+      if (typeof fn !== 'function') continue;
+      const orig = fn as Maker;
+      builders[name] = (...args: unknown[]) => track(orig.apply(builders, args));
+    }
+    if (make) {
+      try {
+        const sample = make.apply(builders, []) as Wrapper;
+        const bproto = sample && typeof sample === 'object' ? (Object.getPrototypeOf(sample) as Record<string, unknown> | null) : null;
+        if (bproto && bproto !== Object.prototype && !bproto.__apeBuildTracked) {
+          for (const m of ['build', 'detach']) {
+            if (typeof bproto[m] !== 'function') continue;
+            const orig = bproto[m] as (this: unknown, ...args: unknown[]) => unknown;
+            bproto[m] = function (this: unknown, ...args: unknown[]) {
+              return track(orig.apply(this, args));
+            };
+          }
+          bproto.__apeBuildTracked = true;
+        }
+        releaseSkiaRef(sample?.ref);
+      } catch {
+        // no sample builder: the makers are still covered
       }
     }
     did = true;

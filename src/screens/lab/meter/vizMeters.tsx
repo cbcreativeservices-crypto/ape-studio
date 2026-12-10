@@ -264,14 +264,14 @@ function BrushedPanel({ w, h, r = 12, s = 1 }: { w: number; h: number; r?: numbe
   // `s` = the stage text scale (parity pass 2026-09-26): corner radius, streak
   // pitch and edge stroke grow with the zoomed drawing; 1 everywhere else.
   const paths = useMemo(() => {
-    const base = Skia.Path.Make();
+    const base = Skia.PathBuilder.Make();
     base.addRRect(Skia.RRectXY(Skia.XYWHRect(0, 0, w, h), r * s, r * s));
-    const streaks = Skia.Path.Make();
+    const streaks = Skia.PathBuilder.Make();
     for (let y = 3 * s; y < h; y += 3 * s) {
       streaks.moveTo(2 * s, y);
       streaks.lineTo(w - 2 * s, y);
     }
-    return { base, streaks };
+    return { base: base.build(), streaks: streaks.build() };
   }, [w, h, r, s]);
   return (
     <>
@@ -398,7 +398,7 @@ export function WaveformView(p: {
     // Silence columns collapse onto the center line (or the DC line when
     // dcOffset ≠ 0 — that IS the module's lesson); the envelope stroke below
     // keeps that flat line visible.
-    const body = Skia.Path.Make();
+    const body = Skia.PathBuilder.Make();
     body.moveTo(gut + 0.5 * colW, yOf(topA[0]));
     for (let c = 1; c < cols; c++) body.lineTo(gut + (c + 0.5) * colW, yOf(topA[c]));
     for (let c = cols - 1; c >= 0; c--) body.lineTo(gut + (c + 0.5) * colW, yOf(botA[c]));
@@ -421,7 +421,7 @@ export function WaveformView(p: {
       addRuns(clB, yOf(-1));
     }
     // dB gridlines: linear-amplitude positions of −6 / −12 / −24 dBFS.
-    const grid = Skia.Path.Make();
+    const grid = Skia.PathBuilder.Make();
     for (const d of [-6, -12, -24]) {
       const a = Math.pow(10, d / 20);
       for (const s2 of [1, -1]) {
@@ -429,7 +429,7 @@ export function WaveformView(p: {
         grid.lineTo(w, yOf(a * s2));
       }
     }
-    const rails = Skia.Path.Make();
+    const rails = Skia.PathBuilder.Make();
     rails.moveTo(gut > 0 ? gut - 4 * ts : 0, yOf(1));
     rails.lineTo(w, yOf(1));
     rails.moveTo(gut > 0 ? gut - 4 * ts : 0, yOf(-1));
@@ -437,7 +437,7 @@ export function WaveformView(p: {
     // Is the signal actually clipping right now? (owner 2026-08-05: whole
     // waveform goes red while clipping, back to the MIDI ramp when under.)
     const clipping = clT.some(Boolean) || clB.some(Boolean);
-    return { body, caps, grid, rails, stats, clipping };
+    return { body: body.build(), caps, grid: grid.build(), rails: rails.build(), stats, clipping };
   }, [R, gain, dc, inv, showClip, w, h, ts, gut]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Playhead sweeping the loop on the phase clock (the ONLY per-frame path).
@@ -447,14 +447,14 @@ export function WaveformView(p: {
     // The flag starts BELOW the PK/RMS/CF and DC lines (Signal Detective
     // grading 2026-10-16: the sweeping flag crossed the stat text).
     const y0 = (p.plain ? 3 : 31) * ts;
-    const pth = Skia.Path.Make();
+    const pth = Skia.PathBuilder.Make();
     pth.moveTo(x, y0);
     pth.lineTo(x, h - 3 * ts);
     pth.moveTo(x - 4.5 * ts, y0);
     pth.lineTo(x + 4.5 * ts, y0);
     pth.lineTo(x, y0 + 7 * ts);
     pth.close();
-    return pth;
+    return pth.build();
   }, [p.phase, w, h, ts, gut, p.plain]);
 
   const st = S.stats;
@@ -654,7 +654,7 @@ export function PeakMeterView(p: {
       unlit[z].addRect(Skia.XYWHRect(colLx, y, colWpx, segH - segGap));
       unlit[z].addRect(Skia.XYWHRect(colRx, y, colWpx, segH - segGap));
     }
-    const ticks = Skia.Path.Make();
+    const ticks = Skia.PathBuilder.Make();
     for (const d of [0, -3, -6, -12, -20, -30, -40, -50, -60]) {
       const y = yDb(d);
       ticks.moveTo(colLx + colWpx + 3 * ts, y);
@@ -662,11 +662,11 @@ export function PeakMeterView(p: {
       ticks.moveTo(colRx - 8 * ts, y);
       ticks.lineTo(colRx - 3 * ts, y);
     }
-    const well = Skia.Path.Make();
+    const well = Skia.PathBuilder.Make();
     well.addRRect(Skia.RRectXY(Skia.XYWHRect(wellX - 8 * ts, wellY - 8 * ts, wellW + 16 * ts, wellH + 16 * ts), 8 * ts, 8 * ts));
-    const lamp = Skia.Path.Make();
+    const lamp = Skia.PathBuilder.Make();
     lamp.addRRect(Skia.RRectXY(Skia.XYWHRect(w / 2 - 26 * ts, 8 * ts, 52 * ts, 15 * ts), 4 * ts, 4 * ts));
-    return { unlit, ticks, well, lamp };
+    return { unlit, ticks: ticks.build(), well: well.build(), lamp: lamp.build() };
   }, [w, h, ts]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const envL = E.envL;
@@ -715,7 +715,7 @@ export function PeakMeterView(p: {
   // OVER lamp opacity — 5 fixed animated bindings, worklet-only.
   const litGreen = useDerivedValue(() => {
     const idx = Math.min(RES - 1, Math.floor(frac01(p.phase.value) * RES));
-    const pth = Skia.Path.Make();
+    const pth = Skia.PathBuilder.Make();
     const lv: [number, number] = livePeak ? [liveEnv.value, liveEnv.value] : [envL[idx], envR[idx]];
     const xs: [number, number] = [colLx, colRx];
     for (let ch = 0; ch < 2; ch++) {
@@ -727,12 +727,12 @@ export function PeakMeterView(p: {
         pth.addRect(Skia.XYWHRect(xs[ch], barBot - ((hi + 60) / 60) * span, colWpx, segH - segGap));
       }
     }
-    return pth;
+    return pth.build();
   }, [p.phase, envL, envR, livePeak, liveEnv]);
 
   const litAmber = useDerivedValue(() => {
     const idx = Math.min(RES - 1, Math.floor(frac01(p.phase.value) * RES));
-    const pth = Skia.Path.Make();
+    const pth = Skia.PathBuilder.Make();
     const lv: [number, number] = livePeak ? [liveEnv.value, liveEnv.value] : [envL[idx], envR[idx]];
     const xs: [number, number] = [colLx, colRx];
     for (let ch = 0; ch < 2; ch++) {
@@ -745,12 +745,12 @@ export function PeakMeterView(p: {
         pth.addRect(Skia.XYWHRect(xs[ch], barBot - ((hi + 60) / 60) * span, colWpx, segH - segGap));
       }
     }
-    return pth;
+    return pth.build();
   }, [p.phase, envL, envR, livePeak, liveEnv]);
 
   const litRed = useDerivedValue(() => {
     const idx = Math.min(RES - 1, Math.floor(frac01(p.phase.value) * RES));
-    const pth = Skia.Path.Make();
+    const pth = Skia.PathBuilder.Make();
     const lv: [number, number] = livePeak ? [liveEnv.value, liveEnv.value] : [envL[idx], envR[idx]];
     const xs: [number, number] = [colLx, colRx];
     for (let ch = 0; ch < 2; ch++) {
@@ -762,17 +762,17 @@ export function PeakMeterView(p: {
         pth.addRect(Skia.XYWHRect(xs[ch], barBot - ((hi + 60) / 60) * span, colWpx, segH - segGap));
       }
     }
-    return pth;
+    return pth.build();
   }, [p.phase, envL, envR, livePeak, liveEnv]);
 
   const caps = useDerivedValue(() => {
     const idx = Math.min(RES - 1, Math.floor(frac01(p.phase.value) * RES));
-    const pth = Skia.Path.Make();
+    const pth = Skia.PathBuilder.Make();
     const hL = Math.max(-59, Math.min(0.4, livePeak ? lHold.value : holdL[idx]));
     const hR = Math.max(-59, Math.min(0.4, livePeak ? lHold.value : holdR[idx]));
     pth.addRect(Skia.XYWHRect(colLx, barBot - ((hL + 60) / 60) * span - 1.2 * ts, colWpx, 2.4 * ts));
     pth.addRect(Skia.XYWHRect(colRx, barBot - ((hR + 60) / 60) * span - 1.2 * ts, colWpx, 2.4 * ts));
-    return pth;
+    return pth.build();
   }, [p.phase, holdL, holdR, livePeak]);
 
   const overO = useDerivedValue(() => {
@@ -987,9 +987,9 @@ export function VuMeterView(p: {
     }
     // Printed arc along the tick base: black −20..0, then the RED zone wedge.
     const oval = Skia.XYWHRect(cx - (R + 2 * ts), py - (R + 2 * ts), 2 * (R + 2 * ts), 2 * (R + 2 * ts));
-    const arcB = Skia.Path.Make();
+    const arcB = Skia.PathBuilder.Make();
     arcB.addArc(oval, angDb(-20) / DEG - 90, (angDb(0) - angDb(-20)) / DEG);
-    const wedge = Skia.Path.Make();
+    const wedge = Skia.PathBuilder.Make();
     const rO = R + 11 * ts;
     const rI = R + 2 * ts;
     const oO = Skia.XYWHRect(cx - rO, py - rO, 2 * rO, 2 * rO);
@@ -1007,14 +1007,14 @@ export function VuMeterView(p: {
     wedge.arcToOval(oI, a1, a0 - a1, false);
     wedge.close();
     // Bezel + face plates.
-    const outer = Skia.Path.Make();
+    const outer = Skia.PathBuilder.Make();
     outer.addRRect(Skia.RRectXY(Skia.XYWHRect(0, 0, w, h), 14 * ts, 14 * ts));
-    const face = Skia.Path.Make();
+    const face = Skia.PathBuilder.Make();
     face.addRRect(Skia.RRectXY(Skia.XYWHRect(fx, fy, fw, fh), 8 * ts, 8 * ts));
-    const topShade = Skia.Path.Make();
+    const topShade = Skia.PathBuilder.Make();
     topShade.addRect(Skia.XYWHRect(fx, fy, fw, 14 * ts));
     // Diagonal glass sheen band.
-    const sheen = Skia.Path.Make();
+    const sheen = Skia.PathBuilder.Make();
     sheen.moveTo(fx + fw * 0.58, fy + 2);
     sheen.lineTo(fx + fw * 0.82, fy + 2);
     sheen.lineTo(fx + fw * 0.34, fy + fh - 2);
@@ -1038,7 +1038,7 @@ export function VuMeterView(p: {
     const brMid10 = pt(angDb(-10), R - 15 * ts);
     const brMid5 = pt(angDb(-5), R - 15 * ts);
     const brHigh = pt(angDb(0), R - 15 * ts);
-    return { tickB, tickR, arcB, wedge, outer, face, topShade, sheen, labels, brLow, brMid10, brMid5, brHigh };
+    return { tickB, tickR, arcB: arcB.build(), wedge: wedge.build(), outer: outer.build(), face: face.build(), topShade: topShade.build(), sheen: sheen.build(), labels, brLow, brMid10, brMid5, brHigh };
   }, [w, h, ts]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // ── Precomputed loop series: windowed RMS (needle target) + peak LED ──────
@@ -1146,13 +1146,13 @@ export function VuMeterView(p: {
     const by = py - c * tailR;
     const tx = cx + s * tipR;
     const ty = py - c * tipR;
-    const pth = Skia.Path.Make();
+    const pth = Skia.PathBuilder.Make();
     pth.moveTo(bx + c * wb, by + s * wb);
     pth.lineTo(tx + c * wt, ty + s * wt);
     pth.lineTo(tx - c * wt, ty - s * wt);
     pth.lineTo(bx - c * wb, by - s * wb);
     pth.close();
-    return pth;
+    return pth.build();
   }, [needleRad, ts]);
 
   const needleShadow = useDerivedValue(() => {
@@ -1169,13 +1169,13 @@ export function VuMeterView(p: {
     const by = py - c * tailR + oy;
     const tx = cx + s * tipR + ox;
     const ty = py - c * tipR + oy;
-    const pth = Skia.Path.Make();
+    const pth = Skia.PathBuilder.Make();
     pth.moveTo(bx + c * wb, by + s * wb);
     pth.lineTo(tx + c * wt, ty + s * wt);
     pth.lineTo(tx - c * wt, ty - s * wt);
     pth.lineTo(bx - c * wb, by - s * wb);
     pth.close();
-    return pth;
+    return pth.build();
   }, [needleRad, ts]);
 
   const ledO = useDerivedValue(() => {
@@ -1233,10 +1233,10 @@ export function VuMeterView(p: {
     const c = Math.cos(th);
     const r0 = R + 1 * ts;
     const r1 = R + 12 * ts;
-    const pth = Skia.Path.Make();
+    const pth = Skia.PathBuilder.Make();
     pth.moveTo(cx + s * r0, py - c * r0);
     pth.lineTo(cx + s * r1, py - c * r1);
-    return pth;
+    return pth.build();
   }, [p.phase, needleRad, pkEnabled, pkHoldSecs, LOOP]);
 
   // RESET the white peak-hold marker when the 0-VU reference moves (owner
@@ -1491,36 +1491,36 @@ export function LoudnessView(p: {
   const over = sim.truePeakDbtp > -1;
 
   const G = useMemo(() => {
-    const panel = Skia.Path.Make();
+    const panel = Skia.PathBuilder.Make();
     panel.addRRect(Skia.RRectXY(Skia.XYWHRect(0, 0, w, h), 12 * ts, 12 * ts));
-    const wells = Skia.Path.Make();
+    const wells = Skia.PathBuilder.Make();
     wells.addRRect(Skia.RRectXY(Skia.XYWHRect(mX - 2 * ts, barTop - 2 * ts, barW + 4 * ts, barBot - barTop + 4 * ts), 3 * ts, 3 * ts));
     wells.addRRect(Skia.RRectXY(Skia.XYWHRect(sX - 2 * ts, barTop - 2 * ts, barW + 4 * ts, barBot - barTop + 4 * ts), 3 * ts, 3 * ts));
-    const ticks = Skia.Path.Make();
+    const ticks = Skia.PathBuilder.Make();
     for (const v of [0, -9, -18, -27, -36]) {
       ticks.moveTo(mX - 8 * ts, yL(v));
       ticks.lineTo(mX - 3 * ts, yL(v));
     }
-    const target = Skia.Path.Make();
+    const target = Skia.PathBuilder.Make();
     if (targetLufs != null) {
       target.moveTo(mX - 6 * ts, yL(targetLufs));
       target.lineTo(sX + barW + 6 * ts, yL(targetLufs));
     }
     // History frame + grid + the precomputed short-term polyline.
-    const hFrame = Skia.Path.Make();
+    const hFrame = Skia.PathBuilder.Make();
     hFrame.addRect(Skia.XYWHRect(histX, histTop, histW, histBot - histTop));
-    const hGrid = Skia.Path.Make();
+    const hGrid = Skia.PathBuilder.Make();
     for (const v of [-9, -18, -27]) {
       hGrid.moveTo(histX, yH(v));
       hGrid.lineTo(histX + histW, yH(v));
     }
-    const hTarget = Skia.Path.Make();
+    const hTarget = Skia.PathBuilder.Make();
     if (targetLufs != null) {
       hTarget.moveTo(histX, yH(targetLufs));
       hTarget.lineTo(histX + histW, yH(targetLufs));
     }
-    const poly = Skia.Path.Make();
-    const fill = Skia.Path.Make();
+    const poly = Skia.PathBuilder.Make();
+    const fill = Skia.PathBuilder.Make();
     poly.moveTo(hx(0), yH(sim.short[0]));
     fill.moveTo(hx(0), histBot);
     fill.lineTo(hx(0), yH(sim.short[0]));
@@ -1534,19 +1534,19 @@ export function LoudnessView(p: {
     const lraY = 148 * ts;
     const lo = sim.integratedLufs - sim.lraLu / 2;
     const hi = sim.integratedLufs + sim.lraLu / 2;
-    const lraTrack = Skia.Path.Make();
+    const lraTrack = Skia.PathBuilder.Make();
     lraTrack.moveTo(cX0, lraY);
     lraTrack.lineTo(cX1, lraY);
-    const lraBar = Skia.Path.Make();
+    const lraBar = Skia.PathBuilder.Make();
     lraBar.addRect(Skia.XYWHRect(xLufs(lo), lraY - 3 * ts, Math.max(4 * ts, xLufs(hi) - xLufs(lo)), 6 * ts));
     lraBar.moveTo(xLufs(lo), lraY - 7 * ts);
     lraBar.lineTo(xLufs(lo), lraY + 7 * ts);
     lraBar.moveTo(xLufs(hi), lraY - 7 * ts);
     lraBar.lineTo(xLufs(hi), lraY + 7 * ts);
-    const iTick = Skia.Path.Make();
+    const iTick = Skia.PathBuilder.Make();
     iTick.moveTo(xLufs(sim.integratedLufs), lraY - 8 * ts);
     iTick.lineTo(xLufs(sim.integratedLufs), lraY + 8 * ts);
-    return { panel, wells, ticks, target, hFrame, hGrid, hTarget, poly, fill, lraTrack, lraBar, iTick, lraY };
+    return { panel: panel.build(), wells: wells.build(), ticks: ticks.build(), target: target.build(), hFrame: hFrame.build(), hGrid: hGrid.build(), hTarget: hTarget.build(), poly: poly.build(), fill: fill.build(), lraTrack: lraTrack.build(), lraBar: lraBar.build(), iTick: iTick.build(), lraY };
   }, [w, h, sim, ts, targetLufs]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const mom = sim.momentary;
@@ -1557,28 +1557,28 @@ export function LoudnessView(p: {
     const idx = Math.min(N - 1, Math.floor(frac01(p.phase.value) * N));
     const v = Math.max(-36, Math.min(0, mom[idx]));
     const y = barBot - ((v + 36) / 36) * (barBot - barTop);
-    const pth = Skia.Path.Make();
+    const pth = Skia.PathBuilder.Make();
     pth.addRect(Skia.XYWHRect(mX, y, barW, barBot - y));
-    return pth;
+    return pth.build();
   }, [p.phase, mom]);
 
   const sBar = useDerivedValue(() => {
     const idx = Math.min(N - 1, Math.floor(frac01(p.phase.value) * N));
     const v = Math.max(-36, Math.min(0, sho[idx]));
     const y = barBot - ((v + 36) / 36) * (barBot - barTop);
-    const pth = Skia.Path.Make();
+    const pth = Skia.PathBuilder.Make();
     pth.addRect(Skia.XYWHRect(sX, y, barW, barBot - y));
-    return pth;
+    return pth.build();
   }, [p.phase, sho]);
 
   const barTips = useDerivedValue(() => {
     const idx = Math.min(N - 1, Math.floor(frac01(p.phase.value) * N));
     const vm = Math.max(-36, Math.min(0, mom[idx]));
     const vs = Math.max(-36, Math.min(0, sho[idx]));
-    const pth = Skia.Path.Make();
+    const pth = Skia.PathBuilder.Make();
     pth.addRect(Skia.XYWHRect(mX, barBot - ((vm + 36) / 36) * (barBot - barTop) - ts, barW, 2 * ts));
     pth.addRect(Skia.XYWHRect(sX, barBot - ((vs + 36) / 36) * (barBot - barTop) - ts, barW, 2 * ts));
-    return pth;
+    return pth.build();
   }, [p.phase, mom, sho, ts]);
 
   const cursor = useDerivedValue(() => {
@@ -1587,11 +1587,11 @@ export function LoudnessView(p: {
     const x = histX + (idx / (N - 1)) * histW;
     const v = Math.max(-36, Math.min(0, sho[idx]));
     const y = histBot - ((v + 36) / 36) * (histBot - histTop);
-    const pth = Skia.Path.Make();
+    const pth = Skia.PathBuilder.Make();
     pth.moveTo(x, histTop);
     pth.lineTo(x, histBot);
     pth.addCircle(x, y, 2.4 * ts);
-    return pth;
+    return pth.build();
   }, [p.phase, sho, ts]);
 
   const tpO = useDerivedValue(() => {
@@ -1731,7 +1731,7 @@ export function PhaseMeterView(p: {
     const kk = Rg * 0.52;
     const px = new Array<number>(RES);
     const py2 = new Array<number>(RES);
-    const dots = Skia.Path.Make();
+    const dots = Skia.PathBuilder.Make();
     for (let i = 0; i < RES; i++) {
       const j = Math.floor((i * 512) / RES);
       let gx = ((pair.l[j] - pair.r[j]) / Math.SQRT2) * kk;
@@ -1746,16 +1746,16 @@ export function PhaseMeterView(p: {
       dots.addCircle(px[i], py2[i], 1.35 * ts);
     }
     // Graticule: rings, the 45° L/R axes, the M/S crosshair.
-    const rings = Skia.Path.Make();
+    const rings = Skia.PathBuilder.Make();
     rings.addCircle(cxg, cyg, Rg);
     rings.addCircle(cxg, cyg, Rg * 0.5);
-    const diag = Skia.Path.Make();
+    const diag = Skia.PathBuilder.Make();
     const dd = Rg * 0.707;
     diag.moveTo(cxg - dd, cyg - dd);
     diag.lineTo(cxg + dd, cyg + dd);
     diag.moveTo(cxg + dd, cyg - dd);
     diag.lineTo(cxg - dd, cyg + dd);
-    const cross = Skia.Path.Make();
+    const cross = Skia.PathBuilder.Make();
     cross.moveTo(cxg, cyg - Rg);
     cross.lineTo(cxg, cyg + Rg);
     cross.moveTo(cxg - Rg, cyg);
@@ -1766,14 +1766,14 @@ export function PhaseMeterView(p: {
     zones[0].addRect(Skia.XYWHRect(xOfC(-1), by, xOfC(0) - xOfC(-1) - ts, bh));
     zones[1].addRect(Skia.XYWHRect(xOfC(0), by, xOfC(0.5) - xOfC(0) - ts, bh));
     zones[2].addRect(Skia.XYWHRect(xOfC(0.5), by, xOfC(1) - xOfC(0.5), bh));
-    const track = Skia.Path.Make();
+    const track = Skia.PathBuilder.Make();
     track.addRRect(Skia.RRectXY(Skia.XYWHRect(bx0 - 2 * ts, by - 2 * ts, bx1 - bx0 + 4 * ts, bh + 4 * ts), 3 * ts, 3 * ts));
-    const bticks = Skia.Path.Make();
+    const bticks = Skia.PathBuilder.Make();
     for (const c of [-1, -0.5, 0, 0.5, 1]) {
       bticks.moveTo(xOfC(c), by + bh + 2 * ts);
       bticks.lineTo(xOfC(c), by + bh + 6 * ts);
     }
-    return { corr, px, py: py2, dots, rings, diag, cross, zones, track, bticks };
+    return { corr, px, py: py2, dots: dots.build(), rings: rings.build(), diag: diag.build(), cross: cross.build(), zones, track: track.build(), bticks: bticks.build() };
   }, [p.width01, p.phaseDeg, w, h, ts]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const corr = S.corr;
@@ -1788,25 +1788,25 @@ export function PhaseMeterView(p: {
     if (c < -1) c = -1;
     if (c > 1) c = 1;
     const x = bx0 + ((c + 1) / 2) * (bx1 - bx0);
-    const pth = Skia.Path.Make();
+    const pth = Skia.PathBuilder.Make();
     pth.moveTo(x, by - 4 * ts);
     pth.lineTo(x, by + bh + 4 * ts);
     pth.moveTo(x - 4 * ts, by - 6 * ts);
     pth.lineTo(x + 4 * ts, by - 6 * ts);
     pth.lineTo(x, by - 1 * ts);
     pth.close();
-    return pth;
+    return pth.build();
   }, [p.phase, corr, ts]);
 
   // Phosphor beam: a bright refresh window sweeping the dot cloud.
   const beam = useDerivedValue(() => {
     const j0 = Math.floor(frac01(p.phase.value) * RES);
-    const pth = Skia.Path.Make();
+    const pth = Skia.PathBuilder.Make();
     for (let k = 0; k < 26; k++) {
       const i = (j0 + k) % RES;
       pth.addCircle(ptsX[i], ptsY[i], 1.7 * ts);
     }
-    return pth;
+    return pth.build();
   }, [p.phase, ptsX, ptsY]);
 
   const zoneColor = corr >= 0.5 ? GREEN : corr >= 0 ? AMBER : RED;
@@ -1925,14 +1925,14 @@ export function StereoImageView(p: {
     }
     for (let i = 0; i < BINS; i++) energies[i] /= mx;
     // Dim full-length base fan (static under the animated bright pass).
-    const base = Skia.Path.Make();
+    const base = Skia.PathBuilder.Make();
     for (let i = 0; i < BINS; i++) {
       const a = (-1 + (2 * i) / (BINS - 1)) * 72 * DEG;
       base.moveTo(cx + Math.sin(a) * r0, oy - Math.cos(a) * r0);
       base.lineTo(cx + Math.sin(a) * (r0 + maxLen * energies[i]), oy - Math.cos(a) * (r0 + maxLen * energies[i]));
     }
     // Arc frame.
-    const arcs = Skia.Path.Make();
+    const arcs = Skia.PathBuilder.Make();
     const rA = r0 + maxLen + 6 * ts;
     arcs.addArc(Skia.XYWHRect(cx - rA, oy - rA, 2 * rA, 2 * rA), -162, 144);
     const rH = r0 - 5 * ts;
@@ -1944,20 +1944,20 @@ export function StereoImageView(p: {
     const sd = pair.l.map((v, i) => (v - pair.r[i]) / 2);
     const midN = Math.min(1, rmsOf(m) / 0.45);
     const sideN = Math.min(1, rmsOf(sd) / 0.45);
-    const wells = Skia.Path.Make();
+    const wells = Skia.PathBuilder.Make();
     const rowH = 10 * ts;
     wells.addRRect(Skia.RRectXY(Skia.XYWHRect(msX0, rowM, msX1 - msX0, rowH), 2 * ts, 2 * ts));
     wells.addRRect(Skia.RRectXY(Skia.XYWHRect(msX0, rowS, msX1 - msX0, rowH), 2 * ts, 2 * ts));
     const midW = Math.max(3 * ts, (msX1 - msX0) * midN);
     const sideW = Math.max(3 * ts, (msX1 - msX0) * sideN);
-    const midFill = Skia.Path.Make();
+    const midFill = Skia.PathBuilder.Make();
     midFill.addRRect(Skia.RRectXY(Skia.XYWHRect(msX0, rowM, midW, rowH), 2 * ts, 2 * ts));
-    const sideFill = Skia.Path.Make();
+    const sideFill = Skia.PathBuilder.Make();
     sideFill.addRRect(Skia.RRectXY(Skia.XYWHRect(msX0, rowS, sideW, rowH), 2 * ts, 2 * ts));
-    const capsMs = Skia.Path.Make();
+    const capsMs = Skia.PathBuilder.Make();
     capsMs.addRect(Skia.XYWHRect(msX0 + midW - 2 * ts, rowM, 2.4 * ts, rowH));
     capsMs.addRect(Skia.XYWHRect(msX0 + sideW - 2 * ts, rowS, 2.4 * ts, rowH));
-    return { energies, base, arcs, wells, midFill, sideFill, capsMs };
+    return { energies, base: base.build(), arcs: arcs.build(), wells: wells.build(), midFill: midFill.build(), sideFill: sideFill.build(), capsMs: capsMs.build() };
   }, [p.preset, w, h, ts]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const energies = S.energies;
@@ -1965,14 +1965,14 @@ export function StereoImageView(p: {
   // Animated fan: per-bin shimmer riding the clock (fixed 41 bars, one node).
   const fan = useDerivedValue(() => {
     const ph = p.phase.value;
-    const pth = Skia.Path.Make();
+    const pth = Skia.PathBuilder.Make();
     for (let i = 0; i < 41; i++) {
       const a = (-1 + (2 * i) / 40) * 72 * (Math.PI / 180);
       const e = energies[i] * (0.9 + 0.1 * Math.sin(ph * 2 + i * 0.75));
       pth.moveTo(cx + Math.sin(a) * r0, oy - Math.cos(a) * r0);
       pth.lineTo(cx + Math.sin(a) * (r0 + maxLen * e), oy - Math.cos(a) * (r0 + maxLen * e));
     }
-    return pth;
+    return pth.build();
   }, [p.phase, energies, cx, oy, r0, maxLen]);
 
   const capsO = useDerivedValue(() => {
@@ -2057,7 +2057,7 @@ export function ScopeView(p: {
 
   const S = useMemo(() => {
     // CRT graticule: 10×8 divisions, brighter center axes with 1/5 ticks.
-    const grat = Skia.Path.Make();
+    const grat = Skia.PathBuilder.Make();
     for (let i = 0; i <= 10; i++) {
       const x = sx + (i * sw) / 10;
       grat.moveTo(x, sy);
@@ -2068,12 +2068,12 @@ export function ScopeView(p: {
       grat.moveTo(sx, y);
       grat.lineTo(sx + sw, y);
     }
-    const axes = Skia.Path.Make();
+    const axes = Skia.PathBuilder.Make();
     axes.moveTo(sx, cys);
     axes.lineTo(sx + sw, cys);
     axes.moveTo(cxs, sy);
     axes.lineTo(cxs, sy + sh);
-    const ticksA = Skia.Path.Make();
+    const ticksA = Skia.PathBuilder.Make();
     for (let i = 0; i <= 50; i++) {
       const x = sx + (i * sw) / 50;
       ticksA.moveTo(x, cys - 2.6 * ts);
@@ -2085,7 +2085,7 @@ export function ScopeView(p: {
       ticksA.lineTo(cxs + 2.6 * ts, y);
     }
     // Trace: Y-t sweep, or the X-Y Lissajous figure (X = left, Y = right).
-    const trace = Skia.Path.Make();
+    const trace = Skia.PathBuilder.Make();
     const ptsX = new Array<number>(RES);
     const ptsY = new Array<number>(RES);
     if (!xy) {
@@ -2118,16 +2118,16 @@ export function ScopeView(p: {
       }
     }
     // Screen + bezel plates, trigger marker (normal mode).
-    const bezel = Skia.Path.Make();
+    const bezel = Skia.PathBuilder.Make();
     bezel.addRRect(Skia.RRectXY(Skia.XYWHRect(0, 0, w, h), 16 * ts, 16 * ts));
-    const screen = Skia.Path.Make();
+    const screen = Skia.PathBuilder.Make();
     screen.addRRect(Skia.RRectXY(Skia.XYWHRect(sx - 2 * ts, sy - 2 * ts, sw + 4 * ts, sh + 4 * ts), 10 * ts, 10 * ts));
-    const trig = Skia.Path.Make();
+    const trig = Skia.PathBuilder.Make();
     trig.moveTo(sx + sw - 1 * ts, cys - 4 * ts);
     trig.lineTo(sx + sw - 7 * ts, cys);
     trig.lineTo(sx + sw - 1 * ts, cys + 4 * ts);
     trig.close();
-    return { grat, axes, ticksA, trace, ptsX, ptsY, bezel, screen, trig };
+    return { grat: grat.build(), axes: axes.build(), ticksA: ticksA.build(), trace: trace.build(), ptsX, ptsY, bezel: bezel.build(), screen: screen.build(), trig: trig.build() };
   }, [p.signal, xy, p.width01, p.phaseDeg, w, h, ts]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const bpx = S.ptsX;
@@ -2137,17 +2137,17 @@ export function ScopeView(p: {
   const cursor = useDerivedValue(() => {
     const f = frac01(p.phase.value);
     const x = sx + f * sw;
-    const pth = Skia.Path.Make();
+    const pth = Skia.PathBuilder.Make();
     pth.moveTo(x, sy);
     pth.lineTo(x, sy + sh);
-    return pth;
+    return pth.build();
   }, [p.phase, sx, sy, sw, sh]);
 
   const beam = useDerivedValue(() => {
     const i = Math.min(RES - 1, Math.floor(frac01(p.phase.value) * RES));
-    const pth = Skia.Path.Make();
+    const pth = Skia.PathBuilder.Make();
     pth.addCircle(bpx[i], bpy[i], 2.2 * ts);
-    return pth;
+    return pth.build();
   }, [p.phase, bpx, bpy]);
 
   return (
@@ -2320,20 +2320,20 @@ export function SplDialView(p: {
     const pt = (ang: number, r: number) => ({ x: cx + Math.sin(ang) * r, y: cy - Math.cos(ang) * r });
     // Stroked arc (open) along a single radius between two SPL angles.
     const arcStroke = (spl0: number, spl1: number, r: number) => {
-      const path = Skia.Path.Make();
+      const path = Skia.PathBuilder.Make();
       const a0 = angOf(spl0);
       const a1 = angOf(spl1);
       path.addArc(Skia.XYWHRect(cx - r, cy - r, 2 * r, 2 * r), a0 / DEG - 90, (a1 - a0) / DEG);
-      return path;
+      return path.build();
     };
 
     // A1: dark rounded-rect PLATE (fills the component) + upper cream face plate.
-    const plate = Skia.Path.Make();
+    const plate = Skia.PathBuilder.Make();
     plate.addRRect(Skia.RRectXY(Skia.XYWHRect(0, 0, w, h), plateR, plateR));
-    const face = Skia.Path.Make();
+    const face = Skia.PathBuilder.Make();
     face.addCircle(cx, cy, Rface);
     // Diagonal glass sheen band across the upper face.
-    const sheen = Skia.Path.Make();
+    const sheen = Skia.PathBuilder.Make();
     sheen.moveTo(cx - Rface * 0.5, cy - Rface * 0.92);
     sheen.lineTo(cx + Rface * 0.1, cy - Rface * 0.92);
     sheen.lineTo(cx - Rface * 0.55, cy + Rface * 0.2);
@@ -2377,7 +2377,7 @@ export function SplDialView(p: {
     }
     // STUDIO room-size ticks at 79/82/85, pointing OUTWARD just above the arc
     // (A4: the SM/MD/LG band ticks stay around the arc, no inner ring).
-    const sizeTicks = Skia.Path.Make();
+    const sizeTicks = Skia.PathBuilder.Make();
     for (const s of [79, 82, 85]) {
       const a = angOf(s);
       const q0 = pt(a, Rs + 2 + wArc * 0.5);
@@ -2390,7 +2390,7 @@ export function SplDialView(p: {
     // band already starts exactly at 100 (arcRed = arcStroke(100, …)). Mark it with a
     // heavier, LONGER tick straddling the arc so the red-zone start reads clearly, and
     // print a "100" numeral on the scale (below).
-    const boundaryTick = Skia.Path.Make();
+    const boundaryTick = Skia.PathBuilder.Make();
     {
       const a = angOf(100);
       const b0 = pt(a, Rs - 3);
@@ -2408,10 +2408,10 @@ export function SplDialView(p: {
     const numLabels = [50, 60, 70, 80, 90, 100].map((s) => ({ s, ...numAt(s, Rs - 13) }));
 
     return {
-      plate, face, sheen, arcYellow, arcOrange, arcRed,
+      plate: plate.build(), face: face.build(), sheen: sheen.build(), arcYellow, arcOrange, arcRed,
       arcStudioGray, arcStudioGreen, arcStudioGold, arcSplGray, arcSplGreen,
-      arcSplYellow, arcSplOrange, arcSplRed, majors, minors, sizeTicks,
-      boundaryTick, numLabels,
+      arcSplYellow, arcSplOrange, arcSplRed, majors, minors, sizeTicks: sizeTicks.build(),
+      boundaryTick: boundaryTick.build(), numLabels,
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [w, h]);
@@ -2471,17 +2471,17 @@ export function SplDialView(p: {
     const th = needleRad.value;
     const x = cx + Math.sin(th) * nodeArcR;
     const y = cy - Math.cos(th) * nodeArcR;
-    const pth = Skia.Path.Make();
+    const pth = Skia.PathBuilder.Make();
     pth.addCircle(x, y, nodeCoreR);
-    return pth;
+    return pth.build();
   }, [needleRad]);
   const nodeHalo = useDerivedValue(() => {
     const th = needleRad.value;
     const x = cx + Math.sin(th) * nodeArcR;
     const y = cy - Math.cos(th) * nodeArcR;
-    const pth = Skia.Path.Make();
+    const pth = Skia.PathBuilder.Make();
     pth.addCircle(x, y, nodeHaloR);
-    return pth;
+    return pth.build();
   }, [needleRad]);
 
   const ink = '#1c1c1c';
@@ -2800,10 +2800,10 @@ export function SplDialView(p: {
         ty = Math.round(ly - 0.78 * titleSize); // designer y is the title baseline; Lbl y is the top
         fromX = lx; fromY = ly + 2;
       }
-      const leaderPath = Skia.Path.Make();
+      const leaderPath = Skia.PathBuilder.Make();
       leaderPath.moveTo(fromX, fromY);
       leaderPath.lineTo(i.ax, i.ay);
-      const dotPath = Skia.Path.Make();
+      const dotPath = Skia.PathBuilder.Make();
       dotPath.addCircle(i.ax, i.ay, 2.6);
       // NOTE (owner final polish): the old faint gold rounded-RECTANGLE glow BOX
       // behind CRITICAL BALANCING is GONE — it read as an ugly boxy plate. The gold
@@ -2811,7 +2811,7 @@ export function SplDialView(p: {
       // at most a whisper of glow carried by its leader only (see the Canvas group).
       return {
         spl: i.def.spl, color: i.def.color, lines: i.def.lines, gold: !!i.def.gold,
-        align, bx, bw, ty, lineH: i.lh, leaderPath, dotPath,
+        align, bx, bw, ty, lineH: i.lh, leaderPath: leaderPath.build(), dotPath: dotPath.build(),
       };
     });
     return { items: laid };
@@ -3177,21 +3177,21 @@ export function PeakAvgMeterView(p: {
 
   // Static geometry: brushed panel, bezel well, one unlit LED stack, ticks.
   const G = useMemo(() => {
-    const unlit = Skia.Path.Make();
+    const unlit = Skia.PathBuilder.Make();
     for (let i = 0; i < SEG; i++) {
       const hiS = SPL_BOT + i + 1; // top SPL of this 1-dB LED
       const y = barBot - ((hiS - SPL_BOT) / SPL_SPAN) * span;
       unlit.addRect(Skia.XYWHRect(barX, y, barW, segH - 1));
     }
-    const well = Skia.Path.Make();
+    const well = Skia.PathBuilder.Make();
     well.addRRect(Skia.RRectXY(Skia.XYWHRect(wellX - 4, wellY - 4, wellW + 8, wellH + 8), 7, 7));
-    const ticks = Skia.Path.Make();
+    const ticks = Skia.PathBuilder.Make();
     for (const s of [40, 50, 60, 70, 80, 90, 100]) {
       const y = barBot - ((s - SPL_BOT) / SPL_SPAN) * span;
       ticks.moveTo(barX + barW + 1, y);
       ticks.lineTo(barX + barW + 4, y);
     }
-    return { unlit, well, ticks };
+    return { unlit: unlit.build(), well: well.build(), ticks: ticks.build() };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [w, h, stack]);
 
@@ -3283,7 +3283,7 @@ export function PeakAvgMeterView(p: {
     const av = Math.min(lAvg.value, pk); // avg can never exceed peak
     const pkS = pk + splOffset;          // level in dB SPL
     const avS = av + splOffset;
-    const pth = Skia.Path.Make();
+    const pth = Skia.PathBuilder.Make();
     for (let i = 0; i < SEG; i++) {
       const loS = SPL_BOT + i;
       const hiS = loS + 1;
@@ -3291,7 +3291,7 @@ export function PeakAvgMeterView(p: {
       if (loS < avS) continue; // below the avg level ⇒ drawn purple, not loudness
       pth.addRect(Skia.XYWHRect(barX, barBot - ((hiS - SPL_BOT) / SPL_SPAN) * span, barW, segH - 1));
     }
-    return pth;
+    return pth.build();
   }, [engine, lAvg, splOffset]);
 
   // AVERAGE purple fill — bottom up to the average level (capped to the peak so
@@ -3300,14 +3300,14 @@ export function PeakAvgMeterView(p: {
     const pk = engine.value;
     const av = Math.min(lAvg.value, pk);
     const avS = av + splOffset;
-    const pth = Skia.Path.Make();
+    const pth = Skia.PathBuilder.Make();
     for (let i = 0; i < SEG; i++) {
       const loS = SPL_BOT + i;
       const hiS = loS + 1;
       if (avS <= loS) break;
       pth.addRect(Skia.XYWHRect(barX, barBot - ((hiS - SPL_BOT) / SPL_SPAN) * span, barW, segH - 1));
     }
-    return pth;
+    return pth.build();
   }, [lAvg, engine, splOffset]);
 
   // Bright purple marker line at the very top of the avg fill (reads the exact
@@ -3319,22 +3319,22 @@ export function PeakAvgMeterView(p: {
     const pk = engine.value;
     const av = Math.min(lAvg.value, pk);
     const avS = av + splOffset;
-    const pth = Skia.Path.Make();
+    const pth = Skia.PathBuilder.Make();
     if (avS > SPL_BOT + 1) {
       const s = Math.min(SPL_TOP, avS);
       pth.addRect(Skia.XYWHRect(barX - 3, barBot - ((s - SPL_BOT) / SPL_SPAN) * span - 1.4, barW + 6, 2.8));
     }
-    return pth;
+    return pth.build();
   }, [lAvg, engine, splOffset]);
 
   const cap = useDerivedValue(() => {
     // Always drawn, reading the SAME unified `lHold` as the white readout above: in
     // 'off' mode lHold follows the current peak (cap rides the top of the fill), and
     // in '1s'/'3s'/'inf' it holds/decays/latches — so cap and readout never disagree.
-    const pth = Skia.Path.Make();
+    const pth = Skia.PathBuilder.Make();
     const hs = Math.max(SPL_BOT + 1, Math.min(SPL_TOP + 0.4, lHold.value + splOffset));
     pth.addRect(Skia.XYWHRect(barX, barBot - ((hs - SPL_BOT) / SPL_SPAN) * span - 1.2, barW, 2.4));
-    return pth;
+    return pth.build();
   }, [lHold, engine, splOffset]);
 
   // ── LEFT-COLUMN LIVE READOUTS (owner 2026-07-30): two prominent stacked numbers
@@ -3522,14 +3522,14 @@ export function VuGlyph({ size = 40 }: { size?: number }) {
     const cx = w / 2;
     const py = h - 4;
     const R = h * 0.62;
-    const bezel = Skia.Path.Make();
+    const bezel = Skia.PathBuilder.Make();
     bezel.addRRect(Skia.RRectXY(Skia.XYWHRect(0, 0, w, h), 5, 5));
-    const face = Skia.Path.Make();
+    const face = Skia.PathBuilder.Make();
     face.addRRect(Skia.RRectXY(Skia.XYWHRect(2, 2, w - 4, h - 4), 3.5, 3.5));
     const arcOf = (a0: number, a1: number) => {
-      const pth = Skia.Path.Make();
+      const pth = Skia.PathBuilder.Make();
       pth.addArc(Skia.XYWHRect(cx - R, py - R, 2 * R, 2 * R), a0 - 90, a1 - a0);
-      return pth;
+      return pth.build();
     };
     const arcB = arcOf(-48, 20);
     const arcR = arcOf(20, 48);
@@ -3538,7 +3538,7 @@ export function VuGlyph({ size = 40 }: { size?: number }) {
       x: cx + Math.sin(deg * DEG) * r,
       y: py - Math.cos(deg * DEG) * r,
     });
-    const ticks = Skia.Path.Make();
+    const ticks = Skia.PathBuilder.Make();
     for (const d of [-48, -36, -24, -12, 0, 12, 24, 36, 48]) {
       const a = pt(d, R + 0.5);
       const b = pt(d, R + (d % 24 === 0 ? 3.2 : 2));
@@ -3546,7 +3546,7 @@ export function VuGlyph({ size = 40 }: { size?: number }) {
       ticks.lineTo(b.x, b.y);
     }
     // Diagonal glass sheen across the upper face.
-    const sheen = Skia.Path.Make();
+    const sheen = Skia.PathBuilder.Make();
     sheen.moveTo(w * 0.5, 2);
     sheen.lineTo(w * 0.74, 2);
     sheen.lineTo(w * 0.34, h - 3);
@@ -3558,12 +3558,12 @@ export function VuGlyph({ size = 40 }: { size?: number }) {
     const c = Math.cos(nA);
     const tipR = R + 1;
     const tailR = -h * 0.12;
-    const needle = Skia.Path.Make();
+    const needle = Skia.PathBuilder.Make();
     needle.moveTo(cx + s * tailR + c * 1.2, py - c * tailR + s * 1.2);
     needle.lineTo(cx + s * tipR, py - c * tipR);
     needle.lineTo(cx + s * tailR - c * 1.2, py - c * tailR - s * 1.2);
     needle.close();
-    return { bezel, face, arcB, arcR, ticks, sheen, needle, cx, py };
+    return { bezel: bezel.build(), face: face.build(), arcB, arcR, ticks: ticks.build(), sheen: sheen.build(), needle: needle.build(), cx, py };
   }, [w, h]);
   return (
     <View style={{ width: w, height: h }}>

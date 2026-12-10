@@ -125,9 +125,9 @@ function arcs(p: SkPath, cx: number, cy: number, radii: number[], a0: number, a1
   for (const r of radii) p.addArc(Skia.XYWHRect(cx - r, cy - r, 2 * r, 2 * r), a0, a1 - a0);
 }
 const rr = (x0: number, y0: number, x1: number, y1: number, r: number) => {
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   p.addRRect(Skia.RRectXY(Skia.XYWHRect(Math.min(x0, x1), Math.min(y0, y1), Math.abs(x1 - x0), Math.abs(y1 - y0)), r, r));
-  return p;
+  return p.build();
 };
 
 /* ══════════════════════════════════ GRAND ═══════════════════════════════════ */
@@ -281,7 +281,7 @@ function grandStatic(): Record<string, SkPath> {
 /** The string's outline at `a` mm (its lowest shape between agraffe and bridge). */
 function stringPath(a: number, x0: number, x1: number): SkPath {
   'worklet';
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   const n = 40;
   for (let i = 0; i <= n; i++) {
     const s = i / n;
@@ -290,11 +290,11 @@ function stringPath(a: number, x0: number, x1: number): SkPath {
     if (i === 0) p.moveTo(x, y);
     else p.lineTo(x, y);
   }
-  return p;
+  return p.build();
 }
 function boardPath(a: number, x0: number, x1: number, y: number): SkPath {
   'worklet';
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   const n = 32;
   for (let i = 0; i <= n; i++) {
     const s = i / n;
@@ -303,7 +303,7 @@ function boardPath(a: number, x0: number, x1: number, y: number): SkPath {
     if (i === 0) p.moveTo(x, yy);
     else p.lineTo(x, yy);
   }
-  return p;
+  return p.build();
 }
 
 export type StrikeSequenceProps = { w: number; h: number; variant: VariantId; reveal: SharedValue<number>; shown: number; accessibilityLabel: string };
@@ -646,7 +646,7 @@ function uprightStatic(): Record<string, SkPath> {
 
 function vStringPath(a: number, y0: number, y1: number): SkPath {
   'worklet';
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   const n = 40;
   for (let i = 0; i <= n; i++) {
     const s = i / n;
@@ -655,11 +655,11 @@ function vStringPath(a: number, y0: number, y1: number): SkPath {
     if (i === 0) p.moveTo(x, y);
     else p.lineTo(x, y);
   }
-  return p;
+  return p.build();
 }
 function vBoardPath(a: number, y0: number, y1: number, x: number): SkPath {
   'worklet';
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   const n = 32;
   for (let i = 0; i <= n; i++) {
     const s = i / n;
@@ -668,7 +668,7 @@ function vBoardPath(a: number, y0: number, y1: number, x: number): SkPath {
     if (i === 0) p.moveTo(xx, y);
     else p.lineTo(xx, y);
   }
-  return p;
+  return p.build();
 }
 
 function UprightSequence({ w, h, reveal, shown, accessibilityLabel }: StrikeSequenceProps) {

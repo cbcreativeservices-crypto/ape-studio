@@ -54,14 +54,14 @@ const PROFILE: number[] = Array.from({ length: N + 1 }, (_, i) => lowestProfile(
 /** A head's outline displaced by `amp` mm along +x, at plane x = x0. */
 function headPath(x0: number, amp: number): SkPath {
   'worklet';
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   for (let i = 0; i <= N; i++) {
     const y = -G.R + (2 * G.R * i) / N;
     const x = x0 + amp * PROFILE[i];
     if (i === 0) p.moveTo(x, y);
     else p.lineTo(x, y);
   }
-  return p;
+  return p.build();
 }
 /** The sliver between the rest plane and the displaced outline (a fill). */
 function headFill(x0: number, amp: number): SkPath {
@@ -90,7 +90,7 @@ let built: null | { swing: SkPath; strike: SkPath; air: SkPath; port: SkPath; to
 function overlay() {
   if (built) return built;
   const b = G.beater;
-  const swing = Skia.Path.Make();
+  const swing = Skia.PathBuilder.Make();
   const steps = 18;
   for (let i = 0; i <= steps; i++) {
     const a = b.restAngle + ((b.strikeAngle - b.restAngle) * i) / steps;
@@ -119,7 +119,7 @@ function overlay() {
   arrow(pushB, -10, 0, 95, 0, 22);
   const pushR = Skia.Path.Make();
   arrow(pushR, G.L + 10, 0, G.L + 110, 0, 22);
-  built = { swing, strike, air, port, toAudience, toPlayer, fromPort, pushB, pushR };
+  built = { swing: swing.build(), strike, air, port, toAudience, toPlayer, fromPort, pushB, pushR };
   return built;
 }
 

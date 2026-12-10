@@ -73,7 +73,29 @@ const fakes = () => {
       return null;
     }
   }
-  return { FakePath, FakePaint, FakePathFactory };
+  /** JsiSkPathBuilder: owns a CanvasKit PathBuilder; build()/detach() hand out a NEW path owning another one. */
+  class FakeBuilder {
+    __typename__ = 'PathBuilder';
+    ref: Ref;
+    constructor(ref = new Ref()) {
+      this.ref = ref;
+    }
+    lineTo() {
+      return this;
+    }
+    build() {
+      return new FakePath();
+    }
+    detach() {
+      return new FakePath();
+    }
+  }
+  class FakeBuilderFactory {
+    Make() {
+      return new FakeBuilder();
+    }
+  }
+  return { FakePath, FakePaint, FakePathFactory, FakeBuilder, FakeBuilderFactory };
 };
 /** A registry the test can "collect" by hand: it never holds its targets strongly in a real engine; here the test
  *  says which wrapper the garbage collector dropped. */
@@ -99,11 +121,31 @@ class FakeRegistry {
 }
 const fresh = async () => {
   const { installSkiaWebReclaim, releaseSkiaRef } = await import('../src/lib/skiaWebReclaim.ts');
-  const { FakePath, FakePaint, FakePathFactory } = fakes();
-  const skia = { Path: new FakePathFactory(), Paint: () => new FakePaint() };
+  const { FakePath, FakePaint, FakePathFactory, FakeBuilder, FakeBuilderFactory } = fakes();
+  const skia = { Path: new FakePathFactory(), PathBuilder: new FakeBuilderFactory(), Paint: () => new FakePaint() };
   const ok = installSkiaWebReclaim(skia, FakeRegistry as never);
-  return { skia, ok, reg: FakeRegistry.last, installSkiaWebReclaim, releaseSkiaRef, FakePath };
+  return { skia, ok, reg: FakeRegistry.last, installSkiaWebReclaim, releaseSkiaRef, FakePath, FakeBuilder };
 };
+
+describe('1b. path builders (Skia.PathBuilder.Make() … .build(), 2026-12-09): the builder and every built path give their memory back', () => {
+  it('the builder is watched, and so is every path build() / detach() hands out', async () => {
+    const { skia, reg, FakePath, FakeBuilder } = await fresh();
+    const b = skia.PathBuilder.Make();
+    assert.ok(b instanceof FakeBuilder, 'the maker still returns its builder');
+    b.lineTo();
+    const p = b.build();
+    const q = b.detach();
+    assert.ok(p instanceof FakePath && q instanceof FakePath, 'build() and detach() still return paths');
+    assert.equal(b.ref.deleted + p.ref.deleted + q.ref.deleted, 0, 'nothing is freed while the page holds it');
+    reg.collect(b);
+    assert.equal(b.ref.deleted, 1);
+    assert.equal(p.ref.deleted, 0, 'the built path outlives its builder');
+    reg.collect(p);
+    reg.collect(q);
+    assert.equal(p.ref.deleted, 1);
+    assert.equal(q.ref.deleted, 1);
+  });
+});
 
 describe('1. a path nobody holds any more gives its CanvasKit memory back', () => {
   it('every path the factory makes is watched, and freed once when its wrapper is collected', async () => {
@@ -197,5 +239,8 @@ describe('3. safe to call anywhere', () => {
     assert.match(read(`${lib}JsiSkPaint.ts`), /assign\(paint: JsiSkPaint\) \{\s*this\.ref = paint\.ref\.copy\(\);\s*\}/);
     assert.match(read(`${lib}JsiSkPaint.ts`), /copy\(\) \{\s*return new JsiSkPaint\(this\.CanvasKit, this\.ref\.copy\(\)\);/);
     assert.match(read(`${lib}Host.ts`), /this\.ref\.delete\(\);/);
+    // 2026-12-09: a builder owns a PathBuilder, and build() hands out a new path owning another one.
+    assert.match(read(`${lib}JsiSkPathBuilderFactory.ts`), /Make\(\) \{\s*return new JsiSkPathBuilder\(\s*this\.CanvasKit,\s*new this\.CanvasKit\.PathBuilder\(\)/);
+    assert.match(read(`${lib}JsiSkPathBuilder.ts`), /build\(\): SkPath \{\s*const path = this\.ref\.snapshot\(\);\s*const builder = new this\.CanvasKit\.PathBuilder\(path\);\s*path\.delete\(\);\s*return new JsiSkPath\(this\.CanvasKit, builder\);/);
   });
 });

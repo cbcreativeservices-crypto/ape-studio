@@ -231,20 +231,20 @@ function taper(a: P2, b: P2, ra: number, rb: number): SkPath {
   return limb([pt(a.u, a.v), pt(b.u, b.v)], [ra, rb]);
 }
 function ellipse(c: P2, rx: number, ry: number): SkPath {
-  const p = make();
-  p.addOval(Skia.XYWHRect(c.u - rx, c.v - ry, rx * 2, ry * 2));
-  return p;
+  const p = Skia.PathBuilder.Make();
+  p.addOval(Skia.XYWHRect(c.u - rx, c.v - ry, rx * 2, ry * 2), false, 1);
+  return p.build();
 }
 function rr(x0: number, y0: number, x1: number, y1: number, r: number): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   p.addRRect(Skia.RRectXY(Skia.XYWHRect(Math.min(x0, x1), Math.min(y0, y1), Math.abs(x1 - x0), Math.abs(y1 - y0)), r, r));
-  return p;
+  return p.build();
 }
 function poly(pts: readonly P2[]): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   pts.forEach((q, i) => (i === 0 ? p.moveTo(q.u, q.v) : p.lineTo(q.u, q.v)));
   p.close();
-  return p;
+  return p.build();
 }
 function line(p: SkPath, a: P2, b: P2): SkPath {
   p.moveTo(a.u, a.v);
@@ -256,13 +256,13 @@ function flare(a: P2, b: P2, ra: number, rb: number): SkPath {
   const L = Math.hypot(b.u - a.u, b.v - a.v) || 1;
   const nx = -(b.v - a.v) / L;
   const ny = (b.u - a.u) / L;
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   p.moveTo(a.u + nx * ra, a.v + ny * ra);
   p.quadTo((a.u + b.u) / 2 + nx * ra * 1.4, (a.v + b.v) / 2 + ny * ra * 1.4, b.u + nx * rb, b.v + ny * rb);
   p.lineTo(b.u - nx * rb, b.v - ny * rb);
   p.quadTo((a.u + b.u) / 2 - nx * ra * 1.4, (a.v + b.v) / 2 - ny * ra * 1.4, a.u - nx * ra, a.v - ny * ra);
   p.close();
-  return p;
+  return p.build();
 }
 /**
  * A woodwind's KEYWORK along its body from `a` (the top) to `b` (lab art fix
@@ -436,11 +436,11 @@ function uprightPlan(b: Batch, put: (into: SkPath, local: SkPath) => void, spec:
     const s0 = at(t1, yt * 0.9, tz1);
     const s1 = at(0, yb, bh);
     const s2 = at(st.nutX, yn, stringZ(spec, st.nutX));
-    const p = make();
+    const p = Skia.PathBuilder.Make();
     p.moveTo(s0.u, s0.v);
     p.lineTo(s1.u, s1.v);
     p.lineTo(s2.u, s2.v);
-    put(b.hair, p);
+    put(b.hair, p.build());
   }
   // The endpin: the axis continued below the tail block to the floor.
   const pin = spec.endpin?.mm ?? 0;
@@ -615,11 +615,11 @@ function bowedSolid(b: Batch, into: (to: SkPath, p: SkPath) => void, k: 'violin'
       const s0 = at(t1, stringYs(spec, t1)[i] * 0.9, tz1);
       const s1 = at(0, stringYs(spec, 0)[i], bh);
       const s2 = at(st.nutX, stringYs(spec, st.nutX)[i], stringZ(spec, st.nutX));
-      const p = make();
+      const p = Skia.PathBuilder.Make();
       p.moveTo(s0.u, s0.v);
       p.lineTo(s1.u, s1.v);
       p.lineTo(s2.u, s2.v);
-      into(b.hair, p);
+      into(b.hair, p.build());
     }
   }
   // The endpin: from the tail block's middle along the axis to the floor.
@@ -730,10 +730,10 @@ function figureArms(addShirt: (p: SkPath) => void, addSkin: (p: SkPath) => void,
         const n = P((u2.u - u1.u) / nl, (u2.v - u1.v) / nl);
         const t = P(-n.v, n.u);
         const crease = (c: P2, half: number) => {
-          const q = make();
+          const q = Skia.PathBuilder.Make();
           q.moveTo(c.u - t.u * half, c.v - t.v * half);
           q.quadTo(c.u - n.u * 7, c.v - n.v * 7, c.u + t.u * half, c.v + t.v * half);
-          return q;
+          return q.build();
         };
         const c1 = P(e.u + n.u * ARM.elbow * 0.42, e.v + n.v * ARM.elbow * 0.42);
         const f = crease(c1, 20);
@@ -770,7 +770,7 @@ function figureArms(addShirt: (p: SkPath) => void, addSkin: (p: SkPath) => void,
 /** A smooth closed outline through points (Catmull-Rom as cubics, as
  *  PlayerFigure shapes its bodies). */
 function smoothPoly(points: readonly P2[], tension = 0.5): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   const n = points.length;
   const at = (i: number) => points[(i + n) % n];
   p.moveTo(points[0].u, points[0].v);
@@ -783,7 +783,7 @@ function smoothPoly(points: readonly P2[], tension = 0.5): SkPath {
     p.cubicTo(p1.u + (p2.u - p0.u) * k, p1.v + (p2.v - p0.v) * k, p2.u - (p3.u - p1.u) * k, p2.v - (p3.v - p1.v) * k, p2.u, p2.v);
   }
   p.close();
-  return p;
+  return p.build();
 }
 /** A path's overlapping outlines resolved into their union (one path op;
  *  `simplify` is missing on the web build). */
@@ -1093,7 +1093,7 @@ function aboveTorso(cy: number): SkPath {
 }
 /** The shirt's creases from above at a torso's collar `cy` (on the shirt only): the shoulder blades and the spine's groove. */
 function aboveCreases(cy: number): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   // The shoulder blades: a short soft arc each side.
   for (const sx of [-1, 1]) {
     p.moveTo(sx * 46, cy + 100);
@@ -1102,7 +1102,7 @@ function aboveCreases(cy: number): SkPath {
   // The spine's groove.
   p.moveTo(0, cy + 78);
   p.lineTo(0, cy + 114);
-  return p;
+  return p.build();
 }
 
 /**
@@ -1149,7 +1149,7 @@ export function grandPlan() {
   // The soundboard shows as a margin round the plate (spruce under varnish).
   const board = Skia.Path.MakeFromOp(inner, plate, PathOp.Difference) ?? make();
   // The plate's openings (dark): three bays between the struts.
-  const cutouts = make();
+  const cutouts = Skia.PathBuilder.Make();
   // (Only the bays on the treble side: the open lid hides the rest.)
   for (const [x, a0, a1, w] of [
     [W * 0.37, L * 0.19, L * 0.29, 100],
@@ -1168,7 +1168,7 @@ export function grandPlan() {
   const lidOpen = Skia.Path.MakeFromOp(lid, rr(-W, y0 - 250, W, y0 - L - 100, 0), PathOp.Intersect) ?? lid;
   // The strings, front to back over the plate, where the lid does not hide
   // them: each runs from behind the dampers to where it meets the plate's edge.
-  const strings = make();
+  const strings = Skia.PathBuilder.Make();
   for (let x = lidEdge + 40; x < W / 2 - 130; x += 36) {
     const q0 = f(x, 420);
     let a = 420;
@@ -1188,7 +1188,7 @@ export function grandPlan() {
   body = Skia.Path.MakeFromOp(body, lidOpen, PathOp.Union) ?? body;
   // The keys: 52 naturals, the sharps in twos and threes (A0 to C8).
   const whites = rr(-keysW / 2, y0, keysW / 2, y0 - 150, 2);
-  const blacks = make();
+  const blacks = Skia.PathBuilder.Make();
   const wk = keysW / 52;
   // Natural index i from A0: the note names A B C D E F G repeating; a sharp
   // follows every natural except B and E, and not after the last C.
@@ -1198,15 +1198,15 @@ export function grandPlan() {
     const x = -keysW / 2 + (i + 1) * wk;
     blacks.addRRect(Skia.RRectXY(Skia.XYWHRect(x - 6.5, y0 - 150, 13, 95), 2, 2));
   }
-  const lines = make();
+  const lines = Skia.PathBuilder.Make();
   for (let i = 1; i < 52; i++) {
     const x = -keysW / 2 + i * wk;
     lines.addRect(Skia.XYWHRect(x - 0.8, y0 - 150, 1.6, 150));
   }
-  blacks.addPath(lines);
+  blacks.addPath(lines.build());
   // As WINDING paths: a batch path takes an empty-path addPath's fill type, so
   // an even-odd ring added after another seat's part would fill its hole.
-  GRAND_PLAN = { body: asWinding(body), board: asWinding(board), plate, cutouts, strings, whites, blacks };
+  GRAND_PLAN = { body: asWinding(body), board: asWinding(board), plate, cutouts: cutouts.build(), strings: strings.build(), whites, blacks: blacks.build() };
   return GRAND_PLAN;
 }
 
@@ -1228,12 +1228,12 @@ function BassDrumPlan({ cy }: { cy: number }) {
   const g = useMemo(() => {
     const { R, D, hoopH, hoopT } = BD;
     const shell = rr(-D / 2, cy - R, D / 2, cy + R, 6);
-    const hoops = make();
+    const hoops = Skia.PathBuilder.Make();
     for (const sx of [-1, 1]) hoops.addPath(rr(sx * (D / 2 + 8), cy - R - hoopT - 3, sx * (D / 2 + 8 - hoopH), cy + R + hoopT + 3, 6));
     // The rods on the upper half, seen from above: each from its hoop claw in
     // along the shell to its lug (a rod at angle θ lies at y = −(R + 22)·cos θ).
-    const rods = make();
-    const lugs = make();
+    const rods = Skia.PathBuilder.Make();
+    const lugs = Skia.PathBuilder.Make();
     for (let i = 0; i < BD.rods; i++) {
       const th = ((i + 0.5) / BD.rods) * Math.PI * 2;
       if (Math.sin(th) < 0.15) continue; // the lower half is under the shell
@@ -1245,13 +1245,13 @@ function BassDrumPlan({ cy }: { cy: number }) {
       }
     }
     // The stand: the yoke arms either side of the shell, the base rails, four casters.
-    const frame = make();
+    const frame = Skia.PathBuilder.Make();
     for (const sy of [-1, 1]) frame.addPath(rr(-40, cy + sy * (R + 30), 40, cy + sy * (R + 70), 10));
     frame.addPath(rr(-300, cy - R - 60, -260, cy + R + 60, 10));
     frame.addPath(rr(260, cy - R - 60, 300, cy + R + 60, 10));
-    const casters = make();
+    const casters = Skia.PathBuilder.Make();
     for (const x of [-280, 280]) for (const sy of [-1, 1]) casters.addCircle(x, cy + sy * (R + 70), 34);
-    return { shell, hoops, rods, lugs, frame, casters };
+    return { shell, hoops: hoops.build(), rods: rods.build(), lugs: lugs.build(), frame: frame.build(), casters: casters.build() };
   }, [cy]);
   const { R, D } = BD;
   return (
@@ -1296,7 +1296,7 @@ function BassDrumElev({ cu, floorV, a }: { cu: number; floorV: number; a: number
     const hoop = Skia.Path.MakeFromOp(ellipse(near, rH * k, rH), ellipse(near, (R - 6) * k, R - 6), PathOp.Difference) ?? make();
     const farHoop = rr(cu - h - (hoopH * Math.abs(a)) / 2 - 4, cv - rH, cu - h + (hoopH * Math.abs(a)) / 2 + 4, cv + rH, 4);
     // The rods round the near head (claw to lug), and along the shell's top and bottom when side-on.
-    const rods = make();
+    const rods = Skia.PathBuilder.Make();
     if (k > 0.25) {
       for (let i = 0; i < BD.rods; i++) {
         const th = ((i + 0.5) / BD.rods) * Math.PI * 2;
@@ -1317,18 +1317,18 @@ function BassDrumElev({ cu, floorV, a }: { cu: number; floorV: number; a: number
     // The stand: the yoke uprights either side of the shell (across the axis),
     // the pivot hubs at the centre, the base and its casters.
     const w = (R + 50) * k + 40;
-    const stand = make();
+    const stand = Skia.PathBuilder.Make();
     for (const sx of [-1, 1]) {
       stand.moveTo(cu + sx * w, floorV - 70);
       stand.lineTo(cu + sx * w, cv);
     }
     stand.moveTo(cu - w - 120, floorV - 70);
     stand.lineTo(cu + w + 120, floorV - 70);
-    const hubs = make();
+    const hubs = Skia.PathBuilder.Make();
     for (const sx of [-1, 1]) hubs.addCircle(cu + sx * w, cv, 26);
-    const casters = make();
+    const casters = Skia.PathBuilder.Make();
     for (const sx of [-1, 1]) casters.addCircle(cu + sx * (w + 100), floorV - 34, 34);
-    return { shell, head, hoop, farHoop, rods, stand, hubs, casters, cv };
+    return { shell, head, hoop, farHoop, rods: rods.build(), stand: stand.build(), hubs: hubs.build(), casters: casters.build(), cv };
   }, [cu, floorV, a]);
   const { R } = BD;
   return (
@@ -2495,15 +2495,15 @@ function elevSeat(b: Batch, s: Seat, view: 'front' | 'section', so: SeatOpts) {
         const du = ax.r * rightU + ax.f * fwdU;
         const ang = Math.atan2(-ax.up, du);
         const minor = Math.max(8, (RB * Math.abs(toward)) / L3 + RB * 0.18);
-        const rim = make();
-        rim.addOval(Skia.XYWHRect(-minor, -RB, minor * 2, RB * 2));
-        const hole = make();
-        hole.addOval(Skia.XYWHRect(-minor * 0.78, -RB * 0.84, minor * 1.56, RB * 1.68));
+        const rim = Skia.PathBuilder.Make();
+        rim.addOval(Skia.XYWHRect(-minor, -RB, minor * 2, RB * 2), false, 1);
+        const hole = Skia.PathBuilder.Make();
+        hole.addOval(Skia.XYWHRect(-minor * 0.78, -RB * 0.84, minor * 1.56, RB * 1.68), false, 1);
         const m = Skia.Matrix().translate(bellEnd.u, bellEnd.v).rotate(ang);
         rim.transform(m);
         hole.transform(m);
-        b.mat.brass.addPath(rim);
-        b.holes.addPath(hole);
+        b.mat.brass.addPath(rim.build());
+        b.holes.addPath(hole.build());
       }
       if (big) b.mat.brass.addPath(ellipse(Q(-20, 150, 1180 + lift), 50, 44));
       for (const t of [0.3, 0.45, 0.6, 0.75]) b.mat.silver.addPath(ellipse(P(top.u + (bow.u - top.u) * t, top.v + (bow.v - top.v) * t), 11, 11));
@@ -2778,9 +2778,9 @@ function stageFloor(s: Seating): SkPath {
   return rr(st.x0, st.z0, st.x1, st.z1, 260);
 }
 function risersPlan(s: Seating): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   for (const r of s.risers) p.addPath(rr(r.x0, r.z0, r.x1, r.z1, 40));
-  return p;
+  return p.build();
 }
 
 /**
@@ -2862,9 +2862,9 @@ function mergeInto(into: Batch, from: Batch, plan: boolean) {
 function silhouetteOfLayer(b: Batch): SkPath {
   const ps: SkPath[] = [...(Object.keys(b.fig) as FigTone[]).map((t) => b.fig[t]), b.sleeves, b.skinBack, ...(Object.keys(b.mat) as MatId[]).map((m) => b.mat[m])].filter((p) => !p.isEmpty());
   // (Every part's own outline resolved, then all of them in one pass.)
-  const out = make();
+  const out = Skia.PathBuilder.Make();
   for (const p of ps) out.addPath(resolved(p));
-  return resolved(out);
+  return resolved(out.build());
 }
 
 /** A silhouette's OUTER edge only (a ghost's hidden line): every contour that
@@ -2880,12 +2880,12 @@ function outerContours(p: SkPath, minSide: number): SkPath {
     .filter((q): q is SkPath => !!q && !q.isEmpty())
     .map((q) => ({ q, b: q.getBounds() }))
     .filter((o) => Math.max(o.b.width, o.b.height) >= minSide);
-  const out = make();
+  const out = Skia.PathBuilder.Make();
   for (const o of parts) {
     const inside = parts.some((x) => x !== o && x.b.width * x.b.height > o.b.width * o.b.height && o.b.x >= x.b.x && o.b.y >= x.b.y && o.b.x + o.b.width <= x.b.x + x.b.width && o.b.y + o.b.height <= x.b.y + x.b.height);
     if (!inside) out.addPath(o.q);
   }
-  return out;
+  return out.build();
 }
 
 type Built = { layers: Batch[]; hiBatch: Batch | null; shapes: SeatShape[]; keys: (SkPath | null)[]; shade: number[]; keyW: number; ghost: boolean[]; ghostLines: (SkPath | null)[] };
@@ -3651,14 +3651,14 @@ export function SeatingView({ seating, view, hi = null, v2: v2Prop }: { seating:
   const floor = useMemo(() => (view === 'plan' ? stageFloor(seating) : null), [seating, view]);
   const risers = useMemo(() => {
     if (view === 'plan') return risersPlan(seating);
-    const p = make();
+    const p = Skia.PathBuilder.Make();
     for (const r of seating.risers) {
       if (view === 'section' && (r.x0 > SECTION_SLICE || r.x1 < -SECTION_SLICE)) continue;
       const a = uv(view, { x: r.x0, y: -r.h, z: r.z0 });
       const b = uv(view, { x: r.x1, y: 0, z: r.z1 });
       p.addPath(rr(Math.min(a.u, b.u), Math.min(a.v, b.v), Math.max(a.u, b.u), Math.max(a.v, b.v), 14));
     }
-    return p;
+    return p.build();
   }, [seating, view]);
   const podium = useMemo(() => {
     const P0 = seating.podium;

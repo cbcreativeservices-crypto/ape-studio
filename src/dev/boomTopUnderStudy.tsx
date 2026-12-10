@@ -102,9 +102,10 @@ function lessonNode(p: Pose) {
   const len = 50;
   const tail = { x: p.front.x - p.aim.x * len, y: p.front.y - p.aim.y * len, z: p.front.z - p.aim.z * len };
   const mic: HeldMicNow = { key: 'boom', front: p.front, aim: p.aim, grip: B10_GRIP_PT, fist: B10_GRIP_PT, r: 10, len };
-  const pole = Skia.Path.Make();
-  pole.moveTo(tail.x, tail.z);
-  pole.lineTo(B10_GRIP_PT.x, B10_GRIP_PT.z);
+  const poleB = Skia.PathBuilder.Make();
+  poleB.moveTo(tail.x, tail.z);
+  poleB.lineTo(B10_GRIP_PT.x, B10_GRIP_PT.z);
+  const pole = poleB.build();
   return (
     <HeldStatic cfg={B10_HELD} mics={[mic]}>
       <B10Scene view="top" variant="postEvent" />

@@ -28,17 +28,17 @@ export function MicAnatomy({ w, h, label }: { w: number; h: number; label: strin
   const r = CAPSULE.half.mm / 2;
   const len = MEAS_DIMS.bodyHalf.mm;
   const cable = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     p.moveTo(len, 0);
     p.cubicTo(len + 40, 0, len + 30, 60, len + 70, 62);
     p.lineTo(300, 62);
-    return p;
+    return p.build();
   }, [len]);
   const cable2 = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     p.moveTo(352, 62);
     p.lineTo(372, 62);
-    return p;
+    return p.build();
   }, []);
   const labels: StaticLabel[] = [
     { id: 'grid', text: 'PROTECTION GRID', u: 4, v: -34, align: 'left', tone: 'amber', at: { u: 4, v: -r } },

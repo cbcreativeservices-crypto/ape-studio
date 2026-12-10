@@ -1291,33 +1291,34 @@ function EqFlow({ w, h, active, label, bands, src }: { w: number; h: number; act
     // like shelf EQs"). The line runs down OFF the graph instead of riding
     // along its bottom edge.
     const floor = -EQ_STRIP_RANGE_DB;
-    const line = Skia.Path.Make();
+    const lineB = Skia.PathBuilder.Make();
     let pen = false;
     let clipped = false;
     for (let i = 0; i < pts.length; i++) {
       const pt = pts[i];
       if (pt.db >= floor) {
         if (!pen) {
-          if (i > 0) line.moveTo(pt.x, pb);
-          else line.moveTo(pt.x, pt.y);
-          if (i > 0) line.lineTo(pt.x, pt.y);
+          if (i > 0) lineB.moveTo(pt.x, pb);
+          else lineB.moveTo(pt.x, pt.y);
+          if (i > 0) lineB.lineTo(pt.x, pt.y);
           pen = true;
-        } else line.lineTo(pt.x, pt.y);
+        } else lineB.lineTo(pt.x, pt.y);
       } else {
         clipped = true;
-        if (pen) line.lineTo(pt.x, pb);
+        if (pen) lineB.lineTo(pt.x, pb);
         pen = false;
       }
     }
+    const line = lineB.build();
     const area = clipped ? Skia.Path.Make() : line.copy();
     if (!clipped) {
       area.lineTo(x1, mid);
       area.lineTo(x0, mid);
       area.close();
     }
-    const dots = Skia.Path.Make();
+    const dots = Skia.PathBuilder.Make();
     dots.addCircle(dotX, dotY, 3);
-    const ticks = Skia.Path.Make();
+    const ticks = Skia.PathBuilder.Make();
     for (const [f] of EQ_HZ_ROW) {
       const x = eqCurveX(f, x0, x1);
       ticks.moveTo(x, EQ_PT);
@@ -1326,7 +1327,7 @@ function EqFlow({ w, h, active, label, bands, src }: { w: number; h: number; act
     // Where the band is (owner 2026-11-25, audit B17): at GAIN 0 dB the curve is
     // flat, so a short amber centre line shows FREQ on the strip whatever the gain.
     const markHz = eqBandMarkHz(bands);
-    const mark = Skia.Path.Make();
+    const mark = Skia.PathBuilder.Make();
     if (markHz != null) {
       const x = eqCurveX(markHz, x0, x1);
       for (let y = EQ_PT; y < pb; y += 6) {
@@ -1334,7 +1335,7 @@ function EqFlow({ w, h, active, label, bands, src }: { w: number; h: number; act
         mark.lineTo(x, Math.min(pb, y + 3));
       }
     }
-    return { line, area, dots, ticks, mark };
+    return { line, area, dots: dots.build(), ticks: ticks.build(), mark: mark.build() };
   }, [bands, x0, x1, mid, halfH, dotX, dotY, pb]);
   // The walk lights these by name (spots.ts free-form dotted ids): the drawing
   // says where its own parts are, so the spots stay right at every size.
@@ -1361,7 +1362,7 @@ function EqFlow({ w, h, active, label, bands, src }: { w: number; h: number; act
 
   const inPath = useDerivedValue(() => {
     const s = phase.value * TRAVEL_PX_PER_RAD;
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const x0 = 6;
     const x1 = stageX - 10;
     const N = Math.ceil((x1 - x0) / 1);
@@ -1373,12 +1374,12 @@ function EqFlow({ w, h, active, label, bands, src }: { w: number; h: number; act
       if (i === 0) p.moveTo(x, y);
       else p.lineTo(x, y);
     }
-    return p;
+    return p.build();
   }, [phase, stageX, w, hw, ks, amps, phs, A]);
 
   const outPath = useDerivedValue(() => {
     const s = phase.value * TRAVEL_PX_PER_RAD;
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const x0 = stageX + 10;
     const x1 = w - 6;
     const N = Math.ceil((x1 - x0) / 1);
@@ -1390,7 +1391,7 @@ function EqFlow({ w, h, active, label, bands, src }: { w: number; h: number; act
       if (i === 0) p.moveTo(x, y);
       else p.lineTo(x, y);
     }
-    return p;
+    return p.build();
   }, [phase, stageX, w, hw, ks, amps, phs, gains, A]);
 
   return (
@@ -1553,7 +1554,7 @@ function echoOutPath(
   D: number,
 ): SkPathT {
   'worklet';
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   const yL = yc + (lc - yc) * pp;
   const yR = yc + (rc - yc) * pp;
   const hl = half + (halfPP - half) * pp;
@@ -1589,10 +1590,10 @@ function echoOutPath(
         }
       }
     }
-    return p;
+    return p.build();
   }
   // A steady source: one band per lane at the steady output level.
-  if (kind === 0) return p;
+  if (kind === 0) return p.build();
   let G = 1;
   if (sk === 1) {
     // |(1 − m) + m·e^(−jθ)/(1 − g·e^(−jθ))|, θ = 2π·f·D — the comb law.
@@ -1611,7 +1612,7 @@ function echoOutPath(
     // The repeats of noise are uncorrelated: they add in power.
     G = Math.sqrt((1 - mixV) * (1 - mixV) + (mixV * mixV) / Math.max(1 - g * g, 1e-3));
   }
-  if (kind === 2 && !split) return p;
+  if (kind === 2 && !split) return p.build();
   const unit = hl / Math.max(1, G);
   const y0 = kind === 1 ? yL : yR;
   const seed = kind === 1 ? 0 : 7.7;
@@ -1629,7 +1630,7 @@ function echoOutPath(
     p.lineTo(x, y0 + a * unit);
   }
   p.close();
-  return p;
+  return p.build();
 }
 
 // ─────────────────────────────────────────────────────────── delay flow ──
@@ -1724,7 +1725,7 @@ function EchoFlow({
     const g = grid.value;
     const periodMs = g[0];
     const now = hitNowMs(clock.value, g);
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const cols = Math.max(2, Math.floor(inX1 - inX0));
     const cw = (inX1 - inX0) / cols;
     if (sk === 0) {
@@ -1738,7 +1739,7 @@ function EchoFlow({
           p.lineTo(xL + cw / 2, yc + half);
         }
       }
-      return p;
+      return p.build();
     }
     for (let c = 0; c <= cols; c++) {
       const x = inX0 + c * cw;
@@ -1754,7 +1755,7 @@ function EchoFlow({
       p.lineTo(x, yc + a * half);
     }
     p.close();
-    return p;
+    return p.build();
   }, [clock, inX0, inX1, stageX, msPerPx, sk, grid, yc, half]);
 
   // The time each path is drawn at is clock − origin, the period the grid's
@@ -1786,7 +1787,7 @@ function EchoFlow({
   const labelMs = rulerStepMs(1000, winScale);
   const tickMs = labelMs / 4;
   const ruler = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const marks: { x: number; s: number }[] = [];
     for (let ms = tickMs; ms < 40000; ms += tickMs) {
       const x = stageX + ms / msPerPx;
@@ -1797,7 +1798,7 @@ function EchoFlow({
       p.lineTo(x, bot + (major ? 6 : 4));
       if (major && x < outX1 - 10) marks.push({ x, s: ms / 1000 });
     }
-    return { p, marks };
+    return { p: p.build(), marks };
   }, [stageX, msPerPx, outX0, outX1, bot, tickMs, labelMs]);
 
   // The key names what each line IS (owner 2026-11-15: "build waves 1 thru
@@ -2008,7 +2009,7 @@ function revOutPath(
   fine?: number,
 ): SkPathT {
   'worklet';
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   const tTrig = Math.floor(now / TP) * TP;
   if (kind === 4) {
     const xh = outX0 + (now - tTrig) / msPerPx;
@@ -2016,7 +2017,7 @@ function revOutPath(
       p.moveTo(xh, top - 2);
       p.lineTo(xh, base);
     }
-    return p;
+    return p.build();
   }
   const cols = Math.max(2, Math.floor(outX1 - outX0));
   const cw = (outX1 - outX0) / cols;
@@ -2065,7 +2066,7 @@ function revOutPath(
     p.lineTo(outX1, base);
     p.close();
   }
-  return p;
+  return p.build();
 }
 
 /** The reverb sweep's re-trigger period. CLICK: every click — the window is
@@ -2175,7 +2176,7 @@ function ReverbFlow({
     const g = grid.value;
     const P = g[0];
     const now = hitNowMs(clock.value, g);
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const cols = Math.max(2, Math.floor(inX1 - inX0));
     const cw = (inX1 - inX0) / cols;
     const colMs = cw * msPerPx;
@@ -2195,7 +2196,7 @@ function ReverbFlow({
         }
       } else started = false;
     }
-    return p;
+    return p.build();
   }, [clock, inX0, inX1, stageX, msPerPx, sk, grid, top, base]);
 
   // The seconds ruler under OUT (ticks every 100 ms of age, named at 0.5 s).
@@ -2205,7 +2206,7 @@ function ReverbFlow({
   const labelMs = Math.max(500, rulerStepMs(500, winScale));
   const tickMs = 100;
   const ruler = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const marks: { x: number; s: string }[] = [];
     for (let ms = tickMs; ms < 20000; ms += tickMs) {
       const x = outX0 + ms / msPerPx; // time since the trigger
@@ -2217,7 +2218,7 @@ function ReverbFlow({
       if (major && x < outX1 - 12) marks.push({ x, s: fmtSeconds(ms) });
     }
     // dB guides: the source peak (top) and every 30 dB below it.
-    const g = Skia.Path.Make();
+    const g = Skia.PathBuilder.Make();
     for (const d of REV_DB_LINES) {
       const y = top + d * pxPerDb;
       g.moveTo(inX0, y);
@@ -2225,7 +2226,7 @@ function ReverbFlow({
       g.moveTo(outX0, y);
       g.lineTo(outX1, y);
     }
-    return { p, marks, g };
+    return { p: p.build(), marks, g: g.build() };
   }, [stageX, msPerPx, inX0, inX1, outX0, outX1, base, top, pxPerDb, tickMs, labelMs]);
 
   // THE GAP, MARKED (owner 2026-11-15: "build waves 1 thru 3", D62 item
@@ -2236,14 +2237,14 @@ function ReverbFlow({
   // SOURCE as CLICK 60): a line in, a line out.
   const gapY = top - 5;
   const gapPath = useDerivedValue(() => {
-    const p = Skia.Path.Make();
-    if (sk !== 0) return p;
+    const p = Skia.PathBuilder.Make();
+    if (sk !== 0) return p.build();
     const x1 = outX0 + (preG.value + 31) / msPerPx;
     p.moveTo(outX0, gapY + 3);
     p.lineTo(outX0, gapY);
     p.lineTo(x1, gapY);
     p.lineTo(x1, gapY + 3);
-    return p;
+    return p.build();
   }, [preG, sk, outX0, msPerPx, gapY]);
   const note = sk === 0 ? 'CLICK · dB VIEW' : sk === 1 ? 'SOUND EVENTS · dB VIEW' : 'STEADY NOISE · TRY CLICK';
 
@@ -2271,30 +2272,30 @@ function ReverbFlow({
   // over both. They glide with the wash.
   const gBarY = gTop - 6;
   const gPreBar = useDerivedValue(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     if (preG.value > 0.5) {
       p.moveTo(gx0, gBarY);
       p.lineTo(gx0 + preG.value / gMsPerPx, gBarY);
     }
-    return p;
+    return p.build();
   }, [preG, gx0, gMsPerPx, gBarY]);
   const gFirstBar = useDerivedValue(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     p.moveTo(gx0 + preG.value / gMsPerPx, gBarY);
     p.lineTo(gx0 + (preG.value + REV_FIRST_MS) / gMsPerPx, gBarY);
-    return p;
+    return p.build();
   }, [preG, gx0, gMsPerPx, gBarY]);
   const gBracket = useDerivedValue(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const x1 = gx0 + (preG.value + REV_FIRST_MS) / gMsPerPx;
     p.moveTo(gx0, gBarY - 3);
     p.lineTo(gx0, gBarY - 8);
     p.lineTo(x1, gBarY - 8);
     p.lineTo(x1, gBarY - 3);
-    return p;
+    return p.build();
   }, [preG, gx0, gMsPerPx, gBarY]);
   const gRuler = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     p.moveTo(gx0, gBase);
     p.lineTo(gx1, gBase);
     for (let ms = 0; ms < REV_GAP_WIN_MS; ms += 10) {
@@ -2302,7 +2303,7 @@ function ReverbFlow({
       p.moveTo(x, gBase);
       p.lineTo(x, gBase + (ms % 50 === 0 ? 4 : 2));
     }
-    return p;
+    return p.build();
   }, [gx0, gx1, gBase, gMsPerPx]);
 
   // The walk lights the display's parts by name, so the spots stay right at
@@ -2516,7 +2517,7 @@ function specPath(
   stages: number,
 ): SkPathT {
   'worklet';
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   const cols = Math.max(2, Math.floor(x1 - x0));
   const cw = (x1 - x0) / cols;
   const lr = Math.log(SPEC_F1 / SPEC_F0);
@@ -2571,7 +2572,7 @@ function specPath(
       else p.lineTo(x0 + (c + 0.5) * cw, hiY[c]);
     }
   }
-  return p;
+  return p.build();
 }
 
 function SpectrumFlow({
@@ -2640,7 +2641,7 @@ function SpectrumFlow({
 
   // Frequency ticks (100 Hz · 1 kHz · 10 kHz) under each half.
   const ticks = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const marks: { x: number; t: string }[] = [];
     const lr = Math.log(SPEC_F1 / SPEC_F0);
     for (const [a, b] of [
@@ -2658,7 +2659,7 @@ function SpectrumFlow({
         marks.push({ x, t });
       }
     }
-    return { p, marks };
+    return { p: p.build(), marks };
   }, [inX0, inX1, outX0, outX1, yBot]);
 
   return (
@@ -2804,7 +2805,7 @@ function ModFlow({
   // The triggered original: built once per layout — it never moves.
   const { inPath, dryOutPath } = useMemo(() => {
     const line = (xa: number, xb: number) => {
-      const p = Skia.Path.Make();
+      const p = Skia.PathBuilder.Make();
       const N = 52;
       for (let i = 0; i <= N; i++) {
         const x = xa + ((xb - xa) * i) / N;
@@ -2812,20 +2813,20 @@ function ModFlow({
         if (i === 0) p.moveTo(x, y);
         else p.lineTo(x, y);
       }
-      return p;
+      return p.build();
     };
     return { inPath: line(x0, inX1), dryOutPath: line(outX0, outX1) };
   }, [mid, A, msPerPx, srcHz, inX1, outX0, outX1]);
 
   // The graticule: one faint division per millisecond from the trigger.
   const grid = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const divPx = SCOPE_DIV_MS / msPerPx;
     for (let x = x0; x <= w - 4; x += divPx) {
       p.moveTo(x, COMP_TOP_ROW);
       p.lineTo(x, hw - COMP_BOT_ROW);
     }
-    return p;
+    return p.build();
   }, [msPerPx, w, hw]);
 
   /** How far the LFO turns between two frames (60 a second), radians. */
@@ -2836,7 +2837,7 @@ function ModFlow({
   const blur = Math.min(1, slide / 0.4);
 
   const copyPath = useDerivedValue(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const N = 44;
     const tauNow = chorusDelayMs(ctrG.value, depthG.value, lfo.value);
     const tauWas = chorusDelayMs(ctrG.value, depthG.value, lfo.value - lfoStep);
@@ -2851,13 +2852,13 @@ function ModFlow({
         else p.lineTo(x, y);
       }
     }
-    return p;
+    return p.build();
   }, [lfo, depthG, ctrG, outX0, outX1, mid, A, msPerPx, srcHz, lfoStep]);
 
   const outPath = useDerivedValue(() => {
     const mixV = mixG.value;
     const fbV = fbG.value;
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const N = 44;
     const tauNow = chorusDelayMs(ctrG.value, depthG.value, lfo.value);
     const tauWas = chorusDelayMs(ctrG.value, depthG.value, lfo.value - lfoStep);
@@ -2871,7 +2872,7 @@ function ModFlow({
         else p.lineTo(x, y);
       }
     }
-    return p;
+    return p.build();
   }, [lfo, depthG, ctrG, mixG, fbG, outX0, outX1, mid, A, msPerPx, srcHz, lfoStep]);
 
   // ── the COPY DELAY graph ──
@@ -2916,7 +2917,7 @@ function ModFlow({
     [rateHz, stepMs],
   );
   const delayPath = useDerivedValue(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const a = hist.value;
     const n = a.length;
     const nowMs = (clock.value / (2 * Math.PI)) * 1000;
@@ -2938,12 +2939,12 @@ function ModFlow({
     const yNow = yOf(chorusDelayMs(ctrG.value, depthG.value, lfo.value));
     if (started) p.lineTo(gx1, yNow);
     else p.moveTo(gx1, yNow);
-    return p;
+    return p.build();
   }, [clock, hist, histT, lfo, ctrG, depthG, gx0, gx1, stepPx, stepMs, plotH, msSpan]);
 
   /** The graph's grid: a line every 10 ms of delay, a division every second. */
   const graphGrid = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     for (let ms = 10; ms <= 40; ms += 10) {
       const y = COMP_GR_Y0 + (plotH * (CHORUS_GRAPH_MAX_MS - ms)) / msSpan;
       p.moveTo(gx0, y);
@@ -2954,7 +2955,7 @@ function ModFlow({
       p.moveTo(x, COMP_GR_Y0);
       p.lineTo(x, COMP_GR_Y0 + plotH);
     }
-    return p;
+    return p.build();
   }, [gx0, gx1, gLen, plotH, msSpan]);
 
   const note = srcIsNoise ? `${srcHz} Hz PART OF THE NOISE` : `SCOPE · ${srcHz} Hz TONE`;
@@ -3110,7 +3111,7 @@ function flangerCombPath(
   fb: number,
 ): SkPathT {
   'worklet';
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   const cols = Math.max(2, Math.floor(x1 - x0));
   const cw = (x1 - x0) / cols;
   const hiY: number[] = [];
@@ -3162,7 +3163,7 @@ function flangerCombPath(
       else p.lineTo(x0 + (c + 0.5) * cw, hiY[c]);
     }
   }
-  return p;
+  return p.build();
 }
 
 function FlangerFlow({
@@ -3232,15 +3233,15 @@ function FlangerFlow({
   );
 
   const legendLine = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     p.moveTo(outX0 + 2, yTop + 4.5);
     p.lineTo(outX0 + 16, yTop + 4.5);
-    return p;
+    return p.build();
   }, [outX0, yTop]);
   // The scales: a tick at every 1000 Hz under each graph, a faint line at FLANGER_DB_GRID.
   const scale = useMemo(() => {
-    const p = Skia.Path.Make();
-    const g = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
+    const g = Skia.PathBuilder.Make();
     const marks: { x: number; t: string }[] = [];
     for (const [a, b] of [
       [inX0, inX1],
@@ -3255,7 +3256,7 @@ function FlangerFlow({
       g.moveTo(a, y0 - FLANGER_DB_GRID * pxPerDb);
       g.lineTo(b, y0 - FLANGER_DB_GRID * pxPerDb);
     }
-    return { p, g, marks };
+    return { p: p.build(), g: g.build(), marks };
   }, [inX0, inX1, outX0, outX1, yBot, y0, pxPerDb]);
 
   // ── the COPY DELAY graph ──
@@ -3300,7 +3301,7 @@ function FlangerFlow({
     [rateHz, stepMs],
   );
   const delayPath = useDerivedValue(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const a = hist.value;
     const n = a.length;
     const nowMs = (clock.value / (2 * Math.PI)) * 1000;
@@ -3322,12 +3323,12 @@ function FlangerFlow({
     const yNow = yOf(flangerDelayMs(ctrG.value, depthG.value, lfo.value));
     if (started) p.lineTo(gx1, yNow);
     else p.moveTo(gx1, yNow);
-    return p;
+    return p.build();
   }, [clock, hist, histT, lfo, ctrG, depthG, gx0, gx1, stepPx, stepMs, plotH, msSpan]);
 
   /** The graph's grid: a line every 2 ms of delay, a division every second. */
   const graphGrid = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     for (let ms = 2; ms <= 8; ms += 2) {
       const y = COMP_GR_Y0 + (plotH * (FLANGER_GRAPH_MAX_MS - ms)) / msSpan;
       p.moveTo(gx0, y);
@@ -3338,7 +3339,7 @@ function FlangerFlow({
       p.moveTo(x, COMP_GR_Y0);
       p.lineTo(x, COMP_GR_Y0 + plotH);
     }
-    return p;
+    return p.build();
   }, [gx0, gx1, gLen, plotH, msSpan]);
 
   const rangeText = flangerRangeText(center, depth);
@@ -3494,7 +3495,7 @@ function phaserDipsPath(
   fb: number,
 ): SkPathT {
   'worklet';
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   const cols = Math.max(2, Math.floor(x1 - x0));
   const cw = (x1 - x0) / cols;
   const lr = Math.log(PHASER_F_MAX / PHASER_F_MIN);
@@ -3550,7 +3551,7 @@ function phaserDipsPath(
       else p.lineTo(x0 + (c + 0.5) * cw, hiY[c]);
     }
   }
-  return p;
+  return p.build();
 }
 
 function PhaserFlow({
@@ -3619,15 +3620,15 @@ function PhaserFlow({
   );
 
   const legendLine = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     p.moveTo(outX0 + 2, yTop + 4.5);
     p.lineTo(outX0 + 16, yTop + 4.5);
-    return p;
+    return p.build();
   }, [outX0, yTop]);
   // The scales: a tick at 100, 1000 and 10 000 Hz under each graph, a faint line at PHASER_DB_GRID.
   const scale = useMemo(() => {
-    const p = Skia.Path.Make();
-    const g = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
+    const g = Skia.PathBuilder.Make();
     const marks: { x: number; t: string }[] = [];
     const lr = Math.log(PHASER_F_MAX / PHASER_F_MIN);
     for (const [a, b] of [
@@ -3647,7 +3648,7 @@ function PhaserFlow({
       g.moveTo(a, y0 - PHASER_DB_GRID * pxPerDb);
       g.lineTo(b, y0 - PHASER_DB_GRID * pxPerDb);
     }
-    return { p, g, marks };
+    return { p: p.build(), g: g.build(), marks };
   }, [inX0, inX1, outX0, outX1, yBot, y0, pxPerDb]);
 
   // ── the SWEEP graph ──
@@ -3692,7 +3693,7 @@ function PhaserFlow({
     [rateHz, stepMs],
   );
   const sweepPath = useDerivedValue(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const a = hist.value;
     const n = a.length;
     const nowMs = (clock.value / (2 * Math.PI)) * 1000;
@@ -3714,13 +3715,13 @@ function PhaserFlow({
     const yNow = yOf(phaserCornerHz(ctrG.value, depthG.value, lfo.value));
     if (started) p.lineTo(gx1, yNow);
     else p.moveTo(gx1, yNow);
-    return p;
+    return p.build();
   }, [clock, hist, histT, lfo, ctrG, depthG, gx0, gx1, stepPx, stepMs, plotH, lnSpan]);
 
   const yHz = (hz: number) => COMP_GR_Y0 + (plotH * Math.log(PHASER_GRAPH_MAX_HZ / hz)) / lnSpan;
   /** The graph's grid: a line at every labeled frequency, a division every 2 seconds. */
   const graphGrid = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     for (const hz of PHASER_GRAPH_LINES_HZ) {
       const y = COMP_GR_Y0 + (plotH * Math.log(PHASER_GRAPH_MAX_HZ / hz)) / lnSpan;
       p.moveTo(gx0, y);
@@ -3731,7 +3732,7 @@ function PhaserFlow({
       p.moveTo(x, COMP_GR_Y0);
       p.lineTo(x, COMP_GR_Y0 + plotH);
     }
-    return p;
+    return p.build();
   }, [gx0, gx1, gLen, plotH, lnSpan]);
 
   const rangeText = phaserRangeText(center, depth);
@@ -3937,7 +3938,7 @@ function DynamicsFlow({
     const g = grid.value;
     const periodMs = g[0];
     const now = hitNowMs(clock.value, g);
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const cols = Math.max(2, Math.floor(inX1 - inX0));
     const cw = (inX1 - inX0) / cols;
     const amps: number[] = [];
@@ -3958,14 +3959,14 @@ function DynamicsFlow({
     }
     for (let c = cols - 1; c >= 0; c--) p.lineTo(inX0 + (c + 0.5) * cw, mid + A * amps[c]);
     p.close();
-    return p;
+    return p.build();
   }, [clock, inX0, inX1, stageX, msPerPx, mid, A, sigKind, grid]);
 
   const outPath = useDerivedValue(() => {
     const g = grid.value;
     const periodMs = g[0];
     const now = hitNowMs(clock.value, g);
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const cols = Math.max(2, Math.floor(outX1 - outX0));
     const cw = (outX1 - outX0) / cols;
     const dts = (cw * msPerPx) / DYN_SUB; // follower sub-step, ms
@@ -4074,7 +4075,7 @@ function DynamicsFlow({
     }
     for (let c = cols - 1; c >= 0; c--) p.lineTo(outX0 + (c + 0.5) * cw, mid + A * peaks[c]);
     p.close();
-    return p;
+    return p.build();
   }, [clock, thrG, ratG, rngG, ceilG, mkG, atkG, relG, holdG, outX0, outX1, stageX, msPerPx, mid, A, mode, sigKind, grid]);
 
   // The UNPROCESSED signal's outline behind OUT (cognitive review 2026-10-16:
@@ -4084,7 +4085,7 @@ function DynamicsFlow({
     const g = grid.value;
     const periodMs = g[0];
     const now = hitNowMs(clock.value, g);
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const cols = Math.max(2, Math.floor(outX1 - outX0));
     const cw = (outX1 - outX0) / cols;
     const amps: number[] = [];
@@ -4104,13 +4105,13 @@ function DynamicsFlow({
     }
     for (let c = cols - 1; c >= 0; c--) p.lineTo(outX0 + (c + 0.5) * cw, mid + A * amps[c]);
     p.close();
-    return p;
+    return p.build();
   }, [clock, outX0, outX1, stageX, msPerPx, mid, A, sigKind, grid]);
 
   // Dashed limit guides at their LINEAR height: threshold over the IN side
   // (comp/gate), ceiling over the OUT side (limiter) — dashed = a limit.
   const guidePath = useDerivedValue(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const db = mode === 'limiter' ? ceilG.value : thrG.value;
     const yOff = A * dynLin(db);
     const x0 = mode === 'limiter' ? outX0 : inX0;
@@ -4119,7 +4120,7 @@ function DynamicsFlow({
     p.lineTo(x1, mid - yOff);
     p.moveTo(x0, mid + yOff);
     p.lineTo(x1, mid + yOff);
-    return p;
+    return p.build();
   }, [thrG, ceilG, mode, inX0, inX1, outX0, outX1, mid, A]);
 
   // What the IN half is: the source as the hero models it (RN text, ≥ 9 pt).
@@ -4361,13 +4362,13 @@ function CompFlow({
   /** The dotted ORIGINAL PEAK line on OUT (owner 2026-12-03: "No Compression label is confusing"; was NO COMPRESSION): how loud the source would come
    *  out untouched (its loudest sample, no makeup). */
   const dryOutPath = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const y = A * compLevelFrac(PING_PEAK);
     p.moveTo(outX0, mid - y);
     p.lineTo(outX1, mid - y);
     p.moveTo(outX0, mid + y);
     p.lineTo(outX1, mid + y);
-    return p;
+    return p.build();
   }, [A, topLin, mid, outX0, outX1]);
 
   /** The dashed THRESH line, ONE line across IN and OUT at the same height
@@ -4375,18 +4376,18 @@ function CompFlow({
    *  threshold that moved with the output; "Yes, do that"). The burst goes
    *  in over it and comes out closer to it. */
   const guidePath = useDerivedValue(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const yOff = A * compLevelFrac(Math.pow(10, thrG.value / 20));
     p.moveTo(inX0, mid - yOff);
     p.lineTo(outX1, mid - yOff);
     p.moveTo(inX0, mid + yOff);
     p.lineTo(outX1, mid + yOff);
-    return p;
+    return p.build();
   }, [thrG, inX0, outX1, mid, A]);
 
   /** The wave box's faint divisions: one per COMP_GR_DIV_MS, as the GR graph. */
   const zoomGrid = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     for (const [x0, x1] of [[inX0, inX1], [outX0, outX1]]) {
       // On the SOUND EVENT, IN is on OUT's scale (the whole note, still), so its divisions are too.
       const step = burst ? divMs * ((outX1 - outX0) / grWinMs) : (divMs / grWinMs) * (x1 - x0);
@@ -4395,13 +4396,13 @@ function CompFlow({
         p.lineTo(x, hw - COMP_BOT_ROW);
       }
     }
-    return p;
+    return p.build();
   }, [grWinMs, divMs, inX0, inX1, outX0, outX1, hw, burst]);
 
   // ── the GR graph: under OUT, on the same sweep ──
   const grBoth = useDerivedValue(() => {
-    const p = Skia.Path.Make();
-    const bar = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
+    const bar = Skia.PathBuilder.Make();
     const g = grid.value;
     const periodMs = g[0];
     const now = hitNowMs(clock.value, g);
@@ -4454,7 +4455,7 @@ function CompFlow({
         bar.moveTo(bx, COMP_GR_Y0);
         bar.lineTo(bx, COMP_GR_Y0 + (dNow > COMP_GR_MAX_DB ? COMP_GR_MAX_DB : dNow) * pxPerDb);
       }
-      return { area: p, bar, dbNow: dNow };
+      return { area: p.build(), bar: bar.build(), dbNow: dNow };
     } else if (sigKind === 1) {
       // A SINE holds one GR: the engine's, on the real sine (steadyGrDb).
       for (let c = 0; c < cols; c++) depth[c] = holdGrG.value;
@@ -4486,7 +4487,7 @@ function CompFlow({
       }
       p.lineTo(gx1, COMP_GR_Y0);
       p.close();
-      return { area: p, bar, dbNow: depth[cols - 1] };
+      return { area: p.build(), bar: bar.build(), dbNow: depth[cols - 1] };
     }
     // A LEFT-TO-RIGHT SWEEP (owner 2026-12-01: the scrolling graph "looks like
     // it is going the wrong direction. it does not make sense going right to
@@ -4529,7 +4530,7 @@ function CompFlow({
       bar.moveTo(bx, COMP_GR_Y0);
       bar.lineTo(bx, COMP_GR_Y0 + dNow * pxPerDb);
     }
-    return { area: p, bar, dbNow: depth[cols - 1] };
+    return { area: p.build(), bar: bar.build(), dbNow: depth[cols - 1] };
   }, [clock, thrG, ratG, atkG, relG, holdGrG, ping, sigKind, gx0, gx1, grMsPerPx, pxPerDb, grid, grWinMs, burstProf, inLen, pathPx, sPx]);
   const grPath = useDerivedValue(() => grBoth.value.area, [grBoth]);
   /** THE GR AT COMP, NOW, for the GR meter beside the display (owner
@@ -4563,11 +4564,11 @@ function CompFlow({
   // comes out RIGHT NOW (GR now, plus MAKEUP). So OUT's bar drops on each
   // click and grows back at the RELEASE speed, with the GR bar under it.
   const waveCursor = useDerivedValue(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     // The BURST's close-up is still: no NOW bars (owner 2026-12-02: "get rid
     // of this blue dot"). The CLICK travels too (owner 2026-12-04): no bar
     // sweeping over it. Only the steady sources (SINE, NOISE) keep a NOW bar.
-    if (burst || ping) return p;
+    if (burst || ping) return p.build();
     const now = hitNowMs(clock.value, grid.value);
     const fNow = compSweepFrac(now, grWinMs);
     const db = grBoth.value.dbNow;
@@ -4585,7 +4586,7 @@ function CompFlow({
       p.moveTo(x, mid - y);
       p.lineTo(x, mid + y);
     }
-    return p;
+    return p.build();
   }, [clock, grid, grWinMs, grBoth, mkG, inX0, inX1, outX0, outX1, A, mid, topLin, burst, periodMs, ping]);
   /** THE NOW LINE on the SOUND EVENT (owner 2026-12-05: "the sound has an immediate fade, but the image shows a
    *  sustain portion before starting the release stage"; picked "NOW bar sweeps the note"): a white full-height
@@ -4593,25 +4594,25 @@ function CompFlow({
    *  through the compressor, on across the RELEASE climb under it. Between the two plays it carries on across
    *  IN and COMP, and after OUT it waits at the right edge: it is always on screen (compNowX). */
   const burstNow = useDerivedValue(() => {
-    const p = Skia.Path.Make();
-    if (!burst) return p;
+    const p = Skia.PathBuilder.Make();
+    if (!burst) return p.build();
     const u = ((hitNowMs(clock.value, grid.value) % BURST_PERIOD_MS) + BURST_PERIOD_MS) % BURST_PERIOD_MS;
     const x = compNowX(u, inX0, outX0, sPx, burstWinMs);
     p.moveTo(x, COMP_TOP_ROW);
     p.lineTo(x, hw - COMP_BOT_ROW);
-    return p;
+    return p.build();
   }, [burst, clock, grid, burstWinMs, inX0, outX0, sPx, hw]);
   /** …and the same moment through the GR graph, while the note plays through the compressor; always shown,
    *  waiting at the graph's left edge before (the GR graph is under OUT), at its right edge after. */
   const burstNowGr = useDerivedValue(() => {
-    const p = Skia.Path.Make();
-    if (!burst) return p;
+    const p = Skia.PathBuilder.Make();
+    if (!burst) return p.build();
     const u = ((hitNowMs(clock.value, grid.value) % BURST_PERIOD_MS) + BURST_PERIOD_MS) % BURST_PERIOD_MS;
     const t = compNowOut(u, burstWinMs);
     const x = gx0 + (t >= 0 ? t : u < COMP_DRY_LEAD_MS ? 0 : burstWinMs) * sPx;
     p.moveTo(x, COMP_GR_Y0);
     p.lineTo(x, COMP_GR_Y0 + plotH);
-    return p;
+    return p.build();
   }, [burst, clock, grid, burstWinMs, gx0, sPx, plotH]);
   /** The GR graph's grid: 5 dB lines, and a division every COMP_GR_DIV_MS back from NOW. */
   /** NO FULL GR LINE (owner 2026-12-04: RATIO moved "the threshold line" in the GR graph; "this is not usual on
@@ -4619,7 +4620,7 @@ function CompFlow({
    *  dashed line at the depth THRESH and RATIO call for, in THRESH's own color and dashes, so it read as a
    *  threshold. The graph is now what a compressor's GR display is: the 0 dB line, the dB scale and the dip. */
   const grGrid = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     for (let db = 5; db <= COMP_GR_MAX_DB; db += 5) {
       p.moveTo(gx0, COMP_GR_Y0 + db * pxPerDb);
       p.lineTo(gx1, COMP_GR_Y0 + db * pxPerDb);
@@ -4628,7 +4629,7 @@ function CompFlow({
       p.moveTo(x, COMP_GR_Y0);
       p.lineTo(x, COMP_GR_Y0 + plotH);
     }
-    return p;
+    return p.build();
   }, [gx0, gx1, pxPerDb, grMsPerPx, divMs, plotH]);
   /** The GR graph's readout: the CLICK's settled kick, the SINE's steady GR,
    *  the NOISE's deepest. */
@@ -4865,12 +4866,12 @@ export function distOutCycle(type: 'hard' | 'soft' | 'tube', driveDb: number, mi
 /** Upright lines from the floor up to each level. */
 function distLinesPath(xs: number[], ys: number[], floorY: number): SkPathT {
   'worklet';
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   for (let i = 0; i < xs.length; i++) {
     p.moveTo(xs[i], floorY);
     p.lineTo(xs[i], ys[i]);
   }
-  return p;
+  return p.build();
 }
 
 function DistFlow({
@@ -4933,7 +4934,7 @@ function DistFlow({
 
   const inPath = useDerivedValue(() => {
     const pc = carrier.value;
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const N = 60;
     for (let i = 0; i <= N; i++) {
       const x = 6 + ((stageX - 16) * i) / N;
@@ -4941,7 +4942,7 @@ function DistFlow({
       if (i === 0) p.moveTo(x, y);
       else p.lineTo(x, y);
     }
-    return p;
+    return p.build();
   }, [carrier, stageX, cy, kc, A]);
 
   // The driven wave BEFORE the shaper (input × drive). It runs off the top
@@ -4952,7 +4953,7 @@ function DistFlow({
   const drivenPath = useDerivedValue(() => {
     const pc = carrier.value;
     const sg = segs.value;
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const N = 160;
     const chipX = w - 58; // the "▸ OUT" chip
     const yBot = hw - 17; // the legend row
@@ -4988,13 +4989,13 @@ function DistFlow({
       px = x;
       py = y;
     }
-    return p;
+    return p.build();
   }, [carrier, segs, stageX, w, hw, cy, kc, A]);
 
   const outPath = useDerivedValue(() => {
     const pc = carrier.value;
     const sg = segs.value;
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const N = 110;
     for (let i = 0; i <= N; i++) {
       const x = stageX + 10 + ((w - 6 - (stageX + 10)) * i) / N;
@@ -5005,16 +5006,16 @@ function DistFlow({
       if (i === 0) p.moveTo(x, y);
       else p.lineTo(x, y);
     }
-    return p;
+    return p.build();
   }, [carrier, segs, stageX, w, cy, kc, A]);
 
   const ceil = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     p.moveTo(4, cy - A);
     p.lineTo(w - 4, cy - A);
     p.moveTo(4, cy + A);
     p.lineTo(w - 4, cy + A);
-    return p;
+    return p.build();
   }, [w, cy, A]);
 
   // ── the FREQUENCY GRAPH: each frequency of the sound at OUT, as an upright line ──
@@ -5074,7 +5075,7 @@ function DistFlow({
 
   /** The graph's grid: a line at every labeled level, a line at every frequency mark. */
   const graphGrid = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     for (const db of DIST_DB_LINES) {
       const y = COMP_GR_Y0 + (DIST_DB_TOP - db) * pxDb;
       p.moveTo(gx0, y);
@@ -5085,7 +5086,7 @@ function DistFlow({
       p.moveTo(x, COMP_GR_Y0);
       p.lineTo(x, COMP_GR_Y0 + plotH + 3);
     }
-    return p;
+    return p.build();
   }, [gx0, gx1, gLen, lnF, pxDb, plotH]);
 
   // The walk lights the display's parts by name, so the spots stay right at
@@ -5286,7 +5287,7 @@ function StereoFlow({
   // IN: L = MID + SIDE and R = MID − SIDE, as the source makes them.
   const inL = useDerivedValue(() => {
     const s = carrier.value / kc; // the travel, glass units
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const N = Math.ceil((inX1 - inX0) / 1.5);
     for (let i = 0; i <= N; i++) {
       const x = inX0 + ((inX1 - inX0) * i) / N;
@@ -5299,12 +5300,12 @@ function StereoFlow({
       if (i === 0) p.moveTo(x, y);
       else p.lineTo(x, y);
     }
-    return p;
+    return p.build();
   }, [carrier, kc, ks, mRe, mIm, sRe, sIm, A, mid, inX1]);
 
   const inR = useDerivedValue(() => {
     const s = carrier.value / kc;
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const N = Math.ceil((inX1 - inX0) / 1.5);
     for (let i = 0; i <= N; i++) {
       const x = inX0 + ((inX1 - inX0) * i) / N;
@@ -5317,7 +5318,7 @@ function StereoFlow({
       if (i === 0) p.moveTo(x, y);
       else p.lineTo(x, y);
     }
-    return p;
+    return p.build();
   }, [carrier, kc, ks, mRe, mIm, sRe, sIm, A, mid, inX1]);
 
   // OUT, L: MID + SIDE, the SIDE through BASS and × WIDTH; MONO CHECK leaves
@@ -5327,7 +5328,7 @@ function StereoFlow({
     const wd = widthG.value * (1 - foldG.value);
     const bg = bassG.value;
     const gL = Math.cos(((panG.value + 1) * Math.PI) / 4) * Math.SQRT2;
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const N = Math.ceil((outX1 - outX0) / 1.5);
     for (let i = 0; i <= N; i++) {
       const x = outX0 + ((outX1 - outX0) * i) / N;
@@ -5344,7 +5345,7 @@ function StereoFlow({
       if (i === 0) p.moveTo(x, y);
       else p.lineTo(x, y);
     }
-    return p;
+    return p.build();
   }, [carrier, widthG, foldG, bassG, panG, kc, ks, mRe, mIm, sRe, sIm, sbRe, sbIm, A, mid, outX0, outX1]);
 
   // OUT, R: MID − SIDE, the same way.
@@ -5353,7 +5354,7 @@ function StereoFlow({
     const wd = widthG.value * (1 - foldG.value);
     const bg = bassG.value;
     const gR = Math.sin(((panG.value + 1) * Math.PI) / 4) * Math.SQRT2;
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const N = Math.ceil((outX1 - outX0) / 1.5);
     for (let i = 0; i <= N; i++) {
       const x = outX0 + ((outX1 - outX0) * i) / N;
@@ -5370,7 +5371,7 @@ function StereoFlow({
       if (i === 0) p.moveTo(x, y);
       else p.lineTo(x, y);
     }
-    return p;
+    return p.build();
   }, [carrier, widthG, foldG, bassG, panG, kc, ks, mRe, mIm, sRe, sIm, sbRe, sbIm, A, mid, outX0, outX1]);
 
   // THE FREQUENCY GRAPH: how much SIDE there is at each frequency after the stage.
@@ -5386,16 +5387,17 @@ function StereoFlow({
     const yOf = (v: number) => gy1 - ((gy1 - gy0) * Math.min(STEREO_SHARE_MAX, v)) / STEREO_SHARE_MAX;
     const xOf = (f: number) => gx0 + (gx1 - gx0) * stereoHzFrac(f);
     const pts = stereoCurve(src, widthPct, monoFold, bassMonoHz, Math.max(24, Math.round((gx1 - gx0) / 3)));
-    const line = Skia.Path.Make();
+    const lineB = Skia.PathBuilder.Make();
     pts.forEach(([f, v], i) => {
-      if (i === 0) line.moveTo(xOf(f), yOf(v));
-      else line.lineTo(xOf(f), yOf(v));
+      if (i === 0) lineB.moveTo(xOf(f), yOf(v));
+      else lineB.lineTo(xOf(f), yOf(v));
     });
+    const line = lineB.build();
     const area = line.copy();
     area.lineTo(gx1, gy1);
     area.lineTo(gx0, gy1);
     area.close();
-    const grid = Skia.Path.Make();
+    const grid = Skia.PathBuilder.Make();
     for (const [f] of STEREO_HZ_ROW) {
       grid.moveTo(xOf(f), gy0);
       grid.lineTo(xOf(f), gy1 + 2);
@@ -5405,20 +5407,20 @@ function StereoFlow({
       grid.lineTo(gx1, yOf(v));
     }
     // 100%: the SIDE as it came in. The line every change is read against (rule 55).
-    const ref = Skia.Path.Make();
+    const ref = Skia.PathBuilder.Make();
     for (let x = gx0 + 3; x < gx1; x += 12) {
       ref.moveTo(x, yOf(1));
       ref.lineTo(Math.min(gx1, x + 5), yOf(1));
     }
     // Where 440 Hz is: a short dashed line the dot rides.
-    const mark = Skia.Path.Make();
+    const mark = Skia.PathBuilder.Make();
     for (let y = gy0; y < gy1; y += 6) {
       mark.moveTo(xOf(STEREO_TONE_HZ), y);
       mark.lineTo(xOf(STEREO_TONE_HZ), Math.min(gy1, y + 3));
     }
-    const dot = Skia.Path.Make();
+    const dot = Skia.PathBuilder.Make();
     dot.addCircle(xOf(STEREO_TONE_HZ), yOf(stereoSideShare(STEREO_TONE_HZ, src, widthPct, monoFold, bassMonoHz)), 3.4);
-    return { line, area, grid, ref, mark, dot };
+    return { line, area, grid: grid.build(), ref: ref.build(), mark: mark.build(), dot: dot.build() };
   }, [src, widthPct, monoFold, bassMonoHz, gx0, gx1, gy0, gy1]);
 
   // Why the line lies at 0%, named ON the graph (as PH-05 names the silence).
@@ -5779,7 +5781,7 @@ function PhaseFlow({
 
   const inPath = useDerivedValue(() => {
     const s = carrier.value / kc; // the travel, glass units
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const N = Math.ceil((inX1 - inX0) / 1.5);
     for (let i = 0; i <= N; i++) {
       const x = inX0 + ((inX1 - inX0) * i) / N;
@@ -5789,7 +5791,7 @@ function PhaseFlow({
       if (i === 0) p.moveTo(x, y);
       else p.lineTo(x, y);
     }
-    return p;
+    return p.build();
   }, [carrier, kc, ks, phs, A, mid, inX1]);
 
   // OUT, L: the source untouched; in MONO (L+R) the sum of L and R.
@@ -5798,7 +5800,7 @@ function PhaseFlow({
     const pg = foldG.value;
     const sgn = 1 - 2 * invG.value; // glides through 0: the flip is seen turning over
     const dxp = dlyG.value * 0.001 * PHASE_TONE_HZ * lamPx; // ms → cycles of 440 Hz → glass units
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const N = Math.ceil((outX1 - outX0) / 1.5);
     for (let i = 0; i <= N; i++) {
       const x = outX0 + ((outX1 - outX0) * i) / N;
@@ -5813,7 +5815,7 @@ function PhaseFlow({
       if (i === 0) p.moveTo(x, y);
       else p.lineTo(x, y);
     }
-    return p;
+    return p.build();
   }, [carrier, foldG, invG, dlyG, kc, lamPx, ks, phs, A, mid, outX0, outX1]);
 
   // OUT, R: the source turned over by a flip and slid along by the delay; in
@@ -5823,7 +5825,7 @@ function PhaseFlow({
     const pg = foldG.value;
     const sgn = 1 - 2 * invG.value;
     const dxp = dlyG.value * 0.001 * PHASE_TONE_HZ * lamPx;
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const N = Math.ceil((outX1 - outX0) / 1.5);
     for (let i = 0; i <= N; i++) {
       const x = outX0 + ((outX1 - outX0) * i) / N;
@@ -5836,7 +5838,7 @@ function PhaseFlow({
       if (i === 0) p.moveTo(x, y);
       else p.lineTo(x, y);
     }
-    return p;
+    return p.build();
   }, [carrier, foldG, invG, dlyG, kc, lamPx, ks, phs, A, mid, outX0, outX1]);
 
   // THE FREQUENCY GRAPH: what adding L and R leaves of each frequency.
@@ -5848,18 +5850,19 @@ function PhaseFlow({
   const toneX = xHz(PHASE_TONE_HZ);
   const graph = useMemo(() => {
     const pts = phaseCurve(delayRms, invertR, PHASE_F_MAX / Math.max(1, gx1 - gx0));
-    const line = Skia.Path.Make();
+    const lineB = Skia.PathBuilder.Make();
     pts.forEach(([f, v], i) => {
       const x = gx0 + ((gx1 - gx0) * f) / PHASE_F_MAX;
       const y = gy1 - (gy1 - gy0) * v;
-      if (i === 0) line.moveTo(x, y);
-      else line.lineTo(x, y);
+      if (i === 0) lineB.moveTo(x, y);
+      else lineB.lineTo(x, y);
     });
+    const line = lineB.build();
     const area = line.copy();
     area.lineTo(gx1, gy1);
     area.lineTo(gx0, gy1);
     area.close();
-    const grid = Skia.Path.Make();
+    const grid = Skia.PathBuilder.Make();
     for (const [f] of PHASE_HZ_ROW) {
       const x = gx0 + ((gx1 - gx0) * f) / PHASE_F_MAX;
       grid.moveTo(x, gy0);
@@ -5871,15 +5874,15 @@ function PhaseFlow({
       grid.lineTo(gx1, y);
     }
     // Where 440 Hz is: a short dashed line the dot rides.
-    const mark = Skia.Path.Make();
+    const mark = Skia.PathBuilder.Make();
     const mx = gx0 + ((gx1 - gx0) * PHASE_TONE_HZ) / PHASE_F_MAX;
     for (let y = gy0; y < gy1; y += 6) {
       mark.moveTo(mx, y);
       mark.lineTo(mx, Math.min(gy1, y + 3));
     }
-    const dot = Skia.Path.Make();
+    const dot = Skia.PathBuilder.Make();
     dot.addCircle(mx, gy1 - (gy1 - gy0) * phaseMonoLeft(PHASE_TONE_HZ, delayRms, invertR), 3.4);
-    return { line, area, grid, mark, dot };
+    return { line, area, grid: grid.build(), mark: mark.build(), dot: dot.build() };
   }, [delayRms, invertR, gx0, gx1, gy0, gy1]);
 
   // The flip + mono moment named ON the flat line (owner 2026-11-15, D62 item
@@ -6209,30 +6212,30 @@ function GateFlow({
 
   /** The dashed THRESH line: ONE line across IN and OUT, at one level. */
   const guidePath = useDerivedValue(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const yOff = A * gateLevelFrac(Math.pow(10, thrG.value / 20));
     p.moveTo(inX0, mid - yOff);
     p.lineTo(outX1, mid - yOff);
     p.moveTo(inX0, mid + yOff);
     p.lineTo(outX1, mid + yOff);
-    return p;
+    return p.build();
   }, [thrG, inX0, outX1, mid, A]);
 
   /** The wave box's faint time divisions, as the GR graph's. */
   const zoomGrid = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     for (const [x0, x1] of [[inX0, inX1], [outX0, outX1]]) {
       for (let x = x0; x <= x1 + 0.5; x += divMs / msPerPx) {
         p.moveTo(x, COMP_TOP_ROW);
         p.lineTo(x, hw - COMP_BOT_ROW);
       }
     }
-    return p;
+    return p.build();
   }, [msPerPx, divMs, inX0, inX1, outX0, outX1, hw]);
 
   // ── the GR graph: under OUT, moving with the sound above it ──
   const grPath = useDerivedValue(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const now = hitNowMs(clock.value, grid.value);
     const cw = (gx1 - gx0) / outCols;
     const colMs = cw * msPerPx;
@@ -6266,7 +6269,7 @@ function GateFlow({
     }
     p.lineTo(gx1, COMP_GR_Y0);
     p.close();
-    return p;
+    return p.build();
   }, [clock, grid, event, click, evProf, clickProf, noiseRun, gx0, gx1, outCols, msPerPx, sPx, inLen, pathPx, periodMs, pxPerDb]);
 
   /** THE GR AT GATE, NOW, for the GR meter beside the display: the GR on the
@@ -6298,7 +6301,7 @@ function GateFlow({
 
   /** The GR graph's grid: a line every 10 dB, a division every divMs. */
   const grGrid = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     for (let db = 10; db <= GATE_GR_MAX_DB; db += 10) {
       p.moveTo(gx0, COMP_GR_Y0 + db * pxPerDb);
       p.lineTo(gx1, COMP_GR_Y0 + db * pxPerDb);
@@ -6307,7 +6310,7 @@ function GateFlow({
       p.moveTo(x, COMP_GR_Y0);
       p.lineTo(x, COMP_GR_Y0 + plotH);
     }
-    return p;
+    return p.build();
   }, [gx0, gx1, pxPerDb, msPerPx, divMs, plotH]);
 
   /** The GR graph's readout, the same number as the GR readout above the
@@ -6671,30 +6674,30 @@ function LimitFlow({
 
   /** The dashed CEILING line: ONE line across IN and OUT, at one level. */
   const guidePath = useDerivedValue(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const yOff = A * limitLevelFrac(Math.pow(10, ceilG.value / 20));
     p.moveTo(inX0, mid - yOff);
     p.lineTo(outX1, mid - yOff);
     p.moveTo(inX0, mid + yOff);
     p.lineTo(outX1, mid + yOff);
-    return p;
+    return p.build();
   }, [ceilG, inX0, outX1, mid, A]);
 
   /** The wave box's faint time divisions, as the GR graph's. */
   const zoomGrid = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     for (const [x0, x1] of [[inX0, inX1], [outX0, outX1]]) {
       for (let x = x0; x <= x1 + 0.5; x += divMs / msPerPx) {
         p.moveTo(x, COMP_TOP_ROW);
         p.lineTo(x, hw - COMP_BOT_ROW);
       }
     }
-    return p;
+    return p.build();
   }, [msPerPx, divMs, inX0, inX1, outX0, outX1, hw]);
 
   // ── the GR graph: under OUT, moving with the sound above it ──
   const grPath = useDerivedValue(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const now = hitNowMs(clock.value, grid.value);
     const cw = (gx1 - gx0) / outCols;
     const colMs = cw * msPerPx;
@@ -6732,7 +6735,7 @@ function LimitFlow({
     }
     p.lineTo(gx1, COMP_GR_Y0);
     p.close();
-    return p;
+    return p.build();
   }, [clock, grid, event, click, steady, evProf, clickProf, noiseRun, ceilG, gx0, gx1, outCols, msPerPx, sPx, inLen, pathPx, periodMs, pxPerDb]);
 
   /** THE GR AT LIMIT, NOW, for the GR meter beside the display: the GR on the
@@ -6765,7 +6768,7 @@ function LimitFlow({
 
   /** The GR graph's grid: a line every 10 dB, a division every divMs. */
   const grGrid = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     for (let db = 10; db <= LIMIT_GR_MAX_DB; db += 10) {
       p.moveTo(gx0, COMP_GR_Y0 + db * pxPerDb);
       p.lineTo(gx1, COMP_GR_Y0 + db * pxPerDb);
@@ -6774,7 +6777,7 @@ function LimitFlow({
       p.moveTo(x, COMP_GR_Y0);
       p.lineTo(x, COMP_GR_Y0 + plotH);
     }
-    return p;
+    return p.build();
   }, [gx0, gx1, pxPerDb, msPerPx, divMs, plotH]);
 
   /** The GR graph's readout, the same number as the GR readout above the

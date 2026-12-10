@@ -279,10 +279,11 @@ function B10LiveStudy({ width, only }: { width: number; only: string }) {
     const A = pr(tail);
     const Bp = pr(B10_GRIP_PT);
     const F = pr(m.front);
-    const pole = Skia.Path.Make();
-    pole.moveTo(A.u, A.v);
-    pole.lineTo(Bp.u, Bp.v);
-    const body = Skia.Path.Make();
+    const poleB = Skia.PathBuilder.Make();
+    poleB.moveTo(A.u, A.v);
+    poleB.lineTo(Bp.u, Bp.v);
+    const pole = poleB.build();
+    const body = Skia.PathBuilder.Make();
     body.moveTo(F.u, F.v);
     body.lineTo(A.u, A.v);
     // ('boomb10hands', dev: a close window on the operator's hands, about 0.85 pt/mm)
@@ -299,7 +300,7 @@ function B10LiveStudy({ width, only }: { width: number; only: string }) {
           <B10Scene view={view} variant="postEvent" />
           <Path path={pole} style="stroke" strokeWidth={24} strokeCap="round" color="#060608" />
           <Path path={pole} style="stroke" strokeWidth={20} strokeCap="round" color="#2b2e35" />
-          <Path path={body} style="stroke" strokeWidth={40} strokeCap="round" color="#5a5f6a" />
+          <Path path={body.build()} style="stroke" strokeWidth={40} strokeCap="round" color="#5a5f6a" />
           {only.includes('nohands') ? null : only.includes('debug') ? <B10BoomDebugV2 view={view} /> : <B10BoomHandsOver view={view} />}
         </HeldStatic>
       ),

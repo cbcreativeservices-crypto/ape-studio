@@ -40,7 +40,8 @@ function draw(file: string, scene: string, props: Record<string, unknown>, own: 
   const makePath = () => {
     const path: Record<string, unknown> & { ops: number } = { ops: 0 };
     return new Proxy(path, {
-      get: (t, k) => (k === 'ops' ? t.ops : () => { t.ops += 1; return { x: 0, y: 0, width: 1, height: 1 }; }),
+      // 2026-12-09: build() (Skia.PathBuilder) hands back the same recorded path.
+      get: (t, k, self) => (k === 'ops' ? t.ops : k === 'build' ? () => self : () => { t.ops += 1; return { x: 0, y: 0, width: 1, height: 1 }; }),
     });
   };
   const Path = (p: { path: { ops: number }; color?: string; children?: React.ReactElement<{ colors?: string[] }> }) => {
@@ -49,7 +50,7 @@ function draw(file: string, scene: string, props: Record<string, unknown>, own: 
   };
   const skia = {
     Canvas: pass, Circle: blank, DashPathEffect: blank, Group: pass, LinearGradient: blank, RadialGradient: blank, Path,
-    Skia: { Path: { Make: makePath }, XYWHRect: () => ({}), RRectXY: () => ({}) },
+    Skia: { Path: { Make: makePath }, PathBuilder: { Make: makePath }, XYWHRect: () => ({}), RRectXY: () => ({}) },
     vec: (x: number, y: number) => ({ x, y }),
   };
   let n = 7;

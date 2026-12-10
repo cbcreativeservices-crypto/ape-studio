@@ -106,9 +106,9 @@ const PIPE_BOX = { u0: 0, u1: 1000, v0: 0, v1: 700 };
 
 /** One pipe with its pressure swing inside: mouth at the bottom (v1), length L (px of the box). */
 function PipeWave({ u, w, v1, L, k, stopped }: { u: number; w: number; v1: number; L: number; k: number; stopped: boolean }): ReactElement {
-  const body = make();
+  const body = Skia.PathBuilder.Make();
   body.addRRect(Skia.RRectXY(Skia.XYWHRect(u - w / 2, v1 - L, w, L), 6, 6));
-  const band = make();
+  const band = Skia.PathBuilder.Make();
   const N = 60;
   const half = w * 0.38;
   for (let i = 0; i <= N; i++) {
@@ -123,11 +123,11 @@ function PipeWave({ u, w, v1, L, k, stopped }: { u: number; w: number; v1: numbe
     band.lineTo(u + pipePressure(xi, k, stopped) * half, v1 - xi * L);
   }
   band.close();
-  const mouth = make();
+  const mouth = Skia.PathBuilder.Make();
   mouth.moveTo(u - w * 0.3, v1 - 18);
   mouth.quadTo(u, v1 - 40, u + w * 0.3, v1 - 18);
   mouth.close();
-  const foot = make();
+  const foot = Skia.PathBuilder.Make();
   foot.moveTo(u - w / 2, v1);
   foot.lineTo(u + w / 2, v1);
   foot.lineTo(u + w * 0.14, v1 + 70);
@@ -135,16 +135,16 @@ function PipeWave({ u, w, v1, L, k, stopped }: { u: number; w: number; v1: numbe
   foot.close();
   return (
     <Group>
-      <Path path={body}>
+      <Path path={body.build()}>
         <LinearGradient start={vec(u - w / 2, 0)} end={vec(u + w / 2, 0)} colors={['#f4f6f9', '#cfd5de', '#9aa3b1', '#6b7380']} />
       </Path>
-      <Path path={foot}>
+      <Path path={foot.build()}>
         <LinearGradient start={vec(u - w / 2, 0)} end={vec(u + w / 2, 0)} colors={['#cfd5de', '#9aa3b1', '#6b7380']} />
       </Path>
-      <Path path={band} color={BLUE} opacity={0.55} />
-      <Path path={mouth} color="#14161a" />
-      {stopped ? <Path path={(() => { const p = make(); p.addRRect(Skia.RRectXY(Skia.XYWHRect(u - w / 2 - 8, v1 - L - 22, w + 16, 26), 6, 6)); return p; })()} color="#4a2c16" /> : null}
-      <Path path={body} style="stroke" strokeWidth={2} color="#4a515c" />
+      <Path path={band.build()} color={BLUE} opacity={0.55} />
+      <Path path={mouth.build()} color="#14161a" />
+      {stopped ? <Path path={(() => { const p = Skia.PathBuilder.Make(); p.addRRect(Skia.RRectXY(Skia.XYWHRect(u - w / 2 - 8, v1 - L - 22, w + 16, 26), 6, 6)); return p.build(); })()} color="#4a2c16" /> : null}
+      <Path path={body.build()} style="stroke" strokeWidth={2} color="#4a515c" />
     </Group>
   );
 }
@@ -197,7 +197,7 @@ export function arrivals(p: { x: number; y: number; z: number }) {
 export function ArrivalsFigure({ w, h, at, accessibilityLabel }: { w: number; h: number; at: Listen; accessibilityLabel: string }) {
   const textScale = useStageTextScale();
   const xf = useMemo(() => fitXform('top', ARR_BOX, w, h, 6), [w, h]);
-  const paths = make();
+  const paths = Skia.PathBuilder.Make();
   for (const d of PATH_IDS) {
     const q = divisionPoint(d.id, d.side);
     paths.moveTo(q.x, q.z);
@@ -215,7 +215,7 @@ export function ArrivalsFigure({ w, h, at, accessibilityLabel }: { w: number; h:
       <Canvas style={{ width: w, height: h }} accessible accessibilityLabel={accessibilityLabel}>
         <Group transform={[{ translateX: xf.ox }, { translateY: xf.oy }, { scale: xf.s }]}>
           <OrganTop variant="recording" />
-          <Path path={paths} style="stroke" strokeWidth={70} color={BLUE} opacity={0.75}>
+          <Path path={paths.build()} style="stroke" strokeWidth={70} color={BLUE} opacity={0.75}>
             <DashPathEffect intervals={[400, 260]} />
           </Path>
           <Circle cx={at.p.x} cy={at.p.z} r={320} color={AMBER} />
@@ -237,7 +237,7 @@ export function NaveFigure({ w, h, n, pairX, accessibilityLabel }: { w: number; 
   const xf = useMemo(() => fitXform('side', NAVE_BOX, w, h, 6), [w, h]);
   const L = NAVE.x1;
   // The pressure swing along the nave drawn as a band over the floor.
-  const band = make();
+  const band = Skia.PathBuilder.Make();
   const N = 240;
   const A = 2200;
   band.moveTo(0, 0);
@@ -247,13 +247,13 @@ export function NaveFigure({ w, h, n, pairX, accessibilityLabel }: { w: number; 
   }
   band.lineTo(L, 0);
   band.close();
-  const stills = make();
+  const stills = Skia.PathBuilder.Make();
   for (let m = 0; m < n; m++) {
     const x = ((m + 0.5) * L) / n;
     stills.moveTo(x, 0);
     stills.lineTo(x, -3300);
   }
-  const room = make();
+  const room = Skia.PathBuilder.Make();
   room.moveTo(-3000, 0);
   room.lineTo(L, 0);
   room.lineTo(L, NAVE.top);
@@ -269,14 +269,14 @@ export function NaveFigure({ w, h, n, pairX, accessibilityLabel }: { w: number; 
       <Canvas style={{ width: w, height: h }} accessible accessibilityLabel={accessibilityLabel}>
         <Group transform={[{ translateX: xf.ox }, { translateY: xf.oy }, { scale: xf.s }]}>
           <OrganSide variant="recording" />
-          <Path path={room} style="stroke" strokeWidth={120} color="#4a4d56" />
-          <Path path={band} color={BLUE} opacity={0.4} />
-          <Path path={stills} style="stroke" strokeWidth={60} color="#ffffff" opacity={0.6}>
+          <Path path={room.build()} style="stroke" strokeWidth={120} color="#4a4d56" />
+          <Path path={band.build()} color={BLUE} opacity={0.4} />
+          <Path path={stills.build()} style="stroke" strokeWidth={60} color="#ffffff" opacity={0.6}>
             <DashPathEffect intervals={[200, 160]} />
           </Path>
-          <Path path={(() => { const p = make(); p.moveTo(pairX, -2440); p.lineTo(pairX, 0); return p; })()} style="stroke" strokeWidth={70} color="#8a8f9c" />
+          <Path path={(() => { const p = Skia.PathBuilder.Make(); p.moveTo(pairX, -2440); p.lineTo(pairX, 0); return p.build(); })()} style="stroke" strokeWidth={70} color="#8a8f9c" />
           <Circle cx={pairX} cy={-2440} r={300} color={AMBER} />
-          <Path path={(() => { const p = make(); p.addRect(Skia.XYWHRect(-3000, -15000, 600, 1)); return p; })()} color={HIGHLIGHT} opacity={0} />
+          <Path path={(() => { const p = Skia.PathBuilder.Make(); p.addRect(Skia.XYWHRect(-3000, -15000, 600, 1)); return p.build(); })()} color={HIGHLIGHT} opacity={0} />
         </Group>
       </Canvas>
       <StaticLabels labels={labels} xf={xf} scale={textScale} w={w} />

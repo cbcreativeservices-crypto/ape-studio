@@ -115,7 +115,7 @@ function keyRot(r: number) {
 function poly(pts: number[], r: number): SkPath {
   'worklet';
   const { sn, cs } = keyRot(r);
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   for (let i = 0; i < pts.length; i += 2) {
     const dx = pts[i] - PX;
     const dy = pts[i + 1] - PY;
@@ -125,7 +125,7 @@ function poly(pts: number[], r: number): SkPath {
     else p.lineTo(x, y);
   }
   p.close();
-  return p;
+  return p.build();
 }
 /** The key's wooden body (it moves as one piece with the tangent). */
 function keyBodyPath(r: number): SkPath {
@@ -155,17 +155,17 @@ function springPath(r: number): SkPath {
   const { sn, cs } = keyRot(r);
   const top = PY + (SPRING_X - PX) * sn + (KEY_BOT - PY) * cs;
   const bot = KEY_BOT + 22;
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   const n = 7;
   p.moveTo(SPRING_X, bot);
   for (let i = 1; i < n; i++) p.lineTo(SPRING_X + (i % 2 ? -6 : 6), bot + ((top - bot) * i) / n);
   p.lineTo(SPRING_X, top);
-  return p;
+  return p.build();
 }
 
 function stringPath(r: number, sign: number): SkPath {
   'worklet';
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   const yc = SY + pressD(r);
   const s = swingS(r) * sign;
   p.moveTo(PIN, SY);
@@ -177,18 +177,18 @@ function stringPath(r: number, sign: number): SkPath {
     const y = yc + (SY - yc) * f - SWING * s * Math.sin(Math.PI * f);
     p.lineTo(x, y);
   }
-  return p;
+  return p.build();
 }
 /** The yarn woven round the string's short end: it rides with the string. */
 function yarnPath(r: number): SkPath {
   'worklet';
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   const yc = SY + pressD(r);
   for (let x = mm(40); x < mm(95); x += 9) {
     const y = SY + ((yc - SY) * (x + 4 - PIN)) / (ANVIL - PIN);
-    p.addOval(Skia.XYWHRect(x, y - 9, 8, 18));
+    p.addOval(Skia.XYWHRect(x, y - 9, 8, 18), false, 1);
   }
-  return p;
+  return p.build();
 }
 
 type Built = Record<string, SkPath>;
@@ -197,9 +197,9 @@ function seqPaths(): Built {
   if (seqCache) return seqCache;
   const o: Built = {};
   const rr = (x: number, y: number, w: number, h: number, r: number) => {
-    const p = make();
+    const p = Skia.PathBuilder.Make();
     p.addRRect(Skia.RRectXY(Skia.XYWHRect(x, y, w, h), r, r));
-    return p;
+    return p.build();
   };
   // The case cut open: the bottom, the low front rail under the keys, the
   // back wall, and the lid over the back part (the keys stand in front of it).
@@ -487,58 +487,58 @@ function ClavIcon({ S }: { S: number }) {
   const keyD = 150 * 0.5;
   const yKeys = y0 + depth - keyD;
   const hw = 0.6 / k;
-  const caseP = make();
+  const caseP = Skia.PathBuilder.Make();
   caseP.addRRect(Skia.RRectXY(Skia.XYWHRect(x0, y0, W, depth + front), 14, 14));
-  const lid = make();
+  const lid = Skia.PathBuilder.Make();
   lid.addRRect(Skia.RRectXY(Skia.XYWHRect(x0 + 8, y0 + 4, W - 16, depth - keyD - 16), 10, 10));
-  const lines = make();
+  const lines = Skia.PathBuilder.Make();
   for (let i = 1; i < whites; i++) {
     lines.moveTo(kx0 + i * kw, yKeys);
     lines.lineTo(kx0 + i * kw, yKeys + keyD + front * 0.42);
   }
-  const blacks = make();
+  const blacks = Skia.PathBuilder.Make();
   for (let i = 0; i < whites - 1; i++) {
     // the lowest key is an F (3 with C = 0); a black key follows C, D, F, G and A
     const n = (i + 3) % 7;
     if (![0, 1, 3, 4, 5].includes(n)) continue;
     blacks.addRRect(Skia.RRectXY(Skia.XYWHRect(kx0 + (i + 1) * kw - kw * 0.3, yKeys, kw * 0.6, keyD * 0.62), 0.6, 0.6));
   }
-  const rockers = make();
+  const rockers = Skia.PathBuilder.Make();
   for (let i = 0; i < 4; i++) rockers.addRRect(Skia.RRectXY(Skia.XYWHRect(x0 + 24 + i * 26, yKeys + 6, 18, 30), 3, 3));
-  const slider = make();
+  const slider = Skia.PathBuilder.Make();
   slider.addRRect(Skia.RRectXY(Skia.XYWHRect(x0 + 24, yKeys + 46, 100, 8), 3, 3));
   return (
     <Group transform={[{ scale: k }]}>
-      <Path path={(() => { const p = make(); p.addRRect(Skia.RRectXY(Skia.XYWHRect(x0 + 10, y0 + depth + front - 14, W - 20, 24), 12, 12)); return p; })()} color="#000" opacity={0.5}>
+      <Path path={(() => { const p = Skia.PathBuilder.Make(); p.addRRect(Skia.RRectXY(Skia.XYWHRect(x0 + 10, y0 + depth + front - 14, W - 20, 24), 12, 12)); return p.build(); })()} color="#000" opacity={0.5}>
         <BlurMask blur={2.5 / k} style="normal" />
       </Path>
-      <Path path={caseP}>
+      <Path path={caseP.build()}>
         <LinearGradient start={vec(x0, y0)} end={vec(x0 + W, y0 + depth + front)} colors={['#3a3b41', '#1d1e22', '#0f1012']} />
       </Path>
-      <Path path={caseP} style="stroke" strokeWidth={hw} color="#08080a" />
-      <Path path={lid}>
+      <Path path={caseP.build()} style="stroke" strokeWidth={hw} color="#08080a" />
+      <Path path={lid.build()}>
         <LinearGradient start={vec(0, y0)} end={vec(0, yKeys)} colors={['#5a3a20', '#3e2814', '#24160b']} />
       </Path>
-      <Path path={lid} style="stroke" strokeWidth={hw * 0.8} color="#8a6a48" opacity={0.6} />
+      <Path path={lid.build()} style="stroke" strokeWidth={hw * 0.8} color="#8a6a48" opacity={0.6} />
       {/* the control panel at the bass end: four rocker switches and the mute slider */}
-      <Path path={(() => { const p = make(); p.addRRect(Skia.RRectXY(Skia.XYWHRect(x0 + end - 46, yKeys, 156, keyD + front * 0.42), 4, 4)); return p; })()} color="#16171b" />
-      <Path path={rockers}>
+      <Path path={(() => { const p = Skia.PathBuilder.Make(); p.addRRect(Skia.RRectXY(Skia.XYWHRect(x0 + end - 46, yKeys, 156, keyD + front * 0.42), 4, 4)); return p.build(); })()} color="#16171b" />
+      <Path path={rockers.build()}>
         <LinearGradient start={vec(0, yKeys + 6)} end={vec(0, yKeys + 36)} colors={['#f2f4f8', '#a6acb7', '#4a4e57']} />
       </Path>
-      <Path path={slider} color="#050506" />
-      <Path path={(() => { const p = make(); p.addRRect(Skia.RRectXY(Skia.XYWHRect(x0 + 60, yKeys + 42, 16, 16), 2, 2)); return p; })()} color="#c9ced7" />
+      <Path path={slider.build()} color="#050506" />
+      <Path path={(() => { const p = Skia.PathBuilder.Make(); p.addRRect(Skia.RRectXY(Skia.XYWHRect(x0 + 60, yKeys + 42, 16, 16), 2, 2)); return p.build(); })()} color="#c9ced7" />
       {/* the keys */}
-      <Path path={(() => { const p = make(); p.addRRect(Skia.RRectXY(Skia.XYWHRect(kx0, yKeys, whites * kw, keyD + front * 0.42), 2, 2)); return p; })()}>
+      <Path path={(() => { const p = Skia.PathBuilder.Make(); p.addRRect(Skia.RRectXY(Skia.XYWHRect(kx0, yKeys, whites * kw, keyD + front * 0.42), 2, 2)); return p.build(); })()}>
         <LinearGradient start={vec(0, yKeys)} end={vec(0, yKeys + keyD + front * 0.42)} colors={['#fbfbf8', '#e6e3dc', '#b9b6ad']} />
       </Path>
-      <Path path={lines} style="stroke" strokeWidth={0.28 / k} color="#7d796f" />
-      <Path path={blacks} color="#0d0d10" />
-      <Path path={(() => { const p = make(); p.addRRect(Skia.RRectXY(Skia.XYWHRect(x0, y0 + depth + front * 0.42, W, front * 0.58), 8, 8)); return p; })()}>
+      <Path path={lines.build()} style="stroke" strokeWidth={0.28 / k} color="#7d796f" />
+      <Path path={blacks.build()} color="#0d0d10" />
+      <Path path={(() => { const p = Skia.PathBuilder.Make(); p.addRRect(Skia.RRectXY(Skia.XYWHRect(x0, y0 + depth + front * 0.42, W, front * 0.58), 8, 8)); return p.build(); })()}>
         <LinearGradient start={vec(0, y0 + depth)} end={vec(0, y0 + depth + front)} colors={['#3a3b41', '#1d1e22', '#0f1012']} />
       </Path>
       {/* the output jack in the treble end */}
-      <Path path={(() => { const p = make(); p.addCircle(x0 + W - 4, y0 + depth + front * 0.7, 14); return p; })()} color="#c9ced7" />
-      <Path path={(() => { const p = make(); p.addCircle(x0 + W - 4, y0 + depth + front * 0.7, 7); return p; })()} color="#050506" />
+      <Path path={(() => { const p = Skia.PathBuilder.Make(); p.addCircle(x0 + W - 4, y0 + depth + front * 0.7, 14); return p.build(); })()} color="#c9ced7" />
+      <Path path={(() => { const p = Skia.PathBuilder.Make(); p.addCircle(x0 + W - 4, y0 + depth + front * 0.7, 7); return p.build(); })()} color="#050506" />
     </Group>
   );
 }

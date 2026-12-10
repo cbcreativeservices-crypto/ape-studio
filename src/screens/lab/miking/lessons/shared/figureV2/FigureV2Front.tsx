@@ -557,10 +557,10 @@ function Torso({ F, P }: { F: FrontPlan; P: FrontPaths }) {
                   middle into the belt's tongue */}
               {(() => {
                 const b = P.buckle.getBounds();
-                const prong = Skia.Path.Make();
+                const prong = Skia.PathBuilder.Make();
                 prong.moveTo(b.x + 2, b.y + b.height / 2);
                 prong.lineTo(b.x + b.width * 0.62, b.y + b.height / 2);
-                return <Path path={prong} style="stroke" strokeWidth={2.4} strokeCap="round" color="#9aa0aa" />;
+                return <Path path={prong.build()} style="stroke" strokeWidth={2.4} strokeCap="round" color="#9aa0aa" />;
               })()}
             </Group>
           ) : null}

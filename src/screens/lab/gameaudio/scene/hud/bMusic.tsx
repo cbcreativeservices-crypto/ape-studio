@@ -37,39 +37,39 @@ const LANE_H = 7;
 const HEAD_Y = 7;
 
 const DIAMOND = (() => {
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   p.moveTo(0, -4.6);
   p.lineTo(3.6, 0);
   p.lineTo(0, 4.6);
   p.lineTo(-3.6, 0);
   p.close();
-  return p;
+  return p.build();
 })();
 /** A pennant flying LEFT of its pole (the bar numbers stand right of a line). */
 const PENNANT = (() => {
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   p.moveTo(0, -5);
   p.lineTo(-7, -2.2);
   p.lineTo(0, 0.6);
   p.close();
-  return p;
+  return p.build();
 })();
 const PLAY_CAP = (() => {
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   p.moveTo(-3.2, 1);
   p.lineTo(3.2, 1);
   p.lineTo(0, 5.6);
   p.close();
-  return p;
+  return p.build();
 })();
 /** ▸ on a lane: this layer comes in here. */
 const ENTER = (() => {
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   p.moveTo(0, -3.5);
   p.lineTo(4.2, 0);
   p.lineTo(0, 3.5);
   p.close();
-  return p;
+  return p.build();
 })();
 
 function Diamond({ x, kind }: { x: number; kind: 'waiting' | 'ghost' | 'withdrawn' }) {

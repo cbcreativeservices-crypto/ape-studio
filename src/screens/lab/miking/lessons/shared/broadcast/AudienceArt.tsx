@@ -45,7 +45,7 @@ const HEAD = '#c9ced6';
  *  `dirDeg` (as dirFromDeg), ±`halfDeg`, out to `reach` m. */
 export function CoverageWedge({ c, dirDeg, halfDeg, reach, px, hot = false }: { c: P2; dirDeg: number; halfDeg: number; reach: number; px: number; hot?: boolean }) {
   const p = useMemo(() => {
-    const path = make();
+    const path = Skia.PathBuilder.Make();
     const o = planUV(c);
     path.moveTo(o.u, o.v);
     for (let k = 0; k <= 24; k++) {
@@ -54,7 +54,7 @@ export function CoverageWedge({ c, dirDeg, halfDeg, reach, px, hot = false }: { 
       path.lineTo(q.u, q.v);
     }
     path.close();
-    return path;
+    return path.build();
   }, [c, dirDeg, halfDeg, reach]);
   const o = planUV(c);
   const tip = planUV({ x: c.x + dirFromDeg(dirDeg).x * reach, y: c.y + dirFromDeg(dirDeg).y * reach });
@@ -72,7 +72,7 @@ export function CoverageWedge({ c, dirDeg, halfDeg, reach, px, hot = false }: { 
  *  (radians): the Field Reporter's dashed shape (reporterPages LobeTop). */
 export function PatternLobe({ u, v, dir, pattern, r, px }: { u: number; v: number; dir: number; pattern: PatternId; r: number; px: number }) {
   const p = useMemo(() => {
-    const path = make();
+    const path = Skia.PathBuilder.Make();
     for (let k = 0; k <= 72; k++) {
       const th = (k / 72) * Math.PI * 2;
       const g = Math.abs(gain(pattern, (th * 180) / Math.PI));
@@ -82,7 +82,7 @@ export function PatternLobe({ u, v, dir, pattern, r, px }: { u: number; v: numbe
       else path.lineTo(x, y);
     }
     path.close();
-    return path;
+    return path.build();
   }, [u, v, dir, pattern, r]);
   return (
     <Group>
@@ -219,26 +219,26 @@ function Capsule({ x, y, dir, r = 9, l = 46 }: { x: number; y: number; dir: numb
 }
 
 function FrontArrow({ y0, y1 }: { y0: number; y1: number }) {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   p.moveTo(0, y0);
   p.lineTo(0, y1);
   p.moveTo(-12, y1 + 16);
   p.lineTo(0, y1);
   p.lineTo(12, y1 + 16);
-  return <Path path={p} style="stroke" strokeWidth={4} strokeCap="round" strokeJoin="round" color={AMBER} />;
+  return <Path path={p.build()} style="stroke" strokeWidth={4} strokeCap="round" strokeJoin="round" color={AMBER} />;
 }
 
 /** The five-capsule surround head from above (mm): the front is −v. */
 export function SurroundHead() {
   const bars = useMemo(() => {
-    const p = make();
+    const p = Skia.PathBuilder.Make();
     p.moveTo(-95, -20);
     p.lineTo(95, -20);
     p.moveTo(0, -20);
     p.lineTo(0, 70);
     p.moveTo(-60, 70);
     p.lineTo(60, 70);
-    return p;
+    return p.build();
   }, []);
   const up = -Math.PI / 2;
   return (

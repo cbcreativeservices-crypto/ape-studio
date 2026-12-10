@@ -83,9 +83,9 @@ export function heldFrontPath(art: BowedHandArt): SkPath | null {
 }
 
 const many = (es: readonly Ellipse[]): SkPath => {
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   for (const e of es) p.addPath(ellipsePath(e));
-  return p;
+  return p.build();
 };
 
 /** A rounded oblong (a nail seen at an angle). */
@@ -318,10 +318,10 @@ function bodiesOf(art: BowedHandArt) {
 export function BowedHandCast({ art }: { art: BowedHandArt }) {
   if (!art.cast?.length) return null;
   // (only ON what the hand holds — never a smudge on the air beside it)
-  const on = Skia.Path.Make();
+  const on = Skia.PathBuilder.Make();
   for (const h of art.held) on.addPath(bandPath(h, 0.5));
   return (
-    <Group clip={on}>
+    <Group clip={on.build()}>
       <Path path={many(art.cast.map((s) => s.e))} color="#1a0d06" opacity={art.cast[0].o}>
         <Blur mm={2.4} />
       </Path>
@@ -335,13 +335,13 @@ function bandPath(h: BHHeld, pad = 0): SkPath {
   const n = Math.hypot(d.u, d.v) || 1;
   const r = h.r + pad;
   const x = P((-d.v / n) * r, (d.u / n) * r);
-  const band = Skia.Path.Make();
+  const band = Skia.PathBuilder.Make();
   band.moveTo(h.a.u + x.u, h.a.v + x.v);
   band.lineTo(h.b.u + x.u, h.b.v + x.v);
   band.lineTo(h.b.u - x.u, h.b.v - x.v);
   band.lineTo(h.a.u - x.u, h.a.v - x.v);
   band.close();
-  return band;
+  return band.build();
 }
 
 /** A stand-in for the held thing (the review sheet only: in a lesson the scene paints the real one). */
@@ -352,12 +352,13 @@ export function BowedHeld({ art }: { art: BowedHandArt }) {
         const d = P(h.b.u - h.a.u, h.b.v - h.a.v);
         const n = Math.hypot(d.u, d.v) || 1;
         const x = P((-d.v / n) * h.r, (d.u / n) * h.r);
-        const band = Skia.Path.Make();
-        band.moveTo(h.a.u + x.u, h.a.v + x.v);
-        band.lineTo(h.b.u + x.u, h.b.v + x.v);
-        band.lineTo(h.b.u - x.u, h.b.v - x.v);
-        band.lineTo(h.a.u - x.u, h.a.v - x.v);
-        band.close();
+        const bandB = Skia.PathBuilder.Make();
+        bandB.moveTo(h.a.u + x.u, h.a.v + x.v);
+        bandB.lineTo(h.b.u + x.u, h.b.v + x.v);
+        bandB.lineTo(h.b.u - x.u, h.b.v - x.v);
+        bandB.lineTo(h.a.u - x.u, h.a.v - x.v);
+        bandB.close();
+        const band = bandB.build();
         const cols = h.kind === 'stick' ? ['#e2a070', '#8a3c14', '#3a1604'] : h.kind === 'board' ? ['#45403b', '#1b1917', '#090808'] : ['#e3a052', '#b8621f', '#4a1d06'];
         return (
           <Group key={i}>

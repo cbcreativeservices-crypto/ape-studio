@@ -22,43 +22,50 @@ function buildDish(r: number, len: number, fore: number) {
   const n = 36;
   // The bowl in the local frame: a radius ρ across (x), its height above the
   // vertex z = ρ²/(4f) measured back from the focus: y = f − z.
-  const inner: SkPathT = Skia.Path.Make();
-  const body: SkPathT = Skia.Path.Make();
+  const innerB = Skia.PathBuilder.Make();
+  const bodyB = Skia.PathBuilder.Make();
   for (let k = 0; k <= n; k++) {
     const rho = -r + (2 * r * k) / n;
     const y = f - (rho * rho) / (4 * f);
     if (k === 0) {
-      inner.moveTo(rho, y);
-      body.moveTo(rho, y);
+      innerB.moveTo(rho, y);
+      bodyB.moveTo(rho, y);
     } else {
-      inner.lineTo(rho, y);
-      body.lineTo(rho, y);
+      innerB.lineTo(rho, y);
+      bodyB.lineTo(rho, y);
     }
   }
+  const inner: SkPathT = innerB.build();
   for (let k = n; k >= 0; k--) {
     const rho = -r + (2 * r * k) / n;
     const y = f - (rho * rho) / (4 * f) + shell;
-    body.lineTo(rho * (1 + shell / r), y);
+    bodyB.lineTo(rho * (1 + shell / r), y);
   }
-  body.close();
+  bodyB.close();
+  const body: SkPathT = bodyB.build();
   // The holder: from the vertex (y = f) toward the focus, beside the capsule.
-  const holder: SkPathT = Skia.Path.Make();
-  holder.addRRect(Skia.RRectXY(Skia.XYWHRect(-r * 0.05, -fore * 0.6, r * 0.035, f + fore * 0.6), r * 0.015, r * 0.015));
+  const holderB = Skia.PathBuilder.Make();
+  holderB.addRRect(Skia.RRectXY(Skia.XYWHRect(-r * 0.05, -fore * 0.6, r * 0.035, f + fore * 0.6), r * 0.015, r * 0.015));
+  const holder: SkPathT = holderB.build();
   // The capsule: a small cylinder at the focus, its face (y = 0) toward the bowl… its body ahead (−y).
-  const cap: SkPathT = Skia.Path.Make();
-  cap.addRRect(Skia.RRectXY(Skia.XYWHRect(-r * 0.03, -fore, r * 0.06, fore), r * 0.012, r * 0.012));
-  const grille: SkPathT = Skia.Path.Make();
-  grille.addRect(Skia.XYWHRect(-r * 0.03, -r * 0.03, r * 0.06, r * 0.03));
+  const capB = Skia.PathBuilder.Make();
+  capB.addRRect(Skia.RRectXY(Skia.XYWHRect(-r * 0.03, -fore, r * 0.06, fore), r * 0.012, r * 0.012));
+  const cap: SkPathT = capB.build();
+  const grilleB = Skia.PathBuilder.Make();
+  grilleB.addRect(Skia.XYWHRect(-r * 0.03, -r * 0.03, r * 0.06, r * 0.03));
+  const grille: SkPathT = grilleB.build();
   // The handle behind the vertex, and a pistol grip under it.
-  const handle: SkPathT = Skia.Path.Make();
-  handle.addRRect(Skia.RRectXY(Skia.XYWHRect(-r * 0.08, f + shell, r * 0.16, Math.max(r * 0.1, len - f - shell)), r * 0.04, r * 0.04));
-  const grip: SkPathT = Skia.Path.Make();
+  const handleB = Skia.PathBuilder.Make();
+  handleB.addRRect(Skia.RRectXY(Skia.XYWHRect(-r * 0.08, f + shell, r * 0.16, Math.max(r * 0.1, len - f - shell)), r * 0.04, r * 0.04));
+  const handle: SkPathT = handleB.build();
+  const gripB = Skia.PathBuilder.Make();
   const gy = f + shell + (len - f) * 0.35;
-  grip.moveTo(r * 0.08, gy);
-  grip.lineTo(r * 0.5, gy + r * 0.06);
-  grip.lineTo(r * 0.48, gy + r * 0.18);
-  grip.lineTo(r * 0.08, gy + r * 0.14);
-  grip.close();
+  gripB.moveTo(r * 0.08, gy);
+  gripB.lineTo(r * 0.5, gy + r * 0.06);
+  gripB.lineTo(r * 0.48, gy + r * 0.18);
+  gripB.lineTo(r * 0.08, gy + r * 0.14);
+  gripB.close();
+  const grip: SkPathT = gripB.build();
   return { inner, body, holder, cap, grille, handle, grip, f };
 }
 

@@ -184,14 +184,14 @@ export function ChainRack({
     const cy = (i: number) => cell(i).y + uh / 2;
     // SRC → unit 0
     {
-      const p = Skia.Path.Make();
+      const p = Skia.PathBuilder.Make();
       const c0 = cell(0);
       p.moveTo(2, cy(0));
       p.lineTo(c0.x, cy(0));
-      segs.push({ path: p, into: 0 });
+      segs.push({ path: p.build(), into: 0 });
     }
     for (let i = 1; i <= units.length; i++) {
-      const p = Skia.Path.Make();
+      const p = Skia.PathBuilder.Make();
       const a = cell(i - 1);
       const outX = a.x + uw;
       const outY = cy(i - 1);
@@ -218,7 +218,7 @@ export function ChainRack({
           p.lineTo(b.x, cy(i));
         }
       }
-      segs.push({ path: p, into: i });
+      segs.push({ path: p.build(), into: i });
     }
     return segs;
     // eslint-disable-next-line react-hooks/exhaustive-deps

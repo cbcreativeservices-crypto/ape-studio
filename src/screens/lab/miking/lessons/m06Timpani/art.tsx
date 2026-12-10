@@ -112,14 +112,14 @@ function makeFarFromGrip() {
   const L = Math.hypot(m.ball.x - m.hand.x, m.ball.y - m.hand.y) || 1;
   const d = { u: (m.ball.x - m.hand.x) / L, v: (m.ball.y - m.hand.y) / L };
   const n = { u: -d.v, v: d.u };
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   const o = { u: m.hand.x, v: m.hand.y };
   p.moveTo(o.u + n.u * 2000, o.v + n.v * 2000);
   p.lineTo(o.u - n.u * 2000, o.v - n.v * 2000);
   p.lineTo(o.u - n.u * 2000 + d.u * 3000, o.v - n.v * 2000 + d.v * 3000);
   p.lineTo(o.u + n.u * 2000 + d.u * 3000, o.v + n.v * 2000 + d.v * 3000);
   p.close();
-  return p;
+  return p.build();
 }
 
 /** The mallet as the hand holds it (its shaft passes through the fist). */

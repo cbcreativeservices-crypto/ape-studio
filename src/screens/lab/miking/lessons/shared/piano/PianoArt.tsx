@@ -67,10 +67,10 @@ const P = PIANO_PALETTE;
 /* ── path helpers (build-time only) ── */
 const make = () => Skia.Path.Make();
 function poly(pts: readonly Pt[], close = true): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   pts.forEach(([x, y], i) => (i === 0 ? p.moveTo(x, y) : p.lineTo(x, y)));
   if (close) p.close();
-  return p;
+  return p.build();
 }
 function rect(p: SkPath, x0: number, y0: number, x1: number, y1: number): SkPath {
   p.addRect(Skia.XYWHRect(Math.min(x0, x1), Math.min(y0, y1), Math.abs(x1 - x0), Math.abs(y1 - y0)));
@@ -251,7 +251,7 @@ function grandPlanPaths(id: GrandId): GrandPlanPaths {
   const edge = inset(g.inner, 34);
   for (let i = 0; i < edge.length; i += 2) if (edge[i][0] > -60) oval(bolts, edge[i][0], edge[i][1], 9, 9);
   // The capo / agraffe line along the strings' front ends.
-  const capo = make();
+  const capo = Skia.PathBuilder.Make();
   const fronts = g.strings.filter((s) => !s.bass).map((s) => s.a);
   capo.moveTo(fronts[0][0] - 10, fronts[0][1]);
   for (const f of fronts) capo.lineTo(f[0] - 10, f[1]);
@@ -276,7 +276,7 @@ function grandPlanPaths(id: GrandId): GrandPlanPaths {
   rect(cheeks, g.xKey, -KEYS_Z0 + 2, -140, g.hw);
   const shadow = poly(g.outline);
   const hammerLine = seg(make(), 0, KEYS_Z0, 0, -KEYS_Z0);
-  const out = { outline, inner, grain, plate, plateEdge, struts, holes, holeRims, longBridge, bassBridge, bridgePins, steel, copper, backs, hitch, bolts, capo, pins, dampers, damperTops, desk, fallboard, cheeks, shadow, hammerLine };
+  const out = { outline, inner, grain, plate, plateEdge, struts, holes, holeRims, longBridge, bassBridge, bridgePins, steel, copper, backs, hitch, bolts, capo: capo.build(), pins, dampers, damperTops, desk, fallboard, cheeks, shadow, hammerLine };
   planCache.set(id, out);
   return out;
 }
@@ -469,7 +469,7 @@ function grandSidePaths(id: GrandId): GrandSidePaths {
   const bot = g.caseBottom;
   const floorShadow = oval(make(), (g.xKey + g.xTail) / 2, FLOOR_Y, (g.xTail - g.xKey) / 2 + 60, 26);
   // The far (bass) wall's inner face, the tail round closing toward us.
-  const farWall = make();
+  const farWall = Skia.PathBuilder.Make();
   farWall.moveTo(-140, top);
   farWall.lineTo(g.tail.cx, top);
   farWall.quadTo(g.xTail + 6, top, g.xTail, (top + bot) / 2);
@@ -477,7 +477,7 @@ function grandSidePaths(id: GrandId): GrandSidePaths {
   farWall.lineTo(-140, bot);
   farWall.close();
   // The near (curved) wall, cut away: its outline only.
-  const ghost = make();
+  const ghost = Skia.PathBuilder.Make();
   ghost.moveTo(g.xKey, top + 90);
   ghost.lineTo(g.xKey, bot);
   ghost.lineTo(g.tail.cx, bot);
@@ -514,7 +514,7 @@ function grandSidePaths(id: GrandId): GrandSidePaths {
   rrect(actionFrame, -280, 108, -262, 148, 3);
   rrect(actionFrame, -70, 108, -52, 148, 3);
   const shank = seg(make(), -150, 78, -8, 58);
-  const hammer = make();
+  const hammer = Skia.PathBuilder.Make();
   hammer.moveTo(-26, 78);
   hammer.quadTo(-28, 36, 0, 30);
   hammer.quadTo(26, 36, 24, 78);
@@ -523,7 +523,7 @@ function grandSidePaths(id: GrandId): GrandSidePaths {
   const damperFelt = rrect(make(), 22, -40, 88, -4, 4);
   const damperWire = seg(make(), 55, -40, 55, 92);
   const fallboard = rrect(make(), -330, -96, -296, KEY_TOP_Y, 6);
-  const desk = make();
+  const desk = Skia.PathBuilder.Make();
   desk.moveTo(g.desk.x0, g.desk.y1);
   desk.lineTo(g.desk.x0 + 20, g.desk.y1);
   desk.lineTo(g.desk.x1 + 4, g.desk.y0);
@@ -536,11 +536,11 @@ function grandSidePaths(id: GrandId): GrandSidePaths {
   // The near (treble) front leg and the tail leg show; the bass front leg is
   // hidden behind the treble one.
   const F = FLOOR_Y;
-  const legs = make();
+  const legs = Skia.PathBuilder.Make();
   const legBlocks = make();
   const legHi = make();
   const ferrules = make();
-  const casterHorns = make();
+  const casterHorns = Skia.PathBuilder.Make();
   const casters = make();
   const legXs = [g.legs[0].x, g.legs[2].x];
   for (const lx of legXs) {
@@ -575,7 +575,7 @@ function grandSidePaths(id: GrandId): GrandSidePaths {
   const pedalBox = rrect(make(), L0 - 70, F - 122, L0 + 70, F - 46, 10);
   const lyreBraces = make();
   seg(lyreBraces, L0 + 60, F - 100, L0 + 430, bot + 4);
-  const pedals = make();
+  const pedals = Skia.PathBuilder.Make();
   pedals.moveTo(L0 - 70, F - 90);
   pedals.lineTo(L0 - 168, F - 84);
   pedals.quadTo(L0 - 202, F - 82, L0 - 200, F - 70);
@@ -586,7 +586,7 @@ function grandSidePaths(id: GrandId): GrandSidePaths {
   // The black key's profile on the end key (raised ≈ 12 at the back half).
   const blackSide = rrect(make(), g.xKey + 55, KEY_TOP_Y - 12, g.xKey + KEY_DIMS.whiteLen.mm, KEY_TOP_Y + 4, 2);
   const rimTopLine = seg(make(), -140, top, g.tail.cx, top);
-  const out = { floorShadow, farWall, ghost, bottom, board, ribs, plate, capoBar, bridge, steel, copper, pinBlock, pins, key, keyTop, keybed, slip, actionFrame, shank, hammer, damperBlock, damperFelt, damperWire, fallboard, desk, deskLedge, legs, legBlocks, legHi, ferrules, casterHorns, casters, lyre, pedalBox, lyreBraces, pedals, pedalHi, blackSide, rimTopLine };
+  const out = { floorShadow, farWall: farWall.build(), ghost: ghost.build(), bottom, board, ribs, plate, capoBar, bridge, steel, copper, pinBlock, pins, key, keyTop, keybed, slip, actionFrame, shank, hammer: hammer.build(), damperBlock, damperFelt, damperWire, fallboard, desk: desk.build(), deskLedge, legs: legs.build(), legBlocks, legHi, ferrules, casterHorns: casterHorns.build(), casters, lyre, pedalBox, lyreBraces, pedals: pedals.build(), pedalHi, blackSide, rimTopLine };
   sideCache.set(id, out);
   return out;
 }
@@ -764,7 +764,7 @@ function uprightSidePaths(panelOn: boolean, wallX: number, topClosed: boolean): 
   const out: UprightSidePaths = {};
   out.floorShadow = oval(make(), (u.xKey + u.xBack) / 2, FLOOR_Y, (u.xBack - u.xKey) / 2 + 60, 24);
   // The far (bass) end cheek, inside face: the upper case and the keybed end.
-  const cheek = make();
+  const cheek = Skia.PathBuilder.Make();
   cheek.moveTo(u.panel.x - 18, u.yTop);
   cheek.lineTo(u.xBack, u.yTop);
   cheek.lineTo(u.xBack, FLOOR_Y - 10);
@@ -774,7 +774,7 @@ function uprightSidePaths(panelOn: boolean, wallX: number, topClosed: boolean): 
   cheek.lineTo(u.xKey + 40, u.keyTopY - 40);
   cheek.lineTo(u.panel.x - 18, u.keyTopY - 40);
   cheek.close();
-  out.cheek = cheek;
+  out.cheek = cheek.build();
   out.backPosts = rect(make(), 60, u.yTop + 10, u.xBack, FLOOR_Y - 20);
   out.board = rect(make(), u.soundboard.x0, u.soundboard.y0, u.soundboard.x1, u.soundboard.y1);
   const ribs = make();
@@ -798,12 +798,12 @@ function uprightSidePaths(panelOn: boolean, wallX: number, topClosed: boolean): 
   // to the main rail; the wippen and jack over the key's capstan; the action
   // brackets standing on the key frame.
   const hy = u.hammerY;
-  const hammer = make();
+  const hammer = Skia.PathBuilder.Make();
   hammer.moveTo(-96, hy - 27);
   hammer.cubicTo(-70, hy - 29, -48, hy - 14, -45, hy);
   hammer.cubicTo(-48, hy + 14, -70, hy + 29, -96, hy + 27);
   hammer.close();
-  out.hammer = hammer;
+  out.hammer = hammer.build();
   out.molding = rrect(make(), -106, hy - 16, -88, hy + 20, 4);
   out.shank = seg(make(), -100, hy + 10, -118, hy + 150);
   out.butt = rrect(make(), -142, hy + 128, -94, hy + 176, 10);
@@ -816,13 +816,13 @@ function uprightSidePaths(panelOn: boolean, wallX: number, topClosed: boolean): 
   rrect(brackets, u.actionFront - 6, hy - 60, u.actionFront + 12, u.keyTopY - 6, 4);
   rrect(brackets, u.actionFront - 6, hy + 150, -150, hy + 166, 4);
   out.brackets = brackets;
-  const wippen = make();
+  const wippen = Skia.PathBuilder.Make();
   wippen.moveTo(-224, u.keyTopY - 26);
   wippen.lineTo(-104, hy + 196);
   wippen.lineTo(-100, hy + 210);
   wippen.lineTo(-220, u.keyTopY - 12);
   wippen.close();
-  out.wippen = wippen;
+  out.wippen = wippen.build();
   out.jack = rrect(make(), -126, hy + 172, -114, hy + 200, 2);
   out.capstan = rrect(make(), u.lower.x - 28, u.keyTopY - 20, u.lower.x - 14, u.keyTopY, 2);
   // The key frame under the keys: front, balance and back rails on it.
@@ -861,14 +861,14 @@ function uprightSidePaths(panelOn: boolean, wallX: number, topClosed: boolean): 
   }
   // Three brass pedals (seen one behind another) standing ≈ 150 out of the
   // bottom board's toe rail, ≈ 60 off the floor; the toe rail itself.
-  const pedals = make();
+  const pedals = Skia.PathBuilder.Make();
   pedals.moveTo(u.lower.x - 18, FLOOR_Y - 64);
   pedals.lineTo(u.lower.x - 150, FLOOR_Y - 58);
   pedals.quadTo(u.lower.x - 180, FLOOR_Y - 56, u.lower.x - 178, FLOOR_Y - 44);
   pedals.lineTo(u.lower.x - 150, FLOOR_Y - 44);
   pedals.lineTo(u.lower.x - 18, FLOOR_Y - 48);
   pedals.close();
-  out.pedals = pedals;
+  out.pedals = pedals.build();
   out.toeRail = rrect(make(), u.lower.x - 40, FLOOR_Y - 78, u.lower.x, FLOOR_Y - 8, 4);
   out.wall = rect(make(), wallX, -950, wallX + 60, FLOOR_Y);
   const wallHatch = make();

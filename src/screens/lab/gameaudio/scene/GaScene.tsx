@@ -291,7 +291,7 @@ const Ground = memo(function Ground() {
         x += w;
       }
     }
-    const grain = Skia.Path.Make();
+    const grain = Skia.PathBuilder.Make();
     for (const b of boards) {
       for (let g = 0; g < 2; g++) {
         const gy = b.y + 0.12 + r() * (b.h - 0.24);
@@ -299,7 +299,7 @@ const Ground = memo(function Ground() {
         grain.lineTo(b.x + b.w - 0.1, gy + (r() - 0.5) * 0.05);
       }
     }
-    return { hi, lo, slabs, boards, grain };
+    return { hi, lo, slabs, boards, grain: grain.build() };
   }, []);
   return (
     <Group>
@@ -545,7 +545,7 @@ function Person({ g, ring, second = false, ears = true }: { g: Glided; ring: str
 
 const WEDGE_R = 2.2;
 function wedgePath(R: number, halfDeg: number): ReturnType<typeof Skia.Path.Make> {
-  const p = Skia.Path.Make();
+  const p = Skia.PathBuilder.Make();
   const half = (halfDeg * Math.PI) / 180;
   p.moveTo(0, 0);
   for (let i = 0; i <= 16; i++) {
@@ -553,7 +553,7 @@ function wedgePath(R: number, halfDeg: number): ReturnType<typeof Skia.Path.Make
     p.lineTo(R * Math.sin(a), -R * Math.cos(a));
   }
   p.close();
-  return p;
+  return p.build();
 }
 
 /** Where a listener's ears point: a soft wedge ahead of the figure. Amber
@@ -626,12 +626,12 @@ const CameraMark = memo(function CameraMark() {
 function AlarmSign({ at }: { at: GaPoint }) {
   const size = useLabelMm(10);
   const tri = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     p.moveTo(0, -0.62);
     p.lineTo(0.6, 0.42);
     p.lineTo(-0.6, 0.42);
     p.close();
-    return p;
+    return p.build();
   }, []);
   return (
     <Group transform={[{ translateX: at.x - 1.75 }, { translateY: at.y }]}>
@@ -847,7 +847,7 @@ function SoundRings({ x, L, moving, wallPiece }: { x: GaSounding; L: GaPoint; mo
  *  come from. Drawn only while the call sounds. */
 const BirdMark = memo(function BirdMark({ at }: { at: GaPoint }) {
   const wings = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     // two swept wings, tips back
     p.moveTo(0.06, -0.05);
     p.quadTo(0.02, -0.3, -0.2, -0.42);
@@ -863,15 +863,15 @@ const BirdMark = memo(function BirdMark({ at }: { at: GaPoint }) {
     p.lineTo(-0.36, 0.09);
     p.lineTo(-0.16, 0.035);
     p.close();
-    return p;
+    return p.build();
   }, []);
   const beak = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     p.moveTo(0.27, -0.03);
     p.lineTo(0.36, 0);
     p.lineTo(0.27, 0.03);
     p.close();
-    return p;
+    return p.build();
   }, []);
   return (
     <Group transform={[{ translateX: at.x }, { translateY: at.y }, { rotate: -0.6 }]}>
@@ -891,12 +891,12 @@ function Speaking({ at }: { at: GaPoint }) {
   const bx = at.x + 0.5;
   const by = at.y - 1.72;
   const tail = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     p.moveTo(bx + 0.16, by + 0.62);
     p.lineTo(bx - 0.06, by + 1.0);
     p.lineTo(bx + 0.5, by + 0.62);
     p.close();
-    return p;
+    return p.build();
   }, [bx, by]);
   return (
     <Group>
@@ -922,14 +922,14 @@ const WIND_PERIOD = 4;
  *  cross-fade at the doorway: one fades down as the other comes up). */
 function BedMarks({ yard, room, fadeS, clock, moving }: { yard: { playing: boolean; level: number }; room: { playing: boolean; level: number }; fadeS: number; clock: SharedValue<number>; moving: boolean }) {
   const wind = useMemo(() => {
-    const p = Skia.Path.Make();
+    const p = Skia.PathBuilder.Make();
     const rows = [0.75, 2.9, 3.55, 6.6, 7.45, 9.2];
     rows.forEach((y, k) => {
       const from = -WIND_PERIOD + (k % 3) * 0.9;
       p.moveTo(from, y);
       for (let x = from; x <= WALL_X + WIND_PERIOD; x += 0.25) p.lineTo(x, y + 0.13 * Math.sin(((x + k * 1.3) * 2 * Math.PI) / WIND_PERIOD));
     });
-    return p;
+    return p.build();
   }, []);
   const yardLevel = useGlide(yard.playing ? yard.level : 0, fadeS * 1000, moving, true);
   const roomLevel = useGlide(room.playing ? room.level : 0, fadeS * 1000, moving, true);

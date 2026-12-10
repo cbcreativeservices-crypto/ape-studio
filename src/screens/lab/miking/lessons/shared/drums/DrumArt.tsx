@@ -219,14 +219,14 @@ function buildSection(spec: DrumSpec, o: SectionOpts) {
     const lever = o.wires === 'on' ? rrect(make(), sx * (R + 22), D * 0.02, sx * (R + 30), D * 0.5, 2.5) : rrect(make(), sx * (R + 22), D * 0.5, sx * (R + 30), D * 0.98, 2.5);
     const butt = rrect(make(), -sx * (R + 2), D * 0.5, -sx * (R + 20), D * 0.9, 2.5);
     // Cords: from each end plate round the bottom hoop's edge to its fitting.
-    const cords = make();
+    const cords = Skia.PathBuilder.Make();
     cords.moveTo(sx * (L2 + 7), y + 1.8);
     cords.lineTo(sx * (hOut + 1), D + up + 1);
     cords.lineTo(sx * (R + 16), D * 0.78);
     cords.moveTo(-sx * (L2 + 7), y + 1.8);
     cords.lineTo(-sx * (hOut + 1), D + up + 1);
     cords.lineTo(-sx * (R + 11), D * 0.9);
-    wires = { band, coils, plates, cords, strainer, lever, butt, y };
+    wires = { band, coils, plates, cords: cords.build(), strainer, lever, butt, y };
   }
   return { R, D, rIn, hIn, hOut, up, cavity, grain, shadeTop, shadeBot, wallL, wallR, plyLines, outerEdge, innerEdge, gloss, hoopFar, hoopCut, batter, reso, sheen, lugs, lugHi, rods, ears, wires };
 }
@@ -526,7 +526,7 @@ export function Stick({ from: given, to, dim = 1 }: { from: { x: number; y: numb
   const from = { x: to.x - Math.cos(ang) * len, y: to.y - Math.sin(ang) * len };
   const p = useMemo(() => {
     // A tapered dowel along +x: Ø 14 at the butt to a shoulder, a bead tip.
-    const body = make();
+    const body = Skia.PathBuilder.Make();
     body.moveTo(0, -7);
     body.lineTo(len * 0.78, -6);
     body.quadTo(len * 0.93, -3.2, len - 9, -2.6);
@@ -535,7 +535,7 @@ export function Stick({ from: given, to, dim = 1 }: { from: { x: number; y: numb
     body.lineTo(0, 7);
     body.close();
     const bead = oval(make(), len - 5, 0, 6, 4.4);
-    return { body, bead };
+    return { body: body.build(), bead };
   }, [len]);
   return (
     <Group opacity={dim} transform={[{ translateX: from.x }, { translateY: from.y }, { rotate: ang }]}>
@@ -563,7 +563,7 @@ function buildPlan(d: PlacedDrum) {
   const { rIn, rOut } = hoopRadii(s);
   // The shell's visible side (a tilt shows its lower edge toward +x): the
   // hull of the head ellipse and the bottom rim, shifted.
-  const hull = make();
+  const hull = Skia.PathBuilder.Make();
   if (shift > 0.5) {
     hull.moveTo(0, -R);
     hull.lineTo(shift, -R);
@@ -576,7 +576,7 @@ function buildPlan(d: PlacedDrum) {
   hoop.setFillType(FillType.EvenOdd); // a ring
   const inner = oval(make(), 0, 0, (R - 14) * ct, R - 14);
   // Rods and lugs, at the rod angles, on the projected hoop.
-  const lugs = make();
+  const lugs = Skia.PathBuilder.Make();
   const rods = make();
   const P = (r: number, th: number) => ({ x: Math.cos(th * DEG) * r * ct, y: Math.sin(th * DEG) * r });
   for (const th of rodAngles(s)) {
@@ -617,7 +617,7 @@ function buildPlan(d: PlacedDrum) {
       oval(feet, b.x, b.y, 10, 10);
     }
   }
-  return { R, ct, shift, rOut, hull, head, hoop, inner, lugs, rods, fittings, legs, feet };
+  return { R, ct, shift, rOut, hull: hull.build(), head, hoop, inner, lugs: lugs.build(), rods, fittings, legs, feet };
 }
 
 /**
@@ -681,7 +681,7 @@ export function DrumPlan({ drum, highlight = false, dim = 1, dashed = false }: {
 function cymbalProfile(R: number) {
   const rise = 0.16 * R;
   const bellR = 0.32 * R;
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   p.moveTo(-R, 0);
   p.cubicTo(-R * 0.6, -rise * 0.35, -bellR * 1.6, -rise * 0.62, -bellR, -rise * 0.7);
   p.cubicTo(-bellR * 0.9, -rise * 1.35, bellR * 0.9, -rise * 1.35, bellR, -rise * 0.7);
@@ -691,7 +691,7 @@ function cymbalProfile(R: number) {
   p.lineTo(-bellR, -rise * 0.7 + 2.4);
   p.cubicTo(-bellR * 1.6, -rise * 0.62 + 2.4, -R * 0.6, -rise * 0.35 + 2.2, -R, 2.2);
   p.close();
-  return p;
+  return p.build();
 }
 const cymCache = new Map<number, SkPath>();
 function cym(R: number) {
@@ -832,13 +832,13 @@ export function HiHatSide({ cx, cy, d, floorY, dim = 1 }: { cx: number; cy: numb
       // the pedal angled toward the throne (kitPlanModel.hihatPedalGeom), seen
       // foreshortened from the side
       const g = hihatPedalGeom();
-      const q = make();
+      const q = Skia.PathBuilder.Make();
       q.moveTo(cx + (g.heel.u - g.rod.u), floorY - g.heelH);
       q.lineTo(cx + (g.toe.u - g.rod.u), floorY - g.toeH);
       q.lineTo(cx + (g.toe.u - g.rod.u) + 6, floorY - g.toeH + 12);
       q.lineTo(cx + (g.heel.u - g.rod.u) + 4, floorY - g.heelH + 10);
       q.close();
-      return q;
+      return q.build();
     })() };
   }, [cx, cy, floorY]);
   // At the kit's own hi-hat (14 in, at its height over the floor) this is the
@@ -920,8 +920,8 @@ export function SnareStandSide({ cx, basketY, hoopR, floorY, armsDeg, legsDeg = 
     const post = seg(make(), cx, tilt, cx, hub);
     const armsNear = make();
     const armsFar = make();
-    const rubber = make();
-    const hooks = make();
+    const rubber = Skia.PathBuilder.Make();
+    const hooks = Skia.PathBuilder.Make();
     for (const deg of armsDeg) {
       const a = deg * DEG;
       const x = Math.cos(a) * hoopR;
@@ -955,7 +955,7 @@ export function SnareStandSide({ cx, basketY, hoopR, floorY, armsDeg, legsDeg = 
     const collars = make();
     rrect(collars, cx - 20, collar - 12, cx + 20, collar + 10, 4);
     rrect(collars, cx - 17, lowCollar - 8, cx + 17, lowCollar + 8, 3);
-    return { legsNear, legsFar, braces, feet, lower, upper, post, armsNear, armsFar, rubber, hooks, basketHub, knob, tilter, tBolt, tHandle, clutchRing, wing, collars, tilt, clutchY };
+    return { legsNear, legsFar, braces, feet, lower, upper, post, armsNear, armsFar, rubber: rubber.build(), hooks: hooks.build(), basketHub, knob, tilter, tBolt, tHandle, clutchRing, wing, collars, tilt, clutchY };
   }, [cx, hub, basketY, hoopR, floorY, armsDeg, legsDeg]);
   return (
     <Group>

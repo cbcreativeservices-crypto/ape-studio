@@ -61,18 +61,18 @@ export function talkerPose(view: ViewId, t: Talker, headless = false): PlayerPos
 }
 
 function mouthPath(): SkPath {
-  const p = make();
+  const p = Skia.PathBuilder.Make();
   p.moveTo(1.5, -2.5);
   p.cubicTo(-4, -4.5, -11, -3.5, -14, 0);
   p.cubicTo(-11, 3.5, -4, 4.5, 1.5, 2.5);
   p.close();
-  return p;
+  return p.build();
 }
 const MOUTH = mouthPath();
 
 function phonesPaths(view: ViewId) {
-  const cup = make();
-  const band = make();
+  const cup = Skia.PathBuilder.Make();
+  const band = Skia.PathBuilder.Make();
   if (view === 'side') {
     cup.addRRect(Skia.RRectXY(Skia.XYWHRect(EAR.x - 40, EAR.y - 52, 80, 104), 34, 38));
     band.moveTo(EAR.x + 4, EAR.y - 50);
@@ -82,7 +82,7 @@ function phonesPaths(view: ViewId) {
     band.moveTo(HEAD_C.x - 8, -(EAR_HALF + 14));
     band.cubicTo(HEAD_C.x - 2, -40, HEAD_C.x - 2, 40, HEAD_C.x - 8, EAR_HALF + 14);
   }
-  return { cup, band };
+  return { cup: cup.build(), band: band.build() };
 }
 const PHONES = { side: phonesPaths('side'), top: phonesPaths('top') };
 
@@ -223,10 +223,10 @@ export function talkerCovers(view: ViewId, t: Talker, u: number, v: number, tol:
 
 function chairPaths(view: ViewId) {
   const n = NECK_B;
-  const seat = make();
-  const back = make();
-  const column = make();
-  const base = make();
+  const seat = Skia.PathBuilder.Make();
+  const back = Skia.PathBuilder.Make();
+  const column = Skia.PathBuilder.Make();
+  const base = Skia.PathBuilder.Make();
   const wheels: { u: number; v: number }[] = [];
   if (view === 'side') {
     seat.addRRect(Skia.RRectXY(Skia.XYWHRect(n.x - 190, SEAT_Y - 6, 460, 74), 30, 30));
@@ -249,7 +249,7 @@ function chairPaths(view: ViewId) {
       wheels.push({ u: n.x + 40 + Math.cos(a) * 300, v: Math.sin(a) * 300 });
     }
   }
-  return { seat, back, column, base, wheels };
+  return { seat: seat.build(), back: back.build(), column: column.build(), base: base.build(), wheels };
 }
 const CHAIR = { side: chairPaths('side'), top: chairPaths('top') };
 
@@ -305,10 +305,10 @@ export type DeskBox = { min: Vec3; max: Vec3 };
 const LAMINATE = ['#6b5a49', '#4d3f33', '#2f261f'];
 
 function deskPaths(view: ViewId, d: DeskBox, floor: number, skirt: boolean) {
-  const top = make();
-  const edge = make();
-  const legs = make();
-  const drape = make();
+  const top = Skia.PathBuilder.Make();
+  const edge = Skia.PathBuilder.Make();
+  const legs = Skia.PathBuilder.Make();
+  const drape = Skia.PathBuilder.Make();
   if (view === 'side') {
     top.addRRect(Skia.RRectXY(Skia.XYWHRect(d.min.x, d.min.y, d.max.x - d.min.x, d.max.y - d.min.y), 6, 6));
     edge.moveTo(d.min.x + 6, d.min.y + 3);
@@ -320,7 +320,7 @@ function deskPaths(view: ViewId, d: DeskBox, floor: number, skirt: boolean) {
     edge.addRRect(Skia.RRectXY(Skia.XYWHRect(d.min.x + 8, d.min.z + 8, d.max.x - d.min.x - 16, d.max.z - d.min.z - 16), 10, 10));
     if (skirt) drape.addRect(Skia.XYWHRect(d.max.x - 10, d.min.z, 22, d.max.z - d.min.z));
   }
-  return { top, edge, legs, drape };
+  return { top: top.build(), edge: edge.build(), legs: legs.build(), drape: drape.build() };
 }
 
 /** The desk's NEAR legs (the side view, from the talker's right): the pair on
@@ -332,9 +332,9 @@ export function DeskNearLegs({ box, floor, skirt = false }: { box: DeskBox; floo
   const legs = useMemo(() => {
     const xs = skirt ? [box.min.x + 50] : [box.min.x + 50, box.max.x - 70];
     return xs.map((x) => {
-      const p = make();
+      const p = Skia.PathBuilder.Make();
       p.addRRect(Skia.RRectXY(Skia.XYWHRect(x, box.max.y, 22, floor - box.max.y), 6, 6));
-      return { x, p };
+      return { x, p: p.build() };
     });
   }, [box, floor, skirt]);
   return (
@@ -393,11 +393,11 @@ export function Desk({ view, box, floor, skirt = false }: { view: ViewId; box: D
  */
 export function ArmClamp({ view, grip, deskTop, thick = 30, edge = -1, on = 'front' }: { view: ViewId; grip: Vec3; deskTop: number; thick?: number; edge?: 1 | -1; /** Which desk edge it grips: the front edge (jaws along x) or a SIDE edge (jaws along z; `edge` −1 = the −z side). */ on?: 'front' | 'side' }) {
   const p = useMemo(() => {
-    const post = make();
-    const steel = make();
-    const screw = make();
-    const knob = make();
-    const pad = make();
+    const post = Skia.PathBuilder.Make();
+    const steel = Skia.PathBuilder.Make();
+    const screw = Skia.PathBuilder.Make();
+    const knob = Skia.PathBuilder.Make();
+    const pad = Skia.PathBuilder.Make();
     const gu = grip.x;
     const gv = vOf(view, grip);
     const e = edge;
@@ -427,7 +427,7 @@ export function ArmClamp({ view, grip, deskTop, thick = 30, edge = -1, on = 'fro
         post.addCircle(gu, gv, 11);
         knob.addRRect(Skia.RRectXY(Skia.XYWHRect(gu + 11, gv - 5, 12, 10), 2, 2));
       }
-      return { post, steel, screw, knob, pad };
+      return { post: post.build(), steel: steel.build(), screw: screw.build(), knob: knob.build(), pad: pad.build() };
     }
     if (view === 'side') {
       const under = deskTop + thick;
@@ -457,7 +457,7 @@ export function ArmClamp({ view, grip, deskTop, thick = 30, edge = -1, on = 'fro
       post.addCircle(gu, gv, 11);
       knob.addRRect(Skia.RRectXY(Skia.XYWHRect(gu - 5, gv + 11, 10, 12), 2, 2));
     }
-    return { post, steel, screw, knob, pad };
+    return { post: post.build(), steel: steel.build(), screw: screw.build(), knob: knob.build(), pad: pad.build() };
   }, [view, grip.x, grip.y, grip.z, deskTop, thick, edge, on]); // eslint-disable-line react-hooks/exhaustive-deps
   const gu = grip.x;
   return (
@@ -498,11 +498,11 @@ export function GooseBase({ view, at, on = true }: { view: ViewId; at: Vec3; on?
   const u = at.x;
   const v = vOf(view, at);
   const p = useMemo(() => {
-    const body = make();
-    const top = make();
-    const key = make();
-    const collar = make();
-    const skirt = make();
+    const body = Skia.PathBuilder.Make();
+    const top = Skia.PathBuilder.Make();
+    const key = Skia.PathBuilder.Make();
+    const collar = Skia.PathBuilder.Make();
+    const skirt = Skia.PathBuilder.Make();
     if (view === 'side') {
       // A low drum with a chamfered top, sitting on the desk 30 mm below `at`.
       body.moveTo(u - 70, v + 30);
@@ -524,7 +524,7 @@ export function GooseBase({ view, at, on = true }: { view: ViewId; at: Vec3; on?
       // The key on the talker's side (−x).
       key.addRRect(Skia.RRectXY(Skia.XYWHRect(u - 56, v - 15, 14, 30), 4, 4));
     }
-    return { body, top, key, collar, skirt };
+    return { body: body.build(), top: top.build(), key: key.build(), collar: collar.build(), skirt: skirt.build() };
   }, [view, u, v]);
   const led = on ? '#5bff85' : '#ff5a48';
   return (
@@ -561,13 +561,13 @@ const LAP = { baseRear: 11, baseFront: 8, feet: 2, lid: 5, lidLen: 215, openDeg:
  *  (the screen facing a talker on the −x side) — `toward` −1 for one on +x. */
 export function Laptop({ view, at, toward = 1, w = 330, d = 230 }: { view: ViewId; at: Vec3; toward?: 1 | -1; w?: number; d?: number }) {
   const p = useMemo(() => {
-    const base = make();
-    const lid = make();
-    const glass = make();
-    const keys = make();
-    const pad = make();
-    const feet = make();
-    const hinge = make();
+    const base = Skia.PathBuilder.Make();
+    const lid = Skia.PathBuilder.Make();
+    const glass = Skia.PathBuilder.Make();
+    const keys = Skia.PathBuilder.Make();
+    const pad = Skia.PathBuilder.Make();
+    const feet = Skia.PathBuilder.Make();
+    const hinge = Skia.PathBuilder.Make();
     const t = toward;
     const lean = LAP.openDeg * DEG;
     if (view === 'side') {
@@ -627,7 +627,7 @@ export function Laptop({ view, at, toward = 1, w = 330, d = 230 }: { view: ViewI
       const px0 = t > 0 ? x0 + 14 : at.x + d / 2 - 14 - LAP.padD;
       pad.addRRect(Skia.RRectXY(Skia.XYWHRect(px0, at.z - LAP.padW / 2, LAP.padD, LAP.padW), 7, 7));
     }
-    return { base, lid, glass, keys, pad, feet, hinge };
+    return { base: base.build(), lid: lid.build(), glass: glass.build(), keys: keys.build(), pad: pad.build(), feet: feet.build(), hinge: hinge.build() };
   }, [view, at.x, at.y, at.z, toward, w, d]); // eslint-disable-line react-hooks/exhaustive-deps
   const b = p.base.getBounds();
   const l = p.lid.getBounds();
@@ -676,8 +676,8 @@ export function Laptop({ view, at, toward = 1, w = 330, d = 230 }: { view: ViewI
 /** A few sheets of script on the desk (from above: offset pages with lines). */
 export function Script({ view, at, turn = 0 }: { view: ViewId; at: Vec3; turn?: number }) {
   const p = useMemo(() => {
-    const sheets = make();
-    const lines = make();
+    const sheets = Skia.PathBuilder.Make();
+    const lines = Skia.PathBuilder.Make();
     if (view === 'side') {
       sheets.addRect(Skia.XYWHRect(at.x - 105, at.y - 5, 210, 5));
     } else {
@@ -690,7 +690,7 @@ export function Script({ view, at, turn = 0 }: { view: ViewId; at: Vec3; turn?: 
         lines.lineTo(at.x - 80 + k * 18, at.z + 100 - (k % 3) * 30);
       }
     }
-    return { sheets, lines };
+    return { sheets: sheets.build(), lines: lines.build() };
   }, [view, at.x, at.y, at.z]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <Group transform={turn ? [{ translateX: at.x }, { translateY: vOf(view, at) }, { rotate: turn }, { translateX: -at.x }, { translateY: -vOf(view, at) }] : []}>
@@ -715,11 +715,11 @@ export type LecternSpec = { x0: number; x1: number; top: number; z: number; half
 /** A lectern (its reading top sloping down toward the presenter on −x). */
 export function Lectern({ view, s }: { view: ViewId; s: LecternSpec }) {
   const p = useMemo(() => {
-    const body = make();
-    const desk = make();
-    const lip = make();
-    const plinth = make();
-    const panel = make();
+    const body = Skia.PathBuilder.Make();
+    const desk = Skia.PathBuilder.Make();
+    const lip = Skia.PathBuilder.Make();
+    const plinth = Skia.PathBuilder.Make();
+    const panel = Skia.PathBuilder.Make();
     if (view === 'side') {
       // The cabinet: its presenter side set back under the ledge, its
       // audience side flush with the top's high edge.
@@ -751,7 +751,7 @@ export function Lectern({ view, s }: { view: ViewId; s: LecternSpec }) {
       lip.moveTo(s.x0 - 8, s.z - s.halfW + 12);
       lip.lineTo(s.x0 - 8, s.z + s.halfW - 12);
     }
-    return { body, desk, lip, plinth, panel };
+    return { body: body.build(), desk: desk.build(), lip: lip.build(), plinth: plinth.build(), panel: panel.build() };
   }, [view, s]);
   const b = p.body.getBounds();
   return (
@@ -804,12 +804,12 @@ const MSTAND = { thick: 10, ledge: 35, lip: 15, inner: 12, outer: 20, leg: 10, h
  *  upright toward +x (its face to the reader on −x), its column to a tripod. */
 export function ScriptStand({ view, s }: { view: ViewId; s: StandSpec }) {
   const p = useMemo(() => {
-    const desk = make();
-    const paper = make();
-    const tubeIn = make();
-    const tubeOut = make();
-    const legs = make();
-    const metal = make();
+    const desk = Skia.PathBuilder.Make();
+    const paper = Skia.PathBuilder.Make();
+    const tubeIn = Skia.PathBuilder.Make();
+    const tubeOut = Skia.PathBuilder.Make();
+    const legs = Skia.PathBuilder.Make();
+    const metal = Skia.PathBuilder.Make();
     const a = s.tiltDeg * DEG;
     const ux = Math.sin(a); // up the slope
     const uy = -Math.cos(a);
@@ -868,7 +868,7 @@ export function ScriptStand({ view, s }: { view: ViewId; s: StandSpec }) {
         legs.lineTo(colX + Math.cos(t) * MSTAND.footR, s.c.z + Math.sin(t) * MSTAND.footR);
       }
     }
-    return { desk, paper, tubeIn, tubeOut, legs, metal };
+    return { desk: desk.build(), paper: paper.build(), tubeIn: tubeIn.build(), tubeOut: tubeOut.build(), legs: legs.build(), metal: metal.build() };
   }, [view, s]);
   const b = p.desk.getBounds();
   return (
@@ -918,15 +918,15 @@ const POLE = { top: 35, base: 38, leg: 25, hub: 600, brace: 230, footR: 560 } as
 export function PaSpeaker({ view, c, faces, h = 560, d = 340, w = 360, floor, pole = true }: { view: ViewId; c: Vec3; faces: 1 | -1; h?: number; d?: number; w?: number; floor: number; pole?: boolean }) {
   const monitor = h < 400;
   const p = useMemo(() => {
-    const cab = make();
-    const grille = make();
-    const perf = make();
-    const recess = make();
-    const metal = make();
-    const tubeTop = make();
-    const tubeBase = make();
-    const legs = make();
-    const braces = make();
+    const cab = Skia.PathBuilder.Make();
+    const grille = Skia.PathBuilder.Make();
+    const perf = Skia.PathBuilder.Make();
+    const recess = Skia.PathBuilder.Make();
+    const metal = Skia.PathBuilder.Make();
+    const tubeTop = Skia.PathBuilder.Make();
+    const tubeBase = Skia.PathBuilder.Make();
+    const legs = Skia.PathBuilder.Make();
+    const braces = Skia.PathBuilder.Make();
     const f = faces;
     const fx = c.x + (f * d) / 2;
     const bx = c.x - (f * d) / 2;
@@ -1021,7 +1021,7 @@ export function PaSpeaker({ view, c, faces, h = 560, d = 340, w = 360, floor, po
         }
       }
     }
-    return { cab, grille, perf, recess, metal, tubeTop, tubeBase, legs, braces };
+    return { cab: cab.build(), grille: grille.build(), perf: perf.build(), recess: recess.build(), metal: metal.build(), tubeTop: tubeTop.build(), tubeBase: tubeBase.build(), legs: legs.build(), braces: braces.build() };
   }, [view, c.x, c.y, c.z, faces, h, d, w, floor, pole, monitor]); // eslint-disable-line react-hooks/exhaustive-deps
   const b = p.cab.getBounds();
   return (
@@ -1065,8 +1065,8 @@ export function PaSpeaker({ view, c, faces, h = 560, d = 340, w = 360, floor, po
  *  only: no absorption numbers. */
 export function AcousticPanels({ view, x, y0, y1, z0, z1 }: { view: ViewId; x: number; y0: number; y1: number; z0: number; z1: number }) {
   const p = useMemo(() => {
-    const wall = make();
-    const panels = make();
+    const wall = Skia.PathBuilder.Make();
+    const panels = Skia.PathBuilder.Make();
     if (view === 'side') {
       wall.addRect(Skia.XYWHRect(x - 40, y0 - 60, 40, y1 - y0 + 120));
       for (let k = 0; k < 3; k++) panels.addRRect(Skia.RRectXY(Skia.XYWHRect(x, y0 + k * ((y1 - y0) / 3) + 10, 60, (y1 - y0) / 3 - 20), 12, 12));
@@ -1074,7 +1074,7 @@ export function AcousticPanels({ view, x, y0, y1, z0, z1 }: { view: ViewId; x: n
       wall.addRect(Skia.XYWHRect(x - 40, z0, 40, z1 - z0));
       panels.addRRect(Skia.RRectXY(Skia.XYWHRect(x, z0 + 60, 60, z1 - z0 - 120), 12, 12));
     }
-    return { wall, panels };
+    return { wall: wall.build(), panels: panels.build() };
   }, [view, x, y0, y1, z0, z1]);
   return (
     <Group>

@@ -41,11 +41,12 @@ const dimLayer = (k: number) => (
 
 /** A metal pole piece (≈ 30 mm), its lit edge (BoomV2.PoleSeg). */
 export function PoleSegV2({ a, b, proj }: { a: V3; b: V3; proj: (p: V3) => Pt }) {
-  const p = Skia.Path.Make();
+  const pB = Skia.PathBuilder.Make();
   const A = proj(a);
   const B = proj(b);
-  p.moveTo(A.u, A.v);
-  p.lineTo(B.u, B.v);
+  pB.moveTo(A.u, A.v);
+  pB.lineTo(B.u, B.v);
+  const p = pB.build();
   return (
     <Group>
       <Path path={p} style="stroke" strokeWidth={33} strokeCap="round" color="#0b0c0f" />
@@ -66,8 +67,8 @@ export function KnuckleRowV2({ hp }: { hp: BoomHandPlan }) {
   if (v.n < 0.15) return null;
   const ks = hp.grip.model.knuckles;
   const sil = gripSilhouette(hp.grip);
-  const swell = Skia.Path.Make();
-  const valley = Skia.Path.Make();
+  const swell = Skia.PathBuilder.Make();
+  const valley = Skia.PathBuilder.Make();
   const cs = ks.map((k) => hp.toPage({ u: k.c.u - 2, w: k.c.w, n: k.c.n + 6 }));
   cs.forEach((c, i) => {
     if (i === 0) swell.moveTo(c.u, c.v);
@@ -78,14 +79,14 @@ export function KnuckleRowV2({ hp }: { hp: BoomHandPlan }) {
     if (i < ks.length - 1) {
       const n = ks[i + 1];
       const m = hp.toPage({ u: (k.c.u + n.c.u) / 2 - 6, w: (k.c.w + n.c.w) / 2, n: (k.c.n + n.c.n) / 2 + 8 });
-      valley.addOval(Skia.XYWHRect(m.u - 2.5, m.v - 5, 5, 10));
+      valley.addOval(Skia.XYWHRect(m.u - 2.5, m.v - 5, 5, 10), false, 1);
     }
   });
   const v3 = hp.grip.view.toward;
   const fs = hp.grip.model.fingers;
   const tilt = hp.grip.model.tilt;
-  const crease = Skia.Path.Make();
-  const creaseTip = Skia.Path.Make();
+  const crease = Skia.PathBuilder.Make();
+  const creaseTip = Skia.PathBuilder.Make();
   for (let i = 0; i < fs.length - 1; i++) {
     const a = fs[i];
     const b = fs[i + 1];
@@ -119,16 +120,16 @@ export function KnuckleRowV2({ hp }: { hp: BoomHandPlan }) {
   }
   return (
     <Group clip={sil}>
-      <Path path={swell} style="stroke" strokeWidth={13} strokeCap="round" strokeJoin="round" color={MAT.skin.rim} opacity={0.26}>
+      <Path path={swell.build()} style="stroke" strokeWidth={13} strokeCap="round" strokeJoin="round" color={MAT.skin.rim} opacity={0.26}>
         <Blur mm={3.2} />
       </Path>
-      <Path path={valley} color={MAT.skin.deep} opacity={0.18}>
+      <Path path={valley.build()} color={MAT.skin.deep} opacity={0.18}>
         <Blur mm={2} />
       </Path>
-      <Path path={crease} style="stroke" strokeWidth={1.3} strokeCap="round" strokeJoin="round" color={MAT.skin.deep} opacity={0.3}>
+      <Path path={crease.build()} style="stroke" strokeWidth={1.3} strokeCap="round" strokeJoin="round" color={MAT.skin.deep} opacity={0.3}>
         <Blur mm={0.6} />
       </Path>
-      <Path path={creaseTip} style="stroke" strokeWidth={2.2} strokeCap="round" color={MAT.skin.deep} opacity={0.34}>
+      <Path path={creaseTip.build()} style="stroke" strokeWidth={2.2} strokeCap="round" color={MAT.skin.deep} opacity={0.34}>
         <Blur mm={0.7} />
       </Path>
     </Group>
@@ -145,7 +146,7 @@ export function FingerCreasesV2({ hp, sil }: { hp: BoomHandPlan; sil: SkPath }) 
   const v3 = hp.grip.view.toward;
   const fs = hp.grip.model.fingers;
   const tilt = hp.grip.model.tilt;
-  const crease = Skia.Path.Make();
+  const crease = Skia.PathBuilder.Make();
   for (let i = 0; i < fs.length - 1; i++) {
     const a = fs[i];
     const b = fs[i + 1];
@@ -188,7 +189,7 @@ export function FingerCreasesV2({ hp, sil }: { hp: BoomHandPlan; sil: SkPath }) 
   }
   return (
     <Group clip={sil}>
-      <Path path={crease} style="stroke" strokeWidth={1.4} strokeCap="round" strokeJoin="round" color={MAT.skin.deep} opacity={0.34}>
+      <Path path={crease.build()} style="stroke" strokeWidth={1.4} strokeCap="round" strokeJoin="round" color={MAT.skin.deep} opacity={0.34}>
         <Blur mm={0.7} />
       </Path>
     </Group>
@@ -207,14 +208,16 @@ function shoulderRoot(a: ArmPlan, t: Torso): { clip: SkPath; behindOff: SkPath; 
   const back = 6;
   const far = 5000;
   const o = { u: s.u - du.u * back, v: s.v - du.v * back };
-  const half = Skia.Path.Make();
-  half.moveTo(o.u + n.u * far, o.v + n.v * far);
-  half.lineTo(o.u + n.u * far + du.u * far, o.v + n.v * far + du.v * far);
-  half.lineTo(o.u - n.u * far + du.u * far, o.v - n.v * far + du.v * far);
-  half.lineTo(o.u - n.u * far, o.v - n.v * far);
-  half.close();
-  const plane = Skia.Path.Make();
-  plane.addRect(Skia.XYWHRect(s.u - far, s.v - far, 2 * far, 2 * far));
+  const halfB = Skia.PathBuilder.Make();
+  halfB.moveTo(o.u + n.u * far, o.v + n.v * far);
+  halfB.lineTo(o.u + n.u * far + du.u * far, o.v + n.v * far + du.v * far);
+  halfB.lineTo(o.u - n.u * far + du.u * far, o.v - n.v * far + du.v * far);
+  halfB.lineTo(o.u - n.u * far, o.v - n.v * far);
+  halfB.close();
+  const half = halfB.build();
+  const planeB = Skia.PathBuilder.Make();
+  planeB.addRect(Skia.XYWHRect(s.u - far, s.v - far, 2 * far, 2 * far));
+  const plane = planeB.build();
   const behind = Skia.Path.MakeFromOp(plane, half, PathOp.Difference) ?? Skia.Path.Make();
   return {
     clip: Skia.Path.MakeFromOp(half, t.body, PathOp.Union) ?? half,

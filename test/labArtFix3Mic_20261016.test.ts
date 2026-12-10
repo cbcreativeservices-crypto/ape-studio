@@ -13,7 +13,7 @@ const block = (start: string, end: string) => viz.slice(viz.indexOf(start), viz.
 
 test('the canonical hand has a thumb, a wrist, a forearm and a sleeve that leave the frame', () => {
   const b = block('function buildHand(', '// Per-finger highlight tones');
-  for (const part of ['thumb', 'forearm', 'sleeve', 'cuff', 'joints', 'knuckles']) assert.match(b, new RegExp(`const ${part} = Skia\\.Path\\.Make\\(\\)`), part);
+  for (const part of ['thumb', 'forearm', 'sleeve', 'cuff', 'joints', 'knuckles']) assert.match(b, new RegExp(`const ${part} = Skia\\.Path(?:Builder)?\\.Make\\(\\)`), part);
   assert.match(viz, /const HAND_ARM_LEN = 2\d\d;/);
 });
 

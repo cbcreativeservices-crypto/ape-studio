@@ -290,7 +290,7 @@ describe('4. the numbers in the guide are the numbers the screen prints', () => 
     assert.match(t, /If SHOW ALL is showing, tap it, then tap HIDE ALL/);
     // Electrons are drawn only in ⚡ E-VIEW (off at the start), so the guide says so.
     const viz = read('src/screens/lab/tube/viz.tsx');
-    assert.match(viz, /if \(!electronView \|\| !emitting\) return p;/);
+    assert.match(viz, /if \(!electronView \|\| !emitting\) return p(?:\.build\(\))?;/);
     assert.match(LAB_SRC, /const \[electron, setElectron\] = useState\(false\);/);
     assert.match(MODULES.inside.changes.join(' '), /the readouts \(in ⚡ E-VIEW, the electrons too\) show its job/);
   });
