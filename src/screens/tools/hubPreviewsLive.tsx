@@ -29,7 +29,7 @@
  */
 import { memo, useCallback, useEffect, useMemo, useRef, useSyncExternalStore, type FC, type ReactNode } from 'react';
 import { Animated, Easing, StyleSheet, View } from 'react-native';
-import Svg, { Circle, ClipPath, Defs, G, Image as SvgImage, Line, LinearGradient, Path, Polygon, Rect, Text as SvgText } from 'react-native-svg';
+import Svg, { Circle, ClipPath, Defs, G, Line, LinearGradient, Path, Polygon, Rect, Text as SvgText } from 'react-native-svg';
 import { heatColor } from '../../features/tools/levelColor';
 import {
   SKIN_LAMP,
@@ -39,7 +39,7 @@ import {
   VU_FACE,
   VU_MAX,
   VU_NEEDLE_TIP,
-  VU_SKIN,
+  VuFacePlate,
   skinPt,
   vuAngle,
   PEAK_LAMP_DBFS,
@@ -211,10 +211,12 @@ const SPL_LIVE0 = -40;
  *  tick redraws only the small needle layer above, never the photo (perf pass
  *  2026-10-15). Same viewBox and slice as the needle layer → they register. */
 const SPL_STATIC = (
-  <Svg accessibilityElementsHidden importantForAccessibility="no-hide-descendants" width="100%" height="100%" viewBox={SKIN_VB} preserveAspectRatio="xMidYMid slice">
-    <SvgImage href={VU_SKIN} x={0} y={0} width={1586} height={992} preserveAspectRatio="xMidYMid slice" />
-    {SPL_SCALE}
-  </Svg>
+  <View style={{ width: '100%', height: '100%' }}>
+    <VuFacePlate fit="cover" />
+    <Svg style={StyleSheet.absoluteFill} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" width="100%" height="100%" viewBox={SKIN_VB} preserveAspectRatio="xMidYMid slice">
+      {SPL_SCALE}
+    </Svg>
+  </View>
 );
 const SPL_DEFS = (
   <Defs>

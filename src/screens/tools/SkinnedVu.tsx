@@ -16,9 +16,10 @@
  * shares the identical face.
  */
 import { memo, type ReactNode } from 'react';
-import { View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+import { Image as ExpoImage } from 'expo-image';
 import Animated, { useAnimatedStyle, useFrameCallback, useSharedValue } from 'react-native-reanimated';
-import Svg, { Circle, G, Image as SvgImage, Line, Path, Text as SvgText } from 'react-native-svg';
+import Svg, { Circle, G, Line, Path, Rect, Text as SvgText } from 'react-native-svg';
 import { fonts } from '../../theme/tokens';
 import { SKIN_VB, VU_FACE } from './vuGeometry';
 import { VuGlass } from './VuGlass';
@@ -186,6 +187,37 @@ export const SPL_SCALE = (() => {
 
 const NEEDLE = '#1a1206';
 
+/** Plain stand-ins sampled from the photo: the dark metal plate and the lit face. */
+const PLATE_METAL = '#161514';
+const PLATE_FACE = '#daa56e';
+
+/**
+ * The meter's photo, UNDER the printed scale (owner 2026-12-09: the scale and
+ * needle were on black, the photo missing).
+ *
+ * ⛔ Always expo-image here: never an <Image> inside the <Svg>, never React
+ * Native's own <Image>. On Android both decode through Fresco, whose bitmap pool
+ * has a hard cap. Caught on the Pixel 2026-12-10 after a long session: 200.0 of
+ * 201.3 MB used, this photo needs 6.3 MB, "PoolSizeViolationException", and
+ * react-native-svg does not try again by itself. expo-image (Glide) does not use
+ * that pool. The plain face behind it keeps the dark ink readable while the
+ * photo is loading, or if it cannot load at all.
+ *
+ * The scale that goes on top must be `StyleSheet.absoluteFill` too: on the web a
+ * plain (static) Svg is painted UNDER this absolute layer.
+ */
+export function VuFacePlate({ fit }: { fit: 'contain' | 'cover' }): ReactNode {
+  return (
+    <View pointerEvents="none" style={[StyleSheet.absoluteFill, { overflow: 'hidden' }]}>
+      <Svg accessibilityElementsHidden importantForAccessibility="no-hide-descendants" width="100%" height="100%" viewBox={SKIN_VB} preserveAspectRatio={fit === 'cover' ? 'xMidYMid slice' : 'xMidYMid meet'}>
+        <Rect x={0} y={0} width={1586} height={992} rx={14} fill={PLATE_METAL} />
+        <Rect x={VU_FACE.x} y={VU_FACE.y} width={VU_FACE.w} height={VU_FACE.h} rx={VU_FACE.rx} fill={PLATE_FACE} />
+      </Svg>
+      <ExpoImage source={VU_SKIN} contentFit={fit} transition={0} style={[StyleSheet.absoluteFill, { width: '100%', height: '100%' }]} />
+    </View>
+  );
+}
+
 /**
  * VuSkinGlyph — a tiny, STATIC render of the real skinned VU for buttons
  * (owner 2026-09-01: the old hand-drawn mini glyph "looks poor and it should
@@ -200,11 +232,13 @@ export function VuSkinGlyph({ width = 58 }: { width?: number }): ReactNode {
   const tipX = VU_CTR.x + VU_NEEDLE_TIP * Math.sin(a);
   const tipY = VU_CTR.y - VU_NEEDLE_TIP * Math.cos(a);
   return (
-    <Svg accessibilityElementsHidden importantForAccessibility="no-hide-descendants" width={width} height={h} viewBox={SKIN_VB} preserveAspectRatio="xMidYMid meet">
-      <SvgImage href={VU_SKIN} x={0} y={0} width={1586} height={992} preserveAspectRatio="xMidYMid slice" />
-      {SPL_SCALE}
-      <Line x1={VU_CTR.x} y1={VU_CTR.y} x2={tipX} y2={tipY} stroke={NEEDLE} strokeWidth={10} strokeLinecap="round" />
-    </Svg>
+    <View style={{ width, height: h }}>
+      <VuFacePlate fit="contain" />
+      <Svg style={StyleSheet.absoluteFill} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" width={width} height={h} viewBox={SKIN_VB} preserveAspectRatio="xMidYMid meet">
+        {SPL_SCALE}
+        <Line x1={VU_CTR.x} y1={VU_CTR.y} x2={tipX} y2={tipY} stroke={NEEDLE} strokeWidth={10} strokeLinecap="round" />
+      </Svg>
+    </View>
   );
 }
 
@@ -348,8 +382,8 @@ export const SkinnedVu = memo(function SkinnedVu({ width, height, live, live0Db,
 
   return (
     <View style={{ width, height }}>
-      <Svg accessibilityElementsHidden importantForAccessibility="no-hide-descendants" width={width} height={height} viewBox={SKIN_VB} preserveAspectRatio={par}>
-        <SvgImage href={VU_SKIN} x={0} y={0} width={1586} height={992} preserveAspectRatio="xMidYMid slice" />
+      <VuFacePlate fit={fit} />
+      <Svg style={StyleSheet.absoluteFill} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" width={width} height={height} viewBox={SKIN_VB} preserveAspectRatio={par}>
         {SPL_SCALE}
         {splRefScale(ref0Spl)}
       </Svg>
