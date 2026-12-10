@@ -728,6 +728,12 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-12-10 12:40 · ccode · 651bbd52
+changed: Merge skia-pathbuilder-migration: ~6,600 deprecated Skia path calls now use Skia.PathBuilder (owner go 2026-12-10; Pixel before/after of 51 screens shows no drawing difference; memory no higher) [MD:D91]
+affects other side: nothing (app JS only, rides the next OTA)
+needs: nothing
+
+
 ### 2026-12-10 12:33 · ccode · a2199f52
 changed: VU / RMS METER: the photo face loads through expo-image with a tan face plate behind it, so a full Fresco picture pool can no longer leave the scale on black (owner screenshot 2026-12-09 22:42; Pixel log 00:33 PoolSizeViolationException) [MD:D91]
 affects other side: nothing (app JS only, rides the next OTA)
