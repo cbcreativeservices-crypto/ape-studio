@@ -728,6 +728,12 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-12-10 11:52 · ccode · 76395c69
+changed: Owner's three rulings on audit R6 applied: horse mic, bass bridge, gate chatter (owner 2026-12-10) [MD:D93]
+affects other side: the three rulings change what glossary cards and quiz questions may say about horse mics, bass bridges and gate chatter (rules in the audit R6 brief ZIP)
+needs: keep glossary and quizzes in line with those three rulings [MD:D93]
+
+
 ### 2026-12-10 11:31 · ccode · 82922a23
 changed: Comp B audit R6: 11 calculator and 41 app text findings fixed, 3 rejected, 6 held for the owner [MD:D93]
 affects other side: the quizzes and glossary returns of audit R6 are yours: Downloads/2026-12-10_FOR_COMP_A_AUDIT_R6_RETURNS.zip
