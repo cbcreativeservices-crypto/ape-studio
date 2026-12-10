@@ -35,6 +35,7 @@ import { ApeDsp, AUDIO_UNAVAILABLE_MESSAGE, GEN_MODES } from '../../../modules/a
 import { useAudioOutputGate } from '../../features/audio/AudioOutputGate';
 import { noteAudioActivity } from '../../features/audio/audioOutputStore';
 import { startFenced, type FenceResult } from '../../features/audio/startFenced';
+import { noteLabSoundStopped } from '../../features/audio/labOutputOwner';
 import { GuidedLessonSheet, getLabLesson } from '../../features/lab/guidedLessons';
 import { CheckQuestion } from './foundations/bits';
 import { EngineGate } from '../tools/EngineGate';
@@ -185,6 +186,7 @@ export function AutotuneLabScreen() {
 
   const stop = useCallback(() => {
     armedRef.current = false; // a replay already scheduled must not fire
+    noteLabSoundStopped(); // a headphone restart waiting on the route never undoes this ■
     hush();
     setPlaying(false);
   }, [hush]);

@@ -728,6 +728,30 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-12-09 22:53 · ccode · ac6dee92
+changed: Must-do D69: Sentry read 2026-12-09, two Start Here freezes on 1.0.0, watch 1.0.1 (owner) [MD:D69]
+affects other side: nothing. Answer to your Sentry brief of 2026-12-09: APE-STUDIO-16 has 0 of 5 events from com.android.vending; the Play-made 1.0.1 (25) has LicenseActivity; archived until escalating. Report Downloads/2026-12-09_SENTRY_CRASH_AND_FREEZES_REPORT.md
+needs: nothing from A. ccode looks at App Hanging on 1.0.1 again 2026-12-23 [MD:D69]
+
+
+### 2026-12-09 19:11 · ccode · 24184695
+changed: Pixel pass fixes: first PLAY on the audio notice plays (HOLD acts on release), arrival ask shows no notice, BACK closes an open tray first [MD:D91]
+affects other side: nothing (app JS only, rides the next OTA)
+needs: nothing
+
+
+### 2026-12-09 01:59 · ccode · a578eb4d
+changed: Headphones: restart again works on Android (tone heard in the last 1.5 s), and ■ in every generator lab blocks it [MD:D91]
+affects other side: nothing (app JS only, rides the next OTA)
+needs: nothing
+
+
+### 2026-12-09 01:30 · ccode · 31e4010f
+changed: Audio + guides: headphone restart never brings a tone back after a lab stop or leave; Show me picks the source the guide names; Show me moves stop when the guide ends [MD:D91]
+affects other side: nothing (app JS only, rides the next OTA)
+needs: nothing
+
+
 ### 2026-12-09 01:40 · ccode · 8cb486f0
 changed: Skia PathBuilder migration, part 2: 147 files, ~3,070 building calls moved to Skia.PathBuilder [MD:D91]
 affects other side: nothing (app JS only; worktree branch skia-pathbuilder-migration, not merged, not published)

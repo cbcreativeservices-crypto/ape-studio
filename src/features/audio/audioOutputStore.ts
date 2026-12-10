@@ -345,6 +345,9 @@ export const ROUTE_SETTLE_MS = 300;
 /** How often the gate notes that the tone generator is sounding (it is already
  *  stopped when the event arrives); sounding within 3 samples = restart it. */
 export const GEN_SAMPLE_MS = 250;
+/** How recently the generator must have been heard for a headphone connect to
+ *  restart it: Android's ~1 s route poll plus two samples (pass 2, 2026-12-09). */
+export const HEADPHONE_SOUNDING_WINDOW_MS = 1000 + GEN_SAMPLE_MS * 2;
 
 /** True when the output route names a private device (headphones, Bluetooth,
  *  USB, line out, …). Unknown or the loudspeaker = false. */

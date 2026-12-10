@@ -54,6 +54,13 @@ export function HoldToActivate({
    *  (screen-reader) hold and the completed hold applied the old, unticked value. */
   const onCompleteRef = useRef(onComplete);
   onCompleteRef.current = onComplete;
+  /** A finger is on the button, and a full hold made by that finger is waiting
+   *  for it to lift (Pixel pass 2026-12-09 B2). Firing onComplete with the
+   *  finger still down closed the gate's Modal mid-touch: Android never told the
+   *  app the finger lifted, so the NEXT tap anywhere (PLAY on the audio notice)
+   *  was swallowed. The completed hold now runs on release. */
+  const fingerDown = useRef(false);
+  const doneAwaitingLift = useRef(false);
 
   const clearTick = () => {
     if (tick.current) {
@@ -102,7 +109,8 @@ export function HoldToActivate({
       a11yHold.current = false;
       if (finished) {
         if (viaA11y) AccessibilityInfo.announceForAccessibility(`${label}. Done.`);
-        onCompleteRef.current();
+        if (!viaA11y && fingerDown.current) doneAwaitingLift.current = true;
+        else onCompleteRef.current();
       }
     });
   };
@@ -136,8 +144,18 @@ export function HoldToActivate({
 
   return (
     <Pressable
-      onPressIn={start}
+      onPressIn={() => {
+        fingerDown.current = true;
+        doneAwaitingLift.current = false;
+        start();
+      }}
       onPressOut={() => {
+        fingerDown.current = false;
+        if (doneAwaitingLift.current) {
+          doneAwaitingLift.current = false;
+          onCompleteRef.current();
+          return;
+        }
         if (!a11yHold.current) reset();
       }}
       disabled={disabled}

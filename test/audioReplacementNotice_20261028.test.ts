@@ -153,7 +153,7 @@ describe('wiring', () => {
   it('the app installs it, and the shared output gate asks it after output is allowed', () => {
     assert.match(read('App.tsx'), /installAudioReplacementNotice\(\);/);
     const gate = read('src/features/audio/AudioOutputGate.tsx');
-    assert.match(gate, /api\.requestAudioOutput\(\)\.then\(\(ok\) => \(ok \? askBeforeSoundStart\(\) : false\)\)/);
+    assert.match(gate, /return api\.requestAudioOutput\(\)\.then\(\(ok\) => \{\s*if \(!ok\) return false;\s*if \(!wasOff\) return askBeforeSoundStart\(\);/); // 2026-12-09 B2: waits out the gate cards when output was off
     assert.match(gate, /<AudioOutputGateContext\.Provider value=\{gatedApi\}>/);
   });
   it('startFenced keeps no heavy imports (plain tests import it)', () => {

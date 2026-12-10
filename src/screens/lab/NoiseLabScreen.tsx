@@ -42,6 +42,7 @@ import { GEN_STEREO_OFF } from './fxStereoNeutral';
 import { useAudioOutputGate } from '../../features/audio/AudioOutputGate';
 import { noteAudioActivity } from '../../features/audio/audioOutputStore';
 import { startFenced } from '../../features/audio/startFenced';
+import { noteLabSoundStopped } from '../../features/audio/labOutputOwner';
 import {
   guardNoiseLevelForEngine,
   nativeHpfActive,
@@ -208,6 +209,7 @@ export function NoiseLabScreen() {
   const stopNoise = useCallback(() => {
     genRef.current++;
     wantRef.current = false;
+    noteLabSoundStopped(); // a headphone restart waiting on the route never undoes this ■
     void ApeDsp.genStop();
     setRunning(false);
   }, []);

@@ -855,6 +855,12 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
 
   // Android BACK closes the walkthrough first (then BACK leaves, as ever).
   useBackWhileFocused(running && !menu, () => {
+    // An open chooser (the SOURCE tray) closes first, as BACK does without a
+    // guide (Pixel pass 2026-12-09 B7: BACK closed the whole guide instead).
+    if (trayOpen) {
+      requestRackTrayClose(trayOpen);
+      return true;
+    }
     end('skipped');
     return true;
   });
@@ -896,6 +902,16 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
     [setters, motion],
   );
   useEffect(() => clearShow, []);
+  // Pass 1b audit (2026-12-09): queued Show me moves stop when the guide ends
+  // (BACK, SKIP, DONE: `end()` clears `running`) and when the student's own
+  // finger takes a control on the lane: they never write after the guide is
+  // gone or under the student's finger.
+  useEffect(() => {
+    if (!running) clearShow();
+  }, [running]);
+  useEffect(() => {
+    if (dragging) clearShow();
+  }, [dragging]);
 
   // ── TAP TARGETS (owner 2026-11-29, tapTargets.ts) ──
   // The lit spots hold a steady outline; the ONE control the card's words say

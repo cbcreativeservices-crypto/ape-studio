@@ -49,6 +49,7 @@ import { useAudioOutputGate } from '../../../features/audio/AudioOutputGate';
 import { useEntitlement } from '../../../features/commercial/EntitlementProvider';
 import { noteAudioActivity } from '../../../features/audio/audioOutputStore';
 import { startFenced } from '../../../features/audio/startFenced';
+import { noteLabSoundStopped } from '../../../features/audio/labOutputOwner';
 import { guardAdditiveForEngine, guardToneLevelForEngine } from '../../../features/audio/speakerSafety';
 import { playWithHearingWarning } from '../../../features/audio/levelHearingWarning';
 import { EngineGate } from '../../tools/EngineGate';
@@ -372,6 +373,7 @@ export function useCourseTone(engineReady: boolean): ToneApi {
       ApeDsp.genSet({ stereo: { on: false, fL: 440, fR: 440 } });
       stereoRef.current = false;
     }
+    noteLabSoundStopped(); // a headphone restart waiting on the route never undoes this ■
     void ApeDsp.genStop();
     setPlaying(false);
   }, []);

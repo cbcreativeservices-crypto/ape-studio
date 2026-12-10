@@ -569,7 +569,9 @@ export function LabShell({
   // (toddler pass 2026-10-13). The rack's well pads itself (RackUnit).
   const scrollPad = { paddingBottom: 28 + insets.bottom };
   const navigation = useNavigation();
-  const { requestAudioOutput } = useAudioOutputGate();
+  const outputGate = useAudioOutputGate();
+  // The arrival ask starts no sound, so it never shows the audio notice (B1).
+  const requestAudioOutput = outputGate.requestOutputOnly ?? outputGate.requestAudioOutput;
   const [mode, setMode] = useState<LabMode>('explore');
   // FIRST VISIT OPENS ON LEARN (phase 3, owner's decision 3; report section 3
   // row 11): a rack lab's plain explanation sits on LEARN, and a newcomer

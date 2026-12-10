@@ -82,16 +82,29 @@ import {
   setIdleBypass,
   setOutputSoundingProbe,
   GEN_SAMPLE_MS,
+  HEADPHONE_SOUNDING_WINDOW_MS,
   outputLostAction,
   ROUTE_SETTLE_MS,
 } from './audioOutputStore';
 import { panicMuteAudio, stopAllSound } from './panicMute';
+import { currentLabOutputOwner, labSoundStopCount } from './labOutputOwner';
 import { flushPendingRelease } from '../tools/engine/micSession';
 import { enableAudioBody, muteOnLeaveEnabled, onLeaveApp, systemSheetMsLeft } from './leaveAppMute';
 import { authEventReMute } from './authReMute';
 import { ApeDsp, onOutputLost } from '../../../modules/ape-dsp';
 
-type GateApi = { requestAudioOutput: () => Promise<boolean> };
+/** How long the audio notice waits after the gate's own cards closed: their
+ *  closing fade (HOST_DISMISS_MS) plus the HOLD button's release (B2). */
+export const NOTICE_AFTER_GATE_MS = HOST_DISMISS_MS + 350;
+
+type GateApi = {
+  requestAudioOutput: () => Promise<boolean>;
+  /** The output ask ALONE, without the "We're updating our audio" notice: for
+   *  an ask that starts no sound (a lab's arrival ask). Pixel pass 2026-12-09
+   *  B1: the arrival ask showed the notice, its PLAY played nothing and used it
+   *  up, so the learner never saw it on a real ▶. */
+  requestOutputOnly?: () => Promise<boolean>;
+};
 
 const AudioOutputGateContext = createContext<GateApi | null>(null);
 
@@ -264,13 +277,27 @@ export function AudioOutputGate({ children }: { children: React.ReactNode }) {
   //     as before (never straight to the loudspeaker).
   // The generator's last sounding moment is sampled here, because the engine
   // has already stopped it when the event arrives.
+  // Pass 1b audit (2026-12-09): "was sounding" is the LATEST sample only (a
+  // ■ a moment before the headphones connected no longer counts as sounding),
+  // and the sample also notes which lab owned the output and the lab-stop
+  // count (labOutputOwner.ts). The restart goes ahead only while that same
+  // lab still owns the output and no ■ / close happened since, so the tone
+  // never comes back after ■ or over the lab menu after BACK.
   useEffect(() => {
-    let genSoundingAt = 0;
+    let lastSounding = false;
+    let lastSoundingAt = 0;
+    let ownerAtSound: string | null = null;
+    let stopsAtSound = 0;
     const sample = setInterval(() => {
       try {
-        if (isAudioOutputEnabled() && ApeDsp.genStatus()?.running === true) genSoundingAt = Date.now();
+        lastSounding = isAudioOutputEnabled() && ApeDsp.genStatus()?.running === true;
       } catch {
-        /* no engine: nothing to sample */
+        lastSounding = false; /* no engine: nothing to sample */
+      }
+      if (lastSounding) {
+        lastSoundingAt = Date.now();
+        ownerAtSound = currentLabOutputOwner();
+        stopsAtSound = labSoundStopCount();
       }
     }, GEN_SAMPLE_MS);
     let timer: ReturnType<typeof setTimeout> | null = null;
@@ -281,7 +308,15 @@ export function AudioOutputGate({ children }: { children: React.ReactNode }) {
         panicMuteAudio();
         return;
       }
-      const wasSounding = Date.now() - genSoundingAt <= GEN_SAMPLE_MS * 3;
+      // SEEN SOUNDING RECENTLY, not "sounding in the latest sample" (pass 2,
+      // 2026-12-09): Android silences the generator the moment the route
+      // breaks but reports the loss up to ~1 s later (native poll), so the
+      // latest sample often reads stopped. ■ and leaving still win through
+      // stillWanted() (same owner, no lab stop since it was last heard).
+      const wasSounding = Date.now() - lastSoundingAt <= HEADPHONE_SOUNDING_WINDOW_MS;
+      const owner = ownerAtSound;
+      const stops = stopsAtSound;
+      const stillWanted = () => owner != null && currentLabOutputOwner() === owner && labSoundStopCount() === stops;
       if (timer) clearTimeout(timer);
       timer = setTimeout(() => {
         timer = null;
@@ -302,7 +337,7 @@ export function AudioOutputGate({ children }: { children: React.ReactNode }) {
         // Loaded only now (headphoneRestart.ts): nothing added to app start.
         // eslint-disable-next-line @typescript-eslint/no-require-imports
         const { restartGenOnHeadphones } = require('./headphoneRestart') as typeof import('./headphoneRestart');
-        void restartGenOnHeadphones().then((ok) => {
+        void restartGenOnHeadphones(stillWanted).then((ok) => {
           if (ok) noteAudioActivity();
           else stopAllSound();
         });
@@ -689,7 +724,19 @@ export function AudioOutputGate({ children }: { children: React.ReactNode }) {
   // Every caller already awaits this before it sounds, so no lab needs its own hook.
   const gatedApi = useMemo<GateApi>(
     () => ({
-      requestAudioOutput: () => api.requestAudioOutput().then((ok) => (ok ? askBeforeSoundStart() : false)),
+      requestAudioOutput: () => {
+        // Output was off: the gate's own cards (safety, explain, the 5 s HOLD)
+        // were up. The notice waits until they are gone and the finger has left
+        // the HOLD button (Pixel pass 2026-12-09 B2: it opened under the HOLD
+        // touch and its first PLAY tap was lost, so PLAY needed two taps).
+        const wasOff = !isAudioOutputEnabled();
+        return api.requestAudioOutput().then((ok) => {
+          if (!ok) return false;
+          if (!wasOff) return askBeforeSoundStart();
+          return new Promise<void>((r) => setTimeout(r, NOTICE_AFTER_GATE_MS)).then(() => askBeforeSoundStart());
+        });
+      },
+      requestOutputOnly: () => api.requestAudioOutput(),
     }),
     [api],
   );

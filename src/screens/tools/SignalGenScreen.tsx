@@ -45,6 +45,7 @@ import { useAudioOutputGate } from '../../features/audio/AudioOutputGate';
 import { playWithHearingWarning } from '../../features/audio/levelHearingWarning';
 import { noteAudioActivity } from '../../features/audio/audioOutputStore';
 import { startFenced } from '../../features/audio/startFenced';
+import { noteLabSoundStopped } from '../../features/audio/labOutputOwner';
 import { EngineGate } from './EngineGate';
 import type { EngineState } from '../../features/tools/engine/useDspEngine';
 import { MIDLINE_BLUE, WAVE_LEVEL_STOPS, levelColorForDb } from '../../features/tools/levelColor';
@@ -599,6 +600,7 @@ export function SignalGenScreen({ navigation }: Props) {
     // A stop (another lab claiming the output, shake-to-mute) that lands while
     // a START is still awaiting the native genStart must win: invalidate that
     // start so it stops instead of sounding after the stop.
+    noteLabSoundStopped(); // a headphone restart waiting on the route never undoes this ■
     genRef.current++;
     try {
       await ApeDsp.genStop();

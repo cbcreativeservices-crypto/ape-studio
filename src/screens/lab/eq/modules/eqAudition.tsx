@@ -23,6 +23,7 @@ import { GEN_STEREO_OFF } from '../../fxStereoNeutral';
 import { useAudioOutputGate } from '../../../../features/audio/AudioOutputGate';
 import { noteAudioActivity } from '../../../../features/audio/audioOutputStore';
 import { startFenced } from '../../../../features/audio/startFenced';
+import { noteLabSoundStopped } from '../../../../features/audio/labOutputOwner';
 import type { EqBandSpec } from '../../../../features/lab/fxViz';
 import { colors, fonts } from '../../../../theme/tokens';
 import { MiniBtn } from './eqBits';
@@ -93,6 +94,7 @@ export function EqAuditionBar({ bands }: { bands: EqBandSpec[] }) {
 
   const stop = useCallback(() => {
     stopGenRef.current = ++genRef.current;
+    noteLabSoundStopped(); // a headphone restart waiting on the route never undoes this ■
     void ApeDsp.genStop();
     ApeDsp.fxReset(); // leave NOTHING armed for the next lab (FxLab rule)
     setRunning(false);

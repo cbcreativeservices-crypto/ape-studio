@@ -13,13 +13,20 @@ import { ApeDsp } from '../../../modules/ape-dsp';
 import { isAudioOutputEnabled } from './audioOutputStore';
 import { startFenced } from '../../features/audio/startFenced';
 
-/** Start the tone generator again on the new route. True = it is sounding. */
-export async function restartGenOnHeadphones(): Promise<boolean> {
+/**
+ * Start the tone generator again on the new route. True = it is sounding.
+ * `stillWanted` (pass 1b audit, 2026-12-09): the gate's "the same lab still
+ * owns the output and nothing was stopped since the tone was last heard".
+ * Checked before the start and again by the fence after it, so a ■ or a
+ * closed lab during the route wait never brings the tone back.
+ */
+export async function restartGenOnHeadphones(stillWanted: () => boolean = () => true): Promise<boolean> {
   try {
+    if (!stillWanted()) return false;
     const r = await startFenced({
       start: () => ApeDsp.genStart(),
       stop: () => void ApeDsp.genStop(),
-      isCurrent: () => isAudioOutputEnabled(),
+      isCurrent: () => isAudioOutputEnabled() && stillWanted(),
     });
     return r.status === 'started';
   } catch {
