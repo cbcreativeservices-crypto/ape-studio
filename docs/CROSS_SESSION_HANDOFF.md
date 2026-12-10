@@ -728,6 +728,12 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-12-10 12:33 · ccode · a2199f52
+changed: VU / RMS METER: the photo face loads through expo-image with a tan face plate behind it, so a full Fresco picture pool can no longer leave the scale on black (owner screenshot 2026-12-09 22:42; Pixel log 00:33 PoolSizeViolationException) [MD:D91]
+affects other side: nothing (app JS only, rides the next OTA)
+needs: nothing
+
+
 ### 2026-12-10 11:52 · ccode · 76395c69
 changed: Owner's three rulings on audit R6 applied: horse mic, bass bridge, gate chatter (owner 2026-12-10) [MD:D93]
 affects other side: the three rulings change what glossary cards and quiz questions may say about horse mics, bass bridges and gate chatter (rules in the audit R6 brief ZIP)
