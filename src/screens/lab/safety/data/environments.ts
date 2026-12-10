@@ -160,11 +160,11 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
         distractor: true,
         decision: 'proceed',
         controls: [
-          { id: 'normal_use', text: 'Keep it in normal use as the maker intends; no change is needed.', level: 'administrative', valid: true, why: 'Right. Double-insulated equipment is designed without an earth pin. Intact and used as intended, it is not a hazard in these facts.' },
-          { id: 'remove', text: 'Take it out of service because it has no earth pin.', level: 'elimination', valid: false, why: 'Two pins are expected on double-insulated gear. This is not a missing earth.' },
+          { id: 'normal_use', text: 'Keep it in normal use as the maker intends; no change is needed.', level: 'administrative', valid: true, why: 'Right. Double-insulated equipment is designed without a ground pin. Intact and used as intended, it is not a hazard in these facts.' },
+          { id: 'remove', text: 'Take it out of service because it has no ground pin.', level: 'elimination', valid: false, why: 'Two pins are expected on double-insulated gear. No ground pin is missing.' },
           { id: 'swap_plug', text: 'Swap its plug for a three-pin plug yourself so it matches the other gear.', level: 'engineering', valid: false, unsafe: true, why: 'Modifying a power supply is unauthorized electrical work and can create a hazard where there was none.' },
         ],
-        debrief: 'Not every two-pin plug is a missing earth. A double-insulated supply with the maker’s mark, intact and used as intended, needs no action.',
+        debrief: 'Not every two-pin plug is missing a ground pin. A double-insulated supply with the maker’s mark, intact and used as intended, needs no action.',
         at: { x: 0.42, y: 0.3 },
       },
       {

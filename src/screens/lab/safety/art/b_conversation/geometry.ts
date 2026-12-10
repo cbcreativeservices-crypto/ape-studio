@@ -28,7 +28,7 @@ export const PART_STEP = 14;
 export const REQUESTS: Readonly<Record<string, { role: string; says: string }>> = {
   s13_card_console: { role: 'MANAGER', says: '“Just move that console yourself.”' },
   s13_card_iem: { role: 'PERFORMER', says: '“Make my in-ears way louder.”' },
-  s13_card_earth: { role: 'PRODUCER', says: '“The earth pin doesn’t matter.”' },
+  s13_card_earth: { role: 'PRODUCER', says: '“The ground pin doesn’t matter.”' },
   s13_card_doors: { role: 'STAGE MANAGER', says: '“Open the doors.”' },
   s13_card_rigging: { role: 'MANAGER', says: '“Set up under the speakers.”' },
   s13_card_weather: { role: 'ORGANIZER', says: '“The storm will miss us.”' },

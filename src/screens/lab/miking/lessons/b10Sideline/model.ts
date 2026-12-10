@@ -42,7 +42,7 @@ const HAND: VoiceZoneSpec = {
   band: 'After our research, here is where we suggest you begin: the handheld under about 15 cm (6 in) from the speaking mouth, a little below the breath, aimed at the mouth — moved there before the answer starts.',
   kind: 'sourced',
   src: 'S-SM58-UG',
-  quote: 'Lips less than 15 cm (6 in.) away or touching the wind- screen, on axis (the handheld row of frame V; the B10 lesson L27 gives no number: "close enough to favor the speaker … out of the direct breath blast")',
+  quote: 'Lips less than 15 cm (6 in.) away or touching the windscreen, on axis (the handheld row of frame V; the B10 lesson L27 gives no number: "close enough to favor the speaker … out of the direct breath blast")',
   bandProv: ill('frame V’s close handheld row (under 15 cm) as a suggested start; 4–15 cm and 0–40° below the axis (out of the breath, leaving comfortable clearance) are the lab’s drawing'),
   distance: { min: 40, max: 150 },
   off: { min: 0, max: 40, toward: 'down', prov: ill('a little below the breath: 0–40° below the mouth’s axis (the lab’s drawing)') },

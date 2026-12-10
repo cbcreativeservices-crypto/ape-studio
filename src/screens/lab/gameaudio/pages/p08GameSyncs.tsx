@@ -232,7 +232,7 @@ function Page({ ctx }: { ctx: PageCtx }) {
         <P>A game sends the audio side four kinds of information. A trigger is one thing that happens: a foot touches the ground. A switch is one choice from a list, held by each object: the surface under each character. A parameter is a changing number: the generator’s speed. A state is a mode for the whole game: calm or alert.</P>
         <Terms items={TERMS} />
         <ProNote hint="Pro note: what Wwise and FMOD call these four.">
-          <P>These words are general. Wwise groups switches, states and parameters as Game Syncs. Its link from a game number to a sound setting is an RTPC, and its list of switch choices is a Switch Group. FMOD Studio does these jobs with parameters. A Wwise Trigger starts a music stinger. A footstep there is an Event.</P>
+          <P>These words are general. Wwise groups switches, states, parameters and triggers as Game Syncs. Its link from a game number to a sound setting is an RTPC, and its list of switch choices is a Switch Group. FMOD Studio does these jobs with parameters. A Wwise Trigger starts a music stinger. A footstep there is an Event.</P>
           <Terms items={PRO_TERMS} />
         </ProNote>
       </Step>

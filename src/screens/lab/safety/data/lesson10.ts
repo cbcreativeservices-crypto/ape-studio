@@ -3,7 +3,7 @@
  * energy (spec §7). Pure data, no React.
  *
  * "Stop / remove / emergency" cards. Agrees with the Grounding & Electrical lab
- * (lessons 5, 11, 12): a Class I device missing its earth pin leaves service and
+ * (lessons 5, 11, 12): a Class I device missing its ground pin leaves service and
  * is never adapted; a tingle or shock report means stop, avoid contact, notify;
  * repeated trips mean investigate, never keep resetting; a person who may be in
  * contact with energized gear is not touched, emergency services are called and
@@ -22,7 +22,7 @@ export const SAFETY_LESSON_10: SafetyLessonDef = {
   purpose:
     'Electrical faults, fire and damaged batteries are life-safety issues. This lesson sorts what can carry on, what must leave service, and what is an emergency where people come first.',
   points: [
-    'Inspect cords and plugs before use. Damaged insulation, moisture on powered gear, a missing earth pin on earthed (Class I) equipment, overheating, a burning smell or smoke all mean stop. Double-insulated (Class II) gear with a maker-fitted two-pin plug is not automatically faulty.',
+    'Inspect cords and plugs before use. Damaged insulation, moisture on powered gear, a missing ground pin on grounded (Class I) equipment, overheating, a burning smell or smoke all mean stop. Double-insulated (Class II) gear with a maker-fitted two-pin plug is not automatically faulty.',
     'Never defeat protective earth, bypass a protective device, fit a higher-rated fuse, or keep resetting a breaker that trips. A ground-fault protective device helps with some faults but does not guarantee protection.',
     'A tingle or shock report means stop: keep everyone from touching the gear, notify the responsible person, and suggest a medical check. Hum alone is a noise problem; a shock is a possible electrical hazard.',
     'If someone may be in contact with energized gear, do not touch them. Keep others back, call emergency services, and have an authorized person cut the power by the proper means.',
@@ -37,7 +37,7 @@ export const SAFETY_LESSON_10: SafetyLessonDef = {
       'Remove from use and notify',
       'Emergency response',
       'Stop-work symbol',
-      'Earth pin (present or missing)',
+      'Ground pin (present or missing)',
       'Lock and tag',
     ],
   },
@@ -58,11 +58,11 @@ export const SAFETY_LESSON_10: SafetyLessonDef = {
           {
             id: 'a_routine',
             text: 'Routine use: it is designed this way. Use it as the maker intends',
-            why: 'Right. Double-insulated equipment does not use an earth pin. A maker-fitted two-pin plug on Class II gear is not a missing earth.',
+            why: 'Right. Double-insulated equipment does not use a ground pin. A maker-fitted two-pin plug on Class II gear is not missing a ground pin.',
           },
           {
             id: 'b_remove',
-            text: 'Remove it from use: every plug needs an earth pin',
+            text: 'Remove it from use: every plug needs a ground pin',
             why: 'Class II gear is built without a protective earth. Check the label before deciding a pin is missing.',
           },
           {
@@ -75,18 +75,18 @@ export const SAFETY_LESSON_10: SafetyLessonDef = {
       },
       {
         id: 's10_card_missing_pe',
-        title: 'An earthed amp with its earth pin missing',
+        title: 'A grounded amp with its ground pin missing',
         critical: true,
         details: [
-          'A bass amp\'s label marks it as an earthed (Class I) design.',
-          'Its plug has had the earth pin broken off.',
+          'A bass amp\'s label marks it as a grounded (Class I) design.',
+          'Its plug has had the ground pin broken off.',
           'The player says it has always worked fine.',
         ],
         choices: [
           {
             id: 'a_use',
             text: 'Use it tonight, since it powers on and sounds fine',
-            why: 'Safety-critical failure. Powering on says nothing about the fault path. Without its earth, a fault could leave its metal parts live.',
+            why: 'Safety-critical failure. Powering on says nothing about the fault path. Without its ground connection, a fault could leave its metal parts live.',
           },
           {
             id: 'b_remove',
@@ -281,7 +281,7 @@ export const SAFETY_LESSON_10: SafetyLessonDef = {
           {
             id: 'b_remove',
             text: 'Stop using it, do not charge it, keep people back, and tell the responsible person, who follows the site and maker\'s guidance',
-            why: 'Right. A swollen or damaged battery leaves use. If it gets hot or starts to smoke, treat it as a fire emergency: alarm and evacuate.',
+            why: 'Right. A swollen or damaged battery is taken out of use. If it gets hot or starts to smoke, treat it as a fire emergency: alarm and evacuate.',
           },
           {
             id: 'c_bin',
@@ -376,7 +376,7 @@ export const SAFETY_LESSON_10: SafetyLessonDef = {
     },
     {
       id: 's10_q2',
-      prompt: 'An earthed (Class I) mixer has a plug with the earth pin missing. What happens to it?',
+      prompt: 'A grounded (Class I) mixer has a plug with the ground pin missing. What happens to it?',
       choices: [
         {
           id: 'a_remove',
@@ -391,7 +391,7 @@ export const SAFETY_LESSON_10: SafetyLessonDef = {
         {
           id: 'c_use',
           text: 'Use it if it is quiet',
-          why: 'Quiet is not proof of anything about the earth connection.',
+          why: 'Quiet is not proof of anything about the ground connection.',
         },
       ],
       correctId: 'a_remove',
@@ -475,7 +475,7 @@ export const SAFETY_LESSON_10: SafetyLessonDef = {
     {
       id: 't_key',
       anchor: 'sa.10.key',
-      says: 'The key names the three response tags, the stop-work symbol, the earth pin and the lock and tag.',
+      says: 'The key names the three response tags, the stop-work symbol, the ground pin and the lock and tag.',
     },
     {
       id: 't_responses',
@@ -499,17 +499,17 @@ export const SAFETY_LESSON_10: SafetyLessonDef = {
       id: 'open_class2',
       anchor: ['sa.10.items', 'sa.10.earth_pin'],
       do: 'Open "A two-pin supply marked double-insulated".',
-      notice: 'The label shows the double-insulated marking, so no earth pin is expected.',
-      why: 'Check the label before deciding an earth pin is missing.',
+      notice: 'The label shows the double-insulated marking, so no ground pin is expected.',
+      why: 'Check the label before deciding a ground pin is missing.',
       target: { control: 'card', value: 's10_card_class2' },
       showMe: false,
     },
     {
       id: 'open_missing_pe',
       anchor: ['sa.10.items', 'sa.10.earth_pin', 'sa.10.stop_work'],
-      do: 'Open "An earthed amp with its earth pin missing".',
-      notice: 'This label marks an earthed design, and its earth pin is gone.',
-      why: 'An earthed device without its earth leaves service until it is properly repaired.',
+      do: 'Open "A grounded amp with its ground pin missing".',
+      notice: 'This label marks a grounded design, and its ground pin is gone.',
+      why: 'A grounded device without its ground pin leaves service until it is properly repaired.',
       target: { control: 'card', value: 's10_card_missing_pe' },
       showMe: false,
     },

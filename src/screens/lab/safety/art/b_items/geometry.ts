@@ -78,6 +78,6 @@ export const KEY_SWATCHES: readonly KeySwatch[] = [
   { kind: 'chip', text: 'LOCK', color: '#ffc64d' },
 ];
 
-/** Where the walk lights the two plugs (earth pin) and the lock and tag. */
+/** Where the walk lights the two plugs (ground pin) and the lock and tag. */
 export const MARK_EARTH_PIN = { x: COLS[0], y: ROWS[0], w: COLS[1] + TILE.w - COLS[0], h: TILE.h } as const;
 export const MARK_LOCK_TAG = { x: tileAt(9).x + 10, y: tileAt(9).y + 24, w: 66, h: 42 } as const;

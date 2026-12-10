@@ -324,7 +324,7 @@ const WS_LEVEL: Workspace = {
         const r = 1 + p / 100;
         if (!(p > -100)) return [pctNoLevel(p)];
         return [
-          `A ${fmt(p)}% change means the amplitude becomes ${fmtNotWhole(r)}× the original (1 + ${fmt(p)}/100).`,
+          `A change of ${fmt(p)}% means the amplitude becomes ${fmtNotWhole(r)}× the original (1 + ${fmt(p)}/100).`,
           `dB = 20 × log10(${fmtNotWhole(r)}) = ${fmt(20 * log10(r))} dB.`,
           `If the ${fmt(p)}% change were in POWER (watts) instead, the answer would be 10 × log10(${fmtNotWhole(r)}) = ${fmt(10 * log10(r))} dB — always name which quantity your percentage describes.`,
         ];
@@ -901,7 +901,9 @@ const WS_QBW: Workspace = {
         const fc = Math.sqrt(a * b);
         return [
           `The center is the GEOMETRIC mean: fc = √(f₁ × f₂) = √(${fmt(a)} × ${fmt(b)}) = √${fmt(a * b)} = ${fmt(fc)} Hz.`,
-          `The plain average would be (${fmt(a)} + ${fmt(b)}) ÷ 2 = ${fmt((a + b) / 2)} Hz — but that always sits above the musical middle, toward the higher frequency.`,
+          a === b
+            ? `Both frequencies are ${fmt(a)} Hz, so the plain average and the geometric center are the same.`
+            : `The plain average would be (${fmt(a)} + ${fmt(b)}) ÷ 2 = ${fmt((a + b) / 2)} Hz — but that sits above the musical middle, toward the higher frequency.`,
           `Example: the musical center of 100 Hz and 400 Hz is 200 Hz (one octave up from 100, one octave down from 400), not 250 Hz.`,
           `That is why parametric edges are geometric around fc, and why 1/3-octave bands are spaced by a constant RATIO, not a constant number of Hz.`,
         ];
@@ -997,7 +999,7 @@ const WS_QBW: Workspace = {
         return [
           `Octave width depends only on the edge RATIO, so the center frequency cancels out entirely.`,
           `With Q = ${fmt(q)} the exact edges span a ratio of f₂/f₁ = ${fmt(f2 / f1)}.`,
-          `N = log2(${fmt(f2 / f1)}) = ${fmt(log2(f2 / f1))} octaves.`,
+          `N = log2(${fmt(f2 / f1)}) = ${fmt(log2(f2 / f1))} ${fmt(log2(f2 / f1)) === '1' ? 'octave' : 'octaves'}.`,
         ];
       },
     },

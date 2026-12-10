@@ -165,7 +165,7 @@ export function Mod6Loudness({ onAnswered }: ModuleProps) {
             badge: 'SYNTHESIZED TEACHING SIGNAL · MODEL meters (Visual Audio Analysis lab)',
             bezel: [
               { k: 'PEAK', v: `${(teach.peak + meterGain).toFixed(1)}`, tint: levelTint(teach.peak + meterGain), caption: 'highest sample' },
-              { k: 'TRUE PK', v: `${(teach.tp + meterGain).toFixed(1)}`, tint: levelTint(teach.tp + meterGain), caption: 'smoothed peak' },
+              { k: 'TRUE PK', v: `${(teach.tp + meterGain).toFixed(1)}`, tint: levelTint(teach.tp + meterGain), caption: 'waveform peak' },
               { k: 'LUFS', v: `${(teach.lufs + meterGain).toFixed(1)}`, tint: lufsTint(teach.lufs + meterGain), caption: 'how loud' },
               { k: 'GAIN', v: `${meterGain > 0 ? '+' : ''}${meterGain.toFixed(1)} dB`, tint: colors.amber },
               { k: 'FACE', v: meterKind === 'peak' ? 'PEAK' : 'LUFS' },

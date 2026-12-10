@@ -109,7 +109,7 @@ export const TUNING_SCREEN_GUIDES: readonly ScreenGuide[] = [
   // ── 2 · Ratio Landmarks ───────────────────────────────────────────────────
   {
     intro: {
-      learning: 'The five simplest ratios — 6/5, 5/4, 4/3, 3/2 and 2/1 — by ear, by number and by place. Every tuning system is built from them or measured against them.',
+      learning: 'Five simple ratios — 6/5, 5/4, 4/3, 3/2 and 2/1 — by ear, by number and by place. Every tuning system is built from them or measured against them.',
       start: 'Ride RATIO through all five landmarks and PLAY each one. Then ride MARKER, or drag the blue marker, until it lands on 3:2 and turns green.',
     },
     seeing: [

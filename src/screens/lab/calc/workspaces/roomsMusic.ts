@@ -426,11 +426,11 @@ const WS_PITCH: Workspace = {
         if (!Number.isFinite(m)) throw new Error('frequency out of range'); // same guard as compute()
         const r = Math.round(m);
         return [
-          `m = 69 + 12·log₂(${fmt(f)} ÷ ${fmt(ref)}) = ${fmt(m)} — the fractional MIDI position of this frequency.`,
+          `m = 69 + 12·log₂(${fmt(f)} ÷ ${fmt(ref)}) = ${fmt(m, 8)} — the fractional MIDI position of this frequency.`,
           r > 127
             ? `Nearest whole note: ${noteName(r)} (beyond MIDI 127, the top of the MIDI range; it would be number ${fmtInt(r)}), whose exact frequency is ${fmt(ref * Math.pow(2, (r - 69) / 12), NOTE_HZ_SIG)} Hz.`
             : `Nearest whole note: MIDI ${fmtInt(r)} = ${noteName(r)}, whose exact frequency is ${fmt(ref * Math.pow(2, (r - 69) / 12), NOTE_HZ_SIG)} Hz.`,
-          `The leftover (${fmt(m)} − ${fmtInt(r)}) × 100 = ${fmt((m - r) * 100, 3)} cents is how far ${cents(m, r)}.`,
+          `The leftover (${fmt(m, 8)} − ${fmtInt(r)}) × 100 = ${fmt((m - r) * 100, 3)} cents is how far ${cents(m, r)}.`,
         ];
       },
     },

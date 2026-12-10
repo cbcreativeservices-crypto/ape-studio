@@ -522,7 +522,7 @@ function LiquidStudio() {
           ) : null}
           <Text style={styles.trayBlurb}>
             {dualId === 'off'
-              ? 'One drive frequency. Two-frequency forcing is the usual way the quasiperiodic “superlattice” patterns are made.'
+              ? 'One drive frequency. Two-frequency forcing is the usual way “superlattice” and quasiperiodic patterns are made.'
               : tone.dualReady
                 ? `Two tones summed in one channel (${formatHz(freq)} + ${formatHz(freqB!)}) — heard AND shown. The surface can form a quasiperiodic lattice, depending on the two frequencies and their mix.`
                 : 'The second tone is SHOWN only — this version of the app plays one tone at a time.'}

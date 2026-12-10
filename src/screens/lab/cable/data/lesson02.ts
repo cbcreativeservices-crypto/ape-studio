@@ -301,7 +301,7 @@ export const L02_CHECKS: CheckSpec[] = [
     ],
     correctIdx: 1,
     why: {
-      0: 'Lesson 4 showed two cables with the SAME plug built completely differently.',
+      0: 'This lesson’s SEVEN CONSTRUCTIONS showed two cables with the SAME plug built completely differently.',
       2: 'Jacket colors are a maker’s choice, not a standard. They prove nothing.',
       3: 'Most audio cables work either way round; direction does not reveal what is inside.',
     },

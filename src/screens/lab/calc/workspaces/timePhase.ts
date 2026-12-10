@@ -444,7 +444,7 @@ const WS_PHASE: Workspace = {
       steps: (v) => {
         const dt = n(v.dt);
         return [
-          `A ${fmt(dt * 1000)} ms offset is a quarter cycle when the period is 4×Δt: f₉₀ = 1 ÷ (4 × ${fmt(dt)}) = ${fmt(1 / (4 * dt))} Hz.`,
+          `An offset of ${fmt(dt * 1000)} ms is a quarter cycle when the period is 4×Δt: f₉₀ = 1 ÷ (4 × ${fmt(dt)}) = ${fmt(1 / (4 * dt))} Hz.`,
           `Half a cycle (cancellation) at f₁₈₀ = 1 ÷ (2 × ${fmt(dt)}) = ${fmt(1 / (2 * dt))} Hz; a full cycle (back in step, one cycle late) at f₃₆₀ = 1 ÷ ${fmt(dt)} = ${fmt(1 / dt)} Hz.`,
           `Below f₉₀ the two arrivals mostly reinforce — the practical "safe zone" for summation with this offset.`,
         ];

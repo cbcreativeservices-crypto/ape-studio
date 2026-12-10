@@ -17,14 +17,14 @@ export const LESSON_08: LessonDef = {
     'Connected gear often forms more than one conductive path between devices. Sometimes that makes hum; often it makes nothing you can hear. This lesson separates noise from hazard so you fix the right thing.',
   points: [
     'A ground loop is two or more conductive paths between the same pieces of gear. A loop alone does not prove there is noise, and it does not prove the electrical installation has a problem.',
-    'Small voltage differences between earth points, and magnetic fields from nearby power, can push current around a loop. Depending on the shield, the cable and the gear design, some of that current can become hum.',
+    'Small voltage differences between ground points, and magnetic fields from nearby power, can push current around a loop. Depending on the shield, the cable and the gear design, some of that current can become hum.',
     'Balanced connections lower the risk but are not magic. USB, laptop chargers, racks, network cables and other links can each add a path, so removing one signal path may leave others in place.',
     'When no electrical hazard is found, the fix goes in the signal path: a purpose-built isolator matched to the signal, with protective earth (PE) intact on every Class I device.',
     'A shock or tingle overrides all audio troubleshooting. A quiet system is not proof that it is free of electrical hazards.',
   ],
   figure: {
     caption:
-      'A mixer and a powered speaker, each on its own earthed power cord, joined by a balanced cable. PE, the signal pair and the shield are drawn as separate conductors, and the loop path is traced with arrows. An illustrative model, not measurements.',
+      'A mixer and a powered speaker, each on its own grounded power cord, joined by a balanced cable. PE, the signal pair and the shield are drawn as separate conductors, and the loop path is traced with arrows. An illustrative model, not measurements.',
     key: [
       'Mixer',
       'Powered speaker',
@@ -113,7 +113,7 @@ export const LESSON_08: LessonDef = {
     },
     {
       id: 'l08_q2',
-      prompt: 'During a hum hunt, the bass player says the strings tingle when their lips touch the mic. What comes first?',
+      prompt: 'During a hum hunt, the bass player feels a tingle on their lips when they touch the mic while holding the strings. What comes first?',
       choices: [
         {
           id: 'a_stop',
@@ -145,7 +145,7 @@ export const LESSON_08: LessonDef = {
         {
           id: 'b_rod',
           text: 'Add an extra ground rod for the stage gear',
-          why: 'An extra earth rod is installation work for qualified people, not an audio fix, and it can make earth-point differences worse.',
+          why: 'An extra ground rod is installation work for qualified people, not an audio fix, and it can make ground-point differences worse.',
         },
         {
           id: 'c_conditioner',
@@ -170,8 +170,8 @@ export const LESSON_08: LessonDef = {
     {
       title: 'Why the outlet does not decide it',
       body: [
-        'Plugging gear into a common, verified power distribution can lower the voltage differences between earth points, where capacity and venue rules allow. It is not a rule that everything must share one outlet or one circuit.',
-        'Unrelated outlets, extra earth rods and power conditioners are not universal fixes. A cheater plug is never acceptable, because it leaves out protective earth.',
+        'Plugging gear into a common, verified power distribution can lower the voltage differences between ground points, where capacity and venue rules allow. It is not a rule that everything must share one outlet or one circuit.',
+        'Unrelated outlets, extra ground rods and power conditioners are not universal fixes. A cheater plug is never acceptable, because it leaves out protective earth.',
       ],
     },
     {

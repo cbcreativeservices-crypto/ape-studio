@@ -447,7 +447,7 @@ describe('pages 6–10 as the learner reads them (audit 2)', () => {
   it('page 8: Game Syncs, RTPC and Switch Group are Wwise’s words, and a Wwise Trigger is not a footstep (A1, L-01)', () => {
     const t = prose('p08GameSyncs').join(' ');
     assert.ok(!/often called Game Syncs|These are general meanings/.test(t));
-    assert.match(t, /Wwise groups switches, states and parameters as Game Syncs/);
+    assert.match(t, /Wwise groups switches, states, parameters and triggers as Game Syncs/);
     assert.match(t, /Switch Group/);
     assert.match(t, /FMOD Studio does these jobs with parameters/);
     assert.match(t, /A Wwise Trigger starts a music stinger/);

@@ -131,7 +131,7 @@ export const SAFETY_LESSON_05: SafetyLessonDef = {
         title: 'Rolling rack, 90 kg / 198 lb',
         details: [
           'A rack case on casters. The route includes a short ramp down to the stage door.',
-          'One caster is fine; all four are rated for the case.',
+          'All four casters are in good condition and rated for the case.',
         ],
         choices: [
           {

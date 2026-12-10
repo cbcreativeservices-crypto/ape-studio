@@ -999,7 +999,7 @@ export const LAB_LESSONS: Record<LabId, LabLesson> = {
       "“FM adds harmonics the way distortion does.” FM places sidebands evenly on both sides of the carrier, at FC ± 1, 2, 3… × MOD. Their heights follow Bessel math, not a steady fall.",
       "“More index makes every sideband louder.” Bessel heights rise and fall as the index grows. One stick can shrink, and at RATIO 1.41 ✳ the carrier almost disappears near I = 2.4.",
       "“Any ratio gives a clear note.” Only whole numbers, and simple fractions like 0.5 or 3.5, keep the sidebands on a harmonic series. Other ratios scatter them, and the ear loses the pitch.",
-      "“If BW is under 24 kHz, nothing aliases.” BW (bandwidth) = 2 × MOD × (I + 1) is only an estimate. Weaker sticks reach past it, and any above 24 kHz (Nyquist) folds back.",
+      "“If BW is not red, nothing aliases.” BW (bandwidth) = 2 × MOD × (I + 1) is only an estimate. Weaker sticks reach past it, and any above 24 kHz (Nyquist) folds back.",
       "“FM is just fast vibrato.” Vibrato is slow frequency change, a few Hz, heard as a wobbling pitch. At audio rates the wobble is too fast to follow: you hear tone color.",
       "“A steady index is enough.” A fixed index gives a static tone that never changes. Brightness that falls after each strike, as PLUCK and BELL give, is what makes FM instruments sound alive.",
     ],

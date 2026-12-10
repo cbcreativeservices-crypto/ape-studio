@@ -1112,7 +1112,7 @@ export const CONNECTORS_DIGITAL: ConnectorRecord[] = [
       'THRU ports allow daisy-chaining several instruments from one output',
     ],
     limitations: [
-      'Carries control data only — never audio; an instrument at the far end makes the sound',
+      'Carries control data, not the instrument’s playing sound — an instrument at the far end makes the sound',
       'One direction per cable; bidirectional setups need two',
       'A 5-pin DIN connector does not automatically mean MIDI: the same DIN shell served older audio interconnects, sync systems, and other jobs on vintage equipment — check what the port actually is',
       'Long daisy-chains add latency and, historically, timing slop; star wiring (one interface port per instrument) avoids it',
@@ -1135,7 +1135,7 @@ export const CONNECTORS_DIGITAL: ConnectorRecord[] = [
         otherName: 'Audio cabling in general',
         why: 'MIDI cables and audio cables can look similar and even share construction, but the systems are unrelated.',
         consequence:
-          'No audio can ever emerge from a MIDI port — a signal-flow misunderstanding, not a cabling fault. The instrument receiving MIDI is what produces audio, through its own audio outputs.',
+          'No audio signal can come out of a MIDI port — a signal-flow misunderstanding, not a cabling fault. The instrument receiving MIDI is what produces audio, through its own audio outputs.',
       },
     ],
     inspectionPoints: [

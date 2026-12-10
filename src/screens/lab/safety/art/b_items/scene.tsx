@@ -6,7 +6,7 @@
  * Art pass 2026-12-02 (the Kick Drum standard, charter §12, and the Grounding
  * finish kit): a double-insulated wall supply with its two flat blades and
  * the square-in-a-square mark; the amp plug's face with two blades and the
- * broken-off earth pin; a cord with a split jacket and its inner conductors;
+ * broken-off ground pin; a cord with a split jacket and its inner conductors;
  * a vocal mic with a mesh grille; a distro box with outlets and breakers
  * standing in a puddle; a breaker panel with its door CLOSED and latched; a
  * power amp with rack ears, vents, meters and knobs; an amp rack with a soft
@@ -78,7 +78,7 @@ function Icon({ icon }: { icon: ItemIcon }) {
     case 'plug':
       return (
         <Group>
-          {/* the plug face: a rounded molded body, two blades, the earth pin broken off */}
+          {/* the plug face: a rounded molded body, two blades, the ground pin broken off */}
           <Circle cx={25} cy={47} r={16.5} color="rgba(0,0,0,0.5)">
             <BlurMask blur={2} style="normal" />
           </Circle>
@@ -89,7 +89,7 @@ function Icon({ icon }: { icon: ItemIcon }) {
           <Circle cx={24} cy={46} r={16} style="stroke" strokeWidth={0.9} color="#0b0c0f" />
           <Blade x={15.2} y={36} w={3.2} h={9.5} />
           <Blade x={29.6} y={36} w={3.2} h={10.5} />
-          {/* where the earth pin should be: a broken stub, ringed */}
+          {/* where the ground pin should be: a broken stub, ringed */}
           <RoundRecess cx={24} cy={54} r={2.2} />
           <Path path="M22.8 53.6 L23.6 52.6 L24.4 53.8 L25.2 52.9" style="stroke" strokeWidth={0.5} color="#c9ccd2" />
           <Circle cx={24} cy={54} r={3.8} style="stroke" strokeWidth={1.2} color={ORANGE} />

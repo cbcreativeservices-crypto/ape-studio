@@ -75,7 +75,7 @@ export const DEV_SCENARIO_ITEMS: ScenarioItem[] = [
     type: 'mc',
     options: ['Phantom power is off', 'Wrong polar pattern', 'Mic is too far'],
     correct: ['Phantom power is off'],
-    explanation: 'Condensers need +48V phantom power to function.',
+    explanation: 'Most studio condensers need phantom power, usually +48 V, to work. With the cable and channel confirmed good, phantom power being off is the likely cause.',
   },
   {
     id: 'dev-scn-2',

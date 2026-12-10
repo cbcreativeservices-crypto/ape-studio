@@ -459,8 +459,8 @@ export function HarmonyModule({ help, focused }: CymaticsModuleProps) {
       <Text style={P.h}>DRIVE THE SIMULATION</Text>
       <Text style={P.body}>
         A linear plate driven by two tones simply superposes both responses — each tone finds (or fails to find) its own mode. In the Plate
-        Studio, DRIVE › SECOND TONE adds a 2:1, 3:2 or 4:3 partner; in the Liquid Studio a second frequency is how the quasiperiodic
-        “superlattice” patterns are made.
+        Studio, DRIVE › SECOND TONE adds a 2:1, 3:2 or 4:3 partner; in the Liquid Studio a second frequency is how the
+        “superlattice” patterns and, at other settings, quasiperiodic patterns are made.
       </Text>
       <View style={P.chips}>
         <LabChip label="Plate studio · second tone ›" selected={false} onPress={() => goToCymatics(navigation, 'CymaticsPlateStudio', {})} />

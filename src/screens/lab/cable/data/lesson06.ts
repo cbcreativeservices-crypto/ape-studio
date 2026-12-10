@@ -238,8 +238,8 @@ export const L06_CHECKS: CheckSpec[] = [
     ],
     correctIdx: 2,
     why: {
-      0: 'MIDI never carries the sound itself, in any form. Read the MIDI card again.',
-      1: 'There is no audio on a MIDI cable at all, alongside the data or otherwise.',
+      0: 'MIDI never carries the instrument’s playing sound. Read the MIDI card again.',
+      1: 'A MIDI cable does not carry the instrument’s playing sound, alongside the data or otherwise.',
       3: 'MIDI works between hardware with no computer involved.',
     },
     reveal:

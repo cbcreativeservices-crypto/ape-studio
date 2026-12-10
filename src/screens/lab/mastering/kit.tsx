@@ -43,7 +43,7 @@ export const fmtDb = (v: number | null | undefined, unit = 'dB', digits = 1): st
 export function measureBezel(m: { peakDb: number; truePeakDb: number; lufs: number; plr: number } | undefined, ceilingDb = 0): BezelItem[] {
   return [
     { k: 'PEAK', v: m ? `${m.peakDb.toFixed(1)}` : '—', tint: m ? levelTint(m.peakDb, ceilingDb) : colors.textMuted, caption: 'highest sample' },
-    { k: 'TRUE PK', v: m ? `${m.truePeakDb.toFixed(1)}` : '—', tint: m ? levelTint(m.truePeakDb, ceilingDb) : colors.textMuted, caption: 'smoothed peak' },
+    { k: 'TRUE PK', v: m ? `${m.truePeakDb.toFixed(1)}` : '—', tint: m ? levelTint(m.truePeakDb, ceilingDb) : colors.textMuted, caption: 'waveform peak' },
     { k: 'LUFS', v: m ? `${m.lufs.toFixed(1)}` : '—', tint: m ? lufsTint(m.lufs) : colors.textMuted, caption: 'how loud' },
     { k: 'PLR', v: m ? `${m.plr.toFixed(1)}` : '—', caption: 'peak over loud' },
   ];

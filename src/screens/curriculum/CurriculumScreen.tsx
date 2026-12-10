@@ -55,7 +55,7 @@ import { menuClearance, placeColor } from '../../components/nav/circleMenuPlaces
 const ACADEMIC_GOALS: string[] = [
   'Build professional audio knowledge grounded in real industry practice.',
   'Learn every topic through study and assessment, not passive watching.',
-  'Progress from single-topic certificates to full Academy programs.',
+  'Progress from focused specialization certificates to full Academy programs.',
   'Earn verifiable Academy credentials that document the work you completed.',
   'Understand where that knowledge is used at work — and what further education a role may require.',
 ];

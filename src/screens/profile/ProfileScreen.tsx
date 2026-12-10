@@ -1594,8 +1594,8 @@ export function ProfileScreen() {
             />
           </View>
           <Text style={styles.rowHint}>
-            Saved as a preference for now. There is no message button yet, so nobody can contact
-            you through the Academy, and your email address is never published either way.
+            Saved as a preference for now. Your listing has no message button yet, so nobody can
+            contact you from it, and your email address is never published either way.
           </Text>
 
           <Text style={[styles.rowHint, { marginTop: 12 }]}>

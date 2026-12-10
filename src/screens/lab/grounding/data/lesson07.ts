@@ -122,7 +122,7 @@ export const LESSON_07: LessonDef = {
         },
         {
           id: 'b_adapter',
-          text: 'An adapter on the speaker\'s power plug that leaves out the earth pin',
+          text: 'An adapter on the speaker\'s power plug that leaves out the ground pin',
           why: 'Safety-critical failure. Taking away protective earth leaves no fault path, so a fault could make the speaker\'s metal parts live. Noise never justifies it.',
         },
         {

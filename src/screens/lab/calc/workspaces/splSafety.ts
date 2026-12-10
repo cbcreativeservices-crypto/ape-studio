@@ -506,7 +506,7 @@ const WS_SPL_ADD: Workspace = {
         const d = n(v.delta);
         const N = Math.pow(10, d / 10);
         return [
-          `A ${fmt(d)} dB increase is an energy ratio of 10^(${fmt(d)}/10) = ${fmtNotWhole(N)}×.`,
+          `An increase of ${fmt(d)} dB is an energy ratio of 10^(${fmt(d)}/10) = ${fmtNotWhole(N)}×.`,
           `Uncorrelated sources contribute equal energy, so you need ${fmtNotWhole(N)}× the sources — round up to ${fmtCount(Math.ceil(snapWhole(N)))} in practice.`,
         ];
       },
@@ -519,7 +519,7 @@ const WS_SPL_ADD: Workspace = {
       plainFormula:
         'The combined level equals ten times the base-ten log of the sum of the two sources’ energy ratios.',
       explain:
-        'Energy-sums two levels and checks which dominates. When one source is more than about 10 dB below the other, it adds under half a dB — muting it barely moves the meter. Within 10 dB, both matter. That is why removing a quiet channel often barely changes the total level.',
+        'Energy-sums two levels and checks which dominates. When one source is about 10 dB or more below the other, it adds under half a dB — muting it barely moves the meter. Closer than that, both matter. That is why removing a quiet channel often barely changes the total level.',
       keySymbols: ['·', 'log₁₀', 'x²'],
       refuse: (v) => underFloor(Math.min(n(v.la), n(v.lb))) ?? pastCeiling(dbSum([n(v.la), n(v.lb)])),
       compute: (v) => {
@@ -528,7 +528,7 @@ const WS_SPL_ADD: Workspace = {
         const tot = dbSum([la, lb]);
         const diff = Math.abs(la - lb);
         const verdict =
-          diff > 10
+          tot - Math.max(la, lb) < 0.5
             ? `The quieter source is ${fmt(diff)} dB down — it adds only ${fmt(tot - Math.max(la, lb))} dB (<0.5 dB). The louder source dominates; muting the quiet one barely moves the meter.`
             : `The sources are ${fmt(diff)} dB apart, so both matter: the quieter one adds ${fmt(tot - Math.max(la, lb))} dB to the louder.`;
         return [

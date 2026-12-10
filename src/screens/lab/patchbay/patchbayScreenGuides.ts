@@ -752,7 +752,7 @@ export const PATCHBAY_SCREEN_GUIDES: Record<string, ScreenGuide> = {
     ],
     control: [
       'Tap an answer on each scenario. Wrong answers explain and you try again.',
-      'Solve all ten to complete the page. On this last page, NEXT reads FINISH: it opens a list of anything not yet done. Gain Staging follows this lab in the Signal list.',
+      'Solve all ten to complete the page. On this last page, NEXT reads FINISH: it opens a list of anything not yet done.',
     ],
     changes: [
       'Each question mixes the lab’s ideas: identify a wiring, predict both jacks, find a broken normal, route without interrupting, replace a source, spot a hazard.',

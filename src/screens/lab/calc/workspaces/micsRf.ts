@@ -373,7 +373,7 @@ const RFLINK: Workspace = {
         return [
           `FSPL at ${fmt(n(v.dist))} m / ${fmt(n(v.freqMHz))} MHz = ${fmt(fspl)} dB.`,
           `Prx = ${fmt(n(v.ptx))} + ${fmt(n(v.gtx))} + ${fmt(n(v.grx))} − ${fmt(fspl)} = ${fmt(prx)} dBm.`,
-          `Margin = ${fmt(prx)} − (${fmt(n(v.rxsens))}) = ${fmt(margin)} dB. ${margin < 10 ? 'Under ~10 dB is risky — add gain or shorten the path.' : 'Workable free-space margin — a body can soak up 8–20 dB, so more is safer for a moving performer.'}`,
+          `Margin = ${fmt(prx)} − (${fmt(n(v.rxsens))}) = ${fmt(margin)} dB. ${margin < 0 ? 'Below 0 dB the signal arrives weaker than the receiver can use, so this link will not work even in free space. Add gain or shorten the path.' : margin < 10 ? 'Under ~10 dB is risky — add gain or shorten the path.' : 'Workable free-space margin — a body can soak up 8–20 dB, so more is safer for a moving performer.'}`,
         ];
       },
     },

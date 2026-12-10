@@ -311,7 +311,7 @@ export const SPEECH_SCREEN_GUIDES: Record<string, ScreenGuide> = {
       start: 'Read the three rows: the pill for pitch, the bar for formants. Then open ⤢ FULL SCREEN and compare how tightly the harmonic ticks pack in each row.',
     },
     seeing: [
-      'One chart on a scale from 100 Hz to 4 kHz, with three rows: Typical adult male, Typical adult female, Typical child.',
+      'One chart on a scale from 60 Hz to 4 kHz, with three rows: Typical adult male, Typical adult female, Typical child.',
       'Each row has a thick pill for speaking pitch, with a tick at its typical value; a thin bar for formants F1–F3; and fine ticks for that voice’s harmonics.',
       'The legend ends “typical, not fixed”. Below the chart: TYPICAL, NOT FIXED, and a card for each voice.',
     ],

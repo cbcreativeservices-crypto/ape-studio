@@ -147,19 +147,19 @@ export const LESSON_12: LessonDef = {
         title: 'Rehearsal room: the vintage amp',
         critical: true,
         details: [
-          'A band member brings a vintage amplifier. Its label marks it as an earthed (Class I) design.',
-          'Its power plug has been replaced with a two-prong plug, so it has no earth pin.',
+          'A band member brings a vintage amplifier. Its label marks it as a grounded (Class I) design.',
+          'Its power plug has been replaced with a two-prong plug, so it has no ground pin.',
         ],
         choices: [
           {
             id: 'a_tonight',
             text: 'Use it for tonight, since it powers on fine',
-            why: 'Safety-critical failure. Powering on says nothing about the fault path. Without its earth, a fault could leave its metal parts live.',
+            why: 'Safety-critical failure. Powering on says nothing about the fault path. Without its ground connection, a fault could leave its metal parts live.',
           },
           {
             id: 'b_quiet',
             text: 'Use it as long as it is quiet',
-            why: 'Safety-critical failure. Quiet is not proof of anything about the earth connection.',
+            why: 'Safety-critical failure. Quiet is not proof of anything about the ground connection.',
           },
           {
             id: 'c_remove',

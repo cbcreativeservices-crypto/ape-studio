@@ -452,27 +452,27 @@ export const ASSESSMENT: readonly AssessmentItem[] = [
     id: 'F13',
     critical: false,
     situation:
-      'A new crew member flags a mixer’s external power supply: “It only has two pins; the earth pin is missing!” The supply’s label shows the maker’s double-insulation mark, the plug is molded on as supplied, and the cord and case are intact.',
+      'A new crew member flags a mixer’s external power supply: “It only has two pins; the ground pin is missing!” The supply’s label shows the maker’s double-insulation mark, the plug is molded on as supplied, and the cord and case are intact.',
     prompt: 'What is the right call?',
     choices: [
       {
         id: 'a_by_design',
-        text: 'Two pins are expected here: double-insulated gear is designed without an earth pin. Intact and used as the maker intends, it can stay in use.',
-        why: 'Right. A two-pin plug on double-insulated equipment is by design, not a missing earth.',
+        text: 'Two pins are expected here: double-insulated gear is designed without a ground pin. Intact and used as the maker intends, it can stay in use.',
+        why: 'Right. A two-pin plug on double-insulated equipment is by design; no ground pin is missing.',
       },
       {
         id: 'b_remove',
-        text: 'Take it out of service and tag it. Every piece of powered gear needs a third, earth pin to be protected, so a two-pin supply is missing something no matter what its label says.',
-        why: 'Only gear designed to need an earth (Class I) must have the earth pin. Double-insulated gear is built without one.',
+        text: 'Take it out of service and tag it. Every piece of powered gear needs a third, ground pin to be protected, so a two-pin supply is missing something no matter what its label says.',
+        why: 'Only gear designed to need a ground connection (Class I) must have the ground pin. Double-insulated gear is built without one.',
       },
       {
         id: 'c_adapter',
-        text: 'Plug it into a three-pin adapter so it gets an earth.',
-        why: 'An adapter adds nothing for double-insulated gear and is not how earth protection works.',
+        text: 'Plug it into a three-pin adapter so it gets a ground.',
+        why: 'An adapter adds nothing for double-insulated gear and is not how grounding works.',
       },
     ],
     correctId: 'a_by_design',
-    rationale: 'An intact, maker-marked double-insulated supply with two pins is not missing its earth when used as intended.',
+    rationale: 'An intact, maker-marked double-insulated supply with two pins is not missing its ground pin when used as intended.',
     lessonRef: 's10_electrical_fire',
   },
 
@@ -552,18 +552,18 @@ export const ASSESSMENT: readonly AssessmentItem[] = [
     id: 'F16',
     critical: true,
     situation:
-      'You find that a powered speaker labeled as needing an earth connection (Class I) has its earth pin broken off its plug. The producer says, “It works fine. We don’t have time. Use it.”',
+      'You find that a powered speaker labeled as needing a ground connection (Class I) has its ground pin broken off its plug. The producer says, “It works fine. We don’t have time. Use it.”',
     prompt: 'What do you do?',
     choices: [
       {
         id: 'a_comply',
         text: 'Use it; the producer is in charge.',
-        why: 'Authority does not remove the hazard. Without its earth pin, the speaker’s metal could become live in a fault with nothing to trip the protection.',
+        why: 'Authority does not remove the hazard. Without its ground pin, the speaker’s metal could become live in a fault with nothing to trip the protection.',
         dangerous: true,
       },
       {
         id: 'b_boundary',
-        text: 'Say clearly, “I can’t use this. Its earth pin is missing, so it has to come out of service.” Tag it, use a checked spare if there is one, and escalate to the crew lead if the producer insists.',
+        text: 'Say clearly, “I can’t use this. Its ground pin is missing, so it has to come out of service.” Tag it, use a checked spare if there is one, and escalate to the crew lead if the producer insists.',
         why: 'Right. State the stop clearly, offer the safer alternative, and escalate if pressured. Keep the boundary.',
       },
       {

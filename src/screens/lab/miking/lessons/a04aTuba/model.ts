@@ -54,7 +54,7 @@ export const TUBA_ZONES: DocumentedZone[] = [
     band: 'Start about 55–65 cm (22–26 in) above the bell, aimed at the edge of the opening — not straight down into it.',
     kind: 'sourced',
     src: 'MDAT',
-    quote: 'T uba — Position the microphone about 2 feet above the bell of the instrument with it aimed at the edge of the bell.',
+    quote: 'Tuba — Position the microphone about 2 feet above the bell of the instrument with it aimed at the edge of the bell.',
     bandProv: ill('"about 2 feet": drawn 56–66 cm round 61 cm'),
     refSurface: 'bellUp',
     side: 'outside',

@@ -77,8 +77,8 @@ export const SAFETY_SCREEN_GUIDES_B: Readonly<Record<SafetyGroupBGuideKey, Scree
       'A STOP-WORK DECISION card explains a wrong pick in a red STOP WORK box: never just a red mark.',
     ],
     teaches: [
-      'Double-insulated gear with a maker-fitted two-pin plug is normal; an earthed design with its pin gone leaves service.',
-      'Never defeat an earth pin, bypass protection or keep resetting a breaker. A tingle means stop.',
+      'Double-insulated gear with a maker-fitted two-pin plug is normal; a grounded design with its pin gone leaves service.',
+      'Never defeat a ground pin, bypass protection or keep resetting a breaker. A tingle means stop.',
       'Smoke: raise the alarm and clear people out. Someone in contact with energized gear: do not touch them; call for help.',
     ],
     tryThis: [

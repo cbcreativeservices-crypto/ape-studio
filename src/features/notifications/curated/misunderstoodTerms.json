@@ -153,7 +153,7 @@
   },
   {
     "term": "Noise spectrum",
-    "body": "Myth: white noise sounds tonally balanced. Actually equal energy per hertz piles up in the highs to our ears, so white noise actually sounds bright."
+    "body": "Myth: white noise sounds tonally balanced. Actually equal energy per hertz piles up in the highs to our ears, so white noise sounds bright."
   },
   {
     "term": "ITU-R BS.1770",
@@ -597,7 +597,7 @@
   },
   {
     "term": "Speech reception threshold in noise",
-    "body": "Myth: a lower speech-in-noise score means worse hearing. Actually a lower (more negative) SNR threshold actually means better performance in noise."
+    "body": "Myth: a lower speech-in-noise score means worse hearing. Actually a lower (more negative) SNR threshold means better performance in noise."
   },
   {
     "term": "Snare saturation",
@@ -853,7 +853,7 @@
   },
   {
     "term": "Summing bus",
-    "body": "The myth: a VCA group and a summing bus do the same job. Actually a bus actually mixes signals together; a VCA only ganges levels without summing audio."
+    "body": "The myth: a VCA group and a summing bus do the same job. Actually a bus mixes signals together; a VCA only gangs levels without summing audio."
   },
   {
     "term": "Digital recording era",
@@ -1101,7 +1101,7 @@
   },
   {
     "term": "Kick batter head",
-    "body": "Common belief: the kick 'batter head' is the front head facing the audience. Actually it's the back head the pedal's beater actually strikes."
+    "body": "Common belief: the kick 'batter head' is the front head facing the audience. Actually it's the back head the pedal's beater strikes."
   },
   {
     "term": "Polarity-Reversed Snare Bottom",
@@ -3413,7 +3413,7 @@
   },
   {
     "term": "Dynamic range display",
-    "body": "Myth: dynamic range and signal-to-noise ratio are the same metric. Actually it shows the gap between loud and soft; bigger isn't automatically better."
+    "body": "Myth: dynamic range and signal-to-noise ratio are the same metric. Actually SNR starts at normal working level, dynamic range at the loudest clean level."
   },
   {
     "term": "cupped",
@@ -3773,7 +3773,7 @@
   },
   {
     "term": "Butterworth filter",
-    "body": "Myth: a Butterworth crossover always sums perfectly flat. Actually even-order versions actually peak +3 dB right at the crossover frequency."
+    "body": "Myth: a Butterworth crossover always sums perfectly flat. Actually even-order versions peak +3 dB right at the crossover frequency."
   },
   {
     "term": "Dead note",

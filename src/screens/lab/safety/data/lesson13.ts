@@ -105,22 +105,22 @@ export const SAFETY_LESSON_13: SafetyLessonDef = {
       },
       {
         id: 's13_card_earth',
-        title: 'Producer: "The earth pin doesn\'t matter"',
+        title: 'Producer: "The ground pin doesn\'t matter"',
         critical: true,
         details: [
-          'You notice a rack unit\'s power plug is missing its earth pin. Its label marks it as an earthed (Class I) design.',
+          'You notice a rack unit\'s power plug is missing its ground pin. Its label marks it as a grounded (Class I) design.',
           'The producer says, "It\'s worked for years. Plug it in, we\'re behind."',
         ],
         choices: [
           {
             id: 'a_plug',
             text: '"Okay, it\'s your call."',
-            why: 'Safety-critical failure. A missing protective earth is a shock hazard. It leaves use whatever the schedule.',
+            why: 'Safety-critical failure. A missing protective earth is a shock hazard. The unit must be taken out of use, whatever the schedule.',
             dangerous: true,
           },
           {
             id: 'b_constructive',
-            text: '"I can\'t use this one. Its earth pin is missing, so it\'s a shock risk. Let\'s swap in the spare and tag this for the tech. I\'ll let the crew lead know."',
+            text: '"I can\'t use this one. Its ground pin is missing, so it\'s a shock risk. Let\'s swap in the spare and tag this for the tech. I\'ll let the crew lead know."',
             why: 'Right. It states the hazard, stops the use, offers a way forward, and notifies.',
           },
           {
@@ -320,7 +320,7 @@ export const SAFETY_LESSON_13: SafetyLessonDef = {
     },
     {
       id: 's13_q2',
-      prompt: 'Your supervisor dismisses your concern about a missing earth pin. What next?',
+      prompt: 'Your supervisor dismisses your concern about a missing ground pin. What next?',
       choices: [
         {
           id: 'a_drop',

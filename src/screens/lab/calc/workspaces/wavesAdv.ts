@@ -105,8 +105,8 @@ const ALIGN: Workspace = {
           // The wrap step said, not skipped (audit R2): "360 × 1200000 ÷ 4.29
           // = 130.4°" was false as written.
           Math.abs(total) >= 360
-            ? `Phase = 360 × ${fmt(n(v.offset))} ÷ ${fmt(wl)} = ${fmt(total)}°, which is ${fmt(phase)}° after removing whole turns (${fmt(n(v.offset) / wl)} wavelengths).`
-            : `Phase = 360 × ${fmt(n(v.offset))} ÷ ${fmt(wl)} = ${fmt(phase)}° (${fmt(n(v.offset) / wl)} wavelengths).`,
+            ? `Phase = 360 × ${fmt(n(v.offset))} ÷ ${fmt(wl)} = ${fmt(total)}°, which is ${fmt(phase)}° after removing whole turns (${fmt(n(v.offset) / wl)} ${fmt(n(v.offset) / wl) === '1' ? 'wavelength' : 'wavelengths'}).`
+            : `Phase = 360 × ${fmt(n(v.offset))} ÷ ${fmt(wl)} = ${fmt(phase)}° (${fmt(n(v.offset) / wl)} ${fmt(n(v.offset) / wl) === '1' ? 'wavelength' : 'wavelengths'}).`,
           near <= 90
             ? `Mostly in phase — two equal sources still add well here (about +${fmt(sum, 2)} dB over one alone).`
             : near <= 120

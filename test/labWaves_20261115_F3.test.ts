@@ -187,7 +187,7 @@ describe('GA-07 · tool names and pro details sit in a closed PRO NOTE at the en
     assert.match(read('src/screens/lab/foundations/GoDeeper.tsx'), /useState\(false\)/);
   });
   it('each passage is inside a PRO NOTE, nothing removed', () => {
-    assert.ok(inPro(page('p08GameSyncs'), 'Wwise groups switches, states and parameters as Game Syncs.'));
+    assert.ok(inPro(page('p08GameSyncs'), 'Wwise groups switches, states, parameters and triggers as Game Syncs.'));
     assert.ok(inPro(page('p07Instances'), 'Some tools keep such a value on the object, others on the playing instance.'));
     assert.ok(inPro(page('p13Formats'), 'Dolby Atmos, DTS:X, Windows Sonic and Tempest 3D AudioTech'));
     assert.ok(inPro(page('p09Variation'), 'These are Wwise’s names: page 22 has the others.'));

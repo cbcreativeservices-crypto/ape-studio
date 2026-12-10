@@ -23,6 +23,15 @@ const tcRateRefusal = (fps: number): string | null =>
   TC_RATES.some((r) => Math.abs(fps - r) < 0.005)
     ? null
     : `Timecode needs a standard frame rate — ${TC_RATE_LIST.slice(0, -1).join(', ')} or ${TC_RATE_LIST[TC_RATE_LIST.length - 1]} fps. ${fmt(fps, 6)} fps has no HH:MM:SS:FF labels.`;
+/** One hour at 29.97 is 3599.9964 s: it reads 3600 s above 3599 whole seconds
+ *  (audit R6, 2026-12-10). The rounding stays (owner 2026-11-28, K12); a step
+ *  says why the two differ. */
+const tcRoundedUp = (totS: number): string[] => {
+  const whole = Math.floor(snapWhole(totS));
+  return fmt(totS) === fmt(whole + 1) && fmt(whole) !== fmt(whole + 1)
+    ? [`The ${fmt(totS)} s above is rounded up. WHOLE SECONDS reads ${fmt(whole)} because the last second is not finished.`]
+    : [];
+};
 /** The exact standard rate a typed fps stands for (calc audit R3 K13, owner GO
  *  2026-11-29): the refusal accepts the shorthand 23.98 as 24000/1001 and
  *  47.95 as 48000/1001, so the math must use that exact rate, not the typed
@@ -354,6 +363,7 @@ const TIMECODE: Workspace = {
         const totS = n(v.frames) / rate;
         return [
           `Time = ${fmtCount(n(v.frames))} frames ÷ ${tcRateText(n(v.fps))} = ${fmt(totS)} s.`,
+          ...tcRoundedUp(totS),
           // Comp A audit C12 (2026-11-26): the table is the non-drop LABEL, not a
           // breakdown of the real time above — at 29.97 they differ by 3.6 s/hour.
           Number.isInteger(snapWhole(rate))

@@ -95,7 +95,7 @@ const HANDOFF_DIR: VoiceZoneSpec = {
   band: 'With a cardioid handheld, keep its front on the speaking mouth, under about 15 cm (6 in) and a little below the breath — re-aimed for every answer and every question.',
   kind: 'sourced',
   src: 'S-SM58-UG',
-  quote: 'Lips less than 15 cm (6 in.) away or touching the wind- screen, on axis (frame V’s handheld row; the lesson L20: "a directional handheld must be close to the chosen speaker")',
+  quote: 'Lips less than 15 cm (6 in.) away or touching the windscreen, on axis (frame V’s handheld row; the lesson L20: "a directional handheld must be close to the chosen speaker")',
   bandProv: ill('frame V’s close handheld row as a suggested start; 4–15 cm and 0–40° below the axis are the lab’s drawing'),
   distance: { min: 40, max: 150 },
   off: { min: 0, max: 40, toward: 'down', prov: ill('a little below the breath: 0–40° below the mouth’s axis (the lab’s drawing)') },

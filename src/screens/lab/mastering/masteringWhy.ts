@@ -185,7 +185,7 @@ export const SCENARIO_WHY: Readonly<Record<string, Why>> = {
   },
   l5: {
     'Add bass to the master until the earbuds sound right': 'Then the master is mixed for earbuds and sounds heavy everywhere else.',
-    'The master is wrong and goes back to the start': 'Earbuds always sound thinner than a full room. One small system does not overrule the reference.',
+    'The master is wrong and goes back to the start': 'Earbuds often sound thinner than a full room. One small system does not overrule the reference.',
   },
 
   // ── Module 7 · Release decisions ─────────────────────────────────────────

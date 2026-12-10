@@ -482,7 +482,7 @@ const RACK: Workspace = {
         return [
           `Current = ${fmt(W)} W ÷ ${fmt(n(v.mains))} V = ${fmt(W / n(v.mains))} A.`,
           `Heat = ${fmt(W)} × 3.4121 = ${fmt(btu)} BTU/hr (1 W = 3.4121 BTU/hr).`,
-          `Airflow to hold a ${fmt(n(v.dTempF))} °F rise ≈ ${fmt(btu)} ÷ (1.08 × ${fmt(n(v.dTempF))}) = ${fmt(btu / (1.08 * n(v.dTempF)))} CFM.`,
+          `Airflow to hold a rise of ${fmt(n(v.dTempF))} °F ≈ ${fmt(btu)} ÷ (1.08 × ${fmt(n(v.dTempF))}) = ${fmt(btu / (1.08 * n(v.dTempF)))} CFM.`,
         ];
       },
     },
