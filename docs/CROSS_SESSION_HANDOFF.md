@@ -728,6 +728,12 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-12-09 19:11 · ccode · 24184695
+changed: Pixel pass fixes: first PLAY on the audio notice plays (HOLD acts on release), arrival ask shows no notice, BACK closes an open tray first [MD:D91]
+affects other side: nothing (app JS only, rides the next OTA)
+needs: nothing
+
+
 ### 2026-12-09 01:59 · ccode · a578eb4d
 changed: Headphones: restart again works on Android (tone heard in the last 1.5 s), and ■ in every generator lab blocks it [MD:D91]
 affects other side: nothing (app JS only, rides the next OTA)
