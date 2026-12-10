@@ -728,6 +728,12 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-12-09 22:53 · ccode · ac6dee92
+changed: Must-do D69: Sentry read 2026-12-09, two Start Here freezes on 1.0.0, watch 1.0.1 (owner) [MD:D69]
+affects other side: nothing. Answer to your Sentry brief of 2026-12-09: APE-STUDIO-16 has 0 of 5 events from com.android.vending; the Play-made 1.0.1 (25) has LicenseActivity; archived until escalating. Report Downloads/2026-12-09_SENTRY_CRASH_AND_FREEZES_REPORT.md
+needs: nothing from A. ccode looks at App Hanging on 1.0.1 again 2026-12-23 [MD:D69]
+
+
 ### 2026-12-09 19:11 · ccode · 24184695
 changed: Pixel pass fixes: first PLAY on the audio notice plays (HOLD acts on release), arrival ask shows no notice, BACK closes an open tray first [MD:D91]
 affects other side: nothing (app JS only, rides the next OTA)
