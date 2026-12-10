@@ -418,13 +418,13 @@ export const LAB_LESSONS: Record<LabId, LabLesson> = {
     commonMistakes: [
       "“A higher THRESH makes the track cleaner.” With THRESH too high, the gate cuts off the fading ends of notes, words and cymbal hits, and the track sounds choppy and unnatural.",
       "“Any THRESH setting will clean things up.” With THRESH too low, bleed and noise stay above it. The gate never closes, so it does nothing useful.",
-      "“A fast RLS makes a tighter gate.” On a level hovering at THRESH, a fast release makes the gate flicker open and shut: chatter. Some HOLD, a slower RLS or hysteresis calms it.",
+      "“A fast RLS makes a tighter gate.” On a level hovering at THRESH, a fast release makes the gate flicker open and shut: chatter. HOLD or hysteresis stops it; a slower RLS only makes each close gentler.",
       "“Full silence between hits is cleanest.” Turning the sound all the way down is easy to notice, and it takes away the sound of the room and the ring of each note. A partial RANGE, like −20 dB GENTLE, often sounds more natural.",
       "“Attack speed doesn’t matter on drums.” A gate that opens slowly misses the first instant of the hit, so the drum sounds soft and dull. On real gates, use a fast attack or lookahead.",
       "“A gate on the tom only hears the tom.” The microphone on a tom (a drum) also picks up the other drums and cymbals next to it, which can open the gate. A key filter makes the gate listen mainly to the tom’s frequencies.",
     ],
     proTips: [
-      "Set THRESH first, with RANGE at its deepest and RLS short, so the gate’s action is easy to hear. Then use HOLD and RLS to calm chatter, and set RANGE last.",
+      "Set THRESH first, with RANGE at its deepest and RLS short, so the gate’s action is easy to hear. Then use HOLD to stop chatter and RLS to shape each close, and set RANGE last.",
       "On toms and snare, good first settings on a real gate are a fast attack, a short hold, a medium release and a key filter tuned to the drum.",
       "Use SOUND EVENT 1 kHz to see RANGE, HOLD and RLS work: its quiet part gives the gate something to turn down. Use PINK NOISE with THRESH at −30 dB, RLS at 20 ms and HOLD at 0 ms to see and hear chatter.",
       "Read the GR graph after each note, not only during the note. How deep the GR graph can go shows RANGE: how far the sound after the note is turned down. How long the GR graph stays at 0 dB after the sound falls under THRESH shows HOLD: how long that sound gets through untouched. How steeply the GR graph then goes down shows RLS: how fast that sound is turned down.",

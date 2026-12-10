@@ -185,7 +185,7 @@ export const LESSONS: readonly LessonMeta[] = [
   { id: 'B14', labId: 'broadcast', title: 'Court, Racket and Ice Sports', subtitle: 'Outside the clear space, aimed at the contact height: perimeter and compact mics, the floor boundary, approved plants — air kept apart from structure', status: 'ready' },
   /* Lab 7 · part 2 · G3 — arenas, moving sources, complete coverage: B15, B16, B17 (one block; each lesson on its own line). */
   { id: 'B15', labId: 'broadcast', title: 'Track, Gymnastics and Combat Sports', subtitle: 'Fixed detail from approved places, a stable venue view — starts, landings, rings and mats kept clear, air kept apart from structure', status: 'ready' },
-  { id: 'B16', labId: 'broadcast', title: 'Motorsport, Equestrian and Aquatic Events', subtitle: 'A source that moves past a fixed mic: approved places, the aim across or along the path, headroom for the nearest pass — and nothing on a horse', status: 'ready' },
+  { id: 'B16', labId: 'broadcast', title: 'Motorsport, Equestrian and Aquatic Events', subtitle: 'A source that moves past a fixed mic: approved places, the aim across or along the path, headroom for the nearest pass — and no improvised mic on a horse', status: 'ready' },
   { id: 'B17', labId: 'broadcast', title: 'Crowd and Complete Sports Coverage', subtitle: 'Commentary, action and audience as separate feeds: a stable audience bed, extra inputs only for real gaps, every output heard — and a fallback for every loss', status: 'ready' },
 ];
 

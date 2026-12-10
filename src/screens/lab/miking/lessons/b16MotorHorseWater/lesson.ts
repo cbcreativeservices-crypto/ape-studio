@@ -30,7 +30,7 @@ const pages: LessonPages = {
     title: 'Starting setups',
     goal: 'See real starting setups drawn on the plans — a fixed shotgun at a circuit’s media point, two mics on one walking source, a perimeter mic on a landing region, a stereo pair across a pool, and the optional hydrophone — then what to settle before any mic goes up.',
     credit: { scenarios: ['mo.set.1', 'mo.set.2', 'mo.set.3'], interactive: 'setupsSeen', note: 'Look at every main setup on the drawing, and answer the three checks.' },
-    takeaway: 'Start from the organizer’s approved places with one fixed sector and a stable ambience; no mic on an animal, a barrier or the officiating systems.',
+    takeaway: 'Start from the organizer’s approved places with one fixed sector and a stable ambience; no improvised mic on an animal, and none on a barrier or the officiating systems.',
   },
   microphone: {
     title: 'The pickup methods',
@@ -131,8 +131,8 @@ const scenarios: MikingScenario[] = [
     correct: 'Use a perimeter feed instead',
     explain: 'Never a mic on a horse, its tack or its rider as a stand-in for a refused plant. Use an approved perimeter feed or the wider coverage.',
     why: {
-      'A small clip mic on the bridle': 'Not as a stand-in. A mic on a horse or its tack goes on only with the rider’s, the owner’s and the organizer’s approval.',
-      'A mic on the rider’s jacket': 'Not as a stand-in. A rider mic goes on only with the rider’s and the organizer’s approval, and athlete devices have their own rules.',
+      'A small clip mic on the bridle': 'Not as a stand-in. Only a system made for it goes on a horse or its tack, approved by the event, the rider and the vet.',
+      'A mic on the rider’s jacket': 'Not as a stand-in. Only a system made for it goes on a rider, approved by the event, the rider and the vet, and athlete devices have their own rules.',
     },
   },
   {
@@ -500,7 +500,7 @@ const setupTasks: SetupTask[] = [
       { id: 'a', label: 'A directional on a selected landing, plus a wider stereo view', ok: true, power: 'phantom', feedback: 'A suggested start: selected landings and the round’s rhythm, both from outside the arena.' },
       { id: 'b', label: 'A wider mono or stereo view only, from the perimeter', ok: true, power: 'phantom', feedback: 'A suggested start when soft footing or distance masks the detail.' },
       { id: 'c', label: 'A small mic on a fence’s rail for the touches', ok: false, power: 'phantom', feedback: 'Nothing that changes a fence; an approved remote plant belongs in the technical plan.' },
-      { id: 'd', label: 'A clip mic on the horse’s bridle', ok: false, power: 'phantom', feedback: 'Never a mic on a horse or its tack.' },
+      { id: 'd', label: 'A clip mic on the horse’s bridle', ok: false, power: 'phantom', feedback: 'Never a clip mic on a horse or its tack: only a system made for it, approved by the event, the rider and the vet.' },
       { id: 'e', label: 'A stand by the in-gate for the best angle', ok: false, power: 'phantom', feedback: 'Equipment never blocks a gate.' },
     ],
     reasons: [
@@ -555,10 +555,10 @@ const diagnostic: DiagnosticItem[] = [
     covers: 'setups',
     critical: true,
     prompt: 'Is a mic on a horse’s bridle an option when a plant is refused?',
-    options: ['No: nothing on a horse or its tack', 'Yes, if it is small and very light', 'Only with the rider’s consent'],
-    correct: 'No: nothing on a horse or its tack',
-    explain: 'No mic on a horse or its tack; a rider mic needs the organizer’s approval — rider consent alone does not establish access.',
-    why: { 'Yes, if it is small and very light': 'Size does not matter: nothing goes on the horse.', 'Only with the rider’s consent': 'A rider’s consent does not make the horse or its tack a mount.' },
+    options: ['No: never as a stand-in for a plant', 'Yes, if it is small and very light', 'Only with the rider’s consent'],
+    correct: 'No: never as a stand-in for a plant',
+    explain: 'Only a system made for it goes on a horse, its tack or its rider, approved by the event, the rider and the vet. The rider’s consent alone is not enough.',
+    why: { 'Yes, if it is small and very light': 'Size does not matter: a small mic is still not a system made for a horse.', 'Only with the rider’s consent': 'The event and the vet must approve too, and only a system made for it.' },
   },
   {
     id: 'q.5',
@@ -585,7 +585,7 @@ export const B16_LESSON: Lesson = {
   id: 'B16',
   labId: 'broadcast',
   title: 'Motorsport, Equestrian and Aquatic Events',
-  subtitle: 'A source that moves past a fixed mic: approved places, the aim across or along the path, headroom for the nearest pass — and nothing on a horse',
+  subtitle: 'A source that moves past a fixed mic: approved places, the aim across or along the path, headroom for the nearest pass — and no improvised mic on a horse',
   noun: { one: 'venue', many: 'venues', subject: 'the venue' },
   model: B16_MODEL,
   micTypeIds: ['shotgunShort', 'scSupercard'],
@@ -616,7 +616,7 @@ export const B16_LESSON: Lesson = {
     items: [
       { id: 'pass', label: 'the nearest pass', short: 'NEAREST PASS', note: 'The loudest, windiest moment, with grit or spray: give it input margin at every stage, from a protected permitted place — never approach to test it.', prov: { kind: 'illustrative', reason: 'the lesson L67–L69, L90' }, tag: 'PEAKS', scene: 'all' },
       { id: 'barrier', label: 'barriers, fences and obstacles', short: 'BARRIERS', note: 'They screen the path, reflect sound and carry vibration. Nothing projects through a safety barrier, and nothing changes a fence.', prov: { kind: 'illustrative', reason: 'the lesson L73–L75, L128' }, tag: 'IN THE WAY', scene: 'all' },
-      { id: 'animals', label: 'horses', short: 'HORSES', note: 'No mic on a horse or its tack, and none on a rider without the organizer’s approval; no flash, loud test tones or abrupt movement nearby. Follow the stewards.', prov: { kind: 'illustrative', reason: 'the lesson L133–L134' }, tag: 'WELFARE', scene: 'all' },
+      { id: 'animals', label: 'horses', short: 'HORSES', note: 'No mic on a horse, its tack or its rider unless the event, the rider and the vet approve a system made for it; no flash, loud test tones or abrupt movement nearby. Follow the stewards.', prov: { kind: 'illustrative', reason: 'the lesson L133–L134' }, tag: 'WELFARE', scene: 'all' },
       { id: 'water', label: 'water, splash and wet decks', short: 'WATER', note: 'Splash can overload a mic or wet its protection; the deck’s officiating systems come first. Wet-area electrics are a qualified person’s review.', prov: { kind: 'illustrative', reason: 'the lesson L167–L169, L238' }, tag: 'WET', scene: 'all' },
       { id: 'pa', label: 'commentary loudspeakers and music', short: 'PA · MUSIC', note: 'A loudspeaker on the axis is heard with the action; a supplied music feed stays separately controllable, its delay known.', prov: { kind: 'illustrative', reason: 'the lesson L71, L137' }, tag: 'SPILL', scene: 'all' },
       { id: 'weather', label: 'wind, rain, heat and dust', short: 'WEATHER', note: 'A windscreen is not waterproofing; a rain cover meant for between takes is not for recording. Check each component’s limits.', prov: { kind: 'illustrative', reason: 'the lesson L217–L218' }, tag: 'WIND', scene: 'all' },
@@ -644,6 +644,6 @@ export const B16_LESSON: Lesson = {
   ],
   live: { wedges: [] },
   accuracyDetail:
-    'ABOUT THESE STARTING POINTS. After our research, here is where we suggest you begin — ideas and concepts to consider, not rules. Every course, arena and pool is different: get approval, listen, experiment, and trust your ears and the room. The lab is silent and draws a simplified picture: the practice room and its marks are the lesson’s own; the venue plans, the car and the horse are typical drawings; ranges, levels and delays along the walk are calculated from the drawing, and no pitch or speed is ever calculated. Safety is exact: never into a course, a run-off, an arena or a deck route; hearing protection near loud engines; a mic on a horse, its tack or its rider only with the approval of the rider, the owner and the organizer; wet-area electrics by a qualified person; with thunder, shelter at once and wait 30 minutes after the last thunder.',
+    'ABOUT THESE STARTING POINTS. After our research, here is where we suggest you begin — ideas and concepts to consider, not rules. Every course, arena and pool is different: get approval, listen, experiment, and trust your ears and the room. The lab is silent and draws a simplified picture: the practice room and its marks are the lesson’s own; the venue plans, the car and the horse are typical drawings; ranges, levels and delays along the walk are calculated from the drawing, and no pitch or speed is ever calculated. Safety is exact: never into a course, a run-off, an arena or a deck route; hearing protection near loud engines; a mic on a horse, its tack or its rider only as a system made for it, approved by the event, the rider and the vet; wet-area electrics by a qualified person; with thunder, shelter at once and wait 30 minutes after the last thunder.',
   copy: B16_COPY,
 };

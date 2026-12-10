@@ -352,7 +352,7 @@ const symptoms: Symptom[] = [
     options: ['Hear mic, pickup and sum separately', 'Boost the bass channel’s low end', 'Move the bass mic onto the bridge'],
     correct: 'Hear mic, pickup and sum separately',
     explain: 'Find which path is muddy, then move the mic for articulation; proximity and overlap often cause it.',
-    why: { 'Boost the bass channel’s low end': 'More low end adds more mud.', 'Move the bass mic onto the bridge': 'Never fix anything to the bridge without the owner’s and the maker’s approval.' },
+    why: { 'Boost the bass channel’s low end': 'More low end adds more mud.', 'Move the bass mic onto the bridge': 'Never clip a mic to the bridge: it can impede its vibration and risk the instrument.' },
   },
   {
     id: 'jz.s.ride',
@@ -402,7 +402,7 @@ const setupTasks: SetupTask[] = [
       { id: 'b', label: 'A pair plus a piano view and a bass mic, each raised from silence', ok: true, power: 'phantom', feedback: 'Fair: supports for definition under the main view.' },
       { id: 'c', label: 'Close mics only, the players behind screens', ok: false, power: 'phantom', feedback: 'That separates a group that plays best together.' },
       { id: 'd', label: 'A spaced pair 3 m apart right at the drums', ok: false, power: 'phantom', feedback: 'Wide and close: a hole in the middle, the drums on top.' },
-      { id: 'e', label: 'A mic clipped to the bass bridge without asking', ok: false, power: 'phantom', feedback: 'Nothing is fixed to a valuable instrument without the owner’s approval.' },
+      { id: 'e', label: 'A mic clipped to the bass bridge', ok: false, power: 'phantom', feedback: 'Never clip a mic to the bridge: it can impede its vibration and risk the instrument.' },
     ],
     reasons: [
       { id: 'r.main', label: 'The main view first, supports for a stated need', role: 'required', feedback: 'Say why: the players set the balance.' },
@@ -490,11 +490,11 @@ const diagnostic: DiagnosticItem[] = [
     id: 'jz.q.6',
     covers: 'setups',
     critical: true,
-    prompt: 'A mic would sound best clipped to the bass bridge. What do you do?',
-    options: ['Ask the owner; use a stand if unsure', 'Clip it on carefully between songs', 'Tape it to the bridge for the set'],
-    correct: 'Ask the owner; use a stand if unsure',
-    explain: 'No improvised clip or adhesive belongs on a valuable acoustic instrument; nothing is attached without the owner’s and the maker’s approval.',
-    why: { 'Clip it on carefully between songs': 'An unapproved clip can damage a valuable instrument.', 'Tape it to the bridge for the set': 'Adhesive on an instrument is never yours to apply.' },
+    prompt: 'Someone suggests clipping a mic to the bass bridge. What do you do?',
+    options: ['Use a stand: never clip to the bridge', 'Clip it on carefully between songs', 'Tape it to the bridge for the set'],
+    correct: 'Use a stand: never clip to the bridge',
+    explain: 'A mic clipped to the bridge can impede its vibration and risk the instrument. A clip made for the bass grips the strings below the bridge, with the owner’s agreement.',
+    why: { 'Clip it on carefully between songs': 'However careful you are, a clip on the bridge can impede its vibration and risk the instrument.', 'Tape it to the bridge for the set': 'Adhesive on an instrument is never yours to apply.' },
   },
 ];
 

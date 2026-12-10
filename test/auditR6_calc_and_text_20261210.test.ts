@@ -64,6 +64,22 @@ describe('audit R6: calculators', () => {
   });
 });
 
+describe('audit R6: the owner’s three rulings (2026-12-10, "Yes, all three")', () => {
+  const src = (p: string) => readFileSync(path.join(ROOT, 'src', p), 'utf8').replace(/\r\n/g, '\n');
+  it('horse: only a system made for it, approved by the event, the rider and the vet', () => {
+    const t = src('screens/lab/miking/lessons/b16MotorHorseWater/lesson.ts');
+    assert.doesNotMatch(t, /the owner’s and the organizer’s|the rider, the owner and the organizer|nothing on a horse/);
+    assert.ok((t.match(/the event, the rider and the vet/g) ?? []).length >= 6);
+  });
+  it('upright bass bridge: never', () => {
+    for (const l of ['c06bBassBowed', 'e15JazzCombo']) assert.doesNotMatch(src(`screens/lab/miking/lessons/${l}/lesson.ts`), /unless the owner approves|maker’s approval|Ask the owner; use a stand/, l);
+  });
+  it('gate chatter: HOLD stops it; a longer RELEASE only makes each close gentler', () => {
+    assert.match(src('features/lab/labEndContent.ts'), /HOLD stops a gate from chattering .* A longer RELEASE only makes each close gentler\./);
+    for (const p of ['features/lab/understandingChecks.ts', 'screens/lab/fxLabConfigs.tsx']) assert.doesNotMatch(src(p), /HOLD or lengthen the RELEASE|longer RELEASE, or some HOLD/, p);
+  });
+});
+
 describe('audit R6: app text', () => {
   it('the safety and grounding labs say ground pin and grounded (US English); protective earth (PE) stays', () => {
     let read = 0;

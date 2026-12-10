@@ -129,17 +129,17 @@ const GATE: readonly Q[] = [
   },
   {
     id: 'chatter',
-    prompt: 'A fading note hovers right at the threshold and the gate flickers open and shut (chatter). What calms it?',
+    prompt: 'A fading note hovers right at the threshold and the gate flickers open and shut (chatter). What stops it?',
     options: [
-      'Add some HOLD or lengthen the RELEASE',
+      'Add a HOLD longer than the wobbles',
       'Shorten the RELEASE as far as it goes',
       'Set the RANGE to full silence',
       'Remove the HOLD entirely',
     ],
-    correct: 'Add some HOLD or lengthen the RELEASE',
+    correct: 'Add a HOLD longer than the wobbles',
     // Lab fix round 2026-11-14 (F7 via the coordinator): the old text stated Q4's answer word for word
     // ("HOLD keeps the gate open for a minimum time"); this keeps the idea without naming it.
-    explanation: 'Chatter is the gate flickering open and shut while the level wobbles around the threshold. A HOLD longer than the wobbles keeps the gate open through them. A longer release does not stop the flicker, but makes each close shallower.',
+    explanation: 'Chatter is the gate flickering open and shut while the level wobbles around the threshold. A HOLD longer than the wobbles keeps the gate open through them. A longer release does not stop the flicker; it only makes each close gentler.',
     // Lab fix round 2026-11-14 (S2): why each wrong option is not right — never the answer.
     why: {
       'Shorten the RELEASE as far as it goes': 'A faster release closes the gate deeper on every wobble, so the flicker gets worse. Try PINK NOISE, THRESH −30 dB, HOLD 0 ms and RLS 20 ms FAST.',

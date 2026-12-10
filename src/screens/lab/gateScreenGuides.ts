@@ -106,7 +106,7 @@ export const GATE_SCREEN_GUIDES: Record<GateScreenId, ScreenGuide> = {
     teaches: [
       'The words of gating: threshold, range (floor), hold, release, hysteresis (separate open and close levels), key filter (a filter on what the gate listens to), chatter.',
       'Why a partial range often sounds more natural than full silence: bleed is turned down instead of vanishing.',
-      'How hold stops chatter when the level moves around the threshold, and why a slower release only makes it shallower.',
+      'How hold stops chatter when the level moves around the threshold, and why a slower release only makes each close gentler.',
     ],
     tryThis: [
       'Read the COMMON MISTAKES line about a fast RLS. Then on EXPLORE set PINK NOISE, THRESH −30 dB and RLS 20 ms FAST: the GR graph jumps up and down at HOLD 0 ms and stays at 0 dB at HOLD 300 ms.',
@@ -135,7 +135,7 @@ export const GATE_SCREEN_GUIDES: Record<GateScreenId, ScreenGuide> = {
     ],
     teaches: [
       'What a gate does to sound on each side of the threshold, and how RANGE changes what you hear when the gate closes.',
-      'Where chatter comes from, and which settings calm a gate on a note that fades across the threshold.',
+      'Where chatter comes from, and which control stops it on a note that fades across the threshold.',
     ],
     tryThis: [
       'Unsure about RANGE? On EXPLORE, set SOUND EVENT 1 kHz, THRESH −35 dB, RANGE −40 dB, HOLD 0 ms, RLS 100 ms: GR PEAK reads 40.0 dB. What does that mean for the quiet part on OUT?',

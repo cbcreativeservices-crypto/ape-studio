@@ -1679,15 +1679,15 @@ const gateConfig: FxLabConfig = {
       wrongHint: 'Open DESIGNED RESPONSE in LAB NOTES. On which side of the threshold does the gate change the sound?',
     },
     {
-      question: 'The gate opens and closes rapidly on a fading note: chatter. What calms it?',
+      question: 'The gate opens and closes rapidly on a fading note: chatter. What stops it?',
       options: [
-        'A longer RELEASE, or some HOLD',
+        'Enough HOLD to last through the wobbles',
         'More RANGE, so it closes deeper',
         'A higher threshold to cut the note off sooner',
       ],
       correctIdx: 0,
       reveal:
-        'Chatter is the gate flickering open and shut while the sound hovers at the threshold. HOLD keeps the gate open for a set time; a longer release makes each close gentler.',
+        'Chatter is the gate flickering open and shut while the sound hovers at the threshold. HOLD keeps the gate open through the wobbles, which stops it; a longer release only makes each close gentler.',
       // A reason per wrong option (phase 2, F5's `why`): names the mix-up, never the answer.
       why: {
         1: 'More RANGE only makes each close deeper, so the flicker gets worse, not better.',
