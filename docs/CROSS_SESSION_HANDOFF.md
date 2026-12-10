@@ -731,7 +731,7 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 ### 2026-12-10 11:31 · ccode · 82922a23
 changed: Comp B audit R6: 11 calculator and 41 app text findings fixed, 3 rejected, 6 held for the owner [MD:D93]
 affects other side: the quizzes and glossary returns of audit R6 are yours: Downloads/2026-12-10_FOR_COMP_A_AUDIT_R6_RETURNS.zip
-needs: check the 11 critical and 8 major quiz findings and the 1 major glossary finding first; send the current public glossary total
+needs: check the 11 critical and 8 major quiz findings and the 1 major glossary finding first; send the current public glossary total [MD:D93]
 
 
 ### 2026-12-09 22:53 · ccode · ac6dee92
