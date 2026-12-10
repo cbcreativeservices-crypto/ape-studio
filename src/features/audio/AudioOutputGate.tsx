@@ -93,7 +93,18 @@ import { enableAudioBody, muteOnLeaveEnabled, onLeaveApp, systemSheetMsLeft } fr
 import { authEventReMute } from './authReMute';
 import { ApeDsp, onOutputLost } from '../../../modules/ape-dsp';
 
-type GateApi = { requestAudioOutput: () => Promise<boolean> };
+/** How long the audio notice waits after the gate's own cards closed: their
+ *  closing fade (HOST_DISMISS_MS) plus the HOLD button's release (B2). */
+export const NOTICE_AFTER_GATE_MS = HOST_DISMISS_MS + 350;
+
+type GateApi = {
+  requestAudioOutput: () => Promise<boolean>;
+  /** The output ask ALONE, without the "We're updating our audio" notice: for
+   *  an ask that starts no sound (a lab's arrival ask). Pixel pass 2026-12-09
+   *  B1: the arrival ask showed the notice, its PLAY played nothing and used it
+   *  up, so the learner never saw it on a real ▶. */
+  requestOutputOnly?: () => Promise<boolean>;
+};
 
 const AudioOutputGateContext = createContext<GateApi | null>(null);
 
@@ -713,7 +724,19 @@ export function AudioOutputGate({ children }: { children: React.ReactNode }) {
   // Every caller already awaits this before it sounds, so no lab needs its own hook.
   const gatedApi = useMemo<GateApi>(
     () => ({
-      requestAudioOutput: () => api.requestAudioOutput().then((ok) => (ok ? askBeforeSoundStart() : false)),
+      requestAudioOutput: () => {
+        // Output was off: the gate's own cards (safety, explain, the 5 s HOLD)
+        // were up. The notice waits until they are gone and the finger has left
+        // the HOLD button (Pixel pass 2026-12-09 B2: it opened under the HOLD
+        // touch and its first PLAY tap was lost, so PLAY needed two taps).
+        const wasOff = !isAudioOutputEnabled();
+        return api.requestAudioOutput().then((ok) => {
+          if (!ok) return false;
+          if (!wasOff) return askBeforeSoundStart();
+          return new Promise<void>((r) => setTimeout(r, NOTICE_AFTER_GATE_MS)).then(() => askBeforeSoundStart());
+        });
+      },
+      requestOutputOnly: () => api.requestAudioOutput(),
     }),
     [api],
   );

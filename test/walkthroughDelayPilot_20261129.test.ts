@@ -501,7 +501,7 @@ describe('5. house rules in the source', () => {
     assert.match(shell, /\{walk \? <GuideMeButton walkId=\{walk\.walk\.id\} \/> : null\}/);
   });
   it('never blocks leaving: BACK closes the walk first, the header stays live (the dim takes no touch)', () => {
-    assert.match(host, /useBackWhileFocused\(running && !menu, \(\) => \{\s*end\('skipped'\);\s*return true;/);
+    assert.match(host, /useBackWhileFocused\(running && !menu, \(\) => \{\s*(?:\/\/[^\n]*\n\s*)*if \(trayOpen\) \{\s*requestRackTrayClose\(trayOpen\);\s*return true;\s*\}\s*end\('skipped'\);\s*return true;/);
     assert.match(menu, /useBackWhileFocused\(true, \(\) => \{\s*onClose\(\);\s*return true;/);
   });
 });

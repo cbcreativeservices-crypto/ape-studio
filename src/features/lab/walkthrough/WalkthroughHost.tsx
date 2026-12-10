@@ -855,6 +855,12 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
 
   // Android BACK closes the walkthrough first (then BACK leaves, as ever).
   useBackWhileFocused(running && !menu, () => {
+    // An open chooser (the SOURCE tray) closes first, as BACK does without a
+    // guide (Pixel pass 2026-12-09 B7: BACK closed the whole guide instead).
+    if (trayOpen) {
+      requestRackTrayClose(trayOpen);
+      return true;
+    }
     end('skipped');
     return true;
   });
