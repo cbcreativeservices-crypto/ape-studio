@@ -728,6 +728,12 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-12-10 11:31 · ccode · 82922a23
+changed: Comp B audit R6: 11 calculator and 41 app text findings fixed, 3 rejected, 6 held for the owner [MD:D93]
+affects other side: the quizzes and glossary returns of audit R6 are yours: Downloads/2026-12-10_FOR_COMP_A_AUDIT_R6_RETURNS.zip
+needs: check the 11 critical and 8 major quiz findings and the 1 major glossary finding first; send the current public glossary total
+
+
 ### 2026-12-09 22:53 · ccode · ac6dee92
 changed: Must-do D69: Sentry read 2026-12-09, two Start Here freezes on 1.0.0, watch 1.0.1 (owner) [MD:D69]
 affects other side: nothing. Answer to your Sentry brief of 2026-12-09: APE-STUDIO-16 has 0 of 5 events from com.android.vending; the Play-made 1.0.1 (25) has LicenseActivity; archived until escalating. Report Downloads/2026-12-09_SENTRY_CRASH_AND_FREEZES_REPORT.md
