@@ -18,6 +18,7 @@ import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-
 import { Modal } from '../../../components/DimModal';
 import { colors, fonts } from '../../../theme/tokens';
 import type { Finding } from '../../../features/production/types';
+import { canAcceptBlocker } from '../../../features/production/readiness';
 
 export function AcceptConditionSheet({
   finding,
@@ -33,7 +34,8 @@ export function AcceptConditionSheet({
   const [name, setName] = useState('');
   const [reason, setReason] = useState('');
   const [saving, setSaving] = useState(false);
-  const ready = name.trim().length > 0 && reason.trim().length > 0 && !saving;
+  const mustFix = finding != null && !canAcceptBlocker(finding);
+  const ready = !mustFix && name.trim().length > 0 && reason.trim().length > 0 && !saving;
 
   // Bug hunt 2026-09-29 — typed text is only thrown away on purpose:
   //  • RECORD IT clears the fields only AFTER the save succeeded (it used to
@@ -98,14 +100,31 @@ export function AcceptConditionSheet({
             // phone (2026-09-30): let iOS inset the scroll for it.
             automaticallyAdjustKeyboardInsets
           >
-            <Text style={styles.kicker}>ACCEPT A CONDITION</Text>
+            <Text style={styles.kicker}>{mustFix ? 'FIX THIS FIRST' : 'ACCEPT A CONDITION'}</Text>
             <Text style={styles.title}>{finding?.title}</Text>
             <Text style={styles.detail}>{finding?.detail}</Text>
+            {mustFix ? (
+              <>
+                <View style={styles.warn}>
+                  <Text style={styles.warnText}>
+                    This one cannot be accepted. Missing safety sign-offs, consent for a minor and missing rights
+                    must be fixed before the production can proceed.
+                  </Text>
+                </View>
+                <View style={styles.actions}>
+                  <Pressable style={styles.cancel} onPress={close} accessibilityRole="button" accessibilityLabel="Close">
+                    <Text style={styles.cancelText}>CLOSE</Text>
+                  </Pressable>
+                </View>
+              </>
+            ) : (
+              <>
 
             <View style={styles.warn}>
               <Text style={styles.warnText}>
                 This does not fix the problem. It records that a named person decided the production can
-                proceed anyway, and it prints in the packet beside the plan.
+                proceed anyway, and it prints in the packet beside the plan. Missing safety sign-offs, consent
+                for a minor and missing rights must be fixed, not accepted here.
               </Text>
             </View>
 
@@ -157,6 +176,8 @@ export function AcceptConditionSheet({
               // to guess at a greyed-out button.
               <Text style={styles.needBoth}>Both a name and a reason are needed.</Text>
             ) : null}
+              </>
+            )}
           </ScrollView>
         </Pressable>
       </Pressable>

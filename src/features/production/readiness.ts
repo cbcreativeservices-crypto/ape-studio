@@ -73,10 +73,38 @@ function decided(project: ProductionProject, stageId: string, fieldId: string): 
   return isAnswered(project.values[k]) ? 'answered' : 'no';
 }
 
+/**
+ * Blockers that must be FIXED and can never be accepted on the record (owner
+ * 2026-12-11, text review 13-52): a flown load with no qualified rigger or no
+ * sign-off, temporary power with no electrician or no sign-off, a
+ * life-threatening hazard with no control, a minor with no consent, and
+ * missing or expired rights. The lab's own text says these productions should
+ * not proceed until the problem is resolved, so a name and a reason cannot
+ * clear them.
+ */
+export const MUST_FIX_RULES: ReadonlySet<string> = new Set([
+  'people-rigging-no-rigger',
+  'people-power-no-electrician',
+  'people-minor-no-consent',
+  'readiness-hazard-uncontrolled',
+  'readiness-rights-missing',
+  'readiness-rigging-not-signed',
+  'readiness-power-not-signed',
+  'build-rights-unresolved',
+]);
+
+/** Can this blocker be accepted on the record, or must it be fixed? */
+export function canAcceptBlocker(f: Pick<Finding, 'ruleId'>): boolean {
+  return !MUST_FIX_RULES.has(f.ruleId);
+}
+
 /** Is this blocker cleared by a recorded, properly-attributed acceptance? */
 function isAccepted(f: Finding): boolean {
   const a = f.accepted;
   if (!a) return false;
+  // A must-fix blocker is never cleared by an acceptance, including one saved
+  // before this rule existed.
+  if (!canAcceptBlocker(f)) return false;
   // An acceptance without a named person AND a reason is not an acceptance.
   // Without this check the escape hatch becomes a way to dismiss anything.
   return a.acceptedBy.trim().length > 0 && a.reason.trim().length > 0;
