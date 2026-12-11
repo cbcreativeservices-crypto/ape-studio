@@ -69,7 +69,10 @@ describe('1. search ranks without a per-term regex split', () => {
       for (let k = 0; k < n; k++) t += parts[Math.floor(rnd() * parts.length)];
       terms.push(t.toLowerCase());
     }
-    const queries = ['a', 'au', 'audio', 'polar', 'bipolar', 'ssl', 'q', 'x', '2', 'd', '-', 'a-b', ' ', 'é', "'", 'lossless', 'b', 'ar'];
+    // 'a-b' left this list on 2026-12-11: a query with punctuation INSIDE it now
+    // matches at a word start on purpose ("7.1" in "5.1 / 7.1 Surround Sound"),
+    // which the split version never did. Pinned in glossarySearchNumbers_20261211.
+    const queries = ['a', 'au', 'audio', 'polar', 'bipolar', 'ssl', 'q', 'x', '2', 'd', '-', ' ', 'é', "'", 'lossless', 'b', 'ar'];
     for (const q of queries) for (const t of terms) assert.equal(searchRank(t, q), oldRank(t, q), `${JSON.stringify(t)} / ${JSON.stringify(q)}`);
   });
 });

@@ -756,28 +756,92 @@ function queryIsWordy(q: string): boolean {
 }
 
 /**
+ * NUMBER-STYLE SEARCH (owner 2026-12-11: "searching for 7.1 gave no results …
+ * we can't have that"). Names carry numbers written with punctuation — 7.1,
+ * 5.1.4, MIDI 2.0, 1/4", +4 dBu, 24-bit — and a reader types them however the
+ * keyboard lets them: "7. 1" (keyboards that add a space after a full stop),
+ * "7,1" (a comma decimal), "24 bit", 1/4 inch, or a shared link's "7-1".
+ *
+ * `looseForm` folds all of those to one spelling: inch marks → "inch", dash
+ * variants and spaces → one space, no space around "." or "/", a comma between
+ * digits → ".", digits split by one space → "7.1", and a number runs into the
+ * unit after it ("48 khz" → "48khz", "24 bit" → "24bit"). It is only a second
+ * chance (rank 4, below every exact spelling) and only for a query with a
+ * digit that is not ALL digits, so word searches rank exactly as before.
+ */
+function looseForm(s: string): string {
+  return s
+    .replace(/[″”“"]/g, ' inch ')
+    .replace(/[‐‑‒–—−]/g, '-')
+    .replace(/(\d),(\d)/g, '$1.$2')
+    .replace(/\binches\b/g, 'inch')
+    .replace(/[\s_-]+/g, ' ')
+    .replace(/ ?([./]) ?/g, '$1')
+    .replace(/(\d) (?=\d)/g, '$1.')
+    .replace(/(\d) (?=[a-z])/g, '$1')
+    .trim();
+}
+/** looseForm of each term, made on first use (only number-style queries ask). */
+const LOOSE_TERMS = new Map<string, string>();
+function looseTerm(termLower: string): string {
+  let v = LOOSE_TERMS.get(termLower);
+  if (v === undefined) {
+    v = looseForm(termLower);
+    LOOSE_TERMS.set(termLower, v);
+  }
+  return v;
+}
+/** Per query, cached like queryIsWordy: can it begin a word (has any [a-z0-9]),
+ *  and its loose form for the second chance ('' = no second chance). */
+let shapeQ = '\u0000';
+let shapeStartsWord = false;
+let shapeLoose = '';
+function queryShape(q: string): void {
+  if (q !== shapeQ) {
+    shapeQ = q;
+    shapeStartsWord = /[a-z0-9]/.test(q);
+    shapeLoose = /[0-9]/.test(q) && !/^[0-9]+$/.test(q) ? looseForm(q) : '';
+  }
+}
+/** Does `q` sit in `t` at position 0 or right after a non-[a-z0-9] character? */
+function atWordStart(t: string, q: string): boolean {
+  if (t.startsWith(q)) return true;
+  for (let i = t.indexOf(q, 1); i !== -1; i = t.indexOf(q, i + 1)) {
+    if (!isWordChar(t.charCodeAt(i - 1))) return true;
+  }
+  return false;
+}
+
+/**
  * Search relevance rank for a term against a lowercased query (lower = better;
  * 99 = no match, excluded). Tiers:
  *   0 exact · 1 term starts with query · 2 a WORD in the term starts with query
- *   · 3 substring anywhere (ONLY for queries ≥ SUBSTRING_MIN_LEN chars).
+ *   · 3 substring anywhere (ONLY for queries ≥ SUBSTRING_MIN_LEN chars)
+ *   · 4 the same, with number-style spelling folded (looseForm).
  * Callers break ties alphabetically within a tier.
  */
 function searchRank(termLower: string, q: string): number {
   if (termLower === q) return 0;
   if (termLower.startsWith(q)) return 1;
-  // Word-boundary prefix: any token (split on non-alphanumerics) starting with q.
+  // Word-boundary prefix: q sits right after a non-[a-z0-9] character.
   // PERF (2026-10-03): the same answer as splitting the term into words, with
   // no per-term regex split or word array — this runs for every term on every
-  // keystroke. A token is a run of [a-z0-9], so only an all-[a-z0-9] query can
-  // start one, and it does exactly where q sits after a non-[a-z0-9] character
-  // (position 0 is the startsWith case above).
-  if (queryIsWordy(q)) {
+  // keystroke (position 0 is the startsWith case above).
+  // 2026-12-11: not only all-[a-z0-9] queries. "7.1" is a word start in
+  // "5.1 / 7.1 Surround Sound", "2.0" in "MIDI 2.0", "+4 dbu" in "Line Level
+  // (+4 dBu)". Before this, a short query with a "." in it matched only at the
+  // very start of a name. A query with no [a-z0-9] at all ("-", " ") still
+  // never matches mid-name.
+  queryShape(q);
+  if (queryIsWordy(q) || shapeStartsWord) {
     for (let i = termLower.indexOf(q, 1); i !== -1; i = termLower.indexOf(q, i + 1)) {
       if (!isWordChar(termLower.charCodeAt(i - 1))) return 2;
     }
   }
   // Mid-word substring only for longer queries (short acronyms stay clean).
   if (q.length >= SUBSTRING_MIN_LEN && termLower.includes(q)) return 3;
+  // Second chance for number-style queries ("7. 1", "7,1", "24 bit", 1/4 inch).
+  if (shapeLoose && atWordStart(looseTerm(termLower), shapeLoose)) return 4;
   return 99;
 }
 
@@ -995,6 +1059,15 @@ type Filter = 'all' | 'topic' | 'equations' | 'favorites' | 'custom' | 'recent';
 // after they return as a member, to reopen the term they were last on, then
 // cleared (owner 2026-09-10).
 const RETURN_TERM_KEY = 'ape:glossaryReturnTerm';
+/** "Search where?" (owner 2026-12-11) — asked when a search starts while a
+ *  narrowed list (a topic, Bookmarks, Custom, Recent, Equations) is showing. */
+const SEARCH_WHERE_TITLE = 'Search where?';
+const SEARCH_WHERE_ALL = 'ALL TERMS';
+const searchWhereBody = (list: string) =>
+  `You are looking at ${list}. Search every term in the glossary, or only ${list}?`;
+const searchWhereOnly = (list: string) => `ONLY ${list.toUpperCase()}`;
+/** The button under "No results" in a narrowed list: the same words, every term. */
+const SEARCH_ALL_INSTEAD = 'SEARCH ALL TERMS';
 /** The Recent views' face when the stored list could not be read (hunt 12, K2). */
 const RECENT_UNREADABLE =
   'Your recent terms couldn’t be read on this device. Nothing has been removed — they’ll show again once the list can be read.';
@@ -1498,7 +1571,34 @@ export function GlossaryScreen({ route, navigation }: Props) {
   // detects "done typing"; each edit resets it back to white first.
   const [searchGreen, setSearchGreen] = useState(false);
   const settleTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // SEARCH WHERE? (owner 2026-12-11: "searching for 7.1 gave no results … this
+  // was because search stayed in [a narrowed list], did not go back to ALL …
+  // have a pop up to ask where to search"). A search used to run silently
+  // inside whatever list was showing (a topic, Bookmarks, the Custom list,
+  // Recent, Equations), so a term the glossary HAS read as "No results". The
+  // first character typed while such a list is showing now asks: every term,
+  // or only this list. Asked once per search; clearing the field re-arms it.
+  const askedWhereRef = useRef(false);
+  /** The showing list, named the way the chips name it. */
+  const whereLabel = () =>
+    filter === 'custom' ? 'My Custom List' : filter === 'recent' ? 'Recent terms' : filterLabel;
+  /** Leave the narrowed list; the typed search now runs over every term. */
+  const searchAllTerms = () => {
+    setFilter('all');
+    setTopicPickerOpen(false);
+  };
+  const askWhereToSearch = () => {
+    const narrowed = filter === 'topic' ? selTopicId != null : filter !== 'all';
+    if (!narrowed) return;
+    askedWhereRef.current = true;
+    const where = whereLabel();
+    confirmDialog(SEARCH_WHERE_TITLE, searchWhereBody(where), SEARCH_WHERE_ALL, searchAllTerms, {
+      cancelText: searchWhereOnly(where),
+    });
+  };
   const onSearchChange = (text: string) => {
+    if (!text.trim()) askedWhereRef.current = false;
+    else if (!search.trim() && !askedWhereRef.current) askWhereToSearch();
     setSearch(text);
     setSearchGreen(false); // editing → white immediately
     if (settleTimer.current) clearTimeout(settleTimer.current);
@@ -1509,6 +1609,7 @@ export function GlossaryScreen({ route, navigation }: Props) {
   const clearSearch = () => {
     if (settleTimer.current) clearTimeout(settleTimer.current);
     setSearchGreen(false);
+    askedWhereRef.current = false;
     setSearch('');
   };
   // Fetch the precomputed daily total once on mount — a single cheap RPC that
@@ -4660,8 +4761,16 @@ ${COPY.glossaryFreeAllowance}`,
               // genuinely missing term into a suggestion instead of a dead end.
               <View style={{ paddingTop: 12, gap: 10 }}>
                 <Text style={[styles.empty, { paddingTop: 0 }]}>
-                  No results for {search.trim() || filterLabel}. Try a shorter word or a different spelling.
+                  No results for {search.trim() || filterLabel}
+                  {search.trim() && (filter === 'topic' ? selTopicId != null : filter !== 'all') ? ` in ${whereLabel()}.` : '. Try a shorter word or a different spelling.'}
                 </Text>
+                {/* A search inside a narrowed list (owner 2026-12-11): one tap runs
+                    the same words over every term instead of a dead end. */}
+                {search.trim() && (filter === 'topic' ? selTopicId != null : filter !== 'all') ? (
+                  <View style={{ width: 220 }}>
+                    <StudioButton label={SEARCH_ALL_INSTEAD} variant="secondary" small onPress={searchAllTerms} />
+                  </View>
+                ) : null}
                 {search.trim() ? (
                   <Pressable
                     onPress={() => sendFeedback('term', search.trim(), { screen: 'Glossary' })}
