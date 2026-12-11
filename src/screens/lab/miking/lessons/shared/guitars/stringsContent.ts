@@ -318,7 +318,7 @@ export function stringsWedges(sc: GuitarScene, n: Noun, opts: { wedgeZ?: number;
       p: { x: opts.wedgeX ?? 120, y: sc.floorY, z: opts.wedgeZ ?? 1200 },
       lift: 150,
       faces: { x: 0, y: 0, z: -1 },
-      note: `In front of the player on the floor, facing back at them. A mic aimed at the ${n.one} has it ${lap ? 'out in front and below' : 'behind and below'} — where a pattern’s rejection can help.`,
+      note: `In front of the player on the floor, facing back at them. A mic aimed at the ${n.one} has it ${lap ? 'off to its side and below' : 'behind and below'} — where a pattern’s rejection can help.`,
       prov: STAGE,
     },
   ];

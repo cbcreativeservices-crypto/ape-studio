@@ -226,7 +226,7 @@ const scenarios: MikingScenario[] = [
     prompt: 'A floor wedge in front is loud in the mic that looks down at the veena. What is a sound first step?',
     options: ['Turn the veena channel up so that it covers the sound of the floor wedge', 'Tilt the mic until its rear points straight down at the floor', 'Lower that send; a null of this mic cannot reach the floor in front'],
     correct: 'Lower that send; a null of this mic cannot reach the floor in front',
-    explain: 'Looking down at the veena, the mic’s rear faces the ceiling; a floor wedge in front sits at its side, where no null reaches. Bring the level down, and use a side-fill whose position a null can reach.',
+    explain: 'Looking down at the veena, the mic’s rear faces the ceiling; a floor wedge in front sits at its side, where a cardioid or supercardioid has no null. Bring the level down, and use a side-fill whose position a null can reach.',
     why: {
       'Turn the veena channel up so that it covers the sound of the floor wedge': 'More gain raises the wedge in that channel too — and brings feedback closer.',
       'Tilt the mic until its rear points straight down at the floor': 'Then it no longer faces the veena. Keep the mic on the plate and fix the monitor instead.',

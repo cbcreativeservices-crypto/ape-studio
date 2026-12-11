@@ -66,7 +66,7 @@ const base = stringsCopy({
     frontIds: ['wedge'],
     looking: 'From above · mic over the plate',
     points: [
-      { title: 'LOOKING DOWN', text: 'A mic over the veena looks down at the plate, so its rear faces the ceiling and the sides. A side-fill at head height can sit in its rejection; a floor wedge in front sits at its side, where no null reaches.' },
+      { title: 'LOOKING DOWN', text: 'A mic over the veena looks down at the plate, so its rear faces the ceiling and the sides. A side-fill at head height can sit in its rejection; a floor wedge in front sits at its side, where a cardioid or supercardioid has no null.' },
       { title: 'ONE MIC FIRST', text: 'Live, start with one directional mic and the nearest safe view of the plate that represents the music. A second live mic must justify its extra spill.' },
       { title: 'STUDIO', text: 'Hear the plate start before adding channels; compare a farther view if the room helps. Include the melody and the drone — one bass note does not represent the instrument.' },
       { title: 'A PICKUP', text: 'A built-in pickup is labeled separately and tested in the actual rig — its level, its input and its feedback — and it does not exactly represent the air sound.' },

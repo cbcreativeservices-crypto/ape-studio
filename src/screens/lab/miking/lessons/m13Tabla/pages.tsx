@@ -211,7 +211,7 @@ const SPEC: HandSpec = {
       { id: 'audience', box: { u0: 2000, u1: 2700, v0: -1520, v1: 1700 }, scene: 'stage', label: { u: 2250, v: -1000 } },
       { id: 'room', box: { u0: -1300, u1: 1700, v0: -1000, v1: -860 }, scene: 'studio', label: { u: 200, v: -780 } },
     ],
-    label: (scene, sel) => (scene === 'stage' ? `A stage from above: the tabla player seated on the floor with the dayan to the right and the bayan to the left; the player's wedge downstage on the audience side, a side fill to the right, louder players upstage, and the audience and PA to the right.${sel ? ` Highlighted: ${sel}.` : ''}` : `A studio room from above: the tabla player seated on the floor, no monitors, the room's walls around.${sel ? ` Highlighted: ${sel}.` : ''}`),
+    label: (scene, sel) => (scene === 'stage' ? `A stage from above: the tabla player seated on the floor with the dayan to the player's right and the bayan to the player's left; the player's wedge downstage on the audience side, a side fill on the player's right, louder players upstage, and the audience and PA to the right.${sel ? ` Highlighted: ${sel}.` : ''}` : `A studio room from above: the tabla player seated on the floor, no monitors, the room's walls around.${sel ? ` Highlighted: ${sel}.` : ''}`),
     looking: (scene) => (scene === 'stage' ? 'Plan · a stage from above, the audience to the right' : 'Plan · a studio room from above'),
     first: 'The player sits on the floor with the two drums in front; both hands move over the heads, the left one across the bayan all the time. Everything else fits around that.',
     before: [

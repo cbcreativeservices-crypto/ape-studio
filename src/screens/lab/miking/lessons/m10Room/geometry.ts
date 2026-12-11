@@ -78,7 +78,7 @@ export const M10_MODEL = kitModel({
 export const M10_WEDGES: Wedge[] = [
   {
     id: 'paL',
-    label: 'the PA speaker at the stage’s front, on the left',
+    label: 'the PA speaker at the stage’s front, on the drummer’s left',
     short: 'PA LEFT',
     p: { x: PA.x, y: KIT_FLOOR_Y, z: -PA.z },
     lift: (PA.h0 + PA.h1) / 2,
@@ -104,7 +104,7 @@ export const M10_WEDGES: Wedge[] = [
     p: { x: KICK_GEOM.L + 900, y: KIT_FLOOR_Y, z: -450 },
     lift: 150,
     faces: { x: -1, y: 0, z: 0 },
-    note: 'Between the kit and a room mic in front of it: in its front, where no null reaches.',
+    note: 'Between the kit and the room mic: in FRONT of the mic, where no null reaches.',
     prov: { kind: 'illustrative', reason: 'a typical stage layout (M01’s position); no source gives it' },
   },
 ];

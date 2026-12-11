@@ -280,7 +280,7 @@ export const GUIDE: MixingGuide = {
   "loudness": [
     {
       "label": "Live:",
-      "text": "Arena and amphitheater country typically runs 96–102 dBA LAeq,15min at FOH, with peaks to about 108 dBA and C-weighted levels around 110–120 dBC; louder shows sit nearer 105 dBA with peaks at 108. Country needs firm kick and bass but far less sub than EDM or hip-hop; a dBC reading more than about 18–20 dB above dBA means too much sub. Honky-tonks and dance halls run 90–98 dBA so dancers can talk. Fairs and rodeos bring families — offer earplugs."
+      "text": "Arena and amphitheater country typically runs 96–102 dBA LAeq,15min at FOH, with peaks to about 108 dBA and C-weighted levels around 110–120 dBC; louder shows sit nearer 105 dBA with peaks at 108. Country needs firm kick and bass but far less sub than EDM or hip-hop; a dBC reading more than about 18–20 dB above dBA means too much sub. Honky-tonks and dance halls run lower, at 90–98 dBA, but that is still loud enough that people must raise their voices or shout to talk. Fairs and rodeos bring families — offer earplugs."
     },
     {
       "label": "Studio / streaming:",

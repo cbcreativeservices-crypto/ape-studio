@@ -68,7 +68,7 @@ export const TUBA_COPY: Partial<LessonCopy> = {
     prompt: 'The tuba player’s wedge stays where they need it. Turn the MIC (AIM) or change its PATTERN until the wedge sits in the rejection — while the mic still faces the bell.',
     activityDone: 'done — the wedge sat in a null by your aim or pattern',
     deepNull: 'On this simplified pattern a null looks infinitely deep. Real microphones reject far less there, and often least at low frequencies — which is where the tuba lives. Use the null to aim, not to promise silence.',
-    cardioidReveal: 'What you just saw: a cardioid rejects most directly behind (180°). Facing back at the bell, its rear points at the audience side — a wedge down on the floor in front sits below that line, so tilting the mic matters as much as turning it.',
+    cardioidReveal: 'What you just saw: a cardioid rejects most directly behind (180°). Facing back at the bell, its rear points at the audience side — a wedge down on the floor in front sits below that line. On this stage no tilt brings it into a cardioid’s null: try a supercardioid or hypercardioid, whose nulls sit nearer the wedge.',
     shieldNote: 'Real patterns change with pitch and often become nearly omni in the lowest octaves — exactly where the PA’s subwoofers are. Check the open tuba mic with the player silent and the band playing.',
     studioId: 'tu.ctx.studio',
     studioPrompt: 'A studio session, a featured tuba, a good room: is a close mic needed at all?',

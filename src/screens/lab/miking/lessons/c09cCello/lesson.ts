@@ -536,7 +536,7 @@ const wedges: Wedge[] = [
     p: { x: 1200, y: POSTURE.floorY, z: 600 },
     lift: 150,
     faces: { x: -0.89, y: 0, z: -0.45 },
-    note: 'On the floor in front, facing back at the cellist: below and behind a mic aimed back at the cello — the case a pattern’s rejection can help with, tilting as well as turning.',
+    note: 'On the floor in front, facing back at the cellist: below a mic aimed back at the cello, about 100° off its axis. Tilt the mic’s front up, or turn it, to bring the wedge closer to the rejection.',
     prov: { kind: 'illustrative', reason: 'a typical stage layout; no source gives the position' },
   },
   {
@@ -609,7 +609,7 @@ export const C09C_LESSON: Lesson = {
       { id: 'mic', label: 'Mic type', kind: 'choice', choices: ['small condenser, cardioid', 'small condenser, omni', 'miniature on a clip', 'other'] },
       { id: 'zone', label: 'Starting position you tried', kind: 'text' },
       { id: 'distance', label: 'Distance, from the bridge (or which part)', kind: 'text' },
-      { id: 'aim', label: 'Aim, and where the monitors sit off it', kind: 'text' },
+      { id: 'aim', label: 'Aim, and the angle from it to each monitor', kind: 'text' },
       { id: 'notes', label: 'What you heard (tendencies, in words)', kind: 'text' },
     ],
   },

@@ -25,7 +25,7 @@ export const STAGE6_MIX: StageDef = {
   notices: [
     {
       kind: "safety",
-      text: "Set a monitoring level you can work at for hours and keep it there. Judging a mix loud is the fastest way to make it, and the fastest way to lose the hearing the work depends on. Take breaks; the ear recovers far more slowly than it seems to."
+      text: "Set a monitoring level you can work at for hours and keep it there. Mixing loud makes almost everything sound better than it is, and it can cost you the hearing the work depends on. Take breaks: tired ears recover slowly, and damaged hearing does not come back."
     }
   ],
   sections: [

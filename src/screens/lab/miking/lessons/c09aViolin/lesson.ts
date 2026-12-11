@@ -527,7 +527,7 @@ const wedges: Wedge[] = [
     p: { x: 1500, y: floorY, z: 150 },
     lift: 150,
     faces: { x: -1, y: 0, z: 0 },
-    note: 'On the floor in front, facing back at the player: below and behind a mic aimed back at the violin — tilting the mic matters as much as turning it.',
+    note: 'On the floor in front, facing back at the player: below a mic aimed back at the violin, only a little past 90° off its axis. Tilt the mic’s front up to bring the wedge closer to the rejection.',
     prov: { kind: 'illustrative', reason: 'a typical stage layout; no source gives the position' },
   },
   {

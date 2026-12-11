@@ -216,7 +216,7 @@ const scenarios: MikingScenario[] = [
   {
     id: 'hs.ctx.1',
     page: 'context',
-    prompt: 'You use supercardioids. Where do the wedges go?',
+    prompt: 'You use a supercardioid. Where does the wedge go?',
     options: ['Where its rejection really is, off the rear', 'Straight behind it, as for a cardioid', 'Anywhere, since supercardioids reject them'],
     correct: 'Where its rejection really is, off the rear',
     explain: 'A supercardioid’s least-sensitive directions sit off its rear axis, with a small lobe straight behind — not the same place as a cardioid’s rear null. Use the real polar diagram.',
@@ -252,9 +252,9 @@ const scenarios: MikingScenario[] = [
   {
     id: 'hs.rec.3',
     page: 'context',
-    prompt: 'FROM EARLIER · The trombone points its bell at a wedge. What happens?',
-    options: ['The wedge and the trombone mic interact more', 'Nothing: brass is too loud to feed back', 'The wedge stops hearing the other players'],
-    correct: 'The wedge and the trombone mic interact more',
+    prompt: 'FROM EARLIER · A trombone with a clip-on mic swings toward a wedge. What can change?',
+    options: ['How much of the wedge the mic hears', 'Nothing: brass is too loud to feed back', 'The wedge stops hearing the other players'],
+    correct: 'How much of the wedge the mic hears',
     explain: 'Bells and slides move during playing. Place wedges with each mic’s rejection in mind and recheck as the players move.',
     why: {
       'Nothing: brass is too loud to feed back': 'Loud sources can still sit in a loop with a monitor.',

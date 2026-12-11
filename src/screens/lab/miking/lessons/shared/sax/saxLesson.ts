@@ -645,7 +645,7 @@ export function buildSaxLesson(c: SaxLessonCfg): Lesson {
       prompt: 'The player’s wedge stays where they need it. Turn the MIC (AIM) or change its PATTERN until the wedge sits in the rejection — while the mic still points at the horn.',
       activityDone: 'done — the wedge sat in a null by your aim or pattern',
       deepNull: 'On this simplified pattern a null looks infinitely deep. Real microphones reject far less there, and often least at low frequencies. Use the null to aim, not to promise silence.',
-      cardioidReveal: c.cardioidReveal ?? 'What you just saw: a cardioid rejects most directly behind (180°). Above the bell and aimed down at the body, its rear looks up and forward — the wedge, down on the floor, sits below that line, so tilting the mic matters as much as turning it.',
+      cardioidReveal: c.cardioidReveal ?? 'What you just saw: a cardioid rejects most directly behind (180°). Above the bell and aimed down at the body, its rear looks up and forward — the wedge, down on the floor, sits below that line. On this stage no tilt brings it into a cardioid’s null: try a supercardioid or hypercardioid, whose nulls sit nearer the wedge.',
       shieldNote: 'The bell and the body REFLECT stage sound back toward a mic close to them — the free-field pattern (measured in open air) cannot show that. Listen with the monitors on.',
       studioId: id('ctx.studio'),
       studioPrompt: `A studio session, a solo ${s}, a good room: what is the mic’s job?`,

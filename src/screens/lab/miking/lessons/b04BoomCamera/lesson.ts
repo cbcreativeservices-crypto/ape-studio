@@ -575,8 +575,8 @@ const diagnostic: DiagnosticItem[] = [
     covers: 'setting',
     critical: true,
     prompt: 'Outdoors, near overhead power lines. The boom pole?',
-    options: ['Stays down unless the clearance is sure', 'Goes up slowly, angled away from the lines', 'Up, if it is a carbon pole'],
-    correct: 'Stays down unless the clearance is sure',
+    options: ['Stays down; qualified people decide', 'Goes up slowly, angled away from the lines', 'Up, if it is a carbon pole'],
+    correct: 'Stays down; qualified people decide',
     explain: 'Never hold or raise any pole near overhead power lines; if you are unsure, the pole stays down and the site’s qualified people decide.',
     why: {
       'Goes up slowly, angled away from the lines': 'Slowly is not safe if the clearance is unknown.',

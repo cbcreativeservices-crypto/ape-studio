@@ -403,7 +403,7 @@ const setupTasks: SetupTask[] = [
 const predictions: EnsembleLesson['predictions'] = {
   microphone: { prompt: 'Before you look: which pattern hears the most of the room around a quartet?', options: ['Omni', 'Cardioid', 'Figure-8'], after: 'Now sweep SOURCE ANGLE around the pattern and watch PICKUP.' },
   placement: { prompt: 'Predict: you move the pair from 1 m to 2 m in front. What changes most?', options: ['More room, the players evened out', 'Only the level', 'The first violin dominates more'], after: 'Farther back, the distances to the four players even out: the NEAR / FAR readout shrinks, and the room comes up. Compare at matched level.' },
-  context: { prompt: 'The monitor sits in front of the cello spot. Can its rejection reach it?', options: ['Yes — turn the mic’s back toward it', 'No — only an omni can', 'It is already in the null'], after: 'Now turn the mic with AIM (or change PATTERN) and watch REJECTION.' },
+  context: { prompt: 'The monitor sits on the floor in front of the quartet. Can the cello spot’s rejection face it?', options: ['Yes — turn the mic’s back toward it', 'No — only an omni can', 'It is already in the null'], after: 'Now turn the mic with AIM (or change PATTERN) and watch REJECTION.' },
   twoMic: { prompt: 'A main pair and a cello spot. If you flip mic B’s polarity, what happens to Δt?', options: ['It gets longer', 'It stays the same', 'It goes to zero'], after: 'Flip MIC B POLARITY both ways, then move a mic. Then change SOURCE to another player.' },
 };
 

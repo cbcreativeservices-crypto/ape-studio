@@ -312,7 +312,7 @@ const setupTasks: SetupTask[] = [
     page: 'practice',
     brief: 'BRIEF 1 · A small stage with a frame drum beside the oud and a floor wedge in front. One channel for the oud; phantom power is available.',
     setups: [
-      { id: 'a', label: 'Small condenser on the upper face, near the close end of the band, rear to the wedge', ok: true, power: 'phantom', feedback: 'A suggested starting point, aimed against the wedge, close enough to stand out from the drum.' },
+      { id: 'a', label: 'Small condenser about 30 cm out from the upper face, rear to the wedge', ok: true, power: 'phantom', feedback: 'A suggested starting point, aimed against the wedge, close enough to stand out from the drum.' },
       { id: 'b', label: 'Instrument dynamic close by the main rose, angled down, rear to the wedge', ok: true, power: 'none', feedback: 'A suggested stage start; watch the rose’s boom, and keep clear of the risha.' },
       { id: 'c', label: 'Small condenser closer to the face, about 20 cm, rear toward the wedge', ok: true, power: 'phantom', feedback: 'A suggested closer start: more definition against the drum, more risha click.' },
       { id: 'd', label: 'Small condenser 2 cm into the main rose, for the most low end', ok: false, power: 'phantom', feedback: 'That close, the rose booms unevenly, invites feedback — and the mic is in the risha’s way.' },

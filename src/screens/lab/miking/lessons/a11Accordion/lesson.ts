@@ -256,7 +256,7 @@ const scenarios: MikingScenario[] = [
     correct: 'Check that position separately and set levels for it',
     explain: 'If the bass side — or a mic on it — moves toward a monitor, evaluate that position on its own and raise levels gradually during a real passage.',
     why: {
-      'Ignore it, since the side-fill sits behind the player': 'A moving side can bring its mic closer to the monitor.',
+      'Ignore it, since the side-fill sits behind the player': 'The side-fill is off to the bass side, not behind the player, and every pull brings the bass side closer to it.',
       'Turn the side-fill up so the player can hear more': 'More level there brings feedback closer.',
     },
   },
@@ -440,7 +440,7 @@ const setupTasks: SetupTask[] = [
     brief: 'BRIEF 2 · A loud stage: the accordionist walks while playing; wedges in front. The spare input has NO phantom power.',
     setups: [
       { id: 'a', label: 'The instrument’s own built-in mics, routed as the player asks', ok: true, power: 'none', feedback: 'A practical live choice that moves with the player. Many built-in systems need phantom power or their own supply, and this input has none, so check how it is powered. Compare its tone and noise if you can.' },
-      { id: 'b', label: 'A small dynamic on a stand about 45 cm in front, its null toward the wedge', ok: true, power: 'none', feedback: 'Fair if the player stays near it; check the bass side’s travel and the wedge.' },
+      { id: 'b', label: 'A small dynamic on a stand about 45 cm in front, at a spot the player agrees to stay at, its null toward the wedge', ok: true, power: 'none', feedback: 'Fair if the player stays near it; check the bass side’s travel and the wedge.' },
       { id: 'c', label: 'A miniature condenser on a mount, on this input', ok: false, power: 'phantom', feedback: 'This one needs phantom power, which this input does not have.' },
       { id: 'd', label: 'A stand mic just clear of the closed bellows', ok: false, power: 'none', feedback: 'The bass side would reach it on every pull.' },
       { id: 'e', label: 'An omni in front, all mics left open', ok: false, power: 'none', feedback: 'An omni and open mics invite spill and feedback on a loud stage.' },

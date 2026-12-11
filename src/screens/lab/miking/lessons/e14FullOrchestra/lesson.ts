@@ -401,7 +401,7 @@ const setupTasks: SetupTask[] = [
 const predictions: EnsembleLesson['predictions'] = {
   microphone: { prompt: 'Before you look: which pattern hears the most of the hall?', options: ['Omni', 'Cardioid', 'Figure-8'], after: 'Now sweep SOURCE ANGLE around the pattern and watch PICKUP.' },
   placement: { prompt: 'Predict: you raise the main pair from 3 m to 4 m. What changes most?', options: ['The back rows come forward', 'Only the level', 'The front desks get louder'], after: 'Higher, the distances to the rows even out: the NEAR / FAR readout shrinks, and the back rows and the hall come up against the front desks. Compare at matched level.' },
-  context: { prompt: 'The side-fill monitor sits in front of the support, off to the side. Can its rejection reach it?', options: ['Yes — turn the mic’s back toward it', 'No — only an omni can', 'It is already in the null'], after: 'Now turn the mic with AIM (or change PATTERN) and watch REJECTION.' },
+  context: { prompt: 'The side-fill monitor sits in front of the support mic, off to the side. Can the mic’s rejection be turned toward the monitor?', options: ['Yes — turn the mic’s back toward it', 'No — only an omni can', 'It is already in the null'], after: 'Now turn the mic with AIM (or change PATTERN) and watch REJECTION.' },
   twoMic: { prompt: 'A main pair and a woodwind support. If you flip mic B’s polarity, what happens to Δt?', options: ['It gets longer', 'It stays the same', 'It goes to zero'], after: 'Flip MIC B POLARITY both ways, then move a mic. Then change SOURCE to another section.' },
 };
 

@@ -377,7 +377,7 @@ const setupTasks: SetupTask[] = [
       { id: 'e', label: 'Raise the PA until it rings, then back off a little', ok: false, power: 'phantom', feedback: 'Not until it rings: up only to the agreed level — backing off a little leaves no margin.' },
     ],
     reasons: [FEWEST_REASON, SAFE_REASON, R31, RMON, NO_PROVOKE_REASON, GROUP_BRAND],
-    explain: 'Two setups pass. What passes is the reasoning: the fewest mics, spaced 3:1, the monitor in their nulls and out of the choir mics, and no provoked feedback.',
+    explain: 'Two setups pass. What passes is the reasoning: the fewest mics, spaced 3:1, the monitor in their nulls, the choir mics kept out of the monitor, and no provoked feedback.',
   },
 ];
 

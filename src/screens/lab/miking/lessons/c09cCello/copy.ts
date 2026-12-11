@@ -65,7 +65,7 @@ export const CELLO_COPY: Partial<LessonCopy> = {
     prompt: 'The cellist’s wedge stays where they need it. Turn the MIC (AIM) or change its PATTERN until the wedge sits in the rejection — while the mic still points at the cello.',
     activityDone: 'done — the wedge sat in a null by your aim or pattern',
     deepNull: 'On this simplified pattern a null looks infinitely deep. Real microphones reject far less there, and often least at low frequencies — which is where the cello’s lowest notes are. Use the null to aim, not to promise silence.',
-    cardioidReveal: 'What you just saw: a cardioid rejects most directly behind (180°). Aimed back at the cello, its rear faces the audience side — a wedge down on the floor in front sits below that line, so tilting the mic matters as much as turning it.',
+    cardioidReveal: 'What you just saw: a cardioid rejects most directly behind (180°). Aimed down at the cello, its rear points up and out. The wedge on the floor arrives from below, about 100° off the axis, so a cardioid rejects it only partly. Tilt the front up, or try a supercardioid or hypercardioid, whose nulls sit nearer this wedge.',
     shieldNote: 'The cello’s large body also REFLECTS a monitor or a nearby drum kit back into the front of the mic, even when the mic points away from it — the free-field pattern cannot show that. Listen with the monitors on.',
     studioId: 'vc.ctx.studio',
     studioPrompt: 'A studio session, a solo cello, a good room: is a close mic needed at all?',

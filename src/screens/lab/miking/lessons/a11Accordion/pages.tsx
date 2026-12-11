@@ -214,7 +214,7 @@ const HAND: HandSpec = {
   words: {
     placeBadge: 'Blue = suggested starting points · gray dashes = the bellows’ travel and the player · pinch to zoom',
     clearance: 'Clearance comes first: the bellows’ whole travel — opening and closing, the lower arc most — the hands, the straps, the elbows and, seated, the chair’s turn. No stand leg or cable in that path; slack for the full cycle.',
-    cardioidTried: 'What you just saw: a cardioid rejects most directly behind (180°). A mic facing the accordion turns its back toward the audience side — where a floor wedge often sits. The side-fill on the bass side sits off to its side: no null reaches it.',
+    cardioidTried: 'What you just saw: a cardioid rejects most directly behind (180°). A mic facing the accordion turns its back toward the audience side — where a floor wedge often sits. The side-fill on the bass side sits off to the side of the mic’s rear: with the mic on the accordion, this null misses it, but a supercardioid’s can reach it.',
     sourceNote: 'What you just saw: sound reaches two mics at different times. Summed, the delayed copy cancels at each frequency where it is half a period late, or 1½, 2½ … periods late: comb-filter notches. Polarity flips the sign — it moves the notches; it does not remove the delay. Change the SOURCE and the BELLOWS: each side, at each moment of the cycle, gives its own delay.',
   },
 };

@@ -136,7 +136,7 @@ const AXES_AMP: HandSpec['axes'] = {
 const WORDS: HandSpec['words'] = {
   placeBadge: 'Blue = suggested starting points · gray dashes = the hands, the player and the amp’s vents · pinch to zoom',
   clearance: 'Clearance comes first: the mouth, the hands’ whole movement, any neck holder and a harmonica swap. On the amp, keep the mic off the grille and the air behind the amp clear. Cables out of walkways.',
-  cardioidTried: 'What you just saw: a cardioid rejects most directly behind (180°). A stand mic facing the harmonica turns its back toward the audience side — where a floor wedge often sits. The harp amp, behind the player, sits in front of the mic and off to one side: no null reaches it.',
+  cardioidTried: 'What you just saw: a cardioid rejects most directly behind (180°). This stand mic is up at mouth height and the wedge is on the floor, so the cardioid’s null passes above it. A supercardioid rejects most toward the rear but off the axis, and can reach the wedge. The harp amp, behind the player, sits in front of the mic and off to one side: neither null reaches it.',
   sourceNote: 'What you just saw: sound reaches two mics at different times. Summed, the delayed copy cancels at each frequency where it is half a period late, or 1½, 2½ … periods late: comb-filter notches. Polarity flips the sign — it moves the notches; it does not remove the delay. Change the SOURCE: the front and the back of the cone each give their own delay.',
 };
 

@@ -107,7 +107,7 @@ export const F01_COPY: Partial<LessonCopy> = foleyCopy({
       { title: 'THE WHOLE CUE', text: 'Recheck the entire cue at the intended PA level with the system operator — especially a step where the performer moves away from the mic.' },
       { title: 'RECORDING AND PA AT ONCE', text: 'Decide which mic feeds the PA and which is for the recorded perspective. A distant channel can help a recording and be unstable through a PA.' },
     ],
-    cardioidReveal: 'What you just saw: a cardioid rejects most directly behind it. Aimed down at the steps, its rear points up and back — the wedge, on the floor ahead and to the side, sits off that line, nearer a supercardioid’s deeper rejection. Turning and tilting both matter.',
+    cardioidReveal: 'What you just saw: a cardioid rejects most directly behind it. Aimed down at the steps, its rear points up and back. The wedge, on the floor ahead and to the side, sits off that line — closer to the angle where a supercardioid rejects most. Turning and tilting both matter.',
     shieldNote: 'The performer’s body and the booth also reflect the wedge’s sound, which a free-field pattern cannot show. Listen with the wedge at its show level — with the system operator.',
   },
   studio: {

@@ -38,7 +38,7 @@ const PINS: Pin[] = [
   { id: 'F000591', file: 'foundations/FoundationsCourseScreen.tsx', has: 'Your eardrum is ~1 cm across.', gone: 'Your eardrum is ~6 mm.' },
   { id: 'F000653', file: 'foundations/FoundationsCourseScreen.tsx', has: 'how strong, and how they line up in time', gone: '(which sines, how strong). Same information' },
   { id: 'F014552', file: 'micselect/micSelectData.ts', has: 'how far a 94 dB SPL reference signal sits above the mic’s own noise', gone: 'Sensitivity and self-noise combined' },
-  { id: 'F084732', file: 'roomdesign/roomModel.ts', has: 'Class A under ASTM E84', gone: 'UL 94' },
+  { id: 'F084732', file: 'roomdesign/roomModel.ts', has: 'Class A rating under ASTM E84', gone: 'UL 94' },
   { id: 'F087585', file: 'wave/modules/modWaveA.tsx', has: 'the breeze does carry sound', gone: 'the breeze cannot carry it anywhere' },
   { id: 'F087647', file: 'wave/modules/modWaveA.tsx', has: 'A room mic for the kick drum ends up parked at a NODE', gone: "'A kick drum mic ends up parked" },
 ];

@@ -48,7 +48,7 @@ export const M09_WEDGES: Wedge[] = [
     p: { x: KIT_FILL.x, y: KIT_FLOOR_Y, z: KIT_FILL.z },
     lift: 150,
     faces: KIT_FILL.faces,
-    note: 'Below and behind the side mic: a pattern’s null can face it if you tilt the mic or change its pattern — while it still looks across at the snare.',
+    note: 'Below the side mic and off to one side: a pattern’s null can face it if you tilt the mic or change its pattern — while it still looks across at the snare.',
     prov: { kind: 'illustrative', reason: 'a typical stage layout (M01’s position); no source gives it' },
   },
   {

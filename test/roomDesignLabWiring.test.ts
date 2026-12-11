@@ -250,7 +250,8 @@ describe('colour, honesty and words', () => {
     assert.match(model, /FFP2\/N95 mask/);
     assert.match(model, /smoke detector, sprinkler head or light fixture/);
     assert.match(model, /check for pipes and wiring before drilling/);
-    assert.match(model, /Class A under ASTM E84/);
+    assert.match(model, /Class A rating under ASTM E84 alone does not prove it safe/);
+    assert.match(model, /room fire test \(NFPA 286/);
     const review = strip(read(`${LAB}modules/modReview.tsx`));
     assert.match(review, /<RoomPlanView[^>]*edit="none"/, 'the Review carries a read-only mini plan');
     assert.match(review, /tag=\{i === firstCheck \? 'TRY FIRST' : undefined\}/);

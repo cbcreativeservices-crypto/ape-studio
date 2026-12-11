@@ -498,7 +498,7 @@ const copy: Partial<LessonCopy> = {
     prompt: 'The player’s wedge stays where they need it. Turn the MIC (AIM) or change its PATTERN until the wedge sits in the rejection — while the mic still points at the oboe.',
     activityDone: 'done — the wedge sat in a null by your aim or pattern',
     deepNull: 'On this simplified pattern a null looks infinitely deep. Real microphones reject far less there, and often least at low frequencies. Use the null to aim, not to promise silence.',
-    cardioidReveal: 'What you just saw: a cardioid rejects most directly behind (180°). In front of the player and aimed back at the oboe, its rear faces the audience side — the wedge, down on the floor, sits below that line, so tilting the mic matters as much as turning it.',
+    cardioidReveal: 'What you just saw: a cardioid rejects most directly behind (180°). In front of the player and aimed back at the oboe, its rear faces the audience side — the wedge, down on the floor, sits below that line. On this stage no tilt brings it into a cardioid’s null: try a supercardioid or hypercardioid, whose nulls sit nearer the wedge.',
     shieldNote: 'The player’s body and the oboe can reflect stage sound into the front of a mic aimed at them — the free-field pattern (measured with nothing nearby) cannot show that. Listen with the monitors on.',
     studioId: 'ob.ctx.studio',
     studioPrompt: 'A studio session, a solo oboe, a good room: what is the mic’s job?',

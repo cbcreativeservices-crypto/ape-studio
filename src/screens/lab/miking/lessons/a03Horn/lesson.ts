@@ -587,7 +587,7 @@ export const A03_LESSON: Lesson = {
       { id: 'mic', label: 'Mic type', kind: 'choice', choices: ['small dynamic, cardioid', 'small condenser', 'ribbon, figure-8', 'large condenser', 'other'] },
       { id: 'zone', label: 'Starting position you tried (front or bell side)', kind: 'text' },
       { id: 'distance', label: 'Distance, from the bell or the horn', kind: 'text' },
-      { id: 'aim', label: 'Aim, and where the monitors sit off it', kind: 'text' },
+      { id: 'aim', label: 'Aim, and the angle from it to each monitor', kind: 'text' },
       { id: 'notes', label: 'What you heard (tendencies, in words)', kind: 'text' },
     ],
   },

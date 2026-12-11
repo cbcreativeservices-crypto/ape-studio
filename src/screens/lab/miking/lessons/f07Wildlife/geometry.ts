@@ -50,7 +50,7 @@ const PARTS: Part[] = [
   { id: 'canopy', mark: { as: ['bird'] }, label: 'the woodland edge', short: 'trees', role: 'The trees where the bird calls: their leaves move in the wind, and the edge reflects a little.', prov: SITE, variants: ['bird'] },
   { id: 'flock', label: 'the flock in flight', short: 'flock', role: 'Many birds moving fast across a wide field: a narrow dish cannot follow them; a shotgun or a wider pickup copes better.', moving: true, prov: SITE, variants: ['flock'] },
   { id: 'hedge', label: 'the hedgerow', short: 'hedgerow', role: 'Shelter for birds — and the far edge of the open ground.', prov: SITE, variants: ['flock'] },
-  { id: 'animal', label: 'a large animal, far off', short: 'animal', role: 'A low, deep call from far away: little help from a small dish at such long wavelengths. Keep your distance; never approach to shorten it.', prov: SITE, variants: ['distant'] },
+  { id: 'animal', label: 'a large animal, far off', short: 'animal', role: 'A bison’s low, deep call from far away: little help from a small dish at such long wavelengths. Never approach to shorten the distance — and from a bear or a wolf, 70 m would be too close.', prov: SITE, variants: ['distant'] },
 ];
 
 const REGIONS: RadiatingRegion[] = [

@@ -19,7 +19,7 @@ const SECTION_CARDS = (
       <Point title="A CLOSE DYNAMIC">High level handled well and a predictable rejection: a rugged stage choice. Aimed straight into a bell it can sound narrow or aggressive — angle it a little off.</Point>
       <Point title="A CONDENSER AT A DISTANCE">Detail and a natural section image where the stage level and the feedback margin allow. Needs phantom power; check its peak handling on the loudest passage.</Point>
       <Point title="A CLIP-ON MIC">The distance stays steady as the player moves, with strong separation — but a close, smaller view, handling noise and a cable to secure.</Point>
-      <Point title="A SUPERCARDIOID">Tighter at the front than a cardioid; its least-sensitive directions sit off its rear, with a small lobe straight behind — place wedges there, not dead behind.</Point>
+      <Point title="A SUPERCARDIOID">Tighter at the front than a cardioid. It hears a little straight behind; its least-sensitive directions sit to each side of that. Place wedges in those directions, not straight behind.</Point>
     </Card>
     <Body>For the section view, a pair: matched cardioids together (X/Y), two cardioids 17 cm apart at 110°, or spaced omnis.</Body>
     {ARRAY_CARDS}

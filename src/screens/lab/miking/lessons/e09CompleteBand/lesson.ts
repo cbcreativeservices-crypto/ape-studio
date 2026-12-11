@@ -161,7 +161,7 @@ const scenarios: MikingScenario[] = [
     correct: 'Its best place moves off the mic’s back',
     explain: 'A cardioid rejects most straight behind; a supercardioid’s nulls sit to either side of straight behind, with a little pickup directly behind. Place the wedge by the real pattern.',
     why: {
-      'Nothing: they reject the same direction': 'Their nulls are at different angles — the reason the lesson says the monitor angles differ.',
+      'Nothing: they reject the same direction': 'Their nulls are at different angles, so the best place for the wedge differs too.',
       'The wedge can now face the mic’s front': 'No pattern rejects its front: that is where it hears most.',
     },
   },

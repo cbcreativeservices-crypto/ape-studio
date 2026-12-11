@@ -880,7 +880,7 @@ describe('review 2: count lines read as sentences, and words are true', () => {
   it('"to be confirmed" is said to be printed as a question only when that is true', () => {
     assert.equal(SP_TBC_PRINTED, 'To be confirmed is printed as a question when your band or another provider brings the item. For an item the venue brings, the venue already knows.');
     assert.ok(SP_PHANTOM_HINT.endsWith(SP_TBC_PRINTED));
-    assert.match(SP_PHANTOM_HINT, /Not required: it works with or without it\. Do not apply: phantom power could damage it or cause noise/);
+    assert.match(SP_PHANTOM_HINT, /Not required: it does not need phantom power\. Do not apply: phantom power could damage it or cause noise/);
     // and it IS true: the venue's unknown is not asked, the band's is
     const venue = four();
     assert.ok(!spOpenIssues(spReview(venue)).here.some((i) => /Keys/.test(i.text)), 'the venue’s keys DI is not printed as a question');

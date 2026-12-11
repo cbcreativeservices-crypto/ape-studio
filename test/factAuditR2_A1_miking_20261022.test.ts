@@ -17,7 +17,7 @@ const PINS: { id: string; file: string; now: string; gone: string }[] = [
   { id: 'F018572', file: 'a08aClarinet/lesson.ts', now: 'about two dozen tone holes', gone: 'about twenty tone holes' },
   { id: 'F019567', file: 'a09bBassoon/lesson.ts', now: "'Closer to the reed, at the first open hole'", gone: 'Farther down the tube, at the first open hole' },
   { id: 'F019631', file: 'a09bBassoon/lesson.ts', now: 'so the source moves down the long joint, around the boot and up the wing joint as the pitch rises', gone: 'so the source moves down the instrument as the pitch rises' },
-  { id: 'F020252', file: 'a11Accordion/geometry.ts', now: 'no cardioid’s or supercardioid’s null reaches it', gone: 'no pattern’s null reaches it' },
+  { id: 'F020252', file: 'a11Accordion/geometry.ts', now: 'with the mic on the accordion, a cardioid’s null misses it, but a supercardioid’s can face it', gone: 'no pattern’s null reaches it' },
   { id: 'F021043', file: 'a12Organ/lesson.ts', now: 'some guides round the spacing to about six inches (15 cm)', gone: 'CORRECTIONS_LOG ORG-02' },
   { id: 'F021269', file: 'b01RadioHost/lesson.ts', now: 'related pickup problems', gone: 'related routing problems' },
   { id: 'F022017', file: 'b02NewsAnchor/lesson.ts', now: "observation: 'A low desk mic sounds hollow'", gone: 'A raised desk mic sounds hollow' },

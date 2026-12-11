@@ -69,7 +69,7 @@ export const A02_COPY: Partial<LessonCopy> = {
     prompt: 'The player’s wedge stays where they need it — beyond the slide’s reach. Turn the MIC (AIM) or change its PATTERN until the wedge sits in the rejection — while the mic still points at the bell.',
     activityDone: 'done — the wedge sat in a null by your aim or pattern',
     deepNull: 'On this simplified pattern a null looks infinitely deep. Real microphones reject far less there, and often least at low frequencies — and a trombone’s lows are strong. Use the null to aim, not to promise silence.',
-    cardioidReveal: 'What you just saw: a cardioid rejects most directly behind (180°). A mic beside the bell, aimed across it, has its rear toward the audience side — the wedge, down on the floor in front, sits below and to the side of that line, so tilting the mic matters as much as turning it.',
+    cardioidReveal: 'What you just saw: a cardioid rejects most directly behind (180°). A mic beside the bell, aimed across it, has its rear toward the audience side — the wedge, down on the floor in front, sits below and to the side of that line. On this stage no tilt brings it into a cardioid’s null: try a supercardioid or hypercardioid, whose nulls sit nearer the wedge.',
     shieldNote: 'The bell and the player reflect stage sound too, and the free-field pattern cannot show that. Listen with the monitors on.',
     studioId: 'tb.ctx.studio',
     studioPrompt: 'A studio overdub, one trombone, a large and good-sounding room: what is a fair plan?',
