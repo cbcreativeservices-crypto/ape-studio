@@ -728,6 +728,12 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-12-11 10:52 · ccode · 7d6b2380
+changed: Glossary search: "7.1" found; "Search where?" popup in a narrowed list (owner 2026-12-11) [MD:D94]
+affects other side: nothing to adjust (app JS only, rides OTA 23). FYI: search now matches numbers mid-name; the glossary lacks names for 48k / 48 kHz, XLR-3, -18 dBFS, 24-bit (brief Downloads/2026-12-11_FOR_COMP_A_GLOSSARY_SEARCH_NUMBERS.zip)
+needs: optional "Also called" additions from that brief, your call, no rush [MD:D94]
+
+
 ### 2026-12-10 12:40 · ccode · 651bbd52
 changed: Merge skia-pathbuilder-migration: ~6,600 deprecated Skia path calls now use Skia.PathBuilder (owner go 2026-12-10; Pixel before/after of 51 screens shows no drawing difference; memory no higher) [MD:D91]
 affects other side: nothing (app JS only, rides the next OTA)
