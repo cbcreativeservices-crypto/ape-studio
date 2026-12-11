@@ -393,7 +393,7 @@ describe('checker corrections (owner 2026-11-25, round 2)', () => {
     assert.equal(basstrapOutline(v, 3, 0.6, 0.3), null);
     const t = { ...basstrapAt({ ...d0.room, vertices: v }, 0) };
     assert.notEqual(moveTreatment(t, v[3], { vertices: v }).wall, 3);
-    assert.match(read(`${RD}modules/modTreatment.tsx`), /!have\.has\(i\) && !isReflexVertex\(room\.vertices, i\)/);
+    assert.match(read(`${RD}modules/modTreatment.tsx`), /\.filter\(\(i\) => !isReflexVertex\(room\.vertices, i\)\)/);
     for (const shape of ['rect', 'angled', 'curved'] as const) {
       const r = shapeVertices(shape, 4, 5);
       assert.ok(r.every((_, i) => !isReflexVertex(r, i)), shape);

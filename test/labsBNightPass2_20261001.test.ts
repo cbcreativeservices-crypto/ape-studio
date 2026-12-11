@@ -112,7 +112,9 @@ test('room design: save wording stays neutral until the tier is known', () => {
 test('room design: a duplicate ADD selects the item already there', () => {
   const s = read('src/screens/lab/roomdesign/modules/modTreatment.tsx');
   assert.match(s, /const twin = design\.treatment\.find\(\(x\) => sameSpot\(x, t\)\);/);
-  assert.equal(s.match(/selectAdded\(t\);/g)?.length, 2);
+  // ABSORB NEXT only: the kind buttons became toggles (owner 2026-12-11) and
+  // select what they put in through toggle().
+  assert.equal(s.match(/selectAdded\(t\);/g)?.length, 1);
   assert.doesNotMatch(s, /\[\.\.\.ts, t\]\)\);\n\s*setSelId\(t\.id\);/);
 });
 

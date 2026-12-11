@@ -97,7 +97,9 @@ test('room plan: a corner drag cannot run away (the transform is held while drag
 test('room treatment: double taps never stack duplicates; ITEM ON/OFF flips the latest state', () => {
   const s = read('src/screens/lab/roomdesign/modules/modTreatment.tsx');
   assert.match(s, /setItems\(\(ts\) => \(ts\.some\(\(x\) => sameSpot\(x, t\)\) \? ts : \[\.\.\.ts, t\]\)\);/);
-  assert.match(s, /const taken = new Set\(ts\.filter\(\(t\) => t\.kind === 'basstrap'\)\.map\(\(t\) => t\.wall\)\);/);
+  // The kind buttons are toggles since 2026-12-11 (owner): judged on the LATEST
+  // list, so a double tap is in-then-out, never two traps per corner.
+  assert.match(s, /setItems\(\(ts\) => toggleKind\(ts, kind, make\)\);/);
   assert.match(s, /\{ \.\.\.t, enabled: !t\.enabled \}/);
 });
 

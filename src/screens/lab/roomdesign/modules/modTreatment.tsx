@@ -15,6 +15,8 @@ import { RoomRackLayout } from '../rackLayout';
 import { RoomPlanView, treatmentCentre } from '../RoomPlanView';
 import { Body, Caption, TrayButton, TrayHeading } from '../bits';
 import { PLAIN_TERMS } from '../../../../features/lab/plainTerms';
+import { confirmDialog } from '../../../../lib/confirm';
+import { clearTreatment, hasKind, RESET_TREATMENT, TOGGLE_HINT, toggleKind, type ToggleKind } from '../treatmentToggle';
 import {
   analyze,
   basstrapAt,
@@ -121,24 +123,35 @@ export function TreatmentModule({ ctx }: { ctx: RoomLabCtx }) {
     setItems((ts) => (ts.some((x) => sameSpot(x, t)) ? ts : [...ts, t]));
     selectAdded(t);
   };
+  /** In the room → tap takes every item of that kind out; not in the room →
+   *  it goes in (owner 2026-12-11). Judged on the LATEST list, so a fast
+   *  double tap is in-then-out, never two items stacked (bug pass 2026-10-01). */
+  const toggle = (kind: ToggleKind, make: (ts: Treatment[]) => Treatment[], first?: Treatment) => {
+    const adding = !hasKind(design.treatment, kind);
+    setItems((ts) => toggleKind(ts, kind, make));
+    if (adding && first) {
+      setSelId(first.id);
+      flashItem(first.id);
+    }
+  };
   const addTraps = () => {
-    const have = new Set(design.treatment.filter((t) => t.kind === 'basstrap').map((t) => t.wall));
     // Never on an outside (270 degree) corner (the alcove's inner one): a corner
     // trap cannot sit there. Four traps as before, so the RT60 (which reads
     // each trap's area, not its corner) is unchanged (checker 2026-11-25).
-    const fresh = room.vertices.map((_, i) => i).filter((i) => !have.has(i) && !isReflexVertex(room.vertices, i)).slice(0, 4).map((i) => basstrapAt(room, i));
-    if (fresh.length === 0) return;
-    // A double tap read the same stale corner set twice and put two traps in
-    // every corner — re-check against the latest list (bug pass 2026-10-01).
-    setItems((ts) => {
-      const taken = new Set(ts.filter((t) => t.kind === 'basstrap').map((t) => t.wall));
-      const add = fresh.filter((t) => !taken.has(t.wall));
-      return add.length ? [...ts, ...add] : ts;
-    });
-    setSelId(fresh[0].id);
-    flashItem(fresh[0].id);
+    const fresh = room.vertices.map((_, i) => i).filter((i) => !isReflexVertex(room.vertices, i)).slice(0, 4).map((i) => basstrapAt(room, i));
+    toggle('basstrap', () => fresh, fresh[0]);
   };
-  const addKind = (kind: Treatment['kind']) => {
+  const resetTreatment = () =>
+    confirmDialog(RESET_TREATMENT.title, RESET_TREATMENT.body, RESET_TREATMENT.yes, () => {
+      update(clearTreatment);
+      setSelId(null);
+      setFlash(null);
+    }, { destructive: true });
+  const kindButton = (label: string, kind: ToggleKind, onPress: () => void) => {
+    const inRoom = hasKind(design.treatment, kind);
+    return <TrayButton key={kind} label={`${inRoom ? '●' : '○'} ${label}`} tint={inRoom ? 'green' : 'amber'} onPress={onPress} />;
+  };
+  const addKind = (kind: ToggleKind) => {
     const lay = design.layouts[design.active] ?? design.layouts[0];
     const lis = lay.listener;
     const L = lay.speakers.find((s) => s.role === 'L') ?? lis;
@@ -164,11 +177,8 @@ export function TreatmentModule({ ctx }: { ctx: RoomLabCtx }) {
       // the room: the model has no rotation.
       t = goboBeside(room, lay);
     }
-    else t = { id: newId('tr'), kind: 'absorber', wall: 0, pos: 0.5, width: 0.6, height: 1.2, thickness: 0.1, z: 1.2, enabled: true };
-    // A double tap made two items in the same place (bug pass 2026-10-01);
-    // a second one goes in once the first has been dragged away.
-    setItems((ts) => (ts.some((x) => sameSpot(x, t)) ? ts : [...ts, t]));
-    selectAdded(t);
+    else return;
+    toggle(kind, () => [t], t);
   };
 
   const bezel: BezelItem[] = [
@@ -233,11 +243,15 @@ export function TreatmentModule({ ctx }: { ctx: RoomLabCtx }) {
           <TrayHeading>ADD TREATMENT</TrayHeading>
           <View style={styles.btnRow}>
             <TrayButton label={nextLabel} tint="green" onPress={addAtNextReflection} disabled={!next} />
-            <TrayButton label="BASS TRAPS IN THE CORNERS" onPress={addTraps} />
-            <TrayButton label="CEILING CLOUD" onPress={() => addKind('cloud')} />
-            <TrayButton label="RUG" onPress={() => addKind('rug')} />
-            <TrayButton label="DIFFUSER (REAR WALL)" onPress={() => addKind('diffuser')} />
-            <TrayButton label="FREESTANDING PANEL" onPress={() => addKind('gobo')} />
+            {kindButton('BASS TRAPS IN THE CORNERS', 'basstrap', addTraps)}
+            {kindButton('CEILING CLOUD', 'cloud', () => addKind('cloud'))}
+            {kindButton('RUG', 'rug', () => addKind('rug'))}
+            {kindButton('DIFFUSER (REAR WALL)', 'diffuser', () => addKind('diffuser'))}
+            {kindButton('FREESTANDING PANEL', 'gobo', () => addKind('gobo'))}
+          </View>
+          <Caption>{TOGGLE_HINT}</Caption>
+          <View style={styles.btnRow}>
+            <TrayButton label={RESET_TREATMENT.button} tint="dim" onPress={resetTreatment} disabled={design.treatment.length === 0} />
           </View>
           {/* G1 module 5 (lab fix round 2026-11-14): after the traps "TREATED
               stays 0/14" read as "it didn't work". TREATED counts reflection
@@ -295,6 +309,7 @@ export function TreatmentModule({ ctx }: { ctx: RoomLabCtx }) {
             <View style={styles.btnRow}>
               <TrayButton label="ALL OFF (COMPARE)" tint="dim" onPress={() => setItems((ts) => ts.map((t) => ({ ...t, enabled: false })))} />
               <TrayButton label="ALL ON" tint="dim" onPress={() => setItems((ts) => ts.map((t) => ({ ...t, enabled: true })))} />
+              <TrayButton label={RESET_TREATMENT.button} tint="dim" onPress={resetTreatment} />
             </View>
           ) : null}
         </View>
