@@ -18,7 +18,8 @@ import { buildCertificateHtml } from "./credentials/certificateHtml";
 export const REGISTRY_BASE = "https://www.proaudiotrainingacademy.com/registry/";
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-const CODE_RE = /^[0-9A-F]{8}$/;
+// 8 letters or digits: users.verify_code (e.g. HW8795JY) or the old first-8-hex code.
+const CODE_RE = /^[0-9A-Z]{8}$/;
 
 export type CertificateInput = {
   holderName: string | null;
