@@ -242,25 +242,147 @@ export function reachFinger(f: HandFrame, i: number, target: V3, dipRatio = DIP_
 export function reachThumb(f: HandFrame, target: V3, from: ThumbPose = THUMB_REST): { pose: ThumbPose; miss: number } {
   // A coarse sweep of the thumb's whole range first (the search is local),
   // then the best start refined; a natural thumb (near `from`) wins a tie.
-  const err = (p: ThumbPose) => len(sub(thumbJoints(f, p).joints[3], target));
+  const base = thumbBaseOf(f);
+  // (the refinement turns one angle at a time: a try that bends only the joints keeps the metacarpal's direction,
+  // so the last few directions are kept — the very same numbers, matched exactly)
+  const seen: { yaw: number; pitch: number; ax: { d0: V3; n: V3 } }[] = [];
+  const axesOf = (yaw: number, pitch: number) => {
+    for (const s of seen) if (Object.is(s.yaw, yaw) && Object.is(s.pitch, pitch)) return s.ax;
+    const ax = thumbAxes(base, yaw, pitch);
+    if (seen.length >= 6) seen.shift();
+    seen.push({ yaw, pitch, ax });
+    return ax;
+  };
+  const tip = (p: ThumbPose) => thumbTipAt(base, axesOf(p.yaw, p.pitch), p.mcp, p.ip);
+  const err = (p: ThumbPose) => len(sub(tip(p), target));
+  const [S0, S1, S2] = HAND.thumb.seg;
+  const G = sweepGrid();
+  const tx0 = target.x;
+  const ty0 = target.y;
+  const tz0 = target.z;
   let start = from;
   let e0 = err(from);
-  for (let a = -0.2; a <= 1.41; a += 0.2)
-    for (let b = -0.3; b <= 1.46; b += 0.25)
-      for (let m = 0; m <= 1.06; m += 0.35)
-        for (let q = 0; q <= 1.41; q += 0.35) {
-          const p = { yaw: a, pitch: b, mcp: m, ip: q };
-          const e = err(p) + 0.5 * (Math.abs(a - from.yaw) + Math.abs(b - from.pitch));
-          if (e < e0) {
-            e0 = e;
-            start = p;
-          }
+  // (the same poses in the same order as a plain sweep of `tip`, and the same sums in the same order, with each
+  // joint worked out once for the loops it does not depend on — the metacarpal's direction per yaw and pitch, the
+  // second joint per MCP flexion — and the grid's sines and cosines taken once per run of the app)
+  for (const A of G.ab) {
+    const pen = 0.5 * (Math.abs(A.a - from.yaw) + Math.abs(A.b - from.pitch));
+    // (a pose that surely cannot beat the best so far is passed over before its exact distance is taken; every
+    // pose that could win is compared exactly as before — e0 only falls, so a whole block can be passed over)
+    if (pen >= e0) continue;
+    const { d0, n } = thumbAxesDir(base, A.dx, A.dy, A.dz);
+    const at1 = add(base.c, mul(add(mul(d0, G.c0), mul(n, G.s0)), S0));
+    // (the pad lies within the remaining bones' length of a joint — each bone a unit direction times its length —
+    // so a joint that far beyond reach of a better pose rules out every pose after it; generous margins)
+    if (beyondReach(at1, target, S1 + S2, e0 - pen)) continue;
+    for (const M of G.m) {
+      const at2 = add(at1, mul(add(mul(d0, M.c), mul(n, M.s)), S1));
+      if (beyondReach(at2, target, S2, e0 - pen)) continue;
+      for (const Q of M.q) {
+        if (pen >= e0) continue;
+        const px = at2.x + (d0.x * Q.c + n.x * Q.s) * S2;
+        const py = at2.y + (d0.y * Q.c + n.y * Q.s) * S2;
+        const pz = at2.z + (d0.z * Q.c + n.z * Q.s) * S2;
+        const ex = px - tx0;
+        const ey = py - ty0;
+        const ez = pz - tz0;
+        const lim = e0 - pen;
+        const l = lim * (1 + 1e-6) + 1e-9;
+        if (ex * ex + ey * ey + ez * ez > l * l) continue;
+        const e = Math.hypot(ex, ey, ez) + pen;
+        if (e < e0) {
+          e0 = e;
+          start = { yaw: A.a, pitch: A.b, mcp: M.m, ip: Q.q };
         }
-  return refineThumb(f, target, start);
+      }
+    }
+  }
+  return refineThumb(f, target, start, tip);
 }
 
-function refineThumb(f: HandFrame, target: V3, from: ThumbPose): { pose: ThumbPose; miss: number } {
-  const err = (p: ThumbPose) => len(sub(thumbJoints(f, p).joints[3], target));
+/** The coarse sweep's grid — the very values the loops `a += 0.2`, `b += 0.25`, `m += 0.35`, `q += 0.35` step
+ *  through — with their sines and cosines, made once. */
+type SweepGrid = {
+  ab: { a: number; b: number; dx: number; dy: number; dz: number }[];
+  m: { m: number; c: number; s: number; q: { q: number; c: number; s: number }[] }[];
+  c0: number;
+  s0: number;
+};
+let grid: SweepGrid | null = null;
+function sweepGrid(): SweepGrid {
+  if (grid) return grid;
+  const ab: SweepGrid['ab'] = [];
+  for (let a = -0.2; a <= 1.41; a += 0.2)
+    for (let b = -0.3; b <= 1.46; b += 0.25) ab.push({ a, b, dx: Math.cos(a) * Math.cos(b), dy: -Math.sin(a) * Math.cos(b), dz: -Math.sin(b) });
+  const ms: SweepGrid['m'] = [];
+  for (let m = 0; m <= 1.06; m += 0.35) {
+    const phi1 = 0 + 0 + m;
+    const q: SweepGrid['m'][number]['q'] = [];
+    for (let qq = 0; qq <= 1.41; qq += 0.35) q.push({ q: qq, c: Math.cos(phi1 + qq), s: Math.sin(phi1 + qq) });
+    ms.push({ m, c: Math.cos(phi1), s: Math.sin(phi1), q });
+  }
+  grid = { ab, m: ms, c0: Math.cos(0 + 0), s0: Math.sin(0 + 0) };
+  return grid;
+}
+
+/**
+ * The thumb's pad, `thumbJoints(f, p).joints[3]`, in three parts — its base, its metacarpal's direction and bend
+ * plane, then the joints — with the same sums in the same order, without building the whole digit. The thumb
+ * searches take it millions of times on a hand's first fit (the Acoustic Guitar lesson stopped the app for
+ * ≈ 3.5 min on its first visit, 2026-12-10); the drawn joints still come from thumbJoints (a test holds the two
+ * to the same numbers).
+ */
+type ThumbBase = { f: HandFrame; c: V3; toPalm: V3; flip: V3 };
+function thumbBaseOf(f: HandFrame): ThumbBase {
+  const T = HAND.thumb;
+  const c = inFrame(f, T.cmc.x, T.cmc.y, T.cmc.z);
+  return { f, c, toPalm: sub(inFrame(f, 70, 0, -16), c), flip: mul(f.z, -1) };
+}
+function thumbAxes(B: ThumbBase, yaw: number, pitch: number): { d0: V3; n: V3 } {
+  return thumbAxesDir(B, Math.cos(yaw) * Math.cos(pitch), -Math.sin(yaw) * Math.cos(pitch), -Math.sin(pitch));
+}
+function thumbAxesDir(B: ThumbBase, x: number, y: number, z: number): { d0: V3; n: V3 } {
+  const d0 = unit(dirIn(B.f, x, y, z));
+  const n = sub(B.toPalm, mul(d0, dot(B.toPalm, d0)));
+  return { d0, n: len(n) < 1e-6 ? B.flip : unit(n) };
+}
+function thumbTipAt(B: ThumbBase, ax: { d0: V3; n: V3 }, mcp: number, ip: number): V3 {
+  const T = HAND.thumb;
+  let at = B.c;
+  let phi = 0;
+  const bends = [0, mcp, ip];
+  for (let k = 0; k < 3; k++) {
+    phi += bends[k];
+    const d = add(mul(ax.d0, Math.cos(phi)), mul(ax.n, Math.sin(phi)));
+    at = add(at, mul(d, T.seg[k]));
+  }
+  return at;
+}
+/** (for the tests) the thumb's pad as the searches take it */
+export function thumbTipForTest(f: HandFrame, p: ThumbPose): V3 {
+  const B = thumbBaseOf(f);
+  return thumbTipAt(B, thumbAxes(B, p.yaw, p.pitch), p.mcp, p.ip);
+}
+
+/** Whether the distance from `a` to `b` is certainly more than `lim`: the margin is far above rounding, so a
+ *  pose this passes over could never have compared smaller. (`lim` ≤ 0: no distance is below it.) */
+/** Whether every point within `rest` of the joint `j` is certainly more than `lim` from `b` (the bones' unit
+ *  directions are allowed 0.1 % over 1, far above rounding). */
+function beyondReach(j: V3, b: V3, rest: number, lim: number): boolean {
+  return Math.hypot(j.x - b.x, j.y - b.y, j.z - b.z) - rest * 1.001 - 1e-6 > lim * (1 + 1e-6) + 1e-9;
+}
+
+function surelyFarther(a: V3, b: V3, lim: number): boolean {
+  if (lim <= 0) return true;
+  const dx = a.x - b.x;
+  const dy = a.y - b.y;
+  const dz = a.z - b.z;
+  const l = lim * (1 + 1e-6) + 1e-9;
+  return dx * dx + dy * dy + dz * dz > l * l;
+}
+
+function refineThumb(f: HandFrame, target: V3, from: ThumbPose, tip: (p: ThumbPose) => V3 = (p) => thumbTipForTest(f, p)): { pose: ThumbPose; miss: number } {
+  const err = (p: ThumbPose) => len(sub(tip(p), target));
   let best = { ...from };
   let e = err(best);
   const steps = [0.3, 0.15, 0.07, 0.03, 0.012];
@@ -274,7 +396,9 @@ function refineThumb(f: HandFrame, target: V3, from: ThumbPose): { pose: ThumbPo
           p.pitch = clamp(p.pitch, -0.35, 1.45);
           p.mcp = clamp(p.mcp, LIMITS.thumbMcp[0], LIMITS.thumbMcp[1]);
           p.ip = clamp(p.ip, LIMITS.thumbIp[0], LIMITS.thumbIp[1]);
-          const ee = err(p);
+          const t = tip(p);
+          if (surelyFarther(t, target, e - 1e-4)) continue;
+          const ee = len(sub(t, target));
           if (ee < e - 1e-4) {
             best = p;
             e = ee;
