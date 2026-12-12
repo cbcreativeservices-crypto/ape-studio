@@ -728,6 +728,12 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-12-11 18:34 · ccode · 25984069
+changed: Glossary: no "Suggest as a new term" inside a narrowed list (Pixel check of 7d6b2380) [MD:D94]
+affects other side: nothing (app JS only, rides OTA 23)
+needs: nothing new (the optional name additions of 7d6b2380 still stand) [MD:D94]
+
+
 ### 2026-12-11 18:32 · ccode · 208dc923
 changed: Miking figures: the thumb search finds the same hands about 10x faster, so the Acoustic Guitar lesson no longer stops the app for minutes on its first visit (Pixel 2026-12-10: ~3.5 min; guitar solve 20.7 s -> 2.35 s in Node, output identical) [MD:D91]
 affects other side: nothing (app JS only, rides the next OTA)
