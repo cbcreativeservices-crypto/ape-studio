@@ -728,10 +728,34 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-12-11 18:32 · ccode · 208dc923
+changed: Miking figures: the thumb search finds the same hands about 10x faster, so the Acoustic Guitar lesson no longer stops the app for minutes on its first visit (Pixel 2026-12-10: ~3.5 min; guitar solve 20.7 s -> 2.35 s in Node, output identical) [MD:D91]
+affects other side: nothing (app JS only, rides the next OTA)
+needs: nothing
+
+
 ### 2026-12-11 10:52 · ccode · 7d6b2380
 changed: Glossary search: "7.1" found; "Search where?" popup in a narrowed list (owner 2026-12-11) [MD:D94]
 affects other side: nothing to adjust (app JS only, rides OTA 23). FYI: search now matches numbers mid-name; the glossary lacks names for 48k / 48 kHz, XLR-3, -18 dBFS, 24-bit (brief Downloads/2026-12-11_FOR_COMP_A_GLOSSARY_SEARCH_NUMBERS.zip)
 needs: optional "Also called" additions from that brief, your call, no rush [MD:D94]
+
+
+### 2026-12-11 10:04 · ccode · 4e8ba0cd
+changed: Production labs: safety, minor-consent and rights blockers must be fixed, never accepted (owner 2026-12-11, review 13-52)
+affects other side: <FILL — what A (backend) must re-read or adjust, or "nothing">
+needs: <FILL — what you need from A, or "nothing">
+
+
+### 2026-12-11 09:44 · ccode · 899bf35b
+changed: Lab text review steps 1-2: 7 safety text fixes + monitor-null truth test (owner go 2026-12-11)
+affects other side: <FILL — what A (backend) must re-read or adjust, or "nothing">
+needs: <FILL — what you need from A, or "nothing">
+
+
+### 2026-12-11 09:26 · ccode · 10fba56a
+changed: Room Design treatment: item buttons toggle off, RESET TREATMENT with confirm (owner 2026-12-11)
+affects other side: <FILL — what A (backend) must re-read or adjust, or "nothing">
+needs: <FILL — what you need from A, or "nothing">
 
 
 ### 2026-12-10 12:40 · ccode · 651bbd52
