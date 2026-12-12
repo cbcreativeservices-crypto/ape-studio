@@ -1427,6 +1427,18 @@ export function FlashcardsScreen({ navigation, route }: Props) {
     async (id: string) => {
       const req = ++openTermReqRef.current;
       setTermList(null);
+      // A term that is IN the deck opens AS ITS CARD (owner 2026-12-12): the
+      // viewer below shows two sections and closed back to the list's deck, so
+      // a term picked from ALL could never be reviewed section by section.
+      // The deck now stays on that card, term face up, every section a tap away.
+      const deckPos = deck.findIndex((it) => it.id === id);
+      if (deckPos !== -1) {
+        setLinkedTerm(null);
+        revealedCurrent.current = false;
+        setIdx(deckPos);
+        setLevel(0);
+        return;
+      }
       const local = (items ?? []).find((it) => it.id === id);
       if (local) {
         setLinkedTerm(local);
@@ -1447,7 +1459,7 @@ export function FlashcardsScreen({ navigation, route }: Props) {
       if (it) setLinkedTerm(it);
       else notify("Couldn't open that term", failed ? 'Check your connection and try again.' : 'Please try again in a moment.');
     },
-    [items],
+    [items, deck],
   );
   /** Closing the viewer also cancels a fetch still in flight, so it cannot
    *  reopen the viewer the learner just closed. */
