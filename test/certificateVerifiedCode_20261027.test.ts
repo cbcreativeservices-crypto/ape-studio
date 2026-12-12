@@ -133,10 +133,15 @@ describe('certificate verifiedCode path — the website code page (D15)', () => 
     );
   });
 
-  test('ignored unless the code is exactly 8 hex characters', () => {
+  test('ignored unless the code is exactly 8 letters or digits', () => {
     const closed = buildCertificateHtml(CODE_FIELDS);
-    for (const bad of ['', 'F8461FB', 'F8461FBF0', 'G8461FBF', 'F846 1FBF', '<b>8461F</b>']) {
+    for (const bad of ['', 'F8461FB', 'F8461FBF0', 'F846-1FB', 'F846 1FBF', '<b>8461F</b>']) {
       assert.equal(buildCertificateHtml(CODE_FIELDS, { verifiedCode: bad }), closed, `accepted ${JSON.stringify(bad)}`);
     }
+  });
+
+  test('a users.verify_code (letters past F) draws the certificate (owner 2026-12-11)', () => {
+    const h = buildCertificateHtml(CODE_FIELDS, { verifiedCode: 'hw8795jy' });
+    assert.ok(h.includes('<div class="qr-code-value">HW8795JY</div>'));
   });
 });

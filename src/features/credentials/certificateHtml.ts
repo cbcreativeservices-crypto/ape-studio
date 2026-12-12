@@ -64,7 +64,9 @@ const VERIFY_BASE = 'https://www.proaudiotrainingacademy.com/registry/';
 const VERIFY_HOST = 'proaudiotrainingacademy.com/registry';
 const VERIFY_CODE_BASE = 'https://www.proaudiotrainingacademy.com/verify/';
 const VERIFY_CODE_HOST = 'proaudiotrainingacademy.com/verify';
-const SHORT_CODE = /^[0-9A-F]{8}$/;
+// 8 letters or digits: the printed code is users.verify_code (e.g. HW8795JY), not only the
+// old first-8-hex of the QR token (owner 2026-12-11: /verify showed no certificate image).
+const SHORT_CODE = /^[0-9A-Z]{8}$/;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const QR_QUIET_ZONE = 4;
 const QR_SIZE_PX = 108;
