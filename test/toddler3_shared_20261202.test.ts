@@ -78,8 +78,9 @@ describe('R3 — the AUDIO OUTPUT · ON hint is true for every setting', () => {
       'Shake to mute · mutes itself after 20 min untouched or when the app restarts',
     );
     assert.equal(
+      // The keep-on box also keeps output on when leaving (owner 2026-12-11).
       audioOnHint({ muteOnLeaveOn: true, idleBypass: true, idleMin: 20 }),
-      'Shake to mute · mutes itself when you leave the app or when the app restarts',
+      'Shake to mute · mutes itself when the app restarts',
     );
     assert.equal(
       audioOnHint({ muteOnLeaveOn: false, idleBypass: true, idleMin: 20 }),

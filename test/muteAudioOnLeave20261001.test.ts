@@ -78,10 +78,21 @@ describe('leaving the app', () => {
     assert.equal(panicMute.mock.callCount(), 0);
   });
 
+  it('ON with "Keep audio on for this session" ticked → every sound stops, output stays on (owner 2026-12-11: "Sound mutes anyway")', () => {
+    const panicMute = mock.fn();
+    const stopAllSound = mock.fn();
+    assert.equal(leave.onLeaveApp(true, { panicMute, stopAllSound }, true), 'stopSound');
+    assert.equal(stopAllSound.mock.callCount(), 1);
+    assert.equal(panicMute.mock.callCount(), 0);
+    // Unticked, ON still mutes (third argument defaults to false).
+    assert.equal(leave.onLeaveApp(true, { panicMute, stopAllSound }, false), 'mute');
+  });
+
   it('the gate routes background through the setting', () => {
     const g = code('src/features/audio/AudioOutputGate.tsx');
     const bg = g.slice(g.indexOf("state === 'background'"), g.indexOf("state === 'active'"));
-    assert.match(bg, /onLeaveApp\(muteOnLeaveEnabled\(\),\s*\{\s*panicMute:\s*panicMuteAudio,\s*stopAllSound\s*\}\)/);
+    assert.match(bg, /onLeaveApp\(muteOnLeaveEnabled\(\),\s*\{\s*panicMute:\s*panicMuteAudio,\s*stopAllSound\s*\},\s*isIdleBypass\(\)\)/);
+    assert.doesNotMatch(bg, /stopAllSound\s*\}\)/, 'every leave path passes the keep-on box');
     assert.doesNotMatch(bg, /disableAudioOutput\s*\(/);
   });
 

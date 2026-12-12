@@ -431,11 +431,11 @@ export function AudioOutputGate({ children }: { children: React.ReactNode }) {
         const sheetMs = systemSheetMsLeft();
         if (sheetMs > 0) {
           setTimeout(() => {
-            if (AppState.currentState !== 'active') onLeaveApp(muteOnLeaveEnabled(), { panicMute: panicMuteAudio, stopAllSound });
+            if (AppState.currentState !== 'active') onLeaveApp(muteOnLeaveEnabled(), { panicMute: panicMuteAudio, stopAllSound }, isIdleBypass());
           }, sheetMs);
           return;
         }
-        onLeaveApp(muteOnLeaveEnabled(), { panicMute: panicMuteAudio, stopAllSound });
+        onLeaveApp(muteOnLeaveEnabled(), { panicMute: panicMuteAudio, stopAllSound }, isIdleBypass());
         return;
       }
       if (

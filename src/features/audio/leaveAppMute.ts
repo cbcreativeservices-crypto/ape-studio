@@ -74,12 +74,20 @@ export type LeaveAction = 'mute' | 'stopSound';
 /**
  * What leaving the app does. Both branches stop every sound; only 'mute'
  * locks the output gate as well.
+ *
+ * `keepOn` = the enable popup's "Keep audio on for this session" box is ticked
+ * (owner 2026-12-11, on the Pixel: "Sound mutes anyway"). The box promises
+ * "audio stays on until you mute it", but leaving the app still muted, and on
+ * Android a system window over the app (the share sheet, the screen-recording
+ * prompt) reads as leaving. Ticked: every sound still stops (nothing plays
+ * behind the user), and audio output stays on for when they come back.
  */
 export function onLeaveApp(
   muteOnLeaveOn: boolean,
   fx: { panicMute: () => void; stopAllSound: () => void },
+  keepOn = false,
 ): LeaveAction {
-  if (muteOnLeaveOn) {
+  if (muteOnLeaveOn && !keepOn) {
     fx.panicMute();
     return 'mute';
   }
@@ -104,7 +112,8 @@ export function enableAudioBody(muteOnLeaveOn: boolean): string {
 export function audioOnHint(opts: { muteOnLeaveOn: boolean; idleBypass: boolean; idleMin: number }): string {
   const when: string[] = [];
   if (!opts.idleBypass) when.push(`after ${opts.idleMin} min untouched`);
-  if (opts.muteOnLeaveOn) when.push('when you leave the app');
+  // The keep-on box also keeps output on when they leave (onLeaveApp keepOn).
+  if (opts.muteOnLeaveOn && !opts.idleBypass) when.push('when you leave the app');
   when.push('when the app restarts');
   const list =
     when.length === 1
@@ -118,4 +127,4 @@ export function audioOnHint(opts: { muteOnLeaveOn: boolean; idleBypass: boolean;
 /** Settings row copy. */
 export const MUTE_ON_LEAVE_LABEL = 'Mute audio when I leave the app';
 export const MUTE_ON_LEAVE_HINT =
-  'On: switching apps or locking the phone turns audio output off, and you re-enable it when you come back. Off: any sound that is playing stops when you leave, but audio output stays on for when you return (it still turns itself off after 20 minutes untouched).';
+  'On: switching apps or locking the phone turns audio output off, and you re-enable it when you come back (not when you ticked "Keep audio on for this session"). Off: any sound that is playing stops when you leave, but audio output stays on for when you return (it still turns itself off after 20 minutes untouched).';
