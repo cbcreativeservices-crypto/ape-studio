@@ -154,3 +154,12 @@ describe('A. a search in a narrowed list asks where to search', () => {
     assert.match(SCREEN, /const SEARCH_WHERE_TITLE = 'Search where\?';/);
   });
 });
+
+describe('A2. no "Suggest as a new term" inside a narrowed list (Pixel check 2026-12-11)', () => {
+  it('the suggestion shows only after a search of every term', () => {
+    assert.match(
+      SCREEN,
+      /\{search\.trim\(\) && !\(filter === 'topic' \? selTopicId != null : filter !== 'all'\) \? \(\n\s*<Pressable\n\s*onPress=\{\(\) => sendFeedback\('term', search\.trim\(\), \{ screen: 'Glossary' \}\)\}/,
+    );
+  });
+});

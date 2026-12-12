@@ -4771,7 +4771,10 @@ ${COPY.glossaryFreeAllowance}`,
                     <StudioButton label={SEARCH_ALL_INSTEAD} variant="secondary" small onPress={searchAllTerms} />
                   </View>
                 ) : null}
-                {search.trim() ? (
+                {/* "Suggest as a new term" only after a search of EVERY term: in a
+                    narrowed list the term may well exist (Pixel check 2026-12-11,
+                    "7.1" in Recent offered to suggest 7.1). */}
+                {search.trim() && !(filter === 'topic' ? selTopicId != null : filter !== 'all') ? (
                   <Pressable
                     onPress={() => sendFeedback('term', search.trim(), { screen: 'Glossary' })}
                     accessibilityRole="button"
