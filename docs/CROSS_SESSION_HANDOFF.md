@@ -728,6 +728,42 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-12-13 13:30 · ccode · bc86d81b
+changed: Guitar players: the fretting arm passes behind the neck (only the fingers come over the fingerboard), and the guitar-family hands are solved ahead and shipped, so the Acoustic Guitar lesson's first visit no longer waits ~17 s for its player (owner 2026-12-13) [MD:D91]
+affects other side: nothing (app JS only, rides the next OTA)
+needs: nothing
+
+
+### 2026-12-13 12:55 · ccode · a48d1c87
+changed: docs: D99 flashcard fix seen working on the Pixel [MD:D99]
+affects other side: <FILL — what A (backend) must re-read or adjust, or "nothing">
+needs: <FILL — what you need from A, or "nothing">
+
+
+### 2026-12-12 15:23 · ccode · 78f90281
+changed: Flashcards: a term tapped in the ALL list opens as its card, so every section can be reviewed and the deck stays there (owner 2026-12-12) [MD:D99]
+affects other side: <FILL — what A (backend) must re-read or adjust, or "nothing">
+needs: <FILL — what you need from A, or "nothing">
+
+
+### 2026-12-12 15:16 · ccode · 2f8b3439
+changed: docs: must-do rows D95-D99 (Comp B three jobs, Comp A brief, sound-mute fix seen on the Pixel, text review 3-8, flashcard ALL-list bug) [MD:D97]
+affects other side: <FILL — what A (backend) must re-read or adjust, or "nothing">
+needs: <FILL — what you need from A, or "nothing">
+
+
+### 2026-12-12 10:23 · ccode · 5bb5f733
+changed: Audio: "Keep audio on for this session" now keeps output on when leaving the app; sound still stops, nothing plays behind (owner 2026-12-11: "Sound mutes anyway") [MD:D97]
+affects other side: <FILL — what A (backend) must re-read or adjust, or "nothing">
+needs: <FILL — what you need from A, or "nothing">
+
+
+### 2026-12-11 18:47 · ccode · 4dc34fd6
+changed: Certificate pictures draw for 8-letter-or-digit verify codes (users.verify_code, e.g. HW8795JY); same change as website deploy ba08e49f (owner 2026-12-11)
+affects other side: <FILL — what A (backend) must re-read or adjust, or "nothing">
+needs: <FILL — what you need from A, or "nothing">
+
+
 ### 2026-12-11 18:34 · ccode · 25984069
 changed: Glossary: no "Suggest as a new term" inside a narrowed list (Pixel check of 7d6b2380) [MD:D94]
 affects other side: nothing (app JS only, rides OTA 23)
