@@ -1053,13 +1053,13 @@ const regionCache = new WeakMap<FamPlan, Map<string, SkPath | null>>();
  * rule, part by part — the head, the torso, each leg, each upper arm and forearm (a stopping hand's forearm can
  * be held behind: `foreBehind`), and every hand's front layer.
  */
-export function famFrontRegion(fp: FamPlan, instDepth: number, o: { foreBehind?: ('L' | 'R')[]; /** the head and neck nearer than the instrument whatever the joint's depth (a neck passing beside the far ear) */ headFront?: boolean } = {}): SkPath | null {
+export function famFrontRegion(fp: FamPlan, instDepth: number, o: { foreBehind?: ('L' | 'R')[]; /** the whole arm (upper arm and forearm) held behind: a guitarist's fretting arm, whose fingers alone come round over the fingerboard */ armBehind?: ('L' | 'R')[]; /** the head and neck nearer than the instrument whatever the joint's depth (a neck passing beside the far ear) */ headFront?: boolean } = {}): SkPath | null {
   let m = regionCache.get(fp);
   if (!m) {
     m = new Map();
     regionCache.set(fp, m);
   }
-  const key = `${instDepth}|${(o.foreBehind ?? []).join('')}|${o.headFront ? 'h' : ''}`;
+  const key = `${instDepth}|${(o.foreBehind ?? []).join('')}|${(o.armBehind ?? []).join('')}|${o.headFront ? 'h' : ''}`;
   if (m.has(key)) return m.get(key) ?? null;
   const ps: SkPath[] = [];
   const D = fp.depth;
@@ -1086,8 +1086,9 @@ export function famFrontRegion(fp: FamPlan, instDepth: number, o: { foreBehind?:
   for (const a of fp.arms) {
     const P2 = armPaths(a.arm, famProj(view));
     const sleeve = unionOf(P2.upper, P2.foreSleeve, P2.cuffCloth);
-    if (a.dUpper > instDepth) ps.push(op(sleeve, halfAt(a, false), PathOp.Intersect));
-    if (a.dFore > instDepth && !(o.foreBehind ?? []).includes(a.side)) ps.push(op(sleeve, halfAt(a, true), PathOp.Intersect));
+    const whole = (o.armBehind ?? []).includes(a.side);
+    if (a.dUpper > instDepth && !whole) ps.push(op(sleeve, halfAt(a, false), PathOp.Intersect));
+    if (a.dFore > instDepth && !whole && !(o.foreBehind ?? []).includes(a.side)) ps.push(op(sleeve, halfAt(a, true), PathOp.Intersect));
     const hf = a.handFront ? familyHandSilhouette(a.hand, 'front') : null;
     if (hf) ps.push(hf);
   }

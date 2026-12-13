@@ -180,8 +180,10 @@ export const GuitarPlayerV2Scene = memo(function GuitarPlayerV2Scene({ sc, view,
   const ptPerMm = v.ptPerMm ?? assumePtPerMm ?? null;
   const level = levelOf({ ptPerMm, level: v.level });
   const fp = planOf(sc, view);
-  const region = famFrontRegion(fp, -9999);
   const side = view === 'side';
+  // (face-on, the whole fretting arm passes BEHIND the neck — only the fingers come round over the fingerboard, as
+  // on the bowed and sax players; owner 2026-12-13: "left arm is in front of — not behind — the guitar's neck")
+  const region = famFrontRegion(fp, -9999, { armBehind: side && !sc.o.lap ? ['L'] : [] });
   return (
     <FigureScale ptPerMm={ptPerMm} level={level}>
       <Group>

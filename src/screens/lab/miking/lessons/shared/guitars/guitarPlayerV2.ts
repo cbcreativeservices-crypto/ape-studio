@@ -30,6 +30,7 @@ import { FRET_PAD_D, FRET_SHOULDER_D, fretArm3, fretFront } from '../players/han
 import type { GuitarScene } from './guitarModel.ts';
 import { fretTips, guitarPlayerPose, lapHands } from './guitarPlayer.ts';
 import { pickHandOf, type PickStyle } from './pluckHands.ts';
+import { solvedOr } from './solvedHands.ts';
 import type { FamArmIn, FamIn, FamSkeleton, FamView } from '../figureV2/familyV2';
 import type { CastMember } from '../figureV2/cast';
 import { solveArm3 } from '../figureV2/playersPlan.ts';
@@ -230,7 +231,10 @@ export function guitarFamParts(sc: GuitarScene, view: 'front' | 'top'): GuitarFa
     const sgn = Math.sign(tips[0] - tips[tips.length - 1]) || 1;
     // (banjo, mandolin, ukulele: the elbow sought all round, hanging forward — fretElbowHints)
     const small = !!sc.variant.spec.body.pot || /mando|uke/i.test(sc.variant.spec.id);
-    const rf = fretRefit(s.shoulderL, shiftSk(sk0, up), small ? s.neck.x : undefined);
+    // (solved ahead for these exact numbers: solvedHands.ts)
+    const skUp = shiftSk(sk0, up);
+    const midX = small ? s.neck.x : undefined;
+    const rf = solvedOr('fretRefit', { shoulder: s.shoulderL, sk: skUp, midX: midX ?? null }, () => fretRefit(s.shoulderL, skUp, midX));
     void arm.elbow;
     const sk1 = rf.sk;
     L = {

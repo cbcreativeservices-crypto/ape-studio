@@ -36,6 +36,7 @@ import { fitHand, h3, handFrame, v3, type HandSkeleton, type V3 } from '../playe
 import type { PlayerPose } from '../players/playerPose.ts';
 import { solveArm3 } from '../figureV2/playersPlan.ts';
 import type { GuitarScene } from './guitarModel.ts';
+import { solvedOr } from './solvedHands.ts';
 
 export type PickStyle = 'flat' | 'classical' | 'fingerpicks' | 'banjo' | 'uke' | 'bass';
 
@@ -52,7 +53,10 @@ export function pickHandOf(sc: GuitarScene, style: PickStyle, F: PlayerPose): Pi
   const key = `${sc.variant.spec.id}|${sc.variant.id}|${sc.variant.posture}|${style}`;
   const hit = cache.get(key);
   if (hit) return hit;
-  const out = build(sc, style, F);
+  // (solved ahead for these exact numbers — the pose, the player's fit and the instrument's own measurements:
+  // solvedHands.ts)
+  const g = sc.g;
+  const out = solvedOr('pickHand', { style, F, fit: sc.fit, spec: g.spec, edge: g.edge, boardEnd: g.boardEnd }, () => build(sc, style, F));
   cache.set(key, out);
   return out;
 }
