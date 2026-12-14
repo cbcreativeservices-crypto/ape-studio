@@ -42,7 +42,7 @@ const pages: LessonPages = {
   placement: {
     title: 'Placement Studio',
     goal: 'Start where we suggest you begin — near the 12th fret, measured from the point the starting point names, clear of the hands — then move the mic and see what changes.',
-    credit: { scenarios: ['ag.place.1', 'ag.place.2', 'ag.place.3', 'ag.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of every part, inside two different suggested starting points, and answer the four checks. The worked example alone does not count toward this page — it is there to read.' },
+    credit: { scenarios: ['ag.place.1', 'ag.place.2', 'ag.place.3', 'ag.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of every part, inside two different suggested starting points, and answer the four checks. The worked example alone does not count toward this module — it is there to read.' },
     takeaway: 'A suggested zone is a place to begin, measured from a named point — the 12th fret, the sound hole, the bridge — not a rule. Distance, position and angle are separate things to try, and the player’s clearance comes first.',
   },
   context: {
@@ -179,7 +179,7 @@ const scenarios: MikingScenario[] = [
   {
     id: 'ag.mic.3',
     page: 'microphone',
-    prompt: 'The only spare input has no phantom power. Which of this page’s mics can you use?',
+    prompt: 'The only spare input has no phantom power. Which of this module’s mics can you use?',
     options: ['The small condenser, if its cable run is short', 'The clip-on mini, because it is so small', 'The instrument dynamic: it needs no power'],
     correct: 'The instrument dynamic: it needs no power',
     explain: 'Dynamic mics need no power. The small condenser and the clip-on mini are condensers: they need phantom power, whatever their size or cable.',
@@ -543,7 +543,7 @@ const predictions: Lesson['predictions'] = {
   sound: { prompt: 'Before you step through: what moves most of the air when a guitar string is plucked?', options: ['The string itself', 'The top, driven by the bridge', 'The headstock and tuners'], after: 'Now go EVENT by EVENT through the pluck (or PLAY ONCE) and watch what each event drives.' },
   microphone: { prompt: 'Before you move anything: where will a supercardioid pick up LEAST?', options: ['Straight behind it (180°)', 'Toward the rear, off to one side', 'At its sides (90°)'], after: 'Now sweep SOURCE ANGLE around the back and watch PICKUP.' },
   placement: { prompt: 'Predict: you slide the mic from near the 12th fret toward the sound hole. What changes?', options: ['More string detail', 'More body and low end', 'It depends on this guitar'], after: 'Rest the mic in two zones and read what each one suggests you listen for.' },
-  context: { prompt: 'Where will this supercardioid reject the floor wedge best?', options: ['Straight behind the mic', 'Toward the rear, off to one side', 'At the sides of the mic'], after: 'Now turn the mic with AIM (or change PATTERN) and watch IN REJECTION.' },
+  context: { prompt: 'Where will this supercardioid reject the floor wedge best?', options: ['Straight behind the mic', 'Toward the rear, off to one side', 'At the sides of the mic'], after: 'Now turn the mic with AIM (or change PATTERN) and watch REJECTION.' },
   twoMic: { prompt: 'If you flip mic B’s polarity, what happens to the delay Δt?', options: ['It gets longer', 'It stays the same', 'It goes to zero'], after: 'Flip MIC B POLARITY both ways, then move a mic. Watch which readout each action changes.' },
 };
 

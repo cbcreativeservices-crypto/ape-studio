@@ -46,7 +46,7 @@ const pages: LessonPages = {
   placement: {
     title: 'Placement Studio',
     goal: 'Start where we suggest you begin — about 30–60 cm from the triangle, in front and a little to one side, away from the beater — then move the mic and see what changes.',
-    credit: { scenarios: ['tri.place.1', 'tri.place.2', 'tri.place.3', 'tri.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of the player, in two different suggested starting points, and answer the four checks. The worked example alone does not count toward this page.' },
+    credit: { scenarios: ['tri.place.1', 'tri.place.2', 'tri.place.3', 'tri.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of the player, in two different suggested starting points, and answer the four checks. The worked example alone does not count toward this module.' },
     takeaway: 'Begin about 30–60 cm away, aimed at the whole triangle, away from the beater — never inside the triangle or the beater’s path. Change one thing at a time, and listen to light and strong strokes, a roll and the cutoff.',
   },
   context: {
@@ -166,7 +166,7 @@ const scenarios: MikingScenario[] = [
   {
     id: 'tri.mic.3',
     page: 'microphone',
-    prompt: 'The spare channel has no phantom power. Which of this page’s mics can you use?',
+    prompt: 'The spare channel has no phantom power. Which of this module’s mics can you use?',
     options: ['The small dynamic: it needs no power', 'The small condenser, if it sits farther back', 'Either, as long as the gain is turned up'],
     correct: 'The small dynamic: it needs no power',
     explain: 'A dynamic needs no power. The condenser here needs phantom power wherever it is placed.',
@@ -367,9 +367,9 @@ const symptoms: Symptom[] = [
   {
     id: 'tri.s.rattle',
     observation: 'Clip, stand or cable rattle',
-    firstChecks: 'Does it happen with the mic out of use too?',
-    options: ['Whether it happens with the mic out of use', 'Switch to a mic with a narrower pattern', 'Gate the channel so the rattle is cut off'],
-    correct: 'Whether it happens with the mic out of use',
+    firstChecks: 'Can you hear it in the room with the channel muted?',
+    options: ['Whether you hear it in the room when muted', 'Switch to a mic with a narrower pattern', 'Gate the channel so the rattle is cut off'],
+    correct: 'Whether you hear it in the room when muted',
     explain: 'A rattle that happens anyway is mechanical: steady and isolate the support, and secure the cable without damping the triangle.',
     why: {
       'Switch to a mic with a narrower pattern': 'A rattle at the instrument is heard whatever the pattern.',

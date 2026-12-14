@@ -47,7 +47,7 @@ const pages: LessonPages = {
   placement: {
     title: 'Placement Studio',
     goal: 'Start from a setup and move the measurement mic yourself — on the axis, farther back, off the axis, out in the room — and see what each position can and cannot stand for.',
-    credit: { scenarios: ['mm.place.1', 'mm.place.2', 'mm.place.3', 'mm.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of everything, in two different suggested starting points, and answer the four checks. The worked example alone does not count toward this page.' },
+    credit: { scenarios: ['mm.place.1', 'mm.place.2', 'mm.place.3', 'mm.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of everything, in two different suggested starting points, and answer the four checks. The worked example alone does not count toward this module.' },
     takeaway: 'Put the mic where the method defines, not where it is convenient — and write down its reference point, height, distance, angle and grid. Change one thing at a time; return to the first spot to check it repeats.',
   },
   context: {
@@ -238,7 +238,7 @@ const scenarios: MikingScenario[] = [
   {
     id: 'mm.rec.2',
     page: 'placement',
-    prompt: 'FROM EARLIER · A position beside a reverberant wall, for a free-field reading. Why hesitate?',
+    prompt: 'FROM EARLIER · A position beside a hard, reflective wall, for a free-field reading. Why hesitate?',
     options: ['Its reflections make it far from a free field', 'The wall blocks the calibrator from seating', 'The wall makes the mic’s pattern turn cardioid'],
     correct: 'Its reflections make it far from a free field',
     explain: 'A free-field reading assumes sound mostly from one direction. A nearby wall sends a strong second arrival — the field is no longer what the mic and the method assume.',
@@ -274,7 +274,7 @@ const scenarios: MikingScenario[] = [
   {
     id: 'mm.rec.3',
     page: 'context',
-    prompt: 'FROM EARLIER · Before a session, what do you agree with the venue?',
+    prompt: 'FROM EARLIER · Before a session, what do you agree on with the venue?',
     options: ['Levels, timing, routes and who handles the rigging', 'Which brand of measurement mic they prefer', 'That the PA will be turned up to make readings clear'],
     correct: 'Levels, timing, routes and who handles the rigging',
     explain: 'Use modest levels, coordinate the timing, keep stands and cables out of routes, and let qualified people handle energized equipment and overhead mounts.',
@@ -370,7 +370,7 @@ const scenarios: MikingScenario[] = [
   {
     id: 'mm.mix.3',
     page: 'practice',
-    prompt: 'You keep the readings from a session where the post check failed. What happens to them?',
+    prompt: 'You keep the readings from a session where the after check failed. What happens to them?',
     options: ['Kept, flagged, investigated under the method’s rule', 'Deleted, so nobody uses the bad data by mistake', 'Corrected by the drift, then reported as valid'],
     correct: 'Kept, flagged, investigated under the method’s rule',
     explain: 'Preserve the original data and notes, flag the run and follow the method’s retest or invalidation rule — never overwrite a failed check and present the run as valid.',

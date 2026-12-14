@@ -108,7 +108,7 @@ export const SPLASH_COPY: Partial<LessonCopy> = {
     gain: 'sp.prac.gain',
     second: 'sp.prac.3',
     mixed: ['sp.mix.1', 'sp.mix.2', 'sp.mix.3'],
-    mixedIntro: 'Three cards from earlier pages, mixed: a starting point with no number, a stacked cymbal, and polarity versus delay.',
+    mixedIntro: 'Three cards from earlier modules, mixed: a starting point with no number, a stacked cymbal, and polarity versus delay.',
   },
   where: CYM_WHERE,
   viewWords: CYM_VIEW_WORDS,

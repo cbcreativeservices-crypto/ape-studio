@@ -127,7 +127,7 @@ export const F04_COPY: Partial<LessonCopy> = foleyCopy({
     ],
     warn: 'This simplified graph treats the water as one point and both mics as hearing the same sound. Moving water changes the delay as it flows, and the farther mic hears more of the room. Read the notch POSITIONS and treat their depths as illustrative.',
   },
-  practice: { gain: 'f04.prac.gain', second: 'f04.prac.3', mixed: ['f04.mix.1', 'f04.mix.2', 'f04.mix.3'], mixedIntro: 'Three cards from earlier pages, mixed: the attack and the tail, a pattern’s null, and the delay between two mics.' },
+  practice: { gain: 'f04.prac.gain', second: 'f04.prac.3', mixed: ['f04.mix.1', 'f04.mix.2', 'f04.mix.3'], mixedIntro: 'Three cards from earlier modules, mixed: the attack and the tail, a pattern’s null, and the delay between two mics.' },
   startIntro: 'This lesson is about putting a microphone on a safe impact, a small amount of water and a dry texture. First the sources themselves: where their sounds come from, then real starting setups drawn on the stage, the microphones, a worked example, and your own placements. Nothing here makes a sound: the lab is silent and shows the physics instead.',
   ref: 'the action',
   otherRef: 'Every starting point here is measured from the action — the impact point, the water’s entry, the middle of the stroke — to the mic’s capsule. No one distance suits every mass, basin and texture: these are our suggested places to begin.',

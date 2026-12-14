@@ -350,7 +350,7 @@ export const STAGE4_SCHEDULE: StageDef = {
           fieldId: "budget_source",
           label: "Who is paying, and when?",
           kind: "text",
-          help: "Client, label, venue, grant, or you. Deposit and balance timing decides whether you can pay the crew and the hire before you are paid.",
+          help: "Client, label, venue, grant, or you. The timing of the deposit and the balance decides whether you can pay for crew and rentals before you are paid.",
           required: false
         },
         {
@@ -383,7 +383,7 @@ export const STAGE4_SCHEDULE: StageDef = {
                 },
                 {
                   value: "accommodation",
-                  label: "Accommodation"
+                  label: "Lodging"
                 },
                 {
                   value: "media_storage",
@@ -458,7 +458,7 @@ export const STAGE4_SCHEDULE: StageDef = {
           fieldId: "insurance_status",
           label: "Insurance for this production",
           kind: "status",
-          help: "Liability, equipment and event cover as the venue, client or law requires where you are. Record whether it is in place, not whether you assume it is.",
+          help: "Liability, equipment and event coverage as the venue, client or law requires where you are. Record whether it is in place, not whether you assume it is.",
           required: {
             music: false,
             podcast: false,
@@ -586,7 +586,7 @@ export const STAGE4_SCHEDULE: StageDef = {
           fieldId: "resource_table",
           label: "Everything else, needed against available",
           kind: "table",
-          help: "Rooms, stands, cables, headphones, playback systems, radios, vehicles. Mark each as owned, hired or venue-provided, and whether it is confirmed.",
+          help: "Rooms, stands, cables, headphones, playback systems, radios, vehicles. Mark each as owned, rented, borrowed or venue-provided, and whether it is confirmed.",
           required: false,
           columns: [
             {
@@ -615,7 +615,7 @@ export const STAGE4_SCHEDULE: StageDef = {
                 },
                 {
                   value: "hired",
-                  label: "Hired"
+                  label: "Rented"
                 },
                 {
                   value: "venue",
@@ -769,7 +769,7 @@ export const STAGE4_SCHEDULE: StageDef = {
       kind: "unrealistic",
       title: "More sources than the equipment can capture",
       detail: "More sources than recording channels, or than console inputs, is a recording that cannot be captured as planned. Something on the input list will not be recorded, and it will be chosen at load-in by whoever notices first.",
-      fixHint: "Add channels or inputs by hire, or reduce the source count with the artist's agreement, and update the input list to match.",
+      fixHint: "Rent more channels or inputs, or reduce the source count with the artist's agreement, and update the input list to match.",
       needsLogic: true,
       logicIntent: "Fire when the stage 1 source_count exceeds available_channels, or exceeds available_inputs where that is set. Do not fire when source_count or available_channels is empty.",
       onlyFor: [
@@ -857,7 +857,7 @@ export const STAGE4_SCHEDULE: StageDef = {
       severity: "attention",
       kind: "unrealistic",
       title: "An outdoor production with no backup date. Is that intended?",
-      detail: "Weather cancels outdoor productions, and the cost of a canceled day is the whole day: crew, hire, transport and talent. If no date is held, the choice on the morning is between losing the production and working in conditions that are unsafe for people and equipment.",
+      detail: "Weather cancels outdoor productions, and the cost of a canceled day is the whole day: crew, equipment rental, transport and talent. If no date is held, the choice on the morning is between losing the production and working in conditions that are unsafe for people and equipment.",
       fixHint: "Hold a backup date with the venue, the crew and the talent, or record in writing that there is none and what a cancellation costs.",
       needsLogic: true,
       logicIntent: "Fire when outdoor is among the stage 1 location types and backup_date is empty."
@@ -871,7 +871,7 @@ export const STAGE4_SCHEDULE: StageDef = {
       severity: "attention",
       kind: "legal",
       title: "Insurance or permits are not in place",
-      detail: "Venues and clients commonly require proof of cover before load-in, and a permit that was never obtained can stop a production on the day. Which cover and which permits apply depends on where you are and what you are doing, and the time to find out is before the date is fixed.",
+      detail: "Venues and clients commonly require proof of insurance before load-in, and a permit that was never obtained can stop a production on the day. Which insurance and which permits apply depends on where you are and what you are doing, and the time to find out is before the date is fixed.",
       fixHint: "Confirm with the venue, the client and your insurer what is required, and record the status honestly.",
       needsLogic: true,
       logicIntent: "Fire when insurance_status is Missing, Requested, Pending or Expired on the live pathway, or when permits_status is Missing, Requested, Pending or Expired on any pathway. Do not fire on Approved or Not required."
@@ -880,7 +880,7 @@ export const STAGE4_SCHEDULE: StageDef = {
   activity: {
     activityId: "save-the-production",
     title: "Save the production",
-    prompt: "A three-act recorded show has been planned by someone who has never done one. There is one day, a short hard out, a schedule with no line check, no changeovers, no breaks and no backup, more inputs than the recorder has channels, and a budget with no contingency that already exceeds the total. Revise the schedule, the resources or the scope so the show can be recorded and delivered, without dropping the recording or any other required deliverable.",
+    prompt: "A three-act recorded show has been planned by someone who has never done one. There is one short day with a hard out (a fixed finish time). The schedule has no line check, no changeovers, no breaks and no backup. There are more inputs than the recorder has channels, and the budget has no contingency and already exceeds the total. Revise the schedule, the resources or the scope so the show can be recorded and delivered, without dropping the recording or any other required deliverable.",
     seed: {
       "define.size_estimate": 3,
       "define.source_count": 24,
@@ -945,7 +945,7 @@ export const STAGE4_SCHEDULE: StageDef = {
         },
         {
           bl_category: "venue",
-          bl_description: "Room hire",
+          bl_description: "Room rental",
           bl_amount: 1500,
           bl_status: "quoted"
         },

@@ -50,7 +50,7 @@ const pages: LessonPages = {
   placement: {
     title: 'Placement Studio',
     goal: 'Start where we suggest you begin — above the bars and a little toward the audience, higher or closer, or a safe lateral angle — and see why a common close position conflicts with the mallets.',
-    credit: { scenarios: ['gl.place.1', 'gl.place.2', 'gl.place.3', 'gl.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of every part, inside two different suggested starting points, and answer the four checks. The worked example alone does not count toward this page.' },
+    credit: { scenarios: ['gl.place.1', 'gl.place.2', 'gl.place.3', 'gl.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of every part, inside two different suggested starting points, and answer the four checks. The worked example alone does not count toward this module.' },
     takeaway: 'A suggested zone is a place to begin, not a rule. The close 10–15 cm example sits inside a real player’s mallet path: never set it unless the player proves every stroke clears it.',
   },
   context: {
@@ -156,7 +156,7 @@ const scenarios: MikingScenario[] = [
   {
     id: 'gl.mic.2',
     page: 'microphone',
-    prompt: 'The channel you are given has no phantom power. Which of this page’s mics can you use?',
+    prompt: 'The channel you are given has no phantom power. Which of this module’s mics can you use?',
     options: ['The compact dynamic: it needs no power to work', 'The condenser, if it sits higher above the bars', 'Either one, as long as the channel gain is turned up'],
     correct: 'The compact dynamic: it needs no power to work',
     explain: 'Dynamic mics need no power. The condensers here need phantom power wherever they are placed.',
@@ -202,12 +202,12 @@ const scenarios: MikingScenario[] = [
     id: 'gl.place.1',
     page: 'placement',
     prompt: 'A common close position puts one mic 10–15 cm above the glockenspiel’s bars. Is it safe?',
-    options: ['Only if the player proves every stroke clears it', 'Yes — it is common, so it is safe', 'Yes — the mic sits between the bars when the music pauses'],
+    options: ['Only if the player proves every stroke clears it', 'Yes — it is common, so it is safe', 'Yes — the mic is clear of the mallets when the music pauses'],
     correct: 'Only if the player proves every stroke clears it',
     explain: 'At that height the capsule or boom can be inside a real player’s mallet arc. Never let a number override a collision or stability concern.',
     why: {
       'Yes — it is common, so it is safe': 'A starting distance is not a clearance check.',
-      'Yes — the mic sits between the bars when the music pauses': 'A mic that looks clear in a pause is not clear during the passage.',
+      'Yes — the mic is clear of the mallets when the music pauses': 'A mic that looks clear in a pause is not clear during the passage.',
     },
   },
   {
@@ -587,10 +587,10 @@ const copy: Partial<LessonCopy> = {
       points: [
         { title: 'FEW OPEN MICS', text: 'Start with as few open mics as the part needs; a directional spot can improve isolation when its axis faces the bars and its rejection faces wedges or loud neighbors.' },
         { title: 'THE CLOSE EXAMPLE', text: 'About 10–15 cm above the bars can help attack and separation — only if every stroke and the damping actions clear it. Otherwise a safe oblique angle, raised.' },
-        { title: 'THE AUDIENCE', text: 'A mic aimed at one bar makes a run uneven; a high or distant mic adds spill. Check both ends of the range after every move, and in mono before panning.' },
+        { title: 'THE WHOLE RANGE', text: 'A mic aimed at one bar makes a run uneven; a high or distant mic adds spill. Check both ends of the range after every move, and in mono before panning.' },
         { title: 'THE ENSEMBLE', text: 'Hear the mains first; a spot may be needed only for a quiet passage or independent balance — checked in mono with the mains.' },
       ],
-      body: 'On stage, the monitors stay where the player needs them: aim the real pattern’s rejection at wedges and loud neighbors, and keep cases closed or out of paths.',
+      body: 'On stage, the monitors stay where the player needs them: aim the real pattern’s rejection at wedges and loud neighbors, and keep empty or open cases out of the walkways.',
       warn: 'No mic position alone prevents feedback: the monitors and PA, channel gain and EQ, the room and the open mics all matter. Avoid uncontrolled feedback.',
     },
   },
@@ -604,7 +604,7 @@ const copy: Partial<LessonCopy> = {
     gain: 'gl.prac.gain',
     second: 'gl.prac.3',
     mixed: ['gl.mix.1', 'gl.mix.2', 'gl.mix.3'],
-    mixedIntro: 'Three cards from earlier pages, mixed: a reference, a pattern’s null, and the delay between two mics.',
+    mixedIntro: 'Three cards from earlier modules, mixed: a reference, a pattern’s null, and the delay between two mics.',
   },
   where: { inside: 'under the bars', outside: 'clear of the instrument' },
   viewWords: { side: 'Front view, from the audience,', top: 'From above,' },

@@ -3,7 +3,7 @@
  * family's zone kinds (lessons/shared/sax/saxZones.ts; research
  * baritone_sax/SOURCES.md and alto_sax/SOURCES.md §2):
  *
- *   bs.above     a few inches above the bell, aimed at the sound holes (the
+ *   bs.above     a few inches above the bell, aimed at the tone holes (the
  *                worked example);
  *   bs.into      a few inches from and into the bell — focused, isolated;
  *   bs.holes     a few inches from the sound holes — warm, key noise;
@@ -22,7 +22,7 @@ const F = BARITONE_SAX;
 
 export const BARITONE_ZONES: DocumentedZone[] = [
   saxZone(F, 'above', 'bs.above', {
-    label: 'A few centimeters above the bell, aimed at the sound holes',
+    label: 'A few centimeters above the bell, aimed at the tone holes',
     band: 'Try about 5–10 cm (2–4 in) above the bell rim, aimed down across the body at the sound holes — a natural place to begin, though on a big horn it hears only the lower holes well.',
     tendency: 'A blend of the bell and the lower body, with weight. The upper holes are far away on a baritone: compare a farther spot that takes in more of the horn.',
     checks: ['The bell’s swing as the player turns', 'The lowest notes the part uses — and the highest', 'Proximity lift on the low notes'],

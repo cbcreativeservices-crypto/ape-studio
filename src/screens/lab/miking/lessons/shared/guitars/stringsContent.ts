@@ -52,7 +52,7 @@ export function micChecks(p: string, n: Noun): MikingScenario[] {
     {
       id: `${p}.mic.3`,
       page: 'microphone',
-      prompt: 'The only spare input has no phantom power. Which of this page’s mics can you use?',
+      prompt: 'The only spare input has no phantom power. Which of this module’s mics can you use?',
       options: ['The small condenser, if its cable run is short', 'The instrument dynamic: it needs no power', 'The clip-on mini, because it is so very small'],
       correct: 'The instrument dynamic: it needs no power',
       explain: 'Dynamic mics need no power. The small condenser and the clip-on mini are condensers: they need phantom power, whatever their size or cable.',
@@ -295,7 +295,7 @@ export const LOUD_REASON: SetupReason = { id: 'r.loud', label: 'It will give the
 
 export const STRINGS_PREDICT = {
   microphone: { prompt: 'Before you move anything: where will a supercardioid pick up LEAST?', options: ['Straight behind it (180°)', 'Toward the rear, off to one side', 'At its sides (90°)'], after: 'Now sweep SOURCE ANGLE around the back and watch PICKUP.' },
-  context: { prompt: 'Where will this supercardioid reject the floor wedge best?', options: ['Straight behind the mic', 'Toward the rear, off to one side', 'At the sides of the mic'], after: 'Now turn the mic with AIM (or change PATTERN) and watch IN REJECTION.' },
+  context: { prompt: 'Where will this supercardioid reject the floor wedge best?', options: ['Straight behind the mic', 'Toward the rear, off to one side', 'At the sides of the mic'], after: 'Now turn the mic with AIM (or change PATTERN) and watch REJECTION.' },
   twoMic: { prompt: 'If you flip mic B’s polarity, what happens to the delay Δt?', options: ['It gets longer', 'It stays the same', 'It goes to zero'], after: 'Flip MIC B POLARITY both ways, then move a mic. Watch which readout each action changes.' },
 } as const;
 

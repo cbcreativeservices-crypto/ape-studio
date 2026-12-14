@@ -40,7 +40,7 @@ const pages: LessonPages = {
   placement: {
     title: 'Placement Studio',
     goal: 'Start from a setup and work the mic yourself on the practice field — along the crew strip, its height and its aim — and see the range and the angle change as you move between A, B and C.',
-    credit: { scenarios: ['fd.place.1', 'fd.place.2', 'fd.place.3', 'fd.rec.2'], interactive: 'twoZones', note: 'Rest the mic, on an approved place, in two different suggested starting points, and answer the four checks. The worked example alone does not count toward this page.' },
+    credit: { scenarios: ['fd.place.1', 'fd.place.2', 'fd.place.3', 'fd.rec.2'], interactive: 'twoZones', note: 'Rest the mic, on an approved place, in two different suggested starting points, and answer the four checks. The worked example alone does not count toward this module.' },
     takeaway: 'From one approved mark, the targets differ in range and angle: aim into a named zone, change one thing at a time, and never move into the offset to get closer.',
   },
   context: {
@@ -561,10 +561,10 @@ const diagnostic: DiagnosticItem[] = [
     id: 'q.6',
     covers: 'setups',
     prompt: 'Why keep commentary, action and ambience on separate channels?',
-    options: ['Each can be balanced on its own', 'It halves the risk of feedback there', 'The rules ask for three channels'],
+    options: ['Each can be balanced on its own', 'It halves the risk of feedback', 'The rules ask for three channels'],
     correct: 'Each can be balanced on its own',
     explain: 'Independent channels let each be balanced, muted or handed off on its own.',
-    why: { 'It halves the risk of feedback there': 'Separate channels do not change feedback. It depends on what each open mic hears from the speakers, and how many mics are open.', 'The rules ask for three channels': 'It is a production choice, not a rule.' },
+    why: { 'It halves the risk of feedback': 'Separate channels do not change feedback. It depends on what each open mic hears from the speakers, and how many mics are open.', 'The rules ask for three channels': 'It is a production choice, not a rule.' },
   },
 ];
 

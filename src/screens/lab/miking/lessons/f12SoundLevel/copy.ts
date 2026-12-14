@@ -45,7 +45,7 @@ export const F12_COPY: Partial<LessonCopy> = {
     gain: 'sl.prac.gain',
     second: 'sl.prac.3',
     mixed: ['sl.mix.1', 'sl.mix.2', 'sl.mix.3'],
-    mixedIntro: 'Three cards from earlier pages, mixed: a reading at a wall, a window too short, and a meter’s honest label.',
+    mixedIntro: 'Three cards from earlier modules, mixed: a reading at a wall, a window too short, and a meter’s honest label.',
   },
   words: {
     instrument: 'site',

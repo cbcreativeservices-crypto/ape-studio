@@ -121,7 +121,7 @@ const HELD: HandSpec = {
     gainId: 'fc.prac.gain',
     secondId: 'fc.prac.3',
     mixIds: ['fc.mix.1', 'fc.mix.2', 'fc.mix.3'],
-    mixIntro: 'Three cards from earlier pages, mixed: what a second pair tells you, what a null can promise, and polarity versus delay.',
+    mixIntro: 'Three cards from earlier modules, mixed: what a second pair tells you, what a null can promise, and polarity versus delay.',
     sheetNote: 'For a real pair and player, with their agreement. Write tendencies in words — what you heard, not a promised result.',
   },
 };

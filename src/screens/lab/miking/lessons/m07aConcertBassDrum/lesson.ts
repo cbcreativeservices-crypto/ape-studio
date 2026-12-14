@@ -162,7 +162,7 @@ const scenarios: MikingScenario[] = [
   {
     id: 'cbd.mic.3',
     page: 'microphone',
-    prompt: 'The channel you are given has no phantom power. Which of this page’s mics can you use?',
+    prompt: 'The channel you are given has no phantom power. Which of this module’s mics can you use?',
     options: ['The small dynamic: it needs no power to work', 'The small condenser, if it sits farther from the head', 'Either one, as long as the channel gain is turned up'],
     correct: 'The small dynamic: it needs no power to work',
     explain: 'Dynamic mics need no power. The small condenser needs phantom power wherever it is placed.',

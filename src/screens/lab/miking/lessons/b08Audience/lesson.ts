@@ -43,7 +43,7 @@ const pages: LessonPages = {
   placement: {
     title: 'Placement Studio',
     goal: 'Start from a setup and work the crowd mic yourself on the studio plan — where on the approved places, how high, where it aims — and see the faces and the PA change.',
-    credit: { scenarios: ['b8.place.1', 'b8.place.2', 'b8.place.3', 'b8.rec.2'], interactive: 'twoZones', note: 'Rest the mic, on an approved place, in two different suggested starting points, and answer the four checks. The worked example alone does not count toward this page.' },
+    credit: { scenarios: ['b8.place.1', 'b8.place.2', 'b8.place.3', 'b8.rec.2'], interactive: 'twoZones', note: 'Rest the mic, on an approved place, in two different suggested starting points, and answer the four checks. The worked example alone does not count toward this module.' },
     takeaway: 'On an approved place, raised, aimed at the faces of a section: change one thing at a time — the place, the height, the aim — and never into an aisle, an exit or the space over people unless a rigger hung it.',
   },
   context: {
@@ -575,7 +575,7 @@ export const B08_LESSON: Lesson = {
   id: 'B08',
   labId: 'broadcast',
   title: 'Broadcast Audience and Event Space',
-  subtitle: 'A crowd mic raised over a section, aimed at faces with the PA off its front — a pair covering two zones, and never into the PA',
+  subtitle: 'A crowd mic raised over a section, aimed at faces with the PA off its front — a pair or two zones, and never into the PA',
   noun: { one: 'audience', many: 'audiences', subject: 'the audience' },
   model: B08_MODEL,
   micTypeIds: ['arrCard', 'arrOmni'],

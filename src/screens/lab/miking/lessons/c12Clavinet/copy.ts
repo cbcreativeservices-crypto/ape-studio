@@ -129,7 +129,7 @@ export const CLAV_COPY: LessonCopy = {
     gain: 'cv.prac.gain',
     second: 'cv.prac.3',
     mixed: ['cv.mix.1', 'cv.mix.2', 'cv.mix.3'],
-    mixedIntro: 'Three cards from earlier pages, mixed: the signal path, a pattern’s null, and polarity versus delay.',
+    mixedIntro: 'Three cards from earlier modules, mixed: the signal path, a pattern’s null, and polarity versus delay.',
   },
   words: {
     intro: 'This lesson is about capturing a clavinet — an electric keyboard whose strings and pickups make a signal, not a sound in the air. So there are two paths: the direct signal, and a microphone on the amplifier’s speaker. First the instrument and its signal path, then the microphones, a worked example, and your own placements. Nothing here makes a sound: the lab is silent and shows the physics instead.',

@@ -55,7 +55,7 @@ function PageParallel({ ctx }: { ctx: PageCtx }) {
       <Lead>Parallel processing is the have-it-both-ways move: the untouched signal stays in charge, and a HEAVILY processed copy rides underneath, blended to taste. New York drum compression is the classic case.</Lead>
       <Card>
         <Eyebrow>INSERT VS PARALLEL, HEARD</Eyebrow>
-        <Prompt>The kit three ways, level-matched: dry · the crush as an INSERT (it replaces the signal) · the same crush in PARALLEL, blended −6 dB under the dry kit. (Here per drum; the classic New-York move runs one crushed copy of the whole KIT bus.)</Prompt>
+        <Prompt>The kit three ways, level-matched: dry · the crush as an INSERT (it replaces the signal) · the same crush in PARALLEL, blended −6 dB under the dry kit. (Here per drum; the classic New York move runs one crushed copy of the whole KIT bus.)</Prompt>
         <AbPlayer pb={pb} variants={variants} onPick={(id) => setMode(id as ParallelMode)} note="Insert: the crush is the sound. Parallel: the dry transients lead, the crush thickens underneath — density without surrendering the punch." />
         <ParallelArt mode={mode} />
         <Text style={styles.combLine}>

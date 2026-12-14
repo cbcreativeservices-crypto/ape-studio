@@ -309,7 +309,7 @@ export const GUIDE: MixingGuide = {
       },
       {
         "area": "Loudness",
-        "live": "98–103 dBA Leq, 115–122 dBC LCeq",
+        "live": "98–103 dBA LAeq,15min, 115–122 dBC LCeq",
         "studio": "Often −9 to −6 LUFS-I, −2 dBTP (the loud end trades punch for level)"
       }
     ],

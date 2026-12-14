@@ -40,7 +40,7 @@ const pages: LessonPages = {
   placement: {
     title: 'Channel plans',
     goal: 'Build a plan in stages — from one whole-kit mic to an extensive setup — and see what each channel costs.',
-    credit: { scenarios: ['kt.place.1', 'kt.place.2', 'kt.place.3', 'kt.rec.2'], interactive: 'twoPlans', note: 'Build a plan of four mics or fewer and one of eight or more, and answer the four checks. The worked plan alone does not count toward this page.' },
+    credit: { scenarios: ['kt.place.1', 'kt.place.2', 'kt.place.3', 'kt.rec.2'], interactive: 'twoPlans', note: 'Build a plan of four mics or fewer and one of eight or more, and answer the four checks. The worked plan alone does not count toward this module.' },
     takeaway: 'Establish the picture first, then add each close mic for a purpose. Count channels, stands, inputs and bleed — an optional channel is not automatically an improvement, and the counts never grade a plan.',
   },
   context: {

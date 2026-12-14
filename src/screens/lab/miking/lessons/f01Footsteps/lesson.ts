@@ -42,7 +42,7 @@ const pages: LessonPages = {
     title: 'Before any mic',
     goal: 'Know what else reaches a footstep mic — clothing, breath, the room, a hollow floor, and on a live stage the PA — and what to settle before any stand goes up: the shoe, the surface, the movement marked, the exit path clear.',
     credit: { scenarios: ['f01.set.1', 'f01.set.2', 'f01.set.hear'], note: 'Answer the three checks.' },
-    takeaway: 'Define the step, walk the cue, mark the movement and the exit path, secure the surface — then put up a stable stand in a shock mount outside all of it. Protect everyone’s hearing, and leave ringing out to the system operator.',
+    takeaway: 'Define the step, walk the cue, mark the movement and the exit path, secure the surface — then put up the mic, in a shock mount on a stable stand, outside all of it. Protect everyone’s hearing, and leave ringing out to the system operator.',
   },
   microphone: {
     title: 'Choose the microphone',
@@ -53,7 +53,7 @@ const pages: LessonPages = {
   placement: {
     title: 'Placement Studio',
     goal: 'Start where we suggest you begin — about 0.9–1.8 m from the middle of the steps, in front or a little to one side, aimed down at where the feet land — then move the mic and see what changes.',
-    credit: { scenarios: ['f01.place.capsule', 'f01.place.1', 'f01.place.2', 'f01.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of the movement, inside two different starting-point zones, and answer the four checks. The worked example alone does not count toward this page — it is there to read.' },
+    credit: { scenarios: ['f01.place.capsule', 'f01.place.1', 'f01.place.2', 'f01.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of the movement, inside two different starting-point zones, and answer the four checks. The worked example alone does not count toward this module — it is there to read.' },
     takeaway: 'A starting point is a place to begin, read from the middle of the steps to the capsule — not a rule. Distance, aim and height are separate tone controls, and the movement and the exit path come first.',
   },
   context: {
@@ -145,7 +145,7 @@ const scenarios: MikingScenario[] = [
     explain: 'Mark the whole movement — feet, arms, body, a pivot or a missed step — and the way out. The stand, the mic housing and the cable stay outside both, on a stable base that cannot swing into the performer.',
     why: {
       'Inside the pit’s rim, as near the steps as it fits': 'Inside the rim it is in the landing area. The stand goes outside the movement.',
-      'Across the exit path, where it is out of the way': 'The exit path must stay clear: a stand or cable there is a trip in a hurry.',
+      'Across the exit path, where it is out of the way': 'The exit path must stay clear: someone leaving in a hurry could trip over a stand or cable there.',
     },
   },
   foleyRating(W),
@@ -331,7 +331,7 @@ const symptoms: Symptom[] = [
   },
   {
     id: 'f01.sym.pants',
-    observation: 'Trouser rustle and breath are as loud as the steps',
+    observation: 'Pants rustle and breath are as loud as the steps',
     firstChecks: 'Aim at the floor, not the body; a tighter pickup close to the steps; the costume; then distance.',
     options: ['Aim at the floor, tighten the pickup, check the costume', 'Raise the gain so the steps cover the rustle', 'Move the mic up to the walker’s waist height, aimed level at them'],
     correct: 'Aim at the floor, tighten the pickup, check the costume',
@@ -373,7 +373,7 @@ const setupTasks: SetupTask[] = [
     setups: [
       { id: 'a', label: 'Short shotgun about 1.4 m out, a little to one side, aimed at the steps', ok: true, power: 'phantom', feedback: 'A suggested starting point: shoe and surface with a little room — check the near and far steps.' },
       { id: 'b', label: 'Small supercardioid about 1 m out, aimed down across the steps', ok: true, power: 'phantom', feedback: 'A suggested trial: more contact and texture — check clearance and pants noise.' },
-      { id: 'c', label: 'A mic on the floor inside the pit, under the walker', ok: false, power: 'phantom', feedback: 'Inside the landing area: a trip and a thump. Keep it outside the movement.' },
+      { id: 'c', label: 'A mic on the floor inside the pit, under the walker', ok: false, power: 'phantom', feedback: 'Inside the landing area: the walker can trip over it or kick it. Keep it outside the movement.' },
       { id: 'd', label: 'A mic at the walker’s waist, aimed at the knees', ok: false, power: 'phantom', feedback: 'Aimed at the clothes, not the steps. Aim down at where the feet land.' },
       { id: 'e', label: 'A stand across the exit path, the nearest open spot', ok: false, power: 'phantom', feedback: 'The exit path stays clear. Find a place outside the movement and the way out.' },
     ],

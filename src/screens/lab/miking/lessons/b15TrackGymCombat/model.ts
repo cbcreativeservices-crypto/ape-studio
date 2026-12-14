@@ -98,7 +98,7 @@ export const B15_PLACE: PlanZone[] = [
   { id: 'pz.B', label: 'At M1, on B', band: 'About 1 m up, aimed at B, 2 m away.', tendency: 'The baseline: the clearest sector, at the clap’s height.', rect: NEAR, h: [0.9, 1.1], target: 'B', tol: 6, kinds: K },
   { id: 'pz.A', label: 'At M1, on A', band: 'Re-aimed 45° to A, about 2.83 m.', tendency: 'The end of the walk — farther and at a new angle.', rect: NEAR, h: [0.9, 1.1], target: 'A', tol: 6, kinds: K },
   { id: 'pz.C', label: 'At M1, on C', band: 'Re-aimed 45° the other way to C.', tendency: 'The other end, as far as A.', rect: NEAR, h: [0.9, 1.1], target: 'C', tol: 6, kinds: K },
-  { id: 'pz.low', label: 'Lower at M1, on B', band: 'About 0.6 m up, aimed at B — for a low, gentle contact on the cushion.', tendency: 'More contact texture, perhaps — and the standing voice falls off the axis.', rect: NEAR, h: [0.5, 0.7], target: 'B', tol: 6, kinds: K },
+  { id: 'pz.low', label: 'Lower at M1, on B', band: 'About 0.6 m up, aimed at B — for a low, gentle contact on a practice cushion.', tendency: 'More contact texture, perhaps — and the standing voice falls off the axis.', rect: NEAR, h: [0.5, 0.7], target: 'B', tol: 6, kinds: K },
   { id: 'pz.high', label: 'Higher at M1, on B', band: 'About 1.2 m up, aimed at B — for standing speech.', tendency: 'A broader, steadier view of the standing source.', rect: NEAR, h: [1.15, 1.3], target: 'B', tol: 6, kinds: K },
   { id: 'pz.far', label: 'Twice as far, on B', band: 'The second approved point, 4 m from B.', tendency: 'More of the room against the same source.', rect: FAR, h: [0.9, 1.1], target: 'B', tol: 6, kinds: K },
 ];

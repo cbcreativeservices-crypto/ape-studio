@@ -490,7 +490,7 @@ export function DrivePlot({ driveDb }: { driveDb: number }) {
   return (
     <ArtFrame
       h={234}
-      a11y={`The bus saturator at ${driveDb ? `${driveDb} dB of drive` : 'no drive'}: the transfer curve ${driveDb ? 'bends over toward its ceiling' : 'is a straight line'}; a sine peaking near −6 dBFS comes out ${driveDb ? 'with rounded, flattened peaks' : 'unchanged'}, level-matched; and the added odd harmonics sit at ${h
+      a11y={`The bus saturator at ${driveDb ? `${driveDb} dB of drive` : 'no drive'}: the transfer curve ${driveDb ? 'bends over toward its ceiling' : 'is a straight line'}; a sine peaking near −6 dBFS comes out ${driveDb ? 'with rounded, flattened peaks' : 'unchanged'}, level-matched; and the added odd harmonics, compared with the fundamental, sit at ${h
         .filter((_, i) => i % 2 === 0 && i > 0)
         .map((v) => `${Math.round(v)} dB`)
         .join(', ')} below the fundamental.`}

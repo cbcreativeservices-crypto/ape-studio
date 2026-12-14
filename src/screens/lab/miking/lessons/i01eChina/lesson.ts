@@ -46,7 +46,7 @@ const pages: LessonPages = {
   placement: {
     title: 'Placement Studio',
     goal: 'Start where we suggest you begin — above the China on the side away from the player, or under its lowest point — clear of the stick and the swing, then move the mic.',
-    credit: { scenarios: ['ch.place.1', 'ch.place.2', 'ch.place.3', 'ch.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of every part, inside two different suggested starting points (switch MOUNT for the China turned over), and answer the four checks. The worked example alone does not count toward this page.' },
+    credit: { scenarios: ['ch.place.1', 'ch.place.2', 'ch.place.3', 'ch.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of every part, inside two different suggested starting points (switch MOUNT for the China turned over), and answer the four checks. The worked example alone does not count toward this module.' },
     takeaway: 'There is no set distance for a China: a zone is a place to begin, measured from its rim plane — or, underneath, from its lowest point in its mount. Clearance comes first.',
   },
   context: {
@@ -359,7 +359,7 @@ const predictions: Lesson['predictions'] = {
   sound: { prompt: 'Before you step through: compared with a crash, how does a China ring?', options: ['Harsher and shorter', 'Smoother and longer', 'Exactly the same'], after: 'Now go EVENT by EVENT through the stroke (or PLAY ONCE), then switch SETUP to turn it over.' },
   microphone: { prompt: 'Before you move anything: where will a supercardioid pick up LEAST?', options: ['Straight behind it (180°)', 'Toward the rear, off to one side', 'At its sides (90°)'], after: 'Now sweep SOURCE ANGLE around the back and watch PICKUP.' },
   placement: { prompt: 'Predict: you move the aim from the lip toward the cup. What changes?', options: ['More of the trashy edge', 'A harder, focused tone', 'It depends on this China'], after: 'Rest the mic in two zones and read what each one suggests you listen for.' },
-  context: { prompt: 'The mic under the China points up. Where will a cardioid reject the floor monitor best?', options: ['Straight below the mic', 'Below, off to one side', 'Level with the mic'], after: 'Now turn the mic with AIM (or change PATTERN) and watch IN REJECTION.' },
+  context: { prompt: 'The mic under the China points up. Where will a cardioid reject the floor monitor best?', options: ['Straight below the mic', 'Below, off to one side', 'Level with the mic'], after: 'Now turn the mic with AIM (or change PATTERN) and watch REJECTION.' },
   twoMic: { prompt: 'If you flip the under mic’s polarity, what happens to the delay Δt?', options: ['It gets longer', 'It stays the same', 'It goes to zero'], after: 'Flip MIC B POLARITY both ways, then move a mic. Watch which readout each action changes.' },
 };
 

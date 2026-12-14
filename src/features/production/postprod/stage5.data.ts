@@ -125,7 +125,7 @@ export const STAGE5_BUILD: StageDef = {
           fieldId: "ambience_plan",
           label: "Ambience and backgrounds",
           kind: "longText",
-          help: "What each environment in the production sounds like when nothing is happening. A bed that runs continuously under the edits is what stops the joins being audible.",
+          help: "What each environment in the production sounds like when nothing is happening. A bed that runs continuously under the edits is what keeps the joins from being heard.",
           helpBy: {
             music: "Room, audience or atmosphere elements used between and under the music, if any.",
             live: "Audience, room and house atmosphere — what carries between songs and through the changeovers."
@@ -159,7 +159,7 @@ export const STAGE5_BUILD: StageDef = {
           fieldId: "effects_list",
           label: "Effects and designed elements",
           kind: "table",
-          help: "One row per element that had to be made or found. The purpose column is what stops a production filling up with sounds that are merely good.",
+          help: "One row per element that had to be made or found. The purpose column is what keeps a production from filling up with sounds that are merely good.",
           columns: [
             { columnId: "fx_where", label: "Where", kind: "text" },
             { columnId: "fx_what", label: "Element", kind: "text" },
@@ -509,7 +509,7 @@ export const STAGE5_BUILD: StageDef = {
       severity: "attention",
       kind: "legal",
       title: "A performance is being altered without an agreement to do it. Is that intended?",
-      detail: "Correction is being applied and nobody has agreed to it, or the brief recorded it as ruled out. Changing what somebody performed can be a contractual matter as well as a creative one.",
+      detail: "Correction is being applied and nobody has agreed to it, or it has been ruled out. Changing what somebody performed can be a contractual matter as well as a creative one.",
       fixHint: "Ask the performer or producer before going further. It is a short conversation now and a serious one after delivery.",
       needsLogic: true,
       logicIntent: "Fire when correction_scope is non-empty AND correction_decision is not_discussed or prohibited."

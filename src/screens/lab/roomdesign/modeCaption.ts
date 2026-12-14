@@ -19,7 +19,7 @@ export type ModeForCaption = { nx: number; ny: number; nz: number; f: number; ki
 const ORDINAL = ['', 'Lowest', 'Second', 'Third', 'Fourth', 'Fifth', 'Sixth'];
 
 function ordinal(n: number): string {
-  return ORDINAL[n] ?? `${n}th`;
+  return ORDINAL[n] ?? `${n}${n % 100 > 10 && n % 100 < 14 ? 'th' : n % 10 === 1 ? 'st' : n % 10 === 2 ? 'nd' : n % 10 === 3 ? 'rd' : 'th'}`;
 }
 
 /** The two caption lines, in reading order. */

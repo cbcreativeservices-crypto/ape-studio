@@ -54,7 +54,7 @@ export function windVerdict(exposure: ExposureId, layer: WindLayerId): WindVerdi
     if (layer === 'foam') return { marks, enough: true, words: 'In a protected forest interior, foam is often enough — listen, and add more if the wind picks up.' };
     return { marks, enough: true, words: 'More protection than this sheltered spot needs today — fine, as long as the top end still sounds right.' };
   }
-  const where = exposure === 'open' ? 'on open ground' : 'round buildings';
+  const where = exposure === 'open' ? 'on open ground' : 'around buildings';
   if (layer === 'none') return { marks, enough: false, words: `A bare capsule ${where} rumbles and can overload: protect it before anything else.` };
   if (layer === 'foam') return { marks, enough: false, words: `Foam alone is not enough ${where}: add fur, then a basket with its suspension.` };
   if (layer === 'basketFur') return { marks, enough: true, words: 'Basket and fur together: the most protection — listen for a little top end lost, and still monitor for gusts.' };

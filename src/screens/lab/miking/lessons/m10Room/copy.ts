@@ -114,14 +114,14 @@ export const M10_COPY: Partial<LessonCopy> = {
     gain: 'rm.prac.gain',
     second: 'rm.prac.3',
     mixed: ['rm.mix.1', 'rm.mix.2', 'rm.mix.3'],
-    mixedIntro: 'Three cards from earlier pages, mixed: what sets an arrival, what a null can do, and whether to align.',
+    mixedIntro: 'Three cards from earlier modules, mixed: what sets an arrival, what a null can do, and whether to align.',
   },
 };
 
 export const M10_ORIENT: KitOrientWords = {
   start: 'This lesson is about room microphones — mics that hear the kit after its parts have begun to blend in the space, and the room answering back. First the kit in its room: what a room mic is for, how the room answers a stroke, and where things sit. Then the microphones, a worked example and your own placements. Nothing here makes a sound: the lab is silent and shows the physics instead.',
   newPath: 'Good — NEXT takes you through the kit and the room first. You can change how you started here at any time.',
-  partsPrompt: 'Tap any part of the kit — or step through PART. Switch WHERE to see the stage. There is nothing to answer on this page.',
+  partsPrompt: 'Tap any part of the kit — or step through PART. Switch WHERE to see the stage. There is nothing to answer on this step.',
 };
 
 export const M10_ARRIVALS: ArrivalsWords = {

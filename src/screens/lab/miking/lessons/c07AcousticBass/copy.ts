@@ -15,7 +15,7 @@ export const C07_COPY = stringsCopy({
   variantKey: 'BODY',
   variantShort: { bass: 'acoustic bass' },
   figureLabel: 'Front view of a seated player with an acoustic bass guitar: a large cutaway body with its sound hole, the bridge, four heavy strings over a long neck to the headstock, the plucking hand over the body and the fretting hand on the neck.',
-  partsIdle: 'Four heavy strings drive the bridge; the bridge drives the top; the top and the air in the body make the sound — the next page shows how.',
+  partsIdle: 'Four heavy strings drive the bridge; the bridge drives the top; the top and the air in the body make the sound — the next step shows how.',
   radiator: 'top',
   strikes: [
     { id: 'bridge', label: 'NEAR THE BRIDGE', mm: 60, blurb: 'About 6 cm (2.4 in) from the saddle — the bright, punchy end.' },
@@ -80,6 +80,6 @@ export const C07_COPY = stringsCopy({
       'When it goes in: solo each, then hear the pair in MONO at matched levels, across the whole range. Low notes are where cancellations hurt most. Move or rebalance a mic before reaching for polarity or a delay — no fixed setting suits every pickup or pair.',
     ],
   },
-  practice: { prefix: 'ab', mixedIntro: 'Three cards from earlier pages, mixed: a reference point, a pattern’s null, and polarity versus delay.' },
+  practice: { prefix: 'ab', mixedIntro: 'Three cards from earlier modules, mixed: a reference point, a pattern’s null, and polarity versus delay.' },
   words: familyWords(BASS),
 });

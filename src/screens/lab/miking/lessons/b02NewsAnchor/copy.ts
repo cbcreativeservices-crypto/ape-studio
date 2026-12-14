@@ -20,7 +20,7 @@ const BASE = standingVoiceCopy({
   liveZone: 'b2.goose',
   pairA: 'b2.boom',
   pairB: { p: { x: 0, y: 0, z: 0 }, az: 0, el: 0 },
-  practice: { gain: 'b2.prac.gain', second: 'b2.prac.3', mixed: ['b2.mix.1', 'b2.mix.2', 'b2.mix.3'], mixedIntro: 'Three cards from earlier pages, mixed: the frame, the desk, and polarity versus delay.' },
+  practice: { gain: 'b2.prac.gain', second: 'b2.prac.3', mixed: ['b2.mix.1', 'b2.mix.2', 'b2.mix.3'], mixedIntro: 'Three cards from earlier modules, mixed: the frame, the desk, and polarity versus delay.' },
   before: [
     { title: 'THE SHOT, THE MOVES, THE ROOM', text: 'Before any mic: ask for the widest frame, the camera moves, the light and the likely turns — to the camera, to the guest, down to the script. Listen at the seat for fans, a hard desk and the room; note who handles paper or a tablet.' },
     { title: 'ASK FIRST — CONSENT AND WARDROBE', text: `${SAFETY.consent} ${SAFETY.wardrobe} ${SAFETY.skin}` },

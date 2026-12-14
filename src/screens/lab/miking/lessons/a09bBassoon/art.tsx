@@ -54,11 +54,11 @@ export const BASSOON_ART: LessonArt = windLessonArt({
   portrait: {
     L: PORTRAIT,
     box: PORTRAIT_BOX,
-    a11y: 'A bassoon lying on its side, keys toward you: the double reed on its curved metal bocal at the top left, the wing joint running left to the boot with its U-tube cap, the long joint running back to the right beside it, and the bell joint with its pale ring at the right end.',
+    a11y: 'A bassoon lying on its side, keys toward you: the double reed on its curved metal bocal at the top, near the middle, the wing joint running left to the boot with its U-tube cap, the long joint running back to the right beside it, and the bell joint with its pale ring at the right end.',
     labels: [lab('reed', 'REED · BOCAL', 160, -150, 'BOCAL'), lab('wing', 'WING JOINT · LEFT HAND', 600, -150, 'WING'), lab('boot', 'BOOT · U-TUBE · RIGHT HAND', 1100, 150, 'BOOT'), lab('long', 'LONG JOINT · THUMB KEYS', 1950, 150, 'LONG JOINT'), lab('bell', 'BELL', 2550, 150)],
   },
   sound: {
-    fig: { L: SOUND_FIG, box: SOUND_BOX, side: 1, subject: 'A bassoon on its side, keys toward you, its folded air column drawn open' },
+    fig: { L: SOUND_FIG, box: SOUND_BOX, side: 1, subject: 'A bassoon standing upright, its bell at the top, keys toward you, its folded air column drawn open' },
     other: 'closed',
     notesNote: 'A simplified fingering: real bassoon fingerings use half-holes, flick keys and many thumb keys — but the place most of the note leaves still moves farther along the folded tube as the pitch rises: down from the bell, around the boot, up the wing joint.',
     pipeNote: 'The bassoon’s bore is close to a long cone with its tip near the reed, folded in two: it sounds every harmonic and overblows an octave — compare the clarinet’s closed cylinder with PIPE.',

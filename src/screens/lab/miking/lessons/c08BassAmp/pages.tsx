@@ -43,7 +43,7 @@ export const C08_SPEC: AmpPagesSpec = {
     gainId: 'ba.prac.gain',
     secondId: 'ba.prac.3',
     mixIds: ['ba.mix.1', 'ba.mix.2', 'ba.mix.3'],
-    mixIntro: 'Three cards from earlier pages, mixed: a reference surface, an electrical stop, and timing versus polarity.',
+    mixIntro: 'Three cards from earlier modules, mixed: a reference surface, an electrical stop, and timing versus polarity.',
     sheetNote: 'For a real rig, with the player’s agreement, levels at zero while anything is connected, and the speaker connection left as it is. Write tendencies in words.',
   },
   notes: {

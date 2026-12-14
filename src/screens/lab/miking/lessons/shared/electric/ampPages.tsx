@@ -223,7 +223,7 @@ export function makeAmpPages(spec: AmpPagesSpec): Partial<Record<SourcePageId, (
         },
         well: (
           <>
-            <Landing looking={showMeta.label.toLowerCase()} prompt={parts.length > 1 ? 'Tap any part — or step through PART — to see what it is and what it does. There is nothing to answer on this page.' : `One part to look at in this view: ${parts[0]?.title.toLowerCase()}. There is nothing to answer on this page.`} />
+            <Landing looking={showMeta.label.toLowerCase()} prompt={parts.length > 1 ? 'Tap any part — or step through PART — to see what it is and what it does. There is nothing to answer on this step.' : `One part to look at in this view: ${parts[0]?.title.toLowerCase()}. There is nothing to answer on this step.`} />
             {shown ? (
               <Card>
                 <Point title={shown.title}>{shown.text}</Point>
@@ -787,7 +787,7 @@ export function makeAmpPages(spec: AmpPagesSpec): Partial<Record<SourcePageId, (
             <Card>
               <Point title="ASK THE PLAYER FIRST">{spec.who === 'steel' ? 'Which neck and pickup, the volume-pedal range, the effects and the amp settings that make their sound. Then listen from a safe spot while they play the real passage — quiet swells and the strongest attacks — at its real level.' : 'The instrument, the pickups, the pedals, the amp channel and the level they will really play at. Then listen from a safe spot while they play the real part — the quietest and the strongest passages.'}</Point>
               <Point title="WORK WITH THE AMP AS IT IS">The amp’s settings and its speaker are the player’s sound. Keep them as set while you compare positions; mic the amp they bring.</Point>
-              <Point title="ELECTRICAL SAFETY">Do not open a chassis, defeat a safety ground (the power plug’s ground pin), change speaker wiring or block an amp’s vents for a miking exercise. A DI’s ground-lift switch is different: it lifts only the audio ground at its XLR, a normal control — use it as its manual says. Follow the amp’s own manual for its speaker load and direct outputs. Stop for hum from damaged cable, a hot smell, smoke or any shock, and involve a qualified technician.</Point>
+              <Point title="ELECTRICAL SAFETY">Do not open a chassis, defeat a safety ground (the power plug’s ground pin), change speaker wiring or block an amp’s vents for a miking exercise. A DI’s ground-lift switch is different: it lifts only the audio ground at its XLR, a normal control — use it as its manual says. Follow the amp’s own manual for its speaker load and direct outputs. Stop for hum from a damaged cable, a hot smell, smoke or any shock, and involve a qualified technician.</Point>
             </Card>
             <Note tone="warn">Protect your hearing at soundcheck. NIOSH advises no more than 85 dBA averaged over an 8-hour day, halving the time for every 3 dB above that; the US legal limit (OSHA) is 90 dBA for 8 hours, halving the time for every 5 dB above that. Staying below them is not a promise of safety. These are limits for PEOPLE, measured where a person listens, and they have nothing to do with a microphone’s maximum SPL rating. Keep levels and repetitions down, and use hearing protection.</Note>
             <ScenarioList items={lesson.scenarios.filter((s) => s.page === 'setting')} answers={answers} onAnswered={onAnswered} />
@@ -963,7 +963,7 @@ export function makeAmpPages(spec: AmpPagesSpec): Partial<Record<SourcePageId, (
             {pred ? <PredictCard p={pred} value={predicted} onPick={setPredicted} /> : null}
             <Landing looking={`${t.short} · ${spec.ampNoun}`} prompt="Drag the mic (or use POSITION and AIM; drag the amber ring to turn it). Rest it in two different blue zones — then move it across the cone and away from it, one change at a time." />
             <NowLine text={now(rig, ['A'])} />
-            {shown.blocked ? <Note tone="warn">{`It would touch the ${shown.blocked.label} — the mic stops there.`}</Note> : null}
+            {shown.blocked ? <Note tone="warn">{`It would touch the ${shown.blocked.label.replace(/^the /, '')} — the mic stops there.`}</Note> : null}
             {zone ? <ZoneCard z={zone} /> : <Body>{`Not at a suggested starting point. Starting points for this mic: ${available.map((z) => z.label).join('; ')}.`}</Body>}
             <Body>{zoneActivityLine([...visited].map((id) => rig.lesson.zones.find((z) => z.id === id)?.label ?? id))}</Body>
             {tried ? <Note tone="ok">{`You predicted “${predicted}”. Across the cone at the same distance, toward the edge most often sounds smoother and darker — and speakers vary, so “it depends on this speaker” is fair too.`}</Note> : null}

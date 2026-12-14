@@ -45,7 +45,7 @@ const pages: LessonPages = {
   placement: {
     title: 'Placement Studio',
     goal: 'Start from a setup and move the mic yourself — toward one singer, higher, back — and see what each singer’s distance does to the duet.',
-    credit: { scenarios: ['du.place.1', 'du.place.2', 'du.place.3', 'du.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of the singers, in two different suggested starting points, and answer the four checks. The worked example alone does not count toward this page.' },
+    credit: { scenarios: ['du.place.1', 'du.place.2', 'du.place.3', 'du.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of the singers, in two different suggested starting points, and answer the four checks. The worked example alone does not count toward this module.' },
     takeaway: 'At one mic, distance is balance: matched for a matched duet; 15 cm closer is a clear jump. Move the singers before adding mics, and keep both on the same acoustic plane.',
   },
   context: {
@@ -462,7 +462,7 @@ const diagnostic: DiagnosticItem[] = [
     options: ['Their feet, faces and moves', 'The audience’s view of them', 'The lighting on the stage'],
     correct: 'Their feet, faces and moves',
     explain: 'Stable stands, secure cable paths, clear movement areas — and nobody pointing a handheld at a monitor or covering the grille.',
-    why: { 'The audience’s view of them': 'Sight lines matter, but safety is about the singers’ bodies.', 'The lighting on the stage': 'Lighting is not the safety question; the singers’ movement is.' },
+    why: { 'The audience’s view of them': 'Sightlines matter, but safety is about the singers’ bodies.', 'The lighting on the stage': 'Lighting is not the safety question; the singers’ movement is.' },
   },
 ];
 

@@ -50,7 +50,7 @@ const pages: LessonPages = {
   placement: {
     title: 'Placement Studio',
     goal: 'Start where we suggest you begin — a headset boom at the outside corner of the mouth in the booth, a lip ribbon’s guard on the lip at an open position — then move the mic and see what changes.',
-    credit: { scenarios: ['b9.place.1', 'b9.place.2', 'b9.place.3', 'b9.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of the commentator, inside two different suggested starting points, and answer the four checks. The worked example alone does not count toward this page — it is there to read.' },
+    credit: { scenarios: ['b9.place.1', 'b9.place.2', 'b9.place.3', 'b9.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of the commentator, inside two different suggested starting points, and answer the four checks. The worked example alone does not count toward this module — it is there to read.' },
     takeaway: 'A suggested zone is a place to begin, measured from the lips — not a rule. The corner of the mouth keeps the capsule out of the breath; clearance from the face, glasses and notes comes first.',
   },
   context: {

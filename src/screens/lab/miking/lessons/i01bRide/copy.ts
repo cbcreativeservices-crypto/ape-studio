@@ -103,7 +103,7 @@ export const RIDE_COPY: Partial<LessonCopy> = {
     gain: 'rd.prac.gain',
     second: 'rd.prac.3',
     mixed: ['rd.mix.1', 'rd.mix.2', 'rd.mix.3'],
-    mixedIntro: 'Three cards from earlier pages, mixed: what a distance is measured from, the floor tom below, and polarity versus delay.',
+    mixedIntro: 'Three cards from earlier modules, mixed: what a distance is measured from, the floor tom below, and polarity versus delay.',
   },
   where: CYM_WHERE,
   viewWords: CYM_VIEW_WORDS,

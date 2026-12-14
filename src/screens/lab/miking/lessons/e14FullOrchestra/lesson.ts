@@ -34,7 +34,7 @@ const pages: LessonPages = {
   placement: {
     title: 'Placement Studio',
     goal: 'Start from a setup and move the main array yourself — height, distance and across — and see what changes: the front-to-back balance, the time differences, what the recording angle takes in.',
-    credit: { scenarios: ['orc.place.1', 'orc.place.2', 'orc.31', 'orc.rec.2'], interactive: 'twoZones', note: 'Rest the array’s center, clear of the players and the conductor, in two different suggested starting points, and answer the four checks. The worked example alone does not count toward this page.' },
+    credit: { scenarios: ['orc.place.1', 'orc.place.2', 'orc.31', 'orc.rec.2'], interactive: 'twoZones', note: 'Rest the array’s center, clear of the players and the conductor, in two different suggested starting points, and answer the four checks. The worked example alone does not count toward this module.' },
     takeaway: 'The main array is a perspective: higher hears more of the back rows and the hall, closer more of the front desks. Move the whole array, one change at a time, at matched level — and keep every sightline and walkway clear.',
   },
   context: {
@@ -463,7 +463,7 @@ export const E14_LESSON: EnsembleLesson = {
   model: E14_MODEL,
   micTypeIds: ['arrOmni', 'arrCard', 'arrFig8'],
   zones: E14_ZONES,
-  setupPairs: [{ label: 'The main pair and a woodwind support', A: { zone: 'orch.main', typeId: 'arrOmni', pattern: 'omni' }, B: { zone: 'sup.ww', typeId: 'arrCard', pattern: 'cardioid' }, line: 'Detail for a named need from the support; the main pair keeps the picture. Check the pair together in mono.' }],
+  setupPairs: [{ label: 'The main pair and a woodwind support', A: { zone: 'orch.main', typeId: 'arrOmni', pattern: 'omni' }, B: { zone: 'sup.ww', typeId: 'arrCard', pattern: 'cardioid' }, line: 'Detail for a named need from the support; the main pair keeps the picture. Check the main pair and the support together in mono.' }],
   pages,
   scenarios,
   symptoms,

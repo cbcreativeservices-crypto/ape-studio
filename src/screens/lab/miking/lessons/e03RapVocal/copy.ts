@@ -17,7 +17,7 @@ export const E03_COPY: Partial<LessonCopy> = standingVoiceCopy({
   liveZone: 'rp.stage',
   pairA: 'rp.close',
   pairB: E03_PAIR_B,
-  practice: { gain: 'rp.prac.gain', second: 'rp.prac.3', mixed: ['rp.mix.1', 'rp.mix.2', 'rp.mix.3'], mixedIntro: 'Three cards from earlier pages, mixed: the working zone, a pattern’s null, and polarity versus delay.' },
+  practice: { gain: 'rp.prac.gain', second: 'rp.prac.3', mixed: ['rp.mix.1', 'rp.mix.2', 'rp.mix.3'], mixedIntro: 'Three cards from earlier modules, mixed: the working zone, a pattern’s null, and polarity versus delay.' },
   variantNotes: {
     studio: 'IN THE STUDIO: closed-back headphones on, the loudspeakers off — and a WORKING ZONE (dashed) for the head’s movement, agreed with the rapper and rehearsed. Switch WHERE to see the stage.',
     live: 'ON STAGE: a handheld, a floor wedge in front of the performer, the beat loud through the PA. Switch WHERE to see the studio.',

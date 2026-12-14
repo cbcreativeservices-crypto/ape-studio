@@ -43,7 +43,7 @@ const pages: LessonPages = {
   placement: {
     title: 'Placement Studio',
     goal: 'Start where we suggest you begin — roughly 30–60 cm from the middle of the scraped area, covering the whole stroke — facing more of the ridges, or a little lower for more body.',
-    credit: { scenarios: ['gui.place.1', 'gui.place.2', 'gui.place.3', 'gui.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of every part, inside two different suggested starting points, and answer the four checks. The worked example alone does not count toward this page.' },
+    credit: { scenarios: ['gui.place.1', 'gui.place.2', 'gui.place.3', 'gui.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of every part, inside two different suggested starting points, and answer the four checks. The worked example alone does not count toward this module.' },
     takeaway: 'Two viewpoints to compare — more ridges or more body — both covering the whole stroke, never across the scraper’s path.',
   },
   context: {
@@ -377,7 +377,7 @@ const setupTasks: SetupTask[] = [
       { id: 'a', label: 'Small condenser about 45 cm in front, a little higher, facing more of the ridges', ok: true, power: 'phantom', feedback: 'Covers the whole stroke from outside its path; it needs the phantom this channel has.' },
       { id: 'b', label: 'Dynamic about 45 cm in front, roughly level, for more body', ok: true, power: 'none', feedback: 'The other viewpoint; a dynamic needs no power.' },
       { id: 'c', label: 'Condenser 10 cm from the middle of the ridges', ok: false, power: 'phantom', feedback: 'Inside the scraper’s path, and it would hear one small section of the stroke.' },
-      { id: 'd', label: 'A small mic slipped inside the gourd', ok: false, power: 'phantom', feedback: 'Not inside a fragile gourd: it can crack it, and the holding hand needs the holes.' },
+      { id: 'd', label: 'A small mic slipped inside the gourd', ok: false, power: 'phantom', feedback: 'Not inside a fragile gourd: the mic can crack the gourd, and the holding hand needs the holes.' },
       { id: 'e', label: 'Ask the player to scrape toward the mic', ok: false, power: 'none', feedback: 'Never force the player to scrape toward the mic.' },
     ],
     reasons: [{ id: 'r.doc', label: 'It starts about 30–60 cm from the middle of the scraped area, covering the whole stroke', role: 'required', feedback: 'Say what it is measured from — and how it stays clear.' }, CLEAR_REASON, POWER_REASON, PEAK_REASON, BRAND_REASON, TECH_REASON],

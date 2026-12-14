@@ -16,7 +16,7 @@ export const C05A_COPY = stringsCopy({
   variantShort: { reso: 'resonator banjo', open: 'open-back banjo' },
   variantNotes: { open: 'OPEN BACK: no resonator behind the pot, so more sound leaves behind it — into the player’s body, which can obstruct a mic placed there.' },
   figureLabel: 'Front view of a standing player with a five-string banjo: a round pot with a white head stretched on its hooks, a thin bridge on the head, the tailpiece, a long neck with the short fifth string starting at a peg partway up, the peghead.',
-  partsIdle: 'The strings press a thin bridge onto the head; the head, a drumhead, makes most of the sound — the next page shows how.',
+  partsIdle: 'The strings press a thin bridge onto the head; the head, a drumhead, makes most of the sound — the next step shows how.',
   radiator: 'head',
   strikes: [
     { id: 'bridge', label: 'NEAR THE BRIDGE', mm: 45, blurb: 'About 4.5 cm (1.8 in) from the bridge — the bright, snappy end.' },
@@ -82,6 +82,6 @@ export const C05A_COPY = stringsCopy({
       'When a second mic goes in: hear the pair in MONO at matched levels, with the player moving naturally. Move and rebalance rather than relying on a polarity switch.',
     ],
   },
-  practice: { prefix: 'bj', mixedIntro: 'Three cards from earlier pages, mixed: a reference point, a pattern’s null, and polarity versus delay.' },
+  practice: { prefix: 'bj', mixedIntro: 'Three cards from earlier modules, mixed: a reference point, a pattern’s null, and polarity versus delay.' },
   words: { ...familyWords(BANJO), inside: 'inside the pot', mountClip: 'Mount: an approved clip by the tailpiece or on the rim — never on the strings, the bridge or the head, and only with the player’s OK' },
 });

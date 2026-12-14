@@ -57,7 +57,7 @@ const pages: LessonPages = {
   placement: {
     title: 'Placement Studio',
     goal: 'Start where we suggest you begin — the boom just above the frame, aimed at the mouth — then move it below or beside the frame, or to the camera, and see what changes.',
-    credit: { scenarios: ['b4.place.1', 'b4.place.2', 'b4.place.3', 'b4.rec.2'], interactive: 'twoZones', note: 'Rest the mic, outside the frame, inside two different suggested starting-point zones, and answer the four checks. The worked example alone does not count toward this page — it is there to read.' },
+    credit: { scenarios: ['b4.place.1', 'b4.place.2', 'b4.place.3', 'b4.rec.2'], interactive: 'twoZones', note: 'Rest the mic, outside the frame, inside two different suggested starting-point zones, and answer the four checks. The worked example alone does not count toward this module — it is there to read.' },
     takeaway: 'A suggested zone is a place to begin, measured from the lips — not a rule. The side the boom comes from, its distance and its aim are separate controls; the frame and people’s safety come first.',
   },
   context: {
@@ -463,7 +463,7 @@ const symptoms: Symptom[] = [
   {
     id: 'b4.sym.feedback',
     observation: 'Live: the PA rings when the boom is opened',
-    firstChecks: 'Lower the level at once. Is the boom far from the mouth? Is its rear toward the PA? Too many open mics?',
+    firstChecks: 'Lower the level at once. Is the boom far from the mouth? Is its rejection toward the PA? Too many open mics?',
     options: ['Lower it, then fix the place and open mics', 'Turn the boom up so the voice stays over the ring', 'Swap the boom for an omni nearer the PA'],
     correct: 'Lower it, then fix the place and open mics',
     explain: 'Pull the level down first, then bring the boom closer, aim its rejection at the PA and close unused mics — with the system’s operator. Avoid uncontrolled feedback.',

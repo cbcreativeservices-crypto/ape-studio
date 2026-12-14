@@ -36,7 +36,7 @@ const pages: LessonPages = {
   placement: {
     title: 'Placement Studio',
     goal: 'Start from a setup and move the section pair yourself — closer, farther, higher — and see what changes across the players.',
-    credit: { scenarios: ['hs.place.1', 'hs.place.2', 'hs.31', 'hs.rec.2'], interactive: 'twoZones', note: 'Rest the pair’s center, clear of the players, in two different suggested starting points, and answer the four checks. The worked example alone does not count toward this page.' },
+    credit: { scenarios: ['hs.place.1', 'hs.place.2', 'hs.31', 'hs.rec.2'], interactive: 'twoZones', note: 'Rest the pair’s center, clear of the players, in two different suggested starting points, and answer the four checks. The worked example alone does not count toward this module.' },
     takeaway: 'Rehearse the balance before moving mics. Closer favors the nearest player; farther or higher evens the section out with more room. Move the pair as a unit, one change at a time.',
   },
   context: {
@@ -137,7 +137,7 @@ const scenarios: MikingScenario[] = [
     explain: 'Close directional mics improve gain before feedback and reject more of the stage. A distant mic can sound fuller but gives the PA more room and monitor sound to amplify.',
     why: {
       'An omni a meter away from the bell': 'It hears the stage and the PA as much as the horn.',
-      'A spaced pair well behind the section': 'Distant omnis are a recording view; on a loud stage they pick up the PA.',
+      'A spaced pair well behind the section': 'A distant pair is a recording view; on a loud stage it picks up too much of everything else.',
     },
   },
   {
@@ -563,7 +563,7 @@ export const E10_LESSON: EnsembleLesson = {
   setting: {
     items: [
       { id: 'players', label: 'the slides, bells, hands and feet', short: 'PLAYERS', note: 'Full slide clearance at every position; the bell’s travel; stands and cables clear of hands, chairs and feet. Keep ears off the bells’ axes.', prov: { kind: 'sourced', src: 'LESSON-HORNS', quote: 'Keep ears away from bell axes … preserve full slide and player clearance (L100)' }, tag: 'KEEP CLEAR', scene: 'all' },
-      { id: 'neigh', label: 'the next player’s bell', short: 'NEIGHBOR', note: 'Every close mic hears the players beside it too: a trumpet next to a sax mic arrives off its axis, and in the sum.', prov: { kind: 'sourced', src: 'LESSON-HORNS', quote: 'It also increases leakage differences (L31)' }, tag: 'SPILL', scene: 'all' },
+      { id: 'neigh', label: 'the next player’s bell', short: 'NEIGHBOR', note: 'Every close mic hears the players beside it too: the trumpet reaches the sax mic from the side, and that spill is added to the mix.', prov: { kind: 'sourced', src: 'LESSON-HORNS', quote: 'It also increases leakage differences (L31)' }, tag: 'SPILL', scene: 'all' },
       { id: 'mutes', label: 'mutes and doubles', short: 'MUTES', note: 'A mute changes the tone and the direction; a double (flugelhorn, flute) may need its own position. Mark them in the plan.', prov: { kind: 'sourced', src: 'LESSON-HORNS', quote: 'Flugelhorn generally has a darker, broader character than trumpet (L18)' }, tag: 'CHANGES', scene: 'all' },
       { id: 'mon', label: 'the wedges', short: 'MONITORS', note: 'Each wedge in its mic’s real rejection — a supercardioid’s is off its rear, not straight behind. Only the level the players need.', prov: { kind: 'sourced', src: 'LESSON-HORNS', quote: 'Put wedges in the appropriate rejection region of the chosen microphone (L39)' }, tag: 'FEEDBACK', scene: 'stage' },
       { id: 'split', label: 'the split', short: 'SPLIT', note: 'A digital stagebox may share gain and pads across every feed: agree on who sets them, and take an unprocessed feed for the recording.', prov: { kind: 'sourced', src: 'LESSON-HORNS', quote: 'a digital stagebox may share headamp gain and pads (L41)' }, tag: 'ROLES', scene: 'stage' },

@@ -1069,7 +1069,7 @@ export const STAGE2_DELIVER: StageDef = {
       severity: "attention",
       kind: "conflict",
       title: "Several people give notes and nobody combines them. Is that intended?",
-      detail: "Three reviewers produce three lists, and at least two entries will contradict each other. Without a consolidator, the engineer chooses which client to disappoint, and does it under session time.",
+      detail: "Three reviewers produce three lists, and at least two entries will contradict each other. If nobody combines the notes, the engineer has to choose which reviewer to disappoint, with the session clock running.",
       fixHint: "Name one person who collects every note, resolves the contradictions and sends one agreed list per round.",
       needsLogic: true,
       logicIntent: "Fire when more than one reviewers row has rev_gives_notes set to yes and notes_consolidator is empty."

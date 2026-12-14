@@ -32,7 +32,7 @@ export function ChoirSize({ value, onChange, mics }: { value: SpChoir; onChange:
           { value: '4', label: '4' },
         ]}
         onChange={(v) => onChange({ ...value, rows: v === 'auto' ? 'auto' : Number(v) })}
-        hint="One row stands on the floor. Two, three or four rows stand on choral riser units, 6 ft (1.83 m) wide with 18 in steps, in window spacing: each singer stands in a gap of the row in front."
+        hint="One row stands on the floor. Two, three or four rows stand on choral riser units, 6 ft (1.83 m) wide with steps 18 in (0.46 m) deep, in window spacing: each singer stands in a gap of the row in front."
       />
       <Text style={styles.line}>{`${spChoirWords(value)}.`}</Text>
       <Text style={styles.line}>{micLine}</Text>

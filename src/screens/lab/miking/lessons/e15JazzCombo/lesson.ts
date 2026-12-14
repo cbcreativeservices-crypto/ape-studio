@@ -35,7 +35,7 @@ const pages: LessonPages = {
   placement: {
     title: 'Placement Studio',
     goal: 'Start from a setup and move the main pair yourself — closer, farther, higher — and see what changes for the soloist, the bass and the drums.',
-    credit: { scenarios: ['jz.place.1', 'jz.place.2', 'jz.31', 'jz.rec.2'], interactive: 'twoZones', note: 'Rest the pair’s center, clear of the players, in two different suggested starting points, and answer the four checks. The worked example alone does not count toward this page.' },
+    credit: { scenarios: ['jz.place.1', 'jz.place.2', 'jz.31', 'jz.rec.2'], interactive: 'twoZones', note: 'Rest the pair’s center, clear of the players, in two different suggested starting points, and answer the four checks. The worked example alone does not count toward this module.' },
     takeaway: 'Change one thing at a time and compare at matched level. Closer, the front player dominates; farther back, more blend and more room. The pair moves as a unit.',
   },
   context: {
@@ -571,8 +571,8 @@ export const E15_LESSON: EnsembleLesson = {
   },
   unknowns: [
     { text: 'Every position on the stage plot is a drawing default: the grand on the audience’s left (its lid open toward them), the upright bass in the middle, the drums on the right turned toward the band, the soloist out front with a wedge 1.4 m ahead, the bassist’s wedge 1 m ahead.', dims: [] },
-    { text: 'The main pair borrows the mixed-ensemble lesson’s suggested trial (1.5–3 m in front, 2–2.5 m up): the jazz lesson gives no distances. It is drawn 2 m in front and 2.2 m up.', dims: [] },
-    { text: 'The close mics borrow their distances from the instrument lessons (bass 22 cm, the kick 8 cm outside, the sax 7.5 cm above the bell, the trumpet 40 cm, the piano 60 cm outside the curve, the amp 5 cm); the kit overhead 30 cm above a 1.3 m head.', dims: [] },
+    { text: 'The main pair starts from the mixed-ensemble lesson’s suggested distances: 1.5–3 m in front, 2–2.5 m up. It is drawn 2 m in front and 2.2 m up.', dims: [] },
+    { text: 'The close mics borrow their distances from the instrument lessons (bass 22 cm, the kick 8 cm outside, the sax 7.5 cm above the bell, the trumpet 40 cm, the piano 60 cm outside the curve, the amp 5 cm); the kit overhead 30 cm above the drummer’s head, which is drawn 1.3 m above the floor.', dims: [] },
   ],
   live: { wedges: E15_WEDGES },
   accuracyDetail:

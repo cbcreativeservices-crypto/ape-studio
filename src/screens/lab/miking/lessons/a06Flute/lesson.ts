@@ -50,7 +50,7 @@ const pages: LessonPages = {
   placement: {
     title: 'Placement Studio',
     goal: 'Start where we suggest you begin — close, between the lip plate and the left hand, off the air jet — then move the mic and see what changes.',
-    credit: { scenarios: ['fl.place.1', 'fl.place.2', 'fl.place.3', 'fl.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of every part, inside two different suggested starting points, and answer the four checks. The worked example alone does not count toward this page — it is there to read.' },
+    credit: { scenarios: ['fl.place.1', 'fl.place.2', 'fl.place.3', 'fl.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of every part, inside two different suggested starting points, and answer the four checks. The worked example alone does not count toward this module — it is there to read.' },
     takeaway: 'Close for detail, behind the head for less breath, a meter in front for the room, a headset or a clip for a moving player — each a place to begin, not a rule. Keep the capsule out of the air jet.',
   },
   context: {
@@ -136,7 +136,7 @@ const scenarios: MikingScenario[] = [
   {
     id: 'fl.rec.1',
     page: 'microphone',
-    prompt: 'FROM EARLIER · Why can a mic aimed at one small spot on a flute change color across a phrase?',
+    prompt: 'FROM EARLIER · A mic is aimed at one small spot on a flute. Why can the sound change color across a phrase?',
     options: ['The open hole that sounds moves with every note', 'The metal body changes temperature as it plays', 'The embouchure hole closes up on the high notes'],
     correct: 'The open hole that sounds moves with every note',
     explain: 'Each fingering opens a different first hole, so the place much of the sound leaves moves along the flute. A narrowly aimed mic hears that movement as changes in color.',
@@ -338,12 +338,12 @@ const symptoms: Symptom[] = [
     id: 'fl.sym.noair',
     observation: 'The breath sounds unnaturally absent',
     firstChecks: 'Did placement or processing remove the air the player wants? Compare untreated positions through the full phrase.',
-    options: ['Compare untreated positions over the phrase', 'Add a heavy de-esser to clean the flute more', 'Close the mic on the lips to bring the air back'],
+    options: ['Compare untreated positions over the phrase', 'Add a heavy de-esser to clean the flute more', 'Move the mic to the lips to bring the air back'],
     correct: 'Compare untreated positions over the phrase',
     explain: 'Some breath is part of a flute’s expression. If it has vanished, compare positions without processing — a closer or angled view can bring the intended air back without the jet’s gusts.',
     why: {
       'Add a heavy de-esser to clean the flute more': 'More processing removes more air. Compare untreated positions first.',
-      'Close the mic on the lips to bring the air back': 'At the lips the capsule is in the jet: gusts, not breath.',
+      'Move the mic to the lips to bring the air back': 'At the lips the capsule is in the jet: gusts, not breath.',
     },
   },
   colourSymptom('fl.sym.colour', W),
@@ -417,7 +417,7 @@ const diagnostic: DiagnosticItem[] = [
     prompt: 'A wooden flute with six open finger holes and no keywork is…',
     options: ['A wooden concert flute with its keys taken off', 'A piccolo, the flute’s smaller relative', 'A simple-system flute — a different design'],
     correct: 'A simple-system flute — a different design',
-    explain: 'A simple-system flute has open finger holes and few or no keys — not a keyed concert flute in wood. Identify the design first: its holes and hands are where the mic and any clip must work around.',
+    explain: 'A simple-system flute has open finger holes and few or no keys — not a keyed concert flute in wood. Identify the design first: the mic and any clip must work around its open holes and the player’s hands.',
     why: {
       'A wooden concert flute with its keys taken off': 'A wooden concert flute keeps the full modern keywork; this is a different design.',
       'A piccolo, the flute’s smaller relative': 'A piccolo is about half a flute’s length, usually keyed.',
@@ -496,7 +496,7 @@ const copy: Partial<LessonCopy> = {
     figureLabel: 'A flute seen from above.',
     partsBadge: 'A flutist from the audience · tap a part to name it',
     partsLooking: { side: 'Front view · from the audience', top: 'Top view · from above' },
-    partsIdle: 'The air jet starts the sound at the embouchure hole; the air column rings; the embouchure and the open holes let it out — the next page shows how. Switch DESIGN to compare a metal flute, a wooden keyed flute and a simple-system flute.',
+    partsIdle: 'The air jet starts the sound at the embouchure hole; the air column rings; the embouchure and the open holes let it out — the next step shows how. Switch DESIGN to compare a metal flute, a wooden keyed flute and a simple-system flute.',
     variantNotes: {
       wooden: 'WOODEN, KEYED: the same keywork and tone holes in dark wood. Begin with the same positions — and ask the player and maker before attaching anything to the wood.',
       simple: 'SIMPLE-SYSTEM: open finger holes and a conical wooden body — the fingers are the keys. Nothing may cover a hole: no clip on this design here; use a stand.',
@@ -577,7 +577,7 @@ const copy: Partial<LessonCopy> = {
     gain: 'fl.prac.gain',
     second: 'fl.prac.3',
     mixed: ['fl.mix.1', 'fl.mix.2', 'fl.mix.3'],
-    mixedIntro: 'Three cards from earlier pages, mixed: what a flute’s color tells you, a pattern’s null, and polarity versus delay.',
+    mixedIntro: 'Three cards from earlier modules, mixed: what a flute’s color tells you, a pattern’s null, and polarity versus delay.',
   },
   terms: {
     instrument: 'the flute',

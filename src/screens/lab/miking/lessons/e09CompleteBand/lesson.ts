@@ -37,7 +37,7 @@ const pages: LessonPages = {
   placement: {
     title: 'Placement Studio',
     goal: 'Start from a plan and move the drum pair yourself — lower, higher, over the kit or in front of it — and see what changes.',
-    credit: { scenarios: ['bd.place.1', 'bd.place.2', 'bd.rec.2'], interactive: 'twoZones', note: 'Rest the pair’s center, clear of the players, in two different suggested starting points, and answer the three checks. The worked example alone does not count toward this page.' },
+    credit: { scenarios: ['bd.place.1', 'bd.place.2', 'bd.rec.2'], interactive: 'twoZones', note: 'Rest the pair’s center, clear of the players, in two different suggested starting points, and answer the three checks. The worked example alone does not count toward this module.' },
     takeaway: 'Change one thing at a time and compare at matched level. A pair over the kit hears the whole kit; nearer the snare, more drums; higher, more cymbals and room.',
   },
   context: {
@@ -604,7 +604,7 @@ export const E09_LESSON: EnsembleLesson = {
   },
   unknowns: [
     { text: 'Every position on the stage plot is a drawing default: drums upstage center, the amps about 1.5 m behind their players, keys at the side, the singer 0.4 m behind the band’s front line, wedges 0.9 m in front of each player (1.35 m for the singer, past the mic stand), the PA at the front corners.', dims: [] },
-    { text: 'The kit is the shared 5-piece kit of Lab 1; the amps are Lab 4’s cabinets at their published sizes; the singer’s lips at the voice family’s standing height.', dims: [] },
+    { text: 'The kit is the 5-piece kit from the drum lessons; the amps are the cabinets from the amplifier lessons, at their published sizes; the singer’s lips are at the standing height used in the voice lessons.', dims: [] },
     { text: 'The close mics borrow their distances from the instrument lessons (kick 4 cm out at the port, snare 5 cm over the rim, guitar amp 5 cm and bass woofer 6 cm from the grille, vocal within 10 cm); the overhead pair is 1.4 m wide, each mic 1.2 m from the snare; the room pair 0.6 m up — its height a drawing default.', dims: [] },
   ],
   live: { wedges: E09_WEDGES },

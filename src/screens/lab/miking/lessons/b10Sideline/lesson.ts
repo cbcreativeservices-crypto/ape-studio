@@ -51,7 +51,7 @@ const pages: LessonPages = {
   placement: {
     title: 'Placement Studio',
     goal: 'Start where we suggest you begin — the handheld under about 15 cm from the speaking mouth, a little below the breath — then move it and see what changes.',
-    credit: { scenarios: ['b10.place.1', 'b10.place.2', 'b10.place.3', 'b10.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of both people, inside each of two different suggested starting points, and answer the four checks. The worked example alone does not count toward this page — it is there to read.' },
+    credit: { scenarios: ['b10.place.1', 'b10.place.2', 'b10.place.3', 'b10.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of both people, inside each of two different suggested starting points, and answer the four checks. The worked example alone does not count toward this module — it is there to read.' },
     takeaway: 'A suggested zone is a place to begin, measured from the lips — not a rule. Close to the speaking mouth, out of the breath, clear of faces and the lens; the approved area and the exit come first.',
   },
   context: {
@@ -93,7 +93,7 @@ const scenarios: MikingScenario[] = [
     prompt: 'After the question the reporter leaves the mic halfway between the two mouths. What happens to the answer?',
     options: ['The guest sounds distant; the crowd rises with gain', 'Both voices are caught equally and clearly', 'The mic picks the louder voice and ignores the other'],
     correct: 'The guest sounds distant; the crowd rises with gain',
-    explain: 'Halfway, the mic is far from both mouths: the guest arrives several dB lower than at their mouth, and raising the gain raises the crowd with them.',
+    explain: 'Halfway, the mic is far from both mouths: the guest arrives several dB lower than with the mic at their mouth, and raising the gain raises the crowd with them.',
     why: {
       'Both voices are caught equally and clearly': 'Equally, perhaps — but both distant, with the crowd close behind.',
       'The mic picks the louder voice and ignores the other': 'A mic does not choose: it hears whatever reaches it, by distance and pattern.',
@@ -105,7 +105,7 @@ const scenarios: MikingScenario[] = [
     prompt: 'When should the handheld reach the guest’s mouth?',
     options: ['Before the answer starts: move, then pause', 'Once the guest has said the first few words', 'At the end of the answer, ready to hand back'],
     correct: 'Before the answer starts: move, then pause',
-    explain: 'Finish the question, move the mic, pause — the answer’s first words land at the guest’s mouth. The first words of an answer are often the ones that matter.',
+    explain: 'Finish the question, move the mic, pause — the answer’s first words are caught close to the guest’s mouth. The first words of an answer are often the ones that matter.',
     why: {
       'Once the guest has said the first few words': 'Those first words are then heard from the reporter’s side, distant.',
       'At the end of the answer, ready to hand back': 'The whole answer would be distant. The mic goes to the guest before they speak.',

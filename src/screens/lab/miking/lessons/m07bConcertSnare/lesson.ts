@@ -45,7 +45,7 @@ const pages: LessonPages = {
   placement: {
     title: 'Placement Studio',
     goal: 'Start where we suggest you begin — measured from the rim or head it names, angled at the head, outside the sticks’ reach — then move the mic and see what changes.',
-    credit: { scenarios: ['cs.place.1', 'cs.place.2', 'cs.place.3', 'cs.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of every part, inside two different suggested starting points, and answer the four checks. The worked example alone does not count toward this page.' },
+    credit: { scenarios: ['cs.place.1', 'cs.place.2', 'cs.place.3', 'cs.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of every part, inside two different suggested starting points, and answer the four checks. The worked example alone does not count toward this module.' },
     takeaway: 'A suggested zone is a place to begin, measured from a named rim or head — not a rule, and not a safety clearance. Distance, height and angle are separate things to try, and the player’s whole motion comes first.',
   },
   context: {
@@ -157,7 +157,7 @@ const scenarios: MikingScenario[] = [
     prompt: 'A spec sheet lists a very high maximum SPL for a mic. What does that tell you?',
     options: ['When that mic distorts, under its maker’s test conditions', 'How loud it is safe for the player to play beside it', 'That it will sound better on accents than other mics'],
     correct: 'When that mic distorts, under its maker’s test conditions',
-    explain: 'Maximum SPL is the mic’s distortion limit, measured under each maker’s own conditions — not a hearing limit, and not a tone.',
+    explain: 'Maximum SPL is the mic’s distortion limit, measured under each maker’s own conditions — not a hearing limit, and not a sign of how the mic sounds.',
     why: {
       'How loud it is safe for the player to play beside it': 'A mic rating says nothing about people’s hearing; that is a separate guideline, measured where they listen.',
       'That it will sound better on accents than other mics': 'A higher limit means it distorts later, not that it sounds better.',
@@ -373,7 +373,7 @@ const symptoms: Symptom[] = [
     explain: 'A spot raised too far, or placed very close, pulls the drum forward in the image. Blend it under the main pickup and judge the whole score.',
     why: {
       'Raise the main pair until it matches the spot': 'That raises the whole orchestra; the spot is still too far forward against it.',
-      'Pan the spot hard to one side to separate it': 'Panning moves it sideways; it is still too close and too loud in depth.',
+      'Pan the spot hard to one side to separate it': 'Panning moves the snare sideways; it still sounds too close and too loud.',
     },
   },
   distortionSymptom(W),
@@ -408,7 +408,7 @@ const setupTasks: SetupTask[] = [
       { id: 'b', label: 'Small dynamic about 10 cm from the drum, angled toward the center', ok: true, power: 'none', feedback: 'A suggested starting point; a dynamic needs no phantom. Check its gain before feedback with the operator.' },
       { id: 'c', label: 'Small condenser above and to one side, well back from the drum', ok: false, power: 'phantom', feedback: 'This input has no phantom power, and a broad spot hears much more of a loud stage.' },
       { id: 'd', label: 'A dynamic resting on the edge of the batter head', ok: false, power: 'none', feedback: 'Keep the mic off the head: it is a moving part, and the sticks can hit it.' },
-      { id: 'e', label: 'No spot: the open-air stage will carry the snare by itself', ok: false, power: 'none', feedback: 'The operator needs a channel; outdoors, the hall does not help, and spill and wind work against a distant pickup.' },
+      { id: 'e', label: 'No spot: the open-air stage will carry the snare by itself', ok: false, power: 'none', feedback: 'The operator needs a channel; outdoors there is no hall to help, and spill and wind work against a distant pickup.' },
     ],
     reasons: [DOC_REASON, CLEAR_REASON, POWER_REASON, { id: 'r.spill', label: 'Close, directional pickup helps against stage spill and feedback', role: 'optional', feedback: 'A fair live reason.' }, BRAND_REASON, LOUD_REASON],
     explain: 'Two close positions pass. What passes is the reasoning: a sensible starting point, clear of the sticks, and powered by what this input can supply.',

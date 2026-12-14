@@ -100,7 +100,7 @@ export const EUPH_COPY: Partial<LessonCopy> = {
     gain: 'eu.prac.gain',
     second: 'eu.prac.3',
     mixed: ['eu.mix.1', 'eu.mix.2', 'eu.mix.3'],
-    mixedIntro: 'Three cards from earlier pages, mixed: what a distance is measured from, a pattern’s null, and polarity versus delay.',
+    mixedIntro: 'Three cards from earlier modules, mixed: what a distance is measured from, a pattern’s null, and polarity versus delay.',
   },
   terms: {
     instrument: 'the euphonium',

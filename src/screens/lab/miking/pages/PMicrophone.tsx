@@ -72,7 +72,7 @@ export function plainLines(m: MicType, words: Pick<FamilyWords, 'mountStand' | '
         : m.address === 'side'
           ? 'Mount: a floor stand — aim the FACE of the body at the source, not its end'
           : m.mount === 'surface'
-            ? 'Mount: rests on the pillow — it is made for that'
+            ? 'Mount: sits on a surface (a table, a prop, a cushion), held steady'
             : m.mount === 'clip'
               ? words.mountClip
               : words.mountStand),

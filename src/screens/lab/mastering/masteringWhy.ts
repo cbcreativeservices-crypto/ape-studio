@@ -33,7 +33,7 @@ const TOOL_WHY: Readonly<Record<(typeof TOOL_OPTIONS)[number], string>> = {
   'Peak limiter': 'A limiter catches peaks. Is this goal about peaks that hit too high?',
   'Stereo width / M-S tool': 'A width tool changes how wide the song spreads. Change width only after you know how it folds to mono.',
   'Level trim + loudness meter': 'A level trim changes how loud the whole song plays. Is this goal about level?',
-  'Phase correlation / mono check': 'A mono check verifies how the song folds down. It helps when the doubt is about width, not this.',
+  'Phase correlation / mono check': 'A mono check verifies how the song folds down. It helps when the doubt is about width, and this goal is not.',
   'Listen on another system first': 'A second system answers a doubt about your room. Here the goal itself is already clear.',
 };
 
@@ -184,7 +184,7 @@ export const SCENARIO_WHY: Readonly<Record<string, Why>> = {
     'The limiter brand and the preset it shipped with': 'A preset is a starting point from a manufacturer, not the destination’s requirement.',
   },
   l5: {
-    'Add bass to the master until the earbuds sound right': 'Then the master is mixed for earbuds and sounds heavy everywhere else.',
+    'Add bass to the master until the earbuds sound right': 'Then the master suits only those earbuds and sounds heavy on most other systems.',
     'The master is wrong and goes back to the start': 'Earbuds often sound thinner than a full room. One small system does not overrule the reference.',
   },
 
@@ -207,7 +207,7 @@ export const SCENARIO_WHY: Readonly<Record<string, Why>> = {
   },
   d5: {
     'The distributor\'s problem, entered on their upload form': 'The distributor enters what you send. Wrong or missing data travels with the release.',
-    'Optional on a WAV, since the file plays without it': 'The audio plays, but titles and codes are how the recording is identified and paid.',
+    'Optional on a WAV, since the file plays without it': 'The audio plays, but titles and codes are how the recording is identified and its owners are paid.',
   },
 
   // ── Module 8 · What can mastering address? ───────────────────────────────

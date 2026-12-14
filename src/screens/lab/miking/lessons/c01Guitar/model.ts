@@ -21,7 +21,7 @@ const ill = (reason: string): Provenance => ({ kind: 'illustrative', reason });
 
 export const C01_VARIANTS: GVariant[] = [
   { id: 'steel', label: 'STEEL 6', blurb: 'A steel-string six-string with a large, deep dreadnought body. Its neck meets the body at the 14th fret.', phrase: 'a steel-string dreadnought', spec: STEEL_DREAD, posture: 'seated' },
-  { id: 'twelve', label: '12-STRING', blurb: 'Six pairs of strings (courses); in common arrangements the lower pairs are tuned an octave apart. A dreadnought body; the neck meets it at the 14th fret.', phrase: 'a twelve-string dreadnought', spec: TWELVE_HD, posture: 'seated' },
+  { id: 'twelve', label: '12-STRING', blurb: 'Six pairs of strings (courses); in common arrangements, each lower pair holds two strings tuned an octave apart. A dreadnought body; the neck meets it at the 14th fret.', phrase: 'a twelve-string dreadnought', spec: TWELVE_HD, posture: 'seated' },
   { id: 'nylon', label: 'NYLON', blurb: 'A classical nylon-string guitar: a smaller, shallower body, a wide flat neck, a tie-block bridge. Its neck meets the body at the 12th fret.', phrase: 'a nylon-string classical guitar', spec: NYLON_C5, posture: 'seated' },
 ];
 

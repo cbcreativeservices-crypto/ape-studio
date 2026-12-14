@@ -43,7 +43,7 @@ const pages: LessonPages = {
   placement: {
     title: 'Placement Studio',
     goal: 'Start where we suggest you begin — about 15–30 cm from the tambourine, outside the whole motion — then aim at the head or the rim and see what changes.',
-    credit: { scenarios: ['tb.place.1', 'tb.place.2', 'tb.place.3', 'tb.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of every part, inside two different suggested starting points, and answer the four checks. The worked example alone does not count toward this page.' },
+    credit: { scenarios: ['tb.place.1', 'tb.place.2', 'tb.place.3', 'tb.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of every part, inside two different suggested starting points, and answer the four checks. The worked example alone does not count toward this module.' },
     takeaway: 'One mic outside the whole motion, about 15–30 cm away, is the place to begin — then the head for body or the rim for jingle. It is a starting point, not a safety clearance, and the player’s motion is never changed for it.',
   },
   context: {
@@ -164,7 +164,7 @@ const scenarios: MikingScenario[] = [
   {
     id: 'tb.mic.3',
     page: 'microphone',
-    prompt: 'The channel you are given has no phantom power. Which of this page’s mics can you use?',
+    prompt: 'The channel you are given has no phantom power. Which of this module’s mics can you use?',
     options: ['The small dynamic: it needs no power to work', 'The small condenser, if it sits farther back', 'Either one, as long as the channel gain is turned up'],
     correct: 'The small dynamic: it needs no power to work',
     explain: 'Dynamic mics need no power. The small condenser needs phantom power wherever it is placed.',
@@ -261,8 +261,8 @@ const scenarios: MikingScenario[] = [
     id: 'tb.ctx.2',
     page: 'context',
     prompt: 'Live, would a fixed high-pass filter for every headed tambourine be a good rule?',
-    options: ['No — the head carries useful low and mid; judge each one', 'Yes — tambourines make no sound below the jingles', 'Yes, and add a hard limiter for all of the jingle peaks too'],
-    correct: 'No — the head carries useful low and mid; judge each one',
+    options: ['No — the head carries useful lows and mids; judge each one', 'Yes — tambourines make no sound below the jingles', 'Yes, and add a hard limiter for all of the jingle peaks too'],
+    correct: 'No — the head carries useful lows and mids; judge each one',
     explain: 'A headed tambourine’s head may carry musically important low and mid. Any live filter is judged by the full sound and the feedback behavior at the intended level.',
     why: {
       'Yes — tambourines make no sound below the jingles': 'A headed tambourine’s head makes low and mid sound; a blanket filter can remove it.',
@@ -448,7 +448,7 @@ const diagnostic: DiagnosticItem[] = [
   {
     id: 'tb.q.2',
     covers: 'instrument',
-    prompt: 'A teacher describes holding the tambourine at about 45°. What is that angle?',
+    prompt: 'A percussionist describes holding the tambourine at about 45°. What is that angle?',
     options: ['A playing technique — not a mic angle', 'The angle the mic should be set at', 'The angle of the jingles in their slots'],
     correct: 'A playing technique — not a mic angle',
     explain: 'The 45° hold blends the head and the jingles for the player. The mic is placed for the motion and the sound, not set to that angle.',

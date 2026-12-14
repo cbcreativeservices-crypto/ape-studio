@@ -34,7 +34,7 @@ export const F15_COPY: Partial<LessonCopy> = {
     typeNotes: {
       measFF: 'A measurement mic: aim it as its data says; label the result relative unless the chain is calibrated.',
       measRI: 'Random incidence: for a reverberant room, as its data says.',
-      sdcCard: 'A pencil condenser: a perspective for a recording — its pattern shapes the tone.',
+      sdcCard: 'A pencil condenser: a perspective for a recording — its pattern shapes the sound.',
     },
     note: 'Mark the stand’s feet: a return to A must find the same spot.',
     availableLead: 'Starting points for this mic here',
@@ -49,7 +49,7 @@ export const F15_COPY: Partial<LessonCopy> = {
     gain: 'mp.prac.gain',
     second: 'mp.prac.3',
     mixed: ['mp.mix.1', 'mp.mix.2', 'mp.mix.3'],
-    mixedIntro: 'Three cards from earlier pages, mixed: a short take, a peak near the vent, and a claim too big for its setup.',
+    mixedIntro: 'Three cards from earlier modules, mixed: a short take, a peak near the vent, and a claim too big for its setup.',
   },
   words: {
     instrument: 'fan',

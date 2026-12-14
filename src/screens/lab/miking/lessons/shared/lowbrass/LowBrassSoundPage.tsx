@@ -59,7 +59,7 @@ export type LowBrassSoundConfig = {
   registers: Record<Register, string>;
 };
 
-const SPREAD_WORD: Record<Register, string> = { low: 'ALL ROUND', mid: 'WIDER', high: 'ALONG THE AXIS' };
+const SPREAD_WORD: Record<Register, string> = { low: 'ALL AROUND', mid: 'WIDER', high: 'ALONG THE AXIS' };
 const REG_LABEL: Record<Register, string> = { low: 'LOW NOTES', mid: 'MIDDLE', high: 'HIGH OVERTONES' };
 
 export function makeLowBrassSoundPage(cfg: LowBrassSoundConfig): (p: PageProps) => ReactNode {

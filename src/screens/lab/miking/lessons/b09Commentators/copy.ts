@@ -20,7 +20,7 @@ const BASE = standingVoiceCopy({
   liveZone: 'b9.lip',
   pairA: 'b9.headset',
   pairB: { p: { x: 0, y: 0, z: 0 }, az: 0, el: 0 },
-  practice: { gain: 'b9.prac.gain', second: 'b9.prac.3', mixed: ['b9.mix.1', 'b9.mix.2', 'b9.mix.3'], mixedIntro: 'Three cards from earlier pages, mixed: the partner in your mic, the routes, and polarity versus delay.' },
+  practice: { gain: 'b9.prac.gain', second: 'b9.prac.3', mixed: ['b9.mix.1', 'b9.mix.2', 'b9.mix.3'], mixedIntro: 'Three cards from earlier modules, mixed: the partner in your mic, the routes, and polarity versus delay.' },
   before: [
     { title: 'SURVEY THE POSITION FIRST', text: 'Before any mic: draw who sits where, the sight lines, the desk, the notes and the screen, the windows, the venue’s loudspeakers, the crowd’s direction — and where each voice must go: the program, the recorder, the PA, talkback and the commentator’s own headphones.' },
     { title: 'HEAR A REAL CALL', text: 'Ask for a quiet passage and an excited peak while the commentator follows imaginary play: watch how far the mouth moves, whether the head turns to the partner, and what glasses, a scarf or the notes knock against.' },

@@ -29,7 +29,7 @@ export const F01_COPY: Partial<LessonCopy> = foleyCopy({
     partsLooking: { side: 'Side view · the pit cut open', top: 'From above · the pit and the walker' },
     partsIdle: 'A footstep is a shoe, a surface and a performance in a room. The shoe lands, the surface answers, the floor under it can join in — and the mic hears the room too. Tap the shoe, the surface, what is under it, or the slab.',
     variantNotes: {
-      tile: 'TILE on a concrete bed: hard and solid. Switch SURFACE to hear — in pictures — what changes with hollow wood, gravel or carpet.',
+      tile: 'TILE on a concrete bed: hard and solid. Switch SURFACE to see what changes with hollow wood, gravel or carpet.',
       wood: 'HOLLOW WOOD: boards over an air gap. The panel and the gap can add a low boom to every step — a mic move cannot take it out.',
       gravel: 'GRAVEL: loose stones that scatter. The walker needs room to work the whole pit, so the movement area is bigger in practice.',
       carpet: 'CARPET over wood: a carpet always lies on something. The step is quiet; the boards under it are still part of the sound.',
@@ -126,7 +126,7 @@ export const F01_COPY: Partial<LessonCopy> = foleyCopy({
     ],
     warn: 'This simplified graph treats the steps as one point and both mics as hearing the same sound. A walker moves, so any one time alignment is only true for one step; and the room mic hears more reflections. Read the notch POSITIONS (they follow from the arrival-time difference) and treat their depths as illustrative.',
   },
-  practice: { gain: 'f01.prac.gain', second: 'f01.prac.3', mixed: ['f01.mix.1', 'f01.mix.2', 'f01.mix.3'], mixedIntro: 'Three cards from earlier pages, mixed: where a footstep comes from, a pattern’s null, and polarity versus delay.' },
+  practice: { gain: 'f01.prac.gain', second: 'f01.prac.3', mixed: ['f01.mix.1', 'f01.mix.2', 'f01.mix.3'], mixedIntro: 'Three cards from earlier modules, mixed: where a footstep comes from, a pattern’s null, and polarity versus delay.' },
   startIntro: 'This lesson is about putting a microphone on Foley footsteps — a shoe, a surface and a performance in a room. First the step itself: where its sound comes from, then real starting setups drawn on the stage, the microphones, a worked example, and your own placements. Nothing here makes a sound: the lab is silent and shows the physics instead.',
   ref: 'the middle of the steps',
   otherRef: 'Every starting point here is measured from the middle of the footfall area — where the steps land — to the mic’s capsule. The same number from the nearest step or from the walker’s face would put the mic somewhere else.',

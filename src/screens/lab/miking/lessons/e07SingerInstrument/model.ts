@@ -91,7 +91,7 @@ const VOCAL_G: VoiceZoneSpec[] = [
   {
     id: 'sg.one',
     label: 'One mic for voice and guitar, out in front',
-    band: 'In a quiet room, an idea to try: one mic out in front, about 40–70 cm from the lips, a little below the mouth, aimed between the mouth and the guitar — move it until voice and guitar balance.',
+    band: 'In a quiet room, an idea to try: one mic out in front, about 40–70 cm (16–28 in) from the lips, a little below the mouth, aimed between the mouth and the guitar — move it until voice and guitar balance.',
     kind: 'sourced',
     src: 'LESSON',
     quote: 'A single microphone can be a musically strong choice for a controlled room and a stable performer. Place the microphone where the combined voice-and-guitar balance is right (L10)',

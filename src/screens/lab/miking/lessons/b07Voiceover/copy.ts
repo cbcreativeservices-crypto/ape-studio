@@ -20,7 +20,7 @@ const BASE = standingVoiceCopy({
   liveZone: 'b7.host',
   pairA: 'b7.host',
   pairB: { p: { x: 0, y: 0, z: 0 }, az: 0, el: 0 },
-  practice: { gain: 'b7.prac.gain', second: 'b7.prac.3', mixed: ['b7.mix.1', 'b7.mix.2', 'b7.mix.3'], mixedIntro: 'Three cards from earlier pages, mixed: the script stand, a guest’s return, and polarity versus delay.' },
+  practice: { gain: 'b7.prac.gain', second: 'b7.prac.3', mixed: ['b7.mix.1', 'b7.mix.2', 'b7.mix.3'], mixedIntro: 'Three cards from earlier modules, mixed: the script stand, a guest’s return, and polarity versus delay.' },
   before: [
     { title: 'CHOOSE THE PERSPECTIVE FIRST', text: 'Before any mic: a dry, close announcer sound, a natural narration with some room, or a guest who must match the host? Ask whether the reader sits or stands, reads from paper or a screen, turns to someone, whispers or projects, and has to stay on camera.' },
     { title: 'LISTEN TO THE ROOM', text: 'Scout the real position: fans, vents, traffic, furniture and the booth’s own ring. Listen to speech and to the pauses. Soft panels tame some reflections; a blanket around a mic does not make outside noise disappear.' },

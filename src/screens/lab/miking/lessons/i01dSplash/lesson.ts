@@ -45,7 +45,7 @@ const pages: LessonPages = {
   placement: {
     title: 'Placement Studio',
     goal: 'Start where we suggest you begin — above the splash on the side away from the player, or under it on the arm — clear of the stick and the swing, then move the mic.',
-    credit: { scenarios: ['sp.place.1', 'sp.place.2', 'sp.place.3', 'sp.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of every part, inside two different suggested starting points (switch MOUNT for the splash on the crash), and answer the four checks. The worked example alone does not count toward this page.' },
+    credit: { scenarios: ['sp.place.1', 'sp.place.2', 'sp.place.3', 'sp.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of every part, inside two different suggested starting points (switch MOUNT for the splash on the crash), and answer the four checks. The worked example alone does not count toward this module.' },
     takeaway: 'There is no set distance for a splash: a zone is a place to begin, measured from the plate. Above, or underneath on the arm; on a crash, above both. Clearance comes first.',
   },
   context: {
@@ -315,7 +315,7 @@ const scenarios: MikingScenario[] = [
     prompt: 'MIXED · You flip the under mic’s polarity. What changes?',
     options: ['The sign of its signal; the delay stays the same', 'The delay between the two mics drops all the way to zero', 'The mic’s pattern turns around to face the floor'],
     correct: 'The sign of its signal; the delay stays the same',
-    explain: 'Polarity flips the sign; only distance changes when a sound arrives.',
+    explain: 'Polarity flips the sign; only distance (or a delay setting) changes when a sound arrives.',
     why: {
       'The delay between the two mics drops all the way to zero': 'Only distance (or a delay setting) changes the arrival time.',
       'The mic’s pattern turns around to face the floor': 'The pattern stays where the mic points.',
@@ -358,7 +358,7 @@ const predictions: Lesson['predictions'] = {
   sound: { prompt: 'Before you step through: a splash is struck near its edge. Compared with a crash, how long does it ring?', options: ['Shorter', 'About the same', 'Longer'], after: 'Now go EVENT by EVENT through the stroke (or PLAY ONCE), then switch SETUP to the splash on the crash.' },
   microphone: { prompt: 'Before you move anything: where will a supercardioid pick up LEAST?', options: ['Straight behind it (180°)', 'Toward the rear, off to one side', 'At its sides (90°)'], after: 'Now sweep SOURCE ANGLE around the back and watch PICKUP.' },
   placement: { prompt: 'Predict: you move the mic closer to the splash. What changes?', options: ['More of the kit around it', 'More of its quick attack', 'It depends on this splash'], after: 'Rest the mic in two zones and read what each one suggests you listen for.' },
-  context: { prompt: 'The mic under the splash points up. Where will a supercardioid reject the floor monitor best?', options: ['Straight below the mic', 'Below, off to one side', 'Level with the mic'], after: 'Now turn the mic with AIM (or change PATTERN) and watch IN REJECTION.' },
+  context: { prompt: 'The mic under the splash points up. Where will a supercardioid reject the floor monitor best?', options: ['Straight below the mic', 'Below, off to one side', 'Level with the mic'], after: 'Now turn the mic with AIM (or change PATTERN) and watch REJECTION.' },
   twoMic: { prompt: 'If you flip the under mic’s polarity, what happens to the delay Δt?', options: ['It gets longer', 'It stays the same', 'It goes to zero'], after: 'Flip MIC B POLARITY both ways, then move a mic. Watch which readout each action changes.' },
 };
 

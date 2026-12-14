@@ -49,7 +49,7 @@ const pages: LessonPages = {
   placement: {
     title: 'Placement Studio',
     goal: 'Start where we suggest you begin — one mic about 1.5 m up at the listening point, off every path — then try a second position and see what changes.',
-    credit: { scenarios: ['amb.place.1', 'amb.place.2', 'amb.place.3', 'amb.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of every keep-out, in two different starting points, and answer the four checks. The worked example alone does not count toward this page — it is there to read.' },
+    credit: { scenarios: ['amb.place.1', 'amb.place.2', 'amb.place.3', 'amb.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of every keep-out, in two different starting points, and answer the four checks. The worked example alone does not count toward this module — it is there to read.' },
     takeaway: 'A listening point is a place to begin, measured from the main bed — not a rule. Distance and height change the balance; paths, lanes and water stay clear.',
   },
   context: {
@@ -241,8 +241,8 @@ const scenarios: MikingScenario[] = [
     id: 'amb.rec.2',
     page: 'placement',
     prompt: 'FROM EARLIER · Before you record identifiable conversation, who or what do you check?',
-    options: ['Check the permissions and privacy rules', 'Nobody, as long as it is recorded outdoors', 'Only the venue, after the take'],
-    correct: 'Check the permissions and privacy rules',
+    options: ['The permissions and the privacy rules', 'Nobody, as long as it is recorded outdoors', 'Only the venue, after the take'],
+    correct: 'The permissions and the privacy rules',
     explain: 'Check access, permissions and the privacy rules for the place before capturing identifiable conversation or publishing a take — they vary from place to place.',
     why: {
       'Nobody, as long as it is recorded outdoors': 'Being outdoors does not remove privacy rules: check them first.',
@@ -265,8 +265,8 @@ const scenarios: MikingScenario[] = [
     id: 'amb.ctx.2',
     page: 'context',
     prompt: 'One sound-monitoring protocol discards readings taken in wind above about 5 m/s. For a creative bed, that means…',
-    options: ['Its own rule — listen to your take', 'Throw out the windy creative takes', 'The protocol applies to all recording'],
-    correct: 'Its own rule — listen to your take',
+    options: ['No fixed limit — listen to your take', 'Throw out the windy creative takes', 'The protocol applies to all recording'],
+    correct: 'No fixed limit — listen to your take',
     explain: 'That limit belongs to a measurement protocol. A windy creative take is judged by ear — protected well, logged, and kept if it serves the scene.',
     why: {
       'Throw out the windy creative takes': 'That is a measurement rule; a protected, logged creative take can be fine.',
@@ -277,8 +277,8 @@ const scenarios: MikingScenario[] = [
     id: 'amb.ctx.3',
     page: 'context',
     prompt: 'A live broadcast wants the crowd’s ambience near a PA. What is a fair first plan?',
-    options: ['Few open mics, placed off the PA', 'All the ambience mics open and loud', 'Raise it until it starts to ring'],
-    correct: 'Few open mics, placed off the PA',
+    options: ['Few open mics, away from the PA', 'All the ambience mics open and loud', 'Raise it until it starts to ring'],
+    correct: 'Few open mics, away from the PA',
     explain: 'Every open mic near a loudspeaker takes away gain before feedback. Place it for useful pickup with little PA in it, route it on purpose, and mute unused channels.',
     why: {
       'All the ambience mics open and loud': 'Each open mic adds PA spill and takes away margin. Keep only what you need open.',
@@ -544,7 +544,7 @@ const setupTasks: SetupTask[] = [
 const predictions: Lesson['predictions'] = {
   sound: { prompt: 'Before you move it: two meters nearer the stream, what grows most?', options: ['The water', 'The birds', 'Both the same'], after: 'Now move LISTEN AT toward the water and back, and watch SINCE THE START.' },
   microphone: { prompt: 'Before you move anything: where does a cardioid pick up LEAST?', options: ['Straight behind it (180°)', 'At its sides (90°)', 'In front of it'], after: 'Now sweep SOURCE ANGLE around the back and watch PICKUP.' },
-  placement: { prompt: 'Predict: you move the mic 6 m back from the stream. What changes?', options: ['More birds and wood, less water', 'More water', 'Nothing you could hear'], after: 'Rest the mic in two zones and read what each one suggests you listen for.' },
+  placement: { prompt: 'Predict: you move the mic 6 m back from the stream. What changes?', options: ['More birds and woods, less water', 'More water', 'Nothing you could hear'], after: 'Rest the mic in two zones and read what each one suggests you listen for.' },
   context: { prompt: 'Open grassland, a breeze: is foam enough?', options: ['Usually not', 'Yes, it is enough', 'Only at night'], after: 'Now add the layers with COVER and change SITE.' },
   twoMic: { prompt: 'Which pair places a source by level alone?', options: ['X/Y', 'Spaced omnis', 'ORTF'], after: 'Now sweep BEARING with each PAIR and watch TIME.' },
 };

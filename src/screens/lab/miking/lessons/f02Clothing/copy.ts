@@ -124,7 +124,7 @@ export const F02_COPY: Partial<LessonCopy> = foleyCopy({
     ],
     warn: 'This simplified graph treats the fabric as one point and both mics as hearing the same sound. The garment moves, so the delay changes as it moves, and the room mic hears more reflections. Read the notch POSITIONS and treat their depths as illustrative.',
   },
-  practice: { gain: 'f02.prac.gain', second: 'f02.prac.3', mixed: ['f02.mix.1', 'f02.mix.2', 'f02.mix.3'], mixedIntro: 'Three cards from earlier pages, mixed: what a cloth pass is made of, a pattern’s null, and the delay between two mics.' },
+  practice: { gain: 'f02.prac.gain', second: 'f02.prac.3', mixed: ['f02.mix.1', 'f02.mix.2', 'f02.mix.3'], mixedIntro: 'Three cards from earlier modules, mixed: what a cloth pass is made of, a pattern’s null, and the delay between two mics.' },
   startIntro: 'This lesson is about putting a microphone on a Foley cloth pass — a garment moved in time with the picture. First the sound itself: where it comes from, then real starting setups drawn on the stage, the microphones, a worked example, and your own placements. Nothing here makes a sound: the lab is silent and shows the physics instead.',
   ref: 'the active fabric',
   otherRef: 'Every starting point here is measured from the active fabric — where the garment flexes or moves — to the mic’s capsule. The same number from the artist’s face or hands would put the mic somewhere else.',

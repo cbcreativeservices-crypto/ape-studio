@@ -714,7 +714,7 @@ export function makeLuteSoundPage(built: BuiltLute) {
         layout: 'rack',
         rack: {
           render: (w, h) => (
-            <StringShapesCanvas w={w} h={h} n={shapeN} swing={swing} pFrac={pFrac} endWords={['BRIDGE', 'NUT']} pickWord={C.sound.striker} label={`One string between its two fixed ends, in shape ${shapeN}: ${shapeN - 1} still points. Under the ${C.sound.strikerPhrase}, ${pick.label.toLowerCase()}, the string moves ${sharePct} percent of this shape's peak.`} />
+            <StringShapesCanvas w={w} h={h} n={shapeN} swing={swing} pFrac={pFrac} endWords={['BRIDGE', 'NUT']} pickWord={C.sound.striker} label={`One string between its two fixed ends, in shape ${shapeN}: ${shapeN - 1} still point${shapeN - 1 === 1 ? '' : 's'}. Under the ${C.sound.strikerPhrase}, ${pick.label.toLowerCase()}, the string moves ${sharePct} percent of this shape's peak.`} />
           ),
           badge: 'A simplified picture: one ideal string, fixed at both ends · motion drawn larger',
           bezel: shapeBezel,
@@ -758,7 +758,7 @@ export function makeLuteSoundPage(built: BuiltLute) {
                     <Point title={pair ? `IN STEP · PLAYED ${pair.n} ↔ SYMPATHETIC ${pair.m}` : 'NOTHING IN STEP'}>
                       {pair
                         ? `The sympathetic string is mostly not plucked. The bridge passes it the played string’s motion, and it builds up only where one of its own shapes sits at the same pitch as one of the played note’s. Here ${pairs.length} pair${pairs.length === 1 ? '' : 's'} of the first ${SHAPES_SHOWN} line${pairs.length === 1 ? 's' : ''} up${pairs.some((q) => q.n === 1 && q.m === 1) ? ' — including both lowest shapes, so it answers most readily' : ''}.`
-                        : 'None of the first shapes line up: pushed out of step with itself, the sympathetic string barely moves. Play a note that matches its tuning, and it rings on.'}
+                        : 'None of the first shapes line up: pushed at pitches that are not its own, the sympathetic string barely moves. Play a note that matches its tuning, and it rings on.'}
                     </Point>
                   </Card>
                   <Note>This is why the sympathetic strings shimmer after some notes and stay quiet after others: the player tunes them for the music.</Note>

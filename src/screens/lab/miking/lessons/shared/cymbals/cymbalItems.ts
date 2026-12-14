@@ -96,7 +96,7 @@ export function overheadsFirst(w: CymWords): MikingScenario {
   return {
     id: `${w.pfx}.two.oh`,
     page: 'twoMic',
-    prompt: `With a close ${w.one} mic AND the overheads up, ${w.the} sound thin and phasey in mono. What is a good first check?`,
+    prompt: `With a close ${w.one} mic AND the overheads up, you hear a thin, phasey sound from ${w.the} in mono. What is a good first check?`,
     options: ['Each mic alone, then both, in mono, both polarity states', 'Boost the high end of the close mic until it cuts through', 'Mute the overheads, since they are the cause of the trouble'],
     correct: 'Each mic alone, then both, in mono, both polarity states',
     explain: 'Two mics hearing one cymbal at different times can cancel some frequencies. Hear each alone, then together in mono at matched levels; flip polarity both ways; move a mic or leave one out if it still thins.',
@@ -181,7 +181,7 @@ export function symptoms(w: CymWords, o: { neighbour: string; air?: boolean }): 
     },
     {
       id: `${w.pfx}.sym.thin`,
-      observation: `${w.the[0].toUpperCase()}${w.the.slice(1)} sound thin or phasey with the overheads`,
+      observation: `A thin or phasey sound from ${w.the} with the overheads up`,
       firstChecks: 'Compare in mono with both polarity states, then move a mic; a switch does not cure every case.',
       options: ['Mono, both polarity states, then position and timing', 'Boost the top end on the close channel to cut through', 'Mute the overheads, since they cause the problem'],
       correct: 'Mono, both polarity states, then position and timing',

@@ -40,7 +40,7 @@ export const C01_COPY: LessonCopy = {
     figureLabel: 'Front view of a seated player with an acoustic guitar: the top with its sound hole and rosette, the bridge and saddle, the pickguard, the fingerboard and frets running to the headstock, the strings, the player’s strumming arm over the lower body and the fretting hand on the neck.',
     partsBadge: 'Tap a part to name it · front and from above',
     partsLooking: { side: 'Front view · the guitar and the player', top: 'From above · the guitar edge-on' },
-    partsIdle: 'The strings drive the bridge; the bridge drives the top; the top and the air in the body make most of the sound — the next page shows how.',
+    partsIdle: 'The strings drive the bridge; the bridge drives the top; the top and the air in the body make most of the sound — the next step shows how.',
     variantNotes: {
       twelve: 'TWELVE-STRING: six pairs (courses), so twelve strings over the same kind of body. On this one the neck still meets the body at the 14th fret.',
       nylon: 'NYLON: on this classical body the neck meets the body at the 12th fret — so here the 12th fret and the neck joint are the same place. On the steel-string bodies they are not.',
@@ -162,7 +162,7 @@ export const C01_COPY: LessonCopy = {
     gain: 'ag.prac.gain',
     second: 'ag.prac.3',
     mixed: ['ag.mix.1', 'ag.mix.2', 'ag.mix.3'],
-    mixedIntro: 'Three cards from earlier pages, mixed: a reference point, a pattern’s null, and polarity versus delay.',
+    mixedIntro: 'Three cards from earlier modules, mixed: a reference point, a pattern’s null, and polarity versus delay.',
   },
   words: GUITAR_WORDS,
 };

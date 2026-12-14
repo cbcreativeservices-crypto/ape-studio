@@ -133,7 +133,7 @@ function zonesFor(s: TmbState): DocumentedZone[] {
     variants: [v],
     micTypeIds: BOTH,
     clear: { line: `clear.${v}`, min: 30 },
-    tendency: 'The jingles’ sparkle and attack, focused. Check every accent and both ends of the swing — and, if it is too bright, try more distance or a different angle.',
+    tendency: 'The jingles’ sparkle and attack, focused. Check every accent and the whole motion — and, if it is too bright, try more distance or a different angle.',
     checks: ['The loudest accent and the whole swing', 'Brightness on the hardest strokes', 'Peaks on a peak meter'],
   });
   const above = targetZone({
@@ -157,7 +157,7 @@ function zonesFor(s: TmbState): DocumentedZone[] {
     micTypeIds: BOTH,
     clear: { line: `clear.${v}`, min: 30 },
     tendency: 'A view down onto the jingles that a lateral shake passes under — the distance tends to change less than from the front. Check the hand and the arm stay clear.',
-    checks: ['The arm and the hand below it', 'The level through a side-to-side shake', 'Peaks on the hardest strokes'],
+    checks: ['The arm and the hand below it', 'The level through the whole part', 'Peaks on the hardest strokes'],
   });
   if (v !== 'struck') return [front, above];
   // Struck into the hand, the space above and in front is the strike's own

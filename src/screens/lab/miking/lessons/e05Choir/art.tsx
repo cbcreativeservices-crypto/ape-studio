@@ -56,7 +56,7 @@ const SPEC = ensembleHandSpec({
     gainId: 'ch.prac.gain',
     secondId: 'ch.prac.3',
     mixIds: ['ch.nom', 'ch.31why', 'ch.ring'],
-    mixIntro: 'Three cards from earlier pages, mixed: open mics and the margin, what 3:1 does, and the first ring.',
+    mixIntro: 'Three cards from earlier modules, mixed: open mics and the margin, what 3:1 does, and the first ring.',
     sheetNote: 'For a real choir, with the director’s and the venue’s agreement. Write tendencies in words — what you heard, not a promised result.',
   },
   words: {

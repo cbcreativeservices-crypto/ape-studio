@@ -36,7 +36,7 @@ const pages: LessonPages = {
   placement: {
     title: 'Placement Studio',
     goal: 'Start from a setup and move the pair yourself — closer, farther, higher — and watch the players’ distances to it: the equal-distance idea, read from the drawing.',
-    credit: { scenarios: ['ac.place.1', 'ac.place.2', 'ac.31', 'ac.rec.2'], interactive: 'twoZones', note: 'Rest the pair’s center, clear of the players, in two different suggested starting points, and answer the four checks. The worked example alone does not count toward this page.' },
+    credit: { scenarios: ['ac.place.1', 'ac.place.2', 'ac.31', 'ac.rec.2'], interactive: 'twoZones', note: 'Rest the pair’s center, clear of the players, in two different suggested starting points, and answer the four checks. The worked example alone does not count toward this module.' },
     takeaway: 'Move the pair in small steps and judge the blend, the room, the width and the mono sum. When the players sit about equally far from it, they arrive about equally — moving a player is often the simplest balance control.',
   },
   context: {
@@ -558,7 +558,7 @@ export const E08_LESSON: EnsembleLesson = {
     ],
   },
   unknowns: [
-    { text: 'The seating is a drawing default: the players on an arc 1.5 m round a point 0.7 m in front of the band’s front line, the guitarist in the same place in the duo and the trio, a wedge 1 m in front of the guitarist.', dims: [] },
+    { text: 'The seating is a drawing default: the players on an arc 1.5 m from a point 0.7 m in front of the group’s front line, the guitarist in the same place in the duo and the trio, a wedge 1 m in front of the guitarist.', dims: [] },
     { text: 'The pair sits at the arc’s center 1.3 m up (a drawing default; a pair for a small string group often sits about 30 cm–2 m from the players), on a boom stand from the audience side.', dims: [] },
     { text: 'The spots borrow their distances from the instrument lessons (guitar 22.5 cm, mandolin 35 cm, fiddle 30 cm, bass 22 cm).', dims: [] },
   ],

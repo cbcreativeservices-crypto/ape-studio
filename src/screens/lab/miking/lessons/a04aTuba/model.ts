@@ -51,7 +51,7 @@ export const TUBA_ZONES: DocumentedZone[] = [
   {
     id: 'tu.above',
     label: 'About two feet above the bell, aimed at its edge',
-    band: 'Start about 55–65 cm (22–26 in) above the bell, aimed at the edge of the opening — not straight down into it.',
+    band: 'Start about 56–66 cm (22–26 in) above the bell, aimed at the edge of the opening — not straight down into it.',
     kind: 'sourced',
     src: 'MDAT',
     quote: 'Tuba — Position the microphone about 2 feet above the bell of the instrument with it aimed at the edge of the bell.',
@@ -108,7 +108,7 @@ export const TUBA_ZONES: DocumentedZone[] = [
   {
     id: 'tu.far',
     label: 'Farther in front, for the whole tuba and the room',
-    band: 'In a good room, try about 1–1.4 m (3–4.5 ft) in front of the tuba, aimed at it — the whole instrument and the room together.',
+    band: 'In a good room, try about 1–1.4 m (40–55 in) in front of the tuba, aimed at it — the whole instrument and the room together.',
     kind: 'trial',
     src: 'LESSON-TUBA',
     quote: 'Compare one bell-oriented stand view with a farther position that captures the whole instrument and room. Rather than imposing a number, move until the sustained lows, note starts and register transitions have the intended balance.',

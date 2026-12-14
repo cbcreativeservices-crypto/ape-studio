@@ -115,7 +115,7 @@ export const M09_COPY: Partial<LessonCopy> = {
     gain: 'oh.prac.gain',
     second: 'oh.prac.3',
     mixed: ['oh.mix.1', 'oh.mix.2', 'oh.mix.3'],
-    mixedIntro: 'Three cards from earlier pages, mixed: a starting point and its reference, a pattern’s null, and what removes a delay.',
+    mixedIntro: 'Three cards from earlier modules, mixed: a starting point and its reference, a pattern’s null, and what removes a delay.',
   },
 };
 
@@ -124,7 +124,7 @@ export const M09_COPY: Partial<LessonCopy> = {
 export const M09_ORIENT: KitOrientWords = {
   start: 'This lesson is about overheads — microphones above or just beside the drum kit that hear the whole kit at once. First the kit itself as an overhead hears it: what overheads are for, how the cymbals and drums make and send out their sound, and where everything sits. Then the microphones, a worked example and your own placements. Nothing here makes a sound: the lab is silent and shows the physics instead.',
   newPath: 'Good — NEXT takes you through the kit first. You can change how you started here at any time.',
-  partsPrompt: 'Tap any part — or step through PART — to see what it means for an overhead. There is nothing to answer on this page.',
+  partsPrompt: 'Tap any part — or step through PART — to see what it means for an overhead. There is nothing to answer on this step.',
 };
 
 export const M09_STRIKE: StrikeWords = {

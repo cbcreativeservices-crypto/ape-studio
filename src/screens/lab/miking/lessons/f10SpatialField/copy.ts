@@ -60,7 +60,7 @@ export const F10_COPY: Partial<LessonCopy> = {
     ],
     warn: 'This graph is simplified: the singer is one point, both mics hear the same sound on straight paths, and the square’s reflections are left out. A real spatial mic hears the whole place, the close mic mostly the voice — read the notch POSITIONS (they follow from the arrival-time difference) and treat their depths as illustrative.',
   },
-  practice: { gain: 'sp.prac.gain', second: 'sp.prac.3', mixed: ['sp.mix.1', 'sp.mix.2', 'sp.mix.3'], mixedIntro: 'Three cards from earlier pages, mixed: the deliverable first, the four tracks, and two layers in time.' },
+  practice: { gain: 'sp.prac.gain', second: 'sp.prac.3', mixed: ['sp.mix.1', 'sp.mix.2', 'sp.mix.3'], mixedIntro: 'Three cards from earlier modules, mixed: the deliverable first, the four tracks, and two layers in time.' },
   terms: {
     instrument: 'the scene',
     aimRef: 'the scene front',

@@ -72,7 +72,7 @@ const PARTS: Part[] = [
   { id: 'curtains', label: 'the side-wall curtains', short: 'curtains', role: 'Part of the room’s state: open or drawn, they change the decay. Log their state for every run.', prov: ROOM },
   { id: 'door', label: 'the door', short: 'door', role: 'Part of the room’s state: open or shut changes the room. Log it.', prov: ROOM },
   { id: 'vent', label: 'the air-handling vent', short: 'air vent', role: 'Background noise from the air handling sets the floor a decay has to clear: log whether it ran.', prov: ROOM },
-  wall('w.back', 'back wall', { x: ROOM13.back - W, y: TOP - W, z: -ROOM13.half - W }, { x: ROOM13.back, y: F13_FLOOR, z: ROOM13.half + W }),
+  wall('w.back', 'wall behind the source', { x: ROOM13.back - W, y: TOP - W, z: -ROOM13.half - W }, { x: ROOM13.back, y: F13_FLOOR, z: ROOM13.half + W }),
   wall('w.front', 'rear wall', { x: ROOM13.front, y: TOP - W, z: -ROOM13.half - W }, { x: ROOM13.front + W, y: F13_FLOOR, z: ROOM13.half + W }),
   wall('w.left', 'side wall', { x: ROOM13.back - W, y: TOP - W, z: -ROOM13.half - W }, { x: ROOM13.front + W, y: F13_FLOOR, z: -ROOM13.half }),
   wall('w.right', 'side wall', { x: ROOM13.back - W, y: TOP - W, z: ROOM13.half }, { x: ROOM13.front + W, y: F13_FLOOR, z: ROOM13.half + W }),

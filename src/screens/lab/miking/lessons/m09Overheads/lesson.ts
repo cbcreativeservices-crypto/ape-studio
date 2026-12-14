@@ -45,7 +45,7 @@ const pages: LessonPages = {
   placement: {
     title: 'Placement Studio',
     goal: 'Start where we suggest you begin — measured to the snare, aimed at it, clear of the player and the cymbals — then move the mic and see what changes.',
-    credit: { scenarios: ['oh.place.1', 'oh.place.2', 'oh.place.3', 'oh.rec.2'], interactive: 'twoZones', note: 'Rest a mic, clear of every part, inside two different suggested starting points, and answer the four checks. The worked example alone does not count toward this page — it is there to read.' },
+    credit: { scenarios: ['oh.place.1', 'oh.place.2', 'oh.place.3', 'oh.rec.2'], interactive: 'twoZones', note: 'Rest a mic, clear of every part, inside two different suggested starting points, and answer the four checks. The worked example alone does not count toward this module — it is there to read.' },
     takeaway: 'A suggested zone is a place to begin, measured from a named reference — usually the snare’s center. Height, position, aim and spacing are separate things to try, and clearance comes first.',
   },
   context: {
@@ -377,7 +377,7 @@ const scenarios: MikingScenario[] = [
     correct: 'The part needs their own weight and attack, and the blend holds up',
     explain: 'Add spot mics one at a time, for a reason, and check the blend in mono with the two main mics. If the drums thin out or shift sideways, adjust — or leave them out.',
     why: {
-      'Two overheads miss the kick completely, so it needs a mic of its own': 'The overheads do hear the kick, just later and weaker. A kick mic adds its own weight and control.',
+      'Two overheads miss the kick completely, so it needs a mic of its own': 'The overheads do hear the kick, just later and weaker than a close kick mic does. That mic adds weight and control.',
       'More channels give the mixing engineer a better result in the end': 'Each open mic adds spill and arrival differences; add a channel for a reason.',
     },
   },

@@ -1265,7 +1265,7 @@ export function useOverlapStep({ scene, a, b, box, onInteractive, done, predicti
   const gA = 1 / Math.max(0.5, o.dA);
   const gB = 1 / Math.max(0.5, o.dB);
   const lvl = rangeDb(o.dA, o.dB);
-  const words = `The source ${fmtM1(o.dA)} from mic A and ${fmtM1(o.dB)} from mic B: mic B hears it ${Math.abs(o.dtMs).toFixed(1)} ms ${o.dtMs >= 0 ? 'later' : 'earlier'}; the first notch of the sum near ${o.notches[0] ? `${Math.round(o.notches[0])} Hz` : 'none'}; polarity ${pol === 1 ? 'normal' : 'flipped'}.`;
+  const words = `The source ${fmtM1(o.dA)} from mic A and ${fmtM1(o.dB)} from mic B: mic B hears it ${Math.abs(o.dtMs).toFixed(1)} ms ${o.dtMs >= 0 ? 'later' : 'earlier'}; ${o.notches[0] ? `the first notch of the sum near ${Math.round(o.notches[0])} Hz` : 'no notch in the sum'}; polarity ${pol === 1 ? 'normal' : 'flipped'}.`;
   return {
     key: 'overlap',
     title: 'Two mics, one moving source',

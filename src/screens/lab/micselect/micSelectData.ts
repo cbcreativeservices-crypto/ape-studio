@@ -122,7 +122,7 @@ export const MIC_TYPES: MicTypeCard[] = [
     name: 'Large-Diaphragm Condenser',
     kind: 'ldc',
     klass: 'form',
-    what: 'A condenser built around a large (≈1") capsule, usually side-address in a shock-mounted body.',
+    what: 'A condenser built around a large (≈1") capsule, usually side-address and often held in a shock mount.',
     traits: [
       'Typically very low self-noise',
       'Flattering, present voicing common',

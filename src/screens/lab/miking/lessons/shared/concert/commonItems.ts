@@ -81,8 +81,8 @@ export function louderIsNotBetter(w: Words): MikingScenario {
     id: `${w.p}.two.4`,
     page: 'twoMic',
     prompt: 'You flip mic B’s polarity and the drum suddenly sounds bigger; the sum reads 3 dB louder. What do you conclude?',
-    options: ['Not yet: match the levels, then compare both states again in mono', 'Inverted is the better setting, so keep it that way for the whole concert', 'Normal polarity was wrong, because it was the quieter one'],
-    correct: 'Not yet: match the levels, then compare both states again in mono',
+    options: ['Nothing yet: match the levels, then compare both states again in mono', 'Inverted is the better setting, so keep it that way for the whole concert', 'Normal polarity was wrong, because it was the quieter one'],
+    correct: 'Nothing yet: match the levels, then compare both states again in mono',
     explain: 'A louder version almost always sounds “better” at first. Compare at matched level, in mono and with the whole ensemble, before you decide.',
     why: {
       'Inverted is the better setting, so keep it that way for the whole concert': 'A louder version almost always sounds better at first. Compare at matched level before deciding.',

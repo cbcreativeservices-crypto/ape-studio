@@ -110,7 +110,7 @@ export const E08_ZONES: DocumentedZone[] = [
   mainZone({
     id: 'ac.main',
     label: 'At the point the players sit around',
-    band: 'Try the pair where every player is about the same distance from it — about 1–2 m (3–6 ft) away, a little above the instruments, aimed at the group’s middle.',
+    band: 'Try the pair where every player is about the same distance from it — about 1–2 m (3–6.5 ft) away, a little above the instruments, aimed at the group’s middle.',
     kind: 'sourced',
     src: 'S-SM4-UG',
     quote: 'Strings or horns 1–6 feet (30 cm–2 m) … For a horn or string section, arrange players at an equal distance from the microphone',

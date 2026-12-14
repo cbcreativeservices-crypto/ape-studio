@@ -95,7 +95,7 @@ export const STAGE2_MEDIA: StageDef = {
           label: "Ingest log",
           kind: "longText",
           help: "What was copied, from what source, when, and anything unusual that happened during it.",
-          placeholder: "e.g. Cards A and B offloaded 14 Sept, checksums verified. Card B had one file the tool could not read — noted below."
+          placeholder: "e.g. Cards A and B offloaded Sept 14, checksums verified. Card B had one file the tool could not read — noted below."
         },
         {
           fieldId: "source_still_intact",

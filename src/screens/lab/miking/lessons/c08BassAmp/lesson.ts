@@ -573,7 +573,7 @@ const predictions: Lesson['predictions'] = {
   sound: { prompt: 'Before you begin: which pickup will sense the bass’s lowest note — the fundamental — more strongly?', options: ['The neck pickup', 'The bridge pickup', 'They sense it equally'], after: 'Now step HARMONIC and switch PICKUP; watch the first bar, the fundamental.' },
   microphone: { prompt: 'Before you move anything: where will a cardioid pick up LEAST?', options: ['Straight behind it (180°)', 'At its sides (90°)', 'Toward the rear, off to one side'], after: 'Now sweep SOURCE ANGLE around the back and watch PICKUP.' },
   placement: { prompt: 'Predict: you move the mic from 5 cm to 30 cm, on the same woofer. What changes most?', options: ['More cabinet and room', 'More upper-mid bite', 'Nothing much'], after: 'Rest the mic in two zones and read what each one suggests you listen for.' },
-  context: { prompt: 'Where will this cardioid reject the bassist’s wedge best?', options: ['Straight behind the mic', 'At the sides of the mic', 'In front of the mic'], after: 'Now turn the mic with AIM (or change PATTERN) and watch IN REJECTION.' },
+  context: { prompt: 'Where will this cardioid reject the bassist’s wedge best?', options: ['Straight behind the mic', 'At the sides of the mic', 'In front of the mic'], after: 'Now turn the mic with AIM (or change PATTERN) and watch REJECTION.' },
   twoMic: { prompt: 'If you flip the DI’s polarity, what happens to the mic’s delay behind the DI?', options: ['It gets longer', 'It stays the same', 'It goes to zero'], after: 'Flip DI POLARITY both ways, then move the mic. Watch which readout each action changes.' },
 };
 

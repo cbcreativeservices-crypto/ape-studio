@@ -21,7 +21,7 @@ export const CSN_COPY: LessonCopy = {
     figureLabel: 'Side view of a 14 by 6 and a half inch concert snare drum, cut open, on a concert stand: the batter head on top, the snare-side head underneath with the snares against it, the throw-off on the player’s side, and the player’s sticks above.',
     partsBadge: 'A 14 × 6½ in concert snare, cut open · tap a part to name it',
     partsLooking: { side: 'Side view · the drum cut open', top: 'Top view · the batter head' },
-    partsIdle: 'The sticks strike the batter head on top; the snares lie against the thin head underneath. Heads, snares, shell, tuning and any muffling all shape what you hear — the next page shows how.',
+    partsIdle: 'The sticks strike the batter head on top; the snares lie against the thin head underneath. Heads, snares, shell, tuning and any muffling all shape what you hear — the next step shows how.',
     variantNotes: { off: 'SNARES OFF: the throw-off has released the snares, and they hang just clear of the head. Players switch the snares on and off during a piece — ask where.' },
   },
   sound: {
@@ -145,6 +145,6 @@ export const CSN_COPY: LessonCopy = {
     gain: 'cs.prac.gain',
     second: 'cs.prac.3',
     mixed: ['cs.mix.1', 'cs.mix.2', 'cs.mix.3'],
-    mixedIntro: 'Three cards from earlier pages, mixed: a reference rim, a pattern’s null, and the delay between a spot and the main pickup.',
+    mixedIntro: 'Three cards from earlier modules, mixed: a reference rim, a pattern’s null, and the delay between a spot and the main pickup.',
   },
 };

@@ -45,7 +45,7 @@ const pages: LessonPages = {
   placement: {
     title: 'Placement Studio',
     goal: 'Start where we suggest you begin — about 30–60 cm from a still player’s hands, a little above; high and wide for a dancer — then move the mic and see what changes.',
-    credit: { scenarios: ['fc.place.1', 'fc.place.2', 'fc.place.3', 'fc.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of the player, in two different suggested starting points, and answer the four checks. The worked example alone does not count toward this page.' },
+    credit: { scenarios: ['fc.place.1', 'fc.place.2', 'fc.place.3', 'fc.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of the player, in two different suggested starting points, and answer the four checks. The worked example alone does not count toward this module.' },
     takeaway: 'A still player: about 30–60 cm from the playing area, a little above, seeing both cymbals and the release. A dancer: a wider or higher view outside the whole route — never between the cymbals, and never limiting the dance.',
   },
   context: {
@@ -165,7 +165,7 @@ const scenarios: MikingScenario[] = [
   {
     id: 'fc.mic.3',
     page: 'microphone',
-    prompt: 'The spare channel has no phantom power. Which of this page’s mics can you use?',
+    prompt: 'The spare channel has no phantom power. Which of this module’s mics can you use?',
     options: ['The small dynamic: it needs no power', 'The small condenser, if it sits farther back', 'Either, as long as the gain is turned up'],
     correct: 'The small dynamic: it needs no power',
     explain: 'A dynamic needs no power. The condenser here needs phantom power wherever it is placed.',
@@ -503,7 +503,7 @@ export const I06B_LESSON: Lesson = {
   labId: 'percussion',
   title: 'Finger Cymbals',
   subtitle: 'A small pair, held still or danced — attack, ring and the moving hands',
-  noun: { one: 'finger cymbal', many: 'finger cymbals' },
+  noun: { one: 'pair of finger cymbals', many: 'finger cymbals' },
   model: FC_MODEL,
   micTypeIds: ['sdcCard', 'smallDynCard'],
   zones: FC_ZONES,
@@ -570,5 +570,5 @@ export const I06B_LESSON: Lesson = {
   },
   accuracyDetail:
     'ABOUT THESE STARTING POINTS. After our research, here is where we suggest you begin — ideas and concepts to consider, not rules. There is no single agreed finger-cymbal miking standard: these starting points come from how microphones behave and a general rule of at least 30 cm from percussion, and every pair, player, dance and room is different. Move the mic, experiment, and trust your ears. The lab is silent and draws a simplified picture: one measured pair, a standing player or a dancer on a straight route, the plate’s shapes on a flat disc held at its center, motion drawn larger, mic patterns as textbook shapes. Distances are rounded to about 5 mm and measured to the mic’s front. Keep clear of the hands and the route.',
-  copy: { words: metalWords('finger cymbals', 'player') },
+  copy: { words: metalWords('pair of finger cymbals', 'player') },
 };

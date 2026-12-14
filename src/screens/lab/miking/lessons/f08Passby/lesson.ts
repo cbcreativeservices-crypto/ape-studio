@@ -48,7 +48,7 @@ const pages: LessonPages = {
   placement: {
     title: 'Placement Studio',
     goal: 'Start where we suggest you begin — one mic about 1.5 m up, 2–4 m back from the path’s line, outside its envelope — then try the tracked station and a start or end mic.',
-    credit: { scenarios: ['pb.place.1', 'pb.place.2', 'pb.place.3', 'pb.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of the envelope, in two different starting points, and answer the four checks. The worked example alone does not count toward this page — it is there to read.' },
+    credit: { scenarios: ['pb.place.1', 'pb.place.2', 'pb.place.3', 'pb.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of the envelope, in two different starting points, and answer the four checks. The worked example alone does not count toward this module — it is there to read.' },
     takeaway: 'A setback is a place to begin, measured from the path’s line — not a rule. Closer steepens the arc and needs more headroom; the envelope stays clear whatever the sound.',
   },
   context: {
@@ -469,7 +469,7 @@ const orderTasks: OrderTask[] = [
     page: 'practice',
     prompt: 'Tap the steps of a walking-pass session in the order you would do them.',
     steps: [
-      { text: 'Scout a closed route with no traffic; agree it with the walker', early: 'Start with a safe, permitted route.' },
+      { text: 'Scout a closed route with no traffic; agree on it with the walker', early: 'Start with a safe, permitted route.' },
       { text: 'Draw the path, its envelope, the mic zone and the station', early: 'Draw before you rig.' },
       { text: 'Rig a protected mic outside the envelope', early: 'Rig once the zone is known.' },
       { text: 'Rehearse once; set headroom for the closest moment', early: 'Set levels on a rehearsal, once the mic is up.' },

@@ -49,7 +49,7 @@ const pages: LessonPages = {
   placement: {
     title: 'Placement Studio',
     goal: 'Start where we suggest you begin — one mic above the middle of the played span, or one of a spaced pair — clear of every mallet, then move the mic and see what changes.',
-    credit: { scenarios: ['mr.place.1', 'mr.place.2', 'mr.place.3', 'mr.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of every part, inside two different suggested starting points, and answer the four checks. The worked example alone does not count toward this page.' },
+    credit: { scenarios: ['mr.place.1', 'mr.place.2', 'mr.place.3', 'mr.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of every part, inside two different suggested starting points, and answer the four checks. The worked example alone does not count toward this module.' },
     takeaway: 'A suggested zone is a place to begin, measured from the bars — not a rule, and not a safety clearance. Center it on the notes the part plays, not on the instrument.',
   },
   context: {
@@ -155,7 +155,7 @@ const scenarios: MikingScenario[] = [
   {
     id: 'mr.mic.2',
     page: 'microphone',
-    prompt: 'The channel you are given has no phantom power. Which of this page’s mics can you use?',
+    prompt: 'The channel you are given has no phantom power. Which of this module’s mics can you use?',
     options: ['The compact dynamic: it needs no power to work', 'The condenser, if it sits higher above the bars', 'Either one, as long as the channel gain is turned up'],
     correct: 'The compact dynamic: it needs no power to work',
     explain: 'Dynamic mics need no power. The condensers here need phantom power wherever they are placed.',
@@ -609,7 +609,7 @@ const copy: Partial<LessonCopy> = {
     gain: 'mr.prac.gain',
     second: 'mr.prac.3',
     mixed: ['mr.mix.1', 'mr.mix.2', 'mr.mix.3'],
-    mixedIntro: 'Three cards from earlier pages, mixed: a reference, a pattern’s null, and the delay between two mics.',
+    mixedIntro: 'Three cards from earlier modules, mixed: a reference, a pattern’s null, and the delay between two mics.',
   },
   where: { inside: 'under the bars', outside: 'clear of the instrument' },
   viewWords: { side: 'Front view, from the audience,', top: 'From above,' },
@@ -669,7 +669,7 @@ export const I08_LESSON: MalletLesson = {
       { id: 'audience', label: 'the audience and the PA', short: 'AUDIENCE', note: 'If the PA is mono, listen to the marimba in mono at several audience positions before a wide pan.', prov: { kind: 'illustrative', reason: 'a typical stage layout' }, tag: 'FEEDBACK PATH', scene: 'stage' },
       { id: 'room', label: 'the studio room', short: 'THE ROOM', note: 'A good room can carry the keyboard’s width and space in a moderately distant pair; moving back adds reflections and outside noise.', prov: { kind: 'illustrative', reason: 'a generic room' }, tag: 'ROOM SOUND', scene: 'studio' },
     ],
-    stage: 'LIVE: a louder stage generally needs both the instrument and a directional spot or pair placed for useful direct sound — tested with the full band, with the farthest notes, the center and rolls.',
+    stage: 'LIVE: on a louder stage, place both the instrument and a directional spot or pair so the mics get useful direct sound — tested with the full band, with the farthest notes, the center and rolls.',
     studio: 'RECORDING: the whole phrase and its decay; one mic for a limited span, the pairs or a room view for a wide solo — checked in mono.',
   },
   diagnostic,

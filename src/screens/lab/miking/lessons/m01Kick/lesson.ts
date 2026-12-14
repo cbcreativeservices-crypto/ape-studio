@@ -49,7 +49,7 @@ const pages: LessonPages = {
   placement: {
     title: 'Placement Studio',
     goal: 'Start where we suggest you begin — measured from the right head, aimed at it, clear of every moving part — then move the mic and see what changes.',
-    credit: { scenarios: ['k.place.1', 'k.place.2', 'k.place.3', 'k.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of every part, inside two different suggested starting points, and answer the four checks. The worked example alone does not count toward this page — it is there to read.' },
+    credit: { scenarios: ['k.place.1', 'k.place.2', 'k.place.3', 'k.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of every part, inside two different suggested starting points, and answer the four checks. The worked example alone does not count toward this module — it is there to read.' },
     takeaway: 'A suggested zone is a place to begin, measured from a named head — not a rule. Distance, height and angle are separate things to try, and clearance comes first.',
   },
   context: {
@@ -249,11 +249,11 @@ const scenarios: MikingScenario[] = [
     id: 'k.place.2',
     page: 'placement',
     prompt: 'You move the mic from near the batter head toward the front head. What should you expect?',
-    options: ['More of the drum’s resonance, as a tendency to check on this drum', 'A steady rise in low bass with each centimeter the mic moves inward', 'A fixed drop in attack, by an amount you can read off a chart'],
+    options: ['More of the drum’s resonance, as a tendency to check on this drum', 'A steady rise in low bass with each centimeter that the mic moves', 'A fixed drop in attack, by an amount you can read off a chart'],
     correct: 'More of the drum’s resonance, as a tendency to check on this drum',
     explain: 'That is a common tendency, and drums vary. Proximity effect and the surface a directional mic faces also matter.',
     why: {
-      'A steady rise in low bass with each centimeter the mic moves inward': 'Proximity effect and the surface the mic faces change the lows too, so no move changes the bass one way every time.',
+      'A steady rise in low bass with each centimeter that the mic moves': 'Proximity effect and the surface the mic faces change the lows too, so no move changes the bass one way every time.',
       'A fixed drop in attack, by an amount you can read off a chart': 'These are tendencies, not fixed amounts. Drums vary — check it on this drum.',
     },
   },
@@ -345,8 +345,8 @@ const scenarios: MikingScenario[] = [
     id: 'k.two.4',
     page: 'twoMic',
     prompt: 'You flip mic B’s polarity and the kick suddenly sounds bigger; the sum reads 3 dB louder. What do you conclude?',
-    options: ['Not yet: match the levels, then compare both states again in mono', 'Inverted is the better setting, so keep it that way for the whole show', 'Normal polarity was wrong, because it was quieter'],
-    correct: 'Not yet: match the levels, then compare both states again in mono',
+    options: ['Nothing yet: match the levels, then compare both states again in mono', 'Inverted is the better setting, so keep it that way for the whole show', 'Normal polarity was wrong, because it was quieter'],
+    correct: 'Nothing yet: match the levels, then compare both states again in mono',
     explain: 'A louder version almost always sounds “better” at first. Compare at matched level, in mono and with the kit, before you decide.',
     why: {
       'Inverted is the better setting, so keep it that way for the whole show': 'A louder version almost always sounds better at first. Compare at matched level before deciding.',
@@ -553,7 +553,7 @@ const predictions: Lesson['predictions'] = {
   sound: { prompt: 'Before you step through: when the beater pushes the batter head into the drum, what does the FRONT head do?', options: ['It moves outward, away from the player', 'It moves inward, toward the beater', 'It stays still — only the struck head moves'], after: 'Now go EVENT by EVENT through the strike (or PLAY ONCE) and watch both heads.' },
   microphone: { prompt: 'Before you move anything: where will a supercardioid pick up LEAST?', options: ['Straight behind it (180°)', 'Toward the rear, off to one side', 'At its sides (90°)'], after: 'Now sweep SOURCE ANGLE around the back and watch PICKUP.' },
   placement: { prompt: 'Predict: you move the mic from near the batter head toward the front head. What changes?', options: ['More attack', 'More resonance', 'It depends on this drum'], after: 'Rest the mic in two zones and read what each one suggests you listen for.' },
-  context: { prompt: 'Where will this supercardioid reject the downstage wedge best?', options: ['Straight behind the mic', 'Toward the rear, off to one side', 'At the sides of the mic'], after: 'Now turn the mic with AIM (or change PATTERN) and watch IN REJECTION.' },
+  context: { prompt: 'Where will this supercardioid reject the downstage wedge best?', options: ['Straight behind the mic', 'Toward the rear, off to one side', 'At the sides of the mic'], after: 'Now turn the mic with AIM (or change PATTERN) and watch REJECTION.' },
   twoMic: { prompt: 'If you flip mic B’s polarity, what happens to the delay Δt?', options: ['It gets longer', 'It stays the same', 'It goes to zero'], after: 'Flip MIC B POLARITY both ways, then move a mic. Watch which readout each action changes.' },
 };
 

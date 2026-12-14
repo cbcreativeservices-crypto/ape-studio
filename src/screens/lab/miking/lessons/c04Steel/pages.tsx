@@ -51,7 +51,7 @@ export const C04_SPEC: AmpPagesSpec = {
     gainId: 'ps.prac.gain',
     secondId: 'ps.prac.3',
     mixIds: ['ps.mix.1', 'ps.mix.2', 'ps.mix.3'],
-    mixIntro: 'Three cards from earlier pages, mixed: measuring from the grille, stopping for an electrical fault, and timing versus polarity.',
+    mixIntro: 'Three cards from earlier modules, mixed: measuring from the grille, stopping for an electrical fault, and timing versus polarity.',
     sheetNote: 'For a real rig, with the player’s agreement and the amp off or muted while anything moves — and the pedal zone clear throughout. Write tendencies in words.',
   },
   notes: {

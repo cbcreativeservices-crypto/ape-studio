@@ -56,7 +56,7 @@ export const B16_COPY: Partial<LessonCopy> = {
     ],
     warn: 'This simplified picture treats the source as one point and both mics as hearing it along straight paths; a real venue adds the crowd, the PA and reflections.',
   },
-  practice: { gain: 'mo.prac.gain', second: 'mo.prac.3', mixed: ['mo.mix.1', 'mo.mix.2', 'mo.mix.3'], mixedIntro: 'Three cards from earlier pages, mixed: the dry side, two mics in time, and the horse.' },
+  practice: { gain: 'mo.prac.gain', second: 'mo.prac.3', mixed: ['mo.mix.1', 'mo.mix.2', 'mo.mix.3'], mixedIntro: 'Three cards from earlier modules, mixed: the dry side, two mics in time, and the horse.' },
   terms: {
     instrument: 'the practice room',
     aimRef: 'the source point',

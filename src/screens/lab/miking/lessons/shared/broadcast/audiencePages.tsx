@@ -446,7 +446,7 @@ export function usePaAngleStep(spec: { onDone: () => void; prediction?: Predicti
           <Point title="THE FACES">{faces.deg <= 35 ? 'The section’s faces are in front of the mic: it hears the people first.' : `The section is ${Math.round(faces.deg)}° off the mic’s axis: it hears less of the people it is there for.`}</Point>
         </Card>
         {good ? <Note tone="ok">{spec.words.done}</Note> : <Body>Aim at the faces with the PA toward the mic’s rejection — try TILT and PLACE as well as TURN.</Body>}
-        <Note tone="warn">A pattern’s rejection depends on frequency, and the room reflects the PA from every side: no pattern name removes a loudspeaker. Listen with the PA at full level — at the agreed level, never provoking feedback.</Note>
+        <Note tone="warn">A pattern’s rejection depends on frequency, and the room reflects the PA from every side: no pattern name removes a loudspeaker. Listen with the PA at its agreed show level, never provoking feedback.</Note>
       </>
     ),
   };

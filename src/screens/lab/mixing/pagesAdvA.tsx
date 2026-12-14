@@ -289,7 +289,7 @@ function PageGroupsDeep({ ctx }: { ctx: PageCtx }) {
       <Card>
         <Eyebrow>GLUE, HEARD</Eyebrow>
         <Prompt>Drums only, three ways, level-matched. In ONE BUS COMP the whole kit breathes as a unit — the kick’s hit pulls the hat down with it (one shared envelope). In PER-TRACK COMP each drum is squeezed privately: controlled, but never glued.</Prompt>
-        <AbPlayer pb={pb} variants={busVariants} onPick={(id) => setComp(id as GroupComp)} note="This is why 'drum subgroup + one compressor' is a sound, and 'the same compressor on every drum' is only a setting." />
+        <AbPlayer pb={pb} variants={busVariants} onPick={(id) => setComp(id as GroupComp)} note="This is why “drum subgroup + one compressor” is a sound, and “the same compressor on every drum” is only a setting." />
       </Card>
       <Card>
         <Eyebrow>WHERE THE COMPRESSOR SITS — AND WHERE A PULL ACTS</Eyebrow>

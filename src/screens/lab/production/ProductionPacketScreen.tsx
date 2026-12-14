@@ -185,7 +185,7 @@ export function ProductionPacketScreen() {
               : loadState === 'unreadable'
                 ? 'This project could not be read on this device just now. Go back and open it again.'
                 : loadState === 'missing'
-                  ? 'This project is not on this device. Production projects are saved on the phone that created them — open it there.'
+                  ? 'This project is not on this device. Production projects are saved on the device that created them — open this one there.'
                   : 'Opening the packet…'}
           </Text>
         </View>

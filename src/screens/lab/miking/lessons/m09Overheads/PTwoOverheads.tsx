@@ -258,7 +258,7 @@ export function PTwoOverheads({ lesson, art, answers, onAnswered, onInteractive,
       },
       well: (
         <>
-          <Landing looking={`${W.label} · source: ${psrc}`} prompt={TWO_WORDS.pairsPrompt} />
+          <Landing looking={`${W.label} · source: ${psrc === 'hihat' ? 'hi-hats' : psrc}`} prompt={TWO_WORDS.pairsPrompt} />
           <Card>
             <Point title={W.label.toUpperCase()}>{W.how}</Point>
             <Body>{`TRADE-OFF · ${W.tradeoff}`}</Body>

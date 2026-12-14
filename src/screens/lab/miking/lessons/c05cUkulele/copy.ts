@@ -15,7 +15,7 @@ export const C05C_COPY = stringsCopy({
   variantKey: 'SIZE',
   variantShort: { soprano: 'soprano ukulele' },
   figureLabel: 'Front view of a seated player with a soprano ukulele: a small figure-eight body with a round sound hole, a tie bridge, four nylon strings over a short neck to a small headstock, the strumming hand over the body.',
-  partsIdle: 'Four nylon strings drive the bridge; the bridge drives the small top; the top and the air in the body make the sound — the next page shows how.',
+  partsIdle: 'Four nylon strings drive the bridge; the bridge drives the small top; the top and the air in the body make the sound — the next step shows how.',
   radiator: 'top',
   strikes: [
     { id: 'bridge', label: 'NEAR THE BRIDGE', mm: 30, blurb: 'About 3 cm (1.2 in) from the saddle — the bright end.' },
@@ -79,6 +79,6 @@ export const C05C_COPY = stringsCopy({
       'With a second mic on another local area, solo each path and blend at useful levels in mono; reposition and rebalance if the sum thins. A polarity switch is a test, not a cure.',
     ],
   },
-  practice: { prefix: 'uk', mixedIntro: 'Three cards from earlier pages, mixed: a reference point, a pattern’s null, and polarity versus delay.' },
+  practice: { prefix: 'uk', mixedIntro: 'Three cards from earlier modules, mixed: a reference point, a pattern’s null, and polarity versus delay.' },
   words: { ...familyWords(UKE), mountClip: 'Mount: a clip whose range fits this body’s measured depth — only with the owner’s OK, and never on an unsuitable finish' },
 });

@@ -36,7 +36,7 @@ const pages: LessonPages = {
   placement: {
     title: 'Placement Studio',
     goal: 'Start from a setup and move the main array yourself — closer, farther, higher — and see what changes between the front and back instruments and across the width.',
-    credit: { scenarios: ['pe.place.1', 'pe.place.2', 'pe.31', 'pe.rec.2'], interactive: 'twoZones', note: 'Rest the array’s center, clear of the players, in two different suggested starting points, and answer the four checks. The worked example alone does not count toward this page.' },
+    credit: { scenarios: ['pe.place.1', 'pe.place.2', 'pe.31', 'pe.rec.2'], interactive: 'twoZones', note: 'Rest the array’s center, clear of the players, in two different suggested starting points, and answer the four checks. The worked example alone does not count toward this module.' },
     takeaway: 'Move the complete array to change the direct-to-room ratio and the front–back balance. Raising it changes which surfaces dominate — not always a better blend. Compare at a consistent, moderate level.',
   },
   context: {
@@ -242,7 +242,7 @@ const scenarios: MikingScenario[] = [
   {
     id: 'pe.two.0',
     page: 'twoMic',
-    prompt: 'A strike reaches the conga mic 1 m nearer than the pair. What is the time gap?',
+    prompt: 'The conga mic is 1 m closer to the strike than the pair is. What is the time gap?',
     options: ['About 2.9 ms', 'About 29 ms', 'About 0.29 ms'],
     correct: 'About 2.9 ms',
     explain: 'At 343 m/s, 1 m of path difference is about 2.9 ms (1 ÷ 343 s) — an illustrative estimate, not a delay setting.',
@@ -460,8 +460,8 @@ const diagnostic: DiagnosticItem[] = [
     id: 'pe.q.5',
     covers: 'setups',
     prompt: 'How many supports at first?',
-    options: ['At most two, each named', 'One for each instrument', 'None: one main pickup is enough'],
-    correct: 'At most two, each named',
+    options: ['At most two, each for a need', 'One for each instrument', 'None: one main pickup is enough'],
+    correct: 'At most two, each for a need',
     explain: 'Add no more than two at first, each for a stated musical problem.',
     why: { 'One for each instrument': 'That adds overlap before there is a reason.', 'None: one main pickup is enough': 'A named need can earn a support.' },
   },

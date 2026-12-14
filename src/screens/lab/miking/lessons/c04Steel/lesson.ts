@@ -576,7 +576,7 @@ const predictions: Lesson['predictions'] = {
   sound: { prompt: 'Before you begin: the player slides the bar from the open string to halfway along. What happens to the pitch?', options: ['It rises an octave', 'It falls an octave', 'It stays the same'], after: 'Now move the BAR, step HARMONIC, and press the PEDAL.' },
   microphone: { prompt: 'Before you move anything: where will a cardioid pick up LEAST?', options: ['Straight behind it (180°)', 'At its sides (90°)', 'Toward the rear, off to one side'], after: 'Now sweep SOURCE ANGLE around the back and watch PICKUP.' },
   placement: { prompt: 'Predict: keeping the distance, you slide the mic from the dust cap’s edge toward the cone’s edge. What changes?', options: ['Brighter', 'Smoother and less bright', 'It depends on this speaker'], after: 'Rest the mic in two zones and read what each one suggests you listen for.' },
-  context: { prompt: 'Where will this cardioid reject the steel player’s wedge best?', options: ['Straight behind the mic', 'At the sides of the mic', 'Wherever its rejection actually points'], after: 'Now turn the mic with AIM (or change PATTERN) and watch IN REJECTION.' },
+  context: { prompt: 'Where will this cardioid reject the steel player’s wedge best?', options: ['Straight behind the mic', 'At the sides of the mic', 'Wherever its rejection actually points'], after: 'Now turn the mic with AIM (or change PATTERN) and watch REJECTION.' },
   twoMic: { prompt: 'If you flip one source’s polarity, what happens to the delay Δt?', options: ['It gets longer', 'It stays the same', 'It goes to zero'], after: 'Flip POLARITY both ways, then move a mic. Watch which readout each action changes.' },
 };
 

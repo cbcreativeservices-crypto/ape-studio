@@ -259,7 +259,7 @@ export function ProductionActivityScreen() {
           onPress={() =>
             confirmDialog(
               'Start this exercise again?',
-              'Your repairs so far are replaced by the original broken plan. You can redo it as often as you like.',
+              'Your repairs so far are replaced by the original broken version. You can redo the exercise as often as you like.',
               'Start again',
               () => void restart(),
               { destructive: true },

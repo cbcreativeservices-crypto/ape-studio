@@ -59,7 +59,7 @@ export function stringsCopy(o: StringsCopyOpts): LessonCopy {
     axes: {
       x: { plus: 'toward the headstock', minus: 'toward the tail', label: 'ALONG', blurb: 'Along the strings, toward the headstock or the tail end (x).' },
       // Engine words that hold in every posture (upright or lap style).
-      y: { plus: 'lower', minus: 'higher', label: 'UP–DOWN', blurb: 'Up or down, toward the floor (y).' },
+      y: { plus: 'lower', minus: 'higher', label: 'UP–DOWN', blurb: 'Up, or down toward the floor (y).' },
       z: { plus: 'toward the audience', minus: 'toward the player', label: 'FRONT–BACK', blurb: `Toward the audience or back toward the player (z). Distances are read from the point the zone names on the ${n.one}’s ${o.radiator}.` },
     },
     instrument: {

@@ -704,7 +704,7 @@ export const LAB_END_CONTENT: Readonly<Record<string, LabEndContent>> = {
     recap: [
       MIKING_ORDER,
       'Foley keeps the performer’s whole movement clear; location speech works with the camera’s frame, the boom and the body mic.',
-      'Headphone, surround and Ambisonic pickup depend on channel maps that keep it right.',
+      'Headphone, surround and Ambisonic recordings depend on a channel map that keeps every channel in its right place.',
       'A measurement mic or a meter goes where the question asked needs it, with an honest label for the result.',
       MIKING_STARTS,
     ],

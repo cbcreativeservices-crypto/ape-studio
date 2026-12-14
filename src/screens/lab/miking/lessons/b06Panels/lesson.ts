@@ -52,7 +52,7 @@ const pages: LessonPages = {
   placement: {
     title: 'Placement Studio',
     goal: 'Start where we suggest you begin — a panel gooseneck about 20–30 cm from the mouth, a little below its line, the lectern gooseneck about 25–36 cm and a little off the mouth — then move the mic and see what changes.',
-    credit: { scenarios: ['b6.place.1', 'b6.place.2', 'b6.place.3', 'b6.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of the talker, inside two different suggested starting points, and answer the four checks. The worked example alone does not count toward this page — it is there to read.' },
+    credit: { scenarios: ['b6.place.1', 'b6.place.2', 'b6.place.3', 'b6.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of the talker, inside two different suggested starting points, and answer the four checks. The worked example alone does not count toward this module — it is there to read.' },
     takeaway: 'A suggested zone is a place to begin, measured from the lips — not a rule. A short and a tall presenter, a turn to a neighbor and a step back all change the answer; clearance from the face, the sight line and the papers comes first.',
   },
   context: {
@@ -414,7 +414,7 @@ const symptoms: Symptom[] = [
     firstChecks: 'Are the bases near the papers and the hands? Are they on a shock mount?',
     options: ['Move the bases away from papers; isolate them', 'Turn the low end of all the panel mics all the way down', 'Ask the panel not to touch the table at all'],
     correct: 'Move the bases away from papers; isolate them',
-    explain: 'Structure noise travels through the table into the base and the neck. Keep bases away from page turning; an isolating base or a shock mount helps.',
+    explain: 'These knocks travel through the table into the base and the neck. Keep bases away from page turning; an isolating base or a shock mount helps.',
     why: {
       'Turn the low end of all the panel mics all the way down': 'A deep cut thins every voice and leaves the knocks’ cause.',
       'Ask the panel not to touch the table at all': 'People handle papers; isolate the mics.',

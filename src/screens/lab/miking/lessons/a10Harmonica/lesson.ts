@@ -50,7 +50,7 @@ const pages: LessonPages = {
   placement: {
     title: 'Placement Studio',
     goal: 'Start where we suggest you begin — a stand mic about 15–30 cm from the harmonica at mouth and hand height, or a mic about 2.5–5 cm from the harp amp’s grille at the dust cap’s edge — then compare.',
-    credit: { scenarios: ['hm.place.1', 'hm.place.2', 'hm.place.3', 'hm.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of the player and the amp, in two different suggested starting points on one path (switching PATH starts afresh), and answer the four checks. The worked example alone does not count toward this page.' },
+    credit: { scenarios: ['hm.place.1', 'hm.place.2', 'hm.place.3', 'hm.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of the player and the amp, in two different suggested starting points on one path (switching PATH starts afresh), and answer the four checks. The worked example alone does not count toward this module.' },
     takeaway: 'Acoustic: about 15–30 cm from the harmonica, just beyond the hands, facing the playing zone — a little off the breath stream if bursts dominate. Amp: on the real speaker, about 2.5–5 cm from the grille at the dust cap’s edge; toward the center for bite, outward for a softer top.',
   },
   context: {
@@ -430,7 +430,7 @@ const setupTasks: SetupTask[] = [
     page: 'practice',
     brief: 'BRIEF 1 · A quiet studio: an acoustic harmonica solo with hand wah, in a room that sounds good. Phantom power is available.',
     setups: [
-      { id: 'a', label: 'Small condenser about 20 cm in front of the hands, at mouth height', ok: true, power: 'phantom', feedback: 'The suggested start, just beyond the hands; it needs the phantom this channel has.' },
+      { id: 'a', label: 'Small condenser about 20 cm from the harmonica, just beyond the hands, at mouth height', ok: true, power: 'phantom', feedback: 'The suggested start, just beyond the hands; it needs the phantom this channel has.' },
       { id: 'b', label: 'Small dynamic about 25 cm away, a little off the breath stream', ok: true, power: 'none', feedback: 'Also a fair start: off the breath stream, still facing the hands.' },
       { id: 'c', label: 'A stand mic 3 cm from the lips, right in the breath', ok: false, power: 'none', feedback: 'Inside the hands’ movement and in the breath stream — and near the face.' },
       { id: 'd', label: 'A vocal mic cupped in the hands, its grille covered', ok: false, power: 'none', feedback: 'A covered directional grille loses its pattern; and it is not the acoustic sound asked for.' },
@@ -578,7 +578,7 @@ export const A10_LESSON: Lesson = {
     task: 'Choose the path, keep the mouth and the hands clear, check the input the harp mic needs, start every level low, make sure nothing feeds back with the mic’s knob at the top, and judge any second feed in mono. With the player’s agreement, log what you tried below.',
     fields: [
       { id: 'inst', label: 'Harmonica(s) and key(s); any neck holder', kind: 'text' },
-      { id: 'path', label: 'Which path', kind: 'choice', choices: ['acoustic stand mic', 'cupped harp mic and amp', 'speaker mic on the amp'] },
+      { id: 'path', label: 'Which path', kind: 'choice', choices: ['acoustic stand mic', 'cupped harp mic to the PA', 'speaker mic on the amp'] },
       { id: 'mic', label: 'Mic, pattern and the input it went to', kind: 'text' },
       { id: 'zone', label: 'Distance and angle (from the harmonica, or the grille)', kind: 'text' },
       { id: 'clear', label: 'Clearance from the mouth and the hands; feedback check', kind: 'text' },

@@ -237,7 +237,7 @@ export function TreatmentModule({ ctx }: { ctx: RoomLabCtx }) {
       kind: 'group',
       id: 'add',
       label: 'ADD',
-      valueLabel: `${design.treatment.length} ITEMS`,
+      valueLabel: `${design.treatment.length} ${design.treatment.length === 1 ? 'ITEM' : 'ITEMS'}`,
       render: () => (
         <View style={{ gap: 8 }}>
           <TrayHeading>ADD TREATMENT</TrayHeading>

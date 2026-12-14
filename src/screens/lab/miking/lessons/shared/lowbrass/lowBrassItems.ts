@@ -81,11 +81,11 @@ export const gainCheck = (id: string, w: Words): MikingScenario => ({
   id,
   page: 'practice',
   prompt: `Soft passages sit well below the overload light, but the ${w.player}’s strongest accent lights it. What do you do?`,
-  options: ['Lower the input gain (or use a pad the manual allows), then re-check', 'Pull the channel fader down until the accent sounds clean again on the meter', `Ask the ${w.player} to play that accent more softly for the show`],
+  options: ['Lower the input gain (or use a pad the manual allows), then re-check', 'Pull the channel fader down until the accent looks safe on the meter', `Ask the ${w.player} to play that accent more softly for the show`],
   correct: 'Lower the input gain (or use a pad the manual allows), then re-check',
   explain: 'Set input gain with headroom for the strongest real accent and watch the overload indicator — at the mic, a wireless pack and the preamp. A lowered fader does not undo clipping at the input.',
   why: {
-    'Pull the channel fader down until the accent sounds clean again on the meter': 'The overload happens at the input, before the fader. A lower fader only makes the clipped sound quieter.',
+    'Pull the channel fader down until the accent looks safe on the meter': 'The overload happens at the input, before the fader. A lower fader only makes the clipped sound quieter.',
     [`Ask the ${w.player} to play that accent more softly for the show`]: 'Set gain for the strongest passages the player intends to play — not for a gentler soundcheck.',
   },
 });

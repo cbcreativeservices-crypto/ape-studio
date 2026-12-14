@@ -457,7 +457,7 @@ export function MSound({ lesson, art, answers, onAnswered, onInteractive, intera
           <Landing looking={`A plain bar · shape ${shapeIdx + 1}`} prompt="Step through SHAPE, then try each STRIKE point. Which shape does a strike in the middle leave still?" />
           <Card>
             <Point title={`SHAPE ${shapeIdx + 1} · ${stillCount} STILL POINTS`}>
-              {`${shapeIdx === 0 ? W.shapes.intro : `On a plain bar this shape rings at ${BAR_RATIOS[shapeIdx].toFixed(2)} times the lowest — not a whole number.`} Struck at ${strike.label.toLowerCase()}, the bar moves ${sharePct} % of this shape’s peak there, so the stroke ${share < 0.05 ? 'does not drive this shape at all: it lands on a still point' : share < 0.4 ? 'drives it only a little' : 'drives it strongly'}.`}
+              {`${shapeIdx === 0 ? W.shapes.intro : `On a plain bar this shape rings at ${BAR_RATIOS[shapeIdx].toFixed(2)} times the lowest — not a whole number.`} With STRIKE on ${strike.label}, the bar moves ${sharePct} % of this shape’s peak there, so the stroke ${share < 0.05 ? 'does not drive this shape at all: it lands on a still point' : share < 0.4 ? 'drives it only a little' : 'drives it strongly'}.`}
             </Point>
           </Card>
           <Note>{W.shapes.tuned}</Note>

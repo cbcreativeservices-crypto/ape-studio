@@ -486,8 +486,8 @@ export function MasteringLabScreen() {
         {done
           ? 'This module is credited. Review it any time — practicing never removes credit.'
           : mod.id === 'project'
-            ? `Credit for this module: answer the ${scenarios.length} track decisions and complete the QC checklist (${answeredCount} answered so far). Credit lands the moment the last one does. NEXT still moves on; you can come back.`
-            : `Credit for this module: answer its ${scenarios.length} decisions on the PRACTICE step (${answeredCount} so far). A wrong pick is fine — the explanation is the point. Credit lands the moment the last one does. NEXT still moves on; you can come back.`}
+            ? `Credit for this module: answer the ${scenarios.length} track decisions and complete the QC checklist (${answeredCount} answered so far). Credit lands the moment the last one does. FINISH still moves on; you can come back.`
+            : `Credit for this module: answer its ${scenarios.length} decisions on the PRACTICE step (${answeredCount} so far). A wrong pick is fine — the explanation is the point. Credit lands the moment the last one does. FINISH still moves on; you can come back.`}
       </Text>
       {/* The way back the credit line names (novice audit G4, 2026-11-14:
           the review said "on the PRACTICE step" and offered no way there). */}

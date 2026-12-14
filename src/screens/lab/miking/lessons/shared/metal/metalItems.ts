@@ -82,8 +82,8 @@ export function louderIsNotBetter(w: MetalWords): MikingScenario {
     id: `${w.p}.two.4`,
     page: 'twoMic',
     prompt: `You flip mic B’s polarity and ${w.the} suddenly sounds bigger; the sum reads 3 dB louder. What do you conclude?`,
-    options: ['Not yet: match the levels, then compare both states again in mono', 'Inverted is the better setting, so keep it that way for the whole show', 'Normal polarity was wrong, because it was the quieter one'],
-    correct: 'Not yet: match the levels, then compare both states again in mono',
+    options: ['Nothing yet: match the levels, then compare both states again in mono', 'Inverted is the better setting, so keep it that way for the whole show', 'Normal polarity was wrong, because it was the quieter one'],
+    correct: 'Nothing yet: match the levels, then compare both states again in mono',
     explain: 'A louder version almost always sounds “better” at first. Compare at matched level, in mono and with the whole ensemble, before you decide.',
     why: {
       'Inverted is the better setting, so keep it that way for the whole show': 'A louder version almost always sounds better at first. Compare at matched level before deciding.',
@@ -140,7 +140,7 @@ export function gainCheck(w: MetalWords): MikingScenario {
 export function monoSymptom(w: MetalWords): Symptom {
   return {
     id: `${w.p}.s.mono`,
-    observation: `${w.the.replace(/^the /, 'The ')} turns hollow or thin when a second mic is opened`,
+    observation: `A hollow or thin sound from ${w.the} when a second mic is opened`,
     firstChecks: 'Each channel alone, then the sum in mono at matched levels; positions, levels and both polarity states.',
     options: ['Each mic alone, then the mono sum, levels and both polarity states', 'Turn the spot up until it sounds full and solid again in the whole mix', 'Invert the spot, since a spot is usually the wrong polarity'],
     correct: 'Each mic alone, then the mono sum, levels and both polarity states',

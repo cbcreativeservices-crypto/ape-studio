@@ -461,7 +461,7 @@ export function StageArea() {
             <Text style={styles.heading} accessibilityRole="header">
               OBJECTS ON THE STAGE
             </Text>
-            <Text style={styles.caption}>Every object, from upstage to downstage. Choose a row to move it with buttons or typed numbers: nothing here needs a drag.</Text>
+            <Text style={styles.caption}>Every object, from the top of the drawing to the bottom. Choose a row to move it with buttons or typed numbers: nothing here needs a drag.</Text>
             <StageObjectList project={p} selectedId={selId} onSelect={selectFromList} />
           </View>
 

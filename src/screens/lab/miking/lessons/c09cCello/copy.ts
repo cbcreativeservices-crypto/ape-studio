@@ -20,7 +20,7 @@ export const CELLO_COPY: Partial<LessonCopy> = {
     figureLabel: 'Side view of a seated cellist: the cello leans back against the chest, its endpin on the floor, the bow across the strings just below the fingerboard, and the hatched sweep of the bow on both sides.',
     partsBadge: 'A cello, played seated · tap a part to name it',
     partsLooking: { side: 'Side view · from the cellist’s right', top: 'Top view · from above' },
-    partsIdle: 'The bow (or a finger) sets the strings vibrating. The bridge carries that into the hollow body, and the body sends it into the room — the next page shows how.',
+    partsIdle: 'The bow (or a finger) sets the strings vibrating. The bridge carries that into the hollow body, and the body sends it into the room — the next step shows how.',
     variantNotes: {},
   },
   placement: {
@@ -95,7 +95,7 @@ export const CELLO_COPY: Partial<LessonCopy> = {
     gain: 'vc.prac.gain',
     second: 'vc.prac.3',
     mixed: ['vc.mix.1', 'vc.mix.2', 'vc.mix.3'],
-    mixedIntro: 'Three cards from earlier pages, mixed: what a distance is measured from, a pattern’s null, and polarity versus delay.',
+    mixedIntro: 'Three cards from earlier modules, mixed: what a distance is measured from, a pattern’s null, and polarity versus delay.',
   },
   terms: {
     instrument: 'the cello',

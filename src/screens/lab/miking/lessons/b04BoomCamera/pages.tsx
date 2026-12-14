@@ -243,7 +243,7 @@ const B04Sound = makeBroadcastSound({
   jacket: true,
   who: 'presenter',
   useTools: () => useTools(),
-  highs: 'The voice’s highest frequencies go out ahead of the mouth: a boom above and in front hears them; a talker who turns away from it, or a mic beside the frame, hears a duller voice. In words only — the shape of that spread is not drawn.',
+  highs: 'The voice’s highest frequencies go out ahead of the mouth: a boom above and in front hears them; when the talker turns away from it, or the mic is beside the frame, it hears a duller voice. In words only — the shape of that spread is not drawn.',
   silentNote: 'This lab never plays a sound and draws no frequency curve for a voice or a shotgun: how a real talker sounds depends on the voice, the mic, the room and the distance. The pictures show where the sound comes from and where it goes.',
 });
 

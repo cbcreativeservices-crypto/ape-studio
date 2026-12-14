@@ -67,7 +67,7 @@ export const F06_ZONES: DocumentedZone[] = [
     x1: 1500,
     start: 0,
     label: 'At the listening point, just off the path',
-    band: 'Start with one mic on a stand about 1.5 m up, about 5–7 m back from the water’s edge and just off the path — an omni for the whole place, or a directional mic aimed at the part you want.',
+    band: 'Start with one mic on a stand about 1.5 m (5 ft) up, about 5–7 m (16–23 ft) back from the water’s edge and just off the path — an omni for the whole place, or a directional mic aimed at the part you want.',
     tendency: 'The stream as a steady bed with the birds above it. A few steps nearer the water and it takes over; a few steps back and the birds come forward.',
     checks: ['The water-to-bird balance, by ear, before the stand is fixed', 'Wind on the capsule — and the protection that stops it', 'The stand and cable off the path'],
     src: 'LESSON-F06',

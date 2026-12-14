@@ -48,7 +48,7 @@ const pages: LessonPages = {
   placement: {
     title: 'Placement Studio',
     goal: 'Start from a setup and move the mic yourself — the user’s position, the same radius to the side and behind, a close detail outside the zone, a listener’s perspective farther out.',
-    credit: { scenarios: ['mp.place.1', 'mp.place.2', 'mp.place.3', 'mp.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of everything, in two different suggested starting points, and answer the four checks. The worked example alone does not count toward this page.' },
+    credit: { scenarios: ['mp.place.1', 'mp.place.2', 'mp.place.3', 'mp.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of everything, in two different suggested starting points, and answer the four checks. The worked example alone does not count toward this module.' },
     takeaway: 'Positions from outside the zone only, at a logged radius and height, one change at a time — and back to A to check it repeats.',
   },
   context: {
@@ -498,7 +498,7 @@ const setupTasks: SetupTask[] = [
     page: 'practice',
     brief: 'BRIEF 2 · A rattle comes and goes. Find clues to where it starts, safely.',
     setups: [
-      { id: 'two', label: 'Mic at A and a contact sensor fitted while isolated, whole cycles, gain fixed', ok: true, power: 'phantom', feedback: 'Two channels in two units, timing compared as clues.' },
+      { id: 'two', label: 'Mic at A and a contact sensor fitted with the fan isolated by an authorized person, whole cycles, gain fixed', ok: true, power: 'phantom', feedback: 'Two channels in two units, timing compared as clues.' },
       { id: 'abc', label: 'One mic at A, B and C through whole cycles, gain fixed, the rattles marked', ok: true, power: 'phantom', feedback: 'Where it is loudest is a clue too — from safe positions.' },
       { id: 'hand', label: 'A sensor held on the housing by hand while it runs', ok: false, power: 'none', feedback: 'Never by hand on a running device.' },
     ],

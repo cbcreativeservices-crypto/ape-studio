@@ -34,7 +34,7 @@ const pages: LessonPages = {
   placement: {
     title: 'Placement Studio',
     goal: 'Start from a setup and move the main pair yourself — height and distance separately — and see how the cello, the first violin and the inner voices change.',
-    credit: { scenarios: ['sq.place.1', 'sq.place.2', 'sq.31', 'sq.rec.2'], interactive: 'twoZones', note: 'Rest the pair’s center, clear of the players, in two different suggested starting points, and answer the four checks. The worked example alone does not count toward this page.' },
+    credit: { scenarios: ['sq.place.1', 'sq.place.2', 'sq.31', 'sq.rec.2'], interactive: 'twoZones', note: 'Rest the pair’s center, clear of the players, in two different suggested starting points, and answer the four checks. The worked example alone does not count toward this module.' },
     takeaway: 'Closer tends to give more direct sound but favors the front players; farther back, more room and less clarity. Change height and distance separately, at matched level.',
   },
   context: {
@@ -420,7 +420,7 @@ const diagnostic: DiagnosticItem[] = [
   {
     id: 'sq.q.2',
     covers: 'meet',
-    prompt: 'In the quartet as drawn, who sits where the audience’s left is?',
+    prompt: 'In the quartet as drawn, who sits on the audience’s left?',
     options: ['The first violin', 'The cello player', 'The viola player'],
     correct: 'The first violin',
     explain: 'This lab draws the first violin on the left, then the second violin, with the viola and cello on the right — orders vary by group.',
@@ -480,7 +480,7 @@ export const E11_LESSON: EnsembleLesson = {
       prompt: 'A quartet recording setup, in order:',
       steps: [
         { text: 'Sketch the seating, loudspeakers, paths and stands', early: 'Start with the plan: where everyone sits and where things go.' },
-        { text: 'Hear the range of playing; approve clearances with them', early: 'Hear them and agree on clearances before any mic goes up.' },
+        { text: 'Hear the players’ range; agree on clearances with them', early: 'Hear them and agree on clearances before any mic goes up.' },
         { text: 'Build an X/Y or 17 cm main pair', early: 'The main pair comes before any comparison or support.' },
         { text: 'Change height, then distance, one at a time', early: 'Adjust once the pair is up and you have a first picture.' },
         { text: 'Add one support only if a line needs it', early: 'A support comes last, for a stated line.' },
@@ -547,7 +547,7 @@ export const E11_LESSON: EnsembleLesson = {
     meet: {
       figureTitle: 'STRING QUARTET',
       figureBadge: 'From above, as the audience faces it · a typical layout, not a particular group',
-      sectionsNote: 'Four players on an arc, facing each other and the hall: 1st violin, 2nd violin, viola, cello — switch SEATING to swap the viola and cello, or for the larger sections. Tap a player.',
+      sectionsNote: 'The quartet is four players on an arc, facing each other and the hall: 1st violin, 2nd violin, viola, cello. Switch SEATING to swap the viola and cello, or to see the larger sections. Tap a player.',
       soundNote: 'The arcs show WHERE each instrument’s sound leaves it — never how loud. Each body radiates up and out with its strings and bow; the room blends the four into the sound a main pair hears.',
       mainAt: Q_C,
     },

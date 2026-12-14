@@ -46,7 +46,7 @@ const pages: LessonPages = {
   placement: {
     title: 'Placement Studio',
     goal: 'Start from a setup and place the receiver yourself — a seat mid-audience, near the back, near a side wall — at a seated ear height, and see what each one stands for.',
-    credit: { scenarios: ['ra.place.1', 'ra.place.2', 'ra.place.3', 'ra.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of everything, at two different suggested seats, and answer the four checks. The worked example alone does not count toward this page.' },
+    credit: { scenarios: ['ra.place.1', 'ra.place.2', 'ra.place.3', 'ra.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of everything, at two different suggested seats, and answer the four checks. The worked example alone does not count toward this module.' },
     takeaway: 'Seats that differ in distance and in their nearest walls, each marked for a second pass. Move only the receiver between runs.',
   },
   context: {
@@ -118,12 +118,12 @@ const scenarios: MikingScenario[] = [
     id: 'ra.set.1',
     page: 'setting',
     prompt: 'A colleague suggests a starter pistol for a quick, loud impulse. What do you say?',
-    options: ['Refuse: no explosive or firearm-like sources here', 'Fine, if everyone in the room wears hearing protection', 'Fine outdoors, if the room’s doors are left wide open'],
+    options: ['Refuse: no explosive or firearm-like sources here', 'Fine, if everyone in the room wears hearing protection', 'Fine, if the room’s doors are left wide open'],
     correct: 'Refuse: no explosive or firearm-like sources here',
     explain: 'No explosive or firearm-like sources in this lab. A controlled sweep or interrupted noise from a test system is repeatable and safe at modest levels.',
     why: {
       'Fine, if everyone in the room wears hearing protection': 'Protection does not make an explosive source acceptable here: use a controlled test signal.',
-      'Fine outdoors, if the room’s doors are left wide open': 'Open doors change the room and do nothing for the safety rule: no explosive or firearm-like sources.',
+      'Fine, if the room’s doors are left wide open': 'Open doors change the room and do nothing for the safety rule: no explosive or firearm-like sources.',
     },
   },
   {
@@ -421,8 +421,8 @@ const symptoms: Symptom[] = [
     id: 'ra.sym.4',
     observation: 'The start of the recorded sweep is flat-topped',
     firstChecks: 'Input clipping or output limiting',
-    options: ['Clipping in, or limiting out', 'The room absorbing the sweep’s first part', 'A slow sweep, which tends to look like that'],
-    correct: 'Clipping in, or limiting out',
+    options: ['Input clipping or output limiting', 'The room absorbing the sweep’s first part', 'A slow sweep, which tends to look like that'],
+    correct: 'Input clipping or output limiting',
     explain: 'Watch the input for clipping and the output for limiting; reject clipped takes and set a modest level.',
     why: {
       'The room absorbing the sweep’s first part': 'A flat top is the electronics running out of range.',

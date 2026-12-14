@@ -26,7 +26,7 @@ export const KICK_COPY: LessonCopy = {
     figureLabel: 'Side view of a 22 × 18 in bass (kick) drum, cut open: the batter head on the player\'s side with the pedal and beater, the shell, and the front head facing the audience.',
     partsBadge: 'A 22 × 18 in kick, cut open · tap a part to name it',
     partsLooking: { side: 'Side view · the drum cut open', top: 'Top view · the drum cut open' },
-    partsIdle: 'The beater strikes the batter head. Both heads, the air inside, the shell, the tuning and any damping all shape what you hear — the next page shows how.',
+    partsIdle: 'The beater strikes the batter head. Both heads, the air inside, the shell, the tuning and any damping all shape what you hear — the next step shows how.',
     variantNotes: { intact: 'An INTACT front head has no port. Switch FRONT HEAD to see a ported one. Work with the drum as the player brings it — no need to cut a port to match a diagram.' },
   },
   sound: {
@@ -138,6 +138,6 @@ export const KICK_COPY: LessonCopy = {
     gain: 'k.prac.gain',
     second: 'k.prac.3',
     mixed: ['k.mix.1', 'k.mix.2', 'k.mix.3'],
-    mixedIntro: 'Three cards from earlier pages, mixed: a reference head, a pattern’s null, and polarity versus delay.',
+    mixedIntro: 'Three cards from earlier modules, mixed: a reference head, a pattern’s null, and polarity versus delay.',
   },
 };

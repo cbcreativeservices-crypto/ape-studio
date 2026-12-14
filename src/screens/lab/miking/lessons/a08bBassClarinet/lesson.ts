@@ -47,7 +47,7 @@ const pages: LessonPages = {
   placement: {
     title: 'Placement Studio',
     goal: 'Start where we suggest you begin — 0.6–1.2 m in front, aimed at the middle — then compare the body-and-bell blend and a bell-favoring view.',
-    credit: { scenarios: ['bcl.place.1', 'bcl.place.2', 'bcl.place.3', 'bcl.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of every part, inside two different suggested starting points, and answer the four checks. The worked example alone does not count toward this page — it is there to read.' },
+    credit: { scenarios: ['bcl.place.1', 'bcl.place.2', 'bcl.place.3', 'bcl.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of every part, inside two different suggested starting points, and answer the four checks. The worked example alone does not count toward this module — it is there to read.' },
     takeaway: 'Begin far enough away to hear the whole instrument, then move in. A body-and-bell blend, a bell-favoring view and a clip are comparisons for different goals — and the lowest note decides a lot.',
   },
   context: {
@@ -380,7 +380,7 @@ const setupTasks: SetupTask[] = [
       { id: 'a', label: 'A clip confirmed for this instrument on the bell’s rim, aimed between the bell and the keys', ok: true, power: 'phantom', feedback: 'A suggested starting point that moves with the instrument — re-test every register.' },
       { id: 'b', label: 'A cardioid on a weighted stand close in front, its rear toward the wedge', ok: true, power: 'phantom', feedback: 'A suggested starting point with the rejection aimed — check the peg and the floor.' },
       { id: 'c', label: 'An omni a meter away, for a natural blend', ok: false, power: 'phantom', feedback: 'On a loud stage an omni a meter away hears the band and the wedge more than the instrument.' },
-      { id: 'd', label: 'A mic on the floor beside the peg, aimed up at the bell', ok: false, power: 'phantom', feedback: 'By the peg it hears floor thumps, and the stand sits in the peg’s path.' },
+      { id: 'd', label: 'A mic on the floor beside the peg, aimed up at the bell', ok: false, power: 'phantom', feedback: 'By the peg it hears floor thumps, and the mic sits in the peg’s path.' },
       { id: 'e', label: 'A mic straight into the bell, turned up until it clears the band', ok: false, power: 'phantom', feedback: 'A bell-only view loses the holes; turned up, it brings the stage and feedback.' },
     ],
     reasons: [docReason('the bell’s rim or the middle of the instrument'), clearReason('the peg, the neck, the hands and the cable path'), POWER_REASON, { id: 'r.move', label: 'A mic on the instrument holds its distance as the player moves', role: 'optional', feedback: 'A fair live reason for a clip.' }, BRAND_REASON('bass clarinet'), { id: 'r.loudest', label: 'Turn it up until the bass clarinet is louder than the band', role: 'wrong', feedback: 'More gain raises the stage in that mic too, and brings feedback closer.' }],
@@ -425,11 +425,11 @@ const diagnostic: DiagnosticItem[] = [
     id: 'q.3',
     covers: 'sound',
     prompt: 'Where does a bass clarinet’s sound leave?',
-    options: ['Only the upturned bell at the top', 'A blend of the bell and the open holes', 'Only the open tone holes on the lower joint'],
+    options: ['Only the upturned bell at the bottom', 'A blend of the bell and the open holes', 'Only the open tone holes on the lower joint'],
     correct: 'A blend of the bell and the open holes',
     explain: 'Like a saxophone, it radiates from the bell and the holes together, and the balance changes with the note.',
     why: {
-      'Only the upturned bell at the top': 'The open holes carry much of each note.',
+      'Only the upturned bell at the bottom': 'The open holes carry much of each note.',
       'Only the open tone holes on the lower joint': 'The bell carries the lowest notes and adds to many others.',
     },
   },
@@ -482,7 +482,7 @@ const copy: Partial<LessonCopy> = {
     figureLabel: 'A bass clarinet seen from the side.',
     partsBadge: 'A bass clarinetist from the audience · tap a part to name it',
     partsLooking: { side: 'Front view · from the audience', top: 'Top view · from above' },
-    partsIdle: 'The reed on the curved neck starts the sound; the long tube rings; the open holes and the upturned bell let it out together — the next page shows how. Switch MODEL to compare a low E♭ and a low C instrument.',
+    partsIdle: 'The reed on the curved neck starts the sound; the long tube rings; the open holes and the upturned bell let it out together — the next step shows how. Switch MODEL to compare a low E♭ and a low C instrument.',
     variantNotes: { lowc: 'LOW C: a longer lower joint and a deeper bow, three more semitones down to about 58 Hz — the instrument sits lower and leans a little more; check the lowest note through any filter.' },
   },
   placement: {
@@ -559,7 +559,7 @@ const copy: Partial<LessonCopy> = {
     gain: 'bcl.prac.gain',
     second: 'bcl.prac.3',
     mixed: ['bcl.mix.1', 'bcl.mix.2', 'bcl.mix.3'],
-    mixedIntro: 'Three cards from earlier pages, mixed: what a distance is aimed at, a pattern’s null, and polarity versus delay.',
+    mixedIntro: 'Three cards from earlier modules, mixed: what a distance is aimed at, a pattern’s null, and polarity versus delay.',
   },
   terms: {
     instrument: 'the bass clarinet',

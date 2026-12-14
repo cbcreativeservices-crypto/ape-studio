@@ -45,7 +45,7 @@ const pages: LessonPages = {
   placement: {
     title: 'Placement Studio',
     goal: 'Start where we suggest you begin — in front of the player and a little above, aimed broadly at the bridge and top, clear of the bow — then move the mic and see what changes.',
-    credit: { scenarios: ['va.place.1', 'va.place.2', 'va.place.3', 'va.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of every part, inside two different suggested starting points, and answer the four checks. The worked example alone does not count toward this page — it is there to read.' },
+    credit: { scenarios: ['va.place.1', 'va.place.2', 'va.place.3', 'va.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of every part, inside two different suggested starting points, and answer the four checks. The worked example alone does not count toward this module — it is there to read.' },
     takeaway: 'A suggested zone is a place to begin, measured from a named part — the bridge — not a rule; the stand distance is a modest suggestion. Move one variable at a time, play both extreme strings, and keep the bow clear.',
   },
   context: {
@@ -133,11 +133,11 @@ const scenarios: MikingScenario[] = [
     id: 'va.set.3',
     page: 'setting',
     prompt: 'What must a viola mic, its stand and its cable stay clear of?',
-    options: ['The music stand, so the player can read the part and the conductor', 'The bow’s full arc, the bow arm and the player’s head', 'The front of the viola, so the audience can see it clearly'],
+    options: ['The music stand, so the player can see the part and the conductor', 'The bow’s full arc, the bow arm and the player’s head', 'The front of the viola, so the audience can see it clearly'],
     correct: 'The bow’s full arc, the bow arm and the player’s head',
     explain: 'Clearance comes first: both ends of the bow, the arm out to the tip, and the head at the chin rest. Secure stands and route cables away from the feet and the bow.',
     why: {
-      'The music stand, so the player can read the part and the conductor': 'Sight lines matter, but the safety question is what moves.',
+      'The music stand, so the player can see the part and the conductor': 'Sight lines matter, but the safety question is what moves.',
       'The front of the viola, so the audience can see it clearly': 'In front is where a stand mic usually goes. What must stay clear is what moves.',
     },
   },
@@ -229,11 +229,11 @@ const scenarios: MikingScenario[] = [
     id: 'va.place.3',
     page: 'placement',
     prompt: 'Where may a holder for two strings go on a viola?',
-    options: ['Across the strings under the fingerboard, right where the bow plays them', 'On the bridge itself, gripping its top', 'Between the tailpiece and the bridge — not across the bowing length'],
+    options: ['Across the strings between the bridge and the fingerboard, right where the bow plays them', 'On the bridge itself, gripping its top', 'Between the tailpiece and the bridge — not across the bowing length'],
     correct: 'Between the tailpiece and the bridge — not across the bowing length',
     explain: 'The holder grips two strings behind the bridge, its capsule over or under them. Never clamp across the bowing length, and never onto the bridge.',
     why: {
-      'Across the strings under the fingerboard, right where the bow plays them': 'That is the bowing length: the bow would hit it.',
+      'Across the strings between the bridge and the fingerboard, right where the bow plays them': 'That is the bowing length: the bow would hit it.',
       'On the bridge itself, gripping its top': 'No mic clamps the bridge: it can damp it and risk the instrument.',
     },
   },

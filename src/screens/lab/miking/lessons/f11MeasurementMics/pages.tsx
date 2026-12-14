@@ -179,7 +179,7 @@ function F11TwoMic({ lesson, answers, onAnswered, onInteractive, interactiveDone
       body: (
         <>
           <Card>
-            <Point title="EACH CHANNEL ITS OWN">When several mics are used, identify each channel with its own sensitivity, its correction data and its own check. Two capsules of the same model are not matched because they share a name.</Point>
+            <Point title="EACH CHANNEL ITS OWN">When several mics are used, identify each channel with its own sensitivity, its correction data and its own check. Sharing a model name does not make two capsules a matched pair.</Point>
             <Point title="ONE CHANGE AT A TIME">For a relative comparison, change one position or source condition at a time and repeat the baseline. An absolute multi-point survey needs each channel’s chain and the method’s own spacing.</Point>
             <Point title="A LAB CALIBRATION IS ANOTHER JOB">A laboratory calibration gives a certified result with its uncertainty for named equipment; a field check is a practical check of the assembled chain. Both have their place — neither replaces the other.</Point>
           </Card>

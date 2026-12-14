@@ -125,7 +125,7 @@ export function ExtraEditor({ extraId, onClose }: { extraId: SpId; onClose: () =
       </FocusMark>
       <TextField label="Note" value={e.note} onCommit={(t) => (t === e.note ? undefined : set({ note: t }))} multiline hint={SP_EXTRA_HINT[e.kind]} />
       {e.kind === 'power' ? <Note>A power location is a request. The tool does not calculate what a circuit can carry, and a request here is not the venue’s electrical approval.</Note> : null}
-      {e.kind === 'split' ? <Note>The tool does not decide that a split suits both systems. In this version the facts about a split are one note, not separate fields. What is not confirmed is printed as a question for the venue.</Note> : null}
+      {e.kind === 'split' ? <Note>The tool does not decide that a split suits both systems. Write what you know about the split in this one note. What is not confirmed is printed as a question for the venue.</Note> : null}
       <RemoveStep
         label="REMOVE THIS ITEM"
         question={`Remove ${e.label.trim() || SP_EXTRA_WORD[e.kind]} from the list?`}

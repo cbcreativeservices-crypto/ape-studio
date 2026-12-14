@@ -17,7 +17,7 @@ const base = stringsCopy({
   variantKey: 'INSTRUMENT',
   variantShort: { oud: 'oud' },
   figureLabel: 'Front view of a seated player with an oud: a pear-shaped face with three carved rosettes — a large one under the strings, two small ones low on the face — the bridge low on the face, eleven strings in six courses over a short, fretless neck, and the pegbox bent sharply back. The risha hand is over the strings near the bridge; the left hand is on the neck.',
-  partsIdle: 'The risha plucks the strings; the strings drive the bridge; the bridge drives the face; the face, the bowl’s air and the rosettes make the sound — the next page shows how.',
+  partsIdle: 'The risha plucks the strings; the strings drive the bridge; the bridge drives the face; the face, the bowl’s air and the rosettes make the sound — the next step shows how.',
   radiator: 'face',
   strikes: [
     { id: 'near', label: 'CLOSE TO THE BRIDGE', mm: 45, blurb: 'About 4.5 cm from the bridge — the brightest, most percussive place.' },
@@ -82,7 +82,7 @@ const base = stringsCopy({
       'When it goes in: solo each, then hear the pair in MONO at matched levels — the attack, the warmth and the low notes. Small moves change the comb. Move or rebalance a mic before reaching for polarity; polarity is a test, not a cure for a delay.',
     ],
   },
-  practice: { prefix: 'oud', mixedIntro: 'Three cards from earlier pages, mixed: a reference point, a pattern’s null, and polarity versus delay.' },
+  practice: { prefix: 'oud', mixedIntro: 'Three cards from earlier modules, mixed: a reference point, a pattern’s null, and polarity versus delay.' },
   words: familyWords(OUD_N),
 });
 

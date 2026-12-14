@@ -58,7 +58,7 @@ export const B08_COPY: Partial<LessonCopy> = {
     ],
     warn: 'This simplified picture treats the source as one point and both mics as hearing it along straight paths; a real audience is many sources, with the PA and the room.',
   },
-  practice: { gain: 'b8.prac.gain', second: 'b8.prac.3', mixed: ['b8.mix.1', 'b8.mix.2', 'b8.mix.3'], mixedIntro: 'Three cards from earlier pages, mixed: the nearest seat, the PA, and two zones.' },
+  practice: { gain: 'b8.prac.gain', second: 'b8.prac.3', mixed: ['b8.mix.1', 'b8.mix.2', 'b8.mix.3'], mixedIntro: 'Three cards from earlier modules, mixed: the nearest seat, the PA, and two zones.' },
   terms: {
     instrument: 'the audience',
     aimRef: 'the faces',
@@ -70,7 +70,7 @@ export const B08_COPY: Partial<LessonCopy> = {
     clipMount: 'Mount: an approved fixture, rigged by a qualified rigger',
     standMount: 'Mount: a stand on an approved place, out of every aisle and exit',
     inPath: 'in the way',
-    facing: 'facing the faces',
+    facing: 'aimed at the faces',
     observation: 'For a real event, with the venue’s permission: write down each zone, its channel and what it picked up compared with the PA — observations, not predictions.',
   },
 };

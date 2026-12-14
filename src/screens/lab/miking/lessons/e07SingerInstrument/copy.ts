@@ -122,7 +122,7 @@ export const E07_COPY: Partial<LessonCopy> = {
     ],
     warn: 'This simplified graph treats the chosen source as one point heard by both mics. Read the notch POSITIONS (they follow from the arrival-time difference) and treat their depths as illustrative — real bleed is quieter than the source it leaks from. Judge by ear, in mono, at matched levels.',
   },
-  practice: { gain: 'sw.prac.gain', second: 'sw.prac.3', mixed: ['sw.mix.1', 'sw.mix.2', 'sw.mix.3'], mixedIntro: 'Three cards from earlier pages, mixed: spill both ways, a pattern’s null, and polarity versus delay.' },
+  practice: { gain: 'sw.prac.gain', second: 'sw.prac.3', mixed: ['sw.mix.1', 'sw.mix.2', 'sw.mix.3'], mixedIntro: 'Three cards from earlier modules, mixed: spill both ways, a pattern’s null, and polarity versus delay.' },
   terms: {
     instrument: 'the performer',
     aimRef: 'the line to the point it is measured from',

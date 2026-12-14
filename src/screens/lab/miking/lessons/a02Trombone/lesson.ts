@@ -52,7 +52,7 @@ const pages: LessonPages = {
   placement: {
     title: 'Placement Studio',
     goal: 'Start where we suggest you begin — above or beside the slide’s path, aimed across the bell — then move the mic and see what changes, and why straight in front is stopped.',
-    credit: { scenarios: ['tb.place.1', 'tb.place.2', 'tb.place.3', 'tb.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of every part, inside two different suggested starting points, and answer the four checks. The worked example alone does not count toward this page — it is there to read.' },
+    credit: { scenarios: ['tb.place.1', 'tb.place.2', 'tb.place.3', 'tb.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of every part, inside two different suggested starting points, and answer the four checks. The worked example alone does not count toward this module — it is there to read.' },
     takeaway: 'A suggested zone is a place to begin, measured from the bell rim’s center — not a rule. The slide’s whole path comes first: a mic straight in front of the bell looks reasonable, but its stand drops through the slide.',
   },
   context: {
@@ -421,7 +421,7 @@ const setupTasks: SetupTask[] = [
       { id: 'b', label: 'Condenser 60–120 cm in front, high and off axis, aimed at the bell', ok: true, power: 'phantom', feedback: 'A suggested starting point for a more open view — check its stand clears the slide at 7th.' },
       { id: 'c', label: 'A stand mic straight in front of the bell, 40 cm out', ok: false, power: 'none', feedback: 'Its stand drops through the slide’s path: the slide would hit it in the farther-out positions.' },
       { id: 'd', label: 'A clip on the outer slide, near the crook', ok: false, power: 'phantom', feedback: 'Nothing is mounted on the slide: it moves, and it is precision tubing.' },
-      { id: 'e', label: 'A mic tucked under the slide, aimed up at the bell', ok: false, power: 'none', feedback: 'Under the slide is its path at every position — and the sound leaves the bell above.' },
+      { id: 'e', label: 'A mic tucked under the slide, aimed up at the bell', ok: false, power: 'none', feedback: 'The slide dips and swings as the player moves, so it can hit a mic below it. The slide would also sit between the mic and the bell.' },
     ],
     reasons: [docReason('the center of the bell’s rim'), clearReason('the slide’s whole path, the hands and the mutes'), DYN_POWER_REASON, { id: 'r.room', label: 'In a good room, a little distance lets the room join the sound', role: 'optional', feedback: 'A fair studio reason.' }, BRAND_REASON('trombone'), LOUD_REASON],
     explain: 'More than one setup passes. What passes is the reasoning: a sensible starting point measured from the bell, the slide’s whole path kept clear, and the power the mic needs.',

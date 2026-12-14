@@ -43,7 +43,7 @@ const pages: LessonPages = {
   placement: {
     title: 'Placement Studio',
     goal: 'Start where we suggest you begin — the upper face, between the main rose and the neck — measured from the point the starting point names, clear of the player, then move the mic and see what changes.',
-    credit: { scenarios: [`${P}.place.1`, `${P}.place.2`, `${P}.place.3`, `${P}.rec.2`], interactive: 'twoZones', note: 'Rest the mic, clear of every part, inside two different suggested starting points, and answer the four checks. The worked example alone does not count toward this page — it is there to read.' },
+    credit: { scenarios: [`${P}.place.1`, `${P}.place.2`, `${P}.place.3`, `${P}.rec.2`], interactive: 'twoZones', note: 'Rest the mic, clear of every part, inside two different suggested starting points, and answer the four checks. The worked example alone does not count toward this module — it is there to read.' },
     takeaway: 'A suggested zone is a place to begin, measured from a named point. Distance, position and angle are separate things to try; listen to whole phrases, quiet and loud.',
   },
   context: {
@@ -68,7 +68,7 @@ const pages: LessonPages = {
     title: 'Practice',
     goal: 'Set up one oud mic in the right order, choose and justify a setup for two different briefs, and say what would justify a second path.',
     credit: { scenarios: [`${P}.prac.order`, `${P}.prac.gain`, `${P}.prac.setup1`, `${P}.prac.setup2`, `${P}.prac.3`, `${P}.mix.1`, `${P}.mix.2`, `${P}.mix.3`], note: 'Put the setup in order, answer the gain check, complete both setup briefs, and answer the four reasoning cards. The observation sheet is optional — it needs a real oud.' },
-    takeaway: 'Safe clearance from the player, correct power and level checks, honest labels for a pickup, pattern reasoning and polarity versus delay pass. A brand or a capsule size does not.',
+    takeaway: 'What passes: safe clearance from the player, correct power and level checks, honest labels for a pickup, pattern reasoning, and polarity versus delay. A brand or a capsule size does not.',
   },
 };
 
@@ -161,7 +161,7 @@ const scenarios: MikingScenario[] = [
   {
     id: `${P}.mic.3`,
     page: 'microphone',
-    prompt: 'The only spare input has no phantom power. Which of this page’s mics can you use?',
+    prompt: 'The only spare input has no phantom power. Which of this module’s mics can you use?',
     options: ['The small condenser, if its cable run is kept short', 'The instrument dynamic: it needs no power at all', 'Either one, as long as the gain is turned up high'],
     correct: 'The instrument dynamic: it needs no power at all',
     explain: 'Dynamic mics need no power. The small condenser needs phantom power, whatever its cable or the gain setting.',

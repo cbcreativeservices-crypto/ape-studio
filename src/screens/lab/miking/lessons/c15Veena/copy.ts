@@ -20,7 +20,7 @@ const base = stringsCopy({
   variantKey: 'INSTRUMENT',
   variantShort: { veena: 'Saraswati veena' },
   figureLabel: 'Front view of a player seated cross-legged with a Saraswati veena: the large carved resonator on the floor at the player’s right, the long neck across the lap to the left with brass frets on black wax, four melody strings and three tala strings along the side, the small gourd under the neck on the left thigh, and the carved, gilded yali head at the neck’s end.',
-  partsIdle: 'The fingers pluck a melody string; the string vibrates against the broad bridge; the bridge drives the top plate over the big resonator; the plate makes most of the sound — the next page shows how.',
+  partsIdle: 'The fingers pluck a melody string; the string vibrates against the broad bridge; the bridge drives the top plate over the big resonator; the plate makes most of the sound — the next step shows how.',
   radiator: 'top plate',
   strikes: [
     { id: 'near', label: 'CLOSE TO THE BRIDGE', mm: 60, blurb: 'About 6 cm from the bridge — the brightest place.' },
@@ -57,7 +57,7 @@ const base = stringsCopy({
     instDynCard: 'Ideas to try with a dynamic: over the plate on a stage; watch the proximity bass if you come closer.',
   },
   learnSeparate: 'Distance from the plate, position along the veena and angle are separate variables: change one at a time and compare at matched levels. Distances are measured to the mic’s FRONT, square to the plate, and rounded to about 5 mm.',
-  learnTendencies: 'Over the plate, around the middle of the plate, on the far side of the bridge from the neck, is a starting blend; turned toward the bridge, more articulation; closer, more local color and movement; farther back in a good room, more of the room. A second mic toward the drone side is optional — check it in mono.',
+  learnTendencies: 'A mic over the middle of the plate, on the far side of the bridge from the neck, gives a starting blend; turned toward the bridge, more articulation; closer, more local color and movement; farther back in a good room, more of the room. A second mic toward the drone side is optional — check it in mono.',
   context: {
     zone: 'plate',
     shield: C15_SHIELD,
@@ -84,7 +84,7 @@ const base = stringsCopy({
       'When it goes in: solo each, then hear the pair in MONO at matched levels — the attack, the sustained melody and the drone. Move or rebalance the second mic if the body or decay turns hollow; polarity is a test, not a cure for all timing differences.',
     ],
   },
-  practice: { prefix: 'vn', mixedIntro: 'Three cards from earlier pages, mixed: a reference point, a pattern’s null, and polarity versus delay.' },
+  practice: { prefix: 'vn', mixedIntro: 'Three cards from earlier modules, mixed: a reference point, a pattern’s null, and polarity versus delay.' },
   words: familyWords(VEENA_N),
 });
 

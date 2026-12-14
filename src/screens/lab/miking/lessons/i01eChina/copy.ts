@@ -107,7 +107,7 @@ export const CHINA_COPY: Partial<LessonCopy> = {
     gain: 'ch.prac.gain',
     second: 'ch.prac.3',
     mixed: ['ch.mix.1', 'ch.mix.2', 'ch.mix.3'],
-    mixedIntro: 'Three cards from earlier pages, mixed: a shape turned over, a starting point with no number, and polarity versus delay.',
+    mixedIntro: 'Three cards from earlier modules, mixed: a shape turned over, a starting point with no number, and polarity versus delay.',
   },
   where: CYM_WHERE,
   viewWords: CYM_VIEW_WORDS,

@@ -20,7 +20,7 @@ const BASE = standingVoiceCopy({
   liveZone: 'b6.lectern',
   pairA: 'b6.lectern',
   pairB: { p: { x: 0, y: 0, z: 0 }, az: 0, el: 0 },
-  practice: { gain: 'b6.prac.gain', second: 'b6.prac.3', mixed: ['b6.mix.1', 'b6.mix.2', 'b6.mix.3'], mixedIntro: 'Three cards from earlier pages, mixed: the open mics, the press feed, and polarity versus delay.' },
+  practice: { gain: 'b6.prac.gain', second: 'b6.prac.3', mixed: ['b6.mix.1', 'b6.mix.2', 'b6.mix.3'], mixedIntro: 'Three cards from earlier modules, mixed: the open mics, the press feed, and polarity versus delay.' },
   before: [
     { title: 'MAP THE POSITIONS AND THE DESTINATIONS', text: 'Before any mic: draw every speaking position — the moderator, the panelists, the lectern, the audience question point, a remote contributor, an interpreter — and where each voice must go: the PA, the stream, the recorder, the press feed, a remote return. A lectern mic does not cover the aisle.' },
     { title: 'ASK WHO TURNS AND WHO MOVES', text: 'Walk the stage: who turns to whom, who stands or steps away, who handles paper or speaks softly. A body-worn mic goes on a person only with their agreement.' },

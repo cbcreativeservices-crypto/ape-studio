@@ -25,7 +25,7 @@ const pages: LessonPages = {
     title: 'Meet the vibraphone',
     goal: 'Get to know the vibraphone — what it is, where you meet it, what it does in the music, and its parts — before any microphone.',
     credit: { scenarios: [], note: 'Credited when you move on from the last step — explore as much as you like; there is nothing to answer here.' },
-    takeaway: 'Metal bars in two rows over a tube each; a felt damper worked by a pedal; on many, fans in the tube tops turned by a small motor. The player’s pedal and motor choices are part of the sound.',
+    takeaway: 'Metal bars in two rows, each bar over its own tube; a felt damper worked by a pedal; on many, fans in the tube tops turned by a small motor. The player’s pedal and motor choices are part of the sound.',
   },
   sound: {
     title: 'How it makes its sound',
@@ -48,7 +48,7 @@ const pages: LessonPages = {
   placement: {
     title: 'Placement Studio',
     goal: 'Start where we suggest you begin — one mic above the middle, or one of a spaced pair — clear of the raised mallets, then move the mic and see what changes.',
-    credit: { scenarios: ['vb.place.1', 'vb.place.2', 'vb.place.3', 'vb.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of every part, inside two different suggested starting points, and answer the four checks. The worked example alone does not count toward this page.' },
+    credit: { scenarios: ['vb.place.1', 'vb.place.2', 'vb.place.3', 'vb.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of every part, inside two different suggested starting points, and answer the four checks. The worked example alone does not count toward this module.' },
     takeaway: 'A suggested zone is a place to begin, measured from the bars — not a rule, and not a safety clearance. The raised mallets set the minimum height.',
   },
   context: {
@@ -156,7 +156,7 @@ const scenarios: MikingScenario[] = [
   {
     id: 'vb.mic.2',
     page: 'microphone',
-    prompt: 'The channel you are given has no phantom power. Which of this page’s mics can you use?',
+    prompt: 'The channel you are given has no phantom power. Which of this module’s mics can you use?',
     options: ['The compact dynamic: it needs no power to work', 'The condenser, if it sits higher above the bars', 'Either one, as long as the channel gain is turned up'],
     correct: 'The compact dynamic: it needs no power to work',
     explain: 'Dynamic mics need no power. The condensers here need phantom power wherever they are placed.',
@@ -652,7 +652,7 @@ const copy: Partial<LessonCopy> = {
     gain: 'vb.prac.gain',
     second: 'vb.prac.3',
     mixed: ['vb.mix.1', 'vb.mix.2', 'vb.mix.3'],
-    mixedIntro: 'Three cards from earlier pages, mixed: a reference, a pattern’s null, and the delay between two mics.',
+    mixedIntro: 'Three cards from earlier modules, mixed: a reference, a pattern’s null, and the delay between two mics.',
   },
   where: { inside: 'under the bars', outside: 'clear of the instrument' },
   viewWords: { side: 'Front view, from the audience,', top: 'From above,' },

@@ -38,7 +38,7 @@ const pages: LessonPages = {
   placement: {
     title: 'Placement Studio',
     goal: 'Start from a setup and work the mic yourself at the practice line — the shotgun, the compact mic, the boundary on the floor — and see the range and angle change between A, B and C.',
-    credit: { scenarios: ['cl.place.1', 'cl.place.2', 'cl.place.3', 'cl.rec.2'], interactive: 'twoZones', note: 'Rest a mic, in the outside zone, in two different suggested starting points, and answer the four checks. The worked example alone does not count toward this page.' },
+    credit: { scenarios: ['cl.place.1', 'cl.place.2', 'cl.place.3', 'cl.rec.2'], interactive: 'twoZones', note: 'Rest a mic, in the outside zone, in two different suggested starting points, and answer the four checks. The worked example alone does not count toward this module.' },
     takeaway: 'From outside the line, aimed at the contact height: one variable at a time, the gain unchanged across A, B and C.',
   },
   context: {
@@ -150,7 +150,7 @@ const scenarios: MikingScenario[] = [
     prompt: 'FROM EARLIER · What is a shotgun laid on foam on the floor?',
     options: ['Not a boundary mic', 'A boundary mic, more or less', 'A better boundary mic'],
     correct: 'Not a boundary mic',
-    explain: 'A boundary mic is a capsule in its intended geometry at a surface. A shotgun on foam is neither.',
+    explain: 'A boundary mic holds its capsule at a large hard surface, as its maker designed it. A shotgun on foam does neither.',
     why: {
       'A boundary mic, more or less': 'Its capsule is not at the surface in a boundary geometry.',
       'A better boundary mic': 'It is not a boundary mic at all.',

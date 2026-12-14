@@ -50,7 +50,7 @@ const pages: LessonPages = {
   placement: {
     title: 'Placement Studio',
     goal: 'Start where we suggest you begin — a boom just above the frame line, aimed at the mouth, on set; a handheld within about 10 cm live — then move the mic and see what changes.',
-    credit: { scenarios: ['loc.place.1', 'loc.place.2', 'loc.place.3', 'loc.rec.2'], interactive: 'twoZones', note: 'Rest the mic, out of the shot and clear of the talker, inside two different suggested starting points, and answer the four checks. The worked example alone does not count toward this page — it is there to read.' },
+    credit: { scenarios: ['loc.place.1', 'loc.place.2', 'loc.place.3', 'loc.rec.2'], interactive: 'twoZones', note: 'Rest the mic, out of the shot and clear of the talker, inside two different suggested starting points, and answer the four checks. The worked example alone does not count toward this module — it is there to read.' },
     takeaway: 'A suggested zone is a place to begin, measured from the lips — not a rule. The frame, the head turns and the place change the answer during a take; clearance and safety come first.',
   },
   context: {
@@ -477,7 +477,7 @@ const setupTasks: SetupTask[] = [
   {
     id: 'loc.prac.setup1',
     page: 'practice',
-    brief: 'BRIEF 1 · A documentary interview outdoors: a wide shot opening to a medium, light wind, a power line along the street behind.',
+    brief: 'BRIEF 1 · A documentary interview outdoors: a wide shot tightening to a medium, light wind, a power line along the street behind.',
     setups: [
       { id: 'a', label: 'A body mic on the chest, plus a boom in fur above the medium shot', ok: true, power: 'phantom', feedback: 'A suggested start: the body mic holds the wide shot, the boom the medium — each on its own channel, the pole well away from the line.' },
       { id: 'b', label: 'A boom in fur just above the frame, the pole kept clear of the line', ok: true, power: 'phantom', feedback: 'A suggested start if the frame lets it come close enough — check the wide shot and the clearance from the line.' },

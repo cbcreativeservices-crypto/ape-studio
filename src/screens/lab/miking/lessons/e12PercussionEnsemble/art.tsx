@@ -70,7 +70,7 @@ const SPEC = ensembleHandSpec({
     gainId: 'pe.prac.gain',
     secondId: 'pe.prac.3',
     mixIds: ['pe.need', 'pe.hole', 'pe.mix.1'],
-    mixIntro: 'Three cards mixed from earlier pages: what earns a support, a spaced pair spread too wide, and what a more sensitive mic does and does not change.',
+    mixIntro: 'Three cards mixed from earlier modules: what earns a support, a spaced pair spread too wide, and what a more sensitive mic does and does not change.',
     sheetNote: 'For a real group, with the players’ and the venue’s agreement. Write tendencies in words — what you heard, not a promised result.',
   },
   words: {

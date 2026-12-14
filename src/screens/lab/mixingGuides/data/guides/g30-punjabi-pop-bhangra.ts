@@ -264,7 +264,7 @@ export const GUIDE: MixingGuide = {
     },
     {
       "label": "Studio / streaming:",
-      "text": "Modern Punjabi pop masters commonly land at −9 to −6 LUFS-I with true peak at −1 dBTP (or −2 dBTP when louder than −14, a common streaming guideline). Most streaming services normalize to about −14 LUFS, some to −16, so extreme loudness costs dhol transients for no gain. For more punch, aim for a PLR of about 8–10 dB (about −10 to −12 LUFS-I at −2 dBTP, quieter than the range above)."
+      "text": "Modern Punjabi pop masters commonly land at −9 to −6 LUFS-I with true peak at −1 dBTP (or −2 dBTP when louder than −14, a common streaming guideline). Most streaming services normalize to about −14 LUFS, some to −16, so extreme loudness costs dhol transients for no gain. For more punch, aim for a PLR (peak-to-loudness ratio) of about 8–10 dB (about −10 to −12 LUFS-I at −2 dBTP, quieter than the range above)."
     }
   ],
   "liveStudio": {
@@ -309,7 +309,7 @@ export const GUIDE: MixingGuide = {
   },
   "notes": [
     {
-      "text": "Talk to the dholi (dhol player) before the show: ask which songs get solos and rolls, and where they will stand. Mic the bass head 10–20 cm off-axis with a dynamic kick or tom mic and the treble head with a standard instrument dynamic or small condenser; a wireless clip-on is useful for players who move through the crowd.",
+      "text": "Talk to the dholi (dhol player) before the show: ask which songs get solos and rolls, and where they will stand. Mic the bass head from 10–20 cm away, slightly off-axis, with a dynamic kick or tom mic and the treble head with a standard instrument dynamic or small condenser; a wireless clip-on is useful for players who move through the crowd.",
       "bullet": true
     },
     {

@@ -116,7 +116,7 @@ const HAND: HandSpec = {
     gainId: 'bc.prac.gain',
     secondId: 'bc.prac.3',
     mixIds: ['bc.mix.1', 'bc.mix.2', 'bc.mix.3'],
-    mixIntro: 'Three cards from earlier pages, mixed: who made the brightness, what a null can promise, and polarity versus delay.',
+    mixIntro: 'Three cards from earlier modules, mixed: who made the brightness, what a null can promise, and polarity versus delay.',
     sheetNote: 'For a real instrument and player, with their agreement. Write tendencies in words — what you heard, not a promised result.',
   },
 };

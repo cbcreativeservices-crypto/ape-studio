@@ -286,7 +286,7 @@ export function makeWindSoundPage(cfg: WindSoundConfig): (p: PageProps) => React
             <Card>
               <Point title={st.hole > 0 ? `HOLE ${st.hole} IS THE FIRST OPEN HOLE` : `EVERY HOLE CLOSED · THE ${endWord}`}>
                 {st.hole > 0
-                  ? `The air column behaves as if the tube ended just past the first open hole: here it sounds about ${Math.round(st.L / 10)} cm long, and most of this note leaves from that hole${edge ? ' — and from the embouchure hole, always' : ''}. One note higher opens the next hole along, nearer the end the player blows into.`
+                  ? `The air column behaves as if the tube ended just past the first open hole: here it sounds about ${Math.round(st.L / 10)} cm long, and most of this note leaves from that hole${edge ? ' — and from the embouchure hole, always' : ''}. One note higher opens the next hole along, nearer the player’s end of the tube.`
                   : `With every hole closed the whole tube sounds — its lowest note — and the sound leaves from the ${endWord.toLowerCase()}${edge ? ' and the embouchure hole' : ''}.`}
                 {st.n > 1 ? ` This note is in the upper register: the same holes as the note ${spec.bore === 'closed' ? 'a twelfth' : 'an octave'} below, the tube ringing in its resonance ${st.n}.` : ''}
               </Point>

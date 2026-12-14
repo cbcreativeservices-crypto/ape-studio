@@ -48,7 +48,7 @@ const pages: LessonPages = {
   placement: {
     title: 'Placement Studio',
     goal: 'Start where we suggest you begin — facing the keys a third of the way down from the bell — then move the mic and see what changes.',
-    credit: { scenarios: ['bsn.place.1', 'bsn.place.2', 'bsn.place.3', 'bsn.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of every part, inside two different suggested starting points, and answer the four checks. The worked example alone does not count toward this page — it is there to read.' },
+    credit: { scenarios: ['bsn.place.1', 'bsn.place.2', 'bsn.place.3', 'bsn.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of every part, inside two different suggested starting points, and answer the four checks. The worked example alone does not count toward this module — it is there to read.' },
     takeaway: 'Each starting point serves a goal: close for a focused spot, a foot away for balance, high on the right for the room, near the bell to compare the lowest note. Clearance comes first.',
   },
   context: {
@@ -465,7 +465,7 @@ const copy: Partial<LessonCopy> = {
     figureLabel: 'A bassoon seen from the side, keys toward you.',
     partsBadge: 'A bassoonist from the audience · tap a part to name it',
     partsLooking: { side: 'Front view · from the audience', top: 'Top view · from above' },
-    partsIdle: 'The reed on its bocal starts the sound; the air in the long folded cone rings; the open holes and the bell let it out — the next page shows how. The bassoon crosses the body, the bell above the head.',
+    partsIdle: 'The reed on its bocal starts the sound; the air in the long folded cone rings; the open holes and the bell let it out — the next step shows how. The bassoon crosses the body, the bell above the head.',
     variantNotes: { standing: 'STANDING: the same hold on a harness — the bassoon sits higher, farther above a stand’s base. Switch POSTURE to sit the player down.' },
   },
   placement: {
@@ -542,7 +542,7 @@ const copy: Partial<LessonCopy> = {
     gain: 'bsn.prac.gain',
     second: 'bsn.prac.3',
     mixed: ['bsn.mix.1', 'bsn.mix.2', 'bsn.mix.3'],
-    mixedIntro: 'Three cards from earlier pages, mixed: what a distance is measured from, a pattern’s null, and polarity versus delay.',
+    mixedIntro: 'Three cards from earlier modules, mixed: what a distance is measured from, a pattern’s null, and polarity versus delay.',
   },
   terms: {
     instrument: 'the bassoon',
@@ -634,7 +634,7 @@ export const A09B_LESSON: WindLesson = {
     'ABOUT THESE STARTING POINTS. After our research, here is where we suggest you begin — ideas and concepts to consider, not rules. Every bassoon, reed, player and room is different: move the mic, experiment, and trust your ears and the room. The lab is silent and draws a simplified picture: one player in a typical hold, tone holes placed by the semitone rule (each hole one semitone above the last) along the folded bore, the air column as an ideal cone, mic patterns and the two-mic comb as textbook shapes. Distances are rounded to about 5 mm and measured to the mic’s front. Place real mics with the player stopped, and only with their agreement.',
   copy,
   wind: windExtra(SPEC, {
-    soundSubject: 'A bassoon on its side, keys toward you, its folded air column drawn open',
+    soundSubject: 'A bassoon standing upright, its bell at the top, keys toward you, its folded air column drawn open',
     breath: 'Breath and the reed’s buzz are heard close to the reed and the bocal, at the player’s face — a body-facing mic hears little wind.',
     keys: 'Long rods, the thumbs’ many keys and the pads closing: loud within a few centimeters of the boot and the wing joint.',
     directivity: 'Measured around a player in an anechoic (echoless) room: around 125 Hz the bassoon radiates about equally in every direction; between 1 and 2 kHz its pattern is most pronounced, and the 1 kHz band beams strongly toward the bell.',

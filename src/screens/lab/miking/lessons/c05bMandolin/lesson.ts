@@ -39,7 +39,7 @@ const pages: LessonPages = {
   placement: {
     title: 'Placement Studio',
     goal: 'Start where we suggest you begin — aimed where the neck meets the body — then move the mic and see what changes.',
-    credit: { scenarios: [`${P}.place.1`, `${P}.place.2`, `${P}.place.3`, `${P}.rec.2`], interactive: 'twoZones', note: 'Rest the mic, clear of every part, inside two different suggested starting points, and answer the four checks. The worked example alone does not count toward this page — it is there to read.' },
+    credit: { scenarios: [`${P}.place.1`, `${P}.place.2`, `${P}.place.3`, `${P}.rec.2`], interactive: 'twoZones', note: 'Rest the mic, clear of every part, inside two different suggested starting points, and answer the four checks. The worked example alone does not count toward this module — it is there to read.' },
     takeaway: 'A suggested zone is a place to begin. On a small instrument a small move changes a lot: record the exact position, and keep clear of the picking arc.',
   },
   context: {
@@ -96,7 +96,7 @@ const scenarios: MikingScenario[] = [
   {
     id: `${P}.snd.3`,
     page: 'sound',
-    prompt: 'Is each f-hole mandolin brighter than each oval-hole one?',
+    prompt: 'Is every f-hole mandolin brighter than every oval-hole one?',
     options: ['Yes: f-holes add treble to the sound in each case', 'No: it is a design tendency, not a guarantee', 'Yes, as long as both mandolins are F-style'],
     correct: 'No: it is a design tendency, not a guarantee',
     explain: 'F-hole mandolins often lean toward treble attack and chop, oval-hole ones toward a rounder, more vocal sound — tendencies, not rules. Listen to the actual instrument.',

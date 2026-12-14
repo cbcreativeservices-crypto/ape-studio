@@ -95,8 +95,8 @@ export const GUIDE: MixingGuide = {
       },
       {
         "source": "Electric guitar (amp)",
-        "cut": "HPF 70–100 Hz; −2–3 dB at 200–300 Hz; dip 3–5 kHz if fizzy",
-        "boost": "+1–3 dB at 800 Hz–1.5 kHz (body/sing); gentle LPF 10–12 kHz",
+        "cut": "HPF 70–100 Hz; −2–3 dB at 200–300 Hz; dip 3–5 kHz if fizzy; gentle LPF 10–12 kHz",
+        "boost": "+1–3 dB at 800 Hz–1.5 kHz (body/sing)",
         "notes": "Avoid a broad mid scoop; tone comes from the amp, so EQ lightly"
       },
       {

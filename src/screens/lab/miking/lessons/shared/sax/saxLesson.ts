@@ -108,8 +108,8 @@ export function buildSaxLesson(c: SaxLessonCfg): Lesson {
     },
     placement: {
       title: 'Placement Studio',
-      goal: 'Start where we suggest you begin — a few centimeters above the bell, aimed at the sound holes, clear of the player — then move the mic and see what changes.',
-      credit: { scenarios: [id('place.1'), id('place.2'), id('place.3'), id('rec.2')], interactive: 'twoZones', note: 'Rest the mic, clear of every part, inside two different suggested starting points, and answer the four checks. The worked example alone does not count toward this page — it is there to read.' },
+      goal: 'Start where we suggest you begin — a few centimeters above the bell, aimed at the tone holes, clear of the player — then move the mic and see what changes.',
+      credit: { scenarios: [id('place.1'), id('place.2'), id('place.3'), id('rec.2')], interactive: 'twoZones', note: 'Rest the mic, clear of every part, inside two different suggested starting points, and answer the four checks. The worked example alone does not count toward this module — it is there to read.' },
       takeaway: 'A suggested zone is a place to begin, measured from a named part — the bell, the tone holes — not a rule. Toward the bell tends to sound brighter, toward the holes warmer with more key noise, farther blends the horn and the room. Clearance comes first.',
     },
     context: {
@@ -504,7 +504,7 @@ export function buildSaxLesson(c: SaxLessonCfg): Lesson {
     sound: { prompt: 'Before you step through: the player opens more holes from the bell end. Where will most of the note leave the horn?', options: ['At the bell', 'At the first open hole', 'Evenly along the body'], after: 'Now go EVENT by EVENT (or PLAY ONCE), then walk the scale on the next step.' },
     microphone: { prompt: 'Before you move anything: where will a supercardioid pick up LEAST?', options: ['Straight behind it (180°)', 'Toward the rear, off to one side', 'At its sides (90°)'], after: 'Now sweep SOURCE ANGLE around the back and watch PICKUP.' },
     placement: { prompt: 'Predict: you move the mic from above the bell toward the middle of the key stack. What changes?', options: ['Brighter', 'Warmer, with more key noise', 'It depends on this horn'], after: 'Rest the mic in two zones and read what each one suggests you listen for.' },
-    context: { prompt: 'Where will this supercardioid reject the player’s wedge best?', options: ['Straight behind the mic', 'Toward the rear, off to one side', 'At the sides of the mic'], after: 'Now turn the mic with AIM (or change PATTERN) and watch IN REJECTION.' },
+    context: { prompt: 'Where will this supercardioid reject the player’s wedge best?', options: ['Straight behind the mic', 'Toward the rear, off to one side', 'At the sides of the mic'], after: 'Now turn the mic with AIM (or change PATTERN) and watch REJECTION.' },
     twoMic: { prompt: 'If you flip mic B’s polarity, what happens to the delay Δt?', options: ['It gets longer', 'It stays the same', 'It goes to zero'], after: 'Flip MIC B POLARITY both ways, then move a mic. Watch which readout each action changes.' },
   };
 
@@ -676,7 +676,7 @@ export function buildSaxLesson(c: SaxLessonCfg): Lesson {
       gain: id('prac.gain'),
       second: id('prac.3'),
       mixed: [id('mix.1'), id('mix.2'), id('mix.3')],
-      mixedIntro: 'Three cards from earlier pages, mixed: what a distance is measured from, a pattern’s null, and polarity versus delay.',
+      mixedIntro: 'Three cards from earlier modules, mixed: what a distance is measured from, a pattern’s null, and polarity versus delay.',
     },
     terms: {
       instrument: `the ${s}`,
@@ -798,7 +798,7 @@ export function saxSetupTasks(pfx: string, s: string, R: Reasons): SetupTask[] {
       page: 'practice',
       brief: `BRIEF 2 · Studio, a good room, a solo ${s} ballad. The only spare input has NO phantom power.`,
       setups: [
-        { id: 'a', label: 'A cardioid dynamic a few centimeters above the bell, aimed at the sound holes', ok: true, power: 'none', feedback: 'A suggested starting point for a natural tone — and a dynamic needs no phantom.' },
+        { id: 'a', label: 'A cardioid dynamic a few centimeters above the bell, aimed at the tone holes', ok: true, power: 'none', feedback: 'A suggested starting point for a natural tone — and a dynamic needs no phantom.' },
         { id: 'b', label: 'A cardioid dynamic a few centimeters from the sound holes, for a warmer, fuller tone', ok: true, power: 'none', feedback: 'A suggested starting point with a warmer tendency — listen for key noise; a dynamic needs no phantom.' },
         { id: 'c', label: 'A large condenser 50 cm in front, aimed between the bell and the keys', ok: false, power: 'phantom', feedback: 'A fine place to begin in a good room — but this input has no phantom power, and this condenser needs it.' },
         { id: 'd', label: 'A bell clip angled between the bell and the keys', ok: false, power: 'phantom', feedback: 'The miniature is a condenser: it needs phantom power through its adapter, and this input has none.' },

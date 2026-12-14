@@ -261,7 +261,7 @@ const scenarios: MikingScenario[] = [
     prompt: 'On a loud stage, why might you start with a close, directional mic on a guitar cabinet?',
     options: ['More of the amp, less of the stage, and more gain before feedback', 'A close mic makes the amp itself sound louder out in the audience', 'A mic farther back could not pick up a guitar speaker'],
     correct: 'More of the amp, less of the stage, and more gain before feedback',
-    explain: 'Close and directional favors the cabinet over the drums and the monitors — the usual live reasons. In a quiet studio a farther mic may add a useful room.',
+    explain: 'Close and directional favors the cabinet over the drums and the monitors — the usual live reasons. In a quiet studio a farther mic may add some useful room sound.',
     why: {
       'A close mic makes the amp itself sound louder out in the audience': 'The mic does not change the amp’s own level in the room; it changes what reaches the PA.',
       'A mic farther back could not pick up a guitar speaker': 'It can — in a studio that is a common choice. On stage it would also hear the stage.',
@@ -559,7 +559,7 @@ const predictions: Lesson['predictions'] = {
   sound: { prompt: 'Before you step through: when the cone moves forward, what does the air BEHIND it do?', options: ['It is pulled toward the cone', 'It is pushed away too', 'Nothing — only the front air moves'], after: 'Now go EVENT by EVENT (or PLAY ONCE), with the back open and closed.' },
   microphone: { prompt: 'Before you move anything: where will a cardioid pick up LEAST?', options: ['Straight behind it (180°)', 'At its sides (90°)', 'Toward the rear, off to one side'], after: 'Now sweep SOURCE ANGLE around the back and watch PICKUP.' },
   placement: { prompt: 'Predict: keeping the distance, you slide the mic from the center toward the edge. What changes?', options: ['Brighter', 'Mellower', 'It depends on this speaker'], after: 'Rest the mic in two zones and read what each one suggests you listen for.' },
-  context: { prompt: 'Where will this cardioid reject the guitarist’s wedge best?', options: ['Straight behind the mic', 'At the sides of the mic', 'In front of the mic'], after: 'Now turn the mic with AIM (or change PATTERN) and watch IN REJECTION.' },
+  context: { prompt: 'Where will this cardioid reject the guitarist’s wedge best?', options: ['Straight behind the mic', 'At the sides of the mic', 'In front of the mic'], after: 'Now turn the mic with AIM (or change PATTERN) and watch REJECTION.' },
   twoMic: { prompt: 'If you flip the rear mic’s polarity, what happens to the delay Δt?', options: ['It gets longer', 'It stays the same', 'It goes to zero'], after: 'Flip REAR POLARITY both ways, then move a mic. Watch which readout each action changes.' },
 };
 

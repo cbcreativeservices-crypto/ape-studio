@@ -37,7 +37,7 @@ const pages: LessonPages = {
   placement: {
     title: 'Placement Studio',
     goal: 'Start from a setup and move the main pair yourself — closer, farther, higher — and see how the reeds and the rear brass trade places.',
-    credit: { scenarios: ['bb.place.1', 'bb.place.2', 'bb.31', 'bb.rec.2'], interactive: 'twoZones', note: 'Rest the pair’s center, clear of the band, in two different suggested starting points, and answer the four checks. The worked example alone does not count toward this page.' },
+    credit: { scenarios: ['bb.place.1', 'bb.place.2', 'bb.31', 'bb.rec.2'], interactive: 'twoZones', note: 'Rest the pair’s center, clear of the band, in two different suggested starting points, and answer the four checks. The worked example alone does not count toward this module.' },
     takeaway: 'Close to the front row the reeds are prominent and the rear brass distant; a higher view, a little farther out in front, evens the rows. Compare at matched level, one change at a time; the band’s balance comes first.',
   },
   context: {
@@ -84,12 +84,12 @@ const scenarios: MikingScenario[] = [
     id: 'bb.meet.2',
     page: 'meet',
     prompt: 'Where is a big band’s electric guitar heard from?',
-    options: ['The loudspeaker of its amplifier', 'The guitar’s body, like an acoustic', 'The pickup inside its strings'],
+    options: ['The loudspeaker of its amplifier', 'The guitar’s body, like an acoustic', 'The pickup under its strings'],
     correct: 'The loudspeaker of its amplifier',
     explain: 'An electric guitar is heard from its amp’s speaker. Mic the speaker; a direct feed is a separate electrical comparison.',
     why: {
       'The guitar’s body, like an acoustic': 'An electric guitar’s body is quiet; the amp makes the sound.',
-      'The pickup inside its strings': 'The pickup sends a signal to the amp; the sound leaves the amp.',
+      'The pickup under its strings': 'The pickup sends a signal to the amp; the sound leaves the amp.',
     },
   },
   {
@@ -453,7 +453,7 @@ const diagnostic: DiagnosticItem[] = [
   {
     id: 'bb.q.3',
     covers: 'meet',
-    prompt: 'What speaks for an electric guitar in the band?',
+    prompt: 'Where does an electric guitar’s sound leave from?',
     options: ['Its amp’s loudspeaker', 'Its wooden body', 'Its strings in the air'],
     correct: 'Its amp’s loudspeaker',
     explain: 'Mic the speaker; a direct feed is a separate comparison.',
@@ -551,7 +551,7 @@ export const E16_LESSON: EnsembleLesson = {
   unknowns: [
     { text: 'Row depths, chair spacing (0.9 m) and the risers (0.2 m under the trombones, 0.4 m under the standing trumpets) are drawing defaults; the orders of the rows and the rhythm section’s side follow common big-band practice.', dims: [] },
     { text: 'The horseshoe’s size (sides 4.8 m apart) and the two M/S pairs’ heights (1.5 m) are drawing defaults; the layout follows one studio account.', dims: [] },
-    { text: 'The close mics’ directions are drawing defaults; their distances are each instrument’s starting points. The trumpet mics’ stands stand on the riser between the players; the shared trumpet mics stand between the trombone chairs.', dims: [] },
+    { text: 'The close mics’ directions are drawing defaults; their distances are each instrument’s starting points. The trumpet mic stands sit on the riser between the players; the shared trumpet mics stand between the trombone chairs.', dims: [] },
   ],
   live: { wedges: E16_WEDGES },
   accuracyDetail:

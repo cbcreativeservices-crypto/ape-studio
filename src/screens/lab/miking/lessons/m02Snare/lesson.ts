@@ -45,7 +45,7 @@ const pages: LessonPages = {
   placement: {
     title: 'Placement Studio',
     goal: 'Start where we suggest you begin — over the rim, measured from the rim or the head the starting point names, aimed at the head, clear of the sticks — then move the mic and see what changes.',
-    credit: { scenarios: ['sn.place.1', 'sn.place.2', 'sn.place.3', 'sn.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of every part, inside two different suggested starting points, and answer the four checks. The worked example alone does not count toward this page — it is there to read.' },
+    credit: { scenarios: ['sn.place.1', 'sn.place.2', 'sn.place.3', 'sn.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of every part, inside two different suggested starting points, and answer the four checks. The worked example alone does not count toward this module — it is there to read.' },
     takeaway: 'A suggested zone is a place to begin, measured from a named surface — the rim or a head — not a rule. Rim position, height and angle are separate things to try, and the sticks’ clearance comes first.',
   },
   context: {
@@ -375,11 +375,11 @@ const scenarios: MikingScenario[] = [
     id: 'sn.mix.1',
     page: 'practice',
     prompt: 'A starting point says “3–5 cm above the drumhead”. Where do you measure from?',
-    options: ['The batter head’s surface, not the rim above it', 'The top of the rim, since it is the easier to see', 'The middle of the shell, halfway down the drum'],
+    options: ['The batter head’s surface, not the rim above it', 'The top of the rim, since it is easier to see', 'The middle of the shell, halfway down the drum'],
     correct: 'The batter head’s surface, not the rim above it',
     explain: 'A distance belongs to the surface it names: “above the drumhead” is from the head, “above the rim” from the rim — different numbers for the same spot.',
     why: {
-      'The top of the rim, since it is the easier to see': 'Easier to see, but not what this starting point names. Measure from the head.',
+      'The top of the rim, since it is easier to see': 'Easier to see, but not what this starting point names. Measure from the head.',
       'The middle of the shell, halfway down the drum': 'Nothing is measured from inside the drum here. The head is the named surface.',
     },
   },
@@ -546,7 +546,7 @@ const predictions: Lesson['predictions'] = {
   sound: { prompt: 'Before you step through: when the stick pushes the batter head down, what does the snare-side head do?', options: ['It moves down too, pushed by the air', 'It moves up, toward the batter head', 'It stays still — only the struck head moves'], after: 'Now go EVENT by EVENT through the stroke (or PLAY ONCE) and watch both heads and the wires.' },
   microphone: { prompt: 'Before you move anything: where will a supercardioid pick up LEAST?', options: ['Straight behind it (180°)', 'Toward the rear, off to one side', 'At its sides (90°)'], after: 'Now sweep SOURCE ANGLE around the back and watch PICKUP.' },
   placement: { prompt: 'Predict: you raise the mic from close over the rim to a little farther away. What changes?', options: ['More snap from the stick', 'More of the whole drum and the kit', 'It depends on this drum'], after: 'Rest the mic in two zones and read what each one suggests you listen for.' },
-  context: { prompt: 'Where will this supercardioid reject the hi-hat best?', options: ['Straight behind the mic', 'Toward the rear, off to one side', 'At the sides of the mic'], after: 'Now turn the mic with AIM (or change PATTERN) and watch IN REJECTION.' },
+  context: { prompt: 'Where will this supercardioid reject the hi-hat best?', options: ['Straight behind the mic', 'Toward the rear, off to one side', 'At the sides of the mic'], after: 'Now turn the mic with AIM (or change PATTERN) and watch REJECTION.' },
   twoMic: { prompt: 'If you flip the bottom mic’s polarity, what happens to the delay Δt?', options: ['It gets longer', 'It stays the same', 'It goes to zero'], after: 'Flip MIC B POLARITY both ways, then move a mic. Watch which readout each action changes.' },
 };
 

@@ -179,7 +179,7 @@ export const STAGE1_DEFINE: StageDef = {
       notices: [
         {
           kind: "legal",
-          text: "Who owns the session files and recordings, and who may keep or reuse them, is a term of your agreement with the client and varies by country and contract. Agree it in writing. This is not legal advice."
+          text: "Who owns the session files and recordings, and who may keep or reuse them, is a term of your agreement with the client and varies by country and contract. Agree on it in writing. This is not legal advice."
         }
       ],
       fields: [

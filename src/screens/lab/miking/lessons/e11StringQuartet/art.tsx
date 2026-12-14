@@ -56,7 +56,7 @@ const SPEC = ensembleHandSpec({
     gainId: 'sq.prac.gain',
     secondId: 'sq.prac.3',
     mixIds: ['sq.hole', 'sq.need', 'sq.first2'],
-    mixIntro: 'Three cards from earlier pages, mixed: a spaced pair’s center, what earns a support, and a support’s early arrival.',
+    mixIntro: 'Three cards from earlier modules, mixed: a spaced pair’s center, what earns a support, and a support’s early arrival.',
     sheetNote: 'For a real quartet or section, with the players’ agreement. Write tendencies in words — what you heard, not a promised result.',
   },
   words: {

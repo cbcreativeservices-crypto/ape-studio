@@ -183,6 +183,6 @@ export const TIMP_COPY: LessonCopy = {
     gain: 'tp.prac.gain',
     second: 'tp.prac.3',
     mixed: ['tp.mix.1', 'tp.mix.2', 'tp.mix.3'],
-    mixedIntro: 'Three cards from earlier pages, mixed: a reference plane, a pattern’s null, and the delay between a spot and the main pickup.',
+    mixedIntro: 'Three cards from earlier modules, mixed: a reference plane, a pattern’s null, and the delay between a spot and the main pickup.',
   },
 };

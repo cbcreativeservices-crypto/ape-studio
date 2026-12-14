@@ -2069,7 +2069,7 @@ function plotText(plot: SpDocPlot): string[] {
     // (a shaped plot's own space starts at its outer corner: back to the main stage)
     const dk = plot.deck;
     const where = dk ? spLocationWord({ x: (i.at.x - dk.origin.x) / dk.mainW, y: (i.at.y - dk.origin.y) / dk.mainD }, { ...dk.stage, unit: 'ft', dims: 'estimated', grid: false, snap: false }) : spLocationWord({ x: i.at.x / plot.widthM, y: i.at.y / plot.depthM });
-    out.push(`- ${spPlotItemName(i) || (i.tag ? `${i.tag} symbol` : 'An object with no name')}: ${lower(where)}${badgeWords(i.badges)}`);
+    out.push(`- ${spPlotItemName(i) || (i.tag ? `${i.tag} symbol` : i.person ? 'Unnamed performer' : 'An object with no name')}: ${lower(where)}${badgeWords(i.badges)}`);
   }
   if (plot.key.length) out.push(`Key: ${plot.key.map((k) => k.name).join('; ')}.`);
   if (plot.viewNote) out.push(`Viewpoint: ${plot.viewNote}`);

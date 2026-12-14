@@ -3,7 +3,7 @@
  * 1), on the shared family's zone kinds (lessons/shared/sax/saxZones.ts;
  * research alto_sax/SOURCES.md §2):
  *
- *   as.above     a few inches above the bell, aimed at the sound holes —
+ *   as.above     a few inches above the bell, aimed at the tone holes —
  *                Shure's "natural" position (the worked example);
  *   as.into      a few inches from and into the bell — bright, isolated;
  *   as.holes     a few inches from the sound holes — warm, full, key noise;
@@ -22,7 +22,7 @@ const F = ALTO_SAX;
 
 export const ALTO_ZONES: DocumentedZone[] = [
   saxZone(F, 'above', 'as.above', {
-    label: 'A few centimeters above the bell, aimed at the sound holes',
+    label: 'A few centimeters above the bell, aimed at the tone holes',
     band: 'Try about 5–10 cm (2–4 in) above the bell rim, aimed down across the body at the sound holes — a natural place to begin, hearing the bell and the holes together.',
     tendency: 'A natural blend of the bell and the body; the most even across low and high notes of the close spots. Move it toward the bell for brightness, or across the body to soften it.',
     checks: ['The bell’s swing as the player moves', 'The lowest and the highest notes the part uses', 'Key noise as the fingers work'],
@@ -53,7 +53,7 @@ export const ALTO_ZONES: DocumentedZone[] = [
   }),
   saxZone(F, 'shoulder', 'as.shoulder', {
     label: 'Over the player’s shoulder',
-    band: 'In a good room, try a mic about 15–30 cm from the player’s right ear, above and a little behind the shoulder, looking down at the horn — the sound the player hears.',
+    band: 'In a good room, try a mic about 15–30 cm (6–12 in) from the player’s right ear, above and a little behind the shoulder, looking down at the horn — the sound the player hears.',
     tendency: 'The horn as the player hears it — rounder and more blended than any close spot, with more of the room. A creative choice for a quiet room, not a stage.',
     checks: ['The player’s head and movement — nothing within reach', 'Breath and mouth noise', 'How much room it brings'],
   }),

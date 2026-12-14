@@ -54,7 +54,7 @@ const pages: LessonPages = {
   placement: {
     title: 'Placement Studio',
     goal: 'Start where we suggest you begin — one mic about 0.9–1.8 m from the middle of the path, in front and a little to one side — then try the room mic and the pairs.',
-    credit: { scenarios: ['f05.place.capsule', 'f05.place.1', 'f05.place.2', 'f05.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of the path, inside two different starting points, and answer the four checks. The worked example alone does not count toward this page — it is there to read.' },
+    credit: { scenarios: ['f05.place.capsule', 'f05.place.1', 'f05.place.2', 'f05.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of the path, inside two different starting points, and answer the four checks. The worked example alone does not count toward this module — it is there to read.' },
     takeaway: 'A starting point is a place to begin, measured to the capsule from the middle of the path — not a rule. Move nearer or farther to fit the shot; the path stays clear.',
   },
   context: {
@@ -426,7 +426,7 @@ const setupTasks: SetupTask[] = [
       { id: 'b', label: 'A small supercardioid at the station, the wedge off its rear side', ok: true, power: 'phantom', feedback: 'A fair live choice — check the margin at show level.' },
       { id: 'c', label: 'A room mic 3 m back for a natural sound', ok: false, power: 'phantom', feedback: 'A farther mic hears the PA and the wedge: little margin before feedback.' },
       { id: 'd', label: 'An X/Y pair and a room mic, all open on the PA', ok: false, power: 'phantom', feedback: 'Each open mic takes margin away. Start with one.' },
-      { id: 'e', label: 'Raise the gain until it rings, then back off', ok: false, power: 'phantom', feedback: 'Not until it rings: set the gain the take needs, with a margin.' },
+      { id: 'e', label: 'Raise the gain until it rings, then back off', ok: false, power: 'phantom', feedback: 'Not until it rings: set the gain the cue needs, with a margin.' },
     ],
     reasons: [CLEAR_REASON('the artist’s path and movement'), { id: 'r.null', label: 'The pattern’s rejection faces the wedge', role: 'required', feedback: 'Say where the wedge sits against the pattern.' }, { id: 'r.op', label: 'Checked with the operator at show level', role: 'optional', feedback: 'A fair live reason.' }, { id: 'r.ring', label: 'Find the edge of feedback, then back off', role: 'wrong', feedback: 'Not by you. Only the system operator makes feedback on purpose, to ring out a system at a controlled level.' }],
     explain: 'Two setups pass. What passes is the reasoning: one stable pickup at the station, the wedge in its rejection, the path clear, and the gain checked with the operator.',

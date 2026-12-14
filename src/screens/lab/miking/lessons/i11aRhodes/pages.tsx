@@ -38,7 +38,7 @@ const AMP: AmpPagesSpec = {
     gainId: 'rh.prac.gain',
     secondId: 'rh.prac.3',
     mixIds: ['rh.mix.1', 'rh.mix.2', 'rh.mix.3'],
-    mixIntro: 'Three cards from earlier pages, mixed: where to measure from, an instrument fault, and the direct signal.',
+    mixIntro: 'Three cards from earlier modules, mixed: where to measure from, an instrument fault, and the direct signal.',
     sheetNote: 'For a real instrument and amp, with the player’s agreement and the amp muted while anything moves. Write tendencies in words — what you heard, not a promised result.',
   },
   notes: {
@@ -73,7 +73,7 @@ export const I11A_SPEC: KeysPagesSpec = {
     { id: 'rh.legs', title: 'LEGS', text: 'The instrument is heavy: it stands on its own legs. Mic stands stay independent of it.', views: ['front'] },
     { id: 'rh.pedal', title: 'SUSTAIN PEDAL', text: 'Under the player’s right foot, linked to the dampers. Keep stands and cables out of the foot’s way.', views: ['front'] },
     { id: 'k.key', title: 'KEY', text: 'A lever on a balance point: pressing the front lifts the back, which throws the hammer.', views: ['inside'] },
-    { id: 'k.hammer', title: 'HAMMER', text: 'Struck up into the tine from below, then dropping straight back so the note can ring. Its tip is a firm rubber pad.', views: ['inside'] },
+    { id: 'k.hammer', title: 'HAMMER', text: 'Thrown up into the tine from below, then dropping straight back so the note can ring. Its tip is a firm rubber pad.', views: ['inside'] },
     { id: 'k.bar', title: 'TINE', text: 'A thin steel rod, clamped at one end: the struck, visibly vibrating part. Each note’s tine is a different length.', views: ['inside'] },
     { id: 'k.tonebar', title: 'TONEBAR', text: 'A heavier steel bar above the tine, joined to it at the block. It rings at the same pitch — the other prong of a tuning fork — and gives the note its sustain.', views: ['inside'] },
     { id: 'k.block', title: 'TINE BLOCK AND RAIL', text: 'Where the tine and the tonebar are joined and held, on the instrument’s rail.', views: ['inside'] },

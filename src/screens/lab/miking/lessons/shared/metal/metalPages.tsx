@@ -185,7 +185,7 @@ export function MetalInstrument(spec: MeetSpec) {
         },
         well: (
           <>
-            <Landing looking={spec.partsLooking(variant)} prompt="Tap any part — or step through PART — to see what it is and what it does. There is nothing to answer on this page." />
+            <Landing looking={spec.partsLooking(variant)} prompt="Tap any part — or step through PART — to see what it is and what it does. There is nothing to answer on this step." />
             {shown ? (
               <Card>
                 <Point title={shown.label.toUpperCase()}>{shown.role}</Point>

@@ -45,7 +45,7 @@ const pages: LessonPages = {
   placement: {
     title: 'Placement Studio',
     goal: 'Start where we suggest you begin — about two feet above an upward bell aimed at its edge, or a foot or two from the bell a little off its axis — clear of the bell’s sway; then move the mic and see what changes.',
-    credit: { scenarios: ['tu.place.1', 'tu.place.2', 'tu.place.3', 'tu.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of every part, inside two different suggested starting points, and answer the four checks. The worked example alone does not count toward this page — it is there to read.' },
+    credit: { scenarios: ['tu.place.1', 'tu.place.2', 'tu.place.3', 'tu.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of every part, inside two different suggested starting points, and answer the four checks. The worked example alone does not count toward this module — it is there to read.' },
     takeaway: 'A suggested zone is a place to begin, measured from a named part — the bell, or the tuba — not a rule. Aim across an upward bell, seldom down into it. Clearance comes first.',
   },
   context: {
@@ -544,7 +544,7 @@ export const A04A_LESSON: Lesson = {
   predictions,
   orient: [
     { title: 'WHAT IT IS', text: 'The tuba is the largest and lowest brass instrument, played by buzzing the lips into a large mouthpiece. Its long, widening tube is folded into a big body that rests on the player’s lap; three to six valves — piston or rotary, most under the right hand — add lengths of tube. Tubas are built in B♭, C, E♭ and F, and with the bell pointing up, to the front, or — on older military tubas — back.', src: 'Y-HUB-TUBA' },
-    { title: 'WHERE YOU MEET IT', text: 'Orchestras, wind and brass bands, brass quintets, jazz and second-line bands (often on the sousaphone, whose bell wraps around to face forward), film sessions and studio overdubs. This lesson covers one seated concert tuba, in the studio and live.', src: 'LESSON' },
+    { title: 'WHERE YOU MEET IT', text: 'Orchestras, wind and brass bands, brass quintets, jazz and second-line bands (often on the sousaphone, which wraps around the player and has a bell that faces forward), film sessions and studio overdubs. This lesson covers one seated concert tuba, in the studio and live.', src: 'LESSON' },
     { title: 'WHAT IT DOES IN THE MUSIC', text: 'It is the bass foundation: long notes under the ensemble, rhythmic bass lines, and now and then a featured solo. Its attacks and upper harmonics are what let a listener follow its low notes among a kick drum, a bass guitar or other low brass.', src: 'LESSON' },
     { title: 'ITS SIZE', text: 'A B♭ tuba has about 5.5 m of tube; this lab draws one with a 44 cm bell. Its lowest notes reach below 40 Hz — but the part, not a table, decides the lowest note a mic must keep.', src: 'Y-YBB321' },
   ],

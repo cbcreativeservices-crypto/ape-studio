@@ -79,7 +79,7 @@ export const F05_COPY: Partial<LessonCopy> = foleyCopy({
     },
   },
   before: [
-    { title: 'THE PICTURED ACTION FIRST', text: 'The event, where it is on screen and how it moves, the camera’s view, and whether the result must work in mono. A close shot may want a distinct object; a wide interior more of the room — neither camera size nor distance alone guarantees the right sound.' },
+    { title: 'THE PICTURED ACTION FIRST', text: 'The event, where it is on screen and how it moves, the camera’s view, and whether the result must work in mono. A close shot may want a distinct object; a wide interior more of the room — neither the size of the shot nor the mic’s distance alone guarantees the right sound.' },
     { title: 'NAME EACH MIC’S JOB', text: 'Before mounting a mic, say what it is for: the detail, the whole action, the real room, or the action’s travel across the picture. A second mic earns its place only with a job of its own.' },
     { title: 'LISTEN TO THE ROOM', text: 'Listen to the stage’s own noise and decay. If it cannot match the pictured place, a distant mic records the wrong room; a dry close track keeps an editing option — but processing will not recreate every reflection later.' },
     { title: 'STANDS OUT OF THE PATH', text: 'Floor stands outside the whole path, its swing, water and debris — overhead rigging only with qualified venue staff. Never move a stand into an active cue to follow the artist without rehearsal and clear coordination.' },
@@ -118,7 +118,7 @@ export const F05_COPY: Partial<LessonCopy> = foleyCopy({
     ],
     warn: 'This simplified graph treats the keys as one still point and both mics as hearing the same sound. Carried across the path, the keys change the delay with every step — any one alignment holds at one spot only — and the room mic hears more reflections. Read the notch POSITIONS; treat their depths as illustrative.',
   },
-  practice: { gain: 'f05.prac.gain', second: 'f05.prac.3', mixed: ['f05.mix.1', 'f05.mix.2', 'f05.mix.3'], mixedIntro: 'Three cards from earlier pages, mixed: two distances or left and right, a pair in mono, and a moving delay.' },
+  practice: { gain: 'f05.prac.gain', second: 'f05.prac.3', mixed: ['f05.mix.1', 'f05.mix.2', 'f05.mix.3'], mixedIntro: 'Three cards from earlier modules, mixed: two distances or left and right, a pair in mono, and a moving delay.' },
   startIntro: 'This lesson is about perspective on a Foley stage — one mic, a close mic with a room mic, or a stereo pair — on an action that moves across the picture. First the action and where its sound goes, then real starting setups drawn on the stage, the microphones, a worked example, and your own placements. Nothing here makes a sound: the lab is silent and shows the physics instead.',
   ref: 'the keys at the middle of the path',
   otherRef: 'Every starting point here is measured from the keys at the middle of their path to the mic’s capsule. As the keys travel, every one of those distances changes.',

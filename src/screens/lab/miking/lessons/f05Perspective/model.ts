@@ -67,7 +67,7 @@ export const F05_ZONES: DocumentedZone[] = [
   foleyZone({
     id: 'f05.xy',
     label: 'A coincident pair facing the path',
-    band: 'For the action’s travel across the picture, try a coincident pair about 1.5 m from the middle of the path, facing it — capsules together, not touching.',
+    band: 'For the action’s travel across the picture, try a coincident pair about 1.5 m (5 ft) from the middle of the path, facing it — capsules together, not touching.',
     kind: 'sourced',
     src: 'DPA-STEREO',
     quote: 'a pair of first-order cardioid microphones is arranged at a 90° angle (±45°); no comb filtering summing XY signals to mono',

@@ -81,7 +81,7 @@ function PageTranslation({ ctx }: { ctx: PageCtx }) {
         <Text style={styles.statUnit}>These are on-device estimates of the ITU-R BS.1770 procedure: teaching numbers, not certified metering.</Text>
         <Row>
           {[-6, -3, 0].map((db) => (
-            <Btn key={db} label={`TRIM ${db === 0 ? '0' : db} dB`} tone={masterDb === db ? 'primary' : 'plain'} selected={masterDb === db} onPress={() => setMasterDb(db)} a11y={`Master trim ${db} dB`} />
+            <Btn key={db} label={`TRIM ${`${db}`.replace('-', '−')} dB`} tone={masterDb === db ? 'primary' : 'plain'} selected={masterDb === db} onPress={() => setMasterDb(db)} a11y={`Master trim ${db} dB`} />
           ))}
         </Row>
         <Btn label={measuring ? 'MEASURING…' : 'MEASURE'} tone="primary" onPress={() => void measure()} disabled={measuring} a11y={measuring ? 'Measuring, please wait' : 'Measure loudness and true peak'} />
@@ -504,7 +504,7 @@ function CaseArt({ id, fixed, reveal }: { id: string; fixed: boolean; reveal: bo
       <EqPlot
         curves={curves}
         rangeDb={12}
-        band={show ? (id === 'muddy' ? { lo: 180, hi: 320, label: 'LOW-MID BUILD-UP' } : { lo: 2000, hi: 4000, label: 'PRESENCE 2–4 kHz' }) : undefined}
+        band={show ? (id === 'muddy' ? { lo: 180, hi: 320, label: 'LOW-MID BUILDUP' } : { lo: 2000, hi: 4000, label: 'PRESENCE 2–4 kHz' }) : undefined}
         a11y={show ? `${fixed ? 'Repaired' : 'Flawed'} EQ moves for ${c.name.toLowerCase()}: ${[...curves.map((x) => x.label), ...notes].join(', ')}.` : `The flawed EQ curves for ${c.name.toLowerCase()}, values hidden until you answer the check or play the repair.`}
       />
       {notes.length ? <Text style={styles.measureLine}>{notes.join(' · ')}</Text> : null}

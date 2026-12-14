@@ -99,7 +99,7 @@ export const TUBA_COPY: Partial<LessonCopy> = {
     gain: 'tu.prac.gain',
     second: 'tu.prac.3',
     mixed: ['tu.mix.1', 'tu.mix.2', 'tu.mix.3'],
-    mixedIntro: 'Three cards from earlier pages, mixed: what a distance is measured from, a pattern’s null, and polarity versus delay.',
+    mixedIntro: 'Three cards from earlier modules, mixed: what a distance is measured from, a pattern’s null, and polarity versus delay.',
   },
   terms: {
     instrument: 'the tuba',

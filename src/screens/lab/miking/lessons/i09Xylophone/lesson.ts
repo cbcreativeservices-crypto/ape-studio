@@ -50,7 +50,7 @@ const pages: LessonPages = {
   placement: {
     title: 'Placement Studio',
     goal: 'Start where we suggest you begin — one mic above the middle of the played notes, one of a spaced pair, or a safe off-axis position — then move the mic and see what changes.',
-    credit: { scenarios: ['xy.place.1', 'xy.place.2', 'xy.place.3', 'xy.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of every part, inside two different suggested starting points, and answer the four checks. The worked example alone does not count toward this page.' },
+    credit: { scenarios: ['xy.place.1', 'xy.place.2', 'xy.place.3', 'xy.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of every part, inside two different suggested starting points, and answer the four checks. The worked example alone does not count toward this module.' },
     takeaway: 'A suggested zone is a place to begin, measured from the bars — not a rule. Only where it clears both hands and every stroke; move higher or off-axis when it does not.',
   },
   context: {
@@ -61,7 +61,7 @@ const pages: LessonPages = {
   },
   twoMic: {
     title: 'Two microphones',
-    goal: 'Compare the two published pairs — spaced about 61 cm apart, or grilles together at 135° — by what a bar at each end does to them.',
+    goal: 'Compare the two suggested pairs — spaced about 61 cm apart, or grilles together at 135° — by what a bar at each end does to them.',
     credit: { scenarios: ['xy.two.1', 'xy.two.2', 'xy.two.3', 'xy.two.4'], interactive: 'pairCompared', note: 'Look at the spaced pair and the coincident pair with an end bar as the source, then answer the four checks.' },
     takeaway: 'Grilles together, the capsules see no time difference and the mono sum holds together; spaced, an end bar’s sound reaches each mic at a different time. If stereo is unnecessary on stage, one well-placed mic may be clearer.',
   },
@@ -100,7 +100,7 @@ const scenarios: MikingScenario[] = [
     correct: 'More upper-frequency articulation, and maybe a click or wear',
     explain: 'Mallet hardness shapes brightness and attack; harder often brings more articulation — and can bring an unwanted click or wear the bars.',
     why: {
-      'Only the level: the tone of a bar stays exactly the same': 'The mallet changes which shapes and how much of the bar’s attack you hear.',
+      'Only the level: the tone of a bar stays exactly the same': 'The mallet changes which of the bar’s shapes ring and how much of the attack you hear.',
       'A lower pitch, because the bar bends further under a harder blow': 'The pitch belongs to the bar; the mallet shapes the attack.',
     },
   },
@@ -156,7 +156,7 @@ const scenarios: MikingScenario[] = [
   {
     id: 'xy.mic.2',
     page: 'microphone',
-    prompt: 'The channel you are given has no phantom power. Which of this page’s mics can you use?',
+    prompt: 'The channel you are given has no phantom power. Which of this module’s mics can you use?',
     options: ['The compact dynamic: it needs no power to work', 'The condenser, if it sits higher above the bars', 'Either one, as long as the channel gain is turned up'],
     correct: 'The compact dynamic: it needs no power to work',
     explain: 'Dynamic mics need no power. The condensers here need phantom power wherever they are placed.',
@@ -598,7 +598,7 @@ const copy: Partial<LessonCopy> = {
     gain: 'xy.prac.gain',
     second: 'xy.prac.3',
     mixed: ['xy.mix.1', 'xy.mix.2', 'xy.mix.3'],
-    mixedIntro: 'Three cards from earlier pages, mixed: a reference, a pattern’s null, and the delay between two mics.',
+    mixedIntro: 'Three cards from earlier modules, mixed: a reference, a pattern’s null, and the delay between two mics.',
   },
   where: { inside: 'under the bars', outside: 'clear of the instrument' },
   viewWords: { side: 'Front view, from the audience,', top: 'From above,' },

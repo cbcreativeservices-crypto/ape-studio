@@ -45,7 +45,7 @@ const pages: LessonPages = {
   placement: {
     title: 'Placement Studio',
     goal: 'Start where we suggest you begin — about 40–80 cm from the middle of the row, facing its length — then move the mic and see what changes.',
-    credit: { scenarios: ['bc.place.1', 'bc.place.2', 'bc.place.3', 'bc.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of the swing and the hand, in two different suggested starting points, and answer the four checks. The worked example alone does not count toward this page.' },
+    credit: { scenarios: ['bc.place.1', 'bc.place.2', 'bc.place.3', 'bc.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of the swing and the hand, in two different suggested starting points, and answer the four checks. The worked example alone does not count toward this module.' },
     takeaway: 'Begin about 40–80 cm from the middle of the row, facing its whole length, at a height that sees the bars. Check both sweep directions. An end mic alone gives an uneven row; a pair at the ends is a deliberate option.',
   },
   context: {
@@ -165,7 +165,7 @@ const scenarios: MikingScenario[] = [
   {
     id: 'bc.mic.3',
     page: 'microphone',
-    prompt: 'The spare channel has no phantom power. Which of this page’s mics can you use?',
+    prompt: 'The spare channel has no phantom power. Which of this module’s mics can you use?',
     options: ['The small dynamic: it needs no power', 'The small condenser, if it sits farther back', 'Either, as long as the gain is turned up'],
     correct: 'The small dynamic: it needs no power',
     explain: 'A dynamic needs no power. The condenser here needs phantom power wherever it is placed.',
@@ -503,7 +503,7 @@ export const I06C_LESSON: Lesson = {
   labId: 'percussion',
   title: 'Bar Chimes',
   subtitle: 'A row of graduated bars swept by hand — the whole sweep and its tail',
-  noun: { one: 'bar chime', many: 'bar chimes' },
+  noun: { one: 'set of bar chimes', many: 'bar chimes' },
   model: BC_MODEL,
   micTypeIds: ['sdcCard', 'smallDynCard'],
   zones: BC_ZONES,
@@ -568,5 +568,5 @@ export const I06C_LESSON: Lesson = {
   },
   accuracyDetail:
     'ABOUT THESE STARTING POINTS. After our research, here is where we suggest you begin — ideas and concepts to consider, not rules. There is no single agreed bar-chime miking standard: these starting points come from how microphones behave and a general rule of at least 30 cm from percussion, and every row, mount, player and room is different. Move the mic, experiment, and trust your ears. The lab is silent and draws a simplified picture: one 27-bar row with drawn bar sizes, a bar held at neither end for its shapes, motion drawn larger, mic patterns as textbook shapes. Distances are rounded to about 5 mm and measured to the mic’s front. Keep clear of the swing and the hand.',
-  copy: { words: metalWords('bar chimes', 'player') },
+  copy: { words: metalWords('set of bar chimes', 'player') },
 };

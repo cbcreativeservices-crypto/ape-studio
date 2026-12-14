@@ -82,7 +82,7 @@ export function bassArt(kind: BassKind): LessonArt {
               points: [
                 { id: 'bridge', label: 'NEAR BRIDGE', at: 60 / L, blurb: 'About 6 cm from the bridge: a brighter, more percussive pluck.' },
                 { id: 'mid', label: 'USUAL', at: 180 / L, blurb: 'About 18 cm from the bridge, in the plucking hand’s usual range.' },
-                { id: 'board', label: 'END OF BOARD', at: 300 / L, blurb: 'About 30 cm from the bridge, at the end of the fingerboard: rounder, fewer high shapes.' },
+                { id: 'board', label: 'END OF BOARD', at: 300 / L, blurb: 'About 30 cm from the bridge, just over the end of the fingerboard: rounder, fewer high shapes.' },
               ],
               pointDefault: 'mid',
               subject: 'The double bass cut across at the bridge, seen along the strings: the arched top and the back, the ribs, the bass bar, the soundpost, the tall bridge, four strings and a plucking finger',

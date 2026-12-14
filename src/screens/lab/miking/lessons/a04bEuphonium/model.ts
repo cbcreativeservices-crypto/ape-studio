@@ -58,7 +58,7 @@ export const EUPH_ZONES: DocumentedZone[] = [
   {
     id: 'eu.above',
     label: 'About two feet above the bell, aimed toward its edge',
-    band: 'Start about 55–65 cm (22–26 in) above the bell, aimed toward an outer part of the opening — not straight down into it.',
+    band: 'Start about 56–66 cm (22–26 in) above the bell, aimed toward an outer part of the opening — not straight down into it.',
     kind: 'sourced',
     src: 'MDAT',
     quote: 'Euphonium — Position the microphone about 2 feet above the bell of the instrument with it aimed at the edge of the bell.',

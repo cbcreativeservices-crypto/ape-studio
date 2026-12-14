@@ -61,7 +61,7 @@ export const PIANO_COPY: LessonCopy = {
     studioIdle: 'In a good room, the piano and the room together can be the sound: a pair outside the curve, or closer mics if the music needs definition.',
     before: [
       { title: 'ASK THE PIANIST AND THE OWNER FIRST', text: 'Ask for the actual piece: low, middle and high passages, soft playing and fortissimo chords, the sustain pedal, staccato. Listen to the key, hammer, pedal, bench and room noises before setting up. The piano’s tuning, voicing and rattles are not things a mic can fix — they belong to a piano technician.' },
-      { title: 'THE LID AND THE PANELS ARE THE OWNER’S', text: 'Ask before moving the piano, changing the lid, taking off an upright panel or putting anything inside. The lid goes on its stick by someone who knows the instrument, before any stand goes near it — and never reach under a lid that is not safely propped. Nothing may touch the strings, dampers, hammers, action or the lid’s hardware.' },
+      { title: 'THE LID AND THE PANELS ARE THE OWNER’S', text: 'Ask before moving the piano, changing the lid, taking off an upright panel or putting anything inside. Someone who knows the instrument sets the lid on its stick before any stand goes near it. Never reach under a lid that is not safely propped. Nothing may touch the strings, dampers, hammers, action or the lid’s hardware.' },
     ],
   },
   placement: {
@@ -139,7 +139,7 @@ export const PIANO_COPY: LessonCopy = {
     gain: 'pn.prac.gain',
     second: 'pn.prac.3',
     mixed: ['pn.mix.1', 'pn.mix.2', 'pn.mix.3'],
-    mixedIntro: 'Three cards from earlier pages, mixed: a reference surface, a pattern’s null, and polarity versus delay.',
+    mixedIntro: 'Three cards from earlier modules, mixed: a reference surface, a pattern’s null, and polarity versus delay.',
   },
   words: {
     intro: 'This lesson is about putting microphones on a piano — a grand, a baby grand or an upright — but first the piano itself: what it is, how it makes its sound, and where it sits. Then the microphones, a worked example, and your own placements. Nothing here makes a sound: the lab is silent and shows the physics instead.',

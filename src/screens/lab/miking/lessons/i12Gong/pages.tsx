@@ -67,7 +67,7 @@ const HAND: HandSpec = {
       { title: 'WHERE TO BEGIN', text: `${z.label}. After our research, this is where we suggest you begin with a gong — a useful overall view, not a rule, and not a promise of a sound.`, cell: 3 },
       { title: 'MEASURED FROM', text: 'From the gong’s face while it hangs at rest, to the mic’s FRONT — rounded to ≈ 5 mm. The readout also says how far the mic is off the face’s center line.', cell: 0 },
       { title: 'THE DISTANCE', text: z.band, cell: 0 },
-      { title: 'OFF THE CENTER LINE', text: 'Close to the line straight out of the face’s center, at about the height where it is played — facing the broad radiating surface.', cell: 1 },
+      { title: 'NEAR THE CENTER LINE', text: 'Close to the line straight out of the face’s center, at about the height where it is played — facing the broad radiating surface.', cell: 1 },
       { title: 'THE AIM', text: `At the face — the lab counts anything within ±${z.aim?.maxOffAxis ?? 25}°. Back away for more bloom and room; come closer for more presence: one change at a time.`, cell: 2 },
       { title: 'CLEARANCE', text: 'Outside the gong’s full swing and the mallet’s arc with its follow-through; the stand separately stable, its cable away from the player’s feet.', cell: 3 },
     ],
@@ -119,7 +119,7 @@ const HAND: HandSpec = {
     gainId: 'gg.prac.gain',
     secondId: 'gg.prac.3',
     mixIds: ['gg.mix.1', 'gg.mix.2', 'gg.mix.3'],
-    mixIntro: 'Three cards from earlier pages, mixed: a pair that stays solid in mono, what a null can promise, and polarity versus delay.',
+    mixIntro: 'Three cards from earlier modules, mixed: a pair that stays solid in mono, what a null can promise, and polarity versus delay.',
     sheetNote: 'For a real gong, with the owner’s and the player’s agreement. Write tendencies in words — what you heard, not a promised result.',
   },
 };

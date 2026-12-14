@@ -55,7 +55,7 @@ const pages: LessonPages = {
   placement: {
     title: 'Placement Studio',
     goal: 'Start where we suggest you begin — the omni at chest height between the two in a quiet place, or close to the speaking mouth when it is loud — then move it and see what changes.',
-    credit: { scenarios: ['b3.place.1', 'b3.place.2', 'b3.place.3', 'b3.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of both people, inside each of two different suggested starting points, and answer the four checks. The worked example alone does not count toward this page — it is there to read.' },
+    credit: { scenarios: ['b3.place.1', 'b3.place.2', 'b3.place.3', 'b3.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of both people, inside each of two different suggested starting points, and answer the four checks. The worked example alone does not count toward this module — it is there to read.' },
     takeaway: 'A suggested zone is a place to begin, measured from the lips — not a rule. The shared place is an easy start; the louder the place, the closer the mic goes to whoever is speaking. Clearance from faces and the lens comes first.',
   },
   context: {
@@ -108,8 +108,8 @@ const scenarios: MikingScenario[] = [
     id: 'b3.snd.2',
     page: 'sound',
     prompt: 'A cardioid handheld is pointed at the gap between two people talking in turn. What does it do?',
-    options: ['Neither: both mouths are off its front', 'Catches both of them evenly and fully', 'Rejects the street noise behind them both'],
-    correct: 'Neither: both mouths are off its front',
+    options: ['It favors neither: both mouths are off its front', 'Catches both of them evenly and fully', 'Rejects the street noise behind them both'],
+    correct: 'It favors neither: both mouths are off its front',
     explain: 'A directional mic hears best along its front. Aimed between two mouths, both arrive off the front — duller and lower. Turn it to whoever is speaking.',
     why: {
       'Catches both of them evenly and fully': 'Evenly, perhaps — but both off its front, so neither fully.',

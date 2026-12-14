@@ -148,6 +148,6 @@ export const TOMS_COPY: LessonCopy = {
     gain: 'tm.prac.gain',
     second: 'tm.prac.3',
     mixed: ['tm.mix.1', 'tm.mix.2', 'tm.mix.3'],
-    mixedIntro: 'Three cards from earlier pages, mixed: a reference head, a pattern’s null, and polarity versus delay.',
+    mixedIntro: 'Three cards from earlier modules, mixed: a reference head, a pattern’s null, and polarity versus delay.',
   },
 };

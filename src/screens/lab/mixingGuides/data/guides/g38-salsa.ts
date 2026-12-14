@@ -331,7 +331,7 @@ export const GUIDE: MixingGuide = {
       },
       {
         "area": "Loudness",
-        "live": "94–102 dBA Leq",
+        "live": "94–102 dBA LAeq,15min",
         "studio": "−10 to −8 LUFS-I master, −2 dBTP"
       }
     ],

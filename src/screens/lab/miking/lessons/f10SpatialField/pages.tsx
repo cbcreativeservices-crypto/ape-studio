@@ -398,7 +398,7 @@ function F10Meet(p: PageProps) {
               <Point title="AT AN EVENT">{`The audience mostly hears the PA: two loudspeakers about ${Math.abs(Math.round(paDeg))}° on either side of straight ahead, ${fmtM(dist(EVENT.pa[0], LISTENER))} away. A spatial mic in the audience hears the event as the audience does — PA, crowd and all.`}</Point>
             ) : (
               <>
-                <Point title="DIRECTION">{`The walker is ${Math.abs(Math.round(wDir))}° to the listener’s ${wSide === 'FRONT' ? 'front' : wSide.toLowerCase()}: the ${first === 'BOTH' ? 'two ears hear it together' : `${first.toLowerCase()} hears it first, and louder, the head shading the other`}. Those time and level differences, and the outer ears’ shaping, are the cues a binaural head keeps.`}</Point>
+                <Point title="DIRECTION">{`The walker is ${wSide === 'FRONT' ? 'almost straight ahead' : `${Math.abs(Math.round(wDir))}° to the listener’s ${wSide.toLowerCase()}`}: the ${first === 'BOTH' ? 'two ears hear it together' : `${first.toLowerCase()} hears it first, and louder, the head shading the other`}. Those time and level differences, and the outer ears’ shaping, are the cues a binaural head keeps.`}</Point>
                 <Point title="THE PLACE">{`The walker’s steps arrive again off the wall behind, about ${late.toFixed(0)} ms after the direct sound (calculated from the drawing); the singer arrives straight ahead, ${fmtM(dDirect)} away. A spatial capture keeps the place: the wall, the traffic, the wind.`}</Point>
               </>
             )}
@@ -606,7 +606,7 @@ function F10Setups(p: PageProps) {
             <Point title="STANDS, WIND AND WATER">Check the ground, weight or guy the stand in wind, strain-relieve the cables, cover every exposed capsule against wind — a windscreen is not waterproofing; follow the maker’s moisture limits.</Point>
             <Point title="POWER LINES">{SAFETY_WORDS.powerLine}</Point>
             <Point title="LIGHTNING">{SAFETY_WORDS.lightning}</Point>
-            <Point title="WILDLIFE AND THE PLACE">Never approach wildlife for a stronger cue; your presence affects animals and the place.</Point>
+            <Point title="WILDLIFE AND THE PLACE">Never approach wildlife for a louder sound; your presence affects the animals and the place.</Point>
           </Card>
           <Note tone="warn">Protect hearing: monitor at a safe level — headphones on a spatial take can be turned up without noticing. An in-ear rig on a person must not cut them off from traffic, the stage or other hazards.</Note>
           <Body>Then the checks.</Body>
@@ -892,7 +892,7 @@ function F10Placement(p: PageProps) {
   /* WATCH */
   const [ex, setEx] = useState(0);
   const pieces = [
-    { title: 'WHERE TO BEGIN', text: 'At the listener’s point: where a listener would be for the experience you are making — in the middle of the square here, clear of the footpath.', view: 'top' as ViewId },
+    { title: 'WHERE TO BEGIN', text: 'At the listener’s point: where a listener would be for the experience you are making — in the middle of the square or among the audience, clear of where people walk.', view: 'top' as ViewId },
     { title: 'THE HEIGHT', text: `The ears about ${fmtMFt(EAR_STANDING)} up for a standing listener, about ${fmtMFt(EAR_SEATED)} seated — on a stable stand.`, view: 'side' as ViewId },
     { title: 'THE FRONT', text: 'The face (or the front mark, or the front Mid) toward the scene front: left and right labeled, the front written in the log.', view: 'top' as ViewId },
     { title: 'CLEARANCE', text: 'Clear of the public footpath and of people, the stand weighted against wind, the cables secured — and nothing within 3 m (10 ft) of a power line, more for higher voltages or if unsure.', view: 'top' as ViewId },
@@ -962,7 +962,7 @@ function F10Placement(p: PageProps) {
   const axisVal = axis === 'h' ? h : axis === 'x' ? c.x : c.z;
   const withAxis = (q: Vec3, val: number) => (axis === 'h' ? v3(q.x, -val, q.z) : axis === 'x' ? v3(val, q.y, q.z) : v3(q.x, q.y, val));
   const snap = (val: number) => Math.round((A.lo + val * (A.hi - A.lo)) / 50) * 50;
-  const nowWords = `The ${start ? start.title.toLowerCase() : 'rig'}: ${fmtMFt(h)} up, ${c.x >= 0 ? `${fmtM(c.x)} toward the front` : `${fmtM(-c.x)} back`}${Math.abs(c.z) > 50 ? `, ${fmtM(Math.abs(c.z))} to the ${c.z < 0 ? 'left' : 'right'}` : ''}; the front source ${fmtM(dSrc)} away, ${Math.round(frontOff)}° off its front.${zone ? ` At a suggested starting point: ${zone.label}.` : ' Not at a suggested starting point.'}${blocked ? ` Blocked: it would stand in ${blocked}.` : ''}`;
+  const nowWords = `The rig: ${fmtMFt(h)} up, ${c.x >= 0 ? `${fmtM(c.x)} toward the front` : `${fmtM(-c.x)} back`}${Math.abs(c.z) > 50 ? `, ${fmtM(Math.abs(c.z))} to the ${c.z < 0 ? 'left' : 'right'}` : ''}; the front source ${fmtM(dSrc)} away, ${Math.round(frontOff)}° off its front.${zone ? ` At a suggested starting point: ${zone.label}.` : ' Not at a suggested starting point.'}${blocked ? ` Blocked: it would stand in ${blocked}.` : ''}`;
   const params: DockParam[] = [
     {
       kind: 'fader',
@@ -1120,7 +1120,7 @@ function F10Placement(p: PageProps) {
         <>
           <Body>After our research, each blue zone is where we suggest you begin for that point of view — measured from the ground, facing the scene front. They are starting points, not rules: walk and listen at other places, and use your ears and the place. Experimentation is encouraged.</Body>
           <Body>Height, place and facing are separate decisions; change one at a time and log each — the front, the height, the channel map — with the take.</Body>
-          <Note tone="warn">{`Clearance comes first: never in a public route, the stand weighted against wind, nothing within 3 m (10 ft) of a power line (more for higher voltages, or if unsure), and inside at once if you hear thunder — ${SAFETY_WORDS.lightning.split(' — ')[0].toLowerCase()}.`}</Note>
+          <Note tone="warn">{`Clearance comes first: never in a public route, the stand weighted against wind, nothing within 3 m (10 ft) of a power line (more for higher voltages, or if unsure), and ${SAFETY_WORDS.lightning.split(' — ')[0].replace('If', 'if')}.`}</Note>
         </>
       ),
     },
@@ -1234,7 +1234,7 @@ function useDrillStep(onInteractive: (id: string) => void, done: boolean): Mikin
     return `${side}${Math.abs(e) >= 10 ? `, ${e > 0 ? 'above' : 'below'}` : ''}`;
   };
   const words: Record<string, string> = {
-    order: `Tracks ${wrong.join(' and ')} hold the wrong capsule: the converter reads each track as the capsule its slot expects, so the field is mirrored or turned — a ${src.label} source lands ${where(got)}. Put each capsule on its track, in the order the mic’s manual gives.`,
+    order: `Tracks ${wrong.join(' and ')} hold the wrong capsule: the converter reads each track as the capsule its slot expects, so the field is mirrored or turned — the test source (${src.label}) lands ${where(got)}. Put each capsule on its track, in the order the mic’s manual gives.`,
     gainMatch: `The four gains differ by ${spread.toFixed(1)} dB: an uneven capsule pulls the whole image toward it. Match all four.`,
     unlinked: 'The gains are not linked: one move during a take would unbalance the four. Link them, so every change moves all four together.',
     format: 'No output convention chosen. Choose the one the next device or software expects — FuMa and ambiX order and scale the channels differently — and write it in the log. Never guess it from “four channels” or a file name.',
@@ -1306,7 +1306,7 @@ function useDrillStep(onInteractive: (id: string) => void, done: boolean): Mikin
             ))}
           </Card>
         ) : (
-          <Note tone="ok">{`All four in order, matched and linked, the output chosen (${s.format === 'fuma' ? 'FuMa' : 'ambiX'}), the LFE clear: a ${src.label} source lands ${where(got)}. Keep the raw tracks, and write the capsule order, the mounting, the gain and the convention in the log.`}</Note>
+          <Note tone="ok">{`All four in order, matched and linked, the output chosen (${s.format === 'fuma' ? 'FuMa' : 'ambiX'}), the LFE clear: the test source (${src.label}) lands ${where(got)}. Keep the raw tracks, and write the capsule order, the mounting, the gain and the convention in the log.`}</Note>
         )}
         <Body>Never sum, pan, noise-reduce or normalize the four raw tracks one by one as if they were ordinary channels: they only mean something together, through the mic’s own converter.</Body>
       </>

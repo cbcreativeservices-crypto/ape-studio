@@ -44,7 +44,7 @@ const pages: LessonPages = {
   placement: {
     title: 'Placement Studio',
     goal: 'Start where we suggest you begin — over the top plate, 30–50 cm out from the plate, out of the plucking hand’s reach — then move the mic and see what changes.',
-    credit: { scenarios: [`${P}.place.1`, `${P}.place.2`, `${P}.place.3`, `${P}.rec.2`], interactive: 'twoZones', note: 'Rest the mic, clear of every part, inside two different suggested starting points, and answer the four checks. The worked example alone does not count toward this page — it is there to read.' },
+    credit: { scenarios: [`${P}.place.1`, `${P}.place.2`, `${P}.place.3`, `${P}.rec.2`], interactive: 'twoZones', note: 'Rest the mic, clear of every part, inside two different suggested starting points, and answer the four checks. The worked example alone does not count toward this module — it is there to read.' },
     takeaway: 'A suggested zone is a place to begin, measured from a named point. A broad view of the plate first; toward the bridge for articulation; move in small steps and compare at matched levels.',
   },
   context: {
@@ -162,7 +162,7 @@ const scenarios: MikingScenario[] = [
   {
     id: `${P}.mic.3`,
     page: 'microphone',
-    prompt: 'The only spare input has no phantom power. Which of this page’s mics can you use?',
+    prompt: 'The only spare input has no phantom power. Which of this module’s mics can you use?',
     options: ['The small condenser, if its cable run is kept short', 'Either one, as long as the gain is turned up high', 'The instrument dynamic: it needs no power at all'],
     correct: 'The instrument dynamic: it needs no power at all',
     explain: 'Dynamic mics need no power. The small condenser needs phantom power, whatever its cable or the gain setting.',
@@ -365,7 +365,7 @@ const predictions: Lesson['predictions'] = {
   sound: { prompt: 'Before you step through: what moves most of the air when a veena string is plucked?', options: ['The string itself', 'The top plate, driven by the bridge', 'The gourd under the neck'], after: 'Now go EVENT by EVENT through the pluck (or PLAY ONCE) and watch what each event drives.' },
   placement: { prompt: 'Predict: at the same distance, you turn the mic toward the bridge. What changes?', options: ['More body', 'More articulation and buzz', 'It depends on this veena'], after: 'Rest the mic in two zones and read what each one suggests you listen for.' },
   ...STRINGS_PREDICT,
-  context: { prompt: 'This mic looks DOWN at the veena. Where can its rejection reach a monitor?', options: ['A floor wedge in front', 'A side-fill at head height', 'Anywhere, by turning the mic'], after: 'Now turn the mic with AIM (or change PATTERN) and watch IN REJECTION — try both monitors.' },
+  context: { prompt: 'This mic looks DOWN at the veena. Where can its rejection reach a monitor?', options: ['A floor wedge in front', 'A side-fill at head height', 'Anywhere, by turning the mic'], after: 'Now turn the mic with AIM (or change PATTERN) and watch REJECTION — try both monitors.' },
 };
 
 const diagnostic: DiagnosticItem[] = [
@@ -450,7 +450,7 @@ export const C15_LESSON: Lesson = {
   orient: [
     { title: 'WHAT IT IS', text: 'A South Indian plucked, fretted lute: a large carved wooden resonator with a top plate, a broad flat bridge, and a long neck with twenty-four brass frets set in black wax — four melody strings and three open tala strings, a small gourd under the neck, and a carved yali head at its end.', src: 'MET-505701' },
     { title: 'WHERE YOU MEET IT', text: 'South Indian classical (Carnatic) music — solo and with mridangam, a tanpura drone, violin and voice — on concert stages and in studios. This lesson covers studio recording and live sound.', src: 'MET-505819' },
-    { title: 'WHAT IT DOES IN THE MUSIC', text: 'Melody, shaped by gamakas — bends and slides pulled along the frets — with tala strokes for drone and rhythm, and a characteristic buzz from the flat bridge. Ask which buzz and which drone balance are intended.', src: 'LESSON' },
+    { title: 'WHAT IT DOES IN THE MUSIC', text: 'Melody, shaped by gamakas — bends pulled sideways, and slides along the neck — with tala strokes for drone and rhythm, and a characteristic buzz from the flat bridge. Ask which buzz and which drone balance are intended.', src: 'LESSON' },
     { title: 'ITS SIZE', text: 'This lab draws a veena the size of one real instrument: about 121.5 cm long, its resonator about 34 cm across. The posture is drawn as a common horizontal one — the resonator on the floor at the right, the neck across the lap — check the player’s own.', src: 'MET-506151' },
   ],
   sound: {

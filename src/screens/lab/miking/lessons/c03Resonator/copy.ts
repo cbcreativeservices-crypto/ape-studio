@@ -20,7 +20,7 @@ export const C03_COPY = stringsCopy({
     round: 'ROUND NECK: held upright like a guitar, so the front view shows its face — and the player may turn it toward the room or another player.',
   },
   figureLabel: 'A resonator guitar and its player: the body with a round, perforated metal coverplate over the cone, two screened sound ports on the upper body, the strings over the coverplate to the neck and headstock.',
-  partsIdle: 'The strings drive a bridge that sits on a thin metal cone; the cone, under the coverplate, makes most of the sound — the next page shows how.',
+  partsIdle: 'The strings drive a bridge that sits on a thin metal cone; the cone, under the coverplate, makes most of the sound — the next step shows how.',
   radiator: 'top',
   strikes: [
     { id: 'bridge', label: 'NEAR THE BRIDGE', mm: 60, blurb: 'About 6 cm (2.4 in) from the bridge, at the coverplate.' },
@@ -85,6 +85,6 @@ export const C03_COPY = stringsCopy({
       'When it goes in: listen to each alone, then combined at matched levels, and in mono. Different path lengths cancel some frequencies; reposition and rebalance before assuming a polarity switch is the cure. A pickup alongside the mic needs the same check.',
     ],
   },
-  practice: { prefix: 'rs', mixedIntro: 'Three cards from earlier pages, mixed: a reference point, a pattern’s null, and polarity versus delay.' },
+  practice: { prefix: 'rs', mixedIntro: 'Three cards from earlier modules, mixed: a reference point, a pattern’s null, and polarity versus delay.' },
   words: { ...familyWords(RESO), mountClip: 'Mount: a clip made for this body’s depth and edge — never on the cone or the coverplate, and only with the owner’s OK' },
 });

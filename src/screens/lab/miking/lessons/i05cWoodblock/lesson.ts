@@ -43,7 +43,7 @@ const pages: LessonPages = {
   placement: {
     title: 'Placement Studio',
     goal: 'Start where we suggest you begin — about 25–50 cm from the block, outside the mallet’s path — from above toward the playing surface, or in front toward the opening.',
-    credit: { scenarios: ['wb.place.1', 'wb.place.2', 'wb.place.3', 'wb.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of every part, inside two different suggested starting points, and answer the four checks. The worked example alone does not count toward this page.' },
+    credit: { scenarios: ['wb.place.1', 'wb.place.2', 'wb.place.3', 'wb.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of every part, inside two different suggested starting points, and answer the four checks. The worked example alone does not count toward this module.' },
     takeaway: 'Two viewpoints to compare — the playing surface and the opening — both outside the mallet’s path, never into the slot.',
   },
   context: {
@@ -378,7 +378,7 @@ const setupTasks: SetupTask[] = [
     setups: [
       { id: 'a', label: 'Block on foam; small condenser about 35 cm in front, toward the opening', ok: true, power: 'phantom', feedback: 'A block with space under it and a viewpoint toward the opening, outside the mallet; it needs the phantom this channel has.' },
       { id: 'b', label: 'Block on foam; small dynamic about 35 cm above and in front, at the surface', ok: true, power: 'none', feedback: 'The other viewpoint; a dynamic needs no power.' },
-      { id: 'c', label: 'Block flat on a folded towel; condenser close to the slot', ok: false, power: 'phantom', feedback: 'The towel chokes it, and close to the slot sits in the mallet’s reach.' },
+      { id: 'c', label: 'Block flat on a folded towel; condenser close to the slot', ok: false, power: 'phantom', feedback: 'The towel chokes the block, and a mic close to the slot sits in the mallet’s reach.' },
       { id: 'd', label: 'A small mic pushed into the slot', ok: false, power: 'phantom', feedback: 'Never into the slot.' },
       { id: 'e', label: 'Ask the player to strike the far end, away from the opening', ok: false, power: 'none', feedback: 'The strike is the player’s; place the mic for it.' },
     ],

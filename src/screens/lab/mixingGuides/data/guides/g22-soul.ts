@@ -101,8 +101,8 @@ export const GUIDE: MixingGuide = {
       },
       {
         "source": "Overheads / single drum mic",
-        "cut": "HPF 100–150 Hz (one mic: ~50 Hz); dip 2–4 kHz if splashy",
-        "boost": "LPF 8–12 kHz for vintage tone",
+        "cut": "HPF 100–150 Hz (one mic: ~50 Hz); dip 2–4 kHz if splashy; Usually none",
+        "boost": "Usually none",
         "notes": "Retro-soul sessions often use one or two mics on the whole kit"
       },
       {

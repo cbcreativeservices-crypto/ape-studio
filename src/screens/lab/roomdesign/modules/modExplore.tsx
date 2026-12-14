@@ -166,7 +166,7 @@ export function ExploreModule({ ctx }: { ctx: RoomLabCtx }) {
       kind: 'group',
       id: 'layers',
       label: 'LAYERS',
-      valueLabel: `${[layers.triangle, layers.boundaries, layers.reflections, layers.modes].filter(Boolean).length} ON`,
+      valueLabel: `${[layers.triangle, layers.boundaries, layers.reflections, layers.modes, layers.treatment].filter(Boolean).length} ON`,
       render: () => (
         <View style={{ gap: 8 }}>
           <TrayHeading>SHOW ON THE PLAN</TrayHeading>

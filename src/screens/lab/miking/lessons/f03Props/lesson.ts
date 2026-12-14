@@ -51,7 +51,7 @@ const pages: LessonPages = {
   placement: {
     title: 'Placement Studio',
     goal: 'Start where we suggest you begin — about 1–1.4 m from the prop, outside its whole travel, covering the whole action — then aim closer at the part that sounds, and see what changes.',
-    credit: { scenarios: ['f03.place.1', 'f03.place.2', 'f03.place.3', 'f03.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of the travel, inside two different starting points, and answer the four checks. The worked example alone does not count toward this page — it is there to read.' },
+    credit: { scenarios: ['f03.place.1', 'f03.place.2', 'f03.place.3', 'f03.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of the travel, inside two different starting points, and answer the four checks. The worked example alone does not count toward this module — it is there to read.' },
     takeaway: 'Cover the whole action first, from outside the travel; then compare an aimed look at the part that sounds. Distance and aim are separate choices, and the swing and pinch points come first.',
   },
   context: {
@@ -163,7 +163,7 @@ const scenarios: MikingScenario[] = [
   {
     id: 'f03.mic.1',
     page: 'microphone',
-    prompt: 'A heavy prop on a loud stage, lots of spill. A fair mic to compare?',
+    prompt: 'A loud prop on a loud stage, lots of spill. A fair mic to compare?',
     options: ['A dynamic, close and aimed, outside the travel', 'A quiet condenser far back to catch the room', 'An omni, so the whole stage is evenly heard'],
     correct: 'A dynamic, close and aimed, outside the travel',
     explain: 'A dynamic may be workable when the prop is loud or stage spill is severe; a quiet condenser shines on soft paper and tiny mechanisms. Compare in the actual space.',
@@ -522,7 +522,7 @@ export const F03_LESSON: Lesson & { sp: SpExtra } = {
     stages: [
       { title: 'The hand moves it', text: 'The hand grasps and moves the prop, in time with the picture: the start of the action.' },
       { title: 'A small contact', text: 'A small, sharp event in one place on the prop.', byVariant: { keys: 'Key strikes key below the ring: small, bright metal clicks.', live: 'Key strikes key below the ring: small, bright metal clicks.', paper: 'The sheet bends and rubs against the table: friction and a crisp crackle.', door: 'The lever turns and the latch releases at the door’s edge: a small, sharp click.', chair: 'A leg scrapes on the floor as the chair is dragged: the sound starts at the floor.' } },
-      { title: 'The body answers', text: 'The larger part of the prop answers.', byVariant: { keys: 'The key ring and the keys keep ringing together, spreading around the hand.', live: 'The key ring and the keys keep ringing together, spreading around the hand.', paper: 'The table under the sheet answers the set-down: the table can be part of the sound.', door: 'The panel resonates as it swings — over its whole face, away from the latch.', chair: 'The chair’s frame rattles above the legs: structure, not only the floor.' } },
+      { title: 'The body answers', text: 'The larger part of the prop answers.', byVariant: { keys: 'The key ring and the keys keep ringing together, spreading around the hand.', live: 'The key ring and the keys keep ringing together, spreading around the hand.', paper: 'The table under the sheet answers the rub: the table can be part of the sound.', door: 'The panel resonates as it swings — over its whole face, away from the latch.', chair: 'The chair’s frame rattles above the legs: structure, not only the floor.' } },
       { title: 'The final contact and the room', text: 'A final contact — the key in the lock, the sheet set down, the door into its frame, the chair set down — and the room carries it on.' },
     ],
     attack: 'The small contacts are sharp and brief: a latch, a jingle, a leg’s knock. A close, aimed mic tends to hear more of them — and of the hands.',

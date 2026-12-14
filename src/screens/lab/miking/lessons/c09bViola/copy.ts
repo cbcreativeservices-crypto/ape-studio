@@ -20,7 +20,7 @@ export const VIOLA_COPY: Partial<LessonCopy> = {
     figureLabel: 'A viola seen face-on with its bow.',
     partsBadge: 'A viola held under the chin · tap a part to name it',
     partsLooking: { side: 'Side view · from the violist’s right', top: 'Top view · from above' },
-    partsIdle: 'The bow (or a plucking finger) sets the strings vibrating; the bridge carries that into the hollow body — the next page shows how. Held like a violin, a little larger and lower in pitch.',
+    partsIdle: 'The bow (or a plucking finger) sets the strings vibrating; the bridge carries that into the hollow body — the next step shows how. Held like a violin, a little larger and lower in pitch.',
     variantNotes: { seated: 'SEATED: the same hold, about 45 cm lower — the knees, the chair and the floor come closer to a stand’s base. Switch POSTURE to stand the player up.' },
   },
   placement: {
@@ -97,7 +97,7 @@ export const VIOLA_COPY: Partial<LessonCopy> = {
     gain: 'va.prac.gain',
     second: 'va.prac.3',
     mixed: ['va.mix.1', 'va.mix.2', 'va.mix.3'],
-    mixedIntro: 'Three cards from earlier pages, mixed: what a distance is measured from, a pattern’s null, and polarity versus delay.',
+    mixedIntro: 'Three cards from earlier modules, mixed: what a distance is measured from, a pattern’s null, and polarity versus delay.',
   },
   terms: {
     instrument: 'the viola',

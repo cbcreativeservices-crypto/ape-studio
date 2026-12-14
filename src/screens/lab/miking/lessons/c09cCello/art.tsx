@@ -64,7 +64,7 @@ export const CELLO_ART: LessonArt = {
     }),
     setting: makeBowedSettingPage({
       ...C09C_PLAN,
-      nearA11y: 'A cello quartet seat from above: the cellist on a chair with the cello in front, the bow’s sweep hatched, a music stand in front, a viola and a violin beside.',
+      nearA11y: 'The cello’s seat in a string quartet, from above: the cellist on a chair with the cello in front, the bow’s sweep hatched, a music stand in front, a viola and a violin beside.',
       wideA11y: { stage: 'The same from above, on a stage: the cellist’s wedge in front, another wedge to the side, the audience below.', studio: 'The same from above, in a studio room, with a main pair on a tall stand in front of the group.' },
       nearLanding: 'Tap anything around the cellist — or step through ITEM — to see what it means for a cello mic. There is nothing to answer yet.',
       nearIdle: 'The cellist sits behind the cello; the bow sweeps out to both sides; the endpin, the chair and the feet share the floor. Everything else is a neighbor a cello mic will hear.',

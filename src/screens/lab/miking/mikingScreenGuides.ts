@@ -131,7 +131,7 @@ export const STEP_NOTES: Readonly<Record<string, StepNote>> = {
     },
     seeing: 'THE JOURNEY map lists the eight modules in order, numbered as the strip numbers them; modules 1 and 2 are the foundation. Below it, “How would you like to start?” offers you two paths.',
     control: 'Tap New to miking … to work through the lesson in order, or I already mic … to take the six-question quick check, right here on this step.',
-    changes: 'Your path only changes what is suggested next. Passing the quick check opens every activity now, but it finishes nothing: you still complete the first two modules yourself.',
+    changes: 'Your path only changes what is suggested next. Every module is open either way. Passing the quick check finishes nothing: you still complete the first two modules yourself.',
     tryThis: [
       'Choose New to miking …, then use NEXT › to walk through the lesson in order. You can come back here and change your choice at any time.',
       'Choose I already mic … and read the QUICK CHECK line before answering: your first try is the one that counts.',

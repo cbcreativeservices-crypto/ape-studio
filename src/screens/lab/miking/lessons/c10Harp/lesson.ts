@@ -40,7 +40,7 @@ const pages: LessonPages = {
   placement: {
     title: 'Placement Studio',
     goal: 'Start where we suggest you begin — about 60 cm in front, near the top of the pillar, behind on the harpist’s right, 30 cm from the board, or at a sound hole — measured from the surface each names, clear of the harpist, then move the mic and see what changes.',
-    credit: { scenarios: ['hp.place.1', 'hp.place.2', 'hp.place.3', 'hp.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of every part, inside two different suggested starting points, and answer the four checks. The worked example alone does not count toward this page — it is there to read.' },
+    credit: { scenarios: ['hp.place.1', 'hp.place.2', 'hp.place.3', 'hp.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of every part, inside two different suggested starting points, and answer the four checks. The worked example alone does not count toward this module — it is there to read.' },
     takeaway: 'A suggested zone is a place to begin, measured from a named surface — not a rule. Distance from the board, height and angle are separate things to try, and the harpist’s space comes first.',
   },
   context: {
@@ -376,7 +376,7 @@ const scenarios: MikingScenario[] = [
   {
     id: 'hp.mix.1',
     page: 'practice',
-    prompt: 'A starting point says “near the top of the pillar, looking down at the soundboard”. What sets the aim?',
+    prompt: 'A starting point says “near the top of the pillar, looking down at the soundboard”. Which way does the mic point?',
     options: ['The mic’s axis points down toward the soundboard', 'The mic points straight up, away from the harp', 'The mic points along the pillar toward the floor'],
     correct: 'The mic’s axis points down toward the soundboard',
     explain: 'The position is near the pillar’s top; the aim is the soundboard. Two separate things — and a distance means something only with its surface.',
@@ -545,7 +545,7 @@ const predictions: Lesson['predictions'] = {
   sound: { prompt: 'Before you step through: what makes most of a harp’s sound?', options: ['The string itself', 'The soundboard', 'The pillar'], after: 'Now go EVENT by EVENT through the pluck (or PLAY ONCE) and watch the board.' },
   microphone: { prompt: 'Before you move anything: where will a supercardioid pick up LEAST?', options: ['Straight behind it (180°)', 'Toward the rear, off to one side', 'At its sides (90°)'], after: 'Now sweep SOURCE ANGLE around the back and watch PICKUP.' },
   placement: { prompt: 'Predict: you move a mic from 30 cm to 60 cm from the soundboard. What changes?', options: ['More boom', 'More of the whole harp', 'It depends on this harp'], after: 'Rest the mic in two zones and read what each one suggests you listen for.' },
-  context: { prompt: 'Where will this cardioid, facing the harp, reject the harpist’s wedge best?', options: ['Straight behind the mic', 'Toward the rear, off to one side', 'At the sides of the mic'], after: 'Now turn the mic with AIM (or change PATTERN) and watch IN REJECTION.' },
+  context: { prompt: 'Where will this cardioid, facing the harp, reject the harpist’s wedge best?', options: ['Straight behind the mic', 'Toward the rear, off to one side', 'At the sides of the mic'], after: 'Now turn the mic with AIM (or change PATTERN) and watch REJECTION.' },
   twoMic: { prompt: 'If you flip one mic’s polarity, what happens to the delay Δt?', options: ['It gets longer', 'It stays the same', 'It goes to zero'], after: 'Flip MIC B POLARITY both ways, then move a mic. Watch which readout each action changes.' },
 };
 
@@ -602,11 +602,11 @@ const diagnostic: DiagnosticItem[] = [
     id: 'q.5',
     covers: 'setting',
     prompt: 'What must a harp mic and its stand never do?',
-    options: ['Swing over the harp or the harpist’s head without a secure stand', 'Point toward the soundboard from in front of the harp, below the strings', 'Stand more than a meter or two away from the harp itself'],
+    options: ['Swing over the harp or the harpist’s head without a secure stand', 'Point toward the soundboard from in front of the harp, a little to one side', 'Stand more than a meter or two away from the harp itself'],
     correct: 'Swing over the harp or the harpist’s head without a secure stand',
     explain: 'Nothing moves over the harp or the harpist’s head without a secure stand and a controlled path; stands and cables stay clear of the pedals, chair and hands.',
     why: {
-      'Point toward the soundboard from in front of the harp, below the strings': 'That is a common starting point.',
+      'Point toward the soundboard from in front of the harp, a little to one side': 'That is a common starting point.',
       'Stand more than a meter or two away from the harp itself': 'A distant pair is a common solo choice.',
     },
   },
@@ -680,7 +680,7 @@ export const C10_LESSON: Lesson = {
       { title: 'It lets go — the string swings', text: 'Released, the string swings back and forth (drawn many times larger, and in the picture’s plane — a harp string swings mostly along the row of strings, partly across it).' },
       { title: 'It pulls on the soundboard', text: 'Anchored in the soundboard, the swinging string tugs on it; the thin board bows in and out with it. The air inside the soundbox is pushed and pulled too.' },
       { title: 'Sound leaves the harp', text: 'The soundboard sends sound out from its face — toward the strings and the room in front — and air from inside the box leaves through the holes in its back, toward the harpist.' },
-      { title: 'A hand stops it', text: 'The string rings on until the harpist stops it with a hand. Dampings and pedal or lever changes are part of the performance — and of what a close mic hears.' },
+      { title: 'A hand stops it', text: 'The string rings on until the harpist stops it with a hand. Damping the strings and changing pedals or levers are part of the performance — and of what a close mic hears.' },
     ],
     attack: 'The start of the sound: the finger’s pluck — with the fingers’ own small noises close to the strings. A mic near the strings and the hands tends to hear more of it.',
     body: 'The ring: the string, the soundboard and the air in the soundbox together, leaving from the board’s face and the holes in the back. A full harp is a large source, so a close mic hears part of it; around 2–3 m the whole instrument and the room blend. Both are tendencies, and harps vary.',

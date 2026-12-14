@@ -41,7 +41,7 @@ const pages: LessonPages = {
   placement: {
     title: 'Placement Studio',
     goal: 'Start where we suggest you begin — measured from the kick’s front head, facing the kit, clear of exits and walkways — then move the mic and compare.',
-    credit: { scenarios: ['rm.place.1', 'rm.place.2', 'rm.place.3', 'rm.rec.2'], interactive: 'twoZones', note: 'Rest a mic, clear of every part, inside two different suggested starting points, and answer the four checks. The worked example alone does not count toward this page.' },
+    credit: { scenarios: ['rm.place.1', 'rm.place.2', 'rm.place.3', 'rm.rec.2'], interactive: 'twoZones', note: 'Rest a mic, clear of every part, inside two different suggested starting points, and answer the four checks. The worked example alone does not count toward this module.' },
     takeaway: 'A room-mic starting point is a place to begin and to compare from — not a standard distance. Change one thing at a time, and compare at the same listening level.',
   },
   context: {

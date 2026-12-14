@@ -62,7 +62,7 @@ export function InsideOffer() {
     });
     displaced[p.id] = [];
     const names = moved.map(name).filter(Boolean);
-    setDone({ projectId: p.id, words: names.length ? `Moved inside the stage: ${joinAnd(names)}. UNDO puts ${names.length === 1 ? 'it' : 'them'} back.` : 'Nothing could be moved: there is no free place on the stage for it.' });
+    setDone({ projectId: p.id, words: names.length ? `Moved inside the stage: ${joinAnd(names)}. UNDO puts ${names.length === 1 ? 'it' : 'them'} back.` : 'Nothing was moved: there is no free place on the stage.' });
   };
   return (
     <Note tone="warning">

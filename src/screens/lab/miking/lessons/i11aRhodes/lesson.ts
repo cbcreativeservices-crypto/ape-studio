@@ -556,7 +556,7 @@ const predictions: Lesson['predictions'] = {
   sound: { prompt: 'Before you begin: a hammer strikes a steel tine. Where does most of the sound you will mic come from?', options: ['The amp’s speaker', 'The tine itself', 'The hammer'], after: 'Now step through the five events.' },
   microphone: { prompt: 'Before you move anything: where will a cardioid pick up LEAST?', options: ['Straight behind it (180°)', 'At its sides (90°)', 'Toward the rear, off to one side'], after: 'Now sweep SOURCE ANGLE around the back and watch PICKUP.' },
   placement: { prompt: 'Predict: keeping the distance, you slide the mic from the dust cap’s edge toward the cone’s edge. What changes?', options: ['Brighter', 'Warmer and rounder', 'It depends on this speaker'], after: 'Rest the mic in two zones and read what each suggests you listen for.' },
-  context: { prompt: 'Where will this cardioid reject the player’s wedge best?', options: ['Straight behind the mic', 'At the sides of the mic', 'In front of the mic'], after: 'Now turn the mic with AIM (or change PATTERN) and watch IN REJECTION.' },
+  context: { prompt: 'Where will this cardioid reject the player’s wedge best?', options: ['Straight behind the mic', 'At the sides of the mic', 'In front of the mic'], after: 'Now turn the mic with AIM (or change PATTERN) and watch REJECTION.' },
   twoMic: { prompt: 'If you flip one source’s polarity, what happens to the delay Δt?', options: ['It gets longer', 'It stays the same', 'It goes to zero'], after: 'Flip POLARITY both ways, then move a mic. Watch which readout each action changes.' },
 };
 

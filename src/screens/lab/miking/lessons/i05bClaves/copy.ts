@@ -7,12 +7,12 @@ import { spCopy } from '../shared/smallperc/copy.ts';
 import { P0 } from '../shared/smallperc/geom.ts';
 
 export const CLV_COPY: LessonCopy = spCopy({
-  noun: 'claves',
+  noun: 'pair of claves',
   the: 'the claves',
   p: 'clv',
   variantKey: 'PAIR',
   variantShort: { solid: 'a solid pair', hollow: 'a hollowed pair' },
-  subject: { solid: 'a pair of solid hardwood claves, one cradled in the left hand, one struck from the right', hollow: 'a pair of hollowed claves, one cradled in the left hand, one struck from the right' },
+  subject: { solid: 'a pair of solid hardwood claves, one cradled in the left hand, the other striking it from the right hand', hollow: 'a pair of hollowed claves, one cradled in the left hand, one struck from the right' },
   origin: { solid: P0, hollow: P0 },
   refWords: 'the middle of the striking area',
   instrument: {

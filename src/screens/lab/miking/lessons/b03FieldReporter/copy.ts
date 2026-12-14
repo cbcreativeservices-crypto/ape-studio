@@ -16,7 +16,7 @@ import { LIGHTNING } from '../shared/field/location.ts';
 const INTRO = 'This lesson is about one handheld mic between two people on location — a reporter and the person they are interviewing — and the wind, the street and the camera around them. First the two people and the place: where the voices leave, where one mic can sit between them or move to whoever speaks, and what the wind does; then real starting setups drawn on them, the microphones, a worked example and your own placements. Nothing here makes a sound: the lab is silent and shows the physics instead.';
 
 /** The lightning rule, exact and plain (B03 L6; the field kit's 30 minutes). */
-export const B03_LIGHTNING = `If you hear thunder, stop and move everyone to a substantial building or a hard-topped vehicle, and stay there at least ${LIGHTNING.waitMin} minutes after the last thunder. A weatherproof windscreen does not make an outdoor interview safe in a thunderstorm.`;
+export const B03_LIGHTNING = `If you hear thunder, stop and move everyone to a substantial building or a hard-topped vehicle, and stay there at least ${LIGHTNING.waitMin} minutes after the last thunder. A windscreen does not make an outdoor interview safe in a thunderstorm.`;
 
 const BASE = standingVoiceCopy({
   what: 'an interview on location',
@@ -26,7 +26,7 @@ const BASE = standingVoiceCopy({
   liveZone: 'b3.handoffDir',
   pairA: 'b3.repOwn',
   pairB: { p: { x: 0, y: 0, z: 0 }, az: 0, el: 0 },
-  practice: { gain: 'b3.prac.gain', second: 'b3.prac.3', mixed: ['b3.mix.1', 'b3.mix.2', 'b3.mix.3'], mixedIntro: 'Three cards from earlier pages, mixed: the shared mic, the wind, and two open mics.' },
+  practice: { gain: 'b3.prac.gain', second: 'b3.prac.3', mixed: ['b3.mix.1', 'b3.mix.2', 'b3.mix.3'], mixedIntro: 'Three cards from earlier modules, mixed: the shared mic, the wind, and two open mics.' },
   before: [
     { title: 'PLAN THE SHOT AND THE ROUTE', text: 'Before raising a mic: the camera’s shot and eyelines, how long the interview runs, the route to the recorder or the live program, and permission to stand there. Find a spot away from avoidable traffic, ventilation, crowds and loudspeakers — and listen there before you start.' },
     { title: 'A SAFE SPOT', text: 'The reporter, the guest and the camera operator stay out of vehicle paths, crowd surges, emergency activity and restricted areas. No stand or cable blocks an exit or a walkway. Never put people somewhere unsafe for a quieter background.' },

@@ -173,7 +173,7 @@ export function useTimingStep({ words, prediction, onDone }: { words: TimingWord
     { k: 'STRONGEST', v: pick.finder.ms.toFixed(2), sub: pick.finder.id === 'main' ? 'ms · the main' : 'ms · the fill', tint: pick.trap ? RED : undefined, flex: 1.1 },
   ];
   const colorOf = (a: Arrival) => (a.id === 'main' ? AMBER : BLUE);
-  const a11y = `Arrivals at a front-row seat near the aisle, ${tap === 'pre' ? 'the reference tapped before the processor' : 'the reference tapped after the processor'}. ${arr.map((a) => `${a.label.toLowerCase()} at ${a.ms.toFixed(2)} milliseconds`).join('; ')}. The delay is set to ${delay.toFixed(2)} milliseconds${on ? `, on ${on.label.toLowerCase()}` : ''}.`;
+  const a11y = `Arrivals at a seat in row 2, by the aisle, ${tap === 'pre' ? 'the reference tapped before the processor' : 'the reference tapped after the processor'}. ${arr.map((a) => `${a.label.toLowerCase()} at ${a.ms.toFixed(2)} milliseconds`).join('; ')}. The delay is set to ${delay.toFixed(2)} milliseconds${on ? `, on ${on.label.toLowerCase()}` : ''}.`;
   const verdict = !on
     ? 'Set the DELAY on an arrival — or press FINDER and judge what it chose.'
     : right

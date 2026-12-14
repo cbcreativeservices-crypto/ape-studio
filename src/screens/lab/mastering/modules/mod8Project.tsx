@@ -110,7 +110,7 @@ export function Mod8Project({ onAnswered, onQcComplete, savedChecks, savedQc, on
               <Checklist items={PROJECT_CHECKS} chosen={checks} onToggle={toggleCheck} reveal={revealed} />
               <Card tone="accent">
                 <Point title={revealed ? (checkScore === PROJECT_CHECKS.length ? 'Every line matches the key' : `${PROJECT_CHECKS.length - checkScore} line${PROJECT_CHECKS.length - checkScore === 1 ? '' : 's'} to look at again`) : 'Ready?'}>
-                  {revealed ? 'Read the lines that differ — each explains the decision the EP needed.' : 'Tap REVEAL THE KEY when your list is complete.'}
+                  {revealed ? 'Read the reason under each line: it explains the decision the EP needed.' : 'Tap REVEAL THE KEY when your list is complete.'}
                 </Point>
                 {!revealed ? <KeyButton label="REVEAL THE KEY ›" onPress={() => setRevealed(true)} tint={colors.green} /> : null}
               </Card>

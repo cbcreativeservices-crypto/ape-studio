@@ -30,7 +30,7 @@ export const threeToOne = (p: string, page: SourcePageId, r = '30 cm (1 ft)', d 
   explain: `The 3:1 guideline is mic to mic: at least three times each mic’s distance to its own singer — here ${d}. A voice then reaches the neighboring mic much quieter and later, so the comb in the mix is shallow. A starting point; listen in mono and adjust.`,
   why: {
     [`At least ${d} from each other singer`]: 'The rule is measured between the MICS, not from a mic to the next singer — the two are not the same distance.',
-    'Close together, so the voices match': 'Close mics hear each voice twice at nearly the same level, a little apart in time: the comb is deepest then.',
+    'Close together, so the voices match': 'Two mics close together both hear each voice at nearly the same level, a little apart in time: the comb is deepest then.',
   },
 });
 

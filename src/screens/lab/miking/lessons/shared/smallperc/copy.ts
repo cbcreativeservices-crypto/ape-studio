@@ -124,7 +124,7 @@ export function spCopy(o: SpCopyOpts): LessonCopy {
       gain: `${o.p}.prac.gain`,
       second: `${o.p}.prac.3`,
       mixed: [`${o.p}.mix.1`, `${o.p}.mix.2`, `${o.p}.mix.3`],
-      mixedIntro: o.practice?.mixedIntro ?? 'Three cards from earlier pages, mixed: a reference point, a pattern’s null, and the delay between two mics.',
+      mixedIntro: o.practice?.mixedIntro ?? 'Three cards from earlier modules, mixed: a reference point, a pattern’s null, and the delay between two mics.',
     },
     where: { inside: 'inside the motion', outside: 'clear of the motion' },
     viewWords: { side: 'Side view,', top: 'Top view' },

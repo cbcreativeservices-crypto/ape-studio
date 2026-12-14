@@ -176,7 +176,7 @@ export const SHK_COPY: LessonCopy = {
     gain: 'shk.prac.gain',
     second: 'shk.prac.3',
     mixed: ['shk.mix.1', 'shk.mix.2', 'shk.mix.3'],
-    mixedIntro: 'Three cards from earlier pages, mixed: a reference point, a pattern’s null, and the delay between two mics.',
+    mixedIntro: 'Three cards from earlier modules, mixed: a reference point, a pattern’s null, and the delay between two mics.',
   },
   where: { inside: 'inside the motion', outside: 'clear of the motion' },
   viewWords: { side: 'Side view,', top: 'Top view' },

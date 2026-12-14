@@ -27,7 +27,7 @@ export function bassCopy(kind: BassKind, ids: { worked: string; context: string;
       figureLabel: 'A double bass seen face-on with its bow.',
       partsBadge: bowed ? 'A double bass, bowed · tap a part to name it' : 'A double bass, plucked · tap a part to name it',
       partsLooking: { side: 'Side view · from the bassist’s right', top: 'Top view · from above' },
-      partsIdle: bowed ? 'The bow sets the strings vibrating; the bridge carries that into the large body — the next page shows how. The bassist stands behind it, the bow sweeping across just above the bridge.' : 'The fingers pull the strings and let them go; the bridge carries their vibration into the large body — the next page shows how. The bassist stands behind it and plucks a little above the bridge.',
+      partsIdle: bowed ? 'The bow sets the strings vibrating; the bridge carries that into the large body — the next step shows how. The bassist stands behind it, the bow sweeping across just above the bridge.' : 'The fingers pull the strings and let them go; the bridge carries their vibration into the large body — the next step shows how. The bassist stands behind it and plucks a little above the bridge.',
       variantNotes: {},
     },
     placement: {
@@ -108,7 +108,7 @@ export function bassCopy(kind: BassKind, ids: { worked: string; context: string;
       gain: `${ids.prefix}.prac.gain`,
       second: `${ids.prefix}.prac.3`,
       mixed: [`${ids.prefix}.mix.1`, `${ids.prefix}.mix.2`, `${ids.prefix}.mix.3`],
-      mixedIntro: 'Three cards from earlier pages, mixed: what a distance is measured from, a pattern’s null, and polarity versus delay.',
+      mixedIntro: 'Three cards from earlier modules, mixed: what a distance is measured from, a pattern’s null, and polarity versus delay.',
     },
     terms: {
       instrument: 'the bass',

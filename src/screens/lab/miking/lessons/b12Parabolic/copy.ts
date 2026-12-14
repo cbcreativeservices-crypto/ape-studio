@@ -52,7 +52,7 @@ export const B12_COPY: Partial<LessonCopy> = {
     learn: ['Two action mics on one source hear it at different times; the difference changes as the source moves.', 'Monitor their arrival difference and polarity when combined; a fixed delay is right at one point only.'],
     warn: 'A simplified picture: one point source, straight paths, no crowd or reflections.',
   },
-  practice: { gain: 'pb.prac.gain', second: 'pb.prac.3', mixed: ['pb.mix.1', 'pb.mix.2', 'pb.mix.3'], mixedIntro: 'Three cards from earlier pages, mixed: the bowl and the bass, two mics in time, and the focus.' },
+  practice: { gain: 'pb.prac.gain', second: 'pb.prac.3', mixed: ['pb.mix.1', 'pb.mix.2', 'pb.mix.3'], mixedIntro: 'Three cards from earlier modules, mixed: the bowl and the bass, two mics in time, and the focus.' },
   terms: {
     instrument: 'the dish',
     aimRef: 'the target',

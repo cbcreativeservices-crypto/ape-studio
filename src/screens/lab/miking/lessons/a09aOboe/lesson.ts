@@ -29,7 +29,7 @@ const pages: LessonPages = {
     title: 'How it makes its sound',
     goal: 'See how a breath becomes an oboe note — the double reed, the air column, the first open hole — and where the sound leaves.',
     credit: { scenarios: ['ob.snd.1', 'ob.snd.2', 'ob.snd.3'], interactive: 'soundPath', note: 'Step the sequence through to the end (or play it once), and answer the three checks.' },
-    takeaway: 'The two blades let air in in puffs; the cone of air rings; most of each note leaves from the first open hole, the lowest from the bell; up an octave with the octave key. A mic sees one part of a moving picture.',
+    takeaway: 'The two blades let the air in, in puffs; the cone of air rings; most of each note leaves from the first open hole, the lowest from the bell; up an octave with the octave key. A mic sees one part of a moving picture.',
   },
   setting: {
     title: 'Where it sits',
@@ -46,7 +46,7 @@ const pages: LessonPages = {
   placement: {
     title: 'Placement Studio',
     goal: 'Start where we suggest you begin — facing the holes a third of the way up from the bell — then move the mic and see what changes.',
-    credit: { scenarios: ['ob.place.1', 'ob.place.2', 'ob.place.3', 'ob.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of every part, inside two different suggested starting points, and answer the four checks. The worked example alone does not count toward this page — it is there to read.' },
+    credit: { scenarios: ['ob.place.1', 'ob.place.2', 'ob.place.3', 'ob.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of every part, inside two different suggested starting points, and answer the four checks. The worked example alone does not count toward this module — it is there to read.' },
     takeaway: 'Each starting point serves a goal: close for a natural spot, a foot away for balance, near the bell for a bright live sound, farther for the room. Distance, height and angle are separate things to try; clearance comes first.',
   },
   context: {
@@ -452,7 +452,7 @@ const copy: Partial<LessonCopy> = {
     figureLabel: 'An oboe seen from the side, keys toward you.',
     partsBadge: 'An oboist from the audience · tap a part to name it',
     partsLooking: { side: 'Front view · from the audience', top: 'Top view · from above' },
-    partsIdle: 'The double reed starts the sound; the air in the narrow cone rings; the open holes and the bell let it out — the next page shows how. The player holds it out in front, the hands on the keys.',
+    partsIdle: 'The double reed starts the sound; the air in the narrow cone rings; the open holes and the bell let it out — the next step shows how. The player holds it out in front, the hands on the keys.',
     variantNotes: { standing: 'STANDING: the same hold — the oboe sits higher, farther above a stand’s base. Switch POSTURE to sit the player down.' },
   },
   placement: {
@@ -469,7 +469,7 @@ const copy: Partial<LessonCopy> = {
     note: 'Clearance comes first: stop the player before moving a real mic. A mic, clip or cable anywhere the reed, the hands or the bell can reach is in the wrong place, whatever the number says.',
     availableLead: 'Starting points for this mic',
     learn: {
-      intro: 'What you just did, in words. After our research, each blue zone is where we suggest you begin with that kind of mic, measured from the part it names — the holes a third of the way up, the hole field, the bell, or the middle of the oboe. They are starting points for different goals, not rules. Move from there and listen: there is no single right answer.',
+      intro: 'What you just did, in words. After our research, each blue zone is where we suggest you begin with that kind of mic, measured from the part it names — the holes a third of the way up, the middle of the tone holes, the bell, or the middle of the oboe. They are starting points for different goals, not rules. Move from there and listen: there is no single right answer.',
       separate: 'Distance, height and the angle toward the bell are separate variables: change one at a time, and play the lowest note of the part, the top and a fast passage each time. Distances are measured to the mic’s FRONT and rounded to ≈ 5 mm — a mic’s acoustic center is not the visible end of its grille.',
       clearance: 'Clearance comes first. Stop the player before moving a mic; keep the mic, stand, clip and cable clear of the reed and face, the fingers, the keys and the bell as it pivots. The lab stops the mic and names what it would touch.',
       tendencies: 'Facing the holes tends to give a natural balance; near the bell, brighter and more isolated with the lowest notes forward; very close to the keys, clicks; farther, more room. A directional mic up close also lifts the lows. These are tendencies, and oboes vary.',
@@ -529,7 +529,7 @@ const copy: Partial<LessonCopy> = {
     gain: 'ob.prac.gain',
     second: 'ob.prac.3',
     mixed: ['ob.mix.1', 'ob.mix.2', 'ob.mix.3'],
-    mixedIntro: 'Three cards from earlier pages, mixed: setting a filter from the real part, a pattern’s null, and polarity versus delay.',
+    mixedIntro: 'Three cards from earlier modules, mixed: setting a filter from the real part, a pattern’s null, and polarity versus delay.',
   },
   terms: {
     instrument: 'the oboe',

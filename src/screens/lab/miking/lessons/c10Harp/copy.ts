@@ -129,7 +129,7 @@ export const HARP_COPY: LessonCopy = {
     gain: 'hp.prac.gain',
     second: 'hp.prac.3',
     mixed: ['hp.mix.1', 'hp.mix.2', 'hp.mix.3'],
-    mixedIntro: 'Three cards from earlier pages, mixed: a reference surface, a pattern’s null, and polarity versus delay.',
+    mixedIntro: 'Three cards from earlier modules, mixed: a reference surface, a pattern’s null, and polarity versus delay.',
   },
   words: {
     intro: 'This lesson is about putting microphones on a harp — a concert pedal harp or a smaller lever harp — but first the harp itself: what it is, how it makes its sound, and where it sits. Then the microphones, a worked example, and your own placements. Nothing here makes a sound: the lab is silent and shows the physics instead.',

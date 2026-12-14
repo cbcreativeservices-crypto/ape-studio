@@ -45,7 +45,7 @@ const pages: LessonPages = {
   placement: {
     title: 'Placement Studio',
     goal: 'Start where we suggest you begin — in front of the player and a little above the violin, aimed at the bridge, clear of the bow — then move the mic and see what changes.',
-    credit: { scenarios: ['vn.place.1', 'vn.place.2', 'vn.place.3', 'vn.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of every part, inside two different suggested starting points, and answer the four checks. The worked example alone does not count toward this page — it is there to read.' },
+    credit: { scenarios: ['vn.place.1', 'vn.place.2', 'vn.place.3', 'vn.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of every part, inside two different suggested starting points, and answer the four checks. The worked example alone does not count toward this module — it is there to read.' },
     takeaway: 'A suggested zone is a place to begin, measured from a named part — the bridge — not a rule; the stand distances are modest suggestions. Distance, height and angle are separate things to try, and the bow’s clearance comes first.',
   },
   context: {
@@ -122,12 +122,12 @@ const scenarios: MikingScenario[] = [
     id: 'vn.set.2',
     page: 'setting',
     prompt: 'On which side of the player does the bow sweep, out to arm’s length?',
-    options: ['The player’s left, out past the scroll and the left hand', 'Straight up above the player’s head, clear of the bow and of the music stand', 'The player’s right, toward the audience at the tip of a stroke'],
+    options: ['The player’s left, out past the scroll and the left hand', 'Straight up above the player’s head, clear of the music stand', 'The player’s right, toward the audience at the tip of a stroke'],
     correct: 'The player’s right, toward the audience at the tip of a stroke',
     explain: 'The bow arm is on the right: at the tip of a stroke the hand is out at arm’s length, forward and to the right. The other end of the bow swings back over the left shoulder at the frog. A stand mic comes in from the front, clear of both.',
     why: {
       'The player’s left, out past the scroll and the left hand': 'The left hand holds the neck; the bow arm and its sweep are on the right.',
-      'Straight up above the player’s head, clear of the bow and of the music stand': 'The bow crosses the strings at the violin, at shoulder height, sweeping across — not up.',
+      'Straight up above the player’s head, clear of the music stand': 'The bow crosses the strings at the violin, at shoulder height, sweeping across — not up.',
     },
   },
   {
@@ -193,7 +193,7 @@ const scenarios: MikingScenario[] = [
   {
     id: 'vn.mic.4',
     page: 'microphone',
-    prompt: 'Your only spare input has no phantom power. Which of this page’s mics can you use?',
+    prompt: 'Your only spare input has no phantom power. Which of this module’s mics can you use?',
     options: ['The miniature, because its clip carries the power', 'Neither: both condensers need phantom power to work', 'The stand condenser, as long as its cable is short'],
     correct: 'Neither: both condensers need phantom power to work',
     explain: 'Both of these mics are condensers: the stand mic needs phantom power, and the miniature needs it through its adapter. Find a powered input — or a different kind of mic.',
@@ -242,12 +242,12 @@ const scenarios: MikingScenario[] = [
     id: 'vn.rec.2',
     page: 'placement',
     prompt: 'FROM EARLIER · What must a violin mic, its stand and its cable stay clear of?',
-    options: ['The front of the violin, so the audience can see it', 'The bow’s sweep, the bow arm and the player’s head', 'The music stand, so the player can read the part and the conductor'],
+    options: ['The front of the violin, so the audience can see it', 'The bow’s sweep, the bow arm and the player’s head', 'The music stand, so the player can see the part and the conductor'],
     correct: 'The bow’s sweep, the bow arm and the player’s head',
     explain: 'Clearance comes first: both ends of the bow, the arm out to the tip of a stroke, and the head at the chin rest. Stop the player before anything moves, and check a full bow again.',
     why: {
       'The front of the violin, so the audience can see it': 'In front is where a stand mic usually goes. What must stay clear is what moves.',
-      'The music stand, so the player can read the part and the conductor': 'Sight lines matter, but the safety question is what moves: the bow, the arm, the head.',
+      'The music stand, so the player can see the part and the conductor': 'Sight lines matter, but the safety question is what moves: the bow, the arm, the head.',
     },
   },
   {
@@ -558,7 +558,7 @@ export const C09A_LESSON: Lesson = {
   setupTasks,
   predictions,
   orient: [
-    { title: 'WHAT IT IS', text: 'The violin is the smallest of the bowed string family, held under the chin on the left shoulder. Its four strings — G, D, A, E — run from the tailpiece over a thin bridge to the scroll; the bow sets them vibrating and the bridge passes that into the hollow body. A fiddle is the same instrument, named for the music it plays.', src: 'DPA-VLN' },
+    { title: 'WHAT IT IS', text: 'The violin is the smallest of the bowed string family, held under the chin on the left shoulder. Its four strings — G, D, A, E — run from the tailpiece over a thin bridge to the pegs below the scroll; the bow sets them vibrating and the bridge passes that into the hollow body. A fiddle is the same instrument, named for the music it plays.', src: 'DPA-VLN' },
     { title: 'WHERE YOU MEET IT', text: 'Orchestras, quartets and solo recitals; folk, bluegrass and country bands as the fiddle; studio sessions of every kind. This lesson covers one bowed violin: a studio solo, a live fiddle, and a spot mic in a group.', src: 'LESSON' },
     { title: 'WHAT IT DOES IN THE MUSIC', text: 'It carries melodies and fast, articulate lines — and the player moves with them. Ask what the music needs: a classical soloist may want the room and a balanced line; a fiddle beside a banjo and drums may need a closer, separated sound.', src: 'LESSON' },
     { title: 'ITS SIZE', text: 'A full-size violin’s body is about 36 cm long, about 59 cm with the neck and scroll. Its lowest note, the open G, is about 196 Hz. This lab draws a violin about that size, held under the chin — standing, or seated.', src: 'MET-PIQUE' },

@@ -104,7 +104,7 @@ export const E07_ART: LessonArt = {
       where: ['THE LUNGS', 'THE THROAT', 'THROAT · MOUTH', 'THE MOUTH'],
       air: {
         vowel: { title: 'A vowel: sound only', text: 'An open vowel sends sound out of the mouth and around the front of the singer — toward the vocal mic, and down toward the instrument too.' },
-        plosive: { title: 'P or B: a puff of air', text: 'The lips hold the air and let it go at once: a puff shoots straight out along the mouth’s axis — at the vocal mic, not down at the instrument.' },
+        plosive: { title: 'P, B or T: a puff of air', text: 'The lips or the tongue hold the air and let it go at once: a puff shoots straight out along the mouth’s axis — at the vocal mic, not down at the instrument.' },
         sibilant: { title: 'S: a narrow hiss', text: 'Air forced past the tongue and the teeth makes a narrow hiss straight ahead. A vocal mic dead on the axis hears the most of it.' },
       },
       highs: 'The voice’s highest frequencies go out ahead of the mouth, the lows spread around the head — so an instrument mic below and in front of the singer hears a duller voice than the vocal mic does. The shape of that spread is not drawn here, only its direction.',

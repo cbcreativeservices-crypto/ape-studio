@@ -31,7 +31,7 @@ export const F16_COPY: Partial<LessonCopy> = {
     workedAim: 'Aim the element toward the source line; with omni elements the aim matters little — the coordinate matters a lot.',
     workedClear: 'Clear of the source, its stand and you; the stands out of the paths.',
     blocked: { room: 'The element or its stand would touch the source, a wall or you — move it clear.' },
-    reveal: 'Each element stands for one coordinate: L and R make the baseline; a wider pair, larger time differences; a third off the line, the end of the front/back mirror.',
+    reveal: 'Each element stands for one coordinate: L and R make the baseline; a wider pair gives larger time differences; a third element off the line breaks the front/back mirror.',
     typeNotes: {
       measFF: 'An omni measurement mic: matched and checked with its partner.',
       measRI: 'An omni measurement mic, random incidence: matched and checked with its partner.',
@@ -49,7 +49,7 @@ export const F16_COPY: Partial<LessonCopy> = {
     gain: 'ar.prac.gain',
     second: 'ar.prac.3',
     mixed: ['ar.mix.1', 'ar.mix.2', 'ar.mix.3'],
-    mixedIntro: 'Three cards from earlier pages, mixed: a mirror, a sample rate, and two recorders.',
+    mixedIntro: 'Three cards from earlier modules, mixed: a mirror, a sample rate, and two recorders.',
   },
   words: {
     instrument: 'array',

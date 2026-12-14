@@ -528,7 +528,7 @@ export function suggestSetups(d: RoomDesign): SetupResult {
   const sc = setups.find((s) => s.goal === 'least');
   if (sa && sc && sc.metrics.bassHits.length <= sa.metrics.bassHits.length) {
     sa.why.push(
-      `Setup C (Least change) also reaches ${sc.metrics.bassHits.length} bass dip${sc.metrics.bassHits.length === 1 ? '' : 's'} and peak${sc.metrics.bassHits.length === 1 ? '' : 's'}, with fewer moves. ${sa.metrics.stereo && frontWallOk(sa.metrics.frontDist) && !frontWallOk(sc.metrics.frontDist) ? 'This setup also takes the front-wall bass dip out of the low bass.' : 'Compare the two reports and pick the one your room allows.'}`,
+      `Setup C (Least change) also reaches ${sc.metrics.bassHits.length} bass ${sc.metrics.bassHits.length === 1 ? 'dip or peak' : 'dips and peaks'}, with fewer moves. ${sa.metrics.stereo && frontWallOk(sa.metrics.frontDist) && !frontWallOk(sc.metrics.frontDist) ? 'This setup also takes the front-wall bass dip out of the low bass.' : 'Compare the two reports and pick the one your room allows.'}`,
     );
   }
   return { base: bm, setups, missing, blocked: null };
@@ -755,9 +755,9 @@ function whyLines(goal: SetupGoal, bm: SetupMetrics, m: SetupMetrics, u: Units):
     if (ok('side-mismatch')) parts.push('the same distance from their side walls');
     if (ok('off-center')) parts.push('you sit on the center line');
     if (st && ok('angle') && ok('no-triangle')) parts.push(`the listening angle is ${st.angleDeg.toFixed(0)}°${Math.abs(st.angleDeg - 60) < 1 ? ' (the equilateral triangle)' : ''}`);
-    if (parts.length) out.push(`In this setup ${parts.join(', ')}, so a centered voice stays in the middle.`);
+    if (parts.length) out.push(`In this setup ${parts.length > 1 ? `${parts.slice(0, -1).join(', ')}, and ${parts[parts.length - 1]}` : parts[0]}, so a centered voice stays in the middle.`);
     out.push(`Each speaker aims at your ears (toe-in ${m.stereo ? Math.round((m.stereo.angleDeg || 60) / 2) : 30}°), so the sound that reaches the side walls leaves from off to the side of where the speaker points, where it is quieter in the mids and highs (in the bass every speaker radiates all around). Strong early wall reflections: ${bm.earlyStrong} now, ${m.earlyStrong} with this setup.`);
-    if (m.stereo && Math.abs(m.frontDist - bm.frontDist) >= 0.05) out.push(`The speakers stand ${fmtLen(m.frontDist, u, { small: true })} from the front wall (now ${fmtLen(bm.frontDist, u, { small: true })}), so the bounce off that wall cancels at your seat near ${notchWord(m)} instead of ${notchWord(bm)}.`);
+    if (m.stereo && Math.abs(m.frontDist - bm.frontDist) >= 0.05) out.push(`The speakers stand ${fmtLen(m.frontDist, u, { small: true })} from the front wall (now ${fmtLen(bm.frontDist, u, { small: true })}), so the cancellation from that wall’s bounce at your seat moves from ${notchWord(bm)} to ${notchWord(m)}.`);
   } else {
     const fixed = scoreFlags(bm).filter((f) => !scoreFlags(m).includes(f));
     out.push(fixed.length ? `These are the smallest moves the model found that clear: ${fixed.map((f) => FLAG_NAME[f]).join('; ')}.` : 'These are the smallest moves the model found that reduce the Review page’s warnings.');

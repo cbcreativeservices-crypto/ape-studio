@@ -181,6 +181,6 @@ export const TAMB_COPY: LessonCopy = {
     gain: 'tb.prac.gain',
     second: 'tb.prac.3',
     mixed: ['tb.mix.1', 'tb.mix.2', 'tb.mix.3'],
-    mixedIntro: 'Three cards from earlier pages, mixed: a reference point, a pattern’s null, and the delay between two mics.',
+    mixedIntro: 'Three cards from earlier modules, mixed: a reference point, a pattern’s null, and the delay between two mics.',
   },
 };

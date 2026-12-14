@@ -47,7 +47,7 @@ const pages: LessonPages = {
   placement: {
     title: 'Placement Studio',
     goal: 'Start where we suggest you begin — a shotgun at a permitted point outside the setback ring, aimed at the call — then try the dish, the habitat mic or a wider view.',
-    credit: { scenarios: ['wl.place.1', 'wl.place.2', 'wl.place.3', 'wl.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of the ring and the trail, in two different starting points, and answer the four checks. The worked example alone does not count toward this page — it is there to read.' },
+    credit: { scenarios: ['wl.place.1', 'wl.place.2', 'wl.place.3', 'wl.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of the ring and the trail, in two different starting points, and answer the four checks. The worked example alone does not count toward this module — it is there to read.' },
     takeaway: 'An observation point is a place to begin, outside the ring — not a rule. Aim is the dish’s main control; for a shotgun, aim and a quiet position.',
   },
   context: {
@@ -239,11 +239,11 @@ const scenarios: MikingScenario[] = [
     id: 'wl.rec.2',
     page: 'placement',
     prompt: 'FROM EARLIER · Below about what pitch does a 57 cm dish give little help?',
-    options: ['About 600 Hz', 'About 60 Hertz', 'About 6 kHz'],
+    options: ['About 600 Hz', 'About 60 Hz', 'About 6 kHz'],
     correct: 'About 600 Hz',
     explain: 'Where the wavelength matches the dish: c / D (speed of sound ÷ dish width) ≈ 343 / 0.57 ≈ 600 Hz for this size. It belongs to this dish, not to every dish.',
     why: {
-      'About 60 Hertz': 'That would need a dish about 6 m across.',
+      'About 60 Hz': 'That would need a dish about 6 m across.',
       'About 6 kHz': 'That would be a dish under 6 cm across.',
     },
   },

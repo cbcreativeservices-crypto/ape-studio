@@ -47,7 +47,7 @@ const pages: LessonPages = {
   placement: {
     title: 'Placement Studio',
     goal: 'Start from a setup and place the meter yourself — in the open, 2 m from the facade, at the wall — at the method’s height, and see what each position stands for.',
-    credit: { scenarios: ['sl.place.1', 'sl.place.2', 'sl.place.3', 'sl.rec.2'], interactive: 'twoZones', note: 'Rest the meter, clear of everything, in two different suggested starting points, and answer the four checks. The worked example alone does not count toward this page.' },
+    credit: { scenarios: ['sl.place.1', 'sl.place.2', 'sl.place.3', 'sl.rec.2'], interactive: 'twoZones', note: 'Rest the meter, clear of everything, in two different suggested starting points, and answer the four checks. The worked example alone does not count toward this module.' },
     takeaway: 'Put the meter where the method says, at the height it names, and say which kind of position it is. A reading at a wall is never called an open-field reading.',
   },
   context: {
@@ -323,11 +323,11 @@ const scenarios: MikingScenario[] = [
     id: 'sl.prac.gain',
     page: 'practice',
     prompt: 'Before the survey, what do you check on the meter?',
-    options: ['Its check before, settings, and its range', 'That it reads 94 dB at the site, unprompted', 'That it shows the loudest number it can'],
-    correct: 'Its check before, settings, and its range',
+    options: ['A field check, its settings and its range', 'That it reads 94 dB at the site on its own', 'That it shows the loudest number it can'],
+    correct: 'A field check, its settings and its range',
     explain: 'A compatible field check before (and after), the weighting and averaging set before capture, and a range that fits the quietest and loudest levels.',
     why: {
-      'That it reads 94 dB at the site, unprompted': '94 dB is the calibrator’s level in its coupler, not a reading for the site.',
+      'That it reads 94 dB at the site on its own': '94 dB is the calibrator’s level in its coupler, not a reading for the site.',
       'That it shows the loudest number it can': 'The range must fit the site, not push to the top.',
     },
   },

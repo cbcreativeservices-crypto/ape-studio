@@ -159,7 +159,7 @@ export const STAGE4_EDIT: StageDef = {
           kind: "choice",
           help: "Material trimmed hard to the edit leaves nothing to make a fade from, and nothing to move when a later change shifts the join.",
           options: [
-            { value: "yes", label: "Yes, with room either side" },
+            { value: "yes", label: "Yes, with room on either side" },
             { value: "some", label: "In places" },
             { value: "no", label: "Cut tight to the edits" }
           ]

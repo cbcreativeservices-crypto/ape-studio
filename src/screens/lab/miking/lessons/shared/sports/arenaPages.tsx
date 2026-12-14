@@ -517,7 +517,7 @@ export function useMsWidthStep({ sources, onInteractive, done }: { sources: read
             setSid(id);
             setSeen((s) => ({ ...s, src: new Set([...s.src, id]) }));
           },
-          options: sources.map((s) => ({ id: s.id, label: s.label, blurb: `${Math.abs(Math.round(s.deg))}° ${s.deg > 0 ? 'left' : s.deg < 0 ? 'right' : ''} of the front`.replace('  ', ' ') })),
+          options: sources.map((s) => ({ id: s.id, label: s.label, blurb: `${s.deg === 0 ? 'Straight ahead' : `${Math.abs(Math.round(s.deg))}° ${s.deg > 0 ? 'left' : 'right'} of the front`}`.replace('  ', ' ') })),
         },
       ],
       initialParam: 'k',
@@ -621,7 +621,7 @@ export function useDownmixStep({ onInteractive, done }: { onInteractive: (id: st
         ];
   const words =
     fmt === 'mono'
-      ? `${ms.label}: in the mono sum it is ${Math.abs(change) < 0.05 ? 'unchanged' : `${Math.abs(change).toFixed(1)} dB lower`} than in its louder channel.`
+      ? `${ms.label}: in the mono sum it is ${Math.abs(change) < 0.05 ? 'as loud as' : `${Math.abs(change).toFixed(1)} dB lower than`} in its louder channel.`
       : `${sv.label}: the stereo fold gives L′ ${Number.isFinite(toDb(f.Lp)) ? `${toDb(f.Lp).toFixed(1)} dB` : 'nothing'} and R′ ${Number.isFinite(toDb(f.Rp)) ? `${toDb(f.Rp).toFixed(1)} dB` : 'nothing'}.`;
   return {
     key: 'downmix',

@@ -22,7 +22,7 @@ export const VIOLIN_COPY: Partial<LessonCopy> = {
     figureLabel: 'A violin seen face-on with its bow.',
     partsBadge: 'A violin held under the chin · tap a part to name it',
     partsLooking: { side: 'Side view · from the violinist’s right', top: 'Top view · from above' },
-    partsIdle: 'The bow sets the strings vibrating; the bridge carries that into the small hollow body, which sends it into the room — the next page shows how. The player holds it at the shoulder and the bow sweeps out to the right.',
+    partsIdle: 'The bow sets the strings vibrating; the bridge carries that into the small hollow body, which sends it into the room — the next step shows how. The player holds it at the shoulder and the bow sweeps out to the right.',
     variantNotes: { seated: 'SEATED: the same hold, about 45 cm lower — the knees, the chair and the floor come closer to a stand’s base. Switch POSTURE to stand the player up.' },
   },
   placement: {
@@ -99,7 +99,7 @@ export const VIOLIN_COPY: Partial<LessonCopy> = {
     gain: 'vn.prac.gain',
     second: 'vn.prac.3',
     mixed: ['vn.mix.1', 'vn.mix.2', 'vn.mix.3'],
-    mixedIntro: 'Three cards from earlier pages, mixed: what a distance is measured from, a pattern’s null, and polarity versus delay.',
+    mixedIntro: 'Three cards from earlier modules, mixed: what a distance is measured from, a pattern’s null, and polarity versus delay.',
   },
   terms: {
     instrument: 'the violin',

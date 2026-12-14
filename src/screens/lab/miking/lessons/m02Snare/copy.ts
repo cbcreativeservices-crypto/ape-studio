@@ -21,7 +21,7 @@ export const SNARE_COPY: LessonCopy = {
     figureLabel: 'Side view of a 14 × 5.5 in snare drum, cut open: the coated batter head on top, the thin snare-side head below with the snare wires stretched across it, the strainer on the player’s side, the drum on its stand, the hi-hat behind it and a stick at the strike.',
     partsBadge: 'A 14 × 5.5 in snare, cut open · tap a part to name it',
     partsLooking: { side: 'Side view · the snare cut open', top: 'Top view · the snare from above' },
-    partsIdle: 'The sticks strike the batter head on top. The air inside drives the snare-side head below, and the wires stretched across it buzz — the next page shows how.',
+    partsIdle: 'The sticks strike the batter head on top. The air inside drives the snare-side head below, and the wires stretched across it buzz — the next step shows how.',
     variantNotes: { off: 'SNARES OFF: the throw-off is released and the wires hang just clear of the head. Switch SNARES to put them back on. Which a passage needs is the player’s call.' },
   },
   sound: {
@@ -140,6 +140,6 @@ export const SNARE_COPY: LessonCopy = {
     gain: 'sn.prac.gain',
     second: 'sn.prac.3',
     mixed: ['sn.mix.1', 'sn.mix.2', 'sn.mix.3'],
-    mixedIntro: 'Three cards from earlier pages, mixed: a reference surface, a pattern’s null, and polarity versus delay.',
+    mixedIntro: 'Three cards from earlier modules, mixed: a reference surface, a pattern’s null, and polarity versus delay.',
   },
 };

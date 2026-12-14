@@ -44,7 +44,7 @@ const pages: LessonPages = {
   placement: {
     title: 'Placement Studio',
     goal: 'Start where we suggest you begin — about two feet above an upright bell aimed toward its edge, or a foot or two from the bell slightly off axis — clear of the bell’s tilt and the path to stand; then move the mic and see what changes.',
-    credit: { scenarios: ['eu.place.1', 'eu.place.2', 'eu.place.3', 'eu.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of every part, inside two different suggested starting points, and answer the four checks. The worked example alone does not count toward this page — it is there to read.' },
+    credit: { scenarios: ['eu.place.1', 'eu.place.2', 'eu.place.3', 'eu.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of every part, inside two different suggested starting points, and answer the four checks. The worked example alone does not count toward this module — it is there to read.' },
     takeaway: 'A suggested zone is a place to begin, measured from a named part — the bell, or the euphonium — not a rule. Aim toward the edge of an upright bell, never down into it. Clearance comes first.',
   },
   context: {
@@ -448,7 +448,7 @@ const diagnostic: DiagnosticItem[] = [
     explain: 'Most concert setups have the bell up; bell-front models are made for forward projection. Find the bell before placing a mic.',
     why: {
       'Only up, on concert and band models alike': 'Up is the usual form, but bell-front models are made too.',
-      'Back, behind the player, like a horn’s': 'That is the horn. A euphonium’s bell points up or forward.',
+      'Back, behind the player, like a horn’s': 'That is the French horn. A euphonium’s bell points up or forward.',
     },
   },
   {

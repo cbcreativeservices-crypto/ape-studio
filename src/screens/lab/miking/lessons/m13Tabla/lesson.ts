@@ -41,7 +41,7 @@ const pages: LessonPages = {
   placement: {
     title: 'Placement Studio',
     goal: 'Start where we suggest you begin — from the audience side, clear of both hands — then move the mic and see what changes.',
-    credit: { scenarios: ['ta.place.1', 'ta.place.2', 'ta.place.3', 'ta.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of the player, in two different suggested starting points, and answer the four checks. The worked example alone does not count toward this page.' },
+    credit: { scenarios: ['ta.place.1', 'ta.place.2', 'ta.place.3', 'ta.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of the player, in two different suggested starting points, and answer the four checks. The worked example alone does not count toward this module.' },
     takeaway: 'Distance, viewpoint and angle are separate things to try, one at a time. If one drum dominates, move toward the weaker one rather than only turning the mic. Both hands’ paths come before every number.',
   },
   context: {
@@ -149,7 +149,7 @@ const scenarios: MikingScenario[] = [
   {
     id: 'ta.rec.1',
     page: 'microphone',
-    prompt: 'FROM EARLIER · Which drum’s player keeps moving the hand across the head?',
+    prompt: 'FROM EARLIER · Which drum’s head does the player’s hand keep sliding across?',
     options: ['The bayan’s, pressing to bend the pitch', 'The dayan’s, sliding to change the strokes', 'Neither: both hands stay on the black patches'],
     correct: 'The bayan’s, pressing to bend the pitch',
     explain: 'The heel of the hand presses and slides on the bayan to bend its pitch. A bayan mic needs room for that movement.',
@@ -546,7 +546,7 @@ const predictions: Lesson['predictions'] = {
   sound: { prompt: 'Before you step through: which drum’s pitch can the player bend while it rings?', options: ['The bayan', 'The dayan', 'Neither'], after: 'Now go EVENT by EVENT through the stroke (or PLAY ONCE) on each DRUM, then try PRESS on the bayan.' },
   microphone: { prompt: 'Before you move anything: where will a supercardioid pick up LEAST?', options: ['Straight behind it (180°)', 'Toward the rear, off to one side', 'At its sides (90°)'], after: 'Now sweep SOURCE ANGLE around the back and watch PICKUP.' },
   placement: { prompt: 'Predict: one mic in front of the pair, the dayan dominates. What helps most?', options: ['Moving the mic toward the bayan', 'Only turning the mic toward the bayan', 'Moving it farther back'], after: 'Rest the mic in two zones and read what each one suggests you listen for.' },
-  context: { prompt: 'Where will this supercardioid reject the wedge best?', options: ['Straight behind the mic', 'Toward the rear, off to one side', 'At the sides of the mic'], after: 'Now turn the mic with AIM (or change PATTERN) and watch IN REJECTION.' },
+  context: { prompt: 'Where will this supercardioid reject the wedge best?', options: ['Straight behind the mic', 'Toward the rear, off to one side', 'At the sides of the mic'], after: 'Now turn the mic with AIM (or change PATTERN) and watch REJECTION.' },
   twoMic: { prompt: 'If you flip mic B’s polarity, what happens to the delay Δt?', options: ['It gets longer', 'It stays the same', 'It goes to zero'], after: 'Flip MIC B POLARITY both ways, then move a mic. Watch which readout each action changes.' },
 };
 

@@ -357,7 +357,7 @@ export const MIXING_GUIDE_INDEX: readonly MixingGuideEntry[] = [
     "num": 49,
     "title": "Disco / Nu-Disco",
     "line": "The four-on-the-floor kick and the octave-jumping bass locked as one pulse, with the open hi-hat driving the offbeat",
-    "origin": "United States, early–mid 1970s: Philadelphia soul (MFSB), New York underground clubs and DJs, Munich (Moroder); nu-disco and disco-pop revival from the 2000s (Europe, US, UK, Australia)"
+    "origin": "United States, early–mid 1970s: Philadelphia soul (MFSB), New York underground clubs and DJs; also Munich, Germany (Moroder); nu-disco and disco-pop revival from the 2000s (Europe, US, UK, Australia)"
   },
   {
     "id": "french-variete-chanson",

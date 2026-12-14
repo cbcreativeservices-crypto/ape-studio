@@ -21,7 +21,7 @@ export const A01_COPY: Partial<LessonCopy> = {
     figureLabel: 'A trumpet and a flugelhorn.',
     partsBadge: 'A horn played standing · tap a part to name it',
     partsLooking: { side: 'Side view · from the player’s right', top: 'Top view · from above' },
-    partsIdle: 'The lips buzz in the mouthpiece; the tube shapes the note; the bell sends the sound out — the next page shows how. The valves change the tube’s length; the bell points wherever the player turns.',
+    partsIdle: 'The lips buzz in the mouthpiece; the tube shapes the note; the bell sends the sound out — the next step shows how. The valves change the tube’s length; the bell points wherever the player turns.',
     variantNotes: { flugelhorn: 'FLUGELHORN: a wider, more conical tube and a larger bell, often held a little lower, the bell angled down. Switch HORN to see the trumpet.' },
   },
   placement: {
@@ -99,7 +99,7 @@ export const A01_COPY: Partial<LessonCopy> = {
     gain: 'tp.prac.gain',
     second: 'tp.prac.3',
     mixed: ['tp.mix.1', 'tp.mix.2', 'tp.mix.3'],
-    mixedIntro: 'Three cards from earlier pages, mixed: where the highs go, a pattern’s null, and polarity versus delay.',
+    mixedIntro: 'Three cards from earlier modules, mixed: where the highs go, a pattern’s null, and polarity versus delay.',
   },
   terms: {
     instrument: 'the horn',

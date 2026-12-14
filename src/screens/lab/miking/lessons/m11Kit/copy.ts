@@ -56,14 +56,14 @@ export const M11_COPY: Partial<LessonCopy> = {
     gain: 'kt.prac.gain',
     second: 'kt.prac.3',
     mixed: ['kt.mix.1', 'kt.mix.2', 'kt.mix.3'],
-    mixedIntro: 'Three cards from earlier pages, mixed: bleed, a close mic against the overheads, and where a room feed goes.',
+    mixedIntro: 'Three cards from earlier modules, mixed: bleed, a close mic against the overheads, and where a room feed goes.',
   },
 };
 
 export const M11_ORIENT: KitOrientWords = {
   start: 'This lesson is about complete drum-kit setups — from one whole-kit mic to an extensive channel plan, and how the channels work together. First the kit as a set of sources: what each part is, how they all reach every mic, and where everything sits. Then the microphones, a worked plan, your own plans and their routing. Nothing here makes a sound: the lab is silent and shows the physics instead.',
   newPath: 'Good — NEXT takes you through the kit first. You can change how you started here at any time.',
-  partsPrompt: 'Tap any part — or step through PART — to see what it means for a channel plan. There is nothing to answer on this page.',
+  partsPrompt: 'Tap any part — or step through PART — to see what it means for a channel plan. There is nothing to answer on this step.',
 };
 
 export const M11_ARRIVALS: ArrivalsWords = {

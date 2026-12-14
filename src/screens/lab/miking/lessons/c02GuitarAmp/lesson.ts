@@ -295,7 +295,7 @@ const scenarios: MikingScenario[] = [
     prompt: 'Studio session, a good-sounding room, no monitors on the floor. What could justify a mic farther back from the amp?',
     options: ['A farther mic picks up more of the amp’s low end', 'The room adds something useful to the sound', 'It removes the need for a close mic'],
     correct: 'The room adds something useful to the sound',
-    explain: 'A farther mic hears the amp and the room together: worth it when the room helps. Record the close mic alone first, then bring the far one up underneath, and check the blend in mono — distance means delay.',
+    explain: 'A farther mic hears the amp and the room together: worth it when the room helps. Record the close mic alone first, then mix the far one in, quieter, and check the blend in mono — distance means delay.',
     why: {
       'A farther mic picks up more of the amp’s low end': 'Farther back, a directional mic usually hears LESS low end (less proximity effect).',
       'It removes the need for a close mic': 'Often the two are blended, or the close mic is kept for isolation — the far mic is a perspective, not a replacement.',
@@ -475,9 +475,9 @@ const symptoms: Symptom[] = [
   {
     id: 's.wash',
     observation: 'The room mic sounds washy',
-    firstChecks: 'Is the room, or stage spill, dominating? Start from the close mic alone; bring the room mic up underneath, or move it closer.',
-    options: ['Start from the close mic; bring the room mic in under it', 'Turn the room mic up until it matches the close mic’s level', 'Add a second room mic to balance the first'],
-    correct: 'Start from the close mic; bring the room mic in under it',
+    firstChecks: 'Is the room, or stage spill, dominating? Start from the close mic alone; mix the room mic in quieter, or move it closer.',
+    options: ['Start from the close mic; mix the room mic in quieter', 'Turn the room mic up until it matches the close mic’s level', 'Add a second room mic to balance the first'],
+    correct: 'Start from the close mic; mix the room mic in quieter',
     explain: 'The close mic is the foundation. Raise the room mic only until it adds space, listen in stereo and in mono, or move it closer if the room or the stage takes over.',
     why: {
       'Turn the room mic up until it matches the close mic’s level': 'Matching levels makes the wash louder. The room mic sits underneath, by ear.',
@@ -555,7 +555,7 @@ const setupTasks: SetupTask[] = [
     brief: 'BRIEF 2 · A studio, a good room, the same open-backed combo; the player wants a fuller sound with more depth. Two inputs, NO phantom power.',
     setups: [
       { id: 'a', label: 'A dynamic at the dust cap’s edge, plus a dynamic 15–30 cm behind the open back, polarity flipped', ok: true, power: 'none', feedback: 'A front-and-rear pair from outside, checked in mono — dynamics need no phantom.' },
-      { id: 'b', label: 'A dynamic close at the cap’s edge, plus a dynamic 60–90 cm back for the room', ok: true, power: 'none', feedback: 'Close plus room in a good room — bring the room mic up under the close one and check in mono.' },
+      { id: 'b', label: 'A dynamic close at the cap’s edge, plus a dynamic 60–90 cm back for the room', ok: true, power: 'none', feedback: 'Close plus room in a good room — mix the room mic in quieter than the close one and check in mono.' },
       { id: 'c', label: 'A small condenser 60–90 cm back, and a dynamic close in', ok: false, power: 'phantom', feedback: 'These inputs have no phantom power for the condenser.' },
       { id: 'd', label: 'A dynamic inside the open back, by the tubes', ok: false, power: 'none', feedback: 'Nothing goes inside the amp: the tubes get very hot, and high voltage is close by inside.' },
       { id: 'e', label: 'Two dynamics side by side at the same spot on the cone', ok: false, power: 'none', feedback: 'Two mics hearing the same thing add little and can comb — give the second a different view.' },
@@ -569,7 +569,7 @@ const predictions: Lesson['predictions'] = {
   sound: { prompt: 'Before you begin: an electric guitar’s strings vibrate over the pickups. Where does most of the sound you will mic come from?', options: ['The amp’s speaker', 'The strings themselves', 'The guitar’s body'], after: 'Now step through the harmonics and the pickups.' },
   microphone: { prompt: 'Before you move anything: where will a cardioid pick up LEAST?', options: ['Straight behind it (180°)', 'At its sides (90°)', 'Toward the rear, off to one side'], after: 'Now sweep SOURCE ANGLE around the back and watch PICKUP.' },
   placement: { prompt: 'Predict: keeping the distance, you slide the mic from the dust cap’s edge toward the cone’s edge. What changes?', options: ['Brighter', 'Smoother and darker', 'It depends on this speaker'], after: 'Rest the mic in two zones and read what each one suggests you listen for.' },
-  context: { prompt: 'Where will this cardioid reject the guitarist’s wedge best?', options: ['Straight behind the mic', 'At the sides of the mic', 'In front of the mic'], after: 'Now turn the mic with AIM (or change PATTERN) and watch IN REJECTION.' },
+  context: { prompt: 'Where will this cardioid reject the guitarist’s wedge best?', options: ['Straight behind the mic', 'At the sides of the mic', 'In front of the mic'], after: 'Now turn the mic with AIM (or change PATTERN) and watch REJECTION.' },
   twoMic: { prompt: 'If you flip one mic’s polarity, what happens to the delay Δt?', options: ['It gets longer', 'It stays the same', 'It goes to zero'], after: 'Flip POLARITY both ways, then move a mic. Watch which readout each action changes.' },
 };
 
@@ -606,7 +606,7 @@ const diagnostic: DiagnosticItem[] = [
     prompt: 'Why does a bridge pickup tend to sound brighter than a neck pickup?',
     options: ['Near the bridge, the note itself barely moves the string', 'It sits nearer the output jack, so less of its signal is lost', 'The bridge vibrates and adds its own high notes'],
     correct: 'Near the bridge, the note itself barely moves the string',
-    explain: 'Each pickup senses its own spot. Close to the bridge the fundamental moves the string very little while the higher harmonics still move it: a brighter, thinner balance.',
+    explain: 'Each pickup senses its own spot. Close to the bridge the fundamental (the note itself) moves the string very little while the higher harmonics still move it: a brighter, thinner balance.',
     why: {
       'It sits nearer the output jack, so less of its signal is lost': 'The wiring is a few centimeters either way; the pickup’s place on the string is what matters.',
       'The bridge vibrates and adds its own high notes': 'The pickup senses the steel string above it, not the bridge.',

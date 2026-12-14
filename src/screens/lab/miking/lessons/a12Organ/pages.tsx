@@ -85,7 +85,7 @@ function OrganSound({ lesson, answers, onAnswered, onInteractive, interactiveDon
         params: [
           { kind: 'options', id: 'compare', label: 'COMPARE', valueLabel: compare === 'samePitch' ? 'SAME PITCH' : 'SAME LENGTH', selectedId: compare, onSelect: (id) => setCompare(id as PipeCompare), sticky: true, options: [{ id: 'samePitch', label: 'SAME PITCH', blurb: 'A stopped pipe half the open pipe’s length sounds the same note.' }, { id: 'sameLength', label: 'SAME LENGTH', blurb: 'At the same length, the stopped pipe sounds an octave lower.' }] },
           // Three harmonics: tap choices, not a fader (owner 2026-10-14, slider audit #5).
-          { kind: 'options', id: 'mode', label: 'HARMONIC', valueLabel: `#${k}`, valueA11y: `the ${k === 1 ? 'lowest' : k === 2 ? 'second' : 'third'} note the pipe can sound — open ×${hOpen}, stopped ×${hStop}`, selectedId: String(k), onSelect: (id) => setK(Number(id)), sticky: true, options: [{ id: '1', label: '#1 LOWEST' }, { id: '2', label: '#2 SECOND' }, { id: '3', label: '#3 THIRD' }] },
+          { kind: 'options', id: 'mode', label: 'HARMONIC', valueLabel: `#${k}`, valueA11y: `the ${k === 1 ? 'lowest' : k === 2 ? 'second' : 'third'} resonance of the pipe — open ×${hOpen}, stopped ×${hStop}`, selectedId: String(k), onSelect: (id) => setK(Number(id)), sticky: true, options: [{ id: '1', label: '#1 LOWEST' }, { id: '2', label: '#2 SECOND' }, { id: '3', label: '#3 THIRD' }] },
         ],
         initialParam: 'compare',
       },
@@ -418,7 +418,7 @@ const HAND: HandSpec = {
     gainId: 'org.prac.gain',
     secondId: 'org.prac.3',
     mixIds: ['org.mix.1', 'org.mix.2', 'org.mix.3'],
-    mixIntro: 'Three cards from earlier pages, mixed: where the organ’s balance starts with a choir, what a null can promise, and what removes a delay.',
+    mixIntro: 'Three cards from earlier modules, mixed: where the organ’s balance starts with a choir, what a null can promise, and what removes a delay.',
     sheetNote: 'For a real organ, with the organist’s and the venue’s agreement. Write tendencies in words — what you heard, not a promised result.',
   },
   words: {

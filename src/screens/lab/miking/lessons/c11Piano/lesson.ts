@@ -46,7 +46,7 @@ const pages: LessonPages = {
   placement: {
     title: 'Placement Studio',
     goal: 'Start where we suggest you begin — over the strings, back from the hammers, outside the curve, over the open top or behind the soundboard — measured from the surface each names, clear of everything that moves, then move the mic and see what changes.',
-    credit: { scenarios: ['pn.place.1', 'pn.place.2', 'pn.place.3', 'pn.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of every part, inside two different suggested starting points, and answer the four checks. The worked example alone does not count toward this page — it is there to read.' },
+    credit: { scenarios: ['pn.place.1', 'pn.place.2', 'pn.place.3', 'pn.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of every part, inside two different suggested starting points, and answer the four checks. The worked example alone does not count toward this module — it is there to read.' },
     takeaway: 'A suggested zone is a place to begin, measured from a named surface — not a rule. Height, distance from the hammers and angle are separate things to try, and the lid, the strings and the pianist’s space come first.',
   },
   context: {
@@ -308,7 +308,7 @@ const scenarios: MikingScenario[] = [
     correct: 'The middle strings reach the two mics at different times',
     explain: 'Sound from the middle of the keyboard has a different path to each mic. Summed in mono, the delayed copy cancels at some frequencies — a comb — which can hollow the middle out.',
     why: {
-      'The bass mic hears its strings in reverse polarity': 'Both mics face the same side of the soundboard here, so neither starts out inverted: the issue is arrival TIME. (A mic under the board is different — see the next check.)',
+      'The bass mic hears its strings in reverse polarity': 'Both mics face the same side of the soundboard here, so neither starts out inverted: the issue is arrival TIME. (A mic under the board is different: see the last check on this page.)',
       'Two mics on one piano cancel each other completely in mono': 'They comb at some frequencies and add at others; how much depends on the delay and the levels.',
     },
   },
@@ -330,7 +330,7 @@ const scenarios: MikingScenario[] = [
     prompt: 'The bass/treble pair sounds thin in mono. Which change works on the cause itself?',
     options: ['Pan the two mics harder left and right to widen them', 'Boost the middle frequencies on both mics until it sounds full again', 'Bring the mics closer together, or change the geometry, then recheck'],
     correct: 'Bring the mics closer together, or change the geometry, then recheck',
-    explain: 'The cause is the time difference between the mics. Narrowing the pair, changing its geometry — a coincident pair, or one mic — changes it. Panning and EQ do not.',
+    explain: 'The cause is the time difference between the mics. Narrowing the pair, switching to a coincident pair or using one mic changes it. Panning and EQ do not.',
     why: {
       'Pan the two mics harder left and right to widen them': 'Panning changes the stereo picture, not the mono sum. The comb is still there in mono.',
       'Boost the middle frequencies on both mics until it sounds full again': 'EQ cannot undo a comb between mics; it boosts the peaks with the dips.',
@@ -559,7 +559,7 @@ const predictions: Lesson['predictions'] = {
   sound: { prompt: 'Before you step through: on most keys, what stops a piano note when the key comes up?', options: ['The hammer presses the string', 'A damper falls onto the strings', 'The soundboard stops by itself'], after: 'Now go EVENT by EVENT through the key (or PLAY ONCE) and watch the hammer and the damper.' },
   microphone: { prompt: 'Before you move anything: where will a supercardioid pick up LEAST?', options: ['Straight behind it (180°)', 'Toward the rear, off to one side', 'At its sides (90°)'], after: 'Now sweep SOURCE ANGLE around the back and watch PICKUP.' },
   placement: { prompt: 'Predict: you move a mic back along the strings, away from the hammers. What changes?', options: ['More attack', 'A softer attack', 'It depends on this piano'], after: 'Rest the mic in two zones and read what each one suggests you listen for.' },
-  context: { prompt: 'Where will this mic, looking down into the piano, reject a side-fill speaker best?', options: ['Straight behind the mic', 'Toward the rear, off to one side', 'At the sides of the mic'], after: 'Now turn the mic with AIM (or change PATTERN) and watch IN REJECTION.' },
+  context: { prompt: 'Where will this mic, looking down into the piano, reject a side-fill speaker best?', options: ['Straight behind the mic', 'Toward the rear, off to one side', 'At the sides of the mic'], after: 'Now turn the mic with AIM (or change PATTERN) and watch REJECTION.' },
   twoMic: { prompt: 'If you flip one mic’s polarity, what happens to the delay Δt?', options: ['It gets longer', 'It stays the same', 'It goes to zero'], after: 'Flip MIC B POLARITY both ways, then move a mic. Watch which readout each action changes.' },
 };
 

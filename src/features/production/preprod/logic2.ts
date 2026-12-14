@@ -524,7 +524,7 @@ registerActivityChecks({
     },
     {
       id: 'hazard-controlled',
-      label: 'Every severe hazard has a control and an owner, and is marked controlled',
+      label: 'Every life-threatening hazard has a preventive action and an owner, and is marked Controlled',
       met: (c) => {
         const severe = rows(c.get('readiness', 'hazard_register')).filter(
           (r) => cell(r, 'hz_severity') === 'severe',

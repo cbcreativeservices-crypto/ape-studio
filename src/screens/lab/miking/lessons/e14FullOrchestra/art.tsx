@@ -58,7 +58,7 @@ const SPEC = ensembleHandSpec({
     gainId: 'orc.prac.gain',
     secondId: 'orc.prac.3',
     mixIds: ['orc.hole', 'orc.tree', 'orc.need'],
-    mixIntro: 'Three cards from earlier pages, mixed: a spaced pair’s center, a tree’s center mic, and what earns a support.',
+    mixIntro: 'Three cards from earlier modules, mixed: a spaced pair’s center, a tree’s center mic, and what earns a support.',
     sheetNote: 'For a real orchestra, with the players’, the conductor’s and the venue’s agreement. Write tendencies in words — what you heard, not a promised result.',
   },
   words: {

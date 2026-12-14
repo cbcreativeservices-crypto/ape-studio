@@ -151,7 +151,7 @@ export const STAGE3_PEOPLE: StageDef = {
           fieldId: "power_source",
           label: "How is the audio system powered?",
           kind: "choice",
-          help: "Existing wall outlets are one thing. Tying into a building's supply, running temporary distribution or connecting a generator through distribution is licensed electrical work. Wall outlets still need a plan: a circuit should carry no more than 80% of its breaker's rating as a continuous load (in the US, NEC 210.20(A)) — about 1,440 W on a 15 A, 120 V circuit, which a few powered speakers and an amplifier rack can pass. Find out which outlets share a circuit, and keep audio off circuits that also feed lighting dimmers, which can put a buzz into the sound system. Voltages and rules differ by country.",
+          help: "Existing wall outlets are one thing. Tying into a building's supply, running temporary distribution or connecting a generator through distribution is licensed electrical work. Wall outlets still need a plan: a circuit should carry no more than 80% of its breaker's rating as a continuous load (in the US, NEC 210.20(A)) — about 1,440 W on a 15 A, 120 V circuit. A few powered speakers and an amplifier rack can draw more than that. Find out which outlets share a circuit, and keep audio off circuits that also feed lighting dimmers, which can put a buzz into the sound system. Voltages and rules differ by country.",
           required: {
             music: false,
             podcast: false,
@@ -409,7 +409,7 @@ export const STAGE3_PEOPLE: StageDef = {
           fieldId: "emergency_contact",
           label: "Emergency contact on the day",
           kind: "text",
-          help: "Who is called when something goes wrong during the session or show, and how. This is not the same person as the primary contact if the primary contact is mixing.",
+          help: "Who is called when something goes wrong during the session or show, and how. If the primary contact is mixing, name someone else here.",
           required: {
             music: false,
             podcast: false,
@@ -509,7 +509,7 @@ export const STAGE3_PEOPLE: StageDef = {
           fieldId: "cost_approver",
           label: "Who may approve extra cost?",
           kind: "text",
-          help: "One name. The person who can say yes to a second day, an extra hire or a rush fee, and who is accountable for it afterwards.",
+          help: "One name. The person who can say yes to a second day, an extra rental or a rush fee, and who is accountable for it afterwards.",
           required: true
         },
         {
@@ -956,7 +956,7 @@ export const STAGE3_PEOPLE: StageDef = {
           task_status: "not_started"
         },
         {
-          task_name: "Approve any extra hire cost on the day",
+          task_name: "Approve any extra rental cost on the day",
           task_responsible: "Dana and Sam",
           task_collaborators: "",
           task_approver: "Dana and Sam",

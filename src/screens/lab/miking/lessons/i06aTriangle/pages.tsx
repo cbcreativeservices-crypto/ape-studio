@@ -116,7 +116,7 @@ const HAND: HandSpec = {
     gainId: 'tri.prac.gain',
     secondId: 'tri.prac.3',
     mixIds: ['tri.mix.1', 'tri.mix.2', 'tri.mix.3'],
-    mixIntro: 'Three cards from earlier pages, mixed: who made the brightness, what a null can promise, and polarity versus delay.',
+    mixIntro: 'Three cards from earlier modules, mixed: who made the brightness, what a null can promise, and polarity versus delay.',
     sheetNote: 'For a real triangle and player, with their agreement. Write tendencies in words — what you heard, not a promised result.',
   },
 };

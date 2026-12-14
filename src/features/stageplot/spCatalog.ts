@@ -491,7 +491,7 @@ export const SP_PACKAGES: readonly SpPackage[] = [
     name: 'Leslie, three microphones',
     category: 'keys',
     source: 'Organ',
-    assumes: 'The organ plays through its Leslie speaker: two microphones at the upper louvres, left and right of the horn, and one at the bass rotor opening. The Leslie has its own amplifier, so there is no DI. Add this from the organ OR the Leslie, not both: link the other symbol to the same source.',
+    assumes: 'The organ plays through its Leslie speaker: two microphones at the upper louvers, left and right of the horn, and one at the bass rotor opening. The Leslie has its own amplifier, so there is no DI. Add this from the organ OR the Leslie, not both: link the other symbol to the same source.',
     stereo: true,
     rows: [
       { ...mic('Leslie top L', 'Dynamic instrument microphone', 'short-boom'), side: 'L' },
@@ -504,7 +504,7 @@ export const SP_PACKAGES: readonly SpPackage[] = [
     name: 'Leslie, two microphones',
     category: 'keys',
     source: 'Organ',
-    assumes: 'The organ plays through its Leslie speaker: one microphone at the upper louvres and one at the bass rotor opening. The Leslie has its own amplifier, so there is no DI. Add this from the organ OR the Leslie, not both: link the other symbol to the same source.',
+    assumes: 'The organ plays through its Leslie speaker: one microphone at the upper louvers and one at the bass rotor opening. The Leslie has its own amplifier, so there is no DI. Add this from the organ OR the Leslie, not both: link the other symbol to the same source.',
     rows: [mic('Leslie top', 'Dynamic instrument microphone', 'short-boom'), mic('Leslie bottom', 'Kick drum microphone', 'short-boom')],
   },
   {

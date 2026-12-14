@@ -50,7 +50,7 @@ export const F03_COPY: Partial<LessonCopy> = foleyCopy({
     shapesNotes: ['The pictures show the order of events and where each starts — never its level. A substitute prop may make the wanted sound better than the pictured one, if it is safe and controllable.'],
     coupledSubject: 'A door from above, swinging closed',
     coupledNote: 'The same door has a small sound and a large one in different places: a mic aimed at the latch hears a click; one that hears the panel and frame hears the door’s body.',
-    silentNote: 'This lab never plays a sound and draws no frequency curve: how a real prop sounds depends on the object, the performer and the room. The pictures show where the sound comes from.',
+    silentNote: 'This lab never plays a sound and draws no frequency curve for the prop: how a real prop sounds depends on the object, the performer and the room. The pictures show where the sound comes from.',
     pair: {
       title: 'A click or the body',
       badge: 'A simplified picture: where the sound starts, not how loud · the door from above · motion drawn larger',
@@ -104,7 +104,7 @@ export const F03_COPY: Partial<LessonCopy> = foleyCopy({
     prompt: 'The wedge stays where the artist needs it. Turn or tilt the MIC (AIM), or change its PATTERN, until the wedge sits in the rejection — while the mic still points at the keys.',
     points: [
       { title: 'A KNOWN STATION', text: 'Studio: one mic outside the travel, about 1–1.4 m from the action, then a closer look at the part that matters. Live: a compact, stable mic position and a known object station keep the prop in the pickup, cue after cue.' },
-      { title: 'THE PA IN THE ROOM', text: 'A prop performed live reads through the PA with music, speech and the room. A distant room mic may be less useful there: it hears the PA and takes away feedback margin.' },
+      { title: 'THE PA IN THE ROOM', text: 'A prop performed live is heard through the PA along with music, speech and the room. A distant room mic may be less useful there: it hears the PA and takes away feedback margin.' },
       { title: 'THE WEDGE IN THE REJECTION', text: 'Line the wedge up with the mic’s angle of rejection and check it at show level with the system operator.' },
       { title: 'ON LOCATION', text: 'A stand or boom out of frame may follow the action, but wind, traffic and access can prevent a studio-like place. Keep stands out of travel paths and document the environment.' },
     ],
@@ -127,7 +127,7 @@ export const F03_COPY: Partial<LessonCopy> = foleyCopy({
     ],
     warn: 'This simplified graph treats the prop as one point and both mics as hearing the same sound. A moving prop changes the delay as it moves, and the room mic hears more reflections. Read the notch POSITIONS and treat their depths as illustrative.',
   },
-  practice: { gain: 'f03.prac.gain', second: 'f03.prac.3', mixed: ['f03.mix.1', 'f03.mix.2', 'f03.mix.3'], mixedIntro: 'Three cards from earlier pages, mixed: where a door’s sounds start, a pattern’s null, and the delay between two mics.' },
+  practice: { gain: 'f03.prac.gain', second: 'f03.prac.3', mixed: ['f03.mix.1', 'f03.mix.2', 'f03.mix.3'], mixedIntro: 'Three cards from earlier modules, mixed: where a door’s sounds start, a pattern’s null, and the delay between two mics.' },
   startIntro: 'This lesson is about putting a microphone on handled props — keys, paper, a door, a chair. First the action itself: where its sounds come from, then real starting setups drawn on the stage, the microphones, a worked example, and your own placements. Nothing here makes a sound: the lab is silent and shows the physics instead.',
   ref: 'the prop’s sounding part',
   otherRef: 'Every starting point here is measured from the part of the prop that sounds — the latch, the jingle, the bend, the leg on the floor — to the mic’s capsule. No one distance suits every prop: these are our suggested places to begin.',

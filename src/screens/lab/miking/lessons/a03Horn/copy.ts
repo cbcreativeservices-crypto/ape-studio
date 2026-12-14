@@ -98,7 +98,7 @@ export const HORN_COPY: Partial<LessonCopy> = {
     gain: 'hn.prac.gain',
     second: 'hn.prac.3',
     mixed: ['hn.mix.1', 'hn.mix.2', 'hn.mix.3'],
-    mixedIntro: 'Three cards from earlier pages, mixed: what a distance is measured from, a pattern’s null, and polarity versus delay.',
+    mixedIntro: 'Three cards from earlier modules, mixed: what a distance is measured from, a pattern’s null, and polarity versus delay.',
   },
   terms: {
     instrument: 'the horn',

@@ -873,14 +873,14 @@ const RACK_WHY: Record<SpRackFallback['why'], string> = {
 
 export function spmAutoReturnSaid(r: { placed: number; left: number; iem: number; viaRack?: SpRackFallback[]; split?: string[] }): string {
   return [
-    `${r.placed === 1 ? '1 mix has' : `${r.placed} mixes have`} a return chosen by AUTO-ASSIGN RETURNS, on the box nearest their devices.`,
+    `${r.placed === 1 ? '1 mix has' : `${r.placed} mixes have`} a return chosen by AUTO-ASSIGN RETURNS, on the box nearest ${r.placed === 1 ? 'its' : 'their'} devices.`,
     // (round 3) which rack stood in for a transmitter that is not drawn
     ...(r.viaRack ?? []).map((v) => `${v.code}: its transmitter is not on the plot, so AUTO-ASSIGN RETURNS used ${v.rack} at ${v.at} (${RACK_WHY[v.why]}) and gave ${v.code} a return on ${v.box}, the box nearest that rack. If the transmitter stands somewhere else, draw it, or choose ${v.code}’s return yourself.`),
     // (round 3) a stereo sidefill placed at two boxes
     ...(r.split ?? []).map((c) => `${c} (a stereo sidefill) has its L return on the box nearest its stage-left speaker and its R return on the box nearest its stage-right speaker. L and R are named as the performers see the stage.`),
     r.left ? `${r.left === 1 ? '1 mix still has' : `${r.left} mixes still have`} no return: the boxes do not have enough returns. Set a mix to come from the console, or, if a box has more returns than you typed, correct its number.` : '',
     r.iem
-      ? `${r.iem === 1 ? '1 in-ear mix was' : `${r.iem} in-ear mixes were`} left for you: its transmitter is not drawn on the stage, and no rack is drawn either. A transmitter usually sits with a monitor console or in a rack at the side of the stage. Choose “From the console”, or the return of the box nearest the transmitter.`
+      ? `${r.iem === 1 ? '1 in-ear mix was' : `${r.iem} in-ear mixes were`} left for you: ${r.iem === 1 ? 'its transmitter is' : 'their transmitters are'} not drawn on the stage, and no rack is drawn either. A transmitter usually sits with a monitor console or in a rack at the side of the stage. Choose “From the console”, or the return of the box nearest the transmitter.`
       : '',
     'UNDO puts every return back.',
   ]

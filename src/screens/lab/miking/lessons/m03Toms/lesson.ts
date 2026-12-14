@@ -44,7 +44,7 @@ const pages: LessonPages = {
   placement: {
     title: 'Placement Studio',
     goal: 'Start where we suggest you begin — over a tom’s rim, measured square to its head, aimed at it, clear of the sticks and cymbals — then move the mic and see what changes.',
-    credit: { scenarios: ['tm.place.1', 'tm.place.2', 'tm.place.3', 'tm.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of every part, inside two different suggested starting points (switch DRUM for the floor tom’s), and answer the four checks. The worked example alone does not count toward this page.' },
+    credit: { scenarios: ['tm.place.1', 'tm.place.2', 'tm.place.3', 'tm.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of every part, inside two different suggested starting points (switch DRUM for the floor tom’s), and answer the four checks. The worked example alone does not count toward this module.' },
     takeaway: 'A suggested zone is a place to begin, measured from a named head — not a rule. Rim distance, height and aim are separate things to try, one mic can cover two toms, and clearance comes first.',
   },
   context: {
@@ -294,7 +294,7 @@ const scenarios: MikingScenario[] = [
     correct: 'The cymbals hang above the toms, behind a downward mic',
     explain: 'Rack toms usually sit under crash or ride cymbals: a mic aimed down at the head has its rear pointing up toward them.',
     why: {
-      'The cymbals are mounted on the same holder as the toms': 'Some do; how they are mounted does not matter — what matters is that they hang above.',
+      'The cymbals are mounted on the same holder as the toms': 'Some are, but how they are mounted does not matter. What matters is that they hang above.',
       'The cymbals sit below the toms, in front of the mic': 'Cymbals hang above the drums, not below them.',
     },
   },
@@ -545,7 +545,7 @@ const predictions: Lesson['predictions'] = {
   sound: { prompt: 'Before you step through: when the stick pushes a tom’s batter head down, what does its bottom head do?', options: ['It moves down too, pushed by the air', 'It moves up, toward the batter head', 'It stays still — only the struck head moves'], after: 'Now go EVENT by EVENT through the stroke (or PLAY ONCE) and watch both heads.' },
   microphone: { prompt: 'Before you move anything: where will a supercardioid pick up LEAST?', options: ['Straight behind it (180°)', 'Toward the rear, off to one side', 'At its sides (90°)'], after: 'Now sweep SOURCE ANGLE around the back and watch PICKUP.' },
   placement: { prompt: 'Predict: you swing the mic’s aim from the rim toward the center of the head. What changes?', options: ['More attack', 'More low end and body', 'It depends on this drum'], after: 'Rest the mic in two zones and read what each one suggests you listen for.' },
-  context: { prompt: 'The crash hangs above the tom mic. Where will this supercardioid reject it best?', options: ['Straight behind the mic', 'Toward the rear, off to one side', 'At the sides of the mic'], after: 'Now turn the mic with AIM (or change PATTERN) and watch IN REJECTION.' },
+  context: { prompt: 'The crash hangs above the tom mic. Where will this supercardioid reject it best?', options: ['Straight behind the mic', 'Toward the rear, off to one side', 'At the sides of the mic'], after: 'Now turn the mic with AIM (or change PATTERN) and watch REJECTION.' },
   twoMic: { prompt: 'If you flip the bottom mic’s polarity, what happens to the delay Δt?', options: ['It gets longer', 'It stays the same', 'It goes to zero'], after: 'Flip MIC B POLARITY both ways, then move a mic. Watch which readout each action changes.' },
 };
 

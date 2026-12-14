@@ -60,7 +60,7 @@ const AMP: AmpPagesSpec = {
     gainId: 'wu.prac.gain',
     secondId: 'wu.prac.3',
     mixIds: ['wu.mix.1', 'wu.mix.2', 'wu.mix.3'],
-    mixIntro: 'Three cards from earlier pages, mixed: two grilles, a rattle, and the auxiliary output.',
+    mixIntro: 'Three cards from earlier modules, mixed: two grilles, a rattle, and the auxiliary output.',
     sheetNote: 'For a real instrument, with the player’s agreement and the case closed. Write tendencies in words — what you heard, not a promised result.',
   },
   notes: {

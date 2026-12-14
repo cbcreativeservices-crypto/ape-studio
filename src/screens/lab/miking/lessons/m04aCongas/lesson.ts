@@ -36,7 +36,7 @@ const pages: LessonPages = {
     title: 'Where they sit',
     goal: 'Know where the congas sit in a band, the player’s space, and what a stage and a studio add — and what to do before any mic.',
     credit: { scenarios: ['cg.set.1', 'cg.set.2', 'cg.set.3'], note: 'Answer the three checks.' },
-    takeaway: 'The space over the player’s side of the heads, and their wrists, knees and footing, is theirs: no stand, boom or cable goes through it. Live, monitors and spill shape the choice; in a studio the room may help. Ask the player first, and protect your hearing.',
+    takeaway: 'The space over the player’s side of the heads, and around the wrists, knees and feet, belongs to the player: no stand, boom or cable goes through it. Live, monitors and spill shape the choice; in a studio the room may help. Ask the player first, and protect your hearing.',
   },
   microphone: {
     title: 'Choose the microphone',
@@ -47,7 +47,7 @@ const pages: LessonPages = {
   placement: {
     title: 'Placement Studio',
     goal: 'Start where we suggest you begin — one mic over the set, a matched pair over it, or one per drum — measured from the head the zone names, outside the hands; then move the mic and see what changes.',
-    credit: { scenarios: ['cg.place.1', 'cg.place.2', 'cg.place.3', 'cg.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of every part, inside two different suggested starting points, and answer the four checks. The worked example alone does not count toward this page — it is there to read.' },
+    credit: { scenarios: ['cg.place.1', 'cg.place.2', 'cg.place.3', 'cg.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of every part, inside two different suggested starting points, and answer the four checks. The worked example alone does not count toward this module — it is there to read.' },
     takeaway: 'A suggested zone is a place to begin, measured from a named head — not a rule. Shift toward the quieter drum, raise for a blend, move closer for directness — one change at a time, and clearance first.',
   },
   context: {
@@ -717,7 +717,7 @@ export const M04A_LESSON: HandLesson = {
     figure: { view: 'side', badge: 'A set of three congas — 11, 11¾ and 12½ in, 30 in tall — seen from the front', label: 'Front view of a set of three congas standing on the floor, seen from the audience: the tumba on the left, the conga in the middle, the quinto on the right, each a tall staved wooden shell with a rawhide head held by a chrome rim, open at the bottom.' },
     viewNames: { side: 'Front', top: 'Top' },
     partsBadge: 'A set of three congas · tap a part to name it',
-    partsPrompt: 'Tap any part — or step through PART — to see what it is and what it does. Switch SETUP to raise the drums on stands. There is nothing to answer on this page.',
+    partsPrompt: 'Tap any part — or step through PART — to see what it is and what it does. Switch SETUP to raise the drums on stands. There is nothing to answer on this step.',
     partsNote: 'The hands strike the heads; the open lower ends let out a deeper part of the sound. The next page shows how.',
     soundBadge: 'The order of events, not their speed · head motion drawn much larger than it really is · silent',
     faceLabel: 'the tumba head',
@@ -735,7 +735,7 @@ export const M04A_LESSON: HandLesson = {
       badge: 'A simplified head · where the hand lands, drawn at a typical spot · bars = how strongly that spot drives each shape',
       items: [
         { id: 'open', label: 'OPEN TONE', short: 'OPEN', frac: 0.85, tool: 'fingers', text: 'Four fingers near the rim, bouncing off: a clear, ringing tone.' },
-        { id: 'muted', label: 'MUTED TONE', short: 'MUTED', frac: 0.85, tool: 'fingers', text: 'Four fingers struck and held against the head: the tone is stopped short.' },
+        { id: 'muted', label: 'MUTED TONE', short: 'MUTED', frac: 0.85, tool: 'fingers', text: 'Four fingers strike the head and stay on it: the tone is stopped short.' },
         // Owner 2026-11-23: "Yes, add slap". Built as the djembe's SLAP: the same
         // spot as the open tone (the head's model shows only where a stroke lands;
         // the note below says why a slap differs), drawn as a slap (handSoundArt).

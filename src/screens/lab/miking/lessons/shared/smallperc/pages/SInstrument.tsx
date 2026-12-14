@@ -143,7 +143,7 @@ export function SInstrument({ lesson: full, art, variant, setVariant, hidden, jo
       },
       well: (
         <>
-          <Landing looking={C.instrument.partsLooking[view]} prompt="Tap any part — or step through PART — to see what it is and what it does. There is nothing to answer on this page." />
+          <Landing looking={C.instrument.partsLooking[view]} prompt="Tap any part — or step through PART — to see what it is and what it does. There is nothing to answer on this step." />
           {shownPart ? (
             <Card>
               <Point title={shownPart.label.toUpperCase()}>{shownPart.role}</Point>

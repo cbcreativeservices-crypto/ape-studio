@@ -211,7 +211,7 @@ export const PREPROD_STAGE_GUIDES: Record<string, ScreenGuide> = {
     changes: [
       'The input list is checked row by row: phantom power against the capture type, two channels for a stereo source, and the total against Stage 4’s channels.',
       'A click or playback nobody can hear, more cue mixes than outputs, or an unsettled clock is flagged.',
-      'If nobody has stood in the room, that is flagged: acoustics and power are found on a site visit.',
+      'If nobody has stood in the room, that is flagged: problems with acoustics and power show up on a site visit.',
     ],
     teaches: [
       'The input list is the document everything on the day is patched from: each source, how it is captured, and its channel.',

@@ -72,7 +72,7 @@ const SPEC = ensembleHandSpec({
     gainId: 'bb.prac.gain',
     secondId: 'bb.prac.3',
     mixIds: ['bb.need', 'bb.hole', 'bb.ms'],
-    mixIntro: 'Three cards from earlier pages, mixed: when a support mic is worth adding, a spaced pair spread too wide, and an M/S pair in mono.',
+    mixIntro: 'Three cards from earlier modules, mixed: when a support mic is worth adding, a spaced pair spread too wide, and an M/S pair in mono.',
     sheetNote: 'For a real band, with the bandleader’s, the players’ and the venue’s agreement. Two positions on the same rows: write tendencies in words — what you heard, not a promised result.',
   },
   words: {

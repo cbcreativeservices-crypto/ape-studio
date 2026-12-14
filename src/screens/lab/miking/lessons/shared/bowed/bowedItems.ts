@@ -93,7 +93,7 @@ export const gainCheck = (id: string, w: Words): MikingScenario => ({
 export const removeDelay = (id: string): MikingScenario => ({
   id,
   page: 'practice',
-  prompt: 'Two mics on one instrument sound thin together. Which change removes the arrival-time difference itself?',
+  prompt: 'Two mics on one source sound thin together. Which change shrinks the arrival-time difference itself?',
   options: ['Moving a mic so the two paths are closer to equal', 'Flipping the polarity switch on one of the two microphones', 'Turning the farther mic up until it matches'],
   correct: 'Moving a mic so the two paths are closer to equal',
   explain: 'Only the paths set the delay. Polarity swaps the notches and peaks; level changes their depth; neither removes the delay.',

@@ -42,7 +42,7 @@ const pages: LessonPages = {
   placement: {
     title: 'Placement Studio',
     goal: 'Start where we suggest you begin — one mic above the pair, between the shells, under each drum, or a clip-on per drum — out of every stick path; then move the mic and see what changes.',
-    credit: { scenarios: ['tb.place.1', 'tb.place.2', 'tb.place.3', 'tb.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of every part, inside two different suggested starting points, and answer the four checks. The worked example alone does not count toward this page — it is there to read.' },
+    credit: { scenarios: ['tb.place.1', 'tb.place.2', 'tb.place.3', 'tb.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of every part, inside two different suggested starting points, and answer the four checks. The worked example alone does not count toward this module — it is there to read.' },
     takeaway: 'Top and shell positions favor different surfaces: heads and rimshots above, the cáscara near the shells. Bring in a separate mic only for a demonstrated need — and never a mic right above a rimshot target.',
   },
   context: {
@@ -551,7 +551,7 @@ const diagnostic: DiagnosticItem[] = [
     explain: 'Timbales are a pair of shallow single-headed drums on a stand, played with sticks on the heads, rims and shells.',
     why: {
       'A deep drum with a head stretched over each end': 'Timbales are shallow and open at the bottom: one head each.',
-      'A pair of hand drums held between the player’s knees': 'That describes bongos. Timbales stand on a stand and are played with sticks.',
+      'A pair of hand drums held between the player’s knees': 'That describes bongos. Timbales sit on a stand and are played with sticks.',
     },
   },
   {
@@ -709,7 +709,7 @@ export const M04C_LESSON: HandLesson = {
     variantKey: 'BELL',
     figure: { view: 'side', badge: 'A pair of timbales — 14 and 15 in, 6½ in deep — on their stand, seen from the player’s right', label: 'Side view of a pair of timbales on a stand: shallow brass shells with chrome rims, the 15 in in front and the 14 in behind it, a cowbell on a bracket above them.' },
     partsBadge: 'A pair of timbales · tap a part to name it',
-    partsPrompt: 'Tap any part — or step through PART — to see what it is and what it does. Switch BELL to take the cowbell off. There is nothing to answer on this page.',
+    partsPrompt: 'Tap any part — or step through PART — to see what it is and what it does. Switch BELL to take the cowbell off. There is nothing to answer on this step.',
     partsNote: 'The sticks strike the heads, the rims and the brass shells; the bell rings beside them. The next page shows how.',
     soundBadge: 'The order of events, not their speed · head motion drawn much larger than it really is · silent',
     faceLabel: 'the 14 in head',

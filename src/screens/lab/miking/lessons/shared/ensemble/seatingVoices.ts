@@ -328,7 +328,7 @@ function childrenOf(solo = false): Seating {
     id: solo ? 'choir.childrenSolo' : 'choir.children',
     label: solo ? 'A featured child at a stand mic' : 'A children’s choir in two rows',
     blurb: solo
-      ? 'The same choir, one child stepped forward to sing a solo at a stand mic an adult has set — the conductor in front. Shown from above only.'
+      ? 'The same choir, with one more child in front singing a solo at a stand mic an adult has set — the conductor in front. Shown from above only.'
       : 'Fifteen children in two rows — the front row on the floor, the back row on one 8 in step — a conductor in front. Shown from above only.',
     seats,
     sections: sectionsFrom(seats, [

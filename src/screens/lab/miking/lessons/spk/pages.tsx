@@ -204,7 +204,7 @@ export function SpkInstrument({ lesson, journey, hidden }: PageProps) {
       },
       well: (
         <>
-          <Landing looking={`${cab.label} · ${viewOpts.find((v) => v.id === view)!.label.toLowerCase()}`} prompt="Tap any part — or step through PART — to see what it is and what it does. There is nothing to answer on this page." />
+          <Landing looking={`${cab.label} · ${viewOpts.find((v) => v.id === view)!.label.toLowerCase()}`} prompt="Tap any part — or step through PART — to see what it is and what it does. There is nothing to answer on this step." />
           {shown ? (
             <Card>
               <Point title={shown.label.toUpperCase()}>{shown.role}</Point>
@@ -212,7 +212,7 @@ export function SpkInstrument({ lesson, journey, hidden }: PageProps) {
           ) : (
             <Note>The amplifier drives the cone; the cone pushes the air; the mic hears the air. The grille cloth hides the speaker — find it before you place a mic.</Note>
           )}
-          {cab.kind !== '1x12' ? <Note>{`In a cabinet with several speakers, close in a mic hears mostly the one it faces. They may not sound alike, or one may not work: ask which is active, and mark it from outside the grille with the amp off or muted.`}</Note> : null}
+          {cab.kind !== '1x12' ? <Note>{`In a cabinet with several speakers, a close mic hears mostly the one it faces. They may not sound alike, or one may not work: ask which is active, and mark it from outside the grille with the amp off or muted.`}</Note> : null}
           {cab.back === 'open' ? <Note>An open back lets the back of the cone sound out behind the cabinet — the next page shows why it is opposite in polarity.</Note> : null}
         </>
       ),
@@ -1484,7 +1484,7 @@ export function SpkPractice(p: PageProps) {
     gainId: 'spk.prac.gain',
     secondId: 'spk.prac.3',
     mixIds: ['spk.mix.1', 'spk.mix.2', 'spk.mix.3'],
-    mixIntro: 'Three cards from earlier pages, mixed: a reference surface, what to send live, and polarity versus delay.',
+    mixIntro: 'Three cards from earlier modules, mixed: a reference surface, what to send live, and polarity versus delay.',
     sheetNote: 'For a real amp or cabinet, with the player’s agreement and the amp off or muted while anything moves. Write tendencies in words — what you heard, not a promised result.',
   });
 }

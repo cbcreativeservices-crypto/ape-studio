@@ -42,7 +42,7 @@ const pages: LessonPages = {
   placement: {
     title: 'Placement Studio',
     goal: 'Start where we suggest you begin — one mic above the head first; a low mic only when the opening is clear — outside every hand, knee and foot; then move it and see what changes.',
-    credit: { scenarios: ['dj.place.1', 'dj.place.2', 'dj.place.3', 'dj.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of every part, inside two different suggested starting points, and answer the four checks. The worked example alone does not count toward this page — it is there to read.' },
+    credit: { scenarios: ['dj.place.1', 'dj.place.2', 'dj.place.3', 'dj.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of every part, inside two different suggested starting points, and answer the four checks. The worked example alone does not count toward this module — it is there to read.' },
     takeaway: 'Two starting points sit very close and quite far above the head: different cases, not rules. If one mic carries enough bass, a second is unnecessary; a low mic only where the opening is clear.',
   },
   context: {
@@ -199,7 +199,7 @@ const scenarios: MikingScenario[] = [
   {
     id: 'dj.place.1',
     page: 'placement',
-    prompt: 'Two starting points: a top mic 5–10 cm above the head, or one about 41 cm from it. Which is right?',
+    prompt: 'Two starting points: a top mic 5–10 cm above the head, or one about 41 cm from its center. Which is right?',
     options: ['Both are case examples — try one, then the other, and listen', 'The closer one: the nearer mic is the more accurate of the two', 'The farther one: close mics sound thin'],
     correct: 'Both are case examples — try one, then the other, and listen',
     explain: 'These distances are examples that depend on the drum, its height and safe clearance — not rules. Nearer raises direct sound but can exaggerate contact; farther blends the strokes together with more room.',
@@ -639,7 +639,7 @@ export const M05_LESSON: HandLesson = {
   orient: [
     { title: 'WHAT IT IS', text: 'A djembe is a single-headed, goblet-shaped hand drum with an open lower end: a goat-skin head, rope-tuned, on a carved shell that narrows to a waist and flares into a foot.', src: 'MEINL-HDJ500' },
     { title: 'WHERE YOU MEET IT', text: 'In West African music and far beyond it — solo, in groups and in bands, in the studio and on stage. A player may stand, sit with the drum between the knees, hold or tilt it, or use a stand.', src: 'LESSON' },
-    { title: 'WHAT IT DOES IN THE MUSIC', text: 'Three contrasting sounds: a deep bass, a ringing open tone and a sharp slap — from fat basses to cutting slaps. Whether one mic carries all three is the first question.', src: 'MEINL-HDJ500' },
+    { title: 'WHAT IT DOES IN THE MUSIC', text: 'Three contrasting sounds: a deep bass, a ringing open tone and a sharp slap. Whether one mic carries all three is the first question.', src: 'MEINL-HDJ500' },
     { title: 'ITS SIZE', text: 'Heads are commonly about 12–15 in across, on drums about 23–25 in tall. This lab draws a 12½ in head on a drum about 24 in tall.', src: 'WP-DJEMBE' },
   ],
   sound: {
@@ -706,7 +706,7 @@ export const M05_LESSON: HandLesson = {
     variantKey: 'SETUP',
     figure: { view: 'side', badge: 'A djembe — a 12½ in goat-skin head on a carved, rope-tuned goblet — seen from the player’s right', label: 'Side view of a djembe standing on the floor: a goat-skin head on a carved wooden bowl, rope tuning laced between two rings, a narrow waist and a flaring foot open at the bottom.' },
     partsBadge: 'A djembe · tap a part to name it',
-    partsPrompt: 'Tap any part — or step through PART — to see what it is and what it does. Switch SETUP to raise the drum on foam blocks. There is nothing to answer on this page.',
+    partsPrompt: 'Tap any part — or step through PART — to see what it is and what it does. Switch SETUP to raise the drum on foam blocks. There is nothing to answer on this step.',
     partsNote: 'The hands strike the head; the air in the bowl and the open foot carry the deep bass. The next page shows how.',
     soundBadge: 'The order of events, not their speed · head motion drawn much larger than it really is · silent',
     faceLabel: 'the head',

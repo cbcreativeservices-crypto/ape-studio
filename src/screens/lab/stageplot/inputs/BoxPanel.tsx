@@ -205,12 +205,12 @@ export function BoxEditor({ boxId, onClose, onLeaveForStage }: { boxId: SpId; on
                   max={SP_BOX_MAX}
                   width="half"
                   onCommit={(n) => (n == null || !b.feed || n === b.feed.last ? undefined : ed.apply((q) => spSetBoxFeed(q, boxId, { boxId: main.id, first: b.feed?.first ?? 1, last: n })))}
-                  hint={`${carries === 1 ? '1 socket' : `${carries} sockets`} of ${spBoxName(main)} carry ${spBoxName(b)}.`}
+                  hint={`${carries === 1 ? '1 socket' : `${carries} sockets`} of ${spBoxName(main)} ${carries === 1 ? 'carries' : 'carry'} ${spBoxName(b)}.`}
                 />
                 <Small>{`In the input list, socket 1 of ${spBoxName(b)} reads “${spBoxName(b)} · 1, via ${spBoxName(main)} · ${b.feed.first}”.`}</Small>
-                {u?.feedPast.length ? <Note tone="warning">{`${spBoxName(main)} has ${main.inputs} input sockets, so sockets ${u.feedPast[0]}${u.feedPast.length > 1 ? `–${u.feedPast[u.feedPast.length - 1]}` : ''} do not exist. Choose sockets it has.`}</Note> : null}
-                {u?.feedShort.length ? <Note tone="warning">{`The cable of ${spBoxName(b)} carries its sockets 1–${carries} only, and an input is on socket ${u.feedShort.join(', ')}. Plug ${spBoxName(b)} into more sockets of ${spBoxName(main)}, or move that input.`}</Note> : null}
-                {clash ? <Note tone="warning">{`${spBoxName(main)} sockets ${clash.sockets.join(', ')} are also given to ${clash.with.join(', ')}. One socket takes one cable: move them, or choose other sockets.`}</Note> : null}
+                {u?.feedPast.length ? <Note tone="warning">{`${spBoxName(main)} has ${main.inputs} input sockets, so socket${u.feedPast.length === 1 ? '' : 's'} ${u.feedPast[0]}${u.feedPast.length > 1 ? `–${u.feedPast[u.feedPast.length - 1]}` : ''} ${u.feedPast.length === 1 ? 'does' : 'do'} not exist. Choose sockets it has.`}</Note> : null}
+                {u?.feedShort.length ? <Note tone="warning">{`The cable of ${spBoxName(b)} carries its ${carries === 1 ? 'socket 1' : `sockets 1–${carries}`} only, and ${u.feedShort.length === 1 ? 'an input is on socket' : 'inputs are on sockets'} ${u.feedShort.join(', ')}. Plug ${spBoxName(b)} into more sockets of ${spBoxName(main)}, or move ${u.feedShort.length === 1 ? 'that input' : 'those inputs'}.`}</Note> : null}
+                {clash ? <Note tone="warning">{`${spBoxName(main)} socket${clash.sockets.length === 1 ? '' : 's'} ${clash.sockets.join(', ')} ${clash.sockets.length === 1 ? 'is' : 'are'} also given to ${clash.with.join(', ')}. One socket takes one cable: move them, or choose other sockets.`}</Note> : null}
               </>
             ) : null}
           </View>
@@ -255,8 +255,8 @@ export function BoxEditor({ boxId, onClose, onLeaveForStage }: { boxId: SpId; on
                       hint={`${retCarries === 1 ? '1 return' : `${retCarries} returns`} of ${spBoxName(main)} carry ${spBoxName(b)}’s returns.`}
                     />
                     <Small>{`A mix on return 1 of ${spBoxName(b)} reads “${spBoxName(b)} · return 1, via ${spBoxName(main)} · return ${b.retFeed.first}”.`}</Small>
-                    {u?.retFeedPast.length ? <Note tone="warning">{`${spBoxName(main)} has ${main.returns ? `${main.returns} returns` : 'no returns given'}, so return${u.retFeedPast.length === 1 ? '' : 's'} ${u.retFeedPast[0]}${u.retFeedPast.length > 1 ? `–${u.retFeedPast[u.retFeedPast.length - 1]}` : ''} ${u.retFeedPast.length === 1 ? 'does' : 'do'} not exist. Choose returns it has.`}</Note> : null}
-                    {u?.retFeedShort.length ? <Note tone="warning">{`Returns ${b.retFeed.first}–${b.retFeed.last} of ${spBoxName(main)} carry returns 1–${retCarries} of ${spBoxName(b)} only, and something is on ${spBoxName(b)} · return ${u.retFeedShort.join(', ')}. Use more returns of ${spBoxName(main)}, or give it another return.`}</Note> : null}
+                    {u?.retFeedPast.length ? <Note tone="warning">{`${spBoxName(main)} has ${main.returns ? `${main.returns} return${main.returns === 1 ? '' : 's'}` : 'no returns given'}, so return${u.retFeedPast.length === 1 ? '' : 's'} ${u.retFeedPast[0]}${u.retFeedPast.length > 1 ? `–${u.retFeedPast[u.retFeedPast.length - 1]}` : ''} ${u.retFeedPast.length === 1 ? 'does' : 'do'} not exist. Choose returns it has.`}</Note> : null}
+                    {u?.retFeedShort.length ? <Note tone="warning">{`${retCarries === 1 ? `Return ${b.retFeed.first} of ${spBoxName(main)} carries return 1` : `Returns ${b.retFeed.first}–${b.retFeed.last} of ${spBoxName(main)} carry returns 1–${retCarries}`} of ${spBoxName(b)} only, and something is on ${spBoxName(b)} · return ${u.retFeedShort.join(', ')}. Use more returns of ${spBoxName(main)}, or give it another return.`}</Note> : null}
                     {retClash ? <Note tone="warning">{`${spBoxName(main)} return${retClash.rets.length === 1 ? '' : 's'} ${retClash.rets.join(', ')} ${retClash.rets.length === 1 ? 'is' : 'are'} also given to ${retClash.with.join(', ')}. One return carries one thing: give ${retClash.with.length === 1 ? 'it' : 'them'} other returns, or choose other returns here.`}</Note> : null}
                   </>
                 ) : (

@@ -108,7 +108,7 @@ export const GUIDE: MixingGuide = {
       {
         "source": "Chord stabs / pads",
         "cut": "HPF 150–250 Hz; carve 2–4 kHz if competing with hats",
-        "boost": "Band-pass sweeps 300 Hz–3 kHz",
+        "boost": "Usually none; sweep a band-pass filter at 300 Hz–3 kHz for movement",
         "notes": "Dub (echo-heavy remix style) stabs often band-passed around 450 Hz before delay"
       },
       {

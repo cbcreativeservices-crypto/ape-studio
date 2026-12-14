@@ -40,7 +40,7 @@ const pages: LessonPages = {
   placement: {
     title: 'Placement Studio',
     goal: 'Start where we suggest you begin — aimed at where the neck meets the pot, or close in front of the head — then move the mic and see what changes.',
-    credit: { scenarios: [`${P}.place.1`, `${P}.place.2`, `${P}.place.3`, `${P}.rec.2`], interactive: 'twoZones', note: 'Rest the mic, clear of every part, inside two different suggested starting points, and answer the four checks. The worked example alone does not count toward this page — it is there to read.' },
+    credit: { scenarios: [`${P}.place.1`, `${P}.place.2`, `${P}.place.3`, `${P}.rec.2`], interactive: 'twoZones', note: 'Rest the mic, clear of every part, inside two different suggested starting points, and answer the four checks. The worked example alone does not count toward this module — it is there to read.' },
     takeaway: 'Different starting points are different places for different jobs: the neck junction for a blend, about 3 in from the head’s center or edge for attack and projection. Change one thing at a time, and keep clear of both hands.',
   },
   context: {
@@ -312,7 +312,7 @@ const setupTasks: SetupTask[] = [
 
 const predictions: Lesson['predictions'] = {
   sound: { prompt: 'Before you step through: what moves most of the air on a banjo?', options: ['The strings themselves', 'The head, driven by the bridge', 'The long neck'], after: 'Now go EVENT by EVENT through the pluck (or PLAY ONCE) and watch what each event drives.' },
-  placement: { prompt: 'Predict: you move from the neck junction to about 3 in in front of the head. What changes?', options: ['More attack and head projection', 'More of the room', 'It depends on this banjo'], after: 'Rest the mic in two zones and read what each one suggests you listen for.' },
+  placement: { prompt: 'Predict: you move the mic from the neck junction to about 7.5 cm (3 in) in front of the head. What changes?', options: ['More attack and head projection', 'More of the room', 'It depends on this banjo'], after: 'Rest the mic in two zones and read what each one suggests you listen for.' },
   ...STRINGS_PREDICT,
 };
 

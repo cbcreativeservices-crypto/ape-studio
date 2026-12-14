@@ -48,7 +48,7 @@ export const noThreeToOne = (p: string, page: SourcePageId): MikingScenario => (
   prompt: 'What sets a spaced main pair’s spacing?',
   options: ['The method, the room and listening', 'The 3-to-1 rule: three times the distance', 'The 3-to-1 rule, unless they are cardioids'],
   correct: 'The method, the room and listening',
-  explain: 'The 3-to-1 guideline keeps SEPARATE mics on separate sources from combing. A stereo pair is meant to hear the same ensemble in both mics; its spacing comes from the method, the room and your ears.',
+  explain: 'The 3-to-1 guideline reduces combing between SEPARATE mics on separate sources. A stereo pair is meant to hear the same ensemble in both mics; its spacing comes from the method, the room and your ears.',
   why: {
     'The 3-to-1 rule: three times the distance': 'That guideline keeps separate mics apart; at 3 m from the players it would put the pair 9 m apart. Both mics of a pair hear one ensemble on purpose.',
     'The 3-to-1 rule, unless they are cardioids': 'The pattern does not change it: 3-to-1 is not a rule for one array.',

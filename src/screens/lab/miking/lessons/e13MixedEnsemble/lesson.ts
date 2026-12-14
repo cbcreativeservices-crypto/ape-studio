@@ -34,7 +34,7 @@ const pages: LessonPages = {
   placement: {
     title: 'Placement Studio',
     goal: 'Start from a setup and move the main array yourself — closer, farther, higher — and see what changes for the front and back players and across the width.',
-    credit: { scenarios: ['mix.place.1', 'mix.place.2', 'mix.31', 'mix.rec.2'], interactive: 'twoZones', note: 'Rest the array’s center, clear of the players, in two different suggested starting points, and answer the four checks. The worked example alone does not count toward this page.' },
+    credit: { scenarios: ['mix.place.1', 'mix.place.2', 'mix.31', 'mix.rec.2'], interactive: 'twoZones', note: 'Rest the array’s center, clear of the players, in two different suggested starting points, and answer the four checks. The worked example alone does not count toward this module.' },
     takeaway: 'Change one variable at a time and compare at a consistent level. Closer favors the front players; farther back, more blend and room. The array moves as a unit.',
   },
   context: {
@@ -336,7 +336,7 @@ const symptoms: Symptom[] = [
     options: ['Compare channels; reduce or move a support', 'Boost the low end on the bus until it fills', 'Add a sub to the recording mix'],
     correct: 'Compare channels; reduce or move a support',
     explain: 'Hollow lows are often a support combing with the main array: compare each channel, then lower or move the support.',
-    why: { 'Boost the low end on the bus until it fills': 'A boost cannot fill a comb notch.', 'Add a sub to the recording mix': 'A loudspeaker does not fix a combing in the capture.' },
+    why: { 'Boost the low end on the bus until it fills': 'A boost cannot fill a comb notch.', 'Add a sub to the recording mix': 'A loudspeaker does not fix comb filtering in the recording.' },
   },
   {
     id: 'mix.s.clip',

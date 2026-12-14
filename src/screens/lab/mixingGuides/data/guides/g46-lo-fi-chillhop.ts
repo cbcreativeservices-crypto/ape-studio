@@ -344,7 +344,7 @@ export const GUIDE: MixingGuide = {
   "references": [
     "Nujabes, “Aruarian Dance”, 2004",
     "Nujabes feat. Cise Starr & Akin, “Feather”, 2005",
-    "J Dilla, Donuts, 2006",
+    "J Dilla, “Donuts” (album), 2006",
     "Madvillain, Madvillainy, 2004",
     "Knxwledge, Hud Dreems, 2015",
     "Tomppabeats, Harbor LP, 2016",

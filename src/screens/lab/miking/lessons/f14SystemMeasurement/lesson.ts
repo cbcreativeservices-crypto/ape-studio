@@ -47,7 +47,7 @@ const pages: LessonPages = {
   placement: {
     title: 'Placement Studio',
     goal: 'Start from a setup and move the measurement mic yourself — on the axis and off it, close to the woofer, at seats across the venue, at the studio’s listening position and beside it.',
-    credit: { scenarios: ['sy.place.1', 'sy.place.2', 'sy.place.3', 'sy.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of everything, in two different suggested starting points, and answer the four checks. The worked example alone does not count toward this page.' },
+    credit: { scenarios: ['sy.place.1', 'sy.place.2', 'sy.place.3', 'sy.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of everything, in two different suggested starting points, and answer the four checks. The worked example alone does not count toward this module.' },
     takeaway: 'Keep the radius when you change the angle; sample every region whose sound matters, at an ear height; one chair is not the room. Write the source, the position and the aim for every trace.',
   },
   context: {
@@ -111,7 +111,7 @@ const scenarios: MikingScenario[] = [
     correct: 'Each region can sound different',
     explain: 'Distance, angle and boundaries change from region to region. Sample every region whose sound matters, and name the regions you did not sample.',
     why: {
-      'One middle seat stands for the rest': 'The middle is one place; the front and the back can differ in level and in tone.',
+      'One middle seat stands for the rest': 'The middle is one place; the front and the back can differ in level and in frequency balance.',
       'The method needs exactly three mics': 'Three is a sensible start, not a standard count: deep or wide rooms need more.',
     },
   },
@@ -190,7 +190,7 @@ const scenarios: MikingScenario[] = [
   {
     id: 'sy.rec.1',
     page: 'microphone',
-    prompt: 'FROM EARLIER · A front seat hears the fill before the louder main. Which arrival is the fill’s?',
+    prompt: 'FROM EARLIER · The sub is muted. A front seat hears the fill before the louder main. Which arrival is the fill’s?',
     options: ['The first one', 'The strongest one', 'The last one'],
     correct: 'The first one',
     explain: 'The fill is nearer, so its sound arrives first, even though the main is louder. The strongest arrival here is the main.',
@@ -203,12 +203,12 @@ const scenarios: MikingScenario[] = [
     id: 'sy.place.1',
     page: 'placement',
     prompt: 'From the axis to 30° off it: what stays the same?',
-    options: ['The radius, the height and the drive', 'Only the drive level, so they compare', 'Nothing: each angle has its radius'],
+    options: ['The radius, the height and the drive', 'Only the drive level, so they compare', 'Nothing: each angle has its own radius'],
     correct: 'The radius, the height and the drive',
     explain: 'Hold the radius and the source state fixed while the angle changes, so the difference belongs to the angle.',
     why: {
       'Only the drive level, so they compare': 'A new radius as well as a new angle makes two changes at once.',
-      'Nothing: each angle has its radius': 'Change one thing at a time: the angle, at the same radius.',
+      'Nothing: each angle has its own radius': 'Change one thing at a time: the angle, at the same radius.',
     },
   },
   {

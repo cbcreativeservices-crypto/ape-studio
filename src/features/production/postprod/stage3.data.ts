@@ -210,7 +210,7 @@ export const STAGE3_SESSION: StageDef = {
     {
       sectionId: "naming",
       title: "Naming and Versions",
-      intro: "The rules that stop a folder filling with files whose names are opinions.",
+      intro: "The rules that keep a folder from filling with files whose names are opinions.",
       fields: [
         {
           fieldId: "naming_rule",
@@ -556,6 +556,6 @@ export const STAGE3_SESSION: StageDef = {
       ]
     },
     passWhen: "Sync is checked at the end of the longest file; the drift is diagnosed as something other than unknown; the correction matches the cause, which means the steadily drifting backup is stretched, resampled or reconformed rather than moved or accepted; every row in the synchronization table has a method that is no longer manual-only and a hold state that is no longer unchecked; and a real synchronization source is recorded alongside the manual one.",
-    debrief: "Three sources, three different problems, and only one of them was the one anybody noticed. The backup recorder was free-running, so it drifts — and moving it, which is what had already been done, lines up the moment you are looking at and leaves every other moment wrong. That is why the diagnosis has to come before the cure. The remote guest's file was never checked at the tail at all. It is at a different sample rate: left unconverted, it plays at the wrong speed and pitch, so it is converted once to the session rate. It was also made on the guest's own clock, so even converted it can drift like the backup, and only a check at the end shows that. A slow, steady slide comes from free-running clocks, like the backup recorder's. And the main multitrack, the one with timecode, needed nothing. Notice that the fix for all of this was available in stage 2, where somebody could have decided the conversion policy once. Post-production problems are very rarely where you find them."
+    debrief: "Three sources, two different problems, and only one of them had been noticed. The backup recorder was free-running, so it drifts — and moving it, which is what had already been done, lines up the moment you are looking at and leaves every other moment wrong. That is why the diagnosis has to come before the cure. The remote guest's file was never checked at the tail at all. It is at a different sample rate: left unconverted, it plays at the wrong speed and pitch, so it is converted once to the session rate. It was also made on the guest's own clock, so even converted it can drift like the backup, and only a check at the end shows that. A slow, steady slide comes from free-running clocks, like the backup recorder's. And the main multitrack, the one with timecode, needed nothing. Notice that the fix for all of this was available in stage 2, where somebody could have decided the conversion policy once. Post-production problems are very rarely where you find them."
   }
 };

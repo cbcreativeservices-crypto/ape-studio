@@ -255,7 +255,7 @@ export function Mod6Loudness({ onAnswered }: ModuleProps) {
               <SectionTitle>TRANSLATION CHECKS</SectionTitle>
               <Card>
                 <Point title="Headphones, small speakers, a car, a phone">Each reveals something the room did not: a bass decision, a width decision, a vocal that disappears. They are translation CHECKS — observations to carry back to the accurate room, where the decision is made.</Point>
-                <Point title="Not substitutes">None of them replaces an accurate monitoring room. A master "fixed" on earbuds is a master mixed for earbuds.</Point>
+                <Point title="Not substitutes">None of them replaces an accurate monitoring room. A master "fixed" on earbuds is a master made only for earbuds.</Point>
               </Card>
               <Body>The AES and ITU material on loudness treats measurement and normalization as part of production and distribution practice, not as a single universal target. That is the stance this lab takes too.</Body>
             </>

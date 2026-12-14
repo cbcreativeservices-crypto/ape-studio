@@ -378,8 +378,8 @@ export function spReview(p: SpProject): SpIssue[] {
           key: 'returns-short',
           rule: 'returns-short',
           level: 'ask',
-          text: `${wanting.length} mixes need ${need} returns${stereo}, and the stage boxes have ${have}. Set some mixes to come from the console (for example, an in-ear transmitter at a monitor console beside the stage), or add a box with more returns.`,
-          packetText: `${wanting.length} mixes need ${need} returns${stereo}, and the stage boxes listed have ${have}.`,
+          text: `${wanting.length === 1 ? '1 mix needs' : `${wanting.length} mixes need`} ${need} returns${stereo}, and the stage boxes have ${have}. Set ${wanting.length === 1 ? 'it' : 'some mixes'} to come from the console (for example, an in-ear transmitter at a monitor console beside the stage), or add a box with more returns.`,
+          packetText: `${wanting.length === 1 ? '1 mix needs' : `${wanting.length} mixes need`} ${need} returns${stereo}, and the stage boxes listed have ${have}.`,
           area: 'monitors',
           target: { kind: 'mix', id: first.id },
           actions: ['edit'],
@@ -426,7 +426,7 @@ export function spReview(p: SpProject): SpIssue[] {
   for (const m of p.mixes) {
     const devs = p.devices.filter((d) => d.mixId === m.id);
     if (m.recipients.length && !devs.length) {
-      add({ key: `mixdev:${m.id}`, rule: 'mix-no-device', level: 'ask', text: `${m.code}${m.name ? ` ${m.name}` : ''} has no device on it. Through what do they hear it?`, area: 'monitors', target: { kind: 'mix', id: m.id }, actions: ['edit'] });
+      add({ key: `mixdev:${m.id}`, rule: 'mix-no-device', level: 'ask', text: `${m.code}${m.name ? ` ${m.name}` : ''} has no device on it. Is it heard on a wedge, in-ears or something else?`, area: 'monitors', target: { kind: 'mix', id: m.id }, actions: ['edit'] });
     } else if (m.delivery === 'wireless-iem' && devs.length && !devs.some((d) => d.type === 'iem-tx')) {
       add({ key: `mixtx:${m.id}`, rule: 'wireless-no-transmitter', level: 'ask', text: `${m.code}${m.name ? ` ${m.name}` : ''} is wireless in-ear, and no transmitter is listed for it.`, area: 'monitors', target: { kind: 'mix', id: m.id }, actions: ['edit'] });
     }

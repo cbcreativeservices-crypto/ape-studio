@@ -3,7 +3,7 @@
  * family's zone kinds (lessons/shared/sax/saxZones.ts; research
  * tenor_sax/SOURCES.md and alto_sax/SOURCES.md §2):
  *
- *   ts.above     a few inches above the bell, aimed at the sound holes (the
+ *   ts.above     a few inches above the bell, aimed at the tone holes (the
  *                worked example);
  *   ts.into      a few inches from and into the bell — bright, isolated;
  *   ts.holes     a few inches from the sound holes — warm, key noise;
@@ -23,7 +23,7 @@ const F = TENOR_SAX;
 
 export const TENOR_ZONES: DocumentedZone[] = [
   saxZone(F, 'above', 'ts.above', {
-    label: 'A few centimeters above the bell, aimed at the sound holes',
+    label: 'A few centimeters above the bell, aimed at the tone holes',
     band: 'Try about 5–10 cm (2–4 in) above the bell rim, aimed down across the body at the sound holes — a natural place to begin, hearing the bell and the holes together.',
     tendency: 'A natural blend of the bell and the body. Move it toward the bell for focus, or across the body to soften it; the tenor’s honk lives near the bell.',
     checks: ['The bell’s swing as the player moves', 'The lowest and the highest notes the part uses', 'Key noise as the fingers work'],
@@ -54,7 +54,7 @@ export const TENOR_ZONES: DocumentedZone[] = [
   }),
   saxZone(F, 'shoulder', 'ts.shoulder', {
     label: 'Over the player’s shoulder',
-    band: 'In a good room, try a mic about 15–30 cm from the player’s right ear, above and a little behind the shoulder, looking down at the horn — the sound the player hears.',
+    band: 'In a good room, try a mic about 15–30 cm (6–12 in) from the player’s right ear, above and a little behind the shoulder, looking down at the horn — the sound the player hears.',
     tendency: 'The tenor as the player hears it: rounder and more blended, with more of the room. A creative choice for a quiet room, not an accurate audience view.',
     checks: ['The player’s head and movement — nothing within reach', 'Breath and mouth noise', 'How much room it brings'],
   }),

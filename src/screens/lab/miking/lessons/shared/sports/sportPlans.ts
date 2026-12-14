@@ -361,8 +361,8 @@ function basketball(): VenueScene {
     targets: [],
     marks: [],
     badges: [
-      { id: 'b0', label: 'the basket, rim, net and backstop', short: 'APPROVAL ONLY', p: p2(1.2, W / 2), kind: 'approvalOnly' },
-      { id: 'b1', label: 'the basket, rim, net and backstop', short: 'APPROVAL ONLY', p: p2(L - 1.2, W / 2), kind: 'approvalOnly' },
+      { id: 'b0', label: 'the basket, rim, net and backboard', short: 'APPROVAL ONLY', p: p2(1.2, W / 2), kind: 'approvalOnly' },
+      { id: 'b1', label: 'the basket, rim, net and backboard', short: 'APPROVAL ONLY', p: p2(L - 1.2, W / 2), kind: 'approvalOnly' },
     ],
     barriers: [],
     frame: { x0: -6, y0: -9, x1: L + 6, y1: W + 8 },

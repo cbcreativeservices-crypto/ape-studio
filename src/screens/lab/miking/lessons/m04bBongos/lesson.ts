@@ -42,7 +42,7 @@ const pages: LessonPages = {
   placement: {
     title: 'Placement Studio',
     goal: 'Start where we suggest you begin — one mic between the heads, or a spot or clip-on per drum — clear of every finger stroke; then move the mic and see what changes.',
-    credit: { scenarios: ['bg.place.1', 'bg.place.2', 'bg.place.3', 'bg.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of every part, inside two different suggested starting points, and answer the four checks. The worked example alone does not count toward this page — it is there to read.' },
+    credit: { scenarios: ['bg.place.1', 'bg.place.2', 'bg.place.3', 'bg.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of every part, inside two different suggested starting points, and answer the four checks. The worked example alone does not count toward this module — it is there to read.' },
     takeaway: 'There is no set bongo distance: “just above” means safely clear of the hands, then listen. Move toward the weaker drum, back off to blend — one change at a time.',
   },
   context: {
@@ -139,7 +139,7 @@ const scenarios: MikingScenario[] = [
   {
     id: 'bg.rec.1',
     page: 'microphone',
-    prompt: 'FROM EARLIER · Two ideal heads of the same material at the same tension: one is 20 % wider than the other. How do its shapes compare?',
+    prompt: 'FROM EARLIER · Two ideal heads of the same material at the same tension: one is 20 % wider than the other. How does the wider head’s pitch compare?',
     options: ['About 1.2 times lower: pitch follows 1 ÷ diameter', 'About 1.2 times higher: a bigger head rings harder', 'The same: a head’s size does not change its pitch'],
     correct: 'About 1.2 times lower: pitch follows 1 ÷ diameter',
     explain: 'Pitch scales with 1 ÷ diameter at the same tension, so a head 1.2 times wider sits about 1.2 times lower — like the hembra against the macho here. Real pairs are tuned apart by the player, so ask.',
@@ -484,7 +484,7 @@ const orderTasks: OrderTask[] = [
     page: 'practice',
     prompt: 'Tap the steps of a one-mic setup in the order you would do them.',
     steps: [
-      { text: 'Ask the player: which drum leads, seated or on a stand, from which sides the hands come?', early: 'Start with the player and the drums.' },
+      { text: 'Ask the player: which drum leads, seated or on a stand, and which sides the hands come from', early: 'Start with the player and the drums.' },
       { text: 'Choose a mic whose pattern, power, size and mount suit the pair and the show', early: 'Choose the mic once you know the part and the setup.' },
       { text: 'Have the player stop; mount the mic; check clearance from fingers, palms and legs', early: 'You need a chosen mic before you can mount it.' },
       { text: 'Mute the outputs and lower monitoring; then switch phantom if it is needed', early: 'Power comes after the mic is mounted and its cable connected — with the outputs muted first.' },
@@ -511,7 +511,7 @@ const setupTasks: SetupTask[] = [
       { id: 'a', label: 'One compact dynamic between the heads, just above them, aimed down', ok: true, power: 'none', feedback: 'A suggested starting point: both drums on one channel; a dynamic needs no phantom.' },
       { id: 'b', label: 'Two small condensers as a coincident pair above the drums', ok: true, power: 'phantom', feedback: 'An image of the pair with little arrival difference; phantom is available. Check it in mono.' },
       { id: 'c', label: 'A clip-on condenser at each rim, with the player’s OK', ok: true, power: 'phantom', feedback: 'Independent control in little space; it needs the phantom power this input has.' },
-      { id: 'd', label: 'A mic under the pair, between the player’s knees', ok: false, power: 'none', feedback: 'That is where the legs move — and an unsupported bottom mount. Keep the space clear.' },
+      { id: 'd', label: 'A mic under the pair, between the player’s knees', ok: false, power: 'none', feedback: 'That is where the legs move, and there is no safe way to mount a mic there. Keep the space clear.' },
       { id: 'e', label: 'A mic just above the macho, inside the finger path', ok: false, power: 'none', feedback: 'Inside the hand path: the mic would be struck.' },
     ],
     reasons: [DOC_REASON, CLEAR_REASON, POWER_REASON, { id: 'r.room', label: 'In a quiet room, a little distance can blend both drums', role: 'optional', feedback: 'A fair studio reason.' }, BRAND_REASON, BASS_REASON],
@@ -708,7 +708,7 @@ export const M04B_LESSON: HandLesson = {
     variantKey: 'SETUP',
     figure: { view: 'top', badge: 'A pair of bongos — 7¼ and 8⅝ in — seen from above, the player at the left', label: 'Top view of a pair of bongos: the smaller macho on the player’s left and the larger hembra on the right, rawhide heads in chrome rims, joined by a wooden center block.' },
     partsBadge: 'A pair of bongos · tap a part to name it',
-    partsPrompt: 'Tap any part — or step through PART — to see what it is and what it does. Switch SETUP between the knees and a stand. There is nothing to answer on this page.',
+    partsPrompt: 'Tap any part — or step through PART — to see what it is and what it does. Switch SETUP between the knees and a stand. There is nothing to answer on this step.',
     partsNote: 'The fingers strike the heads; the open lower ends let out part of the sound near the legs or the stand. The next page shows how.',
     soundBadge: 'The order of events, not their speed · head motion drawn much larger than it really is · silent',
     faceLabel: 'the hembra head',

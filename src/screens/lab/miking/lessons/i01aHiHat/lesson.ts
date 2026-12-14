@@ -50,7 +50,7 @@ const pages: LessonPages = {
   placement: {
     title: 'Placement Studio',
     goal: 'Start where we suggest you begin — above the top cymbal, on the side away from the snare, clear of the stick and the air at the edges — then move the mic and see what changes.',
-    credit: { scenarios: ['hh.place.1', 'hh.place.2', 'hh.place.3', 'hh.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of every part, inside two different suggested starting points (change MIC for the others), and answer the four checks. The worked example alone does not count toward this page.' },
+    credit: { scenarios: ['hh.place.1', 'hh.place.2', 'hh.place.3', 'hh.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of every part, inside two different suggested starting points (change MIC for the others), and answer the four checks. The worked example alone does not count toward this module.' },
     takeaway: 'A suggested zone is a place to begin, measured from the top cymbal — not a rule. Height, the spot over the plate and the angle are separate things to try; the snare stays off the mic’s front, and clearance comes first.',
   },
   context: {
@@ -325,11 +325,11 @@ const scenarios: MikingScenario[] = [
     id: 'hh.mix.3',
     page: 'practice',
     prompt: 'MIXED · Short of channels, you angle the snare mic a little toward the hats. What do you trade?',
-    options: ['One channel for both, with less control over each', 'Nothing: both drums keep their own separate faders', 'The snare’s sound, which no mic can catch this way'],
+    options: ['One channel for both, with less control over each', 'Nothing: the snare and the hats keep separate faders', 'The snare’s sound, which no mic can catch this way'],
     correct: 'One channel for both, with less control over each',
     explain: 'One mic angled toward both covers the snare and the hats on one channel — their balance is set by the aim, not a fader. Aiming the snare mic’s null at the hats is the other way, when you want them apart.',
     why: {
-      'Nothing: both drums keep their own separate faders': 'One mic is one fader. The aim sets their balance.',
+      'Nothing: the snare and the hats keep separate faders': 'One mic is one fader. The aim sets their balance.',
       'The snare’s sound, which no mic can catch this way': 'The snare mic still hears the snare well — a little more hat comes with it.',
     },
   },
@@ -370,7 +370,7 @@ const predictions: Lesson['predictions'] = {
   sound: { prompt: 'Before you step through: with the pedal down, the stick strikes the top cymbal. How long does the pair ring?', options: ['Briefly — the cymbals hold each other', 'As long as a crash rings', 'It depends only on the stick'], after: 'Now go EVENT by EVENT through the stroke (or PLAY ONCE), then switch SETUP to open the pair.' },
   microphone: { prompt: 'Before you move anything: where will a supercardioid pick up LEAST?', options: ['Straight behind it (180°)', 'Toward the rear, off to one side', 'At its sides (90°)'], after: 'Now sweep SOURCE ANGLE around the back and watch PICKUP.' },
   placement: { prompt: 'Predict: you slide the mic’s aim from the edge toward the cup. What changes?', options: ['More of the lower tones', 'More of the high overtones', 'It depends on these hats'], after: 'Rest the mic in two zones and read what each one suggests you listen for.' },
-  context: { prompt: 'The mic under the hats points up. Where will a supercardioid reject the floor monitor best?', options: ['Straight below the mic', 'Below, off to one side', 'Level with the mic'], after: 'Now turn the mic with AIM (or change PATTERN) and watch IN REJECTION.' },
+  context: { prompt: 'The mic under the hats points up. Where will a supercardioid reject the floor monitor best?', options: ['Straight below the mic', 'Below, off to one side', 'Level with the mic'], after: 'Now turn the mic with AIM (or change PATTERN) and watch REJECTION.' },
   twoMic: { prompt: 'If you flip the under mic’s polarity, what happens to the delay Δt?', options: ['It gets longer', 'It stays the same', 'It goes to zero'], after: 'Flip MIC B POLARITY both ways, then move a mic. Watch which readout each action changes.' },
 };
 

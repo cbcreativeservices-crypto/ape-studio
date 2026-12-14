@@ -128,7 +128,7 @@ export function PMicOnIt({ lesson, art, variant, startFrom }: PageProps) {
           {setup ? (
             <Body>{`${setup.role === 'more' ? 'Where it starts' : roleWords(setup)}: ${setup.title}.${zone && typeFits ? ` ${zone.band}` : ''}`}</Body>
           ) : (
-            <Note>None of this lesson’s starting points uses this type here — try another TYPE, or another setup of the instrument on the setups page.</Note>
+            <Note>None of this lesson’s starting points uses this type here — try another TYPE, or another setup of the instrument in module 2.</Note>
           )}
         </>
       ),

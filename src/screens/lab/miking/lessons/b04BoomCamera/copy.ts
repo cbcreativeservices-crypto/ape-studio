@@ -20,7 +20,7 @@ const BASE = standingVoiceCopy({
   liveZone: 'b4.above',
   pairA: 'b4.above',
   pairB: { p: { x: 0, y: 0, z: 0 }, az: 0, el: 0 },
-  practice: { gain: 'b4.prac.gain', second: 'b4.prac.3', mixed: ['b4.mix.1', 'b4.mix.2', 'b4.mix.3'], mixedIntro: 'Three cards from earlier pages, mixed: the frame line, the two talkers, and polarity versus delay.' },
+  practice: { gain: 'b4.prac.gain', second: 'b4.prac.3', mixed: ['b4.mix.1', 'b4.mix.2', 'b4.mix.3'], mixedIntro: 'Three cards from earlier modules, mixed: the frame line, the two talkers, and polarity versus delay.' },
   before: [
     { title: 'ASK FOR THE WIDEST FRAME', text: 'Before any mic: ask the camera operator for the widest active frame, every camera angle, the reframes and the moves, and where the light and its shadows fall. Mark the speaking places and the turns. Then choose the closest safe place those allow — and check the picture there.' },
     { title: 'THE STAND AND THE POLE', text: `${SAFETY.overPeople} ${SAFETY.rigged}` },

@@ -28,7 +28,7 @@ export const F04_ZONES: DocumentedZone[] = [
   foleyZone({
     id: 'f04.side',
     label: 'Off to the side, outside the splash',
-    band: `A suggested start: an airborne mic off to one side of the basin, outside the marked splash by at least 30 cm — about ${((SPLASH + 300) / 1000).toFixed(1)}–1.1 m from the water’s entry — aimed at the entry.`,
+    band: `A suggested start: an airborne mic off to one side of the basin, outside the marked splash by at least 30 cm (12 in) — about ${((SPLASH + 300) / 1000).toFixed(1)}–1.1 m (2.6–3.6 ft) from the water’s entry — aimed at the entry.`,
     kind: 'trial',
     src: 'DS-BRY',
     quote: 'Stand moved "off to one side"',

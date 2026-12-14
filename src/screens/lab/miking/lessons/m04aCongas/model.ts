@@ -156,7 +156,7 @@ export const CONGA_ZONES: DocumentedZone[] = [
   {
     id: 'cg.pair',
     label: 'A matched pair over the set, each mic between two drums',
-    band: 'Start each mic about 15–60 cm (6 in–2 ft) above the heads, over a gap — one between the tumba and the conga, one between the conga and the quinto — the same distance from the drums either side, aimed down.',
+    band: 'Start each mic about 15–60 cm (6 in–2 ft) above the heads, over a gap — one between the tumba and the conga, one between the conga and the quinto — the same distance from the drum on each side, aimed down.',
     kind: 'trial',
     src: 'RM-CONGA',
     quote: 'I typically use a matched pair of microphones to record a two- or three-drum setup.',

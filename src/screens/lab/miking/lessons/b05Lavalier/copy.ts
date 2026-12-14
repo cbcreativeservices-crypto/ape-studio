@@ -21,7 +21,7 @@ const BASE = standingVoiceCopy({
   liveZone: 'b5.hsCard',
   pairA: 'b5.headset',
   pairB: { p: { x: 0, y: 0, z: 0 }, az: 0, el: 0 },
-  practice: { gain: 'b5.prac.gain', second: 'b5.prac.3', mixed: ['b5.mix.1', 'b5.mix.2', 'b5.mix.3'], mixedIntro: 'Three cards from earlier pages, mixed: the head turn, the loops, and polarity versus delay.' },
+  practice: { gain: 'b5.prac.gain', second: 'b5.prac.3', mixed: ['b5.mix.1', 'b5.mix.2', 'b5.mix.3'], mixedIntro: 'Three cards from earlier modules, mixed: the head turn, the loops, and polarity versus delay.' },
   before: [
     { title: 'ASK FIRST — CONSENT AND COMFORT', text: `${SAFETY.consent} ${SAFETY.remove}` },
     { title: 'WARDROBE AND SKIN', text: `${SAFETY.wardrobe} ${SAFETY.skin}` },

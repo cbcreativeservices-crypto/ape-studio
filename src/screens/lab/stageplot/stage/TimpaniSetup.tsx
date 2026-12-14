@@ -23,7 +23,7 @@ export function TimpaniSetup({ value, onChange }: { value: SpTimpaniSetup; onCha
           { value: 'german', label: 'GERMAN' },
         ]}
         onChange={onChange}
-        hint={`${SP_TIMPANI_SETUP_WORDS[value]} Ask the timpanist which setup they play: the drums are set where the player's hands expect them.`}
+        hint={`${SP_TIMPANI_SETUP_WORDS[value]} Ask the timpanist which setup they play: the drums are set where the player’s hands expect them.`}
       />
     </View>
   );

@@ -307,7 +307,7 @@ const SPEC: HandSpec = {
     gainId: 'tb.prac.gain',
     secondId: 'tb.prac.3',
     mixIds: ['tb.mix.1', 'tb.mix.2', 'tb.mix.3'],
-    mixIntro: 'Three cards from earlier pages, mixed: what a distance needs, what a null can promise, and polarity versus delay.',
+    mixIntro: 'Three cards from earlier modules, mixed: what a distance needs, what a null can promise, and polarity versus delay.',
     sheetNote: 'For a real tonbak and player, with their agreement. Write tendencies in words — what you heard, not a promised result.',
   },
 };

@@ -157,7 +157,7 @@ export function QuickCheckCard({ items, journey }: { items: readonly DiagnosticI
         {gradedP ? (
           <View style={[styles.result, { borderColor: colors.hairline }]}>
             <Text style={[styles.resultHead, { color: colors.textSecondary }]}>{`PRACTICE · ${gradedP.right} RIGHT · ${gradedP.total - gradedP.right} MISSED`}</Text>
-            <Text style={styles.resultText}>Practice only — it does not change your first try or what it opened.</Text>
+            <Text style={styles.resultText}>Practice only: it does not change your first try.</Text>
             <View style={styles.row}>
               <Go label="PRACTICE AGAIN" onPress={() => setPractice({})} />
               <Go label="DONE PRACTICING" onPress={() => setPractice(null)} />
@@ -183,7 +183,7 @@ export function QuickCheckCard({ items, journey }: { items: readonly DiagnosticI
   const graded = answered === items.length ? res ?? gradeQuickCheck(items, picks) : null;
   return (
     <View style={{ gap: 10 }}>
-      <Text style={styles.note}>{`QUICK CHECK · ${items.length} questions on the first two modules · your FIRST TRY is the one that counts · to pass: at most ${items.length - QUICK_CHECK_PASS} missed, with the safety question right. It opens the activities; it does not credit any module.`}</Text>
+      <Text style={styles.note}>{`QUICK CHECK · ${items.length} questions on the first two modules · your FIRST TRY is the one that counts · to pass: at most ${items.length - QUICK_CHECK_PASS} missed, with the safety question right. Every module is open either way; the check does not credit any module.`}</Text>
       {items.map((it, i) => (
         <QuickItem
           key={it.id}

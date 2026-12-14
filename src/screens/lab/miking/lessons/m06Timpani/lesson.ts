@@ -41,7 +41,7 @@ const pages: LessonPages = {
   placement: {
     title: 'Placement Studio',
     goal: 'Start where we suggest you begin — a shared spot about 1 m above the heads, or a closer one on the conductor’s side — clear of the mallets and the sightline, then move the mic and see what changes.',
-    credit: { scenarios: ['tp.place.1', 'tp.place.2', 'tp.place.3', 'tp.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of every part, inside two different suggested starting points (switch SET to try the four-drum pairs), and answer the four checks. The worked example alone does not count toward this page.' },
+    credit: { scenarios: ['tp.place.1', 'tp.place.2', 'tp.place.3', 'tp.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of every part, inside two different suggested starting points (switch SET to try the four-drum pairs), and answer the four checks. The worked example alone does not count toward this module.' },
     takeaway: 'A suggested zone is a place to begin, measured from the heads — not a rule, and not a safety clearance. The number of drums is not a required number of mics.',
   },
   context: {
@@ -162,7 +162,7 @@ const scenarios: MikingScenario[] = [
   {
     id: 'tp.mic.3',
     page: 'microphone',
-    prompt: 'The channel you are given has no phantom power. Which of this page’s mics can you use?',
+    prompt: 'The channel you are given has no phantom power. Which of this module’s mics can you use?',
     options: ['The small dynamic: it needs no power to work', 'The small condenser, if it sits higher above the drums', 'Either one, as long as the channel gain is turned up'],
     correct: 'The small dynamic: it needs no power to work',
     explain: 'Dynamic mics need no power. The small condenser needs phantom power wherever it is placed.',

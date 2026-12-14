@@ -391,7 +391,7 @@ export const NEUTRAL_COPY: LessonCopy = {
     learn: [],
     warn: 'Judge the pair by ear, in mono, at matched levels.',
   },
-  practice: { gain: '', second: '', mixed: [], mixedIntro: 'Cards from earlier pages, mixed.' },
+  practice: { gain: '', second: '', mixed: [], mixedIntro: 'Cards from earlier modules, mixed.' },
   words: DRUM_WORDS,
 };
 

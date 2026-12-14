@@ -801,7 +801,7 @@ export function makeStringSoundPage(built: BuiltGuitarModel, opts: { membrane?: 
               swing={swing}
               pFrac={pFrac}
               endWords={ends}
-              label={`One string between its two fixed ends, in shape ${shapeN}: ${shapeN - 1} still points. Under the ${C.sound.strikerPhrase}, ${pick.label.toLowerCase()}, the string moves ${sharePct} percent of this shape's peak.`}
+              label={`One string between its two fixed ends, in shape ${shapeN}: ${shapeN - 1} still point${shapeN - 1 === 1 ? '' : 's'}. Under the ${C.sound.strikerPhrase}, ${pick.label.toLowerCase()}, the string moves ${sharePct} percent of this shape's peak.`}
             />
           ),
           badge: 'A simplified picture: one ideal string, fixed at both ends · motion drawn larger',

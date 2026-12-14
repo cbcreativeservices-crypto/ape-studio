@@ -323,7 +323,7 @@ export function wurliZones(): DocumentedZone[] {
       box: { min: { x: -2000, y: W.caseTopY - 220, z: -400 }, max: { x: 0, y: W.caseBottomY, z: 400 }, prov: ill('about the lid’s height and within the case’s width: the lab’s band') },
       aim: { maxOffAxis: 30, prov: ill('facing the instrument: ±30° is the lab’s tolerance') },
       start: { p: { x: W.caseBackX - 750, y: W.caseTopY - 40, z: 0 }, az: 180, el: 0 },
-      tendency: 'The whole instrument and the room together — the speakers face the player, so this hears more case and room than speaker. Studio only, when the room helps; blend it under the close mic and check in mono.',
+      tendency: 'The whole instrument and the room together — the speakers face the player, so this hears more case and room than speaker. Studio only, when the room helps; mix it in quieter than the close mic and check in mono.',
       checks: ['The room is worth hearing', 'Key and pedal noise', 'The pair in mono with the close mic'],
     },
   ];

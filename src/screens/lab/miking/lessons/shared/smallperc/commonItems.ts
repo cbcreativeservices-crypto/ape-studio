@@ -58,7 +58,7 @@ export function slowMeter(w: SpWords, page: SourcePageId = 'microphone', id = `$
   return {
     id,
     page,
-    prompt: `The channel meter looks modest, but ${w.the}’s accents distort. Why can that happen?`,
+    prompt: `The channel meter looks modest, but the accents on ${w.the} distort. Why can that happen?`,
     options: ['A slow meter can miss the brief peaks that overload the input', 'The mic distorts because the level shown on the meter is too low', 'A modest reading means the mic is faulty somewhere inside'],
     correct: 'A slow meter can miss the brief peaks that overload the input',
     explain: 'Hand percussion makes very brief peaks; a slow, averaging meter can read low while they overload the input. Watch a PEAK meter and set gain from the loudest real accent.',
@@ -73,7 +73,7 @@ export function noPhantom(w: SpWords, page: SourcePageId = 'microphone', id = `$
   return {
     id,
     page,
-    prompt: 'The channel you are given has no phantom power. Which of this page’s mics can you use?',
+    prompt: 'The channel you are given has no phantom power. Which of this module’s mics can you use?',
     options: ['The small dynamic: it needs no power to work', 'The small condenser, if it sits a little farther back', 'Either one, as long as the channel gain is turned up'],
     correct: 'The small dynamic: it needs no power to work',
     explain: 'Dynamic mics need no power. The small condenser needs phantom power wherever it is placed.',
@@ -118,9 +118,9 @@ export function louderIsNotBetter(w: SpWords): MikingScenario {
   return {
     id: `${w.p}.two.4`,
     page: 'twoMic',
-    prompt: `You flip mic B’s polarity and ${w.the} suddenly sounds fuller; the sum reads 3 dB louder. What do you conclude?`,
-    options: ['Not yet: match the levels, then compare both states again in mono', 'Inverted is the better setting, so keep it that way for the whole session', 'Normal polarity was wrong, because it was the quieter of the two'],
-    correct: 'Not yet: match the levels, then compare both states again in mono',
+    prompt: `You flip mic B’s polarity and suddenly hear a fuller sound from ${w.the}; the sum reads 3 dB louder. What do you conclude?`,
+    options: ['Nothing yet: match the levels, then compare both states again in mono', 'Inverted is the better setting, so keep it that way for the whole session', 'Normal polarity was wrong, because it was the quieter of the two'],
+    correct: 'Nothing yet: match the levels, then compare both states again in mono',
     explain: 'A louder version almost always sounds “better” at first. Compare at matched level, in mono and with the whole arrangement, before you decide.',
     why: {
       'Inverted is the better setting, so keep it that way for the whole session': 'A louder version almost always sounds better at first. Compare at matched level before deciding.',
@@ -177,7 +177,7 @@ export function gainCheck(w: SpWords): MikingScenario {
 export function monoSymptom(w: SpWords): Symptom {
   return {
     id: `${w.p}.s.mono`,
-    observation: `${w.the[0].toUpperCase()}${w.the.slice(1)} turns thin or hollow when the spot and the main mics are combined`,
+    observation: `A thin or hollow sound from ${w.the} when the spot and the main mics are combined`,
     firstChecks: 'Each channel alone, then the sum in mono at matched levels; positions, levels and both polarity states.',
     options: ['Each mic alone, then the mono sum, levels and both polarity states', 'Turn the spot up until the instrument sounds full and solid again in the mix', 'Invert the spot, since a spot is usually the wrong polarity'],
     correct: 'Each mic alone, then the mono sum, levels and both polarity states',
@@ -207,7 +207,7 @@ export function contactSymptom(w: SpWords): Symptom {
 export function feedbackSymptom(w: SpWords): Symptom {
   return {
     id: `${w.p}.s.feedback`,
-    observation: `Feedback starts before ${w.the} is loud enough in the mix`,
+    observation: `Feedback starts before you can get ${w.the} loud enough in the mix`,
     firstChecks: 'Where the wedges and the PA sit against the mic’s real pattern, the stage level, and how many mics are open — before any more gain.',
     options: ['The monitors against the mic’s pattern, stage level, open mics', 'Turn the gain up a little more and hope it settles once the band plays', 'Swap to an omni so the instrument is heard from all sides'],
     correct: 'The monitors against the mic’s pattern, stage level, open mics',

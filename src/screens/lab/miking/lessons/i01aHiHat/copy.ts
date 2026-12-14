@@ -109,7 +109,7 @@ export const HAT_COPY: Partial<LessonCopy> = {
     gain: 'hh.prac.gain',
     second: 'hh.prac.3',
     mixed: ['hh.mix.1', 'hh.mix.2', 'hh.mix.3'],
-    mixedIntro: 'Three cards from earlier pages, mixed: what a distance is measured from, a pattern’s null, and the snare beside the hats.',
+    mixedIntro: 'Three cards from earlier modules, mixed: what a distance is measured from, a pattern’s null, and the snare beside the hats.',
   },
   where: CYM_WHERE,
   viewWords: CYM_VIEW_WORDS,

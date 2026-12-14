@@ -47,7 +47,7 @@ const pages: LessonPages = {
   placement: {
     title: 'Placement Studio',
     goal: 'Start where we suggest you begin — the flute’s close position, between the lip plate and the left hand, off the jet — then compare behind the head and farther in front.',
-    credit: { scenarios: ['pc.place.1', 'pc.place.2', 'pc.place.3', 'pc.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of every part, inside two different suggested starting points, and answer the four checks. The worked example alone does not count toward this page — it is there to read.' },
+    credit: { scenarios: ['pc.place.1', 'pc.place.2', 'pc.place.3', 'pc.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of every part, inside two different suggested starting points, and answer the four checks. The worked example alone does not count toward this module — it is there to read.' },
     takeaway: 'The flute’s starting points are places to begin on a piccolo, not measured optimums. Copy the relationship, test the whole phrase, and keep the capsule out of the jet.',
   },
   context: {
@@ -493,7 +493,7 @@ const copy: Partial<LessonCopy> = {
     figureLabel: 'A piccolo seen from the side.',
     partsBadge: 'A piccolo player from the audience · tap a part to name it',
     partsLooking: { side: 'Front view · from the audience', top: 'Top view · from above' },
-    partsIdle: 'The air jet starts the sound at the small embouchure hole; the short air column rings; the embouchure and the open holes let it out — the next page shows how. The piccolo sits right by the player’s right ear.',
+    partsIdle: 'The air jet starts the sound at the small embouchure hole; the short air column rings; the embouchure and the open holes let it out — the next step shows how. The piccolo sits right by the player’s right ear.',
     variantNotes: { seated: 'SEATED: the same hold at the end of the flute row — the floor and the chair closer to a stand’s base.' },
   },
   placement: {
@@ -570,7 +570,7 @@ const copy: Partial<LessonCopy> = {
     gain: 'pc.prac.gain',
     second: 'pc.prac.3',
     mixed: ['pc.mix.1', 'pc.mix.2', 'pc.mix.3'],
-    mixedIntro: 'Three cards from earlier pages, mixed: what the material tells you, a pattern’s null, and polarity versus delay.',
+    mixedIntro: 'Three cards from earlier modules, mixed: what the material tells you, a pattern’s null, and polarity versus delay.',
   },
   terms: {
     instrument: 'the piccolo',

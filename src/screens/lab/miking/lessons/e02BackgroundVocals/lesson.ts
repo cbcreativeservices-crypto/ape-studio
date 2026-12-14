@@ -41,7 +41,7 @@ const pages: LessonPages = {
   placement: {
     title: 'Placement Studio',
     goal: 'Start from a setup and move the shared mic (or the group mic) yourself — nearer one singer, higher, back — and see what each singer’s distance does to the balance.',
-    credit: { scenarios: ['bv.place.1', 'bv.place.2', 'bv.step', 'bv.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of the singers, in two different suggested starting points, and answer the four checks. The worked example alone does not count toward this page.' },
+    credit: { scenarios: ['bv.place.1', 'bv.place.2', 'bv.step', 'bv.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of the singers, in two different suggested starting points, and answer the four checks. The worked example alone does not count toward this module.' },
     takeaway: 'At a shared mic the singers’ distances are the mix: matched for a blend, the loudest a step back. Move one thing at a time and mark what works on the floor.',
   },
   context: {
@@ -448,7 +448,7 @@ const diagnostic: DiagnosticItem[] = [
     options: ['Their feet, faces and moves', 'The audience’s view of the band', 'The lead singer’s spotlight'],
     correct: 'Their feet, faces and moves',
     explain: 'Stable stands and secured cables so the singers can move without tripping or striking a mic — rehearse the moves and the approach and exit paths.',
-    why: { 'The audience’s view of the band': 'Sight lines matter, but safety is about the singers’ bodies.', 'The lead singer’s spotlight': 'Lighting is not the safety question; the singers’ movement is.' },
+    why: { 'The audience’s view of the band': 'Sightlines matter, but safety is about the singers’ bodies.', 'The lead singer’s spotlight': 'Lighting is not the safety question; the singers’ movement is.' },
   },
   {
     id: 'bv.q.6',
@@ -572,7 +572,7 @@ export const E02_LESSON: EnsembleLesson = {
     learnZones: [
       'What you just did, in words. After our research, the blue zones are where we suggest you begin — for a shared mic, in the middle at the mouths’ height or a little higher; for a group mic over a row, about 0.6–1.2 m (2–4 ft) in front and a little above the heads. Places to start and rehearse, not a best place.',
       'At a shared mic, every centimeter toward one singer is level for that singer: the NEAR / FAR readout is the balance the mic hears. Match the distances, then let the singers do the mixing.',
-      'Change one thing at a time — the height, then the distance — and mark the stand height and the singers’ places on the floor once it works.',
+      'Change one thing at a time — the height, then the distance — and once it works, note the stand height and mark the singers’ places on the floor.',
     ],
   },
 };

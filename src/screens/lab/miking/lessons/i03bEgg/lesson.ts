@@ -43,7 +43,7 @@ const pages: LessonPages = {
   placement: {
     title: 'Placement Studio',
     goal: 'Start where we suggest you begin — about 30–60 cm from the middle of the playing area — then try one egg, two eggs close together and two hands apart, and see what changes.',
-    credit: { scenarios: ['egg.place.1', 'egg.place.2', 'egg.place.3', 'egg.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of every part, inside two different suggested starting points, and answer the four checks. The worked example alone does not count toward this page.' },
+    credit: { scenarios: ['egg.place.1', 'egg.place.2', 'egg.place.3', 'egg.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of every part, inside two different suggested starting points, and answer the four checks. The worked example alone does not count toward this module.' },
     takeaway: 'One mic outside the motion, about 30–60 cm from the middle of the playing area. Two eggs close together: one mic between them. Hands wide apart: perhaps one each — if the arrangement needs it.',
   },
   context: {
@@ -392,7 +392,7 @@ const setupTasks: SetupTask[] = [
     setups: [
       { id: 'a', label: 'One small dynamic aimed between the eggs, a null toward the wedge', ok: true, power: 'none', feedback: 'One mic for two close eggs; a dynamic needs no phantom. Check spill and feedback with the operator.' },
       { id: 'b', label: 'A small dynamic about 30 cm in front of the hands, with a louder egg pair', ok: true, power: 'none', feedback: 'Fair: the source chosen for the setting, a dynamic that needs no phantom.' },
-      { id: 'c', label: 'A small condenser between the eggs', ok: false, power: 'phantom', feedback: 'This input has no phantom power, and this condenser needs it.' },
+      { id: 'c', label: 'A small condenser aimed between the eggs', ok: false, power: 'phantom', feedback: 'This input has no phantom power, and this condenser needs it.' },
       { id: 'd', label: 'An omni in front of the player, to catch both hands', ok: false, power: 'none', feedback: 'On a loud stage an omni hears every monitor and the kit — spill and early feedback.' },
       { id: 'e', label: 'A close mic on each egg, both turned well up', ok: false, power: 'none', feedback: 'Two close mics, turned up, raise the kit spill and the feedback risk.' },
     ],

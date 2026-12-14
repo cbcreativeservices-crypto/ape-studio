@@ -49,7 +49,7 @@ export const F11_COPY: Partial<LessonCopy> = {
     gain: 'mm.prac.gain',
     second: 'mm.prac.3',
     mixed: ['mm.mix.1', 'mm.mix.2', 'mm.mix.3'],
-    mixedIntro: 'Three cards from earlier pages, mixed: an honest label, a trend that follows the capsule, and a check that failed.',
+    mixedIntro: 'Three cards from earlier modules, mixed: an honest label, a trend that follows the capsule, and a check that failed.',
   },
   words: {
     instrument: 'loudspeaker',

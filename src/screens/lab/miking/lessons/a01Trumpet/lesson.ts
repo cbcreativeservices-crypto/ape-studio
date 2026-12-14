@@ -49,7 +49,7 @@ const pages: LessonPages = {
   placement: {
     title: 'Placement Studio',
     goal: 'Start where we suggest you begin — in front of the bell, a little off its axis, aimed toward it, clear of the player — then move the mic and see what changes.',
-    credit: { scenarios: ['tp.place.1', 'tp.place.2', 'tp.place.3', 'tp.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of every part, inside two different suggested starting points, and answer the four checks. The worked example alone does not count toward this page — it is there to read.' },
+    credit: { scenarios: ['tp.place.1', 'tp.place.2', 'tp.place.3', 'tp.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of every part, inside two different suggested starting points, and answer the four checks. The worked example alone does not count toward this module — it is there to read.' },
     takeaway: 'A suggested zone is a place to begin, measured from the bell rim’s center — not a rule. The angle to the bell’s axis and the distance are separate tone controls, and clearance from the bell, the mutes and the hands comes first.',
   },
   context: {
@@ -115,7 +115,7 @@ const scenarios: MikingScenario[] = [
     prompt: 'Why does the player hear their own horn differently from the audience?',
     options: ['They hear it from behind the bell, off its beam', 'Their ears are closer, so it sounds the same, only louder', 'The mouthpiece blocks the sound from reaching their ears'],
     correct: 'They hear it from behind the bell, off its beam',
-    explain: 'The player sits behind the bell, where mostly the lows reach: the bright beam goes the other way. So ask what the horn should sound like — and listen from the audience’s side too.',
+    explain: 'The player is behind the bell, where mostly the lows reach: the bright beam goes the other way. So ask what the horn should sound like — and listen from the audience’s side too.',
     why: {
       'Their ears are closer, so it sounds the same, only louder': 'Closer, but behind the bell — the balance is different, not just the level.',
       'The mouthpiece blocks the sound from reaching their ears': 'The sound leaves the bell and reaches the player around its side; it is the angle, not a block.',

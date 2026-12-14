@@ -15,7 +15,7 @@ export const GUIDE: MixingGuide = {
   "title": "Disco / Nu-Disco",
   "expects": "Audiences expect an unbroken, physical groove: a kick that hits the chest steadily, a bass line you can sing, hi-hats that shimmer, and a lush, glamorous top of strings, horns and soaring vocals.",
   "glance": {
-    "origin": "United States, early–mid 1970s: Philadelphia soul (MFSB), New York underground clubs and DJs, Munich (Moroder); nu-disco and disco-pop revival from the 2000s (Europe, US, UK, Australia)",
+    "origin": "United States, early–mid 1970s: Philadelphia soul (MFSB), New York underground clubs and DJs; also Munich, Germany (Moroder); nu-disco and disco-pop revival from the 2000s (Europe, US, UK, Australia)",
     "tempo": "100–130 BPM (classic disco ~112–128; nu-disco/disco house 115–125; disco-pop 100–124)",
     "ensemble": "Classic: 8–20+ (drums, bass, 2 guitars, keys, percussion, 3–5 horns, strings, 2–4 backing vocals, lead); revival: 4-piece band + BGVs + tracks, or DJ/producer + playback",
     "priority": "The four-on-the-floor kick and the octave-jumping bass locked as one pulse, with the open hi-hat driving the offbeat",

@@ -1003,7 +1003,7 @@ export const STAGE5_TECHNICAL: StageDef = {
       kind: "unrealistic",
       title: "The input list needs more channels than the equipment has",
       detail: "The input list is the real count, and it is larger than the recorder or console you listed in stage 4 can take. Some of these sources will not be captured, and which ones will be decided at the patch bay by whoever runs out of sockets first.",
-      fixHint: "Add channels or inputs by hire, combine sources with the artist's agreement, or remove rows, and update stage 4 to match what you actually have.",
+      fixHint: "Rent more channels or inputs, combine sources with the artist's agreement, or remove rows, and update stage 4 to match what you actually have.",
       needsLogic: true,
       logicIntent: "Sum in_channels across input_list rows, treating a row with the channels column empty as one. Fire when the sum exceeds schedule.available_channels or, where set, schedule.available_inputs. Do not fire when input_list is empty or the stage 4 fields are empty. When this rule fires, suppress schedule-channels-insufficient, which makes the same comparison from the stage 1 source count; do not raise both."
     },
@@ -1194,7 +1194,7 @@ export const STAGE5_TECHNICAL: StageDef = {
       severity: "attention",
       kind: "unrealistic",
       title: "The naming convention is not a convention",
-      detail: "Names like final, final2 and use this one are decisions deferred to whoever opens the folder next. A convention has fixed parts in a fixed order, so the right file can be found without asking.",
+      detail: "Names like ‘final’, ‘final2’ and ‘use this one’ leave the next person who opens the folder to guess which file is right. A convention has fixed parts in a fixed order, so the right file can be found without asking.",
       fixHint: "Write the pattern: the elements every name contains, such as project, item, take and date, and their order.",
       needsLogic: true,
       logicIntent: "Fire when naming_convention contains words such as final, new, latest, use this or copy, or when it contains no separator or placeholder that suggests a repeating pattern. ccode picks the detection; nudge only."
@@ -1230,7 +1230,7 @@ export const STAGE5_TECHNICAL: StageDef = {
       kind: "unrealistic",
       title: "The material is still changing close to the production date",
       detail: "An input list, a patch and a cue plan are built from the material. When the running order or the arrangements change after that, everything downstream has to change with them, and close to the day there is no time for it.",
-      fixHint: "Agree a date after which the material is frozen, get the current version approved, and rebuild the plan from it.",
+      fixHint: "Agree on a date after which the material is frozen, get the current version approved, and rebuild the plan from it.",
       needsLogic: true,
       logicIntent: "Fire when schedule.production_date is within a number of days ahead of today that ccode chooses, and material_status is draft or not_started, or stage_plot is none or draft on the live pathway, or a content_list row is idea or draft. Do not fire when production_date is empty."
     }

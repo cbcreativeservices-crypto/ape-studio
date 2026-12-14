@@ -35,7 +35,7 @@ export function handCopy(w: HandWords): Partial<LessonCopy> {
       gain: 'k.prac.gain',
       second: 'k.prac.3',
       mixed: ['k.mix.1', 'k.mix.2', 'k.mix.3'],
-      mixedIntro: 'Three cards from earlier pages, mixed: a reference head, a pattern’s null, and polarity versus delay.',
+      mixedIntro: 'Three cards from earlier modules, mixed: a reference head, a pattern’s null, and polarity versus delay.',
     },
   };
 }

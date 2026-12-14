@@ -116,8 +116,8 @@ export const GUIDE: MixingGuide = {
       },
       {
         "source": "Tenor / alto sax",
-        "cut": "HPF 80–100 Hz (tenor), 120 Hz (alto); −2–3 dB at 300–450 Hz",
-        "boost": "+1–2 dB at 2–3 kHz; dip 4–6 kHz if reedy-harsh",
+        "cut": "HPF 80–100 Hz (tenor), 120 Hz (alto); −2–3 dB at 300–450 Hz; dip 4–6 kHz if reedy-harsh",
+        "boost": "+1–2 dB at 2–3 kHz",
         "notes": "Keep body; saxes go thin quickly"
       },
       {

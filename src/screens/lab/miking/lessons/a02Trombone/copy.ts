@@ -22,7 +22,7 @@ export const A02_COPY: Partial<LessonCopy> = {
     figureLabel: 'A tenor trombone and a bass trombone.',
     partsBadge: 'A trombone played standing · tap a part to name it',
     partsLooking: { side: 'Side view · from the player’s right', top: 'Top view · from above' },
-    partsIdle: 'The lips buzz in the mouthpiece; the slide changes the tube’s length; the bell sends the sound out — the next page shows how. The slide is drawn closed: at 7th position it reaches about 56 cm farther out.',
+    partsIdle: 'The lips buzz in the mouthpiece; the slide changes the tube’s length; the bell sends the sound out — the next step shows how. The slide is drawn closed: at 7th position it reaches about 56 cm farther out.',
     variantNotes: { bass: 'BASS: the same tube length, a wider bore and a larger bell — and two valves in the bell section, worked by the left hand, for the lowest notes. Switch TROMBONE to see the tenor.' },
   },
   placement: {
@@ -100,7 +100,7 @@ export const A02_COPY: Partial<LessonCopy> = {
     gain: 'tb.prac.gain',
     second: 'tb.prac.3',
     mixed: ['tb.mix.1', 'tb.mix.2', 'tb.mix.3'],
-    mixedIntro: 'Three cards from earlier pages, mixed: the slide’s reach, a pattern’s null, and polarity versus delay.',
+    mixedIntro: 'Three cards from earlier modules, mixed: the slide’s reach, a pattern’s null, and polarity versus delay.',
   },
   terms: {
     instrument: 'the trombone',

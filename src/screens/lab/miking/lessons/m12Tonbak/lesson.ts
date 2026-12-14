@@ -43,7 +43,7 @@ const pages: LessonPages = {
   placement: {
     title: 'Placement Studio',
     goal: 'Start where we suggest you begin — measured from the head, from the audience side, clear of the hands — then move the mic and see what changes.',
-    credit: { scenarios: ['tb.place.1', 'tb.place.2', 'tb.place.3', 'tb.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of the player, in two different suggested starting points, and answer the four checks. The worked example alone does not count toward this page.' },
+    credit: { scenarios: ['tb.place.1', 'tb.place.2', 'tb.place.3', 'tb.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of the player, in two different suggested starting points, and answer the four checks. The worked example alone does not count toward this module.' },
     takeaway: 'Distance, viewpoint and angle are separate things to try, one at a time. If one hand or the edge takes over, move to a new viewpoint rather than only turning the mic. The hands’ path comes before every number.',
   },
   context: {
@@ -434,7 +434,7 @@ const symptoms: Symptom[] = [
     firstChecks: 'Move the mic; compare less of the opening mic.',
     options: ['Move the mic, and compare less of the opening mic', 'Add a large bass cut before trying other changes', 'Damp the head with tape so it rings less'],
     correct: 'Move the mic, and compare less of the opening mic',
-    explain: 'Avoid removing the drum’s intended body; the heads and their treatment are the player’s.',
+    explain: 'Avoid removing the drum’s intended body; the head and its treatment are the player’s.',
     why: {
       'Add a large bass cut before trying other changes': 'A big cut can remove the deep stroke the player wants. Move first.',
       'Damp the head with tape so it rings less': 'The drum and its treatment are the player’s: never alter it to suit a mic.',
@@ -537,7 +537,7 @@ const predictions: Lesson['predictions'] = {
   sound: { prompt: 'Before you step through: which stroke sets more of the head’s higher shapes moving?', options: ['A stroke at the edge', 'A stroke in the middle', 'Both the same'], after: 'Now go EVENT by EVENT through the stroke (or PLAY ONCE), then try STROKE at the middle and at the edge.' },
   microphone: { prompt: 'Before you move anything: where will a supercardioid pick up LEAST?', options: ['Straight behind it (180°)', 'Toward the rear, off to one side', 'At its sides (90°)'], after: 'Now sweep SOURCE ANGLE around the back and watch PICKUP.' },
   placement: { prompt: 'Predict: you move the mic from 30 cm to 15 cm from the head. What changes most?', options: ['More isolation and detail', 'More of the room', 'Nothing'], after: 'Rest the mic in two zones and read what each one suggests you listen for.' },
-  context: { prompt: 'Where will this supercardioid reject the wedge best?', options: ['Straight behind the mic', 'Toward the rear, off to one side', 'At the sides of the mic'], after: 'Now turn the mic with AIM (or change PATTERN) and watch IN REJECTION.' },
+  context: { prompt: 'Where will this supercardioid reject the wedge best?', options: ['Straight behind the mic', 'Toward the rear, off to one side', 'At the sides of the mic'], after: 'Now turn the mic with AIM (or change PATTERN) and watch REJECTION.' },
   twoMic: { prompt: 'If you flip mic B’s polarity, what happens to the delay Δt?', options: ['It gets longer', 'It stays the same', 'It goes to zero'], after: 'Flip MIC B POLARITY both ways, then move a mic. Watch which readout each action changes.' },
 };
 
@@ -638,7 +638,7 @@ export const M12_LESSON: Lesson = {
     { title: 'WHAT IT IS', text: 'The tonbak (also spelled tombak) is an Iranian goblet drum: one skin head stretched over a wide bowl, a narrow neck, and a flared foot that is open at the bottom.', src: 'MET-89.4.304' },
     { title: 'WHERE YOU MEET IT', text: 'In Persian classical and folk music, solo and with other instruments and voices — on stage and in the studio. Tonbaks vary: wooden and other materials exist, so look at the drum in front of you.', src: 'MET-89.4.304 / MET-89.4.332' },
     { title: 'WHAT IT DOES IN THE MUSIC', text: 'A wide vocabulary from one head: deep strokes near the middle, bright strokes at the edge, rolls and quiet finger work. Let the player name their strokes, and ask what must stay audible.', src: 'LESSON' },
-    { title: 'ITS SIZE', text: 'The wooden example drawn here is about 41 cm (16 in) long with a 25.4 cm (10 in) head. Held across the lap, the head here faces the player’s right, tilted up: one possible posture — players differ.', src: 'MET-89.4.304' },
+    { title: 'ITS SIZE', text: 'The wooden example drawn here is about 41 cm (16 in) long with a 25.4 cm (10 in) head. With the drum held across the lap, the head here faces the player’s right, tilted up: one possible posture — players differ.', src: 'MET-89.4.304' },
   ],
   sound: {
     stages: [

@@ -16,7 +16,7 @@ export const C05B_COPY = stringsCopy({
   variantShort: { a: 'A-style, oval hole', f: 'F-style, f-holes' },
   variantNotes: { f: 'F-STYLE: a carved scroll and points, often with two f-holes. The body outline and the opening are separate things: name each when you describe a mandolin.' },
   figureLabel: 'Front view of a standing player with a mandolin: a small body with its opening, a floating bridge, eight strings in four pairs over a short neck to the headstock, the tailpiece at the tail end.',
-  partsIdle: 'Eight strings, in four pairs, drive a floating bridge; the bridge drives the carved top; the top and the air in the body make the sound — the next page shows how.',
+  partsIdle: 'Eight strings, in four pairs, drive a floating bridge; the bridge drives the carved top; the top and the air in the body make the sound — the next step shows how.',
   radiator: 'top',
   strikes: [
     { id: 'bridge', label: 'NEAR THE BRIDGE', mm: 35, blurb: 'About 3.5 cm (1.4 in) from the bridge — the bright, choppy end.' },
@@ -81,6 +81,6 @@ export const C05B_COPY = stringsCopy({
       'When two close views go in: solo them, blend in mono at matched levels, and reposition or rebalance when the sum loses body. Check the pair while the player moves.',
     ],
   },
-  practice: { prefix: 'md', mixedIntro: 'Three cards from earlier pages, mixed: a reference point, a pattern’s null, and polarity versus delay.' },
+  practice: { prefix: 'md', mixedIntro: 'Three cards from earlier modules, mixed: a reference point, a pattern’s null, and polarity versus delay.' },
   words: { ...familyWords(MANDO), mountClip: 'Mount: a clip made for this body’s depth — never on the scroll, the bridge or an opening’s edge, and only with the owner’s OK' },
 });

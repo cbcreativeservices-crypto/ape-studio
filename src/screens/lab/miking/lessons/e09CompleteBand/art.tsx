@@ -74,7 +74,7 @@ const SPEC = ensembleHandSpec({
     gainId: 'bd.prac.gain',
     secondId: 'bd.prac.3',
     mixIds: ['bd.prac.4', 'bd.prac.5'],
-    mixIntro: 'Two cards from earlier pages, mixed: the over-and-beside drum method, and ringing at the loudest passage.',
+    mixIntro: 'Two cards from earlier modules, mixed: the over-and-beside drum method, and ringing at the loudest passage.',
     sheetNote: 'For a real band, with the players’ and the venue’s agreement. Write tendencies in words — what you heard, not a promised result.',
   },
   words: {

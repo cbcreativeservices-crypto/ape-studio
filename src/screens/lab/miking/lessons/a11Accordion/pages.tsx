@@ -208,7 +208,7 @@ const HAND: HandSpec = {
     gainId: 'ac.prac.gain',
     secondId: 'ac.prac.3',
     mixIds: ['ac.mix.1', 'ac.mix.2', 'ac.mix.3'],
-    mixIntro: 'Three cards from earlier pages, mixed: a filter on the bass mic, what a null can promise, and what removes a delay.',
+    mixIntro: 'Three cards from earlier modules, mixed: a filter on the bass mic, what a null can promise, and what removes a delay.',
     sheetNote: 'For a real accordion, with the player’s agreement and the player paused while you move any gear. Write tendencies in words — what you heard, not a promised result.',
   },
   words: {

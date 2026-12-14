@@ -280,7 +280,7 @@ const scenarios: MikingScenario[] = [
     prompt: 'Studio, a good room. What could justify a second mic farther away?',
     options: ['The room adds something useful to the sound', 'It makes the instrument sound like a stereo one', 'It removes key and pedal noise'],
     correct: 'The room adds something useful to the sound',
-    explain: 'A farther mic hears the instrument and the room — and more key, pedal and mechanical noise. Worth it when the room helps; blend it under the close mic and check in mono.',
+    explain: 'A farther mic hears the instrument and the room — and more key, pedal and mechanical noise. Worth it when the room helps; mix it in quieter than the close mic and check in mono.',
     why: {
       'It makes the instrument sound like a stereo one': 'A room mic adds space, not stereo — check the blend in mono.',
       'It removes key and pedal noise': 'Farther away, those noises are usually MORE noticeable, not less.',
@@ -540,7 +540,7 @@ const setupTasks: SetupTask[] = [
     page: 'practice',
     brief: 'BRIEF 2 · A studio, a good room; the player wants a wider picture of the instrument. Two inputs, NO phantom power.',
     setups: [
-      { id: 'a', label: 'A dynamic close at the better grille, plus a dynamic 60–90 cm from the case for the room', ok: true, power: 'none', feedback: 'Close plus room in a good room — bring the room mic up under the close one and check in mono.' },
+      { id: 'a', label: 'A dynamic close at the better grille, plus a dynamic 60–90 cm from the case for the room', ok: true, power: 'none', feedback: 'Close plus room in a good room — mix the room mic in quieter than the close one and check in mono.' },
       { id: 'b', label: 'A dynamic close at each grille, compared alone and in mono before keeping both', ok: true, power: 'none', feedback: 'Two grilles can give options — checked in mono, and kept only if the pair adds something.' },
       { id: 'c', label: 'A small condenser close in, and a dynamic for the room', ok: false, power: 'phantom', feedback: 'These inputs have no phantom power for the condenser.' },
       { id: 'd', label: 'A dynamic inside the case, by the reeds', ok: false, power: 'none', feedback: 'The case stays closed: AC power and high voltage inside.' },
@@ -555,7 +555,7 @@ const predictions: Lesson['predictions'] = {
   sound: { prompt: 'Before you begin: a hammer strikes a steel reed. Where does most of the sound you will mic come from?', options: ['The instrument’s speakers', 'The reed itself', 'The hammer'], after: 'Now step through the five events.' },
   microphone: { prompt: 'Before you move anything: where will a cardioid pick up LEAST?', options: ['Straight behind it (180°)', 'At its sides (90°)', 'Toward the rear, off to one side'], after: 'Now sweep SOURCE ANGLE around the back and watch PICKUP.' },
   placement: { prompt: 'Predict: keeping the distance, you slide the mic from the center toward the oval’s outer end. What changes?', options: ['Brighter', 'Rounder and warmer', 'It depends on this speaker'], after: 'Rest the mic in two zones and read what each suggests you listen for.' },
-  context: { prompt: 'The speakers face the player. Where will the close mic’s rear point?', options: ['Toward the player and their wedge', 'Toward the audience', 'Down at the floor'], after: 'Now turn the mic with AIM (or change PATTERN) and watch IN REJECTION.' },
+  context: { prompt: 'The speakers face the player. Where will the close mic’s rear point?', options: ['Toward the player and their wedge', 'Toward the audience', 'Down at the floor'], after: 'Now turn the mic with AIM (or change PATTERN) and watch REJECTION.' },
   twoMic: { prompt: 'If you flip the auxiliary output’s polarity, what happens to the delay Δt?', options: ['It gets longer', 'It stays the same', 'It goes to zero'], after: 'Flip POLARITY both ways, then move the mic. Watch which readout each action changes.' },
 };
 

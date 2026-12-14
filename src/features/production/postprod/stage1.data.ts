@@ -165,7 +165,7 @@ export const STAGE1_BRIEF: StageDef = {
           fieldId: "materials_missing",
           label: "Materials missing or promised",
           kind: "table",
-          help: "Anything the production assumes exists and you have not got. Each row needs somebody's name against it or it will not arrive.",
+          help: "Anything the production assumes exists and you do not have. Each row needs somebody's name against it or it will not arrive.",
           columns: [
             { columnId: "mm_item", label: "What is missing", kind: "text" },
             { columnId: "mm_needed_for", label: "Needed for", kind: "text" },
@@ -322,7 +322,7 @@ export const STAGE1_BRIEF: StageDef = {
           fieldId: "loudness_tolerance",
           label: "Permitted tolerance",
           kind: "number",
-          help: "How far either side of the target the specification allows.",
+          help: "How far on either side of the target the specification allows.",
           unit: "LU"
         },
         {
@@ -336,7 +336,7 @@ export const STAGE1_BRIEF: StageDef = {
           fieldId: "frame_rate",
           label: "Frame rate",
           kind: "choice",
-          help: "Required whenever picture is involved, and the single most common source of expensive mistakes in this lab.",
+          help: "Required whenever picture is involved, and a common source of expensive mistakes in post-production.",
           onlyFor: ["podcast", "live"],
           options: [
             { value: "23_976", label: "23.976" },
@@ -504,7 +504,7 @@ export const STAGE1_BRIEF: StageDef = {
       kind: "missing",
       title: "No loudness target and no true-peak ceiling. Is that intended?",
       detail: "Neither number has been entered, so there is nothing for the finishing stage to be measured against and nothing for a delivery rejection to be argued with.",
-      fixHint: "Take both from the client's specification. If they have none, agree a target with them in writing before you mix, not after.",
+      fixHint: "Take both from the client's specification. If they have none, agree on a target with them in writing before you mix, not after.",
       needsLogic: true,
       logicIntent: "Fire when both loudness_target and true_peak_max are empty."
     },

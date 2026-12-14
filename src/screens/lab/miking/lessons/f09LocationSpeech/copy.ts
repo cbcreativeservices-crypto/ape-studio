@@ -18,7 +18,7 @@ const BASE = standingVoiceCopy({
   liveZone: 'loc.stage',
   pairA: 'loc.boom',
   pairB: { p: { x: 0, y: 0, z: 0 }, az: 0, el: 0 },
-  practice: { gain: 'loc.prac.gain', second: 'loc.prac.3', mixed: ['loc.mix.1', 'loc.mix.2', 'loc.mix.3'], mixedIntro: 'Three cards from earlier pages, mixed: the frame line, the head turn, and two mics in mono.' },
+  practice: { gain: 'loc.prac.gain', second: 'loc.prac.3', mixed: ['loc.mix.1', 'loc.mix.2', 'loc.mix.3'], mixedIntro: 'Three cards from earlier modules, mixed: the frame line, the head turn, and two mics in mono.' },
   before: [
     { title: 'MAP THE SCENE FIRST', text: 'Before any mic: where the talker stands and moves, where the head turns, what the camera frames, the practical action and when it happens, and what else is there — air conditioning, traffic, hard walls, costume. Change what you can at the source before relying on noise reduction later.' },
     { title: 'ASK BEFORE ANY MIC GOES ON A PERSON', text: 'Ask before touching a performer or attaching anything to clothing or skin; follow the production’s costume and hygiene practice. Keep stands, cables and bodypacks out of foot traffic and out of the performer’s action, secured without snags or pressure.' },

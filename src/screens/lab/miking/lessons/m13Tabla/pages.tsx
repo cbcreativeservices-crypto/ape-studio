@@ -292,7 +292,7 @@ const SPEC: HandSpec = {
     gainId: 'ta.prac.gain',
     secondId: 'ta.prac.3',
     mixIds: ['ta.mix.1', 'ta.mix.2', 'ta.mix.3'],
-    mixIntro: 'Three cards from earlier pages, mixed: what to try before EQ, what a null can promise, and polarity versus delay.',
+    mixIntro: 'Three cards from earlier modules, mixed: what to try before EQ, what a null can promise, and polarity versus delay.',
     sheetNote: 'For a real tabla and player, with their agreement. Write tendencies in words — what you heard, not a promised result.',
   },
 };

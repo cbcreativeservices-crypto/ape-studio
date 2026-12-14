@@ -123,7 +123,7 @@ export const CBD_COPY: LessonCopy = {
       intro: 'These are scenario-based comparisons, not rules: an orchestra may need no bass-drum spot at all, and an amplified concert band may need one stable, close spot.',
       points: [
         { title: 'HOW MUCH SPOT', text: 'Recording: the main array first; a spot for the transient, low in the mix, keeping the drum in the orchestra’s space. Live: one stable, directional spot on the playing side, as near as safely useful, with the real PA and monitors on.' },
-        { title: 'HOW FAR', text: 'Recording: a quiet hall can reward more distance — the whole drum and the room. Live: a farther position admits more bleed and less gain before feedback.' },
+        { title: 'HOW FAR', text: 'Recording: a quiet hall can reward more distance — the whole drum and the room. Live: a farther position lets in more bleed and leaves less gain before feedback.' },
         { title: 'HOW MANY MICS', text: 'A far-head mic or a room mic overlaps the main pickup and the spot; more channels do not automatically sound better, and an added mic can reduce usable gain live.' },
         { title: 'HEADROOM', text: 'Set the mic, preamp and any pad for the strongest real hit — and check the main pickup’s inputs too: they hear the same low end.' },
       ],
@@ -144,6 +144,6 @@ export const CBD_COPY: LessonCopy = {
     gain: 'cbd.prac.gain',
     second: 'cbd.prac.3',
     mixed: ['cbd.mix.1', 'cbd.mix.2', 'cbd.mix.3'],
-    mixedIntro: 'Three cards from earlier pages, mixed: a reference head, a pattern’s null, and the delay between a spot and the main pickup.',
+    mixedIntro: 'Three cards from earlier modules, mixed: a reference head, a pattern’s null, and the delay between a spot and the main pickup.',
   },
 };

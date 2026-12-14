@@ -57,7 +57,7 @@ export const F14_COPY: Partial<LessonCopy> = {
     gain: 'sy.prac.gain',
     second: 'sy.prac.3',
     mixed: ['sy.mix.1', 'sy.mix.2', 'sy.mix.3'],
-    mixedIntro: 'Three cards from earlier pages, mixed: a finder’s choice, a narrow dip at one chair, and one seat called the room.',
+    mixedIntro: 'Three cards from earlier modules, mixed: a finder’s choice, a narrow dip at one chair, and one seat called the room.',
   },
   words: {
     instrument: 'loudspeaker',

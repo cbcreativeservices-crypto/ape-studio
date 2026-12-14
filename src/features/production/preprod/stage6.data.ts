@@ -350,7 +350,7 @@ export const STAGE6_READINESS: StageDef = {
                 },
                 {
                   value: "hired",
-                  label: "Hired"
+                  label: "Rented"
                 },
                 {
                   value: "venue",
@@ -432,7 +432,7 @@ export const STAGE6_READINESS: StageDef = {
           fieldId: "logistics_notes",
           label: "Transport, load-in and access",
           kind: "longText",
-          help: "Vehicles, parking, loading door, lifts, stairs, access times and who has the keys. Confirmed with the venue, with a name.",
+          help: "Vehicles, parking, loading door, elevators, stairs, access times and who has the keys. Confirmed with the venue, with a name.",
           required: false
         }
       ]

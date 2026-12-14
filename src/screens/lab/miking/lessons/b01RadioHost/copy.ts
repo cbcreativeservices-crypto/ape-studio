@@ -20,7 +20,7 @@ const BASE = standingVoiceCopy({
   liveZone: 'b1.close',
   pairA: 'b1.dyn',
   pairB: { p: { x: 0, y: 0, z: 0 }, az: 0, el: 0 },
-  practice: { gain: 'b1.prac.gain', second: 'b1.prac.3', mixed: ['b1.mix.1', 'b1.mix.2', 'b1.mix.3'], mixedIntro: 'Three cards from earlier pages, mixed: the desk’s reflection, the open mics, and polarity versus delay.' },
+  practice: { gain: 'b1.prac.gain', second: 'b1.prac.3', mixed: ['b1.mix.1', 'b1.mix.2', 'b1.mix.3'], mixedIntro: 'Three cards from earlier modules, mixed: the desk’s reflection, the open mics, and polarity versus delay.' },
   before: [
     { title: 'LISTEN TO THE HOST AND THE ROOM FIRST', text: 'Before any mic: hear normal speech, emphatic speech, a laugh, a breath and a head turn at the real desk. Find the fans, the air conditioning, the traffic, bare walls, the desk’s reflection and chair or arm noise — and reduce them at the source where you can. A mic cannot remove sound that already reaches it.' },
     { title: 'WHICH END TO SPEAK INTO', text: 'Check the address side on the mic itself: an end-address mic is spoken into along its body, a side-address mic into its marked front. Do not judge it by its shape.' },

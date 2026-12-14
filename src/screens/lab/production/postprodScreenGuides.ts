@@ -111,7 +111,7 @@ export const POSTPROD_STAGE_GUIDES: Record<string, ScreenGuide> = {
     seeing: stageSeeing(kicker(1), 'The Handoff, What You Were Given, and What You Were Not, Creative Direction, and The Delivery Specification'),
     control: CONTROL,
     changes: [
-      'Three things are flagged here: working from an assumed specification, nobody who can end the revision round, and missing material nobody is chasing.',
+      'Flagged here, among other things: working from an assumed specification, nobody who can end the revision round, and missing material nobody is chasing.',
       'The loudness numbers are checked for sense. A true-peak ceiling above 0 dBTP is flagged, and so is a tolerance with no target.',
       'Leaving Frame rate as Not yet specified is a blocker: picture work needs an agreed frame rate to keep sound and picture in sync.',
     ],

@@ -17,7 +17,7 @@ const base = stringsCopy({
   variantKey: 'INSTRUMENT',
   variantShort: { sitar: 'sitar' },
   figureLabel: 'Front view of a player seated on the floor with a sitar: the large gourd resting on the left foot, its pale soundboard with a broad bone bridge and a small bridge below it, the long neck rising to the player’s left with nineteen arched frets, seven main strings over the frets and thirteen fine sympathetic strings running under them to a row of small pegs, an upper gourd behind the top of the neck. The plucking hand is over the board by the neck; the left hand is on the neck.',
-  partsIdle: 'The mizrab plucks a main string; the string swings, grazing the broad bridge; the bridge drives the board; and the sympathetic strings answer the notes that match them — the next page shows how.',
+  partsIdle: 'The mizrab plucks a main string; the string swings, grazing the broad bridge; the bridge drives the board; and the sympathetic strings answer the notes that match them — the next step shows how.',
   radiator: 'board',
   strikes: [
     { id: 'near', label: 'CLOSE TO THE BRIDGE', mm: 60, blurb: 'About 6 cm from the bridge — the brightest place.' },
@@ -81,7 +81,7 @@ const base = stringsCopy({
       'When it goes in: solo each, then hear the pair in MONO at matched levels, through slow and fast phrases. Listen for a hollow body or a disappearing decay. Move or rebalance a mic before reaching for polarity; polarity cannot remove a timing difference.',
     ],
   },
-  practice: { prefix: 'st', mixedIntro: 'Three cards from earlier pages, mixed: a reference point, a pattern’s null, and polarity versus delay.' },
+  practice: { prefix: 'st', mixedIntro: 'Three cards from earlier modules, mixed: a reference point, a pattern’s null, and polarity versus delay.' },
   words: familyWords(SITAR_N),
 });
 

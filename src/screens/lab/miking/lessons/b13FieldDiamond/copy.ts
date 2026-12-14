@@ -59,7 +59,7 @@ export const B13_COPY: Partial<LessonCopy> = {
     ],
     warn: 'This simplified picture treats the source as one point and both mics as hearing it along straight paths; a real field adds the crowd, the PA and reflections.',
   },
-  practice: { gain: 'fd.prac.gain', second: 'fd.prac.3', mixed: ['fd.mix.1', 'fd.mix.2', 'fd.mix.3'], mixedIntro: 'Three cards from earlier pages, mixed: what may be live, two mics in time, and height.' },
+  practice: { gain: 'fd.prac.gain', second: 'fd.prac.3', mixed: ['fd.mix.1', 'fd.mix.2', 'fd.mix.3'], mixedIntro: 'Three cards from earlier modules, mixed: what may be live, two mics in time, and height.' },
   terms: {
     instrument: 'the field',
     aimRef: 'the target',

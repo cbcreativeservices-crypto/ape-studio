@@ -28,7 +28,7 @@ export const EUPH_ART: LessonArt = {
       spec: SPEC,
       wall: false,
       subject: 'A euphonium player seen from the right side, the euphonium on the lap',
-      shapesNote: 'This is a simplified pipe. The real euphonium is a widening (conical) tube with a large bell, folded up — which gives it its round, full tone. The valves add lengths of tube, which lowers every shape’s pitch together.',
+      shapesNote: 'This is a simplified pipe. The real euphonium is a widening (conical) tube with a large bell, which gives it its round, full tone. It is folded up only to make it easy to hold. The valves add lengths of tube, which lowers every shape’s pitch together.',
       spreadNote: 'Only the overall brass trend is drawn: the low notes spread nearly all around, the higher overtones go mostly where the bell points — up from an upright bell, forward from a bell-front one.',
       silentNote: 'This lab never plays a sound and draws no frequency curve for the euphonium: how a real euphonium sounds depends on the instrument, the player and the room. The pictures show where the sound comes from and where it goes.',
       reveal: 'Nearly all of the sound leaves from the bell — and a mic “in front of the player” sits in a very different place relative to an upward bell than to a front one. Find the bell first.',

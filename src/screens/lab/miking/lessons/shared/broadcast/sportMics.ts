@@ -117,7 +117,7 @@ export const SPORT_SPEECH_MIC_TYPES = {
     clip: HELD,
     examples: [{ model: 'Coles 4104 class (lip-guarded noise-canceling ribbon)', fact: 'COLES-4104: "bi-directional"; usable in wind "up to 20 mph (32 km)" without notable difference, "up to 40 mph (64 km) or more" with its windshield. COLES-SPEC is image-only: the guard depth is UNKNOWN (D7-7).', src: 'COLES-4104' }],
     art: 'lipRibbon',
-    blurb: 'A ribbon mic held to the mouth, its guard bar resting on the upper lip so the distance is the same every time. Figure-8: it hears the front and the back, and least at the sides — never claim it cancels the whole crowd. A passive ribbon: protect it from air blasts and from careless phantom power.',
+    blurb: 'A ribbon mic held to the mouth, its guard bar resting on the upper lip so the distance is the same every time. Figure-8: it hears the front and the back, and least at the sides — no mic cancels the whole crowd. A passive ribbon: protect it from air blasts and from careless phantom power.',
   },
   bcFlagOmni: {
     id: 'bcFlagOmni',
