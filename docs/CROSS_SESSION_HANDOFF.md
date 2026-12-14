@@ -730,8 +730,8 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ### 2026-12-14 12:02 · ccode · 756efb0e
 changed: Grounding + Safety labs: step-by-step guides for all 27 lessons, two audit passes, fixes (owner 2026-12-14 "go through 2x both new labs ... Write the guides for each just like we have done for compression, gate") [MD:D89] [MD:D91]
-affects other side: <FILL — what A (backend) must re-read or adjust, or "nothing">
-needs: <FILL — what you need from A, or "nothing">
+affects other side: nothing for the backend (no server, schema or edge-function change; both labs are still web-preview harness only). For other app sessions: the shared guide host (src/features/lab/walkthrough/WalkthroughHost.tsx, new pageReveal.tsx + revealDelta.ts) and src/screens/lab/kit/PagedLab.tsx now scroll a SCROLLING lab page to each guide card; rack labs (Compression, Gate, EQ…) run none of that code. New shared helper src/screens/lab/kit/guideFinish.ts. Not seen or heard on a phone.
+needs: owner answers to the questions file C:\Users\profe\Downloads\2026-12-14_GROUNDING_SAFETY_AUDIT_QUESTIONS.html (guide scroll ruling E1, open lab decisions, HOLD wording and drawing items) and the owner's review of the 27 guides, before Phase 6 [MD:D89] [MD:D91]
 
 
 ### 2026-12-14 08:50 · ccode · 2f2cec15
