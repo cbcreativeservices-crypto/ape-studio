@@ -118,7 +118,7 @@ export const SAFETY_SCREEN_GUIDES_A: Readonly<Record<SafetyGroupAGuideKey, Scree
       start: 'Look at THE DRAWING: the load-in map and five equipment cards with illustrative masses. Then plan the move on “Microphone case, 8 kg / 18 lb”, the first card under TRY IT.',
     },
     seeing: [
-      'THE DRAWING: a load-in map from the TRUCK up the RAMP, over the THRESHOLD and round the TIGHT CORNER to the SET-DOWN area on the STAGE. A CART and a HAND TRUCK wait by the CREW.',
+      'THE DRAWING: a load-in map from the TRUCK up the RAMP, over the THRESHOLD and around the TIGHT CORNER to the SET-DOWN area on the STAGE. A CART and a HAND TRUCK wait by the CREW.',
       'The CREW LEAD stands near the RISER; the PINCH marker sits in the gap between two cases. Five equipment cards show each mass in kg and lb, the grips or handles, and whether it rolls. The KEY names each part.',
     ],
     control: [

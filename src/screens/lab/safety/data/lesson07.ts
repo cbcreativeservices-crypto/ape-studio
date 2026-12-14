@@ -26,7 +26,7 @@ export const SAFETY_LESSON_07: SafetyLessonDef = {
   purpose:
     'Speakers, stands, racks and stacked cases can tip or fall on people. Something that is standing upright right now is not necessarily stable or approved.',
   points: [
-    'A free-standing object stays upright only while its combined center of mass stays over its support footprint, the area inside its feet or base. Height, extra weight up high, sideways pushes, bumps, wind and soft or sloping ground all move that balance toward the edge.',
+    'A free-standing object stays upright only while its combined center of mass (the balance point of the object and everything on it) stays over its support footprint, the area inside its feet or base. The point on the floor straight below the center of mass is called its projection. Height and extra weight up high make that balance easier to upset, and sideways pushes, bumps, wind and soft or sloping ground can move it toward the edge.',
     'Use stands, mounts and hardware the maker rates for the load and the configuration, on approved, firm, level surfaces. A number on a box does not turn an unknown combination into an approved one.',
     'Lock caster brakes on racks and carts that are meant to stay put, and secure stored equipment so it cannot roll or slide. Watch for pinch points where heavy items meet.',
     'Secondary retention, such as a safety cable, is used where the maker or a qualified design specifies it. It never replaces the primary attachment.',
@@ -34,7 +34,7 @@ export const SAFETY_LESSON_07: SafetyLessonDef = {
   ],
   figure: {
     caption:
-      'A simplified side view (2D cross-section) of an idealized rigid object on a level surface. The support base is drawn as a bar of half-width b on each side of its center; a dot marks the combined center of mass and a vertical line drops from it to the ground at offset x. Axes: horizontal distance in meters; the vertical line is gravity only.',
+      'A simplified side view (2D cross-section) of an idealized rigid object on a level surface. The support base is drawn as a bar of half-width b on each side of its center; a dot marks the combined center of mass and a vertical line drops from it to the ground at offset x. Axes: horizontal distance in meters; the vertical line is gravity only. If that line lands outside the base, the object tips over and can fall on anyone beside it.',
     key: [
       'Support base edges (± b, meters)',
       'Combined center of mass (dot)',
@@ -68,7 +68,7 @@ export const SAFETY_LESSON_07: SafetyLessonDef = {
       {
         id: 'response',
         label: 'RESPONSE',
-        note: 'Tap key: RESTRICT AREA AND GET CORRECTION / ADJUST IT YOURSELF / KEEP GOING. Always the learner’s own choice.',
+        note: 'Tap key: RESTRICT AREA AND GET CORRECTION / ADJUST IT YOURSELF / KEEP GOING. You choose the response; the page never picks it for you.',
       },
     ],
     states: [
@@ -88,7 +88,7 @@ export const SAFETY_LESSON_07: SafetyLessonDef = {
         id: 'outside',
         label: 'b = 0.4 m, x = 0.5 m',
         caption: 'The projection is 0.1 m beyond the edge: OUTSIDE. In this model the object rotates about the edge and falls.',
-        alert: 'Outside the base: loss of static stability. Clear people away; never try to catch it.',
+        alert: 'Outside the base: the object can no longer stay standing on its own. Clear people away; never try to catch it.',
       },
       {
         id: 'cond_unknown_rating',
@@ -118,7 +118,7 @@ export const SAFETY_LESSON_07: SafetyLessonDef = {
         id: 'scene_approved',
         label: 'Approved stand and speaker',
         caption:
-          'A stand and speaker pairing the maker approves, on a firm level floor, legs fully open and clear. No hazard cue in the supplied facts; simulated controls addressed. A real site still needs its own checks.',
+          'A stand and speaker pairing the maker approves, on a firm, level floor, with its legs fully open and clear. Nothing in this scene shows a hazard; simulated controls addressed. A real site still needs its own checks.',
       },
       {
         id: 'scene_stacked',
@@ -165,7 +165,7 @@ export const SAFETY_LESSON_07: SafetyLessonDef = {
         {
           id: 'a_outside',
           text: 'The projection is outside the base: the object tips about the edge.',
-          why: 'Right. Beyond the edge of the support, the model shows a loss of static stability.',
+          why: 'Right. Beyond the edge of the support, the model shows that the object can no longer stay standing on its own.',
         },
         {
           id: 'b_fine',
@@ -214,7 +214,7 @@ export const SAFETY_LESSON_07: SafetyLessonDef = {
         {
           id: 'b_reject',
           text: 'Do not use it until the maker’s rating and approval for this speaker are confirmed by a qualified person.',
-          why: 'Right. An unknown rated mount is rejected until it is confirmed. The ideal model never answers this question.',
+          why: 'Right. A mount whose rating is unknown is not used until the rating is confirmed. The ideal model never answers this question.',
         },
         {
           id: 'c_safety_cable',
@@ -248,27 +248,27 @@ export const SAFETY_LESSON_07: SafetyLessonDef = {
     {
       id: 't_model',
       anchor: ['sa.07.model', 'sa.07.banner'],
-      says: 'A side view of an idealized object on level ground. The banner says it is a concept, not a calculator.',
+      says: 'A side view of an idealized object on level ground. Its banner says what it is: a concept, not an equipment calculator.',
     },
     {
       id: 't_key',
       anchor: 'sa.07.key',
-      says: 'The key names the base edges, the center of mass, the projection line, the offset and the condition tags.',
+      says: 'The key names the base edges, the center of mass (the point where the object’s weight balances), the projection line straight down from it, the offset and the condition tags.',
     },
     {
       id: 't_sliders',
       anchor: ['sa.07.half_width', 'sa.07.offset', 'sa.07.readout'],
-      says: 'BASE HALF-WIDTH and OFFSET move the base and the projection. The readout says INSIDE, THRESHOLD or OUTSIDE.',
+      says: 'BASE HALF-WIDTH b sets how far the base reaches from its center, in m (meters). OFFSET x moves the center of mass sideways. The readout says INSIDE, THRESHOLD or OUTSIDE.',
     },
     {
       id: 't_condition',
       anchor: ['sa.07.condition', 'sa.07.hold'],
-      says: 'CONDITION adds real-world factors. Any of them raises HOLD, whatever the ideal model shows.',
+      says: 'CONDITION adds a real-world factor, such as wind or an unknown rating. Any factor shows HOLD, whatever the ideal model says.',
     },
     {
       id: 't_scenes',
       anchor: ['sa.07.scene', 'sa.07.response'],
-      says: 'SCENE shows five inspection scenes. RESPONSE is your choice of what happens next.',
+      says: 'SCENE shows five inspection scenes. RESPONSE is where you choose what happens next in a scene.',
     },
     {
       id: 't_checks',
@@ -280,42 +280,42 @@ export const SAFETY_LESSON_07: SafetyLessonDef = {
   walkthrough: [
     {
       id: 'set_inside',
-      anchor: ['sa.07.offset', 'sa.07.readout'],
-      do: 'With the base half-width at 0.4 m, set OFFSET to 0.1 m.',
-      notice: 'The readout says INSIDE, and nothing more.',
-      why: 'Inside the ideal base is not a verdict on a real installation.',
+      anchor: ['sa.07.model', 'sa.07.offset', 'sa.07.readout'],
+      do: 'Drag the OFFSET x slider to 0.1 m.',
+      notice: 'The readout says INSIDE: the projection line lands inside the base.',
+      why: 'Inside the base, an ideal object on level ground stays upright. That is not a verdict on a real installation.',
       target: { control: 'state', value: 'inside' },
     },
     {
       id: 'set_threshold',
-      anchor: ['sa.07.offset', 'sa.07.readout'],
-      do: 'Move OFFSET to 0.4 m.',
-      notice: 'The projection sits on the edge: THRESHOLD.',
-      why: 'At the edge, any extra push tips it.',
+      anchor: ['sa.07.model', 'sa.07.offset', 'sa.07.readout'],
+      do: 'Drag the OFFSET x slider to 0.4 m.',
+      notice: 'The projection line lands on the edge of the base, and the readout says THRESHOLD.',
+      why: 'At the edge, any extra push tips the object.',
       target: { control: 'state', value: 'threshold' },
     },
     {
       id: 'set_outside',
-      anchor: ['sa.07.offset', 'sa.07.readout'],
-      do: 'Move OFFSET to 0.5 m.',
-      notice: 'The readout says OUTSIDE and the model tips about the edge.',
-      why: 'Beyond the edge, the ideal body loses static stability.',
+      anchor: ['sa.07.model', 'sa.07.offset', 'sa.07.readout'],
+      do: 'Drag the OFFSET x slider to 0.5 m.',
+      notice: 'The readout says OUTSIDE, and a dashed outline shows how the object would tip about that edge.',
+      why: 'Once the projection line is past the edge, the ideal object cannot stay upright by itself.',
       target: { control: 'state', value: 'outside' },
     },
     {
       id: 'add_unknown_rating',
-      anchor: ['sa.07.condition', 'sa.07.hold'],
-      do: 'Set OFFSET back to 0.1 m and CONDITION to UNKNOWN RATING.',
-      notice: 'HOLD appears even though the projection is inside.',
-      why: 'An unknown rating overrides any ideal result.',
+      anchor: ['sa.07.model', 'sa.07.condition', 'sa.07.hold'],
+      do: 'Drag the OFFSET x slider back to 0.1 m. Then tap CONDITION and pick UNKNOWN RATING.',
+      notice: 'HOLD appears, although the projection line is inside the base again.',
+      why: 'A rating that nobody knows overrides any result from the ideal model. The real equipment waits for a qualified check.',
       target: { control: 'state', value: 'cond_unknown_rating' },
     },
     {
       id: 'respond_public',
-      anchor: ['sa.07.scene', 'sa.07.response'],
-      do: 'Open the PUBLIC NEARBY scene and choose a RESPONSE.',
-      notice: 'Restricting the area shows PENDING QUALIFIED CORRECTION.',
-      why: 'Clear people first; the correction comes from the right person.',
+      anchor: ['sa.07.scene', 'sa.07.response', 'sa.07.hold'],
+      do: 'Tap SCENE and pick PUBLIC NEARBY. Then tap RESPONSE and pick the response that protects people.',
+      notice: 'The plate on the drawing reads HOLD · PENDING QUALIFIED CORRECTION, and RESPONSE reads RESTRICTED.',
+      why: 'People are moved clear first. The correction itself comes from the person qualified to make it.',
       target: { control: 'response', value: 'restrict' },
       showMe: false,
     },

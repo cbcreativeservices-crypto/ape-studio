@@ -38,17 +38,18 @@ import { B_STEPS, HAZARD_SCENES, START, X_STEPS, holdOn, laneOf, openScene, resp
 import { SAFETY_SCREEN_GUIDES_C } from '../safetyScreenGuidesC';
 import { lesson07Walk } from './groupCWalk';
 import { NowBoxC, SafetyLessonEnd, SafetyReading, partStyles, useSafetyChecks } from './groupCParts';
+import { SAFETY_WALKS } from './safetyGuides';
 
 type Sim = Extract<Interaction, { kind: 'simulator' }>;
 const L = SAFETY_LESSON_07;
 const SIM = L.interaction as Sim;
 const STATE: Readonly<Record<string, SimState>> = Object.fromEntries(SIM.states.map((s) => [s.id, s]));
 const CTL = Object.fromEntries(SIM.controls.map((c) => [c.id, c])) as Record<'half_width' | 'offset' | 'condition' | 'scene' | 'response', Sim['controls'][number]>;
-const WALK = lesson07Walk(L, SAFETY_SCREEN_GUIDES_C.s07_stability?.intro);
+const WALK = SAFETY_WALKS[7];
 
 const MODEL_NOTE = 'An idealized side view of one rigid object, gravity only; it never rates real equipment.';
 const RESPONSE_LOCKED_NONE = 'Open a SCENE first: a response belongs to a scene.';
-const RESPONSE_LOCKED_APPROVED = 'This scene shows no hazard cue in the supplied facts, so there is nothing to respond to.';
+const RESPONSE_LOCKED_APPROVED = 'Nothing in this scene shows a hazard, so there is nothing to respond to.';
 
 const placementTint = (r: StabilityResult): string => (!r.ok ? colors.orange : r.placement === 'outside' ? '#ff6b5e' : r.placement === 'threshold' ? colors.amber : '#8fb8ff');
 
@@ -60,7 +61,7 @@ export function stabilityBezel(s: StabState, r: StabilityResult): BezelItem[] {
     const resp = responseOf(s);
     return [
       { k: 'SCENE', v: sc?.label ?? '—', flex: 1.4 },
-      { k: 'STATUS', v: hazard ? 'HOLD' : 'NO HAZARD CUE', tint: hazard ? '#ff6b5e' : colors.textSub, vA11y: hazard ? 'Hold' : 'No hazard cue in the supplied facts' },
+      { k: 'STATUS', v: hazard ? 'HOLD' : 'NO HAZARD SHOWN', tint: hazard ? '#ff6b5e' : colors.textSub, vA11y: hazard ? 'Hold' : 'No hazard shown in this scene' },
       { k: 'RESPONSE', kNarrow: 'RESP.', v: !hazard ? '—' : resp === 'restrict' ? 'RESTRICTED' : resp ? 'STOP' : 'NOT CHOSEN', tint: resp && resp !== 'restrict' ? '#ff6b5e' : undefined },
     ];
   }
@@ -104,6 +105,10 @@ function glassHeight(winH: number): number | undefined {
 
 export function SafetyLesson07Page({ ctx, walkHost = false }: { ctx: PageCtx; walkHost?: boolean }) {
   const [s, setS] = useState<StabState>(START);
+  // Every pick counts as a change the guide sees, also a pick of what is already selected (audit pass 2,
+  // 2026-12-14, G2-001: the guide judges a step only after the page reports a change).
+  const [picks, setPicks] = useState(0);
+  const picked = () => setPicks((n) => n + 1);
   const result = useMemo(() => staticStability(s.b, s.x, s.condition), [s.b, s.x, s.condition]);
   const resp = responseOf(s);
   const stateId = lesson07StateId({ b: s.b, x: s.x, condition: s.condition, scene: s.scene, response: resp });
@@ -118,6 +123,8 @@ export function SafetyLesson07Page({ ctx, walkHost = false }: { ctx: PageCtx; wa
       kind: 'fader',
       id: 'half_width',
       label: CTL.half_width.label,
+      // The guide asks for this slider by name (lane:half_width); the rack binds a requested slider by `anchor` (S2-009).
+      anchor: 'half_width',
       value: laneOf(B_STEPS, s.b),
       onChange: (v) => setS((q) => setB(q, stepAt(B_STEPS, v))),
       format: (v) => `b ${fmtM(stepAt(B_STEPS, v))}`,
@@ -128,6 +135,8 @@ export function SafetyLesson07Page({ ctx, walkHost = false }: { ctx: PageCtx; wa
       kind: 'fader',
       id: 'offset',
       label: CTL.offset.label,
+      // The guide asks for this slider by name (lane:offset); the rack binds a requested slider by `anchor` (S2-009).
+      anchor: 'offset',
       value: laneOf(X_STEPS, s.x),
       onChange: (v) => setS((q) => setX(q, stepAt(X_STEPS, v))),
       format: (v) => `x ${fmtM(stepAt(X_STEPS, v))}`,
@@ -146,7 +155,10 @@ export function SafetyLesson07Page({ ctx, walkHost = false }: { ctx: PageCtx; wa
         blurb: c === 'none' ? 'The ideal model alone: a level, firm surface and gravity only.' : STATE[lesson07StateId({ b: s.b, x: s.x, condition: c, scene: null, response: null }) ?? '']?.caption,
       })),
       selectedId: s.condition,
-      onSelect: (id) => setS((q) => setCondition(q, (CONDITIONS as readonly string[]).includes(id) ? (id as Condition) : 'none')),
+      onSelect: (id) => {
+        picked();
+        setS((q) => setCondition(q, (CONDITIONS as readonly string[]).includes(id) ? (id as Condition) : 'none'));
+      },
       sticky: true,
     },
     {
@@ -159,7 +171,10 @@ export function SafetyLesson07Page({ ctx, walkHost = false }: { ctx: PageCtx; wa
       // only moving b / x / CONDITION left a scene).
       options: [{ id: 'model', label: 'MODEL', blurb: MODEL_NOTE }, ...SCENES.map((sc) => ({ id: sc.id, label: sc.label, blurb: STATE[sc.stateId]?.caption }))],
       selectedId: s.scene ?? 'model',
-      onSelect: (id) => setS((q) => (id === 'model' ? { ...q, scene: null } : SCENES.some((sc) => sc.id === id) ? openScene(q, id as SceneId) : q)),
+      onSelect: (id) => {
+        picked();
+        setS((q) => (id === 'model' ? { ...q, scene: null } : SCENES.some((sc) => sc.id === id) ? openScene(q, id as SceneId) : q));
+      },
       sticky: true,
     },
     {
@@ -170,7 +185,10 @@ export function SafetyLesson07Page({ ctx, walkHost = false }: { ctx: PageCtx; wa
       valueA11y: resp ? RESPONSES.find((r) => r.id === resp)?.label : 'none chosen',
       options: RESPONSES.map((r) => ({ id: r.id, label: r.label })),
       selectedId: resp,
-      onSelect: (id) => setS((q) => (RESPONSES.some((r) => r.id === id) ? respond(q, id as ResponseId) : q)),
+      onSelect: (id) => {
+        picked();
+        setS((q) => (RESPONSES.some((r) => r.id === id) ? respond(q, id as ResponseId) : q));
+      },
       sticky: true,
       ...(!s.scene ? { locked: RESPONSE_LOCKED_NONE } : !sceneHazard ? { locked: RESPONSE_LOCKED_APPROVED } : null),
     },
@@ -182,8 +200,10 @@ export function SafetyLesson07Page({ ctx, walkHost = false }: { ctx: PageCtx; wa
     half_width: s.b,
     offset: s.x,
     condition: s.condition,
-    scene: s.scene ?? undefined,
+    // 'model' while no scene is open, so the guide can ask for the side view (K07.model).
+    scene: s.scene ?? 'model',
     response: resp ?? undefined,
+    picks,
   });
   const walkSetters = useMemo<WalkSetters>(
     () => ({

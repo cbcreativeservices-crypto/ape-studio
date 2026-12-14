@@ -12,10 +12,10 @@
  * (evaluateLesson03 → evaluateDistribution), never from this file; the drawn
  * ratings below are pinned by a test to agree with the engine's limit.
  *
- * Placing cards is by TAP, never drag-only: tap a card and it goes onto the
- * circuit the CIRCUIT key names (and becomes the selected card); picking the
- * other circuit then moves the selected card there too, and every card tapped
- * after goes there ("Tap a card, then a circuit"; "where the next card goes").
+ * Placing cards is by TAP, never drag-only. ONE RULE (audit G-C-001,
+ * 2026-12-14): the CIRCUIT key only chooses where a tap puts a card. Tapping
+ * any card, placed or not, puts it on the CIRCUIT key's circuit and selects
+ * it. Picking a circuit never moves a card.
  */
 import { L03_EQUIPMENT } from '../../engine/evaluateDistribution.ts';
 
@@ -64,17 +64,16 @@ export type Placing = { placements: Readonly<Record<string, CircuitId>>; selecte
 
 export const START = { placing: { placements: {}, selected: null, circuit: 'A' } as Placing, stripB: '20' as StripB, upstream: 'verified' as Upstream } as const;
 
-/** Tap a card: it goes onto the CIRCUIT key's circuit and is selected. */
+/** Tap a card, placed or not: it goes onto the CIRCUIT key's circuit and is
+ *  selected. */
 export function tapCard(p: Placing, id: string): Placing {
   if (!L03_EQUIPMENT.some((e) => e.id === id)) return p;
   return { ...p, placements: { ...p.placements, [id]: p.circuit }, selected: id };
 }
-/** Pick a circuit: the selected card (if placed) moves there; later taps
- *  place there too. */
+/** Pick a circuit: it only chooses where the next tap puts a card. It never
+ *  moves a card, selected or not. */
 export function pickCircuit(p: Placing, c: CircuitId): Placing {
-  const sel = p.selected;
-  const placements = sel && p.placements[sel] ? { ...p.placements, [sel]: c } : p.placements;
-  return { ...p, circuit: c, placements };
+  return { ...p, circuit: c };
 }
 /** Unplug the selected card. */
 export function unplugSelected(p: Placing): Placing {

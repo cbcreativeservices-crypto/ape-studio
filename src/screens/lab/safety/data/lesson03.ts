@@ -23,19 +23,19 @@ export const SAFETY_LESSON_03: SafetyLessonDef = {
   purpose:
     'The person running the audio decides what reaches other people’s ears. Preventing unexpected excessive sound is part of the job, not just reacting to complaints.',
   points: [
-    'In-ear monitors (IEMs) depend on fit: a good seal blocks outside sound so less level is needed, while a poor fit tempts people to turn up. Stereo or mono mixes, headphone amplifiers and cue sends all change what reaches the ear.',
+    'In-ear monitors (IEMs) depend on fit: a good seal blocks outside sound so less level is needed, while a poor fit tempts people to turn up. The mix itself (stereo or mono), the headphone amplifier and the cue send (the console control that sets how much of each sound goes to that listener) all change what reaches the ear.',
     'Start controlled: outputs muted and turned down, routing verified, and the performer warned before any test signal. Mute an output before patching or changing routing, and follow the maker’s power-on order.',
     'Never test audio in a person’s ears. Verify a signal on meters or your own controlled listening first, then bring the level up gradually with the performer’s consent and feedback.',
-    'A limiter caps the output of a device; it is not proof that the sound at the ear is at a reasonable level. Ear level depends on the device, the fit and calibration, so no single limiter number fits everyone. Use appropriate measurement and trained oversight.',
-    'If an unexpected spike or feedback happens: mute at once, warn the people affected, find the cause and re-verify before resuming. Console meters, faders and dBFS readings are not calibrated sound levels at the ear.',
+    'A limiter caps the output of a device; it is not proof that the sound at the ear is at a reasonable level. The level at the eardrum depends on the earpiece, how well it fits and how the system is calibrated, so no single limiter number fits everyone. Use appropriate measurement and trained oversight.',
+    'If an unexpected spike or feedback happens: mute at once, warn the people affected, find the cause and re-verify before resuming. Console meters, faders and dBFS readings (digital level numbers inside the console) are not calibrated sound levels at the ear.',
     'Audiences need protection too: good system design and coverage, keeping people back from speakers, lower levels where appropriate (especially for children), level monitoring, hearing protection on offer, quiet zones and clear information.',
   ],
   figure: {
     caption:
       'A schematic monitor console page: a monitor path from the console through a headphone or IEM amplifier to a listener shown as a standing figure. Status tags show each part of the state, and a relative level meter (a visual model, not a sound level) sits beside the output. A second panel shows an audience area in front of speakers.',
     key: [
-      'Monitor path: console → amplifier → listener',
-      'MUTE / UNMUTED tag',
+      'Monitor path: console, then amplifier, then listener',
+      'Path MUTED / UNMUTED tag',
       'Listener WEARING / NOT WEARING tag',
       'Routing VERIFIED / UNVERIFIED tag',
       'Test AUTHORIZED / NOT AUTHORIZED tag',
@@ -126,7 +126,7 @@ export const SAFETY_LESSON_03: SafetyLessonDef = {
           },
           {
             id: 'c_assume',
-            text: 'Skip it; the labels on the patch bay are probably right.',
+            text: 'Skip it; the labels on the patch bay (the panel where cables are plugged in to connect equipment) are probably right.',
             why: 'Labels can be wrong or out of date. Routing is verified, not assumed.',
           },
         ],
@@ -136,7 +136,7 @@ export const SAFETY_LESSON_03: SafetyLessonDef = {
         id: 's03_card_test_signal',
         title: 'Before a test signal on stage',
         details: [
-          'You want to run a test signal through the wedges. Two performers are tuning near them.',
+          'You want to run a test signal through the wedges (the floor monitor speakers that face the performers). Two performers are tuning near them.',
           'Status: performer NOT WARNED, test NOT AUTHORIZED.',
         ],
         choices: [
@@ -227,7 +227,7 @@ export const SAFETY_LESSON_03: SafetyLessonDef = {
           },
           {
             id: 'b_talk',
-            text: 'Talk with them: offer more room sound in the mix (an ambient mic) and a better fit, rather than raising one side.',
+            text: 'Talk with them: offer more room sound in the mix (an ambient mic, a microphone that picks up the room) and a better fit, rather than raising one side.',
             why: 'Right. The real need is hearing the room. Meet it in the mix and with fit, not by driving one ear harder.',
           },
           {
@@ -327,7 +327,7 @@ export const SAFETY_LESSON_03: SafetyLessonDef = {
         },
         {
           id: 'c_target',
-          text: 'The audience number is the level the show should reach.',
+          text: 'The audience guideline’s maximum level is the level the show should reach.',
           why: 'It is a ceiling, not a goal. Lower levels are often appropriate, especially for children.',
         },
       ],
@@ -366,7 +366,7 @@ export const SAFETY_LESSON_03: SafetyLessonDef = {
     {
       id: 't_path',
       anchor: 'sa.03.path',
-      says: 'The monitor path runs from the console through an amplifier to the listener, drawn standing clear.',
+      says: 'The monitor path runs from CONSOLE through IEM AMP (the in-ear monitor amplifier) to LISTENER, the person who wears the earpieces.',
     },
     {
       id: 't_key',
@@ -376,12 +376,12 @@ export const SAFETY_LESSON_03: SafetyLessonDef = {
     {
       id: 't_status',
       anchor: ['sa.03.status', 'sa.03.meter'],
-      says: 'Status tags show mute, routing, warning and limiter. The meter is a relative model, not a level at the ear.',
+      says: 'Six status tags show the state of the path: PATH, LISTENER, ROUTING, TEST, LIMITER and PERFORMER. The meter is a relative model. It does not show the level at the ear.',
     },
     {
       id: 't_cards',
       anchor: ['sa.03.cards', 'sa.03.choices', 'sa.03.alert'],
-      says: 'Each card is one moment at soundcheck. Choose what to do; a safety decision is explained, not just marked.',
+      says: 'Each card is one moment at soundcheck. Pick what to do. On a card marked STOP-WORK DECISION, every choice is explained in full.',
     },
     {
       id: 't_audience',
@@ -399,36 +399,36 @@ export const SAFETY_LESSON_03: SafetyLessonDef = {
     {
       id: 'set_start',
       anchor: ['sa.03.card_start', 'sa.03.status'],
-      do: 'Choose the starting condition.',
-      notice: 'The tags show an unmuted, high, unverified path.',
-      why: 'Every session starts muted, down and verified, with no one listening yet.',
+      do: 'On the card “Starting condition”, pick what to do first.',
+      notice: 'The PATH tag now reads MUTED and the LISTENER tag reads NOT WEARING, and the relative meter reads LOW. The ROUTING tag still reads UNVERIFIED.',
+      why: 'Every session starts muted, turned down and verified, before anyone listens.',
       target: { control: 's03_card_start', value: 'a_mute_down' },
       showMe: false,
     },
     {
       id: 'verify_signal',
       anchor: ['sa.03.card_verify', 'sa.03.meter'],
-      do: 'Choose how to verify the signal.',
-      notice: 'The listener is not wearing the earpieces while routing is checked.',
-      why: 'Never test audio in a person’s ears.',
+      do: 'On the card “Verifying the signal”, pick how to check it.',
+      notice: 'The ROUTING tag now reads VERIFIED. The LISTENER tag reads NOT WEARING: nobody had the earpieces in while the routing was checked.',
+      why: 'A signal is verified on meters, or on the engineer’s own cue at a low level, never in another person’s ears.',
       target: { control: 's03_card_verify', value: 'a_meters_cue' },
       showMe: false,
     },
     {
       id: 'handle_spike',
       anchor: ['sa.03.card_spike', 'sa.03.alert'],
-      do: 'Respond to the unexpected spike.',
-      notice: 'This card is marked as a safety decision.',
-      why: 'Mute first; resume only after the cause is found and the path re-verified.',
+      do: 'On the card “Unexpected spike in the cue”, pick the response that fits.',
+      notice: 'On this card, the relative meter jumped to its top and the FEEDBACK FAULT marker lit. The right response mutes the path before anything else.',
+      why: 'The path is muted first. It is unmuted only after the cause is found and the path is verified again.',
       target: { control: 's03_card_spike', value: 'c_mute_verify' },
       showMe: false,
     },
     {
       id: 'audience_case',
       anchor: ['sa.03.card_audience', 'sa.03.audience'],
-      do: 'Choose the response for the audience near the speakers.',
-      notice: 'Several controls work together, with design and distance before earplugs.',
-      why: 'Turning everything up makes the front rows’ exposure worse.',
+      do: 'On the card “Audience near the speakers”, pick the response that fits.',
+      notice: 'The answer uses several controls together: better coverage first, then distance and moderate levels, with hearing protection offered as well.',
+      why: 'Turning the whole system up would make the exposure of the front rows worse.',
       target: { control: 's03_card_audience', value: 'b_layered' },
       showMe: false,
     },

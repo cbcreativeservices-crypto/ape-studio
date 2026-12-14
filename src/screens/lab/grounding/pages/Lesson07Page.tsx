@@ -32,15 +32,15 @@ import { LESSON_07 } from '../data/lesson07';
 import type { Interaction, SimState } from '../labTypes';
 import { ShieldsStage, type ShieldsStageState } from '../art/shields/scene';
 import { ALL_VIEWS, CONFIG_VIEWS, PHANTOM_VIEWS, START_VIEW, isPhantom, phantomPowered, type ViewId } from '../art/shields/model';
-import { GROUNDING_SCREEN_GUIDES_B } from '../groundingScreenGuidesB';
 import { LessonEnd, LessonReading, NowBox, TryIt, partStyles } from './groupBParts';
-import { GE07_LABELS, lesson07Walk } from './lesson07Walk';
+import { GE07_LABELS } from './lesson07Walk';
+import { GROUNDING_WALKS } from './groundingGuides';
 
 type Compare = Extract<Interaction, { kind: 'compare' }>;
 const L = LESSON_07;
 const CMP = L.interaction as Compare;
 const STATE: Readonly<Record<string, SimState>> = Object.fromEntries(CMP.states.map((s) => [s.id, s]));
-const WALK = lesson07Walk(L, GROUNDING_SCREEN_GUIDES_B.l07_shields_phantom?.intro);
+const WALK = GROUNDING_WALKS[7];
 
 /** The one sentence the stage says about itself (charter §12). */
 const MODEL_NOTE = 'Conceptual paths, not wiring instructions; every XLR is seen from its mating face.';
@@ -64,6 +64,10 @@ const asView = (v: unknown): ViewId | null => (typeof v === 'string' && (ALL_VIE
 
 export function Lesson07Page({ ctx, walkHost = false }: { ctx: PageCtx; walkHost?: boolean }) {
   const [view, setView] = useState<ViewId>(START_VIEW);
+  // Every pick is a change the guide sees: picking the option that is already selected reported none, so a step
+  // that asked for it could not finish (audit pass 2, G2-001). `picks` counts the picks.
+  const [picks, setPicks] = useState(0);
+  const bump = () => setPicks((n) => n + 1);
   const { height: winH } = useWindowDimensions();
   const phantom = isPhantom(view);
   const powered = phantomPowered(view);
@@ -96,6 +100,7 @@ export function Lesson07Page({ ctx, walkHost = false }: { ctx: PageCtx; walkHost
       onSelect: (id) => {
         const v = asView(id);
         if (v) setView(v);
+        bump();
       },
       sticky: true,
     },
@@ -110,13 +115,14 @@ export function Lesson07Page({ ctx, walkHost = false }: { ctx: PageCtx; walkHost
       onSelect: (id) => {
         const v = asView(id);
         if (v) setView(v);
+        bump();
       },
       sticky: true,
     },
   ];
 
   // ── the walkthrough's view of this page (the lesson's control id: config)
-  const walkState = useWalkState({ config: view });
+  const walkState = useWalkState({ config: view, picks });
   const walkSetters = useMemo<WalkSetters>(
     () => ({
       config: {

@@ -22,19 +22,26 @@ import { useWalkState } from '../../../../features/lab/walkthrough/useWalkState'
 import type { WalkBinding, WalkSetters } from '../../../../features/lab/walkthrough/types';
 import { LESSON_11 } from '../data/lesson11';
 import { FaultTreeFigure } from '../art/faultTree/scene';
-import { GROUNDING_SCREEN_GUIDES_C } from '../groundingScreenGuidesC';
 import { CardLessonFrame, PickCards, useAnswers } from './DecisionCards';
-import { L11_LAYOUT, L11_STOP_FIRST_CARD, TOUR_TITLES_C, cardLessonWalk } from './cardWalk';
+import { L11_LAYOUT, L11_STOP_FIRST_CARD } from './cardWalk';
+import { GROUNDING_WALKS } from './groundingGuides';
 
 const L = LESSON_11;
-const WALK = cardLessonWalk(L, L11_LAYOUT, TOUR_TITLES_C[11], GROUNDING_SCREEN_GUIDES_C.l11_troubleshooting?.intro);
+const WALK = GROUNDING_WALKS[11];
 /** No setters: every open and every answer is the learner's own (no "Show me"). */
 const NO_SETTERS: WalkSetters = {};
 
 export function Lesson11Page({ ctx, walkHost = false }: { ctx: PageCtx; walkHost?: boolean }) {
   const [answers, pick] = useAnswers();
   const [openId, setOpenId] = useState<string | undefined>(undefined);
-  const walkState = useWalkState({ card: openId });
+  // Every open is a change the guide sees: a card that was already open reported none when tapped again, so its
+  // "Open …" step could not finish (audit pass 2, S2-002). `opens` counts the taps.
+  const [opens, setOpens] = useState(0);
+  const onOpen = (id: string) => {
+    setOpenId(id);
+    setOpens((n) => n + 1);
+  };
+  const walkState = useWalkState({ card: openId, opens });
   const walk: WalkBinding = { walk: WALK, state: walkState, setters: NO_SETTERS };
   return (
     <>
@@ -43,7 +50,7 @@ export function Lesson11Page({ ctx, walkHost = false }: { ctx: PageCtx; walkHost
           lesson={L}
           layout={L11_LAYOUT}
           openId={openId}
-          onOpen={setOpenId}
+          onOpen={onOpen}
           answers={answers}
           onPick={pick}
           listHead="CASES · OPEN ONE"

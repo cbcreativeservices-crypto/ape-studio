@@ -57,9 +57,20 @@ export type FaultPicture = {
   faultArrows: boolean;
   /** The chassis is marked as possibly carrying a dangerous voltage. */
   chassisMayBeLive: boolean;
+  /** Its word and ink while it may be live (the bezel's CHASSIS cell and the label on the drawing read the same). */
+  chassisLive: ChassisLive | null;
   /** The STOP WORK plate on the chassis. */
   stopWork: boolean;
 };
+
+/** The word and ink for a chassis that may be live: MAY BE LIVE (orange) while the protective path is intact,
+ *  MAY STAY LIVE (red) when it is broken. ONE value for the bezel and the drawing (audit pass 2, G2-032: the
+ *  drawing said MAY BE LIVE in red in both cases while the bezel said MAY BE LIVE / MAY STAY LIVE). */
+export type ChassisLive = { word: 'MAY BE LIVE' | 'MAY STAY LIVE'; tint: string };
+export function chassisLive(r: FaultScenarioResult): ChassisLive | null {
+  if (!r.exposedMetalMayBeEnergized) return null;
+  return r.stopWork ? { word: 'MAY STAY LIVE', tint: '#ff6b5e' } : { word: 'MAY BE LIVE', tint: '#ff8a3d' };
+}
 
 export function pictureFor(r: FaultScenarioResult): FaultPicture {
   const class2 = r.construction === 'class2';
@@ -70,6 +81,7 @@ export function pictureFor(r: FaultScenarioResult): FaultPicture {
     normalArrows: true,
     faultArrows: r.faultPath === 'chassis_pe_to_source',
     chassisMayBeLive: r.exposedMetalMayBeEnergized,
+    chassisLive: chassisLive(r),
     stopWork: r.stopWork,
   };
 }
@@ -120,12 +132,11 @@ export function faultReadouts(r: FaultScenarioResult): Readout[] {
         : r.faultPath === 'no_protective_path'
           ? { v: 'BROKEN', sub: 'no path', tint: red }
           : { v: 'IDLE', sub: 'leakage only' };
-  const chassis = r.exposedMetalMayBeEnergized
-    ? { v: r.stopWork ? 'MAY STAY LIVE' : 'MAY BE LIVE', tint: r.stopWork ? red : '#ff8a3d' }
-    : { v: r.construction === 'class2' ? 'INSULATED' : 'NO FAULT' };
+  const live = chassisLive(r);
+  const chassis: { v: string; tint?: string } = live ? { v: live.word, tint: live.tint } : { v: r.construction === 'class2' ? 'INSULATED' : 'NO FAULT' };
   const prot = r.protectionMayOperate ? { v: 'MAY OPERATE', sub: 'if adequate' } : r.faultPath === 'no_protective_path' ? { v: 'MAY NOT OPERATE', tint: red } : { v: 'NO FAULT' };
   return [
-    { k: 'LOAD PATH', kNarrow: 'LOAD', v: 'L → N', sub: 'via the load', vA11y: 'Load current: out on L, through the load, back on N', caption: 'normal current' },
+    { k: 'LOAD PATH', kNarrow: 'LOAD', v: 'L, THEN N', sub: 'via the load', vA11y: 'Load current: out on L, through the load, back on N', caption: 'normal current' },
     { k: 'PE', v: pe.v, sub: pe.sub, tint: pe.tint, vA11y: `Protective earth: ${pe.v.toLowerCase()}${pe.sub ? `, ${pe.sub}` : ''}`, caption: 'protective path' },
     { k: 'CHASSIS', kNarrow: 'METAL', v: chassis.v, tint: chassis.tint, vA11y: `Chassis: ${chassis.v.toLowerCase()}`, flex: 1.15 },
     { k: 'BREAKER / FUSE', kNarrow: 'BREAKER', v: prot.v, sub: prot.sub, tint: prot.tint, vA11y: `Breaker or fuse: ${prot.v.toLowerCase()}${prot.sub ? `, ${prot.sub}` : ''}`, flex: 1.2 },

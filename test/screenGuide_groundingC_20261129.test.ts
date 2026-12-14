@@ -149,8 +149,8 @@ describe('3. the guides quote the real names', () => {
   const SRC = [...PAGE_FILES, ...ART_FILES, `${GP}pages/cardWalk.ts`, `${GP}engine/evaluateRouting.ts`, ...LESSONS.map((x) => `${GP}data/${x.L.id === 'l02_sources_ratings' ? 'lesson02' : `lesson${String(x.L.num).padStart(2, '0')}`}.ts`), `${GP}data/capstone.ts`].map(code).join('\n');
   const NAMES: Record<string, string[]> = {
     l02_sources_ratings: ['THE DRAWING', 'KEY', 'TRY IT', 'STOP-WORK DECISION', 'STOP WORK', 'QUICK CHECKS', 'NEMA 5-15', 'IEC C13 / C14', 'Class II', 'Supply A', '12 V DC device: pick the supply', '120 V-only amplifier at a 230 V venue'],
-    l05_faults_protection: ['THE DRAWING', 'INSPECTION CARDS', 'MATCH THE PROTECTION', 'KEEP', 'REMOVE', 'ESCALATE', 'LEAKAGE PATH', 'out ≠ back', 'STOP-WORK DECISION', 'STOP WORK', 'QUICK CHECKS', 'Exposed conductors, still plugged in', 'Match the protection: line touches neutral', 'GFCI / RCD'],
-    l09_routing: ['ROUTES', 'RISK LABEL', 'LIGHTING FEEDER', 'POWER TRAY', 'POWER REEL', 'DI', 'WHAT THE ROUTING MODEL SAYS', 'LOWER RISK', 'MODERATE RISK', 'HIGHER RISK', 'ESCALATE: NO ALLOWED ROUTE', 'QUICK CHECKS', 'No allowed route'],
+    l05_faults_protection: ['THE DRAWING', 'INSPECTION CARDS', 'MATCH THE PROTECTION', 'KEEP', 'REMOVE', 'ESCALATE', 'LEAKAGE PATH', 'current out not equal to current back', 'STOP-WORK DECISION', 'STOP WORK', 'QUICK CHECKS', 'Exposed conductors, still plugged in', 'Match the protection: line touches neutral', 'GFCI / RCD'],
+    l09_routing: ['ROUTES', 'RISK LABEL', 'LIGHTING FEEDER', 'POWER TRAY', 'POWER REEL', 'DI', 'WHAT THE ROUTING MODEL SAYS', 'LOWER RISK', 'HIGHER RISK', 'A HEAT ISSUE, NOT NOISE', 'ESCALATE: NO ALLOWED ROUTE', 'QUICK CHECKS', 'No allowed route'],
     l11_troubleshooting: ['THE DRAWING', 'HAZARD CHECK', 'STOP WORK', 'EVIDENCE', 'ONE-VARIABLE TEST', 'VERIFY AND DOCUMENT', 'CASES', 'STOP-WORK DECISION', 'Singer reports a shock from the mic', 'Buzz with the laptop on its charger', 'QUICK CHECKS'],
     l12_safe_operation: ['THE DRAWING', '1 BEFORE', '2 DURING', '3 SHUTDOWN', 'EMERGENCY', 'REPORT · SIX PARTS', 'JOB AND SCENARIO CARDS', 'THE SITUATION', 'STOP-WORK DECISION', 'STOP WORK', 'QUICK CHECKS', 'Before the show: the power plan', 'Emergency: possible contact with energized gear', 'The report'],
     capstone: ['HOW IT COUNTS', 'THE THREE PRODUCTIONS', 'THE DECISIONS', 'SUBMIT MY DECISIONS', 'TAKE IT AGAIN', 'YOUR RESULT', 'TO REVIEW', 'STOP-WORK DECISION', 'Studio B', 'Riverside Summer Stage', 'Hillside Community Hall'],
@@ -278,8 +278,10 @@ describe('5. the walk', () => {
       const P = code(`${GP}pages/${x.page}.tsx`);
       assert.match(P, /const NO_SETTERS: WalkSetters = \{\};/);
       assert.match(P, /setters: NO_SETTERS/);
-      if (x.layout.mode === 'pick') assert.match(P, /useWalkState\(\{ card: openId \}\)/);
-      else assert.match(P, /useWalkState\(Object\.fromEntries\(CARDS\.map\(\(c\) => \[c\.id, cardWalkValue\(c, answers\[c\.id\]\)\]\)\)\)/);
+      // …plus a count of the taps (`opens` / `picks`), so a tap on a card already open or already answered is a
+      // change the guide sees (audit pass 2, 2026-12-14, S2-001 / S2-002).
+      if (x.layout.mode === 'pick') assert.match(P, /useWalkState\(\{ card: openId, opens \}\)/);
+      else assert.match(P, /useWalkState\(\{ \.\.\.Object\.fromEntries\(CARDS\.map\(\(c\) => \[c\.id, cardWalkValue\(c, answers\[c\.id\]\)\]\)\), picks \}\)/);
       assert.match(P, /<CardLessonFrame\s+lesson=\{L\}\s+ctx=\{ctx\}\s+checksAnchor=\{L\d\d_LAYOUT\.checks\}/);
     });
   }
@@ -325,7 +327,7 @@ describe('6. wiring and the stop rules', () => {
   });
   it('a critical card, and a wrong choice marked dangerous, get the stop-work styling and their reason', () => {
     const D = code(`${GP}pages/DecisionCards.tsx`);
-    assert.match(D, /const stop = !isRightChoice && \(critical \|\| !!c\.dangerous\);/);
+    assert.match(D, /const stop = !isRightChoice && !c\.cautious && \(critical \|\| !!c\.dangerous\);/);
     assert.match(D, /STOP-WORK DECISION/);
     assert.match(D, /<Text style=\{styles\.stopText\}>\{c\.why\}<\/Text>/);
   });

@@ -108,7 +108,8 @@ export const SA02_MAP: WalkMapC = {
     t_checks: 'QUICK CHECKS',
   },
   taps: {
-    t_options: ['sa.02.distance', 'sa.02.break', 'sa.02.measured'],
+    // t_options pulses nothing (S2-010): its card asks for no tap, and a student who tapped a pulsing key met
+    // step 1 with a repair line before the first instruction.
     build_example_day: ['sa.02.segments'],
     add_break: ['sa.02.break'],
     mark_unmeasured: ['sa.02.measured'],

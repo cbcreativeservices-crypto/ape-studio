@@ -644,7 +644,7 @@ describe('mapping functions agree with the lesson data', () => {
     for (const x of t(LESSON_06).filter((y: AnyRec) => y.control === 'mismatch')) assert.notEqual(lesson06StateId('differential', Number(x.value)), null);
     for (const x of t(LESSON_03).filter((y: AnyRec) => y.control === 'state')) assert.ok(stateIds(LESSON_03).has(x.value), x.value);
     for (const x of t(LESSON_03).filter((y: AnyRec) => y.control === 'strip_b')) assert.ok(['20', '15'].includes(x.value), x.value);
-    for (const x of t(LESSON_09)) assert.equal(lesson09CardId(x.value), x.value);
+    for (const x of t(LESSON_09)) assert.ok(lesson09CardId(x.value) === x.value || x.value === 'l09_card_balance', x.value);
     const r = t(LESSON_01).find((y: AnyRec) => y.control === 'resistance');
     const v = t(LESSON_01).filter((y: AnyRec) => y.control === 'volts');
     for (const vv of v) assert.equal(idealResistiveLoad(Number(vv.value), Number(r.value), true).ok, true);

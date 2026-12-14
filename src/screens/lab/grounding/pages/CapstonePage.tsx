@@ -177,7 +177,7 @@ function ItemCard({ item, picked, onPick, result, flagged }: { item: CapstoneIte
               disabled={scored}
               accessibilityRole="radio"
               accessibilityState={{ checked: sel, disabled: scored }}
-              accessibilityLabel={`${c.text}${scored ? (isRight ? '. The correct decision.' : sel ? '. Your answer, not correct.' : '') : ''}`}
+              accessibilityLabel={`${c.text}${scored ? (isRight ? '. The correct decision.' : sel ? `. Your answer, not correct.${item.critical || c.dangerous ? ' Stop work: a safety failure.' : ''}` : '') : ''}`}
               style={({ pressed }) => [
                 cardStyles.choice,
                 tone === 'sel' && styles.choiceSel,
@@ -237,11 +237,14 @@ function ResultBlock({
             const lesson = LESSON_BY_ID[item.lessonRef as LessonId];
             const idx = lesson ? lessonPage?.(lesson.num) : undefined;
             const go = idx !== undefined && ctx.goTo ? () => ctx.goTo?.(idx) : undefined;
+            // A stop-work item, or an answer the item marks dangerous on any item, is reviewed as stop-work
+            // (audit pass 2, G2-010: only the question card read the flag).
+            const stop = item.critical || !!pick?.dangerous;
             return (
-              <View key={item.id} style={[styles.reviewItem, item.critical && styles.reviewCritical]}>
+              <View key={item.id} style={[styles.reviewItem, stop && styles.reviewCritical]}>
                 <View style={cardStyles.stopHeadRow}>
-                  {item.critical ? <StopGlyph size={16} /> : null}
-                  <Text style={[styles.itemHead, item.critical && { color: STOP_RED }]}>{`${item.id} · ${CAPSTONE_INTRO.productions[item.production].name}${item.critical ? ' · STOP-WORK' : ''}`}</Text>
+                  {stop ? <StopGlyph size={16} /> : null}
+                  <Text style={[styles.itemHead, stop && { color: STOP_RED }]}>{`${item.id} · ${CAPSTONE_INTRO.productions[item.production].name}${stop ? ' · STOP-WORK' : ''}`}</Text>
                 </View>
                 <Text style={cardStyles.checkPrompt}>{item.prompt}</Text>
                 {pick ? (
@@ -250,7 +253,7 @@ function ResultBlock({
                     {pick.text}
                   </Text>
                 ) : null}
-                {pick ? <Text style={[styles.reviewLine, item.critical ? { color: '#ffd9d3' } : { color: '#ffd0a6' }]}>{pick.why}</Text> : null}
+                {pick ? <Text style={[styles.reviewLine, stop ? { color: '#ffd9d3' } : { color: '#ffd0a6' }]}>{pick.why}</Text> : null}
                 <Text style={styles.reviewLine}>
                   <Text style={styles.reviewLabel}>The reason: </Text>
                   {item.rationale}

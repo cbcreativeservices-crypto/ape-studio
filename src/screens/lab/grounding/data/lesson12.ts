@@ -17,9 +17,9 @@ export const LESSON_12: LessonDef = {
   purpose:
     'Electrical habits matter before, during and after every job. This lesson puts them in order and practices what to do when something goes wrong: people first, always.',
   points: [
-    'Before: read labels, inspect gear and cords, confirm the power distribution is verified and suits the setting, check site rules and who is authorized, share the power plan, and keep connectors dry and protected. No modified grounding.',
+    'Before: read labels, inspect gear and cords, confirm the power distribution is verified and suits the setting, check site rules and who is authorized, share the power plan, and keep connectors dry and protected. Never use gear whose grounding has been modified.',
     'During: never defeat protective earth, bypass a protective device, fit a higher-rated fuse, keep resetting a breaker that trips, open AC-powered equipment, or handle damaged gear that is powered.',
-    'Shutdown: mute first, then follow the maker\'s order; powered speakers and amplifiers are usually last on and first off. Unplug by the plug, not the cord, when that is appropriate, and not under load unless the connector is rated for it. Some gear holds stored energy after it is unplugged.',
+    'Shutdown: mute first, then follow the maker\'s order; powered speakers and amplifiers are usually last on and first off. Unplug by gripping the plug, never by pulling the cord. Do not unplug a connector while current flows through it (under load) unless that connector is rated for it. Some gear holds stored energy after it is unplugged.',
     'Emergency: if someone may be in contact with energized gear, do not touch them or any exposed conductor. Keep others back, call emergency services, and have an authorized person cut the power by the proper means.',
     'A show or session never outranks electrical safety. A shock or tingle report means stop, a medical check, and no return to service until a qualified person verifies the gear.',
   ],
@@ -132,7 +132,7 @@ export const LESSON_12: LessonDef = {
           {
             id: 'b_all',
             text: 'Switch off the main power strip first, so everything goes off at once',
-            why: 'The other gear can send a loud pop to speakers that are still on, and it can mean disconnecting under load.',
+            why: 'Switching everything off at once ignores the maker\'s order: the mixer and other gear can send a loud pop while the powered speakers\' amplifiers are still running down.',
           },
           {
             id: 'c_cord',
@@ -180,7 +180,7 @@ export const LESSON_12: LessonDef = {
         choices: [
           {
             id: 'a_stop',
-            text: 'Stop using it, keep hands off the damaged section, and get it taken out of service and replaced',
+            text: 'Stop using it, keep hands off the cord, have the person responsible switch its power off, then get it taken out of service and replaced',
             why: 'Right. A damaged power cord is a shock and fire hazard. The session waits.',
           },
           {
@@ -201,7 +201,7 @@ export const LESSON_12: LessonDef = {
         title: 'Venue: the guest DJ',
         details: [
           'A guest DJ wants to plug a rig into a floor box nobody has told you that you may use.',
-          'The venue\'s power lead is on site.',
+          'The venue\'s power lead (the person in charge of the venue\'s electrical power) is on site.',
         ],
         choices: [
           {
@@ -271,7 +271,7 @@ export const LESSON_12: LessonDef = {
           {
             id: 'c_call',
             text: 'Do not touch them or the rack. Keep others back, call emergency services, and have an authorized person cut the power by the proper means. Give first aid only once the power is confirmed off, within your training or as the dispatcher directs.',
-            why: 'Right. Rescuers can become current paths. Isolating the power comes first, and help follows once responders confirm it.',
+            why: 'Right. Rescuers can become current paths. Isolating the power comes first, and first aid follows once responders confirm the power is off.',
           },
         ],
         correctId: 'c_call',
@@ -322,7 +322,7 @@ export const LESSON_12: LessonDef = {
         {
           id: 'c_people',
           text: 'Protect people first; a show or session never outranks electrical safety',
-          why: 'Right. Every other choice in this lab follows from this one.',
+          why: 'Right. People come before the show at every stage of a job: before, during and after.',
         },
       ],
       correctId: 'c_people',
@@ -340,11 +340,13 @@ export const LESSON_12: LessonDef = {
           id: 'b_continue',
           text: 'Carry on, since they feel fine now',
           why: 'Feeling fine does not mean the hazard is gone. The gear may still be energized.',
+          dangerous: true,
         },
         {
           id: 'c_swap',
           text: 'Swap the guitar cable and continue the set',
           why: 'That is audio troubleshooting. A tingle report overrides it.',
+          dangerous: true,
         },
       ],
       correctId: 'a_stop',
@@ -386,7 +388,7 @@ export const LESSON_12: LessonDef = {
     {
       title: 'Listed and approved gear',
       body: [
-        'Use equipment that is listed or approved for your location and the job, and follow its manual. Rules vary by country and venue.',
+        'Use equipment that is listed (tested and marked by a recognized testing lab) or approved for your location and the job, and follow its manual. Rules vary by country and venue.',
       ],
     },
   ],
@@ -394,7 +396,7 @@ export const LESSON_12: LessonDef = {
     {
       id: 't_timeline',
       anchor: 'ge.12.timeline',
-      says: 'The job timeline has three columns, Before, During and Shutdown, with checklist items in each.',
+      says: 'The job timeline has three columns: Before, During and Shutdown. Each column lists its own checks.',
     },
     {
       id: 't_key',
@@ -404,12 +406,12 @@ export const LESSON_12: LessonDef = {
     {
       id: 't_cards',
       anchor: ['ge.12.cards', 'ge.12.details'],
-      says: 'Work through the job cards from setup to shutdown, then the scenarios. Each asks for the response that protects people.',
+      says: 'The job cards run from setup to shutdown, and the scenario cards follow. Each card asks for the response that protects people first.',
     },
     {
       id: 't_stop_work',
       anchor: 'ge.12.stop_work',
-      says: 'The stop-work symbol marks a card where a wrong answer is a safety failure. It is explained, not just marked wrong.',
+      says: 'The stop-work symbol marks a card where a wrong answer is a safety failure. On those cards every choice is explained in full.',
     },
     {
       id: 't_report',
@@ -427,34 +429,34 @@ export const LESSON_12: LessonDef = {
     {
       id: 'look_columns',
       anchor: 'ge.12.timeline',
-      do: 'Look at the three columns.',
+      do: 'Read the three columns of the job timeline.',
       notice: 'Before, During and Shutdown each have their own checks.',
-      why: 'Electrical habits apply to the whole job, not just setup.',
+      why: 'Electrical habits apply to the whole job, from arriving to switching off.',
     },
     {
       id: 'open_power_plan',
       anchor: ['ge.12.cards', 'ge.12.details'],
-      do: 'Open "Before the show: the power plan".',
-      notice: 'The card starts from labels and verified circuits.',
-      why: 'A power plan starts from real ratings, not assumptions.',
+      do: 'In the JOB AND SCENARIO CARDS list, open “Before the show: the power plan”.',
+      notice: 'The card says the house tech is busy, your gear is labeled, and your cords look fine at a glance. It does not say which circuits you may use.',
+      why: 'A power plan starts from real ratings and verified circuits, never from free sockets.',
       target: { control: 'card', value: 'l12_card_preshow' },
       showMe: false,
     },
     {
       id: 'open_emergency',
       anchor: ['ge.12.cards', 'ge.12.stop_work'],
-      do: 'Open "Emergency: possible contact with energized gear".',
-      notice: 'The card carries the stop-work symbol.',
-      why: 'A wrong answer here is a safety failure, so it is explained, not just marked wrong.',
+      do: 'In the JOB AND SCENARIO CARDS list, open “Emergency: possible contact with energized gear”.',
+      notice: 'The card carries the stop-work symbol, and nobody knows whether the rack is energized.',
+      why: 'A rescuer who touches the person can become part of the current path too. The power is cut first, by an authorized person.',
       target: { control: 'card', value: 'l12_card_emergency' },
       showMe: false,
     },
     {
       id: 'open_report',
       anchor: ['ge.12.cards', 'ge.12.report'],
-      do: 'Open "The report".',
-      notice: 'Six parts, and no names.',
-      why: 'A clear report protects the next person who touches the gear.',
+      do: 'In the JOB AND SCENARIO CARDS list, open “The report”.',
+      notice: 'The card is about a short report after an incident, and it says the app never saves names or personal details.',
+      why: 'A clear report lets the next person understand the problem and keep restricted gear out of use.',
       target: { control: 'card', value: 'l12_card_report' },
       showMe: false,
     },

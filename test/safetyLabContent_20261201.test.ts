@@ -13,6 +13,7 @@ import {
 } from '../src/screens/lab/safety/data/index.ts';
 import { SAFETY_LESSON_UNITS, SAFETY_UNITS, SAFETY_LAB_KEY } from '../src/screens/lab/safety/units.ts';
 import type { Choice } from '../src/screens/lab/safety/labTypes.ts';
+import { WALK_BUDGET } from '../src/features/lab/walkthrough/types.ts';
 
 const NON_TEXT = new Set(['id', 'correctId', 'unit', 'checkUnit', 'anchor', 'control', 'value', 'lessonRef', 'kind', 'introduces', 'env', 'objectIds', 'level', 'severity', 'decision', 'exposed', 'at']);
 function strings(v: unknown, out: string[] = []): string[] {
@@ -58,7 +59,9 @@ describe('safety lab: lessons', () => {
           covered.add(a.split('.')[2]);
         }
       }
-      for (const t of l.tour) assert.ok(t.says.length <= 120, `${l.id}/${t.id}: tour line ${t.says.length} > 120`);
+      // The guide engine's own card budget (types.ts WALK_BUDGET.tourLine): a card that names a
+      // short form writes it out (rule 27), which the old 120 could not hold.
+      for (const t of l.tour) assert.ok(t.says.length <= WALK_BUDGET.tourLine, `${l.id}/${t.id}: tour line ${t.says.length} > ${WALK_BUDGET.tourLine}`);
       for (const x of l.introduces) assert.ok(covered.has(x), `${l.id}: introduces '${x}' without a callout`);
       if (ia.kind === 'cards') {
         for (const s of l.walkthrough) {

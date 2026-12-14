@@ -15,25 +15,33 @@
  * Every word the learner reads comes from data/lesson02.ts; the page adds
  * only chrome. No sound. Progress: local only (Phase 6 wires credit).
  */
+import { useState } from 'react';
 import type { PageCtx } from '../../kit/PagedLab';
 import { WalkthroughHost } from '../../../../features/lab/walkthrough/WalkthroughHost';
 import { useWalkState } from '../../../../features/lab/walkthrough/useWalkState';
 import type { WalkBinding, WalkSetters } from '../../../../features/lab/walkthrough/types';
 import { LESSON_02 } from '../data/lesson02';
 import { ConnectorsFigure } from '../art/connectors/scene';
-import { GROUNDING_SCREEN_GUIDES_C } from '../groundingScreenGuidesC';
 import { CardLessonFrame, StackCards, useAnswers } from './DecisionCards';
-import { L02_LAYOUT, TOUR_TITLES_C, cardLessonWalk, cardWalkValue, lessonCards } from './cardWalk';
+import { L02_LAYOUT, cardWalkValue, lessonCards } from './cardWalk';
+import { GROUNDING_WALKS } from './groundingGuides';
 
 const L = LESSON_02;
 const CARDS = lessonCards(L);
-const WALK = cardLessonWalk(L, L02_LAYOUT, TOUR_TITLES_C[2], GROUNDING_SCREEN_GUIDES_C.l02_sources_ratings?.intro);
+const WALK = GROUNDING_WALKS[2];
 /** No setters: every card choice is the learner's own (no "Show me"). */
 const NO_SETTERS: WalkSetters = {};
 
 export function Lesson02Page({ ctx, walkHost = false }: { ctx: PageCtx; walkHost?: boolean }) {
-  const [answers, pick] = useAnswers();
-  const walkState = useWalkState(Object.fromEntries(CARDS.map((c) => [c.id, cardWalkValue(c, answers[c.id])])));
+  const [answers, pickAnswer] = useAnswers();
+  // Every pick is a change the guide sees: a card already answered reported none when picked again, so its
+  // guide step could not finish (audit pass 2, S2-001). `picks` counts the taps.
+  const [picks, setPicks] = useState(0);
+  const pick = (q: string, c: string) => {
+    pickAnswer(q, c);
+    setPicks((n) => n + 1);
+  };
+  const walkState = useWalkState({ ...Object.fromEntries(CARDS.map((c) => [c.id, cardWalkValue(c, answers[c.id])])), picks });
   const walk: WalkBinding = { walk: WALK, state: walkState, setters: NO_SETTERS };
   return (
     <>

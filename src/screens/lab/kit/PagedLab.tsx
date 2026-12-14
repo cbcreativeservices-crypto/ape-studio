@@ -33,6 +33,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type JSX } from 'react';
 import { AccessibilityInfo, Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { ScrollLockProvider } from '../scrollLock';
+import { revealDelta, revealStep, WalkRevealProvider, type WalkRevealApi } from '../../../features/lab/walkthrough/pageReveal';
 import { useNavigation } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { colors, fonts } from '../../../theme/tokens';
@@ -132,7 +133,7 @@ import { ProNoteButton, ProNoteIntro } from '../../../features/lab/ProNote';
 // Screen Guide (owner 2026-10-31): opt-in header ⓘ + stepped overlay.
 import { ScreenGuideHost, type ScreenGuide } from '../../../features/lab/screenGuide';
 
-export function PagedLab({ labId, title, subtitle, pages, onPageDone, creditLabKey, pageCreditKeys = NO_KEYS, proNote = false, handsOnDetail, pageDetail, accuracyDetail, optionalPage, labDoneKey, creditCheckLabId, creditCheckTitle, pageGuide, endGuide, accuracy = true, accuracyVariant, unitNoun = 'module' }: {
+export function PagedLab({ labId, title, subtitle, pages, onPageDone, onStartOver, creditLabKey, pageCreditKeys = NO_KEYS, proNote = false, handsOnDetail, pageDetail, accuracyDetail, optionalPage, labDoneKey, creditCheckLabId, creditCheckTitle, pageGuide, endGuide, accuracy = true, accuracyVariant, unitNoun = 'module' }: {
   labId: string;
   title: string;
   subtitle: string;
@@ -141,6 +142,12 @@ export function PagedLab({ labId, title, subtitle, pages, onPageDone, creditLabK
    *  page is newly marked done — lets a lab feed external completion tracking
    *  (labCompletion units) without touching the shell's own persistence. */
   onPageDone?: (index: number) => void;
+  /** ADDITIVE (2026-12-14, Pro Audio Safety Lab, code audit S-C-001): fires
+   *  each time a START OVER practice reset has cleared this lab's page marks —
+   *  lets a lab that keeps visit-only progress OUTSIDE its pages (the Safety
+   *  lab's passed assessment gates) clear it with them, so the fresh run
+   *  really starts fresh. Omitted = nothing more happens, exactly as before. */
+  onStartOver?: () => void;
   /** ADDITIVE (owner 2026-09-29, the what's-left screen): the labCompletion
    *  key this lab banks certificate credit under, one unit per page named
    *  `p<n>` (1-based — the Patchbay / Connector Select convention). Banked
@@ -366,6 +373,65 @@ export function PagedLab({ labId, title, subtitle, pages, onPageDone, creditLabK
   const osReduceMotion = useOsReduceMotion();
   const motionAllowed = useAnimationsAllowed(); // subscribed: the app toggle reaches a mounted lab (P10b 2026-10-02)
   const reduceMotion = osReduceMotion || !motionAllowed;
+  // A GUIDE ON A SCROLLING PAGE (audit 2026-12-14, pageReveal.tsx): the guide's card is placed beside the part
+  // it explains, which can be far below the fold, and nothing scrolled to it. While a page's guide host is
+  // mounted the scroller reports its position (never otherwise: no page without a guide pays for it), and each
+  // newly placed card is brought into view by the least scroll that shows it.
+  const scrollYRef = useRef(0);
+  const [guideOnPage, setGuideOnPage] = useState(false);
+  /** The GUIDE ME menu is up over this page: the page holds still under it. */
+  const [guideHold, setGuideHold] = useState(false);
+  // Every page change scrolls to the top (goTo, START OVER): the position a page WITHOUT a guide left behind is
+  // never carried to the next page's guide.
+  /** When the student last began to scroll the page by hand. */
+  const handScrollAtRef = useRef(0);
+  useEffect(() => {
+    scrollYRef.current = 0;
+  }, [page, ending]);
+  const reduceMotionRef = useRef(reduceMotion);
+  reduceMotionRef.current = reduceMotion;
+  const bottomInsetRef = useRef(insets.bottom);
+  bottomInsetRef.current = insets.bottom;
+  const walkReveal = useMemo<WalkRevealApi>(() => {
+    type Scroller = { measureInWindow?: (cb: (x: number, y: number, w: number, h: number) => void) => void; getScrollableNode?: () => unknown };
+    const scroller = () => scrollRef.current as unknown as Scroller | null;
+    // The page's position NOW: on the web the scroller can be read directly; on a phone it is the last
+    // position the scroller reported.
+    const position = () => {
+      const sv = scroller();
+      const node = sv && typeof sv.getScrollableNode === 'function' ? (sv.getScrollableNode() as { scrollTop?: unknown } | null) : null;
+      return node && typeof node.scrollTop === 'number' ? node.scrollTop : scrollYRef.current;
+    };
+    return {
+      attach: () => {
+        setGuideOnPage(true);
+        return () => setGuideOnPage(false);
+      },
+      position,
+      stop: () => scrollRef.current?.scrollTo({ y: position(), animated: false }),
+      reveal: (card, focus, must, look) =>
+        new Promise((resolve) => {
+          const sv = scroller();
+          if (!sv || typeof sv.measureInWindow !== 'function') return resolve('done');
+          // A later look at the same card never undoes a scroll the student has made since the card was shown.
+          if (look.later && handScrollAtRef.current > look.since) return resolve('done');
+          sv.measureInWindow((_x, y, _w, h) => {
+            if (!(h > 0)) return resolve('done');
+            const to = revealStep(look.from, position(), revealDelta({ top: y, bottom: y + h - bottomInsetRef.current }, card, focus, must));
+            if (to === 'moved') return resolve('moved');
+            if (to != null) scrollRef.current?.scrollTo({ y: to, animated: !reduceMotionRef.current });
+            resolve('done');
+          });
+        }),
+      viewport: () =>
+        new Promise((resolve) => {
+          const sv = scrollRef.current as unknown as { measureInWindow?: (cb: (x: number, y: number, w: number, h: number) => void) => void } | null;
+          if (!sv || typeof sv.measureInWindow !== 'function') return resolve(null);
+          sv.measureInWindow((_x, y, _w, h) => resolve(h > 0 ? { top: y, bottom: y + h } : null));
+        }),
+      hold: setGuideHold,
+    };
+  }, []);
 
   /**
    * Taps that land BEFORE saved progress has loaded (bug hunt 2026-09-29).
@@ -505,6 +571,7 @@ export function PagedLab({ labId, title, subtitle, pages, onPageDone, creditLabK
       setEnding(false);
       setPage(0);
       scrollRef.current?.scrollTo({ y: 0, animated: false });
+      onStartOver?.();
     });
   };
   // A PRACTICE reset: the page marks kept on this device for this lab are
@@ -669,7 +736,15 @@ export function PagedLab({ labId, title, subtitle, pages, onPageDone, creditLabK
           // RackUnit owns the well (and its scroll lock) and the in-flow NEXT.
           <View style={styles.rackFill}>{holdPageBody ? null : <Page ctx={ctx} />}</View>
         ) : (
-          <ScrollView ref={scrollRef} scrollEnabled={!dragLocked} contentContainerStyle={[styles.scroll, readingColumn, { paddingBottom: insets.bottom + 24 }]}>
+          <ScrollView
+            ref={scrollRef}
+            scrollEnabled={!dragLocked && !guideHold}
+            onScroll={guideOnPage ? (e) => { scrollYRef.current = e.nativeEvent.contentOffset.y; } : undefined}
+            onScrollBeginDrag={guideOnPage ? () => { handScrollAtRef.current = Date.now(); } : undefined}
+            scrollEventThrottle={guideOnPage ? 16 : undefined}
+            contentContainerStyle={[styles.scroll, readingColumn, { paddingBottom: insets.bottom + 24 }]}
+          >
+            <WalkRevealProvider value={walkReveal}>
             <ScrollLockProvider value={setDragLocked}>
               {/* THE NOTE IS NOT PAGE-ONE FURNITURE (corrected 2026-09-17). It was
                   inside the `page === 0` block with the subtitle — and this shell
@@ -692,6 +767,7 @@ export function PagedLab({ labId, title, subtitle, pages, onPageDone, creditLabK
                 </>
               )}
             </ScrollLockProvider>
+            </WalkRevealProvider>
           </ScrollView>
         )}
         </ScreenGuideHost>

@@ -50,10 +50,13 @@ export const PEAK_INK: Readonly<Record<PeakKind, string>> = {
   burst: '#e9eaee',
 };
 
+/** The waveform's title on B while SOUND is on Clean program (no noise is added). */
+export const WAVE_TITLE_NO_NOISE = 'WAVEFORM · B: PROGRAM, NO NOISE PICKED';
+
 export function humSummary(st: HumStageState, a: HumAnalysis): string {
   const peaks = labeledPeaks(st.sound, st.region, st.ab);
   return [
-    `Waveform, 100 milliseconds across, and spectrum from 0 to 300 hertz and from 20 hertz to 20 kilohertz. Showing ${st.ab === 'a' ? 'A, the clean program' : `B, the program plus ${st.soundLabel.toLowerCase()}`}.`,
+    `Waveform, 100 milliseconds across, and spectrum from 0 to 300 hertz and from 20 hertz to 20 kilohertz. Showing ${st.ab === 'a' ? 'A, the clean program' : st.sound === 'clean' ? 'B, the program with no noise picked' : `B, the program plus ${st.soundLabel.toLowerCase()}`}.`,
     peaks.length ? `Labeled peaks: ${peaks.map((p) => fmtHz(p.hz)).join(', ')}.` : a.recipe.broadband ? 'No single peak: broadband.' : 'No steady noise peak.',
     `The ${st.region} hertz region pair is lit.`,
     st.symptom,
@@ -149,9 +152,9 @@ function ScopeScene({ w, h, ts, st, a }: { w: number; h: number; ts: number; st:
         {null}
       </WalkAnchor>
 
-      {/* titles */}
+      {/* titles. SOUND on Clean program adds no noise: B is never titled "PROGRAM + CLEAN" (audit pass 2, G2-013) */}
       <Lbl x={L.wave.x} y={L.titles.wave} fs={fs} color={waveInk} align="left" width={L.wave.w - 40 * ts} value>
-        {st.ab === 'a' ? 'WAVEFORM · A: CLEAN PROGRAM' : `WAVEFORM · B: PROGRAM + ${SOUND_SHORT[st.sound]}`}
+        {st.ab === 'a' ? 'WAVEFORM · A: CLEAN PROGRAM' : st.sound === 'clean' ? WAVE_TITLE_NO_NOISE : `WAVEFORM · B: PROGRAM + ${SOUND_SHORT[st.sound]}`}
       </Lbl>
       <Lbl x={L.wave.x + L.wave.w} y={L.titles.wave} fs={fs} color={INK.dim} align="right" width={40 * ts} face="mono">
         100 ms

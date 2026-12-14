@@ -68,7 +68,7 @@ export const GROUNDING_SCREEN_GUIDES_C: Readonly<Record<GroupCGuideKey, ScreenGu
     ],
     changes: [
       'Each pick shows its reason. REMOVE is for damage with nothing energized; ESCALATE is for damage that is still powered, hot or wet: everyone keeps clear first.',
-      'A GFCI / RCD watches for out ≠ back. A line-to-neutral short leaves them equal, so it may not trip.',
+      'A GFCI / RCD watches for current out not equal to current back. A short from line to neutral keeps those two currents equal, so a GFCI / RCD may not trip.',
     ],
     teaches: [
       'No one device watches for everything: too much current, an imbalance and voltage spikes are different problems.',
@@ -76,8 +76,8 @@ export const GROUNDING_SCREEN_GUIDES_C: Readonly<Record<GroupCGuideKey, ScreenGu
       'Damaged gear stays out of service even when it powers on; repair and testing are for a qualified person.',
     ],
     tryThis: [
-      'Open “Exposed conductors, still plugged in” and pick REMOVE: read why the first move is keeping everyone clear, then find the right verdict.',
-      'On “Match the protection: line touches neutral”, try GFCI / RCD and read why out and back stay equal.',
+      'On “Exposed conductors, still plugged in”, pick REMOVE: read why the first move is keeping everyone clear, then find the right verdict.',
+      'On “Match the protection: line touches neutral”, try GFCI / RCD and read why the current going out on line still equals the current coming back on neutral.',
     ],
   },
 
@@ -89,7 +89,7 @@ export const GROUNDING_SCREEN_GUIDES_C: Readonly<Record<GroupCGuideKey, ScreenGu
     },
     seeing: [
       'A top-down stage plan: the mic line has four routes, A to D, each in its own lane. Power is drawn apart: the LIGHTING FEEDER, the dimmer rack, the POWER TRAY and the POWER REEL.',
-      'The guitar’s unbalanced lead goes to a DI; the DI’s balanced line has its own lane. The RISK LABEL box gives risk in words, never a number.',
+      'The guitar’s unbalanced cable goes to a DI; the DI’s balanced line has its own lane. The RISK LABEL box gives risk in words, never a number.',
     ],
     control: [
       'Tap a route letter on the plan, the DI, the POWER TRAY or the POWER REEL to open that card. ROUTES under the plan opens the same cards without the drawing.',
@@ -98,7 +98,7 @@ export const GROUNDING_SCREEN_GUIDES_C: Readonly<Record<GroupCGuideKey, ScreenGu
     ],
     changes: [
       'The open route is drawn brighter and wider; the others stay visible.',
-      'Once its card is answered, the RISK LABEL shows the model’s words: LOWER RISK, MODERATE RISK or HIGHER RISK, or ESCALATE: NO ALLOWED ROUTE.',
+      'Once its card is answered, the RISK LABEL shows the model’s words: LOWER RISK or HIGHER RISK, ESCALATE: NO ALLOWED ROUTE, or (the power reel) A HEAT ISSUE, NOT NOISE.',
     ],
     teaches: [
       'Long, close parallel runs beside power pick up the most; distance and a short right-angle crossing pick up much less.',
@@ -128,7 +128,7 @@ export const GROUNDING_SCREEN_GUIDES_C: Readonly<Record<GroupCGuideKey, ScreenGu
     ],
     changes: [
       'Each pick shows its reason. In the shock case, picking the stop choice opens the other choices so you can read why each is wrong.',
-      'Speed never scores here: only the reasoning does.',
+      'There is no timer. What matters is the order of your reasoning.',
     ],
     teaches: [
       'A shock, tingle, smoke, heat, wet gear, a damaged cord or repeated trips stop all audio work.',
@@ -144,7 +144,7 @@ export const GROUNDING_SCREEN_GUIDES_C: Readonly<Record<GroupCGuideKey, ScreenGu
   // ── Lesson 12 · Safe operation and escalation ────────────────────────────
   l12_safe_operation: {
     intro: {
-      learning: 'Electrical habits before, during and after a job, what to do in an emergency without becoming part of it, and the six parts of a short incident report.',
+      learning: 'Electrical habits before, during and after a job, what to do in an emergency without becoming part of the current path, and the six parts of a short incident report.',
       start: 'Read the three columns of THE DRAWING. Then open “Before the show: the power plan” from the cards under TRY IT and pick an answer.',
     },
     seeing: [

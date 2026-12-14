@@ -16,6 +16,7 @@
 import type { ReactNode } from 'react';
 import { BlurMask, Circle, Group, Line, LinearGradient, Path, RoundedRect, vec } from '@shopify/react-native-skia';
 import { FigLabels, FigureCanvas } from '../../../grounding/pages/DecisionCards';
+import { FigWords } from '../figureWords';
 import { Card, StopSign } from '../../../grounding/art/sharedB/finish';
 import { ARROWS, BOX, CARD, CHIP_HEIGHT, DECISION_CHIPS, INK, KEY_SWATCHES, LABELS, STATUS_CHIPS, STEPS, STEP_SIZE, STOP, octagon } from './geometry';
 
@@ -169,7 +170,11 @@ export function WorkflowFigure({ keyItems, a11yLabel }: { keyItems: readonly str
       swatches={KEY_SWATCHES}
       a11yLabel={a11yLabel}
       draw={() => <Drawing />}
-      overlay={(k) => <FigLabels labels={LABELS} k={k} />}
+      overlay={(k) => (
+        <FigWords>
+          <FigLabels labels={LABELS} k={k} />
+        </FigWords>
+      )}
     />
   );
 }

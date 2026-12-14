@@ -58,6 +58,7 @@ import { cardTapTargets, laneHintFor, ownTray, pulseTargets, usedName, type TapC
 import { focusKeys, list, resolveAnchor, viewAnchors, type Resolved } from './spots';
 import { cardAsks, leadAfterFirst, noticeRequires, noticeStepOf, stepBlockedReason, stepUnblockedHolds, unmetRequires } from './requires';
 import { createDoneGate, DONE_FLASH_MS, doneAnnouncement, listenButton, NEXT_TASK_LIGHT_MS, nextTaskLabel, nextTaskLit, SEGUE_TEXT, type DoneGate } from './segue';
+import { offPage, RevealCard, ScreenFrame, useWalkRevealAttach } from './pageReveal';
 import { ATTENTION_PULSE_MS, usePulseStyle } from '../attentionPulse';
 import { createWalkRunner, walkItems, type WalkRunner, type WalkView } from './flow';
 import { CARD_GAP, CARD_MIN_H, cardKeepOut, clipRect, compactHeight, dimPanes, firstSentence, glassRect, overlaps, padRect, placeCard, settleHeight, TAP_PAD, type CardSlot, type Rect } from './layout';
@@ -181,11 +182,20 @@ function sameLayout(a: Layout | null, b: Layout): boolean {
 
 /** Where a card's tap targets are now: each one on screen (clipped to the
  *  root; a spot in the reading well only where the well shows it). */
-async function measureTaps(targets: readonly AnchorId[], lane: string | null, glass: Record<string, Resolved['box']> | undefined, root: Rect, wellR: Rect | null): Promise<Lit[]> {
+async function measureTaps(
+  targets: readonly AnchorId[],
+  lane: string | null,
+  glass: Record<string, Resolved['box']> | undefined,
+  root: Rect,
+  wellR: Rect | null,
+  /** A region that is no part of the host's frame (pageReveal.tsx offPage): never measured. */
+  off?: (region: string) => boolean,
+): Promise<Lit[]> {
   const out: Lit[] = [];
   for (const a of targets) {
     const r = resolveAnchor(a, lane, glass);
     if (!r) continue;
+    if (off?.(r.region)) continue;
     const w = await measureGuideRegion(r.region);
     if (!w) continue;
     let m: Rect | null = { x: w.x - root.x, y: w.y - root.y, w: w.w, h: w.h };
@@ -213,6 +223,8 @@ function blockedReason(rule: DoneRule | undefined, blocked: WalkBinding['blocked
 
 export function WalkthroughHost({ binding, session }: { binding: WalkBinding; session?: string }) {
   const { walk, state: pageState, setters, blocked } = binding;
+  // On a page that scrolls, the page follows its scroll so each new card can be brought into view (pageReveal.tsx).
+  const pageScrolls = useWalkRevealAttach();
   // H1: a LOCKED key's tap reaches the walk as `event:lockedtap:<name>`
   // (walkFocus noteLockedTap), merged into what the page reports.
   const lockedTaps = useLockedTaps();
@@ -796,7 +808,12 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
     let displayMissing = false;
     /** A control this card needs sits under another key's open tray. */
     let coveredBy: string | null = null;
+    // ON A SCROLLING PAGE the header's ⓘ is no part of the host's frame (the frame is the page's content, which
+    // scrolls under the header): measured from it, ⓘ sits wherever the page is scrolled to, and the card, which
+    // never covers a tap target, moved out of its way each time the page was scrolled to the card (pageReveal.tsx).
+    const off = pageScrolls ? offPage : undefined;
     for (const r of resolved) {
+      if (off?.(r.region)) continue;
       const m = rel(await measureGuideRegion(r.region));
       if (!m) {
         if (r.region === 'display') displayMissing = true;
@@ -824,11 +841,11 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
       }
       lit.push({ rect: padRect(rect), hard: r.hard, key: r.key, ...(r.touch ? { touch: true } : null) });
     }
-    const taps = tapList.length ? await measureTaps(tapList, lane, walk.glass, root, wellR) : [];
+    const taps = tapList.length ? await measureTaps(tapList, lane, walk.glass, root, wellR, off) : [];
     // The keys' control surface: the dock and the slider lane (− / + included).
     const blocks = [rel(dockM), rel(laneM)].filter((r): r is Rect => r != null).map((r) => padRect(r));
-    const watch = watchList.length ? (await measureTaps(watchList, lane, walk.glass, root, wellR)).map((t) => t.rect) : [];
-    const hidden = hideList.length ? (await measureTaps(hideList, lane, walk.glass, root, wellR)).map((t) => t.rect) : [];
+    const watch = watchList.length ? (await measureTaps(watchList, lane, walk.glass, root, wellR, off)).map((t) => t.rect) : [];
+    const hidden = hideList.length ? (await measureTaps(hideList, lane, walk.glass, root, wellR, off)).map((t) => t.rect) : [];
     if (!alive.current) return;
     const tabsR = rel(tabs);
     // ▾ SHOW DISPLAY while the card's hint asks for it: never covered.
@@ -837,12 +854,12 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
     // Another key's open tray: given up before any part of the display (MAY).
     const tp = trayR && !lit.some((l) => l.key === 'tray') ? padRect(trayR) : null;
     const avoid = tp ? { x: Math.round(tp.x), y: Math.round(tp.y), w: Math.round(tp.w), h: Math.round(tp.h) } : null;
-    const next: Layout = { W: root.w, H: root.h, tabsBottom: tabsR ? tabsR.y + tabsR.h : 0, lit, taps, blocks, watch, hidden, displayMissing, coveredBy, avoid, forKey: cardKey };
+    const next: Layout = { W: root.w, H: root.h, tabsBottom: tabsR && !pageScrolls ? tabsR.y + tabsR.h : 0, lit, taps, blocks, watch, hidden, displayMissing, coveredBy, avoid, forKey: cardKey };
     if (!sameLayout(layoutRef.current, next)) {
       layoutRef.current = next;
       setLayout(next);
     }
-  }, [resolved, trayOpen, tapList, watchList, hideList, lane, walk.glass, cardKey]);
+  }, [resolved, trayOpen, tapList, watchList, hideList, lane, walk.glass, cardKey, pageScrolls]);
   useEffect(() => {
     if (!shown) return undefined;
     const soon = runSoon(() => void measure());
@@ -957,6 +974,8 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
 
   const runnerNow = runnerRef.current;
   const menuNode = menu ? (
+    // On a scrolling page the menu is laid over the part of the page that is on screen (pageReveal.tsx).
+    <ScreenFrame>
     <GuideMeMenu
       title={walk.title}
       items={runnerNow?.items ?? walkItems(walk)}
@@ -972,6 +991,7 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
         ex();
       }}
     />
+    </ScreenFrame>
   ) : null;
 
   if (!shown || !view) return menuNode;
@@ -1030,6 +1050,11 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
   // area, before it covers a part of the display it names. The intro and Free
   // play cards keep off the dock, the lane and their tap targets too.
   const readOnly = view.kind === 'intro' || (view.kind === 'free' && !view.notice) || !placeLit.length;
+  // A SCROLLING page (pageReveal.tsx): a DO card sits beside the thing it says to tap, and the page brings the
+  // two into view together. Seen 2026-12-14 on the Safety lab's pick lists: the card hugged the drawing it lit,
+  // and the request it said to open was a screen further down, out of sight. Rack pages are unchanged: there
+  // every tap target is already on the one screen.
+  const tapFirst: Rect | null = pageScrolls && L && view.kind === 'do' && !noticeUp ? (L.taps[0]?.rect ?? null) : null;
   const keepOut = L
     ? cardKeepOut({
         lit: readOnly ? [] : placeLit,
@@ -1063,7 +1088,7 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
           soft: expanded ? [] : keepOut.soft,
           may: expanded ? [] : keepOut.may,
           readouts: expanded ? [] : keepOut.readouts,
-          primary: readOnly ? null : (placeLit[0]?.rect ?? null),
+          primary: tapFirst ?? (readOnly ? null : (placeLit[0]?.rect ?? null)),
           cardH,
           // A card that asks for it gives way to the display part it names while its own
           // row of settings is open (types.ts TourCard.shrinkBeforeDisplay): no fixed floor,
@@ -1244,6 +1269,16 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
             {body}
           </View>
         ) : null}
+        {/* A SCROLLING page brings each newly placed card, and the part it lights, into view (pageReveal.tsx;
+            no provider on a rack page, so nothing runs there). */}
+        <RevealCard
+          cardRef={cardRef}
+          rootRef={rootRef}
+          focus={placeLit[0]?.rect ?? null}
+          must={tapFirst}
+          at={`${cardKey}:${slot?.top ?? ''}:${slot?.bottom ?? ''}:${expanded ? 1 : 0}:${Math.round(cardH)}`}
+          ready={placed && slot != null && cardH > 0}
+        />
       </View>
       {menuNode}
     </>
@@ -2117,7 +2152,9 @@ const styles = StyleSheet.create({
   showBtn: { flex: 0, minWidth: 104, paddingHorizontal: 16 },
   navRow: { flexDirection: 'row', gap: 8 },
   /** ‹ BACK with no NEXT beside it: a small key at the left, never a full-width bar over the task. */
-  backAlone: { flex: 0, alignSelf: 'flex-start', paddingHorizontal: 18 },
+  // Spelled out, not `flex: 0`: on the web that is a 0-wide basis, and the key shrank to its padding with
+  // "‹" and "BACK" on two lines (seen 2026-12-14 at 375 wide). On a phone the two mean the same.
+  backAlone: { flexGrow: 0, flexShrink: 0, flexBasis: 'auto', alignSelf: 'flex-start', paddingHorizontal: 18 },
   navBtn: { flex: 1, minHeight: 36, borderRadius: 8, borderWidth: 1, borderColor: '#2a2a31', alignItems: 'center', justifyContent: 'center' },
   primary: { borderColor: 'rgba(255,198,77,.5)', backgroundColor: 'rgba(255,198,77,.12)' },
   navText: { fontFamily: fonts.oswaldSemiBold, fontSize: 12, letterSpacing: 1.1, color: colors.textSecondary },

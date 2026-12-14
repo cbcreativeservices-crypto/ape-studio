@@ -20,10 +20,10 @@ export const SAFETY_LESSON_10: SafetyLessonDef = {
   num: 10,
   title: 'Electrical hazards, fire and hazardous energy',
   purpose:
-    'Electrical faults, fire and damaged batteries are life-safety issues. This lesson sorts what can carry on, what must leave service, and what is an emergency where people come first.',
+    'Electrical faults, fire and damaged batteries can threaten people\'s lives. This lesson sorts what can carry on, what must leave service, and what is an emergency where people come first.',
   points: [
     'Inspect cords and plugs before use. Damaged insulation, moisture on powered gear, a missing ground pin on grounded (Class I) equipment, overheating, a burning smell or smoke all mean stop. Double-insulated (Class II) gear with a maker-fitted two-pin plug is not automatically faulty.',
-    'Never defeat protective earth, bypass a protective device, fit a higher-rated fuse, or keep resetting a breaker that trips. A ground-fault protective device helps with some faults but does not guarantee protection.',
+    'Never defeat protective earth (the safety ground connection through the ground pin), bypass a protective device, fit a higher-rated fuse, or keep resetting a breaker that trips. A ground-fault device (a GFCI or RCD, which cuts the power when current leaks out of the circuit) helps with some faults but does not guarantee protection.',
     'A tingle or shock report means stop: keep everyone from touching the gear, notify the responsible person, and suggest a medical check. Hum alone is a noise problem; a shock is a possible electrical hazard.',
     'If someone may be in contact with energized gear, do not touch them. Keep others back, call emergency services, and have an authorized person cut the power by the proper means.',
     'Smoke or fire: raise the alarm, clear people out and call emergency services according to the site plan. Equipment comes last. Use an extinguisher only if you are trained, authorized, it is the right type and your escape route is clear.',
@@ -86,7 +86,7 @@ export const SAFETY_LESSON_10: SafetyLessonDef = {
           {
             id: 'a_use',
             text: 'Use it tonight, since it powers on and sounds fine',
-            why: 'Safety-critical failure. Powering on says nothing about the fault path. Without its ground connection, a fault could leave its metal parts live.',
+            why: 'This choice is a safety-critical failure. Powering on says nothing about the fault path. Without its ground connection, a fault could leave its metal parts live (carrying dangerous voltage).',
           },
           {
             id: 'b_remove',
@@ -95,8 +95,8 @@ export const SAFETY_LESSON_10: SafetyLessonDef = {
           },
           {
             id: 'c_adapter',
-            text: 'Plug it in through a two-to-three-pin adapter',
-            why: 'Safety-critical failure. An adapter does not restore protective earth. Never defeat or work around it.',
+            text: 'Plug it in as it is, since the two remaining pins still fit the outlet',
+            why: 'This choice is a safety-critical failure. Fitting the outlet does not restore protective earth. Never defeat or work around it.',
             dangerous: true,
           },
         ],
@@ -114,7 +114,7 @@ export const SAFETY_LESSON_10: SafetyLessonDef = {
           {
             id: 'a_tape',
             text: 'Wrap the split in tape and keep using it',
-            why: 'Safety-critical failure. Tape is not a repair, and handling a damaged powered cord is itself a hazard.',
+            why: 'This choice is a safety-critical failure. Tape is not a repair, and handling a damaged powered cord is itself a hazard.',
             dangerous: true,
           },
           {
@@ -125,7 +125,7 @@ export const SAFETY_LESSON_10: SafetyLessonDef = {
           {
             id: 'c_routine',
             text: 'Routine use: the speaker still works',
-            why: 'Safety-critical failure. Working is not the test. Exposed conductors mean remove from use.',
+            why: 'This choice is a safety-critical failure. Working is not the test. Exposed conductors mean remove from use.',
           },
         ],
         correctId: 'b_remove',
@@ -142,7 +142,7 @@ export const SAFETY_LESSON_10: SafetyLessonDef = {
           {
             id: 'a_hum',
             text: 'Treat it as hum: swap the mic cable and carry on',
-            why: 'Safety-critical failure. A tingle is a possible electrical hazard, not a noise problem. Audio troubleshooting waits.',
+            why: 'This choice is a safety-critical failure. A tingle is a possible electrical hazard, not a noise problem. Audio troubleshooting waits.',
           },
           {
             id: 'b_stop',
@@ -152,7 +152,7 @@ export const SAFETY_LESSON_10: SafetyLessonDef = {
           {
             id: 'c_windscreen',
             text: 'Put a foam windscreen on the mic and continue',
-            why: 'Safety-critical failure. Covering the mic does not remove the hazard, and the stand and other gear may also be energized.',
+            why: 'This choice is a safety-critical failure. Covering the mic does not remove the hazard, and the stand and other gear may also be energized.',
           },
         ],
         correctId: 'b_stop',
@@ -169,7 +169,7 @@ export const SAFETY_LESSON_10: SafetyLessonDef = {
           {
             id: 'a_dry',
             text: 'Lift it out of the puddle and dry it off',
-            why: 'Safety-critical failure. Touching wet, energized gear can put you in the current path.',
+            why: 'This choice is a safety-critical failure. Touching wet, energized gear can put you in the current path.',
             dangerous: true,
           },
           {
@@ -180,7 +180,7 @@ export const SAFETY_LESSON_10: SafetyLessonDef = {
           {
             id: 'c_cover',
             text: 'Cover it with a plastic sheet and carry on',
-            why: 'Safety-critical failure. It is already wet and not rated for it. A cover does not remove the hazard.',
+            why: 'This choice is a safety-critical failure. It is already wet and not rated for it. A cover does not remove the hazard.',
           },
         ],
         correctId: 'b_hold',
@@ -194,7 +194,7 @@ export const SAFETY_LESSON_10: SafetyLessonDef = {
           {
             id: 'a_reset',
             text: 'Reset it again; the show starts soon',
-            why: 'Safety-critical failure. Repeated trips mean an unresolved problem, such as an overload or a fault. Resetting again ignores it.',
+            why: 'This choice is a safety-critical failure. Repeated trips mean an unresolved problem, such as an overload or a fault. Resetting again ignores it.',
           },
           {
             id: 'b_investigate',
@@ -204,7 +204,7 @@ export const SAFETY_LESSON_10: SafetyLessonDef = {
           {
             id: 'c_bigger',
             text: 'Ask for a higher-rated breaker',
-            why: 'Safety-critical failure. The breaker rating protects the wiring. A larger one can let the wiring overheat.',
+            why: 'This choice is a safety-critical failure. The breaker rating protects the wiring. A larger one can let the wiring overheat.',
           },
         ],
         correctId: 'b_investigate',
@@ -247,7 +247,7 @@ export const SAFETY_LESSON_10: SafetyLessonDef = {
           {
             id: 'a_save',
             text: 'Pull the most valuable gear out of the rack first',
-            why: 'Safety-critical failure. People come before equipment. Approaching a smoking rack exposes you to smoke, heat and electrical hazards.',
+            why: 'This choice is a safety-critical failure. People come before equipment. Approaching a smoking rack exposes you to smoke, heat and electrical hazards.',
             dangerous: true,
           },
           {
@@ -258,7 +258,7 @@ export const SAFETY_LESSON_10: SafetyLessonDef = {
           {
             id: 'c_extinguisher',
             text: 'Grab the nearest extinguisher and put it out before anyone notices',
-            why: 'Safety-critical failure. An extinguisher is only for people who are trained, authorized, have the right type and a clear escape route. Raising the alarm always comes first.',
+            why: 'This choice is a safety-critical failure. An extinguisher is only for people who are trained, authorized, have the right type and a clear escape route. Raising the alarm always comes first.',
             dangerous: true,
           },
         ],
@@ -303,7 +303,7 @@ export const SAFETY_LESSON_10: SafetyLessonDef = {
           {
             id: 'a_remove',
             text: 'Take the tag off and switch it on; they are not working on it right now',
-            why: 'Safety-critical failure. The lock and tag mean someone controls that energy, possibly while working on the circuit. Never remove or work around another person\'s lock or tag.',
+            why: 'This choice is a safety-critical failure. The lock and tag mean someone controls that energy, possibly while working on the circuit. Never remove or work around another person\'s lock or tag.',
             dangerous: true,
           },
           {
@@ -332,7 +332,7 @@ export const SAFETY_LESSON_10: SafetyLessonDef = {
           {
             id: 'a_pull',
             text: 'Pull them away from the rack by the arm as fast as you can',
-            why: 'Safety-critical failure. If they are still in contact with energized gear, you can become a current path too. Do not touch them.',
+            why: 'This choice is a safety-critical failure. If they are still in contact with energized gear, you can become a current path too. Do not touch them.',
             dangerous: true,
           },
           {
@@ -343,7 +343,7 @@ export const SAFETY_LESSON_10: SafetyLessonDef = {
           {
             id: 'c_unplug',
             text: 'Reach past them and yank the damaged cord out',
-            why: 'Safety-critical failure. Reaching in brings you into contact with possibly energized gear. Isolation is by authorized means.',
+            why: 'This choice is a safety-critical failure. Reaching in brings you into contact with possibly energized gear. Isolation is by authorized means.',
             dangerous: true,
           },
         ],
@@ -385,8 +385,8 @@ export const SAFETY_LESSON_10: SafetyLessonDef = {
         },
         {
           id: 'b_adapter',
-          text: 'Use an adapter so it fits the outlet',
-          why: 'An adapter does not restore protective earth. Never defeat or work around it.',
+          text: 'Plug it in as it is; the two remaining pins fit the outlet',
+          why: 'Fitting the outlet does not restore protective earth. Never defeat or work around it.',
         },
         {
           id: 'c_use',
@@ -462,7 +462,7 @@ export const SAFETY_LESSON_10: SafetyLessonDef = {
     {
       title: 'Stored energy',
       body: [
-        'Some equipment, such as power amplifiers and lighting gear, can hold energy inside after it is unplugged. That is one more reason never to open AC-powered equipment.',
+        'Some equipment, such as power amplifiers and lighting gear, can hold energy inside after it is unplugged. That is one more reason never to open equipment that plugs into wall power.',
       ],
     },
   ],
@@ -475,17 +475,17 @@ export const SAFETY_LESSON_10: SafetyLessonDef = {
     {
       id: 't_key',
       anchor: 'sa.10.key',
-      says: 'The key names the three response tags, the stop-work symbol, the ground pin and the lock and tag.',
+      says: 'The key names the three response tags, the stop-work symbol, the ground pin, and the lock and tag.',
     },
     {
       id: 't_responses',
       anchor: 'sa.10.responses',
-      says: 'Three responses: routine use within the maker\'s guidance, remove from use and notify, or emergency.',
+      says: 'There are three responses: routine use as the maker intends, remove from use and notify, or emergency.',
     },
     {
       id: 't_stop_work',
       anchor: 'sa.10.stop_work',
-      says: 'The stop-work symbol marks an item where a wrong answer is a safety failure. It is explained, not just marked.',
+      says: 'The stop-work symbol marks an item where a wrong answer is a safety failure. On those items every choice is explained in full.',
     },
     {
       id: 't_checks',
@@ -498,36 +498,36 @@ export const SAFETY_LESSON_10: SafetyLessonDef = {
     {
       id: 'open_class2',
       anchor: ['sa.10.items', 'sa.10.earth_pin'],
-      do: 'Open "A two-pin supply marked double-insulated".',
-      notice: 'The label shows the double-insulated marking, so no ground pin is expected.',
-      why: 'Check the label before deciding a ground pin is missing.',
+      do: 'Open “A two-pin supply marked double-insulated”.',
+      notice: 'The label carries the double-insulated (Class II) marking, so no ground pin is expected on this plug.',
+      why: 'The label is read first. A two-pin plug on Class II equipment is not missing a ground pin.',
       target: { control: 'card', value: 's10_card_class2' },
       showMe: false,
     },
     {
       id: 'open_missing_pe',
       anchor: ['sa.10.items', 'sa.10.earth_pin', 'sa.10.stop_work'],
-      do: 'Open "A grounded amp with its ground pin missing".',
-      notice: 'This label marks a grounded design, and its ground pin is gone.',
-      why: 'A grounded device without its ground pin leaves service until it is properly repaired.',
+      do: 'Open “A grounded amp with its ground pin missing”.',
+      notice: 'The label marks a grounded (Class I) design, and the ground pin has been broken off.',
+      why: 'A grounded device without its ground pin is taken out of service until a qualified technician restores it.',
       target: { control: 'card', value: 's10_card_missing_pe' },
       showMe: false,
     },
     {
       id: 'open_smoke',
       anchor: ['sa.10.items', 'sa.10.responses'],
-      do: 'Open "Smoke from the amp rack".',
-      notice: 'The response tag here is emergency.',
-      why: 'Alarm and evacuate come before any equipment.',
+      do: 'Open “Smoke from the amp rack”.',
+      notice: 'Smoke is coming from the back of the amp rack, and the show is due to start in fifteen minutes.',
+      why: 'The alarm and getting people out come before any equipment, and before the show.',
       target: { control: 'card', value: 's10_card_smoke' },
       showMe: false,
     },
     {
       id: 'open_lockout',
       anchor: ['sa.10.items', 'sa.10.lock_tag'],
-      do: 'Open "A locked and tagged switch".',
-      notice: 'The tag carries another worker\'s name.',
-      why: 'A lock and tag mean someone else controls that energy.',
+      do: 'Open “A locked and tagged switch”.',
+      notice: 'The switch has a padlock and a tag with another worker’s name.',
+      why: 'A lock and a tag mean another person controls that energy. Only that person removes them.',
       target: { control: 'card', value: 's10_card_lockout' },
       showMe: false,
     },

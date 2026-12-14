@@ -320,7 +320,8 @@ describe('5. the walk', () => {
     const P = code(PAGE);
     assert.match(P, /const NO_SETTERS: WalkSetters = \{\};/);
     assert.match(P, /setters: NO_SETTERS/);
-    assert.match(P, /useWalkState\(Object\.fromEntries\(CARDS\.map\(\(c\) => \[c\.id, cardWalkValue\(c, answers\[c\.id\]\)\]\)\)\)/);
+    // …plus `picks`, so a second pick on an answered card is a change the guide sees (pass 2, S2-001).
+    assert.match(P, /useWalkState\(\{ \.\.\.Object\.fromEntries\(CARDS\.map\(\(c\) => \[c\.id, cardWalkValue\(c, answers\[c\.id\]\)\]\)\), picks \}\)/);
     assert.match(P, /<CardLessonFrame lesson=\{asCardLesson\(L\)\} ctx=\{frameCtx\} checksAnchor=\{layout\.checks\}/);
   });
   it('stack layouts cover every card exactly once; a lesson with a critical card registers its alert', () => {
@@ -353,7 +354,8 @@ describe('6. wiring and the stop rules', () => {
   });
   it('a critical card, and a wrong choice marked dangerous, get the stop-work box and their reason (shared DecisionCards)', () => {
     const D = code(DC);
-    assert.match(D, /const stop = !isRightChoice && \(critical \|\| !!c\.dangerous\);/);
+    // `!c.cautious` is the Grounding lab's flag for a careful wrong answer (audit pass 2, G2-007); no Safety choice sets it.
+    assert.match(D, /const stop = !isRightChoice && !c\.cautious && \(critical \|\| !!c\.dangerous\);/);
     assert.match(D, /STOP-WORK DECISION/);
     assert.match(D, /<Text style=\{styles\.stopText\}>\{c\.why\}<\/Text>/);
     assert.doesNotMatch(D.slice(D.indexOf('function ChoiceList'), D.indexOf('function CheckCard')), /disabled=\{(?!closed)/, 'a wrong pick never locks');

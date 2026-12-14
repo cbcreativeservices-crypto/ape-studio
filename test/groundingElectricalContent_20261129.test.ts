@@ -13,6 +13,7 @@ import { GROUNDING_LESSONS, CAPSTONE, CAPSTONE_INTRO } from '../src/screens/lab/
 import { CAPSTONE_DISCLAIMER } from '../src/screens/lab/grounding/data/capstone.ts';
 import { GROUNDING_LESSON_UNITS, GROUNDING_UNITS, CAPSTONE_UNIT, GROUNDING_LAB_KEY } from '../src/screens/lab/grounding/units.ts';
 import type { Choice, LessonDef } from '../src/screens/lab/grounding/labTypes.ts';
+import { WALK_BUDGET } from '../src/features/lab/walkthrough/types.ts';
 
 /** Every learner-facing string in a value (keys like id/anchor/unit skipped). */
 const NON_TEXT_KEYS = new Set(['id', 'correctId', 'unit', 'checkUnit', 'anchor', 'control', 'value', 'lessonRef', 'production', 'kind', 'introduces']);
@@ -66,7 +67,7 @@ describe('grounding lab: lessons', () => {
           covered.add(a.split('.')[2]);
         }
       }
-      for (const t of l.tour) assert.ok(t.says.length <= 120, `${l.id}/${t.id}: tour line ${t.says.length} chars (walkthrough budget 120)`);
+      for (const t of l.tour) assert.ok(t.says.length <= WALK_BUDGET.tourLine, `${l.id}/${t.id}: tour line ${t.says.length} chars (walkthrough budget ${WALK_BUDGET.tourLine}, types.ts WALK_BUDGET)`);
       for (const x of l.introduces) assert.ok(covered.has(x), `${l.id}: introduces '${x}' but no Tour stop or step points at it (H7)`);
       for (const s of l.walkthrough) {
         if (s.target && ['card', 'state', 'case', 'scenario'].includes(s.target.control) && l.interaction.kind === 'cards') {

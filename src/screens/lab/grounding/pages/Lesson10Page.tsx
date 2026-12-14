@@ -43,16 +43,15 @@ import { useLatchedPress } from '../../../../lib/latch';
 import { useHumPlayer } from '../audio/humPlayer';
 import { HumScopeStage, type HumStageState } from '../art/humScope/scene';
 import { SOUND_IDS, SOUND_SHORT, START, peakList, type AB, type Region, type SoundId } from '../art/humScope/model';
-import { GROUNDING_SCREEN_GUIDES_B } from '../groundingScreenGuidesB';
 import { LessonEnd, LessonReading, NowBox, TryIt, partStyles } from './groupBParts';
-import { lesson10Walk } from './lesson10Walk';
+import { GROUNDING_WALKS } from './groundingGuides';
 
 type Sim = Extract<Interaction, { kind: 'simulator' }>;
 const L = LESSON_10;
 const SIM = L.interaction as Sim;
 const STATE: Readonly<Record<string, SimState>> = Object.fromEntries(SIM.states.map((s) => [s.id, s]));
 const CTL = Object.fromEntries(SIM.controls.map((c) => [c.id, c])) as Record<'sound' | 'region' | 'ab' | 'listen', Sim['controls'][number]>;
-const WALK = lesson10Walk(L, GROUNDING_SCREEN_GUIDES_B.l10_hum_buzz?.intro);
+const WALK = GROUNDING_WALKS[10];
 
 /** The one line the page says when the audio gate is declined (sound stays
  *  off; nothing is locked). */
@@ -84,6 +83,10 @@ export function Lesson10Page({ ctx, walkHost = false }: { ctx: PageCtx; walkHost
   const [sound, setSound] = useState<SoundId>(START.sound);
   const [region, setRegion] = useState<Region>(START.region);
   const [ab, setAb] = useState<AB>(START.ab);
+  // Every pick is a change the guide sees: picking the option that is already selected reported none, so a step
+  // that asked for it could not finish (audit pass 2, G2-001). `picks` counts the picks.
+  const [picks, setPicks] = useState(0);
+  const bump = () => setPicks((n) => n + 1);
   const { height: winH } = useWindowDimensions();
   const st = STATE[sound];
   const hum = useHumPlayer();
@@ -118,13 +121,15 @@ export function Lesson10Page({ ctx, walkHost = false }: { ctx: PageCtx; walkHost
     return () => h?.cancel();
   }, []);
   const recipe = humRecipe(sound, region);
+  const noNoise = sound === 'clean';
 
   const stageState: HumStageState = { sound, region, ab, soundLabel: st?.label ?? sound, symptom: st?.caption ?? '', keyItems: L.figure.key };
 
   // ── readouts (read-only bezel) ─────────────────────────────────────────
   const main = ab === 'a' ? 'NONE' : recipe.main ? fmtHz(recipe.main.hz) : recipe.broadband ? 'BROADBAND' : 'NONE';
   const bezel: BezelItem[] = [
-    { k: 'SHOWING', v: ab === 'a' ? 'A · CLEAN' : 'B · NOISY', vA11y: ab === 'a' ? 'Showing A, the clean program' : `Showing B, the program plus ${(st?.label ?? '').toLowerCase()}`, caption: 'which signal' },
+    // With SOUND on Clean program no noise is added, so B is never called noisy (audit pass 2, G2-013).
+    { k: 'SHOWING', v: ab === 'a' ? 'A · CLEAN' : noNoise ? 'B · NO NOISE' : 'B · NOISY', vA11y: ab === 'a' ? 'Showing A, the clean program' : noNoise ? 'Showing B, the program with no noise picked' : `Showing B, the program plus ${(st?.label ?? '').toLowerCase()}`, caption: 'which signal' },
     {
       k: 'MAIN PEAK',
       kNarrow: 'PEAK',
@@ -151,6 +156,7 @@ export function Lesson10Page({ ctx, walkHost = false }: { ctx: PageCtx; walkHost
       onSelect: (id) => {
         const s = asSound(id);
         if (s) setSound(s);
+        bump();
       },
       sticky: true,
     },
@@ -164,28 +170,28 @@ export function Lesson10Page({ ctx, walkHost = false }: { ctx: PageCtx; walkHost
         { id: '50', label: '50 Hz', blurb: 'Lights the 50 and 100 Hz pair: 230 V / 50 Hz power in many other regions.' },
       ],
       selectedId: String(region),
-      onSelect: (id) => setRegion(asRegion(id)),
+      onSelect: (id) => (bump(), setRegion(asRegion(id))),
       sticky: true,
     },
     {
       kind: 'options',
       id: 'ab',
       label: CTL.ab.label,
-      valueLabel: ab === 'a' ? 'A CLEAN' : 'B NOISY',
-      valueA11y: ab === 'a' ? 'A, the clean program' : 'B, the clean program plus the chosen noise',
+      valueLabel: ab === 'a' ? 'A CLEAN' : noNoise ? 'B NO NOISE' : 'B NOISY',
+      valueA11y: ab === 'a' ? 'A, the clean program' : noNoise ? 'B, the clean program with no noise picked' : 'B, the clean program plus the chosen noise',
       options: [
         { id: 'a', label: 'A · clean', blurb: 'A is the clean program alone.' },
         { id: 'b', label: 'B · noisy', blurb: 'B adds the chosen noise to the clean program.' },
       ],
       selectedId: ab,
-      onSelect: (id) => setAb(id === 'a' ? 'a' : 'b'),
+      onSelect: (id) => (bump(), setAb(id === 'a' ? 'a' : 'b')),
       sticky: true,
     },
     { kind: 'toggle', id: 'listen', label: CTL.listen.label, value: listenOn, onToggle: () => (listenOn ? hum.stop() : startListen()) },
   ];
 
   // ── the walkthrough's view of this page (control ids from the data; region a number)
-  const walkState = useWalkState({ sound, region, ab, listen: listenOn ? 'on' : 'off' });
+  const walkState = useWalkState({ sound, region, ab, listen: listenOn ? 'on' : 'off', picks });
   const walkSetters = useMemo<WalkSetters>(
     () => ({
       sound: {

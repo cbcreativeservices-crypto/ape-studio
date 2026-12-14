@@ -12,6 +12,7 @@ import { Body, Card } from '../../../grounding/art/sharedB/finish';
 import { colors, fonts } from '../../../../../theme/tokens';
 import { WalkAnchor } from '../../../../../features/lab/walkthrough/WalkAnchor';
 import { FigLabels, FigureCanvas } from '../../../grounding/pages/DecisionCards';
+import { FigWords } from '../figureWords';
 import { SA_INK } from '../sharedA/ink';
 import { Block, Run, ZoneAnchors } from '../sharedA/parts';
 import { AisleRunner, Barrier, CableProtector, CableRun, Console, DoorGap, ExitDoor, OpenPanel, RoadCase, Room, SeatRow, StageDeck, WetPatch, WordPlate } from '../sharedA/objects';
@@ -173,7 +174,9 @@ export function VenuePlanFigure({ keyItems, a11yLabel }: { keyItems: readonly st
         overlay={(k) => (
           <>
             <ZoneAnchors zones={ZONES} k={k} />
-            <FigLabels labels={labelsFor(view)} k={k} />
+            <FigWords>
+              <FigLabels labels={labelsFor(view)} k={k} />
+            </FigWords>
           </>
         )}
       />

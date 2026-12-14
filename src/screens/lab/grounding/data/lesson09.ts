@@ -17,11 +17,11 @@ export const LESSON_09: LessonDef = {
   purpose:
     'Where a cable runs changes what it picks up. This lesson is about keeping interference out of the signal, not about how neat the cables look.',
   points: [
-    'Power cables carrying current, motors, dimmers, LED drivers, transformers, switching power supplies and radio transmitters all create fields that can couple into audio cables.',
-    'Coupling happens three ways: through electric fields (capacitive), magnetic fields (inductive) and radio waves. Low-level and high-impedance signals, like mics and passive guitars, pick up the most.',
-    'Twisting and shielding help in different ways. A shield alone does not stop low-frequency magnetic pickup; distance and twisting do more there.',
+    'Power cables carrying current, motors, dimmers, LED drivers, transformers, switching power supplies and radio transmitters all create electric and magnetic fields around them, and those fields can leak into nearby audio cables (this is called coupling).',
+    'Coupling happens three ways: through electric fields from a nearby voltage (capacitive coupling), through magnetic fields from a nearby current (inductive coupling), and through radio waves. Low-level and high-impedance signals, like mics and passive guitars, pick up the most.',
+    'Twisting the two signal wires together makes both pick up almost the same magnetic interference, so a balanced input can cancel it. A shield mainly blocks electric fields and radio. A shield alone does not stop low-frequency magnetic pickup. Against magnetic pickup, distance and twisting do more than a shield.',
     'Keep signal and power apart where practical and avoid long, close parallel runs. When they must meet, a short crossing near a right angle is usually better. No single spacing distance works everywhere.',
-    'Permanent installations need an approved design that meets the rules for separation, pathways and fire rating. The choices in this lesson do not approve sharing a raceway or tray.',
+    'Permanent installations need an approved design that meets the rules for separation, pathways and fire rating. The choices in this lesson do not approve sharing an enclosed wiring channel (a raceway) or an open cable tray with power.',
   ],
   figure: {
     caption:
@@ -102,7 +102,7 @@ export const LESSON_09: LessonDef = {
         id: 'l09_card_crossing',
         title: 'Route C — one short crossing',
         details: [
-          'The only way to the mixer crosses the lighting feeder once.',
+          'Route C goes straight toward the mixer and crosses the lighting feeder once.',
           'The plan crosses it near a right angle, then moves away from it.',
         ],
         choices: [
@@ -208,6 +208,7 @@ export const LESSON_09: LessonDef = {
         details: [
           'A power reel feeding a large amplifier rack is left mostly wound up.',
           'Nearby, a spare audio cable sits in a neat coil.',
+          'Which of the two needs attention?',
         ],
         choices: [
           {
@@ -300,7 +301,7 @@ export const LESSON_09: LessonDef = {
   ],
   checkUnit: 'l09_check',
   takeaway:
-    'Route for electrical integrity as well as physical safety: keep distance from power, keep parallel runs short, cross near a right angle, and escalate when there is no allowed route.',
+    'Choose a route that keeps interference out of the signal and keeps cables out of people’s way: keep distance from power, keep parallel runs short, cross near a right angle, and escalate when there is no allowed route.',
   // Exact live glossary names only (Comp A check 2026-11-29 + cable lab list 2026-08-15).
   glossary: ['Electromagnetic Interference', 'RF interference', 'shield', 'Balanced line', 'Direct box', 'Impedance'],
   details: [
@@ -317,22 +318,22 @@ export const LESSON_09: LessonDef = {
     {
       id: 't_plan',
       anchor: 'ge.09.plan',
-      says: 'A top-down view of the stage and rack. Each route has its own lane, and risk is shown in words only.',
+      says: 'A top-down view of a stage and its equipment rack. Each route for the mic line has its own lane, and the risk is described in words only.',
     },
     {
       id: 't_key',
       anchor: 'ge.09.key',
-      says: 'The key names the mic line, the lighting feeder, the dimmer rack, the power reel, the four routes and the risk label.',
+      says: 'The key names the mic line, the lighting feeder (the cable that powers the lights), the dimmer rack, the power reel, the four routes and the risk label.',
     },
     {
       id: 't_list',
       anchor: 'ge.09.list',
-      says: 'Every route is also a button in the list below the plan.',
+      says: 'The ROUTES list has a button for every route and card on the plan.',
     },
     {
       id: 't_card',
       anchor: 'ge.09.card',
-      says: 'Each card asks what you expect and what you would do. The reason appears after you choose.',
+      says: 'An open card asks what you expect and what you would do. The reason appears after you choose.',
     },
     {
       id: 't_checks',
@@ -345,43 +346,45 @@ export const LESSON_09: LessonDef = {
     {
       id: 'tap_route_a',
       anchor: 'ge.09.plan',
-      do: 'Tap Route A on the stage plan.',
-      notice: 'The mic line hugs the feeder for most of the run.',
-      why: 'Long, close parallel runs couple the most.',
+      do: 'Tap A on the stage plan.',
+      notice: 'Route A runs right beside the lighting feeder for most of the stage width.',
+      why: 'A long, close run beside a power cable picks up the most interference, which is heard as hum or buzz.',
       target: { control: 'card', value: 'l09_card_parallel' },
       showMe: false,
     },
     {
       id: 'tap_route_c',
       anchor: 'ge.09.plan',
-      do: 'Tap Route C.',
-      notice: 'The cable meets the feeder once, near a right angle, then moves away.',
-      why: 'A short crossing exposes very little cable.',
+      do: 'Tap C on the stage plan.',
+      notice: 'Route C meets the feeder once, near a right angle, then moves away from it.',
+      why: 'A short crossing puts very little cable near the feeder, so very little interference gets in.',
       target: { control: 'card', value: 'l09_card_crossing' },
       showMe: false,
     },
     {
       id: 'tap_route_d',
       anchor: 'ge.09.plan',
-      do: 'Tap Route D.',
-      notice: 'The route passes right beside the dimmer rack\'s transformer.',
-      why: 'Transformers make strong low-frequency magnetic fields that a shield does not stop.',
+      do: 'Tap D on the stage plan.',
+      notice: 'Route D passes right beside the dimmer rack and its transformer.',
+      why: 'A transformer makes a strong low-frequency magnetic field. A cable shield does little to stop it. Distance does much more.',
       target: { control: 'card', value: 'l09_card_transformer' },
       showMe: false,
     },
     {
-      id: 'see_route_list',
-      anchor: 'ge.09.list',
-      do: 'Look at the list below the plan.',
-      notice: 'Every route is also there as a button.',
-      why: 'You can choose any route without dragging.',
+      id: 'open_balance',
+      anchor: ['ge.09.list', 'ge.09.card'],
+      do: 'In the ROUTES list, open “A long line from the stage: balanced or unbalanced?”.',
+      notice: 'The card compares one long unbalanced instrument cable with a DI (direct injection) box and a balanced mic line.',
+      why: 'A long unbalanced line picks up interference easily. A balanced line rejects much of it, and distance from power deals with the rest.',
+      target: { control: 'card', value: 'l09_card_balance' },
+      showMe: false,
     },
     {
       id: 'open_no_route',
       anchor: ['ge.09.list', 'ge.09.card'],
-      do: 'Open "No allowed route".',
-      notice: 'The answer is to escalate, not to force a route.',
-      why: 'Venue rules and approved designs decide shared pathways.',
+      do: 'In the ROUTES list, open “No allowed route”.',
+      notice: 'The only open path is a tray that carries power, and the venue’s rules do not allow audio cables in it.',
+      why: 'When no route is allowed, the answer is to stop and ask the venue’s responsible person. A route is never forced.',
       target: { control: 'card', value: 'l09_card_no_route' },
       showMe: false,
     },

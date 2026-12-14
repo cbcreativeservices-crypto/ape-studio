@@ -11,7 +11,7 @@
  * time are not forced into an order that delays calling for help. Ordinary audio
  * staff are never cast as crowd controllers, and the production PA never stands
  * in for a life-safety system. No graphic injury, diagnosis or physical
- * practice; CPR and AED use need separate qualified training. No person drawn
+ * practice; first-aid courses teach CPR and AED use (an AED guides an untrained helper). No person drawn
  * touching a hazard (S10); no sound (S7). No real emergency call button.
  */
 import type { SafetyLessonDef } from '../labTypes';
@@ -21,19 +21,19 @@ export const SAFETY_LESSON_14: SafetyLessonDef = {
   num: 14,
   title: 'Emergency preparedness and incident response',
   purpose:
-    'In an emergency there is no time to look for the exit or the AED. This lesson practices finding every emergency resource before work starts, then responding when something goes wrong.',
+    'In an emergency there is no time to look for the exit or the AED (automated external defibrillator, a portable device that talks a helper through aiding a person whose heart has stopped). This lesson practices finding every emergency resource before work starts, then responding when something goes wrong.',
   points: [
     'Before work, learn the site address, how to call for help, the exits and an alternative route, the assembly area, the emergency lead, where the first-aid kit and AED are, the alarm point, and the plan for people who need help to evacuate.',
     'Call your local emergency number (911 in the US, as one example) and follow the dispatcher\'s and trained responders\' instructions. Calling for help, warning others and keeping the scene clear can happen at the same time.',
     'Scene safety first: protect others from the continuing hazard without exposing yourself. Do not touch someone who may still be in contact with an energized source.',
     'Do not move an injured person unless staying put puts them in immediate danger or responders tell you to. Stay clear of smoke, and never go back in until you are authorized.',
-    'Report the incident once the immediate danger is managed. CPR and AED use need separate qualified training; a dispatcher can guide you, and an AED speaks its own instructions.',
+    'Report the incident once the immediate danger is managed. First-aid courses teach CPR (chest compressions for a person whose heart has stopped) and AED use, and hands-on training is the best way to learn them. In an emergency, follow the dispatcher\'s instructions: the dispatcher can guide you step by step, and an AED is built to guide an untrained helper with its own spoken instructions.',
   ],
   figure: {
     caption:
       'A floor map of the fictional Juniper Street Theater: stage, seating, lobby, mix position, backstage corridor, equipment room and loading dock. Lettered markers show the exits, alternative route, assembly area, AED, first-aid kit, alarm point and where the emergency lead is based. No injuries are drawn.',
     key: [
-      'Exit (E1 lobby doors, E2 house-left side exit, E3 stage door to the dock)',
+      'Exit (E1 lobby doors, E2 house-left side exit on the audience\'s left, E3 stage door to the dock)',
       'Alternative route',
       'Assembly area (far end of the parking lot)',
       'AED (lobby, beside the box office)',
@@ -133,8 +133,8 @@ export const SAFETY_LESSON_14: SafetyLessonDef = {
           },
           {
             id: 'b_pa',
-            text: 'Use the show\'s PA to announce emergencies; you are the emergency lead',
-            why: 'The production PA is not a life-safety system, and the venue names its own emergency lead. Support their announcements when asked.',
+            text: 'Use the show\'s PA (its sound system) to announce emergencies; you are the emergency lead',
+            why: 'The show\'s sound system is not the venue\'s emergency alarm and announcement system, and the venue names its own emergency lead. Support their announcements when asked.',
           },
           {
             id: 'c_unknown',
@@ -156,7 +156,7 @@ export const SAFETY_LESSON_14: SafetyLessonDef = {
           {
             id: 'a_pull',
             text: 'Pull them away from the rack right away',
-            why: 'Safety-critical failure. If the source is still live, you can become a current path too. Do not touch them.',
+            why: 'This choice is a safety-critical failure. If the source is still live, you can become a current path too. Do not touch them.',
             dangerous: true,
           },
           {
@@ -167,7 +167,7 @@ export const SAFETY_LESSON_14: SafetyLessonDef = {
           {
             id: 'c_report',
             text: 'Write down what you see first, so the report is accurate',
-            why: 'Safety-critical failure. Never delay an emergency call to write a report.',
+            why: 'This choice is a safety-critical failure. Never delay an emergency call to write a report.',
           },
         ],
         correctId: 'b_call',
@@ -189,7 +189,7 @@ export const SAFETY_LESSON_14: SafetyLessonDef = {
           {
             id: 'b_wait',
             text: 'Wait a few minutes to see if they wake up',
-            why: 'Safety-critical failure. Minutes matter. Call for help right away.',
+            why: 'This choice is a safety-critical failure. Minutes matter. Call for help right away.',
           },
           {
             id: 'c_drive',
@@ -212,7 +212,7 @@ export const SAFETY_LESSON_14: SafetyLessonDef = {
           {
             id: 'a_laptop',
             text: 'Grab the laptop quickly, then raise the alarm',
-            why: 'Safety-critical failure. Smoke can overcome you quickly. Equipment is never worth going in for.',
+            why: 'This choice is a safety-critical failure. Smoke can overcome you quickly. Equipment is never worth going in for.',
             dangerous: true,
           },
           {
@@ -223,7 +223,7 @@ export const SAFETY_LESSON_14: SafetyLessonDef = {
           {
             id: 'c_look',
             text: 'Go in to find where the smoke is coming from',
-            why: 'Safety-critical failure. Stay clear of smoke. Finding the source is for the fire service.',
+            why: 'This choice is a safety-critical failure. Stay clear of smoke. Finding the source is for the fire service.',
             dangerous: true,
           },
         ],
@@ -234,14 +234,14 @@ export const SAFETY_LESSON_14: SafetyLessonDef = {
         title: 'Emergency: a fall from the stage edge',
         critical: true,
         details: [
-          'A crew member has fallen from the stage edge into the pit and is in pain.',
+          'A crew member has fallen from the stage edge into the orchestra pit (the lowered area in front of the stage) and is in pain.',
           'Cables and stands are around them; nothing is energized nearby.',
         ],
         choices: [
           {
             id: 'a_lift',
             text: 'Help them stand up and walk it off',
-            why: 'Safety-critical failure. Moving someone after a serious fall can make injuries worse. Keep them still unless they are in immediate danger.',
+            why: 'This choice is a safety-critical failure. Moving someone after a serious fall can make injuries worse. Keep them still unless they are in immediate danger.',
             dangerous: true,
           },
           {
@@ -251,7 +251,7 @@ export const SAFETY_LESSON_14: SafetyLessonDef = {
           },
           {
             id: 'c_continue',
-            text: 'Carry on with the changeover and check on them after',
+            text: 'Carry on with the changeover (switching the stage between acts) and check on them after',
             why: 'A serious fall needs a call for help now, and the edge needs to be guarded so it does not happen again.',
           },
         ],
@@ -269,13 +269,13 @@ export const SAFETY_LESSON_14: SafetyLessonDef = {
           {
             id: 'a_jump',
             text: 'Leave the mix position and push into the crowd to pull people out',
-            why: 'Safety-critical failure. Crowd control is for trained venue staff. Going in can add to the crush and puts you at risk.',
+            why: 'This choice is a safety-critical failure. Crowd control is for trained venue staff. Going in can add to the crush and puts you at risk.',
             dangerous: true,
           },
           {
             id: 'b_alert',
             text: 'Alert venue security and the emergency lead at once, then pause or lower the audio as they direct and support their announcements',
-            why: 'Right. Your part is to alert the right people and support the authorized response. Production audio does not replace the venue\'s life-safety system.',
+            why: 'Right. Your part is to alert the right people and support the authorized response. Production audio does not replace the venue\'s emergency alarm and announcement system.',
           },
           {
             id: 'c_announce',
@@ -386,7 +386,7 @@ export const SAFETY_LESSON_14: SafetyLessonDef = {
     {
       title: 'Training beyond this lesson',
       body: [
-        'CPR, AED use and first aid need hands-on training from a qualified provider. This lesson does not replace it. In an emergency, the dispatcher can guide you step by step, and an AED gives spoken instructions.',
+        'First-aid courses from a qualified provider teach CPR, AED use and first aid with hands-on practice, and this lesson does not replace them. In an emergency, follow the dispatcher\'s instructions: the dispatcher can guide you step by step. An AED is built to be used by a person without training, and it gives spoken instructions.',
       ],
     },
     {
@@ -405,17 +405,17 @@ export const SAFETY_LESSON_14: SafetyLessonDef = {
     {
       id: 't_key',
       anchor: 'sa.14.key',
-      says: 'The key names the exits, alternative route, assembly area, AED, first-aid kit, alarm point and emergency lead.',
+      says: 'The key names the exits, the alternative route, the assembly area, the AED (automated external defibrillator), the first-aid kit, the alarm point and the emergency lead.',
     },
     {
       id: 't_locate',
       anchor: 'sa.14.locate',
-      says: 'First, find each resource before work starts.',
+      says: 'Find each emergency resource on the map before work starts.',
     },
     {
       id: 't_emergencies',
       anchor: 'sa.14.emergencies',
-      says: 'Then respond to the emergencies. They are practice only; no real call is made.',
+      says: 'The emergencies are practice only. No real call is made.',
     },
     {
       id: 't_stop_work',
@@ -433,36 +433,36 @@ export const SAFETY_LESSON_14: SafetyLessonDef = {
     {
       id: 'open_exits',
       anchor: ['sa.14.locate', 'sa.14.exits'],
-      do: 'Open "Before work: exits and an alternative route".',
-      notice: 'Two exits are near the mix position: E1 and E2.',
-      why: 'A second way out matters when the first is blocked.',
+      do: 'Open “Before work: exits and an alternative route”.',
+      notice: 'The card asks for the nearest exit and a second way out from the mix position.',
+      why: 'A second way out matters when smoke or a crowd blocks the first.',
       target: { control: 'card', value: 's14_card_exits' },
       showMe: false,
     },
     {
       id: 'open_aed',
       anchor: ['sa.14.locate', 'sa.14.aed'],
-      do: 'Open "Before work: the AED and the first-aid kit".',
-      notice: 'The AED marker is in the lobby, beside the box office.',
-      why: 'Knowing where it is saves minutes.',
+      do: 'Open “Before work: the AED and the first-aid kit”.',
+      notice: 'The card asks where the AED and the first-aid kit are on the map.',
+      why: 'Knowing where they are saves minutes when someone collapses.',
       target: { control: 'card', value: 's14_card_aed' },
       showMe: false,
     },
     {
       id: 'open_energized',
       anchor: ['sa.14.emergencies', 'sa.14.stop_work'],
-      do: 'Open "Emergency: unresponsive near energized equipment".',
-      notice: 'The card carries the stop-work symbol.',
-      why: 'Scene safety comes first; touching the person could make you a second casualty.',
+      do: 'Open “Emergency: unresponsive near energized equipment”.',
+      notice: 'The card carries the stop-work symbol, and nobody can tell whether the rack is still energized.',
+      why: 'Scene safety comes first. A helper who touches the person could be shocked as well.',
       target: { control: 'card', value: 's14_card_energized' },
       showMe: false,
     },
     {
       id: 'open_crowd',
       anchor: 'sa.14.emergencies',
-      do: 'Open "Emergency: crowd distress".',
-      notice: 'Your part is to alert the right people and support them.',
-      why: 'Crowd control is for trained venue staff, and the PA is not a life-safety system.',
+      do: 'Open “Emergency: crowd distress”.',
+      notice: 'People near the front are pressed against the barrier and waving for help.',
+      why: 'Crowd control belongs to trained venue staff. Production sound supports their announcements. It does not replace the venue’s alarm system.',
       target: { control: 'card', value: 's14_card_crowd' },
       showMe: false,
     },

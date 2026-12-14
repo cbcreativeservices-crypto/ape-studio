@@ -192,6 +192,10 @@ import { StagePlotLabScreen } from '../screens/lab/stageplot/StagePlotLabScreen'
 import { GroundingElectricalLabScreen } from '../screens/lab/grounding/GroundingElectricalLabScreen';
 // Pro Audio Safety Lab (owner build go 2026-12-01): `#labpreview/SafetyLab` — harness only (no Labs-menu row, no route).
 import { SafetyLabScreen } from '../screens/lab/safety/SafetyLabScreen';
+// The two labs with each page's guided walk switched on (2026-12-14 audit): `#labpreview/GroundingElectricalLabGuide`, `#labpreview/SafetyLabGuide`.
+// Harness only: the guides are not on for learners until Phase 6.
+const GroundingElectricalLabGuide = () => <GroundingElectricalLabScreen guidePreview />;
+const SafetyLabGuide = () => <SafetyLabScreen guidePreview />;
 
 const LAB_PREVIEW_SCREENS: Record<string, ComponentType> = {
   OnboardingLanding: OnboardingLandingScreen as ComponentType,
@@ -293,6 +297,8 @@ const LAB_PREVIEW_SCREENS: Record<string, ComponentType> = {
   StagePlotLab: StagePlotLabScreen as ComponentType,
   GroundingElectricalLab: GroundingElectricalLabScreen as ComponentType,
   SafetyLab: SafetyLabScreen as ComponentType,
+  GroundingElectricalLabGuide: GroundingElectricalLabGuide as ComponentType,
+  SafetyLabGuide: SafetyLabGuide as ComponentType,
   MikingHub: MikingHubScreen as ComponentType,
   EarLab: EarLabScreen as ComponentType,
   MikingLesson: MikingLessonScreen as ComponentType,

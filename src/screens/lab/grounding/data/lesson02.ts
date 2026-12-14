@@ -26,11 +26,11 @@ export const LESSON_02: LessonDef = {
     'Class II equipment is double insulated and carries the square-in-a-square mark. It is designed without a ground pin, and none is ever added. A Class I device with a missing ground pin is removed from service, never adapted.',
     'Never judge voltage from plug shape. US outlets are nominally 120 V / 60 Hz; many other regions use 230 V / 50 Hz; other systems exist. A travel plug adapter changes the shape only: it does not convert voltage.',
     'A “100–240 V, 50/60 Hz” universal input still needs a correctly rated cord and plug, and equipment approved for where it is used.',
-    'A DC supply must match the voltage, DC (not AC) output, polarity and plug size, and be rated for at least the current the device needs. For a matching constant-voltage supply, the current rating is what it can deliver; the device draws only what it needs.',
+    'A DC supply must match the voltage, DC (not AC) output, polarity (which contact of the plug is positive and which is negative) and plug size, and be rated for at least the current the device needs. A regulated supply holds its voltage steady (a constant-voltage supply). Its current rating is the most current it can deliver, and the device draws only the current it needs.',
   ],
   figure: {
     caption:
-      'Generic connectors drawn as their mating faces (the side that plugs in): a NEMA 5-15 grounded plug, an IEC C13 / C14 appliance coupler and a locking AC power connector, each with L, N and PE named in words. Beside them, the Class II mark and a DC supply label with its polarity symbol. No terminals or wiring are shown.',
+      'Generic connectors drawn as their mating faces (the side that plugs in): a NEMA 5-15 grounded plug, an IEC C13 / C14 appliance coupler and a locking AC power connector, each with L, N and PE named in words. Below them, the Class II mark and a DC supply label with its polarity symbol. No terminals or wiring are shown.',
     key: [
       'L — line (live)',
       'N — neutral',
@@ -47,7 +47,7 @@ export const LESSON_02: LessonDef = {
     kind: 'cards',
     unit: 'l02_match',
     intro:
-      'Each card shows a fictional device and what it would be plugged into. Read every line of both labels — voltage, frequency, AC or DC, polarity, current and connector — before you choose. One mismatched item is enough to reject a supply.',
+      'Each card shows a fictional device and what it would be plugged into. Read every line of both labels — voltage, frequency, AC or DC, polarity, current and connector — before you choose. On a label, the wavy sign ~ means AC. One mismatched item is enough to reject a supply.',
     cards: [
       {
         id: 'l02_card_universal',
@@ -123,7 +123,7 @@ export const LESSON_02: LessonDef = {
           {
             id: 'b_supply_b',
             text: 'Supply B',
-            why: 'Right. Every item matches, and 3 A is capacity: a constant-voltage supply delivers what the device draws (about 2 A), with headroom. It does not force 3 A into the device.',
+            why: 'Right. Every item matches, and 3 A is capacity: a constant-voltage supply delivers what the device draws (about 2 A), with 1 A to spare. It does not force 3 A into the device.',
           },
           {
             id: 'c_supply_c',
@@ -202,7 +202,7 @@ export const LESSON_02: LessonDef = {
           {
             id: 'a_breaker',
             text: 'Compatible: it fits, and the 15 A breaker protects the cord.',
-            why: 'The breaker is sized for the building wiring, not for this light cord. A 5 A cord carrying 6 A can overheat long before a 15 A breaker trips.',
+            why: 'The breaker is sized for the building wiring, not for this light cord. A 15 A breaker does not trip at 6 A, so the 5 A cord can overheat with nothing to switch the power off.',
           },
           {
             id: 'b_uncoil',
@@ -250,13 +250,13 @@ export const LESSON_02: LessonDef = {
         details: [
           'Device label: “120 V ~ 60 Hz 8 A”. Class I (grounded). The case is metal.',
           'Its NEMA 5-15 plug has both flat blades, but the round ground pin is broken off.',
-          'There is a two-to-three-prong adapter in the road case.',
+          'There is a three-to-two-prong adapter (a “cheater” adapter that leaves out the ground pin) in the road case.',
         ],
         choices: [
           {
             id: 'a_adapter',
-            text: 'Use the two-prong adapter so it fits any outlet.',
-            why: 'Never. The ground pin is this amplifier’s protective fault path; adapting it away leaves a fault free to energize the metal case.',
+            text: 'Use the cheater adapter from the road case and carry on as normal.',
+            why: 'Never. The ground pin is this amplifier’s protective fault path; using the amplifier without it, with or without an adapter, leaves a fault free to make the metal case live.',
           },
           {
             id: 'b_keep_clear',
@@ -266,7 +266,7 @@ export const LESSON_02: LessonDef = {
           {
             id: 'c_remove',
             text: 'Remove it from service, label it and report it; it returns only after qualified repair or replacement, never on an adapter.',
-            why: 'Right. Class I equipment depends on its protective earth. The pin is never adapted around or worked without.',
+            why: 'Right. Class I equipment depends on its protective earth, so it is never used without its ground pin, and no adapter is used to get around a missing pin.',
           },
         ],
         correctId: 'c_remove',
@@ -306,7 +306,7 @@ export const LESSON_02: LessonDef = {
         {
           id: 'a_capacity',
           text: 'It can deliver up to 3 A; the device still draws only about 2 A.',
-          why: 'Right. For a matching constant-voltage supply, the current rating is capacity. Headroom is fine; too little is the problem.',
+          why: 'Right. For a matching constant-voltage supply, the current rating is capacity. Spare capacity is fine; too little is the problem.',
         },
         {
           id: 'b_forces',
@@ -351,7 +351,7 @@ export const LESSON_02: LessonDef = {
   glossary: ['Edison Plug', 'NEMA Connector', 'IEC Connector', 'Barrel Connector', 'Equipment Grounding Conductor', 'Neutral Conductor'],
   details: [
     {
-      title: 'Connectors that may or may not break a load',
+      title: 'Unplugging while current is flowing',
       body: [
         'Most appliance couplers, including ordinary IEC C13 / C14 cords and many locking stage power connectors, are not rated to be connected or disconnected while current flows. Some locking models are rated for it.',
         'Only that exact product’s documentation decides, never the shape. The beginner default is to switch the equipment off first.',
@@ -376,12 +376,12 @@ export const LESSON_02: LessonDef = {
     {
       id: 't_connectors',
       anchor: 'ge.02.connectors',
-      says: 'Each connector is drawn from its mating face, the side that plugs in, with L, N and PE named in words.',
+      says: 'Each connector is drawn from the side that plugs in. Its contacts are named in words: L (line, the live conductor), N (neutral) and PE (protective earth, the ground pin).',
     },
     {
       id: 't_key',
       anchor: 'ge.02.key',
-      says: 'The key names each connector, the Class II mark, the DC polarity symbol and the parts of a rating label.',
+      says: 'The key names each connector, the Class II mark for double-insulated equipment, the DC (direct current) polarity symbol and the parts of a rating label.',
     },
     {
       id: 't_cards',
@@ -391,12 +391,12 @@ export const LESSON_02: LessonDef = {
     {
       id: 't_label',
       anchor: 'ge.02.label',
-      says: 'Read every line of both labels: voltage, frequency, AC or DC, polarity, current, connector. One mismatch rejects it.',
+      says: 'Read every line on each card: voltage (V), frequency (Hz, hertz), AC (alternating current) or DC, polarity, current (A, amperes) and connector. One item that does not match rejects the supply.',
     },
     {
       id: 't_choices',
       anchor: ['ge.02.choices', 'ge.02.alert'],
-      says: 'Pick an answer on each card to see the reason. A safety decision is explained, not just marked wrong.',
+      says: 'Pick an answer on each card and its reason appears. On a card marked STOP-WORK DECISION, a wrong answer would put people at risk, so every choice is explained in full.',
     },
     {
       id: 't_checks',
@@ -408,35 +408,37 @@ export const LESSON_02: LessonDef = {
   walkthrough: [
     {
       id: 'read_label',
-      anchor: 'ge.02.label',
-      do: 'Read the device label and the supply on the first card, every line.',
-      notice: 'Voltage, frequency, AC or DC, current and the connector are all printed.',
-      why: 'One mismatched item is enough to reject a supply.',
+      anchor: ['ge.02.card_universal', 'ge.02.label'],
+      do: 'On the first card, read the device label, the supply and the cord. Then pick the answer that fits.',
+      notice: 'Every item matches: 120 V at 60 Hz is inside the 100–240 V range, the cord is grounded, and its 10 A rating is above the 0.8 A the mixer draws.',
+      why: 'A supply is accepted only when every item on both labels agrees.',
+      target: { control: 'l02_card_universal', value: 'a_accept' },
+      showMe: false,
     },
     {
       id: 'decide_amp120',
       anchor: ['ge.02.card_amp120', 'ge.02.label'],
-      do: 'Decide the card for the 120 V amplifier at the 230 V venue.',
-      notice: 'The travel adapter makes the plug fit but leaves the supply at 230 V.',
-      why: 'An adapter changes shape, never voltage.',
+      do: 'On the card “120 V-only amplifier at a 230 V venue”, pick the answer that fits.',
+      notice: 'The travel adapter makes the plug fit, but the outlet still supplies 230 V: about twice the 120 V the amplifier is built for.',
+      why: 'An adapter changes the shape of a plug. It never changes the voltage.',
       target: { control: 'l02_card_amp120', value: 'b_reject' },
       showMe: false,
     },
     {
       id: 'pick_dc12_supply',
       anchor: ['ge.02.card_dc12', 'ge.02.label'],
-      do: 'Pick the supply for the 12 V DC device.',
-      notice: 'Only one supply matches voltage, polarity and plug size with enough current.',
-      why: 'A current rating is capacity: the device draws what it needs.',
+      do: 'On the card “12 V DC device: pick the supply”, pick the supply that fits.',
+      notice: 'Only Supply B matches the voltage, the polarity and the plug size, and can deliver at least the 2 A the device needs.',
+      why: 'The 3 A on Supply B is how much current it can deliver. The device draws only the 2 A it needs.',
       target: { control: 'l02_card_dc12', value: 'b_supply_b' },
       showMe: false,
     },
     {
       id: 'decide_no_pe',
       anchor: ['ge.02.card_no_pe', 'ge.02.alert'],
-      do: 'Decide the card for the amplifier with the missing ground pin.',
-      notice: 'This card is marked as a safety decision.',
-      why: 'On Class I equipment the ground pin is the protective fault path, so the device leaves service.',
+      do: 'On the card “Grounded amplifier, ground pin missing”, pick the answer that fits.',
+      notice: 'The amplifier is taken out of service, labeled and reported. It comes back only after a qualified repair or a replacement.',
+      why: 'On Class I (grounded) equipment the ground pin is the path that carries fault current away from the metal case. No adapter replaces it.',
       target: { control: 'l02_card_no_pe', value: 'c_remove' },
       showMe: false,
     },

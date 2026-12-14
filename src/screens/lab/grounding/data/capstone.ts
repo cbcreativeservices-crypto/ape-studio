@@ -30,9 +30,9 @@ export const CAPSTONE_INTRO: {
         'A small recording studio with a live room and a control room. Today: a vocal session with a condenser mic, then guitar and bass tracking.',
       ratings: [
         'Supply: nominal 120 V / 60 Hz (US).',
-        'Control room: one 20 A branch circuit (illustrative), identified by the building manager.',
+        'Control room: one 20 A branch circuit (an example rating), identified by the building manager.',
         'Rack power distributor: rated 15 A, Class I (three-prong NEMA 5-15 plug).',
-        'Vocal mic: condenser, needs P48 phantom power (nominal +48 V).',
+        'Vocal mic: a condenser that needs phantom power (the P48 switch, which sends a nominal +48 V).',
         'Guitar: passive, about 40 ft (12 m) from the control room.',
         'Interface to powered monitors: balanced line level on 3-pin XLR.',
       ],
@@ -43,8 +43,8 @@ export const CAPSTONE_INTRO: {
         'A portable PA for an outdoor afternoon show under a canopy. The venue supplies power; rain is forecast.',
       ratings: [
         'Supply: nominal 120 V / 60 Hz (US), two venue outlets on circuits A and B.',
-        'Circuit A: 15 A branch (illustrative).',
-        'Circuit B: a separate 15 A branch (illustrative) that already carries a 2 A food-vendor load, as the venue power lead told you.',
+        'Circuit A: 15 A branch (an example rating).',
+        'Circuit B: a separate 15 A branch (an example rating) that already carries a 2 A food-vendor load, as the venue power lead (the person in charge of the venue’s electrical power) told you.',
         'Nameplate input currents (fictional): mixer 1.2 A, stage box 0.5 A, two powered speakers 3.5 A each, subwoofer 6 A, stage lighting 4 A.',
         'Power strips: rated 15 A, marked for indoor use only.',
         'Extension cords: rated 15 A, outdoor-rated jackets.',
@@ -55,7 +55,7 @@ export const CAPSTONE_INTRO: {
       setting:
         'An installed sound system in a hall used for worship services and meetings. Volunteers run it each week.',
       ratings: [
-        'Supply: nominal 120 V / 60 Hz (US); the amp rack has its own 20 A branch circuit (illustrative).',
+        'Supply: nominal 120 V / 60 Hz (US); the amp rack has its own 20 A branch circuit (an example rating).',
         'Power amplifiers: Class I, IEC C14 inlet, three-prong NEMA 5-15 cords.',
         'Mixer to amp rack: balanced line level on 3-pin XLR.',
         'Stage lighting: a dimmer rack whose power feeder runs along the stage-left wall.',
@@ -99,12 +99,12 @@ export const CAPSTONE: readonly CapstoneItem[] = [
       },
       {
         id: 'd_lift_buzz',
-        text: 'Use a ground-lift adapter on the mixer’s power cord to kill the buzz, then carry on.',
-        why: 'The buzz is not the main problem — the shock is. A ground-lift adapter removes the protective earth, the path that lets protection act in a fault, so it can make the shock hazard worse.',
+        text: 'Use a “cheater” adapter (one that leaves out the ground pin) on the mixer’s power cord to stop the buzz, then carry on.',
+        why: 'The buzz is not the main problem — the shock is. A cheater adapter removes the protective earth, the path that lets protection act in a fault, so it can make the shock hazard worse.',
       },
     ],
     correctId: 'a_stop',
-    rationale: 'A shock at the mic can mean hazardous voltage on the gear, so the session stops and audio diagnosis never continues.',
+    rationale: 'A shock at the mic can mean hazardous voltage on the gear, so the session stops, and audio diagnosis waits until a qualified person has checked the gear.',
     lessonRef: 'l11_troubleshooting',
   },
 
@@ -114,18 +114,18 @@ export const CAPSTONE: readonly CapstoneItem[] = [
     production: 'installed_av',
     critical: true,
     situation:
-      'During the weekly pre-service check, you find that one power amplifier’s cord has its round grounding pin broken off. The amp’s label shows it is Class I (it needs that third pin). Last week it powered up and sounded fine.',
+      'During the weekly pre-service check, you find that one power amplifier’s cord has its round ground pin broken off. The amp’s label shows it is Class I (it needs that third pin). Last week it powered up and sounded fine.',
     prompt: 'What is the right call?',
     choices: [
       {
         id: 'a_adapter',
         text: 'Plug it in through a two-prong adapter so it fits the outlet, just until the service is over.',
-        why: 'The grounding pin is the fault path. If a live wire ever touches the metal case, that path lets the breaker or fuse act. Without it, the amp’s metal can become energized with no warning to whoever touches it.',
+        why: 'The ground pin is the fault path. If a live wire ever touches the metal case, that path lets the breaker or fuse act. Without it, the amp’s metal can become energized with no warning to whoever touches it.',
       },
       {
         id: 'b_still_works',
         text: 'Keep using it — it powers up and sounds fine, so the pin isn’t needed.',
-        why: 'Good sound says nothing about the protective path. The grounding pin does nothing you can hear until a fault happens, and then it is the thing that protects people.',
+        why: 'Good sound says nothing about the protective path. The ground pin does nothing you can hear until a fault happens, and then it is the thing that protects people.',
       },
       {
         id: 'c_remove',
@@ -134,7 +134,7 @@ export const CAPSTONE: readonly CapstoneItem[] = [
       },
     ],
     correctId: 'c_remove',
-    rationale: 'A missing grounding pin on Class I gear breaks the fault path, so the unit comes out of service until it is properly repaired or replaced.',
+    rationale: 'A missing ground pin on Class I gear breaks the fault path, so the unit comes out of service until it is properly repaired or replaced.',
     lessonRef: 'l05_faults_protection',
   },
 
@@ -150,11 +150,11 @@ export const CAPSTONE: readonly CapstoneItem[] = [
       {
         id: 'a_try_it',
         text: 'Power it all up — if it is really too much, the breaker will trip.',
-        why: 'A breaker is a last line of protection, not a planning tool. Running over the rating heats cords, strips and connectors, and that can start a fire before any trip.',
+        why: 'A breaker is a last line of protection, not a planning tool. Running over the rating heats cords, strips and connectors, and at a small overload a breaker can take many minutes to trip while that heat builds.',
       },
       {
         id: 'b_redistribute',
-        text: 'Don’t power up that combination. Split the loads so each circuit stays within its weakest rating — for example, move the lighting to circuit B once the venue power lead confirms B is separate and has room for it.',
+        text: 'Don’t power up that combination. Split the loads so each circuit stays within its weakest rating — for example, move the subwoofer and the lighting to circuit B (A then carries 8.7 A) once the venue power lead confirms B is separate and has room for them.',
         why: 'Right. 18.7 A is over a 15 A rating. Plan from real ratings and verified circuits, count the loads already there, and ask the venue when you are not sure.',
       },
       {
@@ -179,13 +179,13 @@ export const CAPSTONE: readonly CapstoneItem[] = [
     production: 'portable_pa',
     critical: true,
     situation:
-      'With the lighting now on circuit B, circuit B’s breaker trips during the first song. The venue resets it, and ten minutes later it trips again. The band wants to keep playing.',
+      'With the subwoofer and the lighting now on circuit B, circuit B’s breaker trips during the first song. The venue resets it, and ten minutes later it trips again. The band wants to keep playing.',
     prompt: 'What is the next step?',
     choices: [
       {
         id: 'a_reset_again',
         text: 'Reset it again and watch it — it was probably a one-off surge.',
-        why: 'Two trips is a pattern, not bad luck. The breaker is reporting an overload, a fault or damaged gear. Resetting it again and again forces current back into a problem that can overheat or arc.',
+        why: 'Two trips is a pattern, not bad luck. The breaker is reporting an overload, a fault or damaged gear. Resetting it again and again sends current back into a problem that can overheat or arc.',
       },
       {
         id: 'b_bigger_breaker',
@@ -409,7 +409,7 @@ export const CAPSTONE: readonly CapstoneItem[] = [
       },
     ],
     correctId: 'a_both_ends',
-    rationale: 'Standard balanced cables keep the shield continuous to pin 1 at both ends, for proper chassis termination and good shielding.',
+    rationale: 'Standard balanced cables keep the shield continuous to pin 1 at both ends, so each device can take the shield to its chassis where the cable enters, and the shielding works well.',
     lessonRef: 'l07_shields_phantom',
   },
 
@@ -419,7 +419,7 @@ export const CAPSTONE: readonly CapstoneItem[] = [
     production: 'studio',
     critical: false,
     situation:
-      'The condenser vocal mic gives no sound with phantom power (P48) switched on. You unplug the cable and check it on a cable tester: pin 1 shows open on that XLR cable.',
+      'The condenser vocal mic gives no sound with phantom power (P48) switched on. You unplug the cable and check it on a cable tester. The tester shows pin 1 as open: pin 1 does not connect from one end of that XLR cable to the other.',
     prompt: 'What is the best fix?',
     choices: [
       {
@@ -470,7 +470,7 @@ export const CAPSTONE: readonly CapstoneItem[] = [
       {
         id: 'd_straight_mic',
         text: 'Plug the guitar straight into a mic input using an adapter.',
-        why: 'A mic input is a poor match for a passive guitar’s impedance, so tone suffers, and the long unbalanced run is still there picking up hum.',
+        why: 'A mic input is a poor match for a passive guitar’s impedance, so the guitar sounds thin and dull, and the long unbalanced run is still there picking up hum.',
       },
     ],
     correctId: 'c_di',
@@ -505,7 +505,7 @@ export const CAPSTONE: readonly CapstoneItem[] = [
       {
         id: 'd_separate',
         text: 'Take a separate route away from the feeder, in a pathway the building allows for permanent wiring, and if it must cross the feeder, cross once, briefly, close to a right angle.',
-        why: 'Right. Separation and short, near-right-angle crossings cut coupling. In a permanent installation, the route also has to be one the building allows; if none is available, escalate.',
+        why: 'Right. Separation and short, near-right-angle crossings reduce coupling. In a permanent installation, the route also has to be one the building allows; if none is available, escalate.',
       },
     ],
     correctId: 'd_separate',
@@ -534,8 +534,8 @@ export const CAPSTONE: readonly CapstoneItem[] = [
       },
       {
         id: 'c_eq_it_out',
-        text: 'Nothing useful — just cut 60 Hz with an EQ and move on.',
-        why: 'An EQ cut hides one frequency; the cause is still there, and hum usually has harmonics too. You also lose the clue about what is going wrong.',
+        text: 'Nothing useful — just turn 60 Hz down with an EQ and move on.',
+        why: 'Turning one frequency down with EQ hides it; the cause is still there, and hum usually has harmonics too. You also lose the clue about what is going wrong.',
       },
     ],
     correctId: 'b_clue',
@@ -559,8 +559,9 @@ export const CAPSTONE: readonly CapstoneItem[] = [
       },
       {
         id: 'b_lift_grounds',
-        text: 'It is a defect — use ground-lift adapters on the amps to break the loop before it causes hum.',
-        why: 'Ground-lift adapters remove the protective earth, the path that lets protection act in a fault. That turns a quiet, working system into a shock risk. Protective earth is never lifted.',
+        text: 'It is a defect — use cheater adapters (adapters that leave out the ground pin) on the amps to break the loop before it causes hum.',
+        why: 'Cheater adapters remove the protective earth, the path that lets protection act in a fault. That turns a quiet, working system into a shock risk. Protective earth is never lifted.',
+        dangerous: true,
       },
       {
         id: 'c_quiet_means_ok',

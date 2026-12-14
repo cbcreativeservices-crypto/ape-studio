@@ -19,6 +19,7 @@ import { useGlossaryOpener } from '../../../../features/glossary/glossaryLink';
 import { WalkAnchor } from '../../../../features/lab/walkthrough/WalkAnchor';
 import type { PageCtx } from '../../kit/PagedLab';
 import type { LessonDef, QuickCheck, SimState } from '../labTypes';
+import { STOP_RED, StopGlyph, cardStyles } from './DecisionCards';
 
 export function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -149,24 +150,37 @@ export function CheckCard({ n, q, tried, onPick }: { n: number; q: QuickCheck; t
         const picked = tried.includes(c.id);
         const isRight = c.id === q.correctId;
         const showWhy = picked || right;
-        const tone = picked ? (isRight ? 'right' : 'wrong') : 'idle';
+        // A choice the lesson marks dangerous is a STOP WORK answer, never an ordinary "Not quite." (audit pass 2, G2-008).
+        const stop = picked && !isRight && !!c.dangerous;
+        const tone = picked ? (isRight ? 'right' : stop ? 'stop' : 'wrong') : 'idle';
         return (
           <View key={c.id} style={partStyles.choiceWrap}>
             <Pressable
               onPress={() => onPick(c.id)}
               accessibilityRole="button"
               accessibilityState={{ selected: last === c.id }}
-              accessibilityLabel={`${c.text}${picked ? (isRight ? '. Correct.' : '. Not quite.') : ''}`}
-              style={({ pressed }) => [partStyles.choice, tone === 'right' && partStyles.choiceRight, tone === 'wrong' && partStyles.choiceWrong, pressed && partStyles.choicePressed]}
+              accessibilityLabel={`${c.text}${picked ? (isRight ? '. Correct.' : stop ? '. Stop work.' : '. Not quite.') : ''}`}
+              style={({ pressed }) => [partStyles.choice, tone === 'right' && partStyles.choiceRight, tone === 'wrong' && partStyles.choiceWrong, tone === 'stop' && cardStyles.choiceStop, pressed && partStyles.choicePressed]}
             >
-              <Text style={[partStyles.choiceMark, tone === 'right' && { color: colors.green }, tone === 'wrong' && { color: colors.orange }]}>{tone === 'right' ? '✓' : tone === 'wrong' ? '✕' : '○'}</Text>
+              <Text style={[partStyles.choiceMark, tone === 'right' && { color: colors.green }, tone === 'wrong' && { color: colors.orange }, tone === 'stop' && { color: STOP_RED }]}>{tone === 'right' ? '✓' : tone === 'wrong' || tone === 'stop' ? '✕' : '○'}</Text>
               <Text style={partStyles.choiceText}>{c.text}</Text>
             </Pressable>
             {showWhy ? (
-              <Text style={[partStyles.why, isRight ? partStyles.whyRight : picked ? partStyles.whyWrong : null]} accessibilityLiveRegion={last === c.id ? 'polite' : 'none'}>
-                {isRight ? 'Correct. ' : picked ? 'Not quite. ' : ''}
-                {c.why}
-              </Text>
+              stop ? (
+                <View style={cardStyles.stopBox} accessibilityLiveRegion={last === c.id ? 'polite' : 'none'}>
+                  <View style={cardStyles.stopHeadRow}>
+                    <StopGlyph size={15} />
+                    <Text style={cardStyles.stopHead}>STOP WORK</Text>
+                  </View>
+                  <Text style={cardStyles.stopText}>{c.why}</Text>
+                </View>
+              ) : (
+                <Text style={[partStyles.why, isRight ? partStyles.whyRight : picked ? partStyles.whyWrong : null]} accessibilityLiveRegion={last === c.id ? 'polite' : 'none'}>
+                  {/* the data's own "Right." already says it: never "Correct. Right." (audit pass 2, G2-006) */}
+                  {isRight ? (/^Right\b/.test(c.why) ? '' : 'Correct. ') : picked ? 'Not quite. ' : ''}
+                  {c.why}
+                </Text>
+              )
             ) : null}
           </View>
         );

@@ -20,7 +20,7 @@ export const SAFETY_LESSON_04: SafetyLessonDef = {
   num: 4,
   title: 'Protective equipment and tool safety',
   purpose:
-    'Protective equipment only helps when it matches the real hazard, fits, and is in good condition. It is the last layer, after the hazard itself has been removed or controlled.',
+    'Protective equipment only helps when it matches the real hazard, fits, and is in good condition. It is the last layer, added after the hazard itself has been controlled as far as possible.',
   points: [
     'Control the task first, then choose PPE. Protective equipment is the last line of defense and never makes an uncontrolled major hazard acceptable.',
     'Hearing protection must fit, be in good condition, work with what you need to hear, and block enough sound without cutting you off more than necessary.',
@@ -98,7 +98,7 @@ export const SAFETY_LESSON_04: SafetyLessonDef = {
           {
             id: 'c_sneakers',
             text: 'Soft sneakers, no vest: it is only a short load.',
-            why: 'A dropped case or a reversing vehicle does not care how short the job is. Footwear and visibility fit this task.',
+            why: 'A case can drop and a vehicle can reverse during a short job just as in a long one. Footwear and visibility fit this task.',
           },
         ],
         correctId: 'a_full_kit',
@@ -223,7 +223,7 @@ export const SAFETY_LESSON_04: SafetyLessonDef = {
           {
             id: 'b_flush',
             text: 'Flush cutter, eye protection on, the cut aimed away from the crew member, and the clipped end picked up.',
-            why: 'Right. The right tool leaves no sharp stub, eye protection covers the flying piece, and the cut points away from people.',
+            why: 'Right. The right tool leaves a flatter, less sharp end, eye protection guards your eyes from the flying piece, and the cut points away from people.',
           },
           {
             id: 'c_scissors_twist',
@@ -369,7 +369,7 @@ export const SAFETY_LESSON_04: SafetyLessonDef = {
     {
       title: 'Bench work belongs elsewhere',
       body: [
-        'Soldering, opening equipment and internal service are covered in the Electronics Workbench lab, not here.',
+        'Soldering, opening equipment and internal service are not part of this lab.',
       ],
     },
   ],
@@ -387,17 +387,17 @@ export const SAFETY_LESSON_04: SafetyLessonDef = {
     {
       id: 't_cards',
       anchor: ['sa.04.cards', 'sa.04.choices'],
-      says: 'Each card is one task. Choose the controls and protection that match it. More than one mix can be right.',
+      says: 'Each card is one task. Pick the controls and the protection that match it.',
     },
     {
       id: 't_tools',
       anchor: 'sa.04.tools',
-      says: 'The last two cards are a tool check: cutting a cable tie and a damaged cutter.',
+      says: 'The last two cards are a tool check: cutting a cable tie, and a damaged cutter.',
     },
     {
       id: 't_alert',
       anchor: 'sa.04.alert',
-      says: 'A safety decision stops the scenario when PPE is used in place of a control.',
+      says: 'A card marked STOP-WORK DECISION is one where PPE (personal protective equipment) can never take the place of a control.',
     },
     {
       id: 't_checks',
@@ -410,36 +410,36 @@ export const SAFETY_LESSON_04: SafetyLessonDef = {
     {
       id: 'prepare_drums',
       anchor: ['sa.04.card_drums', 'sa.04.panels'],
-      do: 'Prepare for the loud drum session.',
-      notice: 'The task controls come before the earplugs.',
-      why: 'Less exposure first, then protection that fits and lets speech through.',
+      do: 'On the card “Recording session with loud drums”, pick how to prepare.',
+      notice: 'The answer has the drummer stop while mics are moved, and limits the time in the room. The earplugs come after that.',
+      why: 'Less exposure comes first. Then hearing protection that fits and still lets speech through.',
       target: { control: 's04_card_drums', value: 'b_plan_plugs' },
       showMe: false,
     },
     {
       id: 'decide_zone',
       anchor: ['sa.04.card_overhead_zone', 'sa.04.alert'],
-      do: 'Decide what to do at the overhead exclusion zone.',
-      notice: 'This card is marked as a safety decision.',
-      why: 'A hard hat is not permission to enter an exclusion zone.',
+      do: 'On the card “Approved overhead work zone”, pick what to do.',
+      notice: 'The area under the overhead crew is marked as an exclusion zone, and a hard hat hangs by the door.',
+      why: 'A hard hat is not permission to enter an exclusion zone. The zone itself is the control.',
       target: { control: 's04_card_overhead_zone', value: 'b_stay_out' },
       showMe: false,
     },
     {
       id: 'decide_dust',
       anchor: ['sa.04.card_dust', 'sa.04.alert'],
-      do: 'Decide what to do in the dusty installation area.',
-      notice: 'No one knows what the dust is.',
-      why: 'An unknown airborne hazard needs a qualified assessment before any mask is chosen.',
+      do: 'On the card “Dusty installation area”, pick what to do.',
+      notice: 'No one has said what the dust is, and the only masks by the door are basic paper ones.',
+      why: 'An unknown hazard in the air needs a qualified assessment before any mask is chosen.',
       target: { control: 's04_card_dust', value: 'b_hold_assess' },
       showMe: false,
     },
     {
       id: 'cut_tie',
       anchor: ['sa.04.card_tie', 'sa.04.tools'],
-      do: 'Choose how to cut the cable tie.',
-      notice: 'Tool, eye protection and cutting direction all count.',
-      why: 'The right tool and direction control the hazard; eye protection covers the rest.',
+      do: 'On the card “Tool check: cutting a cable tie”, pick how to cut it.',
+      notice: 'The answer names the tool, the eye protection and the direction of the cut.',
+      why: 'The right tool and direction control the hazard. Eye protection covers the piece that flies off.',
       target: { control: 's04_card_tie', value: 'b_flush' },
       showMe: false,
     },

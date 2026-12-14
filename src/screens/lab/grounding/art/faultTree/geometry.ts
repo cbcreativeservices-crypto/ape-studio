@@ -13,7 +13,9 @@ import { INK } from '../figureKey/types';
 export const BOX = { w: 360, h: 266 } as const;
 
 export const NODES = {
-  hazard: { x: 100, y: 8, w: 160, h: 50 },
+  // 176 wide: its longest line is 152.5 pt at the 9 pt floor, wider than a 160-unit box drawn on a 360 or 375 pt
+  // phone (audit pass 2, G2-039). Both arrows still leave its bottom edge (x 140 and x 220, inside 92 to 268).
+  hazard: { x: 92, y: 8, w: 176, h: 50 },
   stop: { x: 8, y: 96, w: 158, h: 66 },
   evidence: { x: 194, y: 88, w: 158, h: 48 },
   test: { x: 194, y: 156, w: 158, h: 40 },

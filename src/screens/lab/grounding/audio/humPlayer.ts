@@ -41,7 +41,7 @@ import { useStopWhenSilenced } from '../../../../features/audio/useStopWhenSilen
 import { bufToWavFile } from '../../../../features/ear/earPlayer';
 import { runSoon } from '../../../../lib/afterInteractions';
 import type { AB, Region, SoundId } from '../engine/hum';
-import { exampleKey, humExample } from './humExamples';
+import { clearHumExamples, exampleKey, humExample } from './humExamples';
 
 export type HumPlayback = {
   /** The example is sounding. */
@@ -81,6 +81,21 @@ async function settleMode(): Promise<void> {
   modeAsked = true;
   let t: ReturnType<typeof setTimeout> | undefined;
   await Promise.race([mode, new Promise<void>((r) => (t = setTimeout(r, 1500)))]);
+  if (t !== undefined) clearTimeout(t);
+}
+
+/** Back to the start, and WAITED for (audit G-C-006, 2026-12-14): play()
+ *  right after an un-awaited seek could sound the old position for a moment.
+ *  Never longer than SEEK_WAIT_MS, so a seek that does not settle cannot hold
+ *  LISTEN; a released player is left alone. */
+const SEEK_WAIT_MS = 400;
+async function seekToStart(p: AudioPlayer): Promise<void> {
+  let t: ReturnType<typeof setTimeout> | undefined;
+  try {
+    await Promise.race([Promise.resolve(p.seekTo(0)).catch(() => {}), new Promise<void>((r) => (t = setTimeout(r, SEEK_WAIT_MS)))]);
+  } catch {
+    /* released */
+  }
   if (t !== undefined) clearTimeout(t);
 }
 
@@ -160,6 +175,10 @@ export function useHumPlayer(): HumPlayback {
     }
     setPending(false);
     setPlaying(false);
+    // A stop (a SOUND / REGION / A-B change, a second tap) also takes down the "could not play" and "sound is
+    // off" lines: they were about the example that was asked for before (audit pass 2, G2-042).
+    setDeclined(false);
+    setFailed(false);
   }, []);
 
   const play = useCallback(
@@ -185,13 +204,24 @@ export function useHumPlayer(): HumPlayback {
         const key = exampleKey(sound, region, ab);
         const fenced = await startFenced({
           start: async () => {
+            // The page may have closed (or a newer press landed) while the
+            // gate or the audio notice was up: never make a player then
+            // (audit G-C-004: it was made after the close cleanup had run,
+            // and nothing ever released it).
+            if (!current()) throw new Error('superseded');
             await settleMode();
             const clip = await clipFor(key, () => humExample(sound, region, ab));
+            if (!current()) throw new Error('superseded');
             const p = ensurePlayer(clip.uri);
             if (loadedRef.current !== key) {
+              // A new source starts at 0 on its own.
               if (loadedRef.current !== null) p.replace({ uri: clip.uri });
               loadedRef.current = key;
               setFilePlayerLevel(p, clip.level);
+            } else {
+              // The same example again: back to the start BEFORE the fence
+              // is read, so play() follows the fence with no wait between.
+              await seekToStart(p);
             }
             return p;
           },
@@ -202,11 +232,15 @@ export function useHumPlayer(): HumPlayback {
           if (current()) setFailed(true);
           return null;
         });
-        if (!current()) return false;
+        if (!current()) {
+          // The lesson lost focus while the clip loaded (no newer press, no stop: those own `pending`). LISTEN
+          // must not stay on with nothing playing (audit pass 2, G2-042).
+          if (aliveRef.current && t === tokRef.current) setPending(false);
+          return false;
+        }
         setPending(false);
         if (!fenced || fenced.status !== 'started') return false;
         const p = fenced.value;
-        void p.seekTo(0);
         p.play();
         setPlaying(true);
         return true;
@@ -238,6 +272,9 @@ export function useHumPlayer(): HumPlayback {
       loadedRef.current = null;
       for (const c of clips.values()) void c.then((clip) => freeUri(clip.uri)).catch(() => {});
       clips.clear();
+      // The synthesized buffers go too (audit G-C-005): up to ~10 MB that
+      // nothing reads once the page has closed.
+      clearHumExamples();
     };
   }, []);
 

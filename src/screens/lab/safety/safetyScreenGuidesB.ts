@@ -107,7 +107,7 @@ export const SAFETY_SCREEN_GUIDES_B: Readonly<Record<SafetyGroupBGuideKey, Scree
     ],
     teaches: [
       'Bring often-used controls into the reach area and the display up to a comfortable height.',
-      'Breaks and shared heavy work belong in the schedule, not in willpower.',
+      'Plan breaks and shared heavy work into the schedule; do not rely on people to keep going when they are tired.',
       'A tired driver is a hazard for everyone in the van: rest or another driver first.',
     ],
     tryThis: [
@@ -183,7 +183,7 @@ export const SAFETY_SCREEN_GUIDES_B: Readonly<Record<SafetyGroupBGuideKey, Scree
     },
     seeing: [
       'THE DRAWING: the STAGE, SEATING with the MIX position, the LOBBY, the BACKSTAGE CORRIDOR, the EQUIPMENT ROOM, the LOADING DOCK and the PARKING LOT.',
-      'Green chips E1, E2 and E3 are exits; the dashed ALT. ROUTE runs from MIX to E2. Markers: AED, +, AL, EL and the ASSEMBLY AREA. The KEY names each.',
+      'Green chips E1, E2 and E3 are exits; the dashed ALT. ROUTE runs from MIX to E2. Markers: AED, + (first-aid kit), AL (alarm point), EL (emergency lead) and the ASSEMBLY AREA. The KEY names each.',
     ],
     control: [
       'FIND IT BEFORE WORK: four cards that ask where things are on the map. EMERGENCIES · PRACTICE ONLY: five emergencies to respond to.',

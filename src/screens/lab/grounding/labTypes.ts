@@ -46,6 +46,9 @@ export type Choice = {
   /** A WRONG choice that would itself put people at risk (a ground-lift
    *  adapter, grabbing the person). Gets the stop-work styling when picked. */
   dangerous?: true;
+  /** A wrong choice that is MORE careful than the right one (ESCALATE where REMOVE is enough). On a critical card it
+   *  is an ordinary "Not quite.", never a STOP WORK failure. Absent on every other choice (audit pass 2, G2-007). */
+  cautious?: true;
 };
 
 /** Content version of the lessons and capstone (decision D14: a later safety

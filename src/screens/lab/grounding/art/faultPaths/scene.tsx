@@ -206,8 +206,8 @@ function PathsScene({ w, h, ts, st, run }: { w: number; h: number; ts: number; s
       <Lbl x={S(LABEL_AT.load).x} y={S(LABEL_AT.load).y} fs={small} color={INK.print} width={50 * fit.s + 10}>
         LOAD
       </Lbl>
-      <Lbl x={S(LABEL_AT.device).x} y={S(LABEL_AT.device).y} fs={small} color={p.device === 'class1' ? (p.chassisMayBeLive ? INK.red : INK.print) : INK.dim} width={DEVICE.w * fit.s - 4} wrap>
-        {p.device === 'class1' ? (p.chassisMayBeLive ? 'CHASSIS · MAY BE LIVE' : 'CHASSIS (METAL)') : 'CLASS II · INSULATED'}
+      <Lbl x={S(LABEL_AT.device).x} y={S(LABEL_AT.device).y} fs={small} color={p.device === 'class1' ? (p.chassisLive?.tint ?? INK.print) : INK.dim} width={DEVICE.w * fit.s - 4} wrap>
+        {p.device === 'class1' ? (p.chassisLive ? `CHASSIS · ${p.chassisLive.word}` : 'CHASSIS (METAL)') : 'CLASS II · INSULATED'}
       </Lbl>
       {p.faultMark ? (
         <Lbl x={S(LABEL_AT.fault).x} y={S(LABEL_AT.fault).y} fs={small} color={INK.fault} align="left" width={60 * fit.s}>

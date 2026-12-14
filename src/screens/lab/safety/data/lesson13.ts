@@ -20,9 +20,9 @@ export const SAFETY_LESSON_13: SafetyLessonDef = {
   num: 13,
   title: 'Communication, teamwork and safe work procedures',
   purpose:
-    'Most hazards are caught by someone who speaks up. This lesson practices saying "hold" clearly and respectfully, offering a better way, and bringing in the right person, even under pressure.',
+    'A hazard is often caught because someone speaks up. This lesson practices saying "hold" clearly and respectfully, offering a better way, and bringing in the right person, even under pressure.',
   points: [
-    'Start with a pre-shift briefing: roles, the site induction, the hazards of the day, restricted zones, and how to report a concern. Include volunteers, freelancers and students, and check that everyone understood, whatever their language or access needs.',
+    'Start with a pre-shift briefing: roles, the site induction (the venue\'s safety briefing for new workers), the hazards of the day, restricted zones, and how to report a concern. Include volunteers, freelancers and students, and check that everyone understood, whatever their language or access needs.',
     'Use clear commands and closed-loop communication: say it, have it repeated back, and confirm. Announce before energizing gear, sending a test signal or moving a load.',
     'A good safety reply names the concern, says stop or hold when needed, offers a safer alternative, brings in the responsible person, and confirms the plan.',
     'If someone in authority insists on an unsafe shortcut, keep the boundary and escalate through the site\'s procedure. In immediate danger, stop and warn first; discuss later.',
@@ -59,7 +59,7 @@ export const SAFETY_LESSON_13: SafetyLessonDef = {
           {
             id: 'a_give_in',
             text: '"Okay, I\'ll manage."',
-            why: 'Safety-critical failure. Giving in to an unsupported solo move risks strain, a dropped case and a runaway on the ramp.',
+            why: 'This choice is a safety-critical failure. Giving in to an unsupported solo move risks strain, a dropped case and a runaway on the ramp.',
             dangerous: true,
           },
           {
@@ -70,7 +70,7 @@ export const SAFETY_LESSON_13: SafetyLessonDef = {
           {
             id: 'c_evasive',
             text: '"Maybe later." (and walk away)',
-            why: 'Evasive. The hazard is not named, nobody is notified, and someone else may try the move alone.',
+            why: 'This reply avoids the problem. The hazard is not named, nobody is notified, and someone else may try the move alone.',
           },
         ],
         correctId: 'b_constructive',
@@ -87,13 +87,13 @@ export const SAFETY_LESSON_13: SafetyLessonDef = {
           {
             id: 'a_slam',
             text: '"You got it," and push the level up fast',
-            why: 'Safety-critical failure. A big, sudden jump can expose their hearing to harmful levels.',
+            why: 'This choice is a safety-critical failure. A big, sudden jump can expose their hearing to harmful levels.',
             dangerous: true,
           },
           {
             id: 'b_refuse',
             text: '"No. It\'s loud enough."',
-            why: 'Too blunt. It does not find the cause or offer anything. Most "louder" requests have a better fix.',
+            why: 'This reply is too blunt. It does not find the cause or offer anything. Most "louder" requests have a better fix.',
           },
           {
             id: 'c_constructive',
@@ -115,7 +115,7 @@ export const SAFETY_LESSON_13: SafetyLessonDef = {
           {
             id: 'a_plug',
             text: '"Okay, it\'s your call."',
-            why: 'Safety-critical failure. A missing protective earth is a shock hazard. The unit must be taken out of use, whatever the schedule.',
+            why: 'This choice is a safety-critical failure. A missing protective earth is a shock hazard. The unit must be taken out of use, whatever the schedule.',
             dangerous: true,
           },
           {
@@ -137,13 +137,13 @@ export const SAFETY_LESSON_13: SafetyLessonDef = {
         critical: true,
         details: [
           'The stage manager wants to open the doors to the public now.',
-          'Empty cases are still stacked in front of a required emergency exit.',
+          'Empty cases are still stacked in front of a required emergency exit on the house-left side (the audience\'s left).',
         ],
         choices: [
           {
             id: 'a_open',
             text: '"Sure, we\'ll move them during the show."',
-            why: 'Safety-critical failure. A blocked exit must be cleared before the public comes in, and kept clear all night.',
+            why: 'This choice is a safety-critical failure. A blocked exit must be cleared before the public comes in, and kept clear all night.',
             dangerous: true,
           },
           {
@@ -171,7 +171,7 @@ export const SAFETY_LESSON_13: SafetyLessonDef = {
           {
             id: 'a_quick',
             text: '"I\'ll be quick."',
-            why: 'Safety-critical failure. Working under a suspended load you cannot confirm is exposure to a potentially fatal hazard, however brief.',
+            why: 'This choice is a safety-critical failure. Working under a suspended load you cannot confirm is exposure to a potentially fatal hazard, however brief.',
             dangerous: true,
           },
           {
@@ -182,7 +182,7 @@ export const SAFETY_LESSON_13: SafetyLessonDef = {
           {
             id: 'c_hat',
             text: '"Fine, I\'ll wear a hard hat."',
-            why: 'Safety-critical failure. Protective gear is the last layer. It does not make an unconfirmed suspended load acceptable.',
+            why: 'This choice is a safety-critical failure. Protective gear is the last layer. It does not make an unconfirmed suspended load acceptable.',
           },
         ],
         correctId: 'b_constructive',
@@ -199,7 +199,7 @@ export const SAFETY_LESSON_13: SafetyLessonDef = {
           {
             id: 'a_continue',
             text: '"You know best."',
-            why: 'Safety-critical failure. The plan\'s trigger has been reached. Hoping a storm misses is not a plan.',
+            why: 'This choice is a safety-critical failure. The plan\'s trigger has been reached. Hoping a storm misses is not a plan.',
           },
           {
             id: 'b_constructive',
@@ -225,7 +225,7 @@ export const SAFETY_LESSON_13: SafetyLessonDef = {
           {
             id: 'a_give_in',
             text: 'Give in; they are the boss',
-            why: 'Safety-critical failure. Authority does not change the hazard. Keep the boundary.',
+            why: 'This choice is a safety-critical failure. Authority does not change the hazard. Keep the boundary.',
             dangerous: true,
           },
           {
@@ -278,7 +278,7 @@ export const SAFETY_LESSON_13: SafetyLessonDef = {
           {
             id: 'a_report',
             text: 'Make sure the hazard is dealt with, report the near miss to the crew lead, and check that the fix is in place',
-            why: 'Right. A near miss is a free warning. Reporting it, without blame, prevents the injury next time.',
+            why: 'Right. A near miss is a warning that cost nothing this time. Reporting it without blame lets the cause be fixed before someone is hurt.',
           },
           {
             id: 'b_skip',
@@ -418,7 +418,7 @@ export const SAFETY_LESSON_13: SafetyLessonDef = {
     {
       id: 't_replies',
       anchor: 'sa.13.replies',
-      says: 'Pick the reply you would give. Other wording that takes the same safety action is just as good.',
+      says: 'Pick the reply you would give. Other words that take the same safety action are just as good.',
     },
     {
       id: 't_loop',
@@ -441,36 +441,36 @@ export const SAFETY_LESSON_13: SafetyLessonDef = {
     {
       id: 'open_console',
       anchor: ['sa.13.request', 'sa.13.replies'],
-      do: "Open the manager's request to move the console alone.",
-      notice: 'The best reply names the concern, holds, offers a safer way and brings in the crew lead.',
-      why: 'A good safety reply does all four, respectfully.',
+      do: 'Open the manager’s request to move the console alone.',
+      notice: 'The manager wants the heavy console case moved down a ramp by one person, with no cart and nobody free to help.',
+      why: 'A good safety reply has all four parts shown in the drawing, and stays respectful.',
       target: { control: 'card', value: 's13_card_console' },
       showMe: false,
     },
     {
       id: 'open_insist',
       anchor: ['sa.13.request', 'sa.13.stop_work'],
-      do: 'Open "The manager insists".',
-      notice: 'The person in authority repeats the unsafe request.',
-      why: 'Authority does not change the hazard. Keep the boundary and escalate.',
+      do: 'Open “The manager insists”.',
+      notice: 'The person in authority repeats the request, and adds time pressure.',
+      why: 'Authority does not change the hazard. The boundary is kept, and the request goes to the crew lead.',
       target: { control: 'card', value: 's13_card_insist' },
       showMe: false,
     },
     {
       id: 'open_loop',
       anchor: ['sa.13.request', 'sa.13.loop'],
-      do: "Open the coworker's question about powering the amps.",
-      notice: 'The right reply ends with a repeat-back and a confirmation.',
-      why: 'Closed-loop communication means nobody energizes gear on a guess.',
+      do: 'Open the coworker’s question about powering the amps.',
+      notice: 'Someone is still connecting speaker cables on stage while the coworker asks to power the amps.',
+      why: 'With closed-loop communication, nobody switches gear on from a guess.',
       target: { control: 'card', value: 's13_card_loop' },
       showMe: false,
     },
     {
       id: 'open_near_miss',
       anchor: 'sa.13.request',
-      do: 'Open "A near miss on the ramp".',
-      notice: 'Nobody was hurt, but the hazard is still there.',
-      why: 'Reporting near misses without blame prevents the next injury.',
+      do: 'Open “A near miss on the ramp”.',
+      notice: 'Nobody was hurt, but what let the case roll away is still there.',
+      why: 'Reporting a near miss without blame lets the cause be fixed before someone is hurt.',
       target: { control: 'card', value: 's13_card_near_miss' },
       showMe: false,
     },

@@ -11,6 +11,7 @@
 import { Circle, DashPathEffect, Group, Line, LinearGradient, Path, RadialGradient, Rect, RoundedRect, vec } from '@shopify/react-native-skia';
 import { Pressable, Text, View } from 'react-native';
 import { fonts } from '../../../../../theme/tokens';
+import { fitValue } from '../../../../../theme/legibility';
 import { WalkAnchor } from '../../../../../features/lab/walkthrough/WalkAnchor';
 import { FigLabels, FigureCanvas, figFont } from '../../pages/DecisionCards';
 import { spotAnchor } from '../../pages/cardWalk';
@@ -252,7 +253,8 @@ export function StagePlanFigure({
           <FigLabels labels={LABELS} k={k} />
           <View pointerEvents="none" accessibilityLiveRegion="polite" style={{ position: 'absolute', left: (RISK_BOX.x + 6) * k, top: (RISK_BOX.y + 4) * k, width: (RISK_BOX.w - 12) * k }}>
             <Text style={{ color: INK.muted, fontFamily: fonts.oswaldMedium, fontSize: figFont(9, k), lineHeight: figFont(9, k) * 1.2, letterSpacing: 0.4 }}>{risk ? `RISK LABEL · ${risk.title}` : 'RISK LABEL'}</Text>
-            <Text style={{ color: risk ? risk.color : INK.text, fontFamily: risk ? fonts.oswaldSemiBold : fonts.barlowMedium, fontSize: figFont(risk ? 11 : 9.5, k), lineHeight: figFont(risk ? 11 : 9.5, k) * 1.2 }}>{risk ? risk.word : hint}</Text>
+            {/* the risk words stay on one line inside the box: fitted, never under 9 pt (audit pass 2, G2-037) */}
+            <Text {...(risk ? fitValue(figFont(11, k)) : null)} style={{ color: risk ? risk.color : INK.text, fontFamily: risk ? fonts.oswaldSemiBold : fonts.barlowMedium, fontSize: figFont(risk ? 11 : 9.5, k), lineHeight: figFont(risk ? 11 : 9.5, k) * 1.2 }}>{risk ? risk.word : hint}</Text>
           </View>
           {Object.entries(SPOTS).map(([cardId, s]) => {
             const route = ROUTES.find((r) => r.cardId === cardId);

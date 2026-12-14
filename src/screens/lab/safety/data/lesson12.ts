@@ -23,10 +23,10 @@ export const SAFETY_LESSON_12: SafetyLessonDef = {
   purpose:
     'Outdoors, the weather can turn a normal show into an emergency. This lesson follows one fictional festival day and practices the decisions that keep people out of harm\'s way.',
   points: [
-    'Check the event\'s weather plan early: who makes the call, what the action thresholds are, and where the shelter and evacuation routes go. Weather monitoring and the plan are set before the gates open.',
+    'Check the event\'s weather plan early: who makes the call, what the action thresholds are (the wind speeds and weather events at which the plan says to stop or act), and where the shelter and evacuation routes go. Weather monitoring and the plan are set before the gates open.',
     'Lightning: stop work and move people to substantial shelter as the site plan directs: an enclosed building or a hard-topped vehicle, not a tent, an open-sided shelter or the stage. Stay sheltered at least 30 minutes after the last thunder, and restart the wait if it thunders again.',
     'Wind limits come from the event\'s approved plan and the equipment\'s limits; there is no one wind number for every stage or stand. Never send people up or out to dismantle gear in dangerous weather.',
-    'Rain near power: do not touch wet, energized gear. Hold work on that feed and have an authorized person isolate it by the proper means.',
+    'Rain near power: do not touch wet, energized gear. Hold work on that feed and have an authorized person isolate it (cut off its power) by the proper means.',
     'Heat: plan shade, rest, water and task rotation. Confusion or slurred speech in the heat can mean heat stroke, a medical emergency: call emergency services and start cooling while help comes.',
     'The show does not restart on a hunch. Work resumes only when the decision-maker confirms that every condition in the plan is met.',
   ],
@@ -113,7 +113,7 @@ export const SAFETY_LESSON_12: SafetyLessonDef = {
           {
             id: 'a_rest',
             text: 'Have them sit in the shade with a sports drink and check back later',
-            why: 'Safety-critical failure. Confusion in the heat can mean heat stroke, a medical emergency. Do not give drinks to someone who is not fully alert, and do not leave them.',
+            why: 'This choice is a safety-critical failure. Confusion in the heat can mean heat stroke, a medical emergency. Do not give drinks to someone who is not fully alert, and do not leave them.',
             dangerous: true,
           },
           {
@@ -124,7 +124,7 @@ export const SAFETY_LESSON_12: SafetyLessonDef = {
           {
             id: 'c_drive',
             text: 'Tell them to drive home and rest',
-            why: 'Safety-critical failure. Someone confused cannot drive, and suspected heat stroke needs emergency care now.',
+            why: 'This choice is a safety-critical failure. Someone confused cannot drive, and suspected heat stroke needs emergency care now.',
             dangerous: true,
           },
         ],
@@ -147,13 +147,13 @@ export const SAFETY_LESSON_12: SafetyLessonDef = {
           {
             id: 'b_tie',
             text: 'Climb the tower and tie down the speakers before the band starts',
-            why: 'Safety-critical failure. Never send people up or out to secure or dismantle gear in dangerous wind.',
+            why: 'This choice is a safety-critical failure. Never send people up or out to secure or dismantle gear in dangerous wind.',
             dangerous: true,
           },
           {
             id: 'c_one_set',
             text: 'Let this one set play and decide afterward',
-            why: 'Safety-critical failure. The threshold has been passed. The schedule does not outrank the structure\'s limits.',
+            why: 'This choice is a safety-critical failure. The threshold has been passed. The schedule does not outrank the structure\'s limits.',
           },
         ],
         correctId: 'a_plan',
@@ -170,7 +170,7 @@ export const SAFETY_LESSON_12: SafetyLessonDef = {
           {
             id: 'a_tent',
             text: 'Move everyone under the mix tent until it passes',
-            why: 'Safety-critical failure. Tents, open-sided shelters and the stage are not lightning shelters.',
+            why: 'This choice is a safety-critical failure. Tents, open-sided shelters and the stage are not lightning shelters.',
             dangerous: true,
           },
           {
@@ -181,7 +181,7 @@ export const SAFETY_LESSON_12: SafetyLessonDef = {
           {
             id: 'c_wait',
             text: 'Keep working until you see lightning nearby',
-            why: 'Safety-critical failure. Thunder is the warning. Waiting to see lightning loses the time you need to reach shelter.',
+            why: 'This choice is a safety-critical failure. Thunder is the warning. Waiting to see lightning loses the time you need to reach shelter.',
           },
         ],
         correctId: 'b_shelter',
@@ -193,12 +193,13 @@ export const SAFETY_LESSON_12: SafetyLessonDef = {
         details: [
           'Heavy rain is pooling around a distribution box by the stage.',
           'Some of its connectors are not covered.',
+          'Thunder is still rumbling.',
         ],
         choices: [
           {
             id: 'a_move',
             text: 'Run out and lift the box onto a pallet',
-            why: 'Safety-critical failure. Touching wet, energized gear can put you in the current path, and you would also be out in a storm.',
+            why: 'This choice is a safety-critical failure. Touching wet, energized gear can put you in the current path, and you would also be out in a storm.',
             dangerous: true,
           },
           {
@@ -252,7 +253,7 @@ export const SAFETY_LESSON_12: SafetyLessonDef = {
           {
             id: 'a_restart',
             text: 'Restart now; the sky is clear and 30 minutes have passed',
-            why: 'Safety-critical failure. Clear skies and time alone are not enough. The all-clear and the checks on power and structures are still missing.',
+            why: 'This choice is a safety-critical failure. Clear skies and time alone are not enough. The all-clear and the checks on power and structures are still missing.',
           },
           {
             id: 'b_verify',
@@ -261,7 +262,7 @@ export const SAFETY_LESSON_12: SafetyLessonDef = {
           },
           {
             id: 'c_sound',
-            text: 'Start with a quick line check while the checks happen',
+            text: 'Start a quick line check (testing each input) while the power and stage are being checked',
             why: 'Powering up wet gear before it is checked puts people at risk. Nothing restarts until the plan is satisfied.',
           },
         ],
@@ -309,7 +310,7 @@ export const SAFETY_LESSON_12: SafetyLessonDef = {
         {
           id: 'c_building',
           text: 'An enclosed building or a hard-topped vehicle named in the site plan',
-          why: 'Right. Only substantial shelter like this protects people from lightning.',
+          why: 'Right. Only substantial shelter like this counts as a lightning shelter.',
         },
       ],
       correctId: 'c_building',
@@ -388,7 +389,7 @@ export const SAFETY_LESSON_12: SafetyLessonDef = {
     {
       id: 't_timeline',
       anchor: 'sa.12.timeline',
-      says: 'One fictional festival day from setup to evening. Move the clock forward with the buttons; nothing is timed.',
+      says: 'One fictional festival day, from setup to evening. Move the clock forward with the buttons. Nothing is timed.',
     },
     {
       id: 't_key',
@@ -398,7 +399,7 @@ export const SAFETY_LESSON_12: SafetyLessonDef = {
     {
       id: 't_weather',
       anchor: 'sa.12.weather',
-      says: 'The weather panel is fictional. It shows the forecast and the wind against the event plan\'s threshold.',
+      says: 'The weather panel is fictional. It shows the forecast, and the wind against the threshold in the event plan.',
     },
     {
       id: 't_thunder_clock',
@@ -421,17 +422,17 @@ export const SAFETY_LESSON_12: SafetyLessonDef = {
     {
       id: 'open_forecast',
       anchor: ['sa.12.timeline', 'sa.12.weather'],
-      do: 'Open "8:00 a.m. Setup: storms in the forecast".',
-      notice: 'The weather panel shows storms later in the day.',
-      why: 'The plan is checked early, before it is needed.',
+      do: 'Open “8:00 a.m. Setup: storms in the forecast”.',
+      notice: 'The forecast warns of thunderstorms and strong gusts in the afternoon.',
+      why: 'The weather plan is found early, before it is needed.',
       target: { control: 'card', value: 's12_card_forecast' },
       showMe: false,
     },
     {
       id: 'open_heatstroke',
       anchor: ['sa.12.timeline', 'sa.12.stop_work'],
-      do: 'Open "1:45 p.m. A crew member is confused".',
-      notice: 'The card carries the stop-work symbol.',
+      do: 'Open “1:45 p.m. A crew member is confused”.',
+      notice: 'The crew member is confused, unsteady and slurring words after hours of lifting in full sun.',
       why: 'Confusion in the heat can be a medical emergency.',
       target: { control: 'card', value: 's12_card_heatstroke' },
       showMe: false,
@@ -439,17 +440,17 @@ export const SAFETY_LESSON_12: SafetyLessonDef = {
     {
       id: 'open_thunder',
       anchor: ['sa.12.timeline', 'sa.12.shelter'],
-      do: 'Open "3:40 p.m. Thunder".',
+      do: 'Open “3:40 p.m. Thunder”.',
       notice: 'The site plan marks which places are substantial shelter and which are not.',
-      why: 'Only substantial shelter protects people from lightning.',
+      why: 'Only substantial shelter counts as a lightning shelter.',
       target: { control: 'card', value: 's12_card_thunder' },
       showMe: false,
     },
     {
       id: 'open_thunder_again',
       anchor: ['sa.12.timeline', 'sa.12.thunder_clock'],
-      do: 'Open "4:10 p.m. Thunder again".',
-      notice: 'The thunder clock goes back to zero.',
+      do: 'Open “4:10 p.m. Thunder again”.',
+      notice: 'The thunder clock read 20 minutes. With the new thunder it starts again from zero.',
       why: 'Each new thunder restarts the 30-minute wait.',
       target: { control: 'card', value: 's12_card_thunder_again' },
       showMe: false,
@@ -457,9 +458,9 @@ export const SAFETY_LESSON_12: SafetyLessonDef = {
     {
       id: 'open_clearing',
       anchor: 'sa.12.timeline',
-      do: 'Open "4:45 p.m. The sky clears".',
-      notice: 'Time has passed, but the all-clear and the checks have not happened.',
-      why: 'Work resumes only when every condition in the plan is verified.',
+      do: 'Open “4:45 p.m. The sky clears”.',
+      notice: '35 minutes have passed since the last thunder, but nobody has given the all-clear or checked the wet power and the stage.',
+      why: 'Work resumes only when every condition in the plan is verified and authorized.',
       target: { control: 'card', value: 's12_card_clearing' },
       showMe: false,
     },

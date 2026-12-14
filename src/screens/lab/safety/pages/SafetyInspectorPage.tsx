@@ -17,6 +17,12 @@
  * inspect_touring) have each been passed. A pass is recorded only through
  * recordInspectionPass, which only ever adds. The other six sites are open
  * practice. Nothing blocks paging; there is no timer and no sound.
+ *
+ * A passed required inspection is also kept by the lab screen
+ * (useSafetySession: memory only, for this visit to the lab), so leaving the
+ * lesson by PREV / NEXT / CONTENTS or a "Taught in Lesson N" link does not
+ * lose it (audit S-C-002, 2026-12-14). Tapping the site that is already open
+ * changes nothing (S-C-003): START THIS SITE AGAIN is the restart.
  */
 import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
@@ -36,13 +42,15 @@ import { WorkflowFigure } from '../art/d_workflow/scene';
 import { environmentById, inspectionUnit, recordInspectionPass } from '../engine/inspection';
 import { SAFETY_SCREEN_GUIDES_D } from '../safetyScreenGuidesD';
 import { InspectorBrief, InspectorWorkbench, type InspectorLessonLink } from './InspectorWorkbench';
-import { SITE_CHOSEN, inspectorWalk } from './InspectorWalk';
+import { SITE_CHOSEN, practiceEntryAnchor } from './InspectorWalk';
+import { useSafetySession } from './safetySession';
+import { SAFETY_WALKS } from './safetyGuides';
 
 const L = SAFETY_LESSON_15;
 /** The lesson frame is the Grounding lab's; the safety lesson has the same shape. */
 const FRAME_LESSON = L as unknown as LessonDef;
 const CARDS = L.interaction.kind === 'cards' ? L.interaction.cards : [];
-export const INSPECTOR_WALK = inspectorWalk(L, SAFETY_SCREEN_GUIDES_D.s15_inspector.intro);
+export const INSPECTOR_WALK = SAFETY_WALKS[15];
 /** No setters: every open, answer and site choice is the learner's own (no "Show me"). */
 const NO_SETTERS: WalkSetters = {};
 
@@ -54,8 +62,11 @@ export const DECISION_TAGS = ['Proceed', 'Correct', 'Hold', 'Emergency'] as cons
 export function SafetyInspectorPage({ ctx, lessonPage, walkHost = false }: { ctx: PageCtx; lessonPage?: (num: number) => number | undefined; walkHost?: boolean }) {
   const [answers, pick] = useAnswers();
   const [openCard, setOpenCard] = useState<string | undefined>(undefined);
+  const [taps, setTaps] = useState(0);
   const [checksDone, setChecksDone] = useState(ctx.isDone);
-  const [units, setUnits] = useState<Set<string>>(() => new Set(ctx.isDone ? [...REQUIRED_INSPECTIONS] : []));
+  // A required inspection passed earlier in this visit comes back with the page (S-C-002).
+  const session = useSafetySession();
+  const [units, setUnits] = useState<Set<string>>(() => new Set([...(ctx.isDone ? REQUIRED_INSPECTIONS : []), ...(session?.units() ?? [])]));
   const [envId, setEnvId] = useState<EnvironmentId | undefined>(undefined);
   const [attempt, setAttempt] = useState(1);
 
@@ -66,6 +77,14 @@ export function SafetyInspectorPage({ ctx, lessonPage, walkHost = false }: { ctx
     // ctx.markDone is stable per page; isDone guards a second mark
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cardsRight, checksDone, inspectionsDone]);
+
+  // The saved "done" can arrive after the page is drawn (a slow read): the
+  // required sites and the checks then follow it (S-C-008).
+  useEffect(() => {
+    if (!ctx.isDone) return;
+    setChecksDone(true);
+    setUnits((u) => (REQUIRED_INSPECTIONS.every((x) => u.has(x)) ? u : new Set([...u, ...REQUIRED_INSPECTIONS])));
+  }, [ctx.isDone]);
 
   /** The frame marks "every quick check right" here, not the whole page. */
   const frameCtx: PageCtx = { ...ctx, isDone: checksDone, markDone: () => setChecksDone(true) };
@@ -79,11 +98,16 @@ export function SafetyInspectorPage({ ctx, lessonPage, walkHost = false }: { ctx
 
   const env = envId ? environmentById(envId) : undefined;
   const choose = (id: EnvironmentId) => {
+    // Every tap on a site, or on a practice card, is a change the guide sees (audit pass 2, S2-002 / S2-013):
+    // the site step could not finish once any site was open, nor an "Open …" step whose card was open already.
+    setTaps((n) => n + 1);
+    // The site already open stays as it is: its records are not wiped (S-C-003).
+    if (id === envId) return;
     setEnvId(id);
     setAttempt((n) => n + 1);
   };
 
-  const walkState = useWalkState({ card: openCard, site: envId ? SITE_CHOSEN : undefined });
+  const walkState = useWalkState({ card: openCard, site: envId ? SITE_CHOSEN : undefined, taps });
   const walk: WalkBinding = { walk: INSPECTOR_WALK, state: walkState, setters: NO_SETTERS };
   const open = CARDS.find((c) => c.id === openCard);
 
@@ -115,15 +139,18 @@ export function SafetyInspectorPage({ ctx, lessonPage, walkHost = false }: { ctx
           </WalkAnchor>
         </View>
 
-        <View style={cardStyles.list}>
+        <WalkAnchor id="sa.15.cards" style={cardStyles.list}>
           <Text style={cardStyles.groupHead}>PRACTICE CARDS · OPEN ONE</Text>
           {CARDS.map((c) => {
             const isOpen = c.id === openCard;
             const done = isRight(answers, c.id, c.correctId);
             return (
+              <WalkAnchor key={c.id} id={practiceEntryAnchor(c.id)}>
               <Pressable
-                key={c.id}
-                onPress={() => setOpenCard(c.id)}
+                onPress={() => {
+                  setOpenCard(c.id);
+                  setTaps((n) => n + 1);
+                }}
                 accessibilityRole="button"
                 accessibilityState={{ selected: isOpen }}
                 accessibilityLabel={`${c.title}${c.critical ? ', a stop-work decision' : ''}${done ? ', answered correctly' : ''}${isOpen ? ', open' : ''}`}
@@ -133,9 +160,10 @@ export function SafetyInspectorPage({ ctx, lessonPage, walkHost = false }: { ctx
                 <Text style={[cardStyles.entryText, isOpen && { color: colors.textPrimary }]}>{c.title}</Text>
                 {c.critical ? <StopGlyph size={18} /> : null}
               </Pressable>
+              </WalkAnchor>
             );
           })}
-        </View>
+        </WalkAnchor>
         {open ? (
           <DecisionCardView key={open.id} card={open} tried={answers[open.id] ?? []} onPick={(cid) => pick(open.id, cid)} detailsHead="THE SITUATION" />
         ) : (
@@ -194,7 +222,10 @@ export function SafetyInspectorPage({ ctx, lessonPage, walkHost = false }: { ctx
               anchors={{ scene: 'sa.15.scene', key: 'sa.15.scene_key', debrief: 'sa.15.debrief' }}
               lessonLink={lessonLink}
               onResult={(r) => {
-                if (r.passed) setUnits((u) => recordInspectionPass(u, env.id, r).units);
+                if (!r.passed) return;
+                const unit = inspectionUnit(env.id);
+                if (unit) session?.bank([unit]);
+                setUnits((u) => recordInspectionPass(u, env.id, r).units);
               }}
               onStartAgain={() => setAttempt((n) => n + 1)}
               startAgainLabel="START THIS SITE AGAIN"

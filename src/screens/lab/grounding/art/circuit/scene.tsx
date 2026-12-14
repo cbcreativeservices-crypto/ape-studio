@@ -756,7 +756,7 @@ function KeyStrip({ w, layout, shown, ts, view, items }: { w: number; layout: Ke
         const text = items[c.i];
         if (!sym || text == null) return null;
         const here = view === 'ac_dc' ? sym.inTraces : sym.inCircuit;
-        const letter = sym.symbol === 'letterV' ? 'V' : sym.symbol === 'letterR' ? 'R' : sym.symbol === 'letterP' ? 'P' : null;
+        const letter = sym.symbol === 'letterV' ? 'V' : sym.symbol === 'letterI' ? 'I' : sym.symbol === 'letterR' ? 'R' : sym.symbol === 'letterP' ? 'P' : null;
         return (
           <View key={c.i} style={[StyleSheet.absoluteFill, { opacity: here ? 1 : 0.55 }]}>
             {letter ? (

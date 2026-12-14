@@ -15,6 +15,7 @@
  */
 import { Group, Line, LinearGradient, Path, Rect, vec } from '@shopify/react-native-skia';
 import { FigLabels, FigureCanvas } from '../../../grounding/pages/DecisionCards';
+import { FigWords } from '../figureWords';
 import { Body, Shadow } from '../../../grounding/art/sharedB/finish';
 import { SA_INK } from '../sharedA/ink';
 import { ArrowHead, PersonMark, Run, ZoneAnchors } from '../sharedA/parts';
@@ -127,7 +128,9 @@ export function DockRouteFigure({ keyItems, a11yLabel }: { keyItems: readonly st
       overlay={(k) => (
         <>
           <ZoneAnchors zones={ZONES} k={k} />
-          <FigLabels labels={LABELS} k={k} />
+          <FigWords>
+            <FigLabels labels={LABELS} k={k} />
+          </FigWords>
         </>
       )}
     />

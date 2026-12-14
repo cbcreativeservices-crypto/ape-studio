@@ -18,7 +18,7 @@ export const SAFETY_LESSON_06: SafetyLessonDef = {
   num: 6,
   title: 'Slips, trips, falls and clear access',
   purpose:
-    'Slips, trips and falls are a major cause of injury at work in general. Good cable management and clear routes are safety work, not tidiness.',
+    'Slips, trips and falls are a major cause of injury at work. Good cable management and clear routes are safety work, not tidiness.',
   points: [
     'Look for loose cables, poor lighting, wet floors, loose rugs, steps and stage edges, open floor panels, blocked walkways, dark backstage areas and badly placed cable ramps.',
     'Route cables away from where people walk whenever you can. Use a suitable cable protector only where it is permitted, and never let it block an exit or an accessible route.',
@@ -28,7 +28,7 @@ export const SAFETY_LESSON_06: SafetyLessonDef = {
   ],
   figure: {
     caption:
-      'A top-down drawing of a fictional stage and public corridor, shown before and after. Before: a cable crosses the aisle, cases block an exit, a wet patch sits by the bar, a step is unlit, a case narrows the accessible route and a floor panel is open. After: each is resolved, with the exit and accessible route drawn as continuous clear paths.',
+      'A top-down drawing of a fictional stage and public corridor, shown before and after. Before: a cable crosses the aisle, cases block an exit, a wet patch sits by the bar, a step is unlit, a case narrows the accessible route and a floor panel is open. After: each is resolved, with the exit and accessible route drawn as continuous clear paths. Those clear paths mean that every person, including a person using a wheelchair, can reach the exit with nothing to step over or go around.',
     key: [
       'Exit door and required clear path',
       'Accessible route (step-free)',
@@ -45,7 +45,7 @@ export const SAFETY_LESSON_06: SafetyLessonDef = {
     kind: 'cards',
     unit: 's06_task',
     intro:
-      'A fictional venue an hour before doors, then during the show. For each problem, choose route changes, approved protection, cleanup or isolation, lighting or storage. After each choice, check that the fix has not blocked an exit or the accessible route somewhere else.',
+      'A fictional venue an hour before doors, then during the show. For each problem, choose route changes, approved protection, cleanup or isolation, lighting or storage. After each choice, look at the ROUTE CHECK box in the drawing: a fix must not block an exit or the accessible route somewhere else.',
     cards: [
       {
         id: 's06_card_exit',
@@ -79,7 +79,7 @@ export const SAFETY_LESSON_06: SafetyLessonDef = {
         id: 's06_card_aisle',
         title: 'Cable across the audience aisle',
         details: [
-          'A speaker cable crosses the main aisle. A longer route runs along the wall under the stage lip.',
+          'A speaker cable crosses the main aisle. A longer route runs along the wall under the stage lip (the front edge of the stage).',
           'The wall route does not cross any door.',
         ],
         choices: [
@@ -153,7 +153,7 @@ export const SAFETY_LESSON_06: SafetyLessonDef = {
       {
         id: 's06_card_step',
         title: 'Unlit step backstage',
-        details: ['A single step down to the wings is in darkness once the house lights go out.'],
+        details: ['A single step down to the wings (the areas at the sides of the stage, out of the audience’s view) is in darkness once the house lights (the lights over the audience) go out.'],
         choices: [
           {
             id: 'a_phone',
@@ -343,7 +343,7 @@ export const SAFETY_LESSON_06: SafetyLessonDef = {
     {
       id: 't_plan',
       anchor: 'sa.06.plan',
-      says: 'A top-down stage and public corridor. The exit and step-free route are drawn as continuous paths.',
+      says: 'A top-down view of a stage and a public corridor. The exit path and the step-free route are drawn as continuous paths.',
     },
     {
       id: 't_key',
@@ -353,17 +353,17 @@ export const SAFETY_LESSON_06: SafetyLessonDef = {
     {
       id: 't_cards',
       anchor: ['sa.06.cards', 'sa.06.choices'],
-      says: 'Each card is one problem on the plan. Choose the fix from the list; nothing here needs dragging.',
+      says: 'Each card is one problem on the plan. Pick the fix from its list.',
     },
     {
       id: 't_conflicts',
       anchor: 'sa.06.conflicts',
-      says: 'After each fix, the route check flags any exit or accessible route the change would block.',
+      says: 'The route check lists what blocks the exit path and the step-free route in BEFORE. In AFTER it reads CLEAR for both.',
     },
     {
       id: 't_views',
       anchor: ['sa.06.before_after', 'sa.06.alert'],
-      says: 'BEFORE and AFTER show the venue as found and as corrected. A safety decision is flagged in words.',
+      says: 'BEFORE and AFTER show the venue as it was found and as it was corrected.',
     },
     {
       id: 't_checks',
@@ -376,26 +376,26 @@ export const SAFETY_LESSON_06: SafetyLessonDef = {
     {
       id: 'clear_exit',
       anchor: ['sa.06.card_exit', 'sa.06.alert'],
-      do: 'Decide what happens to the cases in front of the exit.',
-      notice: 'This card is marked as a safety decision.',
-      why: 'A required exit is cleared, never signed around.',
+      do: 'On the card “Cases stacked in front of an exit”, pick what to do.',
+      notice: 'The stacked cases block one of the exits the audience needs.',
+      why: 'A required exit is cleared at once and kept clear. A sign never takes its place.',
       target: { control: 's06_card_exit', value: 'b_clear' },
       showMe: false,
     },
     {
       id: 'reroute_aisle',
       anchor: ['sa.06.card_aisle', 'sa.06.plan'],
-      do: 'Choose the fix for the cable across the aisle.',
-      notice: 'The wall route takes the cable out of the walkway without crossing a door.',
-      why: 'Removing the hazard from the path beats signs and tape.',
+      do: 'On the card “Cable across the audience aisle”, pick the fix.',
+      notice: 'The wall route takes the cable out of the aisle, and it does not cross any door.',
+      why: 'Taking the hazard out of the walking route works better than a cover, a sign or tape.',
       target: { control: 's06_card_aisle', value: 'a_reroute_wall' },
       showMe: false,
     },
     {
       id: 'reject_exit_route',
       anchor: ['sa.06.card_reroute_exit', 'sa.06.conflicts'],
-      do: 'Judge the reroute that runs through the exit doorway.',
-      notice: 'The route check flags the exit.',
+      do: 'On the card “A reroute that crosses the exit”, pick the answer that fits.',
+      notice: 'In BEFORE, the route check reads “Reroute through the exit door: BLOCKS EXIT”: this reroute would put the cable through the exit doorway.',
       why: 'A fix must not create a new obstruction somewhere else.',
       target: { control: 's06_card_reroute_exit', value: 'b_reject' },
       showMe: false,
@@ -403,18 +403,18 @@ export const SAFETY_LESSON_06: SafetyLessonDef = {
     {
       id: 'guard_panel',
       anchor: ['sa.06.card_panel', 'sa.06.alert'],
-      do: 'Respond to the open floor panel.',
-      notice: 'People are walking nearby.',
-      why: 'Stop foot traffic and guard it before anything else.',
+      do: 'On the card “Open floor panel”, pick the response that fits.',
+      notice: 'The panel is open while the technician is away, and people are walking nearby.',
+      why: 'People are stopped from walking near it first. The panel stays guarded until the responsible person closes it.',
       target: { control: 's06_card_panel', value: 'b_stop_traffic' },
       showMe: false,
     },
     {
       id: 'compare_views',
       anchor: 'sa.06.before_after',
-      do: 'Switch between BEFORE and AFTER.',
-      notice: 'In AFTER, the exit and the accessible route are continuous and clear.',
-      why: 'The goal is a clear path for every person, all the time people are present.',
+      do: 'Tap AFTER to see the plan with every fix in place. Tap BEFORE to compare, then tap AFTER again.',
+      notice: 'In AFTER, the exit path and the accessible route are continuous and clear.',
+      why: 'The goal is a clear path for every person, for as long as people are present.',
     },
   ],
 };

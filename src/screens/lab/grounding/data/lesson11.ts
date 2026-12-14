@@ -16,13 +16,13 @@ export const LESSON_11: LessonDef = {
   num: 11,
   title: 'Systematic electrical and audio troubleshooting',
   purpose:
-    'Good troubleshooting is a habit: check for hazards first, then gather evidence and change one thing at a time. Speed never scores here; reasoning does.',
+    'Good troubleshooting is a habit: check for hazards first, then gather evidence and change one thing at a time. There is no timer. What matters is the order of your reasoning.',
   points: [
     'First, look for an electrical hazard: shock or tingle, smoke, arcing, too much heat, wet gear not rated for it, damaged power cables, or protection that keeps tripping. If you find any of these, stop, avoid contact, secure the area and tell the designated responsible person.',
-    'Only when no hazard is found: mute, simplify the signal chain, observe the symptom, and change one variable at a time.',
-    'Inspect signal cables while they are disconnected. Swap in a known-good compatible cable. Compare inputs, outputs and levels. Use approved signal isolation where it fits. Then confirm the fix and write it down.',
-    'Reconnect, unmute and switch phantom in the order the manuals give. Never hot-plug speaker power or AC power connectors that are not rated for it.',
-    'A cable tester checks a disconnected signal cable\'s continuity and pin map only; it tells you nothing about building power wiring. Faults inside equipment go to a qualified service technician.',
+    'Only when no hazard is found: mute, take out every part of the signal chain you do not need to hear the problem, listen to the symptom, and change one variable at a time.',
+    'Inspect signal cables while they are disconnected. Swap in a known-good compatible cable. Compare inputs, outputs and levels. Use a purpose-built signal isolator where it fits. Then confirm the fix and write it down.',
+    'Reconnect, unmute and switch phantom in the order the manuals give. Never connect or disconnect speaker power while the amplifier is on, and never connect or disconnect AC power connectors under power unless they are rated for it.',
+    'A cable tester checks only two things on a disconnected signal cable: whether each wire connects end to end (continuity), and whether each pin reaches the right pin at the other end. It tells you nothing about building power wiring. Faults inside equipment go to a qualified service technician.',
   ],
   figure: {
     caption:
@@ -55,7 +55,7 @@ export const LESSON_11: LessonDef = {
           {
             id: 'a_one',
             text: 'The hazard check is clear, so test one variable: run the laptop on battery for a moment and listen',
-            why: 'Right. This changes one thing and shows whether the charger\'s path is part of the noise. If it is, an approved isolator matched to the signal is a sensible next step.',
+            why: 'Right. This changes one thing and shows whether the charger\'s path is part of the noise. If it is, a purpose-built isolator matched to the signal is a sensible next step.',
           },
           {
             id: 'b_many',
@@ -66,6 +66,7 @@ export const LESSON_11: LessonDef = {
             id: 'c_adapter',
             text: 'Plug the mixer in through an adapter that leaves out its ground pin',
             why: 'Safety-critical failure. Defeating protective earth never fixes noise. After the hazard check, use a signal-path remedy instead.',
+            dangerous: true,
           },
         ],
         correctId: 'a_one',
@@ -103,13 +104,13 @@ export const LESSON_11: LessonDef = {
         details: [
           'Symptom: a buzz on the mic channels that rises and falls as the lighting operator moves a dimmer.',
           'Evidence: with the lights at full or off, the buzz is gone.',
-          'Evidence: the mic snake runs beside the dimmer feeder for about 30 ft (9 m). No hazard signs.',
+          'Evidence: the mic snake (the thick multi-channel cable from the stage to the mixer) runs beside the dimmer feeder for about 30 ft (9 m). No hazard signs.',
         ],
         choices: [
           {
             id: 'a_eq',
-            text: 'Cut the buzz with EQ and move on',
-            why: 'EQ masks part of the symptom and leaves the cause in place. Buzz has many harmonics, so EQ rarely removes it.',
+            text: 'Turn the buzz down with EQ and move on',
+            why: 'EQ hides part of the symptom and leaves the cause in place. Buzz has many harmonics, so EQ rarely removes it.',
           },
           {
             id: 'b_outlet',
@@ -135,7 +136,7 @@ export const LESSON_11: LessonDef = {
         choices: [
           {
             id: 'a_mech',
-            text: 'Treat it as mechanical transformer hum: note it and report it for qualified service, and stop using it if it gets louder, hot or smells',
+            text: 'Treat it as mechanical transformer hum: note it and report it for qualified service, and stop using it if it gets louder or hot, or gives off a smell',
             why: 'Right. A hum that stays on mute is acoustic, not in the signal. Internal faults are for a qualified technician.',
           },
           {
@@ -195,11 +196,13 @@ export const LESSON_11: LessonDef = {
           id: 'a_levels',
           text: 'Check the channel levels to see whether the hum is related',
           why: 'A tingle comes before any audio work. Levels can wait; people cannot.',
+          dangerous: true,
         },
         {
           id: 'b_shoes',
           text: 'Give them rubber-soled shoes and continue',
           why: 'Footwear does not remove a possible hazard, and other people may touch the same gear.',
+          dangerous: true,
         },
         {
           id: 'c_stop',
@@ -276,17 +279,17 @@ export const LESSON_11: LessonDef = {
     {
       id: 't_key',
       anchor: 'ge.11.key',
-      says: 'The key names the hazard check, the stop-work path and symbol, the evidence card, the one-variable test, the last box.',
+      says: 'The key names the hazard check, the stop-work path and symbol, the evidence card, the one-variable test, and the last box, Verify and document.',
     },
     {
       id: 't_cases',
       anchor: 'ge.11.cases',
-      says: 'Five cases. Open one, read the evidence, then pick the first step.',
+      says: 'Five cases. Open one, read the evidence, then pick the first step you would take.',
     },
     {
       id: 't_evidence',
       anchor: 'ge.11.evidence',
-      says: 'The evidence card lists what is known about the case before you choose.',
+      says: 'The evidence lists what is known about the open case before you choose.',
     },
     {
       id: 't_stop_work',
@@ -304,34 +307,34 @@ export const LESSON_11: LessonDef = {
     {
       id: 'read_first_box',
       anchor: 'ge.11.tree',
-      do: 'Read the first box of the tree.',
-      notice: 'Every path starts at the hazard check.',
-      why: 'Audio work only begins once no hazard is found.',
+      do: 'Find the first box of the fault tree.',
+      notice: 'Every path through the tree starts at the hazard check.',
+      why: 'Audio troubleshooting begins only when no hazard is found.',
     },
     {
       id: 'open_laptop_case',
       anchor: ['ge.11.cases', 'ge.11.evidence'],
-      do: 'Open "Buzz with the laptop on its charger".',
-      notice: 'The evidence includes "no one reports a shock or tingle".',
-      why: 'That is what allows one-variable testing to start.',
+      do: 'In the CASES list, open “Buzz with the laptop on its charger”.',
+      notice: 'The evidence says no one reports a shock or tingle, and nothing is hot, wet or damaged.',
+      why: 'With no hazard found, testing one variable at a time can start.',
       target: { control: 'card', value: 'l11_card_usb' },
       showMe: false,
     },
     {
       id: 'open_shock_case',
       anchor: ['ge.11.cases', 'ge.11.stop_work'],
-      do: 'Open "Singer reports a shock from the mic".',
-      notice: 'The card carries the stop-work symbol, and troubleshooting stays closed until you choose to stop.',
-      why: 'A shock report overrides all audio work.',
+      do: 'In the CASES list, open “Singer reports a shock from the mic”.',
+      notice: 'This case carries the stop-work symbol. Troubleshooting stays closed until you choose to stop and escalate.',
+      why: 'A shock report overrides all audio work, even when there is also a hum to fix.',
       target: { control: 'card', value: 'l11_card_shock' },
       showMe: false,
     },
     {
       id: 'read_last_box',
       anchor: 'ge.11.tree',
-      do: 'Look at the last box of the tree.',
-      notice: 'It reads "Verify and document".',
-      why: 'A fix is finished only when it is checked and written down.',
+      do: 'Find the last box of the fault tree.',
+      notice: 'The last box reads VERIFY AND DOCUMENT.',
+      why: 'A fix is finished only when it has been checked and written down.',
     },
   ],
 };

@@ -406,13 +406,20 @@ describe('8. the walks', () => {
     const w = W7.lesson07Walk(LESSON_07);
     const ruled = w.steps.filter((s: { done?: unknown }) => s.done);
     assert.equal(ruled.length, LESSON_07.walkthrough.filter((s: { target?: unknown }) => s.target).length);
+    // Each step asks for a view that is NOT on the glass when the step appears: the start view for step 1, the
+    // view the step before it asked for on every later step. (Audit pass 2, G2-035, added "Phantom · Mic powered"
+    // as step 4: it is the start view, reached again only after A, B and C, so the old "no step asks for the start
+    // view" form of this check is now said per step.)
+    let onGlass: string = SH.START_VIEW;
     for (const s of ruled) {
       const r = s.done as { state: string; eq: string };
       assert.equal(r.state, 'config');
       assert.ok(SH.ALL_VIEWS.includes(r.eq), `${s.id}: ${r.eq}`);
-      assert.notEqual(r.eq, SH.START_VIEW, `${s.id} is already done at the start`);
+      assert.notEqual(r.eq, onGlass, `${s.id} is already done when it appears`);
+      onGlass = r.eq;
     }
-    assert.match(code(PAGE[7]), /useWalkState\(\{ config: view \}\)/);
+    assert.notEqual((ruled[0].done as { eq: string }).eq, SH.START_VIEW, 'step 1 is already done at the start');
+    assert.match(code(PAGE[7]), /useWalkState\(\{ config: view, picks \}\)/);
     assert.deepEqual(LESSON_07.interaction.states.map((s: { id: string }) => s.id), [...SH.ALL_VIEWS]);
   });
   it('L8: done rules read `scenario` and name real scenarios; the start is not the first step’s target; the paths show at the start', () => {
@@ -425,7 +432,7 @@ describe('8. the walks', () => {
     }
     assert.notEqual((ruled[0].done as { eq: string }).eq, GL.START.scenario);
     assert.equal(GL.START.paths, true, 'step 1 says the loop arrows are drawn');
-    assert.match(code(PAGE[8]), /useWalkState\(\{ scenario, paths: paths \? 'on' : 'off' \}\)/);
+    assert.match(code(PAGE[8]), /useWalkState\(\{ scenario, paths: paths \? 'on' : 'off', picks \}\)/);
   });
   it('L10: done rules name SOUND / REGION values the keys reach (region a number); LISTEN steps wait on NEXT; no LISTEN setter; LISTEN reports on / off and is never blocked', () => {
     const w = W10.lesson10Walk(LESSON_10);
@@ -444,7 +451,7 @@ describe('8. the walks', () => {
     for (const s of w.steps.filter((x: { needsSound?: boolean }) => x.needsSound)) assert.notEqual((s.done as { param?: string } | undefined)?.param, 'listen', s.id);
     assert.equal(w.steps.find((s: { id: string }) => s.id === 'ge.10.listen_b').done, undefined);
     const p = code(PAGE[10]);
-    assert.match(p, /useWalkState\(\{ sound, region, ab, listen: listenOn \? 'on' : 'off' \}\)/);
+    assert.match(p, /useWalkState\(\{ sound, region, ab, listen: listenOn \? 'on' : 'off', picks \}\)/);
     const setters = p.slice(p.indexOf('const walkSetters'), p.indexOf('const walk: WalkBinding'));
     assert.doesNotMatch(setters, /\blisten:/);
     assert.doesNotMatch(p, /blocked:|LISTEN_LOCKED/);

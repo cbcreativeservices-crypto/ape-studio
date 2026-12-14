@@ -368,6 +368,12 @@ function program(n: number): Float64Array {
   }
   return p;
 }
+/** Let the held program of one length go (the LISTEN examples' 4 s program,
+ *  1.5 MB, when Lesson 10 closes; audit G-C-005). It is made again, the same
+ *  samples, the next time that length is asked for. */
+export function dropProgram(n: number): void {
+  PROGRAM.delete(n);
+}
 
 /** The 1 s buffer the display analyzes: A = the clean program; B = the
  *  program plus the chosen noise ('clean' B is the program alone). `n`: the

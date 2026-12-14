@@ -50,6 +50,7 @@ import {
   DETAILS_HEAD_SA, SA01_LAYOUT, SA03_LAYOUT, SA04_LAYOUT, SA05_LAYOUT, SA06_LAYOUT, SA08_LAYOUT, TOUR_TITLES_SA,
   cardAnchor, cardWalkValue, choicesAnchor, lessonCards, safetyCardWalk, type SafetyStackLayout,
 } from './safetyCardWalkA';
+import { SAFETY_WALKS } from './safetyGuides';
 
 /** No setters: every card choice is the learner's own (no "Show me"). */
 const NO_SETTERS: WalkSetters = {};
@@ -127,8 +128,16 @@ function SafetyCardLessonPage({
 }) {
   const L = lesson;
   const CARDS = lessonCards(L);
-  const [answers, pick] = useAnswers();
-  const walkState = useWalkState(Object.fromEntries(CARDS.map((c) => [c.id, cardWalkValue(c, answers[c.id])])));
+  const [answers, pickAnswer] = useAnswers();
+  // EVERY PICK IS A CHANGE THE GUIDE SEES (audit pass 2, S2-001): the guide checks a step only after the page
+  // reports a change, and a card already answered correctly reported none when it was picked again. A student
+  // who answered a card during the Tour then met its step and could not finish it. `picks` counts the taps.
+  const [picks, setPicks] = useState(0);
+  const pick = (q: string, c: string) => {
+    pickAnswer(q, c);
+    setPicks((n) => n + 1);
+  };
+  const walkState = useWalkState({ ...Object.fromEntries(CARDS.map((c) => [c.id, cardWalkValue(c, answers[c.id])])), picks });
   const binding: WalkBinding = { walk, state: walkState, setters: NO_SETTERS };
 
   // Done = every card right AND every quick check right. The frame reports
@@ -156,12 +165,12 @@ function SafetyCardLessonPage({
 /* ── the six lessons ─────────────────────────────────────────────────────── */
 
 const G = SAFETY_SCREEN_GUIDES_A;
-const WALK_01 = safetyCardWalk(SAFETY_LESSON_01, SA01_LAYOUT, TOUR_TITLES_SA[1], G.s01_culture_risk.intro);
-const WALK_03 = safetyCardWalk(SAFETY_LESSON_03, SA03_LAYOUT, TOUR_TITLES_SA[3], G.s03_monitors_audience.intro);
-const WALK_04 = safetyCardWalk(SAFETY_LESSON_04, SA04_LAYOUT, TOUR_TITLES_SA[4], G.s04_ppe_tools.intro);
-const WALK_05 = safetyCardWalk(SAFETY_LESSON_05, SA05_LAYOUT, TOUR_TITLES_SA[5], G.s05_lifting.intro);
-const WALK_06 = safetyCardWalk(SAFETY_LESSON_06, SA06_LAYOUT, TOUR_TITLES_SA[6], G.s06_slips_trips.intro);
-const WALK_08 = safetyCardWalk(SAFETY_LESSON_08, SA08_LAYOUT, TOUR_TITLES_SA[8], G.s08_docks_transport.intro);
+const WALK_01 = SAFETY_WALKS[1];
+const WALK_03 = SAFETY_WALKS[3];
+const WALK_04 = SAFETY_WALKS[4];
+const WALK_05 = SAFETY_WALKS[5];
+const WALK_06 = SAFETY_WALKS[6];
+const WALK_08 = SAFETY_WALKS[8];
 
 type PageProps = { ctx: PageCtx; walkHost?: boolean };
 

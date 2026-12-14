@@ -32,16 +32,15 @@ import type { Interaction, SimState } from '../labTypes';
 import { evaluateFaultScenario, lesson04StateId, type FaultCase } from '../engine/evaluateFaultScenario';
 import { FaultPathsStage, type FaultStageState } from '../art/faultPaths/scene';
 import { CASE_OPTIONS, START_CASE, faultReadouts, pictureFor, stopWords } from '../art/faultPaths/model';
-import { GROUNDING_SCREEN_GUIDES_A } from '../groundingScreenGuidesA';
-import { lesson04Walk } from './lesson04Walk';
 import { LessonEnd, LessonReading, NowBox, partStyles, useLessonChecks } from './lessonPartsA';
+import { GROUNDING_WALKS } from './groundingGuides';
 
 type Sim = Extract<Interaction, { kind: 'simulator' }>;
 const L = LESSON_04;
 const SIM = L.interaction as Sim;
 const STATE: Readonly<Record<string, SimState>> = Object.fromEntries(SIM.states.map((s) => [s.id, s]));
 const CTL = Object.fromEntries(SIM.controls.map((c) => [c.id, c])) as Record<'case', Sim['controls'][number]>;
-const WALK = lesson04Walk(L, GROUNDING_SCREEN_GUIDES_A.l04_grounding_paths?.intro);
+const WALK = GROUNDING_WALKS[4];
 
 /** The one sentence the stage says about itself (charter §12). */
 const MODEL_NOTE = 'A conceptual picture of paths, not a wiring guide; AC reverses, so the arrows show the path, not a fixed direction.';
@@ -53,6 +52,7 @@ function glassHeight(winH: number): number | undefined {
 
 export function Lesson04Page({ ctx, walkHost = false }: { ctx: PageCtx; walkHost?: boolean }) {
   const [caseId, setCaseId] = useState<FaultCase>(START_CASE);
+  const [picks, setPicks] = useState(0);
   const result = useMemo(() => evaluateFaultScenario(caseId), [caseId]);
   const stateId = lesson04StateId(caseId);
   const shownState = STATE[stateId];
@@ -79,13 +79,16 @@ export function Lesson04Page({ ctx, walkHost = false }: { ctx: PageCtx; walkHost
       onSelect: (id) => {
         const hit = CASE_OPTIONS.find((o) => o.id === id);
         if (hit) setCaseId(hit.id);
+        // Every pick is a change the guide sees: picking the case that is already shown reported none, so a step
+        // that asked for it could not finish (audit pass 2, G2-001).
+        setPicks((n) => n + 1);
       },
       sticky: true,
     },
   ];
 
   // ── the walkthrough's view of this page (control ids from the data) ─────
-  const walkState = useWalkState({ case: caseId });
+  const walkState = useWalkState({ case: caseId, picks });
   // CASE gets no setter: every step is the learner's own tap, and PE MISSING
   // is a stop-work view (lesson04 showMe: false).
   const walkSetters = useMemo<WalkSetters>(() => ({}), []);

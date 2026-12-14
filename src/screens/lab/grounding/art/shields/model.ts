@@ -25,8 +25,9 @@ export const ALL_VIEWS: readonly ViewId[] = [...CONFIG_VIEWS, ...PHANTOM_VIEWS];
 export const isPhantom = (v: ViewId): boolean => PHANTOM_VIEWS.includes(v);
 export const hasTransformer = (v: ViewId): boolean => v === 'c_transformer' || v === 'p_transformer';
 
-/** The page opens on a working phantom picture: nothing the walk asks for
- *  (A, B, C, pin 1 open) is already on screen. */
+/** The page opens on a working phantom picture: what the walk's first step
+ *  asks for (A) is not on screen yet. Its fourth step comes back to this
+ *  view, after A, B and C, to show the working mic before "pin 1 open". */
 export const START_VIEW: ViewId = 'p_normal';
 
 /* ── XLR pins on the mating face ─────────────────────────────────────────── */

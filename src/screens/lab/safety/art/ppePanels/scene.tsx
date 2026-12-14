@@ -11,6 +11,7 @@
  */
 import { Circle, Group, Line, LinearGradient, Path, RadialGradient, Rect, RoundedRect, vec } from '@shopify/react-native-skia';
 import { FigLabels, FigureCanvas } from '../../../grounding/pages/DecisionCards';
+import { FigWords } from '../figureWords';
 import { Body, Card, Recess, Screw, mkP } from '../../../grounding/art/sharedB/finish';
 import { SA_INK, type Box } from '../sharedA/ink';
 import { Block } from '../sharedA/parts';
@@ -198,7 +199,11 @@ export function PpePanelsFigure({ keyItems, a11yLabel }: { keyItems: readonly st
       swatches={KEY_SWATCHES}
       a11yLabel={a11yLabel}
       draw={() => <Drawing />}
-      overlay={(k) => <FigLabels labels={LABELS} k={k} />}
+      overlay={(k) => (
+        <FigWords>
+          <FigLabels labels={LABELS} k={k} />
+        </FigWords>
+      )}
     />
   );
 }

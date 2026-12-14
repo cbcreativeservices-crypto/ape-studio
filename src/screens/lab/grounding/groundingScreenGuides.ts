@@ -26,16 +26,16 @@ export const GROUNDING_SCREEN_GUIDES: Partial<Record<LessonId, ScreenGuide>> = {
       start: 'Tap SWITCH and pick CLOSED: arrows run around the loop and I shows a current. Then slide VOLTS and watch I and P change on the readouts.',
     },
     seeing: [
-      'The display is a virtual battery, a knife switch, an ammeter and a resistor in one loop. The KEY under the drawing names every part and letter in it.',
+      'One loop: a virtual battery, a knife switch (a blade that opens or closes the loop), an ammeter (a meter that shows the current) and a resistor. The KEY names every part and letter.',
       'The readouts V · VOLTS, R · OHMS, I · AMPS and P · WATTS are numbers for the virtual parts only, never current through a person.',
-      'VIEW → AC / DC swaps in two traces on one 50 ms time base, a separate picture from the loop.',
+      'Setting VIEW to AC / DC shows two traces across the same 50 milliseconds, separate from the loop.',
     ],
     control: [
       'VOLTS (slider): the virtual battery, from 1 to 12 V in half-volt steps.',
       'RESISTANCE (slider): 10 to 1000 Ω in standard resistor values. It is a log slider: equal finger moves change the value by equal ratios.',
       'SWITCH: OPEN or CLOSED. VIEW: CIRCUIT or AC / DC.',
       'SHORT (DEMO): a warning picture of a short circuit with a current-limited source, never a number. Tap it again, or use any other control, to end it.',
-      'Under the reading: three QUICK CHECKS, then NEXT at the end of the page.',
+      'Below the lesson text: three QUICK CHECKS, then NEXT at the end of the page.',
     ],
     changes: [
       'With the switch CLOSED, I = V ÷ R and P = V × I: more volts, more current; more ohms, less current.',
@@ -48,8 +48,8 @@ export const GROUNDING_SCREEN_GUIDES: Partial<Record<LessonId, ScreenGuide>> = {
       'AC reverses direction, 60 cycles a second on US 120 V power and 50 on 230 V power; DC keeps one polarity.',
     ],
     tryThis: [
-      'Close the SWITCH, set RESISTANCE to 100 Ω and VOLTS to 6 V: I reads 0.06 A (60 mA) and P 0.36 W. Now 12 V: 0.12 A and 1.44 W.',
-      'At 12 V, raise RESISTANCE to 1000 Ω. I falls to 0.012 A (12 mA): ten times the ohms, one tenth of the current.',
+      'Close the SWITCH, set RESISTANCE to 100 Ω and VOLTS to 6.0 V: I reads 0.06 A (60 mA) and P 0.36 W. Now 12.0 V: 0.12 A and 1.44 W.',
+      'At VOLTS 12.0 V, raise RESISTANCE to 1000 Ω. I falls to 0.012 A (12 mA): ten times the ohms, one tenth of the current.',
       'Tap SWITCH to OPEN. I reads 0 A, but V still reads 12.0 V: open does not mean zero volts.',
     ],
   },

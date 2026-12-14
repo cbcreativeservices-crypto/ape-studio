@@ -220,7 +220,8 @@ describe('6. wiring', () => {
 });
 
 describe('7. the drawing the guide describes', () => {
-  it('its KEY is exactly the lesson’s figure.key (11 lines, in order) and is drawn in the stage', () => {
+  it('its KEY is exactly the lesson’s figure.key (12 lines, in order) and is drawn in the stage', () => {
+    assert.equal(LESSON_01.figure.key.length, 12);
     assert.equal(M.KEY_SYMBOLS.length, LESSON_01.figure.key.length);
     assert.equal(GEO.KEY_ITEMS, LESSON_01.figure.key.length);
     assert.match(code('src/screens/lab/grounding/pages/Lesson01Page.tsx'), /keyItems: L\.figure\.key/);
@@ -315,7 +316,7 @@ describe('8. the walk', () => {
       assert.ok(reach[r.param](r.eq), `${s.id}: ${r.param} cannot reach ${String(r.eq)}`);
     }
     // the page reports exactly these names to the walk
-    assert.match(code('src/screens/lab/grounding/pages/Lesson01Page.tsx'), /useWalkState\(\{ volts, resistance: ohms, switch: sw, view, short \}\)/);
+    assert.match(code('src/screens/lab/grounding/pages/Lesson01Page.tsx'), /useWalkState\(\{ volts, resistance: ohms, switch: sw, view, short, picks \}\)/);
   });
   it('step ids are the lesson’s stable ids; the start state leaves every step still to do', () => {
     assert.deepEqual(walk.steps.map((s: { id: string }) => s.id), LESSON_01.walkthrough.map((s: { id: string }) => `ge.01.${s.id}`));

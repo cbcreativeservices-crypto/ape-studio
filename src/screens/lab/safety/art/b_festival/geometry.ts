@@ -52,7 +52,9 @@ export function weatherAt(cardId: string | undefined): { windOver: boolean; cloc
     case 's12_card_thunder':
       return { windOver: true, clock: '0 MIN', minutes: 0 };
     case 's12_card_rain_power':
-      return { windOver: true, clock: '10 MIN', minutes: 10 };
+      // Thunder is still rumbling at 3:50 (the card says so): the 4:10 card's "20 minutes since the last thunder"
+      // counts from here. It read 10 MIN, which made 4:10 a full 30 minutes (S2-008).
+      return { windOver: true, clock: '0 MIN', minutes: 0 };
     case 's12_card_thunder_again':
       return { windOver: true, clock: 'BACK TO 0', minutes: 0 };
     case 's12_card_clearing':

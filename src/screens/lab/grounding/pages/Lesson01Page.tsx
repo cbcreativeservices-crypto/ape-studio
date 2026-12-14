@@ -36,15 +36,15 @@ import type { Interaction, QuickCheck, SimState } from '../labTypes';
 import { idealResistiveLoad, lesson01StateId, shortCircuitDemo } from '../engine/idealResistiveLoad';
 import { GroundingCircuitStage, type CircuitStageState } from '../art/circuit/scene';
 import { OHM_STEPS, START, VOLT_STEPS, fmtAmps, fmtMilliamps, fmtOhms, fmtVolts, fmtWatts, laneOf, stepAt, type SwitchPos, type ViewId } from '../art/circuit/model';
-import { GROUNDING_SCREEN_GUIDES } from '../groundingScreenGuides';
-import { lesson01Walk } from './lesson01Walk';
+import { STOP_RED, StopGlyph, cardStyles } from './DecisionCards';
+import { GROUNDING_WALKS } from './groundingGuides';
 
 type Sim = Extract<Interaction, { kind: 'simulator' }>;
 const L = LESSON_01;
 const SIM = L.interaction as Sim;
 const STATE: Readonly<Record<string, SimState>> = Object.fromEntries(SIM.states.map((s) => [s.id, s]));
 const CTL = Object.fromEntries(SIM.controls.map((c) => [c.id, c])) as Record<'volts' | 'resistance' | 'switch' | 'view' | 'short', Sim['controls'][number]>;
-const WALK = lesson01Walk(L, GROUNDING_SCREEN_GUIDES.l01_electricity?.intro);
+const WALK = GROUNDING_WALKS[1];
 
 /** The one sentence the stage says about itself (charter §12: the
  *  simplification said once, in plain words). */
@@ -63,7 +63,14 @@ export function Lesson01Page({ ctx, walkHost = false }: { ctx: PageCtx; walkHost
   const [sw, setSw] = useState<SwitchPos>(START.switchPos);
   const [view, setView] = useState<ViewId>(START.view);
   const [short, setShort] = useState<boolean>(START.short);
-  const closed = sw === 'closed';
+  // SHORT (DEMO) is a picture of the CIRCUIT with the loop complete. It is laid OVER the student's own SWITCH and
+  // VIEW, which are never written by the demo, so both read as the student left them when the demo ends (audit
+  // pass 2, G2-029: the demo used to set SWITCH to CLOSED and VIEW to CIRCUIT and leave them there).
+  const closed = short || sw === 'closed';
+  const shownView: ViewId = short ? 'circuit' : view;
+  // Every pick is a change the guide sees: picking the option that is already selected reported none, so a step
+  // that asked for it could not finish (audit pass 2, G2-001). `picks` counts the picks.
+  const [picks, setPicks] = useState(0);
   const result = useMemo(() => idealResistiveLoad(volts, ohms, closed), [volts, ohms, closed]);
   const stateId = lesson01StateId({ volts, ohms, switchClosed: closed, short });
   const { height: winH } = useWindowDimensions();
@@ -73,27 +80,21 @@ export function Lesson01Page({ ctx, walkHost = false }: { ctx: PageCtx; walkHost
   const pickSwitch = (p: SwitchPos) => {
     endShort();
     setSw(p);
+    setPicks((n) => n + 1);
   };
   const pickView = (v: ViewId) => {
     endShort();
     setView(v);
+    setPicks((n) => n + 1);
   };
-  const toggleShort = () => {
-    if (short) {
-      setShort(false);
-      return;
-    }
-    // The demo is a picture of the CIRCUIT with the loop complete.
-    setView('circuit');
-    setSw('closed');
-    setShort(true);
-  };
+  // The demo never writes SWITCH or VIEW (see `closed` and `shownView` above).
+  const toggleShort = () => setShort((on) => !on);
 
   const stageState: CircuitStageState = {
     volts,
     ohms,
     closed,
-    view,
+    view: shownView,
     short,
     result,
     shortAlert: STATE.short?.alert ?? shortCircuitDemo().message,
@@ -132,6 +133,8 @@ export function Lesson01Page({ ctx, walkHost = false }: { ctx: PageCtx; walkHost
       kind: 'fader',
       id: 'volts',
       label: CTL.volts.label,
+      // The guide asks for this slider by name (lane:volts); the rack binds a requested slider by `anchor` (S2-009).
+      anchor: 'volts',
       value: laneOf(VOLT_STEPS, volts),
       onChange: (v) => {
         endShort();
@@ -144,6 +147,8 @@ export function Lesson01Page({ ctx, walkHost = false }: { ctx: PageCtx; walkHost
       kind: 'fader',
       id: 'resistance',
       label: CTL.resistance.label,
+      // The guide asks for this slider by name (lane:resistance); the rack binds a requested slider by `anchor` (S2-009).
+      anchor: 'resistance',
       value: laneOf(OHM_STEPS, ohms),
       onChange: (v) => {
         endShort();
@@ -161,7 +166,7 @@ export function Lesson01Page({ ctx, walkHost = false }: { ctx: PageCtx; walkHost
         { id: 'open', label: 'OPEN', blurb: STATE.open?.caption },
         { id: 'closed', label: 'CLOSED', blurb: STATE.closed?.caption },
       ],
-      selectedId: sw,
+      selectedId: closed ? 'closed' : 'open',
       onSelect: (id) => pickSwitch(id === 'closed' ? 'closed' : 'open'),
       sticky: true,
     },
@@ -169,12 +174,12 @@ export function Lesson01Page({ ctx, walkHost = false }: { ctx: PageCtx; walkHost
       kind: 'options',
       id: 'view',
       label: CTL.view.label,
-      valueLabel: view === 'ac_dc' ? 'AC / DC' : 'CIRCUIT',
+      valueLabel: shownView === 'ac_dc' ? 'AC / DC' : 'CIRCUIT',
       options: [
         { id: 'circuit', label: 'CIRCUIT', blurb: 'The battery, switch, ammeter and resistor in one loop, with its readouts.' },
         { id: 'ac_dc', label: 'AC / DC', blurb: CTL.view.note?.replace(/^Tap key: CIRCUIT or AC \/ DC\. /, '') },
       ],
-      selectedId: view,
+      selectedId: shownView,
       onSelect: (id) => pickView(id === 'ac_dc' ? 'ac_dc' : 'circuit'),
       sticky: true,
     },
@@ -182,7 +187,8 @@ export function Lesson01Page({ ctx, walkHost = false }: { ctx: PageCtx; walkHost
   ];
 
   // ── the walkthrough's view of this page (real units, control ids from the data)
-  const walkState = useWalkState({ volts, resistance: ohms, switch: sw, view, short });
+  // SWITCH and VIEW are reported as the student set them, never as the SHORT (DEMO) picture shows them.
+  const walkState = useWalkState({ volts, resistance: ohms, switch: sw, view, short, picks });
   const walkSetters = useMemo<WalkSetters>(
     () => ({
       volts: { set: (v) => typeof v === 'number' && (setShort(false), setVolts(stepAt(VOLT_STEPS, laneOf(VOLT_STEPS, v)))), slider: true },
@@ -206,7 +212,7 @@ export function Lesson01Page({ ctx, walkHost = false }: { ctx: PageCtx; walkHost
 
   // ── what the display shows now (the lesson's own words) ────────────────
   const shown: SimState[] =
-    view === 'ac_dc' ? [STATE.trace_dc, STATE.trace_ac].filter(Boolean) : stateId ? [STATE[stateId]].filter(Boolean) : [];
+    shownView === 'ac_dc' ? [STATE.trace_dc, STATE.trace_ac].filter(Boolean) : stateId ? [STATE[stateId]].filter(Boolean) : [];
 
   return (
     <>
@@ -332,24 +338,37 @@ function CheckCard({ n, q, tried, onPick }: { n: number; q: QuickCheck; tried: s
         const picked = tried.includes(c.id);
         const isRight = c.id === q.correctId;
         const showWhy = picked || right;
-        const tone = picked ? (isRight ? 'right' : 'wrong') : 'idle';
+        // A choice the lesson marks dangerous is a STOP WORK answer, never an ordinary "Not quite." (audit pass 2, G2-008).
+        const stop = picked && !isRight && !!c.dangerous;
+        const tone = picked ? (isRight ? 'right' : stop ? 'stop' : 'wrong') : 'idle';
         return (
           <View key={c.id} style={styles.choiceWrap}>
             <Pressable
               onPress={() => onPick(c.id)}
               accessibilityRole="button"
               accessibilityState={{ selected: last === c.id }}
-              accessibilityLabel={`${c.text}${picked ? (isRight ? '. Correct.' : '. Not quite.') : ''}`}
-              style={({ pressed }) => [styles.choice, tone === 'right' && styles.choiceRight, tone === 'wrong' && styles.choiceWrong, pressed && styles.choicePressed]}
+              accessibilityLabel={`${c.text}${picked ? (isRight ? '. Correct.' : stop ? '. Stop work.' : '. Not quite.') : ''}`}
+              style={({ pressed }) => [styles.choice, tone === 'right' && styles.choiceRight, tone === 'wrong' && styles.choiceWrong, tone === 'stop' && cardStyles.choiceStop, pressed && styles.choicePressed]}
             >
-              <Text style={[styles.choiceMark, tone === 'right' && { color: colors.green }, tone === 'wrong' && { color: colors.orange }]}>{tone === 'right' ? '✓' : tone === 'wrong' ? '✕' : '○'}</Text>
+              <Text style={[styles.choiceMark, tone === 'right' && { color: colors.green }, tone === 'wrong' && { color: colors.orange }, tone === 'stop' && { color: STOP_RED }]}>{tone === 'right' ? '✓' : tone === 'wrong' || tone === 'stop' ? '✕' : '○'}</Text>
               <Text style={styles.choiceText}>{c.text}</Text>
             </Pressable>
             {showWhy ? (
-              <Text style={[styles.why, isRight ? styles.whyRight : picked ? styles.whyWrong : null]} accessibilityLiveRegion={last === c.id ? 'polite' : 'none'}>
-                {isRight ? 'Correct. ' : picked ? 'Not quite. ' : ''}
-                {c.why}
-              </Text>
+              stop ? (
+                <View style={cardStyles.stopBox} accessibilityLiveRegion={last === c.id ? 'polite' : 'none'}>
+                  <View style={cardStyles.stopHeadRow}>
+                    <StopGlyph size={15} />
+                    <Text style={cardStyles.stopHead}>STOP WORK</Text>
+                  </View>
+                  <Text style={cardStyles.stopText}>{c.why}</Text>
+                </View>
+              ) : (
+                <Text style={[styles.why, isRight ? styles.whyRight : picked ? styles.whyWrong : null]} accessibilityLiveRegion={last === c.id ? 'polite' : 'none'}>
+                  {/* the data's own "Right." already says it: never "Correct. Right." (audit pass 2, G2-006) */}
+                  {isRight ? (/^Right\b/.test(c.why) ? '' : 'Correct. ') : picked ? 'Not quite. ' : ''}
+                  {c.why}
+                </Text>
+              )
             ) : null}
           </View>
         );

@@ -20,7 +20,7 @@
  * playback ceiling (applyCeiling, −12 dB), so the loudest sample out of the
  * app is about −18 dBFS. Nothing here is a calibrated level.
  */
-import { HUM_SR, NOISE_PEAK, PROGRAM_PEAK, REGION_SOUNDS, SOUND_IDS, humSignal, type AB, type Region, type SoundId } from '../engine/hum.ts';
+import { HUM_SR, NOISE_PEAK, PROGRAM_PEAK, REGION_SOUNDS, SOUND_IDS, dropProgram, humSignal, type AB, type Region, type SoundId } from '../engine/hum.ts';
 
 export const EXAMPLE_SR = HUM_SR;
 /** Length of every example (spec §13: 3–6 s). */
@@ -57,6 +57,18 @@ export function humExample(sound: SoundId, region: Region, ab: AB): Float32Array
   const out = shapeExample(humSignal(s, r, ab === 'a' ? 'a' : 'b', 7, EXAMPLE_N));
   CACHE.set(key, out);
   return out;
+}
+
+/** How many examples are held (for the test). */
+export const heldHumExamples = (): number => CACHE.size;
+
+/** Let every held example go, and the 4 s program they were made from (audit
+ *  G-C-005, 2026-12-14): each is 768 KB and nothing reads them once Lesson 10
+ *  has closed. The player calls this when the page closes; the next LISTEN
+ *  makes its example again, the same samples (fixed seed). */
+export function clearHumExamples(): void {
+  CACHE.clear();
+  dropProgram(EXAMPLE_N);
 }
 
 /** DC out, fades on, normalized against the shared reference. Exported so a

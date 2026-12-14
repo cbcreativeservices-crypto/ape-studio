@@ -31,11 +31,11 @@ export const GROUNDING_SCREEN_GUIDES_A: Partial<Record<LessonId, ScreenGuide>> =
       'METER A and METER B compare each total with the weakest rating in its path. The ratings that set the limit wear an amber ring.',
     ],
     control: [
-      'EQUIPMENT: six fictional cards with their nameplate current. A tap puts a card on the circuit CIRCUIT names and selects it; UNPLUG ALL clears them.',
-      'CIRCUIT: A or B, where the next card goes. Picking it also moves the selected card.',
+      'EQUIPMENT: six fictional cards with their nameplate current. A tap puts a card, placed or not, on the circuit CIRCUIT names and selects it; UNPLUG ALL clears them.',
+      'CIRCUIT: A or B, the circuit the next card you tap goes on. Picking A or B moves no card.',
       'B STRIP: 20 A DISTRIBUTION or 15 A STRIP on Circuit B.',
       'UPSTREAM: VERIFIED or UNKNOWN, whether every other load on the circuit is known.',
-      'Under the reading: three QUICK CHECKS, then NEXT at the end of the page.',
+      'Below the lesson text: three QUICK CHECKS, then NEXT at the end of the page.',
     ],
     changes: [
       'A total is the cards plus the existing load. At or under the limit it reads WITHIN THE STATED RATINGS; over it, EXCEEDS.',
@@ -43,7 +43,7 @@ export const GROUNDING_SCREEN_GUIDES_A: Partial<Record<LessonId, ScreenGuide>> =
       'UNKNOWN replaces both totals with NOT VERIFIED: a total missing some loads would be a guess.',
     ],
     teaches: [
-      'A socket is not a circuit, and every load on a circuit counts, including ones you did not plug in.',
+      'An outlet is not a circuit, and every load on a circuit counts, including ones you did not plug in.',
       'The weakest rating in the path sets the limit: the breaker, the cord or the strip.',
       'The meters compare numbers. They never certify a setup.',
     ],
@@ -68,10 +68,10 @@ export const GROUNDING_SCREEN_GUIDES_A: Partial<Record<LessonId, ScreenGuide>> =
     control: [
       'CASE: NORMAL, FAULT (PE INTACT), PE MISSING or CLASS II. A read-only comparison: nothing on this page switches a ground off.',
       'The readouts LOAD PATH, PE, CHASSIS and BREAKER / FUSE describe each case in words, never with a shock number.',
-      'Under the reading: three QUICK CHECKS, then NEXT at the end of the page.',
+      'Below the lesson text: three QUICK CHECKS, then NEXT at the end of the page.',
     ],
     changes: [
-      'FAULT (PE INTACT): damaged insulation (×) lets L touch the chassis. Fault current runs through the chassis and PE back to the source, so the breaker or fuse may operate.',
+      'FAULT (PE INTACT): damaged insulation (drawn as a cross) lets L touch the chassis. Fault current runs through the chassis and PE back to the source, so the breaker or fuse may operate.',
       'PE MISSING: PE is broken, nothing carries the fault back, CHASSIS reads MAY STAY LIVE, and a STOP WORK alert sits on the chassis.',
       'CLASS II: an insulated enclosure with no PE to the device. A different design, not a defect.',
     ],
@@ -103,22 +103,22 @@ export const GROUNDING_SCREEN_GUIDES_A: Partial<Record<LessonId, ScreenGuide>> =
       'MISMATCH (slider): 0 to 10 %, extra noise on V+. It is locked on an UNBALANCED line, which has no second leg.',
       'SOURCE: DIFFERENTIAL, IMPEDANCE-BALANCED or UNBALANCED.',
       'CABLE PICKER: five jobs. Pick a cable for one, and the answer and the reason show.',
-      'Under the reading: three QUICK CHECKS, then NEXT at the end of the page.',
+      'Below the lesson text: three QUICK CHECKS, then NEXT at the end of the page.',
     ],
     changes: [
       'With matched legs the shared noise cancels: RESIDUAL reads 0 %. A MISMATCH leaves that share of the noise in the output.',
-      'IMPEDANCE-BALANCED puts all the signal on V+, yet the noise still cancels: it is still a balanced line.',
+      'IMPEDANCE-BALANCED puts all the signal on V+, yet the noise cancels exactly as well as it does on DIFFERENTIAL: it is still a balanced line.',
       'UNBALANCED has no matching leg to cancel against: RESIDUAL reads 100 %.',
     ],
     teaches: [
       'Balance means matched impedances to the reference, not opposite voltages.',
-      'Common-mode rejection is finite: it depends on how well the impedances match.',
+      'Common-mode rejection has a limit: it depends on how well the impedances match.',
       'Connector shape never establishes level, balance, protocol or power rating.',
     ],
     tryThis: [
       'Set NOISE to 100 % and MISMATCH to 5 %: RESIDUAL reads 5 % of n. Back at 0 %, RESIDUAL reads 0 %.',
       'Tap SOURCE and pick UNBALANCED: RESIDUAL reads 100 %, whatever MISMATCH was.',
-      'Open the CABLE PICKER, pick JOB 2, and try RATED SPEAKER CABLE, then INSTRUMENT CABLE → DI → XLR.',
+      'Open the CABLE PICKER, pick JOB 2, and try RATED SPEAKER CABLE, then INSTRUMENT CABLE, THEN DI, THEN XLR.',
     ],
   },
 };

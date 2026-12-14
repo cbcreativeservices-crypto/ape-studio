@@ -145,7 +145,7 @@ function ShieldsScene({ w, h, ts, view }: { w: number; h: number; ts: number; vi
           const len = Math.hypot(p.x, p.y) || 1;
           const at = P({ x: FACE[s].x + (p.x / len) * FACE_LABEL_R, y: FACE[s].y + (p.y / len) * FACE_LABEL_R });
           return (
-            <Lbl key={`${s}${n}`} x={at.x} y={at.y} fs={9.5 * ts} color={n === 1 ? INK.print : PAIR.p2} face="mono" width={14 * ts}>
+            <Lbl key={`${s}${n}`} x={at.x} y={at.y} fs={9.5 * ts} color={n === 1 ? INK.print : n === 3 ? PAIR.p3 : PAIR.p2} face="mono" width={14 * ts}>
               {String(n)}
             </Lbl>
           );
@@ -190,7 +190,7 @@ function ShieldsScene({ w, h, ts, view }: { w: number; h: number; ts: number; vi
         1 · SHIELD
       </Lbl>
       {([2, 3, 1] as PinNo[]).map((n) => (
-        <Lbl key={n} x={P({ x: LABEL_AT.pinsR.x, y: 0 }).x} y={P({ x: 0, y: ROW[n] - 7 }).y} fs={fs} color={n === 1 ? INK.shield : PAIR.p2} face="mono" align="right" width={W(14)}>
+        <Lbl key={n} x={P({ x: LABEL_AT.pinsR.x, y: 0 }).x} y={P({ x: 0, y: ROW[n] - 7 }).y} fs={fs} color={n === 1 ? INK.shield : n === 3 ? PAIR.p3 : PAIR.p2} face="mono" align="right" width={W(14)}>
           {String(n)}
         </Lbl>
       ))}
@@ -400,7 +400,7 @@ function PhantomFeed() {
     <Group>
       {([2, 3] as PinNo[]).map((n) => (
         <Group key={n}>
-          <Line p1={vec(WALL.R, ROW[n])} p2={vec(res.x, ROW[n])} color={PAIR.p2} strokeWidth={1.2} />
+          <Line p1={vec(WALL.R, ROW[n])} p2={vec(res.x, ROW[n])} color={n === 3 ? PAIR.p3 : PAIR.p2} strokeWidth={1.2} />
           <Shadow x={res.x} y={ROW[n] - res.h / 2} w={res.w} h={res.h} r={1} blur={1} dx={0.5} dy={0.9} />
           <RoundedRect x={res.x} y={ROW[n] - res.h / 2} width={res.w} height={res.h} r={1}>
             <LinearGradient start={vec(res.x, ROW[n] - 3)} end={vec(res.x + 3, ROW[n] + 3)} colors={['#f4efe4', '#bdb6a8']} />
@@ -556,7 +556,7 @@ function keyCell(sym: KeySymbol, view: ViewId): KeyCellSpec {
     case 'pin2':
       return { here, swatch: <Circle cx={4} cy={6} r={2.4} color="#f2f3f5" />, letter: '2', letterColor: PAIR.p2 };
     case 'pin3':
-      return { here, swatch: <Circle cx={4} cy={6} r={2.4} color="#f2f3f5" />, letter: '3', letterColor: PAIR.p2 };
+      return { here, swatch: <Circle cx={4} cy={6} r={2.4} color="#f2f3f5" />, letter: '3', letterColor: PAIR.p3 };
     case 'pair':
       return { here, swatch: <SwPair /> };
     case 'shield':
@@ -590,7 +590,7 @@ function keyCell(sym: KeySymbol, view: ViewId): KeyCellSpec {
     case 'secondary':
       return { here, swatch: <Group><Line p1={vec(7, 0.5)} p2={vec(7, 11.5)} color="#9a9ea8" strokeWidth={1} /><Path path={mk(coilD(16, -1, 1, 11, 3, 5))} style="stroke" strokeWidth={1.2} color="#e0a35a" /></Group> };
     case 'feed':
-      return { here, swatch: <Group><Line p1={vec(0, 6)} p2={vec(24, 6)} color={PAIR.p2} strokeWidth={1.4} /><Chevron x={12} y={6} a={Math.PI} color={INK.blue} /></Group>, letter: '', letterColor: INK.blue };
+      return { here, swatch: <Group><Line p1={vec(0, 6)} p2={vec(24, 6)} color={PAIR.p2} strokeWidth={1.4} /><Chevron x={12} y={6} a={Math.PI} color={INK.blue} /></Group> };
     case 'resistors':
       return {
         here,

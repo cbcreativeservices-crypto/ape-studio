@@ -91,7 +91,7 @@ export const LABELS: readonly FigLabel[] = [
   { x: 242, y: 46, text: 'MIC', fs: 9.5, color: INK.signal, align: 'right', w: 40, face: 'bold' },
   { x: 70, y: 37, text: 'GUITAR', fs: 9, color: '#c9a6ff', align: 'left', w: 50 },
   { x: DI.x + DI.w / 2, y: DI.y + 2, text: 'DI', fs: 9, color: '#0b0c0f', align: 'center', w: DI.w, face: 'bold' },
-  { x: 100, y: 133, text: 'LIGHTING FEEDER', fs: 9, color: '#ff8a1e', align: 'left', w: 110 },
+  { x: 100, y: 137, text: 'LIGHTING FEEDER', fs: 9, color: '#ff8a1e', align: 'left', w: 110 },
   { x: RACK.x + RACK.w / 2, y: RACK.y + 5, text: 'DIMMER', fs: 9, color: INK.text, align: 'center', w: RACK.w },
   { x: RACK.x + RACK.w / 2, y: RACK.y + 16, text: 'RACK', fs: 9, color: INK.text, align: 'center', w: RACK.w },
   { x: AMP_RACK.x + AMP_RACK.w / 2, y: AMP_RACK.y + 12, text: 'AMP RACK', fs: 9, color: INK.text, align: 'center', w: AMP_RACK.w },

@@ -140,7 +140,7 @@ function Drawing() {
       </Group>
       {/* PE: chassis back to the source */}
       <Run d={`M${P.load.x + 24} ${P.load.y + P.load.h} V${P.peY} H${P.source.x + 23} V${P.source.y + P.source.h}`} ink={INK.PE} />
-      <Path path={mkP(arrowHead(160, P.peY, -1))} color={INK.PE} />
+      {/* no arrow on PE: it carries no current in this no-fault picture (Lesson 4 draws none there; audit pass 2, G2-033) */}
       {/* leakage: back by some other way than N */}
       <Path path={mkP(`M${P.load.x + 40} ${P.load.y + P.load.h} V${P.leakY} H${P.source.x + 8} V${P.source.y + P.source.h}`)} style="stroke" strokeWidth={2.2} color={INK.stop}>
         <DashPathEffect intervals={[6, 4]} />

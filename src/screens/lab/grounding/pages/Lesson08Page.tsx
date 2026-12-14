@@ -31,16 +31,15 @@ import { LESSON_08 } from '../data/lesson08';
 import type { Interaction, SimState } from '../labTypes';
 import { GroundLoopStage, type LoopStageState } from '../art/groundLoop/scene';
 import { L08_SCENARIOS, START, groundLoopModel, noiseShort, type L08ScenarioId } from '../art/groundLoop/model';
-import { GROUNDING_SCREEN_GUIDES_B } from '../groundingScreenGuidesB';
 import { LessonEnd, LessonReading, NowBox, TryIt, partStyles } from './groupBParts';
-import { lesson08Walk } from './lesson08Walk';
+import { GROUNDING_WALKS } from './groundingGuides';
 
 type Sim = Extract<Interaction, { kind: 'simulator' }>;
 const L = LESSON_08;
 const SIM = L.interaction as Sim;
 const STATE: Readonly<Record<string, SimState>> = Object.fromEntries(SIM.states.map((s) => [s.id, s]));
 const CTL = Object.fromEntries(SIM.controls.map((c) => [c.id, c])) as Record<'scenario' | 'paths', Sim['controls'][number]>;
-const WALK = lesson08Walk(L, GROUNDING_SCREEN_GUIDES_B.l08_ground_loops?.intro);
+const WALK = GROUNDING_WALKS[8];
 
 /** The one sentence the stage says about itself (spec §11: said once). */
 const MODEL_NOTE = 'An illustrative model, not measurements; the arrows trace each loop, not a current’s direction or speed.';
@@ -48,7 +47,7 @@ const MODEL_NOTE = 'An illustrative model, not measurements; the arrows trace ea
 /** The SCENARIO key's short value (the full name is read aloud). */
 const SHORT: Readonly<Record<L08ScenarioId, string>> = {
   s1_healthy: 'HEALTHY',
-  s2_susceptible: 'LEGACY IN',
+  s2_susceptible: 'OLD INPUT',
   s3_isolator: 'ISOLATOR',
   s4_second_path: '2ND PATH',
   s5_rf: 'RADIO',
@@ -64,6 +63,10 @@ const asScenario = (v: unknown): L08ScenarioId | null => (typeof v === 'string' 
 export function Lesson08Page({ ctx, walkHost = false }: { ctx: PageCtx; walkHost?: boolean }) {
   const [scenario, setScenario] = useState<L08ScenarioId>(START.scenario);
   const [paths, setPaths] = useState<boolean>(START.paths);
+  // Every pick is a change the guide sees: picking the option that is already selected reported none, so a step
+  // that asked for it could not finish (audit pass 2, G2-001). `picks` counts the picks.
+  const [picks, setPicks] = useState(0);
+  const bump = () => setPicks((n) => n + 1);
   const { height: winH } = useWindowDimensions();
   const m = groundLoopModel(scenario);
 
@@ -100,6 +103,7 @@ export function Lesson08Page({ ctx, walkHost = false }: { ctx: PageCtx; walkHost
       onSelect: (id) => {
         const s = asScenario(id);
         if (s) setScenario(s);
+        bump();
       },
       sticky: true,
     },
@@ -107,7 +111,7 @@ export function Lesson08Page({ ctx, walkHost = false }: { ctx: PageCtx; walkHost
   ];
 
   // ── the walkthrough's view of this page (control ids from the data)
-  const walkState = useWalkState({ scenario, paths: paths ? 'on' : 'off' });
+  const walkState = useWalkState({ scenario, paths: paths ? 'on' : 'off', picks });
   const walkSetters = useMemo<WalkSetters>(
     () => ({
       scenario: {

@@ -87,8 +87,8 @@ export const JOBS: readonly { id: JobId; key: string; answer: CableId }[] = [
 ];
 export const CABLES: readonly { id: CableId; label: string }[] = [
   { id: 'xlr_mic', label: 'BALANCED XLR MIC CABLE' },
-  { id: 'inst_di_xlr', label: 'INSTRUMENT CABLE → DI → XLR' },
-  { id: 'balanced_line', label: 'BALANCED LINE CABLES' },
+  { id: 'inst_di_xlr', label: 'INSTRUMENT CABLE, THEN DI, THEN XLR' },
+  { id: 'balanced_line', label: 'BALANCED TRS LINE CABLES' },
   { id: 'speaker', label: 'RATED SPEAKER CABLE' },
   { id: 'stereo_trs', label: 'STEREO TRS' },
 ];

@@ -68,6 +68,7 @@ const KEYG = await import(`${G}art/keyStripA/geometry.ts`);
 const W3 = await import(`${G}pages/lesson03Walk.ts`);
 const W4 = await import(`${G}pages/lesson04Walk.ts`);
 const W6 = await import(`${G}pages/lesson06Walk.ts`);
+const { GROUNDING_WALKS } = await import(`${G}pages/groundingGuides.ts`);
 const { TAP_WORDS } = await import('../src/features/lab/walkthrough/tapTargets.ts');
 const { ruleShowable } = await import('../src/features/lab/walkthrough/evaluate.ts');
 const { SCREEN_GUIDE_SECTIONS, SCREEN_GUIDE_BUDGET, SCREEN_INTRO_WORDS } = await import('../src/features/lab/screenGuide/types.ts');
@@ -187,7 +188,7 @@ describe('4. the guides quote the screens’ real names', () => {
     ],
     l06_balanced: [
       'NOISE', 'MISMATCH', 'SOURCE', 'DIFFERENTIAL', 'IMPEDANCE-BALANCED', 'UNBALANCED', 'CABLE PICKER', 'JOB 2',
-      'RATED SPEAKER CABLE', 'INSTRUMENT CABLE → DI → XLR', 'RESIDUAL', 'OUTPUT', 'DIFFERENTIAL RECEIVER', 'KEY',
+      'RATED SPEAKER CABLE', 'INSTRUMENT CABLE, THEN DI, THEN XLR', 'RESIDUAL', 'OUTPUT', 'DIFFERENTIAL RECEIVER', 'KEY',
       'MALE · PIN SIDE', 'TIP', 'RING', 'SLEEVE', 'QUICK CHECKS',
     ],
   };
@@ -260,12 +261,15 @@ describe('5. the numbers the guides quote are the engines’', () => {
       assert.equal(DIST.VERDICT_LABEL[c[id].verdict], 'NOT VERIFIED');
     }
   });
-  it('L3: tapping reaches the walk’s states (no drag): six taps → all_on_a; SUBWOOFER, CIRCUIT B, LIGHTING → split', () => {
+  it('L3: tapping reaches the walk’s states (no drag): six taps → all_on_a; CIRCUIT B, SUBWOOFER, LIGHTING → split', () => {
     let p = M3.START.placing;
     for (const e of DIST.L03_EQUIPMENT) p = M3.tapCard(p, e.id);
     assert.equal(DIST.lesson03StateId({ placements: p.placements, stripB: '20', upstream: 'verified' }), 'all_on_a');
-    p = M3.tapCard(p, 'sub');
+    // Audit G-C-001 (2026-12-14): CIRCUIT only chooses where a tap puts a
+    // card; picking it moves nothing, so the two cards are tapped after it.
     p = M3.pickCircuit(p, 'B');
+    assert.equal(DIST.lesson03StateId({ placements: p.placements, stripB: '20', upstream: 'verified' }), 'all_on_a');
+    p = M3.tapCard(p, 'sub');
     p = M3.tapCard(p, 'lighting');
     assert.equal(DIST.lesson03StateId({ placements: p.placements, stripB: '20', upstream: 'verified' }), 'split');
     assert.equal(DIST.lesson03StateId({ placements: p.placements, stripB: '15', upstream: 'verified' }), 'strip_limit');
@@ -290,7 +294,7 @@ describe('5. the numbers the guides quote are the engines’', () => {
     assert.equal(rd('pe_missing').CHASSIS, 'MAY STAY LIVE');
     assert.equal(rd('class2').PE, 'NONE');
     assert.equal(rd('class2').CHASSIS, 'INSULATED');
-    for (const c of FAULT.FAULT_CASES) assert.equal(rd(c)['LOAD PATH'], 'L → N');
+    for (const c of FAULT.FAULT_CASES) assert.equal(rd(c)['LOAD PATH'], 'L, THEN N');
     for (const c of FAULT.FAULT_CASES) for (const r of M4.faultReadouts(FAULT.evaluateFaultScenario(c))) assert.doesNotMatch(`${r.v} ${r.sub ?? ''} ${r.vA11y ?? ''}`, /\d\s*(m?A|V)\b/, 'no shock number');
   });
   it('L4: the STOP WORK plate quotes the lesson’s own alert', () => {
@@ -523,8 +527,10 @@ describe('8. the walks', () => {
       assert.equal(c.walk.steps.filter((s: { done?: unknown }) => s.done).length, c.L.walkthrough.filter((s: { target?: unknown }) => s.target).length);
     });
     it(`L${c.nn}: a card or step whose words say tap / pick / switch / open lists its tap targets`, () => {
-      for (const t of c.walk.tour) if (TAP_WORDS.test(t.line)) assert.ok(t.tapTargets?.length, `tour ${t.id}`);
-      for (const s of c.walk.steps) if (TAP_WORDS.test(s.do)) assert.ok(s.tapTargets?.length, `step ${s.id}`);
+      // The finished guide (pages/groundingGuides.ts) is what the page shows: its finish adds the targets the builder cannot infer.
+      const fin = GROUNDING_WALKS[Number(c.nn)];
+      for (const t of fin.tour) if (TAP_WORDS.test(t.line)) assert.ok(t.tapTargets?.length, `tour ${t.id}`);
+      for (const s of fin.steps) if (TAP_WORDS.test(s.do)) assert.ok(s.tapTargets?.length, `step ${s.id}`);
     });
     it(`L${c.nn}: no step marked showMe: false can be "shown" with the page’s setters`, () => {
       const P0 = code(c.files[0]);
@@ -547,7 +553,7 @@ describe('8. the walks', () => {
     assert.deepEqual(M3.START.placing.placements, {});
     assert.equal(M3.START.stripB, '20');
     assert.equal(M3.START.upstream, 'verified');
-    assert.match(code(FILES.l03[0]), /useWalkState\(\{ state: stateId \?\? undefined, circuit: placing\.circuit, strip_b: Number\(stripB\), upstream \}\)/);
+    assert.match(code(FILES.l03[0]), /useWalkState\(\{ state: stateId \?\? undefined, circuit: placing\.circuit, strip_b: Number\(stripB\), upstream, picks \}\)/);
     // UPSTREAM UNKNOWN is the "stop and ask" view: no setter
     const P0 = code(FILES.l03[0]);
     assert.doesNotMatch(P0.slice(P0.indexOf('const walkSetters'), P0.indexOf('const walk: WalkBinding')), /\bupstream: \{/);
@@ -556,7 +562,7 @@ describe('8. the walks', () => {
     const steps = W4.lesson04Walk(LESSON_04).steps.map((s: { done?: Record<string, unknown> }) => s.done);
     assert.deepEqual(steps, FAULT.FAULT_CASES.map((c: string) => ({ state: 'case', eq: c })));
     assert.notEqual(M4.START_CASE, 'normal');
-    assert.match(code(FILES.l04[0]), /useWalkState\(\{ case: caseId \}\)/);
+    assert.match(code(FILES.l04[0]), /useWalkState\(\{ case: caseId, picks \}\)/);
     assert.match(code(FILES.l04[0]), /useMemo<WalkSetters>\(\(\) => \(\{\}\), \[\]\)/);
   });
   it('L6: the done rules name real controls and reachable values; the start leaves every step to do', () => {
@@ -571,7 +577,7 @@ describe('8. the walks', () => {
     assert.notEqual(M6.START.noise, 100);
     assert.notEqual(M6.START.mismatch, 5);
     assert.notEqual(M6.START.source, 'impedance_balanced');
-    assert.match(code(FILES.l06[0]), /useWalkState\(\{ noise, mismatch, source, job: solved \}\)/);
+    assert.match(code(FILES.l06[0]), /useWalkState\(\{ noise, mismatch, source, job: jobDone\(job\) \? job : undefined, picks \}\)/);
     const P0 = code(FILES.l06[0]);
     assert.doesNotMatch(P0.slice(P0.indexOf('const walkSetters'), P0.indexOf('const walk: WalkBinding')), /\bjob: \{/);
   });

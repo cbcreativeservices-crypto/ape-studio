@@ -87,9 +87,10 @@ export const KEY_SWATCHES: readonly KeySwatch[] = [
 ];
 
 /** The shared response steps, read from the lesson's own key idea
- *  ("The shared response: Recognize → … → Resume …"). */
+ *  ("The shared response has seven steps, in this order: Recognize; …; Resume …").
+ *  The steps are separated by a semicolon: learner text carries no arrows. */
 export function responseSteps(points: readonly string[]): string[] {
-  const p = points.find((x) => x.includes('→')) ?? '';
+  const p = points.find((x) => x.startsWith('The shared response')) ?? '';
   const body = p.slice(p.indexOf(':') + 1).trim().replace(/\.$/, '');
-  return body ? body.split(/\s*→\s*/) : [];
+  return body ? body.split(/\s*;\s*/) : [];
 }

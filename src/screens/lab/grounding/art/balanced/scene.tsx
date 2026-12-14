@@ -75,6 +75,8 @@ export type BalancedStageState = {
   /** null = the engine refused the inputs (never drawn as a number). */
   traces: Traces | null;
   noisePct: number;
+  /** MISMATCH in percent (0 on an unbalanced line: it has no second leg). */
+  mismatchPct: number;
   keyItems: readonly string[];
   summary: string;
 };
@@ -138,7 +140,9 @@ function BalancedScene({ w, h, ts, st }: { w: number; h: number; ts: number; st:
   const fs = 9.5 * ts;
   const t = st.traces;
   const unbal = st.source === 'unbalanced';
-  const fullTitles = PANEL_TITLES[st.source];
+  // With MISMATCH above 0 % the V+ leg picks up more noise than V−: its title says so (audit pass 2, G2-002).
+  const extra = !unbal && st.mismatchPct > 0 ? ' + extra' : '';
+  const fullTitles = { vp: PANEL_TITLES[st.source].vp + extra, vm: PANEL_TITLES[st.source].vm };
   const paths = useMemo(
     () =>
       t
@@ -158,7 +162,7 @@ function BalancedScene({ w, h, ts, st }: { w: number; h: number; ts: number; st:
   const outBR = S({ x: PANEL_OUT.x + PANEL_OUT.w, y: PANEL_OUT.y + PANEL_OUT.h });
   const panelW = PANEL_VP.w * fit.s - 8;
   const roomy = labelW(fullTitles.vp, fs) <= panelW && labelW(fullTitles.vm, fs) <= panelW;
-  const titles = roomy ? fullTitles : PANEL_TITLES_SHORT[st.source];
+  const titles = roomy ? fullTitles : { vp: PANEL_TITLES_SHORT[st.source].vp + extra, vm: PANEL_TITLES_SHORT[st.source].vm };
   // TIP (12 DU) and RING (12 DU) sit 16 DU apart: the words need room.
   const trsWords = labelW('RING', 9 * ts) + labelW('TIP', 9 * ts) <= 2 * 16 * fit.s - 4;
   const outFull = unbal ? 'OUTPUT · s + n (DASHED: s ALONE)' : 'OUTPUT = V+ − V− (DASHED: s ALONE)';

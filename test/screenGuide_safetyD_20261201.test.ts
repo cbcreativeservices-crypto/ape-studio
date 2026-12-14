@@ -148,7 +148,7 @@ describe('3. the guides quote the real names', () => {
     s15_inspector: [
       'THE DRAWING', 'KEY', 'SITE', 'DEBRIEF', 'GUIDED PRACTICE', 'PRACTICE CARDS · OPEN ONE', 'CHOOSE A SITE', 'Recording Studio',
       'Touring Load-In and Load-Out', 'OBJECTS · OPEN ONE TO INSPECT IT', 'CONTROLS · CHOOSE ONE OR MORE', 'DECISION', 'RECORD THIS OBJECT',
-      'CHANGE MY ANSWERS', 'FINISH AND SEE THE DEBRIEF', 'SIMULATED STATE', 'STOP WORK', 'RETRY MISSED ITEMS', 'Keyboard amp power lead',
+      'CHANGE MY ANSWERS', 'FINISH AND SEE THE DEBRIEF', 'SIMULATED STATE', 'STOP WORK', 'RETRY MISSED ITEMS', 'Keyboard amp power cord',
     ],
     assessment: [
       'HOW IT COUNTS', 'WHERE YOU STAND', 'PART 1 · THE DECISIONS', 'STOP-WORK DECISION', 'SUBMIT MY DECISIONS', 'TAKE THE DECISIONS AGAIN',
@@ -241,7 +241,8 @@ describe('5. the walk', () => {
     const page = code(PAGES.inspector);
     assert.match(page, /const NO_SETTERS: WalkSetters = \{\};/);
     assert.match(page, /setters: NO_SETTERS/);
-    assert.match(page, /useWalkState\(\{ card: openCard, site: envId \? SITE_CHOSEN : undefined \}\)/);
+    // …plus `taps`, so a tap on the open site or the open card is a change the guide sees (pass 2, S2-002 / S2-013).
+    assert.match(page, /useWalkState\(\{ card: openCard, site: envId \? SITE_CHOSEN : undefined, taps \}\)/);
   });
 });
 

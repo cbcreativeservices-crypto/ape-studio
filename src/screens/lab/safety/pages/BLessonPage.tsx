@@ -24,6 +24,7 @@ import { CardLessonFrame, isRight, useAnswers, type Answers } from '../../ground
 import type { SafetyLessonDef } from '../labTypes';
 import { BPickCards, asCardLesson, type ClockRow } from './BCardParts';
 import { TOUR_TITLES_B, bLessonWalk, lessonCards, type BLayout } from './bWalk';
+import { SAFETY_WALKS } from './safetyGuides';
 
 /** No setters: every open and every answer is the learner's own (no "Show me"). */
 const NO_SETTERS: WalkSetters = {};
@@ -44,12 +45,19 @@ export type BLessonConfig = {
 
 export function makeBLessonPage(cfg: BLessonConfig) {
   const L = cfg.lesson;
-  const WALK = bLessonWalk(L, cfg.layout, TOUR_TITLES_B[L.num], cfg.guide?.intro);
+  const WALK = SAFETY_WALKS[L.num];
   const CARDS = lessonCards(L);
   return function BLessonPage({ ctx, walkHost = false }: { ctx: PageCtx; walkHost?: boolean }) {
     const [answers, pick] = useAnswers();
     const [openId, setOpenId] = useState<string | undefined>(undefined);
-    const walkState = useWalkState({ card: openId });
+    // EVERY OPEN IS A CHANGE THE GUIDE SEES (audit pass 2, S2-002): a card that was already open reported no
+    // change when it was tapped again, so its "Open …" step could not finish. `opens` counts the taps.
+    const [opens, setOpens] = useState(0);
+    const onOpen = (id: string) => {
+      setOpenId(id);
+      setOpens((n) => n + 1);
+    };
+    const walkState = useWalkState({ card: openId, opens });
     const walk: WalkBinding = { walk: WALK, state: walkState, setters: NO_SETTERS };
 
     // Done = every card right AND every quick check right (group A's rule).
@@ -65,12 +73,12 @@ export function makeBLessonPage(cfg: BLessonConfig) {
 
     return (
       <>
-        <CardLessonFrame lesson={asCardLesson(L)} ctx={frameCtx} checksAnchor={cfg.layout.checks} figure={cfg.figure({ openId, onOpen: setOpenId, answers })}>
+        <CardLessonFrame lesson={asCardLesson(L)} ctx={frameCtx} checksAnchor={cfg.layout.checks} figure={cfg.figure({ openId, onOpen, answers })}>
           <BPickCards
             lesson={L}
             layout={cfg.layout}
             openId={openId}
-            onOpen={setOpenId}
+            onOpen={onOpen}
             answers={answers}
             onPick={pick}
             listHead={cfg.listHead}

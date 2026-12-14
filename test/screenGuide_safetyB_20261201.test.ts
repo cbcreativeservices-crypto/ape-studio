@@ -293,7 +293,8 @@ describe('5. the walk', () => {
     const P = code(`${SP}pages/BLessonPage.tsx`);
     assert.match(P, /const NO_SETTERS: WalkSetters = \{\};/);
     assert.match(P, /setters: NO_SETTERS/);
-    assert.match(P, /useWalkState\(\{ card: openId \}\)/);
+    // …plus `opens`, so tapping a card that is already open is a change the guide sees (pass 2, S2-002).
+    assert.match(P, /useWalkState\(\{ card: openId, opens \}\)/);
     assert.match(P, /<CardLessonFrame lesson=\{asCardLesson\(L\)\} ctx=\{frameCtx\} checksAnchor=\{cfg\.layout\.checks\}/);
   });
   it('done needs every card AND every quick check (group A’s rule, the lab’s HANDS_ON sentence); nothing blocks PREV / NEXT', () => {

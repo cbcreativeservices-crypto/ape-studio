@@ -28,14 +28,14 @@ export const SAFETY_LESSON_02: SafetyLessonDef = {
     'Sound exposure is part of every audio job. Hearing damage builds up over time, often without pain, and it can be permanent, so it is planned for across the whole day.',
   points: [
     'Noise-induced hearing loss builds up. A temporary threshold shift (dull hearing after a loud day) can recover; a permanent threshold shift does not. Tinnitus (ringing or hissing) and hyperacusis (ordinary sounds feeling too loud) can come with it.',
-    'Exposure depends on level and time together. Sound levels for hearing are measured A-weighted (dBA), and an equivalent continuous level (Leq) describes a changing sound as one steady level with the same energy. Very short, sharp peaks and impulses are a separate concern this planner does not model.',
-    'In the model used here, every 3 dB increase halves the time it takes to reach the same daily dose. Exposure away from work, such as concerts, clubs, earbuds and power tools, adds to the same ears.',
-    'A ringing ear is not a reliable dosimeter. Persistent ringing, muffled hearing or other changes deserve a hearing assessment from a qualified clinician, and a sudden loss of hearing needs urgent medical care. This lab does not test hearing.',
+    'Exposure depends on level and time together. Sound levels for hearing are measured in dBA. The A stands for A-weighting: the meter counts each part of the sound the way human ears hear it, with deep bass counting less. An equivalent continuous level (Leq) describes a changing sound as one steady level with the same total energy. Very short, sharp peaks and impulses are a separate concern this planner does not model.',
+    'In the model used here, every 3 dB increase halves the time it takes to reach the same daily dose. Sound exposure away from work, such as concerts, clubs, earbuds and power tools, adds to the same daily dose, because it reaches the same ears.',
+    'A ringing ear is not a reliable way to measure how much sound you have taken in. That needs a dosimeter, a meter worn through the day that adds up sound exposure. Persistent ringing, muffled hearing or other changes deserve a hearing assessment from a qualified clinician, and a sudden loss of hearing needs urgent medical care. This lab does not test hearing.',
     'Control the sound first: lower levels, aim and place speakers, add distance and limit time (engineering and administrative controls). Then add well-fitted hearing protection as needed. The number on an earplug package is not a personal guarantee, and it is not simply subtracted from a measured dBA.',
   ],
   figure: {
     caption:
-      'The Daily Sound Exposure Planner: a timeline of one fictional workday split into segments, each a bar labeled with its average level in dBA and its duration. Beside it, a dose meter shows each segment’s share and the running total against 100% of the recommended daily dose. A banner names the model and its limits.',
+      'The Daily Sound Exposure Planner: a timeline of one fictional workday split into segments, each a bar labeled with its average level in dBA and its duration. Beside it, a dose meter shows each segment’s share and the running total against 100% of the recommended daily dose. A banner names the model and its limits. When the total reaches the 100% line, the recommended daily dose is used up, and any more loud time that day adds to it.',
     key: [
       'Segment bar (activity name)',
       'Average level, dBA (fictional, declared)',
@@ -69,7 +69,7 @@ export const SAFETY_LESSON_02: SafetyLessonDef = {
       {
         id: 'break',
         label: 'QUIET BREAK',
-        note: 'Adds a quiet break. It lowers future exposure only; it never erases dose already taken.',
+        note: 'Adds a quiet break. It adds no dose while it lasts, and it never erases dose already taken.',
       },
       {
         id: 'measured',
@@ -87,12 +87,12 @@ export const SAFETY_LESSON_02: SafetyLessonDef = {
       {
         id: 'seg_88_2h',
         label: '88 dBA for 2 hours',
-        caption: 'At 88 dBA the model allows 4 h, so 2 h is 50%. Three decibels more, half the time.',
+        caption: 'At 88 dBA the model allows 4 h, so 2 h is 50%. Three decibels more means half the allowed time.',
       },
       {
         id: 'seg_94_30m',
         label: '94 dBA for 30 minutes',
-        caption: 'At 94 dBA the model allows 1 h, so 30 min is 50%. Six decibels above 88, a quarter of the time.',
+        caption: 'At 94 dBA the model allows 1 h, so 30 min is 50%. 94 dBA is 6 dB above 88 dBA, so the allowed time is a quarter: 1 h instead of 4 h.',
       },
       {
         id: 'pair_100',
@@ -115,7 +115,7 @@ export const SAFETY_LESSON_02: SafetyLessonDef = {
       {
         id: 'seg_90_1h',
         label: '90 dBA for 1 hour',
-        caption: 'At 90 dBA the model allows about 2 h 31 min, so 1 h is about 39.7%. Values between table rows follow the same curve.',
+        caption: 'At 90 dBA the model allows about 2 h 31 min, so 1 h is about 39.7%. Every level follows the same rule: each 3 dB more halves the allowed time.',
       },
       {
         id: 'zero_time',
@@ -126,7 +126,7 @@ export const SAFETY_LESSON_02: SafetyLessonDef = {
         id: 'example_day',
         label: 'Example day',
         caption: 'Load-in 85 dBA for 2 h (25%) + soundcheck 91 dBA for 1 h (50%) + show peak section 97 dBA for 15 min (50%) = 125%.',
-        alert: 'Recommended daily dose exceeded (125%). A single loud stretch used half the day’s budget.',
+        alert: 'Recommended daily dose exceeded (125%). Fifteen minutes at 97 dBA used half of the recommended daily dose.',
       },
       {
         id: 'example_reduced',
@@ -142,7 +142,7 @@ export const SAFETY_LESSON_02: SafetyLessonDef = {
       {
         id: 'quiet_break',
         label: 'A quiet break added',
-        caption: 'The break sits outside the model’s range and adds no modeled dose. The dose already taken stays; breaks lower what comes next, never what came before.',
+        caption: 'The break is quieter than 80 dBA, the lowest level this planner counts, so it adds no modeled dose. The dose already taken stays: a break adds nothing to the total and takes nothing away.',
       },
       {
         id: 'partial',
@@ -165,7 +165,7 @@ export const SAFETY_LESSON_02: SafetyLessonDef = {
         {
           id: 'b_3h',
           text: '3 hours 15 minutes: a small change in level makes a small change in time.',
-          why: 'Decibels are logarithmic. Three more decibels halves the time in this model.',
+          why: 'Decibels do not grow in even steps: each 3 dB more is about double the sound energy, so this model halves the allowed time.',
         },
         {
           id: 'c_4h',
@@ -181,7 +181,7 @@ export const SAFETY_LESSON_02: SafetyLessonDef = {
       choices: [
         {
           id: 'a_91',
-          text: 'Average the levels: about 91 dBA, which is under 100%.',
+          text: 'Average the levels to about 91 dBA, so the day is under the recommended dose.',
           why: 'Levels are never averaged like ordinary numbers. Each segment’s share of the dose is added.',
         },
         {
@@ -208,7 +208,7 @@ export const SAFETY_LESSON_02: SafetyLessonDef = {
         },
         {
           id: 'b_estimate',
-          text: 'Only a rough estimate. It cannot establish actual exposure; use appropriate measurement.',
+          text: 'Only a rough estimate. It cannot establish actual exposure; that needs measurement with a calibrated instrument.',
           why: 'Right. Phone readings vary with the microphone, the case and placement. Decisions rely on suitable measurement and a plan.',
         },
         {
@@ -226,7 +226,7 @@ export const SAFETY_LESSON_02: SafetyLessonDef = {
         {
           id: 'a_when_ringing',
           text: 'When your ears start ringing.',
-          why: 'Ringing can appear after damage is already done, or not appear at all. It is not a dosimeter.',
+          why: 'Ringing can appear after damage is already done, or not appear at all. It does not measure your dose.',
         },
         {
           id: 'b_when_painful',
@@ -267,7 +267,7 @@ export const SAFETY_LESSON_02: SafetyLessonDef = {
     {
       title: 'Never average decibels like ordinary numbers',
       body: [
-        'Two segments at 80 and 100 dBA do not average to 90 dBA. Decibels are logarithmic, so the louder segment dominates.',
+        'Two equal-length segments at 80 and 100 dBA do not average to 90 dBA. Their energy average is about 97 dBA, because the louder segment carries almost all of the sound energy.',
         'An energy average over time uses 10 × log10(Σ(ti × 10^(Li/10)) ÷ Σti). That is a different calculation from the dose formula above and is not used to score this lesson.',
       ],
     },
@@ -276,7 +276,7 @@ export const SAFETY_LESSON_02: SafetyLessonDef = {
     {
       id: 't_timeline',
       anchor: 'sa.02.timeline',
-      says: 'The timeline is one fictional workday. Each bar is a segment with its level in dBA and its duration.',
+      says: 'The timeline is one fictional workday. Each bar is one part of the day, called a segment, with its level in dBA (A-weighted decibels) and how long it lasts.',
     },
     {
       id: 't_key',
@@ -286,17 +286,17 @@ export const SAFETY_LESSON_02: SafetyLessonDef = {
     {
       id: 't_controls',
       anchor: ['sa.02.segments', 'sa.02.level', 'sa.02.duration'],
-      says: 'SEGMENTS adds or removes parts of the day. LEVEL and DURATION set the selected segment.',
+      says: 'SEGMENTS adds or removes parts of the day and selects one. LEVEL sets the selected segment’s level. DURATION sets how long it lasts, in h (hours) and min (minutes).',
     },
     {
       id: 't_meter',
       anchor: ['sa.02.meter', 'sa.02.banner'],
-      says: 'The dose meter adds every share. The banner says it is a recommended model, not a legal compliance meter.',
+      says: 'The dose meter adds up every segment’s share of the daily dose. Its banner says what it is: a recommended occupational exposure model, not a legal compliance meter.',
     },
     {
       id: 't_options',
       anchor: ['sa.02.distance', 'sa.02.break', 'sa.02.measured'],
-      says: 'DISTANCE picks an example scenario, QUIET BREAK adds rest, and MEASURED flags time whose level is unknown.',
+      says: 'DISTANCE sets an example level for NEAR, MID or FAR. QUIET BREAK adds a rest to the day. MEASURED marks a segment whose level is not known.',
     },
     {
       id: 't_checks',
@@ -309,49 +309,49 @@ export const SAFETY_LESSON_02: SafetyLessonDef = {
     {
       id: 'set_85_8h',
       anchor: ['sa.02.level', 'sa.02.duration', 'sa.02.meter'],
-      do: 'Set one segment to 85 dBA for 8 hours.',
-      notice: 'The meter reads 100% of the recommended daily dose.',
+      do: 'Drag the DURATION slider to 8 h.',
+      notice: 'TOTAL reads 100%: 85 dBA for 8 hours is the whole recommended daily dose.',
       why: '85 dBA for 8 hours is the reference point of this model.',
       target: { control: 'state', value: 'ref_85_8h' },
     },
     {
       id: 'raise_to_88',
       anchor: ['sa.02.level', 'sa.02.meter'],
-      do: 'Change it to 88 dBA for 2 hours.',
-      notice: 'The meter reads 50%: at 88 dBA the model allows 4 hours.',
-      why: 'Each 3 dB increase halves the allowed time.',
+      do: 'Drag the DURATION slider to 2 h. Then tap LEVEL and drag the slider to 88 dBA.',
+      notice: 'TOTAL reads 50%, and ALLOWED reads 4 h: at 88 dBA the model allows 4 hours for 100%.',
+      why: 'Each increase of 3 dB (decibels) halves the allowed time: 8 hours at 85 dBA, 4 hours at 88 dBA.',
       target: { control: 'state', value: 'seg_88_2h' },
     },
     {
       id: 'build_example_day',
       anchor: ['sa.02.segments', 'sa.02.meter'],
-      do: 'Build the example day: 85 dBA for 2 h, 91 dBA for 1 h, 97 dBA for 15 min.',
-      notice: 'The shares are 25%, 50% and 50%, for a total of 125%.',
-      why: 'Fifteen loud minutes used as much of the budget as a whole hour of soundcheck.',
+      do: 'Tap SEGMENTS and tap REMOVE ALL. Then add LOAD-IN, SOUNDCHECK and SHOW PEAK.',
+      notice: 'The day is now 85 dBA for 2 h, 91 dBA for 1 h and 97 dBA for 15 min. The three shares are 25%, 50% and 50%, and TOTAL reads 125%.',
+      why: 'Fifteen minutes at 97 dBA used as much of the daily dose as a whole hour at 91 dBA.',
       target: { control: 'state', value: 'example_day' },
     },
     {
       id: 'reduce_last',
       anchor: ['sa.02.level', 'sa.02.meter'],
-      do: 'Lower the last segment to 94 dBA, then to 91 dBA.',
-      notice: 'The total drops to 100%, then to 87.5%.',
-      why: 'Reaching 100% is still at the recommended dose; a further reduction lowers it.',
+      do: 'Tap LEVEL and drag the slider to 94 dBA. Then drag it to 91 dBA.',
+      notice: 'With SHOW PEAK at 94 dBA, TOTAL read 100%. With SHOW PEAK at 91 dBA, TOTAL reads 87.5%.',
+      why: 'A total of 100% is the whole recommended daily dose, with nothing to spare. Each 3 dB less halves the share of SHOW PEAK.',
       target: { control: 'state', value: 'example_lower' },
     },
     {
       id: 'add_break',
       anchor: ['sa.02.break', 'sa.02.meter'],
-      do: 'Add a quiet break after the soundcheck.',
-      notice: 'The total does not go down. The break adds no new dose but erases none.',
-      why: 'Rest protects what comes next; it never undoes exposure already taken.',
+      do: 'Tap QUIET BREAK.',
+      notice: 'A quiet break joins the day, and TOTAL does not change. The break adds no dose, and it takes none away.',
+      why: 'Time in the quiet adds nothing to the dose. It never undoes exposure already taken.',
       target: { control: 'state', value: 'quiet_break' },
     },
     {
       id: 'mark_unmeasured',
       anchor: ['sa.02.measured', 'sa.02.meter'],
-      do: 'Mark one segment UNMEASURED.',
-      notice: 'The total is marked PARTIAL.',
-      why: 'Unknown exposure is never counted as zero.',
+      do: 'Tap SEGMENTS and select LOAD-IN. Then tap MEASURED and pick UNMEASURED.',
+      notice: 'TOTAL is now marked PARTIAL, and SELECTED reads UNKNOWN: the share of LOAD-IN is no longer counted.',
+      why: 'Unknown exposure is never counted as zero. A total that leaves time out covers only part of the day.',
       target: { control: 'measured', value: 'unmeasured' },
     },
   ],

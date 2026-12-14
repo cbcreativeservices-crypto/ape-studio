@@ -12,8 +12,8 @@
  *          QUICK CHECKS, the takeaway, the glossary's words, MORE DETAIL
  *          (closed; the continuous-load case lives there), NEXT / FINISH.
  *   DOCK   EQUIPMENT (the six cards: tap one to place it — never drag-only),
- *          CIRCUIT (A or B: where the next card goes; the selected card
- *          moves with it), B STRIP and UPSTREAM (tap keys).
+ *          CIRCUIT (A or B: where a tapped card goes; picking it moves no
+ *          card), B STRIP and UPSTREAM (tap keys).
  *
  * The verdict words are the engine's: WITHIN THE STATED RATINGS, EXCEEDS,
  * NOT VERIFIED — a comparison of numbers, never "safe", never green. Every
@@ -35,20 +35,29 @@ import type { Interaction, SimState } from '../labTypes';
 import { L03_EQUIPMENT, VERDICT_LABEL, evaluateLesson03, lesson03StateId, type CircuitResult, type DistributionResult } from '../engine/evaluateDistribution';
 import { DistributionStage, type DistStageState } from '../art/distribution/scene';
 import { CARD_NAME, START, fmtA, pickCircuit, tapCard, unplugAll, unplugSelected, type CircuitId, type Placing, type StripB, type Upstream } from '../art/distribution/model';
-import { GROUNDING_SCREEN_GUIDES_A } from '../groundingScreenGuidesA';
-import { lesson03Walk } from './lesson03Walk';
 import { LessonEnd, LessonReading, NowBox, Section, partStyles, useLessonChecks } from './lessonPartsA';
+import { GROUNDING_WALKS } from './groundingGuides';
 
 type Sim = Extract<Interaction, { kind: 'simulator' }>;
 const L = LESSON_03;
 const SIM = L.interaction as Sim;
 const STATE: Readonly<Record<string, SimState>> = Object.fromEntries(SIM.states.map((s) => [s.id, s]));
 const CTL = Object.fromEntries(SIM.controls.map((c) => [c.id, c])) as Record<'cards' | 'circuit' | 'strip_b' | 'upstream', Sim['controls'][number]>;
-const WALK = lesson03Walk(L, GROUNDING_SCREEN_GUIDES_A.l03_distribution?.intro);
+const WALK = GROUNDING_WALKS[3];
 
 const MODEL_NOTE = 'A conceptual drawing of a fictional venue, not a wiring guide; the meters compare numbers and certify nothing.';
 
+/** The CIRCUIT key's words (audit G-C-001): the key only chooses where a tap
+ *  puts a card; picking a circuit never moves one. */
+export const CIRCUIT_BLURB: Readonly<Record<CircuitId, string>> = {
+  A: 'A card you tap under EQUIPMENT goes on Circuit A. Picking a circuit here moves no card.',
+  B: 'A card you tap under EQUIPMENT goes on Circuit B. Picking a circuit here moves no card.',
+};
+
 /** The engine's result for each circuit (null = refused). */
+/** What the 15 A STRIP option says in the B STRIP tray. */
+export const STRIP_15_BLURB = 'A strip rated 15 A on Circuit B. The path is then a 15 A path, although the breaker is still 20 A.';
+
 export function circuitsOf(r: DistributionResult): Record<CircuitId, CircuitResult | null> {
   if (!r.ok) return { A: null, B: null };
   return { A: r.circuits.find((c) => c.id === 'A') ?? null, B: r.circuits.find((c) => c.id === 'B') ?? null };
@@ -103,6 +112,10 @@ export function Lesson03Page({ ctx, walkHost = false }: { ctx: PageCtx; walkHost
   const [placing, setPlacing] = useState<Placing>(START.placing);
   const [stripB, setStripB] = useState<StripB>(START.stripB);
   const [upstream, setUpstream] = useState<Upstream>(START.upstream);
+  // Every pick is a change the guide sees: picking the option that is already selected reported none, so a step
+  // that asked for it could not finish (audit pass 2, G2-001). `picks` counts the picks.
+  const [picks, setPicks] = useState(0);
+  const bump = () => setPicks((n) => n + 1);
   const input = { placements: placing.placements, stripB, upstream };
   const result = useMemo(() => evaluateLesson03({ placements: placing.placements, stripB, upstream }), [placing.placements, stripB, upstream]);
   const circuits = circuitsOf(result);
@@ -133,10 +146,9 @@ export function Lesson03Page({ ctx, walkHost = false }: { ctx: PageCtx; walkHost
           <View style={styles.chipRow}>
             {L03_EQUIPMENT.map((e) => {
               const where = placing.placements[e.id];
-              return <LabChip key={e.id} label={`${CARD_NAME[e.id].full} ${fmtA(e.amps)}${where ? ` · ON ${where}` : ''}`} selected={sel === e.id} onPress={() => setPlacing((p) => tapCard(p, e.id))} />;
+              return <LabChip key={e.id} label={`${CARD_NAME[e.id].full} ${fmtA(e.amps)}${where ? ` · ON ${where}` : ''}`} selected={sel === e.id} onPress={() => (bump(), setPlacing((p) => tapCard(p, e.id)))} />;
             })}
           </View>
-          <Text style={styles.trayNote}>Then CIRCUIT moves the selected card to the other circuit.</Text>
           <View style={styles.chipRow}>
             {sel && placing.placements[sel] ? <LabChip label={`UNPLUG ${CARD_NAME[sel].full}`} selected={false} onPress={() => setPlacing((p) => unplugSelected(p))} /> : null}
             {placedCount > 0 ? <LabChip label="UNPLUG ALL" selected={false} onPress={() => setPlacing((p) => unplugAll(p))} /> : null}
@@ -150,11 +162,11 @@ export function Lesson03Page({ ctx, walkHost = false }: { ctx: PageCtx; walkHost
       label: CTL.circuit.label,
       valueLabel: placing.circuit,
       options: [
-        { id: 'A', label: 'A', blurb: sel && placing.placements[sel] ? `${CARD_NAME[sel].full} is on Circuit ${placing.placements[sel]}; the next card goes on Circuit ${placing.circuit}.` : `The next card goes on Circuit ${placing.circuit}.` },
-        { id: 'B', label: 'B', blurb: sel && placing.placements[sel] ? `${CARD_NAME[sel].full} is on Circuit ${placing.placements[sel]}; the next card goes on Circuit ${placing.circuit}.` : `The next card goes on Circuit ${placing.circuit}.` },
+        { id: 'A', label: 'A', blurb: CIRCUIT_BLURB.A },
+        { id: 'B', label: 'B', blurb: CIRCUIT_BLURB.B },
       ],
       selectedId: placing.circuit,
-      onSelect: (id) => setPlacing((p) => pickCircuit(p, id === 'B' ? 'B' : 'A')),
+      onSelect: (id) => (bump(), setPlacing((p) => pickCircuit(p, id === 'B' ? 'B' : 'A'))),
       sticky: true,
     },
     {
@@ -165,10 +177,11 @@ export function Lesson03Page({ ctx, walkHost = false }: { ctx: PageCtx; walkHost
       valueA11y: stripB === '15' ? '15 A STRIP' : '20 A DISTRIBUTION',
       options: [
         { id: '20', label: '20 A DISTRIBUTION' },
-        { id: '15', label: '15 A STRIP', blurb: STATE.strip_limit?.caption },
+        // The option's own words, true whatever is plugged into Circuit B (the state caption quotes one layout's amps; audit pass 2, G2-017).
+        { id: '15', label: '15 A STRIP', blurb: STRIP_15_BLURB },
       ],
       selectedId: stripB,
-      onSelect: (id) => setStripB(id === '15' ? '15' : '20'),
+      onSelect: (id) => (bump(), setStripB(id === '15' ? '15' : '20')),
       sticky: true,
     },
     {
@@ -181,13 +194,13 @@ export function Lesson03Page({ ctx, walkHost = false }: { ctx: PageCtx; walkHost
         { id: 'unknown', label: 'UNKNOWN', blurb: STATE.not_verified?.caption },
       ],
       selectedId: upstream,
-      onSelect: (id) => setUpstream(id === 'unknown' ? 'unknown' : 'verified'),
+      onSelect: (id) => (bump(), setUpstream(id === 'unknown' ? 'unknown' : 'verified')),
       sticky: true,
     },
   ];
 
   // ── the walkthrough's view of this page (control ids from the data) ─────
-  const walkState = useWalkState({ state: stateId ?? undefined, circuit: placing.circuit, strip_b: Number(stripB), upstream });
+  const walkState = useWalkState({ state: stateId ?? undefined, circuit: placing.circuit, strip_b: Number(stripB), upstream, picks });
   const walkSetters = useMemo<WalkSetters>(
     () => ({
       strip_b: { set: (v) => setStripB(String(v) === '15' ? '15' : '20') },
@@ -237,6 +250,5 @@ export function Lesson03Page({ ctx, walkHost = false }: { ctx: PageCtx; walkHost
 const styles = StyleSheet.create({
   tray: { gap: 8 },
   trayHead: { color: colors.amberLabel, fontFamily: fonts.oswaldMedium, fontSize: 12, letterSpacing: 1.2 },
-  trayNote: { color: colors.textSub, fontFamily: fonts.barlowRegular, fontSize: 13.5, lineHeight: 19 },
   chipRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
 });

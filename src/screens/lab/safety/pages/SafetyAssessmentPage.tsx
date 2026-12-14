@@ -15,7 +15,11 @@
  *     variant drawn by seed (INSPECT_VARIANTS): no hazard count, no markers,
  *     no feedback until it is finished. A retake draws a fresh variant;
  *   • each gate is recorded on its own through recordAssessmentPass (only
- *     ever adds); the page is done (ctx.markDone) once both are banked;
+ *     ever adds); the page is done (ctx.markDone) once both are banked. A
+ *     banked gate is also kept by the lab screen (useSafetySession: memory
+ *     only, for this visit to the lab), so leaving the page by PREV / NEXT /
+ *     CONTENTS or a "Taught in Lesson N" link does not lose it (audit
+ *     S-C-001, 2026-12-14);
  *   • the disclaimer again after the result.
  *
  * Words come from data/assessment.ts, data/environments.ts and the lesson
@@ -40,6 +44,7 @@ import {
   type FinalInspection,
 } from '../engine/assessment';
 import { InspectorBrief, InspectorWorkbench, type InspectorLessonLink } from './InspectorWorkbench';
+import { useSafetySession } from './safetySession';
 
 export const ASSESSMENT_NUM = 18;
 const LESSON_BY_ID: Readonly<Record<string, { num: number; title: string }>> = Object.fromEntries(SAFETY_LESSONS.map((l) => [l.id, { num: l.num, title: l.title }]));
@@ -48,12 +53,16 @@ const LESSON_BY_ID: Readonly<Record<string, { num: number; title: string }>> = O
  *  it can be reproduced). */
 const newSeed = () => Math.floor(Date.now() % 2147483647) ^ Math.floor(Math.random() * 65536);
 
+const BOTH_GATES = [ASSESSMENT_UNIT, FINAL_INSPECTION_UNIT] as const;
+
 export function SafetyAssessmentPage({ ctx, lessonPage }: { ctx: PageCtx; lessonPage?: (num: number) => number | undefined }) {
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [result, setResult] = useState<DecisionsResult | null>(null);
   const [missing, setMissing] = useState<string[]>([]);
   const [attempt, setAttempt] = useState(1);
-  const [units, setUnits] = useState<Set<string>>(() => new Set(ctx.isDone ? [ASSESSMENT_UNIT, FINAL_INSPECTION_UNIT] : []));
+  // A gate passed earlier in this visit comes back with the page (S-C-001).
+  const session = useSafetySession();
+  const [units, setUnits] = useState<Set<string>>(() => new Set([...(ctx.isDone ? BOTH_GATES : []), ...(session?.units() ?? [])]));
   const [fi, setFi] = useState<FinalInspection | null>(null);
   const [fiAttempt, setFiAttempt] = useState(0);
   const locked = !!result;
@@ -63,6 +72,12 @@ export function SafetyAssessmentPage({ ctx, lessonPage }: { ctx: PageCtx; lesson
     // ctx.markDone is stable per page; isDone guards a second mark
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [units]);
+
+  // The saved "done" can arrive after the page is drawn (a slow read): the two
+  // gates then follow it, instead of staying on "not passed yet" (S-C-008).
+  useEffect(() => {
+    if (ctx.isDone) setUnits((u) => (assessmentPassed(u) ? u : new Set([...u, ...BOTH_GATES])));
+  }, [ctx.isDone]);
 
   const lessonLink: InspectorLessonLink = (id) => {
     const l = LESSON_BY_ID[id];
@@ -87,6 +102,7 @@ export function SafetyAssessmentPage({ ctx, lessonPage }: { ctx: PageCtx; lesson
     const r = evaluateDecisions(answers);
     setResult(r);
     setMissing([]);
+    session?.bank(recordAssessmentPass(new Set(), { decisions: r }).added);
     setUnits((u) => recordAssessmentPass(u, { decisions: r }).units);
   };
 
@@ -163,7 +179,10 @@ export function SafetyAssessmentPage({ ctx, lessonPage }: { ctx: PageCtx; lesson
               objectIds={fi.variant.objectIds}
               anchors={{ scene: 'sa.18.scene', key: 'sa.18.key', debrief: 'sa.18.debrief' }}
               lessonLink={lessonLink}
-              onResult={(r) => setUnits((u) => recordAssessmentPass(u, { inspection: r }).units)}
+              onResult={(r) => {
+                session?.bank(recordAssessmentPass(new Set(), { inspection: r }).added);
+                setUnits((u) => recordAssessmentPass(u, { inspection: r }).units);
+              }}
               onStartAgain={startFinal}
               startAgainLabel="TRY A NEW FINAL INSPECTION"
             />

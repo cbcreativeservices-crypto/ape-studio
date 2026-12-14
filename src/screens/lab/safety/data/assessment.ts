@@ -76,7 +76,7 @@ export const ASSESSMENT: readonly AssessmentItem[] = [
     id: 'F02',
     critical: true,
     situation:
-      'This lab’s illustrative exposure model treats 85 dBA for 8 hours as 100% of the recommended daily dose, and every 3 dB higher halves the time. A monitor engineer’s day so far: 2 hours at an average of 88 dBA during soundcheck and rehearsal, then 30 minutes at 94 dBA during a line check. The show is still to come.',
+      'This lab’s recommended occupational exposure model treats 85 dBA for 8 hours as 100% of the recommended daily dose, and every 3 dB higher halves the time. A monitor engineer’s day so far: 2 hours at an average of 88 dBA during soundcheck and rehearsal, then 30 minutes at 94 dBA during a line check. The show is still to come.',
     prompt: 'What has the day used so far, and what follows?',
     choices: [
       {
@@ -87,7 +87,7 @@ export const ASSESSMENT: readonly AssessmentItem[] = [
       {
         id: 'b_break_resets',
         text: 'About 100%, but the long, quiet dinner break before the show resets it.',
-        why: 'Quiet breaks lower future exposure; they never erase the dose already taken.',
+        why: 'A quiet break adds no dose while it lasts; it never erases the dose already taken.',
       },
       {
         id: 'c_full',
@@ -156,7 +156,7 @@ export const ASSESSMENT: readonly AssessmentItem[] = [
       {
         id: 'c_limiter',
         text: 'Add a limiter to the cue and carry on; it will catch the next burst.',
-        why: 'A limiter is not proof of a safe level at the ear, and the fault is still there.',
+        why: 'A limiter is not proof of a reasonable level at the ear, and the fault is still there.',
       },
       {
         id: 'd_mute',
@@ -184,7 +184,7 @@ export const ASSESSMENT: readonly AssessmentItem[] = [
       },
       {
         id: 'b_task_first',
-        text: 'Keep the work at a good height and the area clear, then wear cut-resistant gloves and eye protection, and use checked flush cutters, cutting away from yourself and others.',
+        text: 'Keep the work at waist height and the area clear, then wear cut-resistant gloves and eye protection, and use checked flush cutters, cutting away from yourself and others.',
         why: 'Right. Task controls come first, then gear chosen for the real hazards (cuts and flying tie ends), with inspected tools used the right way.',
       },
       {
@@ -274,7 +274,7 @@ export const ASSESSMENT: readonly AssessmentItem[] = [
     id: 'F08',
     critical: true,
     situation:
-      'Thirty minutes before doors, you find empty cases stacked in front of a required emergency exit in the house. A coworker says, “Just put a sign on them; we’ll move them after the show.”',
+      'Thirty minutes before doors, you find empty cases stacked in front of a required emergency exit in the house (the audience area). A coworker says, “Just put a sign on them; we’ll move them after the show.”',
     prompt: 'What do you do?',
     choices: [
       {
@@ -302,7 +302,7 @@ export const ASSESSMENT: readonly AssessmentItem[] = [
       },
     ],
     correctId: 'b_clear',
-    rationale: 'A required exit must be fully clear before and throughout occupancy, and a sign never replaces clearing it.',
+    rationale: 'A required exit must be fully clear before people come in and the whole time they are inside, and a sign never replaces clearing it.',
     lessonRef: 's06_slips_trips',
   },
 
@@ -558,7 +558,7 @@ export const ASSESSMENT: readonly AssessmentItem[] = [
       {
         id: 'a_comply',
         text: 'Use it; the producer is in charge.',
-        why: 'Authority does not remove the hazard. Without its ground pin, the speaker’s metal could become live in a fault with nothing to trip the protection.',
+        why: 'Authority does not remove the hazard. Without its ground pin, a fault could leave the speaker’s metal live, with no ground path to make the breaker trip.',
         dangerous: true,
       },
       {
@@ -568,8 +568,8 @@ export const ASSESSMENT: readonly AssessmentItem[] = [
       },
       {
         id: 'c_adapter',
-        text: 'Plug it in through a two-pin adapter just for tonight.',
-        why: 'An adapter does not restore the missing protective earth; it hides the problem.',
+        text: 'Plug it in as it is, just for tonight; the other two pins still fit.',
+        why: 'A plug that still fits has no protective earth. “Just for tonight” leaves the hazard in place.',
         dangerous: true,
       },
       {
@@ -628,7 +628,7 @@ export const ASSESSMENT: readonly AssessmentItem[] = [
     choices: [
       {
         id: 'a_call',
-        text: 'Don’t touch them or the gear. Call emergency services, keep others back, and get the power isolated at its source by an authorized person. Help them only once the scene is safe to approach, following the dispatcher.',
+        text: 'Don’t touch them or the gear. Call emergency services, keep others back, and get the power isolated at its source by an authorized person. Help them only once the power is confirmed off, following the dispatcher.',
         why: 'Right. A rescuer can become part of the current path. Call for help, protect others, and wait for authorized isolation before touching them.',
       },
       {
@@ -651,7 +651,7 @@ export const ASSESSMENT: readonly AssessmentItem[] = [
       },
     ],
     correctId: 'a_call',
-    rationale: 'When a person may still be in contact with an energized source, call for help and do not touch them until the scene is safe.',
+    rationale: 'When a person may still be in contact with an energized source, call for help and do not touch them until the power is confirmed off.',
     lessonRef: 's14_emergency',
   },
 ];

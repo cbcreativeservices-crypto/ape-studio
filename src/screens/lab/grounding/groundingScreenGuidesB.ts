@@ -35,8 +35,8 @@ export const GROUNDING_SCREEN_GUIDES_B: Partial<Record<LessonId, ScreenGuide>> =
     control: [
       'SETUP: A (standard, the shield on pin 1 at both ends), B (the one-end exception) or C (transformer-isolated).',
       'PHANTOM: Phantom · Mic powered, Phantom · Pin 1 open, or Phantom · Through a transformer.',
-      'Each key opens its choices; pick one and the drawing, the readouts and WHAT THE DISPLAY SHOWS change together.',
-      'Under the reading: three QUICK CHECKS, then NEXT at the end of the page.',
+      'SETUP and PHANTOM each open their choices; pick one and the drawing, the readouts and WHAT THE DISPLAY SHOWS change together.',
+      'Below the lesson text: three QUICK CHECKS, then NEXT at the end of the page.',
     ],
     changes: [
       'A to B: the shield stops short of the input device and its open end is drawn. Pin 1 still goes to each chassis.',
@@ -70,10 +70,10 @@ export const GROUNDING_SCREEN_GUIDES_B: Partial<Record<LessonId, ScreenGuide>> =
       'SCENARIO: Healthy balanced system, Susceptible system, Purpose-built line-level isolator, Second signal path, or Radio interference.',
       'SHOW PATHS: turns the loop arrows on or off.',
       'No control here takes away protective earth: PE reads INTACT in every scenario.',
-      'Under the reading: three QUICK CHECKS, then NEXT at the end of the page.',
+      'Below the lesson text: three QUICK CHECKS, then NEXT at the end of the page.',
     ],
     changes: [
-      'Healthy to Susceptible: the same loop, but a legacy input lets shield current in, so the meter rises to AUDIBLE HUM.',
+      'Healthy to Susceptible: the same loop, but an older input design lets shield current in, so the meter rises to AUDIBLE HUM.',
       'The isolator breaks the shield path in the cable (LOOP BROKEN HERE), and both PE lines stay.',
       'A second path or a radio brings noise back: LOWER HUM, STILL THERE or RADIO BUZZ.',
     ],
@@ -96,14 +96,14 @@ export const GROUNDING_SCREEN_GUIDES_B: Partial<Record<LessonId, ScreenGuide>> =
       start: 'Tap SOUND and pick Power-line hum: one tall peak at 60 Hz. Then tap REGION and pick 50 Hz: the lit pair moves to 50 and 100.',
     },
     seeing: [
-      'WAVEFORM: the first 100 ms of the sound on a real time base. Below it, the spectrum: 0–300 Hz (LINEAR) with 50, 60, 100 and 120 Hz marked, and 20 Hz–20 kHz (LOG).',
+      'WAVEFORM: the first 100 ms of the sound on a real time base. Below it, the spectrum: 0–300 Hz (LINEAR, an even scale) with 50, 60, 100 and 120 Hz marked, and 20 Hz–20 kHz (LOG, a stretched scale where every octave takes the same width).',
       'Peaks are labeled in text. The KEY names every mark; SHOWING, MAIN PEAK and REGION say it in words.',
     ],
     control: [
       'SOUND: the nine sounds, from Clean program to Transformer hum in the room.',
       'REGION: 60 Hz (US) or 50 Hz, which lights the matching pair. A / B: A is the clean program, B adds the chosen noise.',
       'LISTEN: tap to play the chosen sound, tap again to stop. The written symptom and the spectrum carry the same information.',
-      'Under the reading: three QUICK CHECKS, then NEXT at the end of the page.',
+      'Below the lesson text: three QUICK CHECKS, then NEXT at the end of the page.',
     ],
     changes: [
       'Power-line hum: one main peak at 60 Hz (50 Hz). Ripple: the main peak moves to 120 Hz (100 Hz), an octave up.',

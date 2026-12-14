@@ -21,17 +21,17 @@ export const LESSON_06: LessonDef = {
   num: 6,
   title: 'Balanced and unbalanced connections',
   purpose:
-    'Choosing the right interconnect is the first defense against hum and noise. This lesson shows what “balanced” really means, and why a connector’s shape cannot tell you.',
+    'Choosing the right cable and connection is the first defense against hum and noise. This lesson shows what “balanced” really means, and why a connector’s shape cannot tell you.',
   points: [
-    'A balanced line is defined by matched impedances from each signal conductor to the reference, not by equal and opposite voltages. A differential input responds to the difference between the two conductors and rejects what they share.',
-    'That rejection, called common-mode rejection, is finite. It depends on how well the source, cable and receiver impedances match, and on frequency.',
+    'A balanced line has two signal conductors whose impedances to the reference (the shared 0 V point) are matched. Impedance is opposition to alternating current, in ohms. Equal and opposite voltages are not what makes a line balanced. A differential receiver (a differential input) listens to the difference between the two conductors and rejects whatever they share.',
+    'That rejection, called common-mode rejection, has a limit. It depends on how well the source, cable and receiver impedances match, and on frequency.',
     'Conventional 3-pin analog XLR: pin 1 shield, pin 2 positive (non-inverting), pin 3 negative (inverting). Here + and − are audio polarity, not power terminals or DC positive and negative.',
-    'The same TRS plug can be balanced mono (tip +, ring −, sleeve shield) or stereo (tip left, ring right, sleeve common). TS and RCA are usually unbalanced, and their shield carries the signal return. Connector shape never establishes level, balance, protocol or power rating.',
-    'Mic, instrument, line and speaker levels are different jobs. Speaker cable carries amplifier power, not a line signal. Some amplifier outputs float or are bridged: never tie a speaker negative to chassis or common unless the maker explicitly allows it.',
+    'The same TRS plug can be balanced mono (tip +, ring −, sleeve shield) or stereo (tip left, ring right, sleeve common). TS (tip-sleeve) and RCA are usually unbalanced, and their shield carries the signal return. Connector shape never establishes level, balance, protocol or power rating.',
+    'Mic, instrument, line and speaker levels are different jobs. Speaker cable carries amplifier power, not a line signal. On some amplifiers neither speaker terminal is connected to the chassis (a floating output), or two channels are joined so both terminals carry signal (a bridged output). Never connect a speaker negative to the chassis or to a shared ground unless the maker’s manual explicitly allows it.',
   ],
   figure: {
     caption:
-      'Two traces enter a differential receiver. V+ carries half the signal plus induced noise; V− carries minus half the signal plus the same noise. The receiver subtracts them and outputs the signal alone. Connectors are drawn as their mating faces: XLR pins 1, 2 and 3, and TRS tip, ring and sleeve.',
+      'Two traces enter a differential receiver. V+ carries half the signal plus noise picked up along the cable; V− carries minus half the signal plus the same noise. The receiver subtracts them and outputs the signal alone. Connectors are drawn as their mating faces: XLR pins 1, 2 and 3, and TRS tip, ring and sleeve.',
     key: [
       's — wanted signal',
       'n — induced noise (the same on both conductors)',
@@ -49,7 +49,7 @@ export const LESSON_06: LessonDef = {
     kind: 'simulator',
     unit: 'l06_sim',
     intro:
-      'Two input traces feed a differential receiver. Add noise, add a small mismatch, and switch the source type to see what the receiver rejects. Then open the cable picker for five real jobs. Mute before patching anything in real life, and keep signal cables and speaker power apart: they are different jobs.',
+      'Two input traces feed a differential receiver. Add noise, add a small mismatch, and switch the source type to see what the receiver rejects. Then open the cable picker for five real jobs. Mute before plugging or unplugging cables in real life, and keep signal cables and speaker power apart: they are different jobs.',
     controls: [
       {
         id: 'noise',
@@ -61,7 +61,7 @@ export const LESSON_06: LessonDef = {
         id: 'mismatch',
         label: 'MISMATCH',
         range: '0–10 %',
-        note: 'How much more noise one leg picks up than the other. 0 % is the ideal case.',
+        note: 'How much more noise one leg (one of the two signal conductors) picks up than the other. 0 % is the ideal case.',
       },
       {
         id: 'source',
@@ -85,43 +85,43 @@ export const LESSON_06: LessonDef = {
         id: 'mismatch',
         label: 'Small mismatch',
         caption:
-          'With a 5 % mismatch, V+ = 0.5s + 1.05n while V− stays −0.5s + n. The output is s + 0.05n: a small residual of noise survives. Rejection is good, but finite.',
+          'With a mismatch, V+ picks up a little more noise than V−, and that extra part does not cancel. Example: at MISMATCH 5 %, V+ = 0.5s + 1.05n and V− = −0.5s + n, so the output is s + 0.05n. RESIDUAL shows the share of the noise that is left.',
       },
       {
         id: 'imp_balanced',
         label: 'Impedance-balanced source',
         caption:
-          'All the signal is on one leg: V+ = s + n, V− = n. The other leg carries no signal but has a matched impedance to the reference, so noise still arrives equally and the output is still s. This is a balanced line, not an unbalanced one.',
+          'All the signal is on one leg: V+ = s + n, V− = n. The other leg carries no signal but has a matched impedance to the reference, so noise still arrives equally. With MISMATCH at 0 %, the output is s alone. This is a balanced line, not an unbalanced one.',
       },
       {
         id: 'unbalanced',
         label: 'Unbalanced line',
         caption:
-          'One signal conductor inside a shield that carries the return. Noise picked up along the way has no matching partner to cancel against, so more of it reaches the input.',
+          'One signal conductor inside a shield that carries the return. Noise picked up along the way has no matching partner to cancel against, so in this model all of it reaches the input.',
       },
       {
         id: 'job_condenser',
         label: 'Job 1: condenser mic to mixer',
         caption:
-          'A balanced XLR mic cable. It carries the mic signal on pins 2 and 3, and the phantom power the mic needs from the mixer.',
+          'A balanced XLR mic cable. It carries the mic signal on pins 2 and 3, and phantom power: DC power the mixer sends up the cable to run a condenser mic.',
       },
       {
         id: 'job_guitar',
         label: 'Job 2: passive guitar to a mixer mic input',
         caption:
-          'An instrument cable from the guitar to a DI box, then a balanced XLR from the DI to the mic input. The DI suits the guitar’s high impedance and turns the long run into a balanced line.',
+          'An instrument cable from the guitar to a DI box, then a balanced XLR from the DI to the mic input. The DI gives the passive guitar (one with no battery-powered electronics) the high input impedance it needs, so the guitar’s high frequencies are not dulled, and it turns the long run into a balanced line.',
       },
       {
         id: 'job_monitors',
-        label: 'Job 3: balanced interface to powered monitors',
+        label: 'Job 3: interface with balanced TRS outputs to powered monitors',
         caption:
-          'Balanced line cables, XLR or balanced TRS, matching each end’s connectors. Powered monitors take a line signal; their amplifiers are inside.',
+          'Balanced TRS line cables: tip +, ring −, sleeve shield. Where both ends have XLR connectors, a balanced XLR cable does the same job. Powered monitors take a line signal; their amplifiers are inside.',
       },
       {
         id: 'job_passive',
         label: 'Job 4: amplifier to passive speaker',
         caption:
-          'Speaker cable rated for the amplifier’s current and the run length, never shielded instrument or mic cable. This connection carries amplifier power, so mute or switch off before patching.',
+          'Speaker cable rated for the amplifier’s current and the run length, never shielded instrument or mic cable. This connection carries amplifier power, so mute or switch off before plugging or unplugging cables.',
       },
       {
         id: 'job_headphone',
@@ -154,7 +154,7 @@ export const LESSON_06: LessonDef = {
         {
           id: 'd_line',
           text: 'It carries line level.',
-          why: 'Shape never establishes level either. TRS plugs carry line, instrument-insert and headphone signals.',
+          why: 'Shape never establishes level either. TRS plugs carry balanced line signals, insert send-and-return signals and headphone signals.',
         },
       ],
       correctId: 'c_either',
@@ -184,7 +184,7 @@ export const LESSON_06: LessonDef = {
     {
       id: 'l06_q3',
       prompt:
-        'Two balanced lines run past the same dimmer. One has closely matched impedances on its two legs; the other has a mismatch. Which rejects more of the noise?',
+        'Two balanced lines run past the same lighting dimmer, a strong source of electrical noise. One has closely matched impedances on its two legs; the other has a mismatch. Which rejects more of the noise?',
       choices: [
         {
           id: 'a_matched',
@@ -194,7 +194,7 @@ export const LESSON_06: LessonDef = {
         {
           id: 'b_same',
           text: 'Both reject it equally; any balanced connection cancels noise perfectly.',
-          why: 'Rejection is finite and depends on impedance balance and frequency. A mismatch leaves a residual.',
+          why: 'Rejection has a limit and depends on impedance balance and frequency. A mismatch leaves a residual.',
         },
         {
           id: 'c_mismatched',
@@ -235,7 +235,7 @@ export const LESSON_06: LessonDef = {
       title: 'Adapters do not balance anything',
       body: [
         'An XLR-to-TS adapter changes the plug, not the circuit. Joining a balanced output to an unbalanced input may work, lose level or misbehave, depending on the gear; the manuals say which.',
-        'A DI box or a purpose-built interface does the conversion properly. For more connector practice, see the Cable & Connector Fundamentals and Audio Connectors & Cable Selection labs.',
+        'A DI box does the conversion properly from an unbalanced output to a balanced input. From a balanced output to an unbalanced input, a converter built for that job (often a transformer) does it. For more connector practice, see the Cable & Connector Fundamentals and Audio Connectors & Cable Selection labs.',
       ],
     },
   ],
@@ -243,27 +243,27 @@ export const LESSON_06: LessonDef = {
     {
       id: 't_traces',
       anchor: 'ge.06.traces',
-      says: 'Two input traces, V+ and V−, feed the differential receiver.',
+      says: 'Two input traces, V+ and V−, show the voltage on the two signal conductors. Both feed the differential receiver.',
     },
     {
       id: 't_output',
       anchor: 'ge.06.output',
-      says: 'The receiver subtracts V− from V+. Its output trace shows what is left.',
+      says: 'The receiver subtracts V− from V+. The output trace shows what is left: this is what would be heard.',
     },
     {
       id: 't_key',
       anchor: 'ge.06.key',
-      says: 'The key names the signal, the noise, each conductor with its XLR pin and TRS part, the receiver and the twisted pair.',
+      says: 'The key names the signal, the noise, each conductor with its XLR pin and its TRS (tip, ring, sleeve) part, the receiver and the twisted pair.',
     },
     {
       id: 't_controls',
       anchor: ['ge.06.noise', 'ge.06.mismatch', 'ge.06.source'],
-      says: 'NOISE adds the same interference to both legs. MISMATCH makes one leg pick up more. SOURCE changes the source type.',
+      says: 'NOISE adds the same interference to both conductors. MISMATCH makes one conductor pick up more of it than the other. SOURCE changes how the source drives the line.',
     },
     {
       id: 't_picker',
       anchor: ['ge.06.job', 'ge.06.answer'],
-      says: 'The CABLE PICKER has five real jobs. The answer and the reason appear after you choose.',
+      says: 'The CABLE PICKER has five real jobs. Pick a cable for each one. The answer and the reason appear after you choose.',
     },
     {
       id: 't_checks',
@@ -276,33 +276,33 @@ export const LESSON_06: LessonDef = {
     {
       id: 'noise_100',
       anchor: ['ge.06.noise', 'ge.06.traces', 'ge.06.output'],
-      do: 'Raise NOISE to 100 %.',
-      notice: 'Both input traces fill with the same noise, but the output trace stays clean.',
-      why: 'The receiver subtracts V− from V+, so what both share cancels.',
+      do: 'Tap NOISE, then drag the slider up to 100 %.',
+      notice: 'Both input traces fill with the same noise, but the output trace stays clean: none of that noise would be heard.',
+      why: 'The receiver subtracts V− from V+. The noise is the same on both conductors, so it cancels.',
       target: { control: 'noise', value: '100' },
     },
     {
       id: 'mismatch_5',
       anchor: ['ge.06.mismatch', 'ge.06.output'],
-      do: 'Set MISMATCH to 5 %.',
-      notice: 'A small trace of noise appears in the output.',
-      why: 'Rejection is finite; it depends on matched impedances.',
+      do: 'Tap MISMATCH, then drag the slider to 5 %.',
+      notice: 'A small amount of noise now shows on the output trace: a little of it would be heard.',
+      why: 'With a mismatch, one conductor picks up more noise than the other. The extra part does not cancel.',
       target: { control: 'mismatch', value: '5' },
     },
     {
       id: 'source_impedance_balanced',
       anchor: ['ge.06.source', 'ge.06.traces', 'ge.06.output'],
-      do: 'Tap SOURCE to IMPEDANCE-BALANCED.',
-      notice: 'All the signal is on V+, V− carries none, and the noise still cancels.',
-      why: 'Balance is matched impedances, not opposite voltages.',
+      do: 'Drag the MISMATCH slider back to 0 %. Then tap SOURCE and pick IMPEDANCE-BALANCED.',
+      notice: 'All the signal is now on V+, and V− carries only noise. The output trace is still clean: the noise still cancels.',
+      why: 'A line is balanced when its two conductors have matched impedances: the same opposition to current on each. They do not need to carry opposite voltages.',
       target: { control: 'source', value: 'impedance_balanced' },
     },
     {
       id: 'pick_guitar_cable',
       anchor: ['ge.06.job', 'ge.06.answer'],
-      do: 'Open the CABLE PICKER and choose the cable for Job 2, the passive guitar.',
-      notice: 'The answer runs through a DI box before the long balanced run.',
-      why: 'A DI suits the guitar’s high impedance and balances the line.',
+      do: 'Tap CABLE PICKER, pick JOB 2, the passive guitar, and pick its cable.',
+      notice: 'The answer goes from the guitar through an instrument cable to a DI (direct injection) box, then through a balanced XLR cable to the mixer.',
+      why: 'The DI box gives the guitar the high input impedance it needs, so its high frequencies are not dulled, and it turns the long cable run into a balanced line.',
       target: { control: 'job', value: 'job_guitar' },
       showMe: false,
     },

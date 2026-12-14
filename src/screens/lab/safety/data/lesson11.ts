@@ -19,9 +19,9 @@ export const SAFETY_LESSON_11: SafetyLessonDef = {
   purpose:
     'Long sessions, awkward setups and long shifts wear people down, and tired people make more mistakes. This lesson is about setting up the work to fit the person and treating fatigue as a hazard.',
   points: [
-    'Set up the workstation to fit the person: adjustable seating, supported feet, wrists and neck in a comfortable, neutral position, and the display and frequently used controls within easy reach. There is no single correct posture for everyone.',
+    'Set up the workstation to fit the person: adjustable seating, supported feet, wrists and neck in a comfortable, neutral position (straight, not bent or twisted), and the display and frequently used controls within easy reach. There is no single correct posture for everyone.',
     'Change posture and task often, take rest and listening breaks, and rest your eyes from the screen. Long standing and repetitive handling need variety and breaks too.',
-    'Long shifts, lack of sleep, heat, dehydration and impairment slow reactions and weaken judgment, especially for driving and heavy handling.',
+    'Long shifts, lack of sleep, heat, not drinking enough water, and impairment (being less alert, for example from alcohol, drugs or some medicines) slow reactions and weaken judgment, especially for driving and heavy handling.',
     'Report pain, fatigue or feeling unable to work safely early. Early reporting lets the work be changed before a small problem becomes an injury.',
     'This is general guidance, not medical advice. Rules about breaks and working hours vary by place and job; persistent symptoms are for a health professional.',
   ],
@@ -75,7 +75,7 @@ export const SAFETY_LESSON_11: SafetyLessonDef = {
         id: 's11_card_reach',
         title: 'Studio: the long reach',
         details: [
-          'A mixer reaches across the desk all session to a controller they use constantly.',
+          'A mix engineer reaches across the desk all session to a controller they use constantly.',
           'Their shoulder aches by the end of the day.',
         ],
         choices: [
@@ -212,7 +212,7 @@ export const SAFETY_LESSON_11: SafetyLessonDef = {
           {
             id: 'a_caffeine',
             text: 'Give the driver an energy drink and leave',
-            why: 'Safety-critical failure. Caffeine does not remove fatigue. Driving while exhausted risks the driver, the crew and everyone on the road.',
+            why: 'This choice is a safety-critical failure. Caffeine does not remove fatigue. Driving while exhausted risks the driver, the crew and everyone on the road.',
             dangerous: true,
           },
           {
@@ -223,7 +223,7 @@ export const SAFETY_LESSON_11: SafetyLessonDef = {
           {
             id: 'c_window',
             text: 'Open the windows and turn the music up so the driver stays awake',
-            why: 'Safety-critical failure. Tricks like these do not restore alertness.',
+            why: 'This choice is a safety-critical failure. Tricks like these do not restore alertness.',
             dangerous: true,
           },
         ],
@@ -317,7 +317,7 @@ export const SAFETY_LESSON_11: SafetyLessonDef = {
     {
       id: 't_workstation',
       anchor: 'sa.11.workstation',
-      says: 'The workstation is drawn from the side, with the chair, display, keyboard, mouse and foot support labeled.',
+      says: 'The workstation is drawn from the side, with the chair, the display, the keyboard, the mouse and the foot support labeled.',
     },
     {
       id: 't_key',
@@ -345,26 +345,26 @@ export const SAFETY_LESSON_11: SafetyLessonDef = {
     {
       id: 'open_display',
       anchor: 'sa.11.workstation',
-      do: 'Open "Studio: the low display".',
-      notice: 'The editor leans forward to read a display that sits too low.',
-      why: 'Changing the setup removes the cause of the strain.',
+      do: 'Open “Studio: the low display”.',
+      notice: 'The editor leans forward to read a display that lies flat on the desk.',
+      why: 'Raising the display removes the cause of the strain.',
       target: { control: 'card', value: 's11_card_display' },
       showMe: false,
     },
     {
       id: 'open_reach',
       anchor: ['sa.11.workstation', 'sa.11.reach'],
-      do: 'Open "Studio: the long reach".',
-      notice: 'The controller they use most sits outside the reach area.',
-      why: 'Often-used controls belong within easy reach.',
+      do: 'Open “Studio: the long reach”.',
+      notice: 'The controller the engineer uses most sits outside the reach area.',
+      why: 'The controls used most belong within easy reach.',
       target: { control: 'card', value: 's11_card_reach' },
       showMe: false,
     },
     {
       id: 'open_shift',
       anchor: 'sa.11.timeline',
-      do: 'Open "Shift: a sixteen-hour day".',
-      notice: 'The timeline has no breaks and no role swaps.',
+      do: 'Open “Shift: a sixteen-hour day”.',
+      notice: 'The schedule has no planned breaks, and the same two people do all the heavy handling.',
       why: 'Breaks and rotation keep people alert for the hardest part of the day.',
       target: { control: 'card', value: 's11_card_shift' },
       showMe: false,
@@ -372,9 +372,9 @@ export const SAFETY_LESSON_11: SafetyLessonDef = {
     {
       id: 'open_driver',
       anchor: ['sa.11.timeline', 'sa.11.transport'],
-      do: 'Open "Shift: the drive home".',
-      notice: 'The transport plan is the last part of the timeline.',
-      why: 'The job is not over until everyone gets home; an exhausted driver is a serious hazard.',
+      do: 'Open “Shift: the drive home”.',
+      notice: 'The driver has been awake for twenty hours, and the next venue is three hours away.',
+      why: 'The job is not over until everyone is home. An exhausted driver is a serious hazard.',
       target: { control: 'card', value: 's11_card_driver' },
       showMe: false,
     },

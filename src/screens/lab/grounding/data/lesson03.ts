@@ -21,17 +21,17 @@ export const LESSON_03: LessonDef = {
   num: 3,
   title: 'Loads and power distribution',
   purpose:
-    'Sound and lighting gear share a limited amount of current. A power plan starts from real ratings and verified circuits, never from how many sockets are free.',
+    'Sound and lighting gear share a limited amount of current. A power plan starts from real ratings and verified circuits, never from how many outlets are free.',
   points: [
-    'A socket is not a circuit. Several outlets, even in different rooms, can share one breaker, and every load on that circuit counts, including ones you did not plug in.',
-    'Plan from the input current on each nameplate, in amps. An amplifier’s audio output watts are not its AC power draw, and peak speaker watts never equal AC input current.',
-    'For AC equipment, volts × amps (rms) gives volt-amperes (VA), and real watts = VA × power factor. So amps = watts ÷ volts holds only when the power factor is 1 or the assumption is stated. Prefer the maker’s current figure and its start-up information.',
+    'An outlet is not a circuit. Several outlets, even in different rooms, can share one breaker (the automatic switch that cuts the power when a circuit carries too much current), and every load on that circuit counts, including ones you did not plug in.',
+    'Plan from the input current printed on each device’s rating label (its nameplate), in amps. An amplifier’s audio output watts are not its AC power draw, and a speaker’s peak watt figure cannot be turned into the current it draws from the wall.',
+    'For AC equipment, volts times amps gives volt-amperes (VA). Real watts are VA times the power factor, a number from 0 to 1 that depends on the equipment. So dividing watts by volts gives the right amps only when the power factor is 1. That is why the maker’s current figure and its start-up information come first.',
     'The weakest rating in the path sets the limit: the circuit, a power strip, an extension cord or a connector. A 15 A strip on a 20 A circuit is still a 15 A path.',
-    'Cords and reels have limits too: long runs lose voltage, and a coiled reel under heavy load can overheat, so follow the maker’s rating. Power strips are never daisy-chained, and distribution is never improvised.',
+    'Cords and reels have limits too: long runs lose voltage, and a coiled reel under heavy load can overheat, so follow the maker’s rating. Power strips are never plugged one into another (daisy-chained), and power distribution is never put together from whatever cords and strips are at hand.',
   ],
   figure: {
     caption:
-      'A conceptual drawing (not a wiring guide) of two verified 120 V branch circuits; 230 V systems follow the same idea. Each runs from its breaker through a rated cord and strip to equipment cards showing nameplate current. A meter beside each circuit compares its total with the weakest rating in its path.',
+      'A conceptual drawing (not a wiring guide) of two verified 120 V branch circuits (each is the wiring fed by one breaker); 230 V systems follow the same idea. Each runs from its breaker through a rated cord and strip to equipment cards showing nameplate current. A meter beside each circuit compares its total with the weakest rating in its path.',
     key: [
       'Breaker (circuit rating, A)',
       'Circuit A / Circuit B',
@@ -48,14 +48,14 @@ export const LESSON_03: LessonDef = {
     kind: 'simulator',
     unit: 'l03_sim',
     intro:
-      'A fictional US 120 V venue. The venue’s power lead has verified two branch circuits and listed every rating in each path. Circuit A already carries a known 2 A load. Place the equipment cards and watch each total against its weakest rating. The verdict reads “within the stated ratings” or “exceeds”: a comparison of numbers, never a safety certificate.',
+      'A fictional US 120 V venue. The venue’s power lead (the person in charge of the venue’s electrical power) has verified two branch circuits and listed every rating in each path. Circuit A already carries a known 2 A load. Place the equipment cards and watch each total against its weakest rating. The verdict reads “within the stated ratings” or “exceeds”: a comparison of numbers, never a safety certificate.',
     controls: [
       {
         id: 'cards',
         label: 'EQUIPMENT',
-        note: 'Six fictional cards: mixer 1.2 A, stage box 0.5 A, two speakers 3.5 A each, subwoofer 6 A, lighting 4 A. Tap a card, then a circuit.',
+        note: 'Six fictional cards: mixer 1.2 A, stage box 0.5 A, two speakers 3.5 A each, subwoofer 6 A, lighting 4 A. Pick A or B with CIRCUIT, then tap a card to put it on that circuit. Tapping a placed card moves it there.',
       },
-      { id: 'circuit', label: 'CIRCUIT', note: 'Tap key: A or B, where the next card goes.' },
+      { id: 'circuit', label: 'CIRCUIT', note: 'Tap key: A or B, the circuit the next card you tap goes on. Picking A or B moves no card.' },
       {
         id: 'strip_b',
         label: 'B STRIP',
@@ -111,7 +111,7 @@ export const LESSON_03: LessonDef = {
         id: 'not_verified',
         label: 'Upstream loads unknown',
         caption:
-          'No one has confirmed what else is on this circuit. The meter shows NOT VERIFIED instead of a total, because a total without every load would be a guess.',
+          'No one has confirmed what else is on these circuits. Both meters show NOT VERIFIED instead of a total, because a total without every load would be a guess.',
         alert:
           'Stop and ask the venue’s power lead which circuit this is and what else it feeds. Never open a panel or change a breaker to find out.',
       },
@@ -130,7 +130,7 @@ export const LESSON_03: LessonDef = {
         {
           id: 'b_more_strips',
           text: 'Add a second power strip on the same circuit to spread the load.',
-          why: 'More sockets add no capacity. Every strip on that circuit shares the same 15 A.',
+          why: 'More outlets add no capacity. Every strip on that circuit shares the same 15 A.',
         },
         {
           id: 'c_exceeds',
@@ -174,7 +174,7 @@ export const LESSON_03: LessonDef = {
         {
           id: 'b_nameplate',
           text: 'The input current on its nameplate or in the maker’s data, plus any start-up information.',
-          why: 'Right. Nameplate input current, duty cycle and start-up (inrush) figures describe what the amplifier actually draws from the circuit.',
+          why: 'Right. Nameplate input current and start-up (inrush) figures describe what the amplifier actually draws from the circuit.',
         },
         {
           id: 'c_double',
@@ -187,14 +187,14 @@ export const LESSON_03: LessonDef = {
   ],
   checkUnit: 'l03_check',
   takeaway:
-    'Plan power from real nameplate currents and verified distribution — circuit, cord and strip — never from free sockets or assumptions.',
+    'Plan power from real nameplate currents and verified distribution — circuit, cord and strip — never from free outlets or assumptions.',
   // Exact live glossary names only (Comp A check 2026-11-29 + cable lab list 2026-08-15).
   glossary: ['Circuit Breaker', 'Branch circuit', 'Power Factor', 'Inrush Current', 'Voltage Drop'],
   details: [
     {
       title: 'Watts, volt-amperes and power factor',
       body: [
-        'For AC equipment, volts × amps (both rms) gives volt-amperes (VA), the apparent power. Real power in watts is VA × the power factor, a number from 0 to 1.',
+        'For AC equipment, volts times amps gives volt-amperes (VA), the apparent power. Real power in watts is VA × the power factor, a number from 0 to 1.',
         'Example: a device drawing 4 A at 120 V takes 480 VA. With a power factor of 0.9, that is 432 W. The same 480 VA at 230 V is about 2.1 A.',
         'Working backward from watts to amps only works when the power factor is known, which is why the maker’s current figure is preferred.',
       ],
@@ -217,7 +217,7 @@ export const LESSON_03: LessonDef = {
     {
       title: 'Strips, rack distribution, surge devices and conditioners',
       body: [
-        'A power strip adds sockets, not capacity. A rack power distribution unit spreads power inside a rack and has its own rating.',
+        'A power strip adds outlets, not capacity. A rack power distribution unit spreads power inside a rack and has its own rating.',
         'A surge protective device limits voltage spikes; it is not shock protection. A power conditioner may filter noise; it adds no capacity and does not replace a protective earth.',
         'Each one must be rated for the load and suited to where it is used: indoors, outdoors or near water.',
       ],
@@ -227,7 +227,7 @@ export const LESSON_03: LessonDef = {
     {
       id: 't_drawing',
       anchor: 'ge.03.drawing',
-      says: 'Two verified 120 V branch circuits, each from its breaker through a rated cord and strip. 230 V works the same way.',
+      says: 'The drawing shows two separate circuits, A and B. Each one runs from its breaker through a cord and a strip or distribution unit, and each part has a rating in A (amperes).',
     },
     {
       id: 't_key',
@@ -237,17 +237,17 @@ export const LESSON_03: LessonDef = {
     {
       id: 't_cards',
       anchor: ['ge.03.cards', 'ge.03.circuit'],
-      says: 'EQUIPMENT holds six fictional cards with their nameplate current. Tap a card, then use CIRCUIT to send it to A or B.',
+      says: 'EQUIPMENT holds six fictional cards, each with the current printed on its rating label. CIRCUIT picks A or B. Tap a card to put it on the picked circuit.',
     },
     {
       id: 't_settings',
       anchor: ['ge.03.strip_b', 'ge.03.upstream'],
-      says: 'B STRIP sets what Circuit B runs through. UPSTREAM says whether every other load on the circuit is known.',
+      says: 'B STRIP sets what Circuit B runs through: a 20 A distribution unit or a 15 A strip. UPSTREAM says whether every other load on the circuit is known.',
     },
     {
       id: 't_meter',
       anchor: 'ge.03.meter',
-      says: 'Each meter compares its circuit total with the weakest rating in its path: numbers, never a safety certificate.',
+      says: 'Each meter compares the total current on its circuit with the weakest rating in its path. It compares numbers. It is never a safety certificate.',
     },
     {
       id: 't_checks',
@@ -260,33 +260,33 @@ export const LESSON_03: LessonDef = {
     {
       id: 'place_all_on_a',
       anchor: ['ge.03.cards', 'ge.03.circuit', 'ge.03.meter'],
-      do: 'Place all six equipment cards on Circuit A.',
-      notice: 'The meter shows 18.7 A of equipment, 20.7 A with the existing load, against 15 A: EXCEEDS.',
-      why: 'Every load on a circuit counts, including the ones already there.',
+      do: 'Tap EQUIPMENT, then tap each of the six cards to put it on Circuit A.',
+      notice: 'The Circuit A meter reads 20.7 A against a 15 A rating: EXCEEDS. That is 18.7 A of equipment plus the 2 A load that was already on the circuit.',
+      why: 'Every load on a circuit counts, including the loads that were already there.',
       target: { control: 'state', value: 'all_on_a' },
     },
     {
       id: 'split_circuits',
       anchor: ['ge.03.cards', 'ge.03.circuit', 'ge.03.meter'],
-      do: 'Move the subwoofer and the lighting to Circuit B.',
-      notice: 'Circuit A falls to 10.7 A and Circuit B carries 10 A; both read “within the stated ratings”.',
-      why: 'A separate, verified circuit adds real capacity. A second socket on the same circuit would not.',
+      do: 'Tap CIRCUIT and pick B. Then tap EQUIPMENT and tap SUBWOOFER and LIGHTING to move them to Circuit B.',
+      notice: 'Circuit A falls to 10.7 A and Circuit B carries 10 A. Both meters read WITHIN THE STATED RATINGS.',
+      why: 'A separate circuit that the venue has verified adds real capacity. A second outlet on the same circuit would add none.',
       target: { control: 'state', value: 'split' },
     },
     {
       id: 'set_strip_15',
       anchor: ['ge.03.strip_b', 'ge.03.meter'],
-      do: 'Switch Circuit B to the 15 A STRIP.',
-      notice: 'Circuit B’s limit drops from 20 A to 15 A, even though its breaker has not changed.',
-      why: 'The weakest rating in the path sets the limit.',
+      do: 'Tap B STRIP and pick 15 A STRIP.',
+      notice: 'The limit for Circuit B drops from 20 A to 15 A, although its breaker is still a 20 A breaker.',
+      why: 'The weakest rating in the path sets the limit. A strip can overheat at a current its breaker still allows.',
       target: { control: 'strip_b', value: '15' },
     },
     {
       id: 'set_upstream_unknown',
       anchor: ['ge.03.upstream', 'ge.03.meter'],
-      do: 'Set UPSTREAM to UNKNOWN.',
-      notice: 'The meter stops showing a total and reads NOT VERIFIED.',
-      why: 'An unknown circuit is a question for the venue’s power lead, never a guess.',
+      do: 'Tap UPSTREAM and pick UNKNOWN.',
+      notice: 'The meters stop showing a total and read NOT VERIFIED.',
+      why: 'A total that leaves out unknown loads would be a guess. An unknown circuit is a question for the person in charge of the venue’s power.',
       target: { control: 'upstream', value: 'unknown' },
     },
   ],

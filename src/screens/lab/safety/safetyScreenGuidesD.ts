@@ -44,7 +44,7 @@ export const SAFETY_SCREEN_GUIDES_D: Readonly<Record<GroupDGuideKey, ScreenGuide
       'Normal items need no action, and PPE alone never clears a major hazard.',
     ],
     tryThis: [
-      'In the Recording Studio, open the Keyboard amp power lead, choose the tape control and record it. Read the STOP WORK box, then tap CHANGE MY ANSWERS.',
+      'In the Recording Studio, open the Keyboard amp power cord, choose the tape control and record it. Read the STOP WORK box, then tap CHANGE MY ANSWERS.',
       'Finish a site with one object left unrecorded, read the DEBRIEF, then use RETRY MISSED ITEMS.',
     ],
   },

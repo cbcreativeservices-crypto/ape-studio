@@ -250,7 +250,7 @@ export const KEY_FS = 10;
 export const KEY_ROW = 15;
 export const KEY_HEAD = 17;
 export const KEY_SWATCH = { w: 24, h: 12 } as const;
-export const KEY_ITEMS = 11;
+export const KEY_ITEMS = 12;
 
 export type KeyCell = { i: number; x: number; y: number; w: number; swatch: Rect; textX: number };
 export type KeyLayout = { cols: number; height: number; cells: KeyCell[]; fs: number };

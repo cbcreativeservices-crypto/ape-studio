@@ -34,8 +34,8 @@ export function safetyPageIndex(num: number): number | undefined {
   return pageIndexOf(nums, num);
 }
 
-function InspectorEntry({ ctx }: { ctx: PageCtx }) {
-  return createElement(SafetyInspectorPage, { ctx, lessonPage: safetyPageIndex });
+function InspectorEntry({ ctx, walkHost = false }: { ctx: PageCtx; walkHost?: boolean }) {
+  return createElement(SafetyInspectorPage, { ctx, lessonPage: safetyPageIndex, walkHost });
 }
 
 function AssessmentEntry({ ctx }: { ctx: PageCtx }) {

@@ -33,7 +33,7 @@ export const SOURCE_EXPLANATION: Readonly<Record<SourceType, string>> = {
   differential:
     'The signal is split between the two legs, and the noise arrives the same on both. Subtracting the legs keeps the signal and cancels the noise.',
   impedance_balanced:
-    'All the signal is on one leg, but both legs have matched impedances to the reference, so noise still arrives equally and cancels. This is a balanced line.',
+    'All the signal is on one leg, but both legs have matched impedances to the reference, so noise arrives equally on both. With MISMATCH at 0 % it cancels. This is a balanced line.',
   unbalanced:
     'One signal conductor inside a shield that carries the return. Noise picked up along the way has no matching partner to cancel against, so it reaches the input.',
 };

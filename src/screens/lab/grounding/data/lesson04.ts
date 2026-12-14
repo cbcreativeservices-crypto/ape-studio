@@ -20,15 +20,15 @@ export const LESSON_04: LessonDef = {
   purpose:
     '“Ground” means several different things in audio and power. Knowing which path does which job is what keeps a noise fix from removing someone’s protection.',
   points: [
-    'Line (L) and neutral (N) carry the normal load current. Neutral carries current too and can be hazardous; it is never a ground to touch or borrow.',
-    'Protective earth (PE) is a protective path, not a load return. In normal use it carries at most a small leakage current. In a fault it carries the fault current back to the source so a breaker or fuse can disconnect.',
-    'Chassis, signal reference and cable shield may be connected inside equipment by the maker’s design, but they are not automatically the same thing as PE, or as each other.',
-    'An earth electrode (a ground rod in the soil) is not a low-impedance fault path on its own. Fault current returns to its source through the protective conductors; it does not simply vanish into the ground.',
+    'Line (L) and neutral (N) carry the normal load current. Neutral carries current too and can be hazardous. It is never touched, and it is never used in place of a ground.',
+    'Protective earth (PE) is a protective path, not a load return. In normal use it carries at most a small leakage current: a tiny current that seeps through equipment filters and insulation. In a fault it carries the fault current back to the source (the supply that feeds the building) so a breaker or fuse can disconnect.',
+    'Chassis, signal reference (the 0 V point the audio signal is measured from) and cable shield may be connected inside equipment by the maker’s design, but they are not automatically the same thing as PE, or as each other.',
+    'An earth electrode (a ground rod in the soil) is not, on its own, a path that lets a large fault current flow. Fault current returns to its source through the protective conductors; it does not simply vanish into the ground.',
     'Where neutral and PE are joined depends on the supply system and local rules. That is set by qualified people at the source, never done at equipment or outlets.',
   ],
   figure: {
     caption:
-      'A conceptual drawing, not a wiring guide: a grounded source, with its neutral-to-earth bond shown only as an abstract box, feeds a Class I device through L, N and PE. Arrows show the normal current path and the fault path. A separate small panel shows a signal cable’s shield and a device chassis.',
+      'A conceptual drawing, not a wiring guide: a grounded source, with its neutral-to-earth bond shown only as an abstract box, feeds a Class I (grounded) device through L, N and PE. Arrows show the normal current path and the fault path. A separate small panel shows a signal cable’s shield and a device chassis.',
     key: [
       'L — line',
       'N — neutral',
@@ -48,7 +48,7 @@ export const LESSON_04: LessonDef = {
     kind: 'simulator',
     unit: 'l04_sim',
     intro:
-      'Four read-only cases of the same kind of device. Tap a case and follow the arrows. This is a picture of paths, not a wiring diagram, and nothing on this page switches a ground off.',
+      'Four cases to compare: three of one grounded (Class I) device, and one of a double-insulated (Class II) device. Tap a case and follow the arrows. This is a picture of paths, not a wiring diagram, and nothing on this page switches a ground off.',
     controls: [
       {
         id: 'case',
@@ -67,13 +67,13 @@ export const LESSON_04: LessonDef = {
         id: 'fault_pe',
         label: 'Insulation fault, PE intact',
         caption:
-          'Damaged insulation lets L touch the metal chassis. Fault current flows through the chassis and PE back to the source, and the breaker or fuse may disconnect the supply if the fault path and the protective device are adequate. Until it does, grounded metal is not guaranteed touch-safe.',
+          'Damaged insulation lets L touch the metal chassis. Fault current flows through the chassis and PE back to the source, and the breaker or fuse may disconnect the supply if the fault path and the protective device are adequate. Until the supply disconnects, the grounded metal can still carry a dangerous voltage.',
       },
       {
         id: 'pe_missing',
         label: 'PE missing (an existing defect)',
         caption:
-          'This device’s PE connection was already broken before the same insulation fault. The chassis has no protective path back to the source, so its exposed metal can stay energized and nothing may disconnect.',
+          'This device’s PE connection was already broken. Then damaged insulation lets L touch the metal chassis. The chassis has no protective path back to the source, so its exposed metal can stay live, and the breaker or fuse may never switch the power off.',
         alert:
           'STOP WORK. Do not touch the equipment or anything connected to it. Keep others away and tell the person responsible for power. The device stays out of service until a qualified person repairs or replaces it.',
       },
@@ -88,7 +88,7 @@ export const LESSON_04: LessonDef = {
   checks: [
     {
       id: 'l04_q1',
-      prompt: 'On a Class I device, which conductor is the protective path for fault current?',
+      prompt: 'On a Class I (grounded) device, which conductor is the protective path for fault current?',
       choices: [
         {
           id: 'a_neutral',
@@ -164,7 +164,7 @@ export const LESSON_04: LessonDef = {
       title: 'Why the soil is not the return path',
       body: [
         'An earth electrode connects the electrical system to the earth, which helps with things such as lightning and keeping voltages stable.',
-        'But soil has far too much resistance to carry a fault current large enough to operate a breaker quickly. The low-impedance path for fault current is the protective conductor network back to the source.',
+        'But soil has far too much resistance to carry a fault current large enough to operate a breaker quickly. The path that lets a large fault current flow quickly is the protective conductor network back to the source.',
       ],
     },
     {
@@ -186,27 +186,27 @@ export const LESSON_04: LessonDef = {
     {
       id: 't_paths',
       anchor: 'ge.04.paths',
-      says: 'A grounded source feeds a device through L, N and PE; arrows show where current goes. Paths, not a wiring guide.',
+      says: 'A grounded source feeds a device through three conductors: L (line), N (neutral) and PE (protective earth). Arrows show where the current goes. This drawing shows paths. It is not a wiring guide.',
     },
     {
       id: 't_key',
       anchor: 'ge.04.key',
-      says: 'The key names L, N, PE, the source, the breaker or fuse, the load, the chassis, the fault mark and both paths.',
+      says: 'The key names L, N, PE, the source, the breaker or fuse, the load, the chassis (the metal case), the fault mark and both paths.',
     },
     {
       id: 't_case',
       anchor: 'ge.04.case',
-      says: 'CASE picks one of four read-only cases of the same kind of device. Nothing on this page switches a ground off.',
+      says: 'CASE holds four cases to compare. No control on this page removes a ground.',
     },
     {
       id: 't_shield_panel',
       anchor: 'ge.04.shield_panel',
-      says: 'The small panel shows a signal cable’s shield and a device chassis. It is separate from the power drawing.',
+      says: 'The small panel shows the shield of a signal cable and the chassis of a device. It is separate from the power drawing.',
     },
     {
       id: 't_alert',
       anchor: 'ge.04.alert',
-      says: 'When a case is a hazard, a STOP WORK alert appears on the chassis.',
+      says: 'In the PE MISSING case, a STOP WORK alert appears on the chassis.',
     },
     {
       id: 't_checks',
@@ -219,25 +219,25 @@ export const LESSON_04: LessonDef = {
     {
       id: 'case_normal',
       anchor: ['ge.04.case', 'ge.04.paths'],
-      do: 'Tap CASE to NORMAL.',
-      notice: 'Arrows run out on L and back on N. PE stays idle.',
-      why: 'Normal load current never uses PE.',
+      do: 'Tap CASE and pick NORMAL.',
+      notice: 'Arrows run out on L, through the load, and back on N. No arrows run on PE.',
+      why: 'In normal use the load current flows on L and N only. PE carries none of it.',
       target: { control: 'case', value: 'normal' },
     },
     {
       id: 'case_fault_pe',
       anchor: ['ge.04.case', 'ge.04.paths'],
-      do: 'Tap CASE to FAULT (PE INTACT).',
-      notice: 'The fault arrows run through the chassis and PE back to the source, not into the soil.',
-      why: 'A low-impedance path back to the source is what lets the breaker or fuse operate.',
+      do: 'Tap CASE and pick FAULT (PE INTACT).',
+      notice: 'The fault arrows run through the chassis and along PE, back to the source.',
+      why: 'PE gives the fault current an easy path back to the source, not through the soil. That large current is what lets the breaker or fuse switch the power off.',
       target: { control: 'case', value: 'fault_pe' },
     },
     {
       id: 'case_pe_missing',
       anchor: ['ge.04.case', 'ge.04.alert'],
-      do: 'Tap CASE to PE MISSING.',
-      notice: 'A STOP WORK alert appears on the chassis instead of a return path.',
-      why: 'Without PE, exposed metal can stay energized. The only right response is stop, keep clear and report.',
+      do: 'Tap CASE and pick PE MISSING.',
+      notice: 'A STOP WORK alert appears on the chassis, and no fault arrows run on PE: the fault current has no path back to the source.',
+      why: 'Without PE, the metal case can stay energized and the breaker may never switch the power off. The response is to stop, keep clear and report.',
       target: { control: 'case', value: 'pe_missing' },
       // A stop-work view is always reached by the learner, never by "Show me".
       showMe: false,
@@ -245,9 +245,9 @@ export const LESSON_04: LessonDef = {
     {
       id: 'case_class2',
       anchor: ['ge.04.case', 'ge.04.paths'],
-      do: 'Tap CASE to CLASS II.',
-      notice: 'There is no PE conductor at all, and none is needed.',
-      why: 'Double insulation is a different design, not a defect.',
+      do: 'Tap CASE and pick CLASS II.',
+      notice: 'This device has no PE conductor, and it does not need one: its live parts are kept behind two layers of insulation.',
+      why: 'Double insulation is a different design. It is not a grounded device with its ground missing.',
       target: { control: 'case', value: 'class2' },
     },
   ],

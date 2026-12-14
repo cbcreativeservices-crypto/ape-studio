@@ -39,16 +39,19 @@ import {
 import { SAFETY_SCREEN_GUIDES_C } from '../safetyScreenGuidesC';
 import { lesson02Walk } from './groupCWalk';
 import { NowBoxC, SafetyLessonEnd, SafetyReading, Section, partStyles, useSafetyChecks } from './groupCParts';
+import { SAFETY_WALKS } from './safetyGuides';
 
 type Sim = Extract<Interaction, { kind: 'simulator' }>;
 const L = SAFETY_LESSON_02;
 const SIM = L.interaction as Sim;
 const STATE: Readonly<Record<string, SimState>> = Object.fromEntries(SIM.states.map((s) => [s.id, s]));
 const CTL = Object.fromEntries(SIM.controls.map((c) => [c.id, c])) as Record<'segments' | 'level' | 'duration' | 'distance' | 'break' | 'measured', Sim['controls'][number]>;
-const WALK = lesson02Walk(L, SAFETY_SCREEN_GUIDES_C.s02_hearing?.intro);
+const WALK = SAFETY_WALKS[2];
 
 const MODEL_NOTE = 'A planning model of a fictional day: it measures nothing and plays no sound.';
-const LEVEL_LOCKED_BREAK = `A quiet break sits below the planner’s ${MODEL_MIN_DBA}–110 dBA range, so it has no level to set.`;
+// Each lock reason names the way out (D75: never an opaque lock; audit S-C-005).
+const LEVEL_LOCKED_BREAK = `A quiet break sits below the planner’s ${MODEL_MIN_DBA}–110 dBA range, so it has no level to set. Select or add another segment in SEGMENTS to set a level.`;
+const MEASURED_LOCKED_BREAK = 'A quiet break has no level to measure. Select or add another segment in SEGMENTS to use MEASURED.';
 const LEVEL_LOCKED_UNMEASURED = 'This segment is UNMEASURED: its level is not known. Set MEASURED to KNOWN to give it one.';
 
 /** The total's ink: a neutral blue under 100 %, amber at it, red over it —
@@ -121,6 +124,10 @@ function glassHeight(winH: number): number | undefined {
 
 export function SafetyLesson02Page({ ctx, walkHost = false }: { ctx: PageCtx; walkHost?: boolean }) {
   const [plan, setPlan] = useState<Plan>(START);
+  // Every pick counts as a change the guide sees, also a pick of what is already selected: the guide judges a
+  // step only after the page reports a change (audit pass 2, 2026-12-14, G2-001).
+  const [picks, setPicks] = useState(0);
+  const picked = () => setPicks((n) => n + 1);
   const dose = useMemo(() => dailyDose(toSegments(plan)), [plan]);
   const stateId = useMemo(() => lesson02StateId(toSegments(plan)), [plan]);
   const { height: winH } = useWindowDimensions();
@@ -145,7 +152,7 @@ export function SafetyLesson02Page({ ctx, walkHost = false }: { ctx: PageCtx; wa
           <View style={styles.chipRow}>
             {plan.segs.length === 0 ? <Text style={styles.trayNote}>No segments yet.</Text> : null}
             {plan.segs.map((s, i) => (
-              <LabChip key={s.id} label={`${i + 1} · ${s.label}`} selected={s.id === plan.selected} onPress={() => setPlan((p) => select(p, s.id))} />
+              <LabChip key={s.id} label={`${i + 1} · ${s.label}`} selected={s.id === plan.selected} onPress={() => { picked(); setPlan((p) => select(p, s.id)); }} />
             ))}
           </View>
           <Text style={styles.trayHead}>{full ? `ADD A SEGMENT · THE DAY HOLDS ${MAX_SEGMENTS}` : 'ADD A SEGMENT AT THE END OF THE DAY'}</Text>
@@ -166,6 +173,8 @@ export function SafetyLesson02Page({ ctx, walkHost = false }: { ctx: PageCtx; wa
       kind: 'fader',
       id: 'level',
       label: CTL.level.label,
+      // The guide asks for this slider by name (lane:level); the rack binds a requested slider by `anchor` (S2-009).
+      anchor: 'level',
       value: laneOf(LEVEL_STEPS, sel?.dBA ?? 85),
       onChange: (v) => setPlan((p) => setLevel(p, stepAt(LEVEL_STEPS, v))),
       format: (v) => fmtDba(stepAt(LEVEL_STEPS, v)),
@@ -177,6 +186,8 @@ export function SafetyLesson02Page({ ctx, walkHost = false }: { ctx: PageCtx; wa
       kind: 'fader',
       id: 'duration',
       label: CTL.duration.label,
+      // The guide asks for this slider by name (lane:duration); the rack binds a requested slider by `anchor` (S2-009).
+      anchor: 'duration',
       value: laneOf(DURATION_STEPS, sel?.hours ?? 0),
       onChange: (v) => setPlan((p) => setHours(p, stepAt(DURATION_STEPS, v))),
       format: (v) => fmtTime(stepAt(DURATION_STEPS, v)),
@@ -199,7 +210,10 @@ export function SafetyLesson02Page({ ctx, walkHost = false }: { ctx: PageCtx; wa
         blurb: `An illustrative example: ${fmtDba(DISTANCE_LEVEL[d])} for the selected segment. Not a prediction for a real room.`,
       })),
       selectedId: distanceOf(sel),
-      onSelect: (id) => setPlan((p) => setLevel(p, DISTANCE_LEVEL[id === 'near' || id === 'far' ? id : 'mid'])),
+      onSelect: (id) => {
+        picked();
+        setPlan((p) => setLevel(p, DISTANCE_LEVEL[id === 'near' || id === 'far' ? id : 'mid']));
+      },
       sticky: true,
       ...(!sel ? { locked: 'Select or add a segment first.' } : isBreak ? { locked: LEVEL_LOCKED_BREAK } : unmeasured ? { locked: LEVEL_LOCKED_UNMEASURED } : null),
     },
@@ -223,21 +237,28 @@ export function SafetyLesson02Page({ ctx, walkHost = false }: { ctx: PageCtx; wa
         { id: 'unmeasured', label: 'UNMEASURED', blurb: STATE.partial?.caption },
       ],
       selectedId: sel ? (unmeasured ? 'unmeasured' : 'known') : null,
-      onSelect: (id) => setPlan((p) => setMeasured(p, id !== 'unmeasured')),
+      onSelect: (id) => {
+        picked();
+        setPlan((p) => setMeasured(p, id !== 'unmeasured'));
+      },
       sticky: true,
-      ...(!sel ? { locked: 'Select or add a segment first.' } : isBreak ? { locked: 'A quiet break is declared below the model’s range.' } : null),
+      ...(!sel ? { locked: 'Select or add a segment first.' } : isBreak ? { locked: MEASURED_LOCKED_BREAK } : null),
     },
   ];
 
   // ── the walkthrough's view of this page (control ids from the data) ─────
   const walkState = useWalkState({
     state: stateId ?? undefined,
+    // Which segment LEVEL / DURATION / MEASURED act on (the guide's kept
+    // settings, safetyGuides.ts K02).
+    selected: sel?.label,
     level: sel && !isBreak && sel.measured ? sel.dBA : undefined,
     duration: sel?.hours,
     measured: sel ? (sel.measured ? 'known' : 'unmeasured') : undefined,
     distance: distanceOf(sel) ?? undefined,
     break: hasBreak(plan),
     segments: plan.segs.length,
+    picks,
   });
   const walkSetters = useMemo<WalkSetters>(
     () => ({

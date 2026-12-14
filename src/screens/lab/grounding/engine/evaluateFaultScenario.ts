@@ -71,7 +71,7 @@ const RESULTS: Readonly<Record<FaultCase, Omit<FaultScenarioResult, 'case' | 'st
     stopWork: true,
     notes: [
       'The PE connection was already broken, so the chassis has no protective path back to the source.',
-      'Exposed metal can stay energized and nothing may disconnect.',
+      'Exposed metal can stay live, and the breaker or fuse may never switch the power off.',
       'Stop work: do not touch it, keep others away, and tell the person responsible for power.',
     ],
   },

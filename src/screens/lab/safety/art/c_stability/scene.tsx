@@ -29,7 +29,7 @@ import { stageSplit, type Rect as KR } from '../../../grounding/art/keyStripA/ge
 import { KeyStripA } from '../../../grounding/art/keyStripA/scene';
 import { CONDITION_LABEL, PLACEMENT_LABEL, SCENES, fmtM, type StabilityResult } from '../../engine/stability';
 import { HAZARD_SCENES, KEY_SYMBOLS, TIP_DEG, bodyParts, keyHere, responseOf, type MRect, type StabState } from './model';
-import { AXIS_LABELS, AXIS_TICKS, MODEL_BANNER, NEED_H, pr, px, py, stabLayout, type Rect as R, type StabLayout } from './geometry';
+import { AXIS_LABELS, AXIS_TICKS, MODEL_BANNER, NEED_H, plateRects, pr, px, py, stabLayout, type Rect as R, type StabLayout } from './geometry';
 
 /** The axis numbers that fit: every 0.4 m when there is room, else every
  *  0.8 m, else only "0 m" (a short glass ran "−0.8−0.40 m0.4" together). */
@@ -96,6 +96,8 @@ export function StabilityStage({ w, h, st }: { w: number; h: number; st: Stabili
 
 function StabScene({ w, h, ts, st }: { w: number; h: number; ts: number; st: StabilityStageState }) {
   const L = useMemo(() => stabLayout(w, h, ts), [w, h, ts]);
+  const words = plateWords(st);
+  const hold = plateRects(L, words.left.text, words.right.text).plateR;
   return (
     <View style={{ width: w, height: h }}>
       <Canvas style={{ width: w, height: h }} pointerEvents="none">
@@ -106,7 +108,7 @@ function StabScene({ w, h, ts, st }: { w: number; h: number; ts: number; st: Sta
       <WalkAnchor id="sa.07.banner" style={[styles.spot, { left: L.banner.x, top: L.banner.y, width: L.banner.w, height: L.banner.h }]}>
         <View />
       </WalkAnchor>
-      <WalkAnchor id="sa.07.hold" style={[styles.spot, { left: L.plateR.x, top: L.plateR.y, width: L.plateR.w, height: L.plateR.h }]}>
+      <WalkAnchor id="sa.07.hold" style={[styles.spot, { left: hold.x, top: hold.y, width: hold.w, height: hold.h }]}>
         <View />
       </WalkAnchor>
     </View>
@@ -126,7 +128,7 @@ export function plateWords(st: StabilityStageState): { left: PlateWords; right: 
     const hazard = HAZARD_SCENES.includes(s.scene);
     const r = responseOf(s);
     const left = { text: `SCENE · ${sc?.label ?? ''}`, ink: INK.print, strong: false };
-    if (!hazard) return { left, right: { text: 'NO HAZARD CUE IN THE FACTS', ink: INK.dim, strong: false } };
+    if (!hazard) return { left, right: { text: 'NO HAZARD SHOWN', ink: INK.dim, strong: false } };
     if (r === 'restrict') return { left, right: { text: 'HOLD · PENDING QUALIFIED CORRECTION', ink: INK.hold, strong: true } };
     if (r) return { left, right: { text: 'STOP · NEVER APPROACH OR CATCH IT', ink: INK.hold, strong: true } };
     return { left, right: { text: 'HOLD · CHOOSE A RESPONSE', ink: INK.hold, strong: true } };
@@ -146,6 +148,7 @@ export function plateWords(st: StabilityStageState): { left: PlateWords; right: 
 function Plates({ L, st }: { L: StabLayout; st: StabilityStageState }) {
   const k = L.ts;
   const p = plateWords(st);
+  const P = plateRects(L, p.left.text, p.right.text);
   const plate = (r: R, pw: PlateWords) => (
     <Group>
       <RoundedRect x={r.x} y={r.y} width={r.w} height={r.h} r={3 * k} color="#14161a" />
@@ -156,8 +159,8 @@ function Plates({ L, st }: { L: StabLayout; st: StabilityStageState }) {
     <Group>
       <RoundedRect x={L.banner.x} y={L.banner.y} width={L.banner.w} height={L.banner.h} r={3 * k} color="#15171c" />
       <RoundedRect x={L.banner.x} y={L.banner.y} width={L.banner.w} height={L.banner.h} r={3 * k} style="stroke" strokeWidth={0.8 * k} color="#4a4f5a" />
-      {plate(L.plateL, p.left)}
-      {plate(L.plateR, p.right)}
+      {plate(P.plateL, p.left)}
+      {plate(P.plateR, p.right)}
     </Group>
   );
 }
@@ -571,6 +574,7 @@ export const SCENE_WORDS: Readonly<Record<string, { tags: { text: string; x: num
 
 function Words({ L, st, w }: { L: StabLayout; st: StabilityStageState; w: number }): ReactNode {
   const p = plateWords(st);
+  const P = plateRects(L, p.left.text, p.right.text);
   const res = st.result;
   const s = st.s;
   const plateText = (r: R, pw: PlateWords) => (
@@ -595,8 +599,8 @@ function Words({ L, st, w }: { L: StabLayout; st: StabilityStageState; w: number
           {MODEL_BANNER}
         </Text>
       </View>
-      {plateText(L.plateL, p.left)}
-      {plateText(L.plateR, p.right)}
+      {plateText(P.plateL, p.left)}
+      {plateText(P.plateR, p.right)}
 
       {!s.scene && res.ok && parts ? (
         <>

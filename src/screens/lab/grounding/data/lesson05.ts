@@ -5,7 +5,7 @@
  * Cards: the seven inspection cards (crushed cord, exposed conductors, absent
  * ground pin, overheated connector, wet indoor-rated strip, intact Class II
  * appliance, ordinary intact cord) → KEEP / REMOVE / ESCALATE, then four
- * protection-matching cards (overload → overcurrent; leakage → GFCI/RCD where
+ * protection-matching cards (overload → overcurrent; leakage → GFCI / RCD where
  * fitted; line-to-neutral may not trip a differential device; a line-to-
  * chassis fault can operate both). No repair steps, no thresholds or trip
  * times, no live testing; receptacle-tester limits sit in a Detail.
@@ -14,9 +14,11 @@
 import type { Choice, LessonDef } from '../labTypes';
 
 /** The three inspection verdicts. Each card supplies its own `why` lines. */
-function verdicts(keepWhy: string, removeWhy: string, escalateWhy: string): Choice[] {
+/** `escalateIsCautious`: on a card whose answer is REMOVE and whose item is already unplugged, ESCALATE is more
+ *  careful than needed, never a safety failure, so it is not shown as STOP WORK (audit pass 2, G2-007). */
+function verdicts(keepWhy: string, removeWhy: string, escalateWhy: string, escalateIsCautious = false): Choice[] {
   return [
-    { id: 'a_keep', text: 'KEEP: fit to use.', why: keepWhy },
+    { id: 'a_keep', text: 'KEEP: no damage found, so it stays in use.', why: keepWhy },
     {
       id: 'b_remove',
       text: 'REMOVE: take it out of service, tag it and report it; qualified repair or replacement before reuse.',
@@ -26,6 +28,7 @@ function verdicts(keepWhy: string, removeWhy: string, escalateWhy: string): Choi
       id: 'c_escalate',
       text: 'ESCALATE: stop, keep everyone clear and get the responsible person now; power is isolated only by safe, authorized means.',
       why: escalateWhy,
+      ...(escalateIsCautious ? { cautious: true as const } : null),
     },
   ];
 }
@@ -37,18 +40,18 @@ export const LESSON_05: LessonDef = {
   purpose:
     'Each protection device watches for something different, and none of them watches for everything. A careful look at cords and connectors before anything is plugged in catches what they cannot.',
   points: [
-    'Fault types: an overload (too much current through healthy wiring), a short between line and neutral or between lines, a line-to-chassis fault, and leakage (current escaping where it should not).',
+    'Fault types: an overload (too much current through healthy wiring), a short between line and neutral, or between two line conductors on systems that have more than one, a line-to-chassis fault, and leakage (current escaping where it should not).',
     'A circuit breaker or fuse responds to overcurrent. It protects wiring and equipment, and it may not trip at a current that can hurt a person.',
-    'A GFCI (the US name) or RCD (the name in many other regions) compares the current going out with the current coming back, and trips on a difference under specified conditions. Combined devices exist. A GFCI/RCD does not replace PE, and no device guarantees protection from every shock.',
+    'A GFCI (ground-fault circuit interrupter, the US name) or RCD (residual-current device, the name in many other regions) compares the current going out with the current coming back, and trips when the difference is larger than the device’s set limit. Some devices combine a breaker and a GFCI or RCD in one unit. A GFCI / RCD does not replace PE, and no device guarantees protection from every shock.',
     'A surge protective device limits voltage spikes; it is not shock protection. Some equipment can hold stored energy even after it is unplugged.',
     'A breaker that trips again and again is a warning: stop and have the cause investigated, never keep resetting it. Damaged equipment stays out of service even if it still powers on.',
   ],
   figure: {
     caption:
-      'Three protection devices side by side, each with what it watches: a breaker or fuse (current too high), a GFCI/RCD (current out not equal to current back) and a surge protective device (voltage spikes). Below them, a row of inspection points: cord jacket, plug pins, connector body and rating label.',
+      'Three protection devices side by side, each with what it watches: a breaker or fuse (current too high), a GFCI / RCD (current out not equal to current back) and a surge protective device (voltage spikes). Below them, a row of inspection points: cord jacket, plug pins, connector body and rating label.',
     key: [
       'Breaker / fuse — overcurrent',
-      'GFCI / RCD — current imbalance (out ≠ back)',
+      'GFCI / RCD — current imbalance (current out not equal to current back)',
       'Surge protective device — voltage spikes',
       'L — line',
       'N — neutral',
@@ -75,6 +78,7 @@ export const LESSON_05: LessonDef = {
           'Crushing can break conductors or insulation inside even when the jacket looks whole. A cord that may be damaged inside is not kept in use.',
           'Right. Possible hidden damage is enough: the cord leaves service until a qualified person tests it or it is replaced.',
           'It is unplugged, so there is no live hazard to clear people from. The right action is to take it out of service and report it.',
+          true,
         ),
         correctId: 'b_remove',
         critical: true,
@@ -105,6 +109,7 @@ export const LESSON_05: LessonDef = {
           'Never. The ground pin is its protective fault path; without it a fault can leave the metal case energized.',
           'Right. It leaves service for qualified repair or a replacement cord, never an adapter or a workaround.',
           'Nothing is energized, so there is no one to clear. The action is to take it out of service and report it.',
+          true,
         ),
         correctId: 'b_remove',
         critical: true,
@@ -180,7 +185,7 @@ export const LESSON_05: LessonDef = {
           {
             id: 'b_rcd',
             text: 'GFCI / RCD',
-            why: 'In an overload the current going out still equals the current coming back, so a differential device has nothing to see.',
+            why: 'In an overload the current going out still equals the current coming back, so a GFCI / RCD has nothing to see.',
           },
           {
             id: 'c_spd',
@@ -203,7 +208,7 @@ export const LESSON_05: LessonDef = {
           {
             id: 'b_rcd',
             text: 'GFCI / RCD, where one is fitted and suitable',
-            why: 'Right. Current out is no longer equal to current back, which is the difference a GFCI/RCD watches for.',
+            why: 'Right. Current out is no longer equal to current back, which is the difference a GFCI / RCD watches for.',
           },
           {
             id: 'c_spd',
@@ -226,7 +231,7 @@ export const LESSON_05: LessonDef = {
           {
             id: 'b_rcd',
             text: 'GFCI / RCD',
-            why: 'Out and back are still equal, so a differential device may not trip on a direct line-to-neutral short.',
+            why: 'The current going out on line still equals the current coming back on neutral, so a GFCI / RCD may not trip on a direct line-to-neutral short.',
           },
           {
             id: 'c_spd',
@@ -249,11 +254,11 @@ export const LESSON_05: LessonDef = {
           {
             id: 'b_rcd_only',
             text: 'Only a GFCI / RCD can respond.',
-            why: 'A GFCI/RCD may respond, but a large fault current can also trip overcurrent protection.',
+            why: 'A GFCI / RCD may respond, but a large fault current can also trip overcurrent protection.',
           },
           {
             id: 'c_either',
-            text: 'Either can respond: a large fault current through PE can trip the breaker, and current not returning on neutral can trip a GFCI/RCD.',
+            text: 'Either can respond: a large fault current through PE can trip the breaker, and current not returning on neutral can trip a GFCI / RCD.',
             why: 'Right. Different protections can operate on the same fault. Which one acts first depends on the devices and the fault.',
           },
         ],
@@ -264,22 +269,22 @@ export const LESSON_05: LessonDef = {
   checks: [
     {
       id: 'l05_q1',
-      prompt: 'How can a person be hurt on a circuit whose breaker never trips?',
+      prompt: 'A circuit’s breaker has never tripped. What does that tell you?',
       choices: [
         {
           id: 'a_cannot',
-          text: 'They cannot: if nothing trips, the current was harmless.',
+          text: 'The current on it was always harmless to people.',
           why: 'No trip only means the current stayed below the breaker’s trip point. That point is set to protect wiring, not people.',
         },
         {
           id: 'b_below_trip',
-          text: 'A breaker is sized to protect wiring from overcurrent, and a current that harms a person can be far below its trip point.',
-          why: 'Right. That is why inspection, PE and, where fitted, GFCI/RCD protection all matter.',
+          text: 'Only that the current stayed below the breaker’s trip point. That point protects wiring, and a current that harms a person can be far below it.',
+          why: 'Right. That is why inspection, PE and, where fitted, GFCI / RCD protection all matter.',
         },
         {
           id: 'c_instant',
-          text: 'It cannot happen, because breakers trip instantly at any dangerous current.',
-          why: 'Breakers respond to overcurrent for the wiring. A current dangerous to a person can be much smaller than that.',
+          text: 'No fault of any kind has happened on that circuit.',
+          why: 'A leakage, or a missing ground, can be there without ever tripping a breaker.',
         },
       ],
       correctId: 'b_below_trip',
@@ -352,7 +357,7 @@ export const LESSON_05: LessonDef = {
     {
       title: 'No trip numbers here',
       body: [
-        'Trip currents and trip times vary by device type and by region, as do the rules on where GFCI/RCD protection is required.',
+        'Trip currents and trip times vary by device type and by region, as do the rules on where GFCI / RCD protection is required.',
         'This lab teaches what each device watches for, not numbers to rely on.',
       ],
     },
@@ -361,27 +366,27 @@ export const LESSON_05: LessonDef = {
     {
       id: 't_protection',
       anchor: 'ge.05.protection',
-      says: 'Three protection devices, each with what it watches: too much current, current out not equal to back, and spikes.',
+      says: 'Each protection device is drawn with what it watches for: too much current, a difference between the current going out and the current coming back, or voltage spikes.',
     },
     {
       id: 't_key',
       anchor: 'ge.05.key',
-      says: 'The key names each protection device, L, N and PE, the leakage path, the inspection points and the three verdicts.',
+      says: 'The key names each protection device, L (line), N (neutral) and PE (protective earth), the leakage path, the inspection points and the three verdicts.',
     },
     {
       id: 't_inspect',
       anchor: 'ge.05.inspect_cards',
-      says: 'Seven inspection cards from a load-in. On each one, look at the cord jacket, plug pins, connector body and rating label.',
+      says: 'Seven inspection cards from setting up a show. On each one, check the cord jacket, the plug pins, the connector body and the rating label.',
     },
     {
       id: 't_verdict',
       anchor: 'ge.05.verdict',
-      says: 'Each inspection card ends with KEEP, REMOVE or ESCALATE. The reason appears after you choose.',
+      says: 'Each inspection card ends with a verdict: KEEP, REMOVE or ESCALATE. The reason appears after you choose.',
     },
     {
       id: 't_match',
       anchor: 'ge.05.match_cards',
-      says: 'Four more cards match a fault to the protection that answers it.',
+      says: 'Four more cards each name a fault. Pick the protection device that answers it.',
     },
     {
       id: 't_checks',
@@ -394,8 +399,8 @@ export const LESSON_05: LessonDef = {
     {
       id: 'verdict_crushed',
       anchor: ['ge.05.card_crushed', 'ge.05.verdict'],
-      do: 'Inspect the crushed cord and choose a verdict.',
-      notice: 'The jacket is not split, but crushing can damage what is inside.',
+      do: 'On the card “Crushed cord”, pick the verdict that fits.',
+      notice: 'The jacket is flattened but not split. The wires inside may still be broken, and the outside cannot show that.',
       why: 'Possible hidden damage is enough to take a cord out of service.',
       target: { control: 'l05_card_crushed', value: 'b_remove' },
       showMe: false,
@@ -403,27 +408,27 @@ export const LESSON_05: LessonDef = {
     {
       id: 'escalate_exposed',
       anchor: ['ge.05.card_exposed', 'ge.05.verdict'],
-      do: 'Decide the card with exposed conductors.',
-      notice: 'It is still plugged in, so the first move is keeping everyone clear.',
-      why: 'Damaged, energized equipment is never handled; power is isolated by authorized means.',
+      do: 'On the card “Exposed conductors, still plugged in”, pick the verdict that fits.',
+      notice: 'The strip is still plugged in, so nobody handles it. Everyone is kept clear until the responsible person has the power switched off.',
+      why: 'Damaged equipment that is still powered is never handled. Its power is switched off only by authorized means.',
       target: { control: 'l05_card_exposed', value: 'c_escalate' },
       showMe: false,
     },
     {
       id: 'verdict_class2',
       anchor: ['ge.05.card_class2', 'ge.05.verdict'],
-      do: 'Decide the double-insulated appliance.',
-      notice: 'Two blades and the Class II mark, with nothing damaged.',
-      why: 'Inspection finds real defects; a correct design is not one.',
+      do: 'On the card “Intact double-insulated appliance”, pick the verdict that fits.',
+      notice: 'The plug has two blades and no ground pin, the Class II mark is on the label, and nothing is damaged.',
+      why: 'Inspection looks for real defects. A plug with no ground pin is the correct design for Class II equipment.',
       target: { control: 'l05_card_class2', value: 'a_keep' },
       showMe: false,
     },
     {
       id: 'match_line_neutral',
       anchor: ['ge.05.match_ln', 'ge.05.protection'],
-      do: 'Match the protection for line touching neutral.',
-      notice: 'Out and back are equal, so a GFCI/RCD may not trip.',
-      why: 'Each protection device watches for one kind of problem.',
+      do: 'On the card “Match the protection: line touches neutral”, pick the protection that fits.',
+      notice: 'The current going out on line equals the current coming back on neutral, so a GFCI (ground-fault circuit interrupter) or RCD (residual-current device) may not trip.',
+      why: 'Each protection device watches for one kind of problem. A very large current is what a breaker or fuse watches for.',
       target: { control: 'l05_match_ln', value: 'a_ocp' },
       showMe: false,
     },

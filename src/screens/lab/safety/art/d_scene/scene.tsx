@@ -4,7 +4,10 @@
  * zone words and the object badges are React Native views over the canvas.
  *
  * Each object is a lettered badge at its `at` position and a 44 pt touch
- * spot: tap it to inspect that object. The list under the drawing does the
+ * spot: tap it to inspect that object. Where two badges stand closer than
+ * 44 pt, their touch areas meet halfway instead of overlapping (spots.ts,
+ * audit S-C-009), so a tap opens the nearer object. The badges themselves
+ * never move. The list under the drawing does the
  * same without the drawing (no tap-only task). A badge's look follows the
  * learner's own status only (not yet seen / inspected / action chosen); in
  * guided practice a hazard also carries a diamond "!" marker, and in the
@@ -27,14 +30,18 @@ import { Pressable, Text, View } from 'react-native';
 import { fonts } from '../../../../../theme/tokens';
 import { Body, Knob, Led, MAT, Recess, Screw } from '../../../grounding/art/sharedB/finish';
 import { FigLabels, FigureCanvas, figFont } from '../../../grounding/pages/DecisionCards';
+import { FigWords } from '../figureWords';
 import type { InspectEnvironment, InspectObject } from '../../labTypes';
 import { markerShown, objectA11yLabel, objectLetter, type InspectMode, type ObjectStatus } from '../../engine/inspection';
 import { AisleRunner, CableProtector, Console, ExitDoor, RampTop, Room, RoadCase, SMAT, SeatRow, StageDeck, TruckTop } from '../sharedA/objects';
 import { SpeakerOnStandTop } from '../sharedA/gear';
 import { BOX, SCENES, keySwatches, objectPoint, type Shape } from './geometry';
+import { BADGE, SPOT, spotRects } from './spots';
 
-const BADGE = 26;
-const SPOT = 44;
+/** The diamond "!" marker: its size, and its inset from the corner of the
+ *  badge's 44 pt square (up and to the right of the badge). */
+const MARK = 15;
+const MARK_INSET = 2;
 const f2 = (n: number) => n.toFixed(2);
 type B = { x: number; y: number; w: number; h: number };
 type RectShape = Extract<Shape, { kind: 'rect' }>;
@@ -899,49 +906,80 @@ export function InspectSceneFigure({
           ))}
         </Group>
       )}
-      overlay={(k) => (
-        <>
-          <FigLabels labels={scene.labels} k={k} />
-          {objects.map((o, i) => {
-            const p = objectPoint(o.at);
-            const st = statusOf(o.id);
-            const look = BADGE_LOOK[st];
-            const open = o.id === openId;
-            const letter = objectLetter(i);
-            const marked = markerShown(mode, o);
-            return (
-              <Pressable
-                key={o.id}
-                onPress={() => onOpen(o.id)}
-                accessibilityRole="button"
-                accessibilityState={{ selected: open }}
-                accessibilityLabel={objectA11yLabel(mode, o, letter, st)}
-                style={{ position: 'absolute', left: p.x * k - SPOT / 2, top: p.y * k - SPOT / 2, width: SPOT, height: SPOT, alignItems: 'center', justifyContent: 'center' }}
-              >
-                <View
-                  style={{
-                    width: BADGE,
-                    height: BADGE,
-                    borderRadius: 6,
-                    borderWidth: open ? 2.5 : 1.5,
-                    borderColor: open ? '#ffc64d' : look.border,
-                    backgroundColor: look.bg,
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                  }}
+      overlay={(k) => {
+        // Each badge point on screen, and its touch area. No two areas overlap
+        // (spots.ts); the badge and its marker are placed from the badge point,
+        // so they sit exactly where they always did.
+        const pts = objects.map((o) => {
+          const p = objectPoint(o.at);
+          return { x: p.x * k, y: p.y * k };
+        });
+        const areas = spotRects(pts, { w: BOX.w * k, h: BOX.h * k });
+        return (
+          <>
+            <FigWords>
+              <FigLabels labels={scene.labels} k={k} />
+            </FigWords>
+            {objects.map((o, i) => {
+              const a = areas[i];
+              const cx = pts[i].x - a.left;
+              const cy = pts[i].y - a.top;
+              const st = statusOf(o.id);
+              const look = BADGE_LOOK[st];
+              const open = o.id === openId;
+              const letter = objectLetter(i);
+              const marked = markerShown(mode, o);
+              return (
+                <Pressable
+                  key={o.id}
+                  onPress={() => onOpen(o.id)}
+                  accessibilityRole="button"
+                  accessibilityState={{ selected: open }}
+                  accessibilityLabel={objectA11yLabel(mode, o, letter, st)}
+                  style={{ position: 'absolute', left: a.left, top: a.top, width: a.width, height: a.height }}
                 >
-                  <Text style={{ color: look.text, fontFamily: fonts.oswaldSemiBold, fontSize: figFont(12, k), lineHeight: figFont(12, k) * 1.15 }}>{letter}</Text>
-                </View>
-                {marked ? (
-                  <View style={{ position: 'absolute', right: 2, top: 2, width: 15, height: 15, transform: [{ rotate: '45deg' }], backgroundColor: '#ffc64d', borderWidth: 1, borderColor: '#1b1c20', alignItems: 'center', justifyContent: 'center' }}>
-                    <Text style={{ transform: [{ rotate: '-45deg' }], color: '#1b1c20', fontFamily: fonts.oswaldSemiBold, fontSize: 10, lineHeight: 12 }}>!</Text>
+                  <View
+                    style={{
+                      position: 'absolute',
+                      left: cx - BADGE / 2,
+                      top: cy - BADGE / 2,
+                      width: BADGE,
+                      height: BADGE,
+                      borderRadius: 6,
+                      borderWidth: open ? 2.5 : 1.5,
+                      borderColor: open ? '#ffc64d' : look.border,
+                      backgroundColor: look.bg,
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                    }}
+                  >
+                    <Text style={{ color: look.text, fontFamily: fonts.oswaldSemiBold, fontSize: figFont(12, k), lineHeight: figFont(12, k) * 1.15 }}>{letter}</Text>
                   </View>
-                ) : null}
-              </Pressable>
-            );
-          })}
-        </>
-      )}
+                  {marked ? (
+                    <View
+                      style={{
+                        position: 'absolute',
+                        left: cx + SPOT / 2 - MARK_INSET - MARK,
+                        top: cy - SPOT / 2 + MARK_INSET,
+                        width: MARK,
+                        height: MARK,
+                        transform: [{ rotate: '45deg' }],
+                        backgroundColor: '#ffc64d',
+                        borderWidth: 1,
+                        borderColor: '#1b1c20',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                      }}
+                    >
+                      <Text style={{ transform: [{ rotate: '-45deg' }], color: '#1b1c20', fontFamily: fonts.oswaldSemiBold, fontSize: 10, lineHeight: 12 }}>!</Text>
+                    </View>
+                  ) : null}
+                </Pressable>
+              );
+            })}
+          </>
+        );
+      }}
     />
   );
 }

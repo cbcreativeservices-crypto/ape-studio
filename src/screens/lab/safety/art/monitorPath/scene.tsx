@@ -13,6 +13,7 @@ import { ArrowHead, Block, PersonMark, ZoneAnchors } from '../sharedA/parts';
 import { Console, StageDeck } from '../sharedA/objects';
 import { Earphones, IemPack, IemTransmitter, LampLens, LedMeter, SpeakerOnStandTop } from '../sharedA/gear';
 import { FigLabels, FigureCanvas, type FigLabel } from '../../../grounding/pages/DecisionCards';
+import { FigWords } from '../figureWords';
 import {
   AMP, AUDIENCE, BOX, CONSOLE, FAULT, KEY_SWATCHES, LABELS, LISTENER, METER, METER_SEGS, PANEL_A, PANEL_B, QUIET, SPEAKERS, SPEAKER_ZONES, STAGE_EDGE, TAGS, TAG_IDS, TAG_NAMES, ZONES,
   monitorStatus, type MonitorStatus,
@@ -103,8 +104,10 @@ export function MonitorPathFigure({ keyItems, a11yLabel, stage }: { keyItems: re
       overlay={(k) => (
         <>
           <ZoneAnchors zones={ZONES} k={k} />
-          <FigLabels labels={LABELS} k={k} />
-          <FigLabels labels={stateLabels(s)} k={k} />
+          <FigWords>
+            <FigLabels labels={LABELS} k={k} />
+            <FigLabels labels={stateLabels(s)} k={k} />
+          </FigWords>
         </>
       )}
     />

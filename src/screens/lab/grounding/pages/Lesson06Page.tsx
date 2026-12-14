@@ -38,16 +38,15 @@ import type { Interaction, SimState } from '../labTypes';
 import { SOURCE_EXPLANATION, lesson06StateId, type SourceType } from '../engine/differentialSignal';
 import { BalancedStage, type BalancedStageState } from '../art/balanced/scene';
 import { CABLES, JOBS, MISMATCH_STEPS, NOISE_STEPS, SOURCE_OPTIONS, START, balancedReadouts, jobOfCable, laneOf, stepAt, tracesFor, type CableId, type JobId } from '../art/balanced/model';
-import { GROUNDING_SCREEN_GUIDES_A } from '../groundingScreenGuidesA';
-import { lesson06Walk } from './lesson06Walk';
 import { LessonEnd, LessonReading, NowBox, partStyles, useLessonChecks } from './lessonPartsA';
+import { GROUNDING_WALKS } from './groundingGuides';
 
 type Sim = Extract<Interaction, { kind: 'simulator' }>;
 const L = LESSON_06;
 const SIM = L.interaction as Sim;
 const STATE: Readonly<Record<string, SimState>> = Object.fromEntries(SIM.states.map((s) => [s.id, s]));
 const CTL = Object.fromEntries(SIM.controls.map((c) => [c.id, c])) as Record<'noise' | 'mismatch' | 'source' | 'job', Sim['controls'][number]>;
-const WALK = lesson06Walk(L, GROUNDING_SCREEN_GUIDES_A.l06_balanced?.intro);
+const WALK = GROUNDING_WALKS[6];
 
 const MODEL_NOTE = 'A simplified model of a differential input; the noise is a computed example, not a measurement.';
 /** Why MISMATCH does nothing on an unbalanced line (D75: a fader with no
@@ -61,7 +60,8 @@ export function pickerWords(job: JobId, picked: CableId | undefined): { tone: 'n
   if (picked === j.answer) return { tone: 'right', text: `Correct. ${STATE[job]?.caption ?? ''}` };
   const other = jobOfCable(picked);
   const cable = CABLES.find((c) => c.id === picked)?.label ?? '';
-  return { tone: 'wrong', text: `Not quite. ${cable} is the answer to ${STATE[other]?.label ?? ''}. ${STATE[other]?.caption ?? ''}` };
+  // The last sentence names the job that is open, so the words end on what to do here (audit pass 2, G2-034).
+  return { tone: 'wrong', text: `Not quite. ${cable} is the answer to ${STATE[other]?.label ?? ''}. ${STATE[other]?.caption ?? ''} Pick again for ${STATE[job]?.label ?? ''}.` };
 }
 
 function glassHeight(winH: number): number | undefined {
@@ -75,7 +75,10 @@ export function Lesson06Page({ ctx, walkHost = false }: { ctx: PageCtx; walkHost
   const [source, setSource] = useState<SourceType>(START.source);
   const [job, setJob] = useState<JobId>(JOBS[0].id);
   const [tries, setTries] = useState<Partial<Record<JobId, CableId[]>>>({});
-  const [solved, setSolved] = useState<JobId | undefined>(undefined);
+  // Every pick is a change the guide sees: picking the option that is already selected reported none, so a step
+  // that asked for it could not finish (audit pass 2, G2-001). `picks` counts the picks.
+  const [picks, setPicks] = useState(0);
+  const bump = () => setPicks((n) => n + 1);
   const unbal = source === 'unbalanced';
   const traces = useMemo(() => tracesFor(noise, mismatch, source), [noise, mismatch, source]);
   const stateId = lesson06StateId(source, mismatch);
@@ -86,14 +89,15 @@ export function Lesson06Page({ ctx, walkHost = false }: { ctx: PageCtx; walkHost
   const words = pickerWords(job, lastPick);
   const jobDone = (id: JobId) => (tries[id] ?? []).includes(JOBS.find((x) => x.id === id)?.answer as CableId);
   const pickCable = (c: CableId) => {
+    bump();
     setTries((t) => ({ ...t, [job]: [...(t[job] ?? []).filter((x) => x !== c), c] }));
-    if (c === JOBS.find((x) => x.id === job)?.answer) setSolved(job);
   };
 
   const stageState: BalancedStageState = {
     source,
     traces,
     noisePct: noise,
+    mismatchPct: unbal ? 0 : mismatch,
     keyItems: L.figure.key,
     summary: traces
       ? `Three traces on a 10 millisecond time base. ${STATE[stateId ?? '']?.label ?? ''}: noise ${noise} percent${unbal ? '' : `, mismatch ${mismatch} percent`}. ${traces.residualPct == null ? 'No noise reaches the output.' : `${traces.residualPct} percent of the noise reaches the output.`}`
@@ -106,6 +110,8 @@ export function Lesson06Page({ ctx, walkHost = false }: { ctx: PageCtx; walkHost
       kind: 'fader',
       id: 'noise',
       label: CTL.noise.label,
+      // The guide asks for this slider by name (lane:noise); the rack binds a requested slider by `anchor` (S2-009).
+      anchor: 'noise',
       value: laneOf(NOISE_STEPS, noise),
       onChange: (v) => setNoise(stepAt(NOISE_STEPS, v)),
       format: (v) => `${stepAt(NOISE_STEPS, v)} %`,
@@ -115,6 +121,8 @@ export function Lesson06Page({ ctx, walkHost = false }: { ctx: PageCtx; walkHost
       kind: 'fader',
       id: 'mismatch',
       label: CTL.mismatch.label,
+      // The guide asks for this slider by name (lane:mismatch); the rack binds a requested slider by `anchor` (S2-009).
+      anchor: 'mismatch',
       value: laneOf(MISMATCH_STEPS, mismatch),
       onChange: (v) => setMismatch(stepAt(MISMATCH_STEPS, v)),
       format: (v) => `${stepAt(MISMATCH_STEPS, v)} %`,
@@ -133,6 +141,7 @@ export function Lesson06Page({ ctx, walkHost = false }: { ctx: PageCtx; walkHost
       onSelect: (id) => {
         const hit = SOURCE_OPTIONS.find((o) => o.id === id);
         if (hit) setSource(hit.id);
+        bump();
       },
       sticky: true,
     },
@@ -146,7 +155,7 @@ export function Lesson06Page({ ctx, walkHost = false }: { ctx: PageCtx; walkHost
           <Text style={styles.trayHead}>CABLE PICKER · THE JOB</Text>
           <View style={styles.chipRow}>
             {JOBS.map((j) => (
-              <LabChip key={j.id} label={`${j.key}${jobDone(j.id) ? ' ✓' : ''}`} selected={job === j.id} onPress={() => setJob(j.id)} />
+              <LabChip key={j.id} label={`${j.key}${jobDone(j.id) ? ' ✓' : ''}`} selected={job === j.id} onPress={() => (bump(), setJob(j.id))} />
             ))}
           </View>
           <Text style={styles.jobLabel}>{STATE[job]?.label}</Text>
@@ -167,7 +176,9 @@ export function Lesson06Page({ ctx, walkHost = false }: { ctx: PageCtx; walkHost
   ];
 
   // ── the walkthrough's view of this page (real units, ids from the data) ─
-  const walkState = useWalkState({ noise, mismatch, source, job: solved });
+  // `job` is the OPEN job once it is solved (audit G-C-009): re-opening a job
+  // that was solved earlier changes the value, so its walk step counts.
+  const walkState = useWalkState({ noise, mismatch, source, job: jobDone(job) ? job : undefined, picks });
   const walkSetters = useMemo<WalkSetters>(
     () => ({
       noise: { set: (v) => typeof v === 'number' && setNoise(stepAt(NOISE_STEPS, laneOf(NOISE_STEPS, v))), slider: true },

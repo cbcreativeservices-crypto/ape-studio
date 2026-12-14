@@ -19,13 +19,13 @@ export const LESSON_07: LessonDef = {
   points: [
     'Standard balanced cable: the shield runs the whole length and connects to pin 1 at both ends. Well-designed gear takes pin 1 straight to its chassis where the cable enters.',
     'The shield is not the signal. The twisted signal pair on pins 2 and 3 carries the audio. Pin 1 is also not the connector shell: the metal shell is a separate part, and whether it connects to anything depends on the cable and gear design.',
-    'A shield connected at one end only is a documented legacy exception for certain line-level setups. It is not the default, it is not guaranteed to help, and it can leave the line more open to radio interference.',
+    'A shield connected at one end only is a documented exception for certain older line-level setups. It is not the default, it is not guaranteed to help, and it can leave the line more open to radio interference.',
     'A purpose-built isolation transformer separates the two sides of a signal connection. Each Class I device keeps its own protective earth (PE). PE is never lifted anywhere: not at a plug, adapter, power strip, cord or device.',
-    'Phantom power puts a nominal +48 V on pins 2 and 3, each through a matched resistor, with the DC return on pin 1. A break in pin 1 cuts the power. An ordinary isolation transformer does not pass phantom through to the mic side.',
+    'Phantom power is DC power that a mixer sends up the mic cable to run a condenser mic. It puts about +48 V (called nominal 48 V) on pins 2 and 3, each through a matched resistor, with the DC return on pin 1. A break in pin 1 cuts the power. An ordinary isolation transformer does not pass phantom through to the mic side.',
   ],
   figure: {
     caption:
-      'Three shield setups (A, B and C) and three phantom power views, drawn as conceptual paths, not wiring instructions. Each device shows its power cord with PE. Every XLR connector is viewed from its mating face (the end that plugs in).',
+      'Three shield setups (A, B and C) and three phantom power views, drawn as conceptual paths, not wiring instructions. Each device that plugs into the wall shows its power cord with PE; the mic has no power cord. Every XLR connector is viewed from its mating face (the end that plugs in).',
     key: [
       'Pin 1 — shield',
       'Pin 2 — positive (non-inverting)',
@@ -59,7 +59,7 @@ export const LESSON_07: LessonDef = {
         id: 'b_one_end',
         label: 'B · Exception: shield at one end',
         caption:
-          'A documented legacy line-level setup: the shield connects at one end and is left open at the other (drawn open). The signal pair is intact. This is an exception, not the default. It is not guaranteed to lower noise, and it can let in more radio interference. It is not a routine fix to make yourself.',
+          'A documented exception for certain older line-level setups: the shield connects at one end and is left open at the other (drawn open). The signal pair is intact. This is an exception, not the default. It is not guaranteed to lower noise, and it can let in more radio interference. It is not a routine fix to make yourself.',
       },
       {
         id: 'c_transformer',
@@ -77,7 +77,7 @@ export const LESSON_07: LessonDef = {
         id: 'p_open_pin1',
         label: 'Phantom · Pin 1 open',
         caption:
-          'This cable has a break in pin 1, so phantom has no DC return. The mic gets no power and stays silent or sounds wrong. The answer is a known-good cable and the mic maker\'s procedure.',
+          'This cable has a break in pin 1, so phantom has no DC return. The mic gets no power and stays silent or sounds wrong. The answer is a known-good cable, with phantom switched off and on again in the order the mic\'s manual gives.',
       },
       {
         id: 'p_transformer',
@@ -100,7 +100,7 @@ export const LESSON_07: LessonDef = {
         {
           id: 'b_one',
           text: 'Shield connected at one end only, on every cable',
-          why: 'One-end shields are a documented exception for certain legacy line-level setups. They are not the default, not guaranteed to help, and can let in radio interference.',
+          why: 'One-end shields are a documented exception for certain older line-level setups. They are not the default, not guaranteed to help, and can let in radio interference.',
         },
         {
           id: 'c_shell',
@@ -118,12 +118,13 @@ export const LESSON_07: LessonDef = {
         {
           id: 'a_isolator',
           text: 'A purpose-built signal isolator matched to the signal, with PE intact on every device',
-          why: 'Right. It breaks the signal-side loop path while each device keeps its protective earth. Match it to the signal level and read the manual, because isolators and ground-lift switches behave differently by model.',
+          why: 'Right. It breaks the conductive path that the signal cable adds between the two devices, while each device keeps its protective earth. Match it to the signal level and read the manual, because isolators and ground-lift switches behave differently by model.',
         },
         {
           id: 'b_adapter',
           text: 'An adapter on the speaker\'s power plug that leaves out the ground pin',
           why: 'Safety-critical failure. Taking away protective earth leaves no fault path, so a fault could make the speaker\'s metal parts live. Noise never justifies it.',
+          dangerous: true,
         },
         {
           id: 'c_open_unbal',
@@ -158,7 +159,7 @@ export const LESSON_07: LessonDef = {
   ],
   checkUnit: 'l07_check',
   takeaway:
-    'Shield on pin 1 at both ends is the standard. Exceptions are labeled and limited. Isolation happens in the signal path, and protective earth stays connected on every device.',
+    'Shield on pin 1 at both ends is the standard. A one-end shield is a labeled exception for certain older line-level setups, not a fix to reach for. Isolation happens in the signal path, and protective earth stays connected on every device.',
   // Exact live glossary names only (Comp A check 2026-11-29 + cable lab list 2026-08-15).
   glossary: ['shield', 'XLR Connector', 'Pin 1 Problem', 'Phantom Power', 'Direct box', 'Chassis Ground', 'Equipment Grounding Conductor'],
   details: [
@@ -188,27 +189,27 @@ export const LESSON_07: LessonDef = {
     {
       id: 't_drawing',
       anchor: 'ge.07.drawing',
-      says: 'Each setup is a conceptual path, not wiring instructions. Every XLR is seen from its mating face, the end that plugs in.',
+      says: 'Each setup is drawn as paths, not as wiring instructions. Every XLR connector is seen from its mating face, the end that plugs in.',
     },
     {
       id: 't_key',
       anchor: 'ge.07.key',
-      says: 'The key names the three XLR pins, the shield, the shell, the chassis, PE, the transformer windings and phantom parts.',
+      says: 'The key names the three XLR pins, the shield, the connector shell, the chassis (the metal case), PE (protective earth), the transformer windings and the phantom power parts.',
     },
     {
       id: 't_config',
       anchor: 'ge.07.config',
-      says: 'Tap A, B or C to compare the shield setups. A is the standard; B and C are special cases with clear limits.',
+      says: 'SETUP holds three shield setups: A, B and C. A is the standard. B and C are special cases with clear limits.',
     },
     {
       id: 't_phantom',
       anchor: 'ge.07.phantom',
-      says: 'The three phantom views follow the power path to the mic.',
+      says: 'PHANTOM holds three views of phantom power: the DC (direct current) power that a mixer sends along the mic cable to run a condenser mic.',
     },
     {
       id: 't_caption',
       anchor: 'ge.07.caption',
-      says: 'The words under the drawing say what each setup or view shows.',
+      says: 'The caption says what the setup or view on the display shows.',
     },
     {
       id: 't_checks',
@@ -221,41 +222,50 @@ export const LESSON_07: LessonDef = {
     {
       id: 'tap_a_standard',
       anchor: ['ge.07.config', 'ge.07.drawing'],
-      do: 'Tap A, the standard setup.',
-      notice: 'The shield connects to pin 1 at both ends, and each device sends pin 1 to its chassis.',
-      why: 'This is the baseline every other setup is compared against.',
+      do: 'Tap SETUP and pick “A · Standard: shield at both ends”.',
+      notice: 'The shield connects to pin 1 at both ends, and each device takes pin 1 to its chassis.',
+      why: 'This is the standard. Every other setup is compared with it.',
       target: { control: 'config', value: 'a_standard' },
     },
     {
       id: 'tap_b_one_end',
       anchor: ['ge.07.config', 'ge.07.drawing'],
-      do: 'Tap B.',
-      notice: 'The open shield end is drawn and labeled as an exception.',
-      why: 'A one-end shield is for specific documented cases, not a general cure for noise.',
+      do: 'Tap SETUP and pick “B · Exception: shield at one end”.',
+      notice: 'One end of the shield is drawn open and labeled as an exception. The signal pair is unchanged.',
+      why: 'A shield connected at one end is for certain documented cases. It is not a general cure for noise, and it can let in more radio interference.',
       target: { control: 'config', value: 'b_one_end' },
     },
     {
       id: 'tap_c_transformer',
       anchor: ['ge.07.config', 'ge.07.drawing'],
-      do: 'Tap C.',
-      notice: 'The primary and secondary windings are separate, and PE stays on both power cords.',
-      why: 'Isolation happens in the signal path, never in the protective earth.',
+      do: 'Tap SETUP and pick “C · Transformer-isolated signal”.',
+      notice: 'The two transformer windings are drawn with no wire joining them, and PE is still on both power cords.',
+      why: 'The isolation is in the signal path. Protective earth stays connected on every device.',
       target: { control: 'config', value: 'c_transformer' },
+    },
+    // The working view first, so "pin 1 open" has something to be compared with (audit pass 2, G2-035).
+    {
+      id: 'tap_phantom_powered',
+      anchor: ['ge.07.phantom', 'ge.07.drawing'],
+      do: 'Tap PHANTOM and pick “Phantom · Mic powered”.',
+      notice: '+48 V goes out on pins 2 and 3, and the DC arrows return on pin 1. The mic is POWERED.',
+      why: 'Phantom power uses all three pins: two to send it and pin 1 to bring it back.',
+      target: { control: 'config', value: 'p_normal' },
     },
     {
       id: 'tap_phantom_pin1_open',
       anchor: ['ge.07.phantom', 'ge.07.drawing'],
-      do: 'Tap "Phantom · Pin 1 open".',
-      notice: 'The DC return is gone, and the mic loses power.',
-      why: 'Pin 1 is part of the phantom circuit, not just the shield.',
+      do: 'Tap PHANTOM and pick “Phantom · Pin 1 open”.',
+      notice: 'With pin 1 broken, the DC return path is gone. The mic gets no power, so it would stay silent or sound wrong.',
+      why: 'Phantom power goes out on pins 2 and 3 and returns on pin 1. Pin 1 is part of the power path as well as the shield.',
       target: { control: 'config', value: 'p_open_pin1' },
     },
     {
       id: 'read_key',
       anchor: 'ge.07.key',
-      do: 'Read the key.',
-      notice: 'Pin 1 and the connector shell are listed as separate items.',
-      why: 'They are different parts, and mixing them up leads to wrong cable choices.',
+      do: 'Find “Pin 1 — shield” and “Connector shell (separate from pin 1)” in the key.',
+      notice: 'Pin 1 and the connector shell are two separate lines in the key.',
+      why: 'They are different parts. Phantom power returns on pin 1, never on the shell.',
     },
   ],
 };

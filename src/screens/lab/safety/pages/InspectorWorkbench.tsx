@@ -98,7 +98,9 @@ export function InspectorWorkbench({
 
   const open = (id: string) => {
     setOpenId(id);
-    if (!records[id]?.inspected) setRecords((r) => ({ ...r, [id]: { ...r[id], inspected: true } }));
+    // Once the inspection is finished the result stands: opening an object
+    // then is only reading, and no longer marks it inspected (S-C-010).
+    if (!locked && !records[id]?.inspected) setRecords((r) => ({ ...r, [id]: { ...r[id], inspected: true } }));
   };
   const patch = (id: string, p: Partial<ObjectRecord>) => {
     if (locked || recorded[id]) return;

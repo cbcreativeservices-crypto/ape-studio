@@ -3,12 +3,21 @@
  * words laid over it, the KEY in the same frame, and below it THE RESPONSE
  * strip: the seven shared response steps, read from the lesson's own key
  * idea, in order (anchor 'sa.01.response'). No motion, no sound.
+ *
+ * Built ONCE (code audit S-C-006, 2026-12-14). The room never changes, yet a
+ * tap on any card choice or quick check re-rendered the page and rebuilt all
+ * of it (about 1,200 Skia nodes: 133 seats alone). Now the figure is memoised
+ * (its props are the lesson's own constants, so a tap no longer reaches it)
+ * and the scene is one element made once, so a new column width only rescales
+ * it. Performance only: nothing drawn has changed.
  */
+import { memo } from 'react';
 import { Group } from '@shopify/react-native-skia';
 import { StyleSheet, Text, View } from 'react-native';
 import { colors, fonts } from '../../../../../theme/tokens';
 import { WalkAnchor } from '../../../../../features/lab/walkthrough/WalkAnchor';
 import { FigLabels, FigureCanvas } from '../../../grounding/pages/DecisionCards';
+import { FigWords } from '../figureWords';
 import { SA_INK } from '../sharedA/ink';
 import { Block, HazardMark, PersonMark } from '../sharedA/parts';
 import { AisleRunner, CableRun, Console, DoorGap, ExitDoor, OverheadFixture, RoadCase, Room, SeatRow, StageDeck, TrussSpan } from '../sharedA/objects';
@@ -50,7 +59,12 @@ function Drawing() {
   );
 }
 
-export function RehearsalRoomFigure({ keyItems, a11yLabel, points }: { keyItems: readonly string[]; a11yLabel: string; points: readonly string[] }) {
+/** The static scene, made once and handed to every draw (React skips an
+ *  element it has already rendered). */
+const DRAWING = <Drawing />;
+const drawRoom = () => DRAWING;
+
+export const RehearsalRoomFigure = memo(function RehearsalRoomFigure({ keyItems, a11yLabel, points }: { keyItems: readonly string[]; a11yLabel: string; points: readonly string[] }) {
   const steps = responseSteps(points);
   return (
     <View style={styles.wrap}>
@@ -61,8 +75,12 @@ export function RehearsalRoomFigure({ keyItems, a11yLabel, points }: { keyItems:
         keyItems={keyItems}
         swatches={KEY_SWATCHES}
         a11yLabel={a11yLabel}
-        draw={() => <Drawing />}
-        overlay={(k) => <FigLabels labels={LABELS} k={k} />}
+        draw={drawRoom}
+        overlay={(k) => (
+          <FigWords>
+            <FigLabels labels={LABELS} k={k} />
+          </FigWords>
+        )}
       />
       <WalkAnchor id="sa.01.response" style={styles.strip}>
         <Text style={styles.stripHead}>THE RESPONSE · USED IN EVERY LESSON</Text>
@@ -77,7 +95,7 @@ export function RehearsalRoomFigure({ keyItems, a11yLabel, points }: { keyItems:
       </WalkAnchor>
     </View>
   );
-}
+});
 
 const styles = StyleSheet.create({
   wrap: { gap: 10 },

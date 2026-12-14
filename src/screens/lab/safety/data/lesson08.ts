@@ -22,7 +22,7 @@ export const SAFETY_LESSON_08: SafetyLessonDef = {
     'Load-out happens when everyone is tired and in a hurry, among moving vehicles, dock edges and heavy rolling cases. Knowing the hazards keeps people out of the paths where they get hurt.',
   points: [
     'Know the dock: edges you can fall from, ramps, moving vehicles and their blind spots, trailers that can shift, uneven surfaces, and pinch points between cases, walls and vehicles.',
-    'Use the site’s marked pedestrian lanes. Stay clear of moving lift trucks and anything suspended, make eye contact or talk with the operator before crossing their area, and never ride on forks or climb on cases.',
+    'Use the site’s marked pedestrian lanes. Stay clear of moving lift trucks (forklifts) and anything suspended. Before crossing their area, wait until the operator has seen you and signals that you may cross. Never ride on forks or climb on cases.',
     'Forklifts and powered lifts are run only by qualified, authorized operators. This lesson is awareness, not operating training.',
     'Check road cases before moving them: casters, brakes, latches and handles. A defective caster stops the move until the case is fixed or moved another way.',
     'Never stand in the downhill path of a rolling heavy case, and never try to stop a runaway load with your body. Move out of its path and warn others.',
@@ -110,7 +110,7 @@ export const SAFETY_LESSON_08: SafetyLessonDef = {
         id: 's08_card_dock_ready',
         title: 'Dock edge and trailer',
         details: [
-          'The truck has just backed up to the dock. No one has said whether the dock plate is in place or the trailer is secured against moving.',
+          'The truck has just backed up to the dock. No one has said whether the dock plate (the metal plate that bridges the gap between the dock and the truck) is in place or the trailer is secured against moving.',
         ],
         choices: [
           {
@@ -152,7 +152,7 @@ export const SAFETY_LESSON_08: SafetyLessonDef = {
           {
             id: 'c_rush',
             text: 'Push harder so it gets up the ramp faster.',
-            why: 'Speed makes a case harder to control. Smooth and coordinated beats fast.',
+            why: 'Speed makes a case harder to control. A smooth, coordinated push is easier to control than a fast one.',
           },
         ],
         correctId: 'b_side',
@@ -339,7 +339,7 @@ export const SAFETY_LESSON_08: SafetyLessonDef = {
     {
       title: 'Why awareness, not operation',
       body: [
-        'Lift trucks, powered lifts and tail lifts need specific training and authorization. This lesson teaches how to stay out of harm’s way around them and how to communicate with their operators, not how to drive or operate them.',
+        'Lift trucks, powered lifts and lift gates need specific training and authorization. This lesson teaches how to stay out of harm’s way around them and how to communicate with their operators, not how to drive or operate them.',
         'Likewise, how a load is strapped depends on the vehicle, the cargo and local rules. No tie-down calculations are taught here.',
       ],
     },
@@ -358,17 +358,17 @@ export const SAFETY_LESSON_08: SafetyLessonDef = {
     {
       id: 't_lanes',
       anchor: 'sa.08.lanes',
-      says: 'The pedestrian lane is for people. The lift-truck lane is for vehicles and their authorized operators.',
+      says: 'The pedestrian lane is for people on foot. The lift-truck lane is for lift trucks (forklifts) and their authorized operators.',
     },
     {
       id: 't_cards',
       anchor: ['sa.08.cards', 'sa.08.choices'],
-      says: 'Each card is one zone or moment on the route. There is no time score; slower and clear beats fast.',
+      says: 'Each card is one zone or one moment on the route. Nothing is timed: slow and clear is better than fast.',
     },
     {
       id: 't_alert',
       anchor: 'sa.08.alert',
-      says: 'A safety decision stops the scenario when a choice would put a person in a vehicle’s or a load’s path.',
+      says: 'A card marked STOP-WORK DECISION is one where a wrong answer would put a person in the path of a vehicle or a load.',
     },
     {
       id: 't_checks',
@@ -381,36 +381,36 @@ export const SAFETY_LESSON_08: SafetyLessonDef = {
     {
       id: 'stop_caster',
       anchor: ['sa.08.card_caster', 'sa.08.map'],
-      do: 'Decide what happens with the wobbling caster.',
-      notice: 'The route ahead includes a ramp.',
-      why: 'A defective caster stops the move until there is another way.',
+      do: 'On the card “Stage door: a wobbling caster”, pick what to do.',
+      notice: 'One caster wobbles and drags, and the route ahead includes a ramp.',
+      why: 'A defective caster stops the move. The case goes on a rated cart, with crew support.',
       target: { control: 's08_card_caster', value: 'b_stop' },
       showMe: false,
     },
     {
       id: 'choose_lane',
       anchor: ['sa.08.card_lanes', 'sa.08.lanes'],
-      do: 'Choose the route past the working lift truck.',
-      notice: 'This card is marked as a safety decision.',
-      why: 'People and vehicles stay separated; crossings are agreed with the operator.',
+      do: 'On the card “Pedestrian lane or lift-truck lane?”, pick the route that fits.',
+      notice: 'The lift-truck lane is the shorter route, and a lift truck is working in it.',
+      why: 'People and vehicles are kept apart. A crossing is made only on the operator’s clear signal.',
       target: { control: 's08_card_lanes', value: 'b_ped_lane' },
       showMe: false,
     },
     {
       id: 'ramp_position',
       anchor: ['sa.08.card_ramp', 'sa.08.downhill'],
-      do: 'Choose where the third crew member helps on the ramp.',
+      do: 'On the card “On the loading ramp”, pick where to help from.',
       notice: 'The downhill path of the case is marked.',
-      why: 'No one stands below a heavy rolling case.',
+      why: 'No one stands downhill of a heavy rolling case.',
       target: { control: 's08_card_ramp', value: 'b_side' },
       showMe: false,
     },
     {
       id: 'runaway',
       anchor: ['sa.08.card_runaway', 'sa.08.alert'],
-      do: 'Respond to the runaway case.',
-      notice: 'This card is marked as a safety decision.',
-      why: 'Never use your body to stop a runaway load; get clear and warn others.',
+      do: 'On the card “A runaway case”, pick the response that fits.',
+      notice: 'The case is rolling free toward the street end of the dock.',
+      why: 'A body never stops a runaway load. People get clear, warn others and report it afterward.',
       target: { control: 's08_card_runaway', value: 'b_clear_warn' },
       showMe: false,
     },

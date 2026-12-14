@@ -55,6 +55,7 @@ const M7 = await import(`${S}art/c_stability/model.ts`);
 const GEO7 = await import(`${S}art/c_stability/geometry.ts`);
 const KEYG = await import('../src/screens/lab/grounding/art/keyStripA/geometry.ts');
 const W = await import(`${S}pages/groupCWalk.ts`);
+const { SAFETY_WALKS } = await import(`${S}pages/safetyGuides.ts`);
 const { TAP_WORDS } = await import('../src/features/lab/walkthrough/tapTargets.ts');
 const { ruleShowable } = await import('../src/features/lab/walkthrough/evaluate.ts');
 const { SCREEN_GUIDE_SECTIONS, SCREEN_GUIDE_BUDGET, SCREEN_INTRO_WORDS } = await import('../src/features/lab/screenGuide/types.ts');
@@ -442,8 +443,10 @@ describe('8. the walks', () => {
       assert.equal(c.walk.id, `safety.l${c.nn}`);
     });
     it(`L${c.nn}: a card or step whose words say tap / pick / switch / open lists its tap targets`, () => {
-      for (const t of c.walk.tour) if (TAP_WORDS.test(t.line)) assert.ok(t.tapTargets?.length, `tour ${t.id}`);
-      for (const s of c.walk.steps) if (TAP_WORDS.test(s.do)) assert.ok(s.tapTargets?.length, `step ${s.id}`);
+      // The finished guide (pages/safetyGuides.ts) is what the page shows: its finish lists what each DO taps.
+      const shown = SAFETY_WALKS[Number(c.nn)];
+      for (const t of shown.tour) if (TAP_WORDS.test(t.line)) assert.ok(t.tapTargets?.length, `tour ${t.id}`);
+      for (const s of shown.steps) if (TAP_WORDS.test(s.do)) assert.ok(s.tapTargets?.length, `step ${s.id}`);
     });
     it(`L${c.nn}: no step marked showMe: false can be "shown" with the page’s setters`, () => {
       const P0 = code(c.files[0]);

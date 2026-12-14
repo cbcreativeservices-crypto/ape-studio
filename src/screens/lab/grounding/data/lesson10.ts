@@ -15,12 +15,12 @@ export const LESSON_10: LessonDef = {
   num: 10,
   title: 'Recognizing hum, buzz and interference',
   purpose:
-    'Different noises point to different causes, but a sound or a peak is a clue, never a diagnosis. This lesson trains your ears and eyes together, and every sound also has a written description.',
+    'Different noises point to different causes, but a sound or a peak is a clue, never a diagnosis. This lesson pairs each sound with its picture, and every sound also has a written description.',
   points: [
-    'Power-line hum sits at 60 Hz in 120 V / 60 Hz regions (50 Hz in 230 V / 50 Hz regions). Ripple from power-supply rectification often sits at twice that: 120 Hz (100 Hz).',
-    'Buzz is hum with many harmonics, so it sounds edgier. Switching and digital whine is higher and narrower. Crackle comes and goes. Radio interference often arrives as bursts or chatter. Hiss is spread across all frequencies.',
+    'Power-line hum sits at 60 Hz in 120 V / 60 Hz regions (50 Hz in 230 V / 50 Hz regions). Ripple is leftover hum from a power supply that turns AC into DC. It often sits at twice the power-line frequency: 120 Hz (100 Hz).',
+    'Buzz is hum plus many harmonics (copies of the hum at 2, 3, 4 and more times its frequency), so it sounds edgier. Whine from switching power supplies or digital circuits is a higher, thinner sound at one narrow frequency. Crackle comes and goes. Radio interference often arrives as bursts or chatter. Hiss is spread across all frequencies.',
     'A 60 Hz peak is evidence, not proof of a ground loop. A 120 Hz peak is not proof of a bad part. Hiss can come from gain settings or the gear\'s own noise, and crackle can come from a connector.',
-    'Noise stays when the music stops. Sound that comes and goes with the program is part of the program.',
+    'Steady noise stays when the music (the program) stops. A sound that starts and stops exactly with the music usually comes from the music itself or from how it is being processed, not from the power.',
     'A transformer can hum in the room by vibrating. That sound is acoustic and does not come from the speakers, so muting the system tells the two apart.',
   ],
   figure: {
@@ -47,7 +47,7 @@ export const LESSON_10: LessonDef = {
         id: 'clean',
         label: 'Clean program',
         caption:
-          'Symptom: music only. When the music stops, the line goes quiet. Spectrum: no steady peak at 60 or 120 Hz (50 or 100 Hz) once the program stops.',
+          'Symptom: music only. When the music stops, the line goes quiet. Spectrum: no peak at 60 or 120 Hz (50 or 100 Hz). The music’s own notes sit at 440 Hz and above.',
       },
       {
         id: 'mains_hum',
@@ -65,7 +65,7 @@ export const LESSON_10: LessonDef = {
         id: 'buzz',
         label: 'Buzz',
         caption:
-          'Symptom: a rough, edgy, steady tone. Spectrum: a peak at 60 Hz (50 Hz) plus a long row of harmonic peaks at 120, 180, 240 Hz and up (100, 150, 200 Hz and up).',
+          'Symptom: a rough, edgy, steady sound. Spectrum: a peak at 60 Hz (50 Hz) plus a long row of harmonic peaks at 120, 180, 240 Hz and up (100, 150, 200 Hz and up).',
       },
       {
         id: 'whine',
@@ -77,19 +77,19 @@ export const LESSON_10: LessonDef = {
         id: 'crackle',
         label: 'Intermittent crackle',
         caption:
-          'Symptom: random pops and crackles that come and go, often when a cable or connector moves. Spectrum: brief wide bursts that fill the display, then fall back.',
+          'Symptom: random pops and crackles that come and go, often when a cable or connector moves. Spectrum: the pops add no peak of their own; they raise the level a little across the whole range. The peaks at 440 Hz and above are the music.',
       },
       {
         id: 'rf',
         label: 'Radio interference',
         caption:
-          'Symptom: chatter, bursts or a buzzing pattern that follows a nearby transmitter or phone. Spectrum: peaks at the burst rate and its multiples, not lined up with 60 or 120 Hz (50 or 100 Hz). This is the audio artifact, not the radio signal itself.',
+          'Symptom: chatter, bursts or a buzzing pattern that follows a nearby transmitter or phone. Spectrum: peaks at the burst rate and its multiples, not lined up with 60 or 120 Hz (50 or 100 Hz). This is the sound the radio bursts leave in the audio, not the radio signal itself.',
       },
       {
         id: 'hiss',
         label: 'Broadband hiss',
         caption:
-          'Symptom: a steady "shhh" like rushing air that gets louder when gain is turned up. Spectrum: no single peak; energy spread across the whole range.',
+          'Symptom: a steady "shhh" like rushing air that gets louder when gain is turned up. Spectrum: the hiss adds no peak of its own; it raises the level across the whole range. The peaks at 440 Hz and above are the music.',
       },
       {
         id: 'transformer_acoustic',
@@ -102,7 +102,7 @@ export const LESSON_10: LessonDef = {
       { id: 'sound', label: 'SOUND', note: 'Tap keys, one per sound. Each shows its written symptom and peak list.' },
       { id: 'region', label: 'REGION', range: '60 Hz · 50 Hz', note: 'Tap key: 60 Hz (US) or 50 Hz. Lights the matching peak pair.' },
       { id: 'ab', label: 'A / B', note: 'Tap key: A is the clean program, B adds the chosen noise.' },
-      { id: 'listen', label: 'LISTEN', note: 'Tap to play, tap again to stop. Muted by default and never plays on its own.' },
+      { id: 'listen', label: 'LISTEN', note: 'Tap to play, tap again to stop. Nothing plays until you tap LISTEN.' },
     ],
   },
   checks: [
@@ -118,7 +118,7 @@ export const LESSON_10: LessonDef = {
         {
           id: 'b_clue',
           text: 'A clue that the noise is power-related: check for hazards first, then test one variable at a time',
-          why: 'Right. Treat the peak as a lead, and start with the hazard check every time.',
+          why: 'Right. Treat the peak as a clue, and start with the hazard check every time.',
         },
         {
           id: 'c_supply',
@@ -134,8 +134,8 @@ export const LESSON_10: LessonDef = {
       choices: [
         {
           id: 'a_gain',
-          text: 'Gain structure or the gear\'s own noise floor, so review the gain settings first',
-          why: 'Right. Broadband hiss that follows gain usually points to gain staging or inherent noise.',
+          text: 'How the gain is set, or the gear\'s own background noise (its noise floor), so review the gain settings first',
+          why: 'Right. Broadband hiss that follows the gain usually comes from how the gain is set along the chain, or from the gear\'s own background noise.',
         },
         {
           id: 'b_loop',
@@ -167,7 +167,7 @@ export const LESSON_10: LessonDef = {
         {
           id: 'c_acoustic',
           text: 'Its transformer vibrating: acoustic hum, not a signal problem',
-          why: 'Right. If it gets unusually loud, hot or smells, stop using it and report it for qualified service.',
+          why: 'Right. If it gets unusually loud or hot, or gives off a smell, stop using it and report it for qualified service.',
         },
       ],
       correctId: 'c_acoustic',
@@ -198,7 +198,7 @@ export const LESSON_10: LessonDef = {
     {
       id: 't_display',
       anchor: ['ge.10.waveform', 'ge.10.spectrum'],
-      says: 'The waveform on top shows the sound over time; the spectrum below shows it by frequency, marked at 50 to 120 Hz.',
+      says: 'The waveform shows the sound over time. The spectrum shows how strong the sound is at each frequency, with marks at 50, 60, 100 and 120 Hz (hertz).',
     },
     {
       id: 't_key',
@@ -208,17 +208,17 @@ export const LESSON_10: LessonDef = {
     {
       id: 't_sound',
       anchor: ['ge.10.sound', 'ge.10.region'],
-      says: 'SOUND has one tap key per sound. REGION lights the 60 Hz (US) or 50 Hz peak pair.',
+      says: 'SOUND holds nine sounds. REGION lights the pair of marks for 60 Hz power (US) or for 50 Hz power.',
     },
     {
       id: 't_listen',
       anchor: ['ge.10.ab', 'ge.10.listen'],
-      says: 'A / B switches between the clean program and the added noise. Tap LISTEN to play; nothing plays on its own.',
+      says: 'A / B switches between A, the clean program (music) alone, and B, the same program with the chosen noise added. Tap LISTEN to play it. Nothing plays on its own.',
     },
     {
       id: 't_symptom',
       anchor: 'ge.10.symptom',
-      says: 'The written symptom under each sound gives the same information as listening. A spectrum is evidence, not a diagnosis.',
+      says: 'The written symptom gives the same information as listening, so sound is never needed. A spectrum is evidence. It is not a diagnosis.',
     },
     {
       id: 't_checks',
@@ -231,51 +231,49 @@ export const LESSON_10: LessonDef = {
     {
       id: 'pick_power_line_hum',
       anchor: ['ge.10.sound', 'ge.10.spectrum'],
-      do: 'Tap "Power-line hum".',
-      notice: 'The spectrum shows one tall peak at 60 Hz (50 Hz).',
-      why: 'Power-line hum is a single low tone at the power-line frequency.',
+      do: 'Tap SOUND and pick “Power-line hum”.',
+      notice: 'The tallest peak is at 60 Hz, with a much smaller one at 120 Hz: power-line hum is a low, smooth, steady tone.',
+      why: 'Power-line hum sits at the frequency of the AC (alternating current) power itself: 60 Hz on US power.',
       target: { control: 'sound', value: 'mains_hum' },
     },
     {
       id: 'region_50',
       anchor: ['ge.10.region', 'ge.10.spectrum'],
-      do: 'Tap the 50 Hz region key.',
-      notice: 'The lit peak pair moves to 50 and 100 Hz.',
-      why: 'The power-line frequency depends on where you are.',
+      do: 'Tap REGION and pick “50 Hz”.',
+      notice: 'The tallest peak moves from 60 Hz to 50 Hz, and the lit pair of marks moves to 50 and 100 Hz.',
+      why: 'The power-line frequency depends on the country: 60 Hz in the US, 50 Hz in many other regions.',
       target: { control: 'region', value: '50' },
     },
     {
       id: 'listen_b',
       anchor: ['ge.10.ab', 'ge.10.listen'],
-      do: 'Tap B, then tap LISTEN.',
-      notice: 'B adds a low, steady tone under the clean program.',
-      why: 'Comparing A and B helps separate noise from program.',
+      do: 'Tap A / B and pick “A · clean”. Then pick “B · noisy”.',
+      notice: 'On A the peak at 50 Hz is gone: only the music is left. On B the peak is back: B is the same music with the hum added.',
+      why: 'Switching between A and B separates the noise from the music.',
       target: { control: 'listen', value: 'on' },
-      needsSound: true,
     },
     {
       id: 'pick_buzz',
       anchor: ['ge.10.sound', 'ge.10.spectrum'],
-      do: 'Tap "Buzz".',
-      notice: 'A long row of harmonic peaks appears above the power-line peak.',
-      why: 'Harmonics are what make buzz sound edgy.',
+      do: 'Tap SOUND and pick “Buzz”.',
+      notice: 'A long row of peaks joins the power-line peak, at 2, 3, 4 and more times its frequency: buzz is a rough, edgy sound.',
+      why: 'Those extra peaks are harmonics. Harmonics are what make buzz sound rougher than hum.',
       target: { control: 'sound', value: 'buzz' },
     },
     {
       id: 'compare_ripple',
       anchor: ['ge.10.sound', 'ge.10.listen'],
-      do: 'Tap "Ripple" and tap LISTEN, then do the same on "Power-line hum".',
-      notice: 'Ripple sounds an octave higher than power-line hum.',
-      why: 'Twice the frequency is one octave up.',
+      do: 'Tap SOUND and pick “Ripple”.',
+      notice: 'The main peak sits at twice the power-line frequency: 100 Hz while REGION is 50 Hz. Ripple sounds one octave higher than power-line hum.',
+      why: 'Twice the frequency is one octave up. Ripple often points toward a power supply. It is a clue, not proof of a bad part.',
       target: { control: 'sound', value: 'ripple' },
-      needsSound: true,
     },
     {
       id: 'pick_room_hum',
       anchor: ['ge.10.sound', 'ge.10.symptom'],
-      do: 'Tap "Transformer hum in the room".',
-      notice: 'The written symptom says it stays when the system is muted.',
-      why: 'Where you hear a hum is a stronger clue than its peaks.',
+      do: 'Tap SOUND and pick “Transformer hum in the room”.',
+      notice: 'The written symptom says this hum comes from the device itself, not from the speakers, and stays when the system is muted.',
+      why: 'Where a hum is heard is a stronger clue than its peaks. A hum that stays when the system is muted is not in the signal.',
       target: { control: 'sound', value: 'transformer_acoustic' },
     },
   ],

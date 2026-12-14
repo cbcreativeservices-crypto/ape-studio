@@ -172,7 +172,8 @@ function ChoiceList({
         const isRightChoice = c.id === correctId;
         const closed = stopFirst && !right && !isRightChoice;
         const showWhy = picked || right;
-        const stop = !isRightChoice && (critical || !!c.dangerous);
+        // A choice the lesson marks `cautious` (more careful than the right answer) is never a stop-work failure.
+        const stop = !isRightChoice && !c.cautious && (critical || !!c.dangerous);
         const tone = picked ? (isRightChoice ? 'right' : stop ? 'stop' : 'wrong') : 'idle';
         return (
           <View key={c.id} style={styles.choiceWrap}>
@@ -377,9 +378,13 @@ export function PickCards({
   stopFirstId,
   footer,
   entryLabel,
+  openElsewhere = false,
 }: {
   lesson: LessonDef;
   layout: PickLayout;
+  /** The page draws the open card itself (PickedCard), so the slot under the
+   *  list keeps its prompt. Default: the card opens under the list. */
+  openElsewhere?: boolean;
   openId: string | undefined;
   onOpen: (cardId: string) => void;
   answers: Answers;
@@ -434,26 +439,66 @@ export function PickCards({
         })}
       </WalkAnchor>
 
-      <Anchored ids={[layout.slot, open ? pinOf(open.id) : undefined]}>
-        {open ? (
-          <DecisionCardView
-            key={open.id}
-            card={open}
-            tried={answers[open.id] ?? []}
-            onPick={(cid) => onPick(open.id, cid)}
-            detailsHead={detailsHead}
-            stopFirst={open.id === stopFirstId}
-            footer={footer?.(open)}
-            anchors={{ details: layout.details, stop: stopOpen ? (layout.stop!.anchor) : undefined }}
-          />
-        ) : (
+      {open && openElsewhere ? (
+        // The open card is drawn by the page, beside what opened it (Lesson 9:
+        // under the stage plan). Its anchors went with it, so this is plain.
+        <View style={styles.empty}>
+          <Text style={styles.emptyText}>{pickPrompt}</Text>
+        </View>
+      ) : open ? (
+        <PickedCard card={open} layout={layout} answers={answers} onPick={onPick} detailsHead={detailsHead} stopFirstId={stopFirstId} footer={footer} />
+      ) : (
+        <Anchored ids={[layout.slot]}>
           <Anchored ids={[layout.details]} style={styles.empty}>
             <Text style={styles.emptyText}>{pickPrompt}</Text>
           </Anchored>
-        )}
-      </Anchored>
+        </Anchored>
+      )}
       {allRight ? <Text style={styles.allRight}>✓ Every card is answered correctly.</Text> : null}
     </View>
+  );
+}
+
+/**
+ * The open card of a pick lesson, with the lesson's slot anchors. PickCards
+ * draws it under its list. A page may draw it somewhere else instead (and
+ * pass `openElsewhere` to PickCards): Lesson 9 draws it right under the stage
+ * plan when a route was opened THERE, because the slot under the list is a
+ * screen further down and nothing scrolls to it (audit G-C-011, 2026-12-14).
+ * One card, one place: the anchors exist once.
+ */
+export function PickedCard({
+  card,
+  layout,
+  answers,
+  onPick,
+  detailsHead,
+  stopFirstId,
+  footer,
+}: {
+  card: DecisionCard;
+  layout: PickLayout;
+  answers: Answers;
+  onPick: (cardId: string, choiceId: string) => void;
+  detailsHead?: string;
+  stopFirstId?: string;
+  footer?: (card: DecisionCard) => ReactNode;
+}) {
+  const pin = layout.pinned?.find((p) => p.cardId === card.id)?.anchor;
+  const stopOpen = !!(layout.stop && card.critical);
+  return (
+    <Anchored ids={[layout.slot, pin]}>
+      <DecisionCardView
+        key={card.id}
+        card={card}
+        tried={answers[card.id] ?? []}
+        onPick={(cid) => onPick(card.id, cid)}
+        detailsHead={detailsHead}
+        stopFirst={card.id === stopFirstId}
+        footer={footer?.(card)}
+        anchors={{ details: layout.details, stop: stopOpen ? layout.stop!.anchor : undefined }}
+      />
+    </Anchored>
   );
 }
 
@@ -463,13 +508,20 @@ const FACE = { label: fonts.oswaldMedium, body: fonts.barlowMedium, bold: fonts.
 
 /** Text size on screen: the design size × the scale, never under 9 pt. */
 export const figFont = (fs: number, k: number) => Math.max(MIN_PT, fs * k);
+/** How much larger than the scaled design size the words are drawn (1 unless
+ *  the 9 pt floor raised them). A label's box is widened by this much. */
+export const figLabelGrow = (fs: number, k: number) => (fs > 0 && k > 0 ? figFont(fs, k) / (fs * k) : 1);
 
 export function FigLabels({ labels, k }: { labels: readonly FigLabel[]; k: number }) {
   return (
     <>
       {labels.map((l, i) => {
         const fs = figFont(l.fs ?? 10, k);
-        const w = (l.w ?? 120) * k;
+        // The words never go under 9 pt, so on a narrow phone they are larger
+        // than the scaled design size. The box grows by the same factor, so a
+        // label keeps the line breaks it was designed with (audit G-C-010:
+        // a 9 pt label in a box scaled to 0.947 wrapped onto a second line).
+        const w = (l.w ?? 120) * k * figLabelGrow(l.fs ?? 10, k);
         const align = l.align ?? 'left';
         const left = align === 'left' ? l.x * k : align === 'center' ? l.x * k - w / 2 : l.x * k - w;
         return (

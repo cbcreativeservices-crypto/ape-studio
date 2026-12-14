@@ -35,6 +35,39 @@ export type StabLayout = {
 
 export const MODEL_BANNER = 'Idealized and conceptual, not an equipment calculator';
 
+/**
+ * The room one character of a plate's words takes, in ems of the plate's type
+ * size. Measured 2026-12-14 at 375 x 812: the plates' condensed capitals with
+ * their letter spacing run 0.49 to 0.52 em a character on the long lines; 0.54
+ * leaves a margin.
+ */
+export const PLATE_CHAR_EM = 0.54;
+
+/**
+ * The two plates, each as wide as its words need (phone walk 2026-12-14: with
+ * two equal halves the right plate read "HOLD · PENDING QUALIFIED CORRE…" at
+ * 375 wide, while the guide quoted the whole line). Two equal halves whenever
+ * both lines fit, so the plates do not change size while the offset slider
+ * moves; a line that needs more than half takes it from the other plate, as
+ * far as that plate's own words allow.
+ */
+export function plateRects(L: StabLayout, left: string, right: string): { plateL: Rect; plateR: Rect } {
+  const gap = L.plateR.x - (L.plateL.x + L.plateL.w);
+  const total = L.plateL.w + L.plateR.w;
+  const half = total / 2;
+  const need = (t: string) => t.length * L.fs.plate * PLATE_CHAR_EM + 6 * L.ts;
+  const nl = need(left);
+  const nr = need(right);
+  let wl = half;
+  if (nr > half && nl <= total - nr) wl = total - nr;
+  else if (nl > half && nr <= total - nl) wl = nl;
+  else if (nl > half || nr > half) wl = (total * nl) / (nl + nr);
+  return {
+    plateL: { x: L.plateL.x, y: L.plateL.y, w: wl, h: L.plateL.h },
+    plateR: { x: L.plateL.x + wl + gap, y: L.plateR.y, w: total - wl, h: L.plateR.h },
+  };
+}
+
 export function stabLayout(w: number, h: number, ts: number): StabLayout {
   const pad = 6 * ts;
   const fs = { banner: 9.5 * ts, plate: 10 * ts, dim: 9.5 * ts, axis: 9 * ts };

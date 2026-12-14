@@ -15,6 +15,7 @@ import { BlurMask, Circle, DashPathEffect, Group, Line, LinearGradient, Path, Ra
 import { Shadow, StopSign, lighten } from '../../../grounding/art/sharedB/finish';
 import { WalkAnchor } from '../../../../../features/lab/walkthrough/WalkAnchor';
 import { FigLabels, FigureCanvas } from '../../../grounding/pages/DecisionCards';
+import { FigWords } from '../figureWords';
 import { octagon } from '../../../grounding/art/faultTree/geometry';
 import { INK, type FigLabel, type KeySwatch } from '../../../grounding/art/figureKey/types';
 import { spotAnchor, type SaAnchor } from '../../pages/bWalk';
@@ -63,7 +64,9 @@ export function BFigure({
       draw={draw}
       overlay={(k) => (
         <>
-          <FigLabels labels={labels} k={k} />
+          <FigWords>
+            <FigLabels labels={labels} k={k} />
+          </FigWords>
           {marks.map((m) => (
             <WalkAnchor key={m.id} id={m.id} style={{ position: 'absolute', left: m.x * k, top: m.y * k, width: m.w * k, height: m.h * k, pointerEvents: 'none' }}>
               <View />

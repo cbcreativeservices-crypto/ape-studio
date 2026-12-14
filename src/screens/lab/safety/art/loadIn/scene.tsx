@@ -13,6 +13,7 @@
  */
 import { Circle, Group, Line, LinearGradient, Path, RadialGradient, Rect, RoundedRect, vec } from '@shopify/react-native-skia';
 import { FigLabels, FigureCanvas } from '../../../grounding/pages/DecisionCards';
+import { FigWords } from '../figureWords';
 import { Body, Card, Recess, Shadow, mkP } from '../../../grounding/art/sharedB/finish';
 import { SA_INK } from '../sharedA/ink';
 import { ArrowHead, Block, PersonMark, Run, ZoneAnchors } from '../sharedA/parts';
@@ -212,8 +213,10 @@ export function LoadInFigure({ keyItems, a11yLabel, cardTitles }: { keyItems: re
       overlay={(k) => (
         <>
           <ZoneAnchors zones={ZONES} k={k} />
-          <FigLabels labels={LABELS} k={k} />
-          <FigLabels labels={itemLabels(masses)} k={k} />
+          <FigWords>
+            <FigLabels labels={LABELS} k={k} />
+            <FigLabels labels={itemLabels(masses)} k={k} />
+          </FigWords>
         </>
       )}
     />

@@ -147,15 +147,16 @@ export const fmtWatts = (w: number): string => `${sig3(w)} W`;
  *  shows every line in both pictures (owner rule: the key is always part of
  *  the drawing); a line whose symbol is not in the picture on screen is drawn
  *  dimmer. */
-export type KeySymbol = 'battery' | 'terminals' | 'switch' | 'resistor' | 'arrow' | 'letterV' | 'meter' | 'letterR' | 'letterP' | 'traceDc' | 'traceAc';
+export type KeySymbol = 'battery' | 'terminals' | 'switch' | 'resistor' | 'arrow' | 'letterV' | 'letterI' | 'meter' | 'letterR' | 'letterP' | 'traceDc' | 'traceAc';
 export const KEY_SYMBOLS: readonly { symbol: KeySymbol; inCircuit: boolean; inTraces: boolean }[] = [
   { symbol: 'battery', inCircuit: true, inTraces: false },
   { symbol: 'terminals', inCircuit: true, inTraces: false },
   { symbol: 'switch', inCircuit: true, inTraces: false },
+  { symbol: 'meter', inCircuit: true, inTraces: false },
   { symbol: 'resistor', inCircuit: true, inTraces: false },
   { symbol: 'arrow', inCircuit: true, inTraces: false },
   { symbol: 'letterV', inCircuit: true, inTraces: true },
-  { symbol: 'meter', inCircuit: true, inTraces: false },
+  { symbol: 'letterI', inCircuit: true, inTraces: false },
   { symbol: 'letterR', inCircuit: true, inTraces: false },
   { symbol: 'letterP', inCircuit: true, inTraces: false },
   { symbol: 'traceDc', inCircuit: false, inTraces: true },

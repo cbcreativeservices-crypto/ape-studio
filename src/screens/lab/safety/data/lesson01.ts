@@ -22,10 +22,10 @@ export const SAFETY_LESSON_01: SafetyLessonDef = {
   purpose:
     'No show, recording, deadline or client request is more important than someone’s safety. This lesson is about seeing hazards before anyone is hurt and deciding what can go ahead.',
   points: [
-    'A hazard is a source of possible harm. Risk is how likely and how severe that harm is, given who is exposed and the controls already in place. An incident is an event that caused or could have caused harm; a near miss is one where, this time, no one was hurt and nothing was damaged.',
+    'A hazard is anything that could cause harm. Risk is how likely that harm is and how bad it would be, given who could be harmed (who is exposed) and the controls already in place. An incident is an event that caused harm or could have. A near miss is an incident where, this time, no one was hurt and nothing was damaged.',
     'Describe risk in words: severity (minor, serious, or potentially fatal or life-altering), likelihood (unlikely, plausible, likely or unknown) and urgency (routine correction, hold work, or immediate emergency). A low chance of a potentially fatal outcome never justifies carrying on with an uncontrolled hazard.',
-    'Prefer the strongest control first: remove the hazard (elimination), swap in something that really is less hazardous (substitution), guard or separate it (engineering), change how and when people work (administrative), and only then protective equipment (PPE). Several layers together are often right. PPE is the last line of defense, never a reason to keep a dangerous setup.',
-    'The shared response: Recognize → Stop or hold if needed → Protect people without exposing yourself → Notify the responsible person or emergency services → Correct through authorized controls → Verify with the responsible qualified person → Resume only with authorization when required.',
+    'Prefer the strongest control first: remove the hazard (elimination), swap in something that really is less hazardous (substitution), guard or separate it (engineering), change how and when people work (administrative), and only then protective equipment (PPE). Often the best answer uses several of these controls together. PPE is the last line of defense, never a reason to keep a dangerous setup.',
+    'The shared response has seven steps, in this order: Recognize; Stop or hold if needed; Protect people without exposing yourself; Notify the responsible person or emergency services; Correct through authorized controls; Verify with the responsible qualified person; Resume only with authorization when required.',
     'Safety is shared by the worker, crew lead, venue, employer, organizer and qualified specialists, and who does what varies by job and by place. Everyone can stop their own unsafe work, report a concern and follow the site’s emergency plan.',
     'Training is not authorization. Knowing about a task does not make you the person approved to do it, and an unverified condition is not the same as a routine, known risk.',
   ],
@@ -71,7 +71,7 @@ export const SAFETY_LESSON_01: SafetyLessonDef = {
           {
             id: 'c_sign',
             text: 'Put a “Watch your step” sign beside it.',
-            why: 'A warning sign is the weakest kind of control and is easy to miss in a crowd. Removing the cable from the aisle is much stronger.',
+            why: 'A warning sign is a weak control because it only works if people notice it, and in a crowd many will not. Removing the cable from the aisle is much stronger.',
           },
         ],
         correctId: 'a_reroute',
@@ -80,7 +80,7 @@ export const SAFETY_LESSON_01: SafetyLessonDef = {
         id: 's01_card_cable_who',
         title: 'Who could the aisle cable harm, and how badly?',
         details: [
-          'Same cable, same aisle. People will walk it all evening, some in low light.',
+          'This is the same loose cable across the main aisle. People will walk the aisle all evening, some in low light.',
           'Choose the description that fits best.',
         ],
         choices: [
@@ -154,7 +154,7 @@ export const SAFETY_LESSON_01: SafetyLessonDef = {
           {
             id: 'c_carry_on',
             text: 'Carry on: it has not fallen so far.',
-            why: 'Not having fallen yet is not evidence that it is secure. A falling heavy fixture can be potentially fatal, so an unknown attachment means hold.',
+            why: 'Not having fallen yet is not evidence that it is secure. A heavy fixture falling on someone is potentially fatal, so an unknown attachment means hold.',
           },
           {
             id: 'd_hard_hats',
@@ -169,7 +169,7 @@ export const SAFETY_LESSON_01: SafetyLessonDef = {
         id: 's01_card_overhead_risk',
         title: 'How should the overhead fixture be rated?',
         details: [
-          'Same fixture. No one knows how it is attached, and no one can say how likely it is to fall.',
+          'This is the same heavy fixture above the stage. No one knows how it is attached, and no one can say how likely it is to fall.',
           'Choose the description that fits best.',
         ],
         choices: [
@@ -272,7 +272,7 @@ export const SAFETY_LESSON_01: SafetyLessonDef = {
         {
           id: 'a_overhead',
           text: 'A heavy fixture overhead whose attachment no one has checked.',
-          why: 'Right. A fall from above is rare but can be potentially fatal, so an unknown attachment means hold and qualified help.',
+          why: 'Right. A heavy object falling from above is rare, but it is potentially fatal, so an unknown attachment means hold and qualified help.',
         },
         {
           id: 'b_sticker',
@@ -332,7 +332,7 @@ export const SAFETY_LESSON_01: SafetyLessonDef = {
     {
       title: 'Not a substitute for site training',
       body: [
-        'This lab teaches awareness and judgment. It does not replace a site induction, a risk assessment, the maker’s instructions, local law, workplace training or a specialist’s qualification.',
+        'This lab teaches awareness and judgment. It does not replace a site induction (the safety briefing a venue or employer gives before you start work), a risk assessment, the maker’s instructions, local law, workplace training or a specialist’s qualification.',
       ],
     },
   ],
@@ -350,12 +350,12 @@ export const SAFETY_LESSON_01: SafetyLessonDef = {
     {
       id: 't_cards',
       anchor: ['sa.01.cards', 'sa.01.choices'],
-      says: 'Each card is one hazard. Choose who is at risk, how badly, and which controls fit. Every answer shows its reason.',
+      says: 'Each card is one decision about a hazard in the room. Pick the response that fits it. The reason appears after you choose.',
     },
     {
       id: 't_alert',
       anchor: 'sa.01.alert',
-      says: 'A card marked as a safety decision stops the scenario if the choice would put people at risk.',
+      says: 'On a card marked STOP-WORK DECISION, a wrong answer would put people at risk, so every choice is explained in full.',
     },
     {
       id: 't_checks',
@@ -369,14 +369,14 @@ export const SAFETY_LESSON_01: SafetyLessonDef = {
       id: 'read_response',
       anchor: 'sa.01.response',
       do: 'Read the response steps, from Recognize to Resume.',
-      notice: 'Stopping or holding comes before correcting, and resuming waits for authorization.',
-      why: 'Every lesson in this lab uses the same steps.',
+      notice: 'Stop or hold comes before Correct, and Resume waits for authorization.',
+      why: 'Every lesson in this lab uses the same seven steps.',
     },
     {
       id: 'decide_cable_aisle',
       anchor: ['sa.01.card_cable_aisle', 'sa.01.choices'],
-      do: 'Choose the controls for the cable across the aisle.',
-      notice: 'Rerouting comes first; a protector is the fallback, and footwear alone is rejected.',
+      do: 'On the card “Cable across the main aisle”, pick the response that fits.',
+      notice: 'Rerouting comes first. A cable protector is the fallback, and footwear alone is rejected.',
       why: 'The strongest control removes the hazard from where people walk.',
       target: { control: 's01_card_cable_aisle', value: 'a_reroute' },
       showMe: false,
@@ -384,18 +384,18 @@ export const SAFETY_LESSON_01: SafetyLessonDef = {
     {
       id: 'decide_case_exit',
       anchor: ['sa.01.card_case_exit', 'sa.01.alert'],
-      do: 'Decide what happens to the case by the exit.',
-      notice: 'This card is marked as a safety decision.',
-      why: 'A required exit is cleared, never signed around.',
+      do: 'On the card “Heavy case beside the exit”, pick the response that fits.',
+      notice: 'The case is rolled to storage, clear of the exit path, and the crew lead is told so the path stays clear.',
+      why: 'A required exit is cleared. A sign or a warning never takes the place of a clear exit.',
       target: { control: 's01_card_case_exit', value: 'b_clear' },
       showMe: false,
     },
     {
       id: 'decide_overhead',
       anchor: ['sa.01.card_overhead', 'sa.01.alert'],
-      do: 'Decide what happens under the unchecked overhead fixture.',
-      notice: 'Hold, keep people out from below, and refer it to the qualified person.',
-      why: 'An unknown overhead attachment is never fixed by guesswork or by a hard hat.',
+      do: 'On the card “Overhead fixture, attachment unknown”, pick the response that fits.',
+      notice: 'Work under the fixture is held, everyone stays out of the area under it, and the venue’s qualified rigger or lead is asked to check it.',
+      why: 'An overhead attachment that nobody can confirm is never fixed by guessing. A hard hat does not make standing under it acceptable.',
       target: { control: 's01_card_overhead', value: 'b_hold' },
       showMe: false,
     },
