@@ -185,10 +185,38 @@ export function SoundSafetyWarning({
   const checkFits = () => {
     if (boxH.current > 0 && textH.current > 0 && textH.current <= boxH.current + END_SLACK_PX) setReachedEnd(true);
   };
-  const onScroll = (e: { nativeEvent: NativeScrollEvent }) => {
+  // THE BUTTONS NEVER FAIL TO APPEAR (Pixel walk 2026-12-13, owner "Yes, fix
+  // it"): the warning was seen scrolled to its last line with no buttons, 3
+  // times, leaving only BACK (an iPhone has none). Two belts now: the end is
+  // also checked when a drag or a fling STOPS (a throttled onScroll can drop
+  // the last event of a fling), and the end also counts when the LAST LINE
+  // (the footnote) is inside the box, measured from its own layout rather
+  // than the event's content size.
+  const scrollY = useRef(0);
+  const lastLineBottom = useRef(0);
+  // A reopened sheet starts at the TOP: the last position of the previous
+  // sheet must never count as "the last line is in view" (seen on the Pixel
+  // 2026-12-14: buttons at once on the second ▶). Reset when the scroll mounts
+  // and on every new request.
+  const scrollMounted = useCallback((node: ScrollView | null) => {
+    scrollY.current = 0;
+    if (!node) lastLineBottom.current = 0;
+  }, []);
+  useEffect(() => {
+    scrollY.current = 0;
+  }, [openId]);
+  const checkEnd = (n?: NativeScrollEvent) => {
     if (reachedEnd) return;
-    if (atScrollEnd(e.nativeEvent)) setReachedEnd(true);
+    if (n) {
+      scrollY.current = n.contentOffset.y;
+      if (atScrollEnd(n)) {
+        setReachedEnd(true);
+        return;
+      }
+    }
+    if (lastLineShown(scrollY.current, boxH.current, lastLineBottom.current)) setReachedEnd(true);
   };
+  const onScroll = (e: { nativeEvent: NativeScrollEvent }) => checkEnd(e.nativeEvent);
   const showButtons = reachedEnd || readerOn;
 
   // The arm window starts when the sheet is really shown.
@@ -234,15 +262,19 @@ export function SoundSafetyWarning({
           </View>
 
           <ScrollView
+            ref={scrollMounted}
             style={styles.scroll}
             contentContainerStyle={styles.scrollBody}
             showsVerticalScrollIndicator
             nestedScrollEnabled
             onScroll={onScroll}
+            onScrollEndDrag={onScroll}
+            onMomentumScrollEnd={onScroll}
             scrollEventThrottle={64}
             onLayout={(e) => {
               boxH.current = e.nativeEvent.layout.height;
               checkFits();
+              checkEnd();
             }}
             onContentSizeChange={(_w, h) => {
               textH.current = h;
@@ -296,7 +328,16 @@ export function SoundSafetyWarning({
               <Text style={styles.ackText}>{SOUND_SAFETY_ACK}</Text>
             </Pressable>
 
-            <Text style={styles.footNote}>{SOUND_SAFETY_FOOTNOTE}</Text>
+            <Text
+              style={styles.footNote}
+              onLayout={(e) => {
+                const { y, height: h } = e.nativeEvent.layout;
+                lastLineBottom.current = y + h;
+                checkEnd();
+              }}
+            >
+              {SOUND_SAFETY_FOOTNOTE}
+            </Text>
           </ScrollView>
 
           {/* Below the scroll, drawn only once the end of the warning has been
@@ -366,6 +407,12 @@ export const END_SLACK_PX = 24;
 /** The scroll position is at the end of the warning. */
 export function atScrollEnd(n: Pick<NativeScrollEvent, 'contentOffset' | 'contentSize' | 'layoutMeasurement'>): boolean {
   return n.contentOffset.y + n.layoutMeasurement.height >= n.contentSize.height - END_SLACK_PX;
+}
+/** The warning's last line (its bottom edge, measured in the scroll's content)
+ *  is inside the visible box. Unknown sizes (0) never count. */
+export function lastLineShown(scrollY: number, boxH: number, lastLineBottom: number): boolean {
+  if (boxH <= 0 || lastLineBottom <= 0) return false;
+  return scrollY + boxH >= lastLineBottom - END_SLACK_PX;
 }
 export const SCROLL_HINT = 'Scroll to the end of the warning to continue ↓';
 

@@ -28,7 +28,7 @@ describe('Sound Safety: buttons only at the end of the warning', () => {
   });
   it('reached = scrolled to the end, or the text fits without scrolling; sticky; reset per request; on at once for a screen reader', () => {
     assert.match(code, /const showButtons = reachedEnd \|\| readerOn;/);
-    assert.match(code, /if \(atScrollEnd\(e\.nativeEvent\)\) setReachedEnd\(true\);/);
+    assert.match(code, /if \(atScrollEnd\(n\)\) \{\s*setReachedEnd\(true\);/);
     assert.match(code, /if \(reachedEnd\) return;/, 'never hidden again once shown');
     assert.match(code, /textH\.current <= boxH\.current \+ END_SLACK_PX\) setReachedEnd\(true\)/);
     assert.match(code, /useEffect\(\(\) => \{\s*setReachedEnd\(false\);\s*\}, \[openId\]\);/);
@@ -40,6 +40,27 @@ describe('Sound Safety: buttons only at the end of the warning', () => {
     assert.equal(atEnd(1000 - SLACK + 1, 500, 1500), true);
     assert.equal(atEnd(900, 500, 1500), false);
     assert.equal(atEnd(0, 500, 400), true, 'a warning that fits');
+  });
+  // Pixel walk 2026-12-13: scrolled to the last line, no buttons, only BACK
+  // (an iPhone trap). The end is also checked when a drag or fling stops, and
+  // when the last line is measured inside the box.
+  it('the buttons cannot be missed: checked at drag/fling end and when the last line is in view', () => {
+    assert.match(code, /onScrollEndDrag=\{onScroll\}/);
+    assert.match(code, /onMomentumScrollEnd=\{onScroll\}/);
+    assert.match(code, /lastLineBottom\.current = y \+ h;\s*checkEnd\(\);/, 'the footnote measures the last line');
+    assert.match(code, /if \(lastLineShown\(scrollY\.current, boxH\.current, lastLineBottom\.current\)\) setReachedEnd\(true\);/);
+    assert.match(code, /boxH\.current = e\.nativeEvent\.layout\.height;\s*checkFits\(\);\s*checkEnd\(\);/);
+    // A reopened sheet starts at the top: the old scroll position never counts.
+    assert.match(code, /const scrollMounted = useCallback\(\(node: ScrollView \| null\) => \{\s*scrollY\.current = 0;/);
+    assert.match(code, /<ScrollView\s+ref=\{scrollMounted\}/);
+    assert.match(code, /useEffect\(\(\) => \{\s*scrollY\.current = 0;\s*\}, \[openId\]\);/);
+    const shown = (y: number, box: number, bottom: number) =>
+      box > 0 && bottom > 0 && y + box >= bottom - SLACK;
+    assert.match(code, /if \(boxH <= 0 \|\| lastLineBottom <= 0\) return false;\s*return scrollY \+ boxH >= lastLineBottom - END_SLACK_PX;/);
+    assert.equal(shown(1000, 500, 1500), true);
+    assert.equal(shown(800, 500, 1500), false);
+    assert.equal(shown(0, 0, 1500), false, 'an unmeasured box never counts');
+    assert.equal(shown(0, 500, 0), false, 'an unmeasured last line never counts');
   });
   it('the hint is plain and at least 9 pt', () => {
     assert.match(code, /export const SCROLL_HINT = 'Scroll to the end of the warning to continue ↓';/);
