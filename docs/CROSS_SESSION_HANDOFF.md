@@ -728,6 +728,12 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-12-13 21:46 · ccode · 19e27b75
+changed: Lab text review: 344 obvious fixes applied (owner 2026-12-13 "apply the text review's obvious fixes") [MD:D98]
+affects other side: nothing (app text only; reaches phones with the next OTA). Report Downloads/2026-12-13_TEXT_REVIEW_OBVIOUS_FIXES_APPLIED.html; 54 skipped fixes listed there with reasons
+needs: nothing
+
+
 ### 2026-12-13 13:30 · ccode · bc86d81b
 changed: Guitar players: the fretting arm passes behind the neck (only the fingers come over the fingerboard), and the guitar-family hands are solved ahead and shipped, so the Acoustic Guitar lesson's first visit no longer waits ~17 s for its player (owner 2026-12-13) [MD:D91]
 affects other side: nothing (app JS only, rides the next OTA)
