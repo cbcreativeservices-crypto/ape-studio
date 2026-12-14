@@ -728,6 +728,12 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-12-14 08:50 · ccode · 2f2cec15
+changed: Sound Safety Warning: the buttons always appear at the end of the text (Pixel walk 2026-12-13 found it scrolled to its last line with no KEEP SOUND OFF / ENABLE, only BACK out; an iPhone trap). The end is now also checked when a drag or fling stops and when the last line is measured inside the box; a reopened sheet starts from the top. 12 of 12 swipe patterns pass on the Pixel (owner 2026-12-14 "Yes, fix it") [MD:D91]
+affects other side: nothing (app-only JS; reaches phones with the next OTA)
+needs: nothing
+
+
 ### 2026-12-13 21:46 · ccode · 19e27b75
 changed: Lab text review: 344 obvious fixes applied (owner 2026-12-13 "apply the text review's obvious fixes") [MD:D98]
 affects other side: nothing (app text only; reaches phones with the next OTA). Report Downloads/2026-12-13_TEXT_REVIEW_OBVIOUS_FIXES_APPLIED.html; 54 skipped fixes listed there with reasons
