@@ -728,6 +728,12 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-12-14 12:02 · ccode · 756efb0e
+changed: Grounding + Safety labs: step-by-step guides for all 27 lessons, two audit passes, fixes (owner 2026-12-14 "go through 2x both new labs ... Write the guides for each just like we have done for compression, gate") [MD:D89] [MD:D91]
+affects other side: <FILL — what A (backend) must re-read or adjust, or "nothing">
+needs: <FILL — what you need from A, or "nothing">
+
+
 ### 2026-12-14 08:50 · ccode · 2f2cec15
 changed: Sound Safety Warning: the buttons always appear at the end of the text (Pixel walk 2026-12-13 found it scrolled to its last line with no KEEP SOUND OFF / ENABLE, only BACK out; an iPhone trap). The end is now also checked when a drag or fling stops and when the last line is measured inside the box; a reopened sheet starts from the top. 12 of 12 swipe patterns pass on the Pixel (owner 2026-12-14 "Yes, fix it") [MD:D91]
 affects other side: nothing (app-only JS; reaches phones with the next OTA)
