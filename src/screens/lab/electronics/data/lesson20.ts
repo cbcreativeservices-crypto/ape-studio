@@ -256,6 +256,11 @@ export const LESSON_20: ElectronicsLessonDef = {
       says: 'The drawing is the unit’s schematic. The test signal enters at test point TP1, RV1 sets the level at TP2, C1 passes the signal to TP3, and the buffer U1 drives TP4, the output.',
     },
     {
+      id: 't_symptom',
+      anchor: ['ew.20.symptom'],
+      says: 'The box under the display gives the job’s symptom and what to do next. Scroll the page down from this box to reach the HAZARD CHECK card and the service record.',
+    },
+    {
       id: 't_record',
       anchor: ['ew.20.record', 'ew.20.e20_hazard_check'],
       says: 'Each job starts with the HAZARD CHECK card. The service record below it holds your readings: the ones marked NEEDED before the diagnosis, and the ones marked CHECK AGAIN after the repair.',
@@ -271,12 +276,12 @@ export const LESSON_20: ElectronicsLessonDef = {
       says: 'POWER feeds the unit and the test signal. LOG READING writes the number on the readout into the record. Only logged readings count as evidence.',
     },
   ],
-  introduces: ['drawing', 'key', 'record', 'e20_hazard_check', 'job', 'tool', 'probes', 'power', 'log', 'readouts'],
+  introduces: ['drawing', 'key', 'symptom', 'record', 'e20_hazard_check', 'job', 'tool', 'probes', 'power', 'log', 'readouts'],
   walkthrough: [
     {
       id: 'hazard_go_on',
-      anchor: ['ew.20.e20_hazard_check', 'ew.20.record'],
-      do: 'On the HAZARD CHECK card, pick the answer that fits JOB 1.',
+      anchor: ['ew.20.symptom', 'ew.20.e20_hazard_check'],
+      do: 'Read JOB 1’s symptom in the box under the display. Then scroll the page down to the HAZARD CHECK card and pick the answer that fits JOB 1.',
       notice: 'JOB 1’s symptom names no smell, heat or damage, so the work goes on, with the supply off for any change. The bench is open for readings.',
       why: 'Hazards come before troubleshooting. A burning smell, smoke, heat or a scorch mark would mean stop, secure and report.',
       target: { control: 'state', value: 'e20_go_on' },

@@ -66,10 +66,13 @@ const SCOPE_OPTIONS: readonly KeyOption[] = [
   { id: 'tp3', label: 'TP3' },
   { id: 'tp4', label: 'TP4' },
 ];
+// `short` = the value as the narrow PROBES key shows it (five keys share the dock: about six characters fit whole;
+// "WIPER TO TRACK" was cut to "WIPER …" there, seen in the browser 2026-12-15). The lane above the dock and the
+// PROBES readout on the display keep the full name.
 const METER_OPTIONS: readonly KeyOption[] = [
-  { id: 'pot_track', label: 'POT TRACK' },
-  { id: 'wiper_track', label: 'WIPER TO TRACK' },
-  { id: 'tp3_0v', label: 'TP3 TO 0 V' },
+  { id: 'pot_track', label: 'POT TRACK', short: 'TRACK' },
+  { id: 'wiper_track', label: 'WIPER TO TRACK', short: 'WIPER' },
+  { id: 'tp3_0v', label: 'TP3 TO 0 V', short: 'TP3-0V' },
 ];
 const PROBE_OPTIONS: readonly KeyOption[] = [...SCOPE_OPTIONS, ...METER_OPTIONS];
 const TOOL_LABEL: Readonly<Record<Case20Tool, string>> = { scope: 'SCOPE', meter_ohms: 'METER Ω' };
@@ -416,6 +419,7 @@ export function lessonStates20(m: CaseMoment): string[] {
 }
 
 /** The bench's own panel the lesson's tour points at (`ew.20.drawing`). The page itself registers `ew.20.key`,
- *  `ew.20.record`, `ew.20.e20_hazard_check` and `ew.20.checks` (PAGE_ANCHORS_20). */
+ *  `ew.20.symptom` (the job box at the top of the page under the display: the one page anchor that is on screen
+ *  before the student scrolls), `ew.20.record`, `ew.20.e20_hazard_check` and `ew.20.checks` (PAGE_ANCHORS_20). */
 export const ANCHORS_20: readonly string[] = ['drawing'];
-export const PAGE_ANCHORS_20: readonly string[] = ['key', 'record', 'e20_hazard_check', 'checks'];
+export const PAGE_ANCHORS_20: readonly string[] = ['key', 'symptom', 'record', 'e20_hazard_check', 'checks'];

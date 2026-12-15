@@ -303,3 +303,161 @@ describe('6. the display’s model note is never cut, and the MODEL line is prin
     assert.doesNotMatch(/export function ModelLine[\s\S]*?\n\}/.exec(PARTS)![0], /numberOfLines/);
   });
 });
+
+/* Found by walking Lesson 2's guide in the browser (2026-12-15): step 6 "Tap SWITCH and pick CLOSED" also said
+ * "POWER is ON. Set POWER to OFF before you change the circuit.", though the step is done with the power on. The
+ * guide prints a `blocked` control's reason on every step whose rule names it, and a step's rule names the settings
+ * it keeps (WIRING, locked while POWER is ON). */
+describe('7. the guide is not told about locks the student can lift', () => {
+  const BENCH = read(`${DIR}/pages/BenchLessonPage.tsx`);
+  const CASE = read(`${DIR}/pages/CasePage.tsx`);
+
+  it('a bench lesson gives the guide no blocked list', () => {
+    assert.match(BENCH, /const binding: WalkBinding \| null = walk \? \{ walk, state: walkState, setters: walkSetters \} : null;/);
+    assert.doesNotMatch(BENCH, /blocked\[|blocked\s*=|out\[c\.id\] = why/);
+  });
+
+  it('a case names LOG READING only, never the bench’s locks or JOB’s', () => {
+    assert.match(CASE, /const blocked: Record<string, string> = logWhy \? \{ log: logWhy \} : \{\};/);
+    assert.doesNotMatch(CASE, /blocked\.job|blocked\[c\.id\]/);
+  });
+
+  it('a locked key still carries its reason for the rack to show on a tap', () => {
+    assert.match(BENCH, /const locked = lockReason\(c, v\);/);
+    assert.match(CASE, /locked: isPowered\(v\) \? JOB_POWER_LOCK : undefined,/);
+  });
+});
+
+/* Found by measuring every page's dock keys (2026-12-15): Lesson 5's PROBES key showed "ACRO…" for ACROSS RESISTOR.
+ * A stepped selector's option may carry a `short` form for the key; the open lane keeps the full label. */
+describe('8. a stepped selector’s key shows a whole value', () => {
+  const BENCH = read(`${DIR}/pages/BenchLessonPage.tsx`);
+  const CASE = read(`${DIR}/pages/CasePage.tsx`);
+  const L5 = read(`${DIR}/benches/lesson05Model.ts`);
+
+  it('both pages give the rack the short form for a stepped selector', () => {
+    const line = /format: \(t\) => stepFromLane\(c, t\)\.label,\n\s*formatShort: \(t\) => stepFromLane\(c, t\)\.short \?\? stepFromLane\(c, t\)\.label,/;
+    assert.match(BENCH, line);
+    assert.match(CASE, line);
+  });
+
+  it('every PROBES position of Lesson 5 has a short form of at most 7 characters', () => {
+    const rows = [...L5.matchAll(/\{ id: '(?:across_|in_series|cable_)[a-z0-9_]*', label: '([^']+)'(?:, short: '([^']+)')? \}/g)];
+    assert.equal(rows.length, 9, 'nine PROBES positions');
+    for (const [, label, short] of rows) {
+      assert.ok(short, `${label} has a short form`);
+      assert.ok(short!.length <= 7, `${label}: "${short}" is ${short!.length} characters`);
+    }
+  });
+
+  it('the short words are the ones the PROBES readout on the display uses', () => {
+    assert.match(L5, /probes === 'in_series' \? 'IN LOOP' : probes === 'across_source' \? 'SOURCE' : 'R1'/);
+    assert.match(L5, /`\$\{pins!\.near\} TO \$\{pins!\.far\}`/);
+  });
+});
+
+/* Found walking Lesson 9's guide in the browser (2026-12-15): the + key could not move TIME off its 100 ms stop. */
+describe('9. a slider stop never traps the − / + keys', () => {
+  it('on every slider with stops, one step up or down from a stop is a new value, and the stop itself is exact', async () => {
+    const BT = await import(`../${DIR}/bench/benchTypes.ts`);
+    const fs = await import('node:fs');
+    const files = fs.readdirSync(`${DIR}/benches`).filter((f: string) => /Model\.ts$/.test(f) && /stops:/.test(read(`${DIR}/benches/${f}`)));
+    assert.ok(files.includes('lesson09Model.ts'), 'Lesson 9 has a slider with stops');
+    let checked = 0;
+    for (const f of files) {
+      const mod = await import(`../${DIR}/benches/${f}`);
+      const lists = Object.values(mod).filter((x): x is readonly Record<string, unknown>[] => Array.isArray(x) && x.some((c) => c && typeof c === 'object' && (c as { kind?: string }).kind === 'slider'));
+      for (const list of lists) {
+        for (const c of list as unknown as { kind: string; id: string; steps?: number; stops?: readonly number[] }[]) {
+          if (c.kind !== 'slider' || !c.stops || !c.steps) continue;
+          const step = 1 / (c.steps - 1);
+          for (const s of c.stops) {
+            const u = BT.toLane(c, s);
+            assert.equal(BT.fromLane(c, u), s, `${f} ${c.id}: the stop ${s} is reached exactly`);
+            if (u + step <= 1 + 1e-9) assert.notEqual(BT.fromLane(c, u + step), s, `${f} ${c.id}: one step up from ${s} leaves it`);
+            if (u - step >= -1e-9) assert.notEqual(BT.fromLane(c, u - step), s, `${f} ${c.id}: one step down from ${s} leaves it`);
+            checked++;
+          }
+        }
+      }
+    }
+    assert.ok(checked >= 2, `stops checked: ${checked}`);
+  });
+
+  it('a slider without steps still snaps within 3 % of the lane', async () => {
+    const BT = await import(`../${DIR}/bench/benchTypes.ts`);
+    const c = { id: 'x', kind: 'slider', min: 0, max: 100, stops: [50], format: String } as never;
+    assert.equal(BT.fromLane(c, 0.52), 50);
+    assert.notEqual(BT.fromLane(c, 0.56), 50);
+    assert.equal(BT.STOP_REACH, 0.03);
+  });
+});
+
+/* Found in the browser 2026-12-15 on Lesson 20: the PROBES key read "WIPER …". The rack shrinks a key's value to
+ * 9 pt and no further; five keys share a 360 dp dock, so about ten 9 pt characters fit. A long position needs `short`. */
+describe('10. every stepped selector’s key value fits the narrow key', () => {
+  const MODELS = ['lesson05Model.ts', 'case20Model.ts', 'caseAModel.ts', 'caseBModel.ts'] as const;
+  type Ctl = { id: string; kind: string; options?: readonly { id: string; label: string; short?: string }[] };
+  const stepsOf = async (f: string): Promise<Ctl[]> => {
+    const mod = (await import(`../${DIR}/benches/${f}`)) as Record<string, unknown>;
+    const out: Ctl[] = [];
+    for (const v of Object.values(mod)) {
+      if (Array.isArray(v)) for (const c of v as Ctl[]) if (c && typeof c === 'object' && c.kind === 'steps') out.push(c);
+    }
+    return out;
+  };
+
+  it('these four files hold every stepped selector of the lab', async () => {
+    const fs = await import('node:fs');
+    const withSteps = fs.readdirSync(`${DIR}/benches`).filter((f: string) => /Model\.ts$/.test(f) && /kind: 'steps'/.test(read(`${DIR}/benches/${f}`)));
+    assert.deepEqual(withSteps.sort(), [...MODELS].sort());
+  });
+
+  it('a position’s key value is seven characters at most (its short form when the name is longer)', async () => {
+    let seen = 0;
+    for (const f of MODELS) {
+      const ctls = await stepsOf(f);
+      assert.ok(ctls.length >= 1, `${f}: a stepped selector`);
+      for (const c of ctls) {
+        const shown = c.options!.map((o) => o.short ?? o.label);
+        for (const s of shown) assert.ok(s.length <= 7, `${f} ${c.id}: "${s}" is ${s.length} characters`);
+        assert.equal(new Set(shown).size, shown.length, `${f} ${c.id}: two positions never show the same key value`);
+        seen += shown.length;
+      }
+    }
+    assert.ok(seen >= 27, `positions checked: ${seen}`);
+  });
+
+  it('Lesson 20 and Case A name their short forms after the full ones', async () => {
+    const m20 = (await stepsOf('case20Model.ts'))[0]!;
+    assert.deepEqual(m20.options!.filter((o) => o.short).map((o) => [o.label, o.short]), [['POT TRACK', 'TRACK'], ['WIPER TO TRACK', 'WIPER'], ['TP3 TO 0 V', 'TP3-0V']]);
+    const mA = (await stepsOf('caseAModel.ts'))[0]!;
+    for (const o of mA.options!) assert.equal(o.short, o.label.replace(' TO ', '-'), o.label);
+  });
+});
+
+/* Found walking Lesson 20's guide at 375 × 812 (2026-12-15): step 1 names the HAZARD CHECK card, which is further
+ * down the page. With nothing lit on screen the guide's card lay over the whole strip of page under the display. */
+describe('11. Lesson 20’s first guided step lights something that is on screen', () => {
+  it('the job box is a guide spot, and step 1 and its own tour card name it first', async () => {
+    const page = read(`${DIR}/pages/CasePage.tsx`);
+    assert.match(page, /<Spot id=\{at\('symptom'\)\}>\s*<View style=\{\[styles\.job,/, 'the job box is wrapped in the symptom spot');
+    const M = await import(`../${DIR}/benches/case20Model.ts`);
+    assert.ok((M.PAGE_ANCHORS_20 as string[]).includes('symptom'));
+    const L20 = (DATA.ELECTRONICS_LESSONS as { num: number; walkthrough: { id: string; anchor: string[]; do: string }[]; tour: { id: string; anchor: string[]; says: string }[] }[]).find((l) => l.num === 20)!;
+    const step = L20.walkthrough[0]!;
+    assert.equal(step.id, 'hazard_go_on');
+    assert.equal(step.anchor[0], 'ew.20.symptom');
+    assert.ok(step.anchor.includes('ew.20.e20_hazard_check'));
+    assert.match(step.do, /scroll the page down to the HAZARD CHECK card/);
+    const tour = L20.tour.find((t) => t.id === 't_symptom')!;
+    assert.deepEqual(tour.anchor, ['ew.20.symptom']);
+    assert.ok(L20.tour.findIndex((t) => t.id === 't_symptom') < L20.tour.findIndex((t) => t.id === 't_record'), 'the job box is toured before the cards below it');
+    assert.match(read(`${DIR}/pages/guides/guide20.ts`), /t_symptom: 'THE JOB’S SYMPTOM'/);
+  });
+
+  it('the final cases carry no guide spot (no guide there)', () => {
+    const page = read(`${DIR}/pages/CasePage.tsx`);
+    assert.match(page, /const at = \(name: string\) => \(L \? ewAnchor\(L\.num, name\) : undefined\);/);
+  });
+});

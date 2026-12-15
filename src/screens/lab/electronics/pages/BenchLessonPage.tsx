@@ -114,6 +114,7 @@ export function BenchLessonPage({ bench, ctx, walk, walkHost = false }: { bench:
         value: stepToLane(c, String(v[c.id] ?? '')),
         onChange: (t) => change(c.id, stepFromLane(c, t).id),
         format: (t) => stepFromLane(c, t).label,
+        formatShort: (t) => stepFromLane(c, t).short ?? stepFromLane(c, t).label,
         steps: c.options.length,
         locked,
       };
@@ -146,19 +147,17 @@ export function BenchLessonPage({ bench, ctx, walk, walkHost = false }: { bench:
     }
     return out;
   }, [bench, change]);
-  const blocked = useMemo(() => {
-    const out: Record<string, string> = {};
-    for (const c of bench.controls) {
-      const why = lockReason(c, v);
-      if (why) out[c.id] = why;
-    }
-    return out;
-  }, [bench, v]);
+  // NO `blocked` LIST FOR THE GUIDE. The guide's `blocked` is for a control that cannot be used at all (▶ on the
+  // web): the card prints the reason on EVERY step whose rule names that control, and offers NEXT past the step.
+  // This lab's locks are ones the student lifts (POWER OFF), and a step's rule also names the settings it keeps.
+  // Seen in the browser on 2026-12-15, Lesson 2 step 6 "Tap SWITCH and pick CLOSED": the card added "POWER is ON.
+  // Set POWER to OFF before you change the circuit.", because the kept WIRING is locked while POWER is ON, though
+  // the step is done WITH the power on. A locked key says its own reason when it is tapped (the rack's lock note).
 
   const done = taskDone(L.task, seen);
   const workDone = done.every(Boolean);
   const { answers, allRight, pick } = useChecks(L.checks, ctx, workDone);
-  const binding: WalkBinding | null = walk ? { walk, state: walkState, setters: walkSetters, blocked } : null;
+  const binding: WalkBinding | null = walk ? { walk, state: walkState, setters: walkSetters } : null;
 
   return (
     <>

@@ -47,6 +47,9 @@ export type KeyOption = {
   id: string;
   /** Short, ALL CAPS: what the key shows. */
   label: string;
+  /** A stepped selector's value as its dock KEY shows it, when `label` is too long for a key on a phone with seven
+   *  keys (about 7 characters). The open lane always shows `label`. Use the words the display's bezel already uses. */
+  short?: string;
   /** One or two sentences shown in the open tray for the selected option. Learner text: take it from the lesson
    *  data (a state's caption) wherever one fits; leave it out for a self-evident value. */
   blurb?: string;
@@ -73,7 +76,8 @@ export type SliderControl = ControlBase & {
   taper?: 'lin' | 'log';
   /** How many positions the lane has (values are snapped to them). Omit for a continuous control. */
   steps?: number;
-  /** Values the lane snaps to when the finger lets go within 3 % of the lane (a cutoff, one time constant). */
+  /** Values the lane snaps to when the finger lets go within 3 % of the lane (a cutoff, one time constant); on a
+   *  stepped lane, within half a step, so one step always leaves a stop. */
   stops?: readonly number[];
   format: (x: number) => string;
   formatShort?: (x: number) => string;
@@ -203,6 +207,9 @@ export function toLane(c: SliderControl, x: number): number {
   const t = c.taper === 'log' && c.min > 0 ? Math.log(x / c.min) / Math.log(c.max / c.min) : (x - c.min) / (c.max - c.min);
   return Math.min(1, Math.max(0, Number.isFinite(t) ? t : 0));
 }
+/** How near a stop (as a share of the lane) a free slider must be let go to snap to it. */
+export const STOP_REACH = 0.03;
+
 /** A stepped selector's option id to its 0..1 lane position, and back. */
 export function stepToLane(c: StepsControl, id: string): number {
   const i = c.options.findIndex((o) => o.id === id);
@@ -217,8 +224,13 @@ export function fromLane(c: SliderControl, t: number): number {
   let u = Math.min(1, Math.max(0, t));
   if (c.steps && c.steps > 1) u = Math.round(u * (c.steps - 1)) / (c.steps - 1);
   if (c.stops) {
+    // A STOP NEVER TRAPS THE − / + KEYS. On a stepped lane the snap reaches less than one step: with Lesson 9's
+    // TIME (51 steps of 0.02, stops at 100 and 500 ms) a 0.03 reach pulled one step up from 100 ms straight back
+    // to 100 ms, so the + key could not leave the stop and "drag TIME to 500 ms" could only be done by a long
+    // drag (found walking the guide in the browser, 2026-12-15).
+    const reach = c.steps && c.steps > 1 ? Math.min(STOP_REACH, 0.5 / (c.steps - 1)) : STOP_REACH;
     for (const s of c.stops) {
-      if (Math.abs(toLane(c, s) - u) <= 0.03) return s;
+      if (Math.abs(toLane(c, s) - u) <= reach) return s;
     }
   }
   const x = c.taper === 'log' && c.min > 0 ? c.min * Math.pow(c.max / c.min, u) : c.min + (c.max - c.min) * u;

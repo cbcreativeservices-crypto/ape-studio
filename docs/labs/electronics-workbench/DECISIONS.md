@@ -37,6 +37,17 @@ navigation or credit (Phase 8 = owner's go only).
 | E22 | Lesson 18 | No temperatures and no seconds: what a good and a bad joint look like, and what to check. |
 | E23 | Same lab as P12 "Electronics Bench & Repair Lab"? | ONE lab. The repo holds a spec the owner accepted on 2026-11-19 (`docs/labs/specs_2026_11_19/P12_ELECTRONICS_BENCH_REPAIR_LAB_SPEC.md`: members only, Audio Electronics, `tr_electronics_bench` + seven module keys, required by 13 credentials). Suggested: this build is that lab; at Phase 8 its five sections stand in for P12's module keys (A + C parts, B instruments, D active + blocks, E + cases faults and soldering); P12's extras (30-joint gallery, production module, heard symptoms, analyser) are later extensions. The key in `units.ts` is a working name nothing reads until then. |
 
+## 2026-12-15 — found walking every guide and one job per case on screen (375 × 812)
+
+| ID | What was seen | What the lab does now |
+| --- | --- | --- |
+| W1 | A guide step done with POWER on printed "POWER is ON. Set POWER to OFF before you change the circuit." (Lesson 2, steps 6 and 7): the bench page had handed the guide every locked key as "cannot be used". | The bench page hands the guide no lock list: a lock the student can lift is told by the key itself when it is tapped. The case page names LOG READING only, while it is dimmed (an action key has no lock note of its own). |
+| W2 | Lesson 9: the + key could not move TIME off its 100 ms stop. A stop snapped within 3 % of the lane; one step of the 51-step lane is 2 %. | `fromLane` (bench/benchTypes.ts): on a stepped lane a stop reaches half a step at most (`STOP_REACH` stays 3 % for a free slider). |
+| W3 | Lesson 20, guided step 1 names the HAZARD CHECK card, far down the page under the display. Nothing was lit on screen, so the guide's card lay over the whole strip of page under the display and the card it named could not be reached. | The job box (JOB · THE CUSTOMER REPORTS · NEXT) is a guide spot, `ew.20.symptom`: first in step 1's anchors, with its own tour card (`t_symptom`, "THE JOB’S SYMPTOM"). The guide's card moves up beside the display and the page scrolls freely. Step 1 reads: "Read JOB 1’s symptom in the box under the display. Then scroll the page down to the HAZARD CHECK card and pick the answer that fits JOB 1." |
+| W4 | A stepped selector's dock key cut its value (Lesson 5 "ACRO…", Lesson 20 "WIPER …"). The rack shrinks a key value to 9 pt and no further. | `KeyOption.short`: the value as the narrow key shows it, seven characters at most; the lane and the display's readout keep the full name. Lesson 5 (SOURCE, R1, IN LOOP, 1 TO 1 …), Lesson 20 (TRACK, WIPER, TP3-0V), Case A (A1-B1 …). |
+
+Pinned in `test/electronicsKeyStrip_20261214.test.ts`, describes 7 to 11.
+
 ### Build rules taken from the spec (not open)
 - Every circuit is a low-voltage MODEL and says so. No wall-power, tube or high-voltage procedure anywhere.
 - Circuit changes (a part swapped, a fault repaired, a lead moved to another jack, a topology key) are refused while

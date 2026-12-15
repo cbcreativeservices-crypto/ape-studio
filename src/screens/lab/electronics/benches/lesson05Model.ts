@@ -146,15 +146,17 @@ export const CONTROLS_05: readonly DockControl[] = [
     // loop and the cable positions, so the whole control is a circuit control.
     circuit: true,
     options: [
-      { id: 'across_source', label: 'ACROSS SOURCE' },
-      { id: 'across_resistor', label: 'ACROSS RESISTOR' },
-      { id: 'in_series', label: 'IN SERIES' },
-      { id: 'cable_1_1', label: 'CABLE 1 TO 1' },
-      { id: 'cable_2_2', label: 'CABLE 2 TO 2' },
-      { id: 'cable_3_3', label: 'CABLE 3 TO 3' },
-      { id: 'cable_1_2', label: 'CABLE 1 TO 2' },
-      { id: 'cable_1_3', label: 'CABLE 1 TO 3' },
-      { id: 'cable_2_3', label: 'CABLE 2 TO 3' },
+      // `short`: the dock key is about 46 pt wide with this lesson's seven keys, and "ACROSS RESISTOR" showed as
+      // "ACRO…" (browser, 2026-12-15). The short words are the ones the display's PROBES readout uses.
+      { id: 'across_source', label: 'ACROSS SOURCE', short: 'SOURCE' },
+      { id: 'across_resistor', label: 'ACROSS RESISTOR', short: 'R1' },
+      { id: 'in_series', label: 'IN SERIES', short: 'IN LOOP' },
+      { id: 'cable_1_1', label: 'CABLE 1 TO 1', short: '1 TO 1' },
+      { id: 'cable_2_2', label: 'CABLE 2 TO 2', short: '2 TO 2' },
+      { id: 'cable_3_3', label: 'CABLE 3 TO 3', short: '3 TO 3' },
+      { id: 'cable_1_2', label: 'CABLE 1 TO 2', short: '1 TO 2' },
+      { id: 'cable_1_3', label: 'CABLE 1 TO 3', short: '1 TO 3' },
+      { id: 'cable_2_3', label: 'CABLE 2 TO 3', short: '2 TO 3' },
     ],
   },
   { id: 'parallel', kind: 'keys', circuit: true, options: [{ id: 'out', label: 'OUT' }, { id: 'in', label: 'IN' }] },

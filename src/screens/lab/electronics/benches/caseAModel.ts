@@ -59,13 +59,15 @@ const METER_OPTIONS: readonly KeyOption[] = [
   { id: 'ohms', label: 'Ω' },
   { id: 'beep', label: 'BEEP' },
 ];
+// `short` = the value as the narrow PROBES key shows it (about six characters fit whole beside the other keys). The
+// lane above the dock and the PROBES readout on the display keep the full name.
 const PROBE_OPTIONS: readonly KeyOption[] = [
-  { id: 'a1_b1', label: 'A1 TO B1' },
-  { id: 'a2_b2', label: 'A2 TO B2' },
-  { id: 'a3_b3', label: 'A3 TO B3' },
-  { id: 'a1_a2', label: 'A1 TO A2' },
-  { id: 'a1_a3', label: 'A1 TO A3' },
-  { id: 'a2_a3', label: 'A2 TO A3' },
+  { id: 'a1_b1', label: 'A1 TO B1', short: 'A1-B1' },
+  { id: 'a2_b2', label: 'A2 TO B2', short: 'A2-B2' },
+  { id: 'a3_b3', label: 'A3 TO B3', short: 'A3-B3' },
+  { id: 'a1_a2', label: 'A1 TO A2', short: 'A1-A2' },
+  { id: 'a1_a3', label: 'A1 TO A3', short: 'A1-A3' },
+  { id: 'a2_a3', label: 'A2 TO A3', short: 'A2-A3' },
 ];
 const FLEX_OPTIONS: readonly KeyOption[] = [
   { id: 'still', label: 'STILL' },

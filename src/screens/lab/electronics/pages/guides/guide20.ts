@@ -83,6 +83,7 @@ export const GUIDE_20: EwGuide = {
     dock: { job: 'keys', tool: 'keys', probes: 'steps', power: 'keys', log: 'action' },
     titles: {
       t_drawing: 'THE UNIT’S SCHEMATIC',
+      t_symptom: 'THE JOB’S SYMPTOM',
       t_record: 'HAZARD CHECK AND SERVICE RECORD',
       t_controls: 'JOB, TOOL AND PROBES',
       t_power_log: 'POWER AND LOG READING',

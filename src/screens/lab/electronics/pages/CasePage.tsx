@@ -22,7 +22,7 @@
  * It counts once every job is passed AND every quick check is right.
  *
  * Anchors (Lesson 20's tour and steps name them): ew.20.drawing (the bench's
- * own panel) · ew.20.key · ew.20.record · ew.20.<hazard card id> · ew.20.checks.
+ * own panel) · ew.20.key · ew.20.symptom (the job box) · ew.20.record · ew.20.<hazard card id> · ew.20.checks.
  *
  * Every sentence about the case comes from its data file; this page adds only
  * the chrome (section heads, what is still open).
@@ -169,6 +169,7 @@ export function CasePage({ bench, ctx, walk, walkHost = false }: { bench: CaseBe
           value: stepToLane(c, String(v[c.id] ?? '')),
           onChange: (t) => change(c.id, stepFromLane(c, t).id),
           format: (t) => stepFromLane(c, t).label,
+          formatShort: (t) => stepFromLane(c, t).short ?? stepFromLane(c, t).label,
           steps: c.options.length,
           locked,
         };
@@ -238,13 +239,11 @@ export function CasePage({ bench, ctx, walk, walkHost = false }: { bench: CaseBe
     // `change` only reads the bench
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [bench]);
-  const blocked: Record<string, string> = {};
-  for (const c of bench.controls) {
-    const why = benchLock(c);
-    if (why) blocked[c.id] = why;
-  }
-  if (isPowered(v)) blocked.job = JOB_POWER_LOCK;
-  if (logWhy) blocked.log = logWhy;
+  // The guide's `blocked` list names LOG READING only, while it is dimmed: an action key has no lock note of its
+  // own, so the card is where its reason is said. The bench's locks and JOB's are ones the student lifts (POWER
+  // OFF) and a locked key says its own reason when it is tapped; listing them printed the POWER reason on every
+  // powered step whose rule only keeps such a setting (see BenchLessonPage).
+  const blocked: Record<string, string> = logWhy ? { log: logWhy } : {};
   const binding: WalkBinding | null = walk && L ? { walk, state: walkState, setters: walkSetters, blocked } : null;
   const pickCheck = (qid: string, id: string) => setCheckAnswers((a) => ({ ...a, [qid]: [...(a[qid] ?? []).filter((x) => x !== id), id] }));
 
@@ -265,6 +264,12 @@ export function CasePage({ bench, ctx, walk, walkHost = false }: { bench: CaseBe
       initialParam={bench.initialParam ?? 'job'}
     >
       <View style={partStyles.well}>
+        {/* THE JOB BOX IS A GUIDE SPOT (ew.20.symptom). It is the one part of the page under the display that is on
+            screen before the student scrolls. Lesson 20's first guided step names the HAZARD CHECK card, which is
+            further down: with nothing lit, the guide's card sat over the whole 140 pt of page under the display at
+            phone size and the card it named could not be reached (seen in the browser 2026-12-15). Lit, the job box
+            sends the guide's card up beside the display, and the page is free to scroll. */}
+        <Spot id={at('symptom')}>
         <View style={[styles.job, stage === 'passed' && styles.jobPassed]} accessibilityLiveRegion="polite">
           <Text style={styles.jobHead}>{job.label}</Text>
           <Text style={styles.jobLabel}>THE CUSTOMER REPORTS</Text>
@@ -276,6 +281,7 @@ export function CasePage({ bench, ctx, walk, walkHost = false }: { bench: CaseBe
           </Text>
           {passedAll ? <Text style={partStyles.allRight}>✓ Every job of this case is passed.</Text> : null}
         </View>
+        </Spot>
 
         {SIM && shown.length ? <NowBox shown={shown} alertHead="THE BENCH DOES NOT ALLOW THIS" /> : null}
 
