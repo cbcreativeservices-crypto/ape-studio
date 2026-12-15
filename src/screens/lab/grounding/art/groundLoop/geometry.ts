@@ -112,7 +112,10 @@ export function loopHide(id: LoopId, cum: readonly number[]): [number, number][]
 export const LABEL_AT = {
   mixer: { x: 61, y: 47 },
   speaker: { x: 287, y: 14 },
-  pair: { x: 116, y: ROW.p2 - 7 },
+  // x 114 (was 116), 2 DU off the mixer's wall, and drawn without letter
+  // spacing: the words then end 3 to 5 pt before the isolator's box (x 166),
+  // which they overlapped in scenarios 3 to 5 (pass-1 redo, G-ART1-012).
+  pair: { x: 114, y: ROW.p2 - 7 },
   shield: { x: 116, y: ROW.shield + 8 },
   iso: { x: 186, y: 55 },
   broken: { x: 186, y: 110 },

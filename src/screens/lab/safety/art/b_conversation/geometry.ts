@@ -46,7 +46,7 @@ export const LOOP_STEPS = [
 export const loopPoint = (deg: number, r: number = LOOP.r) => ({ x: LOOP.cx + r * Math.cos((deg * Math.PI) / 180), y: LOOP.cy + r * Math.sin((deg * Math.PI) / 180) });
 
 export const LABELS: readonly FigLabel[] = [
-  { x: ROLE.x + ROLE.w / 2, y: ROLE.y + 3, text: 'WHO', fs: 9, color: INK.muted, align: 'center', w: ROLE.w },
+  { x: ROLE.x + ROLE.w / 2, y: ROLE.y + 3, text: 'WHO', fs: 9, color: INK.text, align: 'center', w: ROLE.w }, // on the badge's colored header band: the muted grey was hard to read on the red band (lead, seen at 375 x 812)
   { x: REPLY.x + 8, y: REPLY.y + 5, text: 'REPLY CHOICES · UNDER TRY IT', fs: 9, color: INK.title, align: 'left', w: 200 },
   { x: REPLY.x + 8, y: REPLY.y + 60, text: 'A GOOD REPLY:', fs: 9, color: INK.title, align: 'left', w: 200 },
   ...PARTS.map((p, i): FigLabel => ({ x: REPLY.x + 30, y: PART_Y0 + i * PART_STEP - 5.5, text: p, fs: 9, color: INK.text, align: 'left', w: 190 })),
@@ -72,10 +72,17 @@ export function requestLabels(cardId: string | undefined): FigLabel[] {
   ];
 }
 
+/** Who is asking and the open request, as words a screen reader can speak (the
+ *  words over the drawing are hidden from it). Empty when no request is open. */
+export function requestWords(cardId: string | undefined): string {
+  const r = cardId ? REQUESTS[cardId] : undefined;
+  return r ? ` WHO: ${r.role}. REQUEST: ${r.says}` : '';
+}
+
 /** One swatch per figure.key line (data/lesson13), same order. */
 export const KEY_SWATCHES: readonly KeySwatch[] = [
   { kind: 'box', fill: '#0e1622', stroke: REQUEST_BLUE, text: 'ASK', textColor: REQUEST_BLUE },
-  { kind: 'box', fill: '#121216', stroke: '#34343c', text: '○ ○ ○', textColor: INK.text },
+  { kind: 'dots', color: '#8a8e98', n: 3 },
   { kind: 'letter', text: '1', color: PART_COLORS[0] },
   { kind: 'letter', text: '2', color: PART_COLORS[1] },
   { kind: 'letter', text: '3', color: PART_COLORS[2] },

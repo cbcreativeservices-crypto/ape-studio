@@ -2,8 +2,8 @@
  * Lesson 10 drawing, WHERE THINGS ARE: the rack and stage area as eleven
  * numbered item tiles (one per card in data/lesson10, same order), plus the
  * three response tags. An item's response tag shows once the learner has
- * chosen on its card. Equipment only: no person is drawn, nothing touches a
- * hazard, no flame and no injury.
+ * answered its card right. Equipment only: no person is drawn, nothing touches
+ * a hazard, no flame and no injury.
  *
  * Design units, origin top-left, y down, box 360 × 268. Pure, zero React.
  */
@@ -18,7 +18,9 @@ export const ROWS = [4, 92, 180] as const;
 export type Response = 'routine' | 'remove' | 'emergency';
 export const RESPONSE: Readonly<Record<Response, { word: string; color: string }>> = {
   routine: { word: 'ROUTINE USE', color: '#5bff85' },
-  remove: { word: 'REMOVE + NOTIFY', color: '#ff9a3c' },
+  // "NO USE", never "REMOVE": the tag also sits under the locked switch, where
+  // the rule is to leave another person's lock and tag alone (S-ART2-003).
+  remove: { word: 'NO USE + NOTIFY', color: '#ff9a3c' },
   emergency: { word: 'EMERGENCY', color: '#ff6b5e' },
 };
 
@@ -48,7 +50,9 @@ export const LABELS: readonly FigLabel[] = [
     const t = tileAt(i);
     return [
       { x: t.x + 11, y: t.y + 5, text: String(it.n), fs: 9.5, color: INK.title, align: 'center', w: 18 },
-      { x: t.x + 22, y: t.y + 4, text: it.short, fs: 9, color: INK.text, align: 'left', w: it.critical ? 50 : 62 },
+      // A critical tile carries the stop mark in its corner: its name box is narrow
+      // enough that every name breaks into two lines clear of the mark (S-ART2-002).
+      { x: t.x + 22, y: t.y + 4, text: it.short, fs: 9, color: INK.text, align: 'left', w: it.critical ? 40 : 62 },
     ];
   }),
   { x: LEGEND.x + TILE.w / 2, y: LEGEND.y + 4, text: 'RESPONSE TAGS', fs: 9, color: INK.title, align: 'center', w: TILE.w },
@@ -58,20 +62,30 @@ export const LABELS: readonly FigLabel[] = [
   { x: tileAt(1).x + 66, y: tileAt(1).y + 40, text: 'PIN GONE', fs: 9, color: '#ff9a3c', align: 'center', w: 40 },
 ];
 
-/** The tag under each item, once its card has a choice. */
-export function tagLabels(chosen: (cardId: string) => boolean): FigLabel[] {
+/** The tag under each item the caller says to show: the scene shows one once
+ *  its card is answered right (S-TXT2-027: a wrong pick no longer gives the
+ *  response away). */
+export function tagLabels(shown: (cardId: string) => boolean): FigLabel[] {
   return ITEMS.flatMap((it, i): FigLabel[] => {
-    if (!chosen(it.cardId)) return [];
+    if (!shown(it.cardId)) return [];
     const t = tileAt(i);
     const r = RESPONSE[it.response];
     return [{ x: t.x + TILE.w / 2, y: t.y + TAG_DY + 1, text: r.word, fs: 9, color: r.color, align: 'center', w: TILE.w - 6 }];
   });
 }
 
+/** The tags that are showing, as words a screen reader can speak (the words
+ *  over the drawing are hidden from it). Empty when no tag shows. */
+export function tagWords(shown: (cardId: string) => boolean): string {
+  const on = ITEMS.filter((it) => shown(it.cardId));
+  if (!on.length) return '';
+  return ` Response tags showing: ${on.map((it) => `item ${it.n}, ${RESPONSE[it.response].word.replace(' + ', ' and ')}`).join('; ')}.`;
+}
+
 /** One swatch per figure.key line (data/lesson10), same order. */
 export const KEY_SWATCHES: readonly KeySwatch[] = [
   { kind: 'chip', text: 'ROUTINE', color: RESPONSE.routine.color },
-  { kind: 'chip', text: 'REMOVE', color: RESPONSE.remove.color },
+  { kind: 'chip', text: 'NO USE', color: RESPONSE.remove.color },
   { kind: 'chip', text: 'EMERG.', color: RESPONSE.emergency.color },
   { kind: 'stop' },
   { kind: 'chip', text: 'PIN', color: '#5bff85' },

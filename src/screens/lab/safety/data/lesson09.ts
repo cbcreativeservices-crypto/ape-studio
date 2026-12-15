@@ -27,10 +27,10 @@ export const SAFETY_LESSON_09: SafetyLessonDef = {
   ],
   figure: {
     caption:
-      'Six scenes drawn side by side: a documented access platform, a ladder with a cracked rail, a chair standing on a road case, a light fixture with no visible secondary support, a hanging loudspeaker array with no approval paperwork, and a technician standing below overhead work. Hazard cues are labeled after you choose; no person is drawn touching a hazard.',
+      'Six scenes drawn side by side: a documented access platform, a ladder with a cracked rail, a chair standing on a road case, a light fixture with no visible secondary support, a hanging loudspeaker array with no approval paperwork, and a technician standing below overhead work. Hazard cues are labeled after a correct answer.',
     key: [
       'Scene card',
-      'Hazard cue (labeled after you choose)',
+      'Hazard cue (labeled after a correct answer)',
       'Paperwork tag (present or missing)',
       'Exclusion zone (keep-out area)',
       'Stop-work symbol',
@@ -209,7 +209,7 @@ export const SAFETY_LESSON_09: SafetyLessonDef = {
           {
             id: 'c_shout',
             text: 'Shout up to the crew to be careful not to drop anything',
-            why: 'Care above does not remove the hazard below. The person below has to move clear.',
+            why: 'Care above does not remove the hazard below: a dropped tool or part can still hit the technician. The person below has to move clear.',
           },
         ],
         correctId: 'b_warn',
@@ -356,7 +356,7 @@ export const SAFETY_LESSON_09: SafetyLessonDef = {
     {
       id: 't_stop_work',
       anchor: 'sa.09.stop_work',
-      says: 'The stop-work symbol marks a scene where a wrong answer is a safety failure. On those scenes every choice is explained in full.',
+      says: 'The stop-work symbol marks a scene where a wrong answer is a safety failure. On those scenes a wrong answer is shown in a STOP WORK box.',
     },
     {
       id: 't_checks',
@@ -395,7 +395,7 @@ export const SAFETY_LESSON_09: SafetyLessonDef = {
     },
     {
       id: 'open_task',
-      anchor: 'sa.09.scenes',
+      anchor: 'sa.09.cards',
       do: 'Open “Choosing access for the task”.',
       notice: 'The job needs both hands and some force, high on a wall.',
       why: 'The task decides the access equipment. The closest ladder does not.',

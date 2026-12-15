@@ -217,7 +217,7 @@ function ShieldsScene({ w, h, ts, view }: { w: number; h: number; ts: number; vi
                 </Lbl>
               ))
             : null}
-          <Lbl x={P(LABEL_AT.plus48).x} y={P(LABEL_AT.plus48).y} fs={fs} color={INK.blue} face="mono" width={W(28)} value>
+          <Lbl x={P(LABEL_AT.plus48).x} y={P(LABEL_AT.plus48).y} fs={fs} color={INK.blue} face="mono" align="right" width={W(28)} value>
             +48 V
           </Lbl>
           <Lbl x={P(LABEL_AT.matched).x} y={P(LABEL_AT.matched).y} fs={9 * ts} color={INK.dim} width={W(40)} value tight>

@@ -43,7 +43,7 @@ export const SAFETY_SCREEN_GUIDES_B: Readonly<Record<SafetyGroupBGuideKey, Scree
       'QUICK CHECKS: three at the end of the page. A wrong answer explains itself and never locks.',
     ],
     changes: [
-      'Once you choose on a scene, its hazard cue appears on the drawing, such as CRACKED RAIL, NO FOOT or NO VERIFIED APPROVAL.',
+      'Once you answer a scene’s card correctly, its hazard cue appears on the drawing, such as “CRACKED RAIL, NO FOOT” on scene 2 or “NO VERIFIED APPROVAL” on scene 5.',
       'Scene 1 shows PROCEED IN YOUR ROLE: going ahead within your role, never a certificate for the installation.',
     ],
     teaches: [
@@ -64,7 +64,7 @@ export const SAFETY_SCREEN_GUIDES_B: Readonly<Record<SafetyGroupBGuideKey, Scree
       start: 'Look at THE DRAWING: eleven numbered items. Tap item 1, KEYBOARD SUPPLY, or open it from the list under TRY IT, and choose its response.',
     },
     seeing: [
-      'THE DRAWING: eleven numbered item tiles from KEYBOARD SUPPLY to METAL RACK, and the RESPONSE TAGS: ROUTINE USE, REMOVE + NOTIFY and EMERGENCY.',
+      'THE DRAWING: eleven numbered item tiles from KEYBOARD SUPPLY to METAL RACK, and the RESPONSE TAGS: ROUTINE USE, NO USE + NOTIFY and EMERGENCY.',
       'Item 1 is marked NO PIN BY DESIGN; item 2 is marked PIN GONE. Item 10 shows a padlock and a name tag. The KEY names each mark.',
     ],
     control: [
@@ -73,7 +73,7 @@ export const SAFETY_SCREEN_GUIDES_B: Readonly<Record<SafetyGroupBGuideKey, Scree
       'QUICK CHECKS: four at the end of the page.',
     ],
     changes: [
-      'Once you choose on an item, its response tag appears under it on the drawing.',
+      'Once you answer an item’s card correctly, its response tag appears under it on the drawing.',
       'A STOP-WORK DECISION card explains a wrong pick in a red STOP WORK box: never just a red mark.',
     ],
     teaches: [
@@ -132,17 +132,17 @@ export const SAFETY_SCREEN_GUIDES_B: Readonly<Record<SafetyGroupBGuideKey, Scree
       'QUICK CHECKS: four at the end of the page.',
     ],
     changes: [
-      'The wind bar reads OVER THRESHOLD from the 3:00 p.m. step; the thunder clock starts at the first thunder and goes BACK TO 0 at the next one.',
+      'The wind bar reads OVER THRESHOLD from the 3:00 p.m. step; the thunder clock starts at the first thunder and goes BACK TO 0 at the next one, once that step’s card is answered correctly.',
       'Each pick shows its reason; a STOP-WORK DECISION card explains a wrong pick in a red STOP WORK box.',
     ],
     teaches: [
       'Learn the weather plan at setup: who decides, the thresholds and where the shelter is.',
-      'Thunder means substantial shelter now: a tent or the stage is not shelter. Each new thunder restarts the 30-minute wait.',
+      'Thunder means substantial shelter now: a tent or the stage is not shelter. Each new thunder restarts the wait: 30 minutes in this event plan.',
       'Confusion in the heat is an emergency: call for help and start cooling.',
     ],
     tryThis: [
       'Step to “3:40 p.m. Thunder”, pick the stop-work response, then tap the mix tent choice and read why it is not shelter. Find the SHELTER BUILDING on the plan.',
-      'Step to “4:10 p.m. Thunder again” and watch the THUNDER CLOCK go BACK TO 0.',
+      'Step to “4:10 p.m. Thunder again”: the THUNDER CLOCK reads 20 MIN. Answer the card correctly and watch it go BACK TO 0.',
     ],
   },
 
@@ -162,7 +162,7 @@ export const SAFETY_SCREEN_GUIDES_B: Readonly<Record<SafetyGroupBGuideKey, Scree
     ],
     changes: [
       'The speech box quotes the open request and names who is asking.',
-      'Each reply shows its reason. A wrong pick on a STOP-WORK DECISION card is explained in a red STOP WORK box.',
+      'Each reply shows its reason. On a STOP-WORK DECISION card, a reply that gives in or leaves the hazard in place is explained in a red STOP WORK box.',
     ],
     teaches: [
       'A good reply is direct and respectful: NAME THE CONCERN, HOLD OR STOP, OFFER A SAFER WAY, NOTIFY AND CONFIRM.',
@@ -171,7 +171,7 @@ export const SAFETY_SCREEN_GUIDES_B: Readonly<Record<SafetyGroupBGuideKey, Scree
     ],
     tryThis: [
       'Open “The manager insists” and pick giving in. Read the STOP WORK box, then find the reply that escalates.',
-      'Open the coworker’s question about powering the amps and follow the CLOSED LOOP on the drawing as you pick.',
+      'Open “Coworker: "Ready to power the amps?"” and follow the CLOSED LOOP on the drawing as you pick.',
     ],
   },
 

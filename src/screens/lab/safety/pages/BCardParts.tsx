@@ -21,7 +21,9 @@
  * Scoring is by choice id. Every choice picked shows its "why"; once the right
  * one is picked every "why" shows; a wrong pick never locks the card. A
  * critical card carries the STOP-WORK DECISION banner; a wrong pick on it, or
- * a choice marked `dangerous`, is explained in a STOP WORK box. On a stop-first
+ * a choice marked `dangerous`, is explained in a STOP WORK box (never a choice
+ * marked `cautious`: a reply that does not give in is a poor reply, not a
+ * safety failure). On a stop-first
  * card the other choices stay closed until the stop choice is picked; the page
  * itself (PREV, NEXT, CONTENTS) always moves.
  */
@@ -73,7 +75,9 @@ function BChoiceList({
         const isRightChoice = c.id === correctId;
         const closed = stopFirst && !right && !isRightChoice;
         const showWhy = picked || right;
-        const stop = !isRightChoice && (critical || !!c.dangerous);
+        // A choice the lesson marks `cautious` (it does not give in, or is more careful than the right answer) is
+        // never a stop-work failure: an ordinary "Not quite." (Grounding's rule, G2-007; pass-1 redo S-TXT2-002).
+        const stop = !isRightChoice && !c.cautious && (critical || !!c.dangerous);
         const tone = picked ? (isRightChoice ? 'right' : stop ? 'stop' : 'wrong') : 'idle';
         return (
           <View key={c.id} style={styles.choiceWrap}>
@@ -186,6 +190,43 @@ function BDecisionCard({
   );
 }
 
+/**
+ * The open card of a lesson, with the layout's anchors. BPickCards draws it
+ * under its list. The page draws it right under THE DRAWING instead (and
+ * passes `openElsewhere` to BPickCards) when the card was opened by a tap on
+ * the drawing: the slot under the list is a whole list further down and
+ * nothing scrolls to it (pass-1 redo 2026-12-14, S-CODE-004; the Grounding
+ * lab's Lesson 9 pattern, G-C-011). One card, one place: the anchors exist once.
+ */
+export function BPickedCard({
+  layout,
+  card,
+  answers,
+  onPick,
+  detailsHead,
+}: {
+  layout: BLayout;
+  card: DecisionCard;
+  answers: Answers;
+  onPick: (cardId: string, choiceId: string) => void;
+  detailsHead: string;
+}) {
+  const stopOpen = !!(layout.stop && card.critical);
+  return (
+    <BDecisionCard
+      card={card}
+      tried={answers[card.id] ?? []}
+      onPick={(cid) => onPick(card.id, cid)}
+      detailsHead={detailsHead}
+      stopFirst={!!layout.stopFirst?.includes(card.id)}
+      anchors={{ details: layout.details, choices: layout.choices, stop: stopOpen ? layout.stop!.anchor : undefined }}
+    />
+  );
+}
+
+/** The line in the slot under the list while the open card is drawn under the drawing. */
+export const openUnderDrawingLine = (title: string): string => `“${title}” is open under the drawing.`;
+
 /* ── pick mode: a list (maybe in sections), one card open below it ───────── */
 
 /** Lesson 12's clock row: the open step's time and EARLIER / LATER. */
@@ -202,9 +243,13 @@ export function BPickCards({
   pickPrompt,
   detailsHead,
   clock,
+  openElsewhere = false,
 }: {
   lesson: SafetyLessonDef;
   layout: BLayout;
+  /** The page draws the open card itself (BPickedCard, under the drawing), so
+   *  the slot under the list says where it is. Default: the card opens here. */
+  openElsewhere?: boolean;
   openId: string | undefined;
   onOpen: (cardId: string) => void;
   answers: Answers;
@@ -283,16 +328,13 @@ export function BPickCards({
         ) : null}
       </WalkAnchor>
 
-      {open ? (
-        <BDecisionCard
-          key={open.id}
-          card={open}
-          tried={answers[open.id] ?? []}
-          onPick={(cid) => onPick(open.id, cid)}
-          detailsHead={detailsHead}
-          stopFirst={!!layout.stopFirst?.includes(open.id)}
-          anchors={{ details: layout.details, choices: layout.choices, stop: stopOpen ? layout.stop!.anchor : undefined }}
-        />
+      {open && openElsewhere ? (
+        // The open card is drawn by the page, under the drawing that opened it. Its anchors went with it.
+        <View style={styles.empty}>
+          <Text style={styles.emptyText}>{openUnderDrawingLine(open.title)}</Text>
+        </View>
+      ) : open ? (
+        <BPickedCard key={open.id} layout={layout} card={open} answers={answers} onPick={onPick} detailsHead={detailsHead} />
       ) : (
         <Anchored ids={[layout.details, layout.choices]} style={styles.empty}>
           <Text style={styles.emptyText}>{pickPrompt}</Text>

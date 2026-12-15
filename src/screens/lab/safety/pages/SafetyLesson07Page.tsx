@@ -35,8 +35,6 @@ import {
 } from '../engine/stability';
 import { StabilityStage, type StabilityStageState } from '../art/c_stability/scene';
 import { B_STEPS, HAZARD_SCENES, START, X_STEPS, holdOn, laneOf, openScene, respond, responseOf, setB, setCondition, setX, stepAt, type StabState } from '../art/c_stability/model';
-import { SAFETY_SCREEN_GUIDES_C } from '../safetyScreenGuidesC';
-import { lesson07Walk } from './groupCWalk';
 import { NowBoxC, SafetyLessonEnd, SafetyReading, partStyles, useSafetyChecks } from './groupCParts';
 import { SAFETY_WALKS } from './safetyGuides';
 

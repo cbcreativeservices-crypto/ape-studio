@@ -21,9 +21,9 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { measureView } from '../screenGuide/guideRegions';
-import { REVEAL_MARGIN, REVEAL_RETRIES, REVEAL_RETRY_MS, revealDelta, revealStep, type Span } from './revealDelta';
+import { REVEAL_MARGIN, REVEAL_RETRIES, REVEAL_RETRY_MS, revealDelta, revealLook, revealStep, type Span } from './revealDelta';
 
-export { REVEAL_MARGIN, REVEAL_RETRIES, REVEAL_RETRY_MS, revealDelta, revealStep, type Span };
+export { REVEAL_MARGIN, REVEAL_RETRIES, REVEAL_RETRY_MS, revealDelta, revealLook, revealStep, type Span };
 
 
 export type WalkRevealApi = {
@@ -88,6 +88,7 @@ export function RevealCard({
   rootRef,
   focus,
   must = null,
+  card,
   at,
   ready,
 }: {
@@ -96,6 +97,9 @@ export function RevealCard({
   focus: { y: number; h: number } | null;
   /** What the card says to tap now, in the host's own frame (a DO step's tap targets). */
   must?: { y: number; h: number } | null;
+  /** Which card this is. The same card in a new place or at a new size (`at` changes, `card` does not) is
+   *  looked at as a `later` look: it never undoes a scroll the student made since the card first appeared. */
+  card?: string;
   at: string;
   ready: boolean;
 }) {
@@ -104,10 +108,13 @@ export function RevealCard({
   const fh = focus?.h ?? null;
   const my = must?.y ?? null;
   const mh = must?.h ?? null;
+  const seen = useRef<{ key: string; since: number } | null>(null);
   useEffect(() => {
     if (!api || !ready) return undefined;
     let live = true;
-    const since = Date.now();
+    const first = revealLook(seen.current, card, Date.now());
+    const since = first.since;
+    seen.current = card != null ? { key: card, since } : null;
     const timers: ReturnType<typeof setTimeout>[] = [];
     const look = (later: boolean, tries: number) => {
       const from = api.position();
@@ -129,13 +136,13 @@ export function RevealCard({
           timers.push(setTimeout(() => look(later, tries - 1), REVEAL_RETRY_MS));
         });
     };
-    timers.push(setTimeout(() => look(false, REVEAL_RETRIES), REVEAL_SETTLE_MS));
+    timers.push(setTimeout(() => look(first.later, REVEAL_RETRIES), REVEAL_SETTLE_MS));
     for (const ms of REVEAL_AGAIN_MS) timers.push(setTimeout(() => look(true, REVEAL_RETRIES), REVEAL_SETTLE_MS + ms));
     return () => {
       live = false;
       timers.forEach(clearTimeout);
     };
-  }, [api, ready, at, fy, fh, my, mh, cardRef, rootRef]);
+  }, [api, ready, card, at, fy, fh, my, mh, cardRef, rootRef]);
   return null;
 }
 

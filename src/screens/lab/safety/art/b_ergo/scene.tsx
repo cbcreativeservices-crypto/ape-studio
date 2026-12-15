@@ -20,7 +20,7 @@ import { BFigure, Panel, Stroke } from '../b_common/BFigure';
 import { FloorShadow, Tube } from '../b_common/kit';
 import {
   BOX, CONTROLLER, DESK, FLOOR_Y, KEY_SWATCHES, LABELS, LEFT, MARK_REACH, MARK_TIMELINE, MARK_TRANSPORT, MARK_WORKSTATION, PART, PHASE, PHASES, REACH, REACH_GREEN, RIGHT,
-  SCREEN_BLUE, SLOTS, SLOT_X, VAN, VAN_AMBER, dynamicLabels, slotY,
+  SCREEN_BLUE, SLOTS, SLOT_X, VAN, VAN_AMBER, dynamicLabels, slotY, stateWords,
 } from './geometry';
 
 const UPHOLSTERY = ['#5a6070', '#454a56', '#353943', '#2a2d35'] as const;
@@ -197,7 +197,7 @@ export function ErgoFigure({ keyItems, a11yLabel, shiftFixed, driverFixed }: { k
       keyAnchor="sa.11.key"
       keyItems={keyItems}
       swatches={KEY_SWATCHES}
-      a11yLabel={a11yLabel}
+      a11yLabel={`${a11yLabel}${stateWords(shiftFixed, driverFixed)}`}
       draw={() => <Drawing shiftFixed={shiftFixed} />}
       labels={[...LABELS, ...dynamicLabels(shiftFixed, driverFixed)]}
       marks={[

@@ -25,7 +25,7 @@ import { stageSplit, type Rect as KR } from '../../../grounding/art/keyStripA/ge
 import { KeyStripA } from '../../../grounding/art/keyStripA/scene';
 import { fmtDba, fmtPct, fmtTime, runningPct, MODEL_MIN_DBA, type DoseResult } from '../../engine/exposure';
 import { KEY_SYMBOLS, keyHere, type Plan } from './model';
-import { BANNER_TEXT, NEED_H, expLayout, yOf, type ExpLayout } from './geometry';
+import { BANNER_TEXT, NEED_H, expLayout, fitForm, levelForms, timeForms, unknownBox, yOf, type ExpLayout } from './geometry';
 
 const INK = {
   glass: '#0b0c0f',
@@ -153,10 +153,10 @@ function ChartArt({ L, st, run }: { L: ExpLayout; st: ExposureStageState; run: n
               );
             }
             if (s.status === 'unmeasured') {
-              const top = Math.max(chart.y, yOf(L, before) - 22 * k);
+              const box = unknownBox(L, before);
               return (
                 <Group key={i}>
-                  <RoundedRect x={bx} y={top} width={bw} height={yOf(L, before) - top} r={2 * k} style="stroke" strokeWidth={1.2 * k} color={INK.unknown}>
+                  <RoundedRect x={bx} y={box.top} width={bw} height={box.h} r={2 * k} style="stroke" strokeWidth={1.2 * k} color={INK.unknown}>
                     <DashPathEffect intervals={[3 * k, 2.5 * k]} />
                   </RoundedRect>
                   <Line p1={vec(bx + bw, runY)} p2={vec(next + bw * 0.2, runY)} color="#80858f" strokeWidth={0.8 * k} />
@@ -346,17 +346,19 @@ function Words({ L, st }: { L: ExpLayout; st: ExposureStageState }): ReactNode {
         if (!c) return null;
         const r = d.ok ? d.segments[i] : null;
         const name = c.w >= s.label.length * L.fs.cell * 0.5 ? s.label : s.short;
-        const level = s.kind === 'break' ? `< ${MODEL_MIN_DBA} dBA` : !s.measured ? '? dBA' : fmtDba(s.dBA);
+        // A narrow column (many segments on a small phone) gets a shorter form of the same words, never a cut one.
+        const level = s.kind === 'break' ? fitForm(levelForms(`< ${MODEL_MIN_DBA} dBA`), c.w) : !s.measured ? '? dBA' : fmtDba(s.dBA);
+        const qm = r?.status === 'unmeasured' ? unknownBox(L, i > 0 && d.ok ? runningPct(d)[i - 1] : 0) : null;
         const share = !r ? '' : r.status === 'unmeasured' ? '?' : r.status === 'below_model' ? '—' : fmtPct(r.pct);
         const sel = s.id === st.plan.selected;
         return (
           <View key={s.id} style={StyleSheet.absoluteFill} pointerEvents="none">
             <Cell L={L} x={c.x} w={c.w} y={L.rows.name} text={name} color={sel ? INK.sel : INK.print} />
             <Cell L={L} x={c.x} w={c.w} y={L.rows.level} text={level} color={!s.measured ? INK.unknown : INK.dim} mono />
-            <Cell L={L} x={c.x} w={c.w} y={L.rows.time} text={fmtTime(s.hours)} color={INK.dim} mono />
+            <Cell L={L} x={c.x} w={c.w} y={L.rows.time} text={fitForm(timeForms(fmtTime(s.hours)), c.w)} color={INK.dim} mono />
             <Cell L={L} x={c.x} w={c.w} y={L.rows.share} text={share} color={r?.status === 'unmeasured' ? INK.unknown : INK.print} mono />
-            {r?.status === 'unmeasured' ? (
-              <Text style={[styles.qmark, { left: c.x, width: c.w, top: Math.max(L.chart.y, yOf(L, i > 0 && d.ok ? runningPct(d)[i - 1] : 0) - 22 * L.ts), height: 22 * L.ts, lineHeight: 22 * L.ts, fontSize: 13 * L.ts }]}>?</Text>
+            {qm ? (
+              <Text style={[styles.qmark, { left: c.x, width: c.w, top: qm.markTop, height: qm.markH, lineHeight: qm.markH, fontSize: 13 * L.ts }]}>?</Text>
             ) : null}
           </View>
         );
@@ -364,7 +366,7 @@ function Words({ L, st }: { L: ExpLayout; st: ExposureStageState }): ReactNode {
 
       <Cell L={L} x={L.total.x} w={L.total.w} y={L.rows.name} text="TOTAL" color={INK.total} />
       <Cell L={L} x={L.total.x} w={L.total.w} y={L.rows.level} text={d.ok && d.partial ? 'PARTIAL' : ''} color={INK.unknown} />
-      <Cell L={L} x={L.total.x} w={L.total.w} y={L.rows.time} text={d.ok ? fmtTime(d.totalHours) : ''} color={INK.dim} mono />
+      <Cell L={L} x={L.total.x} w={L.total.w} y={L.rows.time} text={d.ok ? fitForm(timeForms(fmtTime(d.totalHours)), L.total.w) : ''} color={INK.dim} mono />
       <Cell L={L} x={L.total.x} w={L.total.w} y={L.rows.share} text={d.ok ? fmtPct(d.totalPct) : '—'} color={INK.total} mono big />
 
       {!d.ok ? (
@@ -401,6 +403,8 @@ function Swatch({ i, r }: { i: number; r: KR }): ReactNode {
     case 'line100':
       return (
         <Group transform={t}>
+          {/* the scale rail is red above the 100% line: the same red strip as on the drawing */}
+          <Rect x={1} y={0.5} width={2} height={5.5} color="rgba(255,107,94,0.55)" />
           <Line p1={vec(1, 6)} p2={vec(23, 6)} color={INK.line100} strokeWidth={1.2}>
             <DashPathEffect intervals={[4, 2.5]} />
           </Line>

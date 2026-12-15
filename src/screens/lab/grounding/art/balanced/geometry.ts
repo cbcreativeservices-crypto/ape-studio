@@ -55,7 +55,10 @@ export const TRS = {
   insulator: 4,
 } as const;
 
-export const NOISE_AT = { x: 46, y: 132 } as const;
+// 122 (was 132): the three bolts are 23 DU tall, so they end at 145, above
+// the SHIELD word over the cable (its letters start at about 147). At 132
+// they ran through that word (pass-1 redo, G-ART1-007).
+export const NOISE_AT = { x: 46, y: 122 } as const;
 export const CABLE = { x: 4, y: 160, w: 86, h: 24 } as const;
 
 /* ── where the drawing's own words sit (DU anchors) ──────────────────────── */
@@ -65,12 +68,17 @@ export const LABEL_AT = {
   tip: { x: TRS.tip.x + TRS.tip.w / 2, y: TRS.y + TRS.h + 8 },
   ring: { x: TRS.ring.x + TRS.ring.w / 2, y: TRS.y + TRS.h + 8 },
   sleeve: { x: TRS.sleeve.x + TRS.sleeve.w / 2, y: TRS.y + TRS.h + 8 },
-  noise: { x: NOISE_AT.x, y: NOISE_AT.y - 8 },
+  // 7 above the bolts (was 8): with the bolts moved up, the label keeps about
+  // 2.5 pt clear of the T · R · S letters over it on a phone (G-ART1-007).
+  noise: { x: NOISE_AT.x, y: NOISE_AT.y - 7 },
   shield: { x: CABLE.x + CABLE.w / 2, y: CABLE.y - 9 },
   pair: { x: CABLE.x + CABLE.w / 2, y: CABLE.y + CABLE.h + 8 },
   panelTitle: (p: Rect): Pt => ({ x: p.x + 4, y: p.y + 7 }),
   receiver: { x: RECEIVER.x + RECEIVER.w + 6, y: RECEIVER.y + 9 },
-  receiverSub: { x: RECEIVER.x + RECEIVER.w + 6, y: RECEIVER.y + 22 },
+  // +30 (was +22): the output wire runs at RX_OUT.y (RECEIVER.y + 17), and
+  // at +22 it ran along the tops of these letters, under half a point of air
+  // between them (pass-1 redo, G-ART1-006).
+  receiverSub: { x: RECEIVER.x + RECEIVER.w + 6, y: RECEIVER.y + 30 },
   plus: { x: RECEIVER.x + 6, y: RX_IN.plus.y },
   minus: { x: RECEIVER.x + 6, y: RX_IN.minus.y },
 } as const;
@@ -130,4 +138,53 @@ export function fitBox(area: Rect, pad: number): Fit {
 export const toScreen = (f: Fit, p: Pt): Pt => ({ x: f.ox + p.x * f.s, y: f.oy + p.y * f.s });
 export function polyD(pts: readonly Pt[]): string {
   return pts.map((p, i) => `${i ? 'L' : 'M'}${p.x} ${p.y}`).join(' ');
+}
+
+/* ── the XLR face's words (pass-1 redo, G-ART1-001 and -011) ─────────────── */
+
+/** The head under the XLR face ("XLR MALE · PIN SIDE") is centered on the
+ *  face, so its box is twice the room on the tighter side: the trace panels
+ *  on the right, the glass's own left edge (2 pt in) on the left. On a phone
+ *  the left side is the tight one (the face's center is about 39 pt from the
+ *  edge), and the head takes two lines instead of starting off the glass. */
+export function xlrHeadW(f: Fit): number {
+  const cx = toScreen(f, { x: XLR.cx, y: 0 }).x;
+  return Math.min(96 * f.s + 16, 2 * (toScreen(f, { x: PANEL_VP.x - 2, y: 0 }).x - cx), 2 * (cx - 2));
+}
+
+/** A digit of the drawing's mono face, in em: its advance width, the height
+ *  of its ink, and how far under the ink's center a label's `y` sits (the
+ *  scene's labels start 0.72 em above `y` on a 1.35 em line). */
+export const MONO_DIGIT = { w: 0.54, h: 0.7, lblY: 0.0735 } as const;
+
+/**
+ * Where each pin's NUMBER sits on the XLR face: the center of the digit's
+ * ink, in pt from the face's center, for a drawing at scale `s` with `fs` pt
+ * digits. The numbers are a fixed size and the face is small, so on a phone:
+ *   - a pin in the upper half has its number ABOVE it, 3 pt toward the key
+ *     slot (beside it, toward the edge, the number would lie 2.5 to 3 pt out
+ *     on the metal shell, and the shell is NOT pin 1);
+ *   - a pin in the lower half has its number BESIDE it, on the right.
+ * Every number is then on the dark insert, 1.5 to 2 pt clear of its own pin.
+ * Where the insert is too small for that (a short phone glass, scale under
+ * about 0.93: still open, G-ART1-019), the numbers stay under their pins as
+ * before. The pins themselves are never moved here.
+ */
+export function xlrPinNumbers(pins: readonly { pin: 1 | 2 | 3; x: number; y: number }[], s: number, fs: number): { pin: 1 | 2 | 3; dx: number; dy: number }[] {
+  const k = fs / 9;
+  const pr = XLR_PIN_R * s;
+  const hw = (MONO_DIGIT.w * fs) / 2;
+  const hh = (MONO_DIGIT.h * fs) / 2;
+  const at = pins.map((p) => {
+    const c = xlrPin(p.x, p.y);
+    return { pin: p.pin, x: (c.x - XLR.cx) * s, y: (c.y - XLR.cy) * s };
+  });
+  const placed = at.map((p) =>
+    p.y < 0
+      ? { pin: p.pin, dx: p.x - Math.sign(p.x) * 3 * k, dy: p.y - pr - 1.5 * k - hh }
+      : { pin: p.pin, dx: p.x + pr + 2 * k + hw, dy: p.y - 1.5 * k },
+  );
+  const insert = (XLR.r - 4) * s;
+  const fits = placed.every((n) => Math.hypot(Math.abs(n.dx) + hw, Math.abs(n.dy) + hh) <= insert);
+  return fits ? placed : at.map((p) => ({ pin: p.pin, dx: p.x, dy: p.y + (XLR_PIN_R + 5) * s - MONO_DIGIT.lblY * fs }));
 }

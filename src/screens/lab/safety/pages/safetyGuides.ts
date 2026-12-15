@@ -191,7 +191,12 @@ const S06: GuideFinish = {
     reroute_aisle: { doneLine: 'You moved the cable out of the aisle.' },
     reject_exit_route: { doneLine: 'You rejected the reroute through the exit.' },
     guard_panel: { doneLine: 'You stopped foot traffic and guarded the panel.' },
-    compare_views: { tapTargets: ['sa.06.before_after'] },
+    // The page reports the view (`view`) on every BEFORE / AFTER tap. A student already on AFTER taps BEFORE, then AFTER.
+    compare_views: {
+      doneLine: 'You compared BEFORE and AFTER.',
+      done: { seq: [{ param: 'view', eq: 'after' }, { param: 'view', eq: 'before' }, { param: 'view', eq: 'after' }] },
+      tapTargets: ['sa.06.before_after'],
+    },
   },
 };
 

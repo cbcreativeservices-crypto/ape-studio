@@ -68,12 +68,16 @@ export function CardLessonFrame({
   ctx,
   checksAnchor,
   figure,
+  afterCaption,
   children,
 }: {
   lesson: LessonDef;
   ctx: PageCtx;
   checksAnchor: AnchorName;
   figure: ReactNode;
+  /** Drawn in THE DRAWING after the caption, so the caption stays directly under the drawing it describes
+   *  (Lesson 9: the card of a route opened on the stage plan; pass-1 redo 2026-12-14, G-CODE-005). */
+  afterCaption?: ReactNode;
   children: ReactNode;
 }) {
   const L = lesson;
@@ -103,6 +107,7 @@ export function CardLessonFrame({
       <Section title="THE DRAWING">
         {figure}
         <Text style={styles.p}>{L.figure.caption}</Text>
+        {afterCaption}
       </Section>
 
       <Section title="TRY IT">
@@ -379,12 +384,16 @@ export function PickCards({
   footer,
   entryLabel,
   openElsewhere = false,
+  elsewherePrompt,
 }: {
   lesson: LessonDef;
   layout: PickLayout;
   /** The page draws the open card itself (PickedCard), so the slot under the
    *  list keeps its prompt. Default: the card opens under the list. */
   openElsewhere?: boolean;
+  /** The line in the slot under the list while the page draws the open card somewhere else: it says where the
+   *  card is. Without it the slot repeated "open a card" beside a list that marked one open (G-CODE-005). */
+  elsewherePrompt?: string;
   openId: string | undefined;
   onOpen: (cardId: string) => void;
   answers: Answers;
@@ -443,7 +452,7 @@ export function PickCards({
         // The open card is drawn by the page, beside what opened it (Lesson 9:
         // under the stage plan). Its anchors went with it, so this is plain.
         <View style={styles.empty}>
-          <Text style={styles.emptyText}>{pickPrompt}</Text>
+          <Text style={styles.emptyText}>{elsewherePrompt ?? pickPrompt}</Text>
         </View>
       ) : open ? (
         <PickedCard card={open} layout={layout} answers={answers} onPick={onPick} detailsHead={detailsHead} stopFirstId={stopFirstId} footer={footer} />
@@ -631,10 +640,31 @@ function Swatch({ s }: { s: KeySwatch }) {
               <SLine x1={4} y1={12.5} x2={40} y2={12.5} stroke={s.color} strokeWidth={2} />
             </>
           ) : (
-            <SLine x1={4} y1={10} x2={40} y2={10} stroke={s.color} strokeWidth={s.width ?? 3} strokeDasharray={s.dash ? '5 3.5' : undefined} strokeLinecap="round" />
+            <>
+              {s.under ? <SLine x1={4} y1={10} x2={40} y2={10} stroke={s.under} strokeWidth={(s.width ?? 3) + 1} strokeLinecap="round" /> : null}
+              <SLine x1={4} y1={10} x2={40} y2={10} stroke={s.color} strokeWidth={s.width ?? 3} strokeDasharray={s.dash ? '5 3.5' : undefined} strokeLinecap="round" />
+            </>
           )}
         </Svg>
       );
+    case 'dots': {
+      const n = s.n ?? 1;
+      return (
+        <Svg width={44} height={20} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+          {Array.from({ length: n }, (_, i) => (
+            <SCircle
+              key={i}
+              cx={22 + (i - (n - 1) / 2) * 13}
+              cy={10}
+              r={n === 1 ? 7 : 4.6}
+              fill={s.fill ? s.color : 'none'}
+              stroke={s.fill ? '#0b0c0f' : s.color}
+              strokeWidth={s.fill ? 1 : 1.6}
+            />
+          ))}
+        </Svg>
+      );
+    }
     case 'box':
       return (
         <View style={[styles.swBox, { backgroundColor: s.fill, borderColor: s.stroke }]}>

@@ -133,7 +133,7 @@ const PINS: [string, string, string | null, string | null][] = [
   // Lesson 13
   ['S-T-085', 'L13', "a required emergency exit on the house-left side (the audience's left)", null],
   ['S-T-085', 'L14', "E2 house-left side exit on the audience's left", null],
-  ['S-T-085', 'ENV', 'In the house-right aisle (the aisle on the audience’s right)', 'In the house-right aisle, a stack'],
+  ['S-T-085', 'ENV', 'At the house-right exit (the side exit door on the audience’s right)', 'In the house-right aisle, a stack'],
   ['S-T-086', 'L13', "the site induction (the venue's safety briefing for new workers)", 'roles, the site induction, the hazards'],
   // Lesson 14
   ['S-T-093', 'L14', 'an AED is built to guide an untrained helper with its own spoken instructions', 'need separate qualified training'],

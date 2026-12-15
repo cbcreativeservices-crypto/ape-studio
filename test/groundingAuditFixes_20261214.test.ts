@@ -117,7 +117,7 @@ const PINS: Pin[] = [
   ['G-T-043', () => `${LESSONS[4].figure.key.join('\n')}\n${guideText('l05_faults_protection')}`, ['GFCI / RCD — current imbalance (current out not equal to current back)', 'A GFCI / RCD watches for current out not equal to current back.'], ['≠']],
   ['G-T-044', () => `${body(5)}\n${guideText('l05_faults_protection')}`, ['The current going out on line still equals the current coming back on neutral, so a GFCI / RCD may not trip', 'read why the current going out on line still equals the current coming back on neutral'], ['Out and back are', 'out and back stay equal']],
   ['G-T-046', () => body(5), ['KEEP: no damage found, so it stays in use.'], ['fit to use']],
-  ['G-T-047', () => points(5), ['or between two line conductors on systems that have more than one'], ['or between lines']],
+  ['G-T-047', () => points(5), ['(or between two line conductors, on systems that have more than one)'], ['or between lines']],
   // Lesson 6
   ['G-T-050 caption', () => stateOf(6, 'imp_balanced').caption, ['so noise still arrives equally. With MISMATCH at 0 %, the output is s alone.'], ['the output is still s']],
   ['G-T-050 guide', () => GUIDES.l06_balanced.changes.join('\n'), ['yet the noise cancels exactly as well as it does on DIFFERENTIAL'], ['the noise still cancels']],
@@ -129,7 +129,7 @@ const PINS: Pin[] = [
   // Lesson 7
   ['G-T-060', () => points(7), ['Phantom power is DC power that a mixer sends up the mic cable to run a condenser mic. It puts about +48 V (called nominal 48 V) on pins 2 and 3']],
   ['G-T-061', () => body(7), ['It breaks the conductive path that the signal cable adds between the two devices, while each device keeps its protective earth.'], ['signal-side loop path']],
-  ['G-T-062', () => stateOf(7, 'p_open_pin1').caption, ['a known-good cable, with phantom switched off and on again in the order the mic\'s manual gives'], ['procedure']],
+  ['G-T-062', () => stateOf(7, 'p_open_pin1').caption, ['a known-good cable, with phantom switched off and on again in the order the mic’s manual gives'], ['procedure']],
   ['G-T-064', () => LESSONS[6].takeaway, ['A one-end shield is a labeled exception for certain older line-level setups, not a fix to reach for.'], ['Exceptions are labeled and limited']],
   ['G-T-066', () => GUIDES.l07_shields_phantom.control.join('\n'), ['SETUP and PHANTOM each open their choices'], ['Each key opens']],
   // Lesson 8
@@ -150,7 +150,7 @@ const PINS: Pin[] = [
   ['G-T-091', () => points(10), ['Ripple is leftover hum from a power supply that turns AC into DC. It often sits at twice the power-line frequency: 120 Hz (100 Hz).'], ['rectification']],
   ['G-T-092', () => points(10), ['Buzz is hum plus many harmonics (copies of the hum at 2, 3, 4 and more times its frequency)', 'at one narrow frequency'], ['higher and narrower', /\btones?\b/]],
   ['G-T-093', () => points(10), ['Steady noise stays when the music (the program) stops.', 'not from the power'], ['is part of the program']],
-  ['G-T-094', () => body(10), ['How the gain is set, or the gear\'s own background noise (its noise floor)', 'comes from how the gain is set along the chain'], ['Gain structure', 'gain staging', 'inherent']],
+  ['G-T-094', () => body(10), ['How the gain is set, or the gear’s own background noise (its noise floor)', 'comes from how the gain is set along the chain'], ['Gain structure', 'gain staging', 'inherent']],
   ['G-T-096', () => `${body(10)}\n${body(11)}`, ['If it gets unusually loud or hot, or gives off a smell,', 'if it gets louder or hot, or gives off a smell'], [/hot or smells/]],
   ['G-T-097', () => stateOf(10, 'rf').caption, ['This is the sound the radio bursts leave in the audio, not the radio signal itself.'], ['artifact']],
   ['G-T-098', () => GUIDES.l10_hum_buzz.seeing.join('\n'), ['(LINEAR, an even scale)', '(LOG, a stretched scale where every octave takes the same width)']],
@@ -162,7 +162,7 @@ const PINS: Pin[] = [
   ['G-T-106', () => points(11), ['take out every part of the signal chain you do not need to hear the problem, listen to the symptom'], ['simplify the signal chain']],
   // Lesson 12
   ['G-T-110', () => points(12), ['Unplug by gripping the plug, never by pulling the cord.', 'while current flows through it (under load)'], ['when that is appropriate']],
-  ['G-T-111', () => body(12), ['Switching everything off at once ignores the maker\'s order'], ['speakers that are still on']],
+  ['G-T-111', () => body(12), ['Switching everything off at once ignores the maker’s order'], ['speakers that are still on']],
   ['G-T-112', () => body(12), ['Stop using it, keep hands off the cord, have the person responsible switch its power off, then get it taken out of service and replaced']],
   ['G-T-113', () => body(12), ['listed (tested and marked by a recognized testing lab) or approved for your location']],
   ['G-T-114', () => points(12), ['Never use gear whose grounding has been modified.'], ['No modified grounding']],
@@ -172,7 +172,7 @@ const PINS: Pin[] = [
   ['G-T-120', () => CAPTEXT, ['The tester shows pin 1 as open: pin 1 does not connect from one end of that XLR cable to the other.'], ['pin 1 shows open']],
   ['G-T-121', () => CAPTEXT, ['at a small overload a breaker can take many minutes to trip while that heat builds'], ['before any trip']],
   ['G-T-122', () => CAPTEXT, ['to stop the buzz'], ['kill the buzz']],
-  ['G-T-123', () => CAPTEXT, ['just turn 60 Hz down with an EQ', 'Turning one frequency down with EQ hides it'], ['just cut 60 Hz', 'An EQ cut']],
+  ['G-T-123', () => CAPTEXT, ['Just turn 60 Hz down with an EQ', 'Turning one frequency down with EQ hides it'], ['just cut 60 Hz', 'An EQ cut']],
   ['G-T-124', () => CAPTEXT, ['crossings reduce coupling'], ['crossings cut coupling']],
   ['G-T-125', () => CAPTEXT, ['sends current back into a problem'], ['forces current']],
   ['G-T-126', () => CAPTEXT, ['a condenser that needs phantom power (the P48 switch, which sends a nominal +48 V)'], ['needs P48 phantom power']],
@@ -345,7 +345,7 @@ describe('5. the code fixes', () => {
   it('G-C-004: no player is made for a press that is no longer current (the page closed during the gate or the notice)', () => {
     const first = start.indexOf("if (!current()) throw new Error('superseded');");
     const settle = start.indexOf('await settleMode();');
-    const clip = start.indexOf('await clipFor(');
+    const clip = start.indexOf('await clipWait.wait(clipFor(');
     const second = start.indexOf("if (!current()) throw new Error('superseded');", clip);
     const make = start.indexOf('ensurePlayer(clip.uri)');
     assert.ok(first >= 0 && first < settle, 'checked before anything is loaded');
@@ -400,12 +400,13 @@ describe('5. the code fixes', () => {
     assert.match(p, /<StagePlanFigure [^>]*onOpen=\{openFromPlan\}/);
     assert.match(p, /<PickCards[\s\S]*?onOpen=\{openFromList\}\s*openElsewhere=\{underPlan\}/);
     assert.match(p, /const underPlan = !!open && openedOn === 'plan';/);
-    // Under the plan: the card follows the drawing inside the same `figure`, before the caption and the list.
-    assert.match(p, /<StagePlanFigure [^>]*\/>\s*\{open && underPlan \? <PickedCard card=\{open\} layout=\{L09_LAYOUT\} answers=\{answers\} onPick=\{pick\} detailsHead=\{detailsHeadFor\(open\.id\)\} footer=\{footer\} \/> : null\}/);
+    // Under the plan: the card follows the drawing AND its caption (pass-1 redo, G-CODE-005: the caption stays
+    // directly under the drawing it describes), before the list.
+    assert.match(p, /afterCaption=\{open && underPlan \? <PickedCard card=\{open\} layout=\{L09_LAYOUT\} answers=\{answers\} onPick=\{pick\} detailsHead=\{detailsHeadFor\(open\.id\)\} footer=\{footer\} \/> : null\}/);
     assert.doesNotMatch(p, /onOpen=\{setOpenId\}/);
     const d = code(`${GP}pages/DecisionCards.tsx`);
     // PickCards never draws the card a page drew: the slot's anchors exist once.
-    assert.match(d, /\{open && openElsewhere \? \(\s*<View style=\{styles\.empty\}>\s*<Text style=\{styles\.emptyText\}>\{pickPrompt\}<\/Text>\s*<\/View>\s*\) : open \? \(\s*<PickedCard /);
+    assert.match(d, /\{open && openElsewhere \? \(\s*<View style=\{styles\.empty\}>\s*<Text style=\{styles\.emptyText\}>\{elsewherePrompt \?\? pickPrompt\}<\/Text>\s*<\/View>\s*\) : open \? \(\s*<PickedCard /);
     assert.match(d, /openElsewhere = false,/);
     assert.equal(d.split('<Anchored ids={[layout.slot, pin]}>').length - 1, 1, 'the open card is drawn by one component');
     // The other pick lessons are unchanged: the card opens under the list.

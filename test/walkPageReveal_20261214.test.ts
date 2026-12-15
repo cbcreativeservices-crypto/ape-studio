@@ -31,7 +31,7 @@ describe('1. how far the page scrolls for a newly placed card', () => {
     assert.match(MATH, /export const REVEAL_MARGIN = 12;/);
     assert.equal(REVEAL_MARGIN, 12);
     // pageReveal.tsx hands the same function on (PagedLab imports it from there).
-    assert.match(SRC, /import \{ REVEAL_MARGIN, REVEAL_RETRIES, REVEAL_RETRY_MS, revealDelta, revealStep, type Span \} from '\.\/revealDelta';/);
+    assert.match(SRC, /import \{ REVEAL_MARGIN, REVEAL_RETRIES, REVEAL_RETRY_MS, revealDelta, revealLook, revealStep, type Span \} from '\.\/revealDelta';/);
   });
   it('a card already in view never moves the page', () => {
     assert.equal(revealDelta(VIEW, { top: 200, bottom: 400 }, null), 0);
@@ -187,7 +187,7 @@ describe('4. the card is measured only while the page is at rest (phone walk, 20
   it('RATCHET: the shell decides with revealStep, from the position the measure began at', () => {
     assert.match(SHELL, /const to = revealStep\(look\.from, position\(\), revealDelta\(\{ top: y, bottom: y \+ h - bottomInsetRef\.current \}, card, focus, must\)\);\n            if \(to === 'moved'\) return resolve\('moved'\);/);
     assert.match(SHELL, /return node && typeof node\.scrollTop === 'number' \? node\.scrollTop : scrollYRef\.current;/);
-    assert.match(SHELL, /stop: \(\) => scrollRef\.current\?\.scrollTo\(\{ y: position\(\), animated: false \}\),/);
+    assert.match(SHELL, /stop: \(\) => \{\s+ownScrollUntilRef\.current = Date\.now\(\) \+ OWN_SCROLL_MS;\s+scrollRef\.current\?\.scrollTo\(\{ y: position\(\), animated: false \}\);\s+\},/);
   });
   it('RATCHET: a look that found the page moving looks again; only a NEW card ends the older glide', () => {
     assert.match(SRC, /const from = api\.position\(\);\n      void Promise\.all\(\[measureView\(cardRef\), measureView\(rootRef\)\]\)/);
@@ -201,5 +201,33 @@ describe('4. the card is measured only while the page is at rest (phone walk, 20
     assert.match(SRC, /timers\.forEach\(clearTimeout\);/);
     assert.match(SHELL, /if \(look\.later && handScrollAtRef\.current > look\.since\) return resolve\('done'\);/);
     assert.match(SHELL, /onScrollBeginDrag=\{guideOnPage \? \(\) => \{ handScrollAtRef\.current = Date\.now\(\); \} : undefined\}/);
+  });
+});
+
+describe('6. Pass-1 redo 2026-12-14: the same card is never taken for a new one (S-CODE-002, S-CODE-015)', () => {
+  const HOST = read('src/features/lab/walkthrough/WalkthroughHost.tsx');
+  const SHELL = read('src/screens/lab/kit/PagedLab.tsx');
+  it('a card seen for the first time is a first look; the same card again is a later look that keeps its first time', async () => {
+    const { revealLook } = await import('../src/features/lab/walkthrough/revealDelta.ts');
+    assert.deepEqual(revealLook(null, 'do:3:', 1000), { later: false, since: 1000 });
+    // THE BUG: 20 s on, "Skip this step ›" makes the same card taller. It was looked at as a new card.
+    assert.deepEqual(revealLook({ key: 'do:3:', since: 1000 }, 'do:3:', 21000), { later: true, since: 1000 });
+    // The next card is new.
+    assert.deepEqual(revealLook({ key: 'do:3:', since: 1000 }, 'do:4:', 30000), { later: false, since: 30000 });
+    // A caller that names no card keeps the old behaviour.
+    assert.deepEqual(revealLook({ key: 'do:3:', since: 1000 }, undefined, 30000), { later: false, since: 30000 });
+  });
+  it('RATCHET: the host names the card, and the first look of a known card is a later look (no stop, hand scroll kept)', () => {
+    assert.match(HOST, /must=\{tapFirst\}\s+card=\{cardKey\}\s+at=\{/);
+    assert.match(SRC, /const first = revealLook\(seen\.current, card, Date\.now\(\)\);/);
+    assert.match(SRC, /timers\.push\(setTimeout\(\(\) => look\(first\.later, REVEAL_RETRIES\), REVEAL_SETTLE_MS\)\);/);
+    assert.match(SRC, /if \(!later\) api\.stop\(\);/);
+    assert.match(SHELL, /if \(look\.later && handScrollAtRef\.current > look\.since\) return resolve\('done'\);/);
+  });
+  it('RATCHET: on the web a scroll the page did not ask for counts as the student\u2019s own; a phone path is unchanged', () => {
+    assert.match(SHELL, /if \(Platform\.OS === 'web' && Date\.now\(\) > ownScrollUntilRef\.current\) handScrollAtRef\.current = Date\.now\(\);/);
+    // Every scroll the page asks for itself is marked first (5 places: a part brought into view, stop, reveal, page change, START OVER).
+    assert.equal((SHELL.match(/ownScrollUntilRef\.current = Date\.now\(\) \+ OWN_SCROLL_MS;/g) ?? []).length, 5);
+    assert.equal((SHELL.match(/scrollRef\.current\?\.scrollTo\(/g) ?? []).length, 5, 'a new scrollTo must mark itself as the page\u2019s own');
   });
 });

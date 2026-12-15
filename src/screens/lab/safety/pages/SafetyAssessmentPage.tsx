@@ -25,10 +25,11 @@
  * Words come from data/assessment.ts, data/environments.ts and the lesson
  * titles; the page adds only chrome. Never called anything but an assessment.
  */
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { colors, fonts } from '../../../../theme/tokens';
 import type { PageCtx } from '../../kit/PagedLab';
+import { useBringLater } from '../../kit/bringIntoView';
 import { Section, StopGlyph, STOP_RED, cardStyles } from '../../grounding/pages/DecisionCards';
 import { ASSESSMENT, ASSESSMENT_DISCLAIMER, ASSESSMENT_INTRO } from '../data/assessment';
 import { SAFETY_LESSONS } from '../data/index';
@@ -65,6 +66,8 @@ export function SafetyAssessmentPage({ ctx, lessonPage }: { ctx: PageCtx; lesson
   const [units, setUnits] = useState<Set<string>>(() => new Set([...(ctx.isDone ? BOTH_GATES : []), ...(session?.units() ?? [])]));
   const [fi, setFi] = useState<FinalInspection | null>(null);
   const [fiAttempt, setFiAttempt] = useState(0);
+  const bringLater = useBringLater();
+  const finalRef = useRef<View>(null);
   const locked = !!result;
 
   useEffect(() => {
@@ -139,7 +142,7 @@ export function SafetyAssessmentPage({ ctx, lessonPage }: { ctx: PageCtx; lesson
         {overall ? (
           <View style={[styles.verdict, styles.verdictPass]}>
             <Text style={[styles.verdictHead, { color: colors.green }]}>FINAL ASSESSMENT PASSED</Text>
-            <Text style={styles.verdictLine}>This records what you decided in simulated scenarios on this device. It says nothing about any real site.</Text>
+            <Text style={styles.verdictLine}>This records what you decided in simulated scenarios. It says nothing about any real site.</Text>
           </View>
         ) : null}
       </Section>
@@ -170,7 +173,7 @@ export function SafetyAssessmentPage({ ctx, lessonPage }: { ctx: PageCtx; lesson
           One site you inspect without help: nothing is marked, there is no count of hazards, and nothing is scored until you finish. It is a separate gate from the decisions. A new attempt draws a fresh version of a site.
         </Text>
         {fi ? (
-          <View style={styles.final}>
+          <View ref={finalRef} collapsable={false} style={styles.final}>
             <InspectorBrief env={fi.env} />
             <InspectorWorkbench
               key={`${fi.variant.id}-${fiAttempt}`}
@@ -183,7 +186,11 @@ export function SafetyAssessmentPage({ ctx, lessonPage }: { ctx: PageCtx; lesson
                 session?.bank(recordAssessmentPass(new Set(), { inspection: r }).added);
                 setUnits((u) => recordAssessmentPass(u, { inspection: r }).units);
               }}
-              onStartAgain={startFinal}
+              onStartAgain={() => {
+                startFinal();
+                // the debrief the student was reading is gone: back to the new site's brief
+                bringLater(() => finalRef.current, 'always');
+              }}
               startAgainLabel="TRY A NEW FINAL INSPECTION"
             />
           </View>
@@ -291,7 +298,7 @@ function DecisionsResultBlock({
         <Text style={[styles.verdictLine, !result.criticalAllCorrect && { color: '#ffb3a8' }]}>
           {result.criticalAllCorrect ? 'Critical decisions: every one correct.' : `Critical decisions missed: ${result.wrongCritical.join(', ')}. A pass needs every one.`}
         </Text>
-        {passed ? <Text style={styles.verdictLine}>Part 1 is recorded. It stays recorded, whatever happens on a later attempt.</Text> : null}
+        {passed ? <Text style={styles.verdictLine}>Part 1 is passed. It stays passed for this visit to the lab, whatever happens on a later attempt.</Text> : null}
       </View>
 
       {wrongItems.length ? (

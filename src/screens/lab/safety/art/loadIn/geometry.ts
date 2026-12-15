@@ -76,8 +76,9 @@ export function itemLabels(masses: readonly string[]): FigLabel[] {
     const b = itemBox(i);
     out.push({ x: b.x + 7, y: b.y + 4, text: it.name, fs: 9.5, color: SA_INK.text, align: 'left', w: 84, face: 'bold' });
     out.push({ x: b.x + 7, y: b.y + 18, text: masses[i] ?? '', fs: 10, color: SA_INK.title, align: 'left', w: 98, face: 'mono' });
-    out.push({ x: b.x + 7, y: b.y + 33, text: it.lines[0], fs: 9, color: SA_INK.muted, align: 'left', w: 98 });
-    out.push({ x: b.x + 7, y: b.y + 45, text: it.lines[1], fs: 9, color: SA_INK.muted, align: 'left', w: 98 });
+    // 92, not 98: the longest second line (BACK PANEL: NOT A GRIP) wraps inside its card on a 360 pt phone (S-ART2-031)
+    out.push({ x: b.x + 7, y: b.y + 33, text: it.lines[0], fs: 9, color: SA_INK.muted, align: 'left', w: 92 });
+    out.push({ x: b.x + 7, y: b.y + 45, text: it.lines[1], fs: 9, color: SA_INK.muted, align: 'left', w: 92 });
   });
   return out;
 }
@@ -93,7 +94,10 @@ export const LABELS: readonly FigLabel[] = [
   { x: LEAD.x, y: LEAD.y - 24, text: 'CREW LEAD', fs: 9, color: SA_INK.lead, align: 'center', w: 60, face: 'bold' },
   { x: 344, y: 135, text: 'STAGE', fs: 9, color: SA_INK.muted, align: 'right', w: 50 },
   { x: SET_DOWN.x + SET_DOWN.w / 2, y: SET_DOWN.y + 25, text: 'SET-DOWN', fs: 9, color: SA_INK.ok, align: 'center', w: SET_DOWN.w },
-  { x: RISER.x + RISER.w / 2, y: RISER.y + RISER.h + 1, text: 'RISER', fs: 9, color: SA_INK.muted, align: 'center', w: 60 },
+  // Beside the riser, on the floor left of the stage, level with the riser's
+  // middle. Under the riser it sat across the stage edge and the map's bottom
+  // border; inside the riser there is no room clear of the two cases (S-ART2-032).
+  { x: STAGE.x - 4, y: RISER.y + RISER.h / 2 - 6, text: 'RISER', fs: 9, color: SA_INK.muted, align: 'right', w: 60 },
   { x: PINCH.x, y: RISER.y - 12, text: 'PINCH', fs: 9, color: SA_INK.stop, align: 'center', w: 40, face: 'bold' },
   { x: NOTE_BOX.x + NOTE_BOX.w / 2, y: NOTE_BOX.y + 16, text: 'EVERY MASS HERE IS ILLUSTRATIVE', fs: 9, color: SA_INK.muted, align: 'center', w: NOTE_BOX.w - 12 },
 ];
@@ -106,6 +110,6 @@ export const KEY_SWATCHES: readonly KeySwatch[] = [
   { kind: 'line', color: '#9fd0ff', dash: true, width: 2 },
   { kind: 'box', fill: 'rgba(91,255,133,0.12)', stroke: SA_INK.ok, text: 'SET', textColor: SA_INK.ok },
   { kind: 'box', fill: '#2a2d35', stroke: '#c9ccd2', text: 'AID' },
-  { kind: 'letter', text: 'L', color: SA_INK.lead },
+  { kind: 'dots', color: SA_INK.lead, fill: true },
   { kind: 'chip', text: 'PINCH', color: SA_INK.stop },
 ];

@@ -25,11 +25,15 @@ export const TRUSS = { x0: 96, x1: 212, y: 30 } as const;
 export const BELOW: Box = { x: 132, y: 24, w: 76, h: 58 };
 export const AISLE: Box = { x: 146, y: 88, w: 52, h: 200 };
 export const DESK: Box = { x: 286, y: 112, w: 50, h: 22 };
-/** The loose cable: from the stage edge, across the aisle, to the mix desk. */
-export const CABLE = 'M110 88 V116 Q110 123 117 123 H286';
-/** The cable's two connector ends (pointing out of the run). */
+/** The loose cable: from the stage edge, down the gap between the left seat
+ *  rows (which end at x 138) and the aisle (from x 146), then across the aisle
+ *  to the mix desk. It crosses no seat (S-ART2-010). */
+export const CABLE = 'M142 90 V116 Q142 123 149 123 H286';
+/** The cable's two connector ends (pointing out of the run). The stage end
+ *  starts 2 units below the stage edge so the connector's tip stays clear of
+ *  the dashed AREA BELOW box (its lower edge is at y 82). */
 export const CABLE_ENDS = [
-  { x: 110, y: 88, dx: 0, dy: -1 },
+  { x: 142, y: 90, dx: 0, dy: -1 },
   { x: 286, y: 123, dx: 1, dy: 0 },
 ] as const;
 /** The exit door (a gap in the right wall) and its required clear path. */

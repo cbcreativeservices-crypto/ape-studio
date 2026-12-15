@@ -170,7 +170,7 @@ function LoopScene({ w, h, ts, st }: { w: number; h: number; ts: number; st: Loo
       <Lbl x={P(LABEL_AT.speaker).x} y={P(LABEL_AT.speaker).y} fs={fs} color={INK.print} value width={W(100)}>
         POWERED SPEAKER
       </Lbl>
-      <Lbl x={P(LABEL_AT.pair).x} y={P(LABEL_AT.pair).y} fs={fs} color={PAIR.p2} align="left" width={W(70)}>
+      <Lbl x={P(LABEL_AT.pair).x} y={P(LABEL_AT.pair).y} fs={fs} color={PAIR.p2} align="left" width={W(70)} tight>
         SIGNAL PAIR
       </Lbl>
       <Lbl x={P(LABEL_AT.shield).x} y={P(LABEL_AT.shield).y} fs={fs} color={INK.shield} align="left" width={W(48)}>

@@ -137,7 +137,7 @@ export const SAFETY_LESSON_01: SafetyLessonDef = {
         details: [
           'A heavy fixture hangs above the stage. No one present knows who attached it or whether it was checked.',
           'The band will set up and rehearse directly underneath it.',
-          'A bolt on the clamp looks loose from the floor.',
+          'Seen from the floor, a bolt on the clamp looks loose.',
         ],
         choices: [
           {
@@ -203,7 +203,8 @@ export const SAFETY_LESSON_01: SafetyLessonDef = {
           {
             id: 'a_let_them',
             text: 'Let them: they have been trained.',
-            why: 'Training is not authorization. Overhead work needs the person the venue has approved for it.',
+            why: 'Training is not authorization. Overhead work needs the person the venue has approved for it. A fixture secured by someone who is not approved can fall on the people below.',
+            dangerous: true,
           },
           {
             id: 'b_thank_refer',
@@ -214,6 +215,7 @@ export const SAFETY_LESSON_01: SafetyLessonDef = {
             id: 'c_watch_them',
             text: 'Let them do it while you hold the ladder.',
             why: 'Helping with unauthorized overhead work puts both of you, and anyone below, at risk.',
+            dangerous: true,
           },
         ],
         correctId: 'b_thank_refer',
@@ -260,7 +262,7 @@ export const SAFETY_LESSON_01: SafetyLessonDef = {
         {
           id: 'c_reroute',
           text: 'Reroute the cable out of the walkway.',
-          why: 'Right. Removing the hazard from where people walk (elimination) beats warning about it or guarding against it.',
+          why: 'Right. Removing the hazard from where people walk (elimination) works better than warning about it or guarding against it.',
         },
       ],
       correctId: 'c_reroute',
@@ -355,7 +357,7 @@ export const SAFETY_LESSON_01: SafetyLessonDef = {
     {
       id: 't_alert',
       anchor: 'sa.01.alert',
-      says: 'On a card marked STOP-WORK DECISION, a wrong answer would put people at risk, so every choice is explained in full.',
+      says: 'On a card marked STOP-WORK DECISION, a wrong answer would put people at risk, so a wrong pick shows in a red STOP WORK box.',
     },
     {
       id: 't_checks',

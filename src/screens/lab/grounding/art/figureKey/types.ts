@@ -12,8 +12,11 @@
  */
 
 export type KeySwatch =
-  /** A cable or path: solid, dashed, or two parallel strokes (a balanced pair). */
-  | { kind: 'line'; color: string; dash?: true; double?: true; width?: number }
+  /** A cable or path: solid, dashed, or two parallel strokes (a balanced pair). `under`: a wider line
+   *  drawn first, under the stroke (a dashed line over a light one, as a keep-out zone is drawn). */
+  | { kind: 'line'; color: string; dash?: true; double?: true; width?: number; under?: string }
+  /** One dot or ring, or three in a row: a position mark, a conflict ring, three reply choices. */
+  | { kind: 'dots'; color: string; n?: 1 | 3; fill?: true }
   /** A small box (a device, a box in a tree, a column). */
   | { kind: 'box'; fill: string; stroke: string; text?: string; textColor?: string }
   /** A conductor letter in a badge: L, N, PE, A, B… */

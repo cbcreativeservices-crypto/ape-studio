@@ -19,11 +19,10 @@ import type { PageCtx } from '../../kit/PagedLab';
 import { WalkthroughHost } from '../../../../features/lab/walkthrough/WalkthroughHost';
 import { useWalkState } from '../../../../features/lab/walkthrough/useWalkState';
 import type { WalkBinding, WalkSetters } from '../../../../features/lab/walkthrough/types';
-import type { ScreenGuide } from '../../../../features/lab/screenGuide/types';
 import { CardLessonFrame, isRight, useAnswers, type Answers } from '../../grounding/pages/DecisionCards';
 import type { SafetyLessonDef } from '../labTypes';
-import { BPickCards, asCardLesson, type ClockRow } from './BCardParts';
-import { TOUR_TITLES_B, bLessonWalk, lessonCards, type BLayout } from './bWalk';
+import { BPickCards, BPickedCard, asCardLesson, type ClockRow } from './BCardParts';
+import { lessonCards, type BLayout } from './bWalk';
 import { SAFETY_WALKS } from './safetyGuides';
 
 /** No setters: every open and every answer is the learner's own (no "Show me"). */
@@ -34,7 +33,6 @@ export type FigureState = { openId: string | undefined; onOpen: (cardId: string)
 export type BLessonConfig = {
   lesson: SafetyLessonDef;
   layout: BLayout;
-  guide?: ScreenGuide;
   listHead: string;
   pickPrompt: string;
   detailsHead: string;
@@ -57,6 +55,21 @@ export function makeBLessonPage(cfg: BLessonConfig) {
       setOpenId(id);
       setOpens((n) => n + 1);
     };
+    // Where the open card was opened FROM, so it is drawn beside that (pass-1 redo 2026-12-14, S-CODE-004;
+    // Lessons 9 and 10): a scene or item tapped on the drawing opens its card right under the drawing (the
+    // slot under the list is a whole list further down and nothing scrolls to it); a card opened from the
+    // list, or by EARLIER / LATER, opens under the list, as before. One card, in one place.
+    const [openedOn, setOpenedOn] = useState<'drawing' | 'list'>('list');
+    const openFromDrawing = (id: string) => {
+      setOpenedOn('drawing');
+      onOpen(id);
+    };
+    const openFromList = (id: string) => {
+      setOpenedOn('list');
+      onOpen(id);
+    };
+    const open = CARDS.find((c) => c.id === openId);
+    const underDrawing = !!open && openedOn === 'drawing';
     const walkState = useWalkState({ card: openId, opens });
     const walk: WalkBinding = { walk: WALK, state: walkState, setters: NO_SETTERS };
 
@@ -71,14 +84,17 @@ export function makeBLessonPage(cfg: BLessonConfig) {
       // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [checksRight, cardsRight]);
 
+    const pickedUnderDrawing = open && underDrawing ? <BPickedCard key={open.id} layout={cfg.layout} card={open} answers={answers} onPick={pick} detailsHead={cfg.detailsHead} /> : null;
     return (
       <>
-        <CardLessonFrame lesson={asCardLesson(L)} ctx={frameCtx} checksAnchor={cfg.layout.checks} figure={cfg.figure({ openId, onOpen, answers })}>
+        {/* The card opened from the drawing goes under the drawing AND its caption (the frame's afterCaption slot): the caption stays with the picture. */}
+        <CardLessonFrame lesson={asCardLesson(L)} ctx={frameCtx} checksAnchor={cfg.layout.checks} figure={cfg.figure({ openId, onOpen: openFromDrawing, answers })} afterCaption={pickedUnderDrawing}>
           <BPickCards
             lesson={L}
             layout={cfg.layout}
             openId={openId}
-            onOpen={onOpen}
+            onOpen={openFromList}
+            openElsewhere={underDrawing}
             answers={answers}
             onPick={pick}
             listHead={cfg.listHead}

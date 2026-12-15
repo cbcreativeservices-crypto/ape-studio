@@ -171,7 +171,7 @@ export const LESSON_09: LessonDef = {
           {
             id: 'c_di',
             text: 'A suitable DI at the stage and a balanced line, still kept away from power',
-            why: 'Right. The DI suits the guitar\'s high impedance, the balanced line rejects much of the pickup, and separation helps with the rest.',
+            why: 'Right. The DI suits the guitar’s high impedance, the balanced line rejects much of the pickup, and separation helps with the rest.',
           },
         ],
         correctId: 'c_di',
@@ -186,18 +186,18 @@ export const LESSON_09: LessonDef = {
         choices: [
           {
             id: 'a_escalate',
-            text: 'Stop and ask the venue\'s responsible person for an approved route',
+            text: 'Stop and ask the venue’s responsible person for an approved route',
             why: 'Right. When there is no allowed route, escalate rather than force one.',
           },
           {
             id: 'b_force',
             text: 'Run it in the tray anyway, just for tonight',
-            why: 'This breaks the venue\'s rules. Shared pathways need an approved design, and the audio would pick up more noise too.',
+            why: 'This breaks the venue’s rules. Shared pathways need an approved design, and the audio would pick up more noise too.',
           },
           {
             id: 'c_outside',
             text: 'Tape it to the outside of the tray instead',
-            why: 'It is still a long, close parallel run, and it works around the venue\'s rules instead of following them.',
+            why: 'It is still a long, close parallel run, and it works around the venue’s rules instead of following them.',
           },
         ],
         correctId: 'a_escalate',
@@ -218,13 +218,13 @@ export const LESSON_09: LessonDef = {
           },
           {
             id: 'b_reel',
-            text: 'The power reel: under heavy load a wound-up reel can overheat, so follow its maker\'s limits for coiled and fully unwound use',
-            why: 'Right. This is a heat issue, not a noise issue. A reel\'s rating often drops when it is left coiled.',
+            text: 'The power reel: under heavy load a wound-up reel can overheat, so follow its maker’s limits for coiled and fully unwound use',
+            why: 'Right. This is a heat issue, not a noise issue. A reel’s rating often drops when it is left coiled.',
           },
           {
             id: 'c_neither',
             text: 'Neither matters; a cable is a cable',
-            why: 'A heavily loaded power reel left coiled can overheat. Its maker\'s ratings matter.',
+            why: 'A heavily loaded power reel left coiled can overheat. Its maker’s ratings matter.',
           },
         ],
         correctId: 'b_reel',
@@ -270,7 +270,7 @@ export const LESSON_09: LessonDef = {
         },
         {
           id: 'c_power',
-          text: 'Only for the power cable\'s sake, not the audio\'s',
+          text: 'Only for the power cable’s sake, not the audio’s',
           why: 'Separation is mainly about keeping interference out of the audio.',
         },
       ],
@@ -328,7 +328,7 @@ export const LESSON_09: LessonDef = {
     {
       id: 't_list',
       anchor: 'ge.09.list',
-      says: 'The ROUTES list has a button for every route and card on the plan.',
+      says: 'The ROUTES list has one button for each card: Routes A to D, the long line from the stage, “No allowed route” and the coiled power reel.',
     },
     {
       id: 't_card',

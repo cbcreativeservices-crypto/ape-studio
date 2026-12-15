@@ -17,6 +17,9 @@ import { SAFETY_GROUP_B_PAGES } from './pages/groupB';
 import { SAFETY_GROUP_C_PAGES } from './pages/groupC';
 import { SAFETY_GROUP_D_PAGES } from './pages/groupD';
 import { withGuidePreview } from '../grounding/pages/groupTypes';
+import { INSPECTOR_NUM } from './pages/SafetyInspectorPage';
+import { ASSESSMENT_NUM } from './pages/SafetyAssessmentPage';
+import { safetyPageIndex } from './pages/groupD';
 
 export const SAFETY_LAB_ID = 'pro-audio-safety';
 export const SAFETY_LAB_TITLE = 'Pro Audio Safety Lab';
@@ -26,6 +29,23 @@ const HANDS_ON = 'A lesson counts once its hands-on part and every quick check a
 export const SAFETY_PAGES: PageDef[] = [...SAFETY_GROUP_A_PAGES, ...SAFETY_GROUP_B_PAGES, ...SAFETY_GROUP_C_PAGES, ...SAFETY_GROUP_D_PAGES]
   .sort((a, b) => a.num - b.num)
   .map((g) => g.page);
+
+/**
+ * The what's-left screen: two rows count on more than "its hands-on part and
+ * every quick check", so each gets its own line, true to the page's own done
+ * rule (pass-1 redo 2026-12-14, S-CODE-009; the Grounding capstone's model).
+ *   Lesson 15: every practice card and quick check right AND a passed guided
+ *     inspection of each REQUIRED site (units.ts REQUIRED_INSPECTIONS; a test
+ *     holds the line to those sites' own titles);
+ *   FINAL: no quick checks at all; both parts passed (assessmentPassed).
+ */
+export const INSPECTOR_LEFT_DETAIL = 'Counts once every practice card and quick check is right and you have passed guided inspections of the Recording Studio and of Touring Load-In and Load-Out.';
+export const ASSESSMENT_LEFT_DETAIL = 'Counts once both parts are passed: Part 1, the decisions, and Part 2, the final inspection.';
+export function safetyPageDetail(index: number): string | undefined {
+  if (index === safetyPageIndex(INSPECTOR_NUM)) return INSPECTOR_LEFT_DETAIL;
+  if (index === safetyPageIndex(ASSESSMENT_NUM)) return ASSESSMENT_LEFT_DETAIL;
+  return undefined;
+}
 
 /** The same pages with each guide switched on: the dev web harness only
  *  (`#labpreview/SafetyLabGuide`). */
@@ -52,6 +72,7 @@ export function SafetyLabScreen({ guidePreview = false }: { guidePreview?: boole
         pages={guidePreview ? SAFETY_PAGES_GUIDE : SAFETY_PAGES}
         unitNoun="lesson"
         handsOnDetail={HANDS_ON}
+        pageDetail={safetyPageDetail}
         accuracy={false}
         onStartOver={() => {
           session.reset();

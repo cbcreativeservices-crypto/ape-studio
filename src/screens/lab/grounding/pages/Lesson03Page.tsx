@@ -219,7 +219,7 @@ export function Lesson03Page({ ctx, walkHost = false }: { ctx: PageCtx; walkHost
     <>
       <RackUnit
         stage={{
-          render: (w, h) => <DistributionStage w={w} h={h} st={stageState} />,
+          render: (w, h) => <DistributionStage w={w} h={h} st={stageState} picked={placing.circuit} />,
           size: 'L',
           phoneHeight: glassHeight(winH),
           minWell: 96,

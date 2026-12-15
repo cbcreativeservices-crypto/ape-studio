@@ -47,7 +47,7 @@ export const SAFETY_SCREEN_GUIDES_C: Partial<Record<SafetyLessonId, ScreenGuide>
       'Below 100% never means harmless. Control the sound first, then add hearing protection as needed.',
     ],
     tryThis: [
-      'Set LOAD-IN to 88 dBA for 2 h: TOTAL reads 50%. Add SHOW PEAK and set it to 94 dBA for 30 min: 100%.',
+      'With only LOAD-IN on the timeline, set it to 88 dBA for 2 h: TOTAL reads 50%. Add SHOW PEAK and set it to 94 dBA for 30 min: 100%.',
       'Build LOAD-IN 85 dBA for 2 h, SOUNDCHECK 91 dBA for 1 h and SHOW PEAK 97 dBA for 15 min: 125%. Lower SHOW PEAK to 91 dBA: 87.5%.',
       'Set one segment to 90 dBA for 1 h: SELECTED reads 39.7%, and ALLOWED reads 2 h 31 min.',
     ],

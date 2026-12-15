@@ -8,7 +8,8 @@
  *                rack, the power tray and the coiled reel, with the lesson's
  *                KEY in the same frame. Tap a route letter (or the DI, the
  *                tray, the reel) to open its card; the RISK LABEL box says,
- *                in words, what the routing model gives once it is answered.
+ *                in words, what the routing model gives once it is answered
+ *                correctly (lesson09Model.ts).
  *   TRY IT       the ROUTES list (the same cards, no drawing needed), one card
  *                open below it. A route opened on the PLAN opens right under
  *                the plan instead (audit G-C-011): one card, beside what
@@ -27,12 +28,13 @@ import { useWalkState } from '../../../../features/lab/walkthrough/useWalkState'
 import type { WalkBinding, WalkSetters } from '../../../../features/lab/walkthrough/types';
 import { LESSON_09 } from '../data/lesson09';
 import type { DecisionCard } from '../labTypes';
-import { L09_BALANCE_OPTIONS, L09_ROUTES, RISK_LABEL, evaluateRouting, type RouteRisk, type RoutingResult } from '../engine/evaluateRouting';
+import { RISK_LABEL, type RouteRisk, type RoutingResult } from '../engine/evaluateRouting';
 import { StagePlanFigure, type PlanRisk } from '../art/stagePlan/scene';
 import { ROUTES } from '../art/stagePlan/geometry';
 import { CardLessonFrame, PickCards, PickedCard, STOP_RED, useAnswers, type Answers } from './DecisionCards';
 import { L09_LAYOUT } from './cardWalk';
 import { GROUNDING_WALKS } from './groundingGuides';
+import { modelFor, openUnderPlanLine } from './lesson09Model';
 
 const L = LESSON_09;
 const WALK = GROUNDING_WALKS[9];
@@ -56,20 +58,6 @@ const shortName = (cardId: string) => {
   const r = ROUTES.find((x) => x.cardId === cardId);
   return r ? `ROUTE ${r.letter}` : (SHORT[cardId] ?? '');
 };
-
-/** What the routing model gives for a card, once it has been answered: the
- *  route itself, or (the balance card) the option picked last / the right one. */
-function modelFor(card: DecisionCard, answers: Answers): RoutingResult | null {
-  const tried = answers[card.id];
-  if (!tried?.length) return null;
-  if (card.id === 'l09_card_balance') {
-    const pick = tried.includes(card.correctId) ? card.correctId : tried[tried.length - 1];
-    const opt = L09_BALANCE_OPTIONS[pick as keyof typeof L09_BALANCE_OPTIONS];
-    return opt ? evaluateRouting(opt) : null;
-  }
-  const route = L09_ROUTES[card.id];
-  return route ? evaluateRouting(route) : null;
-}
 
 function wordFor(card: DecisionCard, res: RoutingResult): { word: string; color: string } | null {
   if (res.result === 'refused') return null;
@@ -119,12 +107,8 @@ export function Lesson09Page({ ctx, walkHost = false }: { ctx: PageCtx; walkHost
         lesson={L}
         ctx={ctx}
         checksAnchor={L09_LAYOUT.checks}
-        figure={
-          <>
-            <StagePlanFigure keyItems={L.figure.key} a11yLabel={L.figure.caption} openId={openId} onOpen={openFromPlan} risk={risk} hint={hint} />
-            {open && underPlan ? <PickedCard card={open} layout={L09_LAYOUT} answers={answers} onPick={pick} detailsHead={detailsHeadFor(open.id)} footer={footer} /> : null}
-          </>
-        }
+        figure={<StagePlanFigure keyItems={L.figure.key} a11yLabel={L.figure.caption} openId={openId} onOpen={openFromPlan} risk={risk} hint={hint} />}
+        afterCaption={open && underPlan ? <PickedCard card={open} layout={L09_LAYOUT} answers={answers} onPick={pick} detailsHead={detailsHeadFor(open.id)} footer={footer} /> : null}
       >
         <PickCards
           lesson={L}
@@ -132,6 +116,7 @@ export function Lesson09Page({ ctx, walkHost = false }: { ctx: PageCtx; walkHost
           openId={openId}
           onOpen={openFromList}
           openElsewhere={underPlan}
+          elsewherePrompt={open ? openUnderPlanLine(open.title) : undefined}
           answers={answers}
           onPick={pick}
           listHead="ROUTES · TAP ONE"
@@ -145,7 +130,7 @@ export function Lesson09Page({ ctx, walkHost = false }: { ctx: PageCtx; walkHost
   );
 }
 
-/** Under an answered card: the routing model's words and reasons. */
+/** Under a card answered correctly (the balance card: after any pick): the routing model's words and reasons. */
 function ModelFooter({ card, answers }: { card: DecisionCard; answers: Answers }) {
   const res = modelFor(card, answers);
   if (!res || res.result === 'refused') return null;

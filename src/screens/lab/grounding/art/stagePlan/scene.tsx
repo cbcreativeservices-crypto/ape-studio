@@ -17,7 +17,7 @@ import { FigLabels, FigureCanvas, figFont } from '../../pages/DecisionCards';
 import { spotAnchor } from '../../pages/cardWalk';
 import { INK } from '../figureKey/types';
 import { Card, CopperCoil, Jacket, JACKET, Knob, Led, Recess, Screw, Shadow, mkP } from '../sharedB/finish';
-import { AMP_RACK, BADGE_R, BALANCED, BOX, DI, FEEDER, FEEDER_W, GUITAR, KEY_SWATCHES, LABELS, MIC, MIXER, RACK, REEL, RISK_BOX, ROUTES, SPOTS, STAGE, TRAY, UNBALANCED } from './geometry';
+import { AMP_RACK, BADGE_R, BALANCED, BOX, DI, FEEDER, FEEDER_W, GUITAR, KEY_SWATCHES, LABELS, MIC, MIXER, RACK, REEL, RISK_BOX, ROUTES, SPOTS, STAGE, TRAY, UNBALANCED, riskLabelFit } from './geometry';
 
 export type PlanRisk = { title: string; word: string; color: string } | null;
 
@@ -248,13 +248,28 @@ export function StagePlanFigure({
       swatches={KEY_SWATCHES}
       a11yLabel={a11yLabel}
       draw={() => <Drawing openId={openId} />}
-      overlay={(k) => (
+      overlay={(k) => {
+        const fit = risk ? riskLabelFit(risk.title, risk.word, k) : null;
+        const head = fit ? fit.head : 'RISK LABEL';
+        return (
         <>
           <FigLabels labels={LABELS} k={k} />
           <View pointerEvents="none" accessibilityLiveRegion="polite" style={{ position: 'absolute', left: (RISK_BOX.x + 6) * k, top: (RISK_BOX.y + 4) * k, width: (RISK_BOX.w - 12) * k }}>
-            <Text style={{ color: INK.muted, fontFamily: fonts.oswaldMedium, fontSize: figFont(9, k), lineHeight: figFont(9, k) * 1.2, letterSpacing: 0.4 }}>{risk ? `RISK LABEL · ${risk.title}` : 'RISK LABEL'}</Text>
-            {/* the risk words stay on one line inside the box: fitted, never under 9 pt (audit pass 2, G2-037) */}
-            <Text {...(risk ? fitValue(figFont(11, k)) : null)} style={{ color: risk ? risk.color : INK.text, fontFamily: risk ? fonts.oswaldSemiBold : fonts.barlowMedium, fontSize: figFont(risk ? 11 : 9.5, k), lineHeight: figFont(risk ? 11 : 9.5, k) * 1.2 }}>{risk ? risk.word : hint}</Text>
+            {/* the first line stays on ONE line (pass-1 redo G-ART2-005: it wrapped on a 360 pt wide phone) */}
+            {head != null ? (
+              <Text {...fitValue(figFont(9, k))} style={{ color: INK.muted, fontFamily: fonts.oswaldMedium, fontSize: figFont(9, k), lineHeight: figFont(9, k) * 1.2, letterSpacing: fit ? fit.headSpacing : 0.4 }}>
+                {head}
+              </Text>
+            ) : null}
+            {/* the risk words stay inside the box: fitted on one line, never under 9 pt (audit pass 2, G2-037); where one line
+                at 9 pt cannot hold them they take two lines at 9 pt, never cut (pass-1 redo G-ART2-021) */}
+            {risk && fit && fit.wordLines === 2 ? (
+              <Text numberOfLines={2} style={{ color: risk.color, fontFamily: fonts.oswaldSemiBold, fontSize: 9, lineHeight: 9 * 1.2 }}>
+                {risk.word}
+              </Text>
+            ) : (
+              <Text {...(risk ? fitValue(figFont(11, k)) : null)} style={{ color: risk ? risk.color : INK.text, fontFamily: risk ? fonts.oswaldSemiBold : fonts.barlowMedium, fontSize: figFont(risk ? 11 : 9.5, k), lineHeight: figFont(risk ? 11 : 9.5, k) * 1.2 }}>{risk ? risk.word : hint}</Text>
+            )}
           </View>
           {Object.entries(SPOTS).map(([cardId, s]) => {
             const route = ROUTES.find((r) => r.cardId === cardId);
@@ -274,7 +289,8 @@ export function StagePlanFigure({
             );
           })}
         </>
-      )}
+        );
+      }}
     />
   );
 }

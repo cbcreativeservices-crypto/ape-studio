@@ -50,7 +50,7 @@ export const SAFETY_LESSON_03: SafetyLessonDef = {
     kind: 'cards',
     unit: 's03_task',
     intro:
-      'A fictional vocalist’s in-ear monitor mix at soundcheck. Each card is one moment, read from the console’s status tags. The meter is a relative visual model only, and no sound plays. More than one order can work; what matters is that no one is exposed to an untested or unexpected signal.',
+      'A fictional vocalist’s in-ear monitor mix at soundcheck. Each card is one moment and states its own status in words. The tags on the drawing follow four of the cards, in order: “Starting condition”, “Verifying the signal”, “Before a test signal on stage” and “Bringing the mix up”. The meter is a relative visual model only, and no sound plays. More than one order can work; what matters is that no one is exposed to an untested or unexpected signal.',
     cards: [
       {
         id: 's03_card_start',
@@ -175,6 +175,7 @@ export const SAFETY_LESSON_03: SafetyLessonDef = {
             id: 'b_snap_up',
             text: 'Unmute straight to last night’s level to save time.',
             why: 'Jumping to a level the listener has not agreed to removes the chance to stop before it is too loud.',
+            dangerous: true,
           },
           {
             id: 'c_limiter_max',
@@ -381,7 +382,7 @@ export const SAFETY_LESSON_03: SafetyLessonDef = {
     {
       id: 't_cards',
       anchor: ['sa.03.cards', 'sa.03.choices', 'sa.03.alert'],
-      says: 'Each card is one moment at soundcheck. Pick what to do. On a card marked STOP-WORK DECISION, every choice is explained in full.',
+      says: 'Each card is one moment at soundcheck. Pick what to do. On a card marked STOP-WORK DECISION, a wrong pick shows in a red STOP WORK box.',
     },
     {
       id: 't_audience',

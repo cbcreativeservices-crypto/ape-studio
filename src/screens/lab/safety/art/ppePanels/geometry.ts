@@ -87,14 +87,16 @@ export function panelLabels(): FigLabel[] {
   PANELS.forEach((p, i) => {
     const b = panelBox(i);
     out.push({ x: b.x + 8, y: b.y + 5, text: p.title, fs: 10, color: SA_INK.title, align: 'left', w: b.w - 16 });
-    out.push({ x: b.x + 24, y: b.y + 21, text: p.controls, fs: 9, color: SA_INK.text, align: 'left', w: p.zone ? 86 : b.w - 30, face: 'body' });
+    // b.w - 44: every controls line wraps to two lines inside its own panel on a 320 to 430 pt phone (S-ART2-007)
+    out.push({ x: b.x + 24, y: b.y + 21, text: p.controls, fs: 9, color: SA_INK.text, align: 'left', w: p.zone ? 86 : b.w - 44, face: 'body' });
     p.ppe.forEach((id, j) => {
       const c = chipBox(b, j);
       out.push({ x: c.x + c.w / 2, y: c.y + 2, text: PPE[id].word, fs: 9, color: PPE[id].color, align: 'center', w: c.w });
     });
     if (p.ppeNote) {
       const x = b.x + 8 + p.ppe.length * (CHIP.w + CHIP.gap);
-      out.push({ x, y: b.y + CHIP.dy + 2, text: p.ppeNote, fs: 9, color: SA_INK.muted, align: 'left', w: p.zone ? 56 : b.w - 16, face: 'body' });
+      // the zone panel's note is two lines ("zone crew" / "only"): it starts higher so "only" stays above the panel's bottom border (S-ART2-035)
+      out.push({ x, y: b.y + CHIP.dy + (p.zone ? -4 : 2), text: p.ppeNote, fs: 9, color: SA_INK.muted, align: 'left', w: p.zone ? 56 : b.w - 16, face: 'body' });
     }
     if (p.zone) {
       const z = zoneBox(b);

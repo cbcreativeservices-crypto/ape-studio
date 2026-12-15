@@ -161,7 +161,7 @@ describe('2. the stop-work mark', () => {
     assert.equal(cardOf(5, 'l05_card_exposed').choices.some((c: AnyRec) => c.cautious), false);
   });
 
-  it('G2-007: the flag does nothing in the Safety lab (it shares DecisionCards): no Safety file sets it', () => {
+  it('G2-007: in the Safety lab the flag is set once (pass 1B, S-TXT2-002: Lesson 13’s blunt in-ear refusal) and nowhere else', () => {
     const walk = (dir: string): string[] =>
       readdirSync(join(ROOT, dir)).flatMap((f) => {
         const p = `${dir}/${f}`;
@@ -169,7 +169,10 @@ describe('2. the stop-work mark', () => {
       });
     const files = walk('src/screens/lab/safety');
     assert.ok(files.length > 0);
-    for (const f of files) assert.doesNotMatch(code(f), /\bcautious\??:/, `${f} sets the flag`);
+    // Pass 1B (S-TXT2-002): the Safety card pages honour the flag now, and one reply carries it. Any other use is a new decision.
+    const setters = files.filter((f) => /\bcautious\??:/.test(code(f)));
+    assert.deepEqual(setters, ['src/screens/lab/safety/data/lesson13.ts']);
+    assert.equal(code(setters[0]).split('cautious: true').length - 1, 1);
     // Without the flag the rule is the old rule, word for word.
     const stop = (isRight: boolean, critical: boolean, c: { dangerous?: true; cautious?: true }) => !isRight && !c.cautious && (critical || !!c.dangerous);
     const old = (isRight: boolean, critical: boolean, c: { dangerous?: true }) => !isRight && (critical || !!c.dangerous);
@@ -439,7 +442,7 @@ describe('3. the words each finding asked for', () => {
     assert.deepEqual(ids, ['tap_a_standard', 'tap_b_one_end', 'tap_c_transformer', 'tap_phantom_powered', 'tap_phantom_pin1_open', 'read_key']);
     const s = stepOf(7, 'tap_phantom_powered');
     assert.equal(s.do, 'Tap PHANTOM and pick “Phantom · Mic powered”.');
-    assert.equal(s.notice, '+48 V goes out on pins 2 and 3, and the DC arrows return on pin 1. The mic is POWERED.');
+    assert.equal(s.notice, '+48 V goes out on pins 2 and 3, and the DC arrows return on pin 1. PHANTOM reads POWERED.');
     assert.equal(s.why, 'Phantom power uses all three pins: two to send it and pin 1 to bring it back.');
     assert.deepEqual(s.target, { control: 'config', value: 'p_normal' });
     assert.equal(stateOf(7, 'p_normal').label, 'Phantom · Mic powered');
@@ -453,7 +456,7 @@ describe('3. the words each finding asked for', () => {
   });
 
   it('G2-036: Lesson 8’s loop count, the radio step, the key word and the pin 1 line', () => {
-    assert.equal(stepOf(8, 'tap_second_path').notice, 'A laptop on its charger adds a new loop through its USB cable. LOOP PATHS reads 1 again, and the meter rises from NEGLIGIBLE to LOWER HUM, STILL THERE.');
+    assert.equal(stepOf(8, 'tap_second_path').notice, 'A laptop on its charger adds a new loop through its USB cable. LOOP PATHS reads 1, as it did on “Susceptible system”, and the meter rises from NEGLIGIBLE to LOWER HUM, STILL THERE.');
     assert.equal(stepOf(8, 'tap_radio').notice, 'The meter reads RADIO BUZZ, although the isolator is still in the signal cable.');
     has(stateOf(8, 's2_susceptible').caption, 'an older input design sends pin 1 through its audio circuit instead of straight to the chassis (the “pin 1 problem”), so shield current gets into the audio.', 'Susceptible system');
     gone(all(8), 'the pin 1 problem from Lesson 7', 'L8');
@@ -479,7 +482,7 @@ describe('3. the words each finding asked for', () => {
     assert.doesNotMatch(t, /ground-lift adapter/i);
     has(choiceOf(capItem('C01'), 'd_lift_buzz').text, 'Use a “cheater” adapter (one that leaves out the ground pin) on the mixer’s power cord to stop the buzz, then carry on.', 'C01');
     has(choiceOf(capItem('C01'), 'd_lift_buzz').why, 'A cheater adapter removes the protective earth', 'C01');
-    has(choiceOf(capItem('C15'), 'b_lift_grounds').text, 'use cheater adapters (adapters that leave out the ground pin) on the amps to break the loop before it causes hum.', 'C15');
+    has(choiceOf(capItem('C15'), 'b_lift_grounds').text, 'Use cheater adapters (adapters that leave out the ground pin) on the amps to break the loop before it causes hum.', 'C15');
     has(capItem('C01').rationale, 'so the session stops, and audio diagnosis waits until a qualified person has checked the gear.', 'C01');
     gone(t, 'audio diagnosis never continues', 'the capstone');
     has(t, 'so the guitar sounds thin and dull', 'the capstone');

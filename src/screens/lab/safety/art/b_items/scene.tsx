@@ -20,7 +20,7 @@ import { INK } from '../../../grounding/art/figureKey/types';
 import type { Answers } from '../../../grounding/pages/DecisionCards';
 import { BFigure, Badge, Panel, StopMark, Stroke } from '../b_common/BFigure';
 import { FloorShadow, PaperTag, Tube } from '../b_common/kit';
-import { BOX, ITEMS, KEY_SWATCHES, LABELS, LEGEND, MARK_EARTH_PIN, MARK_LOCK_TAG, RESPONSE, TAG_DY, TILE, tagLabels, tileAt, type ItemIcon } from './geometry';
+import { BOX, ITEMS, KEY_SWATCHES, LABELS, LEGEND, MARK_EARTH_PIN, MARK_LOCK_TAG, RESPONSE, TAG_DY, TILE, tagLabels, tagWords, tileAt, type ItemIcon } from './geometry';
 
 const ORANGE = '#ff9a3c';
 const LOCK = '#ffc64d';
@@ -356,16 +356,22 @@ export function ItemsFigure({
   keyItems,
   a11yLabel,
   answers,
+  isRight,
   openId,
   onOpen,
 }: {
   keyItems: readonly string[];
   a11yLabel: string;
   answers: Answers;
+  /** Says whether a card is answered right. With it, an item's response tag
+   *  shows only then (a wrong pick no longer gives the response away). Without
+   *  it the tag shows after any choice, as before. */
+  isRight?: (cardId: string) => boolean;
   openId?: string;
   onOpen: (cardId: string) => void;
 }) {
   const chosen = (cardId: string) => (answers[cardId]?.length ?? 0) > 0;
+  const shown = isRight ?? chosen;
   return (
     <BFigure
       num={10}
@@ -374,9 +380,9 @@ export function ItemsFigure({
       keyAnchor="sa.10.key"
       keyItems={keyItems}
       swatches={KEY_SWATCHES}
-      a11yLabel={a11yLabel}
+      a11yLabel={`${a11yLabel}${tagWords(shown)}`}
       draw={() => <Drawing />}
-      labels={[...LABELS, ...tagLabels(chosen)]}
+      labels={[...LABELS, ...tagLabels(shown)]}
       spots={ITEMS.map((it, i) => ({ cardId: it.cardId, name: `Item ${it.n}, ${it.short.toLowerCase()}`, ...tileAt(i), w: TILE.w, h: TILE.h }))}
       marks={[
         { id: 'sa.10.earth_pin', ...MARK_EARTH_PIN },

@@ -75,8 +75,9 @@ export const STATUS_CHIPS: readonly Chip[] = [
   { x: 72, y: 198, w: 74, text: 'NOT YET SEEN', color: INK.unseen },
   { x: 152, y: 198, w: 62, text: 'INSPECTED', color: INK.inspected },
   { x: 220, y: 198, w: 80, text: 'ACTION CHOSEN', color: INK.chosen },
-  { x: 72, y: 220, w: 170, text: 'PENDING QUALIFIED CONFIRMATION', color: INK.pending },
-  { x: 248, y: 220, w: 68, text: 'ADDRESSED', color: INK.addressed },
+  // 176 wide: at the 9 pt floor (a 320-wide phone) the words are 137 pt and a 170 chip was 135 pt (art audit S-ART1-016)
+  { x: 72, y: 220, w: 176, text: 'PENDING QUALIFIED CONFIRMATION', color: INK.pending },
+  { x: 254, y: 220, w: 68, text: 'ADDRESSED', color: INK.addressed },
 ];
 export const DECISION_CHIPS: readonly Chip[] = [
   { x: 72, y: 250, w: 56, text: 'PROCEED', color: INK.decision },
@@ -96,7 +97,7 @@ export function octagon(cx: number, cy: number, r: number): string {
 }
 
 export const LABELS: readonly FigLabel[] = [
-  ...STEPS.map<FigLabel>((s) => ({ x: s.x + W / 2, y: s.y + 6, w: W - 8, align: 'center', text: `${s.n} · ${s.title}`, fs: 10, color: s.brief ? '#bcd6ff' : INK.text })),
+  ...STEPS.map<FigLabel>((s) => ({ x: s.x + W / 2, y: s.y + 6, w: W - 4, align: 'center', text: `${s.n} · ${s.title}`, fs: 10, color: s.brief ? '#bcd6ff' : INK.text })),
   { x: CARD.x + 8, y: CARD.y + 4, text: 'OBJECT CARD', fs: 10, color: INK.title, w: 160 },
   { x: CARD.x + 8, y: 200, text: 'STATUS', fs: 9, color: INK.muted, w: 54 },
   { x: CARD.x + 8, y: 252, text: 'DECISION', fs: 9, color: INK.muted, w: 54 },

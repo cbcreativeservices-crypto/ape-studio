@@ -33,6 +33,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type JSX } from 'react';
 import { AccessibilityInfo, Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { ScrollLockProvider } from '../scrollLock';
+import { BRING_MARGIN, BringIntoViewProvider, bringDelta, type BringIntoView } from './bringIntoView';
 import { revealDelta, revealStep, WalkRevealProvider, type WalkRevealApi } from '../../../features/lab/walkthrough/pageReveal';
 import { useNavigation } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -124,6 +125,9 @@ import { markLabUnit, registerLabUnits, useLabClearedUnits, useLabKeysDone, type
 const NO_KEYS: readonly string[] = [];
 /** The end-screen row of a `creditCheckLabId` check (never a page index). */
 const CREDIT_CHECK_ROW = 'credit-check';
+/** A scroll this page asks for (a guide reveal, a page change) is over within this long: scroll events after
+ *  it are the student's own (web only, see `onScroll`). */
+const OWN_SCROLL_MS = 1000;
 import { LabEndScreen, type LabEndUnit } from './LabEndScreen';
 import { pageReadRule, pageTaskRule } from './labEnd';
 import { LabHeader, LabNavBar, LabNavProvider, LabNextButton, LabNounProvider, useLabNav, type LabNavUnit } from './LabNavBar';
@@ -385,6 +389,8 @@ export function PagedLab({ labId, title, subtitle, pages, onPageDone, onStartOve
   // never carried to the next page's guide.
   /** When the student last began to scroll the page by hand. */
   const handScrollAtRef = useRef(0);
+  /** Until when a scroll is one this page asked for itself (a reveal, a page change): see `onScroll`. */
+  const ownScrollUntilRef = useRef(0);
   useEffect(() => {
     scrollYRef.current = 0;
   }, [page, ending]);
@@ -392,6 +398,36 @@ export function PagedLab({ labId, title, subtitle, pages, onPageDone, onStartOve
   reduceMotionRef.current = reduceMotion;
   const bottomInsetRef = useRef(insets.bottom);
   bottomInsetRef.current = insets.bottom;
+  // A page part that opened away from the finger asks to be shown (kit/bringIntoView; pass-1 redo 2026-12-14).
+  const bringIntoView = useCallback<BringIntoView>((node, when = 'ifHidden') => {
+    type Measurable = { measureInWindow?: (cb: (x: number, y: number, w: number, h: number) => void) => void };
+    const sv = scrollRef.current as unknown as (Measurable & { getScrollableNode?: () => unknown; getInnerViewRef?: () => unknown }) | null;
+    const part = node as unknown as (Measurable & { measureLayout?: (rel: unknown, ok: (x: number, y: number) => void, fail?: () => void) => void }) | null;
+    if (!sv || !part || typeof sv.measureInWindow !== 'function' || typeof part.measureInWindow !== 'function') return;
+    const go = (y: number) => {
+      ownScrollUntilRef.current = Date.now() + OWN_SCROLL_MS;
+      scrollRef.current?.scrollTo({ y: Math.max(0, y), animated: !reduceMotionRef.current });
+    };
+    sv.measureInWindow((_x, top, _w, h) => {
+      if (!(h > 0)) return;
+      part.measureInWindow?.((_px, py, _pw, ph) => {
+        if (!(ph > 0)) return;
+        const d = bringDelta(top, h, py, when);
+        if (d === 0) return;
+        // On the web the page's position can be read; on a phone it is only followed while a guide is on the
+        // page, so there the part's place in the page's own content is measured instead.
+        const dom = typeof sv.getScrollableNode === 'function' ? (sv.getScrollableNode() as { scrollTop?: unknown } | null) : null;
+        if (dom && typeof dom.scrollTop === 'number') return go(dom.scrollTop + d);
+        const inner = typeof sv.getInnerViewRef === 'function' ? sv.getInnerViewRef() : null;
+        if (!inner || typeof part.measureLayout !== 'function') return;
+        try {
+          part.measureLayout(inner, (_lx, ly) => go(ly - BRING_MARGIN), () => {});
+        } catch {
+          // not measurable on this platform: the page stays where it is
+        }
+      });
+    });
+  }, []);
   const walkReveal = useMemo<WalkRevealApi>(() => {
     type Scroller = { measureInWindow?: (cb: (x: number, y: number, w: number, h: number) => void) => void; getScrollableNode?: () => unknown };
     const scroller = () => scrollRef.current as unknown as Scroller | null;
@@ -408,7 +444,10 @@ export function PagedLab({ labId, title, subtitle, pages, onPageDone, onStartOve
         return () => setGuideOnPage(false);
       },
       position,
-      stop: () => scrollRef.current?.scrollTo({ y: position(), animated: false }),
+      stop: () => {
+        ownScrollUntilRef.current = Date.now() + OWN_SCROLL_MS;
+        scrollRef.current?.scrollTo({ y: position(), animated: false });
+      },
       reveal: (card, focus, must, look) =>
         new Promise((resolve) => {
           const sv = scroller();
@@ -419,7 +458,10 @@ export function PagedLab({ labId, title, subtitle, pages, onPageDone, onStartOve
             if (!(h > 0)) return resolve('done');
             const to = revealStep(look.from, position(), revealDelta({ top: y, bottom: y + h - bottomInsetRef.current }, card, focus, must));
             if (to === 'moved') return resolve('moved');
-            if (to != null) scrollRef.current?.scrollTo({ y: to, animated: !reduceMotionRef.current });
+            if (to != null) {
+              ownScrollUntilRef.current = Date.now() + OWN_SCROLL_MS;
+              scrollRef.current?.scrollTo({ y: to, animated: !reduceMotionRef.current });
+            }
             resolve('done');
           });
         }),
@@ -530,6 +572,7 @@ export function PagedLab({ labId, title, subtitle, pages, onPageDone, onStartOve
     navigatedRef.current = true;
     setEnding(false);
     setPage(idx);
+    ownScrollUntilRef.current = Date.now() + OWN_SCROLL_MS;
     scrollRef.current?.scrollTo({ y: 0, animated: !reduceMotion });
     persist({ lastPage: idx });
   }, [pagesWithCheck.length, persist, reduceMotion]);
@@ -570,6 +613,7 @@ export function PagedLab({ labId, title, subtitle, pages, onPageDone, onStartOve
       setProgress(fresh);
       setEnding(false);
       setPage(0);
+      ownScrollUntilRef.current = Date.now() + OWN_SCROLL_MS;
       scrollRef.current?.scrollTo({ y: 0, animated: false });
       onStartOver?.();
     });
@@ -739,12 +783,15 @@ export function PagedLab({ labId, title, subtitle, pages, onPageDone, onStartOve
           <ScrollView
             ref={scrollRef}
             scrollEnabled={!dragLocked && !guideHold}
-            onScroll={guideOnPage ? (e) => { scrollYRef.current = e.nativeEvent.contentOffset.y; } : undefined}
+            // On the web a wheel or trackpad scroll begins no drag, so a scroll this page did not ask for is the
+            // student's own there too (pass-1 redo 2026-12-14, S-CODE-015). A phone reports its drags itself.
+            onScroll={guideOnPage ? (e) => { scrollYRef.current = e.nativeEvent.contentOffset.y; if (Platform.OS === 'web' && Date.now() > ownScrollUntilRef.current) handScrollAtRef.current = Date.now(); } : undefined}
             onScrollBeginDrag={guideOnPage ? () => { handScrollAtRef.current = Date.now(); } : undefined}
             scrollEventThrottle={guideOnPage ? 16 : undefined}
             contentContainerStyle={[styles.scroll, readingColumn, { paddingBottom: insets.bottom + 24 }]}
           >
             <WalkRevealProvider value={walkReveal}>
+            <BringIntoViewProvider value={bringIntoView}>
             <ScrollLockProvider value={setDragLocked}>
               {/* THE NOTE IS NOT PAGE-ONE FURNITURE (corrected 2026-09-17). It was
                   inside the `page === 0` block with the subtitle — and this shell
@@ -767,6 +814,7 @@ export function PagedLab({ labId, title, subtitle, pages, onPageDone, onStartOve
                 </>
               )}
             </ScrollLockProvider>
+            </BringIntoViewProvider>
             </WalkRevealProvider>
           </ScrollView>
         )}

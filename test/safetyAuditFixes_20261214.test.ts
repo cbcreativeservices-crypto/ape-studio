@@ -99,7 +99,7 @@ describe('S-C-001 / S-C-002: a pass outlives its page for the visit', () => {
     assert.match(shell, /onStartOver\?: \(\) => void;/, 'optional: every other paged lab is unchanged');
     assert.equal((shell.match(/onStartOver\?\.\(\)/g) ?? []).length, 1);
     const reset = shell.slice(shell.indexOf('const doReset = () => {'), shell.indexOf('const confirmReset = () => {'));
-    assert.match(reset, /setPage\(0\);\s*scrollRef\.current\?\.scrollTo\(\{ y: 0, animated: false \}\);\s*onStartOver\?\.\(\);/);
+    assert.match(reset, /setPage\(0\);\s*(?:ownScrollUntilRef\.current = Date\.now\(\) \+ OWN_SCROLL_MS;\s*)?scrollRef\.current\?\.scrollTo\(\{ y: 0, animated: false \}\);\s*onStartOver\?\.\(\);/);
     // …and the lab itself starts again (pass 2, S2-014): START OVER on page 1 left Lesson 1 mounted with its old answers.
     assert.match(code(SCREEN), /onStartOver=\{\(\) => \{\s*session\.reset\(\);\s*setRun\(\(n\) => n \+ 1\);\s*\}\}/);
     assert.match(code(SCREEN), /<PagedLab\s+key=\{run\}/);
@@ -170,7 +170,7 @@ describe('S-C-001 / S-C-002: a pass outlives its page for the visit', () => {
     assert.match(a, /session\?\.bank\(recordAssessmentPass\(new Set\(\), \{ decisions: r \}\)\.added\);/);
     assert.match(a, /session\?\.bank\(recordAssessmentPass\(new Set\(\), \{ inspection: r \}\)\.added\);/);
     // the promise the fix makes true
-    assert.match(a, /Part 1 is recorded\. It stays recorded, whatever happens on a later attempt\./);
+    assert.match(a, /Part 1 is passed\. It stays passed for this visit to the lab, whatever happens on a later attempt\./);
   });
 
   it('Lesson 15 seeds from the record and banks a passed required site', () => {
@@ -198,7 +198,7 @@ describe('S-C-003: the open site is not restarted by tapping it again', () => {
     assert.ok(body.indexOf('if (id === envId) return;') < body.indexOf('setAttempt('), 'the guard comes before the restart');
     assert.ok(body.indexOf('if (id === envId) return;') < body.indexOf('setEnvId('));
     // the deliberate restart is still there
-    assert.match(p, /onStartAgain=\{\(\) => setAttempt\(\(n\) => n \+ 1\)\}/);
+    assert.match(p, /onStartAgain=\{\(\) => \{\n\s*setAttempt\(\(n\) => n \+ 1\);/);
     assert.match(p, /startAgainLabel="START THIS SITE AGAIN"/);
   });
 });

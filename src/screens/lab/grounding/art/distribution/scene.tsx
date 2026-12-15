@@ -18,7 +18,7 @@
  * (geometry.ts lays them out in points).
  */
 import { useMemo, type ReactNode } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 import { Canvas, DashPathEffect, Group, Line, LinearGradient, Path, Rect, RoundedRect, Skia, vec } from '@shopify/react-native-skia';
 import { colors, fonts } from '../../../../../theme/tokens';
 import { fitValue } from '../../../../../theme/legibility';
@@ -28,8 +28,8 @@ import { L03_EQUIPMENT, VERDICT_LABEL, type CircuitResult } from '../../engine/e
 import { stageSplit, type Rect as KR } from '../keyStripA/geometry';
 import { KeyStripA } from '../keyStripA/scene';
 import { Jacket, JACKET, Led, Recess, RoundRecess, Screw, Shadow } from '../sharedB/finish';
-import { CARD_NAME, KEY_SYMBOLS, METER_FULL_A, fmtA, keyHere, pathParts, type CircuitId, type StripB, type Upstream } from './model';
-import { NEED_COMPACT_H, distLayout, meterShares, type DistLayout, type LaneBox, type Rect as R } from './geometry';
+import { CARD_NAME, KEY_SYMBOLS, METER_FULL_A, PART_SHORT, fmtA, keyHere, pathParts, type CircuitId, type StripB, type Upstream } from './model';
+import { NEED_COMPACT_H, distLayout, laneTags, meterShares, type DistLayout, type LaneBox, type Rect as R } from './geometry';
 
 const INK = {
   glass: '#0b0c0f',
@@ -56,7 +56,9 @@ export type DistStageState = {
   summary: string;
 };
 
-export function DistributionStage({ w, h, st }: { w: number; h: number; st: DistStageState }) {
+/** `picked`: the circuit the CIRCUIT key is on (where the next card tapped goes). Its CIRCUIT tag wears the
+ *  selection ring. Left out, the drawing is as it was. Pass-1 redo G-ART2-018. */
+export function DistributionStage({ w, h, st, picked }: { w: number; h: number; st: DistStageState; picked?: CircuitId }) {
   const ts = useStageTextScale();
   // The key never covers the drawing: the scene keeps what COMPACT needs.
   const S = useMemo(() => stageSplit(w, h, ts, st.keyItems.length, st.keyItems, NEED_COMPACT_H), [w, h, ts, st.keyItems]);
@@ -65,7 +67,7 @@ export function DistributionStage({ w, h, st }: { w: number; h: number; st: Dist
     <View style={{ width: w, height: h, backgroundColor: INK.glass }}>
       <WalkAnchor id="ge.03.drawing" style={{ width: w, height: S.scene.h }}>
         <View accessible accessibilityRole="image" accessibilityLabel={st.summary} style={{ width: w, height: S.scene.h, overflow: 'hidden' }}>
-          <DistScene w={w} h={S.scene.h} st={st} />
+          <DistScene w={w} h={S.scene.h} st={st} picked={picked} />
         </View>
       </WalkAnchor>
       <WalkAnchor id="ge.03.key" style={{ width: w, height: S.key.shown }}>
@@ -85,7 +87,7 @@ export function DistributionStage({ w, h, st }: { w: number; h: number; st: Dist
   );
 }
 
-function DistScene({ w, h, st }: { w: number; h: number; st: DistStageState }) {
+function DistScene({ w, h, st, picked }: { w: number; h: number; st: DistStageState; picked?: CircuitId }) {
   const L = useMemo(() => distLayout(w, h), [w, h]);
   const mA = L.lanes.A.meter;
   const mB = L.lanes.B.meter;
@@ -97,7 +99,7 @@ function DistScene({ w, h, st }: { w: number; h: number; st: DistStageState }) {
         ))}
       </Canvas>
       {(['A', 'B'] as const).map((c) => (
-        <LaneWords key={c} c={c} box={L.lanes[c]} L={L} st={st} />
+        <LaneWords key={c} c={c} box={L.lanes[c]} L={L} st={st} picked={picked === c} />
       ))}
       {/* the meters: one named spot for both (they share the right column) */}
       <WalkAnchor id="ge.03.meter" style={[styles.spot, { left: mA.x, top: mA.y, width: mA.w, height: mB.y + mB.h - mA.y }]}>
@@ -161,15 +163,25 @@ function LaneArt({ c, box, L, st }: { c: CircuitId; box: LaneBox; L: DistLayout;
       <RoundRecess cx={o.x + o.w / 2} cy={o.y + o.h * 0.76} r={0.7 * k} />
       {/* the strip / rack distribution, with its sockets */}
       <StripBody r={box.strip} k={k} rack={stripPart.part === 'distribution'} />
-      {/* the equipment cards on it: each on its own short cord */}
+      {/* the equipment cards on it: each on its own short cord. Every cord is drawn BEFORE any card, so the
+          cord of a second-row card runs behind the first-row card above it and never down its face (pass-1
+          redo G-ART2-011: it was drawn after that card, through the middle of it). */}
+      {placed.map((id, i) => {
+        const cell = box.cells[i];
+        if (!cell) return null;
+        return (
+          <Group key={`cord-${id}`}>
+            <Line p1={vec(cell.x + cell.w / 2, box.strip.y + box.strip.h)} p2={vec(cell.x + cell.w / 2, cell.y)} color="#15161a" strokeWidth={1.8 * k} />
+            <Line p1={vec(cell.x + cell.w / 2 - 0.3 * k, box.strip.y + box.strip.h)} p2={vec(cell.x + cell.w / 2 - 0.3 * k, cell.y)} color="#5d616a" strokeWidth={0.5 * k} />
+          </Group>
+        );
+      })}
       {placed.map((id, i) => {
         const cell = box.cells[i];
         if (!cell) return null;
         const sel = st.selected === id;
         return (
           <Group key={id}>
-            <Line p1={vec(cell.x + cell.w / 2, box.strip.y + box.strip.h)} p2={vec(cell.x + cell.w / 2, cell.y)} color="#15161a" strokeWidth={1.8 * k} />
-            <Line p1={vec(cell.x + cell.w / 2 - 0.3 * k, box.strip.y + box.strip.h)} p2={vec(cell.x + cell.w / 2 - 0.3 * k, cell.y)} color="#5d616a" strokeWidth={0.5 * k} />
             <Shadow x={cell.x} y={cell.y} w={cell.w} h={cell.h} r={3 * k} blur={1.8 * k} dx={0.8 * k} dy={1.4 * k} />
             <RoundedRect x={cell.x} y={cell.y} width={cell.w} height={cell.h} r={3 * k}>
               <LinearGradient start={vec(cell.x, cell.y)} end={vec(cell.x, cell.y + cell.h)} colors={['#22252b', '#15171b', '#101115']} />
@@ -295,7 +307,7 @@ function MeterArt({ box, r, unknown, k }: { box: LaneBox; r: CircuitResult | nul
 
 /* ── the words of one circuit ────────────────────────────────────────────── */
 
-function Tag({ text, weakest, fs, style }: { text: string; weakest: boolean; fs: number; style?: object }) {
+function Tag({ text, weakest, fs, style }: { text: string; weakest: boolean; fs: number; style?: StyleProp<ViewStyle> }) {
   return (
     <View style={[styles.tag, weakest && styles.tagWeak, style]}>
       <Text {...fitValue(fs)} style={{ color: weakest ? INK.amber : INK.print, fontFamily: fonts.oswaldMedium, fontSize: fs, lineHeight: fs * 1.25, letterSpacing: 0.4 }}>
@@ -305,7 +317,7 @@ function Tag({ text, weakest, fs, style }: { text: string; weakest: boolean; fs:
   );
 }
 
-function LaneWords({ c, box, L, st }: { c: CircuitId; box: LaneBox; L: DistLayout; st: DistStageState }): ReactNode {
+function LaneWords({ c, box, L, st, picked = false }: { c: CircuitId; box: LaneBox; L: DistLayout; st: DistStageState; picked?: boolean }): ReactNode {
   const r = st.circuits[c];
   const fs = L.fs;
   const parts = pathParts(c, st.stripB);
@@ -322,18 +334,26 @@ function LaneWords({ c, box, L, st }: { c: CircuitId; box: LaneBox; L: DistLayou
   const brk = parts[0];
   const cord = parts[1];
   const strip = parts[2];
+  // Where the tags sit: the strip's tag beside the cord's tag, never over it (geometry laneTags).
+  const T = laneTags(L, box, {
+    circuit: `CIRCUIT ${c}`,
+    breaker: `${brk.label} ${fmtA(brk.ratingA)}`,
+    cord: `${cord.label} ${fmtA(cord.ratingA)}`,
+    strip: `${strip.label} ${fmtA(strip.ratingA)}`,
+    stripShort: `${PART_SHORT[strip.part]} ${fmtA(strip.ratingA)}`,
+  });
   return (
     <>
       {/* head: the circuit's tag and its breaker rating */}
       <View style={[styles.row, { left: box.title.x, top: box.title.y - fs.title * 0.7, width: box.titleW, gap: 5 * L.k }]}>
-        <Tag text={`CIRCUIT ${c}`} weakest={false} fs={fs.title} style={styles.circuitTag} />
+        <Tag text={`CIRCUIT ${c}`} weakest={false} fs={fs.title} style={[styles.circuitTag, picked && styles.circuitPicked]} />
         <Tag text={`${brk.label} ${fmtA(brk.ratingA)}`} weakest={weak(brk.ratingA)} fs={fs.part} />
       </View>
-      <View style={[styles.abs, { left: box.cordLabel.x, top: box.cordLabel.y - fs.part * 0.72 - 1 }]}>
+      <View style={[styles.abs, { left: T.cord.x, top: T.cord.y }]}>
         <Tag text={`${cord.label} ${fmtA(cord.ratingA)}`} weakest={weak(cord.ratingA)} fs={fs.part} />
       </View>
-      <View style={[styles.abs, styles.center, { left: box.strip.x, top: box.strip.y - 1, width: box.strip.w, height: box.strip.h }]}>
-        <Tag text={`${strip.label} ${fmtA(strip.ratingA)}`} weakest={weak(strip.ratingA)} fs={fs.part} style={styles.stripTag} />
+      <View style={[styles.abs, styles.center, { left: T.stripArea.x, top: T.stripArea.y, width: T.stripArea.w, height: T.stripArea.h }]}>
+        <Tag text={T.stripText} weakest={weak(strip.ratingA)} fs={fs.part} style={styles.stripTag} />
       </View>
 
       {/* the existing-load column */}
@@ -472,6 +492,9 @@ const styles = StyleSheet.create({
   tag: { borderRadius: 3, borderWidth: 1, borderColor: 'transparent', paddingHorizontal: 3, flexShrink: 1 },
   tagWeak: { borderColor: colors.amber, backgroundColor: 'rgba(255,198,77,0.08)' },
   circuitTag: { backgroundColor: 'rgba(255,198,77,0.14)', borderColor: 'rgba(255,198,77,0.35)' },
+  // The picked circuit: the selection ring a selected card wears (the same ink, twice the ring). The -1 margin
+  // keeps the tag's place in the row, so nothing beside it moves.
+  circuitPicked: { borderColor: INK.sel, borderWidth: 2, margin: -1 },
   stripTag: { backgroundColor: 'rgba(11,12,15,0.75)', paddingVertical: 0 },
   meterLine: { position: 'absolute', textAlign: 'center' },
 });

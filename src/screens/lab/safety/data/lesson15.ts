@@ -29,7 +29,7 @@ export const SAFETY_LESSON_15: SafetyLessonDef = {
   ],
   figure: {
     caption:
-      'The inspection workflow drawn as a row of nine steps: site, brief, inspect, classify, who and how badly, controls, decision, simulated state, debrief. Beside it, an object card shows its status tags: not yet seen, inspected, action chosen, pending qualified confirmation, addressed.',
+      'The inspection workflow drawn as nine numbered steps in three rows: site, brief, inspect, classify, who and how badly, controls, decision, simulated state, debrief. Below them, an object card shows its status tags: not yet seen, inspected, action chosen, pending qualified confirmation, addressed.',
     key: [
       'Workflow step',
       'Brief (role, task, rules, resources)',
@@ -69,7 +69,7 @@ export const SAFETY_LESSON_15: SafetyLessonDef = {
           {
             id: 'c_note',
             text: 'Add a note to look at it after the show',
-            why: 'The hazard is there during the show, when the most people are exposed. It needs a control now.',
+            why: 'The cable stays across the aisle during the show, when the most people can trip on it. It needs a control now.',
           },
         ],
         correctId: 'b_control',
@@ -120,8 +120,8 @@ export const SAFETY_LESSON_15: SafetyLessonDef = {
           },
           {
             id: 'c_unknown',
-            text: 'Mark it "unknown" to be careful',
-            why: 'Unknown is for when essential facts are truly missing. Here the label and the plug tell you what you need.',
+            text: 'Classify it as a hazard to be careful',
+            why: 'Calling a normal item a hazard is not the careful choice: false hazards hide the real ones. Here the label and the plug tell you what you need.',
           },
         ],
         correctId: 'a_normal',
@@ -142,6 +142,11 @@ export const SAFETY_LESSON_15: SafetyLessonDef = {
           id: 'b_no',
           text: 'No, it still needs a control and a decision, and it is addressed only when the control is in place',
           why: 'Right. Inspected is not corrected.',
+        },
+        {
+          id: 'c_note',
+          text: 'Yes, once a note about it is written down',
+          why: 'A note does not remove the hazard. The object is addressed only when a control is in place.',
         },
       ],
       correctId: 'b_no',
@@ -182,6 +187,11 @@ export const SAFETY_LESSON_15: SafetyLessonDef = {
           text: 'Real workplaces still need site-specific checks and qualified approvals',
           why: 'Right. Simulated controls addressed is not the same as a real site with no hazards.',
         },
+        {
+          id: 'c_qualified',
+          text: 'You are now qualified to approve a real venue',
+          why: 'A practice inspection does not make anyone the qualified person. Specialists and responsible leads check and approve real sites.',
+        },
       ],
       correctId: 'b_real',
     },
@@ -196,7 +206,7 @@ export const SAFETY_LESSON_15: SafetyLessonDef = {
     {
       title: 'Guided practice and the final inspection',
       body: [
-        'In guided practice, hazards are marked to help you learn. In the final inspection, nothing is numbered and there is no count of hazards to find. The list view gives the same information as the drawing and never gives away the answers.',
+        'In guided practice, hazards are marked to help you learn. In the final inspection, nothing is marked and there is no count of hazards to find. The list view gives the same information as the drawing and never gives away the answers.',
       ],
     },
     {
@@ -277,8 +287,8 @@ export const SAFETY_LESSON_15: SafetyLessonDef = {
     {
       id: 'read_debrief',
       anchor: 'sa.15.debrief',
-      do: 'When an inspection is finished, read its debrief.',
-      notice: 'The debrief goes through anything that was missed, and offers another try.',
+      do: 'Read the line that says where the debrief will appear.',
+      notice: 'The debrief appears here when the inspection is finished: what was addressed, anything missed and why, and a retry.',
       why: 'The debrief explains each missed item, so the next try can get it right.',
     },
   ],

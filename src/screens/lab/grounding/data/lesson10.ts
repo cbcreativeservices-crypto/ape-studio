@@ -5,8 +5,9 @@
  * Listen + spectrum simulator. Every state's caption is also its WRITTEN
  * SYMPTOM and names its spectrum peaks for both regions (60/120 Hz with
  * 50/100 Hz beside it), so the lesson never needs sound. Sounds are made in
- * the app (D11), hold-to-enable, muted by default, never autoplay. Walk steps
- * whose notice can only be heard carry needsSound.
+ * the app (D11), start only on a tap of LISTEN, are off by default and never
+ * autoplay. No walk step needs sound: the A / B step (`listen_b`) is read on
+ * the spectrum, and its done rule (A, then B) lives in pages/groundingGuides.ts.
  */
 import type { LessonDef } from '../labTypes';
 
@@ -19,13 +20,13 @@ export const LESSON_10: LessonDef = {
   points: [
     'Power-line hum sits at 60 Hz in 120 V / 60 Hz regions (50 Hz in 230 V / 50 Hz regions). Ripple is leftover hum from a power supply that turns AC into DC. It often sits at twice the power-line frequency: 120 Hz (100 Hz).',
     'Buzz is hum plus many harmonics (copies of the hum at 2, 3, 4 and more times its frequency), so it sounds edgier. Whine from switching power supplies or digital circuits is a higher, thinner sound at one narrow frequency. Crackle comes and goes. Radio interference often arrives as bursts or chatter. Hiss is spread across all frequencies.',
-    'A 60 Hz peak is evidence, not proof of a ground loop. A 120 Hz peak is not proof of a bad part. Hiss can come from gain settings or the gear\'s own noise, and crackle can come from a connector.',
+    'A 60 Hz peak is evidence, not proof of a ground loop. A 120 Hz peak is not proof of a bad part. Hiss can come from gain settings or the gear’s own noise, and crackle can come from a connector.',
     'Steady noise stays when the music (the program) stops. A sound that starts and stops exactly with the music usually comes from the music itself or from how it is being processed, not from the power.',
     'A transformer can hum in the room by vibrating. That sound is acoustic and does not come from the speakers, so muting the system tells the two apart.',
   ],
   figure: {
     caption:
-      'A waveform view above a spectrum view. The spectrum\'s frequency axis is marked at 50, 60, 100 and 120 Hz, and the region key sets which pair is lit. Peaks are labeled in text. The sounds are made in the app: representative signatures, not recordings of real faults.',
+      'A waveform view above a spectrum view. The spectrum’s frequency axis is marked at 50, 60, 100 and 120 Hz, and the region key sets which pair is lit. Peaks are labeled in text. The sounds are made in the app: representative signatures, not recordings of real faults.',
     key: [
       'Waveform (time)',
       'Spectrum (frequency)',
@@ -89,7 +90,7 @@ export const LESSON_10: LessonDef = {
         id: 'hiss',
         label: 'Broadband hiss',
         caption:
-          'Symptom: a steady "shhh" like rushing air that gets louder when gain is turned up. Spectrum: the hiss adds no peak of its own; it raises the level across the whole range. The peaks at 440 Hz and above are the music.',
+          'Symptom: a steady “shhh” like rushing air that gets louder when gain is turned up. Spectrum: the hiss adds no peak of its own; it raises the level across the whole range. The peaks at 440 Hz and above are the music.',
       },
       {
         id: 'transformer_acoustic',
@@ -130,12 +131,12 @@ export const LESSON_10: LessonDef = {
     },
     {
       id: 'l10_q2',
-      prompt: 'A steady "shhh" gets louder every time the preamp gain goes up. What is the most likely first lead?',
+      prompt: 'A steady “shhh” gets louder every time the preamp gain goes up. What is the most likely first lead?',
       choices: [
         {
           id: 'a_gain',
-          text: 'How the gain is set, or the gear\'s own background noise (its noise floor), so review the gain settings first',
-          why: 'Right. Broadband hiss that follows the gain usually comes from how the gain is set along the chain, or from the gear\'s own background noise.',
+          text: 'How the gain is set, or the gear’s own background noise (its noise floor), so review the gain settings first',
+          why: 'Right. Broadband hiss that follows the gain usually comes from how the gain is set along the chain, or from the gear’s own background noise.',
         },
         {
           id: 'b_loop',
@@ -152,7 +153,7 @@ export const LESSON_10: LessonDef = {
     },
     {
       id: 'l10_q3',
-      prompt: 'A hum comes from a power amplifier\'s case itself, and it stays when the whole system is muted. What is it most likely?',
+      prompt: 'A hum comes from a power amplifier’s case itself, and it stays when the whole system is muted. What is it most likely?',
       choices: [
         {
           id: 'a_loop',
@@ -162,7 +163,7 @@ export const LESSON_10: LessonDef = {
         {
           id: 'b_speaker',
           text: 'A damaged speaker',
-          why: 'The sound comes from the amplifier\'s case, and muting does not change it, so the speaker is not the source.',
+          why: 'The sound comes from the amplifier’s case, and muting does not change it, so the speaker is not the source.',
         },
         {
           id: 'c_acoustic',
@@ -250,7 +251,6 @@ export const LESSON_10: LessonDef = {
       do: 'Tap A / B and pick “A · clean”. Then pick “B · noisy”.',
       notice: 'On A the peak at 50 Hz is gone: only the music is left. On B the peak is back: B is the same music with the hum added.',
       why: 'Switching between A and B separates the noise from the music.',
-      target: { control: 'listen', value: 'on' },
     },
     {
       id: 'pick_buzz',

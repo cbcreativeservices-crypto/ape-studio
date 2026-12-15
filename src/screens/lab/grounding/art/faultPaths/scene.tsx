@@ -166,6 +166,12 @@ function PathsScene({ w, h, ts, st, run }: { w: number; h: number; ts: number; s
   // words stay on the chassis instead of running down over the signal panel.
   const plW = Math.max(plate.w * fit.s, Math.min(w - 4 - plTL.x, 150 * ts));
   const plH = plate.h * fit.s;
+  // The chassis's own words (the bezel's CHASSIS cell reads the same). The
+  // STOP WORK plate sits over the place they are printed, so while the plate
+  // is up they are its first line, in the same red, and the label under the
+  // plate is not drawn twice (pass-1 redo, G-ART1-002).
+  const chassisWords = p.device === 'class1' ? (p.chassisLive ? `CHASSIS · ${p.chassisLive.word}` : 'CHASSIS (METAL)') : 'CLASS II · INSULATED';
+  const chassisOnPlate = p.stopWork && p.device === 'class1' && p.chassisLive != null;
   return (
     <View style={{ width: w, height: h }}>
       <Canvas style={{ width: w, height: h }} pointerEvents="none">
@@ -203,12 +209,16 @@ function PathsScene({ w, h, ts, st, run }: { w: number; h: number; ts: number; s
             {c}
           </Lbl>
         ))}
-      <Lbl x={S(LABEL_AT.load).x} y={S(LABEL_AT.load).y} fs={small} color={INK.print} width={50 * fit.s + 10}>
+      <Lbl x={S(LABEL_AT.load).x} y={S(LABEL_AT.load).y} fs={small} color={INK.print} align="right" width={50 * fit.s + 10}>
         LOAD
       </Lbl>
-      <Lbl x={S(LABEL_AT.device).x} y={S(LABEL_AT.device).y} fs={small} color={p.device === 'class1' ? (p.chassisLive?.tint ?? INK.print) : INK.dim} width={DEVICE.w * fit.s - 4} wrap>
-        {p.device === 'class1' ? (p.chassisLive ? `CHASSIS · ${p.chassisLive.word}` : 'CHASSIS (METAL)') : 'CLASS II · INSULATED'}
-      </Lbl>
+      {/* While the STOP WORK plate is up it covers this spot: the plate's own
+          first line then carries these words (pass-1 redo, G-ART1-002). */}
+      {chassisOnPlate ? null : (
+        <Lbl x={S(LABEL_AT.device).x} y={S(LABEL_AT.device).y} fs={small} color={p.device === 'class1' ? (p.chassisLive?.tint ?? INK.print) : INK.dim} width={DEVICE.w * fit.s - 4} wrap>
+          {chassisWords}
+        </Lbl>
+      )}
       {p.faultMark ? (
         <Lbl x={S(LABEL_AT.fault).x} y={S(LABEL_AT.fault).y} fs={small} color={INK.fault} align="left" width={60 * fit.s}>
           FAULT
@@ -250,7 +260,12 @@ function PathsScene({ w, h, ts, st, run }: { w: number; h: number; ts: number; s
       </WalkAnchor>
       <WalkAnchor id="ge.04.alert" style={[styles.spot, { left: devTL.x, top: devTL.y, width: devBR.x - devTL.x, height: devBR.y - devTL.y }]}>
         {p.stopWork ? (
-          <View style={[styles.plate, { left: plTL.x - devTL.x, top: plTL.y - devTL.y, width: plW, minHeight: plH, padding: 4 * ts, borderRadius: 5 * ts }]} accessibilityLiveRegion="assertive">
+          <View style={[styles.plate, { left: plTL.x - devTL.x, top: plTL.y - devTL.y, width: plW, minHeight: plH, padding: 3 * ts, borderRadius: 5 * ts }]} accessibilityLiveRegion="assertive">
+            {chassisOnPlate ? (
+              <Text {...fitValue(9.5 * ts)} style={[styles.plateChassis, { color: p.chassisLive?.tint, fontSize: 9.5 * ts, lineHeight: 12 * ts }]}>
+                {chassisWords}
+              </Text>
+            ) : null}
             <StopHead ts={ts} run={run} text={st.stopHead} />
             <Text style={[styles.plateText, { fontSize: 9.5 * ts, lineHeight: 12 * ts }]}>{st.stopLine}</Text>
           </View>
@@ -686,6 +701,8 @@ const styles = StyleSheet.create({
   spot: { position: 'absolute' },
   plate: { position: 'absolute', borderWidth: 1.5, borderColor: '#ff6b5e', backgroundColor: 'rgba(40,10,8,0.95)', gap: 1 },
   plateHead: { color: '#ff6b5e', fontFamily: fonts.oswaldSemiBold, letterSpacing: 0.6 },
+  // No letter spacing: the longest chassis line (CHASSIS · MAY STAY LIVE) then fits the plate on one line at 360 pt wide and up.
+  plateChassis: { fontFamily: fonts.oswaldMedium },
   plateText: { color: colors.textPrimary, fontFamily: fonts.barlowSemiBold },
 });
 

@@ -133,7 +133,10 @@ export function balancedReadouts(noise: number, mismatch: number, source: Source
   const res = t?.residualPct;
   const src = SOURCE_OPTIONS.find((o) => o.id === source);
   return [
-    { k: 'NOISE', v: `${noise} %`, vA11y: `Noise ${noise} percent, the same on both conductors`, caption: 'on both legs' },
+    // An unbalanced line has ONE signal conductor: its noise is never said to be on "both legs" (pass-1 redo, G-CODE-006).
+    unbal
+      ? { k: 'NOISE', v: `${noise} %`, vA11y: `Noise ${noise} percent on the signal conductor`, caption: 'on the line' }
+      : { k: 'NOISE', v: `${noise} %`, vA11y: `Noise ${noise} percent, the same on both conductors`, caption: 'on both legs' },
     unbal
       ? { k: 'MISMATCH', kNarrow: 'MISM.', v: 'NO 2ND LEG', vA11y: 'Mismatch: none, an unbalanced line has one signal conductor', tint: '#8f929b' }
       : { k: 'MISMATCH', kNarrow: 'MISM.', v: `${mismatch} %`, vA11y: `Mismatch ${mismatch} percent`, caption: 'extra on V+' },

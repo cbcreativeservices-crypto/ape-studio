@@ -192,7 +192,7 @@ describe('4. every drawing carries its KEY', () => {
   }
   it('the scene hands over the environment’s own key, plus the plan’s own marks (letter badge; "!" in guided mode only)', () => {
     const S = code(`${SP}art/d_scene/scene.tsx`);
-    assert.match(S, /keyItems=\{\[\.\.\.env\.figure\.key, KEY_LETTER, \.\.\.\(mode === 'guided' \? \[KEY_MARKED\] : \[\]\)\]\}/);
+    assert.match(S, /keyItems=\{\[\.\.\.env\.figure\.key, KEY_LETTER, KEY_INSPECTED, KEY_RECORDED, \.\.\.\(mode === 'guided' \? \[KEY_MARKED\] : \[\]\)\]\}/);
     assert.match(S, /\.\.\.keySwatches\(env\.id, env\.figure\.key\.length\)/);
     assert.match(S, /\.\.\.\(mode === 'guided' \? \[\{ kind: 'chip' as const, text: '!'/);
   });

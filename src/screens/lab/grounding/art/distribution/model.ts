@@ -40,6 +40,10 @@ export const fmtA = (a: number): string => `${Number(a.toFixed(1))} A`;
 /** Every rating in each circuit's path, as drawn (the cord's rating is the
  *  lesson's own: "each with explicit distribution and cord ratings"). */
 export type PathPart = { part: 'breaker' | 'cord' | 'strip' | 'distribution'; label: string; ratingA: number };
+/** The short printed name of a part, for a strip too short for its full name
+ *  beside the cord's tag. "DIST." is the page's own short word for the rack
+ *  distribution (the B STRIP readout: "20 A DIST."). Pass-1 redo G-ART2-004. */
+export const PART_SHORT: Readonly<Record<PathPart['part'], string>> = { breaker: 'BREAKER', cord: 'CORD', strip: 'STRIP', distribution: 'DIST.' };
 export function pathParts(c: CircuitId, stripB: StripB): PathPart[] {
   if (c === 'A')
     return [

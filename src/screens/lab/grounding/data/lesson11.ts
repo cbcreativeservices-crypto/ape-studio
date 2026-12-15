@@ -26,7 +26,7 @@ export const LESSON_11: LessonDef = {
   ],
   figure: {
     caption:
-      'A fault tree drawn as boxes and arrows. The first box is always the hazard check: "hazard found" leads to the stop-work box, and "no hazard" leads to evidence and one-variable tests. Case panels show equipment and a text card; no person is drawn touching gear.',
+      'A fault tree drawn as boxes and arrows. The first box is always the hazard check: “hazard found” leads to the stop-work box, and “no hazard” leads to evidence and one-variable tests. The last box is verify and document.',
     key: [
       'Hazard check (first box)',
       'Stop-work path',
@@ -55,7 +55,7 @@ export const LESSON_11: LessonDef = {
           {
             id: 'a_one',
             text: 'The hazard check is clear, so test one variable: run the laptop on battery for a moment and listen',
-            why: 'Right. This changes one thing and shows whether the charger\'s path is part of the noise. If it is, a purpose-built isolator matched to the signal is a sensible next step.',
+            why: 'Right. This changes one thing and shows whether the charger’s path is part of the noise. If it is, a purpose-built isolator matched to the signal is a sensible next step.',
           },
           {
             id: 'b_many',
@@ -119,7 +119,7 @@ export const LESSON_11: LessonDef = {
           },
           {
             id: 'c_route',
-            text: 'Note the evidence and, with the venue\'s okay, test a route away from the dimmer feeder or a short right-angle crossing',
+            text: 'Note the evidence and, with the venue’s okay, test a route away from the dimmer feeder or a short right-angle crossing',
             why: 'Right. The evidence links the noise to the dimmer and the parallel run, so you test that one variable.',
           },
         ],
@@ -131,7 +131,7 @@ export const LESSON_11: LessonDef = {
         details: [
           'Symptom: a steady hum heard in the room near the amp rack.',
           'Evidence: it stays when the whole system is muted.',
-          'Evidence: it comes from one amplifier\'s case, which is not hot, smoking or smelling.',
+          'Evidence: it comes from one amplifier’s case, which is not hot, smoking or smelling.',
         ],
         choices: [
           {

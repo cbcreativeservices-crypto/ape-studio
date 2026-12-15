@@ -24,13 +24,13 @@ export const SAFETY_LESSON_04: SafetyLessonDef = {
   points: [
     'Control the task first, then choose PPE. Protective equipment is the last line of defense and never makes an uncontrolled major hazard acceptable.',
     'Hearing protection must fit, be in good condition, work with what you need to hear, and block enough sound without cutting you off more than necessary.',
-    'Match equipment to the task: protective footwear and suitable handling gloves for moving gear; eye protection where particles can fly; head protection where an area requires it; high-visibility clothing around vehicles. Breathing protection is only for a task that calls for it, under a program with training and fit.',
+    'Match equipment to the task: protective footwear and suitable handling gloves for moving gear; eye protection where particles can fly; head protection where an area requires it; high-visibility clothing around vehicles. Breathing protection is only for a task that calls for it, under a program that includes training and a fit check.',
     'Gloves can catch in moving machinery, so they are not worn everywhere. No glove or generic PPE protects against live electricity or permits work on energized equipment.',
     'Use the right tool for the job, inspect it first, secure the work, and never improvise cutting or prying. Cut cable ties with a flush cutter, away from people, with eye protection, and take damaged tools out of use.',
   ],
   figure: {
     caption:
-      'Six scenario panels, each a schematic task scene with its task controls listed first and its PPE icons second. Below them, a tool tray shows a flush cutter, a utility knife and a cutter with a cracked handle. No people or hands are drawn.',
+      'Six scenario panels, each a schematic task scene with its task controls listed first and its PPE icons second. Below them, a tool tray shows a flush cutter, a utility knife and a cutter with a cracked handle.',
     key: [
       'Task controls (listed first)',
       'Hearing protection (earplugs or earmuffs)',
@@ -367,7 +367,7 @@ export const SAFETY_LESSON_04: SafetyLessonDef = {
       ],
     },
     {
-      title: 'Bench work belongs elsewhere',
+      title: 'Bench work is not part of this lab',
       body: [
         'Soldering, opening equipment and internal service are not part of this lab.',
       ],
@@ -420,7 +420,7 @@ export const SAFETY_LESSON_04: SafetyLessonDef = {
       id: 'decide_zone',
       anchor: ['sa.04.card_overhead_zone', 'sa.04.alert'],
       do: 'On the card “Approved overhead work zone”, pick what to do.',
-      notice: 'The area under the overhead crew is marked as an exclusion zone, and a hard hat hangs by the door.',
+      notice: 'The answer keeps you out of the zone: the cable run goes around it, and the zone lead opens it if you need to pass.',
       why: 'A hard hat is not permission to enter an exclusion zone. The zone itself is the control.',
       target: { control: 's04_card_overhead_zone', value: 'b_stay_out' },
       showMe: false,
@@ -429,7 +429,7 @@ export const SAFETY_LESSON_04: SafetyLessonDef = {
       id: 'decide_dust',
       anchor: ['sa.04.card_dust', 'sa.04.alert'],
       do: 'On the card “Dusty installation area”, pick what to do.',
-      notice: 'No one has said what the dust is, and the only masks by the door are basic paper ones.',
+      notice: 'The answer holds your work there until the site lead gets a qualified assessment of the dust and the right controls are named.',
       why: 'An unknown hazard in the air needs a qualified assessment before any mask is chosen.',
       target: { control: 's04_card_dust', value: 'b_hold_assess' },
       showMe: false,

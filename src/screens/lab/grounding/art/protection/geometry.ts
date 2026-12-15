@@ -41,10 +41,26 @@ export function spikeWave(): { base: string; spike: string; clipped: string } {
     base += `${i ? 'L' : 'M'}${px.toFixed(2)} ${py.toFixed(2)} `;
   }
   const sx = x + w * 0.56;
-  // The spike as it would rise (dashed above the clamp) and what is let through.
-  const spike = `M${sx - 4} ${mid} L${sx} ${y + 2} L${sx + 4} ${mid}`;
-  const clipped = `M${sx - 4} ${mid} L${sx - 2.2} ${SPD.clampY} L${sx + 2.2} ${SPD.clampY} L${sx + 4} ${mid}`;
+  // The spike as it would rise (dashed above the clamp) and what is let through. Both feet stand ON the wave
+  // (pass-1 redo G-ART2-012: both were put on the wave's center line, but the wave is 7 units higher at the
+  // right foot, so the right leg ran down through the trace and ended below it).
+  const [fl, fr] = spikeFeet();
+  const spike = `M${fl.x} ${fl.y.toFixed(2)} L${sx} ${y + 2} L${fr.x} ${fr.y.toFixed(2)}`;
+  const clipped = `M${fl.x} ${fl.y.toFixed(2)} L${sx - 2.2} ${SPD.clampY} L${sx + 2.2} ${SPD.clampY} L${fr.x} ${fr.y.toFixed(2)}`;
   return { base, spike, clipped };
+}
+/** The wave's own height at `px` (the trace spikeWave draws). */
+export function spdWaveY(px: number): number {
+  const { x, y, w, h } = SPD;
+  return y + h * 0.64 - Math.sin(((px - x - 4) / (w - 8)) * Math.PI * 4) * 7;
+}
+/** The spike's two feet: 4 units each side of it, on the wave. */
+export function spikeFeet(): [{ x: number; y: number }, { x: number; y: number }] {
+  const sx = SPD.x + SPD.w * 0.56;
+  return [
+    { x: sx - 4, y: spdWaveY(sx - 4) },
+    { x: sx + 4, y: spdWaveY(sx + 4) },
+  ];
 }
 
 /** The conceptual path. */
@@ -81,10 +97,13 @@ export const CORD = {
   ],
 } as const;
 
+/** "then choose" is printed FIRST, at the left, and the three choices follow it (pass-1 redo G-ART2-013: it was
+ *  printed to the right of them, so it read after the choices). */
+export const VERDICT_LEAD = { text: 'then choose', x: 12, w: 62 } as const;
 export const VERDICTS = [
-  { text: 'KEEP', x: 12, w: 54, color: INK.PE },
-  { text: 'REMOVE', x: 72, w: 68, color: '#ff8a1e' },
-  { text: 'ESCALATE', x: 146, w: 82, color: INK.stop },
+  { text: 'KEEP', x: 78, w: 54, color: INK.PE },
+  { text: 'REMOVE', x: 138, w: 68, color: '#ff8a1e' },
+  { text: 'ESCALATE', x: 212, w: 82, color: INK.stop },
 ] as const;
 export const VERDICT_Y = 336;
 export const VERDICT_H = 18;
@@ -118,8 +137,8 @@ export const LABELS: readonly FigLabel[] = [
   { x: CORD.callouts[2].cx, y: CORD.callouts[2].cy - 6, text: '3', fs: 9, color: '#1b1c20', align: 'center', w: 14, face: 'bold' },
   { x: CORD.callouts[3].cx, y: CORD.callouts[3].cy - 6, text: '4', fs: 9, color: '#1b1c20', align: 'center', w: 14, face: 'bold' },
   { x: 12, y: 318, text: '1 jacket · 2 plug pins · 3 connector body · 4 rating label', fs: 9, color: INK.text, align: 'left', w: 340, face: 'body' },
+  { x: VERDICT_LEAD.x, y: 338, text: VERDICT_LEAD.text, fs: 9, color: INK.muted, align: 'left', w: VERDICT_LEAD.w, face: 'body' },
   ...VERDICTS.map((v): FigLabel => ({ x: v.x + v.w / 2, y: VERDICT_Y + 2.5, text: v.text, fs: 9, color: v.color, align: 'center', w: v.w, face: 'bold' })),
-  { x: 236, y: 338, text: 'then choose', fs: 9, color: INK.muted, align: 'left', w: 116, face: 'body' },
 ];
 
 export const KEY_SWATCHES: readonly KeySwatch[] = [

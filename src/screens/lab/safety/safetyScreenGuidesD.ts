@@ -35,8 +35,8 @@ export const SAFETY_SCREEN_GUIDES_D: Readonly<Record<GroupDGuideKey, ScreenGuide
       'RECORD THIS OBJECT keeps your choices; CHANGE MY ANSWERS reopens them. FINISH AND SEE THE DEBRIEF scores the site.',
     ],
     changes: [
-      'After you record an object, SIMULATED STATE shows where your choices lead: simulated controls addressed, held pending qualified confirmation, or not addressed.',
-      'A critical hazard left unaddressed, or an unsafe action, opens a STOP WORK box with the lesson that teaches it.',
+      'After you record an object, SIMULATED STATE shows where your choices lead: simulated controls addressed, held pending qualified confirmation, not addressed, or stop when an unsafe action was chosen. A normal item left in normal use reads no apparent hazard, kept in normal use.',
+      'A critical hazard left unaddressed, or an unsafe action on a normal item, opens a STOP WORK box with the lesson that teaches it.',
     ],
     teaches: [
       'Inspected is not corrected: a hazard counts only once a fitting control is chosen and the work does not just proceed.',
@@ -44,8 +44,8 @@ export const SAFETY_SCREEN_GUIDES_D: Readonly<Record<GroupDGuideKey, ScreenGuide
       'Normal items need no action, and PPE alone never clears a major hazard.',
     ],
     tryThis: [
-      'In the Recording Studio, open the Keyboard amp power cord, choose the tape control and record it. Read the STOP WORK box, then tap CHANGE MY ANSWERS.',
-      'Finish a site with one object left unrecorded, read the DEBRIEF, then use RETRY MISSED ITEMS.',
+      'In the Recording Studio, open the Keyboard amp power cord, classify it, choose the tape control and a decision, then tap RECORD THIS OBJECT. Read the STOP WORK box, then tap CHANGE MY ANSWERS.',
+      'Finish a site with one hazard left unrecorded, read the DEBRIEF, then use RETRY MISSED ITEMS.',
     ],
   },
 

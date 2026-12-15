@@ -1,7 +1,8 @@
 /**
  * Lesson 9 drawing, HOW IT LOOKS: the six scene cards. Equipment and floor
  * markings only (the technician in scene 6 is a floor marker, never a body);
- * no rigging assembly detail; the hazard cues appear after a choice. Static.
+ * no rigging assembly detail; a hazard cue appears once its card is answered
+ * right. Static.
  *
  * Art pass 2026-12-02 (the Kick Drum standard, charter §12): each card is a
  * small elevation with a back wall and a floor in low perspective; a scissor
@@ -19,7 +20,7 @@ import type { Answers } from '../../../grounding/pages/DecisionCards';
 import { BFigure, Badge, Panel, StopMark, Stroke } from '../b_common/BFigure';
 import { ConeSide, FloorPlane, FloorShadow, KeepOut, PaperTag, TrussSide, Tube, WallPlane } from '../b_common/kit';
 import {
-  BOX, CUE_ORANGE, FLOOR_Y, GO_GREEN, KEY_SWATCHES, LABELS, MARK_EXCLUSION, MARK_PAPERWORK, PANEL, SCENES, TAG, ZONE, cueLabels, type SceneId,
+  BOX, CUE_ORANGE, FLOOR_Y, GO_GREEN, KEY_SWATCHES, LABELS, MARK_EXCLUSION, MARK_PAPERWORK, PANEL, SCENES, TAG, ZONE, cueLabels, cueWords, type SceneId,
 } from './geometry';
 
 /** Where things stand on the floor (the floor plane runs 82 to 97). */
@@ -302,16 +303,22 @@ export function ScenesFigure({
   keyItems,
   a11yLabel,
   answers,
+  isRight,
   openId,
   onOpen,
 }: {
   keyItems: readonly string[];
   a11yLabel: string;
   answers: Answers;
+  /** Says whether a card is answered right. With it, a scene's cue shows only
+   *  then (a wrong pick no longer gives the hazard away). Without it the cue
+   *  shows after any choice, as before. */
+  isRight?: (cardId: string) => boolean;
   openId?: string;
   onOpen: (cardId: string) => void;
 }) {
   const chosen = (cardId: string) => (answers[cardId]?.length ?? 0) > 0;
+  const shown = isRight ?? chosen;
   return (
     <BFigure
       num={9}
@@ -320,9 +327,9 @@ export function ScenesFigure({
       keyAnchor="sa.09.key"
       keyItems={keyItems}
       swatches={KEY_SWATCHES}
-      a11yLabel={a11yLabel}
+      a11yLabel={`${a11yLabel}${cueWords(shown)}`}
       draw={() => <Drawing />}
-      labels={[...LABELS, ...cueLabels(chosen)]}
+      labels={[...LABELS, ...cueLabels(shown)]}
       spots={SCENES.map((s) => ({ cardId: s.cardId, name: s.name, x: s.x, y: s.y, w: PANEL.w, h: PANEL.h }))}
       marks={[
         { id: 'sa.09.paperwork', ...MARK_PAPERWORK },

@@ -152,7 +152,7 @@ describe('3. the guides quote the real names', () => {
   const COMMON = ['THE DRAWING', 'KEY', 'TRY IT', 'STOP-WORK DECISION', 'STOP WORK', 'QUICK CHECKS'];
   const NAMES: Record<string, string[]> = {
     s01_culture_risk: [...COMMON, 'THE RESPONSE', 'CREW', 'PERFORMER', 'PUBLIC', 'Heavy case beside the exit', 'A crew member offers to fix it', 'Let them'],
-    s03_monitors_audience: [...COMMON, 'MONITOR PATH', 'CONSOLE', 'IEM AMP', 'LISTENER', 'RELATIVE', 'FEEDBACK FAULT', 'ROUTING', 'LIMITER', 'AUDIENCE AREA', 'SPEAKER ZONE', 'QUIET ZONE', 'STATUS · AS FOUND', 'SETTING UP', 'LISTENING', 'Starting condition', 'Verifying the signal', 'Before a test signal on stage', 'Bringing the mix up', 'Unexpected spike in the cue'],
+    s03_monitors_audience: [...COMMON, 'MONITOR PATH', 'CONSOLE', 'IEM AMP', 'LISTENER', 'FEEDBACK FAULT', 'ROUTING', 'LIMITER', 'AUDIENCE AREA', 'SPEAKER ZONE', 'QUIET ZONE', 'STATUS · AS FOUND', 'SETTING UP', 'LISTENING', 'Starting condition', 'Verifying the signal', 'Before a test signal on stage', 'Bringing the mix up', 'Unexpected spike in the cue'],
     s04_ppe_tools: [...COMMON, 'TASK CARDS', 'TOOL CHECK', 'TOOL TRAY', 'EAR', 'FOOT', 'GLOVE', 'EYE', 'HEAD', 'VEST', 'OVERHEAD ZONE', 'ZONE', 'FLUSH CUTTER', 'UTILITY KNIFE', 'CRACKED HANDLE', 'DEFECTIVE', 'Approved overhead work zone', 'Tool check: cutting a cable tie'],
     s05_lifting: [...COMMON, 'TRUCK', 'RAMP', 'THRESHOLD', 'TIGHT CORNER', 'SET-DOWN', 'STAGE', 'CART', 'HAND TRUCK', 'CREW LEAD', 'RISER', 'PINCH', 'Microphone case, 8 kg / 18 lb', 'Transport case, 110 kg / 243 lb', 'Team lift onto a riser'],
     s06_slips_trips: [...COMMON, 'BEFORE', 'AFTER', 'ROUTE CHECK', 'PUBLIC CORRIDOR', 'CABLE ACROSS AISLE', 'PROPOSED REROUTE', 'EXIT', 'WET', 'OPEN PANEL', 'STEP-FREE ROUTE', 'ENTRANCE', 'AISLE', 'BLOCKS EXIT', 'BLOCKS ACCESS', 'CLEAR', 'Cases stacked in front of an exit', 'A reroute that crosses the exit'],
@@ -321,7 +321,7 @@ describe('5. the walk', () => {
     assert.match(P, /const NO_SETTERS: WalkSetters = \{\};/);
     assert.match(P, /setters: NO_SETTERS/);
     // …plus `picks`, so a second pick on an answered card is a change the guide sees (pass 2, S2-001).
-    assert.match(P, /useWalkState\(\{ \.\.\.Object\.fromEntries\(CARDS\.map\(\(c\) => \[c\.id, cardWalkValue\(c, answers\[c\.id\]\)\]\)\), picks \}\)/);
+    assert.match(P, /useWalkState\(\{ \.\.\.Object\.fromEntries\(CARDS\.map\(\(c\) => \[c\.id, cardWalkValue\(c, answers\[c\.id\]\)\]\)\), picks(?:, \.\.\.reported)? \}\)/);
     assert.match(P, /<CardLessonFrame lesson=\{asCardLesson\(L\)\} ctx=\{frameCtx\} checksAnchor=\{layout\.checks\}/);
   });
   it('stack layouts cover every card exactly once; a lesson with a critical card registers its alert', () => {

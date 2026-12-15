@@ -40,7 +40,7 @@ export const LESSON_05: LessonDef = {
   purpose:
     'Each protection device watches for something different, and none of them watches for everything. A careful look at cords and connectors before anything is plugged in catches what they cannot.',
   points: [
-    'Fault types: an overload (too much current through healthy wiring), a short between line and neutral, or between two line conductors on systems that have more than one, a line-to-chassis fault, and leakage (current escaping where it should not).',
+    'Fault types: an overload (too much current through healthy wiring); a short between line and neutral (or between two line conductors, on systems that have more than one); a line-to-chassis fault; and leakage (current escaping where it should not).',
     'A circuit breaker or fuse responds to overcurrent. It protects wiring and equipment, and it may not trip at a current that can hurt a person.',
     'A GFCI (ground-fault circuit interrupter, the US name) or RCD (residual-current device, the name in many other regions) compares the current going out with the current coming back, and trips when the difference is larger than the device’s set limit. Some devices combine a breaker and a GFCI or RCD in one unit. A GFCI / RCD does not replace PE, and no device guarantees protection from every shock.',
     'A surge protective device limits voltage spikes; it is not shock protection. Some equipment can hold stored energy even after it is unplugged.',

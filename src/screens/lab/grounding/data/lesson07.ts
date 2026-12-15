@@ -15,7 +15,7 @@ export const LESSON_07: LessonDef = {
   num: 7,
   title: 'Shields, chassis, signal isolation and phantom power',
   purpose:
-    'A cable shield has one standard way to connect, a few documented exceptions, and a job in carrying phantom power. Knowing the baseline keeps you from "fixing" noise in ways that create new problems.',
+    'A cable shield has one standard way to connect, a few documented exceptions, and a job in carrying phantom power. Knowing the baseline keeps you from “fixing” noise in ways that create new problems.',
   points: [
     'Standard balanced cable: the shield runs the whole length and connects to pin 1 at both ends. Well-designed gear takes pin 1 straight to its chassis where the cable enters.',
     'The shield is not the signal. The twisted signal pair on pins 2 and 3 carries the audio. Pin 1 is also not the connector shell: the metal shell is a separate part, and whether it connects to anything depends on the cable and gear design.',
@@ -77,7 +77,7 @@ export const LESSON_07: LessonDef = {
         id: 'p_open_pin1',
         label: 'Phantom · Pin 1 open',
         caption:
-          'This cable has a break in pin 1, so phantom has no DC return. The mic gets no power and stays silent or sounds wrong. The answer is a known-good cable, with phantom switched off and on again in the order the mic\'s manual gives.',
+          'This cable has a break in pin 1, so phantom has no DC return. The mic gets no power and stays silent or sounds wrong. The answer is a known-good cable, with phantom switched off and on again in the order the mic’s manual gives.',
       },
       {
         id: 'p_transformer',
@@ -122,8 +122,8 @@ export const LESSON_07: LessonDef = {
         },
         {
           id: 'b_adapter',
-          text: 'An adapter on the speaker\'s power plug that leaves out the ground pin',
-          why: 'Safety-critical failure. Taking away protective earth leaves no fault path, so a fault could make the speaker\'s metal parts live. Noise never justifies it.',
+          text: 'An adapter on the speaker’s power plug that leaves out the ground pin',
+          why: 'Safety-critical failure. Taking away protective earth leaves no fault path, so a fault could make the speaker’s metal parts live. Noise never justifies it.',
           dangerous: true,
         },
         {
@@ -140,7 +140,7 @@ export const LESSON_07: LessonDef = {
       choices: [
         {
           id: 'a_shell',
-          text: 'The failing cable\'s connector shell is not connected',
+          text: 'The failing cable’s connector shell is not connected',
           why: 'Phantom returns on pin 1, not on the shell. The shell is a separate part.',
         },
         {
@@ -164,7 +164,7 @@ export const LESSON_07: LessonDef = {
   glossary: ['shield', 'XLR Connector', 'Pin 1 Problem', 'Phantom Power', 'Direct box', 'Chassis Ground', 'Equipment Grounding Conductor'],
   details: [
     {
-      title: 'The "pin 1 problem"',
+      title: 'The “pin 1 problem”',
       body: [
         'In well-designed gear, pin 1 goes straight to the metal chassis where the cable enters. In some gear, the shield is routed through the audio circuit board first. Current on the shield can then leak into the audio as hum or buzz.',
         'This is a design issue inside the equipment. It is a job for the maker or a qualified service technician, never a reason to open gear or rewire cables.',
@@ -180,7 +180,7 @@ export const LESSON_07: LessonDef = {
     {
       title: 'Patching with phantom power',
       body: [
-        'Mute the channel and follow the maker\'s order when you connect gear or switch phantom on or off. A sudden pop can harm speakers and hearing.',
+        'Mute the channel and follow the maker’s order when you connect gear or switch phantom on or off. A sudden pop can harm speakers and hearing.',
         'Do not assume every ribbon mic, unbalanced input or adapter tolerates phantom. Check the manual before you switch it on.',
       ],
     },
@@ -248,7 +248,7 @@ export const LESSON_07: LessonDef = {
       id: 'tap_phantom_powered',
       anchor: ['ge.07.phantom', 'ge.07.drawing'],
       do: 'Tap PHANTOM and pick “Phantom · Mic powered”.',
-      notice: '+48 V goes out on pins 2 and 3, and the DC arrows return on pin 1. The mic is POWERED.',
+      notice: '+48 V goes out on pins 2 and 3, and the DC arrows return on pin 1. PHANTOM reads POWERED.',
       why: 'Phantom power uses all three pins: two to send it and pin 1 to bring it back.',
       target: { control: 'config', value: 'p_normal' },
     },

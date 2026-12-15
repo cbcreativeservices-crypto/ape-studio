@@ -31,7 +31,7 @@ export const SAFETY_LESSON_10: SafetyLessonDef = {
   ],
   figure: {
     caption:
-      'A rack and stage area with eleven numbered items: power supplies, cords, a mic, a distribution box, a breaker panel door, a rack, a battery pack and a locked, tagged switch. Each item gets one of three response tags. No person is drawn touching any item.',
+      'A rack and stage area with eleven numbered items: a keyboard power supply, a bass amp plug, a speaker cord, a vocal mic, a distribution box, a breaker panel, a power amp, an amp rack giving off smoke, a battery pack, a locked and tagged switch, and a metal rack with a damaged cord against it. Each item gets one of three response tags.',
     key: [
       'Routine use (within the maker\'s guidance)',
       'Remove from use and notify',
@@ -45,7 +45,7 @@ export const SAFETY_LESSON_10: SafetyLessonDef = {
     kind: 'cards',
     unit: 's10_task',
     intro:
-      'For each item, choose the response: routine use within the maker\'s guidance, remove from use and notify, or emergency response. When a person is in danger, people come before equipment, every time.',
+      'For each item, choose what to do. The drawing then tags the item: routine use within the maker\'s guidance, remove from use and notify, or emergency response. When a person is in danger, people come before equipment, every time.',
     cards: [
       {
         id: 's10_card_class2',
@@ -107,7 +107,7 @@ export const SAFETY_LESSON_10: SafetyLessonDef = {
         title: 'A power cord with damaged insulation',
         critical: true,
         details: [
-          'A powered speaker\'s cord has been crushed under a case wheel.',
+          'A powered speaker is plugged in and switched on. Its cord has been crushed under a case wheel.',
           'The outer jacket is split and the inner wires are showing.',
         ],
         choices: [
@@ -119,8 +119,8 @@ export const SAFETY_LESSON_10: SafetyLessonDef = {
           },
           {
             id: 'b_remove',
-            text: 'Keep hands off the damaged section, have it taken out of use, and notify the responsible person',
-            why: 'Right. A damaged power cord is a shock and fire hazard. It leaves service and is replaced.',
+            text: 'Keep everyone clear of the cord, have the responsible person isolate the power, then have it taken out of use',
+            why: 'Right. A damaged power cord is a shock and fire hazard. Nobody handles it while it is energized. Once the power is isolated, it leaves service and is replaced.',
           },
           {
             id: 'c_routine',
@@ -314,7 +314,7 @@ export const SAFETY_LESSON_10: SafetyLessonDef = {
           {
             id: 'c_other',
             text: 'Run an extension cord from another circuit instead',
-            why: 'Working around the lock to energize the same equipment defeats its purpose. Ask the responsible person.',
+            why: 'Working around the lock to energize the same equipment defeats its purpose. The person who placed the lock may be working on that equipment, and powering it another way could shock them. Ask the responsible person.',
           },
         ],
         correctId: 'b_wait',
@@ -338,7 +338,7 @@ export const SAFETY_LESSON_10: SafetyLessonDef = {
           {
             id: 'b_call',
             text: 'Do not touch them or the rack. Keep others back, call emergency services, and have an authorized person cut the power by the proper means',
-            why: 'Right. Rescuers can become current paths. Getting the power cut comes first, and help follows once responders confirm it. Anyone with an electrical injury needs emergency medical care.',
+            why: 'Right. Rescuers can become current paths. Call for help and have the power cut at once; nobody touches the person until the power is confirmed off. Anyone with an electrical injury needs emergency medical care.',
           },
           {
             id: 'c_unplug',
@@ -445,7 +445,7 @@ export const SAFETY_LESSON_10: SafetyLessonDef = {
   takeaway: 'Electrical hazards are life-safety issues, not opportunities to troubleshoot through a show.',
   // Exact live glossary names only (verified later; unverified names are dropped).
   // Exact live glossary names only (Comp A check 2026-11-29 + cable lab list 2026-08-15); unverified names dropped.
-  glossary: ['Equipment Grounding Conductor', 'Safety ground', 'Circuit Breaker', 'Fuse', 'GFCI', 'RCD'],
+  glossary: ['Safety ground', 'Circuit Breaker', 'Fuse', 'GFCI', 'RCD'],
   details: [
     {
       title: 'Where the technical detail lives',
@@ -479,13 +479,13 @@ export const SAFETY_LESSON_10: SafetyLessonDef = {
     },
     {
       id: 't_responses',
-      anchor: 'sa.10.responses',
-      says: 'There are three responses: routine use as the maker intends, remove from use and notify, or emergency.',
+      anchor: 'sa.10.items',
+      says: 'The drawing tags each item with one of three responses once its card is answered correctly: routine use within the maker’s guidance, remove from use and notify, or emergency response.',
     },
     {
       id: 't_stop_work',
       anchor: 'sa.10.stop_work',
-      says: 'The stop-work symbol marks an item where a wrong answer is a safety failure. On those items every choice is explained in full.',
+      says: 'The stop-work symbol marks an item where a wrong answer is a safety failure. On those items a wrong answer is shown in a STOP WORK box.',
     },
     {
       id: 't_checks',

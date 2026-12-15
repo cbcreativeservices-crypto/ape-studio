@@ -57,6 +57,7 @@ import {
   flowPath,
   hiddenAt,
   jumperPathD,
+  lcdText,
   pointAlong,
   roundedPolyline,
   stageLayout,
@@ -118,7 +119,7 @@ export function stageSummary(st: CircuitStageState): string {
 
 export function GroundingCircuitStage({ w, h, st }: { w: number; h: number; st: CircuitStageState }) {
   const ts = useStageTextScale();
-  const L = useMemo(() => stageLayout(w, h, ts), [w, h, ts]);
+  const L = useMemo(() => stageLayout(w, h, ts, st.keyItems), [w, h, ts, st.keyItems]);
   const sceneId = st.view === 'ac_dc' ? 'ge.01.traces' : 'ge.01.circuit';
   return (
     <View style={{ width: w, height: h, backgroundColor: INK.glass }}>
@@ -167,8 +168,9 @@ function CircuitScene({ w, h, ts, st }: { w: number; h: number; ts: number; st: 
   // The panel meter reads milliamps (its printed unit is mA): the same value
   // as the I readout, through the same formatter — one number, two units.
   const lcd = st.short ? 'LIMIT' : ok ? sig3(r.amps * 1000) : '----';
-  const lcdFs = Math.min(AMMETER_LCD.h * fit.s * 0.78, 13 * ts);
-  const lcdFits = lcdFs >= 9;
+  // Never under 9 pt, and blank only where the LCD window is too short for a
+  // 9 pt digit (geometry lcdText; pass-1 redo, G-ART1-003).
+  const { fs: lcdFs, shown: lcdFits } = lcdText(fit.s, ts);
   const closed = st.closed || st.short;
   // The motion gates are read HERE, outside the Canvas: Skia draws its
   // children in its own renderer, which does not carry React context
@@ -764,8 +766,8 @@ function KeyStrip({ w, layout, shown, ts, view, items }: { w: number; layout: Ke
                 {letter}
               </Text>
             ) : null}
-            <View style={{ position: 'absolute', left: c.textX, top: c.y, width: Math.max(10, c.x + c.w - c.textX - 2 * ts), height: 15 * ts, justifyContent: 'center' }}>
-              <Text {...fitValue(layout.fs)} style={{ color: INK.print, fontFamily: fonts.barlowMedium, fontSize: layout.fs, lineHeight: layout.fs * 1.3 }}>
+            <View style={{ position: 'absolute', left: c.textX, top: c.y, width: Math.max(10, c.x + c.w - c.textX - 2 * ts), height: 15 * ts * c.lines, justifyContent: 'center' }}>
+              <Text {...(c.lines === 2 ? { numberOfLines: 2 } : fitValue(layout.fs))} style={{ color: INK.print, fontFamily: fonts.barlowMedium, fontSize: layout.fs, lineHeight: layout.fs * 1.3 }}>
                 {text}
               </Text>
             </View>
@@ -780,7 +782,7 @@ function KeyStrip({ w, layout, shown, ts, view, items }: { w: number; layout: Ke
       <View style={{ width: w, height: shown }} accessible accessibilityRole="text" accessibilityLabel={label}>
         <ScrollView style={{ width: w, height: shown }} nestedScrollEnabled showsVerticalScrollIndicator persistentScrollbar>
           {body}
-          <Text style={[styles.keyEnd, { fontSize: 9.5 * ts }]}>END OF THE KEY</Text>
+          <Text style={[styles.keyEnd, { fontSize: 9.5 * ts, paddingLeft: 8 * ts }]}>END OF THE KEY</Text>
         </ScrollView>
         <View pointerEvents="none" style={styles.moreTag}>
           <Text style={[styles.moreText, { fontSize: 9.5 * ts }]}>▼ MORE</Text>

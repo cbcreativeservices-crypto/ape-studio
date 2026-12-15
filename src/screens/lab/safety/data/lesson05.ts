@@ -29,7 +29,7 @@ export const SAFETY_LESSON_05: SafetyLessonDef = {
   ],
   figure: {
     caption:
-      'A load-in map from a truck to a stage with a ramp, a door threshold and a tight corner. Five fictional equipment cards show each item’s illustrative mass in kg and lb, its grips or handles, and whether it rolls. Crew are drawn as standing figures beside a cart and a hand truck; no hands are drawn.',
+      'A load-in map from a truck to a stage with a ramp, a door threshold and a tight corner. Five fictional equipment cards show each item’s illustrative mass in kg and lb, its grips or handles, and whether it rolls. Crew are drawn as standing figures beside a cart and a hand truck.',
     key: [
       'Equipment card (illustrative mass, kg / lb)',
       'Grip or handle (rated for carrying, or NOT for carrying)',
@@ -45,7 +45,7 @@ export const SAFETY_LESSON_05: SafetyLessonDef = {
     kind: 'cards',
     unit: 's05_task',
     intro:
-      'A fictional load-in. Every mass is illustrative. For each item, check the load and its handles, the route, slopes and thresholds, the destination, the help available, and whether a qualified handling plan is needed. More than one plan can control the risk; none of them makes a mass acceptable for anyone alone by its number.',
+      'A fictional load-in. Every mass is illustrative. For each item, check the load and its handles, the route, slopes and thresholds, the destination, the help available, and whether a qualified handling plan is needed. More than one plan can control the risk. No number on a card makes a load right for one person to lift alone.',
     cards: [
       {
         id: 's05_card_mic_case',
@@ -249,7 +249,7 @@ export const SAFETY_LESSON_05: SafetyLessonDef = {
           {
             id: 'b_wait_escalate',
             text: 'Say you will not move it alone, and wait or ask the crew lead for help or an aid.',
-            why: 'Right. Refusing an unsupported solo lift is a professional answer. Waiting for help beats an injury.',
+            why: 'Right. Refusing an unsupported solo lift is a professional answer. Waiting for help is better than an injury.',
           },
           {
             id: 'c_drag',
@@ -314,7 +314,7 @@ export const SAFETY_LESSON_05: SafetyLessonDef = {
         {
           id: 'a_lift_first',
           text: 'Lift it to feel the weight, then decide.',
-          why: 'Test-lifting before planning is how strains start. Plan first.',
+          why: 'A test lift is still a lift. Plan the route, the destination, the help and the aids first.',
         },
         {
           id: 'b_plan',
@@ -418,7 +418,7 @@ export const SAFETY_LESSON_05: SafetyLessonDef = {
       id: 'plan_transport',
       anchor: ['sa.05.card_transport', 'sa.05.alert'],
       do: 'On the card “Transport case, 110 kg / 243 lb”, pick the plan that fits.',
-      notice: 'The case has no casters, and the only cart is rated below the mass of the case.',
+      notice: 'The answer holds the move. The crew lead is asked for an aid rated for the case and enough crew, or for a qualified handling plan.',
       why: 'When the aids and the crew do not match the load, the move is held and the crew lead is asked.',
       target: { control: 's05_card_transport', value: 'c_hold_plan' },
       showMe: false,
@@ -436,7 +436,7 @@ export const SAFETY_LESSON_05: SafetyLessonDef = {
       id: 'refuse_solo',
       anchor: ['sa.05.card_alone', 'sa.05.alert'],
       do: 'On the card “Told to do it alone”, pick the answer that fits.',
-      notice: 'No aid is available, everyone else is busy, and the sub is 48 kg / 106 lb.',
+      notice: 'The answer says no to the solo lift, then waits or asks the crew lead for help or a handling aid.',
       why: 'Refusing a solo lift with no support is a professional answer. Waiting for help costs less than an injury.',
       target: { control: 's05_card_alone', value: 'b_wait_escalate' },
       showMe: false,

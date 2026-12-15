@@ -24,13 +24,13 @@ export const SAFETY_LESSON_13: SafetyLessonDef = {
   points: [
     'Start with a pre-shift briefing: roles, the site induction (the venue\'s safety briefing for new workers), the hazards of the day, restricted zones, and how to report a concern. Include volunteers, freelancers and students, and check that everyone understood, whatever their language or access needs.',
     'Use clear commands and closed-loop communication: say it, have it repeated back, and confirm. Announce before energizing gear, sending a test signal or moving a load.',
-    'A good safety reply names the concern, says stop or hold when needed, offers a safer alternative, brings in the responsible person, and confirms the plan.',
+    'A good safety reply names the concern, says stop or hold when needed, offers a safer alternative, and brings in the responsible person to confirm the plan.',
     'If someone in authority insists on an unsafe shortcut, keep the boundary and escalate through the site\'s procedure. In immediate danger, stop and warn first; discuss later.',
     'Report hazards and near misses without blame, hand over unresolved issues in writing, and never ask a junior worker to approve a specialist\'s work.',
   ],
   figure: {
     caption:
-      'A conversation panel: the request appears in a speech box from a supervisor, client, performer or coworker, with reply choices below. A small loop diagram shows say, repeat back, confirm. Each person is shown as a printed role badge, never as a figure.',
+      'A conversation panel: the request appears in a speech box from a supervisor, client, performer or coworker, with reply choices below. A small loop diagram shows say, repeat back, confirm.',
     key: [
       'Request (who is asking)',
       'Reply choices',
@@ -94,6 +94,7 @@ export const SAFETY_LESSON_13: SafetyLessonDef = {
             id: 'b_refuse',
             text: '"No. It\'s loud enough."',
             why: 'This reply is too blunt. It does not find the cause or offer anything. Most "louder" requests have a better fix.',
+            cautious: true,
           },
           {
             id: 'c_constructive',
@@ -126,7 +127,7 @@ export const SAFETY_LESSON_13: SafetyLessonDef = {
           {
             id: 'c_blame',
             text: '"Who broke this? This is a disaster."',
-            why: 'Blame wastes time and makes people less likely to report. State the hazard and the next step.',
+            why: 'Blame wastes time and makes people less likely to report. Meanwhile the unit is still a shock risk, and nobody has been told to keep it out of use. State the hazard and the next step.',
           },
         ],
         correctId: 'b_constructive',
@@ -209,7 +210,7 @@ export const SAFETY_LESSON_13: SafetyLessonDef = {
           {
             id: 'c_argue',
             text: 'Argue about the forecast for ten minutes',
-            why: 'Long arguments lose time. Point to the plan, notify the decision-maker, and act.',
+            why: 'Long arguments lose time, and the crew stays out in the open while lightning is nearby. Point to the plan, notify the decision-maker, and act.',
           },
         ],
         correctId: 'b_constructive',
@@ -407,7 +408,7 @@ export const SAFETY_LESSON_13: SafetyLessonDef = {
   tour: [
     {
       id: 't_request',
-      anchor: 'sa.13.request',
+      anchor: 'sa.13.conversation',
       says: 'Each card opens with a request in a speech box, and shows who is asking.',
     },
     {
@@ -441,7 +442,7 @@ export const SAFETY_LESSON_13: SafetyLessonDef = {
     {
       id: 'open_console',
       anchor: ['sa.13.request', 'sa.13.replies'],
-      do: 'Open the manager’s request to move the console alone.',
+      do: 'Open “Manager: "Just move that console yourself"”.',
       notice: 'The manager wants the heavy console case moved down a ramp by one person, with no cart and nobody free to help.',
       why: 'A good safety reply has all four parts shown in the drawing, and stays respectful.',
       target: { control: 'card', value: 's13_card_console' },
@@ -459,7 +460,7 @@ export const SAFETY_LESSON_13: SafetyLessonDef = {
     {
       id: 'open_loop',
       anchor: ['sa.13.request', 'sa.13.loop'],
-      do: 'Open the coworker’s question about powering the amps.',
+      do: 'Open “Coworker: "Ready to power the amps?"”.',
       notice: 'Someone is still connecting speaker cables on stage while the coworker asks to power the amps.',
       why: 'With closed-loop communication, nobody switches gear on from a guess.',
       target: { control: 'card', value: 's13_card_loop' },

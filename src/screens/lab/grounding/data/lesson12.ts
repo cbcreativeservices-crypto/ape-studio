@@ -19,13 +19,13 @@ export const LESSON_12: LessonDef = {
   points: [
     'Before: read labels, inspect gear and cords, confirm the power distribution is verified and suits the setting, check site rules and who is authorized, share the power plan, and keep connectors dry and protected. Never use gear whose grounding has been modified.',
     'During: never defeat protective earth, bypass a protective device, fit a higher-rated fuse, keep resetting a breaker that trips, open AC-powered equipment, or handle damaged gear that is powered.',
-    'Shutdown: mute first, then follow the maker\'s order; powered speakers and amplifiers are usually last on and first off. Unplug by gripping the plug, never by pulling the cord. Do not unplug a connector while current flows through it (under load) unless that connector is rated for it. Some gear holds stored energy after it is unplugged.',
+    'Shutdown: mute first, then follow the maker’s order; powered speakers and amplifiers are usually last on and first off. Unplug by gripping the plug, never by pulling the cord. Do not unplug a connector while current flows through it (under load) unless that connector is rated for it. Some gear holds stored energy after it is unplugged.',
     'Emergency: if someone may be in contact with energized gear, do not touch them or any exposed conductor. Keep others back, call emergency services, and have an authorized person cut the power by the proper means.',
     'A show or session never outranks electrical safety. A shock or tingle report means stop, a medical check, and no return to service until a qualified person verifies the gear.',
   ],
   figure: {
     caption:
-      'A job timeline in three columns (Before, During, Shutdown) with checklist items in each, plus an emergency card and a report card. Scenario panels show equipment and a text card; any person shown stands clear of the gear.',
+      'A job timeline in three columns (Before, During, Shutdown) with checklist items in each, plus an emergency card and a report card.',
     key: [
       'Before (pre-show)',
       'During (operation)',
@@ -126,13 +126,13 @@ export const LESSON_12: LessonDef = {
         choices: [
           {
             id: 'a_order',
-            text: 'Mute, then power off in the maker\'s order (powered speakers and amplifiers usually first off), and unplug by the plug when appropriate',
+            text: 'Mute, then power off in the maker’s order (powered speakers and amplifiers usually first off), and unplug by the plug when appropriate',
             why: 'Right. This avoids loud pops and stress on speakers, and it treats the connectors as designed.',
           },
           {
             id: 'b_all',
             text: 'Switch off the main power strip first, so everything goes off at once',
-            why: 'Switching everything off at once ignores the maker\'s order: the mixer and other gear can send a loud pop while the powered speakers\' amplifiers are still running down.',
+            why: 'Switching everything off at once ignores the maker’s order: the mixer and other gear can send a loud pop while the powered speakers’ amplifiers are still running down.',
           },
           {
             id: 'c_cord',
@@ -174,7 +174,7 @@ export const LESSON_12: LessonDef = {
         title: 'Studio: a cracked power cord',
         critical: true,
         details: [
-          'During a session, you notice the headphone amp\'s power cord has a crack in its outer jacket, with the wires inside showing.',
+          'During a session, you notice the headphone amp’s power cord has a crack in its outer jacket, with the wires inside showing.',
           'The client wants to keep tracking.',
         ],
         choices: [
@@ -200,8 +200,8 @@ export const LESSON_12: LessonDef = {
         id: 'l12_card_venue',
         title: 'Venue: the guest DJ',
         details: [
-          'A guest DJ wants to plug a rig into a floor box nobody has told you that you may use.',
-          'The venue\'s power lead (the person in charge of the venue\'s electrical power) is on site.',
+          'A guest DJ wants to plug a rig into a floor box (a power outlet set into the floor) that nobody has cleared you to use.',
+          'The venue’s power lead (the person in charge of the venue’s electrical power) is on site.',
         ],
         choices: [
           {
@@ -216,7 +216,7 @@ export const LESSON_12: LessonDef = {
           },
           {
             id: 'c_ask',
-            text: 'Ask the venue\'s power lead which verified circuit the DJ may use',
+            text: 'Ask the venue’s power lead which verified circuit the DJ may use',
             why: 'Right. The person responsible for venue power knows what each circuit can carry.',
           },
         ],
@@ -296,7 +296,7 @@ export const LESSON_12: LessonDef = {
           },
           {
             id: 'c_fixed',
-            text: 'Just "fixed"; the details do not matter once it works',
+            text: 'Just “fixed”; the details do not matter once it works',
             why: 'Without details, nobody knows what happened, what was done, or what is still restricted.',
           },
         ],
@@ -438,7 +438,7 @@ export const LESSON_12: LessonDef = {
       anchor: ['ge.12.cards', 'ge.12.details'],
       do: 'In the JOB AND SCENARIO CARDS list, open “Before the show: the power plan”.',
       notice: 'The card says the house tech is busy, your gear is labeled, and your cords look fine at a glance. It does not say which circuits you may use.',
-      why: 'A power plan starts from real ratings and verified circuits, never from free sockets.',
+      why: 'A power plan starts from real ratings and verified circuits, never from free outlets.',
       target: { control: 'card', value: 'l12_card_preshow' },
       showMe: false,
     },

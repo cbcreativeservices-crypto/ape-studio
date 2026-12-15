@@ -3,8 +3,8 @@
  * across, two down), one per scene card in data/lesson09: the documented
  * access platform, the ladder with a cracked rail, a chair on a road case, the
  * fixture with no secondary support, the array with no approval paperwork, and
- * a floor marker for a technician below overhead work. Hazard cues show only
- * after the learner chooses on that card. No person is drawn (the technician
+ * a floor marker for a technician below overhead work. A hazard cue shows only
+ * once that card is answered right. No person is drawn (the technician
  * is a floor marker); nothing touches a hazard; no rigging assembly detail.
  *
  * Design units, origin top-left, y down, box 360 × 272. Pure, zero React.
@@ -31,7 +31,7 @@ export const SCENES: readonly {
   critical: boolean;
   /** The paperwork tag, when the scene has one. */
   tag?: 'present' | 'missing';
-  /** The hazard cue, shown after the learner chooses on the card. */
+  /** The hazard cue, shown once the card is answered right. */
   cue: string;
 }[] = [
   { id: 'platform', n: 1, cardId: 's09_card_approved', short: 'PLATFORM', name: 'Scene 1, the access platform', x: 4, y: 4, critical: false, tag: 'present', cue: 'PROCEED IN YOUR ROLE' },
@@ -62,9 +62,11 @@ export const LABELS: readonly FigLabel[] = SCENES.flatMap((s): FigLabel[] => [
     : []),
 ]);
 
-/** The words that show once the learner has chosen on that scene's card. */
-export function cueLabels(chosen: (cardId: string) => boolean): FigLabel[] {
-  return SCENES.filter((s) => chosen(s.cardId)).map((s) => ({
+/** The cue under each scene the caller says to show: the scene shows one once
+ *  its card is answered right (S-TXT2-027: a wrong pick no longer gives the
+ *  hazard away). */
+export function cueLabels(shown: (cardId: string) => boolean): FigLabel[] {
+  return SCENES.filter((s) => shown(s.cardId)).map((s) => ({
     x: s.x + PANEL.w / 2,
     y: s.y + CUE_DY,
     text: s.cue,
@@ -75,12 +77,20 @@ export function cueLabels(chosen: (cardId: string) => boolean): FigLabel[] {
   }));
 }
 
+/** The cues that are showing, as words a screen reader can speak (the words
+ *  over the drawing are hidden from it). Empty when no cue shows. */
+export function cueWords(shown: (cardId: string) => boolean): string {
+  const on = SCENES.filter((s) => shown(s.cardId));
+  if (!on.length) return '';
+  return ` Cues showing: ${on.map((s) => `scene ${s.n}, ${s.cue}`).join('; ')}.`;
+}
+
 /** One swatch per figure.key line (data/lesson09), same order. */
 export const KEY_SWATCHES: readonly KeySwatch[] = [
   { kind: 'box', fill: INK.panel, stroke: INK.panelEdge, text: '1–6', textColor: INK.title },
   { kind: 'chip', text: 'CUE', color: CUE_ORANGE },
   { kind: 'chip', text: 'TAG', color: GO_GREEN },
-  { kind: 'line', color: CUE_ORANGE, dash: true },
+  { kind: 'line', color: CUE_ORANGE, dash: true, under: '#f2f2ee' },
   { kind: 'stop' },
   { kind: 'chip', text: 'GO ON', color: GO_GREEN },
 ];

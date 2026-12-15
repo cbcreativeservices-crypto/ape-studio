@@ -42,19 +42,23 @@ export const ROWS = Array.from({ length: 6 }, (_, i) => 98 + i * 12);
 export const EXITS = [
   { id: 'E1', cx: 150, cy: 256, wall: 'h' as const, chip: { x: 136, y: 240 } },
   { id: 'E2', cx: 8, cy: 140, wall: 'v' as const, chip: { x: 14, y: 132 } },
-  { id: 'E3', cx: 288, cy: 46, wall: 'v' as const, chip: { x: 290, y: 84 } },
+  // beside its door, inside the dock: under the dock's name, above its striped edge (S-ART2-026)
+  { id: 'E3', cx: 288, cy: 46, wall: 'v' as const, chip: { x: 294, y: 50 } },
 ] as const;
 
-/** The alternative route: from the mix position to E2 (dashed). */
-export const ALT_ROUTE = 'M98 183 L36 183 L36 140 L12 140';
+/** The alternative route: from the mix position to E2 (dashed). It stops
+ *  under the E2 chip, so the chip stays readable (S-ART2-005). */
+export const ALT_ROUTE = 'M98 183 L36 183 L36 150';
 
 /** Lettered markers (center, short letters, color). */
 export const MARKERS = [
   { id: 'aed', cx: 222, cy: 214, text: 'AED', color: AED_RED, r: 11 },
   { id: 'first_aid', cx: 40, cy: 58, text: '+', color: EXIT_GREEN, r: 9 },
-  { id: 'alarm', cx: 24, cy: 112, text: 'AL', color: '#ffc64d', r: 9 },
+  // clear of the alarm pull station it marks (the small box at x 14–19, y 117–124; S-ART2-027)
+  { id: 'alarm', cx: 30, cy: 109, text: 'AL', color: '#ffc64d', r: 9 },
   { id: 'lead', cx: 46, cy: 232, text: 'EL', color: '#9fd0ff', r: 9 },
-  { id: 'assembly', cx: 314, cy: 298, text: 'AS', color: EXIT_GREEN, r: 10 },
+  // 5 units higher than it was: the two-line ASSEMBLY / AREA words fit under it, inside the box (S-ART2-025)
+  { id: 'assembly', cx: 314, cy: 293, text: 'AS', color: EXIT_GREEN, r: 10 },
 ] as const;
 
 export const LABELS: readonly FigLabel[] = [
@@ -66,10 +70,12 @@ export const LABELS: readonly FigLabel[] = [
   { x: 130, y: 120, text: 'SEATING', fs: 10, color: INK.muted, align: 'center', w: 100 },
   { x: MIX.x + MIX.w / 2, y: MIX.y + 3, text: 'MIX', fs: 9.5, color: INK.title, align: 'center', w: MIX.w },
   { x: 120, y: 206, text: 'LOBBY', fs: 10, color: INK.muted, align: 'center', w: 80 },
-  { x: ROOMS.boxOffice.x + ROOMS.boxOffice.w / 2, y: 206, text: 'BOX OFFICE', fs: 9, color: INK.text, align: 'center', w: 44 },
-  { x: DOCK.x + DOCK.w / 2, y: 22, text: 'LOADING DOCK', fs: 9, color: INK.text, align: 'center', w: 58 },
+  { x: ROOMS.boxOffice.x + ROOMS.boxOffice.w / 2, y: 204, text: 'BOX OFFICE', fs: 9, color: INK.text, align: 'center', w: 44 },
+  // two lines (LOADING / DOCK): one line was wider than the dock on a narrow phone (S-ART2-025)
+  { x: DOCK.x + DOCK.w / 2, y: 22, text: 'LOADING DOCK', fs: 9, color: INK.text, align: 'center', w: 40 },
   { x: 20, y: 300, text: 'PARKING LOT', fs: 10, color: INK.muted, align: 'left', w: 120 },
-  { x: ASSEMBLY.x + ASSEMBLY.w / 2, y: 312, text: 'ASSEMBLY AREA', fs: 9, color: EXIT_GREEN, align: 'center', w: 64 },
+  // two lines (ASSEMBLY / AREA) under the AS marker: one line was wider than the box on a narrow phone (S-ART2-025)
+  { x: ASSEMBLY.x + ASSEMBLY.w / 2, y: 303, text: 'ASSEMBLY AREA', fs: 9, color: EXIT_GREEN, align: 'center', w: 44 },
   ...EXITS.map((e): FigLabel => ({ x: e.chip.x + 12, y: e.chip.y + 1, text: e.id, fs: 9.5, color: '#0b1a10', align: 'center', w: 24 })),
   ...MARKERS.map((m): FigLabel => ({ x: m.cx, y: m.cy - (m.text.length > 2 ? 5.5 : 6), text: m.text, fs: m.text.length > 2 ? 9 : 9.5, color: m.color, align: 'center', w: 26 })),
   { x: 40, y: 186, text: 'ALT. ROUTE', fs: 9, color: ROUTE_GREEN, align: 'left', w: 60 },

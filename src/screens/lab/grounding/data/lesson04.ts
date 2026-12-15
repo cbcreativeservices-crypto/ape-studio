@@ -246,7 +246,7 @@ export const LESSON_04: LessonDef = {
       id: 'case_class2',
       anchor: ['ge.04.case', 'ge.04.paths'],
       do: 'Tap CASE and pick CLASS II.',
-      notice: 'This device has no PE conductor, and it does not need one: its live parts are kept behind two layers of insulation.',
+      notice: 'This device has no PE conductor, and it does not need one: its live parts are kept behind two layers of insulation, or one reinforced layer.',
       why: 'Double insulation is a different design. It is not a grounded device with its ground missing.',
       target: { control: 'case', value: 'class2' },
     },

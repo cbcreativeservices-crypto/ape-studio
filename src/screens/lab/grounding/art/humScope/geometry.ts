@@ -17,7 +17,7 @@
  * only — never a sound level.
  */
 import type { Rect } from '../sharedB/fit.ts';
-import { BIN_HZ, HUM_SR, WAVE_WINDOW_MS } from '../../engine/hum.ts';
+import { BIN_HZ, HUM_SR, WAVE_WINDOW_MS, fmtHz } from '../../engine/hum.ts';
 
 export const LOW_MAX_HZ = 300;
 export const LOG_MIN_HZ = 20;
@@ -102,6 +102,79 @@ export function waveY(p: Rect, v: number): number {
 export function sampleX(p: Rect, i: number): number {
   const t = (i / HUM_SR) * 1000;
   return p.x + (t / WAVE_WINDOW_MS) * p.w;
+}
+
+/* ── the peak labels ─────────────────────────────────────────────────────── */
+
+/** Share Tech Mono: every character advances 0.54 em. */
+export const PEAK_LABEL_CHAR_EM = 0.54;
+/** A peak label starts this far from its triangle (× the text scale). */
+export const PEAK_LABEL_OFF = 10;
+/** The least clear space between two labels of one panel (× the text scale). */
+export const PEAK_LABEL_GAP = 2;
+
+export type PeakLabelPlace = {
+  hz: number;
+  text: string;
+  /** The triangle's x. */
+  x: number;
+  /** 'left' = the words start right of the triangle; 'right' = they end left of it. */
+  align: 'left' | 'right';
+  /** The words' own span on the glass. */
+  left: number;
+  right: number;
+};
+
+/**
+ * Where each peak label of ONE panel goes (pure). A label sits right of its
+ * triangle unless it would end past the panel's right edge or start inside
+ * the label before it; then one of the two is drawn LEFT of its triangle.
+ *
+ * Pass-1 redo 2026-12-14 (G-ART2-002, -003). Radio interference printed
+ * "≈ 433 Hz" and "≈ 650 Hz" on top of each other (triangles 19 pt apart,
+ * labels 39 pt wide, both to the right); Room hum with REGION 50 Hz printed
+ * its third label "300" past the panel's right edge, off the glass.
+ * On a clash the EARLIER label moves left when it has room there, so the
+ * labels still read in rising order; otherwise the later one moves left.
+ */
+export function placePeakLabels(panel: Rect, peaks: readonly { hz: number; text: string; x: number }[], ts: number): PeakLabelPlace[] {
+  const fs = Math.max(9, 9 * ts);
+  const off = PEAK_LABEL_OFF * ts;
+  const gap = PEAK_LABEL_GAP * ts;
+  const x1 = panel.x + panel.w;
+  const out: PeakLabelPlace[] = [];
+  const toRight = (p: { hz: number; text: string; x: number }): PeakLabelPlace => ({ ...p, align: 'left', left: p.x + off, right: p.x + off + p.text.length * fs * PEAK_LABEL_CHAR_EM });
+  const toLeft = (p: { hz: number; text: string; x: number }): PeakLabelPlace => ({ ...p, align: 'right', left: p.x - off - p.text.length * fs * PEAK_LABEL_CHAR_EM, right: p.x - off });
+  const inPanel = (b: PeakLabelPlace) => b.left >= panel.x && b.right <= x1;
+  const clear = (b: PeakLabelPlace, before: PeakLabelPlace | undefined) => !before || b.left >= before.right + gap;
+  for (const p of peaks) {
+    const prev = out[out.length - 1];
+    const r = toRight(p);
+    const l = toLeft(p);
+    if (inPanel(r) && clear(r, prev)) {
+      out.push(r);
+      continue;
+    }
+    if (inPanel(r) && prev && prev.align === 'left') {
+      // The label before it moves to the left of its own triangle, if it has room there.
+      const moved = toLeft(prev);
+      if (inPanel(moved) && clear(moved, out[out.length - 2]) && clear(r, moved)) {
+        out[out.length - 1] = moved;
+        out.push(r);
+        continue;
+      }
+    }
+    out.push(inPanel(l) || !inPanel(r) ? l : r);
+  }
+  return out;
+}
+
+/** The labeled peaks of a state, split over the two spectrum panels and
+ *  placed. In the low panel only the first label carries its unit. */
+export function peakLabelRows(L: ScopeLayout, peaks: readonly { hz: number }[], ts: number): { low: PeakLabelPlace[]; full: PeakLabelPlace[] } {
+  const low = peaks.filter((p) => p.hz <= LOW_MAX_HZ).map((p, i) => ({ hz: p.hz, text: i === 0 ? fmtHz(p.hz) : fmtHz(p.hz).replace(' Hz', ''), x: lowX(L.low, p.hz) }));
+  const full = peaks.filter((p) => p.hz > LOW_MAX_HZ && p.hz <= LOG_MAX_HZ).map((p) => ({ hz: p.hz, text: fmtHz(p.hz), x: logX(L.full, p.hz) }));
+  return { low: placePeakLabels(L.low, low, ts), full: placePeakLabels(L.full, full, ts) };
 }
 
 /* ── the traces as SVG paths ─────────────────────────────────────────────── */

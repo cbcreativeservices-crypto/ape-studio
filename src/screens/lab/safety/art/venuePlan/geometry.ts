@@ -41,8 +41,12 @@ export const EXIT_CASES: readonly Box[] = [
   { x: 14, y: 169, w: 20, h: 14 },
 ];
 export const DESK: Box = { x: 230, y: 90, w: 44, h: 22 };
-/** BEFORE: the cable as found, across the main aisle. */
-export const CABLE_BEFORE = 'M40 72 V100 H230';
+/** BEFORE: the cable as found, across the main aisle. From the same point on
+ *  the stage as the other two routes, it runs in front of the stage (between
+ *  the stage, which ends at y 72, and the first seat row, from y 82), down the
+ *  gap between the seats (to x 104) and the aisle (from x 110), then across
+ *  the aisle to the desk. It crosses no seat (S-ART2-009). */
+export const CABLE_BEFORE = 'M40 72 V77 H107 V100 H230';
 /** BEFORE: the proposed reroute, out through the side exit doorway. */
 export const CABLE_PROPOSED = 'M36 72 V77 H15 V168 H3';
 /** AFTER: along the wall under the stage lip, then the short floor run to the desk. */
@@ -108,7 +112,13 @@ export function labelsFor(view: View): FigLabel[] {
     { x: 136, y: 270, text: 'STEP-FREE ROUTE', fs: 9, color: SA_INK.access, align: 'left', w: 90 },
     { x: BAR.x + BAR.w / 2, y: BAR.y + 4, text: 'BAR', fs: 9, color: SA_INK.text, align: 'center', w: BAR.w },
     { x: 262, y: 264, text: after ? 'WET · BARRIER' : 'WET', fs: 9, color: '#9fc4ff', align: 'center', w: 80 },
-    { x: 161, y: 80, text: after ? 'PANEL · BARRIER' : 'OPEN PANEL', fs: 9, color: '#ffb37a', align: 'right', w: 72 },
+    // AFTER: under the barrier, clear of the seats, the aisle and the desk (to
+    // the barrier's left it lay over the first seat row; to its right are the
+    // protector, the cable and the desk; S-ART2-038). BEFORE: right of the
+    // panel, above the desk, clear of the cable's leg at x 107 (S-ART2-009).
+    after
+      ? { x: 190, y: 98, text: 'PANEL · BARRIER', fs: 9, color: '#ffb37a', align: 'center', w: 76 }
+      : { x: 198, y: 76, text: 'OPEN PANEL', fs: 9, color: '#ffb37a', align: 'left', w: 72 },
     { x: CHECK_BOX.x + 6, y: CHECK_BOX.y + 4, text: 'ROUTE CHECK', fs: 9.5, color: SA_INK.title, align: 'left', w: CHECK_BOX.w - 12 },
   ];
   if (after) {
@@ -135,5 +145,6 @@ export const KEY_SWATCHES: readonly KeySwatch[] = [
   { kind: 'box', fill: SA_INK.wet, stroke: SA_INK.vehicle, text: 'WET' },
   { kind: 'line', color: SA_INK.edge, width: 4 },
   { kind: 'box', fill: '#050506', stroke: SA_INK.vehicle, text: 'PANEL', textColor: '#ffb37a' },
+  { kind: 'dots', color: SA_INK.stop },
   { kind: 'chip', text: 'VIEW', color: SA_INK.title },
 ];

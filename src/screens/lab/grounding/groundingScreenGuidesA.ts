@@ -31,7 +31,7 @@ export const GROUNDING_SCREEN_GUIDES_A: Partial<Record<LessonId, ScreenGuide>> =
       'METER A and METER B compare each total with the weakest rating in its path. The ratings that set the limit wear an amber ring.',
     ],
     control: [
-      'EQUIPMENT: six fictional cards with their nameplate current. A tap puts a card, placed or not, on the circuit CIRCUIT names and selects it; UNPLUG ALL clears them.',
+      'EQUIPMENT: six fictional cards with their nameplate current. Tap a card to put it on the circuit shown on the CIRCUIT key (A or B); the card is also selected. UNPLUG ALL unplugs every card.',
       'CIRCUIT: A or B, the circuit the next card you tap goes on. Picking A or B moves no card.',
       'B STRIP: 20 A DISTRIBUTION or 15 A STRIP on Circuit B.',
       'UPSTREAM: VERIFIED or UNKNOWN, whether every other load on the circuit is known.',
@@ -118,7 +118,7 @@ export const GROUNDING_SCREEN_GUIDES_A: Partial<Record<LessonId, ScreenGuide>> =
     tryThis: [
       'Set NOISE to 100 % and MISMATCH to 5 %: RESIDUAL reads 5 % of n. Back at 0 %, RESIDUAL reads 0 %.',
       'Tap SOURCE and pick UNBALANCED: RESIDUAL reads 100 %, whatever MISMATCH was.',
-      'Open the CABLE PICKER, pick JOB 2, and try RATED SPEAKER CABLE, then INSTRUMENT CABLE, THEN DI, THEN XLR.',
+      'Open the CABLE PICKER, pick JOB 2, and try “RATED SPEAKER CABLE”, then “INSTRUMENT CABLE, THEN DI, THEN XLR”.',
     ],
   },
 };

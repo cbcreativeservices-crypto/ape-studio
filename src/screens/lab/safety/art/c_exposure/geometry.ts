@@ -87,3 +87,52 @@ export function yOf(L: ExpLayout, pct: number): number {
 
 /** The least glass height the drawing needs to read (banner, a chart, rows). */
 export const NEED_H = 150;
+
+/* ── a cell's text, in a form that fits its column (art audit S-ART1-001) ── */
+
+/** The mono face's advance per character, in em (as c_stability's plates). */
+export const CELL_CHAR_EM = 0.54;
+/** The smallest size a cell's text is drawn at (theme/legibility
+ *  MIN_DISPLAY_PT; a number here so this file stays pure). */
+export const CELL_FLOOR_PT = 9;
+/** How much wider than its column a cell's text box is (scene.tsx Cell). */
+export const CELL_EXTRA_W = 2;
+
+/** Does this mono text fit a column `colW` wide at the 9 pt floor? */
+export function fitsCell(text: string, colW: number): boolean {
+  return text.length * CELL_FLOOR_PT * CELL_CHAR_EM <= colW + CELL_EXTRA_W;
+}
+
+/** The first form that fits the column; the last (shortest) one if none does. */
+export function fitForm(forms: readonly string[], colW: number): string {
+  return forms.find((f) => fitsCell(f, colW)) ?? forms[forms.length - 1];
+}
+
+/** A duration with hours AND minutes ("1 h 30 min") was cut to "1 h 30 m…"
+ *  in a narrow column. Its forms, longest first: "1 h 30 min", "1 h 30 m",
+ *  "1h 30m". A one-unit time ("45 min", "2 h") is short enough everywhere
+ *  and keeps its one form. */
+export function timeForms(full: string): string[] {
+  const m = /^(\d+) h (\d+) min$/.exec(full);
+  return m ? [full, `${m[1]} h ${m[2]} m`, `${m[1]}h ${m[2]}m`] : [full];
+}
+
+/** A level cell: "< 80 dBA" may close up to "<80 dBA" in a narrow column. */
+export function levelForms(full: string): string[] {
+  return full.startsWith('< ') ? [full, `<${full.slice(2)}`] : [full];
+}
+
+/* ── the unmeasured segment's box and its "?" (art audit S-ART1-014) ─────── */
+
+/** The dashed "not measured" box over a segment that starts at the running
+ *  total `beforePct`, and the "?" in it. Near the top of the scale the box
+ *  shrinks to the room that is left; the "?" used to keep its full height
+ *  from the same top, so it hung below its own box. Now the "?" is centered
+ *  on the box, and is taller than it only where the box is too short to
+ *  hold the glyph. */
+export function unknownBox(L: ExpLayout, beforePct: number): { top: number; h: number; markTop: number; markH: number } {
+  const bottom = yOf(L, beforePct);
+  const top = Math.max(L.chart.y, bottom - 22 * L.ts);
+  const h = bottom - top;
+  return { top, h, markTop: top, markH: Math.max(h, 16 * L.ts) };
+}

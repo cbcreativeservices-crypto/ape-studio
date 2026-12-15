@@ -42,6 +42,7 @@ import { bufToWavFile } from '../../../../features/ear/earPlayer';
 import { runSoon } from '../../../../lib/afterInteractions';
 import type { AB, Region, SoundId } from '../engine/hum';
 import { clearHumExamples, exampleKey, humExample } from './humExamples';
+import { createStoppableWait, type StoppableWait } from './stoppableWait';
 
 export type HumPlayback = {
   /** The example is sounding. */
@@ -114,6 +115,12 @@ export function useHumPlayer(): HumPlayback {
   /** The newest press; a stop bumps it too, so an older press still in the
    *  gate or the load never sounds when it lands. */
   const tokRef = useRef(0);
+  /** The wait for a clip that is still being made. A stop, a newer press and the close end it at once, so
+   *  a stopped press returns and frees LISTEN's latch (pass-1 redo, G-CODE-003: a third quick tap did
+   *  nothing while the first clip was written). The clip itself keeps being written and stays cached. */
+  const clipWaitRef = useRef<StoppableWait | null>(null);
+  if (clipWaitRef.current == null) clipWaitRef.current = createStoppableWait();
+  const clipWait = clipWaitRef.current;
 
   useFocusEffect(
     useCallback(() => {
@@ -168,6 +175,7 @@ export function useHumPlayer(): HumPlayback {
 
   const stop = useCallback(() => {
     tokRef.current++;
+    clipWait.cancel();
     try {
       playerRef.current?.pause();
     } catch {
@@ -179,7 +187,7 @@ export function useHumPlayer(): HumPlayback {
     // off" lines: they were about the example that was asked for before (audit pass 2, G2-042).
     setDeclined(false);
     setFailed(false);
-  }, []);
+  }, [clipWait]);
 
   const play = useCallback(
     (sound: SoundId, region: Region, ab: AB): Promise<boolean> => {
@@ -189,6 +197,7 @@ export function useHumPlayer(): HumPlayback {
       } catch {}
       setPlaying(false);
       const t = ++tokRef.current;
+      clipWait.cancel();
       const current = () => aliveRef.current && focusedRef.current && t === tokRef.current;
       setDeclined(false);
       setFailed(false);
@@ -210,7 +219,10 @@ export function useHumPlayer(): HumPlayback {
             // and nothing ever released it).
             if (!current()) throw new Error('superseded');
             await settleMode();
-            const clip = await clipFor(key, () => humExample(sound, region, ab));
+            // A stop that landed while the audio mode settled ends the press here, before the clip wait (checker CHK-2).
+            if (!current()) throw new Error('superseded');
+            // A stop ends this wait at once (the clip keeps being written for the next press).
+            const clip = await clipWait.wait(clipFor(key, () => humExample(sound, region, ab)));
             if (!current()) throw new Error('superseded');
             const p = ensurePlayer(clip.uri);
             if (loadedRef.current !== key) {
@@ -246,7 +258,7 @@ export function useHumPlayer(): HumPlayback {
         return true;
       })().catch(() => false);
     },
-    [requestAudioOutput, clipFor, ensurePlayer],
+    [requestAudioOutput, clipFor, ensurePlayer, clipWait],
   );
 
   // Close: the player and every written file go.
@@ -256,6 +268,7 @@ export function useHumPlayer(): HumPlayback {
     return () => {
       aliveRef.current = false;
       tokRef.current++;
+      clipWait.cancel();
       subRef.current?.remove();
       subRef.current = null;
       const p = playerRef.current;
@@ -276,7 +289,7 @@ export function useHumPlayer(): HumPlayback {
       // nothing reads once the page has closed.
       clearHumExamples();
     };
-  }, []);
+  }, [clipWait]);
 
   useStopOnClose(stop);
   useStopWhenSilenced(playing || pending, stop);

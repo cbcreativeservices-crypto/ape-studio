@@ -151,7 +151,7 @@ describe('3. the guides quote the real names', () => {
   const SRC = [...MY_FILES.filter((f) => !f.endsWith('safetyScreenGuidesB.ts')), ...DATA_FILES, 'src/screens/lab/grounding/pages/DecisionCards.tsx'].map(code).join('\n');
   const NAMES: Record<string, string[]> = {
     s09_heights_rigging: ['THE DRAWING', 'PLATFORM', 'BELOW WORK', 'TAG ✓ PLAN ✓', 'NO RECORD', 'KEY', 'SCENES AND THE TASK CARD', 'STOP-WORK DECISION', 'STOP WORK', 'QUICK CHECKS', 'CRACKED RAIL, NO FOOT', 'NO VERIFIED APPROVAL', 'PROCEED IN YOUR ROLE', 'The ladder with a cracked rail', 'A loudspeaker array with no approval paperwork'],
-    s10_electrical_fire: ['THE DRAWING', 'KEYBOARD SUPPLY', 'METAL RACK', 'RESPONSE TAGS', 'ROUTINE USE', 'REMOVE + NOTIFY', 'EMERGENCY', 'NO PIN BY DESIGN', 'PIN GONE', 'THE ITEMS · OPEN ONE', 'Emergency: possible contact with energized gear', 'STOP-WORK DECISION', 'STOP WORK', 'QUICK CHECKS', 'Smoke from the amp rack'],
+    s10_electrical_fire: ['THE DRAWING', 'KEYBOARD SUPPLY', 'METAL RACK', 'RESPONSE TAGS', 'ROUTINE USE', 'NO USE + NOTIFY', 'EMERGENCY', 'NO PIN BY DESIGN', 'PIN GONE', 'THE ITEMS · OPEN ONE', 'Emergency: possible contact with energized gear', 'STOP-WORK DECISION', 'STOP WORK', 'QUICK CHECKS', 'Smoke from the amp rack'],
     s11_ergonomics: ['THE DRAWING', 'WORKSTATION · SIDE VIEW', 'SHIFT TIMELINE', 'CHAIR', 'DISPLAY', 'RAISE IT HERE', 'KEYBOARD + MOUSE', 'REACH AREA', 'FOOT SUPPORT', 'LOAD-IN', 'DRIVE HOME: TRANSPORT PLAN', 'STUDIO AND SHIFT CARDS · OPEN ONE', 'QUICK CHECKS', 'BREAK / SWAP', 'NO BREAKS PLANNED', 'RESTED DRIVER', 'MOST-USED CONTROLLER: OUT OF REACH', 'Studio: the low display', 'Studio: the long reach', 'Shift: a sixteen-hour day', 'Shift: the drive home'],
     s12_outdoor: ['LATER', 'EARLIER', 'THE DAY · STEP THROUGH', 'WEATHER (FICTIONAL)', 'SITE PLAN (FICTIONAL)', 'SHELTER BUILDING', 'HARD-TOP VEHICLES', 'STAGE', 'MIX TENT', 'CREW CANOPY', 'WIND', 'PLAN THRESHOLD', 'THUNDER CLOCK', 'THE DAY, IN ORDER', 'OVER THRESHOLD', 'BACK TO 0', 'STOP-WORK DECISION', 'STOP WORK', 'QUICK CHECKS', '1:45 p.m. A crew member is confused', '3:40 p.m. Thunder', '4:10 p.m. Thunder again'],
     s13_communication: ['REQUESTS · OPEN ONE', 'TRY IT', 'THE DRAWING', 'WHO', 'REQUEST', 'REPLY CHOICES · UNDER TRY IT', 'A GOOD REPLY:', 'CLOSED LOOP', 'SAY IT', 'REPEAT BACK', 'CONFIRM', 'NAME THE CONCERN', 'HOLD OR STOP', 'OFFER A SAFER WAY', 'NOTIFY AND CONFIRM', 'STOP-WORK DECISION', 'STOP WORK', 'QUICK CHECKS', 'The manager insists'],
@@ -333,11 +333,13 @@ describe('6. wiring and the stop rules', () => {
     const P = code(`${SP}pages/BCardParts.tsx`);
     assert.match(P, /const closed = stopFirst && !right && !isRightChoice;/);
     assert.match(P, /onPress=\{closed \? undefined : \(\) => onPick\(c\.id\)\}/);
-    assert.match(P, /stopFirst=\{!!layout\.stopFirst\?\.includes\(open\.id\)\}/);
+    // The open card is BPickedCard since the pass-1 redo (S-CODE-004): one place, under the list or under the drawing.
+    assert.match(P, /stopFirst=\{!!layout\.stopFirst\?\.includes\(card\.id\)\}/);
   });
   it('a critical card and a dangerous wrong choice get the STOP WORK box and their reason; a wrong pick never locks', () => {
     const P = code(`${SP}pages/BCardParts.tsx`);
-    assert.match(P, /const stop = !isRightChoice && \(critical \|\| !!c\.dangerous\);/);
+    // …but never a choice the lesson marks `cautious` (pass-1 redo, S-TXT2-002: Grounding's rule, G2-007).
+    assert.match(P, /const stop = !isRightChoice && !c\.cautious && \(critical \|\| !!c\.dangerous\);/);
     assert.match(P, /STOP-WORK DECISION/);
     assert.match(P, /<Text style=\{styles\.stopText\}>\{c\.why\}<\/Text>/);
     assert.match(P, /Try another answer\./);

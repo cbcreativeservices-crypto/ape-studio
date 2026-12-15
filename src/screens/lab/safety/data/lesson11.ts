@@ -27,7 +27,7 @@ export const SAFETY_LESSON_11: SafetyLessonDef = {
   ],
   figure: {
     caption:
-      'Left: an adjustable workstation drawn from the side, with the chair, display, keyboard, mouse, console reach area and foot support labeled. Right: a shift timeline from load-in to the drive home, with breaks, role swaps and the transport plan marked. No body measurements are shown.',
+      'Left: an adjustable workstation drawn from the side, with the chair, display, keyboard, mouse, console reach area and foot support labeled. Right: a shift timeline from load-in to the drive home, with breaks, role swaps and the transport plan marked.',
     key: [
       'Chair (adjustable)',
       'Display height and distance',
@@ -153,7 +153,7 @@ export const SAFETY_LESSON_11: SafetyLessonDef = {
         title: 'Shift: a sixteen-hour day',
         details: [
           'The schedule runs from an early load-in through rehearsal, the show and load-out, with no planned breaks.',
-          'The same two people are down to do all the heavy handling.',
+          'The same two people are scheduled to do all the heavy handling.',
         ],
         choices: [
           {
@@ -332,7 +332,7 @@ export const SAFETY_LESSON_11: SafetyLessonDef = {
     {
       id: 't_timeline',
       anchor: 'sa.11.timeline',
-      says: 'The shift timeline runs from load-in to the drive home, with breaks, role swaps and the transport plan.',
+      says: 'The shift timeline runs from load-in to the drive home, with places for breaks, role swaps and the transport plan. They fill in as you answer the shift cards.',
     },
     {
       id: 't_checks',

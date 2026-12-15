@@ -36,8 +36,6 @@ import {
   addPreset, clearAll, distanceOf, hasBreak, laneOf, removeSelected, select, selectedSeg, setHours, setLevel, setMeasured, stepAt, toSegments, toggleBreak,
   type DistanceId, type Plan,
 } from '../art/c_exposure/model';
-import { SAFETY_SCREEN_GUIDES_C } from '../safetyScreenGuidesC';
-import { lesson02Walk } from './groupCWalk';
 import { NowBoxC, SafetyLessonEnd, SafetyReading, Section, partStyles, useSafetyChecks } from './groupCParts';
 import { SAFETY_WALKS } from './safetyGuides';
 

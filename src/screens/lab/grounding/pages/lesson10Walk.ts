@@ -10,9 +10,10 @@
  *     and the checks (in the well) keep their dotted names and are
  *     <WalkAnchor>s.
  * The page reports `sound`, `region` (60 or 50, a number), `ab` and `listen`.
- * LISTEN plays the chosen example on a tap (Phase 5); the two NEEDS SOUND
- * steps still wait on NEXT, as the engine does for any listening step (sound
- * may be off), and LISTEN never gets a "Show me" setter.
+ * LISTEN plays the chosen example on a tap (Phase 5). No step needs sound:
+ * the A / B step (`listen_b`) is read on the spectrum and its done rule (A,
+ * then B) is set in groundingGuides.ts, so the guide works with the sound
+ * off. LISTEN never gets a "Show me" setter.
  */
 import type { AnchorId, Walk } from '../../../../features/lab/walkthrough/types';
 import type { LessonDef } from '../labTypes';

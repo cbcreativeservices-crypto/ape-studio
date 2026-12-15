@@ -25,10 +25,10 @@ export const SAFETY_LESSON_02: SafetyLessonDef = {
   num: 2,
   title: 'Hearing conservation and cumulative exposure',
   purpose:
-    'Sound exposure is part of every audio job. Hearing damage builds up over time, often without pain, and it can be permanent, so it is planned for across the whole day.',
+    'Sound exposure is part of every audio job. Hearing damage builds up over time, often without pain, and it can be permanent, so sound exposure is planned across the whole day.',
   points: [
     'Noise-induced hearing loss builds up. A temporary threshold shift (dull hearing after a loud day) can recover; a permanent threshold shift does not. Tinnitus (ringing or hissing) and hyperacusis (ordinary sounds feeling too loud) can come with it.',
-    'Exposure depends on level and time together. Sound levels for hearing are measured in dBA. The A stands for A-weighting: the meter counts each part of the sound the way human ears hear it, with deep bass counting less. An equivalent continuous level (Leq) describes a changing sound as one steady level with the same total energy. Very short, sharp peaks and impulses are a separate concern this planner does not model.',
+    'Exposure depends on level and time together. Sound levels for hearing are measured in dBA. The A stands for A-weighting: the meter counts each part of the sound the way human ears hear it, with deep bass counting less. The planner’s “average level” is an equivalent continuous level: a changing sound described as one steady level with the same total energy. Very short, sharp peaks and impulses are a separate concern this planner does not model.',
     'In the model used here, every 3 dB increase halves the time it takes to reach the same daily dose. Sound exposure away from work, such as concerts, clubs, earbuds and power tools, adds to the same daily dose, because it reaches the same ears.',
     'A ringing ear is not a reliable way to measure how much sound you have taken in. That needs a dosimeter, a meter worn through the day that adds up sound exposure. Persistent ringing, muffled hearing or other changes deserve a hearing assessment from a qualified clinician, and a sudden loss of hearing needs urgent medical care. This lab does not test hearing.',
     'Control the sound first: lower levels, aim and place speakers, add distance and limit time (engineering and administrative controls). Then add well-fitted hearing protection as needed. The number on an earplug package is not a personal guarantee, and it is not simply subtracted from a measured dBA.',
@@ -42,7 +42,7 @@ export const SAFETY_LESSON_02: SafetyLessonDef = {
       'Duration, h / min',
       'Segment’s share of the dose, %',
       'Total dose, % of the recommended daily dose',
-      '100% line (recommended daily dose reached)',
+      '100% line (recommended daily dose reached; red above)',
       'Quiet break (below the model’s range)',
       'Unmeasured interval (total marked PARTIAL)',
       'Model banner: recommended occupational exposure model, not a legal compliance meter',
@@ -57,10 +57,10 @@ export const SAFETY_LESSON_02: SafetyLessonDef = {
       {
         id: 'segments',
         label: 'SEGMENTS',
-        note: 'Add or remove: load-in, soundcheck, rehearsal, show, break, load-out, time away from work. Order does not change the total.',
+        note: 'Add or remove a part of the day: LOAD-IN, SOUNDCHECK, REHEARSAL, SHOW PEAK, LOAD-OUT, AWAY FROM WORK. Order does not change the total.',
       },
       { id: 'level', label: 'LEVEL', range: '80–110 dBA', note: 'The selected segment’s declared A-weighted average level (fictional).' },
-      { id: 'duration', label: 'DURATION', range: '0 min – 12 h', note: 'Hours and minutes. Zero time adds nothing; negative or blank values are refused.' },
+      { id: 'duration', label: 'DURATION', range: '0 min – 12 h', note: 'Hours and minutes. Zero time adds nothing.' },
       {
         id: 'distance',
         label: 'DISTANCE',

@@ -20,6 +20,7 @@
  */
 import type { FigLabel, KeySwatch } from '../figureKey/types';
 import { INK } from '../figureKey/types';
+import { oswaldWidth } from '../sharedB/textWidth';
 
 export const BOX = { w: 360, h: 372 } as const;
 
@@ -32,6 +33,56 @@ export const AMP_RACK = { x: 104, y: 168, w: 60, h: 36 } as const;
 export const REEL = { cx: 134, cy: 236, r: 14 } as const;
 export const RACK = { x: 300, y: 230, w: 48, h: 60 } as const;
 export const RISK_BOX = { x: 104, y: 64, w: 136, h: 40 } as const;
+
+/** The words in the RISK LABEL box start 6 units in from each side and 4 down. */
+export const RISK_PAD = { x: 6, top: 4 } as const;
+/** The smallest type on a drawing (pt): the words stop shrinking here. */
+const FLOOR_PT = 9;
+const RISK_LINE = 1.2;
+/** The room (pt) a line must have to spare to be called a fit. */
+export const RISK_HEAD_SPARE = 3;
+export const RISK_WORD_SPARE = 2;
+
+export type RiskLabelFit = {
+  /** The box's first line, always ONE line; null where the risk words need the room. */
+  head: string | null;
+  /** The first line's letter spacing (pt): 0.4, or 0 where 0.4 would not fit. */
+  headSpacing: number;
+  /** The risk words: one line (fitted, never under 9 pt), or two at 9 pt. */
+  wordLines: 1 | 2;
+};
+
+/**
+ * What the RISK LABEL box prints for an answered card at scale `k` (pure).
+ * Pass-1 redo 2026-12-14:
+ *   G-ART2-005  "RISK LABEL · THE POWER TRAY" is 117.6 pt at the 9 pt floor;
+ *               the box holds 112.3 pt on a 360 pt wide phone, so the line
+ *               wrapped onto a second one. It now stays on ONE line: with
+ *               its letter spacing where that fits, without it where that
+ *               fits (106.8 pt), else the card's short name alone.
+ *   G-ART2-021  "ESCALATE: NO ALLOWED ROUTE" is 111.0 pt at 9 pt; the box
+ *               holds 98.5 pt on a 320 pt wide phone, so its last word was
+ *               cut. Risk words that do not fit one line at 9 pt take two
+ *               lines (also at 360, where one line fits by only 1.3 pt);
+ *               where the box is too short for three lines the first line
+ *               gives way (the label goes, never the risk words).
+ * `title` is the card's short name ("ROUTE A", "THE POWER TRAY").
+ */
+export function riskLabelFit(title: string, word: string, k: number): RiskLabelFit {
+  const inner = (RISK_BOX.w - RISK_PAD.x * 2) * k;
+  // A one-line text that turns out wider than its box is cut, so a line is called a fit only with room to
+  // spare: RISK_HEAD_SPARE pt for the first line, RISK_WORD_SPARE pt for the risk words (two lines cost nothing
+  // where one would do: the words still print on one line when they fit it).
+  const wordLines: 1 | 2 = oswaldWidth(word, FLOOR_PT, 0, 'semiBold') + RISK_WORD_SPARE <= inner ? 1 : 2;
+  const fits = (text: string, spacing: number) => oswaldWidth(text, FLOOR_PT, spacing) + RISK_HEAD_SPARE <= inner;
+  const full = `RISK LABEL · ${title}`;
+  const head = fits(full, 0) ? full : title;
+  const headSpacing = fits(head, 0.4) ? 0.4 : 0;
+  const headPt = Math.max(FLOOR_PT, FLOOR_PT * k);
+  const room = (RISK_BOX.h - RISK_PAD.top) * k;
+  if (wordLines === 2 && headPt * RISK_LINE + 2 * FLOOR_PT * RISK_LINE > room) return { head: null, headSpacing: 0, wordLines };
+  return { head, headSpacing, wordLines };
+}
 
 /** The lighting feeder: across the stage front, then down into the rack. */
 export const FEEDER = 'M96 128 H324 V230';

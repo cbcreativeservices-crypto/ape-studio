@@ -96,7 +96,8 @@ export function monitorStatus(stage: number): MonitorStatus {
   const tag = (ok: boolean, yes: string, no: string): TagValue => ({ text: ok ? yes : no, ok });
   return {
     head: stage === 0 ? 'STATUS · AS FOUND' : listening ? 'STATUS · LISTENING' : 'STATUS · SETTING UP',
-    meter: stage === 0 ? 8 : listening ? 4 : 1,
+    // listening lights the three green segments only: the finished, correct state shows no amber (S-ART2-019)
+    meter: stage === 0 ? 8 : listening ? 3 : 1,
     meterWord: stage === 0 ? 'HIGH' : listening ? 'MID' : 'LOW',
     tags: {
       // muted (and turned down) while it is being set up; open again when listening
@@ -117,7 +118,6 @@ export const LABELS: readonly FigLabel[] = [
   { x: LISTENER.x + LISTENER.w / 2, y: LISTENER.y + 13, text: 'LISTENER', fs: 10, color: SA_INK.performer, align: 'center', w: LISTENER.w },
   { x: METER.x, y: METER.y + 13, text: 'LOW', fs: 9, color: SA_INK.muted, align: 'left', w: 30 },
   { x: METER.x + METER.w, y: METER.y + 13, text: 'HIGH', fs: 9, color: SA_INK.muted, align: 'right', w: 30 },
-  { x: METER.x + METER.w / 2, y: METER.y + 13, text: 'RELATIVE', fs: 9, color: SA_INK.muted, align: 'center', w: 46 },
   { x: FAULT.x + FAULT.w / 2, y: FAULT.y + 5, text: 'FEEDBACK FAULT', fs: 9, color: '#c98a83', align: 'center', w: FAULT.w },
   { x: 16, y: 191, text: 'AUDIENCE AREA', fs: 9.5, color: SA_INK.muted, align: 'left', w: 120 },
   { x: 180, y: 207, text: 'STAGE', fs: 9, color: SA_INK.muted, align: 'center', w: 60 },

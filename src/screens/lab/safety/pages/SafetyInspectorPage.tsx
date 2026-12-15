@@ -24,10 +24,11 @@
  * lose it (audit S-C-002, 2026-12-14). Tapping the site that is already open
  * changes nothing (S-C-003): START THIS SITE AGAIN is the restart.
  */
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { colors, fonts } from '../../../../theme/tokens';
 import type { PageCtx } from '../../kit/PagedLab';
+import { useBringLater } from '../../kit/bringIntoView';
 import { WalkAnchor } from '../../../../features/lab/walkthrough/WalkAnchor';
 import { WalkthroughHost } from '../../../../features/lab/walkthrough/WalkthroughHost';
 import { useWalkState } from '../../../../features/lab/walkthrough/useWalkState';
@@ -39,8 +40,7 @@ import { SAFETY_LESSONS, ENVIRONMENTS } from '../data/index';
 import { REQUIRED_INSPECTIONS } from '../units';
 import type { EnvironmentId } from '../labTypes';
 import { WorkflowFigure } from '../art/d_workflow/scene';
-import { environmentById, inspectionUnit, recordInspectionPass } from '../engine/inspection';
-import { SAFETY_SCREEN_GUIDES_D } from '../safetyScreenGuidesD';
+import { SIM_WORDS, STATUS_WORDS, environmentById, inspectionUnit, recordInspectionPass } from '../engine/inspection';
 import { InspectorBrief, InspectorWorkbench, type InspectorLessonLink } from './InspectorWorkbench';
 import { SITE_CHOSEN, practiceEntryAnchor } from './InspectorWalk';
 import { useSafetySession } from './safetySession';
@@ -56,7 +56,9 @@ const NO_SETTERS: WalkSetters = {};
 
 export const INSPECTOR_NUM = 15;
 
-export const STATUS_TAGS = ['Not yet seen', 'Inspected', 'Action chosen', 'Pending qualified confirmation', 'Addressed in the simulation'] as const;
+/** The legend uses the SAME words the object list and the object sheet print (engine STATUS_WORDS / SIM_WORDS):
+ *  one state had three names (pass-1 redo 2026-12-14, S-TXT3-021). */
+export const STATUS_TAGS: readonly string[] = [STATUS_WORDS.unseen, STATUS_WORDS.inspected, STATUS_WORDS.recorded, SIM_WORDS.pending, SIM_WORDS.addressed];
 export const DECISION_TAGS = ['Proceed', 'Correct', 'Hold', 'Emergency'] as const;
 
 export function SafetyInspectorPage({ ctx, lessonPage, walkHost = false }: { ctx: PageCtx; lessonPage?: (num: number) => number | undefined; walkHost?: boolean }) {
@@ -69,6 +71,8 @@ export function SafetyInspectorPage({ ctx, lessonPage, walkHost = false }: { ctx
   const [units, setUnits] = useState<Set<string>>(() => new Set([...(ctx.isDone ? REQUIRED_INSPECTIONS : []), ...(session?.units() ?? [])]));
   const [envId, setEnvId] = useState<EnvironmentId | undefined>(undefined);
   const [attempt, setAttempt] = useState(1);
+  const bringLater = useBringLater();
+  const briefRef = useRef<View>(null);
 
   const cardsRight = ctx.isDone || (CARDS.length > 0 && CARDS.every((c) => isRight(answers, c.id, c.correctId)));
   const inspectionsDone = REQUIRED_INSPECTIONS.every((u) => units.has(u));
@@ -124,7 +128,7 @@ export function SafetyInspectorPage({ ctx, lessonPage, walkHost = false }: { ctx
                 </Text>
               ))}
             </View>
-            <Text style={styles.small}>Each object carries one of these. Inspected is not corrected; pending means controlled for now, waiting for the qualified person.</Text>
+            <Text style={styles.small}>These are the tags a hazard moves through. Inspected is not corrected; pending means controlled for now, waiting for the qualified person.</Text>
           </WalkAnchor>
           <WalkAnchor id="sa.15.decision" style={styles.legendBlock}>
             <Text style={cardStyles.groupHead}>DECISIONS</Text>
@@ -204,6 +208,7 @@ export function SafetyInspectorPage({ ctx, lessonPage, walkHost = false }: { ctx
             })}
           </WalkAnchor>
 
+          <View ref={briefRef} collapsable={false}>
           <WalkAnchor id="sa.15.brief">
             {env ? (
               <InspectorBrief env={env} />
@@ -213,6 +218,7 @@ export function SafetyInspectorPage({ ctx, lessonPage, walkHost = false }: { ctx
               </View>
             )}
           </WalkAnchor>
+          </View>
 
           {env ? (
             <InspectorWorkbench
@@ -227,7 +233,11 @@ export function SafetyInspectorPage({ ctx, lessonPage, walkHost = false }: { ctx
                 if (unit) session?.bank([unit]);
                 setUnits((u) => recordInspectionPass(u, env.id, r).units);
               }}
-              onStartAgain={() => setAttempt((n) => n + 1)}
+              onStartAgain={() => {
+                setAttempt((n) => n + 1);
+                // the debrief the student was reading is gone: back to the brief and the fresh plan
+                bringLater(() => briefRef.current, 'always');
+              }}
               startAgainLabel="START THIS SITE AGAIN"
             />
           ) : (

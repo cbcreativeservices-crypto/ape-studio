@@ -191,7 +191,11 @@ export const PANEL_DEVICE = { x: 236, y: 166, w: 94, h: 40 } as const;
 export const BRAID = { x: 40, y: 182, w: PANEL_DEVICE.x - 40, h: 12 } as const;
 /** The two signal wires, leaving the braid at its left end. */
 export const SIGNAL_WIRES = { x0: 14, y: [185.5, 190.5] as const } as const;
-export const BOARD = { x: 256, y: 186, w: 66, h: 12 } as const;
+// y 180 (was 186): the board sits 2 DU under the top of the chassis's dark
+// inside, which leaves room UNDER it for the SIGNAL REF word, inside the
+// chassis box. At 186 that word lay across the box's bottom edge (pass-1
+// redo, G-ART1-009). The board is a picture only: nothing is wired to it.
+export const BOARD = { x: 256, y: 180, w: 66, h: 12 } as const;
 export const SIGNAL_REF: Pt = { x: 304, y: BOARD.y + BOARD.h / 2 };
 
 /* ── where the drawing's own words sit (DU anchors) ──────────────────────── */
@@ -210,18 +214,23 @@ export const LABEL_AT = {
     N: { x: 92, y: ROW.N - 7 },
     PE: { x: 92, y: ROW.PE - 7 },
   },
-  load: { x: LOAD_X, y: LOAD.y + LOAD.h + 9 },
+  // Left of the load, level with its middle, read right-aligned: its letters
+  // end 4 DU before the load. Under the load it sat on the neutral wire that
+  // leaves the load there (pass-1 redo, G-ART1-005).
+  load: { x: LOAD.x - 4, y: LOAD.y + LOAD.h / 2 },
   device: { x: DEVICE.x + DEVICE.w / 2, y: DEVICE.y + DEVICE.h - 9 },
   fault: { x: FAULT_AT.x + 14, y: FAULT_AT.y + 1 },
   peBreak: { x: (PE_BREAK.a + PE_BREAK.b) / 2, y: ROW.PE + 9 },
   peStop: { x: (PE_STOP_CLASS2 + DEVICE.x) / 2, y: ROW.PE + 9 },
-  /** The STOP WORK plate: over the chassis's lower half. */
-  stopPlate: { x: DEVICE.x + 4, y: 78, w: DEVICE.w - 8, h: 44 } as Rect,
+  /** The STOP WORK plate: over the chassis's lower half, 3 DU under the
+   *  neutral wire's run (y 77, was 78: the plate now carries one more line,
+   *  the chassis's own words, and must still end above the signal panel). */
+  stopPlate: { x: DEVICE.x + 4, y: 77, w: DEVICE.w - 8, h: 44 } as Rect,
   panelTitle: { x: PANEL.x + 6, y: PANEL.y + 7 },
   braid: { x: (BRAID.x + BRAID.x + BRAID.w) / 2, y: BRAID.y - 7 },
   wires: { x: SIGNAL_WIRES.x0, y: BRAID.y + BRAID.h + 8 },
   panelDevice: { x: PANEL_DEVICE.x + PANEL_DEVICE.w / 2, y: PANEL_DEVICE.y + 7 },
-  signalRef: { x: BOARD.x + 2, y: BOARD.y + BOARD.h + 7 },
+  signalRef: { x: BOARD.x + 2, y: BOARD.y + BOARD.h + 6 },
 } as const;
 
 /* ── fitting the box into the screen ─────────────────────────────────────── */

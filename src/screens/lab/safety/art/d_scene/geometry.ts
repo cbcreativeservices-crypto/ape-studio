@@ -49,6 +49,10 @@ const L = '#9a9ca5';
 
 const room = (x: number, y: number, w: number, h: number, obj: Obj = 'room'): Shape => ({ kind: 'rect', x, y, w, h, ...ROOM, obj });
 const lab = (x: number, y: number, text: string, w = 90, color = L): FigLabel => ({ x, y, text, w, fs: 9, color });
+/** The word EXIT beside an exit door in the right wall: it ENDS at x 340,
+ *  just inside the door (art audit S-ART1-003; it used to start 70 units to
+ *  the left of the door, out in the room). */
+const exitLab = (y: number): FigLabel => ({ ...lab(340, y, 'EXIT', 84), align: 'right' });
 
 export const SCENES: Readonly<Record<EnvironmentId, SceneDef>> = {
   // ── Recording studio ─────────────────────────────────────────────────────
@@ -65,7 +69,7 @@ export const SCENES: Readonly<Record<EnvironmentId, SceneDef>> = {
       { kind: 'rect', x: 18, y: 76, w: 10, h: 18, fill: '#1b2a40', stroke: '#6fa8ff', key: 6, obj: 'hp' },
       { kind: 'rect', x: 196, y: 196, w: 34, h: 16, fill: '#1c1e23', stroke: '#5a5f6a', obj: 'rack' },
     ],
-    labels: [lab(18, 18, 'VOCAL BOOTH'), lab(130, 18, 'CONTROL ROOM'), lab(256, 186, 'EXIT', 84), lab(234, 198, 'RACK', 60)],
+    labels: [lab(18, 18, 'VOCAL BOOTH'), lab(130, 18, 'CONTROL ROOM'), exitLab(186), lab(234, 198, 'RACK', 60)],
   },
 
   // ── Theater and live sound ───────────────────────────────────────────────
@@ -84,7 +88,7 @@ export const SCENES: Readonly<Record<EnvironmentId, SceneDef>> = {
       { kind: 'rect', x: 70, y: 180, w: 10, h: 10, fill: '#ffc64d', stroke: '#ffe29a', key: 7, obj: 'lamp' },
       { kind: 'rect', x: 40, y: 230, w: 266, h: 24, ...SEATS, obj: 'seats' },
     ],
-    labels: [lab(46, 22, 'STAGE'), lab(232, 210, 'PIT', 60), lab(46, 236, 'HOUSE'), lab(256, 158, 'EXIT', 84)],
+    labels: [lab(46, 22, 'STAGE'), lab(232, 210, 'PIT', 60), lab(46, 236, 'HOUSE'), exitLab(158)],
   },
 
   // ── House of worship ─────────────────────────────────────────────────────
@@ -102,7 +106,7 @@ export const SCENES: Readonly<Record<EnvironmentId, SceneDef>> = {
       { kind: 'line', d: 'M84 96 V176', color: '#9a9ca5', width: 3, dash: true, key: 6, obj: 'channel' },
       { kind: 'rect', x: 256, y: 160, w: 84, h: 52, fill: '#141a14', stroke: '#3e4a3e', dash: true, obj: 'rug' },
     ],
-    labels: [lab(116, 20, 'STAGE'), lab(18, 242, 'STORAGE', 54), lab(256, 120, 'EXIT', 84), lab(260, 214, 'CHILDREN’S AREA', 84)],
+    labels: [lab(116, 20, 'STAGE'), lab(18, 242, 'STORAGE', 54), exitLab(120), lab(260, 214, 'CHILDREN’S AREA', 84)],
   },
 
   // ── Corporate AV ─────────────────────────────────────────────────────────
@@ -122,7 +126,7 @@ export const SCENES: Readonly<Record<EnvironmentId, SceneDef>> = {
       { kind: 'rect', x: 96, y: 16, w: 20, h: 14, fill: '#2b2418', stroke: '#ffc64d', key: 6, obj: 'panel' },
       { kind: 'rect', x: 302, y: 230, w: 36, h: 8, fill: '#3a2a14', stroke: '#ff8a1e', key: 7, obj: 'protector' },
     ],
-    labels: [lab(136, 20, 'STAGE'), lab(256, 116, 'EXIT', 84), lab(20, 200, 'REGISTRATION'), lab(262, 242, 'SERVICE', 46)],
+    labels: [lab(136, 20, 'STAGE'), exitLab(122), lab(20, 200, 'REGISTRATION'), lab(262, 242, 'SERVICE', 46)],
   },
 
   // ── Outdoor festival ─────────────────────────────────────────────────────
@@ -138,7 +142,7 @@ export const SCENES: Readonly<Record<EnvironmentId, SceneDef>> = {
       { kind: 'rect', x: 236, y: 214, w: 74, h: 38, fill: '#14201a', stroke: '#5bff85', dash: true, key: 6, obj: 'rest' },
       { kind: 'arrow', x1: 18, y1: 74, x2: 60, y2: 74, color: '#6fa8ff', key: 7 },
     ],
-    labels: [lab(166, 140, 'STAGE'), lab(244, 20, 'FOH', 40), lab(72, 124, 'TENT', 50), lab(18, 186, 'SHELTER', 60), lab(242, 200, 'REST AREA', 80), lab(18, 80, 'STORM', 50)],
+    labels: [lab(166, 159, 'STAGE'), lab(244, 20, 'FOH', 40), lab(72, 124, 'TENT', 50), lab(18, 186, 'SHELTER', 60), lab(270, 200, 'REST AREA', 80), lab(18, 80, 'STORM', 50)],
   },
 
   // ── Home studio and podcast ──────────────────────────────────────────────
@@ -187,7 +191,7 @@ export const SCENES: Readonly<Record<EnvironmentId, SceneDef>> = {
       { kind: 'rect', x: 48, y: 210, w: 92, h: 42, fill: '#16181d', stroke: '#9a9ca5', dash: true, key: 6 },
       { kind: 'rect', x: 20, y: 20, w: 44, h: 20, fill: '#1c1e23', stroke: '#e6e6e6', key: 7, obj: 'van' },
     ],
-    labels: [lab(18, 132, 'STAGE DOOR', 70), lab(244, 30, 'LIFT TRUCK', 60), lab(270, 214, 'WALK', 40), lab(112, 136, 'RAMP', 40), lab(296, 204, 'DOCK', 50), lab(54, 196, 'STAGING', 80)],
+    labels: [lab(18, 150, 'STAGE DOOR', 70), lab(244, 30, 'LIFT TRUCK', 60), lab(270, 214, 'WALK', 40), lab(112, 132, 'RAMP', 40), lab(304, 204, 'DOCK', 40), lab(54, 196, 'STAGING', 80)],
   },
 };
 

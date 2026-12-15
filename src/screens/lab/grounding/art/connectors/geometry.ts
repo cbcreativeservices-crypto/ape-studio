@@ -107,7 +107,9 @@ export const LABELS: readonly FigLabel[] = [
 
   { x: 300, y: 8, text: 'LOCKING CONNECTOR', fs: 10, color: INK.title, align: 'center', w: 112 },
   { x: 300, y: 22, text: 'mating face', fs: 9.5, color: INK.muted, align: 'center', w: 110, face: 'body' },
-  { x: 300, y: 72, text: 'PE', fs: 9.5, color: INK.PE, align: 'center', w: 24, face: 'bold' },
+  // 3 units lower than it was (72): the PE blade's bent tip ended about 1.5 pt from the top right of these
+  // letters, and on a 320 pt wide phone (larger words) they met. Pass-1 redo G-ART2-020.
+  { x: 300, y: 75, text: 'PE', fs: 9.5, color: INK.PE, align: 'center', w: 24, face: 'bold' },
   { x: 300, y: 117, text: 'L / N', fs: 10, color: INK.text, align: 'center', w: 60, face: 'bold' },
 
   { x: 60, y: 154, text: 'CLASS II MARK', fs: 10, color: INK.title, align: 'center', w: 110 },

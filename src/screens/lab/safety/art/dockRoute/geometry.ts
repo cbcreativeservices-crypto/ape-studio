@@ -59,7 +59,8 @@ export const LABELS: readonly FigLabel[] = [
   { x: 84, y: 51, text: 'CORRIDOR', fs: 9, color: SA_INK.muted, align: 'center', w: 52 },
   { x: 14, y: 95, text: 'CASE: WOBBLY CASTER', fs: 9, color: '#ffd0c8', align: 'left', w: 94, face: 'bold' },
   { x: 114, y: 50, text: 'PEDESTRIAN LANE', fs: 9, color: SA_INK.ok, align: 'left', w: 90 },
-  { x: 236, y: 72, text: 'DOWNHILL PATH', fs: 9, color: '#ffb3a8', align: 'center', w: 66, face: 'bold' },
+  // y 67: the second line (PATH) stays above the pedestrian lane's lower border at y 92 (S-ART2-034)
+  { x: 236, y: 67, text: 'DOWNHILL PATH', fs: 9, color: '#ffb3a8', align: 'center', w: 66, face: 'bold' },
   { x: 156, y: 76, text: 'CREW', fs: 9, color: SA_INK.crew, align: 'left', w: 40 },
   { x: 282, y: 112, text: 'CREW', fs: 9, color: SA_INK.crew, align: 'center', w: 36 },
   { x: 114, y: 110, text: 'LIFT-TRUCK LANE', fs: 9, color: SA_INK.vehicle, align: 'left', w: 80 },
@@ -82,5 +83,5 @@ export const KEY_SWATCHES: readonly KeySwatch[] = [
   { kind: 'box', fill: '#9a9ea8', stroke: '#c9ccd2', text: 'TRUCK', textColor: '#111215' },
   { kind: 'box', fill: '#41444c', stroke: SA_INK.stop, text: 'CASE' },
   { kind: 'arrow', color: SA_INK.stop },
-  { kind: 'letter', text: 'OP', color: SA_INK.lead },
+  { kind: 'dots', color: SA_INK.lead, fill: true },
 ];

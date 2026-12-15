@@ -180,7 +180,6 @@ function Drawing() {
       <Stroke d={ALT_ROUTE} color={ROUTE_GREEN} w={1.8} dash={[5, 3.5]} />
       <RouteArrow x={66} y={183} dx={-1} dy={0} />
       <RouteArrow x={36} y={160} dx={0} dy={-1} />
-      <RouteArrow x={22} y={140} dx={-1} dy={0} />
 
       {/* lettered markers */}
       {MARKERS.map((m) => (

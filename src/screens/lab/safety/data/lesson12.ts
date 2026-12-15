@@ -24,7 +24,7 @@ export const SAFETY_LESSON_12: SafetyLessonDef = {
     'Outdoors, the weather can turn a normal show into an emergency. This lesson follows one fictional festival day and practices the decisions that keep people out of harm\'s way.',
   points: [
     'Check the event\'s weather plan early: who makes the call, what the action thresholds are (the wind speeds and weather events at which the plan says to stop or act), and where the shelter and evacuation routes go. Weather monitoring and the plan are set before the gates open.',
-    'Lightning: stop work and move people to substantial shelter as the site plan directs: an enclosed building or a hard-topped vehicle, not a tent, an open-sided shelter or the stage. Stay sheltered at least 30 minutes after the last thunder, and restart the wait if it thunders again.',
+    'Lightning: stop work and move people to substantial shelter as the site plan directs: an enclosed building or a hard-topped vehicle, not a tent, an open-sided shelter or the stage. Stay sheltered for the wait the event plan sets, commonly at least 30 minutes after the last thunder, and restart the wait if it thunders again.',
     'Wind limits come from the event\'s approved plan and the equipment\'s limits; there is no one wind number for every stage or stand. Never send people up or out to dismantle gear in dangerous weather.',
     'Rain near power: do not touch wet, energized gear. Hold work on that feed and have an authorized person isolate it (cut off its power) by the proper means.',
     'Heat: plan shade, rest, water and task rotation. Confusion or slurred speech in the heat can mean heat stroke, a medical emergency: call emergency services and start cooling while help comes.',
@@ -32,7 +32,7 @@ export const SAFETY_LESSON_12: SafetyLessonDef = {
   ],
   figure: {
     caption:
-      'A festival site plan with the stage, mix tent, power distribution, crew area, a substantial shelter building and the vehicle lot, beside a timeline from setup to evening. A weather panel shows the fictional forecast, wind against the plan\'s action threshold, and the thunder clock. No live weather is used.',
+      'A festival site plan with the stage, mix tent, power distribution, crew canopy, a substantial shelter building and the vehicle lot, above a timeline from setup to evening. A weather panel shows the fictional forecast, wind against the plan\'s action threshold, and the thunder clock.',
     key: [
       'Timeline step',
       'Weather panel (fictional)',
@@ -47,7 +47,7 @@ export const SAFETY_LESSON_12: SafetyLessonDef = {
     kind: 'cards',
     unit: 's12_task',
     intro:
-      'One fictional festival day, in order. Move the clock forward with the buttons; nothing here is timed. At each step, choose the decision that protects people. The event plan, not the show schedule, sets the limits.',
+      'One fictional festival day, in order. Tap LATER to move the clock forward; nothing here is timed. At each step, choose the decision that protects people. The event plan, not the show schedule, sets the limits.',
     cards: [
       {
         id: 's12_card_forecast',
@@ -210,7 +210,7 @@ export const SAFETY_LESSON_12: SafetyLessonDef = {
           {
             id: 'c_ignore',
             text: 'Leave it on; the show will restart soon',
-            why: 'Water on energized gear is a hazard now and when work restarts. It needs a hold and a check.',
+            why: 'Water on energized gear can shock anyone who touches it or stands in the water around it, now and when work restarts. It needs a hold and a check.',
           },
         ],
         correctId: 'b_hold',
@@ -218,15 +218,16 @@ export const SAFETY_LESSON_12: SafetyLessonDef = {
       {
         id: 's12_card_thunder_again',
         title: '4:10 p.m. Thunder again',
+        critical: true,
         details: [
-          'Everyone is sheltered. The thunder clock reads 20 minutes since the last thunder.',
+          'Everyone is sheltered. Twenty minutes had passed since the last thunder.',
           'Then there is another rumble.',
         ],
         choices: [
           {
             id: 'a_ten',
             text: 'Ten more minutes, then go back out',
-            why: 'The new thunder resets the wait. The 30 minutes start again from the latest thunder.',
+            why: 'The new thunder resets the wait: this plan\'s 30 minutes start again from the latest thunder. Going back out early puts people in the open while lightning can still strike them.',
           },
           {
             id: 'b_reset',
@@ -236,7 +237,7 @@ export const SAFETY_LESSON_12: SafetyLessonDef = {
           {
             id: 'c_now',
             text: 'Go back now; it sounds far away',
-            why: 'Distant thunder still means lightning can reach you. Stay sheltered and restart the wait.',
+            why: 'Thunder you can hear, even far away, means lightning can still strike people in the open. Stay sheltered and restart the wait.',
           },
         ],
         correctId: 'b_reset',
@@ -263,7 +264,7 @@ export const SAFETY_LESSON_12: SafetyLessonDef = {
           {
             id: 'c_sound',
             text: 'Start a quick line check (testing each input) while the power and stage are being checked',
-            why: 'Powering up wet gear before it is checked puts people at risk. Nothing restarts until the plan is satisfied.',
+            why: 'Powering up wet gear before it is checked can give someone an electric shock. Nothing restarts until the plan is satisfied.',
           },
         ],
         correctId: 'b_verify',
@@ -326,7 +327,7 @@ export const SAFETY_LESSON_12: SafetyLessonDef = {
         },
         {
           id: 'b_thirty',
-          text: 'At least 30 minutes after this latest thunder, and only with the decision-maker\'s all-clear',
+          text: 'After the wait the event plan sets, commonly at least 30 minutes from this latest thunder, and only with the decision-maker\'s all-clear',
           why: 'Right. Each thunder restarts the wait, and the plan may require longer.',
         },
         {
@@ -364,7 +365,7 @@ export const SAFETY_LESSON_12: SafetyLessonDef = {
   takeaway: 'The show does not outrank weather, structural limits or health.',
   // Exact live glossary names only (verified later; unverified names are dropped).
   // Exact live glossary names only (Comp A check 2026-11-29 + cable lab list 2026-08-15); unverified names dropped.
-  glossary: ['GFCI'],
+  glossary: [],
   details: [
     {
       title: 'Fog, haze and smoke effects',
@@ -389,12 +390,12 @@ export const SAFETY_LESSON_12: SafetyLessonDef = {
     {
       id: 't_timeline',
       anchor: 'sa.12.timeline',
-      says: 'One fictional festival day, from setup to evening. Move the clock forward with the buttons. Nothing is timed.',
+      says: 'One fictional festival day, from setup to evening. Tap LATER to move the clock forward. Nothing is timed.',
     },
     {
       id: 't_key',
       anchor: 'sa.12.key',
-      says: 'The key names the timeline step, weather panel, wind threshold, thunder clock, shelters and stop-work symbol.',
+      says: 'The key names the timeline step, weather panel, wind threshold, thunder clock, shelters and stop-work symbol. That symbol marks a step where a wrong answer is a safety failure.',
     },
     {
       id: 't_weather',
@@ -450,7 +451,7 @@ export const SAFETY_LESSON_12: SafetyLessonDef = {
       id: 'open_thunder_again',
       anchor: ['sa.12.timeline', 'sa.12.thunder_clock'],
       do: 'Open “4:10 p.m. Thunder again”.',
-      notice: 'The thunder clock read 20 minutes. With the new thunder it starts again from zero.',
+      notice: 'Twenty minutes had passed since the last thunder. With the new thunder, the thunder clock goes back to 0.',
       why: 'Each new thunder restarts the 30-minute wait.',
       target: { control: 'card', value: 's12_card_thunder_again' },
       showMe: false,

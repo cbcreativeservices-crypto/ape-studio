@@ -150,7 +150,7 @@ describe('1. inspection scoring', () => {
     assert.deepEqual(r.pending, ['damaged_lead']);
     const out = r.outcomes.find((x) => x.id === 'damaged_lead')!;
     assert.equal(out.state, 'pending');
-    assert.equal(SIM_WORDS[out.state], 'Held — pending qualified confirmation');
+    assert.equal(SIM_WORDS[out.state], 'Held: pending qualified confirmation');
   });
 
   it('≥ 80% of the non-critical hazards: 4 of 5 passes, 3 of 5 fails', () => {

@@ -32,7 +32,7 @@ import { Body, Knob, Led, MAT, Recess, Screw } from '../../../grounding/art/shar
 import { FigLabels, FigureCanvas, figFont } from '../../../grounding/pages/DecisionCards';
 import { FigWords } from '../figureWords';
 import type { InspectEnvironment, InspectObject } from '../../labTypes';
-import { markerShown, objectA11yLabel, objectLetter, type InspectMode, type ObjectStatus } from '../../engine/inspection';
+import { STATUS_WORDS, markerShown, objectA11yLabel, objectLetter, type InspectMode, type ObjectStatus } from '../../engine/inspection';
 import { AisleRunner, CableProtector, Console, ExitDoor, RampTop, Room, RoadCase, SMAT, SeatRow, StageDeck, TruckTop } from '../sharedA/objects';
 import { SpeakerOnStandTop } from '../sharedA/gear';
 import { BOX, SCENES, keySwatches, objectPoint, type Shape } from './geometry';
@@ -725,6 +725,19 @@ function LineView({ s }: { s: LineShape }) {
       {s.dash ? <DashPathEffect intervals={[6, 4]} /> : null}
     </Path>
   );
+  // A cord bends, so `ends` (one straight run only) cannot read it: draw it
+  // from its own path, before the straight-line objects (art audit S-ART1-012).
+  if (s.obj === 'cord') {
+    return (
+      <Group>
+        <Group transform={[{ translateX: 0.4 }, { translateY: 0.8 }]}>
+          <Path path={s.d} style="stroke" strokeWidth={s.width + 1} color="rgba(0,0,0,0.5)" strokeJoin="round" />
+        </Group>
+        <Path path={s.d} style="stroke" strokeWidth={s.width + 0.6} color="#3a1a06" strokeJoin="round" />
+        <Path path={s.d} style="stroke" strokeWidth={s.width} color={s.color} strokeJoin="round" />
+      </Group>
+    );
+  }
   if (!e || !s.obj) return plain;
   const vertical = e.x1 === e.x2;
   const len = vertical ? Math.abs(e.y2 - e.y1) : Math.abs(e.x2 - e.x1);
@@ -828,16 +841,6 @@ function LineView({ s }: { s: LineShape }) {
         </Group>
       );
     }
-    case 'cord':
-      return (
-        <Group>
-          <Group transform={[{ translateX: 0.4 }, { translateY: 0.8 }]}>
-            <Path path={s.d} style="stroke" strokeWidth={s.width + 1} color="rgba(0,0,0,0.5)" strokeJoin="round" />
-          </Group>
-          <Path path={s.d} style="stroke" strokeWidth={s.width + 0.6} color="#3a1a06" strokeJoin="round" />
-          <Path path={s.d} style="stroke" strokeWidth={s.width} color={s.color} strokeJoin="round" />
-        </Group>
-      );
     default:
       return plain;
   }
@@ -862,8 +865,13 @@ const BADGE_LOOK: Readonly<Record<ObjectStatus, { bg: string; border: string; te
 };
 
 /** The plan's own marks, in the KEY too (a symbol drawing carries its key):
- *  the lettered object badge always, the "!" only where it is drawn (guided). */
+ *  the lettered object badge always, its two blue looks under it in the
+ *  list's own status words (art audit S-ART1-009), and the "!" only where it
+ *  is drawn (guided). */
 const KEY_LETTER = 'Object, lettered as in the list (tap it to inspect)';
+const KEY_INSPECTED = STATUS_WORDS.inspected;
+const KEY_RECORDED = STATUS_WORDS.recorded;
+const badgeSwatch = (st: ObjectStatus) => ({ kind: 'box' as const, fill: BADGE_LOOK[st].bg, stroke: BADGE_LOOK[st].border, text: 'A', textColor: BADGE_LOOK[st].text });
 const KEY_MARKED = 'Marked hazard (guided practice only)';
 
 export function InspectSceneFigure({
@@ -892,10 +900,12 @@ export function InspectSceneFigure({
       box={BOX}
       figureAnchor={figureAnchor}
       keyAnchor={keyAnchor}
-      keyItems={[...env.figure.key, KEY_LETTER, ...(mode === 'guided' ? [KEY_MARKED] : [])]}
+      keyItems={[...env.figure.key, KEY_LETTER, KEY_INSPECTED, KEY_RECORDED, ...(mode === 'guided' ? [KEY_MARKED] : [])]}
       swatches={[
         ...keySwatches(env.id, env.figure.key.length),
-        { kind: 'box', fill: BADGE_LOOK.unseen.bg, stroke: BADGE_LOOK.unseen.border, text: 'A', textColor: BADGE_LOOK.unseen.text },
+        badgeSwatch('unseen'),
+        badgeSwatch('inspected'),
+        badgeSwatch('recorded'),
         ...(mode === 'guided' ? [{ kind: 'chip' as const, text: '!', color: '#ffc64d' }] : []),
       ]}
       a11yLabel={`${env.figure.caption} Objects are lettered on the plan; the list below names each one.`}

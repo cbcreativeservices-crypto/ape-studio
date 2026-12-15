@@ -25,7 +25,7 @@ import { StageDeck } from '../sharedA/objects';
 import { BFigure, Panel, StopMark } from '../b_common/BFigure';
 import { Tube } from '../b_common/kit';
 import {
-  BOX, CLOCK, KEY_SWATCHES, LABELS, LINE, MARK_CLOCK, MARK_SHELTER, MARK_WEATHER, NOT_SHELTER, PLACES, SHELTER_GREEN, SITE, TICK, WIND, WIND_RED, WX, stepLabels, tickX, weatherAt, windFill,
+  BOX, CLOCK, KEY_SWATCHES, LABELS, LINE, MARK_CLOCK, MARK_SHELTER, MARK_WEATHER, NOT_SHELTER, PLACES, SHELTER_GREEN, SITE, TICK, WIND, WIND_RED, WX, stepLabels, stepWords, tickX, weatherAt, windFill,
 } from './geometry';
 
 type Place = (typeof PLACES)[number];
@@ -227,8 +227,8 @@ function Sky({ over }: { over: boolean }) {
   );
 }
 
-function Drawing({ cards, openIdx }: { cards: readonly DecisionCard[]; openIdx: number }) {
-  const w = weatherAt(openIdx >= 0 ? cards[openIdx]?.id : undefined);
+function Drawing({ cards, openIdx, thunderAgainRight }: { cards: readonly DecisionCard[]; openIdx: number; thunderAgainRight: boolean }) {
+  const w = weatherAt(openIdx >= 0 ? cards[openIdx]?.id : undefined, thunderAgainRight);
   const arc = w.minutes !== null ? clockArc(w.minutes) : '';
   const tx = WIND.x + WIND.w * WIND.threshold;
   let ticks = '';
@@ -313,8 +313,24 @@ function Drawing({ cards, openIdx }: { cards: readonly DecisionCard[]; openIdx: 
   );
 }
 
-export function FestivalFigure({ keyItems, a11yLabel, cards, openId }: { keyItems: readonly string[]; a11yLabel: string; cards: readonly DecisionCard[]; openId?: string }) {
+export function FestivalFigure({
+  keyItems,
+  a11yLabel,
+  cards,
+  openId,
+  thunderAgainRight = true,
+}: {
+  keyItems: readonly string[];
+  a11yLabel: string;
+  cards: readonly DecisionCard[];
+  openId?: string;
+  /** Whether the "Thunder again" card is answered right. Until it is, that
+   *  step's clock reads 20 MIN (what the card says), then BACK TO 0. Left out,
+   *  the step reads BACK TO 0 as before. */
+  thunderAgainRight?: boolean;
+}) {
   const openIdx = openId ? cards.findIndex((c) => c.id === openId) : -1;
+  const titles = cards.map((c) => c.title);
   return (
     <BFigure
       num={12}
@@ -323,9 +339,9 @@ export function FestivalFigure({ keyItems, a11yLabel, cards, openId }: { keyItem
       keyAnchor="sa.12.key"
       keyItems={keyItems}
       swatches={KEY_SWATCHES}
-      a11yLabel={a11yLabel}
-      draw={() => <Drawing cards={cards} openIdx={openIdx} />}
-      labels={[...LABELS, ...stepLabels(cards.map((c) => c.title), openIdx, openId)]}
+      a11yLabel={`${a11yLabel}${stepWords(titles, openIdx, openId, thunderAgainRight)}`}
+      draw={() => <Drawing cards={cards} openIdx={openIdx} thunderAgainRight={thunderAgainRight} />}
+      labels={[...LABELS, ...stepLabels(titles, openIdx, openId, thunderAgainRight)]}
       marks={[
         { id: 'sa.12.weather', ...MARK_WEATHER },
         { id: 'sa.12.thunder_clock', ...MARK_CLOCK },

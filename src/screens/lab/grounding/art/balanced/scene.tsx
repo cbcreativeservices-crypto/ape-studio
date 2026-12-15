@@ -42,6 +42,7 @@ import {
   RX_IN,
   RX_OUT,
   TRS,
+  MONO_DIGIT,
   XLR,
   XLR_PIN_R,
   fitBox,
@@ -51,7 +52,9 @@ import {
   toScreen,
   tracePathD,
   valueY,
+  xlrHeadW,
   xlrPin,
+  xlrPinNumbers,
   type Pt,
   type Rect as R,
 } from './geometry';
@@ -131,8 +134,25 @@ const PANEL_TITLES_SHORT: Readonly<Record<SourceType, { vp: string; vm: string }
   impedance_balanced: { vp: 'V+ · s + n', vm: 'V− · n (NO SIGNAL)' },
   unbalanced: { vp: 'SIGNAL · s + n', vm: '− INPUT · RETURN (0)' },
 };
-/** A label's printed width (pt), estimated on the safe side. */
-const labelW = (text: string, fs: number): number => text.length * (fs * 0.55 + 0.5);
+/** A label's printed width (pt), estimated on the safe side: 0.45 em a
+ *  character plus its 0.5 pt letter spacing. The drawing's own labels measure
+ *  0.38 to 0.44 em a character in this face, so the guess is 2 to 20 % over.
+ *  (It was 0.55 em: 22 to 44 % over, which put the short titles on a 360 or
+ *  375 pt wide phone that has room for the full ones. Pass-1 redo, G-ART1-008.) */
+const labelW = (text: string, fs: number): number => text.length * (fs * 0.45 + 0.5);
+
+/** A panel title on its own dark backing, so a peak of the trace (the same
+ *  color as its title) never runs through the letters (pass-1 redo,
+ *  G-ART1-010). The backing is as wide as the words, never the whole panel. */
+function TitleLbl({ x, y, fs, color, width, children }: { x: number; y: number; fs: number; color: string; width: number; children: string }) {
+  return (
+    <View pointerEvents="none" style={[styles.titleBack, { left: x - 3, top: y - fs * 0.72, maxWidth: width + 6 }]}>
+      <Text {...fitValue(fs)} style={{ color, fontFamily: fonts.oswaldMedium, fontSize: fs, lineHeight: fs * 1.35, letterSpacing: 0.5 }}>
+        {children}
+      </Text>
+    </View>
+  );
+}
 
 function BalancedScene({ w, h, ts, st }: { w: number; h: number; ts: number; st: BalancedStageState }) {
   const fit = useMemo(() => fitBox({ x: 0, y: 0, w, h }, 5 * ts), [w, h, ts]);
@@ -163,8 +183,11 @@ function BalancedScene({ w, h, ts, st }: { w: number; h: number; ts: number; st:
   const panelW = PANEL_VP.w * fit.s - 8;
   const roomy = labelW(fullTitles.vp, fs) <= panelW && labelW(fullTitles.vm, fs) <= panelW;
   const titles = roomy ? fullTitles : { vp: PANEL_TITLES_SHORT[st.source].vp + extra, vm: PANEL_TITLES_SHORT[st.source].vm };
-  // TIP (12 DU) and RING (12 DU) sit 16 DU apart: the words need room.
-  const trsWords = labelW('RING', 9 * ts) + labelW('TIP', 9 * ts) <= 2 * 16 * fit.s - 4;
+  // TIP (12 DU) and RING (12 DU) sit 16 DU apart: the words need room. 8 pt
+  // of air × the text scale (it was a fixed 4 with the wider width guess):
+  // about 4 pt between TIP and RING at the scale where the words first show
+  // (1.25), never run together, and the same choice at every zoom step.
+  const trsWords = labelW('RING', 9 * ts) + labelW('TIP', 9 * ts) <= 2 * 16 * fit.s - 8 * ts;
   const outFull = unbal ? 'OUTPUT · s + n (DASHED: s ALONE)' : 'OUTPUT = V+ − V− (DASHED: s ALONE)';
   const outTitle = labelW(outFull, fs) <= panelW ? outFull : unbal ? 'OUT · s + n (DASHED: s)' : 'OUT = V+ − V− (DASHED: s)';
   return (
@@ -196,15 +219,15 @@ function BalancedScene({ w, h, ts, st }: { w: number; h: number; ts: number; st:
       </Canvas>
 
       {/* panel titles */}
-      <Lbl x={S(LABEL_AT.panelTitle(PANEL_VP)).x} y={S(LABEL_AT.panelTitle(PANEL_VP)).y} fs={fs} color={INK.plus} align="left" width={panelW}>
+      <TitleLbl x={S(LABEL_AT.panelTitle(PANEL_VP)).x} y={S(LABEL_AT.panelTitle(PANEL_VP)).y} fs={fs} color={INK.plus} width={panelW}>
         {titles.vp}
-      </Lbl>
-      <Lbl x={S(LABEL_AT.panelTitle(PANEL_VM)).x} y={S(LABEL_AT.panelTitle(PANEL_VM)).y} fs={fs} color={INK.minus} align="left" width={panelW}>
+      </TitleLbl>
+      <TitleLbl x={S(LABEL_AT.panelTitle(PANEL_VM)).x} y={S(LABEL_AT.panelTitle(PANEL_VM)).y} fs={fs} color={INK.minus} width={panelW}>
         {titles.vm}
-      </Lbl>
-      <Lbl x={S(LABEL_AT.panelTitle(PANEL_OUT)).x} y={S(LABEL_AT.panelTitle(PANEL_OUT)).y} fs={fs} color={INK.out} align="left" width={panelW}>
+      </TitleLbl>
+      <TitleLbl x={S(LABEL_AT.panelTitle(PANEL_OUT)).x} y={S(LABEL_AT.panelTitle(PANEL_OUT)).y} fs={fs} color={INK.out} width={panelW}>
         {outTitle}
-      </Lbl>
+      </TitleLbl>
       <Lbl x={S(LABEL_AT.receiver).x} y={S(LABEL_AT.receiver).y} fs={fs} color={INK.print} align="left" width={(PANEL_OUT.x + PANEL_OUT.w - LABEL_AT.receiver.x) * fit.s}>
         {labelW('DIFFERENTIAL RECEIVER', fs) <= (PANEL_OUT.x + PANEL_OUT.w - LABEL_AT.receiver.x) * fit.s ? 'DIFFERENTIAL RECEIVER' : 'DIFF. RECEIVER'}
       </Lbl>
@@ -224,14 +247,19 @@ function BalancedScene({ w, h, ts, st }: { w: number; h: number; ts: number; st:
       ))}
 
       {/* the cable column */}
-      <Lbl x={S(LABEL_AT.xlrHead).x} y={S(LABEL_AT.xlrHead).y} fs={fs} color={INK.print} width={Math.min(96 * fit.s + 16, 2 * (S({ x: PANEL_VP.x - 2, y: 0 }).x - S({ x: XLR.cx, y: 0 }).x))} wrap>
-        {`XLR ${XLR_VIEW}`}
+      {/* The head is centered under the face, so its box may reach no further
+          left than the glass's edge (2 pt in): on a phone it then takes two
+          lines, "XLR MALE ·" over "PIN SIDE" (the no-break space keeps those
+          two words together). Its first letter was cut off at 360 to 393 pt
+          wide (pass-1 redo, G-ART1-001). */}
+      <Lbl x={S(LABEL_AT.xlrHead).x} y={S(LABEL_AT.xlrHead).y} fs={fs} color={INK.print} width={xlrHeadW(fit)} wrap>
+        {`XLR ${XLR_VIEW}`.replace('PIN SIDE', 'PIN\u00a0SIDE')}
       </Lbl>
-      {XLR_PINS.map((p) => {
-        const c = S(xlrPin(p.x, p.y));
+      {xlrPinNumbers(XLR_PINS, fit.s, 9 * ts).map((n) => {
+        const c = S({ x: XLR.cx, y: XLR.cy });
         return (
-          <Lbl key={p.pin} x={c.x} y={c.y + (XLR_PIN_R + 5) * fit.s} fs={9 * ts} color={p.pin === 1 ? INK.dim : p.pin === 2 ? INK.plus : INK.minus} face="mono" width={14 * ts}>
-            {String(p.pin)}
+          <Lbl key={n.pin} x={c.x + n.dx} y={c.y + n.dy + MONO_DIGIT.lblY * 9 * ts} fs={9 * ts} color={n.pin === 1 ? INK.dim : n.pin === 2 ? INK.plus : INK.minus} face="mono" width={14 * ts}>
+            {String(n.pin)}
           </Lbl>
         );
       })}
@@ -531,5 +559,6 @@ function Swatch({ i, r }: { i: number; r: KR }): ReactNode {
 const styles = StyleSheet.create({
   spot: { position: 'absolute' },
   refused: { position: 'absolute', paddingHorizontal: 6, paddingVertical: 3, backgroundColor: 'rgba(40,10,8,0.9)', borderRadius: 4 },
+  titleBack: { position: 'absolute', paddingHorizontal: 3, borderRadius: 3, backgroundColor: 'rgba(11,12,15,0.6)' },
   refusedText: { color: '#ffd0a6', fontFamily: fonts.barlowMedium },
 });

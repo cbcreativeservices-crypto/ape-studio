@@ -19,7 +19,7 @@ import { INK } from '../../../grounding/art/figureKey/types';
 import { BFigure, Badge, Panel } from '../b_common/BFigure';
 import { Tube } from '../b_common/kit';
 import {
-  BOX, CHOICE_Y, KEY_SWATCHES, LABELS, LOOP, LOOP_GREEN, LOOP_STEPS, MARK_LOOP, PARTS, PART_COLORS, PART_STEP, PART_Y0, REPLY, REQUEST_BLUE, ROLE, SPEECH, loopPoint, requestLabels,
+  BOX, CHOICE_Y, KEY_SWATCHES, LABELS, LOOP, LOOP_GREEN, LOOP_STEPS, MARK_LOOP, PARTS, PART_COLORS, PART_STEP, PART_Y0, REPLY, REQUEST_BLUE, ROLE, SPEECH, loopPoint, requestLabels, requestWords,
 } from './geometry';
 
 /** An arc of the loop from one step to the next (clockwise), ending in an arrowhead. */
@@ -157,7 +157,7 @@ export function ConversationFigure({ keyItems, a11yLabel, openId, critical }: { 
       keyAnchor="sa.13.key"
       keyItems={keyItems}
       swatches={KEY_SWATCHES}
-      a11yLabel={a11yLabel}
+      a11yLabel={`${a11yLabel}${requestWords(openId)}`}
       draw={() => <Drawing critical={critical} />}
       labels={[...LABELS, ...requestLabels(openId)]}
       marks={[{ id: 'sa.13.loop', ...MARK_LOOP }]}

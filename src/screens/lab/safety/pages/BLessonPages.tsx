@@ -22,12 +22,11 @@ import { SAFETY_LESSON_11 } from '../data/lesson11';
 import { SAFETY_LESSON_12 } from '../data/lesson12';
 import { SAFETY_LESSON_13 } from '../data/lesson13';
 import { SAFETY_LESSON_14 } from '../data/lesson14';
-import { SAFETY_SCREEN_GUIDES_B } from '../safetyScreenGuidesB';
 import { ScenesFigure } from '../art/b_scenes/scene';
 import { ItemsFigure } from '../art/b_items/scene';
 import { ErgoFigure } from '../art/b_ergo/scene';
 import { FestivalFigure } from '../art/b_festival/scene';
-import { halfOf, timeOf } from '../art/b_festival/geometry';
+import { halfOf, THUNDER_AGAIN_CARD, timeOf } from '../art/b_festival/geometry';
 import { ConversationFigure } from '../art/b_conversation/scene';
 import { TheaterMapFigure } from '../art/b_theater/scene';
 import { isRight } from '../../grounding/pages/DecisionCards';
@@ -39,34 +38,37 @@ const right = (answers: Parameters<typeof isRight>[0], id: string) => {
   return !!c && isRight(answers, c.id, c.correctId);
 };
 
+/** Is this card of a Group B lesson answered right? (The drawing shows a cue, a tag or a reading only then.) */
+const rightIn = (lesson: Parameters<typeof lessonCards>[0], answers: Parameters<typeof isRight>[0], id: string) => {
+  const c = [...lessonCards(lesson)].find((x) => x.id === id);
+  return !!c && isRight(answers, c.id, c.correctId);
+};
+
 export const SafetyLesson09Page = makeBLessonPage({
   lesson: SAFETY_LESSON_09,
   layout: B09_LAYOUT,
-  guide: SAFETY_SCREEN_GUIDES_B.s09_heights_rigging,
   listHead: 'SCENES AND THE TASK CARD · OPEN ONE',
   pickPrompt: 'Tap a scene on the drawing, or open a card from this list, to read the situation.',
   detailsHead: 'THE SCENE',
   figure: ({ openId, onOpen, answers }) => (
-    <ScenesFigure keyItems={SAFETY_LESSON_09.figure.key} a11yLabel={SAFETY_LESSON_09.figure.caption} answers={answers} openId={openId} onOpen={onOpen} />
+    <ScenesFigure keyItems={SAFETY_LESSON_09.figure.key} a11yLabel={SAFETY_LESSON_09.figure.caption} answers={answers} openId={openId} onOpen={onOpen} isRight={(id) => rightIn(SAFETY_LESSON_09, answers, id)} />
   ),
 });
 
 export const SafetyLesson10Page = makeBLessonPage({
   lesson: SAFETY_LESSON_10,
   layout: B10_LAYOUT,
-  guide: SAFETY_SCREEN_GUIDES_B.s10_electrical_fire,
   listHead: 'THE ITEMS · OPEN ONE',
   pickPrompt: 'Tap an item on the drawing, or open one from this list, to choose its response.',
   detailsHead: 'WHAT YOU SEE',
   figure: ({ openId, onOpen, answers }) => (
-    <ItemsFigure keyItems={SAFETY_LESSON_10.figure.key} a11yLabel={SAFETY_LESSON_10.figure.caption} answers={answers} openId={openId} onOpen={onOpen} />
+    <ItemsFigure keyItems={SAFETY_LESSON_10.figure.key} a11yLabel={SAFETY_LESSON_10.figure.caption} answers={answers} openId={openId} onOpen={onOpen} isRight={(id) => rightIn(SAFETY_LESSON_10, answers, id)} />
   ),
 });
 
 export const SafetyLesson11Page = makeBLessonPage({
   lesson: SAFETY_LESSON_11,
   layout: B11_LAYOUT,
-  guide: SAFETY_SCREEN_GUIDES_B.s11_ergonomics,
   listHead: 'STUDIO AND SHIFT CARDS · OPEN ONE',
   pickPrompt: 'Open a card from this list to read the situation.',
   detailsHead: 'THE SITUATION',
@@ -83,20 +85,18 @@ export const SafetyLesson11Page = makeBLessonPage({
 export const SafetyLesson12Page = makeBLessonPage({
   lesson: SAFETY_LESSON_12,
   layout: B12_LAYOUT,
-  guide: SAFETY_SCREEN_GUIDES_B.s12_outdoor,
   listHead: 'THE DAY · STEP THROUGH',
   pickPrompt: 'Tap LATER to start the day, or open any step from this list.',
   detailsHead: 'WHAT IS HAPPENING',
   clock: { label: (c) => `${timeOf(c.title)} ${halfOf(c.title)}` },
-  figure: ({ openId }) => (
-    <FestivalFigure keyItems={SAFETY_LESSON_12.figure.key} a11yLabel={SAFETY_LESSON_12.figure.caption} cards={lessonCards(SAFETY_LESSON_12)} openId={openId} />
+  figure: ({ openId, answers }) => (
+    <FestivalFigure keyItems={SAFETY_LESSON_12.figure.key} a11yLabel={SAFETY_LESSON_12.figure.caption} cards={lessonCards(SAFETY_LESSON_12)} openId={openId} thunderAgainRight={rightIn(SAFETY_LESSON_12, answers, THUNDER_AGAIN_CARD)} />
   ),
 });
 
 export const SafetyLesson13Page = makeBLessonPage({
   lesson: SAFETY_LESSON_13,
   layout: B13_LAYOUT,
-  guide: SAFETY_SCREEN_GUIDES_B.s13_communication,
   listHead: 'REQUESTS · OPEN ONE',
   pickPrompt: 'Open a request from this list to see it here and on the drawing.',
   detailsHead: 'THE REQUEST',
@@ -113,7 +113,6 @@ export const SafetyLesson13Page = makeBLessonPage({
 export const SafetyLesson14Page = makeBLessonPage({
   lesson: SAFETY_LESSON_14,
   layout: B14_LAYOUT,
-  guide: SAFETY_SCREEN_GUIDES_B.s14_emergency,
   listHead: 'FIND IT, THEN RESPOND · OPEN ONE',
   pickPrompt: 'Open a card from this list. Start with FIND IT BEFORE WORK.',
   detailsHead: 'THE SITUATION',

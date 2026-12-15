@@ -219,7 +219,7 @@ describe('3. the numbers and wiring the 2026-12-14 audit set', () => {
     for (const n of STACK) {
       const cards: AnyRec[] = lesson(n).interaction.cards;
       for (const s of SAFETY_WALKS[n].steps) {
-        if (!s.done) continue;
+        if (!s.done || 'seq' in s.done) continue; // Lesson 6's last step counts the BEFORE / AFTER view, not a card
         // Every rule a step counts (its own card, and a card it keeps answered) is a card's right answer.
         for (const r of 'all' in s.done ? s.done.all : [s.done]) {
           const card = cards.find((c) => c.id === r.param);
@@ -313,7 +313,7 @@ describe('6. audit pass 2 (2026-12-14): what the second read found', () => {
     // The guide checks a step only after the page reports a change (evaluate.ts): a card answered or opened
     // before its step reported none when it was tapped again, and the step could not finish.
     assert.match(page('SafetyCardLessonPage.tsx'), /const pick = \(q: string, c: string\) => \{\s*pickAnswer\(q, c\);\s*setPicks\(\(n\) => n \+ 1\);\s*\};/);
-    assert.match(page('SafetyCardLessonPage.tsx'), /cardWalkValue\(c, answers\[c\.id\]\)\]\)\), picks \}\)/);
+    assert.match(page('SafetyCardLessonPage.tsx'), /cardWalkValue\(c, answers\[c\.id\]\)\]\)\), picks(?:, \.\.\.reported)? \}\)/);
     assert.match(page('BLessonPage.tsx'), /const onOpen = \(id: string\) => \{\s*setOpenId\(id\);\s*setOpens\(\(n\) => n \+ 1\);\s*\};/);
     assert.equal(page('BLessonPage.tsx').split('setOpenId').length - 1, 2, 'declared once, called once: every open goes through onOpen');
     const insp = page('SafetyInspectorPage.tsx');
@@ -322,7 +322,7 @@ describe('6. audit pass 2 (2026-12-14): what the second read found', () => {
   });
   it('S2-001 / S2-002: the same on the Grounding card pages', () => {
     const g = (n: string) => read(`src/screens/lab/grounding/pages/Lesson${n}Page.tsx`);
-    for (const n of ['02', '05']) assert.match(g(n), /cardWalkValue\(c, answers\[c\.id\]\)\]\)\), picks \}\)/, n);
+    for (const n of ['02', '05']) assert.match(g(n), /cardWalkValue\(c, answers\[c\.id\]\)\]\)\), picks(?:, \.\.\.reported)? \}\)/, n);
     for (const n of ['09', '11', '12']) assert.match(g(n), /useWalkState\(\{ card: openId, opens \}\)/, n);
     for (const n of ['11', '12']) assert.match(g(n), /onOpen=\{onOpen\}/, n);
     assert.equal(g('09').split('setOpens((n) => n + 1);').length - 1, 2, 'Lesson 9 opens from the plan and from the list');
@@ -386,7 +386,8 @@ describe('6. audit pass 2 (2026-12-14): what the second read found', () => {
     assert.match(G, /case 's12_card_rain_power':\n(\s*\/\/[^\n]*\n)*\s*return \{ windOver: true, clock: '0 MIN', minutes: 0 \};/);
     const D = read(`${SRC}data/lesson12.ts`);
     assert.match(D, /title: '3:50 p\.m\. Rain near the power distribution'[\s\S]{0,400}'Thunder is still rumbling\.'/);
-    assert.match(D, /The thunder clock reads 20 minutes since the last thunder\./);
+    // Pass 1B, S-TXT2-004: the card no longer says the clock "reads 20 minutes" (the drawing's clock never shows 20).
+    assert.match(D, /Twenty minutes had passed since the last thunder\./);
     assert.match(step(12, 'open_clearing').notice, /^35 minutes have passed since the last thunder,/);
   });
   it('S2-011 / S2-025: a quiet break adds no dose and lowers none; the alert names the recommended daily dose', () => {

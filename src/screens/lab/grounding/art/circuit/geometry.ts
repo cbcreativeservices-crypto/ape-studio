@@ -252,28 +252,57 @@ export const KEY_HEAD = 17;
 export const KEY_SWATCH = { w: 24, h: 12 } as const;
 export const KEY_ITEMS = 12;
 
-export type KeyCell = { i: number; x: number; y: number; w: number; swatch: Rect; textX: number };
+export type KeyCell = { i: number; x: number; y: number; w: number; swatch: Rect; textX: number; lines: 1 | 2 };
 export type KeyLayout = { cols: number; height: number; cells: KeyCell[]; fs: number };
 
+/** Under this strip width (pt, × the text scale) a KEY line that cannot fit
+ *  its cell even at the 9 pt floor takes a second row (a 320 pt wide phone:
+ *  the strip is 298 pt). From 330 up every line of this key fits one row. */
+export const KEY_WRAP_UNDER = 330;
+/** A key line's printed width (pt) once it has shrunk to the 9 pt floor, on
+ *  the safe side: this key's lines run 0.41 to 0.474 em a character. */
+export const keyTextAtFloor = (text: string): number => text.length * 9 * 0.48;
+
 /** The key's cells, in the lesson's order, down each column. Two columns on
- *  a phone glass; three where the strip is wide (a tablet, FULL SCREEN). */
-export function keyLayout(w: number, ts: number, items: number): KeyLayout {
+ *  a phone glass; three where the strip is wide (a tablet, FULL SCREEN).
+ *  With the key's `labels`, on a strip under KEY_WRAP_UNDER wide a line too
+ *  long for its cell wraps onto a second line instead of being cut off, and
+ *  that row of the key is drawn two lines tall (as the group A key strip
+ *  does; pass-1 redo, G-ART1-015). Without `labels`, or on a wider strip,
+ *  the layout is exactly what it was. */
+export function keyLayout(w: number, ts: number, items: number, labels?: readonly string[]): KeyLayout {
   const fs = KEY_FS * ts;
   const row = KEY_ROW * ts;
   const head = KEY_HEAD * ts;
   const cols = w >= 600 * ts ? 3 : 2;
   const rows = Math.ceil(items / cols);
   const colW = (w - 12 * ts) / cols;
+  // The room the scene gives a line: the cell less its swatch and margins.
+  const textW = colW - (2 + KEY_SWATCH.w + 6 + 2) * ts;
+  const narrow = w < KEY_WRAP_UNDER * ts;
+  const linesOf = (i: number): 1 | 2 => (narrow && labels && labels[i] != null && keyTextAtFloor(labels[i]) > textW ? 2 : 1);
+  const rowLines: number[] = [];
+  for (let i = 0; i < items; i++) {
+    const r = i % rows;
+    rowLines[r] = Math.max(rowLines[r] ?? 1, linesOf(i));
+  }
+  const rowY: number[] = [];
+  let acc = head;
+  for (let r = 0; r < rows; r++) {
+    rowY[r] = acc;
+    acc += row * (rowLines[r] ?? 1);
+  }
   const cells: KeyCell[] = [];
   for (let i = 0; i < items; i++) {
     const c = Math.floor(i / rows);
     const r = i % rows;
     const x = 6 * ts + c * colW;
-    const y = head + r * row;
-    const sw = { x: x + 2 * ts, y: y + (row - KEY_SWATCH.h * ts) / 2, w: KEY_SWATCH.w * ts, h: KEY_SWATCH.h * ts };
-    cells.push({ i, x, y, w: colW, swatch: sw, textX: sw.x + sw.w + 6 * ts });
+    const y = rowY[r];
+    const rh = row * (rowLines[r] ?? 1);
+    const sw = { x: x + 2 * ts, y: y + (rh - KEY_SWATCH.h * ts) / 2, w: KEY_SWATCH.w * ts, h: KEY_SWATCH.h * ts };
+    cells.push({ i, x, y, w: colW, swatch: sw, textX: sw.x + sw.w + 6 * ts, lines: linesOf(i) });
   }
-  return { cols, height: head + rows * row + 5 * ts, cells, fs };
+  return { cols, height: acc + 5 * ts, cells, fs };
 }
 
 export type StageLayout = {
@@ -285,11 +314,25 @@ export type StageLayout = {
   layout: KeyLayout;
 };
 
-export function stageLayout(w: number, h: number, ts: number): StageLayout {
-  const layout = keyLayout(w, ts, KEY_ITEMS);
+export function stageLayout(w: number, h: number, ts: number, labels?: readonly string[]): StageLayout {
+  const layout = keyLayout(w, ts, KEY_ITEMS, labels);
   // The drawing keeps at least 55 % of the glass; the key scrolls if it must.
-  const shown = Math.min(layout.height, Math.max(40, h * 0.45));
+  // Wrapped lines make the key longer, never the drawing smaller: the key
+  // shows what its one-line layout would and scrolls the rest.
+  const shown = Math.min(keyLayout(w, ts, KEY_ITEMS).height, Math.max(40, h * 0.45));
   return { scene: { x: 0, y: 0, w, h: h - shown }, key: { y: h - shown, need: layout.height, shown }, layout };
+}
+
+/** The ammeter LCD's digits at drawing scale `s`: their size (pt) and whether
+ *  they are drawn. The size follows the LCD window (78 % of its height, at
+ *  most 13 pt × the text scale) and is never under 9 pt, the display-text
+ *  floor. The digits are left out only where the window itself is too short
+ *  for a 9 pt digit (under 10.5 pt tall: a short phone glass, still open as
+ *  G-ART1-016). Before, a 360 pt wide phone (window 11.5 pt, digits 8.97 pt)
+ *  showed a blank meter (pass-1 redo, G-ART1-003). */
+export function lcdText(s: number, ts: number): { fs: number; shown: boolean } {
+  const win = AMMETER_LCD.h * s;
+  return { fs: Math.max(9, Math.min(win * 0.78, 13 * ts)), shown: win >= 10.5 };
 }
 
 /* ── the AC / DC picture ─────────────────────────────────────────────────── */

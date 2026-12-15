@@ -22,10 +22,11 @@
  * "simulated controls addressed", and a pass ends with the spec's line about
  * real workplaces. No timer, no sound, nothing flashes; never blocks paging.
  */
-import { useMemo, useState, type ReactNode } from 'react';
+import { useMemo, useRef, useState, type ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { colors, fonts } from '../../../../theme/tokens';
 import { WalkAnchor } from '../../../../features/lab/walkthrough/WalkAnchor';
+import { useBringLater } from '../../kit/bringIntoView';
 import { StopGlyph, STOP_RED, cardStyles } from '../../grounding/pages/DecisionCards';
 import type { Decision, Group, InspectEnvironment, InspectObject, SafetyLessonId, Severity } from '../labTypes';
 import { InspectSceneFigure } from '../art/d_scene/scene';
@@ -39,10 +40,10 @@ import {
   MISS_WORDS,
   SEVERITY_ORDER,
   SEVERITY_WORDS,
-  SIM_WORDS,
   STATUS_WORDS,
   evaluateInspection,
   evaluateObject,
+  fitLine,
   feedbackShown,
   hazardCountShown,
   inspectionObjects,
@@ -50,6 +51,9 @@ import {
   markerShown,
   objectLetter,
   objectStatus,
+  recordsForRetry,
+  sceneFactsLine,
+  simWordsFor,
   type Classification,
   type InspectMode,
   type InspectionRecords,
@@ -91,6 +95,11 @@ export function InspectorWorkbench({
   const [result, setResult] = useState<InspectionResult | null>(null);
   const [warn, setWarn] = useState(false);
   const locked = !!result;
+  // The sheet opens under the list and the debrief under the sheet: each is brought into view when the
+  // student's tap opens it somewhere else on the page (the plan, RETRY MISSED ITEMS, FINISH).
+  const bringLater = useBringLater();
+  const sheetRef = useRef<View>(null);
+  const debriefRef = useRef<View>(null);
 
   const letterOf = (id: string) => objectLetter(objects.findIndex((o) => o.id === id));
   const statusOf = (id: string) => objectStatus(records[id], !!recorded[id]);
@@ -101,6 +110,7 @@ export function InspectorWorkbench({
     // Once the inspection is finished the result stands: opening an object
     // then is only reading, and no longer marks it inspected (S-C-010).
     if (!locked && !records[id]?.inspected) setRecords((r) => ({ ...r, [id]: { ...r[id], inspected: true } }));
+    bringLater(() => sheetRef.current);
   };
   const patch = (id: string, p: Partial<ObjectRecord>) => {
     if (locked || recorded[id]) return;
@@ -133,15 +143,19 @@ export function InspectorWorkbench({
     setWarn(false);
     setOpenId(undefined);
     onResult(r);
+    bringLater(() => debriefRef.current, 'always');
   };
 
   const retryMissed = () => {
     if (!result) return;
     const missed = new Set(result.missed);
-    setRecords((r) => Object.fromEntries(Object.entries(r).filter(([id]) => !missed.has(id))));
+    // The first missed object opens by itself below, so it stays INSPECTED: only `open()` sets that mark, and
+    // without it a correct retry on that object still scored "Not inspected." (pass-1 redo, S-CODE-001).
+    setRecords((r) => recordsForRetry(r, result.missed));
     setRecorded((r) => Object.fromEntries(Object.entries(r).filter(([id]) => !missed.has(id))));
     setResult(null);
     setOpenId(result.missed[0]);
+    bringLater(() => sheetRef.current, 'always');
   };
 
   const openObj = objects.find((o) => o.id === openId);
@@ -165,7 +179,7 @@ export function InspectorWorkbench({
           const st = statusOf(o.id);
           const isOpen = o.id === openId;
           const marked = markerShown(mode, o);
-          const sim = feedbackShown(mode) && recorded[o.id] ? SIM_WORDS[evaluateObject(o, records[o.id]).state] : undefined;
+          const sim = feedbackShown(mode) && recorded[o.id] ? simWordsFor(evaluateObject(o, records[o.id])) : undefined;
           const line = `${STATUS_WORDS[st]}${marked ? ' · marked hazard' : ''}${sim ? ` · ${sim}` : ''}`;
           return (
             <Pressable
@@ -188,6 +202,7 @@ export function InspectorWorkbench({
       </View>
 
       {openObj ? (
+        <View ref={sheetRef} collapsable={false}>
         <InspectorSheet
           key={openObj.id}
           mode={mode}
@@ -202,6 +217,7 @@ export function InspectorWorkbench({
           onEdit={() => edit(openObj.id)}
           lessonLink={lessonLink}
         />
+        </View>
       ) : !locked ? (
         <View style={cardStyles.empty}>
           <Text style={cardStyles.emptyText}>Open an object on the plan or in the list to inspect it.</Text>
@@ -224,15 +240,17 @@ export function InspectorWorkbench({
         </View>
       ) : null}
 
+      <View ref={debriefRef} collapsable={false}>
       <Anchored id={anchors.debrief}>
         {result ? (
-          <InspectorDebrief mode={mode} env={env} objects={objects} result={result} records={records} letterOf={letterOf} lessonLink={lessonLink} onRetryMissed={mode === 'guided' ? retryMissed : undefined} onStartAgain={onStartAgain} startAgainLabel={startAgainLabel} />
+          <InspectorDebrief mode={mode} env={env} objects={objects} result={result} records={scored()} letterOf={letterOf} lessonLink={lessonLink} onRetryMissed={mode === 'guided' ? retryMissed : undefined} onStartAgain={onStartAgain} startAgainLabel={startAgainLabel} />
         ) : (
           <View style={cardStyles.empty}>
             <Text style={cardStyles.emptyText}>The debrief appears here when you finish the inspection: what was addressed, anything missed and why, and a retry.</Text>
           </View>
         )}
       </Anchored>
+      </View>
     </View>
   );
 }
@@ -297,7 +315,7 @@ function Option({ label, sub, checked, onPress, role, disabled }: { label: strin
       disabled={disabled}
       accessibilityRole={role}
       accessibilityState={{ checked, disabled }}
-      accessibilityLabel={sub ? `${label}. ${sub}` : label}
+      accessibilityLabel={sub ? `${label.replace(/\.$/, '')}. ${sub}` : label}
       style={({ pressed }) => [cardStyles.choice, checked && styles.optOn, disabled && !checked && styles.optOff, pressed && !disabled && cardStyles.choicePressed]}
     >
       <Text style={[cardStyles.choiceMark, checked && { color: colors.cyanBright }]}>{role === 'radio' ? (checked ? '●' : '○') : checked ? '☑' : '☐'}</Text>
@@ -354,6 +372,8 @@ function InspectorSheet({
   const link = lessonFor(env.id, obj.id);
   const ll = link ? lessonLink(link) : undefined;
   const unsafePicked = obj.controls.filter((c) => c.unsafe && chosen.has(c.id));
+  // Guided feedback only (this block is never drawn in the final inspection): who, how badly, the fitting decision.
+  const facts = sceneFactsLine(obj);
 
   return (
     <View style={[cardStyles.card, styles.sheet]}>
@@ -364,7 +384,7 @@ function InspectorSheet({
         <Text style={cardStyles.detailLine}>{obj.observe}</Text>
       </View>
 
-      <Step title="1 · CLASSIFY">
+      <Step title="CLASSIFY">
         <View style={cardStyles.choices} accessibilityRole="radiogroup">
           {(['hazard', 'no_hazard'] as Classification[]).map((c) => (
             <Option key={c} role="radio" label={CLASS_WORDS[c]} checked={rec?.classification === c} disabled={frozen} onPress={() => onPatch({ classification: c })} />
@@ -374,14 +394,14 @@ function InspectorSheet({
 
       {rec?.classification === 'hazard' ? (
         <>
-          <Step title="2 · WHO COULD BE HARMED · CHOOSE ANY">
+          <Step title="WHO COULD BE HARMED · CHOOSE ANY">
             <View style={cardStyles.choices}>
               {GROUP_ORDER.map((g) => (
                 <Option key={g} role="checkbox" label={GROUP_WORDS[g]} checked={exposed.has(g)} disabled={frozen} onPress={() => toggleGroup(g)} />
               ))}
             </View>
           </Step>
-          <Step title="3 · HOW BADLY">
+          <Step title="HOW BADLY">
             <View style={cardStyles.choices} accessibilityRole="radiogroup">
               {SEVERITY_ORDER.map((s) => (
                 <Option key={s} role="radio" label={SEVERITY_WORDS[s]} checked={rec?.severity === s} disabled={frozen} onPress={() => onPatch({ severity: s as Severity })} />
@@ -418,7 +438,7 @@ function InspectorSheet({
         <View style={styles.feedback} accessibilityLiveRegion="polite">
           <View style={[styles.simBox, out.state === 'addressed' || out.state === 'normal' ? styles.simOk : out.state === 'pending' ? styles.simPending : styles.simNot]}>
             <Text style={styles.simHead}>SIMULATED STATE</Text>
-            <Text style={styles.simText}>{SIM_WORDS[out.state]}</Text>
+            <Text style={styles.simText}>{simWordsFor(out)}</Text>
             {out.state === 'pending' ? <Text style={styles.simNote}>Controlled for now, not repaired. Work there waits until the qualified person confirms it.</Text> : null}
           </View>
           {out.fails ? (
@@ -444,9 +464,7 @@ function InspectorSheet({
                 ))}
             </View>
           ) : null}
-          {obj.hazard && obj.exposed && obj.severity ? (
-            <Text style={styles.whyLine}>{`In this scene: ${obj.exposed.map((g) => GROUP_WORDS[g]).join(', ')} could be harmed; severity ${SEVERITY_WORDS[obj.severity].toLowerCase()}.`}</Text>
-          ) : null}
+          {facts ? <Text style={styles.whyLine}>{facts}</Text> : null}
           {!locked ? <Btn label="CHANGE MY ANSWERS" onPress={onEdit} alt /> : null}
         </View>
       ) : (
@@ -488,7 +506,8 @@ function InspectorDebrief({
   env: InspectEnvironment;
   objects: readonly InspectObject[];
   result: InspectionResult;
-  records: Readonly<Record<string, ObjectRecord>>;
+  /** The records that were SCORED (a control ticked on an object that was never recorded is not quoted back). */
+  records: InspectionRecords;
   letterOf: (id: string) => string;
   lessonLink: InspectorLessonLink;
   onRetryMissed?: () => void;
@@ -506,9 +525,9 @@ function InspectorDebrief({
         <Text style={[styles.verdictLine, result.missedCritical.length ? { color: '#ffb3a8' } : null]}>
           {result.missedCritical.length ? `Critical hazards not addressed: ${result.missedCritical.map(name).join('; ')}. A pass needs every one addressed.` : 'Critical hazards: every one found and addressed.'}
         </Text>
-        <Text style={styles.verdictLine}>{`Other hazards addressed: ${result.nonCritical.addressed}. A pass needs at least ${result.nonCritical.needed}.`}</Text>
+        {result.nonCritical.total > 0 ? <Text style={styles.verdictLine}>{`Other hazards addressed: ${result.nonCritical.addressed}. A pass needs at least ${result.nonCritical.needed}.`}</Text> : null}
         {result.unsafeOnNormal.length ? <Text style={[styles.verdictLine, { color: '#ffb3a8' }]}>{`Unsafe action on a normal item: ${result.unsafeOnNormal.map(name).join('; ')}. That alone means the inspection is retried.`}</Text> : null}
-        {result.pending.length ? <Text style={styles.verdictLine}>{`Held — pending qualified confirmation: ${result.pending.map(name).join('; ')}. Work there waits for the qualified person.`}</Text> : null}
+        {result.pending.length ? <Text style={styles.verdictLine}>{`Held, pending qualified confirmation: ${result.pending.map(name).join('; ')}. Work there waits for the qualified person.`}</Text> : null}
         {passed ? <Text style={styles.endLine}>{INSPECTOR_END_LINE}</Text> : null}
       </View>
 
@@ -537,10 +556,15 @@ function InspectorDebrief({
                   {o.debrief}
                 </Text>
                 {better.length ? (
-                  <Text style={styles.reviewLine}>
-                    <Text style={styles.reviewLabel}>{o.hazard ? 'Controls that fit: ' : 'What fits: '}</Text>
-                    {better.map((c) => `${c.text}${c.needsAuthorized ? ' (pending qualified confirmation)' : ''}`).join(' ')}
-                  </Text>
+                  <View style={styles.fits}>
+                    <Text style={styles.reviewLabel}>{o.hazard ? 'Controls that fit:' : 'What fits:'}</Text>
+                    {better.map((c) => (
+                      <View key={c.id} style={cardStyles.point}>
+                        <Text style={cardStyles.bullet}>•</Text>
+                        <Text style={[styles.reviewLine, cardStyles.pointText]}>{fitLine(c)}</Text>
+                      </View>
+                    ))}
+                  </View>
                 ) : null}
                 <LessonLinkView link={lesson ? lessonLink(lesson) : undefined} />
               </View>
@@ -614,4 +638,5 @@ const styles = StyleSheet.create({
   reviewHead: { color: colors.textMuted, fontFamily: fonts.oswaldMedium, fontSize: 12.5, letterSpacing: 1.1, flexShrink: 1 },
   reviewLine: { color: colors.textSecondary, fontFamily: fonts.barlowRegular, fontSize: 14, lineHeight: 20 },
   reviewLabel: { color: colors.textSub, fontFamily: fonts.barlowSemiBold, fontSize: 14, lineHeight: 20 },
+  fits: { gap: 3 },
 });

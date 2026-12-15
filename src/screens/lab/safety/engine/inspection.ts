@@ -146,10 +146,10 @@ export type SimulatedState = 'addressed' | 'pending' | 'normal' | 'not_addressed
 
 export const SIM_WORDS: Readonly<Record<SimulatedState, string>> = {
   addressed: 'Simulated controls addressed',
-  pending: 'Held — pending qualified confirmation',
-  normal: 'No apparent hazard — kept in normal use',
+  pending: 'Held: pending qualified confirmation',
+  normal: 'No apparent hazard: kept in normal use',
   not_addressed: 'Not addressed',
-  unsafe: 'Stop — an unsafe action was chosen',
+  unsafe: 'Stop: an unsafe action was chosen',
 };
 
 export type ObjectOutcome = {
@@ -266,6 +266,61 @@ export function evaluateInspection(env: InspectEnvironment, records: InspectionR
  *  normal item. */
 export function stopsWork(obj: InspectObject, rec: ObjectRecord | undefined): boolean {
   return evaluateObject(obj, rec).fails;
+}
+
+/** The SIMULATED STATE words for one recorded object. A NORMAL item that was
+ *  handled as a hazard has nothing that needed addressing, so it never reads
+ *  "Not addressed" (pass-1 redo 2026-12-14, S-TXT3-022); the reason line under
+ *  it (MISS_WORDS.needless_action) says what went wrong. */
+export const NEEDLESS_SIM_WORDS = 'No hazard here: no action was needed';
+export function simWordsFor(out: ObjectOutcome): string {
+  return !out.hazard && out.state === 'not_addressed' ? NEEDLESS_SIM_WORDS : SIM_WORDS[out.state];
+}
+
+/** RETRY MISSED ITEMS (guided practice): the missed objects start again with
+ *  no record, and the FIRST one opens by itself. Opening an object is what
+ *  marks it inspected, so that one keeps `inspected` (pass-1 redo 2026-12-14,
+ *  S-CODE-001: without it a correct retry on that object still scored
+ *  "Not inspected." and a critical hazard failed the inspection again). */
+export function recordsForRetry(records: Readonly<Record<string, ObjectRecord>>, missed: readonly string[]): Record<string, ObjectRecord> {
+  const gone = new Set(missed);
+  const kept = Object.fromEntries(Object.entries(records).filter(([id]) => !gone.has(id)));
+  const first = missed[0];
+  return first ? { ...kept, [first]: { inspected: true } } : kept;
+}
+
+/** The debrief's "Controls that fit:" list: one control per line. A control
+ *  that needs another authorized role carries its pending note INSIDE the
+ *  sentence, before the full stop (S-CODE-013: the controls ran together and
+ *  the note sat after the full stop). */
+export function fitLine(c: { text: string; needsAuthorized?: boolean }): string {
+  // The sentence's own full stop goes, also when it sits inside a closing quote (“Do not use.” → “Do not use”): checker CHK-3.
+  return c.needsAuthorized ? `${c.text.replace(/\.(?=[”"’']?$)/, '')} (pending qualified confirmation).` : c.text;
+}
+
+/** "a", "a and b", "a, b and c". */
+export function listWords(words: readonly string[]): string {
+  if (words.length <= 1) return words[0] ?? '';
+  return `${words.slice(0, -1).join(', ')} and ${words[words.length - 1]}`;
+}
+
+/** The exposed groups as they read inside a sentence (the option labels are
+ *  GROUP_WORDS; "Yourself could be harmed" is not a sentence). */
+export const GROUP_IN_SENTENCE: Readonly<Record<Group, string>> = {
+  crew: 'crew',
+  performer: 'performers',
+  public: 'the public',
+  self: 'you',
+};
+
+/** Guided feedback after a hazard is recorded: who could be harmed, how
+ *  badly, and the decision the scene calls for (S-CODE-012 / S-TXT3-004: the
+ *  line was built from option labels, and the fitting decision was never
+ *  shown anywhere). Display only: scoring does not read `obj.decision`. */
+export function sceneFactsLine(obj: InspectObject): string | undefined {
+  if (!obj.hazard || !obj.exposed?.length || !obj.severity) return undefined;
+  const who = listWords(obj.exposed.map((g) => GROUP_IN_SENTENCE[g]));
+  return `In this scene: ${who} could be harmed; severity ${SEVERITY_WORDS[obj.severity].toLowerCase()}. The decision that fits: ${DECISION_WORDS[obj.decision]}.`;
 }
 
 // ── what each mode may show ─────────────────────────────────────────────────

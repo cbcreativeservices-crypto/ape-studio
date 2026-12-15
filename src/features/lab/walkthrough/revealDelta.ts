@@ -57,6 +57,21 @@ export const REVEAL_RETRY_MS = 120;
 export const REVEAL_RETRIES = 12;
 
 /**
+ * Whether a look is at a card the student has ALREADY been shown (a `later`
+ * look), and since when that card has been up.
+ *
+ * Seen in the pass-1 redo, 2026-12-14 (S-CODE-002): the same card reports a
+ * new place when it grows ("Skip this step ›" arrives 20 s after the last
+ * change) or folds. Treated as a new card, its first look was no `later` look:
+ * a student who had scrolled away to read was pulled back to the card, and a
+ * drag or fling in progress was stopped. A card is new only when its KEY is new.
+ */
+export function revealLook(seen: { key: string; since: number } | null, key: string | undefined, now: number): { later: boolean; since: number } {
+  if (key != null && seen != null && seen.key === key) return { later: true, since: seen.since };
+  return { later: false, since: now };
+}
+
+/**
  * What one look at the card decides: 'moved' (the page was moving while the
  * card was measured, so the measure is not to be trusted), null (the card is
  * in view) or the position to ask the page for.

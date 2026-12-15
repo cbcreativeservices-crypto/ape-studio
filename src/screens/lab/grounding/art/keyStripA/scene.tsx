@@ -84,7 +84,7 @@ export function KeyStripA({
       <View style={{ width: w, height: shown }} accessible accessibilityRole="text" accessibilityLabel={label}>
         <ScrollView style={{ width: w, height: shown }} nestedScrollEnabled showsVerticalScrollIndicator persistentScrollbar>
           {body}
-          <Text style={[styles.keyEnd, { fontSize: 9.5 * ts }]}>END OF THE KEY</Text>
+          <Text style={[styles.keyEnd, { fontSize: 9.5 * ts, paddingLeft: 8 * ts }]}>END OF THE KEY</Text>
         </ScrollView>
         <View pointerEvents="none" style={styles.moreTag}>
           <Text style={[styles.moreText, { fontSize: 9.5 * ts }]}>▼ MORE</Text>

@@ -14,6 +14,7 @@
  *            each with a short name. FULL SCREEN always has room for FULL.
  * Everything scales by one factor k (≥ 1), from the same numbers.
  */
+import { oswaldWidth } from '../sharedB/textWidth.ts';
 
 export type Rect = { x: number; y: number; w: number; h: number };
 export type Pt = { x: number; y: number };
@@ -134,6 +135,55 @@ export function distLayout(w: number, h: number): DistLayout {
     ? { title: 10 * k, card: 9.5 * k, cardAmps: 9.5 * k, part: 9.5 * k, meterTitle: 9.5 * k, total: 13 * k, meterText: 9.5 * k }
     : { title: 9.5, card: 9, cardAmps: 9, part: 9, meterTitle: 9, total: 12, meterText: 9 };
   return { mode: full ? 'full' : 'compact', k, lanes: { A: lane(0), B: lane(1) }, fs, cardH: g.cardH * k, needH: totalH };
+}
+
+/* ── the rating tags of one circuit ──────────────────────────────────────── */
+
+/** A tag's box: its words (Oswald Medium, 0.4 pt letter spacing), 3 pt of
+ *  padding and a 1 pt ring each side; its one line is 1.25 × the type. */
+export const tagW = (text: string, fs: number): number => oswaldWidth(text, fs, 0.4) + 8;
+export const tagH = (fs: number): number => fs * 1.25 + 2;
+/** The least clear space between the cord's tag and the strip's tag beside it. */
+export const TAG_GAP_X = 4;
+/** The least clear space between the breaker's tag and the cord's tag under it. */
+export const TAG_GAP_Y = 1;
+
+export type LaneTags = {
+  circuit: Rect;
+  breaker: Rect;
+  cord: Rect;
+  /** The part of the strip the strip's tag is centered in: right of the cord's tag. */
+  stripArea: Rect;
+  strip: Rect;
+  /** The words the strip's tag prints: its full name, or its short one where
+   *  the full name does not fit beside the cord's tag. */
+  stripText: string;
+};
+
+/**
+ * Where the four tags of a circuit sit (pure; the scene places them from
+ * this). Pass-1 redo 2026-12-14 (G-ART2-004): the strip's tag was centered
+ * on the whole strip, so its dark plate covered the bottom 3 to 4 pt of the
+ * cord's tag, across the cord's rating; and on the short layout the cord's
+ * tag ran 0.4 pt into the breaker's tag above it.
+ *   · The strip's tag is centered in the part of the strip RIGHT of the
+ *     cord's tag (TAG_GAP_X clear). Where its full name does not fit there
+ *     it prints its short name.
+ *   · The cord's tag starts at least TAG_GAP_Y under the breaker's tag.
+ */
+export function laneTags(L: DistLayout, box: LaneBox, text: { circuit: string; breaker: string; cord: string; strip: string; stripShort: string }): LaneTags {
+  const fs = L.fs;
+  const rowTop = box.title.y - fs.title * 0.7;
+  const rowH = Math.max(tagH(fs.title), tagH(fs.part));
+  const circuit = { x: box.title.x, y: rowTop + (rowH - tagH(fs.title)) / 2, w: tagW(text.circuit, fs.title), h: tagH(fs.title) };
+  const breaker = { x: circuit.x + circuit.w + 5 * L.k, y: rowTop + (rowH - tagH(fs.part)) / 2, w: tagW(text.breaker, fs.part), h: tagH(fs.part) };
+  const cord = { x: box.cordLabel.x, y: Math.max(box.cordLabel.y - fs.part * 0.72 - 1, breaker.y + breaker.h + TAG_GAP_Y), w: tagW(text.cord, fs.part), h: tagH(fs.part) };
+  const ax = Math.max(box.strip.x, cord.x + cord.w + TAG_GAP_X);
+  const stripArea = { x: ax, y: box.strip.y - 1, w: Math.max(0, box.strip.x + box.strip.w - ax), h: box.strip.h };
+  const stripText = tagW(text.strip, fs.part) <= stripArea.w ? text.strip : text.stripShort;
+  const sw = tagW(stripText, fs.part);
+  const strip = { x: stripArea.x + (stripArea.w - sw) / 2, y: stripArea.y + (stripArea.h - tagH(fs.part)) / 2, w: sw, h: tagH(fs.part) };
+  return { circuit, breaker, cord, stripArea, strip, stripText };
 }
 
 /** The meter bar's fill share and the limit tick's share (0–1). */

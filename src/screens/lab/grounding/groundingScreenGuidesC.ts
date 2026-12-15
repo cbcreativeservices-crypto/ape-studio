@@ -98,7 +98,7 @@ export const GROUNDING_SCREEN_GUIDES_C: Readonly<Record<GroupCGuideKey, ScreenGu
     ],
     changes: [
       'The open route is drawn brighter and wider; the others stay visible.',
-      'Once its card is answered, the RISK LABEL shows the model’s words: LOWER RISK or HIGHER RISK, ESCALATE: NO ALLOWED ROUTE, or (the power reel) A HEAT ISSUE, NOT NOISE.',
+      'Once its card is answered correctly, the RISK LABEL shows the model’s words: LOWER RISK or HIGHER RISK, ESCALATE: NO ALLOWED ROUTE, or (the power reel) A HEAT ISSUE, NOT NOISE.',
     ],
     teaches: [
       'Long, close parallel runs beside power pick up the most; distance and a short right-angle crossing pick up much less.',
@@ -149,10 +149,10 @@ export const GROUNDING_SCREEN_GUIDES_C: Readonly<Record<GroupCGuideKey, ScreenGu
     },
     seeing: [
       'THE DRAWING: the job timeline in three columns, 1 BEFORE, 2 DURING and 3 SHUTDOWN, with checklist items in each.',
-      'Below: the EMERGENCY card with the stop-work symbol, and the REPORT · SIX PARTS card. No person is drawn. The KEY in the frame names every part.',
+      'Below: the EMERGENCY card with the stop-work symbol, and the REPORT · SIX PARTS card. The KEY in the frame names every part.',
     ],
     control: [
-      'JOB AND SCENARIO CARDS: ten cards from setup to shutdown, then rehearsal, studio, venue and outdoor scenarios, the emergency and the report. Open one to read THE SITUATION, then pick an answer.',
+      'JOB AND SCENARIO CARDS: ten cards. Four run from setup to shutdown, four are scenarios (rehearsal room, studio, venue, outdoor event), then come the emergency and the report. Open one to read THE SITUATION, then pick an answer.',
       'A card marked STOP-WORK DECISION explains a wrong answer in a red STOP WORK box.',
       'QUICK CHECKS: three at the end of the page.',
     ],

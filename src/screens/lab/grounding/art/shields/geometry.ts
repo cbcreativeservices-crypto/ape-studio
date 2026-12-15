@@ -129,8 +129,15 @@ export const LABEL_AT = {
   // PRIMARY ends and SECONDARY starts at the core (x 170), so neither is cut.
   primary: { x: 167, y: 54 },
   secondary: { x: 173, y: 54 },
-  plus48: { x: 308, y: 104 },
-  matched: { x: 272, y: 102 },
+  // The two words under the phantom feed share one small space: 61 pt on a
+  // phone between the connector shell (x 250) and the 0 V return lead (x 316),
+  // 21 pt between the lower feed resistor (y 93) and the pin 1 row (y 116).
+  // Side by side they need 59 pt, so they are stacked: MATCHED under its
+  // resistors, then "+48 V", read right-aligned so it ends 3 DU before the
+  // 0 V lead. Centered on x 308 it had that lead running through it (pass-1
+  // redo, G-ART1-004).
+  plus48: { x: 313, y: 110 },
+  matched: { x: 272, y: 99.5 },
   pe: { L: { x: 40, y: 154 }, R: { x: 300, y: 154 } },
   cord: { L: { x: 8, y: 196 }, R: { x: 332, y: 196 } },
   noCord: { x: 8, y: 152 },

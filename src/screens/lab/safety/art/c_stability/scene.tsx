@@ -28,8 +28,8 @@ import { WalkAnchor } from '../../../../../features/lab/walkthrough/WalkAnchor';
 import { stageSplit, type Rect as KR } from '../../../grounding/art/keyStripA/geometry';
 import { KeyStripA } from '../../../grounding/art/keyStripA/scene';
 import { CONDITION_LABEL, PLACEMENT_LABEL, SCENES, fmtM, type StabilityResult } from '../../engine/stability';
-import { HAZARD_SCENES, KEY_SYMBOLS, TIP_DEG, bodyParts, keyHere, responseOf, type MRect, type StabState } from './model';
-import { AXIS_LABELS, AXIS_TICKS, MODEL_BANNER, NEED_H, plateRects, pr, px, py, stabLayout, type Rect as R, type StabLayout } from './geometry';
+import { BODY, HAZARD_SCENES, KEY_SYMBOLS, TIP_DEG, bodyParts, keyHere, responseOf, type MRect, type StabState } from './model';
+import { AXIS_LABELS, AXIS_TICKS, MODEL_BANNER, NEED_H, PIVOT_TEXT, audienceStripH, pivotLabel, plateRects, pr, px, py, stabLayout, type Rect as R, type StabLayout } from './geometry';
 
 /** The axis numbers that fit: every 0.4 m when there is room, else every
  *  0.8 m, else only "0 m" (a short glass ran "−0.8−0.40 m0.4" together). */
@@ -538,7 +538,7 @@ function SceneArt({ L, st }: { L: StabLayout; st: StabilityStageState }) {
       art = (
         <Group>
           <Floor L={L} w={w} />
-          <Rect x={px(L, 0.2)} y={py(L, 0.04)} width={0.82 * L.s} height={0.04 * L.s} color="rgba(159,208,255,0.25)" />
+          <Rect x={px(L, 0.2)} y={L.floorY - audienceStripH(L)} width={0.82 * L.s} height={audienceStripH(L)} color="rgba(159,208,255,0.25)" />
           <Group origin={foot} transform={[{ rotate: (8 * Math.PI) / 180 }]}>
             <Tripod L={L} cx={-0.4} footL={-0.75} footR={-0.05} top={0.82} />
           </Group>
@@ -567,7 +567,8 @@ function SceneArt({ L, st }: { L: StabLayout; st: StabilityStageState }) {
 export const SCENE_WORDS: Readonly<Record<string, { tags: { text: string; x: number; y: number }[]; line: string }>> = {
   approved: { tags: [{ text: 'LEGS FULLY OPEN', x: 0.25, y: 0.5 }], line: 'APPROVED PAIRING · FIRM, LEVEL FLOOR' },
   stacked: { tags: [{ text: 'ROAD CASE', x: 0.42, y: 0.4 }], line: 'A ROAD CASE IS NOT A STAND · NO RATING' },
-  leg_blocked: { tags: [{ text: 'LEG BLOCKED', x: 0.62, y: 0.55 }], line: 'ONE LEG CANNOT OPEN · A NARROWER BASE' },
+  // LEG BLOCKED starts just right of the pole, above the road case: the word LEG is over the circled foot.
+  leg_blocked: { tags: [{ text: 'LEG BLOCKED', x: -0.16, y: 0.52 }], line: 'ONE LEG CANNOT OPEN · A NARROWER BASE' },
   rack_unbraked: { tags: [{ text: 'MAY ROLL', x: 0.4, y: 0.62 }], line: 'CASTER BRAKES OFF · A SLIGHT SLOPE' },
   public: { tags: [{ text: 'AUDIENCE AREA', x: 0.25, y: 0.2 }], line: 'A LEANING SPEAKER BESIDE THE AUDIENCE' },
 };
@@ -592,6 +593,8 @@ function Words({ L, st, w }: { L: StabLayout; st: StabilityStageState; w: number
   const parts = res.ok ? bodyParts(res.b, res.x) : null;
   const sceneW = s.scene ? SCENE_WORDS[s.scene] : null;
   const restrict = responseOf(s) === 'restrict' && !!s.scene && HAZARD_SCENES.includes(s.scene);
+  // The words PIVOT EDGE never sit under the projection line (geometry.ts pivotLabel).
+  const pivot = res.ok && res.placement === 'outside' ? pivotLabel(L, res.b, res.x, BODY.baseH) : null;
   return (
     <>
       <View style={[styles.spot, styles.center, { left: L.banner.x + 4 * L.ts, top: L.banner.y, width: L.banner.w - 8 * L.ts, height: L.banner.h }]}>
@@ -618,9 +621,9 @@ function Words({ L, st, w }: { L: StabLayout; st: StabilityStageState; w: number
               </Text>
             </View>
           ) : null}
-          {res.placement === 'outside' ? (
-            <Text {...fitValue(L.fs.axis)} style={[styles.row, { left: Math.max(2 * L.ts, Math.min(w - 62 * L.ts, px(L, res.x >= 0 ? res.b : -res.b) + (res.x >= 0 ? 6 : -66) * L.ts)), top: L.floorY - 15 * L.ts, width: 60 * L.ts, height: 12 * L.ts, lineHeight: 12 * L.ts, fontSize: L.fs.axis, color: INK.outside, textAlign: res.x >= 0 ? 'left' : 'right' }]}>
-              PIVOT EDGE
+          {pivot ? (
+            <Text {...fitValue(L.fs.axis)} style={[styles.row, pivot.backing ? styles.backed : null, { left: pivot.left, top: pivot.top, width: pivot.width, height: pivot.height, lineHeight: pivot.height, fontSize: L.fs.axis, color: INK.outside, textAlign: pivot.align }]}>
+              {PIVOT_TEXT}
             </Text>
           ) : null}
         </>
@@ -716,5 +719,6 @@ const styles = StyleSheet.create({
   spot: { position: 'absolute' },
   center: { alignItems: 'center', justifyContent: 'center' },
   row: { position: 'absolute', fontFamily: fonts.oswaldMedium },
+  backed: { backgroundColor: INK.glass },
   tag: { borderWidth: 1, borderColor: colors.amber, borderRadius: 3, paddingHorizontal: 3, backgroundColor: 'rgba(11,12,15,0.85)' },
 });

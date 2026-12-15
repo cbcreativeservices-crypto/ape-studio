@@ -100,7 +100,7 @@ export const CAPSTONE: readonly CapstoneItem[] = [
       {
         id: 'd_lift_buzz',
         text: 'Use a “cheater” adapter (one that leaves out the ground pin) on the mixer’s power cord to stop the buzz, then carry on.',
-        why: 'The buzz is not the main problem — the shock is. A cheater adapter removes the protective earth, the path that lets protection act in a fault, so it can make the shock hazard worse.',
+        why: 'The buzz is not the main problem: the shock is. A cheater adapter removes the protective earth, the path that lets protection act in a fault, so it can make the shock hazard worse.',
       },
     ],
     correctId: 'a_stop',
@@ -124,7 +124,7 @@ export const CAPSTONE: readonly CapstoneItem[] = [
       },
       {
         id: 'b_still_works',
-        text: 'Keep using it — it powers up and sounds fine, so the pin isn’t needed.',
+        text: 'Keep using it. It powers up and sounds fine, so the pin isn’t needed.',
         why: 'Good sound says nothing about the protective path. The ground pin does nothing you can hear until a fault happens, and then it is the thing that protects people.',
       },
       {
@@ -149,17 +149,17 @@ export const CAPSTONE: readonly CapstoneItem[] = [
     choices: [
       {
         id: 'a_try_it',
-        text: 'Power it all up — if it is really too much, the breaker will trip.',
+        text: 'Power it all up. If it is really too much, the breaker will trip.',
         why: 'A breaker is a last line of protection, not a planning tool. Running over the rating heats cords, strips and connectors, and at a small overload a breaker can take many minutes to trip while that heat builds.',
       },
       {
         id: 'b_redistribute',
-        text: 'Don’t power up that combination. Split the loads so each circuit stays within its weakest rating — for example, move the subwoofer and the lighting to circuit B (A then carries 8.7 A) once the venue power lead confirms B is separate and has room for them.',
+        text: 'Don’t power up that combination. Split the loads so each circuit stays within its weakest rating. For example, move the subwoofer and the lighting to circuit B (A then carries 8.7 A) once the venue power lead confirms B is separate and has room for them.',
         why: 'Right. 18.7 A is over a 15 A rating. Plan from real ratings and verified circuits, count the loads already there, and ask the venue when you are not sure.',
       },
       {
         id: 'c_next_outlet',
-        text: 'Plug the lighting into the next outlet along the wall — a different outlet means a different circuit.',
+        text: 'Plug the lighting into the next outlet along the wall: a different outlet means a different circuit.',
         why: 'Outlets side by side often share one breaker. Without the venue confirming which circuit it is, the full 18.7 A may still be on the same 15 A branch, overheating it.',
       },
       {
@@ -184,18 +184,18 @@ export const CAPSTONE: readonly CapstoneItem[] = [
     choices: [
       {
         id: 'a_reset_again',
-        text: 'Reset it again and watch it — it was probably a one-off surge.',
+        text: 'Reset it again and watch it. It was probably a one-off surge.',
         why: 'Two trips is a pattern, not bad luck. The breaker is reporting an overload, a fault or damaged gear. Resetting it again and again sends current back into a problem that can overheat or arc.',
       },
       {
         id: 'b_bigger_breaker',
         text: 'Ask the venue to fit a bigger breaker so it stops tripping.',
-        why: 'A breaker is sized to protect the wiring behind it. A larger one lets that wiring overheat without ever tripping — it removes the protection instead of fixing the cause.',
+        why: 'A breaker is sized to protect the wiring behind it. A larger one lets that wiring overheat without ever tripping: it removes the protection instead of fixing the cause.',
       },
       {
         id: 'c_any_outlet',
         text: 'Plug the gear from circuit B into any other outlet that still has power.',
-        why: 'That moves an unknown problem — maybe a faulty unit — onto a circuit no one has checked, where it can trip or overheat something else.',
+        why: 'That moves an unknown problem, maybe a faulty unit, onto a circuit no one has checked, where it can trip or overheat something else.',
       },
       {
         id: 'd_stop',
@@ -219,7 +219,7 @@ export const CAPSTONE: readonly CapstoneItem[] = [
     choices: [
       {
         id: 'a_stop',
-        text: 'Keep everyone away and don’t touch the strip or the water. Stop that part of the show and have the power to the strip isolated at its source — by you only if you are authorized and can do it without going near the water — then report it to the stage manager and power lead.',
+        text: 'Keep everyone away and don’t touch the strip or the water. Stop that part of the show and have the power to the strip isolated at its source (by you only if you are authorized and can do it without going near the water), then report it to the stage manager and power lead.',
         why: 'Right. Water and live power are a shock and fire hazard. Avoid contact, stop, get the power isolated only by authorized means that keep everyone clear, and escalate.',
       },
       {
@@ -234,7 +234,7 @@ export const CAPSTONE: readonly CapstoneItem[] = [
       },
       {
         id: 'd_gfci',
-        text: 'It is plugged into a GFCI outlet, so nothing can go wrong — carry on.',
+        text: 'It is plugged into a GFCI outlet, so nothing can go wrong. Carry on.',
         why: 'A GFCI can reduce some shock risk, but it does not guarantee protection from every shock, and it cannot make indoor gear suitable for water. The hazard is still there.',
       },
     ],
@@ -259,7 +259,7 @@ export const CAPSTONE: readonly CapstoneItem[] = [
       },
       {
         id: 'b_signal_fix',
-        text: 'Refuse any change to the protective earth. With no hazard found, fix the signal path instead — for example, a purpose-built line-level audio isolator on the laptop feed — with every power cord’s grounding left intact.',
+        text: 'Refuse any change to the protective earth. With no hazard found, fix the signal path instead (for example, a purpose-built line-level audio isolator on the laptop feed), with every power cord’s grounding left intact.',
         why: 'Right. Noise is a signal-path problem, so it gets a signal-path fix. Protective earth stays connected on every piece of gear, always.',
       },
       {
@@ -295,7 +295,7 @@ export const CAPSTONE: readonly CapstoneItem[] = [
       {
         id: 'b_push_object',
         text: 'Knock the stand away with a wooden broom handle or another object.',
-        why: 'Improvised objects can still conduct, especially when wet, and it is not a rescue method this course teaches. Stay out of contact with them and the gear until the power is isolated.',
+        why: 'Improvised objects can still conduct, especially when wet, and it is not a rescue method this lab teaches. Stay out of contact with them and the gear until the power is isolated.',
       },
       {
         id: 'c_call',
@@ -319,12 +319,12 @@ export const CAPSTONE: readonly CapstoneItem[] = [
     production: 'installed_av',
     critical: true,
     situation:
-      'The hall is lending a spare playback unit to its partner hall overseas, where the supply is nominal 230 V / 50 Hz. The unit’s label reads “AC 120 V ~ 60 Hz” — no voltage switch and no 100–240 V marking. Someone packed a travel plug adapter so it will fit the wall outlet there.',
+      'The hall is lending a spare playback unit to its partner hall overseas, where the supply is nominal 230 V / 50 Hz. The unit’s label reads “AC 120 V ~ 60 Hz”, with no voltage switch and no 100–240 V marking. Someone packed a travel plug adapter so it will fit the wall outlet there.',
     prompt: 'Can the partner hall use it with the adapter?',
     choices: [
       {
         id: 'a_adapter_fine',
-        text: 'Yes — the adapter makes the plug fit, so it will work.',
+        text: 'Yes. The adapter makes the plug fit, so it will work.',
         why: 'A plug adapter only changes the plug’s shape; it does not change the voltage. Nearly twice the rated voltage can overheat or destroy the unit and create a fire or shock hazard.',
       },
       {
@@ -334,7 +334,7 @@ export const CAPSTONE: readonly CapstoneItem[] = [
       },
       {
         id: 'c_reject',
-        text: 'No. Don’t connect it to that supply. Send a unit rated for their supply — for example one marked 100–240 V, 50/60 Hz, with a correct local cord — or have them use local equipment.',
+        text: 'No. Don’t connect it to that supply. Send a unit rated for their supply (for example one marked 100–240 V, 50/60 Hz, with a correct local cord), or have them use local equipment.',
         why: 'Right. The input rating must match the supply. A 120 V-only unit is incompatible with 230 V, and no plug adapter converts voltage.',
       },
     ],
@@ -364,7 +364,7 @@ export const CAPSTONE: readonly CapstoneItem[] = [
       },
       {
         id: 'c_still_works',
-        text: 'Leave it — the monitors still have power, so the cord must be fine.',
+        text: 'Leave it. The monitors still have power, so the cord must be fine.',
         why: 'Working power says nothing about the damage. Exposed copper is a shock hazard to anyone who touches it, and crushed wires can overheat.',
       },
       {
@@ -394,7 +394,7 @@ export const CAPSTONE: readonly CapstoneItem[] = [
       },
       {
         id: 'b_one_end',
-        text: 'Connected at one end only — that is the standard way to prevent hum.',
+        text: 'Connected at one end only: that is the standard way to prevent hum.',
         why: 'One-end shields are a rare, documented special case for some older line-level installations, not the default. They are not guaranteed to help and can make radio interference worse.',
       },
       {
@@ -424,12 +424,12 @@ export const CAPSTONE: readonly CapstoneItem[] = [
     choices: [
       {
         id: 'a_more_gain',
-        text: 'Turn up the preamp gain — condenser mics are just quiet.',
+        text: 'Turn up the preamp gain. Condenser mics are just quiet.',
         why: 'The mic is not quiet; it has no power. Phantom power returns through pin 1, so with pin 1 open the mic gets nothing, and more gain only adds noise.',
       },
       {
         id: 'b_known_good',
-        text: 'Mute the channel, switch phantom off as the manuals say, swap in a known-good XLR cable, set the faulty one aside labeled, then turn phantom back on in the mixer’s and mic’s order.',
+        text: 'Mute the channel, switch phantom off as the manuals say, swap in a known-good XLR cable, set the faulty one aside labeled, then turn phantom back on in the order the mixer’s and the mic’s manuals give.',
         why: 'Right. Phantom power needs its return through pin 1. A known-good cable restores that path, and following the manufacturer’s order protects ears and gear.',
       },
       {
@@ -494,7 +494,7 @@ export const CAPSTONE: readonly CapstoneItem[] = [
       },
       {
         id: 'b_shield_enough',
-        text: 'Run it alongside — the cable’s shield blocks all interference.',
+        text: 'Run it alongside. The cable’s shield blocks all interference.',
         why: 'A shield helps against electric-field pickup, but it does not stop low-frequency magnetic coupling from a feeder carrying current. Distance still matters.',
       },
       {
@@ -534,7 +534,7 @@ export const CAPSTONE: readonly CapstoneItem[] = [
       },
       {
         id: 'c_eq_it_out',
-        text: 'Nothing useful — just turn 60 Hz down with an EQ and move on.',
+        text: 'Nothing useful. Just turn 60 Hz down with an EQ and move on.',
         why: 'Turning one frequency down with EQ hides it; the cause is still there, and hum usually has harmonics too. You also lose the clue about what is going wrong.',
       },
     ],
@@ -549,7 +549,7 @@ export const CAPSTONE: readonly CapstoneItem[] = [
     production: 'installed_av',
     critical: false,
     situation:
-      'A new volunteer traces the system and points out that the mixer and the amp rack both connect to protective earth and are also joined by the XLR shields — a ground loop. The system is quiet, and nobody has reported tingles, heat or damage.',
+      'A new volunteer traces the system and points out that the mixer and the amp rack both connect to protective earth and are also joined by the XLR shields: a ground loop. The system is quiet, and nobody has reported tingles, heat or damage.',
     prompt: 'What does this loop tell you?',
     choices: [
       {
@@ -559,7 +559,7 @@ export const CAPSTONE: readonly CapstoneItem[] = [
       },
       {
         id: 'b_lift_grounds',
-        text: 'It is a defect — use cheater adapters (adapters that leave out the ground pin) on the amps to break the loop before it causes hum.',
+        text: 'It is a defect. Use cheater adapters (adapters that leave out the ground pin) on the amps to break the loop before it causes hum.',
         why: 'Cheater adapters remove the protective earth, the path that lets protection act in a fault. That turns a quiet, working system into a shock risk. Protective earth is never lifted.',
         dangerous: true,
       },

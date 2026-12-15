@@ -31,7 +31,7 @@ export const SAFETY_LESSON_14: SafetyLessonDef = {
   ],
   figure: {
     caption:
-      'A floor map of the fictional Juniper Street Theater: stage, seating, lobby, mix position, backstage corridor, equipment room and loading dock. Lettered markers show the exits, alternative route, assembly area, AED, first-aid kit, alarm point and where the emergency lead is based. No injuries are drawn.',
+      'A floor map of the fictional Juniper Street Theater: stage, seating, lobby, mix position, backstage corridor, equipment room and loading dock. Lettered markers show the exits, alternative route, assembly area, AED, first-aid kit, alarm point and where the emergency lead is based.',
     key: [
       'Exit (E1 lobby doors, E2 house-left side exit on the audience\'s left, E3 stage door to the dock)',
       'Alternative route',
@@ -194,7 +194,7 @@ export const SAFETY_LESSON_14: SafetyLessonDef = {
           {
             id: 'c_drive',
             text: 'Carry them to a car and drive them to a hospital',
-            why: 'Moving them can cause harm and delays trained help. Call emergency services.',
+            why: 'This choice is a safety-critical failure. Moving them can cause harm and delays trained help. Call emergency services.',
             dangerous: true,
           },
         ],
@@ -218,7 +218,7 @@ export const SAFETY_LESSON_14: SafetyLessonDef = {
           {
             id: 'b_alarm',
             text: 'Close the door, raise the alarm at the pull station, alert others, evacuate by the planned route, and do not go back in',
-            why: 'Right. Alarm, evacuate, and stay out until the fire service says it is clear.',
+            why: 'Right. Alarm, evacuate, call the emergency number as the site plan directs, and stay out until the fire service says it is clear.',
           },
           {
             id: 'c_look',
@@ -252,7 +252,7 @@ export const SAFETY_LESSON_14: SafetyLessonDef = {
           {
             id: 'c_continue',
             text: 'Carry on with the changeover (switching the stage between acts) and check on them after',
-            why: 'A serious fall needs a call for help now, and the edge needs to be guarded so it does not happen again.',
+            why: 'A person hurt in a fall can get worse fast when left without help, and the open edge can drop someone else. A serious fall needs a call for help now, and the edge needs to be guarded so it does not happen again.',
           },
         ],
         correctId: 'b_secure',
@@ -280,7 +280,7 @@ export const SAFETY_LESSON_14: SafetyLessonDef = {
           {
             id: 'c_announce',
             text: 'Make your own announcement on the PA telling the crowd to move back',
-            why: 'Improvised announcements can cause panic or conflict with the venue\'s plan. Support authorized announcements only.',
+            why: 'An improvised announcement can set off a panic and get more people hurt, and it can conflict with the venue\'s plan. Support authorized announcements only.',
           },
         ],
         correctId: 'b_alert',

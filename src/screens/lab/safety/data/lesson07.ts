@@ -51,7 +51,7 @@ export const SAFETY_LESSON_07: SafetyLessonDef = {
     kind: 'simulator',
     unit: 's07_task',
     intro:
-      'An idealized model: a rigid object on a level surface with gravity acting straight down. Move the center-of-mass projection and the base half-width and watch where it falls. It is a picture of the idea only. It never predicts a real stand’s limit, ballast or wind resistance, and inside never means approved. Then look at five inspection scenes and choose a response.',
+      'An idealized model: a rigid object on a level surface with gravity acting straight down. Move the center-of-mass projection and the base half-width and watch where the projection lands. It is a picture of the idea only. It never predicts a real stand’s limit, ballast or wind resistance, and inside never means approved. Then look at five inspection scenes and choose a response.',
     controls: [
       { id: 'half_width', label: 'BASE HALF-WIDTH b', range: '0.1–0.8 m', note: 'Half the width of the support base in this cross-section.' },
       { id: 'offset', label: 'OFFSET x', range: '0–0.8 m', note: 'How far the center-of-mass projection sits from the base center.' },
@@ -68,7 +68,7 @@ export const SAFETY_LESSON_07: SafetyLessonDef = {
       {
         id: 'response',
         label: 'RESPONSE',
-        note: 'Tap key: RESTRICT AREA AND GET CORRECTION / ADJUST IT YOURSELF / KEEP GOING. You choose the response; the page never picks it for you.',
+        note: 'Tap key: RESTRICT AREA AND GET CORRECTION / ADJUST IT YOURSELF / KEEP GOING. The choice is yours.',
       },
     ],
     states: [
@@ -147,7 +147,7 @@ export const SAFETY_LESSON_07: SafetyLessonDef = {
       {
         id: 'response_restrict',
         label: 'Restrict and get a correction',
-        caption: 'The area is restricted and the responsible person is notified. The status reads PENDING QUALIFIED CORRECTION until it is fixed and verified.',
+        caption: 'The area is restricted and the responsible person is notified. The plate on the drawing reads HOLD · PENDING QUALIFIED CORRECTION until it is fixed and verified.',
       },
       {
         id: 'response_unsafe',
@@ -258,7 +258,7 @@ export const SAFETY_LESSON_07: SafetyLessonDef = {
     {
       id: 't_sliders',
       anchor: ['sa.07.half_width', 'sa.07.offset', 'sa.07.readout'],
-      says: 'BASE HALF-WIDTH b sets how far the base reaches from its center, in m (meters). OFFSET x moves the center of mass sideways. The readout says INSIDE, THRESHOLD or OUTSIDE.',
+      says: 'BASE HALF-WIDTH b sets how far the base reaches from its center, in m (meters). OFFSET x moves the center of mass sideways. The PROJECTION readout says INSIDE, THRESHOLD or OUTSIDE.',
     },
     {
       id: 't_condition',
@@ -282,7 +282,7 @@ export const SAFETY_LESSON_07: SafetyLessonDef = {
       id: 'set_inside',
       anchor: ['sa.07.model', 'sa.07.offset', 'sa.07.readout'],
       do: 'Drag the OFFSET x slider to 0.1 m.',
-      notice: 'The readout says INSIDE: the projection line lands inside the base.',
+      notice: 'The PROJECTION readout says INSIDE: the projection line lands inside the base.',
       why: 'Inside the base, an ideal object on level ground stays upright. That is not a verdict on a real installation.',
       target: { control: 'state', value: 'inside' },
     },
@@ -290,7 +290,7 @@ export const SAFETY_LESSON_07: SafetyLessonDef = {
       id: 'set_threshold',
       anchor: ['sa.07.model', 'sa.07.offset', 'sa.07.readout'],
       do: 'Drag the OFFSET x slider to 0.4 m.',
-      notice: 'The projection line lands on the edge of the base, and the readout says THRESHOLD.',
+      notice: 'The projection line lands on the edge of the base, and the PROJECTION readout says THRESHOLD.',
       why: 'At the edge, any extra push tips the object.',
       target: { control: 'state', value: 'threshold' },
     },
@@ -298,7 +298,7 @@ export const SAFETY_LESSON_07: SafetyLessonDef = {
       id: 'set_outside',
       anchor: ['sa.07.model', 'sa.07.offset', 'sa.07.readout'],
       do: 'Drag the OFFSET x slider to 0.5 m.',
-      notice: 'The readout says OUTSIDE, and a dashed outline shows how the object would tip about that edge.',
+      notice: 'The PROJECTION readout says OUTSIDE, and a dashed outline shows how the object would tip about that edge.',
       why: 'Once the projection line is past the edge, the ideal object cannot stay upright by itself.',
       target: { control: 'state', value: 'outside' },
     },
@@ -306,7 +306,7 @@ export const SAFETY_LESSON_07: SafetyLessonDef = {
       id: 'add_unknown_rating',
       anchor: ['sa.07.model', 'sa.07.condition', 'sa.07.hold'],
       do: 'Drag the OFFSET x slider back to 0.1 m. Then tap CONDITION and pick UNKNOWN RATING.',
-      notice: 'HOLD appears, although the projection line is inside the base again.',
+      notice: 'STATUS now reads HOLD, and the plate on the drawing reads HOLD · UNKNOWN RATING, although PROJECTION reads INSIDE again.',
       why: 'A rating that nobody knows overrides any result from the ideal model. The real equipment waits for a qualified check.',
       target: { control: 'state', value: 'cond_unknown_rating' },
     },

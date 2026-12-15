@@ -26,7 +26,7 @@ import { INK, KeyStrip, Lbl, mk, type KeyCellSpec } from '../sharedB/parts';
 import { ScopeGlass } from '../sharedB/finish';
 import { fmtHz, humAnalysis, type HumAnalysis, type PeakKind } from '../../engine/hum';
 import { KEY_SYMBOLS, SOUND_SHORT, keyHere, labeledPeaks, type AB, type KeySymbol, type Region, type SoundId } from './model';
-import { DB_BOTTOM, LOG_MAX_HZ, LOG_TICKS, LOW_MAX_HZ, MARKERS, dbY, logSpecPathD, logX, lowSpecPathD, lowX, scopeLayout, scopeNeedH, wavePathD, type ScopeLayout } from './geometry';
+import { DB_BOTTOM, LOG_MAX_HZ, LOG_TICKS, LOW_MAX_HZ, MARKERS, PEAK_LABEL_OFF, dbY, logSpecPathD, logX, lowSpecPathD, lowX, peakLabelRows, scopeLayout, scopeNeedH, wavePathD, type PeakLabelPlace, type ScopeLayout } from './geometry';
 
 export type HumStageState = {
   sound: SoundId;
@@ -94,6 +94,10 @@ function ScopeScene({ w, h, ts, st, a }: { w: number; h: number; ts: number; st:
   const peaks = labeledPeaks(st.sound, st.region, st.ab);
   const lowPeaks = peaks.filter((p) => p.hz <= LOW_MAX_HZ);
   const fullPeaks = peaks.filter((p) => p.hz > LOW_MAX_HZ && p.hz <= LOG_MAX_HZ);
+  // Where each peak's words go: right of its triangle, or left of it when they would run into the label
+  // before them or off the panel (geometry placePeakLabels).
+  const labels = peakLabelRows(L, peaks, ts);
+  const kindOf = (hz: number): PeakKind => peaks.find((p) => p.hz === hz)?.kind ?? 'tone';
   const broadband = st.ab === 'b' && a.recipe.broadband;
   const waveInk = st.ab === 'a' ? WAVE_INK.a : WAVE_INK.b;
   return (
@@ -184,7 +188,7 @@ function ScopeScene({ w, h, ts, st, a }: { w: number; h: number; ts: number; st:
           0 dB
         </Lbl>,
         <Lbl key={`b${k}`} x={L.gutter / 2} y={p.y + p.h - 5 * ts} fs={9 * ts} color={INK.dim} face="mono" width={L.gutter}>
-          {String(DB_BOTTOM)}
+          {String(DB_BOTTOM).replace('-', '−')}
         </Lbl>,
       ])}
 
@@ -218,11 +222,11 @@ function ScopeScene({ w, h, ts, st, a }: { w: number; h: number; ts: number; st:
       ))}
 
       {/* the peaks, labeled in text */}
-      {lowPeaks.map((p, i) => (
-        <PeakLabel key={p.hz} x={lowX(L.low, p.hz)} y={dbY(L.low, a.db[Math.round(p.hz)])} top={L.low.y} text={i === 0 ? fmtHz(p.hz) : fmtHz(p.hz).replace(' Hz', '')} kind={p.kind} ts={ts} />
+      {labels.low.map((p) => (
+        <PeakLabel key={p.hz} at={p} y={dbY(L.low, a.db[Math.round(p.hz)])} top={L.low.y} kind={kindOf(p.hz)} ts={ts} />
       ))}
-      {fullPeaks.map((p) => (
-        <PeakLabel key={p.hz} x={logX(L.full, p.hz)} y={dbY(L.full, peakDb(a, p.hz))} top={L.full.y} text={fmtHz(p.hz)} kind={p.kind} ts={ts} />
+      {labels.full.map((p) => (
+        <PeakLabel key={p.hz} at={p} y={dbY(L.full, peakDb(a, p.hz))} top={L.full.y} kind={kindOf(p.hz)} ts={ts} />
       ))}
       {broadband ? (
         <>
@@ -258,13 +262,14 @@ function PeakMark({ x, y, kind, ts }: { x: number; y: number; kind: PeakKind; ts
   return <Path path={mk(`M${x - s} ${top - s * 1.4} L${x + s} ${top - s * 1.4} L${x} ${top} Z`)} color={PEAK_INK[kind]} />;
 }
 
-function PeakLabel({ x, y, top, text, kind, ts }: { x: number; y: number; top: number; text: string; kind: PeakKind; ts: number }) {
+function PeakLabel({ at, y, top, kind, ts }: { at: PeakLabelPlace; y: number; top: number; kind: PeakKind; ts: number }) {
   const fs = 9 * ts;
   // above the triangle, kept inside the panel
   const ly = Math.max(top + fs * 0.75, y - 11 * ts);
+  const off = PEAK_LABEL_OFF * ts;
   return (
-    <Lbl x={x + 10 * ts} y={ly} fs={fs} color={PEAK_INK[kind]} face="mono" align="left" width={56 * ts}>
-      {text}
+    <Lbl x={at.align === 'left' ? at.x + off : at.x - off} y={ly} fs={fs} color={PEAK_INK[kind]} face="mono" align={at.align} width={56 * ts}>
+      {at.text}
     </Lbl>
   );
 }
@@ -282,7 +287,7 @@ function keyCell(sym: KeySymbol, st: HumStageState): KeyCellSpec {
         swatch: (
           <Group>
             <RoundedRect x={0} y={0} width={24} height={12} r={1.5} color="#060a08" />
-            <Path path={mk(d)} style="stroke" strokeWidth={1.1} color={WAVE_INK.b} />
+            <Path path={mk(d)} style="stroke" strokeWidth={1.1} color={st.ab === 'a' ? WAVE_INK.a : WAVE_INK.b} />
           </Group>
         ),
       };

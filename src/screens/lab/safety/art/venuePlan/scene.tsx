@@ -142,7 +142,7 @@ function Drawing({ view }: { view: View }) {
   );
 }
 
-export function VenuePlanFigure({ keyItems, a11yLabel }: { keyItems: readonly string[]; a11yLabel: string }) {
+export function VenuePlanFigure({ keyItems, a11yLabel, onView }: { keyItems: readonly string[]; a11yLabel: string; /** Told of every BEFORE / AFTER tap, so the page can report the view to the guide. */ onView?: (view: 'before' | 'after') => void }) {
   const [view, setView] = useState<View>('before');
   const check = routeCheck(view)
     .map((r) => r.text)
@@ -153,7 +153,10 @@ export function VenuePlanFigure({ keyItems, a11yLabel }: { keyItems: readonly st
         {(['before', 'after'] as const).map((v) => (
           <Pressable
             key={v}
-            onPress={() => setView(v)}
+            onPress={() => {
+              setView(v);
+              onView?.(v);
+            }}
             accessibilityRole="button"
             accessibilityState={{ selected: view === v }}
             accessibilityLabel={`${VIEW_WORDS[v]} view`}

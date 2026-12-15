@@ -30,7 +30,7 @@ export const SAFETY_LESSON_08: SafetyLessonDef = {
   ],
   figure: {
     caption:
-      'A map of a fictional route from the stage door to a truck: corridor, dock edge, a marked pedestrian lane beside an active lift-truck lane, a loading ramp and the vehicle. A heavy road case with one questionable caster is shown at the stage door. Crew are standing figures in the pedestrian lane; no one is drawn in a vehicle’s path.',
+      'A map of a fictional route from the stage door to a truck: corridor, dock edge, a marked pedestrian lane beside an active lift-truck lane, a loading ramp and the vehicle. A heavy road case with one questionable caster is shown at the stage door. Crew are standing figures in the pedestrian lane.',
     key: [
       'Stage door',
       'Corridor',
@@ -67,7 +67,7 @@ export const SAFETY_LESSON_08: SafetyLessonDef = {
           {
             id: 'b_stop',
             text: 'Stop, tag the case, report the caster, and move it on the rated cart with crew support.',
-            why: 'Right. A defective caster stops the move. An approved handling aid and enough crew carry on the job.',
+            why: 'Right. A defective caster stops the move. The job goes on with an approved handling aid and enough crew.',
           },
           {
             id: 'c_kick',
@@ -117,6 +117,7 @@ export const SAFETY_LESSON_08: SafetyLessonDef = {
             id: 'a_roll_in',
             text: 'Roll the case straight in; it looks lined up.',
             why: 'A gap, a loose plate or a trailer that creeps forward can drop a case and a person off the dock edge.',
+            dangerous: true,
           },
           {
             id: 'b_confirm',
@@ -127,6 +128,7 @@ export const SAFETY_LESSON_08: SafetyLessonDef = {
             id: 'c_jump',
             text: 'Jump across into the truck first to check from inside.',
             why: 'Jumping a dock gap is a fall hazard. Wait for confirmation instead.',
+            dangerous: true,
           },
         ],
         correctId: 'b_confirm',
@@ -135,7 +137,7 @@ export const SAFETY_LESSON_08: SafetyLessonDef = {
         id: 's08_card_ramp',
         title: 'On the loading ramp',
         details: [
-          'Two crew are pushing the case up the ramp. A third crew member wants to help.',
+          'Two crew are moving the case up the ramp, one on each side of it. A third crew member wants to help.',
         ],
         choices: [
           {
@@ -382,7 +384,7 @@ export const SAFETY_LESSON_08: SafetyLessonDef = {
       id: 'stop_caster',
       anchor: ['sa.08.card_caster', 'sa.08.map'],
       do: 'On the card “Stage door: a wobbling caster”, pick what to do.',
-      notice: 'One caster wobbles and drags, and the route ahead includes a ramp.',
+      notice: 'The answer stops the move before the ramp. The case is tagged, the caster is reported, and the rated cart carries the case from here.',
       why: 'A defective caster stops the move. The case goes on a rated cart, with crew support.',
       target: { control: 's08_card_caster', value: 'b_stop' },
       showMe: false,
@@ -391,7 +393,7 @@ export const SAFETY_LESSON_08: SafetyLessonDef = {
       id: 'choose_lane',
       anchor: ['sa.08.card_lanes', 'sa.08.lanes'],
       do: 'On the card “Pedestrian lane or lift-truck lane?”, pick the route that fits.',
-      notice: 'The lift-truck lane is the shorter route, and a lift truck is working in it.',
+      notice: 'The answer takes the pedestrian lane, the longer route, and waits for the lift-truck operator’s clear signal before crossing the truck’s area.',
       why: 'People and vehicles are kept apart. A crossing is made only on the operator’s clear signal.',
       target: { control: 's08_card_lanes', value: 'b_ped_lane' },
       showMe: false,
@@ -409,7 +411,7 @@ export const SAFETY_LESSON_08: SafetyLessonDef = {
       id: 'runaway',
       anchor: ['sa.08.card_runaway', 'sa.08.alert'],
       do: 'On the card “A runaway case”, pick the response that fits.',
-      notice: 'The case is rolling free toward the street end of the dock.',
+      notice: 'The answer gets you out of the path of the case and shouts a warning to anyone ahead. Nobody tries to stop the case.',
       why: 'A body never stops a runaway load. People get clear, warn others and report it afterward.',
       target: { control: 's08_card_runaway', value: 'b_clear_warn' },
       showMe: false,

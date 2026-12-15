@@ -124,7 +124,8 @@ function SafetyCardLessonPage({
   lesson: SafetyLessonDef;
   layout: SafetyStackLayout;
   walk: Walk;
-  figure: (answers: Answers) => ReactNode;
+  /** `report` publishes one more value in the page's walk state (Lesson 6: the BEFORE / AFTER view). */
+  figure: (answers: Answers, report: (name: string, value: string) => void) => ReactNode;
 }) {
   const L = lesson;
   const CARDS = lessonCards(L);
@@ -137,7 +138,9 @@ function SafetyCardLessonPage({
     pickAnswer(q, c);
     setPicks((n) => n + 1);
   };
-  const walkState = useWalkState({ ...Object.fromEntries(CARDS.map((c) => [c.id, cardWalkValue(c, answers[c.id])])), picks });
+  const [reported, setReported] = useState<Record<string, string>>({});
+  const report = (name: string, value: string) => setReported((r) => (r[name] === value ? r : { ...r, [name]: value }));
+  const walkState = useWalkState({ ...Object.fromEntries(CARDS.map((c) => [c.id, cardWalkValue(c, answers[c.id])])), picks, ...reported });
   const binding: WalkBinding = { walk, state: walkState, setters: NO_SETTERS };
 
   // Done = every card right AND every quick check right. The frame reports
@@ -153,7 +156,7 @@ function SafetyCardLessonPage({
 
   return (
     <>
-      <CardLessonFrame lesson={asCardLesson(L)} ctx={frameCtx} checksAnchor={layout.checks} figure={figure(answers)}>
+      <CardLessonFrame lesson={asCardLesson(L)} ctx={frameCtx} checksAnchor={layout.checks} figure={figure(answers, report)}>
         <SafetyStackCards lesson={L} layout={layout} answers={answers} onPick={pick} detailsHead={DETAILS_HEAD_SA[L.num] ?? 'WHAT YOU SEE'} />
         {checksRight && !cardsRight ? <Text style={styles.remaining}>The quick checks are done. Answer every card above correctly to finish the lesson.</Text> : null}
       </CardLessonFrame>
@@ -248,7 +251,7 @@ export function SafetyLesson06Page({ ctx, walkHost = false }: PageProps) {
       lesson={L}
       layout={SA06_LAYOUT}
       walk={WALK_06}
-      figure={() => <VenuePlanFigure keyItems={L.figure.key} a11yLabel={L.figure.caption} />}
+      figure={(_answers, report) => <VenuePlanFigure keyItems={L.figure.key} a11yLabel={L.figure.caption} onView={(v) => report('view', v)} />}
     />
   );
 }

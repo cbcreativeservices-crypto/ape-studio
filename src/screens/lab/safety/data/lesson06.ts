@@ -38,6 +38,7 @@ export const SAFETY_LESSON_06: SafetyLessonDef = {
       'Wet patch with barrier',
       'Step edge and its lighting',
       'Open floor panel with barrier',
+      'Red ring: a conflict (BEFORE)',
       'BEFORE / AFTER view labels',
     ],
   },
@@ -45,7 +46,7 @@ export const SAFETY_LESSON_06: SafetyLessonDef = {
     kind: 'cards',
     unit: 's06_task',
     intro:
-      'A fictional venue an hour before doors, then during the show. For each problem, choose route changes, approved protection, cleanup or isolation, lighting or storage. After each choice, look at the ROUTE CHECK box in the drawing: a fix must not block an exit or the accessible route somewhere else.',
+      'A fictional venue an hour before doors, then during the show. For each problem, choose route changes, approved protection, cleanup or isolation, lighting or storage. Tap BEFORE and AFTER above the drawing and read the ROUTE CHECK box: a fix must not block an exit or the accessible route somewhere else.',
     cards: [
       {
         id: 's06_card_exit',
@@ -86,7 +87,7 @@ export const SAFETY_LESSON_06: SafetyLessonDef = {
           {
             id: 'a_reroute_wall',
             text: 'Reroute it along the wall under the stage lip, out of the aisle.',
-            why: 'Right. Removing the cable from the walking route beats covering it or warning about it.',
+            why: 'Right. Removing the cable from the walking route works better than covering it or warning about it.',
           },
           {
             id: 'b_sign',
@@ -113,6 +114,7 @@ export const SAFETY_LESSON_06: SafetyLessonDef = {
             id: 'a_accept',
             text: 'Accept it: the aisle is clear now.',
             why: 'Fixing one route by obstructing an exit trades a trip hazard for a blocked escape path.',
+            dangerous: true,
           },
           {
             id: 'b_reject',
@@ -123,6 +125,7 @@ export const SAFETY_LESSON_06: SafetyLessonDef = {
             id: 'c_ramp_door',
             text: 'Accept it with a cable ramp across the doorway.',
             why: 'A cable ramp is never permission to obstruct an exit. It can trip people and catch wheels in a hurry.',
+            dangerous: true,
           },
         ],
         correctId: 'b_reject',
@@ -236,6 +239,7 @@ export const SAFETY_LESSON_06: SafetyLessonDef = {
             id: 'a_after',
             text: 'Fine for now; clear them before the audience leaves.',
             why: 'Exits stay clear the whole time people are present. An emergency does not wait for the end of the show.',
+            dangerous: true,
           },
           {
             id: 'b_clear_now',
@@ -265,7 +269,7 @@ export const SAFETY_LESSON_06: SafetyLessonDef = {
         {
           id: 'b_reroute',
           text: 'Reroute it along the wall, out of the walkway.',
-          why: 'Right. Removing the hazard from where people walk beats warning about it.',
+          why: 'Right. Removing the hazard from where people walk works better than warning about it.',
         },
         {
           id: 'c_yellow',
@@ -313,8 +317,8 @@ export const SAFETY_LESSON_06: SafetyLessonDef = {
         },
         {
           id: 'c_close_yourself',
-          text: 'Slam it shut, even though the technician is working below.',
-          why: 'Closing it on someone working there is a new hazard. Guard it and talk to the technician.',
+          text: 'Close it yourself and carry on.',
+          why: 'Someone may be working there, and closing it is the responsible person’s job. Guard it and tell them.',
         },
       ],
       correctId: 'a_stop',
@@ -358,7 +362,7 @@ export const SAFETY_LESSON_06: SafetyLessonDef = {
     {
       id: 't_conflicts',
       anchor: 'sa.06.conflicts',
-      says: 'The route check lists what blocks the exit path and the step-free route in BEFORE. In AFTER it reads CLEAR for both.',
+      says: 'In BEFORE, the route check names two blocks: the proposed reroute through the exit door, and the case on the step-free route. In AFTER it reads CLEAR for both.',
     },
     {
       id: 't_views',
@@ -377,7 +381,7 @@ export const SAFETY_LESSON_06: SafetyLessonDef = {
       id: 'clear_exit',
       anchor: ['sa.06.card_exit', 'sa.06.alert'],
       do: 'On the card “Cases stacked in front of an exit”, pick what to do.',
-      notice: 'The stacked cases block one of the exits the audience needs.',
+      notice: 'The cases go to proper storage before anyone is let in, and the stage manager is told.',
       why: 'A required exit is cleared at once and kept clear. A sign never takes its place.',
       target: { control: 's06_card_exit', value: 'b_clear' },
       showMe: false,
@@ -393,8 +397,8 @@ export const SAFETY_LESSON_06: SafetyLessonDef = {
     },
     {
       id: 'reject_exit_route',
-      anchor: ['sa.06.card_reroute_exit', 'sa.06.conflicts'],
-      do: 'On the card “A reroute that crosses the exit”, pick the answer that fits.',
+      anchor: ['sa.06.card_reroute_exit', 'sa.06.conflicts', 'sa.06.before_after'],
+      do: 'Tap BEFORE above the drawing. Then, on the card “A reroute that crosses the exit”, pick the answer that fits.',
       notice: 'In BEFORE, the route check reads “Reroute through the exit door: BLOCKS EXIT”: this reroute would put the cable through the exit doorway.',
       why: 'A fix must not create a new obstruction somewhere else.',
       target: { control: 's06_card_reroute_exit', value: 'b_reject' },
@@ -404,7 +408,7 @@ export const SAFETY_LESSON_06: SafetyLessonDef = {
       id: 'guard_panel',
       anchor: ['sa.06.card_panel', 'sa.06.alert'],
       do: 'On the card “Open floor panel”, pick the response that fits.',
-      notice: 'The panel is open while the technician is away, and people are walking nearby.',
+      notice: 'The answer stops people walking near the open panel, keeps a person or a barrier at it, and tells the technician or venue staff.',
       why: 'People are stopped from walking near it first. The panel stays guarded until the responsible person closes it.',
       target: { control: 's06_card_panel', value: 'b_stop_traffic' },
       showMe: false,
