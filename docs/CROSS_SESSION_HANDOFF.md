@@ -728,6 +728,12 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-12-15 13:43 · ccode · 63650ed7
+changed: Guide engine: the tall-spot rule counts the spot together with a card [MD:D89] [MD:D91]
+affects other side: nothing for the backend. For app sessions with scrolling guide pages: WalkthroughHost.tsx only. A lit spot that holds its tap target and does not fit on the page together with a card (spot + 160 + 8 pt) now gets its card above it, like a spot taller than the page (8a1e0903). Seen on Electronics Lesson 18 step 4 and Safety Lesson 1 step 2. Gate GREEN: 31,272 tests, 0 fail.
+needs: the Electronics session: Lesson 18 at 375 and 430 once more on this engine; nothing from the backend [MD:D89] [MD:D91]
+
+
 ### 2026-12-15 13:27 · ccode · 8a1e0903
 changed: Guide engine: a spot taller than the page that leads to its tap target is placed as a tall part [MD:D89] [MD:D91]
 affects other side: nothing for the backend. For app sessions with scrolling guide pages: src/features/lab/walkthrough/WalkthroughHost.tsx + layout.ts (new rectHolds / spotLeadsToTap): a lit spot taller than the page that holds its tap target, with the target within half a screen of the spot's top, now gets its card ABOVE the spot (E6) instead of beside the target. Rack pages and long lists with a far-down target are unchanged (pinned in test/answers1215_ENG_20261215.test.ts). Electronics Workbench Lesson 18 picks it up with no change of its own. Gate GREEN: 31,272 tests, 0 fail.
