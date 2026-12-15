@@ -728,6 +728,12 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-12-15 00:53 · ccode · 41198f04
+changed: Grounding + Safety labs: audit pass 2 again on Fable, 92 findings, fixes (owner 2026-12-15 "run audit pass 2 again on Fable") [MD:D89] [MD:D91]
+affects other side: nothing for the backend (no server, schema or edge-function change; both labs are still web-preview harness only). For other app sessions: one shared line in src/features/lab/walkthrough/WalkthroughHost.tsx (the page-reveal `card` key now carries the first tap target; a guard, no visible change on any rack page). The uncommitted `backAlone` hunk in that file and its pin in test/walkPageReveal_20261214.test.ts are another session's and were left out again. Gate GREEN at commit: 30,453 tests, 0 fail.
+needs: owner answers to the questions file C:\Users\profe\Downloads\2026-12-14_GROUNDING_SAFETY_AUDIT_QUESTIONS.html (82 questions; the 10 new ones, C1 to C10, come from this pass: inspector scoring, three redrawn inspector plans, new learner lines), before Phase 6 [MD:D89] [MD:D91]
+
+
 ### 2026-12-14 23:29 · ccode · eee603aa
 changed: Grounding + Safety labs: audit pass 1 again on Fable, 235 findings, fixes (owner 2026-12-14 "Yes, redo pass 1") [MD:D89] [MD:D91]
 affects other side: nothing for the backend (no server, schema or edge-function change; both labs are still web-preview harness only). For other app sessions: src/screens/lab/kit/PagedLab.tsx now mounts a BringIntoViewProvider (new kit/bringIntoView.ts + kit/bringDelta.ts: a page part may ask the paged lab to scroll it into view after a tap; only the Safety Inspector calls it) and stamps its own scrolls (OWN_SCROLL_MS); the guide host passes `card` to the page reveal (revealLook in revealDelta.ts). Two new key-swatch kinds in grounding/art/figureKey/types.ts. Committed on a gate that was NOT green: 28,981 tests, 1 failing, in the Electronics session's own untracked test/electronicsContent_20261214.test.ts (owner 2026-12-14 "Commit now, noted"). Left uncommitted on purpose in the checkout: another session's backAlone hunk in WalkthroughHost.tsx and its pin in test/walkPageReveal_20261214.test.ts. Not seen or heard on a phone; the new scroll's phone path is not verified.
