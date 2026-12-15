@@ -728,6 +728,12 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-12-15 01:09 · ccode · 764cee71
+changed: Electronics Workbench lab (lab 3 of D89): 20 lessons + Cases A, B, C built for the preview harness only [MD:D89]
+affects other side: nothing for the backend (no server, schema or edge-function change; the lab is reached only through the web preview #labpreview/ElectronicsWorkbenchLab: no Labs-menu row, no credit wiring, no walkthrough-host activation). For other app sessions: everything is new under src/screens/lab/electronics/ plus 8 lines in src/dev/webPreviews.tsx; no shared kit was edited. The lab IMPORTS the Grounding lab's art/sharedB (splitStage, INK, key swatch type), art/keyStripA/geometry.ts (KEY_FS, KEY_ROW, KEY_HEAD, KEY_SWATCH, stageSplit) and pages/lessonPartsA, and the rack's ModelNote / RackUnit: a change to those reaches this lab. It draws its KEY with its own strip (bench/KeyStripEW.tsx), because the shared strip cuts a key line after two lines. Gate GREEN tests=30466 fail=0.
+needs: owner answers to the 23 HOLDs in C:\Users\profe\Downloads\2026-12-14_ELECTRONICS_WORKBENCH_LAB_PLAN.html (the build follows the suggested answers, marked PAUSED in docs/labs/electronics-workbench/DECISIONS.md), and the owner's go for Phase 6 [MD:D89]. Not yet seen on a phone; not yet seen on screen: Lesson 19, any guide walked to its end, any job worked through [MD:D89]
+
+
 ### 2026-12-15 01:04 · ccode · 82427e84
 changed: Guide step cards: ‹ BACK alone was an empty tall box on a phone (Pixel 2026-12-14, Gate STEP 1). flexBasis 'auto' alone does not undo navBtn's flex: 1 on native; flex: 0 is added beside the spelled-out longhands (kept for the web) and minWidth 96 keeps "‹ BACK" on one line. Ratchet updated. Seen fixed on the Pixel across all 12 guides (owner 2026-12-14 "pixel is plugged in - continue") [MD:D91]
 affects other side: nothing for the backend (app-only JS style line; reaches phones with the next OTA). For other app sessions: the backAlone style in WalkthroughHost.tsx is now committed with its pin in test/walkPageReveal_20261214.test.ts. Gate GREEN at commit: 30,466 tests, 0 fail.
