@@ -110,7 +110,8 @@ describe('3. every spot a guide points at is on its page', () => {
         assert.ok(m, `${a}: not one of this lesson's names`);
         const local = m![1];
         assert.ok(!ids.has(local), `${a}: a dock control must be named key:${local} or lane:${local}`);
-        const onPage = cards.includes(local) || new RegExp(`['"\`]${local}['"\`]`).test(PAGES) || new RegExp(`['"\`.]${local}['"\`]`).test(benchSrc);
+        // `<card id>_block`: a card with its own drawing, registered as one spot by CardsLessonPage (Lesson 18, WK5-18).
+        const onPage = cards.includes(local) || (/_block$/.test(local) && cards.includes(local.replace(/_block$/, '')) && /`\$\{card\.id\}_block`/.test(PAGES)) || new RegExp(`['"\`]${local}['"\`]`).test(PAGES) || new RegExp(`['"\`.]${local}['"\`]`).test(benchSrc);
         assert.ok(onPage, `${a}: nothing on the page is named "${local}"`);
       }
     });

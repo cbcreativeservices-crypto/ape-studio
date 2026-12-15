@@ -28,6 +28,11 @@ const MAP: EwWalkMap = {
     t_cards: 'TRY IT',
     t_setup: 'STOP-WORK DECISION',
   },
+  // Each step's SPOT (its anchor, data/lesson18.ts) is its card WITH the drawing just above it (`<card id>_block`), so
+  // the drawing the DO names is part of the step. The TAP TARGET stays the card (the house check: a DO that says
+  // "pick" lists one). Seen 2026-12-15 (WK5-18): the spot is taller than a phone screen, and the guide engine keeps a
+  // tap target whole and uncovered, so it shows the card and leaves the drawing above the screen. Showing the spot's
+  // top first is a rule for the shared engine (src/features/lab/walkthrough/), asked of the session that owns it.
   taps: {
     judge_good: ['ew.18.e18_card_good'],
     find_bridge: ['ew.18.e18_card_bridge'],

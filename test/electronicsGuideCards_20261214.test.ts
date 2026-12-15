@@ -107,7 +107,8 @@ for (const { n, L, G, labels } of CASES) {
 
     it('3. every spot is one the cards page registers; no dock controls', () => {
       assert.deepEqual(G.map.dock, {});
-      const page = new Set(['drawing', 'key', 'cards', 'checks', ...cardIds]);
+      // Lesson 18 draws each card's own drawing above it; the drawing and the card are one spot, `<card id>_block`.
+      const page = new Set(['drawing', 'key', 'cards', 'checks', ...cardIds, ...(n === 18 ? [...cardIds].map((c) => `${c}_block`) : [])]);
       const all = [
         ...walk.tour.flatMap((c: AnyRec) => [...list(c.anchor), ...list(c.tapTargets), ...list(c.introduces)]),
         ...walk.steps.flatMap((s: AnyRec) => [...list(s.anchor), ...list(s.noticeAnchor), ...list(s.tapTargets)]),
@@ -136,7 +137,9 @@ for (const { n, L, G, labels } of CASES) {
         assert.equal(ws.showMe, false, `${s.id}: Show me never picks an answer`);
         if (TAP_WORDS.test(s.do)) assert.deepEqual(s.tapTargets, [`ew.${nn(n)}.${card.id}`]);
         assert.ok(s.do.includes(`“${card.title}”`), `${s.id}: the DO names the card by its title`);
-        assert.ok(list(s.anchor).includes(`ew.${nn(n)}.${card.id}`), `${s.id}: the step points at its card`);
+        // Lesson 18 points at the card WITH its drawing (`<card id>_block`, WK5-18): the DO line says to look at the drawing.
+        const spot = n === 18 ? `ew.${nn(n)}.${card.id}_block` : `ew.${nn(n)}.${card.id}`;
+        assert.ok(list(s.anchor).includes(spot), `${s.id}: the step points at its card`);
       }
     });
 

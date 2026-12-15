@@ -43,10 +43,19 @@ export function cardWalkValue(card: DecisionCard, tried: readonly string[] | und
   return t.includes(card.correctId) ? card.correctId : (t[t.length - 1] ?? '');
 }
 
-/** Every anchor a cards lesson's page registers, for the content test. */
-export function cardsPageAnchors(L: ElectronicsLessonDef): Set<string> {
+/** Every anchor a cards lesson's page registers, for the content test. `drawn`: the cards that have a drawing of
+ *  their own above them (Lesson 18's eight); each of those also registers `<card id>_block`, the drawing and the
+ *  card as one spot. */
+export function cardsPageAnchors(L: ElectronicsLessonDef, drawn: readonly string[] = []): Set<string> {
   const cards = L.interaction.kind === 'cards' ? L.interaction.cards : [];
-  return new Set<string>([ewAnchor(L.num, 'drawing'), ewAnchor(L.num, 'key'), ewAnchor(L.num, 'cards'), ewAnchor(L.num, 'checks'), ...cards.map((c) => ewAnchor(L.num, c.id))]);
+  return new Set<string>([
+    ewAnchor(L.num, 'drawing'),
+    ewAnchor(L.num, 'key'),
+    ewAnchor(L.num, 'cards'),
+    ewAnchor(L.num, 'checks'),
+    ...cards.map((c) => ewAnchor(L.num, c.id)),
+    ...cards.filter((c) => drawn.includes(c.id)).map((c) => ewAnchor(L.num, `${c.id}_block`)),
+  ]);
 }
 
 export function CardsLessonPage({
@@ -111,12 +120,14 @@ export function CardsLessonPage({
             {cards.map((card) => {
               const drawing = cardFigure?.(card.id);
               const view = <DecisionCardView key={card.id} card={card} tried={answers[card.id] ?? []} onPick={(cid) => pickCard(card.id, cid)} anchors={{ card: ewAnchor(L.num, card.id) }} />;
-              // The drawing sits directly above the card that asks about it, as one block.
+              // The drawing sits directly above the card that asks about it, as one block, and the block is one walk
+              // spot (`<card id>_block`): a guide step that says "look at the drawing just above the card" rings the
+              // drawing with the card, so the guide card is never placed over the drawing it names (WK5-18, 2026-12-15).
               return drawing ? (
-                <View key={card.id} style={styles.cardBlock}>
+                <WalkAnchor key={card.id} id={ewAnchor(L.num, `${card.id}_block`)} style={styles.cardBlock}>
                   {drawing}
                   {view}
-                </View>
+                </WalkAnchor>
               ) : (
                 view
               );

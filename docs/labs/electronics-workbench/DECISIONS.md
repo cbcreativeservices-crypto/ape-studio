@@ -154,6 +154,7 @@ jobs each in Cases A and B (0 HIGH, 11 MED, 23 LOW; every quoted figure matched 
 | R33 | Case B's CLIP option is REF (was REFERENCE), the name the drawing and the hazard card already use: with REFERENCE the dock had to tighten and LOG READING was cut to "LOG RE…" at 375 wide. | WK3-D-B-01. |
 | R34 | Lesson 20 steps 4, 5 and 15, the half-split key idea and quick check 1 say where the SIGNAL is lost (R23 swept). The case page's retest line ends "The job is done only when the new readings show it." | WK3-D-20-01, -B-03. |
 | R35 | A refused pick: the NOTICE says what the key reads and what the bench did (Lesson 12: the RESISTOR key reads NONE, the bench refuses it, the drawing keeps the 330 Ω resistor). A NOTICE quotes the screen's own words (Lesson 2 "OPEN and NO RETURN"; Lesson 6 PK-PK 1 V and RMS 353.6 mV; Lesson 11 "the words at the left, just over the graph"). Lesson 7's record puts a reading taken again on top. Lesson 3's drawing says "SET 12 V". Lesson 1's cards 4 to 8 each end with a question. | The LOW rows of the third walk. |
+| R36 | A guide step that names a card's own drawing ("look at the drawing just above the card") has as its spot the drawing and the card together: Lesson 18's cards page registers each card with its drawing as one spot `ew.18.<card>_block`, and the 8 Lesson 18 steps are anchored on it. The tap target stays the card (the shared check: a DO that says "pick" lists one). | WK5 (guide-engine check), Lesson 18 MED x 8. |
 
 Rejected: a KEY line for the crack on Lesson 19's board D (the crack is the clue to find; no fault clue has a KEY line).
 
@@ -191,6 +192,28 @@ preview rendered blank until that session restored the export (11:04). The node 
 failed. **Rule from it:** this lab borrows parts from the Grounding lab, so a ratchet in
 `test/electronicsReviewLead_20261215.test.ts` reads every named import and re-export that leaves
 `src/screens/lab/electronics/` for another lab's file and fails when the name is no longer exported there.
+
+### Guide-engine check (WK5), same day, on the Grounding session's uncommitted shared guide changes
+
+A walker checked, at 375 x 812 in its own tab, the four guide-engine changes the Grounding and Safety session made in the shared
+walkthrough host (not committed when checked). Result: 0 HIGH, 8 MED, 9 LOW.
+- "Show me" on a step that is already right completes it in 0.7 to 1.2 s (Lessons 2, 6, 12, 16), with no false DONE; Lesson 12's
+  refused pick (NONE) is handled. START OVER (PRACTICE) asks "Start a fresh practice run?" and resets the lesson.
+- A tall part with no tap target: the guide card sits above it and its top shows (Lesson 1).
+- MED x 8, Lesson 18: every step says "look at the drawing just above the card", but only the question card was ringed; the
+  drawing was above the screen (steps 1 to 3) or under the guide card (steps 4 to 8). Fixed on this side by R36 (the spot is
+  the drawing and the card). Seen on screen after the fix: with the card as the tap target the engine still shows the card and
+  leaves the drawing above the screen, because it keeps a tap target whole and uncovered and the spot (about 693 px) is taller
+  than the page area (682 px). With no tap target it is right (guide card 142 to 295, drawing from 307, step 7 completes with
+  "You wired by the molded pin numbers."), but the shared check refuses a "pick" step with no tap target. So the anchors are
+  in place and the last part is a rule for the shared engine: a step whose spot is taller than the page and holds its tap
+  target is placed as a tall part. Sent to the Grounding and Safety session (local_50efe5d4) on 2026-12-15. ⏸ OPEN until that
+  engine rule lands; Lesson 18 picks it up with no change here.
+- Shared, told to that session: Lesson 16 step 3 asks to set FAULT when it is already set and locked; "You picked …" lines
+  after Show me; the DONE card's top sits about 20 px under the two-line header; Lesson 5's cards cover the meter; 259 old
+  "Maximum update depth exceeded" console errors (none raised during the steps).
+- Environment only: in a hidden pane `requestAnimationFrame` runs 0 frames and smooth scroll never moves the page; the walkers
+  shimmed both in their own tab to see placement at all.
 
 ### Build rules taken from the spec (not open)
 - Every circuit is a low-voltage MODEL and says so. No wall-power, tube or high-voltage procedure anywhere.

@@ -227,3 +227,25 @@ describe('LEAD round 5: every name the Electronics lab imports from another labâ
     assert.deepEqual(missing, []);
   });
 });
+
+describe('LEAD (guide-engine check WK5-18): a step that says "look at the drawing just above the card" rings the drawing with the card', () => {
+  const rd = (p: string) => readFileSync(p, 'utf8').replace(/\r\n/g, '\n');
+  it('Lesson 18: every walkthrough step that names "the drawing just above the card" is anchored on that card\'s _block', () => {
+    const src = rd('src/screens/lab/electronics/data/lesson18.ts');
+    const walk = src.slice(src.indexOf('  walkthrough: ['));
+    const steps = [...walk.matchAll(/anchor: '([^']+)',\n\s+do: '([^']+)'/g)];
+    assert.equal(steps.length, 8, 'eight steps found');
+    for (const [, anchor, doLine] of steps) {
+      if (/drawing just above the card/.test(doLine!)) assert.match(anchor!, /^ew\.18\.e18_card_[a-z]+_block$/, doLine);
+    }
+  });
+  it('Lesson 18 keeps each card as its tap target (the house check: a DO that says "pick" lists one)', () => {
+    const g = rd('src/screens/lab/electronics/pages/guides/guide18.ts');
+    for (const id of ['good', 'bridge', 'little', 'ball', 'lifted', 'setup', 'connectors', 'test']) assert.match(g, new RegExp(`\\['ew\\.18\\.e18_card_${id}'\\]`), id);
+  });
+  it('the cards page registers the drawing and its card as one WalkAnchor `<card id>_block`', () => {
+    const page = rd('src/screens/lab/electronics/pages/CardsLessonPage.tsx');
+    assert.match(page, /<WalkAnchor key=\{card\.id\} id=\{ewAnchor\(L\.num, `\$\{card\.id\}_block`\)\}/);
+    assert.match(page, /\{drawing\}\s*\{view\}\s*<\/WalkAnchor>/);
+  });
+});
