@@ -728,6 +728,12 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-12-15 01:04 · ccode · 82427e84
+changed: Guide step cards: ‹ BACK alone was an empty tall box on a phone (Pixel 2026-12-14, Gate STEP 1). flexBasis 'auto' alone does not undo navBtn's flex: 1 on native; flex: 0 is added beside the spelled-out longhands (kept for the web) and minWidth 96 keeps "‹ BACK" on one line. Ratchet updated. Seen fixed on the Pixel across all 12 guides (owner 2026-12-14 "pixel is plugged in - continue") [MD:D91]
+affects other side: nothing for the backend (app-only JS style line; reaches phones with the next OTA). For other app sessions: the backAlone style in WalkthroughHost.tsx is now committed with its pin in test/walkPageReveal_20261214.test.ts. Gate GREEN at commit: 30,466 tests, 0 fail.
+needs: nothing
+
+
 ### 2026-12-15 00:53 · ccode · 41198f04
 changed: Grounding + Safety labs: audit pass 2 again on Fable, 92 findings, fixes (owner 2026-12-15 "run audit pass 2 again on Fable") [MD:D89] [MD:D91]
 affects other side: nothing for the backend (no server, schema or edge-function change; both labs are still web-preview harness only). For other app sessions: one shared line in src/features/lab/walkthrough/WalkthroughHost.tsx (the page-reveal `card` key now carries the first tap target; a guard, no visible change on any rack page). The uncommitted `backAlone` hunk in that file and its pin in test/walkPageReveal_20261214.test.ts are another session's and were left out again. Gate GREEN at commit: 30,453 tests, 0 fail.
