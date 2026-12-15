@@ -196,6 +196,11 @@ import { SafetyLabScreen } from '../screens/lab/safety/SafetyLabScreen';
 // Harness only: the guides are not on for learners until Phase 6.
 const GroundingElectricalLabGuide = () => <GroundingElectricalLabScreen guidePreview />;
 const SafetyLabGuide = () => <SafetyLabScreen guidePreview />;
+// Electronics Workbench Lab (third D89 lab, 2026-12-14): `#labpreview/ElectronicsWorkbenchLab` and, with each lesson's guided walk on,
+// `#labpreview/ElectronicsWorkbenchLabGuide`. ⏸ Harness only until the owner's go for Phase 6: no Labs-menu row, no route, no credit [MD:D89].
+import { ElectronicsWorkbenchLabScreen } from '../screens/lab/electronics/ElectronicsWorkbenchLabScreen';
+const ElectronicsWorkbenchLabGuide = () => <ElectronicsWorkbenchLabScreen guidePreview />;
+import { ElectronicsArtCheckScreen } from '../screens/lab/electronics/dev/ArtCheck'; // dev check of the lab's drawing kits: `#labpreview/ElectronicsArtCheck`
 
 const LAB_PREVIEW_SCREENS: Record<string, ComponentType> = {
   OnboardingLanding: OnboardingLandingScreen as ComponentType,
@@ -299,6 +304,9 @@ const LAB_PREVIEW_SCREENS: Record<string, ComponentType> = {
   SafetyLab: SafetyLabScreen as ComponentType,
   GroundingElectricalLabGuide: GroundingElectricalLabGuide as ComponentType,
   SafetyLabGuide: SafetyLabGuide as ComponentType,
+  ElectronicsWorkbenchLab: ElectronicsWorkbenchLabScreen as ComponentType,
+  ElectronicsWorkbenchLabGuide: ElectronicsWorkbenchLabGuide as ComponentType,
+  ElectronicsArtCheck: ElectronicsArtCheckScreen as ComponentType,
   MikingHub: MikingHubScreen as ComponentType,
   EarLab: EarLabScreen as ComponentType,
   MikingLesson: MikingLessonScreen as ComponentType,
