@@ -728,6 +728,12 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-12-14 23:29 · ccode · eee603aa
+changed: Grounding + Safety labs: audit pass 1 again on Fable, 235 findings, fixes (owner 2026-12-14 "Yes, redo pass 1") [MD:D89] [MD:D91]
+affects other side: nothing for the backend (no server, schema or edge-function change; both labs are still web-preview harness only). For other app sessions: src/screens/lab/kit/PagedLab.tsx now mounts a BringIntoViewProvider (new kit/bringIntoView.ts + kit/bringDelta.ts: a page part may ask the paged lab to scroll it into view after a tap; only the Safety Inspector calls it) and stamps its own scrolls (OWN_SCROLL_MS); the guide host passes `card` to the page reveal (revealLook in revealDelta.ts). Two new key-swatch kinds in grounding/art/figureKey/types.ts. Committed on a gate that was NOT green: 28,981 tests, 1 failing, in the Electronics session's own untracked test/electronicsContent_20261214.test.ts (owner 2026-12-14 "Commit now, noted"). Left uncommitted on purpose in the checkout: another session's backAlone hunk in WalkthroughHost.tsx and its pin in test/walkPageReveal_20261214.test.ts. Not seen or heard on a phone; the new scroll's phone path is not verified.
+needs: owner answers to the questions file C:\Users\profe\Downloads\2026-12-14_GROUNDING_SAFETY_AUDIT_QUESTIONS.html (72 questions; the 32 marked "New tonight" come from this pass: short phones, answer-length tell, inspector scoring, art items), before Phase 6 [MD:D89] [MD:D91]
+
+
 ### 2026-12-14 21:55 · ccode · f5b38b81
 changed: Text fixes from the 2026-12-14 glossary/quiz/app-text audit: 104 learner-facing lines (wrong facts, typos, grammar, "tone" wording, writer slips); tests that pinned the old wording updated (owner 2026-12-14 "fix the broken quiz questions first, and fix the other obvious issues that do not need my critical input")
 affects other side: no server, schema or function change. Separately, quiz/glossary database fixes are PASTE FILES only (Downloads/2026-12-14_QUIZ_GLOSSARY_FIXES_SQL, 318 quiz rows + 57 glossary cards + a full-stop pass), not applied; the owner pastes them. Two glossary headword renames (LUFS, Liturgical acoustics) are held because src/features/notifications/curated/*.json name those cards.
