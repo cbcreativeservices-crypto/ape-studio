@@ -8,7 +8,8 @@
  * Run alone: node --test --test-timeout=120000 test/electronicsReviewLead_20261215.test.ts
  */
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import path from 'node:path';
 import { registerHooks } from 'node:module';
 import { describe, it } from 'node:test';
 import { fileURLToPath } from 'node:url';
@@ -177,5 +178,52 @@ describe('LEAD round 5 (third walk): the scope names its time base in the dial�
     const g = rd('src/screens/lab/electronics/art/panels/GraphPanel.tsx');
     assert.ok(g.includes('color={INK.dim} strokeWidth={STROKE.leader * ts}'));
     assert.doesNotMatch(g, /color=\{inkOf\(e\.ink\)\} strokeWidth=\{STROKE\.leader/);
+  });
+});
+
+describe('LEAD round 5: every name the Electronics lab imports from another lab’s file is still exported there', () => {
+  // 2026-12-15: a refactor in the Grounding lab moved CheckCard out of grounding/pages/lessonPartsA.tsx while
+  // electronics/pages/lessonParts.tsx still imported it. Nothing failed but the page: it rendered blank ("Element type
+  // is invalid … got: undefined"). The node tests do not type-check, so this ratchet reads the sources instead.
+  const ROOT = 'src/screens/lab/electronics';
+  const rd = (p: string) => readFileSync(p, 'utf8').replace(/\r\n/g, '\n');
+  const walk = (d: string): string[] => readdirSync(d).flatMap((n) => {
+    const p = `${d}/${n}`;
+    return statSync(p).isDirectory() ? walk(p) : /\.tsx?$/.test(n) ? [p] : [];
+  });
+  const resolve = (from: string, spec: string): string | null => {
+    const base = path.posix.normalize(`${path.posix.dirname(from)}/${spec}`);
+    for (const c of [base, `${base}.ts`, `${base}.tsx`, `${base}/index.ts`, `${base}/index.tsx`]) {
+      if (existsSync(c) && statSync(c).isFile()) return c;
+    }
+    return null;
+  };
+  const exportsName = (src: string, name: string): boolean => {
+    const n = name.replace(/[$]/g, '\\$');
+    if (new RegExp(`export\\s+(?:declare\\s+)?(?:async\\s+)?(?:function\\*?|const|let|var|class|type|interface|enum)\\s+${n}\\b`).test(src)) return true;
+    for (const m of src.matchAll(/export\s+(?:type\s+)?\{([^}]*)\}/g)) {
+      if (m[1]!.split(',').some((part) => part.trim().replace(/^type\s+/, '').split(/\s+as\s+/).pop()!.trim() === name)) return true;
+    }
+    return /export\s+\*\s+from/.test(src);
+  };
+  it('named imports and re-exports that leave src/screens/lab/electronics resolve to a real export', () => {
+    const missing: string[] = [];
+    let checked = 0;
+    for (const file of walk(ROOT)) {
+      const src = rd(file);
+      for (const m of src.matchAll(/(?:import|export)\s+(?:type\s+)?\{([^}]*)\}\s+from\s+'(\.[^']*)'/g)) {
+        const target = resolve(file, m[2]!);
+        if (!target || target.startsWith(`${ROOT}/`) || !target.startsWith('src/screens/lab/')) continue;
+        const tsrc = rd(target);
+        for (const part of m[1]!.split(',')) {
+          const name = part.trim().replace(/^type\s+/, '').split(/\s+as\s+/)[0]!.trim();
+          if (!name) continue;
+          checked += 1;
+          if (!exportsName(tsrc, name)) missing.push(`${file} needs ${name} from ${target}`);
+        }
+      }
+    }
+    assert.ok(checked > 100, `the scan found only ${checked} cross-lab names: the import pattern no longer matches`);
+    assert.deepEqual(missing, []);
   });
 });

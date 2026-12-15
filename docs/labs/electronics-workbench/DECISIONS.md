@@ -166,6 +166,32 @@ one-line action key (`src/screens/lab/rack/dockFit.ts`); once, the dock fell to 
 second (Lesson 12, not reproduced). In this lab's own panel kit, left for one clean change: the DIRTY labels row costs
 Lesson 8's plot about 14 dp of height.
 
+### Render check of round 5, same day (after commit 51729258)
+
+Two walkers checked every round-5 change on screen at 375 wide, and at 353 and 338 where width mattered; the lead
+re-checked Case B's dock and Lesson 15's scope at 353 and 338. Every round-5 change rendered as written (Lessons 1, 2,
+3, 6, 7, 8, 11, 12, 14, 15, 16, 17, 18, 19, 20; Cases B and C; Lessons 14, 15, 16, 19 and 20 walked to GUIDE COMPLETE
+again). No src change came out of it. Left as LOW notes:
+
+- Case B's LOG READING key was reported cut at 353 and 338 ("LOG REA…"). The lead's check: it is the first paint of a
+  background browser tab; once the page paints, the key reads LOG READING whole at 9.1 px inside its key at both
+  widths. Not a fault of the lab; the dock's fit lands one paint late (shared `rack/DockButton.tsx`).
+- Lessons 7 and 11 print "200 µs/div" and "10 µs/div"; Lesson 6 prints "0.2 ms/div" because its TIME / DIV key says
+  0.2 ms (R30). Lessons 7 and 11 have no time-base key, so nothing on their pages disagrees. Left.
+- Lesson 15 at 338 wide: "100 mV/div" sits against its tag's right border (the tag's pad is 1 dp by design). Whole,
+  tight. Panel-kit follow-up with the tick gap.
+- Lesson 3's drawing does not lay out again when the open page is resized without a reload. Not a phone case.
+- Shared guide shell: a step replayed after ‹ BACK or "Start at N" says "You set VIEW to BALANCED." when the setting
+  was already in place (Lessons 15, 16); once, two rings lit locked keys a step does not name (Lesson 12, not
+  reproduced).
+
+One thing that broke outside this lab: at 10:45 an uncommitted refactor in the Grounding lab moved `CheckCard` out of
+`grounding/pages/lessonPartsA.tsx`, which `electronics/pages/lessonParts.tsx` imports, and the whole Electronics
+preview rendered blank until that session restored the export (11:04). The node tests do not type-check, so nothing
+failed. **Rule from it:** this lab borrows parts from the Grounding lab, so a ratchet in
+`test/electronicsReviewLead_20261215.test.ts` reads every named import and re-export that leaves
+`src/screens/lab/electronics/` for another lab's file and fails when the name is no longer exported there.
+
 ### Build rules taken from the spec (not open)
 - Every circuit is a low-voltage MODEL and says so. No wall-power, tube or high-voltage procedure anywhere.
 - Circuit changes (a part swapped, a fault repaired, a lead moved to another jack, a topology key) are refused while
