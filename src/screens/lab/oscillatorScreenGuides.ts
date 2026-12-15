@@ -104,7 +104,7 @@ export const OSCILLATOR_SCREEN_GUIDES: Record<OscillatorScreenId, ScreenGuide> =
     ],
     tryThis: [
       'Open CONTROLS and read the PULSE 25% entry, then on EXPLORE pick PULSE 25%: bars 4, 8 and 12 are empty, and F0 — the pitch — has not moved.',
-      'Open CONTROLS and read the TRIANGLE entry, then on EXPLORE switch between TRIANGLE and SQUARE: the same bars are lit, but the triangle’s fall away far faster.',
+      'Open CONTROLS and read the TRIANGLE entry, then on EXPLORE switch between TRIANGLE and SQUARE: the same bars are lit, but the triangle’s bars fall away far faster.',
     ],
   },
 
@@ -124,7 +124,7 @@ export const OSCILLATOR_SCREEN_GUIDES: Record<OscillatorScreenId, ScreenGuide> =
       'Below the questions, FINISH · SEE WHAT’S LEFT › opens Where you are: the check’s status and the way back to labs.',
     ],
     changes: [
-      'Answers already right stay right if you switch to LEARN or EXPLORE and come back; leaving the lab before the last one starts the check over.',
+      'Answers already right stay right if you switch to LEARN or EXPLORE and come back; leaving the lab before the last one is right starts the check over.',
       'Get all four right and the check is passed; the page says so. A pass is kept: you never need to take the check twice.',
     ],
     teaches: [

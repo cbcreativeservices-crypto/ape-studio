@@ -107,7 +107,7 @@ export const CONNECTORS_POWER: ConnectorRecord[] = [
       'Two-blade plugs on double-insulated (Class II) devices share the same receptacles; the absence of a ground pin is only correct on equipment designed without one',
     ],
     commonMistakes: [
-      'Removing, bending back, or adapting away the ground pin so a three-prong plug fits a two-slot outlet — never acceptable; the ground pin is what keeps a fault from energizing the equipment chassis',
+      'Removing, bending back, or adapting away the ground pin so a three-prong plug fits a two-slot outlet — never acceptable; the ground pin gives fault current a path back to the panel, so the breaker trips instead of leaving the equipment chassis live',
       'Using a ground-lift (“cheater”) adapter to cure hum — never acceptable; never defeat the safety ground. The safe hum fixes: a DI or isolator ground-lift switch (pin 1 at the DI only), an isolation transformer, balanced connections, and powering the gear from the same circuit',
       'Keeping a damaged cord in service because “it still works” — cracked jackets, exposed conductors and heat-marked plugs leave service immediately',
       'Unplugging by pulling the cord instead of gripping the plug body — cord-yanking is how strain reliefs fail and conductors pull loose inside the plug; grip the plug itself, every time',

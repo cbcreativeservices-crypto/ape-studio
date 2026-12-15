@@ -199,7 +199,7 @@ function PageThreeThings({ ctx }: { ctx: PageCtx }) {
 
 /** What "balanced" buys you, in one line (CS-02). */
 export const CS_BALANCED_LINE =
-  'Balanced: the signal travels twice, one copy flipped, so noise picked up on the way cancels at the input.';
+  'Balanced: two matched wires carry one signal, so noise picked up on the way lands on both wires equally and cancels at the input.';
 
 function PageSamePlug({ ctx }: { ctx: PageCtx }) {
   const rec = getConnector('trs_quarter')!;
@@ -288,7 +288,7 @@ function PageBenchSpeaker({ ctx }: { ctx: PageCtx }) {
       <Lead>{group.blurb}</Lead>
       <Card tone="warn">
         <Eyebrow>THE FAMILY RULE</Eyebrow>
-        <Body>Everything on this bench carries a speaker-level signal — tens of volts and real current from an amplifier, not line level. Heavy unshielded conductors, connections made with the amplifier OFF — and never into a mic or line input.</Body>
+        <Body>Everything on this bench carries a speaker-level signal — tens of volts (over 100 V from a big amplifier) and real current, not line level. Heavy unshielded conductors, connections made with the amplifier OFF — and never into a mic or line input.</Body>
       </Card>
       {group.ids.map((id) => (
         <BenchCard key={id} id={id} open={bench.open.has(id)} onToggle={() => bench.toggleId(id)} />

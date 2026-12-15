@@ -97,7 +97,7 @@ type Decision = 'dismiss' | 'confirm' | 'restore' | 'hide' | 'delete' | 'suspend
 const FLAGGED: Record<string, string> = {
   threat: 'This was flagged as a threat of violence.',
   self_harm: 'This was flagged as a self-harm risk.',
-  child_safety: 'This was flagged as child safety.',
+  child_safety: 'This was flagged as a child-safety concern.',
 };
 
 /**

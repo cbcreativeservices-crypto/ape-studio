@@ -841,7 +841,7 @@ describe('7. words: every instruction names what to tap, what opens, what to pic
   it('the effect described accurately: a copy that runs late, whose delay keeps swinging, which bends its pitch; never an echo', () => {
     assert.equal(walk.walkIntro!.learn, 'How chorus makes one sound seem like two players, and when it goes too far.');
     assert.equal(tour('display').line, 'On the display, the sound goes IN, through CHORUS and OUT. The gray line is the original sound. The original sound is drawn again, fainter, on OUT, so you can compare it with the two new lines there.');
-    assert.equal(tour('copy').line, 'The blue line is the COPY: the original sound played a little late. The copy’s delay keeps changing, so the copy moves back and forth against the gray line, heard never quite together with it.');
+    assert.equal(tour('copy').line, 'The blue line is the COPY: the original sound played a little late. The copy’s delay keeps changing, so the copy moves back and forth against the gray line and is never quite in step with it.');
     assert.match(tour('pitch').line, /^A changing delay bends the copy’s pitch \(how high or low it sounds\)\./);
     assert.equal(tour('stereo').line, 'This chorus is stereo: each ear gets its own copy, and the two copies swing at different moments. That difference between the two ears is what sounds wide. The display draws the left ear’s sound.');
     for (const t of allTexts()) assert.doesNotMatch(t.text, /comes back|\becho/i, `${t.id}: a chorus is not a delay that repeats`);

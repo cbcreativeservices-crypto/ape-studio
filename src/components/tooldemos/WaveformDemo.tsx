@@ -203,7 +203,7 @@ const SCENES: SceneDef[] = [
     title: 'TRANSIENT vs SUSTAINED',
     watch: 'ONE SPIKE AND GONE vs A BLOCK THAT NEVER RESTS',
     body:
-      `The drum is a transient: a fast ATTACK spike, a quick DECAY, then nothing. The pad's body holds steady the whole way across. Now read the strip below — measured from these exact traces, the two PEAKS are nearly identical, but the pad carries about ${ENERGY_RATIO.toFixed(1)}× the RMS energy, and the ear follows energy, not spikes. That is why a peak meter and a waveform can both say "same level" while one source sounds far louder.`,
+      `The drum is a transient: a fast ATTACK spike, a quick DECAY, then nothing. The pad's body holds steady the whole way across. Now read the strip below — measured from these exact traces, the two PEAKS are nearly identical, but the pad carries about ${ENERGY_RATIO.toFixed(1)}× the RMS level, and the ear follows energy, not spikes. That is why a peak meter and a waveform can both say "same level" while one source sounds far louder.`,
     note:
       'Set input headroom from the transients; judge loudness from RMS or LUFS — never from waveform height.',
   },
@@ -644,7 +644,7 @@ function TransientScene() {
             <MeasureBar id='wfBarPkP' x0={barX0} y={30} maxW={barMaxW} value={PAD_PEAK} />
 
             <SvgText x={0} y={61} fontFamily={fonts.oswaldSemiBold} fontSize={10} letterSpacing={1} fill={CALLOUT_AMBER}>
-              {`RMS ENERGY — ≈${ENERGY_RATIO.toFixed(1)}× APART · WHAT THE EAR TRACKS`}
+              {`RMS LEVEL — ≈${ENERGY_RATIO.toFixed(1)}× APART · WHAT THE EAR TRACKS`}
             </SvgText>
             <SvgText x={2} y={76} fontFamily={fonts.mono} fontSize={10} fill={colors.textSub}>DRUM</SvgText>
             <MeasureBar id='wfBarRmT' x0={barX0} y={69} maxW={barMaxW} value={TR_RMS} />

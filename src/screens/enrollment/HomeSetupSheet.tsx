@@ -377,7 +377,7 @@ export function HomeSetupSheet({ visible, onClose, paid = true }: { visible: boo
           {lockedRow('tools', <BookIcon color={GREEN} filled size={20} />, 'Audio Tools')}
           {lockedRow('glossary', <BookIcon color={BLUE} filled size={20} />, 'Glossary')}
           {/* Pro Audio Safety — the free pre-req, always. */}
-          {lockedRow('safety', <HomeIcon color={AMBER} filled size={18} />, nameFor(COREQ_TOPIC_GS[0]), 'Required pre-requisite')}
+          {lockedRow('safety', <HomeIcon color={AMBER} filled size={18} />, nameFor(COREQ_TOPIC_GS[0]), 'Prerequisite')}
           {/* The other required cores + the lab — only while a credential is held
               and still incomplete (a reminder to finish them). */}
           {hasCredential
@@ -393,7 +393,7 @@ export function HomeSetupSheet({ visible, onClose, paid = true }: { visible: boo
           <Text style={[styles.sectionHead, { marginTop: 16 }]}>ON YOUR HOME</Text>
           <Text style={styles.hint}>
             Tap a topic's Home icon to add/remove it from your menu. Long-press and drag to reorder — the top row is
-            closest to Glossary; lower rows sit further right.
+            closest to Glossary; lower rows sit farther right.
           </Text>
           {order.map((gs) => {
               const lifted = liftedGs === gs;

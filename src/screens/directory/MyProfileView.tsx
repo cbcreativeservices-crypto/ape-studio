@@ -724,7 +724,7 @@ export function MyProfileView() {
 
       <Eyebrow>SPECIALTIES</Eyebrow>
       <Helper>
-        Choose up to six areas that best describe your current focus. These are self-reported and do
+        Choose up to six specialties that best describe your current focus. These are self-reported and do
         not replace verified credentials.
       </Helper>
       {p.areas.length === 0 ? (

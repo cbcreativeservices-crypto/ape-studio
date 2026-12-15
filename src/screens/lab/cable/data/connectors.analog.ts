@@ -71,7 +71,7 @@ export const CONNECTORS_ANALOG: ConnectorRecord[] = [
       howToConfirm: 'Push in until the latch clicks. A locked plug will not pull free without pressing the release tab.',
     },
     directionality:
-      'By convention, outputs are male (pins) and inputs are female (sockets) — the signal flows out of pins, into sockets. Phantom power travels the opposite direction, supplied by the input that provides it.',
+      'By convention, outputs are male (pins) and inputs are female (sockets) — the signal flows out of pins, into sockets. Phantom power travels the opposite direction: the mixer or interface input supplies it, and it flows back up the cable to the microphone.',
     hotPlug: {
       policy: 'mute_first',
       rationale:
@@ -81,7 +81,7 @@ export const CONNECTORS_ANALOG: ConnectorRecord[] = [
       'Latching shell — will not pull out by accident',
       'Balanced connection rejects interference over long cable runs',
       'Rugged body; contacts are recessed and protected',
-      'The de-facto professional standard for microphone connections',
+      'The de facto professional standard for microphone connections',
     ],
     limitations: [
       'Bulkier than 1/4-inch or 3.5 mm connectors',

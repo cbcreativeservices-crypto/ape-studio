@@ -10,7 +10,7 @@ const read = (p: string) => readFileSync(join(import.meta.dirname, '..', p), 'ut
 const CASES: { id: string; file: string; now: string; gone: string }[] = [
   { id: 'F087939', file: 'src/components/tooldemos/SignalGenDemo.tsx', now: 'So output opens at a lower −20 dBFS and is capped at −12 dBFS. How loud that is still depends on the gain after it.', gone: 'So output opens at a safe −20 dBFS and is capped at −12 dBFS.' },
   { id: 'F087956', file: 'src/components/tooldemos/SpectrogramDemo.tsx', now: 'Feedback holds still unless a mic or person moves.', gone: 'Feedback never moves.' },
-  { id: 'F003069', file: 'src/features/amp/ampContent.ts', now: 'a small but clearly audible step, but far from', gone: 'a clearly audible step, but far from' },
+  { id: 'F003069', file: 'src/features/amp/ampContent.ts', now: 'a small but clearly audible step, and far from', gone: 'a clearly audible step, but far from' },
   { id: 'F003244', file: 'src/features/amp/ampContent.ts', now: 'Instrument cable is shielded, thin-core signal wire.', gone: 'Instrument cable is shielded, high-capacitance, thin-core signal wire.' },
   { id: 'F003345', file: 'src/features/amp/ampContent.ts', now: 'most modern touring amplifiers are switching designs with switch-mode supplies for this reason.', gone: 'modern touring amplifiers are switching designs with switch-mode supplies for exactly this reason.' },
   { id: 'F003402', file: 'src/features/amp/ampContent.ts', now: 'Waveform peaks are flattened near the rail voltage.', gone: 'Waveform peaks are flattened at the rail voltage.' },

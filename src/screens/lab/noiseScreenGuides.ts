@@ -123,7 +123,7 @@ export const NOISE_SCREEN_GUIDES: Record<NoiseScreenId, ScreenGuide> = {
       'Below the questions, FINISH · SEE WHAT’S LEFT › opens Where you are: the check’s status and the way back to labs.',
     ],
     changes: [
-      'Answers already right stay right if you switch to LEARN or EXPLORE and come back; leaving the lab before the last one starts the check over.',
+      'Answers already right stay right if you switch to LEARN or EXPLORE and come back; leaving the lab before the last one is right starts the check over.',
       'Get all four right and the check is passed; the page says so. A pass is kept: you never need to take the check twice.',
     ],
     teaches: [

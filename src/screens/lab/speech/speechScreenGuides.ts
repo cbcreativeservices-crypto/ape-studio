@@ -447,7 +447,7 @@ export const SPEECH_END_GUIDE: ScreenGuide = {
     start: 'Read WHERE TO START at the top: it names the next thing to do from where you are.',
   },
   seeing: [
-    'The big title reads WHAT’S LEFT, or LAB COMPLETE once every module and the check are done. The line under it says what is left and if your work is saved on this device.',
+    'The big title reads WHAT’S LEFT, or LAB COMPLETE once every module and the check are done. The line under it says what is left and whether your work is saved on this device.',
     'Each module not done yet is a row, by name; the check’s row, Check your understanding, is marked CHECK.',
     'Done modules, and the check once passed, fold into one ✓ DONE line. If saved progress can’t be read, the title reads YOUR PROGRESS.',
   ],

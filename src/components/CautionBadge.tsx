@@ -15,7 +15,7 @@ export function CautionBadge({ compact = false, iconOnly = false }: { compact?: 
         style={[styles.badge, styles.iconOnly]}
         accessible
         accessibilityRole="image"
-        accessibilityLabel="Caution: this term can be dangerous to touch — shock, burn, or chemical hazard"
+        accessibilityLabel="Caution: what this term names can be dangerous to touch — shock, burn, or chemical hazard"
       >
         <Text style={styles.icon}>⚠</Text>
       </View>

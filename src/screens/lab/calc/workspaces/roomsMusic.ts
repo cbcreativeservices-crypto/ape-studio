@@ -486,7 +486,7 @@ const WS_PITCH: Workspace = {
           { label: 'OCTAVES', value: st / 12, quantity: 'number', chainable: false },
           {
             label: 'NEAREST INTERVAL',
-            text: `≈ ${intervalName(st)} (${fmt(Math.abs(st))} semitones ${st >= 0 ? 'up' : 'down'}).`,
+            text: `≈ ${intervalName(st)} (${fmt(Math.abs(st))} ${fmt(Math.abs(st)) === '1' ? 'semitone' : 'semitones'} ${st >= 0 ? 'up' : 'down'}).`,
           },
         ];
       },

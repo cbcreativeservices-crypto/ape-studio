@@ -95,7 +95,7 @@ export const EQUALIZER_SCREEN_GUIDES: Record<EqualizerScreenId, ScreenGuide> = {
     teaches: [
       'The words for EQ: filter type, frequency, gain, Q, bandwidth, slope.',
       'Why a narrow-boost sweep finds a problem but the fix is usually a cut, and why a flat analyzer reading is not the goal.',
-      'Q = center frequency ÷ bandwidth. Slopes of 6, 12, 18 or 24 dB per octave come from 1 to 4 poles (filter stages).',
+      'Q = center frequency ÷ bandwidth. Slopes of 6, 12, 18 or 24 dB per octave come from 1 to 4 poles (the filter’s order).',
     ],
     tryThis: [
       'Open CONTROLS and read the Q entry, then on EXPLORE play PINK NOISE and drag Q between 0.7 WIDE and 8.0 NARROW: wide changes the overall sound, narrow rings.',

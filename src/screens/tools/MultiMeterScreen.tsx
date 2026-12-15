@@ -1905,7 +1905,7 @@ export function MultiMeterScreen({ navigation }: Props) {
               ))}
             </View>
             <Text style={styles.unitPopupNote}>
-              {calibrated ? 'Field-calibrated (approximate).' : 'FS = raw digital; A/C/SPL = uncalibrated dB-SPL estimate.'}
+              {calibrated ? 'Field-calibrated (approximate).' : 'FS = raw digital; A/C/SPL = uncalibrated dB SPL estimate.'}
             </Text>
           </View>
         </Pressable>

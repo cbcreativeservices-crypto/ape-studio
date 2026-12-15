@@ -113,7 +113,7 @@ describe('Audio Connectors & Cable Selection', () => {
   });
   it('CS-02: balanced, protocol, phantom power and DI are said in plain words where they first appear', () => {
     assert.match(A, /mode === 'balanced' \? <Text style=\{styles\.factValue\}>\{CS_BALANCED_LINE\}<\/Text> : null/);
-    assert.match(A, /one copy flipped, so noise picked up on the way cancels at the input/);
+    assert.match(A, /two matched wires carry one signal, so noise picked up on the way lands on both wires equally and cancels at the input/);
     const r = read(`${CS}data/roster.ts`);
     // Checker fix: the gloss rides in the question's VISIBLE name, before THE CENTRAL LESSON prints "protocol".
     assert.match(r, /q: '2 · What signal or protocol \(data language\) does the equipment expect\?'/);

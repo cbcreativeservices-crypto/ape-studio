@@ -32,6 +32,6 @@ export const G12: ScreenGuide = {
   tryThis: [
     'Stand in the courtyard with the generator running. Close and open the door a few times. Listen for two changes, or read them on the card: the level, and how much treble the sound has.',
     'Open the door, drag WALK into the workshop and press a STEP key. Then choose DRY in ROOM and step again: the short, quiet tail of room sound is gone.',
-    'Drag WALK to the far west end of the path. GEN 1 reads VIRTUAL: you are past the generator’s maximum distance, as on the page before.',
+    'Drag WALK to the far west end of the path. GEN 1 reads VIRTUAL: you are past the generator’s maximum distance, as on the Emitters and distance page.',
   ],
 };

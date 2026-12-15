@@ -84,7 +84,7 @@ const ANALYTIC = 'DESIGNED RESPONSE — CALCULATED, NOT A MEASUREMENT';
 const SOURCE_PEAK_DB = -20;
 
 // Shared sources (`short` = the compact dock-key value).
-const SRC_PINK = { label: 'PINK NOISE', short: 'PINK', gen: { mode: GEN_MODES.pink }, blurb: 'Steady broadband noise, equal energy per octave — the best source for HEARING a tone change.' };
+const SRC_PINK = { label: 'PINK NOISE', short: 'PINK', gen: { mode: GEN_MODES.pink }, blurb: 'Steady broadband noise, equal energy per octave — the best source for HEARING a change in the balance of frequencies.' };
 const SRC_WHITE = { label: 'WHITE NOISE', short: 'WHITE', gen: { mode: GEN_MODES.white }, blurb: 'Equal energy per Hz — brighter than pink. The top octaves dominate, so high-end changes leap out.' };
 const srcSine = (hz: number) => ({ label: `SINE ${hz} Hz`, short: `${hz} Hz`, gen: { mode: GEN_MODES.sine, frequency: hz }, steadyPeakDb: SOURCE_PEAK_DB });
 // Stereo Imaging lab, engine 10 (stereo spread): two-channel versions of the
@@ -927,7 +927,7 @@ const chorusConfig: FxLabConfig = {
       // A reason per wrong option (phase 2, F5's `why`): names the mix-up, never the answer.
       why: {
         1: 'Panning only places sounds left and right; nothing in it moves over time.',
-        2: 'Fixed EQ boosts change the tone but never move, and a chorus keeps moving.',
+        2: 'Fixed EQ boosts change the balance of frequencies but never move, and a chorus keeps moving.',
       },
       wrongHint: 'Watch the blue copy slide against your gray voice on the display.',
     },

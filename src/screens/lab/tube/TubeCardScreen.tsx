@@ -491,7 +491,7 @@ export function TubeCardScreen() {
         </View>
         {/* Same reason as the list screen — this is where the ratings are
             actually read. */}
-        <AccuracyNote compact variant="about" label="ABOUT THIS CARD" detail="This card is a STUDY REFERENCE, not a datasheet. Plate voltages, dissipation limits and substitutions vary by manufacturer and by production run, and tube circuits carry lethal voltages. Work from the manufacturer's own datasheet for anything you build, service or power up." />
+        <AccuracyNote compact variant="about" label="ABOUT THIS CARD" detail="This card is a STUDY REFERENCE, not a data sheet. Plate voltages, dissipation limits and substitutions vary by manufacturer and by production run, and tube circuits carry lethal voltages. Work from the manufacturer's own data sheet for anything you build, service or power up." />
         {/* The chip STAYS (real data-sheet ratings, owner rule 2026-10-31);
             the ⓘ sits beside it. */}
         <ScreenGuideKey title="TUBE REFERENCE CARD" guide={TUBE_CARD_GUIDE} />

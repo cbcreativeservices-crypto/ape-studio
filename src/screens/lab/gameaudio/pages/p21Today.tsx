@@ -105,7 +105,7 @@ export const P21_TOPICS: readonly { id: P21Topic; label: string; hud: GaHudId; s
     label: 'SPACE',
     hud: 'wall',
     setUp: () => gaDispatch({ type: 'machine', id: 'generator-1', on: true }),
-    says: 'The generator runs behind the closed door. The strip shows the wall’s level change and filter. OPEN DOOR compares.',
+    says: 'The generator runs behind the closed door. The strip shows the wall’s level change and filter. Press OPEN DOOR to compare.',
   },
   {
     id: 'music',

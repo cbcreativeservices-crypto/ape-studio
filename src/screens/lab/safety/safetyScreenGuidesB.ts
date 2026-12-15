@@ -70,7 +70,7 @@ export const SAFETY_SCREEN_GUIDES_B: Readonly<Record<SafetyGroupBGuideKey, Scree
     control: [
       'Tap an item on the drawing, or a title in THE ITEMS · OPEN ONE, to open its card.',
       'Pick a response to read its reason. On “Emergency: possible contact with energized gear” the other choices stay closed until you pick the stop-work response.',
-      'QUICK CHECKS: three at the end of the page.',
+      'QUICK CHECKS: four at the end of the page.',
     ],
     changes: [
       'Once you choose on an item, its response tag appears under it on the drawing.',
@@ -129,7 +129,7 @@ export const SAFETY_SCREEN_GUIDES_B: Readonly<Record<SafetyGroupBGuideKey, Scree
     control: [
       'EARLIER and LATER move through the day one step at a time; you can also open any step from the list. Nothing is timed.',
       'On “1:45 p.m. A crew member is confused” and “3:40 p.m. Thunder” the other choices stay closed until you pick the stop-work response.',
-      'QUICK CHECKS: three at the end of the page.',
+      'QUICK CHECKS: four at the end of the page.',
     ],
     changes: [
       'The wind bar reads OVER THRESHOLD from the 3:00 p.m. step; the thunder clock starts at the first thunder and goes BACK TO 0 at the next one.',
@@ -158,7 +158,7 @@ export const SAFETY_SCREEN_GUIDES_B: Readonly<Record<SafetyGroupBGuideKey, Scree
     ],
     control: [
       'Open a request from REQUESTS · OPEN ONE and pick the reply you would give. Other wording that does the same thing is just as good.',
-      'A STOP-WORK DECISION card marks a request where giving in would be a safety failure. QUICK CHECKS: three at the end of the page.',
+      'A STOP-WORK DECISION card marks a request where giving in would be a safety failure. QUICK CHECKS: four at the end of the page.',
     ],
     changes: [
       'The speech box quotes the open request and names who is asking.',
@@ -187,7 +187,7 @@ export const SAFETY_SCREEN_GUIDES_B: Readonly<Record<SafetyGroupBGuideKey, Scree
     ],
     control: [
       'FIND IT BEFORE WORK: four cards that ask where things are on the map. EMERGENCIES · PRACTICE ONLY: five emergencies to respond to.',
-      'Open a card and pick an answer to see its reason. QUICK CHECKS: three at the end of the page.',
+      'Open a card and pick an answer to see its reason. QUICK CHECKS: four at the end of the page.',
     ],
     changes: [
       'Each pick shows why it is right or wrong; once you find the right one, every reason shows.',

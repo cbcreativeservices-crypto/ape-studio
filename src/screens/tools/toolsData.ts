@@ -263,7 +263,7 @@ export const OUTPUT_LIMITS = [
  *  MEASURING tool (the signal source shows OUTPUT_LIMITS instead). */
 export const MIC_LIMITS = [
   'Built-in phone mics are usably flat only ~100 Hz–8 kHz; response rolls off below and gets irregular above ~10 kHz',
-  'Usable window is roughly ~30–35 dB SPL (self-noise) up to ~100–120 dB SPL (overload)',
+  'Usable window is roughly 30–35 dB SPL (self-noise) up to ~100–120 dB SPL (overload)',
   'Two phones of the same model can differ by several dB',
   'A case or a finger over the mic port silently ruins measurements',
   'Uncalibrated readings are always APPROXIMATE and labeled so',
@@ -281,6 +281,6 @@ export const ENGINE_NOTE =
   'This version of the app can’t read the microphone yet, so no readings are shown — we never show made-up numbers. Update the app to use this tool.';
 
 /** The CAMERA half of the same story — Light-Pulse only. */
-export const CAMERA_NOTE_TITLE = 'LIGHT-PULSE MODE ISN’T AVAILABLE HERE YET';
+export const CAMERA_NOTE_TITLE = 'LIGHT PULSE MODE ISN’T AVAILABLE HERE YET';
 export const CAMERA_NOTE =
-  'This version of the app can’t use the camera for Light-Pulse yet. The Sound, Tuner and Tap modes work fully; update the app to use Light-Pulse.';
+  'This version of the app can’t use the camera for Light Pulse yet. The Sound, Tuner and Tap modes work fully; update the app to use Light Pulse.';

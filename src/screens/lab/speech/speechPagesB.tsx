@@ -444,7 +444,7 @@ export function PageSpeechChecks({ ctx }: { ctx: PageCtx }) {
       {/* The count is THIS visit's (the answer chips reshuffle and start fresh each
           visit); the page mark is saved. So a page completed earlier reads
           "0 of 7 correct this visit · page complete" — practice, nothing lost. */}
-      <Text style={styles.foot} accessibilityLiveRegion="polite">{n} correct this visit{ctx.isDone ? ' · module complete' : n >= PASS_MARK ? '' : ` · ${PASS_MARK - n} more completes the module`}</Text>
+      <Text style={styles.foot} accessibilityLiveRegion="polite">{n} correct this visit{ctx.isDone ? ' · module complete' : n >= PASS_MARK ? '' : ` · ${PASS_MARK - n} more to complete the module`}</Text>
       {FINAL_CHECKS.map((c) => <SpeechCheckCard key={c.id} id={c.id} onCorrect={bump} />)}
     </View>
   );

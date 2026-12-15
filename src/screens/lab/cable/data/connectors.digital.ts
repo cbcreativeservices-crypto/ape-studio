@@ -276,7 +276,7 @@ export const CONNECTORS_DIGITAL: ConnectorRecord[] = [
         'USB is designed for hot connection. The practical caution with Micro-B is mechanical, not electrical: the small socket tolerates little sideways force, so support the cable and unplug straight out.',
     },
     advantages: [
-      'Very small — enabled compact and portable equipment',
+      'Very small — suits compact and portable equipment',
       'Full USB 2.0 data and power in minimal space',
       'Hot-pluggable by design',
     ],
@@ -499,7 +499,7 @@ export const CONNECTORS_DIGITAL: ConnectorRecord[] = [
             label: '3',
             role: 'Pair 3 — white/green (T568B)',
             ink: 'dataB',
-            note: '10/100 Mb links transmit on pairs 2 and 3; gigabit and faster use all four pairs.',
+            note: '10/100 Mb/s links transmit on pairs 2 and 3; gigabit and faster use all four pairs.',
           },
           { label: '4', role: 'Pair 1 — blue (T568B)', ink: 'dataA' },
           { label: '5', role: 'Pair 1 — white/blue (T568B)', ink: 'dataA' },

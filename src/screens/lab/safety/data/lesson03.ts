@@ -23,7 +23,7 @@ export const SAFETY_LESSON_03: SafetyLessonDef = {
   purpose:
     'The person running the audio decides what reaches other people’s ears. Preventing unexpected excessive sound is part of the job, not just reacting to complaints.',
   points: [
-    'In-ear monitors (IEMs) depend on fit: a good seal blocks outside sound so less level is needed, while a poor fit tempts people to turn up. The mix itself (stereo or mono), the headphone amplifier and the cue send (the console control that sets how much of each sound goes to that listener) all change what reaches the ear.',
+    'In-ear monitors (IEMs) depend on fit: a good seal blocks outside sound so less level is needed, while a poor fit tempts people to turn the level up. The mix itself (stereo or mono), the headphone amplifier and the cue send (the console control that sets how much of each sound goes to that listener) all change what reaches the ear.',
     'Start controlled: outputs muted and turned down, routing verified, and the performer warned before any test signal. Mute an output before patching or changing routing, and follow the maker’s power-on order.',
     'Never test audio in a person’s ears. Verify a signal on meters or your own controlled listening first, then bring the level up gradually with the performer’s consent and feedback.',
     'A limiter caps the output of a device; it is not proof that the sound at the ear is at a reasonable level. The level at the eardrum depends on the earpiece, how well it fits and how the system is calibrated, so no single limiter number fits everyone. Use appropriate measurement and trained oversight.',

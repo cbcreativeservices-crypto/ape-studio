@@ -256,12 +256,12 @@ export const EQ_SCREEN_GUIDES: Record<EqModuleId, ScreenGuide> = {
     changes: [
       'Q up: the bell narrows toward the Q 8 ghost. Q down: it widens past the Q 0.5 ghost. The peak stays +9 dB at 1 kHz.',
       'Q = center frequency ÷ bandwidth (in Hz), so a bigger Q number means a SMALLER region.',
-      'Low Q gives a broad, musical rise; high Q a narrow spike that targets one tone.',
+      'Low Q gives a broad, musical rise; high Q a narrow spike that targets one frequency.',
     ],
     teaches: [
       'HIGH Q = NARROW · LOW Q = WIDE — the part that trips almost everyone once.',
       'Q and bandwidth in octaves are two names for one width.',
-      'Wide bells suit gentle tone shaping; narrow ones suit a single problem tone, such as a ring or resonance.',
+      'Wide bells suit gentle, broad changes; narrow ones suit a single problem frequency, such as a ring or resonance.',
     ],
     tryThis: [
       'Slide Q until it reads about 0.50: BW reads about 2.5 oct and the curve lies on the wide ghost.',
@@ -294,7 +294,7 @@ export const EQ_SCREEN_GUIDES: Record<EqModuleId, ScreenGuide> = {
     teaches: [
       'The EQ family — bell, two shelves, two pass filters, notch — and the job of each.',
       'High-pass and low-cut are one filter, named by what it passes or by what it removes.',
-      'A shelf suits a broad move on all the bass or all the treble; a bell shapes one region; a notch removes one tone.',
+      'A shelf suits a broad move on all the bass or all the treble; a bell shapes one region; a notch removes one frequency.',
     ],
     tryThis: [
       'Pick LOW SHELF with GAIN at +6.0 dB: everything well below FREQ rises by 6 dB — a shelf, not a bump.',

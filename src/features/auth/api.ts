@@ -124,7 +124,7 @@ export async function ensureSession(email: string, password: string): Promise<st
   if (!signUpError) {
     if (data?.session) return null;
     console.warn('[auth] signUp returned no session — email confirmation appears ENABLED (model-A violation).');
-    return 'Your account was created, but sign-in needs email confirmation first. Check your inbox, then sign in — or contact support if nothing arrives.';
+    return 'Your account was created, but sign-in needs email confirmation first. Check your inbox, then sign in — or email info@proaudiotrainingacademy.com if nothing arrives.';
   }
 
   /**

@@ -152,7 +152,7 @@ export const CONNECTOR_SELECT_SCREEN_GUIDES: Record<ConnectorSelectPageId, Scree
     },
     seeing: [
       'You’re at STATION 2 · IDENTIFICATION BENCH — LOUDSPEAKER: six connections that carry amplifier power.',
-      'Read THE FAMILY RULE: speaker level is tens of volts and real current, not line level.',
+      'Read THE FAMILY RULE: speaker level is tens of volts (over 100 V from a big amplifier) and real current, not line level.',
       'Each card has the bench rows you know: CONTACTS, MAY CARRY, RETENTION, MOST COMMON MISTAKE and SAFETY.',
     ],
     control: [

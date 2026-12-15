@@ -147,7 +147,7 @@ export const CHORUS_WALK: Walk = {
       anchor: 'chorus.out',
       hide: ['chorus.graph'],
       title: 'THE COPY',
-      line: 'The blue line is the COPY: the original sound played a little late. The copy’s delay keeps changing, so the copy moves back and forth against the gray line, heard never quite together with it.',
+      line: 'The blue line is the COPY: the original sound played a little late. The copy’s delay keeps changing, so the copy moves back and forth against the gray line and is never quite in step with it.',
       requires: [SLOW_ENOUGH],
     },
     {

@@ -340,7 +340,7 @@ function LightPulseMode({ blurb, help, helpAll }: { blurb: string; help: (key: s
     return (
       <>
         <Text style={styles.intro}>{blurb}</Text>
-        <EngineInDev camera extra="Light-Pulse measures overall image brightness over time (no photo or video is saved) and estimates the flash rate; rolling-shutter and frame-rate limits cap what a phone camera can resolve, so it's for slow flashing lights, strobes, and marked rotating machinery, not audio-rate signals." />
+        <EngineInDev camera extra="Light Pulse measures overall image brightness over time (no photo or video is saved) and estimates the flash rate; rolling-shutter and frame-rate limits cap what a phone camera can resolve, so it's for slow flashing lights, strobes, and marked rotating machinery, not audio-rate signals." />
         <Text style={styles.disclaimer}>{DISCLAIMER}</Text>
       </>
     );

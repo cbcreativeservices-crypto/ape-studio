@@ -338,7 +338,7 @@ export function EnrollmentSelection({
                   never stop looking like it. Holds a static level under
                   reduce-motion and in Low-Light. */}
               <AttractRing active persistent />
-              <Text style={s.awardText}>FINAL EXAM - EARN CERTIFICATE AWARD</Text>
+              <Text style={s.awardText}>FINAL EXAM — EARN CERTIFICATE AWARD</Text>
             </Pressable>
           ) : (
             <View style={{ flex: 1 }} />

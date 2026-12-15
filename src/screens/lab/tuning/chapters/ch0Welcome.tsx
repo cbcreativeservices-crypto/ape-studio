@@ -84,7 +84,7 @@ export function Ch0Welcome({ ctx }: ChapterProps) {
       }}
       caption="Press HEAR IT: the root sounds, then its octave, and the rail lights each one. Keep the volume low first."
     >
-      <Lead>An octave is simple: double the frequency. The difficult question is where to place every note between.</Lead>
+      <Lead>An octave is simple: double the frequency. The difficult question is where to place every note in between.</Lead>
       <Body>Different tuning systems answer that question in different ways. Each preserves some relationships and compromises others.</Body>
       {stage >= 3 ? <Text style={styles.question} accessibilityRole="header">Where should the other notes go?</Text> : null}
       <Card>

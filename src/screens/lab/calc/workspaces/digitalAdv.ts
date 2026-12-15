@@ -663,7 +663,7 @@ const BITDEPTH: Workspace = {
     'of thumb comes from.',
   example:
     '16-bit: SNR ≈ 6.02 × 16 + 1.76 ≈ 98.1 dB, from 2¹⁶ = 65,536 levels. 24-bit: 6.02 × 24 + 1.76 ' +
-    '≈ 146.3 dB, from 2²⁴ = 16,777,216 levels. Each added bit is one more doubling of levels and ' +
+    '≈ 146.2 dB, from 2²⁴ = 16,777,216 levels. Each added bit is one more doubling of levels and ' +
     '≈ 6 dB more range.',
   mistakes: [
     'Quoting the SNR without the +1.76 dB — "6 dB per bit" gives the DYNAMIC RANGE (6.02·N); the full-scale-sine SNR adds ≈ 1.76 dB on top.',

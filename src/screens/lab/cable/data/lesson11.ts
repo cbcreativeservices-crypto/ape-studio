@@ -194,7 +194,7 @@ const A_PICKS: ConnectionPick[] = [
       travels(
         'line_level',
         'wrong',
-        'You picked LINE-LEVEL AUDIO. A passive pickup is weaker than line level and picky about the input that receives it — treated as line level it arrives weak and dull, the wrong input stage. What must travel here is INSTRUMENT-LEVEL AUDIO.',
+        'You picked LINE-LEVEL AUDIO. A passive pickup is weaker than line level and picky about the input that receives it — treated as line level, it lands on the wrong input stage and arrives weak and dull. What must travel here is INSTRUMENT-LEVEL AUDIO.',
         'noise',
       ),
       travels(

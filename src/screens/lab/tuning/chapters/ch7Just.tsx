@@ -191,7 +191,7 @@ export function Ch7Just({ ctx }: ChapterProps) {
             id: 'tonic',
             label: 'TONIC',
             valueLabel: tonic,
-            options: (['C', 'F', 'G', 'D'] as const).map((t) => ({ id: t, label: `Tonic ${t}`, blurb: t === 'C' ? 'The mapping was built here.' : `${t} major needs ${SCALE_SPELLING[t].filter((s) => !JUST_FRACS[s]).join(' and ')} — pitches this seven-note set does not contain.` })),
+            options: (['C', 'F', 'G', 'D'] as const).map((t) => ({ id: t, label: `Tonic ${t}`, blurb: t === 'C' ? 'The mapping was built here.' : `${t} major needs ${SCALE_SPELLING[t].filter((s) => !JUST_FRACS[s]).join(' and ')}, which this seven-note set does not contain.` })),
             selectedId: tonic,
             onSelect: (id) => setTonic(id as Tonic),
             sticky: true,
@@ -309,12 +309,12 @@ export function Ch7Just({ ctx }: ChapterProps) {
                   {c.label} ({c.name}): {c.missing.length ? `${c.missing.join(' and ')} not in this set` : `${fracLabel(c.got)} = ${ratioToCents(fracValue(c.got)).toFixed(2)} ¢ ${c.ok ? `✓ pure ${c.wantLabel}` : `✗ not ${c.wantLabel} (${c.offCents > 0 ? '+' : ''}${c.offCents.toFixed(2)} ¢)`}`}
                 </MathLine>
               ))}
-              {keyDemo.missingNotes.length ? <MathLine emphasis>{tonic} major needs {keyDemo.missingNotes.join(' and ')} — this seven-note set has no such pitch.</MathLine> : null}
+              {keyDemo.missingNotes.length ? <MathLine emphasis>{tonic} major needs {keyDemo.missingNotes.join(' and ')}, which this seven-note set does not contain.</MathLine> : null}
               <Body>
                 {tonic === 'C'
                   ? 'Even with C as the tonic, one fifth inside this set is impure: D → A is 40/27, 21.51 ¢ narrow. A single fixed set of seven pitches cannot make every fifth AND every third pure at once.'
                   : keyDemo.checks.every((c) => c.ok)
-                    ? `Every interval measured here is exact from ${tonic} — but ${tonic} major needs ${keyDemo.missingNotes.join(' and ')}, and this seven-note set has no such pitch. The key cannot even be played from it without adding a note.`
+                    ? `Every interval measured here is exact from ${tonic} — but ${tonic} major needs ${keyDemo.missingNotes.join(' and ')}, which this seven-note set does not contain. The key cannot even be played from it without adding a note.`
                     : `The pitches stayed where the C-major mapping put them, so ${tonic} major does not get all of its simple ratios${keyDemo.missingNotes.length ? ' — and is missing notes it needs' : ''}.`}
               </Body>
             </Card>

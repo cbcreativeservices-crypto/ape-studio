@@ -333,7 +333,7 @@ function PageAlignment({ ctx }: { ctx: PageCtx }) {
       </Card>
       <Card>
         <Eyebrow>POLARITY, PHASE AND THE SUBWOOFER CROSSOVER</Eyebrow>
-        <Body>Polarity is a flip (the whole waveform inverted); phase is a time offset that varies with frequency. Two tops in opposite polarity cancel their low end down the center. Subs and tops are aligned at the crossover frequency so their outputs add there: a path difference of just {pathDiff} m puts the first cancellation at about {Math.round(firstNull)} Hz — the crossover region is exactly where a small misalignment costs the most.</Body>
+        <Body>Polarity is a flip (the whole waveform inverted); phase is where a wave is in its cycle, and a time offset shifts the phase by more at higher frequencies. Two tops in opposite polarity cancel their low end down the center. Subs and tops are aligned at the crossover frequency so their outputs add there: a path difference of just {pathDiff} m puts the first cancellation at about {Math.round(firstNull)} Hz — the crossover region is exactly where a small misalignment costs the most.</Body>
       </Card>
       <FormulaFold formula="t = d ÷ c · c = 331.3 × √(1 + T/273.15)">
         <CalcLink id={CALC_LINKS.delay.workspace} label="Delay from distance" />

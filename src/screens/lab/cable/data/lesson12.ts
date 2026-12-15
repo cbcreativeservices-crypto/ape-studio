@@ -135,8 +135,8 @@ export const FINAL_QUESTIONS: FinalCheckItem[] = [
     ],
     correctIdx: 2,
     why: {
-      0: 'A line input expects about a volt; a speaker output can swing tens of volts. A pad is not automatic.',
-      1: 'Louder is the mild outcome. Think about what tens of volts do to a line input.',
+      0: 'A line input expects about a volt; a speaker output can swing tens of volts, and well over 100 V on a large amplifier. A pad is not automatic.',
+      1: 'Louder is the mild outcome. Think about what tens of volts, or over 100 V from a big amplifier, do to a line input.',
       3: 'Many speaker outputs and line inputs share the same 1/4-inch plug.',
     },
     reveal:

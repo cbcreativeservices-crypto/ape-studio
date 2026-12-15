@@ -135,7 +135,7 @@ function BuildMap({ w, h, booth, last, motion, flowMotion, flash, sel, justPatch
   );
 }
 
-const LOOK = 'You are looking at the whole booth from BEHIND, the way you reach around to wire it, so it is mirrored. At the top, the room drawn at 1:5 scale: the PA speakers on their stands at the corners (PA L on your left: house left, the crowd’s left, as on screen 20), the table with deck B, the mixer, deck A, the headphones and the booth monitors. Below, at full size, everything you plug: each speaker’s input plate, the three rear panels, the mixer’s front edge with the headphone cable (it carries on up to the headphones) and the power strip.';
+const LOOK = 'You are looking at the whole booth from BEHIND, the way you reach around to wire it, so it is mirrored. At the top, the room drawn at 1:5 scale: the PA speakers on their stands at the corners (PA L on your left: house left, the crowd’s left, as on Screen 20), the table with deck B, the mixer, deck A, the headphones and the booth monitors. Below, at full size, everything you plug: each speaker’s input plate, the three rear panels, the mixer’s front edge with the headphone cable (it carries on up to the headphones) and the power strip.';
 
 /** DJ-11 (owner 2026-11-15: "build waves 1 thru 3", D62 adoption plan): step
  *  1 was about 100 words of layout before the one idea of the screen. It is

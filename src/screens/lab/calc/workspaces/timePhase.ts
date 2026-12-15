@@ -819,7 +819,7 @@ const WS_LATENCY: Workspace = {
         const N = denoise(n(v.t) * n(v.sr));
         return [
           { label: 'EXACT SAMPLES', value: N, quantity: 'samples', meaning: 'samples:latency' },
-          { label: 'NEAREST WHOLE SAMPLE', text: `${fmtInt(N)} samples` }, // fmtInt: NaN/∞ read as — (bug hunt 2026-09-29)
+          { label: 'NEAREST WHOLE SAMPLE', text: `${fmtInt(N)} sample${fmtInt(N) === '1' ? '' : 's'}` }, // fmtInt: NaN/∞ read as — (bug hunt 2026-09-29)
         ];
       },
       steps: (v) => [

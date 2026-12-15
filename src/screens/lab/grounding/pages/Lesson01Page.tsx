@@ -347,7 +347,7 @@ function CheckCard({ n, q, tried, onPick }: { n: number; q: QuickCheck; tried: s
               onPress={() => onPick(c.id)}
               accessibilityRole="button"
               accessibilityState={{ selected: last === c.id }}
-              accessibilityLabel={`${c.text}${picked ? (isRight ? '. Correct.' : stop ? '. Stop work.' : '. Not quite.') : ''}`}
+              accessibilityLabel={`${c.text.replace(/\.$/, '')}${picked ? (isRight ? '. Correct.' : stop ? '. Stop work.' : '. Not quite.') : ''}`}
               style={({ pressed }) => [styles.choice, tone === 'right' && styles.choiceRight, tone === 'wrong' && styles.choiceWrong, tone === 'stop' && cardStyles.choiceStop, pressed && styles.choicePressed]}
             >
               <Text style={[styles.choiceMark, tone === 'right' && { color: colors.green }, tone === 'wrong' && { color: colors.orange }, tone === 'stop' && { color: STOP_RED }]}>{tone === 'right' ? '✓' : tone === 'wrong' || tone === 'stop' ? '✕' : '○'}</Text>

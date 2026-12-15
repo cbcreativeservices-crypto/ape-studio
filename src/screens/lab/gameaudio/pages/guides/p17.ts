@@ -16,7 +16,7 @@ export const G17: ScreenGuide = {
     'The card in step 2 lists each voice the last burst took. The MEMORY card gives the decoded size of three sounds.',
   ],
   control: [
-    'BUDGET sets the voice limit: 1, 2, 4, 8, 12, 16 or no limit. FEWER and MORE under the slider move it one step.',
+    'BUDGET sets the voice limit: 1, 2, 4, 8, 16 or no limit. FEWER and MORE under the slider move it one step.',
     'BURST posts twelve crate impacts within 0.3 s.',
     'SOUNDS opens what fills the voices first. SCENE, GENERATOR 1 and STEP are less important than an impact. ALARM and WARNING LINE are protected: their voices are not taken.',
   ],

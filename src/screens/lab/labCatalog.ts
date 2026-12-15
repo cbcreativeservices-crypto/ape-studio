@@ -399,7 +399,7 @@ const RAW_LAB_CATEGORIES: LabCategory[] = [
     id: 'equalization',
     glyph: '🎚',
     name: 'Equalization',
-    description: 'Shape tone by frequency — graphic, parametric, shelves, filters, dynamic EQ.',
+    description: 'Change the balance of frequencies — graphic, parametric, shelves and filters.',
     section: 'training',
     kind: 'list',
     labs: [

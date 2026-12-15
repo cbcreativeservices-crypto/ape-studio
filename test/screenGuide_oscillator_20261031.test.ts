@@ -239,7 +239,7 @@ describe('6. review round 2026-10-31 — each fix re-proved from the code', () =
     assert.match(code('src/screens/lab/LabShell.tsx'), /\{hasCheck \? \(\s*<View style=\{mode === 'check' \? styles\.rackFill : styles\.rackHidden\}>\s*<ScrollView[\s\S]*?<LabUnderstandingCheck/);
     const t = textOf(GUIDES.check);
     assert.doesNotMatch(t, /even if you come back later|nothing is lost|stay on this tab|start fresh/);
-    assert.match(t, /Answers already right stay right if you switch to LEARN or EXPLORE and come back; leaving the lab before the last one starts the check over/);
+    assert.match(t, /Answers already right stay right if you switch to LEARN or EXPLORE and come back; leaving the lab before the last one is right starts the check over/);
   });
   it('LEARN: the header ▶ shows on every tab (LabShell headerAction), so the page never says nothing plays', () => {
     assert.match(code('src/screens/lab/LabShell.tsx'), /\{headerAction \? <View style=\{styles\.headerAction\}/);

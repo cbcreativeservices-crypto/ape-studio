@@ -260,7 +260,7 @@ export const SELECTION_SCENARIOS: SelectionScenario[] = [
         options: ['LOUDSPEAKER-LEVEL AUDIO', 'LINE-LEVEL AUDIO', 'AC POWER', 'INSTRUMENT-LEVEL AUDIO'],
         correct: 'LOUDSPEAKER-LEVEL AUDIO',
         explain:
-          'An amplifier’s output is loudspeaker-level — many volts (often tens of volts on a big amp) with real current behind it. It goes to loudspeaker terminals, over cable sized for the job — never into a mic or line input.',
+          'An amplifier’s output is loudspeaker-level — tens of volts (over 100 V on a big amp) with real current behind it. It goes to loudspeaker terminals, over cable sized for the job — never into a mic or line input.',
         hint: 'On this one connection, the amplifier has already done its work.',
       },
       {
@@ -389,7 +389,7 @@ export const SELECTION_SCENARIOS: SelectionScenario[] = [
         options: ['CLOCK / SYNC — NO AUDIO AT ALL', 'DIGITAL AUDIO', 'CONTROL DATA', 'LINE-LEVEL AUDIO'],
         correct: 'CLOCK / SYNC — NO AUDIO AT ALL',
         explain:
-          'Word clock carries no audio — it is the timing pulse that keeps every digital device sampling in step. Losing it causes clicks and drift, not silence in the cable.',
+          'Word clock carries no audio — it is the timing pulse that keeps every digital device sampling in step. Losing it causes clicks and drift, not silence in the audio.',
         hint: 'This cable never carries a single sample of audio.',
       },
       {

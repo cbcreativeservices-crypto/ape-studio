@@ -85,7 +85,7 @@ export function AboutScreen({ navigation }: Props) {
             {'\n\n'}
             We’d love to hear from you.
             {'\n\n'}
-            Visit ProAudioTrainingAcademy.com or contact us through the in-app Support section.
+            Visit ProAudioTrainingAcademy.com or contact us through HELP in the app.
             {'\n\n'}
             Thank you for helping us continue to improve Pro Audio Training Academy.
           </Text>

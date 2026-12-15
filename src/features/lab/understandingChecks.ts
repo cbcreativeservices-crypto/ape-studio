@@ -2179,7 +2179,7 @@ const ROOM_DESIGN: readonly Q[] = [
       'Raise only the high notes',
     ],
     correct: 'Add level, up to about 6 dB for each nearby surface',
-    explanation: 'Close to a surface (within a quarter wavelength), the sound reflected by that surface arrives nearly in step with the sound from the speaker, so the low bass gets louder: up to about +6 dB for each nearby surface. The lab marks this ESTIMATED.',
+    explanation: 'Very close to a surface (much less than a quarter wavelength away), the sound reflected by that surface arrives nearly in step with the sound from the speaker, so the low bass gets louder: up to about +6 dB for each nearby surface. The lab marks this ESTIMATED.',
     why: {
       'Cut a deep notch in the low bass': 'A notch comes from a reflection arriving out of step, which happens when the speaker is farther from the surface. Very close to it, the reflection adds instead.',
       'Nothing; a subwoofer is not affected by walls': 'Low bass is affected most of all: its long waves reach the surfaces around the sub and come back to add to it.',

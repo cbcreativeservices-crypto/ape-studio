@@ -108,7 +108,7 @@ export const MISCONCEPTIONS: Misconception[] = [
   {
     id: 'watts-loudness', moduleId: 'realworld', verdict: 'false',
     statement: 'Twice the amplifier power means twice the loudness.',
-    correction: 'Twice the power is about +3 dB — a small but clearly audible step, but far from “twice as loud.”',
+    correction: 'Twice the power is about +3 dB — a small but clearly audible step, and far from “twice as loud.”',
     detail: 'Level scales with 10·log10(P2/P1), so ×2 power ≈ +3 dB and ×10 power = +10 dB. Perceived loudness also depends on speaker sensitivity, distance, frequency content, and the room.',
   },
   {

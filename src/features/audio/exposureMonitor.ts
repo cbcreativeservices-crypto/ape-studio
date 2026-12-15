@@ -1079,7 +1079,7 @@ export function exposureMessage(snap: ExposureSnapshot): string {
   if (snap.todayDose >= 0.25 && snap.belowStandardRange)
     return `You have been listening for ${fmtDuration(snap.todayActiveSec)}. The current level is below this standard’s range, so it adds nothing to today’s dose.`;
   if (snap.todayDose >= 0.25)
-    return `You have been listening for ${fmtDuration(snap.todayActiveSec)}. ${fmtRemaining(snap.remainingSec, snap.confidence, snap.todayDose, snap.belowStandardRange)} of recommended exposure remain at the current estimate.`;
+    return `You have been listening for ${fmtDuration(snap.todayActiveSec)}. Recommended exposure left at the current estimate: ${fmtRemaining(snap.remainingSec, snap.confidence, snap.todayDose, snap.belowStandardRange)}.`;
   return `Your exposure remains low. You have used approximately ${Math.max(1, pct)}% of today’s recommended dose.`;
 }
 

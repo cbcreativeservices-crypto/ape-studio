@@ -2223,7 +2223,7 @@ export function SplMeterScreen({ navigation }: Props) {
                   </Text>
                   <Text style={styles.roomLegendBody}>
                     Calibration uses C-weighting, not A: it is flatter and represents music's
-                    low-frequency energy. A-weighting is for hearing-risk, not monitoring. These
+                    low-frequency energy. A-weighting is for measuring hearing risk, not for setting monitor level. These
                     targets are a reference guide, not a guarantee.
                   </Text>
                 </CollapsibleSection>

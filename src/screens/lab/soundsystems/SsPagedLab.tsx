@@ -276,7 +276,7 @@ export function SsPagedLab({ labId, title, subtitle, pages, onPageDone, pageGuid
   // progress; the appended check also when its credit unit is banked.
   const endUnits: LabEndUnit[] = pagesWithCheck.map((p, i) =>
     check && i === pages.length
-      ? { id: String(i), label: 'Check your understanding', kind: 'check', detail: 'Every answer correct — retry until you are.' }
+      ? { id: String(i), label: 'Check your understanding', kind: 'check', detail: 'Answer every question correctly — retry until you have.' }
       : { id: String(i), label: p.title, detail: goalsLeftLine(`${labId}:${i}`) },
   );
   const endCleared = new Set<string>();

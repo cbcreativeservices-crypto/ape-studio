@@ -214,7 +214,7 @@ const DIFFUSER: Workspace = {
     'N = 7, design frequency 500 Hz (λ ≈ 0.686 m at 20 °C), well width 5 cm: the deepest well ' +
     '(residue 4) is 4·0.686/(2·7) ≈ 0.196 m. Diffusion runs from ~500 Hz up to c/(2·0.05) ≈ 3.4 kHz.',
   mistakes: [
-    'Choosing a non-prime N — the quadratic-residue trick only spreads energy evenly for PRIME N (7, 11, 13, 17, 23…).',
+    'Choosing a non-prime N — the quadratic-residue trick only spreads energy evenly for PRIME N (7, 11, 13, 17, 19, 23…).',
     'Making wells too wide — the high-frequency limit is c/(2·width); wide wells stop diffusing early and start reflecting.',
     'Sitting too close — a diffuser needs several wavelengths of distance to form its scattered field; in the near field it just adds comb filtering.',
   ],
@@ -224,7 +224,7 @@ const DIFFUSER: Workspace = {
     'effects; treat depths as a starting point.',
   glossary: ['Diffusion', 'Reflection (acoustics)', 'Wavelength', 'Comb Filtering', 'Standing wave'],
   fields: [
-    { key: 'N', name: 'PRIME N (well count)', quantity: 'number', nonNegative: true, integer: true, placeholder: '7', help: 'Wells in one period (the repeating set) — MUST be prime (7, 11, 13, 17, 23…).', warn: { test: (x) => !isPrime(x), msg: 'N must be a prime number for a quadratic-residue diffuser — QRDs use small primes (7…199).' } },
+    { key: 'N', name: 'PRIME N (well count)', quantity: 'number', nonNegative: true, integer: true, placeholder: '7', help: 'Wells in one period (the repeating set) — MUST be prime (7, 11, 13, 17, 19, 23…).', warn: { test: (x) => !isPrime(x), msg: 'N must be a prime number for a quadratic-residue diffuser — QRDs use small primes (7…199).' } },
     { key: 'f0', name: 'DESIGN (LOW) FREQUENCY', quantity: 'frequency', placeholder: '500', help: 'Lowest frequency you want diffused — sets the deepest well.', positive: true, warn: { test: (x) => x <= 0, msg: 'Frequency must be greater than zero.' } },
     { key: 'w', name: 'WELL WIDTH', quantity: 'length', defaultUnit: 'cm', placeholder: '5', help: 'Width of each well — sets the high-frequency diffusion limit.', positive: true, warn: { test: (x) => x <= 0, msg: 'Well width must be greater than zero.' } },
     { key: 'temp', name: 'AIR TEMPERATURE', quantity: 'temperature', signed: true, ...AIR_TEMP_FIELD, placeholder: '20', help: 'Sets the speed of sound.' },

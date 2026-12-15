@@ -72,7 +72,7 @@ export function Ch12Tradeoffs({ ctx }: ChapterProps) {
   useEffect(() => {
     if (Platform.OS !== 'ios') return;
     AccessibilityInfo.announceForAccessibility(
-      `${opened.size} corrections opened`,
+      `${opened.size} ${opened.size === 1 ? 'correction' : 'corrections'} opened`,
     );
   }, [opened.size]);
   const toggle = (i: number) => {
@@ -101,7 +101,7 @@ export function Ch12Tradeoffs({ ctx }: ChapterProps) {
           {open === i ? <Text style={styles.mythFix}>{m.correction}</Text> : <Text style={styles.tap}>{opened.has(i) ? 'seen · tap to reread ▸' : 'tap for the correction ▸'}</Text>}
         </Pressable>
       ))}
-      <Text style={styles.count} accessibilityLiveRegion="polite">{opened.size} corrections opened{enough ? ' · UNDERSTOOD › is ready' : ''}</Text>
+      <Text style={styles.count} accessibilityLiveRegion="polite">{opened.size} {opened.size === 1 ? 'correction' : 'corrections'} opened{enough ? ' · UNDERSTOOD › is ready' : ''}</Text>
       <Eyebrow>WHERE THIS MEETS PROFESSIONAL AUDIO</Eyebrow>
       <Card>
         {PRO.map(([t, d]) => (
@@ -109,7 +109,7 @@ export function Ch12Tradeoffs({ ctx }: ChapterProps) {
         ))}
       </Card>
       <Body>This lab examined several influential Western tuning approaches. It is not a complete history of tuning and does not represent every musical culture or pitch system.</Body>
-      {!ctx.isDone ? <Btn label="UNDERSTOOD ›" tone="primary" onPress={ctx.markDone} disabled={!enough} a11y={enough ? 'Understood: complete this chapter' : `Open ${MIN_OPENED - opened.size} more corrections to enable`} /> : null}
+      {!ctx.isDone ? <Btn label="UNDERSTOOD ›" tone="primary" onPress={ctx.markDone} disabled={!enough} a11y={enough ? 'Understood: complete this chapter' : `Open ${MIN_OPENED - opened.size} more ${MIN_OPENED - opened.size === 1 ? 'correction' : 'corrections'} to enable`} /> : null}
     </View>
   );
 }

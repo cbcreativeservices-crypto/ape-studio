@@ -102,7 +102,7 @@ export function Ch10Equal({ ctx }: ChapterProps) {
         ),
         params,
       }}
-      caption="Press ADD ×r twelve times, or ride STEPS, and watch the hertz increase grow while the ratio stays the same. A / B plays one short pattern in C and starting on F — its notes light on the rail as it sounds."
+      caption="Press ADD ×r twelve times, or ride STEPS, and watch the hertz added grow while the ratio stays the same. A / B plays one short pattern in C, then the same pattern starting on F — its notes light on the rail as it sounds."
     >
       <Lead>What if every semitone used exactly the same frequency ratio?</Lead>
       <Body>Twelve positions on a logarithmic cents rail — equal spacing here means equal ratios, not equal hertz.</Body>
@@ -118,7 +118,7 @@ export function Ch10Equal({ ctx }: ChapterProps) {
           { text: 'each step = 1200 ÷ 12 = 100 cents', note: 'exactly, by construction' },
         ]}
       /> : <Body>Twelve identical steps must land exactly on the octave, so each step is the same small ratio: 100 cents. MATH (top right) shows the derivation.</Body>}
-      <Prompt>Build the scale one step at a time and watch the hertz increase grow.</Prompt>
+      <Prompt>Build the scale one step at a time and watch the hertz added grow.</Prompt>
       <Card tone="math">
         {built === 0 ? (
           <MathLine>start = 1 · {root.toFixed(2)} Hz</MathLine>
