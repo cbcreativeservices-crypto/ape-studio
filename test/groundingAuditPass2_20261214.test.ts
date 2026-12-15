@@ -222,9 +222,13 @@ describe('2. the stop-work mark', () => {
     assert.match(c, /Your answer, not correct\.\$\{item\.critical \|\| c\.dangerous \? ' Stop work: a safety failure\.' : ''\}/);
     const tail = c.slice(c.indexOf('const stop = item.critical || !!pick?.dangerous;'));
     assert.match(tail, /styles\.reviewItem, stop && styles\.reviewCritical/);
-    assert.match(tail, /\$\{stop \? ' · STOP-WORK' : ''\}/);
+    // Audit pass 2 again, G2-C-002: the WORDS "STOP-WORK" go only on the items that count as stop-work
+    // decisions; the red tint and the stop symbol still follow `stop`.
+    assert.match(tail, /\$\{item\.critical \? ' · STOP-WORK' : ''\}/);
+    assert.doesNotMatch(tail, /\$\{stop \? ' · STOP-WORK' : ''\}/);
     assert.match(tail, /styles\.reviewLine, stop \? \{ color: '#ffd9d3' \}/);
-    assert.doesNotMatch(tail.slice(0, 1500), /item\.critical \?/, 'the review row still styles from `critical` alone');
+    assert.equal((tail.slice(0, 1500).match(/item\.critical \?/g) ?? []).length, 1, 'only the head words read `critical` alone');
+    assert.doesNotMatch(tail.slice(0, 1500), /item\.critical &&/, 'the review row still styles from `critical` alone');
     assert.equal(choiceOf(capItem('C15'), 'b_lift_grounds').dangerous, true);
     assert.equal(capItem('C15').critical, false);
   });

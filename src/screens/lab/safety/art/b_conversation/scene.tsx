@@ -15,7 +15,6 @@
  */
 import { BlurMask, Circle, Group, Line, LinearGradient, Path, Rect, RoundedRect, vec } from '@shopify/react-native-skia';
 import { Body, Knob, MAT, Recess, RoundRecess, Vents } from '../../../grounding/art/sharedB/finish';
-import { INK } from '../../../grounding/art/figureKey/types';
 import { BFigure, Badge, Panel } from '../b_common/BFigure';
 import { Tube } from '../b_common/kit';
 import {

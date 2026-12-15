@@ -408,7 +408,7 @@ export const SAFETY_LESSON_03: SafetyLessonDef = {
     },
     {
       id: 'verify_signal',
-      anchor: ['sa.03.card_verify', 'sa.03.meter'],
+      anchor: ['sa.03.card_verify', 'sa.03.status'],
       do: 'On the card “Verifying the signal”, pick how to check it.',
       notice: 'The ROUTING tag now reads VERIFIED. The LISTENER tag reads NOT WEARING: nobody had the earpieces in while the routing was checked.',
       why: 'A signal is verified on meters, or on the engineer’s own cue at a low level, never in another person’s ears.',

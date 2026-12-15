@@ -42,7 +42,7 @@ export const SAFETY_LESSON_07: SafetyLessonDef = {
       'Projection offset x (meters from the base center)',
       'INSIDE / THRESHOLD / OUTSIDE label',
       'Condition tags: UNKNOWN RATING, POOR FOOTING, WIND, IMPACT, HEIGHT CHANGE',
-      'HOLD banner',
+      'HOLD plate (top right)',
       'Restricted area boundary',
       'Model banner: idealized and conceptual, not an equipment calculator',
     ],

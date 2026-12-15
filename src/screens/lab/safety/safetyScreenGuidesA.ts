@@ -68,7 +68,7 @@ export const SAFETY_SCREEN_GUIDES_A: Readonly<Record<SafetyGroupAGuideKey, Scree
       'No sound plays on this page; the meter is a picture, not a level.',
     ],
     changes: [
-      'The tags follow your right answers in order: STATUS · AS FOUND, then SETTING UP (muted, turned down, earpieces out), then LISTENING once the level comes up gradually.',
+      'The tags follow your right answers in order: STATUS · AS FOUND, then SETTING UP (muted and turned down, earpieces out until the checks are done), then LISTENING once the level comes up gradually.',
       'The meter is a relative model only: it never tells you the level at anyone’s ear.',
     ],
     teaches: [
@@ -97,7 +97,7 @@ export const SAFETY_SCREEN_GUIDES_A: Readonly<Record<SafetyGroupAGuideKey, Scree
       'A card marked STOP-WORK DECISION explains a wrong pick in a red STOP WORK box. A dangerous pick on any other card shows the same box. QUICK CHECKS: four at the end of the page; a wrong answer never locks.',
     ],
     changes: [
-      'Each pick shows its reason. More than one mix can be right; the wrong ones miss protection, pick the wrong kind, use damaged gear or use PPE in place of a control.',
+      'Each pick shows its reason. One choice on each card fits; the wrong ones miss protection, pick the wrong kind, use damaged gear or use PPE in place of a control.',
       'Answer every card and every quick check correctly and the lesson counts as done.',
     ],
     teaches: [
@@ -118,7 +118,7 @@ export const SAFETY_SCREEN_GUIDES_A: Readonly<Record<SafetyGroupAGuideKey, Scree
       start: 'Look at THE DRAWING: the load-in map and five equipment cards with illustrative masses. Then plan the move on “Microphone case, 8 kg / 18 lb”, the first card under TRY IT.',
     },
     seeing: [
-      'THE DRAWING: a load-in map from the TRUCK up the RAMP, over the THRESHOLD and around the TIGHT CORNER to the SET-DOWN area on the STAGE. A CART and a HAND TRUCK wait by the CREW.',
+      'THE DRAWING: a load-in map from the TRUCK down the RAMP, over the THRESHOLD and around the TIGHT CORNER to the SET-DOWN area on the STAGE. A CART and a HAND TRUCK wait by the CREW.',
       'The CREW LEAD stands near the RISER; the PINCH marker sits in the gap between two cases. Five equipment cards show each mass in kg and lb, the grips or handles, and whether it rolls. The KEY names each part.',
     ],
     control: [

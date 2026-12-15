@@ -179,7 +179,7 @@ function PathsScene({ w, h, ts, st, run }: { w: number; h: number; ts: number; s
           <SourceBox />
           <Conductors pe={p.pe} />
           <Breaker />
-          {p.device === 'class1' ? <ChassisDevice live={p.chassisMayBeLive} /> : <Class2Device />}
+          {p.device === 'class1' ? <ChassisDevice live={p.chassisMayBeLive} tint={p.chassisLive?.tint} /> : <Class2Device />}
           {p.faultMark ? <FaultMark /> : null}
           <FlowArrows path="normal" run={run} color={INK.blue} phase0={0} />
           {p.faultArrows ? <FlowArrows path="fault" run={run} color={INK.fault} phase0={0.5} /> : null}
@@ -411,7 +411,9 @@ function Breaker() {
   );
 }
 
-function ChassisDevice({ live }: { live: boolean }) {
+/** `tint` = the ink of the chassis words (orange MAY BE LIVE, red MAY STAY LIVE): the dashed outline wears the
+ *  same ink, so it changes between the two fault cases with the words under it (audit pass 2 again, G2-A-008). */
+function ChassisDevice({ live, tint }: { live: boolean; tint?: string }) {
   const d = DEVICE;
   return (
     <Group>
@@ -425,7 +427,7 @@ function ChassisDevice({ live }: { live: boolean }) {
       {[[d.x + 2, d.y + 2], [d.x + d.w - 2, d.y + 2], [d.x + 2, d.y + d.h - 2], [d.x + d.w - 2, d.y + d.h - 2]].map(([x, y]) => (
         <Screw key={`${x}-${y}`} x={x} y={y} r={1.3} />
       ))}
-      <RoundedRect x={d.x} y={d.y} width={d.w} height={d.h} r={3} style="stroke" strokeWidth={live ? 2 : 1} color={live ? INK.red : 'rgba(255,255,255,0.3)'}>
+      <RoundedRect x={d.x} y={d.y} width={d.w} height={d.h} r={3} style="stroke" strokeWidth={live ? 2 : 1} color={live ? (tint ?? INK.red) : 'rgba(255,255,255,0.3)'}>
         {live ? <DashPathEffect intervals={[5, 3]} /> : null}
       </RoundedRect>
       <Inside />

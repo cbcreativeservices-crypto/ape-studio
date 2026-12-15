@@ -94,7 +94,9 @@ export function Lesson09Page({ ctx, walkHost = false }: { ctx: PageCtx; walkHost
   const res = open ? modelFor(open, answers) : null;
   const w = open && res ? wordFor(open, res) : null;
   const risk: PlanRisk = open && w ? { title: shortName(open.id), word: w.word, color: w.color } : null;
-  const hint = open ? `${shortName(open.id)}: answer its card to see the risk words.` : PLAN_HINT;
+  // Shown only while the box has no risk words. A wrong pick on a route card leaves the box as it was, so the
+  // hint names the RIGHT answer (audit pass 2 again, G2-C-005; owner question F7 decides its final words).
+  const hint = open ? `${shortName(open.id)}: the right answer shows the risk words.` : PLAN_HINT;
   const underPlan = !!open && openedOn === 'plan';
   const footer = (card: DecisionCard) => <ModelFooter card={card} answers={answers} />;
 

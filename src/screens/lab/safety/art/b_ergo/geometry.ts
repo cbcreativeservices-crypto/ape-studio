@@ -81,7 +81,7 @@ export function stateWords(shiftFixed: boolean, driverFixed: boolean): string {
 /** One swatch per figure.key line (data/lesson11), same order. */
 export const KEY_SWATCHES: readonly KeySwatch[] = [
   { kind: 'chip', text: 'CHAIR', color: PART },
-  { kind: 'chip', text: 'SCREEN', color: SCREEN_BLUE },
+  { kind: 'chip', text: 'DISPLAY', color: SCREEN_BLUE },
   { kind: 'chip', text: 'KEYS', color: PART },
   { kind: 'line', color: REACH_GREEN, dash: true },
   { kind: 'chip', text: 'FOOT', color: PART },

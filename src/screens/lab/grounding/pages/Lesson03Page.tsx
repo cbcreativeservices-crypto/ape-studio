@@ -212,7 +212,16 @@ export function Lesson03Page({ ctx, walkHost = false }: { ctx: PageCtx; walkHost
   const walk: WalkBinding = { walk: WALK, state: walkState, setters: walkSetters };
 
   const { answers, allRight, pick } = useLessonChecks(L, ctx);
-  const shown: SimState[] = stateId && STATE[stateId] ? [STATE[stateId]] : [];
+  // An EXCEEDS verdict always carries the lesson's own warning. A layout with no named state used to show its
+  // numbers in a plain line, so five cards on A with LIGHTING already on B read "EXCEEDS" with no warning box
+  // (audit pass 2 again, G2-A-003). The alert is the all-on-A one: it is true of any circuit over its rating.
+  const over = !stateId && result.ok && (['A', 'B'] as const).some((id) => circuits[id]?.verdict === 'exceeds');
+  const shown: SimState[] =
+    stateId && STATE[stateId]
+      ? [STATE[stateId]]
+      : over
+        ? [{ id: 'free_exceeds', label: 'Your own layout', caption: freeLine(circuits), alert: STATE.all_on_a?.alert }]
+        : [];
   const adjacent = STATE.adjacent;
 
   return (

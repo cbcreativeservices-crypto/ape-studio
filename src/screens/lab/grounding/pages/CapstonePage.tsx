@@ -221,7 +221,7 @@ function ResultBlock({
     <View style={styles.result} accessibilityLiveRegion="polite">
       <Text style={cardStyles.sectionHead}>YOUR RESULT</Text>
       <View style={[styles.verdict, passed ? styles.verdictPass : styles.verdictNot]}>
-        <Text style={[styles.verdictHead, { color: passed ? colors.green : colors.orange }]}>{passed ? 'CAPSTONE PASSED' : 'NOT PASSED YET'}</Text>
+        <Text style={[styles.verdictHead, { color: passed ? colors.green : colors.orange }]}>{passed ? 'CAPSTONE PASSED' : ctx.isDone ? 'THIS ATTEMPT: NOT PASSED' : 'NOT PASSED YET'}</Text>
         <Text style={styles.verdictLine}>{`Correct decisions: ${result.correct}. A pass needs at least ${CAPSTONE_PASS_MIN_CORRECT}.`}</Text>
         <Text style={[styles.verdictLine, !result.criticalAllCorrect && { color: '#ffb3a8' }]}>
           {result.criticalAllCorrect ? 'Stop-work decisions: every one correct.' : `Stop-work decisions missed: ${result.wrongCritical.join(', ')}. A pass needs every one.`}
@@ -237,14 +237,16 @@ function ResultBlock({
             const lesson = LESSON_BY_ID[item.lessonRef as LessonId];
             const idx = lesson ? lessonPage?.(lesson.num) : undefined;
             const go = idx !== undefined && ctx.goTo ? () => ctx.goTo?.(idx) : undefined;
-            // A stop-work item, or an answer the item marks dangerous on any item, is reviewed as stop-work
-            // (audit pass 2, G2-010: only the question card read the flag).
+            // A stop-work item, or an answer the item marks dangerous on any item, is reviewed in red with the
+            // stop symbol (audit pass 2, G2-010: only the question card read the flag). The words STOP-WORK go
+            // only on the items that count as stop-work decisions, so the review never lists one more than
+            // HOW IT COUNTS and the verdict line above it (audit pass 2 again, G2-C-002).
             const stop = item.critical || !!pick?.dangerous;
             return (
               <View key={item.id} style={[styles.reviewItem, stop && styles.reviewCritical]}>
                 <View style={cardStyles.stopHeadRow}>
                   {stop ? <StopGlyph size={16} /> : null}
-                  <Text style={[styles.itemHead, stop && { color: STOP_RED }]}>{`${item.id} · ${CAPSTONE_INTRO.productions[item.production].name}${stop ? ' · STOP-WORK' : ''}`}</Text>
+                  <Text style={[styles.itemHead, stop && { color: STOP_RED }]}>{`${item.id} · ${CAPSTONE_INTRO.productions[item.production].name}${item.critical ? ' · STOP-WORK' : ''}`}</Text>
                 </View>
                 <Text style={cardStyles.checkPrompt}>{item.prompt}</Text>
                 {pick ? (

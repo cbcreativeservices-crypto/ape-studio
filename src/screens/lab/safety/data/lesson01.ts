@@ -394,7 +394,7 @@ export const SAFETY_LESSON_01: SafetyLessonDef = {
     },
     {
       id: 'decide_overhead',
-      anchor: ['sa.01.card_overhead', 'sa.01.alert'],
+      anchor: ['sa.01.card_overhead'],
       do: 'On the card “Overhead fixture, attachment unknown”, pick the response that fits.',
       notice: 'Work under the fixture is held, everyone stays out of the area under it, and the venue’s qualified rigger or lead is asked to check it.',
       why: 'An overhead attachment that nobody can confirm is never fixed by guessing. A hard hat does not make standing under it acceptable.',

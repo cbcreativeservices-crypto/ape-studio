@@ -20,20 +20,20 @@ export const SAFETY_LESSON_10: SafetyLessonDef = {
   num: 10,
   title: 'Electrical hazards, fire and hazardous energy',
   purpose:
-    'Electrical faults, fire and damaged batteries can threaten people\'s lives. This lesson sorts what can carry on, what must leave service, and what is an emergency where people come first.',
+    'Electrical faults, fire and damaged batteries can threaten people’s lives. This lesson sorts what can carry on, what must leave service, and what is an emergency where people come first.',
   points: [
     'Inspect cords and plugs before use. Damaged insulation, moisture on powered gear, a missing ground pin on grounded (Class I) equipment, overheating, a burning smell or smoke all mean stop. Double-insulated (Class II) gear with a maker-fitted two-pin plug is not automatically faulty.',
     'Never defeat protective earth (the safety ground connection through the ground pin), bypass a protective device, fit a higher-rated fuse, or keep resetting a breaker that trips. A ground-fault device (a GFCI or RCD, which cuts the power when current leaks out of the circuit) helps with some faults but does not guarantee protection.',
     'A tingle or shock report means stop: keep everyone from touching the gear, notify the responsible person, and suggest a medical check. Hum alone is a noise problem; a shock is a possible electrical hazard.',
     'If someone may be in contact with energized gear, do not touch them. Keep others back, call emergency services, and have an authorized person cut the power by the proper means.',
     'Smoke or fire: raise the alarm, clear people out and call emergency services according to the site plan. Equipment comes last. Use an extinguisher only if you are trained, authorized, it is the right type and your escape route is clear.',
-    'A lock or tag on a switch means someone controls that energy. Never remove or work around another person\'s lock or tag.',
+    'A lock or tag on a switch means someone controls that energy. Never remove or work around another person’s lock or tag.',
   ],
   figure: {
     caption:
       'A rack and stage area with eleven numbered items: a keyboard power supply, a bass amp plug, a speaker cord, a vocal mic, a distribution box, a breaker panel, a power amp, an amp rack giving off smoke, a battery pack, a locked and tagged switch, and a metal rack with a damaged cord against it. Each item gets one of three response tags.',
     key: [
-      'Routine use (within the maker\'s guidance)',
+      'Routine use (within the maker’s guidance)',
       'Remove from use and notify',
       'Emergency response',
       'Stop-work symbol',
@@ -45,14 +45,14 @@ export const SAFETY_LESSON_10: SafetyLessonDef = {
     kind: 'cards',
     unit: 's10_task',
     intro:
-      'For each item, choose what to do. The drawing then tags the item: routine use within the maker\'s guidance, remove from use and notify, or emergency response. When a person is in danger, people come before equipment, every time.',
+      'For each item, choose what to do. The drawing then tags the item: routine use within the maker’s guidance, remove from use and notify, or emergency response. When a person is in danger, people come before equipment, every time.',
     cards: [
       {
         id: 's10_card_class2',
         title: 'A two-pin supply marked double-insulated',
         details: [
-          'A keyboard\'s power supply has a two-pin plug.',
-          'Its label carries the maker\'s double-insulated (Class II) marking, and the plug and cord are intact and maker-fitted.',
+          'A keyboard’s power supply has a two-pin plug.',
+          'Its label carries the maker’s double-insulated (Class II) marking, and the plug and cord are intact and maker-fitted.',
         ],
         choices: [
           {
@@ -78,7 +78,7 @@ export const SAFETY_LESSON_10: SafetyLessonDef = {
         title: 'A grounded amp with its ground pin missing',
         critical: true,
         details: [
-          'A bass amp\'s label marks it as a grounded (Class I) design.',
+          'A bass amp’s label marks it as a grounded (Class I) design.',
           'Its plug has had the ground pin broken off.',
           'The player says it has always worked fine.',
         ],
@@ -220,7 +220,7 @@ export const SAFETY_LESSON_10: SafetyLessonDef = {
           {
             id: 'a_routine',
             text: 'Routine use: keep the vents clear and keep an eye on it',
-            why: 'Right. Warm within the maker\'s ratings is normal. Hot, smelling, smoking or a warning light would change the answer.',
+            why: 'Right. Warm within the maker’s ratings is normal. Hot, smelling, smoking or a warning light would change the answer.',
           },
           {
             id: 'b_emergency',
@@ -280,13 +280,13 @@ export const SAFETY_LESSON_10: SafetyLessonDef = {
           },
           {
             id: 'b_remove',
-            text: 'Stop using it, do not charge it, keep people back, and tell the responsible person, who follows the site and maker\'s guidance',
+            text: 'Stop using it, do not charge it, keep people back, and tell the responsible person, who follows the site and maker’s guidance',
             why: 'Right. A swollen or damaged battery is taken out of use. If it gets hot or starts to smoke, treat it as a fire emergency: alarm and evacuate.',
           },
           {
             id: 'c_bin',
             text: 'Throw it in the trash',
-            why: 'Damaged batteries need the site\'s and maker\'s handling and disposal guidance, not the trash.',
+            why: 'Damaged batteries need the site’s and maker’s handling and disposal guidance, not the trash.',
           },
         ],
         correctId: 'b_remove',
@@ -296,14 +296,14 @@ export const SAFETY_LESSON_10: SafetyLessonDef = {
         title: 'A locked and tagged switch',
         critical: true,
         details: [
-          'You need power for a stage box. The switch that feeds it has a padlock and a tag with another worker\'s name.',
+          'You need power for a stage box. The switch that feeds it has a padlock and a tag with another worker’s name.',
           'That worker has gone to lunch.',
         ],
         choices: [
           {
             id: 'a_remove',
             text: 'Take the tag off and switch it on; they are not working on it right now',
-            why: 'This choice is a safety-critical failure. The lock and tag mean someone controls that energy, possibly while working on the circuit. Never remove or work around another person\'s lock or tag.',
+            why: 'This choice is a safety-critical failure. The lock and tag mean someone controls that energy, possibly while working on the circuit. Never remove or work around another person’s lock or tag.',
             dangerous: true,
           },
           {
@@ -354,7 +354,7 @@ export const SAFETY_LESSON_10: SafetyLessonDef = {
   checks: [
     {
       id: 's10_q1',
-      prompt: 'A channel has a steady hum, and nobody reports a tingle. Another channel\'s singer reports a tingle from the mic. Which is the electrical hazard?',
+      prompt: 'A channel has a steady hum, and nobody reports a tingle. Another channel’s singer reports a tingle from the mic. Which is the electrical hazard?',
       choices: [
         {
           id: 'a_hum',
@@ -381,7 +381,7 @@ export const SAFETY_LESSON_10: SafetyLessonDef = {
         {
           id: 'a_remove',
           text: 'Remove it from use and notify; it stays out until a qualified technician restores it',
-          why: 'Right. Never adapt it, never use it "just for today".',
+          why: 'Right. Never adapt it, never use it “just for today”.',
         },
         {
           id: 'b_adapter',

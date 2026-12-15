@@ -62,9 +62,9 @@ const LINES: readonly [string, number, string, string][] = [
   ['S-TXT2-003', 10, 'A powered speaker is plugged in and switched on. Its cord has been crushed under a case wheel.', "A powered speaker\\'s cord has been crushed"],
   ['S-TXT2-003', 10, "text: 'Keep everyone clear of the cord, have the responsible person isolate the power, then have it taken out of use'", 'Keep hands off the damaged section'],
   ['S-TXT2-003', 10, 'Nobody handles it while it is energized. Once the power is isolated, it leaves service and is replaced.', 'fire hazard. It leaves service and is replaced.'],
-  // 004: the card no longer quotes a clock reading the drawing never shows
-  ['S-TXT2-004', 12, "'Everyone is sheltered. Twenty minutes had passed since the last thunder.'", 'The thunder clock reads 20 minutes'],
-  ['S-TXT2-004', 12, "notice: 'Twenty minutes had passed since the last thunder. With the new thunder, the thunder clock goes back to 0.'", 'The thunder clock read 20 minutes'],
+  // 004: the card and the step say what the drawing's clock shows (pass 2 again, S2-C-001: 20 MIN until the card is answered correctly, then BACK TO 0)
+  ['S-TXT2-004', 12, "'Everyone is sheltered. It has been twenty minutes since the last thunder.'", 'The thunder clock reads 20 minutes'],
+  ['S-TXT2-004', 12, "notice: 'The THUNDER CLOCK reads 20 MIN until this card is answered correctly. Then it reads BACK TO 0.'", 'The thunder clock read 20 minutes'],
   // 005: one wording for a person in contact with live gear
   ['S-TXT2-005', 10, 'Call for help and have the power cut at once; nobody touches the person until the power is confirmed off.', 'help follows once responders confirm it'],
   // 006: the smoke answer's reason names the call
@@ -91,37 +91,38 @@ const LINES: readonly [string, number, string, string][] = [
   ['S-TXT2-010', 9, 'On those scenes a wrong answer is shown in a STOP WORK box.', 'On those scenes every choice is explained in full.'],
   ['S-TXT2-010', 10, 'On those items a wrong answer is shown in a STOP WORK box.', 'On those items every choice is explained in full.'],
   // 011: the timeline before the shift cards are answered
-  ['S-TXT2-011', 11, 'with places for breaks, role swaps and the transport plan. They fill in as you answer the shift cards.', "the drive home, with breaks, role swaps and the transport plan.',"],
+  ['S-TXT2-011', 11, 'with places for breaks, role swaps and the transport plan. They fill in as you answer the shift cards correctly.', "the drive home, with breaks, role swaps and the transport plan.',"],
   // 013: four parts in the words, four in the drawing
   ['S-TXT2-013', 13, 'offers a safer alternative, and brings in the responsible person to confirm the plan.', 'brings in the responsible person, and confirms the plan.'],
   // 014: a step names a card by its title
-  ['S-TXT2-014', 13, 'do: \'Open “Manager: "Just move that console yourself"”.\'', 'Open the manager’s request to move the console alone.'],
-  ['S-TXT2-014', 13, 'do: \'Open “Coworker: "Ready to power the amps?"”.\'', 'Open the coworker’s question about powering the amps.'],
+  ['S-TXT2-014', 13, 'do: \'Open “Manager: ‘Just move that console yourself’”.\'', 'Open the manager’s request to move the console alone.'],
+  ['S-TXT2-014', 13, 'do: \'Open “Coworker: ‘Ready to power the amps?’”.\'', 'Open the coworker’s question about powering the amps.'],
   // 015: the button by its name
-  ['S-TXT2-015', 12, 'One fictional festival day, in order. Tap LATER to move the clock forward; nothing here is timed.', 'Move the clock forward with the buttons;'],
-  ['S-TXT2-015', 12, 'One fictional festival day, from setup to evening. Tap LATER to move the clock forward. Nothing is timed.', 'Move the clock forward with the buttons.'],
+  ['S-TXT2-015', 12, 'One fictional festival day, in order. Tap LATER to move to the next step of the day; nothing here is timed.', 'Move the clock forward with the buttons;'],
+  ['S-TXT2-015', 12, 'One fictional festival day, from setup to late afternoon. Tap LATER to move to the next step. Nothing is timed.', 'Move the clock forward with the buttons.'],
   // 016: Lesson 12's tour says what the stop-work symbol means
   ['S-TXT2-016', 12, 'shelters and stop-work symbol. That symbol marks a step where a wrong answer is a safety failure.', "shelters and stop-work symbol.',"],
   // 018: no build note closes a caption
   ['S-TXT2-018', 9, "Hazard cues are labeled after a correct answer.',", 'no person is drawn touching a hazard'],
   ['S-TXT2-018', 10, "Each item gets one of three response tags.',", 'No person is drawn touching any item'],
-  ['S-TXT2-018', 11, "the transport plan marked.',", 'No body measurements are shown'],
+  ['S-TXT2-018', 11, "with places for breaks, role swaps and the transport plan.',", 'No body measurements are shown'],
   ['S-TXT2-018', 12, "and the thunder clock.',", 'No live weather is used'],
   ['S-TXT2-018', 13, "A small loop diagram shows say, repeat back, confirm.',", 'never as a figure'],
   ['S-TXT2-018', 14, "where the emergency lead is based.',", 'No injuries are drawn'],
   // 019: a caption says what is drawn
   ['S-TXT2-019', 10, 'a keyboard power supply, a bass amp plug, a speaker cord, a vocal mic, a distribution box, a breaker panel, a power amp, an amp rack giving off smoke, a battery pack, a locked and tagged switch, and a metal rack with a damaged cord against it.', 'power supplies, cords, a mic'],
-  ['S-TXT2-019', 12, 'crew canopy, a substantial shelter building and the vehicle lot, above a timeline from setup to evening.', 'beside a timeline'],
+  ['S-TXT2-019', 12, 'crew canopy, a substantial shelter building and the vehicle lot, above a timeline from setup to late afternoon.', 'beside a timeline'],
   ['S-TXT2-019', 15, 'drawn as nine numbered steps in three rows:', 'a row of nine steps'],
   ['S-TXT2-019', 15, 'Below them, an object card shows its status tags:', 'Beside it, an object card'],
   // 020 · 021 · 023
   ['S-TXT2-020', 15, 'In the final inspection, nothing is marked and there is no count of hazards to find.', 'nothing is numbered'],
-  ['S-TXT2-021', 15, "do: 'Read the line that says where the debrief will appear.'", 'When an inspection is finished, read its debrief.'],
+  // pass 2 again (S2-D-006): the DO is true whether or not the site already holds a finished debrief
+  ['S-TXT2-021', 15, "do: 'Look at the foot of the site: the debrief appears there.'", 'When an inspection is finished, read its debrief.'],
   ['S-TXT2-021', 15, "notice: 'The debrief appears here when the inspection is finished: what was addressed, anything missed and why, and a retry.'", 'The debrief goes through anything that was missed'],
   ['S-TXT2-023', 11, 'The same two people are scheduled to do all the heavy handling.', 'are down to do'],
   // 024: the wait is the event plan's; 30 minutes is the common figure
   ['S-TXT2-024', 12, 'Stay sheltered for the wait the event plan sets, commonly at least 30 minutes after the last thunder, and restart the wait if it thunders again.', 'Stay sheltered at least 30 minutes after the last thunder'],
-  ['S-TXT2-024', 12, "this plan\\'s 30 minutes start again from the latest thunder", 'The 30 minutes start again'],
+  ['S-TXT2-024', 12, 'this plan’s 30 minutes start again from the latest thunder', 'The 30 minutes start again'],
   ['S-TXT2-024', 12, 'After the wait the event plan sets, commonly at least 30 minutes from this latest thunder, and only with the decision-maker', "text: 'At least 30 minutes after this latest thunder"],
   // S-TXT3 cross-note: the workbench has two classifications, and "unknown" is not one
   ['S-TXT3 note', 15, "text: 'Classify it as a hazard to be careful'", 'Mark it "unknown" to be careful'],
@@ -225,8 +226,8 @@ describe('pass-1 redo · SD2 · what a card lights, and how a step names a card'
     for (const l of LESSONS) {
       const titles = l.interaction.cards.map((c) => c.title);
       for (const s of l.walkthrough.filter((x) => /^Open /.test(x.do))) {
-        const quoted = /“([^”]+)”/.exec(s.do)?.[1];
-        assert.ok(quoted && titles.includes(quoted), `Lesson ${l.num} ${s.id}: ${s.do}`);
+        // the whole line is “Open”, the title in curly quotes, a full stop (a title may itself hold a quoted request, printed in single marks inside the double ones: Lesson 13)
+        assert.ok(titles.some((t) => s.do === `Open “${t.replace(/“/g, '‘').replace(/”/g, '’')}”.`), `Lesson ${l.num} ${s.id}: ${s.do}`);
       }
     }
   });

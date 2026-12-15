@@ -34,7 +34,7 @@ export const LESSON_06: LessonDef = {
       'Two traces enter a differential receiver. V+ carries half the signal plus noise picked up along the cable; V− carries minus half the signal plus the same noise. The receiver subtracts them and outputs the signal alone. Connectors are drawn as their mating faces: XLR pins 1, 2 and 3, and TRS tip, ring and sleeve.',
     key: [
       's — wanted signal',
-      'n — induced noise (the same on both conductors)',
+      'n — noise picked up along the cable',
       'V+ (XLR pin 2 / TRS tip)',
       'V− (XLR pin 3 / TRS ring)',
       'Shield (XLR pin 1 / TRS sleeve)',
@@ -91,7 +91,7 @@ export const LESSON_06: LessonDef = {
         id: 'imp_balanced',
         label: 'Impedance-balanced source',
         caption:
-          'All the signal is on one leg: V+ = s + n, V− = n. The other leg carries no signal but has a matched impedance to the reference, so noise still arrives equally. With MISMATCH at 0 %, the output is s alone. This is a balanced line, not an unbalanced one.',
+          'All the signal is on one leg: V+ = s + n, V− = n. The other leg carries no signal but has a matched impedance to the reference, so with MISMATCH at 0 % noise arrives equally on both legs and the output is s alone. Above 0 %, V+ picks up a little more noise, and RESIDUAL shows the share that is left. This is a balanced line, not an unbalanced one.',
       },
       {
         id: 'unbalanced',
@@ -285,7 +285,7 @@ export const LESSON_06: LessonDef = {
       id: 'mismatch_5',
       anchor: ['ge.06.mismatch', 'ge.06.output'],
       do: 'Tap MISMATCH, then drag the slider to 5 %.',
-      notice: 'A small amount of noise now shows on the output trace: a little of it would be heard.',
+      notice: 'RESIDUAL now reads 5 %: a small part of the noise is left in the output, and a little of it would be heard.',
       why: 'With a mismatch, one conductor picks up more noise than the other. The extra part does not cancel.',
       target: { control: 'mismatch', value: '5' },
     },

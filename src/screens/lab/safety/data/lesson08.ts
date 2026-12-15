@@ -82,12 +82,12 @@ export const SAFETY_LESSON_08: SafetyLessonDef = {
         title: 'Pedestrian lane or lift-truck lane?',
         details: [
           'The dock has a marked pedestrian lane and, beside it, an active lane where a lift truck is moving pallets.',
-          'The lift-truck lane is the shorter route to the ramp.',
+          'The lift-truck lane is wider and has no crew standing in it, so it looks like the faster way across the dock.',
         ],
         choices: [
           {
             id: 'a_short',
-            text: 'Take the lift-truck lane; it is shorter and the operator will see you.',
+            text: 'Take the lift-truck lane; it is wider and the operator will see you.',
             why: 'Lift trucks have blind spots and cannot stop quickly. Stay out of their travel path.',
             dangerous: true,
           },
@@ -108,20 +108,20 @@ export const SAFETY_LESSON_08: SafetyLessonDef = {
       },
       {
         id: 's08_card_dock_ready',
-        title: 'Dock edge and trailer',
+        title: 'Dock edge and truck',
         details: [
-          'The truck has just backed up to the dock. No one has said whether the dock plate (the metal plate that bridges the gap between the dock and the truck) is in place or the trailer is secured against moving.',
+          'The truck has just backed up to the dock. No one has said whether the dock plate (the metal plate that bridges the gap between the dock and the truck) is in place or the truck is secured against moving.',
         ],
         choices: [
           {
             id: 'a_roll_in',
             text: 'Roll the case straight in; it looks lined up.',
-            why: 'A gap, a loose plate or a trailer that creeps forward can drop a case and a person off the dock edge.',
+            why: 'A gap, a loose plate or a truck that creeps forward can drop a case and a person off the dock edge.',
             dangerous: true,
           },
           {
             id: 'b_confirm',
-            text: 'Wait for the responsible person to confirm the dock is ready and the trailer secured, then go.',
+            text: 'Wait for the responsible person to confirm the dock is ready and the truck secured, then go.',
             why: 'Right. Dock readiness is confirmed by the person responsible, not judged by eye.',
           },
           {
@@ -187,7 +187,7 @@ export const SAFETY_LESSON_08: SafetyLessonDef = {
       {
         id: 's08_card_runaway',
         title: 'A runaway case',
-        details: ['A heavy case breaks free on the dock slope and rolls toward the street end of the dock.'],
+        details: ['A heavy case breaks free on the ramp and rolls back down toward the dock, along the DOWNHILL PATH.'],
         choices: [
           {
             id: 'a_block',
@@ -393,7 +393,7 @@ export const SAFETY_LESSON_08: SafetyLessonDef = {
       id: 'choose_lane',
       anchor: ['sa.08.card_lanes', 'sa.08.lanes'],
       do: 'On the card “Pedestrian lane or lift-truck lane?”, pick the route that fits.',
-      notice: 'The answer takes the pedestrian lane, the longer route, and waits for the lift-truck operator’s clear signal before crossing the truck’s area.',
+      notice: 'The answer takes the pedestrian lane and waits for the lift-truck operator’s clear signal before stepping into any part of the truck’s area.',
       why: 'People and vehicles are kept apart. A crossing is made only on the operator’s clear signal.',
       target: { control: 's08_card_lanes', value: 'b_ped_lane' },
       showMe: false,
@@ -409,7 +409,7 @@ export const SAFETY_LESSON_08: SafetyLessonDef = {
     },
     {
       id: 'runaway',
-      anchor: ['sa.08.card_runaway', 'sa.08.alert'],
+      anchor: 'sa.08.card_runaway',
       do: 'On the card “A runaway case”, pick the response that fits.',
       notice: 'The answer gets you out of the path of the case and shouts a warning to anyone ahead. Nobody tries to stop the case.',
       why: 'A body never stops a runaway load. People get clear, warn others and report it afterward.',

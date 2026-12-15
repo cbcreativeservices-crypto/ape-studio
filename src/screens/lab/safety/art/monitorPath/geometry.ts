@@ -102,7 +102,8 @@ export function monitorStatus(stage: number): MonitorStatus {
     tags: {
       // muted (and turned down) while it is being set up; open again when listening
       path: stage >= 1 && !listening ? { text: 'MUTED', ok: true } : listening ? { text: 'UNMUTED', ok: true } : { text: 'UNMUTED', ok: false },
-      listener: stage >= 1 && !listening ? { text: 'NOT WEARING', ok: true } : listening ? { text: 'WEARING', ok: true } : { text: 'WEARING', ok: false },
+      // earpieces out while the routing is checked (stages 1–2); in again, path still muted, once the performer is warned (stage 3)
+      listener: stage >= 1 && stage < 3 ? { text: 'NOT WEARING', ok: true } : stage >= 3 ? { text: 'WEARING', ok: true } : { text: 'WEARING', ok: false },
       routing: tag(stage >= 2, 'VERIFIED', 'UNVERIFIED'),
       test: tag(stage >= 3, 'AUTHORIZED', 'NOT AUTHORIZED'),
       limiter: tag(stage >= 3, 'CONFIGURED', 'UNKNOWN'),

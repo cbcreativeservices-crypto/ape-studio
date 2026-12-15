@@ -57,7 +57,7 @@ export function humSummary(st: HumStageState, a: HumAnalysis): string {
   const peaks = labeledPeaks(st.sound, st.region, st.ab);
   return [
     `Waveform, 100 milliseconds across, and spectrum from 0 to 300 hertz and from 20 hertz to 20 kilohertz. Showing ${st.ab === 'a' ? 'A, the clean program' : st.sound === 'clean' ? 'B, the program with no noise picked' : `B, the program plus ${st.soundLabel.toLowerCase()}`}.`,
-    peaks.length ? `Labeled peaks: ${peaks.map((p) => fmtHz(p.hz)).join(', ')}.` : a.recipe.broadband ? 'No single peak: broadband.' : 'No steady noise peak.',
+    peaks.length ? `Labeled peaks: ${peaks.map((p) => fmtHz(p.hz)).join(', ')}.` : st.ab === 'b' && a.recipe.broadband ? 'No single peak: broadband.' : 'No steady noise peak.',
     `The ${st.region} hertz region pair is lit.`,
     st.symptom,
   ].join(' ');

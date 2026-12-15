@@ -48,7 +48,7 @@ export const SAFETY_LESSON_04: SafetyLessonDef = {
     kind: 'cards',
     unit: 's04_task',
     intro:
-      'Prepare for six fictional tasks, then a quick tool check. For each, look at the task controls first, then choose protection that matches the hazard. More than one combination can be right; the wrong ones are missing protection, the wrong protection, damaged protection, or PPE used instead of a control.',
+      'Prepare for six fictional tasks, then a quick tool check. For each, look at the task controls first, then choose protection that matches the hazard. One choice on each card fits; the wrong ones are missing protection, the wrong protection, damaged protection, or PPE used instead of a control.',
     cards: [
       {
         id: 's04_card_drums',
@@ -236,7 +236,7 @@ export const SAFETY_LESSON_04: SafetyLessonDef = {
       {
         id: 's04_card_defective',
         title: 'Tool check: a cracked handle',
-        details: ['The only flush cutter in the kit has a cracked handle that pinches when squeezed.'],
+        details: ['One flush cutter in the kit has a cracked handle that pinches when squeezed.'],
         choices: [
           {
             id: 'a_tape',
@@ -427,7 +427,7 @@ export const SAFETY_LESSON_04: SafetyLessonDef = {
     },
     {
       id: 'decide_dust',
-      anchor: ['sa.04.card_dust', 'sa.04.alert'],
+      anchor: ['sa.04.card_dust'],
       do: 'On the card “Dusty installation area”, pick what to do.',
       notice: 'The answer holds your work there until the site lead gets a qualified assessment of the dust and the right controls are named.',
       why: 'An unknown hazard in the air needs a qualified assessment before any mask is chosen.',

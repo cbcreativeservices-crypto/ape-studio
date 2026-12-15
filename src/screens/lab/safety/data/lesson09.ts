@@ -19,11 +19,11 @@ export const SAFETY_LESSON_09: SafetyLessonDef = {
   purpose:
     'A fall, or an object falling on someone, is potentially fatal or life-altering. This lesson is about recognizing when work at height or overhead work cannot go ahead, and who to call when it cannot.',
   points: [
-    'Inspect a ladder before you use it. A damaged or unsuitable ladder is removed from service and reported, never "used carefully just this once".',
+    'Inspect a ladder before you use it. A damaged or unsuitable ladder is removed from service and reported, never “used carefully just this once”.',
     'Keep three points of contact when climbing (two hands and one foot, or two feet and one hand, on the ladder at all times), never climb with your hands full, and never overreach. Chairs, cases and stacked gear are not access equipment.',
     'If a task needs both hands or real force at height, a ladder is the wrong choice. The right access equipment is chosen and authorized for the task.',
     'Never stand or work beneath a suspended load whose attachment or approval you cannot confirm. Hold work below, keep people out of the area, and notify the responsible rigger or supervisor.',
-    'Rigging and suspended loudspeakers are for qualified, authorized people with a verified plan. Rules about heights, fall protection and access equipment vary by place and job, so follow the site\'s rules.',
+    'Rigging and suspended loudspeakers are for qualified, authorized people with a verified plan. Rules about heights, fall protection and access equipment vary by place and job, so follow the site’s rules.',
   ],
   figure: {
     caption:
@@ -41,7 +41,7 @@ export const SAFETY_LESSON_09: SafetyLessonDef = {
     kind: 'cards',
     unit: 's09_task',
     intro:
-      'Six scenes and one task choice. For each, decide: can work proceed, or must it stop and go to a qualified person? Proceeding never means the installation is certified; it means work goes on within your role and the site\'s existing approval.',
+      'Six scenes and one task choice. For each, decide: can work proceed, or must it stop and go to a qualified person? Proceeding never means the installation is certified; it means work goes on within your role and the site’s existing approval.',
     cards: [
       {
         id: 's09_card_approved',
@@ -54,7 +54,7 @@ export const SAFETY_LESSON_09: SafetyLessonDef = {
         choices: [
           {
             id: 'a_proceed',
-            text: 'Proceed with the task as planned, within your role and the site\'s approval, and stop if anything changes',
+            text: 'Proceed with the task as planned, within your role and the site’s approval, and stop if anything changes',
             why: 'Right. The equipment, plan and authorization are all in place. That lets this task go ahead in the simulation; it does not certify the installation.',
           },
           {
@@ -83,7 +83,7 @@ export const SAFETY_LESSON_09: SafetyLessonDef = {
           {
             id: 'a_careful',
             text: 'Use it carefully, keeping your weight on the good side',
-            why: 'This choice is a safety-critical failure. A cracked rail can give way without warning. "Fine all week" is not an inspection.',
+            why: 'This choice is a safety-critical failure. A cracked rail can give way without warning. “Fine all week” is not an inspection.',
             dangerous: true,
           },
           {
@@ -148,7 +148,7 @@ export const SAFETY_LESSON_09: SafetyLessonDef = {
           {
             id: 'b_rehearse',
             text: 'Let the rehearsal start, since the fixture has not fallen',
-            why: 'This choice is a safety-critical failure. "It has not fallen yet" is not a check. A rare but serious hazard still needs control.',
+            why: 'This choice is a safety-critical failure. “It has not fallen yet” is not a check. A rare but serious hazard still needs control.',
           },
           {
             id: 'c_hold',
@@ -165,7 +165,7 @@ export const SAFETY_LESSON_09: SafetyLessonDef = {
         details: [
           'A line array (a tall column of speakers hung together) is already hanging over the front of the stage.',
           'There is no documented approval or inspection record on site for it.',
-          'The production manager says the rigger "probably checked it".',
+          'The production manager says the rigger “probably checked it”.',
         ],
         choices: [
           {
@@ -177,7 +177,7 @@ export const SAFETY_LESSON_09: SafetyLessonDef = {
           {
             id: 'b_refer',
             text: 'Keep people out from under it, hold work there, and refer it to the qualified rigger and production lead for verified approval',
-            why: 'Right. "Probably checked" is not verified approval. The area stays clear until a qualified person confirms it.',
+            why: 'Right. “Probably checked” is not verified approval. The area stays clear until a qualified person confirms it.',
           },
           {
             id: 'c_look',
@@ -322,7 +322,7 @@ export const SAFETY_LESSON_09: SafetyLessonDef = {
       title: 'Why this lesson gives no height number',
       body: [
         'The height at which fall protection or special access equipment is required depends on local rules, the type of work and the job conditions. There is no one number for every place.',
-        'Follow the site\'s rules and the people authorized to apply them.',
+        'Follow the site’s rules and the people authorized to apply them.',
       ],
     },
     {

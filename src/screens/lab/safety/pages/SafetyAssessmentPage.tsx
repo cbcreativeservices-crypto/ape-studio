@@ -246,7 +246,7 @@ function ItemCard({ item, picked, onPick, result, flagged }: { item: AssessmentI
               disabled={scored}
               accessibilityRole="radio"
               accessibilityState={{ checked: sel, disabled: scored }}
-              accessibilityLabel={`${c.text}${scored ? (isRightChoice ? '. The correct decision.' : sel ? '. Your answer, not correct.' : '') : ''}`}
+              accessibilityLabel={`${scored && (isRightChoice || sel) ? c.text.replace(/\.$/, '') : c.text}${scored ? (isRightChoice ? '. The correct decision.' : sel ? '. Your answer, not correct.' : '') : ''}`}
               style={({ pressed }) => [
                 cardStyles.choice,
                 tone === 'sel' && styles.choiceSel,

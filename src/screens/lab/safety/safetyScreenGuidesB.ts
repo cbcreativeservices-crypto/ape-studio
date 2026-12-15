@@ -39,7 +39,7 @@ export const SAFETY_SCREEN_GUIDES_B: Readonly<Record<SafetyGroupBGuideKey, Scree
     ],
     control: [
       'Tap a scene on the drawing, or a title in SCENES AND THE TASK CARD, to open its card below the list.',
-      'Pick an answer to see why it is right or wrong. A STOP-WORK DECISION card explains a wrong pick in a red STOP WORK box.',
+      'Pick an answer to see why it is right or wrong. A STOP-WORK DECISION card explains a wrong pick in a red STOP WORK box. A dangerous pick on any other card shows the same box.',
       'QUICK CHECKS: three at the end of the page. A wrong answer explains itself and never locks.',
     ],
     changes: [
@@ -74,7 +74,7 @@ export const SAFETY_SCREEN_GUIDES_B: Readonly<Record<SafetyGroupBGuideKey, Scree
     ],
     changes: [
       'Once you answer an item’s card correctly, its response tag appears under it on the drawing.',
-      'A STOP-WORK DECISION card explains a wrong pick in a red STOP WORK box: never just a red mark.',
+      'A STOP-WORK DECISION card explains a wrong pick in a red STOP WORK box: never just a red mark. A dangerous pick on any other card shows the same box.',
     ],
     teaches: [
       'Double-insulated gear with a maker-fitted two-pin plug is normal; a grounded design with its pin gone leaves service.',
@@ -171,7 +171,7 @@ export const SAFETY_SCREEN_GUIDES_B: Readonly<Record<SafetyGroupBGuideKey, Scree
     ],
     tryThis: [
       'Open “The manager insists” and pick giving in. Read the STOP WORK box, then find the reply that escalates.',
-      'Open “Coworker: "Ready to power the amps?"” and follow the CLOSED LOOP on the drawing as you pick.',
+      'Open “Coworker: ‘Ready to power the amps?’” and follow the CLOSED LOOP on the drawing as you pick.',
     ],
   },
 
@@ -237,7 +237,7 @@ export const SAFETY_SCREEN_GUIDES_B: Readonly<Record<SafetyGroupBGuideKey, Scree
       'The note at the top says this is an educational reminder, not a real-site sign-off.',
     ],
     control: [
-      'Tap an item to tick or untick it for practice. CLEAR MY TICKS empties every tick. Nothing is saved and nothing counts toward the lab.',
+      'Tap an item to tick or untick it for practice. CLEAR MY TICKS empties every tick. Ticks are never saved and never count toward the lab.',
     ],
     changes: ['A ticked item shows a check mark; tap it again to untick it. Ticks are never saved.'],
     teaches: [

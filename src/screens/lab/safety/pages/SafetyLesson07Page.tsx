@@ -240,7 +240,7 @@ export function SafetyLesson07Page({ ctx, walkHost = false }: { ctx: PageCtx; wa
         initialParam="offset"
       >
         <View style={partStyles.well}>
-          <NowBoxC shown={shown} fallback={modelLine(s, result)} headOf={(st) => (st.id === 'response_unsafe' ? '⚠ STOP' : '⚠ HOLD')} stopIds={['response_unsafe']} />
+          <NowBoxC shown={shown} fallback={modelLine(s, result)} headOf={(st) => (st.id === 'response_unsafe' ? '⚠ STOP' : st.id === 'threshold' || st.id === 'outside' ? '⚠ WARNING' : '⚠ HOLD')} stopIds={['response_unsafe']} />
           <SafetyReading L={L} intro={SIM.intro} controls={SIM.controls} />
           <SafetyLessonEnd L={L} anchor="sa.07.checks" answers={answers} allRight={allRight} onPick={pick} />
         </View>

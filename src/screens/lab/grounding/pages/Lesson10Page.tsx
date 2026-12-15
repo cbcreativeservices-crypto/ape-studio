@@ -123,7 +123,11 @@ export function Lesson10Page({ ctx, walkHost = false }: { ctx: PageCtx; walkHost
   const recipe = humRecipe(sound, region);
   const noNoise = sound === 'clean';
 
-  const stageState: HumStageState = { sound, region, ab, soundLabel: st?.label ?? sound, symptom: st?.caption ?? '', keyItems: L.figure.key };
+  // The written symptom follows A / B: on A the display shows the clean program, so the words are the clean
+  // program's own, never the picked noise's (audit pass 2 again, G2-C-001).
+  const onGlass = ab === 'a' ? (STATE.clean ?? st) : st;
+
+  const stageState: HumStageState = { sound, region, ab, soundLabel: st?.label ?? sound, symptom: onGlass?.caption ?? '', keyItems: L.figure.key };
 
   // ── readouts (read-only bezel) ─────────────────────────────────────────
   const main = ab === 'a' ? 'NONE' : recipe.main ? fmtHz(recipe.main.hz) : recipe.broadband ? 'BROADBAND' : 'NONE';
@@ -208,7 +212,7 @@ export function Lesson10Page({ ctx, walkHost = false }: { ctx: PageCtx; walkHost
   );
   const walk: WalkBinding = { walk: WALK, state: walkState, setters: walkSetters };
 
-  const shown: SimState[] = st ? [st] : [];
+  const shown: SimState[] = onGlass ? [onGlass] : [];
   const peaks = peakList(sound, region, ab);
 
   return (

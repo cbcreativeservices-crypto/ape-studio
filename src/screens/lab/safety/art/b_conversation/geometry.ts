@@ -81,7 +81,7 @@ export function requestWords(cardId: string | undefined): string {
 
 /** One swatch per figure.key line (data/lesson13), same order. */
 export const KEY_SWATCHES: readonly KeySwatch[] = [
-  { kind: 'box', fill: '#0e1622', stroke: REQUEST_BLUE, text: 'ASK', textColor: REQUEST_BLUE },
+  { kind: 'box', fill: '#0e1622', stroke: REQUEST_BLUE, text: 'REQUEST', textColor: REQUEST_BLUE },
   { kind: 'dots', color: '#8a8e98', n: 3 },
   { kind: 'letter', text: '1', color: PART_COLORS[0] },
   { kind: 'letter', text: '2', color: PART_COLORS[1] },

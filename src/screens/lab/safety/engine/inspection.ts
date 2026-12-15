@@ -131,7 +131,7 @@ export type MissReason =
 
 export const MISS_WORDS: Readonly<Record<MissReason, string>> = {
   not_inspected: 'Not inspected.',
-  not_classified: 'Inspected, but not classified.',
+  not_classified: 'Inspected, but nothing was recorded for it.',
   classified_normal: 'Classified as no apparent hazard, but it is a hazard.',
   unsafe_control: 'An unsafe control was chosen.',
   no_valid_control: 'No control that fits this hazard was chosen.',
@@ -320,7 +320,7 @@ export const GROUP_IN_SENTENCE: Readonly<Record<Group, string>> = {
 export function sceneFactsLine(obj: InspectObject): string | undefined {
   if (!obj.hazard || !obj.exposed?.length || !obj.severity) return undefined;
   const who = listWords(obj.exposed.map((g) => GROUP_IN_SENTENCE[g]));
-  return `In this scene: ${who} could be harmed; severity ${SEVERITY_WORDS[obj.severity].toLowerCase()}. The decision that fits: ${DECISION_WORDS[obj.decision]}.`;
+  return `In this scene: ${who} could be harmed; severity ${SEVERITY_WORDS[obj.severity].toLowerCase()}. Of the four decisions, the one that fits here is “${DECISION_WORDS[obj.decision]}”.`;
 }
 
 // ── what each mode may show ─────────────────────────────────────────────────

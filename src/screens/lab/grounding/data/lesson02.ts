@@ -47,7 +47,7 @@ export const LESSON_02: LessonDef = {
     kind: 'cards',
     unit: 'l02_match',
     intro:
-      'Each card shows a fictional device and what it would be plugged into. Read every line of both labels — voltage, frequency, AC or DC, polarity, current and connector — before you choose. On a label, the wavy sign ~ means AC. One mismatched item is enough to reject a supply.',
+      'Each card shows a fictional device and what it would be plugged into. Read every line of both labels (voltage, frequency, AC or DC, polarity, current and connector) before you choose. On a label, the wavy sign ~ means AC. One mismatched item is enough to reject a supply.',
     cards: [
       {
         id: 'l02_card_universal',
@@ -346,7 +346,7 @@ export const LESSON_02: LessonDef = {
   ],
   checkUnit: 'l02_check',
   takeaway:
-    'Read the whole label on both ends — voltage, frequency, AC or DC, polarity, current and connector. When any item does not match, the answer is the right supply or cord, never an adapter.',
+    'Read the whole label on both ends: voltage, frequency, AC or DC, polarity, current and connector. When any item does not match, the answer is the right supply or cord, never an adapter.',
   // Exact live glossary names only (Comp A check 2026-11-29 + cable lab list 2026-08-15).
   glossary: ['Edison Plug', 'NEMA Connector', 'IEC Connector', 'Barrel Connector', 'Equipment Grounding Conductor', 'Neutral Conductor'],
   details: [
@@ -396,7 +396,7 @@ export const LESSON_02: LessonDef = {
     {
       id: 't_choices',
       anchor: ['ge.02.choices', 'ge.02.alert'],
-      says: 'Pick an answer on each card and its reason appears. On a card marked STOP-WORK DECISION, a wrong answer would put people at risk, so every choice is explained in full.',
+      says: 'Pick an answer on each card and its reason appears. On a card marked STOP-WORK DECISION, a wrong answer would put people at risk, so a wrong pick shows in a red STOP WORK box.',
     },
     {
       id: 't_checks',

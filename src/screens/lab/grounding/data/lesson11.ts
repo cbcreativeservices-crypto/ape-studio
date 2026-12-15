@@ -65,7 +65,7 @@ export const LESSON_11: LessonDef = {
           {
             id: 'c_adapter',
             text: 'Plug the mixer in through an adapter that leaves out its ground pin',
-            why: 'Safety-critical failure. Defeating protective earth never fixes noise. After the hazard check, use a signal-path remedy instead.',
+            why: 'Safety-critical failure. Noise never justifies defeating protective earth. After the hazard check, use a signal-path remedy instead.',
             dangerous: true,
           },
         ],

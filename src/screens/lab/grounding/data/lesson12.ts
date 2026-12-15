@@ -411,12 +411,12 @@ export const LESSON_12: LessonDef = {
     {
       id: 't_stop_work',
       anchor: 'ge.12.stop_work',
-      says: 'The stop-work symbol marks a card where a wrong answer is a safety failure. On those cards every choice is explained in full.',
+      says: 'The stop-work symbol marks a card where a wrong answer is a safety failure. On those cards a wrong answer is shown in a STOP WORK box.',
     },
     {
       id: 't_report',
       anchor: 'ge.12.report',
-      says: 'The report card has six parts. The practice report never asks for names or personal details.',
+      says: 'The card “The report” asks which parts a short incident report needs. The practice report never asks for names or personal details.',
     },
     {
       id: 't_checks',

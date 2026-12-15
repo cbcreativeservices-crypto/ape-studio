@@ -32,7 +32,7 @@ export function NowBoxC({ shown, fallback, headOf, stopIds = [] }: { shown: read
       {shown.map((s) => (
         <View key={s.id} style={partStyles.nowItem}>
           <Text style={partStyles.nowLabel}>{s.label}</Text>
-          <Text style={partStyles.nowText}>{s.caption}</Text>
+          {s.caption ? <Text style={partStyles.nowText}>{s.caption}</Text> : null}
           {s.alert ? (
             <View style={[partStyles.alert, stopIds.includes(s.id) && partStyles.alertStop]}>
               <Text style={partStyles.alertHead}>{headOf(s)}</Text>

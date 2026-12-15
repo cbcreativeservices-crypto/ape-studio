@@ -64,7 +64,7 @@ export const GROUNDING_SCREEN_GUIDES_C: Readonly<Record<GroupCGuideKey, ScreenGu
     control: [
       'INSPECTION CARDS: seven cards from a load-in. Choose KEEP, REMOVE or ESCALATE on each one.',
       'MATCH THE PROTECTION: four cards that match a fault to the device that answers it.',
-      'A card marked STOP-WORK DECISION explains a wrong answer in a red STOP WORK box. QUICK CHECKS: three at the end of the page.',
+      'A card marked STOP-WORK DECISION explains an unsafe answer in a red STOP WORK box. QUICK CHECKS: three at the end of the page.',
     ],
     changes: [
       'Each pick shows its reason. REMOVE is for damage with nothing energized; ESCALATE is for damage that is still powered, hot or wet: everyone keeps clear first.',
@@ -85,7 +85,7 @@ export const GROUNDING_SCREEN_GUIDES_C: Readonly<Record<GroupCGuideKey, ScreenGu
   l09_routing: {
     intro: {
       learning: 'Why a cable’s route changes the noise it picks up: distance from power, short crossings at right angles, balanced lines, and what to do when no route is allowed.',
-      start: 'Tap the letter A on the stage plan to open Route A’s card, or pick it from ROUTES under the plan. Answer it, then read the RISK LABEL.',
+      start: 'Tap the letter A on the stage plan to open Route A’s card, or pick it from ROUTES under the plan. Answer it correctly, then read the RISK LABEL.',
     },
     seeing: [
       'A top-down stage plan: the mic line has four routes, A to D, each in its own lane. Power is drawn apart: the LIGHTING FEEDER, the dimmer rack, the POWER TRAY and the POWER REEL.',
@@ -93,12 +93,12 @@ export const GROUNDING_SCREEN_GUIDES_C: Readonly<Record<GroupCGuideKey, ScreenGu
     ],
     control: [
       'Tap a route letter on the plan, the DI, the POWER TRAY or the POWER REEL to open that card. ROUTES under the plan opens the same cards without the drawing.',
-      'Answer the open card to see its reason and WHAT THE ROUTING MODEL SAYS.',
+      'Answer the open card to see the reason for your choice. WHAT THE ROUTING MODEL SAYS appears once the card is answered correctly.',
       'QUICK CHECKS: three at the end of the page.',
     ],
     changes: [
       'The open route is drawn brighter and wider; the others stay visible.',
-      'Once its card is answered correctly, the RISK LABEL shows the model’s words: LOWER RISK or HIGHER RISK, ESCALATE: NO ALLOWED ROUTE, or (the power reel) A HEAT ISSUE, NOT NOISE.',
+      'Once its card is answered correctly, the RISK LABEL shows the model’s words: LOWER RISK or HIGHER RISK, ESCALATE: NO ALLOWED ROUTE, or (the power reel) A HEAT ISSUE, NOT NOISE. On “A long line from the stage”, the RISK LABEL and WHAT THE ROUTING MODEL SAYS show the result of the option you picked.',
     ],
     teaches: [
       'Long, close parallel runs beside power pick up the most; distance and a short right-angle crossing pick up much less.',
@@ -106,7 +106,7 @@ export const GROUNDING_SCREEN_GUIDES_C: Readonly<Record<GroupCGuideKey, ScreenGu
       'Balanced lines reject a lot, not everything. When no allowed route exists, escalate.',
     ],
     tryThis: [
-      'Open Route A, then Route B, answering each: the RISK LABEL goes from HIGHER RISK to LOWER RISK as the route moves away from the feeder.',
+      'Open Route A, then Route B, answering each correctly: the RISK LABEL goes from HIGHER RISK to LOWER RISK as the route moves away from the feeder.',
       'Open “No allowed route” from ROUTES and answer it: the model never scores a route the venue does not allow.',
     ],
   },
@@ -162,7 +162,7 @@ export const GROUNDING_SCREEN_GUIDES_C: Readonly<Record<GroupCGuideKey, ScreenGu
     ],
     teaches: [
       'People come first: no show or session outranks them.',
-      'Never defeat PE, bypass protection, fit a higher-rated fuse or keep resetting a breaker.',
+      'Never defeat protective earth (PE), bypass protection, fit a higher-rated fuse or keep resetting a breaker.',
       'In an emergency, do not touch the person or the gear: keep others back, call emergency services, and have an authorized person cut the power.',
     ],
     tryThis: [

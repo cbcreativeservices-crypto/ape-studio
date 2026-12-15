@@ -100,7 +100,7 @@ export const LESSON_10: LessonDef = {
       },
     ],
     controls: [
-      { id: 'sound', label: 'SOUND', note: 'Tap keys, one per sound. Each shows its written symptom and peak list.' },
+      { id: 'sound', label: 'SOUND', note: 'Tap keys, one per sound. On B, each shows its written symptom and peak list.' },
       { id: 'region', label: 'REGION', range: '60 Hz · 50 Hz', note: 'Tap key: 60 Hz (US) or 50 Hz. Lights the matching peak pair.' },
       { id: 'ab', label: 'A / B', note: 'Tap key: A is the clean program, B adds the chosen noise.' },
       { id: 'listen', label: 'LISTEN', note: 'Tap to play, tap again to stop. Nothing plays until you tap LISTEN.' },

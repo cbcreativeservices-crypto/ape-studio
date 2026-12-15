@@ -27,7 +27,7 @@ export const SAFETY_LESSON_11: SafetyLessonDef = {
   ],
   figure: {
     caption:
-      'Left: an adjustable workstation drawn from the side, with the chair, display, keyboard, mouse, console reach area and foot support labeled. Right: a shift timeline from load-in to the drive home, with breaks, role swaps and the transport plan marked.',
+      'Left: an adjustable workstation drawn from the side, with the chair, display, keyboard, mouse, console reach area and foot support labeled. Right: a shift timeline from load-in to the drive home, with places for breaks, role swaps and the transport plan.',
     key: [
       'Chair (adjustable)',
       'Display height and distance',
@@ -176,7 +176,7 @@ export const SAFETY_LESSON_11: SafetyLessonDef = {
       },
       {
         id: 's11_card_pressure',
-        title: 'Shift: "just one more hour"',
+        title: 'Shift: “just one more hour”',
         details: [
           'It is late in load-out. You are exhausted and nearly dropped a case a moment ago.',
           'The production manager asks everyone to push on for another hour without a break.',
@@ -206,7 +206,7 @@ export const SAFETY_LESSON_11: SafetyLessonDef = {
         critical: true,
         details: [
           'After a long load-out, the van driver has been awake for twenty hours and keeps yawning.',
-          'The next venue is three hours away, and the team wants to leave now.',
+          'Home is a three-hour drive away, and the team wants to leave now.',
         ],
         choices: [
           {
@@ -256,7 +256,7 @@ export const SAFETY_LESSON_11: SafetyLessonDef = {
     },
     {
       id: 's11_q2',
-      prompt: 'A colleague\'s wrist hurts after long editing days. What helps most?',
+      prompt: 'A colleague’s wrist hurts after long editing days. What helps most?',
       choices: [
         {
           id: 'a_change',
@@ -332,7 +332,7 @@ export const SAFETY_LESSON_11: SafetyLessonDef = {
     {
       id: 't_timeline',
       anchor: 'sa.11.timeline',
-      says: 'The shift timeline runs from load-in to the drive home, with places for breaks, role swaps and the transport plan. They fill in as you answer the shift cards.',
+      says: 'The shift timeline runs from load-in to the drive home, with places for breaks, role swaps and the transport plan. They fill in as you answer the shift cards correctly.',
     },
     {
       id: 't_checks',
@@ -364,7 +364,7 @@ export const SAFETY_LESSON_11: SafetyLessonDef = {
       id: 'open_shift',
       anchor: 'sa.11.timeline',
       do: 'Open “Shift: a sixteen-hour day”.',
-      notice: 'The schedule has no planned breaks, and the same two people do all the heavy handling.',
+      notice: 'On this card, the schedule has no planned breaks, and the same two people do all the heavy handling.',
       why: 'Breaks and rotation keep people alert for the hardest part of the day.',
       target: { control: 'card', value: 's11_card_shift' },
       showMe: false,
@@ -373,7 +373,7 @@ export const SAFETY_LESSON_11: SafetyLessonDef = {
       id: 'open_driver',
       anchor: ['sa.11.timeline', 'sa.11.transport'],
       do: 'Open “Shift: the drive home”.',
-      notice: 'The driver has been awake for twenty hours, and the next venue is three hours away.',
+      notice: 'On this card, the driver has been awake for twenty hours, and home is a three-hour drive away.',
       why: 'The job is not over until everyone is home. An exhausted driver is a serious hazard.',
       target: { control: 'card', value: 's11_card_driver' },
       showMe: false,

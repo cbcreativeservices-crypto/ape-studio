@@ -289,14 +289,17 @@ describe('5. every on-screen name a step tells the student to use is on the page
   for (const n of NUMS) {
     it(`Lesson ${n}`, () => {
       const src = sourcesOf(n);
-      for (const q of quotedNames(SAFETY_WALKS[n])) assert.ok(src.includes(q), `L${n}: “${q}” is not on the page`);
+      for (const q of quotedNames(SAFETY_WALKS[n])) assert.ok(src.includes(q) || src.includes(q.replace(/‘/g, '“').replace(/’(?=$)/, '”')), `L${n}: “${q}” is not on the page`);
       for (const c of capsNames(SAFETY_WALKS[n])) assert.ok(src.includes(c), `L${n}: ${c} is not on the page`);
     });
   }
   it('a step that answers or opens a card names it by its own title', () => {
     for (const n of [...STACK, ...PICK, 15]) {
       const titles: string[] = lesson(n).interaction.cards.map((c: AnyRec) => c.title);
-      for (const s of SAFETY_WALKS[n].steps) for (const q of quotedNames({ ...SAFETY_WALKS[n], steps: [{ ...s, doneLine: '' }] })) assert.ok(titles.includes(q), `${s.id}: “${q}” is not a card title`);
+      // A Lesson 13 title holds a quoted request (Manager: “Just move that console yourself”). A step that names it
+      // prints the request in single marks inside the double ones, so a title is matched in that form too.
+      const named = titles.flatMap((t) => [t, t.replace(/“/g, '‘').replace(/”/g, '’')]);
+      for (const s of SAFETY_WALKS[n].steps) for (const q of quotedNames({ ...SAFETY_WALKS[n], steps: [{ ...s, doneLine: '' }] })) assert.ok(named.includes(q), `${s.id}: “${q}” is not a card title`);
     }
   });
 });
@@ -313,7 +316,7 @@ describe('6. audit pass 2 (2026-12-14): what the second read found', () => {
     // The guide checks a step only after the page reports a change (evaluate.ts): a card answered or opened
     // before its step reported none when it was tapped again, and the step could not finish.
     assert.match(page('SafetyCardLessonPage.tsx'), /const pick = \(q: string, c: string\) => \{\s*pickAnswer\(q, c\);\s*setPicks\(\(n\) => n \+ 1\);\s*\};/);
-    assert.match(page('SafetyCardLessonPage.tsx'), /cardWalkValue\(c, answers\[c\.id\]\)\]\)\), picks(?:, \.\.\.reported)? \}\)/);
+    assert.match(page('SafetyCardLessonPage.tsx'), /cardWalkValue\(c, answers\[c\.id\]\)\]\)\), picks, \.\.\.reported \}\)/);
     assert.match(page('BLessonPage.tsx'), /const onOpen = \(id: string\) => \{\s*setOpenId\(id\);\s*setOpens\(\(n\) => n \+ 1\);\s*\};/);
     assert.equal(page('BLessonPage.tsx').split('setOpenId').length - 1, 2, 'declared once, called once: every open goes through onOpen');
     const insp = page('SafetyInspectorPage.tsx');
@@ -322,7 +325,7 @@ describe('6. audit pass 2 (2026-12-14): what the second read found', () => {
   });
   it('S2-001 / S2-002: the same on the Grounding card pages', () => {
     const g = (n: string) => read(`src/screens/lab/grounding/pages/Lesson${n}Page.tsx`);
-    for (const n of ['02', '05']) assert.match(g(n), /cardWalkValue\(c, answers\[c\.id\]\)\]\)\), picks(?:, \.\.\.reported)? \}\)/, n);
+    for (const n of ['02', '05']) assert.match(g(n), /cardWalkValue\(c, answers\[c\.id\]\)\]\)\), picks \}\)/, n);
     for (const n of ['09', '11', '12']) assert.match(g(n), /useWalkState\(\{ card: openId, opens \}\)/, n);
     for (const n of ['11', '12']) assert.match(g(n), /onOpen=\{onOpen\}/, n);
     assert.equal(g('09').split('setOpens((n) => n + 1);').length - 1, 2, 'Lesson 9 opens from the plan and from the list');
@@ -330,7 +333,7 @@ describe('6. audit pass 2 (2026-12-14): what the second read found', () => {
   it('S2-003 / S2-004 / S2-015: Lesson 3’s NOTICE lines say what the drawing shows after the right answer', () => {
     const G = read(`${SRC}art/monitorPath/geometry.ts`);
     assert.match(G, /path: stage >= 1 && !listening \? \{ text: 'MUTED', ok: true \}/);
-    assert.match(G, /listener: stage >= 1 && !listening \? \{ text: 'NOT WEARING', ok: true \}/);
+    assert.match(G, /listener: stage >= 1 && stage < 3 \? \{ text: 'NOT WEARING', ok: true \}/);
     assert.match(G, /meterWord: stage === 0 \? 'HIGH' : listening \? 'MID' : 'LOW'/);
     assert.match(G, /routing: tag\(stage >= 2, 'VERIFIED', 'UNVERIFIED'\)/);
     assert.equal(step(3, 'set_start').notice, 'The PATH tag now reads MUTED and the LISTENER tag reads NOT WEARING, and the relative meter reads LOW. The ROUTING tag still reads UNVERIFIED.');
@@ -386,8 +389,8 @@ describe('6. audit pass 2 (2026-12-14): what the second read found', () => {
     assert.match(G, /case 's12_card_rain_power':\n(\s*\/\/[^\n]*\n)*\s*return \{ windOver: true, clock: '0 MIN', minutes: 0 \};/);
     const D = read(`${SRC}data/lesson12.ts`);
     assert.match(D, /title: '3:50 p\.m\. Rain near the power distribution'[\s\S]{0,400}'Thunder is still rumbling\.'/);
-    // Pass 1B, S-TXT2-004: the card no longer says the clock "reads 20 minutes" (the drawing's clock never shows 20).
-    assert.match(D, /Twenty minutes had passed since the last thunder\./);
+    // Pass 2 again, S2-C-001: the drawing's clock reads 20 MIN at this card until it is answered correctly; the card says the same in the present tense.
+    assert.match(D, /'Everyone is sheltered\. It has been twenty minutes since the last thunder\.'/);
     assert.match(step(12, 'open_clearing').notice, /^35 minutes have passed since the last thunder,/);
   });
   it('S2-011 / S2-025: a quiet break adds no dose and lowers none; the alert names the recommended daily dose', () => {

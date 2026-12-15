@@ -374,14 +374,16 @@ describe('S-C-009: the touch areas on an inspection plan never overlap', () => {
   it('HOLD, shrink-only: what is left on a 320-wide phone, all on the House of Worship plan', () => {
     // At this scale two worship badges (solo_sub, dolly_stored) are drawn closer
     // together than one badge is wide, so the badges themselves touch and no
-    // touch area can hold both whole; and cable_pathway, wedged between two
-    // neighbors, is 38 pt wide instead of 44. Mending either means moving a
-    // drawn object: the owner's call. These lists may only shrink.
+    // touch area can hold both whole. Mending it means moving a drawn object:
+    // the owner's call. These lists may only shrink.
+    // SHRUNK 2026-12-15 (pass 2 again, checker C2B-05): cable_pathway was 38 pt
+    // wide; its badge moved with its channel to the left wall and its touch
+    // area is whole now, so NARROW is empty and the floor is 44.
     const TOUCHING = new Set(['solo_sub', 'dolly_stored']);
-    const NARROW = new Set(['cable_pathway']);
+    const NARROW = new Set<string>();
     for (const s of layout(320)) {
       s.areas.forEach((a, i) => {
-        assert.ok(a.width >= 38 && a.height >= 38, `${s.name} ${s.ids[i]}: ${a.width.toFixed(1)} × ${a.height.toFixed(1)}`);
+        assert.ok(a.width >= SPOT - 1e-6 && a.height >= SPOT - 1e-6, `${s.name} ${s.ids[i]}: ${a.width.toFixed(1)} × ${a.height.toFixed(1)}`);
         if (!holdsBadge(a, s.pts[i])) assert.ok(s.name.startsWith('worship') && TOUCHING.has(s.ids[i]), `${s.name} ${s.ids[i]}: its badge is not wholly inside its own area at 320 wide`);
         if (a.width < SPOT - 1e-6 || a.height < SPOT - 1e-6) assert.ok(s.name.startsWith('worship') && NARROW.has(s.ids[i]), `${s.name} ${s.ids[i]}: a new touch area under 44 pt at 320 wide`);
       });

@@ -1276,7 +1276,7 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
           rootRef={rootRef}
           focus={placeLit[0]?.rect ?? null}
           must={tapFirst}
-          card={cardKey}
+          card={`${cardKey}:${tapList[0] ?? ''}`}
           at={`${cardKey}:${slot?.top ?? ''}:${slot?.bottom ?? ''}:${expanded ? 1 : 0}:${Math.round(cardH)}`}
           ready={placed && slot != null && cardH > 0}
         />

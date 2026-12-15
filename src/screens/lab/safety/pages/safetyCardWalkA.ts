@@ -230,7 +230,7 @@ export const TOUR_TITLES_SA: Readonly<Record<number, Readonly<Record<string, str
   3: { t_path: 'THE MONITOR PATH', t_key: 'THE KEY', t_status: 'STATUS AND METER', t_cards: 'THE CARDS', t_audience: 'THE AUDIENCE', t_checks: 'QUICK CHECKS' },
   4: { t_panels: 'THE TASK PANELS', t_key: 'THE KEY', t_cards: 'TASK CARDS', t_tools: 'TOOL CHECK', t_alert: 'STOP-WORK DECISION', t_checks: 'QUICK CHECKS' },
   5: { t_map: 'THE LOAD-IN MAP', t_key: 'THE KEY', t_cards: 'THE CARDS', t_lead: 'THE CREW LEAD', t_alert: 'STOP-WORK DECISION', t_checks: 'QUICK CHECKS' },
-  6: { t_plan: 'THE VENUE PLAN', t_key: 'THE KEY', t_cards: 'THE CARDS', t_conflicts: 'ROUTE CHECK', t_views: 'BEFORE AND AFTER', t_checks: 'QUICK CHECKS' },
+  6: { t_plan: 'THE VENUE PLAN', t_key: 'THE KEY', t_cards: 'THE CARDS', t_conflicts: 'ROUTE CHECK', t_views: 'BEFORE AND AFTER', t_alert: 'STOP-WORK DECISION', t_checks: 'QUICK CHECKS' },
   8: { t_map: 'THE ROUTE MAP', t_key: 'THE KEY', t_lanes: 'THE LANES', t_cards: 'THE CARDS', t_alert: 'STOP-WORK DECISION', t_checks: 'QUICK CHECKS' },
 };
 

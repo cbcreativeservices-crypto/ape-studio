@@ -321,7 +321,7 @@ describe('5. the walk', () => {
     assert.match(P, /const NO_SETTERS: WalkSetters = \{\};/);
     assert.match(P, /setters: NO_SETTERS/);
     // …plus `picks`, so a second pick on an answered card is a change the guide sees (pass 2, S2-001).
-    assert.match(P, /useWalkState\(\{ \.\.\.Object\.fromEntries\(CARDS\.map\(\(c\) => \[c\.id, cardWalkValue\(c, answers\[c\.id\]\)\]\)\), picks(?:, \.\.\.reported)? \}\)/);
+    assert.match(P, /useWalkState\(\{ \.\.\.Object\.fromEntries\(CARDS\.map\(\(c\) => \[c\.id, cardWalkValue\(c, answers\[c\.id\]\)\]\)\), picks, \.\.\.reported \}\)/);
     assert.match(P, /<CardLessonFrame lesson=\{asCardLesson\(L\)\} ctx=\{frameCtx\} checksAnchor=\{layout\.checks\}/);
   });
   it('stack layouts cover every card exactly once; a lesson with a critical card registers its alert', () => {

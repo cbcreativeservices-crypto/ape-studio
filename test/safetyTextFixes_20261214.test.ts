@@ -131,18 +131,18 @@ const PINS: [string, string, string | null, string | null][] = [
   ['S-T-073', 'ENV', 'isolate that feed (cut off its power) at its source', null],
   ['S-T-081', 'L12', 'what the action thresholds are (the wind speeds and weather events at which the plan says to stop or act)', 'what the action thresholds are, and'],
   // Lesson 13
-  ['S-T-085', 'L13', "a required emergency exit on the house-left side (the audience's left)", null],
-  ['S-T-085', 'L14', "E2 house-left side exit on the audience's left", null],
+  ['S-T-085', 'L13', 'a required emergency exit on the house-left side (the audience’s left)', null],
+  ['S-T-085', 'L14', 'E2 house-left side exit on the audience’s left', null],
   ['S-T-085', 'ENV', 'At the house-right exit (the side exit door on the audience’s right)', 'In the house-right aisle, a stack'],
-  ['S-T-086', 'L13', "the site induction (the venue's safety briefing for new workers)", 'roles, the site induction, the hazards'],
+  ['S-T-086', 'L13', 'the site induction (the venue’s safety briefing for new workers)', 'roles, the site induction, the hazards'],
   // Lesson 14
   ['S-T-093', 'L14', 'an AED is built to guide an untrained helper with its own spoken instructions', 'need separate qualified training'],
   ['S-T-093', 'L14', 'An AED is built to be used by a person without training, and it gives spoken instructions.', 'first aid need hands-on training'],
-  ['S-T-093', 'L14', "In an emergency, follow the dispatcher's instructions", null],
+  ['S-T-093', 'L14', 'In an emergency, follow the dispatcher’s instructions', null],
   ['S-T-093', 'L14', 'First-aid courses teach CPR (chest compressions for a person whose heart has stopped) and AED use', null],
   ['S-T-094', 'L14', 'the AED (automated external defibrillator, a portable device that talks a helper through aiding a person whose heart has stopped)', 'the exit or the AED. This'],
   ['S-T-095', 'L14', 'the orchestra pit (the lowered area in front of the stage)', 'into the pit and is in pain'],
-  ['S-T-096', 'L14', "The show's sound system is not the venue's emergency alarm and announcement system", 'life-safety system'],
+  ['S-T-096', 'L14', 'The show’s sound system is not the venue’s emergency alarm and announcement system', 'life-safety system'],
   // Lesson 15
   ['S-T-099', 'L15', 'strongest kind first (removing the hazard before guarding it, with PPE last)', 'higher-order'],
   // Inspector sites

@@ -32,9 +32,9 @@ export const LESSON_08: LessonDef = {
       'Signal pair',
       'Shield',
       'Loop path (arrows)',
-      'Line-level isolator (scenario 3)',
-      'Laptop on its charger — second path (scenario 4)',
-      'Radio transmitter (scenario 5)',
+      'Line-level isolator',
+      'Laptop on its charger — second path',
+      'Radio transmitter',
       'Modeled noise meter',
     ],
   },
@@ -54,7 +54,7 @@ export const LESSON_08: LessonDef = {
         id: 's2_susceptible',
         label: 'Susceptible system',
         caption:
-          'Same loop, but an older input design sends pin 1 through its audio circuit instead of straight to the chassis (the “pin 1 problem”), so shield current gets into the audio. Modeled hum: audible, at 60 Hz (50 Hz in 230 V / 50 Hz regions) and its harmonics, which are copies of the hum at 2, 3, 4 and more times that frequency. There is still no sign of an electrical hazard.',
+          'Same loop, but an older input design sends pin 1 through its audio circuit instead of straight to the chassis (the “pin 1 problem”), so shield current gets into the audio. The drawing shows the outside wiring only, so it looks the same as on “Healthy balanced system”. Modeled hum: audible, at 60 Hz (50 Hz in 230 V / 50 Hz regions) and its harmonics, which are copies of the hum at 2, 3, 4 and more times that frequency. There is still no sign of an electrical hazard.',
       },
       {
         id: 's3_isolator',
@@ -72,7 +72,7 @@ export const LESSON_08: LessonDef = {
         id: 's5_rf',
         label: 'Radio interference',
         caption:
-          'A nearby transmitter causes buzz or chatter. This is radio pickup, not a loop, so the isolator does not automatically fix it. Modeled noise: unchanged by isolation.',
+          'A nearby transmitter causes buzz or chatter. This is radio pickup, not a loop, so the isolator does not automatically fix it. Modeled noise: radio buzz, which the isolator does not lower.',
       },
     ],
     controls: [

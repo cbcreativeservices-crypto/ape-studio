@@ -23,7 +23,7 @@ export const SAFETY_LESSON_15: SafetyLessonDef = {
     'The workflow: choose a site, read the brief (your role, the task, the site rules and what resources you have), inspect each zone and object, then classify what you found.',
     'For each hazard, name who could be harmed (crew, performers, the public, yourself) and how badly: minor, serious, or potentially fatal or life-altering.',
     'Choose one or more controls, strongest kind first (removing the hazard before guarding it, with PPE last), and the decision: proceed, correct, hold, or emergency. PPE never turns an uncontrolled major hazard into an approved state.',
-    'Inspected is not corrected. Some controls need another authorized person, so they show "pending qualified confirmation" until that person acts, never an instant repair.',
+    'Inspected is not corrected. Some controls need another authorized person, so they show “pending qualified confirmation” until that person acts, never an instant repair.',
     'Some objects are normal, acceptable items. Mark them as no apparent hazard when the facts given show none, and do not take an unsafe action on them.',
     'The result is a simulated state, then a debrief that walks through anything you missed so you can try again. It is never a certificate that a real site has no hazards.',
   ],
@@ -35,8 +35,8 @@ export const SAFETY_LESSON_15: SafetyLessonDef = {
       'Brief (role, task, rules, resources)',
       'Object card',
       'Status: inspected',
-      'Status: pending qualified confirmation',
-      'Status: addressed in the simulation',
+      'Status: held, pending qualified confirmation',
+      'Status: simulated controls addressed',
       'Decision: proceed, correct, hold, emergency',
       'Stop-work symbol',
     ],
@@ -79,8 +79,8 @@ export const SAFETY_LESSON_15: SafetyLessonDef = {
         title: 'Pending qualified confirmation',
         critical: true,
         details: [
-          'You chose "restrict access below and notify the qualified rigger" for a hanging speaker with no approval paperwork.',
-          'The object now shows "pending qualified confirmation".',
+          'You chose “restrict access below and notify the qualified rigger” for a hanging speaker with no approval paperwork.',
+          'The object now shows “pending qualified confirmation”.',
         ],
         choices: [
           {
@@ -105,7 +105,7 @@ export const SAFETY_LESSON_15: SafetyLessonDef = {
         id: 's15_card_normal',
         title: 'A normal item',
         details: [
-          'You inspect a keyboard\'s power supply. It has an intact two-pin plug, and its label carries the maker\'s double-insulated marking.',
+          'You inspect a keyboard’s power supply. It has an intact two-pin plug, and its label carries the maker’s double-insulated marking.',
         ],
         choices: [
           {
@@ -157,17 +157,17 @@ export const SAFETY_LESSON_15: SafetyLessonDef = {
       choices: [
         {
           id: 'a_pending',
-          text: '"Pending qualified confirmation", with work held where needed',
+          text: '“Pending qualified confirmation”, with work held where needed',
           why: 'Right. It is controlled for now, not fixed.',
         },
         {
           id: 'b_fixed',
-          text: '"Fixed", because you reported it',
+          text: '“Fixed”, because you reported it',
           why: 'Reporting is not repair or approval.',
         },
         {
           id: 'c_cert',
-          text: '"Certified", once you add a hard hat',
+          text: '“Certified”, once you add a hard hat',
           why: 'PPE never turns an uncontrolled major hazard into an approved state, and the simulation never certifies a site.',
         },
       ],
@@ -228,11 +228,6 @@ export const SAFETY_LESSON_15: SafetyLessonDef = {
       says: 'The key names each workflow step, the brief, the object card, its status tags and the four decisions.',
     },
     {
-      id: 't_brief',
-      anchor: 'sa.15.brief',
-      says: 'The brief gives the role, the task, the site rules and the resources at hand.',
-    },
-    {
       id: 't_status',
       anchor: 'sa.15.status',
       says: 'Status tags keep three things apart: inspected, pending qualified confirmation, and addressed.',
@@ -243,12 +238,17 @@ export const SAFETY_LESSON_15: SafetyLessonDef = {
       says: 'There are four decisions: proceed, correct, hold or emergency. Critical items must be answered correctly.',
     },
     {
+      id: 't_brief',
+      anchor: 'sa.15.brief',
+      says: 'The brief gives the role, the task, the site rules and the resources at hand.',
+    },
+    {
       id: 't_checks',
       anchor: 'sa.15.checks',
       says: 'The quick checks come at the end of the page. Answer each one to finish the lesson.',
     },
   ],
-  introduces: ['workflow', 'key', 'brief', 'status', 'decision', 'sites', 'debrief'],
+  introduces: ['workflow', 'key', 'status', 'decision', 'brief', 'sites', 'debrief'],
   walkthrough: [
     {
       id: 'read_workflow',
@@ -287,7 +287,7 @@ export const SAFETY_LESSON_15: SafetyLessonDef = {
     {
       id: 'read_debrief',
       anchor: 'sa.15.debrief',
-      do: 'Read the line that says where the debrief will appear.',
+      do: 'Look at the foot of the site: the debrief appears there.',
       notice: 'The debrief appears here when the inspection is finished: what was addressed, anything missed and why, and a retry.',
       why: 'The debrief explains each missed item, so the next try can get it right.',
     },

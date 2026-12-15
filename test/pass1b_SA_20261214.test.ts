@@ -218,7 +218,7 @@ describe('S-CODE-012 / S-TXT3-004 the scene line under a recorded hazard', () =>
     assert.deepEqual(I.GROUP_IN_SENTENCE, { crew: 'crew', performer: 'performers', public: 'the public', self: 'you' });
     assert.equal(
       I.sceneFactsLine({ hazard: true, exposed: ['crew', 'self'], severity: 'potentially_fatal', decision: 'hold' }),
-      'In this scene: crew and you could be harmed; severity potentially fatal or life-altering. The decision that fits: Hold.',
+      'In this scene: crew and you could be harmed; severity potentially fatal or life-altering. Of the four decisions, the one that fits here is “Hold”.',
     );
   });
   it('every hazard in every environment gets the line, with its own fitting decision; no normal item does', () => {
@@ -230,7 +230,7 @@ describe('S-CODE-012 / S-TXT3-004 the scene line under a recorded hazard', () =>
           continue;
         }
         assert.ok(line, `${e.id}/${o.id}`);
-        assert.ok(line.endsWith(` The decision that fits: ${I.DECISION_WORDS[o.decision]}.`), `${e.id}/${o.id}`);
+        assert.ok(line.endsWith(` Of the four decisions, the one that fits here is “${I.DECISION_WORDS[o.decision]}”.`), `${e.id}/${o.id}`);
         assert.notEqual(o.decision, 'proceed', `${e.id}/${o.id}: a hazard is never "Proceed"`);
         assert.doesNotMatch(line, /Yourself|The public|Crew|Performers/, 'option labels are not sentence words');
         const who = I.listWords(o.exposed!.map((g) => I.GROUP_IN_SENTENCE[g]));

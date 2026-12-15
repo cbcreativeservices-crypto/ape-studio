@@ -48,7 +48,7 @@ export const LESSON_05: LessonDef = {
   ],
   figure: {
     caption:
-      'Three protection devices side by side, each with what it watches: a breaker or fuse (current too high), a GFCI / RCD (current out not equal to current back) and a surge protective device (voltage spikes). Below them, a row of inspection points: cord jacket, plug pins, connector body and rating label.',
+      'Three protection devices side by side, each with what it watches: a breaker or fuse (current too high), a GFCI / RCD (current out not equal to current back) and a surge protective device (voltage spikes). Under them, one simple path from a source to a load: line (L) out, neutral (N) back, protective earth (PE) from the metal chassis, and a dashed leakage path that does not return on neutral. At the bottom, a row of inspection points: cord jacket, plug pins, connector body and rating label.',
     key: [
       'Breaker / fuse — overcurrent',
       'GFCI / RCD — current imbalance (current out not equal to current back)',
@@ -407,7 +407,7 @@ export const LESSON_05: LessonDef = {
     },
     {
       id: 'escalate_exposed',
-      anchor: ['ge.05.card_exposed', 'ge.05.verdict'],
+      anchor: ['ge.05.card_exposed'],
       do: 'On the card “Exposed conductors, still plugged in”, pick the verdict that fits.',
       notice: 'The strip is still plugged in, so nobody handles it. Everyone is kept clear until the responsible person has the power switched off.',
       why: 'Damaged equipment that is still powered is never handled. Its power is switched off only by authorized means.',
@@ -416,7 +416,7 @@ export const LESSON_05: LessonDef = {
     },
     {
       id: 'verdict_class2',
-      anchor: ['ge.05.card_class2', 'ge.05.verdict'],
+      anchor: ['ge.05.card_class2'],
       do: 'On the card “Intact double-insulated appliance”, pick the verdict that fits.',
       notice: 'The plug has two blades and no ground pin, the Class II mark is on the label, and nothing is damaged.',
       why: 'Inspection looks for real defects. A plug with no ground pin is the correct design for Class II equipment.',

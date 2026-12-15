@@ -21,18 +21,18 @@ export const SAFETY_LESSON_12: SafetyLessonDef = {
   num: 12,
   title: 'Outdoor production and environmental hazards',
   purpose:
-    'Outdoors, the weather can turn a normal show into an emergency. This lesson follows one fictional festival day and practices the decisions that keep people out of harm\'s way.',
+    'Outdoors, the weather can turn a normal show into an emergency. This lesson follows one fictional festival day and practices the decisions that keep people out of harm’s way.',
   points: [
-    'Check the event\'s weather plan early: who makes the call, what the action thresholds are (the wind speeds and weather events at which the plan says to stop or act), and where the shelter and evacuation routes go. Weather monitoring and the plan are set before the gates open.',
+    'Check the event’s weather plan early: who makes the call, what the action thresholds are (the wind speeds and weather events at which the plan says to stop or act), and where the shelter and evacuation routes go. Weather monitoring and the plan are set before the gates open.',
     'Lightning: stop work and move people to substantial shelter as the site plan directs: an enclosed building or a hard-topped vehicle, not a tent, an open-sided shelter or the stage. Stay sheltered for the wait the event plan sets, commonly at least 30 minutes after the last thunder, and restart the wait if it thunders again.',
-    'Wind limits come from the event\'s approved plan and the equipment\'s limits; there is no one wind number for every stage or stand. Never send people up or out to dismantle gear in dangerous weather.',
+    'Wind limits come from the event’s approved plan and the equipment’s limits; there is no one wind number for every stage or stand. Never send people up or out to dismantle gear in dangerous weather.',
     'Rain near power: do not touch wet, energized gear. Hold work on that feed and have an authorized person isolate it (cut off its power) by the proper means.',
     'Heat: plan shade, rest, water and task rotation. Confusion or slurred speech in the heat can mean heat stroke, a medical emergency: call emergency services and start cooling while help comes.',
     'The show does not restart on a hunch. Work resumes only when the decision-maker confirms that every condition in the plan is met.',
   ],
   figure: {
     caption:
-      'A festival site plan with the stage, mix tent, power distribution, crew canopy, a substantial shelter building and the vehicle lot, above a timeline from setup to evening. A weather panel shows the fictional forecast, wind against the plan\'s action threshold, and the thunder clock.',
+      'A festival site plan with the stage, mix tent, power distribution, crew canopy, a substantial shelter building and the vehicle lot, above a timeline from setup to late afternoon. A weather panel shows the fictional forecast, wind against the plan’s action threshold, and the thunder clock.',
     key: [
       'Timeline step',
       'Weather panel (fictional)',
@@ -47,14 +47,14 @@ export const SAFETY_LESSON_12: SafetyLessonDef = {
     kind: 'cards',
     unit: 's12_task',
     intro:
-      'One fictional festival day, in order. Tap LATER to move the clock forward; nothing here is timed. At each step, choose the decision that protects people. The event plan, not the show schedule, sets the limits.',
+      'One fictional festival day, in order. Tap LATER to move to the next step of the day; nothing here is timed. At each step, choose the decision that protects people. The event plan, not the show schedule, sets the limits.',
     cards: [
       {
         id: 's12_card_forecast',
         title: '8:00 a.m. Setup: storms in the forecast',
         details: [
           'The fictional forecast warns of afternoon thunderstorms and strong gusts.',
-          'Setup has just begun. You have not seen the event\'s weather plan yet.',
+          'Setup has just begun. You have not seen the event’s weather plan yet.',
         ],
         choices: [
           {
@@ -118,7 +118,7 @@ export const SAFETY_LESSON_12: SafetyLessonDef = {
           },
           {
             id: 'b_call',
-            text: 'Call emergency services, start rapid cooling while you wait, stay with them, and follow the dispatcher\'s instructions',
+            text: 'Call emergency services, start rapid cooling while you wait, stay with them, and follow the dispatcher’s instructions',
             why: 'Right. Suspected heat stroke needs emergency help and cooling right away. The dispatcher guides what to do until help arrives.',
           },
           {
@@ -132,17 +132,17 @@ export const SAFETY_LESSON_12: SafetyLessonDef = {
       },
       {
         id: 's12_card_wind',
-        title: '3:00 p.m. Gusts pass the plan\'s action threshold',
+        title: '3:00 p.m. Gusts pass the plan’s action threshold',
         critical: true,
         details: [
-          'The wind panel shows gusts above the action threshold written in this event\'s plan for the stage roof and speaker towers.',
+          'The wind panel shows gusts above the action threshold written in this event’s plan for the stage roof and speaker towers.',
           'A band is due on in twenty minutes.',
         ],
         choices: [
           {
             id: 'a_plan',
             text: 'Follow the plan: tell the decision-maker, stop work, clear people from the areas the plan names, and wait for authorization to return',
-            why: 'Right. The plan\'s threshold is the trigger. The show waits for the decision-maker\'s all-clear.',
+            why: 'Right. The plan’s threshold is the trigger. The show waits for the decision-maker’s all-clear.',
           },
           {
             id: 'b_tie',
@@ -153,7 +153,7 @@ export const SAFETY_LESSON_12: SafetyLessonDef = {
           {
             id: 'c_one_set',
             text: 'Let this one set play and decide afterward',
-            why: 'This choice is a safety-critical failure. The threshold has been passed. The schedule does not outrank the structure\'s limits.',
+            why: 'This choice is a safety-critical failure. The threshold has been passed. The schedule does not outrank the structure’s limits.',
           },
         ],
         correctId: 'a_plan',
@@ -163,7 +163,7 @@ export const SAFETY_LESSON_12: SafetyLessonDef = {
         title: '3:40 p.m. Thunder',
         critical: true,
         details: [
-          'Thunder rumbles in the distance. The sky overhead still looks clear.',
+          'Thunder rumbles in the distance. No rain is falling yet.',
           'People are gathered near the stage and the mix tent.',
         ],
         choices: [
@@ -220,14 +220,14 @@ export const SAFETY_LESSON_12: SafetyLessonDef = {
         title: '4:10 p.m. Thunder again',
         critical: true,
         details: [
-          'Everyone is sheltered. Twenty minutes had passed since the last thunder.',
+          'Everyone is sheltered. It has been twenty minutes since the last thunder.',
           'Then there is another rumble.',
         ],
         choices: [
           {
             id: 'a_ten',
             text: 'Ten more minutes, then go back out',
-            why: 'The new thunder resets the wait: this plan\'s 30 minutes start again from the latest thunder. Going back out early puts people in the open while lightning can still strike them.',
+            why: 'The new thunder resets the wait: this plan’s 30 minutes start again from the latest thunder. Going back out early puts people in the open while lightning can still strike them.',
           },
           {
             id: 'b_reset',
@@ -258,7 +258,7 @@ export const SAFETY_LESSON_12: SafetyLessonDef = {
           },
           {
             id: 'b_verify',
-            text: 'Wait for the decision-maker\'s all-clear and for the power and structures to be checked by the responsible people',
+            text: 'Wait for the decision-maker’s all-clear and for the power and structures to be checked by the responsible people',
             why: 'Right. Work resumes only when every condition in the plan is verified and authorized.',
           },
           {
@@ -327,7 +327,7 @@ export const SAFETY_LESSON_12: SafetyLessonDef = {
         },
         {
           id: 'b_thirty',
-          text: 'After the wait the event plan sets, commonly at least 30 minutes from this latest thunder, and only with the decision-maker\'s all-clear',
+          text: 'After the wait the event plan sets, commonly at least 30 minutes from this latest thunder, and only with the decision-maker’s all-clear',
           why: 'Right. Each thunder restarts the wait, and the plan may require longer.',
         },
         {
@@ -370,13 +370,13 @@ export const SAFETY_LESSON_12: SafetyLessonDef = {
     {
       title: 'Fog, haze and smoke effects',
       body: [
-        'Fog and haze can reduce visibility and bother people\'s breathing. Only approved effects are used, and the responsible people coordinate them with the venue and its fire alarm system. Never cover or bypass an alarm detector.',
+        'Fog and haze can reduce visibility and bother people’s breathing. Only approved effects are used, and the responsible people coordinate them with the venue and its fire alarm system. Never cover or bypass an alarm detector.',
       ],
     },
     {
       title: 'Where the lightning guidance comes from',
       body: [
-        'The 30-minute wait and the list of substantial shelters follow national weather-service lightning guidance in the US. An event\'s own plan may require earlier or longer action, and its plan always applies.',
+        'The 30-minute wait and the list of substantial shelters follow national weather-service lightning guidance in the US. An event’s own plan may require earlier or longer action, and its plan always applies.',
       ],
     },
     {
@@ -390,7 +390,7 @@ export const SAFETY_LESSON_12: SafetyLessonDef = {
     {
       id: 't_timeline',
       anchor: 'sa.12.timeline',
-      says: 'One fictional festival day, from setup to evening. Tap LATER to move the clock forward. Nothing is timed.',
+      says: 'One fictional festival day, from setup to late afternoon. Tap LATER to move to the next step. Nothing is timed.',
     },
     {
       id: 't_key',
@@ -451,7 +451,7 @@ export const SAFETY_LESSON_12: SafetyLessonDef = {
       id: 'open_thunder_again',
       anchor: ['sa.12.timeline', 'sa.12.thunder_clock'],
       do: 'Open “4:10 p.m. Thunder again”.',
-      notice: 'Twenty minutes had passed since the last thunder. With the new thunder, the thunder clock goes back to 0.',
+      notice: 'The THUNDER CLOCK reads 20 MIN until this card is answered correctly. Then it reads BACK TO 0.',
       why: 'Each new thunder restarts the 30-minute wait.',
       target: { control: 'card', value: 's12_card_thunder_again' },
       showMe: false,

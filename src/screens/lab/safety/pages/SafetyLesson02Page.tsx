@@ -271,7 +271,27 @@ export function SafetyLesson02Page({ ctx, walkHost = false }: { ctx: PageCtx; wa
   const walk: WalkBinding = { walk: WALK, state: walkState, setters: walkSetters };
 
   const { answers, allRight, pick } = useSafetyChecks(L, ctx);
-  const shown: SimState[] = stateId && STATE[stateId] ? [STATE[stateId]] : [];
+  const named: SimState[] = stateId && STATE[stateId] ? [STATE[stateId]] : [];
+  // Over 100% always warns: a named state with no warning of its own (a quiet
+  // break added to a loud day), any free-play day, and a PARTIAL day whose
+  // measured segments alone are already over (its own box only says PARTIAL).
+  const overPct = dose.ok && dose.totalPct > 100 && (dose.partial || !named.some((s) => s.alert)) ? dose.totalPct : null;
+  // fmtPct rounds to one decimal, so 100.04% would print as "exceeded (100%)".
+  const overWord = overPct === null ? '' : overPct < 100.05 ? 'just over 100%' : fmtPct(overPct);
+  const shown: SimState[] =
+    overPct !== null
+      ? [
+          ...named,
+          {
+            id: 'over_100',
+            label: 'Over the recommended daily dose',
+            caption: named.length ? '' : dayLine(dose),
+            alert: dose.partial
+              ? `The measured segments alone exceed the recommended daily dose (${overWord}). Lower the level, shorten the time, or both.`
+              : `Recommended daily dose exceeded (${overWord}). Lower the level, shorten the time, or both.`,
+          },
+        ]
+      : named;
 
   return (
     <>
@@ -299,7 +319,7 @@ export function SafetyLesson02Page({ ctx, walkHost = false }: { ctx: PageCtx; wa
                     s.status === 'unmeasured'
                       ? `level unknown, ${fmtTime(s.hours)}. Not counted as zero.`
                       : s.status === 'below_model'
-                        ? `below ${MODEL_MIN_DBA} dBA, ${fmtTime(s.hours)}. Below the model’s range: no modeled dose, not "no risk".`
+                        ? `below ${MODEL_MIN_DBA} dBA, ${fmtTime(s.hours)}. Below the model’s range: no modeled dose, not “no risk”.`
                         : `${fmtDba(s.dBA)} for ${fmtTime(s.hours)}. The model allows ${fmtTime(s.allowedHours ?? 0)}, so this is ${fmtPct(s.pct)}.`
                   }`}
                 </Text>

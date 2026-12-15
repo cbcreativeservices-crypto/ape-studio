@@ -47,8 +47,8 @@ import { LoadInFigure } from '../art/loadIn/scene';
 import { VenuePlanFigure } from '../art/venuePlan/scene';
 import { DockRouteFigure } from '../art/dockRoute/scene';
 import {
-  DETAILS_HEAD_SA, SA01_LAYOUT, SA03_LAYOUT, SA04_LAYOUT, SA05_LAYOUT, SA06_LAYOUT, SA08_LAYOUT, TOUR_TITLES_SA,
-  cardAnchor, cardWalkValue, choicesAnchor, lessonCards, safetyCardWalk, type SafetyStackLayout,
+  DETAILS_HEAD_SA, SA01_LAYOUT, SA03_LAYOUT, SA04_LAYOUT, SA05_LAYOUT, SA06_LAYOUT, SA08_LAYOUT,
+  cardAnchor, cardWalkValue, choicesAnchor, lessonCards, type SafetyStackLayout,
 } from './safetyCardWalkA';
 import { SAFETY_WALKS } from './safetyGuides';
 

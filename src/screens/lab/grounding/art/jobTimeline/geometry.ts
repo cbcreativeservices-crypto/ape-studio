@@ -14,7 +14,7 @@ export const BOX = { w: 360, h: 344 } as const;
 
 export const COLUMNS = [
   { id: 'before', n: '1', title: 'BEFORE', x: 4, items: ['Read every label', 'Inspect gear and cords', 'Use verified circuits', 'Share the power plan'] },
-  { id: 'during', n: '2', title: 'DURING', x: 123, items: ['Never defeat PE', 'No bypass, no bigger fuse', 'Stop if a breaker keeps tripping', 'Hands off damaged powered gear'] },
+  { id: 'during', n: '2', title: 'DURING', x: 123, items: ['Never defeat protective earth', 'No bypass, no bigger fuse', 'Stop if a breaker keeps tripping', 'Hands off damaged powered gear'] },
   { id: 'shutdown', n: '3', title: 'SHUTDOWN', x: 242, items: ['Mute first', 'Follow the maker’s order', 'Unplug by the plug', 'Mind stored energy'] },
 ] as const;
 export const COL = { y: 26, w: 114, h: 172 } as const;

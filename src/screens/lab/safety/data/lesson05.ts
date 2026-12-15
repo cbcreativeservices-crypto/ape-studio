@@ -434,7 +434,7 @@ export const SAFETY_LESSON_05: SafetyLessonDef = {
     },
     {
       id: 'refuse_solo',
-      anchor: ['sa.05.card_alone', 'sa.05.alert'],
+      anchor: ['sa.05.card_alone'],
       do: 'On the card “Told to do it alone”, pick the answer that fits.',
       notice: 'The answer says no to the solo lift, then waits or asks the crew lead for help or a handling aid.',
       why: 'Refusing a solo lift with no support is a professional answer. Waiting for help costs less than an injury.',

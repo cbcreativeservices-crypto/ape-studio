@@ -46,7 +46,9 @@ describe('the Safety Inspector asks the page to show what a tap opened', () => {
     assert.match(wb, /<View ref=\{debriefRef\} collapsable=\{false\}>\n\s*<Anchored id=\{anchors\.debrief\}>/);
   });
   it('nothing is brought into view when the workbench mounts (the page never moves without a tap)', () => {
-    assert.doesNotMatch(wb, /useEffect\([^)]*bringLater/);
+    // Pass 2 again (X2-007): the old pattern could never match a real effect. Three calls, each in a tap handler.
+    assert.equal((wb.match(/bringLater\(/g) ?? []).length, 3, 'open, finish, retry: three calls and no other');
+    assert.doesNotMatch(wb, /use(?:Layout)?Effect\(\s*\(\)\s*=>\s*\{[^}]*bringLater/);
     assert.doesNotMatch(src('src/screens/lab/kit/bringIntoView.ts'), /useLayoutEffect/);
   });
   it('START AGAIN returns to the brief on both pages', () => {

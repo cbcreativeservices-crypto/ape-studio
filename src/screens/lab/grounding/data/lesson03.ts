@@ -187,7 +187,7 @@ export const LESSON_03: LessonDef = {
   ],
   checkUnit: 'l03_check',
   takeaway:
-    'Plan power from real nameplate currents and verified distribution — circuit, cord and strip — never from free outlets or assumptions.',
+    'Plan power from real nameplate currents and verified distribution (circuit, cord and strip), never from free outlets or assumptions.',
   // Exact live glossary names only (Comp A check 2026-11-29 + cable lab list 2026-08-15).
   glossary: ['Circuit Breaker', 'Branch circuit', 'Power Factor', 'Inrush Current', 'Voltage Drop'],
   details: [
@@ -268,7 +268,7 @@ export const LESSON_03: LessonDef = {
     {
       id: 'split_circuits',
       anchor: ['ge.03.cards', 'ge.03.circuit', 'ge.03.meter'],
-      do: 'Tap CIRCUIT and pick B. Then tap EQUIPMENT and tap SUBWOOFER and LIGHTING to move them to Circuit B.',
+      do: 'Tap CIRCUIT and pick B. Then tap EQUIPMENT and tap SUBWOOFER and LIGHTING to move them to Circuit B. Leave the other four cards on Circuit A.',
       notice: 'Circuit A falls to 10.7 A and Circuit B carries 10 A. Both meters read WITHIN THE STATED RATINGS.',
       why: 'A separate circuit that the venue has verified adds real capacity. A second outlet on the same circuit would add none.',
       target: { control: 'state', value: 'split' },

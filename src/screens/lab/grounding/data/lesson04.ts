@@ -237,7 +237,7 @@ export const LESSON_04: LessonDef = {
       anchor: ['ge.04.case', 'ge.04.alert'],
       do: 'Tap CASE and pick PE MISSING.',
       notice: 'A STOP WORK alert appears on the chassis, and no fault arrows run on PE: the fault current has no path back to the source.',
-      why: 'Without PE, the metal case can stay energized and the breaker may never switch the power off. The response is to stop, keep clear and report.',
+      why: 'Without PE, the metal case can stay live and the breaker may never switch the power off. The response is to stop, keep clear and report.',
       target: { control: 'case', value: 'pe_missing' },
       // A stop-work view is always reached by the learner, never by "Show me".
       showMe: false,

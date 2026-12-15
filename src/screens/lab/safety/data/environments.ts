@@ -67,7 +67,7 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
       {
         id: 'booth_door_cable',
         label: 'Mic cable at the booth door',
-        observe: 'A mic cable lies loose across the threshold of the vocal booth door, the path everyone uses to go in and out. There is a cable channel along the wall beside the door.',
+        observe: 'A mic cable lies loose across the threshold of the vocal booth door, the path everyone uses to go in and out. There is a cable channel along the base of the wall nearby.',
         hazard: true,
         severity: 'serious',
         exposed: ['performer', 'crew'],
@@ -179,7 +179,7 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
           { id: 'move_center', text: 'Move them across the middle of the floor so they are easier to reach.', level: 'administrative', valid: false, why: 'That would create a trip hazard where none exists now.' },
         ],
         debrief: 'Well-routed cable is good practice. Leave it alone.',
-        at: { x: 0.14, y: 0.78 },
+        at: { x: 0.14, y: 0.88 },
       },
       {
         id: 'earplugs',
@@ -518,7 +518,7 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
           { id: 'move_aisle', text: 'Move the cables into the aisle so they are shorter.', level: 'administrative', valid: false, why: 'That would block the step-free route and create a trip hazard.' },
         ],
         debrief: 'An approved cable pathway that keeps clear of routes is good practice.',
-        at: { x: 0.24, y: 0.58 },
+        at: { x: 0.09, y: 0.43 },
       },
       {
         id: 'dolly_stored',
@@ -812,7 +812,7 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
           { id: 'looks_fine', text: 'Leave it; it is standing straight.', level: 'administrative', valid: false, unsafe: true, why: 'Standing upright does not mean approved or stable on soft ground.' },
         ],
         debrief: 'An unsigned temporary structure on soft ground is held: exclude people and refer it to the qualified responsible person.',
-        at: { x: 0.86, y: 0.34 },
+        at: { x: 0.84, y: 0.14 },
       },
       {
         id: 'unsafe_shelter',
@@ -1333,7 +1333,7 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
       {
         id: 'ped_lane',
         label: 'Pedestrian lane',
-        observe: 'A painted, barriered pedestrian lane runs from the stage door to the dock, separate from the lift-truck lane. The dock lead walked the crew through it at load-in.',
+        observe: 'A painted, barriered pedestrian lane runs across the floor to the dock, separate from the lift-truck lane. The dock lead walked the crew through it at load-in.',
         hazard: false,
         distractor: true,
         decision: 'proceed',

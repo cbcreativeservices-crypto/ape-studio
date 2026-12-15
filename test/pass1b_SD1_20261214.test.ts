@@ -52,7 +52,7 @@ const LINES: readonly [string, string, string, string][] = [
   ['S-TXT1-013', L(6), 'The cases go to proper storage before anyone is let in, and the stage manager is told.', 'The stacked cases block one of the exits'],
   ['S-TXT1-013', L(6), 'The answer stops people walking near the open panel, keeps a person or a barrier at it, and tells the technician or venue staff.', 'while the technician is away, and people are walking nearby'],
   ['S-TXT1-013', L(8), 'The answer stops the move before the ramp. The case is tagged, the caster is reported, and the rated cart carries the case from here.', "notice: 'One caster wobbles and drags"],
-  ['S-TXT1-013', L(8), 'The answer takes the pedestrian lane, the longer route, and waits for the lift-truck operator’s clear signal before crossing the truck’s area.', 'is the shorter route, and a lift truck is working in it'],
+  ['S-TXT1-013', L(8), 'The answer takes the pedestrian lane and waits for the lift-truck operator’s clear signal before stepping into any part of the truck’s area.', 'is the shorter route, and a lift truck is working in it'],
   ['S-TXT1-013', L(8), 'The answer gets you out of the path of the case and shouts a warning to anyone ahead. Nobody tries to stop the case.', "notice: 'The case is rolling free"],
   // 014: build notes out of three captions
   ['S-TXT1-014', L(4), "a utility knife and a cutter with a cracked handle.',", 'No people or hands are drawn'],

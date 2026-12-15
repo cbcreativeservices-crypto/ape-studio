@@ -119,7 +119,7 @@ const PINS: Pin[] = [
   ['G-T-046', () => body(5), ['KEEP: no damage found, so it stays in use.'], ['fit to use']],
   ['G-T-047', () => points(5), ['(or between two line conductors, on systems that have more than one)'], ['or between lines']],
   // Lesson 6
-  ['G-T-050 caption', () => stateOf(6, 'imp_balanced').caption, ['so noise still arrives equally. With MISMATCH at 0 %, the output is s alone.'], ['the output is still s']],
+  ['G-T-050 caption', () => stateOf(6, 'imp_balanced').caption, ['so with MISMATCH at 0 % noise arrives equally on both legs and the output is s alone.'], ['the output is still s']],
   ['G-T-050 guide', () => GUIDES.l06_balanced.changes.join('\n'), ['yet the noise cancels exactly as well as it does on DIFFERENTIAL'], ['the noise still cancels']],
   ['G-T-051', () => points(6), ['whose impedances to the reference (the shared 0 V point) are matched', 'listens to the difference between the two conductors and rejects whatever they share']],
   ['G-T-052', () => points(6), ['(a floating output)', '(a bridged output)', 'unless the maker’s manual explicitly allows it'], ['float or are bridged']],

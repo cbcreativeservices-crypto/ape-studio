@@ -20,7 +20,9 @@
  *
  * Text widths are estimates, the way the art's own geometry files make
  * them: the mono face advances 0.54 em; the label face (caps) about 0.47 em,
- * taken here as 0.5 em so a pass has a margin.
+ * taken here as 0.5 em so a pass has a margin. The Inspector plan words
+ * (section 3) are measured with the font's own advances instead
+ * (grounding/art/sharedB/textWidth.ts; pass 2 again, X2-010).
  */
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -58,6 +60,7 @@ const STAB = await import(`${S}art/c_stability/geometry.ts`);
 const STAB_MODEL = await import(`${S}art/c_stability/model.ts`);
 const STAB_ENGINE = await import(`${S}engine/stability.ts`);
 const PLAN = await import(`${S}art/d_scene/geometry.ts`);
+const { oswaldWidth } = await import('../src/screens/lab/grounding/art/sharedB/textWidth.ts');
 const WF = await import(`${S}art/d_workflow/geometry.ts`);
 const INSPECT = await import(`${S}engine/inspection.ts`);
 const { ENVIRONMENTS } = await import(`${S}data/environments.ts`);
@@ -297,7 +300,9 @@ describe('pass-1 redo SR1 · 3. the Safety Inspector plans', () => {
   /** The letters' box on screen, as pages/DecisionCards FigLabels lays a label out. */
   const ink = (l: Label, k: number) => {
     const fs = Math.max(9, (l.fs ?? 10) * k);
-    const tw = l.text.length * (fs * 0.5 + 0.4);
+    // The plan words print in the label face (pages/DecisionCards FACE.label = Oswald Medium, letterSpacing 0.4):
+    // their width is the font's own advances, not this test's guess (pass 2 again, X2-010).
+    const tw = oswaldWidth(l.text, fs, 0.4);
     const a = l.align ?? 'left';
     const x0 = a === 'left' ? l.x * k : a === 'right' ? l.x * k - tw : l.x * k - tw / 2;
     return { x0, x1: x0 + tw, y0: l.y * k, y1: l.y * k + fs * 1.22 };

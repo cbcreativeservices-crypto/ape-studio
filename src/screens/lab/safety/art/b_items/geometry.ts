@@ -88,7 +88,7 @@ export const KEY_SWATCHES: readonly KeySwatch[] = [
   { kind: 'chip', text: 'NO USE', color: RESPONSE.remove.color },
   { kind: 'chip', text: 'EMERG.', color: RESPONSE.emergency.color },
   { kind: 'stop' },
-  { kind: 'chip', text: 'PIN', color: '#5bff85' },
+  { kind: 'dots', color: '#ff9a3c' },
   { kind: 'chip', text: 'LOCK', color: '#ffc64d' },
 ];
 

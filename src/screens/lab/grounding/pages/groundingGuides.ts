@@ -40,6 +40,11 @@ const END_NEXT = 'Next: the QUICK CHECKS have three questions on what you learne
 /** True on every page (some keys, such as SHORT (DEMO) and LISTEN, are not
  *  part of a step, so the end card never claims "every control"). */
 const FREE_PLAY = 'You’ve done every guided step. Try anything on this page freely.';
+/** The card lessons (2, 5, 9, 11, 12): each guide opens only some of the page's cards, so its end card never
+ *  claims the student has seen every part of the page (audit pass 2 again, G2-A-005). */
+const FREE_PLAY_CARDS = 'You’ve done every guided step. The other cards on this page work the same way.';
+/** Lesson 11 calls its cards cases. */
+const FREE_PLAY_CASES = 'You’ve done every guided step. The other cases on this page work the same way.';
 /** The QUICK CHECKS card leaves the Tour: the end card sends the student there. */
 const DROP = ['t_checks'] as const;
 
@@ -97,7 +102,7 @@ const G01: GuideFinish = {
 const G02: GuideFinish = {
   walkIntro: {
     learn: 'How to read a rating label and tell whether a power supply fits a device.',
-    next: 'You’ll check real examples and see the reason behind each answer.',
+    next: 'You’ll check example devices and see the reason behind each answer.',
   },
   abbreviations: {
     L: 'line',
@@ -110,6 +115,7 @@ const G02: GuideFinish = {
     A: 'amperes',
   },
   endNext: END_NEXT,
+  freePlay: FREE_PLAY_CARDS,
   dropTour: DROP,
   steps: {
     read_label: { doneLine: 'You accepted the supply for the mixer.' },
@@ -179,6 +185,7 @@ const G05: GuideFinish = {
     RCD: 'residual-current device',
   },
   endNext: END_NEXT,
+  freePlay: FREE_PLAY_CARDS,
   dropTour: DROP,
   steps: {
     verdict_crushed: { doneLine: 'You took the crushed cord out of service.' },
@@ -272,6 +279,7 @@ const G09: GuideFinish = {
   },
   abbreviations: { DI: 'direct injection' },
   endNext: END_NEXT,
+  freePlay: FREE_PLAY_CARDS,
   dropTour: DROP,
   steps: {
     tap_route_a: { doneLine: 'You opened Route A.' },
@@ -317,7 +325,7 @@ const G10: GuideFinish = {
       tapTargets: ['key:sound'],
       anchor: ['key:sound', 'ge.10.spectrum'],
     },
-    pick_room_hum: { doneLine: 'You picked “Transformer hum in the room”.' },
+    pick_room_hum: { doneLine: 'You picked “Transformer hum in the room”.', keep: [K10.noisy] },
   },
 };
 
@@ -328,6 +336,7 @@ const G11: GuideFinish = {
     next: 'You’ll open real cases and choose the first step for each one.',
   },
   endNext: END_NEXT,
+  freePlay: FREE_PLAY_CASES,
   dropTour: DROP,
   steps: {
     open_laptop_case: { doneLine: 'You opened the laptop case.' },
@@ -342,6 +351,7 @@ const G12: GuideFinish = {
     next: 'You’ll go through a job and choose the response that protects people first.',
   },
   endNext: END_NEXT,
+  freePlay: FREE_PLAY_CARDS,
   dropTour: DROP,
   steps: {
     open_power_plan: { doneLine: 'You opened the power plan card.' },

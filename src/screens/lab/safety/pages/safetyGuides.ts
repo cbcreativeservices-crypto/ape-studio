@@ -97,7 +97,7 @@ const S02: GuideFinish = {
       doneLine: 'You set 88 dBA for 2 hours.',
       keep: [K02.one],
       tapTargets: ['lane:duration', 'lane:level'],
-      anchor: ['lane:duration', 'lane:level', 'sa.02.meter'],
+      anchor: ['lane:duration', 'lane:level', 'sa.02.meter', 'readouts'],
     },
     build_example_day: {
       doneLine: 'You built a day of three segments.',
@@ -118,7 +118,7 @@ const S02: GuideFinish = {
       // The NOTICE is about LOAD-IN, so the step counts on LOAD-IN only.
       done: { all: [{ param: 'selected', eq: 'LOAD-IN' }, { param: 'measured', eq: 'unmeasured' }] },
       tapTargets: ['key:segments', 'key:measured'],
-      anchor: ['key:segments', 'key:measured', 'sa.02.meter'],
+      anchor: ['key:segments', 'key:measured', 'sa.02.meter', 'readouts'],
     },
   },
 };
@@ -255,7 +255,7 @@ const S08: GuideFinish = {
 const S09: GuideFinish = {
   walkIntro: {
     learn: 'When work at height can go ahead, and when it must stop.',
-    next: 'You’ll look at four scenes and read what makes each one go or stop.',
+    next: 'You’ll open three scenes and the task card, and read what makes each one go or stop.',
   },
   endNext: endCards(9),
   freePlay: FREE_PLAY,

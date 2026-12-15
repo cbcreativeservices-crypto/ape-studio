@@ -65,7 +65,8 @@ export const SCENES: Readonly<Record<EnvironmentId, SceneDef>> = {
       { kind: 'rect', x: 280, y: 58, w: 22, h: 16, fill: '#1c1e23', stroke: '#e6e6e6', key: 2, obj: 'speaker' },
       { kind: 'line', d: 'M124 116 V154', color: '#ffc64d', width: 4, key: 3, obj: 'door' },
       { kind: 'line', d: 'M346 148 V184', color: EXIT, width: 4, key: 4, obj: 'exit' },
-      { kind: 'line', d: 'M18 222 H176', color: '#9a9ca5', width: 3, dash: true, key: 5, obj: 'channel' },
+      // Along the base of the bottom wall, as the words say (pass 2 again, S2-D-010): the 7-unit tray lies on the floor, y 244.5 to 251.5, against the wall's inner face at y 252.
+      { kind: 'line', d: 'M18 248 H176', color: '#9a9ca5', width: 3, dash: true, key: 5, obj: 'channel' },
       { kind: 'rect', x: 18, y: 76, w: 10, h: 18, fill: '#1b2a40', stroke: '#6fa8ff', key: 6, obj: 'hp' },
       { kind: 'rect', x: 196, y: 196, w: 34, h: 16, fill: '#1c1e23', stroke: '#5a5f6a', obj: 'rack' },
     ],
@@ -103,7 +104,8 @@ export const SCENES: Readonly<Record<EnvironmentId, SceneDef>> = {
       { kind: 'rect', x: 122, y: 176, w: 44, h: 18, fill: '#2a2d35', stroke: '#9a9faa', key: 3, obj: 'console' },
       { kind: 'rect', x: 300, y: 128, w: 14, h: 20, fill: '#1c1e23', stroke: '#e6e6e6', key: 4, obj: 'speaker' },
       { kind: 'rect', x: 14, y: 176, w: 58, h: 80, fill: '#16181d', stroke: '#9a9ca5', key: 5, obj: 'storage' },
-      { kind: 'line', d: 'M84 96 V176', color: '#9a9ca5', width: 3, dash: true, key: 6, obj: 'channel' },
+      // Along the left side wall, as the words say (S2-D-010): the tray lies on the floor, x 18.5 to 25.5, against the wall's inner face at x 18.
+      { kind: 'line', d: 'M22 96 V176', color: '#9a9ca5', width: 3, dash: true, key: 6, obj: 'channel' },
       { kind: 'rect', x: 256, y: 160, w: 84, h: 52, fill: '#141a14', stroke: '#3e4a3e', dash: true, obj: 'rug' },
     ],
     labels: [lab(116, 20, 'STAGE'), lab(18, 242, 'STORAGE', 54), exitLab(120), lab(260, 214, 'CHILDREN’S AREA', 84)],
@@ -135,7 +137,8 @@ export const SCENES: Readonly<Record<EnvironmentId, SceneDef>> = {
       { kind: 'rect', x: 14, y: 14, w: 332, h: 242, fill: '#10140f', stroke: '#2e3a2e', obj: 'shell', floor: 'grass' },
       { kind: 'rect', x: 160, y: 96, w: 92, h: 60, fill: '#1d1a14', stroke: '#cfb46a', key: 0, obj: 'roofstage' },
       { kind: 'rect', x: 200, y: 16, w: 40, h: 22, fill: '#0f1a2b', stroke: '#9fd0ff', key: 1, obj: 'foh' },
-      { kind: 'rect', x: 316, y: 80, w: 16, h: 32, fill: '#1c1e23', stroke: '#e6e6e6', key: 2, obj: 'tower' },
+      // Out in the crowd area at front-of-house depth, not beside the stage (pass 2 again, S2-D-009: a delay tower stands farther back).
+      { kind: 'rect', x: 316, y: 24, w: 16, h: 32, fill: '#1c1e23', stroke: '#e6e6e6', key: 2, obj: 'tower' },
       { kind: 'rect', x: 112, y: 168, w: 16, h: 14, fill: '#2b1e10', stroke: '#ff8a1e', key: 3, obj: 'distro' },
       { kind: 'rect', x: 66, y: 80, w: 56, h: 40, fill: '#1a1520', stroke: '#c9a6ff', dash: true, key: 4, obj: 'tent' },
       { kind: 'rect', x: 14, y: 140, w: 52, h: 42, fill: '#16181d', stroke: '#e6e6e6', key: 5, obj: 'building' },

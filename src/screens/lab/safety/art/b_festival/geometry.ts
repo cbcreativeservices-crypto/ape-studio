@@ -117,7 +117,7 @@ export const windFill = (over: boolean) => (over ? 0.9 : 0.45);
 /** One swatch per figure.key line (data/lesson12), same order. */
 export const KEY_SWATCHES: readonly KeySwatch[] = [
   { kind: 'box', fill: '#1a160c', stroke: INK.title, text: '8:00', textColor: INK.title },
-  { kind: 'box', fill: INK.panel, stroke: INK.panelEdge, text: 'WX', textColor: INK.text },
+  { kind: 'box', fill: INK.panel, stroke: INK.panelEdge, text: 'WEATHER', textColor: INK.text },
   { kind: 'line', color: INK.text, width: 2 },
   { kind: 'chip', text: '30 MIN', color: INK.text },
   { kind: 'box', fill: '#0f2416', stroke: SHELTER_GREEN, text: 'SHELTER', textColor: SHELTER_GREEN },

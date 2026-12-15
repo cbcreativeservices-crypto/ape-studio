@@ -113,7 +113,10 @@ export function Lesson04Page({ ctx, walkHost = false }: { ctx: PageCtx; walkHost
         initialParam="case"
       >
         <View style={partStyles.well}>
-          <NowBox shown={shownState ? [shownState] : []} alertHead="⚠ STOP WORK" stop={result.stopWork} />
+          {/* The box is headed STOP WORK already, so the alert drops its own leading "STOP WORK." here (it read the
+              same two words twice in a row; audit pass 2 again, G2-A-006). The plate on the drawing still takes its
+              head from the data line. */}
+          <NowBox shown={shownState ? [{ ...shownState, alert: shownState.alert?.replace(/^STOP WORK\.\s+/, '') }] : []} alertHead="⚠ STOP WORK" stop={result.stopWork} />
           <LessonReading L={L} intro={SIM.intro} controls={SIM.controls} />
           <LessonEnd L={L} anchor="ge.04.checks" answers={answers} allRight={allRight} onPick={pick} />
         </View>

@@ -216,9 +216,17 @@ describe('6. Pass-1 redo 2026-12-14: the same card is never taken for a new one 
     assert.deepEqual(revealLook({ key: 'do:3:', since: 1000 }, 'do:4:', 30000), { later: false, since: 30000 });
     // A caller that names no card keeps the old behaviour.
     assert.deepEqual(revealLook({ key: 'do:3:', since: 1000 }, undefined, 30000), { later: false, since: 30000 });
+    // Pass 2 again (X2-003): the key now carries the first tap target. A new target is a fresh look; the same one is not.
+    // (Checker C2B-07: these two repeat the cases above with the host's key shape; they add no new case. On the pages of
+    // the two new labs that scroll, no step changes its first tap target inside one card, so the host change is a guard.)
+    assert.deepEqual(revealLook({ key: 'do:3::key:ab', since: 1000 }, 'do:3::key:region', 5000), { later: false, since: 5000 });
+    assert.deepEqual(revealLook({ key: 'do:3::key:ab', since: 1000 }, 'do:3::key:ab', 5000), { later: true, since: 1000 });
   });
   it('RATCHET: the host names the card, and the first look of a known card is a later look (no stop, hand scroll kept)', () => {
-    assert.match(HOST, /must=\{tapFirst\}\s+card=\{cardKey\}\s+at=\{/);
+    // Pass 2 again (X2-003): the look is keyed on the card AND what it says to tap first, so a new
+    // tap target inside one step is a fresh look (the page goes to it), while the same card grown
+    // taller with the same target stays a later look (the student's own scroll is kept).
+    assert.match(HOST, /must=\{tapFirst\}\s+card=\{`\$\{cardKey\}:\$\{tapList\[0\] \?\? ''\}`\}\s+at=\{/);
     assert.match(SRC, /const first = revealLook\(seen\.current, card, Date\.now\(\)\);/);
     assert.match(SRC, /timers\.push\(setTimeout\(\(\) => look\(first\.later, REVEAL_RETRIES\), REVEAL_SETTLE_MS\)\);/);
     assert.match(SRC, /if \(!later\) api\.stop\(\);/);
@@ -229,5 +237,10 @@ describe('6. Pass-1 redo 2026-12-14: the same card is never taken for a new one 
     // Every scroll the page asks for itself is marked first (5 places: a part brought into view, stop, reveal, page change, START OVER).
     assert.equal((SHELL.match(/ownScrollUntilRef\.current = Date\.now\(\) \+ OWN_SCROLL_MS;/g) ?? []).length, 5);
     assert.equal((SHELL.match(/scrollRef\.current\?\.scrollTo\(/g) ?? []).length, 5, 'a new scrollTo must mark itself as the page\u2019s own');
+    // Pass 2 again (X2-009): equal counts are not enough. EVERY scrollTo has its own stamp just before it.
+    for (const m of SHELL.matchAll(/scrollRef\.current\?\.scrollTo\(/g)) {
+      const before = SHELL.slice(Math.max(0, (m.index ?? 0) - 260), m.index ?? 0);
+      assert.match(before, /ownScrollUntilRef\.current = Date\.now\(\) \+ OWN_SCROLL_MS;/, `the scrollTo at ${m.index} has no stamp before it`);
+    }
   });
 });

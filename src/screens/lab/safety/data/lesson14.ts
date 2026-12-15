@@ -24,20 +24,20 @@ export const SAFETY_LESSON_14: SafetyLessonDef = {
     'In an emergency there is no time to look for the exit or the AED (automated external defibrillator, a portable device that talks a helper through aiding a person whose heart has stopped). This lesson practices finding every emergency resource before work starts, then responding when something goes wrong.',
   points: [
     'Before work, learn the site address, how to call for help, the exits and an alternative route, the assembly area, the emergency lead, where the first-aid kit and AED are, the alarm point, and the plan for people who need help to evacuate.',
-    'Call your local emergency number (911 in the US, as one example) and follow the dispatcher\'s and trained responders\' instructions. Calling for help, warning others and keeping the scene clear can happen at the same time.',
+    'Call your local emergency number (911 in the US, as one example) and follow the dispatcher’s and trained responders’ instructions. Calling for help, warning others and keeping the scene clear can happen at the same time.',
     'Scene safety first: protect others from the continuing hazard without exposing yourself. Do not touch someone who may still be in contact with an energized source.',
     'Do not move an injured person unless staying put puts them in immediate danger or responders tell you to. Stay clear of smoke, and never go back in until you are authorized.',
-    'Report the incident once the immediate danger is managed. First-aid courses teach CPR (chest compressions for a person whose heart has stopped) and AED use, and hands-on training is the best way to learn them. In an emergency, follow the dispatcher\'s instructions: the dispatcher can guide you step by step, and an AED is built to guide an untrained helper with its own spoken instructions.',
+    'Report the incident once the immediate danger is managed. First-aid courses teach CPR (chest compressions for a person whose heart has stopped) and AED use, and hands-on training is the best way to learn them. In an emergency, follow the dispatcher’s instructions: the dispatcher can guide you step by step, and an AED is built to guide an untrained helper with its own spoken instructions.',
   ],
   figure: {
     caption:
       'A floor map of the fictional Juniper Street Theater: stage, seating, lobby, mix position, backstage corridor, equipment room and loading dock. Lettered markers show the exits, alternative route, assembly area, AED, first-aid kit, alarm point and where the emergency lead is based.',
     key: [
-      'Exit (E1 lobby doors, E2 house-left side exit on the audience\'s left, E3 stage door to the dock)',
+      'Exit (E1 lobby doors, E2 house-left side exit on the audience’s left, E3 stage door to the dock)',
       'Alternative route',
       'Assembly area (far end of the parking lot)',
       'AED (lobby, beside the box office)',
-      'First-aid kit (stage manager\'s desk)',
+      'First-aid kit (stage manager’s desk)',
       'Alarm point (fire alarm pull station by E2)',
       'Emergency lead (duty manager, radio channel 1)',
       'Stop-work symbol',
@@ -83,7 +83,7 @@ export const SAFETY_LESSON_14: SafetyLessonDef = {
           {
             id: 'a_dock',
             text: 'On the loading dock, close to the gear',
-            why: 'The dock is part of the building\'s hazard area and blocks responders. Use the assembly area in the plan.',
+            why: 'The dock is part of the building’s hazard area and blocks responders. Use the assembly area in the plan.',
           },
           {
             id: 'b_lot',
@@ -105,13 +105,13 @@ export const SAFETY_LESSON_14: SafetyLessonDef = {
         choices: [
           {
             id: 'a_correct',
-            text: 'The AED is in the lobby beside the box office; the first-aid kit is at the stage manager\'s desk',
+            text: 'The AED is in the lobby beside the box office; the first-aid kit is at the stage manager’s desk',
             why: 'Right. Knowing where they are saves minutes when someone collapses.',
           },
           {
             id: 'b_truck',
             text: 'Both are in the production truck',
-            why: 'Not on this map. Find the venue\'s own locations before work.',
+            why: 'Not on this map. Find the venue’s own locations before work.',
           },
           {
             id: 'c_ask_later',
@@ -133,8 +133,8 @@ export const SAFETY_LESSON_14: SafetyLessonDef = {
           },
           {
             id: 'b_pa',
-            text: 'Use the show\'s PA (its sound system) to announce emergencies; you are the emergency lead',
-            why: 'The show\'s sound system is not the venue\'s emergency alarm and announcement system, and the venue names its own emergency lead. Support their announcements when asked.',
+            text: 'Use the show’s PA (its sound system) to announce emergencies; you are the emergency lead',
+            why: 'The show’s sound system is not the venue’s emergency alarm and announcement system, and the venue names its own emergency lead. Support their announcements when asked.',
           },
           {
             id: 'c_unknown',
@@ -183,7 +183,7 @@ export const SAFETY_LESSON_14: SafetyLessonDef = {
         choices: [
           {
             id: 'a_call',
-            text: 'Call emergency services, send someone for the AED from beside the box office, and follow the dispatcher\'s instructions',
+            text: 'Call emergency services, send someone for the AED from beside the box office, and follow the dispatcher’s instructions',
             why: 'Right. Call, get the AED, follow the dispatcher. These can happen at the same time with more than one person.',
           },
           {
@@ -217,7 +217,7 @@ export const SAFETY_LESSON_14: SafetyLessonDef = {
           },
           {
             id: 'b_alarm',
-            text: 'Close the door, raise the alarm at the pull station, alert others, evacuate by the planned route, and do not go back in',
+            text: 'Close the door, raise the alarm, alert others, evacuate by the planned route, and do not go back in',
             why: 'Right. Alarm, evacuate, call the emergency number as the site plan directs, and stay out until the fire service says it is clear.',
           },
           {
@@ -275,12 +275,12 @@ export const SAFETY_LESSON_14: SafetyLessonDef = {
           {
             id: 'b_alert',
             text: 'Alert venue security and the emergency lead at once, then pause or lower the audio as they direct and support their announcements',
-            why: 'Right. Your part is to alert the right people and support the authorized response. Production audio does not replace the venue\'s emergency alarm and announcement system.',
+            why: 'Right. Your part is to alert the right people and support the authorized response. Production audio does not replace the venue’s emergency alarm and announcement system.',
           },
           {
             id: 'c_announce',
             text: 'Make your own announcement on the PA telling the crowd to move back',
-            why: 'An improvised announcement can set off a panic and get more people hurt, and it can conflict with the venue\'s plan. Support authorized announcements only.',
+            why: 'An improvised announcement can set off a panic and get more people hurt, and it can conflict with the venue’s plan. Support authorized announcements only.',
           },
         ],
         correctId: 'b_alert',
@@ -386,13 +386,13 @@ export const SAFETY_LESSON_14: SafetyLessonDef = {
     {
       title: 'Training beyond this lesson',
       body: [
-        'First-aid courses from a qualified provider teach CPR, AED use and first aid with hands-on practice, and this lesson does not replace them. In an emergency, follow the dispatcher\'s instructions: the dispatcher can guide you step by step. An AED is built to be used by a person without training, and it gives spoken instructions.',
+        'First-aid courses from a qualified provider teach CPR, AED use and first aid with hands-on practice, and this lesson does not replace them. In an emergency, follow the dispatcher’s instructions: the dispatcher can guide you step by step. An AED is built to be used by a person without training, and it gives spoken instructions.',
       ],
     },
     {
       title: 'Accessible evacuation',
       body: [
-        'Some people need help to evacuate. Before work, learn the site\'s arrangements for them, such as assigned helpers or designated waiting areas, and who coordinates them.',
+        'Some people need help to evacuate. Before work, learn the site’s arrangements for them, such as assigned helpers or designated waiting areas, and who coordinates them.',
       ],
     },
   ],

@@ -139,7 +139,7 @@ export function SafetyInspectorPage({ ctx, lessonPage, walkHost = false }: { ctx
                 </Text>
               ))}
             </View>
-            <Text style={styles.small}>Hold stops that work until the hazard is controlled or confirmed. Emergency means protect people and get help now.</Text>
+            <Text style={styles.small}>Proceed means carry on as it is. Correct means fix it now, then carry on. Hold stops that work until the hazard is controlled or confirmed. Emergency means protect people and get help now.</Text>
           </WalkAnchor>
         </View>
 

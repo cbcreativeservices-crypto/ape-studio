@@ -102,8 +102,10 @@ describe('G-CODE-002 · Lesson 9: the routing model speaks once the card is answ
     assert.doesNotMatch(p, /function modelFor|evaluateRouting\(|L09_ROUTES|L09_BALANCE_OPTIONS/, 'no second copy of the rule in the page');
     assert.match(p, /const res = open \? modelFor\(open, answers\) : null;/);
     assert.match(p, /const res = modelFor\(card, answers\);/);
-    // The hint under an unanswered open card stays true.
-    assert.match(p, /`\$\{shortName\(open\.id\)\}: answer its card to see the risk words\.`/);
+    // The hint under an open card with no risk words yet stays true after a wrong pick too
+    // (audit pass 2 again, G2-C-005: it names the right answer).
+    assert.match(p, /`\$\{shortName\(open\.id\)\}: the right answer shows the risk words\.`/);
+    assert.doesNotMatch(p, /answer its card to see the risk words/);
   });
 });
 

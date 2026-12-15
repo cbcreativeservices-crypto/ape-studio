@@ -366,8 +366,13 @@ export const SAFETY_LESSON_06: SafetyLessonDef = {
     },
     {
       id: 't_views',
-      anchor: ['sa.06.before_after', 'sa.06.alert'],
+      anchor: 'sa.06.before_after',
       says: 'BEFORE and AFTER show the venue as it was found and as it was corrected.',
+    },
+    {
+      id: 't_alert',
+      anchor: 'sa.06.alert',
+      says: 'A card marked STOP-WORK DECISION is one where a wrong answer would leave people with a blocked exit or an open hole in the floor.',
     },
     {
       id: 't_checks',
@@ -390,7 +395,7 @@ export const SAFETY_LESSON_06: SafetyLessonDef = {
       id: 'reroute_aisle',
       anchor: ['sa.06.card_aisle', 'sa.06.plan'],
       do: 'On the card “Cable across the audience aisle”, pick the fix.',
-      notice: 'The wall route takes the cable out of the aisle, and it does not cross any door.',
+      notice: 'The wall route takes the cable out of the aisle, and it does not cross any door. The AFTER view draws it: CABLE UNDER THE STAGE LIP.',
       why: 'Taking the hazard out of the walking route works better than a cover, a sign or tape.',
       target: { control: 's06_card_aisle', value: 'a_reroute_wall' },
       showMe: false,
@@ -406,7 +411,7 @@ export const SAFETY_LESSON_06: SafetyLessonDef = {
     },
     {
       id: 'guard_panel',
-      anchor: ['sa.06.card_panel', 'sa.06.alert'],
+      anchor: 'sa.06.card_panel',
       do: 'On the card “Open floor panel”, pick the response that fits.',
       notice: 'The answer stops people walking near the open panel, keeps a person or a barrier at it, and tells the technician or venue staff.',
       why: 'People are stopped from walking near it first. The panel stays guarded until the responsible person closes it.',

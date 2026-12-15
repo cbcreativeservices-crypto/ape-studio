@@ -230,7 +230,7 @@ function ShieldsScene({ w, h, ts, view }: { w: number; h: number; ts: number; vi
             NO POWER CORD
           </Lbl>
           <Lbl x={P(LABEL_AT.noCord).x} y={P(LABEL_AT.noCord).y + 12 * ts} fs={fs} color={INK.dim} align="left" width={W(94)}>
-            PHANTOM-POWERED
+            RUNS ON PHANTOM
           </Lbl>
         </>
       ) : null}
