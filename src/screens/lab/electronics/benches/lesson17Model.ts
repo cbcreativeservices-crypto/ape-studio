@@ -307,7 +307,9 @@ function card(v: BenchValues): Card17 {
   let result: string | null = null;
   if (resultStateId && last === 'right') {
     const answer = blockFor(SYMPTOM_ENGINE[s - 2]!);
-    result = answer.ok ? `RIGHT: ${picked}. TEST AT ${answer.testPoint}.` : `RIGHT: ${picked}.`;
+    // The card already shows the NEXT symptom above this line: it names the symptom it answers (round 5, WK3-C-17-02:
+    // "RIGHT: ANTI-ALIAS FILTER" under "flat-topped recordings" read as that symptom's answer).
+    result = answer.ok ? `LAST SYMPTOM: RIGHT, ${picked}. TEST AT ${answer.testPoint}.` : `LAST SYMPTOM: RIGHT, ${picked}.`;
   } else if (resultStateId) result = `${picked}: NOT THE FIRST PLACE TO TEST.`;
   // In SAMPLING the card shows no symptom and no numbers (a symptom's IN 5 kHz beside readouts at 1 kHz would read as
   // a broken reading): only what it is and where it works (lead's browser finding, 2026-12-15, rule 62).

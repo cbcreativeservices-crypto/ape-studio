@@ -281,7 +281,7 @@ describe('2. the instrument panel with this bench’s own content, at 338 and 35
       else {
         assert.equal(v.point, 'rail', `${t}: only the RAIL's long run of 100 Hz multiples is named as a run`);
         assert.deepEqual(g.bands.map((b: AnyRec) => b.label), [ins.runWords]);
-        assert.match(ins.runWords, /^\d+ PEAKS, 100 Hz TO \d/);
+        assert.match(ins.runWords, /^\d+ PEAKS, LARGEST \d[\d.]* m?V AT 100 Hz$/);
       }
       for (const b of g.bands) assert.ok(g.layout.labels.some((l: AnyRec) => l.role === 'band' && l.text === b.label), `${t}: "${b.label}" is printed`);
       // lines under the floor: dim, no word, never above the floor's drawn line
@@ -323,9 +323,9 @@ describe('2. the instrument panel with this bench’s own content, at 338 and 35
     const pick = (m: AnyRec) => m.bezel.map((b: AnyRec) => [b.k, b.v, b.sub ?? null]);
     assert.deepEqual(pick(at('output', J1)), [['POINT', 'OUTPUT', null], ['PEAKS', '3 PEAKS', '100, 200, 300 Hz'], ['SHOULD', 'NONE', null]]);
     assert.deepEqual(pick(at('output', J2)), [['POINT', 'OUTPUT', null], ['PEAKS', '1 PEAK', '2 kHz'], ['SHOULD', 'NONE', null]]);
-    assert.deepEqual(pick(at('rail', J1)), [['POINT', 'RAIL', null], ['PEAKS', '31 PEAKS', '100 Hz TO 3.1 kHz'], ['SHOULD', '45 PEAKS', null]]);
+    assert.deepEqual(pick(at('rail', J1)), [['POINT', 'RAIL', null], ['PEAKS', '31 PEAKS', 'LARGEST 219.5 mV'], ['SHOULD', '18 PEAKS', 'LARGEST 22.45 mV']]);
     assert.deepEqual(pick(at('output', J1, true)), [['POINT', 'OUTPUT', null], ['PEAKS', 'NONE', null], ['SHOULD', 'NONE', null]]);
-    assert.match(at('rail', J1).bezel[2].vA11y, /100 hertz to 4\.5 kilohertz|45 peaks/i, 'SHOULD’s spoken words keep the run');
+    assert.match(at('rail', J1).bezel[2].vA11y, /100 hertz to 1\.8 kilohertz|18 peaks/i, 'SHOULD’s spoken words keep the run');
     assert.match(at('output', J1).bezel[1].vA11y, /peaks at 100 hertz, 200 hertz and 300 hertz above the noise floor/);
     for (const { m } of VIEWS) {
       const ins = m.scene.instrument;
@@ -334,7 +334,7 @@ describe('2. the instrument panel with this bench’s own content, at 338 and 35
       else {
         const n = ins.peaks.length;
         assert.equal(m.bezel[1].v, n === 0 ? 'NONE' : n === 1 ? '1 PEAK' : `${n} PEAKS`);
-        if (n > 3) assert.equal(m.bezel[1].sub, `${ins.peaks[0].freqText} TO ${ins.peaks.at(-1).freqText}`);
+        if (n > 3) assert.match(m.bezel[1].sub, /^LARGEST \d[\d.]* m?V$/);
         else if (n > 0) {
           const parts = ins.peaks.map((p: AnyRec) => p.freqText.split(' '));
           const oneUnit = n > 1 && parts.every((x: string[]) => x[1] === parts[0][1]);
@@ -356,7 +356,11 @@ describe('2. the instrument panel with this bench’s own content, at 338 and 35
       for (const b of m.bezel) {
         const cellW = (STRIP * (b.flex ?? 1)) / total;
         assert.ok(fitsCell(b.v, 13.5, cellW), `${t}: ${b.k} "${b.v}" in ${cellW.toFixed(1)} px`);
-        if (b.sub) assert.ok(fitsCell(b.sub, 11, cellW), `${t}: ${b.k} sub "${b.sub}" in ${cellW.toFixed(1)} px`);
+        // A sub line is drawn at the largest size that fits, never under 9 pt (BezelReadouts: dockValueFitSize on the
+        // web, fitValue on a phone). Only the spectrum's PEAKS and SHOULD sub lines (up to 16 characters: "LARGEST 219.5 mV",
+        // "100, 200, 300 Hz") need less than 11 pt (FX6 rounds 4 and 5, WK2-C-23-01: by this 0.6 em estimate; in the real face they fit at 11 pt); every other one fits whole.
+        if (b.sub && (b.k === 'PEAKS' || b.k === 'SHOULD')) assert.ok(fitsCell(b.sub, 9, cellW), `${t}: ${b.k} sub "${b.sub}" at 9 pt in ${cellW.toFixed(1)} px`);
+        else if (b.sub) assert.ok(fitsCell(b.sub, 11, cellW), `${t}: ${b.k} sub "${b.sub}" in ${cellW.toFixed(1)} px`);
       }
     }
   });
@@ -405,10 +409,10 @@ describe('4. benches/caseC.tsx', () => {
   });
   it('two panels (the sheet and one instrument), a KEY cell per figure.key line, each the mark the drawing uses', () => {
     const cells = [...code.matchAll(/(keySwatch|panelSwatch)\('([\w:]+)'\)/g)].map((x) => x[2]);
-    assert.deepEqual(cells, ['block', 'fault', 'test_point', 'capacitor_polar', 'current_arrow', 'test_point', 'test_point', 'reference', 'probe_scope', 'trace_a', 'curve_a', 'curve_b']);
+    assert.deepEqual(cells, ['block', 'fault', 'test_point', 'capacitor_polar', 'current_arrow', 'test_point', 'test_point', 'reference', 'probe_scope', 'trace_a', 'curve_a', 'curve_b', 'band']);
     assert.equal(cells.length, CASE_C.figure.key.length);
     const key: string[] = CASE_C.figure.key;
-    const starts = ['Box marked CLOSED, named WALL POWER', 'Red cross', 'RAIL:', 'C1:', 'Arrows marked LOAD 10 mA', 'SIGNAL IN:', 'OUTPUT:', 'Triangle marked REF', 'CH1 and CLIP', 'Scope trace', 'Spectrum', 'Noise floor'];
+    const starts = ['Box marked CLOSED, named WALL POWER', 'Red cross', 'RAIL:', 'C1:', 'Arrows marked LOAD 10 mA', 'SIGNAL IN:', 'OUTPUT:', 'Triangle marked REF', 'CH1 and CLIP', 'Scope trace', 'Spectrum', 'Noise floor', 'Light shading'];
     starts.forEach((s, i) => assert.ok(key[i].startsWith(s), `${i}: ${key[i]}`));
     assert.match(code, /traces=\{\[\{ id: 'ch1', label: s\.label, samples: s\.samples, voltsPerDiv: s\.voltsPerDiv, zeroDiv: 0, ink: 'a' \}\]\}/);
     assert.match(code, /id: 'drawing'/);
@@ -427,9 +431,10 @@ describe('5. CASE_C text (ruling 2): plain words, exact numbers', () => {
     const model: string = CASE_C.model;
     assert.doesNotMatch(model, /[—–]| - /);
     assert.doesNotMatch(model, /\babout\b/);
-    for (const n of ['10 mA', '100 Hz', '50 Hz', '120 Hz', '1000 µF', '100 mV peak to peak', '100 µF', '1 V peak to peak', 'reads 854.5 mV', 'noise floor is set at 500 µV']) assert.ok(model.includes(n), n);
+    // FX6 round 3 (ruling R14): the healthy rail reads 95.31 mV; the formula's 100 mV is named as the formula's.
+    for (const n of ['10 mA', '100 Hz', '50 Hz', '120 Hz', '1000 µF', 'reads 95.31 mV peak to peak', '100 mV peak to peak for 1000 µF', '100 µF', '1 V peak to peak', 'reads 854.5 mV', 'noise floor is set at 500 µV']) assert.ok(model.includes(n), n);
     const healthy = M.modelC({ tool: 'scope_ac', point: 'rail', power: 'on' }, J2, false).bezel[1].v;
-    assert.equal(healthy, '100 mV', 'the healthy rail reads exactly 100 mV: never "about"');
+    assert.equal(healthy, '95.31 mV', 'the healthy rail reads exactly 95.31 mV: never "about"');
   });
   it('no "about 100 mV" anywhere in the case: the healthy rail reads exactly 100 mV', () => {
     assert.doesNotMatch(JSON.stringify(CASE_C), /about 100 mV/);

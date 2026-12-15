@@ -12,8 +12,9 @@
  *   AMPLIFIER  NPN common-emitter, 5 V, RC 1 kΩ. CURRENT = the collector
  *              current this model sets directly; SIGNAL swings it ±1 mA
  *              (SMALL) or ±2 mA (LARGE). The trace is the collector voltage
- *              over two cycles of a 1 kHz sine, with the 5 V top and the
- *              200 mV floor it flattens against.
+ *              over two cycles of a 1 kHz sine, with V RC (the collector
+ *              current × 1 kΩ) beside it, and the 5 V top and the 200 mV
+ *              floor it flattens against. BASE DRIVE feeds the base.
  *   SWITCH     ideal N-channel MOSFET, source on REF, an LED and its resistor
  *              from +5 V to the drain. GATE 0 V = off, 5 V = fully on. No LED
  *              current is printed (lesson header).
@@ -22,7 +23,7 @@
  */
 import type { BezelItem } from '../../rack/rackTypes';
 import { isPowered, pick, type BenchValues, type DockControl } from '../bench/benchTypes.ts';
-import { commonEmitter, collectorWave, headroom, mosfetSwitch, CE_RC_OHMS, CE_VCC_V, CE_VSAT_V, type CeRegion } from '../engine/transistor.ts';
+import { baseCurrentFor, commonEmitter, collectorWave, headroom, mosfetSwitch, CE_RC_OHMS, CE_VCC_V, CE_VSAT_V, type CeRegion } from '../engine/transistor.ts';
 import { fmtAmps, fmtOhms, fmtVolts, NO_READING } from '../engine/fmt.ts';
 import type { Sheet, SheetTag } from '../art/schematic/sheet.ts';
 import { linAxis, timeAxis, type AxisSpec, type Ink } from '../art/panels/geometry.ts';
@@ -161,9 +162,11 @@ export type Scene13 = Scene13Amplifier | Scene13Switch;
 
 export type Model13 = { states: string[]; refused?: boolean; bezel: BezelItem[]; summary: string; keyHere?: boolean[]; scene: Scene13 };
 
-/* KEY lines (lesson figure.key, in order): BCE, emitter arrow, GDS, RC, +5 V, REF, LED, R, solid trace, dashed lines. */
-const KEY_AMPLIFIER = [true, true, false, true, true, true, false, false, true, true];
-const KEY_SWITCH = [false, false, true, false, true, true, true, true, false, false];
+/* KEY lines (lesson figure.key, in order): BCE, emitter arrow, BASE DRIVE, GDS, RC, +5 V, REF, LED, R, current
+ * arrow, glowing wire, VC trace, V RC trace, dashed lines. The arrow is lit while a resting current flows (its label is
+ * that current); the glow while current flows at any point of the cycle (FX5 round 4, WK2-B-13-01). */
+const keyAmplifier = (flowing: boolean, glowing: boolean = flowing) => [true, true, true, false, true, true, true, false, false, flowing, glowing, true, true, true];
+const keySwitch = (lit: boolean) => [false, false, false, true, false, true, true, true, true, lit, lit, false, false, false];
 
 const SUPPLY_LABEL = `+${fmtVolts(CE_VCC_V)}`;
 const LIMITS: readonly Scene13Limit[] = [
@@ -175,15 +178,18 @@ const LIMITS: readonly Scene13Limit[] = [
 
 /**
  * AMPLIFIER: the +5 V terminal feeds RC (turned upright: pin a at the top) along the top wire; RC's lower end is
- * the collector node, a wire down to the NPN's collector; the emitter's wire ends on REF. The base lead is drawn
- * with the symbol and left open: this model sets the collector current directly (lesson MODEL).
+ * the collector node, a wire down to the NPN's collector; the emitter's wire ends on REF. The BASE DRIVE terminal
+ * feeds the base along its own wire (FX5, EX-D-004: an NPN with an open base is off, so the drawing shows what drives
+ * the base); this model still sets the collector current directly (lesson MODEL, KEY line BASE DRIVE).
  * Tags: the collector voltage beside the collector wire, the leg letters B, C and E at the pins.
- * The arrow on the supply wire carries the collector current (conventional current, into RC) while it flows.
+ * The arrow on the supply wire carries the resting collector current (conventional current, into RC) while it flows.
+ * The wires glow while current flows at any point of the cycle (glowing, default lowing): at CURRENT 0 mA with a
+ * signal, current flows for half of each cycle, so the stage glows though no resting current (and no arrow) is shown.
  */
-export function amplifierSheet(s: { powered: boolean; rcValue: string; collectorVolts: string; current: string; flowing: boolean }): Sheet {
-  const look = s.flowing ? ('live' as const) : undefined;
+export function amplifierSheet(s: { powered: boolean; rcValue: string; collectorVolts: string; current: string; flowing: boolean; glowing?: boolean }): Sheet {
+  const look = (s.glowing ?? s.flowing) ? ('live' as const) : undefined;
   const tags: SheetTag[] = [
-    { at: { x: 4, y: 6 }, text: 'B', kind: 'name', side: 'left' },
+    { at: { x: 3, y: 6 }, text: 'B', kind: 'name', side: 'below' },
     { at: { x: 5, y: 4 }, text: 'C', kind: 'name', side: 'left' },
     { at: { x: 5, y: 8 }, text: 'E', kind: 'name', side: 'left' },
     { at: { x: 5, y: 4.5 }, text: s.collectorVolts, kind: 'volts', side: 'right' },
@@ -195,10 +201,13 @@ export function amplifierSheet(s: { powered: boolean; rcValue: string; collector
       { id: 'vcc', kind: 'terminal', at: { x: 1, y: 1 }, name: '+5 V' },
       { id: 'rc', kind: 'resistor', at: { x: 5, y: 2 }, rot: 90, name: 'RC', value: s.rcValue },
       { id: 'q', kind: 'npn', at: { x: 5, y: 6 } },
+      { id: 'base', kind: 'terminal', at: { x: 1, y: 6 }, name: 'BASE DRIVE' },
       { id: 'ref', kind: 'reference', at: { x: 5, y: 10 } },
     ],
     wires: [
       { id: 'w_vcc', net: 'vcc', pts: [{ x: 1, y: 1 }, { x: 5, y: 1 }], look },
+      // FX5 round 3 (EX2-B-06): the base wire glows with the rest of the stage while current flows (IB = IC ÷ 100 > 0).
+      { id: 'w_b', net: 'base', pts: [{ x: 1, y: 6 }, { x: 4, y: 6 }], look },
       { id: 'w_c', net: 'col', pts: [{ x: 5, y: 3 }, { x: 5, y: 5 }], look },
       { id: 'w_e', net: 'ref', pts: [{ x: 5, y: 7 }, { x: 5, y: 9 }], look },
     ],
@@ -245,23 +254,39 @@ export function switchSheet(s: { gateVolts: string; lit: boolean }): Sheet {
 
 /**
  * The collector-voltage graph: time across (two cycles, 0 to 2 ms), volts up (0 to 6 V, so the 5 V top has room
- * above it). VC is the solid curve (ink a, the KEY's solid trace); the 5 V top and the 200 mV floor are dashed
- * straight lines in one ink (c, the KEY's dashed lines), each with its own end label. A GraphPanel and not a scope:
- * a scope names every trace as a probed channel with its own 0 V flag, and these two lines are limits, not probes.
+ * above it). VC is the solid curve (ink a, the KEY's solid trace). V RC, the voltage lost across RC, is the second
+ * solid curve (ink b): it is the collector current × 1 kΩ, so it rises while VC falls and shows the stage turning the
+ * wave upside down (FX5, EX-D-005 / CG-3-022; with the power on, VC + V RC = 5 V at every instant). The 5 V top and
+ * the 200 mV floor are dashed straight lines in one ink (c, the KEY's dashed lines), drawn as ONE curve: the floor
+ * line, a detour wholly right of the plot (the panel clips it away, which breaks the line), then the top line back,
+ * its end label at the 5 V top (the panel draws at most three curves). A GraphPanel and not a scope: a scope names
+ * every trace as a probed channel with its own 0 V flag, and these two lines are limits, not probes.
  */
 const GRAPH_X_13 = timeAxis(0, TRACE_END_S, [0, 0.0005, 0.001, 0.0015, 0.002], 'ms');
 const GRAPH_Y_13 = linAxis(0, 6, [0, 1, 2, 3, 4, 5, 6], 'VOLTAGE (V)');
-export function amplifierGraph(t: readonly number[], volts: readonly number[]): Graph13 {
-  const line = (y: number) => [
-    { x: 0, y },
-    { x: TRACE_END_S, y },
-  ];
+export function amplifierGraph(t: readonly number[], volts: readonly number[], dropVolts: readonly number[]): Graph13 {
+  const [top, floor] = LIMITS;
+  const end = TRACE_END_S;
   return {
     x: GRAPH_X_13,
     y: GRAPH_Y_13,
     curves: [
       { id: 'vc', label: 'VC', points: t.map((x, i) => ({ x, y: volts[i] })), ink: 'a' },
-      ...LIMITS.map((l) => ({ id: l.kind, label: `${l.kind === 'top' ? 'TOP' : 'FLOOR'} ${l.label}`, points: line(l.volts), ink: 'c' as const, dashed: true })),
+      { id: 'vrc', label: 'V RC', points: t.map((x, i) => ({ x, y: dropVolts[i] })), ink: 'b' },
+      {
+        id: 'limits',
+        label: `TOP ${top.label}, FLOOR ${floor.label}`,
+        points: [
+          { x: 0, y: floor.volts },
+          { x: end, y: floor.volts },
+          { x: 2 * end, y: floor.volts },
+          { x: 2 * end, y: top.volts },
+          { x: end, y: top.volts },
+          { x: 0, y: top.volts },
+        ],
+        ink: 'c',
+        dashed: true,
+      },
     ],
   };
 }
@@ -288,7 +313,7 @@ function amplifier(v: BenchValues): Model13 {
         { k: 'VC', v: zero, vA11y: `the collector reads ${say(zero)}` },
       ],
       summary: `AMPLIFIER view, power off: an NPN transistor with a ${say(rcLabel)} resistor from its collector to the 5 volt supply. No current flows, and the collector reads ${say(zero)}.`,
-      keyHere: KEY_AMPLIFIER,
+      keyHere: keyAmplifier(false),
       scene: {
         ...base,
         powered: false,
@@ -300,7 +325,7 @@ function amplifier(v: BenchValues): Model13 {
         flattened: 'none',
         trace: { ...traceBox, t: w.t, volts: w.t.map(() => 0) },
         sheet: amplifierSheet({ powered: false, rcValue: rcLabel, collectorVolts: zero, current: fmtAmps(0), flowing: false }),
-        graph: amplifierGraph(w.t, w.t.map(() => 0)),
+        graph: amplifierGraph(w.t, w.t.map(() => 0), w.t.map(() => 0)),
       },
     };
   }
@@ -308,8 +333,14 @@ function amplifier(v: BenchValues): Model13 {
   const icL = fmtAmps(ce.collectorAmps);
   const vcL = fmtVolts(ce.collectorVolts);
   const dropL = fmtVolts(ce.resistorVolts);
+  // FX5 (CG-3-018): the base current is SHOWN as IC ÷ the assumed current gain of 100 (engine/transistor.ts), so a
+  // small base current is seen setting a 100 times larger collector current. It sets nothing.
+  const ibL = fmtAmps(baseCurrentFor(ce.collectorAmps));
+  const ibSwingL = fmtAmps(baseCurrentFor(swing));
   const room = { upLabel: fmtVolts(h.roomUpVolts), downLabel: fmtVolts(h.roomDownVolts) };
   const flattened: 'none' | 'top' | 'bottom' = h.clipsTop ? 'top' : h.clipsBottom ? 'bottom' : 'none';
+  // FX5 round 4 (WK2-B-13-01): current flows at some point of the cycle when it rests above 0 or a signal swings it.
+  const glowing = ce.collectorAmps > 0 || (sig !== 'off' && swing > 0);
   const scene: Scene13Amplifier = {
     ...base,
     powered: true,
@@ -320,8 +351,8 @@ function amplifier(v: BenchValues): Model13 {
     room,
     flattened,
     trace: { ...traceBox, t: w.t, volts: w.vc },
-    sheet: amplifierSheet({ powered: true, rcValue: rcLabel, collectorVolts: vcL, current: icL, flowing: ce.collectorAmps > 0 }),
-    graph: amplifierGraph(w.t, w.vc),
+    sheet: amplifierSheet({ powered: true, rcValue: rcLabel, collectorVolts: vcL, current: icL, flowing: ce.collectorAmps > 0, glowing }),
+    graph: amplifierGraph(w.t, w.vc, w.vc.map((x) => CE_VCC_V - x)),
   };
   const stage = `AMPLIFIER view, power on: an NPN transistor with a ${say(rcLabel)} resistor from its collector to the 5 volt supply.`;
 
@@ -333,9 +364,10 @@ function amplifier(v: BenchValues): Model13 {
         { k: 'IC', v: icL, vA11y: `${say(icL)} of collector current` },
         { k: 'VC', v: vcL, vA11y: `the collector reads ${say(vcL)}` },
         { k: 'V RC', v: dropL, vA11y: `${say(dropL)} lost across the collector resistor` },
+        { k: 'IB', v: ibL, vA11y: `${say(ibL)} of base current` },
       ],
-      summary: `${stage} The collector current is ${say(icL)}, ${say(dropL)} is lost across the resistor, and the collector reads ${say(vcL)}. From there the collector has ${say(room.upLabel)} of room up to 5 volts and ${say(room.downLabel)} down to the floor at ${say(fmtVolts(CE_VSAT_V))}.`,
-      keyHere: KEY_AMPLIFIER,
+      summary: `${stage} The collector current is ${say(icL)}, ${say(dropL)} is lost across the resistor, and the collector reads ${say(vcL)}. From there the collector has ${say(room.upLabel)} of room up to 5 volts and ${say(room.downLabel)} down to the floor at ${say(fmtVolts(CE_VSAT_V))}. In this model the base current is ${say(ibL)}, the collector current divided by 100.`,
+      keyHere: keyAmplifier(ce.collectorAmps > 0, glowing),
       scene,
     };
   }
@@ -349,16 +381,29 @@ function amplifier(v: BenchValues): Model13 {
       : flattened === 'bottom'
         ? `The bottom of the wave runs flat at ${say(loL)}.`
         : 'Neither side of the wave flattens.';
+  // FX5 round 3 (EX2-B-05): a base current never goes below 0 µA. When the swing is larger than the resting current
+  // (CURRENT 0 mA with a signal) the base current only rises, so the cell prints how far it rises (IB PEAK), never a
+  // swing "below" 0 µA.
+  const floored = swing > ic;
+  const ibPeakL = fmtAmps(baseCurrentFor(ic + swing));
+  const ibCell: BezelItem = floored
+    ? { k: 'IB PEAK', kNarrow: 'IB PK', v: ibPeakL, vA11y: `the base current rises to ${say(ibPeakL)} and never falls below 0 microamps` }
+    : { k: 'IB SWING', kNarrow: 'IB ±', v: ibSwingL, vA11y: `the base current swings ${say(ibSwingL)} above and below its resting value` };
+  const ibWords = floored
+    ? `In this model the base current rises to ${say(ibPeakL)} and, like the collector current, never falls below 0.`
+    : `In this model the base current swings ${say(ibSwingL)} above and below its resting value, a change 100 times smaller than the collector current's.`;
   return {
     states: [state],
+    // FX5 (CG-3-018): four cells fit at 338 wide; IB SWING takes IC REST's place (the CURRENT key shows the resting
+    // collector current, and the summary says it).
     bezel: [
-      { k: 'IC REST', kNarrow: 'IC', v: icL, vA11y: `${say(icL)} of collector current with no signal` },
       { k: 'VC REST', kNarrow: 'VC', v: vcL, vA11y: `the collector rests at ${say(vcL)}` },
       { k: 'HIGH', v: hiL, vA11y: `the collector rises to ${say(hiL)}` },
       { k: 'LOW', v: loL, vA11y: `the collector falls to ${say(loL)}` },
+      ibCell,
     ],
-    summary: `${stage} SIGNAL ${sig === 'small' ? 'SMALL' : 'LARGE'} swings the collector current ${say(fmtAmps(swing))} above and below ${say(icL)}, so the collector moves between ${say(loL)} and ${say(hiL)}, resting at ${say(vcL)}. ${shape}`,
-    keyHere: KEY_AMPLIFIER,
+    summary: `${stage} SIGNAL ${sig === 'small' ? 'SMALL' : 'LARGE'} swings the collector current ${say(fmtAmps(swing))} above and below ${say(icL)}, so the collector moves between ${say(loL)} and ${say(hiL)}, resting at ${say(vcL)}. ${shape} ${ibWords}`,
+    keyHere: keyAmplifier(ce.collectorAmps > 0, glowing),
     scene,
   };
 }
@@ -388,7 +433,7 @@ function switchView(v: BenchValues): Model13 {
   ];
   const stage = `SWITCH view, power ${on ? 'on' : 'off'}: an N-channel MOSFET with its source on the reference point, and an LED with its resistor between the 5 volt supply and the drain. The gate is at ${say(gateL)} from the source.`;
   if (!on) {
-    return { states: ['e13_off'], bezel, summary: `${stage} No current flows, and the LED is dark.`, keyHere: KEY_SWITCH, scene };
+    return { states: ['e13_off'], bezel, summary: `${stage} No current flows, and the LED is dark.`, keyHere: keySwitch(false), scene };
   }
   return {
     states: [m.on ? 'e13_switch_on' : 'e13_switch_off'],
@@ -396,7 +441,7 @@ function switchView(v: BenchValues): Model13 {
     summary: m.on
       ? `${stage} The MOSFET is fully on, current flows through the resistor and the LED, and the LED is lit.`
       : `${stage} The MOSFET lets no current through, and the LED is dark.`,
-    keyHere: KEY_SWITCH,
+    keyHere: keySwitch(lit),
     scene,
   };
 }

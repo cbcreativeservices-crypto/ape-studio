@@ -53,6 +53,7 @@ import {
   FLEX_C1,
   MIN_H_C1,
   amps,
+  microAmps,
   captionOf,
   ohms,
   spoken,
@@ -154,8 +155,8 @@ export const CONTROLS_09: readonly DockControl[] = [
 export const ANCHORS_09: readonly string[] = ['drawing'];
 
 /** The KEY's lines (data/lesson09.ts figure.key), by what each names. */
-export const KEY_09 = { plusMinus: 0, cap: 1, resistor: 2, switch: 3, vc: 4, i: 5, tau: 6, ref: 7, missing: 8, ch1: 9, ch2: 10 } as const;
-const KEY_LINES_09 = 11;
+export const KEY_09 = { plusMinus: 0, cap: 1, resistor: 2, switch: 3, vc: 4, i: 5, tau: 6, ref: 7, missing: 8, ch1: 9, ch2: 10, dot: 11 } as const;
+const KEY_LINES_09 = 12;
 
 export type Scene09 = {
   /** Top to bottom: the charging circuit (the guide's `drawing`), then the curves OR the coupling scope. */
@@ -351,7 +352,7 @@ export function model09(v: BenchValues): ModelOut<Scene09> {
   keyHere[KEY_09.missing] = !!refusal;
   keyHere[KEY_09.ch1] = keyHere[KEY_09.ch2] = scopeShown;
   const curvesOff = () => {
-    keyHere[KEY_09.vc] = keyHere[KEY_09.i] = keyHere[KEY_09.tau] = false;
+    keyHere[KEY_09.vc] = keyHere[KEY_09.i] = keyHere[KEY_09.tau] = keyHere[KEY_09.dot] = false;
   };
 
   if (refusal) {
@@ -381,9 +382,11 @@ export function model09(v: BenchValues): ModelOut<Scene09> {
   const V = mode === 'discharge' || powered ? SUPPLY_V_09 : 0;
   const pt = rcAt(mode, V, R_09, C_09, ms / 1000);
   const vc = pt.ok ? volts(pt.volts) : NO_READING;
-  const i = pt.ok ? amps(pt.amps) : NO_READING;
+  const i = pt.ok ? microAmps(pt.amps) : NO_READING;
   const pts = curvePoints(mode, V);
 
+  // Every TIME position has words for the curve it shows (FX3, EX-C-009 / CG-2-023): the named times 0, 100 and
+  // 500 ms, else the general e09_charging / e09_discharging (as Lesson 8's e08_pot_turning, rule E2).
   const states: string[] = [];
   if (pt.ok) {
     if (mode === 'charge') {
@@ -391,13 +394,17 @@ export function model09(v: BenchValues): ModelOut<Scene09> {
       else if (near(ms, 0)) states.push('e09_charge_start');
       else if (near(ms, 100)) states.push('e09_charge_one_tau');
       else if (near(ms, 500)) states.push('e09_charge_five_tau');
+      else states.push('e09_charging');
     } else {
       if (!powered) states.push('e09_discharge_power_off');
       if (near(ms, 100)) states.push('e09_discharge_one_tau');
       else if (near(ms, 500)) states.push('e09_discharge_five_tau');
+      else states.push('e09_discharging');
     }
   }
-  if (powered) states.push(coupling === 'open' ? 'e09_coupling_open' : coupling === 'short' ? 'e09_coupling_short' : 'e09_coupling_good');
+  // The coupling path is described only while its scope is on the drawing, or while a coupling FAULT is in (it
+  // moves the DC and SIGNAL readouts): a GOOD path that is not drawn gets no words (FX3, CG-2-022).
+  if (powered && (scopeShown || coupling !== 'good')) states.push(coupling === 'open' ? 'e09_coupling_open' : coupling === 'short' ? 'e09_coupling_short' : 'e09_coupling_good');
 
   const bezel: BezelItem[] = [
     { k: 'VC', v: vc, vA11y: `VC ${spoken(vc)} across the capacitor`, flex: BEZEL_FLEX_09.VC },

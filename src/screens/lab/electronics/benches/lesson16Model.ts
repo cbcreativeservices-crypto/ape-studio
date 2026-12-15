@@ -5,12 +5,20 @@
  * without any logic of its own). Builder BENCH-D2.
  *
  * Every number comes from the engines:
- *   • ripple: engine/psu.ts `reservoirRipple` / `rippleWave` with
- *     `model: 'short_formula'` (the lesson's MODEL line: "The ripple comes
- *     from the short formula"), so the readout prints the formula's value:
- *     100 mV, 83.33 mV, and the ROUGH 1 V / 833.3 mV figures. Where the short
- *     formula would pass half the rail (WEAK CAPACITOR feeding 100 mA) the
- *     engine gives no number: state e16_beyond, every readout NO_READING.
+ *   • ripple: engine/psu.ts `reservoirRipple` / `rippleWave` with the default
+ *     `model: 'auto'`, the charge-and-drain model Case C's scope reads (FX6,
+ *     2026-12-15: a scope shows what is there). The readout prints what the
+ *     scope reads: 100 mV and 83.33 mV while the ripple is small (the short
+ *     formula and the model agree there), 854.5 mV / 722.4 mV for 100 µF at
+ *     10 mA or 1000 µF at 100 mA, and 5.646 V / 4.996 V for 100 µF at 100 mA
+ *     (e16_beyond, drawn at 1 V per division so the whole ripple fits). The
+ *     short formula's value, I ÷ (f × C), rides along as the PREDICTION the
+ *     scope's note prints ("SHORT FORMULA PREDICTS 1 V").
+ *   • the spectrum (SPECTRUM view): psu.ts `rippleSpectrum`, the same rail
+ *     wave over one ripple period through the same transform Case C's RAIL
+ *     spectrum takes (engine/caseC.ts), with Case C's noise floor
+ *     (CASE_C_NOISE_FLOOR_V, `noiseFloorLine`) and axes, drawn with Case C's
+ *     spectrumView (benches/caseCLayout.ts).
  *   • the ripple frequency: engine/diode.ts `rectifier` (full wave): LINE
  *     50 Hz gives 100 Hz, 60 Hz gives 120 Hz.
  *   • the capacitor: psu.ts RESERVOIR_NOMINAL_F (1000 µF) and
@@ -32,7 +40,7 @@
  *     REPAIR_REFUSED as the reason (the words of the lesson's old e16_refused
  *     alert; that state left the data, lead's ruling 2026-12-14, pass 2).
  *   • LINE and FAULT are locked in the REGULATOR view, VOLTS in the RIPPLE
- *     view, each with its reason.
+ *     and SPECTRUM views, each with its reason.
  *
  * THE DRAWING'S DATA (pass 2): each view's schematic Sheet (`sheet16Ripple`,
  * `sheet16Regulator`: the art kit's parts, the rectifier and the load drawn
@@ -43,10 +51,13 @@
 import type { BezelItem } from '../../rack/rackTypes.ts';
 import type { Sheet, SheetPart, SheetProbe, SheetTag, SheetWire, WireLook } from '../art/schematic/sheet.ts';
 import { isPowered, pick, type BenchValues, type DockControl } from '../bench/benchTypes.ts';
+import { CASE_C_NOISE_FLOOR_V, SPECTRUM_MAX_HZ, SPECTRUM_MIN_HZ, noiseFloorLine } from '../engine/caseC.ts';
 import { rectifier } from '../engine/diode.ts';
 import { NO_READING, fmtAmps, fmtFarads, fmtHertz, fmtSeconds, fmtVolts, fmtWatts } from '../engine/fmt.ts';
-import { REG_DROPOUT_V, REG_EXAMPLE, RESERVOIR_FAILED_F, RESERVOIR_NOMINAL_F, regulatorCheck, reservoirRipple, rippleWave } from '../engine/psu.ts';
-import { DIVS_X, DIVS_Y } from '../engine/scope.ts';
+import { REG_DROPOUT_V, REG_EXAMPLE, RESERVOIR_FAILED_F, RESERVOIR_NOMINAL_F, regulatorCheck, reservoirRipple, rippleSpectrum, rippleWave } from '../engine/psu.ts';
+import { DIVS_X, DIVS_Y, VOLTS_DIV_STEPS_V } from '../engine/scope.ts';
+import { ampToDb } from '../engine/signal.ts';
+import { tidy } from '../../grounding/engine/num.ts';
 
 // ── settings ─────────────────────────────────────────────────────────────
 
@@ -65,6 +76,7 @@ export const REPAIR_REFUSED =
   'The supply is powered. Replacing a part changes the circuit: tap POWER and pick OFF first. In real equipment a supply’s capacitors can stay charged after the power is off, and that work belongs to a qualified technician.';
 
 const inRegulator = (v: BenchValues): boolean => pick(v, 'view') === 'regulator';
+const inSpectrum = (v: BenchValues): boolean => pick(v, 'view') === 'spectrum';
 
 export const CONTROLS_16: readonly DockControl[] = [
   {
@@ -80,6 +92,7 @@ export const CONTROLS_16: readonly DockControl[] = [
     kind: 'keys',
     options: [
       { id: 'ripple', label: 'RIPPLE' },
+      { id: 'spectrum', label: 'SPECTRUM' },
       { id: 'regulator', label: 'REGULATOR' },
     ],
   },
@@ -98,7 +111,7 @@ export const CONTROLS_16: readonly DockControl[] = [
       { id: '50_hz', label: '50 Hz' },
       { id: '60_hz', label: '60 Hz' },
     ],
-    lockedWhen: (v) => (inRegulator(v) ? 'LINE works in the RIPPLE view. Tap VIEW and pick RIPPLE.' : null),
+    lockedWhen: (v) => (inRegulator(v) ? 'LINE works in the RIPPLE view and the SPECTRUM view. Tap VIEW and pick RIPPLE.' : null),
   },
   {
     id: 'fault',
@@ -108,7 +121,7 @@ export const CONTROLS_16: readonly DockControl[] = [
       { id: 'weak_cap', label: 'WEAK CAPACITOR' },
     ],
     lockedWhen: (v) => {
-      if (inRegulator(v)) return 'FAULT works in the RIPPLE view. Tap VIEW and pick RIPPLE.';
+      if (inRegulator(v)) return 'FAULT works in the RIPPLE view and the SPECTRUM view. Tap VIEW and pick RIPPLE.';
       if (isPowered(v) && pick(v, 'fault') === 'weak_cap') return REPAIR_REFUSED;
       return null;
     },
@@ -125,17 +138,28 @@ export const CONTROLS_16: readonly DockControl[] = [
 ];
 
 /** The local names of the panels the lesson's tour and walkthrough point at (`ew.16.<name>`). */
-export const ANCHORS_16: readonly string[] = ['drawing', 'scope'];
+export const ANCHORS_16: readonly string[] = ['drawing', 'scope', 'spectrum'];
 
 // ── the scene ────────────────────────────────────────────────────────────
 
-/** The scope: 10 × 8 divisions, AC coupling, 0 V on the center line; `points` samples across the screen. */
+/** The scope: 10 × 8 divisions, AC coupling, 0 V on the center line; `points` samples across the screen. `voltsPerDiv`
+ *  is the setting the scope starts at; a ripple too large for it is shown at the next step that fits it whole
+ *  (scope.ts VOLTS_DIV_STEPS_V), as a technician turns the knob. */
 export const SCOPE_16 = { divsX: DIVS_X, divsY: DIVS_Y, timePerDiv: 0.002, voltsPerDiv: 0.2, points: 800 } as const;
+
+/** The spectrum's axes: Case C's (benches/caseCModel.ts SPECTRUM_AXIS: 20 Hz to 20 kHz, −100 dB to 0 dB re 1 V RMS;
+ *  test/electronicsReviewFX6 pins them equal). A line above 0 dB (100 µF feeding 100 mA) lifts the top to +20 dB. */
+export const SPECTRUM_AXIS_16 = { minHz: SPECTRUM_MIN_HZ, maxHz: SPECTRUM_MAX_HZ, minDb: -100, maxDb: 0 } as const;
+const SPECTRUM_TOP_RAISED_DB = 20;
+
+/** The spectrum bezel's cell widths (PEAKS, FREQ, LOAD): each value and sub line fits whole at 338 dp. */
+export const SPECTRUM_BEZEL_FLEX_16 = [8, 4, 5] as const;
+/** The REGULATOR bezel's LOAD cell is a little wider, so its "SET 100 mA" sub line fits whole at 338 dp. */
+const REG_LOAD_FLEX = 1.2;
 
 export type Trace16 = { t: number[]; v: number[] };
 
-export type Scene16Ripple = {
-  view: 'ripple';
+type RippleBase = {
   powered: boolean;
   /** The rectified input block (the wall-power side is not drawn). */
   rect: { label: 'RECT'; lineLabel: string; rippleLabel: string };
@@ -143,6 +167,11 @@ export type Scene16Ripple = {
   cap: { ratedLabel: string; actualLabel: string; weak: boolean };
   /** The electronic load and its set current. */
   load: { setLabel: string };
+  sheet: Sheet;
+};
+
+export type Scene16Ripple = RippleBase & {
+  view: 'ripple';
   scope: {
     coupling: 'AC';
     divsX: number;
@@ -154,9 +183,9 @@ export type Scene16Ripple = {
     /** Axis ranges in real units: seconds across, volts up (0 V on the center line). */
     tRange: readonly [number, number];
     vRange: readonly [number, number];
-    /** The trace in real units (seconds, volts), at the scope panel's spacing. A flat line with POWER OFF; null when no number is given. */
+    /** The trace in real units (seconds, volts), at the scope panel's spacing. A flat line with POWER OFF. */
     trace: Trace16 | null;
-    /** What the scope panel draws: the trace's volts ([] when no number is given), its channel words, the caption and note. */
+    /** What the scope panel draws: the trace's volts, its channel words, the caption and note. */
     samples: number[];
     channel: string;
     caption: string;
@@ -164,12 +193,36 @@ export type Scene16Ripple = {
     /** The P-P marker's text and the ripple frequency (NO_READING when there is none). */
     ppLabel: string;
     freqLabel: string;
-    /** The figure is the short formula's rough value (more than 5 % of the rail). */
+    /** The short formula's prediction, I ÷ (f × C), as printed in the note ("" with POWER OFF). */
+    formulaLabel: string;
+    /** The short formula is only a rough guide here (its prediction is more than 5 % of the rail). */
     rough: boolean;
-    /** No number and no trace: the short formula cannot describe this ripple. */
+    /** Never true since FX6 (the scope always shows what is there); kept so the scene's shape is unchanged. */
     withheld: boolean;
   };
-  sheet: Sheet;
+};
+
+export type SpectrumPeak16 = { hz: number; freqText: string; rmsVolts: number; levelText: string; db: number };
+
+export type Scene16Spectrum = RippleBase & {
+  view: 'spectrum';
+  /** The same fields benches/caseCLayout.ts spectrumView takes (Case C's spectrum drawing). */
+  spectrum: {
+    /** Lines above the noise floor, lowest frequency first (empty with POWER OFF). */
+    peaks: readonly SpectrumPeak16[];
+    /** Lines under the floor (above 0 V): drawn dim, with no words. */
+    under: readonly { hz: number; db: number }[];
+    /** The one word for the whole run of peaks when their words cannot each be placed, in Case C's words
+     *  ("18 PEAKS, LARGEST 22.45 mV AT 100 Hz"). */
+    runWords: string;
+    floorVolts: number;
+    floorText: string;
+    floorDb: number;
+    floorLine: readonly { hz: number; db: number }[];
+    axis: { minHz: number; maxHz: number; minDb: number; maxDb: number };
+    /** The largest line (at the ripple's own frequency), or null with POWER OFF. */
+    largest: SpectrumPeak16 | null;
+  };
 };
 
 export type Scene16Regulator = {
@@ -194,7 +247,7 @@ export type Scene16Regulator = {
   sheet: Sheet;
 };
 
-export type Scene16 = Scene16Ripple | Scene16Regulator;
+export type Scene16 = Scene16Ripple | Scene16Spectrum | Scene16Regulator;
 
 export type Model16 = { states: string[]; refused?: boolean; bezel: BezelItem[]; summary: string; keyHere?: boolean[]; scene: Scene16 };
 
@@ -203,13 +256,18 @@ export type Model16 = { states: string[]; refused?: boolean; bezel: BezelItem[];
 /** Every wire's look: lit while POWER is ON. */
 const wireLook = (powered: boolean): WireLook => (powered ? 'live' : 'normal');
 
+/** The words beside C1 when it is worn: the value left in it (the part keeps its marked value on the drawing). */
+export const weakCapWords = (actualLabel: string): string => `${actualLabel} LEFT`;
+
 /**
- * RIPPLE view: RECT (the rectifier, a kit block, with the LINE frequency it is fed written inside; its wall-power
- * lead on the left is not drawn further), its + leg along the top rail to C1 (turned 90°: + at the top) and the LOAD (a kit block turned
- * 90°), its − leg down to the return along the bottom with REF on it. The scope's probe sits on the rail and its
- * clip on the return: the scope panel beside the drawing shows what that probe reads.
+ * RIPPLE and SPECTRUM views: RECT (the rectifier, a kit block, with the LINE frequency it is fed written inside; its
+ * wall-power lead on the left is not drawn further), its + leg along the top rail to C1 (turned 90°: + at the top) and
+ * the LOAD (a kit block turned 90°), its − leg down to the return along the bottom with REF on it. C1 keeps its MARKED
+ * value; a worn C1 gets the words "100 µF LEFT" beside it. With POWER ON the rail carries its 9 V tag (the level it
+ * charges to at each recharge). The probe sits on the rail and its clip on the return: the scope or the spectrum beside
+ * the drawing shows what that probe reads.
  */
-export function sheet16Ripple(s: { powered: boolean; lineLabel: string; capLabel: string; loadLabel: string }): Sheet {
+export function sheet16Ripple(s: { powered: boolean; lineLabel: string; capLabel: string; loadLabel: string; weakWords?: string; railLabel?: string }): Sheet {
   const look = wireLook(s.powered);
   const parts: SheetPart[] = [
     { id: 'rect', kind: 'block', at: { x: 3, y: 2 }, text: `RECT LINE ${s.lineLabel}` },
@@ -228,6 +286,8 @@ export function sheet16Ripple(s: { powered: boolean; lineLabel: string; capLabel
     { at: { x: 3, y: 4.5 }, text: '−', kind: 'name', side: 'left' },
     { at: { x: 6.5, y: 6 }, text: fmtVolts(0), kind: 'volts', side: 'below' },
   ];
+  if (s.railLabel) tags.push({ at: { x: 9.5, y: 2 }, text: s.railLabel, kind: 'volts', side: 'above' });
+  if (s.weakWords) tags.push({ at: { x: 8, y: 5.5 }, text: s.weakWords, kind: 'note', side: 'left' });
   const probes: SheetProbe[] = [
     { at: { x: 11, y: 2 }, lead: 'scope', label: 'CH1' },
     { at: { x: 11, y: 6 }, lead: 'clip' },
@@ -266,9 +326,35 @@ export function sheet16Regulator(s: { powered: boolean; supplyLabel: string; set
 /** The scope panel's samples: N points over tEnd × (N − 1) ÷ N, so sample i sits at i ÷ N of the screen. */
 const scopeSpan = (tEnd: number): number => (tEnd * (SCOPE_16.points - 1)) / SCOPE_16.points;
 
+/** The least volts-per-division step, from the scope's starting setting up, that keeps the whole trace on the screen. */
+function voltsPerDivFor(samples: readonly number[]): number {
+  const most = samples.reduce((m, x) => Math.max(m, Math.abs(x)), 0);
+  const half = SCOPE_16.divsY / 2;
+  return VOLTS_DIV_STEPS_V.find((s) => s >= SCOPE_16.voltsPerDiv - 1e-12 && most <= half * s + 1e-12) ?? VOLTS_DIV_STEPS_V[VOLTS_DIV_STEPS_V.length - 1]!;
+}
+
+/** "18 PEAKS" with the largest line's level under it, in Case C's words for a long run (benches/caseCModel.ts). */
+function peaksCell(count: number, largest: SpectrumPeak16 | null): { v: string; sub?: string } {
+  if (count === 0 || !largest) return { v: 'NONE' };
+  return { v: count === 1 ? '1 PEAK' : `${count} PEAKS`, sub: `LARGEST ${largest.levelText}` };
+}
+
+/** The LOAD readout: the current through the load, and with POWER OFF 0 mA with the knob's setting under it (CG-4-020). */
+function loadCell(powered: boolean, loadLabel: string, flex?: number): BezelItem {
+  const f = flex ? { flex } : {};
+  return powered
+    ? { k: 'LOAD', v: loadLabel, ...f, vA11y: `${loadLabel} through the load` }
+    : { k: 'LOAD', v: fmtAmps(0), sub: `SET ${loadLabel}`, ...f, vA11y: `no current through the load; the load is set to ${loadLabel}` };
+}
+
 // ── the model ────────────────────────────────────────────────────────────
 
-function rippleView(v: BenchValues): Model16 {
+/** KEY lines (figure.key order): RECT, C1, LOAD, SUPPLY, REG, REF, sawtooth trace, P-P, heat mark, CH1 and CLIP,
+ *  spectrum, noise floor, the band shading. */
+const keyRail = (o: { scope: boolean; trace: boolean; spectrum: boolean }) => [true, true, true, false, false, true, o.scope && o.trace, o.scope && o.trace, false, true, o.spectrum, o.spectrum, o.spectrum];
+
+/** What the RIPPLE and SPECTRUM views share: the rail's settings, the drawing and the ripple. */
+function railCommon(v: BenchValues) {
   const powered = isPowered(v);
   const loadA = choose(v, 'load', LOAD_A);
   const capF = choose(v, 'fault', CAP_F);
@@ -277,35 +363,48 @@ function rippleView(v: BenchValues): Model16 {
   const rect = rectifier({ mode: 'full', lineHz, diodes: 'ideal' });
   if (!rect.ok) throw new Error(`lesson16Model: rectifier refused ${rect.reason}`);
   const rippleHz = rect.pulseHz;
-  const params = { loadAmps: loadA, rippleHz, capacitanceF: capF, model: 'short_formula' as const };
+  const params = { loadAmps: loadA, rippleHz, capacitanceF: capF, model: 'charge_drain' as const };
   const r = reservoirRipple(params);
-  const tEnd = SCOPE_16.divsX * SCOPE_16.timePerDiv;
-  const half = (SCOPE_16.divsY / 2) * SCOPE_16.voltsPerDiv;
+  if (!r.ok) throw new Error(`lesson16Model: reservoirRipple refused ${r.reason}`);
   const capLabel = fmtFarads(capF);
   const loadLabel = fmtAmps(loadA);
-  const base = {
-    view: 'ripple' as const,
+  const ratedLabel = fmtFarads(RESERVOIR_NOMINAL_F);
+  const lineLabel = fmtHertz(lineHz);
+  const base: RippleBase = {
     powered,
-    rect: { label: 'RECT' as const, lineLabel: fmtHertz(lineHz), rippleLabel: fmtHertz(rippleHz) },
-    cap: { ratedLabel: fmtFarads(RESERVOIR_NOMINAL_F), actualLabel: capLabel, weak },
+    rect: { label: 'RECT', lineLabel, rippleLabel: fmtHertz(rippleHz) },
+    cap: { ratedLabel, actualLabel: capLabel, weak },
     load: { setLabel: loadLabel },
+    sheet: sheet16Ripple({
+      powered,
+      lineLabel,
+      capLabel: ratedLabel,
+      loadLabel,
+      ...(weak ? { weakWords: weakCapWords(capLabel) } : {}),
+      ...(powered ? { railLabel: fmtVolts(r.railVolts) } : {}),
+    }),
   };
-  const scopeBase = {
+  const state = !powered ? 'e16_off' : weak && loadA > LOAD_A['10_ma']! ? 'e16_beyond' : weak ? 'e16_weak_cap' : loadA > LOAD_A['10_ma']! ? 'e16_ripple_load' : pick(v, 'line') === '60_hz' ? 'e16_ripple_60' : 'e16_ripple_50';
+  return { powered, loadA, capF, weak, lineHz, rippleHz, params, r, capLabel, loadLabel, base, state };
+}
+
+function rippleView(v: BenchValues): Model16 {
+  const c = railCommon(v);
+  const { powered, rippleHz, params, r, capLabel, loadLabel, weak, base } = c;
+  const tEnd = SCOPE_16.divsX * SCOPE_16.timePerDiv;
+  const span = scopeSpan(tEnd);
+  const channel = 'CH1 RAIL, AC';
+  const scopeBase = (vdiv: number) => ({
     coupling: 'AC' as const,
     divsX: SCOPE_16.divsX,
     divsY: SCOPE_16.divsY,
     timePerDiv: SCOPE_16.timePerDiv,
-    voltsPerDiv: SCOPE_16.voltsPerDiv,
+    voltsPerDiv: vdiv,
     timeLabel: fmtSeconds(SCOPE_16.timePerDiv),
-    voltsLabel: fmtVolts(SCOPE_16.voltsPerDiv),
+    voltsLabel: fmtVolts(vdiv),
     tRange: [0, tEnd] as const,
-    vRange: [-half, half] as const,
-  };
-  // KEY: RECT, capacitor, LOAD, SUPPLY, REG, REF, sawtooth trace, P-P, heat mark
-  const keyHere = (trace: boolean) => [true, true, true, false, false, true, trace, trace, false];
-  const sheet = sheet16Ripple({ powered, lineLabel: base.rect.lineLabel, capLabel, loadLabel });
-  const channel = 'CH1 RAIL, AC';
-  const span = scopeSpan(tEnd);
+    vRange: [-(SCOPE_16.divsY / 2) * vdiv, (SCOPE_16.divsY / 2) * vdiv] as const,
+  });
 
   if (!powered) {
     return {
@@ -313,14 +412,15 @@ function rippleView(v: BenchValues): Model16 {
       bezel: [
         { k: 'P-P', v: fmtVolts(0), vA11y: 'no ripple: 0 volts peak to peak' },
         { k: 'FREQ', v: NO_READING, vA11y: 'no ripple, so no ripple frequency' },
-        { k: 'LOAD', v: fmtAmps(0), vA11y: 'no current through the load' },
+        loadCell(false, loadLabel),
       ],
-      summary: `RIPPLE view: the rectified input feeds a ${capLabel} reservoir capacitor and a load set to ${loadLabel}. POWER is OFF, so the scope shows a flat line with no ripple.`,
-      keyHere: keyHere(false),
+      summary: `RIPPLE view: the rectified input feeds a ${base.cap.ratedLabel} reservoir capacitor${weak ? ` worn down to ${capLabel}` : ''} and a load set to ${loadLabel}. POWER is OFF, so the scope shows a flat line with no ripple.`,
+      keyHere: keyRail({ scope: true, trace: false, spectrum: false }),
       scene: {
         ...base,
+        view: 'ripple',
         scope: {
-          ...scopeBase,
+          ...scopeBase(SCOPE_16.voltsPerDiv),
           trace: { t: Array.from({ length: SCOPE_16.points }, (_, i) => (span * i) / (SCOPE_16.points - 1)), v: new Array<number>(SCOPE_16.points).fill(0) },
           samples: new Array<number>(SCOPE_16.points).fill(0),
           channel,
@@ -328,72 +428,101 @@ function rippleView(v: BenchValues): Model16 {
           note: '',
           ppLabel: fmtVolts(0),
           freqLabel: NO_READING,
+          formulaLabel: '',
           rough: false,
           withheld: false,
         },
-        sheet,
-      },
-    };
-  }
-  if (!r.ok) {
-    return {
-      states: ['e16_beyond'],
-      bezel: [
-        { k: 'P-P', v: NO_READING, vA11y: 'no ripple number: the short formula cannot describe this ripple' },
-        { k: 'FREQ', v: NO_READING, vA11y: 'no reading' },
-        { k: 'LOAD', v: NO_READING, vA11y: 'no reading' },
-      ],
-      summary: `RIPPLE view: a worn ${capLabel} reservoir capacitor feeds a load set to ${loadLabel}, with POWER ON. The bench shows no ripple number, because the rail would sag far more than the short formula can describe.`,
-      keyHere: keyHere(false),
-      scene: {
-        ...base,
-        scope: {
-          ...scopeBase,
-          trace: null,
-          samples: [],
-          channel,
-          caption: 'NO RIPPLE NUMBER',
-          note: 'TOO MUCH SAG FOR THE SHORT FORMULA',
-          ppLabel: NO_READING,
-          freqLabel: NO_READING,
-          rough: false,
-          withheld: true,
-        },
-        sheet,
       },
     };
   }
   const wave = rippleWave(params, span, SCOPE_16.points);
   if (!wave.ok) throw new Error(`lesson16Model: rippleWave refused ${wave.reason}`);
+  const vdiv = voltsPerDivFor(wave.acVolts);
   const rough = !r.approximationHolds;
   const pp = fmtVolts(r.reportedVpp);
+  const formula = fmtVolts(r.approxVpp);
   const freq = fmtHertz(rippleHz);
-  const state = weak ? 'e16_weak_cap' : loadA > LOAD_A['10_ma']! ? 'e16_ripple_load' : pick(v, 'line') === '60_hz' ? 'e16_ripple_60' : 'e16_ripple_50';
+  const zoomed = vdiv !== SCOPE_16.voltsPerDiv;
   return {
-    states: [state],
+    states: [c.state],
     bezel: [
-      { k: 'P-P', v: pp, ...(rough ? { sub: 'ROUGH' } : {}), vA11y: `${rough ? 'about ' : ''}${pp} of ripple peak to peak${rough ? ', a rough figure from the short formula' : ''}` },
+      { k: 'P-P', v: pp, vA11y: `${pp} of ripple peak to peak; the short formula predicts ${formula}` },
       { k: 'FREQ', v: freq, vA11y: `the ripple repeats at ${freq}` },
-      { k: 'LOAD', v: loadLabel, vA11y: `${loadLabel} through the load` },
+      loadCell(true, loadLabel),
     ],
-    summary: `RIPPLE view: the rectified input feeds a ${capLabel} reservoir capacitor${weak ? `, worn down from ${base.cap.ratedLabel},` : ''} and a ${loadLabel} load, with POWER ON. The scope on AC coupling shows ${rough ? 'about ' : ''}${pp} of ripple peak to peak${rough ? ', a rough figure from the short formula' : ''}, repeating at ${freq}.`,
-    keyHere: keyHere(true),
+    summary: `RIPPLE view: the rectified input feeds a ${base.cap.ratedLabel} reservoir capacitor${weak ? `, worn down to ${capLabel},` : ''} and a ${loadLabel} load, with POWER ON. The scope on AC coupling reads ${pp} of ripple peak to peak, repeating at ${freq}; the short formula predicts ${formula}${rough ? ', only a rough guide at this size' : ''}.${zoomed ? ` The scope is set to ${fmtVolts(vdiv)} per division so the whole ripple fits on the screen.` : ''}`,
+    keyHere: keyRail({ scope: true, trace: true, spectrum: false }),
     scene: {
       ...base,
+      view: 'ripple',
       scope: {
-        ...scopeBase,
+        ...scopeBase(vdiv),
         trace: { t: wave.t, v: wave.acVolts },
         samples: wave.acVolts,
         channel,
-        caption: rough ? `RIPPLE ABOUT ${pp} P-P, ${freq}` : `RIPPLE ${pp} P-P, ${freq}`,
-        note: rough ? 'ROUGH: THE SHORT FORMULA AT THIS SIZE' : '',
+        caption: `RIPPLE ${pp} P-P, ${freq}`,
+        note: `SHORT FORMULA PREDICTS ${formula}`,
         ppLabel: pp,
         freqLabel: freq,
+        formulaLabel: formula,
         rough,
         withheld: false,
       },
-      sheet,
     },
+  };
+}
+
+const toPeak16 = (l: { hz: number; rmsVolts: number }): SpectrumPeak16 => {
+  const db = tidy(ampToDb(l.rmsVolts));
+  return { hz: l.hz, freqText: fmtHertz(l.hz), rmsVolts: l.rmsVolts, levelText: fmtVolts(l.rmsVolts), db };
+};
+
+function spectrumView16(v: BenchValues): Model16 {
+  const c = railCommon(v);
+  const { powered, params, capLabel, loadLabel, weak, base } = c;
+  const floor = {
+    floorVolts: CASE_C_NOISE_FLOOR_V,
+    floorText: fmtVolts(CASE_C_NOISE_FLOOR_V),
+    floorDb: ampToDb(CASE_C_NOISE_FLOOR_V),
+    floorLine: noiseFloorLine(),
+  };
+  if (!powered) {
+    return {
+      states: ['e16_off'],
+      bezel: [
+        { k: 'PEAKS', v: 'NONE', flex: SPECTRUM_BEZEL_FLEX_16[0], vA11y: 'no peaks above the noise floor' },
+        { k: 'FREQ', v: NO_READING, flex: SPECTRUM_BEZEL_FLEX_16[1], vA11y: 'no line above the noise floor' },
+        loadCell(false, loadLabel, SPECTRUM_BEZEL_FLEX_16[2]),
+      ],
+      summary: `SPECTRUM view: the rectified input feeds a ${base.cap.ratedLabel} reservoir capacitor${weak ? ` worn down to ${capLabel}` : ''} and a load set to ${loadLabel}. POWER is OFF, so the spectrum shows only the noise floor.`,
+      keyHere: keyRail({ scope: false, trace: false, spectrum: true }),
+      scene: { ...base, view: 'spectrum', spectrum: { peaks: [], under: [], runWords: '', ...floor, axis: SPECTRUM_AXIS_16, largest: null } },
+    };
+  }
+  const sp = rippleSpectrum(params);
+  if (!sp.ok) throw new Error(`lesson16Model: rippleSpectrum refused ${sp.reason}`);
+  const peaks = sp.lines.filter((l) => l.rmsVolts > CASE_C_NOISE_FLOOR_V).map(toPeak16);
+  const under = sp.lines.filter((l) => l.rmsVolts > 0 && l.rmsVolts <= CASE_C_NOISE_FLOOR_V).map((l) => ({ hz: l.hz, db: tidy(ampToDb(l.rmsVolts)) }));
+  const largest = peaks.reduce<SpectrumPeak16 | null>((a, b) => (a == null || b.rmsVolts > a.rmsVolts ? b : a), null);
+  const axis = largest && largest.db > SPECTRUM_AXIS_16.maxDb ? { ...SPECTRUM_AXIS_16, maxDb: SPECTRUM_TOP_RAISED_DB } : SPECTRUM_AXIS_16;
+  const cell = peaksCell(peaks.length, largest);
+  const bigText = largest ? largest.levelText : NO_READING;
+  const bigAt = largest ? fmtHertz(largest.hz) : NO_READING;
+  const runWords = largest ? `${peaks.length} PEAKS, LARGEST ${bigText} AT ${bigAt}` : '';
+  // The caption is picked by case (review CG2-B-13 / WK-C-16-03, FX6 round 3): the weak capacitor feeding 100 mA has
+  // its own state, so no caption quotes a number another case shows.
+  const state =
+    c.state === 'e16_ripple_50' || c.state === 'e16_ripple_60' ? 'e16_spectrum' : c.state === 'e16_beyond' ? 'e16_spectrum_huge' : 'e16_spectrum_big';
+  return {
+    states: [state],
+    bezel: [
+      { k: 'PEAKS', v: cell.v, ...(cell.sub ? { sub: cell.sub } : {}), flex: SPECTRUM_BEZEL_FLEX_16[0], vA11y: largest ? `${peaks.length} lines above the noise floor; the largest reads ${bigText} RMS` : 'no peaks above the noise floor' },
+      { k: 'FREQ', v: bigAt, ...(largest ? { sub: 'LARGEST' } : {}), flex: SPECTRUM_BEZEL_FLEX_16[1], vA11y: largest ? `the largest line stands at ${bigAt}, the ripple's own frequency` : 'no line above the noise floor' },
+      loadCell(true, loadLabel, SPECTRUM_BEZEL_FLEX_16[2]),
+    ],
+    summary: `SPECTRUM view: the same rail, a ${base.cap.ratedLabel} reservoir capacitor${weak ? `, worn down to ${capLabel},` : ''} feeding a ${loadLabel} load, with POWER ON. ${peaks.length} lines stand above the noise floor, from ${fmtHertz(peaks[0]?.hz ?? 0)} to ${fmtHertz(peaks[peaks.length - 1]?.hz ?? 0)}; the largest, at ${bigAt}, the ripple's own frequency, reads ${bigText} RMS.${axis.maxDb !== SPECTRUM_AXIS_16.maxDb ? ` The level axis runs up to ${axis.maxDb} dB so the largest line fits.` : ''}`,
+    keyHere: keyRail({ scope: false, trace: false, spectrum: true }),
+    scene: { ...base, view: 'spectrum', spectrum: { peaks, under, runWords, ...floor, axis, largest } },
   };
 }
 
@@ -417,10 +546,10 @@ function regulatorView(v: BenchValues): Model16 {
         { k: 'IN', v: fmtVolts(0), vA11y: '0 volts at the regulator input' },
         { k: 'OUT', v: fmtVolts(0), vA11y: '0 volts at the regulator output' },
         { k: 'HEAT', v: fmtWatts(0), vA11y: 'no heat in the regulator' },
-        { k: 'LOAD', v: fmtAmps(0), vA11y: 'no current through the load' },
+        loadCell(false, loadLabel, REG_LOAD_FLEX),
       ],
       summary: `REGULATOR view: the bench supply, set to ${supply.setLabel}, feeds a ${setLabel} regulator and a load set to ${loadLabel}. POWER is OFF: no input, no output and no heat.`,
-      keyHere: [false, false, true, true, true, true, false, false, false],
+      keyHere: [false, false, true, true, true, true, false, false, false, false, false, false, false],
       scene: {
         view: 'regulator',
         powered,
@@ -443,10 +572,10 @@ function regulatorView(v: BenchValues): Model16 {
       { k: 'IN', v: inLabel, vA11y: `${inLabel} at the regulator input` },
       { k: 'OUT', v: outLabel, vA11y: `${outLabel} at the regulator output${dropout ? `, below its ${setLabel} setting` : ''}` },
       { k: 'HEAT', v: heat, vA11y: `${heat} turned into heat in the regulator` },
-      { k: 'LOAD', v: loadLabel, vA11y: `${loadLabel} through the load` },
+      loadCell(true, loadLabel, REG_LOAD_FLEX),
     ],
     summary: `REGULATOR view: the bench supply feeds ${inLabel} into a ${setLabel} regulator, which feeds a ${loadLabel} load, with POWER ON. The output reads ${outLabel}${dropout ? `, below its ${setLabel} setting: ${inLabel} leaves less than the ${dropoutLabel} of room the regulator needs, which is dropout` : ''}. The regulator turns ${heat} into heat.`,
-    keyHere: [false, false, true, true, true, true, false, false, true],
+    keyHere: [false, false, true, true, true, true, false, false, true, false, false, false, false],
     scene: {
       view: 'regulator',
       powered,
@@ -461,5 +590,5 @@ function regulatorView(v: BenchValues): Model16 {
 
 /** Settings to what the page shows. Total and pure. */
 export function model16(v: BenchValues): Model16 {
-  return inRegulator(v) ? regulatorView(v) : rippleView(v);
+  return inRegulator(v) ? regulatorView(v) : inSpectrum(v) ? spectrumView16(v) : rippleView(v);
 }

@@ -65,6 +65,7 @@ export const CASE_A: CaseDef = {
     'Each job brings a customer’s XLR microphone cable with three conductors (three wires inside, one for each of pins 1, 2 and 3). The cable is unplugged at both ends and connected to nothing.',
     'This bench is a model: the meter and the cable are simulated, and every reading comes from the model.',
     'A diagnosis counts only when the service record holds the readings behind it: continuity (an unbroken path from one end to the other) for all three conductors, and isolation (no path) between each pair of pins.',
+    'SHOULD, beside each reading, is what a working cable reads at the same spot.',
     'There is no timer, and you can retake the case as often as you like.',
   ],
   figure: {
@@ -86,7 +87,7 @@ export const CASE_A: CaseDef = {
     ],
   },
   model:
-    'MODEL: an ideal meter and a simple cable; in this model a good conductor reads 0.3 Ω from end to end, a stray strand of wire between two pins reads 0.2 Ω, and a break reads OL. A real cable and a real meter read a little differently.',
+    'MODEL: an ideal meter and a simple cable; in this model a good conductor reads 0.3 Ω from end to end, a stray strand of wire between two pins reads 0.2 Ω, and a break reads OL. A wire that breaks when the cable is bent reads OL here for as long as it is bent; a real one often flickers between OL and a low reading as the cable moves. A real cable and a real meter read a little differently.',
   controls: [
     { id: 'job', label: 'JOB', range: 'JOB 1 / JOB 2 / JOB 3', note: 'Picks which customer’s cable is on the bench.' },
     {
@@ -132,7 +133,7 @@ export const CASE_A: CaseDef = {
       },
       {
         id: 'ca_hz_go',
-        text: 'Look at both connectors and confirm that each end is unplugged from everything. Nothing in the report shows a hazard, so go on with the readings.',
+        text: 'Confirm that both ends are unplugged from everything. The report shows no hazard, so go on with the readings.',
         why: 'Right. Ω and BEEP readings are only for a circuit with no power on it. Looking at both ends confirms that nothing powered is still connected, and nothing in the report, such as smoke, a burning smell or a shock, says to stop.',
       },
       {
@@ -230,34 +231,34 @@ export const CASE_A: CaseDef = {
     },
     {
       id: 'ca_dx_shield',
-      text: 'Pin 1, the shield, is open.',
+      text: 'Pin 1, the shield, is open: its wire has a break between end A and end B.',
       why: 'This fits only a record where pin 1 reads OL from end A to end B. A good pin 1 reading says nothing about pin 2 and pin 3: each conductor needs its own reading.',
     },
   ],
   actions: [
     {
       id: 'ca_act_fix2',
-      text: 'Open both connectors, find where the pin 2 wire has come off its pin, solder it back on, close the strain relief, then retest.',
-      why: 'This fits a record where pin 2 reads OL from end to end and nothing else is wrong. The break could be at either end, so both connectors are opened and looked at before anything is soldered.',
+      text: 'Open both connectors to find the pin 2 break. Solder the wire back on where it came off its pin, or replace the cable if both joints are good, then retest.',
+      why: 'This fits a record where pin 2 reads OL from end to end and nothing else is wrong. The break could be at either end, so both connectors are opened and looked at before anything is soldered. If both joints are good, the break is inside the cable.',
     },
     {
       id: 'ca_act_clear23',
-      text: 'Open both connectors, remove the stray strand of wire joining pin 2 and pin 3, check that every joint stands clear of its neighbors, close the strain relief, then retest.',
+      text: 'Open both connectors, remove the stray strand joining pin 2 and pin 3, check that every joint stands clear of its neighbors, then retest.',
       why: 'This fits a record where pin 2 to pin 3 reads a low resistance at end A while every conductor reads 0.3 Ω from end to end. Removing what joins the two pins brings that isolation reading back to OL.',
     },
     {
       id: 'ca_act_fix3',
-      text: 'Re-terminate pin 3 at end A (cut back to undamaged wire and solder it to its pin again), tighten the strain relief clamp onto the jacket, then retest.',
-      why: 'This fits a record where pin 3 opens only when the cable is bent at end A. A wire that cracks next to its joint usually does so because the clamp let the cable bend there, so the clamp is fixed along with the joint.',
+      text: 'Cut the cable back at end A past the bent length, solder all three wires to their pins again, tighten the strain relief clamp onto the jacket, then retest.',
+      why: 'This fits a record where pin 3 opens only when the cable is bent at end A. A wire that cracks next to its joint usually does so because the clamp let the cable bend there, so the clamp is fixed along with the joint. The other two wires were bent at the same spot, so all three are soldered again.',
     },
     {
       id: 'ca_act_fix1',
-      text: 'Solder pin 1, the shield, again at both ends, then retest.',
-      why: 'This fits only a record where pin 1 reads OL from end to end. Work on pin 1 does nothing for a fault on pin 2 or pin 3.',
+      text: 'Open both connectors, solder pin 1, the shield, again at both ends, check that each joint is bright and solid, then retest.',
+      why: 'This fits a record where pin 1 reads OL from end to end, but only if the break is at a joint: a break inside the cable needs a new cable. Work on pin 1 does nothing for a fault on pin 2 or pin 3.',
     },
     {
       id: 'ca_act_nothing',
-      text: 'The cable is fine: replace nothing and hand it back.',
+      text: 'The cable is fine: replace nothing, and hand it back to the customer with the readings in the service record.',
       why: 'This fits only a record where every conductor reads 0.3 Ω, every isolation reading is OL, and pin 3 holds steady when the cable is bent at either end. Any OL on a conductor, or any low reading between two pins, means the cable has a fault.',
     },
   ],
@@ -273,7 +274,7 @@ export const CASE_A: CaseDef = {
       actionId: 'ca_act_fix2',
       verify: ['ca_c1', 'ca_c2', 'ca_c3', 'ca_i12', 'ca_i13', 'ca_i23', 'ca_sr_a', 'ca_sr_b'],
       debrief:
-        'The customer heard very little sound from a mic on this cable. Pin 2 read OL from end A to end B, while pin 1 and pin 3 read 0.3 Ω and all three isolation readings at end A read OL. The pin 2 wire had come off its pin at end B. You soldered the pin 2 wire back on and closed the strain relief. Pin 2 now reads 0.3 Ω from end to end, the isolation readings still read OL, and both clamps grip the jacket.',
+        'The customer heard very little sound from a mic on this cable. Pin 2 read OL from end A to end B, while pin 1 and pin 3 read 0.3 Ω and all three isolation readings at end A read OL. Opening both connectors showed that the pin 2 wire had come off its pin at end B. You soldered the pin 2 wire back on and closed the strain relief. Pin 2 now reads 0.3 Ω from end to end, the isolation readings still read OL, and both clamps grip the jacket.',
     },
     {
       id: 'ca_job_2',
@@ -294,14 +295,14 @@ export const CASE_A: CaseDef = {
       symptom:
         'A customer says the sound from a mic on this cable crackles and cuts out when someone moves the cable.',
       faultId: 'ca_intermittent_pin3',
-      required: ['ca_c1', 'ca_c2', 'ca_c3', 'ca_i12', 'ca_i13', 'ca_i23', 'ca_c3_bend_a', 'ca_c3_bend_b'],
+      required: ['ca_c1', 'ca_c2', 'ca_c3', 'ca_i12', 'ca_i13', 'ca_i23', 'ca_c3_bend_a', 'ca_c3_bend_b', 'ca_sr_a', 'ca_sr_b'],
       diagnosisId: 'ca_dx_int3',
       actionId: 'ca_act_fix3',
       verify: [
         'ca_c1', 'ca_c2', 'ca_c3', 'ca_i12', 'ca_i13', 'ca_i23', 'ca_c3_bend_a', 'ca_c3_bend_b', 'ca_sr_a', 'ca_sr_b',
       ],
       debrief:
-        'The customer heard crackles and dropouts when the cable moved. With the cable still, every reading was normal; bent at end A, pin 3 read OL, and bent at end B, pin 3 stayed at 0.3 Ω. The pin 3 wire was cracked next to its joint at end A, where a loose clamp let the cable bend. You re-terminated pin 3 at end A and tightened the clamp onto the jacket. Pin 3 now reads 0.3 Ω bent at either end, the isolation readings read OL, and both clamps grip the jacket.',
+        'The customer heard crackles and dropouts when the cable moved. With the cable still, every reading was normal; bent at end A, pin 3 read OL, and bent at end B, pin 3 stayed at 0.3 Ω. With the cable bent, the jacket slid in end A’s clamp, while end B’s clamp gripped it. The pin 3 wire was cracked next to its joint at end A, where the loose clamp let the cable bend. You cut the cable back at end A past the bent length, soldered all three wires to their pins again and tightened the clamp onto the jacket. Pin 3 now reads 0.3 Ω bent at either end, the isolation readings read OL, and both clamps grip the jacket.',
     },
   ],
   takeaway:

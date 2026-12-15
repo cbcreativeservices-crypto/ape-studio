@@ -47,7 +47,7 @@ function drawingPanel(s: Scene06): BenchPanel {
       const hs = drawingHeights06(h);
       return (
         <View style={{ width: w, height: h }}>
-          <ScopePanel w={w} h={hs.scope} ts={ts} traces={sp.traces} timePerDiv={sp.timePerDiv} caption={sp.caption} />
+          <ScopePanel w={w} h={hs.scope} ts={ts} traces={sp.traces} timePerDiv={sp.timePerDiv} timeBaseText={sp.timeBaseText} caption={sp.caption} />
           <SchematicPanel w={w} h={hs.sheet} ts={ts} sheet={s.sheet} />
         </View>
       );

@@ -7,8 +7,13 @@
  * Every level comes from chain.ts `chainLevels` (the lesson's chain: one
  * fifth, gain 2, gain 4 when wrong, output gain 1, 4.5 V resting level) and is
  * shown through scope.ts `scopeView` / `scopeTrace` (AC coupled, ×1, 0.2 ms
- * per division, VOLTS / DIV picked per test point so the HEALTHY wave is 4
- * divisions tall). The evidence rule is chain.ts `provenFault`.
+ * per division, VOLTS / DIV picked per test point so that TWICE the healthy
+ * peak stays well inside the screen: JOB 3's gain of 4 never reaches the
+ * frame and never looks clipped; review EX-B-013, FX-2 2026-12-15). The
+ * evidence rule is chain.ts `provenFault`.
+ * GAIN FROM TPn is a two-point measurement: it shows a number only when the
+ * present job's record holds a SCOPE reading, with the present wave, at the
+ * test point before (review EX-B-012).
  *   JOB 1 = open path inside the output stage (chainLevels 'open_path',
  *           'tp3_tp4'); JOB 2 = no fault; JOB 3 = wrong gain (gain 4).
  *
@@ -121,10 +126,11 @@ function levels(job: string, wave: Wave, healthy = false): ChainLevels {
   return c;
 }
 
-/** VOLTS / DIV per test point: the smallest step that keeps the healthy wave's peak within 2 divisions. */
+/** VOLTS / DIV per test point: the smallest step that keeps TWICE the healthy wave's peak under 4 divisions (the
+ *  screen's edge), so a gain of 4 where 2 is predicted still sits clear of the frame (1 V, 200 mV, 500 mV, 500 mV). */
 export function voltsPerDiv07(tp: TestPoint): number {
   const peak = levels('2', 'square', true).points[tp].peak;
-  return VOLTS_DIV_STEPS_V.find((s) => peak / s <= 2 + 1e-9) ?? VOLTS_DIV_STEPS_V.at(-1)!;
+  return VOLTS_DIV_STEPS_V.find((s) => (2 * peak) / s < 4 - 1e-9) ?? VOLTS_DIV_STEPS_V.at(-1)!;
 }
 
 function scopeAt(job: string, wave: Wave, tp: TestPoint) {
@@ -186,7 +192,8 @@ export function settle07(next: BenchValues, changed: string): BenchValues {
   const key = `seen_${job}`;
   const tokens = seenTokens(out, job);
   const tok = tokenOf(out);
-  if (!tokens.includes(tok)) out[key] = [...tokens, tok].join(',');
+  // A reading taken again moves to the newest place, so the record's "newest first" holds for a repeat (walk WK3-A-7-01).
+  out[key] = [...tokens.filter((t) => t !== tok), tok].join(',');
   if (changed === 'found') out.verdict = pick(out, 'found') === 'none' ? '' : verdictFor(out, pick(out, 'found'));
   return out;
 }
@@ -264,9 +271,13 @@ const ANSWER_WORDS: Readonly<Record<string, string>> = {
   no_fault: 'no fault',
 };
 
-function readingState(job: string, tp: TestPoint, tool: string, wave: Wave): string {
+/** `readBefore`: the test point just before `tp` has been read on the scope with this wave in this job. Without it
+ *  a caption that compares the two would state a comparison the learner has not made (walk WK2-A-7-04), and the
+ *  GAIN FROM cell's "—" needs its reason in words on screen (WK2-A-7-03): e07_tp_alone says both. */
+function readingState(job: string, tp: TestPoint, tool: string, wave: Wave, readBefore: boolean): string {
   if (tool !== 'scope') return 'e07_meter_dc';
   if (tp === 'tp1') return wave === 'square' ? 'e07_tp1_square' : 'e07_tp1_sine';
+  if (!readBefore) return 'e07_tp_alone';
   if (tp === 'tp2') return 'e07_tp2';
   if (tp === 'tp3') return job === '3' ? 'e07_tp3_high' : 'e07_tp3_ok';
   return job === '1' ? 'e07_tp4_open' : job === '3' ? 'e07_tp4_high' : 'e07_tp4_ok';
@@ -304,7 +315,8 @@ export function model07(v: BenchValues): Model07 {
   if (found && found !== 'none' && verdict) {
     states.push(verdict === 'not_enough' ? 'e07_not_enough' : verdict === 'wrong' ? 'e07_found_wrong' : job === '2' ? 'e07_no_fault_right' : 'e07_found_right');
   }
-  states.push(readingState(job, tp, tool, wave));
+  const tpBefore = tp === 'tp1' ? null : TEST_POINTS[TEST_POINTS.indexOf(tp) - 1]!;
+  states.push(readingState(job, tp, tool, wave, tpBefore === null || seenTokens(v, job).includes(`${tpBefore}.scope.${wave}`)));
 
   const bezel: BezelItem[] = [{ k: 'TP', v: TP_LABEL[tp], vA11y: `Probe on test point ${tp.slice(2)}`, flex: BEZEL_FLEX_07.tp }];
   let meter: Scene07['meter'];
@@ -319,11 +331,14 @@ export function model07(v: BenchValues): Model07 {
     bezel.push({ k: 'RMS', v: rms, vA11y: `RMS ${spoken(rms)}`, flex: BEZEL_FLEX_07.level }, { k: 'PEAK', v: peak, vA11y: `Peak ${spoken(peak)}`, flex: BEZEL_FLEX_07.level });
     if (tp !== 'tp1') {
       // The level change from the test point before this one to this one, the same way (RMS) at both: a
-      // two-point measurement of the stage between them.
+      // two-point measurement of the stage between them. Only once that test point has been read on the scope with
+      // the present wave in this job (EX-B-012): a one-probe scope cannot give a ratio to a point it has not read.
       const before = TEST_POINTS[TEST_POINTS.indexOf(tp) - 1]!;
+      const readBefore = seenTokens(v, job).includes(`${before}.scope.${wave}`);
       const g = levelChange(actual.points[before].rms, actual.points[tp].rms);
-      const gain = g.ok && g.db !== null ? fmtDb(g.db) : NO_READING;
-      bezel.push({ k: `GAIN FROM ${TP_LABEL[before]}`, kNarrow: 'GAIN', flex: BEZEL_FLEX_07.gain, v: gain, vA11y: `Gain from test point ${before.slice(2)} to test point ${tp.slice(2)}: ${gain === NO_READING ? 'no reading, no signal arrives' : spoken(gain)}` });
+      const gain = readBefore && g.ok && g.db !== null ? fmtDb(g.db) : NO_READING;
+      const why = !readBefore ? `no reading, read test point ${before.slice(2)} on the scope with this wave first` : 'no reading, no signal arrives';
+      bezel.push({ k: `GAIN FROM ${TP_LABEL[before]}`, kNarrow: 'GAIN', flex: BEZEL_FLEX_07.gain, v: gain, vA11y: `Gain from test point ${before.slice(2)} to test point ${tp.slice(2)}: ${gain === NO_READING ? why : spoken(gain)}` });
     }
     scope = {
       timePerDiv: `${sig(TIME_DIV_07 * 1e3)} ms`,
@@ -347,8 +362,8 @@ export function model07(v: BenchValues): Model07 {
   }
 
   // The reading on the screen now is a reading taken (START shows one before any change).
-  const taken = seenTokens(v, job);
-  if (!taken.includes(tokenOf(v))) taken.push(tokenOf(v));
+  const taken = seenTokens(v, job).filter((t) => t !== tokenOf(v));
+  taken.push(tokenOf(v));
   const record = taken.map((t) => rowOf(job, t));
   const scene: Scene07 = {
     job,

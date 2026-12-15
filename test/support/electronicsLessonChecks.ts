@@ -118,7 +118,12 @@ export function lessonProblems(l: ElectronicsLessonDef): string[] {
   // The guide's words: anchors, budgets, coverage, card steps.
   const covered = new Set<string>();
   if (l.tour.length < 2 || l.tour.length > 6) out.push(`${l.id}: 2–6 tour stops (has ${l.tour.length})`);
-  if (l.walkthrough.length < 3 || l.walkthrough.length > 7) out.push(`${l.id}: 3–7 guide steps (has ${l.walkthrough.length})`);
+  // Step budget (raised 2026-12-15 after the expert + cognitive review): a guide must reach every idea its lesson's
+  // points and quick checks lean on, and a new fact gets its own step, never a cut-down line. A bench or cards lesson
+  // may run to 12 steps (Lesson 5: 16); Lesson 20 walks one whole job to PASSED (hazard, readings logged, diagnosis, action, retest).
+  // Lesson 5 teaches three meter functions and the cable test, one tap per step: 16.
+  const maxSteps = l.num === 20 ? 20 : l.num === 5 ? 16 : 12;
+  if (l.walkthrough.length < 3 || l.walkthrough.length > maxSteps) out.push(`${l.id}: 3–${maxSteps} guide steps (has ${l.walkthrough.length})`);
   const seen = new Set<string>();
   for (const s of [...l.tour, ...l.walkthrough]) {
     if (!ID.test(s.id)) out.push(`${l.id}: guide id ${s.id}`);

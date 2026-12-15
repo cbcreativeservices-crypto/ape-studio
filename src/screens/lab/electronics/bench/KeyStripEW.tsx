@@ -6,6 +6,7 @@
  * same on purpose: the header, the swatch box, the dimmer line for a mark that is not in the picture on screen,
  * the scroll inside the display with ▼ MORE and END OF THE KEY.
  */
+import { useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Canvas, Group, Line, Rect, vec } from '@shopify/react-native-skia';
 import { colors, fonts } from '../../../../theme/tokens';
@@ -30,6 +31,8 @@ export function KeyStripEW({
   items: readonly string[];
   cells: readonly KeyCellSpec[];
 }) {
+  // True once the key has been scrolled to its last line (only used when the key scrolls).
+  const [atEnd, setAtEnd] = useState(false);
   const label = `Key: ${items.join('; ')}.`;
   // A line the layout gave n lines may shrink a little before it would ever be cut, never under 9 pt.
   const shrink = Math.min(1, Math.ceil((MIN_DISPLAY_PT / layout.fs) * 1000) / 1000);
@@ -78,13 +81,28 @@ export function KeyStripEW({
     // The key is taller than its share of the display: it scrolls INSIDE the display, every line still there.
     return (
       <View style={{ width: w, height: shown }} accessible accessibilityRole="text" accessibilityLabel={label}>
-        <ScrollView style={{ width: w, height: shown }} nestedScrollEnabled showsVerticalScrollIndicator persistentScrollbar>
+        <ScrollView
+          style={{ width: w, height: shown }}
+          nestedScrollEnabled
+          showsVerticalScrollIndicator
+          persistentScrollbar
+          scrollEventThrottle={32}
+          onContentSizeChange={() => setAtEnd(false)}
+          onScroll={(e) => {
+            const n = e.nativeEvent;
+            setAtEnd(n.contentOffset.y + n.layoutMeasurement.height >= n.contentSize.height - 1);
+          }}
+        >
           {body}
           <Text style={[styles.keyEnd, { fontSize: 9.5 * ts, paddingLeft: 8 * ts }]}>END OF THE KEY</Text>
         </ScrollView>
-        <View pointerEvents="none" style={styles.moreTag}>
-          <Text style={[styles.moreText, { fontSize: 9.5 * ts }]}>▼ MORE</Text>
-        </View>
+        {/* ▼ MORE says there is more key below. At the end of the key it would be false, so it goes (seen on screen
+            2026-12-15: both "END OF THE KEY" and "▼ MORE" on one row). */}
+        {atEnd ? null : (
+          <View pointerEvents="none" style={styles.moreTag}>
+            <Text style={[styles.moreText, { fontSize: 9.5 * ts }]}>▼ MORE</Text>
+          </View>
+        )}
       </View>
     );
   }

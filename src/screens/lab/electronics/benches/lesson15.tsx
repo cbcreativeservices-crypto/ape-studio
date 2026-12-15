@@ -6,13 +6,14 @@
  * One drawing panel, `ew.15.drawing` (lesson15Layout.ts shares the height out):
  *   VIEW SUMMING       the schematic (IN 1 and IN 2, each through 10 kΩ to the SUM point, the op-amp with RF, OUT,
  *                      REF) over the scope (CH1 IN 1 yellow 'a', CH2 IN 2 cyan 'b', CH3 OUT violet 'c');
- *   VIEW DIFFERENTIAL  the schematic (HOT and COLD into a four-resistor differential receiver, the NOISE sources in
+ *   VIEW BALANCED  the schematic (HOT and COLD into a four-resistor differential receiver, the NOISE sources in
  *                      series when NOISE is on) over the scope (CH1 HOT, CH2 COLD, CH3 OUT);
  *   VIEW LOADING       the schematic (the PICKUP frame: its source and RS; BUF when BUFFER is IN; RIN; REF).
  * The KEY's marks are the kits' own swatches, the same marks the drawing uses.
  */
 import { View } from 'react-native';
 import { ScopePanel } from '../art/panels/ScopePanel';
+import { panelSwatch } from '../art/panels/swatches';
 import { SchematicPanel } from '../art/schematic/SchematicPanel';
 import { keySwatch } from '../art/schematic/symbols';
 import type { BenchPanel, KeyCell, LessonBench } from '../bench/benchTypes';
@@ -33,6 +34,12 @@ const KEY_CELLS_15: readonly KeyCell[] = [
   keySwatch('resistor'),
   keySwatch('opamp'),
   keySwatch('reference'),
+  keySwatch('wire_live'),
+  keySwatch('tag_volts'),
+  panelSwatch('trace_a'),
+  panelSwatch('zero_marker'),
+  keySwatch('frame'),
+  keySwatch('terminal'),
 ];
 
 function drawingPanel(s: Scene15): BenchPanel {

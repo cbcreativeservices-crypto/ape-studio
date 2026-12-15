@@ -124,7 +124,7 @@ describe('4. every setting a step counts, keeps or needs is one its page reports
       const names = new Set<string>(
         L.interaction.kind === 'cards'
           ? [...L.interaction.cards.map((c: AnyRec) => String(c.id)), 'picks']
-          : [...controlsOf(n).map((c) => String(c.id)), 'state', 'picks', ...(n === 20 ? ['stage'] : ['refused'])],
+          : [...controlsOf(n).map((c) => String(c.id)), 'state', 'picks', ...(n === 20 ? ['stage', 'track'] : ['refused'])],
       );
       const w = ELECTRONICS_WALKS[n];
       const rules = [

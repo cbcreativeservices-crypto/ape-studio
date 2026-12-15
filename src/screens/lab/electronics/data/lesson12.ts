@@ -24,9 +24,11 @@
  *     ripple's size, and none points at Lesson 16 for it (Lesson 16's healthy
  *     reservoir is 1000 µF).
  *
- * POWER OFF with CAPACITOR IN: the capacitor drains through the load (time not
- * modeled); both scope traces show 0 V and the e12_off caption says why. A newly
- * fitted capacitor starts empty.
+ * POWER OFF: e12_off on VIEW LED, e12_off_rectifier on VIEW RECTIFIER (FX4,
+ * CG-3-009: each caption speaks only of the circuit on screen). With CAPACITOR IN
+ * the capacitor drains through the load (time not modeled); both scope traces
+ * show 0 V and the e12_off_rectifier caption says why. A newly fitted capacitor
+ * starts empty.
  *
  * Refusals: RESISTOR NONE is ALWAYS refused (the bench powers neither circuit
  * while it is picked, and the drawing keeps the 330 Ω resistor in place;
@@ -64,42 +66,42 @@ export const LESSON_12: ElectronicsLessonDef = {
   points: [
     'A diode lets current through in one direction, called forward, and blocks it in the other, called reverse. Its forward voltage, the drop across it while it conducts, depends on the part, the current and the temperature: no single value fits every diode.',
     'An LED is a diode that gives off light. Once it conducts, a little more voltage makes its current rise steeply, so a series resistor sets the current: (5 V − 2 V) ÷ 330 Ω = 9.091 mA, with 27.27 mW of heat in the resistor.',
-    'A rectifier turns AC into current that flows one way. Half-wave passes one half of each cycle, so its pulses repeat at the line frequency. A full-wave bridge turns both halves the same way, so its pulses repeat at twice the line frequency: 100 Hz from 50 Hz, 120 Hz from 60 Hz.',
+    'A rectifier turns AC into current that flows one way. Half-wave passes one half of each cycle, so its pulses repeat at the line frequency (the frequency wall power runs at, 50 or 60 Hz; this bench’s AC source runs at either). A full-wave bridge turns both halves the same way, so its pulses repeat at twice the line frequency: 100 Hz from 50 Hz, 120 Hz from 60 Hz.',
     'In a bridge the current passes through two diodes at a time, so the output peak is lower than the source’s peak by two diode drops. A smoothing capacitor turns the pulses into direct current (DC) with a small ripple (a leftover rise and fall in the voltage). On this bench a 100 µF capacitor feeds a 1 kΩ load; a bigger capacitor, or a load that draws less current, leaves a smaller ripple.',
-    'Diodes also protect circuits. A diode in series with a supply blocks current if the supply is connected backwards, and diodes across an input can clip (cut off) a signal that swings too far.',
+    'Diodes also protect circuits. A diode in series with a supply blocks current if the supply is connected backwards, and diodes across an input can clip (flatten) a signal that swings too far.',
   ],
   figure: {
     caption:
-      'Two circuits on one bench. VIEW LED shows a 5 V supply, a 330 Ω resistor and an LED. VIEW RECTIFIER shows an isolated 6 V AC source, one diode or a bridge of four, a 1 kΩ load and an optional 100 µF smoothing capacitor, with a scope showing the source and the output voltage over time.',
+      'Two circuits on one bench. VIEW LED shows a 5 V supply, a 330 Ω resistor and an LED. VIEW RECTIFIER shows an AC source of 6 V peak, isolated (no wire joins it to wall power), one diode or a bridge of four, a 1 kΩ load and an optional 100 µF smoothing capacitor, with a scope showing the source and the output voltage over time.',
     key: [
       'Triangle against a bar: a diode; current flows the way the triangle points',
       'Diode symbol with two small arrows: the LED',
       'Zigzag: a resistor',
       'Circle with + and −: the 5 V supply',
-      'Circle with a wave: the isolated 6 V AC source',
+      'Circle with a wave: the isolated AC source, 6 V peak',
       'Four diodes in two columns: the bridge rectifier (FULL-WAVE)',
       'Two plates, one curved: the smoothing capacitor; the curved plate is its − side',
       'Small rings marked + and −: the rectifier’s output and its polarity',
       'REF: the reference point (0 V) of each circuit',
       'Arrows on a wire: the way the current flows',
-      'CH1 SOURCE: the 6 V AC source over time',
+      'CH1 SOURCE: the AC source over time',
       'CH2 OUT: the output across the load over time',
       'Flags 1 and 2: where 0 V sits for CH1 and CH2',
     ],
   },
   model:
-    'MODEL: each diode is a fixed voltage drop one way and an open switch the other way; the LED drops 2 V; the rectifier runs from an isolated 6 V AC source (6 V peak), never from wall power.',
+    'MODEL: each diode is a fixed voltage drop one way and an open switch the other way; the LED drops 2 V; the rectifier runs from an isolated AC source of 6 V peak, never from wall power. On FULL-WAVE, CH1 shows the source as if it were measured on its own. On a real scope the two probes’ 0 V clips are joined inside the scope, so with one clip on the bridge’s input and the other on its − output, the scope itself would join those two points and short one of the bridge’s diodes.',
   interaction: {
     kind: 'simulator',
     unit: 'e12_diodes',
     intro:
-      'This bench holds two circuits: an LED with its resistor, and a rectifier fed by an isolated 6 V AC source. Light the LED, see why the bench will not build it without a resistor, then turn AC into DC one step at a time.',
+      'This bench holds two circuits: an LED with its resistor, and a rectifier fed by an isolated AC source of 6 V peak. See why the bench will not build an LED circuit without a resistor, light the LED, then turn AC into DC one step at a time.',
     controls: [
       {
         id: 'power',
         label: 'POWER',
         range: 'OFF / ON',
-        note: 'Turns on both bench sources: the 5 V supply for the LED and the isolated 6 V AC source for the rectifier.',
+        note: 'Turns on both bench sources: the 5 V supply for the LED and the isolated AC source (6 V peak) for the rectifier.',
       },
       { id: 'view', label: 'VIEW', range: 'LED / RECTIFIER', note: 'Which of the two circuits the drawing and readouts show.' },
       {
@@ -129,7 +131,13 @@ export const LESSON_12: ElectronicsLessonDef = {
       },
     ],
     states: [
-      { id: 'e12_off', label: 'POWER OFF', caption: 'Both sources are off. The LED is dark. In the rectifier view, any charge left in the capacitor drains through the load, and both scope traces sit flat at 0 V.' },
+      { id: 'e12_off', label: 'POWER OFF', caption: 'POWER is OFF, so both bench sources are off. The LED is dark, and I reads 0 mA.' },
+      {
+        id: 'e12_off_rectifier',
+        label: 'POWER OFF, rectifier',
+        caption:
+          'POWER is OFF, so both bench sources are off. Both scope traces sit flat at 0 V, and PEAK reads 0 V. A capacitor left IN holds no charge here: it has drained through the load.',
+      },
       {
         id: 'e12_led_lit',
         label: 'LED fitted the right way',
@@ -151,13 +159,13 @@ export const LESSON_12: ElectronicsLessonDef = {
         id: 'e12_half_wave',
         label: 'Half-wave',
         caption:
-          'One diode passes the positive half of each cycle and blocks the negative half. RATE matches LINE: 60 Hz at LINE 60 Hz, 50 Hz at LINE 50 Hz. In this model PEAK is one diode drop below 6 V.',
+          'One diode passes the positive half of each cycle and blocks the negative half. RATE matches LINE: 60 Hz at LINE 60 Hz, 50 Hz at LINE 50 Hz. In this model PEAK is one diode drop below the source’s 6 V peak.',
       },
       {
         id: 'e12_full_wave',
         label: 'Full-wave bridge',
         caption:
-          'The bridge turns both halves of each cycle the same way, so RATE is twice LINE: 120 Hz from 60 Hz, 100 Hz from 50 Hz. The current passes through two diodes at a time, so in this model PEAK is two diode drops below 6 V.',
+          'The bridge turns both halves of each cycle the same way, so RATE is twice LINE: 120 Hz from 60 Hz, 100 Hz from 50 Hz. The current passes through two diodes at a time, so in this model PEAK is two diode drops below the source’s 6 V peak.',
       },
       {
         id: 'e12_full_wave_smoothed',
@@ -185,8 +193,8 @@ export const LESSON_12: ElectronicsLessonDef = {
         },
         {
           id: 'b_9',
-          text: '9.091 mA: (5 V − 2 V) ÷ 330 Ω.',
-          why: 'Right. The LED takes 2 V, the resistor has the other 3 V, and Ohm’s law gives the current through both.',
+          text: '9.091 mA: 3 V ÷ 330 Ω.',
+          why: 'Right. The LED takes 2 V of the 5 V, the resistor has the other 3 V, and Ohm’s law gives the current through both: (5 V − 2 V) ÷ 330 Ω.',
         },
         {
           id: 'c_6',
@@ -212,8 +220,8 @@ export const LESSON_12: ElectronicsLessonDef = {
         },
         {
           id: 'c_30',
-          text: '30 times a second, 30 Hz.',
-          why: 'Rectifying never makes fewer pulses than the source has cycles. A bridge gives two pulses per cycle: 120 Hz.',
+          text: '240 times a second, 240 Hz.',
+          why: 'Four diodes do not make four pulses: they work in pairs, one pair for each half of the cycle. That makes two pulses per cycle: 2 × 60 Hz = 120 Hz.',
         },
       ],
       correctId: 'a_120',
@@ -224,7 +232,7 @@ export const LESSON_12: ElectronicsLessonDef = {
       choices: [
         {
           id: 'a_fixed',
-          text: 'That is right: 0.7 V is a fixed property of every diode.',
+          text: 'That is right: every diode drops exactly 0.7 V, at any current.',
           why: 'A diode’s forward voltage changes with the type of diode, its current and its temperature. No single figure fits every diode.',
         },
         {
@@ -234,8 +242,8 @@ export const LESSON_12: ElectronicsLessonDef = {
         },
         {
           id: 'c_depends',
-          text: 'The forward voltage depends on the part, its current and its temperature; 0.7 V is only a rough figure for some silicon diodes.',
-          why: 'Right. A model may assume a fixed drop to keep the numbers simple, and it should say so. The part’s data sheet gives the real figure.',
+          text: 'The drop depends on the diode, its current and its temperature.',
+          why: 'Right. 0.7 V is only a rough figure for some silicon diodes. A model may assume a fixed drop to keep the numbers simple, and it should say so. The part’s data sheet gives the real figure.',
         },
       ],
       correctId: 'c_depends',
@@ -262,7 +270,7 @@ export const LESSON_12: ElectronicsLessonDef = {
     {
       title: 'Wall power rectifiers are not on this bench',
       body: [
-        'Power supplies in real equipment rectify wall power, or the output of a transformer connected to wall power. That work involves voltages that can injure people, so this bench uses only an isolated 6 V AC source. Lesson 16 follows the smoothed output into a regulated supply.',
+        'Power supplies in real equipment rectify wall power, or the output of a transformer connected to wall power. That work involves voltages that can injure people, so this bench uses only an isolated AC source of 6 V peak. Lesson 16 follows the smoothed output into a regulated supply.',
       ],
     },
   ],
@@ -270,7 +278,7 @@ export const LESSON_12: ElectronicsLessonDef = {
     {
       id: 't_drawing',
       anchor: 'ew.12.drawing',
-      says: 'Two circuits share this bench: a 5 volt (V) supply, a 330 ohm (Ω) resistor and an LED (light-emitting diode), and an isolated 6 V alternating current (AC) source feeding a rectifier.',
+      says: 'Two circuits share this bench: a 5 volt (V) supply, a 330 ohm (Ω) resistor and an LED (light-emitting diode), and an isolated alternating current (AC) source of 6 V peak feeding a rectifier.',
     },
     {
       id: 't_key',
@@ -294,7 +302,7 @@ export const LESSON_12: ElectronicsLessonDef = {
       id: 'resistor_none',
       anchor: ['ew.12.resistor', 'ew.12.drawing'],
       do: 'Tap RESISTOR and pick NONE.',
-      notice: 'The bench refuses: with no resistor, nothing would limit the LED’s current. The 330 Ω resistor stays in the circuit.',
+      notice: 'The RESISTOR key reads NONE, but the bench refuses it: with no resistor, nothing would limit the LED’s current. The drawing keeps the 330 Ω resistor, and the readouts show no reading.',
       why: 'Once an LED conducts, a little more voltage makes its current rise steeply. The series resistor sets the current; without it the LED and the supply can be damaged.',
       target: { control: 'state', value: 'e12_refused_no_resistor' },
     },
@@ -318,8 +326,8 @@ export const LESSON_12: ElectronicsLessonDef = {
       id: 'line_50',
       anchor: ['ew.12.line', 'ew.12.readouts'],
       do: 'Tap LINE and pick 50 Hz.',
-      notice: 'RATE reads 50 Hz: one pulse for each cycle of the source, as at LINE 60 Hz.',
-      why: 'Wall power runs at 60 Hz in the US and at 50 Hz in many other regions. This bench source is an isolated 6 V model at either frequency, never wall power.',
+      notice: 'RATE reads 50 Hz: one pulse for each cycle of the source, as at LINE 60 Hz. PEAK reads 5.3 V: in this model, one diode drop below the source’s 6 V peak.',
+      why: 'Wall power runs at 60 Hz in the US and at 50 Hz in many other regions. This bench’s source is an isolated model of 6 V peak at either frequency, never wall power.',
       target: { control: 'line', value: 'hz50' },
     },
     {
@@ -327,7 +335,7 @@ export const LESSON_12: ElectronicsLessonDef = {
       anchor: ['ew.12.rectifier', 'ew.12.drawing'],
       do: 'Tap RECTIFIER and pick FULL-WAVE.',
       notice: 'The drawing now shows a bridge: four diodes that steer both halves of each cycle the same way through the load. POWER is OFF, so both scope traces are flat.',
-      why: 'In a bridge the current always passes through two diodes at a time, so in this model the output peak is lower than 6 V by two diode drops.',
+      why: 'In a bridge the current always passes through two diodes at a time, so in this model the output peak is lower than the source’s 6 V peak by two diode drops.',
       target: { control: 'rectifier', value: 'full' },
     },
     {
@@ -342,7 +350,7 @@ export const LESSON_12: ElectronicsLessonDef = {
       id: 'power_on_smoothed',
       anchor: ['ew.12.power', 'ew.12.drawing', 'ew.12.readouts'],
       do: 'Tap POWER and pick ON.',
-      notice: 'CH2 OUT is DC with a small ripple, and RATE reads 100 Hz: twice the 50 Hz line, because the bridge uses both halves of each cycle.',
+      notice: 'CH2 OUT is DC with a small ripple, and RATE reads 100 Hz: twice the 50 Hz line, as the bridge uses both halves of each cycle. PEAK reads 4.6 V: two diode drops below the 6 V peak.',
       why: 'Full-wave rectification gives twice the line frequency: 100 Hz from 50 Hz, 120 Hz from 60 Hz. How big the ripple is depends on the capacitor and the load: here 100 µF (microfarads) feeding 1 kΩ (kilohm).',
       target: { control: 'power', value: 'on' },
     },

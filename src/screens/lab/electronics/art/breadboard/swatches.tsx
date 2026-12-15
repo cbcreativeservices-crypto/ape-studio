@@ -1,17 +1,22 @@
 /**
  * Electronics Workbench lab: the breadboard's KEY marks, each the same mark the board drawing uses, in the key's
  * 24 × 12 box (bench KeyCell). Static Skia, no words.
- *   row        a row of five joined holes (one node), with the board's light body behind it
+ *   row        a row of five joined holes (one node), one above the other as on the board, on its light body
  *   rails      the + rail's red line over its holes and the − rail's blue line under its holes
  *   rail_gap   a rail line broken in the middle (a split rail)
- *   open       the red cross where the loop is open, beside a wire broken with two red ticks
+ *   open       the red cross the board puts where its loop is open (the schematic draws the design, never a fault:
+ *              CG-1-009, 2026-12-15)
  */
 import { Group, Line, Rect, vec } from '@shopify/react-native-skia';
 import type { KeyCell } from '../../bench/benchTypes';
-import { FaultBadge, SCH } from '../schematic/symbols';
+import { FaultBadge } from '../schematic/symbols';
 import { BOARD_INK } from './scene';
 
 export type BoardSwatchName = 'row' | 'rails' | 'rail_gap' | 'open';
+
+/** The row mark's five holes, a at the top to e at the bottom, one above the other as the board draws a row
+ *  (a numbered row is a vertical column of five holes; only the rails run across). */
+export const ROW_YS = [2, 4, 6, 8, 10] as const;
 
 const holes = (y: number, xs: readonly number[]) => xs.map((x, i) => <Rect key={`h${y}${i}`} x={x - 1.3} y={y - 1.3} width={2.6} height={2.6} color={BOARD_INK.hole} />);
 
@@ -22,8 +27,9 @@ export function boardSwatch(name: BoardSwatchName): KeyCell {
         swatch: (
           <Group>
             <Rect x={0.5} y={0.5} width={23} height={11} color={BOARD_INK.body} />
-            <Rect x={2.5} y={4} width={19} height={4} color={BOARD_INK.groove} />
-            {holes(6, [4, 8, 12, 16, 20])}
+            {ROW_YS.map((y) => (
+              <Rect key={`r${y}`} x={12 - 0.8} y={y - 0.8} width={1.6} height={1.6} color={BOARD_INK.hole} />
+            ))}
           </Group>
         ),
       };
@@ -54,11 +60,7 @@ export function boardSwatch(name: BoardSwatchName): KeyCell {
       return {
         swatch: (
           <Group>
-            <FaultBadge x={5.5} y={6} r={4.6} />
-            <Line p1={vec(11.5, 6)} p2={vec(15.5, 6)} strokeWidth={1.6} strokeCap="round" color={SCH.wire} />
-            <Line p1={vec(19.5, 6)} p2={vec(23.5, 6)} strokeWidth={1.6} strokeCap="round" color={SCH.wire} />
-            <Line p1={vec(15.5, 3)} p2={vec(15.5, 9)} strokeWidth={1.3} strokeCap="round" color={SCH.broken} />
-            <Line p1={vec(19.5, 3)} p2={vec(19.5, 9)} strokeWidth={1.3} strokeCap="round" color={SCH.broken} />
+            <FaultBadge x={12} y={6} r={4.6} />
           </Group>
         ),
       };

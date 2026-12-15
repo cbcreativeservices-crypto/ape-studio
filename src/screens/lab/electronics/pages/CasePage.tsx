@@ -22,7 +22,8 @@
  * It counts once every job is passed AND every quick check is right.
  *
  * Anchors (Lesson 20's tour and steps name them): ew.20.drawing (the bench's
- * own panel) · ew.20.key · ew.20.symptom (the job box) · ew.20.record · ew.20.<hazard card id> · ew.20.checks.
+ * own panel) · ew.20.key · ew.20.symptom (the job box) · ew.20.record · ew.20.<hazard card id> · ew.20.diagnosis ·
+ * ew.20.action · ew.20.checks.
  *
  * Every sentence about the case comes from its data file; this page adds only
  * the chrome (section heads, what is still open).
@@ -69,7 +70,10 @@ export function nextWords(stage: CaseStage, job: CaseJob, p: JobProgress): strin
     case 'act':
       return 'The diagnosis is right. Choose the ACTION.';
     case 'verify':
-      return 'The action is done. Take the readings marked CHECK AGAIN once more and log each one. The repair counts only when the new readings show it.';
+      // A reading that was never taken before the action is a first look, not "again" (walker WK2-D-21-02, 2026-12-15).
+      return job.verify.every((id) => id in p.before)
+        ? 'The action is done. Take the readings marked CHECK AGAIN and log each one. The job is done only when the new readings show it.'
+        : 'The action is done. Take the readings marked CHECK or CHECK AGAIN and log each one. The job is done only when the new readings show it.';
     default:
       return job.stopWork || p.repaired ? 'This job is passed.' : '';
   }
@@ -227,7 +231,11 @@ export function CasePage({ bench, ctx, walk, walkHost = false }: { bench: CaseBe
     [bench, stage, job, v, reading, p.repaired, actionRefusal],
   );
   const shown = useMemo(() => (SIM ? stateIds.map((id) => SIM.states.find((x) => x.id === id)).filter((x): x is SimState => !!x) : []), [SIM, stateIds]);
-  const walkState = useWalkState({ ...(v as Record<string, WalkValue>), job: job.id, log: lastLog, state: stateIds[0] ?? '', stage, picks });
+  // `track` (review 2026-12-15, seen on screen): Lesson 20 step 8's NOTICE quotes the POT TRACK reading. The guide may
+  // ask for POT TRACK only once the meter is on Ω, because the scope's PROBES lane has no POT TRACK position. A plain
+  // `probes` rule printed "tap PROBES and pick POT TRACK" before the step's own taps, when it could not be done.
+  const track = v.tool === 'meter_ohms' && v.probes !== 'pot_track' ? 'moved' : 'shown';
+  const walkState = useWalkState({ ...(v as Record<string, WalkValue>), job: job.id, log: lastLog, state: stateIds[0] ?? '', stage, picks, track });
   const walkSetters = useMemo<WalkSetters>(() => {
     const out: Record<string, { set: (x: WalkValue) => void; slider?: boolean }> = {};
     for (const c of bench.controls) {
@@ -318,7 +326,7 @@ export function CasePage({ bench, ctx, walk, walkHost = false }: { bench: CaseBe
                 <>
                   <Text style={styles.readingNow}>{reading.display}</Text>
                   <Text style={partStyles.controlNote}>
-                    {reading.evidenceId == null ? NOT_A_RECORD_READING : `LOG READING writes this reading into the record as: ${def.evidence.find((e) => e.id === reading.evidenceId)?.label ?? ''}.`}
+                    {reading.evidenceId == null ? (reading.note ?? NOT_A_RECORD_READING) : `LOG READING writes this reading into the record as: ${def.evidence.find((e) => e.id === reading.evidenceId)?.label ?? ''}.`}
                   </Text>
                 </>
               )}
@@ -335,7 +343,7 @@ export function CasePage({ bench, ctx, walk, walkHost = false }: { bench: CaseBe
                     <Text style={styles.recLabel}>
                       {e.label}
                       {needed && !(e.id in p.before) ? <Text style={styles.recTag}>{'  NEEDED'}</Text> : null}
-                      {again && !(e.id in p.after) ? <Text style={styles.recTag}>{'  CHECK AGAIN'}</Text> : null}
+                      {again && !(e.id in p.after) ? <Text style={styles.recTag}>{e.id in p.before ? '  CHECK AGAIN' : '  CHECK'}</Text> : null}
                     </Text>
                     <Text style={[styles.recValue, !(e.id in p.before) && styles.recEmpty]}>{e.id in p.before ? p.before[e.id] : 'not taken yet'}</Text>
                     {p.repaired && e.id in p.after ? <Text style={styles.recAfter}>{`After the action: ${p.after[e.id]}`}</Text> : null}
@@ -346,6 +354,9 @@ export function CasePage({ bench, ctx, walk, walkHost = false }: { bench: CaseBe
             </Section>
             </Spot>
 
+            {/* The DIAGNOSIS and ACTION sections are guide spots on Lesson 20 (ew.20.diagnosis, ew.20.action), the way the
+                job box is: the guide walks JOB 1 to passed, and its two card steps light these (FX7 2026-12-15). */}
+            <Spot id={at('diagnosis')}>
             <Section title="DIAGNOSIS">
               {showDx ? (
                 <DecisionCardView card={dxCard} tried={p.diagnosis} onPick={(cid) => setP(pickDiagnosis(def, job, p, stopId, cid))} detailsHead="THE RECORD SHOWS" />
@@ -353,7 +364,9 @@ export function CasePage({ bench, ctx, walk, walkHost = false }: { bench: CaseBe
                 <Text style={partStyles.p}>{`A diagnosis counts only with the evidence for it. Still needed in the record: ${needMore.map((id) => def.evidence.find((e) => e.id === id)?.label ?? id).join('; ')}.`}</Text>
               )}
             </Section>
+            </Spot>
 
+            <Spot id={at('action')}>
             <Section title="ACTION">
               {showAct ? (
                 <>
@@ -373,12 +386,13 @@ export function CasePage({ bench, ctx, walk, walkHost = false }: { bench: CaseBe
                       <Text style={partStyles.alertText}>{actionRefusal}</Text>
                     </View>
                   ) : null}
-                  {stage === 'verify' ? <Text style={partStyles.tryAgain}>{`Still to check again: ${checkAgain.map((id) => def.evidence.find((e) => e.id === id)?.label ?? id).join('; ')}.`}</Text> : null}
+                  {stage === 'verify' ? <Text style={partStyles.tryAgain}>{`Still to check after the action: ${checkAgain.map((id) => def.evidence.find((e) => e.id === id)?.label ?? id).join('; ')}.`}</Text> : null}
                 </>
               ) : (
                 <Text style={partStyles.p}>The action opens once the diagnosis is right.</Text>
               )}
             </Section>
+            </Spot>
           </>
         )}
 

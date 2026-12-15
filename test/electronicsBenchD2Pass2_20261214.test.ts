@@ -273,11 +273,24 @@ describe('Lesson 17: the BLOCK steps count only on their own symptom', () => {
 describe('the "explain this screen" pages: every number they quote', () => {
   it('Lesson 16', () => {
     const on = { power: 'on' };
-    assert.equal(read16({ ...on, line: '50_hz' }, 'P-P').v, '100 mV');
-    assert.equal(read16({ ...on, line: '60_hz' }, 'P-P').v, '83.33 mV');
+    // FX6 round 3 (ruling R14): the scope reads the charge-and-drain model at small ripple too; the note gives the
+    // short formula's 100 mV / 83.33 mV.
+    assert.equal(read16({ ...on, line: '50_hz' }, 'P-P').v, '95.31 mV');
+    assert.equal(read16({ ...on, line: '60_hz' }, 'P-P').v, '79.76 mV');
+    assert.equal(M16.model16({ ...M16.START_16, ...on, line: '50_hz' }).scene.scope.note, 'SHORT FORMULA PREDICTS 100 mV');
+    assert.equal(M16.model16({ ...M16.START_16, ...on, line: '60_hz' }).scene.scope.note, 'SHORT FORMULA PREDICTS 83.33 mV');
+    // FX6 2026-12-15: the scope reads the charge-and-drain model; the note carries the short formula's prediction.
     const weak = read16({ ...on, line: '60_hz', fault: 'weak_cap' }, 'P-P');
-    assert.deepEqual([weak.v, weak.sub], ['833.3 mV', 'ROUGH']);
-    assert.ok(read16({ ...on, fault: 'weak_cap', load: '100_ma' }, 'P-P').v !== '833.3 mV');
+    assert.deepEqual([weak.v, weak.sub], ['722.4 mV', undefined]);
+    assert.equal(M16.model16({ ...M16.START_16, ...on, line: '60_hz', fault: 'weak_cap' }).scene.scope.note, 'SHORT FORMULA PREDICTS 833.3 mV');
+    assert.equal(read16({ ...on, line: '50_hz', load: '100_ma' }, 'P-P').v, '854.5 mV');
+    assert.equal(M16.model16({ ...M16.START_16, ...on, line: '50_hz', load: '100_ma' }).scene.scope.note, 'SHORT FORMULA PREDICTS 1 V');
+    const beyond = M16.model16({ ...M16.START_16, ...on, line: '50_hz', fault: 'weak_cap', load: '100_ma' });
+    assert.deepEqual([beyond.bezel[0].v, beyond.scene.scope.voltsLabel], ['5.646 V', '1 V']);
+    const spec = (o: AnyRec) => M16.model16({ ...M16.START_16, ...on, view: 'spectrum', line: '60_hz', ...o }).bezel;
+    assert.deepEqual(spec({ fault: 'weak_cap' }).slice(0, 2).map((x: AnyRec) => [x.k, x.v, x.sub]), [['PEAKS', '29 PEAKS', 'LARGEST 183.7 mV'], ['FREQ', '120 Hz', 'LARGEST']]);
+    assert.equal(spec({ fault: 'none' })[0].sub, 'LARGEST 18.72 mV');
+    assert.deepEqual([read16({}, 'LOAD').v, read16({}, 'LOAD').sub], ['0 mA', 'SET 10 mA']);
     const reg = { ...on, view: 'regulator', volts: '9_v' };
     assert.equal(read16({ ...reg, load: '10_ma' }, 'HEAT').v, '40 mW');
     assert.equal(read16({ ...reg, load: '100_ma' }, 'HEAT').v, '400 mW');
@@ -286,7 +299,7 @@ describe('the "explain this screen" pages: every number they quote', () => {
     assert.equal(read16({ ...on, view: 'regulator', volts: '6_v', load: '10_ma' }, 'HEAT').v, '20 mW');
     // every number on the page is one of these, as the readouts print them
     const quoted = new Set(tokens(JSON.stringify(GUIDE_16.screen)));
-    assert.deepEqual([...quoted].sort(), ['10 mA', '100 mA', '100 mV', '20 mW', '4 V', '40 mW', '400 mW', '5 V', '50 Hz', '6 V', '60 Hz', '83.33 mV', '833.3 mV', '9 V'].sort());
+    assert.deepEqual([...quoted].sort(), ['0 mA', '1 V', '10 mA', '100 Hz', '100 mA', '100 mV', '120 Hz', '18.72 mV', '183.7 mV', '20 mW', '4 V', '40 mW', '400 mW', '5 V', '5.646 V', '50 Hz', '6 V', '60 Hz', '722.4 mV', '79.76 mV', '83.33 mV', '833.3 mV', '854.5 mV', '9 V', '95.31 mV'].sort());
     for (const opt of ['10 mA', '100 mA', '50 Hz', '60 Hz', '9 V', '6 V']) assert.ok(M16.CONTROLS_16.some((c: AnyRec) => c.options.some((o: AnyRec) => o.label === opt)), `${opt} is a key's own label`);
   });
   it('Lesson 17', () => {

@@ -46,6 +46,8 @@ import type { Sheet, SheetPart, SheetTag, SheetWire } from '../art/schematic/she
 // fmt.ts rounds before it picks the unit (lead's fix 2026-12-14 23:50), so the readouts call it directly.
 export const volts = (x: number): string => fmtVolts(x);
 export const amps = (x: number): string => fmtAmps(x);
+/** A current on a bench whose currents are all in microamps (Lesson 9's I, Lesson 10's transformer): zero reads "0 µA". */
+export const microAmps = (x: number): string => fmtAmps(x, 4, 'µA');
 export const ohms = (x: number): string => fmtOhms(x);
 
 const UNIT_WORDS: readonly [string, string][] = [
@@ -84,6 +86,9 @@ export type GraphSpec = {
   curves: readonly { id: string; label: string; points: readonly { x: number; y: number }[]; ink: Ink; dashed?: boolean }[];
   marker?: { x: number; y: number; label: string };
   bands?: readonly { x0: number; x1: number; label: string }[];
+  /** Draw each band again over the plot, evenly shaded and with both edges lined, as its KEY swatch shows it (the
+   *  kit's alternating shade is too faint on a phone for narrow bands; FX3, WK-B-8-01). */
+  bandEdges?: true;
   title?: string;
 };
 /** A ScopePanel's content (art/panels ScopePanel props without the size). Samples are evenly spaced over the
@@ -200,8 +205,8 @@ export const CONTROLS_08: readonly DockControl[] = [
 export const ANCHORS_08: readonly string[] = ['drawing'];
 
 /** The KEY's lines (data/lesson08.ts figure.key), by what each names. */
-export const KEY_08 = { source: 0, rs: 1, pot: 2, rl: 3, out: 4, ref: 5, linear: 6, log: 7, broken: 8, dirty: 9 } as const;
-const KEY_LINES_08 = 10;
+export const KEY_08 = { source: 0, rs: 1, pot: 2, rl: 3, out: 4, ref: 5, linear: 6, log: 7, broken: 8, dirty: 9, dot: 10 } as const;
+const KEY_LINES_08 = 11;
 
 export type Scene08 = {
   view: 'pot' | 'direct';
@@ -264,7 +269,12 @@ function taperPoints(taper: Taper): { x: number; y: number }[] {
 const CURVES_08 = { linear: taperPoints('linear'), log: taperPoints('log') } as const;
 /** The taper graph's axes (made once: the same settings give the same scene). */
 const X_WIPER_08 = linAxis(0, 100, [0, 25, 50, 75, 100], 'WIPER (%)');
-const Y_RATIO_08 = linAxis(0, 1, [0, 0.25, 0.5, 0.75, 1], 'RATIO WITH NO LOAD');
+// The y axis is the share of the track's RESISTANCE below the wiper (the taper itself; the share of the track's
+// length is WIPER, the x axis: FX3, EX2-A-003). It equals RATIO only with SOURCE LOW and LOAD OPEN, so it is not
+// titled RATIO (FX3, EX-C-001: SOURCE 10 kΩ, WIPER 100 % reads RATIO 0.5 with the dot at 1). The curves and the dot
+// stay a share (0 to 1); each tick prints that share of the 10 kΩ track in ohms, so no number on the axis is bare
+// (FX3 round 5, WK3-B-8-01: "0.5" was read as 0.5 Ω).
+const Y_RATIO_08 = linAxis(0, 1, [0, 0.25, 0.5, 0.75, 1], 'RESISTANCE BELOW WIPER', (v) => ohms(v * POT_OHMS_08));
 
 /* ── the schematic (grid units; see art/schematic/sheet.ts for the pin table) ── */
 
@@ -373,11 +383,11 @@ export function model08(v: BenchValues): ModelOut<Scene08> {
         // The dot alone marks WIPER on the selected curve. Words beside it would need a header row of their own (both
         // curves end at the top right, where their end labels stack), and the graph needs that row for its plot.
         marker: { x: wiper, y: p.resistanceFraction, label: '' },
-        ...(spots.length ? { bands: spots.map((s) => ({ x0: s.from, x1: s.to, label: 'DIRTY' })) } : null),
+        ...(spots.length ? { bands: spots.map((s) => ({ x0: s.from, x1: s.to, label: 'DIRTY' })), bandEdges: true as const } : null),
       };
       // the lesson's states, most important first
       if (fault === 'open_wiper') states.push(loadOpen ? 'e08_open_wiper_unloaded' : 'e08_open_wiper_loaded');
-      if (fault === 'dirty_wiper') states.push('e08_dirty_wiper');
+      if (fault === 'dirty_wiper') states.push(touching ? 'e08_dirty_wiper' : 'e08_dirty_dropout');
       const level = out?.kind === 'level';
       const half = near(wiper, 50) && srcId === 'low' && fault !== 'open_wiper' && level;
       if (half && taper === 'linear' && loadOpen) states.push('e08_pot_linear_half');
@@ -419,6 +429,7 @@ export function model08(v: BenchValues): ModelOut<Scene08> {
     keyHere[KEY_08.pot] = false;
     keyHere[KEY_08.linear] = false;
     keyHere[KEY_08.log] = false;
+    keyHere[KEY_08.dot] = false;
   }
   if (loadOpen) keyHere[KEY_08.rl] = false;
   keyHere[KEY_08.broken] = !!potScene && !potScene.wiperTouching;

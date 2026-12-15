@@ -35,9 +35,9 @@ export const LESSON_01: ElectronicsLessonDef = {
     'An electronics bench is set up so that mistakes are caught before power goes on and hazards are stopped before anyone is hurt. You’ll see what each instrument is for and why a bench technician follows the same routine on every job.',
   points: [
     'Every job follows one routine: inspect, predict, assemble with the supply off, inspect again, power on, measure, compare, find the fault, verify. A prediction made before power-on turns each reading into a test.',
-    'A schematic shows every part and every connection with symbols. A block diagram shows only the main stages as boxes and how the signal moves between them. The physical board is the real thing: parts and copper traces that make the connections the schematic shows.',
-    'Solder smoke comes mostly from the flux inside the solder, lead-free solder included. The fume extractor draws the smoke away from your face, food and drink stay off the solder bench, hands are washed after handling solder, and the hot iron goes back in its stand every time. The solder’s safety data sheet lists its hazards.',
-    'A static spark from your body, too small to feel, can still damage chips and transistors: electrostatic discharge (ESD). Sensitive parts stay in their static-shielding bags until needed and are handled on the static-control mat.',
+    'A schematic shows every part and every connection with symbols. A block diagram shows only the main stages as boxes and how the signal moves between them. The physical board is the real thing: parts and copper traces (the thin copper paths on a circuit board) that make the connections the schematic shows. In Lesson 2, VIEW switches the drawing between a schematic and the board it describes.',
+    'Solder smoke comes mostly from the flux (a cleaning chemical inside the solder wire that helps the solder flow), lead-free solder included. The fume extractor draws the smoke away from your face, food and drink stay off the solder bench, hands are washed after handling solder, and the hot iron goes back in its stand every time. The solder’s safety data sheet (a sheet from its maker) lists its hazards.',
+    'A static spark from your body, too small to feel, can still damage chips and transistors: electrostatic discharge (ESD). Sensitive parts stay in their static-shielding bags until needed. They are handled on the static-control mat, which drains charge only when its cord connects it to ground. You also wear a wrist strap (a band around the wrist, also connected to ground) that drains the charge from your body.',
     'Bench instruments that plug into wall power keep their protective earth (the ground pin that gives fault current a path, so a breaker or fuse can switch the power off) connected at all times. Grounding & Electrical Fundamentals teaches how protective earth works.',
     'Every circuit in this lab is a low-voltage model on a screen. Wall-power sections, tube amplifiers and stored charge in real equipment are work for a qualified technician: on this bench the answer to any of them is stop and report.',
   ],
@@ -53,7 +53,7 @@ export const LESSON_01: ElectronicsLessonDef = {
       'FUME EXTRACTOR: a fan and filter that draw solder smoke away from your face',
       'IRON IN STAND: the hot soldering iron rests in its stand whenever it is not in use',
       'MAGNIFIER: a lens for inspecting small parts and solder joints',
-      'STATIC-CONTROL MAT: a mat that drains static charge away slowly, for handling sensitive parts',
+      'STATIC-CONTROL MAT: a mat, connected to ground by its cord, that drains static charge away slowly, for handling sensitive parts',
     ],
   },
   model:
@@ -68,8 +68,8 @@ export const LESSON_01: ElectronicsLessonDef = {
         id: 'e01_card_power_source',
         title: 'Power for a new circuit',
         details: [
-          'A new circuit on the breadboard needs a steady 5 V of direct current (DC: current that flows one way only) to run.',
-          'If a wire is in the wrong place and shorts the circuit, you want the bench to hold the current down to a small amount that you set.',
+          'A new circuit, built on a breadboard (a plastic board with rows of holes that join parts without solder), needs a steady 5 V of direct current (DC: current that flows one way only) to run.',
+          'If a wire is in the wrong place and makes a short circuit (an unwanted path that lets far too much current flow), you want the bench to hold the current down to a small amount that you set.',
           'Which instrument powers the circuit?',
         ],
         choices: [
@@ -80,7 +80,7 @@ export const LESSON_01: ElectronicsLessonDef = {
           },
           {
             id: 'b_supply',
-            text: 'The current-limited bench supply',
+            text: 'The bench supply',
             why: 'Right. A bench supply holds a set voltage, and its LIMIT knob sets the most current it will deliver. If a fault tries to draw more, the supply holds the current at the limit.',
           },
           {
@@ -138,8 +138,8 @@ export const LESSON_01: ElectronicsLessonDef = {
           },
           {
             id: 'b_swap_until',
-            text: 'Inspect, assemble with the supply off, power on, measure, then swap parts until the readings look right.',
-            why: 'Swapping parts by guesswork skips the prediction and the comparison, so nothing shows which part was at fault. Each change follows evidence and is verified by a new measurement.',
+            text: 'Inspect, assemble with the supply off, power on, measure, then swap the parts you suspect until the readings look right.',
+            why: 'Swapping parts on a hunch skips the prediction and the comparison, so no reading shows what the fault was. Each change follows evidence and is verified by a new measurement.',
           },
           {
             id: 'c_routine',
@@ -153,8 +153,9 @@ export const LESSON_01: ElectronicsLessonDef = {
         id: 'e01_card_part_swap',
         title: 'Changing a part',
         details: [
-          'The circuit is powered and one reading is wrong. You think the 1 kΩ resistor in the circuit is the wrong value.',
+          'The circuit is powered and one reading is wrong. You think one resistor (a part that limits the current) in the circuit is the wrong value.',
           'You have the right resistor ready.',
+          'What do you do to change the resistor?',
         ],
         choices: [
           {
@@ -169,7 +170,7 @@ export const LESSON_01: ElectronicsLessonDef = {
           },
           {
             id: 'c_lower_limit',
-            text: 'Leave the supply on, but turn the LIMIT down first.',
+            text: 'Leave the supply on, but turn the LIMIT down first, so a slip cannot draw much current.',
             why: 'A lower limit holds down the current a mistake can draw, but the board is still powered. Parts change only with the supply off.',
           },
         ],
@@ -181,23 +182,24 @@ export const LESSON_01: ElectronicsLessonDef = {
         details: [
           'You are about to solder a wire to a connector. Your lunch is on the bench beside the iron.',
           'The fume extractor is switched off. The solder is lead-free.',
+          'What do you do before you start soldering?',
         ],
         choices: [
           {
             id: 'a_no_fumes',
-            text: 'Lead-free solder gives off no fumes, so leave the extractor off and eat while you work.',
-            why: 'Lead-free does not mean fume-free: the flux inside every kind of solder makes smoke when heated. Food on the solder bench can pick up solder residue.',
+            text: 'Leave the extractor off and eat while you work: lead-free solder gives off no fumes, so there is nothing to draw away.',
+            why: 'Lead-free does not mean fume-free: the flux inside the solder makes smoke when heated, lead-free solder included. Food on the solder bench can pick up solder residue.',
             dangerous: true,
           },
           {
             id: 'b_extract_clean',
-            text: 'Move the lunch off the bench, switch the extractor on and aim it at the joint, and wash your hands after handling solder.',
-            why: 'Right. The extractor draws the flux smoke away before it reaches your face, and food stays clear of solder residue.',
+            text: 'Move the lunch off the bench, aim the extractor at the joint and switch it on, and wash your hands afterward.',
+            why: 'Right. The extractor draws the flux smoke away before it reaches your face, food stays clear of solder residue, and washing takes the residue off your hands.',
           },
           {
             id: 'c_window',
-            text: 'Open a window and leave the extractor off.',
-            why: 'Air from a window does not reliably carry the smoke away from your face. The extractor, aimed at the joint, draws the smoke away where it starts.',
+            text: 'Open the window behind the bench, leave the extractor off and move the lunch to the far end of the bench.',
+            why: 'Air from a window does not reliably carry the smoke away from your face, and food anywhere on the solder bench can pick up solder residue. The extractor, aimed at the joint, draws the smoke away where it starts.',
           },
         ],
         correctId: 'b_extract_clean',
@@ -208,23 +210,24 @@ export const LESSON_01: ElectronicsLessonDef = {
         details: [
           'A circuit board from an audio device is on the bench. The device was unplugged a minute ago.',
           'Near the board’s power input is a large capacitor (a part that stores electric charge and can release it all at once).',
+          'What do you do with the board?',
         ],
         choices: [
           {
             id: 'a_power_off_empty',
-            text: 'The power is off, so the capacitor is empty. Handle the board as usual.',
+            text: 'The device has been unplugged for a minute, so the capacitor is empty: handle the board as usual.',
             why: 'Unplugging stops new charge from coming in, but a capacitor can hold its charge for a long time afterward. Power off is not proof that no energy is stored.',
             dangerous: true,
           },
           {
             id: 'b_touch_test',
-            text: 'Wait a moment, then touch the capacitor’s leads to find out whether it is empty.',
-            why: 'Touching the leads is exactly how stored charge reaches a person. Checking for stored energy is a job for a qualified technician with the right equipment.',
+            text: 'Wait a few more minutes for the capacitor to empty, then touch its leads to check that nothing is left.',
+            why: 'A capacitor can keep its charge far longer than a few minutes, and touching the leads is exactly how stored charge reaches a person. Checking for stored energy is a job for a qualified technician with the right equipment.',
             dangerous: true,
           },
           {
             id: 'c_treat_charged',
-            text: 'Treat the capacitor as charged: keep your hands off its leads and leave the board to a qualified technician.',
+            text: 'Treat the capacitor as charged: hands off its leads, and the board goes to a qualified technician.',
             why: 'Right. A capacitor can keep its charge after power-off. Until a qualified technician has dealt with it, you treat it as charged.',
           },
         ],
@@ -237,11 +240,12 @@ export const LESSON_01: ElectronicsLessonDef = {
         details: [
           'A powered speaker comes to the bench with a cover missing. Its power supply board, the section that takes in wall power, is exposed.',
           'The owner says the speaker does not turn on.',
+          'What do you do with the speaker?',
         ],
         choices: [
           {
             id: 'a_plug_in',
-            text: 'Plug it in for a moment to see whether the supply board lights up.',
+            text: 'Plug it in for a moment to see whether any light on the supply board comes on.',
             why: 'A wall-power section can expose hazardous voltage the moment it is plugged in. This bench never powers or probes a wall-power circuit.',
             dangerous: true,
           },
@@ -252,7 +256,7 @@ export const LESSON_01: ElectronicsLessonDef = {
           },
           {
             id: 'c_meter_unplugged',
-            text: 'Leave it unplugged and test the supply board with the multimeter to find the fault.',
+            text: 'Leave it unplugged and check the parts on the supply board with the multimeter to find the one that failed.',
             why: 'Even unplugged, a wall-power section can hold stored charge, and testing it is work for a qualified technician.',
             dangerous: true,
           },
@@ -266,6 +270,7 @@ export const LESSON_01: ElectronicsLessonDef = {
         details: [
           'A guitar tube amplifier (an amplifier that uses vacuum tubes) comes in because it crackles.',
           'A friend suggests taking the chassis (the metal frame that holds the electronics) out of the cabinet to look inside.',
+          'What do you do with the amplifier?',
         ],
         choices: [
           {
@@ -275,13 +280,13 @@ export const LESSON_01: ElectronicsLessonDef = {
           },
           {
             id: 'b_unplug_open',
-            text: 'Unplug it and open the chassis right away: unplugged means no voltage inside.',
+            text: 'Unplug it and take the chassis out right away: unplugged means no voltage inside.',
             why: 'A tube amplifier can hold dangerous stored charge after it is unplugged. Unplugged does not mean no voltage inside.',
             dangerous: true,
           },
           {
             id: 'c_open_playing',
-            text: 'Open it while it plays, so you can find the crackle by ear.',
+            text: 'Take the chassis out while the amplifier plays quietly, so you can find the crackle by ear.',
             why: 'Opening a powered tube amplifier exposes high voltages. A hazard always comes before troubleshooting: stop and report.',
             dangerous: true,
           },
@@ -295,7 +300,7 @@ export const LESSON_01: ElectronicsLessonDef = {
     {
       id: 'e01_q1',
       prompt:
-        'You need to see every part of a preamp, every connection between the parts, and each part’s value. Which drawing shows all of that?',
+        'You need to see every part of a preamp (a small amplifier that raises a weak signal, such as a microphone’s), every connection between the parts, and each part’s value. Which drawing shows all of that?',
       choices: [
         {
           id: 'a_block',
@@ -322,18 +327,18 @@ export const LESSON_01: ElectronicsLessonDef = {
       choices: [
         {
           id: 'a_mat_bag',
-          text: 'Keeping the chip in its static-shielding bag until needed and handling it on the static-control mat.',
-          why: 'Right. The bag shields the chip until you need it, and the mat drains static charge away slowly instead of in a spark.',
+          text: 'Its static-shielding bag until it is needed, then the grounded mat and a wrist strap while you handle it.',
+          why: 'Right. The bag shields the chip until you need it. The mat, connected to ground by its cord, drains static charge away slowly instead of in a spark, and the wrist strap drains the charge from your body.',
         },
         {
           id: 'b_too_small',
-          text: 'Nothing is needed: a spark too small to feel cannot damage a part.',
+          text: 'Nothing extra: a static spark too small to feel or see is far too weak to damage a chip or a transistor.',
           why: 'A static spark far too small to feel can still damage chips and transistors, sometimes without any sign until later.',
         },
         {
           id: 'c_pocket',
-          text: 'Carrying the chip in your pocket until you need it.',
-          why: 'A pocket gives no protection from static, and clothing builds up static charge. The chip stays in its static-shielding bag.',
+          text: 'Your shirt pocket until it is needed, then the bare bench top while you work.',
+          why: 'A pocket gives no protection from static, and clothing builds up static charge. The chip stays in its static-shielding bag until needed, then goes on the grounded mat.',
         },
       ],
       correctId: 'a_mat_bag',
@@ -345,7 +350,7 @@ export const LESSON_01: ElectronicsLessonDef = {
       choices: [
         {
           id: 'a_lift_hum',
-          text: 'The protective earth is lifted with an adapter whenever the scope picks up hum.',
+          text: 'The protective earth is lifted with an adapter whenever the scope picks up hum (a low, steady sound that comes from wall power).',
           why: 'Protective earth is never lifted, for hum or any other reason. Without it, a fault inside the instrument has no path that lets a breaker or fuse switch the power off.',
           dangerous: true,
         },
@@ -411,6 +416,16 @@ export const LESSON_01: ElectronicsLessonDef = {
       showMe: false,
     },
     {
+      id: 'pick_signal',
+      anchor: ['ew.01.e01_card_see_signal', 'ew.01.drawing'],
+      do: 'On the card “See the shape of a signal”, pick the instrument that fits.',
+      notice:
+        'The oscilloscope draws the voltage over time as a line on its screen, so flattened peaks show up as flat tops on the wave.',
+      why: 'A multimeter shows one number at a time, so it cannot show the shape of a wave. The signal generator makes the test tone that goes in; it does not show what comes out.',
+      target: { control: 'e01_card_see_signal', value: 'c_scope' },
+      showMe: false,
+    },
+    {
       id: 'pick_routine',
       anchor: 'ew.01.e01_card_routine',
       do: 'On the card “The bench routine”, pick the order that fits.',
@@ -428,6 +443,16 @@ export const LESSON_01: ElectronicsLessonDef = {
         'The supply goes off before the resistor comes out, and the wiring is inspected again before power returns.',
       why: 'A loose lead on a powered board can touch the wrong point and short the circuit. The bench in this lab refuses circuit changes while POWER is ON for the same reason.',
       target: { control: 'e01_card_part_swap', value: 'a_power_off' },
+      showMe: false,
+    },
+    {
+      id: 'pick_solder',
+      anchor: 'ew.01.e01_card_solder_bench',
+      do: 'On the card “Before you solder”, pick the answer that fits.',
+      notice:
+        'The lunch leaves the solder bench, the fume extractor is switched on and aimed at the joint, and hands are washed after handling solder.',
+      why: 'Solder smoke comes mostly from the flux, lead-free solder included. The extractor draws the smoke away where it starts, and food kept off the bench stays clear of solder residue.',
+      target: { control: 'e01_card_solder_bench', value: 'b_extract_clean' },
       showMe: false,
     },
     {

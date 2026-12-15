@@ -211,7 +211,7 @@ describe('1. the schematics: every view and setting, sheet rules and label clash
     assert.equal(full.parts.find((p: AnyRec) => p.kind === 'capacitor_polar').value, '100 µF');
     assert.equal(full.parts.find((p: AnyRec) => p.id === 'rl').value, '1 kΩ');
     assert.equal(half.parts.find((p: AnyRec) => p.kind === 'capacitor_polar'), undefined);
-    assert.equal(half.parts.find((p: AnyRec) => p.kind === 'source_ac').value, '6 V AC');
+    assert.equal(half.parts.find((p: AnyRec) => p.kind === 'source_ac').value, '6 V PEAK'); // FX4, EX-D-001
   });
 });
 
@@ -267,7 +267,7 @@ describe('2. the graph and the scope with this bench’s content; the drawing fi
     // CH2 OUT is the capacitor's voltage when it is IN
     const on = M12.model12({ ...M12.START_12, power: 'on', view: 'rectifier', rectifier: 'full', capacitor: 'in' }).scene.rectifier;
     assert.deepEqual(on.scope.traces[1].samples, on.trace.smoothed.slice(0, -1));
-    assert.equal(on.scope.caption, '6 V AC · 60 Hz');
+    assert.equal(on.scope.caption, '6 V PEAK AC · 60 Hz'); // FX4, EX-D-001
   });
 
   const stageCases: [string, Bench, Values, number][] = [

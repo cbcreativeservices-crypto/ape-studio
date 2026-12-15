@@ -13,13 +13,13 @@
  *                 PHASE 180° flips IN 2. DIFFERENT SIGNALS: IN 1 1 kHz, IN 2
  *                 1.5 kHz (unrelated: their RMS adds by power; the trace is the
  *                 stage's output, the sum of the two rendered waves, inverted).
- *   DIFFERENTIAL  hot +100 mV, cold −100 mV at the signal's peak; NOISE adds
+ *   BALANCED  hot +100 mV, cold −100 mV at the signal's peak; NOISE adds
  *                 +200 mV to both; ideal receiver, output = hot − cold.
  *   LOADING       the lesson's pickup: 100 mV behind RS 10 kΩ into RIN 10 kΩ;
  *                 BUFFER IN puts a 1 MΩ, gain 1 buffer between them.
  * START has POWER ON. BUFFER is a circuit change (locked while POWER is ON);
  * a change refused with POWER ON has no state: the lock says why. PHASE and SOURCES work only in
- * SUMMING, NOISE only in DIFFERENTIAL, BUFFER only in LOADING (`lockedWhen`).
+ * SUMMING, NOISE only in BALANCED, BUFFER only in LOADING (`lockedWhen`).
  */
 import type { BezelItem } from '../../rack/rackTypes';
 import { isPowered, pick, type BenchValues, type DockControl } from '../bench/benchTypes.ts';
@@ -44,7 +44,7 @@ export const CONTROLS_15: readonly DockControl[] = [
     kind: 'keys',
     options: [
       { id: 'summing', label: 'SUMMING' },
-      { id: 'differential', label: 'DIFFERENTIAL' },
+      { id: 'differential', label: 'BALANCED' },
       { id: 'loading', label: 'LOADING' },
     ],
   },
@@ -73,7 +73,7 @@ export const CONTROLS_15: readonly DockControl[] = [
       { id: 'off', label: 'OFF' },
       { id: 'plus_200_mv', label: '+200 mV' },
     ],
-    lockedWhen: ONLY_IN('differential', 'DIFFERENTIAL', 'NOISE'),
+    lockedWhen: ONLY_IN('differential', 'BALANCED', 'NOISE'),
   },
   {
     id: 'buffer',
@@ -157,7 +157,7 @@ export type Scene15Loading = {
 };
 /** What a view decides, before its schematic is drawn from it. */
 export type Scene15Base = Scene15Summing | Scene15Differential | Scene15Loading;
-/** The scene with its schematic (art/schematic) and, in SUMMING and DIFFERENTIAL, its scope (art/panels
+/** The scene with its schematic (art/schematic) and, in SUMMING and BALANCED, its scope (art/panels
  *  ScopePanel), both drawn as they are. */
 export type Scene15 = Scene15Base & { sheet: Sheet; scopePanel: ScopePanel15 | null };
 /** A ScopePanel's content: 1 to 3 traces and the time base. */
@@ -169,10 +169,13 @@ export type ScopePanel15 = {
 export type Model15 = { states: string[]; refused?: boolean; bezel: BezelItem[]; summary: string; keyHere?: boolean[]; scene: Scene15 };
 type Model15Raw = Omit<Model15, 'scene'> & { scene: Scene15Base };
 
-/* KEY lines: triangle, IN 1/IN 2, RF, SUM, HOT/COLD, NOISE, RS, RIN, BUF, REF. */
-const KEY_SUMMING = [true, true, true, true, false, false, false, false, false, true];
-const keyDifferential = (noise: boolean) => [true, false, false, false, true, noise, false, false, false, true];
-const keyLoading = (buf: boolean) => [buf, false, false, false, false, false, true, true, buf, true];
+/* KEY lines: triangle, IN 1/IN 2, RF, SUM, HOT/COLD, NOISE, RS, RIN, BUF, REF, then (FX5) the glowing wire
+ * (CG-3-021), the voltage beside a wire (EX-D-012), the scope's CH1-CH3 traces and its 0 V flags, the PICKUP frame
+ * and OUT (CG-3-030). The scope is drawn in SUMMING and BALANCED (flat traces while the power is off). */
+const liveKeys = (powered: boolean, scope: boolean) => [powered, powered, scope, scope];
+const keySumming = (powered: boolean) => [true, true, true, true, false, false, false, false, false, true, ...liveKeys(powered, true), false, true];
+const keyDifferential = (noise: boolean, powered: boolean) => [true, false, false, false, true, noise, false, false, false, true, ...liveKeys(powered, true), false, true];
+const keyLoading = (buf: boolean, powered: boolean) => [buf, false, false, false, false, false, true, true, buf, true, ...liveKeys(powered, false), true, false];
 
 const off = (k: string, kNarrow?: string): BezelItem => ({ k, ...(kNarrow ? { kNarrow } : {}), v: NO_READING, vA11y: 'no reading' });
 function must<T>(r: T | Refusal): T {
@@ -200,7 +203,7 @@ function summing(v: BenchValues): Model15Raw {
       states: ['e15_off'],
       bezel: [off('IN 1 PK', 'IN 1'), off('IN 2 PK', 'IN 2'), off('OUT PK', 'OUT')],
       summary: `${circuit} Power off: the readouts show no reading.`,
-      keyHere: KEY_SUMMING,
+      keyHere: keySumming(false),
       scene: { ...base, powered: false, out: { sumPeakLabel: null, signedPeakLabel: null, rmsLabel: null, inStepRmsLabel: null, cancelled: false }, scope: null },
     };
   }
@@ -219,16 +222,18 @@ function summing(v: BenchValues): Model15Raw {
     ),
   );
   const scope = { ...SCOPE_BOX, t: wave.t, in1: wave.inputs[0], in2: wave.inputs[1], out: wave.output };
+  // FX5 round 5 (WK3-D-15-02): the spoken label ends on the sub line's own text (1 kHz), so the rack does not read the
+  // frequency twice (rack/bezelRules.ts bezelCellSaid reads the sub only when the label lacks it).
   // A short input cell gives room to the 8-character readouts (141.4 mV) so every value fits whole in its cell on a
   // 360 dp phone (338 wide panel, EW_WIDTH_RULING 2026-12-15).
-  const in1Item: BezelItem = { k: 'IN 1 PK', kNarrow: 'IN 1', flex: INPUT_CELL_FLEX_15, v: peakL, sub: inputs[0].freqLabel, vA11y: `input 1: ${say(peakL)} peak at ${say(inputs[0].freqLabel)}` };
+  const in1Item: BezelItem = { k: 'IN 1 PK', kNarrow: 'IN 1', flex: INPUT_CELL_FLEX_15, v: peakL, sub: inputs[0].freqLabel, vA11y: `input 1: ${say(peakL)} peak at ${inputs[0].freqLabel}` };
   const in2Item: BezelItem = {
     k: 'IN 2 PK',
     kNarrow: 'IN 2',
     flex: INPUT_CELL_FLEX_15,
     v: peakL,
     sub: inputs[1].freqLabel,
-    vA11y: `input 2: ${say(peakL)} peak at ${say(inputs[1].freqLabel)}${phase === 180 ? ', upside down' : ''}`,
+    vA11y: `input 2: ${say(peakL)} peak at ${inputs[1].freqLabel}${phase === 180 ? ', upside down' : ''}`,
   };
 
   if (sources === 'same') {
@@ -247,7 +252,7 @@ function summing(v: BenchValues): Model15Raw {
       summary: s.cancelled
         ? `${circuit} Power on, IN 2 flipped upside down: the two inputs cancel, and the output is a flat line at 0 volts.`
         : `${circuit} Power on, the two inputs in step: they add to ${say(fmtVolts(s.outputPeak))} peak, and the stage turns the sum upside down, so the output reads ${say(signedL)} peak, ${say(rmsL)} RMS.`,
-      keyHere: KEY_SUMMING,
+      keyHere: keySumming(true),
       scene: { ...base, powered: true, out: { sumPeakLabel: fmtVolts(s.outputPeak), signedPeakLabel: signedL, rmsLabel: rmsL, inStepRmsLabel: null, cancelled: s.cancelled }, scope },
     };
   }
@@ -265,7 +270,7 @@ function summing(v: BenchValues): Model15Raw {
       { k: 'IN STEP', kNarrow: 'STEP', v: stepL, vA11y: `${say(stepL)} RMS if the two inputs were the same signal in step` },
     ],
     summary: `${circuit} Power on, IN 1 at ${say(inputs[0].freqLabel)} and IN 2 at ${say(inputs[1].freqLabel)}: the output reads ${say(rmsL)} RMS, against ${say(stepL)} RMS for two signals in step.`,
-    keyHere: KEY_SUMMING,
+    keyHere: keySumming(true),
     scene: { ...base, powered: true, out: { sumPeakLabel: null, signedPeakLabel: null, rmsLabel: rmsL, inStepRmsLabel: stepL, cancelled: false }, scope },
   };
 }
@@ -275,14 +280,14 @@ function differential(v: BenchValues): Model15Raw {
   const noiseId = pick(v, 'noise') === 'plus_200_mv' ? 'plus_200_mv' : 'off';
   const cm = NOISE_V[noiseId];
   const noiseOn = cm !== 0;
-  const circuit = `DIFFERENTIAL view: a hot wire and a cold wire into a differential receiver${noiseOn ? ', with 200 millivolts of interference on both wires' : ''}.`;
+  const circuit = `BALANCED view: a hot wire and a cold wire into a differential receiver${noiseOn ? ', with 200 millivolts of interference on both wires' : ''}.`;
   const base = { view: 'differential' as const, referenceLabel: 'REF' as const };
   if (!on) {
     return {
       states: ['e15_off'],
       bezel: [off('HOT'), off('COLD'), off('NOISE'), off('OUT')],
       summary: `${circuit} Power off: the readouts show no reading.`,
-      keyHere: keyDifferential(noiseOn),
+      keyHere: keyDifferential(noiseOn, false),
       scene: {
         ...base,
         powered: false,
@@ -309,7 +314,7 @@ function differential(v: BenchValues): Model15Raw {
       { k: 'OUT', v: outL, vA11y: `the receiver puts out ${say(outL)}` },
     ],
     summary: `${circuit} Power on: at the signal's peak the hot wire reads ${say(hotL)} and the cold wire ${say(coldL)}, and the receiver puts out the difference, ${say(outL)}.`,
-    keyHere: keyDifferential(noiseOn),
+    keyHere: keyDifferential(noiseOn, true),
     scene: {
       ...base,
       powered: true,
@@ -344,7 +349,7 @@ function loading(v: BenchValues): Model15Raw {
       states: ['e15_off'],
       bezel: buffered ? [off('PICKUP'), off('BUF IN'), off('INPUT'), off('LEVEL')] : [off('PICKUP'), off('INPUT'), off('LEVEL')],
       summary: `${circuit} Power off: the readouts show no reading.`,
-      keyHere: keyLoading(buffered),
+      keyHere: keyLoading(buffered, false),
       scene: { ...sceneBase, powered: false, atBuffer: null, atInput: null, levelDb: null },
     };
   }
@@ -358,7 +363,7 @@ function loading(v: BenchValues): Model15Raw {
     states: [buffered ? 'e15_load_buffered' : 'e15_load_direct'],
     bezel: buffered ? [pickup, { k: 'BUF IN', kNarrow: 'BUF', v: atL, vA11y: `the buffer's input receives ${say(atL)}` }, input, level] : [pickup, input, level],
     summary: `${circuit} Power on: that input receives ${say(atL)}, ${say(dbL)} against the pickup's own ${say(srcL)}.`,
-    keyHere: keyLoading(buffered),
+    keyHere: keyLoading(buffered, true),
     scene: { ...sceneBase, powered: true, atBuffer: buffered ? atL : null, atInput: atL, levelDb: dbL },
   };
 }
@@ -411,7 +416,7 @@ export function summingSheet(sc: Scene15Summing): Sheet {
 }
 
 /**
- * DIFFERENTIAL: a difference amplifier with four equal resistors (gain 1). U at (13, 4), − input on top (flip):
+ * BALANCED: a difference amplifier with four equal resistors (gain 1). U at (13, 4), − input on top (flip):
  * COLD runs along y 2 through 10 kΩ and steps down into the − input, RF on the top row back from the output; HOT runs
  * along y 6 through 10 kΩ and steps up into the + input (rows 2 and 6 leave room for both NOISE sources' words at
  * 338 wide, EW_WIDTH_RULING 2026-12-15), which a fourth 10 kΩ holds to REF. With NOISE on, a NOISE source of +200 mV sits
@@ -506,7 +511,7 @@ export function loadingSheet(sc: Scene15Loading): Sheet {
 }
 
 /**
- * The scope as drawn (SUMMING: CH1 IN 1, CH2 IN 2, CH3 OUT; DIFFERENTIAL: CH1 HOT, CH2 COLD, CH3 OUT; inks a, b, c
+ * The scope as drawn (SUMMING: CH1 IN 1, CH2 IN 2, CH3 OUT; BALANCED: CH1 HOT, CH2 COLD, CH3 OUT; inks a, b, c
  * in channel order), 100 mV a division with 0 V on the center line, 200 µs a division. Each wave's last point
  * (t = 2 ms) is dropped: the panel spreads its samples evenly over the 10 divisions. With the power off the three
  * traces lie flat at 0 V, as a scope shows an unpowered circuit. LOADING has no scope.

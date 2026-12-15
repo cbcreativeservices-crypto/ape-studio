@@ -316,7 +316,10 @@ function commonChecks(b: Bench, extras: Record<string, number[]>, captionElsewhe
 /** Numbers a NOTICE quotes for ANOTHER setting ("against 500 mV with LOAD 10 kΩ"): checked at that setting. */
 const NOTICE_ELSEWHERE: Record<string, { n: string; at: V }[]> = {
   '8:load_100k': [{ n: '500 mV', at: { load: 'r10k' } }],
+  '8:taper_log': [{ n: '500 mV', at: { taper: 'linear' } }], // FX3 CG-2-030: "from 500 mV on LINEAR"
   '9:coupling_short': [{ n: '0 V', at: { coupling: 'good' } }],
+  // FX3 CG-2-030: "falls from 62.83 Ω at 1 kHz … from 15.92 mA"
+  '10:freq_100': [{ n: '62.83 Ω', at: { freq: 'khz1' } }, { n: '1 kHz', at: { freq: 'khz1' } }, { n: '15.92 mA', at: { freq: 'khz1' } }],
 };
 
 /** Every number in each task line, checked at the settings the line names. */
@@ -341,7 +344,8 @@ describe('Lesson 8: potentiometers and loading (lesson08Model.ts)', () => {
   taskNumbers(B8, {
     e08_t1: [{ wiper: 50 }, { wiper: 50, taper: 'log' }],
     e08_t2: [{ view: 'direct', source: 'r10k', load: 'r10k' }, { view: 'direct', source: 'r10k', load: 'r100k' }],
-    e08_t3: [{ fault: 'dirty_wiper' }],
+    e08_t3: [{ fault: 'dirty_wiper', wiper: 47 }],
+    e08_t4: [{ wiper: 50 }, { wiper: 50, load: 'r10k' }],
   });
 
   const at = (v: V) => M8.model08({ ...M8.START_08, ...v });
@@ -376,7 +380,7 @@ describe('Lesson 8: potentiometers and loading (lesson08Model.ts)', () => {
     const spots = at({ fault: 'dirty_wiper' }).scene.pot.dropoutSpotsPct;
     assert.ok(spots.length >= 3);
     const inSpot = at({ fault: 'dirty_wiper', wiper: 47 });
-    assert.deepEqual(inSpot.states, ['e08_dirty_wiper']);
+    assert.deepEqual(inSpot.states, ['e08_dirty_dropout'], 'FX3 EX-C-002: inside a spot, the dropout state');
     assert.equal(bezelOf(inSpot, 'OUT')!.v, NO_READING);
     assert.equal(bezelOf(at({ fault: 'dirty_wiper', wiper: 47, load: 'r10k' }), 'OUT')!.v, '0 V');
     const clear = at({ fault: 'dirty_wiper', wiper: 50 });
@@ -447,7 +451,7 @@ describe('Lesson 9: capacitors and RC (lesson09Model.ts)', () => {
       assert.deepEqual(read(at({ power, mode: 'discharge', time: 100 })), ['1.839 V', '−183.9 µA']);
       assert.deepEqual(read(at({ power, mode: 'discharge', time: 500 })), ['33.69 mV', '−3.369 µA']);
     }
-    assert.deepEqual(read(at({ time: 100 })), ['0 V', '0 mA'], 'POWER OFF: nothing charges it');
+    assert.deepEqual(read(at({ time: 100 })), ['0 V', '0 µA'], 'POWER OFF: nothing charges it');
   });
 
   it('the coupling view at the lesson’s levels: GOOD 0 V and 1 V, OPEN 0 V and 0 V, SHORT 2.5 V and 1 V; 15.92 Ω at 1 kHz', () => {
@@ -548,7 +552,7 @@ describe('Lesson 10: inductors and transformers (lesson10Model.ts)', () => {
       assert.deepEqual(t.states, ['e10_transformer_600', 'e10_transformer_freq']);
     }
     const open = at({ power: 'on', part: 'transformer', load: 'open' });
-    assert.deepEqual([bezelOf(open, 'PRI')!.sub, bezelOf(open, 'SEC')!.v, bezelOf(open, 'SEC')!.sub, bezelOf(open, 'Z IN')!.v], ['0 mA', '500 mV', '0 mA', NO_READING]);
+    assert.deepEqual([bezelOf(open, 'PRI')!.sub, bezelOf(open, 'SEC')!.v, bezelOf(open, 'SEC')!.sub, bezelOf(open, 'Z IN')!.v], ['0 µA', '500 mV', '0 µA', NO_READING]);
   });
 
   it('steady DC: a current-limit warning and no number for the held current, never a refusal', () => {
@@ -561,6 +565,7 @@ describe('Lesson 10: inductors and transformers (lesson10Model.ts)', () => {
     const tr = at({ power: 'on', part: 'transformer', source: 'dc' });
     assert.deepEqual(tr.states, ['e10_transformer_dc']);
     assert.equal(bezelOf(tr, 'PRI')!.sub, NO_READING);
+    assert.equal(bezelOf(tr, 'PRI')!.v, NO_READING, 'FX3 EX-C-011: no 1 V across a winding the current limit holds');
     assert.equal(bezelOf(tr, 'SEC')!.v, '0 V');
     assert.ok(LESSON_10.interaction.states.find((s: AnyRec) => s.id === 'e10_transformer_dc').alert);
   });

@@ -24,6 +24,10 @@ export const SHEET_MIN_H_16 = 148;
  *  above the 70 dp floor of the width ruling). */
 export const SCOPE_MIN_H_16 = 130;
 
+/** The SPECTRUM view's dim lines under the noise floor: the SPECTRUM curve's ink, faint, as Case C draws them
+ *  (benches/caseC.tsx DIM_OPACITY). */
+export const SPECTRUM_DIM_OPACITY_16 = 0.3;
+
 export type Spot = { x: number; y: number; w: number; h: number };
 
 /** The gap between the words and the mark (px at text scale 1). */

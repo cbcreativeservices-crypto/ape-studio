@@ -48,7 +48,7 @@
  * KEEP for view_waves: type=low_pass, freq=1592, r=r1k, c=c100n, load=open
  * KEEP for freq_20k: type=low_pass, r=r1k, c=c100n, load=open
  * KEEP for freq_20: type=low_pass, r=r1k, c=c100n, load=open
- * KEEP for load_10k: type=low_pass, r=r1k, c=c100n, freq=20
+ * KEEP for load_10k: type=low_pass, r=r1k, c=c100n, freq=20, view=circuit (FX4, CG-3-004)
  */
 import type { ElectronicsLessonDef } from '../labTypes';
 
@@ -58,13 +58,13 @@ export const LESSON_11: ElectronicsLessonDef = {
   section: 'C',
   title: 'Passive filters',
   purpose:
-    'One resistor and one capacitor make the simplest filter: a circuit that passes some frequencies and holds back others. You’ll see how the same two parts make a low-pass or a high-pass filter, what sets the cutoff, and why the input a filter feeds changes its response.',
+    'One resistor and one capacitor make the simplest filter: a circuit that passes some frequencies and holds back others. You’ll see how the same two parts make a low-pass or a high-pass filter, what sets the cutoff frequency, and why the input a filter feeds changes its response.',
   points: [
     'A resistor and a capacitor in series make a first-order filter (the simplest kind: one capacitor sets how the level changes with frequency). With the output taken across the capacitor, it is a low-pass filter, which passes low frequencies. Taken across the resistor, it is a high-pass filter.',
-    'The cutoff frequency is 1 ÷ (2π × R × C): 1.592 kHz for 1 kΩ and 100 nF. At the cutoff the output is 0.7071 of the input, 3.01 decibels down (−3.01 dB). Its phase shift (how far the output’s wave runs behind or ahead of the input’s) is −45.0° for the low-pass and +45.0° for the high-pass.',
-    'Far past the cutoff, the level falls about 6 dB each time the frequency doubles. A doubling of frequency is called an octave, so this is about 6 dB per octave.',
+    'The cutoff frequency (the cutoff, for short) is 1 ÷ (2π × R × C): 1.592 kHz for 1 kΩ and 100 nF. At the cutoff the output is 0.7071 of the input, 3.01 decibels down (−3.01 dB). Its phase shift (how far the output’s wave runs behind or ahead of the input’s, in degrees: one whole cycle is 360°) is −45.0° for the low-pass and +45.0° for the high-pass.',
+    'Far past the cutoff, on the side the filter holds back, the level falls about 6 dB for each doubling of frequency away from the cutoff (each halving, on a high-pass). A doubling of frequency is called an octave, so this is about 6 dB per octave.',
     'A load changes both the level and the cutoff. With a 10 kΩ load, the 1 kΩ and 100 nF low-pass passes 0.9091 of the input (−0.83 dB), and its cutoff moves up to 1.751 kHz.',
-    'This is the circuit behind a simple filter; the EQ Lab teaches how filters sound. A loudspeaker is not a plain resistor, so a speaker crossover (the filters that split frequencies between a woofer and a tweeter) is only mentioned here, not modeled.',
+    'This is the circuit behind a simple filter; the EQ Lab teaches how filters sound. A loudspeaker is not a plain resistor, so a speaker crossover (the filters that split frequencies between a woofer and a tweeter) is only mentioned here, not modeled. A coupling capacitor (one that passes the signal on to the next circuit and blocks DC) and the input it feeds form this same high-pass: its cutoff frequency sets how low the bass reaches.',
   ],
   figure: {
     caption:
@@ -78,7 +78,7 @@ export const LESSON_11: ElectronicsLessonDef = {
       'REF: the reference point (0 V) of the circuit',
       'Curve: the output level at every frequency',
       'Dot: the frequency picked with FREQ',
-      'Dashed line: 3.01 dB below the pass band, the level that marks the cutoff',
+      'Dashed line: 3.01 dB below the pass-band level (the level across the frequencies the filter passes), the level that marks the cutoff',
       'CH1 IN: the test signal’s wave over time',
       'CH2 OUT: the output’s wave over time',
       'Flags 1 and 2: where 0 V sits for CH1 and CH2',
@@ -90,7 +90,7 @@ export const LESSON_11: ElectronicsLessonDef = {
     kind: 'simulator',
     unit: 'e11_filter',
     intro:
-      'This bench is a filter made from one resistor and one capacitor. Sweep the frequency, swap which part the output is taken across, change the parts, and add a load to see what the next input does to the response.',
+      'This bench is a filter made from one resistor and one capacitor. Sweep the frequency, swap which part the output is taken across, change the parts, and add a load (the input of whatever the filter feeds) to see how it changes the response.',
     controls: [
       {
         id: 'type',
@@ -156,31 +156,31 @@ export const LESSON_11: ElectronicsLessonDef = {
         id: 'e11_low_pass_above',
         label: 'Low-pass above the cutoff',
         caption:
-          'Above the cutoff the low-pass holds the signal back: LEVEL reads lower than at the cutoff, and PHASE shows the output’s wave further behind the input’s. The further FREQ moves up from the cutoff, the lower LEVEL falls and the further behind the wave runs.',
+          'Above the cutoff the low-pass holds the signal back. LEVEL reads lower than −3.01 dB, the level the dashed line marks at the cutoff. PHASE reads further below −45.0°, its value at the cutoff: the output’s wave runs further behind the input’s. The further FREQ moves up from the cutoff, the lower LEVEL falls and the further behind the wave runs.',
       },
       {
         id: 'e11_low_pass_below',
         label: 'Low-pass below the cutoff',
         caption:
-          'Below the cutoff the low-pass lets the signal through: LEVEL reads closer to the input’s level than at the cutoff, and PHASE shows the output’s wave closer to in step with the input’s. The further FREQ moves down from the cutoff, the closer the output comes to the input.',
+          'Below the cutoff the low-pass lets the signal through. LEVEL reads higher than −3.01 dB, the level the dashed line marks at the cutoff. PHASE reads closer to zero than −45.0°, its value at the cutoff: the output’s wave comes closer to in step with the input’s (rising and falling together). The further FREQ moves down from the cutoff, the closer the output comes to the input.',
       },
       {
         id: 'e11_high_pass_below',
         label: 'High-pass below the cutoff',
         caption:
-          'Below the cutoff the high-pass holds the signal back: LEVEL reads lower than at the cutoff, and PHASE shows the output’s wave further ahead of the input’s. The further FREQ moves down from the cutoff, the lower LEVEL falls and the further ahead the wave runs.',
+          'Below the cutoff the high-pass holds the signal back. LEVEL reads lower than −3.01 dB, the level the dashed line marks at the cutoff. PHASE reads further above +45.0°, its value at the cutoff: the output’s wave runs further ahead of the input’s. The further FREQ moves down from the cutoff, the lower LEVEL falls and the further ahead the wave runs.',
       },
       {
         id: 'e11_high_pass_above',
         label: 'High-pass above the cutoff',
         caption:
-          'Above the cutoff the high-pass lets the signal through: LEVEL reads closer to the input’s level than at the cutoff, and PHASE shows the output’s wave closer to in step with the input’s. The further FREQ moves up from the cutoff, the closer the output comes to the input.',
+          'Above the cutoff the high-pass lets the signal through. LEVEL reads higher than −3.01 dB, the level the dashed line marks at the cutoff. PHASE reads closer to zero than +45.0°, its value at the cutoff: the output’s wave comes closer to in step with the input’s (rising and falling together). The further FREQ moves up from the cutoff, the closer the output comes to the input.',
       },
       {
         id: 'e11_low_pass_loaded',
         label: 'Low-pass with a 10 kΩ load',
         caption:
-          'The pass band (the frequencies the filter passes) drops to 0.9091 of the input (−0.83 dB) and CUTOFF moves up to 1.751 kHz. At 1.751 kHz LEVEL reads −3.84 dB, 3.01 dB below the loaded pass band, and PHASE −45.0°.',
+          'The pass-band level (the level across the frequencies the filter passes) drops to 0.9091 of the input (−0.83 dB) and CUTOFF moves up to 1.751 kHz. At 1.751 kHz LEVEL reads −3.84 dB, 3.01 dB below the loaded pass-band level, and PHASE −45.0°.',
       },
       {
         id: 'e11_high_pass_loaded',
@@ -192,7 +192,7 @@ export const LESSON_11: ElectronicsLessonDef = {
         id: 'e11_loaded_parts',
         label: 'A load on other part values',
         caption:
-          'The load across the output moves CUTOFF up: the cutoff now depends on R and the load in parallel, a smaller resistance than R alone. On LOW-PASS the load also lowers the pass band (the frequencies the filter passes), so LEVEL there reads lower than with LOAD OPEN.',
+          'The load across the output moves CUTOFF up: the cutoff now depends on R and the load in parallel, a smaller resistance than R alone. On LOW-PASS the load also lowers the pass-band level (the level across the frequencies the filter passes), so LEVEL there reads lower than with LOAD OPEN.',
       },
       {
         id: 'e11_same_product',
@@ -240,7 +240,7 @@ export const LESSON_11: ElectronicsLessonDef = {
         },
         {
           id: 'b_low_higher',
-          text: 'A low-pass filter with a higher cutoff.',
+          text: 'A low-pass filter with a cutoff higher than 1.592 kHz.',
           why: 'Which part the output is taken across decides which frequencies pass. Across the resistor, high frequencies pass. R × C, and so the cutoff, is unchanged.',
         },
         {
@@ -257,18 +257,18 @@ export const LESSON_11: ElectronicsLessonDef = {
       choices: [
         {
           id: 'a_nothing',
-          text: 'Nothing: a filter’s response is set by its own R and C only.',
+          text: 'Nothing: the cutoff stays at 1.592 kHz, set by R and C alone.',
           why: 'The input it feeds becomes part of the circuit. It takes current through the 1 kΩ resistor, which lowers the level and moves the cutoff.',
         },
         {
           id: 'b_down',
-          text: 'The cutoff moves down and the pass band rises above 0.00 dB.',
+          text: 'The cutoff moves down and the pass-band level rises above 0.00 dB.',
           why: 'A passive filter cannot give more than its input. The load also lowers the resistance the capacitor charges through, which moves the cutoff up, not down.',
         },
         {
           id: 'c_both',
-          text: 'The pass band (the frequencies it passes) drops to 0.9091 of the input (−0.83 dB) and the cutoff moves up to 1.751 kHz.',
-          why: 'Right. The 1 kΩ and the 10 kΩ form a divider, 10 ÷ 11 = 0.9091, and the capacitor now charges through 909.1 Ω (1 kΩ and 10 kΩ in parallel), which raises the cutoff to 1.751 kHz.',
+          text: 'The level falls to −0.83 dB; the cutoff rises to 1.751 kHz.',
+          why: 'Right. The pass-band level (the level across the frequencies the filter passes) drops to 0.9091 of the input, which is −0.83 dB. The 1 kΩ and the 10 kΩ form a divider, 10 ÷ 11 = 0.9091, and the capacitor now charges through 909.1 Ω (1 kΩ and 10 kΩ in parallel), which raises the cutoff to 1.751 kHz.',
         },
       ],
       correctId: 'c_both',
@@ -284,8 +284,9 @@ export const LESSON_11: ElectronicsLessonDef = {
       body: [
         'Cutoff: fc = 1 ÷ (2π × 1000 Ω × 0.0000001 F) = 1591.55 Hz.',
         'Output against input at a frequency f: low-pass 1 ÷ √(1 + (f ÷ fc)²); high-pass (f ÷ fc) ÷ √(1 + (f ÷ fc)²). At f = fc both are 1 ÷ √2, which is −3.0103 dB.',
+        'Far from the cutoff, 6 dB per octave is the same slope as about 20 dB for each tenfold change in frequency.',
         'Phase: low-pass −atan(f ÷ fc); high-pass 90° − atan(f ÷ fc), where atan is the inverse tangent. At f = fc these are −45° and +45°.',
-        'With a 10 kΩ load: the low-pass pass band is 10 kΩ ÷ (1 kΩ + 10 kΩ) = 10 ÷ 11, and the cutoff is 1 ÷ (2π × 909.1 Ω × 100 nF) = 1750.7 Hz, using the 1 kΩ and the 10 kΩ in parallel.',
+        'With a 10 kΩ load: the low-pass pass-band level is 10 kΩ ÷ (1 kΩ + 10 kΩ) = 10 ÷ 11, and the cutoff is 1 ÷ (2π × 909.1 Ω × 100 nF) = 1750.7 Hz, using the 1 kΩ and the 10 kΩ in parallel.',
       ],
     },
     {
@@ -310,12 +311,12 @@ export const LESSON_11: ElectronicsLessonDef = {
     {
       id: 't_key',
       anchor: 'ew.11.key',
-      says: 'The key names every mark: the source, the resistor R, the capacitor C, OUT, the load RL, REF (the reference point), the curve, the dot, the dashed cutoff line, and the scope channels CH1 and CH2.',
+      says: 'The key names every mark: the source, the resistor R, the capacitor C, OUT, the load resistor RL, REF (reference point), the curve, the dot, the dashed cutoff line, and scope channels CH1 and CH2.',
     },
     {
       id: 't_readouts',
       anchor: 'ew.11.readouts',
-      says: 'CUTOFF is where the output is 3.01 dB down. LEVEL is the output against the input. PHASE is how far the output’s wave runs ahead (+) of or behind (−) the input’s, in degrees.',
+      says: 'CUTOFF: where the output is 3.01 dB below the pass-band level. LEVEL: the output against the input. PHASE: how far the output’s wave runs ahead (+) of or behind (−) the input’s, in degrees.',
     },
     {
       id: 't_parts',
@@ -354,7 +355,7 @@ export const LESSON_11: ElectronicsLessonDef = {
       id: 'freq_20k',
       anchor: ['ew.11.freq', 'ew.11.readouts'],
       do: 'Drag the FREQ slider to 20 kHz.',
-      notice: 'LEVEL reads −22.01 dB, against −16.07 dB at 10 kHz: far above the cutoff, each doubling of the frequency drops the level by about 6 dB.',
+      notice: 'LEVEL reads −22.01 dB. The words at the left, just over the graph, give the level at 10 kHz: −16.07 dB. Far above the cutoff, each doubling of the frequency drops the level by about 6 dB.',
       why: 'Far above the cutoff the capacitor’s opposition halves each time the frequency doubles, so the output halves too: about 6 dB per octave (an octave is a doubling of frequency).',
       target: { control: 'freq', value: '20000' },
     },
@@ -370,7 +371,7 @@ export const LESSON_11: ElectronicsLessonDef = {
       id: 'load_10k',
       anchor: ['ew.11.load', 'ew.11.drawing', 'ew.11.readouts'],
       do: 'Tap LOAD and pick 10 kΩ.',
-      notice: 'LEVEL drops to −0.83 dB, 0.9091 of the input, and CUTOFF moves up to 1.751 kHz. The whole curve has changed.',
+      notice: 'RL now sits across OUT. LEVEL drops to −0.83 dB, 0.9091 of the input, and CUTOFF moves up to 1.751 kHz: the whole curve sits a little lower and bends down at a higher frequency than with LOAD OPEN.',
       why: 'The load draws current through the 1 kΩ resistor, which costs level: 10 ÷ 11 = 0.9091. The capacitor now charges through 1 kΩ and 10 kΩ in parallel, 909.1 Ω (ohms), which raises the cutoff.',
       target: { control: 'load', value: 'r10k' },
     },
@@ -393,7 +394,7 @@ export const LESSON_11: ElectronicsLessonDef = {
     },
     {
       id: 'e11_t4',
-      text: 'On LOW-PASS with R 1 kΩ and C 100 nF, set LOAD to 10 kΩ: CUTOFF moves up to 1.751 kHz and the pass band drops to −0.83 dB.',
+      text: 'On LOW-PASS with R 1 kΩ and C 100 nF, set LOAD to 10 kΩ: CUTOFF moves up to 1.751 kHz and the pass-band level drops to −0.83 dB.',
       proof: ['e11_low_pass_loaded'],
     },
   ],

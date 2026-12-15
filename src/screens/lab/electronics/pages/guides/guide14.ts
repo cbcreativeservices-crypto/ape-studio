@@ -17,6 +17,12 @@
  *   power_on_inverting  INVERTING, RF 20 kΩ, INPUT 500 mV, FEEDBACK CONNECTED       (NOTICE: 1 V peak, upside down)
  *   input_3v            POWER ON, INVERTING, RF 20 kΩ, FEEDBACK CONNECTED           (NOTICE: asks 6 V, flat at ±4 V)
  *   feedback_open       POWER ON, INVERTING                                         (NOTICE: ±4 V, flips at 0 V)
+ *   FX5 (EX-D-006, CG-3-024): five steps take the learner to SINGLE SUPPLY, which point 5 and quick check 3 test:
+ *   power_off_repair    none                                                        (NOTICE: flat at 0 V)
+ *   feedback_connected  POWER OFF                                                   (a repair: POWER OFF)
+ *   input_500           POWER OFF, FEEDBACK CONNECTED                               (NOTICE: IN PK 0 V while off)
+ *   circuit_single      POWER OFF, FEEDBACK CONNECTED, INPUT 500 mV                 (NOTICE: MID 2.5 V, C and RB)
+ *   power_on_single     SINGLE SUPPLY, RF 20 kΩ, INPUT 500 mV, FEEDBACK CONNECTED   (NOTICE: 1 V to 4 V, gain 3)
  *
  * TRY THIS numbers are model14's (test/electronicsBenchD1Pass2_20261214 pins each one).
  */
@@ -38,12 +44,13 @@ const K = {
   rf20: { rule: { param: 'rf', eq: '20k' }, hint: 'First, with POWER OFF, tap RF and pick 20 kΩ.' },
   in500: { rule: { param: 'input', eq: '500_mv' }, hint: 'First, tap INPUT and pick 500 mV.' },
   fbOk: { rule: { param: 'feedback', eq: 'connected' }, hint: 'First, with POWER OFF, tap FEEDBACK and pick CONNECTED.' },
+  single: { rule: { param: 'circuit', eq: 'single_supply' }, hint: 'First, with POWER OFF, tap CIRCUIT and pick SINGLE SUPPLY.' },
 } as const;
 
 const FINISH_14: GuideFinish = {
   walkIntro: {
     learn: 'How feedback sets an amplifier’s gain, and why the output flattens at its limits.',
-    next: 'You’ll change the circuit and the gain, push the output into clipping, and break the feedback.',
+    next: 'You’ll change the circuit and the gain, push the output into clipping, break the feedback, and run the amplifier from one supply.',
   },
   abbreviations: {
     V: 'volts',
@@ -61,6 +68,11 @@ const FINISH_14: GuideFinish = {
     power_on_inverting: { doneLine: 'You set POWER to ON with the inverting circuit.', keep: [K.inv, K.rf20, K.in500, K.fbOk] },
     input_3v: { doneLine: 'You set INPUT to 3 V.', keep: [K.on, K.inv, K.rf20, K.fbOk] },
     feedback_open: { doneLine: 'You set FEEDBACK to OPEN.', keep: [K.on, K.inv] },
+    power_off_repair: { doneLine: 'You set POWER to OFF.' },
+    feedback_connected: { doneLine: 'You set FEEDBACK to CONNECTED.', keep: [K.off] },
+    input_500: { doneLine: 'You set INPUT to 500 mV.', keep: [K.off, K.fbOk] },
+    circuit_single: { doneLine: 'You set CIRCUIT to SINGLE SUPPLY.', keep: [K.off, K.fbOk, K.in500] },
+    power_on_single: { doneLine: 'You set POWER to ON with the single-supply circuit.', keep: [K.single, K.rf20, K.in500, K.fbOk] },
   },
 };
 
@@ -84,6 +96,11 @@ export const GUIDE_14: EwGuide = {
       power_on_inverting: ['ew.14.power'],
       input_3v: ['ew.14.input'],
       feedback_open: ['ew.14.feedback'],
+      power_off_repair: ['ew.14.power'],
+      feedback_connected: ['ew.14.feedback'],
+      input_500: ['ew.14.input'],
+      circuit_single: ['ew.14.circuit'],
+      power_on_single: ['ew.14.power'],
     },
   },
   finish: FINISH_14,
@@ -97,6 +114,7 @@ export const GUIDE_14: EwGuide = {
       'Under it, the scope: CH1 IN, CH2 ASKS (dashed: the output the gain asks for) and CH3 OUT (the output this model gives). Where OUT covers ASKS, the gain gets all it asks for.',
       'When the bench refuses SINGLE SUPPLY with INPUT 3 V, a graph takes the scope’s place: where the input would swing on 2.5 V, against the 0 V and 5 V rails.',
       'The readouts show IN PK, GAIN, ASKS PK and OUT PK: the peaks, and the gain the resistors set.',
+      'In SINGLE SUPPLY the rails are +5 V and 0 V. C and RB hold the + input at MID 2.5 V, and the scope’s center line is MID 2.5 V. Every voltage is still measured from the 0 V rail.',
     ],
     control: [
       'POWER: OFF or ON.',
@@ -118,7 +136,7 @@ export const GUIDE_14: EwGuide = {
     tryThis: [
       'INVERTING, RF 20 kΩ, INPUT 500 mV: OUT PK reads 1 V, upside down.',
       'NON-INVERTING, RF 30 kΩ, INPUT 3 V: ASKS PK reads 12 V, and the output runs flat at 4 V and −4 V.',
-      'SINGLE SUPPLY, RF 20 kΩ: the output swings from 1 V to 4 V around REF 2.5 V.',
+      'SINGLE SUPPLY, RF 20 kΩ: the output swings from 1 V to 4 V around MID 2.5 V.',
     ],
   },
 };

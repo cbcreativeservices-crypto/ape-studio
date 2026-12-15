@@ -48,6 +48,7 @@ const S = await import(`${EW}art/schematic/sheet.ts`);
 const SG = await import(`${EW}art/schematic/geometry.ts`);
 const PG = await import(`${EW}art/panels/geometry.ts`);
 const { CASE_20, STOP_CHOICE_ID } = await import(`${EW}data/case20.ts`);
+const { CASE_PART_ACTIONS } = await import(`${EW}data/caseParts.ts`);
 const { LESSON_20 } = await import(`${EW}data/lesson20.ts`);
 const { GUIDE_20 } = await import(`${EW}pages/guides/guide20.ts`);
 const { buildEwWalk } = await import(`${EW}pages/ewWalk.ts`);
@@ -155,11 +156,23 @@ class Page {
   hazard(choice: string): void {
     this.p = F.pickHazard(this.p, choice);
   }
+  /** The DIAGNOSIS card's pick, as CasePage makes it (FX7: the guide walks JOB 1 to passed). */
+  dx(choice: string): void {
+    this.p = F.pickDiagnosis(CASE_20, this.job, this.p, STOP_CHOICE_ID, choice);
+  }
+  /** The ACTION card's pick, as CasePage makes it: a part change is refused while POWER is ON. */
+  act(choice: string): void {
+    const r = F.pickAction(CASE_20, this.job, this.p, STOP_CHOICE_ID, choice, this.powered, CASE_PART_ACTIONS.l20_troubleshooting);
+    this.actionRefusal = r.refusal;
+    this.p = r.progress;
+  }
   states(): string[] {
     return M.lessonStates20({ stage: this.stage as any, job: this.job, v: this.v, reading: this.view().reading, repaired: this.p.repaired, actionRefused: !!this.actionRefusal });
   }
   reported(): AnyRec {
-    return { ...this.v, job: this.jobId, log: this.lastLog, state: this.states()[0] ?? '', stage: this.stage, picks: this.picks };
+    // `track` mirrors CasePage: 'moved' only when TOOL is METER Ω and PROBES has left POT TRACK.
+    const track = this.v.tool === 'meter_ohms' && this.v.probes !== 'pot_track' ? 'moved' : 'shown';
+    return { ...this.v, job: this.jobId, log: this.lastLog, state: this.states()[0] ?? '', stage: this.stage, picks: this.picks, track };
   }
 }
 
@@ -364,7 +377,7 @@ const WALK = finishGuide(BARE, GUIDE_20.finish);
 // CASE_20.controls is the page's whole dock: JOB, the bench's own three, LOG READING.
 const DOCK_IDS: string[] = CASE_20.controls.map((c: AnyRec) => c.id);
 const LABELS: string[] = CASE_20.controls.map((c: AnyRec) => c.label);
-const REPORTED = new Set(['job', 'log', 'state', 'stage', 'picks', ...M.CONTROLS_20.map((c: AnyRec) => c.id)]);
+const REPORTED = new Set(['job', 'log', 'state', 'stage', 'picks', 'track', ...M.CONTROLS_20.map((c: AnyRec) => c.id)]);
 const list = (a: unknown): string[] => (a == null ? [] : Array.isArray(a) ? (a as string[]) : [a as string]);
 const holds = (rule: AnyRec, s: AnyRec): boolean => ('all' in rule ? rule.all.every((r: AnyRec) => holds(r, s)) : leafHolds(rule, s));
 const stepOf = (id: string): AnyRec => WALK.steps.find((s: AnyRec) => s.id === `ew.20.${id}`)!;
@@ -418,6 +431,7 @@ describe('4. GUIDE_20', () => {
       if (name === 'state') assert.ok(LESSON_20.interaction.states.some((x: AnyRec) => x.id === leaf.eq), leaf.eq);
       else if (name === 'job') assert.ok(JOBS.includes(leaf.eq));
       else if (name === 'log') assert.ok(CASE_20.evidence.some((e: AnyRec) => e.id === leaf.eq));
+      else if (name === 'track') assert.ok(['shown', 'moved'].includes(leaf.eq));
       else assert.ok(optionIds(name).includes(leaf.eq), `${name} = ${leaf.eq}`);
     }
   });
@@ -437,12 +451,13 @@ describe('4. GUIDE_20', () => {
     assert.ok(CASE_20.evidence.some((e: AnyRec) => stepOf('log_wiper').notice.includes(`“${e.label}”`)));
   });
 
-  it('the guide ends with a logged reading, so every WHY is true of the walk (lead’s ruling 1)', () => {
+  it('the guide ends with a logged reading that passes JOB 1, so every WHY is true of the walk (lead’s ruling 1; FX7 CG-4-002)', () => {
     const last = WALK.steps.at(-1)!;
-    assert.equal(last.id, 'ew.20.log_wiper');
+    assert.equal(last.id, 'ew.20.relog_tp4');
     assert.equal(last.do, 'Tap LOG READING.');
-    assert.ok(holds(last.done, { job: 'job_1', tool: 'meter_ohms', power: 'off', probes: 'wiper_track', log: 'ohm_wiper_track' }));
-    assert.ok(LESSON_20.walkthrough.length <= 7);
+    assert.ok(holds(last.done, { job: 'job_1', tool: 'scope', power: 'on', probes: 'tp4', log: 'scope_tp4', state: 'e20_job_passed' }));
+    // The lead raised the lab checker's step budget for Lesson 20 to 20 (it was 7) so the guide walks one whole job.
+    assert.ok(LESSON_20.walkthrough.length <= 20);
     assert.ok(!WALK.steps.some((s: AnyRec) => /\bWith this reading logged\b/.test(s.why) && s.id !== last.id));
   });
 
@@ -502,14 +517,25 @@ describe('4. GUIDE_20', () => {
 const DO: Record<string, (pg: Page) => void> = {
   hazard_go_on: (pg) => pg.hazard(F.hazardAnswer(CASE_20, pg.job, STOP_CHOICE_ID)),
   power_on: (pg) => assert.ok(pg.change('power', 'on')),
+  log_tp4: (pg) => assert.ok(pg.log()),
   probe_tp2: (pg) => assert.ok(pg.change('probes', 'tp2')),
+  log_tp2: (pg) => assert.ok(pg.log()),
   probe_tp1: (pg) => assert.ok(pg.change('probes', 'tp1')),
+  log_tp1: (pg) => assert.ok(pg.log()),
   power_off_ohms: (pg) => {
     assert.ok(pg.change('power', 'off'));
     assert.ok(pg.change('tool', 'meter_ohms'));
   },
   wiper_track: (pg) => assert.ok(pg.change('probes', 'wiper_track')),
   log_wiper: (pg) => assert.ok(pg.log()),
+  pick_diagnosis: (pg) => pg.dx(JOB('job_1').diagnosisId),
+  pick_action: (pg) => pg.act(JOB('job_1').actionId),
+  retest_scope: (pg) => assert.ok(pg.change('tool', 'scope')),
+  retest_on: (pg) => assert.ok(pg.change('power', 'on')),
+  retest_tp2: (pg) => assert.ok(pg.change('probes', 'tp2')),
+  relog_tp2: (pg) => assert.ok(pg.log()),
+  retest_tp4: (pg) => assert.ok(pg.change('probes', 'tp4')),
+  relog_tp4: (pg) => assert.ok(pg.log()),
 };
 const NUMBER = /\d+(?:\.\d+)? ?(?:mV|V|kΩ|MΩ|Ω)(?![a-zA-Z])|\bOL\b/g;
 /** Numbers a NOTICE quotes about a reading the bench is NOT showing (what another cause or a working unit reads). */
@@ -544,12 +570,21 @@ describe('5. GUIDE_20 walked in node', () => {
         assert.equal(pg.p.before.ohm_wiper_track, 'OL');
         assert.ok(JOB('job_1').required.includes('ohm_wiper_track'), 'the line said NEEDED before');
       }
+      if (id === 'log_tp4') assert.equal(pg.p.before.scope_tp4, '0 V');
+      if (id === 'log_tp2') assert.equal(pg.p.before.scope_tp2, '0 V');
+      if (id === 'log_tp1') assert.equal(pg.p.before.scope_tp1, '1 V');
+      if (id === 'pick_diagnosis') assert.equal(pg.stage, 'act');
+      if (id === 'pick_action') assert.deepEqual([pg.stage, pg.p.repaired], ['verify', true]);
+      if (id === 'relog_tp2') assert.equal(pg.p.after.scope_tp2, '498.8 mV');
     }
+    // The guide ends with JOB 1 passed (review CG-4-002).
+    assert.equal(pg.stage, 'passed');
+    assert.equal(pg.p.after.scope_tp4, '498.8 mV');
   });
 
   it('(1b) the merged step counts in either order of its two taps, and its NOTICE waits for POT TRACK', () => {
     const pg = new Page();
-    for (const id of ['hazard_go_on', 'power_on', 'probe_tp2', 'probe_tp1']) DO[id]!(pg);
+    for (const id of ['hazard_go_on', 'power_on', 'log_tp4', 'probe_tp2', 'log_tp2', 'probe_tp1', 'log_tp1']) DO[id]!(pg);
     const s = stepOf('power_off_ohms');
     assert.ok(pg.change('tool', 'meter_ohms'), 'TOOL first, with POWER ON');
     assert.equal(pg.reported().state, 'e20_ohms_refused');
@@ -559,6 +594,12 @@ describe('5. GUIDE_20 walked in node', () => {
     assert.ok(holds(s.requires[0].rule, pg.reported()));
     assert.ok(pg.change('probes', 'tp3_0v'));
     assert.equal(holds(s.requires[0].rule, pg.reported()), false, 'off POT TRACK the card shows its restore line');
+    // Review 2026-12-15 (seen on screen): before the step's own taps TOOL is SCOPE, whose PROBES lane has no POT TRACK
+    // position, so the card must not ask for it there.
+    const before = new Page();
+    for (const id of ['hazard_go_on', 'power_on', 'log_tp4', 'probe_tp2', 'log_tp2', 'probe_tp1', 'log_tp1']) DO[id]!(before);
+    assert.equal(before.reported().tool, 'scope');
+    assert.ok(holds(s.requires[0].rule, before.reported()), 'with TOOL on SCOPE the POT TRACK line is not shown');
   });
 
   it('(2) a kept setting left wrong: the step never counts and its hint is due', () => {

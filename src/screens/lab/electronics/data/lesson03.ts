@@ -36,7 +36,7 @@
  *   (d) power=on, load=r_100, limit=ma_20 (CC, 2 V, 40 mW).
  * KEEP for view_bands: load=r_1k
  * KEEP for power_on_1k: load=r_1k, part=quarter_w
- * KEEP for power_on_100: load=r_100, part=quarter_w, limit=off
+ * KEEP for power_on_100: load=r_100, part=quarter_w, limit=off, view=circuit
  * KEEP for limit_20: load=r_100, power=on
  */
 import type { ElectronicsLessonDef } from '../labTypes';
@@ -51,9 +51,9 @@ export const LESSON_03: ElectronicsLessonDef = {
   points: [
     'Ohm’s law links voltage, current and resistance: current I = V ÷ R. 12 V across 1 kΩ drives 12 mA (milliamps, thousandths of an amp); 12 V across 100 Ω drives 120 mA.',
     'A resistor turns power into heat. P = V × I = I² × R = V² ÷ R, and all three give the same answer: 12 V × 12 mA = 144 mW (milliwatts).',
-    'A power rating is the most heat a part is built to handle: a limit to stay under, not a goal to reach. A real part’s limit drops as it gets hotter, and the part’s data sheet (the maker’s document of its ratings) says by how much. No single margin fits every part.',
+    'A power rating is the most heat a part is built to handle: a limit to stay under, not a goal to reach. A real part’s limit drops as the air around it gets hotter, and the part’s data sheet (the maker’s document of its ratings) says by how much. No one amount of room below the limit fits every part.',
     'Tolerance is a different number: how far the real resistance may sit from the marked value. Color bands brown, black, red, gold mean 1 kΩ ±5 %, so a good part measures between 950 Ω and 1.05 kΩ (1050 Ω).',
-    'A bench supply works in one of two modes. In CV (constant voltage) it holds its set voltage. If the load tries to draw more current than the LIMIT, the supply changes to CC (constant current): it holds the current at the limit and lets its voltage fall.',
+    'A bench supply works in one of two modes. In CV (constant voltage) it holds its set voltage. If the load (the part the supply powers) tries to draw more current than the LIMIT, the supply changes to CC (constant current): it holds the current at the limit and lets its voltage fall.',
   ],
   figure: {
     caption:
@@ -66,6 +66,8 @@ export const LESSON_03: ElectronicsLessonDef = {
       'LIMIT: the most current the supply will deliver',
       'OVER RATING: the resistor is taking more power than its rating',
       'Arrow: conventional current, from + around the loop to −',
+      'REF (0 V REF): the reference point every voltage is measured from',
+      'Number on a wire, such as 12 V: the voltage at that point, measured from 0 V REF',
       'Bands 1 and 2: the first two digits of the value',
       'Band 3: the multiplier, how many zeros follow the two digits',
       'Band 4: the tolerance; gold means ±5 %',
@@ -95,7 +97,7 @@ export const LESSON_03: ElectronicsLessonDef = {
         id: 'limit',
         label: 'LIMIT',
         range: 'OFF / 20 mA',
-        note: 'The most current the supply will deliver. OFF means the model applies no limit. Works with POWER ON, like the knob on a real supply.',
+        note: 'The most current the supply will deliver. OFF stands for the knob turned fully up: a real supply always keeps some limit, usually far above the 120 mA the 100 Ω load can draw. This bench applies no limit on OFF. Works with POWER ON, like the knob on a real supply.',
       },
       {
         id: 'view',
@@ -120,7 +122,7 @@ export const LESSON_03: ElectronicsLessonDef = {
         id: 'e03_r1k_quarter',
         label: '1 kΩ on a ¼ W part',
         caption:
-          'CV at 12 V. 12 mA flows (12 V ÷ 1 kΩ) and the resistor takes 144 mW (12 V × 12 mA): RATING reads INSIDE for a ¼ W (250 mW) part. A real part’s limit drops as it gets hotter, so the data sheet decides before real use.',
+          'CV at 12 V. 12 mA flows (12 V ÷ 1 kΩ) and the resistor takes 144 mW (12 V × 12 mA): RATING reads INSIDE for a ¼ W (250 mW) part. A real part’s limit drops as the air around it gets hotter, so the data sheet decides before real use.',
       },
       {
         id: 'e03_r1k_two',
@@ -140,7 +142,7 @@ export const LESSON_03: ElectronicsLessonDef = {
         id: 'e03_r100_two',
         label: '100 Ω on a 2 W part',
         caption:
-          'CV at 12 V, 120 mA and 1.44 W: RATING reads INSIDE for a 2 W part, but the part runs hot. A real part’s limit drops as it gets hotter, so its data sheet decides whether 1.44 W is acceptable where it is used.',
+          'CV at 12 V, 120 mA and 1.44 W: RATING reads INSIDE for a 2 W part, but the part runs hot. A real part’s limit drops as the air around it gets hotter, so its data sheet decides whether 1.44 W is acceptable where it is used.',
       },
       {
         id: 'e03_limit_r100',
@@ -176,8 +178,8 @@ export const LESSON_03: ElectronicsLessonDef = {
       choices: [
         {
           id: 'a_no_over',
-          text: 'No: 1.44 W is almost six times its rating. The part needs a power rating above 1.44 W, checked against its data sheet.',
-          why: 'Right. A rating is a limit. A real ¼ W part at 1.44 W would overheat and could burn out.',
+          text: 'No: 1.44 W is almost six times the 250 mW rating.',
+          why: 'Right. A rating is a limit. A real ¼ W part at 1.44 W would overheat and could burn out. The part needs a power rating above 1.44 W, checked against its data sheet.',
         },
         {
           id: 'b_target',
@@ -186,7 +188,7 @@ export const LESSON_03: ElectronicsLessonDef = {
         },
         {
           id: 'c_ac_only',
-          text: 'Yes: the value is right, and power ratings matter only for AC.',
+          text: 'Yes: the value is right, and power ratings matter only for AC (alternating current).',
           why: 'A resistor turns power into heat with DC just as with AC. At 12 V DC this resistor takes 1.44 W.',
         },
       ],
@@ -199,18 +201,18 @@ export const LESSON_03: ElectronicsLessonDef = {
       choices: [
         {
           id: 'a_broken',
-          text: 'The supply is faulty: a 12 V supply should always show 12 V.',
+          text: 'The supply is faulty: a supply set to 12 V should show 12 V whatever load is connected.',
           why: 'Showing CC is the supply doing its job: the supply holds the current at the LIMIT, and the voltage falls to whatever that current needs.',
         },
         {
           id: 'b_limited',
-          text: 'The load would draw 120 mA at 12 V, so the supply holds 20 mA, and 20 mA through 100 Ω needs only 2 V.',
-          why: 'Right. In CC the supply holds the current at its limit: 20 mA × 100 Ω = 2 V, and the resistor takes 40 mW.',
+          text: 'The supply reached its 20 mA LIMIT, and 20 mA through 100 Ω needs only 2 V.',
+          why: 'Right. The load would draw 120 mA at 12 V, so in CC the supply holds the current at its limit: 20 mA × 100 Ω = 2 V, and the resistor takes 40 mW.',
         },
         {
           id: 'c_resistor_changed',
-          text: 'The resistor’s value changed to 10 Ω.',
-          why: 'The resistor is still 100 Ω. At 2 V, 100 Ω passes 20 mA, which is exactly the LIMIT.',
+          text: 'The resistor’s value changed to 10 Ω and pulled the output down to 2 V.',
+          why: 'The resistor is still 100 Ω. At 2 V, 100 Ω passes 20 mA, which is exactly the LIMIT. A 10 Ω load held at 20 mA would read only 0.2 V.',
         },
       ],
       correctId: 'b_limited',
@@ -227,13 +229,13 @@ export const LESSON_03: ElectronicsLessonDef = {
         },
         {
           id: 'b_five_watt',
-          text: 'The gold band means the part can take up to 5 W.',
+          text: 'The gold band means the part can take up to 5 W of power.',
           why: 'The fourth band gives the tolerance, not the power rating. A resistor’s power rating comes from its data sheet and its size.',
         },
         {
           id: 'c_in_tolerance',
-          text: 'The part is good: 1.02 kΩ is inside 1 kΩ ±5 %, which runs from 950 Ω to 1.05 kΩ.',
-          why: 'Right. Brown, black, red, gold is 1 kΩ ±5 %, and 1.02 kΩ sits inside that range. Tolerance tells you nothing about the power rating.',
+          text: 'The part is good: 1.02 kΩ is inside 1 kΩ ±5 %.',
+          why: 'Right. Brown, black, red, gold is 1 kΩ ±5 %, which runs from 950 Ω to 1.05 kΩ, and 1.02 kΩ sits inside that range. Tolerance tells you nothing about the power rating.',
         },
       ],
       correctId: 'c_in_tolerance',
@@ -268,7 +270,7 @@ export const LESSON_03: ElectronicsLessonDef = {
     {
       id: 't_key',
       anchor: 'ew.03.key',
-      says: 'The key names the supply terminals, the resistor and its rating label, CV and CC, the LIMIT, and what each of the four color bands means.',
+      says: 'The key names the supply terminals, the resistor and its rating label, CV and CC, the LIMIT, REF, the voltage on a wire, and what each of the four color bands means.',
     },
     {
       id: 't_load_part',
@@ -298,12 +300,20 @@ export const LESSON_03: ElectronicsLessonDef = {
       target: { control: 'view', value: 'bands' },
     },
     {
+      id: 'view_circuit',
+      anchor: ['ew.03.view', 'ew.03.drawing'],
+      do: 'Tap VIEW and pick CIRCUIT.',
+      notice: 'The drawing shows the circuit again: the supply wired to R1, a 1 kΩ resistor rated ¼ W. With POWER OFF, no current arrows are drawn.',
+      why: 'The color bands tell the part’s value. The circuit view shows what the part does with power on: the current through it, its power and whether it stays inside its rating.',
+      target: { control: 'view', value: 'circuit' },
+    },
+    {
       id: 'power_on_1k',
       anchor: ['ew.03.power', 'ew.03.readouts'],
       do: 'Tap POWER and pick ON.',
       notice:
         'The supply shows CV at 12 V. 12 mA flows, and the resistor takes 144 mW (milliwatts): inside the ¼ W (250 mW) rating of the part.',
-      why: 'Current I = 12 V ÷ 1 kΩ = 12 mA, and power P = 12 V × 12 mA = 144 mW. A real part’s limit drops as it gets hotter, so its data sheet has the final word before real use.',
+      why: 'Current I = 12 V ÷ 1 kΩ = 12 mA, and power P = 12 V × 12 mA = 144 mW. A real part’s limit drops as the air around it gets hotter, so its data sheet has the final word before real use.',
       target: { control: 'power', value: 'on' },
     },
     {
@@ -318,7 +328,7 @@ export const LESSON_03: ElectronicsLessonDef = {
       id: 'load_100',
       anchor: ['ew.03.load', 'ew.03.drawing'],
       do: 'Tap LOAD and pick 100 Ω.',
-      notice: 'The drawing now shows a 100 Ω resistor. With POWER OFF, every readout stays at 0 mA and 0 W.',
+      notice: 'The drawing now shows a 100 Ω resistor. With POWER OFF, the current reads 0 mA and the power 0 W.',
       why: 'Predict before you power on: one tenth of the resistance lets ten times the current flow. 12 V ÷ 100 Ω = 120 mA.',
       target: { control: 'load', value: 'r_100' },
     },
@@ -327,7 +337,7 @@ export const LESSON_03: ElectronicsLessonDef = {
       anchor: ['ew.03.power', 'ew.03.readouts'],
       do: 'Tap POWER and pick ON.',
       notice:
-        '120 mA flows and the resistor takes 1.44 W. RATING reads OVER: 1.44 W is almost six times the 250 mW a ¼ W part is rated for.',
+        '120 mA flows and the resistor takes 1.44 W. RATING reads OVER: 1.44 W is almost six times the 250 mW a ¼ W part is rated for. The drawing marks R1 hot, with OVER RATING beside it.',
       why: 'A real ¼ W part this far over its rating would overheat and could burn out. The bench shows the ideal numbers with RATING reading OVER beside them, so an overload is never hidden.',
       target: { control: 'power', value: 'on' },
     },

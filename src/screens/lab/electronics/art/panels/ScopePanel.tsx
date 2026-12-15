@@ -52,6 +52,10 @@ export type ScopePanelProps = {
   traces: readonly ScopeTrace[];
   /** seconds per division */
   timePerDiv: number;
+  /** The time base in the words the lesson's own dial uses ("0.2 ms/div"), when they differ from fmtSeconds'
+   *  ("200 µs/div"): the number under the screen is then the one on the key and on the guide card (walker
+   *  WK3-A-6-04, 2026-12-15). Left out: timePerDivText(timePerDiv). */
+  timeBaseText?: string;
   caption?: string;
   /** the trigger level in divisions above the center, and whether the engine found it inside the wave */
   trigger?: { levelDiv: number; armed: boolean };
@@ -84,15 +88,15 @@ function flagD(f: ScopeFlag, point: number): string {
   return `M${tip.x} ${tip.y} L${b} ${r.y} L${r.x + r.w} ${r.y} L${r.x + r.w} ${r.y + r.h} L${b} ${r.y + r.h} Z`;
 }
 
-export function ScopePanel({ w, h, ts, traces, timePerDiv, caption, trigger, note }: ScopePanelProps) {
+export function ScopePanel({ w, h, ts, traces, timePerDiv, timeBaseText, caption, trigger, note }: ScopePanelProps) {
   const shown = useMemo(() => traces.slice(0, 3), [traces]);
   const L = useMemo<ScopeLayout>(() => {
     const specs = shown.map((t) => {
       const e = traceExtent(t.samples, t.voltsPerDiv, t.zeroDiv);
       return { label: t.label, scale: voltsPerDivText(t.voltsPerDiv), zeroDiv: t.zeroDiv, endDiv: e.endDiv, offTop: e.offTop, offBottom: e.offBottom, ink: t.ink };
     });
-    return scopeLayout(w, h, ts, { traces: specs, timeBase: timePerDivText(timePerDiv), caption, note, trigger: trigger ?? null });
-  }, [w, h, ts, shown, timePerDiv, caption, note, trigger]);
+    return scopeLayout(w, h, ts, { traces: specs, timeBase: timeBaseText ?? timePerDivText(timePerDiv), caption, note, trigger: trigger ?? null });
+  }, [w, h, ts, shown, timePerDiv, timeBaseText, caption, note, trigger]);
   const paths = useMemo(() => shown.map((t) => mk(traceD(t.samples, t.voltsPerDiv, t.zeroDiv, L).d)), [shown, L]);
   const dash = dashAt(ts);
   const point = SCOPE.MARK_POINT * ts;

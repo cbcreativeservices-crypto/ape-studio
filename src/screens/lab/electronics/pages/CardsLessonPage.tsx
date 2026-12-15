@@ -4,10 +4,11 @@
  * display, so no Rack Unit (the Grounding lab's card lessons are built the
  * same way):
  *
+ *   THE DRAWING   first, as the display leads a bench lesson: the lesson's
+ *                 drawing with its KEY in the same frame, the caption, and
+ *                 the one MODEL line
  *   WHY THIS MATTERS · KEY IDEAS
- *   THE DRAWING   the lesson's drawing with its KEY in the same frame, the
- *                 caption, and the one MODEL line
- *   TRY IT        every decision card on the page; a stop-work card carries
+ *   TRY IT       every decision card on the page; a stop-work card carries
  *                 its banner; a wrong pick explains and never locks
  *   QUICK CHECKS · TAKEAWAY · GLOSSARY · MORE DETAIL (closed)
  *
@@ -83,6 +84,14 @@ export function CardsLessonPage({
   return (
     <>
       <View style={partStyles.well}>
+        {/* The picture leads, as the display does on a bench lesson: a beginner sees the bench (or the joints)
+            before reading about it. The words that explain it follow (review finding CG-1-001, 2026-12-15). */}
+        <Section title="THE DRAWING">
+          {figure}
+          <Text style={partStyles.p}>{L.figure.caption}</Text>
+          <Text style={styles.model}>{L.model}</Text>
+        </Section>
+
         <Section title="WHY THIS MATTERS">
           <Text style={partStyles.p}>{L.purpose}</Text>
         </Section>
@@ -94,12 +103,6 @@ export function CardsLessonPage({
               <Text style={[partStyles.p, partStyles.pointText]}>{p}</Text>
             </View>
           ))}
-        </Section>
-
-        <Section title="THE DRAWING">
-          {figure}
-          <Text style={partStyles.p}>{L.figure.caption}</Text>
-          <Text style={styles.model}>{L.model}</Text>
         </Section>
 
         <Section title="TRY IT">

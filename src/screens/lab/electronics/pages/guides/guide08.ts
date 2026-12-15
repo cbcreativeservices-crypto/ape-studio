@@ -8,6 +8,7 @@
  *   wiper_half   WITH POT, SOURCE LOW, LOAD OPEN, TAPER LINEAR, FAULT NONE   (NOTICE: 500 mV, half the source)
  *   taper_log    WITH POT, WIPER 50 %, SOURCE LOW, LOAD OPEN, FAULT NONE     (NOTICE: about one tenth at 50 %)
  *   fault_dirty  WITH POT                                                    (FAULT is locked in DIRECT)
+ *   dirty_spot   WITH POT, FAULT DIRTY WIPER                                 (NOTICE: no reading at 47 %, a dirty spot)
  *   view_direct  SOURCE LOW, LOAD OPEN                                       (NOTICE: 0 Ω, LOAD OPEN, 1 V)
  *   source_10k   DIRECT, LOAD OPEN                                           (NOTICE: still 1 V with LOAD OPEN)
  *   load_10k     DIRECT, SOURCE 10 kΩ                                        (NOTICE: 500 mV, matching)
@@ -34,6 +35,7 @@ const K = {
   linear: { rule: { param: 'taper', eq: 'linear' }, hint: 'First, tap TAPER and pick LINEAR.' },
   none: { rule: { param: 'fault', eq: 'none' }, hint: 'First, tap FAULT and pick NONE.' },
   half: { rule: { param: 'wiper', eq: 50 }, hint: 'First, drag the WIPER slider to 50 %.' },
+  dirty: { rule: { param: 'fault', eq: 'dirty_wiper' }, hint: 'First, tap FAULT and pick DIRTY WIPER.' },
 } as const;
 
 const FINISH_08: GuideFinish = {
@@ -44,8 +46,9 @@ const FINISH_08: GuideFinish = {
   abbreviations: {
     V: 'volt',
     dB: 'decibels',
-    RS: 'resistance',
-    RL: 'load',
+    RMS: 'root mean square',
+    RS: 'source resistance',
+    RL: 'load resistance',
     kΩ: 'kilohms',
     mV: 'millivolts',
     Ω: 'ohms',
@@ -56,6 +59,8 @@ const FINISH_08: GuideFinish = {
     wiper_half: { doneLine: 'You set WIPER to 50 %.', keep: [K.pot, K.low, K.open, K.linear, K.none] },
     taper_log: { doneLine: 'You picked LOG on TAPER.', keep: [K.pot, K.half, K.low, K.open, K.none] },
     fault_dirty: { doneLine: 'You picked DIRTY WIPER on FAULT.', keep: [K.pot] },
+    // FX3 (EX-C-002): WIPER 47 % is inside a dirty spot (45.5 to 49.5 %), so the learner SEES the dropout
+    dirty_spot: { doneLine: 'You set WIPER to 47 %.', keep: [K.pot, K.dirty] },
     view_direct: { doneLine: 'You picked DIRECT on VIEW.', keep: [K.low, K.open] },
     source_10k: { doneLine: 'You set SOURCE to 10 kΩ.', keep: [K.direct, K.open] },
     load_10k: { doneLine: 'You set LOAD to 10 kΩ.', keep: [K.direct, K.src10k] },
@@ -80,6 +85,7 @@ export const GUIDE_08: EwGuide = {
       wiper_half: ['ew.08.wiper'],
       taper_log: ['ew.08.taper'],
       fault_dirty: ['ew.08.fault'],
+      dirty_spot: ['ew.08.wiper'],
       view_direct: ['ew.08.view'],
       source_10k: ['ew.08.source'],
       load_10k: ['ew.08.load'],
@@ -117,7 +123,7 @@ export const GUIDE_08: EwGuide = {
     tryThis: [
       'WITH POT, LOAD OPEN, WIPER 50 %: OUT reads 500 mV. Set LOAD to 10 kΩ: OUT falls to 400 mV, as the load pulls on the lower half of the track.',
       'DIRECT with SOURCE 10 kΩ: LOAD 10 kΩ reads 500 mV, LEVEL −6.02 dB; LOAD 100 kΩ reads 909.1 mV, LEVEL −0.83 dB.',
-      'FAULT DIRTY WIPER: at WIPER 47 % OUT shows no reading; at 50 % it reads 500 mV again.',
+      'FAULT DIRTY WIPER on TAPER LINEAR: at WIPER 47 % OUT shows no reading; at 50 % it reads 500 mV again.',
     ],
   },
 };

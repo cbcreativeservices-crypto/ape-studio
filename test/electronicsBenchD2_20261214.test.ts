@@ -10,7 +10,7 @@
  *   • no setup is refused on either bench (neither lesson has a refusal the
  *     bench shows as a state: Lesson 16's repair refusal is the FAULT lock,
  *     REPAIR_REFUSED in the model),
- *     and the no-number setup (Lesson 16 e16_beyond) prints NO_READING only;
+ *     and Lesson 16's e16_beyond shows its large ripple at 1 V per division (FX6 2026-12-15);
  *   • every task proof state and walkthrough target is reachable from START
  *     through the controls the locks allow;
  *   • the walkthrough walked in order from START: each NOTICE's numbers are on
@@ -38,7 +38,6 @@ registerHooks({
 
 const EW = '../src/screens/lab/electronics/';
 const { benchProblems, POWER_LOCK_REASON, isPowered } = await import(`${EW}bench/benchTypes.ts`);
-const { NO_READING } = await import(`${EW}engine/fmt.ts`);
 const { LESSON_16 } = await import(`${EW}data/lesson16.ts`);
 const { LESSON_17 } = await import(`${EW}data/lesson17.ts`);
 const M16 = await import(`${EW}benches/lesson16Model.ts`);
@@ -144,17 +143,38 @@ const BENCHES: Bench[] = [
     extra: [],
     anchors: M16.ANCHORS_16,
     refs: {
+      // FX6 2026-12-15: the scope reads the charge-and-drain model; the short formula's figure is the note's prediction.
       e16_ripple_load: [
-        { tokens: ['833.3 mV', '120 Hz'], at: { line: '60_hz' } },
-        { tokens: ['1 V', '100 Hz'], at: { line: '50_hz' } },
+        { tokens: ['833.3 mV', '722.4 mV', '120 Hz'], at: { line: '60_hz' } },
+        { tokens: ['1 V', '854.5 mV', '100 Hz'], at: { line: '50_hz' } },
       ],
       e16_weak_cap: [
-        { tokens: ['833.3 mV', '120 Hz'], at: { line: '60_hz' } },
-        { tokens: ['1 V', '100 Hz'], at: { line: '50_hz' } },
+        { tokens: ['833.3 mV', '722.4 mV', '120 Hz'], at: { line: '60_hz' } },
+        { tokens: ['1 V', '854.5 mV', '100 Hz'], at: { line: '50_hz' } },
+      ],
+      e16_beyond: [
+        { tokens: ['4.996 V', '8.333 V', '120 Hz'], at: { line: '60_hz' } },
+        { tokens: ['5.646 V', '10 V', '100 Hz'], at: { line: '50_hz' } },
+      ],
+      e16_spectrum: [
+        { tokens: ['50 Hz', '100 Hz', '200 Hz', '300 Hz'], at: { line: '50_hz' } },
+        { tokens: ['60 Hz', '120 Hz', '240 Hz', '360 Hz'], at: { line: '60_hz' } },
+      ],
+      // FX6 round 3 (R14, CG2-B-13, WK-C-16-03): the caption names each figure with its LINE and settings.
+      e16_spectrum_big: [
+        { tokens: ['219.5 mV', '100 Hz', '50 Hz'], at: { fault: 'weak_cap', load: '10_ma', line: '50_hz' } },
+        { tokens: ['183.7 mV', '120 Hz', '60 Hz'], at: { fault: 'weak_cap', load: '10_ma', line: '60_hz' } },
+        { tokens: ['100 mA'], at: { fault: 'none', load: '100_ma' } },
+        { tokens: ['10 mA', '22.45 mV', '100 Hz'], at: { fault: 'none', load: '10_ma', line: '50_hz' } },
+        { tokens: ['18.72 mV', '120 Hz'], at: { fault: 'none', load: '10_ma', line: '60_hz' } },
+      ],
+      e16_spectrum_huge: [
+        { tokens: ['1.709 V', '100 Hz', '50 Hz'], at: { line: '50_hz' } },
+        { tokens: ['1.495 V', '120 Hz', '60 Hz'], at: { line: '60_hz' } },
       ],
       e16_reg_100: [{ tokens: ['40 mW', '10 mA'], at: { load: '10_ma' } }],
-      line_60: [{ tokens: ['100 mV', '50 Hz'], at: { line: '50_hz' } }],
-      weak_cap: [{ tokens: ['83.33 mV'], at: { fault: 'none' } }],
+      line_60: [{ tokens: ['95.31 mV', '50 Hz'], at: { line: '50_hz' } }],
+      weak_cap: [{ tokens: ['79.76 mV'], at: { fault: 'none' } }],
       load_100: [{ tokens: ['40 mW', '10 mA'], at: { load: '10_ma' } }],
     },
   },
@@ -319,20 +339,25 @@ describe('Lesson 16: the numbers, the FAULT lock and the scope', () => {
   const read = (m: AnyRec, k: string) => m.bezel.find((b: AnyRec) => b.k === k);
   const fault = M16.CONTROLS_16.find((c: AnyRec) => c.id === 'fault');
 
-  it('ripple: 100 mV / 83.33 mV, and the rough 1 V / 833.3 mV from the short formula', () => {
-    for (const [o, pp, hz, rough, state] of [
-      [{ line: '50_hz' }, '100 mV', '100 Hz', false, 'e16_ripple_50'],
-      [{ line: '60_hz' }, '83.33 mV', '120 Hz', false, 'e16_ripple_60'],
-      [{ load: '100_ma', line: '50_hz' }, '1 V', '100 Hz', true, 'e16_ripple_load'],
-      [{ load: '100_ma', line: '60_hz' }, '833.3 mV', '120 Hz', true, 'e16_ripple_load'],
-      [{ fault: 'weak_cap', line: '50_hz' }, '1 V', '100 Hz', true, 'e16_weak_cap'],
-      [{ fault: 'weak_cap', line: '60_hz' }, '833.3 mV', '120 Hz', true, 'e16_weak_cap'],
+  // FX6 2026-12-15 (CG-4-005, EX-E-001): the scope reads the charge-and-drain model Case C reads; the short formula's
+  // figure is the note's prediction, rough once the ripple is large.
+  // FX6 round 3 (ruling R14): the charge-and-drain model at small ripple too: 95.31 mV / 79.76 mV against the
+  // formula's 100 mV / 83.33 mV.
+  it('ripple: 95.31 mV / 79.76 mV and 854.5 mV / 722.4 mV, where the short formula predicts 100 mV / 83.33 mV and 1 V / 833.3 mV', () => {
+    for (const [o, pp, hz, rough, state, formula] of [
+      [{ line: '50_hz' }, '95.31 mV', '100 Hz', false, 'e16_ripple_50', '100 mV'],
+      [{ line: '60_hz' }, '79.76 mV', '120 Hz', false, 'e16_ripple_60', '83.33 mV'],
+      [{ load: '100_ma', line: '50_hz' }, '854.5 mV', '100 Hz', true, 'e16_ripple_load', '1 V'],
+      [{ load: '100_ma', line: '60_hz' }, '722.4 mV', '120 Hz', true, 'e16_ripple_load', '833.3 mV'],
+      [{ fault: 'weak_cap', line: '50_hz' }, '854.5 mV', '100 Hz', true, 'e16_weak_cap', '1 V'],
+      [{ fault: 'weak_cap', line: '60_hz' }, '722.4 mV', '120 Hz', true, 'e16_weak_cap', '833.3 mV'],
     ] as const) {
       const m = at({ power: 'on', ...o });
       assert.deepEqual(m.states, [state]);
       assert.equal(read(m, 'P-P').v, pp);
       assert.equal(read(m, 'FREQ').v, hz);
-      assert.equal(read(m, 'P-P').sub, rough ? 'ROUGH' : undefined);
+      assert.equal(read(m, 'P-P').sub, undefined);
+      assert.equal(m.scene.scope.note, `SHORT FORMULA PREDICTS ${formula}`);
       assert.equal(m.scene.scope.rough, rough);
       const tr = m.scene.scope.trace.v as number[];
       const vpp = Math.max(...tr) - Math.min(...tr);
@@ -341,14 +366,17 @@ describe('Lesson 16: the numbers, the FAULT lock and the scope', () => {
     }
   });
 
-  it('WEAK CAPACITOR feeding 100 mA: no number at all (e16_beyond, a warning, not a refusal)', () => {
-    for (const line of ['50_hz', '60_hz']) {
+  // FX6 2026-12-15 (EX-E-001): the scope shows the large ripple, at 1 V per division so it fits whole.
+  it('WEAK CAPACITOR feeding 100 mA: 5.646 V / 4.996 V at 1 V per division (e16_beyond, a warning, not a refusal)', () => {
+    for (const [line, pp, hz] of [['50_hz', '5.646 V', '100 Hz'], ['60_hz', '4.996 V', '120 Hz']] as const) {
       const m = at({ power: 'on', fault: 'weak_cap', load: '100_ma', line });
       assert.deepEqual(m.states, ['e16_beyond']);
       assert.ok(!m.refused);
-      for (const b of m.bezel) assert.equal(b.v, NO_READING);
-      assert.equal(m.scene.scope.trace, null);
-      assert.equal(m.scene.scope.withheld, true);
+      assert.deepEqual(m.bezel.map((b: AnyRec) => b.v), [pp, hz, '100 mA']);
+      assert.equal(m.scene.scope.voltsPerDiv, 1);
+      assert.equal(m.scene.scope.withheld, false);
+      const tr = m.scene.scope.trace.v as number[];
+      assert.ok(Math.max(...tr.map(Math.abs)) <= m.scene.scope.vRange[1], 'the trace stays on the screen');
       assert.ok(STATE16('e16_beyond').alert);
     }
   });
@@ -372,8 +400,8 @@ describe('Lesson 16: the numbers, the FAULT lock and the scope', () => {
     }
   });
 
-  it('POWER OFF: e16_off in both views, no ripple and no heat', () => {
-    for (const view of ['ripple', 'regulator']) {
+  it('POWER OFF: e16_off in every view, no ripple and no heat', () => {
+    for (const view of ['ripple', 'spectrum', 'regulator']) {
       const m = at({ view });
       assert.deepEqual(m.states, ['e16_off']);
       assert.ok(!m.bezel.some((b: AnyRec) => /^[1-9]/.test(b.v)), 'no non-zero reading with POWER OFF');

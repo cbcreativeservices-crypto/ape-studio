@@ -4,11 +4,11 @@
  * (test/electronicsBenchAPass2 holds this file to no `Math.`, no engine import and no number formatting).
  *
  * One drawing panel, `ew.02.drawing`, by VIEW:
- *   SCHEMATIC   the schematic kit's Sheet (scene.sheet): V1, S1, R1, the nodes A and B, REF, the fault drawn on
- *               the wire it breaks (a broken wire with red ticks, or a dashed missing wire), current arrows;
- *   BREADBOARD  art/breadboard (scene.boardArt): the board at true hole pitch, the source off its left edge, the
- *               switch, the resistor with its bands, the jumpers, the open point marked with a red cross and
- *               named in words.
+ *   SCHEMATIC   the schematic kit's Sheet (scene.sheet): the circuit as designed, whatever the WIRING (CG-1-009):
+ *               V1, S1, R1, the nodes A and B, REF, current arrows when the board carries current;
+ *   BREADBOARD  art/breadboard (scene.boardArt): the board as built at true hole pitch, the source off its left
+ *               edge, the switch, the resistor with its bands, the jumpers, a missing jumper dashed, the open point
+ *               marked with a red cross and named in words.
  * The KEY's marks are the kits' own swatches, the same marks the drawings use.
  */
 import { INK } from '../../grounding/art/sharedB/parts';

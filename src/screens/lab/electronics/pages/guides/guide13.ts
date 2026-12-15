@@ -12,6 +12,7 @@
  *   power_on         VIEW AMPLIFIER, CURRENT 0 mA, SIGNAL OFF    (NOTICE: 5 V at 0 mA, cutoff)
  *   set_saturation   POWER ON, VIEW AMPLIFIER, SIGNAL OFF        (NOTICE: 200 mV, the resting value)
  *   set_bias_middle  POWER ON, VIEW AMPLIFIER, SIGNAL OFF        (NOTICE: 2.5 V, room 2.5 V and 2.3 V)
+ *   signal_small     POWER ON, VIEW AMPLIFIER, CURRENT 2.5 mA    (NOTICE: IB SWING 10 µA, 1.5 V to 3.5 V; FX5 CG-3-018)
  *   signal_large     POWER ON, VIEW AMPLIFIER, CURRENT 2.5 mA    (NOTICE: 500 mV to 4.5 V)
  *   poor_bias        POWER ON, VIEW AMPLIFIER, SIGNAL LARGE      (NOTICE: flat at 200 mV, top 2.2 V)
  *   view_switch      GATE 0 V                                    (NOTICE: the LED is dark)
@@ -47,7 +48,8 @@ const FINISH_13: GuideFinish = {
   abbreviations: {
     V: 'volts',
     kΩ: 'kilohm',
-    mA: 'milliamperes',
+    mA: 'milliamps',
+    µA: 'microamps',
     mV: 'millivolts',
     LED: 'light-emitting diode',
     MOSFET: 'transistor controlled by the voltage on its gate',
@@ -58,6 +60,7 @@ const FINISH_13: GuideFinish = {
     power_on: { doneLine: 'You set POWER to ON.', keep: [K.amp, K.i0, K.sigOff] },
     set_saturation: { doneLine: 'You set CURRENT to 4.8 mA.', keep: [K.on, K.amp, K.sigOff] },
     set_bias_middle: { doneLine: 'You set CURRENT to 2.5 mA.', keep: [K.on, K.amp, K.sigOff] },
+    signal_small: { doneLine: 'You set SIGNAL to SMALL.', keep: [K.on, K.amp, K.i25] },
     signal_large: { doneLine: 'You set SIGNAL to LARGE.', keep: [K.on, K.amp, K.i25] },
     poor_bias: { doneLine: 'You set CURRENT to 4.8 mA with SIGNAL LARGE.', keep: [K.on, K.amp, K.sigLarge] },
     view_switch: { doneLine: 'You set VIEW to SWITCH.', keep: [K.gate0] },
@@ -82,6 +85,7 @@ export const GUIDE_13: EwGuide = {
       power_on: ['ew.13.power'],
       set_saturation: ['ew.13.current'],
       set_bias_middle: ['ew.13.current'],
+      signal_small: ['ew.13.signal'],
       signal_large: ['ew.13.signal'],
       poor_bias: ['ew.13.current'],
       view_switch: ['ew.13.view'],
@@ -95,10 +99,10 @@ export const GUIDE_13: EwGuide = {
       start: 'Tap POWER and pick ON: the collector reads 5 V with CURRENT at 0 mA. Next, pick 2.5 mA on CURRENT and LARGE on SIGNAL, and watch the wave on the graph.',
     },
     seeing: [
-      'The AMPLIFIER view: an NPN transistor, its emitter on REF and RC, 1 kΩ, from its collector up to +5 V. The collector voltage is printed beside the collector wire.',
-      'Under it, the graph: VC, the collector voltage over 2 ms, with the 5 V top and the 200 mV floor as dashed lines. A wave that reaches a dashed line runs flat there.',
+      'The AMPLIFIER view: an NPN transistor, its emitter on REF, its base wired to BASE DRIVE, and RC, 1 kΩ, from its collector up to +5 V. The collector voltage is printed beside the collector wire.',
+      'Under it, the graph: VC, the collector voltage over 2 ms, and V RC, the voltage lost across RC, with the 5 V top and the 200 mV floor as dashed lines. A wave that reaches a dashed line runs flat there.',
       'The SWITCH view: a MOSFET with its source on REF, and R and the LED between +5 V and the drain. The LED glows while current flows.',
-      'The readouts show IC, the collector current, and VC, the collector voltage. With a signal they also show HIGH and LOW, the top and bottom of the wave.',
+      'The readouts show IC, the collector current, VC, the collector voltage, and IB, the base current (IC ÷ 100 in this model). With a signal they show VC REST, HIGH and LOW, the top and bottom of the wave, and IB SWING, how far the base current moves (IB PEAK at CURRENT 0 mA, where it can only rise).',
     ],
     control: [
       'POWER: OFF or ON, the 5 V supply.',
@@ -108,7 +112,7 @@ export const GUIDE_13: EwGuide = {
     ],
     changes: [
       'More collector current loses more voltage across RC, so VC falls: 5 V at 0 mA, 2.5 V at 2.5 mA, 200 mV at 4.8 mA.',
-      'SIGNAL swings the current up and down, and VC swings the other way: the stage turns the wave upside down.',
+      'SIGNAL swings the current up and down, and V RC, the current × 1 kΩ, swings with it. VC swings the other way: the stage turns the wave upside down.',
       'Rested near the 5 V top or the 200 mV floor, one side of the wave runs flat against the dashed line. You hear that as distortion.',
       'GATE 5 V turns the MOSFET fully on and the LED lights. GATE 0 V turns it off.',
     ],

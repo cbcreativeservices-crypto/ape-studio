@@ -24,14 +24,16 @@
  *
  * THE DIODE DROP. The lesson never quotes its value. No readout key, vA11y or
  * summary here names it; PEAK prints the engine's peak (5.3 V half-wave,
- * 4.6 V bridge) and the source label prints 6 V.
+ * 4.6 V bridge) and the source label prints "6 V PEAK AC" (FX4, EX-D-001: an
+ * AC source marked plain "6 V AC" means 6 V RMS at a real bench).
  *
  * SMOOTHING: a 100 µF capacitor across a 1 kΩ load (RECT_SMOOTHING below; the
  * drawing prints both values and the lesson text names them), so the ripple is
  * small but visible on the trace, and larger on HALF-WAVE than on FULL-WAVE.
  * No readout or line prints the ripple's size.
  *
- * POWER OFF: the LED circuit reads 0 mA / 0 W (the engine at a 0 V supply);
+ * POWER OFF (e12_off on VIEW LED, e12_off_rectifier on VIEW RECTIFIER): the LED
+ * circuit reads 0 mA / 0 W (the engine at a 0 V supply);
  * the rectifier trace is flat at 0 V (a fitted capacitor has drained through
  * the load: time not modeled), PEAK 0 V, RATE NO_READING (nothing repeats).
  */
@@ -367,13 +369,16 @@ export function model12(v: BenchValues): Model12 {
   const peakTxt = refused ? NO_READING : live ? fmtVolts(rect.peakVolts) : fmtVolts(0);
   const rateTxt = live ? fmtHertz(rect.pulseHz) : NO_READING;
   const lineTxt = fmtHertz(lineHz);
-  const sourceLabel = `${fmtVolts(RECT_SOURCE_PEAK_V)} AC`;
+  const sourceLabel = `${fmtVolts(RECT_SOURCE_PEAK_V)} PEAK AC`;
+  // The schematic's value label: the circle with a wave already means AC (the KEY says so), and "6 V PEAK AC" has no
+  // free place beside the FULL-WAVE bridge at 338 wide.
+  const sheetSourceLabel = `${fmtVolts(RECT_SOURCE_PEAK_V)} PEAK`;
   const loadTxt = fmtOhms(RECT_SMOOTHING.loadOhms);
 
   // ── states ──
   let states: string[];
   if (refused) states = ['e12_refused_no_resistor'];
-  else if (!powered) states = ['e12_off'];
+  else if (!powered) states = [view === 'led' ? 'e12_off' : 'e12_off_rectifier'];
   else if (view === 'led') states = [reversed ? 'e12_led_reversed' : 'e12_led_lit'];
   else if (mode === 'half') states = capIn ? ['e12_half_wave_smoothed', 'e12_half_wave'] : ['e12_half_wave'];
   else states = capIn ? ['e12_full_wave_smoothed', 'e12_full_wave'] : ['e12_full_wave'];
@@ -462,7 +467,7 @@ export function model12(v: BenchValues): Model12 {
     sheet:
       view === 'led'
         ? ledSheet({ supply: supplyLabel, resistor: resistorLabel, reversed, lit: led.ok && led.lit, flows: led.ok && led.amps > 0, current: iTxt, anode: dropLabel, refused })
-        : rectSheet({ mode, line: lineTxt, source: sourceLabel, load: loadTxt, cap: capIn ? fmtFarads(RECT_SMOOTHING.capacitanceF) : null }),
+        : rectSheet({ mode, line: lineTxt, source: sheetSourceLabel, load: loadTxt, cap: capIn ? fmtFarads(RECT_SMOOTHING.capacitanceF) : null }),
   };
 
   // KEY lines (lesson figure.key, in order): diode, LED, resistor, 5 V supply, AC source, bridge, smoothing

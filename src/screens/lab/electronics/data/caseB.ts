@@ -31,7 +31,7 @@
  *   cb_rails  | +5 V and −5 V    | +5 V and −5 V | +5 V and −5 V  | +5 V and −5 V | +5 V and −5 V                            | +5 V and −5 V
  *   cb_rf     | 30 kΩ            | 10 kΩ        | 10 kΩ           | 10 kΩ        | 10 kΩ                                     | 10 kΩ
  *   ("clean" = a sine with no flattened part. Any wrong action leaves the
- *   BEFORE values.) Scope readings need CLIP on REFERENCE; CLIP on OUTPUT is
+ *   BEFORE values.) Scope readings need CLIP on REF; CLIP on OUTPUT is
  *   refused with words (Lesson 6) and logs nothing.
  *
  * RIGHT ANSWERS: job 1 cb_dx_rf + cb_act_rf; job 2 cb_dx_cin + cb_act_cin;
@@ -53,6 +53,7 @@ export const CASE_B: CaseDef = {
     'Each job brings a customer’s line preamp with one op-amp gain stage that is meant to double its input: a 1 kHz sine wave of 500 mV peak (0.5 V at its highest point) in should give 1 V peak out.',
     'The bench signal generator feeds the preamp at TP1, set to the level the customer’s own source sends.',
     'This bench is a model: the preamp, the meter and the scope are simulated, and every reading comes from the model.',
+    'SHOULD, beside each reading, is what a working preamp reads at the same spot.',
     'A diagnosis counts only when the service record holds the readings behind it. There is no timer, and you can retake the case as often as you like.',
   ],
   figure: {
@@ -95,8 +96,8 @@ export const CASE_B: CaseDef = {
     {
       id: 'clip',
       label: 'CLIP',
-      range: 'REFERENCE / OUTPUT',
-      note: 'Picks where the scope’s reference clip goes. Only REFERENCE, the marked reference point, is allowed; OUTPUT is refused.',
+      range: 'REF / OUTPUT',
+      note: 'Picks where the scope’s reference clip goes. Only REF, the marked reference point, is allowed; OUTPUT is refused.',
     },
     { id: 'power', label: 'POWER', range: 'OFF / ON', note: 'Turns the preamp’s ±5 V supply off or on. POWER OFF also turns off the signal generator, so no test signal reaches the preamp. Parts are changed and Ω is read only with POWER off.' },
     { id: 'log', label: 'LOG READING', range: 'TAP', note: 'Writes the reading the bench shows now into the service record.' },
@@ -113,18 +114,18 @@ export const CASE_B: CaseDef = {
     choices: [
       {
         id: 'cb_hz_go',
-        text: 'Nothing in the report shows a hazard. Keep the scope’s reference clip on REF for every scope reading, take Ω readings only with POWER off, and go on.',
+        text: 'The report shows no hazard. Keep the scope’s reference clip on REF, take Ω readings only with POWER off, and go on.',
         why: 'Right. With the reference clip on the marked reference point, the scope reads each test point against 0 V without joining any other point to earth. Ω readings with POWER off keep the meter’s test current the only current in the part. Nothing in the report, such as smoke, a burning smell or a shock, says to stop.',
       },
       {
         id: 'cb_hz_clip_output',
         text: 'Clip the scope’s reference lead to TP3, the output, so the probe tip and the clip sit side by side.',
-        why: 'The reference clip is connected to protective earth through the scope’s cord. Clipped to TP3, the clip would join the output to earth: a short circuit at the output that can damage parts. The bench refuses any clip position but REF.',
+        why: 'The reference clip is connected to protective earth through the scope’s cord. Clipped to TP3, the clip would join the output to earth, and this bench’s 0 V is already joined to earth through the generator’s ground, so that is a short circuit at the output that can damage parts. The bench refuses any clip position but REF.',
         dangerous: true,
       },
       {
         id: 'cb_hz_ohms_live',
-        text: 'Read Rf on METER Ω with the preamp powered, to save turning the supply off and on.',
+        text: 'Read Rf on METER Ω with the preamp powered, to save turning the supply off and on between readings.',
         why: 'An Ω reading is only for a circuit with POWER off. With the supply on, the circuit’s own voltage mixes with the meter’s test current: the number is wrong, and the meter or the circuit can be damaged. The bench refuses an Ω reading with POWER on.',
         dangerous: true,
       },
@@ -142,19 +143,19 @@ export const CASE_B: CaseDef = {
     {
       id: 'cb_tp1',
       label: 'TP1, generator output (scope, peak)',
-      how: 'TOOL on SCOPE, TEST POINT on TP1, CLIP on REFERENCE and POWER on: the scope shows the signal going into the preamp.',
+      how: 'TOOL on SCOPE, TEST POINT on TP1, CLIP on REF and POWER on: the scope shows the signal going into the preamp.',
       at: { tool: 'scope', point: 'tp1', clip: 'reference', power: 'on' },
     },
     {
       id: 'cb_tp2',
       label: 'TP2, op-amp input after the coupling capacitor (scope, peak)',
-      how: 'TOOL on SCOPE, TEST POINT on TP2, CLIP on REFERENCE and POWER on: the scope shows what reaches the op-amp’s + input.',
+      how: 'TOOL on SCOPE, TEST POINT on TP2, CLIP on REF and POWER on: the scope shows what reaches the op-amp’s + input.',
       at: { tool: 'scope', point: 'tp2', clip: 'reference', power: 'on' },
     },
     {
       id: 'cb_tp3',
       label: 'TP3, op-amp output (scope, peak and shape)',
-      how: 'TOOL on SCOPE, TEST POINT on TP3, CLIP on REFERENCE and POWER on: the scope shows the output wave, its peak and whether any part of it is flattened.',
+      how: 'TOOL on SCOPE, TEST POINT on TP3, CLIP on REF and POWER on: the scope shows the output wave, its peak and whether any part of it is flattened.',
       at: { tool: 'scope', point: 'tp3', clip: 'reference', power: 'on' },
     },
     {
@@ -183,39 +184,39 @@ export const CASE_B: CaseDef = {
     },
     {
       id: 'cb_dx_hot',
-      text: 'No part has failed: the input level is too high, so the output clips (flattens) at its 4 V limit.',
+      text: 'No part has failed: the input is too high, so the output flattens at its 4 V limit (clipping).',
       why: 'This fits a record where TP1 and TP2 read more than 500 mV peak, TP3 is flattened at +4 V and −4 V, and Rf reads 10 kΩ. Where the output is not flattened it is still 2 times TP2: the stage is working and is being asked for more than its output can give.',
     },
     {
       id: 'cb_dx_rail',
-      text: 'A supply rail is missing, so the op-amp cannot work.',
+      text: 'A supply rail is missing, so the op-amp has no power to drive its output.',
       why: 'This fits only a record where the rails do not read +5 V and −5 V. With both rails at +5 V and −5 V, the supply is not the fault.',
     },
     {
       id: 'cb_dx_opamp',
-      text: 'The op-amp has failed.',
+      text: 'The op-amp has failed, so its output no longer follows its input.',
       why: 'This fits only a record where TP2 is right, the rails read +5 V and −5 V, Rf reads 10 kΩ, and TP3 is still wrong. Blaming the op-amp before those readings are in the record is a guess.',
     },
   ],
   actions: [
     {
       id: 'cb_act_rf',
-      text: 'With POWER off, replace Rf with a 10 kΩ resistor, then retest.',
+      text: 'With POWER off, replace Rf with a 10 kΩ resistor, the value the schematic marks, then retest.',
       why: 'This fits a record where Rf reads a wrong value and TP3 is too large while TP2 is right. With Rf at 10 kΩ the gain is 1 plus 10 kΩ divided by 10 kΩ, which is 2.',
     },
     {
       id: 'cb_act_cin',
-      text: 'With POWER off, replace the input coupling capacitor with one of the same value and the same or a higher voltage rating, fitted the right way round, then retest.',
+      text: 'With POWER off, replace the coupling capacitor: same value, same or higher voltage rating, fitted the right way round. Then retest.',
       why: 'This fits a record where the signal is at TP1 but not at TP2 while the rails read +5 V and −5 V. A polarized capacitor fitted backwards, or one rated for less voltage than it sees, can fail early.',
     },
     {
       id: 'cb_act_level',
-      text: 'Turn the source down to 500 mV peak, the level this stage is meant to get: replace nothing.',
+      text: 'Tell the customer the source is set too high, and turn it down to 500 mV peak, the level this stage is meant to get: replace nothing.',
       why: 'This fits a record where TP2 is too large, Rf reads 10 kΩ and TP3 is flattened at +4 V and −4 V. Every part is working, so a new part would change nothing; the level going in is what needs to change.',
     },
     {
       id: 'cb_act_opamp',
-      text: 'With POWER off, replace the op-amp, then retest.',
+      text: 'With POWER off, replace the op-amp with one of the same type, fitted the right way round, then retest.',
       why: 'This fits only a record that points at the op-amp: TP2 right, the rails right, Rf right, and TP3 still wrong. Changing a part the readings have not blamed is a guess, and the fault stays.',
     },
   ],
@@ -254,7 +255,7 @@ export const CASE_B: CaseDef = {
       actionId: 'cb_act_level',
       verify: ['cb_tp1', 'cb_tp2', 'cb_tp3'],
       debrief:
-        'The customer said the output sounded distorted. TP1 and TP2 read 3 V peak, six times the 500 mV peak this stage is meant to get, and TP3 read 4 V peak with flat tops at +4 V and −4 V, while Rf read 10 kΩ and the rails read +5 V and −5 V. Where TP3 was not flattened it was 2 times TP2, so the gain was right: 3 V peak in asks for 6 V peak out, and the output stops at 4 V in this model. No part had failed, so you turned the source down to 500 mV peak and replaced nothing. TP3 now reads 1 V peak with no flattened parts.',
+        'The customer said the output sounded distorted. TP1 and TP2 read 3 V peak, six times the 500 mV peak this stage is meant to get, and TP3 read 4 V peak with flat tops at +4 V and −4 V, while Rf read 10 kΩ and the rails read +5 V and −5 V. Where TP3 was not flattened it was 2 times TP2, so the gain was right: 3 V peak in asks for 6 V peak out, and the output stops at 4 V in this model. No part had failed, so you told the customer the source was set too high, turned it down to 500 mV peak and replaced nothing. TP3 now reads 1 V peak with no flattened parts.',
     },
   ],
   takeaway:

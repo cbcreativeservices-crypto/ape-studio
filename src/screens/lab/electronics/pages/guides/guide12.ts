@@ -48,7 +48,7 @@ const K = {
 const FINISH_12: GuideFinish = {
   walkIntro: {
     learn: 'Why a light-emitting diode needs a resistor, and how diodes make current flow one way.',
-    next: 'You’ll light the diode, then turn a wave into pulses and smooth them into steady current.',
+    next: 'You’ll see why the diode needs a resistor, light it, then turn a wave into pulses and smooth them into steady current.',
   },
   abbreviations: {
     V: 'volt',
@@ -109,8 +109,8 @@ export const GUIDE_12: EwGuide = {
     },
     seeing: [
       'VIEW LED: the 5 V supply, the 330 Ω resistor R, the LED and REF. While current flows, arrows show its way and a tag shows the LED’s 2 V.',
-      'VIEW RECTIFIER: the isolated 6 V AC source, one diode or a bridge, the 100 µF capacitor when it is IN, the 1 kΩ load RL and the + and − output rings.',
-      'Under the rectifier, a scope: CH1 SOURCE is the 6 V AC source, CH2 OUT the voltage across the load.',
+      'VIEW RECTIFIER: the isolated 6 V PEAK AC source, one diode or a bridge, the 100 µF capacitor when it is IN, the 1 kΩ load RL and the + and − output rings.',
+      'Under the rectifier, a scope: CH1 SOURCE is the AC source, CH2 OUT the voltage across the load.',
       'The readouts: I and P for the LED; PEAK and RATE for the rectifier.',
     ],
     control: [

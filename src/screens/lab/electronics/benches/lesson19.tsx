@@ -32,6 +32,7 @@ const KEY_CELLS_19: readonly KeyCell[] = [
   pcbSwatch('plane'),
   pcbSwatch('lit'),
   pcbSwatch('return'),
+  pcbSwatch('resistor'),
   pcbSwatch('seen_through'),
 ];
 

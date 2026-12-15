@@ -434,7 +434,9 @@ describe('BENCH-B Lesson 5: the multimeter and cable testing', () => {
     assert.equal(lockReason(c('parallel'), on), BT.POWER_LOCK_REASON);
     assert.equal(lockReason(c('red_lead'), on), undefined, 'red lead free while the meter is across');
     assert.equal(lockReason(c('red_lead'), { ...on, probes: 'in_series' }), BT.POWER_LOCK_REASON);
-    for (const id of ['power', 'meter', 'cable', 'flex']) assert.equal(lockReason(c(id), { ...on, probes: 'in_series' }), undefined, id);
+    for (const id of ['power', 'meter']) assert.equal(lockReason(c(id), { ...on, probes: 'in_series' }), undefined, id);
+    // review FX-2 (EX-B-004, D75): CABLE and FLEX change nothing while PROBES is on the loop, so they are locked there
+    for (const id of ['cable', 'flex']) assert.equal(lockReason(c(id), { ...on, probes: 'in_series' }), M5.CABLE_LOCK_05, id);
   });
 
   it('the cable truth table (0 Ω / BEEP or OL at every pair), FLEX changes only cable C pin 3', () => {
@@ -579,7 +581,11 @@ describe('BENCH-B Lesson 7: signal tracing', () => {
   });
 
   it('gains in dB: attenuator −13.98, gain stage +6.02 (JOB 3: +12.04), output stage 0', () => {
-    const g = (job: string, tp: string) => M7.model07({ ...S, job, test_point: tp, tool: 'scope' }).bezel.find((x: AnyRec) => x.kNarrow === 'GAIN').v;
+    // review FX-2 (EX-B-012): the gain shows once the test point before has been read on the scope with this wave
+    const prev: Record<string, string> = { tp2: 'tp1', tp3: 'tp2', tp4: 'tp3' };
+    const g = (job: string, tp: string) =>
+      M7.model07({ ...S, job, test_point: tp, tool: 'scope', [`seen_${job}`]: `${prev[tp]}.scope.sine` }).bezel.find((x: AnyRec) => x.kNarrow === 'GAIN').v;
+    assert.equal(M7.model07({ ...S, job: '2', test_point: 'tp2', tool: 'scope' }).bezel.find((x: AnyRec) => x.kNarrow === 'GAIN').v, NO, 'TP1 not read yet');
     assert.equal(g('2', 'tp2'), '−13.98 dB');
     assert.equal(g('2', 'tp3'), '+6.02 dB');
     assert.equal(g('2', 'tp4'), '0.00 dB');
@@ -649,15 +655,17 @@ describe('BENCH-B Lesson 7: signal tracing', () => {
     );
   });
 
-  it('the scope screen: AC coupled, the healthy wave 4 divisions tall, JOB 3 at TP3 still on the screen', () => {
+  it('the scope screen: AC coupled, the healthy wave 2 or 1.6 divisions tall, JOB 3 at TP3 clear of the frame', () => {
+    // review FX-2 (EX-B-013): twice the healthy peak stays under 4 divisions, so a gain of 4 never looks clipped
+    const tall: Record<string, number> = { tp1: 2, tp2: 2, tp3: 1.6, tp4: 1.6 };
     for (const tp of ['tp1', 'tp2', 'tp3', 'tp4']) {
       const sc = M7.model07({ ...S, job: '2', tool: 'scope', test_point: tp, wave: 'square' }).scene.scope;
       assert.equal(sc.coupling, 'AC');
-      assert.equal(sc.divisionsTall, 4, tp);
+      assert.ok(Math.abs(sc.divisionsTall - tall[tp]!) < 1e-9, tp);
     }
     const hi = M7.model07({ ...S, job: '3', tool: 'scope', test_point: 'tp3', wave: 'square' }).scene.scope;
-    assert.equal(hi.divisionsTall, 8);
-    assert.ok(Math.max(...hi.yDiv.map(Math.abs)) <= 4 + 1e-9);
+    assert.ok(Math.abs(hi.divisionsTall - 3.2) < 1e-9);
+    assert.ok(Math.max(...hi.yDiv.map(Math.abs)) < 4 - 1e-9);
     assert.deepEqual([hi.low, hi.high], ['−800 mV', '+800 mV']);
   });
 });

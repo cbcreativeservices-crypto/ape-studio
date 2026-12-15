@@ -116,7 +116,9 @@ export function GraphPanel({ w, h, ts, x, y, curves, marker, bands, title }: Gra
         {/* end-of-line labels: a leader from the curve's end, then its line-style sample */}
         {L.ends.map((e) => (
           <Group key={`e${e.i}`}>
-            <Line p1={vec(e.from.x, e.from.y)} p2={vec(e.to.x, e.to.y)} color={inkOf(e.ink)} strokeWidth={STROKE.leader * ts} />
+            {/* The leader is the dim ink of the axis words, never the curve's own colour: in the curve's colour a leader
+                that drops from the curve's end read as the curve itself falling (walker WK3-B-8-02, 2026-12-15). */}
+            <Line p1={vec(e.from.x, e.from.y)} p2={vec(e.to.x, e.to.y)} color={INK.dim} strokeWidth={STROKE.leader * ts} />
             <Line p1={vec(e.swatch.x0, e.swatch.y)} p2={vec(e.swatch.x1, e.swatch.y)} color={inkOf(e.ink)} strokeWidth={STROKE.swatch * ts}>
               {shown[e.i]?.dashed ? <DashPathEffect intervals={dash} /> : null}
             </Line>

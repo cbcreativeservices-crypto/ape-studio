@@ -259,22 +259,24 @@ describe('2. every graph and scope, with this lesson’s content', () => {
       assert.ok(count > 0);
     });
   }
-  it('Lesson 13: AMPLIFIER draws VC and the two limits on the graph; SWITCH draws no graph', () => {
+  it('Lesson 13: AMPLIFIER draws VC, V RC and the two limits (one dashed curve) on the graph; SWITCH draws no graph', () => {
     for (const v of combos('13')) {
       const sc = modelOf('13')(v).scene;
       if (sc.view === 'switch') {
         assert.equal(sc.graph, undefined);
         continue;
       }
+      // FX5 (EX-D-005, CG-3-022): V RC, the collector current × 1 kΩ, is drawn beside VC; the panel holds 3 curves,
+      // so the 5 V top and the 200 mV floor are one dashed curve.
       assert.deepEqual(
         sc.graph.curves.map((c: AnyRec) => [c.label, c.ink, !!c.dashed]),
         [
           ['VC', 'a', false],
-          ['TOP 5 V', 'c', true],
-          ['FLOOR 200 mV', 'c', true],
+          ['V RC', 'b', false],
+          ['TOP 5 V, FLOOR 200 mV', 'c', true],
         ],
       );
-      for (const p of sc.graph.curves[0].points) assert.ok(p.y >= sc.graph.y.min && p.y <= sc.graph.y.max, `L13 ${show(v)}: VC leaves the graph`);
+      for (const c of sc.graph.curves.slice(0, 2)) for (const p of c.points) assert.ok(p.y >= sc.graph.y.min && p.y <= sc.graph.y.max, `L13 ${show(v)}: ${c.label} leaves the graph`);
       assert.deepEqual(sc.graph.curves[0].points.map((p: AnyRec) => p.y), [...sc.trace.volts]);
     }
   });
@@ -371,28 +373,50 @@ describe('3. the KEY’s marks are the drawing’s own marks', () => {
   for (const n of NUMS) {
     it(`Lesson ${n}: one cell per KEY line`, () => assert.equal(cells(n).length, LESSONS[n].figure.key.length));
   }
-  it('Lesson 13: the solid VC curve and the dashed limit lines', () => {
+  it('Lesson 13: the solid VC curve, the solid V RC curve and the dashed limit lines', () => {
     const g = modelOf('13')({ ...startOf('13'), power: 'on' }).scene.graph;
     const c = cells('13');
-    assert.equal(c[8], swatchOf('curve', g.curves[0].ink, !!g.curves[0].dashed));
-    assert.equal(c[9], swatchOf('curve', g.curves[1].ink, !!g.curves[1].dashed));
-    assert.equal(c[9], swatchOf('curve', g.curves[2].ink, !!g.curves[2].dashed));
-    assert.deepEqual(c.slice(0, 8), ["keySwatch('npn')", "keySwatch('npn')", "keySwatch('mosfet_n')", "keySwatch('resistor')", "keySwatch('terminal')", "keySwatch('reference')", "keySwatch('led')", "keySwatch('resistor')"]);
+    assert.equal(c[11], swatchOf('curve', g.curves[0].ink, !!g.curves[0].dashed));
+    assert.equal(c[12], swatchOf('curve', g.curves[1].ink, !!g.curves[1].dashed));
+    assert.equal(c[13], swatchOf('curve', g.curves[2].ink, !!g.curves[2].dashed));
+    assert.deepEqual(c.slice(0, 11), [
+      "keySwatch('npn')",
+      "keySwatch('npn')",
+      "keySwatch('terminal')",
+      "keySwatch('mosfet_n')",
+      "keySwatch('resistor')",
+      "keySwatch('terminal')",
+      "keySwatch('reference')",
+      "keySwatch('led')",
+      "keySwatch('resistor')",
+      "keySwatch('current_arrow')",
+      "keySwatch('wire_live')",
+    ]);
   });
   it('Lesson 14: IN, the dashed ASKS, OUT, and the refusal graph’s dashed curve', () => {
     const s = modelOf('14')({ ...startOf('14'), power: 'on' }).scene.scopePanel;
     const c = cells('14');
     const tr = (id: string) => s.traces.find((t: AnyRec) => t.id === id);
-    assert.equal(c[6], swatchOf('trace', tr('in').ink, !!tr('in').dashed));
-    assert.equal(c[7], swatchOf('trace', tr('asks').ink, !!tr('asks').dashed));
-    assert.equal(c[8], swatchOf('trace', tr('out').ink, !!tr('out').dashed));
+    // FX5: MID, C and RB (EX-D-006 / CG-3-025) and the glowing wire (CG-3-021) come before the traces; the 0 V flags
+    // line (CG-3-026) after them.
+    assert.equal(c[9], swatchOf('trace', tr('in').ink, !!tr('in').dashed));
+    assert.equal(c[10], swatchOf('trace', tr('asks').ink, !!tr('asks').dashed));
+    assert.equal(c[11], swatchOf('trace', tr('out').ink, !!tr('out').dashed));
+    assert.equal(c[12], "panelSwatch('zero_marker')");
     const g = modelOf('14')({ ...startOf('14'), circuit: 'single_supply', input: '3_v' }).scene.refusalGraph;
     const asked = g.curves.find((x: AnyRec) => x.id === 'asked');
-    assert.equal(c[9], swatchOf('curve', asked.ink, !!asked.dashed));
-    assert.match(LESSONS['14'].figure.key[9], /^Dashed curve/);
+    assert.equal(c[13], swatchOf('curve', asked.ink, !!asked.dashed));
+    assert.match(LESSONS['14'].figure.key[13], /^Dashed curve/);
   });
-  it('Lesson 15: schematic marks only (the scope names its own channels)', () => {
-    for (const c of cells('15')) assert.match(c, /^keySwatch\('/);
+  it('Lesson 15: schematic marks, then (FX5, CG-3-030) the scope’s traces and its 0 V flags', () => {
+    const c = cells('15');
+    assert.deepEqual(
+      c.filter((x) => !/^keySwatch\('/.test(x)),
+      ["panelSwatch('trace_a')", "panelSwatch('zero_marker')"],
+    );
+    assert.equal(c.indexOf("panelSwatch('trace_a')"), 12);
+    assert.match(LESSONS['15'].figure.key[12], /^CH1, CH2, CH3/);
+    assert.match(LESSONS['15'].figure.key[13], /flags/);
   });
 });
 
@@ -620,10 +644,14 @@ describe('7. the "explain this screen" pages', () => {
   }
   const bez = (n: string, v: AnyRec): Record<string, string> => Object.fromEntries(modelOf(n)({ ...startOf(n), ...v }).bezel.map((b: AnyRec) => [b.k, b.v]));
   it('Lesson 13: TRY THIS and the intro numbers are the model’s', () => {
-    assert.deepEqual(bez('13', { power: 'on' }), { IC: '0 mA', VC: '5 V', 'V RC': '0 V' });
-    assert.deepEqual(bez('13', { power: 'on', current: '2_5_ma', signal: 'large' }), { 'IC REST': '2.5 mA', 'VC REST': '2.5 V', HIGH: '4.5 V', LOW: '500 mV' });
-    assert.deepEqual(bez('13', { power: 'on', current: '4_8_ma', signal: 'large' }), { 'IC REST': '4.8 mA', 'VC REST': '200 mV', HIGH: '2.2 V', LOW: '200 mV' });
-    assert.deepEqual(bez('13', { power: 'on', current: '0_ma', signal: 'small' }), { 'IC REST': '0 mA', 'VC REST': '5 V', HIGH: '5 V', LOW: '4 V' });
+    // FX5 (CG-3-018): IB (the base current, IC ÷ 100 in this model) joins the readouts; with a signal IB SWING takes
+    // IC REST's place (four cells fit at 338 wide; the CURRENT key shows the resting collector current).
+    assert.deepEqual(bez('13', { power: 'on' }), { IC: '0 mA', VC: '5 V', 'V RC': '0 V', IB: '0 mA' });
+    assert.deepEqual(bez('13', { power: 'on', current: '2_5_ma' }), { IC: '2.5 mA', VC: '2.5 V', 'V RC': '2.5 V', IB: '25 µA' });
+    assert.deepEqual(bez('13', { power: 'on', current: '2_5_ma', signal: 'small' }), { 'VC REST': '2.5 V', HIGH: '3.5 V', LOW: '1.5 V', 'IB SWING': '10 µA' });
+    assert.deepEqual(bez('13', { power: 'on', current: '2_5_ma', signal: 'large' }), { 'VC REST': '2.5 V', HIGH: '4.5 V', LOW: '500 mV', 'IB SWING': '20 µA' });
+    assert.deepEqual(bez('13', { power: 'on', current: '4_8_ma', signal: 'large' }), { 'VC REST': '200 mV', HIGH: '2.2 V', LOW: '200 mV', 'IB SWING': '20 µA' });
+    assert.deepEqual(bez('13', { power: 'on', current: '0_ma', signal: 'small' }), { 'VC REST': '5 V', HIGH: '5 V', LOW: '4 V', 'IB PEAK': '10 µA' });
     assert.equal(bez('13', { power: 'on', current: '2_5_ma' }).VC, '2.5 V');
     assert.equal(bez('13', { power: 'on', current: '4_8_ma' }).VC, '200 mV');
     const sw = modelOf('13')({ ...startOf('13'), power: 'on', view: 'switch', gate: '5_v' });

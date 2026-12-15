@@ -108,6 +108,12 @@ export type ProbesId =
 export type CableLetter = 'a' | 'b' | 'c' | 'd' | 'e';
 
 const LOOP_PROBES: readonly string[] = ['across_source', 'across_resistor', 'in_series'];
+
+/** Lock reasons (D75): CABLE and FLEX do nothing while PROBES is on the loop, PARALLEL R2 nothing while it is on the cable. */
+export const CABLE_LOCK_05 = 'PROBES is on the loop, so no cable is being read. With POWER OFF, move PROBES to a CABLE position first.';
+export const PARALLEL_LOCK_05 = 'PROBES is on the cable, so the loop is not being read. Move PROBES back to the loop first.';
+const lockedOnLoop = (v: BenchValues): string | null => (LOOP_PROBES.includes(pick(v, 'probes')) ? CABLE_LOCK_05 : null);
+const lockedOnCable = (v: BenchValues): string | null => (LOOP_PROBES.includes(pick(v, 'probes')) ? null : PARALLEL_LOCK_05);
 export const CABLE_OF: Readonly<Record<CableLetter, CableCondition>> = {
   a: 'bridge_2_3',
   b: 'good',
@@ -150,7 +156,7 @@ export const CONTROLS_05: readonly DockControl[] = [
       // "ACRO…" (browser, 2026-12-15). The short words are the ones the display's PROBES readout uses.
       { id: 'across_source', label: 'ACROSS SOURCE', short: 'SOURCE' },
       { id: 'across_resistor', label: 'ACROSS RESISTOR', short: 'R1' },
-      { id: 'in_series', label: 'IN SERIES', short: 'IN LOOP' },
+      { id: 'in_series', label: 'IN SERIES', short: 'SERIES' },
       { id: 'cable_1_1', label: 'CABLE 1 TO 1', short: '1 TO 1' },
       { id: 'cable_2_2', label: 'CABLE 2 TO 2', short: '2 TO 2' },
       { id: 'cable_3_3', label: 'CABLE 3 TO 3', short: '3 TO 3' },
@@ -159,10 +165,13 @@ export const CONTROLS_05: readonly DockControl[] = [
       { id: 'cable_2_3', label: 'CABLE 2 TO 3', short: '2 TO 3' },
     ],
   },
-  { id: 'parallel', kind: 'keys', circuit: true, options: [{ id: 'out', label: 'OUT' }, { id: 'in', label: 'IN' }] },
+  // D75: a control that changes nothing in the present view is locked with its reason. PARALLEL R2 acts only on the
+  // loop; CABLE and FLEX act only on the cable (review EX-B-004, FX-2 2026-12-15).
+  { id: 'parallel', kind: 'keys', circuit: true, lockedWhen: lockedOnCable, options: [{ id: 'out', label: 'OUT' }, { id: 'in', label: 'IN' }] },
   {
     id: 'cable',
     kind: 'keys',
+    lockedWhen: lockedOnLoop,
     options: [
       { id: 'a', label: 'A' },
       { id: 'b', label: 'B' },
@@ -171,7 +180,7 @@ export const CONTROLS_05: readonly DockControl[] = [
       { id: 'e', label: 'E' },
     ],
   },
-  { id: 'flex', kind: 'keys', options: [{ id: 'off', label: 'OFF' }, { id: 'on', label: 'ON' }] },
+  { id: 'flex', kind: 'keys', lockedWhen: lockedOnLoop, options: [{ id: 'off', label: 'OFF' }, { id: 'on', label: 'ON' }] },
 ];
 
 /** Panels the lesson's guide points at (besides controls, readouts and the key). */
@@ -404,7 +413,7 @@ export function model05(v: BenchValues): Model05 {
   const bezel: BezelItem[] = [
     { k: 'METER', v: reading.display, vA11y: `The meter reads ${spoken(reading.display)}` },
     { k: 'DIAL', v: DIAL_LABEL[meter] ?? 'OFF', vA11y: `Dial on ${DIAL_WORDS[meter] ?? 'off'}` },
-    { k: 'PROBES', v: onLoop ? (probes === 'in_series' ? 'IN LOOP' : probes === 'across_source' ? 'SOURCE' : 'R1') : `${pins!.near} TO ${pins!.far}`, vA11y: `Probes ${where}` },
+    { k: 'PROBES', v: onLoop ? (probes === 'in_series' ? 'SERIES' : probes === 'across_source' ? 'SOURCE' : 'R1') : `${pins!.near} TO ${pins!.far}`, vA11y: `Probes ${where}` },
   ];
 
   const loopWords = `The 5 V source is ${powered ? 'on and the switch closed' : 'off and the switch open'}, with R1 ${r2In ? 'and R2 clipped across R1' : 'alone'}${probes === 'in_series' ? ', the loop opened for the meter' : ''}.`;

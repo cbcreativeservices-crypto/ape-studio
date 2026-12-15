@@ -10,8 +10,9 @@
  */
 import { minHeight } from '../art/panels/geometry.ts';
 
-/** The schematic's least heights at text scale 1 (dp), proved by the D1 pass-2 test. */
-export const SHEET_MIN_H_14: Readonly<{ scope: number; refused: number }> = { scope: 98, refused: 90 };
+/** The schematic's least heights at text scale 1 (dp), proved by the D1 pass-2 test. The refused view draws the
+ *  SINGLE SUPPLY sheet, which needs 94 since it carries C, RB and MID (FX5, EX-D-006). */
+export const SHEET_MIN_H_14: Readonly<{ scope: number; refused: number }> = { scope: 98, refused: 94 };
 /** The schematic takes its least height plus this share of any height above the panel's least; the graph or scope
  *  takes the rest, so its plot gets the room (EW_WIDTH_RULING 2026-12-15: plot or screen ≥ 70 dp at 338 × 255). */
 export const SHEET_SPARE_SHARE = 0.25;

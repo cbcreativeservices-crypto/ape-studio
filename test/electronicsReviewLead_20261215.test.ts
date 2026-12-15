@@ -1,0 +1,181 @@
+/**
+ * Electronics Workbench lab — the lead's own fixes from the expert + learning-design review of 2026-12-15, in the
+ * files no lesson group owns (shared engines, the cards page, the lab's checker), and the lab-wide rules the review
+ * set. Findings: EWREV_CG-1.md (CG-1-001, CG-1-030), EWREV_EX-B.md (EX-B-009, engine part), EWREV_EX-C.md
+ * (EX-C-008), and the lead's own count (LEAD-LEN: the right answer was the single longest choice in 39 of the 60
+ * quick checks).
+ *
+ * Run alone: node --test --test-timeout=120000 test/electronicsReviewLead_20261215.test.ts
+ */
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import { registerHooks } from 'node:module';
+import { describe, it } from 'node:test';
+import { fileURLToPath } from 'node:url';
+
+registerHooks({
+  resolve(specifier, context, nextResolve) {
+    if (specifier.startsWith('.') && !/\.[cm]?[jt]sx?$/.test(specifier) && context.parentURL) {
+      const candidate = new URL(specifier + '.ts', context.parentURL);
+      if (existsSync(fileURLToPath(candidate))) return { url: candidate.href, shortCircuit: true };
+    }
+    return nextResolve(specifier, context);
+  },
+});
+
+type AnyRec = Record<string, any>;
+const EW = '../src/screens/lab/electronics/';
+const read = (p: string) => readFileSync(new URL(p, import.meta.url), 'utf8').replace(/\r\n/g, '\n');
+
+const FMT = await import(`${EW}engine/fmt.ts`);
+const SCOPE = await import(`${EW}engine/scope.ts`);
+const { lessonProblems } = await import('./support/electronicsLessonChecks.ts');
+
+const LESSONS: AnyRec[] = [];
+for (let n = 1; n <= 20; n++) {
+  const nn = String(n).padStart(2, '0');
+  LESSONS.push((await import(`${EW}data/lesson${nn}.ts`))[`LESSON_${nn}`]);
+}
+
+/** How many of a lesson's quick checks have the right answer as the single longest choice. */
+function longestRight(L: AnyRec): string[] {
+  const out: string[] = [];
+  for (const c of L.checks) {
+    const lens = c.choices.map((x: AnyRec) => x.text.length);
+    const right = c.choices.findIndex((x: AnyRec) => x.id === c.correctId);
+    const max = Math.max(...lens);
+    if (lens[right] === max && lens.filter((l: number) => l === max).length === 1) out.push(c.id);
+  }
+  return out;
+}
+
+describe('LEAD-LEN: a quick check cannot be passed by picking the longest line', () => {
+  for (const L of LESSONS) {
+    it(`Lesson ${L.num}: the right answer is the single longest choice in at most one of its checks`, () => {
+      const hits = longestRight(L);
+      assert.ok(hits.length <= 1, `Lesson ${L.num}: right answer is the longest choice in ${hits.join(', ')}`);
+    });
+  }
+
+  it('lab-wide: in at most a third of the 60 checks (it was 39 of 60)', () => {
+    const total = LESSONS.reduce((n, L) => n + L.checks.length, 0);
+    const hits = LESSONS.reduce((n, L) => n + longestRight(L).length, 0);
+    assert.equal(total, 60);
+    assert.ok(hits <= 20, `${hits} of ${total}`);
+  });
+});
+
+describe('CG-1-001: a cards lesson opens with its drawing', () => {
+  it('THE DRAWING comes before WHY THIS MATTERS and KEY IDEAS on the cards page', () => {
+    const src = read(`${EW}pages/CardsLessonPage.tsx`);
+    const at = (t: string) => src.indexOf(`<Section title="${t}">`);
+    for (const t of ['THE DRAWING', 'WHY THIS MATTERS', 'KEY IDEAS', 'TRY IT']) assert.ok(at(t) > 0, t);
+    assert.ok(at('THE DRAWING') < at('WHY THIS MATTERS'));
+    assert.ok(at('WHY THIS MATTERS') < at('KEY IDEAS'));
+    assert.ok(at('KEY IDEAS') < at('TRY IT'));
+  });
+});
+
+describe('EX-B-009: a probe mismatch makes the VOLTAGE readings wrong, not every number', () => {
+  const SINE_1K = { wave: 'sine', freq: 1000, peak: 1, offset: 0 } as const;
+  const settings = (probe: string, scopeSet: string, voltsPerDiv: number): AnyRec => ({
+    timePerDiv: 0.0005,
+    channel: { voltsPerDiv, coupling: 'dc', probe, scopeSet },
+    trigger: { level: 0, slope: 'rising' },
+    clipAt: 'gnd',
+    referencePoint: 'gnd',
+  });
+
+  it('the engine’s message names the voltage and says time and frequency stay true', () => {
+    for (const [probe, set, vdiv, word] of [['x10', 'x1', 0.5, 'small'], ['x1', 'x10', 5, 'large']] as const) {
+      const v = SCOPE.scopeView(SINE_1K, settings(probe, set, vdiv));
+      assert.equal(v.ok, true, JSON.stringify(v));
+      assert.match(v.probeMessage, new RegExp(`every voltage on the screen is ten times too ${word}\\. The time and frequency readings stay true\\.`));
+      assert.doesNotMatch(v.probeMessage, /every number/);
+    }
+  });
+});
+
+describe('EX-C-008: a microamp bench prints its zero in microamps', () => {
+  it('fmtAmps keeps "0 mA" by default and prints "0 µA" when the bench works in microamps', () => {
+    assert.equal(FMT.fmtAmps(0), '0 mA');
+    assert.equal(FMT.fmtAmps(0, 4, 'µA'), '0 µA');
+    assert.equal(FMT.fmtAmps(0.0005, 4, 'µA'), '500 µA');
+    assert.equal(FMT.fmtAmps(0.005, 4, 'µA'), '5 mA');
+  });
+
+  it('Lesson 9’s I and Lesson 10’s transformer currents use it', async () => {
+    const M9 = await import(`${EW}benches/lesson09Model.ts`);
+    const M10 = await import(`${EW}benches/lesson10Model.ts`);
+    assert.match(read(`${EW}benches/lesson09Model.ts`), /const i = pt\.ok \? microAmps\(pt\.amps\) : NO_READING;/);
+    const src10 = read(`${EW}benches/lesson10Model.ts`);
+    assert.match(src10, /pri = \{ v: volts\(0\), a: microAmps\(0\), p: null \};/);
+    assert.match(src10, /a: microAmps\(t\.secondaryAmps \?\? Number\.NaN\)/);
+    assert.ok(M9 && M10);
+  });
+});
+
+describe('CG-1-030: the closed PROBES key shows the word the guide uses', () => {
+  it('IN SERIES shortens to SERIES on the dock key and on the display', () => {
+    const src = read(`${EW}benches/lesson05Model.ts`);
+    assert.match(src, /\{ id: 'in_series', label: 'IN SERIES', short: 'SERIES' \}/);
+    assert.doesNotMatch(src, /IN LOOP/);
+  });
+});
+
+describe('the guide step budget set by the review', () => {
+  const fake = (L: AnyRec, n: number): AnyRec => ({ ...L, walkthrough: Array.from({ length: n }, (_, i) => L.walkthrough[i % L.walkthrough.length]) });
+  const budget = (L: AnyRec, n: number) => lessonProblems(fake(L, n)).filter((p: string) => /guide steps/.test(p));
+
+  it('a lesson may run to 12 steps, Lesson 5 to 16, Lesson 20 to 20; one more is refused', () => {
+    const L2 = LESSONS[1];
+    const L5 = LESSONS[4];
+    const L20 = LESSONS[19];
+    assert.deepEqual(budget(L2, 12), []);
+    assert.equal(budget(L2, 13).length, 1);
+    assert.deepEqual(budget(L5, 16), []);
+    assert.equal(budget(L5, 17).length, 1);
+    assert.deepEqual(budget(L20, 20), []);
+    assert.equal(budget(L20, 21).length, 1);
+  });
+
+  it('every lesson as it stands meets the lab’s own checker', () => {
+    for (const L of LESSONS) assert.deepEqual(lessonProblems(L), [], `Lesson ${L.num}`);
+  });
+});
+
+describe('LEAD round 3 (seen on screen 2026-12-15): the key strip never says ▼ MORE at END OF THE KEY', () => {
+  const STRIP = readFileSync('src/screens/lab/electronics/bench/KeyStripEW.tsx', 'utf8').replace(/\r\n/g, '\n');
+  it('the strip tracks whether it has been scrolled to its end, and draws ▼ MORE only before it', () => {
+    assert.match(STRIP, /const \[atEnd, setAtEnd\] = useState\(false\)/);
+    assert.match(STRIP, /setAtEnd\(n\.contentOffset\.y \+ n\.layoutMeasurement\.height >= n\.contentSize\.height - 1\)/);
+    assert.match(STRIP, /\{atEnd \? null : \(\s*<View pointerEvents="none" style=\{styles\.moreTag\}>/);
+    assert.match(STRIP, /onContentSizeChange=\{\(\) => setAtEnd\(false\)\}/, 'a key that changes length starts over');
+  });
+});
+
+describe('LEAD round 4 (walker WK2-D-20-01): Lesson 20 says where the SIGNAL is lost, never where the fault must sit', () => {
+  const L20 = readFileSync('src/screens/lab/electronics/data/lesson20.ts', 'utf8').replace(/\r\n/g, '\n');
+  const G20 = readFileSync('src/screens/lab/electronics/pages/guides/guide20.ts', 'utf8').replace(/\r\n/g, '\n');
+  it('a cause on the far side of C1 still fits the record, so no line places the fault between the two test points', () => {
+    assert.ok(L20.includes('the next one along reads 0 V. The signal is lost between those two points.'));
+    assert.doesNotMatch(L20, /fault lies between/i);
+    assert.doesNotMatch(G20, /fault lies between/i);
+  });
+});
+
+describe('LEAD round 5 (third walk): the scope names its time base in the dial’s own unit; a leader is never the curve’s colour', () => {
+  const rd = (p: string) => readFileSync(p, 'utf8').replace(/\r\n/g, '\n');
+  it('WK3-A-6-04: Lesson 6 passes "0.2 ms/div" (its TIME / DIV key’s words) to the scope, and the panel uses it', () => {
+    const panel = rd('src/screens/lab/electronics/art/panels/ScopePanel.tsx');
+    assert.ok(panel.includes('timeBase: timeBaseText ?? timePerDivText(timePerDiv)'));
+    assert.ok(rd('src/screens/lab/electronics/benches/lesson06.tsx').includes('timeBaseText={sp.timeBaseText}'));
+    const model = rd('src/screens/lab/electronics/benches/lesson06Model.ts');
+    assert.equal(model.split('timeBaseText: `${msLabel(tpd)}/div`').length - 1, 2);
+  });
+  it('WK3-B-8-02: the leader from a curve’s end to its label is drawn in the dim ink', () => {
+    const g = rd('src/screens/lab/electronics/art/panels/GraphPanel.tsx');
+    assert.ok(g.includes('color={INK.dim} strokeWidth={STROKE.leader * ts}'));
+    assert.doesNotMatch(g, /color=\{inkOf\(e\.ink\)\} strokeWidth=\{STROKE\.leader/);
+  });
+});

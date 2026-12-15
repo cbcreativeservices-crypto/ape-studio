@@ -21,7 +21,8 @@
  *   multiplies by its set factor (×1 or ×10). Displayed = true × set ÷ probe.
  *   Readouts (bezel): PK-PK (peak to peak), RMS, PERIOD (and FREQ), all of the
  *   displayed trace. RMS of the displayed trace INCLUDES its DC part when
- *   COUPLING is DC with an offset, so no learner line quotes RMS with an offset.
+ *   COUPLING is DC with an offset (2.121 V with OFFSET +2 V, LOAD OPEN): the
+ *   offset_up notice and e06_offset_dc say so (review FX-2, 2026-12-15).
  *   Generator REFERENCE is joined to wall-power ground through the generator's
  *   own power cord (stated in the key and in the CLIP refusal).
  *   Off screen: a trace with any point more than 4 divisions from the center
@@ -87,11 +88,11 @@ export const LESSON_06: ElectronicsLessonDef = {
   purpose:
     'A signal generator makes a test signal, and an oscilloscope (a scope: a screen that draws a voltage over time) shows its shape and size. You’ll see how to read a wave’s size and period from the screen, and how an offset, the coupling, the probe setting, a 50 Ω load and the reference clip change what the scope shows.',
   points: [
-    'A wave’s size is given three ways. Peak is the highest point above the center line. Peak to peak is the distance from the lowest point to the highest. RMS (root mean square) is the steady direct current (DC) voltage that would heat a resistor just as much; for a sine wave it is the peak divided by about 1.414 (the square root of 2).',
+    'A wave’s size is given three ways. Peak is the highest point above the center line. Peak to peak is the distance from the lowest point to the highest. RMS (root mean square) is the steady direct current (DC) voltage that would heat a resistor just as much; for a sine wave (the smooth, evenly rounded wave the generator makes here) it is the peak divided by about 1.414 (the square root of 2).',
     'Frequency is the number of cycles each second, in hertz (Hz). The period is the time one cycle takes. A 1 kHz (1000 Hz) wave has a period of 1 ms (one thousandth of a second).',
     'The screen is 10 divisions wide and 8 tall; a division is one square of the grid. TIME / DIV sets the time each division across stands for, and VOLTS / DIV the voltage each division up or down stands for. A useful view shows two or more whole cycles and a wave tall enough to read.',
     'A DC offset adds a steady voltage, so the whole wave rides higher or lower. DC coupling shows the wave with its offset. AC coupling (named for alternating current, the part that keeps changing) blocks the steady part and shows only the changing part; on a real scope it also weakens very low frequencies.',
-    'A ×10 probe divides the signal by ten before it reaches the scope, and the scope must be set to ×10 to match. A generator with a 50 Ω output resistance delivers half its open-circuit voltage (its voltage with nothing connected) into a 50 Ω load.',
+    'A ×10 probe divides the signal by ten before it reaches the scope, and the scope must be set to ×10 to match. A generator with a 50 Ω output resistance (a resistance inside it, in series with its output) delivers half its open-circuit voltage (its voltage with nothing connected) into a 50 Ω load.',
     'The scope’s reference clip is joined through the scope to wall-power ground. It goes only on the circuit’s marked reference point. Measuring between two other points takes a different kind of probe (a differential probe), chosen by a qualified technician.',
   ],
   figure: {
@@ -99,24 +100,24 @@ export const LESSON_06: ElectronicsLessonDef = {
       'The scope screen, a grid 10 divisions wide and 8 tall, draws the generator’s voltage over time: up is a higher voltage, right is later. Below it, the generator’s OUTPUT terminal goes to the probe tip and its REFERENCE terminal to the scope’s reference clip, with a 50 Ω load that LOAD can put across the output.',
     key: [
       'Grid: the scope screen; each square is one division',
-      'Center line: 0 V on the screen',
+      'Flag marked 1 and center line: where 0 V sits for CH1 (channel 1, the scope input the probe feeds)',
       'Trace: the signal’s voltage over time; up is a higher voltage, right is later',
-      'G: the signal generator, a 1 kHz sine wave, 1 V peak',
+      'G: the signal generator, a 1 kHz sine wave, 1 V peak with nothing connected; its 50 Ω output resistance sits inside it, in series with OUTPUT (not drawn)',
       'OUTPUT: the generator’s signal terminal',
       'REFERENCE: the generator’s marked reference point (0 V), joined to wall-power ground through the generator’s power cord',
       'Probe tip: the point the scope measures',
       'Clip: the scope’s reference clip, joined through the scope to wall-power ground',
       '×1, ×10: the probe’s factor, printed on the probe',
-      'Zigzag marked 50 Ω: the load resistor; drawn dashed when LOAD is OPEN',
+      'Zigzag marked 50 Ω: the load resistor; drawn dim, with its lead dashed, when LOAD is OPEN',
     ],
   },
   model:
-    'MODEL: an ideal generator fixed at a 1 kHz sine, 1 V peak with nothing connected, behind a 50 Ω output resistance; the scope draws no current, its trigger (which starts each sweep at the same point on the wave) is fixed on the rising edge, AC coupling is shown after it has settled, and the probe is ideal.',
+    'MODEL: an ideal generator fixed at a 1 kHz sine, 1 V peak with nothing connected, behind a 50 Ω output resistance; the scope draws no current, its trigger (which starts each trip of the trace across the screen at the same point on the wave) is fixed on the rising edge, AC coupling is shown after it has settled, and the probe is ideal.',
   interaction: {
     kind: 'simulator',
     unit: 'e06_scope',
     intro:
-      'The generator stays at a 1 kHz sine wave, 1 V peak, centered on 0 V. Set TIME / DIV and VOLTS / DIV so you can read the wave, add a +2 V offset and switch the coupling, set the probe and the scope to different factors and then to the same one, and put a 50 Ω load on the generator. The scope’s reference clip stays on the generator’s REFERENCE terminal.',
+      'The generator stays at a 1 kHz sine wave, 1 V peak, centered on 0 V. Set TIME / DIV and VOLTS / DIV so you can read the wave, add a +2 V offset and switch the coupling, set the probe and the scope to different factors and then to the same one, and put a 50 Ω load on the generator. The scope’s reference clip stays on the generator’s REFERENCE terminal.\n\nThis bench has no POWER key: the generator runs for the whole lesson. On a real bench, a 50 Ω load is put on a running generator like this one, so LOAD changes while it runs. On benches with a POWER key, as in Lessons 2 to 5, parts change only with POWER OFF.',
     controls: [
       { id: 'offset', label: 'OFFSET', range: '0 V / +2 V', note: 'Adds a steady +2 V to the generator’s output, or none.' },
       { id: 'coupling', label: 'COUPLING', range: 'DC / AC', note: 'DC shows everything at the probe tip; AC blocks the steady part and shows the changing part.' },
@@ -175,7 +176,7 @@ export const LESSON_06: ElectronicsLessonDef = {
       {
         id: 'e06_offset_dc',
         label: 'Offset, DC coupling',
-        caption: 'With OFFSET +2 V and COUPLING DC, the wave rides 2 V higher: it swings from +1 V to +3 V around +2 V. Peak to peak is still 2 V, because the offset moves the wave without changing its size.',
+        caption: 'With OFFSET +2 V and COUPLING DC, the wave rides 2 V higher: it swings from +1 V to +3 V around +2 V. Peak to peak is still 2 V, because the offset moves the wave without changing its size. RMS reads 2.121 V: on DC coupling the scope’s RMS counts the steady +2 V too.',
       },
       {
         id: 'e06_offset_ac',
@@ -196,7 +197,7 @@ export const LESSON_06: ElectronicsLessonDef = {
         id: 'e06_probe_mismatch_load',
         label: 'Probe and scope do not match, 50 Ω load',
         caption:
-          'The probe’s factor and the scope’s setting do not match, so every reading is off by ten times: too small with a ×10 probe on a scope set to ×1, too large with a ×1 probe on a scope set to ×10. The 50 Ω load also halves the true signal at the probe tip.',
+          'The probe’s factor and the scope’s setting do not match, so every voltage reading is off by ten times: too small with a ×10 probe on a scope set to ×1, too large with a ×1 probe on a scope set to ×10. The 50 Ω load also halves the true signal at the probe tip.',
       },
       {
         id: 'e06_probe_matched',
@@ -262,7 +263,7 @@ export const LESSON_06: ElectronicsLessonDef = {
         {
           id: 'b_no_match',
           text: '200 mV peak to peak. The probe and the scope do not need to match.',
-          why: 'They must match. A scope set to ×1 does not undo the ×10 probe’s division, so every reading is ten times too small.',
+          why: 'They must match. A scope set to ×1 does not undo the ×10 probe’s division, so every voltage reading is ten times too small.',
         },
         {
           id: 'c_20mv',
@@ -278,18 +279,18 @@ export const LESSON_06: ElectronicsLessonDef = {
       choices: [
         {
           id: 'a_clip_on_point',
-          text: 'Put the scope’s reference clip on one of the two points.',
+          text: 'Put the scope’s reference clip on one of the two points and the probe tip on the other.',
           why: 'The clip is joined through the scope to wall-power ground. On any point but the marked reference point it can connect that point to ground and damage the circuit or the scope.',
           dangerous: true,
         },
         {
           id: 'b_keep_reference',
-          text: 'Keep the clip on the marked reference point. A measurement between two other points takes a differential probe, chosen by a qualified technician.',
+          text: 'Keep the clip on the marked reference point, and have a qualified technician choose a differential probe.',
           why: 'Right. A differential probe measures between two points without joining either one to ground. Choosing and using one is work for a qualified technician.',
         },
         {
           id: 'c_remove_ground',
-          text: 'Remove the ground pin from the scope’s power plug so the clip can go anywhere.',
+          text: 'Remove the ground pin from the scope’s power plug, so that the clip can go on any point.',
           why: 'Never. That pin is the scope’s protective earth, its safety connection to ground. Without it, a fault can put a dangerous voltage on the scope’s metal parts and every clip.',
           dangerous: true,
         },
@@ -327,7 +328,7 @@ export const LESSON_06: ElectronicsLessonDef = {
     {
       id: 't_screen',
       anchor: ['ew.06.drawing', 'ew.06.readouts'],
-      says: 'The scope screen is a grid 10 divisions wide and 8 tall. The trace is the generator’s voltage over time. The readouts give peak to peak, RMS (root mean square, its effective level) and the period.',
+      says: 'The scope screen is a grid 10 divisions wide and 8 tall. The trace is the generator’s voltage over time. Readouts: PK-PK (peak to peak), RMS (root mean square, its effective level) and PERIOD.',
     },
     {
       id: 't_key',
@@ -377,7 +378,7 @@ export const LESSON_06: ElectronicsLessonDef = {
       id: 'offset_up',
       anchor: ['ew.06.offset', 'ew.06.drawing'],
       do: 'Tap OFFSET and pick +2 V.',
-      notice: 'The whole wave moves up 2 divisions. It now swings from +1 V to +3 V around +2 V, and it is still 2 V peak to peak.',
+      notice: 'The whole wave moves up 2 divisions. It swings from +1 V to +3 V around +2 V, still 2 V peak to peak. RMS reads 2.121 V, because on DC coupling RMS counts the steady 2 V too.',
       why: 'An offset adds a steady voltage to the signal. On DC coupling the scope shows everything at the probe tip, the steady part and the changing part.',
       target: { control: 'offset', value: 'plus_2v' },
     },
@@ -409,7 +410,7 @@ export const LESSON_06: ElectronicsLessonDef = {
       id: 'load_50',
       anchor: ['ew.06.load', 'ew.06.readouts'],
       do: 'Tap LOAD and pick 50 Ω.',
-      notice: 'Peak to peak drops to 1 V and the peak to 500 mV: half of the 1 V peak with LOAD OPEN.',
+      notice: 'Peak to peak reads 1 V and RMS reads 353.6 mV, both half of their values with LOAD OPEN. Half of 1 V peak to peak is a peak of 500 mV.',
       why: 'The generator’s 50 Ω output resistance and the 50 Ω load form a divider, so the load gets half the voltage. Many generators label their level as if this load were there.',
       target: { control: 'load', value: 'ohm_50' },
     },
@@ -432,7 +433,7 @@ export const LESSON_06: ElectronicsLessonDef = {
     },
     {
       id: 'e06_t4',
-      text: 'With OFFSET on 0 V and the probe and the scope set to the same factor, set LOAD to 50 Ω. Peak to peak drops to 1 V, half of the 2 V with LOAD OPEN.',
+      text: 'With the probe and the scope set to the same factor and the wave on the center line (OFFSET 0 V, or COUPLING AC), set LOAD to 50 Ω. Peak to peak drops to 1 V, half of the 2 V with LOAD OPEN.',
       proof: ['e06_load_50'],
     },
   ],

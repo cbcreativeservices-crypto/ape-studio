@@ -351,7 +351,7 @@ describe('8. a stepped selector’s key shows a whole value', () => {
   });
 
   it('the short words are the ones the PROBES readout on the display uses', () => {
-    assert.match(L5, /probes === 'in_series' \? 'IN LOOP' : probes === 'across_source' \? 'SOURCE' : 'R1'/);
+    assert.match(L5, /probes === 'in_series' \? 'SERIES' : probes === 'across_source' \? 'SOURCE' : 'R1'/);
     assert.match(L5, /`\$\{pins!\.near\} TO \$\{pins!\.far\}`/);
   });
 });

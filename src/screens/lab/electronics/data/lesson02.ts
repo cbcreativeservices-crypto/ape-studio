@@ -7,6 +7,10 @@
  * lower lead and the resistor's upper lead; 0 V REF = the resistor's lower lead
  * and the source − terminal (the marked reference point, NOT connected to earth).
  * The schematic's 0 V REF mark joins the bottom wire at a junction dot.
+ * The SCHEMATIC view always draws the circuit as designed (one complete loop): a
+ * schematic is the fixed reference a build is checked against (CG-1-009, ruled
+ * 2026-12-15). A WIRING fault is drawn on the BREADBOARD view only; the readouts
+ * always measure the board as built.
  *
  * Engine numbers (ideal): closed, powered, CORRECT LOOP: 5 V ÷ 1 kΩ = 5 mA,
  * 5 V × 5 mA = 25 mW, 5 V across the resistor, 0 V across the switch.
@@ -37,9 +41,13 @@
  * WIRING is a circuit change: its key is locked while POWER is ON (the page's
  * POWER lock). SWITCH and VIEW work with POWER ON.
  * BREADBOARD view with a wiring fault: the general state e02_fault_on_board comes
- * first (the board marks the open point in words; ruling 2026-12-14).
+ * first (the board marks the open point in words; ruling 2026-12-14), then the
+ * fault's own state (e02_wrong_row, e02_broken_rail or e02_no_return), seen on the
+ * board only. SCHEMATIC view with a wiring fault: e02_fault_on_schematic (the
+ * schematic shows the design; the board as built does not match it).
  *
- * START: view=schematic, wiring=wrong_row, switch=open, power=off.
+ * START: view=schematic, wiring=wrong_row, switch=open, power=off
+ *   (state e02_fault_on_schematic).
  * TASK DONE WHEN: each of wiring=wrong_row, wiring=broken_rail and
  *   wiring=no_return has been on screen with view=breadboard, AND afterwards
  *   wiring=correct_loop, switch=closed, power=on has been reached (5 mA).
@@ -59,32 +67,32 @@ export const LESSON_02: ElectronicsLessonDef = {
   section: 'A',
   title: 'Read a schematic, build a circuit',
   purpose:
-    'A schematic is the map every technician works from. You’ll see how its nodes, wires and reference point match the holes and rails of a breadboard, and why current flows only around a complete loop.',
+    'A schematic is the map every technician works from: it shows the circuit as designed, and a build is checked against it. You’ll see how its nodes, wires and reference point match the holes and rails of a breadboard, and why current flows only around a complete loop.',
   points: [
     'A node is every point joined by wire. A long wire, a rail and a breadboard row can each be one node: electrically, every point on one node is at the same voltage.',
     'The reference point, marked 0 V REF, is the node every voltage on the page is measured from. Whoever draws the circuit chooses it, and it is not necessarily connected to earth.',
     'On a schematic, a dot where wires meet is a junction: the wires are joined. Two wires that cross with no dot are not joined.',
     'On a breadboard, the five holes of one row on one side of the center gap are joined inside the board: one node. The rails are long strips along the edge for the supply, and on some boards each rail is split in the middle.',
     'Voltage is read across two points; current flows through a part. Arrows on a drawing show conventional current: out of the source’s + terminal, around the loop and back into its − terminal.',
-    'Current flows only around a complete loop. With the switch open, 0 mA flows, and the source’s full voltage appears across the gap in the switch.',
+    'Current flows only around a complete loop. With the switch open, 0 mA (milliamps, thousandths of an amp) flows, and the source’s full voltage appears across the gap in the switch.',
   ],
   figure: {
     caption:
-      'One circuit in two views. The schematic shows a 5 V source, a switch and a 1 kΩ resistor in one loop, with nodes A and B and the reference point 0 V REF, which joins the bottom wire at a junction dot. The breadboard view shows the same parts built on a board. Current arrows appear only when the loop is complete, the switch is closed and POWER is ON.',
+      'One circuit, as designed and as built. The schematic shows the circuit as designed: a 5 V source, a switch and a 1 kΩ resistor in one loop, with nodes A and B and the reference point 0 V REF, which joins the bottom wire at a junction dot. The breadboard view shows the board as built, and marks any wiring fault. Current arrows appear only when the board’s loop is complete, the switch is closed and POWER is ON.',
     key: [
       '+ and −: the source’s positive and negative terminals',
       'Circle with + and −: the 5 V DC source',
-      'Zigzag: the 1 kΩ resistor',
+      'Zigzag: the 1 kΩ (1,000 ohms) resistor',
       'Lever: the switch, drawn open or closed',
       'A, B: node names',
-      '0 V REF: the reference point; every voltage is measured from it',
+      'REF (0 V REF, as the breadboard view prints it): the reference point every voltage is measured from',
       'Dot: a junction, where wires are joined',
       'Arrow: conventional current, from + around the loop to −',
       'Row: five holes joined inside the board, one node',
       '+ rail and − rail: long strips along the board’s edge',
       'Gap in a rail: the rail is split there, and the two halves are not joined',
-      'Dashed line: the return wire that is missing',
-      'Red cross, or a break with red ticks: where the loop is open',
+      'Dashed line: the return wire missing from the board',
+      'Red cross: where the loop on the board is open',
     ],
   },
   model:
@@ -99,7 +107,7 @@ export const LESSON_02: ElectronicsLessonDef = {
         id: 'view',
         label: 'VIEW',
         range: 'SCHEMATIC / BREADBOARD',
-        note: 'Switches the drawing between the schematic and the breadboard. Both views show the same circuit.',
+        note: 'Switches the drawing between the schematic (the circuit as designed) and the breadboard (the board as built). The two match only when the board is wired correctly.',
       },
       {
         id: 'wiring',
@@ -128,28 +136,34 @@ export const LESSON_02: ElectronicsLessonDef = {
           'The board marks where the loop is open: a red cross, with words that name the point. The LOOP line names the same point. Current cannot flow until that point is joined.',
       },
       {
+        id: 'e02_fault_on_schematic',
+        label: 'The board does not match the schematic',
+        caption:
+          'The schematic shows the circuit as designed. The board as built does not match it, and the readouts measure the board. Tap VIEW and pick BREADBOARD to see where the board differs.',
+      },
+      {
         id: 'e02_wrong_row',
         label: 'Wrong row',
         caption:
-          'LOOP OPEN: the resistor’s left lead is one row away from the switch’s right lead. Separate rows are separate nodes, so nothing joins the switch to the resistor.',
+          'LOOP OPEN: on the breadboard, the resistor’s left lead is one row away from the switch’s right lead. Separate rows are separate nodes, so nothing joins the switch to the resistor.',
       },
       {
         id: 'e02_broken_rail',
         label: 'Broken rail',
         caption:
-          'LOOP OPEN: the return wire lands on the right half of the − rail, and the source connects to the left half. The rail is split in the middle, so the two halves are not joined.',
+          'LOOP OPEN: on the breadboard, the return wire lands on the right half of the − rail, and the source connects to the left half. The rail is split in the middle, so the two halves are not joined.',
       },
       {
         id: 'e02_no_return',
         label: 'No return',
         caption:
-          'LOOP OPEN: no wire joins the resistor’s right-hand row to the − rail, so current has no path back to the source.',
+          'LOOP OPEN: on the breadboard, no wire joins the resistor’s right-hand row to the − rail, so current has no path back to the source.',
       },
       {
         id: 'e02_fault_powered',
         label: 'Wiring fault, POWER ON',
         caption:
-          '0 mA flows: the loop is open at the point the LOOP line names. No arrows are drawn, because current needs a complete loop.',
+          '0 mA flows: on the board as built, the loop is open at the point the LOOP line names. No arrows are drawn, because current needs a complete loop.',
       },
       {
         id: 'e02_ready',
@@ -161,7 +175,7 @@ export const LESSON_02: ElectronicsLessonDef = {
         id: 'e02_open_switch',
         label: 'Switch open, POWER ON',
         caption:
-          'LOOP OPEN: at the switch. 0 mA flows. The full 5 V is across the open switch, and 0 V is across the resistor, because a resistor with no current through it drops no voltage.',
+          'LOOP OPEN: at the switch. 0 mA flows. The full 5 V is across the open switch, and 0 V is across the resistor, because a resistor with no current through it has 0 V across it.',
       },
       {
         id: 'e02_closed',
@@ -175,25 +189,25 @@ export const LESSON_02: ElectronicsLessonDef = {
     {
       id: 'e02_q1',
       prompt:
-        'The schematic shows an electrolytic capacitor (a polarized part: one lead is +, the other is −) with its + lead on node A, at 5 V. On the board, the capacitor’s stripe printed with minus signs is on the lead in node A’s row. What is wrong?',
+        'A 5 V source, a switch and a 1 kΩ resistor are built in one loop on a board whose − rail is split in the middle. The source connects to the left half of the − rail, and the return wire lands on the right half. With the switch closed and POWER ON, what current flows?',
       choices: [
         {
-          id: 'a_either_way',
-          text: 'Nothing: a capacitor works either way round.',
-          why: 'Some capacitors do, but a polarized capacitor has a + lead and a − lead. Put in backward, a polarized capacitor can be damaged and can overheat.',
+          id: 'a_one_rail',
+          text: '5 mA: both halves are one − rail, so the loop is complete.',
+          why: 'A rail split in the middle is two nodes, not one. Nothing joins the right half to the left half, so the return wire has no path back to the source.',
         },
         {
-          id: 'b_backward',
-          text: 'The capacitor is in backward: its − lead, the striped one, is on the 5 V node.',
-          why: 'Right. The stripe of minus signs marks the − lead, and the schematic puts the + lead on node A. With POWER OFF, the capacitor is turned around to match the schematic.',
+          id: 'b_open',
+          text: '0 mA: the two halves are not joined, so the loop is open.',
+          why: 'Right. A split rail is two nodes. The return wire reaches only the right half and the source only the left half, so the loop is open and 0 mA flows.',
         },
         {
-          id: 'c_stripe_plus',
-          text: 'Nothing: the stripe marks the + lead, so the capacitor is in correctly.',
-          why: 'A stripe printed with minus signs marks the − lead. Here the − lead is on the 5 V node, so the capacitor is in backward.',
+          id: 'c_half',
+          text: '2.5 mA: each half of the rail carries half of the current.',
+          why: 'Current does not share between two halves that are not joined. With the loop open at the split, no current flows through either half: 0 mA.',
         },
       ],
-      correctId: 'b_backward',
+      correctId: 'b_open',
     },
     {
       id: 'e02_q2',
@@ -223,18 +237,18 @@ export const LESSON_02: ElectronicsLessonDef = {
       choices: [
         {
           id: 'a_reference',
-          text: 'Every voltage on the page is measured from 0 V REF, and 0 V REF is not necessarily connected to earth.',
+          text: 'Voltages are measured from 0 V REF, which need not be connected to earth.',
           why: 'Right. A reference point is a choice made for measuring. In this circuit 0 V REF is the source’s − terminal, and nothing joins it to earth.',
         },
         {
           id: 'b_outlet_ground',
-          text: '0 V REF is always the ground pin of the wall outlet.',
+          text: '0 V REF is always the ground pin of the wall outlet, which every circuit connects to.',
           why: 'A reference point is chosen for measuring and is not always earth. The 5 V circuit in this lesson has no connection to wall power at all.',
         },
         {
           id: 'c_no_current',
-          text: 'No current flows through the 0 V REF wire.',
-          why: 'Current returns to the source through 0 V REF. With the switch closed, 5 mA flows back to the − terminal through the 0 V REF wire.',
+          text: 'No current flows through the 0 V REF wire, because it sits at 0 V.',
+          why: 'Current returns to the source through 0 V REF: a wire at 0 V still carries current. With the switch closed, 5 mA flows back to the − terminal through the 0 V REF wire.',
         },
       ],
       correctId: 'a_reference',
@@ -249,6 +263,7 @@ export const LESSON_02: ElectronicsLessonDef = {
       title: 'Other symbols you will meet in this lab',
       body: [
         'A capacitor is drawn as two plates with a gap between them. A polarized capacitor has one curved plate or a + mark beside its + lead.',
+        'On the part itself, a common electrolytic capacitor (a polarized part) marks its − lead with a stripe printed with minus signs. Other polarized parts mark their leads in other ways, so read each part’s own marking. Fitted backward, a polarized capacitor can be damaged and can overheat.',
         'A diode is drawn as a triangle pointing at a bar. Conventional current flows through a diode in the direction the triangle points, and the bar marks the lead called the cathode.',
       ],
     },
@@ -264,7 +279,7 @@ export const LESSON_02: ElectronicsLessonDef = {
     {
       id: 't_drawing',
       anchor: ['ew.02.drawing', 'ew.02.view'],
-      says: 'The drawing shows one circuit in two views. VIEW switches between the schematic, which shows what connects to what, and the breadboard, which shows how the circuit is built.',
+      says: 'The drawing shows one circuit, as designed and as built. VIEW switches between the schematic (the circuit as designed) and the breadboard (the board as built). A wiring fault shows on the breadboard.',
     },
     {
       id: 't_key',
@@ -284,7 +299,7 @@ export const LESSON_02: ElectronicsLessonDef = {
     {
       id: 't_readouts',
       anchor: 'ew.02.readouts',
-      says: 'The readouts show the loop current, the resistor’s power, and the voltage across the resistor and across the switch. The LOOP line names any point that is not connected.',
+      says: 'The readouts measure the board as built: the loop current, the resistor’s power, and the voltage across the resistor and across the switch. The LOOP line names any point that is not connected.',
     },
   ],
   introduces: ['drawing', 'key', 'view', 'wiring', 'switch', 'power', 'readouts'],
@@ -311,7 +326,7 @@ export const LESSON_02: ElectronicsLessonDef = {
       id: 'pick_no_return',
       anchor: ['ew.02.wiring', 'ew.02.drawing'],
       do: 'Tap WIRING and pick NO RETURN.',
-      notice: 'No wire joins the resistor’s right-hand row to the − rail. The LOOP line says current has no path back to the source.',
+      notice: 'No wire joins the resistor’s right-hand row to the − rail. The LOOP line reads OPEN and NO RETURN: current has no path back to the source.',
       why: 'Current leaves the source’s + terminal and must come back to its − terminal. Without a return path there is no loop, so no current can flow.',
       target: { control: 'wiring', value: 'no_return' },
     },
@@ -329,7 +344,7 @@ export const LESSON_02: ElectronicsLessonDef = {
       anchor: ['ew.02.power', 'ew.02.readouts'],
       do: 'Tap POWER and pick ON.',
       notice: '0 mA (milliamps) flows, because the switch is open. The readouts show the full 5 V across the open switch and 0 V across the resistor.',
-      why: 'With no current, the resistor drops no voltage, so node B sits at 0 V like 0 V REF. The whole 5 V appears across the gap in the open switch.',
+      why: 'With no current, the resistor has 0 V across it, so node B sits at 0 V like 0 V REF. The whole 5 V appears across the gap in the open switch.',
       target: { control: 'power', value: 'on' },
     },
     {
@@ -338,7 +353,7 @@ export const LESSON_02: ElectronicsLessonDef = {
       do: 'Tap SWITCH and pick CLOSED.',
       notice:
         '5 mA flows and the resistor takes 25 mW (milliwatts). 5 V is across the resistor and 0 V is across the closed switch. Arrows show the current going around the loop.',
-      why: 'Current I = 5 V ÷ 1 kΩ (1 kilohm) = 5 mA, and power P = 5 V × 5 mA = 25 mW. The arrows show conventional current: out of the source’s + terminal and back into its − terminal.',
+      why: 'Ohm’s law gives the current I = 5 V ÷ 1 kΩ (1 kilohm) = 5 mA. The power P, the heat in the resistor, is 5 V × 5 mA = 25 mW. Lesson 3 explains both. The arrows show conventional current.',
       target: { control: 'switch', value: 'closed' },
     },
     {
@@ -355,7 +370,7 @@ export const LESSON_02: ElectronicsLessonDef = {
     {
       id: 'e02_t1',
       text: 'With VIEW on BREADBOARD, pick each WIRING fault in turn: WRONG ROW, BROKEN RAIL and NO RETURN. For each one, find where the loop is open. The LOOP line names the point.',
-      proof: ['e02_broken_rail', 'e02_no_return'],
+      proof: ['e02_wrong_row', 'e02_broken_rail', 'e02_no_return'],
     },
     {
       id: 'e02_t2',

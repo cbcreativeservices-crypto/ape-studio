@@ -13,6 +13,9 @@
  *   add_load           CIRCUIT DIVIDER
  *   power_on_loaded    CIRCUIT DIVIDER, LOAD 1 kΩ
  *   power_on_parallel  CIRCUIT PARALLEL
+ *   power_on_pot       CIRCUIT POT, LOAD NONE, POT 50 %
+ *   pot_25             CIRCUIT POT, LOAD NONE, POWER ON
+ * The POT steps (power_off_3, pick_pot, power_on_pot, pot_25) are CG-1-023, ruled 2026-12-15.
  *
  * TRY THIS numbers are model04's (test/electronicsBenchAPass2_20261214 pins each one).
  */
@@ -29,12 +32,15 @@ const K = {
   parallel: { rule: { param: 'circuit', eq: 'parallel' }, hint: 'First, with POWER OFF, tap CIRCUIT and pick PARALLEL.' },
   none: { rule: { param: 'load', eq: 'none' }, hint: 'First, with POWER OFF, tap LOAD and pick NONE.' },
   r1k: { rule: { param: 'load', eq: 'r_1k' }, hint: 'First, with POWER OFF, tap LOAD and pick 1 kΩ.' },
+  pot: { rule: { param: 'circuit', eq: 'pot' }, hint: 'First, with POWER OFF, tap CIRCUIT and pick POT.' },
+  half: { rule: { param: 'pot', eq: 50 }, hint: 'First, drag the POT slider to 50 %.' },
+  on: { rule: { param: 'power', eq: 'on' }, hint: 'First, tap POWER and pick ON.' },
 } as const;
 
 const FINISH_04: GuideFinish = {
   walkIntro: {
     learn: 'How current and voltage divide in series and parallel, and how a load changes a divider.',
-    next: 'You’ll power a divider, connect a load to its output, then compare a parallel pair.',
+    next: 'You’ll power a divider, connect a load to its output, compare a parallel pair, then move a potentiometer’s wiper.',
   },
   abbreviations: {
     V: 'volt',
@@ -53,6 +59,10 @@ const FINISH_04: GuideFinish = {
     power_off_2: { doneLine: 'You turned POWER OFF.' },
     pick_parallel: { doneLine: 'You picked the parallel circuit.' },
     power_on_parallel: { doneLine: 'You turned POWER ON with the parallel pair.', keep: [K.parallel] },
+    power_off_3: { doneLine: 'You turned POWER OFF.' },
+    pick_pot: { doneLine: 'You picked the potentiometer circuit.' },
+    power_on_pot: { doneLine: 'You turned POWER ON with the potentiometer.', keep: [K.pot, K.none, K.half] },
+    pot_25: { doneLine: 'You set POT to 25 %.', keep: [K.pot, K.none, K.on] },
   },
 };
 
@@ -69,6 +79,9 @@ export const GUIDE_04: EwGuide = {
     },
     taps: {
       t_circuit_load: ['ew.04.circuit', 'ew.04.load'],
+      // WK-A-4-01: the POT card lights CIRCUIT, where POT is picked; the POT lane is locked until then, so the card
+      // no longer points at it (the shared host would add "Tap POT to put it on the slider" to a lane card).
+      t_pot: ['ew.04.circuit'],
       power_on_divider: ['ew.04.power'],
       power_off_1: ['ew.04.power'],
       add_load: ['ew.04.load'],
@@ -76,6 +89,10 @@ export const GUIDE_04: EwGuide = {
       power_off_2: ['ew.04.power'],
       pick_parallel: ['ew.04.circuit'],
       power_on_parallel: ['ew.04.power'],
+      power_off_3: ['ew.04.power'],
+      pick_pot: ['ew.04.circuit'],
+      power_on_pot: ['ew.04.power'],
+      pot_25: ['ew.04.pot'],
     },
   },
   finish: FINISH_04,

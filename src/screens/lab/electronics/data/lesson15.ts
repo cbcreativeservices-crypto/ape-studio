@@ -13,7 +13,7 @@
  *       each (unrelated). RMS of the sum = √(70.71² + 70.71²) mV = 100 mV RMS
  *       over the 2 ms repeat; PHASE does not cancel them. No peak value is
  *       printed for this case in learner text.
- *   DIFFERENTIAL: ideal differential receiver, gain 1: Vout = Vhot − Vcold.
+ *   BALANCED: ideal differential receiver, gain 1: Vout = Vhot − Vcold.
  *     Values at the signal's peak: hot +100 mV, cold −100 mV → 200 mV.
  *     NOISE +200 mV added to both: hot 300 mV, cold 100 mV → still 200 mV.
  *   LOADING: in this model the pickup is a 100 mV source behind RS = 10 kΩ,
@@ -29,9 +29,9 @@
  *   view    VIEW    summing | differential | loading   (a view; works with POWER on)
  *   phase   PHASE   0_deg | 180_deg        (SUMMING view; generator, works with POWER on)
  *   sources SOURCES same | different       (SUMMING view; generator, works with POWER on)
- *   noise   NOISE   off | plus_200_mv      (DIFFERENTIAL view; interference, works with POWER on)
+ *   noise   NOISE   off | plus_200_mv      (BALANCED view; interference, works with POWER on)
  *   buffer  BUFFER  out | in               (LOADING view) REFUSED while POWER is ON
- *   PHASE / SOURCES are locked outside SUMMING, NOISE outside DIFFERENTIAL,
+ *   PHASE / SOURCES are locked outside SUMMING, NOISE outside BALANCED,
  *   BUFFER outside LOADING, each with its reason (D75).
  *   Refused while POWER is ON: BUFFER (the dock's lock says why).
  *
@@ -61,44 +61,50 @@ export const LESSON_15: ElectronicsLessonDef = {
   section: 'D',
   title: 'Preamps, buffers and summing',
   purpose:
-    'Inside a mixer or a preamp (the stage that raises a small signal to a working level), op-amp stages add signals together, reject interference and protect weak sources. You’ll see why signals in step add up while unrelated ones do not, how a balanced input drops interference, and what a buffer does for an instrument pickup.',
+    'Inside a mixer or a preamp (the stage that raises a small signal to a working level), op-amp stages add signals together, reject interference and protect weak sources. You’ll see why signals in step (rising and falling together) add up while unrelated ones do not, how a balanced input drops interference, and what a buffer does for an instrument pickup.',
   points: [
-    'A signal inside audio gear passes through a chain of stages: input protection, a coupling capacitor (which passes audio and blocks steady DC), a gain stage, a level control, filters, a summing stage where channels meet, and a buffer that drives the output. A microphone gives a very small signal and a line output a much larger one. An instrument pickup has a high source impedance: it can push only a small current.',
-    'A summing stage feeds each input through its own resistor, here 10 kΩ, into the − input of an inverting op-amp stage with a 10 kΩ feedback resistor. The output is the sum of the inputs, upside down: two 100 mV peak signals in step give −200 mV peak. Flip one input upside down (180°) and two equal signals cancel to 0 V in this ideal model.',
-    'Two unrelated signals, such as two different instruments, do not add that way. Their peaks line up only now and then, so their powers add instead of their voltages. Two 100 mV peak signals in step reach 141.4 mV RMS (the steady average level a meter reads); two unrelated ones reach 100 mV RMS.',
+    'A signal inside audio gear passes through a chain of stages: input protection, a coupling capacitor (which passes audio and blocks steady direct current, DC), a gain stage, a level control, filters, a summing stage where channels meet, and a buffer that drives the output. A microphone gives a very small signal, a few millivolts, and a line output (the level gear sends from one unit to the next) a much larger one, about 0.3 V to 1.2 V RMS (root mean square: the steady DC voltage that would heat a resistor just as much). An instrument pickup has a high source impedance: it can push only a small current.',
+    'A summing stage feeds each input through its own resistor, here 10 kΩ, into the − input of an inverting op-amp stage with a 10 kΩ feedback resistor. The output is the sum of the inputs, upside down: two 100 mV peak signals in step give −200 mV peak. Flip one input upside down (for a sine, the same as shifting it half a cycle, 180°) and two equal signals cancel to 0 V in this ideal model.',
+    'Two unrelated signals, such as two different instruments, do not add that way. Their peaks line up only now and then, so their powers add instead of their voltages. Two 100 mV peak signals in step reach 141.4 mV RMS; two unrelated ones reach 100 mV RMS.',
     'Wiring two outputs straight together is not a mixer. Each output tries to set the voltage of the same wire, so they fight each other: the levels drop and the outputs can be overloaded. A summing stage keeps the sources apart, each with its own resistor into a point the op-amp holds near 0 V.',
-    'A differential (balanced) receiver takes the difference between two wires. The signal is opposite on the two wires, so it survives; interference that lands equally on both drops out. A real receiver removes most of that interference, not all. Grounding & Electrical Fundamentals covers balanced lines and phantom power.',
-    'A buffer is a stage with a gain of 1 and a high input impedance: it takes very little current from the source in front of it and drives the next input from its own output. Power amplifier output stages come in classes A, B, AB and D, which the Amplifier Principles Lab covers.',
+    'A differential (balanced) receiver takes the difference between two wires. The signal is opposite on the two wires, so it survives; interference that lands equally on both drops out. A real receiver removes most of that interference, not all. Grounding & Electrical Fundamentals covers balanced lines and phantom power (the DC that powers some microphones over the same two signal wires).',
+    'A buffer is a stage with a gain of 1 and a high input impedance: it takes very little current from the source in front of it and drives the next input from its own output. The one drawn here is an op-amp with its output wired straight back to its − input. Power amplifiers, which drive speakers, sort their output stages into classes (A, B, AB and D) by how they use their transistors; the Amplifier Principles Lab covers them.',
   ],
   figure: {
     caption:
-      'Three bench circuits, one for each VIEW. SUMMING: two signal generators, each through 10 kΩ, into an inverting op-amp stage with RF 10 kΩ. DIFFERENTIAL: a hot wire and a cold wire into a differential receiver. LOADING: a pickup with its source impedance, an optional buffer, and a 10 kΩ input.',
+      'Three bench circuits, one for each VIEW. SUMMING: two signal generators, each through 10 kΩ, into an inverting op-amp stage with RF 10 kΩ. BALANCED: a hot wire and a cold wire into a differential receiver. LOADING: a pickup with its source impedance, an optional buffer, and a 10 kΩ input. In SUMMING and BALANCED a scope under the circuit shows the two inputs and the output over time.',
     key: [
       'Triangle: an op-amp stage',
       'IN 1, IN 2: the two signal generators',
       'RF: the 10 kΩ feedback resistor',
       'SUM: the summing point at the op-amp’s − input',
-      'HOT, COLD: the two signal wires of a balanced line',
+      'HOT, COLD: the two signal wires of a balanced line (pins 2 and 3 of an XLR cable)',
       'NOISE: interference landing equally on both wires',
       'RS: the pickup’s 10 kΩ source impedance',
       'RIN: the 10 kΩ input the pickup feeds',
       'BUF: the buffer, gain 1',
       'REF: the reference point, 0 V, not protective earth',
+      'Glowing wire: the signal’s path while POWER is ON',
+      'Voltage beside a wire, and the HOT, COLD, OUT, PICKUP, BUF IN and INPUT readouts: the voltage at the moment the signal peaks (a peak value unless it says RMS)',
+      'CH1, CH2, CH3: the scope’s traces: IN 1, IN 2 and OUT in SUMMING; HOT, COLD and OUT in BALANCED',
+      'Numbered flags: where 0 V sits for each channel (CH1, CH2, CH3)',
+      'PICKUP (dashed frame): the pickup as this model draws it, a 100 mV source behind RS',
+      'OUT: the stage’s output',
     ],
   },
   model:
-    'MODEL: ideal op-amp stages and exact resistors. In this model the pickup is a 100 mV source with 10 kΩ of source impedance, the input it feeds is 10 kΩ, and the buffer has a 1 MΩ input impedance and a gain of exactly 1.',
+    'MODEL: ideal op-amp stages and exact resistors. In this model the pickup is a 100 mV source with 10 kΩ of source impedance, the input it feeds is 10 kΩ, and the buffer has a 1 MΩ input impedance and a gain of exactly 1. The interference here is a steady +200 mV on both wires; real interference such as hum (a low buzz from wall power) rises and falls, and drops out the same way when it is equal on both wires.',
   interaction: {
     kind: 'simulator',
     unit: 'e15_stages',
     intro:
       'This bench switches between three small circuits. Add two signals and flip one, send a signal down a balanced pair with interference on it, then feed a pickup into a 10 kΩ input with and without a buffer.',
     controls: [
-      { id: 'power', label: 'POWER', range: 'OFF / ON', note: 'Turns the supply for the op-amp stages off and on.' },
+      { id: 'power', label: 'POWER', range: 'OFF / ON', note: 'Turns the bench off and on: the supply for the op-amp stages and the readouts.' },
       {
         id: 'view',
         label: 'VIEW',
-        range: 'SUMMING / DIFFERENTIAL / LOADING',
+        range: 'SUMMING / BALANCED / LOADING',
         note: 'Shows one of the three circuits.',
       },
       {
@@ -117,7 +123,7 @@ export const LESSON_15: ElectronicsLessonDef = {
         id: 'noise',
         label: 'NOISE',
         range: 'OFF / +200 mV',
-        note: 'Adds +200 mV of interference equally to both wires, in the DIFFERENTIAL view.',
+        note: 'Adds +200 mV of interference equally to both wires, in the BALANCED view.',
       },
       {
         id: 'buffer',
@@ -130,7 +136,7 @@ export const LESSON_15: ElectronicsLessonDef = {
       {
         id: 'e15_off',
         label: 'Power off',
-        caption: 'The supply is off and the readouts show no reading. BUFFER can be changed now in the LOADING view.',
+        caption: 'The bench is off: the op-amp stages have no supply, and the bench’s readouts are off and show no reading. A passive pickup (one with no battery) needs no power and still makes its signal; only the buffer needs the supply. BUFFER can be changed now in the LOADING view.',
       },
       {
         id: 'e15_sum_same',
@@ -152,13 +158,13 @@ export const LESSON_15: ElectronicsLessonDef = {
       },
       {
         id: 'e15_diff_clean',
-        label: 'DIFFERENTIAL, no interference',
+        label: 'BALANCED, no interference',
         caption:
           'At the signal’s peak the hot wire carries 100 mV and the cold wire −100 mV: the same signal, upside down. The receiver takes the difference: 100 mV − (−100 mV) = 200 mV.',
       },
       {
         id: 'e15_diff_noise',
-        label: 'DIFFERENTIAL, +200 mV interference',
+        label: 'BALANCED, +200 mV interference',
         caption:
           'The +200 mV of interference lands on both wires, so at the signal’s peak hot reads 300 mV and cold 100 mV. The difference is still 300 mV − 100 mV = 200 mV: in this ideal model the interference drops out. A real receiver removes most of it, not all.',
       },
@@ -269,7 +275,7 @@ export const LESSON_15: ElectronicsLessonDef = {
     {
       id: 't_views',
       anchor: ['ew.15.view', 'ew.15.noise', 'ew.15.buffer', 'ew.15.power'],
-      says: 'VIEW also shows DIFFERENTIAL, a balanced receiver with NOISE, and LOADING, a pickup with BUFFER. BUFFER changes the circuit, so POWER goes off first.',
+      says: 'VIEW also shows BALANCED, a balanced line into a differential receiver, with NOISE, and LOADING, a pickup with BUFFER. BUFFER changes the circuit, so POWER goes off first.',
     },
   ],
   introduces: ['drawing', 'key', 'readouts', 'power', 'view', 'phase', 'sources', 'noise', 'buffer'],
@@ -284,9 +290,18 @@ export const LESSON_15: ElectronicsLessonDef = {
       target: { control: 'phase', value: '180_deg' },
     },
     {
+      id: 'sources_different',
+      anchor: ['ew.15.sources', 'ew.15.readouts'],
+      do: 'Tap SOURCES and pick DIFFERENT SIGNALS.',
+      notice:
+        'OUT RMS reads 100 mV, against IN STEP 141.4 mV for two signals in step. Input 2 is flipped, yet nothing cancels: the output on the scope is not a flat line.',
+      why: 'Two unrelated signals line up only now and then, so their powers add, not their voltages. Flipping one upside down cannot cancel a signal it does not match.',
+      target: { control: 'sources', value: 'different' },
+    },
+    {
       id: 'view_differential',
       anchor: ['ew.15.view', 'ew.15.drawing', 'ew.15.readouts'],
-      do: 'Tap VIEW and pick DIFFERENTIAL.',
+      do: 'Tap VIEW and pick BALANCED.',
       notice:
         'At the signal’s peak, hot reads 100 mV and cold −100 mV: the same signal, upside down on the cold wire. The receiver puts out the difference, 200 mV.',
       why: 'A differential receiver subtracts the cold wire from the hot wire: 100 mV − (−100 mV) = 200 mV. A signal that is opposite on the two wires survives the subtraction.',
@@ -306,7 +321,7 @@ export const LESSON_15: ElectronicsLessonDef = {
       anchor: ['ew.15.view', 'ew.15.drawing', 'ew.15.readouts'],
       do: 'Tap VIEW and pick LOADING.',
       notice:
-        'The pickup makes 100 mV, but the 10 kΩ input receives only 50 mV. The pickup’s own 10 kΩ source impedance and the 10 kΩ input split the signal in half.',
+        'The pickup makes 100 mV, but the 10 kΩ input receives only 50 mV, and LEVEL reads −6.02 dB. The pickup’s own 10 kΩ source impedance and the 10 kΩ input split the signal in half.',
       why: 'A source with a high impedance (one that can push only a small current) loses level into a low-impedance input. The two form a voltage divider: 100 mV × 10 kΩ ÷ 20 kΩ = 50 mV.',
       target: { control: 'view', value: 'loading' },
     },
@@ -314,7 +329,7 @@ export const LESSON_15: ElectronicsLessonDef = {
       id: 'power_off',
       anchor: ['ew.15.power', 'ew.15.readouts'],
       do: 'Tap POWER and pick OFF.',
-      notice: 'The supply is off and the readouts show no reading. With the power off, BUFFER can be changed.',
+      notice: 'The bench’s readouts are off and show no reading. A passive pickup (one with no battery) needs no power and still makes its signal; only the buffer needs the supply. BUFFER can be changed now.',
       why: 'Adding a stage changes the circuit, and circuit changes are made with the power off. The buffer is an op-amp stage, so it needs the supply back on to work.',
       target: { control: 'power', value: 'off' },
     },
@@ -345,7 +360,7 @@ export const LESSON_15: ElectronicsLessonDef = {
     },
     {
       id: 'e15_t2',
-      text: 'In the DIFFERENTIAL view, set NOISE to +200 mV: hot reads 300 mV and cold 100 mV, and the output still reads 200 mV.',
+      text: 'In the BALANCED view, set NOISE to +200 mV: hot reads 300 mV and cold 100 mV, and the output still reads 200 mV.',
       proof: ['e15_diff_noise'],
     },
     {

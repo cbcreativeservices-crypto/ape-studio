@@ -6,18 +6,56 @@ Internal document. Nothing here is shown to learners. The code is the source of
 truth; this file states it in words so a reviewer can check it. Written 2026-12-14
 night by DOC-1 (Claude, Opus 5.5) from the files on disk at about 23:40.
 
-- Engines: `src/screens/lab/electronics/engine/` (20 files, listed below)
+- Engines: `src/screens/lab/electronics/engine/` (24 files on 2026-12-15; the 20 described below plus `board.ts`,
+  `caseA.ts`, `caseB.ts`, `caseC.ts`: see "State on 2026-12-15")
 - Bench models (settings in, readouts out): `src/screens/lab/electronics/benches/`
 - Lesson and case data: `src/screens/lab/electronics/data/`
 - Sources and unknowns: `docs/labs/electronics-workbench/SOURCES.md`
 - Decisions (every default PAUSED for the owner's review): `docs/labs/electronics-workbench/DECISIONS.md`
 
-State of the folder tonight: 20 engine files. There is NO `board.ts` on disk (no
-engine yet for Lesson 19's board). `case20.ts` was written tonight by builder
-BENCH-E2; it looks complete (every function in its header exists and the file ends
-cleanly), and no engine header says "still being edited". Several engines were
-saved between 22:58 and 23:34 tonight, so a later edit may change a value below:
-the code wins.
+State on 2026-12-15 (after the expert + cognitive review; lead, Claude Fable 5.2). The paragraphs written on
+2026-12-14 said "20 engine files, no `board.ts`, Lesson 19 has no bench model, the cases have no bench model". None
+of that is true any more:
+
+- 24 engine files. `board.ts` (Lesson 19's four boards: nets, DC levels, the Ω table, the signal view) is used by
+  `benches/lesson19Model.ts` and `lesson19Layout.ts`. `caseA.ts`, `caseB.ts`, `caseC.ts` are used by
+  `benches/caseAModel.ts`, `caseBModel.ts` (+ `caseBLayout.ts`) and `caseCModel.ts`. All three cases and Lesson 20's
+  case are registered in `pages/registry.tsx` `CASE_BENCHES`.
+- `board.ts` V DC readings (TP3 to TP4) go through `readMeter` with a real meter's input resistance,
+  `METER_INPUT_10M` (10 MΩ), so board D's TP3 reads 0 V where the ideal meter read a floating value (review EX-E).
+- `psu.ts` gained `rippleSpectrum(p)` (add-only) and a third ripple model, `model: 'charge_drain'` (ruling R14,
+  second review, 2026-12-15): the simplified charge-and-drain model at EVERY ripple size. Lesson 16's RIPPLE scope,
+  its SPECTRUM view and Case C's rail all read it; the short formula is only the figure printed as "SHORT FORMULA
+  PREDICTS". Why: `model: 'auto'` hands back the short formula's own instant-recharge sawtooth while the ripple is at
+  most 5 % of the rail, so "the formula predicts 100 mV and the scope reads 100 mV" was the formula agreeing with
+  itself, and the healthy rail drew more spectrum lines (45) than the worn one (31). `'auto'` and `'short_formula'`
+  are unchanged and no page reads them for a scope or spectrum any more.
+  The figures the pages quote, scope reading then short formula. At 100 Hz ripple (50 Hz wall power): 95.31 mV /
+  100 mV with 1000 µF and 10 mA; 854.5 mV / 1 V with 100 mA or 100 µF; 5.646 V / 10 V with 100 mA and 100 µF.
+  At 120 Hz ripple (60 Hz wall power): 79.76 mV / 83.33 mV; 722.4 mV / 833.3 mV; 4.996 V / 8.333 V.
+  Spectrum (lines above the noise floor, largest line RMS): healthy 18 peaks, 22.45 mV at 100 Hz (18 peaks,
+  18.72 mV at 120 Hz); 100 µF or 100 mA 31 peaks, 219.5 mV (29 peaks, 183.7 mV); both 50 peaks, 1.709 V (49 peaks,
+  1.495 V; its own state `e16_spectrum_huge`). Case C: healthy rail 95.31 mV on the scope, 18 peaks with 22.45 mV
+  largest; healthy output 953.1 µV; injected noise at the output 20.95 mV, its 2 kHz line 7.069 mV; the failed
+  capacitor's figures are unchanged (854.5 mV, 31 peaks, 219.5 mV).
+  `caseC.ts` keeps its own private `transform` (the same DFT) and exports `largestLine`; Lesson 16 carries small
+  copies of Case C's spectrum panel pieces, pinned equal by `test/electronicsReviewFX6_20261215.test.ts`.
+  FOLLOW-UP (not done): one shared spectrum module for Lesson 16 and Case C.
+- `transistor.ts` gained `CE_CURRENT_GAIN = 100` and `baseCurrentFor(ic)`: DISPLAY ONLY. Lesson 13 shows IB and
+  IB SWING as collector current ÷ 100 and says the figure is assumed (real parts vary widely). The stage's own
+  arithmetic does not use it.
+- `fmt.ts` `fmtAmps(a, digits, zeroUnit)`: a zero prints in the unit the lesson works in ("0 µA" on Lessons 9
+  and 10 through `lesson08Model.microAmps`, "0 mA" elsewhere).
+- `scope.ts` probe mismatch message now says the voltages read ten times too small or too large and that the
+  time and frequency readings stay true.
+- Lesson 2's schematic always draws the circuit AS DESIGNED (`DESIGN_02`); a wiring fault shows on the breadboard
+  view only, and the schematic view says the board does not match it (state `e02_fault_on_schematic`).
+- Lesson 10's transformer on STEADY DC: PRI shows no reading (the current limit holds the source), SEC 0 V.
+- Lesson 11 `FREQ_STOP_REACH = 0.01`: the FREQ fader catches the corner frequency within 1 % of its travel.
+- The per-lesson MODEL lines in the table below were re-read from `data/` on 2026-12-15 (15 rows changed).
+
+The engine sections further down were written on 2026-12-14 and were NOT rewritten on 2026-12-15: where one
+disagrees with the list above, the list and the code win.
 
 Every engine is pure TypeScript with zero React, Node-loadable and deterministic,
 keeps SI units inside, and returns a refusal `{ ok: false, reason, message }` (the
@@ -36,37 +74,37 @@ under the drawing.
 | 3 | Ohm’s law, power and ratings | MODEL: ideal parts. The supply holds exactly 12 V until it reaches its LIMIT, the wires have no resistance, and the resistor keeps its marked value however hot it would get. A real circuit will read a little differently. |
 | 4 | Series, parallel and voltage dividers | MODEL: ideal parts. The source holds exactly 10 V, the wires have no resistance, each resistor is exactly 1 kΩ, and the potentiometer is a 2 kΩ track that changes evenly along its length, so POT 50 % puts the wiper at the middle. A real circuit will read a little differently. |
 | 5 | The digital multimeter and cable testing | MODEL: ideal parts and wires (each whole cable wire reads 0 Ω); POWER OFF turns the 5 V source off and opens the switch; the meter is ideal, drawing no current on V DC and dropping no voltage on A DC, and in BEEP mode it shows only BEEP or OL. |
-| 6 | Signal generator and oscilloscope | MODEL: an ideal generator fixed at a 1 kHz sine, 1 V peak with nothing connected, behind a 50 Ω output resistance; the scope draws no current, its trigger (which starts each sweep at the same point on the wave) is fixed on the rising edge, AC coupling is shown after it has settled, and the probe is ideal. |
-| 7 | Measurement literacy and signal tracing | MODEL: an ideal 1 kHz generator swinging from −1 V to +1 V feeds an ideal attenuator that passes one fifth, an ideal gain stage (gain 2, output resting at 4.5 V DC on a 9 V supply) and an output stage that passes the signal to the load unchanged and blocks the DC; the scope is AC coupled and its RMS readout leaves out the DC level. |
-| 8 | Resistors, potentiometers and loading | MODEL: ideal resistors, a 1 V test signal and a 10 kΩ potentiometer. SOURCE LOW is 0 Ω. The LOG taper is an illustration: real parts follow different curves. |
-| 9 | Capacitors and RC time constants | MODEL: an ideal 10 µF capacitor with no leakage and no internal resistance, a 10 kΩ resistor, and a 5 V supply that switches on in an instant. |
-| 10 | Inductors and transformers | MODEL: an ideal 10 mH inductor and an ideal 2 to 1 transformer, with no winding resistance, no losses and no core limits, fed by a 1 V source with a current limit. |
+| 6 | Signal generator and oscilloscope | MODEL: an ideal generator fixed at a 1 kHz sine, 1 V peak with nothing connected, behind a 50 Ω output resistance; the scope draws no current, its trigger (which starts each trip of the trace across the screen at the same point on the wave) is fixed on the rising edge, AC coupling is shown after it has settled, and the probe is ideal. |
+| 7 | Measurement literacy and signal tracing | MODEL: an ideal 1 kHz generator swinging from −1 V to +1 V (1 V peak) feeds an ideal attenuator that passes one fifth, an ideal gain stage (gain 2, output resting at 4.5 V DC on a 9 V supply) and an output stage that passes the signal to the load unchanged and blocks the DC; the scope is AC coupled, its RMS readout leaves out the DC level, and it sets its own VOLTS / DIV at each test point (1 V, 200 mV, 500 mV and 500 mV at TP1 to TP4). |
+| 8 | Resistors, potentiometers and loading | MODEL: ideal resistors, a 1 V RMS test signal and a 10 kΩ potentiometer. SOURCE LOW is 0 Ω. The LOG taper is an illustration: real parts follow different curves. |
+| 9 | Capacitors and RC time constants | MODEL: an ideal 10 µF capacitor with no leakage and no internal resistance, a 10 kΩ resistor, and a 5 V supply that switches on in an instant. DISCHARGE always starts from a full 5 V. |
+| 10 | Inductors and transformers | MODEL: an ideal 10 mH inductor and an ideal 2 to 1 transformer, with no winding resistance, no losses and no core limits, fed by a 1 V RMS source with a current limit. The switch-on pulse on STEADY DC is an illustration: its shape shows that the pulse happens once and dies away, but its timing is not measured. |
 | 11 | Passive filters | MODEL: an ideal resistor and capacitor driven by an ideal test signal source with no resistance of its own. Real parts sit only near their marked values. |
-| 12 | Diodes, LEDs and rectifiers | MODEL: each diode is a fixed voltage drop one way and an open switch the other way; the LED drops 2 V; the rectifier runs from an isolated 6 V AC source (6 V peak), never from wall power. |
-| 13 | Transistors: switch and amplifier | MODEL: a teaching model of one NPN transistor. You pick its collector current directly (in a real circuit the current into the base sets it), and in this model the collector cannot go below 200 mV. The MOSFET is an ideal switch that is fully on with 5 V on its gate in this model. |
-| 14 | Op-amps, feedback and gain | MODEL: an ideal op-amp with no speed, bandwidth or noise limits. In this model its output cannot come closer than 1 V to either supply rail: ±4 V on ±5 V rails, and 1 V to 4 V on a single 5 V rail. |
-| 15 | Preamps, buffers and summing | MODEL: ideal op-amp stages and exact resistors. In this model the pickup is a 100 mV source with 10 kΩ of source impedance, the input it feeds is 10 kΩ, and the buffer has a 1 MΩ input impedance and a gain of exactly 1. |
-| 16 | DC power supplies and ripple | MODEL: ideal parts after the rectifier; the wall-power side is not modeled. The ripple comes from the short formula, the regulator’s own small current is ignored, and in this model the regulator needs at least 2 V more at its input than at its output. |
-| 17 | The analog / digital boundary | MODEL: a teaching converter that samples 8,000 times a second (8 kHz), far slower than the rate the phone plays sound at, with an ideal anti-alias filter that removes everything above 4 kHz and passes everything below. |
+| 12 | Diodes, LEDs and rectifiers | MODEL: each diode is a fixed voltage drop one way and an open switch the other way; the LED drops 2 V; the rectifier runs from an isolated AC source of 6 V peak, never from wall power. On FULL-WAVE, CH1 shows the source as if it were measured on its own. On a real scope the two probes’ 0 V clips are joined inside the scope, so with one clip on the bridge’s input and the other on its − output, the scope itself would join those two points and short one of the bridge’s diodes. |
+| 13 | Transistors: switch and amplifier | MODEL: a teaching model of one NPN transistor. You pick its collector current directly (in a real circuit the current into the base sets it), and in this model the collector cannot go below 200 mV. IB, the base current, is shown as the collector current ÷ 100: this model assumes a current gain of 100 (the collector current is 100 times the base current); a real transistor’s gain varies from part to part and with temperature. The MOSFET is an ideal switch that is fully on with 5 V on its gate in this model. |
+| 14 | Op-amps, feedback and gain | MODEL: an ideal op-amp with no speed, bandwidth or noise limits. In this model its output cannot come closer than 1 V to either supply rail: ±4 V on ±5 V rails, and 1 V to 4 V on a single 5 V rail. In SINGLE SUPPLY, MID is an exact 2.5 V and C passes the whole signal. |
+| 15 | Preamps, buffers and summing | MODEL: ideal op-amp stages and exact resistors. In this model the pickup is a 100 mV source with 10 kΩ of source impedance, the input it feeds is 10 kΩ, and the buffer has a 1 MΩ input impedance and a gain of exactly 1. The interference here is a steady +200 mV on both wires; real interference such as hum (a low buzz from wall power) rises and falls, and drops out the same way when it is equal on both wires. |
+| 16 | DC power supplies and ripple | MODEL: ideal parts after the rectifier; the wall-power side is not modeled. The rail charges to 9 V at each recharge, and between recharges the load draws a steady current from the capacitor. The scope and the spectrum show that model, and the scope’s note gives the short formula’s prediction beside it. The spectrum’s noise floor is set at 500 µV. The regulator’s own small current is ignored, and in this model the regulator needs at least 2 V more at its input than at its output. |
+| 17 | The analog / digital boundary | MODEL: a teaching converter that samples 8,000 times a second (8 kHz), far slower than the rate the phone plays sound at, with an ideal anti-alias filter that removes everything above 4 kHz and passes everything below. Real converters usually sample much faster first and do most of this filtering inside the converter chip; the drawing shows the filter as its own block to make its job visible. The samples are drawn without the converter’s rounding, which is far too fine to see at this size. |
 | 18 | Soldering and connector workmanship | MODEL: drawings of joints and connectors, not photographs, and no real iron. Each drawing shows one clear fault or none; a real joint can have several faults at once. |
-| 19 | Circuit boards and part identification | MODEL: ideal parts and an ideal op-amp whose output can reach 0 V and +9 V. With POWER OFF, Ω readings are shown once they settle, with no path through U1 or any capacitor. Any spikes in the scope view are a drawing with no scale. A real board reads a little differently. |
-| 20 | Systematic troubleshooting | MODEL: ideal parts on a low-voltage board, with a 1 V RMS, 1 kHz test signal into TP1. The scope reads V RMS. With POWER OFF the test signal is unplugged, so the meter reads the unit’s own parts. A real unit reads a little differently. |
+| 19 | Circuit boards and part identification | MODEL: ideal parts and an ideal op-amp whose output can reach 0 V and +9 V. The meter on V DC has a real meter’s 10 MΩ input. With POWER OFF, Ω readings are shown once they settle, with no path through U1 or any capacitor. Any spikes in the scope view are a drawing with no scale: on a real board a missing bypass capacitor may show nothing at this light load, or may let the chip break into a fast oscillation (a fast, unwanted swing of its own), and the drawn spikes stand for that. A real board reads a little differently. |
+| 20 | Systematic troubleshooting | MODEL: ideal parts on a low-voltage board, with a 1 V RMS, 1 kHz test signal into TP1. The scope reads V RMS. With POWER OFF the test signal is unplugged, so the meter reads the unit’s own parts. Ω readings are shown once they settle: with C1 in the path, a real meter’s reading creeps for up to a minute first. A real unit reads a little differently. |
 
 The cases carry the same field (`data/caseNN.ts`):
 
 | Case | Title | MODEL line |
 |---|---|---|
 | Case 20 (Lesson 20's case) | Troubleshooting: three jobs on one unit | identical to Lesson 20's line above |
-| A | Dead audio cable | MODEL: an ideal meter and a simple cable; in this model a good conductor reads 0.3 Ω from end to end, a stray strand of wire between two pins reads 0.2 Ω, and a break reads OL. A real cable and a real meter read a little differently. |
+| A | Dead audio cable | MODEL: an ideal meter and a simple cable; in this model a good conductor reads 0.3 Ω from end to end, a stray strand of wire between two pins reads 0.2 Ω, and a break reads OL. A wire that breaks when the cable is bent reads OL here for as long as it is bent; a real one often flickers between OL and a low reading as the cable moves. A real cable and a real meter read a little differently. |
 | B | Preamp with the wrong output | MODEL: an ideal op-amp on ±5 V rails whose output stops at +4 V and −4 V (a limit assumed for this model, not a real part’s figure); the coupling capacitor passes 1 kHz with no loss, and the Ω reading across Rf with POWER off shows Rf alone, where a real in-circuit reading can be lower because other parts sit in parallel with it. |
-| C | Noise in an audio device | MODEL: a DC supply after its rectifier with a 10 mA load and ripple at 100 Hz (a full-wave rectifier on 50 Hz wall power; 60 Hz wall power would give 120 Hz), where a healthy 1000 µF reservoir capacitor gives about 100 mV peak to peak; the short ripple formula is only rough when the ripple is large, so a 100 µF capacitor gives about 1 V peak to peak. |
+| C | Noise in an audio device | MODEL: a DC supply after its rectifier, with a 10 mA load. The ripple is at 100 Hz: a full-wave rectifier on 50 Hz wall power gives 100 Hz, and on 60 Hz wall power it would give 120 Hz. The bench follows the capacitor as it charges and drains, and with a healthy 1000 µF reservoir capacitor the rail ripple reads 95.31 mV peak to peak. The simple ripple formula, load current ÷ (ripple frequency × capacitance), assumes the capacitor refills in an instant, so the formula predicts more: 100 mV peak to peak for 1000 µF, a little more than the bench reads, and 1 V peak to peak for a 100 µF capacitor, where the bench reads 854.5 mV. Once the ripple is large, the formula is only rough. The spectrum’s noise floor is set at 500 µV. |
 
 ## Who uses which engine
 
 From the imports in `benches/` (and `art/`, `dev/`). `data/` imports no engine.
-Lessons 1 and 18 are card pages with no engine. Lesson 19 has no bench model and no
-engine on disk. Cases A, B and C have engine variants but no bench model yet
-(`pages/registry.tsx` `CASE_BENCHES` is an empty list).
+Lessons 1 and 18 are card pages with no engine. Added since 2026-12-14: `board.ts` → lesson19;
+`caseA.ts` → caseA; `caseB.ts` → caseB; `caseC.ts` → caseC and lesson16 (noise floor and spectrum range);
+`psu.ts` → lesson16 and caseC; `transistor.ts` → lesson13.
 
 | Engine | Bench models that import it |
 |---|---|
@@ -529,7 +567,8 @@ minimum 1 Ω to 100 kΩ.
 
 **Models.** (1) Reservoir ripple by the short formula ΔV ≈ I ÷ (f × C)
 (`RIPPLE_APPROX_FORMULA`), with `approximationHolds` while ΔV is at most 5 % of the
-rail. `model: 'auto'` (Case C) reports the simplified charge and discharge model
+rail. (Since 2026-12-15 Lesson 16 and Case C read `model: 'charge_drain'`: see "State on 2026-12-15" above; the
+rest of this paragraph describes `'auto'` and `'short_formula'`, which no page reads now.) `model: 'auto'` reports the simplified charge and discharge model
 (`diode.ts` reservoirSolve with a straight-line discharge) when the formula does not
 hold; `model: 'short_formula'` (Lesson 16) always reports the formula, flags it rough,
 and gives NO number past half the rail. rippleWave draws a sawtooth (or the

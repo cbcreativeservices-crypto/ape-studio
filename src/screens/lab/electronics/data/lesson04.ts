@@ -36,14 +36,20 @@
  * is ON. POT works with POWER ON (a wiper move, like a volume knob).
  *
  * START: power=off, circuit=divider, load=none, pot=50.
- * TASK DONE WHEN all three have been on screen (any order):
+ * TASK DONE WHEN all four have been on screen (any order):
  *   (a) power=on, circuit=divider, load=none (OUT 5 V, 5 mA);
  *   (b) power=on, circuit=divider, load=r_1k (OUT 3.333 V, 6.667 mA);
- *   (c) power=on, circuit=parallel (20 mA, 10 mA in each branch).
+ *   (c) power=on, circuit=parallel (20 mA, 10 mA in each branch);
+ *   (d) power=on, circuit=pot, load=none (OUT = POT's share of 10 V, 5 mA)
+ *       (CG-1-023, ruled 2026-12-15; the lesson's done rule is unchanged:
+ *       the hands-on task plus the three quick checks).
  * KEEP for power_on_divider: circuit=divider, load=none
  * KEEP for add_load: circuit=divider
  * KEEP for power_on_loaded: circuit=divider, load=r_1k
  * KEEP for power_on_parallel: circuit=parallel
+ * KEEP for pick_pot: (none: CIRCUIT is the target; settle04 leaves LOAD NONE after PARALLEL)
+ * KEEP for power_on_pot: circuit=pot, load=none, pot=50
+ * KEEP for pot_25: circuit=pot, load=none, power=on
  */
 import type { ElectronicsLessonDef } from '../labTypes';
 
@@ -57,9 +63,9 @@ export const LESSON_04: ElectronicsLessonDef = {
   points: [
     'In series, parts sit one after another on a single path, so the same current flows through each. Two 1 kΩ resistors in series on 10 V: 5 mA through both, and 5 V across each.',
     'In parallel, each part connects across the same two nodes, so each has the same voltage across it. Two 1 kΩ resistors in parallel act as 500 Ω: 20 mA from the 10 V source, 10 mA in each branch.',
-    'Current into a junction equals the current out of it (Kirchhoff’s current law). The voltage drops around any loop add up to the source voltage (Kirchhoff’s voltage law).',
+    'Current into a junction equals the current out of it (Kirchhoff’s current law). The voltages across the parts around any loop through the source (their voltage drops) add up to the source voltage (Kirchhoff’s voltage law).',
     'A voltage divider is two resistors in series with an output, OUT, taken from the point between them. Two equal resistors give half the source: 5 V from 10 V, measured from the 0 V REF reference point, which is not necessarily earth.',
-    'A load across the lower resistor joins it in parallel. A 1 kΩ load turns the lower 1 kΩ into 500 Ω: OUT falls from 5 V to 3.333 V, and the source current rises from 5 mA to 6.667 mA. Any current the load takes must pass through the upper resistor, so a divider cannot power a load.',
+    'A load across the lower resistor joins it in parallel. A 1 kΩ load turns the lower 1 kΩ into 500 Ω: OUT falls from 5 V to 3.333 V, and the source current rises from 5 mA to 6.667 mA. Any current the load takes must also pass through the upper resistor, so OUT holds near 5 V only for a load that draws far less current than the 5 mA flowing through the two resistors.',
     'A potentiometer is a resistor with a sliding contact called the wiper. The wiper splits one resistive track into an upper part and a lower part, so a potentiometer is a divider you can adjust.',
   ],
   figure: {
@@ -71,9 +77,11 @@ export const LESSON_04: ElectronicsLessonDef = {
       'Zigzag with an arrow pointing at it: the potentiometer; the arrow is the wiper',
       'OUT: the divider’s output',
       'LOAD: a 1 kΩ resistor connected from OUT to 0 V REF',
-      '0 V REF: the reference point; every voltage is measured from it',
+      'REF (0 V REF): the reference point every voltage is measured from',
       'Dot: a junction, where wires are joined',
       'Arrow beside a wire: conventional current, with its value',
+      'Number on a wire, such as 5 V: the voltage at that point, measured from 0 V REF',
+      'LOAD NONE beside OUT: a note of what OUT reads with no load, to compare',
     ],
   },
   model:
@@ -149,7 +157,7 @@ export const LESSON_04: ElectronicsLessonDef = {
         id: 'e04_pot_loaded',
         label: 'Potentiometer, LOAD 1 kΩ',
         caption:
-          'Between the two ends of the track, the load pulls OUT below the POT setting’s share of 10 V: 3.333 V at POT 50 % in place of 5 V, and 1.818 V at POT 25 % in place of 2.5 V. A load changes how a potentiometer’s output follows the wiper.',
+          'With the wiper anywhere between the two ends of the track, the load pulls OUT below the POT setting’s share of 10 V: 3.333 V at POT 50 % in place of 5 V, and 1.818 V at POT 25 % in place of 2.5 V. A load changes how a potentiometer’s output follows the wiper. A real potentiometer is made to set a voltage, not to feed a load: with a load and the wiper near the 10 V end, a short piece of the track and the wiper carry most of the current, and can overheat or wear.',
       },
       {
         id: 'e04_load_locked',
@@ -171,12 +179,12 @@ export const LESSON_04: ElectronicsLessonDef = {
         },
         {
           id: 'b_upper_drop',
-          text: 'All of the device’s current must flow through the upper resistor, so OUT falls as the device draws current.',
+          text: 'All of the device’s current flows through the upper resistor, so OUT falls.',
           why: 'Right. More current through the upper 1 kΩ means more voltage across the upper resistor, and less is left at OUT. A divider sets a voltage only for a very light load.',
         },
         {
           id: 'c_makes_ac',
-          text: 'A divider turns DC into AC, which the device cannot use.',
+          text: 'A divider turns DC into AC (alternating current), which the device cannot use.',
           why: 'Resistors pass DC as DC. The problem is the voltage lost across the upper resistor once current flows to the device.',
         },
       ],
@@ -213,7 +221,7 @@ export const LESSON_04: ElectronicsLessonDef = {
         {
           id: 'a_6667',
           text: '6.667 V',
-          why: 'Right. The drops around the loop add up to the source: 6.667 V + 3.333 V = 10 V. Ohm’s law agrees: 6.667 mA through 1 kΩ is 6.667 V.',
+          why: 'Right. The drops around the loop through the source add up to the source voltage: 6.667 V + 3.333 V = 10 V. Ohm’s law agrees: 6.667 mA through 1 kΩ is 6.667 V.',
         },
         {
           id: 'b_5',
@@ -251,7 +259,7 @@ export const LESSON_04: ElectronicsLessonDef = {
     {
       id: 't_key',
       anchor: 'ew.04.key',
-      says: 'The key names the resistor and potentiometer symbols, OUT, LOAD, the reference point 0 V REF, the junction dot and the current arrows.',
+      says: 'The key names the resistor and potentiometer symbols, OUT, LOAD, the reference point 0 V REF, the junction dot, the current arrows, the voltage on a wire and the LOAD NONE note.',
     },
     {
       id: 't_circuit_load',
@@ -260,8 +268,8 @@ export const LESSON_04: ElectronicsLessonDef = {
     },
     {
       id: 't_pot',
-      anchor: 'ew.04.pot',
-      says: 'POT moves the potentiometer’s wiper from the 0 V REF end at 0 % to the 10 V end at 100 %. POT works with POWER ON, like a volume knob.',
+      anchor: 'ew.04.circuit',
+      says: 'Pick POT under CIRCUIT to swap the two resistors for one potentiometer. Then the POT slider moves its wiper from the 0 V REF end at 0 % to the 10 V end at 100 %, also with POWER ON.',
     },
     {
       id: 't_readouts',
@@ -330,6 +338,38 @@ export const LESSON_04: ElectronicsLessonDef = {
       why: 'Each resistor has the full 10 V across it, so each carries 10 mA. At each junction, the 20 mA of the source equals the 10 mA + 10 mA of the two branches.',
       target: { control: 'power', value: 'on' },
     },
+    {
+      id: 'power_off_3',
+      anchor: ['ew.04.power', 'ew.04.readouts'],
+      do: 'Tap POWER and pick OFF.',
+      notice: 'Every readout drops to 0 mA and 0 V. CIRCUIT now accepts a change. LOAD stays locked, because a parallel pair has no OUT.',
+      why: 'Swapping the two resistors for a potentiometer changes the circuit, so the supply goes off first.',
+      target: { control: 'power', value: 'off' },
+    },
+    {
+      id: 'pick_pot',
+      anchor: ['ew.04.circuit', 'ew.04.drawing'],
+      do: 'Tap CIRCUIT and pick POT.',
+      notice: 'One potentiometer, a 2 kΩ track, now stands across the 10 V source, with its wiper at 50 %. The wiper is OUT. POT now accepts changes.',
+      why: 'A potentiometer is one resistor track with a sliding contact, the wiper. The wiper splits the track into two parts, so the potentiometer works as a divider you can adjust.',
+      target: { control: 'circuit', value: 'pot' },
+    },
+    {
+      id: 'power_on_pot',
+      anchor: ['ew.04.power', 'ew.04.readouts'],
+      do: 'Tap POWER and pick ON.',
+      notice: 'OUT reads 5 V and the source gives 5 mA. With the wiper at 50 %, half the track is below OUT, so OUT gets half of the 10 V.',
+      why: 'With no load, the same current flows through the whole track. OUT is the voltage across the part of the track below the wiper, so OUT is the POT setting’s share of 10 V.',
+      target: { control: 'power', value: 'on' },
+    },
+    {
+      id: 'pot_25',
+      anchor: ['ew.04.pot', 'ew.04.readouts'],
+      do: 'Drag the POT slider to 25 %.',
+      notice: 'OUT falls to 2.5 V, a quarter of 10 V, and V UPPER reads 7.5 V. The source still gives 5 mA, because the whole 2 kΩ track stays across the source.',
+      why: 'Moving the wiper changes how the track is split, 500 Ω below OUT and 1.5 kΩ above it, not the track’s total. So the source current stays 5 mA, and 2.5 V + 7.5 V = 10 V.',
+      target: { control: 'pot', value: '25' },
+    },
   ],
   task: [
     {
@@ -346,6 +386,11 @@ export const LESSON_04: ElectronicsLessonDef = {
       id: 'e04_t3',
       text: 'With POWER OFF, set CIRCUIT to PARALLEL, then turn POWER ON. The source gives 20 mA, and each resistor carries 10 mA.',
       proof: ['e04_parallel'],
+    },
+    {
+      id: 'e04_t4',
+      text: 'With POWER OFF, set CIRCUIT to POT and LOAD to NONE, then turn POWER ON and move POT. OUT follows the wiper: OUT is the POT setting’s share of the 10 V source.',
+      proof: ['e04_pot'],
     },
   ],
 };

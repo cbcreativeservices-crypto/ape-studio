@@ -4,7 +4,8 @@
  * engine import and no number formatting).
  *
  * One drawing panel, `ew.14.drawing` (lesson14Layout.ts shares the height out): the schematic (the op-amp, its rails,
- * RF, R1, IN, OUT, REF; the feedback wire broken with FEEDBACK OPEN) over
+ * RF, R1, IN, OUT, REF; in SINGLE SUPPLY C, RB and MID 2.5 V instead of REF; the feedback wire broken with FEEDBACK
+ * OPEN) over
  *   the scope   CH1 IN yellow 'a', CH2 ASKS dashed cyan 'b' (the output the gain asks for), CH3 OUT violet 'c'; or,
  *   when the bench refuses SINGLE SUPPLY with INPUT 3 V, the graph of where the input would swing: INPUT 500 mV solid
  *               and INPUT 3 V dashed (yellow 'a'), the RAILS at 0 V and 5 V (cyan 'b').
@@ -30,9 +31,13 @@ const KEY_CELLS_14: readonly KeyCell[] = [
   keySwatch('resistor'),
   keySwatch('resistor'),
   keySwatch('reference'),
+  keySwatch('terminal'),
+  keySwatch('capacitor'),
+  keySwatch('wire_live'),
   panelSwatch('trace_a'),
   panelSwatch('trace_b', { dashed: true }),
   panelSwatch('trace_c'),
+  panelSwatch('zero_marker'),
   panelSwatch('curve_a', { dashed: true }),
 ];
 

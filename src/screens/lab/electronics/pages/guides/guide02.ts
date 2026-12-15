@@ -94,9 +94,9 @@ export const GUIDE_02: EwGuide = {
       start: 'POWER starts OFF with WIRING on WRONG ROW. Tap VIEW and pick BREADBOARD: the red cross and its words show where the loop is open.',
     },
     seeing: [
-      'SCHEMATIC: the 5 V source V1, the switch S1 and the 1 kΩ resistor R1 in one loop, with nodes A and B and REF.',
-      'BREADBOARD: the same parts on a board, the source off its left edge, each jumper in its own lane.',
-      'Where the loop is open: a red cross with words beside it, a dashed missing wire, or a break with red ticks.',
+      'SCHEMATIC, the circuit as designed: the 5 V source V1, the switch S1 and the 1 kΩ resistor R1 in one loop, with nodes A and B and REF.',
+      'BREADBOARD: the board as built, the source off its left edge, each jumper in its own lane.',
+      'Where the board’s loop is open: a red cross and its words, or a dashed missing wire.',
       'The readouts: I, P, the voltage across the resistor and the switch, and the LOOP line.',
     ],
     control: [
@@ -106,7 +106,7 @@ export const GUIDE_02: EwGuide = {
       'POWER: OFF or ON for the 5 V source.',
     ],
     changes: [
-      'A wiring fault opens the loop: I reads 0 mA and the LOOP line names the open point.',
+      'A wiring fault opens the loop on the board: I reads 0 mA and the LOOP line names the open point. The schematic still shows the design.',
       'CORRECT LOOP with the switch open and POWER ON: the whole 5 V sits across the open switch.',
       'With the switch closed, current flows, and arrows show it going around the loop.',
     ],

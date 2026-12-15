@@ -27,7 +27,7 @@
  * HOW EACH JOB'S READINGS ARE REACHED UNDER THE PAGE'S LOCKS (JOB locked while
  *   POWER is ON; part-changing actions refused while POWER is ON; no control
  *   here is `circuit`):
- *   cb_tp1, cb_tp2, cb_tp3  TOOL SCOPE, CLIP REFERENCE, POWER ON, TEST POINT
+ *   cb_tp1, cb_tp2, cb_tp3  TOOL SCOPE, CLIP REF, POWER ON, TEST POINT
  *                           TP1 / TP2 / TP3 (TEST POINT moves freely with POWER ON).
  *   cb_rails                TOOL METER V DC, TEST POINT RAILS, POWER ON.
  *   cb_rf                   POWER OFF first, then TOOL METER Ω, TEST POINT RF
@@ -104,7 +104,9 @@ export const CONTROLS_B: readonly DockControl[] = [
     id: 'clip',
     kind: 'keys',
     options: [
-      { id: 'reference', label: 'REFERENCE' },
+      // REF: the name the drawing and the hazard card give the reference point. It also shortens the widest key of a
+      // six-key dock, where LOG READING was cut to "LOG RE…" at 375 wide (WK3-D-B-01, FX7 round 5).
+      { id: 'reference', label: 'REF' },
       { id: 'output', label: 'OUTPUT' },
     ],
     lockedWhen: (v) => (pick(v, 'tool') === 'scope' ? null : CLIP_LOCK_B),
@@ -294,7 +296,7 @@ export function modelB(v: BenchValues, jobId: string, repaired: boolean): ModelB
     const shapeWord = s ? (s.shape === 'flattened' ? 'FLATTENED' : s.shape === 'clean' ? 'CLEAN' : 'NO SIGNAL') : NO_READING;
     bezel.push(
       { k: 'PEAK', v: s ? s.peakDisplay : NO_READING, vA11y: s ? `the scope reads ${sayB(s.peakDisplay)} peak` : 'no reading', flex: BEZEL_FLEX_B.PEAK },
-      { k: 'SHAPE', v: shapeWord, vA11y: s ? `the wave is ${shapeWord.toLowerCase()}` : 'no reading', flex: BEZEL_FLEX_B.SHAPE },
+      { k: 'SHAPE', v: shapeWord, vA11y: s ? (s.shape === 'clean' || s.shape === 'flattened' ? `the wave is ${shapeWord.toLowerCase()}` : 'the scope shows no signal') : 'no reading', flex: BEZEL_FLEX_B.SHAPE },
     );
     const shs = sh && sh.tool === 'scope' ? sh : null;
     bezel.push({ k: 'SHOULD', v: shs ? shs.peakDisplay : NO_READING, vA11y: shs ? `with every part right, the scope shows ${sayB(shs.display)} here with POWER ON` : 'no working value for this position', flex: BEZEL_FLEX_B.SHOULD });

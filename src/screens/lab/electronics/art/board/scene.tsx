@@ -277,11 +277,20 @@ export function BoardPanel({ w, h, ts, scene }: { w: number; h: number; ts: numb
           <Circle cx={S(scene.selected.stopsAt.at).x} cy={S(scene.selected.stopsAt.at).y} r={STOP_R_MM * k} style="stroke" strokeWidth={1.4 * ts} color={PCB_INK.lit} />
         ) : null}
       </Canvas>
-      {L.words.map((l) => (
-        <Lbl key={l.id} x={l.x + l.w / 2} y={l.cy + LBL_CENTER * l.fs} fs={l.fs} width={l.w + TEXT_SLACK * ts} color={l.role === 'column' ? INK.print : PCB_INK.silk}>
-          {l.text}
-        </Lbl>
-      ))}
+      {/* The words column ("BOARD A", "TOP", "LAYER,", "SEEN FROM", "ABOVE") is drawn flush left at its own x, one
+          edge for every line: centered on its estimated width, each line sat in by its own estimate's error and the
+          column read ragged (review WK2-C-19-01, FX6 round 4). The other words stay centered on their marks. */}
+      {L.words.map((l) =>
+        l.role === 'column' ? (
+          <Lbl key={l.id} x={l.x} y={l.cy + LBL_CENTER * l.fs} fs={l.fs} align="left" width={l.w + TEXT_SLACK * ts} color={INK.print}>
+            {l.text}
+          </Lbl>
+        ) : (
+          <Lbl key={l.id} x={l.x + l.w / 2} y={l.cy + LBL_CENTER * l.fs} fs={l.fs} width={l.w + TEXT_SLACK * ts} color={PCB_INK.silk}>
+            {l.text}
+          </Lbl>
+        ),
+      )}
     </View>
   );
 }

@@ -74,7 +74,7 @@ export const LESSON_17: ElectronicsLessonDef = {
   points: [
     'An audio interface passes the signal through a chain of blocks: an input stage; an anti-alias filter, a low-pass filter that removes frequencies too high to sample; the analog-to-digital converter (ADC), which measures the voltage at every tick of the clock and writes it as a number; digital processing; the digital-to-analog converter (DAC); a reconstruction filter that smooths the steps back into a wave; and an output buffer that drives the cable.',
     'Sampling 8,000 times a second (8 kHz) can only carry frequencies below 4 kHz, half the sampling rate, called the Nyquist frequency. A higher frequency comes out as a false lower one: a 5 kHz sine becomes 3 kHz, because 8 kHz − 5 kHz = 3 kHz. This is aliasing.',
-    'The anti-alias filter has to act before the converter. Once sampled, a false 3 kHz is the same numbers as a real 3 kHz, and nothing later in the chain can tell them apart.',
+    'The anti-alias filter has to act before the converter. Once sampled, a false 3 kHz is the same numbers as a real 3 kHz, and nothing later in the chain can tell them apart. In a real interface the filter rarely fails; a false pitch more often comes from a wrong sample-rate or clock setting.',
     'Three places can clip: the analog input stage, the converter at its full scale (the largest number it can write), and the output stage. A signal too hot for the converter is clipped right there, and turning the digital volume down afterward cannot repair it.',
     'The clock times every sample, so a clock fault can disturb every channel at once. Digital circuits switch fast and draw current in sharp bursts, so a board keeps its digital and analog parts, their supply rails and their return paths (the routes current takes back to its source) apart, or that noise can leak into the audio.',
     'Each sample is also rounded to the nearest step the converter can write, which is called quantization. Digital Audio Systems covers sampling and bit depth (how many steps each sample can use) in depth.',
@@ -100,7 +100,7 @@ export const LESSON_17: ElectronicsLessonDef = {
     ],
   },
   model:
-    'MODEL: a teaching converter that samples 8,000 times a second (8 kHz), far slower than the rate the phone plays sound at, with an ideal anti-alias filter that removes everything above 4 kHz and passes everything below.',
+    'MODEL: a teaching converter that samples 8,000 times a second (8 kHz), far slower than the rate the phone plays sound at, with an ideal anti-alias filter that removes everything above 4 kHz and passes everything below. Real converters usually sample much faster first and do most of this filtering inside the converter chip; the drawing shows the filter as its own block to make its job visible. The samples are drawn without the converter’s rounding, which is far too fine to see at this size.',
   interaction: {
     kind: 'simulator',
     unit: 'e17_blocks',
@@ -159,12 +159,12 @@ export const LESSON_17: ElectronicsLessonDef = {
         id: 'e17_too_hot',
         label: 'LEVEL TOO HOT',
         caption:
-          'The wave is bigger than the converter’s full scale, so every sample past full scale is written as full scale: those sample dots sit flat on the FS lines. The lower graph is the same recording turned down afterward to half its level, −6.02 dB (decibels): smaller, and those dots still sit in a flat row. In the BLOCKS view the ADC shows OVER.',
+          'The wave is bigger than the converter’s full scale, so every sample past full scale is written as full scale: those sample dots sit flat on the FS lines. The lower graph is the same recording turned down afterward to half its level, −6.02 dB (decibels): smaller, and those dots still sit in a flat row. Between the dots the solid line, the wave rebuilt from them, can bulge past the FS lines; the dots are the numbers actually stored, and their flat rows are the clipping, written into the recording. In the BLOCKS view the ADC shows OVER.',
       },
       {
         id: 'e17_sym_alias',
         label: 'Symptom: a false pitch',
-        caption: 'SYMPTOM: A 5 kHz test tone goes in, and a 3 kHz pitch that was never played comes out instead.',
+        caption: 'SYMPTOM: The 8 kHz sample-rate setting has been checked and is right. A 5 kHz test tone goes in, and a 3 kHz pitch that was never played comes out instead.',
       },
       {
         id: 'e17_sym_alias_right',
@@ -182,7 +182,7 @@ export const LESSON_17: ElectronicsLessonDef = {
         id: 'e17_sym_overload',
         label: 'Symptom: flat-topped recordings',
         caption:
-          'SYMPTOM: Loud passages record with harsh, flat-topped distortion. The converter’s meter hits full scale, and turning the digital volume down after recording does not remove the distortion.',
+          'SYMPTOM: Loud passages record with harsh, flat-topped distortion. The recording level meter hits its top, and turning the digital volume down after recording does not remove the distortion.',
       },
       {
         id: 'e17_sym_overload_right',
@@ -194,7 +194,7 @@ export const LESSON_17: ElectronicsLessonDef = {
         id: 'e17_sym_overload_wrong',
         label: 'Symptom: flat-topped recordings, wrong block',
         caption:
-          'Not the first place to test. The converter’s meter hits full scale and the damage is already in the recording, so look where the signal is turned into numbers.',
+          'Not the first place to test. The recording level meter hits its top and the damage is already in the recording, so look where the signal is turned into numbers.',
       },
       {
         id: 'e17_sym_clicks',
@@ -217,7 +217,7 @@ export const LESSON_17: ElectronicsLessonDef = {
         id: 'e17_sym_output',
         label: 'Symptom: distortion on playback only',
         caption:
-          'SYMPTOM: Recordings play back clean on another system, but this interface’s output distorts when its output level is turned up, even with the track well below full scale.',
+          'SYMPTOM: Recordings play back clean on another system, but this interface distorts when its playback level is turned up, even with the track well below full scale.',
       },
       {
         id: 'e17_sym_output_right',
@@ -262,6 +262,11 @@ export const LESSON_17: ElectronicsLessonDef = {
       text: 'In the BLOCKS view, use BLOCK to pick the block to test first for each symptom on the card, until all four symptoms are traced.',
       proof: ['e17_all_found'],
     },
+    {
+      id: 'e17_t3',
+      text: 'In the SAMPLING view, set LEVEL to TOO HOT: the dots past full scale sit flat on the FS lines, and in the lower graph, turned down afterward, they still sit in a flat row.',
+      proof: ['e17_too_hot'],
+    },
   ],
   checks: [
     {
@@ -298,8 +303,8 @@ export const LESSON_17: ElectronicsLessonDef = {
         },
         {
           id: 'b_no',
-          text: 'No. The flat tops are written into the samples, and turning down only makes them smaller.',
-          why: 'Right. The fix is a lower level going into the converter, before the numbers are written.',
+          text: 'No. The flat tops are already in the samples.',
+          why: 'Right. The flat tops were written into the samples, and turning down only makes them smaller. The fix is a lower level going into the converter, before the numbers are written.',
         },
         {
           id: 'c_yes',
@@ -315,8 +320,8 @@ export const LESSON_17: ElectronicsLessonDef = {
       choices: [
         {
           id: 'a_before',
-          text: 'After sampling, a false 3 kHz is the same numbers as a real 3 kHz, so nothing later can pick it out.',
-          why: 'Right. The only place the 5 kHz can still be told apart is before it is sampled, so the filter removes it there.',
+          text: 'After sampling, a false 3 kHz is the same numbers as a real one.',
+          why: 'Right. Once sampled, nothing later in the chain can pick the false 3 kHz out. The only place the 5 kHz can still be told apart is before it is sampled, so the filter removes it there.',
         },
         {
           id: 'b_voltage_only',

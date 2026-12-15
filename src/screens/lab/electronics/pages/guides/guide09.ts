@@ -10,8 +10,11 @@
  *                                                       locked until PART is back; NOTICE: 0 V and 500 µA at 0 ms)
  *   time_one_tau/five  CHARGE, POWER ON                (NOTICE: the charging numbers)
  *   mode_discharge     PART 16 V RIGHT WAY, TIME 500 ms (NOTICE: 33.69 mV at 500 ms)
- *   discharge_one_tau  PART 16 V RIGHT WAY, DISCHARGE  (NOTICE: 1.839 V and −183.9 µA; POWER makes no difference)
+ *   discharge_one_tau  PART 16 V RIGHT WAY, DISCHARGE  (NOTICE: 1.839 V and −183.9 µA)
  *   coupling_short     POWER ON                        (NOTICE: the small scope's CH2 at 2.5 V DC)
+ *   power_off_discharge DISCHARGE, TIME 100 ms         (NOTICE: still 1.839 V with POWER OFF; FX3 CG-2-024. Last, so
+ *                                                       it leaves no POWER OFF for coupling_short to undo: FX3 CG2-A-05.
+ *                                                       The scope stays, flat: POWER leaves the view as it is)
  * A PART hint never needs "with POWER OFF": while POWER is ON the fitted part is always 16 V RIGHT WAY.
  * The small scope shows once COUPLING CAP is used and stays through POWER (benches/lesson09Model.ts settle09), so
  * SHORT then POWER ON still shows the scope the coupling NOTICE reads.
@@ -34,6 +37,7 @@ const K = {
   discharge: { rule: { param: 'mode', eq: 'discharge' }, hint: 'First, tap MODE and pick DISCHARGE.' },
   t0: { rule: { param: 'time', eq: 0 }, hint: 'First, drag the TIME slider to 0 ms (milliseconds).' },
   t500: { rule: { param: 'time', eq: 500 }, hint: 'First, drag the TIME slider to 500 ms.' },
+  t100: { rule: { param: 'time', eq: 100 }, hint: 'First, drag the TIME slider to 100 ms.' },
 } as const;
 
 const FINISH_09: GuideFinish = {
@@ -45,7 +49,7 @@ const FINISH_09: GuideFinish = {
     V: 'volt',
     kΩ: 'kilohm',
     µF: 'microfarad',
-    VC: 'voltage',
+    VC: 'capacitor voltage',
     I: 'current',
     τ: 'time constant',
     DC: 'direct current',
@@ -63,6 +67,9 @@ const FINISH_09: GuideFinish = {
     mode_discharge: { doneLine: 'You picked DISCHARGE on MODE.', keep: [K.right, K.t500] },
     discharge_one_tau: { doneLine: 'You set TIME back to 100 ms.', keep: [K.right, K.discharge] },
     coupling_short: { doneLine: 'You picked SHORT on COUPLING CAP.', keep: [K.on] },
+    // FX3 (CG-2-024): the lesson's point, power-off does not empty the capacitor, shown on the bench; the last step
+    // (CG2-A-05), so no later step has to turn POWER back on
+    power_off_discharge: { doneLine: 'You set POWER to OFF.', keep: [K.discharge, K.t100] },
   },
 };
 
@@ -85,6 +92,7 @@ export const GUIDE_09: EwGuide = {
       mode_discharge: ['ew.09.mode'],
       discharge_one_tau: ['ew.09.time'],
       coupling_short: ['ew.09.coupling'],
+      power_off_discharge: ['ew.09.power'],
     },
   },
   finish: FINISH_09,

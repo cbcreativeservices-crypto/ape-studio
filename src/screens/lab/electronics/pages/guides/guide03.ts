@@ -11,7 +11,7 @@
  * KEPT SETTINGS (the lesson header's KEEP lines; each hint names what unlocks the control first):
  *   view_bands     LOAD 1 kΩ
  *   power_on_1k    LOAD 1 kΩ, PART ¼ W
- *   power_on_100   LOAD 100 Ω, PART ¼ W, LIMIT OFF
+ *   power_on_100   LOAD 100 Ω, PART ¼ W, LIMIT OFF, VIEW CIRCUIT (the step's point is R1 drawn hot)
  *   limit_20       LOAD 100 Ω, POWER ON
  *
  * TRY THIS numbers are model03's (test/electronicsBenchAPass2_20261214 pins each one).
@@ -29,6 +29,7 @@ const K = {
   r100: { rule: { param: 'load', eq: 'r_100' }, hint: 'First, with POWER OFF, tap LOAD and pick 100 Ω.' },
   quarter: { rule: { param: 'part', eq: 'quarter_w' }, hint: 'First, with POWER OFF, tap PART and pick ¼ W.' },
   limitOff: { rule: { param: 'limit', eq: 'off' }, hint: 'First, tap LIMIT and pick OFF.' },
+  circuit: { rule: { param: 'view', eq: 'circuit' }, hint: 'First, tap VIEW and pick CIRCUIT.' },
   on: { rule: { param: 'power', eq: 'on' }, hint: 'First, tap POWER and pick ON.' },
 } as const;
 
@@ -53,10 +54,11 @@ const FINISH_03: GuideFinish = {
   freePlay: FREE_PLAY,
   steps: {
     view_bands: { doneLine: 'You switched the drawing to the color bands.', keep: [K.r1k] },
+    view_circuit: { doneLine: 'You switched the drawing back to the circuit.' },
     power_on_1k: { doneLine: 'You turned POWER ON with the 1 kΩ load.', keep: [K.r1k, K.quarter] },
     power_off_1: { doneLine: 'You turned POWER OFF.' },
     load_100: { doneLine: 'You picked the 100 Ω load.' },
-    power_on_100: { doneLine: 'You turned POWER ON with the 100 Ω load.', keep: [K.r100, K.quarter, K.limitOff] },
+    power_on_100: { doneLine: 'You turned POWER ON with the 100 Ω load.', keep: [K.r100, K.quarter, K.limitOff, K.circuit] },
     limit_20: { doneLine: 'You set LIMIT to 20 mA.', keep: [K.r100, K.on] },
   },
 };
@@ -75,6 +77,7 @@ export const GUIDE_03: EwGuide = {
     taps: {
       t_load_part: ['ew.03.load', 'ew.03.part'],
       view_bands: ['ew.03.view'],
+      view_circuit: ['ew.03.view'],
       power_on_1k: ['ew.03.power'],
       power_off_1: ['ew.03.power'],
       load_100: ['ew.03.load'],

@@ -135,7 +135,8 @@ class Page {
 
 const NONE = 'no peaks above the noise floor';
 const TABLE: Record<string, { job_1_before: string; job_1_after: string; job_2_before: string; job_2_after: string }> = {
-  cc_rail: { job_1_before: '854.5 mV peak to peak', job_1_after: '100 mV peak to peak', job_2_before: '100 mV peak to peak', job_2_after: '100 mV peak to peak' },
+  // FX6 round 3 (ruling R14): the healthy rail reads the charge-and-drain model, 95.31 mV (the formula's 100 mV is not printed).
+  cc_rail: { job_1_before: '854.5 mV peak to peak', job_1_after: '95.31 mV peak to peak', job_2_before: '95.31 mV peak to peak', job_2_after: '95.31 mV peak to peak' },
   cc_in: { job_1_before: NONE, job_1_after: NONE, job_2_before: 'a peak at 2 kHz', job_2_after: NONE },
   cc_out: { job_1_before: 'peaks at 100 Hz, 200 Hz and 300 Hz', job_1_after: NONE, job_2_before: 'a peak at 2 kHz', job_2_after: NONE },
 };
@@ -182,12 +183,13 @@ describe('Case C bench: data standards', () => {
 });
 
 describe('engine/caseC.ts', () => {
-  it('stands on psu.ts’s Case C numbers, unchanged', () => {
+  // FX6 round 3 (ruling R14): psu.ts's Case C rail is the charge-and-drain model at every size.
+  it('stands on psu.ts’s Case C numbers (the charge-and-drain model, R14)', () => {
     const n = PSU.noiseEvidence('nominal');
     const f = PSU.noiseEvidence('failed_capacitor');
     const j = PSU.noiseEvidence('injected_noise');
-    assert.deepEqual([n.railRippleVpp, f.railRippleVpp, j.railRippleVpp], [0.1, 0.854538206136, 0.1]);
-    assert.deepEqual([n.outputNoiseVpp, f.outputNoiseVpp, j.outputNoiseVpp], [0.001, 0.00854538206136, 0.021]);
+    assert.deepEqual([n.railRippleVpp, f.railRippleVpp, j.railRippleVpp], [0.0953072053375, 0.854538206136, 0.0953072053375]);
+    assert.deepEqual([n.outputNoiseVpp, f.outputNoiseVpp, j.outputNoiseVpp], [0.000953072053375, 0.00854538206136, 0.0209530720534]);
     assert.deepEqual([PSU.INJECTED_NOISE_HZ, PSU.INJECTED_NOISE_PEAK_V, PSU.CASE_C_STAGE_GAIN, PSU.CASE_C_PSRR_DB], [2000, 0.005, 2, 40]);
     for (const [variant, ev] of [['nominal', n], ['failed_capacitor', f], ['injected_noise', j]] as const) {
       for (const [point, want] of [['rail', ev.railRippleVpp], ['output', ev.outputNoiseVpp]] as const) {
@@ -203,9 +205,9 @@ describe('engine/caseC.ts', () => {
 
   it('the scope readings and their traces: the header’s numbers, AC-coupled, on the screen at fixed volts per division', () => {
     const want: Record<string, Record<string, string>> = {
-      nominal: { rail: '100 mV peak to peak', signal_in: '0 V peak to peak', output: '1 mV peak to peak' },
+      nominal: { rail: '95.31 mV peak to peak', signal_in: '0 V peak to peak', output: '953.1 µV peak to peak' },
       failed_capacitor: { rail: '854.5 mV peak to peak', signal_in: '0 V peak to peak', output: '8.545 mV peak to peak' },
-      injected_noise: { rail: '100 mV peak to peak', signal_in: '10 mV peak to peak', output: '21 mV peak to peak' },
+      injected_noise: { rail: '95.31 mV peak to peak', signal_in: '10 mV peak to peak', output: '20.95 mV peak to peak' },
     };
     for (const v of Object.values(E.CASE_C_VOLTS_PER_DIV)) assert.ok(VOLTS_DIV_STEPS_V.includes(v), `${v} V/div is a scope step`);
     assert.ok(TIME_DIV_STEPS_S.includes(E.CASE_C_TIME_PER_DIV_S));
@@ -248,18 +250,19 @@ describe('engine/caseC.ts', () => {
     // JOB 1's output: 100, 200 and 300 Hz above the floor, 400 Hz under it.
     assert.deepEqual([100, 200, 300, 400].map((hz) => fmtVolts(at('failed_capacitor', 'output', hz).rmsVolts)), ['2.195 mV', '1.017 mV', '595.5 µV', '370.7 µV']);
     // The healthy unit's hum at the output stays under the floor.
-    assert.equal(fmtVolts(at('nominal', 'output', 100).rmsVolts), '225.1 µV');
+    assert.equal(fmtVolts(at('nominal', 'output', 100).rmsVolts), '224.5 µV');
     // The interference: 5 mV peak = 3.536 mV RMS at SIGNAL IN; ×2 at OUTPUT plus the rail ripple's own 2 kHz part.
     assert.equal(fmtVolts(at('injected_noise', 'signal_in', 2000).rmsVolts), '3.536 mV');
-    assert.equal(fmtVolts(at('injected_noise', 'output', 2000).rmsVolts), '7.082 mV');
+    assert.equal(fmtVolts(at('injected_noise', 'output', 2000).rmsVolts), '7.069 mV');
     const out = E.caseCReading({ variant: 'failed_capacitor', tool: 'spectrum', point: 'output', powered: true }) as AnyRec;
     assert.deepEqual(out.peaks.map((p: AnyRec) => fmtHertz(p.hz)), ['100 Hz', '200 Hz', '300 Hz']);
     assert.equal(out.largest.hz, 100);
     assert.ok(Math.abs(out.floorDb - 20 * Math.log10(0.0005)) < 1e-6, 'the floor is 500 µV RMS in dB re 1 V');
     for (const p of out.peaks) assert.ok(p.rmsVolts > E.CASE_C_NOISE_FLOOR_V && Number.isFinite(p.db));
     // Rail spectra (not record readings): a long row of multiples of 100 Hz.
-    assert.equal(E.caseCReading({ variant: 'nominal', tool: 'spectrum', point: 'rail', powered: true }).display, '45 peaks, from 100 Hz to 4.5 kHz');
-    assert.equal(E.caseCReading({ variant: 'failed_capacitor', tool: 'spectrum', point: 'rail', powered: true }).display, '31 peaks, from 100 Hz to 3.1 kHz');
+    assert.equal(E.caseCReading({ variant: 'nominal', tool: 'spectrum', point: 'rail', powered: true }).display, '18 peaks, from 100 Hz to 1.8 kHz, the largest, 22.45 mV, at 100 Hz');
+    assert.equal(E.caseCReading({ variant: 'failed_capacitor', tool: 'spectrum', point: 'rail', powered: true }).display, '31 peaks, from 100 Hz to 3.1 kHz, the largest, 219.5 mV, at 100 Hz');
+    // FX6 round 3 (R14): the faulty rail has more lines (31 against 18) and its largest is about ten times larger.
     // A line of exactly 0 V has no dB level (null), never −Infinity.
     const clean = (E.spectrumLines('nominal', 'signal_in', true) as AnyRec).lines;
     assert.ok(clean.every((l: AnyRec) => l.rmsVolts === 0 && l.db === null));
@@ -271,7 +274,8 @@ describe('engine/caseC.ts', () => {
     assert.equal(E.peaksWords([l(2000)]), 'a peak at 2 kHz');
     assert.equal(E.peaksWords([l(100), l(200)]), 'peaks at 100 Hz and 200 Hz');
     assert.equal(E.peaksWords([l(100), l(200), l(300)]), 'peaks at 100 Hz, 200 Hz and 300 Hz');
-    assert.equal(E.peaksWords([l(100), l(200), l(300), l(1500)]), '4 peaks, from 100 Hz to 1.5 kHz');
+    assert.equal(E.peaksWords([l(100), l(200), l(300), l(1500)]), '4 peaks, from 100 Hz to 1.5 kHz, the largest, 1 V, at 100 Hz');
+    assert.equal(E.peaksWords([l(100), { hz: 200, rmsVolts: 3, db: 9.5 }, l(300), l(1500)]), '4 peaks, from 100 Hz to 1.5 kHz, the largest, 3 V, at 200 Hz');
   });
 
   it('the uneven floor line: 61 points from 20 Hz to 20 kHz, never above the floor, the same every call', () => {
@@ -362,8 +366,8 @@ describe('benches/caseCModel.ts', () => {
         assert.equal(after.reading.display, TABLE[e.id]![`${col}_after`], `${e.id} ${jobId} after the repair`);
       }
     }
-    // The SHOULD readout prints a working unit at POWER ON: 100 mV on the rail, NONE on the spectrum at in and out.
-    assert.equal(M.modelC({ tool: 'scope_ac', point: 'rail', power: 'off' }, J1, false).bezel.find((b: AnyRec) => b.k === 'SHOULD').v, '100 mV');
+    // The SHOULD readout prints a working unit at POWER ON: 95.31 mV on the rail, NONE on the spectrum at in and out.
+    assert.equal(M.modelC({ tool: 'scope_ac', point: 'rail', power: 'off' }, J1, false).bezel.find((b: AnyRec) => b.k === 'SHOULD').v, '95.31 mV');
     assert.equal(M.modelC({ tool: 'spectrum', point: 'output', power: 'on' }, J1, false).bezel.find((b: AnyRec) => b.k === 'SHOULD').v, 'NONE');
     // JOB 1's output on the spectrum: three peaks, the largest at 100 Hz, drawn with their levels.
     const out = M.modelC({ tool: 'spectrum', point: 'output', power: 'on' }, J1, false);
@@ -460,7 +464,8 @@ describe('benches/caseCModel.ts', () => {
     assert.equal(M.spoken('a peak at 2 kHz'), 'a peak at 2 kilohertz');
     assert.equal(M.spoken('500 µV'), '500 microvolts');
     assert.equal(M.spoken(NO_READING), 'no reading');
-    assert.ok(M.modelC({ tool: 'scope_ac', point: 'output', power: 'on' }, J1, true).summary.includes('reads 1 millivolt peak to peak'));
+    assert.equal(M.spoken('953.1 µV'), '953.1 microvolts');
+    assert.ok(M.modelC({ tool: 'scope_ac', point: 'output', power: 'on' }, J1, true).summary.includes('reads 953.1 microvolts peak to peak'));
   });
 
   it('no anchors: a final case has no guide', () => {
@@ -488,7 +493,7 @@ describe('Case C on the case page: every job walked through caseFlow with the mo
     // Every reading was taken with POWER ON, moving TOOL and TEST POINT: neither is locked by POWER.
     assert.ok(pg.powered);
     // The debrief's numbers are the record's (and the healthy rail after the repair).
-    for (const n of JOB(J1).debrief.match(/\b\d+(?:\.\d+)? ?(?:mV|V)\b/g)) assert.ok(['854.5 mV', '100 mV'].includes(n), `debrief ${n}`);
+    for (const n of JOB(J1).debrief.match(/\b\d+(?:\.\d+)? ?(?:mV|V)\b/g)) assert.ok(['854.5 mV', '95.31 mV'].includes(n), `debrief ${n}`);
     assert.ok(pg.p.before.cc_rail.startsWith('854.5 mV'));
 
     pg.diagnose('cc_dx_stage');
@@ -539,7 +544,7 @@ describe('Case C on the case page: every job walked through caseFlow with the mo
     assert.equal(pg.p.repaired, true);
     for (const id of JOB(J2).verify) assert.equal(pg.take(id), TABLE[id]![`job_2_after`], `${id} after`);
     assert.equal(pg.stage, 'passed');
-    for (const n of JOB(J2).debrief.match(/\b\d+(?:\.\d+)? ?(?:mV|V|kHz)\b/g)) assert.ok(['100 mV', '2 kHz'].includes(n), `debrief ${n}`);
+    for (const n of JOB(J2).debrief.match(/\b\d+(?:\.\d+)? ?(?:mV|V|kHz)\b/g)) assert.ok(['95.31 mV', '2 kHz'].includes(n), `debrief ${n}`);
   });
 
   it('JOB 3 (stop work): the bench is locked before and after the HAZARD CHECK; no reading at all; it passes on the stop choice', () => {
@@ -587,7 +592,7 @@ describe('CASE_C text: the numbers match the bench', () => {
   it('the MODEL line and the diagnoses quote what the record shows', () => {
     const fail = M.modelC({ tool: 'scope_ac', point: 'rail', power: 'on' }, J1, false).bezel.find((b: AnyRec) => b.k === 'SCOPE AC').v;
     const ok = M.modelC({ tool: 'scope_ac', point: 'rail', power: 'on' }, J2, false).bezel.find((b: AnyRec) => b.k === 'SCOPE AC').v;
-    assert.deepEqual([fail, ok], ['854.5 mV', '100 mV']);
+    assert.deepEqual([fail, ok], ['854.5 mV', '95.31 mV']);
     assert.ok(CASE_C.model.includes(`reads ${fail}`));
     assert.ok(CASE_C.model.includes(`noise floor is set at ${fmtVolts(E.CASE_C_NOISE_FLOOR_V)}`));
     assert.ok(!/about 1 V/.test(JSON.stringify(CASE_C.jobs)), 'no debrief says the rail read about 1 V: it reads 854.5 mV');

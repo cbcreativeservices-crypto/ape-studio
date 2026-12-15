@@ -62,29 +62,33 @@ export const LESSON_13: ElectronicsLessonDef = {
   points: [
     'A bipolar transistor (BJT) has three legs: the base, which controls it, and the collector and emitter, which carry the controlled current. A MOSFET (a transistor controlled by the voltage on its gate) has a gate, a drain and a source. Which leg is which changes from part to part, so it is read from the maker’s data sheet (the printed facts for that exact part), never guessed.',
     'NPN transistors and N-channel MOSFETs turn on when the base or gate is made more positive than the emitter or source. PNP and P-channel parts work with every polarity the other way around. On a circuit drawing, the arrow on an NPN emitter points out; on a PNP emitter it points in.',
-    'Here the collector connects to a 5 V supply through a 1 kΩ resistor, so the collector voltage is 5 V minus the current × 1 kΩ. At 0 mA the collector sits at 5 V and the transistor is off (cutoff). At 4.8 mA it sits at 200 mV and the transistor is fully on (saturation). In between is the active region, where it amplifies.',
-    'The resting current with no signal is the bias point. Rested at 2.5 mA, the collector sits at 2.5 V, with 2.5 V of room up to 5 V and 2.3 V down to 200 mV, so a signal can swing both ways. Rested near 5 V or near 200 mV, one side of the wave runs out of room and flattens first. That flattening is clipping, and it is heard as distortion (a harsher sound).',
-    'A switch is fully off or fully on, never resting in between. A MOSFET switch is controlled by the voltage from its gate to its source. The threshold voltage on its data sheet is where it starts to let current through, not where it is fully on. The region names above describe the BJT. For a MOSFET, the word saturation names the region where it amplifies, and fully on has another name.',
+    'Here the collector connects to a 5 V supply through a 1 kΩ resistor, so the collector voltage is 5 V minus the current × 1 kΩ. At 0 mA the collector sits at 5 V and the transistor is off, which is called cutoff (for a transistor the word means fully off; it is not a filter’s cutoff frequency). At 4.8 mA it sits at 200 mV and the transistor is fully on (saturation). In between is the active region, where it amplifies.',
+    'The resting current with no signal is the bias point, also called the operating point. Rested at 2.5 mA, the collector sits at 2.5 V, with 2.5 V of room (headroom) up to 5 V and 2.3 V down to 200 mV, so a signal can swing both ways. Rested near 5 V or near 200 mV, one side of the wave runs out of room and flattens first. That flattening is clipping, and it is heard as distortion (a harsher sound).',
+    'A switch is fully off or fully on, never resting in between. A MOSFET switch is controlled by the voltage from its gate to its source. The threshold voltage on its data sheet is where it starts to let current through, not where it is fully on. The names cutoff, active region and saturation describe the BJT. A MOSFET’s regions are named differently: for a MOSFET, saturation is the region where it amplifies, and fully on is called the linear region.',
     'Vacuum tubes do these same jobs in some amplifiers. Vacuum Tube Fundamentals covers them.',
   ],
   figure: {
     caption:
-      'AMPLIFIER view: an NPN transistor with its emitter on the reference point, a 1 kΩ resistor from its collector up to a 5 V supply, and a trace of the collector voltage over time. SWITCH view: an N-channel MOSFET with its source on the reference point, and an LED with its resistor between the 5 V supply and the drain.',
+      'AMPLIFIER view: an NPN transistor with its emitter on the reference point, its base wired to BASE DRIVE, and a 1 kΩ resistor from its collector up to a 5 V supply. Under it, a graph of the collector voltage and of the voltage lost across the resistor over time. SWITCH view: an N-channel MOSFET with its source on the reference point, and an LED with its resistor between the 5 V supply and the drain.',
     key: [
       'B, C, E: the BJT’s base, collector and emitter',
       'Arrow on the emitter: points out of an NPN transistor',
+      'BASE DRIVE: where the base current, IB, comes in. On this bench CURRENT picks the collector current, and IB is shown as that current ÷ 100: an assumed current gain of 100 (the collector current is 100 times the base current)',
       'G, D, S: the MOSFET’s gate, drain and source',
       'RC: the 1 kΩ collector resistor',
       '+5 V: the supply rail',
       'REF: the circuit’s 0 V reference point, not protective earth',
       'LED: a light-emitting diode, lit while current flows through it',
       'R: the LED’s resistor, which sets the LED’s current',
-      'Solid trace: the collector voltage over time',
+      'Arrow on a wire: the way the current flows (in the AMPLIFIER view, with the collector current beside it)',
+      'Glowing wire: current flows in it, for at least part of each cycle (at CURRENT 0 mA with a signal, only while the wave pushes the current above 0)',
+      'VC trace: the collector voltage over time',
+      'V RC trace: the voltage lost across RC, which is the collector current × 1 kΩ, so it rises while VC falls',
       'Dashed lines: the 5 V top and the 200 mV floor',
     ],
   },
   model:
-    'MODEL: a teaching model of one NPN transistor. You pick its collector current directly (in a real circuit the current into the base sets it), and in this model the collector cannot go below 200 mV. The MOSFET is an ideal switch that is fully on with 5 V on its gate in this model.',
+    'MODEL: a teaching model of one NPN transistor. You pick its collector current directly (in a real circuit the current into the base sets it), and in this model the collector cannot go below 200 mV. IB, the base current, is shown as the collector current ÷ 100: this model assumes a current gain of 100 (the collector current is 100 times the base current); a real transistor’s gain varies from part to part and with temperature. The MOSFET is an ideal switch that is fully on with 5 V on its gate in this model.',
   interaction: {
     kind: 'simulator',
     unit: 'e13_bias',
@@ -152,7 +156,7 @@ export const LESSON_13: ElectronicsLessonDef = {
         id: 'e13_clip_top',
         label: 'Signal at 0 mA: the top flattens',
         caption:
-          'Rested at 0 mA, the current cannot fall any lower, so for half of each cycle the collector stays at 5 V and the top of the wave is flat. The other half dips to 4 V with SIGNAL SMALL, or to 3 V with SIGNAL LARGE.',
+          'Rested at 0 mA, the current cannot fall any lower, so for half of each cycle the collector stays at 5 V and the top of the wave is flat. The other half dips to 4 V with SIGNAL SMALL, or to 3 V with SIGNAL LARGE. The base current cannot fall below zero either, so IB PEAK shows only how far it rises.',
       },
       {
         id: 'e13_clip_bottom',
@@ -261,7 +265,7 @@ export const LESSON_13: ElectronicsLessonDef = {
     {
       id: 't_drawing',
       anchor: 'ew.13.drawing',
-      says: 'This is an NPN transistor stage. Its emitter sits on the reference point (the circuit’s 0 V, zero volts), and a 1 kΩ (kilohm) resistor runs from its collector up to a 5 V supply.',
+      says: 'This is an NPN transistor stage. Its emitter sits on the reference point (the circuit’s 0 V, zero volts), and a 1 kΩ (kilohm) resistor, RC, runs from its collector up to a 5 V supply.',
     },
     {
       id: 't_key',
@@ -271,12 +275,12 @@ export const LESSON_13: ElectronicsLessonDef = {
     {
       id: 't_readouts',
       anchor: 'ew.13.readouts',
-      says: 'The readouts show the collector current in mA (milliamperes) and the collector voltage in V (volts). The trace draws the collector voltage over time.',
+      says: 'IC is the collector current in mA (milliamps), IB the base current in µA (microamps), VC the collector voltage, and V RC the voltage lost across RC. The graph draws VC and V RC over time.',
     },
     {
       id: 't_bias',
       anchor: ['ew.13.current', 'ew.13.signal'],
-      says: 'CURRENT picks the collector current this model uses. SIGNAL adds a sine wave that swings that current up and down around the CURRENT setting.',
+      says: 'CURRENT picks the collector current directly; in a real circuit the current into the base, at BASE DRIVE, sets it. SIGNAL swings that current up and down around the CURRENT setting.',
     },
     {
       id: 't_switch',
@@ -309,9 +313,18 @@ export const LESSON_13: ElectronicsLessonDef = {
       anchor: ['ew.13.current', 'ew.13.readouts'],
       do: 'Tap CURRENT and pick 2.5 mA.',
       notice:
-        'The collector reads 2.5 V: 2.5 mA × 1 kΩ = 2.5 V lost, 2.5 V left. From there it has 2.5 V of room up to 5 V and 2.3 V down to 200 mV.',
-      why: 'This resting point is the bias point. Between cutoff and saturation, the transistor can follow a signal both ways. This middle region is where it amplifies.',
+        'The collector reads 2.5 V: 2.5 mA × 1 kΩ = 2.5 V lost, 2.5 V left. From there it has 2.5 V of room up to 5 V and 2.3 V down to 200 mV. IB, the base current, reads 25 µA.',
+      why: 'This resting point is the bias point. Between cutoff and saturation, a small change in the base current makes a much larger change in the collector current: this middle region is where it amplifies.',
       target: { control: 'current', value: '2_5_ma' },
+    },
+    {
+      id: 'signal_small',
+      anchor: ['ew.13.signal', 'ew.13.readouts'],
+      do: 'Tap SIGNAL and pick SMALL.',
+      notice:
+        'IB SWING reads 10 µA: the base current moves only 10 µA above and below its resting value. Yet HIGH reads 3.5 V and LOW 1.5 V: the collector voltage swings 1 V each side of 2.5 V.',
+      why: 'This is amplifying: a 10 µA change in the base current makes a 1 mA change in the collector current, 100 times larger in this model, and RC turns that 1 mA change into the 1 V swing of the collector voltage.',
+      target: { control: 'signal', value: 'small' },
     },
     {
       id: 'signal_large',
@@ -319,7 +332,7 @@ export const LESSON_13: ElectronicsLessonDef = {
       do: 'Tap SIGNAL and pick LARGE.',
       notice:
         'The collector swings from 500 mV to 4.5 V, 2 V each side of 2.5 V. Both halves of the wave keep their round shape: the wave fits in the room.',
-      why: 'This stage turns the signal upside down: when the current rises, more voltage is lost across the resistor, so the collector voltage falls.',
+      why: 'This stage turns the signal upside down: when the current rises, more voltage is lost across the resistor, so the collector voltage falls. On the graph, V RC (the current × 1 kΩ) peaks just where VC dips.',
       target: { control: 'signal', value: 'large' },
     },
     {

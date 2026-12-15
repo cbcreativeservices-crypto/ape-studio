@@ -10,8 +10,9 @@
  *   NON-INVERTING  dual ±5 V, R1 10 kΩ from the − input to REF, G = 1 + RF ÷ 10 kΩ.
  *   INVERTING      dual ±5 V, input through R1 10 kΩ to the − input, + input
  *                  on REF (0 V), G = −RF ÷ 10 kΩ.
- *   SINGLE SUPPLY  one 5 V rail, REF 2.5 V made inside the circuit,
- *                  non-inverting about REF; output limits 1 V and 4 V.
+ *   SINGLE SUPPLY  one 5 V rail (0 V and +5 V), MID 2.5 V made inside the
+ *                  circuit, non-inverting about MID; output limits 1 V and
+ *                  4 V. Every voltage is still measured from the 0 V rail.
  * INPUT 3 V with SINGLE SUPPLY is the refusal state e14_single_refused at any
  * POWER (the input would swing −500 mV…5.5 V, past both rails): selectable,
  * shown with its alert, every readout NO_READING.
@@ -96,7 +97,7 @@ export function params14(v: BenchValues): OpParams {
 /* ── the scene ─────────────────────────────────────────────────────────── */
 export type Scene14Line = { volts: number; label: string };
 export type Scene14Scope = {
-  /** Seconds, and volts on the scope's own axis (center line = REF). */
+  /** Seconds, and volts on the scope's own axis (0 V at the flags; center line = REF 0 V, or MID 2.5 V in SINGLE SUPPLY). */
   t: readonly number[];
   /** IN: what reaches the op-amp's input (rides on 2.5 V in SINGLE SUPPLY). */
   input: readonly number[];
@@ -108,7 +109,7 @@ export type Scene14Scope = {
   vMin: number;
   vMax: number;
   voltsPerDiv: number;
-  /** The center line: 0 V, or REF 2.5 V in SINGLE SUPPLY. */
+  /** The center line: 0 V, or MID 2.5 V in SINGLE SUPPLY. */
   center: Scene14Line;
   /** The limit lines (±4 V, or 1 V and 4 V). */
   limits: readonly Scene14Line[];
@@ -170,7 +171,7 @@ export type Graph14 = {
  * The scope as drawn: CH1 IN (ink a), CH2 ASKS dashed (ink b: the output the gain asks for), CH3 OUT (ink c), in
  * that order so OUT lies on top of the dashed trace where they agree. Each wave's last point (t = 2 ms) is dropped:
  * the panel spreads its samples evenly over the 10 divisions. 0 V sits at the screen's center (dual), or 2.5
- * divisions below it (SINGLE SUPPLY: the screen's center line is REF 2.5 V). With FEEDBACK OPEN there is no
+ * divisions below it (SINGLE SUPPLY: the screen's center line is MID 2.5 V). With FEEDBACK OPEN there is no
  * dashed trace. An ask past the glass (12 V peak at a gain of 4) runs flat along the edge, and the panel itself
  * says that channel is off screen; the ASKS PK readout carries the number.
  */
@@ -186,7 +187,7 @@ function scopePanel14(sc: Scene14Scope, single: boolean, refL: string): ScopePan
     ...(dashed ? { dashed } : null),
   });
   const traces = [tr('in', 'CH1 IN', sc.input, 'a'), ...(sc.demand ? [tr('asks', 'CH2 ASKS', sc.demand, 'b', true)] : []), tr('out', 'CH3 OUT', sc.output, 'c')];
-  return { traces, timePerDiv: sc.tEndS / 10, ...(single ? { caption: `Center line: REF ${refL}` } : null) };
+  return { traces, timePerDiv: sc.tEndS / 10, ...(single ? { caption: `Center line: MID ${refL}` } : null) };
 }
 
 /**
@@ -229,12 +230,14 @@ export function refusalGraph14(t: readonly number[], asked: readonly number[], f
  * One op-amp U at (10, 3), + input on top: + (8, 2), − (8, 4), output (12, 3), rails (10, 2) and (10, 4) wired up
  * and down to their terminals. The output runs right to the OUT terminal; the feedback wire leaves it at (13, 3),
  * comes down and back left through RF on the row y 7 (clear of the − rail's terminal) to the − input's node. R1 sits at the − input:
- *   NON-INVERTING / SINGLE SUPPLY  the IN terminal feeds the + input along the top row; R1 runs from the − node
- *     to REF (left of the op-amp).
+ *   NON-INVERTING  the IN terminal feeds the + input along the top row; R1 runs from the − node to REF (left of
+ *     the op-amp).
  *   INVERTING  the IN terminal feeds R1 into the − node; the + input's short wire ends on REF.
+ *   SINGLE SUPPLY  (FX5) the rails read +5 V and 0 V, and every voltage is measured from the 0 V rail. IN feeds the
+ *     coupling capacitor C, then the + input; RB holds the + input at MID 2.5 V (the point the circuit makes halfway
+ *     up the rail), and R1 runs from the − node down to the same MID node. No REF symbol is drawn here.
  * FEEDBACK OPEN draws the feedback wire broken (a gap with two red ticks). With the power on and the setup allowed
- * the signal's wires are live. SINGLE SUPPLY: the rails read +5 V and 0 V, and REF is tagged 2.5 V (the reference
- * made inside the circuit). Every REF symbol is the one reference node.
+ * the signal's wires are live. Every REF symbol is the one reference node.
  */
 export function opampSheet(s: { circuit: Scene14['circuit']; rfValue: string; r1Value: string; plusRail: string; minusRail: string; refVolts: string | null; open: boolean; live: boolean }): Sheet {
   const look = s.live ? ('live' as const) : undefined;
@@ -264,6 +267,24 @@ export function opampSheet(s: { circuit: Scene14['circuit']; rfValue: string; r1
       { id: 'w_n', net: 'minus', pts: [{ x: 5, y: 4 }, { x: 8, y: 4 }], look },
       { id: 'w_p', net: 'ref', pts: [{ x: 8, y: 2 }, { x: 7, y: 2 }] },
     );
+  } else if (s.circuit === 'single_supply') {
+    // FX5 (EX-D-006, CG-3-025): one story for SINGLE SUPPLY. Every voltage is measured from the 0 V rail. The
+    // circuit makes MID, a point 2.5 V above it; the coupling capacitor C passes the generator's signal and blocks
+    // its DC level, and RB holds the + input at MID, so the input rides on 2.5 V. R1 runs from the − input to MID.
+    parts.push(
+      { id: 'in', kind: 'terminal', at: { x: 1, y: 2 }, name: 'IN' },
+      { id: 'c', kind: 'capacitor', at: { x: 3, y: 2 }, name: 'C' },
+      { id: 'rb', kind: 'resistor', at: { x: 5, y: 3 }, rot: 90, name: 'RB' },
+      { id: 'r1', kind: 'resistor', at: { x: 6, y: 6 }, name: 'R1', value: s.r1Value },
+      { id: 'mid', kind: 'terminal', at: { x: 2, y: 6 }, name: `MID ${s.refVolts ?? ''}`.trim() },
+    );
+    wires.push(
+      { id: 'w_in', net: 'in', pts: [{ x: 1, y: 2 }, { x: 2, y: 2 }], look },
+      { id: 'w_p', net: 'plus', pts: [{ x: 4, y: 2 }, { x: 8, y: 2 }], look },
+      { id: 'w_rb', net: 'mid', pts: [{ x: 5, y: 4 }, { x: 5, y: 6 }] },
+      { id: 'w_mid', net: 'mid', pts: [{ x: 5, y: 6 }, { x: 2, y: 6 }] },
+      { id: 'w_n', net: 'minus', pts: [{ x: 7, y: 4 }, { x: 8, y: 4 }], look },
+    );
   } else {
     parts.push(
       { id: 'in', kind: 'terminal', at: { x: 1, y: 2 }, name: 'IN' },
@@ -275,17 +296,18 @@ export function opampSheet(s: { circuit: Scene14['circuit']; rfValue: string; r1
       { id: 'w_n', net: 'minus', pts: [{ x: 5, y: 4 }, { x: 8, y: 4 }], look },
       { id: 'w_r1', net: 'ref', pts: [{ x: 3, y: 4 }, { x: 2, y: 4 }] },
     );
-    if (s.refVolts) tags.push({ at: { x: 2, y: 4 }, text: s.refVolts, kind: 'volts', side: 'left' });
   }
   return { cols: 16, rows: 8, parts, wires, tags };
 }
 
 export type Model14 = { states: string[]; refused?: boolean; bezel: BezelItem[]; summary: string; keyHere?: boolean[]; scene: Scene14 };
 
-/* KEY lines: triangle, + and −, rails, RF, R1, REF, IN trace, dashed trace, OUT trace, the refusal graph. */
-const KEY_ALL = [true, true, true, true, true, true, true, true, true, false];
-const KEY_OPEN = [true, true, true, true, true, true, true, false, true, false];
-const KEY_REFUSED = [true, true, true, true, true, true, false, false, false, true];
+/* KEY lines: triangle, + and −, rails, RF, R1, REF, MID, C and RB, glowing wire, IN trace, dashed ASKS trace, OUT
+ * trace, the scope's 0 V flags, the refusal graph. REF is drawn on the dual-rail sheets; MID, C and RB on the SINGLE
+ * SUPPLY sheet (FX5, EX-D-006 / CG-3-025); the glow while the signal's wires are live (CG-3-021). */
+function keyFor(k: { single: boolean; scope: boolean; asks: boolean; live: boolean }): boolean[] {
+  return [true, true, true, true, true, !k.single, k.single, k.single, k.live, k.scope, k.scope && k.asks, k.scope, k.scope, !k.scope];
+}
 
 const CIRCUIT_WORDS: Readonly<Record<string, string>> = {
   non_inverting: 'NON-INVERTING',
@@ -363,7 +385,7 @@ function model14Raw(v: BenchValues): Model14Raw {
         { k: 'OUT PK', v: NO_READING, vA11y: 'no reading' },
       ],
       summary: `SINGLE SUPPLY with INPUT 3 volts peak, power ${on ? 'on' : 'off'}: the bench refused that pairing, so no reading is shown. Riding on 2.5 volts, the input would swing from ${say(askedLo)} to ${say(askedHi)}, past both ends of the 5 volt supply. With INPUT 500 millivolts it swings from ${say(fmtVolts(fits.low))} to ${say(fmtVolts(fits.high))}.`,
-      keyHere: KEY_REFUSED,
+      keyHere: keyFor({ single: true, scope: false, asks: false, live: false }),
       scene: {
         ...base,
         refused: true,
@@ -397,15 +419,21 @@ function model14Raw(v: BenchValues): Model14Raw {
   if (!on) {
     const flat = w.t.map(() => 0);
     const zero = fmtVolts(0);
+    // FX5 round 4 (WK2-B-14-01): with the feedback path open the resistors set no gain, so the middle cell says the
+    // loop is open instead of printing the gain they would set once it is connected again.
+    const open = feedback === 'open';
     return {
-      states: ['e14_off'],
+      // FX5 round 5 (WK3-B-14-01): the visible caption must say the loop is open, so FEEDBACK OPEN gets its own state.
+      states: [open ? 'e14_off_open' : 'e14_off'],
       bezel: [
         { k: 'IN PK', v: zero, vA11y: `the input is flat at ${say(zero)}` },
-        { k: 'GAIN', v: gainL, vA11y: `the resistors set a gain of ${say(gainL)}` },
+        open
+          ? { k: 'FEEDBACK', v: 'OPEN', vA11y: 'the feedback path is open, so the resistors set no gain' }
+          : { k: 'GAIN', v: gainL, vA11y: `the resistors set a gain of ${say(gainL)}` },
         { k: 'OUT PK', v: zero, vA11y: `the output is flat at ${say(zero)}` },
       ],
-      summary: `${circuitWords}, power off: every trace lies flat at 0 volts, and the circuit can be changed. The resistors set a gain of ${say(gainL)}.`,
-      keyHere: KEY_ALL,
+      summary: `${circuitWords}, power off: every trace lies flat at 0 volts, and the circuit can be changed. ${open ? 'The feedback path is open, so the resistors set no gain until FEEDBACK is CONNECTED again.' : `The resistors set a gain of ${say(gainL)}.`}`,
+      keyHere: keyFor({ single, scope: true, asks: true, live: false }),
       scene: {
         ...base,
         refused: false,
@@ -444,7 +472,7 @@ function model14Raw(v: BenchValues): Model14Raw {
         { k: 'FLIPS AT', kNarrow: 'FLIP', v: refL, vA11y: `the output flips each time the input crosses ${say(refL)}` },
       ],
       summary: `${circuitWords}, power on, FEEDBACK OPEN: with ${say(inL)} peak in, the output no longer follows the input. It sits at ${say(outHiL)} or ${say(outLoL)} and flips each time the input crosses ${say(refL)}.`,
-      keyHere: KEY_OPEN,
+      keyHere: keyFor({ single, scope: true, asks: false, live: true }),
       scene: {
         ...base,
         refused: false,
@@ -493,7 +521,7 @@ function model14Raw(v: BenchValues): Model14Raw {
       { k: 'OUT PK', v: outL, vA11y: `${say(outL)} peak out${inverted ? ', upside down' : ''}` },
     ],
     summary: `${circuitWords}, power on, gain ${say(gainL)}: with ${say(inL)} peak in, ${outWords}.${clipWords}`,
-    keyHere: KEY_ALL,
+    keyHere: keyFor({ single, scope: true, asks: true, live: true }),
     scene: {
       ...base,
       refused: false,

@@ -9,7 +9,10 @@
  *     Vcc 5 V, collector resistor Rc 1 kΩ, emitter at 0 V.
  *     The model takes the collector current Ic as GIVEN (the page selects it).
  *     It does NOT claim that a real collector current is independent of base
- *     drive, current gain or temperature: base drive is not modeled at all.
+ *     drive, current gain or temperature. The base current is only SHOWN, as
+ *     Ic ÷ CE_CURRENT_GAIN (an assumed current gain of 100, FX5 CG-3-018), so
+ *     the page can show a small base current setting a 100 times larger
+ *     collector current; it never sets anything.
  *       Vc = Vcc − Ic × Rc, clamped at the assumed saturation voltage 0.2 V.
  *       Ic 0 / 2.5 / 4.8 mA → Vc 5 / 2.5 / 0.2 V.
  *     Regions: 'cutoff' (Ic = 0, Vc = Vcc), 'active' (between), 'saturation'
@@ -77,6 +80,12 @@ export const CE_BIAS_POSITIONS_A = [0.001, CE_CENTERED_BIAS_A, 0.004] as const;
 export const CE_SWING_POSITIONS_A = [0.0005, 0.001, 0.002, 0.003] as const;
 export const CE_SWING_MAX_A = 0.005;
 export const CE_FREQ_RANGE = { min: 20, max: 20_000 } as const;
+/** Collector current ÷ base current. Assumed for this model: real parts vary widely, from part to part and with temperature. */
+export const CE_CURRENT_GAIN = 100;
+/** The base current this model SHOWS for a collector current (Ic ÷ the assumed current gain). Display only. */
+export function baseCurrentFor(icAmps: number): number {
+  return icAmps / CE_CURRENT_GAIN;
+}
 
 export const CE_MODEL_NOTE =
   'MODEL: the collector current is set directly and the transistor is fully on at an assumed 0.2 V. A real transistor’s current depends on its base drive, its current gain and its temperature.';

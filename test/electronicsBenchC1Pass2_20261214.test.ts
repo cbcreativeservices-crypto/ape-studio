@@ -488,6 +488,8 @@ function doOf(l: Lesson, s: AnyRec): [string, string | number] {
 /** NOTICE numbers that belong to another setting the line names (rule 73 comparisons). */
 const ELSEWHERE: Record<string, string[]> = {
   'ew.08.load_100k': ['500 mV'], // "against 500 mV with LOAD 10 kΩ"
+  'ew.08.taper_log': ['500 mV'], // FX3 CG-2-030: "from 500 mV on LINEAR"
+  'ew.10.freq_100': ['62.83 Ω', '1 kHz', '15.92 mA'], // FX3 CG-2-030: the 1 kHz numbers, named as such
 };
 
 describe('4. the walk, both ways (rule 69)', () => {
@@ -638,7 +640,7 @@ describe('5. the screen guides', () => {
     assert.deepEqual([b(m9({ power: 'on', coupling: 'open' }), 'DC').v, b(m9({ power: 'on', coupling: 'open' }), 'SIGNAL').v], ['0 V', '0 V']);
     const m10 = (v: V) => M10.model10({ ...M10.START_10, ...v });
     const open = m10({ power: 'on', part: 'transformer', load: 'open' });
-    assert.deepEqual([b(open, 'SEC').v, b(open, 'PRI').sub, b(open, 'Z IN').v], ['500 mV', '0 mA', '—']);
+    assert.deepEqual([b(open, 'SEC').v, b(open, 'PRI').sub, b(open, 'Z IN').v], ['500 mV', '0 µA', '—']);
   });
 });
 

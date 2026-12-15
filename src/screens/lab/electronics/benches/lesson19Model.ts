@@ -12,6 +12,7 @@
  *   e19_ohms_refused  TOOL Ω with POWER ON (whichever was set last), first, `refused: true`.
  *   e19_a_found … e19_f_found  exactly at the header's TASK conditions.
  *   e19_return_c2     SHOW RETURN PATH with C2 selected, on a board that has C2 (not E).
+ *   e19_return_open   SHOW RETURN PATH for a part whose loop a crack leaves open (board D, TP3): no loop is drawn.
  *   e19_good          BOARD C.
  *   e19_fault_search  any other board while its found state is not true (the general state the
  *                     lead's rule E2 asks for: its caption quotes no number), so `states` is never empty.
@@ -78,7 +79,7 @@ import {
 } from '../engine/board.ts';
 import { NO_READING, fmtVolts } from '../engine/fmt.ts';
 import type { Part } from '../engine/network.ts';
-import type { BandColor } from '../engine/resistors.ts';
+import { BAND_COLORS, type BandColor } from '../engine/resistors.ts';
 import { DRAWING_MIN_H_19, STRIP_MIN_H_19, sheet19 } from './lesson19Layout.ts';
 import { NARROW_PANEL_W, PHONE_PANEL_W } from '../art/panels/geometry.ts';
 
@@ -338,10 +339,19 @@ const U1_PINS_ON: Readonly<Record<string, string[]>> = (() => {
 /** U1's pins in the strip's short words (the KEY's own words for this board's pin map). */
 const PIN_WORDS: Readonly<Record<DesignNet, string>> = { IN: 'IN', IN_P: '+ input', IN_N: '− input', BIAS: 'bias', AMP_OUT: 'output', OUT: 'OUT', '+9V': '+9 V', '0V': '0 V' };
 
-function calloutFor(part: string): { title: string; joins: string[] } {
+/** A resistor's bands in words, as fitted on this board ("brown, black, yellow, gold"): the board never relies on
+ *  color alone (review EX-E-016, FX6 2026-12-15). */
+function bandWords(board: BoardId, part: string): string | null {
+  const bands = bandsOf(board, part);
+  if (!bands) return null;
+  return bands.map((b) => (BAND_COLORS.find((c) => c.id === b)?.label ?? b).toLowerCase()).join(', ');
+}
+
+function calloutFor(part: string, board: BoardId): { title: string; joins: string[] } {
   const p = PARTS.find((x) => x.id === part)!;
   const value = listValueText(part);
   const title = value ? `${part} ${value}` : part;
+  const bands = bandWords(board, part);
   if (part === 'U1') {
     const pins = Object.entries(U1_PIN_MAP)
       .filter(([, n]) => n)
@@ -355,7 +365,7 @@ function calloutFor(part: string): { title: string; joins: string[] } {
     const pins = U1_PINS_ON[net] ?? [];
     return pins.length ? `${NET_WORDS[net]}, U1 pin ${pins.join(', ')}` : NET_WORDS[net];
   });
-  return { title, joins };
+  return { title, joins: bands ? [...joins, bands] : joins };
 }
 
 function readingText(r: BoardReading | { ok: false }): string {
@@ -385,6 +395,9 @@ export function model19(v: BenchValues): Model19 {
   const reading = boardReading({ board, tool, spot, powered });
   const refused = !reading.ok && (reading.reason === 'ohms_on_powered' || reading.reason === 'power_on_with_ohms');
   const ref = boardReading({ board: 'c', tool, spot, powered });
+  // The return loop, as the real board carries it: a loop a crack leaves open carries no current, so none is lit
+  // (review WK3-C-19-01, FX6 round 5: the loop was drawn round board D through TP3's cracked track).
+  const loop = show === 'return_path' ? boardReturn(board, spot) : null;
 
   /* states */
   const states: string[] = [];
@@ -398,6 +411,7 @@ export function model19(v: BenchValues): Model19 {
     if (board === 'e' && spot === 'c2' && tool === 'scope' && powered) states.push('e19_e_found');
     if (board === 'f' && spot === 'c3' && tool === 'ohms' && off) states.push('e19_f_found');
     if (show === 'return_path' && spot === 'c2' && isFitted(board, 'C2')) states.push('e19_return_c2');
+    if (loop && !loop.complete) states.push('e19_return_open');
   }
   if (board === 'c') states.push('e19_good');
   else if (!states.some((s) => s.endsWith('_found'))) states.push('e19_fault_search');
@@ -485,9 +499,9 @@ export function model19(v: BenchValues): Model19 {
       planeLit: lit.plane,
       bridgeLit: lit.bridge,
       stopsAt: stopNode ? { node: stopNode, at: crack.pts[stopNode === 'K1' ? 0 : crack.pts.length - 1]! } : null,
-      callout: calloutFor(lit.part),
+      callout: calloutFor(lit.part, board),
     },
-    returnPath: show === 'return_path' ? boardReturn(board, spot) : null,
+    returnPath: loop && loop.complete ? loop : null,
     faults,
     schematic: {
       parts: designCircuit(false).parts,
@@ -536,7 +550,8 @@ export function model19(v: BenchValues): Model19 {
     onBoard, // via
     onBoard && layer === 'bottom', // 0 V plane
     true, // bright outline: selected
-    show === 'return_path', // bright loop: return path
+    !!loop && loop.complete, // bright loop: return path (none for a loop a crack leaves open)
+    (onBoard && layer === 'top') || lit.part === 'R3', // R3's bands (on the top layer, and in R3's callout)
     onBoard && layer === 'bottom', // BOTTOM LAYER seen through the board
   ];
 
@@ -545,7 +560,11 @@ export function model19(v: BenchValues): Model19 {
   const c = scene.selected.callout;
   const litSaid = `${c.title} is selected; it joins ${c.joins.join('; ')}.${stopNode && view === 'board' ? ' Its light stops at a crack in the bottom track.' : ''}`;
   const rp = scene.returnPath;
-  const rpSaid = rp ? ` The return loop runs ${rp.words}${rp.complete ? '.' : ', and it is broken at a crack.'}` : '';
+  const rpSaid = rp
+    ? ` The return loop runs ${rp.words}.`
+    : loop
+      ? ' The crack leaves this part’s return loop open: no current can flow round it, so no return path is lit.'
+      : '';
   const faultSaid = faults.length ? ` On this ${layer} layer you can see ${faults[0]!.where}.` : '';
   const toolSaid =
     tool === 'off'

@@ -54,7 +54,7 @@ const FINISH_10: GuideFinish = {
     mH: 'millihenry',
     PRI: 'primary',
     SEC: 'secondary',
-    RL: 'load',
+    RL: 'load resistance',
     RMS: 'root mean square',
     'Z IN': 'input impedance',
     Ω: 'ohms',
@@ -117,7 +117,7 @@ export const GUIDE_10: EwGuide = {
     changes: [
       'A coil opposes change: REACTANCE grows with frequency, so I falls as FREQ rises.',
       'A 2:1 transformer halves the voltage and doubles the current; power in equals power out.',
-      'On STEADY DC nothing changes after switch-on, so SEC reads 0 V and the current limit holds the primary current.',
+      'On STEADY DC the current stops changing after switch-on, so SEC reads 0 V; the current limit holds the primary current, and this ideal bench shows no reading for PRI.',
     ],
     teaches: [
       'An inductor’s reactance is 2π × frequency × inductance.',

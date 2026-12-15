@@ -90,13 +90,28 @@
  *   5. one cable letter read at ALL SIX cable positions with meter ∈ {ohm, beep}
  *      and red_lead=v_jack (flex either way), AND the same letter read at
  *      cable_1_1, cable_2_2 and cable_3_3 with flex=on (the intro asks for both).
- *   POWER OFF moments: the guide needs none (START is off). Task item 1 after
- *   the guide needs one (POWER OFF to take the meter out of the loop).
- *   The guide covers items 2, 3 and 4; items 1 and 5 are free work the intro
- *   names (seven guide steps cannot hold all five).
+ *   POWER OFF moments: the guide turns POWER ON for the 5 V reading and OFF
+ *   again before the probes move and Ω is picked.
+ *   The guide covers items 1 to 4 and the cable test (cable A: pin 2
+ *   through, pins 2 and 3 joined, a bridge; cable C: 2 TO 3 apart, 3 TO 3
+ *   through, then OL with FLEX ON): 16 steps, the lesson's budget (review
+ *   FX-2 round 2, 2026-12-15). The rest of item 5 is free work the intro
+ *   names.
+ *   CABLE and FLEX are locked while PROBES is on the loop, PARALLEL R2 while
+ *   PROBES is on the cable: each changes nothing there (D75).
  *
+ * KEEP for v_dc:         power=off, red_lead=v_jack, probes=across_resistor
+ * KEEP for probes_source: power=off, red_lead=v_jack, meter=v_dc
+ * KEEP for power_on_5v:  red_lead=v_jack, meter=v_dc, probes=across_source
+ * KEEP for power_off_5v: red_lead=v_jack, meter=v_dc, probes=across_source
+ * KEEP for probes_r1:    power=off, red_lead=v_jack, meter=v_dc
  * KEEP for ohm_with_r2:   power=off, red_lead=v_jack, probes=across_resistor, parallel=in
  * KEEP for r2_out:        power=off, red_lead=v_jack, probes=across_resistor, meter=ohm
+ * KEEP for cable_2_to_2:  power=off, red_lead=v_jack, meter=ohm, cable=a
+ * KEEP for cable_2_to_3:  power=off, red_lead=v_jack, meter=ohm, cable=a
+ * KEEP for cable_c:      red_lead=v_jack, meter=ohm, probes=cable_2_3
+ * KEEP for cable_3_to_3:  red_lead=v_jack, meter=ohm, cable=c, flex=off
+ * KEEP for flex_on:      red_lead=v_jack, meter=ohm, cable=c, probes=cable_3_3
  * KEEP for meter_into_loop: power=off, red_lead=v_jack, meter=ohm
  * KEEP for pick_a_dc:     power=off, red_lead=v_jack, probes=in_series
  * KEEP for red_to_a:      power=off, probes=in_series, meter=a_dc
@@ -113,27 +128,27 @@ export const LESSON_05: ElectronicsLessonDef = {
   section: 'B',
   title: 'The digital multimeter and cable testing',
   purpose:
-    'A digital multimeter is one meter that measures volts, amperes and ohms, and its number is true only when its mode, its jack and its probe points fit the question. You’ll see why voltage is read across two points, current through the loop, and resistance only with the power off, and how the same meter tests a microphone cable.',
+    'A digital multimeter is one meter that measures volts, amps and ohms, and its number is true only when its mode, its jack and its probe points fit the question. You’ll see why voltage is read across two points, current through the loop, and resistance only with the power off, and how the same meter tests a microphone cable.',
   points: [
     'Three settings must match the job: the mode on the dial, the jack the red lead sits in, and the two points the probes touch. The black lead stays in COM (the common jack). Many meters pick their own range (autoranging); a manual meter needs a range above the value you expect.',
     'Voltage is read across two points, with the meter beside the part. On V DC (volts of direct current, DC: current that flows one way) a real meter has a very high input resistance, about 10 MΩ (10 million ohms) on many meters, so it barely changes the circuit. With the red lead on the + terminal of a 5 V source it reads 5 V; with the leads swapped it reads −5 V.',
     'Current is read in series: the loop is opened and the meter becomes part of it, with the red lead in the A JACK. The A JACK path has almost no resistance, so it never goes across a source. It still adds a little resistance, and the small voltage it drops, the burden voltage, lowers the current slightly.',
     'Resistance (Ω) and continuity (BEEP: a beep when two points are joined) are read with the power off, because the meter sends its own small test current. A reading taken in a circuit includes every path in parallel with the part: a 1 kΩ resistor with a second 1 kΩ across it reads 500 Ω.',
-    'OL on the screen means the value is beyond what the meter can show on that setting. On Ω it usually means an open path (no connection). It can also mean over the range: a 1 kΩ resistor reads OL in BEEP mode, though nothing is open.',
-    'A cable is tested with both ends connected to nothing. On an XLR cable (the three-pin microphone cable), pin 1 is the shield (the braid or foil around the other wires) and pins 2 and 3 are the signal pair. A full test checks each pin end to end and checks that no two pins are joined. It says nothing about how well the shield blocks interference.',
+    'OL on the screen means the value is beyond what the meter can show on that setting. On Ω it usually means an open path (no connection). It can also mean over the range: a 1 kΩ resistor reads OL in this meter’s BEEP mode, though nothing is open.',
+    'A cable is tested with both ends connected to nothing. On an XLR cable (the three-pin microphone cable), pin 1 is the shield (the braid or foil around the other wires), pin 2 carries signal + and pin 3 carries signal −. A cable with pins 2 and 3 crossed still passes sound, but with its polarity flipped: the wave comes out upside down. A full test checks each pin end to end and checks that no two pins are joined. It says nothing about how well the shield blocks interference (unwanted noise picked up from outside).',
   ],
   figure: {
     caption:
       'The loop from Lesson 2: a 5 V source, a switch and R1 (1 kΩ), with R2 (a second 1 kΩ) that can be clipped across R1. The meter’s red and black leads go where PROBES puts them. On a CABLE position the drawing shows an XLR cable instead, connected to nothing, each plug drawn from its face so the pin numbers read as printed on it. The meter is drawn under the loop or the cable.',
     key: [
-      'Battery symbol: the 5 V DC source; the longer plate is its + terminal',
+      'Circle with + and −: the 5 V DC source',
       '+ and −: the source’s two terminals',
       'Switch symbol: the loop switch; open when POWER is OFF, closed when POWER is ON',
       'Zigzag: a resistor',
       'R1: the 1 kΩ resistor in the loop',
-      'R2: the second 1 kΩ resistor; drawn dashed when PARALLEL R2 is OUT',
-      'Dot: a joined connection',
-      'Gap with red ticks: the loop opened at one place, so the current must pass through the meter to get across',
+      'R2: the second 1 kΩ resistor; drawn dim, with its leads dashed, when PARALLEL R2 is OUT',
+      'Dot: a junction, where wires are joined',
+      'Break with red ticks: the loop opened at one place, so the current must pass through the meter to get across',
       'Meter: the multimeter, its screen above three jacks',
       'COM: the common jack, where the black lead stays',
       'VΩ: the jack for volts, ohms and BEEP',
@@ -142,7 +157,7 @@ export const LESSON_05: ElectronicsLessonDef = {
       'BLACK: the black lead',
       'XLR plug: one end of the cable, drawn from its face; MALE has pins, FEMALE has sockets',
       'NEAR and FAR: the cable’s two ends',
-      '1, 2, 3: the XLR pin numbers; 1 is the shield, 2 and 3 the signal pair',
+      '1, 2, 3: the XLR pin numbers; 1 is the shield, 2 the signal +, 3 the signal −',
       'OL: the value is beyond what the meter can show on that setting',
     ],
   },
@@ -152,10 +167,10 @@ export const LESSON_05: ElectronicsLessonDef = {
     kind: 'simulator',
     unit: 'e05_measure',
     intro:
-      'This bench has two parts. On the loop, measure 5 V across the source, 5 mA through the loop, 1 kΩ for R1 alone and 500 Ω with R2 clipped across R1. On the cable, pick one of the five cables and read all six pin positions, then read them again with FLEX ON. The bench starts with POWER OFF and R2 clipped across R1. The cable lies apart from the loop, connected to nothing, so POWER never reaches it. If a setting would short the source or give a false number, the meter shows no number and the alert says why and what to do instead.',
+      'This bench has two parts. On the loop, measure 5 V across the source, 5 mA through the loop, 1 kΩ for R1 alone and 500 Ω with R2 clipped across R1. The bench starts with POWER OFF and R2 clipped across R1.\n\nOn the cable, move PROBES to a CABLE position first: CABLE and FLEX work only there. Pick one of the five cables and read all six pin positions, then read them again with FLEX ON. The cable lies apart from the loop, connected to nothing, so POWER never reaches it.\n\nIf a setting would short the source or give a false number, the meter shows no number and the alert says why and what to do instead.',
     controls: [
       { id: 'power', label: 'POWER', range: 'OFF / ON', note: 'ON turns the 5 V source on and closes the loop switch; OFF turns the source off and opens the switch.' },
-      { id: 'meter', label: 'METER', range: 'OFF / V DC / A DC / Ω / BEEP', note: 'The dial: DC volts, DC amperes, ohms, or the BEEP test for a joined path.' },
+      { id: 'meter', label: 'METER', range: 'OFF / V DC / A DC / Ω / BEEP', note: 'The dial: DC volts, DC amps, ohms, or the BEEP test for a joined path.' },
       { id: 'red_lead', label: 'RED LEAD', range: 'VΩ JACK / A JACK', note: 'The jack the red lead plugs into: VΩ for volts, ohms and BEEP, A for current.' },
       {
         id: 'probes',
@@ -164,9 +179,9 @@ export const LESSON_05: ElectronicsLessonDef = {
           'ACROSS SOURCE / ACROSS RESISTOR / IN SERIES / CABLE 1 TO 1 / CABLE 2 TO 2 / CABLE 3 TO 3 / CABLE 1 TO 2 / CABLE 1 TO 3 / CABLE 2 TO 3',
         note: 'Where the probe tips touch. On the cable, the first number is the pin at the near end and the second is the pin at the far end.',
       },
-      { id: 'parallel', label: 'PARALLEL R2', range: 'OUT / IN', note: 'Clips R2, a second 1 kΩ resistor, across R1, or takes it off.' },
-      { id: 'cable', label: 'CABLE', range: 'A / B / C / D / E', note: 'Picks which XLR cable lies on the bench. One is good; each of the others has one fault.' },
-      { id: 'flex', label: 'FLEX', range: 'OFF / ON', note: 'ON bends the cable along its length while the probes stay on its pins.' },
+      { id: 'parallel', label: 'PARALLEL R2', range: 'OUT / IN', note: 'Clips R2, a second 1 kΩ resistor, across R1, or takes it off. It works while PROBES is on the loop.' },
+      { id: 'cable', label: 'CABLE', range: 'A / B / C / D / E', note: 'Picks which XLR cable lies on the bench. One is good; each of the others has one fault. It works while PROBES is on a CABLE position.' },
+      { id: 'flex', label: 'FLEX', range: 'OFF / ON', note: 'ON bends the cable along its length while the probes stay on its pins. It works while PROBES is on a CABLE position.' },
     ],
     states: [
       {
@@ -178,13 +193,13 @@ export const LESSON_05: ElectronicsLessonDef = {
         id: 'e05_v_source',
         label: '5 V across the source',
         caption:
-          'The meter reads 5 V across the source: the red lead is on the + terminal and the black lead on the − terminal. With the leads the other way round it would read −5 V. The minus sign means the red lead is on the lower point.',
+          'The meter reads 5 V across the source: the red lead is on the + terminal and the black lead on the − terminal. With the leads the other way round it would read −5 V. The minus sign means the red lead is on the point at the lower voltage.',
       },
       {
         id: 'e05_v_resistor',
         label: '5 V across R1',
         caption:
-          'The meter reads 5 V across R1, the same 5 V as across the source. R1 is the only part in the loop, so the whole source voltage is across R1. With R2 clipped across R1, R2 has the same 5 V.',
+          'The meter reads 5 V across R1, the same 5 V as across the source. The closed switch and the wires have no resistance, so nothing else in the loop takes a share of the voltage: the whole source voltage is across R1. With R2 clipped across R1, R2 has the same 5 V.',
       },
       {
         id: 'e05_v_off',
@@ -247,7 +262,7 @@ export const LESSON_05: ElectronicsLessonDef = {
       {
         id: 'e05_ohm_source',
         label: 'Ω across the source',
-        caption: 'No number. Ω and BEEP are for parts and wires, and a source is not read with Ω, even when it is off. Move PROBES to ACROSS RESISTOR to read R1.',
+        caption: 'No number. Ω and BEEP are for parts and wires. A source is not read with Ω, even when it is off: a real source, such as a battery or a supply with charge left inside it, can still hold a voltage of its own, which upsets the meter’s test current and gives a false number. Move PROBES to ACROSS RESISTOR to read R1.',
       },
       {
         id: 'e05_short',
@@ -274,7 +289,7 @@ export const LESSON_05: ElectronicsLessonDef = {
         id: 'e05_cable_through',
         label: 'Cable: pin reads through',
         caption:
-          'The pin reads 0 Ω on Ω, or BEEP on BEEP: one whole wire joins this pin at the near end to the same pin at the far end.',
+          'The pin reads 0 Ω on Ω, or BEEP on BEEP: one whole wire joins this pin at the near end to the same pin at the far end. A real cable, read with the meter’s own leads, shows a few tenths of an ohm.',
       },
       {
         id: 'e05_cable_open',
@@ -310,21 +325,21 @@ export const LESSON_05: ElectronicsLessonDef = {
     {
       id: 'e05_q1',
       prompt:
-        'The meter is on A DC with the red lead in the A JACK. With POWER ON, someone moves the probes across the 5 V source. What does the bench do?',
+        'The meter is on A DC with the red lead in the A JACK and the probes across the 5 V source, with POWER OFF. Someone turns POWER ON. What does the bench do?',
       choices: [
         {
           id: 'a_reads_5v',
-          text: 'It reads 5 V, because the meter measures whatever is between the probes.',
+          text: 'It reads 5 V, because the meter shows whatever is between the probes.',
           why: 'A DC with the red lead in the A JACK is a current setting. The A JACK path has almost no resistance, so across a source it makes a short circuit, not a voltage reading.',
         },
         {
           id: 'b_refuses',
-          text: 'It refuses: the A JACK path has almost no resistance, so across the source it would short the source.',
-          why: 'Right. Current is read with the meter in series, inside the loop. Across a source the A JACK makes a short circuit that can blow the meter’s fuse or damage the meter and the source.',
+          text: 'It refuses, because the A JACK would short the source.',
+          why: 'Right. The A JACK path has almost no resistance, so across the source it makes a short circuit that can blow the meter’s fuse or damage the meter and the source. Current is read with the meter in series, inside the loop.',
         },
         {
           id: 'c_reads_5ma',
-          text: 'It reads 5 mA, the loop’s current.',
+          text: 'It reads 5 mA, because 5 V divided by R1’s 1 kΩ is 5 mA.',
           why: 'The loop’s 5 mA passes through the meter only when the meter is inside the loop, in series. Across the source the meter would carry a short circuit’s current instead.',
         },
       ],
@@ -336,18 +351,18 @@ export const LESSON_05: ElectronicsLessonDef = {
       choices: [
         {
           id: 'a_faulty',
-          text: 'R1 is faulty and has lost half its value.',
+          text: 'R1 is faulty: it has lost half of its marked 1 kΩ value.',
           why: 'Not proven. R2, a second 1 kΩ, is clipped across R1 and the meter’s test current flows through both. Take R2 out before you judge R1.',
         },
         {
           id: 'b_needs_power',
-          text: 'The meter needs POWER ON to read resistance correctly.',
+          text: 'The meter needs POWER ON before it can read a resistance correctly.',
           why: 'Resistance is read with the power off. The meter supplies its own small test current; power in the circuit gives a false number and can damage the meter.',
         },
         {
           id: 'c_parallel',
-          text: 'R2 sits across R1, so the meter measures both paths together: two 1 kΩ resistors in parallel make 500 Ω.',
-          why: 'Right. A reading taken in a circuit includes every path in parallel with the part. With R2 out, R1 reads 1 kΩ.',
+          text: 'R2 is clipped across R1, and the meter reads both together.',
+          why: 'Right. A reading taken in a circuit includes every path in parallel with the part: two 1 kΩ resistors in parallel make 500 Ω. With R2 out, R1 reads 1 kΩ.',
         },
       ],
       correctId: 'c_parallel',
@@ -359,17 +374,17 @@ export const LESSON_05: ElectronicsLessonDef = {
       choices: [
         {
           id: 'a_swapped',
-          text: 'Pins 2 and 3 are swapped: the wire from pin 2 at the near end arrives at pin 3 at the far end.',
-          why: 'Right. Each signal wire arrives at the other pin. Pin 2 to pin 2 finds no wire, so it reads OL, but pin 2 to pin 3 finds one and beeps.',
+          text: 'Pins 2 and 3 are crossed: each signal wire arrives at the other pin.',
+          why: 'Right. The wire from pin 2 at the near end arrives at pin 3 at the far end. Pin 2 to pin 2 finds no wire, so it reads OL, but pin 2 to pin 3 finds one and beeps. Such a cable still passes sound, with its polarity flipped.',
         },
         {
           id: 'b_both_open',
-          text: 'The pin 2 wire and the pin 3 wire are both broken.',
+          text: 'The pin 2 wire and the pin 3 wire are both broken somewhere inside the cable.',
           why: 'Two broken wires would make CABLE 2 TO 3 read OL as well. Its beep shows a whole wire runs from pin 2 at the near end to pin 3 at the far end.',
         },
         {
           id: 'c_bridged',
-          text: 'Pins 2 and 3 are bridged (joined) inside one plug.',
+          text: 'Pins 2 and 3 are bridged (joined to each other) inside one plug.',
           why: 'With a bridge, both wires are still whole, so CABLE 2 TO 2 and CABLE 3 TO 3 would beep. Here they read OL.',
         },
         {
@@ -396,7 +411,7 @@ export const LESSON_05: ElectronicsLessonDef = {
     {
       title: 'What a continuity test does not prove',
       body: [
-        'A beep proves that a path exists below the meter’s threshold, and that threshold differs from meter to meter. It does not prove that the shield blocks interference well, what the cable’s impedance is, or how the cable behaves carrying a real signal under load.',
+        'A beep proves that a path exists below the meter’s threshold, and that threshold differs from meter to meter. It does not prove that the shield blocks interference well, what the cable’s impedance (its opposition to a changing signal) is, or how the cable behaves carrying a real signal under load.',
         'An intermittent wire can read through while the cable lies still, which is why the wire is also read while the cable bends.',
       ],
     },
@@ -410,7 +425,7 @@ export const LESSON_05: ElectronicsLessonDef = {
     {
       id: 't_meter',
       anchor: 'ew.05.meter',
-      says: 'METER is the dial: V DC (volts of direct current), A DC (amperes, the current), Ω (ohms, the resistance) or BEEP (a beep when two points are joined).',
+      says: 'METER is the dial: V DC (volts of direct current), A DC (amps, the current), Ω (ohms, the resistance) or BEEP (a beep when two points are joined).',
     },
     {
       id: 't_red_lead',
@@ -425,7 +440,7 @@ export const LESSON_05: ElectronicsLessonDef = {
     {
       id: 't_cable',
       anchor: ['ew.05.cable', 'ew.05.flex'],
-      says: 'CABLE picks one of five cables: one is good and each other one has a fault. FLEX bends the cable while the probes stay on its pins.',
+      says: 'CABLE picks one of five cables: one is good and each other one has a fault. FLEX bends the cable while the probes stay on its pins. Both work with PROBES on a CABLE position.',
     },
     {
       id: 't_readouts',
@@ -435,6 +450,46 @@ export const LESSON_05: ElectronicsLessonDef = {
   ],
   introduces: ['drawing', 'key', 'readouts', 'power', 'meter', 'red_lead', 'probes', 'parallel', 'cable', 'flex'],
   walkthrough: [
+    {
+      id: 'v_dc',
+      anchor: ['ew.05.meter', 'ew.05.readouts'],
+      do: 'Tap METER and pick V DC.',
+      notice: 'The meter reads 0 V across R1. POWER is OFF, so the source gives no voltage and R1 has no voltage across it.',
+      why: 'V DC reads the voltage between the two probe tips. Volts are read across two points, with the meter beside the part, never inside the loop.',
+      target: { control: 'meter', value: 'v_dc' },
+    },
+    {
+      id: 'probes_source',
+      anchor: ['ew.05.probes', 'ew.05.drawing', 'ew.05.readouts'],
+      do: 'Tap PROBES and pick ACROSS SOURCE.',
+      notice: 'The red probe moves to the source’s + terminal and the black probe to its − terminal. The meter still reads 0 V, because POWER is OFF.',
+      why: 'On this bench, the probes are placed with POWER OFF. With the red lead on + and the black lead on −, the meter reads the source’s voltage with a plus sign.',
+      target: { control: 'probes', value: 'across_source' },
+    },
+    {
+      id: 'power_on_5v',
+      anchor: ['ew.05.power', 'ew.05.readouts'],
+      do: 'Tap POWER and pick ON.',
+      notice: 'The meter reads 5 V across the source: the red lead is on the + terminal and the black lead on the − terminal.',
+      why: 'The source holds 5 V between its terminals whether or not current flows. On V DC the meter draws almost no current, so it reads that 5 V without changing the circuit.',
+      target: { control: 'power', value: 'on' },
+    },
+    {
+      id: 'power_off_5v',
+      anchor: ['ew.05.power', 'ew.05.readouts'],
+      do: 'Tap POWER and pick OFF.',
+      notice: 'The meter reads 0 V across the source again: with POWER OFF, this bench’s source gives no voltage.',
+      why: 'Resistance is read with the power off, because the meter sends its own small test current. On this bench, PROBES moves only with POWER OFF.',
+      target: { control: 'power', value: 'off' },
+    },
+    {
+      id: 'probes_r1',
+      anchor: ['ew.05.probes', 'ew.05.drawing', 'ew.05.readouts'],
+      do: 'Tap PROBES and pick ACROSS RESISTOR.',
+      notice: 'The probes move to R1’s two ends, with R2 still clipped across R1. The meter reads 0 V across R1, because POWER is OFF.',
+      why: 'A part’s resistance is read across its two ends, the same two points a voltage is read across.',
+      target: { control: 'probes', value: 'across_resistor' },
+    },
     {
       id: 'ohm_with_r2',
       anchor: ['ew.05.meter', 'ew.05.readouts'],
@@ -452,10 +507,50 @@ export const LESSON_05: ElectronicsLessonDef = {
       target: { control: 'parallel', value: 'out' },
     },
     {
+      id: 'cable_2_to_2',
+      anchor: ['ew.05.probes', 'ew.05.drawing', 'ew.05.readouts'],
+      do: 'Tap PROBES and pick CABLE 2 TO 2.',
+      notice: 'The drawing shows XLR cable A, connected to nothing. The meter reads 0 Ω: one whole wire joins pin 2 at the near end to pin 2 at the far end.',
+      why: 'A cable test reads each pin end to end, then each pair of different pins. A good cable joins each pin to the same pin at the far end and to nothing else.',
+      target: { control: 'probes', value: 'cable_2_2' },
+    },
+    {
+      id: 'cable_2_to_3',
+      anchor: ['ew.05.probes', 'ew.05.readouts'],
+      do: 'Tap PROBES and pick CABLE 2 TO 3.',
+      notice: 'The meter reads 0 Ω again: pin 2 at the near end is joined to pin 3 at the far end. Pin 2 also reads through on CABLE 2 TO 2, so pins 2 and 3 are bridged (joined to each other).',
+      why: 'A good cable reads OL for every pair of different pins. Cable A’s bridge joins signal + to signal −, so cable A fails the test.',
+      target: { control: 'probes', value: 'cable_2_3' },
+    },
+    {
+      id: 'cable_c',
+      anchor: ['ew.05.cable', 'ew.05.readouts'],
+      do: 'Tap CABLE and pick C.',
+      notice: 'Cable C reads OL on CABLE 2 TO 3: its pin 2 and pin 3 are not joined, as on a good cable.',
+      why: 'A good cable reads OL for every pair of different pins. While it lies still, cable C passes this part of the test.',
+      target: { control: 'cable', value: 'c' },
+    },
+    {
+      id: 'cable_3_to_3',
+      anchor: ['ew.05.probes', 'ew.05.readouts'],
+      do: 'Tap PROBES and pick CABLE 3 TO 3.',
+      notice: 'The meter reads 0 Ω: the pin 3 wire of cable C runs whole from end to end while the cable lies still.',
+      why: 'Each pin is read end to end. A wire that reads through at rest can still lose contact when the cable moves.',
+      target: { control: 'probes', value: 'cable_3_3' },
+    },
+    {
+      id: 'flex_on',
+      anchor: ['ew.05.flex', 'ew.05.drawing', 'ew.05.readouts'],
+      do: 'Tap FLEX and pick ON.',
+      notice: 'With FLEX ON the reading jumps to OL: the pin 3 wire of cable C loses contact when the cable bends.',
+      why: 'An intermittent wire passes a test at rest and fails in use, as a crackle or a cut in the sound. Test each pin with FLEX ON as well.',
+      target: { control: 'flex', value: 'on' },
+    },
+    {
       id: 'meter_into_loop',
       anchor: ['ew.05.probes', 'ew.05.drawing', 'ew.05.readouts'],
       do: 'Tap PROBES and pick IN SERIES.',
-      notice: 'The loop opens and the meter fills the gap. It reads OL: with POWER OFF the switch is open too, so no path joins the probes. Here OL means open.',
+      notice: 'The drawing shows the loop again, now opened, with the meter filling the gap. It reads OL: with POWER OFF the switch is open too, so no path joins the probes. Here OL means open.',
       why: 'To read current, the loop’s current must pass through the meter, so the meter goes in series. Where the meter connects is changed only with POWER OFF.',
       target: { control: 'probes', value: 'in_series' },
     },
@@ -463,7 +558,7 @@ export const LESSON_05: ElectronicsLessonDef = {
       id: 'pick_a_dc',
       anchor: ['ew.05.meter', 'ew.05.readouts'],
       do: 'Tap METER and pick A DC.',
-      notice: 'The meter shows no number. Its message says A DC reads current only through the A JACK, and the red lead is still in the VΩ JACK.',
+      notice: 'The meter shows no number. Under the display, THE BENCH DOES NOT ALLOW THIS says “A DC reads current only through the A JACK”, and RED LEAD on the dock shows VΩ JACK.',
       why: 'The mode and the jack must match. On A DC the current goes in through the A JACK; through the VΩ JACK the meter cannot read current.',
       target: { control: 'meter', value: 'a_dc' },
     },

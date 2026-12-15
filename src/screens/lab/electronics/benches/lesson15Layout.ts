@@ -1,7 +1,7 @@
 /**
  * Electronics Workbench lab, Lesson 15: how the ONE drawing panel (`ew.15.drawing`) is shared out. Pure, node-loadable.
  *
- * VIEW SUMMING and VIEW DIFFERENTIAL: the schematic over the scope (CH1, CH2, CH3), two canvases in the one panel, so
+ * VIEW SUMMING and VIEW BALANCED: the schematic over the scope (CH1, CH2, CH3), two canvases in the one panel, so
  * the guide lights both. VIEW LOADING: the schematic alone. Least heights at text scale 1, each proved by
  * test/electronicsBenchD1Pass2 (every sheet of the view, every setting, lays out at 338 and 353 wide with no label clash from
  * this height up); the scope's is minHeight('scope') of the panels kit.

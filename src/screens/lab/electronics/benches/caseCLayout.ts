@@ -52,7 +52,7 @@
  * its level with a short flat cap marking its tip; NOISE FLOOR, the floor's uneven line. Each line above the floor is
  * also a narrow shaded band whose word above the plot is its frequency ("100 Hz"); the kit puts a band word on a
  * second row when two would touch. When the band words cannot all be placed clear of each other at this size (the
- * RAIL's run of 100 Hz multiples), ONE band spans the run and its word names it ("45 PEAKS, 100 Hz TO 4.5 kHz").
+ * RAIL's run of 100 Hz multiples), ONE band spans the run and its word names it ("18 PEAKS, LARGEST 22.45 mV AT 100 Hz").
  * Lines under the floor are drawn dim with no word (`dim`), each from the bottom of the plot up to its level, but
  * never above the floor's drawn line at its frequency (a line under the floor never pokes through the floor's line).
  */
@@ -128,7 +128,7 @@ export type SpectrumInput = {
   under: readonly { hz: number; db: number }[];
   floorLine: readonly { hz: number; db: number }[];
   axis: { minHz: number; maxHz: number; minDb: number; maxDb: number };
-  /** The one word for the whole run when its lines' words cannot all be placed ("45 PEAKS, 100 Hz TO 4.5 kHz"). */
+  /** The one word for the whole run when its lines' words cannot all be placed ("18 PEAKS, LARGEST 22.45 mV AT 100 Hz"). */
   runWords: string;
 };
 

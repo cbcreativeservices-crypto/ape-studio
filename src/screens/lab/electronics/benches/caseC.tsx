@@ -89,7 +89,7 @@ export function panelsC(scene: SceneC): BenchPanel[] {
 }
 
 /** figure.key order: WALL POWER (block), the crack's red cross, RAIL, C1, LOAD arrows, SIGNAL IN, OUTPUT, REF, CH1 and
- *  CLIP, scope trace, SPECTRUM curve, NOISE FLOOR curve. */
+ *  CLIP, scope trace, SPECTRUM curve, NOISE FLOOR curve, the shading the band words name (review WK2-C-16-05). */
 const KEY_CELLS_C: readonly KeyCell[] = [
   keySwatch('block'),
   keySwatch('fault'),
@@ -103,6 +103,7 @@ const KEY_CELLS_C: readonly KeyCell[] = [
   panelSwatch('trace_a'),
   panelSwatch('curve_a'),
   panelSwatch('curve_b'),
+  panelSwatch('band'),
 ];
 
 export const CASE_BENCH_C: CaseBench = {

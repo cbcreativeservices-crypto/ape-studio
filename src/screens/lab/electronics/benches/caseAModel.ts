@@ -140,8 +140,9 @@ export function spokenA(display: string): string {
 const pointWords = (p: CablePoint): string => `end ${p.end} pin ${p.pin}`;
 const FLEX_WORDS: Readonly<Record<CaseAFlex, string>> = {
   still: 'held still',
-  bend_a: 'bent next to end A’s connector',
-  bend_b: 'bent next to end B’s connector',
+  // The words carry the readout's own "AT A" / "AT B", so the spoken label does not add it again (WK2-D-21-01).
+  bend_a: 'bent at A, next to end A’s connector',
+  bend_b: 'bent at B, next to end B’s connector',
 };
 
 /* ── the model ───────────────────────────────────────────────────────────── */

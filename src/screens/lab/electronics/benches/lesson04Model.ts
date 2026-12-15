@@ -459,8 +459,9 @@ export function model04(v: BenchValues): Model04 {
     sheetValues: sheetValues04(layout, loaded, powered),
   };
 
-  // KEY lines (lesson04 figure.key order): ± terminals, zigzag, potentiometer, OUT, LOAD, 0 V REF, dot, arrow.
-  const keyHere = [true, layout !== 'pot' || loaded, layout === 'pot', hasOut(layout), loaded, true, junctions(sheet).length > 0, arrows.length > 0];
+  // KEY lines (lesson04 figure.key order): ± terminals, zigzag, potentiometer, OUT, LOAD, 0 V REF, dot, arrow, the
+  // voltage on a wire (every layout prints one), the LOAD NONE note (with a load and POWER ON).
+  const keyHere = [true, layout !== 'pot' || loaded, layout === 'pot', hasOut(layout), loaded, true, junctions(sheet).length > 0, arrows.length > 0, (sheet.tags ?? []).some((t) => t.kind === 'volts'), compare !== null];
 
   const src = labels[0]!.text;
   const loadClause = loaded ? `, and a ${R} load from OUT to 0 V REF` : hasOut(layout) ? ', with LOAD NONE' : '';

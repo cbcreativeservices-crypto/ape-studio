@@ -16,6 +16,14 @@
  *                   10 kΩ across the whole track: settle20 moves PROBES there when TOOL leaves SCOPE)
  *   wiper_track     JOB 1, TOOL METER Ω, POWER OFF     (NOTICE: OL)
  *   log_wiper       JOB 1, TOOL METER Ω, POWER OFF, PROBES WIPER TO TRACK; done = `log` is 'ohm_wiper_track'
+ *   log_tp4/tp2/tp1 JOB 1, TOOL SCOPE, POWER ON, PROBES at the point just read; done = `log` is that reading's id
+ *   pick_diagnosis  JOB 1; done = state e20_diagnosed (the right diagnosis picked)
+ *   pick_action     JOB 1, POWER OFF; done = state e20_verified (the right action carried out)
+ *   retest_scope    JOB 1, POWER OFF (TOOL SCOPE); retest_on JOB 1, TOOL SCOPE (POWER ON)
+ *   retest_tp2/tp4  JOB 1, TOOL SCOPE, POWER ON (PROBES TP2 / TP4)
+ *   relog_tp2       JOB 1, TOOL SCOPE, POWER ON, PROBES TP2; done = `log` is 'scope_tp2' (written after the action)
+ *   relog_tp4       JOB 1, TOOL SCOPE, POWER ON, PROBES TP4; done = state e20_job_passed
+ *   (FX7 2026-12-15, review CG-4-002: the guide walks JOB 1 to PASSED.)
  * The JOB hint says "with POWER OFF" because JOB is locked while POWER is ON.
  *
  * TRY THIS numbers are model20's (test/electronicsCaseE2Pass2_20261214 pins each one).
@@ -38,11 +46,15 @@ const K = {
   off: { rule: { param: 'power', eq: 'off' }, hint: 'First, tap POWER and pick OFF.' },
   meter: { rule: { param: 'tool', eq: 'meter_ohms' }, hint: 'First, tap TOOL and pick METER Ω.' },
   wiper: { rule: { param: 'probes', eq: 'wiper_track' }, hint: 'First, tap PROBES and pick WIPER TO TRACK.' },
+  tp2: { rule: { param: 'probes', eq: 'tp2' }, hint: 'First, tap PROBES and pick TP2.' },
+  tp1: { rule: { param: 'probes', eq: 'tp1' }, hint: 'First, tap PROBES and pick TP1.' },
 } as const;
 
 /** The NOTICE of power_off_ohms reads the whole track: PROBES on POT TRACK. */
 const POT_TRACK: Requirement = {
-  rule: { param: 'probes', eq: 'pot_track' },
+  // `track` is CasePage's own value: 'moved' only when TOOL is METER Ω and PROBES has left POT TRACK. With TOOL on
+  // SCOPE the lane has no POT TRACK position, so the guide must not ask for it there (seen on screen 2026-12-15).
+  rule: { param: 'track', eq: 'shown' },
   restore: 'To see the reading across RV1’s whole track, tap PROBES and pick POT TRACK.',
   tap: ['lane:probes'],
 };
@@ -50,7 +62,7 @@ const POT_TRACK: Requirement = {
 const FINISH_20: GuideFinish = {
   walkIntro: {
     learn: 'How a technician finds a fault step by step, from the symptom to a proven cause.',
-    next: 'You’ll check for hazards, take readings that halve the search, and log the evidence.',
+    next: 'You’ll check for hazards, log readings that halve the search, then make one repair and retest it.',
   },
   abbreviations: {
     Ω: 'ohms',
@@ -64,8 +76,11 @@ const FINISH_20: GuideFinish = {
   steps: {
     hazard_go_on: { doneLine: 'You found no warning signs on JOB 1.', keep: [K.job1] },
     power_on: { doneLine: 'You set POWER to ON.', keep: [K.job1, K.scope, K.tp4] },
+    log_tp4: { doneLine: 'You wrote 0 V at TP4 into the service record.', keep: [K.job1, K.scope, K.tp4, K.on] },
     probe_tp2: { doneLine: 'You moved the scope probe to TP2.', keep: [K.job1, K.scope, K.on] },
+    log_tp2: { doneLine: 'You wrote 0 V at TP2 into the service record.', keep: [K.job1, K.scope, K.tp2, K.on] },
     probe_tp1: { doneLine: 'You moved the scope probe to TP1.', keep: [K.job1, K.scope, K.on] },
+    log_tp1: { doneLine: 'You wrote 1 V at TP1 into the service record.', keep: [K.job1, K.scope, K.tp1, K.on] },
     power_off_ohms: {
       doneLine: 'You set POWER to OFF and TOOL to METER Ω.',
       done: { all: [{ param: 'power', eq: 'off' }, { param: 'tool', eq: 'meter_ohms' }] },
@@ -74,6 +89,14 @@ const FINISH_20: GuideFinish = {
     },
     wiper_track: { doneLine: 'You moved the meter leads to WIPER TO TRACK.', keep: [K.job1, K.meter, K.off] },
     log_wiper: { doneLine: 'You wrote OL into the service record.', keep: [K.job1, K.meter, K.off, K.wiper] },
+    pick_diagnosis: { doneLine: 'You picked the diagnosis the record supports.', keep: [K.job1] },
+    pick_action: { doneLine: 'You replaced RV1 with POWER OFF.', keep: [K.job1, K.off] },
+    retest_scope: { doneLine: 'You set TOOL to SCOPE.', keep: [K.job1, K.off] },
+    retest_on: { doneLine: 'You set POWER to ON.', keep: [K.job1, K.scope] },
+    retest_tp2: { doneLine: 'You moved the scope probe to TP2.', keep: [K.job1, K.scope, K.on] },
+    relog_tp2: { doneLine: 'You logged TP2 again after the repair.', keep: [K.job1, K.scope, K.tp2, K.on] },
+    retest_tp4: { doneLine: 'You moved the scope probe to TP4.', keep: [K.job1, K.scope, K.on] },
+    relog_tp4: { doneLine: 'You logged TP4 again: JOB 1 is passed.', keep: [K.job1, K.scope, K.tp4, K.on] },
   },
 };
 
@@ -92,11 +115,22 @@ export const GUIDE_20: EwGuide = {
       t_controls: ['ew.20.job', 'ew.20.tool', 'ew.20.probes'],
       hazard_go_on: ['ew.20.e20_hazard_check'],
       power_on: ['ew.20.power'],
+      log_tp4: ['ew.20.log'],
       probe_tp2: ['ew.20.probes'],
+      log_tp2: ['ew.20.log'],
       probe_tp1: ['ew.20.probes'],
+      log_tp1: ['ew.20.log'],
       power_off_ohms: ['ew.20.power', 'ew.20.tool'],
       wiper_track: ['ew.20.probes'],
       log_wiper: ['ew.20.log'],
+      pick_diagnosis: ['ew.20.diagnosis'],
+      pick_action: ['ew.20.action'],
+      retest_scope: ['ew.20.tool'],
+      retest_on: ['ew.20.power'],
+      retest_tp2: ['ew.20.probes'],
+      relog_tp2: ['ew.20.log'],
+      retest_tp4: ['ew.20.probes'],
+      relog_tp4: ['ew.20.log'],
     },
   },
   finish: FINISH_20,
@@ -115,10 +149,10 @@ export const GUIDE_20: EwGuide = {
       'TOOL: SCOPE or METER Ω. PROBES: TP1 to TP4 for the scope; POT TRACK, WIPER TO TRACK and TP3 TO 0 V for the meter.',
       'POWER: OFF or ON. ON plays the test signal into TP1. Ω readings and repairs need POWER OFF.',
       'LOG READING writes the reading on screen into the SERVICE RECORD, when the record lists it.',
-      'The DIAGNOSIS and ACTION cards open once every reading marked NEEDED is in the record.',
+      'The DIAGNOSIS card opens once every reading marked NEEDED is in the record; the ACTION card opens once the diagnosis is right.',
     ],
     changes: [
-      'With POWER ON, a test point past the fault reads 0 V where SHOULD shows the working value.',
+      'With POWER ON, a test point the signal no longer reaches reads 0 V where SHOULD shows the working value.',
       'POWER OFF unplugs the test signal: the scope line goes flat, and the meter can read Ω.',
       'The meter tells apart what the scope cannot: OL means no connection, close to 0 Ω a short.',
       'After the repair, the readings marked CHECK AGAIN go into the record as the retest.',
@@ -129,7 +163,7 @@ export const GUIDE_20: EwGuide = {
       'A diagnosis rests on logged readings; one part is changed with the supply off, then retested.',
     ],
     tryThis: [
-      'JOB 1 with POWER ON: TP2 reads 0 V where SHOULD says 498.8 mV, and TP1 reads 1 V. The fault lies between TP1 and TP2.',
+      'JOB 1 with POWER ON: TP2 reads 0 V where SHOULD says 498.8 mV, and TP1 reads 1 V. The signal is lost between TP1 and TP2.',
       'JOB 1 with POWER OFF and TOOL on METER Ω: WIPER TO TRACK reads OL, where SHOULD says 5 kΩ. JOB 2 reads 5 kΩ there.',
       'JOB 2 with POWER ON: TP2 reads 500 mV and TP3 reads 0 V. With POWER OFF, TP3 TO 0 V reads 1 MΩ: R1 alone, no short.',
     ],

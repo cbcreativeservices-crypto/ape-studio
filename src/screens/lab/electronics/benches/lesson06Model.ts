@@ -133,6 +133,8 @@ export type Scene06 = {
   scopePanel: {
     traces: { id: string; label: string; samples: number[]; voltsPerDiv: number; zeroDiv: number; ink: 'a' }[];
     timePerDiv: number;
+    /** The time base as TIME / DIV's key writes it ("0.2 ms/div"), so the screen, the key and the cards agree. */
+    timeBaseText: string;
     caption: string;
   };
   /** The generator, the load, the probe and the clip as the schematic kit draws them (lesson06Layout.ts). */
@@ -233,7 +235,7 @@ export function model06(v: BenchValues): Model06 {
       scene: {
         refused: true,
         ...base,
-        scopePanel: { traces: [{ id: 'ch1', label: 'CH1', samples: [], voltsPerDiv: vpd, zeroDiv: 0, ink: 'a' }], timePerDiv: tpd, caption: 'NO TRACE, CLIP ON OUTPUT' },
+        scopePanel: { traces: [{ id: 'ch1', label: 'CH1', samples: [], voltsPerDiv: vpd, zeroDiv: 0, ink: 'a' }], timePerDiv: tpd, timeBaseText: `${msLabel(tpd)}/div`, caption: 'NO TRACE, CLIP ON OUTPUT' },
         sheet: hookupSheet06(hookup),
         screen: {
           ...screenBase,
@@ -293,6 +295,7 @@ export function model06(v: BenchValues): Model06 {
     scopePanel: {
       traces: [{ id: 'ch1', label: 'CH1', samples: yDiv.map((y) => y * vpd), voltsPerDiv: vpd, zeroDiv: 0, ink: 'a' }],
       timePerDiv: tpd,
+      timeBaseText: `${msLabel(tpd)}/div`,
       caption: `${screenBase.coupling} COUPLING, SCOPE ${base.probe.scopeSet}`,
     },
     sheet: hookupSheet06(hookup),

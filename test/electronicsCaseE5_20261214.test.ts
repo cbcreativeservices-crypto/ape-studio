@@ -437,7 +437,7 @@ describe('benches/caseAModel.ts', () => {
   it('the repair site is drawn only after the repair', () => {
     assert.deepEqual(M.modelA(M.START_A, 'ca_job_1', true).scene.reworked, { end: 'B', pins: [2], clampTightened: false });
     assert.deepEqual(M.modelA(M.START_A, 'ca_job_2', true).scene.reworked, { end: 'A', pins: [2, 3], clampTightened: false });
-    assert.deepEqual(M.modelA(M.START_A, 'ca_job_3', true).scene.reworked, { end: 'A', pins: [3], clampTightened: true });
+    assert.deepEqual(M.modelA(M.START_A, 'ca_job_3', true).scene.reworked, { end: 'A', pins: [1, 2, 3], clampTightened: true });
     for (const j of JOB_IDS) assert.equal(M.modelA(M.START_A, j, false).scene.reworked, null);
     assert.match(M.modelA(M.START_A, 'ca_job_1', true).summary, /^The repaired cable/);
   });
@@ -598,13 +598,14 @@ describe('Case A on the case page: every job walked through caseFlow with the mo
   it('JOB 3: everything normal still; pin 3 opens bent at end A only; the clamp at end A lets the jacket slide', () => {
     const pg = walk(
       'ca_job_3',
-      { ca_c1: '0.3 Ω', ca_c2: '0.3 Ω', ca_c3: '0.3 Ω', ca_i12: 'OL', ca_i13: 'OL', ca_i23: 'OL', ca_c3_bend_a: 'OL', ca_c3_bend_b: '0.3 Ω' },
+      // FX7 (review EX-F-005): the look at both clamps is NEEDED on this job, so the diagnosis rests on the loose clamp.
+      { ca_c1: '0.3 Ω', ca_c2: '0.3 Ω', ca_c3: '0.3 Ω', ca_i12: 'OL', ca_i13: 'OL', ca_i23: 'OL', ca_c3_bend_a: 'OL', ca_c3_bend_b: '0.3 Ω', ca_sr_a: S, ca_sr_b: G },
       'ca_dx_open2',
       'ca_act_fix2',
     );
     assert.equal(pg.p.after.ca_c3_bend_a, '0.3 Ω');
     assert.equal(pg.p.after.ca_sr_a, G);
-    // The look at end A's clamp before the repair (not a NEEDED reading on this job, but the bench offers it).
+    // The look at end A's clamp before the repair (a NEEDED reading on this job since FX7, review EX-F-005).
     const look = M.modelA({ meter: 'off', probes: 'a1_b1', flex: 'bend_a' }, 'ca_job_3', false);
     assert.equal(look.reading.evidenceId, 'ca_sr_a');
     assert.equal(look.reading.display, S);

@@ -302,7 +302,8 @@ describe('Lesson 13 bench model (transistors)', () => {
       ],
     },
     elsewhere: {},
-    walkStates: ['e13_cutoff', 'e13_saturation', 'e13_bias_middle', 'e13_large_middle', 'e13_clip_bottom', 'e13_switch_off', 'e13_switch_on'],
+    // FX5 (CG-3-018): signal_small added after set_bias_middle (IB SWING 10 µA against a 1 V collector swing).
+    walkStates: ['e13_cutoff', 'e13_saturation', 'e13_bias_middle', 'e13_small_middle', 'e13_large_middle', 'e13_clip_bottom', 'e13_switch_off', 'e13_switch_on'],
     neverReturned: [],
   });
 
@@ -383,7 +384,8 @@ describe('Lesson 14 bench model (op-amps)', () => {
       ],
     },
     elsewhere: {},
-    walkStates: ['e14_noninv_gain2', 'e14_off', 'e14_off', 'e14_off', 'e14_inv_gain2', 'e14_clip', 'e14_feedback_open'],
+    // FX5 (EX-D-006, CG-3-024): five steps after feedback_open take the learner to SINGLE SUPPLY.
+    walkStates: ['e14_noninv_gain2', 'e14_off', 'e14_off', 'e14_off', 'e14_inv_gain2', 'e14_clip', 'e14_feedback_open', 'e14_off_open', 'e14_off', 'e14_off', 'e14_off', 'e14_single_more'],
     neverReturned: [],
   });
 
@@ -507,7 +509,8 @@ describe('Lesson 15 bench model (preamp stages)', () => {
       phase_180: [{ token: '−200 mV', at: { phase: '0_deg' } }],
       power_on: [{ token: '50 mV', at: { buffer: 'out' } }],
     },
-    walkStates: ['e15_sum_cancel', 'e15_diff_clean', 'e15_diff_noise', 'e15_load_direct', 'e15_off', 'e15_off', 'e15_load_buffered'],
+    // FX5 (CG-3-031): sources_different added after phase_180.
+    walkStates: ['e15_sum_cancel', 'e15_sum_different', 'e15_diff_clean', 'e15_diff_noise', 'e15_load_direct', 'e15_off', 'e15_off', 'e15_load_buffered'],
     neverReturned: [],
   });
 
@@ -529,7 +532,7 @@ describe('Lesson 15 bench model (preamp stages)', () => {
       for (let i = 0; i < sc.t.length; i++) assert.ok(Math.abs(sc.out[i] + (sc.in1[i] + sc.in2[i])) < 1e-12, 'OUT = the two waves summed, inverted');
     }
   });
-  it('DIFFERENTIAL: hot 100 mV, cold −100 mV, out 200 mV; with +200 mV noise hot 300 mV, cold 100 mV, out still 200 mV', () => {
+  it('BALANCED: hot 100 mV, cold −100 mV, out 200 mV; with +200 mV noise hot 300 mV, cold 100 mV, out still 200 mV', () => {
     const clean = m({ view: 'differential' });
     assert.deepEqual([bez(clean, 'HOT'), bez(clean, 'COLD'), bez(clean, 'OUT')], ['100 mV', '−100 mV', '200 mV']);
     const noisy = m({ view: 'differential', noise: 'plus_200_mv' });
@@ -553,11 +556,11 @@ describe('Lesson 15 bench model (preamp stages)', () => {
       for (const b of x.bezel) assert.equal(b.v, NO_READING);
     }
   });
-  it('locks: PHASE / SOURCES only in SUMMING, NOISE only in DIFFERENTIAL, BUFFER only in LOADING and only with POWER off', () => {
+  it('locks: PHASE / SOURCES only in SUMMING, NOISE only in BALANCED, BUFFER only in LOADING and only with POWER off', () => {
     const c = Object.fromEntries(M15.CONTROLS_15.map((x: AnyRec) => [x.id, x]));
     assert.match(lockReason(c.phase, { ...M15.START_15, view: 'loading' })!, /SUMMING/);
     assert.match(lockReason(c.sources, { ...M15.START_15, view: 'differential' })!, /SUMMING/);
-    assert.match(lockReason(c.noise, M15.START_15)!, /DIFFERENTIAL/);
+    assert.match(lockReason(c.noise, M15.START_15)!, /BALANCED/);
     assert.equal(lockReason(c.buffer, { ...M15.START_15, view: 'loading' }), BT.POWER_LOCK_REASON);
     assert.equal(lockReason(c.buffer, { ...M15.START_15, view: 'loading', power: 'off' }), null);
     assert.match(lockReason(c.buffer, { ...M15.START_15, power: 'off' })!, /LOADING/);

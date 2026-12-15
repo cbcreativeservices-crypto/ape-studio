@@ -11,13 +11,15 @@
  * nothing) and OUTPUT. The rail's steady DC level is not part of any reading:
  * the scope is AC-coupled, so it shows the ripple only.
  *
- * Ripple, small-ripple formula (Lesson 16): ripple p-p = I / (f_ripple × C).
- *   1000 µF: 10 mA / (100 Hz × 1000 µF) = 0.1 V = 100 mV peak to peak.
- *   100 µF:  10 mA / (100 Hz × 100 µF)  = 1 V peak to peak. The formula is
- *   only rough when the ripple is this large; the readout prints what the
- *   ripple model computes (engine/psu.ts's simplified charge-and-drain model:
- *   854.5 mV), and the learner text quotes that number (BENCH-E4, NUMBERS
- *   rule (c): it said "about 1 V", which the record contradicted).
+ * Ripple: the readout prints engine/psu.ts's charge-and-drain model at EVERY
+ *   size (`model: 'charge_drain'`, ruling R14, FX6 round 3 2026-12-15), and the
+ *   learner text quotes those numbers. The small-ripple formula (Lesson 16),
+ *   ripple p-p = I / (f_ripple × C), assumes an instant refill, so it predicts
+ *   more than the model reads:
+ *   1000 µF: formula 10 mA / (100 Hz × 1000 µF) = 100 mV; the model reads 95.31 mV.
+ *   100 µF:  formula 10 mA / (100 Hz × 100 µF)  = 1 V; the model reads 854.5 mV
+ *   (BENCH-E4, NUMBERS rule (c): the text said "about 1 V", which the record
+ *   contradicted).
  * Readings: engine/caseC.ts on top of engine/psu.ts; the spectrum's noise
  *   floor is 500 µV RMS (engine/caseC.ts CASE_C_NOISE_FLOOR_V, assumed), which
  *   puts the 100 Hz, 200 Hz and 300 Hz lines of JOB 1's output above it and
@@ -25,7 +27,7 @@
  * Interference (job 2): a steady 2 kHz sine arriving on SIGNAL IN from outside
  *   the unit (chosen to be clear of 50, 60, 100 and 120 Hz and their low
  *   multiples). In this model the audio stage passes it to OUTPUT, and the hum
- *   from a 100 mV rail ripple stays below the noise floor at OUTPUT.
+ *   from a 95.31 mV rail ripple stays below the noise floor at OUTPUT.
  *
  * FAULTS (faultId):
  *   cc_cap_100uf           job 1: C1 has lost most of its capacitance: 100 µF.
@@ -42,7 +44,7 @@
  *   service record prints it (benches/caseCModel.ts, pinned by
  *   test/electronicsCaseE4_20261214.test.ts)
  *   reading  | job 1 before                        | job 1 after                     | job 2 before       | job 2 after
- *   cc_rail  | 854.5 mV peak to peak (formula: 1 V) | 100 mV peak to peak            | 100 mV peak to peak | 100 mV peak to peak
+ *   cc_rail  | 854.5 mV peak to peak (formula: 1 V) | 95.31 mV peak to peak (formula: 100 mV) | 95.31 mV peak to peak | 95.31 mV peak to peak
  *   cc_in    | no peaks above the noise floor      | no peaks above the noise floor  | a peak at 2 kHz    | no peaks above the noise floor
  *   cc_out   | peaks at 100 Hz, 200 Hz and 300 Hz  | no peaks above the noise floor  | a peak at 2 kHz    | no peaks above the noise floor
  *   job 3: no readings (stop work). Any wrong action leaves the BEFORE values.
@@ -71,6 +73,7 @@ export const CASE_C: CaseDef = {
     'Each job brings an audio unit that a customer says is noisy. On the bench: the unit’s low-voltage DC supply section after its rectifier (the part that turns AC into DC), and the audio stage that this supply feeds.',
     'The customer’s cable is plugged into SIGNAL IN, and the source at its other end plays nothing, so anything you find at SIGNAL IN or OUTPUT is noise.',
     'This bench is a model: nothing on the wall-power side is modeled or probed, and every reading comes from the model.',
+    'SHOULD, beside each reading, is what a working unit reads at the same spot.',
     'Read each job’s report for hazard clues first. A diagnosis counts only when the service record holds the readings behind it. There is no timer, and you can retake the case as often as you like.',
   ],
   figure: {
@@ -87,19 +90,20 @@ export const CASE_C: CaseDef = {
       'Triangle marked REF: 0 V, the circuit’s reference point, which is not the same thing as protective earth.',
       'CH1 and CLIP: the instrument’s probe on the chosen test point, and its reference clip, which stays on the 0 V line.',
       'Scope trace: the rail’s ripple with AC coupling, which removes the steady DC so only the ripple shows.',
-      'Spectrum: frequency runs across and level runs up; each peak is one frequency present at the test point. Each line above the noise floor has a marked tip and its frequency written above the graph; lines under the floor are drawn dim.',
-      'Noise floor: the low, uneven line along the bottom of the spectrum, the background noise every circuit has.',
+      'Spectrum: frequency runs across and level runs up. Each line standing above the noise floor is one frequency present at the test point; on a spectrum, a peak means one such line, not the top of a wave. Each line above the floor has a marked tip. The words above the graph name each line’s frequency, or, for a long run of lines, how many there are and the largest line’s level and frequency; lines under the floor are drawn dim. The level scale is in dB re 1 V: 0 dB is a line of 1 V RMS (root mean square), −20 dB one of 100 mV, −40 dB one of 10 mV. A line’s level is the RMS size of that one frequency, so the ripple’s largest line reads smaller than the ripple’s peak-to-peak size on SCOPE AC. In a long run, the lines toward the right sit too close together to tell apart at this size; PEAKS gives how many there are.',
+      'Noise floor: the uneven line below the middle of the spectrum, between about −66 and −72 dB, the background noise every circuit has. Lines smaller than the noise floor are drawn dim, under the noise floor’s line.',
+      'Light shading behind a line or a run of lines on the spectrum: the span that the blue words above the graph name.',
     ],
   },
   model:
-    'MODEL: a DC supply after its rectifier, with a 10 mA load. The ripple is at 100 Hz: a full-wave rectifier on 50 Hz wall power gives 100 Hz, and on 60 Hz wall power it would give 120 Hz. With a healthy 1000 µF reservoir capacitor, the rail ripple reads 100 mV peak to peak. The simple ripple formula, load current ÷ (ripple frequency × capacitance), is only rough when the ripple is large: for a 100 µF capacitor it gives 1 V peak to peak, while the bench’s fuller model, which follows the capacitor as it charges and drains, reads 854.5 mV. The spectrum’s noise floor is set at 500 µV.',
+    'MODEL: a DC supply after its rectifier, with a 10 mA load. The ripple is at 100 Hz: a full-wave rectifier on 50 Hz wall power gives 100 Hz, and on 60 Hz wall power it would give 120 Hz. The bench follows the capacitor as it charges and drains, and with a healthy 1000 µF reservoir capacitor the rail ripple reads 95.31 mV peak to peak. The simple ripple formula, load current ÷ (ripple frequency × capacitance), assumes the capacitor refills in an instant, so the formula predicts more: 100 mV peak to peak for 1000 µF, a little more than the bench reads, and 1 V peak to peak for a 100 µF capacitor, where the bench reads 854.5 mV. Once the ripple is large, the formula is only rough. The spectrum’s noise floor is set at 500 µV.',
   controls: [
     { id: 'job', label: 'JOB', range: 'JOB 1 / JOB 2 / JOB 3', note: 'Picks which customer’s unit is on the bench.' },
     {
       id: 'tool',
       label: 'TOOL',
       range: 'SCOPE AC / SPECTRUM',
-      note: 'SCOPE AC is the scope with AC coupling, which removes the steady DC and shows the ripple’s peak-to-peak size (from its lowest point to its highest). SPECTRUM shows which frequencies are present.',
+      note: 'SCOPE AC is the scope with AC coupling, which removes the steady DC and shows the ripple’s peak-to-peak size (from its lowest point to its highest). SPECTRUM shows which frequencies are present: frequency runs across and level runs up, and each line standing above the noise floor (the background every circuit has) is one frequency at the test point. On a spectrum, that line is called a peak. A line’s level is the RMS (root mean square) size of that one frequency, so the ripple’s largest line reads smaller than the ripple’s peak-to-peak size on SCOPE AC.',
     },
     {
       id: 'point',
@@ -139,7 +143,7 @@ export const CASE_C: CaseDef = {
       },
       {
         id: 'cc_hz_clip_anywhere',
-        text: 'Clip the scope’s reference lead to whatever metal is closest to the test point.',
+        text: 'Clip the scope’s reference lead to whatever metal is closest to the test point, to keep the leads short.',
         why: 'The scope’s reference clip is connected to protective earth through the scope’s cord. On any point other than the marked reference point, the clip can join that point to earth and short it. The bench refuses any clip position but REF.',
         dangerous: true,
       },
@@ -171,22 +175,22 @@ export const CASE_C: CaseDef = {
     {
       id: 'cc_dx_cap',
       text: 'The reservoir capacitor has lost most of its capacitance, so the rail ripple is far too large.',
-      why: 'This fits a record where the rail ripple reads far above 100 mV peak to peak, the output spectrum shows 100 Hz and its multiples, and the signal input is clean. The rail reading is the proof; a hum at 100 Hz or 120 Hz alone does not prove a capacitor bad.',
+      why: 'This fits a record where the rail ripple reads far above 95.31 mV peak to peak, the output spectrum shows 100 Hz and its multiples, and the signal input is clean. The rail reading is the proof; a hum at 100 Hz or 120 Hz alone does not prove a capacitor bad.',
     },
     {
       id: 'cc_dx_interference',
       text: 'Interference is arriving on the signal input from outside the unit.',
-      why: 'This fits a record where the rail ripple reads 100 mV peak to peak, normal for this unit, and the same unwanted peak shows at the signal input and at the output. Noise that is already at the input was not made inside the unit.',
+      why: 'This fits a record where the rail ripple reads 95.31 mV peak to peak, normal for this unit, and the same unwanted peak shows at the signal input and at the output. Noise that is already at the input was not made inside the unit.',
     },
     {
       id: 'cc_dx_stage',
-      text: 'The audio stage itself has failed and makes the noise.',
+      text: 'The audio stage itself has failed and makes the noise, with the supply working as it should.',
       why: 'This fits only a record where the rail ripple is normal, the signal input is clean, and the output still shows an unwanted peak. The rail and the input are checked before the stage is blamed.',
     },
     {
       id: 'cc_dx_normal',
-      text: 'Nothing is wrong: this noise is normal for the unit.',
-      why: 'This fits only a record with the rail ripple near 100 mV peak to peak and no unwanted peaks at the signal input or the output.',
+      text: 'Nothing is wrong: this noise is normal for the unit, and every reading matches SHOULD.',
+      why: 'This fits only a record with the rail ripple near 95.31 mV peak to peak and no unwanted peaks at the signal input or the output.',
     },
     {
       id: 'cc_dx_hazard',
@@ -197,7 +201,7 @@ export const CASE_C: CaseDef = {
   actions: [
     {
       id: 'cc_act_cap',
-      text: 'With POWER off, replace the reservoir capacitor with one of the same capacitance and the same voltage rating, fitted the right way round. On a real unit this is work for a person trained to do it; on this virtual bench, you pick it.',
+      text: 'With POWER off, replace the reservoir capacitor with one of the same capacitance and voltage rating, fitted the right way round. On a real unit this is work for a trained person.',
       why: 'This fits a record where the rail ripple is far too large while the signal input is clean. A reservoir capacitor can hold its charge after the power is off, which is one reason real replacement is work for a trained person.',
     },
     {
@@ -207,13 +211,13 @@ export const CASE_C: CaseDef = {
     },
     {
       id: 'cc_act_stage',
-      text: 'With POWER off, replace the audio stage’s op-amp.',
+      text: 'With POWER off, replace the audio stage’s op-amp with one of the same type, fitted the right way round, then retest the signal at the output.',
       why: 'This fits only a record where the rail and the signal input are clean and the output still is not. Changing a part the readings have not blamed is a guess, and the noise stays.',
     },
     {
       id: 'cc_act_none',
-      text: 'Return the unit as it is: replace nothing.',
-      why: 'This fits only a record with the rail ripple near 100 mV peak to peak and no unwanted peaks at the signal input or the output. Returning a unit with a measured fault leaves the customer’s noise in place.',
+      text: 'Return the unit to the customer as it is, and tell them this noise is normal for a unit of this kind and needs no repair: replace nothing.',
+      why: 'This fits only a record with the rail ripple near 95.31 mV peak to peak and no unwanted peaks at the signal input or the output. Returning a unit with a measured fault leaves the customer’s noise in place.',
     },
     {
       id: 'cc_act_stop',
@@ -232,19 +236,19 @@ export const CASE_C: CaseDef = {
       actionId: 'cc_act_cap',
       verify: ['cc_rail', 'cc_out'],
       debrief:
-        'The customer heard hum at the output with nothing playing. The rail ripple read 854.5 mV peak to peak, against 100 mV for this unit when healthy, and the output spectrum showed 100 Hz and its multiples while the signal input was clean. A hum at 100 Hz or 120 Hz alone never proved the capacitor: the rail measurement did, and the reservoir capacitor had dropped from 1000 µF to 100 µF. With POWER off, the capacitor was replaced with one of the same capacitance and voltage rating, fitted the right way round. The rail ripple now reads 100 mV peak to peak, and the output spectrum shows no peaks above the noise floor.',
+        'The customer heard hum at the output with nothing playing. The rail ripple read 854.5 mV peak to peak, against 95.31 mV for this unit when healthy, and the output spectrum showed 100 Hz and its multiples while the signal input was clean. A hum at 100 Hz or 120 Hz alone never proved the capacitor: the rail measurement did. With POWER off, the capacitor was replaced with one of the same capacitance and voltage rating, fitted the right way round, and a test of the removed capacitor showed it had dropped from 1000 µF to 100 µF. The rail ripple now reads 95.31 mV peak to peak, and the output spectrum shows no peaks above the noise floor.',
     },
     {
       id: 'cc_job_2',
       label: 'JOB 2',
-      symptom: 'The customer says the unit makes a steady noise at its output, even with nothing playing.',
+      symptom: 'The customer says the unit makes a steady high-pitched whine at its output, even with nothing playing.',
       faultId: 'cc_input_interference',
       required: ['cc_rail', 'cc_in', 'cc_out'],
       diagnosisId: 'cc_dx_interference',
       actionId: 'cc_act_trace',
       verify: ['cc_rail', 'cc_in', 'cc_out'],
       debrief:
-        'The customer heard a steady noise at the output with nothing playing. The rail ripple read 100 mV peak to peak, normal for this unit, and a steady 2 kHz peak showed at the signal input and again at the output, so the noise was interference arriving from outside the unit. The rail reading cleared the reservoir capacitor: the sound of a noise, even a hum at 100 Hz or 120 Hz, never proves a capacitor good or bad. You traced the interference to where it got in and removed it there, replacing nothing inside the unit. The signal input and the output now show no peaks above the noise floor.',
+        'The customer heard a steady high-pitched whine at the output with nothing playing. The rail ripple read 95.31 mV peak to peak, normal for this unit, and a steady 2 kHz peak showed at the signal input and again at the output, so the noise was interference arriving from outside the unit. The rail reading cleared the reservoir capacitor: the sound of a noise, even a hum at 100 Hz or 120 Hz, never proves a capacitor good or bad. You traced the interference to where it got in and removed it there, replacing nothing inside the unit. The signal input and the output now show no peaks above the noise floor.',
     },
     {
       id: 'cc_job_3',

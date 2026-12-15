@@ -73,12 +73,12 @@ Lessons are numbered 1 to 20; "Case 20" is Lesson 20's three-job case
 Anything a lesson states that the engines do not compute, or that this record
 could not confirm. Never drawn or stated as known.
 
-- U1: Lesson 19's whole board (DC levels 9 V, 4.5 V, 3.462 V on board B; the Ω
-  table 100 kΩ, 19.09 kΩ, 9.091 kΩ, 110 kΩ, 0 Ω, OL; the signal gain 2 and 11) lives
-  ONLY in `data/lesson19.ts`'s header. No engine file and no `benches/lesson19Model.ts`
-  exist on disk tonight. The arithmetic in the header was rechecked by hand for this
-  record (board B's 9 × 6.25 kΩ ÷ 16.25 kΩ = 3.462 V; 10 kΩ ∥ 100 kΩ = 9.091 kΩ;
-  R4 + 9.091 kΩ = 19.09 kΩ): it agrees. The engine builder must match it.
+- U1 (CLOSED 2026-12-15): Lesson 19's board now has an engine, `engine/board.ts`, and a bench model,
+  `benches/lesson19Model.ts`. The figures first kept only in `data/lesson19.ts`'s header (DC levels 9 V, 4.5 V,
+  3.462 V on board B; the Ω table 100 kΩ, 19.09 kΩ, 9.091 kΩ, 110 kΩ, 0 Ω, OL; the signal gain 2 and 11) are
+  computed there and pinned by `test/electronicsBenchE1_20261214.test.ts`. The hand check of 2026-12-14 still
+  agrees (9 × 6.25 kΩ ÷ 16.25 kΩ = 3.462 V; 10 kΩ ∥ 100 kΩ = 9.091 kΩ; R4 + 9.091 kΩ = 19.09 kΩ). V DC readings
+  use a 10 MΩ meter input (`METER_INPUT_10M`), a typical figure for a digital multimeter, not one maker's.
 - U2: Cases A, B and C: the engines hold their variants (`cable.ts` diagnose,
   `opamp.ts` `CASE_B_PARAMS` and caseBReadings, `psu.ts` noiseEvidence), but no
   bench model wires them yet (`pages/registry.tsx` `CASE_BENCHES` is empty). Every

@@ -15,8 +15,9 @@
  *   view_waves      TYPE LOW-PASS, FREQ at the stop (NOTICE: 0.7071 and −45.0°)
  *   freq_20k        TYPE LOW-PASS
  *   freq_20         TYPE LOW-PASS
- *   load_10k        TYPE LOW-PASS, FREQ 20 Hz (NOTICE: LEVEL −0.83 dB is the pass band, read at 20 Hz)
- * VIEW is never kept: LEVEL, PHASE and CUTOFF read the same in both views.
+ *   load_10k        TYPE LOW-PASS, FREQ 20 Hz (NOTICE: LEVEL −0.83 dB is the pass band, read at 20 Hz), and VIEW
+ *                   CIRCUIT (FX4, CG-3-004: the NOTICE says RL now sits across OUT, so the load is seen going in)
+ * VIEW is kept nowhere else: LEVEL, PHASE and CUTOFF read the same in both views.
  *
  * TRY THIS numbers are model11's (test/electronicsBenchC2Pass2_20261214 pins each one).
  */
@@ -37,6 +38,7 @@ const K = {
   r1k: { rule: { param: 'r', eq: 'r1k' }, hint: 'First, tap R and pick 1 kΩ.' },
   c100n: { rule: { param: 'c', eq: 'c100n' }, hint: 'First, tap C and pick 100 nF.' },
   open: { rule: { param: 'load', eq: 'open' }, hint: 'First, tap LOAD and pick OPEN.' },
+  circuit: { rule: { param: 'view', eq: 'circuit' }, hint: 'First, tap VIEW and pick CIRCUIT.' },
 } as const;
 
 const FINISH_11: GuideFinish = {
@@ -50,7 +52,7 @@ const FINISH_11: GuideFinish = {
     kHz: 'kilohertz',
     R: 'resistor',
     C: 'capacitor',
-    RL: 'load',
+    RL: 'load resistor',
     REF: 'reference',
     CH1: 'channel',
     CH2: 'channel',
@@ -66,7 +68,7 @@ const FINISH_11: GuideFinish = {
     view_waves: { doneLine: 'You set VIEW to WAVES.', keep: [K.lp, K.stop, K.r1k, K.c100n, K.open] },
     freq_20k: { doneLine: 'You set FREQ to 20 kHz.', keep: [K.lp, K.r1k, K.c100n, K.open] },
     freq_20: { doneLine: 'You set FREQ to 20 Hz.', keep: [K.lp, K.r1k, K.c100n, K.open] },
-    load_10k: { doneLine: 'You set LOAD to 10 kΩ.', keep: [K.lp, K.f20, K.r1k, K.c100n] },
+    load_10k: { doneLine: 'You set LOAD to 10 kΩ.', keep: [K.lp, K.f20, K.r1k, K.c100n, K.circuit] },
   },
 };
 
@@ -99,7 +101,7 @@ export const GUIDE_11: EwGuide = {
     seeing: [
       'VIEW CIRCUIT: the test signal, R and C in series, the OUT point and REF, plus the load RL when LOAD is 10 kΩ.',
       'VIEW WAVES: a scope in place of the circuit, with CH1 IN and CH2 OUT at FREQ.',
-      'Under either view, the graph: the output level in dB from 20 Hz to 20 kHz, a dot at FREQ and a dashed line 3.01 dB below the pass band.',
+      'Under either view, the graph: the output level in dB from 20 Hz to 20 kHz, a dot at FREQ and a dashed line 3.01 dB below the pass-band level.',
       'The readouts: CUTOFF, LEVEL (the output against the input) and PHASE (how far the output’s wave runs ahead or behind).',
     ],
     control: [
@@ -112,11 +114,11 @@ export const GUIDE_11: EwGuide = {
       'Moving FREQ moves the dot along the curve, and LEVEL and PHASE follow it.',
       'TYPE turns the curve around: the low-pass falls above the cutoff, the high-pass below it.',
       'R × C sets the cutoff: a bigger product moves it lower.',
-      'LOAD 10 kΩ moves the cutoff up and, on LOW-PASS, lowers the pass band.',
+      'LOAD 10 kΩ moves the cutoff up and, on LOW-PASS, lowers the pass-band level.',
     ],
     teaches: [
       'At the cutoff the output is 0.7071 of the input, 3.01 dB down, with a 45° phase shift.',
-      'Far past the cutoff the level falls about 6 dB each time the frequency doubles.',
+      'Far past the cutoff, on the side the filter holds back, the level falls about 6 dB per octave.',
       'Whatever a filter feeds becomes part of the filter.',
     ],
     tryThis: [

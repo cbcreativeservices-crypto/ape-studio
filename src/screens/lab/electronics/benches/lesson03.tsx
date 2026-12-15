@@ -51,6 +51,8 @@ const KEY_CELLS_03: readonly KeyCell[] = [
   { swatch: KNOB_SWATCH },
   keySwatch('over'),
   keySwatch('current_arrow'),
+  keySwatch('reference'),
+  keySwatch('tag_volts'),
   bandsSwatch('digits'),
   bandsSwatch('multiplier'),
   bandsSwatch('tolerance'),

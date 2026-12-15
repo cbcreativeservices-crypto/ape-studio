@@ -25,8 +25,8 @@
  *   tool         'scope_ac' (the scope on AC coupling) | 'spectrum'.
  *
  * SCOPE AC (peak to peak, the engine's own numbers):
- *   rail         noiseEvidence(variant).railRippleVpp     (100 mV | 854.5 mV)
- *   output       noiseEvidence(variant).outputNoiseVpp    (1 mV | 8.545 mV | 21 mV)
+ *   rail         noiseEvidence(variant).railRippleVpp     (95.31 mV | 854.5 mV; psu.ts charge-and-drain model, R14)
+ *   output       noiseEvidence(variant).outputNoiseVpp    (953.1 µV | 8.545 mV | 20.95 mV)
  *   signal_in    2 × INJECTED_NOISE_PEAK_V on 'injected_noise' (10 mV), else 0
  *   The trace: 10 divisions of CASE_C_TIME_PER_DIV_S (2 ms, two ripple periods)
  *   from `noiseWave` (rail, output) or the interference sine
@@ -47,8 +47,8 @@
  *   Calculator Lab's level/ampToDb (signal.ts ampToDb, CALLED).
  *   With these numbers: 'failed_capacitor' at OUTPUT has peaks at 100, 200 and
  *   300 Hz (the 400 Hz line, 370.7 µV, is under the floor); 'nominal' has none
- *   at OUTPUT (its 100 Hz line is 225.1 µV); 'injected_noise' has ONE peak at
- *   2 kHz at SIGNAL IN (3.536 mV) and at OUTPUT (7.082 mV: the stage's gain of 2
+ *   at OUTPUT (its 100 Hz line is 224.5 µV); 'injected_noise' has ONE peak at
+ *   2 kHz at SIGNAL IN (3.536 mV) and at OUTPUT (7.069 mV: the stage's gain of 2
  *   plus the tiny 2 kHz part of the rail ripple's own wave).
  *   The floor is drawn as an uneven line (`noiseFloorLine`): FLOOR_POINTS
  *   points from 20 Hz to 20 kHz, each FLOOR_DIP_DB × u below the floor level,
@@ -232,13 +232,21 @@ function transform(variant: CaseCVariant, point: CaseCPoint, powered: boolean): 
 }
 
 /** The spectrum's words: "no peaks above the noise floor", "a peak at 2 kHz", "peaks at 100 Hz, 200 Hz and 300 Hz",
- *  "45 peaks, from 100 Hz to 4.5 kHz". */
+ *  "18 peaks, from 100 Hz to 1.8 kHz, the largest, 22.45 mV, at 100 Hz". A long run names its largest line too (review
+ *  EX-F-013, FX7 2026-12-15): the count alone does not say how large the ripple is (JOB 1's faulty rail: 31 peaks, the
+ *  largest 219.5 mV, ten times the healthy rail's 22.45 mV). The level sits between commas (review CG2-B-29, FX6 round 3). */
 export function peaksWords(peaks: readonly SpectrumLine[]): string {
   const f = peaks.map((p) => fmtHertz(p.hz));
   if (f.length === 0) return 'no peaks above the noise floor';
   if (f.length === 1) return `a peak at ${f[0]}`;
   if (f.length <= 3) return `peaks at ${f.slice(0, -1).join(', ')} and ${f.at(-1)}`;
-  return `${f.length} peaks, from ${f[0]} to ${f.at(-1)}`;
+  const big = largestLine(peaks)!;
+  return `${f.length} peaks, from ${f[0]} to ${f.at(-1)}, the largest, ${fmtVolts(big.rmsVolts)}, at ${fmtHertz(big.hz)}`;
+}
+
+/** The largest line of a set (the first of equals), or null when there is none. */
+export function largestLine<T extends { rmsVolts: number }>(lines: readonly T[]): T | null {
+  return lines.reduce<T | null>((a, b) => (a == null || b.rmsVolts > a.rmsVolts ? b : a), null);
 }
 
 /** The reading the bench's instrument gives at these settings. */
@@ -267,7 +275,7 @@ export function caseCReading(s: CaseCSetting): CaseCReading | Refusal {
   const sp = spectrumLines(variant, point, powered);
   if (!sp.ok) return sp;
   const peaks = sp.lines.filter((l) => l.rmsVolts > CASE_C_NOISE_FLOOR_V);
-  const largest = peaks.reduce<SpectrumLine | null>((a, b) => (a == null || b.rmsVolts > a.rmsVolts ? b : a), null);
+  const largest = largestLine(peaks);
   return { ok: true, tool, point, powered, peaks, largest, floorVolts: CASE_C_NOISE_FLOOR_V, floorDb: tidy(ampToDb(CASE_C_NOISE_FLOOR_V)), display: peaksWords(peaks) };
 }
 

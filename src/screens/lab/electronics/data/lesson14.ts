@@ -71,28 +71,32 @@ export const LESSON_14: ElectronicsLessonDef = {
     'An op-amp has two inputs, marked + and −, one output, and supply rails (the voltages that power it, here +5 V and −5 V). On its own it multiplies the difference between its two inputs by a huge number, its open-loop gain, which is far too much to use as it is.',
     'Negative feedback sends part of the output back to the − input, and the resistors then set the gain. In the non-inverting circuit the gain is 1 + RF ÷ 10 kΩ, so two 10 kΩ resistors give a gain of 2. In the inverting circuit the gain is −(RF ÷ 10 kΩ), so RF 20 kΩ over 10 kΩ gives −2: the same size, upside down.',
     'While negative feedback is working, the op-amp holds its two inputs at almost the same voltage. That comes from the feedback, not from a wire between the inputs: open the feedback path and it stops being true.',
-    'The output can never go past its limits. When the gain asks for more, the tops and bottoms of the wave flatten: clipping. A non-inverting circuit with a plain wire for RF and no resistor to the reference point has a gain of 1. That stage is a buffer: it copies a signal so the signal can drive a load.',
-    'A single-supply circuit runs from one rail, here 5 V, and makes its own 2.5 V reference halfway up, so the signal can ride on 2.5 V and swing both ways. That reference is a circuit reference point: not ground and not protective earth.',
+    'The output can never go past its limits. The room it has before them is its headroom. When the gain asks for more than that, the tops and bottoms of the wave flatten: clipping. A non-inverting circuit with a plain wire for RF and no resistor to the reference point has a gain of 1. That stage is a buffer: it copies a signal so the signal can drive a load.',
+    'A single-supply circuit runs from one rail, here 5 V, and makes its own 2.5 V reference halfway up (MID on the drawing), so the signal can ride on 2.5 V and swing both ways. That reference is a circuit reference point: not ground (the 0 V end of the supply) and not protective earth. Every voltage on this bench is still measured from the 0 V end.',
     'Real op-amps also limit how fast the output can change (slew rate) and how high in frequency the gain holds up (bandwidth), they add a little noise, and their inputs only work within a limited voltage range set by the rails. A teaching drawing like this one is not a finished design.',
   ],
   figure: {
     caption:
-      'An op-amp with its two inputs, its output and its supply rails; the feedback resistor RF from the output back to the − input; and the 10 kΩ resistor R1 at the − input. Beside it, a scope screen with three traces: the input, the output the gain asks for, and the output the model gives. When the bench refuses a setting, a graph shows where the input would swing instead.',
+      'An op-amp with its two inputs, its output and its supply rails; the feedback resistor RF from the output back to the − input; and the 10 kΩ resistor R1 at the − input. In SINGLE SUPPLY, C and RB let the input ride on MID, a 2.5 V point the circuit makes halfway up its 5 V rail. Under it, a scope screen with three traces: the input, the output the gain asks for, and the output the model gives. When the bench refuses a setting, a graph shows where the input would swing instead.',
     key: [
       'Triangle: the op-amp, pointing from its inputs to its output',
       '+ and −: the op-amp’s two inputs',
       '+5 V, −5 V: the two supply rails (+5 V and 0 V in SINGLE SUPPLY)',
       'RF: the feedback resistor, from the output back to the − input',
       'R1: the 10 kΩ resistor at the − input',
-      'REF: the reference point (0 V, or 2.5 V in SINGLE SUPPLY), not protective earth',
-      'IN trace: the input signal',
-      'Dashed trace: the output the gain asks for',
+      'REF: the reference point, 0 V, that every voltage is measured from; not protective earth',
+      'MID 2.5 V (SINGLE SUPPLY): a point the circuit makes halfway up its 5 V rail, 2.5 V above the 0 V rail',
+      'C, RB (SINGLE SUPPLY): the capacitor C passes the signal but blocks any steady voltage from the generator; the resistor RB holds the + input at MID, so the input rides on 2.5 V',
+      'Glowing wire: the signal’s path while POWER is ON',
+      'IN trace: the input signal (in SINGLE SUPPLY, at the + input, riding on 2.5 V)',
+      'CH2 ASKS, dashed: the output the gain asks for. The bench draws it; no probe can measure it',
       'OUT trace: the output this model really gives',
-      'Dashed curve (refused setting only): where INPUT 3 V would swing on 2.5 V, past the 0 V and 5 V rails',
+      'Numbered flags: where 0 V sits for each channel (CH1, CH2, CH3)',
+      'Dashed curve (refused setting only): where INPUT 3 V would swing on 2.5 V. The solid curve is INPUT 500 mV, and the straight lines are the 0 V and 5 V rails',
     ],
   },
   model:
-    'MODEL: an ideal op-amp with no speed, bandwidth or noise limits. In this model its output cannot come closer than 1 V to either supply rail: ±4 V on ±5 V rails, and 1 V to 4 V on a single 5 V rail.',
+    'MODEL: an ideal op-amp with no speed, bandwidth or noise limits. In this model its output cannot come closer than 1 V to either supply rail: ±4 V on ±5 V rails, and 1 V to 4 V on a single 5 V rail. In SINGLE SUPPLY, MID is an exact 2.5 V and C passes the whole signal.',
   interaction: {
     kind: 'simulator',
     unit: 'e14_gain',
@@ -103,7 +107,7 @@ export const LESSON_14: ElectronicsLessonDef = {
         id: 'power',
         label: 'POWER',
         range: 'OFF / ON',
-        note: 'Turns the op-amp’s supply off and on: +5 V and −5 V, or one 5 V rail in SINGLE SUPPLY.',
+        note: 'Turns the bench off and on: the op-amp’s supply (+5 V and −5 V, or one 5 V rail in SINGLE SUPPLY) and the signal generator’s output.',
       },
       {
         id: 'circuit',
@@ -134,7 +138,13 @@ export const LESSON_14: ElectronicsLessonDef = {
       {
         id: 'e14_off',
         label: 'Power off',
-        caption: 'The supply is off. All three traces lie flat at 0 V, and the circuit can be changed.',
+        caption: 'The supply and the signal generator are off. All three traces lie flat at 0 V, and the circuit can be changed.',
+      },
+      {
+        id: 'e14_off_open',
+        label: 'Power off, feedback open',
+        caption:
+          'The supply and the signal generator are off, and all three traces lie flat at 0 V. The feedback path is open, so the resistors set no gain until FEEDBACK is CONNECTED again.',
       },
       {
         id: 'e14_noninv_gain2',
@@ -182,7 +192,7 @@ export const LESSON_14: ElectronicsLessonDef = {
         id: 'e14_single',
         label: 'SINGLE SUPPLY',
         caption:
-          'One 5 V rail, and a 2.5 V reference made inside the circuit, halfway up the rail. The signal rides on 2.5 V. With RF 10 kΩ (gain 2), 500 mV peak in gives an output from 1.5 V to 3.5 V: 1 V peak around 2.5 V. The 2.5 V point is a circuit reference, not ground and not protective earth.',
+          'One 5 V rail, and MID, a 2.5 V reference made inside the circuit, halfway up the rail. C and RB let the signal ride on 2.5 V. With RF 10 kΩ (gain 2), 500 mV peak in gives an output from 1.5 V to 3.5 V: 1 V peak around 2.5 V. Every voltage here is measured from the 0 V end of the rail. MID is a circuit reference, not ground and not protective earth.',
       },
       {
         id: 'e14_single_more',
@@ -203,7 +213,7 @@ export const LESSON_14: ElectronicsLessonDef = {
     {
       id: 'e14_q1',
       prompt:
-        'NON-INVERTING with two 10 kΩ resistors gives a gain of 2, and in this model the output cannot pass ±4 V. You set INPUT to 3 V peak. What does the output do?',
+        'NON-INVERTING with two 10 kΩ resistors gives a gain of 2, on this bench’s ±5 V rails. You set INPUT to 3 V peak. What does the output do?',
       choices: [
         {
           id: 'a_six',
@@ -291,7 +301,7 @@ export const LESSON_14: ElectronicsLessonDef = {
     {
       id: 't_readouts',
       anchor: 'ew.14.readouts',
-      says: 'The scope screen draws voltage over time: the input, a dashed trace for the output the gain asks for, and the output this model really gives. The readouts show each peak.',
+      says: 'The scope screen draws voltage over time: the input, a dashed trace for the output the gain asks for, and the output this model really gives. IN PK, ASKS PK and OUT PK show each peak (PK).',
     },
     {
       id: 't_circuit',
@@ -301,7 +311,7 @@ export const LESSON_14: ElectronicsLessonDef = {
     {
       id: 't_input',
       anchor: ['ew.14.input', 'ew.14.feedback', 'ew.14.power'],
-      says: 'INPUT sets the signal generator to 500 mV (millivolts) or 3 V peak. FEEDBACK OPEN breaks the feedback path, as a fault would. POWER switches the supply.',
+      says: 'INPUT sets the signal generator to 500 mV (millivolts) or 3 V peak. FEEDBACK OPEN breaks the feedback path, as a fault would. POWER switches the supply and the generator.',
     },
   ],
   introduces: ['drawing', 'key', 'readouts', 'power', 'circuit', 'rf', 'input', 'feedback'],
@@ -366,6 +376,46 @@ export const LESSON_14: ElectronicsLessonDef = {
         'The output no longer follows the input. It sits at +4 V or −4 V and flips to the other limit each time the input crosses 0 V.',
       why: 'Without feedback nothing holds the inputs together, and the op-amp’s own huge gain drives the output to a limit. The two inputs sit close only while feedback works.',
       target: { control: 'feedback', value: 'open' },
+    },
+    {
+      id: 'power_off_repair',
+      anchor: ['ew.14.power', 'ew.14.readouts'],
+      do: 'Tap POWER and pick OFF.',
+      notice: 'All three traces lie flat at 0 V. With the supply off, FEEDBACK can be set back to CONNECTED, and CIRCUIT can be changed.',
+      why: 'Putting the feedback back is a repair, and a repair is a circuit change: it waits until the supply is off.',
+      target: { control: 'power', value: 'off' },
+    },
+    {
+      id: 'feedback_connected',
+      anchor: ['ew.14.feedback', 'ew.14.drawing'],
+      do: 'Tap FEEDBACK and pick CONNECTED.',
+      notice: 'The feedback wire in the drawing is whole again: it runs from the output back through RF to the − input.',
+      why: 'With the feedback path repaired, the two resistors set the gain again as soon as the power is back on.',
+      target: { control: 'feedback', value: 'connected' },
+    },
+    {
+      id: 'input_500',
+      anchor: ['ew.14.input', 'ew.14.readouts'],
+      do: 'Tap INPUT and pick 500 mV.',
+      notice: 'IN PK still reads 0 V, because the generator gives no signal while POWER is OFF. The INPUT control in the dock shows the level it will give once the power is back on.',
+      why: 'The next step picks SINGLE SUPPLY, which the bench refuses at INPUT 3 V: a 3 V peak signal riding on 2.5 V would swing past both ends of its 5 V supply.',
+      target: { control: 'input', value: '500_mv' },
+    },
+    {
+      id: 'circuit_single',
+      anchor: ['ew.14.circuit', 'ew.14.drawing'],
+      do: 'Tap CIRCUIT and pick SINGLE SUPPLY.',
+      notice: 'The rails now read +5 V and 0 V. RB holds the + input at MID 2.5 V, halfway up the rail, C passes the signal in, and R1 runs from the − input to MID.',
+      why: 'One rail gives no negative voltage, so the circuit makes its own 2.5 V point for the signal to swing around. MID is not ground (the 0 V rail) and not protective earth.',
+      target: { control: 'circuit', value: 'single_supply' },
+    },
+    {
+      id: 'power_on_single',
+      anchor: ['ew.14.power', 'ew.14.readouts'],
+      do: 'Tap POWER and pick ON.',
+      notice: 'GAIN reads 3: with RF at 20 kΩ, this non-inverting circuit gives 1 + 20 kΩ ÷ 10 kΩ. The output swings from 1 V to 4 V, 1.5 V peak around MID 2.5 V, right up to the 1 V and 4 V limits.',
+      why: 'Riding on 2.5 V, the signal swings both ways within one 5 V supply. Every voltage here is still measured from the 0 V rail, which is why MID reads 2.5 V.',
+      target: { control: 'power', value: 'on' },
     },
   ],
   task: [

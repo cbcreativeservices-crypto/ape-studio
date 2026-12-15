@@ -27,6 +27,8 @@ const KEY_CELLS_04: readonly KeyCell[] = [
   keySwatch('reference'),
   keySwatch('junction'),
   keySwatch('current_arrow'),
+  keySwatch('tag_volts'),
+  { swatch: null, letter: 'NONE', letterColor: INK.print },
 ];
 
 function drawingPanel(s: Scene04): BenchPanel {

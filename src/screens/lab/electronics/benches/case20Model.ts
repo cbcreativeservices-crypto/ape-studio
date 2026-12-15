@@ -190,6 +190,8 @@ const NO_JOB = 'No unit is on the bench. Pick a JOB.';
 export function spoken(display: string): string {
   if (display === NO_READING) return 'no reading';
   if (display === 'OL') return 'OL, over limit: no connection';
+  // One volt is singular (WK2-D-20-03, FX7 round 4).
+  if (/^−?1 V$/.test(display)) return `${display.startsWith('−') ? 'minus ' : ''}1 volt`;
   return display
     .replace(/ mV$/, ' millivolts')
     .replace(/ V$/, ' volts')
@@ -402,7 +404,9 @@ export const STOP_20 = STOP_CHOICE_ID;
  *                                     locked on that unit)
  *   otherwise, in this order          e20_repair_refused (a part action picked with POWER ON) ·
  *                                     e20_ohms_refused (METER Ω with POWER ON) ·
- *                                     e20_verified (the repair is done) or e20_signal_lost (diagnose / act: the
+ *                                     e20_job_passed (stage passed) or e20_diagnosed (stage act: the right diagnosis
+ *                                     picked; FX7 2026-12-15, the targets of the guide's last and card steps) ·
+ *                                     e20_verified (stage verify: repair made, retest not yet logged) or e20_signal_lost (diagnose / act: the
  *                                     record now holds a point with the signal and the next one dead) ·
  *                                     e20_go_on (no warning signs: the work goes on)
  */
@@ -412,14 +416,19 @@ export function lessonStates20(m: CaseMoment): string[] {
   const out: string[] = [];
   if (m.actionRefused) out.push('e20_repair_refused');
   if (pick(m.v, 'tool') === 'meter_ohms' && isPowered(m.v) && m.reading.refusal) out.push('e20_ohms_refused');
-  if (m.repaired) out.push('e20_verified');
-  else if (m.stage === 'diagnose' || m.stage === 'act') out.push('e20_signal_lost');
+  if (m.stage === 'passed') out.push('e20_job_passed');
+  if (m.stage === 'act') out.push('e20_diagnosed');
+  // e20_verified ('Repair made') only until the retest is logged: at passed, e20_job_passed says it (EX2-B-18, FX7 round 3).
+  if (m.repaired) {
+    if (m.stage !== 'passed') out.push('e20_verified');
+  } else if (m.stage === 'diagnose' || m.stage === 'act') out.push('e20_signal_lost');
   out.push('e20_go_on');
   return out.slice(0, 3);
 }
 
 /** The bench's own panel the lesson's tour points at (`ew.20.drawing`). The page itself registers `ew.20.key`,
  *  `ew.20.symptom` (the job box at the top of the page under the display: the one page anchor that is on screen
- *  before the student scrolls), `ew.20.record`, `ew.20.e20_hazard_check` and `ew.20.checks` (PAGE_ANCHORS_20). */
+ *  before the student scrolls), `ew.20.record`, `ew.20.e20_hazard_check`, `ew.20.diagnosis` and `ew.20.action` (the
+ *  DIAGNOSIS and ACTION sections, for the guide's two card steps: FX7 2026-12-15) and `ew.20.checks` (PAGE_ANCHORS_20). */
 export const ANCHORS_20: readonly string[] = ['drawing'];
-export const PAGE_ANCHORS_20: readonly string[] = ['key', 'symptom', 'record', 'e20_hazard_check', 'checks'];
+export const PAGE_ANCHORS_20: readonly string[] = ['key', 'symptom', 'record', 'e20_hazard_check', 'diagnosis', 'action', 'checks'];

@@ -376,7 +376,9 @@ describe('L2 bench model: the board, the schematic and the numbers', () => {
           assert.equal(o.scene.arrows.length > 0, live, `${w} ${s} ${p}: arrows`);
           if (w !== 'correct_loop') {
             assert.equal(bez(o, 'LOOP'), 'OPEN');
-            assert.equal(o.states[0], `e02_${w}`);
+            // the SCHEMATIC draws the design (CG-1-009): one state says the board differs; the BREADBOARD names the fault
+            assert.equal(o.states[0], 'e02_fault_on_schematic');
+            assert.equal(at({ view: 'breadboard', wiring: w, switch: s, power: p }).states[1], `e02_${w}`);
             assert.equal(o.states.includes('e02_fault_powered'), p === 'on');
           }
         }
@@ -391,7 +393,7 @@ describe('L2 bench model: the board, the schematic and the numbers', () => {
       }
   });
 
-  it('the board and the schematic solve to the same readings (the schematic is the board drawn)', () => {
+  it('the board as built and the same circuit in the schematic’s node names solve to the same readings', () => {
     for (const w of WIRINGS)
       for (const closed of [false, true])
         for (const powered of [false, true]) {
@@ -462,9 +464,9 @@ describe('L2 bench model: the board, the schematic and the numbers', () => {
     assert.equal(o.scene.arrows.find((a: AnyRec) => a.part === 'J2').label, '5 mA');
   });
 
-  it('task line 1 cannot be proved by WRONG ROW (it is on screen at START): its proof is the other two faults', () => {
-    assert.deepEqual(M2.model02(M2.START_02).states, ['e02_wrong_row']);
-    assert.deepEqual(LESSON_02.task[0].proof, ['e02_broken_rail', 'e02_no_return']);
+  it('task line 1 is proved on the BREADBOARD only: START (SCHEMATIC) shows no fault’s own state, the proof is all three', () => {
+    assert.deepEqual(M2.model02(M2.START_02).states, ['e02_fault_on_schematic']);
+    assert.deepEqual(LESSON_02.task[0].proof, ['e02_wrong_row', 'e02_broken_rail', 'e02_no_return']);
   });
 });
 
@@ -521,8 +523,9 @@ describe('L3 bench model: Ohm’s law, the LIMIT and the ratings', () => {
     );
     assert.deepEqual([h.scene.bands.valueText, h.scene.bands.minText, h.scene.bands.maxText], ['100 Ω', '95 Ω', '105 Ω']);
     // KEY: the band lines only in the COLOR BANDS view.
-    assert.deepEqual(k.keyHere!.slice(7), [true, true, true]);
-    assert.deepEqual(at({}).keyHere!.slice(7), [false, false, false]);
+    // (FX1 2026-12-15: REF and the voltage-tag lines sit before the bands, at 7 and 8)
+    assert.deepEqual(k.keyHere!.slice(9), [true, true, true]);
+    assert.deepEqual(at({}).keyHere!.slice(9), [false, false, false]);
   });
 
   it('quick checks: 120 mA and 1.44 W; CC at 2 V with 40 mW; 1.02 kΩ is inside 1 kΩ ±5 %', () => {
@@ -652,9 +655,10 @@ describe('L4 bench model: series, parallel, divider, potentiometer', () => {
   });
 
   it('KEY: the potentiometer, OUT and LOAD lines follow the layout; arrows only with POWER ON', () => {
-    assert.deepEqual(at({ circuit: 'series' }).keyHere, [true, true, false, false, false, true, true, true]);
-    assert.deepEqual(at({ circuit: 'pot' }).keyHere, [true, false, true, true, false, true, true, true]);
-    assert.deepEqual(at({ circuit: 'pot', load: 'r_1k' }).keyHere, [true, true, true, true, true, true, true, true]);
+    // (FX1 2026-12-15: two KEY lines added at the end: the voltage on a wire, the LOAD NONE note)
+    assert.deepEqual(at({ circuit: 'series' }).keyHere, [true, true, false, false, false, true, true, true, true, false]);
+    assert.deepEqual(at({ circuit: 'pot' }).keyHere, [true, false, true, true, false, true, true, true, true, false]);
+    assert.deepEqual(at({ circuit: 'pot', load: 'r_1k' }).keyHere, [true, true, true, true, true, true, true, true, true, true]);
     assert.equal(M4.model04(M4.START_04).keyHere![7], false);
   });
 

@@ -36,7 +36,15 @@
  *    can call the figure rough; and where the short formula would give more
  *    than PSU_SHORT_FORMULA_LIMIT_FRACTION of the rail (assumed for this model)
  *    it gives NO number: refusal `beyond_short_formula`. The default
- *    `model: 'auto'` (Case C) is unchanged.
+ *    `model: 'auto'` is unchanged.
+ *    `model: 'charge_drain'` (FX6 2026-12-15, ruling R14; Lesson 16's RIPPLE and
+ *    SPECTRUM views and Case C): the simplified charge / discharge model at
+ *    EVERY size, small ripple too, so the scope and the spectrum always show a
+ *    real refill that takes part of each cycle (never the instant-recharge
+ *    sawtooth). The short formula stays in `approxVpp` only, the figure a page
+ *    prints as its prediction. 10 mA, 1000 µF: 95.31 mV at 100 Hz and
+ *    79.76 mV at 120 Hz, against the formula's 100 mV and 83.33 mV; 100 µF:
+ *    854.5 mV (formula 1 V). `approximationHolds` is still reported.
  *    Ranges: load 1 mA to 500 mA; ripple 100 or 120 Hz (after a full-wave
  *    rectifier on 50 or 60 Hz); capacitance 10 µF to 10 000 µF; rail 3 to 15 V.
  * 2. LINEAR REGULATOR (quiescent current ignored):
@@ -45,7 +53,8 @@
  *    'dropout': the output is no longer held and follows Vin − dropout.
  *    A heat note above REG_HEAT_LIMIT_W (assumed).
  *    Ranges: Vin 0 to 24 V; Vout 1.5 to 15 V; current 0 to 1 A.
- * 3. CASE C: 10 mA load, 100 Hz ripple, 9 V rail.
+ * 3. CASE C: 10 mA load, 100 Hz ripple, 9 V rail, the rail ripple from
+ *    `model: 'charge_drain'` (R14).
  *    'nominal' 1000 µF; 'failed_capacitor' 100 µF (the capacitance falls, the
  *    ripple rises); 'injected_noise' 1000 µF (normal rail ripple) PLUS a fixed
  *    interference sine added at the SIGNAL input (INJECTED_NOISE_HZ, not
@@ -92,8 +101,9 @@ export const RIPPLE_CONDITIONS =
   'The quick estimate assumes a nearly constant load current, a brief recharge at each peak, and a ripple that is small next to the rail.';
 
 /** 'auto' (default): the short formula while it holds, else the simplified model. 'short_formula': always the short
- *  formula (flagged rough when it does not hold), and no number past PSU_SHORT_FORMULA_LIMIT_FRACTION of the rail. */
-export type RippleModel = 'auto' | 'short_formula';
+ *  formula (flagged rough when it does not hold), and no number past PSU_SHORT_FORMULA_LIMIT_FRACTION of the rail.
+ *  'charge_drain': the simplified charge / discharge model at every size (R14). */
+export type RippleModel = 'auto' | 'short_formula' | 'charge_drain';
 export type RippleParams = { loadAmps: number; rippleHz: number; capacitanceF: number; railVolts?: number; model?: RippleModel };
 export type RippleOk = {
   ok: true;
@@ -109,7 +119,8 @@ export type RippleOk = {
   approxVpp: number;
   /** ΔV ≤ PSU_APPROX_FRACTION (5 %) of the rail. */
   approximationHolds: boolean;
-  /** The simplified charge / discharge model's ripple; null while the approximation holds. */
+  /** The simplified charge / discharge model's ripple; null while the approximation holds (never null with
+   *  `model: 'charge_drain'`). */
   simplifiedVpp: number | null;
   /** What the page prints: the approximation when it holds (or always, with `model: 'short_formula'`), else the
    *  simplified value. */
@@ -136,8 +147,8 @@ function checkRipple(p: RippleParams): Refusal | null {
   if (rail < PSU_RAIL_RANGE_V.min || rail > PSU_RAIL_RANGE_V.max) {
     return { ok: false, reason: 'rail_out_of_range', message: 'The rail runs from 3 V to 15 V in this model.' };
   }
-  if (p.model !== undefined && p.model !== 'auto' && p.model !== 'short_formula') {
-    return { ok: false, reason: 'unknown_model', message: 'Pick the short formula or the automatic choice of model.' };
+  if (p.model !== undefined && p.model !== 'auto' && p.model !== 'short_formula' && p.model !== 'charge_drain') {
+    return { ok: false, reason: 'unknown_model', message: 'Pick the short formula, the charge-and-drain model or the automatic choice of model.' };
   }
   return null;
 }
@@ -164,8 +175,9 @@ export function reservoirRipple(p: RippleParams): RippleOk | Refusal {
         'With this little capacitance for this much current, the rail would sag far more than the short formula can describe, so no ripple number is given. In a real supply the rail would fall out of its working range.',
     };
   }
-  const simplified = holds ? null : tidy(solveFor(p, rail).rippleVpp);
-  const short = holds || model === 'short_formula';
+  const drain = model === 'charge_drain';
+  const simplified = holds && !drain ? null : tidy(solveFor(p, rail).rippleVpp);
+  const short = !drain && (holds || model === 'short_formula');
   return {
     ok: true,
     loadAmps: p.loadAmps,
@@ -182,6 +194,8 @@ export function reservoirRipple(p: RippleParams): RippleOk | Refusal {
     reportedModel: short ? 'small_ripple' : 'simplified',
     note: holds
       ? null
+      : drain
+        ? 'The ripple is more than 5 % of the rail, so the short formula is only a rough guide here: the capacitor drains for less than a full ripple period because the next peak recharges it early.'
       : model === 'short_formula'
         ? 'The ripple is more than 5 % of the rail, so the short formula is only a rough guide here. The real ripple differs from it, because the next peak recharges the capacitor before a full ripple period has passed.'
         : 'The ripple is more than 5 % of the rail, so the quick estimate no longer fits. The reading shows the simplified model, where the capacitor drains for less than a full ripple period because the next peak recharges it early.',
@@ -336,12 +350,14 @@ export type NoiseEvidenceOk = {
   assumed: { psrrDb: number; stageGain: number; injectedHz: number; injectedPeakVolts: number };
 };
 
+/** Case C's rail: the charge-and-drain model at every size (R14, FX6 2026-12-15): healthy 95.31 mV, failed 854.5 mV. */
 function caseCParams(variant: CaseCVariant): RippleParams {
   return {
     loadAmps: CASE_C_LOAD_A,
     rippleHz: CASE_C_RIPPLE_HZ,
     capacitanceF: variant === 'failed_capacitor' ? RESERVOIR_FAILED_F : RESERVOIR_NOMINAL_F,
     railVolts: CASE_C_RAIL_V,
+    model: 'charge_drain',
   };
 }
 
@@ -384,4 +400,54 @@ export function noiseWave(variant: CaseCVariant, tEnd: number, n: number): Noise
   const inj = variant === 'injected_noise' ? INJECTED_NOISE_PEAK_V * CASE_C_STAGE_GAIN : 0;
   const output = w.t.map((x, i) => (w.volts[i] - mid) * k + inj * Math.sin(2 * Math.PI * INJECTED_NOISE_HZ * x));
   return { ok: true, t: w.t, rail: w.volts, output };
+}
+
+// ── 4. The rail as a spectrum (Lesson 16's SPECTRUM view; added by FX6, 2026-12-15) ──
+/*
+ * The same AC-coupled rail wave the scope draws with `model: 'charge_drain'` (the model Case C uses, R14), taken
+ * over exactly ONE ripple period T = 1 ÷ rippleHz with RIPPLE_SPECTRUM_SAMPLES points (t = T × i ÷ N, T itself left
+ * out), its average over those points taken away, then the discrete Fourier transform:
+ *   X_k = Σ_{i=0}^{N−1} x_i × e^(−j 2π k i ÷ N),  line k at f_k = k ÷ T,  peak = 2|X_k| ÷ N,  RMS = peak ÷ √2
+ * for f_k up to RIPPLE_SPECTRUM_MAX_HZ. These are the steps engine/caseC.ts `spectrumLines` takes at its RAIL test
+ * point, in the same order, so Case C's rail (10 mA, 100 Hz, 1000 µF or 100 µF) gives the very same lines here
+ * (test/electronicsReviewFX6_20261215 pins every line equal). Remembered per input (eight inputs on Lesson 16),
+ * frozen: the same inputs always give the same, unchanged result.
+ */
+export const RIPPLE_SPECTRUM_SAMPLES = 2000;
+export const RIPPLE_SPECTRUM_MAX_HZ = 20_000;
+export type RippleLine = { hz: number; rmsVolts: number };
+export type RippleSpectrum = { ok: true; rippleHz: number; lines: readonly RippleLine[] };
+const RIPPLE_SPECTRUM_MEMO = new Map<string, RippleSpectrum>();
+
+export function rippleSpectrum(p: RippleParams): RippleSpectrum | Refusal {
+  const auto: RippleParams = { loadAmps: p?.loadAmps, rippleHz: p?.rippleHz, capacitanceF: p?.capacitanceF, railVolts: p?.railVolts ?? PSU_RAIL_DEFAULT_V, model: 'charge_drain' };
+  const bad = checkRipple(auto);
+  if (bad) return bad;
+  const key = `${auto.loadAmps}|${auto.rippleHz}|${auto.capacitanceF}|${auto.railVolts}`;
+  const known = RIPPLE_SPECTRUM_MEMO.get(key);
+  if (known) return known;
+  const period = 1 / auto.rippleHz;
+  const N = RIPPLE_SPECTRUM_SAMPLES;
+  // rippleWave's time axis runs 0..tEnd INCLUSIVE: ask for N + 1 points and drop the last (one whole period later).
+  const w = rippleWave(auto, period, N + 1);
+  if (!w.ok) return w;
+  const raw = w.volts.slice(0, N);
+  const avg = raw.reduce((s, x) => s + x, 0) / N;
+  const x = raw.map((v) => v - avg);
+  const kMax = Math.floor(RIPPLE_SPECTRUM_MAX_HZ * period + 1e-9);
+  const lines: RippleLine[] = [];
+  for (let k = 1; k <= kMax; k++) {
+    let re = 0;
+    let im = 0;
+    for (let i = 0; i < N; i++) {
+      const a = (2 * Math.PI * k * i) / N;
+      re += x[i]! * Math.cos(a);
+      im -= x[i]! * Math.sin(a);
+    }
+    const peak = (2 * Math.hypot(re, im)) / N;
+    lines.push(Object.freeze({ hz: tidy(k / period), rmsVolts: tidy(peak / Math.SQRT2) }));
+  }
+  const out: RippleSpectrum = Object.freeze({ ok: true as const, rippleHz: auto.rippleHz, lines: Object.freeze(lines) });
+  RIPPLE_SPECTRUM_MEMO.set(key, out);
+  return out;
 }

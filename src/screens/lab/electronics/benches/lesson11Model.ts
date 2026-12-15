@@ -12,8 +12,13 @@
  * `SliderControl.stops` is one fixed list, and the reachable cutoffs 1.592 kHz
  * and 1.751 kHz sit within 3 % of the lane of each other, so a fixed list
  * cannot hold both. The stop is made in `settle11` instead: a FREQ change that
- * lands within 3 % of the lane of the present cutoff snaps to the cutoff as
- * the CUTOFF readout prints it (1592, 1751, 159.2, 15920 Hz). The value is
+ * lands within FREQ_STOP_REACH (1 %) of the lane of the present cutoff snaps
+ * to the cutoff as the CUTOFF readout prints it (1592, 1751, 159.2, 15920 Hz).
+ * 1 %, not the shared 3 % (FX4, EX-C-013): on this 3-decade log lane 3 % was
+ * ±23 % in frequency, so nothing from 1.29 kHz to 1.96 kHz could be read and
+ * the + key's 2 % step snapped straight back. 1 % is ±7 %, and half the + / −
+ * keys' least step (rack/laneStep LANE_MIN_STEP 2 %), so a walk of taps always
+ * lands on the stop and one tap always leaves it (1.592 kHz to 1.828 kHz). The value is
  * then the same number the guide's target uses ('1592'), and LEVEL / PHASE at
  * that value print the cutoff's −3.01 dB / ±45.0° (−3.84 dB loaded). The
  * slider's two ends (20 Hz, 20 kHz) never snap, so they stay reachable.
@@ -85,6 +90,9 @@ const SCOPE_DIVS_X = 10;
 const DB_MIN = -60;
 const DB_MAX = 6;
 const DB_TICKS = [0, -10, -20, -30, -40, -50, -60];
+
+/** How near the cutoff (as a share of the lane) a FREQ change must land to snap to it (see the header). */
+export const FREQ_STOP_REACH = 0.01;
 
 const FREQ_CONTROL: SliderControl = {
   id: 'freq',
@@ -180,7 +188,7 @@ export function settle11(next: BenchValues, changed: string): BenchValues {
   if (x <= FREQ_MIN || x >= FREQ_MAX) return next;
   const stop = cutoffStop(next);
   if (!Number.isFinite(stop) || stop < FREQ_MIN || stop > FREQ_MAX) return next;
-  if (Math.abs(toLane(FREQ_CONTROL, x) - toLane(FREQ_CONTROL, stop)) <= 0.03) return { ...next, freq: stop };
+  if (Math.abs(toLane(FREQ_CONTROL, x) - toLane(FREQ_CONTROL, stop)) <= FREQ_STOP_REACH) return { ...next, freq: stop };
   return next;
 }
 
@@ -399,7 +407,7 @@ export function model11(v: BenchValues): Model11 {
   const title = offDot.length
     ? offDot.map((r) => `${r.freqLabel}: ${r.levelLabel}`).join(' · ')
     : passband.gainLabel !== fmtRatio(1)
-      ? `PASS BAND: ${passband.gainLabel} OF THE INPUT`
+      ? `PASS-BAND LEVEL: ${passband.gainLabel} OF THE INPUT`
       : `AT THE CUTOFF: ${cutoff.ratioLabel} OF THE INPUT`;
   const graphPanel: GraphSpec11 = {
     x: freqAxis(),

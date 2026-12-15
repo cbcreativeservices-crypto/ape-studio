@@ -4,9 +4,9 @@
  * no engine import and no number formatting).
  *
  * One drawing panel, `ew.13.drawing` (lesson13Layout.ts shares the height out):
- *   VIEW AMPLIFIER  the schematic (+5 V, RC, the NPN with B, C and E, REF; the collector voltage on the collector wire,
- *                   the collector current's arrow while it flows) over the graph of the collector voltage over time
- *                   (VC solid yellow 'a'; the 5 V top and the 200 mV floor dashed violet 'c');
+ *   VIEW AMPLIFIER  the schematic (+5 V, RC, the NPN with B, C and E, BASE DRIVE, REF; the collector voltage on the
+ *                   collector wire, the collector current's arrow while it flows) over the graph of the collector voltage
+ *                   over time (VC solid yellow 'a'; V RC solid cyan 'b'; the 5 V top and the 200 mV floor dashed violet 'c');
  *   VIEW SWITCH     the schematic (+5 V, R, the LED lit or dark, the MOSFET with G, D and S, the GATE voltage, REF).
  * The KEY's marks are the kits' own swatches, the same marks the drawing uses.
  */
@@ -25,13 +25,17 @@ import { CONTROLS_13, START_13, model13, type Scene13 } from './lesson13Model';
 const KEY_CELLS_13: readonly KeyCell[] = [
   keySwatch('npn'),
   keySwatch('npn'),
+  keySwatch('terminal'),
   keySwatch('mosfet_n'),
   keySwatch('resistor'),
   keySwatch('terminal'),
   keySwatch('reference'),
   keySwatch('led'),
   keySwatch('resistor'),
+  keySwatch('current_arrow'),
+  keySwatch('wire_live'),
   panelSwatch('curve_a'),
+  panelSwatch('curve_b'),
   panelSwatch('curve_c', { dashed: true }),
 ];
 

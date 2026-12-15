@@ -220,9 +220,9 @@ export function scopeView(signal: SignalParams, settings: ScopeSettings): ScopeV
   const readingError: ReadingError = factor === 1 ? 'none' : factor < 1 ? 'reads_ten_times_small' : 'reads_ten_times_large';
   const probeMessage =
     readingError === 'reads_ten_times_small'
-      ? 'PROBE is ×10 but SCOPE SET is ×1. The ×10 probe divides the voltage by ten and the scope does not multiply it back, so every number on the screen is ten times too small. Set SCOPE SET to ×10.'
+      ? 'PROBE is ×10 but SCOPE SET is ×1. The ×10 probe divides the voltage by ten and the scope does not multiply it back, so every voltage on the screen is ten times too small. The time and frequency readings stay true. Set SCOPE SET to ×10.'
       : readingError === 'reads_ten_times_large'
-        ? 'PROBE is ×1 but SCOPE SET is ×10. The scope multiplies by ten a voltage the probe never divided, so every number on the screen is ten times too large. Set SCOPE SET to ×1.'
+        ? 'PROBE is ×1 but SCOPE SET is ×10. The scope multiplies by ten a voltage the probe never divided, so every voltage on the screen is ten times too large. The time and frequency readings stay true. Set SCOPE SET to ×1.'
         : null;
   const removed = ch.coupling === 'ac' ? signal.offset : 0;
   const shownOffset = factor * (signal.offset - removed);

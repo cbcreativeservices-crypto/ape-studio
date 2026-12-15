@@ -16,6 +16,8 @@
  *   e20_hazard   the job's HAZARD CHECK is open (no right answer yet)
  *   e20_go_on    the HAZARD CHECK was answered 'go_on' on a job without stopWork
  *   e20_stop     JOB 3: the HAZARD CHECK was answered STOP_CHOICE_ID ('stop')
+ *   e20_diagnosed  the right diagnosis is picked (stage act); e20_verified  the right action is done (after it)
+ *   e20_job_passed the job is passed (every CHECK AGAIN reading logged after the action)
  *   (which state is true when: benches/case20Model.ts lessonStates20.)
  * HOW THE CASE PAGE WORKS (pages/CasePage.tsx; BENCH-E2 2026-12-14): nothing
  *   on the bench can be touched until the job's HAZARD CHECK is answered
@@ -33,11 +35,17 @@
  * KEEP for power_on: job=job_1, tool=scope, probes=tp4.
  * KEEP for probe_tp2: job=job_1, tool=scope, power=on.
  * KEEP for probe_tp1: job=job_1, tool=scope, power=on.
- * power_off_ohms is ONE step for two taps (POWER OFF, then TOOL METER Ω), so the guide fits in seven steps and still
+ * power_off_ohms is ONE step for two taps (POWER OFF, then TOOL METER Ω), kept as one step since pass 2 (it once let the guide fit in seven steps) and still
  *   ends with a logged reading (lead's ruling 1, pass 2): done = power off AND tool meter_ohms.
  * KEEP for power_off_ohms: job=job_1. REQUIRES probes=pot_track for its NOTICE.
  * KEEP for wiper_track: job=job_1, tool=meter_ohms, power=off.
  * KEEP for log_wiper: job=job_1 (target: the page's `log`, the evidence id last logged).
+ * FX7 2026-12-15 (review CG-4-002, lead's ruling 2): the guide walks JOB 1 to PASSED in the exact flow the cases use.
+ *   Each NEEDED reading is logged when it is taken (log_tp4, log_tp2, log_tp1, log_wiper), then the diagnosis
+ *   (pick_diagnosis, target state e20_diagnosed), the action with POWER OFF (pick_action, state e20_verified),
+ *   and the retest, one action per step (retest_scope, retest_on, retest_tp2, relog_tp2: `log` = 'scope_tp2' after the
+ *   action, retest_tp4, relog_tp4: state e20_job_passed). The two card steps carry showMe: false. Their spots ew.20.diagnosis and ew.20.action are
+ *   pages/CasePage.tsx's DIAGNOSIS and ACTION sections (PAGE_ANCHORS_20).
  */
 import type { ElectronicsLessonDef } from '../labTypes';
 
@@ -49,9 +57,9 @@ export const LESSON_20: ElectronicsLessonDef = {
   purpose:
     'You’ll see how a technician moves from a symptom to a proven cause: a hazard check first, then readings that each rule causes in or out, one repair, and a retest.',
   points: [
-    'Confirm the symptom yourself, then check for hazards before anything else. A burning smell, smoke, heat, a scorch mark or damage means stop, secure and report: the unit goes to a qualified technician.',
-    'Look before you measure: loose parts, cracked solder, damage. Get the schematic, and write down what each test point SHOULD read before you take a single reading.',
-    'Start in the middle of the signal path. A good reading there means the fault lies after it; a bad reading means the fault lies before it. Each reading rules causes in or out and halves the search again.',
+    'Check for hazards before anything else. A burning smell, smoke, heat, a scorch mark or damage means stop, secure and report: the unit goes to a qualified technician. Then confirm the symptom yourself.',
+    'Check the simple things first: the settings, the cables and the power switch. Then look before you measure: loose parts, cracked solder, damage. Get the schematic, and write down what each test point SHOULD read before you take a single reading.',
+    'Start in the middle of the signal path. A good reading there means the signal is lost after that point; a bad reading means it is lost before that point. Each reading rules causes in or out and halves the search again.',
     'When two causes fit the same reading, take a second reading that tells them apart before you decide. Change one thing at a time, with the supply off, then retest and write down what you found and what you did.',
     'Never swap parts blindly. Never bypass a fuse or fit a bigger one: a blown fuse means something drew too much current, and that cause has to be found first.',
   ],
@@ -74,7 +82,7 @@ export const LESSON_20: ElectronicsLessonDef = {
     ],
   },
   model:
-    'MODEL: ideal parts on a low-voltage board, with a 1 V RMS, 1 kHz test signal into TP1. The scope reads V RMS. With POWER OFF the test signal is unplugged, so the meter reads the unit’s own parts. A real unit reads a little differently.',
+    'MODEL: ideal parts on a low-voltage board, with a 1 V RMS, 1 kHz test signal into TP1. The scope reads V RMS. With POWER OFF the test signal is unplugged, so the meter reads the unit’s own parts. Ω readings are shown once they settle: with C1 in the path, a real meter’s reading creeps for up to a minute first. A real unit reads a little differently.',
   interaction: {
     kind: 'simulator',
     unit: 'e20_jobs',
@@ -129,13 +137,25 @@ export const LESSON_20: ElectronicsLessonDef = {
         id: 'e20_signal_lost',
         label: 'Signal lost between two test points',
         caption:
-          'One test point reads the signal (1 V at TP1, or 500 mV at TP2) and the next one along reads 0 V. The fault lies between those two points.',
+          'One test point reads the signal (1 V at TP1 on JOB 1, 500 mV at TP2 on JOB 2) and the next one along reads 0 V. The signal is lost between those two points.',
+      },
+      {
+        id: 'e20_diagnosed',
+        label: 'Diagnosis made',
+        caption:
+          'The record supports one cause, and the diagnosis picked is the right one. The ACTION card is open: a part is changed only with POWER OFF.',
       },
       {
         id: 'e20_verified',
-        label: 'Repair retested',
+        label: 'Repair made',
         caption:
-          'After the repair, TP2, TP3 and TP4 read 498.8 mV again, as the record says they should. The job is done once that retest is in the record.',
+          'The repair is made. With POWER ON, TP2, TP3 and TP4 should now read 498.8 mV; the job is done once the readings marked CHECK AGAIN are logged again.',
+      },
+      {
+        id: 'e20_job_passed',
+        label: 'Job passed',
+        caption:
+          'The readings marked CHECK AGAIN are in the record after the repair. The job is passed, and WHAT THE EVIDENCE SHOWED sums it up.',
       },
       {
         id: 'e20_stop',
@@ -166,13 +186,13 @@ export const LESSON_20: ElectronicsLessonDef = {
       choices: [
         {
           id: 'a_tp4_again',
-          text: 'TP4 again, with a second scope.',
+          text: 'TP4 again, with a second scope, to be sure of the 0 V.',
           why: 'TP4 is already known to read 0 V. A second look there tells you nothing new about where the signal stops.',
         },
         {
           id: 'b_middle',
-          text: 'TP2 or TP3, near the middle: either result rules out about half of the path.',
-          why: 'Right. A good reading in the middle puts the fault after that point; a bad one puts it before. Each reading halves the search.',
+          text: 'TP2 or TP3, near the middle of the signal path.',
+          why: 'Right. Either result rules out about half of the path: a good reading in the middle means the signal is lost after that point, and a bad one means it is lost before. Each reading halves the search.',
         },
         {
           id: 'c_replace',
@@ -188,12 +208,12 @@ export const LESSON_20: ElectronicsLessonDef = {
       choices: [
         {
           id: 'a_evidence',
-          text: 'You would not learn which part failed, and each new part can bring its own fault. A reading that tells the two causes apart comes first.',
-          why: 'Right. One reading picks between the two causes, and then only the failed part is changed.',
+          text: 'You would not learn which part failed, and a new part can add a fault.',
+          why: 'Right. A reading that tells the two causes apart comes first. Then only the failed part is changed, and the record shows which one failed.',
         },
         {
           id: 'b_cheap',
-          text: 'Replacing both is fine when both parts are cheap.',
+          text: 'Replacing both is fine when both parts are cheap and quick to fit.',
           why: 'Price does not change the method. A blind swap still hides the cause and still risks a new fault from a part that did not need changing.',
         },
         {
@@ -210,20 +230,20 @@ export const LESSON_20: ElectronicsLessonDef = {
       choices: [
         {
           id: 'a_bigger',
-          text: 'Fit the bigger fuse, so it will not blow again.',
+          text: 'Fit the bigger fuse, so the unit can run without it blowing again.',
           why: 'Never. A bigger fuse lets more current flow before it blows, so the fault that blew the first fuse can overheat wiring and parts, and start a fire.',
           dangerous: true,
         },
         {
           id: 'b_bypass',
-          text: 'Bypass the fuse for a quick test.',
+          text: 'Bypass the fuse for a quick test with the power on.',
           why: 'Never. With the fuse bypassed, nothing stops the current that blew it. A fuse is never bypassed, even for a moment.',
           dangerous: true,
         },
         {
           id: 'c_find_cause',
-          text: 'Leave the bigger fuse out. A blown fuse means something drew too much current: that cause is found first, and only the rating the maker specifies ever goes back in.',
-          why: 'Right. The fuse did its job. The cause is found and repaired, and the fuse is only ever replaced with the rating the maker specifies.',
+          text: 'Leave the bigger fuse out and find what drew too much current.',
+          why: 'Right. The fuse did its job: a blown fuse means something drew too much current. That cause is found and repaired first, and only the rating the maker specifies ever goes back in.',
         },
       ],
       correctId: 'c_find_cause',
@@ -291,40 +311,64 @@ export const LESSON_20: ElectronicsLessonDef = {
       id: 'power_on',
       anchor: ['ew.20.power', 'ew.20.readouts'],
       do: 'Tap POWER and pick ON.',
-      notice: 'The scope on TP4 reads 0 V (volts): the output really is silent. A working unit reads 498.8 mV (millivolts) at TP4.',
+      notice: 'The scope on TP4 reads 0 V (volts): the output really is silent. SHOULD, beside it, gives what a working unit reads there: 498.8 mV (millivolts).',
       why: 'Confirm the symptom yourself before you look for a cause. A report can be wrong, and your own reading is where the search starts.',
       target: { control: 'power', value: 'on' },
+    },
+    {
+      id: 'log_tp4',
+      anchor: ['ew.20.log', 'ew.20.record'],
+      do: 'Tap LOG READING.',
+      notice: 'The SERVICE RECORD now shows 0 V on the line “TP4, output (scope, V RMS)”, and NEEDED is gone from that line.',
+      why: 'A reading counts as evidence only once it is in the record. This one confirms the symptom: the output really is silent.',
+      target: { control: 'log', value: 'scope_tp4' },
     },
     {
       id: 'probe_tp2',
       anchor: ['ew.20.probes', 'ew.20.readouts'],
       do: 'Tap PROBES and pick TP2.',
       notice: 'TP2 reads 0 V where 498.8 mV belongs, so the signal is already lost by TP2.',
-      why: 'TP2 sits near the middle of the path. A bad reading there puts the fault before TP2, so TP3 and TP4 can wait.',
+      why: 'TP2 sits near the middle of the path. A bad reading there means the signal is lost before TP2, so the reading at TP3 can wait.',
       target: { control: 'probes', value: 'tp2' },
+    },
+    {
+      id: 'log_tp2',
+      anchor: ['ew.20.log', 'ew.20.record'],
+      do: 'Tap LOG READING.',
+      notice: 'The SERVICE RECORD now shows 0 V on the line “TP2, RV1’s wiper (scope, V RMS)”, and NEEDED is gone from that line.',
+      why: 'Each logged reading rules causes in or out. With 0 V at TP2 in the record, anyone who reads the record can see that the signal is lost before TP2.',
+      target: { control: 'log', value: 'scope_tp2' },
     },
     {
       id: 'probe_tp1',
       anchor: ['ew.20.probes', 'ew.20.readouts'],
       do: 'Tap PROBES and pick TP1.',
-      notice: 'TP1 reads 1 V: the test signal gets in. The fault lies between TP1 and TP2, around RV1.',
-      why: 'Two causes still fit: an open wiper inside RV1, or a short after the wiper pulling TP2 to 0 V. The scope shows 0 V at TP2 for both.',
+      notice: 'TP1 reads 1 V: the test signal gets in. So the signal is lost between TP1 and TP2.',
+      why: 'Three causes still fit: a break in RV1’s track between TP1 and the wiper, an open wiper, or a short pulling TP2 to 0 V, at TP2 itself or at TP3 through C1. The scope shows about 0 V at TP2 for all three.',
       target: { control: 'probes', value: 'tp1' },
+    },
+    {
+      id: 'log_tp1',
+      anchor: ['ew.20.log', 'ew.20.record'],
+      do: 'Tap LOG READING.',
+      notice: 'The SERVICE RECORD now shows 1 V on the line “TP1, input (scope, V RMS)”, and NEEDED is gone from that line.',
+      why: 'With 1 V at TP1 and 0 V at TP2 both in the record, the record itself shows that the signal is lost between those two test points.',
+      target: { control: 'log', value: 'scope_tp1' },
     },
     {
       id: 'power_off_ohms',
       anchor: ['ew.20.power', 'ew.20.tool', 'ew.20.readouts'],
       do: 'Tap POWER and pick OFF, then tap TOOL and pick METER Ω.',
-      notice: 'The test signal is unplugged, so Ω readings are allowed. PROBES moves to POT TRACK: the meter reads 10 kΩ (kilohms) across RV1’s whole track. A repair also needs POWER OFF, after the diagnosis.',
-      why: 'The meter can tell an open wiper from a short after the wiper, where the scope reads 0 V at TP2 for both. A resistance reading on a powered circuit means nothing and can damage the meter.',
+      notice: 'The test signal is unplugged, so Ω readings are allowed. PROBES moves to POT TRACK: the meter reads 10 kΩ (kilohms) across RV1’s whole track, so the track is unbroken.',
+      why: 'The meter can tell the three causes apart, where the scope reads about 0 V at TP2 for all three. A resistance reading on a powered circuit means nothing and can damage the meter.',
       target: { control: 'tool', value: 'meter_ohms' },
     },
     {
       id: 'wiper_track',
       anchor: ['ew.20.probes', 'ew.20.readouts'],
       do: 'Tap PROBES and pick WIPER TO TRACK.',
-      notice: 'The meter reads OL (over limit): no connection from the wiper to the track. A short after the wiper would read 0 Ω, and a good RV1 reads 5 kΩ.',
-      why: 'OL rules out a short after the wiper and points to an open wiper inside RV1. The scope read 0 V at TP2 for both of those causes; the meter tells them apart.',
+      notice: 'The meter reads OL (over limit): no connection from the wiper to the track. A short at TP2 would read 0 Ω here. A good RV1 reads 5 kΩ, and so does a short at TP3: C1 blocks the meter’s current.',
+      why: 'OL rules out both shorts and points to an open wiper inside RV1. The scope read about 0 V at TP2 for each of those causes; the meter tells them apart.',
       target: { control: 'probes', value: 'wiper_track' },
     },
     {
@@ -334,6 +378,72 @@ export const LESSON_20: ElectronicsLessonDef = {
       notice: 'The SERVICE RECORD now shows OL on the line “RV1 wiper to track (Ω)”, and NEEDED is gone from that line.',
       why: 'Only logged readings count as evidence. With OL in the record, the diagnosis of an open wiper rests on a reading, not a guess.',
       target: { control: 'log', value: 'ohm_wiper_track' },
+    },
+    {
+      id: 'pick_diagnosis',
+      anchor: ['ew.20.symptom', 'ew.20.diagnosis'],
+      do: 'Every NEEDED reading is in the record. Scroll the page down to the DIAGNOSIS card and pick the diagnosis the record supports.',
+      notice: 'The DIAGNOSIS card’s title gets a check mark: the record supports an open wiper. The ACTION card under it opens.',
+      why: 'TP1 at 1 V, TP2 at 0 V and OL from the wiper to the track fit one cause only: RV1’s wiper has lost contact with its track.',
+      target: { control: 'state', value: 'e20_diagnosed' },
+      showMe: false,
+    },
+    {
+      id: 'pick_action',
+      anchor: ['ew.20.symptom', 'ew.20.action'],
+      do: 'A part is changed only with POWER OFF. Scroll the page down to the ACTION card and pick the action that fits an open wiper.',
+      notice: 'The ACTION card’s title gets a check mark, and the new RV1 is in. In the SERVICE RECORD, TP2 and TP4 are now marked CHECK AGAIN.',
+      why: 'One part is changed, with the supply off, and only the part the readings blame. A new RV1 of the same kind keeps the level control working as the schematic says.',
+      target: { control: 'state', value: 'e20_verified' },
+      showMe: false,
+    },
+    {
+      id: 'retest_scope',
+      anchor: ['ew.20.tool', 'ew.20.readouts'],
+      do: 'Tap TOOL and pick SCOPE.',
+      notice: 'PROBES moved to TP1, and the scope reads 0 V there: with POWER OFF, no test signal plays into TP1.',
+      why: 'A repair is not finished when the part is in. The readings that showed the fault are taken again, the same way, to prove the repair.',
+      target: { control: 'tool', value: 'scope' },
+    },
+    {
+      id: 'retest_on',
+      anchor: ['ew.20.power', 'ew.20.readouts'],
+      do: 'Tap POWER and pick ON.',
+      notice: 'The test signal plays into TP1 again, and the scope reads 1 V there. In the SERVICE RECORD, TP2 and TP4 are still marked CHECK AGAIN.',
+      why: 'The retest uses the same test signal and the same test points as the readings that found the fault, so the two sets of readings can be compared.',
+      target: { control: 'power', value: 'on' },
+    },
+    {
+      id: 'retest_tp2',
+      anchor: ['ew.20.probes', 'ew.20.readouts'],
+      do: 'Tap PROBES and pick TP2.',
+      notice: 'TP2 now reads 498.8 mV, as SHOULD says: the signal leaves RV1’s wiper again.',
+      why: 'TP2 is the first test point along the path where the signal was missing. A good reading there is the first sign that the new RV1 fixed the cause, not only the symptom.',
+      target: { control: 'probes', value: 'tp2' },
+    },
+    {
+      id: 'relog_tp2',
+      anchor: ['ew.20.log', 'ew.20.record'],
+      do: 'Tap LOG READING.',
+      notice: 'The TP2 line of the SERVICE RECORD now shows 498.8 mV after the action, and CHECK AGAIN is gone from that line.',
+      why: 'The record now holds TP2 twice: 0 V before the action and 498.8 mV after it. Side by side, the two readings show what the repair changed.',
+      target: { control: 'log', value: 'scope_tp2' },
+    },
+    {
+      id: 'retest_tp4',
+      anchor: ['ew.20.probes', 'ew.20.readouts'],
+      do: 'Tap PROBES and pick TP4.',
+      notice: 'TP4 reads 498.8 mV, as SHOULD says: the output is back.',
+      why: 'A good TP2 alone could still hide a second fault further along the path. TP4 is the output, where the owner’s symptom was, so the retest ends there.',
+      target: { control: 'probes', value: 'tp4' },
+    },
+    {
+      id: 'relog_tp4',
+      anchor: ['ew.20.log', 'ew.20.symptom'],
+      do: 'Tap LOG READING.',
+      notice: 'CHECK AGAIN is gone from the record, the job box reads JOB 1: passed, and WHAT THE EVIDENCE SHOWED sums up the job.',
+      why: 'The retest proves the repair. The job is done only when the new readings in the record match what a working unit reads; then the cause, the repair and the proof are all written down.',
+      target: { control: 'state', value: 'e20_job_passed' },
     },
   ],
 };

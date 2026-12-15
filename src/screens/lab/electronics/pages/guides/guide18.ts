@@ -31,8 +31,12 @@ const MAP: EwWalkMap = {
   taps: {
     judge_good: ['ew.18.e18_card_good'],
     find_bridge: ['ew.18.e18_card_bridge'],
+    find_little: ['ew.18.e18_card_little'],
+    find_ball: ['ew.18.e18_card_ball'],
+    find_lifted: ['ew.18.e18_card_lifted'],
     set_up_bench: ['ew.18.e18_card_setup'],
     map_xlr: ['ew.18.e18_card_connectors'],
+    test_cable: ['ew.18.e18_card_test'],
   },
 };
 
@@ -47,8 +51,12 @@ const FINISH: GuideFinish = {
   steps: {
     judge_good: { doneLine: 'You picked the signs of a good joint.' },
     find_bridge: { doneLine: 'You found the solder bridge.' },
+    find_little: { doneLine: 'You found too little solder on the joint.' },
+    find_ball: { doneLine: 'You found the pad the solder never reached.' },
+    find_lifted: { doneLine: 'You stopped work on the lifted pad.' },
     set_up_bench: { doneLine: 'You stopped to set up the bench first.' },
     map_xlr: { doneLine: 'You wired by the molded pin numbers.' },
+    test_cable: { doneLine: 'You redid the joint with the stray strand.' },
   },
 };
 

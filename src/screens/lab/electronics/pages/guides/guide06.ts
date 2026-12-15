@@ -46,6 +46,7 @@ const FINISH_06: GuideFinish = {
   },
   abbreviations: {
     RMS: 'root mean square',
+    'PK-PK': 'peak to peak',
   },
   endNext: END_NEXT,
   freePlay: FREE_PLAY,
@@ -92,10 +93,13 @@ export const GUIDE_06: EwGuide = {
       learning: 'How a scope draws a voltage over time, how TIME / DIV and VOLTS / DIV size it, and why the probe and the scope must match.',
       start: 'The generator gives a 1 kHz sine wave, 1 V peak. Tap TIME / DIV and pick 0.2 ms: two whole cycles fill the screen.',
     },
+    // Fits the card with no scroll at 375 x 812 (walk WK2-A-6-01): on this bench the card's text area is 141 px
+    // tall, 7 lines of 13 pt Barlow at 18 px, about 317 px wide. Measured with the font's own widths (FX-2 round 4):
+    // 3 + 1 + 3 lines, 138 px, and still 7 lines at 300 px wide.
     seeing: [
-      'The scope screen: 10 divisions across, 8 up and down, the 0 V center line, and CH1, the trace.',
-      'Under the screen, the time base and the caption: the coupling and the factor the scope is set to.',
-      'Below that, the hookup: G, its OUTPUT to the probe tip with the probe’s factor beside it, its REFERENCE to the clip, and the 50 Ω load, dashed while LOAD is OPEN.',
+      'The scope screen: 10 divisions across by 8 up, and the trace of CH1 (channel 1, the scope input the probe feeds), its 0 V at the flag marked 1.',
+      'Under the screen: time base, coupling, scope factor.',
+      'Below, the hookup: OUTPUT of G to the probe tip, the probe’s factor beside it, REFERENCE to the clip, and the 50 Ω load, dim, lead dashed, while LOAD is OPEN.',
     ],
     control: [
       'TIME / DIV and VOLTS / DIV: what one division across and one division up stand for.',
@@ -105,7 +109,7 @@ export const GUIDE_06: EwGuide = {
     ],
     changes: [
       'A smaller TIME / DIV spreads a cycle wider; a smaller VOLTS / DIV draws the wave taller.',
-      'A ×10 probe on a scope set to ×1 reads ten times too small; the reverse reads ten times too large.',
+      'A ×10 probe on a scope set to ×1 reads voltages ten times too small; the reverse reads them ten times too large.',
       'The 50 Ω load halves the voltage at the probe tip.',
     ],
     teaches: [
@@ -115,8 +119,8 @@ export const GUIDE_06: EwGuide = {
     ],
     tryThis: [
       'TIME / DIV 0.1 ms: one cycle fills the whole screen, 10 divisions of 0.1 ms each.',
-      'VOLTS / DIV 0.2 V with OFFSET at 0 V: the wave runs off the top and bottom of the screen.',
-      '×1 PROBE, SCOPE ×10: peak to peak reads 20 V, ten times too large.',
+      'With LOAD OPEN, OFFSET at 0 V and ×10 PROBE, SCOPE ×10: VOLTS / DIV 0.2 V runs the wave off the top and bottom.',
+      'With LOAD OPEN, ×1 PROBE, SCOPE ×10: peak to peak reads 20 V, ten times too large.',
     ],
   },
 };

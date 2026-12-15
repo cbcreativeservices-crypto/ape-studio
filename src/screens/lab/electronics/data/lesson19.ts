@@ -59,10 +59,10 @@
  *   u1      U1 pin 3 to pin 4                     110 kΩ   0 Ω        110 kΩ   110 kΩ 110 kΩ  110 kΩ
  *   tp3     U1 pin 6 to TP3                       0 Ω      0 Ω        0 Ω      OL    0 Ω      0 Ω
  *   (20 kΩ = R4 + R5. 110 kΩ = R1 + R5. Board B: R5 ∥ R1 = 9.091 kΩ; R4 + 9.091 kΩ = 19.09 kΩ.)
- * V DC (TP3 to TP4), POWER ON:   A 4.5 V · B 0 V · C 4.5 V · D no reading (—) · E 4.5 V · F 4.5 V.  POWER OFF: 0 V.
+ * V DC (TP3 to TP4), POWER ON:   A 4.5 V · B 0 V · C 4.5 V · D 0 V · E 4.5 V · F 4.5 V.  POWER OFF: 0 V.
  *   (B: U1's + input held at 0 V, so the output goes to the bottom rail, 0 V; TP2 falls to 3.462 V
- *    because R1 and R2 + R3 now load BIAS: 9 × 6.25 k / 16.25 k. D: nothing drives TP3, so the meter
- *    has no stable reading (NO_READING; meter.ts reads 0 V only when no source is on anywhere).
+ *    because R1 and R2 + R3 now load BIAS: 9 × 6.25 k / 16.25 k. D: nothing drives TP3, so the meter's
+ *    own 10 MΩ input pulls it to 0 V, as a real meter reads it (engine/board.ts, FX6 2026-12-15).
  *    A: the DC stays at 4.5 V; only the signal gain changes, 11 instead of 2.
  *    F: ideal capacitors in this model, so 4.5 V; no leakage is modeled.)
  * SCOPE (TP1, U1's supply pin, to TP4), POWER ON: a flat 9 V line on A, B, C, D, F.
@@ -124,11 +124,12 @@ export const LESSON_19: ElectronicsLessonDef = {
       'Shaded copper: the 0 V plane on the bottom layer',
       'Bright outline: the selected part and every track joined to it',
       'Bright loop: the return path, the way the current gets back to the supply',
+      'R3’s bands: brown, black, orange means 1, 0 and three zeros, 10 kΩ. Yellow in the third place means four zeros, 100 kΩ. A selected resistor’s bands are also written in words.',
       'BOTTOM LAYER: drawn as seen through the board from above, so every part keeps its place',
     ],
   },
   model:
-    'MODEL: ideal parts and an ideal op-amp whose output can reach 0 V and +9 V. With POWER OFF, Ω readings are shown once they settle, with no path through U1 or any capacitor. Any spikes in the scope view are a drawing with no scale. A real board reads a little differently.',
+    'MODEL: ideal parts and an ideal op-amp whose output can reach 0 V and +9 V. The meter on V DC has a real meter’s 10 MΩ input. With POWER OFF, Ω readings are shown once they settle, with no path through U1 or any capacitor. Any spikes in the scope view are a drawing with no scale: on a real board a missing bypass capacitor may show nothing at this light load, or may let the chip break into a fast oscillation (a fast, unwanted swing of its own), and the drawn spikes stand for that. A real board reads a little differently.',
   interaction: {
     kind: 'simulator',
     unit: 'e19_board',
@@ -189,13 +190,13 @@ export const LESSON_19: ElectronicsLessonDef = {
         id: 'e19_b_found',
         label: 'Board B: solder bridge',
         caption:
-          'A blob of solder joins U1’s pin 3 (+ input) to pin 4 (0 V). Ω from pin 3 to pin 4 reads 0 Ω; board C reads 110 kΩ there, through R1 (100 kΩ) and R5 (10 kΩ). With POWER ON, TP3 reads 0 V instead of 4.5 V.',
+          'A blob of solder joins U1’s pin 3 (+ input) to pin 4 (0 V). Ω from pin 3 to pin 4 reads 0 Ω; board C reads 110 kΩ there, through R1 (100 kΩ) and R5 (10 kΩ). With POWER ON, TP3 reads 0 V instead of 4.5 V (a real op-amp’s output stops a little above 0 V).',
       },
       {
         id: 'e19_d_found',
         label: 'Board D: open track',
         caption:
-          'On the bottom layer, the track from U1’s pin 6 to TP3 has a hairline crack. Ω from pin 6 to TP3 reads OL (an open circuit), where board C reads 0 Ω. With POWER ON, V DC at TP3 gives no stable reading, because nothing drives TP3.',
+          'On the bottom layer, the track from U1’s pin 6 to TP3 has a hairline crack. Ω from pin 6 to TP3 reads OL (an open circuit), where board C reads 0 Ω. With POWER ON, V DC at TP3 reads 0 V, where board C reads 4.5 V: nothing drives TP3, so the meter’s own input pulls it to 0 V.',
       },
       {
         id: 'e19_e_found',
@@ -207,13 +208,19 @@ export const LESSON_19: ElectronicsLessonDef = {
         id: 'e19_f_found',
         label: 'Board F: capacitor fitted backward',
         caption:
-          'C3’s stripe marks its − lead, and that lead sits on the pad marked +. Ω from the striped lead to TP2 reads 0 Ω: the − lead is on the bias line, the 4.5 V point that TP2 measures. On board C the same reading is 10 kΩ. A real electrolytic capacitor fitted backward can leak, heat up and fail.',
+          'C3’s stripe marks its − lead, and that lead sits on the pad marked +. Ω from the striped lead to TP2 reads 0 Ω: the − lead is on the bias line, the 4.5 V point that TP2 measures. On board C the same reading is 10 kΩ. A real electrolytic capacitor fitted backward can leak, heat up and fail. If you find one on a board that has been powered, stop work, switch the power off and leave it off, and report it.',
       },
       {
         id: 'e19_return_c2',
         label: 'Return path from C2',
         caption:
           'The lit loop runs from U1’s pin 7 through C2, into the 0 V plane and back to U1’s pin 4. C2 sits right beside U1, so the loop is small and the chip’s quick current stays close to the chip.',
+      },
+      {
+        id: 'e19_return_open',
+        label: 'Return path broken by the crack',
+        caption:
+          'On board D the crack leaves TP3’s return loop open: the copper between U1 and TP3 is broken, so no current can flow round the loop, and no return path is lit.',
       },
       {
         id: 'e19_fault_search',
@@ -233,22 +240,22 @@ export const LESSON_19: ElectronicsLessonDef = {
   task: [
     {
       id: 'e19_t1',
-      text: 'On BOARD A, pick R3 under SELECT and Ω under TOOL, with POWER OFF. Ω across R3 reads 100 kΩ, where the schematic says 10 kΩ.',
+      text: 'On BOARD A, find the clue on the board, select the part where it is, and take the Ω reading that confirms it, with POWER OFF.',
       proof: ['e19_a_found'],
     },
     {
       id: 'e19_t2',
-      text: 'On BOARD B, pick U1 under SELECT and Ω under TOOL, with POWER OFF: pin 3 to pin 4 reads 0 Ω. On BOARD F, pick C3 under SELECT and Ω under TOOL, with POWER OFF: C3’s striped lead to TP2 reads 0 Ω.',
+      text: 'On BOARD B and then on BOARD F, find each clue, select the part where it is, and take the Ω reading that confirms it, with POWER OFF.',
       proof: ['e19_b_found', 'e19_f_found'],
     },
     {
       id: 'e19_t3',
-      text: 'On BOARD D, pick TP3 under SELECT and Ω under TOOL, with POWER OFF. Ω from U1’s pin 6 to TP3 reads OL.',
+      text: 'On BOARD D, look on both layers for the clue, select the spot where it is, and take the Ω reading that confirms it, with POWER OFF.',
       proof: ['e19_d_found'],
     },
     {
       id: 'e19_t4',
-      text: 'On BOARD E, pick C2 under SELECT and SCOPE under TOOL, then set POWER to ON. The scope on TP1 shows small fast spikes on the 9 V line.',
+      text: 'On BOARD E, find what is missing, select it, and take the SCOPE reading that confirms it, with POWER ON.',
       proof: ['e19_e_found'],
     },
   ],
@@ -269,7 +276,7 @@ export const LESSON_19: ElectronicsLessonDef = {
         },
         {
           id: 'c_chip',
-          text: 'An integrated circuit (a chip). The parts list confirms it.',
+          text: 'An integrated circuit (a chip).',
           why: 'Right. U usually marks an integrated circuit. Makers vary, so the parts list has the final word.',
         },
       ],
@@ -282,8 +289,8 @@ export const LESSON_19: ElectronicsLessonDef = {
       choices: [
         {
           id: 'a_conditions',
-          text: 'Inside the conditions it is meant to run at. The limits are a line never to reach, not a target.',
-          why: 'Right. The maker promises the part works as described inside its operating conditions. The limits only mark where damage can start.',
+          text: 'Inside the conditions it is meant to run at.',
+          why: 'Right. The maker promises the part works as described inside its operating conditions. The limits are a line never to reach, not a target: they only mark where damage can start.',
         },
         {
           id: 'b_at_limits',
@@ -304,17 +311,17 @@ export const LESSON_19: ElectronicsLessonDef = {
       choices: [
         {
           id: 'a_yes',
-          text: 'Yes: anything marked GND is the safety earth.',
+          text: 'Yes: GND on any board is wired to the plug’s ground pin.',
           why: 'GND on a board is the circuit’s own reference point. The safety earth is a separate protective path. They are never assumed to be the same thing.',
         },
         {
           id: 'b_not_by_itself',
-          text: 'Not by itself. GND is the circuit’s own reference; whether and where it joins the chassis and the safety earth is the designer’s choice, shown in the service documents.',
-          why: 'Right. Circuit ground and safety earth are different things. The service documents show how a given product connects them.',
+          text: 'Not by itself: the service documents show how the two join.',
+          why: 'Right. GND is the circuit’s own reference. Whether and where it joins the chassis and the safety earth is the designer’s choice, and the service documents show it.',
         },
         {
           id: 'c_never',
-          text: 'No, and the two must never be connected anywhere.',
+          text: 'No, and the two must never be connected anywhere in a product.',
           why: 'Many designs join circuit ground to the chassis and the safety earth at a place the designer chose. Neither “always joined” nor “never joined” is a rule; the documents for that product decide.',
         },
       ],
@@ -339,6 +346,13 @@ export const LESSON_19: ElectronicsLessonDef = {
       body: [
         'On V DC a meter shows an average. A bypass capacitor’s job is to handle very fast changes in the chip’s current, which the average smooths away.',
         'A scope draws the voltage as it changes, so it can show fast spikes that the meter averages out. The empty pads and the parts list are still the first clue.',
+      ],
+    },
+    {
+      title: 'Signs of a failed part',
+      body: [
+        'Some parts show that they have failed: a resistor darkened or cracked by heat, an electrolytic capacitor with a domed or leaking top, a brown patch on the board under a hot part.',
+        'A sign like this means stop work, switch the power off and leave the board unplugged, and report it. The cause is found before the board is powered again.',
       ],
     },
     {
@@ -393,7 +407,7 @@ export const LESSON_19: ElectronicsLessonDef = {
       id: 'layer_bottom',
       anchor: ['ew.19.layer', 'ew.19.drawing'],
       do: 'Tap LAYER and pick BOTTOM.',
-      notice: 'The bottom layer is mostly one wide sheet of copper, the 0 V plane, with a few tracks. The lit return path from C2 runs through that plane.',
+      notice: 'The bottom layer is mostly one wide sheet of copper, the 0 V plane, with one track. The lit return path from C2 runs through that plane.',
       why: 'Two layers give tracks room to cross. Vias carry a connection from one layer to the other, and the plane gives return current a wide, short path.',
       target: { control: 'layer', value: 'bottom' },
     },

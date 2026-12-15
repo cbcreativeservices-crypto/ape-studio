@@ -47,6 +47,7 @@ import {
   SPECTRUM_MAX_HZ,
   SPECTRUM_MIN_HZ,
   caseCReading,
+  largestLine,
   noiseFloorLine,
   spectrumLines,
   type CaseCPoint,
@@ -103,7 +104,7 @@ export type SpectrumPeakC = {
   /** "2 kHz" (fmt.ts). */
   freqText: string;
   rmsVolts: number;
-  /** "7.082 mV" (RMS, fmt.ts). */
+  /** "7.069 mV" (RMS, fmt.ts). */
   levelText: string;
   /** dB relative to 1 V RMS, and as printed ("−43.00 dB"). */
   db: number;
@@ -153,7 +154,7 @@ export type SceneC = {
         peaks: readonly SpectrumPeakC[];
         /** Lines under the floor (above 0 V), lowest frequency first: drawn dim, with no words. */
         under: readonly { hz: number; db: number }[];
-        /** The one word for the whole run of peaks when their words cannot each be placed ("45 PEAKS, 100 Hz TO 4.5 kHz"). */
+        /** The one word for the whole run of peaks when their words cannot each be placed ("18 PEAKS, LARGEST 22.45 mV AT 100 Hz"). */
         runWords: string;
         /** The floor's level (RMS volts and dB) and its uneven line, the same on every job. */
         floorVolts: number;
@@ -179,6 +180,9 @@ export type ModelC = { bezel: BezelItem[]; summary: string; reading: CaseReading
  *  surface that shows it). */
 export const STOP_JOB_REFUSAL_C = 'This job ended at the hazard check: the unit has a hazard clue, so nothing on it is measured.';
 const NO_JOB = 'No unit is on the bench. Pick a JOB.';
+/** Shown in place of the page's general line when a powered reading is not one the record takes at that point. */
+export const NOTE_TAKES_SPECTRUM = 'At SIGNAL IN and OUTPUT the service record takes the SPECTRUM. Tap TOOL and pick SPECTRUM.';
+export const NOTE_TAKES_SCOPE = 'At RAIL the service record takes SCOPE AC: the size of the ripple, peak to peak. Tap TOOL and pick SCOPE AC.';
 
 const UNIT_WORDS: readonly [RegExp, string][] = [
   [/(\d) µV\b/g, '$1 microvolts'],
@@ -213,10 +217,14 @@ const isTool = (x: string): x is CaseCTool => x === 'scope_ac' || x === 'spectru
 const isPoint = (x: string): x is CaseCPoint => (CASE_C_POINTS as readonly string[]).includes(x);
 
 /** A working unit at this tool and point with POWER ON: the SHOULD readout, the same on every job. */
-function shouldRead(tool: CaseCTool, point: CaseCPoint): { short: string; words: string } {
+function shouldRead(tool: CaseCTool, point: CaseCPoint): { short: string; words: string; sub?: string } {
   const r = caseCReading({ variant: 'nominal', tool, point, powered: true });
   if (!r.ok) return { short: NO_READING, words: '' };
-  return r.tool === 'scope_ac' ? { short: fmtVolts(r.vpp), words: `reads ${fmtVolts(r.vpp)} peak to peak` } : { short: peakNames(r.peaks).v, words: `shows ${r.display}` };
+  if (r.tool === 'scope_ac') return { short: fmtVolts(r.vpp), words: `reads ${fmtVolts(r.vpp)} peak to peak` };
+  // Under the count, the same words as PEAKS's sub line: "LARGEST 22.45 mV" beside "LARGEST 219.5 mV" (every figure
+  // in a cell says what it is, review WK2-C-23-01, FX6 round 4). See SPECTRUM_BEZEL_FLEX for how the two fit.
+  const n = peakNames(r.peaks);
+  return n.largest ? { short: n.v, words: `shows ${r.display}`, sub: `LARGEST ${n.largest}` } : { short: n.v, words: `shows ${r.display}` };
 }
 
 /**
@@ -226,18 +234,32 @@ function shouldRead(tool: CaseCTool, point: CaseCPoint): { short: string; words:
  * the value ("100 Hz, 200 Hz, 300 Hz") did not fit whole, so the count is the value and the names its sub line. SHOULD
  * shows the count alone (its names are in its spoken words and in the reading).
  */
-function peakNames(peaks: readonly { hz: number }[]): { v: string; sub?: string } {
+function peakNames(peaks: readonly { hz: number; rmsVolts: number }[]): { v: string; sub?: string; largest?: string } {
   if (peaks.length === 0) return { v: 'NONE' };
   const v = peaks.length === 1 ? '1 PEAK' : `${peaks.length} PEAKS`;
-  if (peaks.length > 3) return { v, sub: `${fmtHertz(peaks[0].hz)} TO ${fmtHertz(peaks[peaks.length - 1].hz)}` };
+  // A long run (RAIL) names its largest line, not its ends (review EX-F-013 / CG-4-004, FX7 2026-12-15): the count
+  // alone does not say how large the ripple is (faulty rail 31 lines, the largest 219.5 mV; healthy 18, the largest
+  // 22.45 mV). The run's ends stay in the reading's words and the graph's band.
+  if (peaks.length > 3) {
+    const big = largestLine(peaks)!;
+    return { v, sub: `LARGEST ${fmtVolts(big.rmsVolts)}`, largest: fmtVolts(big.rmsVolts) };
+  }
   const texts = peaks.map((p) => fmtHertz(p.hz));
   const unit = (t: string) => t.slice(t.lastIndexOf(' ') + 1);
   const shared = texts.every((t) => unit(t) === unit(texts[0]!));
   return { v, sub: shared && texts.length > 1 ? `${texts.map((t) => t.slice(0, t.lastIndexOf(' '))).join(', ')} ${unit(texts[0]!)}` : texts.join(', ') };
 }
 
-/** The spectrum bezel's cell widths (POINT, PEAKS, SHOULD): each value and sub line fits whole at 338 dp. */
-export const SPECTRUM_BEZEL_FLEX = [6, 8, 5] as const;
+/**
+ * The spectrum bezel's cell widths (POINT, PEAKS, SHOULD). POINT keeps just the room the kit's own estimate needs for
+ * "SIGNAL IN" whole at 13.5 pt (0.6 em a character, 16 px of padding), so its key line stays, from 338 dp up. PEAKS and
+ * SHOULD share the rest equally: their sub lines ("LARGEST 219.5 mV", "100, 200, 300 Hz", 16 characters) are 95 px
+ * wide at 11 pt in the real face (Share Tech Mono, about 0.54 em, measured on screen at 338 wide, round 5), and these
+ * cells give them a text box of about 95 px at 338, more at 353 and 375. They are drawn at 11 pt even where the kit's
+ * shrink-to-fit does not run (the third walk saw it skip on the web, WK3-C-23-01; BezelReadouts is shared, reported).
+ * Rounds: [6, 8, 5] (round 3), [6, 7, 7] (round 4), [13, 16, 16] (round 5).
+ */
+export const SPECTRUM_BEZEL_FLEX = [13, 16, 16] as const;
 
 /** The lines under the noise floor at a point (each above 0 V), for the dim lines of the spectrum. */
 function underFloor(variant: CaseCVariant, point: CaseCPoint, powered: boolean): { hz: number; db: number }[] {
@@ -275,7 +297,10 @@ export function modelC(v: BenchValues, jobId: string, repaired: boolean): ModelC
 
   const refusal = r.ok ? null : r.message;
   const display = r.ok ? r.display : NO_READING;
-  const reading: CaseReading = { evidenceId: r.ok && job && !stop ? evidenceAtC(v) : null, display, refusal };
+  const evidenceId = r.ok && job && !stop ? evidenceAtC(v) : null;
+  // A powered reading the record does not take here says which tool it takes instead (review CG-4-016, FX7).
+  const note = r.ok && job && !stop && powered && evidenceId == null && point ? (tool === 'scope_ac' ? NOTE_TAKES_SPECTRUM : NOTE_TAKES_SCOPE) : undefined;
+  const reading: CaseReading = note ? { evidenceId, display, refusal, note } : { evidenceId, display, refusal };
 
   // Readouts: where the probe is, what the tool reads, what a working unit reads there with POWER ON.
   const label = POINT_OPTIONS.find((o) => o.id === point)?.label ?? NO_READING;
@@ -288,6 +313,7 @@ export function modelC(v: BenchValues, jobId: string, repaired: boolean): ModelC
     vA11y: should.words ? `a working unit ${spoken(should.words)} here with POWER ON` : 'no working value for this position',
   };
   if (tool === 'spectrum') shouldItem.flex = SPECTRUM_BEZEL_FLEX[2];
+  if (tool === 'spectrum' && should.sub) shouldItem.sub = should.sub;
   let bezel: BezelItem[];
   if (tool === 'scope_ac') {
     const vpp = r.ok && r.tool === 'scope_ac' ? fmtVolts(r.vpp) : NO_READING;
@@ -327,7 +353,7 @@ export function modelC(v: BenchValues, jobId: string, repaired: boolean): ModelC
           display,
           peaks: r.ok && r.tool === 'spectrum' ? r.peaks.map(toPeak) : [],
           under: r.ok && r.tool === 'spectrum' ? underFloor(variant, r.point, r.powered) : [],
-          runWords: r.ok && r.tool === 'spectrum' && r.peaks.length > 0 ? `${r.peaks.length} PEAKS, ${fmtHertz(r.peaks[0].hz)} TO ${fmtHertz(r.peaks[r.peaks.length - 1].hz)}` : '',
+          runWords: r.ok && r.tool === 'spectrum' && r.largest ? `${r.peaks.length} PEAKS, LARGEST ${fmtVolts(r.largest.rmsVolts)} AT ${fmtHertz(r.largest.hz)}` : '',
           floorVolts: CASE_C_NOISE_FLOOR_V,
           floorText: fmtVolts(CASE_C_NOISE_FLOOR_V),
           floorDb: ampToDb(CASE_C_NOISE_FLOOR_V),
@@ -363,7 +389,8 @@ export function modelC(v: BenchValues, jobId: string, repaired: boolean): ModelC
   else if (!r.ok) where = `${pw}, ${toolWords} is on ${label} and shows no reading.`;
   else if (r.tool === 'scope_ac') where = r.flat ? `${pw}, ${toolWords} is on ${label} and shows a flat line, 0 volts peak to peak.` : `${pw}, ${toolWords} is on ${label} and reads ${spoken(fmtVolts(r.vpp))} peak to peak.`;
   else {
-    const most = r.largest ? `, the largest at ${spoken(fmtHertz(r.largest.hz))} with ${spoken(fmtVolts(r.largest.rmsVolts))} RMS` : '';
+    // A long run's words already name its largest line (engine peaksWords).
+    const most = r.largest && r.peaks.length <= 3 ? `, the largest at ${spoken(fmtHertz(r.largest.hz))} with ${spoken(fmtVolts(r.largest.rmsVolts))} RMS` : '';
     where = `${pw}, ${toolWords} is on ${label} and shows ${spoken(r.display)}${most}.`;
   }
   const extra = [
@@ -374,11 +401,11 @@ export function modelC(v: BenchValues, jobId: string, repaired: boolean): ModelC
   const summary = [where, ...extra].join(' ');
 
   // KEY lines (data figure.key order): WALL POWER, the crack's red cross, RAIL, C1, LOAD, SIGNAL IN, OUTPUT, REF,
-  // CH1 and CLIP, Scope trace, Spectrum, Noise floor.
+  // CH1 and CLIP, Scope trace, Spectrum, Noise floor, Light shading (the band words' span).
   const keyHere = CASE_C.figure.key.map((line) => {
     if (line.startsWith(CRACK_KEY)) return stop;
     if (line.startsWith('Scope trace')) return tool === 'scope_ac';
-    if (line.startsWith('Spectrum') || line.startsWith('Noise floor')) return tool === 'spectrum';
+    if (line.startsWith('Spectrum') || line.startsWith('Noise floor') || line.startsWith('Light shading')) return tool === 'spectrum';
     return true;
   });
 

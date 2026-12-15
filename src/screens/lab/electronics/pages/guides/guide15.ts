@@ -5,14 +5,15 @@
  *
  * THE PAGE (pages/BenchLessonPage.tsx): the dock is POWER · VIEW · PHASE · SOURCES · NOISE · BUFFER, all keys. It
  * reports to the guide `{ ...settings, state, refused, picks }`. The bench opens with POWER ON. PHASE and SOURCES are
- * locked outside the SUMMING view, NOISE outside DIFFERENTIAL, BUFFER outside LOADING and while POWER is ON
+ * locked outside the SUMMING view, NOISE outside BALANCED, BUFFER outside LOADING and while POWER is ON
  * (benches/lesson15Model.ts lockedWhen; BUFFER is a circuit change), so a hint names the view, and POWER OFF for BUFFER.
  *
  * KEPT SETTINGS (the lesson header's KEEP list; the kept rules join each step's done rule, kit/guideFinish.ts
  * withKeptRules):
  *   phase_180          POWER ON, SUMMING, SAME SIGNAL    (NOTICE: flat at 0 V, was −200 mV)
- *   view_differential  POWER ON, NOISE OFF               (NOTICE: hot 100 mV, cold −100 mV, out 200 mV)
- *   noise_on           POWER ON, DIFFERENTIAL            (NOTICE: hot 300 mV, cold 100 mV, out 200 mV)
+ *   sources_different  POWER ON, SUMMING, PHASE 180°     (NOTICE: OUT RMS 100 mV, IN STEP 141.4 mV; FX5 CG-3-031)
+ *   view_differential  POWER ON, NOISE OFF              (NOTICE: hot 100 mV, cold −100 mV, out 200 mV)
+ *   noise_on           POWER ON, BALANCED            (NOTICE: hot 300 mV, cold 100 mV, out 200 mV)
  *   view_loading       POWER ON, BUFFER OUT              (NOTICE: 50 mV at the input)
  *   power_off          LOADING                           (NOTICE: BUFFER can now be changed)
  *   buffer_in          POWER OFF, LOADING                (NOTICE: the buffer drawn, its 1 MΩ input)
@@ -33,10 +34,11 @@ const K = {
   on: { rule: { param: 'power', eq: 'on' }, hint: 'First, tap POWER and pick ON.' },
   off: { rule: { param: 'power', eq: 'off' }, hint: 'First, tap POWER and pick OFF.' },
   summing: { rule: { param: 'view', eq: 'summing' }, hint: 'First, tap VIEW and pick SUMMING.' },
-  diff: { rule: { param: 'view', eq: 'differential' }, hint: 'First, tap VIEW and pick DIFFERENTIAL.' },
+  diff: { rule: { param: 'view', eq: 'differential' }, hint: 'First, tap VIEW and pick BALANCED.' },
   loading: { rule: { param: 'view', eq: 'loading' }, hint: 'First, tap VIEW and pick LOADING.' },
   same: { rule: { param: 'sources', eq: 'same' }, hint: 'First, in the SUMMING view, tap SOURCES and pick SAME SIGNAL.' },
-  noiseOff: { rule: { param: 'noise', eq: 'off' }, hint: 'First, in the DIFFERENTIAL view, tap NOISE and pick OFF.' },
+  flip: { rule: { param: 'phase', eq: '180_deg' }, hint: 'First, in the SUMMING view, tap PHASE and pick 180°.' },
+  noiseOff: { rule: { param: 'noise', eq: 'off' }, hint: 'First, in the BALANCED view, tap NOISE and pick OFF.' },
   bufOut: { rule: { param: 'buffer', eq: 'out' }, hint: 'First, in the LOADING view with POWER OFF, tap BUFFER and pick OUT.' },
   bufIn: { rule: { param: 'buffer', eq: 'in' }, hint: 'First, in the LOADING view with POWER OFF, tap BUFFER and pick IN.' },
 } as const;
@@ -44,7 +46,7 @@ const K = {
 const FINISH_15: GuideFinish = {
   walkIntro: {
     learn: 'How amplifier stages add signals, reject interference and protect a weak source.',
-    next: 'You’ll cancel two signals, watch interference drop out, and add a buffer for a pickup.',
+    next: 'You’ll cancel two signals, add two unrelated ones, watch interference drop out, and add a buffer for a pickup.',
   },
   abbreviations: {
     kΩ: 'kilohm',
@@ -57,7 +59,8 @@ const FINISH_15: GuideFinish = {
   freePlay: FREE_PLAY,
   steps: {
     phase_180: { doneLine: 'You set PHASE to 180°.', keep: [K.on, K.summing, K.same] },
-    view_differential: { doneLine: 'You set VIEW to DIFFERENTIAL.', keep: [K.on, K.noiseOff] },
+    sources_different: { doneLine: 'You set SOURCES to DIFFERENT SIGNALS.', keep: [K.on, K.summing, K.flip] },
+    view_differential: { doneLine: 'You set VIEW to BALANCED.', keep: [K.on, K.noiseOff] },
     noise_on: { doneLine: 'You set NOISE to +200 mV.', keep: [K.on, K.diff] },
     view_loading: { doneLine: 'You set VIEW to LOADING.', keep: [K.on, K.bufOut] },
     power_off: { doneLine: 'You set POWER to OFF.', keep: [K.loading] },
@@ -78,6 +81,7 @@ export const GUIDE_15: EwGuide = {
     },
     taps: {
       phase_180: ['ew.15.phase'],
+      sources_different: ['ew.15.sources'],
       view_differential: ['ew.15.view'],
       noise_on: ['ew.15.noise'],
       view_loading: ['ew.15.view'],
@@ -90,19 +94,19 @@ export const GUIDE_15: EwGuide = {
   screen: {
     intro: {
       learning: 'How op-amp stages add signals, how a balanced input drops interference, and why a buffer keeps a weak pickup’s level.',
-      start: 'The bench opens running, and OUT PK reads −200 mV. Tap PHASE and pick 180°: the output goes flat at 0 V. Next, try the DIFFERENTIAL and LOADING views.',
+      start: 'The bench opens running, and OUT PK reads −200 mV. Tap PHASE and pick 180°: the output goes flat at 0 V. Next, try the BALANCED and LOADING views.',
     },
     seeing: [
       'SUMMING: IN 1 and IN 2, each through 10 kΩ, meet at the SUM point on the op-amp’s − input, and RF, 10 kΩ, feeds the output back. The scope shows CH1 IN 1, CH2 IN 2 and CH3 OUT.',
-      'DIFFERENTIAL: HOT and COLD into a receiver of four 10 kΩ resistors. With NOISE on, a NOISE source sits in each wire. The scope shows CH1 HOT, CH2 COLD and CH3 OUT.',
+      'BALANCED: HOT and COLD into a receiver of four 10 kΩ resistors. With NOISE on, a NOISE source sits in each wire. The scope shows CH1 HOT, CH2 COLD and CH3 OUT.',
       'LOADING: the PICKUP frame holds a 100 mV source and RS, its 10 kΩ source impedance, feeding RIN, the 10 kΩ input. With BUFFER IN, BUF sits between them.',
       'The readouts show what each view measures: the peaks or the RMS level, and on the LOADING view the LEVEL against the pickup’s own.',
     ],
     control: [
       'POWER: OFF or ON. The bench opens with POWER ON.',
-      'VIEW: SUMMING, DIFFERENTIAL or LOADING.',
+      'VIEW: SUMMING, BALANCED or LOADING.',
       'PHASE: 0° or 180° for IN 2. SOURCES: SAME SIGNAL or DIFFERENT SIGNALS. Both work in the SUMMING view.',
-      'NOISE: OFF or +200 mV on both wires, in the DIFFERENTIAL view.',
+      'NOISE: OFF or +200 mV on both wires, in the BALANCED view.',
       'BUFFER: OUT or IN, in the LOADING view. It changes the circuit, so it works only with POWER OFF.',
     ],
     changes: [
@@ -118,7 +122,7 @@ export const GUIDE_15: EwGuide = {
     ],
     tryThis: [
       'SUMMING with SOURCES on DIFFERENT SIGNALS: OUT RMS reads 100 mV, against IN STEP 141.4 mV.',
-      'DIFFERENTIAL with NOISE on +200 mV: HOT reads 300 mV and COLD 100 mV, and OUT still reads 200 mV.',
+      'BALANCED with NOISE on +200 mV: HOT reads 300 mV and COLD 100 mV, and OUT still reads 200 mV.',
       'LOADING with BUFFER OUT: INPUT reads 50 mV, a LEVEL of −6.02 dB. With BUFFER IN: 99.01 mV and −0.09 dB.',
     ],
   },

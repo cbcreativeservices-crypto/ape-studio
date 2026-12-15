@@ -6,8 +6,8 @@
  *   row 1  SET 12 V   ● CV   ○ CC   (LIMIT knob) LIMIT 20 mA   + −  (the output posts)
  *   row 2  OUTPUT 12 V                                   in CC only: "AT 12 V THE LOAD WOULD DRAW 120 mA"
  * A lamp that is lit is a FILLED amber dot with its word in bright print; an unlit lamp is a hollow ring with its
- * word dim, so the lit lamp reads without color. The LIMIT knob's pointer sits at the left stop for OFF and
- * part way round for 20 mA (the word beside it says which).
+ * word dim, so the lit lamp reads without color. The LIMIT knob's pointer sits near the counter-clockwise stop for
+ * 20 mA and at the clockwise stop for OFF (the knob turned fully up); the word beside it says which.
  *
  * Every word comes from the model (scene.supply / scene.face). `faceClashes` proves no word under 9 pt, no two
  * words touching, and every word inside the strip, at the widths the tests list.
@@ -19,7 +19,7 @@ export type FaceInput = {
   cvLit: boolean;
   ccLit: boolean;
   limitWords: string;
-  /** The knob's pointer: 0 = the left stop (OFF), 1 = part way round (a limit set). */
+  /** The knob's pointer: false = OFF (turned fully up, the clockwise stop), true = 20 mA (near the counter-clockwise stop). */
   limitOn: boolean;
   outputWords: string;
   /** In CC only: what the load would draw with no limit ("AT 12 V THE LOAD WOULD DRAW 120 mA"), else ''. */
@@ -33,6 +33,12 @@ const GAP = 10;
 const LAMP_R = 4.5;
 const KNOB_R = 9;
 const POST_R = 7;
+/** The LIMIT knob's pointer angle (radians, counter-clockwise from 3 o'clock, y up). A knob turns clockwise from
+ *  its stop at about 7:30 to its stop at about 4:30, and a real supply's limit rises as it turns: 20 mA, a low
+ *  limit, sits just clockwise of the counter-clockwise stop (about 8 o'clock); OFF stands for the knob turned
+ *  fully up, at the clockwise stop (4:30). */
+export const LIMIT_ANGLE = { ma20: (-Math.PI * 3) / 4 - 0.35, off: -Math.PI / 4 } as const;
+
 /** The strip's height at text scale 1 (two rows). */
 export const FACE_H = 54;
 
@@ -77,7 +83,7 @@ export function faceLayout(f: FaceInput, w: number, h: number, ts: number): Face
     x = word(id, id.toUpperCase(), x + 2 * r + 3 * ts, y1, FACE_FS.main, lit) + gap;
   }
   const kr = KNOB_R * ts;
-  const angle = f.limitOn ? -Math.PI / 4 : (-Math.PI * 5) / 4;
+  const angle = f.limitOn ? LIMIT_ANGLE.ma20 : LIMIT_ANGLE.off;
   const kx = x + kr;
   const knob = {
     x: kx,

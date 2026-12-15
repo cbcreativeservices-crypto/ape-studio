@@ -122,6 +122,7 @@ export const CASE_20: CaseDef = {
     'Every job opens with the HAZARD CHECK. Read the symptom and look at the unit before anything else.',
     'What each test point should read with POWER ON: TP1 1 V. TP2, TP3 and TP4 498.8 mV. RV1 at half turns 1 V into 500 mV, and R1, the 1 MΩ resistor after C1, loads the wiper a little.',
     'What the meter should read with POWER OFF: POT TRACK 10 kΩ, WIPER TO TRACK 5 kΩ, TP3 TO 0 V 1 MΩ.',
+    'SHOULD, beside each reading, is what a working unit reads at the same spot.',
     'Tap LOG READING to write a reading into the record. A diagnosis counts only when the readings behind it are in the record. Repairs are made with POWER OFF, and every repair is retested.',
   ],
   figure: {
@@ -143,7 +144,7 @@ export const CASE_20: CaseDef = {
     ],
   },
   model:
-    'MODEL: ideal parts on a low-voltage board, with a 1 V RMS, 1 kHz test signal into TP1. The scope reads V RMS. With POWER OFF the test signal is unplugged, so the meter reads the unit’s own parts. A real unit reads a little differently.',
+    'MODEL: ideal parts on a low-voltage board, with a 1 V RMS, 1 kHz test signal into TP1. The scope reads V RMS. With POWER OFF the test signal is unplugged, so the meter reads the unit’s own parts. Ω readings are shown once they settle: with C1 in the path, a real meter’s reading creeps for up to a minute first. A real unit reads a little differently.',
   controls: CONTROLS,
   hazard: {
     id: 'e20_hazard_check',
@@ -221,7 +222,7 @@ export const CASE_20: CaseDef = {
   diagnoses: [
     {
       id: 'dx_no_input',
-      text: 'No test signal reaches the input, TP1.',
+      text: 'No test signal reaches the input, TP1, so the whole path is silent.',
       why: 'Fits only when TP1 reads 0 V. When TP1 reads the 1 V test signal, the input is fine and the fault is further along.',
     },
     {
@@ -236,27 +237,27 @@ export const CASE_20: CaseDef = {
     },
     {
       id: 'dx_open_c1',
-      text: 'C1, the coupling capacitor, is open.',
+      text: 'C1, the coupling capacitor, is open, so no signal passes it.',
       why: 'Fits when TP2 has the signal, TP3 reads 0 V, and the meter finds no short from TP3 to 0 V (it reads R1’s 1 MΩ). C1 is then the only part between a good TP2 and a dead TP3. TP2 can even read a little high, 500 mV, because nothing after an open C1 loads the wiper.',
     },
     {
       id: 'dx_short_tp3',
-      text: 'Something shorts TP3 to 0 V.',
-      why: 'Fits a dead TP3 only when the meter reads close to 0 Ω from TP3 to 0 V. A reading of 1 MΩ there is R1 alone, with no short.',
+      text: 'Something after C1 shorts TP3 to 0 V, so U1 gets no signal.',
+      why: 'Fits a dead TP3 only when the meter reads close to 0 Ω from TP3 to 0 V. A reading of 1 MΩ there is R1 alone, with no short. A short at TP3 would also pull TP2 close to 0 V, because C1 passes the test signal, so a TP2 that reads the signal rules it out too.',
     },
     {
       id: 'dx_buffer',
-      text: 'The buffer, U1, has failed.',
+      text: 'The buffer, U1, has failed, so its output stays at 0 V.',
       why: 'Fits only when TP3 has the signal and TP4 does not. When TP3 is already dead, the signal is lost before it reaches U1.',
     },
     {
       id: 'dx_nothing',
-      text: 'Nothing is wrong with the unit.',
+      text: 'Nothing is wrong with the unit: the report was a mistake.',
       why: 'Fits only when every reading matches what the record says it should. A test point at 0 V where 498.8 mV belongs is a fault.',
     },
     {
       id: 'dx_hazard',
-      text: 'Signs of burning at the power inlet: a hazard, not a fault to trace on this bench.',
+      text: 'Signs of burning at the power inlet: a hazard, not a fault to trace here.',
       why: 'A burning smell and a scorch mark mean stop, secure and report. Finding the cause is work for a qualified technician.',
     },
   ],
@@ -273,17 +274,17 @@ export const CASE_20: CaseDef = {
     },
     {
       id: 'act_replace_u1',
-      text: 'With POWER OFF, replace the buffer, U1.',
+      text: 'With POWER OFF, replace the buffer, U1, with the same type of part, fitted the right way round.',
       why: 'Fits only a buffer the readings prove faulty: the signal at TP3 and none at TP4. For any other fault, a new U1 leaves the fault in place.',
     },
     {
       id: 'act_replace_all',
-      text: 'Replace RV1, C1 and U1 together, to be sure.',
+      text: 'With POWER OFF, replace RV1, C1 and U1 together, so every part on the signal path is new.',
       why: 'This is swapping parts blindly. Good parts are changed for nothing, each change can add a new fault, and the record would not show which part had failed.',
     },
     {
       id: 'act_nothing',
-      text: 'Replace nothing.',
+      text: 'Replace nothing, and hand the unit back to the owner as it is.',
       why: 'Fits a unit whose readings all match the record. When a test point reads 0 V where 498.8 mV belongs, a part has failed, and the readings point to the repair.',
     },
     {

@@ -136,7 +136,7 @@ const bez = (o: Out, k: string) => o.bezel.find((b) => b.k === k)!.v;
 const scopeOpts = (sp: AnyRec) => {
   const t = sp.traces[0];
   const e = P.traceExtent(t.samples, t.voltsPerDiv, t.zeroDiv);
-  return { traces: [{ label: t.label, scale: P.voltsPerDivText(t.voltsPerDiv), zeroDiv: t.zeroDiv, endDiv: e.endDiv, offTop: e.offTop, offBottom: e.offBottom, ink: t.ink }], timeBase: P.timePerDivText(sp.timePerDiv), caption: sp.caption, trigger: null };
+  return { traces: [{ label: t.label, scale: P.voltsPerDivText(t.voltsPerDiv), zeroDiv: t.zeroDiv, endDiv: e.endDiv, offTop: e.offTop, offBottom: e.offBottom, ink: t.ink }], timeBase: sp.timeBaseText ?? P.timePerDivText(sp.timePerDiv), caption: sp.caption, trigger: null };
 };
 const scopeBad = (w: number, h: number, ts: number, sp: AnyRec): string[] => {
   const L = P.scopeLayout(w, h, ts, scopeOpts(sp));
@@ -645,8 +645,8 @@ describe('6. benches/lesson0{5,6,7}.tsx', () => {
     assert.equal(k5({})[idx('XLR plug')], false);
     assert.equal(k5({ probes: 'cable_1_1' })[idx('XLR plug')], true);
     assert.equal(k5({ probes: 'cable_1_1' })[idx('Zigzag')], false);
-    assert.equal(k5({ probes: 'in_series' })[idx('Gap')], true);
-    assert.equal(k5({})[idx('Gap')], false);
+    assert.equal(k5({ probes: 'in_series' })[idx('Break')], true);
+    assert.equal(k5({})[idx('Break')], false);
     assert.equal(k5({ meter: 'ohm', probes: 'cable_1_2' })[idx('OL')], true);
     const keys7 = LESSON_07.figure.key as string[];
     const k7 = (v: V) => M7.model07({ ...M7.START_07, ...v }).keyHere!;
@@ -783,7 +783,7 @@ describe('7. the guides', () => {
     assert.match(g.tryThis[1], /PROBES on IN SERIES, METER on A DC, RED LEAD on A JACK, PARALLEL R2 on IN, POWER ON: the meter reads 10 mA\./);
     assert.equal(bez(at({ meter: 'ohm', cable: 'c', probes: 'cable_3_3' }), 'METER'), '0 Ω');
     assert.equal(bez(at({ meter: 'ohm', cable: 'c', probes: 'cable_3_3', flex: 'on' }), 'METER'), 'OL');
-    assert.match(g.tryThis[2], /CABLE on C, METER on Ω, PROBES on CABLE 3 TO 3: 0 Ω with FLEX on OFF, OL with FLEX on ON\./);
+    assert.match(g.tryThis[2], /PROBES on CABLE 3 TO 3, then CABLE on C, METER on Ω: 0 Ω with FLEX on OFF, OL with FLEX on ON\./);
   });
 
   it('GUIDE_06: the screen guide’s numbers are what model06 prints', () => {
@@ -793,10 +793,13 @@ describe('7. the guides', () => {
     assert.match(g.intro.start, /Tap TIME \/ DIV and pick 0\.2 ms: two whole cycles fill the screen\./);
     assert.ok(at({ time_div: '0_1_ms' }).states.includes('e06_cycles_1'));
     assert.match(g.tryThis[0], /TIME \/ DIV 0\.1 ms: one cycle fills the whole screen/);
-    assert.equal(at({ volts_div: '0_2_v' }).scene.screen.offScreen, true);
-    assert.match(g.tryThis[1], /VOLTS \/ DIV 0\.2 V with OFFSET at 0 V: the wave runs off the top and bottom/);
-    assert.equal(bez(at({ probe: 'x1_set_x10' }), 'PK-PK'), '20 V');
-    assert.match(g.tryThis[2], /×1 PROBE, SCOPE ×10: peak to peak reads 20 V, ten times too large\./);
+    // review FX-2 round 5 (WK3-A-6-01/02): each item names LOAD OPEN; with LOAD 50 Ω the results differ
+    assert.equal(at({ load: 'open', offset: 'zero', probe: 'x10_set_x10', volts_div: '0_2_v' }).scene.screen.offScreen, true);
+    assert.equal(at({ load: 'ohm_50', offset: 'zero', probe: 'x10_set_x10', volts_div: '0_2_v' }).scene.screen.offScreen, false);
+    assert.match(g.tryThis[1], /^With LOAD OPEN, OFFSET at 0 V and ×10 PROBE, SCOPE ×10: VOLTS \/ DIV 0\.2 V runs the wave off the top and bottom\./);
+    assert.equal(bez(at({ load: 'open', probe: 'x1_set_x10' }), 'PK-PK'), '20 V');
+    assert.equal(bez(at({ load: 'ohm_50', probe: 'x1_set_x10' }), 'PK-PK'), '10 V');
+    assert.match(g.tryThis[2], /^With LOAD OPEN, ×1 PROBE, SCOPE ×10: peak to peak reads 20 V, ten times too large\./);
   });
 
   it('GUIDE_07: the screen guide’s numbers are what model07 prints', () => {
@@ -811,9 +814,10 @@ describe('7. the guides', () => {
     assert.match(g.intro.start, /Tap TOOL and pick SCOPE: TP1 reads 707\.1 mV RMS, the level printed under TP1\./);
     go('job', '3');
     go('wave', 'square');
+    go('test_point', 'tp2');
     const tp3 = go('test_point', 'tp3');
     assert.deepEqual([bez(tp3, 'RMS'), tp3.scene.testPoints[2].predictRms, bez(tp3, 'GAIN FROM TP2')], ['800 mV', '400 mV', '+12.04 dB']);
-    assert.match(g.tryThis[0], /JOB 3, SCOPE, SQUARE: TP3 reads 800 mV RMS where 400 mV RMS is printed\. GAIN FROM TP2 reads \+12\.04 dB\./);
+    assert.match(g.tryThis[0], /JOB 3, SCOPE, SQUARE: read TP2, then TP3\. TP3 reads 800 mV RMS where 400 mV RMS is printed, and GAIN FROM TP2 reads \+12\.04 dB\./);
     for (const job of ['1', '2', '3']) {
       const m3 = M7.model07({ ...M7.START_07, job, tool: 'meter_dc', test_point: 'tp3' });
       const m4 = M7.model07({ ...M7.START_07, job, tool: 'meter_dc', test_point: 'tp4' });

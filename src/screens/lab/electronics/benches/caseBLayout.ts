@@ -69,7 +69,7 @@ export const NET_AT_B: Readonly<Record<string, Pt>> = {
   [NET_B.inMinus]: { x: 20, y: 8 },
 };
 
-/** The scope's reference clip: on the REF line (REFERENCE), or on TP3's feedback wire (OUTPUT, refused). */
+/** The scope's reference clip: on the REF line (CLIP on REF), or on TP3's feedback wire (OUTPUT, refused). */
 export const CLIP_AT_B: Readonly<Record<string, Pt>> = {
   [NET_B.ref]: { x: 3, y: 6 },
   [NET_B.tp3]: { x: 21, y: 4 },

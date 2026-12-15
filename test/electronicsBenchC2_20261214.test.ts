@@ -384,7 +384,7 @@ describe('Lesson 11 bench model (passive filters)', () => {
         }
       }
     }
-    assert.equal(M11.settle11({ ...M11.START_11, load: 'r10k', freq: 1600 }, 'freq').freq, 1751);
+    assert.equal(M11.settle11({ ...M11.START_11, load: 'r10k', freq: 1700 }, 'freq').freq, 1751); // FX4, EX-C-013: 1 % reach
     assert.equal(M11.settle11({ ...M11.START_11, freq: 1700 }, 'freq').freq, 1592);
     // the walkthrough's "show me" sets 1592: it lands on 1592, so the guide's eq rule holds
     assert.equal(M11.settle11({ ...M11.START_11, freq: 1592 }, 'freq').freq, 1592);
@@ -419,10 +419,12 @@ describe('Lesson 11 bench model (passive filters)', () => {
     assert.deepEqual(st({ type: 'low_pass', freq: 20_000, r: 'r10k', c: 'c10n' }), ['e11_low_pass_far', 'e11_same_product']);
     assert.deepEqual(st({ type: 'low_pass', freq: 20, r: 'r10k' }), ['e11_low_pass_below', 'e11_other_parts']);
     assert.deepEqual(st({ type: 'high_pass', freq: 159.2, r: 'r10k' }), ['e11_other_parts']);
-    // the general captions quote no number
+    // the general captions quote no number but the cutoff's own −3.01 dB and ±45.0° (FX4, CG-3-001: the reference is
+    // named; with LOAD OPEN, the only load these states show with, those hold for every R and C); the loaded one none
     for (const id of ['e11_low_pass_above', 'e11_low_pass_below', 'e11_high_pass_above', 'e11_high_pass_below', 'e11_loaded_parts']) {
       const s = LESSON_11.interaction.states.find((x: AnyRec) => x.id === id);
-      assert.ok(!/\d/.test(s.caption), `${id} quotes a number`);
+      const rest = s.caption.replace(/−3\.01 dB|[−+]45\.0°/g, '');
+      assert.ok(!/\d/.test(rest), `${id} quotes a number`);
     }
   });
 
@@ -565,7 +567,7 @@ describe('Lesson 12 bench model (diodes, LEDs and rectifiers)', () => {
 
   it('POWER OFF with CAPACITOR IN shows 0 V: a flat trace, PEAK 0 V, no RATE', () => {
     const m = at({ view: 'rectifier', rectifier: 'full', capacitor: 'in' });
-    assert.deepEqual(m.states, ['e12_off']);
+    assert.deepEqual(m.states, ['e12_off_rectifier']); // FX4, CG-3-009: the off caption of the view on screen
     assert.equal(m.bezel[0].v, '0 V');
     assert.equal(m.bezel[1].v, FMT.NO_READING);
     for (const k of ['source', 'output', 'smoothed']) assert.ok(m.scene.rectifier.trace[k].every((x: number) => x === 0), k);

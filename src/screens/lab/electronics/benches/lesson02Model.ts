@@ -26,10 +26,14 @@
  *   BROKEN RAIL  J2 lands on − rail pos 8 (the RIGHT half; the source is on the left half).
  *   NO RETURN    J2 is missing.
  * The engine solves the circuit THE BOARD MAKES (`boardCircuit`): every hole becomes its net,
- * every jumper a wire, the reference is the source's − terminal net. The schematic is the
- * same circuit drawn as the lesson's schematic (`schematicCircuit`): nets A, B and 0 V REF,
- * with the board's one fault drawn as an `open` part where the loop is broken. The test
- * proves the two solve to the same readings.
+ * every jumper a wire, the reference is the source's − terminal net. `schematicCircuit` is the
+ * board as built in the schematic's node names (nets A, B and 0 V REF, the board's one fault as
+ * an `open` part X1); the test proves the two solve to the same readings. The SCHEMATIC VIEW
+ * does not draw that: a schematic is the fixed reference a build is checked against, so it
+ * always draws the circuit as designed, one complete loop (`DESIGN_02`, CG-1-009 ruled
+ * 2026-12-15). A wiring fault is drawn only on the BREADBOARD view; the readouts are always
+ * what the board as built measures, and the schematic draws current arrows only when the
+ * board carries current.
  *
  * POWER OFF: the source is held at 0 V (nothing on this bench stores energy, so every
  * voltage is 0 V and every current 0 mA). A point joined to nothing (the switch's lower
@@ -42,12 +46,18 @@
  *
  * THE DRAWINGS (pass 2), both built here from the same settings:
  *   • SCHEMATIC: a schematic-kit Sheet (`scene.sheet`). Its wires: w_a (node A), w_b (node B),
- *     w_ret (the return wire, the board's J2) and w_rail (the − rail back to the source). The
- *     board's one fault is drawn on the wire it breaks: WRONG ROW = w_b 'broken', BROKEN RAIL =
- *     w_rail 'broken' (the gap sits between the return wire and the source's half), NO RETURN =
- *     w_ret 'missing'. toCircuit(sheet, sheetValues, '') solves to the board's numbers (tested).
+ *     w_ret (the return wire, the board's J2) and w_rail (the − rail back to the source). Every
+ *     wire is drawn whole for every WIRING (the circuit as designed); the switch lever follows
+ *     SWITCH. Arrows only when the board carries current. toCircuit(sheet, sheetValues, '')
+ *     solves to the design's numbers, which equal the board's whenever the board is wired as
+ *     designed (tested).
  *   • BREADBOARD: art/breadboard's description (`scene.boardArt`): the legs, jumpers, the
  *     missing jumper, the outlined rows, where the red cross goes and the LOOP line's words.
+ *
+ * STATES with a wiring fault: on the BREADBOARD, e02_fault_on_board then e02_<wiring> (each fault's
+ * own caption is seen on the board only); on the SCHEMATIC, e02_fault_on_schematic (the schematic
+ * shows the design, the board does not match it, look at the breadboard). Then e02_fault_powered
+ * with POWER ON, in either view.
  */
 import type { BezelItem } from '../../rack/rackTypes';
 import type { BenchValues, DockControl } from '../bench/benchTypes.ts';
@@ -62,6 +72,8 @@ import type { BbBand, BbBoard, BbOpenAt } from '../art/breadboard/geometry.ts';
 
 export type View02 = 'schematic' | 'breadboard';
 export type Wiring02 = 'correct_loop' | 'wrong_row' | 'broken_rail' | 'no_return';
+/** The circuit as designed: what the SCHEMATIC view always draws (CG-1-009). */
+export const DESIGN_02: Wiring02 = 'correct_loop';
 
 export const START_02: BenchValues = { view: 'schematic', wiring: 'wrong_row', switch: 'open', power: 'off' };
 
@@ -182,7 +194,8 @@ export function boardCircuit(w: Wiring02, closed: boolean, powered: boolean): Ci
   return { parts, reference: legNet(legs, 'V1', 'minus') };
 }
 
-/** The same circuit as the lesson's schematic draws it: nets A, B and REF; the board's one fault is an `open` part (X1). */
+/** The board as built, in the schematic's node names A, B and REF; the board's one fault is an `open` part (X1).
+ *  The SCHEMATIC view draws `schematicCircuit(DESIGN_02, …)`, the circuit as designed, whatever the board's WIRING. */
 export function schematicCircuit(w: Wiring02, closed: boolean, powered: boolean): Circuit {
   const v = powered ? SOURCE_VOLTS_02 : 0;
   const parts: Part[] = [
@@ -218,13 +231,13 @@ export type Scene02 = {
   /** Value labels on the drawing: the source, the resistor. */
   sourceLabel: string;
   resistorLabel: string;
-  /** SCHEMATIC view: the circuit as drawn (nets A, B, REF), with the board's fault as the `open` part X1. */
+  /** SCHEMATIC view: the circuit as designed (nets A, B, REF), one complete loop whatever the board's WIRING. */
   schematic: {
     circuit: Circuit;
     /** Node names to print beside their nets. */
     nodeLabels: { net: string; label: 'A' | 'B' | '0 V REF' }[];
-    /** Where the drawn loop is broken, or null: the X1 gap and what it stands for on the board. */
-    open: { part: 'X1'; look: 'gap' | 'missing'; stands: 'wrong_row' | 'broken_rail' | 'no_return' } | null;
+    /** True when the board as built does not match the schematic (a WIRING fault, seen only on the breadboard). */
+    boardDiffers: boolean;
   };
   /** BREADBOARD view: the board as data. */
   board: {
@@ -342,19 +355,20 @@ const OPEN_MARK: Readonly<Record<Wiring02 | 'switch', BbOpenAt | null>> = {
 /**
  * THE SCHEMATIC as a kit Sheet (grid units, y down; 11 × 7). V1 stands on the left (+ up), S1 lies on the top
  * wire, R1 stands on the right, the return runs along the bottom to V1's − terminal; REF sits on the − rail
- * part of the return. The board's fault is drawn on the wire it breaks (see the header).
+ * part of the return. It is the circuit as designed: every wire whole for every WIRING (see the header); `amps`
+ * is the board's current label, or null when the board carries none (then no arrows and no live wires).
  *
  * V1's name and value are tags on V1's own leads, set to their LEFT (the kit sets a part's words to its right,
  * where they were seen on the circle at 375 × 812, coordinator 2026-12-15); A and B are tags above the top wire.
  */
-export function sheet02(w: Wiring02, closed: boolean, powered: boolean, amps: string | null, volts: string, ohms: string): Sheet {
+export function sheet02(closed: boolean, powered: boolean, amps: string | null, volts: string, ohms: string): Sheet {
   const flowing = amps !== null;
   const base: WireLook = flowing ? 'live' : 'normal';
   const wires: SheetWire[] = [
     { id: 'w_a', net: 'A', look: base, pts: [{ x: 2, y: 2 }, { x: 2, y: 1 }, { x: 4, y: 1 }] },
-    { id: 'w_b', net: 'B', look: w === 'wrong_row' ? 'broken' : base, pts: [{ x: 6, y: 1 }, { x: 9, y: 1 }, { x: 9, y: 2 }] },
-    { id: 'w_ret', net: 'REF', look: w === 'no_return' ? 'missing' : base, pts: [{ x: 9, y: 4 }, { x: 9, y: 5 }, { x: 7, y: 5 }] },
-    { id: 'w_rail', net: 'REF', look: w === 'broken_rail' ? 'broken' : base, pts: [{ x: 7, y: 5 }, { x: 2, y: 5 }, { x: 2, y: 4 }] },
+    { id: 'w_b', net: 'B', look: base, pts: [{ x: 6, y: 1 }, { x: 9, y: 1 }, { x: 9, y: 2 }] },
+    { id: 'w_ret', net: 'REF', look: base, pts: [{ x: 9, y: 4 }, { x: 9, y: 5 }, { x: 7, y: 5 }] },
+    { id: 'w_rail', net: 'REF', look: base, pts: [{ x: 7, y: 5 }, { x: 2, y: 5 }, { x: 2, y: 4 }] },
   ];
   return {
     cols: 11,
@@ -435,9 +449,11 @@ export function model02(v: BenchValues): Model02 {
   ];
 
   // States, in the lesson's priority: a wiring fault first, then the open switch, then LOOP COMPLETE.
-  // In the BREADBOARD view a fault first shows the general state: the board marks the open point in words.
+  // A wiring fault on the BREADBOARD: the general state (the board marks the open point in words), then the fault's
+  // own state. On the SCHEMATIC, which always draws the design, one state: the board as built does not match it.
   let states: string[];
-  if (wiring !== 'correct_loop') states = [...(view === 'breadboard' ? ['e02_fault_on_board'] : []), `e02_${wiring}`, ...(powered ? ['e02_fault_powered'] : [])];
+  if (wiring !== 'correct_loop')
+    states = [...(view === 'breadboard' ? ['e02_fault_on_board', `e02_${wiring}`] : ['e02_fault_on_schematic']), ...(powered ? ['e02_fault_powered'] : [])];
   else if (!powered) states = ['e02_ready'];
   else states = closed ? ['e02_closed'] : ['e02_open_switch'];
 
@@ -449,7 +465,7 @@ export function model02(v: BenchValues): Model02 {
         .map((p) => ({ part: p.id, label: fmtAmps(Math.abs(current[p.id]!)), dir: current[p.id]! >= 0 ? 'a_to_b' : 'b_to_a' }))
     : [];
 
-  const schematic = schematicCircuit(wiring, closed, powered);
+  const schematic = schematicCircuit(DESIGN_02, closed, powered);
   const nodeLabels: Scene02['schematic']['nodeLabels'] = [
     { net: 'A', label: 'A' },
     { net: 'B', label: 'B' },
@@ -464,7 +480,7 @@ export function model02(v: BenchValues): Model02 {
           ? { rows: [RETURN_ROW], railSplit: null, holes: [row(RETURN_ROW, 'a'), rail('minus', 6)] }
           : { rows: [], railSplit: null, holes: [] };
 
-  const sheet = sheet02(wiring, closed, powered, showArrows ? iTxt : null, fmtVolts(SOURCE_VOLTS_02), fmtOhms(RESISTOR_OHMS_02));
+  const sheet = sheet02(closed, powered, showArrows ? iTxt : null, fmtVolts(SOURCE_VOLTS_02), fmtOhms(RESISTOR_OHMS_02));
   const loopSub = !complete && openAt ? LOOP_SUB[openAt] : '';
   const boardArt: BbBoard = {
     rows: BOARD_02.rows,
@@ -494,7 +510,7 @@ export function model02(v: BenchValues): Model02 {
     schematic: {
       circuit: schematic,
       nodeLabels,
-      open: wiring === 'correct_loop' ? null : { part: 'X1', look: wiring === 'no_return' ? 'missing' : 'gap', stands: wiring },
+      boardDiffers: wiring !== DESIGN_02,
     },
     board: { layout: BOARD_02, legs, jumpers, missing, nodes: boardNodes(wiring, board), highlight },
     solved: board,
@@ -506,10 +522,10 @@ export function model02(v: BenchValues): Model02 {
   };
 
   // KEY lines (lesson02 figure.key order): ± terminals, plates, zigzag, lever, A/B, 0 V REF, dot, arrow, row, rails,
-  // rail gap, the dashed missing wire, the red cross / break where the loop is open.
+  // rail gap, the dashed missing wire, the red cross / break where the loop is open. The schematic draws the design,
+  // so the last two (a fault's marks) are on the BREADBOARD view only.
   const sch = view === 'schematic';
   const refOnBoard = boardArt.nodeTags.some((t) => t.text === '0 V REF');
-  const brokenOnSheet = sheet.wires.some((w) => w.look === 'broken');
   const keyHere = [
     true,
     sch,
@@ -522,15 +538,19 @@ export function model02(v: BenchValues): Model02 {
     !sch,
     !sch,
     !sch,
-    wiring === 'no_return',
-    sch ? brokenOnSheet : boardArt.openAt !== null,
+    !sch && wiring === 'no_return',
+    !sch && boardArt.openAt !== null,
   ];
 
   const valueWord = (t: string) => (t === NO_READING ? 'no reading' : t);
+  const differs = wiring !== DESIGN_02;
+  const parts = `a ${scene.sourceLabel} source, a switch and a ${scene.resistorLabel} resistor`;
   const summary =
-    `${sch ? 'Schematic view' : 'Breadboard view'}: a ${scene.sourceLabel} source, a switch and a ${scene.resistorLabel} resistor, ${FAULT_CLAUSE[wiring]}. ` +
+    (sch && differs
+      ? `Schematic view: the circuit as designed, ${parts} in one complete loop. The board as built does not match it: it is wired ${FAULT_CLAUSE[wiring]}. `
+      : `${sch ? 'Schematic view' : 'Breadboard view'}: ${parts}, ${FAULT_CLAUSE[wiring]}. `) +
     `POWER is ${powered ? 'ON' : 'OFF'} and the switch is ${closed ? 'closed' : 'open'}. ` +
-    `Loop ${complete ? 'complete' : 'open'}: ${iTxt} through the resistor, ${valueWord(vRTxt)} across the resistor, ${valueWord(vSTxt)} across the switch.`;
+    `${sch && differs ? 'On the board, the loop is open' : `Loop ${complete ? 'complete' : 'open'}`}: ${iTxt} through the resistor, ${valueWord(vRTxt)} across the resistor, ${valueWord(vSTxt)} across the switch.`;
 
   return { states, bezel, summary, keyHere, scene };
 }

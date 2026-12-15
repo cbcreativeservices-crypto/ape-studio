@@ -49,9 +49,11 @@
  *     Signal at TP3 = gain × 100 mV RMS when U1's output is between its rails and TP3 is joined to it.
  *   • Ω (POWER OFF only): meter.ts `readMeter` mode 'ohms' on the board with no source, so every path
  *     between the probes counts, and no path runs through U1 or any capacitor.
- *   • V DC (TP3 to TP4): `readMeter` mode 'vdc', the ideal meter. A point that nothing drives (board D's
- *     TP3 with POWER ON) gives NO stable reading (NO_READING), never 0 V: meter.ts reads 0 V only when the
- *     circuit has no source anywhere, which is POWER OFF (0 V on every board).
+ *   • V DC (TP3 to TP4): `readMeter` mode 'vdc' with a real meter's input resistance, METER_INPUT_10M
+ *     (10 MΩ, taught in Lesson 5; FX6 2026-12-15, review EX-E-011). A point nothing drives (board D's TP3
+ *     with POWER ON, joined only to C4 past the crack) is pulled to 0 V by the meter's own input, as a
+ *     real meter reads it; every driven point reads as with the ideal meter (the op-amp's output is an
+ *     ideal source). The `kind: 'none'` branch stays for a reading meter.ts cannot give a value for.
  *   • SCOPE (TP1 to TP4): the DC level of TP1 from `solveDc`; board E powered adds small fast spikes,
  *     an ILLUSTRATION with no scale and no numbers (`spikes: true`, `TP1_SPIKES`), never a measurement.
  *
@@ -73,7 +75,7 @@
  */
 import { isFiniteNumber, tidy } from '../../grounding/engine/num.ts';
 import { fmtFarads, fmtOhms, fmtVolts } from './fmt.ts';
-import { readMeter } from './meter.ts';
+import { METER_INPUT_10M, readMeter } from './meter.ts';
 import { solveDc, type Circuit, type Part } from './network.ts';
 import { closedLoopGain } from './opamp.ts';
 import { decodeFourBand, type BandColor } from './resistors.ts';
@@ -840,7 +842,7 @@ export type BoardReadingInput = {
 export type BoardReading =
   | { ok: true; tool: 'off'; display: 'OFF' }
   | { ok: true; tool: 'ohms'; spot: BoardSpot; probes: [string, string]; kind: 'value' | 'open'; ohms: number | null; display: string }
-  /** kind 'none' = no stable reading (a point nothing drives, board D's TP3 with POWER ON): volts null, display NO_READING. */
+  /** kind 'none' = no stable reading (volts null, display NO_READING); with the 10 MΩ meter no board gives it (FX6). */
   | { ok: true; tool: 'vdc'; probes: [string, string]; kind: 'value' | 'none'; volts: number | null; display: string }
   | { ok: true; tool: 'scope'; probes: [string, string]; volts: number; display: string; spikes: boolean; trace: ScopeTrace19 };
 
@@ -865,8 +867,8 @@ export function boardReading(input: BoardReadingInput): BoardReading | BoardRefu
   const c = boardCircuit(board, powered);
   if ('ok' in c) return c;
   if (tool === 'vdc') {
-    // The ideal meter (meter.ts): a point nothing drives gives no stable reading (NO_READING), never 0 V.
-    const m = readMeter({ circuit: c, mode: 'vdc', jack: 'v_ohm', connection: { across: VDC_PROBES }, powered });
+    // A real meter's 10 MΩ input (EX-E-011): a point nothing drives reads 0 V, as on a real bench.
+    const m = readMeter({ circuit: c, mode: 'vdc', jack: 'v_ohm', connection: { across: VDC_PROBES }, powered, inputOhms: METER_INPUT_10M });
     if (!m.ok) return { ok: false, reason: m.reason, message: m.message };
     if (m.kind === 'value' && isFiniteNumber(m.value)) return { ok: true, tool, probes: VDC_PROBES, kind: 'value', volts: m.value, display: m.display };
     return { ok: true, tool, probes: VDC_PROBES, kind: 'none', volts: null, display: m.display };

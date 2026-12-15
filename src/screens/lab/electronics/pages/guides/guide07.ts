@@ -13,6 +13,8 @@
  *   square_tp1    TOOL SCOPE, TEST POINT TP1
  *   read_tp2      TOOL SCOPE, WAVE SQUARE
  *   read_tp3      JOB 1, TOOL SCOPE, WAVE SQUARE
+ *   meter_tp3     TEST POINT TP3
+ *   scope_tp3     JOB 1, TEST POINT TP3, WAVE SQUARE
  *   read_tp4      JOB 1, TOOL SCOPE, WAVE SQUARE
  *   found_output  JOB 1; done = FOUND IT OUTPUT and the answer counted (state e07_found_right): the NOTICE opens
  *                 with "Counted."
@@ -30,6 +32,7 @@ const FREE_PLAY = 'You’ve done every guided step. Try anything on this page fr
 const K = {
   job1: { rule: { param: 'job', eq: '1' }, hint: 'First, tap JOB and pick 1.' },
   tp1: { rule: { param: 'test_point', eq: 'tp1' }, hint: 'First, tap TEST POINT and pick TP1.' },
+  tp3: { rule: { param: 'test_point', eq: 'tp3' }, hint: 'First, tap TEST POINT and pick TP3.' },
   sine: { rule: { param: 'wave', eq: 'sine' }, hint: 'First, tap WAVE and pick SINE.' },
   square: { rule: { param: 'wave', eq: 'square' }, hint: 'First, tap WAVE and pick SQUARE.' },
   scope: { rule: { param: 'tool', eq: 'scope' }, hint: 'First, tap TOOL and pick SCOPE.' },
@@ -41,7 +44,9 @@ const FINISH_07: GuideFinish = {
     next: 'You’ll read the signal at each test point, then name the stage where it stops.',
   },
   abbreviations: {
-    DC: 'steady level',
+    DC: 'direct current',
+    dB: 'decibels',
+    RMS: 'root mean square',
   },
   endNext: END_NEXT,
   freePlay: FREE_PLAY,
@@ -50,6 +55,8 @@ const FINISH_07: GuideFinish = {
     square_tp1: { doneLine: 'You set the generator to a square wave.', keep: [K.scope, K.tp1] },
     read_tp2: { doneLine: 'You moved the probe to TP2.', keep: [K.scope, K.square] },
     read_tp3: { doneLine: 'You moved the probe to TP3.', keep: [K.job1, K.scope, K.square] },
+    meter_tp3: { doneLine: 'You read TP3 with the meter on DC.', keep: [K.tp3] },
+    scope_tp3: { doneLine: 'You read TP3 on the scope again.', keep: [K.job1, K.tp3, K.square] },
     read_tp4: { doneLine: 'You moved the probe to TP4.', keep: [K.job1, K.scope, K.square] },
     found_output: {
       doneLine: 'You named the output stage, and it counted.',
@@ -79,6 +86,8 @@ export const GUIDE_07: EwGuide = {
       square_tp1: ['ew.07.wave'],
       read_tp2: ['ew.07.test_point'],
       read_tp3: ['ew.07.test_point'],
+      meter_tp3: ['ew.07.tool'],
+      scope_tp3: ['ew.07.tool'],
       read_tp4: ['ew.07.test_point'],
       found_output: ['ew.07.found'],
     },
@@ -111,7 +120,7 @@ export const GUIDE_07: EwGuide = {
       'Use the tool that answers the question: the meter for the steady level, the scope for the signal.',
     ],
     tryThis: [
-      'JOB 3, SCOPE, SQUARE: TP3 reads 800 mV RMS where 400 mV RMS is printed. GAIN FROM TP2 reads +12.04 dB.',
+      'JOB 3, SCOPE, SQUARE: read TP2, then TP3. TP3 reads 800 mV RMS where 400 mV RMS is printed, and GAIN FROM TP2 reads +12.04 dB.',
       'METER DC on any job: TP3 reads 4.5 V, the gain stage’s resting level, and TP4 reads 0 V.',
       'JOB 2, SCOPE: TP1 reads 1 V RMS on SQUARE and TP4 reads 400 mV RMS. FOUND IT on NO FAULT then counts.',
     ],

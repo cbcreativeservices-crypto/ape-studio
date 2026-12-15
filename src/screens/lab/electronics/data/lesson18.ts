@@ -49,7 +49,7 @@ export const LESSON_18: ElectronicsLessonDef = {
     'Flux is a cleaning chemical inside most solder wire that helps the solder flow. The right iron setting, the right tip and how long the iron stays on a joint depend on the solder, the parts and the makers’ instructions. No single setting is right for every joint.',
     'How a joint looks is a clue, not proof. Lead-free solder can look dull and still be sound. A meter check, with the work unplugged from everything, confirms that each connection is there and that nothing is joined that should not be.',
     'Soldering makes fumes, mostly from the flux, with lead-free solder too. Before the first joint: fume extraction at the joint, eye protection, the iron in its stand whenever it is not in use, and no food or drink at the bench. Read the safety sheet that comes with the solder, and wash your hands when you finish. Never solder inside equipment that is plugged in or switched on.',
-    'On an XLR connector, pin 1 is the shield (the braid or foil wrapped around the inner wires) and pins 2 and 3 carry the signal pair (the two inner wires that carry the signal). On a TS plug (tip and sleeve), the tip carries the signal and the sleeve is the shield and the return. Pin numbers are molded into the connector: read them there.',
+    'On an XLR connector, pin 1 is the shield (the braid or foil wrapped around the inner wires). Pins 2 and 3 carry the signal pair (the two inner wires that carry the signal): pin 2 is signal + and pin 3 is signal −. Each wire goes to the same pin number at both ends of the cable. On a TS plug (tip and sleeve), the tip carries the signal and the sleeve is the shield and the return. Pin numbers are molded into the connector: read them there.',
     'Sorting these drawings gives you knowledge of what to look for and what to check. Working with a real iron takes practice with a real iron, with training and supervision.',
   ],
   figure: {
@@ -90,17 +90,17 @@ export const LESSON_18: ElectronicsLessonDef = {
         choices: [
           {
             id: 'a_good',
-            text: 'It shows the signs of a good joint. Confirm it with the meter, as every joint is confirmed.',
+            text: 'It shows the signs of a good joint. Confirm it with the meter, as with every joint.',
             why: 'Right. The solder flowed onto both the pad and the lead and follows their shape: that is what a good joint looks like. Lead-free solder often looks dull. The look is a clue; the meter check confirms the connection.',
           },
           {
             id: 'b_more',
-            text: 'Add solder until it forms a round dome over the lead.',
-            why: 'More solder does not make a stronger joint. A round dome can hide a lead that never joined the pad, and extra solder can run across to a neighboring pad.',
+            text: 'Add solder until it forms a round dome over the lead, then confirm it with the meter.',
+            why: 'More solder does not make a stronger joint. A round dome can hide a lead that never joined the pad, and extra solder can run across to a neighboring pad. The meter check is right; adding the dome is not.',
           },
           {
             id: 'c_dull',
-            text: 'Redo it: a dull surface always means a bad joint.',
+            text: 'Redo it: a dull surface always means a bad joint, even when the shape looks right.',
             why: 'A dull surface on its own is not a fault. Lead-free solder can look dull and still be sound. Judge the shape and the flow onto the pad and the lead, then check with the meter.',
           },
         ],
@@ -117,18 +117,18 @@ export const LESSON_18: ElectronicsLessonDef = {
         choices: [
           {
             id: 'a_ok',
-            text: 'Leave it: the pins are close together anyway, so a little solder between them does no harm.',
+            text: 'Leave it: the two pins sit so close together that a little solder between them does no harm to the circuit.',
             why: 'The blob is a solder bridge. It joins two pins that the schematic keeps apart, which makes a short circuit (an unwanted connection). A short can stop the circuit working or damage a part.',
           },
           {
             id: 'b_bridge',
-            text: 'A solder bridge. Remove the extra solder so the pads stand apart, then check with the meter that the two pins are no longer joined.',
+            text: 'A solder bridge. Remove the extra solder, then check with the meter that the two pins no longer connect.',
             why: 'Right. The bridge joins two pins the schematic keeps separate. Once the extra solder is removed, the meter confirms that the two pins no longer connect.',
           },
           {
             id: 'c_scrape',
-            text: 'Scrape the board between the pads with a knife until they look apart.',
-            why: 'Scraping can cut tracks and lift pads, and a gap that looks clear is not proof. The extra solder is removed, and the meter confirms the pins are apart.',
+            text: 'Scrape between the pads with a knife until a clear gap shows, then check the two pins with the meter.',
+            why: 'Scraping with a knife can cut tracks and lift pads, so the board is damaged even if the meter then shows the pins apart. The extra solder is removed instead, and the meter confirms the pins are apart.',
           },
         ],
         correctId: 'b_bridge',
@@ -143,17 +143,17 @@ export const LESSON_18: ElectronicsLessonDef = {
         choices: [
           {
             id: 'a_neat',
-            text: 'Good: a small joint is a neat joint.',
+            text: 'Good: a small joint is a neat joint, and less solder means less risk of a bridge to the next pad.',
             why: 'A neat joint still has solder all the way around the lead and across the pad. With a gap on one side, the joint is weak and can crack or lose contact.',
           },
           {
             id: 'b_beeps',
-            text: 'Fine, if the meter beeps between the lead and the pad.',
+            text: 'Fine, as long as the meter beeps between the lead and the pad, since a beep shows they are joined.',
             why: 'A joint with too little solder can pass a meter check today and fail later, when the board warms up, cools down or gets shaken. The meter check comes after the joint looks right, not instead of it.',
           },
           {
             id: 'c_rework',
-            text: 'Too little solder. Rework it so the solder flows all the way around the lead and across the whole pad, then check it with the meter.',
+            text: 'Too little solder. Rework it so solder flows around the whole lead and pad, then check with the meter.',
             why: 'Right. The gap means the solder never reached all of the pad and the lead. After the rework, the meter confirms the connection.',
           },
         ],
@@ -169,18 +169,18 @@ export const LESSON_18: ElectronicsLessonDef = {
         choices: [
           {
             id: 'a_rework',
-            text: 'The solder never flowed onto the pad, so the lead and the pad may not be joined. Rework it so the solder flows onto both, then test it.',
-            why: 'Right. Solder flows onto metal that is clean and hot enough. A bare pad under a ball often means the pad was not heated, or was dirty. After the rework, the meter check confirms the joint.',
+            text: 'The pad may not be joined to the lead. Rework it so solder flows onto both, then test it.',
+            why: 'Right. Solder flows onto metal that is clean and hot enough. A bare pad under a ball often means the pad was not heated, or was dirty. Technicians often call a joint like this a cold joint. After the rework, the meter check confirms the joint.',
           },
           {
             id: 'b_touching',
-            text: 'Fine: the solder touches the lead, so current can pass.',
-            why: 'The ball is stuck to the lead only. With bare copper under it, the pad may not be connected at all, or only loosely.',
+            text: 'Fine: the ball touches the lead and sits right over the pad, so current can pass between them.',
+            why: 'The ball is stuck to the lead only and does not touch the pad. With bare copper under it, the pad may not be connected at all, or only loosely.',
           },
           {
             id: 'c_another',
-            text: 'Add a second ball on top to make it stronger.',
-            why: 'More solder on the lead does not join the lead to the pad. The solder has to flow onto the pad as well.',
+            text: 'Add more solder on top until the ball is big enough to reach down and cover the pad.',
+            why: 'More solder on the lead does not join the lead to the pad: a bigger ball can sit on the bare pad without flowing onto it. The solder has to flow onto the pad as well.',
           },
         ],
         correctId: 'a_rework',
@@ -195,18 +195,18 @@ export const LESSON_18: ElectronicsLessonDef = {
         choices: [
           {
             id: 'a_push',
-            text: 'Heat the pad again and press it back down onto the board.',
+            text: 'Heat the pad again, press it back down flat onto the board, then solder the lead to it once more.',
             why: 'More heat and pressure make a lifted pad worse: the pad can tear off completely. The cracked track can also stay open even when the pad looks flat.',
           },
           {
             id: 'b_fine',
-            text: 'Fine: the lead is still soldered to the pad.',
+            text: 'Fine: the lead is still soldered to the pad, and the pad still touches the end of the track.',
             why: 'The pad is no longer bonded to the board, and the cracked track may not connect at all. A joint on a lifted pad cannot be trusted.',
           },
           {
             id: 'c_stop',
-            text: 'A lifted pad with a cracked track. Stop working on that spot and report it; someone qualified for that board decides the repair, using the maker’s information.',
-            why: 'Right. The copper has torn away from the board. Repairing a lifted pad and its track is a separate job, done to the method the maker or a repair technician gives, and checked with the meter afterward.',
+            text: 'A lifted pad and a cracked track. Stop work on that spot and report it for a qualified repair.',
+            why: 'Right. The copper has torn away from the board. Someone qualified for that board decides the repair. Repairing a lifted pad and its track is a separate job, done to the method the maker or a repair technician gives, and checked with the meter afterward.',
           },
         ],
         correctId: 'c_stop',
@@ -223,19 +223,19 @@ export const LESSON_18: ElectronicsLessonDef = {
         choices: [
           {
             id: 'a_start',
-            text: 'Start soldering: it is only three joints, and a window is open.',
+            text: 'Start soldering now: it is only three joints and a window is open, so the setup can wait for the next job.',
             why: 'Never. Flux fumes come off at the joint from the first moment, and an open window does not reliably carry them away from your face. An iron lying loose on the bench can burn you or the bench.',
             dangerous: true,
           },
           {
             id: 'b_lead_free',
-            text: 'Start: this is lead-free solder, and lead-free solder makes no fumes.',
-            why: 'Lead-free solder still makes fumes, because the fumes come mostly from the flux inside the solder wire. Fume extraction is needed with every kind of solder.',
+            text: 'Put on the eye protection and start: this is lead-free solder, and lead-free solder makes no fumes.',
+            why: 'Lead-free solder still makes fumes, because the fumes come mostly from the flux inside the solder wire. Fume extraction is needed with every kind of solder. Eye protection is part of the setup, but the iron still lies loose and the drink is still by the board.',
             dangerous: true,
           },
           {
             id: 'c_stop',
-            text: 'Stop and set up first: iron in its stand, fume extractor on and drawing from the joint, eye protection on, drink off the bench.',
+            text: 'Stop and set up first: iron in its stand, extractor on at the joint, eye protection on, drink off the bench.',
             why: 'Right. The setup comes before the first joint, not after it. Fumes start with the first joint, a loose iron burns, and solder or flux can get into food or drink. Wash your hands when you finish.',
           },
         ],
@@ -253,18 +253,18 @@ export const LESSON_18: ElectronicsLessonDef = {
         choices: [
           {
             id: 'a_chart',
-            text: 'Match the cups to the front-view chart: the pins sit in the same places from the back.',
-            why: 'Seen from the back, the layout is mirrored left to right, so a front-view chart can put a wire on the wrong cup. Read each number where it is molded on the connector.',
+            text: 'Match each cup to the front-view chart, since the pins sit in the same places from the back. On the TS plug: signal to the tip, shield to the sleeve.',
+            why: 'The TS plug half is right. Seen from the back, the XLR layout is mirrored left to right, so a front-view chart can put a wire on the wrong cup. Read each number where it is molded on the connector.',
           },
           {
             id: 'b_right',
-            text: 'Read each pin number where it is molded: the shield goes to pin 1, the signal pair to pins 2 and 3. On the TS plug, the signal goes to the tip and the shield to the sleeve.',
-            why: 'Right. Pin 1 is the shield and pins 2 and 3 carry the signal pair. A TS plug has two parts: the tip for the signal, the sleeve for the shield and the return.',
+            text: 'Read each molded number: shield to pin 1, signal + to pin 2, signal − to pin 3. On the TS plug: signal to the tip, shield to the sleeve.',
+            why: 'Right. Pin 1 is the shield, pin 2 is signal + and pin 3 is signal −, at both ends of the cable. A TS plug has two parts: the tip for the signal, the sleeve for the shield and the return.',
           },
           {
             id: 'c_any',
-            text: 'Any order works, as long as both ends of the cable are wired the same way.',
-            why: 'Matching ends only make the cable pass a pin-to-pin test. Every cable follows the same pin plan, with the shield on pin 1, so that it works with every other cable and connector.',
+            text: 'On the XLR, any order works as long as both ends of the cable are wired the same way. On the TS plug: signal to the tip, shield to the sleeve.',
+            why: 'The TS plug half is right. On the XLR, matching ends only make the cable pass a pin-to-pin test. The cable’s shield goes on pin 1, where all equipment joins its shield to ground, so the shield carries outside noise away. Signal + goes on pin 2 and signal − on pin 3.',
           },
         ],
         correctId: 'b_right',
@@ -281,18 +281,18 @@ export const LESSON_18: ElectronicsLessonDef = {
         choices: [
           {
             id: 'a_pass',
-            text: 'Pass it: every pin connects end to end.',
+            text: 'Pass it: pins 1, 2 and 3 each beep from one end to the other, so every wire connects end to end.',
             why: 'End-to-end beeps are only half of the test. Pins 2 and 3 are joined, a short circuit across the signal pair, so little or no signal gets through. No two pins may beep to each other.',
           },
           {
             id: 'b_redo',
-            text: 'Redo the pin 2 joint with every strand inside its cup, then test each pin end to end and every pair of pins again.',
+            text: 'Redo the pin 2 joint with every strand inside its cup, then run the whole test again.',
             why: 'Right. The stray strand joins pins 2 and 3. After the joint is redone, the full test runs again: each pin end to end, then 1 to 2, 1 to 3 and 2 to 3, with no beep on any pair.',
           },
           {
             id: 'c_swap',
-            text: 'Swap the wires on pins 2 and 3 at that end.',
-            why: 'Swapping the wires leaves the stray strand in place, so the short stays, and it also reverses the signal pair at one end. The fix is the joint with the stray strand.',
+            text: 'Swap the wires on pins 2 and 3 at that end, then test pins 2 and 3 end to end again.',
+            why: 'Swapping the wires leaves the stray strand in place, so the short between pins 2 and 3 stays. It also puts signal + on pin 3 and signal − on pin 2 at that end only, so the cable no longer matches pin for pin. The fix is the joint with the stray strand.',
           },
         ],
         correctId: 'b_redo',
@@ -306,17 +306,17 @@ export const LESSON_18: ElectronicsLessonDef = {
       choices: [
         {
           id: 'a_lead_free',
-          text: 'Lead-free solder.',
+          text: 'Lead-free solder, because it has no lead in it to give off fumes.',
           why: 'Lead-free solder still makes fumes. The fumes come mostly from the flux, and lead-free solder wire has flux in it too.',
         },
         {
           id: 'b_thin',
-          text: 'Thin solder wire, for small joints.',
+          text: 'Thin solder wire, because small joints use too little solder to matter.',
           why: 'Thin solder wire makes fumes at every joint, the same as thick wire. Small joints still need fume extraction.',
         },
         {
           id: 'c_none',
-          text: 'None of them: solder with flux makes fumes, so fume extraction is set up every time.',
+          text: 'None of them: every solder with flux in it makes fumes.',
           why: 'Right. Every solder wire with flux in it makes fumes, with lead or without. Extraction at the joint is part of every setup.',
         },
       ],
@@ -328,17 +328,17 @@ export const LESSON_18: ElectronicsLessonDef = {
       choices: [
         {
           id: 'a_depends',
-          text: 'The setting, and how long the iron stays on a joint, depend on the solder, the parts and the makers’ instructions.',
+          text: 'The solder, the parts and the makers’ instructions decide the setting and how long the iron stays on.',
           why: 'Right. Different solders, parts and boards need different settings. The makers’ instructions decide, not one number.',
         },
         {
           id: 'b_hotter',
-          text: 'Hotter is always better, because the solder flows faster.',
+          text: 'Hotter is always better, because the solder flows faster and each joint is done sooner.',
           why: 'Too much heat can lift pads and damage parts. More heat is not always better.',
         },
         {
           id: 'c_lowest',
-          text: 'The lowest setting is always best, because it cannot harm a part.',
+          text: 'The lowest setting is always best, because a cooler iron cannot harm a part or lift a pad.',
           why: 'Too little heat leaves solder that does not flow onto the pad, like a ball sitting on the lead. Too little heat is a fault too.',
         },
       ],
@@ -355,12 +355,12 @@ export const LESSON_18: ElectronicsLessonDef = {
         },
         {
           id: 'b_knowledge',
-          text: 'Knowledge of what good and faulty joints look like and how to check them. Using a real iron well takes practice with a real iron, with training and supervision.',
-          why: 'Right. The cards give knowledge. Practice with real tools, guided by someone trained, is a separate step.',
+          text: 'Knowledge of what good and faulty joints look like and how to check them.',
+          why: 'Right. The cards give knowledge. Using a real iron well takes practice with a real iron, with training and supervision: a separate step.',
         },
         {
           id: 'c_repair',
-          text: 'Proof that you are ready to repair equipment.',
+          text: 'Proof that you are ready to repair equipment, since the cards covered the common faults.',
           why: 'Repairing equipment takes training, practice and the maker’s information for that equipment. These cards teach what to look for, nothing more.',
         },
       ],
@@ -420,8 +420,8 @@ export const LESSON_18: ElectronicsLessonDef = {
   walkthrough: [
     {
       id: 'judge_good',
-      anchor: ['ew.18.e18_card_good', 'ew.18.drawing'],
-      do: 'On the card “Joint on a resistor lead”, pick the answer that fits the drawing.',
+      anchor: 'ew.18.e18_card_good',
+      do: 'On the card “Joint on a resistor lead”, look at the drawing just above the card, then pick the answer that fits.',
       notice: 'The solder has flowed across the whole pad and up the lead in a low slope that follows the shape of the lead. The surface is dull, as lead-free solder often is.',
       why: 'Shape and flow are what a good joint shows. The look is a clue; the meter check confirms the connection.',
       target: { control: 'e18_card_good', value: 'a_good' },
@@ -429,17 +429,44 @@ export const LESSON_18: ElectronicsLessonDef = {
     },
     {
       id: 'find_bridge',
-      anchor: ['ew.18.e18_card_bridge', 'ew.18.drawing'],
-      do: 'On the card “Two pads side by side”, pick the answer that fits the drawing.',
+      anchor: 'ew.18.e18_card_bridge',
+      do: 'On the card “Two pads side by side”, look at the drawing just above the card, then pick the answer that fits.',
       notice: 'One blob of solder joins two pads that the schematic keeps apart: a solder bridge.',
       why: 'A bridge is an unwanted connection, a short circuit. Once the extra solder is removed, the meter confirms that the two pins are apart.',
       target: { control: 'e18_card_bridge', value: 'b_bridge' },
       showMe: false,
     },
     {
+      id: 'find_little',
+      anchor: 'ew.18.e18_card_little',
+      do: 'On the card “Joint with a gap”, look at the drawing just above the card, then pick the answer that fits.',
+      notice: 'The solder covers the pad on one side of the lead only. On the other side the pad is bare, with a gap between the lead and the pad.',
+      why: 'Too little solder makes a weak joint that can crack or lose contact later, even if the meter beeps today. The rework comes first; the meter check confirms it.',
+      target: { control: 'e18_card_little', value: 'c_rework' },
+      showMe: false,
+    },
+    {
+      id: 'find_ball',
+      anchor: 'ew.18.e18_card_ball',
+      do: 'On the card “Solder ball on a lead”, look at the drawing just above the card, then pick the answer that fits.',
+      notice: 'The solder sits in a round ball on the lead, with a gap under it. The pad around the lead is bare copper.',
+      why: 'Solder joins only the metal it flows onto. With the pad bare, the lead and the pad may not be joined, so the joint is reworked and then tested with the meter.',
+      target: { control: 'e18_card_ball', value: 'a_rework' },
+      showMe: false,
+    },
+    {
+      id: 'find_lifted',
+      anchor: 'ew.18.e18_card_lifted',
+      do: 'On the card “Pad standing off the board”, look at the drawing just above the card, then pick the answer that fits.',
+      notice: 'The pad stands up off the board with a thin gap under it, and the track that runs to the pad is cracked where the copper bends up.',
+      why: 'More heat and pressure can tear a lifted pad off completely. Work on that spot stops and is reported, and someone qualified for that board decides the repair.',
+      target: { control: 'e18_card_lifted', value: 'c_stop' },
+      showMe: false,
+    },
+    {
       id: 'set_up_bench',
-      anchor: ['ew.18.e18_card_setup', 'ew.18.drawing'],
-      do: 'On the card “Before the first joint”, pick what you would do.',
+      anchor: 'ew.18.e18_card_setup',
+      do: 'On the card “Before the first joint”, look at the drawing just above the card, then pick what you would do.',
       notice: 'The iron lies loose on the bench, the fume extractor is off, the eye protection is in its case and a drink sits by the board.',
       why: 'Fumes start with the first joint, with lead-free solder too. The setup comes first: iron in its stand, extraction at the joint, eye protection, no food or drink. Wash your hands when you finish.',
       target: { control: 'e18_card_setup', value: 'c_stop' },
@@ -447,11 +474,20 @@ export const LESSON_18: ElectronicsLessonDef = {
     },
     {
       id: 'map_xlr',
-      anchor: ['ew.18.e18_card_connectors', 'ew.18.drawing'],
-      do: 'On the card “Wiring an XLR and a TS plug”, pick the wiring that fits.',
-      notice: 'The pin numbers are molded beside each cup. Pin 1 takes the shield; pins 2 and 3 take the signal pair.',
+      anchor: 'ew.18.e18_card_connectors',
+      do: 'On the card “Wiring an XLR and a TS plug”, look at the drawing just above the card, then pick the wiring that fits.',
+      notice: 'The pin numbers are molded beside each cup. Pin 1 takes the shield, pin 2 signal + and pin 3 signal −.',
       why: 'From the back, the layout is mirrored compared with a front-view chart, so the numbers molded on the connector are the ones to trust.',
       target: { control: 'e18_card_connectors', value: 'b_right' },
+      showMe: false,
+    },
+    {
+      id: 'test_cable',
+      anchor: 'ew.18.e18_card_test',
+      do: 'On the card “Testing the finished cable”, look at the drawing just above the card, then pick what you would do.',
+      notice: 'At the REAR of the female XLR, one stray STRAND from the pin 2 wire touches the cup of pin 3, so the METER beeps from pin 2 to pin 3.',
+      why: 'End-to-end beeps are only half of the test. The joint with the stray strand is redone, then every pin is tested end to end and every pair of pins again, with no beep on any pair.',
+      target: { control: 'e18_card_test', value: 'b_redo' },
       showMe: false,
     },
   ],

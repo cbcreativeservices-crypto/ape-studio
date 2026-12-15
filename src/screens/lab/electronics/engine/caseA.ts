@@ -110,7 +110,8 @@ export const LOOSE_CLAMP: Readonly<Record<CaseAFault, CableEnd | null>> = {
 export const REPAIR_SITE: Readonly<Record<Exclude<CaseAFault, 'none'>, { end: CableEnd; pins: readonly CablePin[]; clampTightened: boolean }>> = {
   ca_open_pin2: { end: 'B', pins: [2], clampTightened: false },
   ca_bridge_23: { end: 'A', pins: [2, 3], clampTightened: false },
-  ca_intermittent_pin3: { end: 'A', pins: [3], clampTightened: true },
+  // All three pins: the action cuts the cable back at end A and solders all three wires again (EX2-B-09, FX7 round 3).
+  ca_intermittent_pin3: { end: 'A', pins: [1, 2, 3], clampTightened: true },
 };
 
 /** The meter's display when it beeps (the continuity mark), as Lesson 5's bench prints it. */

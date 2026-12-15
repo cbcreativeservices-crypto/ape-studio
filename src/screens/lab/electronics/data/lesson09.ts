@@ -8,7 +8,7 @@
  * (0 to 5 time constants); TIME moves a marker along both.
  *   MODE CHARGE: the switch joins the empty capacitor to the 5 V supply
  *     through 10 kΩ: VC = 5 (1 − e^(−t/τ)), I = (5 V ÷ 10 kΩ) e^(−t/τ).
- *     With POWER OFF the supply is off: VC 0 V, I 0 mA.
+ *     With POWER OFF the supply is off: VC 0 V, I 0 µA.
  *   MODE DISCHARGE: the switch joins the capacitor, charged to 5 V, across the
  *     10 kΩ resistor only (the supply is NOT in the loop, so POWER makes no
  *     difference: this is how the page shows that power-off does not empty a
@@ -27,6 +27,10 @@
  * 4.966 V and I 500 µA / 183.9 µA / 3.369 µA at 0 / 100 / 500 ms; discharging
  * VC 5 V / 1.839 V / 33.69 mV and I −500 µA / −183.9 µA / −3.369 µA.
  * Full figures 3.1606 V, 4.9663 V, 1.8394 V appear once, in the details card.
+ * At any other TIME the general state e09_charging or e09_discharging gives the
+ * curve its words (FX3 2026-12-15, EX-C-009 / CG-2-023). The coupling path is
+ * described only while its scope is drawn or while a coupling fault is in
+ * (CG-2-022).
  *
  * Refusals: PART 16 V REVERSED and PART 4 V RIGHT WAY are ALWAYS refused (the
  * part is not fitted; the key shows the refused part and the readouts show no
@@ -43,7 +47,8 @@
  *
  * TASK DONE WHEN all have been seen (any order):
  *   (a) power=on, mode=charge, time=100;  (b) power=on, mode=charge, time=500;
- *   (c) mode=discharge, time=100;
+ *   (c) mode=discharge, time=100 with POWER OFF (the capacitor keeps its
+ *       charge after power-off: e09_discharge_power_off, FX3 CG-2-024);
  *   (d) power=on with coupling=open or coupling=short;
  *   (e) one PART refusal shown (state e09_refused_reversed or e09_refused_rating).
  *
@@ -54,6 +59,7 @@
  * KEEP for mode_discharge: time=500, part=v16_right
  * KEEP for discharge_one_tau: mode=discharge, part=v16_right
  * KEEP for coupling_short: power=on
+ * KEEP for power_off_discharge: mode=discharge, time=100
  */
 import type { ElectronicsLessonDef } from '../labTypes';
 
@@ -66,8 +72,8 @@ export const LESSON_09: ElectronicsLessonDef = {
     'A capacitor stores electric charge. You’ll see why it fills and empties along a curve instead of a straight line, why it blocks steady direct current (DC) but passes a changing signal, and why it can keep its charge after the power is off.',
   points: [
     'A capacitor is two conductive plates kept apart by an insulator called the dielectric. A voltage across it stores charge, and with it energy: E = ½ × C × V². Capacitance (C) is measured in farads; audio circuits use microfarads (µF), nanofarads (nF) and picofarads (pF).',
-    'Charged through a resistor, a capacitor fills along a curve. The time constant (τ, “tau”) is R × C: 10 kΩ × 10 µF = 100 ms. In each time constant the voltage closes about 63 % of the gap that is left.',
-    'Once charged, a capacitor blocks steady DC. A changing signal passes more easily as its frequency rises, because a capacitor’s reactance (its opposition to a changing signal) is 1 ÷ (2π × frequency × C). A coupling capacitor uses this to pass audio from one stage of a circuit to the next while blocking DC.',
+    'Charged through a resistor, a capacitor fills along a curve. The time constant (τ, “tau”) is R × C: 10 kΩ × 10 µF = 100 ms (10,000 Ω × 0.00001 F = 0.1 s). In each time constant the voltage closes about 63 % of the gap that is left.',
+    'Once charged, a capacitor blocks steady DC. A changing signal passes more easily as its frequency rises, because the capacitor’s reactance falls. Reactance is the opposition a capacitor or a coil gives to alternating current, and it changes with frequency; for a capacitor it is 1 ÷ (2π × frequency × C). Impedance, from Lesson 8, is the total: resistance and reactance together. A coupling capacitor uses this to pass audio from one stage of a circuit to the next while blocking DC.',
     'A polarized capacitor has a + lead and a − lead and works only one way round. Every capacitor has a voltage rating: the most voltage it is built to hold. The circuit must keep the voltage across it below that rating.',
     'A capacitor can keep its charge after the power is turned off. In real equipment some capacitors hold enough energy to injure people, and dealing with them is a job for a qualified technician.',
   ],
@@ -84,12 +90,13 @@ export const LESSON_09: ElectronicsLessonDef = {
       'Shaded band τ: the first time constant, 0 to 100 ms',
       'REF: the circuit’s reference point, 0 V',
       'Dashed leads: a PART the bench has not fitted',
-      'CH1 on the small scope: the earlier stage’s output',
-      'CH2 on the small scope: the next stage’s input',
+      'CH1 on the small scope: the earlier stage’s output; its 0 V is the flag marked 1, on the center line',
+      'CH2 on the small scope: the next stage’s input; its 0 V is the flag marked 2, 2.5 divisions below the center line',
+      'Dot on the graph: the TIME picked, with VC and I beside it',
     ],
   },
   model:
-    'MODEL: an ideal 10 µF capacitor with no leakage and no internal resistance, a 10 kΩ resistor, and a 5 V supply that switches on in an instant.',
+    'MODEL: an ideal 10 µF capacitor with no leakage and no internal resistance, a 10 kΩ resistor, and a 5 V supply that switches on in an instant. DISCHARGE always starts from a full 5 V.',
   interaction: {
     kind: 'simulator',
     unit: 'e09_rc',
@@ -152,6 +159,18 @@ export const LESSON_09: ElectronicsLessonDef = {
           'At 500 ms the capacitor reads 4.966 V: close to 5 V, but in this model it never reaches 5 V exactly. The current is down to 3.369 µA.',
       },
       {
+        id: 'e09_charging',
+        label: 'Charging',
+        caption:
+          'Charging: VC climbs toward 5 V while I falls toward zero, fast at first and then slower, because the capacitor’s own voltage pushes back. Each 100 ms, one time constant, closes nearly two thirds of the gap that is left.',
+      },
+      {
+        id: 'e09_discharging',
+        label: 'Discharging',
+        caption:
+          'Discharging: VC falls from 5 V toward 0 V, and I, flowing the opposite way to charging, shrinks with it, fast at first and then slower. Each 100 ms, one time constant, VC loses nearly two thirds of what is left.',
+      },
+      {
         id: 'e09_discharge_one_tau',
         label: 'Discharging after one time constant',
         caption:
@@ -212,7 +231,7 @@ export const LESSON_09: ElectronicsLessonDef = {
       {
         id: 'e09_refused_repair_on',
         label: 'COUPLING CAP repair with POWER ON',
-        caption: 'The bench refuses a repair while POWER is ON. Tap POWER and pick OFF first.',
+        caption: 'The bench refuses: once a fault is in, COUPLING CAP changes only with POWER OFF. Tap POWER and pick OFF first.',
       },
     ],
   },
@@ -246,7 +265,7 @@ export const LESSON_09: ElectronicsLessonDef = {
       choices: [
         {
           id: 'a_fit',
-          text: 'Fit it: 1 V over the rating is a small difference.',
+          text: 'Fit it: 1 V over a 4 V rating is a small difference the part can take.',
           why: 'A rating is a limit, not a target. A capacitor run above its voltage rating can fail. The part must be rated above the highest voltage it will see.',
         },
         {
@@ -256,7 +275,7 @@ export const LESSON_09: ElectronicsLessonDef = {
         },
         {
           id: 'c_capacitance',
-          text: 'Fit it: the right capacitance is what matters.',
+          text: 'Fit it: the right capacitance is what matters; the rating is only a guide.',
           why: 'Capacitance and voltage rating are two separate limits. The right capacitance does not make up for a rating below the circuit’s 5 V.',
         },
       ],
@@ -268,17 +287,17 @@ export const LESSON_09: ElectronicsLessonDef = {
       choices: [
         {
           id: 'a_may_hold',
-          text: 'Some may still hold charge; in real equipment, dealing with that is a job for a qualified technician.',
+          text: 'Some may still hold charge; dealing with that is a job for a qualified technician.',
           why: 'Right. A capacitor empties only through a path. Some capacitors in real equipment can hold enough energy to injure people after the power is off.',
         },
         {
           id: 'b_empty',
-          text: 'They empty the moment the power goes off.',
+          text: 'They empty the moment the power goes off, because the supply stops pushing charge.',
           why: 'Turning the power off disconnects the supply but gives the stored charge no path. A capacitor can keep its charge for a long time.',
         },
         {
           id: 'c_one_tau',
-          text: 'They are empty after one time constant.',
+          text: 'They are empty one time constant after the power goes off, so a short wait is enough.',
           why: 'Even with a path to drain through, one time constant only lowers the voltage to about 37 % of where it started, and without a path the charge stays.',
         },
       ],
@@ -327,7 +346,7 @@ export const LESSON_09: ElectronicsLessonDef = {
     {
       id: 't_key',
       anchor: 'ew.09.key',
-      says: 'The key names every symbol: the + and − leads, the polarized capacitor’s curved − plate, the resistor, the switch, the two curves VC (voltage) and I (current), and τ, one time constant.',
+      says: 'The key names every symbol: the + and − leads, the polarized capacitor’s curved − plate, the resistor, the switch, the two curves VC (capacitor voltage) and I (current), and τ, one time constant.',
     },
     {
       id: 't_readouts',
@@ -394,9 +413,17 @@ export const LESSON_09: ElectronicsLessonDef = {
       id: 'coupling_short',
       anchor: ['ew.09.coupling', 'ew.09.readouts'],
       do: 'Tap COUPLING CAP and pick SHORT.',
-      notice: 'On the small scope, CH2, the next stage’s input, now sits at 2.5 V DC with the 1 V peak signal riding on it. With COUPLING CAP GOOD it sat at 0 V DC.',
+      notice: 'On the small scope, CH2, the next stage’s input, rides 2.5 divisions above its own 0 V flag (marked 2): 2.5 V DC with the 1 V peak signal on it. With COUPLING CAP GOOD, DC read 0 V.',
       why: 'A good coupling capacitor passes the changing signal and blocks the earlier stage’s steady DC. Shorted, it lets that DC through and moves the next stage away from the steady voltage it was designed to sit at.',
       target: { control: 'coupling', value: 'short' },
+    },
+    {
+      id: 'power_off_discharge',
+      anchor: ['ew.09.power', 'ew.09.readouts'],
+      do: 'Tap POWER and pick OFF.',
+      notice: 'VC still reads 1.839 V at 100 ms: in DISCHARGE the supply is not in the loop, so turning the power off does not empty the capacitor. The small scope goes flat: the signal path has no power.',
+      why: 'A capacitor empties only through a path, here the 10 kΩ resistor. In real equipment, charge left in a capacitor after the power is off can injure people: dealing with it is a job for a qualified technician.',
+      target: { control: 'power', value: 'off' },
     },
   ],
   task: [
@@ -407,8 +434,8 @@ export const LESSON_09: ElectronicsLessonDef = {
     },
     {
       id: 'e09_t2',
-      text: 'Tap MODE and pick DISCHARGE, and move TIME to 100 ms: VC has fallen from 5 V to 1.839 V.',
-      proof: ['e09_discharge_one_tau'],
+      text: 'With POWER OFF, tap MODE and pick DISCHARGE, and move TIME to 100 ms: VC has fallen from 5 V to 1.839 V. Turning the power off did not empty the capacitor.',
+      proof: ['e09_discharge_power_off', 'e09_discharge_one_tau'],
     },
     {
       id: 'e09_t3',

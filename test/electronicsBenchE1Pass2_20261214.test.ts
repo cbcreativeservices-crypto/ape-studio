@@ -15,7 +15,7 @@
  *      SCREEN; the scope's spikes stand at least 7 pt tall at 55 (under 7 at 54: 55 is the true least height); Ω
  *      with POWER ON shows the refused dashes and REFUSED.
  *   4. THE STAGE: two panels whose least heights add to 253, inside the drawing's 255 dp share of a 365 dp phone
- *      glass; both lay out clean in 255 at both widths and in FULL SCREEN beside the 11 KEY lines. Every bezel value
+ *      glass; both lay out clean in 255 at both widths and in FULL SCREEN beside the 12 KEY lines. Every bezel value
  *      and sub line fits whole in its cell at both widths.
  *   5. THE BENCH FILES: lesson19.tsx has no `Math.`, no engine import, no number formatting, no number; it passes the
  *      model's states, readouts, summary and KEY marks on unchanged; one KEY mark per KEY line. The board's Skia
@@ -266,13 +266,13 @@ describe('3. the instrument strip', () => {
 
 /* ══ 4. the stage ══════════════════════════════════════════════════════ */
 
-describe('4. the stage: two panels beside the 11 KEY lines', () => {
+describe('4. the stage: two panels beside the 12 KEY lines', () => {
   it('two panels (rule E3); their least heights add to 253, inside the drawing’s 255 dp share of a 365 dp glass', () => {
     assert.equal(DMIN + SMIN, 253);
     assert.equal(M.STAGE_19.drawingMinH, DMIN);
     assert.equal(M.STAGE_19.w, NARROW);
     assert.equal(M.STAGE_19.phoneW, PHONE);
-    assert.equal(LESSON_19.figure.key.length, 11);
+    assert.equal(LESSON_19.figure.key.length, 12); // FX6 2026-12-15: + R3's bands (CG-4-010)
   });
   for (const [w, sceneH, ts] of [
     [NARROW, 255, 1],
@@ -293,7 +293,7 @@ describe('4. the stage: two panels beside the 11 KEY lines', () => {
   for (const [w, h, ts] of [[800, 500, 1.6]] as const) {
     it(`FULL SCREEN ${w} × ${h} (ts ${ts}): the drawing gets its least heights beside the KEY, and both panels lay out clean there`, () => {
       const minScene = (DMIN + SMIN) * ts;
-      const S = stageSplit(w, h, ts, 11, LESSON_19.figure.key, Math.max(minScene, h * 0.7));
+      const S = stageSplit(w, h, ts, LESSON_19.figure.key.length, LESSON_19.figure.key, Math.max(minScene, h * 0.7));
       assert.ok(S.scene.h >= minScene - 1e-9, `the drawing gets ${S.scene.h}, needs ${minScene}`);
       const [dh, sh] = panelHeights(S.scene.h, ts);
       assert.ok(dh >= LY.DRAWING_MIN_H_19 * ts - 1e-9 && sh >= LY.STRIP_MIN_H_19 * ts - 1e-9, `${dh} + ${sh}`);
@@ -358,7 +358,7 @@ describe('5. the bench files draw only what the model built', () => {
     const block = /const KEY_CELLS_19: readonly KeyCell\[\] = \[([\s\S]*?)\n\];/.exec(code);
     assert.ok(block, 'the KEY list');
     const marks = block![1].split('\n').map((l) => l.trim().replace(/,$/, '')).filter(Boolean);
-    assert.deepEqual(marks, ['resistor', 'capacitor', 'plus', 'chip', 'header', 'test_point', 'via', 'plane', 'lit', 'return', 'seen_through'].map((n) => `pcbSwatch('${n}')`));
+    assert.deepEqual(marks, ['resistor', 'capacitor', 'plus', 'chip', 'header', 'test_point', 'via', 'plane', 'lit', 'return', 'resistor', 'seen_through'].map((n) => `pcbSwatch('${n}')`));
     assert.equal(marks.length, LESSON_19.figure.key.length);
   });
   it('the board’s Skia files take no engine code: scene.tsx and swatches.tsx import none, geometry.ts types only', () => {

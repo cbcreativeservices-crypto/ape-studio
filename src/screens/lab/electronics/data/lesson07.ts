@@ -73,6 +73,8 @@
  * KEEP for square_tp1:   test_point=tp1, tool=scope
  * KEEP for read_tp2:     tool=scope, wave=square
  * KEEP for read_tp3:     job ∈ {1, 2}, tool=scope, wave=square
+ * KEEP for meter_tp3:    test_point=tp3
+ * KEEP for scope_tp3:    job ∈ {1, 2}, test_point=tp3, wave=square
  * KEEP for read_tp4:     job=1, tool=scope, wave=square
  * KEEP for found_output: job=1, with JOB 1 readings at tp3 and tp4 taken
  *
@@ -91,15 +93,16 @@ export const LESSON_07: ElectronicsLessonDef = {
   points: [
     'Predict before you probe. The drawing prints the level the healthy chain should show at each test point (TP1 to TP4, the marked places to measure). A fault sits between a test point that matches its prediction and the next one that does not.',
     'Each question has its tool. A steady DC (direct current) level: the meter on DC. Clipping, a wave with its top or bottom flattened: the scope. An open connection: the meter on Ω or BEEP with the power off, or tracing the signal with the scope. Frequency response, how the level changes with frequency: the generator and the scope together.',
-    'A point can carry a DC level and an audio signal at once. The gain stage runs on a 9 V supply and its output rests at 4.5 V DC (its operating point), so the signal can swing both up and down. The meter on DC reads that 4.5 V; the scope on AC coupling, which blocks the steady DC part, shows the signal riding on it.',
-    'Gain is the output divided by the input. 200 mV RMS in and 400 mV RMS out is a gain of 2. In decibels (dB), a voltage gain is 20 times the base-10 logarithm of the ratio, so a gain of 2 is +6.02 dB. Both readings must be taken the same way, for example both as RMS.',
+    'A point can carry a DC level and an audio signal at once. The gain stage runs on a 9 V supply and its output rests at 4.5 V DC (its operating point), so the signal can swing both up and down. The meter on DC reads that 4.5 V; the scope on AC coupling, which blocks the steady DC part, shows only the signal, centered on the screen’s 0 V line.',
+    'Gain is the output divided by the input. 200 mV RMS in and 400 mV RMS out is a gain of 2. Both readings must be taken the same way, for example both as RMS.',
+    'A gain is also written in decibels (dB). 0 dB means the same size, a plus sign means larger and a minus sign smaller: twice the voltage is +6.02 dB, half is −6.02 dB and one fifth is −13.98 dB.',
     'RMS depends on the wave’s shape. A sine wave that swings from −1 V to +1 V is 707.1 mV RMS, its peak divided by about 1.414. A square wave that swings from −1 V to +1 V spends all its time at 1 V, so it is 1 V RMS.',
   ],
   figure: {
     caption:
       'The chain as blocks in a row: the generator, the attenuator (it makes the signal smaller), the gain stage (it makes the signal larger) and the output stage driving a load. Test points TP1 to TP4 sit after the generator and after each stage, with the level the healthy chain should show printed under each one. Under the chain is the instrument TOOL picks: the scope screen or the meter.',
     key: [
-      'G: the signal generator, 1 kHz, swinging from −1 V to +1 V',
+      'G: the signal generator, 1 kHz, swinging from −1 V to +1 V (1 V peak)',
       'Box: one stage of the chain; ATTEN is the attenuator, GAIN the gain stage, OUTPUT the output stage',
       'Arrowhead: the direction the signal travels',
       'TP1, TP2, TP3, TP4: the test points, where the probe can go',
@@ -108,13 +111,13 @@ export const LESSON_07: ElectronicsLessonDef = {
       'Lit box: the stage FOUND IT names',
       'Amber probe: the probe, touching the test point picked; that TP turns amber too',
       'Grid: the scope screen; each square is one division',
-      'Center line: 0 V on the screen',
+      'Flag marked 1 and center line: where 0 V sits for CH1 (channel 1, the scope input the probe feeds)',
       'Trace: the signal’s voltage over time; up is a higher voltage, right is later',
       'Meter: the multimeter on DC volts, its screen above three jacks',
     ],
   },
   model:
-    'MODEL: an ideal 1 kHz generator swinging from −1 V to +1 V feeds an ideal attenuator that passes one fifth, an ideal gain stage (gain 2, output resting at 4.5 V DC on a 9 V supply) and an output stage that passes the signal to the load unchanged and blocks the DC; the scope is AC coupled and its RMS readout leaves out the DC level.',
+    'MODEL: an ideal 1 kHz generator swinging from −1 V to +1 V (1 V peak) feeds an ideal attenuator that passes one fifth, an ideal gain stage (gain 2, output resting at 4.5 V DC on a 9 V supply) and an output stage that passes the signal to the load unchanged and blocks the DC; the scope is AC coupled, its RMS readout leaves out the DC level, and it sets its own VOLTS / DIV at each test point (1 V, 200 mV, 500 mV and 500 mV at TP1 to TP4).',
   interaction: {
     kind: 'simulator',
     unit: 'e07_trace',
@@ -122,10 +125,10 @@ export const LESSON_07: ElectronicsLessonDef = {
       'Three jobs share this chain. In each job one stage may have a fault, or none may. Read the test points, compare each reading with the level printed beside it, then name the stage with FOUND IT. An answer counts only after you have taken the readings that prove it.',
     controls: [
       { id: 'job', label: 'JOB', range: '1 / 2 / 3', note: 'Picks which of three chains is on the bench. The number says nothing about the fault.' },
-      { id: 'test_point', label: 'TEST POINT', range: 'TP1 / TP2 / TP3 / TP4', note: 'Moves the probe to a test point.' },
+      { id: 'test_point', label: 'TEST POINT', range: 'TP1 / TP2 / TP3 / TP4', note: 'Moves the probe to a test point. GAIN FROM gives the change in decibels from the test point just before it in the chain, once you have read that point on SCOPE with the same WAVE.' },
       { id: 'tool', label: 'TOOL', range: 'METER DC / SCOPE', note: 'METER DC reads the steady DC level; SCOPE, AC coupled, shows the signal and its RMS.' },
       { id: 'wave', label: 'WAVE', range: 'SINE / SQUARE', note: 'The generator’s wave. Both swing from −1 V to +1 V at 1 kHz.' },
-      { id: 'found', label: 'FOUND IT', range: 'ATTENUATOR / GAIN STAGE / OUTPUT / NO FAULT', note: 'Names the stage that holds the fault, or NO FAULT.' },
+      { id: 'found', label: 'FOUND IT', range: 'NO ANSWER / ATTENUATOR / GAIN STAGE / OUTPUT / NO FAULT', note: 'Names the stage that holds the fault, or NO FAULT. NO ANSWER takes your answer back.' },
     ],
     states: [
       {
@@ -147,18 +150,18 @@ export const LESSON_07: ElectronicsLessonDef = {
       {
         id: 'e07_tp2',
         label: 'TP2 as predicted',
-        caption: 'TP2 reads one fifth of the reading at TP1: 200 mV RMS with the square wave, 141.4 mV RMS with the sine wave. That matches the prediction, so the attenuator works.',
+        caption: 'TP2 reads one fifth of the reading at TP1: 200 mV RMS with the square wave, 141.4 mV RMS with the sine wave. That matches the prediction, so the attenuator works. GAIN FROM TP1 gives the change in decibels: a minus sign means smaller.',
       },
       {
         id: 'e07_tp3_ok',
         label: 'TP3 as predicted',
-        caption: 'TP3 reads twice the reading at TP2: 400 mV RMS with the square wave, 282.8 mV RMS with the sine wave. A gain of 2 is +6.02 dB, as predicted, so the gain stage works.',
+        caption: 'TP3 reads twice the reading at TP2: 400 mV RMS with the square wave, 282.8 mV RMS with the sine wave. That is a gain of 2, as predicted, so the gain stage works. On METER DC, TP3 reads 4.5 V: the steady level this signal swings around.',
       },
       {
         id: 'e07_tp3_high',
         label: 'TP3 too large',
         caption:
-          'TP3 reads 800 mV RMS with the square wave (565.7 mV RMS with the sine wave), though TP2 matches its prediction. That is four times the reading at TP2, a gain of 4 (+12.04 dB), where the drawing predicts a gain of 2.',
+          'TP3 reads 800 mV RMS with the square wave (565.7 mV RMS with the sine wave), though TP2 matches its prediction. That is four times the reading at TP2, a gain of 4, where the drawing predicts a gain of 2.',
       },
       {
         id: 'e07_tp4_ok',
@@ -171,9 +174,14 @@ export const LESSON_07: ElectronicsLessonDef = {
         caption: 'TP4 reads 800 mV RMS with the square wave (565.7 mV RMS with the sine wave), the same as the reading at TP3. The output stage passes on whatever reaches it, so a level that is wrong at TP3 is wrong here too.',
       },
       {
+        id: 'e07_tp_alone',
+        label: 'Test point read without the one before it',
+        caption: 'Compare this reading with the level printed under its test point. GAIN FROM shows no number: the test point just before this one has not been read on SCOPE with this WAVE in this job. Read it too, because a stage is judged by the signal going in and the signal coming out.',
+      },
+      {
         id: 'e07_tp4_open',
         label: 'TP4 has no signal',
-        caption: 'TP4 reads 0 V: a flat line, though TP3 carries the predicted signal. The signal goes into the output stage and does not come out, so the path is open between TP3 and TP4.',
+        caption: 'TP4 reads 0 V: a flat line, though TP3 carries the predicted signal. The signal goes into the output stage and does not come out, so the fault is between TP3 and TP4. GAIN FROM TP3 shows no number: with no signal out, the ratio is 0, and a ratio of 0 has no decibel number.',
       },
       {
         id: 'e07_not_enough',
@@ -227,17 +235,17 @@ export const LESSON_07: ElectronicsLessonDef = {
       choices: [
         {
           id: 'a_freq_response',
-          text: 'How does the level change from low to high frequencies? The generator and the scope together.',
+          text: 'How does the level change with frequency? The generator and the scope.',
           why: 'Right. Frequency response is measured by setting the generator to one frequency after another and reading the level on the scope at each one.',
         },
         {
           id: 'b_clip_meter',
-          text: 'Is the gain stage’s output clipping? The meter on DC.',
+          text: 'Is the gain stage’s output clipping at its top or bottom? The meter on DC.',
           why: 'The meter on DC shows only the average level, not the wave’s shape. A flattened top or bottom is seen on the scope.',
         },
         {
           id: 'c_open_powered',
-          text: 'Is a connection open? The meter on Ω with the power on.',
+          text: 'Is a connection between two stages open? The meter on Ω with the power on.',
           why: 'Ω and BEEP readings are taken with the power off, because the meter sends its own test current. With the power on, trace the signal with the scope instead.',
         },
         {
@@ -277,6 +285,13 @@ export const LESSON_07: ElectronicsLessonDef = {
   glossary: ['RMS', 'Oscilloscope', 'Signal Generator', 'Operating point', 'Bias', 'Direct current', 'Decibel'],
   details: [
     {
+      title: 'How the decibel number is worked out',
+      body: [
+        'The decibel number of a voltage ratio is 20 times the base-10 logarithm of that ratio. The logarithm of a number is the power of 10 that gives it: the logarithm of 100 is 2, because 10 × 10 is 100.',
+        'The logarithm of 2 is about 0.301, so twice the voltage is 20 × 0.301, about +6.02 dB.',
+      ],
+    },
+    {
       title: 'Power ratios in decibels',
       body: [
         'A power ratio uses 10 times the logarithm, not 20: twice the power is +3.01 dB. A voltage ratio and a power ratio give the same decibel number only when both voltages are measured across equal resistances.',
@@ -315,12 +330,12 @@ export const LESSON_07: ElectronicsLessonDef = {
     {
       id: 't_probe',
       anchor: ['ew.07.test_point', 'ew.07.tool', 'ew.07.wave'],
-      says: 'TEST POINT moves the probe. TOOL picks METER DC, for the steady level, or SCOPE, for the signal and its RMS. WAVE sets the generator to a sine wave or a square wave.',
+      says: 'TEST POINT moves the probe. TOOL picks METER DC, for the steady direct current level, or SCOPE, for the signal and its RMS (root mean square). WAVE picks a sine or a square wave.',
     },
     {
       id: 't_record',
       anchor: ['ew.07.readouts', 'ew.07.record'],
-      says: 'The readout shows the present reading. The record lists every reading of the present job, newest first: the test point, the tool, what it should read and what it reads.',
+      says: 'The readout shows the present reading. The record shows this job’s readings, newest first, as many as fit, and counts the earlier ones it cannot show. Each row: test point, tool, should read, reads.',
     },
     {
       id: 't_found',
@@ -350,17 +365,33 @@ export const LESSON_07: ElectronicsLessonDef = {
       id: 'read_tp2',
       anchor: ['ew.07.test_point', 'ew.07.readouts'],
       do: 'Tap TEST POINT and pick TP2.',
-      notice: 'TP2 reads 200 mV RMS, one fifth of the 1 V RMS at TP1, as predicted. The attenuator works.',
-      why: 'Compare every reading with its prediction. A stage whose input and output both match their predictions is not where the fault is.',
+      notice: 'TP2 reads 200 mV RMS, one fifth of TP1’s 1 V RMS, as predicted. GAIN FROM TP1 reads −13.98 dB (decibels). The trace looks as tall as at TP1: a smaller signal, drawn at 200 mV per division.',
+      why: 'In decibels (dB), 0 dB means the same size, a plus sign larger and a minus sign smaller: one fifth is −13.98 dB. The attenuator matches its prediction, so it is not where the fault is.',
       target: { control: 'test_point', value: 'tp2' },
     },
     {
       id: 'read_tp3',
       anchor: ['ew.07.test_point', 'ew.07.readouts'],
       do: 'Tap TEST POINT and pick TP3.',
-      notice: 'TP3 reads 400 mV RMS, twice the 200 mV RMS at TP2: a gain of 2, which is +6.02 dB, as predicted. The gain stage works.',
-      why: 'A voltage gain in decibels is 20 times the base-10 logarithm of the ratio. The logarithm of 2 is about 0.301, and 20 times 0.301 rounds to +6.02 dB.',
+      notice: 'TP3 reads 400 mV RMS, twice the 200 mV RMS at TP2, as predicted: GAIN FROM TP2 reads +6.02 dB. At 500 mV per division the trace looks shorter than at TP2, though the signal is larger.',
+      why: 'Each doubling of the voltage adds about 6 dB: a gain of 2 is +6.02 dB, and a gain of 4 would be +12.04 dB.',
       target: { control: 'test_point', value: 'tp3' },
+    },
+    {
+      id: 'meter_tp3',
+      anchor: ['ew.07.tool', 'ew.07.readouts'],
+      do: 'Tap TOOL and pick METER DC.',
+      notice: 'TP3 reads 4.5 V on the meter: the gain stage’s output rests at 4.5 V, the steady level the signal swings around.',
+      why: 'The meter on DC and the scope on AC coupling answer different questions at one point: the steady level, and the signal on it.',
+      target: { control: 'tool', value: 'meter_dc' },
+    },
+    {
+      id: 'scope_tp3',
+      anchor: ['ew.07.tool', 'ew.07.drawing', 'ew.07.readouts'],
+      do: 'Tap TOOL and pick SCOPE.',
+      notice: 'TP3 reads 400 mV RMS again, the wave centered on the screen’s 0 V line: AC coupling leaves out the steady 4.5 V.',
+      why: 'AC coupling blocks the steady DC part, so the scope shows only the signal. The meter on DC reads the level the signal rides on.',
+      target: { control: 'tool', value: 'scope' },
     },
     {
       id: 'read_tp4',
@@ -374,7 +405,7 @@ export const LESSON_07: ElectronicsLessonDef = {
       id: 'found_output',
       anchor: ['ew.07.found', 'ew.07.record'],
       do: 'Tap FOUND IT and pick OUTPUT.',
-      notice: 'Counted. The predicted signal goes into the output stage at TP3, and nothing comes out at TP4: the output stage has an open path.',
+      notice: 'Counted. The predicted signal goes into the output stage at TP3, and nothing comes out at TP4: the fault is in the output stage.',
       why: 'The answer counts because two readings prove it. Naming a stage without them would be a guess.',
       target: { control: 'found', value: 'output' },
       showMe: false,

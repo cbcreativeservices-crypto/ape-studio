@@ -30,8 +30,10 @@ const MAP: EwWalkMap = {
   },
   taps: {
     pick_supply: ['ew.01.e01_card_power_source'],
+    pick_signal: ['ew.01.e01_card_see_signal'],
     pick_routine: ['ew.01.e01_card_routine'],
     pick_part_swap: ['ew.01.e01_card_part_swap'],
+    pick_solder: ['ew.01.e01_card_solder_bench'],
     pick_stored_charge: ['ew.01.e01_card_stored_charge'],
     pick_exposed_supply: ['ew.01.e01_card_exposed_supply'],
     pick_tube_amp: ['ew.01.e01_card_tube_amp'],
@@ -47,8 +49,10 @@ const FINISH: GuideFinish = {
   freePlay: 'You’ve done every guided step. Try anything on this page freely.',
   steps: {
     pick_supply: { doneLine: 'You picked the current-limited bench supply.' },
+    pick_signal: { doneLine: 'You picked the oscilloscope to see the wave.' },
     pick_routine: { doneLine: 'You picked the full bench routine.' },
     pick_part_swap: { doneLine: 'You picked supply off before changing the part.' },
+    pick_solder: { doneLine: 'You set up the extractor and moved the food.' },
     pick_stored_charge: { doneLine: 'You treated the capacitor as charged.' },
     pick_exposed_supply: { doneLine: 'You stopped and reported the open supply.' },
     pick_tube_amp: { doneLine: 'You kept the chassis closed and reported it.' },
@@ -61,7 +65,7 @@ const SCREEN: ScreenGuide = {
     start: 'Look over THE DRAWING and its KEY. Then in TRY IT, answer the first card, “Power for a new circuit”: pick an answer and its reason appears.',
   },
   seeing: [
-    'THE DRAWING: a typical electronics bench with no one at it. The KEY beside it names each item: four instruments, the soldering area and the static-control mat.',
+    'THE DRAWING: a typical electronics bench with no one at it. The KEY under it names each item: four instruments, the soldering area and the static-control mat.',
     'The bench supply has a LIMIT knob and two output posts, red + and black −.',
     'TRY IT holds eight decision cards. Three of them are marked STOP-WORK DECISION.',
   ],
@@ -84,7 +88,7 @@ const SCREEN: ScreenGuide = {
   tryThis: [
     'On “Power for a new circuit”, pick the multimeter first and read why it cannot power a circuit. Then pick the bench supply.',
     'On “See the shape of a signal”, pick the multimeter and then the oscilloscope, and compare the two reasons.',
-    'On “Before you solder”, pick “Open a window and leave the extractor off.” and read why a window is not enough.',
+    'On “Before you solder”, pick the answer that opens a window and leaves the extractor off, and read why a window is not enough.',
   ],
 };
 

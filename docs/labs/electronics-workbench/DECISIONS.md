@@ -48,6 +48,124 @@ navigation or credit (Phase 8 = owner's go only).
 
 Pinned in `test/electronicsKeyStrip_20261214.test.ts`, describes 7 to 11.
 
+## 2026-12-15 — expert + cognitive review (house rule: every lab, before handover)
+
+Ten read-only reviewers on Opus 5.5 at high effort (six audio-electronics experts, EX-A to EX-F; four
+cognitive-learning reviewers, CG-1 to CG-4), 210 rows, 5 marked HIGH (4 distinct faults). Eight fixer groups, one per
+file-disjoint lesson group (FX0 to FX7), then the lead read every diff and checked on screen at 375 × 812.
+Findings and fixes, old text next to new, are in the session notes (`EWREV_*.md`, `EWFIX_*.md`) and in the owner's
+report `Downloads/2026-12-15_ELECTRONICS_WORKBENCH_EXPERT_COGNITIVE_REVIEW`.
+
+| ID | Ruling (lead) | Why |
+| --- | --- | --- |
+| R1 | A guide may have up to 12 steps; Lesson 5 up to 16; Lesson 20 up to 20 (`test/support/electronicsLessonChecks.ts`). | Rule 64: a new fact gets its own card. Lesson 5 teaches three meter functions and the cable test one tap at a time; Lesson 20 walks JOB 1 from the hazard check to the retest. ⏸ PAUSED for the owner: the length. |
+| R2 | The card lessons (1, 18) show THE DRAWING first, then WHY THIS MATTERS and KEY IDEAS (`pages/CardsLessonPage.tsx`). | CG-1-001: the cards name marks in a drawing the learner had not yet seen (rule 62). |
+| R3 | Lesson 2: the schematic view always draws the circuit as designed; a wiring fault is drawn on the breadboard only. | Review finding: the schematic changed with the fault, so "compare the board with the schematic" had nothing to compare against. |
+| R4 | Lesson 10: a transformer on STEADY DC shows no PRI reading and SEC 0 V. | EX-C-011 (HIGH): PRI read 1 V while the current limit was holding the source, which a source in current limit across a near-short winding cannot do. |
+| R5 | Lesson 13 shows a base current, IB = IC ÷ 100, and says the 100 is assumed. | EX-D / CG-3: "you pick the collector current directly" hid what really controls a transistor. ⏸ PAUSED for the owner: the assumed figure 100. |
+| R6 | Lesson 14 SINGLE SUPPLY is drawn with its input capacitor, bias resistor and the MID 2.5 V reference. | Review finding: the drawing left out the parts a single-supply stage needs to work. |
+| R7 | Lesson 16: the scope reads the charge-and-drain model and prints the short formula's figure beside it; a SPECTRUM view is added. | Review finding: the lesson quoted the short formula as the reading where the formula is far off (large ripple), and Case C used a spectrum the lessons never taught. |
+| R8 | Lesson 19 V DC readings use a 10 MΩ meter. | EX-E: board D's open TP3 read a floating value on an ideal meter. |
+| R9 | Lesson 20's guide walks JOB 1 to "passed" (18 steps); Case A JOB 3 needs both of its readings. | CG-4: the guide stopped before the diagnosis, the repair and the retest, which are the lesson's point. |
+| R10 | Zero current prints in the unit the lesson works in ("0 µA" on Lessons 9 and 10). Zero power stays "0 W". | EX-C-008 accepted. CG-1-015 / EX-D-003 ("0 mW") REJECTED: "0 W" is true, and Lesson 3 compares power with ratings in watts. |
+| R11 | Lesson 17's false-pitch card says the sample-rate setting has been checked and is right. | FX6 raised it: without that line a wrong sample-rate setting was also a fair answer. ⏸ PAUSED for the owner: the added sentence. |
+| R12 | Right answers are not the longest choice: at most one check per lesson, at most 20 of the lab's 60 (`test/electronicsReviewLead_20261215.test.ts`). | CG-2 / CG-4: in many checks the longest choice was the right one. |
+| R13 | Lesson 20, guided step 8: the "pick POT TRACK" reminder shows only once TOOL is METER Ω (CasePage reports `track`). | Seen on screen by the lead: the reminder printed before the step's own taps, when the scope's PROBES lane has no POT TRACK position. |
+
+The four HIGH faults (five rows) and what was done: EX-A-007, Lesson 4 said the voltage drops around ANY loop add up
+to the source voltage, false for a loop with no source in it: reworded. EX-C-011: R4 above. EX-F-001 and CG-4-001,
+Lesson 20's first key idea put confirming the symptom before the hazard check: hazards now come first everywhere.
+CG-1-027, Lesson 5's KEY called the drawn circle-with-plus-and-minus source a "battery symbol": the KEY line and its
+swatch now name the circle.
+
+Rejected by the fixers, with the reviewer's id: EX-C-016 (write CH1/CH2 out in full: the cap label has no room and
+the KEY names them); CG-3-013 (a placement preference); part of CG-1-025 (the resistor and LOAD share a zigzag on
+purpose: both are resistances); the Lesson 7 part of CG-2-032 (the fix belongs in Lesson 8, where it was made).
+
+Follow-ups, NOT done: one shared spectrum module for Lesson 16 and Case C (two copies today, pinned equal by test);
+the header comments of `data/caseA.ts`, `caseB.ts`, `caseC.ts` were not swept for the new wording; "amps" vs
+"amperes" was made consistent in Lesson 5 only. NOT VERIFIED: a real phone; text scale 1.6; the XLR face views
+against a connector maker's drawing; the two audit passes the Grounding and Safety labs had.
+
+### Second pass, same day: re-review of the changed text, an on-screen walk, fix round 3
+
+"Fix, then re-review" (house rule). Four reviewers read only the changed text again (two expert, two cognitive:
+EX2-A 0 HIGH / 4 MED / 6 LOW; EX2-B 2 HIGH / 7 MED / 10 LOW; CG2-A and CG2-B 0 HIGH), and walkers did each guide
+step for real at 375 × 812 in their own tabs. The eight fixer groups then fixed what was confirmed (round 3).
+
+| # | Ruling | Why |
+|---|---|---|
+| R14 | **The scope and the spectrum always show the charge-and-drain ripple** (`psu.ts` `model: 'charge_drain'`); the short formula is only the printed prediction. Lesson 16's healthy rail reads 95.31 mV (was 100 mV) and its spectrum 18 peaks (was 45); Case C's healthy rail reads 95.31 mV and 18 peaks. ⏸ PAUSED for the owner: it changes numbers he may have read. | EX2-B-02 (HIGH): at small ripple the "scope reading" was the short formula's own figure, so "the two agree" confirmed nothing, and a healthy supply drew more spectrum lines than a worn one. |
+| R15 | A caption shown at both LINE settings is true at both (EX2-B-01 HIGH: "more than the 9 V rail itself" was false at 60 Hz, 8.333 V). A caption shown for several cases is picked by case (new state `e16_spectrum_huge`). | CG2-B-13 and the walker saw a 100 mA screen carrying the 10 mA numbers. |
+| R16 | A kept-setting hint must be doable in the order printed: Lesson 9's POWER OFF step moved to the end; Lesson 16's hints put FAULT NONE (with POWER OFF) before POWER ON. | CG2-A-05; walker WK-C-16-04. |
+| R17 | Lesson 13 IB SWING never shows a swing below 0 µA: at CURRENT 0 mA with a signal the cell becomes IB PEAK. The base wire glows whenever base current flows. | EX2-B (D53: an impossible value is never printed). |
+| R18 | Safety wording that is this bench's rule says "on this bench" (Lesson 5 probes); a model gap is never presented as physics (Lesson 10 STEADY DC now says a real meter reads close to 0 V and this ideal bench shows no reading). | EX2-A-001, EX2-A-004. |
+| R19 | "Pass band" has one meaning in Lesson 11 (the frequencies the filter passes); the level is "pass-band level". Lesson 8's graph axis is RESISTANCE BELOW WIPER. | EX2-B-07, CG2-B-01, EX2-A-003. |
+| R20 | The key strip hides "▼ MORE" once it is scrolled to END OF THE KEY (`bench/KeyStripEW.tsx`, lead). | Walker WK-A-4-04. |
+| R21 | Case A JOB 3: the drawing rings all three pins and the clamp after the repair; "re-terminate" is replaced by "solder all three wires to their pins again". Lesson 20: the state after the action is "Repair made" until a retest reading exists. | EX2-B-09, EX2-B-18, CG2-B-26. |
+
+Rejected in round 3, with the reason: Case C's SHOULD cell cannot carry the word LARGEST (338.7 dp needed on a
+319 dp strip, pinned by a test), so it shows "18 PEAKS" with "22.45 mV" under it; adding "stops 1 V short of each
+rail" to Lesson 14's first quick check would give the answer away; a guide step for Lesson 8's task 4 would need
+four settings changed in one step. Not this lab's files (shared guide shell, rack or kit; listed as follow-ups): the
+end card's "GUIDE ME STEP BY STEP on EXPLORE" wording, a locked dock key reading LOCKED instead of its value, a
+number and its unit wrapping onto two lines on the guide card, the lit ring a few px off at one step.
+
+### Round 4, same day: what the second on-screen walk found
+
+Four walkers did the guides for Lessons 5, 7, 9, 11, 13, 14, 16, 18 and 20 step by step to GUIDE COMPLETE and worked
+jobs in Cases A, B and C to "passed" (0 HIGH, 5 MED, 31 LOW; every quoted figure matched the screen). Fixed in round 4:
+
+| # | Ruling | Why |
+|---|---|---|
+| R22 | A hint list must be doable top to bottom from ANY state, including after ‹ BACK from the end card: Lesson 16's hints each carry every tap they need (VIEW first, then POWER OFF with FAULT NONE, then POWER ON), pinned by a test that walks all 7 steps from all 96 bench states. | WK2-C-16-01. |
+| R23 | Lesson 20 says where the SIGNAL is lost (between TP1 and TP2), never that the fault must sit there: a short on the far side of C1 also fits the record. | WK2-D-20-01: a NOTICE and the WHY on the same card disagreed. |
+| R24 | Case C's SHOULD cell reads "LARGEST 22.45 mV" (bezel flex [6,7,7]; the second lines shrink to fit, never under 9 pt: 9.7 pt at 338 wide). The RMS sentence and "toward the right the lines sit too close together to tell apart" are in the KEY and the captions. | WK2-C-23-01, -23-02, -16-03: a bare figure, a note that was never rendered, a count that cannot be checked by eye. |
+| R25 | A reading first taken after the action is tagged CHECK; CHECK AGAIN is only for a reading logged before it (`pages/CasePage.tsx`). | WK2-D-21-02. |
+| R26 | Lesson 13: every wire that carries current for any part of the cycle glows. Lesson 14: with FEEDBACK OPEN the cell says the resistors set no gain. Lesson 7: a comparison caption shows only after that comparison has been made (new state `e07_tp_alone`). | WK2-B-13-01, WK2-B-14-01, WK2-A-7-03 / 7-04. |
+
+Left as designed, with the reason: Lesson 16's scope stays at 200 mV per division for the healthy ripple (the worn
+capacitor's 722.4 mV is compared with 79.76 mV on one scale; 50 mV per division would draw a 2× growth for a 9×
+reading). Tried and put back: a wider gap between the y-axis numbers and the plot (so a dot at the left edge cannot
+cover the "0"): it moved every graph and failed 51 layout tests, so it is a follow-up for the panel kit, not a
+review fix.
+
+Follow-ups for SHARED code (not this lab's files; each needs its own ratchet and a sweep of every lab): the guide
+card can sit on top of the drawing a step names on the two cards lessons (Lesson 18 steps 7 and 8); the "Explain
+this screen" card scrolls with no hint when its text is longer than the card (its 410-character budget assumes 11
+lines; Lesson 6 holds 7); a locked dock key reads LOCKED in place of its value; a step is marked done after ‹ BACK
+when its setting is already in place; the rack reads a cell's second line aloud after a label that already says it
+in words (Case B rails: a stray "−5 V"); the spectrum's line width (lines merge above about 1 kHz at 375 wide).
+
+### Round 5, same day: what the third on-screen walk found
+
+Four walkers did the guides not walked since their text changed (Lessons 2, 3, 6, 10, 12, 17, 19), walked Lessons 1,
+4, 8, 14, 15, 16 and 20 again, went ‹ BACK through Lesson 16 from its end card one tap at a time, and worked two more
+jobs each in Cases A and B (0 HIGH, 11 MED, 23 LOW; every quoted figure matched the screen). Fixed in round 5:
+
+| # | Ruling | Why |
+|---|---|---|
+| R27 | A fact a sighted learner needs is in the VISIBLE caption, not only in the drawing's spoken label: Lesson 14 has a state `e14_off_open` whose caption says the resistors set no gain while the feedback path is open. | WK3-B-14-01. |
+| R28 | An "Explain this screen" TRY THIS line names every setting its result depends on (Lesson 6: LOAD OPEN and the probe setting). | WK3-A-6-01, -6-02: true only with LOAD OPEN; the guide ends on LOAD 50 Ω. |
+| R29 | A drawing behaves like the real board: Lesson 19 draws no return loop through the crack on board D (state `e19_return_open`), and a test checks every drawn loop runs through whole copper. | WK3-C-19-01 (rule 72). |
+| R30 | The scope names its time base in the words of the lesson's own key: Lesson 6 prints "0.2 ms/div" (ScopePanel `timeBaseText`), not "200 µs/div". | WK3-A-6-04. |
+| R31 | An axis number carries its unit: Lesson 8's y ticks read 0 Ω to 10 kΩ. A leader from a curve's end to its label is drawn in the dim ink, never the curve's colour. | WK3-B-8-01, -8-02. |
+| R32 | Lesson 15's VIEW option is BALANCED (was DIFFERENTIAL): the word did not fit its key at 9 pt. The circuit is still called a differential receiver. ⏸ PAUSED for the owner (a learner-facing name). | WK3-D-15-01. |
+| R33 | Case B's CLIP option is REF (was REFERENCE), the name the drawing and the hazard card already use: with REFERENCE the dock had to tighten and LOG READING was cut to "LOG RE…" at 375 wide. | WK3-D-B-01. |
+| R34 | Lesson 20 steps 4, 5 and 15, the half-split key idea and quick check 1 say where the SIGNAL is lost (R23 swept). The case page's retest line ends "The job is done only when the new readings show it." | WK3-D-20-01, -B-03. |
+| R35 | A refused pick: the NOTICE says what the key reads and what the bench did (Lesson 12: the RESISTOR key reads NONE, the bench refuses it, the drawing keeps the 330 Ω resistor). A NOTICE quotes the screen's own words (Lesson 2 "OPEN and NO RETURN"; Lesson 6 PK-PK 1 V and RMS 353.6 mV; Lesson 11 "the words at the left, just over the graph"). Lesson 7's record puts a reading taken again on top. Lesson 3's drawing says "SET 12 V". Lesson 1's cards 4 to 8 each end with a question. | The LOW rows of the third walk. |
+
+Rejected: a KEY line for the crack on Lesson 19's board D (the crack is the clue to find; no fault clue has a KEY line).
+
+More follow-ups for SHARED code found in this round (not this lab's files): the end card says "✓ ALL TASKS DONE"
+while YOUR TASK rows the guide never reaches stay ○ (Lessons 8, 17, 19; the words are the owner's, in
+`src/features/lab/walkthrough/segue.ts`); the readout strip's shrink-to-fit does not run on a fresh web load
+(`src/screens/lab/rack/BezelReadouts.tsx`; Case C's "LARGEST …" lines run 1 px into the cell's padding at 338 wide,
+nothing cut); a dock key that needs more than an even share gets exactly its width, so half a pixel can cut a
+one-line action key (`src/screens/lab/rack/dockFit.ts`); once, the dock fell to one row of seven keys for about a
+second (Lesson 12, not reproduced). In this lab's own panel kit, left for one clean change: the DIRTY labels row costs
+Lesson 8's plot about 14 dp of height.
+
 ### Build rules taken from the spec (not open)
 - Every circuit is a low-voltage MODEL and says so. No wall-power, tube or high-voltage procedure anywhere.
 - Circuit changes (a part swapped, a fault repaired, a lead moved to another jack, a topology key) are refused while

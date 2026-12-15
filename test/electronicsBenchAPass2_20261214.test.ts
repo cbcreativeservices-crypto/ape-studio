@@ -5,8 +5,8 @@
  *   1. the schematics: every setting's Sheet has no sheetProblems, solves through toCircuit to the model's own
  *      currents, and lays out with no label clash at both phone panel widths (PG.NARROW_PANEL_W 338 and
  *      PG.PHONE_PANEL_W 353, the lead's width ruling 2026-12-15) from the least height to 300, and at 800 × 500
- *      (text scale 1.6); an
- *      open point in Lesson 2 is a wire drawn 'missing' or 'broken';
+ *      (text scale 1.6); Lesson 2's schematic always draws the circuit as designed, whole for every WIRING
+ *      (CG-1-009, ruled 2026-12-15), with arrows only when the board carries current;
  *   2. the breadboard (art/breadboard): true pitch, the source off the left edge, rows of five, split rails, every
  *      word ≥ 9 pt and clear, the open point marked AND named in words, for every setting at phone and tablet sizes;
  *   3. the resistor close up (art/resistorBands) and the supply's face (lesson03Layout.ts): words clear, true sizes;
@@ -14,7 +14,8 @@
  *   5. the guides: guideProblems, unknown ids, anchors of the right kind, rules on reported values, names on the
  *      page, the screen guide's caps and its numbers pinned to the model;
  *   6. each guide walked in node both ways (rule 69), through the page's locks;
- *   7. the lead's rulings: e02_fault_on_board first on the board with a fault; no refused state left.
+ *   7. the lead's rulings: e02_fault_on_board first on the board with a fault (e02_fault_on_schematic on the
+ *      schematic); no refused state left.
  */
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -143,8 +144,10 @@ describe('1. the schematics (schematic kit Sheets built in the models)', () => {
         const tc = S.toCircuit(sh, o.scene.sheetValues, '');
         assert.deepEqual(tc.skipped, [], 'every part solves');
         const s1 = solveDc(tc.circuit);
-        // the circuit the model's engine solved (Lesson 2: the one the BOARD makes)
-        const s0 = solveDc(d.num === '02' ? o.scene.solved : o.scene.circuit);
+        // the circuit the model's engine solved; Lesson 2's schematic draws the circuit AS DESIGNED (CG-1-009, ruled
+        // 2026-12-15), so its sheet solves to the design, and its arrows follow the BOARD's current
+        const s0 = solveDc(d.num === '02' ? o.scene.schematic.circuit : o.scene.circuit);
+        if (d.num === '02') assert.equal(sh.arrows.length > 0, o.scene.arrows.length > 0, `${JSON.stringify(v)}: arrows only when the board carries current`);
         // An open loop leaves the board's circuit with a floating node, which the solver refuses; the sheet must then
         // carry no current either.
         if (!s0.ok) assert.ok(!s1.ok || Math.abs(s1.current[PART_MAP[d.num]!.V1!] ?? 0) < 1e-12, `${JSON.stringify(v)}: an open loop carries current on the sheet`);
@@ -164,15 +167,20 @@ describe('1. the schematics (schematic kit Sheets built in the models)', () => {
     });
   }
 
-  it('L2: the board’s fault is drawn on the wire it breaks: WRONG ROW and BROKEN RAIL broken, NO RETURN missing', () => {
-    const look = (wiring: string) => M2.model02({ ...M2.START_02, wiring }).scene.sheet.wires.filter((w: AnyRec) => w.look === 'broken' || w.look === 'missing').map((w: AnyRec) => `${w.id}:${w.look}`);
-    assert.deepEqual(look('wrong_row'), ['w_b:broken']);
-    assert.deepEqual(look('broken_rail'), ['w_rail:broken']);
-    assert.deepEqual(look('no_return'), ['w_ret:missing']);
-    assert.deepEqual(look('correct_loop'), []);
-    // the split rail leaves REF on the source's side (the gap is between the return wire and the source's half)
+  it('L2: the schematic draws the circuit as designed for every WIRING (CG-1-009): no broken or missing wire; the board’s readouts', () => {
+    for (const v of combos(D('02'))) {
+      const o = M2.model02({ ...v, view: 'schematic' });
+      const design = M2.model02({ ...v, view: 'schematic', wiring: 'correct_loop' });
+      assert.deepEqual(o.scene.sheet.wires.filter((w: AnyRec) => w.look === 'broken' || w.look === 'missing'), [], JSON.stringify(v));
+      assert.deepEqual(o.scene.sheet.wires.map((w: AnyRec) => w.pts), design.scene.sheet.wires.map((w: AnyRec) => w.pts));
+      assert.deepEqual(o.scene.sheet.parts, design.scene.sheet.parts, 'the same parts, the switch lever as SWITCH sets it');
+      assert.equal(o.scene.schematic.boardDiffers, v.wiring !== 'correct_loop');
+    }
+    // the readouts stay the board's: a split rail, switch closed, POWER ON reads 0 mA and the sheet carries no arrow
     const br = M2.model02({ ...M2.START_02, wiring: 'broken_rail', switch: 'closed', power: 'on' });
     assert.equal(bez(br, 'I'), '0 mA');
+    assert.deepEqual(br.scene.sheet.arrows, []);
+    assert.ok(br.scene.sheet.wires.every((w: AnyRec) => w.look === 'normal'));
     // the caption's junction dot: 0 V REF joins the bottom wire at a dot
     assert.ok(S.junctions(M2.model02(M2.START_02).scene.sheet).length > 0);
   });
@@ -664,9 +672,11 @@ class Page {
   }
 }
 
-/** Do a step's DO: tap its target control and pick its value (every DO here is one "Tap X and pick Y."). */
+/** Do a step's DO: tap its target control and pick its value ("Tap X and pick Y."), or drag a slider to its value
+ *  (Lesson 4's POT, CG-1-023): the lane hands the page a number, as BenchLessonPage's walk setters do. */
 function doStep(pg: Page, step: AnyRec): boolean {
-  return pg.change(step.target.control, step.target.value);
+  const c = pg.d.controls.find((x) => x.id === step.target.control) as AnyRec;
+  return pg.change(step.target.control, c?.kind === 'slider' ? Number(step.target.value) : step.target.value);
 }
 
 describe('6. the guides walked in node', () => {
@@ -678,9 +688,11 @@ describe('6. the guides walked in node', () => {
       const pg = new Page(d);
       for (const s of walk.steps) {
         const ls = lessonStep(s.id);
-        const label = d.controls.find((c) => c.id === ls.target.control)!.options.find((o: AnyRec) => o.id === ls.target.value).label;
+        const tc = d.controls.find((c) => c.id === ls.target.control)! as AnyRec;
         const name = d.lesson.interaction.controls.find((c: AnyRec) => c.id === ls.target.control).label;
-        assert.equal(s.do, `Tap ${name} and pick ${label}.`, `${s.id}: one tap, one pick`);
+        // a slider step (Lesson 4's POT, CG-1-023) is one drag to one printed value, as the lane prints it
+        if (tc.kind === 'slider') assert.equal(s.do, `Drag the ${name} slider to ${tc.format(Number(ls.target.value))}.`, `${s.id}: one drag`);
+        else assert.equal(s.do, `Tap ${name} and pick ${tc.options.find((o: AnyRec) => o.id === ls.target.value).label}.`, `${s.id}: one tap, one pick`);
         assert.equal(holds(s.done, pg.reported()), false, `${s.id}: not done before its DO`);
         for (const k of s.keep ?? []) assert.ok(leafHolds(k.rule, pg.reported()), `${s.id}: "${k.hint}" already holds`);
         assert.ok(doStep(pg, ls), `${s.id}: the page accepts the DO`);
@@ -719,17 +731,22 @@ describe('7. the lead’s rulings (2026-12-14)', () => {
   it('ruling 1: e02_fault_on_board comes first on the board with a fault, never otherwise; its caption quotes no number', () => {
     for (const v of combos(D('02'))) {
       const st = M2.model02(v).states;
-      const board = v.view === 'breadboard' && v.wiring !== 'correct_loop';
+      const fault = v.wiring !== 'correct_loop';
+      const board = v.view === 'breadboard' && fault;
       assert.equal(st[0] === 'e02_fault_on_board', board, JSON.stringify(v));
       assert.equal(st.includes('e02_fault_on_board'), board);
       if (board) assert.equal(st[1], `e02_${v.wiring}`);
+      // CG-1-009 (ruled 2026-12-15): on the SCHEMATIC, which draws the design, a fault is one state, and no fault's own
+      assert.equal(st[0] === 'e02_fault_on_schematic', v.view === 'schematic' && fault, JSON.stringify(v));
+      for (const w of ['wrong_row', 'broken_rail', 'no_return']) assert.equal(st.includes(`e02_${w}`), board && v.wiring === w);
       assert.ok(st.length <= 3);
     }
     const cap = LESSON_02.interaction.states.find((s: AnyRec) => s.id === 'e02_fault_on_board');
     assert.equal(cap.label, 'The fault on the board');
     assert.doesNotMatch(cap.caption, /\d/);
-    // the proof list cannot say "all three faults seen on the board" (each proof id is seen once): it stays as it was
-    assert.deepEqual(LESSON_02.task[0].proof, ['e02_broken_rail', 'e02_no_return']);
+    assert.doesNotMatch(LESSON_02.interaction.states.find((s: AnyRec) => s.id === 'e02_fault_on_schematic').caption, /\d/);
+    // CG-1-013 (ruled 2026-12-15): each fault's own state shows on the BREADBOARD only, so the proof is all three
+    assert.deepEqual(LESSON_02.task[0].proof, ['e02_wrong_row', 'e02_broken_rail', 'e02_no_return']);
   });
 
   it('ruling 2: no refused state is left in the lesson data; every circuit control is the POWER lock while POWER is ON', () => {

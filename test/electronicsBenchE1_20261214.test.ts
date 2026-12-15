@@ -132,11 +132,12 @@ describe('engine/board', () => {
     const d = B.boardReading({ board: 'd', tool: 'ohms', spot: 'tp3', powered: false });
     assert.equal(d.ok && d.tool === 'ohms' && d.kind, 'open');
   });
-  it('V DC TP3 to TP4: POWER ON A 4.5 V · B 0 V · C 4.5 V · D no stable reading · E 4.5 V · F 4.5 V; POWER OFF 0 V', () => {
-    assert.deepEqual(BOARDS.map((b) => read(b, 'vdc', 'r3', true)), ['4.5 V', '0 V', '4.5 V', NO_READING, '4.5 V', '4.5 V']);
+  // FX6 2026-12-15 (EX-E-011): the V DC meter has a real meter's 10 MΩ input, so board D's undriven TP3 reads 0 V.
+  it('V DC TP3 to TP4: POWER ON A 4.5 V · B 0 V · C 4.5 V · D 0 V (the meter’s own input) · E 4.5 V · F 4.5 V; POWER OFF 0 V', () => {
+    assert.deepEqual(BOARDS.map((b) => read(b, 'vdc', 'r3', true)), ['4.5 V', '0 V', '4.5 V', '0 V', '4.5 V', '4.5 V']);
     assert.deepEqual(BOARDS.map((b) => read(b, 'vdc', 'r3', false)), BOARDS.map(() => '0 V'));
     const d = B.boardReading({ board: 'd', tool: 'vdc', spot: 'r3', powered: true });
-    assert.ok(d.ok && d.tool === 'vdc' && d.kind === 'none' && d.volts === null, 'a point nothing drives is never 0 V');
+    assert.ok(d.ok && d.tool === 'vdc' && d.kind === 'value' && d.volts === 0, 'a point nothing drives reads 0 V through the meter’s 10 MΩ');
     for (const spot of B.BOARD_SPOTS) assert.equal(read('c', 'vdc', spot, true), '4.5 V', 'V DC always reads TP3, whatever SELECT picks');
   });
   it('SCOPE on TP1: a flat 9 V line, spikes only on board E with POWER ON; POWER OFF a flat 0 V', () => {
@@ -365,6 +366,8 @@ const CAPTION_NUMBERS: Record<string, { text: string; ok: (m: AnyRec) => boolean
     { text: 'pin 6', ok: (m) => shows(m, 'pin 6') },
     { text: 'OL', ok: (m) => m.bezel[1].v === 'OL' },
     { text: '0 Ω', ok: (m) => m.bezel[2].v === '0 Ω' },
+    { text: '0 V', ok: () => read('d', 'vdc', 'tp3', true) === '0 V' },
+    { text: '4.5 V', ok: () => read('c', 'vdc', 'tp3', true) === '4.5 V' },
   ],
   e19_e_found: [
     { text: '20 kΩ', ok: () => read('e', 'ohms', 'c2', false) === '20 kΩ' && read('c', 'ohms', 'c2', false) === '20 kΩ' },
@@ -381,6 +384,7 @@ const CAPTION_NUMBERS: Record<string, { text: string; ok: (m: AnyRec) => boolean
     { text: 'pin 4', ok: (m) => shows(m, 'U1 pin 4') },
     { text: '0 V', ok: (m) => shows(m, '0 V plane') },
   ],
+  e19_return_open: [],
   e19_fault_search: [],
   e19_ohms_refused: [],
 };

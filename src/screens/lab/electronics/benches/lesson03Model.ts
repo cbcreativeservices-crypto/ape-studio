@@ -339,7 +339,8 @@ export function model03(v: BenchValues): Model03 {
       outputWords: `OUTPUT ${vTxt}`,
       demandWords: s.ok && s.mode === 'cc' ? `AT ${fmtVolts(SET_VOLTS_03)} THE LOAD WOULD DRAW ${fmtAmps(demand.amps)}` : '',
     },
-    sheet: sheet03({ setText: fmtVolts(SET_VOLTS_03), outText: vTxt, valueText, ratingText, amps: s.ok && s.amps > 0 ? iTxt : null, over }),
+    // WK3-A-3-01: the drawing's supply says what its 12 V is (the SET voltage, not always the output): SET 12 V
+    sheet: sheet03({ setText: `SET ${fmtVolts(SET_VOLTS_03)}`, outText: vTxt, valueText, ratingText, amps: s.ok && s.amps > 0 ? iTxt : null, over }),
     sheetValues: { psu: { volts: s.ok ? s.volts : 0 }, r1: { ohms } },
     closeUp: {
       part,
@@ -349,11 +350,11 @@ export function model03(v: BenchValues): Model03 {
     },
   };
 
-  // KEY lines (lesson03 figure.key order): ± terminals, zigzag, CV, CC, LIMIT, OVER RATING, arrow, bands 1–2, band 3, band 4.
-  // The supply's face (± posts, CV, CC, LIMIT) is drawn in both views; the zigzag, the hot mark and the arrows only
-  // in the CIRCUIT view; the bands only in the COLOR BANDS view.
+  // KEY lines (lesson03 figure.key order): ± terminals, zigzag, CV, CC, LIMIT, OVER RATING, arrow, REF, the voltage on
+  // a wire, bands 1–2, band 3, band 4. The supply's face (± posts, CV, CC, LIMIT) is drawn in both views; the zigzag,
+  // the hot mark, the arrows, REF and the output voltage tag only in the CIRCUIT view; the bands only in COLOR BANDS.
   const c = view === 'circuit';
-  const keyHere = [true, c, true, true, true, over && c, c && scene.arrows.length > 0, !c, !c, !c];
+  const keyHere = [true, c, true, true, true, over && c, c && scene.arrows.length > 0, c, c, !c, !c, !c];
 
   const first =
     view === 'bands'

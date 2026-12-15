@@ -441,9 +441,46 @@ describe('Lesson 20 on the case page: every job walked through caseFlow with the
       assert.ok(REPORTED.has(t.control), `${step.id}: target ${t.control} is reported by the page`);
       assert.notEqual(String(pg.reported()[t.control]), t.value, `${step.id}: not already done`);
       if (t.control === 'state') {
-        assert.equal(step.id, 'hazard_go_on');
-        assert.equal(t.value, 'e20_go_on');
-        pg.hazard(F.hazardAnswer(CASE_20, pg.job, STOP_CHOICE_ID));
+        // FX7 (review CG-4-002): the guide walks JOB 1 to passed, so four steps count a page state.
+        if (step.id === 'hazard_go_on') {
+          assert.equal(t.value, 'e20_go_on');
+          pg.hazard(F.hazardAnswer(CASE_20, pg.job, STOP_CHOICE_ID));
+        } else if (step.id === 'pick_diagnosis') {
+          assert.equal(t.value, 'e20_diagnosed');
+          assert.equal(step.showMe, false, 'a step on a card choice never picks for the student');
+          // A wrong diagnosis leaves the job open; the right one opens the action.
+          pg.diagnose('dx_short_tp2');
+          assert.equal(pg.stage, 'diagnose');
+          assert.notEqual(pg.reported().state, t.value);
+          pg.diagnose('dx_open_wiper');
+          assert.equal(pg.stage, 'act');
+        } else if (step.id === 'pick_action') {
+          assert.equal(t.value, 'e20_verified');
+          assert.equal(step.showMe, false, 'a step on a card choice never picks for the student');
+          // POWER ON: every part action is refused with caseFlow's sentence; the lesson's refusal state shows first.
+          assert.ok(pg.change('power', 'on'));
+          assert.equal(pg.setJob('job_2'), false, 'JOB is locked while POWER is ON');
+          for (const a of M.PART_ACTIONS_20) {
+            pg.act(a);
+            assert.equal(pg.actionRefusal, F.PART_CHANGE_POWER_REFUSAL);
+            assert.equal(pg.p.repaired, false);
+            assert.equal(pg.reported().state, 'e20_repair_refused');
+          }
+          assert.ok(pg.change('power', 'off'));
+          assert.notEqual(pg.reported().state, 'e20_repair_refused', 'a change clears the refusal');
+          pg.act('act_replace_u1');
+          assert.equal(pg.p.repaired, false, 'a wrong action repairs nothing');
+          assert.equal(pg.stage, 'act');
+          pg.act('act_replace_rv1');
+          assert.equal(pg.p.repaired, true);
+          assert.equal(pg.stage, 'verify');
+        } else {
+          assert.equal(step.id, 'relog_tp4');
+          assert.equal(t.value, 'e20_job_passed');
+          assert.equal(step.do, 'Tap LOG READING.');
+          assert.equal(pg.logWhy(), null, `${step.id}: LOG READING is free`);
+          assert.equal(pg.log(), 'scope_tp4');
+        }
       } else if (t.control === 'log') {
         assert.equal(step.do, 'Tap LOG READING.');
         assert.equal(pg.logWhy(), null, `${step.id}: LOG READING is free`);
@@ -473,53 +510,21 @@ describe('Lesson 20 on the case page: every job walked through caseFlow with the
       }
       if (step.id === 'power_off_ohms') assert.equal(pg.v.probes, 'pot_track', 'PROBES moves to POT TRACK');
       if (step.id === 'wiper_track') assert.equal(m.reading.display, 'OL');
-      if (step.id === 'log_wiper') assert.equal(pg.p.before.ohm_wiper_track, 'OL', 'the record holds OL');
+      if (step.id === 'log_wiper') {
+        assert.equal(pg.p.before.ohm_wiper_track, 'OL', 'the record holds OL');
+        // Every NEEDED reading is in the record: the signal at TP1 and none at TP2, the caption's numbers.
+        assert.deepEqual(pg.p.before, { scope_tp4: '0 V', scope_tp2: '0 V', scope_tp1: '1 V', ohm_wiper_track: 'OL' });
+        assert.equal(pg.stage, 'diagnose');
+        assert.equal(pg.states()[0], 'e20_signal_lost');
+        for (const n of ['1 V', '0 V']) assert.ok(caption('e20_signal_lost').includes(n) && Object.values(pg.p.before).includes(n));
+        for (const n of JOB('job_1').debrief.match(/\b\d+(?:\.\d+)? ?(?:mV|V|kΩ)\b|\bOL\b/g)) assert.ok([...Object.values(pg.p.before), TABLE.scope_tp2!.healthy, TABLE.ohm_wiper_track!.healthy].includes(n), `debrief ${n}`);
+      }
     }
 
-    // The rest of JOB 1, as the service record asks: the four NEEDED readings.
-    const shown = (id: string) => pg.take(id);
-    assert.equal(shown('ohm_wiper_track'), 'OL');
-    assert.equal(pg.stage, 'measure');
-    assert.equal(shown('scope_tp4'), '0 V');
-    assert.equal(shown('scope_tp2'), '0 V');
-    assert.equal(pg.stage, 'measure');
-    assert.equal(pg.reported().state, 'e20_go_on');
-    assert.equal(shown('scope_tp1'), '1 V');
-    assert.equal(pg.stage, 'diagnose');
-    // The record now holds the signal at TP1 and none at TP2: the caption's numbers are in the record.
-    assert.equal(pg.states()[0], 'e20_signal_lost');
-    for (const n of ['1 V', '0 V']) assert.ok(caption('e20_signal_lost').includes(n) && Object.values(pg.p.before).includes(n));
-    for (const n of JOB('job_1').debrief.match(/\b\d+(?:\.\d+)? ?(?:mV|V|kΩ)\b|\bOL\b/g)) assert.ok([...Object.values(pg.p.before), TABLE.scope_tp2!.healthy, TABLE.ohm_wiper_track!.healthy].includes(n), `debrief ${n}`);
-
-    // A wrong diagnosis leaves the job open; the right one opens the action.
-    pg.diagnose('dx_short_tp2');
-    assert.equal(pg.stage, 'diagnose');
-    pg.diagnose('dx_open_wiper');
-    assert.equal(pg.stage, 'act');
-    // POWER ON: every part action is refused with caseFlow's sentence; the lesson's refusal state shows first.
-    assert.ok(pg.change('power', 'on'));
-    assert.equal(pg.setJob('job_2'), false, 'JOB is locked while POWER is ON');
-    for (const a of M.PART_ACTIONS_20) {
-      pg.act(a);
-      assert.equal(pg.actionRefusal, F.PART_CHANGE_POWER_REFUSAL);
-      assert.equal(pg.p.repaired, false);
-      assert.equal(pg.reported().state, 'e20_repair_refused');
-    }
-    assert.ok(pg.change('power', 'off'));
-    assert.notEqual(pg.reported().state, 'e20_repair_refused', 'a change clears the refusal');
-    pg.act('act_replace_u1');
-    assert.equal(pg.p.repaired, false, 'a wrong action repairs nothing');
-    assert.equal(pg.stage, 'act');
-    pg.act('act_replace_rv1');
-    assert.equal(pg.p.repaired, true);
-    assert.equal(pg.stage, 'verify');
-    assert.equal(pg.reported().state, 'e20_verified');
-    // The retest: the readings logged again show the repair.
-    assert.equal(shown('scope_tp2'), '498.8 mV');
-    assert.equal(pg.stage, 'verify');
-    assert.equal(shown('scope_tp4'), '498.8 mV');
+    // The guide walked JOB 1 to passed: the NEEDED readings, the diagnosis, the action, the retest.
     assert.equal(pg.stage, 'passed');
-    assert.equal(pg.reported().state, 'e20_verified');
+    assert.equal(pg.reported().state, 'e20_job_passed');
+    assert.deepEqual(pg.p.after, { scope_tp2: '498.8 mV', scope_tp4: '498.8 mV' });
     // e20_verified's caption: TP2, TP3 and TP4 read 498.8 mV after the repair.
     for (const tp of ['tp2', 'tp3', 'tp4']) assert.equal(M.model20({ tool: 'scope', probes: tp, power: 'on' }, 'job_1', true).reading.display, '498.8 mV');
     assert.ok(caption('e20_verified').includes('498.8 mV'));
@@ -623,7 +628,8 @@ describe('lessonStates20', () => {
       else {
         if (actionRefused) assert.equal(ids[0], 'e20_repair_refused', tag);
         if (!actionRefused && v.tool === 'meter_ohms' && v.power === 'on') assert.equal(ids[0], 'e20_ohms_refused', tag);
-        if (ids.includes('e20_verified')) assert.ok(repaired, tag);
+        // FX7 round 3 (EX2-B-18): 'Repair made' shows until the retest passes the job, then 'Job passed' alone says it.
+        if (ids.includes('e20_verified')) assert.ok(repaired && stage !== 'passed', tag);
         if (ids.includes('e20_signal_lost')) assert.ok(!repaired && (stage === 'diagnose' || stage === 'act'), tag);
         if (ids.includes('e20_ohms_refused')) assert.ok(reading.refusal, tag);
       }

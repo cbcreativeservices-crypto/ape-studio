@@ -78,7 +78,7 @@ function everyDrawing(): { tag: string; scene: AnyRec }[] {
     return { id, red: s.red, black: s.black };
   });
   const looks = [null, ...(['A', 'B'] as const).flatMap((end) => [true, false].map((grips) => ({ end, grips, words: grips ? 'Clamp grips the jacket' : 'Jacket slides in the clamp' })))];
-  const reworks = [null, { end: 'B', pins: [2], clampTightened: false }, { end: 'A', pins: [2, 3], clampTightened: false }, { end: 'A', pins: [3], clampTightened: true }, { end: 'B', pins: [1, 2, 3], clampTightened: true }];
+  const reworks = [null, { end: 'B', pins: [2], clampTightened: false }, { end: 'A', pins: [2, 3], clampTightened: false }, { end: 'A', pins: [3], clampTightened: true }, { end: 'A', pins: [1, 2, 3], clampTightened: true }, { end: 'B', pins: [1, 2, 3], clampTightened: true }];
   for (const p of pairs)
     for (const bent of [null, 'A', 'B'] as const)
       for (const look of looks) {

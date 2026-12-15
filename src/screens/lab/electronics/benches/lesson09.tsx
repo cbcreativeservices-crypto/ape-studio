@@ -28,6 +28,7 @@ const KEY_CELLS_09: readonly KeyCell[] = [
   keySwatch('missing_wire'),
   panelSwatch('trace_a'),
   panelSwatch('trace_b'),
+  panelSwatch('marker_dot'),
 ];
 
 export const BENCH_09: LessonBench = {

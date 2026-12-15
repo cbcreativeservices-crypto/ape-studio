@@ -45,10 +45,14 @@ export function fmtVolts(v: number, digits = 4): string {
   return `${sig(v, digits)} V`;
 }
 
-/** Amperes: µA, mA, A. A zero current reads "0 mA" (the bench's working unit). */
-export function fmtAmps(a: number, digits = 4): string {
+/**
+ * Amperes: µA, mA, A. A zero current reads "0 mA" (the bench's working unit). A bench whose currents are all in
+ * microamps passes `zeroUnit: 'µA'`, so its zero does not change unit beside its other readings (review finding
+ * EX-C-008, 2026-12-15: Lesson 9's I read 500 µA … 67.67 µA … "0 mA").
+ */
+export function fmtAmps(a: number, digits = 4, zeroUnit: 'mA' | 'µA' = 'mA'): string {
   if (!Number.isFinite(a)) return NO_READING;
-  if (a === 0) return '0 mA';
+  if (a === 0) return `0 ${zeroUnit}`;
   a = rounded(a, digits);
   const m = Math.abs(a);
   if (m < 1e-3) return `${sig(a * 1e6, digits)} µA`;

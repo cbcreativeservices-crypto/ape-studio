@@ -820,9 +820,23 @@ describe('Lesson 16 bench (BENCH-D2): the short-formula model and the AC-coupled
     close(saw.averageVolts, 9 - 0.5);
     close(Math.max(...saw.acVolts), 0.5, 1e-9);
   });
-  it('Case C is unchanged by the short-formula option', () => {
+  // FX6 round 3 (ruling R14): Case C (and Lesson 16's scope and spectrum) read the charge-and-drain model at EVERY size.
+  it("model 'charge_drain': the simplified model at small ripple too; the short formula stays as approxVpp; Case C reads it", () => {
+    const a = ok(P.reservoirRipple({ loadAmps: 0.01, rippleHz: 100, capacitanceF: 1000e-6, model: 'charge_drain' }));
+    close(a.approxVpp, 0.1);
+    assert.equal(a.approximationHolds, true);
+    assert.equal(a.reportedModel, 'simplified');
+    assert.equal(a.note, null);
+    close(a.reportedVpp, 0.0953072053375, 1e-9);
+    close(ok(P.reservoirRipple({ loadAmps: 0.01, rippleHz: 120, capacitanceF: 1000e-6, model: 'charge_drain' })).reportedVpp, 0.0797601591787, 1e-9);
+    const w = ok(P.rippleWave({ loadAmps: 0.01, rippleHz: 100, capacitanceF: 1000e-6, model: 'charge_drain' }, 0.05, 20_000));
+    assert.equal(w.model, 'simplified');
+    close(Math.max(...w.volts) - Math.min(...w.volts), a.reportedVpp, 5e-3);
     close(ok(P.noiseEvidence('failed_capacitor')).railRippleVpp, ok(P.reservoirRipple({ loadAmps: 0.01, rippleHz: 100, capacitanceF: 100e-6 })).simplifiedVpp);
-    close(ok(P.noiseEvidence('nominal')).railRippleVpp, 0.1);
+    close(ok(P.noiseEvidence('nominal')).railRippleVpp, a.reportedVpp);
+    // 'auto' is unchanged: the short formula while it holds.
+    close(ok(P.reservoirRipple({ loadAmps: 0.01, rippleHz: 100, capacitanceF: 1000e-6 })).reportedVpp, 0.1);
+    refused(P.reservoirRipple({ loadAmps: 0.01, rippleHz: 100, capacitanceF: 1000e-6, model: 'guess' as any }), 'unknown_model');
   });
 });
 
@@ -831,7 +845,7 @@ describe('Case C: noise in an audio device', () => {
     const n = ok(P.noiseEvidence('nominal'));
     const f = ok(P.noiseEvidence('failed_capacitor'));
     const j = ok(P.noiseEvidence('injected_noise'));
-    close(n.railRippleVpp, 0.1);
+    close(n.railRippleVpp, 0.0953072053375, 1e-9);
     assert.equal(n.capacitanceF, 1000e-6);
     assert.equal(f.capacitanceF, 100e-6);
     assert.ok(f.railRippleVpp > 5 * n.railRippleVpp, 'the failed capacitor raises the rail ripple');
@@ -845,7 +859,7 @@ describe('Case C: noise in an audio device', () => {
     assert.ok(f.outputNoiseVpp > 5 * n.outputNoiseVpp);
     assert.ok(j.outputNoiseVpp > 5 * n.outputNoiseVpp);
     assert.ok(j.outputNoiseVpp / f.outputNoiseVpp < 4 && f.outputNoiseVpp / j.outputNoiseVpp < 4, 'the output level alone does not tell them apart');
-    close(n.outputNoiseVpp, 0.1 * calcOut('level', 'dbToAmp', { dbAmp: -40 }, 'AMPLITUDE RATIO'));
+    close(n.outputNoiseVpp, n.railRippleVpp * calcOut('level', 'dbToAmp', { dbAmp: -40 }, 'AMPLITUDE RATIO'));
     close(j.outputComponents[1].vpp, 2 * P.INJECTED_NOISE_PEAK_V * P.CASE_C_STAGE_GAIN);
     assert.deepEqual(j.assumed, { psrrDb: 40, stageGain: 2, injectedHz: 2000, injectedPeakVolts: 0.005 });
     refused(P.noiseEvidence('smoke' as any), 'unknown_variant');

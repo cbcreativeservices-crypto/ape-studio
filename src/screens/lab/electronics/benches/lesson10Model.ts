@@ -32,7 +32,7 @@ import { NO_READING, fmtHenries, fmtHertz, fmtWatts, sig } from '../engine/fmt.t
 import { inductorOnSource, secondaryTrace, transformer, type XfmrInput } from '../engine/reactance.ts';
 import type { Sheet, SheetPart, SheetTag, SheetWire } from '../art/schematic/sheet.ts';
 import { LESSON_10 } from '../data/lesson10.ts';
-import { FLEX_C1, MIN_H_C1, amps, captionOf, ohms, spoken, volts, type ModelOut, type PanelPlan, type ScopeSpec, type Trace } from './lesson08Model.ts';
+import { FLEX_C1, MIN_H_C1, amps, captionOf, microAmps, ohms, spoken, volts, type ModelOut, type PanelPlan, type ScopeSpec, type Trace } from './lesson08Model.ts';
 
 export const SOURCE_V_10 = 1;
 export const L_10 = 10e-3;
@@ -287,24 +287,27 @@ export function model10(v: BenchValues): ModelOut<Scene10> {
   if (t.ok) {
     if (!powered) {
       states.push('e10_off');
-      pri = { v: volts(0), a: amps(0), p: null };
-      sec = { v: volts(0), a: amps(0), p: null };
+      pri = { v: volts(0), a: microAmps(0), p: null };
+      sec = { v: volts(0), a: microAmps(0), p: null };
     } else if (dc) {
       states.push('e10_transformer_dc');
       limiting = true;
-      pri = { v: volts(t.primaryVolts), a: NO_READING, p: null };
-      sec = { v: volts(t.secondaryVolts), a: amps(t.secondaryAmps ?? Number.NaN), p: null };
+      // FX3 (EX-C-011): a source in current limit cannot hold its 1 V across a near-short winding; the volts left
+      // depend on the winding's resistance, which the ideal model leaves out. So PRI shows no reading for its
+      // voltage as for its current, and SEC's 0 V no longer sits beside a "1 V" that breaks the turns rule.
+      pri = { v: NO_READING, a: NO_READING, p: null };
+      sec = { v: volts(t.secondaryVolts), a: microAmps(t.secondaryAmps ?? Number.NaN), p: null };
     } else {
       states.push(loadOpen ? 'e10_transformer_open' : 'e10_transformer_600', 'e10_transformer_freq');
-      pri = { v: volts(t.primaryVolts), a: amps(t.primaryAmps ?? Number.NaN), p: t.powerIn === null || loadOpen ? null : fmtWatts(t.powerIn) };
-      sec = { v: volts(t.secondaryVolts), a: amps(t.secondaryAmps ?? Number.NaN), p: t.powerOut === null || loadOpen ? null : fmtWatts(t.powerOut) };
+      pri = { v: volts(t.primaryVolts), a: microAmps(t.primaryAmps ?? Number.NaN), p: t.powerIn === null || loadOpen ? null : fmtWatts(t.powerIn) };
+      sec = { v: volts(t.secondaryVolts), a: microAmps(t.secondaryAmps ?? Number.NaN), p: t.powerOut === null || loadOpen ? null : fmtWatts(t.powerOut) };
       zIn = 'ohms' in t.reflected ? ohms(t.reflected.ohms) : NO_READING;
     }
   }
   const zWhy = !powered ? 'no reading: the source is off' : dc ? 'no reading: steady DC' : loadOpen ? 'no reading: nothing is connected to the secondary' : spoken(zIn);
   const bezel: BezelItem[] = [
     limiting
-      ? { k: 'PRI', v: pri.v, sub: NO_READING, vA11y: `Primary ${spoken(pri.v)}, current no reading: the current limit is holding it`, tint: LIMIT_TINT_10 }
+      ? { k: 'PRI', v: NO_READING, sub: NO_READING, vA11y: 'Primary no reading: the current limit is holding it', tint: LIMIT_TINT_10 }
       : { k: 'PRI', v: pri.v, sub: pri.a, vA11y: `Primary ${spoken(pri.v)} and ${spoken(pri.a)}` },
     { k: 'SEC', v: sec.v, sub: sec.a, vA11y: `Secondary ${spoken(sec.v)} and ${spoken(sec.a)}` },
     { k: 'Z IN', v: zIn, vA11y: `Z in ${zWhy}` },
@@ -313,7 +316,7 @@ export function model10(v: BenchValues): ModelOut<Scene10> {
   const reads = !powered
     ? 'No current flows and every voltage reads 0 V.'
     : dc
-      ? `The secondary showed one short pulse at switch-on and now reads ${sec.v}. The current limit is holding the primary current, so it shows no reading.`
+      ? `The secondary showed one short pulse at switch-on and now reads ${sec.v}. The current limit is holding the primary current; this ideal bench shows no reading for PRI.`
       : `PRI reads ${pri.v} and ${pri.a}. SEC reads ${sec.v} and ${sec.a}. Z IN ${zIn === NO_READING ? 'shows no reading' : `reads ${zIn}`}.`;
   const xf: NonNullable<Scene10['transformer']> = {
     ratioLabel: `${sig(TURNS_10.np)}:${sig(TURNS_10.ns)}`,
