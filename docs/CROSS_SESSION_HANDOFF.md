@@ -728,6 +728,12 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-12-15 13:27 · ccode · 8a1e0903
+changed: Guide engine: a spot taller than the page that leads to its tap target is placed as a tall part [MD:D89] [MD:D91]
+affects other side: nothing for the backend. For app sessions with scrolling guide pages: src/features/lab/walkthrough/WalkthroughHost.tsx + layout.ts (new rectHolds / spotLeadsToTap): a lit spot taller than the page that holds its tap target, with the target within half a screen of the spot's top, now gets its card ABOVE the spot (E6) instead of beside the target. Rack pages and long lists with a far-down target are unchanged (pinned in test/answers1215_ENG_20261215.test.ts). Electronics Workbench Lesson 18 picks it up with no change of its own. Gate GREEN: 31,272 tests, 0 fail.
+needs: the Electronics session: one on-screen pass of Lesson 18's eight steps on this engine (the glide itself is not verified in a hidden pane or on a phone) [MD:D89] [MD:D91]
+
+
 ### 2026-12-15 13:15 · ccode · 64d6e52e
 changed: Grounding + Safety labs: the owner's 61 answers, Phase 6 JS wiring behind a hidden switch, three independent checks [MD:D89] [MD:D91]
 affects other side: for the backend: NOTHING RUN. Two `labs` seed rows are written, inactive, in docs/APE_PRO_AUDIO_SAFETY_LAB_SEED_2026_12_15.sql and docs/APE_GROUNDING_ELECTRICAL_LAB_SEED_2026_12_15.sql (Comp A zip C:\Users\profe\Downloads\2026-12-15_FOR_COMP_A_SAFETY_ELECTRICAL_LAB_ROWS.zip, HOLD). Release order when the owner says go, ONE sitting: set SAFETY_ELECTRICAL_PUBLIC true and publish (JS only), then Comp A switches both rows active right after (an active row for hidden labs keeps the Final Exam closed for everyone via trg_labs_recompute_af; an inactive row answers lab_not_found). For other app sessions: shared guide engine changes in src/features/lab/walkthrough/ (layout.ts `above`, WalkthroughHost.tsx tall part + START OVER handoff, pageReveal.tsx / revealDelta.ts, evaluate.ts already-right rule for Show me), src/screens/lab/kit/LabNavBar.tsx, src/screens/lab/rack/RackUnit.tsx + new rack/wellChrome.ts; grounding/art/sharedB/fit.ts keeps `splitStage` unchanged for the Electronics Workbench (new `splitStageFont` is Grounding only). Store-build counts are pinned (230 labs while hidden). Gate GREEN: 31,269 tests, 0 fail.
