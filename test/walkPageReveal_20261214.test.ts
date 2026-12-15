@@ -112,7 +112,9 @@ describe('2. RATCHET: the wiring', () => {
     // A card that grows after it was placed ("Skip this step ›" arrives after 20 s) is shown whole again.
     assert.match(HOST, /at=\{`\$\{cardKey\}:\$\{slot\?\.top \?\? ''\}:\$\{slot\?\.bottom \?\? ''\}:\$\{expanded \? 1 : 0\}:\$\{Math\.round\(cardH\)\}`\}/);
     // ‹ BACK alone keeps its words on one line on the web too (`flex: 0` is a 0-wide basis there).
-    assert.match(HOST, /backAlone: \{ flexGrow: 0, flexShrink: 0, flexBasis: 'auto', alignSelf: 'flex-start', paddingHorizontal: 18 \},/);
+    // …and on a phone (Pixel 2026-12-14: without `flex: 0` navBtn's `flex: 1` left a 0 basis there, an
+    // empty tall box); minWidth keeps "‹ BACK" whole on both.
+    assert.match(HOST, /backAlone: \{ flex: 0, flexGrow: 0, flexShrink: 0, flexBasis: 'auto', minWidth: 96, alignSelf: 'flex-start', paddingHorizontal: 18 \},/);
     assert.match(HOST, /ready=\{placed && slot != null && cardH > 0\}/, 'never from a card that is not yet placed for its own layout');
   });
   it('with no provider nothing runs (rack pages, LabShell)', () => {

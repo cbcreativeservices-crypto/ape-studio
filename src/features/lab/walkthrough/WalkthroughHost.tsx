@@ -2153,9 +2153,12 @@ const styles = StyleSheet.create({
   showBtn: { flex: 0, minWidth: 104, paddingHorizontal: 16 },
   navRow: { flexDirection: 'row', gap: 8 },
   /** ‹ BACK with no NEXT beside it: a small key at the left, never a full-width bar over the task. */
-  // Spelled out, not `flex: 0`: on the web that is a 0-wide basis, and the key shrank to its padding with
-  // "‹" and "BACK" on two lines (seen 2026-12-14 at 375 wide). On a phone the two mean the same.
-  backAlone: { flexGrow: 0, flexShrink: 0, flexBasis: 'auto', alignSelf: 'flex-start', paddingHorizontal: 18 },
+  // Both ways once broke it. Web: `flex: 0` alone is a 0-wide basis, and the key shrank to its padding with
+  // "‹" and "BACK" on two lines (seen 2026-12-14 at 375 wide), so the longhands are spelled out.
+  // Phone: the longhands alone do not undo navBtn's `flex: 1` (native layout reads an 'auto' basis with
+  // a positive flex as 0): an empty tall box, "‹ BACK" clipped one letter a line (Pixel 2026-12-14, Gate
+  // STEP 1), so `flex: 0` is there too. minWidth keeps the words whole on both.
+  backAlone: { flex: 0, flexGrow: 0, flexShrink: 0, flexBasis: 'auto', minWidth: 96, alignSelf: 'flex-start', paddingHorizontal: 18 },
   navBtn: { flex: 1, minHeight: 36, borderRadius: 8, borderWidth: 1, borderColor: '#2a2a31', alignItems: 'center', justifyContent: 'center' },
   primary: { borderColor: 'rgba(255,198,77,.5)', backgroundColor: 'rgba(255,198,77,.12)' },
   navText: { fontFamily: fonts.oswaldSemiBold, fontSize: 12, letterSpacing: 1.1, color: colors.textSecondary },
