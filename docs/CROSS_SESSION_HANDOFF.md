@@ -728,6 +728,12 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-12-14 21:55 · ccode · f5b38b81
+changed: Text fixes from the 2026-12-14 glossary/quiz/app-text audit: 104 learner-facing lines (wrong facts, typos, grammar, "tone" wording, writer slips); tests that pinned the old wording updated (owner 2026-12-14 "fix the broken quiz questions first, and fix the other obvious issues that do not need my critical input")
+affects other side: no server, schema or function change. Separately, quiz/glossary database fixes are PASTE FILES only (Downloads/2026-12-14_QUIZ_GLOSSARY_FIXES_SQL, 318 quiz rows + 57 glossary cards + a full-stop pass), not applied; the owner pastes them. Two glossary headword renames (LUFS, Liturgical acoustics) are held because src/features/notifications/curated/*.json name those cards.
+needs: nothing
+
+
 ### 2026-12-14 12:02 · ccode · 756efb0e
 changed: Grounding + Safety labs: step-by-step guides for all 27 lessons, two audit passes, fixes (owner 2026-12-14 "go through 2x both new labs ... Write the guides for each just like we have done for compression, gate") [MD:D89] [MD:D91]
 affects other side: nothing for the backend (no server, schema or edge-function change; both labs are still web-preview harness only). For other app sessions: the shared guide host (src/features/lab/walkthrough/WalkthroughHost.tsx, new pageReveal.tsx + revealDelta.ts) and src/screens/lab/kit/PagedLab.tsx now scroll a SCROLLING lab page to each guide card; rack labs (Compression, Gate, EQ…) run none of that code. New shared helper src/screens/lab/kit/guideFinish.ts. Not seen or heard on a phone.
