@@ -61,6 +61,8 @@ const AUDIO_ROUTES = new Set<string>([
   // test/toolsEvening1_20261002 fails when a new *Lab route is left out.
   'AdvancedMixingLab', 'BeginningMixingLab', 'MasteringLab', 'DrumTuningLab',
   'DJSystemsLab', 'GameAudioLab', 'StagePlotLab',
+  // Phase 6 step 1 (2026-12-15): Grounding plays the Lesson 10 hum examples; Safety has no sound (S7) and is listed as every *Lab route is.
+  'GroundingElectricalLab', 'ProAudioSafetyLab',
   'TuningLab', 'EarTrainingLab', 'EarModule', 'AmpLab', 'AmpModule',
   'DeEsserLab', 'EnvelopeLab', 'SpeechLab', 'SmartProcessorsLab',
   'CymaticsLab', 'CymaticsModule', 'CymaticsGallery', 'CymaticsPlateStudio',

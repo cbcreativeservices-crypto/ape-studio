@@ -114,6 +114,12 @@ export function keyHere(sym: KeySymbol, source: SourceType): boolean {
  * shell distinguished): it is drawn and labeled separately.
  * VERIFY against a maker's datasheet before release (open item for the
  * checker / reviewer): one constant to change if it is mirrored.
+ * Checked 2026-12-15 (owner answer A2): this face (male, key at the top:
+ * pin 1 upper left, pin 2 upper right, pin 3 at the bottom) agrees with the
+ * common published pin-out picture of the two mating faces (one picture is
+ * on file), so nothing was changed. No dimensioned drawing from the standard
+ * or a maker was read: the key's place and the exact pin spacing stay on the
+ * electrical reviewer's list.
  */
 export const XLR_VIEW = 'MALE · PIN SIDE';
 export const XLR_PINS: readonly { pin: 1 | 2 | 3; x: number; y: number }[] = [

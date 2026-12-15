@@ -5,8 +5,9 @@
  *
  * Group C: Lesson 2 (the Daily Sound Exposure Planner) and Lesson 7 (the
  * static stability model) — Rack Unit pages that mark themselves done once
- * every quick check is right, each with its screen guide
- * (safetyScreenGuidesC.ts).
+ * every quick check is right AND the simulator has once been in the state the
+ * guide's last step asks for (owner answer D1, 2026-12-15; simGoal.ts), each
+ * with its screen guide (safetyScreenGuidesC.ts).
  */
 import type { GroupPage } from '../../grounding/pages/groupTypes';
 import { SAFETY_LESSON_02 } from '../data/lesson02';

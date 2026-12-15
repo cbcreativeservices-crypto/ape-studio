@@ -165,7 +165,10 @@ describe('4 · Modular Synth: a usable well under the tall glass', () => {
     const r = strip(read('src/screens/lab/rack/RackUnit.tsx'));
     assert.match(r, /stage\.minWell && rootH > 0 && dockH > 0 && wellChromeH > 0 \? rootH - bottom - dockH - wellChromeH - stage\.minWell : Infinity/);
     assert.match(r, /const targetH = Math\.max\(Math\.min\(declaredH, STAGE_HEIGHTS\.S\), Math\.min\(declaredH, Math\.round\(fitH\)\)\);/);
-    assert.match(r, /const c = Math\.round\(e\.nativeEvent\.layout\.y\) - glassH;/);
+    // 2026-12-15: the reading itself moved to rack/wellChrome.ts (a phone's pixel grid made it flip by one
+    // point without end); test/pass3_phoneGuide_20261215.test.ts holds that rule.
+    assert.match(r, /const c = nextWellChrome\(wellChromeH, e\.nativeEvent\.layout\.y, glassH\);/);
+    assert.match(read('src/screens/lab/rack/wellChrome.ts'), /const c = Math\.round\(wellTop\) - glassH;/);
     assert.match(read('src/screens/lab/rack/rackTypes.ts'), /minWell\?: number;/);
   });
   it('the rule, worked through: the well gets its room and the glass stays a usable display', () => {

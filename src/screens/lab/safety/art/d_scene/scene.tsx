@@ -35,7 +35,7 @@ import type { InspectEnvironment, InspectObject } from '../../labTypes';
 import { STATUS_WORDS, markerShown, objectA11yLabel, objectLetter, type InspectMode, type ObjectStatus } from '../../engine/inspection';
 import { AisleRunner, CableProtector, Console, ExitDoor, RampTop, Room, RoadCase, SMAT, SeatRow, StageDeck, TruckTop } from '../sharedA/objects';
 import { SpeakerOnStandTop } from '../sharedA/gear';
-import { BOX, SCENES, keySwatches, objectPoint, type Shape } from './geometry';
+import { BOX, ROOM_TABLE, SCENES, keySwatches, objectPoint, type Shape } from './geometry';
 import { BADGE, SPOT, spotRects } from './spots';
 
 /** The diamond "!" marker: its size, and its inset from the corner of the
@@ -114,12 +114,12 @@ function InnerRoom({ b, kind }: { b: B; kind: 'room' | 'booth' }) {
         </Group>
       ) : (
         <Group>
-          {/* the table sits toward the room's left, clear of the ceiling speaker above */}
-          <Body x={b.x + 12} y={b.y + b.h * 0.6 - 11} w={42} h={22} r={8} ramp={WOOD} />
+          {/* the table sits under the ceiling speaker, which is drawn over it (C4: geometry ROOM_TABLE) */}
+          <Body x={b.x + ROOM_TABLE.dx} y={b.y + ROOM_TABLE.dy} w={ROOM_TABLE.w} h={ROOM_TABLE.h} r={8} ramp={WOOD} />
           {[-12, 0, 12].map((dx) => (
             <Group key={dx}>
-              <RoundedRect x={b.x + 33 + dx - 4} y={b.y + b.h * 0.6 - 19} width={8} height={6} r={2} color="#3a3e48" />
-              <RoundedRect x={b.x + 33 + dx - 4} y={b.y + b.h * 0.6 + 13} width={8} height={6} r={2} color="#3a3e48" />
+              <RoundedRect x={b.x + ROOM_TABLE.dx + ROOM_TABLE.w / 2 + dx - 4} y={b.y + ROOM_TABLE.dy - 8} width={8} height={6} r={2} color="#3a3e48" />
+              <RoundedRect x={b.x + ROOM_TABLE.dx + ROOM_TABLE.w / 2 + dx - 4} y={b.y + ROOM_TABLE.dy + ROOM_TABLE.h + 2} width={8} height={6} r={2} color="#3a3e48" />
             </Group>
           ))}
         </Group>

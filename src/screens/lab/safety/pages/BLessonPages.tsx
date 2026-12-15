@@ -7,8 +7,9 @@
  *      cues show after a choice.
  *   10 ItemsFigure: eleven numbered items; tap one to open its card; its
  *      response tag shows after a choice. The contact card is stop-first.
- *   11 ErgoFigure: the workstation and the shift timeline; the break / swap
- *      slots and the driver line follow the learner's answers.
+ *   11 ErgoFigure: the workstation and the shift timeline; the display, the
+ *      controller, the break / swap slots and the driver line follow the
+ *      learner's answers (B9, 2026-12-15: each studio card draws its fix).
  *   12 FestivalFigure: the site plan, the fictional weather and the day's
  *      timeline, in array order; EARLIER / LATER step the day (nothing is
  *      timed). The heat-stroke and thunder cards are stop-first.
@@ -78,6 +79,8 @@ export const SafetyLesson11Page = makeBLessonPage({
       a11yLabel={SAFETY_LESSON_11.figure.caption}
       shiftFixed={right(answers, 's11_card_shift')}
       driverFixed={right(answers, 's11_card_driver')}
+      displayFixed={right(answers, 's11_card_display')}
+      reachFixed={right(answers, 's11_card_reach')}
     />
   ),
 });

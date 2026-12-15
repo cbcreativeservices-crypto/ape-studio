@@ -68,6 +68,8 @@ registerHooks({
 });
 
 process.env.EXPO_PUBLIC_MIKING_PREVIEW = '1';
+// The hidden Safety & Electrical subject has its own preview switch (2026-12-15).
+process.env.EXPO_PUBLIC_SAFETY_ELECTRICAL_PREVIEW = '1';
 const { LAB_CATEGORIES, categoryEntries, isMemberOnlyLabRoute } = await import('../src/screens/lab/labCatalog.ts');
 const L = await import('../src/features/intro/labTermIntros.ts');
 const intros = await import('../src/features/intro/screenIntros.ts');
@@ -113,7 +115,9 @@ describe('1. every catalog lab is mapped (wired, HOLD or none) — and nothing e
     assert.equal(all.filter(([, e]) => e.status === 'wired').length, 63); // + DJ Systems Lab (merged from dj-lab 2026-10-21)
     // [MD:D60] 2026-11-13: no live glossary row has been read for them yet, so
     // no popup until one is copied verbatim with its id.
-    assert.deepEqual(all.filter(([, e]) => e.status === 'hold').map(([k]) => k), ['GameAudioLab', 'StagePlotLab']);
+    // Phase 6 (2026-12-15, MD:D89): the two Safety & Electrical labs join them on HOLD (no glossary row chosen and
+    // copied yet, so no popup). They are catalog labs only in the preview state this file runs in.
+    assert.deepEqual(all.filter(([, e]) => e.status === 'hold').map(([k]) => k), ['GameAudioLab', 'StagePlotLab', 'ProAudioSafetyLab', 'GroundingElectricalLab']);
     assert.deepEqual(all.filter(([, e]) => e.status === 'none').map(([k]) => k), ['CalcLab']);
     assert.equal(L.wiredLabTerm(L.labTermKey('CalcLab')), null);
   });
@@ -325,7 +329,9 @@ describe('3. who sees it: everyone on a FREE lab, members only on a members-only
     const free = [...new Set(leaves.filter((l) => !isMemberOnlyLabRoute(l.route as string)).map((l) => L.labTermKey(l.route as string, l.params)))].sort();
     // The first lab of every Fundamentals category is free (D74, owner 2026-11-21); in Signal
     // that is Visual Audio Analysis (MeterLab), revised the same day from Signal Chain Builder.
-    assert.deepEqual(free, ['AmplitudeLab', 'CalcLab', 'FoundationsCourse', 'MeterLab', 'WaveLab']);
+    // + the two Safety & Electrical labs, free for everyone (Grounding D2, Safety S3; Phase 6, 2026-12-15), on HOLD: no popup.
+    assert.deepEqual(free, ['AmplitudeLab', 'CalcLab', 'FoundationsCourse', 'GroundingElectricalLab', 'MeterLab', 'ProAudioSafetyLab', 'WaveLab']);
+    for (const k of ['GroundingElectricalLab', 'ProAudioSafetyLab']) assert.equal(L.wiredLabTerm(k), null, `${k}: HOLD, no popup`);
     for (const k of ['AmplitudeLab', 'FoundationsCourse', 'MeterLab', 'WaveLab']) assert.ok(L.wiredLabTerm(k), k);
     // Its display modules are free; its module 11, Signal Detective, stays members-only.
     assert.equal(isMemberOnlyLabRoute('MeterModule', { id: 'spectrum' }), false);

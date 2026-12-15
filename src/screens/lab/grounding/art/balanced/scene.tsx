@@ -25,6 +25,7 @@ import { useStageTextScale } from '../../../rack/stageAspect';
 import { WalkAnchor } from '../../../../../features/lab/walkthrough/WalkAnchor';
 import type { SourceType } from '../../engine/differentialSignal';
 import { stageSplit, type Rect as KR } from '../keyStripA/geometry';
+import { keyLineW } from '../sharedB/textWidth';
 import { KeyStripA } from '../keyStripA/scene';
 import { BraidTube, MAT, RoundRecess, ScopeGlass, Shadow } from '../sharedB/finish';
 import { FULL_SCALE, KEY_SYMBOLS, TICK_MS, WINDOW_MS, XLR_PINS, XLR_VIEW, keyHere, type Traces } from './model';
@@ -87,7 +88,7 @@ export type BalancedStageState = {
 export function BalancedStage({ w, h, st }: { w: number; h: number; st: BalancedStageState }) {
   const ts = useStageTextScale();
   // The key scrolls sooner on a short glass: the picture keeps 70 % of its design height.
-  const L = useMemo(() => stageSplit(w, h, ts, st.keyItems.length, st.keyItems, Math.round(BOX.h * 0.7)), [w, h, ts, st.keyItems]);
+  const L = useMemo(() => stageSplit(w, h, ts, st.keyItems.length, st.keyItems, Math.round(BOX.h * 0.7), keyLineW), [w, h, ts, st.keyItems]);
   return (
     <View style={{ width: w, height: h, backgroundColor: INK.glass }}>
       <View accessible accessibilityRole="image" accessibilityLabel={st.summary} style={{ width: w, height: L.scene.h }}>

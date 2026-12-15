@@ -58,7 +58,8 @@ describe('pass-1 redo SD3 · 1. the site words say where the plan draws the thin
     const stage = rect('theater', 'stage');
     const flown = rect('theater', 'flown');
     assert.ok(flown.y + flown.h < stage.y + stage.h / 2, 'the plan draws it in the half of the stage away from the pit');
-    assert.equal(env('theater').figure.caption, 'A theater stage, wings and house seen from above, with a hanging speaker over the stage.');
+    // T6 (owner answers 2026-12-15, pinned in test/answers1215_SA_20261215.test.ts): the caption gained one sentence about the people in these places
+    assert.ok(env('theater').figure.caption.startsWith('A theater stage, wings and house seen from above, with a hanging speaker over the stage. '));
     assert.match(obj('theater', 'suspended_speaker').observe, /^A loudspeaker hangs above the stage from a pipe\./);
     assert.ok(!/front of the stage/.test(ENV_SRC.slice(ENV_SRC.indexOf("id: 'theater'"), ENV_SRC.indexOf("id: 'worship'"))));
   });
@@ -145,7 +146,7 @@ describe('pass-1 redo SD3 · 2. site wording', () => {
     const c = obj('festival', 'heat').controls.find((x) => x.id === 'rapid_cool')!;
     assert.match(c.text, /shade and cool water on the skin\. Give no drinks while they are confused\./);
     const right = item('F15').choices.find((x) => x.id === 'c_call')!;
-    assert.match(right.text, /with shade and cool water on the skin, stay with them, and give no drinks while they are confused\./);
+    assert.match(right.text, /with shade and cool water on the skin, stay with them, and give no drinks while they are confused$/); // T4 2026-12-15: no final full stop on a choice
     assert.ok(!/cool water[.,]/.test(ENV_SRC + ASSESS_SRC), 'never "cool water" alone');
   });
   it('S-TXT3-019: one name for the lane, and "forklift" is tied to "lift truck" on each screen', () => {
@@ -237,7 +238,7 @@ describe('pass-1 redo SD3 · 3. S-TXT3-029: no length cue in the final decisions
     }
   });
   it('the right answers keep every safety-critical part (none was trimmed)', () => {
-    assert.match(item('F04').choices.find((c) => c.id === 'd_mute')!.text, /^Mute the cue at once, .* with no one wearing the headphones, then bring the level back up gradually with the singer’s OK\.$/);
+    assert.match(item('F04').choices.find((c) => c.id === 'd_mute')!.text, /^Mute the cue at once, .* with no one wearing the headphones, then bring the level back up gradually with the singer’s OK$/); // T4 2026-12-15: no final full stop on a choice
     assert.match(item('F12').choices.find((c) => c.id === 'b_alarm')!.text, /^Raise the alarm, get people away from the area, and call emergency services/);
     assert.match(item('F18').choices.find((c) => c.id === 'a_call')!.text, /^Don’t touch them or the gear\. .* only once the power is confirmed off/);
   });

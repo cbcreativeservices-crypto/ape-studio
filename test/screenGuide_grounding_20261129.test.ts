@@ -71,7 +71,14 @@ const SRC_FILES = [
   'src/screens/lab/grounding/art/circuit/scene.tsx',
   'src/screens/lab/grounding/data/lesson01.ts',
 ];
-const SRC = SRC_FILES.map(code).join('\n');
+// The QUICK CHECKS are the lab's ONE copy since owner answer F4 (2026-12-15): DecisionCards.QuickChecks. A page that
+// draws it has its words (and its WalkAnchor) on screen through that copy, so the copy is read with the page.
+const QUICK_CHECKS_SRC = (() => {
+  const d = code(`src/screens/lab/grounding/pages/DecisionCards.tsx`);
+  return d.slice(d.indexOf('export function QuickChecks('), d.indexOf('export type CardAnchors'));
+})();
+const PAGE_SRC = SRC_FILES.map(code).join('\n');
+const SRC = PAGE_SRC + (PAGE_SRC.includes('<QuickChecks') ? `\n${QUICK_CHECKS_SRC}` : '');
 
 describe('1. every built page has a complete guide', () => {
   it('Lesson 1 only (the pilot builds one page) — and none for a page that does not exist', () => {
@@ -208,9 +215,14 @@ describe('6. wiring', () => {
     assert.match(S, /rack: true/);
     assert.match(S, /unitNoun="lesson"/);
   });
-  it('the harness opens it at #labpreview/GroundingElectricalLab (and nothing else routes to it yet)', () => {
+  it('the harness opens it at #labpreview/GroundingElectricalLab; since Phase 6 (2026-12-15) it also has a route and a Labs-menu row, hidden on store builds', () => {
     assert.match(read('src/dev/webPreviews.tsx'), /GroundingElectricalLab: GroundingElectricalLabScreen as ComponentType,/);
-    assert.doesNotMatch(read('src/navigation/RootNavigator.tsx'), /GroundingElectricalLab/);
+    assert.match(read('src/navigation/RootNavigator.tsx'), /<Stack\.Screen name="GroundingElectricalLab" getComponent=\{Lazy\.GroundingElectricalLab\}/);
+    const catalog = read('src/screens/lab/labCatalog.ts');
+    const gate = catalog.indexOf('...(safetyElectricalVisible()');
+    const row = catalog.indexOf("route: 'GroundingElectricalLab' as const, key: 'af_grounding_electrical'");
+    assert.ok(gate > 0 && row > gate && catalog.indexOf('\n    : []),', gate) > row, 'one row, inside the hidden-until-approved switch');
+    assert.equal(catalog.split("'GroundingElectricalLab'").length - 1, 1, 'named once');
   });
   it('the page marks itself done only when every check is right, and calls no credit yet', () => {
     const P = code('src/screens/lab/grounding/pages/Lesson01Page.tsx');
@@ -298,7 +310,9 @@ describe('8. the walk', () => {
         continue;
       }
       assert.ok((GE01_PAGE_ANCHORS as readonly string[]).includes(a), `${a} is not a page anchor`);
-      assert.ok(pageSrc.includes(`id="${a}"`) || pageSrc.includes(`'${a}'`), `${a} is not wrapped in a WalkAnchor on the page`);
+      // The checks anchor is handed to the one QUICK CHECKS, which wraps itself in it (F4, 2026-12-15).
+      const viaQuickChecks = pageSrc.includes(`anchor="${a}"`) && pageSrc.includes('<QuickChecks') && QUICK_CHECKS_SRC.includes('<WalkAnchor id={anchor} style={styles.checks}>');
+      assert.ok(pageSrc.includes(`id="${a}"`) || pageSrc.includes(`'${a}'`) || viaQuickChecks, `${a} is not wrapped in a WalkAnchor on the page`);
     }
   });
   it('every done rule names a dock control and a value it can reach', () => {

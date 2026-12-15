@@ -10,7 +10,15 @@
  * riser with two real road cases; a platform cart (deck, push bar, casters)
  * and a hand truck (frame, nose plate, wheels); the cards as printed cards
  * with a drawn carry grip and drawn casters.
+ *
+ * Built ONCE (owner answer F2, 2026-12-15; the Lesson 1 technique, code audit
+ * S-C-006): the drawing never changes, yet a tap on any card choice or quick
+ * check re-rendered the page and rebuilt all of it. Now the figure is
+ * memoised (its props are the lesson's own constants, so a tap no longer
+ * reaches it) and the scene is one element made once. Performance only:
+ * nothing drawn has changed.
  */
+import { memo } from 'react';
 import { Circle, Group, Line, LinearGradient, Path, RadialGradient, Rect, RoundedRect, vec } from '@shopify/react-native-skia';
 import { FigLabels, FigureCanvas } from '../../../grounding/pages/DecisionCards';
 import { FigWords } from '../figureWords';
@@ -199,7 +207,12 @@ function Drawing() {
   );
 }
 
-export function LoadInFigure({ keyItems, a11yLabel, cardTitles }: { keyItems: readonly string[]; a11yLabel: string; cardTitles: Readonly<Record<string, string>> }) {
+/** The static scene, made once and handed to every draw (React skips an
+ *  element it has already rendered). */
+const DRAWING = <Drawing />;
+const drawScene = () => DRAWING;
+
+export const LoadInFigure = memo(function LoadInFigure({ keyItems, a11yLabel, cardTitles }: { keyItems: readonly string[]; a11yLabel: string; cardTitles: Readonly<Record<string, string>> }) {
   const masses = ITEMS.map((it) => massOf(cardTitles[it.cardId] ?? ''));
   return (
     <FigureCanvas
@@ -209,7 +222,7 @@ export function LoadInFigure({ keyItems, a11yLabel, cardTitles }: { keyItems: re
       keyItems={keyItems}
       swatches={KEY_SWATCHES}
       a11yLabel={a11yLabel}
-      draw={() => <Drawing />}
+      draw={drawScene}
       overlay={(k) => (
         <>
           <ZoneAnchors zones={ZONES} k={k} />
@@ -221,5 +234,5 @@ export function LoadInFigure({ keyItems, a11yLabel, cardTitles }: { keyItems: re
       )}
     />
   );
-}
+});
 

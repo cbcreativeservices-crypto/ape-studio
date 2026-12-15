@@ -6,6 +6,7 @@
  */
 import { BlurMask, Circle, DashPathEffect, Group, Line, LinearGradient, Path, Rect, RoundedRect, vec } from '@shopify/react-native-skia';
 import { FigLabels, FigureCanvas } from '../../pages/DecisionCards';
+import { FigWords } from '../figureKey/figWords';
 import { INK } from '../figureKey/types';
 import { Body, Jacket, JACKET, MAT, Plate, Recess, ScopeGlass, Screw, Shadow, mkP } from '../sharedB/finish';
 import { BOX, BREAKER, CORD, FUSE, GFCI, KEY_SWATCHES, LABELS, PANELS, PATH, SPD, VERDICTS, VERDICT_H, VERDICT_Y, arrowHead, spikeWave } from './geometry';
@@ -202,7 +203,12 @@ export function ProtectionFigure({ keyItems, a11yLabel }: { keyItems: readonly s
       swatches={KEY_SWATCHES}
       a11yLabel={a11yLabel}
       draw={() => <Drawing />}
-      overlay={(k) => <FigLabels labels={LABELS} k={k} />}
+      overlay={(k) => (
+        // One spoken description per drawing (owner answer F1): the words over it are hidden from a screen reader.
+        <FigWords>
+          <FigLabels labels={LABELS} k={k} />
+        </FigWords>
+      )}
     />
   );
 }

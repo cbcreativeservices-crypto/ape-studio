@@ -43,7 +43,7 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
       ],
     },
     figure: {
-      caption: 'A control room and vocal booth seen from above, with the console, the engineer’s desk, speakers, the booth door and the control room exit.',
+      caption: 'A control room and vocal booth seen from above, with the console, the engineer’s desk, speakers, the booth door and the control room exit. The singer, the keyboard player and the engineer spend the whole session in these two rooms, so a hazard left here stays beside them for hours.',
       key: ['Console', 'Engineer’s desk and screen', 'Studio monitor speaker', 'Vocal booth door', 'Control room exit', 'Cable channel', 'Hearing protection station'],
     },
     objects: [
@@ -218,7 +218,7 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
       ],
     },
     figure: {
-      caption: 'A theater stage, wings and house seen from above, with a hanging speaker over the stage.',
+      caption: 'A theater stage, wings and house seen from above, with a hanging speaker over the stage. The cast and crew work on the stage and in the wings, and the audience fills the house, so a hazard in any of these places has people near it during the show.',
       key: ['Hanging speaker', 'Stage edge and pit', 'Wing stairs', 'House-right exit', 'Speaker stand', 'Floor monitor and vocal mic', 'Access platform zone', 'Work light'],
     },
     objects: [
@@ -381,7 +381,7 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
       ],
     },
     figure: {
-      caption: 'A sanctuary seen from above: stage, lectern, center aisle, side exit, mixing desk and storage room.',
+      caption: 'A sanctuary seen from above: stage, lectern, center aisle, side exit, mixing desk and storage room. The people who come to the service, children included, sit, walk and leave through this room, and most of them will not know where the equipment is.',
       key: ['Stage and lectern', 'Center aisle (step-free route)', 'Side exit door', 'Mixing desk', 'Children’s area speaker', 'Storage room and dolly', 'Wall cable channel'],
     },
     objects: [
@@ -470,7 +470,8 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
           { id: 'skip', text: 'Skip it; the regular volunteers know the building.', level: 'administrative', valid: false, why: 'New volunteers do not, and even regulars need to know who leads and where the AED is.' },
         ],
         debrief: 'Know the emergency plan before you need it. A short briefing covers exits, assembly point, first aid, AED, how to call for help and who leads.',
-        at: { x: 0.14, y: 0.3 },
+        // owner answer A6 (2026-12-15): it stood at y 0.3, where its badge (A) touched the cable channel's badge (D) on a 320-wide phone
+        at: { x: 0.14, y: 0.25 },
       },
       {
         id: 'coffee_desk',
@@ -557,7 +558,7 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
       ],
     },
     figure: {
-      caption: 'A hotel ballroom seen from above: stage and lectern, seating, center aisle, registration line, rear exit behind a drape, and the service corridor ramp.',
+      caption: 'A hotel ballroom seen from above: stage and lectern, seating, center aisle, registration line, rear exit behind a drape, and the service corridor ramp. Guests line up at registration, walk the center aisle and sit near the stage, and they will not be looking for equipment or cables.',
       key: ['Stage and lectern', 'Main speakers', 'Center aisle', 'Rear exit (behind drape)', 'Registration line', 'Service ramp and rack', 'Wall power panel', 'Cable protector'],
     },
     objects: [
@@ -719,7 +720,7 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
       ],
     },
     figure: {
-      caption: 'An outdoor stage seen from above: front of house (FOH, the mix position facing the stage), the delay-speaker tower (extra speakers farther back that reach the rear of the crowd), the power box, the catering tent, the shelter building and the rest area.',
+      caption: 'An outdoor stage seen from above: front of house (FOH, the mix position facing the stage), the delay-speaker tower (extra speakers farther back that reach the rear of the crowd), the power box, the catering tent, the shelter building and the rest area. The crew and the crowd are outdoors here, so a change in the weather reaches every person on this plan at once.',
       key: ['Stage and roof', 'Front of house with wind readout', 'Delay-speaker tower', 'Power distribution box', 'Catering tent (open-sided)', 'Shelter building (enclosed)', 'Shaded rest area', 'Storm direction'],
     },
     objects: [
@@ -882,7 +883,7 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
       ],
     },
     figure: {
-      caption: 'A spare room set up for podcasting, seen from above: desk, couch, doorway and power strips under the desk.',
+      caption: 'A spare room set up for podcasting, seen from above: desk, couch, doorway and power strips under the desk. This is also someone’s home, so a hazard left in this room stays with the people who live here after the recording ends.',
       key: ['Desk with interface and mics', 'Power strips under the desk', 'Couch', 'Doorway to the hall', 'Battery charging spot', 'Laptop and adapter'],
     },
     objects: [
@@ -1043,7 +1044,7 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
       ],
     },
     figure: {
-      caption: 'An office floor under fit-out seen from above: corridor, meeting room, a technician on a platform, the stock pile and the holding area.',
+      caption: 'An office floor being fitted out, seen from above: corridor, meeting room, a platform with overhead work under way, the stock pile and the holding area. Other workers and office staff walk the corridor while the installation goes on, so the crew’s work area is also their walking route.',
       key: ['Corridor', 'Meeting room ceiling speaker', 'Platform with overhead work', 'Stepladder', 'Wall electrical box', 'Stock pile', 'Holding area (tagged items)', 'Storage cabinet'],
     },
     objects: [
@@ -1203,7 +1204,7 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
       ],
     },
     figure: {
-      caption: 'A loading dock seen from above: stage door, pedestrian lane, lift-truck lane, ramp, dock edge and trailer.',
+      caption: 'A loading dock seen from above: stage door, pedestrian lane, lift-truck lane, ramp, dock edge and trailer. People on foot share this dock with moving vehicles and heavy rolling cases at the end of a long day, when everyone is tired.',
       key: ['Stage door', 'Pedestrian lane', 'Lift-truck lane', 'Loading ramp', 'Dock edge and plate', 'Trailer', 'Staging area', 'Van'],
     },
     objects: [

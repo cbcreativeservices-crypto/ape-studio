@@ -131,6 +131,12 @@ export function placeCard(i: {
   minH?: number;
   /** The compact card's height for this DO (compactHeight). */
   compactH?: number;
+  /** The primary spot is TALLER THAN THE SCREEN of a scrolling page (revealDelta.ts tallerThanScreen; owner
+   *  2026-12-15, E6): the card goes in the free band that ends at the primary's TOP when one holds the card, so
+   *  the page can show the card with the part's top under it (under a tall part only its foot could show with
+   *  the card). No such band: placed as always. Missing or false (every rack page, every part that fits on
+   *  screen): placement is exactly as before. */
+  above?: boolean;
 }): CardSlot {
   const lo = Math.max(0, i.topLimit + CARD_GAP);
   const hi = Math.min(i.H, i.bottomLimit - CARD_GAP);
@@ -158,6 +164,11 @@ export function placeCard(i: {
     if (!ok.length) return null;
     const p = i.primary;
     if (!p) return ok.sort((x, y) => y[1] - y[0] - (x[1] - x[0]))[0];
+    // A primary taller than the screen (`above`): the band that ends at its top, the nearest one first.
+    if (i.above) {
+      const up = ok.filter(([, b]) => b <= p.y + 0.5);
+      if (up.length) return up.sort((x, y) => y[1] - x[1])[0];
+    }
     // The band closest to the primary spot.
     const dist = ([a, b]: [number, number]) => (b <= p.y ? p.y - b : a >= p.y + p.h ? a - (p.y + p.h) : 0);
     return ok.sort((x, y) => dist(x) - dist(y) || y[1] - y[0] - (x[1] - x[0]))[0];

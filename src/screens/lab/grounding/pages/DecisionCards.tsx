@@ -10,7 +10,16 @@
  *                    inside one frame), TRY IT (the lesson's cards), QUICK
  *                    CHECKS, takeaway, glossary words, MORE DETAIL (closed).
  *                    Marks the page done once every quick check is answered
- *                    correctly (the lab's HANDS_ON rule, as on Lesson 1).
+ *                    correctly (the lab's rule for a card lesson). A page that
+ *                    keeps its work for the visit hands the answers in
+ *                    (`checkAnswers`, Safety Lesson 15); without it the frame
+ *                    keeps its own, exactly as before.
+ *   QuickChecks      the QUICK CHECKS of EVERY lesson: the one copy (owner
+ *                    answer F4, 2026-12-15). Lesson 1, groups A and B and the
+ *                    card lessons all draw it; nobody keeps a copy of its own.
+ *                    `goalLeft`: the one line a simulator lesson shows under
+ *                    the checks while its hands-on step is still to do (owner
+ *                    answers D1 + D5; handsOnGoal.ts, useGoalReached.ts).
  *   FigureCanvas     a Skia drawing in design units, scaled to the column;
  *                    its words are React Native Text laid over it (≥ 9 pt);
  *                    its KEY (exactly the lesson's figure.key) sits inside the
@@ -40,6 +49,7 @@ import { WalkAnchor } from '../../../../features/lab/walkthrough/WalkAnchor';
 import type { PageCtx } from '../../kit/PagedLab';
 import type { Choice, DecisionCard, LessonDef, QuickCheck } from '../labTypes';
 import type { FigLabel, KeySwatch } from '../art/figureKey/types';
+import { SWATCH_W, swatchColumn } from '../art/figureKey/swatchColumn';
 
 export type { FigLabel };
 import { cardAnchor, choicesAnchor, entryAnchor, type PickLayout, type StackLayout } from './cardWalk';
@@ -69,19 +79,25 @@ export function CardLessonFrame({
   checksAnchor,
   figure,
   afterCaption,
+  checkAnswers,
   children,
 }: {
   lesson: LessonDef;
   ctx: PageCtx;
   checksAnchor: AnchorName;
   figure: ReactNode;
+  /** The quick-check answers and their pick, when the PAGE keeps them (Safety Lesson 15 keeps its work for the
+   *  visit, owner answers F3 + B6: the three checks come back marked after a lesson link and back). Left out,
+   *  the frame keeps its own answers, as it always has. */
+  checkAnswers?: readonly [Answers, (qid: string, cid: string) => void];
   /** Drawn in THE DRAWING after the caption, so the caption stays directly under the drawing it describes
    *  (Lesson 9: the card of a route opened on the stage plan; pass-1 redo 2026-12-14, G-CODE-005). */
   afterCaption?: ReactNode;
   children: ReactNode;
 }) {
   const L = lesson;
-  const [answers, pick] = useAnswers();
+  const own = useAnswers();
+  const [answers, pick] = checkAnswers ?? own;
   const allRight = L.checks.every((q) => (answers[q.id] ?? []).includes(q.correctId));
   useEffect(() => {
     if (allRight && !ctx.isDone) ctx.markDone();
@@ -115,13 +131,7 @@ export function CardLessonFrame({
         {children}
       </Section>
 
-      <WalkAnchor id={checksAnchor} style={styles.checks}>
-        <Text style={styles.sectionHead}>QUICK CHECKS</Text>
-        {L.checks.map((q, i) => (
-          <CheckCard key={q.id} n={i + 1} q={q} tried={answers[q.id] ?? []} onPick={(id) => pick(q.id, id)} />
-        ))}
-        {allRight ? <Text style={styles.allRight}>✓ Every quick check is answered correctly.</Text> : null}
-      </WalkAnchor>
+      <QuickChecks checks={L.checks} anchor={checksAnchor} answers={answers} allRight={allRight} onPick={pick} />
 
       <View style={styles.takeaway}>
         <Text style={styles.takeHead}>TAKEAWAY</Text>
@@ -187,7 +197,8 @@ function ChoiceList({
               disabled={closed}
               accessibilityRole="button"
               accessibilityState={{ selected: last === c.id, disabled: closed }}
-              accessibilityLabel={`${c.text}${closed ? '. Closed until you choose to stop and escalate.' : picked ? (isRightChoice ? '. Correct.' : stop ? '. Stop work: a safety failure.' : '. Not quite.') : ''}`}
+              // The choice's own full stop is dropped before the label's ending, so a screen reader never reads ".." (Lesson 1's copy did this; the other copies did not).
+              accessibilityLabel={`${c.text.replace(/\.$/, '')}${closed ? '. Closed until you choose to stop and escalate.' : picked ? (isRightChoice ? '. Correct.' : stop ? '. Stop work: a safety failure.' : '. Not quite.') : ''}`}
               style={({ pressed }) => [
                 styles.choice,
                 tone === 'right' && styles.choiceRight,
@@ -228,8 +239,52 @@ function ChoiceList({
   );
 }
 
-/** One quick check (scored by choice id; never locks). */
-function CheckCard({ n, q, tried, onPick }: { n: number; q: QuickCheck; tried: readonly string[]; onPick: (id: string) => void }) {
+/* ── quick checks: THE ONE COPY (owner answer F4, 2026-12-15) ─────────────
+ * Lesson 1 (Lesson01Page), group A (lessonPartsA), group B (groupBParts) and
+ * the card lessons (CardLessonFrame above) all draw their QUICK CHECKS with
+ * this. There were four copies, and they had drifted: two bugs came from that
+ * (audit pass 2: G2-006, "Correct. Right."; G2-008, a dangerous answer shown
+ * as an ordinary "Not quite."). Both fixes live in ChoiceList above, once. The
+ * page owns the answers (it marks itself done from them) and hands them in. */
+
+/** QUICK CHECKS: the section head, one CheckCard per question, and the line
+ *  that says every one is right. `anchor` is the lesson's own walk anchor. */
+export function QuickChecks({
+  checks,
+  anchor,
+  answers,
+  allRight,
+  onPick,
+  goalLeft,
+}: {
+  checks: readonly QuickCheck[];
+  anchor: AnchorName;
+  answers: Answers;
+  allRight: boolean;
+  onPick: (qid: string, cid: string) => void;
+  /** A simulator lesson's hands-on step still to do, in the guide's own words (handsOnGoal.ts goalLine);
+   *  null or left out = nothing more. Shown once every check is right. */
+  goalLeft?: string | null;
+}) {
+  return (
+    <WalkAnchor id={anchor} style={styles.checks}>
+      <Text style={styles.sectionHead}>QUICK CHECKS</Text>
+      {checks.map((q, i) => (
+        <CheckCard key={q.id} n={i + 1} q={q} tried={answers[q.id] ?? []} onPick={(id) => onPick(q.id, id)} />
+      ))}
+      {allRight ? <Text style={styles.allRight}>✓ Every quick check is answered correctly.</Text> : null}
+      {allRight && goalLeft ? <Text style={styles.goalLeft}>{goalLeft}</Text> : null}
+    </WalkAnchor>
+  );
+}
+
+/** One quick check. Choices are scored by id. Every choice picked shows its
+ *  "why"; a wrong pick explains and the question stays open (never locks);
+ *  once the right one is picked, every choice's "why" shows.
+ *  EXPORTED: the Safety lab (safety/pages/groupCParts) and the Electronics
+ *  Workbench (electronics/pages/lessonParts) draw their own QUICK CHECKS
+ *  section around this card, importing it through lessonPartsA. */
+export function CheckCard({ n, q, tried, onPick }: { n: number; q: QuickCheck; tried: readonly string[]; onPick: (id: string) => void }) {
   const right = tried.includes(q.correctId);
   return (
     <View style={[styles.check, right && styles.checkRight]}>
@@ -296,7 +351,7 @@ export function DecisionCardView({
             <StopGlyph size={18} />
             <Text style={styles.bannerHead}>STOP-WORK DECISION</Text>
           </View>
-          <Text style={styles.bannerText}>A wrong answer here is a safety failure. Each choice is explained, not just marked.</Text>
+          <Text style={styles.bannerText}>A wrong answer here is a safety failure.</Text>
         </Anchored>
       ) : null}
       <Text style={styles.cardTitle}>{right ? `✓ ${card.title}` : card.title}</Text>
@@ -615,12 +670,15 @@ export function FigureCanvas({
 
 /** The KEY: every line of the lesson's figure.key, in order, with its swatch. */
 export function KeyPanel({ items, swatches }: { items: readonly string[]; swatches: readonly KeySwatch[] }) {
+  // A word swatch is never cut: the column is as wide as this key's widest word (art/figureKey/swatchColumn.ts).
+  const col = swatchColumn(swatches);
+  const wide = col > SWATCH_W ? { width: col } : null;
   return (
     <View style={styles.key} accessible accessibilityRole="text" accessibilityLabel={`Key: ${items.join('; ')}.`}>
       <Text style={styles.keyHead}>KEY</Text>
       {items.map((t, i) => (
         <View key={i} style={styles.keyRow}>
-          <View style={styles.swatchBox}>{swatches[i] ? <Swatch s={swatches[i]} /> : null}</View>
+          <View style={[styles.swatchBox, wide]}>{swatches[i] ? <Swatch s={swatches[i]} /> : null}</View>
           <Text style={styles.keyText}>{t}</Text>
         </View>
       ))}
@@ -850,6 +908,8 @@ export const cardStyles = StyleSheet.create({
   closedNote: { color: '#ffb3a8', fontFamily: fonts.barlowMedium, fontSize: 13, lineHeight: 18 },
   tryAgain: { color: colors.orange, fontFamily: fonts.barlowMedium, fontSize: 13, lineHeight: 18 },
   allRight: { color: colors.green, fontFamily: fonts.barlowSemiBold, fontSize: 14, lineHeight: 20 },
+  // the hands-on step still to do: the same ink and size as the Safety lab's line (safety/pages/groupCParts goalLeft)
+  goalLeft: { color: colors.amber, fontFamily: fonts.barlowMedium, fontSize: 13.5, lineHeight: 19 },
   takeaway: { borderLeftWidth: 3, borderLeftColor: colors.amber, paddingLeft: 11, paddingVertical: 2, gap: 4 },
   takeHead: { color: colors.amber, fontFamily: fonts.oswaldMedium, fontSize: 12, letterSpacing: 1.6 },
   takeText: { color: colors.textPrimary, fontFamily: fonts.barlowSemiBold, fontSize: 15, lineHeight: 22 },

@@ -3,8 +3,10 @@
  * (second run), fixer FG-B: Lessons 5 to 8 and the Lesson 7 drawing.
  * Findings: PASS2B_G2-B.
  *
- *   G2-B-001   Lesson 8 "Susceptible system": the caption says the drawing
- *              shows the outside wiring only (words only; the redraw is held);
+ *   G2-B-001   Lesson 8 "Susceptible system": the caption says what the drawing
+ *              shows. Until 2026-12-15 that was "the outside wiring only"; the
+ *              owner's answer C5 then drew pin 1 into an AUDIO CIRCUIT box, so
+ *              the caption now names that box (the old sentence had become false);
  *   G2-B-002   Lesson 6 guide step 2: NOTICE names the RESIDUAL readout, not
  *              a change on the output trace;
  *   G2-B-003   Lesson 5 guide steps 2 and 3 light their own card only;
@@ -144,9 +146,10 @@ describe('Grounding pass 2 (second run), Lesson 7', () => {
 });
 
 describe('Grounding pass 2 (second run), Lesson 8', () => {
-  it('G2-B-001: “Susceptible system” says the drawing does not show the difference', () => {
+  it('G2-B-001: “Susceptible system” says what the drawing shows (pin 1 into the AUDIO CIRCUIT box, owner answer C5)', () => {
     const c: string = stateOf(8, 's2_susceptible').caption;
-    has(c, 'so shield current gets into the audio. The drawing shows the outside wiring only, so it looks the same as on “Healthy balanced system”. Modeled hum: audible,', 'L8 s2_susceptible');
+    has(c, 'so shield current gets into the audio. The drawing shows pin 1 running into the AUDIO CIRCUIT box inside the powered speaker. On “Healthy balanced system” pin 1 goes straight to the chassis. Modeled hum: audible,', 'L8 s2_susceptible');
+    assert.ok(!c.includes('looks the same as on'), 'the old sentence is false since the C5 redraw');
     // The scenario it names is a real choice, by its own label.
     assert.ok(L[8].interaction.states.some((s: AnyRec) => s.label === 'Healthy balanced system'));
   });

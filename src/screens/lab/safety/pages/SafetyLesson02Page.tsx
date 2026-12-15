@@ -15,7 +15,9 @@
  *
  * A recommended occupational exposure model, not a legal compliance meter;
  * the drawing's banner says so once. No sound on this page. Progress: local
- * only; the page marks itself done once every quick check is right.
+ * only; the page marks itself done once every quick check is right AND the
+ * planner has once been in the state the guide's last step asks for (owner
+ * answer D1, 2026-12-15; pages/simGoal.ts).
  */
 import { useMemo, useState } from 'react';
 import { StyleSheet, Text, View, useWindowDimensions } from 'react-native';
@@ -36,8 +38,9 @@ import {
   addPreset, clearAll, distanceOf, hasBreak, laneOf, removeSelected, select, selectedSeg, setHours, setLevel, setMeasured, stepAt, toSegments, toggleBreak,
   type DistanceId, type Plan,
 } from '../art/c_exposure/model';
-import { NowBoxC, SafetyLessonEnd, SafetyReading, Section, partStyles, useSafetyChecks } from './groupCParts';
+import { NowBoxC, SafetyLessonEnd, SafetyReading, Section, partStyles, useSafetyChecks, useSimGoal } from './groupCParts';
 import { SAFETY_WALKS } from './safetyGuides';
+import { simGoalLine } from './simGoal';
 
 type Sim = Extract<Interaction, { kind: 'simulator' }>;
 const L = SAFETY_LESSON_02;
@@ -270,7 +273,8 @@ export function SafetyLesson02Page({ ctx, walkHost = false }: { ctx: PageCtx; wa
   );
   const walk: WalkBinding = { walk: WALK, state: walkState, setters: walkSetters };
 
-  const { answers, allRight, pick } = useSafetyChecks(L, ctx);
+  const goalReached = useSimGoal(WALK, walkState);
+  const { answers, allRight, pick } = useSafetyChecks(L, ctx, goalReached);
   const named: SimState[] = stateId && STATE[stateId] ? [STATE[stateId]] : [];
   // Over 100% always warns: a named state with no warning of its own (a quiet
   // break added to a loud day), any free-play day, and a PARTIAL day whose
@@ -286,7 +290,10 @@ export function SafetyLesson02Page({ ctx, walkHost = false }: { ctx: PageCtx; wa
             id: 'over_100',
             label: 'Over the recommended daily dose',
             caption: named.length ? '' : dayLine(dose),
-            alert: dose.partial
+            // `dose.ok` narrows the result to a counted day before `.partial` is
+            // read (a refused day has no `partial`). It is always true here:
+            // overPct is a number only for a counted day.
+            alert: dose.ok && dose.partial
               ? `The measured segments alone exceed the recommended daily dose (${overWord}). Lower the level, shorten the time, or both.`
               : `Recommended daily dose exceeded (${overWord}). Lower the level, shorten the time, or both.`,
           },
@@ -330,7 +337,7 @@ export function SafetyLesson02Page({ ctx, walkHost = false }: { ctx: PageCtx; wa
             {dose.ok && dose.segments.length ? <Text style={styles.total}>{`TOTAL ${fmtPct(dose.totalPct)}${dose.partial ? ' · PARTIAL' : ''}. Below 100% never means harmless.`}</Text> : null}
           </Section>
           <SafetyReading L={L} intro={SIM.intro} controls={SIM.controls} />
-          <SafetyLessonEnd L={L} anchor="sa.02.checks" answers={answers} allRight={allRight} onPick={pick} />
+          <SafetyLessonEnd L={L} anchor="sa.02.checks" answers={answers} allRight={allRight} onPick={pick} goalLeft={goalReached || ctx.isDone ? null : simGoalLine(WALK, walkState)} />
         </View>
       </RackUnit>
       {walkHost ? <WalkthroughHost binding={walk} /> : null}

@@ -46,6 +46,11 @@ export const XLR_PIN_ROLE: Readonly<Record<PinNo, string>> = {
  * image (pin 2 upper left, pin 1 upper right), because the two faces meet
  * face to face. src 'xlr.face' — TO VERIFY against a connector maker's
  * mating-face drawing before release (charter §4).
+ * Checked 2026-12-15 (owner answer A2): both faces as drawn agree with the
+ * common published pin-out picture of the two mating faces (one picture is
+ * on file), so nothing was changed. No dimensioned drawing from the standard
+ * or a maker was read: the key's place and the exact pin spacing stay on the
+ * electrical reviewer's list.
  */
 export const MALE_FACE: Readonly<Record<PinNo, { x: number; y: number }>> = {
   1: { x: -0.47, y: -0.27 },

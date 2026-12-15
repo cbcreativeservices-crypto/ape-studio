@@ -19,11 +19,14 @@
  * the part of the page that is on screen, and holds the scroll while it is up.
  */
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
-import { StyleSheet, View } from 'react-native';
-import { measureView } from '../screenGuide/guideRegions';
+import { StyleSheet, useWindowDimensions, View } from 'react-native';
+import { GuideRegionScope, measureView } from '../screenGuide/guideRegions';
 import { REVEAL_MARGIN, REVEAL_RETRIES, REVEAL_RETRY_MS, revealDelta, revealLook, revealStep, type Span } from './revealDelta';
+import { revealChased } from './revealDelta';
+import { tallerThanScreen } from './revealDelta';
 
-export { REVEAL_MARGIN, REVEAL_RETRIES, REVEAL_RETRY_MS, revealDelta, revealLook, revealStep, type Span };
+export { REVEAL_MARGIN, REVEAL_RETRIES, REVEAL_RETRY_MS, revealChased, revealDelta, revealLook, revealStep, type Span };
+export { tallerThanScreen };
 
 
 export type WalkRevealApi = {
@@ -47,7 +50,19 @@ export type WalkRevealApi = {
 };
 
 const Ctx = createContext<WalkRevealApi | null>(null);
-export const WalkRevealProvider = Ctx.Provider;
+/**
+ * The page that owns the scroller wraps its content in this. It also marks the
+ * content as ONE page for the guide's regions (guideRegions.ts GuideRegionScope):
+ * the guide on this page is answered only by views inside it, never by the
+ * rack of a screen left mounted underneath.
+ */
+export function WalkRevealProvider({ value, children }: { value: WalkRevealApi; children: ReactNode }) {
+  return (
+    <Ctx.Provider value={value}>
+      <GuideRegionScope.Provider value={value}>{children}</GuideRegionScope.Provider>
+    </Ctx.Provider>
+  );
+}
 
 /**
  * The parts of the screen that are NOT in a scrolling page's content: the
@@ -76,6 +91,35 @@ export function useWalkRevealAttach(): boolean {
   const api = useContext(Ctx);
   useEffect(() => api?.attach(), [api]);
   return api != null;
+}
+
+/**
+ * How tall the part of the page that is ON SCREEN is (the scroller's own frame, `viewport`), or null: with no
+ * provider (every rack page, LabShell) and until it is measured. Read when the host mounts and when the window
+ * changes size, never while the page scrolls.
+ *
+ * The host uses it for one thing (owner 2026-12-15, E6): to know that the part a card is about is TALLER THAN
+ * THE SCREEN (revealDelta.ts tallerThanScreen), so that card is placed above the part and the page shows the
+ * part's top. A re-reading within 1 pt keeps the value held (a phone's pixel grid can return 705 and 706 for
+ * the same frame).
+ */
+export function useWalkPageHeight(): number | null {
+  const api = useContext(Ctx);
+  const win = useWindowDimensions();
+  const [h, setH] = useState<number | null>(null);
+  useEffect(() => {
+    if (!api) return undefined;
+    let live = true;
+    void api.viewport().then((v) => {
+      if (!live || !v) return;
+      const now = v.bottom - v.top;
+      setH((was) => (was != null && Math.abs(was - now) <= 1 ? was : now));
+    });
+    return () => {
+      live = false;
+    };
+  }, [api, win.width, win.height]);
+  return api ? h : null;
 }
 
 /**
@@ -109,18 +153,32 @@ export function RevealCard({
   const my = must?.y ?? null;
   const mh = must?.h ?? null;
   const seen = useRef<{ key: string; since: number } | null>(null);
+  // Where this card was at the last look, and whether it was found FOLLOWING THE SCREEN (revealDelta.ts
+  // revealChased): such a card asks for no more scrolls. Both are forgotten when the card changes.
+  const lastLook = useRef<{ key: string | undefined; at: number; top: number } | null>(null);
+  const chased = useRef<{ key: string | undefined } | null>(null);
   useEffect(() => {
     if (!api || !ready) return undefined;
     let live = true;
     const first = revealLook(seen.current, card, Date.now());
     const since = first.since;
     seen.current = card != null ? { key: card, since } : null;
+    const key = card;
+    if (lastLook.current && lastLook.current.key !== key) lastLook.current = null;
+    if (chased.current && chased.current.key !== key) chased.current = null;
     const timers: ReturnType<typeof setTimeout>[] = [];
     const look = (later: boolean, tries: number) => {
       const from = api.position();
       void Promise.all([measureView(cardRef), measureView(rootRef)])
         .then(([card, root]) => {
           if (!live || !card) return 'done' as const;
+          if (chased.current) return 'done' as const;
+          const now = { at: from, top: card.y };
+          if (revealChased(lastLook.current, now)) {
+            chased.current = { key };
+            return 'done' as const;
+          }
+          lastLook.current = { key, ...now };
           return api.reveal(
             { top: card.y, bottom: card.y + card.h },
             root && fy != null && fh != null ? { top: root.y + fy, bottom: root.y + fy + fh } : null,

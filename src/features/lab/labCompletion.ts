@@ -40,6 +40,8 @@ import { PATCHBAY_UNITS } from '../../screens/lab/patchbay/units';
 import { CONNECTOR_SELECT_UNITS } from '../../screens/lab/connectorselect/units';
 import { FOUNDATIONS_UNITS } from '../../screens/lab/foundations/units';
 import { MIC_PRINCIPLES_UNITS, SPEAKER_COVERAGE_UNITS } from '../../screens/lab/micspeaker/units';
+import { GROUNDING_CREDIT_UNITS } from '../../screens/lab/grounding/units';
+import { SAFETY_CREDIT_UNITS } from '../../screens/lab/safety/units';
 import { noteHighValueEvent } from '../review/reviewPrompt';
 
 const STORAGE_KEY = 'ape:labProgress';
@@ -77,7 +79,17 @@ export type LabKey =
   // fundamentals-container ruling). Its seed,
   // docs/APE_CONNECTOR_SELECT_SEED_2026_09_11.sql, WAS RUN: live row dated
   // 2026-09-11 (checked 2026-10-27).
-  | 'af_connector_select';
+  | 'af_connector_select'
+  // Safety & Electrical (Phase 6, owner's go 2026-12-15, must-do D89): the
+  // Pro Audio Safety Lab (decision S1) and Grounding & Electrical
+  // Fundamentals (decision D12). NEITHER HAS A SERVER ROW YET: the seeds
+  // docs/APE_PRO_AUDIO_SAFETY_LAB_SEED_2026_12_15.sql and
+  // docs/APE_GROUNDING_ELECTRICAL_LAB_SEED_2026_12_15.sql are WRITTEN, NOT
+  // RUN (Comp A, on the owner's go). Until a row exists mark_lab_complete
+  // answers lab_not_found, and fireCompleteOnce keeps the finished lab unsent
+  // and retries it (next unit, next boot, next sign-in). Never dropped.
+  | 'af_pro_audio_safety'
+  | 'af_grounding_electrical';
 
 /** The explicit-review unit (read-through / sandbox labs) and the challenge-pass
  *  unit (Signal Detective) — named so the wiring and the spec can't drift. */
@@ -124,6 +136,12 @@ export const LAB_UNITS: Partial<Record<LabKey, readonly string[]>> = {
   af_foundations: FOUNDATIONS_UNITS,
   af_mic_principles: MIC_PRINCIPLES_UNITS,
   af_speaker_coverage: SPEAKER_COVERAGE_UNITS,
+  // Safety & Electrical (Phase 6, 2026-12-15): one unit per counted PagedLab
+  // page. Safety = p1..p15 + p18 (reference pages 16 and 17 are not units);
+  // Grounding = p1..p13. STATIC for offline retryUnsent; each screen
+  // dev-checks its count against its real page array.
+  af_pro_audio_safety: SAFETY_CREDIT_UNITS,
+  af_grounding_electrical: GROUNDING_CREDIT_UNITS,
 };
 
 // ── the stored record, on the house safe store ──────────────────────────────

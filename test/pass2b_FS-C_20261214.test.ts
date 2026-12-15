@@ -62,7 +62,8 @@ const LINES: readonly [string, number, string, string][] = [
   ['S2-C-002', 11, "'Home is a three-hour drive away, and the team wants to leave now.',", 'The next venue is three hours away'],
   ['S2-C-002', 11, 'and home is a three-hour drive away.', 'and the next venue is three hours away.'],
   ['S2-C-003', 12, "'Thunder rumbles in the distance. No rain is falling yet.',", 'The sky overhead still looks clear'],
-  ['S2-C-004', 11, "a shift timeline from load-in to the drive home, with places for breaks, role swaps and the transport plan.',", 'the transport plan marked'],
+  // T6 (owner answers 2026-12-15, pinned in test/answers1215_SA_20261215.test.ts): one sentence about people follows these words
+  ['S2-C-004', 11, "a shift timeline from load-in to the drive home, with places for breaks, role swaps and the transport plan. A setup that fits the person,", 'the transport plan marked'],
   ['S2-C-005', 11, "They fill in as you answer the shift cards correctly.',", 'as you answer the shift cards.'],
   ['S2-C-006', 11, "notice: 'On this card, the schedule has no planned breaks, and the same two people do all the heavy handling.',", "notice: 'The schedule has no planned breaks"],
   ['S2-C-006', 11, "notice: 'On this card, the driver has been awake for twenty hours, and home is a three-hour drive away.',", "notice: 'The driver has been awake"],
@@ -127,7 +128,7 @@ describe('pass 2 again · FS-C · the words against the screen', () => {
   });
 
   it('S2-C-004 · -005: before the shift cards are answered correctly the timeline has places, not marks', () => {
-    assert.match(lesson(11).figure.caption, /with places for breaks, role swaps and the transport plan\.$/);
+    assert.match(lesson(11).figure.caption, /with places for breaks, role swaps and the transport plan\. A setup that fits the person, and a shift with planned breaks, mean less strain and fewer tired mistakes\.$/);
     assert.match(tour(11, 't_timeline').says, / They fill in as you answer the shift cards correctly\.$/);
     // the slots and the driver line change only on the right answer
     const P = read(`${SP}pages/BLessonPages.tsx`);

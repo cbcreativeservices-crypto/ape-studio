@@ -22,7 +22,8 @@ export const REVEAL_MARGIN = 12;
  *      when it is above the card; when it is below, the card's first lines
  *      lead and the thing to tap shows as far as the room allows.
  *   3. `focus` (the part the card lights) comes too when there is room, else
- *      the nearest part of it.
+ *      the nearest part of it. A part TALLER THAN THE SCREEN (`tallerThanScreen`,
+ *      below) has its card placed ABOVE it, so the nearest part is its TOP.
  */
 export function revealDelta(view: Span, card: Span, focus: Span | null, must: Span | null = null, margin: number = REVEAL_MARGIN): number {
   const top = view.top + margin;
@@ -51,6 +52,24 @@ export function revealDelta(view: Span, card: Span, focus: Span | null, must: Sp
   return 0;
 }
 
+/**
+ * Whether a part is TALLER THAN THE SCREEN: it cannot show whole in the room
+ * `revealDelta` has (`viewH`, the height of the page that is on screen, less
+ * the margin at each edge). Not measured yet, or no scrolling page: false.
+ *
+ * Owner 2026-12-15 (E6, "Yes: show the top of a tall part"). Seen on Grounding
+ * Lesson 5: the INSPECTION CARDS part is 3,450 pt tall, its card was placed
+ * under it, and the page could only show the card with the part's FOOT (the
+ * last of the seven cards). The card about such a part now goes ABOVE it
+ * (layout.ts placeCard `above`), and rule 3 of `revealDelta` then shows the
+ * card with the part's TOP under it. A part that fits on screen is placed and
+ * shown exactly as before.
+ */
+export function tallerThanScreen(partH: number, viewH: number | null | undefined, margin: number = REVEAL_MARGIN): boolean {
+  if (viewH == null || !(viewH > 0) || !(partH > 0)) return false;
+  return partH > viewH - 2 * margin;
+}
+
 /** A look that found the page moving looks again this much later… */
 export const REVEAL_RETRY_MS = 120;
 /** …at most this many times (about a second and a half: longer than any glide). */
@@ -69,6 +88,31 @@ export const REVEAL_RETRIES = 12;
 export function revealLook(seen: { key: string; since: number } | null, key: string | undefined, now: number): { later: boolean; since: number } {
   if (key != null && seen != null && seen.key === key) return { later: true, since: seen.since };
   return { later: false, since: now };
+}
+
+/** The page has moved at least this far between two looks at the same card… */
+export const REVEAL_CHASE_MOVED = 16;
+/** …and the card is within this much of where it was ON SCREEN. */
+export const REVEAL_CHASE_STILL = 4;
+
+/**
+ * Whether the card FOLLOWS THE SCREEN: between two looks at the same card the
+ * page moved (`at` = the page's scroll position at each look) and the card is
+ * still at the same place on screen (`top` = its top in the window).
+ *
+ * A card that is part of the page moves up the screen by exactly what the page
+ * scrolls down. One that stays put was placed again, further down the page, by
+ * something that follows the screen; scrolling can never bring it into view,
+ * and each try moves it on. Seen on a Pixel 7 Pro, 2026-12-15 (Safety Lessons
+ * 1 and 15 opened over the Grounding lab): the page went down 206 pt at every
+ * look, to its end, jumped to the top and began again, and START was out of
+ * reach. The cause is closed at its source (guideRegions.ts GuideRegionScope);
+ * this is the rule that ends any such chase after ONE scroll: the page is left
+ * where it is and that card asks for no more scrolls.
+ */
+export function revealChased(last: { at: number; top: number } | null, now: { at: number; top: number }): boolean {
+  if (!last) return false;
+  return Math.abs(now.at - last.at) >= REVEAL_CHASE_MOVED && Math.abs(now.top - last.top) < REVEAL_CHASE_STILL;
 }
 
 /**

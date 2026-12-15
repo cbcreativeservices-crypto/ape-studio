@@ -81,7 +81,13 @@ describe('S-C-001 / S-C-002: a pass outlives its page for the visit', () => {
     copy.clear();
     copy.add('made_up');
     assert.deepEqual([...s.units()], [ASSESSMENT_UNIT], 'a caller cannot change what is banked');
-    assert.deepEqual(Object.keys(s).sort(), ['bank', 'reset', 'units'], 'no way to take one pass away');
+    // F3 + B6 (owner answers 2026-12-15): the session also keeps WORK IN PROGRESS (keep / kept / drop). None of the
+    // three touches a pass: there is still no way to take one pass away.
+    assert.deepEqual(Object.keys(s).sort(), ['bank', 'drop', 'keep', 'kept', 'reset', 'units'], 'no way to take one pass away');
+    s.keep('work', 1);
+    s.drop('work');
+    s.drop(ASSESSMENT_UNIT);
+    assert.deepEqual([...s.units()], [ASSESSMENT_UNIT], 'dropping kept work never drops a pass');
   });
 
   it('START OVER (the learner’s own practice reset) empties it; nothing else does', () => {
@@ -94,7 +100,7 @@ describe('S-C-001 / S-C-002: a pass outlives its page for the visit', () => {
     assert.deepEqual([...s.units()], ['inspect_touring'], 'and it records again afterwards');
   });
 
-  it('PagedLab: the START OVER hook is optional, fires only from the reset, and only the Safety lab uses it', () => {
+  it('PagedLab: the START OVER hook is optional, fires only from the reset, and only the Safety and Grounding labs use it', () => {
     const shell = code('src/screens/lab/kit/PagedLab.tsx');
     assert.match(shell, /onStartOver\?: \(\) => void;/, 'optional: every other paged lab is unchanged');
     assert.equal((shell.match(/onStartOver\?\.\(\)/g) ?? []).length, 1);
@@ -103,8 +109,10 @@ describe('S-C-001 / S-C-002: a pass outlives its page for the visit', () => {
     // …and the lab itself starts again (pass 2, S2-014): START OVER on page 1 left Lesson 1 mounted with its old answers.
     assert.match(code(SCREEN), /onStartOver=\{\(\) => \{\s*session\.reset\(\);\s*setRun\(\(n\) => n \+ 1\);\s*\}\}/);
     assert.match(code(SCREEN), /<PagedLab\s+key=\{run\}/);
+    // The Grounding lab joined on 2026-12-15 (owner answers F3 + B6, fixer LF): START OVER drops the capstone's
+    // answers kept for the visit and starts a new run, the same way (test/answers1215_LF_20261215.test.ts).
     const users = walkSrc('src').filter((f) => /\bonStartOver=/.test(read(f)));
-    assert.deepEqual(users, [SCREEN]);
+    assert.deepEqual(users.sort(), ['src/screens/lab/grounding/GroundingElectricalLabScreen.tsx', SCREEN].sort());
   });
 
   it('page 18: pass Part 1, leave the page, come back: Part 1 is still passed', () => {
@@ -181,9 +189,14 @@ describe('S-C-001 / S-C-002: a pass outlives its page for the visit', () => {
   });
 
   it('memory only: no device storage, no server write and no credit in the record or the pages', () => {
-    for (const f of [`${SP}engine/sessionUnits.ts`, `${SP}pages/safetySession.ts`, PAGE18, PAGE15, SCREEN]) {
+    for (const f of [`${SP}engine/sessionUnits.ts`, `${SP}pages/safetySession.ts`, PAGE18, PAGE15]) {
       assert.doesNotMatch(code(f), /createLocalStore|AsyncStorage|SecureStore|localStorage|supabase|markLabUnit|registerLabUnits|reportTrainingComplete|labCompletion/, f);
     }
+    // Phase 6 (2026-12-15, MD:D89): the lab SCREEN now banks credit, one unit per counted page, through the
+    // shared completion store and only from the shell's onPageDone and the back-fill (test/answers1215_P6).
+    // The visit record above is still memory only, and the screen still touches no storage or server itself.
+    assert.doesNotMatch(code(SCREEN), /createLocalStore|AsyncStorage|SecureStore|localStorage|supabase|reportTrainingComplete/, SCREEN);
+    assert.match(code(SCREEN), /import \{ markLabUnit, registerLabUnits \} from '\.\.\/\.\.\/\.\.\/features\/lab\/labCompletion';/);
     assert.doesNotMatch(code(`${SP}engine/sessionUnits.ts`), /^import /m, 'the record is pure: it imports nothing');
   });
 });

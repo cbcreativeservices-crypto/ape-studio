@@ -28,7 +28,7 @@
  *   GUIDE ME (H2): the header ⓘ opens GuideMeMenu (from the start, jump to any
  *     step, EXPLAIN THIS SCREEN); the big button on the page does the first.
  */
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from 'react';
+import { useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from 'react';
 import { AccessibilityInfo, Platform, Pressable, ScrollView, StyleSheet, Text, View, findNodeHandle } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { useIsFocused } from '@react-navigation/native';
@@ -49,16 +49,18 @@ import {
   type CarriedLabTerm,
 } from '../../intro/screenIntros';
 import { screenIntroBusyId, setScreenIntroCardBusy } from '../screenGuide/screenIntroCardStore';
-import { measureGuideRegion, measureView, type GuideRegionKey } from '../screenGuide/guideRegions';
+import { GuideRegionScope, measureGuideRegion, measureView, type GuideRegionKey, type GuideScope } from '../screenGuide/guideRegions';
 import { useScreenGuideTakeover, type ScreenGuideTakeoverHandlers } from '../screenGuide/ScreenGuide';
 import { SCREEN_INTRO_TEXT, SCREEN_INTRO_WALK_NOTE } from '../screenGuide/types';
 import { leafHolds, ruleLeaves, ruleParams, ruleShowable, showMePlan } from './evaluate';
+import { showMeAlreadyRight } from './evaluate';
 import { controlName, paramControl, touchSpots, watchSpots, TOUCH_HOLD_MS } from './touch';
 import { cardTapTargets, laneHintFor, ownTray, pulseTargets, usedName, type TapContext } from './tapTargets';
 import { focusKeys, list, resolveAnchor, viewAnchors, type Resolved } from './spots';
 import { cardAsks, leadAfterFirst, noticeRequires, noticeStepOf, stepBlockedReason, stepUnblockedHolds, unmetRequires } from './requires';
 import { createDoneGate, DONE_FLASH_MS, doneAnnouncement, listenButton, NEXT_TASK_LIGHT_MS, nextTaskLabel, nextTaskLit, SEGUE_TEXT, type DoneGate } from './segue';
 import { offPage, RevealCard, ScreenFrame, useWalkRevealAttach } from './pageReveal';
+import { tallerThanScreen, useWalkPageHeight } from './pageReveal';
 import { ATTENTION_PULSE_MS, usePulseStyle } from '../attentionPulse';
 import { createWalkRunner, walkItems, type WalkRunner, type WalkView } from './flow';
 import { CARD_GAP, CARD_MIN_H, cardKeepOut, clipRect, compactHeight, dimPanes, firstSentence, glassRect, overlaps, padRect, placeCard, settleHeight, TAP_PAD, type CardSlot, type Rect } from './layout';
@@ -190,13 +192,15 @@ async function measureTaps(
   wellR: Rect | null,
   /** A region that is no part of the host's frame (pageReveal.tsx offPage): never measured. */
   off?: (region: string) => boolean,
+  /** On a scrolling page: only that page's own views answer (guideRegions.ts GuideRegionScope). */
+  scope: GuideScope = null,
 ): Promise<Lit[]> {
   const out: Lit[] = [];
   for (const a of targets) {
     const r = resolveAnchor(a, lane, glass);
     if (!r) continue;
     if (off?.(r.region)) continue;
-    const w = await measureGuideRegion(r.region);
+    const w = await measureGuideRegion(r.region, scope);
     if (!w) continue;
     let m: Rect | null = { x: w.x - root.x, y: w.y - root.y, w: w.w, h: w.h };
     if (r.box) m = glassRect(m, r.box);
@@ -225,6 +229,12 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
   const { walk, state: pageState, setters, blocked } = binding;
   // On a page that scrolls, the page follows its scroll so each new card can be brought into view (pageReveal.tsx).
   const pageScrolls = useWalkRevealAttach();
+  // …and how tall the part of that page on screen is: a card about a part TALLER than that goes above the part,
+  // so the page shows the part's top (owner 2026-12-15, E6; revealDelta.ts tallerThanScreen). Null on a rack page.
+  const pageH = useWalkPageHeight();
+  // …and there the guide measures only that page's own views: never the dock or the slider of a rack left mounted
+  // on the screen underneath (guideRegions.ts; Pixel 7 Pro 2026-12-15, the card and the page chased each other).
+  const regionScope = useContext(GuideRegionScope);
   // H1: a LOCKED key's tap reaches the walk as `event:lockedtap:<name>`
   // (walkFocus noteLockedTap), merged into what the page reports.
   const lockedTaps = useLockedTaps();
@@ -793,13 +803,13 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
     if (!alive.current || !root) return;
     const rel = (r: Rect | null) => (r ? { x: r.x - root.x, y: r.y - root.y, w: r.w, h: r.h } : null);
     const [tabs, well, glassWin, trayM, toggleM, dockM, laneM] = await Promise.all([
-      measureGuideRegion('tabs'),
-      measureGuideRegion('well'),
-      measureGuideRegion('glassWindow'),
-      trayOpen ? measureGuideRegion('tray') : Promise.resolve(null),
-      measureGuideRegion('stageToggle'),
-      measureGuideRegion('dock'),
-      measureGuideRegion('lane'),
+      measureGuideRegion('tabs', regionScope),
+      measureGuideRegion('well', regionScope),
+      measureGuideRegion('glassWindow', regionScope),
+      trayOpen ? measureGuideRegion('tray', regionScope) : Promise.resolve(null),
+      measureGuideRegion('stageToggle', regionScope),
+      measureGuideRegion('dock', regionScope),
+      measureGuideRegion('lane', regionScope),
     ]);
     const wellR = rel(well);
     const glassWinR = rel(glassWin);
@@ -814,7 +824,7 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
     const off = pageScrolls ? offPage : undefined;
     for (const r of resolved) {
       if (off?.(r.region)) continue;
-      const m = rel(await measureGuideRegion(r.region));
+      const m = rel(await measureGuideRegion(r.region, regionScope));
       if (!m) {
         if (r.region === 'display') displayMissing = true;
         // The lane gone while another key's tray is open (a tray that takes
@@ -841,11 +851,11 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
       }
       lit.push({ rect: padRect(rect), hard: r.hard, key: r.key, ...(r.touch ? { touch: true } : null) });
     }
-    const taps = tapList.length ? await measureTaps(tapList, lane, walk.glass, root, wellR, off) : [];
+    const taps = tapList.length ? await measureTaps(tapList, lane, walk.glass, root, wellR, off, regionScope) : [];
     // The keys' control surface: the dock and the slider lane (− / + included).
     const blocks = [rel(dockM), rel(laneM)].filter((r): r is Rect => r != null).map((r) => padRect(r));
-    const watch = watchList.length ? (await measureTaps(watchList, lane, walk.glass, root, wellR, off)).map((t) => t.rect) : [];
-    const hidden = hideList.length ? (await measureTaps(hideList, lane, walk.glass, root, wellR, off)).map((t) => t.rect) : [];
+    const watch = watchList.length ? (await measureTaps(watchList, lane, walk.glass, root, wellR, off, regionScope)).map((t) => t.rect) : [];
+    const hidden = hideList.length ? (await measureTaps(hideList, lane, walk.glass, root, wellR, off, regionScope)).map((t) => t.rect) : [];
     if (!alive.current) return;
     const tabsR = rel(tabs);
     // ▾ SHOW DISPLAY while the card's hint asks for it: never covered.
@@ -859,7 +869,7 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
       layoutRef.current = next;
       setLayout(next);
     }
-  }, [resolved, trayOpen, tapList, watchList, hideList, lane, walk.glass, cardKey, pageScrolls]);
+  }, [resolved, trayOpen, tapList, watchList, hideList, lane, walk.glass, cardKey, pageScrolls, regionScope]);
   useEffect(() => {
     if (!shown) return undefined;
     const soon = runSoon(() => void measure());
@@ -899,6 +909,13 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
       // 2026-12-05), and Show me must not drag THRESH on the wrong sound.
       const reqs = (step.requires ?? []).map((r) => r.rule);
       const plan = showMePlan(reqs.length ? { all: [...reqs, step.done] } : step.done, stateRef.current);
+      // ALREADY RIGHT (F6, owner 2026-12-15; evaluate.ts showMeAlreadyRight): everything the step asks for is
+      // set already, so there is nothing to move and no change would ever be reported: the step is judged now,
+      // exactly as after a change (the effect above: the beat, then the DONE card). No setter is called.
+      if (!plan.length && showMeAlreadyRight(reqs.length ? { all: [...reqs, step.done] } : step.done, stateRef.current)) {
+        setArrival((n) => n + 1);
+        return;
+      }
       let t0 = 0;
       for (const mv of plan) {
         const setter = setters[mv.param];
@@ -1055,6 +1072,9 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
   // and the request it said to open was a screen further down, out of sight. Rack pages are unchanged: there
   // every tap target is already on the one screen.
   const tapFirst: Rect | null = pageScrolls && L && view.kind === 'do' && !noticeUp ? (L.taps[0]?.rect ?? null) : null;
+  // THE TOP OF A TALL PART (owner 2026-12-15, E6): on a scrolling page, the part this card is about is taller
+  // than the screen. Never for a DO card placed beside the thing to tap, and never on a rack page (pageH null).
+  const tallPart = pageScrolls && !tapFirst && !readOnly && tallerThanScreen(placeLit[0]?.rect.h ?? 0, pageH != null ? pageH - insets.bottom : null);
   const keepOut = L
     ? cardKeepOut({
         lit: readOnly ? [] : placeLit,
@@ -1089,6 +1109,8 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
           may: expanded ? [] : keepOut.may,
           readouts: expanded ? [] : keepOut.readouts,
           primary: tapFirst ?? (readOnly ? null : (placeLit[0]?.rect ?? null)),
+          // A part taller than the screen of a scrolling page: its card goes above it (E6, layout.ts `above`).
+          above: tallPart,
           cardH,
           // A card that asks for it gives way to the display part it names while its own
           // row of settings is open (types.ts TourCard.shrinkBeforeDisplay): no fixed floor,

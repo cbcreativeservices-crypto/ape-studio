@@ -85,6 +85,12 @@ const FILES = {
   l04: [`${P}pages/Lesson04Page.tsx`, `${P}art/faultPaths/scene.tsx`, `${P}art/faultPaths/model.ts`, `${P}data/lesson04.ts`],
   l06: [`${P}pages/Lesson06Page.tsx`, `${P}art/balanced/scene.tsx`, `${P}art/balanced/model.ts`, `${P}data/lesson06.ts`],
 } as const;
+// The QUICK CHECKS are the lab's ONE copy since owner answer F4 (2026-12-15): DecisionCards.QuickChecks. A page that
+// draws it has its words (and its WalkAnchor) on screen through that copy, so the copy is read with the page.
+const QUICK_CHECKS_SRC = (() => {
+  const d = code(`${P}pages/DecisionCards.tsx`);
+  return d.slice(d.indexOf('export function QuickChecks('), d.indexOf('export type CardAnchors'));
+})();
 const SRC = {
   l03_distribution: FILES.l03.map(code).join('\n'),
   l04_grounding_paths: FILES.l04.map(code).join('\n'),
@@ -196,7 +202,8 @@ describe('4. the guides quote the screens’ real names', () => {
   for (const [id, names] of Object.entries(NAMES)) {
     it(`${id}: every pinned name is on the screen AND in the guide`, () => {
       const gt = allText(GUIDES[id]);
-      const all = SRC[id] + code(`${P}pages/lessonPartsA.tsx`) + code(`${P}art/keyStripA/scene.tsx`);
+      const partsA = code(`${P}pages/lessonPartsA.tsx`);
+      const all = SRC[id] + partsA + code(`${P}art/keyStripA/scene.tsx`) + (partsA.includes('<QuickChecks') ? QUICK_CHECKS_SRC : '');
       for (const n of names) {
         assert.ok(all.includes(n), `"${n}" is no longer in the page source or the lesson data — update the guide`);
         assert.ok(gt.includes(n), `the guide never names "${n}"`);
@@ -348,18 +355,25 @@ describe('6. wiring', () => {
   it('a page marks itself done only when every check is right, and calls no credit yet', () => {
     const parts = code(`${P}pages/lessonPartsA.tsx`);
     assert.match(parts, /L\.checks\.every\(\(q\) => \(answers\[q\.id\] \?\? \[\]\)\.includes\(q\.correctId\)\)/);
-    assert.match(parts, /if \(allRight && !ctx\.isDone\) ctx\.markDone\(\)/);
+    // owner answers D1 + D5 (2026-12-15): done also needs the state the guide asks for last, reached once
+    assert.match(parts, /if \(allRight && goalReached && !ctx\.isDone\) ctx\.markDone\(\)/);
     for (const f of [FILES.l03[0], FILES.l04[0], FILES.l06[0]]) {
       const s = code(f);
-      assert.match(s, /useLessonChecks\(L, ctx\)/, f);
+      assert.match(s, /useLessonChecks\(L, ctx, goalReached\)/, f);
       assert.doesNotMatch(s, /markLabUnit|labCompletion|markDone\(/, f);
     }
   });
   it('checks: scored by choice id, a why after answering, a wrong pick never locks', () => {
+    // Group A draws the lab's one QUICK CHECKS and keeps no copy of its own (owner answer F4, 2026-12-15); the
+    // rules are pinned on that one copy (DecisionCards: QuickChecks → CheckCard → ChoiceList).
     const parts = code(`${P}pages/lessonPartsA.tsx`);
-    assert.match(parts, /const right = tried\.includes\(q\.correctId\)/);
-    assert.match(parts, /const showWhy = picked \|\| right/);
-    assert.doesNotMatch(parts, /disabled=\{(right|picked)/, 'a choice never locks');
+    assert.match(parts, /<QuickChecks checks=\{L\.checks\} anchor=\{anchor\} answers=\{answers\} allRight=\{allRight\} onPick=\{onPick\} goalLeft=\{goalLeft\} \/>/);
+    assert.doesNotMatch(parts, /function CheckCard|const showWhy/);
+    const D = code(`${P}pages/DecisionCards.tsx`);
+    assert.match(QUICK_CHECKS_SRC, /const right = tried\.includes\(q\.correctId\)/);
+    assert.match(QUICK_CHECKS_SRC, /<ChoiceList choices=\{q\.choices\} correctId=\{q\.correctId\} tried=\{tried\} onPick=\{onPick\} \/>/);
+    assert.match(D, /const showWhy = picked \|\| right/);
+    assert.doesNotMatch(D, /disabled=\{(right|picked)/, 'a choice never locks');
   });
   it('MORE DETAIL starts closed; glossary chips are only the lesson’s names', () => {
     const parts = code(`${P}pages/lessonPartsA.tsx`);

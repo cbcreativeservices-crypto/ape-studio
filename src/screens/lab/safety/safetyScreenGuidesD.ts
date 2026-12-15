@@ -65,12 +65,12 @@ export const SAFETY_SCREEN_GUIDES_D: Readonly<Record<GroupDGuideKey, ScreenGuide
       'TAKE THE DECISIONS AGAIN and TRY A NEW FINAL INSPECTION start fresh attempts, as often as you like. There is no timer.',
     ],
     changes: [
-      'A wrong critical decision stops the attempt and shows your answer’s reason, the rationale and the lesson that teaches it, under TO REVIEW.',
+      'A wrong critical decision stops the attempt and shows your answer’s reason and the lesson that teaches it, under TO REVIEW.',
       'The final inspection gives no feedback until you finish; then its debrief names anything missed. With both parts passed, FINAL ASSESSMENT PASSED appears.',
     ],
     teaches: [
       'Every critical decision must be right; a high score elsewhere never makes up for one.',
-      'The final inspection needs every critical hazard addressed, most of the others, and no unsafe action on a normal item.',
+      'The final inspection needs every critical hazard addressed, every other hazard handled as well, and no unsafe action on a normal item.',
       'Passing never certifies a real site or authorizes qualified work.',
     ],
     tryThis: [

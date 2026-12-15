@@ -7,17 +7,23 @@
  * (HOLD / STOP / WARNING) the safety pages need.
  *
  *   • QUICK CHECKS are scored by choice id; every picked choice shows its why;
- *     a wrong pick explains and never locks; once all are right the page marks
- *     itself done (ctx.markDone, once).
+ *     a wrong pick explains and never locks.
+ *   • DONE (owner answer D1, 2026-12-15): the page marks itself done
+ *     (ctx.markDone, once) when every quick check is right AND the simulator
+ *     has once been in the state the guide's last step asks for (simGoal.ts).
+ *     Until then one line under the checks says what is left.
  *   • GLOSSARY chips: only the names the lesson lists (none = no section).
  *   • MORE DETAIL blocks start closed.
  */
 import { useEffect, useState } from 'react';
-import { Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
+import { colors, fonts } from '../../../../theme/tokens';
 import { WalkAnchor } from '../../../../features/lab/walkthrough/WalkAnchor';
+import type { Walk, WalkState } from '../../../../features/lab/walkthrough/types';
 import type { PageCtx } from '../../kit/PagedLab';
 import { CheckCard, DetailToggle, GlossaryChips, Section, partStyles } from '../../grounding/pages/lessonPartsA';
 import type { SafetyLessonDef, SimState } from '../labTypes';
+import { simGoalHolds } from './simGoal';
 
 export { Section, partStyles };
 
@@ -83,22 +89,50 @@ export function SafetyReading({ L, intro, controls }: { L: SafetyLessonDef; intr
   );
 }
 
+/** Has the simulator once been in the state the guide's last step asks for? (D1) It latches: moving on
+ *  afterwards does not take it back. It lives in the page, beside the quick-check answers, so leaving the
+ *  page or START OVER clears both together. */
+export function useSimGoal(walk: Walk, state: WalkState): boolean {
+  const holds = simGoalHolds(walk, state);
+  const [reached, setReached] = useState(false);
+  useEffect(() => {
+    if (holds) setReached(true);
+  }, [holds]);
+  return reached || holds;
+}
+
 /** The answers to a lesson's quick checks, and whether every one is right.
- *  Marks the page done (once) when they all are. */
-export function useSafetyChecks(L: SafetyLessonDef, ctx: PageCtx) {
+ *  Marks the page done (once) when they all are AND the simulator's goal state
+ *  has been reached once (`goalReached`, D1). */
+export function useSafetyChecks(L: SafetyLessonDef, ctx: PageCtx, goalReached: boolean) {
   const [answers, setAnswers] = useState<Record<string, string[]>>({});
   const allRight = L.checks.every((q) => (answers[q.id] ?? []).includes(q.correctId));
   useEffect(() => {
-    if (allRight && !ctx.isDone) ctx.markDone();
+    if (allRight && goalReached && !ctx.isDone) ctx.markDone();
     // ctx.markDone is stable per page; isDone guards a second mark
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [allRight]);
+  }, [allRight, goalReached]);
   const pick = (qid: string, id: string) => setAnswers((a) => ({ ...a, [qid]: [...(a[qid] ?? []).filter((x) => x !== id), id] }));
   return { answers, allRight, pick };
 }
 
 /** QUICK CHECKS, the TAKEAWAY, the GLOSSARY chips and MORE DETAIL. */
-export function SafetyLessonEnd({ L, anchor, answers, allRight, onPick }: { L: SafetyLessonDef; anchor: `${string}.${string}`; answers: Record<string, string[]>; allRight: boolean; onPick: (qid: string, id: string) => void }) {
+export function SafetyLessonEnd({
+  L,
+  anchor,
+  answers,
+  allRight,
+  onPick,
+  goalLeft,
+}: {
+  L: SafetyLessonDef;
+  anchor: `${string}.${string}`;
+  answers: Record<string, string[]>;
+  allRight: boolean;
+  onPick: (qid: string, id: string) => void;
+  /** D1: what is still missing once the checks are right (the guide's last step, in its own words); null = nothing. */
+  goalLeft: string | null;
+}) {
   return (
     <>
       <WalkAnchor id={anchor} style={partStyles.checks}>
@@ -107,6 +141,7 @@ export function SafetyLessonEnd({ L, anchor, answers, allRight, onPick }: { L: S
           <CheckCard key={q.id} n={i + 1} q={q} tried={answers[q.id] ?? []} onPick={(id) => onPick(q.id, id)} />
         ))}
         {allRight ? <Text style={partStyles.allRight}>✓ Every quick check is answered correctly.</Text> : null}
+        {allRight && goalLeft ? <Text style={styles.goalLeft}>{goalLeft}</Text> : null}
       </WalkAnchor>
 
       <View style={partStyles.takeaway}>
@@ -126,3 +161,8 @@ export function SafetyLessonEnd({ L, anchor, answers, allRight, onPick }: { L: S
     </>
   );
 }
+
+const styles = StyleSheet.create({
+  // the same ink as the card lessons' "what is left" line (SafetyCardLessonPage styles.remaining)
+  goalLeft: { color: colors.amber, fontFamily: fonts.barlowMedium, fontSize: 13.5, lineHeight: 19 },
+});

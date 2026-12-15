@@ -37,6 +37,9 @@
  * Pure data, React-free: tests import it directly.
  */
 import type { RootStackParamList } from '../../navigation/types';
+// The one runtime import: a file with no imports of its own, named with its
+// extension so the tests that import this file without a resolver still load.
+import { safetyElectricalVisible } from '../../screens/lab/safetyElectricalGate.ts';
 
 export type LabEndNext = {
   /** The screen to open (a RootStackParamList route with no params). */
@@ -184,6 +187,31 @@ export const LAB_END_CONTENT: Readonly<Record<string, LabEndContent>> = {
       'A powered loudspeaker is fed line level; a passive loudspeaker is fed amplifier power on heavy cable.',
       'A turntable’s phono signal needs a PHONO input’s extra gain and tone curve; through a line input it sounds faint and thin.',
       'A continuity tester proves a path exists, but it can’t show cable type, gauge, shielding or impedance.',
+    ],
+    next: { route: 'GainLabHome', title: 'Gain Staging', why: 'healthy levels at every stage of the chain, from input to output' },
+  },
+  // ══ AUDIO FUNDAMENTALS · SAFETY & ELECTRICAL (Phase 6, 2026-12-15) ═══════
+  // Hidden on store builds until the owner approves (safetyElectricalVisible).
+  // On the learning path the two sit between Audio Connectors & Cable
+  // Selection and Gain Staging, Safety first; while they show, the lab before
+  // them points at Safety (SAFETY_ELECTRICAL_PREVIOUS_NEXT, below).
+  'pro-audio-safety': {
+    recap: [
+      'A task goes ahead only when it is within your competence and its hazards are controlled; when that cannot be confirmed, the work stops.',
+      'Hearing exposure adds up across the whole day: in the lab’s model, one hour at 91 dBA uses half of the recommended daily dose.',
+      'Protective equipment is matched to the hazard and never stands in for removing the hazard.',
+      'A load that stands upright is not necessarily stable or approved, and rigging and work at height need the right equipment, training, authorization and a verified plan.',
+      'Fatigue, weather and electrical hazards are safety issues that the show never outranks, and speaking up is part of professional teamwork.',
+    ],
+    next: { route: 'GroundingElectricalLab', title: 'Grounding & Electrical Fundamentals', why: 'how electricity, power and grounding behave in an audio system' },
+  },
+  'grounding-electrical': {
+    recap: [
+      'Electricity follows every conductive path open to it, including a person; signal and power do different jobs and are never treated as the same thing.',
+      'A supply or cord is right only when every item on the label matches, and power is planned from nameplate currents, never from free outlets.',
+      'Protective earth (PE) carries fault current back to the source, so it is never removed or repurposed to solve noise; noise has signal-side fixes.',
+      'Balance comes from matched impedances, not from the plug, and a shield connected to pin 1 at both ends is the standard.',
+      'A hum or buzz is evidence to test, not a verdict: hazard check first, then one change at a time in the signal path, with a written record.',
     ],
     next: { route: 'GainLabHome', title: 'Gain Staging', why: 'healthy levels at every stage of the chain, from input to output' },
   },
@@ -767,7 +795,33 @@ export const LAB_END_CONTENT: Readonly<Record<string, LabEndContent>> = {
   },
 };
 
-/** The entry for a lab, or an empty one (nothing extra is drawn). */
-export function labEndContentFor(labId: string | undefined): LabEndContent {
-  return (labId && LAB_END_CONTENT[labId]) || {};
+/**
+ * THE LAB BEFORE SAFETY & ELECTRICAL (Phase 6, 2026-12-15). On the learning
+ * path the two new labs come right after Audio Connectors & Cable Selection,
+ * so that lab's UP NEXT card is the Pro Audio Safety Lab, but ONLY while the
+ * subject is shown. On a store build it stays hidden and the card keeps
+ * pointing at Gain Staging (the entry in LAB_END_CONTENT, unchanged), so a
+ * store user is never sent to a lab that is not on their menu.
+ */
+export const SAFETY_ELECTRICAL_PREVIOUS_NEXT: Readonly<Record<string, LabEndNext>> = {
+  'connector-select': { route: 'ProAudioSafetyLab', title: 'Pro Audio Safety Lab', why: 'protecting people, hearing and equipment on every job' },
+};
+
+/**
+ * While the subject is HIDDEN, the Pro Audio Safety Lab can still be opened
+ * by its deep link, and its own UP NEXT card must not send a store user to
+ * the other hidden lab (independent check, 2026-12-15): it points where the
+ * path goes on a store build, Gain Staging.
+ */
+export const SAFETY_ELECTRICAL_HIDDEN_NEXT: Readonly<Record<string, LabEndNext>> = {
+  'pro-audio-safety': { route: 'GainLabHome', title: 'Gain Staging', why: 'healthy levels at every stage of the chain, from input to output' },
+};
+
+/** The entry for a lab, or an empty one (nothing extra is drawn). `shown` is
+ *  whether the hidden Safety & Electrical subject is on the menu (a parameter
+ *  so a test can ask for both answers). */
+export function labEndContentFor(labId: string | undefined, shown: boolean = safetyElectricalVisible()): LabEndContent {
+  const content = (labId && LAB_END_CONTENT[labId]) || {};
+  const next = labId ? (shown ? SAFETY_ELECTRICAL_PREVIOUS_NEXT : SAFETY_ELECTRICAL_HIDDEN_NEXT)[labId] : undefined;
+  return next ? { ...content, next } : content;
 }

@@ -115,6 +115,9 @@ describe('units modules stay boot-safe (no React/Skia)', () => {
       'screens/lab/micspeaker/units.ts',
       'screens/lab/patchbay/units.ts',
       'screens/lab/connectorselect/units.ts',
+      // Phase 6 (2026-12-15, MD:D89): the two Safety & Electrical labs' units feed LAB_UNITS too.
+      'screens/lab/grounding/units.ts',
+      'screens/lab/safety/units.ts',
     ]) {
       const text = src(rel);
       assert.equal(/\bfrom\s+'react/.test(text), false, `${rel} imports react`);

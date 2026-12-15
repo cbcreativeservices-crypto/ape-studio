@@ -83,13 +83,13 @@ const PINS: [string, string, string | null, string | null][] = [
   ['S-T-011', 'L2', 'It does not measure your dose.', 'It is not a dosimeter.'],
   ['S-T-015', 'L2', 'The break is quieter than 80 dBA, the lowest level this planner counts', 'The break sits outside the model’s range'],
   ['S-T-016', 'L2', 'Decibels do not grow in even steps: each 3 dB more is about double the sound energy', 'logarithmic'],
-  ['S-T-017', 'L2', 'Average the levels to about 91 dBA, so the day is under the recommended dose.', 'which is under 100%'],
+  ['S-T-017', 'L2', 'Average the levels to about 91 dBA, so the day is under the recommended dose', 'which is under 100%'], // T4 2026-12-15: no final full stop on a choice
   // Lesson 3
   ['S-T-021', 'L3', 'Monitor path: console, then amplifier, then listener', 'console → amplifier'],
   ['S-T-022', 'L3', 'the cue send (the console control that sets how much of each sound goes to that listener)', 'headphone amplifiers and cue sends all change'],
   ['S-T-023', 'L3', 'dBFS readings (digital level numbers inside the console)', 'faders and dBFS readings are not'],
   ['S-T-025', 'L3', 'the wedges (the floor monitor speakers that face the performers)', 'through the wedges. Two'],
-  ['S-T-027', 'L3', 'The audience guideline’s maximum level is the level the show should reach.', 'The audience number'],
+  ['S-T-027', 'L3', 'The audience guideline’s maximum level is the level the show should reach', 'The audience number'], // T4 2026-12-15
   // Lesson 4
   ['S-T-031', 'L4', 'The right tool leaves a flatter, less sharp end, eye protection guards your eyes from the flying piece', 'leaves no sharp stub'],
   ['S-T-031', 'ENV', 'leaves fewer sharp ends, and eye protection guards your eyes from flying pieces', 'stops sharp ends flying'],
@@ -159,7 +159,7 @@ const PINS: [string, string, string | null, string | null][] = [
   ['S-T-112', 'ENV', 'outside the exit routes is a normal control', 'egress'],
   // Final assessment
   ['S-T-117', 'ASSESS', 'a fault could leave the speaker’s metal live, with no ground path to make the breaker trip', 'nothing to trip the protection'],
-  ['S-T-118', 'ASSESS', 'Help them only once the power is confirmed off, following the dispatcher.', 'scene is safe'],
+  ['S-T-118', 'ASSESS', 'Help them only once the power is confirmed off, following the dispatcher', 'scene is safe'], // T4 2026-12-15
   ['S-T-119', 'ASSESS', 'a required emergency exit in the house (the audience area)', 'exit in the house. A'],
   // Screen guide and captions
   ['S-T-097', 'GUIDE_B', 'Markers: AED, + (first-aid kit), AL (alarm point), EL (emergency lead) and the ASSEMBLY AREA.', 'Markers: AED, +, AL, EL and'],

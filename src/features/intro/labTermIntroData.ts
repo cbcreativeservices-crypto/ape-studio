@@ -599,6 +599,15 @@ export const LAB_TERM_ENTRIES: Readonly<Record<string, LabTermEntry>> = {
   // the Stage Plot candidates have not been checked against the glossary.
   GameAudioLab: { status: 'hold', lab: "Game Audio Lab", candidates: ["Game audio", "Interactive audio", "Audio Middleware"], suggested: "Game audio" },
   StagePlotLab: { status: 'hold', lab: "Stage Plot and Channel Designer", candidates: ["Stage plot", "Input list", "Channel list"], suggested: null },
+  // Safety & Electrical (Phase 6, owner's go 2026-12-15, must-do D89): the two
+  // labs are on the menu only while safetyElectricalVisible() (labCatalog.ts).
+  // No glossary row has been chosen and copied verbatim for either, so NO
+  // popup (HOLD), the Game Audio / Stage Plot precedent. The Grounding
+  // candidates are exact live glossary names the lab's own lessons link to
+  // (Comp A check 2026-11-29); the Safety lab's terms are mostly unverified
+  // (Comp A check sent 2026-12-01), so it has no candidate yet.
+  ProAudioSafetyLab: { status: 'hold', lab: "Pro Audio Safety Lab", candidates: [], suggested: null },
+  GroundingElectricalLab: { status: 'hold', lab: "Grounding & Electrical Fundamentals", candidates: ["Ground loop", "Equipment Grounding Conductor", "GFCI"], suggested: null },
   // Owner 2026-10-19: the Calculator lab gets NO glossary popup.
   CalcLab: { status: 'none', lab: "Audio Calculator Laboratory", reason: "owner 2026-10-19: no glossary popup for the calculator lab" },
 };

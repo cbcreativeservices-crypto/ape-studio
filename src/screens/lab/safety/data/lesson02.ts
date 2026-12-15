@@ -159,17 +159,17 @@ export const SAFETY_LESSON_02: SafetyLessonDef = {
       choices: [
         {
           id: 'a_2h',
-          text: '2 hours: each 3 dB increase halves the time.',
+          text: '2 hours: each 3 dB increase halves the time',
           why: 'Right. 3 dB more is roughly twice the sound energy, so the model allows half the time.',
         },
         {
           id: 'b_3h',
-          text: '3 hours 15 minutes: a small change in level makes a small change in time.',
+          text: '3 hours 15 minutes: a small change in level makes a small change in time',
           why: 'Decibels do not grow in even steps: each 3 dB more is about double the sound energy, so this model halves the allowed time.',
         },
         {
           id: 'c_4h',
-          text: 'Still 4 hours: 3 dB is too small to matter.',
+          text: 'Still 4 hours: 3 dB is too small to matter',
           why: '3 dB is about double the sound energy. It halves the allowed time.',
         },
       ],
@@ -181,17 +181,17 @@ export const SAFETY_LESSON_02: SafetyLessonDef = {
       choices: [
         {
           id: 'a_91',
-          text: 'Average the levels to about 91 dBA, so the day is under the recommended dose.',
+          text: 'Average the levels to about 91 dBA, so the day is under the recommended dose',
           why: 'Levels are never averaged like ordinary numbers. Each segment’s share of the dose is added.',
         },
         {
           id: 'b_100',
-          text: '100%: the shares add up to the full recommended daily dose.',
+          text: '100%: the shares add up to the full recommended daily dose',
           why: 'Right. 50% + 50% = 100%. The recommended daily dose is reached, so further exposure is reduced.',
         },
         {
           id: 'c_50',
-          text: '50%: only the louder segment counts.',
+          text: '50%: only the louder segment counts',
           why: 'Every segment counts. Doses add across the whole day.',
         },
       ],
@@ -203,17 +203,17 @@ export const SAFETY_LESSON_02: SafetyLessonDef = {
       choices: [
         {
           id: 'a_proves',
-          text: 'Exposure is below 85 dBA, so the crew needs no hearing plan.',
+          text: 'Exposure is below 85 dBA, so the crew needs no hearing plan',
           why: 'A phone microphone is not a calibrated instrument, and one reading is not a day’s exposure.',
         },
         {
           id: 'b_estimate',
-          text: 'Only a rough estimate. It cannot establish actual exposure; that needs measurement with a calibrated instrument.',
+          text: 'Only a rough estimate. It cannot establish actual exposure; that needs measurement with a calibrated instrument',
           why: 'Right. Phone readings vary with the microphone, the case and placement. Decisions rely on suitable measurement and a plan.',
         },
         {
           id: 'c_add_rating',
-          text: 'Subtract the earplugs’ package rating to find the exposure at the ear.',
+          text: 'Subtract the earplugs’ package rating to find the exposure at the ear',
           why: 'Package ratings are not personal guarantees and are not simply subtracted from a dBA reading.',
         },
       ],
@@ -225,17 +225,17 @@ export const SAFETY_LESSON_02: SafetyLessonDef = {
       choices: [
         {
           id: 'a_when_ringing',
-          text: 'When your ears start ringing.',
+          text: 'When your ears start ringing',
           why: 'Ringing can appear after damage is already done, or not appear at all. It does not measure your dose.',
         },
         {
           id: 'b_when_painful',
-          text: 'When the sound becomes painful.',
+          text: 'When the sound becomes painful',
           why: 'Damage happens well below the level of pain.',
         },
         {
           id: 'c_before',
-          text: 'Before exposure, planned across the whole day, without waiting for symptoms.',
+          text: 'Before exposure, planned across the whole day, without waiting for symptoms',
           why: 'Right. Plan the day, control the sound first, and add hearing protection as needed before symptoms appear.',
         },
       ],
@@ -244,7 +244,7 @@ export const SAFETY_LESSON_02: SafetyLessonDef = {
   ],
   checkUnit: 's02_check',
   takeaway:
-    'Plan hearing conservation across the entire day; a single soundcheck can consume substantial exposure budget.',
+    'Plan hearing protection across the whole day, because one loud hour of soundcheck can use half of the day’s recommended dose.',
   // Exact live glossary names only (Comp A check 2026-11-29 + cable lab list 2026-08-15); unverified names dropped.
   glossary: [],
   details: [

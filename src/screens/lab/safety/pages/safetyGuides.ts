@@ -137,7 +137,8 @@ const S03: GuideFinish = {
     set_start: { doneLine: 'You muted the path and turned it down first.' },
     verify_signal: {
       doneLine: 'You checked the signal with nobody listening.',
-      // The drawing counts the cards in order (monitorStage): the NOTICE's tags are true only after card 1 (S2-015).
+      // The NOTICE's LISTENER tag (NOT WEARING) is set by card 1, “Starting condition”: it is true only once that
+      // card is right (S2-015). Since B8 (2026-12-15) each tag follows its own card, in any order.
       keep: [{ rule: { param: 's03_card_start', eq: 'a_mute_down' }, hint: 'First, answer the card “Starting condition”.' }],
     },
     handle_spike: { doneLine: 'You muted first, then looked for the cause.' },

@@ -84,6 +84,34 @@ export function evaluateFinalInspection(fi: Pick<FinalInspection, 'variant' | 'e
   return evaluateInspection(fi.env, records, fi.variant.objectIds);
 }
 
+// ── what a scored Part 1 attempt shows (owner answer B5, 2026-12-15) ─────────
+
+/** What a scored choice shows. A PASSED attempt marks the right choice on
+ *  every item (as before). An attempt that is NOT passed marks only the
+ *  student's own pick, right or wrong, and leaves every other choice
+ *  unmarked: a retake cannot be passed by copying the first result. */
+export type ScoredTone = 'right' | 'wrong' | 'stop' | 'idle';
+export function scoredTone(p: { passed: boolean; selected: boolean; isRightChoice: boolean; stops: boolean }): ScoredTone {
+  if (p.selected) return p.isRightChoice ? 'right' : p.stops ? 'stop' : 'wrong';
+  return p.passed && p.isRightChoice ? 'right' : 'idle';
+}
+
+/** What a screen reader adds after a scored choice. "The correct decision" is
+ *  spoken only on a passed attempt; on an attempt that is not passed, only
+ *  the student's own pick gets a verdict. */
+export function scoredVerdict(p: { passed: boolean; selected: boolean; isRightChoice: boolean }): string {
+  if (p.passed) return p.isRightChoice ? '. The correct decision.' : p.selected ? '. Your answer, not correct.' : '';
+  return p.selected ? (p.isRightChoice ? '. Your answer, correct.' : '. Your answer, not correct.') : '';
+}
+
+/** The line a NOT PASSED result adds, so the unmarked items make sense at first sight. */
+export const OWN_PICKS_LINE = 'This result shows only your own answers. Each answer that is not correct is explained below, with the lesson that teaches it.';
+
+/** Only a passed attempt prints an item's rationale: it says which choice is right. */
+export function rationaleShown(result: Pick<DecisionsResult, 'passed'>): boolean {
+  return result.passed;
+}
+
 // ── credit ──────────────────────────────────────────────────────────────────
 
 /** Records whichever gates this attempt passed. It only ever ADDS: a failed

@@ -29,7 +29,7 @@ export const SAFETY_LESSON_15: SafetyLessonDef = {
   ],
   figure: {
     caption:
-      'The inspection workflow drawn as nine numbered steps in three rows: site, brief, inspect, classify, who and how badly, controls, decision, simulated state, debrief. Below them, an object card shows its status tags: not yet seen, inspected, action chosen, pending qualified confirmation, addressed.',
+      'The inspection workflow drawn as nine numbered steps in three rows: site, brief, inspect, classify, who and how badly, controls, decision, simulated state, debrief. Below them, an object card shows its status tags: not yet seen, inspected, action chosen, pending qualified confirmation, addressed. An object that is only inspected still has its hazard; it is addressed when a fitting control and decision are chosen and, where needed, a qualified person confirms the control.',
     key: [
       'Workflow step',
       'Brief (role, task, rules, resources)',
@@ -198,7 +198,7 @@ export const SAFETY_LESSON_15: SafetyLessonDef = {
   ],
   checkUnit: 's15_check',
   takeaway:
-    'You addressed the hazards in this exercise. Real workplaces require site-specific checks and qualified approvals.',
+    'Addressing the hazards in this exercise is practice. Real workplaces require site-specific checks and qualified approvals.',
   // Exact live glossary names only (verified later; unverified names are dropped).
   // Exact live glossary names only (Comp A check 2026-11-29 + cable lab list 2026-08-15); unverified names dropped.
   glossary: [],

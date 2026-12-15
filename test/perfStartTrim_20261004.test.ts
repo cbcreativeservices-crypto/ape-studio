@@ -43,6 +43,8 @@ const slash = (p: string) => p.split('\\').join('/');
 const WIPE = 'src/features/account/clearLocalAccountData.ts';
 // Snapshots below were taken with the Miking tiles visible (preview state).
 process.env.EXPO_PUBLIC_MIKING_PREVIEW = '1';
+// The hidden Safety & Electrical subject has its own preview switch (2026-12-15).
+process.env.EXPO_PUBLIC_SAFETY_ELECTRICAL_PREVIEW = '1';
 const CATALOG = 'src/screens/lab/labCatalog.ts';
 /** The five modules the wipe used to import, and what each keeps. */
 const MOVED = {
@@ -401,6 +403,11 @@ const GATE_AT_HEAD: Record<string, [boolean, string | null]> = {
   Gallery: [false, null],
   GateLab: [true, 'Gate / Expander'],
   Glossary: [false, null],
+  // Phase 6 (owner's go 2026-12-15, MD:D89): free for everyone. This file runs in the PREVIEW state
+  // (EXPO_PUBLIC_MIKING_PREVIEW=1, above), where the hidden Safety & Electrical subject is on the menu, so each
+  // has its lab name. In the STORE state there is no row and no name: test/answers1215_P6_20261215 pins that.
+  GroundingElectricalLab: [false, 'Grounding & Electrical Fundamentals'],
+  ProAudioSafetyLab: [false, 'Pro Audio Safety Lab'],
   HarmonicLab: [true, 'Harmonics'],
   HarmonographLab: [true, 'Harmonograph'],
   Help: [false, null],
@@ -492,6 +499,9 @@ const GATE_AT_HEAD: Record<string, [boolean, string | null]> = {
 const COUNTS_AT_HEAD: Record<string, string> = {
   // D74 (owner 2026-11-21): Speaker Placement + Cable Dressing -> livesound; Patchbay + Room Design -> production.
   sound: '4 Labs', acoustics: '1 Lab', signal: '7 Labs', mixingworkflow: '4 Labs', production: '4 Labs',
+  // Safety & Electrical (Phase 6, 2026-12-15, MD:D89): PREVIEW state only (this file sets EXPO_PUBLIC_MIKING_PREVIEW=1).
+  // A store build has no such subject and its counts are unchanged: test/answers1215_P6_20261215 pins that.
+  safetyelectrical: '2 Labs',
   // livesound: +1 Stage Plot and Channel Designer; gameaudio: a new subject (2026-11-13, MD:D60).
   livesound: '5 Labs', gameaudio: '1 Lab', equalization: '2 Labs', dynamics: '4 Labs', timefx: '2 Labs', modulation: '3 Labs',
   saturation: '1 Lab', phase: '1 Lab', synthesis: '6 Labs', spatial: '2 Labs', pitch: '4 Labs', // +1 Bass Guitar Physics, moved from instruments (owner 2026-11-23)
@@ -499,7 +509,7 @@ const COUNTS_AT_HEAD: Record<string, string> = {
   visualization: '2 Labs', instruments: '7 Labs', voice: '1 Lab', electronics: '2 Labs', eartraining: '1 Lab',
   calculators: '166 Calculators', // 163 + the 3 Conductor Ampacity (NEC) functions (owner 2026-10-04, receipt calcAmpacity)
 };
-const TOTAL_AT_HEAD = 230; // +2 Game Audio Lab, Stage Plot and Channel Designer (2026-11-13); was 217 before the ampacity calculator; +1 Miking Labs 1-4 (2026-10-04/05); +1 Mixing Guides (2026-10-07, preview state); +1 Miking Lab 5: Voice & Ensemble (2026-10-07); +1 Miking Lab 6: Foley, Field & Scientific (2026-10-08); +1 DJ Systems Lab (2026-10-18)
+const TOTAL_AT_HEAD = 232; // +2 Pro Audio Safety Lab, Grounding & Electrical Fundamentals (2026-12-15, PREVIEW state only: 230 on a store build, pinned by test/answers1215_P6_20261215); +2 Game Audio Lab, Stage Plot and Channel Designer (2026-11-13); was 217 before the ampacity calculator; +1 Miking Labs 1-4 (2026-10-04/05); +1 Mixing Guides (2026-10-07, preview state); +1 Miking Lab 5: Voice & Ensemble (2026-10-07); +1 Miking Lab 6: Foley, Field & Scientific (2026-10-08); +1 DJ Systems Lab (2026-10-18)
 /** Lab 6 group 1 (2026-10-08): a Miking lab is listed once it has a ready lesson, so the
  *  instruments row and the total follow the registry's ready labs (6 when the counts above
  *  were taken) instead of a hard-coded lab total. */
@@ -522,7 +532,7 @@ describe('3. the members-only gate decides exactly as before', () => {
     assert.deepEqual(new Set(reached), before);
   });
 
-  it('GUARD: same membersOnly decision and same lab name for all 153 routes (147 + ProductionPacket, 2026-10-04; + MixingGuides, MixingGuide, 2026-10-07; + DJSystemsLab, 2026-10-18; + GameAudioLab, StagePlotLab, 2026-11-13)', async () => {
+  it('GUARD: same membersOnly decision and same lab name for all 155 routes (147 + ProductionPacket, 2026-10-04; + MixingGuides, MixingGuide, 2026-10-07; + DJSystemsLab, 2026-10-18; + GameAudioLab, StagePlotLab, 2026-11-13; + GroundingElectricalLab, ProAudioSafetyLab, 2026-12-15)', async () => {
     const cat = await import('../src/screens/lab/labCatalog.ts');
     const now: Record<string, [boolean, string | null]> = {};
     for (const r of Object.keys(GATE_AT_HEAD)) now[r] = [cat.isMemberOnlyLabRoute(r), cat.labRouteName(r) ?? null];

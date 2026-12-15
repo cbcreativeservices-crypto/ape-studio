@@ -24,12 +24,17 @@ export type KeyLayout = { cols: number; height: number; cells: KeyCell[]; fs: nu
 /** A key line's printed width (pt), estimated on the safe side (Barlow
  *  Medium runs ≈ 0.41–0.46 em a character; 0.5 em leaves room). */
 export const keyTextW = (text: string, fs: number): number => text.length * fs * 0.5;
+/** How wide a key line prints at `fs` pt. The default is the first estimate
+ *  above; the Grounding drawings pass the font's own widths (owner answer A7,
+ *  2026-12-15: art/sharedB/textWidth.ts keyLineW). Every other caller (the
+ *  Safety drawings) keeps the estimate and lays out exactly as before. */
+export type KeyMeasure = (text: string, fs: number) => number;
 
 /** The key's cells, in the lesson's order, down each column. Two columns on
  *  a phone glass; three where the strip is wide (a tablet, FULL SCREEN). A
  *  line too long for its column wraps onto a second line (never cut off):
  *  that row of the key is drawn two lines tall (browser check 2026-11-29). */
-export function keyLayout(w: number, ts: number, items: number, labels?: readonly string[]): KeyLayout {
+export function keyLayout(w: number, ts: number, items: number, labels?: readonly string[], measure: KeyMeasure = keyTextW): KeyLayout {
   const fs = KEY_FS * ts;
   const row = KEY_ROW * ts;
   const head = KEY_HEAD * ts;
@@ -37,7 +42,7 @@ export function keyLayout(w: number, ts: number, items: number, labels?: readonl
   const rows = Math.ceil(items / cols);
   const colW = (w - 12 * ts) / cols;
   const textW = colW - (2 + KEY_SWATCH.w + 6 + 2) * ts;
-  const linesOf = (i: number): 1 | 2 => (labels && labels[i] != null && keyTextW(labels[i], fs) > textW ? 2 : 1);
+  const linesOf = (i: number): 1 | 2 => (labels && labels[i] != null && measure(labels[i], fs) > textW ? 2 : 1);
   const rowLines: number[] = [];
   for (let i = 0; i < items; i++) {
     const r = i % rows;
@@ -73,14 +78,23 @@ export type StageSplit = {
 /** The drawing keeps at least 55 % of the glass — and at least `minScene`
  *  (what the drawing itself needs) when the glass has room for it; the key
  *  scrolls if it must, never covering the drawing. */
-export function stageSplit(w: number, h: number, ts: number, items: number, labels?: readonly string[], minScene = 0): StageSplit {
-  const layout = keyLayout(w, ts, items, labels);
+export function stageSplit(w: number, h: number, ts: number, items: number, labels?: readonly string[], minScene = 0, measure: KeyMeasure = keyTextW): StageSplit {
+  const layout = keyLayout(w, ts, items, labels, measure);
   const cap = Math.max(40, h * 0.45);
   const room = minScene > 0 ? Math.max(40, h - minScene) : cap;
   // Wrapped lines make the key longer, not the drawing smaller: unless the
   // whole key fits in 40 % of the glass (FULL SCREEN, a tablet), it shows
   // what its one-line layout would and scrolls the rest.
-  const all = Math.min(layout.height, cap, room);
-  const shown = all <= h * 0.4 ? all : Math.min(keyLayout(w, ts, items).height, cap, room);
+  const showOf = (need: number): number => {
+    const all = Math.min(need, cap, room);
+    return all <= h * 0.4 ? all : Math.min(keyLayout(w, ts, items).height, cap, room);
+  };
+  let shown = showOf(layout.height);
+  // A truer measure makes the key SHORTER (fewer doubled rows); it never
+  // makes a drawing smaller. Where the shorter key would now fit in 40 % of
+  // the glass and so be shown whole, it keeps the height it had with the
+  // first estimate and scrolls the rest (owner answer A7, 2026-12-15: the
+  // per-scene table in the fix report has every drawing before and after).
+  if (measure !== keyTextW) shown = Math.min(shown, showOf(keyLayout(w, ts, items, labels).height));
   return { scene: { x: 0, y: 0, w, h: h - shown }, key: { y: h - shown, need: layout.height, shown }, layout };
 }

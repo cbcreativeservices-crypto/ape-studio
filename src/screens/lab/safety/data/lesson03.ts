@@ -28,11 +28,11 @@ export const SAFETY_LESSON_03: SafetyLessonDef = {
     'Never test audio in a person’s ears. Verify a signal on meters or your own controlled listening first, then bring the level up gradually with the performer’s consent and feedback.',
     'A limiter caps the output of a device; it is not proof that the sound at the ear is at a reasonable level. The level at the eardrum depends on the earpiece, how well it fits and how the system is calibrated, so no single limiter number fits everyone. Use appropriate measurement and trained oversight.',
     'If an unexpected spike or feedback happens: mute at once, warn the people affected, find the cause and re-verify before resuming. Console meters, faders and dBFS readings (digital level numbers inside the console) are not calibrated sound levels at the ear.',
-    'Audiences need protection too: good system design and coverage, keeping people back from speakers, lower levels where appropriate (especially for children), level monitoring, hearing protection on offer, quiet zones and clear information.',
+    'Audiences need protection too: good system design and coverage, keeping people back from speakers, lower levels where appropriate (especially for children), level monitoring, hearing protection on offer, quiet zones and clear information. An international guideline for venues sets a maximum level for audiences. It is a ceiling, not a target, and not a worker’s allowance.',
   ],
   figure: {
     caption:
-      'A schematic monitor console page: a monitor path from the console through a headphone or IEM amplifier to a listener shown as a standing figure. Status tags show each part of the state, and a relative level meter (a visual model, not a sound level) sits beside the output. A second panel shows an audience area in front of speakers.',
+      'A schematic monitor console page: a monitor path from the console through a headphone or IEM amplifier to a listener shown as a box labeled LISTENER, with an in-ear pack and earphones drawn inside it. Status tags show each part of the state, and a relative level meter (a visual model, not a sound level) sits beside the output. A second panel shows an audience area in front of speakers.',
     key: [
       'Monitor path: console, then amplifier, then listener',
       'Path MUTED / UNMUTED tag',
@@ -50,7 +50,7 @@ export const SAFETY_LESSON_03: SafetyLessonDef = {
     kind: 'cards',
     unit: 's03_task',
     intro:
-      'A fictional vocalist’s in-ear monitor mix at soundcheck. Each card is one moment and states its own status in words. The tags on the drawing follow four of the cards, in order: “Starting condition”, “Verifying the signal”, “Before a test signal on stage” and “Bringing the mix up”. The meter is a relative visual model only, and no sound plays. More than one order can work; what matters is that no one is exposed to an untested or unexpected signal.',
+      'A fictional vocalist’s in-ear monitor mix at soundcheck. Each card is one moment and states its own status in words. The tags on the drawing follow four of the cards, in any order: “Starting condition”, “Verifying the signal” and “Before a test signal on stage” each set their own tags, and “Bringing the mix up” turns the status to LISTENING once those three are right. The meter is a relative visual model only, and no sound plays. More than one order can work; what matters is that no one is exposed to an untested or unexpected signal.',
     cards: [
       {
         id: 's03_card_start',
@@ -62,18 +62,18 @@ export const SAFETY_LESSON_03: SafetyLessonDef = {
         choices: [
           {
             id: 'a_mute_down',
-            text: 'Mute the path, bring the output down, and ask the vocalist to wait with the earpieces out until routing is checked.',
+            text: 'Mute the path, bring the output down, and ask the vocalist to wait with the earpieces out until routing is checked',
             why: 'Right. A controlled starting condition comes first: muted, down, and no listener on an unverified path.',
           },
           {
             id: 'b_play_check',
-            text: 'Play some music so the vocalist can say whether it works.',
+            text: 'Play some music so the vocalist can say whether it works',
             why: 'That sends an unverified signal at last night’s level into someone’s ears. Verify before anyone listens.',
             dangerous: true,
           },
           {
             id: 'c_trust_last',
-            text: 'Leave everything: it worked yesterday.',
+            text: 'Leave everything: it worked yesterday',
             why: 'Someone may have changed the patch or the level since. Each session starts from a controlled, verified state.',
           },
         ],
@@ -89,17 +89,17 @@ export const SAFETY_LESSON_03: SafetyLessonDef = {
         choices: [
           {
             id: 'a_hot_patch',
-            text: 'Swap the cables quickly while the path is live.',
+            text: 'Swap the cables quickly while the path is live',
             why: 'Patching a live path can create loud pops or route the wrong signal. Mute first, even with no listener.',
           },
           {
             id: 'b_mute_patch',
-            text: 'Mute the output, change the patch, then verify the new routing before anyone listens.',
+            text: 'Mute the output, change the patch, then verify the new routing before anyone listens',
             why: 'Right. Mute before patching, then re-verify. A changed path is an unverified path.',
           },
           {
             id: 'c_tell_later',
-            text: 'Patch it and tell the vocalist afterward what changed.',
+            text: 'Patch it and tell the vocalist afterward what changed',
             why: 'The vocalist should hear about changes before they put the earpieces back in, not after.',
           },
         ],
@@ -115,18 +115,18 @@ export const SAFETY_LESSON_03: SafetyLessonDef = {
         choices: [
           {
             id: 'a_meters_cue',
-            text: 'Check it on the meters and on your own cue at a low, controlled level, with no one wearing the earpieces.',
+            text: 'Check it on the meters and on your own cue at a low, controlled level, with no one wearing the earpieces',
             why: 'Right. Verify on meters or controlled listening of your own, never through someone else’s ears.',
           },
           {
             id: 'b_ask_wear',
-            text: 'Ask the vocalist to put the earpieces in and tell you if they hear it.',
+            text: 'Ask the vocalist to put the earpieces in and tell you if they hear it',
             why: 'That makes a person the test equipment for an unverified signal. Never test audio in someone’s ears.',
             dangerous: true,
           },
           {
             id: 'c_assume',
-            text: 'Skip it; the labels on the patch bay (the panel where cables are plugged in to connect equipment) are probably right.',
+            text: 'Skip it; the labels on the patch bay (the panel where cables are plugged in to connect equipment) are probably right',
             why: 'Labels can be wrong or out of date. Routing is verified, not assumed.',
           },
         ],
@@ -142,17 +142,17 @@ export const SAFETY_LESSON_03: SafetyLessonDef = {
         choices: [
           {
             id: 'a_just_send',
-            text: 'Send it at a low level; it is only a test.',
+            text: 'Send it at a low level; it is only a test',
             why: 'An unannounced signal can startle people or come out far louder than expected. Communicate first.',
           },
           {
             id: 'b_announce',
-            text: 'Tell everyone nearby what you will send and when, get the go-ahead from the stage lead, then start low.',
+            text: 'Tell everyone nearby what you will send and when, get the go-ahead from the stage lead, then start low',
             why: 'Right. Communication comes before any test signal, and the start is quiet and controlled.',
           },
           {
             id: 'c_earplugs',
-            text: 'Hand them earplugs and send it without saying anything.',
+            text: 'Hand them earplugs and send it without saying anything',
             why: 'PPE does not replace warning people. Tell them before the signal, then start low.',
           },
         ],
@@ -168,18 +168,18 @@ export const SAFETY_LESSON_03: SafetyLessonDef = {
         choices: [
           {
             id: 'a_gradual',
-            text: 'Unmute at the low setting and raise it gradually, asking for feedback, stopping where the vocalist is comfortable.',
+            text: 'Unmute at the low setting and raise it gradually, asking for feedback, stopping where the vocalist is comfortable',
             why: 'Right. A gradual rise with consent and feedback keeps the listener in control of their own ears.',
           },
           {
             id: 'b_snap_up',
-            text: 'Unmute straight to last night’s level to save time.',
+            text: 'Unmute straight to last night’s level to save time',
             why: 'Jumping to a level the listener has not agreed to removes the chance to stop before it is too loud.',
             dangerous: true,
           },
           {
             id: 'c_limiter_max',
-            text: 'Push it high: the limiter will stop anything harmful.',
+            text: 'Push it high: the limiter will stop anything harmful',
             why: 'A limiter caps the output; it does not prove the level at the ear is reasonable. Bring it up gradually.',
           },
         ],
@@ -195,18 +195,18 @@ export const SAFETY_LESSON_03: SafetyLessonDef = {
         choices: [
           {
             id: 'a_pull_down',
-            text: 'Pull the fader down a little and keep going.',
+            text: 'Pull the fader down a little and keep going',
             why: 'The cause is unknown and may come back louder. Mute first, then investigate.',
           },
           {
             id: 'b_wait',
-            text: 'Wait to see whether it settles on its own.',
+            text: 'Wait to see whether it settles on its own',
             why: 'Every second of an uncontrolled spike reaches the listener’s ears. Mute immediately.',
             dangerous: true,
           },
           {
             id: 'c_mute_verify',
-            text: 'Mute immediately, warn the vocalist, find the cause, and re-verify the path before unmuting.',
+            text: 'Mute immediately, warn the vocalist, find the cause, and re-verify the path before unmuting',
             why: 'Right. Mute, communicate, correct, verify, then resume. Restarting is never automatic.',
           },
         ],
@@ -222,18 +222,18 @@ export const SAFETY_LESSON_03: SafetyLessonDef = {
         choices: [
           {
             id: 'a_turn_up',
-            text: 'Turn the right side up until they are happy.',
+            text: 'Turn the right side up until they are happy',
             why: 'With one ear open, the other is pushed to make up the difference, often to excessive levels. Never compensate this way.',
             dangerous: true,
           },
           {
             id: 'b_talk',
-            text: 'Talk with them: offer more room sound in the mix (an ambient mic, a microphone that picks up the room) and a better fit, rather than raising one side.',
+            text: 'Talk with them: offer more room sound in the mix (an ambient mic, a microphone that picks up the room) and a better fit, rather than raising one side',
             why: 'Right. The real need is hearing the room. Meet it in the mix and with fit, not by driving one ear harder.',
           },
           {
             id: 'c_refuse_silent',
-            text: 'Ignore the request.',
+            text: 'Ignore the request',
             why: 'Ignoring a performer’s request damages trust and leaves the problem in place. Offer a safer alternative.',
           },
         ],
@@ -249,17 +249,17 @@ export const SAFETY_LESSON_03: SafetyLessonDef = {
         choices: [
           {
             id: 'a_turn_up',
-            text: 'Turn it up; the front rows chose their seats.',
+            text: 'Turn it up; the front rows chose their seats',
             why: 'That raises exposure for the people already closest. The operator is responsible for preventing excessive sound.',
           },
           {
             id: 'b_layered',
-            text: 'Improve coverage instead (aim speakers, add fill speakers), keep people back from the speakers, keep levels moderate and monitored, offer hearing protection, a quiet zone and information.',
+            text: 'Improve coverage instead (aim speakers, add fill speakers), keep people back from the speakers, keep levels moderate and monitored, offer hearing protection, a quiet zone and information',
             why: 'Right. Several layers together: better design first, then distance, level, monitoring, protection and information. Children especially benefit from lower levels.',
           },
           {
             id: 'c_earplugs_only',
-            text: 'Hand out earplugs at the door and leave the system as it is.',
+            text: 'Hand out earplugs at the door and leave the system as it is',
             why: 'Hearing protection helps, but it comes after better coverage, distance and level control, not instead of them.',
           },
         ],
@@ -274,17 +274,17 @@ export const SAFETY_LESSON_03: SafetyLessonDef = {
       choices: [
         {
           id: 'a_mute',
-          text: 'Mute the path immediately, then warn, find the cause and re-verify before resuming.',
+          text: 'Mute the path immediately, then warn, find the cause and re-verify before resuming',
           why: 'Right. Muting ends the exposure; the cause is found and checked before anyone listens again.',
         },
         {
           id: 'b_eq',
-          text: 'Reach for the EQ to remove the problem frequency.',
+          text: 'Reach for the EQ to remove the problem frequency',
           why: 'That can come later. Muting ends the exposure first.',
         },
         {
           id: 'c_ask',
-          text: 'Ask the performer whether it was too loud.',
+          text: 'Ask the performer whether it was too loud',
           why: 'Mute first, then communicate. Asking while it continues keeps them exposed.',
         },
       ],
@@ -296,17 +296,17 @@ export const SAFETY_LESSON_03: SafetyLessonDef = {
       choices: [
         {
           id: 'a_nothing',
-          text: 'Nothing special; it is quiet.',
+          text: 'Nothing special; it is quiet',
           why: 'Test signals can come out far louder than expected through an unverified path. Communicate first.',
         },
         {
           id: 'b_warn',
-          text: 'Mute and verify the routing, tell the people nearby what and when, get the go-ahead, then start low.',
+          text: 'Mute and verify the routing, tell the people nearby what and when, get the go-ahead, then start low',
           why: 'Right. Verify, communicate and start controlled. No one is surprised by it.',
         },
         {
           id: 'c_limiter',
-          text: 'Make sure a limiter is on; that is enough.',
+          text: 'Make sure a limiter is on; that is enough',
           why: 'A limiter is not a warning and not proof of a reasonable level at anyone’s ears.',
         },
       ],
@@ -318,17 +318,17 @@ export const SAFETY_LESSON_03: SafetyLessonDef = {
       choices: [
         {
           id: 'a_same',
-          text: 'They are the same thing with different names.',
+          text: 'They are the same thing with different names',
           why: 'They answer different questions: one guides what audiences experience, the other estimates a worker’s daily dose.',
         },
         {
           id: 'b_different',
-          text: 'Audience guidance sets a maximum for the public, not a target and not a worker’s allowance; a worker’s daily dose is planned separately.',
+          text: 'Audience guidance sets a maximum for the public, not a target and not a worker’s allowance; a worker’s daily dose is planned separately',
           why: 'Right. An audience maximum is not a level to aim for, and local limits may be stricter. Crew exposure is planned with its own model.',
         },
         {
           id: 'c_target',
-          text: 'The audience guideline’s maximum level is the level the show should reach.',
+          text: 'The audience guideline’s maximum level is the level the show should reach',
           why: 'It is a ceiling, not a goal. Lower levels are often appropriate, especially for children.',
         },
       ],

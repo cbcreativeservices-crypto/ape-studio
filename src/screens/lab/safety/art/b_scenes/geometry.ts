@@ -45,6 +45,14 @@ export const SCENES: readonly {
 /** Inside a panel: the floor line, the tag chip and the cue line. */
 export const FLOOR_Y = 92;
 export const TAG = { dx: 6, dy: 98, w: 62, h: 13 } as const;
+/**
+ * The width of each tag's plate. The green paper tag is wider (owner answer A4, 2026-12-15, "after a fit
+ * check"): its words, TAG AND PLAN, are 55.5 pt wide at the 9 pt floor, and on a 320-wide phone a 62-unit
+ * plate is only 49 pt, so the first and last letters fell off the green onto the dark panel and could not be
+ * read (the words it replaced, with a check mark after each, were as wide and were cut the same way). 74 units is 58 pt there.
+ * NO RECORD (44.6 pt) fits the 62-unit plate on every phone and is unchanged.
+ */
+export const TAG_W: Readonly<Record<'present' | 'missing', number>> = { present: 74, missing: TAG.w };
 export const CUE_DY = 114;
 /** The keep-out zone on the floor of scenes 1, 5 and 6 (panel-relative). */
 export const ZONE: Readonly<Record<'platform' | 'array' | 'below', { dx: number; dy: number; w: number; h: number }>> = {
@@ -58,7 +66,7 @@ export const LABELS: readonly FigLabel[] = SCENES.flatMap((s): FigLabel[] => [
   { x: s.x + 12, y: s.y + 5, text: String(s.n), fs: 10, color: INK.title, align: 'center', w: 16 },
   { x: s.x + 24, y: s.y + 5, text: s.short, fs: 9.5, color: INK.text, align: 'left', w: 70 },
   ...(s.tag
-    ? [{ x: s.x + TAG.dx + TAG.w / 2, y: s.y + TAG.dy + 0.5, text: s.tag === 'present' ? 'TAG ✓ PLAN ✓' : 'NO RECORD', fs: 9, color: s.tag === 'present' ? '#0b1a10' : '#ffd0a6', align: 'center' as const, w: TAG.w }]
+    ? [{ x: s.x + TAG.dx + TAG_W[s.tag] / 2, y: s.y + TAG.dy + 0.5, text: s.tag === 'present' ? 'TAG AND PLAN' : 'NO RECORD', fs: 9, color: s.tag === 'present' ? '#0b1a10' : '#ffd0a6', align: 'center' as const, w: TAG_W[s.tag] }]
     : []),
 ]);
 
@@ -96,5 +104,5 @@ export const KEY_SWATCHES: readonly KeySwatch[] = [
 ];
 
 /** Where the walk lights the paperwork tag (scene 1) and the keep-out area (scene 5). */
-export const MARK_PAPERWORK = { x: SCENES[0].x + TAG.dx - 2, y: SCENES[0].y + TAG.dy - 2, w: TAG.w + 4, h: TAG.h + 4 } as const;
+export const MARK_PAPERWORK = { x: SCENES[0].x + TAG.dx - 2, y: SCENES[0].y + TAG.dy - 2, w: TAG_W.present + 4, h: TAG.h + 4 } as const;
 export const MARK_EXCLUSION = { x: SCENES[4].x + ZONE.array.dx - 4, y: SCENES[4].y + 50, w: ZONE.array.w + 8, h: 48 } as const;

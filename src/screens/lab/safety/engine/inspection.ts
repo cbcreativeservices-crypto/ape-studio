@@ -19,6 +19,13 @@
  *   • a hazard is ADDRESSED when it was inspected, classified as a hazard, at
  *     least one valid control was chosen, no unsafe control was chosen, and
  *     the decision is not 'proceed';
+ *   • an EMERGENCY hazard (the scene's own fitting decision, `obj.decision`,
+ *     is 'emergency': the festival's thunder and heat-stroke today) is
+ *     addressed ONLY with the Emergency decision. Correct or Hold leaves it
+ *     not addressed, in practice and in the final inspection (owner answer
+ *     B2, 2026-12-15). No other fitting decision is scored: a hazard whose
+ *     fitting decision is Correct or Hold is still addressed by any decision
+ *     except Proceed;
  *   • a valid control that needs another authorized role makes it "held —
  *     pending qualified confirmation": it counts as addressed in the
  *     simulation, never as an instant repair;
@@ -126,6 +133,7 @@ export type MissReason =
   | 'no_valid_control'
   | 'no_decision'
   | 'decision_proceed'
+  | 'decision_not_emergency'
   | 'unsafe_on_normal'
   | 'needless_action';
 
@@ -137,6 +145,7 @@ export const MISS_WORDS: Readonly<Record<MissReason, string>> = {
   no_valid_control: 'No control that fits this hazard was chosen.',
   no_decision: 'No decision was recorded.',
   decision_proceed: 'The decision was to proceed with the hazard still in place.',
+  decision_not_emergency: 'This hazard is an emergency. Only the Emergency decision addresses it, and a different decision was recorded.',
   unsafe_on_normal: 'An unsafe action was taken on a normal item.',
   needless_action: 'A normal item was handled as if it were a hazard.',
 };
@@ -169,6 +178,12 @@ export type ObjectOutcome = {
   state: SimulatedState;
 };
 
+/** An EMERGENCY hazard: the scene's own fitting decision is Emergency (owner
+ *  answer B2, 2026-12-15). Only that decision addresses it. */
+export function needsEmergencyDecision(obj: InspectObject): boolean {
+  return obj.hazard && obj.decision === 'emergency';
+}
+
 export function evaluateObject(obj: InspectObject, rec: ObjectRecord | undefined): ObjectOutcome {
   const chosen = new Set(rec?.controls ?? []);
   const picked = obj.controls.filter((c) => chosen.has(c.id));
@@ -190,6 +205,8 @@ export function evaluateObject(obj: InspectObject, rec: ObjectRecord | undefined
   else if (!validPicked.length) reason = 'no_valid_control';
   else if (!rec.decision) reason = 'no_decision';
   else if (rec.decision === 'proceed') reason = 'decision_proceed';
+  // B2 (owner, 2026-12-15): an emergency is addressed only with the Emergency decision.
+  else if (needsEmergencyDecision(obj) && rec.decision !== 'emergency') reason = 'decision_not_emergency';
   const ok = !reason;
   const pending = ok && validPicked.some((c) => c.needsAuthorized);
   return {
@@ -260,6 +277,18 @@ export function evaluateInspection(env: InspectEnvironment, records: InspectionR
   };
 }
 
+/** The debrief's line about the hazards that are not critical (owner answer
+ *  B3, 2026-12-15: "every other hazard"; the rule itself is unchanged,
+ *  NON_CRITICAL_SHARE). In all eight sites and every final version the rule
+ *  works out to every one of them, and the line says so. Were a set ever large
+ *  enough for the rule to allow a miss, the line states the number the rule
+ *  really needs instead of a false "every". */
+export function otherHazardsLine(n: { total: number; addressed: number; needed: number }): string {
+  return n.needed >= n.total
+    ? `Other hazards addressed: ${n.addressed}. A pass needs every other hazard addressed as well.`
+    : `Other hazards addressed: ${n.addressed}. A pass needs at least ${n.needed}.`;
+}
+
 /** Guided practice right after one object is recorded: does this choice stop
  *  the exercise (spec §3: a critical unsafe path ends before simulated work
  *  continues)? A critical hazard not addressed, or an unsafe action on a
@@ -316,7 +345,8 @@ export const GROUP_IN_SENTENCE: Readonly<Record<Group, string>> = {
 /** Guided feedback after a hazard is recorded: who could be harmed, how
  *  badly, and the decision the scene calls for (S-CODE-012 / S-TXT3-004: the
  *  line was built from option labels, and the fitting decision was never
- *  shown anywhere). Display only: scoring does not read `obj.decision`. */
+ *  shown anywhere). Scoring reads `obj.decision` for ONE case only: an
+ *  emergency hazard needs the Emergency decision (needsEmergencyDecision, B2). */
 export function sceneFactsLine(obj: InspectObject): string | undefined {
   if (!obj.hazard || !obj.exposed?.length || !obj.severity) return undefined;
   const who = listWords(obj.exposed.map((g) => GROUP_IN_SENTENCE[g]));

@@ -15,8 +15,10 @@
  *          out as intact in every state.
  *
  * Every word the learner reads comes from data/lesson08.ts; the page adds
- * only the chrome. No sound. Progress: local only; the page marks itself
- * done (PagedLab manualDone) once every quick check is right.
+ * only the chrome. No sound. Progress: the page marks itself done (PagedLab
+ * manualDone) once every quick check is right AND SCENARIO has once been set
+ * to “Radio interference”, the state the guide asks for last (owner answers
+ * D1 + D5, 2026-12-15; handsOnGoal.ts).
  */
 import { useMemo, useState } from 'react';
 import { View, useWindowDimensions } from 'react-native';
@@ -33,6 +35,8 @@ import { GroundLoopStage, type LoopStageState } from '../art/groundLoop/scene';
 import { L08_SCENARIOS, START, groundLoopModel, noiseShort, type L08ScenarioId } from '../art/groundLoop/model';
 import { LessonEnd, LessonReading, NowBox, TryIt, partStyles } from './groupBParts';
 import { GROUNDING_WALKS } from './groundingGuides';
+import { goalLine } from './handsOnGoal';
+import { useGoalReached } from './useGoalReached';
 
 type Sim = Extract<Interaction, { kind: 'simulator' }>;
 const L = LESSON_08;
@@ -125,6 +129,8 @@ export function Lesson08Page({ ctx, walkHost = false }: { ctx: PageCtx; walkHost
     [],
   );
   const walk: WalkBinding = { walk: WALK, state: walkState, setters: walkSetters };
+  // The hands-on part of "done" (owner answers D1 + D5): the state the guide asks for last, reached once.
+  const goalReached = useGoalReached(WALK, walkState);
 
   const shown: SimState[] = STATE[scenario] ? [STATE[scenario]] : [];
 
@@ -151,7 +157,7 @@ export function Lesson08Page({ ctx, walkHost = false }: { ctx: PageCtx; walkHost
 
           <TryIt intro={SIM.intro} rows={SIM.controls.map((c) => ({ name: c.range ? `${c.label} · ${c.range}` : c.label, note: c.note }))} />
 
-          <LessonEnd lesson={L} ctx={ctx} checksAnchor="ge.08.checks" />
+          <LessonEnd lesson={L} ctx={ctx} checksAnchor="ge.08.checks" goalReached={goalReached} goalLeft={goalReached || ctx.isDone ? null : goalLine(WALK, walkState)} />
         </View>
       </RackUnit>
       {walkHost ? <WalkthroughHost binding={walk} /> : null}

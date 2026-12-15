@@ -71,7 +71,7 @@ export const SAFETY_SCREEN_GUIDES_C: Partial<Record<SafetyLessonId, ScreenGuide>
       'Under the reading: three QUICK CHECKS, then NEXT at the end of the page.',
     ],
     changes: [
-      'With b at 0.4 m: x at 0.1 m reads INSIDE, 0.4 m THRESHOLD, 0.5 m OUTSIDE.',
+      'With b at 0.4 m: x at 0.1 m reads INSIDE, 0.4 m THRESHOLD, 0.5 m OUTSIDE. At THRESHOLD and at OUTSIDE, STATUS reads HOLD.',
       'Any CONDITION turns STATUS to HOLD, even while PROJECTION reads INSIDE.',
       'RESTRICT AREA AND GET CORRECTION draws the RESTRICTED AREA and reads PENDING QUALIFIED CORRECTION.',
     ],
@@ -81,7 +81,7 @@ export const SAFETY_SCREEN_GUIDES_C: Partial<Record<SafetyLessonId, ScreenGuide>
       'Never catch falling equipment: clear people, keep the area restricted and notify the responsible staff.',
     ],
     tryThis: [
-      'Set b to 0.4 m and OFFSET to 0.5 m: PROJECTION reads OUTSIDE. Widen b to 0.6 m: INSIDE again.',
+      'Set b to 0.4 m and OFFSET to 0.5 m: PROJECTION reads OUTSIDE and STATUS reads HOLD. Widen b to 0.6 m: INSIDE again, and STATUS no longer reads HOLD.',
       'Set OFFSET to 0.1 m and CONDITION to WIND: STATUS reads HOLD while PROJECTION still reads INSIDE.',
       'Open SCENE, pick PUBLIC NEARBY, then pick RESTRICT AREA AND GET CORRECTION under RESPONSE: PENDING QUALIFIED CORRECTION.',
     ],

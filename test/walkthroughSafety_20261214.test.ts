@@ -315,7 +315,8 @@ describe('6. audit pass 2 (2026-12-14): what the second read found', () => {
   it('S2-001 / S2-002 / S2-013: every pick, open and site tap is a change the guide sees', () => {
     // The guide checks a step only after the page reports a change (evaluate.ts): a card answered or opened
     // before its step reported none when it was tapped again, and the step could not finish.
-    assert.match(page('SafetyCardLessonPage.tsx'), /const pick = \(q: string, c: string\) => \{\s*pickAnswer\(q, c\);\s*setPicks\(\(n\) => n \+ 1\);\s*\};/);
+    // (B8 / A5, 2026-12-15: the same pick also notes the card answered last and a card answered right once)
+    assert.match(page('SafetyCardLessonPage.tsx'), /const pick = \(q: string, c: string\) => \{\s*pickAnswer\(q, c\);\s*setPicks\(\(n\) => n \+ 1\);/);
     assert.match(page('SafetyCardLessonPage.tsx'), /cardWalkValue\(c, answers\[c\.id\]\)\]\)\), picks, \.\.\.reported \}\)/);
     assert.match(page('BLessonPage.tsx'), /const onOpen = \(id: string\) => \{\s*setOpenId\(id\);\s*setOpens\(\(n\) => n \+ 1\);\s*\};/);
     assert.equal(page('BLessonPage.tsx').split('setOpenId').length - 1, 2, 'declared once, called once: every open goes through onOpen');
@@ -332,16 +333,19 @@ describe('6. audit pass 2 (2026-12-14): what the second read found', () => {
   });
   it('S2-003 / S2-004 / S2-015: Lesson 3’s NOTICE lines say what the drawing shows after the right answer', () => {
     const G = read(`${SRC}art/monitorPath/geometry.ts`);
-    assert.match(G, /path: stage >= 1 && !listening \? \{ text: 'MUTED', ok: true \}/);
-    assert.match(G, /listener: stage >= 1 && stage < 3 \? \{ text: 'NOT WEARING', ok: true \}/);
-    assert.match(G, /meterWord: stage === 0 \? 'HIGH' : listening \? 'MID' : 'LOW'/);
-    assert.match(G, /routing: tag\(stage >= 2, 'VERIFIED', 'UNVERIFIED'\)/);
+    // owner answer B8 (2026-12-15): each tag follows its own card (r.start, r.verify, r.test), not a stage count
+    assert.match(G, /path: !r\.start \? \{ text: 'UNMUTED', ok: false \} : listening \? \{ text: 'UNMUTED', ok: true \} : \{ text: 'MUTED', ok: true \}/);
+    assert.match(G, /listener: !r\.start \? \{ text: 'WEARING', ok: false \} : r\.verify && r\.test \? \{ text: 'WEARING', ok: true \} : \{ text: 'NOT WEARING', ok: true \}/);
+    assert.match(G, /meterWord: !r\.start \? 'HIGH' : listening \? 'MID' : 'LOW'/);
+    assert.match(G, /routing: tag\(r\.verify, 'VERIFIED', 'UNVERIFIED'\)/);
     assert.equal(step(3, 'set_start').notice, 'The PATH tag now reads MUTED and the LISTENER tag reads NOT WEARING, and the relative meter reads LOW. The ROUTING tag still reads UNVERIFIED.');
     assert.match(step(3, 'verify_signal').notice, /^The ROUTING tag now reads VERIFIED\./);
-    // The drawing counts the cards in order, so step 2 asks for card 1 first.
+    // The NOTICE reads the LISTENER tag, which needs “Starting condition” right, so step 2 asks for card 1 first.
     assert.deepEqual(step(3, 'verify_signal').keep, [{ rule: { param: 's03_card_start', eq: 'a_mute_down' }, hint: 'First, answer the card “Starting condition”.' }]);
-    // The FEEDBACK FAULT lamp is drawn unlit in every state: the NOTICE speaks of the card, in the past tense.
-    assert.match(read(`${SRC}art/monitorPath/scene.tsx`), /The FEEDBACK FAULT marker is drawn\n \* unlit/);
+    // Owner answer A5 (2026-12-15): the FEEDBACK FAULT lamp is drawn LIT, steady, on the spike card only (it
+    // was unlit in every state). The NOTICE still speaks of the card, in the past tense.
+    assert.match(read(`${SRC}art/monitorPath/scene.tsx`), /The FEEDBACK FAULT marker is\n \* drawn LIT, steady, while the spike card is the card in hand/);
+    assert.match(read(`${SRC}art/monitorPath/scene.tsx`), /<LampLens b=\{FAULT\} color=\{SA_INK\.stop\} on=\{faultLit\} \/>/);
     assert.match(step(3, 'handle_spike').notice, /^On this card, the relative meter jumped to its top and the FEEDBACK FAULT marker lit\./);
     assert.doesNotMatch(step(3, 'handle_spike').notice, /marker is lit/);
     assert.match(read(`${SRC}data/lesson03.ts`), /'Path MUTED \/ UNMUTED tag'/);

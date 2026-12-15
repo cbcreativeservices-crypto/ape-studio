@@ -48,7 +48,7 @@ export const LESSON_09: LessonDef = {
     cards: [
       {
         id: 'l09_card_parallel',
-        title: 'Route A — along the lighting feeder',
+        title: 'Route A: along the lighting feeder',
         details: [
           'The mic line runs right next to a busy lighting power feeder for most of the stage width.',
           'Both cables are in good condition.',
@@ -74,7 +74,7 @@ export const LESSON_09: LessonDef = {
       },
       {
         id: 'l09_card_separate',
-        title: 'Route B — a separate path',
+        title: 'Route B: a separate path',
         details: [
           'The mic line takes its own path along the far side of the stage, away from power.',
           'It is a little longer and stays clear of walkways.',
@@ -100,7 +100,7 @@ export const LESSON_09: LessonDef = {
       },
       {
         id: 'l09_card_crossing',
-        title: 'Route C — one short crossing',
+        title: 'Route C: one short crossing',
         details: [
           'Route C goes straight toward the mixer and crosses the lighting feeder once.',
           'The plan crosses it near a right angle, then moves away from it.',
@@ -126,7 +126,7 @@ export const LESSON_09: LessonDef = {
       },
       {
         id: 'l09_card_transformer',
-        title: 'Route D — beside the dimmer rack',
+        title: 'Route D: beside the dimmer rack',
         details: [
           'The shortest path runs right alongside a dimmer rack with a large transformer.',
           'Dimmers can create buzz, and transformers create strong low-frequency magnetic fields.',

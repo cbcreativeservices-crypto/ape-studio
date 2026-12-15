@@ -57,6 +57,7 @@ import { useScreenGuideWork } from '../../../features/lab/screenGuide/introHold'
 // bezel captions (row 7), the lane's − / + keys (row 8).
 import { SoundOffLine, soundOffLineText } from './silentPath';
 import { captionsIdFor, markCaptionsSeen, useCaptionsUnseen } from './bezelFirstSight';
+import { nextWellChrome } from './wellChrome';
 import { laneStepA11y, laneStepTries } from './laneStep';
 import { TRAY_READ_MIN, peekHeight, shouldPeek, shouldTrayFold } from './peekRules';
 import { DrawingPlaceholder, ModelNote } from './ModelNote';
@@ -1070,8 +1071,11 @@ export function RackUnit({
           // While folded the glass is clipped, so the well's top says nothing
           // about the chrome: read it only with the whole display showing.
           if (!stage.minWell || stageCollapsed || folded) return;
-          const c = Math.round(e.nativeEvent.layout.y) - glassH;
-          if (c > 0 && c !== wellChromeH) setWellChromeH(c);
+          // A reading one point off the chrome already held is the phone's pixel
+          // grid, never a change (wellChrome.ts: it set the glass shimmering
+          // between two heights without end on a Pixel 7 Pro, 2026-12-15).
+          const c = nextWellChrome(wellChromeH, e.nativeEvent.layout.y, glassH);
+          if (c !== wellChromeH) setWellChromeH(c);
         }}
       >
         <ScrollLockProvider value={setWellLocked}>

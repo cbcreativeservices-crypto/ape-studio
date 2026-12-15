@@ -15,8 +15,11 @@
  *          over the six views of the lesson's 'compare' interaction.
  *
  * Every word the learner reads comes from data/lesson07.ts; the page adds
- * only the chrome. No sound, no motion. Progress: local only; the page marks
- * itself done (PagedLab manualDone) once every quick check is right.
+ * only the chrome. No sound, no motion. Progress: the page marks itself done
+ * (PagedLab manualDone) once every quick check is right AND the PHANTOM view
+ * “Phantom · Pin 1 open” has once been picked, the last state the guide asks
+ * for (its last step of all only reads the key; owner answers D1 + D5,
+ * 2026-12-15; handsOnGoal.ts).
  */
 import { useMemo, useState } from 'react';
 import { View, useWindowDimensions } from 'react-native';
@@ -35,6 +38,8 @@ import { ALL_VIEWS, CONFIG_VIEWS, PHANTOM_VIEWS, START_VIEW, isPhantom, phantomP
 import { LessonEnd, LessonReading, NowBox, TryIt, partStyles } from './groupBParts';
 import { GE07_LABELS } from './lesson07Walk';
 import { GROUNDING_WALKS } from './groundingGuides';
+import { goalLine } from './handsOnGoal';
+import { useGoalReached } from './useGoalReached';
 
 type Compare = Extract<Interaction, { kind: 'compare' }>;
 const L = LESSON_07;
@@ -135,6 +140,8 @@ export function Lesson07Page({ ctx, walkHost = false }: { ctx: PageCtx; walkHost
     [],
   );
   const walk: WalkBinding = { walk: WALK, state: walkState, setters: walkSetters };
+  // The hands-on part of "done" (owner answers D1 + D5): the state the guide asks for last, reached once.
+  const goalReached = useGoalReached(WALK, walkState);
 
   const shown: SimState[] = STATE[view] ? [STATE[view]] : [];
 
@@ -169,7 +176,7 @@ export function Lesson07Page({ ctx, walkHost = false }: { ctx: PageCtx; walkHost
             ]}
           />
 
-          <LessonEnd lesson={L} ctx={ctx} checksAnchor="ge.07.checks" />
+          <LessonEnd lesson={L} ctx={ctx} checksAnchor="ge.07.checks" goalReached={goalReached} goalLeft={goalReached || ctx.isDone ? null : goalLine(WALK, walkState)} />
         </View>
       </RackUnit>
       {walkHost ? <WalkthroughHost binding={walk} /> : null}

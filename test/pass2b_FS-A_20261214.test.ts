@@ -193,7 +193,10 @@ describe('S2-A-002 · Lessons 1, 4, 5: the banner anchor only on the first criti
 /* ── S2-A-003 / S2-A-004 · Lesson 3: the tags and the cards agree ────────── */
 
 describe('S2-A-003 / S2-A-004 · Lesson 3: the LISTENER tag follows the cards', () => {
-  const listener = (stage: number) => G3.monitorStatus(stage).tags.listener;
+  // owner answer B8 (2026-12-15): each tag follows its own card. `at(n)` is the guide's order: the first n
+  // of the four cards answered right. The any-order table is pinned in test/answers1215_SC_20261215.test.ts.
+  const at = (n: number) => G3.monitorStatus({ start: n >= 1, verify: n >= 2, test: n >= 3, bringUp: n >= 4 });
+  const listener = (stage: number) => at(stage).tags.listener;
 
   it('as found: wearing (a fault); set-up: earpieces out; after the test-signal card: wearing; listening: wearing', () => {
     assert.deepEqual(listener(0), { text: 'WEARING', ok: false });
@@ -204,7 +207,7 @@ describe('S2-A-003 / S2-A-004 · Lesson 3: the LISTENER tag follows the cards', 
   });
 
   it('at stage 3 the drawing shows every word of the card “Bringing the mix up”', () => {
-    const st = G3.monitorStatus(3);
+    const st = at(3);
     assert.equal(st.head, 'STATUS · SETTING UP');
     assert.equal(st.tags.path.text, 'MUTED');
     assert.equal(st.meterWord, 'LOW');
@@ -218,19 +221,21 @@ describe('S2-A-003 / S2-A-004 · Lesson 3: the LISTENER tag follows the cards', 
   it('the guide’s NOTICE lines for stages 1 and 2 still read NOT WEARING, as drawn', () => {
     assert.match(step(3, 'set_start').notice, /the LISTENER tag reads NOT WEARING/);
     assert.match(step(3, 'verify_signal').notice, /The LISTENER tag reads NOT WEARING/);
-    assert.equal(G3.monitorStatus(1).tags.listener.text, 'NOT WEARING');
-    assert.equal(G3.monitorStatus(2).tags.listener.text, 'NOT WEARING');
+    assert.equal(at(1).tags.listener.text, 'NOT WEARING');
+    assert.equal(at(2).tags.listener.text, 'NOT WEARING');
   });
 
   it('the help text no longer says the earpieces stay out for all of SETTING UP', () => {
     const changes: string[] = SAFETY_SCREEN_GUIDES_A.s03_monitors_audience.changes;
-    assert.ok(changes.some((l) => l.includes('then SETTING UP (muted and turned down, earpieces out until the checks are done), then LISTENING')));
+    // B8 (2026-12-15): the line now names the cards that put the earpieces back in
+    assert.ok(changes.some((l) => l === 'With all three right, LISTENER reads WEARING again and LIMITER reads CONFIGURED; add “Bringing the mix up” and SETTING UP becomes LISTENING.'));
+    assert.ok(!changes.join(' ').includes('earpieces out until the checks are done'));
     assert.ok(!changes.join(' ').includes('(muted, turned down, earpieces out)'));
   });
 
   it('S2-A-004: step 2 lights the card and the status tags (not the meter, which does not change)', () => {
     assert.deepEqual(anchorsOf(step(3, 'verify_signal')), ['sa.03.card_verify', 'sa.03.status']);
-    assert.equal(G3.monitorStatus(1).meterWord, G3.monitorStatus(2).meterWord);
+    assert.equal(at(1).meterWord, at(2).meterWord);
     assert.ok(G3.ZONES.some((z: AnyRec) => z.anchor === 'sa.03.status'));
   });
 });

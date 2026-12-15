@@ -84,6 +84,12 @@ const allText = (gd: Guide) => `${gd.intro?.learning ?? ''}\n${gd.intro?.start ?
 
 const PAGE = { 7: `${GP}pages/Lesson07Page.tsx`, 8: `${GP}pages/Lesson08Page.tsx`, 10: `${GP}pages/Lesson10Page.tsx` } as const;
 const SCENE = { 7: `${GP}art/shields/scene.tsx`, 8: `${GP}art/groundLoop/scene.tsx`, 10: `${GP}art/humScope/scene.tsx` } as const;
+// The QUICK CHECKS are the lab's ONE copy since owner answer F4 (2026-12-15): DecisionCards.QuickChecks. A page that
+// draws it has its words (and its WalkAnchor) on screen through that copy, so the copy is read with the page.
+const QUICK_CHECKS_SRC = (() => {
+  const d = code(`${GP}pages/DecisionCards.tsx`);
+  return d.slice(d.indexOf('export function QuickChecks('), d.indexOf('export type CardAnchors'));
+})();
 const SRC_OF: Record<string, string> = {
   l07_shields_phantom: [PAGE[7], SCENE[7], `${GP}art/shields/model.ts`, `${GP}pages/lesson07Walk.ts`, `${GP}data/lesson07.ts`, `${GP}pages/groupBParts.tsx`].map(code).join('\n'),
   l08_ground_loops: [PAGE[8], SCENE[8], `${GP}art/groundLoop/model.ts`, `${GP}engine/hum.ts`, `${GP}data/lesson08.ts`, `${GP}pages/groupBParts.tsx`].map(code).join('\n'),
@@ -157,7 +163,7 @@ describe('4. the guide quotes the screen’s real names', () => {
     ],
     l08_ground_loops: [
       'SCENARIO', 'SHOW PATHS', 'MODELED NOISE', 'NOISE · MODEL', 'LOOP PATHS', 'PE', 'INTACT', 'NONE', 'NEGLIGIBLE', 'AUDIBLE HUM', 'AUDIBLE',
-      'LOWER HUM, STILL THERE', 'RADIO BUZZ', 'LOOP BROKEN HERE', 'SIGNAL PAIR', 'SHIELD', 'BUILDING PE', 'KEY', 'QUICK CHECKS',
+      'SOME HUM REMAINS', 'RADIO BUZZ', 'LOOP BROKEN HERE', 'SIGNAL PAIR', 'SHIELD', 'BUILDING PE', 'KEY', 'QUICK CHECKS',
       'Healthy balanced system', 'Susceptible system', 'Purpose-built line-level isolator', 'Second signal path', 'Radio interference',
     ],
     l10_hum_buzz: [
@@ -170,7 +176,8 @@ describe('4. the guide quotes the screen’s real names', () => {
     it(`${id}: every pinned name is on the screen AND in the guide`, () => {
       const gt = allText(GUIDES[id]);
       for (const n of names) {
-        assert.ok(SRC_OF[id].includes(n), `"${n}" is no longer in the page source or the lesson data — update the guide`);
+        const src = SRC_OF[id] + (SRC_OF[id].includes('<QuickChecks') ? QUICK_CHECKS_SRC : '');
+        assert.ok(src.includes(n), `"${n}" is no longer in the page source or the lesson data — update the guide`);
         assert.ok(gt.includes(n), `the guide never names "${n}"`);
       }
     });
@@ -202,7 +209,7 @@ describe('5. the values TRY THIS quotes are the model’s and the engine’s', (
     assert.equal(SH.phantomOnPair('p_normal'), 'whole');
     for (const v of SH.CONFIG_VIEWS) assert.equal(SH.phantomPowered(v), false, `${v}: no phantom in a shield setup`);
   });
-  it('L8: healthy → 1 loop, NEGLIGIBLE; susceptible → AUDIBLE; isolator → NONE, PE intact; second path → USB loop, LOWER HUM, STILL THERE', () => {
+  it('L8: healthy → 1 loop, NEGLIGIBLE; susceptible → AUDIBLE; isolator → NONE, PE intact; second path → USB loop, SOME HUM REMAINS', () => {
     assert.equal(GL.groundLoopModel('s1_healthy').loops.length, 1);
     assert.equal(GL.noiseShort('s1_healthy'), 'NEGLIGIBLE');
     assert.equal(GL.noiseShort('s2_susceptible'), 'AUDIBLE');
@@ -210,7 +217,7 @@ describe('5. the values TRY THIS quotes are the model’s and the engine’s', (
     assert.equal(GL.groundLoopModel('s3_isolator').loops.length, 0);
     assert.match(code(PAGE[8]), /m\.loops\.length === 0 \? 'NONE'/);
     assert.deepEqual(GL.groundLoopModel('s4_second_path').loops, ['usb']);
-    assert.equal(GL.groundLoopModel('s4_second_path').word, 'LOWER HUM, STILL THERE');
+    assert.equal(GL.groundLoopModel('s4_second_path').word, 'SOME HUM REMAINS');
     assert.equal(GL.groundLoopModel('s5_rf').word, 'RADIO BUZZ');
     for (const s of GL.L08_SCENARIOS) assert.deepEqual(GL.groundLoopModel(s).pe, { mixer: true, speaker: true });
   });
@@ -243,7 +250,8 @@ describe('6. wiring', () => {
     assert.match(code(`${GP}GroundingElectricalLabScreen.tsx`), /\.\.\.GROUP_B_PAGES/);
     const parts = code(`${GP}pages/groupBParts.tsx`);
     assert.match(parts, /lesson\.checks\.every\(\(q\) => \(answers\[q\.id\] \?\? \[\]\)\.includes\(q\.correctId\)\)/);
-    assert.match(parts, /if \(allRight && !ctx\.isDone\) ctx\.markDone\(\)/);
+    // owner answers D1 + D5 (2026-12-15): done also needs the state the guide asks for last, reached once
+    assert.match(parts, /if \(allRight && goalReached && !ctx\.isDone\) ctx\.markDone\(\)/);
     for (const n of [7, 8, 10] as const) assert.doesNotMatch(code(PAGE[n]), /markLabUnit|labCompletion/);
   });
   it('MORE DETAIL starts closed; glossary chips only from the lesson’s list', () => {
@@ -386,7 +394,8 @@ describe('8. the walks', () => {
           continue;
         }
         assert.ok((c.page as readonly string[]).includes(a), `${a} is not a page anchor`);
-        const checks = a.endsWith('.checks') && parts.includes('<WalkAnchor id={checksAnchor}') && c.src.includes(`checksAnchor="${a}"`);
+        // The checks anchor goes to the one QUICK CHECKS, which wraps itself in it (F4, 2026-12-15).
+        const checks = a.endsWith('.checks') && parts.includes('anchor={checksAnchor}') && parts.includes('<QuickChecks') && QUICK_CHECKS_SRC.includes('<WalkAnchor id={anchor} style={styles.checks}>') && c.src.includes(`checksAnchor="${a}"`);
         assert.ok(c.src.includes(`id="${a}"`) || checks, `${a} is not wrapped in a WalkAnchor on the page`);
       }
       // every rack key the walk names is a dock key on the page

@@ -152,6 +152,10 @@ const Lazy = {
   CalcProjects: lazyScreen(() => require('../screens/lab/calc/CalcProjectsScreen').CalcProjectsScreen),
   CalcResults: lazyScreen(() => require('../screens/lab/calc/CalcResultsScreen').CalcResultsScreen),
   WaveLab: lazyScreen(() => withMembershipPreview(require('../screens/lab/wave/WaveLabHomeScreen').WaveLabHomeScreen)),
+  // Phase 6 step 1 (owner's go 2026-12-15, must-do D89): both labs are FREE (Grounding D2, Safety S3),
+  // so they are Lazy, not MemberGated. The Labs-menu rows and credit are wired behind the hidden switch (safetyElectricalGate.ts).
+  GroundingElectricalLab: lazyScreen(() => withMembershipPreview(require('../screens/lab/grounding/GroundingElectricalLabScreen').GroundingElectricalLabRoute)),
+  ProAudioSafetyLab: lazyScreen(() => withMembershipPreview(require('../screens/lab/safety/SafetyLabScreen').ProAudioSafetyLabRoute)),
   AmplitudeLab: lazyScreen(() => withMembershipPreview(require('../screens/lab/amplitude/AmplitudeOrientation').AmplitudeLabScreen)),
   FoundationsCourse: lazyScreen(() => withMembershipPreview(require('../screens/lab/foundations/FoundationsCourseScreen').FoundationsCourseScreen)),
   CareerFinder: lazyScreen(() => require('../screens/careerfinder/CareerFinderScreen').CareerFinderScreen),
@@ -589,6 +593,8 @@ export function RootNavigator() {
       <Stack.Screen name="CymaticsMembraneStudio" getComponent={MemberGated.CymaticsMembraneStudio} />
       <Stack.Screen name="CymaticsGallery" getComponent={MemberGated.CymaticsGallery} />
       <Stack.Screen name="WaveLab" getComponent={Lazy.WaveLab} options={swipe} />
+      <Stack.Screen name="GroundingElectricalLab" getComponent={Lazy.GroundingElectricalLab} />
+      <Stack.Screen name="ProAudioSafetyLab" getComponent={Lazy.ProAudioSafetyLab} />
       <Stack.Screen name="WaveModule" getComponent={Gated.WaveModule} />
       <Stack.Screen name="EarTrainingLab" getComponent={MemberGated.EarTrainingLab} options={swipe} />
       <Stack.Screen name="EarModule" getComponent={MemberGated.EarModule} />

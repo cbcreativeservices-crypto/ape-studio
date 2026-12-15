@@ -191,6 +191,12 @@ export function LabNavBar({ nav, posLabel }: {
   const labeled = relabelView(nav.view, noun);
   const view = posLabel && !nav.ending && nav.index >= 0 ? { ...labeled, pos: posLabel } : labeled;
   const { height: winH } = useWindowDimensions();
+  // START OVER opens a confirm dialog after the CONTENTS popup has gone (house
+  // helper; iOS refuses to present while a Modal is still closing). The
+  // handoff lives HERE, in the bar that stays mounted: LabContents unmounts
+  // the moment CONTENTS closes, and a handoff owned by it cancelled its own
+  // pending call on that unmount, so START OVER did nothing (found 2026-12-15).
+  const handoff = useModalHandoff();
 
   // Android BACK closes CONTENTS while it is open (registered only then).
   // …and only while this lab is the FOCUSED screen (bug pass 2026-10-01): with
@@ -274,19 +280,22 @@ export function LabNavBar({ nav, posLabel }: {
         onRequestClose={() => setContentsOpen(false)}
         accessibilityViewIsModal
       >
-        {contentsOpen ? <LabContents nav={nav} maxHeight={listMax} noun={noun} /> : null}
+        {contentsOpen ? <LabContents nav={nav} maxHeight={listMax} noun={noun} handoff={handoff} /> : null}
       </Modal>
     </View>
   );
 }
 
-function LabContents({ nav, maxHeight, noun }: { nav: LabNav; maxHeight: number; noun: UnitNoun }) {
+function LabContents({ nav, maxHeight, noun, handoff }: {
+  nav: LabNav;
+  maxHeight: number;
+  noun: UnitNoun;
+  /** The bar's modal handoff (see LabNavBar): never one of this popup's own. */
+  handoff: (next: () => void) => void;
+}) {
   const Noun = noun[0].toUpperCase() + noun.slice(1);
   const { units, index, ending } = nav;
   const close = () => nav.setContentsOpen(false);
-  // START OVER opens a confirm dialog: run it after this popup's Modal has
-  // gone (house helper; iOS refuses to present while one is still closing).
-  const handoff = useModalHandoff();
   return (
     // A tap outside the card closes it; the card swallows its own taps.
     <Pressable accessible={false} style={styles.contentsBackdrop} onPress={close}>

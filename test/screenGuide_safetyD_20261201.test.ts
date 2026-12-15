@@ -274,6 +274,8 @@ describe('6. wiring', () => {
   });
   it('a pass never reads "safe": the end line is the spec’s', () => {
     assert.match(code(PAGES.workbench), /'You addressed the hazards in this exercise\. Real workplaces require site-specific checks and qualified approvals\.'/);
-    assert.equal(SAFETY_LESSON_15.takeaway, 'You addressed the hazards in this exercise. Real workplaces require site-specific checks and qualified approvals.');
+    // C8 (owner 2026-12-15): the TAKEAWAY shows before any inspection and after a failed one, so it no longer says
+    // "You addressed"; the debrief keeps the spec's sentence after a pass, where it is true.
+    assert.equal(SAFETY_LESSON_15.takeaway, 'Addressing the hazards in this exercise is practice. Real workplaces require site-specific checks and qualified approvals.');
   });
 });

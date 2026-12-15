@@ -59,7 +59,7 @@ export const SAFETY_SCREEN_GUIDES_A: Readonly<Record<SafetyGroupAGuideKey, Scree
       start: 'Look at the status tags on THE DRAWING: STATUS · AS FOUND. Then answer “Starting condition”, the first card under TRY IT, and watch the tags change.',
     },
     seeing: [
-      'THE DRAWING: the MONITOR PATH from the CONSOLE through the IEM AMP to the LISTENER, a relative output meter from LOW to HIGH, and an unlit FEEDBACK FAULT marker.',
+      'THE DRAWING: the MONITOR PATH from the CONSOLE through the IEM AMP to the LISTENER, a relative output meter from LOW to HIGH, and a FEEDBACK FAULT marker that is lit only on the card “Unexpected spike in the cue”.',
       'Six status tags: PATH, LISTENER, ROUTING, TEST, LIMITER and PERFORMER. Below, the AUDIENCE AREA: speakers, SPEAKER ZONE, audience and QUIET ZONE. The KEY names every part.',
     ],
     control: [
@@ -68,7 +68,8 @@ export const SAFETY_SCREEN_GUIDES_A: Readonly<Record<SafetyGroupAGuideKey, Scree
       'No sound plays on this page; the meter is a picture, not a level.',
     ],
     changes: [
-      'The tags follow your right answers in order: STATUS · AS FOUND, then SETTING UP (muted and turned down, earpieces out until the checks are done), then LISTENING once the level comes up gradually.',
+      'In any order: “Starting condition” sets PATH, LISTENER and the meter; “Verifying the signal” sets ROUTING; “Before a test signal on stage” sets TEST and PERFORMER.',
+      'With all three right, LISTENER reads WEARING again and LIMITER reads CONFIGURED; add “Bringing the mix up” and SETTING UP becomes LISTENING.',
       'The meter is a relative model only: it never tells you the level at anyone’s ear.',
     ],
     teaches: [
@@ -77,7 +78,7 @@ export const SAFETY_SCREEN_GUIDES_A: Readonly<Record<SafetyGroupAGuideKey, Scree
       'An audience is protected by design, distance, monitoring, quiet zones and hearing protection together.',
     ],
     tryThis: [
-      'Answer “Starting condition”, “Verifying the signal”, “Before a test signal on stage” and “Bringing the mix up” in order and watch each tag turn green.',
+      'Answer “Verifying the signal” first: only ROUTING turns green. Then answer “Starting condition”: PATH reads MUTED, LISTENER reads NOT WEARING and the meter reads LOW.',
       'On “Unexpected spike in the cue”, pick waiting to see whether it settles and read the STOP WORK box.',
     ],
   },

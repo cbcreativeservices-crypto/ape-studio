@@ -179,18 +179,29 @@ describe('2. the stop-work mark', () => {
     for (const isRight of [true, false]) for (const critical of [true, false]) for (const c of [{}, { dangerous: true as const }]) assert.equal(stop(isRight, critical, c), old(isRight, critical, c));
   });
 
+  // Owner answer F4 (2026-12-15): the rack lessons no longer keep a copy of the quick-check card. They draw the
+  // lab's one copy (DecisionCards.QuickChecks), so both fixes are pinned THERE, once, and each of the three files
+  // is pinned to hold no copy of its own that could drift again.
   const RACK_CHECKS = [`${GP}pages/Lesson01Page.tsx`, `${GP}pages/lessonPartsA.tsx`, `${GP}pages/groupBParts.tsx`];
   for (const f of RACK_CHECKS) {
-    it(`G2-006 + G2-008: ${f.split('/').pop()}: no "Correct. Right."; a dangerous wrong pick gets the STOP WORK box`, () => {
+    it(`G2-006 + G2-008: ${f.split('/').pop()}: draws the one QUICK CHECKS and keeps no copy of its own`, () => {
       const s = code(f);
-      assert.match(s, /\{isRight \? \(\/\^Right\\b\/\.test\(c\.why\) \? '' : 'Correct\. '\) : picked \? 'Not quite\. ' : ''\}/);
-      assert.doesNotMatch(s, /\{isRight \? 'Correct\. ' : picked \? 'Not quite\. ' : ''\}/);
-      assert.match(s, /const stop = picked && !isRight && !!c\.dangerous;/);
-      assert.match(s, /const tone = picked \? \(isRight \? 'right' : stop \? 'stop' : 'wrong'\) : 'idle';/);
-      assert.match(s, /import \{ STOP_RED, StopGlyph, cardStyles \} from '\.\/DecisionCards';/);
-      assert.match(s, /stop \? \(\s*<View style=\{cardStyles\.stopBox\}[\s\S]{0,400}?STOP WORK<\/Text>[\s\S]{0,200}?<Text style=\{cardStyles\.stopText\}>\{c\.why\}<\/Text>/);
+      assert.match(s, /import \{ QuickChecks(, cardStyles)? \} from '\.\/DecisionCards';/);
+      assert.equal(s.split('<QuickChecks').length - 1, 1);
+      assert.doesNotMatch(s, /function CheckCard|'Correct\. '|'Not quite\. '|c\.dangerous|stopBox|Try another answer/);
     });
   }
+  it('G2-006 + G2-008: the one copy has both fixes: no "Correct. Right."; a dangerous wrong pick gets the STOP WORK box', () => {
+    assert.match(D, /\{isRightChoice \? \(\/\^Right\\b\/\.test\(c\.why\) \? '' : 'Correct\. '\) : picked \? 'Not quite\. ' : ''\}/);
+    assert.doesNotMatch(D, /\{isRightChoice \? 'Correct\. ' : picked \? 'Not quite\. ' : ''\}/);
+    assert.match(D, /const stop = !isRightChoice && !c\.cautious && \(critical \|\| !!c\.dangerous\);/);
+    assert.match(D, /const tone = picked \? \(isRightChoice \? 'right' : stop \? 'stop' : 'wrong'\) : 'idle';/);
+    assert.match(D, /stop && picked \? \(\s*<View style=\{styles\.stopBox\}[\s\S]{0,400}?STOP WORK<\/Text>[\s\S]{0,200}?<Text style=\{styles\.stopText\}>\{c\.why\}<\/Text>/);
+    // and it is the copy the quick checks use
+    const quick = D.slice(D.indexOf('export function QuickChecks('), D.indexOf('export type CardAnchors'));
+    assert.match(quick, /<CheckCard key=\{q\.id\} n=\{i \+ 1\} q=\{q\} tried=\{answers\[q\.id\] \?\? \[\]\} onPick=\{\(id\) => onPick\(q\.id, id\)\} \/>/);
+    assert.match(quick, /<ChoiceList choices=\{q\.choices\} correctId=\{q\.correctId\} tried=\{tried\} onPick=\{onPick\} \/>/);
+  });
   it('G2-006: every right quick-check answer of the rack lessons starts "Right", so none prints "Correct. Right."', () => {
     for (const n of [1, 3, 4, 6, 7, 8, 10]) for (const q of lesson(n).checks) assert.match(choiceOf(q, q.correctId).why, /^Right\b/, `${q.id}`);
   });
@@ -460,7 +471,7 @@ describe('3. the words each finding asked for', () => {
   });
 
   it('G2-036: Lesson 8’s loop count, the radio step, the key word and the pin 1 line', () => {
-    assert.equal(stepOf(8, 'tap_second_path').notice, 'A laptop on its charger adds a new loop through its USB cable. LOOP PATHS reads 1, as it did on “Susceptible system”, and the meter rises from NEGLIGIBLE to LOWER HUM, STILL THERE.');
+    assert.equal(stepOf(8, 'tap_second_path').notice, 'A laptop on its charger adds a new loop through its USB cable. LOOP PATHS reads 1, as it did on “Susceptible system”, and the meter rises from NEGLIGIBLE to SOME HUM REMAINS.');
     assert.equal(stepOf(8, 'tap_radio').notice, 'The meter reads RADIO BUZZ, although the isolator is still in the signal cable.');
     has(stateOf(8, 's2_susceptible').caption, 'an older input design sends pin 1 through its audio circuit instead of straight to the chassis (the “pin 1 problem”), so shield current gets into the audio.', 'Susceptible system');
     gone(all(8), 'the pin 1 problem from Lesson 7', 'L8');
@@ -536,7 +547,10 @@ describe('4. the pages and drawings', () => {
     assert.match(p, /const shownView: ViewId = short \? 'circuit' : view;/);
     assert.match(p, /const toggleShort = \(\) => setShort\(\(on\) => !on\);/);
     assert.match(p, /view: shownView,/);
-    assert.match(p, /selectedId: closed \? 'closed' : 'open'/);
+    // Owner answer B7 (2026-12-15): the SWITCH key and the VIEW key show the student's OWN values while the demo
+    // is on (they used to show the demo's CLOSED and CIRCUIT); the drawing still shows the demo's.
+    assert.match(p, /selectedId: sw,/);
+    assert.doesNotMatch(p, /selectedId: closed \? 'closed' : 'open'/);
     // the only writers of SWITCH and VIEW are the learner's own picks (and the guide's setters)
     const toggle = p.slice(p.indexOf('const toggleShort'), p.indexOf('const stageState'));
     assert.doesNotMatch(toggle, /setSw\(|setView\(/);

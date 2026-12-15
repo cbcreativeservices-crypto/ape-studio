@@ -9,8 +9,20 @@
  *     in their fixed order, one answer each, changeable until you submit; no
  *     timer. SUBMIT names any decision still open; the result comes from
  *     engine/assessment (scored by choice id). A wrong critical decision
- *     STOPS the attempt: its reason, the rationale and the lesson that teaches
- *     it (ctx.goTo); the learner retakes as a fresh attempt;
+ *     STOPS the attempt: its reason and the lesson that teaches it (ctx.goTo);
+ *     the learner retakes as a fresh attempt;
+ *   • a NOT PASSED attempt shows only the student's own picks, each wrong one
+ *     explained (the choice's own `why`) with its lesson. It never marks the
+ *     right choice on an item and never prints the item's rationale, so a
+ *     second attempt cannot be passed by copying the first result (owner
+ *     answer B5, 2026-12-15). A PASSED attempt keeps the full result: the
+ *     right choice marked on every item and the rationale for a miss;
+ *   • WORK IN PROGRESS is kept for the visit (owner answers F3 + B6,
+ *     2026-12-15; useKeptState): the Part 1 answers, a result being read and
+ *     the final inspection in progress come back after a "Taught in Lesson N ›"
+ *     link or any other page change. Memory only, never a pass. TAKE THE
+ *     DECISIONS AGAIN and TRY A NEW FINAL INSPECTION start clean, START OVER
+ *     empties everything, and nothing outlives the lab screen;
  *   • PART 2 · THE FINAL INSPECTION: one UNMARKED inspection of a vetted
  *     variant drawn by seed (INSPECT_VARIANTS): no hazard count, no markers,
  *     no feedback until it is finished. A retake draws a fresh variant;
@@ -40,14 +52,30 @@ import {
   assessmentPassed,
   evaluateDecisions,
   finalInspectionFor,
+  OWN_PICKS_LINE,
+  rationaleShown,
   recordAssessmentPass,
+  scoredTone,
+  scoredVerdict,
   type DecisionsResult,
   type FinalInspection,
 } from '../engine/assessment';
 import { InspectorBrief, InspectorWorkbench, type InspectorLessonLink } from './InspectorWorkbench';
 import { useSafetySession } from './safetySession';
+import { useKeptState } from './useKeptWork';
 
 export const ASSESSMENT_NUM = 18;
+
+/** The names the final assessment's work in progress is kept under for the visit (F3 + B6). */
+export const FINAL_KEPT = {
+  answers: 'final/answers',
+  result: 'final/result',
+  attempt: 'final/attempt',
+  site: 'final/site',
+  siteAttempt: 'final/siteAttempt',
+  inspection: 'final/inspection',
+} as const;
+
 const LESSON_BY_ID: Readonly<Record<string, { num: number; title: string }>> = Object.fromEntries(SAFETY_LESSONS.map((l) => [l.id, { num: l.num, title: l.title }]));
 
 /** A fresh seed for each final inspection attempt (kept with the attempt so
@@ -57,15 +85,17 @@ const newSeed = () => Math.floor(Date.now() % 2147483647) ^ Math.floor(Math.rand
 const BOTH_GATES = [ASSESSMENT_UNIT, FINAL_INSPECTION_UNIT] as const;
 
 export function SafetyAssessmentPage({ ctx, lessonPage }: { ctx: PageCtx; lessonPage?: (num: number) => number | undefined }) {
-  const [answers, setAnswers] = useState<Record<string, string>>({});
-  const [result, setResult] = useState<DecisionsResult | null>(null);
+  // Work in progress, kept for this visit to the lab (F3 + B6): the Part 1 answers and a result being read.
+  const [answers, setAnswers] = useKeptState<Record<string, string>>(FINAL_KEPT.answers, {});
+  const [result, setResult] = useKeptState<DecisionsResult | null>(FINAL_KEPT.result, null);
   const [missing, setMissing] = useState<string[]>([]);
-  const [attempt, setAttempt] = useState(1);
+  const [attempt, setAttempt] = useKeptState<number>(FINAL_KEPT.attempt, 1);
   // A gate passed earlier in this visit comes back with the page (S-C-001).
   const session = useSafetySession();
   const [units, setUnits] = useState<Set<string>>(() => new Set([...(ctx.isDone ? BOTH_GATES : []), ...(session?.units() ?? [])]));
-  const [fi, setFi] = useState<FinalInspection | null>(null);
-  const [fiAttempt, setFiAttempt] = useState(0);
+  // The final inspection in progress is kept too: the same version of the site, with what was recorded (keepKey).
+  const [fi, setFi] = useKeptState<FinalInspection | null>(FINAL_KEPT.site, null);
+  const [fiAttempt, setFiAttempt] = useKeptState<number>(FINAL_KEPT.siteAttempt, 0);
   const bringLater = useBringLater();
   const finalRef = useRef<View>(null);
   const locked = !!result;
@@ -119,6 +149,8 @@ export function SafetyAssessmentPage({ ctx, lessonPage }: { ctx: PageCtx; lesson
   };
 
   const startFinal = () => {
+    // a new attempt is a fresh version of a site: the inspection kept for the visit goes
+    session?.drop(FINAL_KEPT.inspection);
     setFi((prev) => finalInspectionFor(newSeed(), prev?.variant.id));
     setFiAttempt((n) => n + 1);
   };
@@ -180,6 +212,7 @@ export function SafetyAssessmentPage({ ctx, lessonPage }: { ctx: PageCtx; lesson
               mode="assessment"
               env={fi.env}
               objectIds={fi.variant.objectIds}
+              keepKey={FINAL_KEPT.inspection}
               anchors={{ scene: 'sa.18.scene', key: 'sa.18.key', debrief: 'sa.18.debrief' }}
               lessonLink={lessonLink}
               onResult={(r) => {
@@ -217,6 +250,8 @@ function Disclaimer() {
 
 function ItemCard({ item, picked, onPick, result, flagged }: { item: AssessmentItem; picked: string | undefined; onPick: (id: string) => void; result: DecisionsResult | null; flagged: boolean }) {
   const scored = !!result;
+  // B5: only a PASSED attempt marks the right choice on the items.
+  const passed = !!result?.passed;
   const right = scored && picked === item.correctId;
   return (
     <View style={[cardStyles.card, item.critical && cardStyles.cardCritical, scored && right && cardStyles.cardRight, flagged && styles.flagged]}>
@@ -238,7 +273,8 @@ function ItemCard({ item, picked, onPick, result, flagged }: { item: AssessmentI
         {item.choices.map((c) => {
           const sel = picked === c.id;
           const isRightChoice = c.id === item.correctId;
-          const tone = scored ? (isRightChoice ? 'right' : sel ? (item.critical || c.dangerous ? 'stop' : 'wrong') : 'idle') : sel ? 'sel' : 'idle';
+          const tone = scored ? scoredTone({ passed, selected: sel, isRightChoice, stops: item.critical || !!c.dangerous }) : sel ? 'sel' : 'idle';
+          const verdict = scored ? scoredVerdict({ passed, selected: sel, isRightChoice }) : '';
           return (
             <Pressable
               key={c.id}
@@ -246,7 +282,7 @@ function ItemCard({ item, picked, onPick, result, flagged }: { item: AssessmentI
               disabled={scored}
               accessibilityRole="radio"
               accessibilityState={{ checked: sel, disabled: scored }}
-              accessibilityLabel={`${scored && (isRightChoice || sel) ? c.text.replace(/\.$/, '') : c.text}${scored ? (isRightChoice ? '. The correct decision.' : sel ? '. Your answer, not correct.' : '') : ''}`}
+              accessibilityLabel={`${verdict ? c.text.replace(/\.$/, '') : c.text}${verdict}`}
               style={({ pressed }) => [
                 cardStyles.choice,
                 tone === 'sel' && styles.choiceSel,
@@ -265,7 +301,7 @@ function ItemCard({ item, picked, onPick, result, flagged }: { item: AssessmentI
         })}
       </View>
       {scored && right ? <Text style={[cardStyles.why, cardStyles.whyRight, { paddingLeft: 0 }]}>{item.rationale}</Text> : null}
-      {scored && !right ? <Text style={styles.seeBelow}>Not correct. The reason and the lesson that teaches it are in the result below.</Text> : null}
+      {scored && !right ? <Text style={styles.seeBelow}>Not correct. Why, and the lesson that teaches it, are in the result below.</Text> : null}
     </View>
   );
 }
@@ -298,7 +334,7 @@ function DecisionsResultBlock({
         <Text style={[styles.verdictLine, !result.criticalAllCorrect && { color: '#ffb3a8' }]}>
           {result.criticalAllCorrect ? 'Critical decisions: every one correct.' : `Critical decisions missed: ${result.wrongCritical.join(', ')}. A pass needs every one.`}
         </Text>
-        {passed ? <Text style={styles.verdictLine}>Part 1 is passed. It stays passed for this visit to the lab, whatever happens on a later attempt.</Text> : null}
+        {passed ? <Text style={styles.verdictLine}>Part 1 is passed. It stays passed for this visit to the lab, whatever happens on a later attempt.</Text> : <Text style={styles.verdictLine}>{OWN_PICKS_LINE}</Text>}
       </View>
 
       {wrongItems.length ? (
@@ -321,10 +357,13 @@ function DecisionsResultBlock({
                   </Text>
                 ) : null}
                 {pick ? <Text style={[styles.reviewLine, item.critical ? { color: '#ffd9d3' } : { color: '#ffd0a6' }]}>{pick.why}</Text> : null}
-                <Text style={styles.reviewLine}>
-                  <Text style={styles.reviewLabel}>The reason: </Text>
-                  {item.rationale}
-                </Text>
+                {/* B5: the rationale says which choice is right, so only a passed attempt prints it. */}
+                {rationaleShown(result) ? (
+                  <Text style={styles.reviewLine}>
+                    <Text style={styles.reviewLabel}>The reason: </Text>
+                    {item.rationale}
+                  </Text>
+                ) : null}
                 {link ? (
                   link.go ? (
                     <Pressable onPress={link.go} accessibilityRole="link" accessibilityLabel={link.label} style={({ pressed }) => [styles.link, pressed && cardStyles.choicePressed]}>

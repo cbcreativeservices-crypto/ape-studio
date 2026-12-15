@@ -58,18 +58,18 @@ export const SAFETY_LESSON_06: SafetyLessonDef = {
         choices: [
           {
             id: 'a_sign',
-            text: 'Put an “Exit blocked, use main doors” sign on them.',
+            text: 'Put an “Exit blocked, use main doors” sign on them',
             why: 'Never. A required exit must be usable, not signed around. In an emergency people head for the nearest exit.',
             dangerous: true,
           },
           {
             id: 'b_clear',
-            text: 'Move the cases to proper storage now, before anyone is allowed in, and tell the stage manager.',
+            text: 'Move the cases to proper storage now, before anyone is allowed in, and tell the stage manager',
             why: 'Right. A blocked required exit is cleared immediately and kept clear.',
           },
           {
             id: 'c_half',
-            text: 'Move half of them so a person can squeeze through.',
+            text: 'Move half of them so a person can squeeze through',
             why: 'A narrowed exit slows everyone and may stop a wheelchair user completely. Clear it fully.',
           },
         ],
@@ -86,17 +86,17 @@ export const SAFETY_LESSON_06: SafetyLessonDef = {
         choices: [
           {
             id: 'a_reroute_wall',
-            text: 'Reroute it along the wall under the stage lip, out of the aisle.',
+            text: 'Reroute it along the wall under the stage lip, out of the aisle',
             why: 'Right. Removing the cable from the walking route works better than covering it or warning about it.',
           },
           {
             id: 'b_sign',
-            text: 'Leave it and put a “Trip hazard” sign at each end.',
+            text: 'Leave it and put a “Trip hazard” sign at each end',
             why: 'Signs alone are weak. A rerouting option exists, so use it.',
           },
           {
             id: 'c_tape',
-            text: 'Tape it down with a few strips of whatever tape is handy.',
+            text: 'Tape it down with a few strips of whatever tape is handy',
             why: 'Loose strips of the wrong tape can peel, leave a raised edge or damage the floor and cable. Reroute it instead.',
           },
         ],
@@ -112,18 +112,18 @@ export const SAFETY_LESSON_06: SafetyLessonDef = {
         choices: [
           {
             id: 'a_accept',
-            text: 'Accept it: the aisle is clear now.',
+            text: 'Accept it: the aisle is clear now',
             why: 'Fixing one route by obstructing an exit trades a trip hazard for a blocked escape path.',
             dangerous: true,
           },
           {
             id: 'b_reject',
-            text: 'Reject it: a reroute cannot newly obstruct an exit. Use the wall route instead.',
+            text: 'Reject it: a reroute cannot newly obstruct an exit. Use the wall route instead',
             why: 'Right. After every change, recheck the exits and the accessible route.',
           },
           {
             id: 'c_ramp_door',
-            text: 'Accept it with a cable ramp across the doorway.',
+            text: 'Accept it with a cable ramp across the doorway',
             why: 'A cable ramp is never permission to obstruct an exit. It can trip people and catch wheels in a hurry.',
             dangerous: true,
           },
@@ -137,17 +137,17 @@ export const SAFETY_LESSON_06: SafetyLessonDef = {
         choices: [
           {
             id: 'a_ignore',
-            text: 'Leave it; it will dry.',
+            text: 'Leave it; it will dry',
             why: 'People will slip on it before it dries. Isolate it now.',
           },
           {
             id: 'b_isolate',
-            text: 'Keep people away from it with a barrier or by standing by it, and tell venue staff so it is cleaned up properly.',
+            text: 'Keep people away from it with a barrier or by standing by it, and tell venue staff so it is cleaned up properly',
             why: 'Right. Isolate the spill, notify the responsible staff, and keep the area closed until it is cleaned and dry.',
           },
           {
             id: 'c_towel',
-            text: 'Throw a stage towel over it.',
+            text: 'Throw a stage towel over it',
             why: 'A towel on a wet floor can slide and hides the hazard. Isolate and get it cleaned.',
           },
         ],
@@ -160,17 +160,17 @@ export const SAFETY_LESSON_06: SafetyLessonDef = {
         choices: [
           {
             id: 'a_phone',
-            text: 'Tell people to use their phone lights.',
+            text: 'Tell people to use their phone lights',
             why: 'People carrying gear cannot hold a phone, and a phone light is easily forgotten.',
           },
           {
             id: 'b_light_mark',
-            text: 'Ask for approved low-level lighting on the step and a clearly visible edge marking, and mention it at the crew briefing.',
+            text: 'Ask for approved low-level lighting on the step and a clearly visible edge marking, and mention it at the crew briefing',
             why: 'Right. Light and mark the edge (engineering), and tell people about it (administrative).',
           },
           {
             id: 'c_remember',
-            text: 'Everyone has been told; they will remember.',
+            text: 'Everyone has been told; they will remember',
             why: 'In the dark, under pressure, people forget. A lit, marked edge does not rely on memory.',
           },
         ],
@@ -186,17 +186,17 @@ export const SAFETY_LESSON_06: SafetyLessonDef = {
         choices: [
           {
             id: 'a_most',
-            text: 'Leave it; most people can get past.',
+            text: 'Leave it; most people can get past',
             why: 'An accessible route is for everyone. If one person cannot pass, the route is blocked.',
           },
           {
             id: 'b_store',
-            text: 'Move it to storage off the route so the full width is clear.',
+            text: 'Move it to storage off the route so the full width is clear',
             why: 'Right. Storage off the route restores the full, step-free path.',
           },
           {
             id: 'c_on_request',
-            text: 'Move it if someone asks.',
+            text: 'Move it if someone asks',
             why: 'People should not have to ask to use an accessible route. Clear it before they arrive.',
           },
         ],
@@ -211,18 +211,18 @@ export const SAFETY_LESSON_06: SafetyLessonDef = {
         choices: [
           {
             id: 'a_step_over',
-            text: 'Keep working; people can see it.',
+            text: 'Keep working; people can see it',
             why: 'An open floor panel is a fall hazard. People walking with gear may not see it in time.',
             dangerous: true,
           },
           {
             id: 'b_stop_traffic',
-            text: 'Stop foot traffic near it, stand by it or barrier it, and tell the responsible technician or venue staff.',
+            text: 'Stop foot traffic near it, stand by it or barrier it, and tell the responsible technician or venue staff',
             why: 'Right. Stop people approaching, guard it, and notify. It stays guarded until it is closed by the person responsible.',
           },
           {
             id: 'c_cover',
-            text: 'Lay a piece of cardboard over the hole.',
+            text: 'Lay a piece of cardboard over the hole',
             why: 'A cover that cannot take weight turns a visible hole into a hidden one.',
             dangerous: true,
           },
@@ -237,18 +237,18 @@ export const SAFETY_LESSON_06: SafetyLessonDef = {
         choices: [
           {
             id: 'a_after',
-            text: 'Fine for now; clear them before the audience leaves.',
+            text: 'Fine for now; clear them before the audience leaves',
             why: 'Exits stay clear the whole time people are present. An emergency does not wait for the end of the show.',
             dangerous: true,
           },
           {
             id: 'b_clear_now',
-            text: 'Clear them now, and remind the crew that exits stay clear throughout.',
+            text: 'Clear them now, and remind the crew that exits stay clear throughout',
             why: 'Right. Keep exits clear during the whole event, not only before doors open.',
           },
           {
             id: 'c_tell_usher',
-            text: 'Ask an usher to stand by the stands.',
+            text: 'Ask an usher to stand by the stands',
             why: 'Someone guarding an obstruction does not make the exit usable. Clear it.',
           },
         ],
@@ -263,17 +263,17 @@ export const SAFETY_LESSON_06: SafetyLessonDef = {
       choices: [
         {
           id: 'a_sign',
-          text: 'A warning sign at each end.',
+          text: 'A warning sign at each end',
           why: 'A sign is the weakest option here when the hazard can be removed from the path.',
         },
         {
           id: 'b_reroute',
-          text: 'Reroute it along the wall, out of the walkway.',
+          text: 'Reroute it along the wall, out of the walkway',
           why: 'Right. Removing the hazard from where people walk works better than warning about it.',
         },
         {
           id: 'c_yellow',
-          text: 'Use a bright yellow cable so people see it.',
+          text: 'Use a bright yellow cable so people see it',
           why: 'A brighter trip hazard is still a trip hazard.',
         },
       ],
@@ -285,17 +285,17 @@ export const SAFETY_LESSON_06: SafetyLessonDef = {
       choices: [
         {
           id: 'a_cases_door',
-          text: 'Road cases stacked in front of a required exit door.',
+          text: 'Road cases stacked in front of a required exit door',
           why: 'Right. It has to be cleared immediately, not signed around.',
         },
         {
           id: 'b_exit_sign',
-          text: 'A lit exit sign above the door.',
+          text: 'A lit exit sign above the door',
           why: 'That helps people find the exit. It is not an obstruction.',
         },
         {
           id: 'c_cable_wall',
-          text: 'A cable run along the far wall, away from any door.',
+          text: 'A cable run along the far wall, away from any door',
           why: 'Routed along a wall away from doors, it obstructs nothing.',
         },
       ],
@@ -307,17 +307,17 @@ export const SAFETY_LESSON_06: SafetyLessonDef = {
       choices: [
         {
           id: 'a_stop',
-          text: 'Stop foot traffic near it and guard it, then notify the responsible person.',
+          text: 'Stop foot traffic near it and guard it, then notify the responsible person',
           why: 'Right. Protect people first, then get it closed by whoever is responsible.',
         },
         {
           id: 'b_report_later',
-          text: 'Note it for the end-of-day report.',
+          text: 'Note it for the end-of-day report',
           why: 'Reporting matters, but someone could fall in before then. Stop traffic first.',
         },
         {
           id: 'c_close_yourself',
-          text: 'Close it yourself and carry on.',
+          text: 'Close it yourself and carry on',
           why: 'Someone may be working there, and closing it is the responsible person’s job. Guard it and tell them.',
         },
       ],

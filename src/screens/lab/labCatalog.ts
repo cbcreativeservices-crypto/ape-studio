@@ -16,6 +16,7 @@
 import type { RootStackParamList } from '../../navigation/types';
 import { computeLabRouteMembership } from './labMembership';
 import { lessonsOf, readyLabs } from './miking/data/registry';
+import { safetyElectricalVisible } from './safetyElectricalGate';
 
 /**
  * MIKING LABS RELEASE GATE (owner 2026-10-06: "Go to Apple sooner with the
@@ -56,6 +57,19 @@ export function mixingGuidesVisible(): boolean {
     process.env.EXPO_PUBLIC_MIKING_PREVIEW === '1'
   );
 }
+
+/**
+ * SAFETY & ELECTRICAL RELEASE GATE (Phase 6, owner's go 2026-12-15, must-do
+ * D89): the same mechanism as the two gates above, for the Audio Fundamentals
+ * subject "Safety & Electrical" and its two labs. Hidden on store builds
+ * (ABSENT: no subject, no row, never greyed) until the owner approves; shown
+ * in development and in the Pixel test update (EXPO_PUBLIC_MIKING_PREVIEW=1).
+ *
+ * ON THE OWNER'S APPROVAL: set SAFETY_ELECTRICAL_PUBLIC to true (in
+ * ./safetyElectricalGate, where the constant lives so labEndContent can read
+ * it too) and publish an update. JS only, no new build.
+ */
+export { SAFETY_ELECTRICAL_PUBLIC, safetyElectricalVisible } from './safetyElectricalGate';
 
 /**
  * The Calculator Laboratory's row count, worked out on first READ (perf start
@@ -275,6 +289,30 @@ const RAW_LAB_CATEGORIES: LabCategory[] = [
       { name: 'Signal Detective', blurb: 'Identify the meter, read the display, spot the problem, prescribe the fix.', route: 'MeterModule', params: { id: 'detective' }, key: 'af_signal_detective', member: true },
     ],
   },
+  // SAFETY & ELECTRICAL (Phase 6, owner's go 2026-12-15, must-do D89). The 4th
+  // Audio Fundamentals subject, after Signal (Grounding decision D1), named
+  // "Safety & Electrical" with the Safety lab FIRST and Grounding second
+  // (Safety decision S2, accepted 2026-12-15). Both labs are free for everyone
+  // (D2, S3): no `member` flag. Plain glass tiles (D15): no tile art.
+  // HIDDEN UNTIL APPROVED: the whole subject is ABSENT (never an empty or
+  // greyed subject) while safetyElectricalVisible() is false, so a store
+  // user's menu, counts and learning path are exactly what they were.
+  ...(safetyElectricalVisible()
+    ? [
+        {
+          id: 'safetyelectrical',
+          glyph: '⚡',
+          name: 'Safety & Electrical',
+          description: 'Working safely on every job, and how electricity, power and grounding behave in an audio system.',
+          section: 'fundamentals' as const,
+          kind: 'list' as const,
+          labs: [
+            { name: 'Pro Audio Safety Lab', blurb: 'Protecting people, hearing and equipment on every job.', route: 'ProAudioSafetyLab' as const, key: 'af_pro_audio_safety' },
+            { name: 'Grounding & Electrical Fundamentals', blurb: 'Electricity, power and grounding in professional audio.', route: 'GroundingElectricalLab' as const, key: 'af_grounding_electrical' },
+          ],
+        },
+      ]
+    : []),
 
   // ── TRAINING LAB ─────────────────────────────────────────────────────
   // Mixing leads the training section (owner GO 2026-09-11): the workflow

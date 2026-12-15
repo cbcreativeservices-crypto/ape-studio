@@ -137,8 +137,9 @@ describe('2. RATCHET: the wiring', () => {
   it('on a scrolling page the header’s ⓘ is never measured (the card dodged it after every scroll)', () => {
     assert.match(SRC, /export const offPage = \(region: string\): boolean => region === 'info';/);
     assert.match(HOST, /const off = pageScrolls \? offPage : undefined;/);
-    assert.match(HOST, /if \(off\?\.\(r\.region\)\) continue;\n      const m = rel\(await measureGuideRegion\(r\.region\)\);/);
-    assert.equal(HOST.split('walk.glass, root, wellR, off)').length - 1, 3, 'tap targets, watched parts and hidden parts');
+    // 2026-12-15: each measure also names the page it is asked for (guideRegions.ts GuideRegionScope).
+    assert.match(HOST, /if \(off\?\.\(r\.region\)\) continue;\n      const m = rel\(await measureGuideRegion\(r\.region, regionScope\)\);/);
+    assert.equal(HOST.split('walk.glass, root, wellR, off, regionScope)').length - 1, 3, 'tap targets, watched parts and hidden parts');
   });
   it('reduced motion: the page jumps, it does not glide', () => {
     assert.match(SHELL, /scrollTo\(\{ y: to, animated: !reduceMotionRef\.current \}\);/);

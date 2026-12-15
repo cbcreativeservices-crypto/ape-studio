@@ -177,7 +177,7 @@ describe('G2-C-004 / X2-004 / G2-C-005 · Lesson 9: the model’s words come wit
   });
   it('RATCHET: the hint in the RISK LABEL box names the right answer', () => {
     const p = code(`${GP}pages/Lesson09Page.tsx`);
-    assert.ok(p.includes('const hint = open ? `${shortName(open.id)}: the right answer shows the risk words.` : PLAN_HINT;'));
+    assert.ok(p.includes('const hint = open ? `${shortName(open.id)}: the right answer shows its risk.` : PLAN_HINT;')); // shortened 2026-12-15 (owner answer F7)
     assert.ok(!p.includes('answer its card to see the risk words'));
   });
 });

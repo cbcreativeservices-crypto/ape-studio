@@ -21,12 +21,19 @@
  * inspected; only a recorded decision counts. Never "safe": the best state is
  * "simulated controls addressed", and a pass ends with the spec's line about
  * real workplaces. No timer, no sound, nothing flashes; never blocks paging.
+ *
+ * An inspection IN PROGRESS is kept for the visit (owner answers F3 + B6,
+ * 2026-12-15): with a `keepKey`, what the student recorded, the open object
+ * and a finished debrief come back after a "Taught in Lesson N ›" link or any
+ * other page change (useKeptState: memory only, never a pass, gone with START
+ * OVER and when the lab is left). The page drops the key to start again.
  */
 import { useMemo, useRef, useState, type ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { colors, fonts } from '../../../../theme/tokens';
 import { WalkAnchor } from '../../../../features/lab/walkthrough/WalkAnchor';
 import { useBringLater } from '../../kit/bringIntoView';
+import { useKeptState } from './useKeptWork';
 import { StopGlyph, STOP_RED, cardStyles } from '../../grounding/pages/DecisionCards';
 import type { Decision, Group, InspectEnvironment, InspectObject, SafetyLessonId, Severity } from '../labTypes';
 import { InspectSceneFigure } from '../art/d_scene/scene';
@@ -51,6 +58,7 @@ import {
   markerShown,
   objectLetter,
   objectStatus,
+  otherHazardsLine,
   recordsForRetry,
   sceneFactsLine,
   simWordsFor,
@@ -78,10 +86,13 @@ export function InspectorWorkbench({
   onResult,
   onStartAgain,
   startAgainLabel,
+  keepKey,
 }: {
   mode: InspectMode;
   env: InspectEnvironment;
   objectIds?: readonly string[];
+  /** The name this inspection's work in progress is kept under for the visit (F3 + B6). None: not kept. */
+  keepKey?: string;
   anchors: { scene: Anchor; key: Anchor; debrief?: Anchor };
   lessonLink: InspectorLessonLink;
   onResult: (r: InspectionResult) => void;
@@ -89,10 +100,11 @@ export function InspectorWorkbench({
   startAgainLabel: string;
 }) {
   const objects = useMemo(() => inspectionObjects(env, objectIds), [env, objectIds]);
-  const [records, setRecords] = useState<Record<string, ObjectRecord>>({});
-  const [recorded, setRecorded] = useState<Record<string, boolean>>({});
-  const [openId, setOpenId] = useState<string | undefined>(undefined);
-  const [result, setResult] = useState<InspectionResult | null>(null);
+  // Kept for the visit (F3 + B6): the records, what is recorded, the open object and a finished result.
+  const [records, setRecords] = useKeptState<Record<string, ObjectRecord>>(keepKey && `${keepKey}/records`, {});
+  const [recorded, setRecorded] = useKeptState<Record<string, boolean>>(keepKey && `${keepKey}/recorded`, {});
+  const [openId, setOpenId] = useKeptState<string | undefined>(keepKey && `${keepKey}/open`, undefined);
+  const [result, setResult] = useKeptState<InspectionResult | null>(keepKey && `${keepKey}/result`, null);
   const [warn, setWarn] = useState(false);
   const locked = !!result;
   // The sheet opens under the list and the debrief under the sheet: each is brought into view when the
@@ -525,7 +537,7 @@ function InspectorDebrief({
         <Text style={[styles.verdictLine, result.missedCritical.length ? { color: '#ffb3a8' } : null]}>
           {result.missedCritical.length ? `Critical hazards not addressed: ${result.missedCritical.map(name).join('; ')}. A pass needs every one addressed.` : 'Critical hazards: every one found and addressed.'}
         </Text>
-        {result.nonCritical.total > 0 ? <Text style={styles.verdictLine}>{`Other hazards addressed: ${result.nonCritical.addressed}. A pass needs at least ${result.nonCritical.needed}.`}</Text> : null}
+        {result.nonCritical.total > 0 ? <Text style={styles.verdictLine}>{otherHazardsLine(result.nonCritical)}</Text> : null}
         {result.unsafeOnNormal.length ? <Text style={[styles.verdictLine, { color: '#ffb3a8' }]}>{`Unsafe action on a normal item: ${result.unsafeOnNormal.map(name).join('; ')}. That alone means the inspection is retried.`}</Text> : null}
         {result.pending.length ? <Text style={styles.verdictLine}>{`Held, pending qualified confirmation: ${result.pending.map(name).join('; ')}. Work there waits for the qualified person.`}</Text> : null}
         {passed ? <Text style={styles.endLine}>{INSPECTOR_END_LINE}</Text> : null}

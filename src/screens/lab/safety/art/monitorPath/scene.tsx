@@ -2,9 +2,10 @@
  * Lesson 3 drawing — HOW IT LOOKS: the monitor console page (Skia) with its
  * words over it and the KEY in the same frame. The status tags and the
  * relative meter show the state the set-up has reached (geometry.monitorStatus,
- * driven by the learner's right answers); they change only when an answer
- * does — no motion, no flashing, no sound. The FEEDBACK FAULT marker is drawn
- * unlit: the spike card describes it in words.
+ * each tag driven by its own card's right answer); they change only when an
+ * answer does — no motion, no flashing, no sound. The FEEDBACK FAULT marker is
+ * drawn LIT, steady, while the spike card is the card in hand (`faultLit`,
+ * owner answer A5, 2026-12-15), and unlit on every other card.
  */
 import { Group, Path, vec } from '@shopify/react-native-skia';
 import { Card, Led, Plate } from '../../../grounding/art/sharedB/finish';
@@ -15,13 +16,13 @@ import { Earphones, IemPack, IemTransmitter, LampLens, LedMeter, SpeakerOnStandT
 import { FigLabels, FigureCanvas, type FigLabel } from '../../../grounding/pages/DecisionCards';
 import { FigWords } from '../figureWords';
 import {
-  AMP, AUDIENCE, BOX, CONSOLE, FAULT, KEY_SWATCHES, LABELS, LISTENER, METER, METER_SEGS, PANEL_A, PANEL_B, QUIET, SPEAKERS, SPEAKER_ZONES, STAGE_EDGE, TAGS, TAG_IDS, TAG_NAMES, ZONES,
-  monitorStatus, type MonitorStatus,
+  AMP, AUDIENCE, BOX, CONSOLE, FAULT, FAULT_INK, KEY_SWATCHES, LABELS, LISTENER, METER, METER_SEGS, PANEL_A, PANEL_B, QUIET, SPEAKERS, SPEAKER_ZONES, STAGE_EDGE, TAGS, TAG_IDS, TAG_NAMES, ZONES,
+  monitorStatus, type MonitorRight, type MonitorStatus,
 } from './geometry';
 
 const SEG_COLOR = (i: number) => (i < 3 ? SA_INK.ok : i < 6 ? SA_INK.warn : SA_INK.stop);
 
-function Drawing({ s }: { s: MonitorStatus }) {
+function Drawing({ s, faultLit }: { s: MonitorStatus; faultLit: boolean }) {
   return (
     <Group>
       <Plate x={PANEL_A.x} y={PANEL_A.y} w={PANEL_A.w} h={PANEL_A.h} r={6} fill="#0f1116" edge="#2a2d35" />
@@ -45,8 +46,8 @@ function Drawing({ s }: { s: MonitorStatus }) {
       })}
       {/* the relative output meter, in its bezel */}
       <LedMeter b={METER} n={METER_SEGS} lit={s.meter} colorOf={SEG_COLOR} />
-      {/* the feedback fault lamp, unlit */}
-      <LampLens b={FAULT} color={SA_INK.stop} />
+      {/* the feedback fault lamp: lit and steady on the spike card, unlit on every other (A5) */}
+      <LampLens b={FAULT} color={SA_INK.stop} on={faultLit} />
       {/* the status tags: each a printed plate with its status lamp */}
       {TAG_IDS.map((id) => {
         const b = TAGS[id];
@@ -90,8 +91,13 @@ function stateLabels(s: MonitorStatus): FigLabel[] {
   return out;
 }
 
-export function MonitorPathFigure({ keyItems, a11yLabel, stage }: { keyItems: readonly string[]; a11yLabel: string; stage: number }) {
-  const s = monitorStatus(stage);
+/** The printed words; the FEEDBACK FAULT legend turns dark and bold on its lit lens. */
+function fixedLabels(faultLit: boolean): readonly FigLabel[] {
+  return faultLit ? LABELS.map((l) => (l.text === 'FEEDBACK FAULT' ? { ...l, color: FAULT_INK.lit, face: 'bold' as const } : l)) : LABELS;
+}
+
+export function MonitorPathFigure({ keyItems, a11yLabel, right, faultLit }: { keyItems: readonly string[]; a11yLabel: string; right: MonitorRight; faultLit: boolean }) {
+  const s = monitorStatus(right);
   return (
     <FigureCanvas
       box={BOX}
@@ -99,13 +105,13 @@ export function MonitorPathFigure({ keyItems, a11yLabel, stage }: { keyItems: re
       keyAnchor="sa.03.key"
       keyItems={keyItems}
       swatches={KEY_SWATCHES}
-      a11yLabel={`${a11yLabel} ${s.head}: ${TAG_IDS.map((id) => `${TAG_NAMES[id]} ${s.tags[id].text}`).join(', ')}; output ${s.meterWord}.`}
-      draw={() => <Drawing s={s} />}
+      a11yLabel={`${a11yLabel} ${s.head}: ${TAG_IDS.map((id) => `${TAG_NAMES[id]} ${s.tags[id].text}`).join(', ')}; output ${s.meterWord}; FEEDBACK FAULT marker ${faultLit ? 'lit' : 'unlit'}.`}
+      draw={() => <Drawing s={s} faultLit={faultLit} />}
       overlay={(k) => (
         <>
           <ZoneAnchors zones={ZONES} k={k} />
           <FigWords>
-            <FigLabels labels={LABELS} k={k} />
+            <FigLabels labels={fixedLabels(faultLit)} k={k} />
             <FigLabels labels={stateLabels(s)} k={k} />
           </FigWords>
         </>

@@ -15,6 +15,8 @@
  * (S-TXT1-001), the Lesson 7 unknown-rating caption (-004), "standing figures"
  * (-008, A3), -009 (T3), -025 (A5), -026 (T1), -027 (T7), -028 (T4), and the
  * approved-scene caption that keeps "simulated controls addressed" (-012).
+ * Since then the owner answered A3, T1, T3 and T4 (2026-12-15): those four are
+ * applied and pinned in test/answers1215_SA_20261215.test.ts.
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -36,7 +38,8 @@ const LINES: readonly [string, string, string, string][] = [
   // 003: the ramp card no longer opens with crew in the downhill path
   ['S-TXT1-003', L(8), 'Two crew are moving the case up the ramp, one on each side of it. A third crew member wants to help.', 'Two crew are pushing the case up the ramp.'],
   // 007: which cards the status tags follow
-  ['S-TXT1-007', L(3), 'Each card is one moment and states its own status in words. The tags on the drawing follow four of the cards, in order: “Starting condition”, “Verifying the signal”, “Before a test signal on stage” and “Bringing the mix up”.', 'read from the console’s status tags'],
+  // 2026-12-15 (independent check CK3 H1): “in order” was false since B8; the tags follow the cards in any order
+  ['S-TXT1-007', L(3), 'Each card is one moment and states its own status in words. The tags on the drawing follow four of the cards, in any order: “Starting condition”, “Verifying the signal” and “Before a test signal on stage” each set their own tags, and “Bringing the mix up” turns the status to LISTENING once those three are right.', 'read from the console’s status tags'],
   // 010 · 011: Lesson 7 names its readouts and its plate
   ['S-TXT1-010', L(7), 'The plate on the drawing reads HOLD · PENDING QUALIFIED CORRECTION until it is fixed and verified.', 'The status reads PENDING QUALIFIED CORRECTION'],
   ['S-TXT1-011', L(7), 'The PROJECTION readout says INSIDE, THRESHOLD or OUTSIDE.', 'sideways. The readout says INSIDE'],
@@ -56,8 +59,9 @@ const LINES: readonly [string, string, string, string][] = [
   ['S-TXT1-013', L(8), 'The answer gets you out of the path of the case and shouts a warning to anyone ahead. Nobody tries to stop the case.', "notice: 'The case is rolling free"],
   // 014: build notes out of three captions
   ['S-TXT1-014', L(4), "a utility knife and a cutter with a cracked handle.',", 'No people or hands are drawn'],
-  ['S-TXT1-014', L(5), "beside a cart and a hand truck.',", 'no hands are drawn'],
-  ['S-TXT1-014', L(8), "Crew are standing figures in the pedestrian lane.',", 'no one is drawn in a vehicle'],
+  // A3 (owner answers 2026-12-15, pinned in test/answers1215_SA_20261215.test.ts): the captions now say what is drawn (round position marks).
+  ['S-TXT1-014', L(5), "Crew are shown as round position marks beside a cart and a hand truck, with a mark labeled CREW LEAD near the riser.',", 'no hands are drawn'],
+  ['S-TXT1-014', L(8), "Crew are shown as round position marks: two in the pedestrian lane and one beside the ramp. A mark labeled OPERATOR is in the lift truck.',", 'no one is drawn in a vehicle'],
   // 015: what a STOP-WORK DECISION card does
   ['S-TXT1-015', L(1), 'a wrong answer would put people at risk, so a wrong pick shows in a red STOP WORK box.', 'so every choice is explained in full'],
   ['S-TXT1-015', L(3), 'On a card marked STOP-WORK DECISION, a wrong pick shows in a red STOP WORK box.', 'every choice is explained in full'],
@@ -78,7 +82,7 @@ const LINES: readonly [string, string, string, string][] = [
   ['S-TXT1-020', L(4), "title: 'Bench work is not part of this lab'", 'Bench work belongs elsewhere'],
   ['S-TXT1-020', L(7), 'and watch where the projection lands.', 'watch where it falls'],
   // 021 · 022
-  ['S-TXT1-021', L(6), "text: 'Close it yourself and carry on.'", 'Slam it shut'],
+  ['S-TXT1-021', L(6), "text: 'Close it yourself and carry on',", 'Slam it shut'], // T4 2026-12-15: no final full stop on a choice
   ['S-TXT1-021', L(6), 'Someone may be working there, and closing it is the responsible person’s job. Guard it and tell them.', 'Closing it on someone working there'],
   ['S-TXT1-022', L(5), 'A test lift is still a lift. Plan the route, the destination, the help and the aids first.', 'Test-lifting before planning is how strains start'],
   // 023
@@ -176,7 +180,11 @@ describe('pass-1 redo · SD1 · the guide lines still fit their cards', async ()
     const page = read(`${SP}pages/SafetyLesson07Page.tsx`);
     const scene = read(`${SP}art/c_stability/scene.tsx`);
     assert.match(page, /k: 'PROJECTION'/);
-    assert.match(page, /k: 'STATUS', v: r\.hold \? 'HOLD' : '—'/);
+    // owner answer C2 (2026-12-15): STATUS reads HOLD at THRESHOLD and at OUTSIDE too. It read '—' there
+    // with CONDITION on NONE (`r.hold ? 'HOLD' : '—'`); the answer now comes from model.modelHoldWhy.
+    assert.match(page, /const why = modelHoldWhy\(s\);\n\s*if \(!why\) return \{ k: 'STATUS', v: '—'/);
+    assert.match(page, /return \{ k: 'STATUS', v: 'HOLD', sub: reason,/);
+    assert.doesNotMatch(page, /k: 'STATUS', v: r\.hold \? 'HOLD' : '—'/);
     assert.match(scene, /HOLD · \$\{CONDITION_LABEL\[s\.condition\]\}/);
     assert.match(read(`${SP}engine/stability.ts`), /unknown_rating: 'UNKNOWN RATING'/);
     assert.match(scene, /HOLD · PENDING QUALIFIED CORRECTION/);

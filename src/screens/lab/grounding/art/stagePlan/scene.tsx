@@ -14,10 +14,11 @@ import { fonts } from '../../../../../theme/tokens';
 import { fitValue } from '../../../../../theme/legibility';
 import { WalkAnchor } from '../../../../../features/lab/walkthrough/WalkAnchor';
 import { FigLabels, FigureCanvas, figFont } from '../../pages/DecisionCards';
+import { FigWords } from '../figureKey/figWords';
 import { spotAnchor } from '../../pages/cardWalk';
 import { INK } from '../figureKey/types';
 import { Card, CopperCoil, Jacket, JACKET, Knob, Led, Recess, Screw, Shadow, mkP } from '../sharedB/finish';
-import { AMP_RACK, BADGE_R, BALANCED, BOX, DI, FEEDER, FEEDER_W, GUITAR, KEY_SWATCHES, LABELS, MIC, MIXER, RACK, REEL, RISK_BOX, ROUTES, SPOTS, STAGE, TRAY, UNBALANCED, riskLabelFit } from './geometry';
+import { AMP_RACK, BADGE_R, BALANCED, BOX, DI, FEEDER, FEEDER_W, GUITAR, KEY_SWATCHES, LABELS, MIC, MIXER, RACK, REEL, RISK_BOX, ROUTES, ROUTE_D_BADGE, SPOTS, STAGE, TRAY, UNBALANCED, riskLabelFit, routeInk } from './geometry';
 
 export type PlanRisk = { title: string; word: string; color: string } | null;
 
@@ -173,7 +174,8 @@ function Drawing({ openId }: { openId: string | undefined }) {
       {/* the four mic-line routes, each its own lane */}
       {ROUTES.map((r) => {
         const open = r.cardId === openId;
-        return <Lane key={r.cardId} d={r.d} w={open ? 4.2 : 2.6} ink={open ? INK.title : INK.signal} opacity={anyOpen && !open ? 0.55 : 1} />;
+        // each lane in its route's color: A, B and C the mic-line blue, D its own (owner answer A1)
+        return <Lane key={r.cardId} d={r.d} w={open ? 4.2 : 2.6} ink={open ? INK.title : routeInk(r.letter)} opacity={anyOpen && !open ? 0.55 : 1} />;
       })}
       {/* the mic from above: a ball grille on its stand's clip */}
       <Circle cx={MIC.cx + 0.8} cy={MIC.cy + 1.2} r={MIC.r} color="rgba(0,0,0,0.6)" />
@@ -193,9 +195,9 @@ function Drawing({ openId }: { openId: string | undefined }) {
           <Group key={`b${r.letter}`}>
             <Circle cx={r.badge.x + 0.8} cy={r.badge.y + 1.3} r={BADGE_R} color="rgba(0,0,0,0.55)" />
             <Circle cx={r.badge.x} cy={r.badge.y} r={BADGE_R}>
-              <RadialGradient c={vec(r.badge.x - 3, r.badge.y - 3)} r={BADGE_R * 1.6} colors={open ? ['#ffe08a', INK.title, '#c9921f'] : ['#1d3350', '#0d1a2b', '#08101c']} />
+              <RadialGradient c={vec(r.badge.x - 3, r.badge.y - 3)} r={BADGE_R * 1.6} colors={open ? ['#ffe08a', INK.title, '#c9921f'] : r.letter === 'D' ? [...ROUTE_D_BADGE] : ['#1d3350', '#0d1a2b', '#08101c']} />
             </Circle>
-            <Circle cx={r.badge.x} cy={r.badge.y} r={BADGE_R} style="stroke" strokeWidth={1.4} color={open ? '#fff2cc' : INK.signal} />
+            <Circle cx={r.badge.x} cy={r.badge.y} r={BADGE_R} style="stroke" strokeWidth={1.4} color={open ? '#fff2cc' : routeInk(r.letter)} />
           </Group>
         );
       })}
@@ -253,7 +255,11 @@ export function StagePlanFigure({
         const head = fit ? fit.head : 'RISK LABEL';
         return (
         <>
-          <FigLabels labels={LABELS} k={k} />
+          {/* one spoken description per drawing (owner answer F1): the plan's printed words are hidden from a screen reader;
+              the RISK LABEL (a live region) and the touch spots below stay outside and keep their voice */}
+          <FigWords>
+            <FigLabels labels={LABELS} k={k} />
+          </FigWords>
           <View pointerEvents="none" accessibilityLiveRegion="polite" style={{ position: 'absolute', left: (RISK_BOX.x + 6) * k, top: (RISK_BOX.y + 4) * k, width: (RISK_BOX.w - 12) * k }}>
             {/* the first line stays on ONE line (pass-1 redo G-ART2-005: it wrapped on a 360 pt wide phone) */}
             {head != null ? (
@@ -283,7 +289,7 @@ export function StagePlanFigure({
                   accessibilityLabel={`${s.name}: open its card`}
                   style={{ width: 44, height: 44, alignItems: 'center', justifyContent: 'center', borderRadius: 22, borderWidth: !route && open ? 1.5 : 0, borderColor: INK.title }}
                 >
-                  {route ? <Text style={{ color: open ? '#1b1c20' : INK.signal, fontFamily: fonts.oswaldSemiBold, fontSize: figFont(10.5, k) }}>{route.letter}</Text> : null}
+                  {route ? <Text style={{ color: open ? '#1b1c20' : routeInk(route.letter), fontFamily: fonts.oswaldSemiBold, fontSize: figFont(10.5, k) }}>{route.letter}</Text> : null}
                 </Pressable>
               </WalkAnchor>
             );

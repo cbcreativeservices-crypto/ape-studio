@@ -32,6 +32,7 @@ import { useDecorativeMotion } from '../../../../../features/settings/decorative
 import { useStageTextScale } from '../../../rack/stageAspect';
 import { WalkAnchor } from '../../../../../features/lab/walkthrough/WalkAnchor';
 import { stageSplit, type Rect as KR } from '../keyStripA/geometry';
+import { keyLineW } from '../sharedB/textWidth';
 import { KeyStripA } from '../keyStripA/scene';
 import { Body, BraidTube, MAT, Recess, Screw, Shadow, Vents } from '../sharedB/finish';
 import { KEY_SYMBOLS, keyHere, type FaultPicture } from './model';
@@ -99,7 +100,7 @@ export function FaultPathsStage({ w, h, st }: { w: number; h: number; st: FaultS
   const ts = useStageTextScale();
   // On a short phone glass the key scrolls sooner, so the picture keeps
   // three quarters of its design height and its 9 pt words have room.
-  const L = useMemo(() => stageSplit(w, h, ts, st.keyItems.length, st.keyItems, Math.round(BOX.h * 0.75)), [w, h, ts, st.keyItems]);
+  const L = useMemo(() => stageSplit(w, h, ts, st.keyItems.length, st.keyItems, Math.round(BOX.h * 0.75), keyLineW), [w, h, ts, st.keyItems]);
   // The motion gates are read HERE, outside every Canvas.
   const decorative = useDecorativeMotion();
   const focused = useIsFocused();

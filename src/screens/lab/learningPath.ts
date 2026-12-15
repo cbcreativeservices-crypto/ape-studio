@@ -4,8 +4,9 @@
  * Downloads/2026-11-29_LAB_LEARNING_PATH_PROPOSAL.md, sections 2–5, all
  * HOLDs accepted as written).
  *
- * Two ordered lists, one per menu: Audio Fundamentals (12) and Advanced
- * Training Labs (53). Each entry names a menu TILE, never a copy of it: the
+ * Two ordered lists, one per menu: Audio Fundamentals (12; 14 while the
+ * hidden Safety & Electrical subject is shown) and Advanced Training Labs
+ * (53). Each entry names a menu TILE, never a copy of it: the
  * path is built from the very leaves the BY CATEGORY view draws
  * (sectionCategories + categoryEntries), so a tile can never read, lock or
  * open differently between the two views.
@@ -15,7 +16,8 @@
  * 'MikingHub' with `params.lab`; their family names come from the registry).
  *
  * Absent tiles are SKIPPED: Mixing Guides shows only when
- * mixingGuidesVisible(), the Miking tiles only when mikingVisible(). A menu
+ * mixingGuidesVisible(), the Miking tiles only when mikingVisible(), the two
+ * Safety & Electrical labs only when safetyElectricalVisible(). A menu
  * tile the path does not name is never hidden: it is added at the end (and
  * test/labLearningPath_20261129 fails, so it gets a place in the order).
  *
@@ -50,10 +52,16 @@ export const FUNDAMENTALS_PATH: readonly PathRef[] = [
   lab('Signal Chain Builder'),
   lab('Cable & Connector Fundamentals'),
   lab('Audio Connectors & Cable Selection'),
-  // GROUNDING & ELECTRICAL FUNDAMENTALS (HOLD 2, accepted 2026-11-29): when
-  // it ships on the menu, its slot is HERE, right after Audio Connectors &
-  // Cable Selection and before Gain Staging. Add `lab('<its menu name>')` on
-  // this line; the path test fails until it has a place.
+  // GROUNDING & ELECTRICAL FUNDAMENTALS (HOLD 2, accepted 2026-11-29): its
+  // slot is HERE, right after Audio Connectors & Cable Selection and before
+  // Gain Staging (Phase 6, owner's go 2026-12-15). The Pro Audio Safety Lab
+  // has no ruling of its own for the path: it sits directly before Grounding,
+  // the order of their subject (Safety decision S2). Both tiles are on the
+  // menu only while safetyElectricalVisible() (labCatalog.ts); until then the
+  // two entries have no tile and are skipped, so a store user's path is the
+  // twelve labs it was.
+  lab('Pro Audio Safety Lab'), // only while safetyElectricalVisible()
+  lab('Grounding & Electrical Fundamentals'), // only while safetyElectricalVisible()
   lab('Gain Staging'),
   lab('Digital Audio Systems'),
   lab('Signal Detective'),

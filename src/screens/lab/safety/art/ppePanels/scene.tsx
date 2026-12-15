@@ -8,7 +8,15 @@
  * a utility knife (two-part body, screw, grip inserts, slider, blade) and
  * the cracked cutter with its DEFECTIVE tag tied on. Objects and words only:
  * no person. No motion, no sound.
+ *
+ * Built ONCE (owner answer F2, 2026-12-15; the Lesson 1 technique, code audit
+ * S-C-006): the drawing never changes, yet a tap on any card choice or quick
+ * check re-rendered the page and rebuilt all of it. Now the figure is
+ * memoised (its props are the lesson's own constants, so a tap no longer
+ * reaches it) and the scene is one element made once. Performance only:
+ * nothing drawn has changed.
  */
+import { memo } from 'react';
 import { Circle, Group, Line, LinearGradient, Path, RadialGradient, Rect, RoundedRect, vec } from '@shopify/react-native-skia';
 import { FigLabels, FigureCanvas } from '../../../grounding/pages/DecisionCards';
 import { FigWords } from '../figureWords';
@@ -189,7 +197,12 @@ function Drawing() {
   );
 }
 
-export function PpePanelsFigure({ keyItems, a11yLabel }: { keyItems: readonly string[]; a11yLabel: string }) {
+/** The static scene, made once and handed to every draw (React skips an
+ *  element it has already rendered). */
+const DRAWING = <Drawing />;
+const drawScene = () => DRAWING;
+
+export const PpePanelsFigure = memo(function PpePanelsFigure({ keyItems, a11yLabel }: { keyItems: readonly string[]; a11yLabel: string }) {
   return (
     <FigureCanvas
       box={BOX}
@@ -198,7 +211,7 @@ export function PpePanelsFigure({ keyItems, a11yLabel }: { keyItems: readonly st
       keyItems={keyItems}
       swatches={KEY_SWATCHES}
       a11yLabel={a11yLabel}
-      draw={() => <Drawing />}
+      draw={drawScene}
       overlay={(k) => (
         <FigWords>
           <FigLabels labels={LABELS} k={k} />
@@ -206,4 +219,4 @@ export function PpePanelsFigure({ keyItems, a11yLabel }: { keyItems: readonly st
       )}
     />
   );
-}
+});

@@ -88,3 +88,28 @@ fade, so a small click is possible.
 
 ### PAUSED — activation detail for the owner (arises from the trigger above; refines D3)
 Adding the ACTIVE row raises the Fundamentals requirement to 13 labs for every learner at once. A learner whose app version cannot get the lab (an older build whose fingerprint never receives the update) would then need a lab they cannot open, and their Final Exam stays closed. Suggestion: insert the row with `is_active = false` when the update ships, and switch it on only once every supported app version can open the lab (checked by fingerprint). Owner to rule before Phase 9.
+
+## 2026-12-15 — Owner: "Yes, start Phase 6" (and D5: "Yes, in Phase 6: the Grounding subtitle shows and the interaction units are earned")
+
+**Status: wired into the app, HIDDEN on store builds. Not published, no server row.**
+
+- Route `GroundingElectricalLab`, deep link `labs/grounding-electrical` (step 1).
+- Labs menu: the 4th Audio Fundamentals subject, **Safety & Electrical** (D1, renamed by Safety S2), after Signal; the
+  Safety lab first, this lab second; free (D2); plain glass tile (D15).
+- **Hidden until approved (D3):** `SAFETY_ELECTRICAL_PUBLIC = false` in `src/screens/lab/safetyElectricalGate.ts`
+  (re-exported by `labCatalog.ts`). A store build has no subject, no row, no path entry and no UP NEXT card for it;
+  development and the preview update (`EXPO_PUBLIC_SAFETY_ELECTRICAL_PREVIEW=1`, its own variable) show it. To release: set it to true and publish
+  an update, on the owner's word.
+- Learning path: its reserved slot, after Audio Connectors & Cable Selection and before Gain Staging; the Safety lab
+  sits directly before it (**no owner ruling for Safety's place: question open**).
+- Credit: key `af_grounding_electrical` (D12), one unit per page, `p1` to `p13`. A page's unit is earned when the page
+  counts by its own done rule (every quick check right; the capstone on a pass, D5). The step names inside a page
+  (`l01_sim`, `l01_check`, …) are not credit units. **Open (owner's D5):** a lesson's hands-on part is still not required
+  for the lesson to count; that rule lives in the lesson pages.
+- Subtitle shown on Lesson 1, above the rack (owner's D5; audit G-C-012).
+- Guides: always on in the app (the route mounts the guide pages).
+- Server: `docs/APE_GROUNDING_ELECTRICAL_LAB_SEED_2026_12_15.sql` is **WRITTEN, NOT RUN** (an inactive row, sort 120;
+  Comp A, on the owner's go). Until an ACTIVE row exists `mark_lab_complete` answers `lab_not_found`, and the app keeps
+  the finished lab unsent and retries it.
+- Lab term popup: HOLD (no glossary row chosen), so no popup.
+- Pins: `test/answers1215_P6_20261215.test.ts`, `test/phase6Routes_20261215.test.ts`.

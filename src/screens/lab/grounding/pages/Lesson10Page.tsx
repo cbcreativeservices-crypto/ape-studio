@@ -22,8 +22,11 @@
  *          says so in one line (SOUND_OFF_NOTE) and never locks progress.
  *
  * Every word the learner reads about a sound comes from data/lesson10.ts;
- * the page adds the chrome and the peak list. Progress: local only; the page
- * marks itself done (PagedLab manualDone) once every quick check is right.
+ * the page adds the chrome and the peak list. Progress: the page marks itself
+ * done (PagedLab manualDone) once every quick check is right AND SOUND has
+ * once been set to “Transformer hum in the room” with A / B on “B · noisy”,
+ * the state the guide asks for last (owner answers D1 + D5, 2026-12-15;
+ * handsOnGoal.ts). It is read on the picture, so it works with the sound off.
  */
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Text, View, useWindowDimensions } from 'react-native';
@@ -45,6 +48,8 @@ import { HumScopeStage, type HumStageState } from '../art/humScope/scene';
 import { SOUND_IDS, SOUND_SHORT, START, peakList, type AB, type Region, type SoundId } from '../art/humScope/model';
 import { LessonEnd, LessonReading, NowBox, TryIt, partStyles } from './groupBParts';
 import { GROUNDING_WALKS } from './groundingGuides';
+import { goalLine } from './handsOnGoal';
+import { useGoalReached } from './useGoalReached';
 
 type Sim = Extract<Interaction, { kind: 'simulator' }>;
 const L = LESSON_10;
@@ -211,6 +216,8 @@ export function Lesson10Page({ ctx, walkHost = false }: { ctx: PageCtx; walkHost
     [],
   );
   const walk: WalkBinding = { walk: WALK, state: walkState, setters: walkSetters };
+  // The hands-on part of "done" (owner answers D1 + D5): the state the guide asks for last, reached once.
+  const goalReached = useGoalReached(WALK, walkState);
 
   const shown: SimState[] = onGlass ? [onGlass] : [];
   const peaks = peakList(sound, region, ab);
@@ -257,7 +264,7 @@ export function Lesson10Page({ ctx, walkHost = false }: { ctx: PageCtx; walkHost
 
           <TryIt intro={SIM.intro} rows={SIM.controls.map((c) => ({ name: c.range ? `${c.label} · ${c.range}` : c.label, note: c.note }))} />
 
-          <LessonEnd lesson={L} ctx={ctx} checksAnchor="ge.10.checks" />
+          <LessonEnd lesson={L} ctx={ctx} checksAnchor="ge.10.checks" goalReached={goalReached} goalLeft={goalReached || ctx.isDone ? null : goalLine(WALK, walkState)} />
         </View>
       </RackUnit>
       {walkHost ? <WalkthroughHost binding={walk} /> : null}

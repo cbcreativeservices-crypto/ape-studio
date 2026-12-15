@@ -27,7 +27,7 @@ export const SAFETY_LESSON_09: SafetyLessonDef = {
   ],
   figure: {
     caption:
-      'Six scenes drawn side by side: a documented access platform, a ladder with a cracked rail, a chair standing on a road case, a light fixture with no visible secondary support, a hanging loudspeaker array with no approval paperwork, and a technician standing below overhead work. Hazard cues are labeled after a correct answer.',
+      'Six scenes drawn side by side: a documented access platform, a ladder with a cracked rail, a chair standing on a road case, a light fixture with no visible secondary support, a hanging loudspeaker array with no approval paperwork, and a floor marker showing where a technician stands below overhead work. Hazard cues are labeled after a correct answer.',
     key: [
       'Scene card',
       'Hazard cue (labeled after a correct answer)',
@@ -313,7 +313,7 @@ export const SAFETY_LESSON_09: SafetyLessonDef = {
     },
   ],
   checkUnit: 's09_check',
-  takeaway: 'Rigging and work at height require the right equipment, training, authorization and verified plan.',
+  takeaway: 'Rigging and work at height require the right equipment, training, authorization and a verified plan.',
   // Exact live glossary names only (verified later; unverified names are dropped).
   // Exact live glossary names only (Comp A check 2026-11-29 + cable lab list 2026-08-15); unverified names dropped.
   glossary: [],

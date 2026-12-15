@@ -124,7 +124,7 @@ describe('3. what the 2026-12-14 audit corrected stays corrected', () => {
     assert.deepEqual(s.tapTargets, ['lane:mismatch', 'key:source']);
   });
   it('Lesson 8: the second signal path RAISES the meter (it said the hum drops); arrows are promised only while SHOW PATHS is on', () => {
-    assert.match(step(8, 'tap_second_path').notice, /the meter rises from NEGLIGIBLE to LOWER HUM, STILL THERE\.$/);
+    assert.match(step(8, 'tap_second_path').notice, /the meter rises from NEGLIGIBLE to SOME HUM REMAINS\.$/);
     assert.deepEqual(step(8, 'tap_healthy').requires.map((r: AnyRec) => r.rule), [{ param: 'paths', eq: 'on' }]);
   });
   it('Lesson 10: the A / B step is read on the spectrum (no sound needed) and counts only after A, then B', () => {

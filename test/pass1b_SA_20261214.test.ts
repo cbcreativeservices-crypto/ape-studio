@@ -192,7 +192,9 @@ describe('the debrief (S-CODE-010, -011, -013)', () => {
     assert.match(W, /records: InspectionRecords;/);
   });
   it('S-CODE-011 "Other hazards addressed" shows only where the scene has other hazards', () => {
-    assert.match(W, /\{result\.nonCritical\.total > 0 \? <Text style=\{styles\.verdictLine\}>\{`Other hazards addressed: /);
+    // B3 (owner answers 2026-12-15): the words of the line moved into otherHazardsLine (pinned in test/answers1215_SB_20261215.test.ts); the guard is the same
+    assert.match(W, /\{result\.nonCritical\.total > 0 \? <Text style=\{styles\.verdictLine\}>\{otherHazardsLine\(result\.nonCritical\)\}/);
+    assert.match(I.otherHazardsLine({ total: 2, addressed: 1, needed: 2 }), /^Other hazards addressed: 1\. /);
   });
   it('S-CODE-011 … the line it hides: a set with critical hazards only read "0. A pass needs at least 0."', () => {
     const r = I.evaluateInspection(studio, {}, I.inspectionObjects(studio).filter((o: Obj) => !o.hazard || o.critical).map((o: Obj) => o.id));

@@ -9,7 +9,7 @@
  * crew-lead "ready / lift / stop / lower" team lift with hands and feet clear
  * of pinch points, and the no-resources case (wait and escalate). No mass is
  * ever declared acceptable for a lone worker; no lifting equation is used as
- * a personal approval. People are drawn as standing figures; no hands (S10).
+ * a personal approval. People are drawn as round position marks; no bodies, no hands (S10).
  */
 import type { SafetyLessonDef } from '../labTypes';
 
@@ -29,7 +29,7 @@ export const SAFETY_LESSON_05: SafetyLessonDef = {
   ],
   figure: {
     caption:
-      'A load-in map from a truck to a stage with a ramp, a door threshold and a tight corner. Five fictional equipment cards show each item’s illustrative mass in kg and lb, its grips or handles, and whether it rolls. Crew are drawn as standing figures beside a cart and a hand truck.',
+      'A load-in map from a truck to a stage with a ramp, a door threshold and a tight corner. Five fictional equipment cards show each item’s illustrative mass in kg and lb, its grips or handles, and whether it rolls. Crew are shown as round position marks beside a cart and a hand truck, with a mark labeled CREW LEAD near the riser.',
     key: [
       'Equipment card (illustrative mass, kg / lb)',
       'Grip or handle (rated for carrying, or NOT for carrying)',
@@ -57,17 +57,17 @@ export const SAFETY_LESSON_05: SafetyLessonDef = {
         choices: [
           {
             id: 'a_check_carry',
-            text: 'Check the grips and the route, then carry it close with a firm footing if it is manageable for you, or put it on a cart.',
+            text: 'Check the grips and the route, then carry it close with a firm footing if it is manageable for you, or put it on a cart',
             why: 'Right. Even a light, easy case gets a quick check of route and grips, and the choice still depends on the person.',
           },
           {
             id: 'b_stack_three',
-            text: 'Stack three on top of each other and carry them all at once to save trips.',
+            text: 'Stack three on top of each other and carry them all at once to save trips',
             why: 'A stack blocks your view, raises the weight and makes the load unstable. Fewer trips is not the goal.',
           },
           {
             id: 'c_one_handle',
-            text: 'Carry it by one hand at arm’s length while also carrying a stand.',
+            text: 'Carry it by one hand at arm’s length while also carrying a stand',
             why: 'A load held far from the body and off to one side strains the back and shoulder. Keep it close.',
           },
         ],
@@ -83,18 +83,18 @@ export const SAFETY_LESSON_05: SafetyLessonDef = {
         choices: [
           {
             id: 'a_shoulder',
-            text: 'Hoist it onto one shoulder and walk it in.',
+            text: 'Hoist it onto one shoulder and walk it in',
             why: 'An unsupported shoulder carry of an awkward load puts the spine and balance at risk, and a slip has nowhere to go.',
             dangerous: true,
           },
           {
             id: 'b_two_or_cart',
-            text: 'Use a cart over the threshold, or two people with a leader calling the lift and a plan for who takes the heavy end.',
+            text: 'Use a cart over the threshold, or two people with a leader calling the lift and a plan for who takes the heavy end',
             why: 'Right. Awkward shape and uneven weight make a handling aid or a planned two-person carry the better choice.',
           },
           {
             id: 'c_twist',
-            text: 'Lift it from the truck bed and twist to hand it down.',
+            text: 'Lift it from the truck bed and twist to hand it down',
             why: 'Twisting while holding a load is a common cause of back injury. Turn with your feet, or use an aid.',
           },
         ],
@@ -110,17 +110,17 @@ export const SAFETY_LESSON_05: SafetyLessonDef = {
         choices: [
           {
             id: 'a_by_connector',
-            text: 'Grab it by the power connector panel for a better grip.',
+            text: 'Grab it by the power connector panel for a better grip',
             why: 'Connectors and panels are not carrying points. They can break, and the load can drop.',
           },
           {
             id: 'b_solo',
-            text: 'Lift it alone; the handles make it easy.',
+            text: 'Lift it alone; the handles make it easy',
             why: 'Handles help grip, not weight. A solo lift of a heavy item with help and an aid available is unnecessary risk.',
           },
           {
             id: 'c_aid_team',
-            text: 'Move it on the hand truck, or as a two-person lift by the rated handles with a leader calling the lift.',
+            text: 'Move it on the hand truck, or as a two-person lift by the rated handles with a leader calling the lift',
             why: 'Right. Use the mechanical aid where you can, and the rated handles with a coordinated team where you lift.',
           },
         ],
@@ -136,17 +136,17 @@ export const SAFETY_LESSON_05: SafetyLessonDef = {
         choices: [
           {
             id: 'a_roll_controlled',
-            text: 'Roll it with two people, one guiding at the downhill end from the side, never in front of it on the ramp.',
+            text: 'Roll it with two people, one guiding at the downhill end from the side, never in front of it on the ramp',
             why: 'Right. Casters are the handling aid here, and a second person controls speed without standing in the case’s path.',
           },
           {
             id: 'b_lift_down',
-            text: 'Lift it off its casters and carry it down the ramp.',
+            text: 'Lift it off its casters and carry it down the ramp',
             why: 'Lifting a heavy rolling case defeats the aid it already has and puts everyone under the load.',
           },
           {
             id: 'c_let_roll',
-            text: 'Give it a push at the top and let it roll to the door.',
+            text: 'Give it a push at the top and let it roll to the door',
             why: 'An uncontrolled rolling case can crush anyone in its path, and stopping it by hand means standing in that path.',
             dangerous: true,
           },
@@ -163,18 +163,18 @@ export const SAFETY_LESSON_05: SafetyLessonDef = {
         choices: [
           {
             id: 'a_weak_cart',
-            text: 'Use the venue cart anyway; it will probably hold.',
+            text: 'Use the venue cart anyway; it will probably hold',
             why: 'A cart rated below the load can fail or tip. A handling aid has to be rated for what it carries.',
             dangerous: true,
           },
           {
             id: 'b_two_lift',
-            text: 'Two people lift it straight across the room.',
+            text: 'Two people lift it straight across the room',
             why: 'A load this heavy with no suitable aid needs a proper plan, not a long two-person carry.',
           },
           {
             id: 'c_hold_plan',
-            text: 'Hold the move and ask the crew lead for a suitably rated aid and enough crew, or a qualified handling plan.',
+            text: 'Hold the move and ask the crew lead for a suitably rated aid and enough crew, or a qualified handling plan',
             why: 'Right. When resources do not match the load, the answer is to wait and escalate.',
           },
         ],
@@ -190,17 +190,17 @@ export const SAFETY_LESSON_05: SafetyLessonDef = {
         choices: [
           {
             id: 'a_go_anyway',
-            text: 'Start moving and clear a spot when you get there.',
+            text: 'Start moving and clear a spot when you get there',
             why: 'Arriving with a heavy load and nowhere to put it means holding it, or setting it down somewhere it does not belong.',
           },
           {
             id: 'b_clear_first',
-            text: 'Wait, clear the path and the set-down area first, then move.',
+            text: 'Wait, clear the path and the set-down area first, then move',
             why: 'Right. Plan the route and the destination before the load moves.',
           },
           {
             id: 'c_leave_doorway',
-            text: 'Park it in the doorway for now.',
+            text: 'Park it in the doorway for now',
             why: 'A heavy case in a doorway blocks a route and possibly an exit.',
           },
         ],
@@ -216,17 +216,17 @@ export const SAFETY_LESSON_05: SafetyLessonDef = {
         choices: [
           {
             id: 'a_leader_calls',
-            text: 'One leader calls “ready”, “lift”, “stop”, “lower”; everyone keeps hands and feet clear of the gap between the cases.',
+            text: 'One leader calls “ready”, “lift”, “stop”, “lower”; everyone keeps hands and feet clear of the gap between the cases',
             why: 'Right. One clear voice keeps the lift together, and the gap between cases is a pinch point no one reaches into.',
           },
           {
             id: 'b_count_own',
-            text: 'Everyone lifts when they feel ready.',
+            text: 'Everyone lifts when they feel ready',
             why: 'An uncoordinated lift shifts the weight onto whoever is still lifting and can drop the load.',
           },
           {
             id: 'c_guide_gap',
-            text: 'Guide it into place by reaching into the gap as it lowers.',
+            text: 'Guide it into place by reaching into the gap as it lowers',
             why: 'Never reach into a gap a load is closing. Fingers trapped between cases can be crushed.',
             dangerous: true,
           },
@@ -242,18 +242,18 @@ export const SAFETY_LESSON_05: SafetyLessonDef = {
         choices: [
           {
             id: 'a_do_it',
-            text: 'Do it; it is just a few steps.',
+            text: 'Do it; it is just a few steps',
             why: 'Stairs with a heavy load and no help add fall and strain risk. Refuse the unsupported solo lift.',
             dangerous: true,
           },
           {
             id: 'b_wait_escalate',
-            text: 'Say you will not move it alone, and wait or ask the crew lead for help or an aid.',
+            text: 'Say you will not move it alone, and wait or ask the crew lead for help or an aid',
             why: 'Right. Refusing an unsupported solo lift is a professional answer. Waiting for help is better than an injury.',
           },
           {
             id: 'c_drag',
-            text: 'Drag it up the stairs one step at a time.',
+            text: 'Drag it up the stairs one step at a time',
             why: 'If your grip slips while you drag it, the load slides back down the stairs onto anyone below, and dragging damages the gear. It is still an unsupported solo move.',
           },
         ],
@@ -269,17 +269,17 @@ export const SAFETY_LESSON_05: SafetyLessonDef = {
       choices: [
         {
           id: 'a_aid',
-          text: 'Use the hand truck.',
+          text: 'Use the hand truck',
           why: 'Right. A suitable mechanical aid removes unnecessary lifting.',
         },
         {
           id: 'b_carry',
-          text: 'Carry it; handling aids are slower.',
+          text: 'Carry it; handling aids are slower',
           why: 'Saving a minute is not worth a strain injury. Use the aid.',
         },
         {
           id: 'c_strongest',
-          text: 'Find the strongest person to carry it.',
+          text: 'Find the strongest person to carry it',
           why: 'Strength does not remove the risk. The aid does more.',
         },
       ],
@@ -291,17 +291,17 @@ export const SAFETY_LESSON_05: SafetyLessonDef = {
       choices: [
         {
           id: 'a_none',
-          text: 'None; the cases are padded.',
+          text: 'None; the cases are padded',
           why: 'Padding on the outside does not stop a closing gap from trapping fingers.',
         },
         {
           id: 'b_pinch',
-          text: 'Fingers or feet trapped in the closing gap between the cases.',
+          text: 'Fingers or feet trapped in the closing gap between the cases',
           why: 'Right. Keep hands and feet clear of any gap a load is closing.',
         },
         {
           id: 'c_noise',
-          text: 'The noise of the cases bumping.',
+          text: 'The noise of the cases bumping',
           why: 'Noise is not the concern here. The closing gap is a crush point.',
         },
       ],
@@ -313,17 +313,17 @@ export const SAFETY_LESSON_05: SafetyLessonDef = {
       choices: [
         {
           id: 'a_lift_first',
-          text: 'Lift it to feel the weight, then decide.',
+          text: 'Lift it to feel the weight, then decide',
           why: 'A test lift is still a lift. Plan the route, the destination, the help and the aids first.',
         },
         {
           id: 'b_plan',
-          text: 'Plan the route, the destination, the help and the aids.',
+          text: 'Plan the route, the destination, the help and the aids',
           why: 'Right. Plan the movement before touching the equipment.',
         },
         {
           id: 'c_ask_later',
-          text: 'Start moving and ask for help if it gets hard.',
+          text: 'Start moving and ask for help if it gets hard',
           why: 'Help is arranged before the load is off the ground, not halfway up a ramp.',
         },
       ],
@@ -335,17 +335,17 @@ export const SAFETY_LESSON_05: SafetyLessonDef = {
       choices: [
         {
           id: 'a_refuse',
-          text: 'Decline the solo lift and ask for help or a suitable aid.',
+          text: 'Decline the solo lift and ask for help or a suitable aid',
           why: 'Right. An unsupported solo lift of a heavy load is refused, respectfully and clearly.',
         },
         {
           id: 'b_belt',
-          text: 'Wear a back belt and do it.',
+          text: 'Wear a back belt and do it',
           why: 'A belt does not make an unsupported heavy lift acceptable. Get help or an aid.',
         },
         {
           id: 'c_quick',
-          text: 'Do it quickly before anyone sees.',
+          text: 'Do it quickly before anyone sees',
           why: 'Speed and secrecy add risk and hide the problem from the person who could fix it.',
         },
       ],

@@ -353,7 +353,7 @@ export const LESSON_02: LessonDef = {
     {
       title: 'Unplugging while current is flowing',
       body: [
-        'Most appliance couplers, including ordinary IEC C13 / C14 cords and many locking stage power connectors, are not rated to be connected or disconnected while current flows. Some locking models are rated for it.',
+        'Many locking stage power connectors are not rated to be connected or disconnected while current flows. Some locking models are rated for it. Pulling any power connector while current flows can make a spark that wears the contacts and can send a loud pop through the system.',
         'Only that exact product’s documentation decides, never the shape. The beginner default is to switch the equipment off first.',
       ],
     },

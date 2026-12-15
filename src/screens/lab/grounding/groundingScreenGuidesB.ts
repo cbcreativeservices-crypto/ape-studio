@@ -75,7 +75,7 @@ export const GROUNDING_SCREEN_GUIDES_B: Partial<Record<LessonId, ScreenGuide>> =
     changes: [
       'Healthy to Susceptible: the same loop, but an older input design lets shield current in, so the meter rises to AUDIBLE HUM.',
       'The isolator breaks the shield path in the cable (LOOP BROKEN HERE), and both PE lines stay.',
-      'A second path or a radio brings noise back: LOWER HUM, STILL THERE or RADIO BUZZ.',
+      'A second path or a radio brings noise back: SOME HUM REMAINS or RADIO BUZZ.',
     ],
     teaches: [
       'A loop on its own is not a fault, and a quiet system is not proof that it is free of hazards.',
@@ -85,7 +85,7 @@ export const GROUNDING_SCREEN_GUIDES_B: Partial<Record<LessonId, ScreenGuide>> =
     tryThis: [
       'Pick Healthy balanced system: LOOP PATHS reads 1, yet NOISE · MODEL reads NEGLIGIBLE. Now pick Susceptible system: AUDIBLE.',
       'Pick Purpose-built line-level isolator: LOOP PATHS reads NONE, and PE still reads INTACT.',
-      'Pick Second signal path: the arrows trace the USB loop, and the meter reads LOWER HUM, STILL THERE.',
+      'Pick Second signal path: the arrows trace the USB loop, and the meter reads SOME HUM REMAINS.',
     ],
   },
 

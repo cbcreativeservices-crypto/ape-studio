@@ -309,10 +309,11 @@ describe('6. wiring', () => {
   it('a page marks itself done only when every check is right, and calls no credit yet', () => {
     const parts = code(`${P}pages/groupCParts.tsx`);
     assert.match(parts, /L\.checks\.every\(\(q\) => \(answers\[q\.id\] \?\? \[\]\)\.includes\(q\.correctId\)\)/);
-    assert.match(parts, /if \(allRight && !ctx\.isDone\) ctx\.markDone\(\)/);
+    // owner answer D1 (2026-12-15): done also needs the simulator state the guide's last step asks for, reached once
+    assert.match(parts, /if \(allRight && goalReached && !ctx\.isDone\) ctx\.markDone\(\)/);
     for (const f of [FILES.s02[0], FILES.s07[0]]) {
       const s = code(f);
-      assert.match(s, /useSafetyChecks\(L, ctx\)/, f);
+      assert.match(s, /useSafetyChecks\(L, ctx, goalReached\)/, f);
       assert.doesNotMatch(s, /markLabUnit|labCompletion|markDone\(/, f);
     }
   });
@@ -320,7 +321,9 @@ describe('6. wiring', () => {
     const parts = code(`${P}pages/groupCParts.tsx`);
     assert.match(parts, /import \{ CheckCard, DetailToggle, GlossaryChips, Section, partStyles \} from '\.\.\/\.\.\/grounding\/pages\/lessonPartsA'/);
     const A = code('src/screens/lab/grounding/pages/lessonPartsA.tsx');
-    assert.match(A, /const showWhy = picked \|\| right/);
+    // The card is the Grounding lab's one copy since 2026-12-15 (owner answer F4): lessonPartsA hands it on.
+    assert.match(A, /^export \{ CheckCard \} from '\.\/DecisionCards';$/m);
+    assert.match(code('src/screens/lab/grounding/pages/DecisionCards.tsx'), /const showWhy = picked \|\| right/);
     assert.match(A, /function DetailToggle[\s\S]*?useState\(false\)/);
   });
   it('glossary chips only when the lesson lists names (both lists are empty today)', () => {

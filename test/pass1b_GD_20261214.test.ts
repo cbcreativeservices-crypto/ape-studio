@@ -183,7 +183,7 @@ describe('5. G-TXT-007 … 018: the reworded lines', () => {
   });
   it('016: Lesson 8, no remembered reference without its setting', () => {
     assert.equal(stepOf(8, 'tap_healthy').notice, 'Arrows run around the loop, but the noise meter reads NEGLIGIBLE: no hum would be heard.');
-    assert.equal(stepOf(8, 'tap_second_path').notice, 'A laptop on its charger adds a new loop through its USB cable. LOOP PATHS reads 1, as it did on “Susceptible system”, and the meter rises from NEGLIGIBLE to LOWER HUM, STILL THERE.');
+    assert.equal(stepOf(8, 'tap_second_path').notice, 'A laptop on its charger adds a new loop through its USB cable. LOOP PATHS reads 1, as it did on “Susceptible system”, and the meter rises from NEGLIGIBLE to SOME HUM REMAINS.');
     assert.ok(lesson(8).interaction.states.some((s: AnyRec) => s.label === 'Susceptible system'), 'the scenario the line names is a real key label');
     for (const id of ['tap_healthy', 'tap_second_path']) assert.ok(stepOf(8, id).notice.length <= 200, id);
   });
@@ -192,7 +192,7 @@ describe('5. G-TXT-007 … 018: the reworded lines', () => {
     assert.equal(t, 'The ROUTES list has one button for each card: Routes A to D, the long line from the stage, “No allowed route” and the coiled power reel.');
     const titles: string[] = lesson(9).interaction.cards.map((c: AnyRec) => c.title);
     assert.equal(titles.length, 7);
-    assert.equal(titles.filter((x) => /^Route [A-D] /.test(x)).length, 4);
+    assert.equal(titles.filter((x) => /^Route [A-D]: /.test(x)).length, 4); // a colon since 2026-12-15 (owner answer C9)
     assert.ok(titles.includes('No allowed route') && titles.includes('The coiled power reel') && titles.some((x) => x.startsWith('A long line from the stage')));
   });
   it('018: Lesson 4, the CLASS II step states the whole rule, as the state text does', () => {

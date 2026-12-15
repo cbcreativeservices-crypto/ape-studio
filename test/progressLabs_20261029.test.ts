@@ -47,12 +47,24 @@ describe('creditLabs — what the LABS tile counts', () => {
   // D74 (owner 2026-11-21): three af_ labs moved to Training. They keep their
   // IMMUTABLE af_ keys (student progress is keyed by them) and are Training rows.
   const MOVED_TO_TRAINING = new Set(['af_speaker_coverage', 'af_cable_install', 'af_patchbay']);
-  it('every af_* lab key in the store is a LABS row: Fundamentals, or Training for the three moved labs', () => {
+  it('every af_* lab key in the store is a LABS row: Fundamentals, or Training for the three moved labs', async () => {
     const store = read('src/features/lab/labCompletion.ts');
     const afKeys = [...store.matchAll(/^\s*\| '(af_[a-z_]+)'/gm)].map((m) => m[1]);
     assert.ok(afKeys.length >= 15, `read ${afKeys.length} af_ keys`);
     const section = new Map(labs.map((l) => [l.key, l.section]));
-    for (const k of afKeys) assert.equal(section.get(k), MOVED_TO_TRAINING.has(k) ? 'training' : 'fundamentals', `${k} in the LABS list`);
+    // Phase 6 (2026-12-15, MD:D89): the two Safety & Electrical keys are in the store, but their labs are
+    // HIDDEN on a store build (the state this file runs in), so they are NOT rows there and the LABS tile
+    // counts what it counted before. They become Fundamentals rows when the catalog shows them.
+    const HIDDEN_UNTIL_APPROVED = new Set(['af_pro_audio_safety', 'af_grounding_electrical']);
+    const { safetyElectricalVisible } = await import('../src/screens/lab/labCatalog.ts');
+    for (const k of HIDDEN_UNTIL_APPROVED) assert.ok(afKeys.includes(k), `${k} is a store key`);
+    for (const k of afKeys) {
+      if (HIDDEN_UNTIL_APPROVED.has(k) && !safetyElectricalVisible()) {
+        assert.equal(section.get(k), undefined, `${k} is hidden: no LABS row on a store build`);
+        continue;
+      }
+      assert.equal(section.get(k), MOVED_TO_TRAINING.has(k) ? 'training' : 'fundamentals', `${k} in the LABS list`);
+    }
   });
 
   it('every whole Training lab in the catalog is a Training row; nothing else is', () => {

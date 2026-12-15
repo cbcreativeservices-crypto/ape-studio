@@ -269,7 +269,8 @@ describe('G-ART2-015 / -016 · Lesson 10: the KEY’s waveform swatch and the dB
 
 const tagsAt = (g: { w: number; h: number }, c: 'A' | 'B', stripB: '20' | '15') => {
   const key = LESSON_03.figure.key as string[];
-  const S = KEYA.stageSplit(g.w, g.h, 1, key.length, key, DIST.NEED_COMPACT_H);
+  // Owner answer A7 (2026-12-15): the scene lays its KEY out from the font's own line widths.
+  const S = KEYA.stageSplit(g.w, g.h, 1, key.length, key, DIST.NEED_COMPACT_H, TW.keyLineW);
   const L = DIST.distLayout(g.w, S.scene.h);
   const p = DIST_M.pathParts(c, stripB);
   const box = L.lanes[c];
@@ -622,10 +623,12 @@ describe('G-ART2-020 · Lesson 2: the locking connector’s PE letters clear the
     assert.ok(pe[0].y + 14 < ln.y);
     assert.ok(pe[0].y + 14 < CONN.LOCK.cy + CONN.LOCK.rFace);
   });
-  it('the other two faces’ PE letters are where they were (the C13 / C14 face is not touched)', () => {
+  it('the C13 / C14 face’s PE letters are where they were (that face is not touched); the plug’s follow its ground pin', () => {
     const L = CONN.LABELS as { text: string; x: number; y: number }[];
+    // Owner answer A2 (2026-12-15): the NEMA 5-15 plug's ground pin moved up 4.8 units to its true
+    // distance from the blades, and its PE letters with it (y 102 → 97.2: still 1 unit under the pin).
     assert.deepEqual(L.filter((l) => l.text === 'PE').map((l) => [l.x, l.y]), [
-      [60, 102],
+      [60, 97.2],
       [186, 62],
       [300, 75],
     ]);

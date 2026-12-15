@@ -26,6 +26,7 @@ import { useStageTextScale } from '../../../rack/stageAspect';
 import { WalkAnchor } from '../../../../../features/lab/walkthrough/WalkAnchor';
 import { L03_EQUIPMENT, VERDICT_LABEL, type CircuitResult } from '../../engine/evaluateDistribution';
 import { stageSplit, type Rect as KR } from '../keyStripA/geometry';
+import { keyLineW } from '../sharedB/textWidth';
 import { KeyStripA } from '../keyStripA/scene';
 import { Jacket, JACKET, Led, Recess, RoundRecess, Screw, Shadow } from '../sharedB/finish';
 import { CARD_NAME, KEY_SYMBOLS, METER_FULL_A, PART_SHORT, fmtA, keyHere, pathParts, type CircuitId, type StripB, type Upstream } from './model';
@@ -61,7 +62,7 @@ export type DistStageState = {
 export function DistributionStage({ w, h, st, picked }: { w: number; h: number; st: DistStageState; picked?: CircuitId }) {
   const ts = useStageTextScale();
   // The key never covers the drawing: the scene keeps what COMPACT needs.
-  const S = useMemo(() => stageSplit(w, h, ts, st.keyItems.length, st.keyItems, NEED_COMPACT_H), [w, h, ts, st.keyItems]);
+  const S = useMemo(() => stageSplit(w, h, ts, st.keyItems.length, st.keyItems, NEED_COMPACT_H, keyLineW), [w, h, ts, st.keyItems]);
   const anyPlaced = (['A', 'B'] as const).some((c) => (st.circuits[c]?.equipmentIds.length ?? 0) > 0);
   return (
     <View style={{ width: w, height: h, backgroundColor: INK.glass }}>

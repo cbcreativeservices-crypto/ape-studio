@@ -20,7 +20,7 @@ import type { Answers } from '../../../grounding/pages/DecisionCards';
 import { BFigure, Badge, Panel, StopMark, Stroke } from '../b_common/BFigure';
 import { ConeSide, FloorPlane, FloorShadow, KeepOut, PaperTag, TrussSide, Tube, WallPlane } from '../b_common/kit';
 import {
-  BOX, CUE_ORANGE, FLOOR_Y, GO_GREEN, KEY_SWATCHES, LABELS, MARK_EXCLUSION, MARK_PAPERWORK, PANEL, SCENES, TAG, ZONE, cueLabels, cueWords, type SceneId,
+  BOX, CUE_ORANGE, FLOOR_Y, GO_GREEN, KEY_SWATCHES, LABELS, MARK_EXCLUSION, MARK_PAPERWORK, PANEL, SCENES, TAG, TAG_W, ZONE, cueLabels, cueWords, type SceneId,
 } from './geometry';
 
 /** Where things stand on the floor (the floor plane runs 82 to 97). */
@@ -285,9 +285,9 @@ function Drawing() {
             <SceneArt id={s.id} />
             {s.tag ? (
               s.tag === 'present' ? (
-                <PaperTag x={TAG.dx} y={TAG.dy} w={TAG.w} h={TAG.h} fill={GO_GREEN} edge="#1d6b36" />
+                <PaperTag x={TAG.dx} y={TAG.dy} w={TAG_W.present} h={TAG.h} fill={GO_GREEN} edge="#1d6b36" />
               ) : (
-                <Panel x={TAG.dx} y={TAG.dy} w={TAG.w} h={TAG.h} r={3} fill="#2a1408" stroke={CUE_ORANGE} sw={1} dash />
+                <Panel x={TAG.dx} y={TAG.dy} w={TAG_W.missing} h={TAG.h} r={3} fill="#2a1408" stroke={CUE_ORANGE} sw={1} dash />
               )
             ) : null}
           </Group>

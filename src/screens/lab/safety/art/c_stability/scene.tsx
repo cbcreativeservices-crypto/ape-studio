@@ -28,7 +28,7 @@ import { WalkAnchor } from '../../../../../features/lab/walkthrough/WalkAnchor';
 import { stageSplit, type Rect as KR } from '../../../grounding/art/keyStripA/geometry';
 import { KeyStripA } from '../../../grounding/art/keyStripA/scene';
 import { CONDITION_LABEL, PLACEMENT_LABEL, SCENES, fmtM, type StabilityResult } from '../../engine/stability';
-import { BODY, HAZARD_SCENES, KEY_SYMBOLS, TIP_DEG, bodyParts, keyHere, responseOf, type MRect, type StabState } from './model';
+import { BODY, HAZARD_SCENES, KEY_SYMBOLS, TIP_DEG, bodyParts, keyHere, modelHoldWhy, responseOf, type MRect, type StabState } from './model';
 import { AXIS_LABELS, AXIS_TICKS, MODEL_BANNER, NEED_H, PIVOT_TEXT, audienceStripH, pivotLabel, plateRects, pr, px, py, stabLayout, type Rect as R, type StabLayout } from './geometry';
 
 /** The axis numbers that fit: every 0.4 m when there is room, else every
@@ -141,7 +141,15 @@ export function plateWords(st: StabilityStageState): { left: PlateWords; right: 
       : res.placement === 'threshold'
         ? { text: `${PLACEMENT_LABEL.threshold} · ON THE EDGE`, ink: INK.threshold, strong: true }
         : { text: `${PLACEMENT_LABEL.outside} · WOULD TIP`, ink: INK.outside, strong: true };
-  const right = s.condition !== 'none' ? { text: `HOLD · ${CONDITION_LABEL[s.condition]}`, ink: INK.hold, strong: true } : { text: 'CONDITION: NONE', ink: INK.dim, strong: false };
+  // C2 (owner 2026-12-15): at THRESHOLD and at OUTSIDE the plate reads HOLD with CONDITION on NONE too,
+  // as the STATUS readout and the red box do (model.modelHoldWhy).
+  const why = res.ok ? modelHoldWhy(s) : s.condition !== 'none' ? 'condition' : null;
+  const right =
+    why === 'condition'
+      ? { text: `HOLD · ${CONDITION_LABEL[s.condition]}`, ink: INK.hold, strong: true }
+      : why
+        ? { text: `HOLD · ${PLACEMENT_LABEL[why]}`, ink: INK.hold, strong: true }
+        : { text: 'CONDITION: NONE', ink: INK.dim, strong: false };
   return { left, right };
 }
 

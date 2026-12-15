@@ -18,7 +18,10 @@
  * The verdict words are the engine's: WITHIN THE STATED RATINGS, EXCEEDS,
  * NOT VERIFIED — a comparison of numbers, never "safe", never green. Every
  * word the learner reads comes from data/lesson03.ts or those labels; the page
- * adds only the chrome. No sound. Progress: local only.
+ * adds only the chrome. No sound. Progress: the page marks itself done once
+ * every quick check is answered correctly AND UPSTREAM has once been set to
+ * UNKNOWN, the state the guide asks for last (owner answers D1 + D5,
+ * 2026-12-15; handsOnGoal.ts).
  */
 import { useMemo, useState } from 'react';
 import { StyleSheet, Text, View, useWindowDimensions } from 'react-native';
@@ -37,6 +40,8 @@ import { DistributionStage, type DistStageState } from '../art/distribution/scen
 import { CARD_NAME, START, fmtA, pickCircuit, tapCard, unplugAll, unplugSelected, type CircuitId, type Placing, type StripB, type Upstream } from '../art/distribution/model';
 import { LessonEnd, LessonReading, NowBox, Section, partStyles, useLessonChecks } from './lessonPartsA';
 import { GROUNDING_WALKS } from './groundingGuides';
+import { goalLine } from './handsOnGoal';
+import { useGoalReached } from './useGoalReached';
 
 type Sim = Extract<Interaction, { kind: 'simulator' }>;
 const L = LESSON_03;
@@ -211,7 +216,9 @@ export function Lesson03Page({ ctx, walkHost = false }: { ctx: PageCtx; walkHost
   );
   const walk: WalkBinding = { walk: WALK, state: walkState, setters: walkSetters };
 
-  const { answers, allRight, pick } = useLessonChecks(L, ctx);
+  // The hands-on part of "done" (owner answers D1 + D5): the state the guide asks for last, reached once.
+  const goalReached = useGoalReached(WALK, walkState);
+  const { answers, allRight, pick } = useLessonChecks(L, ctx, goalReached);
   // An EXCEEDS verdict always carries the lesson's own warning. A layout with no named state used to show its
   // numbers in a plain line, so five cards on A with LIGHTING already on B read "EXCEEDS" with no warning box
   // (audit pass 2 again, G2-A-003). The alert is the all-on-A one: it is true of any circuit over its rating.
@@ -248,7 +255,7 @@ export function Lesson03Page({ ctx, walkHost = false }: { ctx: PageCtx; walkHost
             </Section>
           ) : null}
           <LessonReading L={L} intro={SIM.intro} controls={SIM.controls} />
-          <LessonEnd L={L} anchor="ge.03.checks" answers={answers} allRight={allRight} onPick={pick} />
+          <LessonEnd L={L} anchor="ge.03.checks" answers={answers} allRight={allRight} onPick={pick} goalLeft={goalReached || ctx.isDone ? null : goalLine(WALK, walkState)} />
         </View>
       </RackUnit>
       {walkHost ? <WalkthroughHost binding={walk} /> : null}

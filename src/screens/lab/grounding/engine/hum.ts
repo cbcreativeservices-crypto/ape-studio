@@ -109,7 +109,7 @@ export function groundLoopModel(scenario: L08ScenarioId): GroundLoopResult {
   const level = Math.min(1, Math.max(humLevel, radioLevel));
   const bars = Math.round(level * NOISE_BARS);
   const kind: NoiseKind = level < 0.1 ? 'none' : radioLevel >= humLevel ? 'radio' : 'hum';
-  const word = kind === 'none' ? 'NEGLIGIBLE' : kind === 'radio' ? 'RADIO BUZZ' : humLevel >= 0.75 ? 'AUDIBLE HUM' : 'LOWER HUM, STILL THERE';
+  const word = kind === 'none' ? 'NEGLIGIBLE' : kind === 'radio' ? 'RADIO BUZZ' : humLevel >= 0.75 ? 'AUDIBLE HUM' : 'SOME HUM REMAINS';
   return {
     scenario: id,
     setup,

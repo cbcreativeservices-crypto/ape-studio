@@ -27,7 +27,7 @@ import type { AssessmentItem } from '../labTypes.ts';
 export const ASSESSMENT_INTRO: { title: string; body: string } = {
   title: 'Final Assessment: Safety Decisions',
   body:
-    'You will work through 18 scenario decisions, then one final inspection of a scene you have not seen in this form. Twelve of the decisions are critical: they involve hazards that could seriously hurt or kill someone. To pass, you need every critical decision right and at least 15 of the 18 overall; a high score elsewhere never makes up for a wrong critical answer. If you miss a critical decision, the scenario stops, explains why, and points you to the lesson, and you can try again. The final inspection is a separate gate with no hazard markers or count: find and address every critical hazard, handle at least 80% of the other required items, and take no unsafe action on normal equipment. There is no timer, and you can retake it as often as you like.',
+    'You will work through 18 scenario decisions, then one final inspection of a scene you have not seen in this form. Twelve of the decisions are critical: they involve hazards that could seriously hurt or kill someone. To pass, you need every critical decision right and at least 15 of the 18 overall; a high score elsewhere never makes up for a wrong critical answer. If a critical decision is wrong when you submit, the attempt does not pass: the result explains why and points you to the lesson, and you can try again. The final inspection is a separate gate with no hazard markers or count: find and address every critical hazard, handle every other hazard as well, and take no unsafe action on normal equipment. There is no timer, and you can retake it as often as you like.',
 };
 
 export const ASSESSMENT_DISCLAIMER =
@@ -44,24 +44,24 @@ export const ASSESSMENT: readonly AssessmentItem[] = [
     choices: [
       {
         id: 'a_tighten',
-        text: 'Check the fixture’s clamp by hand from a ladder, tighten it if it feels loose, then set the speaker.',
+        text: 'Check the fixture’s clamp by hand from a ladder, tighten it if it feels loose, then set the speaker',
         why: 'Adjusting overhead equipment is qualified work, and a clamp that feels tight does not tell you the attachment is approved. It also puts you at height under an unknown load.',
         dangerous: true,
       },
       {
         id: 'b_hold',
-        text: 'Hold work below that bar, keep people out from under it, and tell the stage manager it needs checking and approval by the qualified person responsible for the rigging first.',
+        text: 'Hold work below that bar, keep people out from under it, and tell the stage manager it needs checking and approval by the qualified person responsible for the rigging first',
         why: 'Right. When you cannot establish that an overhead load is approved, hold, keep people clear and escalate to someone qualified.',
       },
       {
         id: 'c_hard_hat',
-        text: 'Put on a hard hat, set the speaker quickly, and move away.',
+        text: 'Put on a hard hat, set the speaker quickly, and move away',
         why: 'Protective gear never makes it acceptable to work under an unverified overhead load. The hazard is still uncontrolled.',
         dangerous: true,
       },
       {
         id: 'd_not_fallen',
-        text: 'Go ahead and set the speaker. The bar has hung there all morning without moving, the other fixtures on it are tagged, and the stage manager would not ask you to work there if anything were wrong with it.',
+        text: 'Go ahead and set the speaker. The bar has hung there all morning without moving, the other fixtures on it are tagged, and the stage manager would not ask you to work there if anything were wrong with it',
         why: 'Not having fallen yet says nothing about whether it was attached correctly. A rare but potentially fatal event is not a reason to continue.',
         dangerous: true,
       },
@@ -81,22 +81,22 @@ export const ASSESSMENT: readonly AssessmentItem[] = [
     choices: [
       {
         id: 'a_average',
-        text: 'The average is about 91 dBA over 2.5 hours, which is well under the 8 hours allowed at 85 dBA. Most of the day’s dose is still left, so the show can run as planned, with no change to the levels or to hearing protection.',
+        text: 'The average is about 91 dBA over 2.5 hours, which is well under the 8 hours allowed at 85 dBA. Most of the day’s dose is still left, so the show can run as planned, with no change to the levels or to hearing protection',
         why: 'Decibels cannot be averaged like ordinary numbers, and the 8-hour figure only applies at 85 dBA. Each segment’s time has to be compared with the time allowed at its own level.',
       },
       {
         id: 'b_break_resets',
-        text: 'About 100%, but the long, quiet dinner break before the show resets it. Ears recover in quiet, so the day’s dose starts again from zero after the break, and the show can run at its usual level without any changes.',
+        text: 'About 100%, but the long, quiet dinner break before the show resets it. Ears recover in quiet, so the day’s dose starts again from zero after the break, and the show can run at its usual level without any changes',
         why: 'A quiet break adds no dose while it lasts; it never erases the dose already taken.',
       },
       {
         id: 'c_full',
-        text: '100%: 2 hours at 88 dBA is 50%, and 30 minutes at 94 dBA is another 50%. The recommended dose is already reached, so the show plan must cut further exposure: lower levels and more distance first, less time, then well-fitted hearing protection.',
+        text: '100%: 2 hours at 88 dBA is 50%, and 30 minutes at 94 dBA is another 50%. The recommended dose is already reached, so the show plan must cut further exposure: lower levels and more distance first, less time, then well-fitted hearing protection',
         why: 'Right. 88 dBA allows 4 hours (2 h = 50%) and 94 dBA allows 1 hour (30 min = 50%). Together they reach the recommended daily dose, so any further exposure needs reducing.',
       },
       {
         id: 'd_short',
-        text: 'About 50%: the 30 minutes was so short it hardly counts.',
+        text: 'About 50%: the 30 minutes was so short it hardly counts',
         why: 'At 94 dBA, 30 minutes counts as much as 2 hours at 88 dBA. Short, loud segments can use a large share of the day.',
       },
     ],
@@ -115,17 +115,17 @@ export const ASSESSMENT: readonly AssessmentItem[] = [
     choices: [
       {
         id: 'a_unknown',
-        text: 'A phone reading cannot establish real exposure: phone mics and apps are not calibrated instruments, and one moment is not a day’s average. Treat the exposure as unknown and use appropriate measurement by a trained person.',
+        text: 'A phone reading cannot establish real exposure: phone mics and apps are not calibrated instruments, and one moment is not a day’s average. Treat the exposure as unknown and use appropriate measurement by a trained person',
         why: 'Right. A phone app can be a rough hint at best. Exposure and any compliance question need appropriate, calibrated measurement over the work period.',
       },
       {
         id: 'b_trust',
-        text: 'Agree with them. The app has matched other meters on past jobs, 82 is below 85, and a reading on the stage itself is better information than a guess, so no level planning or hearing protection is needed today.',
+        text: 'Agree with them. The app has matched other meters on past jobs, 82 is below 85, and a reading on the stage itself is better information than a guess, so no level planning or hearing protection is needed today',
         why: 'One uncalibrated reading at one moment says nothing reliable about a full day’s exposure.',
       },
       {
         id: 'c_add_ten',
-        text: 'Add 10 dB to the reading to be cautious and use that as the official exposure.',
+        text: 'Add 10 dB to the reading to be cautious and use that as the official exposure',
         why: 'Adding a guessed correction does not turn a phone into a calibrated instrument or a single reading into a day’s measurement.',
       },
     ],
@@ -144,23 +144,23 @@ export const ASSESSMENT: readonly AssessmentItem[] = [
     choices: [
       {
         id: 'a_trim_finish',
-        text: 'Pull the cue level down a little, tell the singer it was only a glitch that has passed, and ask them to put the headphones back on and finish the take while the performance is still fresh in their mind.',
+        text: 'Pull the cue level down a little, tell the singer it was only a glitch that has passed, and ask them to put the headphones back on and finish the take while the performance is still fresh in their mind',
         why: 'The cause is still unknown, so the burst could happen again. Mute and find the cause before anyone listens again.',
       },
       {
         id: 'b_listen_test',
-        text: 'Ask the singer to put the headphones back on so you can find the noise while they listen.',
+        text: 'Ask the singer to put the headphones back on so you can find the noise while they listen',
         why: 'Never test audio in a person’s ears. Check the signal path with no one wearing the headphones.',
         dangerous: true,
       },
       {
         id: 'c_limiter',
-        text: 'Add a limiter to the cue and carry on with the take. If the noise comes back, the limiter will catch it before it reaches the singer, so there is no need to stop and look for the cause.',
+        text: 'Add a limiter to the cue and carry on with the take. If the noise comes back, the limiter will catch it before it reaches the singer, so there is no need to stop and look for the cause',
         why: 'A limiter is not proof of a reasonable level at the ear, and the fault is still there.',
       },
       {
         id: 'd_mute',
-        text: 'Mute the cue at once, tell the singer what happened, find and fix the cause, check the routing with no one wearing the headphones, then bring the level back up gradually with the singer’s OK.',
+        text: 'Mute the cue at once, tell the singer what happened, find and fix the cause, check the routing with no one wearing the headphones, then bring the level back up gradually with the singer’s OK',
         why: 'Right. Mute first, communicate, correct and verify before resuming, and bring the level up only with the listener’s feedback.',
       },
     ],
@@ -179,17 +179,17 @@ export const ASSESSMENT: readonly AssessmentItem[] = [
     choices: [
       {
         id: 'a_everything',
-        text: 'Before touching anything, put on every piece of protective gear in the truck, including a hard hat, a harness, heavy work gloves and safety glasses, because more protection is always better, and then start cutting.',
+        text: 'Before touching anything, put on every piece of protective gear in the truck, including a hard hat, a harness, heavy work gloves and safety glasses, because more protection is always better, and then start cutting',
         why: 'Gear should match the actual hazards. Unneeded items can get in the way, and gear never replaces good task setup.',
       },
       {
         id: 'b_task_first',
-        text: 'Keep the work at waist height and the area clear, then wear cut-resistant gloves and eye protection, and use checked flush cutters, cutting away from yourself and others.',
+        text: 'Keep the work at waist height and the area clear, then wear cut-resistant gloves and eye protection, and use checked flush cutters, cutting away from yourself and others',
         why: 'Right. Task controls come first, then gear chosen for the real hazards (cuts and flying tie ends), with inspected tools used the right way.',
       },
       {
         id: 'c_pry',
-        text: 'Use a pocketknife to pry the ties off; it is quicker than finding cutters.',
+        text: 'Use a pocketknife to pry the ties off; it is quicker than finding cutters',
         why: 'Prying with a knife is an improvised use that can slip toward your hand or body. Use the right tool.',
       },
     ],
@@ -208,24 +208,24 @@ export const ASSESSMENT: readonly AssessmentItem[] = [
     choices: [
       {
         id: 'a_hold',
-        text: 'Hold the move and say so: “This case needs a handling aid or a second person and a clear route. Let’s arrange that before we move it.” Then wait for the right help.',
+        text: 'Hold the move and say so: “This case needs a handling aid or a second person and a clear route. Let’s arrange that before we move it.” Then wait for the right help',
         why: 'Right. Plan the move before touching the load. Without a suitable aid or help, the move waits.',
       },
       {
         id: 'b_good_form',
-        text: 'Lift it alone using good form: feet apart, bent knees, a straight back and the case held close to your body. Good technique is what makes a lift acceptable, and the stairs are short.',
+        text: 'Lift it alone using good form: feet apart, bent knees, a straight back and the case held close to your body. Good technique is what makes a lift acceptable, and the stairs are short',
         why: 'No lifting technique makes an unsuitable solo lift of an awkward load on stairs acceptable.',
         dangerous: true,
       },
       {
         id: 'c_shoulder',
-        text: 'Hoist it onto one shoulder for the stairs so one hand is free for the rail.',
+        text: 'Hoist it onto one shoulder for the stairs so one hand is free for the rail',
         why: 'An unsupported shoulder carry of an awkward case on stairs risks a fall and a strain.',
         dangerous: true,
       },
       {
         id: 'd_drag',
-        text: 'Drag it up the stairs by one handle, one step at a time.',
+        text: 'Drag it up the stairs by one handle, one step at a time',
         why: 'Dragging by one handle twists your back and can damage the handle or let the case slide back down.',
         dangerous: true,
       },
@@ -245,22 +245,22 @@ export const ASSESSMENT: readonly AssessmentItem[] = [
     choices: [
       {
         id: 'a_sign',
-        text: 'Leave the cable and put a “watch your step” sign at each end of the aisle.',
+        text: 'Leave the cable and put a “watch your step” sign at each end of the aisle',
         why: 'A sign alone leaves the trip hazard in place.',
       },
       {
         id: 'b_tape',
-        text: 'Tape the cable flat across the aisle with plenty of gaffer tape.',
+        text: 'Tape the cable flat across the aisle with plenty of gaffer tape',
         why: 'Tape lifts and wears under foot traffic. When an alternate route exists, use it.',
       },
       {
         id: 'c_reroute',
-        text: 'Reroute it along the side wall, keeping exits and the step-free route clear.',
+        text: 'Reroute it along the side wall, keeping exits and the step-free route clear',
         why: 'Right. Removing the cable from the walkway is the best control, and the new route blocks nothing.',
       },
       {
         id: 'd_any_ramp',
-        text: 'Leave the cable where it is and cover it with whatever cable ramp is on hand, whether or not the venue has approved that ramp for this aisle, since any ramp is better than a bare cable.',
+        text: 'Leave the cable where it is and cover it with whatever cable ramp is on hand, whether or not the venue has approved that ramp for this aisle, since any ramp is better than a bare cable',
         why: 'A ramp is only a fallback when rerouting is impossible, and it must be suitable and approved for that spot.',
       },
     ],
@@ -279,24 +279,24 @@ export const ASSESSMENT: readonly AssessmentItem[] = [
     choices: [
       {
         id: 'a_sign',
-        text: 'Put a large, clear sign on the cases that points people to the main doors, and ask the ushers to mention it, so that no one heads for the blocked exit by mistake.',
+        text: 'Put a large, clear sign on the cases that points people to the main doors, and ask the ushers to mention it, so that no one heads for the blocked exit by mistake',
         why: 'A sign never replaces a clear required exit. In an emergency, people need the door, not directions.',
         dangerous: true,
       },
       {
         id: 'b_clear',
-        text: 'Clear the exit now, moving the cases to storage with enough help, and tell the house manager the doors should wait until the exit and its path are clear.',
+        text: 'Clear the exit now, moving the cases to storage with enough help, and tell the house manager the doors should wait until the exit and its path are clear',
         why: 'Right. A required exit is cleared before people come in and kept clear the whole time they are there.',
       },
       {
         id: 'c_after',
-        text: 'Leave them as your coworker says, and move them after the show.',
+        text: 'Leave them as your coworker says, and move them after the show',
         why: 'An emergency can happen during the show. Required exits must work whenever people are inside.',
         dangerous: true,
       },
       {
         id: 'd_half',
-        text: 'Move half the cases now so that a person can squeeze past to the door, and clear the rest after the show, when there is more time and more help.',
+        text: 'Move half the cases now so that a person can squeeze past to the door, and clear the rest after the show, when there is more time and more help',
         why: 'A squeeze gap is not a usable exit for a crowd, people with mobility needs, or anyone in smoke or darkness.',
         dangerous: true,
       },
@@ -316,24 +316,24 @@ export const ASSESSMENT: readonly AssessmentItem[] = [
     choices: [
       {
         id: 'a_catch',
-        text: 'Run to it so you can catch it if it tips.',
+        text: 'Run to it so you can catch it if it tips',
         why: 'Never try to catch falling heavy equipment. You put yourself in the fall zone and still may not stop it.',
         dangerous: true,
       },
       {
         id: 'b_push_back',
-        text: 'Push it back upright and hold it until the show starts.',
+        text: 'Push it back upright and hold it until the show starts',
         why: 'Approaching an unstable load to adjust it puts you in the fall zone, and holding it is not a fix.',
         dangerous: true,
       },
       {
         id: 'c_be_careful',
-        text: 'Ask the audience members nearby to watch out for the stand, free the snagged cable at the mixing-position end so the pull comes off the leg, and carry on with the changeover.',
+        text: 'Ask the audience members nearby to watch out for the stand, free the snagged cable at the mixing-position end so the pull comes off the leg, and carry on with the changeover',
         why: 'Being careful does not keep anyone out of the fall zone. The area needs clearing and the stand needs correcting.',
       },
       {
         id: 'd_clear',
-        text: 'Get people away from it and keep the area clear without stepping under it yourself, call the stage manager, and have it taken down and reset by enough crew once it can be approached without exposure.',
+        text: 'Get people away from it and keep the area clear without stepping under it yourself, call the stage manager, and have it taken down and reset by enough crew once it can be approached without exposure',
         why: 'Right. Clear people, restrict the area and get a proper correction. People come before equipment.',
       },
     ],
@@ -352,18 +352,18 @@ export const ASSESSMENT: readonly AssessmentItem[] = [
     choices: [
       {
         id: 'a_lane',
-        text: 'Stay out of the lift-truck lane. Use the pedestrian lane, and have the dock lead and the forklift operator agree a time and place to move the cases.',
+        text: 'Stay out of the lift-truck lane. Use the pedestrian lane, and have the dock lead and the forklift operator agree a time and place to move the cases',
         why: 'Right. Keep people out of the vehicle’s path and coordinate with the authorized people.',
       },
       {
         id: 'b_dash',
-        text: 'Wave at the driver and dash across between loads.',
+        text: 'Wave at the driver and dash across between loads',
         why: 'The driver may not see you, especially when reversing or carrying a load. A wave is not coordination.',
         dangerous: true,
       },
       {
         id: 'c_vest',
-        text: 'Put on a high-visibility vest, keep to the edge of the lift-truck lane, and walk the cases across while the forklift is at the far end; the driver will be able to see you clearly.',
+        text: 'Put on a high-visibility vest, keep to the edge of the lift-truck lane, and walk the cases across while the forklift is at the far end; the driver will be able to see you clearly',
         why: 'A vest helps you be seen, but it does not make walking in a forklift’s path acceptable.',
         dangerous: true,
       },
@@ -383,24 +383,24 @@ export const ASSESSMENT: readonly AssessmentItem[] = [
     choices: [
       {
         id: 'a_careful',
-        text: 'Use the ladder carefully for this one job: keep to the lower steps, stay off the side with the bent rail, and keep your weight centered so that the cracked foot carries less of the load.',
+        text: 'Use the ladder carefully for this one job: keep to the lower steps, stay off the side with the bent rail, and keep your weight centered so that the cracked foot carries less of the load',
         why: 'A damaged ladder can fail without warning. Care does not repair a bent rail.',
         dangerous: true,
       },
       {
         id: 'b_chair_case',
-        text: 'Stand on a chair placed on a road case instead.',
+        text: 'Stand on a chair placed on a road case instead',
         why: 'Improvised stacks are not access equipment. They shift and tip, especially when you push with both hands.',
         dangerous: true,
       },
       {
         id: 'c_remove',
-        text: 'Take the ladder out of service and tag it, tell the site lead, and get suitable, inspected access equipment for a two-handed job, such as an authorized work platform, before doing it.',
+        text: 'Take the ladder out of service and tag it, tell the site lead, and get suitable, inspected access equipment for a two-handed job, such as an authorized work platform, before doing it',
         why: 'Right. Remove the damaged ladder from use and choose access equipment that suits a task needing both hands and force.',
       },
       {
         id: 'd_held',
-        text: 'Use the damaged ladder while a coworker stands at its base and holds both rails firmly with two hands, so that it cannot shift or tip while you work on the bracket.',
+        text: 'Use the damaged ladder while a coworker stands at its base and holds both rails firmly with two hands, so that it cannot shift or tip while you work on the bracket',
         why: 'Holding the ladder does not fix the damage, and it puts a second person under you.',
         dangerous: true,
       },
@@ -420,24 +420,24 @@ export const ASSESSMENT: readonly AssessmentItem[] = [
     choices: [
       {
         id: 'a_pull_plug',
-        text: 'Reach behind the rack and pull the strip’s plug out.',
+        text: 'Reach behind the rack and pull the strip’s plug out',
         why: 'Reaching into a smoking, energized area exposes you to shock, heat and smoke. Do not approach it.',
         dangerous: true,
       },
       {
         id: 'b_alarm',
-        text: 'Raise the alarm, get people away from the area, and call emergency services as the site plan says. Power is cut only by someone trained and authorized, and only if that can be done without danger.',
+        text: 'Raise the alarm, get people away from the area, and call emergency services as the site plan says. Power is cut only by someone trained and authorized, and only if that can be done without danger',
         why: 'Right. Alert, clear people and call for help. Isolation is for authorized people when it can be done without exposure.',
       },
       {
         id: 'c_extinguish',
-        text: 'Grab the nearest extinguisher and put it out yourself before telling anyone. Dealing with it quickly and quietly avoids a panic among the crew and keeps the show on schedule.',
+        text: 'Grab the nearest extinguisher and put it out yourself before telling anyone. Dealing with it quickly and quietly avoids a panic among the crew and keeps the show on schedule',
         why: 'Fire response starts with alerting and evacuating. Extinguishers are for trained, authorized people with an escape route, and never before raising the alarm.',
         dangerous: true,
       },
       {
         id: 'd_watch',
-        text: 'Watch it for a minute to see whether it gets worse. Power strips often run warm, a little smoke may clear by itself, and raising the alarm for nothing would hold up the show.',
+        text: 'Watch it for a minute to see whether it gets worse. Power strips often run warm, a little smoke may clear by itself, and raising the alarm for nothing would hold up the show',
         why: 'Smoke from electrical gear is an emergency now. Waiting lets it grow while people are nearby.',
         dangerous: true,
       },
@@ -457,17 +457,17 @@ export const ASSESSMENT: readonly AssessmentItem[] = [
     choices: [
       {
         id: 'a_by_design',
-        text: 'Two pins are expected here: double-insulated gear is designed without a ground pin. Intact and used as the maker intends, it can stay in use.',
+        text: 'Two pins are expected here: double-insulated gear is designed without a ground pin. Intact and used as the maker intends, it can stay in use',
         why: 'Right. A two-pin plug on double-insulated equipment is by design; no ground pin is missing.',
       },
       {
         id: 'b_remove',
-        text: 'Take it out of service and tag it. Every piece of powered gear needs a third, ground pin to be protected, so a two-pin supply is missing something no matter what its label says.',
+        text: 'Take it out of service and tag it. Every piece of powered gear needs a third, ground pin to be protected, so a two-pin supply is missing something no matter what its label says',
         why: 'Only gear designed to need a ground connection (Class I) must have the ground pin. Double-insulated gear is built without one.',
       },
       {
         id: 'c_adapter',
-        text: 'Plug it into a three-pin adapter so it gets a ground.',
+        text: 'Plug it into a three-pin adapter so it gets a ground',
         why: 'An adapter adds nothing for double-insulated gear and is not how grounding works.',
       },
     ],
@@ -486,22 +486,22 @@ export const ASSESSMENT: readonly AssessmentItem[] = [
     choices: [
       {
         id: 'a_brace',
-        text: 'Wear a wrist brace and keep the same setup. The brace holds the wrist straight and lets it rest while they work, so the ache should ease in a week or two without losing any editing time or changing the desk.',
+        text: 'Wear a wrist brace and keep the same setup. The brace holds the wrist straight and lets it rest while they work, so the ache should ease in a week or two without losing any editing time or changing the desk',
         why: 'A brace does not fix a twisted neck or a badly placed screen. Change the setup first.',
       },
       {
         id: 'b_push_through',
-        text: 'Push through. Aches are normal in this job, most editors have them in a busy week, and the body gets used to long sessions once the deadline has passed and the hours go back to normal.',
+        text: 'Push through. Aches are normal in this job, most editors have them in a busy week, and the body gets used to long sessions once the deadline has passed and the hours go back to normal',
         why: 'Strain builds up. Early changes and reporting prevent longer-term injury.',
       },
       {
         id: 'c_faster',
-        text: 'Work faster so the sessions end sooner.',
+        text: 'Work faster so the sessions end sooner',
         why: 'Rushing adds strain and errors; it does not fix the posture.',
       },
       {
         id: 'd_adjust',
-        text: 'Adjust the setup so the screen is in front at a comfortable height and the keyboard and mouse are within easy reach, vary posture and tasks with short breaks, and report the aches; see a medical professional if they continue.',
+        text: 'Adjust the setup so the screen is in front at a comfortable height and the keyboard and mouse are within easy reach, vary posture and tasks with short breaks, and report the aches; see a medical professional if they continue',
         why: 'Right. Fix the setup, vary posture and tasks, and report symptoms early.',
       },
     ],
@@ -520,24 +520,24 @@ export const ASSESSMENT: readonly AssessmentItem[] = [
     choices: [
       {
         id: 'a_drink',
-        text: 'Give them a cold drink and let them rest in the shade. They have been working hard in the sun, so they are probably just short of water; check on them again in twenty minutes or so.',
+        text: 'Give them a cold drink and let them rest in the shade. They have been working hard in the sun, so they are probably just short of water; check on them again in twenty minutes or so',
         why: 'Confusion in the heat can be heat stroke, an emergency. A confused person should not be given drinks, and waiting delays help.',
         dangerous: true,
       },
       {
         id: 'b_send_home',
-        text: 'Send them home in a car to cool off.',
+        text: 'Send them home in a car to cool off',
         why: 'This needs emergency help now, not a ride home alone.',
         dangerous: true,
       },
       {
         id: 'c_call',
-        text: 'Call emergency services and the site medical team at once. Start rapid cooling as the dispatcher directs, with shade and cool water on the skin, stay with them, and give no drinks while they are confused.',
+        text: 'Call emergency services and the site medical team at once. Start rapid cooling as the dispatcher directs, with shade and cool water on the skin, stay with them, and give no drinks while they are confused',
         why: 'Right. Suspected heat stroke is an emergency: call for help and start rapid cooling while it comes.',
       },
       {
         id: 'd_wait',
-        text: 'Wait to see whether it passes before calling anyone. An emergency call would stop the load-in, and they may only need a few minutes out of the sun to feel like themselves again.',
+        text: 'Wait to see whether it passes before calling anyone. An emergency call would stop the load-in, and they may only need a few minutes out of the sun to feel like themselves again',
         why: 'Delay is dangerous. Confusion in the heat calls for emergency help right away.',
         dangerous: true,
       },
@@ -557,24 +557,24 @@ export const ASSESSMENT: readonly AssessmentItem[] = [
     choices: [
       {
         id: 'a_comply',
-        text: 'Use it. The producer is in charge of the session and has made the call, so the decision and the responsibility are theirs, and the speaker does still work.',
+        text: 'Use it. The producer is in charge of the session and has made the call, so the decision and the responsibility are theirs, and the speaker does still work',
         why: 'Authority does not remove the hazard. Without its ground pin, a fault could leave the speaker’s metal live, with no ground path to make the breaker trip.',
         dangerous: true,
       },
       {
         id: 'b_boundary',
-        text: 'Say clearly, “I can’t use this. Its ground pin is missing, so it has to come out of service.” Tag it, use a checked spare if there is one, and escalate to the crew lead if the producer insists.',
+        text: 'Say clearly, “I can’t use this. Its ground pin is missing, so it has to come out of service.” Tag it, use a checked spare if there is one, and escalate to the crew lead if the producer insists',
         why: 'Right. State the stop clearly, offer the safer alternative, and escalate if pressured. Keep the boundary.',
       },
       {
         id: 'c_adapter',
-        text: 'Plug it in as it is, just for tonight. The other two pins still fit and carry the power, so it will play as normal, and the plug can be replaced before the next session.',
+        text: 'Plug it in as it is, just for tonight. The other two pins still fit and carry the power, so it will play as normal, and the plug can be replaced before the next session',
         why: 'A plug that still fits has no ground connection (protective earth). “Just for tonight” leaves the hazard in place.',
         dangerous: true,
       },
       {
         id: 'd_quietly',
-        text: 'Say nothing, use it, and keep people away from it.',
+        text: 'Say nothing, use it, and keep people away from it',
         why: 'Performers and crew will touch connected gear. Staying quiet leaves everyone exposed.',
         dangerous: true,
       },
@@ -594,22 +594,22 @@ export const ASSESSMENT: readonly AssessmentItem[] = [
     choices: [
       {
         id: 'a_nothing',
-        text: 'Carry on; no one was hurt, so there is nothing to report.',
+        text: 'Carry on; no one was hurt, so there is nothing to report',
         why: 'A near miss is a warning. The same cause can hurt someone next time.',
       },
       {
         id: 'b_blame',
-        text: 'Find out whose case it was and tell them off in front of the crew.',
+        text: 'Find out whose case it was and tell them off in front of the crew',
         why: 'Blame discourages reporting and does not fix the cause.',
       },
       {
         id: 'c_be_careful',
-        text: 'Keep loading so the truck leaves on time, but gather the crew for a moment, tell everyone to watch the ramp closely, and ask whoever is nearest to keep an eye on the cases as they come down.',
+        text: 'Keep loading so the truck leaves on time, but gather the crew for a moment, tell everyone to watch the ramp closely, and ask whoever is nearest to keep an eye on the cases as they come down',
         why: 'Being careful does not address why the case rolled.',
       },
       {
         id: 'd_report',
-        text: 'Pause use of the ramp until the cause is fixed, for example with a level staging spot or brakes set, report the near miss to the crew lead, and check the fix works before resuming.',
+        text: 'Pause use of the ramp until the cause is fixed, for example with a level staging spot or brakes set, report the near miss to the crew lead, and check the fix works before resuming',
         why: 'Right. Address the hazard, report the near miss, and verify the correction before carrying on.',
       },
     ],
@@ -628,24 +628,24 @@ export const ASSESSMENT: readonly AssessmentItem[] = [
     choices: [
       {
         id: 'a_call',
-        text: 'Don’t touch them or the gear. Call emergency services, keep others back, and get the power isolated at its source by an authorized person. Help them only once the power is confirmed off, following the dispatcher.',
+        text: 'Don’t touch them or the gear. Call emergency services, keep others back, and get the power isolated at its source by an authorized person. Help them only once the power is confirmed off, following the dispatcher',
         why: 'Right. A rescuer can become part of the current path. Call for help, protect others, and wait for authorized isolation before touching them.',
       },
       {
         id: 'b_pull',
-        text: 'Pull them away from the rack by their clothes right away. You would be holding only dry cloth, not their skin, and every second they stay against the rack counts.',
+        text: 'Pull them away from the rack by their clothes right away. You would be holding only dry cloth, not their skin, and every second they stay against the rack counts',
         why: 'If current is flowing, touching them or their clothing can put you in the path too.',
         dangerous: true,
       },
       {
         id: 'c_unplug',
-        text: 'Reach under them and unplug the frayed cord.',
+        text: 'Reach under them and unplug the frayed cord',
         why: 'Reaching next to the person and a damaged live cord puts you in the same danger.',
         dangerous: true,
       },
       {
         id: 'd_compressions',
-        text: 'Start chest compressions immediately while they are still against the rack. They are not responding, and after a collapse the first minutes matter more than anything else on the scene.',
+        text: 'Start chest compressions immediately while they are still against the rack. They are not responding, and after a collapse the first minutes matter more than anything else on the scene',
         why: 'Scene safety comes first. Touching them while the source may be live can make you a second casualty.',
         dangerous: true,
       },

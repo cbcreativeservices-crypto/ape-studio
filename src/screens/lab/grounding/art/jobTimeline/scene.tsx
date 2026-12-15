@@ -6,6 +6,7 @@
  */
 import { Circle, Group, Line, LinearGradient, Path, RoundedRect, vec } from '@shopify/react-native-skia';
 import { FigLabels, FigureCanvas } from '../../pages/DecisionCards';
+import { FigWords } from '../figureKey/figWords';
 import { INK } from '../figureKey/types';
 import { octagon } from '../faultTree/geometry';
 import { Card, Shadow, StopSign, mkP } from '../sharedB/finish';
@@ -72,7 +73,12 @@ export function JobTimelineFigure({ keyItems, a11yLabel }: { keyItems: readonly 
       swatches={KEY_SWATCHES}
       a11yLabel={a11yLabel}
       draw={() => <Drawing />}
-      overlay={(k) => <FigLabels labels={LABELS} k={k} />}
+      overlay={(k) => (
+        // One spoken description per drawing (owner answer F1): the words over it are hidden from a screen reader.
+        <FigWords>
+          <FigLabels labels={LABELS} k={k} />
+        </FigWords>
+      )}
     />
   );
 }

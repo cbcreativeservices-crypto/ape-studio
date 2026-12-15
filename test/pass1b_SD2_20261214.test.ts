@@ -105,10 +105,11 @@ const LINES: readonly [string, number, string, string][] = [
   // 018: no build note closes a caption
   ['S-TXT2-018', 9, "Hazard cues are labeled after a correct answer.',", 'no person is drawn touching a hazard'],
   ['S-TXT2-018', 10, "Each item gets one of three response tags.',", 'No person is drawn touching any item'],
-  ['S-TXT2-018', 11, "with places for breaks, role swaps and the transport plan.',", 'No body measurements are shown'],
-  ['S-TXT2-018', 12, "and the thunder clock.',", 'No live weather is used'],
+  // T6 (owner answers 2026-12-15, pinned in test/answers1215_SA_20261215.test.ts): Lessons 11, 12 and 14 gained one "what it means for people" sentence after these words.
+  ['S-TXT2-018', 11, "with places for breaks, role swaps and the transport plan. A setup that fits the person, and a shift with planned breaks, mean less strain and fewer tired mistakes.',", 'No body measurements are shown'],
+  ['S-TXT2-018', 12, "and the thunder clock. When the wind reaches the plan’s action threshold, work stops or changes as the plan says, and while the thunder clock is running people stay in substantial shelter.',", 'No live weather is used'],
   ['S-TXT2-018', 13, "A small loop diagram shows say, repeat back, confirm.',", 'never as a figure'],
-  ['S-TXT2-018', 14, "where the emergency lead is based.',", 'No injuries are drawn'],
+  ['S-TXT2-018', 14, "where the emergency lead is based. Finding these places before work starts means no time is lost looking for them in an emergency.',", 'No injuries are drawn'],
   // 019: a caption says what is drawn
   ['S-TXT2-019', 10, 'a keyboard power supply, a bass amp plug, a speaker cord, a vocal mic, a distribution box, a breaker panel, a power amp, an amp rack giving off smoke, a battery pack, a locked and tagged switch, and a metal rack with a damaged cord against it.', 'power supplies, cords, a mic'],
   ['S-TXT2-019', 12, 'crew canopy, a substantial shelter building and the vehicle lot, above a timeline from setup to late afternoon.', 'beside a timeline'],

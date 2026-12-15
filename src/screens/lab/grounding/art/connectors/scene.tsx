@@ -6,6 +6,7 @@
  */
 import { BlurMask, Circle, Group, Line, LinearGradient, Path, RadialGradient, Rect, RoundedRect, vec } from '@shopify/react-native-skia';
 import { FigLabels, FigureCanvas } from '../../pages/DecisionCards';
+import { FigWords } from '../figureKey/figWords';
 import { INK } from '../figureKey/types';
 import { MAT, Plate, Screw, Shadow, mkP } from '../sharedB/finish';
 import { BOX, CLASS2, DCLABEL, IEC, KEY_SWATCHES, LABELS, LOCK, NEMA, PANELS, arcPath, polarityC } from './geometry';
@@ -183,7 +184,12 @@ export function ConnectorsFigure({ keyItems, a11yLabel }: { keyItems: readonly s
       swatches={KEY_SWATCHES}
       a11yLabel={a11yLabel}
       draw={() => <Drawing />}
-      overlay={(k) => <FigLabels labels={LABELS} k={k} />}
+      overlay={(k) => (
+        // One spoken description per drawing (owner answer F1): the words over it are hidden from a screen reader.
+        <FigWords>
+          <FigLabels labels={LABELS} k={k} />
+        </FigWords>
+      )}
     />
   );
 }

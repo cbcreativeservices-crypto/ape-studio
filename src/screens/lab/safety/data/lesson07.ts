@@ -164,17 +164,17 @@ export const SAFETY_LESSON_07: SafetyLessonDef = {
       choices: [
         {
           id: 'a_outside',
-          text: 'The projection is outside the base: the object tips about the edge.',
+          text: 'The projection is outside the base: the object tips about the edge',
           why: 'Right. Beyond the edge of the support, the model shows that the object can no longer stay standing on its own.',
         },
         {
           id: 'b_fine',
-          text: 'It is fine: 0.5 and 0.4 are close.',
+          text: 'It is fine: 0.5 and 0.4 are close',
           why: 'Close is not inside. Any offset beyond the edge tips the object in this model.',
         },
         {
           id: 'c_approved',
-          text: 'It is approved as long as it is not moving yet.',
+          text: 'It is approved as long as it is not moving yet',
           why: 'Standing still for now is not stability, and the model never approves anything.',
         },
       ],
@@ -186,17 +186,17 @@ export const SAFETY_LESSON_07: SafetyLessonDef = {
       choices: [
         {
           id: 'a_catch',
-          text: 'Run over and hold it up.',
+          text: 'Run over and hold it up',
           why: 'Never try to catch or hold falling heavy equipment. You end up in its path.',
         },
         {
           id: 'b_hold_restrict',
-          text: 'Move people back, keep the area restricted, and notify the responsible staff for a correction.',
+          text: 'Move people back, keep the area restricted, and notify the responsible staff for a correction',
           why: 'Right. Clear people and hold the area; the correction comes from the right person once people are clear.',
         },
         {
           id: 'c_watch',
-          text: 'Watch it and act if it gets worse.',
+          text: 'Watch it and act if it gets worse',
           why: 'A leaning speaker beside people is already a hold. Act now.',
         },
       ],
@@ -208,17 +208,17 @@ export const SAFETY_LESSON_07: SafetyLessonDef = {
       choices: [
         {
           id: 'a_try',
-          text: 'Try it and see if it holds.',
+          text: 'Try it and see if it holds',
           why: 'Testing an unknown mount with a heavy load overhead is how it fails onto someone.',
         },
         {
           id: 'b_reject',
-          text: 'Do not use it until the maker’s rating and approval for this speaker are confirmed by a qualified person.',
+          text: 'Do not use it until the maker’s rating and approval for this speaker are confirmed by a qualified person',
           why: 'Right. A mount whose rating is unknown is not used until the rating is confirmed. The ideal model never answers this question.',
         },
         {
           id: 'c_safety_cable',
-          text: 'Use it with a safety cable added.',
+          text: 'Use it with a safety cable added',
           why: 'Secondary retention never replaces a rated primary attachment.',
         },
       ],

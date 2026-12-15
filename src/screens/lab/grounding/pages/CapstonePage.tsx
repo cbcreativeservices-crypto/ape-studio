@@ -14,14 +14,20 @@
  *     lesson that teaches it (ctx.goTo, when that lesson's page is built);
  *   • a pass (the engine's) marks the page done (ctx.markDone, recorded
  *     through recordCapstonePass); a later attempt never removes it (D14);
- *   • TAKE IT AGAIN any time, as often as you like; the disclaimer again.
+ *   • TAKE IT AGAIN any time, as often as you like; the disclaimer again;
+ *   • the answers, the result and the attempt number are KEPT FOR THE VISIT
+ *     (owner answers F3 + B6, 2026-12-15): following a "Taught in Lesson N ›"
+ *     link and coming back finds them as they were, until the student leaves
+ *     the lab or uses START OVER. Memory only (capstoneVisit.ts): nothing is
+ *     stored and nothing is credited by it.
  *
  * Words come from data/capstone.ts and the lesson titles; the page adds only
  * chrome. It is always "the capstone" — never anything else. A pass never
  * vouches for a real setup: the disclaimer says so before and after.
  */
-import { useMemo, useState } from 'react';
+import { useContext, useEffect, useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { NavigationRouteContext } from '@react-navigation/native';
 import { colors, fonts } from '../../../../theme/tokens';
 import type { PageCtx } from '../../kit/PagedLab';
 import { CAPSTONE, CAPSTONE_DISCLAIMER, CAPSTONE_INTRO } from '../data/capstone';
@@ -30,6 +36,7 @@ import type { CapstoneItem, LessonId, Production } from '../labTypes';
 import { CAPSTONE_PASS_MIN_CORRECT, evaluateCapstone, recordCapstonePass, type CapstoneResult } from '../engine/evaluateCapstone';
 import { CAPSTONE_UNIT } from '../units';
 import { Section, StopGlyph, STOP_RED, cardStyles } from './DecisionCards';
+import { NO_ROUTE_VISIT, keepCapstoneWork, keptCapstoneWork } from './capstoneVisit';
 
 const PRODUCTIONS: readonly Production[] = ['studio', 'portable_pa', 'installed_av'];
 const CRITICAL_COUNT = CAPSTONE.filter((i) => i.critical).length;
@@ -41,11 +48,25 @@ const LESSON_BY_ID: Readonly<Record<string, { num: number; title: string }>> = O
 export const CAPSTONE_NUM = 13;
 
 export function CapstonePage({ ctx, lessonPage }: { ctx: PageCtx; lessonPage?: (num: number) => number | undefined }) {
-  const [answers, setAnswers] = useState<Record<string, string>>({});
-  const [result, setResult] = useState<CapstoneResult | null>(null);
-  const [missing, setMissing] = useState<string[]>([]);
-  const [attempt, setAttempt] = useState(1);
+  // KEPT FOR THE VISIT (owner answers F3 + B6, 2026-12-15). The visit is the lab screen on the stack (its route
+  // key): the work of this visit is picked up when the page opens again, and kept on every change. Leaving the
+  // lab or START OVER drops it (capstoneVisit.ts). Memory only: no storage, no credit.
+  const visit = useContext(NavigationRouteContext)?.key ?? NO_ROUTE_VISIT;
+  const [start] = useState(() => keptCapstoneWork(visit, (i) => !!ctx.isPageDone?.(i)));
+  const [answers, setAnswers] = useState<Record<string, string>>(start?.answers ?? {});
+  const [result, setResult] = useState<CapstoneResult | null>(start?.result ?? null);
+  const [missing, setMissing] = useState<string[]>(start?.missing ?? []);
+  const [attempt, setAttempt] = useState(start?.attempt ?? 1);
   const locked = !!result;
+  useEffect(() => {
+    // The pages that count as done now: one of them no longer counting means a START OVER came between.
+    const last = lessonPage?.(CAPSTONE_NUM) ?? -1;
+    const done: number[] = [];
+    for (let i = 0; i <= last; i++) if (ctx.isPageDone?.(i)) done.push(i);
+    keepCapstoneWork(visit, { answers, result, missing, attempt }, done);
+    // ctx and lessonPage are read at the moment the work changes; they are not what is kept
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [visit, answers, result, missing, attempt]);
 
   const choose = (itemId: string, choiceId: string) => {
     if (locked) return;

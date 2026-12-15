@@ -3,14 +3,26 @@
  *
  *   MONITOR PATH  console → IEM amplifier → listener (a labeled box, no body),
  *                 a relative output meter (LOW … HIGH, a visual model, never a
- *                 level at the ear) and the FEEDBACK FAULT marker (unlit);
+ *                 level at the ear) and the FEEDBACK FAULT marker (lit, steady,
+ *                 while the spike card is the one in hand; unlit otherwise);
  *   STATUS TAGS   path, listener, routing, test, limiter and performer;
  *   AUDIENCE AREA the stage edge, two speakers, the speaker zones in front of
  *                 them, the audience and a quiet zone at the side.
  *
- * The status tags follow the learner's right answers in order (start → verify
- * → test signal → bring up), so the console shows the state each next card
- * starts from. `monitorStage` / `monitorStatus` are pure (the test reads them).
+ * EACH STATUS TAG FOLLOWS ITS OWN CARD, IN ANY ORDER (owner answer B8,
+ * 2026-12-15; it was a count of right answers in order, so "Verifying the
+ * signal" answered first moved nothing):
+ *   “Starting condition”            PATH MUTED, LISTENER NOT WEARING, meter LOW
+ *   “Verifying the signal”          ROUTING VERIFIED
+ *   “Before a test signal on stage” TEST AUTHORIZED, PERFORMER WARNED
+ *   “Bringing the mix up”           LISTENING (PATH UNMUTED, meter MID), but only
+ *                                   with the other three right: an unchecked
+ *                                   path is never drawn open and green
+ *   LIMITER                         CONFIGURED with the three checks right: the
+ *                                   state the card “Bringing the mix up” describes
+ * The earpieces go back in (LISTENER WEARING, green) once the routing is
+ * verified and the performer is warned, as the bring-up card says.
+ * `monitorRight` / `monitorStatus` are pure (the tests read them).
  *
  * Design units, origin top-left, y down, box 360 × 334. Pure, zero React.
  */
@@ -74,43 +86,51 @@ export const ZONES: readonly Zone[] = [
 
 // ── the state the console shows ────────────────────────────────────────────
 
-/** The cards whose right answers move the console on, in order. */
+/** The four cards the status tags follow (any order). */
 export const STAGE_CARDS = ['s03_card_start', 's03_card_verify', 's03_card_test_signal', 's03_card_bring_up'] as const;
+/** The card on which the FEEDBACK FAULT marker is lit (owner answer A5, 2026-12-15). */
+export const SPIKE_CARD = 's03_card_spike';
 
-/** How far the set-up has come: the count of STAGE_CARDS answered correctly
- *  in order, without a gap (0 = as found … 4 = listening). */
-export function monitorStage(isRight: (cardId: string) => boolean): number {
-  let n = 0;
-  for (const id of STAGE_CARDS) {
-    if (!isRight(id)) break;
-    n++;
-  }
-  return n;
+/** Which of the four cards are answered correctly now. */
+export type MonitorRight = Readonly<{ start: boolean; verify: boolean; test: boolean; bringUp: boolean }>;
+export const NONE_RIGHT: MonitorRight = { start: false, verify: false, test: false, bringUp: false };
+export function monitorRight(isRight: (cardId: string) => boolean): MonitorRight {
+  const [start, verify, test, bringUp] = STAGE_CARDS.map((id) => isRight(id));
+  return { start, verify, test, bringUp };
 }
 
 export type TagValue = { text: string; ok: boolean };
 export type MonitorStatus = { head: string; meter: number; meterWord: string; tags: Readonly<Record<TagId, TagValue>> };
 
-export function monitorStatus(stage: number): MonitorStatus {
-  const listening = stage >= 4;
+export function monitorStatus(r: MonitorRight): MonitorStatus {
+  const any = r.start || r.verify || r.test || r.bringUp;
+  // the mix is up only when it was brought up gradually AND the three checks before it are right
+  const listening = r.start && r.verify && r.test && r.bringUp;
   const tag = (ok: boolean, yes: string, no: string): TagValue => ({ text: ok ? yes : no, ok });
   return {
-    head: stage === 0 ? 'STATUS · AS FOUND' : listening ? 'STATUS · LISTENING' : 'STATUS · SETTING UP',
+    head: !any ? 'STATUS · AS FOUND' : listening ? 'STATUS · LISTENING' : 'STATUS · SETTING UP',
     // listening lights the three green segments only: the finished, correct state shows no amber (S-ART2-019)
-    meter: stage === 0 ? 8 : listening ? 3 : 1,
-    meterWord: stage === 0 ? 'HIGH' : listening ? 'MID' : 'LOW',
+    meter: !r.start ? 8 : listening ? 3 : 1,
+    meterWord: !r.start ? 'HIGH' : listening ? 'MID' : 'LOW',
     tags: {
-      // muted (and turned down) while it is being set up; open again when listening
-      path: stage >= 1 && !listening ? { text: 'MUTED', ok: true } : listening ? { text: 'UNMUTED', ok: true } : { text: 'UNMUTED', ok: false },
-      // earpieces out while the routing is checked (stages 1–2); in again, path still muted, once the performer is warned (stage 3)
-      listener: stage >= 1 && stage < 3 ? { text: 'NOT WEARING', ok: true } : stage >= 3 ? { text: 'WEARING', ok: true } : { text: 'WEARING', ok: false },
-      routing: tag(stage >= 2, 'VERIFIED', 'UNVERIFIED'),
-      test: tag(stage >= 3, 'AUTHORIZED', 'NOT AUTHORIZED'),
-      limiter: tag(stage >= 3, 'CONFIGURED', 'UNKNOWN'),
-      performer: tag(stage >= 3, 'WARNED', 'NOT WARNED'),
+      // “Starting condition”: muted (and turned down) while it is being set up; open again when listening
+      path: !r.start ? { text: 'UNMUTED', ok: false } : listening ? { text: 'UNMUTED', ok: true } : { text: 'MUTED', ok: true },
+      // “Starting condition”: earpieces out until the routing is checked; in again, path still muted, once it
+      // is verified and the performer is warned (the words of the card “Bringing the mix up”)
+      listener: !r.start ? { text: 'WEARING', ok: false } : r.verify && r.test ? { text: 'WEARING', ok: true } : { text: 'NOT WEARING', ok: true },
+      routing: tag(r.verify, 'VERIFIED', 'UNVERIFIED'),
+      test: tag(r.test, 'AUTHORIZED', 'NOT AUTHORIZED'),
+      // the card “Bringing the mix up” describes the moment after the three checks, limiter CONFIGURED
+      // (its status line, as shipped); the drawing shows that state once those three are right
+      // (independent check 2026-12-15: B8's question wrongly said no card sets a limiter)
+      limiter: tag(r.start && r.verify && r.test, 'CONFIGURED', 'UNKNOWN'),
+      performer: tag(r.test, 'WARNED', 'NOT WARNED'),
     },
   };
 }
+
+/** The FEEDBACK FAULT legend's ink: dim on the dark lens, dark on the lit one. */
+export const FAULT_INK = { unlit: '#c98a83', lit: '#2a0705' } as const;
 
 export const LABELS: readonly FigLabel[] = [
   { x: 16, y: 11, text: 'MONITOR PATH', fs: 9.5, color: SA_INK.muted, align: 'left', w: 120 },
@@ -119,7 +139,7 @@ export const LABELS: readonly FigLabel[] = [
   { x: LISTENER.x + LISTENER.w / 2, y: LISTENER.y + 13, text: 'LISTENER', fs: 10, color: SA_INK.performer, align: 'center', w: LISTENER.w },
   { x: METER.x, y: METER.y + 13, text: 'LOW', fs: 9, color: SA_INK.muted, align: 'left', w: 30 },
   { x: METER.x + METER.w, y: METER.y + 13, text: 'HIGH', fs: 9, color: SA_INK.muted, align: 'right', w: 30 },
-  { x: FAULT.x + FAULT.w / 2, y: FAULT.y + 5, text: 'FEEDBACK FAULT', fs: 9, color: '#c98a83', align: 'center', w: FAULT.w },
+  { x: FAULT.x + FAULT.w / 2, y: FAULT.y + 5, text: 'FEEDBACK FAULT', fs: 9, color: FAULT_INK.unlit, align: 'center', w: FAULT.w },
   { x: 16, y: 191, text: 'AUDIENCE AREA', fs: 9.5, color: SA_INK.muted, align: 'left', w: 120 },
   { x: 180, y: 207, text: 'STAGE', fs: 9, color: SA_INK.muted, align: 'center', w: 60 },
   { x: 69, y: 226, text: 'SPEAKER ZONE', fs: 9, color: '#ffd0c8', align: 'center', w: 56 },

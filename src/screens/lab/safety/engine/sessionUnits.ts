@@ -23,24 +23,44 @@
  *     sign-out or a change of account. A pass banked before that is dropped,
  *     so the next person never inherits it. A guest who signs in keeps theirs
  *     (the epoch does not change), like every other lab's session work.
+ *
+ * WORK IN PROGRESS is kept the same way (owner answers F3 + B6, 2026-12-15):
+ * the Lesson 15 practice answers, an inspection in progress and Part 1 of the
+ * final assessment used to be lost the moment the student followed a "Taught
+ * in Lesson N ›" link. `keep` / `kept` / `drop` hold a page's own unfinished
+ * state by name for as long as the lab screen is mounted:
+ *   • memory only, exactly like the passes: no storage, no server, no credit;
+ *   • the same fence: a sign-out or a change of account empties it;
+ *   • START OVER (`reset`) empties it with the passes, and a page's own START
+ *     AGAIN / TAKE THE DECISIONS AGAIN drops its own entries;
+ *   • leaving the lab ends it: nothing here outlives the lab screen.
+ * Kept work is never a pass: only `bank` records one.
  */
 export type SafetySession = {
   /** Every unit passed in this visit (a copy: the caller may change it). */
   units: () => Set<string>;
   /** Records units as passed. Only ever adds. */
   bank: (units: Iterable<string>) => void;
-  /** START OVER: the fresh practice run starts with nothing passed. */
+  /** START OVER: the fresh practice run starts with nothing passed and no work kept. */
   reset: () => void;
+  /** Work in progress kept for this visit under `key` (undefined when none). */
+  kept: <T>(key: string) => T | undefined;
+  /** Keeps a page's unfinished work under `key` for this visit. Never a pass. */
+  keep: (key: string, value: unknown) => void;
+  /** Drops the work kept under `key` and under every `key/…` name (a page's own START AGAIN). */
+  drop: (key: string) => void;
 };
 
 export function createSafetySession(epochNow: () => number = () => 0): SafetySession {
   let banked = new Set<string>();
+  let work = new Map<string, unknown>();
   let epoch = epochNow();
   /** A sign-out or a change of account since the last look: start empty. */
   const fence = () => {
     const now = epochNow();
     if (now !== epoch) {
       banked = new Set();
+      work = new Map();
       epoch = now;
     }
   };
@@ -55,7 +75,20 @@ export function createSafetySession(epochNow: () => number = () => 0): SafetySes
     },
     reset: () => {
       banked = new Set();
+      work = new Map();
       epoch = epochNow();
+    },
+    kept: <T>(key: string) => {
+      fence();
+      return work.get(key) as T | undefined;
+    },
+    keep: (key, value) => {
+      fence();
+      work.set(key, value);
+    },
+    drop: (key) => {
+      fence();
+      for (const k of [...work.keys()]) if (k === key || k.startsWith(`${key}/`)) work.delete(k);
     },
   };
 }

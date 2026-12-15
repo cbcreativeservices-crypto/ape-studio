@@ -61,6 +61,10 @@ const ROUTE_KEYS: Record<string, readonly string[]> = {
   MeterModule: ['af_visual_analysis'], // Signal Detective: a module of Visual Audio Analysis, same end screen
   CableLab: ['af_cables'],
   ConnectorSelectLab: ['connector-select'],
+  // Safety & Electrical (Phase 6, 2026-12-15, MD:D89): on the menu only while safetyElectricalVisible()
+  // (hidden on store builds); the catalog source this test reads names both rows.
+  ProAudioSafetyLab: ['pro-audio-safety'],
+  GroundingElectricalLab: ['grounding-electrical'],
   CableInstallLab: ['af_cable_install'],
   PatchbayLab: ['patchbay'],
   GainLabHome: ['af_gain_staging'],
@@ -331,8 +335,14 @@ describe('S4 · next-lab cards', () => {
     // Digital Audio then sends the learner back to its module 11, Signal Detective.
     const order = ['af_amplitude', 'af_foundations', 'af_sound_playground', 'af_mic_principles', 'af_wave_physics', 'af_visual_analysis', 'af_signal_chain', 'af_cables', 'connector-select', 'af_gain_staging', 'af_digital_audio'];
     for (let i = 0; i < order.length - 1; i++) assert.equal(LAB_END_CONTENT[order[i]].next!.route, OWN_ROUTE.get(order[i + 1]), order[i]);
-    const fundamentalRoutes = new Set(order.map((k) => OWN_ROUTE.get(k)));
-    for (const [k, c] of Object.entries(LAB_END_CONTENT)) if (!order.includes(k)) assert.ok(!fundamentalRoutes.has(c.next!.route), k);
+    // Safety & Electrical (Phase 6, 2026-12-15, MD:D89), HIDDEN on store builds: the table above is the store's
+    // chain (Audio Connectors still goes to Gain Staging). The two hidden labs are Fundamentals labs of their own
+    // run, Safety, then Grounding, then back into the chain at Gain Staging; while they show, labEndContentFor
+    // sends Audio Connectors to Safety (test/answers1215_P6_20261215 pins both states).
+    const hidden = ['pro-audio-safety', 'grounding-electrical', 'af_gain_staging'];
+    for (let i = 0; i < hidden.length - 1; i++) assert.equal(LAB_END_CONTENT[hidden[i]].next!.route, OWN_ROUTE.get(hidden[i + 1]), hidden[i]);
+    const fundamentalRoutes = new Set([...order, ...hidden].map((k) => OWN_ROUTE.get(k)));
+    for (const [k, c] of Object.entries(LAB_END_CONTENT)) if (!order.includes(k) && !hidden.includes(k)) assert.ok(!fundamentalRoutes.has(c.next!.route), k);
   });
 });
 

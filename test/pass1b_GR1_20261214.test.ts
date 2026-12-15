@@ -70,6 +70,8 @@ const LOOP = await import(`${G}art/groundLoop/geometry.ts`);
 const LOOP_M = await import(`${G}art/groundLoop/model.ts`);
 const KEYA = await import(`${G}art/keyStripA/geometry.ts`);
 const FITB = await import(`${G}art/sharedB/fit.ts`);
+// Owner answer A7 (2026-12-15): the Grounding scenes lay their KEY out from the font's own line widths.
+const { keyLineW } = await import(`${G}art/sharedB/textWidth.ts`);
 const { LESSON_01 } = await import(`${G}data/lesson01.ts`);
 const { LESSON_04 } = await import(`${G}data/lesson04.ts`);
 const { LESSON_06 } = await import(`${G}data/lesson06.ts`);
@@ -198,14 +200,14 @@ const view = (fit: Fit, gw: number): View => ({ fit, gw, X: (x) => fit.ox + x * 
 function balancedView(p: Phone): View {
   const g = glass(p, 290, 370, 0.43);
   const key = LESSON_06.figure.key as readonly string[];
-  const sp = KEYA.stageSplit(g.w, g.h, 1, key.length, key, Math.round(BAL.BOX.h * 0.7));
+  const sp = KEYA.stageSplit(g.w, g.h, 1, key.length, key, Math.round(BAL.BOX.h * 0.7), keyLineW);
   return view(BAL.fitBox({ x: 0, y: 0, w: g.w, h: sp.scene.h }, 5), g.w);
 }
 /** Lesson 4 (290 … 370, 43 %). */
 function faultView(p: Phone): View {
   const g = glass(p, 290, 370, 0.43);
   const key = LESSON_04.figure.key as readonly string[];
-  const sp = KEYA.stageSplit(g.w, g.h, 1, key.length, key, Math.round(FLT.BOX.h * 0.75));
+  const sp = KEYA.stageSplit(g.w, g.h, 1, key.length, key, Math.round(FLT.BOX.h * 0.75), keyLineW);
   return view(FLT.fitBox({ x: 0, y: 0, w: g.w, h: sp.scene.h }, 5), g.w);
 }
 /** Lesson 1 (290 … 360, 42 %). */
@@ -217,13 +219,13 @@ function circuitView(p: Phone): View & { g: { w: number; h: number } } {
 /** Lesson 7 (290 … 360, 42 %). */
 function shieldsView(p: Phone): View {
   const g = glass(p, 290, 360, 0.42);
-  const sp = FITB.splitStage(g.w, g.h, 1, SHD_M.KEY_SYMBOLS.length, LESSON_07.figure.key, Math.round(SHD.BOX.h * 0.75));
+  const sp = FITB.splitStageFont(g.w, g.h, 1, SHD_M.KEY_SYMBOLS.length, LESSON_07.figure.key, Math.round(SHD.BOX.h * 0.75));
   return view(FITB.fitBox(SHD.BOX, { x: 0, y: 0, w: g.w, h: sp.scene.h }, 6), g.w);
 }
 /** Lesson 8 (290 … 360, 42 %). */
 function loopView(p: Phone): View {
   const g = glass(p, 290, 360, 0.42);
-  const sp = FITB.splitStage(g.w, g.h, 1, LOOP_M.KEY_SYMBOLS.length, LESSON_08.figure.key);
+  const sp = FITB.splitStageFont(g.w, g.h, 1, LOOP_M.KEY_SYMBOLS.length, LESSON_08.figure.key);
   return view(FITB.fitBox(LOOP.BOX, { x: 0, y: 0, w: g.w, h: sp.scene.h }, 6), g.w);
 }
 

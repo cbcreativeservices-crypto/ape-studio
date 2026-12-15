@@ -314,7 +314,13 @@ describe('2. the guest save reminder before they begin', () => {
     // Revised the same day (owner 2026-11-21): Visual Audio Analysis (MeterLab,
     // a LabShell-style menu whose modules run in the shared module shell) is
     // the free first Signal lab instead of Signal Chain Builder.
-    assert.deepEqual(free.sort(), ['AmplitudeLab', 'FoundationsCourse', 'MeterLab', 'WaveLab']);
+    // Phase 6 (2026-12-15, MD:D89): + the two Safety & Electrical labs, free for everyone and on the menu only
+    // while safetyElectricalVisible(). Both run in PagedLab WITH a credit key (creditLabKey), so the shell's
+    // reminder above reads kind "credit" for them.
+    assert.deepEqual(free.sort(), ['AmplitudeLab', 'FoundationsCourse', 'GroundingElectricalLab', 'MeterLab', 'ProAudioSafetyLab', 'WaveLab']);
+    for (const [file, key] of [['src/screens/lab/grounding/GroundingElectricalLabScreen.tsx', 'GROUNDING_LAB_KEY'], ['src/screens/lab/safety/SafetyLabScreen.tsx', 'SAFETY_LAB_KEY']]) {
+      assert.match(read(file), new RegExp(`<PagedLab[\\s\\S]*creditLabKey=\\{${key}\\}`), file);
+    }
   });
 });
 

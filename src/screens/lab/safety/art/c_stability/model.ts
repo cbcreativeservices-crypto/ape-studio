@@ -92,8 +92,29 @@ export const KEY_SYMBOLS: readonly KeySymbol[] = ['edges', 'com', 'projection', 
 /** Is the scene a hazard scene (a HOLD)? */
 export const HAZARD_SCENES: readonly SceneId[] = ['stacked', 'leg_blocked', 'rack_unbraked', 'public'];
 
+/** Where the projection lands: the engine's own rule (engine/stability.ts, |x| against b), repeated here so
+ *  this file stays loadable without the engine. A test compares the two on every slider step. */
+export type ModelPlacement = 'inside' | 'threshold' | 'outside';
+export function modelPlacement(b: number, x: number): ModelPlacement {
+  const margin = b - Math.abs(x);
+  return Math.abs(margin) <= 1e-9 ? 'threshold' : margin > 0 ? 'inside' : 'outside';
+}
+
+/**
+ * WHY THE MODEL HOLDS (owner answer C2, 2026-12-15): a CONDITION always holds, and so does a projection at
+ * the edge of the base (THRESHOLD) or beyond it (OUTSIDE) with CONDITION on NONE. The STATUS readout, the
+ * right plate on the drawing, the KEY's HOLD line and the red box all read this one answer. A condition
+ * wins the wording ("HOLD · WIND"); null = no hold.
+ */
+export type HoldWhy = 'condition' | 'threshold' | 'outside';
+export function modelHoldWhy(s: Pick<StabState, 'b' | 'x' | 'condition'>): HoldWhy | null {
+  if (s.condition !== 'none') return 'condition';
+  const p = modelPlacement(s.b, s.x);
+  return p === 'inside' ? null : p;
+}
+
 export function holdOn(s: StabState): boolean {
-  return s.scene ? HAZARD_SCENES.includes(s.scene) : s.condition !== 'none';
+  return s.scene ? HAZARD_SCENES.includes(s.scene) : modelHoldWhy(s) !== null;
 }
 
 /** Is this key line's symbol in the drawing now? (dimmer if not, never hidden) */

@@ -31,7 +31,7 @@ export const SAFETY_LESSON_01: SafetyLessonDef = {
   ],
   figure: {
     caption:
-      'A top-down drawing of a fictional crowded rehearsal room. A cable crosses the main aisle, a heavy road case sits beside the exit door, and a lighting fixture hangs above the stage with no sign that its attachment was checked. People are shown as standing figures, well clear of each hazard.',
+      'A top-down drawing of a fictional crowded rehearsal room. A cable crosses the main aisle, a heavy road case sits beside the exit door, and a lighting fixture hangs above the stage with no sign that its attachment was checked. People are shown as round marks labeled CREW, PERFORMER and PUBLIC, all well clear of each hazard.',
     key: [
       'Main aisle (walking route)',
       'Cable crossing the aisle',
@@ -39,7 +39,7 @@ export const SAFETY_LESSON_01: SafetyLessonDef = {
       'Heavy road case',
       'Overhead fixture, attachment not checked',
       'Area below the overhead fixture',
-      'Crew, performer and public figures',
+      'Crew, performer and public marks',
       'Hazard marker (numbered, with a text label)',
     ],
   },
@@ -60,17 +60,17 @@ export const SAFETY_LESSON_01: SafetyLessonDef = {
         choices: [
           {
             id: 'a_reroute',
-            text: 'Reroute the cable along the wall, out of the aisle. If that is not possible, use a suitable protector on an approved path that keeps the walking route and accessible route open.',
+            text: 'Reroute the cable along the wall, out of the aisle. If that is not possible, use a suitable protector on an approved path that keeps the walking route and accessible route open',
             why: 'Right. Rerouting removes the hazard from where people walk (elimination). A protector is a fallback only where it is permitted and the route stays usable for everyone.',
           },
           {
             id: 'b_boots',
-            text: 'Leave it; the crew wear protective boots.',
+            text: 'Leave it; the crew wear protective boots',
             why: 'Boots do not stop anyone tripping, and the public and performers have none. PPE alone never controls a hazard that everyone walks through.',
           },
           {
             id: 'c_sign',
-            text: 'Put a “Watch your step” sign beside it.',
+            text: 'Put a “Watch your step” sign beside it',
             why: 'A warning sign is a weak control because it only works if people notice it, and in a crowd many will not. Removing the cable from the aisle is much stronger.',
           },
         ],
@@ -86,17 +86,17 @@ export const SAFETY_LESSON_01: SafetyLessonDef = {
         choices: [
           {
             id: 'a_crew_minor',
-            text: 'Crew only; minor; unlikely.',
+            text: 'Crew only; minor; unlikely',
             why: 'Everyone who uses the aisle is exposed, not just crew, and a trip can cause serious injury. A cable in a busy walking route makes a trip likely, not unlikely.',
           },
           {
             id: 'b_everyone_serious',
-            text: 'Crew, performers and public; serious; likely while it stays there.',
+            text: 'Crew, performers and public; serious; likely while it stays there',
             why: 'Right. A fall can seriously injure anyone who walks the aisle, and with steady foot traffic a trip is likely. It calls for correction before people arrive.',
           },
           {
             id: 'c_nobody',
-            text: 'No one, because people can see it.',
+            text: 'No one, because people can see it',
             why: 'People look ahead, carry things and walk in low light. Being visible does not remove a trip hazard.',
           },
         ],
@@ -113,18 +113,18 @@ export const SAFETY_LESSON_01: SafetyLessonDef = {
         choices: [
           {
             id: 'a_sign',
-            text: 'Post a “Mind the case” sign so people know to squeeze past.',
+            text: 'Post a “Mind the case” sign so people know to squeeze past',
             why: 'Never choose a warning instead of clearing a required exit. In an emergency a crowd cannot squeeze past an obstruction.',
             dangerous: true,
           },
           {
             id: 'b_clear',
-            text: 'Have the case moved to storage, clear of the exit path, and tell the crew lead so it stays clear.',
+            text: 'Have the case moved to storage, clear of the exit path, and tell the crew lead so it stays clear',
             why: 'Right. Removing the obstruction keeps the exit fully usable, and telling the crew lead keeps it clear for the whole event, not just right now.',
           },
           {
             id: 'c_later',
-            text: 'Leave it until load-out, when it will be moved anyway.',
+            text: 'Leave it until load-out, when it will be moved anyway',
             why: 'Exits must stay clear the whole time people are in the room, not only at the end of the night.',
           },
         ],
@@ -142,23 +142,23 @@ export const SAFETY_LESSON_01: SafetyLessonDef = {
         choices: [
           {
             id: 'a_tighten',
-            text: 'Climb up and tighten the bolt.',
+            text: 'Climb up and tighten the bolt',
             why: 'Never. Overhead attachments are work for a qualified person, and climbing up to it exposes you to a fall and the people below to anything dropped.',
             dangerous: true,
           },
           {
             id: 'b_hold',
-            text: 'Hold work underneath it, keep everyone out of the area below, and refer it to the venue’s qualified rigger or lead.',
+            text: 'Hold work underneath it, keep everyone out of the area below, and refer it to the venue’s qualified rigger or lead',
             why: 'Right. When an overhead load cannot be confirmed, the response is hold, exclusion and qualified help. The rehearsal waits until it is checked.',
           },
           {
             id: 'c_carry_on',
-            text: 'Carry on: it has not fallen so far.',
+            text: 'Carry on: it has not fallen so far',
             why: 'Not having fallen yet is not evidence that it is secure. A heavy fixture falling on someone is potentially fatal, so an unknown attachment means hold.',
           },
           {
             id: 'd_hard_hats',
-            text: 'Hand out hard hats and keep rehearsing under it.',
+            text: 'Hand out hard hats and keep rehearsing under it',
             why: 'PPE does not make an uncontrolled overhead hazard acceptable. The people below have to be kept out until the attachment is verified.',
           },
         ],
@@ -175,17 +175,17 @@ export const SAFETY_LESSON_01: SafetyLessonDef = {
         choices: [
           {
             id: 'a_minor_routine',
-            text: 'Minor severity; routine correction later.',
+            text: 'Minor severity; routine correction later',
             why: 'A heavy object falling on someone is not minor. Severity is judged by the worst credible outcome.',
           },
           {
             id: 'b_unlikely_go',
-            text: 'Probably unlikely to fall, so work can continue.',
+            text: 'Probably unlikely to fall, so work can continue',
             why: 'Low or unknown likelihood never justifies carrying on under a potentially fatal hazard that is not controlled.',
           },
           {
             id: 'c_fatal_unknown_hold',
-            text: 'Potentially fatal; likelihood unknown; hold work until a qualified person checks it.',
+            text: 'Potentially fatal; likelihood unknown; hold work until a qualified person checks it',
             why: 'Right. Uncertainty about a credible serious hazard triggers a hold and escalation, whatever the odds seem to be.',
           },
         ],
@@ -202,18 +202,18 @@ export const SAFETY_LESSON_01: SafetyLessonDef = {
         choices: [
           {
             id: 'a_let_them',
-            text: 'Let them: they have been trained.',
+            text: 'Let them: they have been trained',
             why: 'Training is not authorization. Overhead work needs the person the venue has approved for it. A fixture secured by someone who is not approved can fall on the people below.',
             dangerous: true,
           },
           {
             id: 'b_thank_refer',
-            text: 'Thank them, keep the hold in place, and wait for the venue’s authorized person.',
+            text: 'Thank them, keep the hold in place, and wait for the venue’s authorized person',
             why: 'Right. Respectfully keep the hold and refer it. Knowing about a task is not the same as being approved to do it.',
           },
           {
             id: 'c_watch_them',
-            text: 'Let them do it while you hold the ladder.',
+            text: 'Let them do it while you hold the ladder',
             why: 'Helping with unauthorized overhead work puts both of you, and anyone below, at risk.',
             dangerous: true,
           },
@@ -229,17 +229,17 @@ export const SAFETY_LESSON_01: SafetyLessonDef = {
       choices: [
         {
           id: 'a_nothing',
-          text: 'Nothing happened, so there is nothing to report.',
+          text: 'Nothing happened, so there is nothing to report',
           why: 'It could have caused harm. Unreported near misses are the warnings that never get acted on.',
         },
         {
           id: 'b_near_miss',
-          text: 'A near miss: an incident that could have caused harm but did not this time.',
+          text: 'A near miss: an incident that could have caused harm but did not this time',
           why: 'Right. A near miss is reported so the cause can be corrected before someone is hurt.',
         },
         {
           id: 'c_injury',
-          text: 'An injury incident.',
+          text: 'An injury incident',
           why: 'No one was injured. It is still an incident worth reporting, but it is a near miss.',
         },
       ],
@@ -251,17 +251,17 @@ export const SAFETY_LESSON_01: SafetyLessonDef = {
       choices: [
         {
           id: 'a_ppe',
-          text: 'Protective footwear for the crew.',
+          text: 'Protective footwear for the crew',
           why: 'PPE is the last line of defense and protects no one else who walks the route.',
         },
         {
           id: 'b_sign',
-          text: 'A warning sign at each end.',
+          text: 'A warning sign at each end',
           why: 'A sign is an administrative control and relies on people noticing it.',
         },
         {
           id: 'c_reroute',
-          text: 'Reroute the cable out of the walkway.',
+          text: 'Reroute the cable out of the walkway',
           why: 'Right. Removing the hazard from where people walk (elimination) works better than warning about it or guarding against it.',
         },
       ],
@@ -273,17 +273,17 @@ export const SAFETY_LESSON_01: SafetyLessonDef = {
       choices: [
         {
           id: 'a_overhead',
-          text: 'A heavy fixture overhead whose attachment no one has checked.',
+          text: 'A heavy fixture overhead whose attachment no one has checked',
           why: 'Right. A heavy object falling from above is rare, but it is potentially fatal, so an unknown attachment means hold and qualified help.',
         },
         {
           id: 'b_sticker',
-          text: 'A peeling label on a microphone case.',
+          text: 'A peeling label on a microphone case',
           why: 'That is a minor housekeeping issue, not a potentially fatal hazard.',
         },
         {
           id: 'c_cold_coffee',
-          text: 'A cup of cold coffee left on a desk away from any equipment.',
+          text: 'A cup of cold coffee left on a desk away from any equipment',
           why: 'Worth tidying, but it is not a credible path to serious harm.',
         },
       ],
@@ -295,17 +295,17 @@ export const SAFETY_LESSON_01: SafetyLessonDef = {
       choices: [
         {
           id: 'a_try',
-          text: 'Try it carefully and ask if something goes wrong.',
+          text: 'Try it carefully and ask if something goes wrong',
           why: 'If you cannot establish that a task is within your competence, starting it is the risk.',
         },
         {
           id: 'b_stop_ask',
-          text: 'Do not start; say so plainly and ask the responsible person to arrange someone qualified.',
+          text: 'Do not start; say so plainly and ask the responsible person to arrange someone qualified',
           why: 'Right. Stopping your own work and asking is always allowed, and it is a professional answer, not a failure.',
         },
         {
           id: 'c_video',
-          text: 'Watch a video first, then do it.',
+          text: 'Watch a video first, then do it',
           why: 'A video may add knowledge, but it does not make you the person authorized to do the task.',
         },
       ],

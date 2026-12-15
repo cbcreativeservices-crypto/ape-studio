@@ -361,19 +361,20 @@ describe('S2-D-010 · the cable channels are where the words put them', () => {
 describe('S2-D-012 · final test, Part 1: a scored choice is spoken with one full stop', () => {
   it('the label drops the choice’s own full stop before it adds its verdict', () => {
     const a = code(PAGE18);
-    assert.ok(
-      a.includes(
-        "accessibilityLabel={`${scored && (isRightChoice || sel) ? c.text.replace(/\\.$/, '') : c.text}${scored ? (isRightChoice ? '. The correct decision.' : sel ? '. Your answer, not correct.' : '') : ''}`}",
-      ),
-    );
+    // B5 (owner answers 2026-12-15): the verdict now comes from scoredVerdict (a not-passed attempt never speaks
+    // "The correct decision"; pinned in test/answers1215_SB_20261215.test.ts). The full stop rule is the same:
+    // a choice that gets a verdict drops its own full stop first.
+    assert.ok(a.includes("accessibilityLabel={`${verdict ? c.text.replace(/\\.$/, '') : c.text}${verdict}`}"));
+    assert.ok(a.includes("const verdict = scored ? scoredVerdict({ passed, selected: sel, isRightChoice }) : '';"));
     assert.ok(!a.includes('accessibilityLabel={`${c.text}${scored ?'));
   });
   it('with the real choices, no label holds two full stops in a row', () => {
     let n = 0;
     for (const item of ASSESSMENT as { id: string; correctId: string; choices: { id: string; text: string }[] }[]) {
       for (const c of item.choices) {
-        assert.match(c.text, /[^.”’"']\.$/, `${item.id}/${c.id}: ends in one plain full stop`);
-        for (const tail of ['. The correct decision.', '. Your answer, not correct.']) {
+        // T4 (owner answers 2026-12-15, pinned in test/answers1215_SA_20261215.test.ts): a choice has no final full stop of its own; the label adds the only one
+        assert.doesNotMatch(c.text, /\.$/, `${item.id}/${c.id}: no final full stop`);
+        for (const tail of ['. The correct decision.', '. Your answer, not correct.', '. Your answer, correct.']) {
           const label = `${c.text.replace(/\.$/, '')}${tail}`;
           assert.doesNotMatch(label, /\.\./, `${item.id}/${c.id}`);
           n++;

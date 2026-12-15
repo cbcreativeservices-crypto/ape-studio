@@ -104,14 +104,14 @@ describe('G-CODE-002 · Lesson 9: the routing model speaks once the card is answ
     assert.match(p, /const res = modelFor\(card, answers\);/);
     // The hint under an open card with no risk words yet stays true after a wrong pick too
     // (audit pass 2 again, G2-C-005: it names the right answer).
-    assert.match(p, /`\$\{shortName\(open\.id\)\}: the right answer shows the risk words\.`/);
+    assert.match(p, /`\$\{shortName\(open\.id\)\}: the right answer shows its risk\.`/); // shortened 2026-12-15 (owner answer F7)
     assert.doesNotMatch(p, /answer its card to see the risk words/);
   });
 });
 
 describe('G-CODE-005 · Lesson 9: a card open under the stage plan', () => {
   it('the line under the ROUTES list names the card and says where it is', () => {
-    assert.equal(openUnderPlanLine('Route A — along the lighting feeder'), '“Route A — along the lighting feeder” is open under the stage plan.');
+    assert.equal(openUnderPlanLine('Route A: along the lighting feeder'), '“Route A: along the lighting feeder” is open under the stage plan.');
     for (const c of CARDS) assert.ok(openUnderPlanLine(c.title).includes(c.title));
   });
   it('RATCHET: the page hands that line to the list, and the card comes after the caption', () => {

@@ -48,6 +48,15 @@ const EXIT = '#5bff85';
 const L = '#9a9ca5';
 
 const room = (x: number, y: number, w: number, h: number, obj: Obj = 'room'): Shape => ({ kind: 'rect', x, y, w, h, ...ROOM, obj });
+/**
+ * The meeting-room table, measured from its room's corner (the Commercial Installation plan; the only
+ * 'room'). IT SITS UNDER THE CEILING SPEAKER (owner answer C4, 2026-12-15), as the object's words say: "the
+ * meeting room table sits underneath". It used to stand at dx 12, to the speaker's left and clear of it on
+ * purpose, so the plan showed nobody sitting under the unverified load. The speaker (x 276 to 290, y 56 to
+ * 70 on the plan) is over the table's left part, 2 units in from its end and on its center line; the table
+ * starts right of the speaker's badge, also on a 320-wide phone, where the badge is drawn largest.
+ */
+export const ROOM_TABLE = { dx: 54, dy: 36, w: 42, h: 22 } as const;
 const lab = (x: number, y: number, text: string, w = 90, color = L): FigLabel => ({ x, y, text, w, fs: 9, color });
 /** The word EXIT beside an exit door in the right wall: it ENDS at x 340,
  *  just inside the door (art audit S-ART1-003; it used to start 70 units to

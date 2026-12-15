@@ -252,7 +252,7 @@ export const SAFETY_LESSON_13: SafetyLessonDef = {
         choices: [
           {
             id: 'a_loop',
-            text: '“Not yet. Hold amp power. Cables are still being connected on stage.” Then wait for them to repeat back “Holding amp power,” and call them when it’s clear.',
+            text: '“Not yet. Hold amp power. Cables are still being connected on stage.” Then wait for them to repeat back “Holding amp power,” and call them when it’s clear',
             why: 'Right. Closed loop: say it, hear it repeated back, confirm. Nobody energizes until everyone is clear.',
           },
           {

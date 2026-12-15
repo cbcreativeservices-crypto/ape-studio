@@ -190,6 +190,32 @@ export function ruleShowable(rule: DoneRule, setters: Readonly<Record<string, un
 }
 
 /**
+ * Is this a rule "Show me" has NOTHING to set for, because every setting it
+ * asks for is ALREADY RIGHT? (F6, owner 2026-12-15: "Yes: fix Show me in the
+ * shared engine".)
+ *
+ * A rule is checked after every change, never when its step appears (the top
+ * of this file), so a step whose settings are already right waits for the
+ * student to move something: after ‹ BACK to a step just done, after a jump
+ * from the Guide me list, or when the student had set it before the guide.
+ * "Show me" moved nothing there (showMePlan skips every leaf that holds: it
+ * never changes a setting that is already right), so the step went on waiting
+ * for a tap or for "Skip this step ›". The host now counts such a step when
+ * "Show me" is pressed, through the same judging as any change (the beat,
+ * then the DONE card).
+ *
+ * True only when the rule has no `seq` (a sequence is something to go
+ * through, and showMePlan always plays it) and every leaf holds: so never for
+ * an `event`, and never while ▶ or anything else the rule asks for is missing.
+ * Whenever this is true, showMePlan of the same rule and state is empty.
+ */
+export function showMeAlreadyRight(rule: DoneRule, s: WalkState): boolean {
+  if ('all' in rule) return rule.all.every((r) => showMeAlreadyRight(r, s));
+  if ('seq' in rule) return false;
+  return leafHolds(rule, s);
+}
+
+/**
  * The moves "Show me" makes, in order, from the current state: each leaf
  * that does not already hold is set to its value; a `seq` sets every one of
  * its rules in turn (the student sees 25 % and then 75 %) — inside an `all`,

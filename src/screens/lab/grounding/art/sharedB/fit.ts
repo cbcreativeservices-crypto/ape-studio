@@ -11,6 +11,7 @@
  * glass — every line still there).
  */
 import { stageSplit, type KeyLayout } from '../keyStripA/geometry.ts';
+import { keyLineW } from './textWidth.ts';
 
 export type Pt = { x: number; y: number };
 export type Rect = { x: number; y: number; w: number; h: number };
@@ -36,9 +37,18 @@ export type StageSplit = {
 /** The glass split into the drawing and its KEY (the pilot's rule: the
  *  drawing keeps at least 55 % of the glass; the key scrolls if it must).
  *  With the key's `labels`, a line too long for its column wraps onto a
- *  second line instead of being cut off (the group A key strip's layout). */
+ *  second line instead of being cut off (the group A key strip's layout).
+ *  SHARED: the Electronics Workbench's BenchStage calls this too, so it keeps
+ *  the measure it always had (a shared layout rule changes for another lab
+ *  only with that lab's own per-scene check; independent check 2026-12-15). */
 export function splitStage(w: number, h: number, ts: number, keyItems: number, labels?: readonly string[], minScene = 0): StageSplit {
   return stageSplit(w, h, ts, keyItems, labels, minScene);
+}
+
+/** The Grounding lab's own split: a KEY line's width is the font's own
+ *  (keyLineW; owner answer A7, 2026-12-15), so fewer rows wrap to two lines. */
+export function splitStageFont(w: number, h: number, ts: number, keyItems: number, labels?: readonly string[], minScene = 0): StageSplit {
+  return stageSplit(w, h, ts, keyItems, labels, minScene, keyLineW);
 }
 
 /** An SVG polyline through `pts`. */

@@ -237,26 +237,31 @@ describe('4. every drawing carries its KEY', () => {
     assert.match(code(`${SP}art/rehearsalRoom/scene.tsx`), /<WalkAnchor id="sa\.01\.response"/);
     assert.match(code(PAGE), /points=\{L\.points\}/);
   });
-  it('Lesson 3: the console state follows the right answers in order, from AS FOUND to LISTENING', () => {
+  it('Lesson 3: each tag follows its own card (owner answer B8, 2026-12-15), from AS FOUND to LISTENING', () => {
     const G3 = ART.monitorPath;
-    const right = (ids: string[]) => (id: string) => ids.includes(id);
-    assert.equal(G3.monitorStage(right([])), 0);
-    assert.equal(G3.monitorStage(right(['s03_card_verify', 's03_card_bring_up'])), 0, 'no stage skips the starting condition');
-    assert.equal(G3.monitorStage(right(['s03_card_start', 's03_card_test_signal'])), 1);
-    assert.equal(G3.monitorStage(right([...G3.STAGE_CARDS])), 4);
-    const found = G3.monitorStatus(0);
+    const right = (ids: string[]) => G3.monitorStatus(G3.monitorRight((id: string) => ids.includes(id)));
+    // it used to count the cards in order (monitorStage): a card answered out of order changed nothing
+    assert.equal(G3.monitorStage, undefined);
+    assert.equal(right(['s03_card_verify', 's03_card_bring_up']).tags.routing.text, 'VERIFIED', 'a card answered out of order still turns its own tag');
+    assert.equal(right(['s03_card_verify', 's03_card_bring_up']).head, 'STATUS · SETTING UP');
+    assert.equal(right(['s03_card_verify', 's03_card_bring_up']).tags.path.text, 'UNMUTED', 'the path stays as found until “Starting condition” is right');
+    assert.equal(right(['s03_card_start', 's03_card_test_signal']).tags.test.text, 'AUTHORIZED');
+    assert.equal(right(['s03_card_start', 's03_card_test_signal']).tags.routing.text, 'UNVERIFIED');
+    const found = right([]);
     assert.equal(found.head, 'STATUS · AS FOUND');
     assert.equal(found.meterWord, 'HIGH');
     assert.equal(found.tags.path.text, 'UNMUTED');
     assert.equal(found.tags.routing.text, 'UNVERIFIED');
     assert.equal(found.tags.limiter.text, 'UNKNOWN');
-    const set = G3.monitorStatus(1);
+    const set = right(['s03_card_start']);
     assert.equal(set.tags.path.text, 'MUTED');
     assert.equal(set.tags.listener.text, 'NOT WEARING');
     assert.equal(set.meterWord, 'LOW');
-    const on = G3.monitorStatus(4);
+    const on = right([...G3.STAGE_CARDS]);
     assert.equal(on.head, 'STATUS · LISTENING');
-    for (const t of Object.values(on.tags) as { ok: boolean }[]) assert.ok(t.ok);
+    // every tag is green; LIMITER follows “Bringing the mix up”, whose status line says the limiter is CONFIGURED
+    for (const [id, t] of Object.entries(on.tags) as [string, { ok: boolean; text: string }][]) assert.equal(t.ok, true, id);
+    assert.equal(on.tags.limiter.text, 'CONFIGURED');
     const cards = new Set(cardsOf(SAFETY_LESSON_03).map((c) => c.id));
     for (const id of G3.STAGE_CARDS) assert.ok(cards.has(id), id);
   });
@@ -348,7 +353,10 @@ describe('6. wiring and the stop rules', () => {
   });
   it('the Grounding card pieces are reused, not copied', () => {
     const P = code(PAGE);
-    assert.match(P, /import \{ CardLessonFrame, DecisionCardView, isRight, useAnswers, type Answers \} from '\.\.\/\.\.\/grounding\/pages\/DecisionCards';/);
+    // B8 (2026-12-15): the answers are kept in the page (same rule as the shared useAnswers) so the Lesson 3 guide can clear them
+    assert.match(P, /import \{ CardLessonFrame, DecisionCardView, isRight, type Answers \} from '\.\.\/\.\.\/grounding\/pages\/DecisionCards';/);
+    assert.ok(P.includes('const pickAnswer = (qid: string, cid: string) => setAnswers((a) => ({ ...a, [qid]: [...(a[qid] ?? []).filter((x) => x !== cid), cid] }));'));
+    assert.ok(code(DC).includes('const pick = (qid: string, cid: string) => setAnswers((a) => ({ ...a, [qid]: [...(a[qid] ?? []).filter((x) => x !== cid), cid] }));'), 'the same rule as the shared hook');
     assert.doesNotMatch(P, /function (ChoiceList|CheckCard|GlossaryChips|DetailToggle|StopGlyph)\b/);
     for (const f of ART_FILES.filter((f) => f.endsWith('scene.tsx'))) assert.match(code(f), /import \{ FigLabels, FigureCanvas(, type FigLabel)? \} from '\.\.\/\.\.\/\.\.\/grounding\/pages\/DecisionCards';/, f);
   });
@@ -364,7 +372,8 @@ describe('6. wiring and the stop rules', () => {
   });
   it('done needs every card AND every quick check; nothing blocks PREV / NEXT', () => {
     const P = code(PAGE);
-    assert.match(P, /const cardsRight = CARDS\.every\(\(c\) => isRight\(answers, c\.id, c\.correctId\)\);/);
+    // B8 (2026-12-15): a card answered right once keeps counting after the Lesson 3 guide clears the shown answers
+    assert.match(P, /const cardsRight = CARDS\.every\(\(c\) => isRight\(answers, c\.id, c\.correctId\) \|\| everRight\[c\.id\] === true\);/);
     assert.match(P, /markDone: \(\) => setChecksRight\(true\)/);
     assert.match(P, /if \(checksRight && cardsRight && !ctx\.isDone\) ctx\.markDone\(\);/);
     assert.doesNotMatch(P, /goTo|blockNext|disableNext/);

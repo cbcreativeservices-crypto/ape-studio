@@ -27,7 +27,7 @@ export const SAFETY_LESSON_11: SafetyLessonDef = {
   ],
   figure: {
     caption:
-      'Left: an adjustable workstation drawn from the side, with the chair, display, keyboard, mouse, console reach area and foot support labeled. Right: a shift timeline from load-in to the drive home, with places for breaks, role swaps and the transport plan.',
+      'Left: an adjustable workstation drawn from the side, with the chair, display, keyboard, mouse, console reach area and foot support labeled. Right: a shift timeline from load-in to the drive home, with places for breaks, role swaps and the transport plan. A setup that fits the person, and a shift with planned breaks, mean less strain and fewer tired mistakes.',
     key: [
       'Chair (adjustable)',
       'Display height and distance',
@@ -346,7 +346,7 @@ export const SAFETY_LESSON_11: SafetyLessonDef = {
       id: 'open_display',
       anchor: 'sa.11.workstation',
       do: 'Open “Studio: the low display”.',
-      notice: 'The editor leans forward to read a display that lies flat on the desk.',
+      notice: 'On this card, the editor leans forward to read a display that lies flat on the desk.',
       why: 'Raising the display removes the cause of the strain.',
       target: { control: 'card', value: 's11_card_display' },
       showMe: false,
@@ -355,7 +355,7 @@ export const SAFETY_LESSON_11: SafetyLessonDef = {
       id: 'open_reach',
       anchor: ['sa.11.workstation', 'sa.11.reach'],
       do: 'Open “Studio: the long reach”.',
-      notice: 'The controller the engineer uses most sits outside the reach area.',
+      notice: 'On this card, the controller the engineer uses most sits outside the reach area.',
       why: 'The controls used most belong within easy reach.',
       target: { control: 'card', value: 's11_card_reach' },
       showMe: false,

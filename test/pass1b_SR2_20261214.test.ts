@@ -258,7 +258,11 @@ describe('S-ART2-004 Lesson 11: often-used controls are inside the reach area', 
   it('REACH AREA sits above the area’s top; RAISE IT HERE is right of its edge and inside the panel', () => {
     const top = ERGO.REACH.cy - ERGO.REACH.r * Math.sin(Math.PI / 3);
     const ra = label(ERGO.LABELS, 'REACH AREA');
-    const rh = label(ERGO.LABELS, 'RAISE IT HERE');
+    // owner answer B9 (2026-12-15): RAISE IT HERE is no longer printed from the start. It shows only once
+    // the card “Studio: the low display” is answered right (ERGO.workLabels), at the place it had before.
+    assert.ok(!(ERGO.LABELS as Label[]).some((l) => l.text === 'RAISE IT HERE'));
+    const rh = ERGO.LABEL_RAISE as Label;
+    assert.equal(rh.text, 'RAISE IT HERE');
     for (const [phone, k] of PHONES) assert.ok(inkBottom(ra.y, 1, 9, k) <= top - 2, `${phone}: REACH AREA ends ${(top - inkBottom(ra.y, 1, 9, k)).toFixed(1)} above the edge`);
     for (const [phone, k] of FROM_360) {
       const half = wordU(W9.RAISE_IT_HERE, 9, k) / 2;
@@ -267,8 +271,10 @@ describe('S-ART2-004 Lesson 11: often-used controls are inside the reach area', 
       assert.ok(rh.x - half >= edge + 2, `${phone}: ${(rh.x - half - edge).toFixed(1)} right of the edge`);
       assert.ok(rh.x + half <= ERGO.LEFT.x + ERGO.LEFT.w - 2, `${phone}: inside the panel`);
     }
-    // it stays over the dashed raised place the scene draws (x 146 to 151, from y 64)
-    assert.match(scene, /<Stroke d="M146 64 h5 v24 h-5 Z" color=\{SCREEN_BLUE\}/);
+    // it stays over the raised display the scene draws there after the right answer (x 146 to 151, from y 64);
+    // the dashed "raise it here" outline of the as-found view is gone (B9)
+    assert.deepEqual(ERGO.DISPLAY_UP, { x: 146, y: 64, w: 5, h: 23 });
+    assert.doesNotMatch(scene, /<Stroke d="M146 64 h5 v24 h-5 Z"/);
     assert.ok(Math.abs(rh.x - 148.5) <= 3 && inkBottom(rh.y, 1, 9, 286 / 360) <= 64);
   });
 });
@@ -407,11 +413,13 @@ describe('S-ART2-018 / -019 Lesson 3: the meter', () => {
   it('-019 listening lights the three green segments and no amber one', () => {
     const scene = code(`${AP}monitorPath/scene.tsx`);
     assert.match(scene, /const SEG_COLOR = \(i: number\) => \(i < 3 \? SA_INK\.ok : i < 6 \? SA_INK\.warn : SA_INK\.stop\);/);
-    assert.equal(MON.monitorStatus(4).meter, 3);
-    assert.equal(MON.monitorStatus(4).head, 'STATUS · LISTENING');
+    // owner answer B8 (2026-12-15): the status follows each card on its own, so it is asked by card, not by a stage count
+    const at = (n: number) => MON.monitorStatus({ start: n >= 1, verify: n >= 2, test: n >= 3, bringUp: n >= 4 });
+    assert.equal(at(4).meter, 3);
+    assert.equal(at(4).head, 'STATUS · LISTENING');
     // the other states did not change
-    assert.equal(MON.monitorStatus(0).meter, 8);
-    for (const s of [1, 2, 3]) assert.equal(MON.monitorStatus(s).meter, 1);
+    assert.equal(at(0).meter, 8);
+    for (const s of [1, 2, 3]) assert.equal(at(s).meter, 1);
   });
 });
 
@@ -486,7 +494,8 @@ describe('S-ART2-039 Lessons 9 to 13: the spoken label says what is showing', ()
   it('each scene appends its state words to the caption', () => {
     assert.match(code(`${AP}b_scenes/scene.tsx`), /a11yLabel=\{`\$\{a11yLabel\}\$\{cueWords\(shown\)\}`\}/);
     assert.match(code(`${AP}b_items/scene.tsx`), /a11yLabel=\{`\$\{a11yLabel\}\$\{tagWords\(shown\)\}`\}/);
-    assert.match(code(`${AP}b_ergo/scene.tsx`), /a11yLabel=\{`\$\{a11yLabel\}\$\{stateWords\(shiftFixed, driverFixed\)\}`\}/);
+    // B9 (2026-12-15): the workstation's two answers are spoken too, before the shift's
+    assert.match(code(`${AP}b_ergo/scene.tsx`), /a11yLabel=\{`\$\{a11yLabel\}\$\{workWords\(displayFixed, reachFixed\)\}\$\{stateWords\(shiftFixed, driverFixed\)\}`\}/);
     assert.match(code(`${AP}b_festival/scene.tsx`), /a11yLabel=\{`\$\{a11yLabel\}\$\{stepWords\(titles, openIdx, openId, thunderAgainRight\)\}`\}/);
     assert.match(code(`${AP}b_conversation/scene.tsx`), /a11yLabel=\{`\$\{a11yLabel\}\$\{requestWords\(openId\)\}`\}/);
   });

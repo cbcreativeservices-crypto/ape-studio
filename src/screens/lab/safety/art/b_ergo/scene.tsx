@@ -1,8 +1,9 @@
 /**
  * Lesson 11 drawing, HOW IT LOOKS: the workstation from the side and the
  * shift timeline. Furniture and equipment only: no person, no body
- * measurement. Static: the timeline's break / swap slots and the driver line
- * change only when the learner answers those cards.
+ * measurement. Static: the display, the controller, the timeline's break /
+ * swap slots and the driver line change only when the learner answers their
+ * cards (owner answer B9, 2026-12-15: the two studio cards draw their fix).
  *
  * Art pass 2026-12-02 (the Kick Drum standard, charter §12): an adjustable
  * task chair (contoured back, seat cushion, gas column with its lever and
@@ -19,8 +20,8 @@ import { INK } from '../../../grounding/art/figureKey/types';
 import { BFigure, Panel, Stroke } from '../b_common/BFigure';
 import { FloorShadow, Tube } from '../b_common/kit';
 import {
-  BOX, CONTROLLER, DESK, FLOOR_Y, KEY_SWATCHES, LABELS, LEFT, MARK_REACH, MARK_TIMELINE, MARK_TRANSPORT, MARK_WORKSTATION, PART, PHASE, PHASES, REACH, REACH_GREEN, RIGHT,
-  SCREEN_BLUE, SLOTS, SLOT_X, VAN, VAN_AMBER, dynamicLabels, slotY, stateWords,
+  BOX, CONTROLLER, CONTROLLER_IN, DESK, DISPLAY_LOW, DISPLAY_UP, FLOOR_Y, KEY_SWATCHES, LABELS, LEFT, MARK_REACH, MARK_TIMELINE, MARK_TRANSPORT, MARK_WORKSTATION, PART, PHASE, PHASES, REACH,
+  REACH_GREEN, RIGHT, SCREEN_BLUE, SLOTS, SLOT_X, VAN, VAN_AMBER, dynamicLabels, slotY, stateWords, workLabels, workWords,
 } from './geometry';
 
 const UPHOLSTERY = ['#5a6070', '#454a56', '#353943', '#2a2d35'] as const;
@@ -47,7 +48,23 @@ function Caster({ x }: { x: number }) {
   );
 }
 
-function Workstation() {
+/** The most-used controller: its case, faders and a knob. */
+function Controller({ at }: { at: { x: number; y: number; w: number; h: number } }) {
+  return (
+    <Group>
+      <Body x={at.x} y={at.y} w={at.w} h={at.h} r={1.5} ramp={['#ffc27a', '#ff9a3c', '#c4650f', '#8a4508']} />
+      {[3, 7, 11].map((dx) => (
+        <RoundedRect key={dx} x={at.x + dx} y={at.y - 2.4} width={2.2} height={2.6} r={0.5} color="#e9eaee" />
+      ))}
+      <Knob x={at.x + 15.5} y={at.y - 0.8} r={1.4} />
+    </Group>
+  );
+}
+
+function Workstation({ displayFixed, reachFixed }: { displayFixed: boolean; reachFixed: boolean }) {
+  const D = displayFixed ? DISPLAY_UP : DISPLAY_LOW;
+  // the arm meets the display just below its middle
+  const armY = D.y + 12;
   return (
     <Group>
       {/* the reach area, drawn first so the furniture sits over it */}
@@ -88,17 +105,31 @@ function Workstation() {
       <Body x={DESK.x} y={DESK.y} w={DESK.w} h={DESK.h} r={1.2} ramp={WOOD} />
       <Line p1={vec(DESK.x + 2, DESK.y + 0.8)} p2={vec(DESK.x + DESK.w - 2, DESK.y + 0.8)} color="rgba(255,236,200,0.35)" strokeWidth={0.5} />
 
-      {/* the pole mount clamped to the desk's back edge, holding the display low */}
+      {/* the pole mount clamped to the desk's back edge, holding the display: low as found, raised once
+          “Studio: the low display” is answered right (B9) */}
       <Body x={166} y={131} w={7} h={7} r={1} ramp={MAT.steel} />
       <Tube d={`M170 ${DESK.y} L170 66`} w={2.6} base="#9aa0aa" />
-      <Tube d="M170 104 L151 105" w={2.2} base="#6b707a" />
-      <RoundedRect x={150} y={101} width={3} height={8} r={0.8} color="#3b3f47" />
-      <Body x={146} y={93} w={5} h={23} r={1} ramp={MAT.plastic} />
-      <Line p1={vec(146.3, 94)} p2={vec(146.3, 115)} color={SCREEN_BLUE} strokeWidth={0.9} />
-      {/* its raised place (dashed) and the way up */}
-      <Stroke d="M146 64 h5 v24 h-5 Z" color={SCREEN_BLUE} w={1.2} dash={[3, 2.5]} />
-      <Stroke d="M157 112 L157 72 L152.5 72" color={SCREEN_BLUE} w={1} dash={[3, 2.5]} />
-      <Path path="M152 72 L155.6 69.6 L155.6 74.4 Z" color={SCREEN_BLUE} />
+      {displayFixed ? (
+        <Group>
+          {/* where it was (dashed) and the way up */}
+          <Stroke d={`M${DISPLAY_LOW.x} ${DISPLAY_LOW.y} h${DISPLAY_LOW.w} v${DISPLAY_LOW.h} h${-DISPLAY_LOW.w} Z`} color={SCREEN_BLUE} w={1} dash={[3, 2.5]} />
+          <Stroke d="M139.5 112 L139.5 76" color={SCREEN_BLUE} w={1} dash={[3, 2.5]} />
+          <Path path="M139.5 70.5 L136.9 75.6 L142.1 75.6 Z" color={SCREEN_BLUE} />
+        </Group>
+      ) : null}
+      <Tube d={`M170 ${armY} L151 ${armY + 1}`} w={2.2} base="#6b707a" />
+      <RoundedRect x={150} y={armY - 3} width={3} height={8} r={0.8} color="#3b3f47" />
+      <Body x={D.x} y={D.y} w={D.w} h={D.h} r={1} ramp={MAT.plastic} />
+      <Line p1={vec(D.x + 0.3, D.y + 1)} p2={vec(D.x + 0.3, D.y + D.h - 1)} color={SCREEN_BLUE} strokeWidth={0.9} />
+
+      {/* the most-used controller once “Studio: the long reach” is right: beside the keyboard, whose far half
+          stands in front of it in this side view; its old place stays dashed (B9) */}
+      {reachFixed ? (
+        <Group>
+          <Stroke d={`M${CONTROLLER.x} ${CONTROLLER.y} h${CONTROLLER.w} v${CONTROLLER.h} h${-CONTROLLER.w} Z`} color="#ff9a3c" w={1} dash={[3, 2.5]} />
+          <Controller at={CONTROLLER_IN} />
+        </Group>
+      ) : null}
 
       {/* keyboard and mouse */}
       <Path path="M86 126 L116 126 L116 122.6 L87 124.4 Z">
@@ -111,12 +142,8 @@ function Workstation() {
       <Oval x={120} y={122.2} width={9} height={4} color="#c9ccd3" />
       <Oval x={120} y={122.2} width={9} height={4} style="stroke" strokeWidth={0.5} color="#1b1c20" />
 
-      {/* the most-used controller, outside the reach area: its case, faders and knobs */}
-      <Body x={CONTROLLER.x} y={CONTROLLER.y} w={CONTROLLER.w} h={CONTROLLER.h} r={1.5} ramp={['#ffc27a', '#ff9a3c', '#c4650f', '#8a4508']} />
-      {[153, 157, 161].map((x) => (
-        <RoundedRect key={x} x={x} y={CONTROLLER.y - 2.4} width={2.2} height={2.6} r={0.5} color="#e9eaee" />
-      ))}
-      <Knob x={165.5} y={CONTROLLER.y - 0.8} r={1.4} />
+      {/* the most-used controller as found: outside the reach area */}
+      {reachFixed ? null : <Controller at={CONTROLLER} />}
 
       {/* the foot support: a ribbed, angled platform */}
       <Path path="M92 206 L128 206 L128 198.5 Z">
@@ -155,12 +182,12 @@ function Van() {
   );
 }
 
-function Drawing({ shiftFixed }: { shiftFixed: boolean }) {
+function Drawing({ shiftFixed, displayFixed, reachFixed }: { shiftFixed: boolean; displayFixed: boolean; reachFixed: boolean }) {
   return (
     <Group>
       <Panel {...LEFT} r={8} />
       <Panel {...RIGHT} r={8} />
-      <Workstation />
+      <Workstation displayFixed={displayFixed} reachFixed={reachFixed} />
 
       {/* the shift timeline: a schedule rail, its nodes and the printed phase cards */}
       <Tube d="M204 30 L204 166" w={2} base="#6a6e78" />
@@ -188,7 +215,23 @@ function Drawing({ shiftFixed }: { shiftFixed: boolean }) {
   );
 }
 
-export function ErgoFigure({ keyItems, a11yLabel, shiftFixed, driverFixed }: { keyItems: readonly string[]; a11yLabel: string; shiftFixed: boolean; driverFixed: boolean }) {
+export function ErgoFigure({
+  keyItems,
+  a11yLabel,
+  shiftFixed,
+  driverFixed,
+  displayFixed,
+  reachFixed,
+}: {
+  keyItems: readonly string[];
+  a11yLabel: string;
+  shiftFixed: boolean;
+  driverFixed: boolean;
+  /** “Studio: the low display” is answered right: the display is drawn raised. */
+  displayFixed: boolean;
+  /** “Studio: the long reach” is answered right: the controller is drawn inside the reach area. */
+  reachFixed: boolean;
+}) {
   return (
     <BFigure
       num={11}
@@ -197,9 +240,9 @@ export function ErgoFigure({ keyItems, a11yLabel, shiftFixed, driverFixed }: { k
       keyAnchor="sa.11.key"
       keyItems={keyItems}
       swatches={KEY_SWATCHES}
-      a11yLabel={`${a11yLabel}${stateWords(shiftFixed, driverFixed)}`}
-      draw={() => <Drawing shiftFixed={shiftFixed} />}
-      labels={[...LABELS, ...dynamicLabels(shiftFixed, driverFixed)]}
+      a11yLabel={`${a11yLabel}${workWords(displayFixed, reachFixed)}${stateWords(shiftFixed, driverFixed)}`}
+      draw={() => <Drawing shiftFixed={shiftFixed} displayFixed={displayFixed} reachFixed={reachFixed} />}
+      labels={[...LABELS, ...workLabels(displayFixed, reachFixed), ...dynamicLabels(shiftFixed, driverFixed)]}
       marks={[
         { id: 'sa.11.workstation', ...MARK_WORKSTATION },
         { id: 'sa.11.reach', ...MARK_REACH },

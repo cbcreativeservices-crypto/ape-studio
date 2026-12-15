@@ -30,7 +30,7 @@ import { View } from 'react-native';
 import { BlurMask, Canvas, Circle, Group, Line, LinearGradient, Path, RadialGradient, Rect, RoundedRect, vec } from '@shopify/react-native-skia';
 import { useStageTextScale } from '../../../rack/stageAspect';
 import { WalkAnchor } from '../../../../../features/lab/walkthrough/WalkAnchor';
-import { fitBox, polylineD, splitStage, toScreen, type Fit, type Pt } from '../sharedB/fit';
+import { fitBox, polylineD, splitStageFont, toScreen, type Fit, type Pt } from '../sharedB/fit';
 import { Braid, ChassisMark, Chevron, INK, KeyStrip, Lbl, PeMark, SwChassis, SwPair, SwPe, SwShield, mk, type KeyCellSpec } from '../sharedB/parts';
 import { CopperCoil, CoreBar, RoundRecess, Screw, Shadow } from '../sharedB/finish';
 import { FEMALE_FACE, KEY_SYMBOLS, MALE_FACE, devices, hasTransformer, isPhantom, keyHere, phantomOnPair, phantomPowered, type KeySymbol, type PinNo, type Side, type ViewId } from './model';
@@ -80,7 +80,7 @@ const BELOW: Readonly<Record<ViewId, [string, string][]>> = {
 
 export function ShieldsStage({ w, h, st }: { w: number; h: number; st: ShieldsStageState }) {
   const ts = useStageTextScale();
-  const S = useMemo(() => splitStage(w, h, ts, KEY_SYMBOLS.length, st.keyItems, Math.round(BOX.h * 0.75)), [w, h, ts, st.keyItems]);
+  const S = useMemo(() => splitStageFont(w, h, ts, KEY_SYMBOLS.length, st.keyItems, Math.round(BOX.h * 0.75)), [w, h, ts, st.keyItems]);
   const cells = useMemo<KeyCellSpec[]>(() => KEY_SYMBOLS.map((sym) => keyCell(sym, st.view)), [st.view]);
   return (
     <View style={{ width: w, height: h, backgroundColor: INK.glass }}>

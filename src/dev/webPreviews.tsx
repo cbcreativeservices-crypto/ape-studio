@@ -188,9 +188,9 @@ import { GameAudioEngineCheckScreen } from './GameAudioEngineCheckScreen';
 import { GameAudioToolsStageCheck } from './GameAudioToolsStageCheck'; // dev check for the mix / voices / net strips and page 20's tool-window stage: `#labpreview/GameAudioToolsStageCheck`
 import { GameAudioLabScreen } from '../screens/lab/gameaudio/GameAudioLabScreen';
 import { StagePlotLabScreen } from '../screens/lab/stageplot/StagePlotLabScreen'; // 2026-11-12, must-do D60: `#labpreview/StagePlotLab`; in the Labs menu since 2026-11-13 (Live Sound Reinforcement, members only)
-// Grounding & Electrical Fundamentals, Phase 4 pilot (2026-11-29): `#labpreview/GroundingElectricalLab` — harness only (no Labs-menu row, no route yet).
+// Grounding & Electrical Fundamentals (2026-11-29): `#labpreview/GroundingElectricalLab` — the plain pages. Since Phase 6 (2026-12-15) the lab also has its route and a Labs-menu row (hidden on store builds).
 import { GroundingElectricalLabScreen } from '../screens/lab/grounding/GroundingElectricalLabScreen';
-// Pro Audio Safety Lab (owner build go 2026-12-01): `#labpreview/SafetyLab` — harness only (no Labs-menu row, no route).
+// Pro Audio Safety Lab (owner build go 2026-12-01): `#labpreview/SafetyLab` — the plain pages. Since Phase 6 (2026-12-15) the lab also has its route and a Labs-menu row (hidden on store builds).
 import { SafetyLabScreen } from '../screens/lab/safety/SafetyLabScreen';
 // The two labs with each page's guided walk switched on (2026-12-14 audit): `#labpreview/GroundingElectricalLabGuide`, `#labpreview/SafetyLabGuide`.
 // Harness only: the guides are not on for learners until Phase 6.

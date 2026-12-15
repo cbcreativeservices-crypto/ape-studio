@@ -107,6 +107,10 @@ export const linking: LinkingOptions<RootStackParamList> = {
       CymaticsGallery: 'labs/cymatics/gallery',
       CymaticsModule: 'labs/cymatics/module/:id',
       CableInstallLab: 'labs/cable-installation',
+      // Phase 6 step 1 (owner's go 2026-12-15, must-do D89): Grounding D12 and Safety S1 deep links.
+      // Both sit BEFORE the labs/:id catch-all. The Labs-menu rows and credit are wired behind the hidden switch (safetyElectricalGate.ts).
+      GroundingElectricalLab: 'labs/grounding-electrical',
+      ProAudioSafetyLab: 'labs/pro-audio-safety',
       LabCategory: 'labs/:id', // unknown ids render the screen's own "not available" state
       // Glossary — the public browse path; works signed-in or anonymous.
       PublicGlossary: 'glossary/:query?',

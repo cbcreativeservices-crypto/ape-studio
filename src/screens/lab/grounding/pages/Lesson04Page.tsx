@@ -16,8 +16,9 @@
  *
  * Every word the learner reads comes from data/lesson04.ts (and the engine's
  * flags, shown as readout words); the page adds only the chrome. No sound.
- * Progress: local only; the page marks itself done once every quick check is
- * answered correctly.
+ * Progress: the page marks itself done once every quick check is answered
+ * correctly AND CASE has once been set to CLASS II, the state the guide asks
+ * for last (owner answers D1 + D5, 2026-12-15; handsOnGoal.ts).
  */
 import { useMemo, useState } from 'react';
 import { View, useWindowDimensions } from 'react-native';
@@ -34,6 +35,8 @@ import { FaultPathsStage, type FaultStageState } from '../art/faultPaths/scene';
 import { CASE_OPTIONS, START_CASE, faultReadouts, pictureFor, stopWords } from '../art/faultPaths/model';
 import { LessonEnd, LessonReading, NowBox, partStyles, useLessonChecks } from './lessonPartsA';
 import { GROUNDING_WALKS } from './groundingGuides';
+import { goalLine } from './handsOnGoal';
+import { useGoalReached } from './useGoalReached';
 
 type Sim = Extract<Interaction, { kind: 'simulator' }>;
 const L = LESSON_04;
@@ -94,7 +97,9 @@ export function Lesson04Page({ ctx, walkHost = false }: { ctx: PageCtx; walkHost
   const walkSetters = useMemo<WalkSetters>(() => ({}), []);
   const walk: WalkBinding = { walk: WALK, state: walkState, setters: walkSetters };
 
-  const { answers, allRight, pick } = useLessonChecks(L, ctx);
+  // The hands-on part of "done" (owner answers D1 + D5): the state the guide asks for last, reached once.
+  const goalReached = useGoalReached(WALK, walkState);
+  const { answers, allRight, pick } = useLessonChecks(L, ctx, goalReached);
 
   return (
     <>
@@ -118,7 +123,7 @@ export function Lesson04Page({ ctx, walkHost = false }: { ctx: PageCtx; walkHost
               head from the data line. */}
           <NowBox shown={shownState ? [{ ...shownState, alert: shownState.alert?.replace(/^STOP WORK\.\s+/, '') }] : []} alertHead="⚠ STOP WORK" stop={result.stopWork} />
           <LessonReading L={L} intro={SIM.intro} controls={SIM.controls} />
-          <LessonEnd L={L} anchor="ge.04.checks" answers={answers} allRight={allRight} onPick={pick} />
+          <LessonEnd L={L} anchor="ge.04.checks" answers={answers} allRight={allRight} onPick={pick} goalLeft={goalReached || ctx.isDone ? null : goalLine(WALK, walkState)} />
         </View>
       </RackUnit>
       {walkHost ? <WalkthroughHost binding={walk} /> : null}

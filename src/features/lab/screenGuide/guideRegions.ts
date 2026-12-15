@@ -15,10 +15,22 @@
  * Registration is a stack per key — a screen pushed on top registers last
  * and wins; unmounting it hands the key back to the screen below.
  *
- * Pure module state, no React context: the Rack Unit is shared by every lab
- * and costs nothing here unless a guide asks.
+ * Pure module state: the Rack Unit is shared by every lab and costs nothing
+ * here unless a guide asks.
+ *
+ * A SCROLLING PAGE'S GUIDE ASKS ONLY FOR ITS OWN PAGE'S REGIONS (Pixel 7 Pro,
+ * 2026-12-15). The screen below stays mounted on a phone, and a key the top
+ * screen never registers is still answered by the screen below: the Safety
+ * lab's reading page, opened over the Grounding lab, was given the Grounding
+ * rack's dock. Seen from a page that scrolls, that dock sits wherever the page
+ * is scrolled to; the guide's card keeps clear of the dock, so the card moved
+ * down each time the page scrolled to it and the page never came to rest.
+ * `GuideRegionScope` marks a scrolling page's content (pageReveal.tsx provides
+ * it); a region registered inside it carries that mark, and a guide that asks
+ * WITH a mark is answered only by regions carrying the same one. With no mark
+ * (every rack page, LabShell) the answer is the newest view, as it always was.
  */
-import { useEffect, type RefObject } from 'react';
+import { createContext, useContext, useEffect, type RefObject } from 'react';
 import type { View } from 'react-native';
 
 /**
@@ -52,22 +64,37 @@ export type GuideRegionKey =
   | `${string}.${string}`;
 export type GuideRect = { x: number; y: number; w: number; h: number };
 
-type Entry = { id: number; ref: RefObject<View | null> };
+/** The scrolling page a region is part of (null = not on one). Any object: only its identity is used. */
+export type GuideScope = object | null;
+export const GuideRegionScope = createContext<GuideScope>(null);
+
+type Entry = { id: number; ref: RefObject<View | null>; scope: GuideScope };
 const stacks = new Map<GuideRegionKey, Entry[]>();
 let seq = 0;
 
 /** Register a view as a guide region for as long as the caller is mounted.
  *  A null key registers nothing (a shared view that has no name here). */
 export function useGuideRegion(key: GuideRegionKey | null, ref: RefObject<View | null>): void {
+  const scope = useContext(GuideRegionScope);
   useEffect(() => {
     if (!key) return undefined;
     const id = ++seq;
     const list = stacks.get(key) ?? [];
-    stacks.set(key, [...list, { id, ref }]);
+    stacks.set(key, [...list, { id, ref, scope }]);
     return () => {
       stacks.set(key, (stacks.get(key) ?? []).filter((e) => e.id !== id));
     };
-  }, [key, ref]);
+  }, [key, ref, scope]);
+}
+
+/**
+ * Which registered view answers: the newest; for a guide on a scrolling page
+ * (`scope` given), the newest that is part of that page, or none. Pure.
+ */
+export function pickGuideRegion<T extends { scope: GuideScope }>(list: readonly T[], scope: GuideScope = null): T | undefined {
+  if (scope == null) return list[list.length - 1];
+  for (let i = list.length - 1; i >= 0; i--) if (list[i].scope === scope) return list[i];
+  return undefined;
 }
 
 /** Window rect of a ref'd view, or null (not mounted, not laid out, zero). */
@@ -85,10 +112,10 @@ export function measureView(ref: RefObject<View | null>): Promise<GuideRect | nu
   });
 }
 
-/** Window rect of the newest registered view for `key`, or null. */
-export function measureGuideRegion(key: GuideRegionKey): Promise<GuideRect | null> {
-  const list = stacks.get(key) ?? [];
-  const top = list[list.length - 1];
+/** Window rect of the newest registered view for `key`, or null. A guide on a
+ *  scrolling page passes its page's `scope` (see the header). */
+export function measureGuideRegion(key: GuideRegionKey, scope: GuideScope = null): Promise<GuideRect | null> {
+  const top = pickGuideRegion(stacks.get(key) ?? [], scope);
   return top ? measureView(top.ref) : Promise.resolve(null);
 }
 

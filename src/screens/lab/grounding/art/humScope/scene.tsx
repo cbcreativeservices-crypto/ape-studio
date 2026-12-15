@@ -21,7 +21,7 @@ import { View } from 'react-native';
 import { BlurMask, Canvas, DashPathEffect, Group, Line, Path, RoundedRect, vec } from '@shopify/react-native-skia';
 import { useStageTextScale } from '../../../rack/stageAspect';
 import { WalkAnchor } from '../../../../../features/lab/walkthrough/WalkAnchor';
-import { splitStage, type Rect } from '../sharedB/fit';
+import { splitStageFont, type Rect } from '../sharedB/fit';
 import { INK, KeyStrip, Lbl, mk, type KeyCellSpec } from '../sharedB/parts';
 import { ScopeGlass } from '../sharedB/finish';
 import { fmtHz, humAnalysis, type HumAnalysis, type PeakKind } from '../../engine/hum';
@@ -67,7 +67,7 @@ export function humSummary(st: HumStageState, a: HumAnalysis): string {
 
 export function HumScopeStage({ w, h, st }: { w: number; h: number; st: HumStageState }) {
   const ts = useStageTextScale();
-  const S = useMemo(() => splitStage(w, h, ts, KEY_SYMBOLS.length, st.keyItems, scopeNeedH(ts)), [w, h, ts, st.keyItems]);
+  const S = useMemo(() => splitStageFont(w, h, ts, KEY_SYMBOLS.length, st.keyItems, scopeNeedH(ts)), [w, h, ts, st.keyItems]);
   const a = useMemo(() => humAnalysis(st.sound, st.region, st.ab), [st.sound, st.region, st.ab]);
   const cells = useMemo<KeyCellSpec[]>(() => KEY_SYMBOLS.map((sym) => keyCell(sym, st)), [st]);
   return (

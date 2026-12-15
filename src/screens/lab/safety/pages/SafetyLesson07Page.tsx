@@ -14,9 +14,12 @@
  *          CONDITION, SCENE and RESPONSE (tap keys).
  *
  * The words are INSIDE / THRESHOLD / OUTSIDE and HOLD — never "safe". A
- * condition always overrides the ideal result. Tipping is a still "would tip"
- * picture. RESPONSE is always the learner's own pick (no "Show me"). No sound.
- * Progress: local only; the page marks itself done once every check is right.
+ * condition always overrides the ideal result, and STATUS reads HOLD at
+ * THRESHOLD and at OUTSIDE too (owner answer C2, 2026-12-15). Tipping is a
+ * still "would tip" picture. RESPONSE is always the learner's own pick (no
+ * "Show me"). No sound. Progress: local only; the page marks itself done once
+ * every check is right AND the model has once been in the state the guide's
+ * last step asks for (owner answer D1, 2026-12-15; pages/simGoal.ts).
  */
 import { useMemo, useState } from 'react';
 import { View, useWindowDimensions } from 'react-native';
@@ -34,9 +37,10 @@ import {
   type Condition, type ResponseId, type SceneId, type StabilityResult,
 } from '../engine/stability';
 import { StabilityStage, type StabilityStageState } from '../art/c_stability/scene';
-import { B_STEPS, HAZARD_SCENES, START, X_STEPS, holdOn, laneOf, openScene, respond, responseOf, setB, setCondition, setX, stepAt, type StabState } from '../art/c_stability/model';
-import { NowBoxC, SafetyLessonEnd, SafetyReading, partStyles, useSafetyChecks } from './groupCParts';
+import { B_STEPS, HAZARD_SCENES, START, X_STEPS, holdOn, laneOf, modelHoldWhy, openScene, respond, responseOf, setB, setCondition, setX, stepAt, type StabState } from '../art/c_stability/model';
+import { NowBoxC, SafetyLessonEnd, SafetyReading, partStyles, useSafetyChecks, useSimGoal } from './groupCParts';
 import { SAFETY_WALKS } from './safetyGuides';
+import { simGoalLine } from './simGoal';
 
 type Sim = Extract<Interaction, { kind: 'simulator' }>;
 const L = SAFETY_LESSON_07;
@@ -50,6 +54,18 @@ const RESPONSE_LOCKED_NONE = 'Open a SCENE first: a response belongs to a scene.
 const RESPONSE_LOCKED_APPROVED = 'Nothing in this scene shows a hazard, so there is nothing to respond to.';
 
 const placementTint = (r: StabilityResult): string => (!r.ok ? colors.orange : r.placement === 'outside' ? '#ff6b5e' : r.placement === 'threshold' ? colors.amber : '#8fb8ff');
+
+/**
+ * STATUS (owner answer C2, 2026-12-15): HOLD whenever a CONDITION is set, and also at THRESHOLD and at
+ * OUTSIDE with CONDITION on NONE. The second line says why: the condition's name, or the placement. The
+ * drawing's right plate (art/c_stability/scene plateWords) and the red box's head read the same answer.
+ */
+function statusItem(s: StabState, r: Extract<StabilityResult, { ok: true }>): BezelItem {
+  const why = modelHoldWhy(s);
+  if (!why) return { k: 'STATUS', v: '—', tint: colors.textSub, vA11y: 'No hold: the projection is inside the base and no condition is set' };
+  const reason = why === 'condition' ? CONDITION_LABEL[r.condition] : PLACEMENT_LABEL[why];
+  return { k: 'STATUS', v: 'HOLD', sub: reason, tint: '#ff6b5e', vA11y: `Hold: ${reason.toLowerCase()}` };
+}
 
 /** The bezel's words (read-only readouts). */
 export function stabilityBezel(s: StabState, r: StabilityResult): BezelItem[] {
@@ -76,7 +92,7 @@ export function stabilityBezel(s: StabState, r: StabilityResult): BezelItem[] {
       vA11y: `The projection is ${PLACEMENT_LABEL[r.placement].toLowerCase()} the base in this idealized model`,
       caption: 'model only',
     },
-    { k: 'STATUS', v: r.hold ? 'HOLD' : '—', sub: r.hold ? CONDITION_LABEL[r.condition] : undefined, tint: r.hold ? '#ff6b5e' : colors.textSub, vA11y: r.hold ? `Hold: ${CONDITION_LABEL[r.condition].toLowerCase()}` : 'No condition set' },
+    statusItem(s, r),
   ];
 }
 
@@ -94,6 +110,16 @@ export function modelLine(s: StabState, r: StabilityResult): string {
         ? ` The projection sits exactly on the edge: THRESHOLD. ${STATE.threshold?.alert ?? ''}`
         : ` The projection is OUTSIDE, ${fmtM(-r.margin)} beyond the edge: the ideal body would tip about that edge. ${STATE.outside?.alert ?? ''}`;
   return `${head}${where}${r.hold ? ` HOLD: ${CONDITION_LABEL[r.condition].toLowerCase()} overrides the ideal result.` : ''}`;
+}
+
+/** The red box for a THRESHOLD or OUTSIDE that is not one of the lesson's example states (b other than
+ *  0.4 m, or another x): the example state's own caption and alert, with this model's numbers. */
+export function edgeState(s: StabState, r: StabilityResult, stateId: string | null): SimState | null {
+  if (s.scene || stateId || !r.ok || r.placement === 'inside' || s.condition !== 'none') return null;
+  const base = STATE[r.placement];
+  if (!base?.alert) return null;
+  const caption = r.placement === 'outside' ? (base.caption ?? '').replace('0.1 m beyond the edge', `${fmtM(-r.margin)} beyond the edge`) : base.caption;
+  return { id: `free_${r.placement}`, label: `b = ${fmtM(r.b)}, x = ${fmtM(Math.abs(r.x))}`, caption, alert: base.alert };
 }
 
 function glassHeight(winH: number): number | undefined {
@@ -215,13 +241,19 @@ export function SafetyLesson07Page({ ctx, walkHost = false }: { ctx: PageCtx; wa
   );
   const walk: WalkBinding = { walk: WALK, state: walkState, setters: walkSetters };
 
-  const { answers, allRight, pick } = useSafetyChecks(L, ctx);
+  const goalReached = useSimGoal(WALK, walkState);
+  const { answers, allRight, pick } = useSafetyChecks(L, ctx, goalReached);
   const sceneState = s.scene ? SCENES.find((q) => q.id === s.scene)?.stateId : undefined;
+  // C2: a free-play THRESHOLD or OUTSIDE (any b, any x, CONDITION on NONE) gets the same red HOLD box as the
+  // lesson's two example states, with the lesson's own words: the box never depends on hitting 0.4 / 0.5 m.
+  const freeEdge = edgeState(s, result, stateId);
   const shown: SimState[] = s.scene
     ? [sceneState && STATE[sceneState], stateId && stateId !== sceneState ? STATE[stateId] : undefined].filter((x): x is SimState => !!x)
     : stateId && STATE[stateId]
       ? [STATE[stateId]]
-      : [];
+      : freeEdge
+        ? [freeEdge]
+        : [];
 
   return (
     <>
@@ -240,9 +272,9 @@ export function SafetyLesson07Page({ ctx, walkHost = false }: { ctx: PageCtx; wa
         initialParam="offset"
       >
         <View style={partStyles.well}>
-          <NowBoxC shown={shown} fallback={modelLine(s, result)} headOf={(st) => (st.id === 'response_unsafe' ? '⚠ STOP' : st.id === 'threshold' || st.id === 'outside' ? '⚠ WARNING' : '⚠ HOLD')} stopIds={['response_unsafe']} />
+          <NowBoxC shown={shown} fallback={modelLine(s, result)} headOf={(st) => (st.id === 'response_unsafe' ? '⚠ STOP' : '⚠ HOLD')} stopIds={['response_unsafe']} />
           <SafetyReading L={L} intro={SIM.intro} controls={SIM.controls} />
-          <SafetyLessonEnd L={L} anchor="sa.07.checks" answers={answers} allRight={allRight} onPick={pick} />
+          <SafetyLessonEnd L={L} anchor="sa.07.checks" answers={answers} allRight={allRight} onPick={pick} goalLeft={goalReached || ctx.isDone ? null : simGoalLine(WALK, walkState)} />
         </View>
       </RackUnit>
       {walkHost ? <WalkthroughHost binding={walk} /> : null}

@@ -31,7 +31,7 @@ export const SAFETY_LESSON_14: SafetyLessonDef = {
   ],
   figure: {
     caption:
-      'A floor map of the fictional Juniper Street Theater: stage, seating, lobby, mix position, backstage corridor, equipment room and loading dock. Lettered markers show the exits, alternative route, assembly area, AED, first-aid kit, alarm point and where the emergency lead is based.',
+      'A floor map of the fictional Juniper Street Theater: stage, seating, lobby, mix position, backstage corridor, equipment room and loading dock. Lettered markers show the exits, alternative route, assembly area, AED, first-aid kit, alarm point and where the emergency lead is based. Finding these places before work starts means no time is lost looking for them in an emergency.',
     key: [
       'Exit (E1 lobby doors, E2 house-left side exit on the audience’s left, E3 stage door to the dock)',
       'Alternative route',

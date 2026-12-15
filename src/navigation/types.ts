@@ -378,6 +378,12 @@ export type RootStackParamList = {
    *  engine + 15 preset modules, geometric/analytic launch path. */
   WaveLab: undefined;
   WaveModule: { id: import('../screens/lab/wave/modules/registry').WaveModuleId };
+  /** Grounding & Electrical Fundamentals and Professional Audio Safety (must-do D89).
+   *  Phase 6 step 1 (owner's go 2026-12-15): a route and a deep link only, so the
+   *  dev build on a phone can open them. The Labs-menu rows and credit are wired
+   *  behind the hidden switch (screens/lab/safetyElectricalGate.ts). */
+  GroundingElectricalLab: undefined;
+  ProAudioSafetyLab: undefined;
   /** Ear Training Lab (owner brief 2026-09-02) — offline-rendered critical
    *  listening drills; modules land in waves. Route name avoids the existing
    *  'EarLab' (the Audio Learning landing menu). */

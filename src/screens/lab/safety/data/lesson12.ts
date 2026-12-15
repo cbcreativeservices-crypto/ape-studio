@@ -32,7 +32,7 @@ export const SAFETY_LESSON_12: SafetyLessonDef = {
   ],
   figure: {
     caption:
-      'A festival site plan with the stage, mix tent, power distribution, crew canopy, a substantial shelter building and the vehicle lot, above a timeline from setup to late afternoon. A weather panel shows the fictional forecast, wind against the plan’s action threshold, and the thunder clock.',
+      'A festival site plan with the stage, mix tent, power distribution, crew canopy, a substantial shelter building and the vehicle lot, above a timeline from setup to late afternoon. A weather panel shows the fictional forecast, wind against the plan’s action threshold, and the thunder clock. When the wind reaches the plan’s action threshold, work stops or changes as the plan says, and while the thunder clock is running people stay in substantial shelter.',
     key: [
       'Timeline step',
       'Weather panel (fictional)',

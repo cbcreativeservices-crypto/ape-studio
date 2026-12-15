@@ -114,7 +114,8 @@ export const LABELS: readonly FigLabel[] = [
   { x: 180, y: 8, text: 'GFCI / RCD', fs: 10, color: INK.title, align: 'center', w: 110 },
   { x: 180, y: 40, text: 'TEST', fs: 9, color: '#ffffff', align: 'center', w: 46, face: 'bold' },
   { x: 180, y: 64, text: 'RESET', fs: 9, color: '#ffffff', align: 'center', w: 46, face: 'bold' },
-  { x: 180, y: 97, text: 'watches: out ≠ back', fs: 9, color: INK.text, align: 'center', w: 110, face: 'body' },
+  // Owner answer A8 (2026-12-15): words, not the ≠ sign. 86.2 pt wide at 9 pt, on one line in the 110 pt box.
+  { x: 180, y: 97, text: 'watches: a difference', fs: 9, color: INK.text, align: 'center', w: 110, face: 'body' },
   { x: 300, y: 8, text: 'SURGE PROTECTIVE', fs: 10, color: INK.title, align: 'center', w: 112 },
   { x: 300, y: 21, text: 'DEVICE', fs: 10, color: INK.title, align: 'center', w: 112 },
   { x: 300, y: 97, text: 'watches: voltage spikes', fs: 9, color: INK.text, align: 'center', w: 110, face: 'body' },

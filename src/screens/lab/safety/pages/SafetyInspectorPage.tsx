@@ -23,6 +23,13 @@
  * lesson by PREV / NEXT / CONTENTS or a "Taught in Lesson N" link does not
  * lose it (audit S-C-002, 2026-12-14). Tapping the site that is already open
  * changes nothing (S-C-003): START THIS SITE AGAIN is the restart.
+ *
+ * WORK IN PROGRESS is kept the same way (owner answers F3 + B6, 2026-12-15;
+ * useKeptState): the practice-card answers, the card and the site that are
+ * open, the quick checks once every one is right, and the inspection in
+ * progress (InspectorWorkbench `keepKey`). Another site, or START THIS SITE
+ * AGAIN, drops the inspection; START OVER empties everything; nothing outlives
+ * the lab screen. Kept work is never a pass and never credit.
  */
 import { useEffect, useRef, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
@@ -32,8 +39,9 @@ import { useBringLater } from '../../kit/bringIntoView';
 import { WalkAnchor } from '../../../../features/lab/walkthrough/WalkAnchor';
 import { WalkthroughHost } from '../../../../features/lab/walkthrough/WalkthroughHost';
 import { useWalkState } from '../../../../features/lab/walkthrough/useWalkState';
+import { useWalkUp } from '../../../../features/lab/walkthrough/walkFocus';
 import type { WalkBinding, WalkSetters } from '../../../../features/lab/walkthrough/types';
-import { CardLessonFrame, DecisionCardView, StopGlyph, cardStyles, isRight, useAnswers } from '../../grounding/pages/DecisionCards';
+import { CardLessonFrame, DecisionCardView, StopGlyph, cardStyles, isRight } from '../../grounding/pages/DecisionCards';
 import type { LessonDef } from '../../grounding/labTypes';
 import { SAFETY_LESSON_15 } from '../data/lesson15';
 import { SAFETY_LESSONS, ENVIRONMENTS } from '../data/index';
@@ -44,6 +52,7 @@ import { SIM_WORDS, STATUS_WORDS, environmentById, inspectionUnit, recordInspect
 import { InspectorBrief, InspectorWorkbench, type InspectorLessonLink } from './InspectorWorkbench';
 import { SITE_CHOSEN, practiceEntryAnchor } from './InspectorWalk';
 import { useSafetySession } from './safetySession';
+import { useKeptState } from './useKeptWork';
 import { SAFETY_WALKS } from './safetyGuides';
 
 const L = SAFETY_LESSON_15;
@@ -56,22 +65,42 @@ const NO_SETTERS: WalkSetters = {};
 
 export const INSPECTOR_NUM = 15;
 
+/** The names Lesson 15's work in progress is kept under for the visit (F3 + B6). */
+export const L15_KEPT = {
+  answers: 'l15/answers',
+  card: 'l15/card',
+  checks: 'l15/checks',
+  site: 'l15/site',
+  attempt: 'l15/attempt',
+  inspection: 'l15/inspection',
+} as const;
+/** The three quick checks' own answers, kept for the visit under this name (F3; a name of its own beside
+ *  L15_KEPT.checks, which keeps only "every check right"). */
+export const L15_CHECK_ANSWERS = 'l15/checkAnswers';
+
 /** The legend uses the SAME words the object list and the object sheet print (engine STATUS_WORDS / SIM_WORDS):
  *  one state had three names (pass-1 redo 2026-12-14, S-TXT3-021). */
 export const STATUS_TAGS: readonly string[] = [STATUS_WORDS.unseen, STATUS_WORDS.inspected, STATUS_WORDS.recorded, SIM_WORDS.pending, SIM_WORDS.addressed];
 export const DECISION_TAGS = ['Proceed', 'Correct', 'Hold', 'Emergency'] as const;
 
 export function SafetyInspectorPage({ ctx, lessonPage, walkHost = false }: { ctx: PageCtx; lessonPage?: (num: number) => number | undefined; walkHost?: boolean }) {
-  const [answers, pick] = useAnswers();
-  const [openCard, setOpenCard] = useState<string | undefined>(undefined);
+  // Work in progress, kept for this visit to the lab (F3 + B6): leaving the lesson and coming back loses none of it.
+  const [answers, setAnswers] = useKeptState<Record<string, string[]>>(L15_KEPT.answers, {});
+  const pick = (qid: string, cid: string) => setAnswers((a) => ({ ...a, [qid]: [...(a[qid] ?? []).filter((x) => x !== cid), cid] }));
+  const [openCard, setOpenCard] = useKeptState<string | undefined>(L15_KEPT.card, undefined);
   const [taps, setTaps] = useState(0);
-  const [checksDone, setChecksDone] = useState(ctx.isDone);
+  const [checksDone, setChecksDone] = useKeptState<boolean>(L15_KEPT.checks, ctx.isDone);
+  // The three quick checks keep their marks for the visit as well (F3): only "every check right" was kept, so
+  // after a "Taught in Lesson N" link and back the lesson still counted but the three cards came back unmarked.
+  const [checkAnswers, setCheckAnswers] = useKeptState<Record<string, string[]>>(L15_CHECK_ANSWERS, {});
+  const pickCheck = (qid: string, cid: string) => setCheckAnswers((a) => ({ ...a, [qid]: [...(a[qid] ?? []).filter((x) => x !== cid), cid] }));
   // A required inspection passed earlier in this visit comes back with the page (S-C-002).
   const session = useSafetySession();
   const [units, setUnits] = useState<Set<string>>(() => new Set([...(ctx.isDone ? REQUIRED_INSPECTIONS : []), ...(session?.units() ?? [])]));
-  const [envId, setEnvId] = useState<EnvironmentId | undefined>(undefined);
-  const [attempt, setAttempt] = useState(1);
+  const [envId, setEnvId] = useKeptState<EnvironmentId | undefined>(L15_KEPT.site, undefined);
+  const [attempt, setAttempt] = useKeptState<number>(L15_KEPT.attempt, 1);
   const bringLater = useBringLater();
+  const walkUp = useWalkUp();
   const briefRef = useRef<View>(null);
 
   const cardsRight = ctx.isDone || (CARDS.length > 0 && CARDS.every((c) => isRight(answers, c.id, c.correctId)));
@@ -109,6 +138,13 @@ export function SafetyInspectorPage({ ctx, lessonPage, walkHost = false }: { ctx
     if (id === envId) return;
     setEnvId(id);
     setAttempt((n) => n + 1);
+    // another site is a fresh inspection: the one kept for the visit goes (F3 + B6)
+    session?.drop(L15_KEPT.inspection);
+    // The brief opens UNDER the list of six sites: on a phone that is below the screen, and the tap seemed to do
+    // nothing but mark the row (Pixel 7 Pro, 2026-12-15). The page shows the brief; a brief already in the upper
+    // part of the screen stays where it is. While a guide card is up the guide places the page (its card and
+    // what it lights): asked for both, the page went down to the brief and straight back up to the card.
+    if (!walkUp) bringLater(() => briefRef.current);
   };
 
   const walkState = useWalkState({ card: openCard, site: envId ? SITE_CHOSEN : undefined, taps });
@@ -117,7 +153,13 @@ export function SafetyInspectorPage({ ctx, lessonPage, walkHost = false }: { ctx
 
   return (
     <>
-      <CardLessonFrame lesson={FRAME_LESSON} ctx={frameCtx} checksAnchor="sa.15.checks" figure={<WorkflowFigure keyItems={L.figure.key} a11yLabel={L.figure.caption} />}>
+      <CardLessonFrame
+        lesson={FRAME_LESSON}
+        ctx={frameCtx}
+        checksAnchor="sa.15.checks"
+        checkAnswers={[checkAnswers, pickCheck]}
+        figure={<WorkflowFigure keyItems={L.figure.key} a11yLabel={L.figure.caption} />}
+      >
         <View style={styles.legend}>
           <WalkAnchor id="sa.15.status" style={styles.legendBlock}>
             <Text style={cardStyles.groupHead}>STATUS TAGS</Text>
@@ -225,6 +267,7 @@ export function SafetyInspectorPage({ ctx, lessonPage, walkHost = false }: { ctx
               key={`${env.id}-${attempt}`}
               mode="guided"
               env={env}
+              keepKey={L15_KEPT.inspection}
               anchors={{ scene: 'sa.15.scene', key: 'sa.15.scene_key', debrief: 'sa.15.debrief' }}
               lessonLink={lessonLink}
               onResult={(r) => {
@@ -237,6 +280,8 @@ export function SafetyInspectorPage({ ctx, lessonPage, walkHost = false }: { ctx
                 setAttempt((n) => n + 1);
                 // the debrief the student was reading is gone: back to the brief and the fresh plan
                 bringLater(() => briefRef.current, 'always');
+                // a fresh inspection: the one kept for the visit goes (F3 + B6)
+                session?.drop(L15_KEPT.inspection);
               }}
               startAgainLabel="START THIS SITE AGAIN"
             />

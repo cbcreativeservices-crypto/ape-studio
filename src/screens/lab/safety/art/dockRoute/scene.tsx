@@ -12,7 +12,15 @@
  * counterbalance lift truck with its mast, forks and overhead guard; the
  * dock edge's yellow-and-black stripe, its steel angle and rubber bumpers
  * over the drop to the yard; a cleated ramp up to the box truck's rear.
+ *
+ * Built ONCE (owner answer F2, 2026-12-15; the Lesson 1 technique, code audit
+ * S-C-006): the drawing never changes, yet a tap on any card choice or quick
+ * check re-rendered the page and rebuilt all of it. Now the figure is
+ * memoised (its props are the lesson's own constants, so a tap no longer
+ * reaches it) and the scene is one element made once. Performance only:
+ * nothing drawn has changed.
  */
+import { memo } from 'react';
 import { Group, Line, LinearGradient, Path, Rect, vec } from '@shopify/react-native-skia';
 import { FigLabels, FigureCanvas } from '../../../grounding/pages/DecisionCards';
 import { FigWords } from '../figureWords';
@@ -115,7 +123,12 @@ function Drawing() {
   );
 }
 
-export function DockRouteFigure({ keyItems, a11yLabel }: { keyItems: readonly string[]; a11yLabel: string }) {
+/** The static scene, made once and handed to every draw (React skips an
+ *  element it has already rendered). */
+const DRAWING = <Drawing />;
+const drawScene = () => DRAWING;
+
+export const DockRouteFigure = memo(function DockRouteFigure({ keyItems, a11yLabel }: { keyItems: readonly string[]; a11yLabel: string }) {
   return (
     <FigureCanvas
       box={BOX}
@@ -124,7 +137,7 @@ export function DockRouteFigure({ keyItems, a11yLabel }: { keyItems: readonly st
       keyItems={keyItems}
       swatches={KEY_SWATCHES}
       a11yLabel={a11yLabel}
-      draw={() => <Drawing />}
+      draw={drawScene}
       overlay={(k) => (
         <>
           <ZoneAnchors zones={ZONES} k={k} />
@@ -135,4 +148,4 @@ export function DockRouteFigure({ keyItems, a11yLabel }: { keyItems: readonly st
       )}
     />
   );
-}
+});

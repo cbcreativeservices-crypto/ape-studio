@@ -102,6 +102,20 @@ export const ROUTES: readonly { cardId: string; letter: 'A' | 'B' | 'C' | 'D'; d
   { cardId: 'l09_card_transformer', letter: 'D', d: 'M254 47 H292 V304 H224 V314', badge: { x: 292, y: 180 } },
 ];
 
+/**
+ * Route D's own color (owner answer A1, 2026-12-15): its lane, its letter
+ * badge and its KEY swatch. Routes C and D leave the mic side by side and run
+ * down the same side of the plan, and both were the mic-line blue. A rose
+ * pink is far from that blue, from the feeder's orange, the guitar lead's
+ * violet, the DI line's pale blue and the open card's amber, also for the
+ * common kinds of color blindness (test/answers1215_GB). Routes A, B and C
+ * keep the mic-line blue; nothing else on the plan changed.
+ */
+export const ROUTE_D_INK = '#ff6fae';
+/** Route D's badge when its card is closed: the same dark disc as the others, in its own hue. */
+export const ROUTE_D_BADGE = ['#4a1f36', '#2a1120', '#1b0a14'] as const;
+export const routeInk = (letter: string): string => (letter === 'D' ? ROUTE_D_INK : INK.signal);
+
 /** The guitar's unbalanced lead (to the DI) and the DI's balanced line. */
 export const UNBALANCED = 'M56 52 V84';
 export const BALANCED = 'M56 100 V356 H130 V350';
@@ -159,7 +173,7 @@ export const KEY_SWATCHES: readonly KeySwatch[] = [
   { kind: 'letter', text: 'A', color: INK.signal },
   { kind: 'letter', text: 'B', color: INK.signal },
   { kind: 'letter', text: 'C', color: INK.signal },
-  { kind: 'letter', text: 'D', color: INK.signal },
+  { kind: 'letter', text: 'D', color: ROUTE_D_INK },
   { kind: 'line', color: '#9fd0ff', double: true },
   { kind: 'line', color: '#c9a6ff', dash: true, width: 2 },
   { kind: 'chip', text: 'RISK', color: INK.title },

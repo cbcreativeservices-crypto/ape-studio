@@ -35,7 +35,7 @@ export const SAFETY_SCREEN_GUIDES_B: Readonly<Record<SafetyGroupBGuideKey, Scree
     },
     seeing: [
       'THE DRAWING: six numbered scene cards, from PLATFORM to BELOW WORK. A red stop-work symbol marks the scenes where a wrong answer is a safety failure.',
-      'A paperwork tag reads TAG ✓ PLAN ✓ or NO RECORD; a dashed orange area is a keep-out zone. The KEY in the frame names every mark.',
+      'A paperwork tag reads TAG AND PLAN or NO RECORD; a dashed orange area is a keep-out zone. The KEY in the frame names every mark.',
     ],
     control: [
       'Tap a scene on the drawing, or a title in SCENES AND THE TASK CARD, to open its card below the list.',
@@ -94,7 +94,7 @@ export const SAFETY_SCREEN_GUIDES_B: Readonly<Record<SafetyGroupBGuideKey, Scree
       start: 'Look at THE DRAWING: the WORKSTATION · SIDE VIEW and the SHIFT TIMELINE. Then open “Studio: the low display” under TRY IT.',
     },
     seeing: [
-      'Left: the WORKSTATION · SIDE VIEW with the CHAIR, the DISPLAY low on the desk and RAISE IT HERE dashed above it, the KEYBOARD + MOUSE, the REACH AREA and a FOOT SUPPORT.',
+      'Left: the WORKSTATION · SIDE VIEW with the CHAIR, the DISPLAY low on the desk, the KEYBOARD + MOUSE, the REACH AREA, the MOST-USED CONTROLLER: OUT OF REACH and a FOOT SUPPORT.',
       'Right: the SHIFT TIMELINE from LOAD-IN to the DRIVE HOME: TRANSPORT PLAN. No person or body measurement is drawn.',
     ],
     control: [
@@ -102,6 +102,7 @@ export const SAFETY_SCREEN_GUIDES_B: Readonly<Record<SafetyGroupBGuideKey, Scree
       'QUICK CHECKS: three at the end of the page. Nothing about your own body or health is asked.',
     ],
     changes: [
+      'Answer “Studio: the low display” correctly and the DISPLAY is drawn raised, under RAISE IT HERE. Answer “Studio: the long reach” correctly and the controller is drawn inside the REACH AREA: IN REACH.',
       'The BREAK / SWAP slots read NO BREAKS PLANNED until you fix “Shift: a sixteen-hour day”; then BREAK and SWAP fill in.',
       'The driver line changes to RESTED DRIVER once “Shift: the drive home” is answered correctly.',
     ],
@@ -111,7 +112,7 @@ export const SAFETY_SCREEN_GUIDES_B: Readonly<Record<SafetyGroupBGuideKey, Scree
       'A tired driver is a hazard for everyone in the van: rest or another driver first.',
     ],
     tryThis: [
-      'Open “Studio: the long reach” and find MOST-USED CONTROLLER: OUT OF REACH on the drawing, then pick the fix.',
+      'Open “Studio: the long reach” and find MOST-USED CONTROLLER: OUT OF REACH on the drawing, then pick the fix: the controller moves inside the REACH AREA.',
       'Fix “Shift: a sixteen-hour day” and watch the BREAK / SWAP slots fill in on the SHIFT TIMELINE.',
     ],
   },
@@ -241,7 +242,7 @@ export const SAFETY_SCREEN_GUIDES_B: Readonly<Record<SafetyGroupBGuideKey, Scree
     ],
     changes: ['A ticked item shows a check mark; tap it again to untick it. Ticks are never saved.'],
     teaches: [
-      'An item marked not applicable or unknown does not mean there is no hazard.',
+      'An item that seems not to apply, or that no one can confirm, does not mean there is no hazard.',
       'If a high-consequence item is unknown, hold and confirm before work goes ahead.',
     ],
     tryThis: [

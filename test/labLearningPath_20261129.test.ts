@@ -109,8 +109,12 @@ const SPEC_ADVANCED = [
 describe('1. every menu tile is on the path exactly once, and nothing else is', () => {
   for (const section of ['fundamentals', 'training'] as const) {
     it(`${section}: no unplaced tile, no absent entry, no repeat`, () => {
-      // Miking and Mixing Guides are public (MIKING_PUBLIC / MIXING_PUBLIC), so every entry has a tile.
-      assert.deepEqual(PATH.learningPathGaps(section), { unplaced: [], absent: [], repeated: [] });
+      // Miking and Mixing Guides are public (MIKING_PUBLIC / MIXING_PUBLIC), so every entry of theirs has a tile.
+      // Safety & Electrical (Phase 6, 2026-12-15, MD:D89) is HIDDEN on a store build, the state this file runs in
+      // (__DEV__ false, no preview switch): its two path entries have no tile there, and the path view skips them.
+      const hidden = section === 'fundamentals' && !CAT.safetyElectricalVisible() ? ['name:Pro Audio Safety Lab', 'name:Grounding & Electrical Fundamentals'] : [];
+      assert.equal(CAT.safetyElectricalVisible(), false, 'this file pins the store state');
+      assert.deepEqual(PATH.learningPathGaps(section), { unplaced: [], absent: hidden, repeated: [] });
     });
     it(`${section}: the path view shows the same tiles as the category view, once each`, () => {
       const tiles = PATH.menuTiles(section);
@@ -145,6 +149,11 @@ describe('2. the orders are the spec’s', () => {
     const gain = src.indexOf("lab('Gain Staging'),");
     const note = src.indexOf('GROUNDING & ELECTRICAL FUNDAMENTALS');
     assert.ok(at > 0 && note > at && gain > note, 'the Grounding & Electrical comment sits between the two');
+    // Phase 6 (2026-12-15): the slot is filled. Safety, then Grounding, both between the two, both skipped
+    // on a store build (the 12 above are still the whole path there).
+    const safety = src.indexOf("lab('Pro Audio Safety Lab'),");
+    const grounding = src.indexOf("lab('Grounding & Electrical Fundamentals'),");
+    assert.ok(safety > note && grounding > safety && gain > grounding, 'Audio Connectors, Safety, Grounding, Gain Staging');
   });
   it('Advanced Training Labs: the 53 in spec order (Miking families by HOLD 5)', () => {
     assert.equal(SPEC_ADVANCED.length, 53);

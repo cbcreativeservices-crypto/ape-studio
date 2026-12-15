@@ -17,6 +17,11 @@
  *   The modeled noise meter (top left) shows the engine's level in bars and
  *   words (engine/hum.ts groundLoopModel, an illustrative model).
  * Protective earth is drawn intact in every scenario.
+ *
+ * Owner answers 2026-12-15: where the speaker has the older input (C5) pins
+ * 2, 3 and 1 run into an AUDIO CIRCUIT box inside it and the loop follows pin
+ * 1 through that box; the USB loop runs under the mixer in its own lane, not
+ * across its panel (A9); the meter is read aloud as “3 bars lit” (A7).
  */
 import { useEffect, useMemo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
@@ -29,16 +34,20 @@ import { useDecorativeMotion } from '../../../../../features/settings/decorative
 import { useStageTextScale } from '../../../rack/stageAspect';
 import { WalkAnchor } from '../../../../../features/lab/walkthrough/WalkAnchor';
 import { arrowCount, hiddenAt, pointAlong } from '../circuit/geometry';
-import { fitBox, measurePath, polylineD, splitStage, toScreen, type Pt } from '../sharedB/fit';
+import { fitBox, measurePath, polylineD, splitStageFont, toScreen, type Pt } from '../sharedB/fit';
 import { Braid, CHEVRON_PATH, ChassisMark, INK, KeyStrip, Lbl, PeMark, SwArrows, SwPair, SwPe, SwShield, mk, type KeyCellSpec } from '../sharedB/parts';
 import { CopperCoil, CoreBar, Jacket, JACKET, Knob, Led, Recess, RoundRecess, Shadow } from '../sharedB/finish';
 import { coilD } from '../shields/geometry';
-import { KEY_SYMBOLS, groundLoopModel, keyHere, partsShown, type KeySymbol, type L08ScenarioId, type LoopId } from './model';
+import { KEY_SYMBOLS, barsLit, groundLoopModel, keyHere, partsShown, pin1ViaAudio, type KeySymbol, type L08ScenarioId, type LoopId } from './model';
 import { NOISE_BARS } from '../../engine/hum';
 import {
+  AUDIO,
+  AUDIO_LANE,
   BOND1,
+  BOND1_AUDIO,
   BOX,
   BROKEN_LOOP,
+  BROKEN_LOOP_AUDIO,
   CHARGER,
   CORD_X,
   EARTH_Y,
@@ -48,11 +57,11 @@ import {
   ISO_CORE,
   LABEL_AT,
   LAPTOP,
-  LOOP_POINTS,
   METER,
   MIXER,
   OUTLET,
   OUTLET_Y,
+  PAIR_AUDIO,
   PE_BOND,
   RADIO,
   ROW,
@@ -62,6 +71,7 @@ import {
   WALL,
   WOOFER,
   loopHide,
+  loopPoints,
 } from './geometry';
 
 export type LoopStageState = {
@@ -84,7 +94,8 @@ export function loopSummary(st: LoopStageState): string {
     'The mixer and the powered speaker each keep protective earth on their own power cords.',
     loops,
     m.brokenAt ? 'The isolator breaks the shield path in the cable.' : '',
-    `Modeled noise, an illustrative model: ${m.word.toLowerCase()}, ${m.bars} of ${NOISE_BARS} bars.`,
+    pin1ViaAudio(st.scenario) && !st.caption.includes('AUDIO CIRCUIT') ? 'Inside the powered speaker, pin 1 runs into the audio circuit, not straight to the chassis.' : '',
+    `Modeled noise, an illustrative model: ${m.word.toLowerCase()}, ${barsLit(m.bars)}.`,
   ]
     .filter(Boolean)
     .join(' ');
@@ -94,7 +105,7 @@ export function loopSummary(st: LoopStageState): string {
 
 export function GroundLoopStage({ w, h, st }: { w: number; h: number; st: LoopStageState }) {
   const ts = useStageTextScale();
-  const S = useMemo(() => splitStage(w, h, ts, KEY_SYMBOLS.length, st.keyItems), [w, h, ts, st.keyItems]);
+  const S = useMemo(() => splitStageFont(w, h, ts, KEY_SYMBOLS.length, st.keyItems), [w, h, ts, st.keyItems]);
   const cells = useMemo<KeyCellSpec[]>(() => KEY_SYMBOLS.map((sym) => keyCell(sym, st.scenario, st.paths)), [st.scenario, st.paths]);
   return (
     <View style={{ width: w, height: h, backgroundColor: INK.glass }}>
@@ -119,6 +130,8 @@ function LoopScene({ w, h, ts, st }: { w: number; h: number; ts: number; st: Loo
   const parts = partsShown(st.scenario);
   const has = (p: string) => parts.includes(p as never);
   const brokenLoop = m.brokenAt ? 'pe_shield' : null;
+  // The older input (owner answer C5): pin 1 into the speaker's audio circuit.
+  const viaAudio = pin1ViaAudio(st.scenario);
   // The motion gates are read HERE, outside the Canvas (Skia's renderer does
   // not carry React context such as navigation focus into the canvas).
   const decorative = useDecorativeMotion();
@@ -130,19 +143,21 @@ function LoopScene({ w, h, ts, st }: { w: number; h: number; ts: number; st: Loo
         <Group transform={[{ translateX: fit.ox }, { translateY: fit.oy }, { scale: fit.s }]}>
           <BuildingEarth charger={has('charger')} />
           <Mixer />
-          <Speaker />
+          <Speaker viaAudio={viaAudio} />
           <Cable isolator={has('isolator')} />
           {has('isolator') ? <Isolator /> : null}
           {has('laptop') ? <Laptop /> : null}
           {has('radio') ? <Radio /> : null}
           <Group>
             <Bond1 pts={BOND1.mixer} />
-            <Bond1 pts={BOND1.speaker} />
+            {viaAudio ? <AudioLeads /> : <Bond1 pts={BOND1.speaker} />}
             <PeCord x={CORD_X.mixer} bondY={PE_BOND.mixer.y} />
             <PeCord x={CORD_X.speaker} bondY={PE_BOND.speaker.y} />
           </Group>
-          {st.paths && brokenLoop ? <BrokenLoop /> : null}
-          {st.paths ? m.loops.map((l) => <LoopArrows key={l} id={l} run={decorative && focused} />) : null}
+          {st.paths && brokenLoop ? <BrokenLoop viaAudio={viaAudio} /> : null}
+          {st.paths ? m.loops.map((l) => <LoopArrows key={`${l}${viaAudio ? 'a' : ''}`} id={l} viaAudio={viaAudio} run={decorative && focused} />) : null}
+          {/* over the loop path, so the path goes in one side of the box and comes out the other */}
+          {viaAudio ? <AudioCircuit /> : null}
         </Group>
       </Canvas>
 
@@ -191,6 +206,13 @@ function LoopScene({ w, h, ts, st }: { w: number; h: number; ts: number; st: Loo
       <Lbl x={P(LABEL_AT.earth).x} y={P(LABEL_AT.earth).y} fs={fs} color={INK.pe} value width={W(190)}>
         BUILDING PE · ONE CONCEPTUAL PATH
       </Lbl>
+      {viaAudio ? (
+        // 9 pt, no letter spacing: 53.2 pt of words in a box 66 DU wide: one line on a 360 pt wide tall phone and up.
+        // A 320 x 568 phone's short window cuts it, like this drawing's other words there (open G-ART1-016 … -020).
+        <Lbl x={P(LABEL_AT.audio).x} y={P(LABEL_AT.audio).y} fs={9 * ts} color={INK.print} width={W(AUDIO.w)} tight>
+          AUDIO CIRCUIT
+        </Lbl>
+      ) : null}
       {has('isolator') ? (
         <Lbl x={P(LABEL_AT.iso).x} y={P(LABEL_AT.iso).y} fs={fs} color={INK.print} width={W(56)}>
           ISOLATOR
@@ -256,7 +278,7 @@ function Mixer() {
   );
 }
 
-function Speaker() {
+function Speaker({ viaAudio }: { viaAudio: boolean }) {
   const r = SPEAKER;
   // The grille's perforations over the cabinet face (a fine dot grid).
   const dots = useMemo(() => {
@@ -294,8 +316,59 @@ function Speaker() {
       </Circle>
       {/* the perforated grille over the whole face, drawn faint so the drivers read through it */}
       <Path path={dots} style="stroke" strokeWidth={0.9} strokeCap="round" color="rgba(0,0,0,0.45)" />
-      <Line p1={vec(WALL.speaker, ROW.p2)} p2={vec(WALL.speaker + 8, ROW.p2)} color={PAIR.p2} strokeWidth={1.2} />
-      <Line p1={vec(WALL.speaker, ROW.p3)} p2={vec(WALL.speaker + 8, ROW.p3)} color={PAIR.p3} strokeWidth={1.2} />
+      {viaAudio ? (
+        // the older input: the pair is drawn all the way into the audio circuit
+        <Group>
+          <Path path={mk(polylineD(PAIR_AUDIO.p2))} style="stroke" strokeWidth={1.2} strokeJoin="round" color={PAIR.p2} />
+          <Path path={mk(polylineD(PAIR_AUDIO.p3))} style="stroke" strokeWidth={1.2} strokeJoin="round" color={PAIR.p3} />
+        </Group>
+      ) : (
+        <Group>
+          <Line p1={vec(WALL.speaker, ROW.p2)} p2={vec(WALL.speaker + 8, ROW.p2)} color={PAIR.p2} strokeWidth={1.2} />
+          <Line p1={vec(WALL.speaker, ROW.p3)} p2={vec(WALL.speaker + 8, ROW.p3)} color={PAIR.p3} strokeWidth={1.2} />
+        </Group>
+      )}
+    </Group>
+  );
+}
+
+/** The older input (owner answer C5): pin 1's lead INTO the audio circuit,
+ *  and the circuit's own lead on to the chassis. */
+function AudioLeads() {
+  const end = BOND1_AUDIO.out[BOND1_AUDIO.out.length - 1];
+  return (
+    <Group>
+      <Path path={mk(polylineD(BOND1_AUDIO.in))} style="stroke" strokeWidth={1.3} strokeJoin="round" color={INK.steel} />
+      <Path path={mk(polylineD(BOND1_AUDIO.out))} style="stroke" strokeWidth={1.3} color={INK.steel} />
+      <ChassisMark x={end.x} y={end.y} />
+    </Group>
+  );
+}
+
+/** The speaker's AUDIO CIRCUIT, cut away: a dark board with a fine edge (the
+ *  isolator's look), a pad on its lower edge where each lead lands. */
+function AudioCircuit() {
+  const r = AUDIO;
+  const floor = r.y + r.h;
+  const pads: [number, string][] = [
+    [AUDIO_LANE.p2, PAIR.p2],
+    [AUDIO_LANE.p3, PAIR.p3],
+    [AUDIO_LANE.pin1, INK.steel],
+    [AUDIO_LANE.chassis, INK.steel],
+  ];
+  return (
+    <Group>
+      <RoundedRect x={r.x} y={r.y} width={r.w} height={r.h} r={1.5}>
+        <LinearGradient start={vec(r.x, r.y)} end={vec(r.x + r.w * 0.4, r.y + r.h)} colors={['#23262c', '#16181c', '#0f1013']} />
+      </RoundedRect>
+      <RoundedRect x={r.x} y={r.y} width={r.w} height={r.h} r={1.5} style="stroke" strokeWidth={0.9} color="#8a8e98" />
+      <Line p1={vec(r.x + 2, r.y + 0.7)} p2={vec(r.x + r.w - 2, r.y + 0.7)} color="rgba(255,255,255,0.2)" strokeWidth={0.5} />
+      {pads.map(([x, ink]) => (
+        <Group key={x}>
+          <Circle cx={x} cy={floor} r={1.1} color={ink} />
+          <Circle cx={x} cy={floor} r={1.1} style="stroke" strokeWidth={0.3} color="#1a1b1e" />
+        </Group>
+      ))}
     </Group>
   );
 }
@@ -493,9 +566,9 @@ function BuildingEarth({ charger }: { charger: boolean }) {
 
 /** The loop the isolator breaks: its path dashed and dim, open at the
  *  isolator (the shield does not continue through it). */
-function BrokenLoop() {
+function BrokenLoop({ viaAudio }: { viaAudio: boolean }) {
   const dash = useMemo(() => [2.5, 3], []);
-  const d = useMemo(() => polylineD(BROKEN_LOOP), []);
+  const d = useMemo(() => polylineD(viaAudio ? BROKEN_LOOP_AUDIO : BROKEN_LOOP), [viaAudio]);
   return (
     <Group opacity={0.5}>
       <Path path={mk(d)} style="stroke" strokeWidth={1.2} color={LOOP_INK}>
@@ -511,12 +584,12 @@ const ARROW_GAP = 26;
 
 /** `run`: the decorative gate AND screen focus, read by the host outside the
  *  canvas. Still arrows, in the same places, when it is false. */
-function LoopArrows({ id, run }: { id: LoopId; run: boolean }) {
+function LoopArrows({ id, viaAudio, run }: { id: LoopId; viaAudio: boolean; run: boolean }) {
   const path = useMemo(() => {
-    const pts = LOOP_POINTS[id].map((p) => ({ x: p.x, y: p.y }));
+    const pts = loopPoints(id, viaAudio).map((p) => ({ x: p.x, y: p.y }));
     const { cum, length } = measurePath(pts);
-    return { pts, cum, length, hide: loopHide(id, cum) };
-  }, [id]);
+    return { pts, cum, length, hide: loopHide(id, cum, viaAudio) };
+  }, [id, viaAudio]);
   const n = arrowCount(path.length, ARROW_GAP);
   const phase = useSharedValue(0.5);
   useEffect(() => {

@@ -54,7 +54,7 @@ export const LESSON_08: LessonDef = {
         id: 's2_susceptible',
         label: 'Susceptible system',
         caption:
-          'Same loop, but an older input design sends pin 1 through its audio circuit instead of straight to the chassis (the “pin 1 problem”), so shield current gets into the audio. The drawing shows the outside wiring only, so it looks the same as on “Healthy balanced system”. Modeled hum: audible, at 60 Hz (50 Hz in 230 V / 50 Hz regions) and its harmonics, which are copies of the hum at 2, 3, 4 and more times that frequency. There is still no sign of an electrical hazard.',
+          'Same loop, but an older input design sends pin 1 through its audio circuit instead of straight to the chassis (the “pin 1 problem”), so shield current gets into the audio. The drawing shows pin 1 running into the AUDIO CIRCUIT box inside the powered speaker. On “Healthy balanced system” pin 1 goes straight to the chassis. Modeled hum: audible, at 60 Hz (50 Hz in 230 V / 50 Hz regions) and its harmonics, which are copies of the hum at 2, 3, 4 and more times that frequency. There is still no sign of an electrical hazard.',
       },
       {
         id: 's3_isolator',
@@ -246,7 +246,7 @@ export const LESSON_08: LessonDef = {
       id: 'tap_second_path',
       anchor: ['ge.08.scenario', 'ge.08.meter'],
       do: 'Tap SCENARIO and pick “Second signal path”.',
-      notice: 'A laptop on its charger adds a new loop through its USB cable. LOOP PATHS reads 1, as it did on “Susceptible system”, and the meter rises from NEGLIGIBLE to LOWER HUM, STILL THERE.',
+      notice: 'A laptop on its charger adds a new loop through its USB cable. LOOP PATHS reads 1, as it did on “Susceptible system”, and the meter rises from NEGLIGIBLE to SOME HUM REMAINS.',
       why: 'The isolator breaks only the path it sits in. Every other link between devices can add a path of its own.',
       target: { control: 'scenario', value: 's4_second_path' },
     },

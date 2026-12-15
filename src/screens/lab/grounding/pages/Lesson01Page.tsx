@@ -8,8 +8,9 @@
  *          → the Calculator Lab's ohmspower). FULL SCREEN on.
  *   WELL   what the display shows (the lesson's own state captions, live),
  *          then the reading: purpose, points, the drawing's caption, the
- *          simulator's intro, three QUICK CHECKS (scored by choice id; a wrong
- *          answer explains and never locks), the takeaway, the glossary's
+ *          simulator's intro, three QUICK CHECKS (the lab's one copy,
+ *          DecisionCards.QuickChecks: scored by choice id; a wrong answer
+ *          explains and never locks), the takeaway, the glossary's
  *          words, MORE DETAIL (closed), and the rack's in-flow NEXT / FINISH.
  *   DOCK   every control: VOLTS and RESISTANCE (sliders that follow the
  *          finger, D75; RESISTANCE on the E12 series = a log taper), SWITCH
@@ -17,8 +18,11 @@
  *
  * Every word the learner reads comes from data/lesson01.ts; the page adds
  * only the chrome (section heads, button words). No sound on this page.
- * Progress: local only. The page marks itself done (PagedLab manualDone) once
- * every quick check is answered correctly; no labCompletion call yet (Phase 6).
+ * Progress: the page marks itself done (PagedLab manualDone) once every quick
+ * check is answered correctly AND the display has once been in the state the
+ * guide asks for last, VIEW on AC / DC, with the guide or without it (owner
+ * answers D1 + D5, 2026-12-15; handsOnGoal.ts). Credit is the lab screen's
+ * (onPageDone → p1), banked only then.
  */
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
@@ -27,17 +31,18 @@ import { RackUnit } from '../../rack/RackUnit';
 import type { BezelItem, DockParam } from '../../rack/rackTypes';
 import type { PageCtx } from '../../kit/PagedLab';
 import { useGlossaryOpener } from '../../../../features/glossary/glossaryLink';
-import { WalkAnchor } from '../../../../features/lab/walkthrough/WalkAnchor';
 import { WalkthroughHost } from '../../../../features/lab/walkthrough/WalkthroughHost';
 import { useWalkState } from '../../../../features/lab/walkthrough/useWalkState';
 import type { WalkBinding, WalkSetters } from '../../../../features/lab/walkthrough/types';
 import { LESSON_01 } from '../data/lesson01';
-import type { Interaction, QuickCheck, SimState } from '../labTypes';
+import type { Interaction, SimState } from '../labTypes';
 import { idealResistiveLoad, lesson01StateId, shortCircuitDemo } from '../engine/idealResistiveLoad';
 import { GroundingCircuitStage, type CircuitStageState } from '../art/circuit/scene';
 import { OHM_STEPS, START, VOLT_STEPS, fmtAmps, fmtMilliamps, fmtOhms, fmtVolts, fmtWatts, laneOf, stepAt, type SwitchPos, type ViewId } from '../art/circuit/model';
-import { STOP_RED, StopGlyph, cardStyles } from './DecisionCards';
+import { QuickChecks } from './DecisionCards';
 import { GROUNDING_WALKS } from './groundingGuides';
+import { goalLine } from './handsOnGoal';
+import { useGoalReached } from './useGoalReached';
 
 type Sim = Extract<Interaction, { kind: 'simulator' }>;
 const L = LESSON_01;
@@ -66,6 +71,9 @@ export function Lesson01Page({ ctx, walkHost = false }: { ctx: PageCtx; walkHost
   // SHORT (DEMO) is a picture of the CIRCUIT with the loop complete. It is laid OVER the student's own SWITCH and
   // VIEW, which are never written by the demo, so both read as the student left them when the demo ends (audit
   // pass 2, G2-029: the demo used to set SWITCH to CLOSED and VIEW to CIRCUIT and leave them there).
+  // The SWITCH key and the VIEW key keep showing the student's OWN values while the demo is on (owner answer B7,
+  // 2026-12-15): only the drawing and the readouts are the demo's. A guide step that asks for a value can then be
+  // seen and done on the key; picking a value still ends the demo.
   const closed = short || sw === 'closed';
   const shownView: ViewId = short ? 'circuit' : view;
   // Every pick is a change the guide sees: picking the option that is already selected reported none, so a step
@@ -161,12 +169,12 @@ export function Lesson01Page({ ctx, walkHost = false }: { ctx: PageCtx; walkHost
       kind: 'options',
       id: 'switch',
       label: CTL.switch.label,
-      valueLabel: closed ? 'CLOSED' : 'OPEN',
+      valueLabel: sw === 'closed' ? 'CLOSED' : 'OPEN',
       options: [
         { id: 'open', label: 'OPEN', blurb: STATE.open?.caption },
         { id: 'closed', label: 'CLOSED', blurb: STATE.closed?.caption },
       ],
-      selectedId: closed ? 'closed' : 'open',
+      selectedId: sw,
       onSelect: (id) => pickSwitch(id === 'closed' ? 'closed' : 'open'),
       sticky: true,
     },
@@ -174,12 +182,12 @@ export function Lesson01Page({ ctx, walkHost = false }: { ctx: PageCtx; walkHost
       kind: 'options',
       id: 'view',
       label: CTL.view.label,
-      valueLabel: shownView === 'ac_dc' ? 'AC / DC' : 'CIRCUIT',
+      valueLabel: view === 'ac_dc' ? 'AC / DC' : 'CIRCUIT',
       options: [
         { id: 'circuit', label: 'CIRCUIT', blurb: 'The battery, switch, ammeter and resistor in one loop, with its readouts.' },
         { id: 'ac_dc', label: 'AC / DC', blurb: CTL.view.note?.replace(/^Tap key: CIRCUIT or AC \/ DC\. /, '') },
       ],
-      selectedId: shownView,
+      selectedId: view,
       onSelect: (id) => pickView(id === 'ac_dc' ? 'ac_dc' : 'circuit'),
       sticky: true,
     },
@@ -204,11 +212,13 @@ export function Lesson01Page({ ctx, walkHost = false }: { ctx: PageCtx; walkHost
   // ── quick checks: local results, scored by choice id ───────────────────
   const [answers, setAnswers] = useState<Record<string, string[]>>({});
   const allRight = L.checks.every((q) => (answers[q.id] ?? []).includes(q.correctId));
+  // The hands-on part of "done" (owner answers D1 + D5): the state the guide asks for last, reached once.
+  const goalReached = useGoalReached(WALK, walkState);
   useEffect(() => {
-    if (allRight && !ctx.isDone) ctx.markDone();
+    if (allRight && goalReached && !ctx.isDone) ctx.markDone();
     // ctx.markDone is stable per page; isDone guards a second mark
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [allRight]);
+  }, [allRight, goalReached]);
 
   // ── what the display shows now (the lesson's own words) ────────────────
   const shown: SimState[] =
@@ -278,19 +288,15 @@ export function Lesson01Page({ ctx, walkHost = false }: { ctx: PageCtx; walkHost
             <Text style={styles.dockHint}>Every control is in the dock at the bottom of the screen.</Text>
           </Section>
 
-          <WalkAnchor id="ge.01.checks" style={styles.checks}>
-            <Text style={styles.sectionHead}>QUICK CHECKS</Text>
-            {L.checks.map((q, i) => (
-              <CheckCard
-                key={q.id}
-                n={i + 1}
-                q={q}
-                tried={answers[q.id] ?? []}
-                onPick={(id) => setAnswers((a) => ({ ...a, [q.id]: [...(a[q.id] ?? []).filter((x) => x !== id), id] }))}
-              />
-            ))}
-            {allRight ? <Text style={styles.allRight}>✓ Every quick check is answered correctly.</Text> : null}
-          </WalkAnchor>
+          {/* The one QUICK CHECKS of the lab (DecisionCards.QuickChecks; owner answer F4, 2026-12-15). */}
+          <QuickChecks
+            checks={L.checks}
+            anchor="ge.01.checks"
+            answers={answers}
+            allRight={allRight}
+            onPick={(qid, id) => setAnswers((a) => ({ ...a, [qid]: [...(a[qid] ?? []).filter((x) => x !== id), id] }))}
+            goalLeft={goalReached || ctx.isDone ? null : goalLine(WALK, walkState)}
+          />
 
           <View style={styles.takeaway}>
             <Text style={styles.takeHead}>TAKEAWAY</Text>
@@ -320,60 +326,6 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
     <View style={styles.section}>
       <Text style={styles.sectionHead}>{title}</Text>
       {children}
-    </View>
-  );
-}
-
-/** One quick check. Choices are scored by id. Every choice picked shows its
- *  "why"; a wrong pick explains and the question stays open (never locks);
- *  once the right one is picked, every choice's "why" shows. */
-function CheckCard({ n, q, tried, onPick }: { n: number; q: QuickCheck; tried: string[]; onPick: (id: string) => void }) {
-  const right = tried.includes(q.correctId);
-  const last = tried[tried.length - 1];
-  return (
-    <View style={[styles.check, right && styles.checkRight]}>
-      <Text style={styles.checkNum}>{right ? `✓ CHECK ${n}` : `CHECK ${n}`}</Text>
-      <Text style={styles.checkPrompt}>{q.prompt}</Text>
-      {q.choices.map((c) => {
-        const picked = tried.includes(c.id);
-        const isRight = c.id === q.correctId;
-        const showWhy = picked || right;
-        // A choice the lesson marks dangerous is a STOP WORK answer, never an ordinary "Not quite." (audit pass 2, G2-008).
-        const stop = picked && !isRight && !!c.dangerous;
-        const tone = picked ? (isRight ? 'right' : stop ? 'stop' : 'wrong') : 'idle';
-        return (
-          <View key={c.id} style={styles.choiceWrap}>
-            <Pressable
-              onPress={() => onPick(c.id)}
-              accessibilityRole="button"
-              accessibilityState={{ selected: last === c.id }}
-              accessibilityLabel={`${c.text.replace(/\.$/, '')}${picked ? (isRight ? '. Correct.' : stop ? '. Stop work.' : '. Not quite.') : ''}`}
-              style={({ pressed }) => [styles.choice, tone === 'right' && styles.choiceRight, tone === 'wrong' && styles.choiceWrong, tone === 'stop' && cardStyles.choiceStop, pressed && styles.choicePressed]}
-            >
-              <Text style={[styles.choiceMark, tone === 'right' && { color: colors.green }, tone === 'wrong' && { color: colors.orange }, tone === 'stop' && { color: STOP_RED }]}>{tone === 'right' ? '✓' : tone === 'wrong' || tone === 'stop' ? '✕' : '○'}</Text>
-              <Text style={styles.choiceText}>{c.text}</Text>
-            </Pressable>
-            {showWhy ? (
-              stop ? (
-                <View style={cardStyles.stopBox} accessibilityLiveRegion={last === c.id ? 'polite' : 'none'}>
-                  <View style={cardStyles.stopHeadRow}>
-                    <StopGlyph size={15} />
-                    <Text style={cardStyles.stopHead}>STOP WORK</Text>
-                  </View>
-                  <Text style={cardStyles.stopText}>{c.why}</Text>
-                </View>
-              ) : (
-                <Text style={[styles.why, isRight ? styles.whyRight : picked ? styles.whyWrong : null]} accessibilityLiveRegion={last === c.id ? 'polite' : 'none'}>
-                  {/* the data's own "Right." already says it: never "Correct. Right." (audit pass 2, G2-006) */}
-                  {isRight ? (/^Right\b/.test(c.why) ? '' : 'Correct. ') : picked ? 'Not quite. ' : ''}
-                  {c.why}
-                </Text>
-              )
-            ) : null}
-          </View>
-        );
-      })}
-      {!right && last ? <Text style={styles.tryAgain}>Try another answer.</Text> : null}
     </View>
   );
 }
@@ -440,23 +392,6 @@ const styles = StyleSheet.create({
   controlName: { color: colors.textPrimary, fontFamily: fonts.oswaldMedium, fontSize: 12.5, letterSpacing: 0.8 },
   controlNote: { color: colors.textSub, fontFamily: fonts.barlowRegular, fontSize: 13.5, lineHeight: 19 },
   dockHint: { color: colors.textMuted, fontFamily: fonts.barlowRegular, fontSize: 13, lineHeight: 18 },
-  checks: { gap: 10 },
-  check: { borderRadius: 12, borderWidth: 1, borderColor: '#2c2c33', backgroundColor: '#0f0f12', padding: 12, gap: 8 },
-  checkRight: { borderColor: 'rgba(55,224,95,0.55)' },
-  checkNum: { color: colors.textMuted, fontFamily: fonts.oswaldMedium, fontSize: 11, letterSpacing: 1.4 },
-  checkPrompt: { color: colors.textPrimary, fontFamily: fonts.barlowSemiBold, fontSize: 15, lineHeight: 21 },
-  choiceWrap: { gap: 5 },
-  choice: { flexDirection: 'row', gap: 9, alignItems: 'flex-start', borderRadius: 9, borderWidth: 1, borderColor: '#34343c', backgroundColor: '#121216', paddingHorizontal: 10, paddingVertical: 10, minHeight: 44 },
-  choiceRight: { borderColor: colors.green, backgroundColor: '#0f2416' },
-  choiceWrong: { borderColor: 'rgba(255,138,30,0.7)', backgroundColor: 'rgba(255,138,30,0.07)' },
-  choicePressed: { opacity: 0.75 },
-  choiceMark: { color: colors.textMuted, fontFamily: fonts.oswaldSemiBold, fontSize: 14, lineHeight: 20, width: 14, textAlign: 'center' },
-  choiceText: { flex: 1, color: colors.textSecondary, fontFamily: fonts.barlowMedium, fontSize: 14.5, lineHeight: 20 },
-  why: { color: colors.textSub, fontFamily: fonts.barlowRegular, fontSize: 13.5, lineHeight: 19, paddingLeft: 33, paddingRight: 4 },
-  whyRight: { color: '#bdf5cb' },
-  whyWrong: { color: '#ffd0a6' },
-  tryAgain: { color: colors.orange, fontFamily: fonts.barlowMedium, fontSize: 13, lineHeight: 18 },
-  allRight: { color: colors.green, fontFamily: fonts.barlowSemiBold, fontSize: 14, lineHeight: 20 },
   takeaway: { borderLeftWidth: 3, borderLeftColor: colors.amber, paddingLeft: 11, paddingVertical: 2, gap: 4 },
   takeHead: { color: colors.amber, fontFamily: fonts.oswaldMedium, fontSize: 12, letterSpacing: 1.6 },
   takeText: { color: colors.textPrimary, fontFamily: fonts.barlowSemiBold, fontSize: 15, lineHeight: 22 },

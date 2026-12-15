@@ -15,21 +15,29 @@
  * answered correctly (the lab's rule: "its hands-on part and every quick
  * check"). PREV / NEXT always move: nothing here blocks the shell.
  *
+ * LESSON 3, THE GUIDE STARTS FROM "AS FOUND" (owner answer B8, 2026-12-15):
+ * the guide's NOTICE lines read the status tags ("The ROUTING tag still reads
+ * UNVERIFIED"), which is only true if the cards are unanswered. So starting
+ * the guide on Lesson 3 clears the cards' shown answers (`resetOnGuide`). A
+ * card answered correctly BEFORE that still counts toward done (`everRight`):
+ * starting a guide never costs the student finished work.
+ *
  * Every word the learner reads comes from the lesson data; this file adds
  * only chrome. No sound, no motion. Progress: local only (credit is a later
  * phase). Card anchors follow safetyCardWalkA.ts; the stack of cards is the
  * smallest copy of Grounding's StackCards (its anchor helpers are fixed to
  * the 'ge.' prefix).
  */
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { colors, fonts } from '../../../../theme/tokens';
 import type { PageCtx } from '../../kit/PagedLab';
 import { WalkAnchor } from '../../../../features/lab/walkthrough/WalkAnchor';
 import { WalkthroughHost } from '../../../../features/lab/walkthrough/WalkthroughHost';
 import { useWalkState } from '../../../../features/lab/walkthrough/useWalkState';
+import { useWalkUp } from '../../../../features/lab/walkthrough/walkFocus';
 import type { Walk, WalkBinding, WalkSetters } from '../../../../features/lab/walkthrough/types';
-import { CardLessonFrame, DecisionCardView, isRight, useAnswers, type Answers } from '../../grounding/pages/DecisionCards';
+import { CardLessonFrame, DecisionCardView, isRight, type Answers } from '../../grounding/pages/DecisionCards';
 import type { LessonDef } from '../../grounding/labTypes';
 import type { DecisionCard, SafetyLessonDef } from '../labTypes';
 import { SAFETY_LESSON_01 } from '../data/lesson01';
@@ -41,7 +49,7 @@ import { SAFETY_LESSON_08 } from '../data/lesson08';
 import { SAFETY_SCREEN_GUIDES_A } from '../safetyScreenGuidesA';
 import { RehearsalRoomFigure } from '../art/rehearsalRoom/scene';
 import { MonitorPathFigure } from '../art/monitorPath/scene';
-import { monitorStage } from '../art/monitorPath/geometry';
+import { SPIKE_CARD, monitorRight } from '../art/monitorPath/geometry';
 import { PpePanelsFigure } from '../art/ppePanels/scene';
 import { LoadInFigure } from '../art/loadIn/scene';
 import { VenuePlanFigure } from '../art/venuePlan/scene';
@@ -118,18 +126,29 @@ function SafetyCardLessonPage({
   layout,
   walk,
   figure,
+  resetOnGuide = false,
 }: {
   ctx: PageCtx;
   walkHost: boolean;
   lesson: SafetyLessonDef;
   layout: SafetyStackLayout;
   walk: Walk;
-  /** `report` publishes one more value in the page's walk state (Lesson 6: the BEFORE / AFTER view). */
-  figure: (answers: Answers, report: (name: string, value: string) => void) => ReactNode;
+  /** `report` publishes one more value in the page's walk state (Lesson 6: the BEFORE / AFTER view).
+   *  `lastCard` is the card the student answered last (Lesson 3: the FEEDBACK FAULT marker). */
+  figure: (answers: Answers, report: (name: string, value: string) => void, lastCard: string | null) => ReactNode;
+  /** Lesson 3 (B8): starting the guide clears the cards' shown answers, so its NOTICE lines are true. */
+  resetOnGuide?: boolean;
 }) {
   const L = lesson;
   const CARDS = lessonCards(L);
-  const [answers, pickAnswer] = useAnswers();
+  // The answers behave exactly like the shared useAnswers (grounding/pages/DecisionCards: a pick moves to the
+  // end of the card's tries); they are kept here so the guide's start can clear them (B8).
+  const [answers, setAnswers] = useState<Answers>({});
+  const pickAnswer = (qid: string, cid: string) => setAnswers((a) => ({ ...a, [qid]: [...(a[qid] ?? []).filter((x) => x !== cid), cid] }));
+  /** The card answered last (null after a guide reset). */
+  const [lastCard, setLastCard] = useState<string | null>(null);
+  /** Cards answered correctly at least once on this visit: they keep counting toward done after a guide reset. */
+  const [everRight, setEverRight] = useState<Readonly<Record<string, true>>>({});
   // EVERY PICK IS A CHANGE THE GUIDE SEES (audit pass 2, S2-001): the guide checks a step only after the page
   // reports a change, and a card already answered correctly reported none when it was picked again. A student
   // who answered a card during the Tour then met its step and could not finish it. `picks` counts the taps.
@@ -137,7 +156,21 @@ function SafetyCardLessonPage({
   const pick = (q: string, c: string) => {
     pickAnswer(q, c);
     setPicks((n) => n + 1);
+    setLastCard(q);
+    if (CARDS.some((k) => k.id === q && k.correctId === c)) setEverRight((r) => (r[q] ? r : { ...r, [q]: true }));
   };
+  // B8: the guide has just come up on this page (false → true): show the cards unanswered.
+  const walkUp = useWalkUp();
+  const wasUp = useRef(false);
+  useEffect(() => {
+    if (resetOnGuide && walkHost && walkUp && !wasUp.current) {
+      setAnswers((a) => (Object.keys(a).length ? {} : a));
+      setLastCard(null);
+    }
+    wasUp.current = walkUp;
+    // only the guide coming up matters here
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [walkUp]);
   const [reported, setReported] = useState<Record<string, string>>({});
   const report = (name: string, value: string) => setReported((r) => (r[name] === value ? r : { ...r, [name]: value }));
   const walkState = useWalkState({ ...Object.fromEntries(CARDS.map((c) => [c.id, cardWalkValue(c, answers[c.id])])), picks, ...reported });
@@ -146,7 +179,7 @@ function SafetyCardLessonPage({
   // Done = every card right AND every quick check right. The frame reports
   // the checks through its markDone; the page marks once both are met.
   const [checksRight, setChecksRight] = useState(false);
-  const cardsRight = CARDS.every((c) => isRight(answers, c.id, c.correctId));
+  const cardsRight = CARDS.every((c) => isRight(answers, c.id, c.correctId) || everRight[c.id] === true);
   const frameCtx: PageCtx = { ...ctx, isDone: ctx.isDone || checksRight, markDone: () => setChecksRight(true) };
   useEffect(() => {
     if (checksRight && cardsRight && !ctx.isDone) ctx.markDone();
@@ -156,7 +189,7 @@ function SafetyCardLessonPage({
 
   return (
     <>
-      <CardLessonFrame lesson={asCardLesson(L)} ctx={frameCtx} checksAnchor={layout.checks} figure={figure(answers, report)}>
+      <CardLessonFrame lesson={asCardLesson(L)} ctx={frameCtx} checksAnchor={layout.checks} figure={figure(answers, report, lastCard)}>
         <SafetyStackCards lesson={L} layout={layout} answers={answers} onPick={pick} detailsHead={DETAILS_HEAD_SA[L.num] ?? 'WHAT YOU SEE'} />
         {checksRight && !cardsRight ? <Text style={styles.remaining}>The quick checks are done. Answer every card above correctly to finish the lesson.</Text> : null}
       </CardLessonFrame>
@@ -200,13 +233,14 @@ export function SafetyLesson03Page({ ctx, walkHost = false }: PageProps) {
       lesson={L}
       layout={SA03_LAYOUT}
       walk={WALK_03}
-      figure={(answers) => {
+      resetOnGuide
+      figure={(answers, _report, lastCard) => {
         const cards = lessonCards(L);
-        const stage = monitorStage((id) => {
+        const right = monitorRight((id) => {
           const c = cards.find((x) => x.id === id);
           return !!c && isRight(answers, c.id, c.correctId);
         });
-        return <MonitorPathFigure keyItems={L.figure.key} a11yLabel={L.figure.caption} stage={stage} />;
+        return <MonitorPathFigure keyItems={L.figure.key} a11yLabel={L.figure.caption} right={right} faultLit={lastCard === SPIKE_CARD} />;
       }}
     />
   );

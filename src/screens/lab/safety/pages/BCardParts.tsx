@@ -171,7 +171,7 @@ function BDecisionCard({
             <StopGlyph size={18} />
             <Text style={styles.bannerHead}>STOP-WORK DECISION</Text>
           </View>
-          <Text style={styles.bannerText}>A wrong answer here is a safety failure. Each choice is explained, not just marked.</Text>
+          <Text style={styles.bannerText}>A wrong answer here is a safety failure.</Text>
         </Anchored>
       ) : null}
       <Text style={styles.cardTitle}>{right ? `✓ ${card.title}` : card.title}</Text>

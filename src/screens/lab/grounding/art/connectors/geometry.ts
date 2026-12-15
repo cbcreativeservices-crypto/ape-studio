@@ -10,7 +10,11 @@
  *   • NEMA 5-15 plug, mating face, ground pin down: the narrow blade (L) on
  *     the LEFT and the wide blade (N) on the RIGHT — the mirror of the outlet
  *     face (outlet, ground down: narrow slot on the right). Blades 12.7 mm
- *     apart, narrow 6.3 mm, wide 7.9 mm (generic proportions, 2.2 units/mm).
+ *     apart, narrow 6.3 mm, wide 7.9 mm, the round ground pin 11.9 mm below
+ *     the blades' center line (2.2 units/mm). Checked 2026-12-15 (owner
+ *     answer A2) against the connector standard's dimensioned figure and a
+ *     second reference: the face and the sides were right and stay as drawn;
+ *     only the ground pin's distance was off (14.1 mm drawn) and moved.
  *   • IEC C14 inlet face: PE is the middle pin, offset toward the square edge;
  *     L and N are the two pins by the chamfered corners. Which of the two is L
  *     is NOT drawn (the label says "L / N"), so nothing unverified is shown.
@@ -39,8 +43,8 @@ export const NEMA = {
   bladeL: { cx: 60 - (12.7 / 2) * MM, cy: 65, len: 6.3 * MM, thick: 3.4 },
   /** The wide blade: neutral (N), on the right. */
   bladeN: { cx: 60 + (12.7 / 2) * MM, cy: 65, len: 7.9 * MM, thick: 3.4 },
-  /** The round ground pin: PE. */
-  ground: { cx: 60, cy: 96, r: 5.2 },
+  /** The round ground pin: PE, 11.9 mm (15/32 in) below the blades' center line. */
+  ground: { cx: 60, cy: 65 + 11.9 * MM, r: 5.2 },
 } as const;
 
 /** IEC C14 inlet face (center x 180): outline with the two chamfered corners. */
@@ -96,7 +100,8 @@ export const LABELS: readonly FigLabel[] = [
   { x: 60, y: 22, text: 'mating face', fs: 9.5, color: INK.muted, align: 'center', w: 110, face: 'body' },
   { x: NEMA.bladeL.cx, y: 76, text: 'L', fs: 11, color: INK.L, align: 'center', w: 20, face: 'bold' },
   { x: NEMA.bladeN.cx, y: 76, text: 'N', fs: 11, color: INK.N, align: 'center', w: 20, face: 'bold' },
-  { x: 60, y: 102, text: 'PE', fs: 10, color: INK.PE, align: 'center', w: 26, face: 'bold' },
+  // 1 unit under the ground pin, as before the pin moved up 4.8 units (answer A2)
+  { x: 60, y: 97.2, text: 'PE', fs: 10, color: INK.PE, align: 'center', w: 26, face: 'bold' },
   { x: 60, y: 121, text: 'narrow L · wide N', fs: 9, color: INK.muted, align: 'center', w: 110, face: 'body' },
 
   { x: 180, y: 8, text: 'IEC C13 / C14', fs: 10, color: INK.title, align: 'center', w: 110 },

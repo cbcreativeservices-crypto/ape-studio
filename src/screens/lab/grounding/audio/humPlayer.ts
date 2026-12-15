@@ -24,6 +24,11 @@
  *     while the screen is out of focus), and when sound is silenced
  *     app-wide (useStopWhenSilenced: mute, idle lock, leaving the app, a lost
  *     headphone route). The example also ends by itself after EXAMPLE_S.
+ *   • A STOP FADES (owner answer D4, 2026-12-15): the LISTEN key's second
+ *     tap and a SOUND / REGION / A-B change fade the example out over about
+ *     30 ms, then pause it (audio/stopFade.ts), so the stop makes no click.
+ *     A new start and the close end a fade in flight at once; a safety stop
+ *     (shake, mute, idle lock, leaving the app) is never slowed by it.
  *   • CACHE. One encoded WAV per example key, written on first use and freed
  *     when the page closes.
  */
@@ -43,6 +48,7 @@ import { runSoon } from '../../../../lib/afterInteractions';
 import type { AB, Region, SoundId } from '../engine/hum';
 import { clearHumExamples, exampleKey, humExample } from './humExamples';
 import { createStoppableWait, type StoppableWait } from './stoppableWait';
+import { createStopFade, type StopFade } from './stopFade';
 
 export type HumPlayback = {
   /** The example is sounding. */
@@ -121,6 +127,10 @@ export function useHumPlayer(): HumPlayback {
   const clipWaitRef = useRef<StoppableWait | null>(null);
   if (clipWaitRef.current == null) clipWaitRef.current = createStoppableWait();
   const clipWait = clipWaitRef.current;
+  /** The fade of a stop (owner answer D4, 2026-12-15): about 30 ms, then the pause (audio/stopFade.ts). */
+  const stopFadeRef = useRef<StopFade | null>(null);
+  if (stopFadeRef.current == null) stopFadeRef.current = createStopFade();
+  const stopFade = stopFadeRef.current;
 
   useFocusEffect(
     useCallback(() => {
@@ -176,22 +186,21 @@ export function useHumPlayer(): HumPlayback {
   const stop = useCallback(() => {
     tokRef.current++;
     clipWait.cancel();
-    try {
-      playerRef.current?.pause();
-    } catch {
-      /* released */
-    }
+    // A stop fades the example out, then pauses it: no click (D4). Not sounding = paused at once.
+    stopFade.stop(playerRef.current);
     setPending(false);
     setPlaying(false);
     // A stop (a SOUND / REGION / A-B change, a second tap) also takes down the "could not play" and "sound is
     // off" lines: they were about the example that was asked for before (audit pass 2, G2-042).
     setDeclined(false);
     setFailed(false);
-  }, [clipWait]);
+  }, [clipWait, stopFade]);
 
   const play = useCallback(
     (sound: SoundId, region: Region, ab: AB): Promise<boolean> => {
-      // A new start stops the one before it.
+      // A new start stops the one before it. A fade-out still in flight ends first (paused, level back), so its
+      // last step can never pause this start (D4).
+      stopFade.end();
       try {
         playerRef.current?.pause();
       } catch {}
@@ -258,7 +267,7 @@ export function useHumPlayer(): HumPlayback {
         return true;
       })().catch(() => false);
     },
-    [requestAudioOutput, clipFor, ensurePlayer, clipWait],
+    [requestAudioOutput, clipFor, ensurePlayer, clipWait, stopFade],
   );
 
   // Close: the player and every written file go.
@@ -269,6 +278,7 @@ export function useHumPlayer(): HumPlayback {
       aliveRef.current = false;
       tokRef.current++;
       clipWait.cancel();
+      stopFade.end(); // no fade outlives the page: paused now, level back, before the player is released
       subRef.current?.remove();
       subRef.current = null;
       const p = playerRef.current;
@@ -289,7 +299,7 @@ export function useHumPlayer(): HumPlayback {
       // nothing reads once the page has closed.
       clearHumExamples();
     };
-  }, [clipWait]);
+  }, [clipWait, stopFade]);
 
   useStopOnClose(stop);
   useStopWhenSilenced(playing || pending, stop);

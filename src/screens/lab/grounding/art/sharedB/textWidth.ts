@@ -39,3 +39,55 @@ export function oswaldWidth(text: string, fs: number, spacing = 0, face: OswaldF
   }
   return (units / 1000) * fs + n * spacing;
 }
+
+/* ── Barlow Medium: the face of a KEY line (owner answer A7, 2026-12-15) ─── */
+
+/**
+ * The KEY strip decides whether a line takes one row or two from the line's
+ * width. Its first estimate was half an em a character, which runs 5 to 25 %
+ * over the real line, so lines that fit one row were given two and more of
+ * the key sat behind MORE (Lesson 7 on a 375 pt wide phone: 4 lines of 14
+ * doubled, 1 of them for a reason). These are Barlow Medium's own advance
+ * widths, in 1/1000 em, for U+0020 … U+007E and the marks the lesson keys
+ * use. test/answers1215_GB_20261215.test.ts reads the font file and fails if
+ * a number here is not the font's own. No kerning is counted.
+ */
+const BARLOW_ADV: readonly number[] = [200, 328, 297, 669, 563, 839, 675, 145, 291, 291, 398, 495, 264, 400, 275, 426, 566, 352, 544, 524, 570, 523, 523, 481, 527, 525, 348, 312, 495, 495, 495, 482, 823, 630, 624, 607, 618, 598, 565, 613, 645, 260, 579, 616, 570, 715, 673, 622, 593, 582, 613, 588, 574, 641, 601, 878, 604, 585, 551, 393, 426, 393, 458, 498, 209, 517, 553, 526, 553, 536, 367, 543, 542, 255, 248, 512, 235, 826, 542, 555, 558, 558, 371, 487, 369, 538, 491, 743, 499, 476, 451, 329, 179, 329, 513];
+const BARLOW_MORE: Readonly<Record<string, number>> = {
+  '\u00a0': 200,
+  '°': 379,
+  '±': 495,
+  'µ': 548,
+  '·': 219,
+  '×': 430,
+  'Ω': 639,
+  '–': 460,
+  '—': 676,
+  '‘': 163,
+  '’': 163,
+  '“': 301,
+  '”': 301,
+  '…': 815,
+  '−': 495,
+  '≠': 495,
+  '≤': 495,
+  '≥': 495,
+};
+/** A character outside the table counts as the widest one in it (W), so an
+ *  unknown mark can only make a line look wider, never narrower. */
+const BARLOW_UNKNOWN = 878;
+
+/** The characters the Barlow table covers (the test measures exactly these). */
+export const BARLOW_TABLE_CHARS: string = Array.from({ length: BARLOW_ADV.length }, (_, i) => String.fromCharCode(FIRST + i)).join('') + Object.keys(BARLOW_MORE).join('');
+
+/** The printed width of `text` in Barlow Medium at `fs` pt (no letter spacing). */
+export function barlowMediumWidth(text: string, fs: number): number {
+  let units = 0;
+  for (const ch of text) units += BARLOW_MORE[ch] ?? BARLOW_ADV[(ch.codePointAt(0) ?? 0) - FIRST] ?? BARLOW_UNKNOWN;
+  return (units / 1000) * fs;
+}
+
+/** A KEY line's width for the one-row / two-row decision: the real line plus
+ *  a tenth of the type size (1 pt at 10 pt) for rounding in the text engine,
+ *  so a line called a fit is never cut. */
+export const keyLineW = (text: string, fs: number): number => barlowMediumWidth(text, fs) + fs * 0.1;

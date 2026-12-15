@@ -32,6 +32,26 @@ export function partsShown(s: L08ScenarioId): Part[] {
   return ['mixer', 'speaker', ...(st.isolator ? (['isolator'] as Part[]) : []), ...(st.laptopUsb ? (['laptop', 'charger'] as Part[]) : []), ...(st.radio ? (['radio'] as Part[]) : [])];
 }
 
+/**
+ * Owner answer C5 (2026-12-15): the drawing shows the OLDER input. Where the
+ * engine's system is the susceptible one, pin 1 of the powered speaker's
+ * input is drawn running INTO its audio circuit (the “pin 1 problem”), not
+ * straight to the chassis. The healthy system keeps pin 1 to the chassis.
+ * The engine keeps the same susceptible speaker in scenarios 3, 4 and 5 (the
+ * isolator is ADDED to it; the residual hum of scenario 4 exists only
+ * because the input is still the older one), so the drawing keeps it too.
+ */
+export function pin1ViaAudio(s: L08ScenarioId): boolean {
+  return L08_SETUP[s].susceptible;
+}
+
+/** A meter reading said aloud: “3 bars lit” (owner answer A7, 2026-12-15: a
+ *  reading, never “3 of 5”, which sounds like progress). */
+export function barsLit(n: number): string {
+  if (!(n >= 1)) return 'no bars lit';
+  return n === 1 ? '1 bar lit' : `${n} bars lit`;
+}
+
 /** The conductors drawn, as separate lines (spec §11: PE, the signal pair
  *  and the shield are never one line). */
 export type ConductorId = 'pe.mixer' | 'pe.speaker' | 'pe.building' | 'pair' | 'shield' | 'usb' | 'pe.charger';

@@ -17,7 +17,7 @@ export const LESSON_01: LessonDef = {
   num: 1,
   title: 'Electricity in professional audio',
   purpose:
-    'Every cable in an audio system carries electricity, from a tiny microphone signal to wall power. Four plain ideas — voltage, current, resistance and power — explain why some connections only carry sound and others can injure people.',
+    'Every cable in an audio system carries electricity, from a tiny microphone signal to wall power. Four plain ideas (voltage, current, resistance and power) explain why some connections only carry sound and others can injure people.',
   points: [
     'Voltage is the push: the difference in electrical potential between two points, in volts (V). Current is the flow of charge that the push drives, in amperes (A).',
     'Resistance opposes current, in ohms (Ω). In a simple DC resistor model, current I = V ÷ R and power P = V × I. Impedance is the AC version: opposition that can change with frequency.',
