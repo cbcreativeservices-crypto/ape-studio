@@ -162,7 +162,7 @@ describe('E6 · 3. RATCHET: a part that fits on screen, and every rack page, are
     assert.match(HOST_CODE, /const pageH = useWalkPageHeight\(\);/);
     assert.match(
       HOST_CODE,
-      /const tallPart = pageScrolls && !tapFirst && !readOnly && tallerThanScreen\(placeLit\[0\]\?\.rect\.h \?\? 0, viewH\);/,
+      /const tallPart = pageScrolls && !tapFirst && !readOnly && \(tapInTall \|\| tallerThanScreen\(placeLit\[0\]\?\.rect\.h \?\? 0, viewH\)\);/,
     );
     assert.match(HOST_CODE, /const viewH = pageH != null \? pageH - insets\.bottom : null;/);
     assert.match(HOST_CODE, /primary: tapFirst \?\? \(readOnly \? null : \(placeLit\[0\]\?\.rect \?\? null\)\),\s+above: tallPart,/);
@@ -637,9 +637,14 @@ describe('a tall spot that HOLDS its tap target is placed as a tall part (Electr
   it('the host drops the tap target from placement only then, so the card goes above and the spot’s top shows', () => {
     assert.match(
       HOST_CODE,
-      /const tapInTall = !!tapRect && !readOnly && !!placeLit\[0\] && viewH != null && tallerThanScreen\(placeLit\[0\]\.rect\.h, viewH\) && spotLeadsToTap\(placeLit\[0\]\.rect, tapRect, viewH\);/,
+      /const tapInTall =\s+!!tapRect && !readOnly && !!placeLit\[0\] && viewH != null && tallerThanScreen\(placeLit\[0\]\.rect\.h \+ CARD_MIN_H \+ CARD_GAP, viewH\) && spotLeadsToTap\(placeLit\[0\]\.rect, tapRect, viewH\);/,
     );
     assert.match(HOST_CODE, /const tapFirst: Rect \| null = tapInTall \? null : tapRect;/);
+    // Lesson 18 step 4 at 375 x 812 (Electronics session, visible pane): a 647 pt spot fits alone in 682 but not with
+    // a card (647 + 160 + 8 = 815), so it counts; the card height is the fixed minimum, never the measured one
+    assert.equal(RD.tallerThanScreen(647 + LY.CARD_MIN_H + LY.CARD_GAP, 682), true);
+    assert.equal(RD.tallerThanScreen(450 + LY.CARD_MIN_H + LY.CARD_GAP, 682), false, 'a spot that fits with its card keeps the old placement');
+    assert.doesNotMatch(HOST_CODE, /tapInTall[^;]*cardH/, 'never the measured card height');
     // the page reveal is told no tap target then (`must`), so it shows the card and the spot's top
     assert.match(HOST_CODE, /must=\{tapFirst\}/);
     // a tap target never sits under the card: the keep-out still lists every tap target

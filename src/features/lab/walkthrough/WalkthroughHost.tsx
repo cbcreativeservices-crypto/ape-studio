@@ -1077,12 +1077,16 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
   // the card under it, and the DO says "look at the drawing just above the card, then pick"): placed as a tall
   // part (card above, the spot's top in view, the target's top under it); the rest of the target is reached by
   // scrolling, as the DO says. Fitting the tap target first showed the card and hid the drawing the step names.
-  // A long list whose target is far down is not one (layout.ts spotLeadsToTap).
-  const tapInTall = !!tapRect && !readOnly && !!placeLit[0] && viewH != null && tallerThanScreen(placeLit[0].rect.h, viewH) && spotLeadsToTap(placeLit[0].rect, tapRect, viewH);
+  // A long list whose target is far down is not one (layout.ts spotLeadsToTap). "Tall" here is the spot TOGETHER
+  // WITH a card: a spot that fits alone but not with the card under it lost its top under the header (Lesson 18
+  // step 4 at 375 x 812, 647 pt). The card's height is the fixed CARD_MIN_H, never the measured one, which
+  // changes with where the card goes and could flip the placement back and forth.
+  const tapInTall =
+    !!tapRect && !readOnly && !!placeLit[0] && viewH != null && tallerThanScreen(placeLit[0].rect.h + CARD_MIN_H + CARD_GAP, viewH) && spotLeadsToTap(placeLit[0].rect, tapRect, viewH);
   const tapFirst: Rect | null = tapInTall ? null : tapRect;
   // THE TOP OF A TALL PART (owner 2026-12-15, E6): on a scrolling page, the part this card is about is taller
   // than the screen. Never for a DO card placed beside the thing to tap, and never on a rack page (pageH null).
-  const tallPart = pageScrolls && !tapFirst && !readOnly && tallerThanScreen(placeLit[0]?.rect.h ?? 0, viewH);
+  const tallPart = pageScrolls && !tapFirst && !readOnly && (tapInTall || tallerThanScreen(placeLit[0]?.rect.h ?? 0, viewH));
   const keepOut = L
     ? cardKeepOut({
         lit: readOnly ? [] : placeLit,
