@@ -72,7 +72,7 @@
  * KEEP for coupling_ac:    offset=plus_2v, volts_div=1_v, probe ∈ {x1_set_x1, x10_set_x10}, load=open
  * KEEP for probe_mismatch: volts_div=1_v, load=open
  * KEEP for probe_match:    volts_div=1_v, load=open
- * KEEP for load_50:        volts_div=1_v, probe ∈ {x1_set_x1, x10_set_x10}
+ * KEEP for load_50:        volts_div=1_v, probe ∈ {x1_set_x1, x10_set_x10}, coupling=ac (R37)
  *
  * Spec numbers in this file: 1 kHz, 1 V peak, 2 V peak to peak, 707.1 mV RMS,
  * 1 ms, +2 V offset, ×10 mismatch 200 mV peak to peak, half voltage into

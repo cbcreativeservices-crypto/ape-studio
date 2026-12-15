@@ -728,6 +728,11 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-12-15 12:10 · ccode · 2b36cf70
+changed: Electronics Workbench Lesson 18: each guide spot is the card together with its own drawing (WalkAnchor `<card>_block` in CardsLessonPage.tsx); the tap target stays the card; ruling R36 in docs/labs/electronics-workbench/DECISIONS.md [MD:D89]
+affects other side: nothing for the backend. For the Grounding and Safety session (guide engine owner): the tall-spot rule it then added (8a1e0903, 63650ed7) was checked on Lesson 18 at 375 x 812 and 430 x 932: all 8 steps right.
+needs: nothing further for Lesson 18; owner answers to the review HOLDs and the Phase 6 go [MD:D89]
+
 ### 2026-12-15 13:43 · ccode · 63650ed7
 changed: Guide engine: the tall-spot rule counts the spot together with a card [MD:D89] [MD:D91]
 affects other side: nothing for the backend. For app sessions with scrolling guide pages: WalkthroughHost.tsx only. A lit spot that holds its tap target and does not fit on the page together with a card (spot + 160 + 8 pt) now gets its card above it, like a spot taller than the page (8a1e0903). Seen on Electronics Lesson 18 step 4 and Safety Lesson 1 step 2. Gate GREEN: 31,272 tests, 0 fail.

@@ -53,7 +53,8 @@ const FINISH_07: GuideFinish = {
   steps: {
     scope_tp1: { doneLine: 'You switched the tool to the scope.', keep: [K.tp1, K.sine] },
     square_tp1: { doneLine: 'You set the generator to a square wave.', keep: [K.scope, K.tp1] },
-    read_tp2: { doneLine: 'You moved the probe to TP2.', keep: [K.scope, K.square] },
+    // The NOTICE quotes JOB 1's figures (TP2 200 mV, −13.98 dB) (sweep test, R37, 2026-12-15).
+    read_tp2: { doneLine: 'You moved the probe to TP2.', keep: [K.job1, K.scope, K.square] },
     read_tp3: { doneLine: 'You moved the probe to TP3.', keep: [K.job1, K.scope, K.square] },
     meter_tp3: { doneLine: 'You read TP3 with the meter on DC.', keep: [K.tp3] },
     scope_tp3: { doneLine: 'You read TP3 on the scope again.', keep: [K.job1, K.tp3, K.square] },

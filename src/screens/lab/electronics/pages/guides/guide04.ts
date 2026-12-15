@@ -19,6 +19,7 @@
  *
  * TRY THIS numbers are model04's (test/electronicsBenchAPass2_20261214 pins each one).
  */
+import type { Requirement } from '../../../../../features/lab/walkthrough/types';
 import type { GuideFinish } from '../../../kit/guideFinish';
 import type { EwGuide } from '../ewWalk';
 
@@ -26,6 +27,13 @@ import type { EwGuide } from '../ewWalk';
  *  imported (an import back would be a cycle once the lead registers GUIDE_04). */
 const END_NEXT = 'Next: the QUICK CHECKS have three questions on what you learned.';
 const FREE_PLAY = 'You’ve done every guided step. Try anything on this page freely.';
+
+/** Lesson 4 pick_pot: the NOTICE reads the wiper at 50 %, and POT accepts changes only once CIRCUIT is POT. */
+const POT_HALF: Requirement = {
+  rule: { param: 'pot', eq: 50 },
+  restore: 'To see the wiper at 50 %, drag the POT slider to 50 %.',
+  tap: ['lane:pot'],
+};
 
 const K = {
   divider: { rule: { param: 'circuit', eq: 'divider' }, hint: 'First, with POWER OFF, tap CIRCUIT and pick DIVIDER.' },
@@ -60,7 +68,9 @@ const FINISH_04: GuideFinish = {
     pick_parallel: { doneLine: 'You picked the parallel circuit.' },
     power_on_parallel: { doneLine: 'You turned POWER ON with the parallel pair.', keep: [K.parallel] },
     power_off_3: { doneLine: 'You turned POWER OFF.' },
-    pick_pot: { doneLine: 'You picked the potentiometer circuit.' },
+    // The NOTICE says the wiper is at 50 %. POT is locked until CIRCUIT is POT, so 50 % is asked for after the DO
+    // (a requirement, not a kept setting) (sweep test, R37, 2026-12-15).
+    pick_pot: { doneLine: 'You picked the potentiometer circuit.', requires: [POT_HALF] },
     power_on_pot: { doneLine: 'You turned POWER ON with the potentiometer.', keep: [K.pot, K.none, K.half] },
     pot_25: { doneLine: 'You set POT to 25 %.', keep: [K.pot, K.none, K.on] },
   },

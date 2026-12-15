@@ -35,7 +35,9 @@
  *   (c) power=on, load=r_100, part=quarter_w, limit=off (OVER RATING shown);
  *   (d) power=on, load=r_100, limit=ma_20 (CC, 2 V, 40 mW).
  * KEEP for view_bands: load=r_1k
+ * KEEP for view_circuit: power=off, load=r_1k
  * KEEP for power_on_1k: load=r_1k, part=quarter_w
+ * KEEP for load_100: power=off
  * KEEP for power_on_100: load=r_100, part=quarter_w, limit=off, view=circuit
  * KEEP for limit_20: load=r_100, power=on
  */

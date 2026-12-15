@@ -33,6 +33,7 @@ const K = {
   offsetZero: { rule: { param: 'offset', eq: 'zero' }, hint: 'First, tap OFFSET and pick 0 V.' },
   offsetUp: { rule: { param: 'offset', eq: 'plus_2v' }, hint: 'First, tap OFFSET and pick +2 V.' },
   dc: { rule: { param: 'coupling', eq: 'dc' }, hint: 'First, tap COUPLING and pick DC.' },
+  ac: { rule: { param: 'coupling', eq: 'ac' }, hint: 'First, tap COUPLING and pick AC.' },
   v1: { rule: { param: 'volts_div', eq: '1_v' }, hint: 'First, tap VOLTS / DIV and pick 1 V.' },
   x1: { rule: { param: 'probe', eq: 'x1_set_x1' }, hint: 'First, tap PROBE / SCOPE SET and pick ×1 PROBE, SCOPE ×1.' },
   x10: { rule: { param: 'probe', eq: 'x10_set_x10' }, hint: 'First, tap PROBE / SCOPE SET and pick ×10 PROBE, SCOPE ×10.' },
@@ -57,7 +58,8 @@ const FINISH_06: GuideFinish = {
     coupling_ac: { doneLine: 'You switched the scope to AC coupling.', keep: [K.clipRef, K.offsetUp, K.v1, K.x1, K.open] },
     probe_mismatch: { doneLine: 'You set a ×10 probe on a scope set to ×1.', keep: [K.clipRef, K.v1, K.open] },
     probe_match: { doneLine: 'You matched the scope to the ×10 probe.', keep: [K.clipRef, K.v1, K.open] },
-    load_50: { doneLine: 'You put the 50 Ω load on the generator.', keep: [K.clipRef, K.v1, K.x10] },
+    // The NOTICE quotes RMS 353.6 mV, which needs COUPLING AC (sweep test, R37, 2026-12-15).
+    load_50: { doneLine: 'You put the 50 Ω load on the generator.', keep: [K.clipRef, K.v1, K.x10, K.ac] },
   },
 };
 

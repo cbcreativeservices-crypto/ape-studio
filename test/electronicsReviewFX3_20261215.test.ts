@@ -202,7 +202,7 @@ describe('Lesson 9 (FX3)', () => {
     assert.equal(ids[ids.indexOf('coupling_short') + 1], 'power_off_discharge', 'round 3, CG2-A-05: after the coupling step');
     const s = step(LESSON_09, 'power_off_discharge');
     assert.deepEqual(s.target, { control: 'power', value: 'off' });
-    assert.deepEqual(keptRules(GUIDE_09, 'power_off_discharge'), [{ param: 'mode', eq: 'discharge' }, { param: 'time', eq: 100 }]);
+    assert.deepEqual(keptRules(GUIDE_09, 'power_off_discharge'), [{ param: 'part', eq: 'v16_right' }, { param: 'mode', eq: 'discharge' }, { param: 'time', eq: 100 }]); // part: R37 sweep, 2026-12-15
     const on = at9({ power: 'on', mode: 'discharge', time: 100 });
     const o = at9({ power: 'off', mode: 'discharge', time: 100 });
     assert.equal(cell(on, 'VC').v, '1.839 V', 'the reference: POWER ON');
@@ -342,7 +342,7 @@ describe('ROUND 3 (FX3): the second review (EX2-A, CG2-A) and the on-screen walk
     assert.deepEqual(ids.slice(-3), ['discharge_one_tau', 'coupling_short', 'power_off_discharge']);
     assert.deepEqual(keptRules(GUIDE_09, 'coupling_short'), [{ param: 'power', eq: 'on' }]);
     const src9 = src(`${EW}data/lesson09.ts`);
-    assert.match(src9, /KEEP for coupling_short: power=on\n \* KEEP for power_off_discharge: mode=discharge, time=100\n/);
+    assert.match(src9, /KEEP for coupling_short: power=on\n \* KEEP for power_off_discharge: part=v16_right, mode=discharge, time=100\n/);
     // the bench as the guide leaves it: SHORT after discharge_one_tau, then POWER OFF; the scope stays (POWER keeps
     // the view) and goes flat; VC is unchanged
     const shortOn = at9({ power: 'on', mode: 'discharge', time: 100, coupling: 'short', last: 'coupling' });

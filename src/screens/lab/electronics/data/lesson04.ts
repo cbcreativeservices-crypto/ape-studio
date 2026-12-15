@@ -47,7 +47,7 @@
  * KEEP for add_load: circuit=divider
  * KEEP for power_on_loaded: circuit=divider, load=r_1k
  * KEEP for power_on_parallel: circuit=parallel
- * KEEP for pick_pot: (none: CIRCUIT is the target; settle04 leaves LOAD NONE after PARALLEL)
+ * KEEP for pick_pot: (none: CIRCUIT is the target; settle04 leaves LOAD NONE after PARALLEL); REQUIRES pot=50 after the DO (R37)
  * KEEP for power_on_pot: circuit=pot, load=none, pot=50
  * KEEP for pot_25: circuit=pot, load=none, power=on
  */

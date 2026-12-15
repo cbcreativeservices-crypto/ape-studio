@@ -36,6 +36,7 @@ const K = {
   none: { rule: { param: 'fault', eq: 'none' }, hint: 'First, tap FAULT and pick NONE.' },
   half: { rule: { param: 'wiper', eq: 50 }, hint: 'First, drag the WIPER slider to 50 %.' },
   dirty: { rule: { param: 'fault', eq: 'dirty_wiper' }, hint: 'First, tap FAULT and pick DIRTY WIPER.' },
+  log: { rule: { param: 'taper', eq: 'log' }, hint: 'First, tap TAPER and pick LOG.' },
 } as const;
 
 const FINISH_08: GuideFinish = {
@@ -58,7 +59,8 @@ const FINISH_08: GuideFinish = {
   steps: {
     wiper_half: { doneLine: 'You set WIPER to 50 %.', keep: [K.pot, K.low, K.open, K.linear, K.none] },
     taper_log: { doneLine: 'You picked LOG on TAPER.', keep: [K.pot, K.half, K.low, K.open, K.none] },
-    fault_dirty: { doneLine: 'You picked DIRTY WIPER on FAULT.', keep: [K.pot] },
+    // The NOTICE quotes OUT 100 mV at WIPER 50 % on the LOG track, so those settings are kept (WK6-A-8-01, 2026-12-15).
+    fault_dirty: { doneLine: 'You picked DIRTY WIPER on FAULT.', keep: [K.pot, K.half, K.log, K.low, K.open] },
     // FX3 (EX-C-002): WIPER 47 % is inside a dirty spot (45.5 to 49.5 %), so the learner SEES the dropout
     dirty_spot: { doneLine: 'You set WIPER to 47 %.', keep: [K.pot, K.dirty] },
     view_direct: { doneLine: 'You picked DIRECT on VIEW.', keep: [K.low, K.open] },

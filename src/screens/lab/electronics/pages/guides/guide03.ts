@@ -31,6 +31,7 @@ const K = {
   limitOff: { rule: { param: 'limit', eq: 'off' }, hint: 'First, tap LIMIT and pick OFF.' },
   circuit: { rule: { param: 'view', eq: 'circuit' }, hint: 'First, tap VIEW and pick CIRCUIT.' },
   on: { rule: { param: 'power', eq: 'on' }, hint: 'First, tap POWER and pick ON.' },
+  off: { rule: { param: 'power', eq: 'off' }, hint: 'First, tap POWER and pick OFF.' },
 } as const;
 
 const FINISH_03: GuideFinish = {
@@ -54,10 +55,12 @@ const FINISH_03: GuideFinish = {
   freePlay: FREE_PLAY,
   steps: {
     view_bands: { doneLine: 'You switched the drawing to the color bands.', keep: [K.r1k] },
-    view_circuit: { doneLine: 'You switched the drawing back to the circuit.' },
+    // The NOTICE names R1 as 1 kΩ with POWER OFF (no current arrows): both kept (sweep test, R37, 2026-12-15).
+    view_circuit: { doneLine: 'You switched the drawing back to the circuit.', keep: [K.off, K.r1k] },
     power_on_1k: { doneLine: 'You turned POWER ON with the 1 kΩ load.', keep: [K.r1k, K.quarter] },
     power_off_1: { doneLine: 'You turned POWER OFF.' },
-    load_100: { doneLine: 'You picked the 100 Ω load.' },
+    // POWER OFF is kept: the NOTICE quotes 0 mA and 0 W, and LOAD is locked with POWER ON (WK6-A-3-01, 2026-12-15).
+    load_100: { doneLine: 'You picked the 100 Ω load.', keep: [K.off] },
     power_on_100: { doneLine: 'You turned POWER ON with the 100 Ω load.', keep: [K.r100, K.quarter, K.limitOff, K.circuit] },
     limit_20: { doneLine: 'You set LIMIT to 20 mA.', keep: [K.r100, K.on] },
   },

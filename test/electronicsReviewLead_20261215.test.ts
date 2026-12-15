@@ -249,3 +249,15 @@ describe('LEAD (guide-engine check WK5-18): a step that says "look at the drawin
     assert.match(page, /\{drawing\}\s*\{view\}\s*<\/WalkAnchor>/);
   });
 });
+
+describe('LEAD (guide pass WK6-A on the committed engine, 2026-12-15): a step whose NOTICE quotes a reading keeps the settings that reading needs', () => {
+  const key = (k: { rule: { param: string; eq: unknown } }) => `${k.rule.param}=${String(k.rule.eq)}`;
+  it('Lesson 3 LOAD 100 Ω keeps POWER OFF (the NOTICE quotes 0 mA and 0 W; LOAD is locked with POWER ON)', async () => {
+    const { GUIDE_03 } = await import(`${EW}pages/guides/guide03.ts`);
+    assert.deepEqual((GUIDE_03.finish.steps.load_100.keep ?? []).map(key), ['power=off']);
+  });
+  it('Lesson 8 DIRTY WIPER keeps WITH POT, WIPER 50 %, LOG, SOURCE LOW and LOAD OPEN (the NOTICE quotes OUT 100 mV at WIPER 50 %)', async () => {
+    const { GUIDE_08 } = await import(`${EW}pages/guides/guide08.ts`);
+    assert.deepEqual((GUIDE_08.finish.steps.fault_dirty.keep ?? []).map(key).sort(), ['load=open', 'source=low', 'taper=log', 'view=pot', 'wiper=50']);
+  });
+});

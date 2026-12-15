@@ -71,7 +71,7 @@
  *
  * KEEP for scope_tp1:    test_point=tp1, wave=sine
  * KEEP for square_tp1:   test_point=tp1, tool=scope
- * KEEP for read_tp2:     tool=scope, wave=square
+ * KEEP for read_tp2:     job=1, tool=scope, wave=square
  * KEEP for read_tp3:     job ∈ {1, 2}, tool=scope, wave=square
  * KEEP for meter_tp3:    test_point=tp3
  * KEEP for scope_tp3:    job ∈ {1, 2}, test_point=tp3, wave=square

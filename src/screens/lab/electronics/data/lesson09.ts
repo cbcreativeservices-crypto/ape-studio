@@ -59,7 +59,7 @@
  * KEEP for mode_discharge: time=500, part=v16_right
  * KEEP for discharge_one_tau: mode=discharge, part=v16_right
  * KEEP for coupling_short: power=on
- * KEEP for power_off_discharge: mode=discharge, time=100
+ * KEEP for power_off_discharge: part=v16_right, mode=discharge, time=100
  */
 import type { ElectronicsLessonDef } from '../labTypes';
 

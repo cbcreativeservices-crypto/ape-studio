@@ -53,7 +53,7 @@
  *
  * KEEP for wiper_half: view=pot, source=low, load=open, taper=linear, fault=none
  * KEEP for taper_log: view=pot, source=low, load=open, wiper=50, fault=none
- * KEEP for fault_dirty: view=pot
+ * KEEP for fault_dirty: view=pot, wiper=50, taper=log, source=low, load=open
  * KEEP for dirty_spot: view=pot, fault=dirty_wiper
  * KEEP for view_direct: source=low, load=open
  * KEEP for source_10k: view=direct, load=open

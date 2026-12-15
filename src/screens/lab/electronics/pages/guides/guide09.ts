@@ -33,6 +33,7 @@ const K = {
   off: { rule: { param: 'power', eq: 'off' }, hint: 'First, tap POWER and pick OFF.' },
   on: { rule: { param: 'power', eq: 'on' }, hint: 'First, tap POWER and pick ON.' },
   right: { rule: { param: 'part', eq: 'v16_right' }, hint: 'First, tap PART and pick 16 V RIGHT WAY.' },
+  rightPowerOff: { rule: { param: 'part', eq: 'v16_right' }, hint: 'First, with POWER OFF, tap PART and pick 16 V RIGHT WAY.' },
   charge: { rule: { param: 'mode', eq: 'charge' }, hint: 'First, tap MODE and pick CHARGE.' },
   discharge: { rule: { param: 'mode', eq: 'discharge' }, hint: 'First, tap MODE and pick DISCHARGE.' },
   t0: { rule: { param: 'time', eq: 0 }, hint: 'First, drag the TIME slider to 0 ms (milliseconds).' },
@@ -69,7 +70,9 @@ const FINISH_09: GuideFinish = {
     coupling_short: { doneLine: 'You picked SHORT on COUPLING CAP.', keep: [K.on] },
     // FX3 (CG-2-024): the lesson's point, power-off does not empty the capacitor, shown on the bench; the last step
     // (CG2-A-05), so no later step has to turn POWER back on
-    power_off_discharge: { doneLine: 'You set POWER to OFF.', keep: [K.discharge, K.t100] },
+    // The NOTICE quotes VC 1.839 V, the 16 V RIGHT WAY part's figure (sweep test, R37, 2026-12-15). PART is locked with
+    // POWER ON, so the hint says to change it with POWER OFF.
+    power_off_discharge: { doneLine: 'You set POWER to OFF.', keep: [K.rightPowerOff, K.discharge, K.t100] },
   },
 };
 

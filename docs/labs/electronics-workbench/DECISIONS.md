@@ -155,6 +155,7 @@ jobs each in Cases A and B (0 HIGH, 11 MED, 23 LOW; every quoted figure matched 
 | R34 | Lesson 20 steps 4, 5 and 15, the half-split key idea and quick check 1 say where the SIGNAL is lost (R23 swept). The case page's retest line ends "The job is done only when the new readings show it." | WK3-D-20-01, -B-03. |
 | R35 | A refused pick: the NOTICE says what the key reads and what the bench did (Lesson 12: the RESISTOR key reads NONE, the bench refuses it, the drawing keeps the 330 Ω resistor). A NOTICE quotes the screen's own words (Lesson 2 "OPEN and NO RETURN"; Lesson 6 PK-PK 1 V and RMS 353.6 mV; Lesson 11 "the words at the left, just over the graph"). Lesson 7's record puts a reading taken again on top. Lesson 3's drawing says "SET 12 V". Lesson 1's cards 4 to 8 each end with a question. | The LOW rows of the third walk. |
 | R36 | A guide step that names a card's own drawing ("look at the drawing just above the card") has as its spot the drawing and the card together: Lesson 18's cards page registers each card with its drawing as one spot `ew.18.<card>_block`, and the 8 Lesson 18 steps are anchored on it. The tap target stays the card (the shared check: a DO that says "pick" lists one). | WK5 (guide-engine check), Lesson 18 MED x 8. |
+| R37 | A step whose NOTICE quotes a reading keeps every setting that reading needs, so "Show me" or an already-right setting never counts the step while the NOTICE is false: Lesson 3 LOAD 100 Ω keeps POWER OFF; Lesson 8 DIRTY WIPER keeps WITH POT, WIPER 50 %, LOG, SOURCE LOW and LOAD OPEN. Seen on screen after the fix: each step first asks for the missing setting, then completes with the NOTICE matching the readouts (0 mA and 0 W; OUT 100 mV). Swept for the whole lab by a new test (`test/electronicsNoticeTrue_20261215.test.ts`: at every step's done setting, every other dock control is put to each other value; wherever the step still counts, every number its NOTICE quotes must be on the display). The sweep found five more, fixed the same way: Lesson 3 VIEW CIRCUIT keeps POWER OFF and LOAD 1 kΩ; Lesson 4 POT circuit requires POT 50 % after the DO (POT is locked until then; seen on screen: "Next, to see the wiper at 50 %, drag the POT slider to 50 %."); Lesson 6 LOAD 50 Ω keeps COUPLING AC; Lesson 7 TP2 keeps JOB 1; Lesson 9's last POWER OFF keeps 16 V RIGHT WAY ("First, with POWER OFF, tap PART …"). Seven NOTICE numbers that name another setting (rule 73 comparisons) are listed in the test as such. | WK6-A MED x 2 (guide pass on the committed engine), then the sweep. |
 
 Rejected: a KEY line for the crack on Lesson 19's board D (the crack is the clue to find; no fault clue has a KEY line).
 
@@ -209,11 +210,28 @@ walkthrough host (not committed when checked). Result: 0 HIGH, 8 MED, 9 LOW.
   in place and the last part is a rule for the shared engine: a step whose spot is taller than the page and holds its tap
   target is placed as a tall part. Sent to the Grounding and Safety session (local_50efe5d4) on 2026-12-15. ⏸ OPEN until that
   engine rule lands; Lesson 18 picks it up with no change here.
+- Engine rule landed (8a1e0903, the Grounding session). Checked on screen in a VISIBLE pane (no shim), all 8 Lesson 18 steps done
+  for real at 375 x 812, to ALL TASKS DONE: steps 1, 2, 3, 5, 6, 7, 8 right (guide card at the top, card and drawing whole
+  under it). Step 4 not: its spot (647 px) is shorter than the page (682 px), so the rule does not fire, and the old placement
+  puts the drawing's top 126 px under the header (the solder ball the DO names is hidden). At 430 x 932 (page 826 px) steps 6
+  to 8 fire the rule; steps 1 and 2 lose 40 px and 3 px of the drawing under the header; 3 to 5 are whole. Reported to the
+  engine's owner: fire the rule when the spot and the guide card do not fit together.
+- Done in 63650ed7 (the spot plus the guide card's fixed minimum height against the page). Checked on screen, visible pane, no
+  shim, each step fresh and unanswered: all 8 Lesson 18 steps right at 375 x 812 (guide card from 142, the spot from 288 to 307,
+  the drawing whole) and at 430 x 932 (guide card from 118 or 131, the spot from 264 or 277). Closed.
+- Guide pass on the committed engine (WK6-A, Lessons 1 to 10, every guide to its end at 375 x 812): 0 HIGH, 2 MED (fixed, R37),
+  6 LOW. "Show me" on an already-right step passed 25 times (DONE in 1.0 to 2.3 s, kept settings set first). LOWs left for the
+  shared engine: the DONE card's top slides about 20 px under the header (Lesson 1); Lesson 1 step 6's card foot 59 px below the
+  screen; Lesson 1 step 1's ring 6 px past the screen edge; the DONE card covers the drawing its NOTICE names (Lesson 3 step 6,
+  Lesson 8 step 3). In this lab: Lesson 5 step 14's NOTICE quotes the "THE BENCH DOES NOT ALLOW THIS" block, which is on the
+  page but needs a scroll (left: the block is below the dock and the NOTICE names it).
 - Shared, told to that session: Lesson 16 step 3 asks to set FAULT when it is already set and locked; "You picked …" lines
   after Show me; the DONE card's top sits about 20 px under the two-line header; Lesson 5's cards cover the meter; 259 old
   "Maximum update depth exceeded" console errors (none raised during the steps).
 - Environment only: in a hidden pane `requestAnimationFrame` runs 0 frames and smooth scroll never moves the page; the walkers
   shimmed both in their own tab to see placement at all.
+
+WK6-B (Lessons 11-20 and Cases A-C on the committed engine, 2026-12-15): 0 HIGH, 7 MED, 17 LOW. Show me on an already-right step completes on every step that has it; Lesson 18 keeps the card above the drawing on every step. The 7 MED all belong to the shared guide engine and were sent to its owner (local_50efe5d4) the same day: (1) the DONE card settles over the lit spot its NOTICE names when the card fits neither above nor below it, and the page does not scroll to make room (Lesson 12 step 4, reproduced on screen: strip 442..485, card about 230..600; Lesson 13 step 4; Lesson 14 steps 1, 5, 6; Lesson 17 step 2); (2) when the tap target is in the dock, the DONE card never brings an off-screen spot into view (Lesson 20 LOG READING steps: the SERVICE RECORD stays at y 2068; reordering the step's spots changes nothing, tried and reverted); (3) after a pick made with the page scrolled 96..140 px, Lesson 20 steps 1 and 11 squeeze the DONE card to one NOTICE line. No change in this lab's files for these. The full walk report is EWWALK6_WK6-B.md in the session notes.
 
 ### Build rules taken from the spec (not open)
 - Every circuit is a low-voltage MODEL and says so. No wall-power, tube or high-voltage procedure anywhere.
