@@ -63,7 +63,7 @@ import { offPage, RevealCard, ScreenFrame, useWalkRevealAttach } from './pageRev
 import { tallerThanScreen, useWalkPageHeight } from './pageReveal';
 import { ATTENTION_PULSE_MS, usePulseStyle } from '../attentionPulse';
 import { createWalkRunner, walkItems, type WalkRunner, type WalkView } from './flow';
-import { CARD_GAP, CARD_MIN_H, cardKeepOut, clipRect, compactHeight, dimPanes, firstSentence, glassRect, overlaps, padRect, placeCard, settleHeight, TAP_PAD, type CardSlot, type Rect } from './layout';
+import { CARD_GAP, CARD_MIN_H, cardKeepOut, clipRect, compactHeight, dimPanes, firstSentence, glassRect, overlaps, padRect, placeCard, settleHeight, spotLeadsToTap, TAP_PAD, type CardSlot, type Rect } from './layout';
 import { GuideMeMenu } from './GuideMeKey';
 import { onWalkStartRequest, onWalkUse, requestRackTrayClose, setWalkFocus, setWalkHandoff, setWalkUp, takeWalkHandoff, useLockedTaps, useRackDrag, useRackFull, useRackLane, useRackTray } from './walkFocus';
 import { autoStartFrom, markWalkAt, markWalkEnded, useWalkEntry } from './walkthroughStore';
@@ -1071,10 +1071,18 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
   // two into view together. Seen 2026-12-14 on the Safety lab's pick lists: the card hugged the drawing it lit,
   // and the request it said to open was a screen further down, out of sight. Rack pages are unchanged: there
   // every tap target is already on the one screen.
-  const tapFirst: Rect | null = pageScrolls && L && view.kind === 'do' && !noticeUp ? (L.taps[0]?.rect ?? null) : null;
+  const tapRect: Rect | null = pageScrolls && L && view.kind === 'do' && !noticeUp ? (L.taps[0]?.rect ?? null) : null;
+  const viewH = pageH != null ? pageH - insets.bottom : null;
+  // A tall spot that HOLDS its tap target (Electronics Workbench Lesson 18, 2026-12-15: the spot is a drawing plus
+  // the card under it, and the DO says "look at the drawing just above the card, then pick"): placed as a tall
+  // part (card above, the spot's top in view, the target's top under it); the rest of the target is reached by
+  // scrolling, as the DO says. Fitting the tap target first showed the card and hid the drawing the step names.
+  // A long list whose target is far down is not one (layout.ts spotLeadsToTap).
+  const tapInTall = !!tapRect && !readOnly && !!placeLit[0] && viewH != null && tallerThanScreen(placeLit[0].rect.h, viewH) && spotLeadsToTap(placeLit[0].rect, tapRect, viewH);
+  const tapFirst: Rect | null = tapInTall ? null : tapRect;
   // THE TOP OF A TALL PART (owner 2026-12-15, E6): on a scrolling page, the part this card is about is taller
   // than the screen. Never for a DO card placed beside the thing to tap, and never on a rack page (pageH null).
-  const tallPart = pageScrolls && !tapFirst && !readOnly && tallerThanScreen(placeLit[0]?.rect.h ?? 0, pageH != null ? pageH - insets.bottom : null);
+  const tallPart = pageScrolls && !tapFirst && !readOnly && tallerThanScreen(placeLit[0]?.rect.h ?? 0, viewH);
   const keepOut = L
     ? cardKeepOut({
         lit: readOnly ? [] : placeLit,

@@ -10,6 +10,21 @@ import type { GlassBox } from './types';
 
 export type Rect = { x: number; y: number; w: number; h: number };
 
+/** Does `outer` hold all of `inner` (a tap target inside a lit spot)? A measured tap target carries TAP_PAD
+ *  round it (WalkthroughHost measureTaps), so a card filling its block's width pokes out by that much: allowed,
+ *  plus one point for rounding. */
+export function rectHolds(outer: Rect, inner: Rect, slack: number = TAP_PAD + 1): boolean {
+  return inner.x >= outer.x - slack && inner.y >= outer.y - slack && inner.x + inner.w <= outer.x + outer.w + slack && inner.y + inner.h <= outer.y + outer.h + slack;
+}
+
+/** A spot taller than the screen LEADS to its tap target: the spot holds it, and the target starts within half a
+ *  screen of the spot's top, so showing the spot's top (card above it) shows the target's top too (Electronics
+ *  Workbench Lesson 18: a drawing and, under it, the card to pick from). A long list whose target is far down is
+ *  not one: there the card still goes beside the target. */
+export function spotLeadsToTap(spot: Rect, tap: Rect, viewH: number): boolean {
+  return rectHolds(spot, tap) && tap.y - spot.y <= viewH / 2;
+}
+
 /** Room left around a bright spot, and between the card and what it avoids. */
 export const SPOT_PAD = 4;
 /** The tap pulse's ring sits just outside the lit spot's outline. */

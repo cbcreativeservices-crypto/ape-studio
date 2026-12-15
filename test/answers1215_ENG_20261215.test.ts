@@ -162,8 +162,9 @@ describe('E6 · 3. RATCHET: a part that fits on screen, and every rack page, are
     assert.match(HOST_CODE, /const pageH = useWalkPageHeight\(\);/);
     assert.match(
       HOST_CODE,
-      /const tallPart = pageScrolls && !tapFirst && !readOnly && tallerThanScreen\(placeLit\[0\]\?\.rect\.h \?\? 0, pageH != null \? pageH - insets\.bottom : null\);/,
+      /const tallPart = pageScrolls && !tapFirst && !readOnly && tallerThanScreen\(placeLit\[0\]\?\.rect\.h \?\? 0, viewH\);/,
     );
+    assert.match(HOST_CODE, /const viewH = pageH != null \? pageH - insets\.bottom : null;/);
     assert.match(HOST_CODE, /primary: tapFirst \?\? \(readOnly \? null : \(placeLit\[0\]\?\.rect \?\? null\)\),\s+above: tallPart,/);
     assert.equal(HOST_CODE.split('above:').length - 1, 1, 'one place');
     assert.equal(HOST_CODE.split('tallPart').length - 1, 2, 'made once, used once');
@@ -611,5 +612,37 @@ describe('F6 · 7. no new learner text', () => {
     assert.match(HOST, /showMe: 'Show me',/);
     assert.match(HOST, /accessibilityLabel="Show me: set it for me">/);
     assert.equal(HOST.split("'Show me'").length - 1, 1);
+  });
+});
+
+describe('a tall spot that HOLDS its tap target is placed as a tall part (Electronics Workbench Lesson 18, 2026-12-15)', () => {
+  it('rectHolds: inside, edge with one point of slack, and outside', () => {
+    const spot = { x: 0, y: 100, w: 375, h: 693 };
+    assert.equal(LY.rectHolds(spot, { x: 10, y: 290, w: 355, h: 500 }), true, 'the card at the foot of the block');
+    assert.equal(LY.rectHolds(spot, { x: 0, y: 100, w: 375, h: 693.5 }), true, 'rounding');
+    // seen on screen: the card (tap target, padded by TAP_PAD = 7) fills the block's width, 2539..3039 in a block 2339..3032
+    assert.equal(LY.rectHolds({ x: 16, y: 2339, w: 343, h: 693 }, { x: 9, y: 2539, w: 357, h: 500 }), true, 'Lesson 18 as measured');
+    assert.equal(LY.rectHolds(spot, { x: 0, y: 100, w: 375, h: 702 }), false, 'past the slack');
+    assert.equal(LY.rectHolds(spot, { x: 10, y: 700, w: 355, h: 200 }), false, 'runs past the foot');
+    assert.equal(LY.rectHolds(spot, { x: 10, y: 40, w: 50, h: 50 }), false, 'above the spot');
+  });
+  it('spotLeadsToTap: Lesson 18’s block yes; a long list with its target far down no (the card stays beside it)', () => {
+    const VIEW = 682;
+    assert.equal(LY.spotLeadsToTap({ x: 0, y: 100, w: 375, h: 693 }, { x: 10, y: 293, w: 355, h: 500 }, VIEW), true, 'Lesson 18: target 193 pt under the top');
+    assert.equal(LY.spotLeadsToTap({ x: 0, y: 0, w: 375, h: 3450 }, { x: 10, y: 1500, w: 355, h: 120 }, VIEW), false, 'Grounding Lesson 5: a card far down the list');
+    assert.equal(LY.spotLeadsToTap({ x: 0, y: 0, w: 375, h: 3450 }, { x: 10, y: 60, w: 355, h: 120 }, VIEW), true, 'the first card of a list: its top shows anyway');
+    assert.equal(LY.spotLeadsToTap({ x: 0, y: 0, w: 375, h: 900 }, { x: 10, y: 341, w: 355, h: 120 }, VIEW), true, 'exactly half a screen');
+    assert.equal(LY.spotLeadsToTap({ x: 0, y: 0, w: 375, h: 900 }, { x: 10, y: 342, w: 355, h: 120 }, VIEW), false);
+  });
+  it('the host drops the tap target from placement only then, so the card goes above and the spot’s top shows', () => {
+    assert.match(
+      HOST_CODE,
+      /const tapInTall = !!tapRect && !readOnly && !!placeLit\[0\] && viewH != null && tallerThanScreen\(placeLit\[0\]\.rect\.h, viewH\) && spotLeadsToTap\(placeLit\[0\]\.rect, tapRect, viewH\);/,
+    );
+    assert.match(HOST_CODE, /const tapFirst: Rect \| null = tapInTall \? null : tapRect;/);
+    // the page reveal is told no tap target then (`must`), so it shows the card and the spot's top
+    assert.match(HOST_CODE, /must=\{tapFirst\}/);
+    // a tap target never sits under the card: the keep-out still lists every tap target
+    assert.match(HOST_CODE, /cardKeepOut\(\{/);
   });
 });

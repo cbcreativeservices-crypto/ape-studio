@@ -106,7 +106,9 @@ describe('2. RATCHET: the wiring', () => {
     assert.match(HOST, /const pageScrolls = useWalkRevealAttach\(\);/);
     assert.match(HOST, /<RevealCard\s+cardRef=\{cardRef\}\s+rootRef=\{rootRef\}/);
     // A DO card on a scrolling page sits beside the thing it says to tap, and the page shows both.
-    assert.match(HOST, /const tapFirst: Rect \| null = pageScrolls && L && view\.kind === 'do' && !noticeUp \? \(L\.taps\[0\]\?\.rect \?\? null\) : null;/);
+    assert.match(HOST, /const tapRect: Rect \| null = pageScrolls && L && view\.kind === 'do' && !noticeUp \? \(L\.taps\[0\]\?\.rect \?\? null\) : null;/);
+    // …except inside a spot taller than the screen: then the spot's top comes first (answers1215_ENG, Electronics Lesson 18)
+    assert.match(HOST, /const tapFirst: Rect \| null = tapInTall \? null : tapRect;/);
     assert.match(HOST, /primary: tapFirst \?\? \(readOnly \? null : \(placeLit\[0\]\?\.rect \?\? null\)\),/);
     assert.match(HOST, /must=\{tapFirst\}/);
     // A card that grows after it was placed ("Skip this step ›" arrives after 20 s) is shown whole again.
