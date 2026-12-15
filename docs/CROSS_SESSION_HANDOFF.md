@@ -728,6 +728,12 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-12-15 02:44 · ccode · 171428e6
+changed: Electronics Workbench: four fixes from walking every guide and one job per case on screen (375 x 812) [MD:D89]
+affects other side: nothing for the backend (no server, schema or edge-function change; the lab is still web-preview harness only). For other app sessions: every change is inside src/screens/lab/electronics/ and its own test; no shared kit, rack or guide-host file was edited. Seen in the shared guide host and left as is: on a scrolling cards lesson, a step card sits below a lit card that is taller than the phone screen (Electronics Lesson 18 step 2), so the instruction is off screen until the student scrolls. Gate GREEN at commit: 30,479 tests, 0 fail.
+needs: the owner's answers to the 23 HOLDs in C:\Users\profe\Downloads\2026-12-14_ELECTRONICS_WORKBENCH_LAB_PLAN.html and the go for Phase 6 [MD:D89]. Still not done on this lab: a real phone, a 320 dp phone, text scale 1.6, the two audit passes and the expert + cognitive review the other two labs had [MD:D89]
+
+
 ### 2026-12-15 01:09 · ccode · 764cee71
 changed: Electronics Workbench lab (lab 3 of D89): 20 lessons + Cases A, B, C built for the preview harness only [MD:D89]
 affects other side: nothing for the backend (no server, schema or edge-function change; the lab is reached only through the web preview #labpreview/ElectronicsWorkbenchLab: no Labs-menu row, no credit wiring, no walkthrough-host activation). For other app sessions: everything is new under src/screens/lab/electronics/ plus 8 lines in src/dev/webPreviews.tsx; no shared kit was edited. The lab IMPORTS the Grounding lab's art/sharedB (splitStage, INK, key swatch type), art/keyStripA/geometry.ts (KEY_FS, KEY_ROW, KEY_HEAD, KEY_SWATCH, stageSplit) and pages/lessonPartsA, and the rack's ModelNote / RackUnit: a change to those reaches this lab. It draws its KEY with its own strip (bench/KeyStripEW.tsx), because the shared strip cuts a key line after two lines. Gate GREEN tests=30466 fail=0.
